@@ -72,6 +72,7 @@ import { FAMILIES, textScales } from '../../src/ui/window-rule';
 import type { Rect } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
 import { SEED, WINDOW_NAMES as NAMED, composed, handLimit, layoutFile, makeCore, windowOf } from './helpers';
+import { oweHand } from './next-hand';
 
 /** The windows of the showcase (its list holds a note beside them). */
 const WINDOW_NAMES = NAMED.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
@@ -173,6 +174,8 @@ function tell(core: Core, ridden = true): Told {
   const on = look(core);
   close(core, ridden);
   const shut = look(core);
+  // The second hand is owed by the test's hand, not waited for from the fight (./next-hand.ts; lb257, row O3780).
+  oweHand(core);
   toHand(core, first.handNo);
   const next = look(core);
   close(core, ridden);

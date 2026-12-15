@@ -245,6 +245,7 @@ const groundNoSlabs: WorldPainter = (item, sink) => {
         return (...args: Picture) => {
           if (/\/paving_[a-z]$/.test(args[0])) { LEFT.groups++; return; }
           if (/\/paving_[a-z]_p\d+$/.test(args[0])) { LEFT.pieces++; return; }
+          if (/\/paving_[a-z]_j\d+_\d+$/.test(args[0])) return; // a joint of two pieces goes with them, uncounted (pieces.py, joints_of; row O2869)
           target.picture(...args);
         };
       }

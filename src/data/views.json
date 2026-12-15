@@ -4938,12 +4938,68 @@
           "lastSeconds": 5
         }
       },
+      "B020": {
+        "cue": "B020",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Brigand Quarrelmaster (LA1): quarrel_click",
+        "numbers": {
+          "entryKey": 4
+        }
+      },
+      "B047": {
+        "cue": "B047",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Skull-Banner Warchief (LA1): warchief_stamp",
+        "numbers": {
+          "entryKey": 3
+        }
+      },
+      "B057": {
+        "cue": "B057",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Fox Plunder-Rider (LA1): boar_hoof_skid",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B064": {
         "cue": "B064",
         "file": "game-plan/sound/cues.tsv",
         "name": "Giant Boar Raider (LA1): giant_boar_snort",
         "numbers": {
           "entryKey": 3
+        }
+      },
+      "B065": {
+        "cue": "B065",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Boar Raider (LA1): cleaver_on_shield",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B071": {
+        "cue": "B071",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Gargoyle Hound (LA1): hound_land",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B108": {
+        "cue": "B108",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Reliquary Hart (LA2): shrine straps",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B122": {
+        "cue": "B122",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Drowned Colossus (LA3): bell lip rasp",
+        "numbers": {
+          "entryKey": 2
         }
       },
       "B179": {
@@ -4962,12 +5018,36 @@
           "entryKey": 3
         }
       },
+      "B226": {
+        "cue": "B226",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Icebound Mortarman (LA5): stone mortar thump",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B246": {
+        "cue": "B246",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Glacial Ram (LA5): Heavy cloven-hoof stomp",
+        "numbers": {
+          "entryKey": 1
+        }
+      },
       "B262": {
         "cue": "B262",
         "file": "game-plan/sound/cues.tsv",
         "name": "Marshal of Ruin (LA6): iron banner shaft slam",
         "numbers": {
           "entryKey": 2
+        }
+      },
+      "B275": {
+        "cue": "B275",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Iron Juggernaut (LA6): Heavy iron-greave stomp",
+        "numbers": {
+          "entryKey": 1
         }
       },
       "B292": {
@@ -5059,6 +5139,30 @@
           "entryKey": 2
         }
       },
+      "B353": {
+        "cue": "B353",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Gold-Seam Titan (LA8): titan_grind_step",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B363": {
+        "cue": "B363",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Arbiter of Rays (LA8): arbiter_halo_click",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B373": {
+        "cue": "B373",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Smoke-Chain Bearer (LA8): censer_swing_whoosh",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B403": {
         "cue": "B403",
         "file": "game-plan/sound/cues.tsv",
@@ -5067,10 +5171,70 @@
           "entryKey": 4
         }
       },
+      "B414": {
+        "cue": "B414",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Brazen Eye-Wheel (LA8): eyewheel_spin_up",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B417": {
+        "cue": "B417",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Brazen Eye-Wheel (LA8): rim_sparks",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B420": {
+        "cue": "B420",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Dawn Lancer (LA8): lancer_stamp",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B429": {
+        "byBody": {
+          "enemy_la1_giant_gargoyle_hound": {
+            "entryKey": 2
+          },
+          "enemy_la6_ember_wyrm": {
+            "entryKey": 1
+          }
+        },
+        "cue": "B429",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "family chain_body: loose chain worn on a body",
+        "numbers": {}
+      },
       "B430": {
         "cue": "B430",
         "file": "game-plan/sound/cues.tsv",
         "name": "family coin_spill: the Runner spills coins at each fifth of health",
+        "numbers": {
+          "entryKey": 1
+        }
+      },
+      "B447": {
+        "byBody": {
+          "enemy_la3_drowned_bell_captain": {
+            "entryKey": 2
+          },
+          "enemy_la3_drowned_colossus": {
+            "entryKey": 1
+          }
+        },
+        "cue": "B447",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "family steps_LA3: heavy steps in the Mire",
+        "numbers": {}
+      },
+      "B563": {
+        "cue": "B563",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Bog Drowned (LA3): wet hook rasp",
         "numbers": {
           "entryKey": 1
         }
@@ -5081,6 +5245,14 @@
         "name": "Giant Blackthorn Knight (LA7): slab_shield_thud",
         "numbers": {
           "entryKey": 2
+        }
+      },
+      "B613": {
+        "cue": "B613",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Blackthorn Knight (LA7): glaive_swing",
+        "numbers": {
+          "entryKey": 3
         }
       },
       "B696": {
@@ -5112,12 +5284,32 @@
       "B403",
       "B612",
       "B696",
+      "B020",
+      "B047",
+      "B057",
+      "B108",
+      "B226",
       "B292",
       "B293",
       "B322",
       "B345",
       "B346",
-      "B430"
+      "B363",
+      "B373",
+      "B430",
+      "B429",
+      "B447",
+      "B065",
+      "B071",
+      "B563",
+      "B122",
+      "B246",
+      "B275",
+      "B613",
+      "B353",
+      "B414",
+      "B417",
+      "B420"
     ]
   },
   "dropChances": {
@@ -6044,7 +6236,7 @@
       "Fairy-ring Rank Raise, LA7 elite Summoner": {
         "attack": "Fairy-ring Rank Raise",
         "behaviour": "Summoner",
-        "lines": 1,
+        "lines": 2,
         "ownSound": false,
         "regular": "Fairy-ring Raise, LA7 Ring-Weaver",
         "regularAttack": "Fairy-ring Raise"
@@ -6076,7 +6268,7 @@
       "Rank Raise, elite Summoner": {
         "attack": "Rank Raise",
         "behaviour": "Summoner",
-        "lines": 13,
+        "lines": 12,
         "ownSound": false,
         "regular": "Raise, Summoner",
         "regularAttack": "Raise"
@@ -6620,7 +6812,7 @@
           "trigger": "attackBeat"
         },
         {
-          "key": "enemy_la7_ring_weaver|Rank Raise|strike",
+          "key": "enemy_la7_ring_weaver|Fairy-ring Rank Raise|strike",
           "trigger": "attackBeat"
         },
         {
@@ -14109,6 +14301,12 @@
       "readFromProse": true,
       "unit": "px",
       "value": 2
+    },
+    "gamepad_outer_saturation": {
+      "raw": "(outer saturation `0.92`) on both sticks",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.92
     },
     "giant_cut_in_from_L": {
       "overridden": true,

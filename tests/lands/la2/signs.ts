@@ -76,8 +76,8 @@ export interface Fought {
   inside: SeenHazard[];
 }
 
-export function fightOf(place: number, rider: LandRider, role: string): Fought {
-  const { level, seen, run } = rideOf(place, rider);
+export function fightOf(place: number, rider: LandRider, role: string, seed?: number): Fought {
+  const { level, seen, run } = rideOf(place, rider, seed);
   const at = level.fights.findIndex((f) => f.row.role === role);
   expect(at, `the level's row names a ${role}`).toBeGreaterThanOrEqual(NONE);
   const fight = level.fights[at]!;

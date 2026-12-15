@@ -3,8 +3,8 @@
 // expected number is read from the data by its name, never from the signature's file.
 //
 // Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Mortarman's
-// loop run through the role's maker itself (`bombardier(frame, [iceSpikeBoxIn()])`: roles.ts does not hand
-// it yet), to prove the clusters rise and the box-in opens him.
+// loop run through the role's maker itself (`bombardier(frame, [iceSpikeBoxIn()])`: alone, not the list of
+// roles.ts), to prove the clusters rise and the box-in opens him.
 import { describe, expect, it, vi } from 'vitest';
 import type { Barrier, Shape, Vec } from '../../../src/sim/contract/index';
 import { bombardier, bombardierKit, bombardierOwn } from '../../../src/sim/boss/bombardier';

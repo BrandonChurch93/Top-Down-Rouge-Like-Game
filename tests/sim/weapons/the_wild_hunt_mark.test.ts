@@ -24,6 +24,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { shapeHits, shapeWhatStrays } from '../../../src/sim/contract/index';
 import type { Enemy, WeaponShape } from '../../../src/sim/contract/index';
+import { isWait } from './falcons_wait';
 import { bound, forward, fusionRow, liftMarks, run, runWhile, still, weaponFixture } from './helper';
 import type { WeaponFixture } from './helper';
 
@@ -251,7 +252,9 @@ describe('the_wild_hunt.ts: the circle of a mark says `mark` (WeaponShape.what; 
     for (let i = 0; i < WATCH * life(fx); i++) {
       run(fx, 1, liftMarks);
       expect(shapeWhatStrays(fx.state.shapes)).toEqual([]);
-      for (const s of fx.state.shapes.filter((x) => x.weapon === ID && !circles(fx).includes(x))) {
+      // A bird that waits says a word of its own (row O2951; falcons_wait.ts; held in falcons_perch_shape.test.ts)
+      // and is no mark: it is not among the shapes asked here to hold no key.
+      for (const s of fx.state.shapes.filter((x) => x.weapon === ID && !circles(fx).includes(x) && !isWait(x))) {
         expect(KEY in s, `the shape ${s.id}, ${s.shape.kind}, tick ${fx.state.clock.tick - 1}`).toBe(false);
         kinds.add(s.shape.kind);
         if (s.flight === true) flights += 1;

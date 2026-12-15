@@ -53,7 +53,7 @@ import { PLACE, measure, named } from '../../../../src/sim/boss/lords/numbers';
 import { ridgeMeasures } from '../../../../src/sim/enemies/ridges';
 import { BLOCK, fallenBlock } from './block-look';
 import type { BlockShow } from './block-look';
-import { LANDS } from '../../../../src/world/floors/index';
+import { LANDS, paintGround } from '../../../../src/world/floors/index';
 import { RING_WALL_KIND, paintRingWall } from '../../../../src/world/floors/ring-wall';
 import { paintRaised, paintRaisedFalling, paintRaisedFoot } from '../../../../src/world/floors/raised';
 import { RAISED } from '../../../../src/world/floors/look';
@@ -71,6 +71,9 @@ const width = window.innerWidth;
 const height = window.innerHeight;
 const stage = await createStage(canvas, width, height);
 const top = new Container();
+/** What the ground's item carried at the last picture painted through `groundWatch`'s line (the sheet of row O244). */
+interface GroundSeen { look: string; form: string; x: number; y: number; w: number; h: number; ring: { x: number; y: number; r: number } | null }
+let groundSeen: GroundSeen | null = null;
 const scene = createLevelScene();
 top.addChild(scene.root);
 scene.resize(width, height);
@@ -290,6 +293,34 @@ const blockDev = {
   wallOff(off: boolean): boolean {
     for (const land of LANDS) register(RING_WALL_KIND, land, ANY, off ? () => { /* nothing is laid */ } : paintRingWall);
     return lookFor(RING_WALL_KIND, '', 'fight') === paintRingWall;
+  },
+  /**
+   * FOR THAT SHEET'S OWN CHECK alone (row O244): the ground's line named with a painter that writes down what the
+   * ground's item carried and hands the item on UNCHANGED to the game's own painter (the same picture). `groundSaw`
+   * says what the last picture's item carried: its look and form, its place and box, the ring it carried or null, and
+   * beside it the fight's role and stage as the rules hold them. Read only; `groundRing` names the line anew after it.
+   */
+  groundWatch(): void {
+    for (const land of LANDS) register('ground', land, ANY, (item, sink) => {
+      groundSeen = { look: item.look, form: item.form, x: item.x, y: item.y, w: item.x2, h: item.y2, ring: item.lordRing ? { x: item.lordRing.x, y: item.lordRing.y, r: item.lordRing.r } : null };
+      paintGround(item, sink);
+    });
+  },
+  groundSaw(): { item: GroundSeen | null; role: string | null; stage: string | null; locked: boolean | null } {
+    const b = need().state.boss;
+    return { item: groundSeen, role: b ? String(b.role) : null, stage: b ? b.stage : null, locked: b && b.ring ? b.ring.locked : null };
+  },
+  /**
+   * FOR THE SHEET OF ROW O244 alone (the lead's fb78 and fb79 of Dec 12, 2026: one lord's ring drawn twice from one
+   * tree, once without the ring and once with it): the ground's painter named as the game names it (`true`), or the
+   * game's own painter handed a COPY of the ground's item with its lord's ring taken off (`false`): the floor as it
+   * lies while no ring is locked, the small stones and the flowers inside the ring among it. The item, the state and
+   * the scene are not touched; the ring's wall, its band and every body are drawn as they are. Called after `world`
+   * stood. Says which was named.
+   */
+  groundRing(withRing: boolean): string {
+    for (const land of LANDS) register('ground', land, ANY, withRing ? paintGround : (item, sink) => paintGround({ ...item, lordRing: undefined }, sink));
+    return withRing ? 'the game\'s own painter of the ground' : 'the game\'s own painter of the ground, the ring taken off a copy of the item';
   },
   /**
    * THE PAGE'S OWN RIDE OF A BOSS'S FIGHT, by inputs alone (no state set by hand, no committed replay): each tick

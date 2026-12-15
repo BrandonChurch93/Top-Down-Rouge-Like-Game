@@ -469,6 +469,25 @@ export function ridesBegun(account: Pick<Account, 'rides' | 'receipts'>): number
 }
 
 /**
+ * THE TAKING OUT OF A NEW MARK (LEAD-RULINGS.md LR430 (1) as LR511 (17)(ae) amends it: "a thing is NEW from
+ * the moment it is revealed, won or granted until it has stood whole in view once in its own place"): the
+ * marks left of `fresh` once the things of `shown` stood in view, in the order they were marked. A list of
+ * its own; the list read is left as it was.
+ * WHAT STOOD WHOLE IN VIEW, and when, is the screen's to say; the save's is this one reading, which the page
+ * lays on the account by `changeAccount` (saves.ts) as it lays every other change.
+ * PICK (LR430 (1), above, names no order and no count): a thing shown that carried no mark changes nothing,
+ * so the marks left are as many as the marks read exactly where no mark went, and a page may read that
+ * before it writes: a view that shows nothing new need not write the account again. To undo: take
+ * `stillNew` and its test (tests/app/new-mark-taken-out.test.ts) out; nothing else reads it at this head.
+ * PICK (LR430 (1) names no place for the taking out): one pure reading, no method of the save and no
+ * mutator of a draft: the page writes the account by `changeAccount` already and the core keeps a form
+ * with no save, so one reading serves both. To undo: the same, the function and its test taken out.
+ */
+export function stillNew(fresh: readonly string[], shown: readonly string[]): string[] {
+  return fresh.filter((id) => !shown.includes(id));
+}
+
+/**
  * The list of the Victories owed stays as it was earned (F6, l.89; BUILD-32 2 (e)): why a change from one
  * list to the next moves a Victory, or null when it moves none. A Victory that was owed before keeps its
  * place among the others that were; one that is new stands after all of them. Taking one out, from the

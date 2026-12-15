@@ -11,11 +11,11 @@
   ],
   "recut": {
     "button.seat": {
-      "high": 236,
+      "high": 330,
       "scale": 1,
       "widest": {
         "window": "3840 x 2160",
-        "layout": "abandon_confirm/abandon_computer",
+        "layout": "main_menu/cannot_save_longest_not_approved_computer_t150",
         "how": "stand-in"
       }
     },

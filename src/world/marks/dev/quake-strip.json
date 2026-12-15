@@ -1,0 +1,105 @@
+{
+  "what": "The Briar Boggart's Quake Stomp with the strip behind its stone, as the rules lay it: the hazard whole at one tick of the tell and one of the strike (k: ticks from that step's first). Read by dev/pack-state.ts (lay quake); held equal to the rules' ride by tests/world/marks/quake-wired.test.ts. Not written by hand: when that test goes red, the file is written again from the ride.",
+  "tell": {
+    "k": 36,
+    "hazard": {
+      "ownerId": 1,
+      "owner": "boss",
+      "attack": "Quake Stomp",
+      "card": "B3",
+      "class": "Hit",
+      "phase": "tell",
+      "shape": {
+        "kind": "holed",
+        "of": {
+          "kind": "sector",
+          "x": -0.96,
+          "y": 3.6174182374814095e-16,
+          "rInner": 1,
+          "rOuter": 6,
+          "dir": 1.8325957145940455,
+          "halfAngle": 2.5307274153917776
+        },
+        "hole": {
+          "kind": "box",
+          "x": 4.094999999999999,
+          "y": -1.5430549669256631e-15,
+          "hx": 1.9050000000000007,
+          "hy": -7.178314315002172e-16,
+          "w": 1.05
+        }
+      },
+      "liveAt": 717,
+      "endAt": 777,
+      "once": false,
+      "raw": 23.401600000000002,
+      "own": {},
+      "tellAt": 645,
+      "mark": {
+        "kind": "ticks",
+        "shape": {
+          "kind": "sector",
+          "x": -0.96,
+          "y": 3.6174182374814095e-16,
+          "rInner": 1,
+          "rOuter": 6,
+          "dir": 1.8325957145940455,
+          "halfAngle": 2.5307274153917776
+        },
+        "from": 645
+      },
+      "id": 3
+    }
+  },
+  "strike": {
+    "k": 45,
+    "hazard": {
+      "ownerId": 1,
+      "owner": "boss",
+      "attack": "Quake Stomp",
+      "card": "B3",
+      "class": "Hit",
+      "phase": "live",
+      "shape": {
+        "kind": "holed",
+        "of": {
+          "kind": "sector",
+          "x": -0.96,
+          "y": 3.6174182374814095e-16,
+          "rInner": 4.233333333333334,
+          "rOuter": 4.833333333333334,
+          "dir": 1.8325957145940455,
+          "halfAngle": 2.530727414460455
+        },
+        "hole": {
+          "kind": "box",
+          "x": 4.094999999999999,
+          "y": -1.5430549669256631e-15,
+          "hx": 1.9050000000000007,
+          "hy": -7.178314315002172e-16,
+          "w": 1.05
+        }
+      },
+      "liveAt": 717,
+      "endAt": 777,
+      "once": false,
+      "raw": 23.401600000000002,
+      "own": {},
+      "tellAt": 645,
+      "mark": {
+        "kind": "ticks",
+        "shape": {
+          "kind": "sector",
+          "x": -0.96,
+          "y": 3.6174182374814095e-16,
+          "rInner": 4.233333333333334,
+          "rOuter": 4.833333333333334,
+          "dir": 1.8325957145940455,
+          "halfAngle": 2.530727414460455
+        },
+        "from": 645
+      },
+      "id": 3
+    }
+  }
+}

@@ -5,6 +5,17 @@
 // sentence names. This test binds the sentence to the tree: a second rule that names the list is red until the
 // sentence names it, and the sentence names no file that is not in the tree.
 //
+// TURNED BY A WORKING PICK (Dec 13, 2026; the lead's pr246 (5) of 12:30 AM MT, by his rule pr238). Until then
+// this file knew ONE file that writes the list, the weapons' frame. Row O158, clause 6, gave the weapons a
+// door `resumed` that lays the list empty at a take-up from the store, and this file read red on the joined
+// door (2 failed of 6, Dec 13, 2026, 12:21 AM MT). THE GROUND: game-plan/GAME-PLAN-exact-rules.md l.119 (H1),
+// "Do not attempt to save moving attack shots or tell progress for resuming combat"; l.125 (H4), what Resume
+// restores, no shape among it; l.225 (J19), "no old projectile". Those bear the shots in flight. That a pool
+// lying on the ground goes too is THE LEAD'S PICK of Dec 7, 2026 on row O158 (his record, the block of
+// 3:24 AM MT): a working pick and no line of the plan. If it falls at a play review, the two clauses of the
+// door below are turned back with the door. The PICK mark stands at the door's line
+// (src/sim/weapons/resumed.ts, resumeWeapons).
+//
 // What the scan holds, and what it does not: a file of src/sim/ outside src/sim/contract/ whose code (its
 // comments taken out) names `state.shapes`, takes `shapes` out of `state` by its braces, or asks it by
 // ['shapes']. A rule that hands the whole state to a helper under another name and reads the list there is
@@ -19,8 +30,16 @@ readLimit();
 const ROOT = join(import.meta.dirname, '..', '..', '..');
 const RULES = 'src/sim';
 const CONTRACT = 'src/sim/contract/';
-/** The one writer: the weapons' frame, at the end of step 7 (types.ts, WeaponShape). */
+/** The writer on a tick: the weapons' frame, at the end of step 7 (types.ts, WeaponShape). */
 const WRITER = 'src/sim/weapons/frame.ts';
+/**
+ * The writer at a take-up from the store (row O158, clause 6, the weapons' door `resumed`): it lays the
+ * list empty, in the weapons' own key, outside every step. Named here on Dec 13, 2026, after the door: this
+ * file read red on the joined door, since it knew one file of the weapons and the door is a second.
+ */
+const DOOR = 'src/sim/weapons/resumed.ts';
+/** The two files of the weapons that write the list, in the order of the scan. */
+const WRITERS = [WRITER, DOOR];
 const TYPES = 'src/sim/contract/types.ts';
 const README = 'src/sim/contract/README.md';
 
@@ -124,8 +143,15 @@ describe('state.shapes: one writer, and the one reader the contract names', () =
     expect(writesTheList(codeOf('if (state.shapes === none) return;'))).toBe(false);
   });
 
-  it('the weapons\' frame is the one file of the rules that writes the list', () => {
-    expect(rules.filter((file) => writesTheList(file.code)).map((file) => file.path)).toEqual([WRITER]);
+  it('two files of the weapons write the list and no other file of the rules: the frame on a tick, the door at a take-up', () => {
+    expect(rules.filter((file) => writesTheList(file.code)).map((file) => file.path)).toEqual(WRITERS);
+  });
+
+  it('the door at a take-up lays the list empty and writes it no other way', () => {
+    const door = rules.find((file) => file.path === DOOR);
+    expect(door, DOOR).toBeDefined();
+    const writes = door!.code.match(/\bstate\s*\.\s*shapes\s*(=(?!=)|\.\s*(push|pop|shift|unshift|splice|sort|reverse|fill|length\s*=))[^;]*;/g) ?? [];
+    expect(writes.map((line) => line.replace(/\s+/g, ''))).toEqual(['state.shapes=[];']);
   });
 
   it('the sentence of WeaponShape names one reader, Fae Glamour\'s pop', () => {
@@ -136,9 +162,9 @@ describe('state.shapes: one writer, and the one reader the contract names', () =
     for (const path of pathsNamed(sentenceOfTypes())) expect(existsSync(join(ROOT, path)), path).toBe(true);
   });
 
-  it('no file of the rules names the list but the writer and the reader the sentence names', () => {
+  it('no file of the rules names the list but the two writers and the reader the sentence names', () => {
     const named = pathsNamed(sentenceOfTypes());
-    const strays = rules.filter((file) => namesTheList(file.code) && file.path !== WRITER && !named.includes(file.path)).map((file) => file.path);
+    const strays = rules.filter((file) => namesTheList(file.code) && !WRITERS.includes(file.path) && !named.includes(file.path)).map((file) => file.path);
     expect(strays).toEqual([]);
   });
 

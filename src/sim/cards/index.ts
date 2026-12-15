@@ -97,13 +97,25 @@ function noteLevel(state: State): void {
   list[minute] = state.xp.level;
 }
 
-/** Exact-rules F4: hands are drafted only in live play before Clear. */
+/**
+ * A lord's victory is locked and his death plays: the contract's BossStage 'dying' (contract 3, B2: "'dying'
+ * runs for lord_death_s after victory locks"; the lords' frame writes it inside the killing hit and it stands
+ * to the tick the ring breaks, when the clock is held 'cleared'). Exact-rules F4 names that kill as Clear:
+ * "When the last boss dies, mark Clear ... Do not queue or open any hand here"; ENEMIES-lords.md l.43: "On
+ * reaching zero in the final phase, lock victory immediately". The keeper's row O3526.
+ */
+function lordDying(state: State): boolean {
+  return state.boss !== null && state.boss.stage === 'dying';
+}
+
+/** Exact-rules F4: hands are drafted only in live play before Clear, and not from the lock of a lord's victory. */
 function drafting(state: State): boolean {
-  return state.run.phase === 'live' && state.clock.held !== 'cleared';
+  return state.run.phase === 'live' && state.clock.held !== 'cleared' && !lordDying(state);
 }
 
 /**
- * Exact-rules F4: from Clear on no hand is owed. The cards own xp.handQueue, so every call of the module made
+ * Exact-rules F4: from Clear on no hand is owed, and from the lock of a lord's victory (`lordDying`). The
+ * cards own xp.handQueue, so every call of the module made
  * from Clear on drops what is still pending in it (the lead's ruling of Dec 2, 2026, 7:06 PM MT), whether or
  * not a gem is settled: a call of gainXp with nothing to add does it too.
  */

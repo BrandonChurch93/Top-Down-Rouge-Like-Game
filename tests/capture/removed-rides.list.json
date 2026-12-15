@@ -19,37 +19,52 @@
     ],
     "judged/la1-1-none-seed-20261202-wide.json": [
       "judged/la1-1-none-seed-20261203-wide.json",
-      "judged/la1-1-none-seed-20261205-wide.json"
+      "judged/la1-1-none-seed-20261204-wide.json"
+    ],
+    "judged/la1-1-none-seed-20261205-wide.json": [
+      "judged/la1-1-none-seed-20261203-wide.json",
+      "judged/la1-1-none-seed-20261204-wide.json"
     ],
     "judged/la1-10-all-seed-20261203-ipad.json": [
       "judged/la1-10-all-seed-20261204-ipad.json"
     ],
     "judged/la1-5-none-seed-20261202-ipad.json": [
-      "judged/la1-5-none-seed-20261204-ipad.json"
+      "judged/la1-5-none-seed-20261205-ipad.json"
     ],
     "judged/la1-5-none-seed-20261202-phone-sideways.json": [
       "judged/la1-5-none-seed-20261205-phone-sideways.json"
     ],
     "judged/la1-5-none-seed-20261202-phone-upright.json": [
       "judged/la1-5-none-seed-20261203-phone-upright.json",
-      "judged/la1-5-none-seed-20261205-phone-upright.json"
+      "judged/la1-5-none-seed-20261204-phone-upright.json"
     ],
     "judged/la1-5-none-seed-20261202-wide.json": [
       "judged/la1-5-none-seed-20261203-wide.json",
-      "judged/la1-5-none-seed-20261205-wide.json"
+      "judged/la1-5-none-seed-20261206-wide.json"
     ],
     "judged/la1-5-none-seed-20261203-ipad.json": [
-      "judged/la1-5-none-seed-20261204-ipad.json"
+      "judged/la1-5-none-seed-20261205-ipad.json"
     ],
     "judged/la1-5-none-seed-20261203-phone-sideways.json": [
       "judged/la1-5-none-seed-20261205-phone-sideways.json"
     ],
+    "judged/la1-5-none-seed-20261204-ipad.json": [
+      "judged/la1-5-none-seed-20261205-ipad.json"
+    ],
+    "judged/la1-5-none-seed-20261205-phone-upright.json": [
+      "judged/la1-5-none-seed-20261203-phone-upright.json",
+      "judged/la1-5-none-seed-20261204-phone-upright.json"
+    ],
+    "judged/la1-5-none-seed-20261205-wide.json": [
+      "judged/la1-5-none-seed-20261203-wide.json",
+      "judged/la1-5-none-seed-20261206-wide.json"
+    ],
     "judged/la1-5-none-seed-20261206-phone-upright.json": [
       "judged/la1-5-none-seed-20261203-phone-upright.json",
-      "judged/la1-5-none-seed-20261205-phone-upright.json"
+      "judged/la1-5-none-seed-20261204-phone-upright.json"
     ],
     "judged/la1-8-none-seed-20261203-ipad.json": [
-      "judged/la1-8-none-seed-20261205-ipad.json"
+      "judged/la1-8-none-seed-20261204-ipad.json"
     ],
     "judged/la1-8-none-seed-20261203-phone-upright.json": [
       "judged/la1-8-none-seed-20261206-phone-upright.json"
@@ -60,8 +75,11 @@
     "judged/la1-8-none-seed-20261204-phone-sideways.json": [
       "judged/la1-8-none-seed-20261205-phone-sideways.json"
     ],
+    "judged/la1-8-none-seed-20261205-ipad.json": [
+      "judged/la1-8-none-seed-20261204-ipad.json"
+    ],
     "judged/la1-8-none-seed-20261207-ipad.json": [
-      "judged/la1-8-none-seed-20261205-ipad.json"
+      "judged/la1-8-none-seed-20261204-ipad.json"
     ],
     "replays/la1-1-none-seed-1.json": [
       "replays/la1-1-none-seed-0.json"
@@ -71,20 +89,6 @@
     ]
   },
   "rows": [
-    {
-      "file": "assets-src/body-common/proof/boss-flash.json",
-      "kind": "record",
-      "rides": [
-        "judged/la1-5-none-seed-20261202-phone-upright.json"
-      ]
-    },
-    {
-      "file": "assets-src/body-common/proof/crowd-edge.json",
-      "kind": "record",
-      "rides": [
-        "judged/la1-5-none-seed-20261202-phone-upright.json"
-      ]
-    },
     {
       "file": "assets-src/body-ice/phial-heaviest.json",
       "kind": "data",
@@ -150,6 +154,7 @@
         "judged/la1-5-none-seed-20261202-wide.json",
         "judged/la1-5-none-seed-20261203-ipad.json",
         "judged/la1-5-none-seed-20261203-phone-sideways.json",
+        "judged/la1-5-none-seed-20261205-wide.json",
         "judged/la1-5-none-seed-20261206-phone-upright.json",
         "judged/la1-8-none-seed-20261203-ipad.json",
         "judged/la1-8-none-seed-20261203-phone-upright.json"
@@ -166,18 +171,14 @@
       "file": "assets-src/body-la1-brigand-crossbowman-tougher/proof/tell-after.json",
       "kind": "record",
       "rides": [
-        "judged/la1-10-all-seed-20261203-ipad.json",
-        "judged/la1-8-none-seed-20261203-ipad.json",
-        "judged/la1-8-none-seed-20261203-phone-upright.json"
+        "judged/la1-8-none-seed-20261205-ipad.json"
       ]
     },
     {
       "file": "assets-src/body-la1-brigand-crossbowman-tougher/tell-now.json",
       "kind": "data",
       "rides": [
-        "judged/la1-10-all-seed-20261203-ipad.json",
-        "judged/la1-8-none-seed-20261203-ipad.json",
-        "judged/la1-8-none-seed-20261203-phone-upright.json"
+        "judged/la1-8-none-seed-20261205-ipad.json"
       ]
     },
     {
@@ -276,6 +277,15 @@
       "rides": [
         "judged/la1-1-none-seed-20261202-phone-upright.json",
         "judged/la1-1-none-seed-20261202-wide.json"
+      ]
+    },
+    {
+      "file": "assets-src/fx-banner/proof/pennant-in-game-c8fa7029.measures.json",
+      "kind": "record",
+      "rides": [
+        "judged/la1-1-none-seed-20261202-phone-upright.json",
+        "judged/la1-1-none-seed-20261202-wide.json",
+        "judged/la1-5-none-seed-20261202-phone-upright.json"
       ]
     },
     {
@@ -583,6 +593,7 @@
         "judged/la1-5-none-seed-20261202-wide.json",
         "judged/la1-5-none-seed-20261203-ipad.json",
         "judged/la1-5-none-seed-20261203-phone-sideways.json",
+        "judged/la1-5-none-seed-20261205-wide.json",
         "judged/la1-5-none-seed-20261206-phone-upright.json",
         "judged/la1-8-none-seed-20261203-ipad.json",
         "judged/la1-8-none-seed-20261203-phone-upright.json"
@@ -727,18 +738,11 @@
       "file": "config/showcase.json",
       "kind": "data",
       "rides": [
-        "judged/la1-1-none-seed-20261202-ipad.json",
-        "judged/la1-1-none-seed-20261202-phone-sideways.json",
-        "judged/la1-1-none-seed-20261202-phone-upright.json",
-        "judged/la1-1-none-seed-20261202-wide.json",
-        "judged/la1-10-all-seed-20261203-ipad.json",
-        "judged/la1-5-none-seed-20261202-phone-upright.json",
-        "judged/la1-5-none-seed-20261202-wide.json",
-        "judged/la1-5-none-seed-20261203-ipad.json",
-        "judged/la1-5-none-seed-20261203-phone-sideways.json",
-        "judged/la1-5-none-seed-20261206-phone-upright.json",
-        "judged/la1-8-none-seed-20261203-ipad.json",
-        "judged/la1-8-none-seed-20261203-phone-upright.json"
+        "judged/la1-1-none-seed-20261205-wide.json",
+        "judged/la1-5-none-seed-20261204-ipad.json",
+        "judged/la1-5-none-seed-20261205-phone-upright.json",
+        "judged/la1-5-none-seed-20261205-wide.json",
+        "judged/la1-8-none-seed-20261205-ipad.json"
       ]
     },
     {
@@ -839,6 +843,13 @@
       ]
     },
     {
+      "file": "src/capture/STORED-ANEW.md",
+      "kind": "record",
+      "rides": [
+        "judged/la1-10-all-seed-20261203-ipad.json"
+      ]
+    },
+    {
       "file": "src/ui/small-bar-part.ts",
       "kind": "tool",
       "rides": [
@@ -910,21 +921,6 @@
       ]
     },
     {
-      "file": "src/world/sheets/dev/strip.mjs",
-      "kind": "tool",
-      "rides": [
-        "judged/la1-1-none-seed-20261202-wide.json"
-      ]
-    },
-    {
-      "file": "src/world/sheets/dev/tells.mjs",
-      "kind": "tool",
-      "rides": [
-        "judged/la1-1-none-seed-20261202-wide.json",
-        "judged/la1-5-none-seed-20261202-wide.json"
-      ]
-    },
-    {
       "file": "tests/app/hand-chain-counter-stored-ride.test.ts",
       "kind": "test",
       "rides": [
@@ -943,28 +939,6 @@
       "kind": "test",
       "rides": [
         "replays/la1-1-none-seed-3.json"
-      ]
-    },
-    {
-      "file": "tests/world/floors/chest-seen-while-it-lies.test.ts",
-      "kind": "test",
-      "rides": [
-        "judged/la1-10-all-seed-20261203-ipad.json"
-      ]
-    },
-    {
-      "file": "tests/world/floors/land1-late-rides-painted.test.ts",
-      "kind": "test",
-      "rides": [
-        "judged/la1-10-all-seed-20261203-ipad.json"
-      ]
-    },
-    {
-      "file": "tests/world/light/light-ride.test.ts",
-      "kind": "test",
-      "rides": [
-        "judged/la1-10-all-seed-20261203-ipad.json",
-        "judged/la1-5-none-seed-20261202-phone-upright.json"
       ]
     },
     {

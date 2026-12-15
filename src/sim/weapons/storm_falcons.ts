@@ -79,7 +79,7 @@ function choose(f: Fire, round: number, aimed: [number, number][]): Enemy | unde
   const taken = (e: Enemy) => aimed.filter((a) => a[0] === round && a[1] === e.id).length;
   // An ordinary foe takes at most w_falcons_max_per_target falcons a round, unless it is the only target (l.769).
   // PICK (BALANCE-weapons.md l.769 says nothing of a round in which every foe in reach has its two): the
-  // dive goes at the strongest again, as it does at an only target.
+  // dive goes at the strongest again, as it does at an only target. To undo: the `?? inReach[0]` of this return.
   return inReach.find((e) => isBig(e, f.state) || taken(e) < num('w_falcons_max_per_target')) ?? inReach[0];
 }
 
@@ -87,7 +87,7 @@ function choose(f: Fire, round: number, aimed: [number, number][]): Enemy | unde
  * A falcon's place on its circle round the knight.
  * PICK (BALANCE-weapons.md l.137, l.766, "Each falcon circles 1.2 L from the knight", give the circle no
  * speed): for the rules a falcon waits at its even share of the circle, counted from the facing; the turning
- * is the picture's. A dive leaves from that place.
+ * is the picture's. A dive leaves from that place. To undo: the angle `a` of `perch`.
  */
 function perch(f: Fire, d: Pick<Dive, 'falcon' | 'count'>): Vec {
   const at = f.state.rider.pos;
@@ -111,7 +111,7 @@ function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flo
     }
     // The flight: at its target's place of each tick.
     // PICK (BALANCE-weapons.md l.137, "flies to the target", says nothing of a target that is gone before the
-    // falcon comes): the dive goes on to where the target last stood and strikes there.
+    // falcon comes): the dive goes on to where the target last stood and strikes there. To undo: end the dive here where `standing(t)` says no.
     const t = f.state.enemies.find((e) => e.id === d.target);
     if (standing(t)) {
       d.tx = t.pos.x;
@@ -134,13 +134,13 @@ function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flo
     if (struckTarget && standing(t)) struckTarget(t);
   }
   // PICK (BALANCE-weapons.md l.137, "strikes for 0.08 s, then returns", gives the return no time): the falcon
-  // is free for its next dive when its strike ends; the way back is the picture's.
+  // is free for its next dive when its strike ends; the way back is the picture's. To undo: the tick this `return false` reads.
   if (f.now >= d.until) return false;
   const inStrike = (b: { pos: Vec; hurtRadius: number }) => inCircle(b, d.x, d.y, d.radius);
   strikeProps(f, inStrike);
   // For a guard: a direct hit from the falcon's place, with no pierce.
   // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying ... body's place at the hit"):
-  // the place the falcon came in from on the tick it struck, as the Longbow's arrow.
+  // the place the falcon came in from on the tick it struck, as the Longbow's arrow. To undo: this `from`.
   const from: Vec = { x: d.fromX, y: d.fromY };
   const struck: Enemy[] = [];
   // Its target first, then the others in its circle, the nearer to its centre first.
@@ -172,7 +172,7 @@ function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flo
   // PICK (BALANCE-weapons.md l.771, "Shock from rank 3"; BALANCE-build.md l.88, a hit never spends the charge
   // it lays): the dive's Shock is laid when its hits and its lightning of this tick have landed, so a dive's
   // own lightning does not spend the dive's charge; a foe the lightning alone hits takes the row's Shock too,
-  // as the Doom Bell's jump does.
+  // as the Doom Bell's jump does. To undo: lay the Shock at each hit of the dive, before its lightning.
   if (d.shock) for (const e of struck) addShock(f, e);
   return true;
 }
@@ -190,7 +190,7 @@ export function flock(f: Fire, spec: Flock): void {
   f.own['birds'] = count;
   // One clock for the flock: a round is one dive of every falcon, the falcon k of count leaving k / count of
   // the dive cooldown into it (l.137, "spread evenly across the dive cooldown"), so each falcon dives once a
-  // cooldown. PICK (BALANCE-weapons.md l.75): the first round starts on the first tick the weapon is carried.
+  // cooldown. PICK (BALANCE-weapons.md l.75): the first round starts on the first tick the weapon is carried. To undo: what `roundAt` is where `f.own` holds none.
   let roundAt = ownNumber(f.own, 'roundAt', f.now);
   let round = ownNumber(f.own, 'round', 0);
   let k = ownNumber(f.own, 'next', 0);
@@ -215,7 +215,7 @@ export function flock(f: Fire, spec: Flock): void {
     const scale = animScale(periodSeconds, num('w_falcons_anim_s'));
     const extra = k >= own;
     // PICK (BALANCE-build.md l.24, Quiver's extras "do not duplicate a ... child effect"): a falcon that
-    // Quiver added calls no lightning, as a bolt Quiver adds to the Doom Bell does not chain.
+    // Quiver added calls no lightning, as a bolt Quiver adds to the Doom Bell does not chain. To undo: the `!extra` of `bolts`.
     const bolts = spec.bolt > 0 && !extra;
     dives.push({
       falcon: k, count, x: f.state.rider.pos.x, y: f.state.rider.pos.y, target: target.id, tx: target.pos.x, ty: target.pos.y,
@@ -260,7 +260,7 @@ export function flock(f: Fire, spec: Flock): void {
     // life), said on every tick from the one the dive begins to the one before its strike opens: a circle
     // of the dive's own strike radius where the strike will open, at the foe as he stands on this tick. No
     // rule reads it and no hit moves (tests/sim/weapons/hits_before.test.ts); no new setting.
-    // PICK (the row names no place for a foe that is gone; l.137 and the PICK of `advance`: the dive goes on
+    // PICK (the row names no place for a foe that is gone; BALANCE-weapons.md l.137 and the PICK of `advance`: the dive goes on
     // to where its target last stood and strikes there): the tell lies at the place the dive keeps for him
     // (tx, ty), where the strike will open. The kept place is read and not written here: while the bird
     // rises it is the foe's place of the dive's first tick, as `advance` leaves it. To undo: this one `show`.
@@ -270,6 +270,45 @@ export function flock(f: Fire, spec: Flock): void {
       show(f, `tell${d.falcon}@${d.born}`, { kind: 'circle', x: foe.x, y: foe.y, r: d.radius }, { from: d.born, until: f.now, phase: 'tell' });
     }
   }
+  // THE BIRDS THAT WAIT (the keeper's row O2951, its first thing; the lead's wb127 of Dec 13, 2026, 2:25 AM MT:
+  // "the birds are drawn by nothing today"). For the scene: on every tick the flock is carried, one shape for
+  // each bird that is not in a dive, a circle at its perch (`perch`, above: the place a dive's rise begins at;
+  // the turning is the picture's), in the phase `armed` (src/sim/contract/types.ts, WeaponShape.phase,
+  // "'armed' while it waits"), from the tick the bird joined or came back, until the tick it is said on (its
+  // wait's end is not known ahead, as the couched lane of unbroken_charge.ts says it). A bird in a dive has
+  // none, from the tick its dive is born to the tick before it is back. One rule that is not the weapons'
+  // reads the shapes' list (src/sim/contract/README.md, row W1: the pop of Fae Glamour) and asks `shapeHits`
+  // of each shape; `shapeHits` says false of a shape that is not `live` (shape_hits.ts), so a bird that
+  // waits pops nothing, and no hit moves by it (tests/sim/weapons/hits_before.test.ts;
+  // falcons_perch_shape.test.ts, clause 9).
+  // PICK (game-plan/BALANCE-weapons.md l.137, l.766, l.782 and game-plan/SOUND.md l.317 say that the falcons
+  // circle the knight all the time the weapon is carried, and name no shape for a bird that waits): the shape
+  // is this circle, its radius the strike circle as the weapon sizes it (l.768, the one radius of a bird the
+  // data holds; the dive's own shapes carry it), read by floor reader 9 as a working pick. To undo: this
+  // block, and the words `perched` and `perchedOf` of the flock's timers.
+  // PICK (the plan and the contract name no word by which a picture knows a bird's share of the round free of
+  // the knight's facing; the effects' painter's ask of Dec 13, 2026, 2:28 AM MT): the shape's word of which
+  // shape it is (WeaponShape.what, "the weapon's own word, the same on every tick the shape is listed") says
+  // the bird's number among the flock, from nought, and the flock's count: `perch <number> of <count>`. When
+  // the count changes every waiting shape is a new one from that tick, so no shape changes its word. To
+  // undo: say `perch` alone, and take `perchedOf` away.
+  const perched = ownList<number>(f.own, 'perched');
+  if (ownNumber(f.own, 'perchedOf', count) !== count) perched.length = 0;
+  f.own['perchedOf'] = count;
+  const waitRadius = sized(f, num('w_falcons_strike_radius_L'));
+  for (let i = 0; i < count; i++) {
+    if (kept.some((d) => d.falcon === i)) {
+      perched[i] = -1;
+      continue;
+    }
+    const since = (perched[i] ?? -1) < 0 ? f.now : perched[i]!;
+    perched[i] = since;
+    const p = perch(f, { falcon: i, count });
+    show(f, `perch${i}of${count}@${since}`, { kind: 'circle', x: p.x, y: p.y, r: waitRadius }, {
+      from: since, until: f.now, phase: 'armed', what: `perch ${i} of ${count}`,
+    });
+  }
+  perched.length = count;
   f.own['dives'] = kept as Json;
   f.own['quiver'] = quiver;
   f.own['aimed'] = aimed;

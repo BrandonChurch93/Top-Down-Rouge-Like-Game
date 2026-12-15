@@ -6,6 +6,8 @@ import { boughtOf } from './bought';
 import { CODE_DEED, CODE_SCREEN, codeRead, laidIn } from './code-in';
 import { keepKeys, keptKeys } from './keys-kept';
 import { loanAt } from '../sim/cards/index';
+import { toolTold } from '../sim/cards/told';
+import type { ToolWord } from '../sim/cards/told';
 import { mix32 } from '../core/rng';
 import { capRow } from '../core/window';
 import type { WindowSpec } from '../core/window';
@@ -34,6 +36,8 @@ import type { ScreenNow } from '../ui/flow';
 import { keptEndsAt, keptWorthSaying } from '../ui/kept-notice';
 import { gotAwayOf, ruleMetAt } from '../ui/run-moments';
 import type { RunUiFacts } from '../ui/run-moments';
+import { keptOf, settledBetween } from '../ui/binders/g2/settled';
+import type { SettledUi } from '../ui/binders/g2/settled';
 import { barKindAhead, barMemoAtStart, barOwedNow, layView, viewInputOf, windowView } from '../ui/hud-top';
 import type { BarKind, BarMemo } from '../ui/hud-top';
 import { changeAsksPause, layoutWindow, layoutWindowAs, textScales } from '../ui/window-rule';
@@ -42,7 +46,7 @@ import { pctOf } from '../ui/chest-extras';
 import type { FormsState } from './forms';
 import type { WindowLayout } from '../ui/window-rule';
 import { windowRestS, windowSideChangeShare } from './open';
-import { buildModules, createSim, frame, frameRules, resumeSim } from './rules';
+import { buildModules, createSim, frame, frameRules, resumeRide, resumeSim } from './rules';
 import type { FrameRules, Sim } from './rules';
 import { SoundSession } from '../sound/session';
 import { GOLD_LOST, createAppSounds, roleOn, watchApp } from './sound-signals';
@@ -646,6 +650,8 @@ const BACKGROUND = 'background';
 /** A card of the open hand as a control names it, by its visible position; and what every tool's control begins with. */
 const HAND_CARD = /^card:(\d+)$/;
 const HAND_TOOL = 'run.card.tool_';
+/** The word the rules tell of a tool that can act (src/sim/cards/told.ts `ToolWord`); every other word is a dim tool's. */
+const TOOL_READY: ToolWord = 'ready';
 /** The player's setting that governs a focus lost while the page is still seen (GAME-PLAN-settings.md l.56). */
 const PAUSE_ON_FOCUS_LOSS = 'pause_on_focus_loss';
 /** The save's word for a Take over asked of this page (src/app/save/saves.ts, ClaimEvent), and the rules' word for Pause's checkpoint. */
@@ -1590,18 +1596,26 @@ export function createCore(options: CoreOptions): Core {
   /**
    * The saved ride is the ride on hand (l.125, H4: "Resume restores the saved wave clock, health, build,
    * position, facing, XP and gold; no offline simulation"): the state the store holds, read anew and so this
-   * page's own, wrapped by the rules' own door (src/sim/loop/sim.ts `resumeSim`: no module's init runs and
-   * nothing is drawn). No ride is counted and none begun in the save: the ride under way there is this one, and
-   * its checkpoints are the profile's again. What the page tells first: the window as it stands, and a stick
-   * and a facing at rest (l.195, I6: "always clear stale input"). NOT DONE here, the rules' own: what H4 asks
-   * of the world at the first live step (the saved bodies at the screen's edge, a boss's warning played again).
+   * page's own, wrapped by the rules' own door of a take-up from the store (OWED O158, the app's clause; src/
+   * sim/loop/sim.ts `resumeRide`: "FOR WHOM: the app, for a take-up from the store alone."). No module's init
+   * runs. What H4 asks of the world at a take-up (the saved bodies at the screen's edge, a boss's warning
+   * played again) is the rules' own and no line of it is here: that door calls each module's own clause
+   * (`resumed`) before the first step. This is the ONE call of that door in the app: a Pause closed in one
+   * sitting sends the rules their own `resume` and takes nothing up from the store.
+   * PICK (the lead's ruling pr352 (3) of Dec 14, 2026, names the take-up alone; no line names the two other
+   * reads of the store): `openResult` (a ride that is over, where that door lays nothing either) and
+   * `settleKept` (a kept ride ended at an Abandon, never ridden on) are no take-up and keep `resumeSim`, as
+   * they stood. Undo: the door's name at either call.
+   * No ride is counted and none begun in the save: the ride under way there is this one, and its checkpoints
+   * are the profile's again. What the page tells first: the window as it stands, and a stick and a facing at
+   * rest (l.195, I6: "always clear stale input").
    */
   function takeUp(): void {
     if (saves === null || readsOnly()) return;
     const read = saves.run();
     if (read.kind !== 'ready') return;
     let taken: Sim;
-    try { taken = resumeSim(read.state, modules(), { data }); } catch { return; }
+    try { taken = resumeRide(read.state, modules(), { data }); } catch { return; }
     const { start, seed, capRow } = read.state.meta;
     begin(start, seed, capRow.name, undefined, taken);
     // The kills of before the ride was left (OWED O354): the count its record holds.
@@ -2231,23 +2245,13 @@ export function createCore(options: CoreOptions): Core {
   /** The Settings' view: every value the store holds, what the device asks of motion, and the save's trouble as it stands now (the Save status row says it; O2771). */
   const settingsView = (): SettingsView & SaveScopeView => ({ ...settingsViewOf(store.settings(), { values: {}, calm: deviceCalm }), save: troubleNow(), scope: scopeNow() });
   /**
-   * Reduce Motion, while active, "defaults `flashing` to `reduced` (if player had `on`; keeps `off` if player chose
-   * `off`)" (game-plan/GAME-PLAN-settings.md l.94).
-   * PICK (the same line; it does not say what Flashing is when Reduce Motion ends, nor whether the player may
-   * set it on again meanwhile): the value itself is set once, when Reduce Motion becomes active, and is the
-   * player's to change after; it is not set back when Reduce Motion ends.
-   */
-  let calmWas = false;
-  function calmFlashing(): void {
-    const calm = optionsNow().reduceMotion, row = settingRow(FLASHING);
-    if (calm && !calmWas && row !== null && row.kind === 'choice' && choiceAt(row, store.setting(FLASHING)) === 0) store.setSetting(FLASHING, row.choices[1]!);
-    calmWas = calm;
-  }
-  calmFlashing();
-  /**
    * The word of `flashing` for the scene (the lead's order of Dec 3, 2026, 12:10 PM MT; game-plan/GAME-PLAN-settings.md
    * l.36, l.96; agreed with the scene agent, 12:14 PM MT: "the player's own of on/reduced/off, but reduced while
    * Reduce Motion is active and the player's is not off"). The words are the row's own choices, in the plan's order.
+   * RULED (the lead's fr7q of Dec 10, 2026, 8:51 PM MT, row O2936: "the saved choice returns when Reduce Motion
+   * ends"): the store keeps the player's own choice throughout and nothing is written to it when Reduce Motion
+   * begins or ends; the scene is told the reduced word here meanwhile, and the row shows it
+   * (src/ui/binders/settings.ts, `FLASH`).
    */
   function flashingWord(): string {
     const own = String(store.setting(FLASHING)), row = settingRow(FLASHING);
@@ -2257,7 +2261,6 @@ export function createCore(options: CoreOptions): Core {
   /** One value of the Settings set: the Text size by its own road (a run that stands is told), the others in the store. */
   function setSetting(name: string, value: string | number): void {
     if (name === TEXT_SIZE) core.setTextSize(Number(value)); else store.setSetting(name, value);
-    calmFlashing();
   }
 
   /** The moments of the Settings this window's family has a layout of. */
@@ -2666,15 +2669,24 @@ export function createCore(options: CoreOptions): Core {
         return send({ type: 'pick', position });
       }
       const c = state.charges;
+      // A DIM TOOL TAKES NO PRESS (row O3225; game-plan/SCREENS-run.md l.1049: "dimmed tools ignore input";
+      // game-plan/GAME-PLAN-exact-rules.md l.33, C1: "On a fallback-only hand show all four dimmed, leave counts
+      // unchanged, and require a fallback pick"). Hold and Banish open their pick step where the rules' door
+      // tells them ready and nowhere else (src/sim/cards/told.ts `toolTold`): the screen dims a tool by the same
+      // word (src/ui/binders/level_up.ts), so the step opens exactly where the tool is not dim. A charge spent
+      // is told there too (`used`), so no charge is asked here. Before, a charge left was all that was asked,
+      // and on a hand of supplies alone the dim tool opened a step in which no card could be chosen.
+      // NOT TOUCHED: Reroll and Skip, which open no step (the rules drop them where they tell no `ready`).
+      const told = toolTold(state, overlay);
       switch (control) {
         case 'run.card.tool_reroll': return ui.handMode === 'pick' && c.reroll > 0 ? send({ type: 'reroll' }) : 'none';
         case 'run.card.tool_hold':
           if (ui.handMode === 'hold') { ui.handMode = 'pick'; return 'screen'; }
-          if (ui.handMode === 'pick' && c.hold > 0) { ui.handMode = 'hold'; return 'screen'; }
+          if (ui.handMode === 'pick' && told.hold === 'ready') { ui.handMode = 'hold'; return 'screen'; }
           return 'none';
         case 'run.card.tool_banish':
           if (ui.handMode === 'banish') { ui.handMode = 'pick'; return 'screen'; }
-          if (ui.handMode === 'pick' && c.banish > 0) { ui.handMode = 'banish'; return 'screen'; }
+          if (ui.handMode === 'pick' && told.banish === 'ready') { ui.handMode = 'banish'; return 'screen'; }
           return 'none';
         case 'run.card.tool_skip': return ui.handMode === 'pick' ? send({ type: 'skip' }) : 'none';
         default: return 'none';
@@ -3267,7 +3279,19 @@ export function createCore(options: CoreOptions): Core {
    * THE FINGER'S REST ON THE OPEN HAND (`Core.handRest`; kit/addenda/037, rule 4): what the finger landed on
    * and the page steps it has rested since. Null: no finger rests.
    */
-  let resting: { on: { card: number } | { tool: string }; steps: number; read: boolean; bare: boolean } | null = null;
+  let resting: { on: { card: number } | { tool: string }; steps: number; read: boolean; bare: boolean; word: string | null; again: boolean } | null = null;
+  /**
+   * A TAP ON A DIMMED TOOL OPENS ITS REASON (the lead's pr248 (3) of Dec 13, 2026, 12:37 AM MT: "a tap on a
+   * DIMMED tool opens its reason too, since a dimmed tool takes no other input (SCREENS-run.md l.1049, LR493: on
+   * a tap or on focus). Keys and controller: on focus."; kit/addenda/037, rule 5: "their reason on demand"): the
+   * tool whose words a tap has opened, by its name in the layout, and the number of the hand that held it. The
+   * words are the fact of the finger's rest (`RunFacts.handDetail`), so the caption is the one a rest lays.
+   * PICK (the ruling names no end of the reason; SCREENS-run.md l.1049 calls it "a tooltip"): it stands until
+   * a finger lands on the hand again (a second tap on the same tool closes it), until a focus comes to a control
+   * of the hand, or until its hand no longer stands open to a finger. To undo an end: its line at `handRest`,
+   * `handLift`, `handFocus` or `restStep`. Null: none is open. A `let` of this closure: in no model, in no save.
+   */
+  let tipped: { tool: string; hand: number } | null = null;
   /**
    * THE VERY NEXT ACT IS A FINGER'S TAP ON A CARD (the lead's cm192 and cm194 on RULES.md l.87, ruling 10; the
    * scaffold builder's yes of Dec 10, 2026, 9:08 PM MT): set by the lift of a tap that landed on a card
@@ -3297,6 +3321,19 @@ export function createCore(options: CoreOptions): Core {
     const overlay = state.run.overlay;
     if (overlay === null || overlay.kind !== 'hand' || overlay.banishAsk !== null) return false;
     return !handShut() && state.run.gateTick >= overlay.inputFrom;
+  }
+  /**
+   * Whether the fact of the focus may stand: the hand's own screen stands and its moment is at rest, whether or
+   * not the rules' guard holds a press off yet (game-plan/GAME-PLAN-settings.md l.58, `card_input_delay_s`:
+   * "Focus still moves during the guard"). `restable` without its last clause: a finger's rest waits for the
+   * guard, the focus does not. The lead's sa123 (3) of Dec 12, 2026: the pick that took the strip away inside
+   * the guard is undone, so the strip of a focus stands from the moment's rest, and stands again at once
+   * after Resume closes a Pause over the hand, where the guard is written anew (exact-rules l.123, H3).
+   */
+  function focusable(state: State | null): state is State {
+    if (state === null || state.run.end !== null || state.run.pause !== null || ui.controllerLost || playback) return false;
+    const overlay = state.run.overlay;
+    return overlay !== null && overlay.kind === 'hand' && overlay.banishAsk === null && !handShut();
   }
   /** What a control of the hand is to the detail on demand: a card by its visible position, a tool by its name in the layout; null for any other. */
   function handOn(control: { id: string; name: string }): { card: number } | { tool: string } | null {
@@ -3423,11 +3460,16 @@ export function createCore(options: CoreOptions): Core {
   }
   /**
    * PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, "wherever a card or a tool has the focus",
-   * names no part of the moment): the fact of the focus stands where the finger's may, while the hand takes a
-   * press (`restable`), so the strip comes with the gate and goes with the choice.
+   * names no part of the moment): the fact of the focus stands while the hand's moment is at rest
+   * (`focusable`), inside the rules' guard too, so the strip comes with the rest and goes with the choice.
+   * To undo: `restable` in the place of `focusable`, here and in `restStep`.
    */
   function handFocus(control: { id: string; name: string } | null): void {
-    const on = control === null || !restable(sim === null ? null : sim.state) ? null : handOn(control);
+    const on = control === null || !focusable(sim === null ? null : sim.state) ? null : handOn(control);
+    // A focus come to a control of the hand closes the reason a tap had opened (`tipped`): its own words stand.
+    // The page tells the focus at every picture, so only a focus that was not there before counts.
+    const before = ui.handFocus ?? null;
+    if (tipped !== null && on !== null && (before === null || JSON.stringify(before) !== JSON.stringify(on))) { tipped = null; if (resting === null) ui.handDetail = null; }
     // Ruling 10: "with a controller or keys, moving the focus opens". The mouse's focus is a focus (rule 4 above).
     const moves = on !== null && 'card' in on && (ui.handOpen ?? null) !== null && ui.handOpen !== on.card;
     // THE MIXED ORDER (`mixed`): the focus that comes to another choice than the one a finger opened shows it,
@@ -3452,7 +3494,12 @@ export function createCore(options: CoreOptions): Core {
   function restStep(): void {
     const open = restable(sim === null ? null : sim.state);
     // The focus's fact goes with the hand, untold.
-    if (!open && (ui.handFocus ?? null) !== null) ui.handFocus = null;
+    if (!focusable(sim === null ? null : sim.state) && (ui.handFocus ?? null) !== null) ui.handFocus = null;
+    // A reason a tap opened goes with the hand that held it.
+    if (tipped !== null) {
+      const overlay = !open || sim === null ? null : sim.state.run.overlay;
+      if (overlay === null || overlay.kind !== 'hand' || overlay.handNo !== tipped.hand) { tipped = null; if (resting === null) ui.handDetail = null; }
+    }
     if (resting === null) return;
     if (!open) { resting = null; ui.handDetail = null; return; }
     resting.steps += 1;
@@ -3464,8 +3511,9 @@ export function createCore(options: CoreOptions): Core {
    * too acts at the lift of a tap and never by a long press.
    */
   function handRest(control: { id: string; name: string }): boolean {
-    // A finger that lands anew ends the rest of the one before it.
-    if (resting !== null) { resting = null; ui.handDetail = null; }
+    // A finger that lands anew ends the rest of the one before it, and the reason a tap had opened (`tipped`).
+    const was = tipped;
+    if (resting !== null || tipped !== null) { resting = null; tipped = null; ui.handDetail = null; }
     if (!restable(sim === null ? null : sim.state)) return false;
     const on = handOn(control);
     if (on === null) return false;
@@ -3474,7 +3522,7 @@ export function createCore(options: CoreOptions): Core {
     // long press chooses nothing. PICK (addendum 037 rule 4 names "the sheet over the card"; the look's RULES.md
     // l.23 calls this one a pane, and it says the whole card already): no sheet is laid for a rest on it. To
     // undo: `bare` out, and the sheet is laid over the pane's row.
-    resting = { on, steps: 0, read: false, bare: control.name === PANE };
+    resting = { on, steps: 0, read: false, bare: control.name === PANE, word: 'tool' in on ? control.id.slice(HAND_TOOL.length) : null, again: was !== null && 'tool' in on && on.tool === was.tool };
     return true;
   }
   /**
@@ -3492,8 +3540,15 @@ export function createCore(options: CoreOptions): Core {
     const read = resting.read;
     // The lift of a tap on a card: the act that follows is the finger's (`tapped`).
     tapped = !read && 'card' in resting.on;
+    const { on, word, again } = resting;
     resting = null;
     ui.handDetail = null;
+    // The lift of a tap on a tool the rules tell dim: its words open (`tipped`), unless this tap closes them.
+    const state = sim === null ? null : sim.state;
+    if (!read && !again && word !== null && 'tool' in on && restable(state) && state.run.overlay !== null && state.run.overlay.kind === 'hand') {
+      const told = toolTold(state, state.run.overlay) as unknown as Record<string, string>;
+      if (told[word] !== undefined && told[word] !== TOOL_READY) { tipped = { tool: on.tool, hand: state.run.overlay.handNo }; ui.handDetail = on; }
+    }
     return read ? 'read' : 'tap';
   }
 
@@ -3694,7 +3749,11 @@ export function createCore(options: CoreOptions): Core {
     // it go before the save's pass is written, so the store never holds it; a saved ride abandoned (`settleKept`)
     // hands none, and so does a core not given the word (CoreOptions.resultLeftOpen): its ride's record goes with
     // the settlement, as before.
-    void saves.settle({ ...end, ...(options.resultLeftOpen === true ? { state } : {}), also: (draft, receipt) => { end.also?.(draft, receipt); settledRun = receipt.run_id; } });
+    // OWED O1789 (GAME-PLAN-systems.md l.531, a deed's count "as a line on Results when it moves"): what this
+    // settlement moved is told apart of the account before its writes and after them, and laid on the ride's
+    // view for the Results (src/ui/binders/g2/settled.ts). PICK (no line asks it of a page with no save, the
+    // block above, nor of a page loaded anew on an ended ride): neither says a line. To undo: the two takes here.
+    void saves.settle({ ...end, ...(options.resultLeftOpen === true ? { state } : {}), also: (draft, receipt) => { const before = keptOf(draft); end.also?.(draft, receipt); settledRun = receipt.run_id; (ui as SettledUi).settled = settledBetween(before, keptOf(draft)); } });
   }
 
   function afterEnd(route: string, banked: number): void {
@@ -3896,9 +3955,9 @@ export function createCore(options: CoreOptions): Core {
       if (sim !== null && sim.state.run.end === null && !halted) held.push(viewInput());
     },
     options: () => optionsNow(),
-    setReduceMotion(word) { store.setReduceMotionWord(word); calmFlashing(); },
+    setReduceMotion(word) { store.setReduceMotionWord(word); },
     setQuickChests(on) { store.setQuickChests(on); },
-    setDeviceReduceMotion(on) { deviceCalm = on; calmFlashing(); },
+    setDeviceReduceMotion(on) { deviceCalm = on; },
     flashing: () => flashingWord(),
     startRun(start, seed, capRow, buildCommit) { begin(start, seed, capRow, buildCommit); },
     rideAt(level, keptAlive = false) { ride(false, { type: DEED.ride, level, ...firstRideStart(data).loadout }, keptAlive); },
@@ -4019,6 +4078,18 @@ export function createCore(options: CoreOptions): Core {
     exported(made) {
       // On the view of a save this build cannot read the copy of what could be read is said on the view (`answered`).
       if (made && menu.id === RECOVERY && saves !== null && saves.readableExport() !== null) answered = RECOVERY_ANSWER.made;
+      // OVER A PAUSED RIDE (GAME-PLAN-settings.md l.68: Export is "Allowed from Title, Main and Pause"; rulings/LR508.md
+      // (g) and (h); floor reader 3's failing test, tests/app/export-tip-over-pause.test.ts): the line stands on the
+      // paused group's own form with the tip, where the Save group shown is the paused one and the family holds
+      // that form (the planning's name, or the build's with its mark). Nowhere else: a family without it and a
+      // save under a trouble's banner copy and say nothing, as before, and the form outside a run is never shown
+      // over a ride (Import and Delete would go live there).
+      if (made && menu.id === SETTINGS && aside) {
+        const paused = `${SETTINGS_SAVE.slice(GROUP.length)}${FROM_PAUSE}`;
+        const form = formOfSave({ kept: true, copied: true, paused: true }, settingsHeld());
+        if (troubleNow() === undefined && menu.moment === paused && menu.moment === settingsMoment(SETTINGS_SAVE) && form !== null) menu = at(SETTINGS, form);
+        return;
+      }
       if (!made || menu.id !== SETTINGS || aside) return;
       // The line stands on the Save group as it is shown outside a run: the form composed with the tip for how
       // the save stands (the second screens' helper's forms hold the line of no ride, a banner and the tip

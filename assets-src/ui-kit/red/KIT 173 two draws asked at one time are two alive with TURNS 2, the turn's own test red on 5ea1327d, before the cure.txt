@@ -1,0 +1,47 @@
+KIT 173. THE RED BEFORE THE CURE (the keeper's row O3308; the lead's pr136, pr137 and kt85 of Dec 12, 2026).
+Written Dec 12, 2026, 12:44 AM MT (clock read).
+ON: 5ea1327dc99849ddc46837fcdd8e8146b4772796 with ONE file changed and not yet committed: tests/world/kit/ui_kit.stills_turn.test.ts,
+a test more in it ("two draws asked at one time are never two alive"). tests/world/kit/stills_turn.mjs as it stood: TURNS = 2.
+RUN: npx vitest run tests/world/kit/ui_kit.stills_turn.test.ts, alone on the seat (stills 0, vitest 0, chrome 0 before it).
+WHAT IT SAYS: two draws asked at once by Promise.all, each taking its turn by the seat's own number, were both alive at one time.
+No browser and no picture in this test: what a run does while it holds its turn stands in as a sleep.
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.stills_turn.test.ts (5 tests | 1 failed) 207ms
+   ❯ the stills tool takes its turn: no more runs of it at one time than the named number (5)
+     ✓ names a whole number of turns, at least one, and a folder of its own under out/work 2ms
+     ✓ gives as many turns as it names and no more: the next run waits, and goes when one is given back 67ms
+     × two draws asked at one time are never two alive: the second goes when the first has ended (O3308) 68ms
+     ✓ a turn whose holder is gone is free, and a turn whose holder lives is not taken from it 67ms
+     ✓ the tool takes its turn before it serves the page or opens a browser 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.stills_turn.test.ts > the stills tool takes its turn: no more runs of it at one time than the named number > two draws asked at one time are never two alive: the second goes when the first has ended (O3308)
+AssertionError: two runs of the stills tool were alive at one time: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/world/kit/ui_kit.stills_turn.test.ts:90:72
+     88|     };
+     89|     await Promise.all(PAIR.map(draw));
+     90|     expect(most, 'two runs of the stills tool were alive at one time')…
+       |                                                                        ^
+     91|     expect([...ends].sort()).toEqual(PAIR);
+     92|     expect(readdirSync(dir)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  07:44:17
+   Duration  600ms (tests 60%, transform 16%, setup 15%, import 7%, worker 1%)
+
+EXIT 1

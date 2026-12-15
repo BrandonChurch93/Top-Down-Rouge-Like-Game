@@ -28,8 +28,21 @@
 //  1. THE RIDE BITES: the bare marker lies over the bar of a body whose arrow is laid, on steps of the ride.
 //  2. THE CLEARED MARKER meets the bar of no such body, stays in the window, goes to the field's side alone (up
 //     over a bar of the window's lower half, down under one of its upper half), lies over no part of the HUD's
-//     top that the bare marker did not lie over, and is where the bare marker is wherever that met no
-//     such bar.
+//     top that the bare marker did not lie over, and is where the bare marker is wherever the marker met no
+//     such bar ON ITS WAY: neither where the bare one ends, nor anywhere between where the marker first lay
+//     and that end.
+//     WHY "ON ITS WAY" (Dec 12, 2026, the rehearsal on the ninth round's cut, the capture builder's three
+//     steps of judged/la1-1-none-seed-20261203-phone-upright.json, steps 33869, 33906 and 33907, by the
+//     prober's mail of 10:18 PM MT): the elite's arrow first lay over five parts of the HUD's top AND over its
+//     own body's bar. Cleared of the top alone it ended under the top and missed the bar by less than the
+//     inset; cleared of both in the one pass (src/ui/edge-marker.ts `clearOfHud`: "each pass goes under every
+//     part the box lies over") it ended at the bar's foot plus the inset, 4 to 12 px lower, never sideways.
+//     The page did what its rule says; the clause, which asked the bare arrow's END place alone, called that
+//     moved for nothing. It asks the way now. A marker that met a bar on its way alone is asked what one that
+//     met it at its end is asked (the lead's pr238 (b) of Dec 12, 2026, 10:46 PM MT): up over a bar of the
+//     lower half, down under one of the upper half, never sideways. THE JUDGING of one marker-step is
+//     tests/app/marker-step.ts `judgeStep`, asked with made boxes in tests/app/marker-step.test.ts: no stored
+//     ride on the app builder's head takes the way alone (0 marker-steps in five rides).
 // AND THE PAGE'S OWN SOURCE (as tests/app/stilled-view.test.ts reads it): src/app/game.ts hands clearOfHud the
 // parts of smallBarParts. The page runs in a browser alone; what a test of Node holds of it is its lines, read.
 // SAID AND NOT HELD (a measure for the hand-in): the steps on which an arrow lies over the bar of ANOTHER elite
@@ -62,6 +75,7 @@ import { drop, hold } from '../../src/world/sheets/pack';
 import type { PackJson } from '../../src/world/sheets/pack';
 import { READS_FILES_MS, ridePatience } from '../ui/fit/patience';
 import { layoutFile, windowOf } from './helpers';
+import { judgeStep, meets } from './marker-step';
 
 const PER_CENT = 100;
 /** The screen of the boss's bar, by the page's own word (src/app/game.ts, `barShown`; src/ui/hud-top.ts). */
@@ -90,7 +104,6 @@ const rectOf = (el: LayoutElement, lay: WindowLayout): Rect => {
   const [x, y, width, height] = el.box as [number, number, number, number];
   return pinnedRect(lay, { x, y, width, height }, el.pin as Pin);
 };
-const meets = (a: Rect, b: Rect): boolean => Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x) > 0 && Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y) > 0;
 const inWindow = (r: Rect, lay: WindowLayout): boolean => r.x >= 0 && r.y >= 0 && r.x + r.width <= lay.widthPx && r.y + r.height <= lay.heightPx;
 /** The scene's doors, where the model has them (read through a cast: this test stands on a head before the doors and on one after). */
 type Doors = { listedBars?(): readonly ListedBar[]; pictureCamera?(): Shown | null };
@@ -104,6 +117,8 @@ interface Told {
   laidByKind: Record<string, number>;
   /** The cleared marker: over such a bar, out of the window where the bare one was in it (and, said, out where the bare one was out too), over a part of the HUD's top the bare one was clear of, moved another way than to the field's side, moved where the bare one met no such bar. */
   stillMet: number; out: number; outBefore: number; onTop: number; wrongWay: number; movedForNothing: number;
+  /** Said: the bare marker's end met no such bar, and the marker met one between where it first lay and that end. */
+  metOnWay: number;
   /** The bare marker over bars of the lower half alone (it goes up), of the upper half alone (it goes down), of both; the farthest it went, in px. */
   metFoot: number; metTop: number; metBoth: number; mostPx: number;
   /** Said and not held: the bare marker over the bar of another elite who stands in sight, and the cleared marker over it. */
@@ -126,7 +141,7 @@ function played(window: string, ride: Stored): Told {
   const track = frameInfo(HEALTH_FRAMES.track);
   const unitL = settingNumber(FIELD_UNIT_SETTING);
   const chest = chestMarkerForm(layoutFile(CHEST_SOURCE.id, CHEST_SOURCE.moment, lay.family));
-  const told: Told = { steps: 0, withElite: 0, withMarker: 0, met: 0, metBySide: {}, metByBody: {}, metByKind: {}, laidByKind: {}, stillMet: 0, out: 0, outBefore: 0, onTop: 0, wrongWay: 0, movedForNothing: 0, metFoot: 0, metTop: 0, metBoth: 0, mostPx: 0, overOther: 0, overOtherCleared: 0, withBoss: 0, bossNamed: 0, doors: typeof doors.listedBars === 'function' && typeof doors.pictureCamera === 'function', sameData: core.replay()?.dataHash === ride.dataHash, ended: '' };
+  const told: Told = { steps: 0, withElite: 0, withMarker: 0, met: 0, metBySide: {}, metByBody: {}, metByKind: {}, laidByKind: {}, stillMet: 0, out: 0, outBefore: 0, onTop: 0, wrongWay: 0, movedForNothing: 0, metOnWay: 0, metFoot: 0, metTop: 0, metBoth: 0, mostPx: 0, overOther: 0, overOtherCleared: 0, withBoss: 0, bossNamed: 0, doors: typeof doors.listedBars === 'function' && typeof doors.pictureCamera === 'function', sameData: core.replay()?.dataHash === ride.dataHash, ended: '' };
   for (let n = 0; n < ride.steps; n++) {
     if (!core.step()) break;
     told.steps++;
@@ -175,25 +190,27 @@ function played(window: string, ride: Stored): Told {
       const now = rectOf(cleared[i]!, lay);
       const kind = marker.name.slice(0, marker.name.lastIndexOf(','));
       told.laidByKind[kind] = (told.laidByKind[kind] ?? 0) + 1;
-      const over = own.filter((b) => meets(was, b.rect));
       if (others.some((b) => meets(was, b))) told.overOther++;
       if (others.some((b) => meets(now, b))) told.overOtherCleared++;
       if (own.some((b) => meets(now, b.rect))) told.stillMet++;
       if (!inWindow(now, lay)) { if (inWindow(was, lay)) told.out++; else told.outBefore++; }
       if (tops.some((t) => meets(now, t)) && !tops.some((t) => meets(was, t))) told.onTop++;
-      if (over.length === 0) { if (now.x !== was.x || now.y !== was.y) told.movedForNothing++; return; }
+      // THE STEP JUDGED (tests/app/marker-step.ts, asked with made boxes in tests/app/marker-step.test.ts): from
+      // where the mark first lay, where the bare marker ends and where the cleared one ends.
+      const judged = judgeStep(rectOf(more[i]!, lay), was, now, own);
+      told.wrongWay += judged.wrongWay;
+      told.mostPx = Math.max(told.mostPx, judged.px);
+      if (judged.movedForNothing) told.movedForNothing++;
+      if (judged.met === 'way') told.metOnWay++;
+      if (judged.met !== 'end') return;
       told.met++;
       told.metByKind[kind] = (told.metByKind[kind] ?? 0) + 1;
       const side = marker.name.slice(marker.name.lastIndexOf(' ') + 1);
       told.metBySide[side] = (told.metBySide[side] ?? 0) + 1;
-      for (const b of over) { const body = state.enemies.find((e) => e.id === b.id)?.body ?? 'no body'; told.metByBody[body] = (told.metByBody[body] ?? 0) + 1; }
-      // Over a bar of the lower half the marker goes up; under a bar of the upper half, down; never sideways.
-      const feet = over.filter((b) => b.foot).length;
-      if (feet === over.length) { told.metFoot++; if (!(now.y < was.y)) told.wrongWay++; }
-      else if (feet === 0) { told.metTop++; if (!(now.y > was.y)) told.wrongWay++; }
+      for (const b of judged.over) { const body = state.enemies.find((e) => e.id === b.id)?.body ?? 'no body'; told.metByBody[body] = (told.metByBody[body] ?? 0) + 1; }
+      if (judged.half === 'foot') told.metFoot++;
+      else if (judged.half === 'top') told.metTop++;
       else told.metBoth++;
-      if (now.x !== was.x) told.wrongWay++;
-      told.mostPx = Math.max(told.mostPx, Math.abs(was.y - now.y));
     });
   }
   told.ended = core.screen().id;
@@ -216,7 +233,7 @@ describe('an elite\'s arrow and the small bars of the bodies whose arrow is laid
     expect(told.out, 'marker-steps the cleared arrow leaves the window').toBe(0);
     expect(told.onTop, 'marker-steps the cleared arrow lies over a part of the HUD\'s top that the bare arrow was clear of').toBe(0);
     expect(told.wrongWay, 'marker-steps the cleared arrow went another way than up over a bar of the lower half or down under a bar of the upper half').toBe(0);
-    expect(told.movedForNothing, 'marker-steps the cleared arrow was moved where the bare one met no such bar').toBe(0);
+    expect(told.movedForNothing, 'marker-steps the cleared arrow was moved where the marker met no such bar on its way').toBe(0);
   };
 
   for (const { window, rides } of RIDES) {

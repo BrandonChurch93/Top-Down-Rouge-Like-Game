@@ -34,7 +34,9 @@
 //   l.84, "0.10 s": a Hook that came to its recovery had that many steps of strike, as its act said;
 //   l.85, "0.32 s": a Hook whose body came out of it alive had that many steps of recovery, as its act said;
 //   l.84, "0.75 L reach, 55-degree full Cone, Graze": the one shape of a strike is that cone, from the
-//     body's place along its bearing, of the card's class, and it hurts;
+//     body's place along its bearing, of the card's class, and it hurts; the class is the rally's
+//     (game-plan/BALANCE.md l.194, "their next Graze strike becomes Hit 10"; `rally_strike_class`) where
+//     a rally's link stood on the body as the shape was laid (the contract's Enemy.rallyUntil);
 //   l.84, the strike begins with its shape: on the first step of a strike the cone stands, or the knight
 //     took a hit on that very step (the cone was spent on him);
 //   l.83, "halts lead foot": the body stands on one place through its wind-up;
@@ -60,7 +62,7 @@
 // land is the state's own; the seeds are the bed's; every count is of what the rides met.
 import { describe, expect, it } from 'vitest';
 import { PI, cos, hypot, sin } from '../../../src/core/math';
-import { enemyAttack, enemyAttackNumber, proseNumber, proseNumbers } from '../../../src/data/index';
+import { enemyAttack, enemyAttackNumber, proseNumber, proseNumbers, settingWord } from '../../../src/data/index';
 import { NO_TICK, ZOOM_NONE, ticksOf } from '../../../src/sim/index';
 import type { HazardShape, InputBody, RunStart, State } from '../../../src/sim/index';
 import { BED_SEEDS, FightRider, StandRider, bedRun, level, start } from './bed';
@@ -89,6 +91,8 @@ const RECOVERY = ticksOf(enemyAttackNumber(HOOK, 'recovery_s'));
 const REACH = enemyAttackNumber(HOOK, 'reach_L');
 const HALF_CONE = (enemyAttackNumber(HOOK, 'cone_deg') * PI) / HALF_TURN_DEG / TWO;
 const CLASS = enemyAttack(HOOK).strikeClass;
+/** The class a rally raises a linked body's next strike of the lowest class to (game-plan/BALANCE.md l.194, l.1094). */
+const RAISED = settingWord('rally_strike_class');
 /** l.80: the most in progress, and the plan's words of the later lands: the greater count and the land it holds from. */
 const CAP = proseNumber('swarmer_hooks_in_progress_max');
 const [CAP_LATER, LATER_FROM] = proseNumbers('swarmer_hooks_in_progress_max_from_land') as [number, number];
@@ -107,7 +111,7 @@ type Pair = readonly [number, number];
 /** A shape the body had made, as a step saw it: the hazard's words and its shape. */
 interface Laid { attack: string; card: string | undefined; cls: string; phase: string; mark: string | undefined; shape: HazardShape }
 /** One step of a Hook: the tick, the act's state and its two ticks, the bearing, the body's place, its shapes, and whether the knight took a hit on the step. */
-interface Row { tick: number; st: string; since: number; until: number; dir: Pair; pos: Pair; laid: Laid[]; hit: boolean }
+interface Row { tick: number; st: string; since: number; until: number; dir: Pair; pos: Pair; laid: Laid[]; hit: boolean; rally: boolean }
 /** One Hook: its body, the knight's place on its first step, its steps, and how it ended: the body came out alive, the body was gone, or the ride ended. */
 interface Hook { id: number; role: string; him: Pair; rows: Row[]; end: 'out' | 'gone' | 'open' }
 
@@ -149,7 +153,7 @@ class Watcher implements BedRider {
         this.hooks.push(hook);
       }
       const laid = state.hazards.filter((h) => h.ownerId === e.id).map((h): Laid => ({ attack: h.attack, card: h.card, cls: h.class, phase: h.phase, mark: h.mark?.kind, shape: { ...h.shape } }));
-      hook.rows.push({ tick, st: act.state, since: act.since, until: act.until, dir: [act.dir.x, act.dir.y], pos: [e.pos.x, e.pos.y], laid, hit });
+      hook.rows.push({ tick, st: act.state, since: act.since, until: act.until, dir: [act.dir.x, act.dir.y], pos: [e.pos.x, e.pos.y], laid, hit, rally: e.rallyUntil !== undefined && tick < e.rallyUntil });
     }
     for (const [id, hook] of this.open) {
       if (seen.has(id)) continue;
@@ -302,14 +306,19 @@ describe.each(RIDES)('the Hooks of the bed\'s first level beside a knight who $h
     expect(firstSaid(out.map((h) => wrong(h, 'recover', RECOVERY)))).toBe('');
   });
 
-  it('l.84, "0.75 L reach, 55-degree full Cone, Graze": the one shape of a strike is the card\'s cone from the body\'s place along its bearing, of the card\'s class, and it hurts', () => {
+  it('l.84, "0.75 L reach, 55-degree full Cone, Graze": the one shape of a strike is the card\'s cone from the body\'s place along its bearing, of the card\'s class (or the rally\'s, BALANCE.md l.194, for a body a rally links as it is laid), and it hurts', () => {
     const said = firstSaid(struck.flatMap((h) => of(h, 'strike').filter((r) => r.laid.length > NONE).map((r) => {
       const at = `the body ${h.id} on the step ${r.tick}`;
       if (r.laid.length !== ONCE) return `${at}: ${r.laid.length} shapes`;
       const l = r.laid[NONE]!;
       const s = l.shape;
       if (s.kind !== 'sector') return `${at}: a ${s.kind}`;
-      if (l.card !== HOOK || l.cls !== CLASS || l.phase !== 'live') return `${at}: the card ${String(l.card)}, the class ${l.cls}, the phase ${l.phase}`;
+      // The class is the card's, or the rally's for a body a rally links as its shape is laid (BALANCE.md
+      // l.194: "their next Graze strike becomes Hit 10"): the link stood on the step the shape first lay
+      // or on the step before it (the contract's Enemy.rallyUntil, as the watch read it).
+      const first = h.rows.findIndex((o) => o.laid.length > NONE);
+      const linked = h.rows[first]!.rally || h.rows[first - ONCE]?.rally === true;
+      if (l.card !== HOOK || (l.cls !== CLASS && !(linked && l.cls === RAISED)) || l.phase !== 'live') return `${at}: the card ${String(l.card)}, the class ${l.cls}${linked ? ', a rally\'s link on the body' : ''}, the phase ${l.phase}`;
       if (s.x !== r.pos[NONE] || s.y !== r.pos[ONCE]) return `${at}: the cone stands at (${s.x}, ${s.y}), the body at (${r.pos[NONE]}, ${r.pos[ONCE]})`;
       if (s.rInner !== NONE || s.rOuter !== REACH) return `${at}: the cone reaches from ${s.rInner} to ${s.rOuter} L`;
       if (Math.abs(s.halfAngle - HALF_CONE) > ROOM) return `${at}: half the cone is ${s.halfAngle}`;

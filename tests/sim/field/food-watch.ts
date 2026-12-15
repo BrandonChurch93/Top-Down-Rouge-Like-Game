@@ -36,7 +36,10 @@ export interface Due {
   n: number;
   tick: number;
   wave: number;
-  /** The food on the field, reserved and loose, as the schedule found it. */
+  /**
+   * The food on the field, reserved and loose, as the schedule found it: what lay there before the call, less
+   * the food breakables the far rule took off in that call, which runs before the schedule (row O3546).
+   */
   before: number;
   /** What it made: a breakable laid, a breakable that waits for a place, a mark that waits, or nothing. */
   made: 'prop' | 'owed' | 'mark' | 'none';
@@ -213,6 +216,11 @@ export interface FoodRide {
   /** The most food the field held at the end of any tick, and the first tick it held so much. */
   most: number;
   mostTick: number;
+  /**
+   * Row O3546: the food breakables that left the field unbroken, in the field's clean-up, by the tick: left
+   * far behind for a time (src/sim/field/index.ts, farBarrels), each gave its place back.
+   */
+  left: { id: number; tick: number; pos: Vec }[];
   /** The food breakables that stood at the ride's last tick, by id, with their places. */
   standing: { id: number; pos: Vec }[];
   /** The loose foods that lay at the ride's last tick. */
@@ -265,7 +273,7 @@ export function foodRide(name: string, seed: number, rider: BedRider, from: RunS
   const modules: Modules = buildModules();
   const real = modules.field;
   const out: FoodRide = {
-    name, seed, steps: 0, hash: '', end: null, wave: 0, dues: [], laid: [], given: [], ended: [], broken: [], taken: [], waited: [],
+    name, seed, steps: 0, hash: '', end: null, wave: 0, dues: [], laid: [], given: [], ended: [], broken: [], taken: [], waited: [], left: [],
     most: 0, mostTick: 0, standing: [], lying: 0, nearest: Infinity, viewed: [],
     std: { dues: [], laid: [], broken: [], carried: [], ended: [], marks: [], taken: [], carrying: {}, lying: [], most: Object.fromEntries(TACTICS.map((k) => [k, 0])), standing: [] },
   };
@@ -383,6 +391,7 @@ export function foodRide(name: string, seed: number, rider: BedRider, from: RunS
       const owed = own.propOwed?.length ?? 0;
       const seen = own.seenEnemy;
       const stood = idsOf(foodProps(state));
+      const stoodAt = foodProps(state).map((p) => ({ id: p.id, pos: { ...p.pos } }));
       const had = idsOf(foods(state));
       const before = foodOn(state);
       const stdNext = own.propNext;
@@ -393,6 +402,11 @@ export function foodRide(name: string, seed: number, rider: BedRider, from: RunS
       real.cleanUp(state, ctx);
       const after = bag(state);
       const view = state.view;
+      // Row O3546: the clean-up breaks nothing; a food breakable that stood before it and does not after it
+      // was left far behind and gave its place back, before the schedule of this call ran.
+      const here = idsOf(foodProps(state));
+      const leftNow = stoodAt.filter((p) => !here.includes(p.id));
+      for (const p of leftNow) out.left.push({ id: p.id, tick: state.clock.tick, pos: p.pos });
       // The numbers the field drew in this call, read off the watch's own stream.
       const drawn: number[] = [];
       const drawsAfter = ctx.stream(DROPS).draws;
@@ -476,12 +490,12 @@ export function foodRide(name: string, seed: number, rider: BedRider, from: RunS
       }
       // One opportunity at most falls on a tick (the schedule's own loop takes more where the clock leapt).
       for (let n = next; n < after.foodNext; n++) {
-        const laid = foodProps(state).length > stood.length;
+        const laid = here.some((id) => !stood.includes(id));
         const waits = (after.propOwed?.length ?? 0) > owed;
         // A mark set and given on the same call cannot be: the bodies are looked at before the opportunity.
         const marked = after.foodMarkUntil !== NO_MARK && after.foodMarkUntil !== mark;
         out.dues.push({
-          n, tick: state.clock.tick, wave: state.clock.wave, before,
+          n, tick: state.clock.tick, wave: state.clock.wave, before: before - leftNow.length,
           made: laid ? 'prop' : waits ? 'owed' : marked ? 'mark' : 'none', until: marked ? after.foodMarkUntil : NO_MARK,
         });
       }

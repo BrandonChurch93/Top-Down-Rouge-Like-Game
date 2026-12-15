@@ -56,7 +56,7 @@ function loose(f: Fire, glaives: Glaive[]): void {
     // The row's first glaive flies at the nearest; the row's second (evolved) the opposite way, its own
     // throw long (l.537); Quiver's fly at the next nearest in turn (l.539).
     // PICK (BALANCE-weapons.md l.539, "Quiver: extra glaives at the next nearest", says nothing of fewer
-    // foes than glaives): a spare glaive flies at the nearest again, as the Longbow's spare arrows do.
+    // foes than glaives): a spare glaive flies at the nearest again, as the Longbow's spare arrows do. To undo: the `?? targets[0]!` of `dir`.
     const opposite = i > 0 && i < own;
     const dir = i === 0 ? first : opposite ? { x: -first.x, y: -first.y } : way(targets[i - own + 1] ?? targets[0]!);
     glaives.push({
@@ -80,7 +80,7 @@ function tick(f: Fire): void {
   const scale = animScale(periodS(f, cooldown), num('w_glaive_anim_s'));
   if (startAt >= 0 && f.own['loosed'] === false && f.now >= startAt + f.ctx.ticks(num('w_glaive_windup_s') * scale)) {
     f.own['loosed'] = true;
-    if (inReach) loose(f, glaives); else f.own['nextAt'] = f.now; // PICK, l.75: the note at the end of this file.
+    if (inReach) loose(f, glaives); else f.own['nextAt'] = f.now; // PICK, BALANCE-weapons.md l.75: the note at the end of this file.
   }
   // Quiver's hits on one foe in one throw (quiver_extra_same_target_cap): pairs of throw and foe, kept
   // while a glaive of that throw flies.
@@ -151,7 +151,7 @@ function tick(f: Fire): void {
         g.taken.push(e.id);
         // For a guard: a direct hit from the glaive's place, and it pierces (w_glaive_pierce is all).
         // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying ... body's place at the hit"):
-        // of the glaive's path this tick, the place the stretch began, as the Longbow's arrow.
+        // of the glaive's path this tick, the place the stretch began, as the Longbow's arrow. To undo: the `from` of this `hit`.
         hit(f, e, g.damage, { local: g.share, gain: g.gain, from, pierces: true });
         // Chill, one stack a hit (l.528): the frame's addChill lays one stack when no count is given.
         if (g.chill) addChill(f, e);

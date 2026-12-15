@@ -25,7 +25,7 @@ import { ANY, install as installWorld, lookFor, register, unregister } from '../
 import type { WorldPainter } from '../../../contracts/world';
 import { MAP_GATE, MAP_WALL, NUMBER_HALF_FADED, RING_HOOF_DUST, SMOKE_LOOK, SPARKS_LIE, isGroundShape, isSmokeLook, listedInMarkShare, shotLiftL, smokeAlphaMax } from '../kinds';
 import { WALL_FOOT_FORM } from '../wall-foot';
-import { BREATH_FROM_THE_MUZZLE, EFFECT_SOLID, FIREBALL_LOOK, FORMS_WITH_HEALTH, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius, solidGivesS } from '../kinds';
+import { BREATH_FROM_THE_MUZZLE, EFFECT_SOLID, FIREBALL_LOOK, FORMS_WITH_HEALTH, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, SHAPES_UNDER_THE_KNIGHT, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius, solidGivesS, WARNING_SOLID, isSolidHazard } from '../kinds';
 import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LIFE_S, LINE_SHARE, RATIO } from '../standin-style';
 import { SceneModel, shownRing } from '../model';
@@ -41,6 +41,7 @@ import { PHASE_1_BODIES, capScene, demoScene, devMarkTicks, placeBody } from './
 import { rideInputs, rideUntil } from './ride';
 import { foxOn, foxPerL, foxRideOf } from './fox-ride';
 import { blastsAtKnight, deathFireRideOf } from './death-fire';
+import { helperRideOf, helperRows, helperStrikesSeen } from './helper-ride';
 import { atRing } from './ring-reach';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -1904,6 +1905,29 @@ function deathFireRide(row: string, seed: number, seeds: number, most: number, h
 }
 
 /**
+ * THE HELPERS' PAGE RIDE (the mapper's row O665; helper-ride-page.mjs): a run of the real rules on `level`, a
+ * level whose fight calls helpers, not a first run, the knight kept alive (RunStart.keptAlive) and standing
+ * (death-fire.ts, standInputs), to the first step on which `enough` strikes of helpers were seen with their
+ * tell in the picture, the run's end, or `most` steps (0: `lengths` times the level's own length). The list
+ * read is this page's scene's own, the model the view draws from. What it gives: how the ride ended, its
+ * steps and tick, the strikes, the tells left unwarned, and the rows by body and card (helper-ride.ts, helperRows). A page's ride for
+ * a measure: nothing of it is the game's, and no picture is drawn.
+ */
+function helperRide(row: string, level: string, seed: number, most: number, lengths: number, enough: number): Record<string, unknown> {
+  const lv = level as ReturnType<typeof firstRideStart>['level'];
+  replayInputs = null;
+  run = createSim({ ...firstRideStart(), level: lv, firstRun: false, view: viewOf(width / height), keptAlive: true }, seed, capRow(row), buildModules());
+  scene.reset();
+  shown = run.state;
+  const steps = most > 0 ? most : lengths * run.ctx.ticks(run.data.level(lv).lengthS);
+  const model = (scene as unknown as { model: { list(state: State, alpha: number): readonly DrawItem[] } }).model;
+  const out = helperRideOf(run, { most: steps, enough, hz: settingNumber('sim_step_hz') }, (st, a) => model.list(st, a), (st, events) => scene.tick(st, events));
+  // A tell the picture held with neither a mark on the floor nor the wind-up: the fault of O665, counted for the script.
+  const unwarned = out.strikes.filter((s) => s.tell !== null && s.tell.listed && !s.tell.marked && !s.tell.wound).length;
+  return { level, seed, most: steps, enough, end: out.end, steps: out.steps, tick: out.tick, strikes: out.strikes.length, seen: helperStrikesSeen(out.strikes), unwarned, rows: helperRows(out.strikes) };
+}
+
+/**
  * The RED CONTROL of deathFireRide's stills: `under` false takes the Fireball's circle out of the list of the
  * shapes under the knight on this page alone (kinds.ts, SHAPES_UNDER_THE_KNIGHT; the list's own way back), so
  * the blast is listed over him as before the row stood there; true gives the list back whole.
@@ -1926,6 +1950,67 @@ function deathFireOn(steps: number): Record<string, number> {
     scene.tick(run.state, report.events);
   }
   return { tick: run.state.clock.tick, gateTick: run.state.run.gateTick, blasts: blastsAtKnight(run.state) };
+}
+
+/**
+ * THE RIDE TO A SOLID TO BE (dev/ridge-still.mjs; the keeper's row O593, its clause (3): "no still of a solid's
+ * mark ... on a built page with the packs", left: "a still of a solid's mark from a ride of the rules"): a
+ * run of the real rules on `level` (the script names the first level of the land whose rule lays one, Sand
+ * Ridges, src/sim/enemies/ridges.ts), the knight kept alive, ridden by the dev rider. `fresh` starts the run;
+ * without it the run in hand is ridden on. It stops at the first tick on which a hazard whose effect is solid
+ * lies whole in the window and is, `stand` false, in its tell with `share` of the tell behind it, or, `stand`
+ * true, standing with `share` of its stand behind it; or after `most` steps. What it gives: the tick, the
+ * hazard's own words and ticks, the box of its whole shape on the canvas at the tick's own picture (alpha 1),
+ * and whether a painter of src/world/ answers the look of a solid to be in that phase (else the scene's
+ * stand-in is what the picture shows). A page's ride for a still: nothing of it is the game's.
+ * PICK: the test of the same ride (tests/scenes/level/ridge-of-the-rules.test.ts) rides the bed's rider; this
+ * one rides the dev rider, as every still of a ride does. To undo: none needed, no rule reads either.
+ */
+function solidRide(row: string, seed: number, hudTopShare: number, levelName: string, stand: boolean, share: number, most: number, fresh: boolean): Record<string, number | string | boolean> {
+  const level = levelName as ReturnType<typeof firstRideStart>['level'];
+  if (fresh) {
+    replayInputs = null;
+    run = createSim({ ...firstRideStart(), level, firstRun: false, view: viewOf(width / height, undefined, hudTopShare), keptAlive: true }, seed, capRow(row), buildModules());
+    scene.reset();
+    shown = run.state;
+  }
+  if (!run) throw new Error('solidRide: no run is started');
+  const sim = run;
+  const state = sim.state;
+  const perL = (): number => Math.max(width / state.view.w, height / state.view.h);
+  const on = (x: number, y: number): { x: number; y: number } => ({ x: width / 2 + (x - state.view.x) * perL(), y: height / 2 + (y - state.view.y) * perL() });
+  // The box of a hazard's whole shape on the canvas (a shape with a hole is its whole).
+  const boxOf = (h: Hazard): { x0: number; y0: number; x1: number; y1: number } => {
+    const whole = wholeOf(h.shape);
+    const lie = whole.kind === 'capsule' ? { x0: Math.min(whole.x0, whole.x1) - whole.r, y0: Math.min(whole.y0, whole.y1) - whole.r, x1: Math.max(whole.x0, whole.x1) + whole.r, y1: Math.max(whole.y0, whole.y1) + whole.r }
+      : ((r: number) => ({ x0: whole.x - r, y0: whole.y - r, x1: whole.x + r, y1: whole.y + r }))(whole.kind === 'circle' ? whole.r : whole.kind === 'box' ? Math.hypot(Math.hypot(whole.hx, whole.hy), whole.w) : whole.rOuter);
+    const a = on(lie.x0, lie.y0);
+    const b = on(lie.x1, lie.y1);
+    return { x0: a.x, y0: a.y, x1: b.x, y1: b.y };
+  };
+  // The first tick a solid to be was seen on this ride, for one whose rules name no tick of its telling.
+  const seen = new Map<number, number>();
+  const ripe = (h: Hazard): boolean => {
+    const tick = state.clock.tick;
+    if (!seen.has(h.id)) seen.set(h.id, tick);
+    const told = h.tellAt ?? seen.get(h.id)!;
+    if (stand ? tick < h.liveAt || tick >= h.endAt || tick - h.liveAt < share * (h.endAt - h.liveAt) : tick >= h.liveAt || tick - told < share * (h.liveAt - told)) return false;
+    const box = boxOf(h);
+    return box.x0 >= 0 && box.y0 >= 0 && box.x1 <= width && box.y1 <= height;
+  };
+  const find = (): Hazard | undefined => state.hazards.find((h) => isSolidHazard(h) && ripe(h));
+  const out = rideUntil(sim, settingNumber('sim_step_hz'), most, () => state.run.overlay === null && find() !== undefined, (st, events) => scene.tick(st, events));
+  const h = find();
+  const box = h ? boxOf(h) : { x0: NaN, y0: NaN, x1: NaN, y1: NaN };
+  const k = on(state.rider.pos.x, state.rider.pos.y);
+  return {
+    found: out.end === 'reached' && h !== undefined, end: out.end, steps: out.steps, level, tick: state.clock.tick, stand, pxPerL: perL(), zoom: state.view.zoom,
+    id: h ? h.id : -1, attack: h ? h.attack : 'none', hand: h && typeof h.own['hand'] === 'string' ? h.own['hand'] : 'none', phase: h ? h.phase : 'none', shape: h ? h.shape.kind : 'none',
+    tellAt: h?.tellAt ?? -1, liveAt: h ? h.liveAt : -1, endAt: h ? h.endAt : -1,
+    x0: box.x0, y0: box.y0, x1: box.x1, y1: box.y1, knightX: k.x, knightY: k.y,
+    painter: h !== undefined && lookFor('warning', WARNING_SOLID, h.phase) !== null,
+    solids: state.hazards.filter((o) => isSolidHazard(o)).length, hazards: state.hazards.length, enemies: state.enemies.filter((e) => !e.gone).length,
+  };
 }
 
 /** The role of the Badger's fight, as the data's rows of a level name it. */
@@ -2884,8 +2969,10 @@ const sceneDev = {
   aimRide,
   foxRide,
   deathFireRide,
+  helperRide,
   deathFireUnder,
   deathFireOn,
+  solidRide,
   foxTrailProof,
   hoofRide,
   hoofStep,

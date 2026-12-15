@@ -19,7 +19,7 @@ const radiusOf = (plan: MinutePlan, i: number): number => bodyRadius(data, plan.
 /**
  * A minute of a level with no gold runner, no lesson and no event of its row, whose slots hold a body with a
  * radius no other slot of the minute has: the slot the field of the test refuses. The minute holds two
- * slots more at the least; `held`: and one of them is written "after the lesson beat" (l.658).
+ * slots more at the least; `held`: and one of them is written "after the lesson beat" (l.657).
  */
 function pick(held = false): { level: LevelData; minute: number; plan: MinutePlan; odd: number } {
   for (const level of all) {

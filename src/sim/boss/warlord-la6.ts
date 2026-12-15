@@ -40,10 +40,13 @@
 //   on the Marshal's own guards in the real loop (tests/sim/boss/warlord-la6.test.ts).
 import type { BossFight, Json } from '../contract/index';
 import { sayMoment } from './beats';
-import { dist, laySignOwn, namedOrNull, signOwn } from './role';
+import { dist, entryKeyBegins, laySignOwn, namedOrNull, signOwn } from './role';
 import type { Signature } from './role';
 import { warlordOwn } from './warlord';
 import type { WarlordSeams } from './warlord';
+
+/** The iron banner shaft slammed on stone (game-plan/sound/cues.tsv, "iron banner shaft slam"), as the Marshal's entry says it: the cue's id, no measure. */
+const SHAFT_SLAM = 'B262';
 
 /** The key of fight.own this signature keeps its state under. */
 export const EMPTY_THE_BANNER_KEY = 'warlord.la6';
@@ -75,6 +78,18 @@ export function emptyTheBanner(): Signature<WarlordSeams> {
       begin(_state, _ctx, fight) {
         const own: BannerAuraOwn & Record<string, Json> = { aura: 'off', empty: 0, out: -1 };
         laySignOwn(fight, EMPTY_THE_BANNER_KEY, own);
+      },
+
+      /**
+       * The slam of its entry (game-plan/sound/cues.tsv, B262: "also Entry pose 2"; the map of the shared
+       * entry sound, game-plan/sound/coverage.tsv: "Marshal of Ruin (LA6) with Ringing plate march at entry
+       * key 1 (line 118) and iron banner shaft slam at entry key 2 (line 118)"): said once under the cue's
+       * own id for this body, on the first tick of the key its row names; both forms'. The plate march of
+       * key 1 is no moment of this file: the data pairs none with it. Nothing is planted and nothing called
+       * by the slam.
+       */
+      entry(state, ctx, fight, body) {
+        if (entryKeyBegins(ctx, SHAFT_SLAM, state.clock.tick, warlordOwn(fight).from)) sayMoment(ctx, body, SHAFT_SLAM);
       },
 
       /**

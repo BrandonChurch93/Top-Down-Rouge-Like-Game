@@ -33,9 +33,9 @@
       "app.stablePick": 9,
       "app.taskDone": 1,
       "app.weaponRevealed": 1,
-      "attackBeat": 616,
+      "attackBeat": 610,
       "auraEnded": 1,
-      "bossBeat": 142,
+      "bossBeat": 176,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -62,7 +62,7 @@
       "enemyKilled.body": 12,
       "enemyKilled.form": 1,
       "enemyKilled.weapon": 6,
-      "enemySpawned.body": 33,
+      "enemySpawned.body": 31,
       "enemySpawned.form": 2,
       "evolved": 1,
       "fieldCleared": 1,
@@ -90,7 +90,7 @@
       "riderMoved": 3,
       "riderMoved.mount": 3,
       "riderTurned": 1,
-      "ringLocked": 14,
+      "ringLocked": 10,
       "ringLocked.land": 10,
       "ringLocked.lord": 2,
       "runBegins": 1,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2187,
+    "lines": 2208,
     "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -917,14 +917,18 @@
     ],
     "B019": [
       {
-        "key": "enemy_la1_siege_breaker_ogre|Twin Charge|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la1_siege_breaker_ogre|B019",
+        "trigger": "bossBeat"
       }
     ],
     "B020": [
       {
         "key": "enemy_la1_brigand_quarrelmaster|Tracking Burst|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la1_brigand_quarrelmaster|B020",
+        "trigger": "bossBeat"
       }
     ],
     "B021": [
@@ -1087,6 +1091,10 @@
       {
         "key": "enemy_la1_skull_banner_warchief|Call to Arms|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la1_skull_banner_warchief|B047",
+        "trigger": "bossBeat"
       }
     ],
     "B048": [
@@ -1147,6 +1155,10 @@
       {
         "key": "enemy_la1_fox_plunder_rider|Wheel and Gore|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la1_fox_plunder_rider|B057",
+        "trigger": "bossBeat"
       }
     ],
     "B058": [
@@ -1189,12 +1201,20 @@
       {
         "key": "enemy_la1_giant_boar_raider|Warcry Rally|recovery",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la1_giant_boar_raider|B064",
+        "trigger": "bossBeat"
       }
     ],
     "B065": [
       {
         "key": "enemy_la1_giant_boar_raider|Warcry Rally|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la1_giant_boar_raider|B065",
+        "trigger": "bossBeat"
       }
     ],
     "B066": [
@@ -1217,8 +1237,8 @@
     ],
     "B069": [
       {
-        "key": "enemy_la1_giant_gargoyle_hound|Pounce Chain|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la1_giant_gargoyle_hound|B069",
+        "trigger": "bossBeat"
       }
     ],
     "B070": [
@@ -1231,6 +1251,10 @@
       {
         "key": "enemy_la1_giant_gargoyle_hound|Pounce Chain|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la1_giant_gargoyle_hound|B071",
+        "trigger": "bossBeat"
       }
     ],
     "B072": [
@@ -1453,6 +1477,10 @@
       {
         "key": "enemy_la2_reliquary_hart|Cart Fishtail|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la2_reliquary_hart|B108",
+        "trigger": "bossBeat"
       }
     ],
     "B109": [
@@ -1541,6 +1569,10 @@
       {
         "key": "enemy_la3_drowned_colossus|Breaker Charge|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la3_drowned_colossus|B122",
+        "trigger": "bossBeat"
       }
     ],
     "B123": [
@@ -2159,6 +2191,10 @@
       {
         "key": "enemy_la5_avalanche_ettin|Quake Stomp|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la5_avalanche_ettin|B219",
+        "trigger": "bossBeat"
       }
     ],
     "B220": [
@@ -2209,6 +2245,10 @@
       {
         "key": "enemy_la5_icebound_mortarman|Keg Lob|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la5_icebound_mortarman|B226",
+        "trigger": "bossBeat"
       }
     ],
     "B227": [
@@ -2333,6 +2373,10 @@
       {
         "key": "enemy_la5_giant_glacial_ram|Wall Breaker|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la5_giant_glacial_ram|B246",
+        "trigger": "bossBeat"
       }
     ],
     "B247": [
@@ -2437,6 +2481,10 @@
       {
         "key": "enemy_la6_marshal_of_ruin|Call to Arms|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la6_marshal_of_ruin|B262",
+        "trigger": "bossBeat"
       }
     ],
     "B263": [
@@ -2523,6 +2571,10 @@
       {
         "key": "enemy_la6_giant_iron_juggernaut|Wall Breaker|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la6_giant_iron_juggernaut|B275",
+        "trigger": "bossBeat"
       }
     ],
     "B276": [
@@ -2569,8 +2621,8 @@
         "trigger": "attackBeat"
       },
       {
-        "key": "enemy_la7_briar_boggart|Twin Charge|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la7_briar_boggart|B281",
+        "trigger": "bossBeat"
       }
     ],
     "B282": [
@@ -2611,8 +2663,8 @@
     ],
     "B288": [
       {
-        "key": "enemy_la7_briar_boggart|Twin Charge|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la7_briar_boggart|B288",
+        "trigger": "bossBeat"
       }
     ],
     "B289": [
@@ -2831,8 +2883,8 @@
     ],
     "B322": [
       {
-        "key": "enemy_la7_hollow_herald",
-        "trigger": "enemySpawned.body"
+        "key": "enemy_la7_hollow_herald|B322",
+        "trigger": "bossBeat"
       }
     ],
     "B323": [
@@ -2943,8 +2995,8 @@
     ],
     "B340": [
       {
-        "key": "Giant Redcap Cutthroat",
-        "trigger": "ringLocked"
+        "key": "enemy_la7_giant_redcap_cutthroat|B340",
+        "trigger": "bossBeat"
       }
     ],
     "B341": [
@@ -2967,20 +3019,24 @@
     ],
     "B344": [
       {
-        "key": "enemy_la7_giant_gloam_hound|Pounce Chain|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la7_giant_gloam_hound|B344",
+        "trigger": "bossBeat"
       }
     ],
     "B345": [
       {
         "key": "enemy_la7_giant_gloam_hound|Pounce Chain|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la7_giant_gloam_hound|B345",
+        "trigger": "bossBeat"
       }
     ],
     "B346": [
       {
-        "key": "enemy_la7_giant_gloam_hound|Pounce Chain|strike",
-        "trigger": "attackBeat"
+        "key": "enemy_la7_giant_gloam_hound|B346",
+        "trigger": "bossBeat"
       }
     ],
     "B347": [
@@ -3021,8 +3077,8 @@
     ],
     "B353": [
       {
-        "key": "enemy_la8_gold_seam_titan",
-        "trigger": "enemySpawned.body"
+        "key": "enemy_la8_gold_seam_titan|B353",
+        "trigger": "bossBeat"
       }
     ],
     "B354": [
@@ -3083,6 +3139,10 @@
       {
         "key": "enemy_la8_arbiter_of_rays|Fan Volley|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la8_arbiter_of_rays|B363",
+        "trigger": "bossBeat"
       }
     ],
     "B364": [
@@ -3143,6 +3203,10 @@
       {
         "key": "enemy_la8_smoke_chain_bearer|Keg Lob|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la8_smoke_chain_bearer|B373",
+        "trigger": "bossBeat"
       }
     ],
     "B374": [
@@ -3321,8 +3385,8 @@
     ],
     "B403": [
       {
-        "key": "Treasury Chariot",
-        "trigger": "ringLocked"
+        "key": "enemy_la8_treasury_chariot|B403",
+        "trigger": "bossBeat"
       }
     ],
     "B404": [
@@ -3389,6 +3453,10 @@
       {
         "key": "enemy_la8_giant_brazen_eye_wheel|Pounce Chain|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la8_giant_brazen_eye_wheel|B414",
+        "trigger": "bossBeat"
       }
     ],
     "B415": [
@@ -3407,6 +3475,10 @@
       {
         "key": "enemy_la8_giant_brazen_eye_wheel|Pounce Chain|strike",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la8_giant_brazen_eye_wheel|B417",
+        "trigger": "bossBeat"
       }
     ],
     "B418": [
@@ -3425,6 +3497,10 @@
       {
         "key": "enemy_la8_giant_dawn_lancer|Wall Breaker|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la8_giant_dawn_lancer|B420",
+        "trigger": "bossBeat"
       }
     ],
     "B421": [
@@ -3552,6 +3628,10 @@
       },
       {
         "key": "enemy_la7_hob_horse_thief|B430",
+        "trigger": "bossBeat"
+      },
+      {
+        "key": "enemy_la1_fox_plunder_rider|B430",
         "trigger": "bossBeat"
       }
     ],
@@ -3821,24 +3901,24 @@
     ],
     "B441": [
       {
-        "key": "enemy_la1_giant_gargoyle_hound|Pounce Chain|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la1_giant_gargoyle_hound|B441",
+        "trigger": "bossBeat"
       },
       {
-        "key": "enemy_la2_giant_dire_wolf|Pounce Chain|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la2_giant_dire_wolf|B441",
+        "trigger": "bossBeat"
       },
       {
-        "key": "enemy_la4_giant_jackal_raider|Pounce Chain|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la4_giant_jackal_raider|B441",
+        "trigger": "bossBeat"
       },
       {
-        "key": "enemy_la5_giant_snow_stalker|Pounce Chain|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la5_giant_snow_stalker|B441",
+        "trigger": "bossBeat"
       },
       {
-        "key": "enemy_la7_giant_gloam_hound|Pounce Chain|tell",
-        "trigger": "attackBeat"
+        "key": "enemy_la7_giant_gloam_hound|B441",
+        "trigger": "bossBeat"
       }
     ],
     "B442": [
@@ -3905,11 +3985,11 @@
     ],
     "B447": [
       {
-        "key": "enemy_la3_drowned_colossus",
-        "trigger": "enemySpawned.body"
+        "key": "enemy_la3_drowned_bell_captain|B447",
+        "trigger": "bossBeat"
       },
       {
-        "key": "enemy_la3_drowned_bell_captain",
+        "key": "enemy_la3_drowned_colossus",
         "trigger": "enemySpawned.body"
       }
     ],
@@ -4679,6 +4759,10 @@
       {
         "key": "enemy_la3_giant_bog_drowned|Giant Hook|tell",
         "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la3_giant_bog_drowned|B563",
+        "trigger": "bossBeat"
       }
     ],
     "B564": [
@@ -4999,8 +5083,8 @@
     ],
     "B612": [
       {
-        "key": "Giant Blackthorn Knight",
-        "trigger": "ringLocked"
+        "key": "enemy_la7_giant_blackthorn_knight|B612",
+        "trigger": "bossBeat"
       }
     ],
     "B613": [
@@ -5599,8 +5683,8 @@
     ],
     "B696": [
       {
-        "key": "Giant Snow Stalker",
-        "trigger": "ringLocked"
+        "key": "enemy_la5_giant_snow_stalker|B696",
+        "trigger": "bossBeat"
       }
     ],
     "B697": [
@@ -8895,7 +8979,7 @@
         "trigger": "attackBeat"
       },
       {
-        "key": "enemy_la7_ring_weaver|Raise|strike",
+        "key": "enemy_la7_ring_weaver|Fairy-ring Raise|strike",
         "trigger": "attackBeat"
       },
       {

@@ -63,7 +63,7 @@ describe('W4 Muster Line: each side\'s mark for the paint (O790 (C); ENEMIES-bos
     const ring = f.fight.ring!;
     const m = f.kit.muster;
     const c = { x: ring.x, y: ring.y };
-    const seen = { musters: 0, tellTicks: 0, liveTicks: 0, boxes: 0, bare: 0, wholeRing: 0, asked: 0, ahead: 0, behind: 0, aisle: 0 };
+    const seen = { musters: 0, tellTicks: 0, liveTicks: 0, boxes: 0, rows: 0, bare: 0, wholeRing: 0, asked: 0, ahead: 0, behind: 0, aisle: 0 };
     const first = new Set<number>();
     for (let t = 0; t < RIDE_TICKS; t++) {
       const own = warlordOwn(f.fight);
@@ -143,6 +143,23 @@ describe('W4 Muster Line: each side\'s mark for the paint (O790 (C); ENEMIES-bos
           const s = h.shape;
           for (const p of [{ x: s.x0, y: s.y0 }, { x: s.x1, y: s.y1 }]) expect(awayFrom(box, p) + s.r, `tick ${now}: side ${side}, the row in its mark`).toBeLessThanOrEqual(NEAR);
         }
+        // The row that marches is the contract's box since the keeper's row O2045 (warlord.ts, rowOf: from the
+        // aisle's edge to the wall, half the row's depth to each side of its middle line), and the clause
+        // above takes a capsule alone: so the same is asked of the box, each of its four corners in the mark
+        // (floor reader 1's reading, the keeper's line of Dec 13, 2026, 12:17 AM MT). Its back is read to the
+        // hair of this reading, as the mark's back is above.
+        if (live && h.shape.kind === 'box') {
+          const s = h.shape;
+          const len = Math.hypot(s.hx, s.hy);
+          expect(len, `tick ${now}: side ${side}, a row with floor has a length`).toBeGreaterThan(0);
+          seen.rows += 1;
+          for (const end of [-1, 1]) {
+            for (const edgeOf of [-1, 1]) {
+              const p = { x: s.x + end * s.hx - edgeOf * (s.hy / len) * s.w, y: s.y + end * s.hy + edgeOf * (s.hx / len) * s.w };
+              expect(awayFrom(box, p), `tick ${now}: side ${side}, the row's corner (${end}, ${edgeOf}) in its mark`).toBeLessThanOrEqual(hair);
+            }
+          }
+        }
       }
       // The floor of the ring, place by place: marked where it lies beside the aisle and not behind the row.
       for (let gx = -ring.r; gx <= ring.r; gx += GRID_L) {
@@ -176,6 +193,8 @@ describe('W4 Muster Line: each side\'s mark for the paint (O790 (C); ENEMIES-bos
     expect(seen.tellTicks).toBeGreaterThan(0);
     expect(seen.liveTicks).toBeGreaterThan(0);
     expect(seen.boxes).toBeGreaterThan(0);
+    // a row that marches as a box was met, its corners asked
+    expect(seen.rows).toBeGreaterThan(0);
     expect(seen.bare).toBeGreaterThan(0);
     expect(seen.ahead).toBeGreaterThan(0);
     expect(seen.behind).toBeGreaterThan(0);

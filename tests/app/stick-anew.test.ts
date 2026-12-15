@@ -19,6 +19,13 @@
 // test fails on what the stick then says (the middle where the thumb first landed, no stick for a finger that
 // waited), not on a missing word.
 //
+// (A) IS NARROWED (the lead's sa142 of Dec 12, 2026, 9:57 PM MT, row O3400): "A steering thumb that was anchored
+// BEFORE the hand opened and is still down when live play starts again KEEPS ITS ANCHOR. It steers from the
+// first live step by its offset from that anchor, with the Floating stick and with the fixed one, as a held key
+// does"; the pick of Dec 6 stands for (B) alone. The clauses of A that held the Floating stick's middle anew
+// where the thumb rests are turned to it (the first of A; in B, "with the stick held no finger waits"); the
+// ride that shows the fault is tests/app/held-key-steers-after-a-hand.test.ts.
+//
 // Every expectation is asked of the stick's own answers: what a finger LIFTED AND LANDED ANEW at the same
 // place gets from `begin`, `move` and `steer` as they stand. Nothing of the game is typed here.
 import '../ui/fit/limit-files';
@@ -155,8 +162,8 @@ describe('a finger that lands on the ride itself, after the screen and before th
   });
 });
 
-describe('A (O1874): a thumb that held the stick and still rests when the ride goes on', () => {
-  it('floating: the middle is anew where the thumb rests, it leans nothing until it moves, and then leans from there', () => {
+describe('A (O1874, narrowed by sa142 (a)): a thumb that held the stick and still rests when the ride goes on', () => {
+  it('floating: it keeps its anchor: the middle stays where the thumb landed, the thumb leans from it as it rests, and back on its landing it leans nothing', () => {
     const stick = stickIn({ now: FLOATING });
     rideStep(stick, REST);
     stick.begin(THUMB, LAND.x, LAND.y, REST);
@@ -164,13 +171,14 @@ describe('A (O1874): a thumb that held the stick and still rests when the ride g
     stick.move(SLID.x, SLID.y);
     screenStep(stick);
     rideStep(stick, REST);
-    expect(says(stick)).toEqual(landedAnew(FLOATING, THUMB, SLID, REST));
-    expect(says(stick)).toEqual({ pointer: THUMB, middle: SLID, steer: NONE });
+    // As a thumb that landed there and slid so far, and never lifted.
+    expect(says(stick)).toEqual(landedAnew(FLOATING, THUMB, LAND, REST, SLID));
+    expect(stick.middle()).toEqual(LAND);
+    expect(stick.steer().x).toBeGreaterThan(0);
     rideStep(stick, REST);
-    expect(says(stick)).toEqual({ pointer: THUMB, middle: SLID, steer: NONE });
+    expect(says(stick)).toEqual(landedAnew(FLOATING, THUMB, LAND, REST, SLID));
     stick.move(LAND.x, LAND.y);
-    expect(says(stick)).toEqual(landedAnew(FLOATING, THUMB, SLID, REST, LAND));
-    expect(stick.steer().x).toBeLessThan(0);
+    expect(says(stick)).toEqual({ pointer: THUMB, middle: LAND, steer: NONE });
   });
 
   it('fixed: the middle is the place the page hands as the ride goes on, as `begin` has it', () => {
@@ -264,7 +272,8 @@ describe('B (O1929): a finger that landed while a screen stood, on no control, a
     told(stick).waits?.(SECOND, OTHER.x, OTHER.y);
     stick.move(SLID.x, SLID.y);
     rideStep(stick, REST);
-    expect(says(stick)).toEqual({ pointer: THUMB, middle: SLID, steer: NONE });
+    // The thumb keeps its anchor (sa142 (a)): as one that landed there and slid so far.
+    expect(says(stick)).toEqual(landedAnew(FLOATING, THUMB, LAND, REST, SLID));
     stick.end();
     rideStep(stick, REST);
     screenStep(stick);

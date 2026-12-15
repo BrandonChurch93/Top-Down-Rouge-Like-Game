@@ -51,6 +51,7 @@ import { OUTRIDER_KIND, RIBBON_LOOK, SNAP_LOOK, outriderRibbon, outriderSnap } f
 import { HOOF_DUST_LOOK, hoofDust } from './hoof';
 import { huntArrow, huntMark } from './hunt';
 import { iceRing, iceShatter } from './maelstrom';
+import { DUST_CLOUD_LOOK, dustCloud } from './cloud';
 import { SHUFFLE_DUST_LOOK, shuffleDust } from './ogre';
 import { saintsRay } from './ray';
 import { CATHEDRAL, CATHEDRAL_AREA_CAP_SETTING, CATHEDRAL_MOST_SETTING, CATHEDRAL_PART_SETTING, CATHEDRAL_TICK_SETTING, cathedralSmoke, cathedralStar } from './cathedral';
@@ -632,6 +633,11 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // ('ring', RING_SHUFFLE_DUST)"), from the scene's DUST rev 1 on; on a tree before it no item carries the look and the line answers nothing.
   // The steel part's two kept dust pieces of the shared pack: no new frame.
   paint(PACK, 'ring', SHUFFLE_DUST_LOOK, any, shuffleDust(frameInfo));
+  // The Deathshead's dust cloud (cloud.ts, dustCloud; the keeper's row O3531; the lead's sm113 of Dec 12, 2026, 11:50 PM MT, R1 to R4): the scene's ring of a
+  // look of its own, none of RING_LOOKS (the scene builder's row O338, src/scenes/level/kinds.ts, RING_DUST_CLOUD: listed only where a painter is named for
+  // ('ring', 'dustCloud') by a line of its own); on a tree before his row no item carries the look and the line answers nothing. Its life in ticks is the
+  // data's own (`deathshead.cloud_life_s`), read by name. The steel part's two kept dust pieces of the shared pack: no new frame, no take.
+  paint(PACK, 'ring', DUST_CLOUD_LOOK, any, dustCloud(frameInfo, ticksOf(settingNumber('deathshead.cloud_life_s'))));
   // The Powder-Badger's kegs (kegs.ts; the lead's rulings of Dec 5, 2026, 8:21, 9:10 and 9:29 AM MT; the kind and the
   // four looks are the scene builder's words of 10:12 AM, from the scene's T49 on: on a tree before it no item carries
   // them and the lines answer nothing). PICK: the lines are named for the pack every land shares although the kegs'
@@ -701,7 +707,7 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // Storm Falcons' evolved form, the first such line the register is handed: until it left the list of looks
   // that wait, `lines.length` answered the same)
   const shapeLines = lines.reduce((n, l) => n + 1 + Object.keys(l.forms ?? {}).length, 0);
-  return DEATH_AND_HIT_LINES + shapeLines + 1 + RING_LOOKS.length + 1 + 1 + KEG_LOOKS.length + 1 + 2 + 1 + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + 1 + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1 + 1;
+  return DEATH_AND_HIT_LINES + shapeLines + 1 + RING_LOOKS.length + 1 + 1 + 1 + KEG_LOOKS.length + 1 + 2 + 1 + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + 1 + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1 + 1;
 }
 
 export { PART };

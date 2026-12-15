@@ -34,6 +34,14 @@
  * stands inside the circle that hits. The lightning and the crackle are the Thunder Bell's frames, which the
  * common pack holds already (assets-src/fx-bell). This file reads no clock and keeps no memory.
  *
+ * ROW O2951 (Dec 13, 2026): THE BIRD THAT WAITS HAS A SHAPE COMING, AND IT LAYS NOTHING YET. The weapons builder
+ * lays for each falcon not in a dive a circle of the strike's radius at its perch, in the phase `armed`, with
+ * the word `perch <n> of <count>` (his mails of 2:26 and 2:31 AM MT; the Wild Hunt's flock the same). The
+ * lead's wb127 (3): "no stand-in ring round the knight rides into main ahead of his bird ... the armed shape of
+ * this weapon stays undrawn until his picture is in; the owner of the file that draws says which". Read as a
+ * dive's circle it was drawn as a strike at the perch on every tick of the wait, and as the Eagles' lightning on
+ * the tick its `until` is its `from`: FALCON_WAITS below. The circling bird is a later head of this file.
+ *
  * REV 2 (the lead's ruling of Dec 9, 2026, 6:30 AM MT, 4; two takes, assets-src/fx-eagle and fx-eaglebolt): THE
  * EAGLES FLY AS THEIR OWN PICTURE, a larger bird, over their own violet crackle, and call their own violet
  * lightning; EACH BIRD WEARS A PALE EDGE of storm light through its flight, at its strike and as it leaves, so
@@ -183,6 +191,9 @@ function boltShare(item: WorldItem, sink: Pick<WorldSink, 'now'>): number {
  * first tick is its last (`stateSince` = `until`) is the Eagles' lightning (the rules' `flash`); every other is
  * the dive's strike at its foe. `shadow`: the plan's shadow of a shot, by its names.
  */
+/** The rules' phase of a falcon that waits at its perch (src/sim/contract/types.ts, WeaponShape.phase: "'armed' while it waits"). */
+export const FALCON_WAITS = 'armed';
+
 export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: FalconFacts, shadow: () => StoneShadow = planShadow): WorldPainter {
   type Frame = { wL: number; hL: number; ax: number; ay: number };
   /**
@@ -217,6 +228,10 @@ export function stormFalcon(book: FrameBook, settings: SettingsOf, facts: Falcon
   };
   return (item: WorldItem, sink: WorldSink): void => {
     if (item.shape !== 'circle' || !(item.size > 0) || !(facts.partRadiusL > 0)) return;
+    // PICK (row O2951; game-plan/BALANCE-weapons.md l.137 and l.766 say the falcons circle and name no picture of a bird that waits; the lead's
+    // wb127 of Dec 13, 2026, 2:25 AM MT, 3, gives the say to the owner of this file): a circle in the phase `armed` lays NOTHING until the circling
+    // bird is painted, so no strike and no lightning stands at a perch. To undo: take this line out in the head that paints the circling bird.
+    if (item.state === FALCON_WAITS) return;
     const now = sink.now ?? item.endAt ?? item.until ?? 0;
     const bright = clamp01(settings(sink).brightness);
     // THE EAGLES' LIGHTNING, read as the share of its shown life that is spent.

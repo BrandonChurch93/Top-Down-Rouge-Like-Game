@@ -7,13 +7,14 @@ import type { ScreenNow } from '../../ui/flow';
 import { LAND_REFUSED } from '../../ui/land-refused';
 import { screens as ABANDON_SCREENS } from '../../ui/binders/abandon_confirm';
 import { CONFIRM as PROMPT_BUY, screens as BUY_SCREENS, momentOf as buyMomentOf } from '../../ui/binders/buy_confirm';
-import { TABS as CODEX_TABS } from '../../ui/binders/codex_armoury';
+import { TABS as CODEX_TABS, screens as ARMOURY_SCREENS, linkOf as armouryLinkOf, press as armouryPress } from '../../ui/binders/codex_armoury';
+import type { ArmouryView } from '../../ui/binders/codex_armoury';
 import { screens as BESTIARY_SCREENS } from '../../ui/binders/codex_bestiary';
 import { TURN } from '../../ui/binders/g2/turn';
 import { START as LAND_START, screens as LAND_SCREENS, press as landPress } from '../../ui/binders/land_view';
 import type { LandView } from '../../ui/binders/land_view';
 import { screens as LOADOUT_SCREENS } from '../../ui/binders/loadout';
-import { screens as OUTFITTER_SCREENS } from '../../ui/binders/outfitter';
+import { EQUIP as LOOK_EQUIP, lookControl, looksOf, pickedOf as lookPickedOf, screens as OUTFITTER_SCREENS } from '../../ui/binders/outfitter';
 import type { OutfitView } from '../../ui/binders/outfitter';
 import { DEVICES as REMAP_DEVICES, isSlot as isRemapSlot, screens as REMAP_SCREENS } from '../../ui/binders/remap_keys';
 import type { Device, RemapView } from '../../ui/binders/remap_keys';
@@ -22,9 +23,10 @@ import { CANCEL as DISCARD_CANCEL, RESUME, screens as RESUME_SCREENS } from '../
 import type { ResumeView } from '../../ui/binders/resume_panel';
 import { settingControl } from '../../ui/binders/settings';
 import { screens as STABLE_SCREENS } from '../../ui/binders/stable';
-import { screens as STORE_SCREENS, tabControl } from '../../ui/binders/store';
+import { BUY as STORE_BUY, ITEMS as STORE_ITEMS, pickedOf as stockPickedOf, screens as STORE_SCREENS, stockOf, tabControl, tileControl } from '../../ui/binders/store';
 import type { StoreView } from '../../ui/binders/store';
-import { BUY as FORGE_BUY, REFUND as FORGE_REFUND, SINGLES as FORGE_SINGLES, newSaveView as newForge, screens as UPGRADES_SCREENS } from '../../ui/binders/upgrades';
+import { BUY as FORGE_BUY, KINDS as FORGE_KINDS, REFUND as FORGE_REFUND, SINGLES as FORGE_SINGLES, newSaveView as newForge, rowControl as forgeRow, screens as UPGRADES_SCREENS } from '../../ui/binders/upgrades';
+import type { ForgeView } from '../../ui/binders/upgrades';
 import { ENTER as MAP_ENTER, LANDS, landControl, screens as MAP_SCREENS } from '../../ui/binders/world_map';
 import { STEPPER_ENDS } from '../../ui/compose';
 import { settingRows } from '../../ui/settings-rows';
@@ -43,13 +45,23 @@ type Said =
    * `across`: the press was Left or Right (a slider in focus takes it, game-plan/GAME-PLAN-settings.md l.297).
    * `stops`: the press was a key of a Move row (./keyboard), which moves the stops of the World Map and of the
    * view of a land and nothing else (l.292, "Arrows/`WASD` move stops"; `takeIntent`).
+   * `tab`: the key was Tab (./keyboard): it keeps the list's order where an arrow steps by the rows of a grid
+   * (`takeIntent`, the Store's grid, the row O3024).
    */
-  | { kind: 'focus'; step: 1 | -1; across?: boolean; stops?: true }
+  | { kind: 'focus'; step: 1 | -1; across?: boolean; stops?: true; tab?: true }
   | { kind: 'quick'; position: number }
   | { kind: 'reroll' | 'banish' | 'hold' | 'skip' }
   | { kind: 'tab'; step: 1 | -1 }
   /** A step of the figure's turn on its plinth, -1 to the left and 1 to the right (game-plan/GAME-PLAN-settings.md l.264, l.265). */
   | { kind: 'turn'; step: 1 | -1 }
+  /**
+   * A page of the list, -1 up and 1 down (game-plan/GAME-PLAN-settings.md l.296, the Codex's three: "Arrows/
+   * `PageUp`/`PageDown` scroll"; the keeper's row O3110, floor reader 7's fault 40). The keys' file says it for
+   * Page Up and Page Down on the ground of a page (./keyboard, `keyIntent`); which screen pages, which list and
+   * how far are told below (`pageStep`, `pageList`, `pagedTo`); the page stands the list (src/app/game.ts).
+   * `takeIntent` takes nothing by it. To undo: this kind, the three functions and their uses.
+   */
+  | { kind: 'scroll'; step: 1 | -1 }
   /**
    * A key or a button pressed while a slot of Remap keys listens, by the word of its cap (game-plan/GAME-PLAN-settings.md l.306).
    * `from`: the device it was pressed on; absent, the keyboard. The word alone does not say it: `X` is a key and a button.
@@ -85,8 +97,9 @@ export type Intent = Said & { confirms?: true; moves?: { step: 1 | -1; across?: 
 /**
  * `role`: the role its element has in the file laid (src/ui/compose.ts, `Control.role`): a tab is told by it.
  * `picked`: the control is drawn as the one picked of its kind (src/ui/compose.ts, `Control.picked`): the tab that is open.
+ * `drawn`: where the control is drawn (src/ui/compose.ts, `Control.drawn`): a grid's rows and columns are told by it.
  */
-export interface ControlLike { id: string; enabled: boolean; aside?: boolean; role?: string; picked?: boolean }
+export interface ControlLike { id: string; enabled: boolean; aside?: boolean; role?: string; picked?: boolean; drawn?: { x: number; y: number } }
 
 /**
  * The lists' places once the list of the control in focus has been moved to show it whole (a control's `list`
@@ -487,6 +500,16 @@ export class Focus {
     this.tabTo = null;
   }
   /**
+   * The focus walked to a thing of the grid it stands in, by where the things are drawn and not by the list's
+   * order (`takeIntent`, the Store's grid, the row O3024): a step as `move` makes one, so what `move` forgets is
+   * forgotten here too.
+   */
+  walk(controls: readonly ControlLike[], id: string): void {
+    this.stand(id);
+    const left = this.left;
+    if (left !== null && controls.some((c) => c.enabled && c.id === left.id)) this.left = null;
+  }
+  /**
    * A key or a button that opens a screen and is a press on no control (Open Settings, game-plan/
    * GAME-PLAN-settings.md l.291; `takeIntent`, "the focus stays where it is"): the control the focus stands on
    * is kept as a press is, so that `leaves` has the focus back on it when the screen it opened closes. Told
@@ -728,6 +751,68 @@ const DEED_SCREENS: readonly string[] = [...OUTFITTER_SCREENS, ...STABLE_SCREENS
 export function tabbed(screen: string): boolean {
   return screen === PAUSE || screen === SETTINGS || STOCK_SCREENS.includes(screen) || Object.values(CODEX_TABS).includes(screen);
 }
+/**
+ * THE WAY AN INTENT PAGES THE LIST OF THE SCREEN THAT STANDS, or 0 (the keeper's row O3110). The screens are the
+ * Codex's three (game-plan/GAME-PLAN-settings.md l.296: "Arrows/`PageUp`/`PageDown` scroll", "D-pad/Right Stick/
+ * `LT`/`RT` scroll"). The intents: `scroll` (Page Up, Page Down), and `turn` where no arrow of a plinth is shown:
+ * the plan's own rows are "Turn plinth left / Page up" and "Turn plinth right / Page down" (l.264, l.265: `[`,
+ * `]`, `LT`, `RT`), one row with two names, so where no plinth stands the row's press is the page. -1 is up.
+ */
+export function pageStep(screen: string, controls: readonly ControlLike[], intent: Intent): 1 | -1 | 0 {
+  if (!Object.values(CODEX_TABS).includes(screen)) return 0;
+  if (intent.kind === 'scroll') return intent.step;
+  return intent.kind === 'turn' && !controls.some((c) => c.id === TURN.left || c.id === TURN.right) ? intent.step : 0;
+}
+/** What `pageList` and `pagedTo` read of a window that moves (src/ui/compose.ts, `Scroll`). */
+export interface ListLike { name: string; rect: { height: number }; over: number; axis?: 'x'; place?: true; lead?: string }
+/**
+ * The list a page key moves, or null: of the lists that go up and down and are longer than their boxes (not a
+ * map, not a window led by another), the one that holds the control in focus, else the first of the screen.
+ * PICK (l.296 says "scroll" and names no list): the list the focus is in is the list the arrows move (LR363).
+ */
+export function pageList<S extends ListLike>(scrolls: readonly S[], focused: string | undefined): S | null {
+  const long = scrolls.filter((s) => s.axis === undefined && s.place !== true && s.lead === undefined && s.over > 0);
+  return long.find((s) => s.name === focused) ?? long[0] ?? null;
+}
+/**
+ * Where a list stands after a page from `at`, in the list's own pixels: one height of its window on, never past
+ * its top or its last row. PICK (l.296 gives no amount): a page is the window's own height, read off the list
+ * laid; no number is typed.
+ */
+export function pagedTo(list: ListLike, at: number, step: 1 | -1): number {
+  return Math.min(list.over, Math.max(0, at + step * list.rect.height));
+}
+/**
+ * THE RIGHT STICK'S STEP ON A SCREEN THAT PAGES, or 0 (l.296: "D-pad/Right Stick/`LT`/`RT` scroll"; O3110).
+ * `aim`: the stick after its dead zone, nothing inside it (./gamepad, `PadRead.aim`). `leaned`: it was out of
+ * rest at the read before (l.318: "menu analog sticks ... must return to neutral after a screen transition
+ * before scrolling"). Up or down is told from left and right as the focus's stick is (./gamepad). 1 is down.
+ * PICK (the plan gives the stick no speed on a list): one lean after a rest is one step of the focus, as a
+ * press of the D-pad, and the focus moves the list (LR363). A stick that scrolls smoothly asks a speed: the lead's.
+ */
+export function stickStep(aim: { x: number; y: number } | null, leaned: boolean): 1 | -1 | 0 {
+  if (aim === null || leaned || aim.y === 0 || Math.abs(aim.y) < Math.abs(aim.x)) return 0;
+  return aim.y > 0 ? 1 : -1;
+}
+/**
+ * NO PRESS CHANGES A THING THE PLAYER CANNOT SEE (the lead's term on O3110, Dec 12, 2026, 4:09 PM MT: "while the
+ * focus stands outside the window, an arrow or a press of confirm first turns the list to the focus and changes
+ * nothing by that press"). After a page the ring may stand on a control its list shows whole no more (the app's
+ * builder's pick: the ring stays on its control). The places the lists take INSTEAD of the press, or null where
+ * the press goes its way: no page stood the list off the focus (`paged`), the intent is neither an arrow
+ * (`focus`) nor confirm, or the control stands whole (`moved` null: ./lists `placesFor` of the control in
+ * focus, the road the focus moves a list by).
+ * PICK (the term names "an arrow or a press of confirm"): the arrows of both ways and the stick's step, all
+ * `focus`; confirm; and A KEY THAT A ROW HOLDS (the type `Intent`: `confirms`, `moves`), which the taker turns
+ * into confirm or the focus's move on a screen that does not read the row (the app's builder's word of Dec 12,
+ * 4:16 PM MT). PICK, his: such a key turns the list first on a screen that reads its row too, wider by a hair.
+ * Every other intent (back, a tab, a page more) goes its way. PICK: asked after a page alone; a list a
+ * wheel or a finger moved off the focus is as it was before this row (LEAD-RULINGS.md LR363: "a wheel or a drag
+ * after it moves the list freely"). To undo: return null.
+ */
+export function shownFirst(intent: Intent, paged: boolean, moved: Record<string, number> | null): Record<string, number> | null {
+  return paged && (intent.kind === 'focus' || intent.kind === 'confirm' || intent.confirms === true || intent.moves !== undefined) ? moved : null;
+}
 /** The control of the tab that is open on a screen of the Store's kind or of the Codex; undefined on every other screen. */
 function openTab(core: Core, screen: ScreenNow): string | undefined {
   if (STOCK_SCREENS.includes(screen.id)) {
@@ -788,6 +873,31 @@ function mapStep(controls: readonly ControlLike[], on: string | null, step: 1 | 
 }
 
 /**
+ * A step of the focus from a thing of the Store's grid, by where the things are drawn (the row O3024): the
+ * thing the step comes to (`to`), or null at an outer edge of a row, where Left and Right stop; `leaves`: the
+ * step is Up on the top row or Down on the bottom row, and goes on by the list's order from the first or the
+ * last thing of the grid (`to`). Undefined where the focus is on no thing of the grid. The rows are the things
+ * drawn at one height, the columns read from left to right; the things that wait under the list's window are
+ * drawn at their places down the list (src/ui/compose.ts, `Control.unseen`) and are stops as the others are.
+ */
+function gridStep(controls: readonly ControlLike[], on: string | null, step: 1 | -1, across: boolean): { to: string | null; leaves: boolean } | undefined {
+  const things = new Set(STORE_ITEMS.map((item) => tileControl(item.id)));
+  const grid = oneEach(controls.filter((c) => c.enabled && things.has(c.id))).flatMap((c) => (c.drawn === undefined ? [] : [{ id: c.id, x: c.drawn.x, y: c.drawn.y }]));
+  const now = grid.find((c) => c.id === on);
+  if (now === undefined) return undefined;
+  const row = (y: number) => grid.filter((c) => c.y === y).sort((a, b) => a.x - b.x);
+  if (across) {
+    const line = row(now.y);
+    return { to: line[line.indexOf(now) + step]?.id ?? null, leaves: false };
+  }
+  const heights = [...new Set(grid.map((c) => c.y))].sort((a, b) => a - b);
+  const y = heights[heights.indexOf(now.y) + step];
+  if (y === undefined) return { to: grid[step > 0 ? grid.length - 1 : 0]!.id, leaves: true };
+  // The thing straight over or under; under a row with fewer things, the thing of it drawn nearest.
+  return { to: row(y).reduce((best, c) => (Math.abs(c.x - now.x) < Math.abs(best.x - now.x) ? c : best)).id, leaves: false };
+}
+
+/**
  * THE LEVEL A CONTROL OF THE LAND VIEW IS THE SEAL OF, by the binder's own word (src/ui/binders/land_view.ts
  * `press`: a press of a seal stays on the Land view and names its level); null for every other control and on
  * every other screen.
@@ -805,13 +915,62 @@ function sealIn(core: Core, screen: ScreenNow, id: string): number | null {
  * seal of the Land view the focus has come to stand on is pressed as a tap presses it ("Tap and click pick as
  * today"), so the level panel tells that level. Nothing where the focus stands on a control that is no seal
  * ("On a tab, on the action or on Back the detail keeps the thing last in focus"), on the seal of the level
- * picked already, or on another screen (the World Map's land tip is a head of its own).
+ * picked already. The Store, the Upgrades, the Outfitter and the Armoury are `tileIn` below; nothing on any
+ * other screen (the World Map's land tip is a head of its own).
  * NOT HERE: where the focus first lands as the Land view opens (row O3007), and the focus thrown off a locked
  * seal while its picture waits (row O3099): both stand as they stood.
  */
-function pickInFocus(core: Core, screen: ScreenNow, id: string | null): void {
+function pickInFocus(core: Core, focus: Focus, screen: ScreenNow, id: string | null): void {
   const level = id === null ? null : sealIn(core, screen, id);
-  if (level !== null && level !== (core.view() as LandView).level) core.act(id!);
+  if (level !== null && level !== (core.view() as LandView).level) { core.act(id!); return; }
+  const tile = id === null ? null : tileIn(core, screen, id);
+  // The tile the focus came to is the player's own pick of it: the focus is told as of a press (`Focus.press`),
+  // so the place kept after a deed is the thing the focus picked (`Focus.thing`), as after a tap on it.
+  if (tile !== null && tile.of !== tile.picked) { focus.press(screen, id!); core.act(id!); }
+}
+/**
+ * THE THING A CONTROL IS THE TILE OF, AND THE THING PICKED, ON THE FOUR SCREENS OF THE MENUS WITH A DETAIL AREA
+ * (the keeper's rows O3264 the Upgrades, O3268 the Store, O3271 the Outfitter, O3272 the Armoury; the same
+ * ruling fr7r7 as `pickInFocus` above, which names "the Store, the Upgrades ... and any other of that kind";
+ * floor reader 7's tests/app/upgrades-detail-follows-the-focus.test.ts, store-detail-follows-the-focus.test.ts,
+ * outfitter-preview-follows-the-focus.test.ts and armoury-detail-follows-the-focus.test.ts). Each is asked of
+ * its binder's own names: a tile of the Store's stock on the tab that stands, a row of the forge, a look of the
+ * Outfitter's tab, and on the Armoury what its `press` would choose on a view with no entry chosen (the tile of
+ * an entry met; a link of the detail is no tile, and an entry not met has no detail: row O3267). Null for a
+ * control that is no such tile (a tab, a section, the action, an arrow of the plinth, Back) and on every other
+ * screen.
+ * `deed`: the button of the screen's deed on the thing picked (the Store's and the forge's BUY, the Outfitter's
+ * EQUIP), which a Confirm on the tile of the thing picked presses (`takeIntent`, Confirm); null on the Armoury,
+ * whose entries have none.
+ * PICK: the tile in focus is pressed as a tap presses it, so it sounds as the tap does beside the sound of the
+ * focus's move, as the seal of the Land view has since O3261. To undo: this function to null.
+ * NOT HERE: where the focus first lands as a screen opens.
+ */
+function tileIn(core: Core, screen: ScreenNow, id: string): { of: string; picked: string | undefined; deed: string | null } | null {
+  const on = (screens: readonly string[]): boolean => screens.some((name) => name === screen.id);
+  const view = core.view();
+  if (view === undefined) return null;
+  if (on(STORE_SCREENS)) {
+    const store = view as StoreView;
+    const item = stockOf(store).find((i) => tileControl(i.id) === id);
+    return item === undefined ? null : { of: item.id, picked: stockPickedOf(store)?.id, deed: STORE_BUY };
+  }
+  if (on(UPGRADES_SCREENS)) {
+    const row = [...FORGE_KINDS.map((kind) => kind.id), ...FORGE_SINGLES].find((name) => forgeRow(name) === id);
+    return row === undefined ? null : { of: row, picked: (view as ForgeView).selected, deed: FORGE_BUY };
+  }
+  if (on(OUTFITTER_SCREENS)) {
+    const looks = view as OutfitView;
+    const look = looksOf(looks.tab).find((i) => lookControl(i.id) === id);
+    return look === undefined ? null : { of: look.id, picked: lookPickedOf(looks)?.id, deed: LOOK_EQUIP };
+  }
+  if (on(ARMOURY_SCREENS)) {
+    if (armouryLinkOf(id) !== null) return null;
+    const { chosen, ...bare } = view as ArmouryView;
+    const step = armouryPress(bare, id);
+    return step !== null && step.kind === 'stay' && step.view.chosen !== undefined ? { of: step.view.chosen, picked: chosen, deed: null } : null;
+  }
+  return null;
 }
 
 /** Take an intent on the screen showing. Returns what it became. */
@@ -869,6 +1028,28 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       // O3007; a level picked by a pointer while the focus stood elsewhere): Confirm picks it, as before.
       const level = sealIn(core, screen, id);
       if (level !== null && level === (core.view() as LandView).level) return has(LAND_START) ? core.act(LAND_START) : 'none';
+      // THE DEED OF THE TILE IN FOCUS, IN THE STORE, ON THE UPGRADES AND IN THE OUTFITTER (rows O3264, O3268 and
+      // O3271; the same ruling fr7za (a): "Confirm on the thing in focus does its deed ...; on a locked thing it
+      // opens nothing"; game-plan/GAME-PLAN-settings.md l.316: a prompt closed "restores focus to the exact
+      // button or grid tile that opened it"; l.314: the focus "moves right/down into the content list or grid,
+      // then into the primary action bar (Buy/Equip/Confirm)"). The thing in focus is the thing picked
+      // (`pickInFocus`), and the focus steps through one list: on its way from a tile to BUY or EQUIP it passes
+      // the tiles between, and each is picked as it is passed. Without this no thing but the last of its list
+      // could be bought or worn by the keys alone. Confirm on the tile of the thing picked is the press on the
+      // screen's button of the deed (`tileIn`, `deed`) where that button takes one; where it takes none (a
+      // thing owned, locked, or past the wallet) Confirm is the press of the tile, as before, which opens
+      // nothing and changes nothing. The focus is told of both presses, the tile and then
+      // the button, as of a tap on each (`Focus.press`), so what is held of the focus after a prompt closes and
+      // after a deed stands as it stood.
+      // PICK (the ruling says nothing of a tile in focus that is NOT the thing picked: the first landing, a
+      // thing picked by a pointer while the focus stood elsewhere): Confirm picks it, as before. PICK: after
+      // the Buy prompt closes the focus stands on BUY, as after a press on BUY today; l.316 also names "the grid
+      // tile that opened it", not built. To undo: this block out.
+      const tile = tileIn(core, screen, id);
+      if (tile !== null && tile.deed !== null && tile.of === tile.picked && has(tile.deed)) {
+        focus.press(screen, tile.deed);
+        return core.act(tile.deed);
+      }
       return core.act(id);
     }
     case 'focus': {
@@ -929,6 +1110,29 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
           return 'screen';
         }
       }
+      // ON THE STORE'S GRID UP AND DOWN STEP BY ROWS, AND LEFT AND RIGHT STOP AT THE GRID'S OUTER EDGES (the
+      // keeper's row O3024; the lead's ruling fr7u of Dec 11, 2026, 12:06 AM MT, on game-plan/
+      // GAME-PLAN-settings.md l.315: "2D grids (Store items, Bestiary portraits, World Map stops) clamp at
+      // outer edges or step to the adjacent action column", and l.314: "Focus order: top-to-bottom,
+      // left-to-right matching visual layout"; floor reader 7's tests/app/store-grid-steps-by-rows.test.ts).
+      // Every arrow stepped one place on in the list: Down came to the thing beside, and Right on the right
+      // column came to the left column of the row below.
+      // With the focus on a thing of the grid: Left and Right (`across`) come to the thing drawn beside it in
+      // its row, and at the row's end are nothing; Up and Down come to the thing drawn over or under it.
+      // PICK (l.315 says "or step to the adjacent action column" and the ruling names one test on one grid):
+      // Up on the top row and Down on the bottom row go on by the list's order, from the first and from the
+      // last thing of the grid: to the control before the grid and to the one after it, as before this
+      // rule. To undo: `leaves` read as a stop.
+      // TAB KEEPS THE LIST'S ORDER (the app builder's ruling of Dec 12, 2026, 6:53 PM MT: "a player who tabs
+      // must come to every thing of the Store, and by rows he would never stand on the right column";
+      // src/app/inputs/keyboard.ts says the key by `tab`; tests/app/store-grid-tab-keeps-the-list.test.ts).
+      // The Bestiary's portraits (l.315) are not turned here: the ruling names the Store. To undo: `way` undefined.
+      const way = intent.tab !== true && STORE_SCREENS.some((s) => s === screen.id) ? gridStep(controls, focus.on(screen, controls), intent.step, intent.across === true) : undefined;
+      if (way !== undefined) {
+        if (way.to === null) return 'none';
+        focus.walk(controls, way.to);
+      }
+      const walked = way !== undefined && !way.leaves;
       // THE CORE IS TOLD WHERE THE FOCUS CAME TO REST (the keeper's rows O3232 and O3256; the lead's ruling fr7r6
       // (c) of Dec 11, 2026, 6:05 PM MT: "the ring of the keys is read as the controllers ... the tip opens on
       // focus and closes when the focus leaves"; LR243 (3); floor reader 7's
@@ -937,9 +1141,9 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       // stayed beside a door the ring had left. What a rest does is the core's (`Core.restOn`: Main's lock tip,
       // and nothing on any other screen). Told on the moves of this last line alone: the steps the screens above
       // take in their own ways (the maps, the rails, the lists) are theirs. To undo: `moved` straight to its answer.
-      const moved = focus.move(screen, controls, intent.step);
-      // The level in focus is the level picked (row O3261, `pickInFocus`): the seal the focus came to is pressed as a tap presses it.
-      if (moved) { core.restOn(focus.peek(screen, controls), 'focus'); pickInFocus(core, screen, focus.peek(screen, controls)); }
+      const moved = walked || focus.move(screen, controls, intent.step);
+      // The thing in focus is the thing picked (rows O3261, O3264, O3268, O3271 and O3272, `pickInFocus`): the seal, the tile or the row the focus came to is pressed as a tap presses it.
+      if (moved) { core.restOn(focus.peek(screen, controls), 'focus'); pickInFocus(core, focus, screen, focus.peek(screen, controls)); }
       return moved ? 'screen' : 'none';
     }
     case 'quick': return HAND.includes(screen.id) ? core.act(`card:${intent.position}`) : 'none';

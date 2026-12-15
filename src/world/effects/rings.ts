@@ -117,8 +117,32 @@ export const RINGS = {
    * paint a glint holds its green over any ground, and by the lead's rule of flashing the paint stays: a rider
    * with flashing off still sees his heal. The motes stay light, small dust on a body.
    */
-  heal: { piece: 'spark', count: 7, stagger: 0.35, across: 0.6, spread: 1.3, from: 0.3, to: 1.4, rise: 1.2, alpha: 1, tint: 0x38ffb0 },
-  healGlints: { piece: 'pickup', count: 3, stagger: 0.45, across: 1.3, spread: 1, from: 0.5, to: 1.9, rise: 0.7, alpha: 1, tint: 0x38ffb0, paint: true },
+  /**
+   * NO POINT OF IT OVER HIS COLLAR EITHER (O2821; tests/world/effects/heal-points.test.ts). Pick (1) above held
+   * the MIDDLE of every piece under his collar. A piece is laid about its middle, so its paint stands over it: the
+   * upper points of the highest glint stood about 3.16 of his radius over his place and the highest mote 2.88, his
+   * collar 2.62, and they crossed his helm. PICKS, mine, by Rule 24, a working look: the glints are born between
+   * 0.6 and 1.45 and rise 0.5 (before: 0.5, 1.9, 0.7); the motes are born up to 1.05 (before: 1.4), their rise
+   * kept. So the highest paint of each stands about 2.5 over his place, and the lowest edge of each still stands
+   * over his place, on him and not on the floor. Counts, sizes, spread and tint are kept: the cure drops nothing
+   * and shrinks nothing, it lowers.
+   */
+  heal: { piece: 'spark', count: 7, stagger: 0.35, across: 0.6, spread: 1.3, from: 0.3, to: 1.05, rise: 1.2, alpha: 1, tint: 0x38ffb0 },
+  /**
+   * A GLINT GROWS IN (O3435; tests/world/effects/heal-first-glint.test.ts). The first glint is born on the heal's
+   * first tick, and a glint is the largest piece of a heal: it stood at its whole size where nothing stood the
+   * tick before, a pop. PICKS, mine, by Rule 24, a working look: a glint is laid at `growFrom` of its size at its
+   * birth and is whole at `grow` of its own life, by even steps, about its own anchor, so no point of it stands
+   * higher than when it is whole. Even, not quicker at first: a heal is short and a glint lives a few ticks;
+   * quicker at first put the most of its growing into the one step after its birth, a pop again, and even steps
+   * are the smallest largest step. Its opacity, its place, its count and its whole size are kept.
+   * Under Reduce Motion nothing grows: a growing is a motion, and there it stands whole from its birth, as
+   * every piece of the rings stands where its motion would end.
+   * `growFrom` stands between two bounds, and neither is bent: under half its size at its birth (the new test's
+   * meaning of growing in), and at no moment smaller than a mote (heal-reads.test.ts, "a glint is the larger: it
+   * is the sign, the motes its dust"; a first cut at a quarter of its size failed that clause).
+   */
+  healGlints: { piece: 'pickup', count: 3, stagger: 0.45, across: 1.3, spread: 1, from: 0.6, to: 1.45, rise: 0.5, alpha: 1, tint: 0x38ffb0, paint: true, grow: 0.3, growFrom: 0.48 },
   level: { piece: 'spark', count: 14, stagger: 0.5, across: 0.8, spread: 1.6, from: 0.6, to: 3.2, rise: 1.8, alpha: 1, tint: 0xffffff },
   revive: { piece: 'spark', count: 18, stagger: 0.6, across: 0.9, spread: 1.8, from: 0.4, to: 3.2, rise: 2, alpha: 1, tint: 0xffffff },
   /**
@@ -205,7 +229,7 @@ const lifted = (item: WorldItem, lift: number): WorldItem => ({ ...item, y: item
 const STEP = (Math.sqrt(5) - 1) / 2;
 const frac = (v: number): number => v - Math.floor(v);
 
-type Motes = { readonly piece: string; readonly count: number; readonly stagger: number; readonly across: number; readonly spread: number; readonly from: number; readonly to: number; readonly rise: number; readonly alpha: number; readonly tint: number; readonly paint?: boolean };
+type Motes = { readonly piece: string; readonly count: number; readonly stagger: number; readonly across: number; readonly spread: number; readonly from: number; readonly to: number; readonly rise: number; readonly alpha: number; readonly tint: number; readonly paint?: boolean; readonly grow?: number; readonly growFrom?: number };
 
 /**
  * Motes rising on the knight: things in motion on a body, light (LR328 (2), (3)). The place and the birth of
@@ -222,8 +246,10 @@ function motes(sink: WorldSink, book: FrameBook, item: WorldItem, m: Motes, t: n
     if (own < 0 || own >= 1) continue;
     const x = item.x + (frac((i + 0.5) * STEP) * 2 - 1) * m.spread * item.size;
     const y = item.y - (m.from + frac((i + 0.5) * STEP * STEP) * (m.to - m.from) + (still ? 0 : m.rise * (1 - (1 - own) * (1 - own)))) * item.size;
+    // a piece that grows in (`grow`) is small at its birth and whole at that share of its own life; standing still, it is whole
+    const grown = still || !m.grow || own >= m.grow ? 1 : (m.growFrom ?? 0) + (1 - (m.growFrom ?? 0)) * (own / m.grow);
     // whole at its birth and gone at its end, and the later a mote is born the fainter: the whole light fades with its life
-    lay(sink, name, f, x, y, k, 0, (1 - own * own) * (1 - t * t) * m.alpha * brightness, m.tint, m.paint !== true);
+    lay(sink, name, f, x, y, k * grown, 0, (1 - own * own) * (1 - t * t) * m.alpha * brightness, m.tint, m.paint !== true);
   }
 }
 

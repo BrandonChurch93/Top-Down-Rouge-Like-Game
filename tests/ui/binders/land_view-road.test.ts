@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { buildData, levelId } from '../../../src/sim/contract/index';
 import type { LevelData } from '../../../src/sim/contract/index';
-import { each, kids, named } from '../../../src/ui/bind';
+import { clockText, each, kids, named } from '../../../src/ui/bind';
 import { BINDERS } from '../../../src/ui/bound';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { LOCK, START, bind, featuredKey, frontierOf, isOpenLevel, momentOf, press, screens, sealControl, show, viewOf } from '../../../src/ui/binders/land_view';
@@ -26,14 +26,25 @@ const ALL = LAND.levels.map((l) => l.level);
 const sealsOn = (elements: LayoutElement[]): { level: number; seal: LayoutElement }[] =>
   [...each(elements)].flatMap((seal) => { const m = /^seal (\d+)$/.exec(seal.name); return m === null ? [] : [{ level: Number(m[ONE]), seal }]; });
 const ringOn = (elements: LayoutElement[]): string | undefined => [...each(elements)].find((el) => el.name.startsWith('selected ring'))?.name;
-/** The view a composed moment shows, read off its file: a seal with a tick is a level won. */
+/**
+ * The view a composed moment shows, read off its file: a seal with a tick is a level won; a line of the longest
+ * ride and a bar of the lord's best are the level's records (row O2012), the clock in the wave clock's ticks.
+ */
 function viewOn(elements: LayoutElement[]): LandView {
-  const title = [...each(elements)].find((el) => el.text_key === 'menu.map.land_name')!.vars!['land_caps'];
+  const all = [...each(elements)];
+  const title = all.find((el) => el.text_key === 'menu.map.land_name')!.vars!['land_caps'];
+  const level = Number(all.find((el) => el.text_key === 'menu.land.level')!.vars!['level']);
+  const clock = all.find((el) => el.text_key === 'menu.land.longest')?.vars?.['clock'];
+  const share = all.find((el) => el.name === 'best lord fight bar fill')?.amount;
+  let ticks = NONE;
+  if (clock !== undefined) while (clockText(ticks) !== clock) ticks += ONE;
   return {
     gold: plain(named(elements, 'wallet')!.text!),
     land: levels.find((l) => l.name.toUpperCase() === title)!.code!,
-    level: Number([...each(elements)].find((el) => el.text_key === 'menu.land.level')!.vars!['level']),
+    level,
     cleared: sealsOn(elements).filter(({ seal }) => kids(seal).some((k) => k.name.endsWith(' tick'))).map((s) => s.level),
+    ...(clock === undefined ? {} : { longest: { [level]: ticks } }),
+    ...(share === undefined ? {} : { lordBest: share }),
   };
 }
 /**
@@ -88,8 +99,11 @@ describe('the Land view shown from a view of the road', () => {
         expect(look([el]), `${of.name}: ${el.name}`).toEqual(look([from]));
       }
     }
+    // Files of one save and files of the build are both read, and every file is one or the other (since row
+    // O2012 the build's are as many as the planning's: its two files of a level's records came with it).
     expect(one).toBeGreaterThan(NONE);
-    expect(two).toBeLessThan(one);
+    expect(two).toBeGreaterThan(NONE);
+    expect(one + two).toBe(FILES.length);
   });
   it('a pick, of a locked level too, moves the ring and the panel and nothing of the lane\'s states; a level won moves the knight\'s level on', () => {
     for (const of of FILES) {

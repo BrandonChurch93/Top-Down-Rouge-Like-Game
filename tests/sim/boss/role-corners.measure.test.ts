@@ -22,7 +22,16 @@
  * SINCE THE KEEPER'S ROW O783 (Dec 10, 2026) what is told and what hurts of those five cards is the card's
  * rectangle itself, the contract's box (role.ts, bandOn; held by tests/sim/boss/role-band-box.test.ts): the
  * measure reads a box as it reads a capsule (its half width for the radius, its own four corners for the
- * band's rectangle) and says nought for the corners. W4 is a capsule still and is measured as before.
+ * band's rectangle) and says nought for the corners. W4's told sides are capsules still and are measured as
+ * before.
+ *
+ * SINCE THE KEEPER'S ROW O2045 (Dec 11, 2026) W4's marching row is the contract's box too (warlord.ts, rowOf:
+ * its length across the march from the aisle's edge to the wall, its half width half the row's depth; a side
+ * with no floor is a point without size, a capsule still). Until Dec 12, 2026 this measure read capsules
+ * alone on a tick the row hurts and so counted none: its red on `live.ticks` with the word was the
+ * measure's, no row that did not hurt (the floor reader's two rides of Dec 12, 2026, 3:44 and 3:47 PM MT).
+ * It reads the row's box as it reads the lanes' (its half width for the radius, its own four corners, and
+ * those of the box grown by the paint's outset).
  *
  * OF W4, MUSTER LINE: its two told sides against the ring's wall (how far each reaches beyond it, in any way
  * and along the march; how far the rectangle the paint lays about a capsule does), a grid of places laid
@@ -95,13 +104,16 @@ function holdingCorners(c: Capsule, grown = 0): Vec[] {
   return out;
 }
 
-/** The four corners of a box of the contract (its middle, its half vector along its length, its half width). */
-function boxCorners(b: { x: number; y: number; hx: number; hy: number; w: number }): Vec[] {
+/**
+ * The four corners of a box of the contract (its middle, its half vector along its length, its half width),
+ * or of that box grown on every side by a measure.
+ */
+function boxCorners(b: { x: number; y: number; hx: number; hy: number; w: number }, grown = 0): Vec[] {
   const half = Math.hypot(b.hx, b.hy);
-  const nx = half > 0 ? -b.hy / half : 0;
-  const ny = half > 0 ? b.hx / half : 0;
+  const ux = half > 0 ? b.hx / half : 0;
+  const uy = half > 0 ? b.hy / half : 0;
   const out: Vec[] = [];
-  for (const a of [1, -1]) for (const s of [1, -1]) out.push({ x: b.x + a * b.hx + s * nx * b.w, y: b.y + a * b.hy + s * ny * b.w });
+  for (const a of [1, -1]) for (const s of [1, -1]) out.push({ x: b.x + a * (b.hx + ux * grown) - s * uy * (b.w + grown), y: b.y + a * (b.hy + uy * grown) + s * ux * (b.w + grown) });
   return out;
 }
 
@@ -315,7 +327,8 @@ describe.skipIf(!ASKED)('O790, a measure: the corners of a card\'s rectangle bes
       // the Warlord's own place along the march (the scene keeps a lane from the back of what hurts or of
       // the body that owns the hazard, src/scenes/level/footprint.ts, keptLane).
       if (listedLive === null && lives.length === 2 && f.state.clock.tick >= (lives[0]!.liveAt + lives[0]!.endAt) / 2) {
-        const backs = lives.map((h) => wholeOf(h.shape)).map((s) => (s.kind === 'capsule' && s.r > 0 ? Math.min((s.x0 - ring.x) * u.x + (s.y0 - ring.y) * u.y, (s.x1 - ring.x) * u.x + (s.y1 - ring.y) * u.y) - s.r : NaN));
+        const alongOf = (p: Vec): number => (p.x - ring.x) * u.x + (p.y - ring.y) * u.y;
+        const backs = lives.map((h) => wholeOf(h.shape)).map((s) => (s.kind === 'box' ? Math.min(...boxCorners(s).map(alongOf)) : s.kind === 'capsule' && s.r > 0 ? Math.min(alongOf({ x: s.x0, y: s.y0 }), alongOf({ x: s.x1, y: s.y1 })) - s.r : NaN));
         const body = f.body.pos;
         listedLive = `tick ${f.state.clock.tick} (the march from ${lives[0]!.liveAt} to ${lives[0]!.endAt}): the rows' backs ${backs.map((b) => b.toFixed(3)).join(' and ')} L along the march of the ring's middle; `
           + `the Warlord ${((body.x - ring.x) * u.x + (body.y - ring.y) * u.y).toFixed(3)} L along it and ${((body.x - ring.x) * u.y - (body.y - ring.y) * u.x).toFixed(3)} L across it (the aisle's middle ${own.gap.toFixed(3)}), his radius ${f.body.radius}; `
@@ -323,14 +336,17 @@ describe.skipIf(!ASKED)('O790, a measure: the corners of a card\'s rectangle bes
       }
       for (const h of lives) {
         const s = wholeOf(h.shape);
-        if (s.kind !== 'capsule') continue;
+        // A row with floor is a box, its half width where the capsule's radius stood; a side with no floor is
+        // a point without size, a capsule (O2045).
+        if (s.kind !== 'capsule' && s.kind !== 'box') continue;
+        const half = s.kind === 'box' ? s.w : s.r;
         live.ticks += 1;
-        widen(live.r, s.r);
+        widen(live.r, half);
         // The told sides' own shape, still, on a tick that hurts: wider than the row is deep.
-        if (s.r > m.deepL / 2 + 1 / 1000) live.asTold += 1;
-        if (s.r > 0) {
-          for (const p of holdingCorners(s)) widen(live.corner, away(p) - ring.r);
-          for (const p of holdingCorners(s, outset)) widen(live.paintCorner, away(p) - ring.r);
+        if (half > m.deepL / 2 + 1 / 1000) live.asTold += 1;
+        if (half > 0) {
+          for (const p of s.kind === 'box' ? boxCorners(s) : holdingCorners(s)) widen(live.corner, away(p) - ring.r);
+          for (const p of s.kind === 'box' ? boxCorners(s, outset) : holdingCorners(s, outset)) widen(live.paintCorner, away(p) - ring.r);
         }
       }
     }

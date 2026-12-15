@@ -104,9 +104,9 @@ async function endToMain(at: Page): Promise<void> {
   expect(at.core.screen().id).toBe('main_menu');
   await settled(at.saves);
 }
-/** A page loaded again on a copy of the store, at the Resume panel. */
-async function loadedAgain(from: Page): Promise<Page> {
-  const at = await page(new Map(from.map));
+/** A page loaded again on a copy of the store, at the Resume panel; with `modules`, a page of those rules (as `page`). */
+async function loadedAgain(from: Page, modules?: () => Modules): Promise<Page> {
+  const at = await page(new Map(from.map), modules);
   expect(at.core.act(TO_MAIN)).toBe('screen');
   expect(at.core.act(RESUME_CARD)).toBe('screen');
   expect(at.core.screen().id).toBe('resume_panel');
@@ -484,7 +484,10 @@ describe('OWED O2722: the forms made in a ride reach its receipt through the pag
     expect(first.core.act(RIDE)).toBe('screen');
     heardForms(first);
     await saveAndLeave(first);
-    const again = await loadedAgain(first);
+    // The page loaded again rides the quiet field the ride was made on, and tells nothing more: no road of a
+    // player takes a ride up with other rules than made it (row O158, measured Dec 14, 2026: the real director's
+    // clause of a take-up throws on a state the stubs made). The forms of before come from the record alone.
+    const again = await loadedAgain(first, quietField);
     expect(again.core.act(RESUME)).toBe('screen');
     again.core.step();
     await endToMain(again);

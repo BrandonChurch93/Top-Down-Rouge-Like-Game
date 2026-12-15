@@ -9,7 +9,9 @@
 //   move   every tick from the tick the entry ends, in the place of its own loop;
 //   rest   at a Rise again (LR34);
 //   hit    after a hit lowered the body's health and left it alive;
-//   died   on the tick the body dies, before the frame clears what the boss made.
+//   died   on the tick the body dies, before the frame clears what the boss made;
+//   resumed  once at a take-up of the ride from the store (O158), in the warning and in the fight, before
+//          the frame fades anything and makes the fight anew.
 // A role keeps its state under ONE key of fight.own, plain data that can be saved and hashed (no class, no
 // Map, no undefined in a list, no minus zero). The keys taken: `skylord`, `warlord`, `runner`, `marksman`,
 // `bombardier`, and a signature's `<role key>.la<land>` (a key a role, so
@@ -25,7 +27,7 @@ import { TAU, atan2, cos, hypot, sin } from '../../core/math';
 import { SOUND_KEY_ANY, SOUND_KEY_JOIN, cueNumber, cueNumberHas, kitCard, proseNumber, soundCues, soundTriggers, views } from '../../data/index';
 import type { CueNumberCue, CueNumberName, KitCardCode, SettingName } from '../../data/index';
 import { addEnemy, firstHit, moveRound, placeFree, shapeBox, solidGap, solidNormal, solidsOf } from '../contract/index';
-import type { AnyShape, BossFight, Bounds, BoxShape, Ctx, DamageClass, DataId, Enemy, EnemyForm, EnemyHit, Hazard, HazardMark, Json, Shape, SimData, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BossFight, Bounds, BoxShape, Ctx, DamageClass, DataId, Enemy, EnemyForm, EnemyHit, Hazard, HazardMark, Json, JsonObject, Shape, SimData, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
 import { sayMoment } from './beats';
 
 /** The roles of this hand, by the word the level's row gives them (LevelFight.row.role). */
@@ -105,6 +107,88 @@ export interface Role<K extends RoleKit = RoleKit> {
    * 2:37 PM MT, by the lead's ruling R117). A reading alone: it writes nothing and no state moves by it.
    */
   shut?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean;
+  /**
+   * LR67 (game-plan/BALANCE-build.md l.96, "A Freeze attempt during a committed tell or strike instead
+   * applies the hard-body slow"; the lead's ruling ct77 of Dec 10, 2026, 5:43 PM MT: "A WINDUP IS
+   * COMMITTED"): is the role's body committed to a hostile tell or strike on this tick? The roles' side of
+   * the contract's word (src/sim/contract/modules.ts, BossModule.committed), for the frame to hand through
+   * its door (index.ts, the boss builder's). true from the first step of a wind-up to the end of its strike,
+   * a beat's tell and strike with them; false in every other phase of the loop (the walks, the rests, the
+   * recoveries, the opening: where a Freeze holds the body, `held`); undefined where the role says nothing
+   * (`committedOf`, `stamped`). A reading alone: it writes nothing, sends no event and draws from no stream.
+   * `stamped` gives it to every role of the kit.
+   */
+  committed?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean | undefined;
+  /**
+   * O158, clause 4: THE RIDE IS TAKEN UP FROM THE STORE (game-plan/GAME-PLAN-exact-rules.md l.125, H4: "If a
+   * boss or lord fight was in progress ... replay its full warning and start the same boss at full health
+   * and the opening phase, not its recorded tell or old helper positions"; work/INTEGRATION.md, "O158, the
+   * row for the mapper": "THE BOSS ROLES ...: their helpers, marks and calling cards go with the fight;
+   * none of an old helper's places is kept"; the contract's door, src/sim/contract/modules.ts, Resumable).
+   * The roles' side of the frame's `resumed` (index.ts, the boss builder's; settled with him on Dec 12,
+   * 2026, 6:53 to 7:32 PM MT). The frame asks it once at a take-up, in the warning and in the fight, BEFORE
+   * it fades anything: `body` is the boss's own where it stands and is not gone, null in the warning. After
+   * it, in a fight under way, the frame clears what the boss made (its parts, its helpers, every hazard of
+   * owner 'boss', the entry marks), fades the body with no kill and lays the warning anew with a bag made
+   * WHOLE NEW: nothing of `fight.own[role.key]` is left. The role's `begin` runs again when the new body
+   * stands.
+   * WHAT THE ROLE DOES HERE: it lowers what the frame's clearing does not reach, which is every solid it
+   * raised (`lowerRaised`), and it GIVES BACK what H4 says outlives the fight, plain data, or nothing. What
+   * it gives back the frame lays under `fight.own['kept']` of the new bag (KEPT_KEY) and reads no more; the
+   * role's `begin` takes it out as it reads it (`takeKept`). Asked in a warning whose bag still holds a
+   * `kept` no `begin` has read (a ride saved again in the warning a take-up replayed), the role gives that
+   * back as it stands.
+   * THE DOOR'S RULES (Resumable): own keys alone; no tick is run and no checkpoint asked; the same save
+   * asked twice gives the same answer and the same state; it may send events.
+   * `stamped` gives the door to every role of the kit; a role writes one of its own only where it keeps a
+   * thing (the Runner, runner.ts).
+   */
+  resumed?(state: State, ctx: Ctx, fight: BossFight, body: Enemy | null): JsonObject | void;
+}
+
+/**
+ * O158: the key of the fight's bag under which the frame lays what a role's `resumed` gave back (index.ts,
+ * BossOwn.kept; the boss builder's word of Dec 12, 2026, 7:24 PM MT). The answer is a bag of bags: what a
+ * role keeps lies in it under the role's own key, so that a land's signature can keep a thing beside it
+ * under its own.
+ */
+export const KEPT_KEY = 'kept';
+
+function isBag(said: Json | undefined): said is JsonObject {
+  return typeof said === 'object' && said !== null && !Array.isArray(said);
+}
+
+/** What a take-up kept and no `begin` has read yet: the whole answer as the frame laid it, or undefined. */
+export function keptOf(fight: BossFight): JsonObject | undefined {
+  const kept = fight.own[KEPT_KEY];
+  return isBag(kept) ? kept : undefined;
+}
+
+/**
+ * A role's `begin` reads what its `resumed` kept: the bag under `key`, or undefined where nothing was kept.
+ * The frame's key is taken out of the fight's bag on this reading, so that a `kept` that stands is one no
+ * `begin` has read (Role.resumed) and no word of an old fight rides on in the new one.
+ */
+export function takeKept(fight: BossFight, key: string): JsonObject | undefined {
+  const kept = keptOf(fight);
+  delete fight.own[KEPT_KEY];
+  const mine = kept?.[key];
+  return isBag(mine) ? mine : undefined;
+}
+
+/**
+ * O158: every solid the boss of this fight raised is taken off the field on this tick, through the field's
+ * own door (field.lower: one event barrierEnded each, 'lowered'): the Runner's wall, the Skylord's fallen
+ * blocks, the stakes, the mirrors and the spike clusters of the lands' signatures. The frame's clearing
+ * reaches no solid (index.ts, clearMade: parts, helpers, hazards, entry marks), and one raised with no end
+ * of its own whose maker has left would stand for the rest of the level
+ * (tests/sim/integration/barrier-no-end.test.ts). Read off the field's own list by the owner's word, so
+ * that no bag need be right for it. Only a role of this kit calls it, in its own fight: the Breaker's
+ * solids are the frame's to lower (the boss builder's word of Dec 12, 2026, 6:55 PM MT), and a lord's the
+ * lords'.
+ */
+export function lowerRaised(state: State, ctx: Ctx): void {
+  for (const id of (state.field.barriers ?? []).filter((b) => b.owner === 'boss').map((b) => b.id)) ctx.modules.field.lower?.(state, ctx, id);
 }
 
 /**
@@ -142,7 +226,7 @@ export function sayCard(fight: BossFight, key: string, cards: Readonly<Record<st
  * the role's `cardOf`.
  */
 export function stamped<K extends RoleKit>(role: Role<K>, cards: Readonly<Record<string, KitCardCode>>, parts: Readonly<Record<string, string>> = {}): Role<K> {
-  const { begin, move, entry, rest, hit, died } = role;
+  const { begin, move, entry, rest, hit, died, resumed } = role;
   const codes = Object.values(cards);
   const key = role.key;
   const codeOf = (word: string): KitCardCode | '' => (Object.hasOwn(cards, word) ? cards[word] : undefined) ?? '';
@@ -171,6 +255,28 @@ export function stamped<K extends RoleKit>(role: Role<K>, cards: Readonly<Record
       say(state, fight);
       sayOpen(ctx, fight, was);
     },
+  };
+  /*
+   * LR67, whether the body is committed (Role.committed): the bag's own word, the one `held` is handed.
+   * PICK (game-plan/BALANCE-build.md l.96 names "a move, rest or recovery" and "a committed hostile tell or
+   * strike", and no entry): before the role's loop begins (`start`: the entry, in which the frame does not
+   * call the role's move, so the role neither holds a Freeze nor marks it unheld) the role says nothing,
+   * and where its bag is not laid. What stands there is the frame's to say, whose the entry is.
+   */
+  out.committed = (_state, _ctx, fight) => {
+    const own = fight.own[key] as unknown as LoopOwn | undefined;
+    return own === undefined || own.phase === START ? undefined : committedOf(own);
+  };
+  /*
+   * O158, the take-up from the store (Role.resumed). In the warning no bag of the role is laid: what an
+   * earlier take-up kept and no `begin` has read is given back as it stands, and nothing is touched. In the
+   * fight the solids the boss raised are lowered, and the role's own door, where it has one, says what
+   * outlives the fight. Nothing is stamped and no opening told: the frame makes the fight anew after it.
+   */
+  out.resumed = (state, ctx, fight, body) => {
+    if (fight.own[key] === undefined) return keptOf(fight);
+    lowerRaised(state, ctx);
+    return resumed?.call(role, state, ctx, fight, body);
   };
   if (entry) {
     // The entry's tick is the role's call as the others are: what it opens or closes is told as it ends.
@@ -306,6 +412,24 @@ export function layOwn<T extends LoopOwn>(fight: BossFight, key: string, own: T)
 export function setOpen(state: State, _ctx: Ctx, fight: BossFight, open: boolean, until: Tick): void {
   fight.open = open;
   fight.openUntil = open ? until : state.clock.tick;
+}
+
+/** The phase of a role's bag before its loop begins: the entry. */
+const START = 'start';
+/** The phases of a role's loop in which its body is committed (LR67): a wind-up, where a role has one, a tell and a strike. */
+const COMMITTED: readonly string[] = ['windup', 'tell', 'strike'];
+
+/**
+ * LR67 (game-plan/BALANCE-build.md l.96; the lead's ruling ct77 of Dec 10, 2026, 5:43 PM MT, "A WINDUP IS
+ * COMMITTED"): is a role committed to a hostile tell or strike, by its bag? Yes from the first step of a
+ * wind-up to the end of its strike, and in the tell and the strike of a beat of its land's signature (the
+ * bag's `inter`, beat.ts); no in every other phase. The ONE reading of it: a role hands this to `held`, so
+ * that what the role does not hold and what it says it is committed to are one thing, and `stamped` answers
+ * the frame's asking (Role.committed) with it. It reads the bag and writes nothing.
+ */
+export function committedOf(own: LoopOwn): boolean {
+  const part = (own as LoopOwn & { inter?: { part: string } | null }).inter?.part;
+  return COMMITTED.includes(own.phase) || part === 'tell' || part === 'strike';
 }
 
 /**
@@ -466,6 +590,35 @@ export function entryKeyOf(cue: string): number {
  */
 export function entryKeyBegins(ctx: Ctx, cue: CueNumberCue, tick: Tick, from: Tick): boolean {
   return tick === from + ctx.ticks((cueNumber(cue, ENTRY_KEY) - 1) * ctx.data.number('boss_entry_key_s'));
+}
+
+/**
+ * The data's door of a number that a cue's row holds by the body that plays it (the keeper's row O3496; the
+ * data builder's `cueNumberOfBody(cue, name, body)`, as he wrote it on Dec 12, 2026): the number, or none
+ * where the row names none for that body. This tree holds no such door of the data yet, so the caller hands
+ * it in; where it stands it is this word's own default (the lead's br223 (2) and (4), 11:25 PM MT).
+ */
+export type NumberByBody = (cue: CueNumberCue, name: CueNumberName, body: DataId) => number | undefined;
+
+/**
+ * The entry key a cue plays on at the entry of this body: the body's own where the data holds the cue's key
+ * by body (one cue that two bodies play, each at a key pose of its own entry), else the cue's own as
+ * entryKeyOf reads it; none (0) where neither names one. A cue the view does not hold is not asked of the
+ * door.
+ */
+export function entryKeyOfBody(cue: string, body: DataId, byBody: NumberByBody): number {
+  if (!isNumbered(cue)) return 0;
+  return byBody(cue, ENTRY_KEY, body) ?? entryKeyOf(cue);
+}
+
+/**
+ * entryKeyBegins, for the body whose entry it is: the first tick of the entry key the data names for this
+ * body at the cue, else of the cue's own. A role that asks it of a cue whose row names an entry key
+ * neither for this body nor of its own is stopped aloud.
+ */
+export function entryKeyBeginsFor(ctx: Ctx, cue: CueNumberCue, body: DataId, tick: Tick, from: Tick, byBody: NumberByBody): boolean {
+  const key = byBody(cue, ENTRY_KEY, body) ?? cueNumber(cue, ENTRY_KEY);
+  return tick === from + ctx.ticks((key - 1) * ctx.data.number('boss_entry_key_s'));
 }
 
 /** The ticks a cue of the plan's sound list plays, by its own length there; 0 where the list holds no such cue or names no length. */

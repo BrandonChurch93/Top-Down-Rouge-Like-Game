@@ -41,7 +41,7 @@ BARE = os.path.join(ROOT, 'out', 'work', 'stills', 'kit-without')
 TAKES = os.path.join(HERE, 'original', 'takes')
 WELL = os.path.join(HERE, 'original', 'redraw', 'well.art.normal.png')
 ITEMS = os.path.join(ROOT, 'public', 'assets', 'items')
-# The approved pictures, read out of the tree by `git show origin/main:<path>` into APPROVED_DIR (never checked out whole).
+# The approved pictures, read out of the tree by `git show HEAD:<path>` into APPROVED_DIR (never checked out whole).
 APPROVED_DIR = os.environ.get('APPROVED_DIR', '/tmp/appr')
 APPROVED = {'UI17-1': 'ui17-1.png', 'UI13-1_m1': 'ui13-1_m1.png', 'UI13-1_m5': 'ui13-1_m5.png', 'UI13-3': 'ui13-3.png'}
 WINDOWS = {'wide': ('computer', 'the wide window'), 'phoneUpright': ('upright_phone', 'the upright phone')}

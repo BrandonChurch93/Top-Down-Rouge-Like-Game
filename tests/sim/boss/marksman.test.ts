@@ -12,7 +12,7 @@ const FILE_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_MS });
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, levels } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
-import { CLOCKWISE } from '../../../src/sim/contract/index';
+import { CLOCKWISE, DANGER_MARK_KINDS } from '../../../src/sim/contract/index';
 import type { AnyShape, Shape, Vec } from '../../../src/sim/contract/index';
 import type { Ground } from '../../../src/sim/boss/beat';
 import { dist, spend, tellSeconds } from '../../../src/sim/boss/role';
@@ -32,6 +32,8 @@ const T = { tell: 1 / 2, life: 1 / 4, open: 1, delay: 1 / 4 };
 const fixture = (strong = false, seams?: MarksmanSeams): F =>
   roleFixture((frame) => marksman(frame, seams ? [{ land: fightOf('Marksman', strong).land, role: 'Marksman', name: 'a test', key: 'test', seams }] : []), 'Marksman', strong);
 const own = (f: F) => marksmanOwn(f.fight);
+/** The word a patch of lingering ground prints (src/sim/contract/types.ts, DANGER_MARK_KINDS): the keeper's row O1467. */
+const PATCH = 'patch';
 const n = (f: F, name: Parameters<F['data']['number']>[0]) => f.data.number(name);
 /** The extra of a first loop's tell (l.146). */
 const extra = (f: F) => n(f, 'boss_first_loop_extra_tell_s');
@@ -613,6 +615,46 @@ describe('card M3, Fall Back (l.333 to l.342)', () => {
     ticks(f, tell - 1);
     expect(own(f).phase).toBe('tell');
     expect(f.body.pos).toEqual(scene.body);
+  });
+
+  // The keeper's row O1467 (the lead's br211 of Dec 12, 2026: "the mark of kind patch on the two caltrop
+  // patches"): the marks' painter paints a patch "only where a live round item's `mark` says `patch`", and
+  // the caltrops said no word, so they were drawn "as the SAME generic live circle". The word is its maker's
+  // to write (src/sim/contract/types.ts, DANGER_MARK_KINDS, 'patch': "lingering ground, printed as a disc";
+  // "Patches that are ONE hit share Hazard.group, and the scene hands a painter those discs together").
+  it('O1467: each caltrop of a Fall Back prints the word of lingering ground, its own ring from the tick its tell begins to its end, and the rings of one Fall Back are one cast', () => {
+    for (const strong of [false, true]) {
+      const f = fixture(strong);
+      toFallBack(f, middle(f), 2 / 3);
+      tick(f);
+      expect(own(f)).toMatchObject({ phase: 'tell', attack: 'fallback' });
+      const told = f.state.clock.tick;
+      const ids = own(f).patches.map((p) => p.id);
+      expect(ids.length).toBeGreaterThan(1);
+      const printed = ids.map((id) => {
+        const h = hazardById(f, id);
+        expect(DANGER_MARK_KINDS).toContain(PATCH);
+        expect(h.mark?.kind, `the word of the caltrop ${id}`).toBe(PATCH);
+        // The print is the ring that hurts, a thing of the mark's own (no shape shared with what hurts).
+        expect(h.mark?.shape).toEqual(h.shape);
+        expect(h.mark?.shape).not.toBe(h.shape);
+        expect(h.mark?.from).toBe(told);
+        expect(h.mark?.preview).toBeUndefined();
+        // One Fall Back is one cast: "one Graze at most once a second, on one shared clock" (l.158, l.338).
+        expect(h.group).toBe(ids[0]);
+        return structuredClone(h.mark);
+      });
+      // The word stands while they lie, as it was written.
+      const endAt = hazardById(f, ids[0]!).endAt;
+      until(f, () => {
+        park(f);
+        return f.state.clock.tick === endAt - 1;
+      }, 'the last tick of the patches');
+      ids.forEach((id, k) => {
+        expect(hazardById(f, id).phase).toBe('live');
+        expect(hazardById(f, id).mark).toEqual(printed[k]);
+      });
+    }
   });
 
   it('the strike: it leaps the card\'s length straight away from the rider in the card\'s time and does not hurt; the caltrops lie for the card\'s time; after the card\'s recovery the loop continues with no rest', () => {

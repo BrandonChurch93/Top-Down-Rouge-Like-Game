@@ -25,11 +25,16 @@ for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object'
 // the still where the line crosses a health mark.
 // `--lay holed`: the ring alone with a strip cut out of it, bodies on its outer line and on the strip's sides
 // (pack-places.ts, HOLED): the sheet of the line on a holed mark (addendum 029 rule 7).
+// `--lay cleave`: a larger cone alone, the Ironclad Captain's Heavy Cleave by the data's numbers, where the dense
+// cone stands and no body (pack-state.ts, `cleave`): the keeper's row O2649, cell 1. Ask it with `--lands LA1`.
+// `--lay quake`: the Briar Boggart's Quake with the strip behind its stone, the rules' own hazard as kept in
+// dev/quake-strip.json, the rider in the strip's middle, no body (pack-state.ts, `quake`): the keeper's rows
+// O2625 and O2626. Ask it with `--lands LA7`.
 // `--lay slabs`: the Dawn Archon's slabs of the Marble Sentence and no body, two boards of four (dev/slabs.ts;
 // the mapper's row O1313): the still of a square-ended lane as the scene lists a slab.
 // `--lay every`: the cap of bodies and a mark of every one, each its maker's (pack-state.ts): the load the
 // line's cost is bounded by (dev/line-cost.mjs), no state of play.
-const LAY = a.lay === 'every' ? 'every' : a.lay === 'dense' ? 'dense' : a.lay === 'thin' ? 'thin' : a.lay === 'bar' ? 'bar' : a.lay === 'holed' ? 'holed' : a.lay === 'slabs' ? 'slabs' : 'pair';
+const LAY = a.lay === 'every' ? 'every' : a.lay === 'dense' ? 'dense' : a.lay === 'cleave' ? 'cleave' : a.lay === 'thin' ? 'thin' : a.lay === 'bar' ? 'bar' : a.lay === 'holed' ? 'holed' : a.lay === 'quake' ? 'quake' : a.lay === 'slabs' ? 'slabs' : 'pair';
 // `--lines pale,whole` (the cure's sheet: dev/rim-over.ts): after the stills as built, the same moments with
 // each danger mark's rim laid again over the bodies, as <land>-<window>-<marks>-<pack>-rim-<line>.png. Only
 // the stills with both marks and bodies are made so: the line is the mark's, and it lies over bodies.
@@ -39,7 +44,7 @@ const LAY = a.lay === 'every' ? 'every' : a.lay === 'dense' ? 'dense' : a.lay ==
 // bare of the maker's pictures.
 const LINES = typeof a.lines === 'string' ? a.lines.split(',') : [];
 const capOf = (name) => (/phone/i.test(name) ? 'cap_phone' : /ipad|tablet/i.test(name) ? 'cap_ipad' : 'cap_computer');
-const OUT = typeof a.out === 'string' ? a.out : LAY === 'every' ? 'out/work/marks/pack-every' : LAY === 'dense' ? 'out/work/marks/pack-dense' : LAY === 'thin' ? 'out/work/marks/pack-thin' : LAY === 'bar' ? 'out/work/marks/pack-bar' : LAY === 'holed' ? 'out/work/marks/pack-holed' : LAY === 'slabs' ? 'out/work/marks/pack-slabs' : 'out/work/marks/pack';
+const OUT = typeof a.out === 'string' ? a.out : LAY === 'every' ? 'out/work/marks/pack-every' : LAY === 'dense' ? 'out/work/marks/pack-dense' : LAY === 'cleave' ? 'out/work/marks/pack-cleave' : LAY === 'thin' ? 'out/work/marks/pack-thin' : LAY === 'bar' ? 'out/work/marks/pack-bar' : LAY === 'holed' ? 'out/work/marks/pack-holed' : LAY === 'quake' ? 'out/work/marks/pack-quake' : LAY === 'slabs' ? 'out/work/marks/pack-slabs' : 'out/work/marks/pack';
 // `--point-one`: the page at one pixel a point in every window, as it stood before MARKS 132 (pack.ts,
 // `?point=one`), for a proof of what that did to an older sheet; left out, the game's point of the window.
 const PAGE = '/src/world/marks/dev/pack.html' + (a['point-one'] === true || a['point-one'] === 'true' ? '?point=one' : '');

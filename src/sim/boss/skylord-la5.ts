@@ -26,9 +26,11 @@
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
-// WAITS:
-// - The place of a hit (the role's `hit` is told the damage, not where the blow fell): see the PICK at `hit`.
+// THE PLACE OF A HIT (l.107 "strikes her exposed flanks or back"): the seam `hit` is told the hit itself (beat.ts,
+// BeatSeams.hit), and her flank or her back is read from the place the blow comes from, by the contract's word
+// (hits.ts, hitOrigin).
 import { atan2, cos, sin } from '../../core/math';
+import { hitOrigin } from '../contract/index';
 import type { BossFight, Json, Shape } from '../contract/index';
 import { sayMoment } from './beats';
 import { rad } from './kit';
@@ -135,17 +137,23 @@ export function interruptibleFrostBreath(): Signature<SkylordSeams> {
       /**
        * Happens (l.107), Never (l.109): a blow on her flank or her back in the inhale or the breath cuts it:
        * the role spends the cone, calls no helper, and stands her open `matriarch.breath_interrupt_open_s`.
-       * PICK (the role's `hit` tells no place of the blow, WAITS): the blow comes from where the rider is.
-       * PICK (l.107 "her exposed flanks or back" names no angle): he is at her flank or her back when the
-       * line from her middle to his lies outside the cone's own width about the way it was locked: all of
-       * her that the cone does not cover.
+       * Where the blow falls: the place it comes from, by the contract's word for the hit the seam is told
+       * (hits.ts, hitOrigin; the keeper's row O2432). Where the frame hands no hit, and for a hit that says
+       * neither a place nor a kind, that is where the rider is.
+       * PICK (LA5-frostpeak-pass.md l.107 "strikes her exposed flanks or back" names no reading of a strike
+       * with no place on the ground, a bolt from the sky): it falls on no flank and cuts nothing. To undo:
+       * one line here.
+       * PICK (l.107 "her exposed flanks or back" names no angle): the blow is on her flank or her back when
+       * the line from her middle to the place it comes from lies outside the cone's own width about the way
+       * it was locked: all of her that the cone does not cover.
        */
-      hit(state, ctx, fight, body, _dealt, now) {
+      hit(state, ctx, fight, body, _dealt, now, blow) {
         if (!now || now.name !== FROST_BREATH || now.phase === 'recovery') return null;
         const own = breathOwn(fight);
         if (own.cut) return null;
-        const rider = state.rider.pos;
-        const off = atan2(rider.y - body.pos.y, rider.x - body.pos.x) - own.dir;
+        const from = blow ? hitOrigin(state, blow) : state.rider.pos;
+        if (from === null) return null;
+        const off = atan2(from.y - body.pos.y, from.x - body.pos.x) - own.dir;
         const turn = atan2(sin(off), cos(off));
         if ((turn < 0 ? -turn : turn) <= rad(ctx.data.number('matriarch.breath_cone_deg')) / 2) return null;
         own.cut = true;

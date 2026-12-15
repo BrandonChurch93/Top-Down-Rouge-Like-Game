@@ -54,9 +54,9 @@ function tick(f: Fire): void {
       // with it"; BALANCE-weapons.md l.130 names the wind-up's time): from the tick the ring's clock starts to
       // the tick before it grows, round the knight as he stands on this tick. A shape of its own beside the
       // ring's (`tell<ring>@`, phase `tell` for its whole life): no rule reads it. To undo: this one `show`.
-      // PICK (l.130, "The ring grows from 0.5 L to its last radius", gives the strike no one shape): the tell
+      // PICK (BALANCE-weapons.md l.130, "The ring grows from 0.5 L to its last radius", gives the strike no one shape): the tell
       // is the whole circle of the ring's last radius, the ground the ring will cross, as the Bulwark's tell is
-      // the whole circle its wave will reach (iron_bulwark.ts). The lead's working value of 6:16 PM MT.
+      // the whole circle its wave will reach (iron_bulwark.ts). The lead's working value of 6:16 PM MT. To undo: the shape of this `show`.
       if (f.now >= r.at) show(f, `tell${r.no}@${r.at}`, { kind: 'circle', x: at.x, y: at.y, r: last }, { from: r.at, until: r.at + from - 1, phase: 'tell' });
       continue;
     }
@@ -90,5 +90,5 @@ export const pyreNova: WeaponDef = {
 // (BALANCE-weapons.md l.79 at a period under `w_pyre_anim_s`), the band of a tick so begins where the last
 // tick's ended and no ground between `w_pyre_ring_from_L` and the last radius is left out (l.130, l.424).
 // Where the step is no longer than the band, the second term is the larger and the band is as before: at the
-// row's own rate, on every row, at the row's own Area and at the cap (clause 8 of that file). PICK (l.79
+// row's own rate, on every row, at the row's own Area and at the cap (clause 8 of that file). PICK (BALANCE-weapons.md l.79
 // names times, no band): the smallest change that leaves no ground out. To undo: the `Math.min` of l.25.

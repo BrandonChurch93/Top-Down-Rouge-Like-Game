@@ -48,6 +48,7 @@ import { COMMITTED, readRegister, wellOf, type KitRegister, type Piece, type Sea
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import type { Kit } from '../../src/ui/paint';
 import { HAIR_PX, seatIn, seatOf, type SeatOf } from '../../src/ui/seat';
+import { tallOn } from './seat-tall';
 import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
 import type { Family, Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
@@ -256,7 +257,7 @@ describe('O2788: the seat of a noted button under a scrolling list\'s foot, once
           if (sockets.length !== wanted || rules.length !== wanted) faults.push(`${where}: ${wanted} noted buttons laid, ${sockets.length} sockets and ${rules.length} rules drawn`);
           if (edges.length !== (of.seat.rule_edge !== undefined ? wanted : 0)) faults.push(`${where}: ${wanted} noted buttons laid, ${edges.length} edges drawn`);
           const on = here.plate.rect;
-          const laid = seatIn(on, of, HAIR_PX);
+          const laid = seatIn(on, of, HAIR_PX, tallOn(made.items, here.plate, of));
           if (!within(laid.seat, on)) faults.push(`${where}: the socket ${JSON.stringify(laid.seat)} is not inside its plate ${JSON.stringify(on)}`);
           if (!within(laid.seat, window)) faults.push(`${where}: the socket is not inside the list's sight`);
           if (!within(laid.rule, on)) faults.push(`${where}: the rule is not inside its plate`);

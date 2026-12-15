@@ -22,14 +22,23 @@
 // own canvas and window, and the stick read by the page's own word (`window.game.stick()`: its middle and its
 // lean, in the px the finger is told in). The stick's mode is the data's start (floating).
 //
+// RIDE A IS TURNED (the lead's sa142 of Dec 12, 2026, 9:57 PM MT, row O3400, marked for the first ten minutes):
+// "A steering thumb that was anchored BEFORE the hand opened and is still down when live play starts again
+// KEEPS ITS ANCHOR. It steers from the first live step by its offset from that anchor ... as a held key does.
+// ... A failing test first: a thumb anchored and dragged to one side, held through a hand that a second
+// fingers tap takes; the knight moves at the first live step in the held direction". The pick of Dec 6 stands
+// for ride B alone. RED BEFORE THAT CURE: A1, A2 and A3 (the stick was begun anew where the thumb rests, its
+// lean nothing). Under Node: tests/app/held-key-steers-after-a-hand.test.ts, tests/app/stick-anew.test.ts.
+//
 // THREE RIDES, each on a page of its own:
-//  A. THE STICK'S OWN FINGER (O1874). A finger lands in the zone on the ride and rests: the stick's middle is
-//     its landing (the bed's bite). The first hand opens under it; the finger slides aside, less than the
-//     chase's distance, and rests there; a second finger taps a card. When the ride goes on:
-//       A1. the stick's middle is where the finger rests;
-//       A2. the resting finger steers nothing;
-//       A3. slid back to where it first landed, it leans that way from the new middle.
-//     The control: lifted and landed anew where it rested, the page gives the middle and the lean A1 and A2 ask.
+//  A. THE STICK'S OWN THUMB, HELD THROUGH THE HAND (sa142 (a)). A finger lands in the zone on the ride and is
+//     dragged aside, less than the chase's distance, and rests there: the stick's middle is its landing and it
+//     leans that way (the bed's bite). The first hand opens under it; the thumb stays down and chooses nothing;
+//     a second finger taps a card. When the ride goes on:
+//       A1. the stick's middle is still where the thumb first landed: it keeps its anchor;
+//       A2. the thumb, resting where it was dragged to, steers that way;
+//       A3. and the knight rides that way, over steps of the page's own core taken in one task.
+//     The control: lifted and landed anew where it rested, the page gives a middle there and no lean.
 //  B. A FINGER THAT LANDED WHILE THE HAND STOOD (O1929). On the first hand a finger lands in the zone on no
 //     control and rests (the page begins no stick off the ride); a second finger taps a card. When the ride
 //     goes on:
@@ -44,16 +53,19 @@
 //       C2. slid aside, the resting finger steers nothing.
 //     The control: lifted and landed anew at the same place, the page gives the stick there.
 //     C is green before the cure too: it holds the cure's edge, not the rows.
-// A PAUSE THE PAGE LAYS ON ITSELF AND ITS RESUME ARE A SCREEN THAT STOOD OVER THE RIDE: by the cure the stick is
-// anew after it as after the hand (the thumb's lean is nothing until it moves). Software drawing lays such a
-// Pause many times a ride, so B3 is not asked of pictures that pass: the core is stepped in the slide's own task.
+// A PAUSE THE PAGE LAYS ON ITSELF AND ITS RESUME ARE A SCREEN THAT STOOD OVER THE RIDE: a thumb held through it
+// keeps its anchor as through the hand (PICK, src/app/inputs/touch.ts `anew`); a finger that waited begins the
+// stick where it rests. Software drawing lays such a Pause many times a ride, so A3 and B3 are not asked of
+// pictures that pass: the core is stepped in the pointers' own task.
 // A Pause the page lays on itself for a stalled picture (software drawing) is resumed and counted; each pointer
 // is sent only while the ride goes or the hand stands free of one, and the stick is read in the task that sent it.
 // Last line: `stick-anew: PASS` or `stick-anew: FAIL`; exit code 0 only on PASS.
-import { mkdirSync, writeFileSync } from 'node:fs';
+// `--as-built`: dist/ is ridden as it lies and never built here (a ride before a cure, on the build without it);
+// with no dist/ the check ends 1.
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
-import { config } from '../../tools/lib.mjs';
+import { at, config } from '../../tools/lib.mjs';
 import { trueWindow } from './true-window.mjs';
 
 // The check's own patience, in ms (no number of the game): each wait's far limit, and the rest between two askings.
@@ -114,7 +126,8 @@ if (typeof config().windows[name] !== 'object') throw new Error(`No window named
 const opened = trueWindow(name);
 if (opened.context.hasTouch !== true) throw new Error(`--window=${name}: a window of no touch has no stick.`);
 
-ensureBuilt();
+if (!process.argv.includes('--as-built')) ensureBuilt();
+else if (!existsSync(at('dist', 'index.html'))) { console.log('stick-anew: FAIL  --as-built: no built site lies'); process.exit(1); }
 const site = await serveDist();
 const { browser, drawing } = await launch({});
 let bad = 0;
@@ -286,12 +299,12 @@ async function ride(word, withThumb, onCard = false) {
     const far = SLIDE_RADII * reach;
     let landed = null;
     if (withThumb) {
-      // THE BED: the thumb lands on the ride and rests; the stick's middle is its landing.
+      // THE BED: the thumb lands on the ride and is dragged aside; the stick's middle is its landing, and it leans that way.
       landed = await freePlace(far);
       if (landed === null) { say(false, `${name}, ${word}: no place of the lower window lies on no control of the ride`); return; }
-      const on = await landOnRide(landed);
+      const on = await landOnRide(landed, slide(landed, { x: landed.x + far, y: landed.y }));
       if (on === null) return;
-      say(near(on.middle, landed) && on.steer.x === 0 && on.steer.y === 0, `${name}, ${word}: THE BED: a thumb landed on the ride at ${px(landed)} is the stick: its middle ${px(on.middle)}, its lean ${JSON.stringify(on.steer)} (the radius ${reach.toFixed(1)} px)`);
+      say(near(on.middle, landed) && on.steer.x > 0, `${name}, ${word}: THE BED: a thumb landed on the ride at ${px(landed)} and dragged ${far.toFixed(1)} px aside is the stick: its middle ${px(on.middle)}, its lean ${JSON.stringify(on.steer)} (the radius ${reach.toFixed(1)} px)`);
       if (!near(on.middle, landed)) return;
     }
     await page.evaluate(() => { window.__stickAnew.haste = true; });
@@ -310,9 +323,10 @@ async function ride(word, withThumb, onCard = false) {
       landed = await freePlace(far);
       if (landed === null) { say(false, `${name}, ${word}: no place of the lower window lies on no control of the hand`); return; }
     }
-    // Where the thumb rests when the ride goes on: A, slid aside on the hand; B and C, where it landed on the hand.
+    // Where the thumb rests when the ride goes on: A, where it was dragged to on the ride; B and C, where it landed on the hand.
     const rests = withThumb ? { x: landed.x + far, y: landed.y } : landed;
-    const onHand = await sendWhen(withThumb ? slide(landed, rests) : [down(landed)], 'hand');
+    // A: the thumb is told once more where it rests, as a finger that stays down is.
+    const onHand = await sendWhen(withThumb ? [{ type: 'pointermove', pointer: THUMB, at: rests }] : [down(landed)], 'hand');
     if (onHand === null) return;
     await pictures(AFTER);
     const held = await read();
@@ -321,7 +335,7 @@ async function ride(word, withThumb, onCard = false) {
         `${name}, ${word}: THE BED: the thumb landed at ${px(rests)} on a card of the hand, in the stick's zone, chooses nothing: hand ${held.hand}, the same cards; the stick's middle then ${px(onHand.middle)}`);
     } else {
       say(held.hand === hand.hand && held.cards === hand.cards && held.part === 'rest' && held.detail === null,
-        `${name}, ${word}: THE BED: the thumb ${withThumb ? `slid to ${px(rests)}` : `landed at ${px(rests)}`} on the hand chooses nothing and shows nothing: hand ${held.hand}, at ${held.part}, the detail ${JSON.stringify(held.detail)}; the stick's middle then ${px(onHand.middle)}`);
+        `${name}, ${word}: THE BED: the thumb ${withThumb ? `held at ${px(rests)}` : `landed at ${px(rests)}`} on the hand chooses nothing and shows nothing: hand ${held.hand}, at ${held.part}, the detail ${JSON.stringify(held.detail)}; the stick's middle then ${px(onHand.middle)}`);
     }
     await still('1-the-thumb-on-the-hand');
     // The other finger taps a card: down and up on its middle.
@@ -340,13 +354,15 @@ async function ride(word, withThumb, onCard = false) {
       if (leant === null) return;
       say(leant.middle === null && leant.steer.x === 0 && leant.steer.y === 0, `${name}, ${word}: C2: slid ${far.toFixed(1)} px aside to ${px(aside)} it steers nothing: the lean is ${JSON.stringify(leant.steer)}, the middle ${px(leant.middle)}`);
     } else {
-      say(near(on.middle, rests), `${name}, ${word}: ${withThumb ? 'A1' : 'B1'}: when the ride goes on the stick's middle is where the thumb rests, ${px(rests)}: it is ${px(on.middle)}${withThumb ? ` (the thumb first landed at ${px(landed)})` : ''}`);
+      if (withThumb) say(near(on.middle, landed), `${name}, ${word}: A1: when the ride goes on the stick's middle is still where the thumb first landed, ${px(landed)}: it is ${px(on.middle)} (the thumb rests at ${px(rests)})`);
+      else say(near(on.middle, rests), `${name}, ${word}: B1: when the ride goes on the stick's middle is where the thumb rests, ${px(rests)}: it is ${px(on.middle)}`);
     }
     if (withThumb) {
-      say(on.steer.x === 0 && on.steer.y === 0, `${name}, ${word}: A2: the resting thumb steers nothing: the lean is ${JSON.stringify(on.steer)}; the knight went ${way(went)} over ${WATCHED} pictures`);
-      const back = await sendWhen(slide(rests, landed), 'ride');
-      if (back === null) return;
-      say(back.steer.x < 0, `${name}, ${word}: A3: slid back ${far.toFixed(1)} px to ${px(landed)} the thumb leans that way from the new middle: the lean is ${JSON.stringify(back.steer)}, the middle ${px(back.middle)}`);
+      say(on.steer.x > 0, `${name}, ${word}: A2: the thumb, resting where it was dragged to, steers that way: the lean is ${JSON.stringify(on.steer)}; the knight went ${way(went)} over ${WATCHED} pictures`);
+      // The thumb is told once more where it rests; the steer the page told the core is the one ridden.
+      const rode = await sendWhen([{ type: 'pointermove', pointer: THUMB, at: rests }], 'ride', WATCHED);
+      if (rode === null) return;
+      say(rode.stepped === WATCHED && rode.way.x > 0, `${name}, ${word}: A3: and the knight rides that way: he went ${way(rode.way)} over ${rode.stepped} steps of the core in one task, the thumb not moved; the lean ${JSON.stringify(rode.steer)}, the middle ${px(rode.middle)}`);
     } else if (!onCard) {
       const leant = await sendWhen(slide(rests, aside), 'ride', WATCHED);
       if (leant === null) return;
@@ -354,7 +370,7 @@ async function ride(word, withThumb, onCard = false) {
       say(leant.stepped === WATCHED && leant.way.x > 0, `${name}, ${word}: B3: and the knight rides that way: he went ${way(leant.way)} over ${leant.stepped} steps of the core in the slide's own task (he went ${way(went)} over ${WATCHED} pictures before the slide)`);
     }
     // THE CONTROL: the same thumb lifted and landed anew where it rested gives what the lines above ask.
-    await send([up(withThumb ? landed : aside)], null);
+    await send([up(withThumb ? rests : aside)], null);
     await pictures(AFTER);
     const anew = await landOnRide(rests, withThumb || onCard ? [] : slide(rests, aside));
     if (anew === null) return;

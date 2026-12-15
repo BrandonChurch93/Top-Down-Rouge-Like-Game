@@ -44,6 +44,66 @@
       "from": "original/floor_decals_t6.png"
     },
     {
+      "name": "paving_a_j1_2",
+      "file": "paving_a_j1_2.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_a_j1_3",
+      "file": "paving_a_j1_3.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_a_j2_3",
+      "file": "paving_a_j2_3.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_a_j2_4",
+      "file": "paving_a_j2_4.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_a_j3_4",
+      "file": "paving_a_j3_4.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_a_j3_5",
+      "file": "paving_a_j3_5.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_a_j4_5",
+      "file": "paving_a_j4_5.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_a_j4_6",
+      "file": "paving_a_j4_6.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_a_j5_6",
+      "file": "paving_a_j5_6.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_a_j5_7",
+      "file": "paving_a_j5_7.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_a_j6_7",
+      "file": "paving_a_j6_7.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_a_j7_8",
+      "file": "paving_a_j7_8.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
       "name": "paving_a_p1",
       "file": "paving_a_p1.png",
       "from": "original/floor_decals_t6.png"
@@ -94,6 +154,51 @@
       "from": "original/floor_decals_t6.png"
     },
     {
+      "name": "paving_b_j1_2",
+      "file": "paving_b_j1_2.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_b_j1_3",
+      "file": "paving_b_j1_3.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_b_j2_3",
+      "file": "paving_b_j2_3.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_b_j2_4",
+      "file": "paving_b_j2_4.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_b_j3_4",
+      "file": "paving_b_j3_4.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_b_j4_5",
+      "file": "paving_b_j4_5.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_b_j4_6",
+      "file": "paving_b_j4_6.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_b_j5_6",
+      "file": "paving_b_j5_6.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_b_j6_7",
+      "file": "paving_b_j6_7.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
       "name": "paving_b_p1",
       "file": "paving_b_p1.png",
       "from": "original/floor_decals_t6.png"
@@ -136,6 +241,41 @@
     {
       "name": "paving_c",
       "file": "paving_c.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_c_j1_2",
+      "file": "paving_c_j1_2.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_c_j2_3",
+      "file": "paving_c_j2_3.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_c_j3_4",
+      "file": "paving_c_j3_4.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_c_j4_5",
+      "file": "paving_c_j4_5.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_c_j4_6",
+      "file": "paving_c_j4_6.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_c_j5_6",
+      "file": "paving_c_j5_6.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_c_j6_7",
+      "file": "paving_c_j6_7.png",
       "from": "original/floor_decals_t6.png"
     },
     {
@@ -184,6 +324,46 @@
       "from": "original/floor_decals_t6.png"
     },
     {
+      "name": "paving_d_j1_2",
+      "file": "paving_d_j1_2.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_d_j1_5",
+      "file": "paving_d_j1_5.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_d_j2_3",
+      "file": "paving_d_j2_3.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_d_j2_4",
+      "file": "paving_d_j2_4.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_d_j3_4",
+      "file": "paving_d_j3_4.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_d_j4_5",
+      "file": "paving_d_j4_5.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_d_j4_6",
+      "file": "paving_d_j4_6.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_d_j5_6",
+      "file": "paving_d_j5_6.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
       "name": "paving_d_p1",
       "file": "paving_d_p1.png",
       "from": "original/floor_decals_t6.png"
@@ -221,6 +401,26 @@
     {
       "name": "paving_e",
       "file": "paving_e.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_e_j1_2",
+      "file": "paving_e_j1_2.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_e_j1_3",
+      "file": "paving_e_j1_3.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_e_j2_3",
+      "file": "paving_e_j2_3.png",
+      "from": "original/floor_decals_t6.png"
+    },
+    {
+      "name": "paving_e_j3_4",
+      "file": "paving_e_j3_4.png",
       "from": "original/floor_decals_t6.png"
     },
     {

@@ -6,9 +6,9 @@
 // can run it"). A level's ride is two to four minutes of a quiet seat and is ridden twice (once by the bed,
 // once by checkReplay), so the plain `npm test` rides none of them. Asked:
 //
-//   BED_SWEEP=all npx vitest run tests/sim/integration/bed-every-level.test.ts        every land the data holds
-//   BED_SWEEP=3,4 npx vitest run tests/sim/integration/bed-every-level.test.ts        the lands named, a seat a land
-//   BED_SWEEP=LA1.1 npx vitest run tests/sim/integration/bed-every-level.test.ts      a level by its id
+//   BED_SWEEP=all node_modules/.bin/vitest run --fsModuleCache=false tests/sim/integration/bed-every-level.test.ts        every land the data holds
+//   BED_SWEEP=3,4 node_modules/.bin/vitest run --fsModuleCache=false tests/sim/integration/bed-every-level.test.ts        the lands named, a seat a land
+//   BED_SWEEP=LA1.1 node_modules/.bin/vitest run --fsModuleCache=false tests/sim/integration/bed-every-level.test.ts      a level by its id
 //   BED_SWEEP_SEED=1 ...                                                             the bed's other seed (BED_SEEDS)
 //
 // Unasked, every level is still named, each a skipped test, so that the file's count says what was not ridden.

@@ -104,8 +104,9 @@ describe('O347, the Burrower: a root in the dig that holds under the soil (BALAN
       expect({ x: k.dx, y: k.dy }).toEqual(dir);
       const strips = hazardsOf(bed, e).filter((z) => z.phase !== 'spent');
       expect(strips.length).toBe(1);
-      const shape = strips[0]!.shape as { kind: string; x0: number; y0: number; x1: number; y1: number; r: number };
-      for (const v of [shape.x0, shape.y0, shape.x1, shape.y1, shape.r]) expect(Number.isFinite(v)).toBe(true);
+      const shape = strips[0]!.shape as { kind: string; x: number; y: number; hx: number; hy: number; w: number };
+      expect(shape.kind).toBe('box');
+      for (const v of [shape.x, shape.y, shape.hx, shape.hy, shape.w]) expect(Number.isFinite(v)).toBe(true);
       expect(strips[0]!.shape).toEqual(stripOf(bed.state, bed.ctx, e, dug, dir, 0));
       expect(strips[0]!.phase).toBe('tell');
     }, RIDE_LIMIT_MS);

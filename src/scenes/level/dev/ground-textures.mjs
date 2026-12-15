@@ -2,7 +2,7 @@
 // 8:18 PM MT; the sheets' builder's probe of 8:17 PM MT, hunt.mjs, which this measure stands on):
 //   node src/scenes/level/dev/ground-textures.mjs [--windows ipad,wide] [--views 0.75,1] [--level LA1.1]
 //        [--seed 20261202] [--rider all] [--steps 18000] [--every 20] [--label after]
-//        [--compare before,after]
+//        [--compare before,after] [--main SHA]
 // THE ROW: on a ride eased from field_zoom_start the page holds at most ONE texture drawn into for the ground
 // layer, no larger on a side than the layer's rectangle on the screen rounded up one step (ground-step.ts,
 // capSide), and none stands when no ground look stands.
@@ -27,7 +27,6 @@
 // The page is served by the pinned Vite from the source, with no build; the browser is the machine's own
 // Chromium through playwright-core, headless.
 import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { crc32, deflateSync, inflateSync } from 'node:zlib';
 import { createServer } from 'vite';
@@ -188,7 +187,8 @@ if (typeof a.compare === 'string') {
 }
 
 const views = (typeof a.views === 'string' ? a.views.split(',') : ['0.75', '1']).map(Number);
-const main = execFileSync('git', ['merge-base', 'HEAD', 'origin/main'], { cwd: ROOT, encoding: 'utf8' }).trim().slice(0, 8);
+// The main the tree stands on is named by hand (--main): a clone that fetches no branch name holds a stale origin/main.
+const main = typeof a.main === 'string' ? a.main : 'unnamed';
 
 // 1. The rides.
 const rules = await openRules();

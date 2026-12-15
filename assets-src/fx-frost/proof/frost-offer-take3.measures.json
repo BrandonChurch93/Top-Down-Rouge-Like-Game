@@ -1,0 +1,180 @@
+{
+ "row": "O1147",
+ "leaf": "Dusk Knight - The mounts frost breath, take 3 as one offer beside the approved MU6-1 at the games size, the palest and the darkest floor, the computer and the upright phone, nothing built - main c8fa7029 - 1976x2678.jpg",
+ "leafBytes": 2020341,
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "most": 0.45,
+ "muzzleL": [
+  0.5105,
+  -0.5105
+ ],
+ "take": {
+  "file": "assets-src/fx-frost/original/t3_frost.png",
+  "sha256": "aed5104e7ff6299a4a101e3704514311684cc4f60566915d6c52c793eb96cabc",
+  "paintedPx": [
+   1381,
+   385
+  ],
+  "theRowOfItsPointPx": 203
+ },
+ "approved": {
+  "MU6-1": {
+   "path": "references/approved/Dusk Knight - Approved - MU6-1 - Mutation on the horse Frost step 1 - 1449x1085.png",
+   "sha256": "39459dea3a534e05d1d5ec0743b68f041997def5bc14f34ef4d3657871c9e59c"
+  },
+  "palest": {
+   "path": "references/approved/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+   "sha256": "01baca952ec942bedeac8e08ec8df21a7e650ff6c8727cf6a02fbce7d0881433"
+  },
+  "darkest": {
+   "path": "references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+   "sha256": "a84c83508470f3e9d6775f62667960441ad0a83cafc66b066eb0fd4737dc3950"
+  }
+ },
+ "theGamesLeaves": {
+  "wide": {
+   "file": "assets-src/fx-frost/proof/e-frost-strip-stage-1-wide-56e20bc4.measures.json",
+   "tick": 723
+  },
+  "phoneUpright": {
+   "file": "assets-src/fx-frost/proof/e-frost-strip-stage-1-phoneUpright-56e20bc4.measures.json",
+   "tick": 481
+  }
+ },
+ "picks": {
+  "THIN": 0.2,
+  "NOISE": 6,
+  "POINT_PX": 8,
+  "FAR": 1.05,
+  "cell": [
+   480,
+   402
+  ],
+  "ZOOM": 3
+ },
+ "measured": {
+  "wide": {
+   "pxPerL": 106.66666666666667,
+   "reachL": 2,
+   "deg": 45.0,
+   "riderMadeSmallerBy": 0.18151111111111112,
+   "muzzlePx": [
+    241.51,
+    190.0
+   ],
+   "farEndPx": [
+    400.39,
+    244.45
+   ],
+   "coneAcrossAtItsFarEndPx": 176.7,
+   "floors": {
+    "palest": {
+     "pxChanged": 3161,
+     "greatestChangeOf255": 87,
+     "nearestChangedPxToTheMuzzlePx": 0.49,
+     "farthestFromThePlaceAsAShareOfTheReach": 0.943,
+     "shareOfTheChangedPxInsideTheRulesCone": 0.689,
+     "greatestWidthAcrossPx": 43.9,
+     "theChangeInTenthsOfTheWayFromTheMuzzle": [
+      5283,
+      10464,
+      7949,
+      11295,
+      6953,
+      4330,
+      4742,
+      2937,
+      1049,
+      30
+     ],
+     "theApprovedPuffPx": 457,
+     "withTheLayerAtOnePxChanged": 4146
+    },
+    "darkest": {
+     "pxChanged": 4729,
+     "greatestChangeOf255": 101,
+     "nearestChangedPxToTheMuzzlePx": 0.49,
+     "farthestFromThePlaceAsAShareOfTheReach": 0.975,
+     "shareOfTheChangedPxInsideTheRulesCone": 0.752,
+     "greatestWidthAcrossPx": 45.5,
+     "theChangeInTenthsOfTheWayFromTheMuzzle": [
+      16577,
+      31280,
+      32473,
+      40159,
+      31167,
+      23956,
+      24286,
+      16407,
+      8741,
+      1459
+     ],
+     "theApprovedPuffPx": 466,
+     "withTheLayerAtOnePxChanged": 5072
+    }
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 128.5889229720473,
+   "reachL": 1.590560389592667,
+   "deg": 45.0,
+   "riderMadeSmallerBy": 0.2188154839241005,
+   "muzzlePx": [
+    278.82,
+    190.0
+   ],
+   "farEndPx": [
+    417.7,
+    255.64
+   ],
+   "coneAcrossAtItsFarEndPx": 169.4,
+   "floors": {
+    "palest": {
+     "pxChanged": 2574,
+     "greatestChangeOf255": 105,
+     "nearestChangedPxToTheMuzzlePx": 0.18,
+     "farthestFromThePlaceAsAShareOfTheReach": 0.943,
+     "shareOfTheChangedPxInsideTheRulesCone": 0.584,
+     "greatestWidthAcrossPx": 39.1,
+     "theChangeInTenthsOfTheWayFromTheMuzzle": [
+      5195,
+      7263,
+      7732,
+      9398,
+      4171,
+      4033,
+      3641,
+      2086,
+      1092,
+      67
+     ],
+     "theApprovedPuffPx": 673,
+     "withTheLayerAtOnePxChanged": 3389
+    },
+    "darkest": {
+     "pxChanged": 3969,
+     "greatestChangeOf255": 106,
+     "nearestChangedPxToTheMuzzlePx": 0.18,
+     "farthestFromThePlaceAsAShareOfTheReach": 0.982,
+     "shareOfTheChangedPxInsideTheRulesCone": 0.696,
+     "greatestWidthAcrossPx": 41.7,
+     "theChangeInTenthsOfTheWayFromTheMuzzle": [
+      14238,
+      25206,
+      25651,
+      34252,
+      24684,
+      20349,
+      20610,
+      13759,
+      7218,
+      1262
+     ],
+     "theApprovedPuffPx": 679,
+     "withTheLayerAtOnePxChanged": 4254
+    }
+   }
+  }
+ },
+ "faults": "(1) EMPTY OR UNFINISHED AREA, on the palest floor: at the ruled most the breath is all but lost on snow past the first head's length; white mist on a white floor. The approved puff holds there by the blue shade in its folds; the take's blue is too pale to do the same. A player on the pale lands would not see how far the breath reaches. (2) DOES NOT MATCH THE APPROVED PICTURE: MU6-1's breath is one round curl with a swirl in it; the take is a long level streak, and on the dark floor at the ruled most it reads as grey smoke or dust blown from the muzzle, cold only by its place: the ice blue is lost, and the six or seven crystals are not seen at all at the game's size, so the fine ice of MU6-1 is not read. (3) BLURRY WHERE IT SHOULD BE SHARP: nothing in it is crisp, not even the puff at the muzzle; beside the firmly painted rider it may read as a smear on the floor more than as air above it. (4) NOT DENSEST AT THE MUZZLE ITSELF: the first tenth of the way is thinner than the three after it; the take's point is a thin wisp and its thick puff begins a little way out (the fourth tenth holds the most paint, where it is widest). (5) NARROWER THAN THE RULES' SHAPE: about a quarter of the cone's breadth at its far end, and a part of it lies outside the cone, for the muzzle stands above the cone's point: a body frozen at the cone's side has no breath on it. (The rider and field builder, 9:10 PM MT: the plan has no sentence that a player's own attack is painted to the far corners of its hit shape.) (6) IT SLOPES DOWN from the muzzle to the ground at the far end of the reach, where MU6-1's puff leaves the muzzle level: a pick of this sheet's laying, and it may read as breath blown at the ground. (7) NOT SEEN HERE: motion (how it comes and goes); the mount facing left; stages 2 and 3; the iPad and the sideways phone; a crowd; the game's own tick. WHAT IT MENDS OF THE FIRST OFFER, to my eye: no rim, no outline on the ground, no row of round crystals; it reads as air, not as a thing. MY PICK: of the two, take 3 is the plume to build from after the look sample, with a deeper blue under it for the pale floors (a pick for then, not made here); nothing is built now."
+}

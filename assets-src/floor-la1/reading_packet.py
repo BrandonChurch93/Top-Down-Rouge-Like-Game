@@ -66,6 +66,10 @@ PACKETS = {
 }
 # What a packet shows, for its key's heading.
 SHOWS = {2: 'THE MENDED FLOOR', 3: 'THE FLOOR AS THE GAME LAYS IT TODAY (the base laid denser, the paving as lots of its groups\' pieces, every decal at the sides it was painted), ON THE IPAD AND THE SIDEWAYS PHONE'}
+# What a packet's key says of its tufts, in a line of its own under the head (the lead's fb83 of Dec 12, 2026: "the head of
+# packet 3s key gets one line saying its tufts are the old row; the packet is not laid anew"). Held word for word
+# against the key by tests/world/floors/reading-key-tufts.test.ts.
+TUFTS_SAID = {3: "THE TUFTS OF THIS PACKET ARE THE ROW AS IT WAS, NOT THE GAME'S OF TODAY: the small stones and the flowers of these pictures are laid by `tests/world/floors/tufts-were.ts` (DECALS_WERE: as painted, upright, the yellow named twice of three, and lying on the paving still), as `tests/world/floors/reading.test.ts` lays every packet, so that the packets' records are of one row of tufts. The game keeps both off the paving (`src/world/floors/look.ts`, offLots; stones-off-paving.test.ts, flowers-off-paving.test.ts, off-paving-laid.test.ts). A small stone or a flower ON a slab in these pictures is the packet's, not the game's. Said in the key since Dec 12, 2026 (the lead's fb83); the pictures and their sha256 are not moved by it."}
 VIEWS = {None: 'the whole view', 'start': 'the view a level starts in (the data\'s field_zoom_start)'}
 WINDOWS = {'wide': 'the wide window', 'ipad': 'the iPad', 'phoneUpright': 'the upright phone', 'phoneSideways': 'the phone held sideways'}
 LAYS = {1: {'plain': 'laid plainly: the floor as the game lays it', 'mirrored': 'laid mirrored: every other tile is its mirror image, each way',
@@ -169,6 +173,7 @@ def main():
     open(os.path.join(proof, packet['key'] + '.json'), 'w').write(json.dumps(key, indent=1) + '\n')
     md = [('# The key of the blind reading of floor LA1 (LR330 (1), Proof 1). No reader is given this file' if number == 1 else
            f'# The key of packet {number} of the blind reading of floor LA1, {SHOWS[number]} (LR330 (1), Proof 1). No reader is given this file'), '',
+          *([TUFTS_SAID[number], ''] if number in TUFTS_SAID else []),
           f'Made by `{key["made_by"]}` from `{os.path.relpath(packet["layouts"], ROOT)}` (sha256 {key["layouts_sha256"]}). The order is shuffled by the seed {packet["seed"]} ({key["shuffle"]}). '
           'A line\'s number is the first pixel after it, counted from the picture\'s left (lines down) or top (lines across); the first pixel is 0. '
           'The pictures are not committed (PNG, at 100%, nothing written in them); the script makes the same bytes again, held by the sha256 below.', '',

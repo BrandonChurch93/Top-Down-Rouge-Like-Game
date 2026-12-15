@@ -55,6 +55,9 @@ const BODY = data.number('rider_body_radius_L');
 type Way = 'kiter' | 'straight' | 'far';
 const WAYS: Way[] = ALL ? ['far', 'straight', 'kiter'] : ['far'];
 
+/** The field's own `place` and freePlaceAlong, as the module holds them before any ride of this file. */
+const FIELD_OWN = { place: buildModules().field.place, freePlaceAlong: buildModules().field.freePlaceAlong };
+
 /** Every level that holds a Runner's fight: its id and the fight's place in the level. */
 const RUNNER_LEVELS: { id: LevelId; fight: number }[] = [];
 for (const land of levels) {
@@ -140,7 +143,20 @@ function ride(level: { id: LevelId; fight: number }, seed: number, way: Way, atT
   return got;
 }
 
+/** One ride, and the field left as it was found: the watch over `place` taken off, freePlaceAlong set back. */
 function rideOnce(level: { id: LevelId; fight: number }, seed: number, way: Way, atTheWall: boolean, walkAlone: boolean): Ride {
+  const field = buildModules().field;
+  const own = { place: field.place, freePlaceAlong: field.freePlaceAlong };
+  try {
+    return rideWatched(level, seed, way, atTheWall, walkAlone);
+  } finally {
+    field.place = own.place;
+    if (own.freePlaceAlong === undefined) delete field.freePlaceAlong;
+    else field.freePlaceAlong = own.freePlaceAlong;
+  }
+}
+
+function rideWatched(level: { id: LevelId; fight: number }, seed: number, way: Way, atTheWall: boolean, walkAlone: boolean): Ride {
   const row = data.level(level.id);
   const modules = buildModules();
   const sim = createSim({ ...firstRideStart(data), level: level.id, firstRun: false }, seed, 'computer', modules);
@@ -391,5 +407,16 @@ describe('the first place where a gem may lie (addendum 012, rule 10), on the re
     const got = early(true, true);
     expect(got.rides).toBeGreaterThan(0);
     expect(got.gems).toBe(0);
+  }, RIDES_MS);
+
+  // THE RIDES LEAVE THE FIELD AS THEY FOUND IT. buildModules() hands every sim the same module objects
+  // (src/sim/index.ts), so a watch laid over the field's `place`, or the control's taking away of
+  // freePlaceAlong, would stand for every ride after it in this file. Each ride takes its own off.
+  it('after the rides, the control\'s among them, the field\'s `place` and its freePlaceAlong are the module\'s own again', () => {
+    expect(early(true, true).rides).toBeGreaterThan(0);
+    const field = buildModules().field;
+    expect(field.place).toBe(FIELD_OWN.place);
+    expect(field.freePlaceAlong).toBe(FIELD_OWN.freePlaceAlong);
+    expect(FIELD_OWN.freePlaceAlong).toBeDefined();
   }, RIDES_MS);
 });

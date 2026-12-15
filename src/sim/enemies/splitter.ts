@@ -8,7 +8,7 @@ import { atan2, cos, sin } from '../../core/math';
 import { rosterChild, splitterChildren } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { addHazard } from '../contract/index';
-import type { Ctx, DataId, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
+import type { BoxShape, Ctx, DataId, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import { rosterBody } from './bodies';
 import type { Hand, Host, Laid } from './frame';
 import { bagOf, bearing, cardBox, clearAt, dist, enter, hazardBy, inProgress, keysOf, lock, over, spendOwn, strikeClass, takePlace, tierOf } from './hand';
@@ -121,11 +121,10 @@ export function broodPlaces(state: State, ctx: Ctx, corpse: Vec, first: number, 
   return out;
 }
 
-/** The box of a snap in front of a body (l.321, l.332): PICK (the contract's Shape holds no rectangle before CONTRACT 3's `box`): the capsule that lies in it, from the body's centre along its locked bearing. */
-function boxOf(e: Enemy, heading: string, k: { dx: number; dy: number } = keysOf(e)): { kind: 'capsule'; x0: number; y0: number; x1: number; y1: number; r: number } {
-  const r = num(heading, 'boxWidth_L') / 2;
+/** The box of a snap in front of a body (l.321, l.332): the card's rectangle from the body's centre along its locked bearing, what hurts and what is told (./hand.ts, cardBox; the keeper's row O778: the capsule that lay in it is gone). */
+function boxOf(e: Enemy, heading: string, k: { dx: number; dy: number } = keysOf(e)): BoxShape {
   const len = num(heading, 'boxLength_L');
-  return { kind: 'capsule', x0: e.pos.x + k.dx * r, y0: e.pos.y + k.dy * r, x1: e.pos.x + k.dx * (len - r), y1: e.pos.y + k.dy * (len - r), r };
+  return cardBox(e.pos.x, e.pos.y, e.pos.x + k.dx * len, e.pos.y + k.dy * len, num(heading, 'boxWidth_L') / 2);
 }
 
 /**
@@ -144,6 +143,14 @@ export function broodsCleared(state: State): void {
 }
 
 export const splitter: Hand = {
+  // O158 (Hand.anew): a child of a brood is a child of it after a take-up (it splits no more, l.343, and its
+  // brood stands in the count of the broods, l.340), with the tick it appeared; a body that is no child
+  // starts as one newly born.
+  anew(_state: State, _ctx: Ctx, e: Enemy, old: JsonObject): void {
+    const was = old['splitter'] as Play | undefined;
+    if (was !== undefined && was.child) e.ai['splitter'] = { child: true, brood: was.brood, bornAt: was.bornAt };
+  },
+
   // The body stays planted for the tell of its close strike or its shot (ENEMIES-behaviours.md l.36), and
   // for the strike. The Recovery takes the class's push.
   // PICK (the manager's BUILD-31, item 7 (f), names a regular's cone strike; the Shell Snap is a box whose
@@ -295,9 +302,8 @@ export const splitter: Hand = {
       k.hz = addHazard(state, {
         ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'tell',
         shape: boxOf(e, heading), liveAt: k.until, endAt: k.until + ctx.ticks(num(heading, 'strike_s')), once: true, raw: host.raw(cls), own: {},
-        // The card's rectangle is the mark (the manager's BUILD-36; ./hand.ts, cardBox); what hurts stays the
-        // capsule that lies in it (boxOf) until the lead's word on the boxes.
-        mark: { kind: 'clamp', shape: cardBox(e.pos.x, e.pos.y, e.pos.x + keysOf(e).dx * num(heading, 'boxLength_L'), e.pos.y + keysOf(e).dy * num(heading, 'boxLength_L'), num(heading, 'boxWidth_L') / 2), from: state.clock.tick },
+        // The card's rectangle is the mark and what hurts (the manager's BUILD-36; boxOf).
+        mark: { kind: 'clamp', shape: boxOf(e, heading), from: state.clock.tick },
       }).id;
     }
     return 'busy';
