@@ -8,6 +8,122 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 14, 2026, 10:00 PM MT, THE CAMP LOOTER'S TOUGHER FORM, PAINTED: commits 74 to 78 at origin; T0 (red first) and T (the cure) local; THE SIX STAND APART BY THE PART; THREE FILES RED ON THE HEAD BY NAME, NONE BY T
+
+What I ran is said as MEASURED with its hour; what I read in another's line is STATED; what nobody read is UNKNOWN.
+
+### What the two commits hold
+
+- Commit 74, e7b6d7187e22e9d33b2165f68ffd2a60f8ec273c (pushed 3:28 PM): the failing test first (the lead's bod303a (1)): the Camp Looter's name on the list of `tests/world/bodies/tougher-painted.test.ts`; his sixteen cases red for a folder that did not lie.
+- Commit 75, fb1f015bd2e3b17be332e530270dc6bdffc4bd2a (made 6:39:52 PM, pushed 6:44:46 PM to `agent/world-bodies-o1607`; tree dd22b6602df240394a526b8168ee5baa1bd0226e; 123 paths, 120 new and 3 turned):
+  - `assets-src/body-la1-camp-looter-tougher/`, 120 files, 29,379,930 B: the regular's seven sheets redrawn in the gear of the approved EN8-5; 23 keys, each with its edge, its flash and its baked frame; RECIPE.md with the takes one by one, the picks with their lines, the two runs of make.py and the faults.
+  - `tests/world/bodies/baked.test.ts`, 5 lines in: the part's name on RULED and on RECORD_OWED (a WORKING PICK, read by floor reader 2).
+  - `pipeline/art/held.json`, 4 lines in: the ONE row of this part on the passed list (the lead's fr2bn (2)); it names the open eye of the key death-3. Read on paper and in the piece by floor reader 5: no line against.
+  - `ASSETS.md`, 8 rows in: one for each take that lies in `original/`; the row of take 7 says NOT IN USE.
+
+### The takes (bod297a (6): three a clip, sixteen a body)
+
+Eight of sixteen, one a call, each naming its model `gpt_image_2_6_flare` (the model the regular's RECIPE.md names; none with the refused model), each 2172x724: move 3:51 PM, idlehit 4:02 PM, arrival 4:08 PM, windup 4:21 PM, strike 4:30 PM, recovery 4:37 PM, death 4:48 PM (take 7, `original/t1_death.png`, not in the map since take 8), death again 5:17 PM (take 8, in the map). Kept in the map: seven. ALL ARE WORKING PICTURES; none is approved; no figure of the look is held as a pass.
+
+### MEASURED (each file alone, one ride each, Dec 14, 2026; before the commit, on the bytes the commit holds but RECIPE.md, held.json's row and the ASSETS rows, which no ridden file of the first two reads)
+
+- `tests/world/bodies/tougher-painted.test.ts`, 5:43 PM: Tests 6 failed | 65 passed (71). The Looter's sixteen: 16 passed, 0 failed. THE SIX RED BY NAME (bod303a (2)): `body-la1-siege-sapper` 3, `body-la1-boar-raider` 3 (first gate on the keys on which the body stands; names the regular's frames; lays every key: no baked frame lies in their tougher folders).
+- `tests/world/bodies/baked.test.ts`, 5:42 PM: Tests 2 failed | 38 passed (40). RED BY NAME: the own cases of `body-la1-siege-sapper-tougher` and `body-la1-boar-raider-tougher`. Before the name was laid, 5:40 PM: 3 failed | 37 passed (40).
+- Type check (`tsc --noEmit -p .`), 5:45 PM: exit 0.
+- `tests/world/bodies/danger.test.ts`: 7 passed (7) before the held row was laid (6:04 PM) and 7 passed (7) after (6:07 PM).
+- `tests/data/assets-rows.test.ts` (not my folder): 3 passed (3) after the eight rows were laid (6:17 PM).
+- NOT RUN: the whole `npm test`; the build; any ride or type check after the commit was made.
+
+### The faults a fresh eye would name (kit/FAULTS.md), none cured
+
+1. Does not match the regular's row: on the key death-3, where he lies, one narrow amber eye is OPEN (the regular's is shut). It is on the held row.
+2. Does not match the regular's key: the flinch (hit-1) shows an open eye where the regular's eyes are shut.
+3. Does not match the approved picture: strike-1, brown under the arm.
+4. Does not match the approved picture: the chest's iron bands are a mid grey, paler than EN8-5's.
+5. One thing reads as another, to watch: the marks of the lid's strap; nothing readable at the size of the game by my look on one dull ground.
+6. Red inside three open mouths alone: weighed NO FAULT by floor reader 2.
+7. Pink in the first figure of the wind-up's sheet: that figure is cut into no key.
+
+### The two stops of commit 75 (their marks stay)
+
+- Try 1, 6:31 PM, `commit-75b.sh`, exit 5, nothing staged: my guard `git check-ignore --no-index` named `pipeline/art/held.json`, a tracked file. Cause, read 6:32:08 PM: line 7 of this clone's `.git/info/exclude` is `pipeline/art/`. Who wrote lines 7 and 8 of that file: UNKNOWN; no seat turns it; it is a QUESTION to the lead.
+- Try 2, 6:35 PM, `commit-75c.sh` (the guard turned, nothing else), exit 7: `git add` by name printed "The following paths are ignored by one of your .gitignore files: pipeline/art", ended not 0, AND staged all 123 paths. My sentence, sent as STATED, that an add by name takes a tracked file under an ignore rule without a word, was false in its second half, and the script leaned on that half.
+- Try 3, 6:39:52 PM, `commit-75d.sh` (it adds nothing: it holds the index as it lay to the 123 names, the three figures and the tree reckoned before): exit 0.
+
+### Slips of this stretch, each told at its hour
+
+A helper called with too few words (exit 1); `rev` is not on the machine (exit 127), told late; "the head's ASSETS.md is main's" sent unread and false; a comment that said no figure was typed where two words of the call were; the message's "the folder as committed" for the rides (RECIPE.md was laid after; the message now says so); two mails to K1 with a clock not read just before; two scratch reads that ended 1.
+
+### After commit 75: THE MOVE and its guard (commits 76, 77, 78), pushed
+
+- Commit 76, d7786094557c8cadd3f9ea3fcab38636b7681826 (made 7:09:57 PM, pushed 7:13:14 PM; tree 9ae3902d): THE MOVE, one file a body. The old `tests/world/bodies/tougher-painted.test.ts` is out; its cases lie in the reader `tests/world/bodies/tougher-painted.ts`; the keys on which no body stands ride `tests/world/bodies/tougher-painted-controls.test.ts` over the whole list; each body rides a file of its own under `tests/world/bodies/tougher-painted/` that hands the reader its own name alone. A red key of one body reddens that body's file and no other's.
+  - MEASURED before the move, 6:53 PM, the old file: Tests 6 failed | 65 passed (71). After the lay, each file alone: type check 6:58 PM exit 0; controls 7 passed (7), Camp Looter 16 passed (16), Ogre-Knight 16 passed (16) at 7:01 PM; Boar Raider 3 failed | 13 passed (16) at 7:02 PM; Siege Sapper 3 failed | 13 passed (16). The 71 names of the cases, before and after, compared by script: the same.
+- Commit 77, 1e5645074e1a01e16183a254a1597ad212b85fe0 (made 7:23:18 PM; tree dce336ed): one paragraph of two lines in each of the four `assets-src/body-la1-<name>-tougher/RECIPE.md` that says where the cases lie since the move. No old line is turned: the hours and counts written there are of the old file, as they were measured.
+- Commit 78, a0670eb4008bf385761ecfe0990802ccf6d77f7c (made 7:53:02 PM; tree e1405dd3): the list against the files, held by a case (floor reader 2's ruling of 7:19:03 PM, by sense: a case is owed, for the guard of bod303a (3) holds nothing of a listed body without a case). One file, the controls file, 54 lines in and 2 out: a function that reads no disk and gives three lists (a body of the list without a file; a file without a body of the list; a file that hands the reader another name), a case over the folder as it lies, and a MADE CONTROL on made names.
+  - MEASURED at that text, each file alone: type check 7:38 PM exit 0; controls 9 passed (9) at 7:39 PM; Camp Looter 16 passed (16); Ogre-Knight 16 passed (16); Boar Raider 3 failed | 13 passed (16) at 7:41 PM; Siege Sapper 3 failed | 13 passed (16) at 7:41 PM. In all 73 cases: 67 passed, 6 failed, 0 skipped; less the two new, the 71 names of before byte for byte.
+  - Seven controls in scratch, 7:42 PM to 7:46 PM, each a bent copy of the controls file laid over and taken back by its sum: three bend where the case points (red at each of its three asks, 1 failed | 8 passed), four bend the function (red at the ask that names the fault). Each was red where it was looked for.
+  - `tests/world/bodies/baked.test.ts` was NOT ridden for 76, 77 or 78: last at 5:42 PM, 2 failed | 38 passed (40).
+- The push of 77 and 78, one, forward, 7:56:55 PM: `agent/world-bodies-o1607` at a0670eb4 (read back by the script, by floor reader 2 and by the prober). The trailer check before it: 100 commits in 0c73d9b7..a0670eb4, none not as asked.
+- NOT DONE of commit 78: five lines of three `make.py` still name the old test file (Camp Looter 2, Ogre-Knight 1, Siege Sapper 2).
+- Line 7 of this clone's `.git/info/exclude` (`pipeline/art/`) is KEPT, by floor reader 2's ruling; who wrote it: UNKNOWN.
+
+### Slips after commit 75, each told at its hour
+
+A size of a scratch folder sent unread ("59,712 B"; read after: 60,069 B); a script that reads the tree run before the prober's line; the split of the eleven RECIPE lines wrong at first and set right; a sentence on two RECIPE files taken from a cut print; the text of the trailer check of commit 75 not kept; a clock read that shared a call with a note, twice (read again alone each time); the reader's go for one step read by me as a go for three and acted on at the first before he confirmed (he confirmed); a room read that also wrote a scratch file; "eight lines" written before it was counted (counted after: 8); a filter of mine in the compare of names that took out no line (73 against 71: a stop, told, cured on their lines by one compare more: the same); a read that printed some 600 lines; a scratch copy of 13,897,565 B written unweighed, which put my paper folder over the prober's bound (told first, removed on his line).
+
+### After commit 78: THE SIX STAND APART BY THE PART (commits T0 and T)
+
+- THE WORD. The lead's bod303a (3), by sense: the Camp Looter's piece comes for a round on a head where no case is red; how the six stand apart is this builder's pick with floor reader 2. The pick went to floor reader 2 on paper (8:05 PM) and to the lead as bod319 (8:06:53 PM). The lead's bod304a of 8:08 PM, by sense: the four picks stand; the six stand apart by the part, whole or not at all; nothing leaves but the two folders, their two test files, their names on the two lists and the two rows of `pipeline/art/held.json`; no key is touched and no take is made.
+- WHERE THE SIX LIE. Commit a0670eb4008bf385761ecfe0990802ccf6d77f7c (at origin as `agent/world-bodies-o1607`) is the place where the six cases and the two of `tests/world/bodies/baked.test.ts` stand red by name:
+  - `body-la1-boar-raider: its tougher form >` three cases: `clears the plan's first gate on every key on which the body stands: it differs from the regular's key of the same name`; `names the regular's frames, a key with its dark edge baked in each, on pictures that lie in its own folder`; `lays every key, its edge and the two baked on the regular's canvas`.
+  - `body-la1-siege-sapper: its tougher form >` the same three cases by name.
+  - `THE BAKED EDGE: the sources (assets-src/body-common/bake.py) >` the own case of `body-la1-boar-raider-tougher` and of `body-la1-siege-sapper-tougher`.
+- Commit T0, 6210e81e92a025b2986ad7edb7a1a8003d5e9e94 (made 8:42 PM; tree def4f085; local): RED FIRST. One file, `tests/world/bodies/tougher-painted-controls.test.ts` (1 line out, 42 in): a list `APART`, a function `stillLying` that reads no disk, and two cases: the tree as it lies (one ask, l.89) and a made control (four asks). A PICK, read by floor reader 2: three things are asked of a body that stands apart (the folder of its tougher form, its file of cases, its name on the list), so that a body which came back by half is red.
+  - MEASURED at that text, each file alone: type check 8:22 PM exit 0; controls 1 failed | 10 passed (11) at 8:23 PM, red at l.89 alone, six lines in its cause; Camp Looter 16 passed (16); Ogre-Knight 16 passed (16); Boar Raider 3 failed | 13 passed (16); Siege Sapper 3 failed | 13 passed (16); `baked.test.ts` 2 failed | 38 passed (40) at 8:25 PM. The five files of the tougher forms by name: 75 cases, 68 passed, 7 failed, 0 skipped; less the two new, the 73 of commit 78 byte for byte.
+  - Four controls in scratch, 8:26 PM to 8:27 PM, each a bent copy of the controls file laid over and taken back by its sum, each 2 failed | 9 passed (11): red at l.89 and at the one ask of the made control that names the fault (l.97, l.99, l.101, l.95).
+  - The head of T0 is red by design, nine cases: the new one, the six, the two of `baked.test.ts`. It went to no round.
+- Commit T, dcda5714dc641ebae5551490d9280b26b7f42513 (made 9:57:29 PM; tree 20eb0c4838206e117a7ff90278d11613afb8cc5b, reckoned before by this builder's script and made by floor reader 9 himself from the trees at origin; local): THE CURE. 198 files leave (the two folders `assets-src/body-la1-boar-raider-tougher/` and `assets-src/body-la1-siege-sapper-tougher/`, 98 files each, and their two files of cases under `tests/world/bodies/tougher-painted/`) and 3 are turned: `pipeline/art/held.json` (8 lines out, the two rows of the passed list), `tests/world/bodies/baked.test.ts` (5 in, 4 out: the two names leave `RULED` and `RECORD_OWED`, four lines of comment, the lead's fr9wp) and `tests/world/bodies/tougher-painted-controls.test.ts` (11 in, 5 out). No key touched, no take, no case skipped, none marked as an expected fail.
+  - THE STAGING: `git add -u --` over the seven names (a PICK: it takes tracked paths alone, turned or removed, and adds no new file): exit 0, 201 paths, 198 removed and 3 turned, and the tree held to the one reckoned before, all before the commit was made. The prober MEASURED the same question on his own seat first (git 2.53.0, the version of this seat too). Why the plain add ended not 0 on this seat at 6:35 PM stays UNKNOWN.
+  - THE STOP OF THE FIRST TEXT (9:09 PM). The first text of T handed the controls of the keys on which no body stands THE LIST alone. MEASURED: 1 failed | 8 passed (9), the case `the control holds something: a body of this file's list has such keys, and one has none` red at `tests/world/bodies/tougher-painted.ts:403`. READ: of this file's bodies the Siege Sapper is the one whose card says both sentences (STATED, a read of the cards), and he stands apart. My count of 11 green for that text was written by hand and never measured. Nothing was mended; the way went to floor reader 9 on paper and to the lead.
+  - THE WAY, each a yes of the lead (fr9ws (1), fr9wt, bod305a): in the controls file alone the call rides THE LIST AND THE BODIES THAT STAND APART together (`noBodyControlsOf([...REGULARS, ...APART].sort())`, l.21, six lines of comment with the word PICK above it); the declaration of `APART` and its doc line are hoisted to l.12 and l.13, the declaration not changed by a letter, the doc line with two words more, `(held below)`; one line of comment (l.28) says what is so. No line of the reader, no case and no ask moves. R takes it out with the rest.
+  - THE TWO CASE NAMES THAT STAY: `body-la1-boar-raider: such keys are only keys of its strike behind its first and keys of its recovery; MADE CONTROL: less one of the two sentences every key is asked` and the same of `body-la1-siege-sapper`. READ: they read the regular's own `part.json` (the reader, l.335) and the game's cards (`cardsOf`, l.77), no file of a tougher form. MEASURED: both green with the two tougher folders off the tree.
+  - THE 34 CASES THAT LEFT with their parts: 16 of the Boar Raider's file and 16 of the Siege Sapper's (on T0 each 3 failed | 13 passed: the six), and the two own cases of `baked.test.ts` (red on T0). 8 red, 26 green. Each stands by name in the message of the commit. T0 differs from a0670eb4 in the controls file alone; no ride at a0670eb4 itself is named.
+  - MEASURED on the text of T (controls file 99fc6a5f), Dec 14, 2026, MT, each file alone, one try: type check 9:28 PM exit 0, 0 lines; controls 11 passed (11) at 9:29 PM (T0's 11 names, its one red green now); Camp Looter 16 passed (16) and Ogre-Knight 16 passed (16), by name and mark T0's (cmp 0); `baked.test.ts` 38 passed (38) (T0's 40 names less the two); `danger.test.ts` 7 passed (7) at 9:45 PM. ONE CONTROL in scratch (9:45 PM): a copy of the controls file with l.94 turned, laid over and taken back by its sum: 1 failed | 10 passed (11), red at l.95 alone, three lines of `body-la1-camp-looter`.
+  - RED ON THIS HEAD, three files, none made or cured by T, each MEASURED once on T and NOT MEASURED at a0670eb4 nor T0:
+    - `tests/world/sheets/passed.test.ts` (9:32 PM): 1 failed | 2 passed (3): `a part passed by whole > has no frame, no look, no source and no original in any pack of the game, and the check says that it is passed by`, 22 faults, at l.37. THIS WAS A STOP OF THE ROW: I had put the file into the row as green by forecast.
+    - `tests/world/sheets/held.test.ts` (9:41 PM): 1 failed | 2 passed (3): `a look the pack holds back > is named by the packer with its reason, and its frames are in no pack of the game`, the same 22 faults byte for byte (cmp 0), at l.83.
+    - `tests/world/bodies/outline-judge.test.ts` (9:46 PM): 3 failed | 22 passed (25): `body-la1-gargoyle-hound (regular)` and `body-la1-siege-sapper (regular)` (each `baked after the judge's run; run the judge again`, at l.244) and `names no body under the gate, the giants' painter's among them, and measured each one's edge frames as they lie` (l.418). A forecast of 2 stood before the ride.
+    - READ: the 22 faults are all of `public/assets/la1` and name the regular Gargoyle Hound and the regular Siege Sapper alone; the pack was last made by da30e066 (Dec 12, 3:10 PM MT), the two sources were turned after it by 271babde (Dec 12, 11:37 PM MT) and 44fcd752 (Dec 13, 2:26 AM MT), all under a0670eb4. The message of 271babde already names the three files red (1 failed of 3 twice, 21 lines; 2 failed of 25).
+    - THE LEAD'S bod305b (9:43 PM), by sense: NO BAR; a fault of the packer's check that names a source newer than its pack is no red key; the cure is the sheets builder's one pack of Land 1 and the judge on the packed line, in the round that takes this line, after the tenth; that round packs first and rides the three files in its whole list before main moves.
+  - NOT RUN: the whole npm test, the build, every other test file.
+  - ONE LINE OF THE MESSAGE OF T IS NOT EXACT, and it stays, since nothing is amended: its NOT DONE names five lines of three `make.py`. READ on the tree of T after the commit: three lines of two (Camp Looter l.52 and l.80, Ogre-Knight l.145); the Siege Sapper's two left with its folder and come back with R.
+- R, LATER, not now (the lead's bod304a, Q2, by sense): ONE commit, a plain revert of T, as the first commit of the piece that cures the two parts, after the look sample of Phase 3 or after a new word of the lead that gives a take.
+- NOT DONE: the merge of main into this head (the lead's bod304a, Q3, by sense: this builder's, one true merge, after his GO has moved main for the tenth); three lines of two `make.py` that still name the old test file (the Siege Sapper's two left with its folder).
+- THE READER. Floor reader 2 read the pick and the texts of T0 and T and gave the go for T0's row; from 8:28 PM floor reader 9 read in his stead (the lead's idle332) and PASSED T0 and T by their full shas (T at 9:59:27 PM).
+
+### Slips after commit 78, each told at its hour
+
+The clock read in one call with a notes echo, twice (8:03 PM, 8:30 PM), read again alone each time; a scratch copy of 13,897,565 B written unweighed, which put the scratch folder over the prober's bound, told first and removed on his line; a weight of prints sent unread ("about 250,000 B"; read after: 104,122 B) and set right in the next line; an hour typed by hand into a note; several reads that printed far more lines than were needed; the control cP first bent at a comment line, seen in its diff and made anew at l.73 before any ride; a first search that passed `pipeline/art/` by (line 7 of the clone's exclude file), run again with the two u's and told.
+
+### Slips of the row of T, each told at its hour
+
+The two sheets files (`passed.test.ts`, `held.test.ts`) put into the row of T as green by forecast, where earlier pieces had said NOT RUN by name: the first rode red and stopped the row; "first ride on this name" written of them, which was false (the message of 271babde names them red); the hours of three commits given in the machine's zone as if they were Mountain Time, set right in the next line; "FOUR calls" written for three; the clock read in one call with a notes echo (9:27 PM), read again alone; an hour typed by hand into a note; the count of 11 green for the first text of T, written by hand and never measured (above); a line of the draft of the message that began with the word tree, caught by my own check before it went; paths and sums sent to the prober without the files, twice (the probe, the paper of the commit): he gives no call he has not read, and the probe was never run; the call of the commit carried a note line before the script and a clock read behind it; the message of T names five lines of three `make.py` where the tree of T holds three of two (above).
+
+### NOT DONE
+
+- T0, T and this entry are local at the hour of this entry: the push is asked of the prober by itself, behind floor reader 9's PASSED.
+- The merge of main into this head (the lead's bod304a, Q3, by sense: this builder's, one true merge, after his GO has moved main for the tenth).
+- R, the plain revert of T, as the first commit of the piece that cures the Boar Raider's and the Siege Sapper's tougher forms: later, on a word of the lead.
+- The cure of the three files red on this head: the sheets builder's one pack of Land 1 and the judge on the packed line, in the round that takes this line (the lead's bod305b (4)); nothing of it by this builder's hand.
+- Three lines of two `make.py` (Camp Looter 2, Ogre-Knight 1) still name the old test file.
+- A case that holds the painted tougher forms to the passed list: its own small piece.
+- Whether the Camp Looter belongs on the list of `danger.test.ts`: UNKNOWN, not asked.
+- `ASSETS.md` rows owed for the tougher Ogre-Knight; those of the tougher Siege Sapper and Boar Raider are owed when their folders come back with R.
+- No eye has judged the 23 keys at the size of the game on land 1's palest and darkest floor.
+- NOT RUN: the whole `npm test`; the build; any ride on a commit itself (every ride was on the lay whose tree the commit holds).
+
+NEXT: the push of T0, T and this entry; the mail of the piece to the lead; then the next body of the list, the Rookery Gargoyle (the lead's bod300a (6)).
+
 ## Dec 14, 2026, 5:56 AM MT, ROW O1426: THE TOUGHER SIEGE SAPPER (EN7-5): NINE TAKES, SEVEN WORKING SHEETS, NOT BAKED; THREE ROWS ON THE PASSED LIST; FOUR HEADS AT ORIGIN, THE LAST TWO RED BY NAME
 
 NOT A REV. The body waits red for its look sample, as the tougher Boar Raider does (the lead's bod297a (1), bod300a (4) of Dec 14, 5:12 AM MT). Working pictures: the look sample of Phase 3 is not approved, no key is called passed, no picture is finished. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
