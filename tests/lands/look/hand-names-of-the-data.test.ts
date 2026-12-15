@@ -66,6 +66,10 @@
 // What is NOT held: the look; the built page (no page is opened: the lines are
 // the painter's rule written again, not the browser's own laying); a card not new to the build (its rank words
 // are other words and more of its pips are filled); a held card, a loan, a card of a later hand's other tags.
+// SINCE (row O3970, the sample mapper's own FIND 8; Dec 15, 2026): the pips are found by the head of a part typed
+// in this file and the tags by a control's own `over`, and nothing asked that either finder sees anything: the two
+// clauses of O2754 could pass by seeing nothing. A last clause asks now that in every hand of the road some card
+// shows a tag and some card shows a pip. Not held by it: that EVERY card shows one (not looked for here).
 //
 // No number of the game is typed: windows, sizes, ids, names and boxes are read by name. No file of src is touched.
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -173,9 +177,14 @@ function lineRects(item: Word, el: LayoutElement, lines: readonly string[]): Rec
 
 interface Walked { names: Named[]; hands: number; sizes: number; places: number[]; panes: string[] }
 let walked: Walked | null = null;
+/** Row O3970: the hands in which a finder of the road saw nothing in any card it judged, a line a hand and a kind. */
+const UNSEEN: string[] = [];
+/** The kinds the road finds by a part's head or by a control's own `over` (a word is found by the composed words). */
+const FOUND: readonly Met[] = ['tag', 'pip'];
 /** Every card of the data on the hand of every judged window at every Text size, each name laid. Walked once. */
 function road(): Walked {
   if (walked !== null) return walked;
+  UNSEEN.length = NONE;
   const names: Named[] = [];
   const places: number[] = [];
   let hands = NONE;
@@ -193,6 +202,8 @@ function road(): Walked {
     const moment = screen.moment ?? screen.id;
     const family = core.layout().family;
     const sibling = (other: string): LayoutFile | null => { try { return layoutFile(screen.id, other, family, scale); } catch { return null; } };
+    // Row O3970: the kinds of what the finders saw in the cards of this hand.
+    const saw = new Set<Met>();
     for (let place = NONE; place < size; place += ONE) for (let index = NONE; index < CARDS.length; index += ONE) {
       // The card in its place, the list's next cards in the other places: a hand of as many cards as the road's own, no card twice.
       const dealt = Array.from({ length: size }, (_, at) => CARDS[(index + (at - place + size) % size) % CARDS.length]!);
@@ -220,6 +231,7 @@ function road(): Walked {
         ...control.over.map((over: Item) => ({ kind: 'tag' as const, what: over.kind === 'text' ? `the tag's word "${over.text}"` : 'a tag\'s plate', rect: over.rect })),
         ...pips.filter((pip) => centreIn(pip.rect, control.drawn)).map((pip) => ({ kind: 'pip' as const, what: 'a pip', rect: pip.rect })),
       ];
+      for (const other of others) saw.add(other.kind);
       // What of each line stands outside the name's own room, over it and under it.
       const outside = laid.flatMap((line): Rect[] => [
         { x: line.x, y: line.y, width: line.width, height: Math.min(bottom(line), item.rect.y) - line.y },
@@ -233,6 +245,7 @@ function road(): Walked {
         meets: outside.flatMap((strip) => others.filter((other) => meetsBy(strip, other.rect)).map((other) => ({ kind: other.kind, what: other.what, ...shared(strip, other.rect) }))),
       });
     }
+    for (const kind of FOUND) if (!saw.has(kind)) UNSEEN.push(`${window}, Text ${pctOf(scale)}: no ${kind} is found in any card of the hand`);
   }
   walked = { names, hands, sizes: textScales().length, places, panes: [...panes] };
   return walked;
@@ -268,5 +281,12 @@ describe(`every card of the data on the hand: its name stands clear of its own t
 
   it('O2754 (every card of the data in every place of the hand, the pips): no card\'s name, laid on the lines it is told, stands on a pip of its own card, in any judged window at any Text size', () => {
     expect(faults(road().names, ['pip'])).toEqual([]);
+  }, WALK_MS);
+
+  it('the finders are live (row O3970): in every hand of the road some card shows a tag and some card shows a pip to the two clauses above, so that neither passes by seeing nothing', () => {
+    // The premise of the ask below: the road met a hand at all.
+    expect(road().hands).toBeGreaterThan(NONE);
+    // THE ASK (row O3970): no hand in which a finder saw nothing.
+    expect(UNSEEN).toEqual([]);
   }, WALK_MS);
 });
