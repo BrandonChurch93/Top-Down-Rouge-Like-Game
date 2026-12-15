@@ -41,6 +41,14 @@
 // plates of no face where it says none (so the two of Main, on `button.disabled`). Which buttons were found so
 // is printed; a button found in neither laying is lost and red as before.
 //
+// THE SEAT'S HEIGHT (the keeper's row O3983). The painter reckons the seat's lengths from the height the plate's
+// lines leave it (src/ui/paint.ts: `seatIn(on, of, HAIR_PX, this.tallOf(plate, items))`; src/ui/seat.ts
+// `seatTall`), and this file made its sum from the plate's whole height: on a plate that bears two lines or more
+// under its seated word it would have measured a seat the game does not paint. THE MEND: the sum is made as the
+// painter's, by the tests' one reader of that height (tests/ui/seat-tall.ts `tallOn`); which measured plates are
+// reckoned short is printed; and a clause on a MADE plate (no carried file is needed for it) asks that a second
+// line under the word moves no socket.
+//
 // No number of the game is typed: the seat's shares, the plates' faces and sizes, the windows and their px per
 // pt are read by name. No file of the kit's or of src is touched by this file.
 import { readFileSync } from 'node:fs';
@@ -53,6 +61,7 @@ import { FAMILIES, layoutWindow, referenceInsets, referenceSize } from '../../..
 import type { Family, Rect } from '../../../src/ui/window-rule';
 import { nameOf, words } from '../../../src/ui/words';
 import { everyElement, layoutsOf, screenFolders, type Held } from '../../ui/fit/walk';
+import { tallOn } from '../../ui/seat-tall';
 
 /** The time the walk of every carried file may take, in ms: each file that carries the note is composed once. A test's patience, not a number of the game. */
 const WALK_MS = 240_000;
@@ -67,6 +76,13 @@ const NOTE = /STAND-IN on `([^`]+)`: the icon `([^`]+)` has no seat at the plate
 const textOf = (el: LayoutElement): string | null => (el.text !== undefined ? el.text : el.text_key !== undefined ? words(el.text_key, el.vars) : el.name_id !== undefined ? nameOf(el.name_id) : null);
 const holds = (outer: Rect, inner: Rect): boolean => { const x = inner.x + inner.width / 2, y = inner.y + inner.height / 2; return x >= outer.x && x <= outer.x + outer.width && y >= outer.y && y <= outer.y + outer.height; };
 const right = (r: Rect): number => r.x + r.width;
+/** The seat as the painter lays it (src/ui/paint.ts: `seatIn(on, of, HAIR_PX, this.tallOf(plate, items))`): reckoned from the height the plate's lines leave it, not from its whole height. */
+const socketOn = (items: readonly Item[], plate: Item, of: SeatOf): ReturnType<typeof seatIn> => seatIn(plate.rect, of, HAIR_PX, tallOn(items, plate, of));
+/** The bands a MADE plate is parted in, one for its word and one for each line under it. A number of the test's own. */
+const BANDS = 4;
+type Word = Extract<Item, { kind: 'text' }>;
+/** A noted button's word as composed, its icon apart: what the made plate's word and lines are made of. */
+interface Sample { icon: NonNullable<Word['icon']>; plain: Omit<Word, 'icon'> }
 
 /** The kit's own words of a plate's face, read from the committed register's file (the src reader's row does not carry them). */
 interface FaceRow { size: [number, number]; face?: [number, number, number, number]; face_air?: number }
@@ -77,6 +93,8 @@ interface Measured {
   family: Family; pxPerPt: number; file: string; text: string; plate: string; wide: number; high: number;
   /** How much the seat grows on this plate (KIT 41), and the scale the plate's ends are drawn at. */
   grow: number; scale: number;
+  /** The height the seat is reckoned from on this plate (src/ui/seat.ts `seatTall`, read by tests/ui/seat-tall.ts): the plate's own, less what the lines beyond the first under its word add. */
+  tall: number;
   studsEnd: number; socketFrom: number; socketTo: number; faceTo: number;
   /** The socket's left end less the studs' inner end; and the same with the seat not grown. */
   gap: number; gapUngrown: number;
@@ -86,12 +104,12 @@ interface Measured {
   wordAir: number | null;
 }
 
-interface Walk { measured: Measured[]; noted: Map<Family, number>; faceless: Map<string, number>; lost: string[]; moved: string[] }
+interface Walk { measured: Measured[]; noted: Map<Family, number>; faceless: Map<string, number>; lost: string[]; moved: string[]; sample: Sample | null }
 
 function walk(): Walk {
   const register: KitRegister = COMMITTED;
   const of = seatOf(register);
-  const out: Walk = { measured: [], noted: new Map(), faceless: new Map(), lost: [], moved: [] };
+  const out: Walk = { measured: [], noted: new Map(), faceless: new Map(), lost: [], moved: [], sample: null };
   if (of === null) return out;
   const ungrown: SeatOf = { ...of, seat: { ...of.seat, across_least: undefined } as SeatOf['seat'] };
   const all: Held[] = screenFolders().flatMap((folder) => layoutsOf(folder));
@@ -148,14 +166,17 @@ function walk(): Walk {
       const on = plate.rect;
       const drawn = lay(register, plate.piece, on);
       if (drawn.kind !== 'slices') { out.lost.push(`${name}: "${one.text}": its plate ${one.plate} is not drawn by its ends (${drawn.kind})`); continue; }
-      const laid = seatIn(on, of, HAIR_PX);
-      const bare = seatIn(on, ungrown, HAIR_PX);
+      const seated = items[at]!;
+      if (out.sample === null && seated.kind === 'text') { const { icon, ...plain } = seated; if (icon !== undefined) out.sample = { icon, plain }; }
+      const tall = tallOn(items, plate, of);
+      const laid = socketOn(items, plate, of);
+      const bare = socketOn(items, plate, ungrown);
       const studsEnd = drawn.x + row.face[0] * drawn.scale;
       const faceTo = drawn.x + drawn.width * drawn.scale - row.face[2] * drawn.scale;
       const faceHigh = (row.size[1] - row.face[1] - row.face[3]) * drawn.scale;
       out.measured.push({
         family, pxPerPt: ref.pxPerPt, file: name, text: one.text, plate: one.plate, wide: on.width, high: on.height,
-        grow: growOf(of.seat, on), scale: drawn.scale,
+        grow: growOf(of.seat, { ...on, height: tall }), scale: drawn.scale, tall,
         studsEnd: studsEnd - on.x, socketFrom: laid.seat.x - on.x, socketTo: right(laid.seat) - on.x, faceTo: faceTo - on.x,
         gap: laid.seat.x - studsEnd, gapUngrown: bare.seat.x - studsEnd,
         airToRule: (laid.edge ?? laid.rule).x - right(laid.seat),
@@ -194,6 +215,8 @@ describe(`${ROW}: the gap between a plate's left studs and the icon's seat, meas
     const own = read.measured.filter((m) => m.plate === ROW_PLATE);
     const least = own.reduce<Measured | null>((a, m) => (a === null || m.gap / m.pxPerPt < a.gap / a.pxPerPt ? m : a), null);
     if (least !== null) lines.push(`the least on ${ROW_PLATE}, by pt: ${fix(least.gap)} px = ${fix(least.gap / least.pxPerPt)} pt on the ${fix(least.high, 1)} px plate of ${least.family} ("${least.text}", ${least.file})`);
+    const short = read.measured.filter((m) => m.tall < m.high - FINE);
+    lines.push(`reckoned from less than the plate's height (two lines or more under the seated word; src/ui/seat.ts seatTall): ${short.length === 0 ? 'none' : `${short.length} (${short.map((m) => `${m.file} "${m.text}" ${fix(m.tall, 1)} of ${fix(m.high, 1)} px`).join('; ')})`}`);
     console.log(`${ROW}, MEASURED:\n${lines.join('\n')}`);
     expect(read.lost, 'every noted button is found among the composed items, on a plate drawn by its ends').toEqual([]);
     expect(read.measured.length).toBeGreaterThan(0);
@@ -230,5 +253,33 @@ describe(`${ROW}: the gap between a plate's left studs and the icon's seat, meas
     }
     console.log(`${ROW}: ${grown} of ${read.measured.length} measured seats grow`);
     expect(faults).toEqual([]);
+  }, WALK_MS);
+
+  it('reckons a seat from the height its plate\'s lines leave it, as the painter does: on a MADE plate a second line under the word moves no socket', () => {
+    const read = walked();
+    const of = seatOf(COMMITTED);
+    const part = of?.seat.icons[0];
+    const first = read.measured[0];
+    const sample = read.sample;
+    if (of === null || part === undefined || first === undefined || sample === null) throw new Error(`${ROW}: no seat, no icon of the seat or no noted button measured: nothing to make the plate of`);
+    // The made plate: as wide as the first measured, and so high that its seat does not grow (a grown seat's lengths are the width's: no height moves them).
+    const wide = first.wide;
+    const high = of.seat.across_least === undefined ? first.high : Math.max(first.high, (of.seat.across_least * wide) / of.seat.across);
+    const band = high / BANDS;
+    const box = (y: number, height: number): Rect => ({ x: 0, y, width: wide, height });
+    const plate = (height: number): Item => ({ kind: 'rect', rect: box(0, height), fill: null, stroke: null, strokeW: 0, radius: 0, alpha: 1 });
+    const word: Item = { ...sample.plain, rect: box(0, band), icon: { ...sample.icon, side: 'left', piece: { ...sample.icon.piece, part } } };
+    const line = (n: number): Item => ({ ...sample.plain, rect: box(n * band, band) });
+    // One line under the word on the plate as high as made; two on the same plate grown by the second line's band.
+    const one = plate(high);
+    const two = plate(high + band);
+    const withOne: Item[] = [one, word, line(1)];
+    const withTwo: Item[] = [two, word, line(1), line(2)];
+    expect(growOf(of.seat, two.rect), 'the made plate is one whose seat does not grow').toBe(1);
+    expect(tallOn(withTwo, two, of), 'the second line under the word is left out of the height the seat is reckoned from').toBeLessThan(two.rect.height);
+    const a = socketOn(withOne, one, of).seat;
+    const b = socketOn(withTwo, two, of).seat;
+    console.log(`${ROW}, a MADE plate ${fix(wide, 1)} px wide: one line under the word on ${fix(high, 1)} px, the socket from ${fix(a.x)} px, ${fix(a.width)} px wide; two lines on ${fix(high + band, 1)} px, from ${fix(b.x)} px, ${fix(b.width)} px wide`);
+    expect(Math.max(Math.abs(b.x - a.x), Math.abs(b.width - a.width)), 'the socket of the plate with a second line under its word is that of the same plate without it').toBeLessThan(FINE);
   }, WALK_MS);
 });
