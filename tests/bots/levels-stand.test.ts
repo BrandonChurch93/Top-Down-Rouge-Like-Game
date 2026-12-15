@@ -51,11 +51,11 @@ const THERE: Place = { x: 2 * WITHIN_L, y: 0 };
 const riding = (t: number): Place => ({ x: 0, y: 2 * WITHIN_L * (t + 1) });
 
 /** One ride of a made-up run: the ring as `locked` says at each tick, the rider where `place` lays him. */
-function ridden(place: (t: number) => Place, locked: (t: number) => boolean | null, run: { data: SimData; ticks: number } = { data, ticks: TICKS }): { ride: LevelRide; stand: Stand | undefined; text: string } {
+function ridden(place: (t: number) => Place, locked: (t: number) => boolean | null, run: { data: SimData; ticks: number } = { data, ticks: TICKS }, paused: (step: number) => boolean = () => false): { ride: LevelRide; stand: Stand | undefined; text: string } {
   const made: SimApi = {
     buildData: () => run.data, buildModules: simIndex.buildModules, viewOf: simIndex.viewOf, EVENT_TYPES: simIndex.EVENT_TYPES,
     stubModules: simIndex.stubModules, MODULE_NAMES: simIndex.MODULE_NAMES,
-    createSim: (start: RunStart, seed: number, capRow: CapRowName, _modules: unknown, options?: { data?: SimData }) => new DoubleSim(start, seed, capRow, {
+    createSim: (start: RunStart, seed: number, capRow: CapRowName, _modules: unknown, options?: { data?: SimData }) => pausing(new DoubleSim(start, seed, capRow, {
       ticks: run.ticks,
       route: 'clear',
       each(state: State) {
@@ -67,7 +67,7 @@ function ridden(place: (t: number) => Place, locked: (t: number) => boolean | nu
         // A fight with no body yet (enemyId under 0, as in its warning): the rider's mind reads the ring alone.
         state.boss = ring === null ? null : { fight: 0, last: false, card: 'test', enemyId: -1, stage: ring ? 'fight' : 'warning', warningUntil: 0, ring: { x: 0, y: 0, r, locked: ring }, open: false, openUntil: 0, own: {} };
       },
-    }, options?.data),
+    }, options?.data), paused),
   };
   const ride = levelRide(levelsSetup(made, { read }, LEVELS_RIDER, undefined, 'abc1234', rule), first, window, seedFrom);
   const said = JSON.parse(JSON.stringify(ride)) as { stand?: Stand };
@@ -163,4 +163,32 @@ describe("the locked ring's stand count in the levels' ride (row O1042)", () => 
     // One tick short of the rounded time is no long stay.
     expect(ridden(stands(long - 1), lockedAfter, run).stand).toEqual({ longest: long - 1, long: 0, locked: run.ticks - BEFORE });
   }, LOOP_MS);
+
+  // Row O4265 of the mappers' list, its third lack: a stay is counted by the ticks of the world alone.
+  it('counts no step under a pause: a stay one tick short of the long time with a second of pause inside it is no long stay, and the ticks locked are the ticks of the world', () => {
+    // A second of steps under a pause, from the step behind the one the stay began on.
+    let under = 0;
+    const paused = (step: number): boolean => {
+      const now = step > BEFORE && step <= BEFORE + hz;
+      if (now) under++;
+      return now;
+    };
+    const { ride, stand } = ridden(stands(LONG - 1), lockedAfter, undefined, paused);
+    expect(ride.thrown).toBeNull();
+    expect(under).toBe(hz);
+    expect(stand).toEqual({ longest: LONG - 1, long: 0, locked: TICKS - BEFORE });
+  }, LOOP_MS);
 });
+
+/** The double with the steps `paused` names made steps under a pause: held as the double holds one (tests/bots/doubles.ts: no tick of the world), and let go behind the step, so the rider's mind sees no pause to answer. A step it does not name is the double's own, untouched. */
+function pausing(sim: DoubleSim, paused: (step: number) => boolean): DoubleSim {
+  const step = sim.step.bind(sim);
+  sim.step = (...given) => {
+    const hold = paused(sim.steps);
+    if (hold) sim.state.run.pause = { stage: 'menu' };
+    const out = step(...given);
+    if (hold) sim.state.run.pause = null;
+    return out;
+  };
+  return sim;
+}
