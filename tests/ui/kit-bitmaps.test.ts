@@ -115,6 +115,8 @@ describe('O1871: no bitmap of the kit stays alive beside its texture when nothin
   const again = (kit: Kit): Promise<void> => (kit as Kit & { again?: () => Promise<void> }).again!();
 
   it('RED CONTROL: the kit of this file holds every picture with its bitmap alive before a ride is told', async () => {
+    // A GUARD (row O4219): the rows of a ride, as the sum gives them for the register above, are the rows typed there with the ride's word or with no word. Without it a sum that gave no row for a ride left the cases that walk those rows passing on nothing.
+    expect(RIDES).toEqual(sorted(['in_run', 'in_run_too', 'no_word'].map((name) => at(name))));
     const { kit, alive } = await made();
     expect(alive()).toEqual(sorted(heldIn(MADE_UP, MENUS)));
     expect(typeof kit.card).toBe('function');
