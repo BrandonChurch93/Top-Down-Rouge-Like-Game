@@ -151,12 +151,12 @@ describe('under a danger mark', () => {
     expect(run({ t: 1 }, { markOver: () => true })).toHaveLength(0);
     expect(run({ t: 1 }, { markOver: () => false })).toEqual(whole);
   });
-  it('asks the place where the sink cannot say of a box, and lays itself whole where it can say nothing', () => {
+  it('asks the place where the sink cannot say of a box, and lays as outside every mark where it can say nothing', () => {
     const cut = run({ t: 1 }, { inMark: (x) => x > 10 });
     for (const p of bones(cut)) expect(10 + Math.cos(p.rot) * p.sx).toBeLessThanOrEqual(10 + 1e-6);
     expect(cut.length).toBeGreaterThan(0);
     expect(cut.length).toBeLessThan(run({ t: 1 }).length + AURA.arcs * 6);
-    expect(run({ t: 1 }, {})).toEqual(run({ t: 1 }));
+    expect(run({ t: 1 })).toEqual(run({ t: 1 }, { inMark: () => false })); // PICK (src/contracts/world.ts l.1498 to l.1499, "Absent: the one who lays cannot say, and a painter lays as outside every mark"; no line says by which sink a test shows it): the sink that can say nothing is held to the one whose every place says no; the one whose every box says no is l.152. To undo: drop this line and the second half of the title.
   });
   it('cuts a lifted end away with the piece it ends', () => {
     expect(run({ t: AURA.unfold * 0.3 }, {}, AURA_LIFTED).some((p) => p.shape === 'box')).toBe(true);
