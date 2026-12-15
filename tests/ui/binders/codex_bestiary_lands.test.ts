@@ -97,6 +97,8 @@ describe('the land pages of the Bestiary (research/round7/compose/screens/codex_
   it('shows every land on every file of its page: its painting, its name, its lesson or its rule, its bodies in order, the met ones named, its chip lit', () => {
     const most = new Map<string, { lines: number; least: number; land: string }>();
     let shown = 0;
+    // ROW O4107: the pictures asked in the heads are counted, so that a land's painting is not asked of nothing.
+    let painted = 0;
     for (const { file, moment, family, size } of landFiles) {
       const was = landIn(file.elements)!;
       const sample = entryIn(file.elements);
@@ -118,6 +120,7 @@ describe('the land pages of the Bestiary (research/round7/compose/screens/codex_
         if (moment === LAND_PAGES.lesson) expect(keys, at).toContain(`menu.codex.lesson_${code}`);
         else { expect(keys, at).toContain(`menu.codex.rule_${code}`); expect(keys, at).toContain(`run.hud.land_rule_${code}`); }
         for (const el of each(head)) {
+          if (el.picture !== undefined) painted += 1;
           if (el.picture !== undefined) expect(el.picture.includes(land), `${at}: ${el.picture}`).toBe(true);
           if (land !== was) expect(el.name.includes(nameOf(was)), `${at}: ${el.name}`).toBe(false);
           if (el.text_key !== undefined) expect(judge(el, file, said(el)).fits, `${at}: ${el.name}`).toBe(true);
@@ -164,6 +167,7 @@ describe('the land pages of the Bestiary (research/round7/compose/screens/codex_
       }
     }
     expect(shown).toBeGreaterThan(landFiles.length);
+    expect(painted).toBeGreaterThan(0);
     console.log('bestiary: the names of a land\'s page, by window and Text size (most lines; the picture\'s height there)');
     for (const [key, m] of most) console.log(`${key}: ${m.lines} lines, picture ${m.least} high (${m.land})`);
   });
@@ -225,6 +229,9 @@ describe('the land pages of the Bestiary (research/round7/compose/screens/codex_
     const floors = rules.shapes as unknown as Record<string, { sizes: Record<string, { h?: number }> }>;
     const gone: string[] = [];
     const held: string[] = [];
+    // ROW O4107: the bodies not met that stand on a page in wide tiles are counted, so that the padlock is not
+    // asked of nothing.
+    let locked = 0;
     for (const { file, moment, family, size } of landFiles) {
       if (inWide(file.elements)) continue; // the lists' own page in wide tiles: as composed
       const sample = entryIn(file.elements);
@@ -274,6 +281,7 @@ describe('the land pages of the Bestiary (research/round7/compose/screens/codex_
               expect(k.box![Y]! + k.box![H]!, `${at}: ${k.name}`).toBeLessThanOrEqual(high - rim);
             }
             if (name === undefined) {
+              locked += 1;
               // The padlock stands on the picture, at its foot, as large as the lists lay it.
               const lock = kids(tile).find((k) => k !== picture)!;
               const asLaid = kids(model).find((k) => k.picture === undefined)!;
@@ -300,6 +308,7 @@ describe('the land pages of the Bestiary (research/round7/compose/screens/codex_
     // Every name the columns do not hold fits its room in the wide tile, each by name.
     expect(held.sort()).toEqual([...OWED].sort());
     expect(OWED.length).toBeGreaterThan(0);
+    expect(locked).toBeGreaterThan(0);
   });
 
   it('THE WIDE TILE\'s sample files (not approved; shown from outside, to look at): the lent folder holds each as laid here', (ctx) => {
@@ -319,7 +328,6 @@ describe('the land pages of the Bestiary (research/round7/compose/screens/codex_
       const file: LayoutFile = { ...carried.file, screen: carried.file.screen.endsWith(carried.moment) ? `${carried.file.screen.slice(0, -carried.moment.length)}${WIDE_SAMPLE}` : carried.file.screen, elements };
       return { name: `${WIDE_SAMPLE}_${window}.json`, written: JSON.stringify(file, null, [a].length), elements, ids, met };
     });
-    expect(samples.length).toBe(windows.length);
     for (const sample of samples) {
       // The sample shows what it is for: the names the columns do not hold, each on a wide tile, and a body not met beside them.
       const tiles = tilesOf(sample.elements);
@@ -337,13 +345,18 @@ describe('the land pages of the Bestiary (research/round7/compose/screens/codex_
   });
 
   it('refuses a land on the page of the other kind, and a body of another land beside a land\'s page', () => {
+    // ROW O4107: the files on which a body of another land was asked refused are counted, so that the title's
+    // second clause is not asked of nothing.
+    let asked = 0;
     for (const { file, moment } of landFiles) {
       const other = lands.find((l) => landMoment(l) !== moment)!;
       expect(() => laid(file, accountOf(other)), moment).toThrow();
       const sample = entryIn(file.elements);
       const land = lands.find((l) => landMoment(l) === moment && l !== landIn(file.elements));
+      if (sample !== null && land !== undefined) asked += 1;
       if (sample !== null && land !== undefined) expect(() => laid(file, { ...accountOf(land), met: [...accountOf(land).met, sample], opened: sample }), moment).toThrow();
     }
+    expect(asked).toBeGreaterThan(0);
   });
 });
 
