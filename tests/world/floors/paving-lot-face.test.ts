@@ -31,6 +31,11 @@
 //     run of dark paint is ground between slabs that lie apart, and no slab's own face).
 // No bed is laid and no view is read here: it is the paint of the files at their own px.
 //
+// THE VERDICT (row O4000 of work/OWED.md): the second test counted the px it found bare and never the px it looked
+// at, so a measure that met no short face under a held slab and over a slab left out asked nothing of any lot and
+// was green. `verdict` gives that as a fault of its own. THE CONTROL, a test of no ride, holds `verdict` by made
+// counts: the ride's own data gives px to look at, so the ride alone cannot show that the fault is said.
+//
 // RED FIRST (the lead's rule 24) on the pieces of 441c20ced816628a7e769cdab433e19704c8f0e3; the figures of that
 // ride are in the commit that carries this file and in work/reports/floors_builder.md.
 import { readFileSync } from 'node:fs';
@@ -39,7 +44,7 @@ import { describe, expect, it } from 'vitest';
 import { cleanAlpha } from '../../../pipeline/art/lib/image.mjs';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import meta from '../../../src/world/floors/frames.json';
-import { READ_MS } from './limits';
+import { READ_MS, SUMS_MS } from './limits';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
 const SRC = join(ROOT, 'assets-src', meta.part);
@@ -263,6 +268,16 @@ function faces(group: string): { faces: Face[]; middle: number } {
   return f;
 }
 
+/** What `verdict` says of a measure that looked at nothing. */
+const LOOKED_AT_NOTHING = 'no px of a short face under a held slab and over a slab left out was looked at: nothing was asked of any lot';
+/**
+ * THE VERDICT of the measure of the short faces (row O4000): its faults, from the count of px it looked at and the
+ * lots it found broken. A measure that looked at no px has asked nothing of any lot, and that is a fault of its own.
+ */
+function verdict(looked: number, broken: string[]): string[] {
+  return looked > 0 ? broken : [LOOKED_AT_NOTHING, ...broken];
+}
+
 describe('a lot of the paving and the rims of the slabs it holds (row O2869: whose the dark paint between two slabs is)', () => {
   const row = meta.lots.row as Lot[];
   /** The lots that are laid of pieces: the whole group is its own picture, one part, and nothing of it is left out. */
@@ -287,6 +302,7 @@ describe('a lot of the paving and the rims of the slabs it holds (row O2869: who
     let px = 0;
     let most = 0;
     let off = 0;
+    let looked = 0;
     for (const [n, lot] of row.entries()) {
       if (!ofPieces.includes(lot)) continue;
       const f = faces(lot.group);
@@ -307,6 +323,7 @@ describe('a lot of the paving and the rims of the slabs it holds (row O2869: who
           const x = r.x - gx;
           const y = r.y + k - gy;
           const a = x < 0 || y < 0 || x >= l.width || y >= l.height ? 0 : l.alpha[y * l.width + x]!;
+          looked++;
           if (a < LAID) bare++;
         }
       }
@@ -315,7 +332,15 @@ describe('a lot of the paving and the rims of the slabs it holds (row O2869: who
       most = Math.max(most, bare);
     }
     expect(off, 'the farthest a part lies from a whole px of its lot, in px').toBeLessThan(WHOLE);
-    console.log(`MEASURE paving-lot-face: ${broken.length} of ${ofPieces.length} lots of pieces leave ${px} px of a held slab's short face bare or under half, the most in a lot ${most}`);
-    expect(broken, "the lots that do not lay the whole of a held slab's short face").toEqual([]);
+    console.log(`MEASURE paving-lot-face: ${broken.length} of ${ofPieces.length} lots of pieces leave ${px} px of a held slab's short face bare or under half, the most in a lot ${most}; ${looked} px of short faces looked at`);
+    expect(verdict(looked, broken), "the lots that do not lay the whole of a held slab's short face, or that nothing was looked at").toEqual([]);
+  });
+
+  it('THE CONTROL (row O4000), of no ride: a measure that looked at no px is a fault, whatever it broke; one that looked at some gives the lots it broke and no more', { timeout: SUMS_MS }, () => {
+    const lots = ['a lot the control makes'];
+    expect(verdict(0, [])).toEqual([LOOKED_AT_NOTHING]);
+    expect(verdict(0, lots)).toEqual([LOOKED_AT_NOTHING, ...lots]);
+    expect(verdict(lots.length, [])).toEqual([]);
+    expect(verdict(lots.length, lots)).toEqual(lots);
   });
 });
