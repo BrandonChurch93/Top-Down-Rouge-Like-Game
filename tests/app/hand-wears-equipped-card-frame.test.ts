@@ -205,6 +205,16 @@ describe('the hand of a save that bought a Card Frame and wears it (exact rules 
       expect(framed.frames[0], `the frame of a card under ${bought!.id}, as the composed hand names it`).not.toBe(plain.frames[0]);
     });
 
+    // ROW O4142 (a lack, word (h)): no line above asks WHICH frame the cards name; a hand whose cards all named one and
+    // the same wrong frame would stand at every one of them. The composed piece is told the worn frame's data id
+    // (src/ui/kit-register.ts `Piece.wears`, laid by src/ui/binders/level_up.ts `wearFrame`); it is read here.
+    it('each card of the save that wears the bought frame names that frame, by its data id (B5: "Use the equipped cosmetic Card Frame")', () => {
+      const named = framed.frames.map((frame) => (JSON.parse(frame) as { wears?: string }).wears);
+      expect(framed.worn, 'the frame the save wears').toBe(bought!.id);
+      expect(named.length, 'the frames of the framed hand\'s cards').toBeGreaterThan(NOTHING);
+      expect(named, `the frame each card names under ${bought!.id}`).toEqual(named.map(() => bought!.id));
+    });
+
     it('CONTROL: the frame carries no meaning (LR8): the two hands read word for word the same', () => {
       expect(plain.texts.length).toBeGreaterThan(NOTHING);
       expect(framed.texts).toEqual(plain.texts);
