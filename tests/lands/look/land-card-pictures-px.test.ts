@@ -51,6 +51,12 @@
 //
 // No number of the game is typed: lands, rows, sizes, boxes, windows and Text sizes are read. No file of the
 // kit's or of src is touched by this file.
+//
+// SINCE (row O3965, the sample mapper's own find; Dec 15, 2026): the painter and the reader named above as not on this
+// tree lie on it now (src/ui/art-fill.ts, src/ui/menu-pictures.ts), and the painter takes the place's own spot. The two
+// lines of arithmetic written again here stood for the painter's by a PICK and were held to it by nothing: the last
+// case of this file holds the box that stays in view here to the piece the painter's own sum cuts. This file reads
+// that sum and touches nothing of src. NOT HELD still: the order of looking for a land's row against the reader's.
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { sizeOf } from '../../../pipeline/art/ui_kit.mjs';
@@ -238,5 +244,27 @@ describe(`${ROW}: the picture of the saved run's land on its card, the px it is 
       }
     }
     console.log(`${ROW}, THE BOX THAT STAYS IN VIEW, MEASURED (the spot kept: the middle on all ${r.places.length} places, by the schema's default; ${r.places.filter((p) => p.anchor !== null).length} places write a spot of their own):\n${lines.join('\n')}`);
+  }, WALK_MS);
+
+  it('the box that stays in view by this file\'s own arithmetic is the piece the painter\'s own sum cuts, at every place for every picture the tree holds (row O3965)', async () => {
+    // PixiJS reads the browser's name when it is loaded; the test runs in node, which has none.
+    if (typeof navigator === 'undefined') Object.defineProperty(globalThis, 'navigator', { value: { userAgent: '' }, configurable: true });
+    interface Box { x: number; y: number; width: number; height: number }
+    type Sum = { cut: Box };
+    const painter = (await import('../../../src/ui/art-fill')) as unknown as { fillOf: (box: Box, file: Held, anchor?: readonly number[]) => Sum; wholeOf: (box: Box, file: Held) => Sum };
+    const r = read();
+    let asked = NONE;
+    for (const p of r.places) {
+      for (const h of r.held) {
+        const box: Box = { x: NONE, y: NONE, width: p.width, height: p.height };
+        const cut = p.fit === CONTAIN ? painter.wholeOf(box, h).cut : painter.fillOf(box, h, p.anchor ?? undefined).cut;
+        const k = kept(p, h.width, h.height);
+        // THE ASK (row O3965): the four edges of the piece, the painter's against this file's own.
+        for (const [his, mine] of [[cut.x, k.x0], [cut.x + cut.width, k.x1], [cut.y, k.y0], [cut.y + cut.height, k.y1]] as [number, number][]) expect(his, `${p.screen}/${p.name}, picture.${h.land} of ${h.width} x ${h.height} px in a box of ${p.width} x ${p.height} px: an edge of the painter's piece against this file's ${px(mine)}`).toBeCloseTo(mine);
+        asked += ONE;
+      }
+    }
+    // The premise of the ask above: it was asked at all (a place and a picture were there to ask it of).
+    expect(asked).toBeGreaterThan(NONE);
   }, WALK_MS);
 });
