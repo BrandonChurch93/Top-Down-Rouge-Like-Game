@@ -33,7 +33,7 @@ import { freshRunUi } from '../../src/ui/flow';
 import type { LayoutElement } from '../../src/ui/layouts';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
 import { READS_FILES_MS } from './fit/patience';
-import { WINDOWS, everyFile, inWindow, momentsOf } from './binders/screens3_helpers';
+import { TEXT_SIZES, WINDOWS, everyFile, inWindow, momentsOf } from './binders/screens3_helpers';
 
 const SCREEN = 'codex_armoury';
 const CHIPS = Object.keys(SECTION_CHIPS);
@@ -117,6 +117,8 @@ describe('what a control brings: the field of a layout element, the Armoury\'s s
       expect(laid.controls.filter((c) => c.bringsTo !== undefined).map((c) => c.id).sort(), `${window} ${moment}`).toEqual([...CHIPS].sort());
     }
     expect(seen).toBeGreaterThan(0);
+    // A GUARD (row O4204): no window and no moment was left in silence. The chips seen are the chips of every carried file of the screen at the Text size as laid, each moment once for each family that carries it.
+    expect(seen).toBe(files.filter((f) => f.size === TEXT_SIZES[0]).length * CHIPS.length);
   }, READS_FILES_MS);
 
   it('(4) an element that brings a name no control and no element holds gives a control that brings nothing', () => {
