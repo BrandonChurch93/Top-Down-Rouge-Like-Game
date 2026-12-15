@@ -224,4 +224,27 @@ describe('the guard under the HUD\'s parts over the field (R82, hudOverGround; l
     over(bed, []);
     expect(host.clear!(e, hurts)).toBe(true);
   });
+
+  it('the control of height (O4160): a rectangle over the whole width of the body\'s box that lies above it, and one that lies below it (each a body\'s radius off), binds nothing: it begins on the tick a body with no HUD begins', () => {
+    const plain = makeBed();
+    const a = above(plain);
+    const at = begins(plain, a, watchOf(plain));
+    expect(at).toBeGreaterThanOrEqual(0);
+    /** One part as wide and as tall as the box, over its whole width, its near line `off` L from the box: above it (side -1, the lesser y) or below it (side 1). */
+    const beyond = (bed: Bed, e: Enemy, name: string, side: -1 | 1, off: number): HudRect => {
+      const v = bed.state.view;
+      const size = e.radius + e.radius;
+      const x = e.pos.x - e.radius;
+      const y = side < 0 ? e.pos.y - e.radius - off - size : e.pos.y + e.radius + off;
+      return { part: name, x: (x - (v.x - v.w / 2)) / v.zoom, y: (y - (v.y - v.h / 2)) / v.zoom, w: size / v.zoom, h: size / v.zoom };
+    };
+    const up = makeBed();
+    const e = above(up);
+    over(up, [beyond(up, e, 'relics', -1, e.radius)]);
+    expect(begins(up, e, watchOf(up)), 'a part above the box').toBe(at);
+    const down = makeBed();
+    const f = above(down);
+    over(down, [beyond(down, f, 'weapons', 1, f.radius)]);
+    expect(begins(down, f, watchOf(down)), 'a part below the box').toBe(at);
+  });
 });
