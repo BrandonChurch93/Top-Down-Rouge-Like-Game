@@ -136,6 +136,32 @@ export interface PlayerOptions {
 }
 
 /**
+ * The player's NUMBERS that reach the rules, beside his two switches and in the same places: RunStart.options
+ * at the start of a ride, the input `options` at a change inside one, State.options between (fault 46, row
+ * O3146; the lead's ct102 of Dec 11, 2026, 10:27 AM MT), so that a replay holds them. A key that is absent
+ * means the data's start value: see `optionNumber` of state.ts, the one reader.
+ * - `cardInputDelayS`: Card input delay, in seconds (game-plan/GAME-PLAN-settings.md l.58: values 0.00,
+ *   0.20, 0.35, 0.50, start 0.35, saved with the account; exact rules B5; LR91): the guard after a hand
+ *   opens, rerolls or refills before a commit is taken. The data's start value is `card_input_delay_s`.
+ * WHAT IS HELD: a number that is finite and not below 0, as it came. A number that is not finite or is
+ * below 0 is never held and reads as not given (`optionsGiven` of state.ts).
+ * PICK (the lead left it to me: "what a number outside the plans four values does is your pick"): the rules
+ * hold no list of the row's values, which live with the screen (src/ui/settings-rows), so a number the row
+ * does not name is taken as given where it is finite and not below 0; no bound above. To undo: hand the
+ * row's values to the rules as data and let `optionsGiven` keep none beside them.
+ * WHY A TYPE OF ITS OWN, a PICK: the app writes `Required<PlayerOptions>` for the two switches it always
+ * sends (src/app/core.ts, `optionsNow`); a third key of PlayerOptions would ask a number of that line before
+ * its owner gives one. The numbers ride in the same bag by `PlayerGiven`. To undo: fold the key into
+ * PlayerOptions once the app sends it.
+ */
+export interface PlayerNumbers {
+  cardInputDelayS?: number;
+}
+
+/** All of the player's that reaches the rules, in one bag: his switches and his numbers. */
+export type PlayerGiven = PlayerOptions & PlayerNumbers;
+
+/**
  * The start of a run (map 3.3, ruling O7): all of the save that the rules read. With the seed, the cap row and
  * the logged inputs it is the whole run.
  */
@@ -156,8 +182,8 @@ export interface RunStart {
   firstRun: boolean;
   /** Whether the level was cleared before: the first-clear bonus reads it (exact-rules G3). */
   clearedBefore: boolean;
-  /**
-   * The logical camera rectangle at the Ride, in L. PICK (game-plan/BALANCE-feel.md l.398 to l.404): spawning, the
+  /** Whether the save holds a defeat before this ride. Absent: not told; `false` alone says a first defeat (O2980). */ defeatedBefore?: boolean;
+  /** The logical camera rectangle at the Ride, in L. PICK (game-plan/BALANCE-feel.md l.398 to l.404): spawning, the
    * far removal and the field clearing read the visible rectangle, so the start must hold it; a later change of
    * the window arrives as the input `view`.
    */
@@ -187,10 +213,10 @@ export interface RunStart {
    */
   keptAlive?: boolean;
   /**
-   * The player's options as they stand when the run starts. Absent, or a key absent: the data's default. A
-   * later change arrives as the input `options`.
+   * The player's options as they stand when the run starts, his switches and his numbers (PlayerGiven).
+   * Absent, or a key absent: the data's default. A later change arrives as the input `options`.
    */
-  options?: PlayerOptions;
+  options?: PlayerGiven;
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -509,7 +535,7 @@ export interface Build {
 /**
  * Contract 3 (W1; BALANCE-weapons.md l.83 to l.86, l.122 to l.141; work/SAMPLE-MAP.md l.183, R3): one shape of
  * a weapon as it stands on this tick, for the scene: a swing, a field on the ground, a shot in flight. The
- * weapons write state.shapes whole at the end of step 7, in slot order; a shape gone from the list is ended.
+ * weapons write state.shapes whole at the end of step 7, in slot order; a shape gone from the list is ended. At a take-up from the store their door `resumed` lays it empty (row O158).
  * No rule reads the list but one (O580; the lead's yes of Dec 5, 2026, 3:19 AM MT): Fae Glamour's pop,
  * `weaponTouched` of src/sim/enemies/glamour.ts (game-plan/ENEMIES-behaviours.md l.597, "a swept rider
  * weapon hitbox touching that circle ... pops it immediately, even if the hit would not damage the real
@@ -2148,16 +2174,38 @@ export interface BossFight {
    */
   grounds?: FightGround[];
   /**
-   * The tick the field clears in the fight's warning (the lead's order of Dec 4, 2026, 1:41 AM MT, on the
-   * enemies' ask; game-plan/ENEMIES-bosses.md l.67, "At 1.0 s into the warning every ordinary enemy on the
-   * screen dies at once (lead ruling LR33)", the setting-like row `boss_warning_field_clears_at_s`;
-   * ENEMIES-lords.md l.26, a lord's, "At 1.0 s into the warning, apply the shared field clearing"). Written
-   * by the boss module where the fight is made, beside `warningUntil`, and never moved after: the clearing
-   * is done on the first tick the clock stands on it or past it (the event fieldCleared says it was). A
-   * reader that must be ready by the clearing reads this tick and counts nothing back from `warningUntil`.
-   * Absent = not told: the reader counts back as before.
+   * The tick the field clears in the fight's warning (the lead's order of Dec 4, 2026, 1:41 AM MT, on the enemies' ask; game-plan/ENEMIES-bosses.md l.67,
+   * "At 1.0 s into the warning every ordinary enemy on the screen dies at once (lead ruling LR33)", the setting-like row `boss_warning_field_clears_at_s`;
+   * ENEMIES-lords.md l.26, a lord's, "At 1.0 s into the warning, apply the shared field clearing"). Written by the boss module where the fight is made,
+   * beside `warningUntil`, and never moved after: the clearing is done on the first tick the clock stands on it or past it (the event fieldCleared says it
+   * was). A reader that must be ready by the clearing reads this tick and counts nothing back from `warningUntil`. Absent = not told: the reader counts
+   * back as before. O158 (row O3494): a take-up from the store makes the fight anew (`Resumable.resumed` of modules.ts), and a writer that tells this tick
+   * (a lord's frame) writes it again at that making, once: as saved, behind the world's tick, where the field was cleared before the save (H4: no second
+   * clearing); else the clearing's tick of the warning replayed. A fight that tells none says a clearing behind it by `clearedBefore`, below.
    */
   clearAt?: Tick;
+  /**
+   * O158, the seam of the take-up (the boss builder's read of Dec 12, 2026, 9:53 PM MT): the field of this
+   * fight was cleared BEFORE this warning began, and no clearing is owed in it. H4
+   * (game-plan/GAME-PLAN-exact-rules.md l.125): "On resuming live play, replay its full warning", and "Do
+   * not run field clearing or pay warning loot a second time".
+   * A PRESENCE and no more: `true` or absent; it is never said `false`.
+   * WRITTEN by the boss module alone, beside `warningUntil`, and only where a take-up from the store
+   * (`Resumable.resumed` of modules.ts) makes anew a fight whose field was cleared before the save. Never
+   * in a warning of play: a fight of play is what it was, and no stored ride moves by the key. It stands to
+   * the fight's end; a later take-up of the same fight writes it again.
+   * WRITER of BossFight.clearedBefore: none yet (`clearedBefore: true`).
+   * READ by whoever clears something of its own in the warning (the enemies: their shots, effects, broods
+   * and blasts): while it stands nothing is cleared, whatever `clearAt` or a count back from
+   * `warningUntil` says. Read it with clearedBeforeOf(fight) of cleared.ts; the guard is
+   * clearedBeforeStrays, which the bed asks of every ride.
+   * A lord's frame is not owed the key: no reader clears in a lord's warning (`enemyId` is not -1 there),
+   * and the frame keeps `clearAt` as saved, behind the world's tick.
+   * PICK (H4 forbids the second clearing and names no word for it): a key of its own, and not a `clearAt`
+   * told past the warning's end, which would name a moment that never comes. To undo: the key, cleared.ts
+   * and the reader's one line.
+   */
+  clearedBefore?: true;
   /**
    * R110 (kit/REQUESTS.md; the lead's orders of Dec 4, 2026, 12:24 and 12:30 PM MT on the manager's BUILD-57,
    * point 2 (b), work/manager/BUILD-57.md l.16, ruled in Brandon's place: "IN F3'S WAIT THE KNIGHT'S HEALTH
@@ -2402,9 +2450,10 @@ export interface State {
   /**
    * The player's options as the player gave them: from RunStart.options, then from each input `options`.
    * It holds a key only for what was given; no module reads it bare: `optionOn(state, data, name)` of
-   * state.ts answers with the data's default where the player gave nothing. Written by the loop alone.
+   * state.ts answers with the data's default where the player gave nothing, and `optionNumber(state, data,
+   * name)` so for a number of his (PlayerNumbers). Written by the loop alone.
    */
-  options: PlayerOptions;
+  options: PlayerGiven;
   rider: Rider;
   build: Build;
   charges: Charges;

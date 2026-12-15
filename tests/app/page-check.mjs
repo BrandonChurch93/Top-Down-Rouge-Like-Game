@@ -340,14 +340,20 @@ try {
       await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
       const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
       // A screen as the road shows it, opened on a composed moment of this window that is not `not` (the lock's own moment is to be reached by the press, not opened).
-      const open = (id, not) => run(async ([i, n]) => {
+      // THE MOMENT OPENED IS THE ONE THE ROAD ITSELF NAMES WHERE THE WINDOW HOLDS IT (`first`; Dec 12, 2026): since
+      // Main's lock tip opens under the mouse's rest (rows O3256, O3232; src/app/lock-tip.ts) the tip stands as
+      // the pointer comes to the door, before the press. Opened on the first moment of the list (a Main under the
+      // storage banner, which this page's core is not under) the tip's own form laid the doors elsewhere, the
+      // press fell beside the door and put the tip away (MEASURED on the built page: 2 FAIL, wide and ipad).
+      const open = (id, not, first) => run(async ([i, n, f]) => {
         await window.showcase.ready;
-        const moment = window.game.moments().map((m) => m.split('/')).find(([s, mo]) => s === i && !mo.startsWith(n))?.[1];
+        const of = window.game.moments().map((m) => m.split('/')).filter(([s, mo]) => s === i && !mo.startsWith(n)).map(([, mo]) => mo);
+        const moment = of.includes(f) ? f : of[0];
         if (moment === undefined) return { fault: `no moment of ${i} for this window` };
         window.game.openLive(i, moment);
         await window.game.draw();
         return window.game.screen();
-      }, [id, not]);
+      }, [id, not, first ?? null]);
       // The pointer goes down on the canvas where the control's box lies, as shares of the canvas.
       const point = async (id) => {
         const at = await run((i) => {
@@ -361,7 +367,7 @@ try {
         await page.mouse.click(at.x, at.y);
         return run(async () => { await window.game.draw(); return window.game.screen(); });
       };
-      const main = await open('main_menu', 'locked_row_tooltip');
+      const main = await open('main_menu', 'locked_row_tooltip', 'early_locked');
       const doors = (await run(() => window.game.controls().map((b) => b.id))).filter?.((id) => id.startsWith('menu.main.') && ['stable', 'codex'].some((d) => id.endsWith(`.${d}`))) ?? [];
       const tips = [];
       for (const door of doors) tips.push({ door, after: await point(door) });
@@ -1514,9 +1520,15 @@ try {
 
   // The World Map by the keyboard, the wheel and a drag on the built page, in each window (the lead's order of
   // Dec 3, 2026, 3:34 PM MT; tests/app/map-focus.test.ts walks it by the composer): the page's list holds each
-  // control once; each arrow, pressed once for each control, stands on every one of them, and the control in
-  // focus is in sight (on the phones the map is moved to it: game-plan/SCREENS-menus.md l.517); a wheel and a
-  // drag on the map's ground move the map where it is more than its window, and nothing where it is whole.
+  // control once; the arrows walk the LANDS and the land in focus is in sight (on the phones the map is moved to
+  // it: game-plan/SCREENS-menus.md l.517); a wheel and a drag on the map's ground move the map where it is more
+  // than its window, and nothing where it is whole.
+  // THE ARROWS' RULE NOW (the lead's ruling fr7za of Dec 11, 2026, 6:20 AM MT, (a): "With keys or a controller
+  // the focus moves over the lands and the land in focus is the land picked ... the stops clamp, no wrap; the ring
+  // lies on plaques alone. My YES of Dec 3, 4:12 PM ... is withdrawn"; the owner's pick of the order, held by
+  // tests/app/map-focus.test.ts: Right and Down come to the next land of the page's list, Left and Up to the one
+  // before, and at the last and the first land a step that way is nothing). Until Dec 12, 2026 this part held the
+  // rule withdrawn (each arrow, pressed once for each control, stood on every control once, ENTER and Back too).
   if (only === null || only === 'map') {
     for (const [name] of windows) {
       const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
@@ -1533,24 +1545,33 @@ try {
         return { at: g.screen().id, all: g.controls().map((c) => ({ ...c })), size: [g.layout().widthPx, g.layout().heightPx] };
       });
       const listed = await open();
-      const live = listed.all.filter((c) => c.enabled).map((c) => c.id);
       const all = listed.all.map((c) => c.id);
       const lands = [...new Set(all.filter((id) => id.startsWith('menu.map.land.')))];
       const away = listed.all.filter((c) => !c.enabled && c.id.startsWith('menu.map.land.')).map((c) => c.id.split('.').pop());
       say(listed.at === 'world_map' && new Set(all).size === all.length && lands.length > 0 && all.includes('menu.map.enter'),
         `${name}: map: the page's list holds each control once: ${all.length} rows, ${new Set(all).size} ids, ${lands.length} lands, out of sight at first: ${away.length === 0 ? 'none' : away.join(' ')}`);
-      const stops = [...new Set([...live, ...lands])];
-      for (const code of ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp']) {
+      // Each arrow pressed once for each land, from where the focus stands: the lands it is to come to are told
+      // from the page's own list (the next land, or the one before, resting at the end), never typed.
+      const short = (id) => String(id).split('.').pop();
+      const walked = new Set();
+      for (const [code, way] of [['ArrowRight', 1], ['ArrowLeft', -1], ['ArrowDown', 1], ['ArrowUp', -1]]) {
+        // Where no key has moved the focus yet it stands on the land picked (the page's door `placed`).
+        const from = await page.evaluate(async (ids) => { const g = window.game; await g.draw(); const on = ids.indexOf(g.focus()); return on >= 0 ? on : ids.findIndex((id) => g.placed(id)?.picked === true); }, lands);
+        const due = lands.map((_, n) => lands[Math.min(lands.length - 1, Math.max(0, from + way * (n + 1)))]);
         const stood = [];
         let hidden = 0;
-        for (let n = 0; n < stops.length; n++) {
+        for (let n = 0; n < lands.length; n++) {
           await page.keyboard.press(code);
           const on = await page.evaluate(async () => { const g = window.game; await g.draw(); const id = g.focus(); return { id, seen: g.controls().some((c) => c.id === id && c.enabled) }; });
           stood.push(on.id);
+          walked.add(on.id);
           if (!on.seen) hidden += 1;
         }
-        say([...stood].sort().join() === [...stops].sort().join() && hidden === 0, `${name}: map: ${code} pressed ${stops.length} times stands on every control once, each in sight (${hidden} not): ${stood.map((id) => String(id).split('.').pop()).join(' ')}`);
+        say(from >= 0 && stood.join() === due.join() && hidden === 0,
+          `${name}: map: ${code} pressed ${lands.length} times from ${from < 0 ? 'no land' : short(lands[from])} comes to the ${way > 0 ? 'next land' : 'land before'} each time and rests at the ${way > 0 ? 'last' : 'first'}, each in sight (${hidden} not): ${stood.map(short).join(' ')}`);
       }
+      say(lands.every((id) => walked.has(id)) && [...walked].every((id) => lands.includes(id)),
+        `${name}: map: the arrows together stood on every land and on nothing else (the ring on plaques alone): ${[...walked].map(short).sort().join(' ')}`);
       // The wheel and a drag, each from the map as it opens: where the first land stands after.
       const first = lands[0];
       const where = () => page.evaluate(async (id) => { const g = window.game; await g.draw(); const c = g.controls().find((c) => c.id === id); return c === undefined ? null : { x: Math.round(c.x), y: Math.round(c.y), enabled: c.enabled }; }, first);
@@ -2194,6 +2215,7 @@ try {
         const faces = inputs.filter((i) => i.type === 'face');
         return {
           tick: s.clock.tick, told: s.rider.faceTold ?? null, faces: faces.length, last: faces.at(-1) ?? null, steers: inputs.filter((i) => i.type === 'steer').length, steer: { ...s.rider.steer },
+          lastSteer: inputs.filter((i) => i.type === 'steer').at(-1) ?? null, screen: g.screen(),
           at: { x: r.left + ((s.rider.pos.x + ahead - (s.view.x - s.view.w / 2)) / s.view.w) * r.width, y: r.top + ((s.rider.pos.y - (s.view.y - s.view.h / 2)) / s.view.h) * r.height },
           reach: g.core.data.number('mouse_steer_full_L'), dead: g.core.data.number('gamepad_deadzone'), wait: g.core.data.stepHz,
         };
@@ -2246,11 +2268,31 @@ try {
         // On its way back it crosses him from the left, where it was: more than one telling may be logged.
         say(back.told === 1 && back.last?.side === 1 && back.faces > gone.faces, `${tag}: the pointer back in the window tells again: ${JSON.stringify(back)}`);
         // The keys steer while the pointer aims (BALANCE-feel.md l.282): he is steered to the left, the told side stays the pointer's.
+        // WHAT THE LINE BELOW SAYS OF ITSELF (the lead's sa140 (2) of Dec 12, 2026: this line fell once in three whole
+        // runs with a steer of 0,0 and its log could not say whether the script lost the key or the game did): the
+        // keys the page itself heard go down (a listener of this check's own), the screen and the tick before the key
+        // and at the reading, whether the steps waited for were counted (a hand that opens stops the clock, and the
+        // wait then ends by its time, uncounted), the steer inputs the game logged and the last of them, and whether
+        // the page held the focus.
+        // The listener is laid once on a page (floor reader 2's reading of Dec 12, 2026, 8:31 PM MT: laid at each run of the part, a key could print twice on a page not loaded anew).
+        await run(() => { if (window.__keysDown === undefined) window.addEventListener('keydown', (e) => { window.__keysDown.push(e.code); }, true); window.__keysDown = []; });
+        const before = await ride();
         await page.keyboard.down('a');
-        await stepped(r.wait);
+        // THE STEER IS READ WHEN IT STANDS, AND THE WAIT ENDS WHERE A HAND OPENS (the cause of the fall, as measured
+        // under Node and written in work/reports/screens_app_builder.md: a key held from the step this line presses
+        // it at can open the ride's first Level up hand before the steps waited for are counted; the steer stood to
+        // the left until the hand, and under a hand the page tells the rest, src/app/game.ts `steerFromKeys`, so the
+        // line read a steer at rest that no one had lost). The clauses are the three they were: he is steered to the
+        // left (read as soon as the state says so), and after the wait the told side and the count of tellings are
+        // the pointer's. PICK (no line of the plan speaks of a check's wait): to undo, the steer read after the wait.
+        const steered = await until(() => (window.game.state()?.rider.steer.x ?? 0) < 0, 20000);
+        const first = await ride();
+        const goal = first.tick + r.wait;
+        const counted = await until((to) => (window.game.state()?.clock.tick ?? 0) >= to || window.game.screen().id === 'level_up', 20000, goal);
         const keyed = await ride();
+        const heard = await run(() => ({ keys: window.__keysDown, focus: document.hasFocus() }));
         await page.keyboard.up('a');
-        say(keyed.steer.x < 0 && keyed.told === 1 && keyed.faces === back.faces, `${tag}: a key steers him left while the pointer, to his right, still tells 1: ${JSON.stringify({ steer: keyed.steer, told: keyed.told, faces: keyed.faces })}`);
+        say(steered && first.steer.x < 0 && keyed.told === 1 && keyed.faces === back.faces, `${tag}: a key steers him left while the pointer, to his right, still tells 1: ${JSON.stringify({ steer: first.steer, told: keyed.told, faces: keyed.faces, before: { tick: before.tick, screen: before.screen, steers: before.steers }, steered: { tick: first.tick, screen: first.screen }, at: { tick: keyed.tick, screen: keyed.screen, steer: keyed.steer, steers: keyed.steers, lastSteer: keyed.lastSteer }, counted, heard })}`);
       } else {
         const HALF = 2;
         const inside = await tell('the right stick inside the dead zone', () => aim(r.dead / HALF, 0));
@@ -2964,14 +3006,26 @@ try {
         });
         // Each land as a player reaches it: the arrows bring the focus to its plaque (on the phones the map is
         // moved to it), the plaque is in sight, a tap chooses it, and ENTER takes a press or does not.
+        // THE ARROWS' RULE NOW (the lead's ruling fr7za of Dec 11, 2026, 6:20 AM MT, (a), as in the map's part
+        // above): the focus moves over the lands, the stops clamp, no wrap. So a land is looked for where the
+        // focus stands before an arrow is pressed for it (the land picked as the map opens is reached by no arrow:
+        // the page's door `placed`), and each land after it by Right. Until Dec 12, 2026 an arrow was pressed
+        // first, the rule withdrawn, under which the first land came round again.
         const PLAQUE = 'menu.map.land.';
         const plaques = (lands.all ?? []).filter((id) => id.startsWith(PLAQUE));
         lands.lands = [];
+        const stands = (id) => at2.run(async ([plaque, land]) => {
+          const g = window.game;
+          await g.draw();
+          const on = g.focus();
+          const here = typeof on === 'string' && on.startsWith(land) ? on === plaque : g.placed(plaque)?.picked === true;
+          return here && g.controls().some((c) => c.id === plaque && c.enabled);
+        }, [id, PLAQUE]);
         for (const id of plaques) {
-          let seen = false;
+          let seen = (await stands(id)) === true;
           for (let n = 0; n < (lands.all ?? []).length && !seen; n++) {
             await at2.page.keyboard.press('ArrowRight');
-            seen = await at2.run(async (plaque) => { const g = window.game; await g.draw(); return g.focus() === plaque && g.controls().some((c) => c.id === plaque && c.enabled); }, id);
+            seen = (await stands(id)) === true;
           }
           const enter = await at2.run(async (plaque) => { const g = window.game; g.pressControl(plaque); await g.draw(); return g.controls().some((c) => c.id === 'menu.map.enter' && c.enabled); }, id);
           lands.lands.push({ code: id.slice(PLAQUE.length), seen, enter: enter === true });
@@ -2981,7 +3035,7 @@ try {
         const opened = (lands.lands ?? []).filter((l) => l.enter).map((l) => l.code);
         const wanted = (lands.lands ?? []).filter((l) => listed.includes(l.code.toLowerCase())).map((l) => l.code);
         say(lands.main === 'main_menu' && lands.map === 'world_map' && wanted.length > 0 && JSON.stringify(opened) === JSON.stringify(wanted) && opened.length < (lands.lands ?? []).length && (lands.lands ?? []).every((l) => l.seen),
-          `${name}: review: MAIN MENU leads a fresh save to Main and LEVEL SELECT to the World Map; every land's plaque comes in sight by the arrows; ENTER takes a press on the lands whose pack is on the list (${wanted.join(', ')}) and on no other: ${JSON.stringify(lands).slice(0, 700)}`);
+          `${name}: review: MAIN MENU leads a fresh save to Main and LEVEL SELECT to the World Map; every land's plaque comes in sight, the land picked as the map opens and each land after it by the arrows; ENTER takes a press on the lands whose pack is on the list (${wanted.join(', ')}) and on no other: ${JSON.stringify(lands).slice(0, 700)}`);
         // The last land that opens, its last level: START opens the Loadout, RIDE OUT rides that level.
         const last = opened[opened.length - 1] ?? null;
         const rode = last === null ? { fault: 'no land opens' } : await at2.run(async (code) => {

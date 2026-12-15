@@ -41,10 +41,10 @@
 //  - rules 1 and 2: every ring locked where the rule's own function (ringSpot) puts it for the field's own
 //    props near the knight, and no ask was answered by the seam (there is none).
 //
-// SIX MORE, WHERE THE TWO STATES PART (the test's own; rule 9 asks the six alone). On this tree neither of
-// the bed's two seeds meets a prop that makes a pocket at the giant's lock, so rule 2 slides neither ring
-// and each of the six rides is the same ride under both states, to the last bit of its hash: the six speak,
-// and say nothing of rule 2. So the measure rides the same three riders on the first two seeds on from the
+// SIX MORE, WHERE THE TWO STATES PART (the test's own; rule 9 asks the six alone). On the first measure's tree
+// (Dec 9, 2026) neither of the bed's two seeds met a prop that makes a pocket at the giant's lock, so rule 2 slid neither
+// ring and each of the six rides was the same ride under both states, to the last bit of its hash: the six spoke,
+// and said nothing of rule 2. (It turns with the tree: see AS MEASURED ANEW below.) So the measure rides the same three riders on the first two seeds on from the
 // bed's first whose giant's ring rule 2 does slide (PARTING_SEEDS; found by the scout, SIX_RIDES_SCOUT=n: the
 // kiter under rule 1 alone to the giant's lock on n seeds from the bed's first on, each line with how far
 // rule 2's own spot lies off him). PICK (the same l.30 asks the six alone); reason: a measure of two states that cannot part measures one, and
@@ -84,7 +84,18 @@
 // of giants killed below compares the two states of the rules on the same rides and says nothing of how
 // long a player fights the first giant.
 //
-// THE MEASURE is asked for by SIX_RIDES=1: twenty-four whole rides of the level, many minutes.
+// AS MEASURED ANEW (Dec 13, 2026, on agent/boss_builder-o3030-one bff66f78dc75e938d112468810cc638b4f02898e, not
+// over the main of that day; this file alone, SIX_RIDES=1: 35 passed of 35, 904.82 s; the keeper's row O3177).
+// The six now part: the bed's first seed meets a prop at the giant's lock, and under rules 1 and 2 its three
+// rings slid 0.85 L (rings that slid: 3 of the six, 6 of the six more). The giant killed: in 3 of the six
+// under rule 1 alone and in 4 under rules 1 and 2; in none of the six more under either. Seconds in a pocket
+// in the giant's fight: the six, rule 1 alone 21.5, 49.8, 63.5, 0.0, 0.0, 0.0 and rules 1 and 2 none in all
+// six; the six more, rule 1 alone 7.8, 49.1, 0.0, 50.6, 4.1, 0.0 and rules 1 and 2 0.0, 0.4, 0.9, 0.0, 0.0,
+// 0.0. A reading of that tree, held by nothing here: the next ride of the measure says its own.
+//
+// THE MEASURE is asked for by SIX_RIDES=1: twenty-four whole rides of the level, many minutes (a ride took
+// from 24 s to 83 s on Dec 13). The 26 tests it makes (24 rides and one line a set) wait on that word alone:
+// on no row, no seat and no key of the data.
 // Every number of the game is read by name; the seeds are the bed's; the tolerance, the lengths of the
 // hand-laid shapes (made of named numbers) and the time limits are the test's.
 import { describe, expect, it, vi } from 'vitest';
@@ -393,18 +404,37 @@ describe('addendum 007, rule 9, the measure\'s own reading of a pocket, on shape
   });
 });
 
-describe('addendum 007, rule 9: the seam of `rule 1 alone` on a real ride (the real loop, every real module, the bed\'s kiter, the first seed on from the bed\'s whose lock rule 2 slides)', () => {
-  it('to the lock of the giant\'s ring: the seam is asked, the ring locks round the knight, and rule 2 would have slid it', () => {
-    const r = ride(PARTING_SEEDS[NONE]!, 'the kiter', 'rule 1 alone', true);
-    console.log(`READING six rides, the ride of every npm test: ${rideLine(r)}; the seam answered ${r.answered} asks`);
-    expect(r.fights.length, 'a ring locked').toBe(1);
-    const f = r.fights[NONE]!;
-    expect(f.fight, 'the level\'s first fight').toBe(NONE);
-    expect(f.slid, 'the ring is round the knight').toBeLessThanOrEqual(EPS_L);
-    // The seam bit: with rule 2 the lock of this ride lies elsewhere, so the two states are two.
-    expect(f.ruleTwoSlide, 'rule 2 would have slid this ring').toBeGreaterThan(EPS_L);
-    expect(r.answered).toBeGreaterThan(NONE);
-  });
+/**
+ * How many seeds, from the scout's first pick on, the ride of every npm test may try for one whose lock rule 2
+ * slides: a size of the test, no number of the game. Which seed's lock rule 2 slides turns with the view the
+ * field starts at and with every ride of the level that moves (the keeper's row O3177: at another row of the
+ * view the scout's pick locks where rule 2 would lock it too, and this test was red on a tree with no fault).
+ * So the pick is where the search starts and no more. On the stored view the pick slides and one ride is ridden.
+ */
+const SEEK = 8;
+/** The limit of the seeking test, in the machine's milliseconds: a real ride's limit for each seed it may try. */
+const SEEK_MS = SEEK * REAL_RIDE_MS;
+
+describe('addendum 007, rule 9: the seam of `rule 1 alone` on a real ride (the real loop, every real module, the bed\'s kiter, the first seed from the scout\'s pick on whose lock rule 2 slides)', () => {
+  it('to the lock of the giant\'s ring: on every seed tried the seam is asked and the ring locks round the knight; on one of them rule 2 would have slid it', () => {
+    const tried: string[] = [];
+    let parted: Ride | undefined;
+    for (let on = NONE; on < SEEK && parted === undefined; on++) {
+      const seed = PARTING_SEEDS[NONE]! + on;
+      const r = ride(seed, 'the kiter', 'rule 1 alone', true);
+      expect(r.fights.length, `seed ${seed}: a ring locked`).toBe(1);
+      const f = r.fights[NONE]!;
+      expect(f.fight, `seed ${seed}: the level's first fight`).toBe(NONE);
+      expect(f.slid, `seed ${seed}: the ring is round the knight`).toBeLessThanOrEqual(EPS_L);
+      expect(r.answered, `seed ${seed}: the seam answered`).toBeGreaterThan(NONE);
+      tried.push(`seed ${seed}: rule 2's spot ${f.ruleTwoSlide.toFixed(2)} L off him`);
+      // The seam bit: with rule 2 the lock of this ride lies elsewhere, so the two states are two.
+      if (f.ruleTwoSlide > EPS_L) parted = r;
+    }
+    console.log(`READING six rides, the seeds tried by the ride of every npm test (${tried.length} of ${SEEK} at most): ${tried.join('; ')}`);
+    expect(parted, `rule 2 would have slid the ring of none of the ${SEEK} seeds tried (${tried.join('; ')}): the seam is not shown to bite`).toBeDefined();
+    console.log(`READING six rides, the ride of every npm test: ${rideLine(parted!)}; the seam answered ${parted!.answered} asks`);
+  }, SEEK_MS);
 });
 
 describe.skipIf(SCOUT === NONE)('MEASURE: the seeds on from the bed\'s first whose giant\'s ring rule 2 slides (the scout of the six rides)', () => {

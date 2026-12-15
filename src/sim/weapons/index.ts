@@ -1,11 +1,12 @@
 // S3, the weapons (work/PHASE-1-MAP.md, 3.1): the starter into the build, each carried weapon's tick in
 // step 7, the stat order, the recipes. One file a weapon (registry.ts); the shared frame is frame.ts.
 import type { Ctx, Recipe, Slot, State, WeaponsModule } from '../contract/index';
-import { endDots, freezeFrom, openBooks, openShapes, openSmites, showStatuses, takeKills, tickStatuses, writeShapes } from './frame';
+import { endDots, freezeFrom, openBooks, openShapes, openSmites, rotOn, showStatuses, takeKills, tickStatuses, writeShapes } from './frame';
 import { dotGate, tickMutations } from './mutation';
 import type { Fire } from './frame';
 import { applyRecipe, readyRecipes, updateMutation } from './recipes';
 import { weaponOf } from './registry';
+import { resumeWeapons } from './resumed';
 import { shapeHits } from './shape_hits';
 import { rebuildDerived } from './stats';
 
@@ -84,6 +85,16 @@ export const weapons: WeaponsModule = {
     if (e && !e.gone) endDots(e);
   },
 
+  /**
+   * The strongest unexpired bonus of Rot on one body now (the contract's WeaponsModule.rot; BALANCE-build.md
+   * l.90; frame.ts, rotOn): the status bag is the weapons'. 0 for a body with no Rot, gone or unknown. A read
+   * alone: it lays no bonus and no cap (the asker does, l.124).
+   */
+  rot(state, _ctx, enemyId) {
+    const e = state.enemies.find((b) => b.id === enemyId);
+    return e && !e.gone ? rotOn(state, e) : 0;
+  },
+
   readyRecipes,
 
   applyRecipe(state: State, ctx: Ctx, recipe: Recipe) {
@@ -93,4 +104,13 @@ export const weapons: WeaponsModule = {
 
   // The reader of a weapon's shape (O580; the contract's WeaponsModule.shapeHits): shape_hits.ts.
   shapeHits,
+
+  /**
+   * O158, clause 6 (the contract's Resumable.resumed; resumed.ts): a take-up from the store drops every
+   * shape under way and a pool that lingers; the cooldown of a weapon whose shape was under way begins
+   * anew, a cooldown that was running stands as saved. The weapons' own keys alone.
+   */
+  resumed(state, _ctx) {
+    resumeWeapons(state);
+  },
 };

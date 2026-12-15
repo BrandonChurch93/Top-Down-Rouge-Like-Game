@@ -40,8 +40,15 @@ const runHalf = (JSON.parse(readFileSync(join(ROOT, HALVES.run), 'utf8')) as { s
 const going = runHalf.filter((s) => !(RIDE_OVER as string[]).includes(s));
 
 /** The lead's five, by his ruling and the two mendings: the four not drawn yet, and the kept ribbon by its two rows of one file.
- * KIT 120c: THREE of the four stand. The elite's arrow is taken off (THE_ARROW, below). */
-const THE_FOUR = ['icon.chevrons.danger', 'light.ray.not_approved', 'plate.boss_name.tall'];
+ * KIT 120c: THREE of the four stand. The elite's arrow is taken off (THE_ARROW, below).
+ * KIT 169: TWO of the four stand. The attack-entry chevrons are taken off (THE_CHEVRONS, below). */
+const THE_FOUR = ['light.ray.not_approved', 'plate.boss_name.tall'];
+/** KIT 169 takes the attack-entry chevrons off the list BEFORE the painter's piece joins (the scene builder's ask of Dec 11, 2026,
+ * 6:56 PM MT, for the keeper's row O1371, lent to him by the app's builder: his cure lays the lane's entry chevron from this row,
+ * "the page hands the row to src/ui/lane-entry.ts chevronsInKitLook", so a file of code under src will name it by its whole name;
+ * the lead's precedent of KIT 111, 120c, 121 and 127: "YES, the child first"). So the row is held for a ride as its waiters hold
+ * it (tests/world/kit/ui_kit.chevrons.test.ts). Named to the lead in the hand-in of KIT 168, 7:33 PM MT. */
+const THE_CHEVRONS = 'icon.chevrons.danger';
 /** KIT 120c takes the elite's arrow off the list BEFORE the painter's piece joins (the screens app builder's ask of Dec 9, 2026,
  * 3:25 PM MT: his src/ui/edge-marker.ts `guideMarkers` and `withdrawCues` lay the row by the lead's order of 3:17 PM MT, hud.160,
  * "the elites marker is that gold arrow alone, no box", and his chain must hold the arrow in a ride; the lead's precedent of
@@ -70,8 +77,16 @@ const THE_RIBBON = 'ribbon.card';
  * 5:14 PM MT, for evolve_fuse_choice.146: "Have `divider.plain` off NOT_DRAWN_YET in KIT 121's own sha"; the lead's word of 4:26 PM MT:
  * "YES, the child first"). It is held for a run as its waiter holds it (tests/world/kit/ui_kit.hands.test.ts). */
 const THE_PLAIN = 'divider.plain';
-const NOT_DRAWN = [...THE_FOUR, ...THE_HANDS].sort();
-const RULED_AT = (name: string): string => (THE_HANDS.includes(name) ? '4:26 PM MT' : '1:33 PM MT');
+/** KIT 192: the round tools of Level up, the cuts of the two sheets (assets-src/ui-kit/tool_round/cut.json), working pictures no code
+ * lays yet (the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): "after the red test you cut the pieces into the kit as WORKING pictures";
+ * his precedent of Dec 9, 2026, 4:26 PM MT, for the hands: "each a NEW ROW beside what stands, not approved, on NOT_DRAWN_YET; the swap
+ * on a screen is the screens helpers rev"). Level up opens in a ride, so each is of the menus until the rev that lays it: no ride holds
+ * its px; the kept bytes of its file stand in the ledger's peak, as those of every picture of the menus do (MEASURED Dec 13, 2026, by
+ * the ledger's own measure(): 291,137,679 B before the nine, 291,403,981 B with them; these lines said before that no ride's peak moves
+ * by a picture no ride draws, which that reading shows false). tests/world/kit/ui_kit.tool_round.test.ts holds the cuts themselves. */
+const THE_TOOLS = ['button.round.gold', 'button.round.iron', 'button.round.lit', 'badge.count', 'badge.count.wide', 'icon.tool.reroll', 'icon.tool.hold', 'icon.tool.banish', 'icon.tool.skip'];
+const NOT_DRAWN = [...THE_FOUR, ...THE_HANDS, ...THE_TOOLS].sort();
+const RULED_AT = (name: string): string => (THE_TOOLS.includes(name) ? '11:25 PM MT' : THE_HANDS.includes(name) ? '4:26 PM MT' : '1:33 PM MT');
 const RIBBON = { part: 'section.strip', state: 'iron', row: 'section.strip.iron', tall: 'section.strip.iron.tall' };
 /** The four the owners named as drawn in a ride, which stay of a run (the apps' builder's mail of Dec 7, 2026, 1:38 PM MT). */
 const STAY = ['banner.danger.tall', 'coin.face.not_approved', 'coin.edge.not_approved', 'chest.front.half.not_approved'];
@@ -100,7 +115,7 @@ function code(dir = join(ROOT, 'src')): { path: string; text: string }[] {
 const names = (text: string, name: string): boolean => [`'${name}'`, `"${name}"`, `\`${name}\``].some((q) => text.includes(q));
 
 describe('the pictures a ride\'s screen waits for and no code draws yet are let go', { timeout: READS_MS }, () => {
-  it('the list is three of the lead\'s four, and neither the lock\'s cut, the elite\'s arrow, the chest\'s bare ribbon, the plain rule nor the card\'s ribbon, each with his ruling, what proves it undrawn and what takes it off the list', () => {
+  it('the list is two of the lead\'s four and the nine round tools of Level up, and neither the lock\'s cut, the elite\'s arrow, the chest\'s bare ribbon, the plain rule, the card\'s ribbon nor the attack-entry chevrons, each with his ruling, what proves it undrawn and what takes it off the list', () => {
     expect(NOT_DRAWN_YET, 'pipeline/art/ui_kit.mjs exports NOT_DRAWN_YET').toBeDefined();
     expect(Object.keys(NOT_DRAWN_YET!).sort()).toEqual(NOT_DRAWN);
     expect(Object.keys(NOT_DRAWN_YET!)).not.toContain(THE_LOCK);
@@ -108,6 +123,7 @@ describe('the pictures a ride\'s screen waits for and no code draws yet are let 
     expect(Object.keys(NOT_DRAWN_YET!)).not.toContain(THE_BARE);
     expect(Object.keys(NOT_DRAWN_YET!)).not.toContain(THE_PLAIN);
     expect(Object.keys(NOT_DRAWN_YET!)).not.toContain(THE_RIBBON);
+    expect(Object.keys(NOT_DRAWN_YET!)).not.toContain(THE_CHEVRONS);
     for (const [name, row] of Object.entries(NOT_DRAWN_YET!)) {
       expect(row.by, name).toContain(RULED_AT(name));
       expect(row.proof.length, name).toBeGreaterThan(0);
@@ -163,7 +179,7 @@ describe('the pictures a ride\'s screen waits for and no code draws yet are let 
       return letGoFaults!(copy, (holdsOf(ROOT, copy) as Held).askedBy);
     };
     expect(letGoFaults, 'pipeline/art/ui_kit.mjs exports letGoFaults').toBeDefined();
-    const one = THE_FOUR[2]!;
+    const one = THE_FOUR[1]!;
     expect(faults((p) => { delete p[one]; }).some((f) => f.includes(one))).toBe(true);
     expect(faults((p) => { delete p[one]!.awaited_by; }).some((f) => f.includes(one))).toBe(true);
     expect(faults((p) => { p['banner.danger']!.words!.taller = one; }).some((f) => f.includes(one) && f.includes('banner.danger'))).toBe(true);

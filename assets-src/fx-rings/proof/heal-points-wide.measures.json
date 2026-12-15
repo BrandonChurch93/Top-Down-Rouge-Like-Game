@@ -1,0 +1,1468 @@
+{
+ "window": "wide",
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "before": {
+  "painterOf": "caea118495734be57adcfb759d19d8949b953f9b",
+  "trial": null,
+  "painterBlob": "c99256b2eb6a4a2fc8b74c1b7e43d7ed686c5303",
+  "treeOf": "caea118495734be57adcfb759d19d8949b953f9b",
+  "trackedFilesChanged": [],
+  "made": "Dec 12, 2026, 3:24 PM MT",
+  "window": "wide",
+  "healMuted": false,
+  "ticks": [
+   4760,
+   4761,
+   4762,
+   4763,
+   4764,
+   4765,
+   4766,
+   4767,
+   4768,
+   4769,
+   4770,
+   4771,
+   4772,
+   4773,
+   4774,
+   4775,
+   4776,
+   4777,
+   4778,
+   4779,
+   4780,
+   4781
+  ],
+  "freeMB": {
+   "before": 1889,
+   "lowest": 1663,
+   "after": 1664
+  }
+ },
+ "after": {
+  "painterOf": "026250121ca7508be97fa02b92300b7002c0577e",
+  "trial": null,
+  "painterBlob": "7f33102d4703737c580670a894180de45c9de167",
+  "treeOf": "026250121ca7508be97fa02b92300b7002c0577e",
+  "trackedFilesChanged": [],
+  "made": "Dec 12, 2026, 5:27 PM MT",
+  "window": "wide",
+  "healMuted": false,
+  "riderHidden": false,
+  "ticks": [
+   4760,
+   4761,
+   4762,
+   4763,
+   4764,
+   4765,
+   4766,
+   4767,
+   4768,
+   4769,
+   4770,
+   4771,
+   4772,
+   4773,
+   4774,
+   4775,
+   4776,
+   4777,
+   4778,
+   4779,
+   4780,
+   4781
+  ],
+  "freeMB": {
+   "before": 2017,
+   "lowest": 1796,
+   "after": 1792
+  }
+ },
+ "withTheHealMuted": {
+  "painterOf": "caea118495734be57adcfb759d19d8949b953f9b",
+  "trial": null,
+  "painterBlob": "c99256b2eb6a4a2fc8b74c1b7e43d7ed686c5303",
+  "treeOf": "caea118495734be57adcfb759d19d8949b953f9b",
+  "trackedFilesChanged": [],
+  "made": "Dec 12, 2026, 3:40 PM MT",
+  "window": "wide",
+  "healMuted": true,
+  "ticks": [
+   4760,
+   4761,
+   4762,
+   4763,
+   4764,
+   4765,
+   4766,
+   4767,
+   4768,
+   4769,
+   4770,
+   4771,
+   4772,
+   4773,
+   4774,
+   4775,
+   4776,
+   4777,
+   4778,
+   4779,
+   4780,
+   4781
+  ],
+  "freeMB": {
+   "before": 2264,
+   "lowest": 2037,
+   "after": 2039
+  }
+ },
+ "filesOfSrcThatDiffer": [
+  "src/world/effects/rings.ts"
+ ],
+ "seed": 20261202,
+ "collarOverHisPlaceL": 0.9448,
+ "cutAboutHisPlacePx": [
+  70,
+  70,
+  150,
+  34
+ ],
+ "hisPlace": {
+  "by": "the scene's list by the camera of the picture (dev.ts shapesListed, \"the knight\"), unrounded",
+  "beforesHighestPxOverIt": 101.0,
+  "theTestsFigureL": 1.1358108223451444,
+  "theTestsFigurePx": 101.79,
+  "apartPx": 0.79,
+  "withinPxWanted": 2.0,
+  "theFactsRoundedPlaceLiesOffItByUpToPx": 5.56,
+  "byHisOwnDrawnPixels": {
+   "by": "his contact shadow on the drawn picture: what differs between the muted still and the still of the same tick with his painter painting nothing, the shadow's own drawn share at the pattern tick slid over every tick",
+   "patternTick": 4781,
+   "patternsMiddleByEvennessPx": [
+    951.5,
+    598.5
+   ],
+   "frame": {
+    "tol": 0.08,
+    "least": 0.03,
+    "over": 0.03,
+    "den": 24,
+    "half": [
+     50,
+     26
+    ],
+    "reach": 8.0,
+    "paired": 0.35,
+    "whole": 0.8
+   },
+   "nothingDiffersFartherFromHimThanL": 1.5,
+   "withinPxWanted": 2.0,
+   "farthestFromTheListsPlacePxInTheRun": 1.4,
+   "nearestToTheFactsRoundedPlacePxInTheRun": 5.7,
+   "ticksOfTheRunRead": 20,
+   "ticks": [
+    {
+     "tick": 4760,
+     "ofTheRun": false,
+     "theFactsRoundedPlacePx": [
+      953,
+      606
+     ],
+     "theListsPlacePx": [
+      955.42,
+      600.11
+     ],
+     "read": false,
+     "hisPainterPaintedNothing": false,
+     "theStillIsTheMutedStillPixelForPixel": true
+    },
+    {
+     "tick": 4761,
+     "ofTheRun": true,
+     "theFactsRoundedPlacePx": [
+      953,
+      605
+     ],
+     "theListsPlacePx": [
+      955.22,
+      600.06
+     ],
+     "read": true,
+     "theShadowsMiddlePx": [
+      955.5,
+      599.5
+     ],
+     "score": 0.0162,
+     "weightHeld": 0.97,
+     "offTheFactsRoundedPlacePx": [
+      2.5,
+      -5.5,
+      6.04
+     ],
+     "offTheListsPlacePx": [
+      0.28,
+      -0.56,
+      0.63
+     ],
+     "theNearer": "the list"
+    },
+    {
+     "tick": 4762,
+     "ofTheRun": true,
+     "theFactsRoundedPlacePx": [
+      952,
+      605
+     ],
+     "theListsPlacePx": [
+      955.02,
+      600.01
+     ],
+     "read": true,
+     "theShadowsMiddlePx": [
+      954.5,
+      599.5
+     ],
+     "score": 0.0294,
+     "weightHeld": 0.95,
+     "offTheFactsRoundedPlacePx": [
+      2.5,
+      -5.5,
+      6.04
+     ],
+     "offTheListsPlacePx": [
+      -0.52,
+      -0.51,
+      0.73
+     ],
+     "theNearer": "the list"
+    },
+    {
+     "tick": 4763,
+     "ofTheRun": true,
+     "theFactsRoundedPlacePx": [
+      952,
+      605
+     ],
+     "theListsPlacePx": [
+      954.83,
+      599.96
+     ],
+     "read": true,
+     "theShadowsMiddlePx": [
+      953.5,
+      599.5
+     ],
+     "score": 0.0267,
+     "weightHeld": 0.94,
+     "offTheFactsRoundedPlacePx": [
+      1.5,
+      -5.5,
+      5.7
+     ],
+     "offTheListsPlacePx": [
+      -1.33,
+      -0.46,
+      1.4
+     ],
+     "theNearer": "the list"
+    },
+    {
+     "tick": 4764,
+     "ofTheRun": true,
+     "theFactsRoundedPlacePx": [
+      952,
+      605
+     ],
+     "theListsPlacePx": [
+      954.63,
+      599.9
+     ],
+     "read": true,
+     "theShadowsMiddlePx": [
+      953.5,
+      599.5
+     ],
+     "score": 0.0275,
+     "weightHeld": 0.95,
+     "offTheFactsRoundedPlacePx": [
+      1.5,
+      -5.5,
+      5.7
+     ],
+     "offTheListsPlacePx": [
+      -1.13,
+      -0.4,
+      1.2
+     ],
+     "theNearer": "the list"
+    },
+    {
+     "tick": 4765,
+     "ofTheRun": true,
+     "theFactsRoundedPlacePx": [
+      952,
+      605
+     ],
+     "theListsPlacePx": [
+      954.44,
+      599.84
+     ],
+     "read": true,
+     "theShadowsMiddlePx": [
+      953.5,
+      599.5
+     ],
+     "score": 0.0241,
+     "weightHeld": 0.94,
+     "offTheFactsRoundedPlacePx": [
+      1.5,
+      -5.5,
+      5.7
+     ],
+     "offTheListsPlacePx": [
+      -0.94,
+      -0.34,
+      1.0
+     ],
+     "theNearer": "the list"
+    },
+    {
+     "tick": 4766,
+     "ofTheRun": true,
+     "theFactsRoundedPlacePx": [
+      951,
+      605
+     ],
+     "theListsPlacePx": [
+      954.24,
+      599.78
+     ],
+     "read": true,
+     "theShadowsMiddlePx": [
+      954.5,
+      599.5
+     ],
+     "score": 0.032,
+     "weightHeld": 0.88,
+     "offTheFactsRoundedPlacePx": [
+      3.5,
+      -5.5,
+      6.52
+     ],
+     "offTheListsPlacePx": [
+      0.26,
+      -0.28,
+      0.38
+     ],
+     "theNearer": "the list"
+    },
+    {
+     "tick": 4767,
+     "ofTheRun": true,
+     "theFactsRoundedPlacePx": [
+      951,
+      605
+     ],
+     "theListsPlacePx": [
+      954.05,
+      599.72
+     ],
+     "read": true,
+     "theShadowsMiddlePx": [
+      954.5,
+      599.5
+     ],
+     "score": 0.0389,
+     "weightHeld": 0.89,
+     "offTheFactsRoundedPlacePx": [
+      3.5,
+      -5.5,
+      6.52
+     ],
+     "offTheListsPlacePx": [
+      0.45,
+      -0.22,
+      0.5
+     ],
+     "theNearer": "the list"
+    },
+    {
+     "tick": 4768,
+     "ofTheRun": true,
+     "theFactsRoundedPlacePx": [
+      951,
+      605
+     ],
+     "theListsPlacePx": [
+      953.85,
+      599.65
+     ],
+     "read": true,
+     "theShadowsMiddlePx": [
+      954.5,
+      599.5
+     ],
+     "score": 0.0359,
+     "weightHeld": 0.9,
+     "offTheFactsRoundedPlacePx": [
+      3.5,
+      -5.5,
+      6.52
+     ],
+     "offTheListsPlacePx": [
+      0.65,
+      -0.15,
+      0.66
+     ],
+     "theNearer": "the list"
+    },
+    {
+     "tick": 4769,
+     "ofTheRun": true,
+     "theFactsRoundedPlacePx": [
+      951,
+      605
+     ],
+     "theListsPlacePx": [
+      953.66,
+      599.58
+     ],
+     "read": true,
+     "theShadowsMiddlePx": [
+      954.5,
+      599.5
+     ],
+     "score": 0.03,
+     "weightHeld": 0.89,
+     "offTheFactsRoundedPlacePx": [
+      3.5,
+      -5.5,
+      6.52
+     ],
+     "offTheListsPlacePx": [
+      0.84,
+      -0.08,
+      0.84
+     ],
+     "theNearer": "the list"
+    },
+    {
+     "tick": 4770,
+     "ofTheRun": true,
+     "theFactsRoundedPlacePx": [
+      950,
+      605
+     ],
+     "theListsPlacePx": [
+      953.47,
+      599.51
+     ],
+     "read": true,
+     "theShadowsMiddlePx": [
+      953.5,
+      599.5
+     ],
+     "score": 0.0333,
+     "weightHeld": 0.85,
+     "offTheFactsRoundedPlacePx": [
+      3.5,
+      -5.5,
+      6.52
+     ],
+     "offTheListsPlacePx": [
+      0.03,
+      -0.01,
+      0.03
+     ],
+     "theNearer": "the list"
+    },
+    {
+     "tick": 4771,
+     "ofTheRun": true,
+     "theFactsRoundedPlacePx": [
+      950,
+      605
+     ],
+     "theListsPlacePx": [
+      953.28,
+      599.44
+     ],
+     "read": true,
+     "theShadowsMiddlePx": [
+      953.5,
+      599.5
+     ],
+     "score": 0.0343,
+     "weightHeld": 0.83,
+     "offTheFactsRoundedPlacePx": [
+      3.5,
+      -5.5,
+      6.52
+     ],
+     "offTheListsPlacePx": [
+      0.22,
+      0.06,
+      0.23
+     ],
+     "theNearer": "the list"
+    },
+    {
+     "tick": 4772,
+     "ofTheRun": true,
+     "theFactsRoundedPlacePx": [
+      950,
+      604
+     ],
+     "theListsPlacePx": [
+      953.08,
+      599.36
+     ],
+     "read": true,
+     "theShadowsMiddlePx": [
+      953.5,
+      599.5
+     ],
+     "score": 0.0305,
+     "weightHeld": 0.83,
+     "offTheFactsRoundedPlacePx": [
+      3.5,
+      -4.5,
+      5.7
+     ],
+     "offTheListsPlacePx": [
+      0.42,
+      0.14,
+      0.44
+     ],
+     "theNearer": "the list"
+    },
+    {
+     "tick": 4773,
+     "ofTheRun": true,
+     "theFactsRoundedPlacePx": [
+      950,
+      604
+     ],
+     "theListsPlacePx": [
+      952.9,
+      599.29
+     ],
+     "read": true,
+     "theShadowsMiddlePx": [
+      953.5,
+      599.5
+     ],
+     "score": 0.0363,
+     "weightHeld": 0.83,
+     "offTheFactsRoundedPlacePx": [
+      3.5,
+      -4.5,
+      5.7
+     ],
+     "offTheListsPlacePx": [
+      0.6,
+      0.21,
+      0.64
+     ],
+     "theNearer": "the list"
+    },
+    {
+     "tick": 4774,
+     "ofTheRun": true,
+     "theFactsRoundedPlacePx": [
+      949,
+      604
+     ],
+     "theListsPlacePx": [
+      952.71,
+      599.21
+     ],
+     "read": true,
+     "theShadowsMiddlePx": [
+      953.5,
+      599.5
+     ],
+     "score": 0.0363,
+     "weightHeld": 0.82,
+     "offTheFactsRoundedPlacePx": [
+      4.5,
+      -4.5,
+      6.36
+     ],
+     "offTheListsPlacePx": [
+      0.79,
+      0.29,
+      0.85
+     ],
+     "theNearer": "the list"
+    },
+    {
+     "tick": 4775,
+     "ofTheRun": true,
+     "theFactsRoundedPlacePx": [
+      949,
+      604
+     ],
+     "theListsPlacePx": [
+      952.52,
+      599.12
+     ],
+     "read": true,
+     "theShadowsMiddlePx": [
+      952.5,
+      598.5
+     ],
+     "score": 0.0341,
+     "weightHeld": 0.95,
+     "offTheFactsRoundedPlacePx": [
+      3.5,
+      -5.5,
+      6.52
+     ],
+     "offTheListsPlacePx": [
+      -0.02,
+      -0.62,
+      0.62
+     ],
+     "theNearer": "the list"
+    },
+    {
+     "tick": 4776,
+     "ofTheRun": true,
+     "theFactsRoundedPlacePx": [
+      949,
+      604
+     ],
+     "theListsPlacePx": [
+      952.33,
+      599.04
+     ],
+     "read": true,
+     "theShadowsMiddlePx": [
+      952.5,
+      598.5
+     ],
+     "score": 0.0312,
+     "weightHeld": 0.95,
+     "offTheFactsRoundedPlacePx": [
+      3.5,
+      -5.5,
+      6.52
+     ],
+     "offTheListsPlacePx": [
+      0.17,
+      -0.54,
+      0.57
+     ],
+     "theNearer": "the list"
+    },
+    {
+     "tick": 4777,
+     "ofTheRun": true,
+     "theFactsRoundedPlacePx": [
+      949,
+      604
+     ],
+     "theListsPlacePx": [
+      952.14,
+      598.95
+     ],
+     "read": true,
+     "theShadowsMiddlePx": [
+      951.5,
+      598.5
+     ],
+     "score": 0.0369,
+     "weightHeld": 0.94,
+     "offTheFactsRoundedPlacePx": [
+      2.5,
+      -5.5,
+      6.04
+     ],
+     "offTheListsPlacePx": [
+      -0.64,
+      -0.45,
+      0.79
+     ],
+     "theNearer": "the list"
+    },
+    {
+     "tick": 4778,
+     "ofTheRun": true,
+     "theFactsRoundedPlacePx": [
+      948,
+      604
+     ],
+     "theListsPlacePx": [
+      951.96,
+      598.87
+     ],
+     "read": true,
+     "theShadowsMiddlePx": [
+      951.5,
+      598.5
+     ],
+     "score": 0.0333,
+     "weightHeld": 0.95,
+     "offTheFactsRoundedPlacePx": [
+      3.5,
+      -5.5,
+      6.52
+     ],
+     "offTheListsPlacePx": [
+      -0.46,
+      -0.37,
+      0.59
+     ],
+     "theNearer": "the list"
+    },
+    {
+     "tick": 4779,
+     "ofTheRun": true,
+     "theFactsRoundedPlacePx": [
+      948,
+      604
+     ],
+     "theListsPlacePx": [
+      951.77,
+      598.77
+     ],
+     "read": true,
+     "theShadowsMiddlePx": [
+      951.5,
+      598.5
+     ],
+     "score": 0.0064,
+     "weightHeld": 0.99,
+     "offTheFactsRoundedPlacePx": [
+      3.5,
+      -5.5,
+      6.52
+     ],
+     "offTheListsPlacePx": [
+      -0.27,
+      -0.27,
+      0.39
+     ],
+     "theNearer": "the list"
+    },
+    {
+     "tick": 4780,
+     "ofTheRun": true,
+     "theFactsRoundedPlacePx": [
+      948,
+      603
+     ],
+     "theListsPlacePx": [
+      951.59,
+      598.68
+     ],
+     "read": true,
+     "theShadowsMiddlePx": [
+      951.5,
+      598.5
+     ],
+     "score": 0.0024,
+     "weightHeld": 0.99,
+     "offTheFactsRoundedPlacePx": [
+      3.5,
+      -4.5,
+      5.7
+     ],
+     "offTheListsPlacePx": [
+      -0.09,
+      -0.18,
+      0.2
+     ],
+     "theNearer": "the list"
+    },
+    {
+     "tick": 4781,
+     "ofTheRun": false,
+     "theFactsRoundedPlacePx": [
+      948,
+      603
+     ],
+     "theListsPlacePx": [
+      951.41,
+      598.59
+     ],
+     "read": true,
+     "theShadowsMiddlePx": [
+      951.5,
+      598.5
+     ],
+     "score": 0.0,
+     "weightHeld": 1.0,
+     "offTheFactsRoundedPlacePx": [
+      3.5,
+      -4.5,
+      5.7
+     ],
+     "offTheListsPlacePx": [
+      0.09,
+      -0.09,
+      0.13
+     ],
+     "theNearer": "the list"
+    }
+   ]
+  }
+ },
+ "withTheHealMutedAndHisPainterPaintingNothing": {
+  "painterOf": "caea118495734be57adcfb759d19d8949b953f9b",
+  "trial": null,
+  "painterBlob": "c99256b2eb6a4a2fc8b74c1b7e43d7ed686c5303",
+  "treeOf": "caea118495734be57adcfb759d19d8949b953f9b",
+  "trackedFilesChanged": [],
+  "made": "Dec 12, 2026, 4:09 PM MT",
+  "window": "wide",
+  "healMuted": true,
+  "riderHidden": true,
+  "ticks": [
+   4760,
+   4761,
+   4762,
+   4763,
+   4764,
+   4765,
+   4766,
+   4767,
+   4768,
+   4769,
+   4770,
+   4771,
+   4772,
+   4773,
+   4774,
+   4775,
+   4776,
+   4777,
+   4778,
+   4779,
+   4780,
+   4781
+  ],
+  "freeMB": {
+   "before": 2020,
+   "lowest": 1793,
+   "after": 1795
+  }
+ },
+ "firstTickOfTheHeal": 4761,
+ "lastTickOfTheHeal": 4780,
+ "ticksEqualPixelForPixelInTheThree": [
+  4760,
+  4781
+ ],
+ "ticks": [
+  {
+   "tick": 4761,
+   "knightPlacePx": [
+    955.22,
+    600.06
+   ],
+   "theFactsRoundedPlaceByTheStatesViewPx": [
+    953,
+    605
+   ],
+   "pxPerL": 89.61488697391356,
+   "collarOverHisPlacePx": 84.67,
+   "pxThatDifferBeforeAndAfter": 1070,
+   "before": {
+    "pxOfTheHeal": 1242,
+    "highestPxOverHisPlace": 45.1,
+    "lowestPxOverHisPlace": 4.1,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 24.19
+   },
+   "after": {
+    "pxOfTheHeal": 1241,
+    "highestPxOverHisPlace": 44.1,
+    "lowestPxOverHisPlace": 4.1,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 23.79
+   }
+  },
+  {
+   "tick": 4762,
+   "knightPlacePx": [
+    955.02,
+    600.01
+   ],
+   "theFactsRoundedPlaceByTheStatesViewPx": [
+    952,
+    605
+   ],
+   "pxPerL": 89.60819511701577,
+   "collarOverHisPlacePx": 84.66,
+   "pxThatDifferBeforeAndAfter": 1270,
+   "before": {
+    "pxOfTheHeal": 1241,
+    "highestPxOverHisPlace": 48.0,
+    "lowestPxOverHisPlace": 7.0,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 27.55
+   },
+   "after": {
+    "pxOfTheHeal": 1242,
+    "highestPxOverHisPlace": 47.0,
+    "lowestPxOverHisPlace": 6.0,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 26.34
+   }
+  },
+  {
+   "tick": 4763,
+   "knightPlacePx": [
+    954.83,
+    599.96
+   ],
+   "theFactsRoundedPlaceByTheStatesViewPx": [
+    952,
+    605
+   ],
+   "pxPerL": 89.60150425945206,
+   "collarOverHisPlacePx": 84.66,
+   "pxThatDifferBeforeAndAfter": 1734,
+   "before": {
+    "pxOfTheHeal": 1520,
+    "highestPxOverHisPlace": 52.0,
+    "lowestPxOverHisPlace": 11.0,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 31.7
+   },
+   "after": {
+    "pxOfTheHeal": 1522,
+    "highestPxOverHisPlace": 50.0,
+    "lowestPxOverHisPlace": 9.0,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 28.87
+   }
+  },
+  {
+   "tick": 4764,
+   "knightPlacePx": [
+    954.63,
+    599.9
+   ],
+   "theFactsRoundedPlaceByTheStatesViewPx": [
+    952,
+    605
+   ],
+   "pxPerL": 89.59481440099857,
+   "collarOverHisPlacePx": 84.65,
+   "pxThatDifferBeforeAndAfter": 1987,
+   "before": {
+    "pxOfTheHeal": 1717,
+    "highestPxOverHisPlace": 57.9,
+    "lowestPxOverHisPlace": 13.9,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 36.66
+   },
+   "after": {
+    "pxOfTheHeal": 1613,
+    "highestPxOverHisPlace": 51.9,
+    "lowestPxOverHisPlace": 10.9,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 32.22
+   }
+  },
+  {
+   "tick": 4765,
+   "knightPlacePx": [
+    954.44,
+    599.84
+   ],
+   "theFactsRoundedPlaceByTheStatesViewPx": [
+    952,
+    605
+   ],
+   "pxPerL": 89.58812554143155,
+   "collarOverHisPlacePx": 84.64,
+   "pxThatDifferBeforeAndAfter": 3309,
+   "before": {
+    "pxOfTheHeal": 2817,
+    "highestPxOverHisPlace": 64.8,
+    "lowestPxOverHisPlace": 16.8,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 41.24
+   },
+   "after": {
+    "pxOfTheHeal": 2721,
+    "highestPxOverHisPlace": 56.8,
+    "lowestPxOverHisPlace": 12.8,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 34.99
+   }
+  },
+  {
+   "tick": 4766,
+   "knightPlacePx": [
+    954.24,
+    599.78
+   ],
+   "theFactsRoundedPlaceByTheStatesViewPx": [
+    951,
+    605
+   ],
+   "pxPerL": 89.5814376805273,
+   "collarOverHisPlacePx": 84.64,
+   "pxThatDifferBeforeAndAfter": 3363,
+   "before": {
+    "pxOfTheHeal": 2832,
+    "highestPxOverHisPlace": 68.8,
+    "lowestPxOverHisPlace": 18.8,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 44.52
+   },
+   "after": {
+    "pxOfTheHeal": 2699,
+    "highestPxOverHisPlace": 59.8,
+    "lowestPxOverHisPlace": 14.8,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 37.62
+   }
+  },
+  {
+   "tick": 4767,
+   "knightPlacePx": [
+    954.05,
+    599.72
+   ],
+   "theFactsRoundedPlaceByTheStatesViewPx": [
+    951,
+    605
+   ],
+   "pxPerL": 89.57475081806217,
+   "collarOverHisPlacePx": 84.63,
+   "pxThatDifferBeforeAndAfter": 3567,
+   "before": {
+    "pxOfTheHeal": 3036,
+    "highestPxOverHisPlace": 71.7,
+    "lowestPxOverHisPlace": 7.7,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 45.74
+   },
+   "after": {
+    "pxOfTheHeal": 2872,
+    "highestPxOverHisPlace": 61.7,
+    "lowestPxOverHisPlace": 6.7,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 38.83
+   }
+  },
+  {
+   "tick": 4768,
+   "knightPlacePx": [
+    953.85,
+    599.65
+   ],
+   "theFactsRoundedPlaceByTheStatesViewPx": [
+    951,
+    605
+   ],
+   "pxPerL": 89.5680649538126,
+   "collarOverHisPlacePx": 84.62,
+   "pxThatDifferBeforeAndAfter": 4217,
+   "before": {
+    "pxOfTheHeal": 3538,
+    "highestPxOverHisPlace": 81.7,
+    "lowestPxOverHisPlace": 12.7,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 51.12
+   },
+   "after": {
+    "pxOfTheHeal": 3232,
+    "highestPxOverHisPlace": 67.7,
+    "lowestPxOverHisPlace": 12.7,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 41.87
+   }
+  },
+  {
+   "tick": 4769,
+   "knightPlacePx": [
+    953.66,
+    599.58
+   ],
+   "theFactsRoundedPlaceByTheStatesViewPx": [
+    951,
+    605
+   ],
+   "pxPerL": 89.56138008755507,
+   "collarOverHisPlacePx": 84.62,
+   "pxThatDifferBeforeAndAfter": 4228,
+   "before": {
+    "pxOfTheHeal": 3532,
+    "highestPxOverHisPlace": 85.6,
+    "lowestPxOverHisPlace": 18.6,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 54.53
+   },
+   "after": {
+    "pxOfTheHeal": 3178,
+    "highestPxOverHisPlace": 69.6,
+    "lowestPxOverHisPlace": 16.6,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 44.4
+   }
+  },
+  {
+   "tick": 4770,
+   "knightPlacePx": [
+    953.47,
+    599.51
+   ],
+   "theFactsRoundedPlaceByTheStatesViewPx": [
+    950,
+    605
+   ],
+   "pxPerL": 89.55469621906616,
+   "collarOverHisPlacePx": 84.61,
+   "pxThatDifferBeforeAndAfter": 4307,
+   "before": {
+    "pxOfTheHeal": 3495,
+    "highestPxOverHisPlace": 88.5,
+    "lowestPxOverHisPlace": 22.5,
+    "pxOverTheCollar": 39,
+    "shareOfItOverTheCollar": 0.0014,
+    "middleOverHisPlacePx": 57.75
+   },
+   "after": {
+    "pxOfTheHeal": 3220,
+    "highestPxOverHisPlace": 72.5,
+    "lowestPxOverHisPlace": 18.5,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 46.89
+   }
+  },
+  {
+   "tick": 4771,
+   "knightPlacePx": [
+    953.28,
+    599.44
+   ],
+   "theFactsRoundedPlaceByTheStatesViewPx": [
+    950,
+    605
+   ],
+   "pxPerL": 89.54801334812248,
+   "collarOverHisPlacePx": 84.6,
+   "pxThatDifferBeforeAndAfter": 4362,
+   "before": {
+    "pxOfTheHeal": 3500,
+    "highestPxOverHisPlace": 91.4,
+    "lowestPxOverHisPlace": 25.4,
+    "pxOverTheCollar": 117,
+    "shareOfItOverTheCollar": 0.0099,
+    "middleOverHisPlacePx": 60.82
+   },
+   "after": {
+    "pxOfTheHeal": 3224,
+    "highestPxOverHisPlace": 74.4,
+    "lowestPxOverHisPlace": 19.4,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 49.33
+   }
+  },
+  {
+   "tick": 4772,
+   "knightPlacePx": [
+    953.08,
+    599.36
+   ],
+   "theFactsRoundedPlaceByTheStatesViewPx": [
+    950,
+    604
+   ],
+   "pxPerL": 89.54133147450074,
+   "collarOverHisPlacePx": 84.6,
+   "pxThatDifferBeforeAndAfter": 4295,
+   "before": {
+    "pxOfTheHeal": 3406,
+    "highestPxOverHisPlace": 93.4,
+    "lowestPxOverHisPlace": 27.4,
+    "pxOverTheCollar": 174,
+    "shareOfItOverTheCollar": 0.0266,
+    "middleOverHisPlacePx": 63.77
+   },
+   "after": {
+    "pxOfTheHeal": 3174,
+    "highestPxOverHisPlace": 76.4,
+    "lowestPxOverHisPlace": 20.4,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 51.71
+   }
+  },
+  {
+   "tick": 4773,
+   "knightPlacePx": [
+    952.9,
+    599.29
+   ],
+   "theFactsRoundedPlaceByTheStatesViewPx": [
+    950,
+    604
+   ],
+   "pxPerL": 89.53465059797769,
+   "collarOverHisPlacePx": 84.59,
+   "pxThatDifferBeforeAndAfter": 3960,
+   "before": {
+    "pxOfTheHeal": 3068,
+    "highestPxOverHisPlace": 96.3,
+    "lowestPxOverHisPlace": 33.3,
+    "pxOverTheCollar": 243,
+    "shareOfItOverTheCollar": 0.0457,
+    "middleOverHisPlacePx": 66.34
+   },
+   "after": {
+    "pxOfTheHeal": 2828,
+    "highestPxOverHisPlace": 78.3,
+    "lowestPxOverHisPlace": 29.3,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 53.76
+   }
+  },
+  {
+   "tick": 4774,
+   "knightPlacePx": [
+    952.71,
+    599.21
+   ],
+   "theFactsRoundedPlaceByTheStatesViewPx": [
+    949,
+    604
+   ],
+   "pxPerL": 89.52797071833018,
+   "collarOverHisPlacePx": 84.59,
+   "pxThatDifferBeforeAndAfter": 3888,
+   "before": {
+    "pxOfTheHeal": 2984,
+    "highestPxOverHisPlace": 98.2,
+    "lowestPxOverHisPlace": 36.2,
+    "pxOverTheCollar": 306,
+    "shareOfItOverTheCollar": 0.0755,
+    "middleOverHisPlacePx": 68.31
+   },
+   "after": {
+    "pxOfTheHeal": 2771,
+    "highestPxOverHisPlace": 79.2,
+    "lowestPxOverHisPlace": 30.2,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 55.32
+   }
+  },
+  {
+   "tick": 4775,
+   "knightPlacePx": [
+    952.52,
+    599.12
+   ],
+   "theFactsRoundedPlaceByTheStatesViewPx": [
+    949,
+    604
+   ],
+   "pxPerL": 89.5212918353351,
+   "collarOverHisPlacePx": 84.58,
+   "pxThatDifferBeforeAndAfter": 3687,
+   "before": {
+    "pxOfTheHeal": 2716,
+    "highestPxOverHisPlace": 99.1,
+    "lowestPxOverHisPlace": 38.1,
+    "pxOverTheCollar": 341,
+    "shareOfItOverTheCollar": 0.1122,
+    "middleOverHisPlacePx": 70.36
+   },
+   "after": {
+    "pxOfTheHeal": 2601,
+    "highestPxOverHisPlace": 80.1,
+    "lowestPxOverHisPlace": 30.1,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 56.94
+   }
+  },
+  {
+   "tick": 4776,
+   "knightPlacePx": [
+    952.33,
+    599.04
+   ],
+   "theFactsRoundedPlaceByTheStatesViewPx": [
+    949,
+    604
+   ],
+   "pxPerL": 89.51461394876941,
+   "collarOverHisPlacePx": 84.57,
+   "pxThatDifferBeforeAndAfter": 2774,
+   "before": {
+    "pxOfTheHeal": 2006,
+    "highestPxOverHisPlace": 100.0,
+    "lowestPxOverHisPlace": 40.0,
+    "pxOverTheCollar": 376,
+    "shareOfItOverTheCollar": 0.1539,
+    "middleOverHisPlacePx": 72.3
+   },
+   "after": {
+    "pxOfTheHeal": 1845,
+    "highestPxOverHisPlace": 81.0,
+    "lowestPxOverHisPlace": 39.0,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 58.57
+   }
+  },
+  {
+   "tick": 4777,
+   "knightPlacePx": [
+    952.14,
+    598.95
+   ],
+   "theFactsRoundedPlaceByTheStatesViewPx": [
+    949,
+    604
+   ],
+   "pxPerL": 89.50793705841014,
+   "collarOverHisPlacePx": 84.57,
+   "pxThatDifferBeforeAndAfter": 2622,
+   "before": {
+    "pxOfTheHeal": 1906,
+    "highestPxOverHisPlace": 101.0,
+    "lowestPxOverHisPlace": 42.0,
+    "pxOverTheCollar": 385,
+    "shareOfItOverTheCollar": 0.1669,
+    "middleOverHisPlacePx": 72.77
+   },
+   "after": {
+    "pxOfTheHeal": 1728,
+    "highestPxOverHisPlace": 81.0,
+    "lowestPxOverHisPlace": 41.0,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 59.01
+   }
+  },
+  {
+   "tick": 4778,
+   "knightPlacePx": [
+    951.96,
+    598.87
+   ],
+   "theFactsRoundedPlaceByTheStatesViewPx": [
+    948,
+    604
+   ],
+   "pxPerL": 89.50126116403437,
+   "collarOverHisPlacePx": 84.56,
+   "pxThatDifferBeforeAndAfter": 2151,
+   "before": {
+    "pxOfTheHeal": 1516,
+    "highestPxOverHisPlace": 100.9,
+    "lowestPxOverHisPlace": 42.9,
+    "pxOverTheCollar": 324,
+    "shareOfItOverTheCollar": 0.1557,
+    "middleOverHisPlacePx": 71.89
+   },
+   "after": {
+    "pxOfTheHeal": 1380,
+    "highestPxOverHisPlace": 81.9,
+    "lowestPxOverHisPlace": 41.9,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 59.12
+   }
+  },
+  {
+   "tick": 4779,
+   "knightPlacePx": [
+    951.77,
+    598.77
+   ],
+   "theFactsRoundedPlaceByTheStatesViewPx": [
+    948,
+    604
+   ],
+   "pxPerL": 89.49458626541929,
+   "collarOverHisPlacePx": 84.55,
+   "pxThatDifferBeforeAndAfter": 399,
+   "before": {
+    "pxOfTheHeal": 378,
+    "highestPxOverHisPlace": 72.8,
+    "lowestPxOverHisPlace": 44.8,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 60.73
+   },
+   "after": {
+    "pxOfTheHeal": 381,
+    "highestPxOverHisPlace": 67.8,
+    "lowestPxOverHisPlace": 43.8,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 56.68
+   }
+  },
+  {
+   "tick": 4780,
+   "knightPlacePx": [
+    951.59,
+    598.68
+   ],
+   "theFactsRoundedPlaceByTheStatesViewPx": [
+    948,
+    603
+   ],
+   "pxPerL": 89.48791236234209,
+   "collarOverHisPlacePx": 84.55,
+   "pxThatDifferBeforeAndAfter": 213,
+   "before": {
+    "pxOfTheHeal": 155,
+    "highestPxOverHisPlace": 72.7,
+    "lowestPxOverHisPlace": 58.7,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 65.32
+   },
+   "after": {
+    "pxOfTheHeal": 157,
+    "highestPxOverHisPlace": 67.7,
+    "lowestPxOverHisPlace": 52.7,
+    "pxOverTheCollar": 0,
+    "shareOfItOverTheCollar": 0.0,
+    "middleOverHisPlacePx": 59.96
+   }
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - No point of a heal over his collar, every tick of one heal, BEFORE and AFTER, Borderland Keep level 1 from tick 4761, the computer, the painters of caea1184 and 02625012 - main c8fa7029 - 3090x3221.jpg",
+  "bytes": 2473606
+ },
+ "faults": "ONE THING READS AS ANOTHER: from the 13th tick of the 20 the heal is only a faint green veil on his breastplate, a tint of his armour more than a light, BEFORE and AFTER alike; lowered, the glints sit on the horse and its caparison as much as on him. STRETCHED OR SMEARED SURFACE: at ticks 4771 and 4772 two glints run into one green blot on the horse's shoulder. PARTS PASS THROUGH EACH OTHER: the points of a glint lie over the lance's shaft at ticks 4768 to 4772, in both rows. FLICKER OR POP: the first glint stands whole on the first tick, in both rows. MOTION: UNKNOWN on stills; no film is made. MY PICK: none is cured in this piece; the first three stand on the lead's look list (his fx155), for after the look sample."
+}

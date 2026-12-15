@@ -27,7 +27,8 @@ const SIZES = meta.frames as Readonly<Record<string, { readonly wL: number; read
 const PAVING = DECALS.find((k) => k.name === 'paving')!;
 const short = (frame: string): string => frame.slice(PART.length + 1);
 // a paving picture: a group's, or one of a group's pieces (the paving lies as lots of its groups' pieces: look.ts, `lots`)
-const isPaving = (p: FloorPart): boolean => PAVING.frames.some((f) => short(p.frame) === f || short(p.frame).startsWith(`${f}_p`));
+// a lot's pictures are its group's pieces and the joints of two of them (`<group>_j<u>_<v>`: pieces.py, joints_of; row O2869)
+const isPaving = (p: FloorPart): boolean => PAVING.frames.some((f) => short(p.frame) === f || short(p.frame).startsWith(`${f}_p`) || short(p.frame).startsWith(`${f}_j`));
 const isUnder = (p: FloorPart): boolean => (PAVING.under ?? []).includes(short(p.frame));
 const key = (p: FloorPart): string => `${p.frame}@${p.x.toFixed(6)},${p.y.toFixed(6)},${p.sx.toFixed(6)},${p.sy.toFixed(6)},${p.rot.toFixed(6)},${p.alpha}`;
 

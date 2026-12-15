@@ -39,8 +39,9 @@ import type { AnyShape, BossFight, BoxShape, Ctx, DamageClass, Enemy, Hazard, Sh
 import { beats, beatsOwn, sameShape } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground, ToldMark } from './beat';
 import { sayBeat, sayKeyedBeat, sayMoment } from './beats';
-import { addPart, angleTo, dist, fleeStep, footingOf, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, namedOrNull, noRound, ownOf, fallBegins, rideToward, sayFall, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
+import { addPart, angleTo, dist, fleeStep, footingOf, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, namedOrNull, noRound, ownOf, fallBegins, rideToward, sayFall, seamsOf, setOpen, spendButLying, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
+import { committedOf } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const BOMBARDIER_KEY = 'bombardier';
@@ -1626,6 +1627,15 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       seamsFor(state)?.begin?.(state, ctx, fight, body);
     },
 
+    /**
+     * A tick of the entry (role.ts, `entry`; ENEMIES-bosses.md l.227): the kit itself says nothing on an entry
+     * key; the land's signature is asked, and says the moments its card's sounds name by one (beat.ts,
+     * BeatSeams.entry).
+     */
+    entry(state, ctx, fight, body) {
+      seamsFor(state)?.entry?.(state, ctx, fight, body);
+    },
+
     move(state, ctx, fight, body) {
       const own = bombardierOwn(fight);
       const tick = state.clock.tick;
@@ -1637,9 +1647,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
         // The second body, where the land's signature has one (`twin`): a held tick of the first is a tick of its own.
         tendTwin(state, ctx, fight, body);
         // A Freeze holds its rest, its recovery and its opening, and no wind-up, no tell and no strike (LR67).
-        const part = own.inter?.part;
-        const attacking = own.phase === 'windup' || own.phase === 'tell' || own.phase === 'strike' || part === 'tell' || part === 'strike';
-        if (own.phase !== 'start' && held(state, fight, body, own, attacking)) return;
+        if (own.phase !== 'start' && held(state, fight, body, own, committedOf(own))) return;
         // The land's signature may stagger it.
         if (own.phase !== 'start' && own.phase !== 'opening' && own.phase !== 'beat') {
           const stagger = seamsFor(state)?.staggers?.(state, ctx, fight, body) ?? null;
@@ -1682,7 +1690,9 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       if (own.phase === 'start') return;
       // A roll cut while its keg travels or its burst stands is over here (`rollEnds`).
       if (rollStands(own, tick)) rollEnds(ctx, kitFor(state, ctx), own, body);
-      for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === body.id) h.phase = 'spent';
+      // What lies stays (l.196 "Lingering pools, clouds and caltrop patches stay"; role.ts, lyingOf): a signature's ground
+      // that stays (beat.ts, `lying`); the role's own hazards are attacks in flight and marks, and go.
+      spendButLying(state, body, bt.lying(state, fight));
       own.blasts = [];
       own.also = [];
       own.neutral = [];

@@ -29,7 +29,7 @@ const READS_MS = 60_000;
 
 type Box = [number, number, number, number];
 type Face = { file: string; sha256: string; size: [number, number]; face: Box; air?: number; band?: Box };
-type Row = { file: string; size: [number, number]; kind: string; caps?: [number, number]; face?: Box; face_air?: number; band?: Box; name_words?: { name: Box } };
+type Row = { file: string; size: [number, number]; kind: string; caps?: [number, number]; face?: Box; face_air?: number; band?: Box; name_words?: { name: Box }; trimmed?: { short?: number } };
 type Built = { register: { parts: Record<string, Row> }; faults: string[]; files: Map<string, Uint8Array> };
 
 const SRC = 'assets-src/ui-kit';
@@ -44,6 +44,8 @@ const table = JSON.parse(readFileSync(join(ROOT, SRC, FACES), 'utf8')) as { aske
 /** The kit as it is cut (`lossless: false`): a picture let go at a land's load ships as the lossless WebP of the PNG read here, the same pixels (pipeline/art/ui_kit.mjs LOSSLESS; tests/world/kit/ui_kit.lossless.test.ts holds it px for px). */
 const made = build(ROOT, { lossless: false }) as Built;
 const parts = made.register.parts;
+/** The kit with no trim laid (KIT 167): the size a picture has WHOLE, where it ships with a short run (pipeline/art/ui_kit.trim.mjs, `SHORT`). */
+const wholeParts = (build(ROOT, { lossless: false, trim: {} }) as Built).register.parts;
 
 describe('the painted faces of the label plates (KIT 53)', { timeout: READS_MS }, () => {
   it('measures every asked row, and each is a row of the register built without a fault', () => {
@@ -73,8 +75,13 @@ describe('the painted faces of the label plates (KIT 53)', { timeout: READS_MS }
       const [left, top, right, bottom] = part.face!;
       const [w, h] = part.size;
       for (const n of part.face!) expect(Number.isInteger(n) && n > 0, `${name}: ${n}`).toBe(true);
-      // A room is left, wider than it is high (a label plate), and it lies inside the picture.
-      expect(w - left - right, name).toBeGreaterThan(h - top - bottom);
+      // A room is left, wider than it is high (a label plate), and it lies inside the picture. (KIT 167: a plate
+      // shipped with a short run is a label plate by the picture it was WHOLE, its room there wider than high; as
+      // it ships its room is its run's px and what of its caps the face reaches into, and the painter draws the
+      // run out along every box it lays. The face's four are px IN from the sides, so they hold at any run.)
+      const short = part.trimmed?.short !== undefined;
+      expect((short ? wholeParts[name]!.size[0] : w) - left - right, name).toBeGreaterThan(h - top - bottom);
+      expect(w - left - right, name).toBeGreaterThan(0);
       expect(h - top - bottom, name).toBeGreaterThan(0);
       // The two ends lie in the plate's caps or at their inner ends: the face of a plate drawn longer grows with its run.
       expect(part.kind, name).toBe('plate');

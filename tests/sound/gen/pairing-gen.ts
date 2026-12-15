@@ -199,6 +199,33 @@ function behaviourAttack(words: string): string {
   return begun.length === 1 ? begun[0]! : words;
 }
 
+/**
+ * The attack of a body that has a card of its own among the behaviours' cards: a heading whose words after the
+ * comma are a land and the shown name of one body ("Fairy-ring Raise, LA7 Ring-Weaver"). A body sends each beat
+ * under the attack of the card it plays (src/sim/enemies/index.ts: the heading before its comma), so a member of a
+ * cue that has such a card is keyed by that card's attack, not by the attack the cue's row names for its behaviour
+ * (game-plan/SOUND.md, E080: "Raise, strike", with the Ring-Weaver among its five). A body with two such cards
+ * has none here: which it plays is then not the heading's to say. Row O3527; the data's view holds the same rule
+ * (tests/data/own-card-sound-keys.test.ts).
+ *
+ * PICK (game-plan/ENEMIES-rosters.md l.767, the body's entry: "Attack on this body", one attack, the land's ritual
+ * of the behaviour's card; game-plan/ENEMIES-behaviours.md l.386, that card's own heading): a body with
+ * ONE card of its own has EVERY line of that branch keyed by that card, also a line of a cue whose row names
+ * another attack. True of the data today: one line of the made pairing turns by it. A body that later sends a
+ * role's attack beside its own card's would be keyed wrong by it, and the sound owner's net would show it:
+ * tests/sound/owed-moves.test.ts (on his own head when this was written, not yet in this tree) fails for a held
+ * line no ride asks. To undo: read the card by the cue's attack.
+ */
+const OWN_CARD_ATTACK: ReadonlyMap<string, string> = (() => {
+  const cards = new Map<string, string[]>();
+  for (const card of BEHAVIOUR_CARDS) {
+    const who = /^LA(\d+) (.+)$/.exec(card.who);
+    const body = who ? bodyOf(who[2]!, Number(who[1])) : undefined;
+    if (body) cards.set(body.id, [...(cards.get(body.id) ?? []), card.name]);
+  }
+  return new Map([...cards].filter(([, names]) => names.length === 1).map(([body, names]) => [body, names[0]!]));
+})();
+
 /** The names a boss's beat may carry: the kit's cards, the bosses' own attacks, their signatures, the behaviours' cards. */
 const BOSS_ATTACK_NAMES = new Set<string>([
   ...KIT_NAMES,
@@ -347,6 +374,74 @@ const BY_HAND: Record<string, Pair[]> = {
   P007: [pair('pickupCollected', PICKUP.food)], P008: [pair('pickupCollected', PICKUP.horn)], P009: [pair('pickupCollected', PICKUP.keg)],
   P010: [pair('pickupCollected', PICKUP.phial)], P011: [pair('freezeEnded')], P012: [pair('chestDropped', ANY)], P013: [pair('propBroken')],
   P014: [pair('itemDropped', ANY)],
+  // The sounds of a Pounce Chain's Tell (O3281; the data's hand rows of pipeline/sound-triggers.where.tsv, the same lines): the
+  // card writes one sound for the Tell and the loop says its tell beat at every lane, so the simulation tells each by the cue,
+  // once a Chain. The family's three pants (B441) on the five giants the plan's map names, in the map's order.
+  B344: [pair('bossBeat', key('enemy_la7_giant_gloam_hound', 'B344'))],
+  // The Giant Gargoyle Hound's snarl of the same Tell: RULED once a Chain (the lead, pb83 (4); the data's hand row).
+  B069: [pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B069'))],
+  // The Giant Gloam Hound's landing: RULED at the end of a lunge, where the body lands (the lead, cm224 (5); O3298; the data's hand row).
+  B346: [pair('bossBeat', key('enemy_la7_giant_gloam_hound', 'B346'))],
+  // The Giant Gloam Hound's bound: the strike of its card stays, and it is heard also at the key of the giant's own entry (O3318; the data's two hand rows).
+  B345: [pair('attackBeat', key('enemy_la7_giant_gloam_hound', 'Pounce Chain', 'strike')), pair('bossBeat', key('enemy_la7_giant_gloam_hound', 'B345'))],
+  // Five cues of the boss roles heard also at a key of the body's own entry: the line each had stays (O3318; the data's hand rows).
+  B292: [pair('attackBeat', key('enemy_la7_lantern_courtier', 'Follow Her Through', 'tell')), pair('bossBeat', key('enemy_la7_lantern_courtier', 'B292'))],
+  B293: [pair('attackBeat', key('enemy_la7_lantern_courtier', 'Fall Back', 'strike')), pair('bossBeat', key('enemy_la7_lantern_courtier', 'B293'))],
+  B430: [pair('bossBeat', key(ANY, 'coins')), pair('bossBeat', key('enemy_la7_hob_horse_thief', 'B430')), pair('bossBeat', key('enemy_la1_fox_plunder_rider', 'B430'))],
+  B315: [pair('attackBeat', key('enemy_la7_deaths_head_moth', 'Rookery Call', 'strike')), pair('bossBeat', key('enemy_la7_deaths_head_moth', 'B315'))],
+  B323: [pair('attackBeat', key('enemy_la7_hollow_herald', 'Call to Arms', 'tell')), pair('bossBeat', key('enemy_la7_hollow_herald', 'B323'))],
+  // Three more of a boss card the plan's map marks [its own], in the same form: the line each had stays (O3543; the data's
+  // hand rows of `pipeline/sound-triggers.where.tsv`).
+  B020: [pair('attackBeat', key('enemy_la1_brigand_quarrelmaster', 'Tracking Burst', 'tell')), pair('bossBeat', key('enemy_la1_brigand_quarrelmaster', 'B020'))],
+  B108: [pair('attackBeat', key('enemy_la2_reliquary_hart', 'Cart Fishtail', 'tell')), pair('bossBeat', key('enemy_la2_reliquary_hart', 'B108'))],
+  B363: [pair('attackBeat', key('enemy_la8_arbiter_of_rays', 'Fan Volley', 'tell')), pair('bossBeat', key('enemy_la8_arbiter_of_rays', 'B363'))],
+  // Seven entry sounds of a boss card, heard also at a key of the body's own entry, in the form of the five above: the line
+  // each had stays (O3532; the data's hand rows of `pipeline/sound-triggers.where.tsv`). The seventh is B430's third pair above,
+  // the Fox Plunder-Rider's; the sixth is B403's line below, heard at its key alone, the line at the lock out (O3345; the lead's pb90 (2) and lb240o (7)).
+  B047: [pair('attackBeat', key('enemy_la1_skull_banner_warchief', 'Call to Arms', 'tell')), pair('bossBeat', key('enemy_la1_skull_banner_warchief', 'B047'))],
+  B057: [pair('attackBeat', key('enemy_la1_fox_plunder_rider', 'Wheel and Gore', 'tell')), pair('bossBeat', key('enemy_la1_fox_plunder_rider', 'B057'))],
+  B226: [pair('attackBeat', key('enemy_la5_icebound_mortarman', 'Keg Lob', 'strike')), pair('bossBeat', key('enemy_la5_icebound_mortarman', 'B226'))],
+  B262: [pair('attackBeat', key('enemy_la6_marshal_of_ruin', 'Call to Arms', 'strike')), pair('bossBeat', key('enemy_la6_marshal_of_ruin', 'B262'))],
+  B373: [pair('attackBeat', key('enemy_la8_smoke_chain_bearer', 'Keg Lob', 'tell')), pair('bossBeat', key('enemy_la8_smoke_chain_bearer', 'B373'))],
+  // Three sounds of a boss's entry heard once, on the key the plan's map gives: the birth line goes out (O3345; the lead's pb90 (2); the data's hand rows).
+  B322: [pair('bossBeat', key('enemy_la7_hollow_herald', 'B322'))],
+  B403: [pair('bossBeat', key('enemy_la8_treasury_chariot', 'B403'))],
+  // A family of two cards (O3345; the lead's pb90 (2)): the Drowned Bell-Captain's at its key; the Drowned Colossus's stays at the body's setting down until its sender stands (the lead's pb92).
+  B447: [pair('bossBeat', key('enemy_la3_drowned_bell_captain', 'B447')), pair('enemySpawned.body', 'enemy_la3_drowned_colossus')],
+  // Three cues of Land 1's two giants heard also at a key of the giant's own entry: the line each had stays (O3332; the data's hand rows).
+  B064: [pair('attackBeat', key('enemy_la1_giant_boar_raider', 'Warcry Rally', 'recovery')), pair('bossBeat', key('enemy_la1_giant_boar_raider', 'B064'))],
+  B065: [pair('attackBeat', key('enemy_la1_giant_boar_raider', 'Warcry Rally', 'tell')), pair('bossBeat', key('enemy_la1_giant_boar_raider', 'B065'))],
+  B071: [pair('attackBeat', key('enemy_la1_giant_gargoyle_hound', 'Pounce Chain', 'strike')), pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B071'))],
+  // Two giants' cues whose whole row is their entry key: RULED on the first step of that key, not on the ring's locking (the lead, pb85 (2); the data's hand rows).
+  B340: [pair('bossBeat', key('enemy_la7_giant_redcap_cutthroat', 'B340'))],
+  B612: [pair('bossBeat', key('enemy_la7_giant_blackthorn_knight', 'B612'))],
+  // The Giant Bog Drowned's wet hook rasp: the tell of its attack stays, and it is heard also at the key of its own entry the plan's map names (O3351; the lead's bb98; the data's two hand rows).
+  B563: [pair('attackBeat', key('enemy_la3_giant_bog_drowned', 'Giant Hook', 'tell')), pair('bossBeat', key('enemy_la3_giant_bog_drowned', 'B563'))],
+  // The Drowned Colossus's bell lip rasp: the tell of its attack stays, and it is heard also at the key of its own entry the plan's map names (O3351; the lead's bb98; the data's two hand rows).
+  B122: [pair('attackBeat', key('enemy_la3_drowned_colossus', 'Breaker Charge', 'tell')), pair('bossBeat', key('enemy_la3_drowned_colossus', 'B122'))],
+  // The Giant Snow Stalker's own entry sound: its row names a key of the entry, so it is heard on the first step of that key, not on the ring's locking (O3351; the lead's bb97 (c); the data's hand row).
+  B696: [pair('bossBeat', key('enemy_la5_giant_snow_stalker', 'B696'))],
+  // The Avalanche Ettin's roar of two heads: the tell of its attack stays, and it is heard also at the pose of its own entry the row names (O3351; the lead's bb97 (c); the data's two hand rows).
+  B219: [pair('attackBeat', key('enemy_la5_avalanche_ettin', 'Quake Stomp', 'tell')), pair('bossBeat', key('enemy_la5_avalanche_ettin', 'B219'))],
+  // The Giant Glacial Ram's hoof stomp: the tell of its attack stays, and it is heard also at the key of its own entry the plan's map names (O3351; the lead's bb98; the data's two hand rows).
+  B246: [pair('attackBeat', key('enemy_la5_giant_glacial_ram', 'Wall Breaker', 'tell')), pair('bossBeat', key('enemy_la5_giant_glacial_ram', 'B246'))],
+  // The Giant Iron Juggernaut's greave stomp: the tell of its attack stays, and it is heard also at the key of its own entry the plan's map names (O3351; the lead's bb98; the data's two hand rows).
+  B275: [pair('attackBeat', key('enemy_la6_giant_iron_juggernaut', 'Wall Breaker', 'tell')), pair('bossBeat', key('enemy_la6_giant_iron_juggernaut', 'B275'))],
+  // The Gold-Seam Titan's grinding step: the plan's map gives it a key of the entry, so it is heard on the first step of that key, not when the body is set down (O3351; the lead's bb97 (c); the data's hand row).
+  B353: [pair('bossBeat', key('enemy_la8_gold_seam_titan', 'B353'))],
+  // The Giant Brazen Eye-Wheel's spin-up: the tell of its attack stays, and it is heard also at the key of its own entry the plan's map names (O3351; the lead's bb98; the data's two hand rows).
+  B414: [pair('attackBeat', key('enemy_la8_giant_brazen_eye_wheel', 'Pounce Chain', 'tell')), pair('bossBeat', key('enemy_la8_giant_brazen_eye_wheel', 'B414'))],
+  // The Giant Brazen Eye-Wheel's rim sparks: the strike of its attack stays, and it is heard also at the key of its own entry the plan's map names (O3351; the lead's bb98; the data's two hand rows).
+  B417: [pair('attackBeat', key('enemy_la8_giant_brazen_eye_wheel', 'Pounce Chain', 'strike')), pair('bossBeat', key('enemy_la8_giant_brazen_eye_wheel', 'B417'))],
+  // The Giant Dawn Lancer's stamp: the tell of its attack stays, and it is heard also at the key of its own entry the plan's map names (O3351; the lead's bb98; the data's two hand rows).
+  B420: [pair('attackBeat', key('enemy_la8_giant_dawn_lancer', 'Wall Breaker', 'tell')), pair('bossBeat', key('enemy_la8_giant_dawn_lancer', 'B420'))],
+  B441: [
+    pair('bossBeat', key('enemy_la1_giant_gargoyle_hound', 'B441')),
+    pair('bossBeat', key('enemy_la2_giant_dire_wolf', 'B441')),
+    pair('bossBeat', key('enemy_la4_giant_jackal_raider', 'B441')),
+    pair('bossBeat', key('enemy_la5_giant_snow_stalker', 'B441')),
+    pair('bossBeat', key('enemy_la7_giant_gloam_hound', 'B441')),
+  ],
   // Interface (6.9)
   // PICK (game-plan/SOUND.md, U004: "When the 30 s clock runs out and the Runner turns for the far gate"; B439: "the escape
   // bar fills and the gate opens"): one moment, the Runner's `gate`. The Runner's leaving is `bossEscaped` (rev 18, B5).
@@ -386,6 +481,11 @@ const BY_HAND: Record<string, Pair[]> = {
   S027: [pair('app.screen', 'title'), pair('app.screen', 'main'), ...['upgrades', 'codex', 'stable', 'outfitter', 'loadout', 'settings'].map((screen) => pair('app.screen', screen))],
   S028: [pair('app.screen', 'map')], S029: [pair('app.screen', 'store')], S030: [pair('app.mountWon', ANY)], S031: [pair('app.landOpens')],
   S032: [pair('app.screen', 'ending')], S033: [pair('app.screen', 'credits')],
+  // The Briar Boggart's Twin Charge (O3278; the data's hand rows of pipeline/sound-triggers.where.tsv, the same lines): a
+  // lane of the card is no beat of the card, so the simulation tells each lane's moment by the cue.
+  B281: [pair('attackBeat', key('enemy_la7_briar_boggart', 'Breaker Charge', 'tell')), pair('bossBeat', key('enemy_la7_briar_boggart', 'B281'))],
+  B288: [pair('bossBeat', key('enemy_la7_briar_boggart', 'B288'))],
+  B019: [pair('bossBeat', key('enemy_la1_siege_breaker_ogre', 'B019'))],
 };
 
 /** How many letters of a cue's words an error shows: the reader's own, no number of the game. */
@@ -535,7 +635,7 @@ export function makePairing(): Made {
         const attack = behaviourAttack(said);
         const beat = BEAT_BY_HAND[id] ?? beatOf(name.slice(said.length));
         if (beat === 'other') loose.push(id);
-        out = each('attackBeat', orAny(memberBodies(id)), [attack, beat]);
+        out = orAny(memberBodies(id)).map((body) => pair('attackBeat', key(body, OWN_CARD_ATTACK.get(body) ?? attack, beat)));
       }
     } else if (group === 'L') {
       const named = ELITE_NAME.exec(name);
@@ -634,8 +734,10 @@ export function makePairing(): Made {
         }
       } else if (/^boss flinch/.test(name)) out = each('enemyHit.body', memberBodies(id));
       else if (/^(at 3\.0 s, )?(the )?entry\b/i.test(when)) {
-        // B001 and its takes: the bodies that name no entry sound of their own, by their cards.
-        out = memberCards(id).map((card) => pair('ringLocked', card));
+        // B001 and its takes: the bodies that name no entry sound of their own, by their cards. A member the plan's
+        // map marks "[its own]" comes in a way of its own and is not asked the shared sound (the keeper's row O3297).
+        const own = new Set((members.get(id) ?? []).filter((m) => /\(LA\d+\) \[its own\]/.test(m.thing)).map((m) => m.thing.replace(/\s*\(LA\d+.*$/, '')));
+        out = memberCards(id).filter((card) => !own.has(card)).map((card) => pair('ringLocked', card));
       } else if (/^Runner caught/.test(name)) out = [pair('chestDropped', 'war')];
       else if (/fade to ash at the boss warning/.test(name)) out = [pair('fieldCleared')];
       else if (/^the Runner loses a fifth/.test(when)) out = [pair('bossBeat', key(ANY, 'coins'))];

@@ -1,0 +1,66 @@
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.bestlord.test.ts (4 tests | 4 failed) 21ms
+   ❯ the track of the best lord's bar is a row of the kit (4)
+     × the kit takes the name ahead of the carried layouts, from a layout of the record that names it 15ms
+     × builds with no fault; the row is a plate of the boss's track's sort, with two caps, a run and a well, from the record's redraw 2ms
+     × its picture ships, no wider than the most a side may be, and is held by the screen that waits for it or asks it 1ms
+     × the register as it ships under public/ says the same 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.bestlord.test.ts > the track of the best lord's bar is a row of the kit > the kit takes the name ahead of the carried layouts, from a layout of the record that names it
+AssertionError: AWAITED: bar.bestlord.track: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.bestlord.test.ts:45:41
+     43| describe('the track of the best lord\'s bar is a row of the kit', { ti…
+     44|   it('the kit takes the name ahead of the carried layouts, from a layo…
+     45|     expect(layout, `AWAITED: ${TRACK}`).toBeDefined();
+       |                                         ^
+     46|     expect(layout!).toContain('research/round7/compose/layouts/');
+     47|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.bestlord.test.ts > the track of the best lord's bar is a row of the kit > builds with no fault; the row is a plate of the boss's track's sort, with two caps, a run and a well, from the record's redraw
+AssertionError: bar.bestlord.track: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.bestlord.test.ts:54:24
+     52|     const like = made.register.parts[LIKE];
+     53|     expect(like, LIKE).toBeDefined();
+     54|     expect(row, TRACK).toBeDefined();
+       |                        ^
+     55|     expect(row!.kind).toBe(like!.kind);
+     56|     expect(row!.caps?.length).toBe(like!.caps!.length);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.bestlord.test.ts > the track of the best lord's bar is a row of the kit > its picture ships, no wider than the most a side may be, and is held by the screen that waits for it or asks it
+AssertionError: bar.bestlord.track: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.bestlord.test.ts:68:24
+     66|   it('its picture ships, no wider than the most a side may be, and is …
+     67|     const row = made.register.parts[TRACK];
+     68|     expect(row, TRACK).toBeDefined();
+       |                        ^
+     69|     expect(side).toBeGreaterThan(0);
+     70|     expect(row!.size[0]).toBeLessThanOrEqual(side);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/world/kit/ui_kit.bestlord.test.ts > the track of the best lord's bar is a row of the kit > the register as it ships under public/ says the same
+AssertionError: expected undefined to be defined
+ ❯ tests/world/kit/ui_kit.bestlord.test.ts:79:28
+     77|   it('the register as it ships under public/ says the same', () => {
+     78|     expect(shipped[TRACK], `${TRACK} (run pipeline/art/ui_kit.mjs)`).t…
+     79|     expect(shipped[TRACK]).toBeDefined();
+       |                            ^
+     80|   });
+     81| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  04:51:55
+   Duration  3.08s (import 98%, transform 1%, tests 1%)
+

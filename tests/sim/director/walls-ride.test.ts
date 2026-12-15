@@ -33,8 +33,8 @@ const idOf = (level: number): LevelId => levelId({ land, level });
 
 interface Ride {
   steps: number;
-  /** The wave clock at the ride's end, in seconds. */
-  waveS: number;
+  /** The wave clock at the ride's end, in ticks. */
+  wave: number;
   end: string;
   bounds: State['field']['bounds'];
   /** Bodies born, and those of them whose circle was not strictly inside the walls where they were born. */
@@ -53,6 +53,8 @@ interface Ride {
   started: Record<string, number>;
   notHeld: Record<string, number>;
   runners: number;
+  /** The wave clock's tick at each event said before the first gold runner was born, his own not counted, in order. */
+  saidBefore: number[];
   /** The gold runners that escaped; those of them that did not leave from a gate's opening; those killed; those that left the list with no word. */
   escaped: number;
   notByGate: string[];
@@ -62,7 +64,7 @@ interface Ride {
 
 /** A ride's counts, and the reader of one step: the bodies born in it, and where every body stands after it. */
 function watch(first: State, ctx: Ctx): { got: Ride; after(state: State, events: readonly SimEvent[]): void } {
-  const got: Ride = { steps: 0, waveS: 0, end: '', bounds: first.field.bounds, born: 0, bornOut: [], bornInSolid: [], past: new Set(), pastWhat: [], pastTicks: 0, shutOut: new Set(), kinds: new Set(), started: {}, notHeld: {}, runners: 0, escaped: 0, notByGate: [], killed: 0, lost: [] };
+  const got: Ride = { steps: 0, wave: 0, end: '', bounds: first.field.bounds, born: 0, bornOut: [], bornInSolid: [], past: new Set(), pastWhat: [], pastTicks: 0, shutOut: new Set(), kinds: new Set(), started: {}, notHeld: {}, runners: 0, saidBefore: [], escaped: 0, notByGate: [], killed: 0, lost: [] };
   const runner = goldRunner(data, data.level(first.meta.start.level))?.id;
   const outNow = new Set<number>();
   /** Where each living gold runner stood after the step before, and its radius. */
@@ -85,7 +87,7 @@ function watch(first: State, ctx: Ctx): { got: Ride; after(state: State, events:
     got,
     after(state, events) {
       got.steps += 1;
-      got.waveS = state.clock.wave / data.stepHz;
+      got.wave = state.clock.wave;
       const b = state.field.bounds;
       for (const ev of events) {
         if (ev.type === 'enemyBeat' && ev.beat === 'escape' && ev.body === runner) {
@@ -99,6 +101,7 @@ function watch(first: State, ctx: Ctx): { got: Ride; after(state: State, events:
           stood.delete(ev.id);
         }
         if (ev.type === 'eventStarted') got.started[ev.kind] = (got.started[ev.kind] ?? 0) + 1;
+        if (ev.type === 'eventStarted' && ev.kind !== GOLD_EVENT && got.runners === 0) got.saidBefore.push(state.clock.wave);
         if (ev.type === 'eventNotHeld') got.notHeld[notHeldKey(ev.kind, ev.why)] = (got.notHeld[notHeldKey(ev.kind, ev.why)] ?? 0) + 1;
         if (ev.type !== 'enemySpawned') continue;
         if (ev.body === runner) got.runners += 1;
@@ -223,13 +226,42 @@ describe('the walls\' seam: the rides of a walled level, whole', () => {
   /**
    * THE GATE'S REV (the lead's order of Dec 4, 2026, 12:18 AM MT: "sendGold's line and test dropped, beat
    * back on level 6, hold by bounds lets him through a gate, ride of LA1.6 with him out by a gate"): on a
-   * walled level whose roster holds him and whose ride passed his first time he is sent and his event said,
+   * walled level whose roster holds him and whose ride passed his first due he is sent and his event said,
    * no row of his is counted not held, and no runner leaves but by a gate or a kill (ENEMIES-behaviours.md
    * l.488: "never ... merely out of view ... no disappearance short of it").
+   * HIS FIRST DUE, BY THE DIRECTOR'S OWN RULES (the lead's en99 of Dec 14, 2026, 2:59 AM MT, (3): "the ask ...
+   * turned to the rules own due (his time passed AND the gap behind the last event told)"): BALANCE.md l.328
+   * gives him his times, l.330 "No two events within 20 s of each other (`ev_min_gap_s`)", so he is owed on
+   * the first tick of the wave clock that is at or past his first time and a gap behind the last event said
+   * before him (the director's runEvents and sendGold), and not at his time alone. On LA1.6 the crows' first
+   * time lies less than a gap before his, so they hold him a gap behind them. An event said on the tick he
+   * would come goes before him (the director's order by kind) and holds him a gap more; an event said after
+   * that tick holds him no more, so a runner that never comes is still asked from his first due on. A ride
+   * that ends before that tick is asked for no runner, and says so in its own print. `rode`: the wave
+   * clock's tick the ride reached. The director sends him before the rider's death is reckoned in a tick
+   * (the loop's order), so a ride that ends on the tick of his due holds him.
+   * PICK (the lead's line names the two clauses and no other; BALANCE.md l.330 also keeps `ev_boss_clear_s`
+   * before a boss warning free of events, and sendGold waits where no place inside the walls is legal): those
+   * two waits are not reckoned here, so a ride that ended inside one of them with him owed would still be
+   * asked for him. To undo: reckon them in `first` below. A second telling after a take-up moves no gap of
+   * the director's (its warnAgain); no ride of this file takes one up.
    */
-  const gold = (level: number, got: Ride, rodeS: number): void => {
+  const gold = (level: number, got: Ride, rode: number): void => {
     const l = data.level(idOf(level));
-    const due = goldRunner(data, l) !== null && goldTimesS(l)[0]! < rodeS;
+    const gap = ticksOf(data.number('ev_min_gap_s'));
+    const time = goldRunner(data, l) === null ? null : ticksOf(goldTimesS(l)[0]!);
+    let first = time;
+    let behind: number | null = null;
+    for (const at of got.saidBefore) {
+      if (first === null || at > first) break;
+      first = Math.max(first, at + gap);
+      behind = at;
+    }
+    const due = first !== null && first <= rode;
+    if (first !== null && !due) {
+      const said = behind === null ? 'no event said before him' : `the last event said before him at tick ${behind}`;
+      console.log(`WALLS: ${idOf(level)} seed ${RIDE_SEED}: THE GOLD RUNNER'S ASK IS NOT REACHED ON THIS RIDE: it ended at tick ${rode} of the wave clock, before his first due at tick ${first} (his first time at tick ${time}; ${said}; the gap ${gap} ticks); no runner is asked of it`);
+    }
     if (due) expect(got.runners).toBeGreaterThan(0);
     else expect(got.runners).toBe(0);
     expect(got.started[GOLD_EVENT]).toBe(due ? got.runners : undefined);
@@ -242,8 +274,8 @@ describe('the walls\' seam: the rides of a walled level, whole', () => {
       const got = ride(level);
       console.log(line('the run of', level, got));
       holds(got);
-      // A run may end before his time (the rider falls): the count is asked only of a ride that passed it.
-      gold(level, got, got.waveS);
+      // A run may end before his first due (the rider falls): the count is asked only of a ride that reached it.
+      gold(level, got, got.wave);
     });
 
     it(`WALLS: LA1.${level}, seed ${RIDE_SEED}, the level's whole clock with the rider walked along the walls: the same four at nought`, { timeout: RIDE_MS }, () => {
@@ -251,7 +283,7 @@ describe('the walls\' seam: the rides of a walled level, whole', () => {
       console.log(line('the walk of', level, got));
       expect(got.end).toBe(`wave second ${data.level(idOf(level)).lengthS} of ${data.level(idOf(level)).lengthS}`);
       holds(got);
-      gold(level, got, data.level(idOf(level)).lengthS);
+      gold(level, got, ticksOf(data.level(idOf(level)).lengthS));
       // The walk passes his every time on the level whose roster first meets him, and nothing fights him (the
       // contract's stubs): every runner but the last sent is out by a gate, and the last is out or still flees.
       if (goldRunner(data, data.level(idOf(level))) !== null) {

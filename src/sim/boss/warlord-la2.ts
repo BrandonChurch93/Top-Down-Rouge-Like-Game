@@ -28,10 +28,13 @@
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
-// WAITS:
-// - The wolf's body down its lane, and "Other guards hold off" (l.141): the role's, with `Beat.by` and
-//   `Enemy.holdAttackUntil` (warlord.ts, WAITS FOR CONTRACT 3). A beat's time is not her own tell: the role's
-//   hold of the guards in her tells (l.143 "No guard bite while her own tell runs") is the role's as it is.
+// WAITS (the role's, warlord.ts. CONTRACT 3 is no wait any more: `Enemy.holdAttackUntil` stands and the role
+// writes it on her guards, `writeGuards`):
+// - The wolf's body down its lane, and "Other guards hold off" (l.141): the count's beat lays the lane with
+//   the wolf as its owner (`Beat.by`) and no more. A beat's time is not her own tell: the role holds the
+//   guards in her tells (l.143 "No guard bite while her own tell runs"), where a beat sends them, in a
+//   stagger's pause, in a beat's grace and by the turn of one guard at a time; a beat by a guard is none of
+//   these.
 // - A counted wolf that falls inside its own tell: the role's, by `Beat.by` (the mark of a body that is gone).
 import { enemyCardNumber } from '../../data/index';
 import type { BossFight, Json, Vec } from '../contract/index';
@@ -51,6 +54,14 @@ export const BROKEN_HUNT_COUNT = 'Broken Hunt Count';
 const CUT_IN = 'Cut-in, Pack Flanker';
 const WOLF = 'Pack Flanker';
 
+/**
+ * One tick ahead: the order of a step, no number of the game (warlord.ts, AHEAD: in a tick enemies.move runs
+ * before boss.move). A word this signature writes on a guard in the boss's move of a tick is read by the
+ * guard's own walk on the tick after: a pause that is to stand at the guard's next step names the tick after
+ * that step (AHEAD twice), and one that is to end with this tick names the tick after it (AHEAD once).
+ */
+const AHEAD = 1;
+
 export type HuntOwn = {
   /** The loop this count runs in; -1 before the first. */
   loop: number;
@@ -68,6 +79,20 @@ export function huntOwn(fight: BossFight): HuntOwn {
   return signOwn<HuntOwn>(fight, BROKEN_HUNT_COUNT_KEY);
 }
 
+/**
+ * O3479 (the lead's ruling en108 of Dec 12, 2026, 9:38 PM MT, road B: "the told facing holds for the entry,
+ * the guard stands at its mark for the length of its entry, then turns and comes. Nobody walks backward and
+ * the rider has his beat to hit them as they enter"): a guard that is told a facing at its entry is stood
+ * still by the tool the role has, the bag's `paused` (warlord.ts, writeGuards writes Enemy.pausedUntil from it
+ * and holds the guard's attack to the same tick), for as long as the facing told stands (`faced`).
+ * `standing` lays or raises the pause of one guard to a tick; it lowers none.
+ */
+function standing(paused: { id: number; until: number }[], id: number, until: number): void {
+  const had = paused.find((p) => p.id === id);
+  if (had === undefined) paused.push({ id, until });
+  else if (had.until < until) had.until = until;
+}
+
 /** Broken Hunt Count, for the Warlord's role: `warlord(frame, [brokenHuntCount()])`. */
 export function brokenHuntCount(): Signature<WarlordSeams> {
   return {
@@ -79,6 +104,20 @@ export function brokenHuntCount(): Signature<WarlordSeams> {
       begin(_state, _ctx, fight) {
         const own: HuntOwn & Record<string, Json> = { loop: -1, counted: [], blank: false, entered: [], faced: [] };
         laySignOwn(fight, BROKEN_HUNT_COUNT_KEY, own);
+      },
+
+      /**
+       * O3479: first thing on every tick she is moved, a held one too (beat.ts, `pre`): each guard whose
+       * told facing still stands is stood still at its next step (`standing`, AHEAD twice). So the pause
+       * follows the facing tick for tick: a Freeze that lengthens the recovery of the call is followed, and
+       * after a Rise again, which empties the bag's `paused` (warlord.ts, `rest`), it is laid anew on the
+       * next tick.
+       */
+      tick(state, _ctx, fight) {
+        const own = huntOwn(fight);
+        if (own.faced.length === 0) return;
+        const paused = warlordOwn(fight).paused;
+        for (const f of own.faced) if (state.enemies.some((e) => e.id === f.id && !e.gone)) standing(paused, f.id, state.clock.tick + AHEAD + AHEAD);
       },
 
       /**
@@ -100,9 +139,13 @@ export function brokenHuntCount(): Signature<WarlordSeams> {
         const bag = warlordOwn(fight);
         // The entry of the guards last called is over (see `called`): the facing told there is taken away,
         // unless another hand wrote one of its own on the body since.
+        // O3479: its pause ends with this tick (AHEAD once): the guard has taken this tick's step already,
+        // with the facing told, and walks at its next, with none.
         for (const f of own.faced) {
           const guard = state.enemies.find((e) => e.id === f.id);
           if (guard && guard.facing !== undefined && guard.facing.x === f.x && guard.facing.y === f.y) delete guard.facing;
+          const pause = bag.paused.find((p) => p.id === f.id);
+          if (pause !== undefined) pause.until = state.clock.tick + AHEAD;
         }
         own.faced = [];
         // The joint of the rest after W2, and the same joint asked again after each wolf's beat.
@@ -143,6 +186,8 @@ export function brokenHuntCount(): Signature<WarlordSeams> {
             by: wolf.id,
             face: null,
             helpers: null,
+            // "Other guards hold off" (l.141): the role holds her guards through the beat (Beat.guardsHold).
+            guardsHold: true,
           };
         }
         return null;
@@ -161,11 +206,14 @@ export function brokenHuntCount(): Signature<WarlordSeams> {
        * to the role's next joint, the end of the recovery of the Call to Arms that called them (`beat` above
        * takes the facing away there), the one moment after the call at which the role asks this signature
        * with no new seam. To undo: tell it in `called` alone and take it away where the entry is ruled to end.
+       * O3479: each guard faced here stands still from its first step on (`standing`; `tick` keeps the pause
+       * up while the facing stands, `beat` ends both).
        */
       called(state, _ctx, fight, body) {
         const own = huntOwn(fight);
+        const bag = warlordOwn(fight);
         const rider: Vec = state.rider.pos;
-        for (const g of warlordOwn(fight).guards) {
+        for (const g of bag.guards) {
           if (own.entered.includes(g.id)) continue;
           own.entered.push(g.id);
           const guard = state.enemies.find((e) => e.id === g.id && !e.gone);
@@ -173,6 +221,7 @@ export function brokenHuntCount(): Signature<WarlordSeams> {
           const way = unitOf(angleTo(rider, guard.pos, angleTo(body.pos, guard.pos, 0)));
           guard.facing = { x: way.x + 0, y: way.y + 0 };
           own.faced.push({ id: g.id, x: guard.facing.x, y: guard.facing.y });
+          standing(bag.paused, g.id, state.clock.tick + AHEAD + AHEAD);
         }
         return null;
       },

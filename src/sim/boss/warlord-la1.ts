@@ -33,13 +33,16 @@
 import { pickNumber } from '../../data/index';
 import type { BossFight, Json } from '../contract/index';
 import { sayMoment } from './beats';
-import { laySignOwn, signOwn } from './role';
+import { entryKeyBegins, laySignOwn, signOwn } from './role';
 import type { Signature } from './role';
 import { warlordOwn } from './warlord';
 import type { WarlordSeams } from './warlord';
 
 /** The key of fight.own this signature keeps its state under. */
 export const STRIKE_THE_STANDARD_KEY = 'warlord.la1';
+
+/** The banner pole stamped into the ground (game-plan/sound/cues.tsv, warchief_stamp), as the Warchief's entry says it: the cue's id, no measure. */
+const STAMP = 'B047';
 
 /** The moment the standard topples, by its cue of the plan's sound list (beats.ts, sayMoment). */
 const TOPPLE = 'B051';
@@ -80,6 +83,18 @@ export function strikeTheStandard(): Signature<WarlordSeams> {
       begin(_state, _ctx, fight) {
         const own: StandardOwn & Record<string, Json> = { fell: -1 };
         laySignOwn(fight, STRIKE_THE_STANDARD_KEY, own);
+      },
+
+      /**
+       * The stamp of its entry (the map of the shared entry sound, game-plan/sound/coverage.tsv:
+       * "Skull-Banner Warchief (LA1) with warchief_stamp at entry key 3 (line 134)"; game-plan/SOUND.md
+       * l.150: "A prop that a card's Entry line draws sounds at entry, with its key pose, whether or not the
+       * same sound is a tell later"): said once under the cue's own id for this body, on the first tick of
+       * the key its row names; both forms'. The same sound tells its Call to Arms later, by the tell's own
+       * beat. Nothing is planted and nothing called by it.
+       */
+      entry(state, ctx, fight, body) {
+        if (entryKeyBegins(ctx, STAMP, state.clock.tick, warlordOwn(fight).from)) sayMoment(ctx, body, STAMP);
       },
 
       /**

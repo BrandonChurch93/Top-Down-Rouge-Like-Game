@@ -12,7 +12,19 @@
 // that does not hold the rule's own numbers yet rides the bed's other numbers with the start at 1.00
 // (field-zoom-bed.ts). THE RIDER is the bed's, who reads the state as a player reads the screen
 // (tests/sim/integration/bed.ts, EveryTickRider): a stored ride's inputs are another ride's steering once
-// the start differs, and steer blind. HE IS KEPT ALIVE by the contract's own switch of a test
+// the start differs, and steer blind. HE IS THE BED'S GATHERER (EveryTickRider with `gathers`: the kiter who
+// turns to the nearest gem while no body stands within his look), by the lead's ruling rf55 of Dec 10, 2026,
+// 7:49 PM MT: "the whole-level rides of field-zoom-level may ride the gatherer in place of the kiter, that
+// bed alone, no other". WHY: rule 7 asks that the ride ENDS, and a level ends by its fights. The kiter seeks
+// no gem and flees every body in his look; whether he grows strong enough to fell the first giant is the
+// luck of what he rides over, not a thing of the view. On the enemies' builder's head of row O2253 (a
+// pack's flankers take sides in turn) the kiter of the wide window at a start of 1 came to the ring with two
+// experience, never drew a second weapon, and the giant stood at step 288,000 (floor reader 2's halving and
+// the enemies' builder's probes, his mail of 7:42 PM MT: STATED); the game was not at fault. A rider who
+// gathers as a player does ends the level on every window and value (MEASURED, Dec 10, 2026, 7:44 to 7:56
+// PM MT, on that head joined with the fifth round's cut: 20 rides of 20). What the test was written for
+// stands whole: the level is ridden to its own end at every value on every judged window, and every clause
+// of the view is asked of every tick as before; no expect is moved. HE IS KEPT ALIVE by the contract's own switch of a test
 // (RunStart.keptAlive: "the knight's health never falls under 1, so there is no death and no revive prompt,
 // and the run ends only by its level's own end"), so that the level is ridden WHOLE: a ride that dies in
 // the first fight ends before the clock's floor is full and says nothing of the level's later half
@@ -135,7 +147,7 @@ export interface LevelRide {
 export function rideLevel(j: Judged, value: number, data: SimData = LEVEL_DATA): LevelRide {
   const sim = createSim({ ...j.start, fieldZoomStart: value, keptAlive: true }, j.seed, j.capRow, buildModules(), { data });
   const state = sim.state;
-  const rider = new EveryTickRider(j.seed);
+  const rider = new EveryTickRider(j.seed, true);
   const cam = (state.rider.own as unknown as { cam: { field?: number; crowd?: number } }).cam;
   const fieldOf = (): number => cam.field ?? ZOOM_NONE;
   const ride: LevelRide = { steps: 0, thrown: null, end: null, first: fieldOf(), last: fieldOf(), fell: [], out: [], under: [], fullAt: fieldOf() >= ZOOM_NONE ? 0 : -1, keyed: [], rings: [], closer: [], eased: 0 };

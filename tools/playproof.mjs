@@ -56,6 +56,9 @@
 //                         The line and the record then say that the first-second rule was NOT JUDGED: whether the
 //                         start's Pause is gone on a real machine is UNKNOWN by this leg (the lead's ruling, Dec 3, 9:56 PM MT).
 //       --throttle RATE   with --frames alone: the legs under the browser's own CPU throttle (the page's thread RATE times slower)
+//       --site DIR        with --frames alone (never under --gate): the legs ride the built site of DIR, not this tree's
+//                         own dist/, and nothing is built; the last line and the record name the folder. For a tree laid
+//                         without a build: what rides is THAT folder's page, by this tree's tool.
 //   --text-change PCT     with --live: the Text size set to PCT once inside each run (the app then sends the input 'view')
 //   --chest-choice last   with --live: the rider answers a chest's choice of more changes than one with the LAST change
 //                         on show, not the first (bots/policy.ts answers the first alone): a choice that is opened
@@ -82,14 +85,14 @@
 // Everything the proof knows of the page stands in SEAM, below: the app's names in one place.
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { dirname, isAbsolute, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, pngBytes, record, serveDist } from './browser.mjs';
 import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { REPLAY_DIR, checkFile, committedReplays, differenceWords, knownWords, openRules, readReplay, replayFaults } from './lib/replay-run.mjs';
 import { refuseDataOnDisk } from './lib/judged-data.mjs';
-import { windowsAsked } from './lib/game-page.mjs';
+import { NOT_OWN_FAMILY, deviceWindow, laidOf, windowsAsked } from './lib/game-page.mjs';
 import { keptAlive, recordRide, windowStart } from './lib/judged-ride.mjs';
 import { headlessHashes, writeWindow } from './views.mjs';
 
@@ -170,9 +173,30 @@ export const SEAM = {
     pause: 'pause',
     /** PICK: G named no Resume control; the first control of Pause whose id holds the word. */
     resume: (controls) => controls.find((c) => /resume/.test(c.id))?.id ?? null,
+    /**
+     * A player's leaving of a ride that is kept (row O2409): Leave on Pause, then Save and leave on the screen
+     * that Leave opens. The two names are the data's keys of the buttons' words (src/data/text.json),
+     * by which the app names the controls; tests/capture/view-ridden.test.ts holds them to the data and to
+     * the layouts. The play proof presses neither: the views' tool does (tools/views.mjs, rideOnPage).
+     */
+    leave: 'run.pause.leave',
+    saveAndLeave: 'run.pause.leave_save_btn',
   },
   /** The controls a key or a controller's focus does not stand on. */
   noFocus: ['pause'],
+  /**
+   * A CONTROL THAT THE KEYS AND THE CONTROLLER PRESS BY A CONFIRM WHERE THEIR FOCUS STANDS, and not by going to
+   * it (the lead's ruling fr7za of Dec 11, 2026, 6:20 AM MT, (a): "With keys or a controller the focus moves
+   * over the lands and the land in focus is the land picked; Enter, Space or A on an open land opens its Land
+   * view; on a locked land nothing ...; the ring lies on plaques alone"; src/app/inputs/intents.ts, `mapStops`,
+   * `takeIntent`). The World Map's ENTER is no stop of the focus: the Confirm on the plaque of the land in
+   * focus is the press of it. True where `wanted` is such a control of the screen and `focus` a control the
+   * Confirm is made on for it. tests/capture/playproof-map-keys.test.ts holds the names to the app's own and
+   * rides the proof's keys over the app's own map.
+   */
+  confirmedFrom(screen, wanted, focus) {
+    return screen.id === 'world_map' && wanted === 'menu.map.enter' && typeof focus === 'string' && focus.startsWith('menu.map.land.');
+  },
   keys: {
     steer: { up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD' },
     card: (position) => `Digit${position + 1}`,
@@ -819,6 +843,72 @@ export function frameWindow(window) {
 }
 
 /**
+ * Whether the browser of a real-frames leg gives the page a finger: where the window's device has one, or the
+ * leg's input is the finger (the page takes a touch only from a browser that has touch).
+ * @param {{ touch?: boolean }} window
+ * @param {string} input
+ */
+export function frameTouch(window, input) {
+  return window.touch === true || input === 'touch';
+}
+
+/**
+ * What a real-frames leg says of the window the page laid (the keeper's row O3484: "print in every log the
+ * family and the scale the page laid; a ride whose family is not the named window's own stops with a word").
+ * The plain address reads its window from the browser and lays a family by its points and its touch alone, so
+ * what the page laid is READ (laidOf, tools/lib/game-page.mjs) and held against the window's own family, the
+ * data's (deviceWindow). `text`: how the leg opened the window, the family and the scale the page laid, the
+ * window's own family: in the leg's line and its record, always. `fault`: null on the window's own family;
+ * else the words the leg stops with, before its Ride is pressed.
+ * PICK (the row names "the named window's own" family, and no window by a finger its device has not): the
+ * own family is the WINDOW's for every input. The pair wide-touch, which no leg rides unless --pairs names
+ * it, gives the computer's window a finger, and the window rule lays a touch window as no computer
+ * (src/core/window.ts): such a leg stops with the word, as a leg of any other pair would. TO UNDO: reckon the
+ * own family by window and input here, and hold it in tests/capture/playproof-laid.test.ts.
+ * @param {{ name: string, width: number, height: number, touch?: boolean, deviceScale?: number }} window
+ * @param {string} input
+ * @param {{ family: string | null, scale: number | null } | null | undefined} laid
+ * @returns {{ own: string, ok: boolean, text: string, fault: string | null }}
+ */
+export function frameLaid(window, input, laid) {
+  const own = deviceWindow(window.name).family;
+  const opened = frameWindow(window);
+  const family = laid?.family ?? null;
+  const ok = family === own;
+  const text = `opened at ${opened.viewport.width} by ${opened.viewport.height} points at ${opened.deviceScaleFactor} px a point, ${frameTouch(window, input) ? 'touch' : 'no touch'}; the page laid the family ${family} at scale ${laid?.scale ?? null}; the window's own family is ${own}`;
+  return { own, ok, text, fault: ok ? null : `${NOT_OWN_FAMILY}: the page laid the family ${family} and the window's own is ${own}; the leg is not ridden and nothing of it is measured` };
+}
+
+/**
+ * The built site a run of the legs alone rides where it is not this tree's own dist/ (--site DIR): the folder,
+ * whole, or null where the word is not given. Only with --frames, never under --gate and never with --fake:
+ * every other run rides this tree's own build (the gate's record names the tree's own site: GATE_TIME, distSum)
+ * or the site it makes for itself.
+ * @param {{ site?: unknown, frames?: unknown, fake?: unknown }} a the command's words
+ * @param {string | null} gate the gate's phase, null where none is asked
+ */
+export function framesSite(a, gate) {
+  if (a.site === undefined) return null;
+  if (gate !== null || !a.frames || a.fake) throw new Error('--site is for the real-frames legs alone (--frames, no --gate, no --fake): every other run rides this tree\'s own build or the site it makes.');
+  if (typeof a.site !== 'string') throw new Error('--site takes a folder after it: the built site to ride.');
+  const dir = isAbsolute(a.site) ? a.site : at(a.site);
+  if (!existsSync(join(dir, 'index.html'))) throw new Error(`--site: ${dir} holds no index.html: it is no built site.`);
+  return dir;
+}
+
+/**
+ * The word of a run's opening line for the site it rides: the fake page the run makes, the built folder of
+ * --site by its whole path (never "dist/": it is not this tree's own build), or this tree's own build.
+ * @param {boolean} fake whether the run makes and rides the fake page
+ * @param {string | null} otherSite the folder of --site (framesSite), null where the word is not given
+ */
+export function siteSaid(fake, otherSite) {
+  if (fake) return 'FAKE PAGE (tests/capture/fake/): the app is not proven by this run';
+  if (otherSite !== null) return `THE BUILT SITE OF ${otherSite} (--site), not this tree's own build`;
+  return 'the built site (dist/)';
+}
+
+/**
  * The pairs a run of the legs alone rides (--frames with no --gate): the leg's two, or each pair --pairs names,
  * in the grid's order. Under --gate the leg stays with its two pairs.
  * @param {string | null | undefined} asked the word of --pairs, a list by commas
@@ -904,6 +994,7 @@ export function framesVerdict({ pauses, inputs, steps, hz, stallMs, stuck = fals
   const named = [];
   const notLeft = 'Resume, pressed more than once by the device, did not leave Pause by the span\'s end';
   if (stuck) (software ? named : faults).push(notLeft);
+  // A leg already stopped by a fault (others) is not also told that its span saw nothing: `faults` holds it.
   if (first.length === 0 && faults.length === 0 && steps < hz) (software && counted.length > 0 && steps > 0 ? named : faults).push(`the span did not hold the ride's first second (${steps} steps of ${hz}): the leg saw nothing`);
   return { red: first.length + faults.length > 0, known: first.length > 0 && faults.length === 0, faults: [...first, ...faults], counted, named, unsent, firstSecond: software ? FIRST_SECOND.notJudged : FIRST_SECOND.judged };
 }
@@ -926,7 +1017,7 @@ export function framesLine(leg, joins) {
   const word = !leg.red ? framesGreen(leg.software === true) : joins ? 'RED' : leg.known ? 'red, the known pause' : 'red';
   const s = (ms) => (ms / 1000).toFixed(1);
   const rode = leg.frames === undefined ? '' : `: ${leg.steps} steps in ${leg.frames} frames over ${s(leg.rodeMs)} s (longest ${Math.round(leg.longestMs)} ms, ${leg.overStall} over the stall's ${Math.round(leg.stallMs)} ms), ${s(leg.pausedMs)} s of them in Pause; ${leg.counted.length} Pause(s) laid right after a frame over the stall length and pressed on${leg.counted.length ? ` (${leg.counted.map((p) => `${s(p.atMs)} s, step ${p.step}${p.early ? ', in the first second' : ''}, the frame ${Math.round(p.frameMs)} ms`).join('; ')})` : ''}, Resume pressed ${leg.resumes ?? 0} time(s) by the device; the rules' inputs the proof did not send: focusLost ${leg.unsent.focusLost}, pause ${leg.unsent.pause}`;
-  return `playproof: FRAMES ${word}  ${leg.pair}  the plain address by the page's own frames, Ride by the ${leg.input}, nothing sent for ${leg.spanS} s${leg.throttle ? ` (under the browser's CPU throttle of ${leg.throttle})` : ''}${rode}${leg.faults.length ? ` | ${leg.faults.join('; ')}` : ''}${leg.software ? ` | the first-second rule ${FIRST_SECOND.notJudged}; what the card's frames' length made is counted and named, not red${leg.named?.length ? ` (${leg.named.join('; ')})` : ''}` : ''}${leg.red && !joins ? ` | a named step: this tree does not hold the cure (${REAL_FRAMES.cure}), and the gate is not failed by it` : ''}`;
+  return `playproof: FRAMES ${word}  ${leg.pair}  ${leg.lay ?? 'what the page laid was NOT READ'}; the plain address by the page's own frames, Ride by the ${leg.input}, nothing sent for ${leg.spanS} s${leg.throttle ? ` (under the browser's CPU throttle of ${leg.throttle})` : ''}${rode}${leg.faults.length ? ` | ${leg.faults.join('; ')}` : ''}${leg.software ? ` | the first-second rule ${FIRST_SECOND.notJudged}; what the card's frames' length made is counted and named, not red${leg.named?.length ? ` (${leg.named.join('; ')})` : ''}` : ''}${leg.red && !joins ? ` | a named step: this tree does not hold the cure (${REAL_FRAMES.cure}), and the gate is not failed by it` : ''}`;
 }
 
 // ----------------------------------------------------------------------------------------------------------
@@ -1052,6 +1143,7 @@ export function driver(input, { page, cdp }, grid, stick, settle = null) {
   const walk = async (what, control, controls, screen, look, next, confirm, cut = false) => {
     if (SEAM.noFocus.includes(control.id)) throw new Error(`The ${what} has no way to the control ${control.id}.`);
     const seen = (all) => (cut ? all.map((c) => (c.id === control.id ? { ...c, enabled: true } : c)) : all);
+    let inPlace = false;
     for (let moved = 0; ; moved++) {
       const read0 = moved === 0 || !look ? { screen, controls } : await look();
       const now = { screen: read0.screen, controls: seen(read0.controls) };
@@ -1068,6 +1160,18 @@ export function driver(input, { page, cdp }, grid, stick, settle = null) {
       // Each follower is brought to the page's word; where the page gives none, the rule of main stands in.
       if (read !== null) focus.set(now.screen, now.controls, read);
       if ((read ?? reckoned[0]) === control.id) { await confirm(); return true; }
+      // A control pressed by a Confirm where the focus stands (SEAM.confirmedFrom: the World Map's ENTER, from
+      // the plaque of the land in focus): the Confirm is made in place, once. Where the screen still stands
+      // after it, the page took it for the control in focus alone (a build of the rule before, where a Confirm
+      // on a plaque picks the land): the walk then goes on to the control as it did.
+      if (!inPlace && SEAM.confirmedFrom(now.screen, control.id, read ?? reckoned[0])) {
+        inPlace = true;
+        await confirm();
+        const after = look ? await look() : null;
+        if (after === null || after.screen.id !== now.screen.id) return true;
+        moved -= 1;
+        continue;
+      }
       // The page's own focus did not come to the control in a round of moves and one more: said with the screen
       // and where the page's focus stands, so the line names the page's part (a focus that a move does not leave).
       if (moved > now.controls.length && cut) return false;
@@ -1735,7 +1839,7 @@ async function realFrames(browser, baseUrl, window, input, rules, dir, { holder 
   const opened = frameWindow(window);
   const leg = { pair, window: window.name, input, opened, spanS: REAL_FRAMES.spanS, stallMs, hz, software, ...(throttle === null ? {} : { throttle }) };
   const context = await browser.newContext({
-    ...opened, hasTouch: window.touch || input === 'touch',
+    ...opened, hasTouch: frameTouch(window, input),
     colorScheme: 'dark', reducedMotion: 'no-preference',
   });
   const outside = [];
@@ -1774,6 +1878,11 @@ async function realFrames(browser, baseUrl, window, input, rules, dir, { holder 
     await page.evaluate(() => window.showcase.ready);
     leg.drive = await page.evaluate(() => window.showcase.info().drive ?? null);
     if (leg.drive !== 'clock') throw new Error(`the plain address is driven by "${leg.drive}", not by the page's own clock`);
+    // What the page laid (row O3484): read, said in the leg's line and its record, and the leg stops here on another family than the window's own.
+    leg.laid = await laidOf(page);
+    const lay = frameLaid(window, input, leg.laid);
+    leg.lay = lay.text;
+    if (!lay.ok) throw new Error(lay.fault);
     const cdp = await context.newCDPSession(page);
     // --throttle RATE: the browser's own CPU throttle (the page's thread RATE times slower), from before the Ride is pressed.
     if (throttle !== null) await cdp.send('Emulation.setCPUThrottlingRate', { rate: throttle });
@@ -2105,7 +2214,7 @@ async function sideBySide(a) {
 export const WORDS = {
   fake: 'alone', windows: 'value', inputs: 'value', rider: 'value', 'hand-rider': 'alone', 'first-launch': 'value', live: 'alone',
   level: 'value', seeds: 'value', seed: 'value', gate: 'value', 'side-by-side': 'alone', routes: 'value', lands: 'either',
-  levels: 'value', window: 'value', 'kept-alive': 'alone', pairs: 'value', frames: 'either', throttle: 'value',
+  levels: 'value', window: 'value', 'kept-alive': 'alone', pairs: 'value', frames: 'either', throttle: 'value', site: 'value',
   'text-change': 'value', 'chest-choice': 'value', options: 'value', measure: 'alone', every: 'value', json: 'value', gpu: 'alone',
 };
 
@@ -2114,6 +2223,9 @@ export async function main(a = args()) {
   // The word --chest-choice, judged here and not after the next line: the lines of other seats stand after it
   // (row O2013's refusal of the data on disk), and two seats' lines in one place knot at every join. It reads
   // the command's words alone; a word the command does not know is refused by the next line as before.
+  // PICK (rows O3074 and O3119 name the word and not its place among the refusals of the command): given both
+  // a word the command does not know and a misuse of --chest-choice, the misuse is said first. Easy to undo:
+  // the line moved back under the next.
   const chestChoice = chestChoiceOf(a);
   knownWords(a, WORDS, { tool: 'node tools/playproof.mjs', head: 'tools/playproof.mjs' });
   // Then, before a ride is played, drawn or stored: the data on disk is the data set the MANIFEST names, or
@@ -2184,14 +2296,17 @@ export async function main(a = args()) {
     }
     const hz = rules.data.stepHz;
     let site;
+    // --site DIR (framesSite): the legs alone on a built site of another folder; nothing is built then.
+    const otherSite = framesSite(a, gate);
     if (fake) site = await buildFake(rider.replay);
+    else if (otherSite !== null) site = otherSite;
     else { ensureBuilt(); site = at('dist'); }
     const distBefore = gate !== null ? distSum(site) : null;
     const started = Date.now();
     server = await serveDist(site);
     const launched = await launch({ gpu: Boolean(a.gpu) });
     browser = launched.browser;
-    console.log(`playproof: ${fake ? 'FAKE PAGE (tests/capture/fake/): the app is not proven by this run' : 'the built site (dist/)'}; browser ${launched.version}, drawing by ${launched.drawing}`);
+    console.log(`playproof: ${siteSaid(fake, otherSite)}; browser ${launched.version}, drawing by ${launched.drawing}`);
     if (framesAlone) console.log('playproof: no rider: the real-frames legs alone, nothing sent after the Ride');
     else if (noTape) console.log(`playproof: no rider's file: level ${tape.level}, seeds ${a.seeds ?? a.seed}`);
     else console.log(`playproof: rider ${rider.path}: seed ${tape.seed}, level ${tape.level}, ${tape.steps} steps, ${tape.timed.length} timed actions, ${tape.picks.length} picks, ${tape.collects} collects${Object.keys(tape.notTurned).length ? `; NOT TURNED into device actions: ${JSON.stringify(tape.notTurned)}` : ''}`);
@@ -2234,9 +2349,9 @@ export async function main(a = args()) {
           }
         }
       }
-      writeJson(`${OUT}/frames.json`, record({ made: mt(), browser: launched.version, drawing: launched.drawing, cure: REAL_FRAMES.cure, joins, spanS: REAL_FRAMES.spanS, firstSecond: a.gpu ? FIRST_SECOND.judged : FIRST_SECOND.notJudged, legs }));
+      writeJson(`${OUT}/frames.json`, record({ made: mt(), browser: launched.version, drawing: launched.drawing, cure: REAL_FRAMES.cure, joins, spanS: REAL_FRAMES.spanS, firstSecond: a.gpu ? FIRST_SECOND.judged : FIRST_SECOND.notJudged, ...(otherSite === null ? {} : { site: otherSite }), legs }));
       const red = legs.filter((l) => l.red);
-      console.log(`playproof: FRAMES ${red.length === 0 ? framesGreen(!a.gpu) : joins ? 'RED' : red.every((l) => l.known) ? 'red, the known pause' : 'red'}  ${legs.length - red.length} of ${legs.length} leg(s) green${joins ? '' : `; this tree does not hold the cure (${REAL_FRAMES.cure}): a named step, and no gate is failed by it`}`);
+      console.log(`playproof: FRAMES ${red.length === 0 ? framesGreen(!a.gpu) : joins ? 'RED' : red.every((l) => l.known) ? 'red, the known pause' : 'red'}  ${legs.length - red.length} of ${legs.length} leg(s) green${joins ? '' : `; this tree does not hold the cure (${REAL_FRAMES.cure}): a named step, and no gate is failed by it`}${otherSite === null ? '' : `; THE PAGE RIDDEN IS THE BUILT SITE OF ${otherSite}, not this tree's own build`}`);
       return red.length && joins ? 1 : 0;
     }
     const results = [];

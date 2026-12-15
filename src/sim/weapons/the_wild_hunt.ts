@@ -12,7 +12,7 @@
 // sets none of these, as the Comet Flail's sets no Rot time): the flock's orbit, wind-up, dive speed, strike
 // circle and span, and the most falcons a foe takes a round are the Falcons' settings (storm_falcons.ts,
 // `flock`); the arrow's range, radius, wind-up and attack end are the Longbow's (w_longbow_range_L,
-// w_longbow_arrow_radius_L, w_longbow_windup_s, w_longbow_anim_s).
+// w_longbow_arrow_radius_L, w_longbow_windup_s, w_longbow_anim_s). To undo: the names of the settings read in `tick` and handed to `flock`.
 import { atan2, cos, sin } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
@@ -51,7 +51,7 @@ interface Arrow extends JsonObject {
  * among several marked foes and says nothing of a volley with more arrows than marks): while one marked foe is
  * in reach every arrow of the volley goes at a marked foe, the nearest first, one each in turn, and a spare
  * arrow at the nearest marked foe again, as the Longbow's spare arrows go at the nearest again; the nearest
- * foes are aimed at only when no marked foe is in reach.
+ * foes are aimed at only when no marked foe is in reach. To undo: the list `aims` gives.
  */
 function aims(f: Fire, marks: Mark[]): Enemy[] {
   const at = f.state.rider.pos;
@@ -90,7 +90,7 @@ function fly(f: Fire, a: Arrow, quiver: [number, number][]): boolean {
   // PICK (BALANCE-weapons.md l.1122, "home on marked foes (turning up to 360 deg a second), else on the
   // nearest", says nothing of the end of the homing): an arrow homes on the foe it was loosed at, marked or
   // nearest, while that foe stands and the arrow has not hit it; a mark that ends in the flight does not free
-  // it; after that it flies straight on.
+  // it; after that it flies straight on. To undo: what this `if` asks of the foe.
   const t = f.state.enemies.find((e) => e.id === a.target);
   if (t !== undefined && !t.gone && t.targetable && !a.taken.includes(t.id) && dist(t.pos, a) > 0) {
     const off = wrap(atan2(t.pos.y - a.y, t.pos.x - a.x) - a.heading);
@@ -156,13 +156,13 @@ function tick(f: Fire): void {
   flock({ ...f, own: timers }, {
     count: row(f, 'falcons'), diveS: row(f, 'dive_s'), damage: row(f, 'falcon_damage'),
     // PICK (BALANCE-weapons.md l.1121, "Keeps from the Falcons: ... Shock"; the fusion's row has no Shock
-    // flag): every dive lays Shock, as the Falcons' dives do from the rank that gives it.
+    // flag): every dive lays Shock, as the Falcons' dives do from the rank that gives it. To undo: this `shock: true`.
     shock: true,
     // The Storm Eagles' lightning is the evolved Falcons' and is not kept (l.1121 names the dives and Shock).
     bolt: 0, boltRadius: 0,
     // PICK (BALANCE-weapons.md l.1122, "A falcon dive marks its target for 4.0 s", names no tick): the mark
     // is laid on the tick the dive strikes, on its target when that foe still stands; a later dive at a
-    // marked foe starts the mark's time again. A dive whose target is gone before it lands marks nothing.
+    // marked foe starts the mark's time again. A dive whose target is gone before it lands marks nothing. To undo: the body of `struck`.
     struck: (target) => {
       const until = f.now + f.ctx.ticks(row(f, 'mark_s'));
       const old = marks.find((m) => m[0] === target.id);
@@ -186,7 +186,7 @@ function tick(f: Fire): void {
     f.own['loosed'] = true;
     // The arrows choose their foes on the tick they are loosed, as the Longbow's do. The beat `volley`: the
     // arrows leave the knight; a volley with nothing left to aim at looses none and says nothing.
-    if (loose(f, arrows, marks)) beat(f, 'volley', f.state.rider.pos); else f.own['nextAt'] = f.now; // PICK, l.75: the note at the end of this file.
+    if (loose(f, arrows, marks)) beat(f, 'volley', f.state.rider.pos); else f.own['nextAt'] = f.now; // PICK, BALANCE-weapons.md l.75: the note at the end of this file.
   }
   // Quiver's hits on one foe in one volley: pairs of volley and foe, kept while an arrow of that volley flies.
   const quiver = ownList<[number, number]>(f.own, 'quiver').filter((q) => arrows.some((a) => a.shot === q[0]));

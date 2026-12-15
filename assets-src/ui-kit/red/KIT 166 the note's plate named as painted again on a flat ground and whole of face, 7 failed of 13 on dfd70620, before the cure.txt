@@ -1,0 +1,34 @@
+KIT 166: npx vitest run tests/world/kit/ui_kit.redrawn.test.ts on the test of this commit over dfd70620fae660926bf6eee4091300b3e9d006bf, 2:30 PM MT, Dec 11, 2026, BEFORE the cure. Exit 1.
+
+     × have a plan, written from the measure: the five the lead names, the two of KIT 163, the two long plates of KIT 165 and no other, each with its kept take 14ms
+     × a take on a flat ground is whole in every px (its alpha is no tool's), and no long plate painted again has a hole in it 7ms
+     ✓ the kit builds with no fault, with them and without 1ms
+     × each is asked at its widest judged draw and no wider: every stretch between two cuts holds its draw on whole px, and at most a px more 4ms
+     × each ships at the size the plan asks, the made file byte for byte, made of its take: and the index holds the plan as it stands 7ms
+     × each is the same design by measure: one silhouette and one colouring with the record's, from a take of the record's proportions 1ms
+     × every row of them gives its size and its cuts in the made file's px, each cut where the plan lays it, says what the record's row held, and is a working picture 90ms
+     × a track of them ships the mask of its well read on the made picture, of the made picture's size, and its row gives that mask's bounds 4ms
+     ✓ the kit's own script finds every made picture and mask whole, pixel for pixel, where python3 with Pillow answers 1635ms
+   ✓ the three tools of the hand a judged window draws larger than they were cut, made again larger by code (4)
+     ✓ have a plan, written from the measure, of the record's own picture and of no take 2ms
+     ✓ each ships at the size the plan asks, the made file byte for byte, where the record's file shipped before 2ms
+     ✓ each is the record's own design by measure, canvas on canvas, and as sharp at its size as the record's at its own 1ms
+     ✓ every row of them gives its size in the made file's px, is traced to the record's file alone, keeps its ink, and is a working picture 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163, the long plates of KIT 165 and KIT 166) > have a plan, written from the measure: the five the lead names, the two of KIT 163, the two long plates of KIT 165 and no other, each with its kept take
+AssertionError: the plates painted again with a short run: expected [ 'pill.dark.plain.h160', …(1) ] to deeply equal [ 'pill.dark.plain.h160', …(2) ]
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163, the long plates of KIT 165 and KIT 166) > a take on a flat ground is whole in every px (its alpha is no tool's), and no long plate painted again has a hole in it
+TypeError: Cannot read properties of undefined (reading 'take')
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163, the long plates of KIT 165 and KIT 166) > each is asked at its widest judged draw and no wider: every stretch between two cuts holds its draw on whole px, and at most a px more
+TypeError: Cannot read properties of undefined (reading 'scale')
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163, the long plates of KIT 165 and KIT 166) > each ships at the size the plan asks, the made file byte for byte, made of its take: and the index holds the plan as it stands
+TypeError: Cannot convert undefined or null to object
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163, the long plates of KIT 165 and KIT 166) > each is the same design by measure: one silhouette and one colouring with the record's, from a take of the record's proportions
+TypeError: Cannot read properties of undefined (reading 'same')
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163, the long plates of KIT 165 and KIT 166) > every row of them gives its size and its cuts in the made file's px, each cut where the plan lays it, says what the record's row held, and is a working picture
+AssertionError: plate.note: caps as it was: expected undefined to deeply equal [ 28, 20 ]
+ FAIL  tests/world/kit/ui_kit.redrawn.test.ts > the pictures a judged window draws larger than they were cut, painted again (the five of KIT 34, the two of KIT 163, the long plates of KIT 165 and KIT 166) > a track of them ships the mask of its well read on the made picture, of the made picture's size, and its row gives that mask's bounds
+TypeError: Cannot read properties of undefined (reading 'mask')
+ Test Files  1 failed (1)
+      Tests  7 failed | 6 passed (13)
+   Duration  9.82s (import 81%, tests 18%, transform 1%)

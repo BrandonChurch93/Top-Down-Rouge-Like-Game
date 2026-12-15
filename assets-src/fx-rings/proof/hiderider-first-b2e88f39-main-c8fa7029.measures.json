@@ -1,0 +1,57 @@
+{
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "head": "b2e88f39859398d8a0eae86d765e51edad2bf60a",
+ "aboutL": 1.5,
+ "hands": {
+  "painted": {
+   "a": "out/work/hide-o3506-a/level-wide-t4760-painted.png",
+   "b": "out/work/hide-o3506-b/level-wide-t4760-painted.png",
+   "tick": 4760,
+   "pxPerL": 89.62157983036933,
+   "knightPx": [
+    953,
+    606
+   ],
+   "differPx": 10500,
+   "withinAboutL": 10500,
+   "box": [
+    872,
+    1038,
+    479,
+    610
+   ],
+   "md5": {
+    "a": "09cde8eb86ecb6a9316438edbd323cbf",
+    "b": "2f9fa0171734535f74d802a746d7bffe"
+   }
+  },
+  "standin": {
+   "a": "out/work/hide-o3506-a/level-wide-t4760-standin.png",
+   "b": "out/work/hide-o3506-b/level-wide-t4760-standin.png",
+   "tick": 4760,
+   "pxPerL": 89.62157983036933,
+   "knightPx": [
+    953,
+    606
+   ],
+   "differPx": 10472,
+   "withinAboutL": 10472,
+   "box": [
+    872,
+    1038,
+    479,
+    610
+   ],
+   "md5": {
+    "a": "7248a9735f2ebbd9411cd4f7f996ab88",
+    "b": "8c2e2c0e6976bc6b4155a90b13e697ea"
+   }
+  }
+ },
+ "sheet": "Dusk Knight - Working - The stills tool hides the rider from the first still of a job, with him and without, a dev tools proof, b2e88f39 - main c8fa7029 - 1144x1298.png",
+ "bytes": 676016,
+ "said": [
+  "the pictures of the pack: 10500 px differ between A and B, all 10500 within 1.5 L (134 px) of his place by B's own facts (953, 606 px); their box x 872..1038, y 479..610; outside it the two stills are equal pixel for pixel.",
+  "the stand-ins: 10472 px differ between A and B, all 10472 within 1.5 L (134 px) of his place by B's own facts (953, 606 px); their box x 872..1038, y 479..610; outside it the two stills are equal pixel for pixel."
+ ]
+}

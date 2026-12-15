@@ -12,6 +12,7 @@ import { momentOf as foundBanner } from './binders/found_banner';
 import { momentOf as fusionReveal } from './binders/fusion';
 import { momentOf as landRule } from './binders/land_rules';
 import { momentOf as postRevive } from './binders/post_revive';
+import { ringMoment } from './binders/results';
 import { momentOf as revivePrompt } from './binders/revive_prompt';
 import { lessonNow } from './binders/teach_captions';
 import type { ChestShowShares } from './chest-show-look';
@@ -98,7 +99,7 @@ export function lessonStands(state: State, ui: RunUiFacts): LessonNow | null {
   return due;
 }
 
-/** The moment of the level's clear: the empty bar with the caption `Level clear`. */
+/** The moment of the level's clear: the empty bar; `Level clear` in a lord's caption row, in the name's place under every other boss (src/ui/binders/boss_bar.ts `clearOf`). */
 const LEVEL_CLEAR = 'bar_level_clear';
 /** The files of a choice that hold one card a change, by how many changes are ready: of one change (by its kind), then of two. More changes than these go to the file whose cards scroll. */
 const CHOICE_WHOLE = [['choice_one_evolution', 'choice_one_fusion'], ['choice_two_changes']] as const;
@@ -246,7 +247,7 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
     // stands as it stood, with the boss's bar where a boss stands.
     if (run.end.route === 'death' && (ui.deathMomentLeft ?? 0) > 0) return bossStands(state) ? at('boss_bar', standingBar(state)) : at('hud', 'hud_wave');
     const ring = state.boss !== null && bossStands(state) && state.boss.ring !== null;
-    return at('defeat', ring ? 'defeat_boss_ring' : revealed ? 'defeat_weapon_revealed' : 'defeat_standard');
+    return at('defeat', ring ? ringMoment(state) : revealed ? 'defeat_weapon_revealed' : 'defeat_standard');
   }
   if (ui.controllerLost) return at('controller_lost', lostOverLive(state, ui) ? 'ctrl_lost_live' : 'ctrl_lost_over_overlay');
   if (run.pause !== null) {

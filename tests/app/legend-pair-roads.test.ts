@@ -24,6 +24,11 @@
 //        opened by its presses before the claim is lost. CONTROL: the page stays on the prompt, reads only, and
 //        the app refuses RESUME there. The pair of RESUME is gone and the other pair stands as far across as
 //        on the page that held the claim; RESUME takes no press and the ride's clock stands.
+//        SINCE ROW O3076 (the second screens' helper's turn of this clause alone, Dec 11, 2026, with the scaffold
+//        builder's yes of 5:31 PM MT): under a prompt the file's pair names the prompts' own Cancel, not RESUME
+//        (src/ui/binders/g2/banner-room.ts `LEGEND_CANCEL`). The app does not refuse it on the page that reads
+//        only, so by the rule the pair stands with the rest, and it takes its press: the prompt goes, the Pause
+//        stands, the ride's clock stands. The Pause itself carries the pair of RESUME as before.
 //   (2)  the controller-lost panel over the Pause and over each prompt, in every window (its files carry the
 //        caps in every family): the same.
 //   (3)  the road after the last lord's first Victory (tests/app/ending-road.test.ts, the same making): Mount
@@ -34,7 +39,12 @@
 // lost controller), and the pair of CONFIRM stands; (3) the app refuses none of the four (Mount won's and the
 // ending's CONTINUE, the Credits' WORLD MAP and the map's ENTER lead on from a page that reads only), so each
 // legend stands whole: the pick takes nothing from them today.
-// NOT HELD HERE: what Esc does on a prompt (the legend there is the Pause's, under the prompt, on every page);
+// MEASURED on 4089953c (agent/screens-2-o3076, the cure of row O3076), Dec 11, 2026, 5:27 PM MT, wide screen: (1)
+// on each of the three prompts the pair of the prompts' Cancel stands on the page that reads only, with the pair
+// of CONFIRM, and Cancel takes its press there; on the Pause the pair of RESUME is not drawn; (2) and (3) as above.
+// NOT HELD HERE: what the key Esc does on a prompt (tests/app/legend-pair-under-prompt.test.ts, floor reader 8's,
+// holds that the pair under a prompt names what it does); the controller-lost panel's own file over a prompt,
+// which lays the Pause's legend with RESUME still;
 // whether a page that reads only may ride that road on (the reducers', not this row's); the banner on those
 // screens; real keys; the built page. No number and no word of the game is typed here.
 import '../ui/fit/limit-loop';
@@ -47,6 +57,7 @@ import { lordSection } from '../../src/sim/boss/lords/numbers';
 import { levelId } from '../../src/sim/contract/data';
 import { CONTINUE as ENDING_CONTINUE, CREDITS, screens as ENDING_SCREENS } from '../../src/ui/binders/campaign_ending';
 import { TO_MAP, WORLD_MAP } from '../../src/ui/binders/credits';
+import { LEGEND_CANCEL as CANCEL, ROOMED } from '../../src/ui/binders/g2/banner-room';
 import { CONTINUE as MOUNT_CONTINUE } from '../../src/ui/binders/mount_won';
 import { CONTINUE } from '../../src/ui/binders/results';
 import { LANDS } from '../../src/ui/binders/world_map';
@@ -146,9 +157,17 @@ async function takeBack(at: Two): Promise<void> {
  * THE RULE on the screen showing, with what the page that held the claim drew of each pair (`before`): a pair
  * whose control the app refuses is drawn once less, word and cap, and one that is not refused as before; every
  * other pair stands as far across as it stood. Returns the keys the app refuses.
+ * UNDER A TROUBLE, ON A SCREEN LAID FROM ANOTHER COMPOSED FILE (the second screens' helper's lines, Dec 11, 2026,
+ * with the scaffold builder's yes of 6:06 AM MT): a screen of `ROOMED` is laid, while a banner of the save
+ * stands, from its file composed with the room under the banner (src/ui/binders/g2/banner-room.ts), whose x is
+ * its own: the page before the trouble was laid from the calm file. There the pairs still drawn are held to
+ * keep their ORDER across (the first x of each, before against after) and to be drawn as often (the counts,
+ * as everywhere). NOT HELD there, and held x by x everywhere else: that nothing is moved into the place of a
+ * pair left out.
  */
 function holdsRule(core: Core, before: Map<Pair, { word: number[]; cap: number[] }>, at: string): string[] {
   const refused: string[] = [];
+  const roomed = (ROOMED as readonly string[]).includes(core.screen().id) && core.banner() !== null;
   for (const [pair, was] of before) {
     const now = shows(core, pair);
     const named = controlsOf(carried(core)).has(pair.key);
@@ -158,8 +177,16 @@ function holdsRule(core: Core, before: Map<Pair, { word: number[]; cap: number[]
     expect(now.word.length, `${at}: the word "${words(pair.key)}" of the pair is drawn ${shut ? 'once less' : 'as before'}`).toBe(was.word.length - less);
     expect(now.cap.length, `${at}: the cap "${pair.cap.text}" of the pair is drawn ${shut ? 'once less' : 'as before'}`).toBe(was.cap.length - less);
     // What still stands, stands where it stood across: nothing is moved into the place of a pair left out.
+    if (roomed) continue;
     for (const x of now.word) expect(was.word, `${at}: "${words(pair.key)}" stands as far across as before`).toContain(x);
     for (const x of now.cap) expect(was.cap, `${at}: the cap "${pair.cap.text}" stands as far across as before`).toContain(x);
+  }
+  if (roomed) {
+    // The page is laid from another composed file under the trouble, whose x is its own: the pairs still drawn keep their order across.
+    const kept = [...before.keys()].filter((pair) => !refused.includes(pair.key));
+    const ordered = (first: (pair: Pair) => number): string[] => [...kept].sort((p, q) => first(p) - first(q)).map((pair) => pair.key);
+    expect(ordered((pair) => shows(core, pair).word[0]!), `${at}: every word of a pair still drawn keeps its place in the order across`).toEqual(ordered((pair) => before.get(pair)!.word[0]!));
+    expect(ordered((pair) => shows(core, pair).cap[0]!), `${at}: every cap of a pair still drawn keeps its place in the order across`).toEqual(ordered((pair) => before.get(pair)!.cap[0]!));
   }
   return refused;
 }
@@ -189,26 +216,37 @@ async function onPrompt(window: string, prompt: string, lost: boolean): Promise<
 describe('row O3034, the measure on the other screens: a legend pair is drawn if and only if the app does not refuse its control', () => {
   for (const lost of [false, true]) for (const window of lost ? WINDOWS : KEYED) for (const prompt of Object.keys(PROMPTS)) {
     const where = lost ? `the controller-lost panel over ${prompt}` : prompt;
-    it(`${window}, ${where}: (${lost ? '2' : '1'}) the page that reads only stays there; the pair of RESUME is gone, the rest stands; RESUME takes no press and the ride stands`, async () => {
+    // Row O3076 (the lead's word fr8r209): under a prompt the legend's pair names the prompts' own Cancel, not RESUME:
+    // the Pause itself and the controller-lost panel over any of them lay the pair of RESUME as before.
+    const pairOf = !lost && prompt !== PAUSE ? CANCEL : RESUME;
+    it(`${window}, ${where}: (${lost ? '2' : '1'}) the page that reads only stays there; the pair of ${pairOf === RESUME ? 'RESUME is gone, the rest stands' : 'the prompt\'s Cancel stands with the rest and takes its press'}; RESUME takes no press and the ride stands`, async () => {
       const at = await onPrompt(window, prompt, lost);
       const { core } = at;
       const screen = core.screen();
       const { named, rest, before } = all(core);
-      // CONTROL: the file carries the pair of RESUME and one pair more, and the page that holds the claim draws them.
-      expect(named.map((pair) => pair.key)).toEqual([RESUME]);
+      // CONTROL: the file carries the one pair that names a control and one pair more, and the page that holds the claim draws them.
+      expect(named.map((pair) => pair.key)).toEqual([pairOf]);
       expect(rest.length).toBeGreaterThan(0);
       for (const [pair, was] of before) { expect(was.word.length, `"${words(pair.key)}" is drawn`).toBeGreaterThan(0); expect(was.cap.length, `the cap "${pair.cap.text}" is drawn`).toBeGreaterThan(0); }
       expect(core.shut(RESUME), 'the page that holds the claim is refused no RESUME').toBe(false);
 
       await lose(at);
       expect(core.screen(), 'the page stays where it stood').toEqual(screen);
-      // CONTROL: the app refuses RESUME there, so the rule is asked on its refusing side.
-      expect(holdsRule(core, before, `${window}, ${where}`)).toEqual([RESUME]);
+      // CONTROL: the app refuses RESUME there, so the rule is asked on its refusing side; the prompts' Cancel it does not refuse.
+      expect(core.shut(RESUME), 'the page that reads only is refused RESUME').toBe(true);
+      expect(holdsRule(core, before, `${window}, ${where}`)).toEqual(pairOf === RESUME ? [RESUME] : []);
       const tick = core.state()!.clock.tick;
       expect(core.act(RESUME), 'RESUME takes no press').toBe('none');
       for (let n = 0; n < core.data.stepHz; n += 1) core.step();
       expect(core.state()!.clock.tick, 'the ride of the old page stands').toBe(tick);
       expect(core.state()!.run.pause, 'and is paused still').not.toBeNull();
+      // The pair that stands names a control that takes its press: the prompt goes and the Pause of the old page stands, its ride held.
+      if (pairOf === CANCEL) {
+        expect(core.act(CANCEL), 'the prompt\'s Cancel takes its press').not.toBe('none');
+        core.step();
+        expect(core.screen().id, 'back on the Pause').toBe(PAUSE);
+        expect(core.state()!.clock.tick, 'the ride stands still').toBe(tick);
+      }
     }, RIDES_LOOP_MS);
   }
 

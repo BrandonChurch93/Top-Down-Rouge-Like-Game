@@ -237,8 +237,8 @@ describe('the first giant\'s chest and the show of his death (the lead\'s fb27, 
     expect(new Set(paling.map((s) => s.frames)).size, 'the pictures laid from the fade on').toBe(1);
     expect(paling[0]!.frames, 'the paling picture is the last one laid whole').toBe(whole[whole.length - 1]!.frames);
     expect(paling.every((s, k) => k === 0 || s.strength <= paling[k - 1]!.strength), 'it only pales').toBe(true);
-    // On this ride the knight is not at the chest through the show: the pick hides nothing he is taking here.
-    expect(seen.slice(0, gone).some((s) => s.touched || s.opened || !s.lies), 'the chest is touched or opened while the dead body is listed').toBe(false);
+    // THE RULE, not the old ride's fact (the lead's lb289 (3) of Dec 14, 2026, 5:01 AM MT; his fb28: "The chest of a boss or a war chest is not touched before the step at which the scene first shows it"): no touch and no opening on the steps BEFORE THE FADE, the same steps the two beds below hold; from the fade on the chest is shown and the knight may take it. Until this head the line asked that through the whole show, to the body's end; that was a fact of the old stored ride, written before the wait of fb28 was built, and no rule holds it. The words of the title above and of this file's head that say so ("the knight does not touch the chest through it") are that old ride's and are held no more; lb289 (3) turns no other line.
+    expect(whole.filter((s) => s.touched || s.opened || !s.lies).map((s) => s.step), 'fb28: the steps before the fade, the step the scene first shows the chest, on which the chest is touched, opened or lies no more').toEqual([]);
     // WHAT STAYS UNDER THE PICK: from the fade of the last picture, and when the body is gone, the chest is seen.
     expect(seen.slice(fade).filter((s) => s.lies && !s.chest).map((s) => s.step), 'the steps from the fade on with no chest in the picture').toEqual([]);
     expect(seen.length - gone, 'steps are watched after the body is gone').toBeGreaterThan(0);

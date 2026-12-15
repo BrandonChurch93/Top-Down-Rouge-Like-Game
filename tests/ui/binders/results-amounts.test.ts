@@ -16,12 +16,12 @@ import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { makeCore, WINDOW_NAMES, toDefeat } from '../../app/helpers';
 import { count, each, kids } from '../../../src/ui/bind';
-import { bind as bindResults, goldLines, screens } from '../../../src/ui/binders/results';
+import { WON_FORMS, bind as bindResults, goldLines, screens } from '../../../src/ui/binders/results';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { lineMeasure, needOf, over, widths, wordWidth } from '../../../src/ui/own-words';
 import type { State } from '../../../src/sim/contract/index';
 import { layoutsOf } from '../fit/walk';
-import { composedOf } from './g2-kit';
+import { composedOf, roomOf, wonOf } from './g2-kit';
 
 /** A ride ended by a death (`toDefeat` of tests/app/helpers.ts): a state with its end and its receipt, for the binder. */
 function ended(): { state: State; ui: ReturnType<ReturnType<typeof makeCore>['ui']> } {
@@ -43,6 +43,8 @@ const [X, Y, W, H] = [0, 1, 2, 3] as const;
 /** Less than this of a unit is the arithmetic's own. */
 const NEAR = 1e-6;
 
+/** The strips' forms of the things a ride won (src/ui/binders/results.ts `WON_FORMS`). */
+const STRIPS = Object.values(WON_FORMS).flatMap((by) => Object.values(by).flat());
 /** The family whose lists the rule of the sum lays (src/ui/binders/results.ts, `sumOutside`). */
 const SIDEWAYS = 'sideways_phone';
 const isAmount = (el: LayoutElement): boolean => /^line .* amount$/.test(el.name);
@@ -68,8 +70,10 @@ describe('the results: the amounts of the gold lines', () => {
 
   it('an amount of one to five digits is never wider than its box, in every carried file of Victory and of Defeat; its right edge stands; the line\'s words keep clear of it, their row grown where they ask a line more', () => {
     const { state, ui } = ended();
-    let files = 0, held = 0, drawn = 0, grown = 0;
+    let files = 0, held = 0, drawn = 0, grown = 0, stood = 0;
     const narrow: string[] = [];
+    /** The files, not the sideways phone's, whose lines the binder made as wide as the list beside the sum. */
+    const beside = new Map<string, string>();
     for (const screen of screens) for (const { file, name } of layoutsOf(screen)) {
       const sample = pairs(file.elements);
       if (sample.length === 0) continue;
@@ -81,7 +85,9 @@ describe('the results: the amounts of the gold lines', () => {
         const n = Number(wide === DIGITS[0] ? DIGITS[1] + wide.repeat(digits - 1) : wide.repeat(digits));
         giving(state, n);
         const elements = structuredClone(file.elements);
-        bindResults(elements, { screen, state, ui, file });
+        // A strip's form is bound to a ride that won as many things as it has lines for, as the page lays it (./g2-kit.ts `wonOf`).
+        const won = wonOf(screen, name.slice(0, name.lastIndexOf(`_${file.shape}`)));
+        bindResults(elements, { screen, state, ui: won === null ? ui : ({ ...ui, settled: won } as typeof ui), file });
         const laid = pairs(elements);
         expect(laid.length, name).toBe(sample.length);
         const items = composedOf(file as LayoutFile, elements).items.filter((item) => item.kind === 'text' && item.text === count(n));
@@ -94,11 +100,16 @@ describe('the results: the amounts of the gold lines', () => {
           expect(need, at).not.toBeNull();
           if (over(need!, amount.box![W]!)) narrow.push(`${at}: ${need!.toFixed(2)} units of words in a box of ${amount.box![W]}`);
           held += 1;
-          // The right edge is the file's own: as far from the right edge of its lines as the file has it. (On the
-          // sideways phone, where the sum stands beside the list, the lines are as wide as the list and the
-          // amounts go with their right edge: src/ui/binders/results.ts, `sumOutside`.)
+          // The right edge is the file's own: as far from the right edge of its lines as the file has it. (Where
+          // the sum stands beside the list, the lines are as wide as the list and the amounts go with their right
+          // edge: src/ui/binders/results.ts, `sumOutside`. That is the sideways phone's form, and under the save's
+          // banner the computer's and the iPad's at the larger Text sizes too (row O3042): known by the form,
+          // the lines no longer as wide as the file laid them, and by no window's name.)
           expect(fromRight(lines, amount), at).toBeCloseTo(fromRight(sample[i]!.lines, sample[i]!.amount));
-          if (file.shape !== SIDEWAYS) { const was = sample[i]!.amount.box!; expect(amount.box![X]! + amount.box![W]!, at).toBeCloseTo(was[X]! + was[W]!); }
+          if (file.shape !== SIDEWAYS) {
+            const was = sample[i]!.amount.box!;
+            if (Math.abs(lines.box![W]! - sample[i]!.lines.box![W]!) <= NEAR) { expect(amount.box![X]! + amount.box![W]!, at).toBeCloseTo(was[X]! + was[W]!); stood += 1; } else beside.set(name, name.slice(0, name.lastIndexOf(`_${file.shape}`)));
+          }
           // The words of the line: clear of the amount, and on no more lines than the file gave them.
           expect(label.box![X]! + label.box![W]!, at).toBeLessThanOrEqual(amount.box![X]! + NEAR);
           const [asks, asked] = [needOf(label, file)!, needOf(sample[i]!.label, file)!];
@@ -113,8 +124,14 @@ describe('the results: the amounts of the gold lines', () => {
         }
       }
     }
-    console.log(`gold lines: ${files} files, ${held} amounts laid, ${drawn} composed, ${grown} lines' words on a line more in a row grown for them, ${narrow.length} narrower than their words${narrow.length > 0 ? `; the first: ${narrow.slice(0, 3).join(' | ')}` : ''}`);
+    console.log(`gold lines: ${files} files, ${held} amounts laid, ${drawn} composed, ${grown} lines' words on a line more in a row grown for them, ${narrow.length} narrower than their words${narrow.length > 0 ? `; the first: ${narrow.slice(0, 3).join(' | ')}` : ''}; ${stood} right edges stood where the file has them; ${beside.size} files not of the sideways phone with the sum beside the list: ${[...beside.keys()].join(', ')}`);
     expect(files).toBeGreaterThan(0);
+    expect(stood).toBeGreaterThan(0);
+    // The form is the room's under the save's banner alone: no calm file of the computer, the iPad or the upright phone has it.
+    // And the form is a strip's of the things a ride won (row O1789), where the strip takes the room the banner
+    // takes there: the computer and the iPad at the larger Text sizes, with three things and more (two beside a
+    // weapon revealed).
+    expect([...beside].filter(([, moment]) => roomOf(moment) === null && !STRIPS.includes(moment)).map(([name]) => name)).toEqual([]);
     expect(drawn).toBeGreaterThan(files);
     expect(narrow).toEqual([]);
   });

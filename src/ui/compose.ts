@@ -37,6 +37,14 @@ export type { Piece } from './kit-register';
 /**
  * `clip`: a word or a mark that is kept in a window that cuts (a list, a pane) and reaches past it carries the
  * part of itself inside the window; the painter draws no more of it than that. An item whole in sight has none.
+ * `hid` on a part of the kit that a window cuts: its own words that the window leaves WHOLLY out of sight, as
+ * they were laid, carried with the part (row O3220 of work/OWED.md). Such a word is dropped from the list (`cut`)
+ * and never drawn; but a rule that reads a plate by the words it carries (src/ui/seat.ts `seatTall`: a plate
+ * grown for a further line under its word; src/ui/strip-words.ts `capsOnPlates`: two words alone on a button
+ * are one block) read a cut plate as another plate than the same one whole in sight, and the seat and the words
+ * leapt as the window crossed a line. A word is a part's own where the part is the last thing drawn before it
+ * that holds its middle, as the seat reads a word's plate. A part whole in sight, and one whose words are all
+ * in sight, has none.
  */
 /**
  * An icon that stands beside words (research/round7/compose/SCHEMA.md l.122 to l.124, l.136; compose.py l.1373 to
@@ -113,7 +121,7 @@ const FIT_WHOLE = 'contain';
  * (research/round7/compose/SCHEMA.md l.95, `contain`: "whole, keeps its shape") and the share of black laid over
  * it (l.97, `darken`). The painter draws the file once the kit has it; the item's own plate stands until then.
  */
-export interface Art { address: string; fit: 'contain' | 'cover'; darken: number }
+export interface Art { address: string; fit: 'contain' | 'cover'; darken: number; anchor?: readonly [number, number] }
 
 /**
  * A ground that fades round a middle (a layout's one `radial-gradient`), in device px: the ellipse and its
@@ -160,7 +168,7 @@ export interface Highlit { words: readonly string[]; color: Paint }
 export interface Line { from: { x: number; y: number }; to: { x: number; y: number }; cap: 'butt' | 'round'; dash?: readonly number[] }
 
 export type Item =
-  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; ends?: SoftEnds; line?: Line }
+  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; ends?: SoftEnds; line?: Line; hid?: Item[] }
   | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; /** How many pixels higher than that a word with a tail is set, so the tail clears the foot of its plate's face (src/ui/strip-words.ts `capsOnPlates`, the tail rule). */ lift?: number; /** How many pixels to the right the painter moves a word and the icon beside it, as one group, so that their ink has its middle at the middle of `rect` (src/ui/strip-words.ts `besideInk`). */ across?: number; /** The share of its size a marked word wider than its room is drawn at, as the widths' table gives it (under 1; none where it has room): for the tail rule alone, the painter fits the word itself. */ fit?: number; /** How many pixels higher than the middle of `rect` the painter stands the picture beside a one-line word that is not set by its capitals, so that the picture's middle is on the middle of the word's capitals (src/ui/strip-words.ts `besideRows`). */ iconRise?: number; fade?: Fade; ends?: SoftEnds; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
 
 /**
@@ -192,6 +200,27 @@ export interface Control {
    * work/OWED.md).
    */
   picked?: true;
+  /**
+   * The id of the control a press of this one brings whole into its list: the control of the element its
+   * element names (`LayoutElement.brings`, src/ui/layouts.ts; the Armoury's section chips bring the first tile
+   * of their section). Not there where the element names none, or a name no control of the screen holds.
+   */
+  brings?: string;
+  /**
+   * WHERE THE LIST STANDS FOR WHAT THIS CONTROL BRINGS (the second piece of the Armoury's jump; the screens app
+   * builder's yes of Dec 10, 2026, 3:07 PM MT: "the section's head at the list's top (the end where it is the
+   * last section): the place of an element that is no control worked out in compose.ts"): the list that scrolls
+   * in which the element named stands (`LayoutElement.brings`; a control or not), and the place of it at which
+   * that element stands where the list's first row stands at rest; the list's end where that lies past it. The
+   * first control after the element is kept whole: where the window cannot hold both, the control's foot stands
+   * at the window's foot and the element is cut above (a row cut under its head is worse than a head cut over
+   * its row). The page stands the list there after a press (src/app/inputs/lists.ts `pressedAt`), from above
+   * and from below alike. Not there where the element names none, a name no element of a list that scrolls
+   * holds, or an element outside every such list. tests/ui/control-brings-to.test.ts holds it.
+   * PICK (RULES.md of codex_armoury l.22, "The chips jump the list", names no place): the room a file leaves
+   * over its first row is the room kept over a head. To undo: remove the field and its lines here and in `pressedAt`.
+   */
+  bringsTo?: { list: string; reach: number };
   /**
    * Where a window cuts the control: that window's edge on each side it cuts. The hit rectangle ends there
    * (game-plan/rulings/LR515.md l.17 (f): "A row that the window cuts is pressed only on the part of it that
@@ -488,9 +517,14 @@ const HALF_TURN = 180;
  * eye's stills of the iPad's first road: the chest's plate at the left border pointed INTO the window and the
  * one on the bottom border lay unturned in its upright box; src/ui/edge-marker.ts `place` gives the plate its
  * side's turn, and no part was ever turned here).
- * PICK (research/round7/compose/SCHEMA.md gives `rotate` to any element; R118's pick below turned an icon that
- * stands alone and nothing else): the one part the fault names. `tooltip.pointer` and `path.dash` carry a turn
- * in the committed files too and stay as they were, a row of their own. To undo: empty the list.
+ * SINCE O1280 (the lead's ruling of Dec 5, 2026, 4:22 AM MT) every piece that carries a `rotate` is turned, the
+ * tooltip's pointer and the dashes of a land's way with the rest: the turn is told once for every element where
+ * its items are laid (`tellTurn`, below; tests/ui/turned-pieces.test.ts and turned-groups.test.ts hold it), not by this list.
+ * WHAT THIS LIST STILL SAYS (O2854: the words that stood here said the pointer and the dash "stay as they were",
+ * which the file no longer does): the parts whose BOX is turned back where the turn lays them on their side (a
+ * quarter, three quarters), so that the picture keeps its shape and fills the element's box once turned.
+ * PICK (research/round7/compose/SCHEMA.md gives `rotate` to any element): the one part the fault names. To undo:
+ * empty the list.
  */
 export const TURNING_PARTS: readonly string[] = ['marker.chest'];
 const SWEEP = /^linear-gradient\(\s*(?:(-?[\d.]+)deg\s*,)?(.*)\)$/;
@@ -935,8 +969,8 @@ function scrollBar(box: Rect, over: number, at: number, scale: number, family: F
 
 /** The state of the thing picked of its kind (research/round7/compose/SCHEMA.md l.104: `selected`). */
 const PICKED_STATE = 'selected';
-/** True of a control that is the one picked: it, or a part laid straight in it, carries the state (`Control.picked`). */
-const isPicked = (el: LayoutElement): boolean => el.state === PICKED_STATE || (el.children ?? []).some((kid) => kid.hidden !== true && kid.state === PICKED_STATE);
+/** True of a control that is the one picked: it, or a part laid straight in it, carries the state, or a binder said it of the element (`LayoutElement.picked`; `Control.picked`). */
+const isPicked = (el: LayoutElement): boolean => el.picked === true || el.state === PICKED_STATE || (el.children ?? []).some((kid) => kid.hidden !== true && kid.state === PICKED_STATE);
 
 /** A stretch along one way of a window: where a thing begins and where it ends. */
 interface Span { from: number; to: number }
@@ -1058,6 +1092,16 @@ function plateClear(): number {
 }
 
 /** The parts a layout file names for a bar it draws itself (the pan bar of the sideways phone's World Map). */
+/**
+ * The parts a tip is drawn with: its plate, and the pointer that touches the control it speaks of
+ * (game-plan/rulings/LR508.md l.21 (g): a tip "shows in the `tooltip` part over" its control).
+ */
+const TIP_PLATE = 'tooltip';
+const TIP_POINTER = 'tooltip.pointer';
+/** True where the elements hold a tip outside every window that cuts (a tip a file draws over the page, not as a row of a list). */
+function holdsTip(elements: readonly LayoutElement[]): boolean {
+  return elements.some((el) => el.part === TIP_PLATE || ((el.clip === undefined || el.clip === false) && holdsTip(el.children ?? [])));
+}
 const BAR_TRACK = 'scroll.track';
 const BAR_THUMB = 'scroll.thumb';
 
@@ -1143,6 +1187,7 @@ function carry(item: Item, dx: number, dy: number): void {
   if (item.clip !== undefined) item.clip = moved(item.clip);
   if (item.about !== undefined) item.about = moved(item.about);
   if (item.kind === 'text') return;
+  if (item.hid !== undefined) for (const word of item.hid) carry(word, dx, dy);
   if (item.line !== undefined) item.line = { ...item.line, from: moved(item.line.from), to: moved(item.line.to) };
   if (item.well !== undefined) item.well = { ...item.well, rect: moved(item.well.rect) };
   if (item.glow !== undefined) item.glow = { ...item.glow, centre: moved(item.glow.centre), ...(item.glow.hold === undefined ? {} : { hold: { ...item.glow.hold, centre: moved(item.glow.hold.centre) } }) };
@@ -1204,13 +1249,27 @@ function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): vo
   // the two lengths in the two places below that ask this.
   const lost = (r: Rect, top: number, bottom: number, left: number, right: number): boolean => r.height - (bottom - top) > HAIR || r.width - (right - left) > HAIR;
   const kept: Item[] = [];
+  // THE WORDS OF A CUT PART THAT THE WINDOW HIDES (`hid`, row O3220): every thing of the window that is no word, in the order drawn, each with its box as it
+  // came; a word that is dropped whole is told to the last of them that holds its middle, where that is a part of the kit that stays.
+  const things: { item: Item; rect: Rect }[] = [];
+  const hidden = (word: Item): void => {
+    if (word.kind !== 'text') return;
+    const [midX, midY] = [word.rect.x + word.rect.width / 2, word.rect.y + word.rect.height / 2];
+    for (let i = things.length - 1; i >= 0; i -= 1) {
+      const { item: on, rect } = things[i]!;
+      if (!(midX >= rect.x && midX <= rect.x + rect.width && midY >= rect.y && midY <= rect.y + rect.height)) continue;
+      if (on.kind === 'rect' && on.piece !== undefined && kept.includes(on)) on.hid = [...(on.hid ?? []), word];
+      return;
+    }
+  };
   for (const item of items.splice(from)) {
     const r = item.rect;
+    if (item.kind !== 'text') things.push({ item, rect: r });
     const top = y ? Math.max(r.y, box.y) : r.y;
     const bottom = y ? Math.min(r.y + r.height, box.y + box.height) : r.y + r.height;
     const left = x ? Math.max(r.x, box.x) : r.x;
     const right = x ? Math.min(r.x + r.width, box.x + box.width) : r.x + r.width;
-    if (bottom <= top || right <= left) continue;
+    if (bottom <= top || right <= left) { hidden(item); continue; }
     // A plain plate with no edge of its own is the same picture cut or shrunk: it is cut to the window. One with a
     // border or rounded corners is not (shrunk, its border is drawn along the cut and half across it, and the
     // plate looks closed where it is only cut: work/OWED.md O876): it keeps its box and carries the part in sight
@@ -1252,7 +1311,7 @@ function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): vo
     // the part in sight goes with it, inside any window that cut it before.
     if (lost(r, top, bottom, left, right)) {
       const seen = sight(item.clip ?? r, box, y, x);
-      if (seen === null) continue;
+      if (seen === null) { hidden(item); continue; }
       item.clip = seen;
     }
     kept.push(item);
@@ -1314,6 +1373,9 @@ function softEnds(items: readonly Item[], from: number, skip: ReadonlySet<Item>,
   }
   return { rect: box, unit, top, bottom };
 }
+
+/** No bar: what `softEnds` skips where the things asked of are none of a list's bar (a tip that rides with its list). */
+const NO_BAR: ReadonlySet<Item> = new Set();
 
 /** A part reaches a pixel or more out of the box it belongs to, and lies on it. */
 function crosses(part: Rect, box: Rect): boolean {
@@ -1455,8 +1517,18 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
   const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; across?: { list: string; reach: number }; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];
   const scrolls: Scroll[] = [];
+  /** Every element as it is walked: where its top stands before any list moved it, and how many controls were found before it (`Control.bringsTo`). */
+  const stood: { el: LayoutElement; y: number; next: number }[] = [];
+  /** The place of each element of a list that scrolls, by its name, the first of a name (`Control.bringsTo`). */
+  const tops = new Map<string, { list: string; reach: number }>();
   /** The windows that move by their file's own word (`content_h`, `content_w`), the first of each length: its name, its way, its length in the file's units and in pixels, its scale. */
   const moved: { name: string; axis: 'x' | 'y'; units: number; scale: number; over: number }[] = [];
+  /**
+   * The lists that scroll, each with its window and how far its rows stand from where the FILE drew what lies
+   * over them (`tipRides`): the file's own place of the list (`LayoutElement.scroll`, never past the list's end)
+   * less the page's, in pixels.
+   */
+  const rides: { rect: Rect; by: number; unit: number; soft: boolean }[] = [];
   /** The track of a bar the file draws itself, where one was laid (the pan bar of a window that pans). */
   let panTrack: Rect | null = null;
   const ref = referenceSize(lay.family);
@@ -1598,6 +1670,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     const a = alpha * (el.opacity ?? 1) / (above.grey && !labelled ? 2 : 1);
     let mine: (typeof found)[number] | null = null;
     let own: Piece | null = null;
+    stood.push({ el, y: rect.y, next: found.length });
 
     if (el.dim !== undefined && el.dim !== false) {
       // The chest's show stands on its own ground (`CHEST_GROUND`): a file of the chest's screen that says live
@@ -1633,7 +1706,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
       const pt = scale * unitsPerPt(lay.family);
       const flip = el.flip === 'h' || el.flip === 'v' ? el.flip : null;
       let art: Art | null = null;
-      const piece: Piece | null = part === undefined ? null : { part, ...(state !== undefined ? { state } : {}), pt, unit: scale, ...(el.slice_pt !== undefined ? { slice_pt: el.slice_pt } : {}), ...(el.floor !== undefined ? { floor: el.floor } : {}) };
+      const piece: Piece | null = part === undefined ? null : { part, ...(state !== undefined ? { state } : {}), pt, unit: scale, ...(el.slice_pt !== undefined ? { slice_pt: el.slice_pt } : {}), ...(el.floor !== undefined ? { floor: el.floor } : {}), ...(el.wears !== undefined ? { wears: el.wears } : {}) };
       own = piece;
       if (stoodIn !== undefined) {
         // The piece alone, with no stand-in face and no rim under it: a clear face holds its place until the kit
@@ -1665,9 +1738,9 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
           fill = { ...FACE.dark, alpha: 0 };
         }
       }
-      // A turning part (TURNING_PARTS) is told its turn, as an icon is, and the painter draws it turned about its
-      // box's middle; where the turn lays it on its side (a quarter, three quarters) the box it is given is the
-      // element's own turned back, so the picture keeps its shape and fills the element's box once turned.
+      // A turning part (TURNING_PARTS) that its turn lays on its side (a quarter, three quarters) is given the
+      // element's own box turned back, so the picture keeps its shape and fills the element's box once turned.
+      // The turn itself is told below, as every piece's is (`tellTurn`), and the painter draws about the box's middle.
       const turnBy = part !== undefined && TURNING_PARTS.includes(part) && el.rotate !== undefined && el.rotate % (HALF_TURN + HALF_TURN) !== 0 ? el.rotate : null;
       const onSide = turnBy !== null && turnBy % HALF_TURN !== 0 && (turnBy + turnBy) % HALF_TURN === 0;
       const laidIn: Rect = onSide ? { x: rect.x + (rect.width - rect.height) / 2, y: rect.y + (rect.height - rect.width) / 2, width: rect.height, height: rect.width } : rect;
@@ -1697,7 +1770,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
         // A line is its stroke alone, from its first point to its second where its box stands (lineOf).
         const here = (at: [number, number]): { x: number; y: number } => ({ x: rect.x + (at[0] - bx) * scale, y: rect.y + (at[1] - by) * scale });
         const line: Line | null = drawnLine === null ? null : { from: here(drawnLine.from), to: here(drawnLine.to), cap: drawnLine.cap, ...(drawnLine.dash !== null ? { dash: drawnLine.dash.map((d) => d * scale) } : {}) };
-        items.push({ kind: shape, rect: laidIn, fill: shape === 'ring' || line !== null ? null : fill, stroke: shape === 'ring' || line !== null ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, ...(line !== null ? { line } : {}), alpha: dimmed ? a / 2 : a, ...(turnBy !== null ? { turn: turnBy } : {}), ...(piece !== null ? { piece } : {}), ...(art !== null && shape === 'rect' ? { art } : {}), ...(glow !== null ? { glow } : {}), ...(wash !== null ? { wash } : {}), ...(piece !== null && flip !== null ? { flip } : {}), ...(piece !== null && el.well === true && above.piece !== null && within !== null ? { well: { piece: above.piece, rect: { ...within } } } : {}) });
+        items.push({ kind: shape, rect: laidIn, fill: shape === 'ring' || line !== null ? null : fill, stroke: shape === 'ring' || line !== null ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, ...(line !== null ? { line } : {}), alpha: dimmed ? a / 2 : a, ...(turnBy !== null ? { turn: turnBy } : {}), ...(piece !== null ? { piece } : {}), ...(art !== null && shape === 'rect' ? { art } : {}), ...(glow !== null ? { glow } : {}), ...(wash !== null ? { wash } : {}), ...(piece !== null && flip !== null ? { flip } : {}), ...((piece !== null || art !== null) && el.well === true && above.piece !== null && within !== null ? { well: { piece: above.piece, rect: { ...within } } } : {}) });
         if (plain && shape === 'rect') plainFaces.add(items[items.length - 1]!);
         if (named !== undefined && part !== named) stoodAs.set(items[items.length - 1]!, named);
       }
@@ -1846,6 +1919,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     }
     const from = items.length;
     const foundFrom = found.length;
+    const stoodFrom = stood.length;
     const dim = state !== undefined && DIM_STATES.includes(state);
     const dead = dim ? deadInk(state) : null;
     // The sample hits of a made-up field are never drawn (`SAMPLE_HIT`).
@@ -1872,6 +1946,7 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
         if (bar !== null) items.push(...bar.items);
         listBar = new Set(bar?.items ?? []);
         scrolls.push({ name: el.name, rect, over, at, ...(bar === null ? {} : { bar: bar.track, thumb: bar.thumb }) });
+        rides.push({ rect, by: Math.min(over, Math.max(0, (el.scroll ?? 0) * scale)) - at, unit: scale, soft: !banded.has(el) });
         // A control of the list (of the innermost list that scrolls): where the list must stand for it to be whole
         // in the window, its top at the window's top where it is taller than the window or lies above it.
         for (let i = foundFrom; i < found.length; i++) {
@@ -1883,6 +1958,25 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
           const to = above > 0 || f.drawn.height > rect.height ? at - above : below > 0 ? at + below : at;
           const reach = Math.min(over, Math.max(0, to));
           if (reach !== at) f.reach = reach;
+        }
+        // WHERE THE LIST STANDS FOR AN ELEMENT OF IT (`Control.bringsTo`): its top where the list's first row
+        // stands at rest; the first control after it whole (its foot no lower than the window's, its top no
+        // higher); the list's end where that lies past it. Counted from where the rows stood before the list moved.
+        // The first row's top is the least top of the list's own controls (its rows); a list of no control is
+        // measured by the least top of what it holds.
+        let firstTop = Infinity;
+        for (let i = foundFrom; i < found.length; i++) if (found[i]!.list === el.name) firstTop = Math.min(firstTop, found[i]!.drawn.y + at);
+        if (firstTop === Infinity) for (let i = stoodFrom; i < stood.length; i++) firstTop = Math.min(firstTop, stood[i]!.y);
+        for (let i = stoodFrom; i < stood.length; i++) {
+          const s = stood[i]!;
+          if (tops.has(s.el.name)) continue;
+          let to = s.y - firstTop;
+          const next = s.next >= foundFrom ? found[s.next] : undefined;
+          if (next !== undefined && next.list === el.name) {
+            const y = next.drawn.y + at;
+            to = Math.min(y - rect.y, Math.max(to, y + next.drawn.height - (rect.y + rect.height)));
+          }
+          tops.set(s.el.name, { list: el.name, reach: Math.min(over, Math.max(0, to)) });
         }
       }
     }
@@ -2022,7 +2116,51 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
     if (depth !== null) depth.to = items.length;
   }
 
-  for (const el of file.elements) if (!spentFade(el, file.elements)) walk(el, { x: 0, y: 0 }, lay.pxPerUnit, 1, true);
+  /**
+   * A TIP RIDES WITH ITS LIST (the keeper's row O2943; the lead's sa101 (1) of Dec 11, 2026; game-plan/rulings/
+   * LR508.md l.21 (g): the tip "shows in the `tooltip` part over Export"; l.23 (h): "a tip never lies on a control
+   * other than the one it speaks of"). A carried file draws such a tip OUTSIDE the list, over the page, for the
+   * list standing where the file's own word says (`scroll`: the place at which the control it speaks of is whole;
+   * src/ui/layouts.ts). That word is read nowhere else, as the thumb of a pan bar is laid again from its track's
+   * start (row O1566): so wherever the page's list stood elsewhere the tip stayed where it was drawn and the rows
+   * moved under it: after a press the page brings the control pressed whole into view, the keys' focus moves the
+   * list to the control it comes to (src/app/game.ts `showScreen`), and the tip of the save code copied lay on
+   * Import, Delete and Credits (floor reader 3's tests/app/export-tip-on-no-control.test.ts, 4 of 25).
+   * THE RULE: an element at the file's top that holds a tip outside every window that cuts, whose POINTER stands
+   * in the window of a list that scrolls, is laid again by that list's place: moved as far as the rows stand
+   * from where the file drew it, and cut as a thing of the list, by the window widened to hold the tip as the
+   * file drew it (so the tip is drawn whole at the file's own place, where a file lets it reach past the
+   * window's edge, and never reaches further out than the file let it). A tip with no pointer, or whose
+   * pointer stands in no such window, stays as drawn.
+   * ITS SOFT END (tests/ui/list-fade.test.ts, red on 5ed8cb02 by 12 lines of the sideways phone's Save group): where
+   * the list's OWN edge cuts the tip so carried (the side on which the file did not let it reach past the
+   * window), the tip is told that edge's soft end by the list's own window and unit, as a row of the list is
+   * (`softEnds`); a list whose file lays a band of its own is told none (`banded`).
+   * NOT BUILT: a tip laid before its list in the file (none of the carried files; a list is known once walked).
+   * To undo: this function's call out.
+   */
+  function tipRides(el: LayoutElement, from: number): void {
+    if (rides.length === 0 || !holdsTip([el])) return;
+    const pointer = items.slice(from).find((item) => item.kind !== 'text' && item.piece?.part === TIP_POINTER);
+    if (pointer === undefined) return;
+    const inWindow = (r: Rect, box: Rect): boolean => r.x < box.x + box.width && box.x < r.x + r.width && r.y < box.y + box.height && box.y < r.y + r.height;
+    const list = rides.find((ride) => inWindow(pointer.rect, ride.rect));
+    if (list === undefined || list.by === 0) return;
+    let top = list.rect.y, foot = list.rect.y + list.rect.height;
+    for (let i = from; i < items.length; i++) { top = Math.min(top, items[i]!.rect.y); foot = Math.max(foot, items[i]!.rect.y + items[i]!.rect.height); }
+    for (let i = from; i < items.length; i++) carry(items[i]!, 0, list.by);
+    const own = list.soft ? softEnds(items, from, NO_BAR, list.rect, list.unit) : null;
+    const ends = own === null ? null : { ...own, top: own.top && top >= list.rect.y, bottom: own.bottom && foot <= list.rect.y + list.rect.height };
+    cut(items, from, { x: list.rect.x, y: top, width: list.rect.width, height: foot - top }, true, false);
+    if (ends !== null && (ends.top || ends.bottom)) for (let i = from; i < items.length; i++) items[i]!.ends ??= ends;
+  }
+
+  for (const el of file.elements) {
+    if (spentFade(el, file.elements)) continue;
+    const from = items.length;
+    walk(el, { x: 0, y: 0 }, lay.pxPerUnit, 1, true);
+    tipRides(el, from);
+  }
   // What waited for a depth no element named: last of all.
   meet(null);
   readFaces(items, plainFaces);
@@ -2045,6 +2183,8 @@ export function compose(carried: LayoutFile, lay: WindowLayout, options: Compose
   const controls = found.map((f, i): Control => ({
     id: f.id, name: f.el.name, drawn: f.drawn, hit: reached[i] ? ended(hits[h++]!, f.stop) : f.drawn, enabled: live[i]!, over: f.over, aside: ASIDE_ROLES.includes(f.el.role ?? ''), role: f.el.role ?? '', unseen: f.cut,
     ...(isPicked(f.el) ? { picked: true as const } : {}),
+    ...(f.el.brings === undefined || found.every((to) => to.el.name !== f.el.brings) ? {} : { brings: found.find((to) => to.el.name === f.el.brings)!.id }),
+    ...(f.el.brings === undefined || !tops.has(f.el.brings) ? {} : { bringsTo: { ...tops.get(f.el.brings)! } }),
     ...(f.list === undefined ? {} : { list: f.list }), ...(f.reach === undefined ? {} : { reach: f.reach }), ...(f.across === undefined ? {} : { across: f.across }), ...(reached[i] && f.stop !== undefined ? { stop: f.stop } : {}),
   }));
   // Of the words marked for their capitals, the mark stays on a word alone in the middle of a plate of the kit

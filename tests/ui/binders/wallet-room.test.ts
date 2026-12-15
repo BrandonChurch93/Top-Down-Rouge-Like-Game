@@ -15,14 +15,15 @@
 // typed: the amounts are the test's own digits, the widest of the face, and the wallet's most is read by name.
 // The same of the size and the edge is held on every binder of the second helper's that lays a wallet, with
 // the view its road makes of an account that keeps the most a wallet keeps.
+// THE UPRIGHT PHONE (the keeper's row O3360, the lead's kp90 of Dec 12, 2026: "RULING 62 IS DRAWN for the
+// upright phone alone ...: where the title and the wallets pill do not hold one line, the pill takes a line of
+// its own under the header"; research/round7/compose/look/upgrades/RULES.md l.103, ruling 62): a pill grown to
+// the left met the header's title there, where the title is wider than what is left between Back and the pill
+// (Upgrades from four digits of gold: the Store's and the Stable's titles are shorter). It is held with the
+// rest now: on the upright phone the grown pill meets nothing it did not meet as composed.
 // OWED, and held as an expected fail so the day it is cured is seen: a pill grown to the left meets
-//   the header's title on the upright phone, where the title is wider than what is left between Back and the
-//   pill (Upgrades: the Store's and the Stable's titles are shorter). The carried files answer it by a smaller
-//   title (the KNOWN fault of research/round7/compose/look/upgrades/RULES.md l.180); the record's own answer
-//   is ruling 62 (RULES.md l.103: "where a head and what stands beside it do not hold one line, what stands
-//   beside it takes a line of its own"), a PROPOSAL not drawn and not built;
 //   Main's lettering on the sideways phone, in the moments where a banner stands over a ride saved (the
-//   lettering is the stand-in of a painting owed).
+//   lettering is the stand-in of a painting owed; the row waits on Main's painting with the look sample).
 import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { levels, settingNumber } from '../../../src/data/index';
@@ -120,9 +121,8 @@ const walletsOf = (elements: LayoutElement[]): LayoutElement[] => [...each(eleme
 const wordsOf = (file: LayoutFile, elements: LayoutElement[], said: string): Word[] =>
   composedOf(file, elements, hook).items.filter((item): item is Word => item.kind === 'text' && item.text === said && item.icon !== undefined);
 
-/** The two places where a grown pill meets what stands beside it (OWED: the head of this file): the header's title on the upright phone, Main's lettering on the sideways phone. */
+/** The one place where a grown pill meets what stands beside it (OWED: the head of this file): Main's lettering on the sideways phone. */
 const OWED: readonly { family: (typeof FAMILIES)[number]; on: string }[] = [
-  { family: FAMILIES.find((family) => family.startsWith('upright'))!, on: TITLE },
   { family: FAMILIES.find((family) => family.startsWith('sideways'))!, on: 'lettering word' },
 ];
 interface Walk { files: number; held: number; narrow: string[]; tally: Record<string, number>; moved: string[]; meets: { at: string; family: string; on: string; digits: number }[] }
@@ -197,15 +197,16 @@ describe('the wallet: the gold in its pill', () => {
     expect(moved).toEqual([]);
     expect(narrow).toEqual([]);
   });
-  it('the grown pill meets no word and no control it did not meet as composed, but for the header\'s title on the upright phone and Main\'s lettering on the sideways phone', () => {
+  it('the grown pill meets no word and no control it did not meet as composed, but for Main\'s lettering on the sideways phone', () => {
     const { meets } = walk();
     const [known, other] = [meets.filter(owed), meets.filter((meet) => !owed(meet))];
     const least: Record<string, number> = {};
     for (const meet of known) { const k = `${meet.at.split('/')[0]} ${meet.family} ${meet.on}`; least[k] = Math.min(least[k] ?? meet.digits, meet.digits); }
-    console.log(`wallets: ${meets.length} meet a word or a control: ${known.length} in the two places owed (the fewest digits: ${Object.entries(least).map(([k, n]) => `${k}: ${n}`).join(', ')}), ${other.length} elsewhere${other.length > 0 ? `; the first: ${other.slice(0, 4).map((meet) => meet.at).join(' | ')}` : ''}`);
+    console.log(`wallets: ${meets.length} meet a word or a control: ${known.length} in the one place owed (the fewest digits: ${Object.entries(least).map(([k, n]) => `${k}: ${n}`).join(', ')}), ${other.length} elsewhere${other.length > 0 ? `; the first: ${other.slice(0, 4).map((meet) => meet.at).join(' | ')}` : ''}`);
+    if (other.length > 0) { const first: Record<string, number> = {}; for (const meet of other) { const k = `${meet.at.split('/')[0]} ${meet.family} ${meet.on}`; first[k] = Math.min(first[k] ?? meet.digits, meet.digits); } console.log(`wallets: met elsewhere from the fewest digits: ${Object.entries(first).map(([k, n]) => `${k}: ${n}`).join(', ')}`); }
     expect(other.map((meet) => meet.at)).toEqual([]);
   });
-  // OWED (the head of this file): the day the two places are cured this turns, and the test above takes its place.
+  // OWED (the head of this file): the day the place is cured this turns, and the test above takes its place.
   it.fails('OWED: the grown pill meets no word and no control at all', () => {
     expect(walk().meets.map((meet) => meet.at)).toEqual([]);
   });

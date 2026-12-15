@@ -1,7 +1,8 @@
 // The binder of Pause (both tabs) and of its three prompts. See src/ui/bind.ts for a binder's shape.
 import { partnerLine } from '../card-lines';
+import { chestLuckShift } from '../../sim/chests/index';
 import type { Slot, State } from '../../sim/contract/index';
-import { NO_VALUE, bindHud, byKey, clockText, count, each, find, healthVars, kids, named, setPips, setText, setVars } from '../bind';
+import { NO_VALUE, bindHud, byKey, clockText, coins, count, each, find, healthVars, kids, named, setPips, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
 import type { RunUi } from '../flow';
 import { showItem, shownItem } from '../item-art';
@@ -14,6 +15,7 @@ import { nameOf, words } from '../words';
 import { layClear } from './g2/prompt-clear';
 import { layPromptLines } from './g2/prompt-lines';
 import { layCells, layLines, topIn } from './g2/row-lines';
+import { toldRoom } from './g2/told-room';
 import { STAT_PLATE } from '../strip-words';
 
 export const screens = ['pause', 'leave_prompt', 'end_run_confirm', 'restart_confirm'] as const;
@@ -23,7 +25,7 @@ function statValues(state: State): Record<string, string> {
   const c = state.charges;
   return {
     'run.pause.stat_time': clockText(state.clock.wave),
-    'run.pause.stat_gold': count(state.gold.collected),
+    'run.pause.stat_gold': coins(state.gold.collected),
     'run.pause.stat_hits': count(state.stats.hitsTaken),
     'run.pause.stat_kills': count(state.stats.kills),
     'run.pause.stat_health': words('run.hud.health', healthVars(state.rider)),
@@ -45,6 +47,8 @@ function statNumbers(state: State): Record<string, number> {
     'run.pause.stat_area': d.areaMult,
     'run.pause.stat_attack_rate': d.attackRateMult,
     'run.pause.stat_crit': d.critChancePct,
+    // Row O3227 (game-plan/SCREENS-run.md l.765, "Chest luck bonus (percentage-point shift from eligible one-item rolls ...)"): the points the build moves at a chest's drop, by the chests' own rule.
+    'run.pause.stat_chest_luck': chestLuckShift(state),
     'run.pause.stat_pickup': d.pickupRadius,
   };
 }
@@ -57,9 +61,14 @@ export function writtenLike(sample: unknown, value: number): string | null {
   return `${value.toFixed(decimals)}${m[3] ?? ''}`;
 }
 
-function bindStats(elements: LayoutElement[], state: State): void {
+/** The label of the chest luck's row: the one row of the stats whose figure grows by a digit and more with the build (see `bindStats`). */
+const KEY_LUCK = 'run.pause.stat_chest_luck';
+
+function bindStats(elements: LayoutElement[], state: State, file: LayoutFile): void {
   const values = statValues(state);
   const numbers = statNumbers(state);
+  /** The label and the value of the chest luck's row, as bound. */
+  const luck: LayoutElement[] = [];
   const walk = (list: LayoutElement[]): void => {
     list.forEach((el, i) => {
       if (el.text_key !== undefined && el.text_key.startsWith('run.pause.stat_') && el.text_key !== 'run.pause.stat_value' && / label$/.test(el.name)) {
@@ -67,14 +76,23 @@ function bindStats(elements: LayoutElement[], state: State): void {
         if (value !== undefined && value.name.replace(/ value$/, '') === el.name.replace(/ label$/, '')) {
           const n = numbers[el.text_key];
           const written = n === undefined ? null : writtenLike(value.vars?.['stat_value'] ?? value.text, n);
-          // A stat the state does not hold (chest luck) shows the dash.
+          // A stat the state does not hold shows the dash.
           setText(value, written ?? values[el.text_key] ?? NO_VALUE);
+          if (el.text_key === KEY_LUCK) luck.push(el, value);
         }
       }
       if (el.children) walk(el.children);
     });
   };
   walk(elements);
+  // THE CHEST LUCK'S ROW AS HIGH AS ITS OWN WORDS (row O3227): the files compose the row for a build that moves
+  // no point ("0 percentage points"); a build that moves ten points and more writes a figure of a digit more,
+  // which takes a line more in six of the twelve files (tests/ui/binders/pause-chest-luck-row.test.ts). The
+  // row then grows by that line, its label with its value, and the rows under it move down: the list scrolls
+  // (./../own-words.ts `growOwnWords`, as the rows of the Build grow). Before the table of widths has come the
+  // row stands as the file lays it; the app lays the screen again when it has. No other row of the stats is
+  // grown here: their figures are as long as the files' samples.
+  if (luck.length > 0) growOwnWords(elements, file, (el) => luck.includes(el));
 }
 
 /** The places of a box's top and height in its four lengths (src/ui/layouts/SCHEMA.md), and the two halves of a length. */
@@ -132,7 +150,11 @@ function bindBuildList(elements: LayoutElement[], state: State, file: LayoutFile
     for (const k of kids(row)) {
       // The pattern's room is taken as what its own words need: a room the file left over its sample's words closes too.
       if ((/ name$/.test(k.name) || / partner$/.test(k.name)) && k.box !== undefined && needOf(k, file) !== null) composed.set(k, { lines: k.lines ?? [k].length, height: k.box[ROW_TALL]! });
-      if (/ name$/.test(k.name)) setText(k, nameOf(slot.item));
+      // THE NAME IS THE SHOWN THING'S (row O3236; game-plan/LEAD-RULINGS.md LR498 (2): "A final form's row reads
+      // its name, then `Evolved` ... or `Fused`"): an evolved weapon keeps its base weapon's id in its slot and
+      // tells the form (src/sim/weapons/recipes.ts `makeRecipe`), so its name is asked of the same id as its
+      // picture above (`shownItem`: the final form's); a fusion's slot holds the fusion's own id.
+      if (/ name$/.test(k.name)) setText(k, nameOf(shownItem(slot)));
       else if (k.text_key === 'run.pause.item_rank') {
         if (slot.form === 'evolved') { k.text_key = 'run.pause.item_evolved'; delete k.vars; }
         else if (slot.form === 'fusion') { k.text_key = 'run.pause.item_fused'; delete k.vars; }
@@ -151,6 +173,10 @@ function bindBuildList(elements: LayoutElement[], state: State, file: LayoutFile
   list.children = [...kids(list).filter((r) => !r.name.startsWith('row ')), ...made];
   for (const k of gone) { composed.delete(k); closeRoom(elements, k); }
   growOwnWords(elements, file, (el) => composed.has(el), composed);
+  // A BOX OF OWN WORDS IS AS HIGH AS THE LINES THE PAGE DRAWS (row O3253; ./g2/told-room.ts, with its PICK; tests/ui/
+  // binders/pause-name-told.test.ts): `growOwnWords` counts the lines a browser makes of the words, the page draws
+  // the breaker's; where the two stand apart (the evolved censer's name on the computer) the row stood a line too high.
+  for (const row of made) for (const k of kids(row)) if (composed.has(k)) toldRoom(row, k, file);
   // The rows one under the other again by their own heights: none lower than its picture between the row's pads.
   top = first.box[ROW_TOP]!;
   for (const row of made) {
@@ -261,13 +287,13 @@ function statLines(elements: LayoutElement[], file: LayoutFile): void {
 }
 
 function bindPause(elements: LayoutElement[], state: State, file: LayoutFile): void {
-  bindStats(elements, state);
+  bindStats(elements, state, file);
   statLines(elements, file);
   bindBuildList(elements, state, file);
 }
 
 function bindPrompt(elements: LayoutElement[], state: State, ui: RunUi): void {
-  const amount = count((ui as RunUi & { endKeeps?: number }).endKeeps ?? state.gold.collected);
+  const amount = coins((ui as RunUi & { endKeeps?: number }).endKeeps ?? state.gold.collected);
   for (const key of ['run.pause.leave_end_desc', 'run.pause.restart_desc', 'run.pause.restart_kept']) setVars(elements, key, { amount });
   // Save and leave is live where the app says the ride can be saved and left (the lead's sb11 of Dec 10, 2026, OWED O1360; exact-rules l.103, G6); on every other ride it shows dim and leads nowhere (the manager's ruling O10).
   if ((ui as RunUi & { leaveSaves?: boolean }).leaveSaves !== true) for (const el of byKey(elements, 'run.pause.leave_save_btn')) el.off = true;

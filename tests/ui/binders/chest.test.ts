@@ -11,7 +11,7 @@ import { RELIC_IDS } from '../../../src/sim/cards/pool';
 import { levelId, parseLevelId } from '../../../src/sim/contract/index';
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { Ctx, DataId, Modules, Recipe, RunStart, Sim, State } from '../../../src/sim/index';
-import { count, each } from '../../../src/ui/bind';
+import { coins, each } from '../../../src/ui/bind';
 import { REDRAW_DIM_NONE, REDRAW_DIM_USED, bind, chestOf, redrawDim, rewardRows, screens } from '../../../src/ui/binders/chest';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi, runScreen } from '../../../src/ui/flow';
@@ -153,7 +153,7 @@ describe('the binder of the chest', () => {
     const before = sim.state.gold.collected;
     sim.step([{ type: 'prompt', prompt: 'chestCollect' }]);
     expect(sim.state.run.overlay).toBeNull();
-    expect([...amounts]).toEqual([count(sim.state.gold.collected - before)]);
+    expect([...amounts]).toEqual([coins(sim.state.gold.collected - before)]);
     expect(sim.state.gold.collected - before).toBeGreaterThan(sim.state.field.chests[0]!.baseGold);
     const after = items.map((item) => [relicName(item), words('run.chest.rank_change', { from: carried.get(item)!, to: sim.state.build.relics.find((s) => s.item === item)!.rank })].sort());
     expect(after).toEqual(want);
@@ -170,7 +170,7 @@ describe('the binder of the chest', () => {
     const lines = sim.state.gold.lines;
     const want = [
       [relicName(THREE[0]!), words('run.chest.rank_change', { from: CAP - FIRST, to: CAP })].sort(),
-      [words('run.chest.overflow', { amount: count(lines['chest_overflow_gold']!) })],
+      [words('run.chest.overflow', { amount: coins(lines['chest_overflow_gold']!) })],
     ];
     // The flow gives the composed file of the overflow: the item's row as a card, the gold paid as the note under the cards.
     expect(runScreen(chestState, freshRunUi()).moment).toBe('chest_overflow');
@@ -178,7 +178,7 @@ describe('the binder of the chest', () => {
       expect(rowsShown(bound)).toEqual(want.slice(0, FIRST));
       expect(byKey(bound, 'run.chest.overflow').map(shown)).toEqual(want[FIRST]);
       // The gold block is the whole of what Collect credits: the chest's line and the overflow's (the composed chest_overflow).
-      expect(byKey(bound, 'run.chest.gold').map(shown)).toEqual([words('run.chest.gold', { amount: count(lines['chest_gold']! + lines['chest_overflow_gold']!) })]);
+      expect(byKey(bound, 'run.chest.gold').map(shown)).toEqual([words('run.chest.gold', { amount: coins(lines['chest_gold']! + lines['chest_overflow_gold']!) })]);
     }
   });
 

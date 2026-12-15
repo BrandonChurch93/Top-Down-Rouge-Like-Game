@@ -64,6 +64,69 @@
       "file": "trim/badge.iron.png",
       "sha256": "7d208433265bc00f0cbac9e0a4a02520db87d2e594ef89420ea13ea6feaa3344"
     },
+    "kit/banner.save.png": {
+      "of": "assets-src/ui-kit/original/redraw/banner.save.plate.png",
+      "of_sha256": "ab3f3ccfa1d2c8a3f2c23a4fa325fc2a7be129781e47d3953623a30e531ba5e0",
+      "from": [
+        1337,
+        285
+      ],
+      "scale": 1.4742199008972812,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "main_menu/cannot_save_not_approved_upright_phone_t150",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          30
+        ],
+        [
+          1307,
+          94
+        ],
+        [
+          1337,
+          124
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          285,
+          285
+        ]
+      ],
+      "size": [
+        124,
+        285
+      ],
+      "short": 64,
+      "rows": {
+        "banner.save": {
+          "caps": [
+            30,
+            30
+          ],
+          "clear_from": [
+            14,
+            14
+          ],
+          "run": 64
+        }
+      },
+      "file": "trim/banner.save.png",
+      "sha256": "a44e7ed807e38e355941a3e856e59528103e48a3b1935ad027d301f87234f61d"
+    },
     "kit/bar.boss.notch.webp": {
       "of": "assets-src/ui-kit/original/bar.boss.notch.notch.webp",
       "of_sha256": "503504c952b72ea18633496b160af26ecca9b890bc820622455e5f4d43ed4d0e",
@@ -152,6 +215,68 @@
       "file": "trim/bar.boss.twin.png",
       "sha256": "8a24ea73bc47f8edfb86be017d4bfb38c318ab88a57a7c1d71670992c39ea984"
     },
+    "kit/button.danger.c.t1.webp": {
+      "of": "assets-src/ui-kit/original/redraw/button.danger.plate_c_t1.webp",
+      "of_sha256": "221c702ec2537985cf1495fef69a78d19a7bc0d2c343eb46001fb096e00cae4c",
+      "from": [
+        1589,
+        300
+      ],
+      "scale": 0.6091666666666666,
+      "widest": {
+        "window": "2752 x 2064",
+        "layout": "delete_save/step2_ipad",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          150,
+          92
+        ],
+        [
+          1439,
+          879
+        ],
+        [
+          1589,
+          971
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          300,
+          183
+        ]
+      ],
+      "size": [
+        971,
+        183
+      ],
+      "rows": {
+        "button.danger.c.t1": {
+          "caps": [
+            92,
+            92
+          ],
+          "clear_from": [
+            64,
+            64
+          ],
+          "run": 787
+        }
+      },
+      "file": "trim/button.danger.c.t1.webp",
+      "sha256": "6fb021a88675f9dfac53ccefa74a469938fe452b30cb5d63d180b3f6fe6f3e56"
+    },
     "kit/button.disabled.run970.webp": {
       "of": "assets-src/ui-kit/narrow/button.disabled.run970_t2.webp",
       "of_sha256": "27f36dfd3fa27bf1849641a31bdbfe3f84d73949e445dd8b97af8ce5c336a0e5",
@@ -213,6 +338,69 @@
       },
       "file": "trim/button.disabled.run970.webp",
       "sha256": "7b342860c06f4ff454d6fa141b81b8f19bd3ec17038b1d24860519783a8a82c3"
+    },
+    "kit/button.gold.png": {
+      "of": "assets-src/ui-kit/original/redraw/button.gold.normal.png",
+      "of_sha256": "d9c01d71512e77e78d90dd07c6ca4b09eda3347f151a839e3ec796d91cc9f1ab",
+      "from": [
+        842,
+        300
+      ],
+      "scale": 1.08,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "kit_swatch/swatch_computer",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          90,
+          90
+        ],
+        [
+          752,
+          154
+        ],
+        [
+          842,
+          244
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          300,
+          300
+        ]
+      ],
+      "size": [
+        244,
+        300
+      ],
+      "short": 64,
+      "rows": {
+        "button.gold": {
+          "caps": [
+            90,
+            90
+          ],
+          "clear_from": [
+            84,
+            84
+          ],
+          "run": 64
+        }
+      },
+      "file": "trim/button.gold.png",
+      "sha256": "5de73733b144cd78da7467328a9d09006dbadd8b34586ac2ea9fda373f4a8eff"
     },
     "kit/button.iconbox.png": {
       "of": "assets-src/ui-kit/original/redraw/button.iconbox.box.png",
@@ -310,11 +498,11 @@
         ],
         [
           1168,
-          1047
+          163
         ],
         [
           1278,
-          1146
+          262
         ]
       ],
       "y": [
@@ -328,9 +516,10 @@
         ]
       ],
       "size": [
-        1146,
+        262,
         172
       ],
+      "short": 64,
       "rows": {
         "button.small.gold": {
           "caps": [
@@ -341,11 +530,85 @@
             13,
             12
           ],
-          "run": 948
+          "run": 64
         }
       },
       "file": "trim/button.small.gold.png",
-      "sha256": "09c79391c85703306d295a1e1fc82253d2f13ef1c702bf798f185e2cf7e3fade"
+      "sha256": "72fd5154959d4bd75c30754bccdecd8d3e5caa957e623d24df05692fa7d600f9"
+    },
+    "kit/button.small.iron.png": {
+      "of": "assets-src/ui-kit/original/redraw/button.small.iron.normal.png",
+      "of_sha256": "9e1aa351b3f0d7384a414e1331a5aa41e0f883b02fd81fb590fc8101f8c159c1",
+      "from": [
+        1115,
+        192
+      ],
+      "scale": 1.1197916666666667,
+      "widest": {
+        "window": "2752 x 2064",
+        "layout": "chest/chest_summary_one_ipad",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          1019,
+          160
+        ],
+        [
+          1115,
+          256
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          192,
+          192
+        ]
+      ],
+      "size": [
+        256,
+        192
+      ],
+      "short": 64,
+      "rows": {
+        "button.small": {
+          "caps": [
+            96,
+            96
+          ],
+          "clear_from": [
+            17,
+            17
+          ],
+          "run": 64
+        },
+        "button.small.iron": {
+          "caps": [
+            96,
+            96
+          ],
+          "clear_from": [
+            17,
+            17
+          ],
+          "run": 64
+        }
+      },
+      "file": "trim/button.small.iron.png",
+      "sha256": "16ae85c254dc04d629b3ae03a947ddfa59f6f1cd6139c94c291ea0e0504c8589"
     },
     "kit/cap.bumper.webp": {
       "of": "assets-src/ui-kit/original/cap.bumper.cap.webp",
@@ -1371,6 +1634,69 @@
       "file": "trim/frame.ready.webp",
       "sha256": "5cd752a5ecce09ad1d8afd0f97c8e526f19fd26031336dae07169bc93eb31396"
     },
+    "kit/header.plate.png": {
+      "of": "assets-src/ui-kit/original/redraw/header.plate.plate.png",
+      "of_sha256": "27d7725f427f9d9904e72e3d64aea139413783d9a5d60948c78da983c03a7af2",
+      "from": [
+        1390,
+        240
+      ],
+      "scale": 1.2458333333333333,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "chest/chest_burst_computer",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          120,
+          120
+        ],
+        [
+          1270,
+          184
+        ],
+        [
+          1390,
+          304
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          240,
+          240
+        ]
+      ],
+      "size": [
+        304,
+        240
+      ],
+      "short": 64,
+      "rows": {
+        "header.plate": {
+          "caps": [
+            120,
+            120
+          ],
+          "clear_from": [
+            41,
+            41
+          ],
+          "run": 64
+        }
+      },
+      "file": "trim/header.plate.png",
+      "sha256": "98a9039e98633fa9c3075d5322e80bf691b9f1226367ca6d67bd9633562f5953"
+    },
     "kit/icon.back.png": {
       "of": "assets-src/ui-kit/original/redraw/icon.back.png",
       "of_sha256": "8da679dc798d951eb8ed644e8fb574a4fd302a03cb4031f1f037b6586e1a6974",
@@ -2040,6 +2366,127 @@
       "file": "trim/panel.frame.webp",
       "sha256": "6daa3abf3580953704f6b394b3184d55deb83a069fd172bd443bc394f2dede2a"
     },
+    "kit/panel.parchment.frame.webp": {
+      "of": "assets-src/ui-kit/original/panel.parchment.frame.frame.webp",
+      "of_sha256": "930bb73b24762ad4672b2edee3f053bd4c3418102ae647980651b95a52cdb05c",
+      "from": [
+        721,
+        720
+      ],
+      "scale": 0.7633587786259541,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "buy_confirm/single_purchase_upright_phone",
+        "how": "composed"
+      },
+      "by": "the top slice of a frame",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          24
+        ],
+        [
+          692,
+          533
+        ],
+        [
+          721,
+          556
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          43,
+          33
+        ],
+        [
+          680,
+          522
+        ],
+        [
+          720,
+          553
+        ]
+      ],
+      "size": [
+        556,
+        553
+      ],
+      "rows": {
+        "panel.parchment.frame": {
+          "slice": {
+            "left": 24,
+            "top": 33,
+            "right": 23,
+            "bottom": 31
+          },
+          "band_px": [
+            24,
+            22,
+            23,
+            23
+          ],
+          "run": [
+            509,
+            489
+          ]
+        }
+      },
+      "file": "trim/panel.parchment.frame.webp",
+      "sha256": "ae5865a67dcd6f9b753077c28700610b1f18123956d03b0d910a947034c8400e"
+    },
+    "kit/panel.parchment.ornament.png": {
+      "of": "assets-src/ui-kit/original/redraw/panel.parchment.ornament.corner.png",
+      "of_sha256": "4a34752947c9ff217571c6aa8569804b3ea20daff3452297f265b65a80a69a2e",
+      "from": [
+        216,
+        162
+      ],
+      "scale": 0.5014843087362171,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "buy_confirm/single_purchase_upright_phone",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          216,
+          109
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          162,
+          82
+        ]
+      ],
+      "size": [
+        109,
+        82
+      ],
+      "rows": {
+        "panel.parchment.ornament": {}
+      },
+      "file": "trim/panel.parchment.ornament.png",
+      "sha256": "7ea6177d7321f0b6dcef276ec91dda829409038a98c5bdce63c89f84e31d1c15"
+    },
     "kit/pips.diamond.empty.png": {
       "of": "assets-src/ui-kit/original/redraw/pips.diamond.empty.png",
       "of_sha256": "789b46a550160ded95fa0438853987d33d83a545386b5c2748ae4ca1b4e556a0",
@@ -2456,6 +2903,50 @@
       "file": "trim/plate.row.webp",
       "sha256": "ec7ee98c57eddb935e4eeb4deb2d334c5ea00ca5c9bd2fc0769a48470fcbc1ed"
     },
+    "kit/plinth.webp": {
+      "of": "assets-src/ui-kit/original/redraw/plinth.turning_t1.webp",
+      "of_sha256": "e93043d4f3bc4af2180baeb906a741619f1ee53f564e806e7e5ca1b500c0f8c0",
+      "from": [
+        1712,
+        414
+      ],
+      "scale": 0.6038647342995169,
+      "widest": {
+        "window": "3840 x 2160",
+        "layout": "abandon_confirm/abandon_and_ride_computer",
+        "how": "composed"
+      },
+      "by": "the longer side of a whole picture",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          1712,
+          1034
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          414,
+          251
+        ]
+      ],
+      "size": [
+        1034,
+        251
+      ],
+      "rows": {
+        "plinth": {}
+      },
+      "file": "trim/plinth.webp",
+      "sha256": "191593b7d9b8e3807a967f22fdef95a152d30e0affa359bd38088ab8f14b9d79"
+    },
     "kit/seal.png": {
       "of": "assets-src/ui-kit/original/redraw/seal.seal.png",
       "of_sha256": "e104eaf3af32ca1ada4fa873618d84f3f7f435a80da5fe7958fe20e70d98fffc",
@@ -2588,6 +3079,69 @@
       "file": "trim/seal.star.wax.png",
       "sha256": "a52baf09c1343f399cef3a0b5594993465d8cd237933b6e450554661457ffa15"
     },
+    "kit/section.pill.png": {
+      "of": "assets-src/ui-kit/original/redraw/section.pill.pill.png",
+      "of_sha256": "42af710aae4f1ab4ca82d4a2354b0c40823921c29cbb6415b4a27380798d1bc6",
+      "from": [
+        800,
+        120
+      ],
+      "scale": 1.0638020833333333,
+      "widest": {
+        "window": "2752 x 2064",
+        "layout": "abandon_confirm/abandon_and_ride_ipad_t150",
+        "how": "composed"
+      },
+      "by": "the height of a plate",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          52,
+          52
+        ],
+        [
+          748,
+          116
+        ],
+        [
+          800,
+          168
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          120,
+          120
+        ]
+      ],
+      "size": [
+        168,
+        120
+      ],
+      "short": 64,
+      "rows": {
+        "section.pill": {
+          "caps": [
+            52,
+            52
+          ],
+          "clear_from": [
+            47,
+            48
+          ],
+          "run": 64
+        }
+      },
+      "file": "trim/section.pill.png",
+      "sha256": "2df48b6884bc7722bac2611ef973d97df621965d94a0dfb3fe57f1b4029f84a6"
+    },
     "kit/section.strip.iron.webp": {
       "of": "assets-src/ui-kit/narrow/section.strip.iron.webp",
       "of_sha256": "57392dd8613192eed4a74ed2ef994bcb92a4fc5de9b3d6d386c463c98a62575b",
@@ -2668,10 +3222,10 @@
         440,
         440
       ],
-      "scale": 0.32727272727272727,
+      "scale": 0.7931818181818182,
       "widest": {
         "window": "3840 x 2160",
-        "layout": "fusion/fusion_m4_computer",
+        "layout": "pause/pause_key_caps_computer_t150",
         "how": "composed"
       },
       "by": "the longer side of a whole picture",
@@ -2682,7 +3236,7 @@
         ],
         [
           440,
-          144
+          349
         ]
       ],
       "y": [
@@ -2692,18 +3246,18 @@
         ],
         [
           440,
-          144
+          349
         ]
       ],
       "size": [
-        144,
-        144
+        349,
+        349
       ],
       "rows": {
         "slot.hud.final": {}
       },
       "file": "trim/slot.hud.final.png",
-      "sha256": "b77cf7612661103153bdfe530ae78a58f743ddc96a5d9085c4cf37aecfbcbdb7"
+      "sha256": "25d1abc3f7f9793fd1f195787c791aa69dfaa7b1893228f074c727a475a5b0be"
     },
     "kit/slot.hud.png": {
       "of": "assets-src/ui-kit/original/redraw/slot.hud.slot.png",
@@ -3078,6 +3632,83 @@
       },
       "file": "trim/toggle.track.on.png",
       "sha256": "7021301275783ac15a553a737620452c522e80853a6c70dadff481faa24fd930"
+    },
+    "kit/tooltip.webp": {
+      "of": "assets-src/ui-kit/original/tooltip.plate.webp",
+      "of_sha256": "95f0fb3de9920641a9f0d1bbf9dd2a15abde40efa20b13528b375e96c2791b80",
+      "from": [
+        759,
+        314
+      ],
+      "scale": 0.6564885496183206,
+      "widest": {
+        "window": "1290 x 2796",
+        "layout": "settings/save_export_done_upright_phone",
+        "how": "composed"
+      },
+      "by": "the top slice of a frame",
+      "x": [
+        [
+          0,
+          0
+        ],
+        [
+          45,
+          30
+        ],
+        [
+          714,
+          471
+        ],
+        [
+          759,
+          501
+        ]
+      ],
+      "y": [
+        [
+          0,
+          0
+        ],
+        [
+          44,
+          29
+        ],
+        [
+          268,
+          177
+        ],
+        [
+          314,
+          208
+        ]
+      ],
+      "size": [
+        501,
+        208
+      ],
+      "rows": {
+        "tooltip": {
+          "slice": {
+            "left": 30,
+            "top": 29,
+            "right": 30,
+            "bottom": 31
+          },
+          "band_px": [
+            30,
+            30,
+            30,
+            31
+          ],
+          "run": [
+            441,
+            148
+          ]
+        }
+      },
+      "file": "trim/tooltip.webp",
+      "sha256": "52a81ff631a9c65a2d09443a6d9d44b60320fb9c624ff44f24b543d16dd38aa2"
     },
     "kit/well.art.chosen.lock.png": {
       "of": "assets-src/ui-kit/lock/well.art.chosen.lock.png",

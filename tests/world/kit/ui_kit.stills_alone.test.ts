@@ -20,10 +20,10 @@
 // A BROWSER STANDS BEHIND THIS FILE (the stills tool with --source rides the page). Where none is found the tool
 // ends in a fault and this test is RED with the tool's own words: it is not skipped (a skip is a row of
 // tests/tools/skips.list.ts, and a still nobody drew holds nothing).
-import { spawn } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { drawBy, kept } from './drawn.mjs';
 import { ROOT } from './lay_measure.mjs';
 
 /** Every test of this file reads carried files and pictures: a named limit of its own in ms (the lead's rule: "at
@@ -31,8 +31,21 @@ import { ROOT } from './lay_measure.mjs';
  * its files to this name (tests/world/kit/ui_kit.test.ts). */
 const READS_MS = 60_000;
 /** The drawing before the tests rides the page in a browser (the same rule: "at least 240,000 for a test that rides
- * the real loop"): two runs of the stills tool, one after the other. MEASURED Dec 10, 2026, alone: 33,083 ms. */
-const RIDES_MS = 240_000;
+ * the real loop"): two runs of the stills tool, one after the other. MEASURED Dec 10, 2026, alone: 33,083 ms.
+ * SINCE KIT 150 A RUN OF THE TOOL WAITS ITS TURN, AND SINCE KIT 173 ONE RUN DRAWS AT A TIME ON A SEAT (stills_turn.mjs,
+ * `TURNS`; the keeper's row O3308): where this file asks two runs at once the second waits for the first. So this
+ * limit holds the wait behind the five other files of the folder that draw as well as the drawing: the six files'
+ * own runs, one after another, are the most a file can wait. A BOUND RECKONED, NOT MEASURED: what four of the six
+ * took alone with their two runs abreast (the lay test 568 s on another seat, STATED by its rider; rows O1922
+ * 234 s, O1921 121 s, O1794 107 s, MEASURED) taken twice, and the two that already drew one run after the other
+ * (33 s; row O1615 1,716 s): 3,809 s at most. The limit is 1.9 times that. What the list measured is in the kit's
+ * report (work/reports/kit_builder.md, KIT 173).
+ * PICK (the kit builder's, a WORKING pick, KIT 200): this const was RIDES_MS and is DRAWS_MS, the same figure, so
+ * that this file hands the keeper's own to the hook below in the very words every turned file writes, the words
+ * tests/world/kit/ui_kit.draw_said.test.ts asks of each (its clause "gives beforeAll the keeper's own"), and that
+ * clause is not loosened. Undo: the old name here and at its one use below, and a column for the limit's name in
+ * that test's TURNED. */
+const DRAWS_MS = 7_200_000;
 const LAYOUTS = 'src/ui/layouts';
 const TOOL = join('tests', 'world', 'kit', 'stills.mjs');
 /** Where the stills are drawn: under out/work (git ignores it), a folder of this file's own, gone after. */
@@ -76,28 +89,32 @@ function pair(): { screen: string; family: string; window: string; first: string
   return undefined;
 }
 
-/** One run of the stills tool; rejects with the tool's last lines where it ends in a fault. */
-const draw = (args: string[]): Promise<void> => new Promise((resolve, reject) => {
-  const run = spawn(process.execPath, [TOOL, '--source', ...args], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
-  let said = '';
-  run.stdout.on('data', (d: Buffer) => { said += d.toString(); });
-  run.stderr.on('data', (d: Buffer) => { said += d.toString(); });
-  run.on('error', reject);
-  run.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`stills.mjs ${args.join(' ')} ended with ${code}: ${said.split('\n').slice(-6).join(' | ')}`))));
-});
+/** One run of the stills tool; rejects with the tool's last lines where it ends in a fault (KIT 200: the run this
+ * file wrote by its own hand until then is the one of tests/world/kit/drawn.mjs, word for word). */
+const draw = drawBy(TOOL, ROOT) as (args: string[]) => Promise<void>;
 
 describe('the stills tool draws a moment the same, whatever was drawn before it', { timeout: READS_MS }, () => {
   const p = pair();
   const after = join(OUT, 'after'), alone = join(OUT, 'alone');
 
-  beforeAll(async () => {
+  /**
+   * KIT 200: THE DRAW'S FAULT IS KEPT, NOT THROWN HERE (tests/world/kit/drawn.mjs, KIT 190). A fault thrown in a
+   * `beforeAll` stands on the describe, and the json reporter writes a row's own errors and a file's own alone: a
+   * draw that ended at once (no browser found, say) said why in the plain reporter and in no other. So the row
+   * below asks the keeper first (`drawn.said()`) and is red with the tool's own last lines where the draw fell.
+   * What is drawn, read and removed is what it was. The limit's name is DRAWS_MS from this rev (RIDES_MS before,
+   * the same figure): the name the turned files share. Held by tests/world/kit/ui_kit.draw_said.test.ts.
+   */
+  const drawn = kept(async () => {
     if (p === undefined) return;
     await draw(['--windows', p.window, '--out', after, `${p.screen}/${p.first}`, `${p.screen}/${p.second}`]);
     await draw(['--windows', p.window, '--out', alone, `${p.screen}/${p.second}`]);
-  }, RIDES_MS);
+  });
+  beforeAll(drawn.before, DRAWS_MS);
   afterAll(() => { rmSync(join(ROOT, OUT), { recursive: true, force: true }); });
 
   it('a moment asked after another of its screen is the same still as that moment asked alone', () => {
+    drawn.said();
     expect(p, 'no two moments of one screen move one place by different amounts: this test says nothing').toBeDefined();
     const { screen, window, first, second } = p!;
     const still = (dir: string) => join(ROOT, dir, screen, `${second}_${window}.png`);

@@ -16,7 +16,7 @@
 // No number of the game is typed here.
 import { addHazard, enemyById } from '../contract/index';
 import type { AnyShape, BossFight, Ctx, DamageClass, DangerMarkKind, Enemy, EnemyHit, Hazard, State, Tick, Vec } from '../contract/index';
-import { dist, flownPart, footingOf, freeSpot, holdInRing, isTick, leadingBand, lingering, rideToward, setOpen, stepToward, tellEntryMarks, tellSeconds } from './role';
+import { dist, flownPart, footingOf, freeSpot, holdInRing, isTick, leadingBand, lingering, lyingOf, rideToward, setOpen, stepToward, tellEntryMarks, tellSeconds } from './role';
 import type { Frame, LoopOwn, Round } from './role';
 
 /** One mark of a beat. A mark of no class is neutral: no hazard, it never hurts; it is kept for the picture. */
@@ -98,6 +98,18 @@ export interface Beat {
    * the same joint. Null, or left out: the guards go on as they are. Another role does nothing with it.
    */
   guardsTo?: Vec | null;
+  /**
+   * The Warlord's alone (LA2-blackwood-weald.md l.141 "Other guards hold off"): true, and from the beat's
+   * first tick its living guards begin no attack until the beat ends; a beat that follows it holds them
+   * on only where it says the word itself. They are sent nowhere and stand or walk as they do; a card a
+   * guard had under way runs out (the hold refuses the BEGINNING of a card only, as the hold of the
+   * Warlord's own tells does, ENEMIES-bosses.md l.485). Left out: the guards go on as they are. Another
+   * role does nothing with it.
+   * PICK (LA2-blackwood-weald.md l.141 says "Other guards hold off" and is silent on a card of the guard
+   * the beat is by): every guard is held, the one the marks belong to (`by`) among them. Its lunge is the
+   * beat's own mark ("no additive body hit", l.141), so its body begins no card of its own beside it.
+   */
+  guardsHold?: true;
   /**
    * True: nothing of this beat is laid or played, and what the joint was about to begin is left out: the loop
    * goes on with what follows it on this very tick, with no tick of a beat between (a beat of no seconds is
@@ -252,7 +264,19 @@ export function sameShape(a: AnyShape, b: AnyShape): boolean {
 export interface BeatSeams {
   /** The fight begins: the role has laid its own bag. A signature that keeps state lays it here. */
   begin?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
-  /** First thing on every tick the role is moved, a held tick too. The signature writes its own key only. */
+  /**
+   * A tick of the entry, before the role's loop is played (role.ts, Role.entry; ENEMIES-bosses.md l.227,
+   * "each entry key is held `boss_entry_key_s`"): asked on every tick from the one `begin` was asked on until
+   * the entry ends. A signature says here a moment its card's sounds name by an entry key (role.ts,
+   * entryKeyBegins; game-plan/SOUND.md l.150, "A prop that a card's Entry line draws sounds at entry, with
+   * its key pose, whether or not the same sound is a tell later"). It lays nothing and writes its own key only.
+   */
+  entry?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
+  /**
+   * First thing on every tick the role is moved, a held tick too. The signature writes its own key only;
+   * a key of its role's bag only where the role's file gives it leave by name (one such stands: warlord.ts,
+   * `paused`, to warlord-la2.ts; the keeper's row O3479).
+   */
   tick?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
   /** Asked at every joint of the loop. */
   beat?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, joint: Joint): Beat | null;
@@ -324,6 +348,8 @@ export type Interlude = {
   instead: boolean;
   /** Where a beat sends the Warlord's guards (Beat.guardsTo); null: nowhere. */
   guardsTo: { x: number; y: number } | null;
+  /** True while a beat holds the Warlord's guards off (Beat.guardsHold). Left out of every other beat's bag. */
+  guardsHold?: true;
   /** True while a beat holds the body on the ground (Beat.ground), and through the stand it ends in. */
   ground: boolean;
   /**
@@ -559,6 +585,8 @@ export function beats(host: BeatHost) {
       openS: 0, to: null, helpers: beat.helpers ? helpersOf(beat.helpers) : null,
       next, instead, guardsTo: beat.guardsTo ? { x: beat.guardsTo.x + 0, y: beat.guardsTo.y + 0 } : null, ground, under,
     };
+    // The word of a beat that holds the guards off stands in the bag of that beat alone (Beat.guardsHold).
+    if (beat.guardsHold === true) own.inter.guardsHold = true;
     own.played[beat.name] = (own.played[beat.name] ?? 0) + 1;
     own.last = beat.name;
     own.phase = 'beat';
@@ -773,6 +801,15 @@ export function beats(host: BeatHost) {
         ? flownPart(t, t.wideL, was, is)
         : leadingBand(t, t.wideL, Math.min(ctx.data.number('boss_leading_edge_L'), t.length), is);
     }
+  }
+
+  /**
+   * The ground on its own clock that lies (role.ts, lyingOf): it stays, it is live, and it does not travel.
+   * PICK (ENEMIES-bosses.md l.196 "travelling bands" are among the attacks in flight that are removed): a
+   * mark that travels goes at a Rise again though it stays (`once` false). To undo: leave the filter out.
+   */
+  function lyingGround(state: State, own: BeatsOwn): number[] {
+    return lyingOf(state, own.ground.filter((g) => g.travel === undefined).map((g) => g.id));
   }
 
   /** Ground is laid beside the loop: its hazards' ids and clock, or null when none is laid. */
@@ -1006,15 +1043,29 @@ export function beats(host: BeatHost) {
       own.played = {};
     },
 
-    /** A Rise again, or the fight's end: the beat's marks and the ground are spent, nothing waits. */
+    /**
+     * The ground beside the loop that lies at a Rise again (role.ts, lyingOf; ENEMIES-bosses.md l.196 "Lingering
+     * pools, clouds and caltrop patches stay"): ground that stays, live, and no mark that travels (the same
+     * line: "travelling bands" are removed). The role asks it before it spends its hazards, and `clear`
+     * keeps the same.
+     */
+    lying(state: State, fight: BossFight): number[] {
+      return lyingGround(state, host.bag(fight));
+    },
+
+    /**
+     * A Rise again: the beat's marks and the ground are spent, but the ground that lies (`lying`), which
+     * keeps its clock; nothing waits.
+     */
     clear(state: State, fight: BossFight): void {
       const own = host.bag(fight);
       if (own.inter) {
         spendMarks(state, own.inter);
         surface(state, fight, own.inter);
       }
-      if (own.ground.length > 0) for (const h of state.hazards) if (own.ground.some((g) => g.id === h.id)) h.phase = 'spent';
-      own.ground = [];
+      const stays = lyingGround(state, own);
+      if (own.ground.length > 0) for (const h of state.hazards) if (!stays.includes(h.id) && own.ground.some((g) => g.id === h.id)) h.phase = 'spent';
+      own.ground = own.ground.filter((g) => stays.includes(g.id));
       own.graced = [];
       own.inter = null;
       // What a beat told is told no more (BossFight.entryMarks); the role takes off its own call's.

@@ -52,6 +52,9 @@
 // Swarmer Hook's count). The clause is the last of each ride and is expected to fail; when the cure lands
 // it goes green, the expectation goes red, and the word `fails` is taken off it. The land a second may
 // stand from is read from the card's own words. How many stood at once is printed.
+// TURNED (Dec 11, 2026, the enemies' builder, by R47 and R53, on the join of this file's line with his b00cf515,
+// the head that holds the cure of O2718, the Shield Shove's own cap): the clause is plain, and its row is out
+// of tests/tools/skips.list.ts. MEASURED on that join before the turn: "Expect test to fail" on each ride.
 // NOT HELD HERE: the second "on a different rider approach angle" from that land on; the guard (l.163:
 // the `GuardArc`, the half damage from the front, "guard down" in the recovery); "class-table push" (in
 // how many recoveries the body was moved is printed); "No forced rider movement"; that the knight who
@@ -307,9 +310,11 @@ describe.each(RIDES)(`the Shield Shoves of ${ID} beside a knight who $how, seed 
     expect(recovered.length).toBeGreaterThan(NONE);
     expect(out.length).toBeGreaterThan(NONE);
     expect(struck.some((c) => of(c, 'strike').some((r) => r.laid.length > NONE))).toBe(true);
-    // (A body's second Shield Shove inside the watch is the ride's luck: it is printed below and asked of the
-    // rides together, at the file's foot. Turned Dec 11, 2026, on the rider and field builder's word of
-    // 1:11 AM MT: over his O2842 the fighter's ride of the bed's first seed met none.)
+    // (A body's second Shield Shove inside the watch is the ride's luck: it is printed below and asked as no
+    // rule of these rides. The count is asked of a stage built to meet it, in the sibling
+    // shield-shove-again-ride.test.ts (the lead's order ct104 of Dec 11, 2026, 12:24 PM MT; row O3183):
+    // the clause that stood at this file's foot and counted them over the rides together is taken out
+    // with it, Dec 11, 2026.)
     expect(apart.length).toBeGreaterThan(NONE);
     /** The Shield Shoves whose body stood on another place on some step of a state than on the step before it. */
     const moved = (st: string): number => shoves.filter((c) => c.rows.some((r, i) => i > NONE && r.st === st && (r.pos[NONE] !== c.rows[i - ONCE]!.pos[NONE] || r.pos[ONCE] !== c.rows[i - ONCE]!.pos[ONCE]))).length;
@@ -410,14 +415,7 @@ describe.each(RIDES)(`the Shield Shoves of ${ID} beside a knight who $how, seed 
     expect(run.faults).toEqual([]);
   });
 
-  it.fails('EXPECTED FAIL O2718 (the lead\'s ruling of Dec 10, 2026, 9:50 AM MT, RULING 2; the row by the keeper\'s mail of 10:10 AM MT; the cure is the enemies\' builder\'s, in src/sim/enemies/index.ts, `capOf`): l.167, "one active, with a second allowed from LA6 onward": on no step of this land, which lies before that one, is more than one body in a Shield Shove', () => {
+  it('CURED O2718, an expected failure until the enemies\' builder\'s b00cf515 (the lead\'s ruling of Dec 10, 2026, 9:50 AM MT, RULING 2; the row by the keeper\'s mail of 10:10 AM MT; the cure is the enemies\' builder\'s, in src/sim/enemies/index.ts, `capOf`): l.167, "one active, with a second allowed from LA6 onward": on no step of this land, which lies before that one, is more than one body in a Shield Shove', () => {
     expect(watcher.most).toBeLessThanOrEqual(ONCE);
-  });
-});
-
-describe(`the Shield Shoves of ${ID}, the rides together`, () => {
-  it('a body came out of a Shield Shove alive and began a second one inside the watch, so the clause of the cooldown is not empty', () => {
-    const second = RIDES.flatMap(({ watcher }) => watcher.shoves.filter((c) => of(c, 'recover').length > NONE && c.end === 'out' && watcher.shoves.some((n) => n.id === c.id && n.rows[NONE]!.tick > c.rows[NONE]!.tick)));
-    expect(second.length).toBeGreaterThan(NONE);
   });
 });

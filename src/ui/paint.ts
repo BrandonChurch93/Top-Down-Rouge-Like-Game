@@ -41,7 +41,7 @@ import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-str
 import { litBands, litRuns, type Lit } from './lit';
 import { addressOf, addressesOf, codeOf, fillUnder, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rimOf, rowOf, shadowSteps, wellOf, wellShape, framePieces, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
 import { wholeBox } from './whole-px';
-import { HAIR_PX, iconIn, lineFrom, seatIn, seatOf, wordFrom, type SeatOf, type Seated } from './seat';
+import { GAP_YIELDS, HAIR_PX, iconIn, lineFrom, seatIn, seatOf, seatTall, wordFrom, type SeatOf, type Seated } from './seat';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import { rampDown, treatmentDress, treatmentShadow, type Dress, type Shadow } from './treatment';
 import { baseUnder, capsOf, faceEnds, inkColumn, inkPlace, inkRow, paintedClear, wordInk } from './strip-words';
@@ -530,14 +530,42 @@ export type WindowTeller = () => Family | null;
 export type LandTeller = () => string | null;
 
 /**
+ * THE ROW'S WORD OF ITS PAGE (the keeper's row O3483; the lead's ruling kt110 (4) of Dec 12, 2026: "the page
+ * paintings that never stand together (the Ending, the forge, Mount won and the like) are held ONE AT A TIME:
+ * the app takes a page painting up when its page opens and lets it go when the page closes ... THE MEASURE
+ * NEVER COUNTS LESS THAN THE APP HOLDS: the test shows the first painting let go before the second is held").
+ * The teller gives the `id` of the screen that stands (src/data/ui), or null where none is told. The kit reads
+ * it at boot and at EVERY telling (`Kit.hold`), AND NOT BETWEEN: the page the kit obeys is the one last read
+ * (`pageTold`). A row whose list of screens (`KitPart.screens`) does not name that page is not asked of the
+ * loader, so it is neither fetched nor decoded; one held from a page since left is let go at the next telling;
+ * and such a row is not taken ahead, not named among what a screen lacks and not fetched at a screen's asking
+ * (`Kit.take`, `Kit.lacks`, `Kit.ask`).
+ * PICKS (the scaffold builder's): a kit given no teller of the page, and one whose teller names none, fetches
+ * NO row with the word, as with the land, for the reason of this word is the memory. ONE PAGE'S ROWS ALONE
+ * STAND AT EVERY INSTANT, BY THE KIT ITSELF: at a telling the rows the told page does not lay go BEFORE the told
+ * page's are fetched, and the screen that stands is drawn again on its stand-in until the new painting has
+ * come; a row of a left page still on its way at the change is not held when it comes; a row both pages lay
+ * stays, neither let go nor fetched again; and a page that stands but is NOT YET TOLD is not open (not as the
+ * land, which is read as it is asked): were it open, a screen laid ahead of the telling (the kit in two parts,
+ * while the rest comes) would take its painting up beside the one not yet let go. To undo: give the kit no
+ * teller of the page and write no row with the word.
+ * NOT DONE HERE: the telling. The app says which screen stands and tells the kit again when it changes
+ * (src/app, not this file's); until it does a row with the word stays its stand-in.
+ */
+export type ScreenTeller = () => string | null;
+
+/**
  * The kit of a register: its pictures and its face are loaded once, in a browser; nothing is asked for a
  * register with nothing, and nothing outside a browser unless `io` is given.
  */
-export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null, frees: boolean = CARD_FREED_AT_RIDE, teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND, lands: LandTeller | null = null): Kit {
+export function kitOf(register: KitRegister, io: KitIo | null = typeof document !== 'undefined' ? browserIo(register) : null, frees: boolean = CARD_FREED_AT_RIDE, teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND, lands: LandTeller | null = null, pages: ScreenTeller | null = null): Kit {
   // THE ROW'S WORD OF ITS WINDOW (`WindowTeller`): the family now, read at boot and at every telling; null where none is told.
   const family = (): Family | null => (teller === null ? null : teller());
   // THE ROW'S WORD OF ITS LAND (`LandTeller`): the land the standing screen shows now; null where none is told or none is shown.
   const land = (): string | null => (lands === null ? null : lands());
+  // THE ROW'S WORD OF ITS PAGE (`ScreenTeller`): the screen that stands, as last read: at boot, here, and at
+  // every telling (`hold`), not between; null where none is told.
+  let pageTold: string | null = pages === null ? null : pages();
   const textures = new Map<string, Texture>();
   let face = STAND_IN_FACE;
   let stamp = 0;
@@ -545,14 +573,16 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const faults: string[] = [];
   const watchers = new Set<() => void>();
   const own = new Set(addressesOf(register));
-  // THE ROW'S WORD OF ITS LAND: the register's pictures that the land told now leaves the kit (a row without the
-  // word, a row of that land; by address, whatever the window: a picture another row reads too is among them).
-  // Worked out once a land: it is asked at every picture that comes and at every asking of a screen.
+  // THE ROW'S WORD OF ITS LAND AND OF ITS PAGE: the register's pictures that the land and the page told now
+  // leave the kit (a row without either word, a row of that land, a row that page lays; by address, whatever
+  // the window: a picture another row reads too is among them). Worked out once a land and a page: it is asked
+  // at every picture that comes and at every asking of a screen.
   let landedOf: string | null | undefined;
+  let pagedOf: string | null | undefined;
   let landedNow = new Set<string>();
   const landed = (): Set<string> => {
     const here = land();
-    if (here !== landedOf) { landedOf = here; landedNow = new Set(addressesOf(register, null, here)); }
+    if (here !== landedOf || pageTold !== pagedOf) { landedOf = here; pagedOf = pageTold; landedNow = new Set(addressesOf(register, null, here, pageTold)); }
     return landedNow;
   };
   // The pictures on their way, each once: a picture asked again while it comes is that same coming.
@@ -564,7 +594,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       coming.delete(address);
       // A single picture let go while it was on its way (`hold` with a ride's list) is not held when it comes.
       if (!own.has(address) && !wanted.has(address)) { void from.unload(address).catch(() => undefined); return; }
-      // Nor is a row of a land the screen left while it was on its way (`LandTeller`: one land's rows alone).
+      // Nor is a row of a land or of a page the screen left while it was on its way (`LandTeller`, `ScreenTeller`: one land's rows alone, one page's).
       if (own.has(address) && !landed().has(address)) { void from.unload(address).catch(() => undefined); return; }
       textures.set(address, texture);
       stamp += 1;
@@ -575,7 +605,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     return comes;
   };
   // THE KIT IN TWO PARTS (`Kit.take`): a kit made behind asks for nothing here; its pictures are taken, and the rest told.
-  if (io !== null && !behind) for (const address of addressesOf(register, family(), land())) waits.push(load(io, address));
+  if (io !== null && !behind) for (const address of addressesOf(register, family(), land(), pageTold)) waits.push(load(io, address));
   // THE FACE OF THE WORDS, on its way from here: `faced` when it has come or failed (true where none is asked for).
   let faced = true;
   let faceComes: Promise<void> = Promise.resolve();
@@ -628,10 +658,10 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   const begin = (): void => {
     const mine = family();
     const here = land();
-    const first = heldIn(register, RIDE, mine, here);
+    const first = heldIn(register, RIDE, mine, here, pageTold);
     const seen = new Set(first);
-    rides = new Set(heldIn(register, OVER_RIDE, mine, here));
-    queue = [...first, ...addressesOf(register, mine, here).filter((address) => !seen.has(address))];
+    rides = new Set(heldIn(register, OVER_RIDE, mine, here, pageTold));
+    queue = [...first, ...addressesOf(register, mine, here, pageTold).filter((address) => !seen.has(address))];
   };
   const rest = (): Promise<void> => {
     if (!behind || io === null) return ready;
@@ -690,7 +720,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   };
   const tally = (): { asked: number; come: number } => {
     // While the rest is cut short (`Kit.short`) the rows left are not asked for and are not counted: the count is of what the wait waits for.
-    const all = addressesOf(register, family(), land()).filter((address) => !cut || rides.has(address) || textures.has(address) || faults.includes(address) || coming.has(address));
+    const all = addressesOf(register, family(), land(), pageTold).filter((address) => !cut || rides.has(address) || textures.has(address) || faults.includes(address) || coming.has(address));
     return { asked: all.length, come: all.filter((address) => textures.has(address) || faults.includes(address)).length };
   };
   let last = ready;
@@ -774,7 +804,9 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       // A ride told with no list keeps the pictures of the time over it (the pick at `Kit.hold`).
       const mine = family();
       const here = land();
-      const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word, mine, here).filter((address) => !shortened || rides.has(address) || textures.has(address) || coming.has(address)));
+      // THE PAGE IS READ HERE, in this telling's own turn (`ScreenTeller`): what the page before left held goes below, before any of this page's is fetched.
+      if (pages !== null) pageTold = pages();
+      const held = new Set(heldIn(register, word === RIDE && asked === undefined ? OVER_RIDE : word, mine, here, pageTold).filter((address) => !shortened || rides.has(address) || textures.has(address) || coming.has(address)));
       // A ride told with its list: the single pictures follow the list, those of it loaded with the rest below.
       if (word === RIDE && asked !== undefined) {
         const list = new Set(asked);
@@ -795,9 +827,13 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
         try { for (const redraw of [...watchers]) redraw(); } finally { leaving = false; quiet = null; }
         await Promise.all(gone.map((address) => io.unload(address).catch(() => undefined)));
       };
-      // ONE LAND'S ROWS ALONE (`LandTeller`): what a land that is not the one told left held goes before the
-      // told land's is fetched, whatever stays beside it; the screen that stands is drawn again on its stand-in.
+      // ONE LAND'S ROWS ALONE, ONE PAGE'S (`LandTeller`, `ScreenTeller`): what a land or a page that is not the
+      // one told left held goes before the told one's is fetched, whatever stays beside it; the screen that
+      // stands is drawn again on its stand-in.
       const open = landed();
+      // What a screen asked for while its page stood (`ask`) is asked no more once that page has been left:
+      // kept among the wanted it would be fetched again below, and decoded beside the told page's painting.
+      for (const address of [...wanted.keys()]) if (own.has(address) && !open.has(address)) wanted.delete(address);
       const leftLand = [...textures.keys()].filter((address) => own.has(address) && !open.has(address));
       if (leftLand.length > 0) {
         for (const address of leftLand) textures.delete(address);
@@ -822,7 +858,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
       const list = word === RIDE && asked !== undefined ? new Set(asked) : null;
       listed = list;
       if (word === RIDE) {
-        const rides = new Set(heldIn(register, RIDE, mine, here));
+        const rides = new Set(heldIn(register, RIDE, mine, here, pageTold));
         for (const [address, texture] of textures) {
           if (texture.destroyed) continue;
           const single = asked !== undefined && wanted.has(address);
@@ -870,7 +906,7 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
   let quiet: ReadonlySet<string> | null = null;
   const ask = (address: string): void => {
     if (io === null || leaving || quiet?.has(address) === true || wanted.has(address)) return;
-    // A row of a land that is not the one told is not fetched at a screen's asking (`LandTeller`).
+    // A row of a land or of a page that is not the one told is not fetched at a screen's asking (`LandTeller`, `ScreenTeller`).
     if (own.has(address) && !landed().has(address)) return;
     if (at === RIDE) late.push(address);
     wanted.set(address, load(io, address));
@@ -924,8 +960,8 @@ function browserIo(register: KitRegister): KitIo {
 
 let committed: Kit | null = null;
 /** The kit committed in the tree, loaded on its first use; `teller` (heard at that first use alone) tells the family of the page's window (`WindowTeller`), `behind` (heard then alone as well) makes it in two parts (`Kit.take`), and `atHand` (heard then alone too) is the switch of the item pictures where the page says it (`ITEMS_AT_THE_HAND`; unsaid: the switch's own word). */
-export function committedKit(teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND, lands: LandTeller | null = null): Kit {
-  committed ??= kitOf(COMMITTED, undefined, undefined, teller, behind, atHand, lands);
+export function committedKit(teller: WindowTeller | null = null, behind = false, atHand: boolean = ITEMS_AT_THE_HAND, lands: LandTeller | null = null, pages: ScreenTeller | null = null): Kit {
+  committed ??= kitOf(COMMITTED, undefined, undefined, teller, behind, atHand, lands, pages);
   return committed;
 }
 
@@ -1399,8 +1435,8 @@ type Laid4 = { at: number; a: number; r: number; g: number; b: number };
 
 /** What the painter reads of the seat a word stands by (`ScreenPainter.seatUnder`): the seat, its plate, where it is laid, where the room after its rule ends, and how far the plate's face is clear in a word's rows. */
 /** The lines of a seated plate: each made once; how far they are moved together (`lead`), and of the line that is pushed that far its lean and the middle of its own room. */
-type Stack = { lead: number; lean: number; middle: number; clear: number; texts: Map<Item, Text> };
-type SeatUnder = { of: SeatOf; plate: Item; laid: Seated; to: number | null; clearTo: ((top: number, foot: number) => number) | null };
+type Stack = { lead: number; lean: number; letters: boolean; middle: number; from: number; clear: number; texts: Map<Item, Text> };
+type SeatUnder = { of: SeatOf; plate: Item; laid: Seated; to: number | null; clearTo: ((top: number, foot: number) => number) | null; faceTo: ((top: number, foot: number) => number) | null };
 const laidStops = (stops: Radial['stops']): Laid4[] => stops.map(({ at, paint }) => ({ at, a: paint.alpha, r: ((paint.color >> 16) & BYTE_TOP) * paint.alpha, g: ((paint.color >> 8) & BYTE_TOP) * paint.alpha, b: (paint.color & BYTE_TOP) * paint.alpha }));
 
 /**
@@ -2087,6 +2123,7 @@ export class ScreenPainter {
       else for (const one of drawn) into.addChild(one);
     };
     this.stacks.clear();
+    this.talls.clear();
     for (let i = 0; i < items.length; i += 1) {
       const item = items[i]!;
       // A moved depth ends before the item after its last; one begins at its first, over a guest seated at it.
@@ -2143,6 +2180,7 @@ export class ScreenPainter {
       this.pool.set(text.label, list);
     }
     this.stacks.clear();
+    this.talls.clear();
   }
 
   /**
@@ -2155,7 +2193,8 @@ export class ScreenPainter {
     const texture = this.kit.texture(art.address);
     if (texture === undefined) { if (!this.quiet) this.kit.ask?.(art.address); return null; }
     this.arts.add(art.address);
-    const drawn = artSprite(texture, item.rect, art.fit === 'cover');
+    // The spot that stays in view where the picture fills its box and its element names one (SCHEMA.md l.96; row O2806).
+    const drawn = artSprite(texture, item.rect, art.fit === 'cover', art.anchor);
     drawn.label = art.address;
     drawn.alpha = item.alpha;
     const level = Math.round((1 - art.darken) * WHITE_LEVEL);
@@ -2500,7 +2539,7 @@ export class ScreenPainter {
     const drawn = lay(this.kit.register, plate.piece, on);
     const face = paintedClear(drawn, on, { kind: 'plate', left: 0, right: 0 });
     const faceAt = face !== null && face.kind === 'plate' ? face.faceAt : undefined;
-    const laid = seatIn(on, of, HAIR_PX);
+    const laid = seatIn(on, of, HAIR_PX, this.tallOf(plate, items));
     const whole = 'cut' in drawn ? paintedClear({ ...drawn, cut: { left: Number.POSITIVE_INFINITY, right: Number.POSITIVE_INFINITY } }, on, { kind: 'plate', left: 0, right: 0 }) : null;
     const shapeAt = whole !== null && whole.kind === 'plate' && whole.faceAt !== undefined ? whole.faceAt : faceAt;
     const first = Math.floor(on.y);
@@ -2522,7 +2561,46 @@ export class ScreenPainter {
       for (let row = Math.floor(top); row < foot; row += 1) if (rows[row - first] === true) end = Math.min(end, on.x + on.width - faceAt(row - on.y, row + 1 - on.y).right);
       return end;
     };
-    return { of, plate, laid, to: faceEnds(drawn, on)?.right ?? null, clearTo };
+    // `faceTo`: where the face itself ends in EVERY row from `top` to `foot`, its own shape (a cut corner) and what is painted on it alike.
+    const faceTo = faceAt === undefined ? null : (top: number, foot: number): number => {
+      let end = Number.POSITIVE_INFINITY;
+      for (let row = Math.max(first, Math.floor(top)); row < foot && row < on.y + on.height; row += 1) end = Math.min(end, on.x + on.width - faceAt(row - on.y, row + 1 - on.y).right);
+      return end;
+    };
+    return { of, plate, laid, to: faceEnds(drawn, on)?.right ?? null, clearTo, faceTo };
+  }
+
+  /** The height each seated plate of the drawing being laid is reckoned from, by the plate: read once. */
+  private readonly talls = new Map<Item, number>();
+
+  /**
+   * The height a plate's seat is reckoned from (src/ui/seat.ts `seatTall`; the keeper's row O3220): the plate's
+   * own, less what the lines beyond the first under its seated word add to it. The plate's words are those it is
+   * the plate of by the seat's own rule (the last thing drawn before a word that holds the word's middle); the
+   * seated word is the first of them that carries an icon of the seat's, the lines those that carry none.
+   */
+  private tallOf(plate: Exclude<Item, { kind: 'text' }>, items: readonly Item[]): number {
+    const had = this.talls.get(plate);
+    if (had !== undefined) return had;
+    const holds = (rect: Rect, inner: Rect): boolean => { const x = inner.x + inner.width / 2, y = inner.y + inner.height / 2; return x >= rect.x && x <= rect.x + rect.width && y >= rect.y && y <= rect.y + rect.height; };
+    const from = items.indexOf(plate);
+    let word: Rect | null = null;
+    const lines: Rect[] = [];
+    for (let i = from + 1; i < items.length; i += 1) {
+      const one = items[i]!;
+      if (one.kind !== 'text' || !holds(plate.rect, one.rect)) continue;
+      // Another thing drawn between the plate and the word that holds the word's middle is the word's plate, not this one.
+      let covered = false;
+      for (let k = i - 1; k > from && !covered; k -= 1) covered = items[k]!.kind !== 'text' && holds(items[k]!.rect, one.rect);
+      if (covered) continue;
+      if (one.icon === undefined) lines.push(one.rect);
+      else if (word === null && this.seatFor(one.icon)) word = one.rect;
+    }
+    // The lines a list's window leaves wholly out of sight are the plate's lines still (src/ui/compose.ts `hid`): the seat of a plate so cut is that of the plate whole in sight.
+    if (plate.kind === 'rect' && plate.hid !== undefined) for (const one of plate.hid) if (one.kind === 'text' && one.icon === undefined) lines.push(one.rect);
+    const tall = word === null ? plate.rect.height : seatTall(plate.rect, word, lines);
+    this.talls.set(plate, tall);
+    return tall;
   }
 
   /**
@@ -2558,26 +2636,82 @@ export class ScreenPainter {
     const had = this.stacks.get(on.plate);
     if (had !== undefined) return had;
     const from = on.laid.from;
-    const stack: Stack = { lead: 0, lean: 0, middle: 0, clear: Number.POSITIVE_INFINITY, texts: new Map<Item, Text>() };
+    const stack: Stack = { lead: 0, lean: 0, letters: false, middle: 0, from, clear: Number.POSITIVE_INFINITY, texts: new Map<Item, Text>() };
     const lines: (Item & { kind: 'text' })[] = [];
-    items.forEach((one, i) => {
-      if (one.kind !== 'text' || (one.icon !== undefined && !this.seatFor(one.icon)) || this.seatUnder(one, items, i)?.plate !== on.plate) return;
+    const take = (one: Item & { kind: 'text' }): void => {
       const text = this.word({ ...one, rect: { ...one.rect, x: from, width: Math.max(0, one.rect.x + one.rect.width - from) } }, true);
       stack.texts.set(one, text);
       lines.push(one);
       // THE LINES OF A PLATE STAND IN ONE ROOM (`roomAfter`): it ends at what is painted on the face in the rows of any of them.
       const rows = this.rowsAfter(one, text);
       stack.clear = Math.min(stack.clear, on.clearTo?.(rows.top, rows.foot) ?? Number.POSITIVE_INFINITY);
+    };
+    items.forEach((one, i) => {
+      if (one.kind !== 'text' || (one.icon !== undefined && !this.seatFor(one.icon)) || this.seatUnder(one, items, i)?.plate !== on.plate) return;
+      take(one);
     });
-    for (const one of lines) {
-      const text = stack.texts.get(one)!;
-      const width = text.width - (this.boxOf(text).spare ?? 0) * text.scale.y;
-      const room = this.roomAfter(one, on, width, stack.clear, text);
-      const pushed = wordFrom(one.rect, from, width, one.align, room.to, room.lean) - wordFrom(one.rect, Number.NEGATIVE_INFINITY, width, one.align);
-      if (pushed > stack.lead) [stack.lead, stack.lean, stack.middle] = [pushed, room.lean, one.rect.x + one.rect.width / 2];
-    }
+    // THE LINES A LIST'S WINDOW LEAVES WHOLLY OUT OF SIGHT ARE THE PLATE'S LINES STILL (src/ui/compose.ts `hid`; row O3220): they end the room and lead as they do in
+    // sight, so the word does not leap as the window crosses the line under it. They are measured and never drawn.
+    const hid = on.plate.kind === 'rect' ? (on.plate.hid ?? []).filter((one): one is Item & { kind: 'text' } => one.kind === 'text' && one.icon === undefined) : [];
+    for (const one of hid) take(one);
+    this.wordRoom(on, stack, lines);
+    // A LINE THE PLATE'S ROOM DOES NOT HOLD LEADS NO OTHER (row O3220): where the room ends before the face's end (a rivet, the word's own rows), the lines it holds are
+    // set in its middle and go together; one it does not hold fills its own room (a line made smaller by it) and would push them to the room's end. Where it holds none
+    // that the rule pushes, every line may lead, as before.
+    const leads = (heldOnly: boolean): void => {
+      for (const one of lines) {
+        const text = stack.texts.get(one)!;
+        const width = text.width - (this.boxOf(text).spare ?? 0) * text.scale.y;
+        if (heldOnly && (on.to === null || stack.clear >= on.to || width > stack.clear - stack.from)) continue;
+        const room = this.roomAfter(one, on, width, stack, text);
+        const pushed = wordFrom(one.rect, stack.from, width, one.align, room.to, room.lean) - wordFrom(one.rect, Number.NEGATIVE_INFINITY, width, one.align);
+        if (pushed > stack.lead) [stack.lead, stack.lean, stack.letters, stack.middle] = [pushed, room.lean, room.letters, one.rect.x + one.rect.width / 2];
+      }
+    };
+    leads(true);
+    if (stack.lead === 0) leads(false);
+    for (const one of hid) { stack.texts.get(one)?.destroy(); stack.texts.delete(one); }
     this.stacks.set(on.plate, stack);
     return stack;
+  }
+
+  /**
+   * THE SEATED WORD'S OWN ROWS END THE ROOM OF ITS PLATE'S LINES (row O3220: a plate grown for a second line under
+   * its word; MEASURED on the second screens' helper's twins of 645d1f08, the sideways phone at Text 150). A
+   * plate's picture is laid by its height, so on the grown plate its ends stand further in, and the word stands
+   * in the upper rows, where the face narrows to a cut corner or bears the upper rivet:
+   * (a) where the word's ink, set in the middle of the room so far, would end past the face's end in the rows of
+   * its own capitals (`faceTo`: the plate's shape and what is painted on it alike), the room ends there, for
+   * every line of the plate (they go together): the second plate, the word 611.9 px wide, 5.5 px of its ink on
+   * the corner's rim, in a room of 625.9 to it;
+   * (b) where the room to that end does not hold the word at its size, THE GAP AFTER THE RULE YIELDS what lacks,
+   * no more than `GAP_YIELDS` of itself: the room begins that much nearer the rule and the word fills it, the
+   * socket and the rule stay where every other button of the column has them, nothing is made smaller and no
+   * ink lies on a rivet: the gold plate, 602.6 px to the rivet for the same word.
+   * Only the seated word is read: no line under a word of main's is moved by this. A word neither holds is laid
+   * as before (`roomAfter`).
+   */
+  private wordRoom(on: SeatUnder, stack: Stack, lines: readonly (Item & { kind: 'text' })[]): void {
+    const word = lines.find((one) => one.icon !== undefined);
+    if (word === undefined || on.to === null || on.faceTo === null || word.align !== 'center' || word.lines !== 1) return;
+    const from = on.laid.from;
+    const text = stack.texts.get(word)!;
+    const width = text.width - (this.boxOf(text).spare ?? 0) * text.scale.y;
+    const own = word.rect.x + word.rect.width;
+    if (width > Math.min(own, on.to) - from) return;
+    const ink = wordInk(word.text, word.sizePx * text.scale.y, word.weight);
+    if (ink === null) return;
+    const rows = this.rowsAfter(word, text);
+    const mine = on.faceTo(rows.top, rows.foot);
+    // The room so far: to a rivet in the rows of any line where that holds the word, else to the end of the face.
+    const held = stack.clear < on.to && width <= stack.clear - from;
+    const room = Math.min(own, held ? stack.clear : on.to);
+    const lean = (ink.left - ink.right) / 2;
+    const inkEnd = Math.max(from, from + (room - from - width) / 2 - lean) + width - ink.right;
+    if (inkEnd <= mine) return;
+    const gap = from - (on.laid.rule.x + on.laid.rule.width);
+    if (width <= mine - from) stack.clear = mine;
+    else if (width <= mine - from + gap * GAP_YIELDS) [stack.clear, stack.from] = [mine, mine - width];
   }
 
   /**
@@ -2592,10 +2726,12 @@ export class ScreenPainter {
    * no face of, and a line `width` wide that the room between the rule and that rim does not hold at its size
    * ("where a word would not fit that room at its size: ... make nothing smaller").
    */
-  private roomAfter(item: Item & { kind: 'text' }, on: SeatUnder, width: number, clear: number, text: Text): { to: number; end: number; lean: number } {
+  private roomAfter(item: Item & { kind: 'text' }, on: SeatUnder, width: number, stack: Stack, text: Text): { to: number; end: number; lean: number; letters: boolean } {
     const own = item.rect.x + item.rect.width;
-    const from = on.laid.from;
-    if (on.to === null || width > Math.min(own, on.to) - from) return { to: own, end: own, lean: 0 };
+    // Where the room begins: after the rule's gap, or nearer the rule by what the gap yields to the plate's word (`wordRoom`).
+    const from = stack.from;
+    const clear = stack.clear;
+    if (on.to === null || width > Math.min(own, on.to) - from) return { to: own, end: own, lean: 0, letters: true };
     const size = item.sizePx * text.scale.y;
     const ink = item.lines === 1 ? wordInk(item.text, size, item.weight) : null;
     const lean = ink === null ? 0 : (ink.left - ink.right) / 2;
@@ -2614,9 +2750,9 @@ export class ScreenPainter {
     // it (MEASURED on the built page of 7faa1b4a, iPad, Main Menu at Text 150: "LEVEL SELECT" 6.3 px left on the
     // gold plate, the line under it in a room that ends 8 px before the rivet).
     const end = Math.min(own, face);
-    if (item.align !== 'center') return { to: end, end, lean };
+    if (item.align !== 'center') return { to: end, end, lean, letters: false };
     const most = own + lean + (own + lean - from - width);
-    return { to: Math.min(face, Math.max(own, most)), end, lean };
+    return { to: Math.min(face, Math.max(own, most)), end, lean, letters: false };
   }
 
   /**
@@ -2654,13 +2790,16 @@ export class ScreenPainter {
     const text = stack.texts.get(item) ?? this.word({ ...item, rect: { ...item.rect, x: from, width: Math.max(0, item.rect.x + item.rect.width - from) } }, true);
     const width = text.width - (this.boxOf(text).spare ?? 0) * text.scale.y;
     // The lines go together by their ink: a line is moved as far as the one pushed furthest, less what its own ink leans more than that one's.
-    const room = this.roomAfter(item, on, width, stack.clear, text);
+    const room = this.roomAfter(item, on, width, stack, text);
     // A line the layout lays on the middle of that one (within a hair: a line under its word, its box a part of a point aside) stands on it by its ink.
     const aside = item.rect.x + item.rect.width / 2 - stack.middle;
-    const lead = stack.lead > 0 ? stack.lead + stack.lean - room.lean - (item.align === 'center' && Math.abs(aside) <= HAIR_PX ? aside : 0) : 0;
+    // A line that goes with one laid by its letters (`letters`: the room after the rule does not hold that one at its size) goes by its letters too, as the layout lays the two.
+    const lead = stack.lead > 0 ? stack.lead + stack.lean - (stack.letters ? 0 : room.lean) - (item.align === 'center' && Math.abs(aside) <= HAIR_PX ? aside : 0) : 0;
     // No line ends past its own room (`end`), however far it goes with the others: the room it is set in the middle of may end after it (`to`).
-    const at = lineFrom(item.rect, from, width, item.align, lead, room.to, room.lean);
-    text.position.set(Math.round(Math.min(at, Math.max(from, room.end - width))), this.rowsAfter(item, text).y);
+    // Only the plate's word starts nearer the rule than its gap, where the gap yields to it (`wordRoom`): a line under it is set in the same room and starts no nearer than the gap.
+    const least = item.icon !== undefined ? stack.from : from;
+    const at = lineFrom(item.rect, stack.from, width, item.align, lead, room.to, room.lean);
+    text.position.set(Math.round(Math.max(least, Math.min(at, Math.max(least, room.end - width)))), this.rowsAfter(item, text).y);
     return text;
   }
 

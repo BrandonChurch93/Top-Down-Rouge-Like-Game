@@ -15,6 +15,7 @@ import { headed } from './g2/row-ink';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
 import { clearedOf } from './g2/account';
+import { columnBannered } from './g2/column-banner';
 import type { Kept } from './g2/account';
 import { OPENS } from './g2/deeds';
 import { pointed } from './g2/pointed';
@@ -41,6 +42,11 @@ export interface StoreView {
   deeds: Readonly<Record<string, number>>;
   /** The things not yet seen, by id: they carry the NEW badge. */
   fresh: readonly string[];
+  /**
+   * The things seen on the tab that stands, by id: no longer new, each wears its tag until the tab is left or
+   * the Store is closed (`wearsTag`). Absent where none.
+   */
+  tagged?: readonly string[];
 }
 
 /** The Store's table of the data, and the cells of a row read here, by the plan's own headers. */
@@ -131,6 +137,29 @@ export const isNew = (item: Item, seen: Pick<Kept, 'fresh' | 'revealed'>): boole
   (seen.fresh ?? []).includes(item.id) && (item.lock.kind !== 'reveal' || (seen.revealed ?? []).includes(item.id));
 /** Whether the Store holds a new thing for an account: what the gold `NEW` over Main's STORE tells. */
 export const holdsNew = (account: Pick<Kept, 'fresh' | 'revealed'>): boolean => ITEMS.some((item) => isNew(item, account));
+/**
+ * The deed of a new thing seen (the keeper's row O3063): a tap on its tile. LEAD-RULINGS.md LR430 (1) as
+ * LR511 (17)(ae) amends it: "a thing is NEW from the moment it is revealed, won or granted until it has stood
+ * whole in view once in its own place (a tile in its tab, a row in its list); a focus or a tap on it counts as
+ * that." The app takes the thing's id out of the account's list of the new (src/app/save/account.ts, `fresh`:
+ * "who shows a thing takes its id out"; src/app/core.ts, `done`), so the tab's NEW and Main's entry clear
+ * when nothing under them is new (LR430 (3)). The deed is `{ type: SEEN_NEW, thing }`.
+ * NOT DONE: a thing that stood whole in view and was not tapped (what stands in view is the page's to tell),
+ * and a controller's focus on a tile.
+ */
+export const SEEN_NEW = 'seen_new';
+/**
+ * Whether a thing wears the NEW tag on the tab that stands: a thing not yet seen, or one seen on that tab
+ * (LR511 (17)(ae): "The tag keeps its place until that tab is left or the screen is closed, so no row changes
+ * its height in view"). The tile's tag, the file of the tag's room (`tabMoment`) and the NEW of the tab that
+ * stands (`show`) are held by this one reading.
+ * PICK (the keeper's row O3063; the lead's to rule, LR430 (3) and LR511 (17)(ae) read both ways): (1) the tile
+ * keeps its tag after the tap until its tab is left or the Store is closed. To undo: `press` gives the tile's
+ * step no `tagged`. (2) The NEW of the tab that stands keeps its place as long as a tile under it does, where
+ * LR430 (3) reads "each clears when nothing under it is new"; Main's entry clears at the tap. To undo: `show`
+ * asks `isNew` alone for a tab's NEW.
+ */
+const wearsTag = (view: StoreView, id: string): boolean => view.fresh.includes(id) || (view.tagged ?? []).includes(id);
 export const stockOf = (view: StoreView): Item[] => ITEMS.filter((i) => i.tab === view.tab && (i.lock.kind !== 'reveal' || view.revealed.includes(i.id)));
 /** The thing picked: the view's, or the first of the stock. */
 export function pickedOf(view: StoreView): Item | undefined {
@@ -167,7 +196,7 @@ function tabMoment(view: StoreView): string {
   if (view.tab === FOUND_TAB) {
     const stock = stockOf(view);
     if (!stock.some((i) => i.lock.kind === 'reveal')) return 'weapons_found_none';
-    if (stock.some((i) => view.fresh.includes(i.id))) return 'new_badge';
+    if (stock.some((i) => wearsTag(view, i.id))) return 'new_badge';
   }
   return `${TAB_MOMENT}${view.tab}`;
 }
@@ -229,7 +258,7 @@ function dress(tile: LayoutElement, sample: LayoutElement, id: string): void {
 
 /** Lay the found weapons revealed on the tiles of the found weapons, in the grid the file's own tiles keep. */
 function layFound(elements: LayoutElement[], view: StoreView): void {
-  const stock = named(elements, 'stock') as Loose | null;
+  const stock = named(elements, STOCK) as Loose | null;
   if (stock === null) return;
   const tiles = kids(stock).filter(isTile);
   const found = tiles.filter((t) => itemOf(idOn(t) ?? '')?.lock.kind === 'reveal');
@@ -280,10 +309,11 @@ export function show(elements: LayoutElement[], view: StoreView, sibling: (momen
     const model = t.text_key === tabControl(view.tab) ? on : off;
     if (model !== undefined) { if (model.state === undefined) delete t.state; else t.state = model.state; if (model.style !== undefined) t.style = model.style; }
   }
-  // The NEW badge of a tab stands while a thing of that tab is not yet seen.
+  // The NEW badge of a tab stands while a thing of that tab is not yet seen, and on the tab that stands while a
+  // thing seen on it keeps its tag (`wearsTag`, PICK (2)).
   for (const t of tabs) {
     const tab = t.text_key?.slice(tabControl('').length);
-    hide(named(elements, `${t.name} NEW`), !ITEMS.some((i) => i.tab === tab && isNew(i, view)));
+    hide(named(elements, `${t.name} NEW`), !ITEMS.some((i) => i.tab === tab && (isNew(i, view) || (view.tagged ?? []).includes(i.id))));
   }
 
   // The stock: the found weapons revealed, then every tile in the state of its thing. The looks are the
@@ -316,7 +346,7 @@ export function show(elements: LayoutElement[], view: StoreView, sibling: (momen
     if (isOn && glow !== undefined) (tile as Loose).effect = glow; else delete (tile as Loose).effect;
     const style = isOn ? pickedStyle : plainStyle;
     if (cell !== undefined && style !== undefined) cell.style = style;
-    if (tag !== undefined && view.fresh.includes(item.id)) tile.children = [...kids(tile), { ...structuredClone(tag), name: `${shown} ${TAG}` }];
+    if (tag !== undefined && wearsTag(view, item.id)) tile.children = [...kids(tile), { ...structuredClone(tag), name: `${shown} ${TAG}` }];
     tile.control = tileControl(item.id);
   }
 
@@ -416,7 +446,15 @@ const laid: Binder = (elements, ctx) => {
 };
 /** The binder the page calls: what `laid` lays, the wallet's pill as wide as the gold it shows (./g2/wallet.ts), and the head's row set by its ink (./g2/row-ink.ts). */
 // The pointed rules are laid from the kit, once, after every other hand (./g2/pointed.ts; row O2373).
-export const bind: Binder = pointed(headed(walleted(laid)));
+// Under a trouble of the save the banner is laid over the stock where the thing picked stands beside it, last of all (./g2/column-banner.ts; row O3466).
+/** The stock's list, by the name the layouts give it. */
+export const STOCK = 'stock';
+// ROW O3903: the banner's hand is taken WHEN THE BINDER IS CALLED, not as this file loads. ./g2/column-banner.ts stands
+// in a ring of imports with this file (by ../save-banner.ts, ./save_notices.ts, ./resume_panel.ts and ./main_menu.ts), and a
+// file that enters the ring elsewhere reaches this line before that file has run: the name then holds nothing yet. The
+// binder under it is made once, as before; the hand holds nothing of its own (its l.117). Undo: the one line as it was.
+const inner: Binder = pointed(headed(walleted(laid)));
+export const bind: Binder = (elements, ctx) => columnBannered(inner, STOCK)(elements, ctx);
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 
@@ -440,12 +478,15 @@ export function viewOf(account: Kept, was?: StoreView): StoreView {
     revealed: account.revealed ?? was?.revealed ?? [],
     deeds: { ...account.records.achievements },
     fresh: account.fresh ?? was?.fresh ?? [],
+    ...(was?.tagged === undefined ? {} : { tagged: was.tagged }),
     ...(was?.turn === undefined ? {} : { turn: was.turn }),
   };
 }
 
 /**
- * A press. A tab opens its stock on its first thing; a tile picks its thing; BUY opens the purchase prompt
+ * A press. A tab opens its stock on its first thing, and the tags of the things seen on the tab left go with
+ * it; a tile picks its thing, and the tile of a new thing asks the deed of its seeing beside (`SEEN_NEW`), its
+ * tag kept while the tab stands; BUY opens the purchase prompt
  * over the Store (`with` the prompt's view) and takes no press unless the thing picked is for sale and the
  * wallet pays it. An arrow turns the figure on the plinth; on the weapons' tab, where the medallion stands
  * and no arrow is composed, a turn takes no press (the planning's module lays the medallion for a weapon:
@@ -456,7 +497,15 @@ export function press(view: StoreView, control: string): Step<StoreView> | null 
   const turnedTo = turnView(view, control);
   if (turnedTo !== null) return view.tab === FOUND_TAB ? null : { kind: 'stay', view: turnedTo };
   const tab = TABS.find((t) => tabControl(t) === control);
-  if (tab !== undefined) return { kind: 'stay', view: tab === view.tab ? view : { ...view, tab, picked: null } };
+  if (tab !== undefined) {
+    if (tab === view.tab) return { kind: 'stay', view };
+    const { tagged: _left, ...rest } = view;
+    void _left;
+    return { kind: 'stay', view: { ...rest, tab, picked: null } };
+  }
   const item = stockOf(view).find((i) => tileControl(i.id) === control);
-  return item === undefined ? null : { kind: 'stay', view: { ...view, picked: item.id } };
+  if (item === undefined) return null;
+  if (!view.fresh.includes(item.id)) return { kind: 'stay', view: { ...view, picked: item.id } };
+  const tagged = [...new Set([...(view.tagged ?? []), item.id])];
+  return { kind: 'deed', view: { ...view, picked: item.id, tagged }, deed: { type: SEEN_NEW, thing: item.id }, then: 'stay' };
 }

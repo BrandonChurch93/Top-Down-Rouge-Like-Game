@@ -299,7 +299,13 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       break;
     case 'bossWarning':
       memory.cards[event.fight] = event.card;
-      out.push(signal('bossWarning', event.card), signal('bossWarning.land', memory.land));
+      out.push(signal('bossWarning', event.card));
+      // PICK (game-plan/SOUND.md l.186: "before a lord there is no horn. The two drum beats sound, then the lord's own
+      // entrance sound alone"; the "when" of the eight horns' rows, l.1628 to l.1635: "before a boss, Giant, Runner or
+      // Dread boss enters"; against them the horn's line in the list of what uses each sound, l.2303, holds "kind
+      // `LORD`"): the line that speaks of the lord by name rules, and the land's horn is not told at a lord's warning.
+      // The drum is (l.1636: "before a boss, a giant and a lord"). To undo: tell the land at every warning.
+      if (event.role !== LORD) out.push(signal('bossWarning.land', memory.land));
       if (event.dread) out.push(signal('bossWarning.dread'));
       if (event.role === LORD) {
         memory.lords[event.fight] = true;

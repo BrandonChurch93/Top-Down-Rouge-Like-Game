@@ -65,10 +65,14 @@
 //   `Enemy.stunUntil`) is passed over, as a card under way and for the turn: its card runs on at the thaw
 //   (BALANCE-build.md l.94, LR80), beside a card begun in the freeze if there is one, and no third begins
 //   beside two. The plan names no order of the turns: the bag's is the role's own.
-//   The end of l.485, "and none may cut off the rider's way out", is not built: the plan names no measure
-//   of a way cut off.
+//   The end of l.485, "and none may cut off the rider's way out": where a guard's own card would begin, the
+//   guards' owner asks the rider's reader (the regulars' rule, ENEMIES-behaviours.md l.39; the lead's ruling
+//   of Dec 7, 2026, 10:10 AM MT; tests/sim/boss/warlord-guards-way-out.test.ts), and the role builds nothing
+//   for it. What the role itself holds is the way out its own card shows: the aisle of the Muster Line, from
+//   the row's first marching step until the row has passed the knight (`rowAhead`, `writeGuards`; the
+//   keeper's row O3453).
 import { TAU } from '../../core/math';
-import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
+import { bossHelperCap, cueNumberOfBody, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, enemyById, shapeBox } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, DataId, Enemy, HazardFigure, HazardMark, HazardShape, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
@@ -76,9 +80,10 @@ import { groundAt, hideGround, showGround } from './grounds';
 import { sayMoment } from './beats';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { bodyIdOf, rad } from './kit';
-import { angleTo, dist, footingOf, freeSpot, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
-import { addPart, fadePart, isTick, keepEntryMarks, laneBox, seamsOf, tellEntryMarks } from './role';
+import { angleTo, dist, footingOf, freeSpot, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, rideToward, roundSolids, setOpen, spendButLying, stepBody, strongerForm, tellSeconds, unitOf, stamped } from './role';
+import { addPart, entryKeyBeginsFor, entryKeyOfBody, fadePart, isTick, keepEntryMarks, laneBox, seamsOf, tellEntryMarks } from './role';
 import type { Footing, Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
+import { committedOf } from './role';
 
 /** The word of the standard's body, as a part of the Warlord (role.ts, partName). */
 export const STANDARD = 'standard';
@@ -102,6 +107,8 @@ const TOADSTOOLS = 'B324';
 const HORN_LONG = 'B321';
 /** The Drowned Bell-Captain's marching splashes (LA3): the row of the stronger form's added attack marches. */
 const SPLASHES = 'B148';
+/** The Drowned Bell-Captain's boots pull out of the Mire on its entry (LA3; the family's heavy steps), both forms'. */
+const BOOT_SUCTION = 'B447';
 
 /**
  * The guards, by the roster's word for the behaviour of each (l.477 "Keep: two Ogre-Knights, two Boar
@@ -120,8 +127,9 @@ const GUARDS = ['Swarmer', 'Pack Flanker', 'Heavy Shieldbearer'];
  * tick is read by the rider's hits on the same tick and by the guard's own walk and its cards on the tick
  * after. So a touch that is to be harmless on this tick names the tick after it (`Enemy.harmlessUntil`: "a
  * tick ahead"), and a hold that is to stand at the guard's next step names the tick after that step.
+ * Told out of the file, so that a signature that writes such a word of its own names this one (O3479).
  */
-const AHEAD = 1;
+export const AHEAD = 1;
 
 export type WarlordAttack = 'call' | 'roar' | 'reave' | 'muster';
 
@@ -456,7 +464,12 @@ export type WarlordOwn = LoopOwn & BeatsOwn & {
   trails: { shapes: HazardShape[]; from: Tick; until: Tick; grounds?: number[] } | null;
   /** The guards whose banner glow a stagger took (Stagger.noGlow), while the stagger's stand lasts. */
   noGlow: number[];
-  /** The guards a stagger paused, and the tick each pause ends (Stagger.hold). */
+  /**
+   * The guards a stagger paused, and the tick each pause ends (Stagger.hold).
+   * A LEAVE GIVEN BY NAME (Dec 12, 2026, 10:09 PM MT; the keeper's row O3479): land 2's signature
+   * (warlord-la2.ts) writes this one key of the role's bag from its seams `tick`, `called` and `beat`, to
+   * stand a guard still at its entry. No other signature writes a key of this bag (beat.ts, BeatSeams.tick).
+   */
   paused: { id: number; until: Tick }[];
   /** True from a stagger that asked it (Stagger.noHaste) to the end of the attack that follows it. */
   noHaste: boolean;
@@ -676,7 +689,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * for card G1 on l.628): evenly round the ring wall, the first half a step round from the line from the
    * ring's middle to the rider, so that he stands as far from the two nearest as he can; a mark nearer him
    * than the card's length is left out. A mark on whose point a guard cannot stand is told beside it on the
-   * wall, or left out (entryMarks).
+   * wall, or left out (entryMarks). No mark lies under the Warlord or under his standard's foot (the keeper's
+   * row O2935): the four are turned together by the least turn that clears the two (entryMarks).
    */
   function startCall(state: State, ctx: Ctx, fight: BossFight, body: Enemy, skipped: () => void): void {
     const kit = kitFor(state, ctx);
@@ -688,7 +702,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     // "it plants the standard's foot in the ground" (l.491): the banner stands where the Warlord stands, or
     // on the one place of its standard (plantAt).
     own.banner = plantAt(own, body);
-    own.marks = entryMarks(state, ctx, fight, kit, own.aim);
+    own.marks = entryMarks(state, ctx, fight, kit, own.aim, [body.pos, own.banner]);
     let tellS = tellSeconds(ctx.data, own, c.tellS);
     dropTrails(fight, own);
     const land = seamsFor(state)?.marksOf?.(state, ctx, fight, body) ?? null;
@@ -743,8 +757,33 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * (l.29). A mark nearer the rider than the card's length on its own point is left out as before, with no
    * walk. A field that answers no freePlace, or a land with no guard of a radius, has no solid to answer
    * for: the marks stand on their points.
+   *
+   * NO MARK UNDER THE WARLORD OR UNDER HIS STANDARD'S FOOT (the keeper's row O2935, found by the giants'
+   * painter; the lead's bb52 and bb53 of Dec 10, 2026: "a fault, not the card"). The fault: the four were
+   * laid from the rider's bearing alone, so a mark lay under the Warlord and his standard where he stands
+   * by the wall, where no player reads it, and a guard was born inside his body.
+   * PICK (the bosses' builder's, yes by the lead's bb53 as a working pick; ENEMIES-bosses.md l.490 "at four
+   * points of the ring, at least 2 L from the rider" names no other body the points keep clear of; l.491
+   * "it plants the standard's foot in the ground"; l.492 "the guards step in at the marks"; l.495 "their
+   * entry marks give 1.0 s of warning", which a mark under him does not give; boss-cards/
+   * LA1-borderland-keep.md l.134, l.142, where he stands at the stakes): the four marks stay even and are
+   * turned together round the wall by the least turn that leaves each at least the card's own length
+   * (l.490, `kit.call.clearL`) from each place of `keep`, his feet and the foot of his planted standard;
+   * of two turns of one size, the one to the side the bearing grows to. Where the old laying is clear the
+   * turn is none, and not a bit of it moves. A mark nearer the rider than the card's length is left out
+   * as before, after the turn; the walk off a solid tries no point nearer a kept place than that length.
+   * Should no turn clear them (a ring so small that the kept places leave no even laying: none of the
+   * data), the four are not turned, and a mark nearer a kept place than the length is left out (l.29).
+   * The least turn is also the kindest to the rider: the old laying sets the two nearest marks half a
+   * share from his bearing, as far as they can stand, and a turn brings the nearest that much of a bearing
+   * nearer him; so where the least turn leaves a mark nearer him than the length, every turn that clears
+   * the kept places does, and no other turn is tried for his sake.
+   * The land's own marks (seams, marksOf) are not turned; a caller that names no place to keep clear of
+   * has the old laying. The seam `helpers`, where no call has laid the marks, names his feet, and his
+   * standard's foot where it stands planted. To undo: `turn` below is always none, and no point is asked
+   * for `apart`.
    */
-  function entryMarks(state: State, ctx: Ctx, fight: BossFight, kit: WarlordKit, aim: number): { x: number; y: number }[] {
+  function entryMarks(state: State, ctx: Ctx, fight: BossFight, kit: WarlordKit, aim: number, keep: readonly Vec[] = []): { x: number; y: number }[] {
     const rider = state.rider.pos;
     const ring = fight.ring!;
     const from = angleTo(ring, rider, aim);
@@ -761,12 +800,64 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       const to = free(state, ctx, p, bodyR);
       return to.x === p.x && to.y === p.y;
     };
+    // The places the marks keep clear of (O2935), each once: his feet and his standard's foot are one place
+    // wherever he plants it where he stands.
+    const kept: Vec[] = [];
+    for (const q of keep) if (!kept.some((p) => p.x === q.x && p.y === q.y)) kept.push(q);
+    const apart = (p: Vec): boolean => kept.every((q) => dist(p, q) >= kit.call.clearL);
+    // The mark's own point, in the words it was always laid by (not a bit of a ride moves where none is covered).
+    const pointOf = (k: number): number => from + ((k + 1 / 2) * TAU) / kit.call.marks;
+    // True where the four, turned so, stand clear of every kept place. A turn that is made to set one mark
+    // at just the length from one place names the two (`onK`, `onQ`): that pair is not measured again, so
+    // that the last bit of the arithmetic cannot call it too near.
+    const clears = (by: number, onK: number, onQ: number): boolean => {
+      for (let k = 0; k < kit.call.marks; k++) {
+        const p = at(pointOf(k) + by);
+        for (let q = 0; q < kept.length; q++) {
+          if (k === onK && q === onQ) continue;
+          if (dist(p, kept[q]!) < kit.call.clearL) return false;
+        }
+      }
+      return true;
+    };
+    let turn = 0;
+    let turned = clears(0, -1, -1);
+    if (!turned) {
+      let best: number | null = null;
+      for (let q = 0; q < kept.length; q++) {
+        // The two points of the wall at just the length from this place: where the wall's circle and the
+        // circle of that length about the place meet. None where the wall is clear of it or within it all round.
+        const out = dist(kept[q]!, ring);
+        if (!(out > 0)) continue;
+        const along = (ring.r * ring.r - kit.call.clearL * kit.call.clearL + out * out) / (2 * out);
+        const aside = ring.r * ring.r - along * along;
+        if (aside < 0) continue;
+        const ux = (kept[q]!.x - ring.x) / out;
+        const uy = (kept[q]!.y - ring.y) / out;
+        const half = Math.sqrt(aside);
+        for (const way of [1, -1]) {
+          const edge = { x: ring.x + ux * along - way * uy * half, y: ring.y + uy * along + way * ux * half };
+          // The mark nearest that point of the wall, and the turn that sets it there: half a share at the most.
+          const off = angleTo(ring, edge, from) - pointOf(0);
+          const nearest = Math.round(off / share);
+          const by = off - nearest * share;
+          const onK = ((nearest % kit.call.marks) + kit.call.marks) % kit.call.marks;
+          if (!clears(by, onK, q)) continue;
+          if (best === null || Math.abs(by) < Math.abs(best) || (Math.abs(by) === Math.abs(best) && by > best)) best = by;
+        }
+      }
+      if (best !== null) {
+        turn = best;
+        turned = true;
+      }
+    }
     const marks: { x: number; y: number }[] = [];
     for (let k = 0; k < kit.call.marks; k++) {
-      // The mark's own point, in the words it was always laid by (not a bit of a ride moves where none is covered).
-      const point = from + ((k + 1 / 2) * TAU) / kit.call.marks;
+      const point = pointOf(k) + turn;
       const mark = at(point);
       if (dist(mark, rider) < kit.call.clearL) continue;
+      // No turn clears the kept places: a mark too near one is left out (the pick above).
+      if (!turned && !apart(mark)) continue;
       if (stands(mark)) {
         marks.push(mark);
         continue;
@@ -776,7 +867,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       for (let n = 1; found === null && (n + 1) * step <= share / 2; n++) {
         for (const way of [n, -n]) {
           const p = at(point + way * step);
-          if (dist(p, rider) >= kit.call.clearL && stands(p)) {
+          if (dist(p, rider) >= kit.call.clearL && apart(p) && stands(p)) {
             found = p;
             break;
           }
@@ -871,8 +962,10 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       const kit = kitFor(state, ctx);
       const own = warlordOwn(fight);
       let room = Math.min(count, capFor(state, ctx, fight, body) - liveHelpers(state));
-      // The role's own marks: those of its last Call to Arms, or, before the first, as that card lays them.
-      const marks = at ?? (own.marks.length > 0 ? own.marks : entryMarks(state, ctx, fight, kit, own.aim));
+      // The role's own marks: those of its last Call to Arms, or, before the first, as that card lays them:
+      // clear of his feet and of his standard's foot where it stands planted (O2935, entryMarks; the boss
+      // roles' builder's word of Dec 10, 2026, 10:09 PM MT). A standard not planted yet stands nowhere.
+      const marks = at ?? (own.marks.length > 0 ? own.marks : entryMarks(state, ctx, fight, kit, own.aim, own.planted ? [body.pos, own.banner] : [body.pos]));
       for (const mark of marks) {
         if (room <= 0) break;
         const guard = frame.helper(state, ctx, fight, behaviour, mark);
@@ -1875,6 +1968,43 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
   }
 
   /**
+   * Whether the Muster Line still stands between the knight and the far wall (card W4; l.485 "none may cut
+   * off the rider's way out"; the keeper's row O3453): true through the Muster Line's tell, and in its
+   * strike for as long as the row's back has not passed the knight's ground point along the march. While it
+   * is true the guards are held as in a tell of the Warlord's own (`writeGuards`): they keep their distance
+   * from him, their touch deals nothing, and none begins a card. The aisle is the one way out the card
+   * shows (l.522 "one clear aisle", l.527 "What the rider does: ride to the gap"), and until the row has
+   * passed him he cannot leave it. Before this the guards walked onto him there and began cards on him:
+   * STATED by the riders' builder of LA3.8 (his mail of Dec 12, 2026, 8:20 PM MT: 18 hits by guards on a
+   * knight in the aisle, 12 by touch and 6 by a Shield Shove begun while the row marched, none in the
+   * tell); MEASURED in tests/sim/boss/warlord-way-out-march.test.ts, red first (the still knight of the
+   * bed's two rides of LA3.8 touched by a guard before the row had passed him, cards begun on him there).
+   * Behind the row the floor is clear (l.524 "Behind the row the mark clears as the row passes"): he rides
+   * where he will and the guards are free again. A card a guard had under way runs out, as in a tell (the
+   * lead's ruling of Dec 7, 2026, 3:11 AM MT: BEGIN NO ATTACK).
+   * PICK (ENEMIES-bosses.md l.485 names no measure of a way cut off, and holds the guards off "During the
+   * Warlord's own tells" by name): the hold of the tell lasts on into the Muster Line's strike until the
+   * row's back has passed the knight's ground point, and no longer; the other strikes are as before. The
+   * hold also refuses the step of the row's first marching tick, which the tell's own hold leaves free.
+   * The other reading, the whole march to its end, would hold the guards off a knight who already rides
+   * free behind the row. Wrong toward the plain reading of l.485 (tells alone) this eases the stronger
+   * Warlord for the length of a march at most. To undo: the lines of `writeGuards` that ask `rowAhead`.
+   * The row's place is reckoned as the strike lays it (`act`, the phase `strike`): nothing is kept in the
+   * bag for it.
+   */
+  function rowAhead(state: State, fight: BossFight, kit: WarlordKit, own: WarlordOwn): boolean {
+    if (own.attack !== 'muster' || !fight.ring) return false;
+    if (own.phase === 'tell') return true;
+    if (own.phase !== 'strike') return false;
+    const ring = fight.ring;
+    const share = (state.clock.tick - own.from + 1) / Math.max(1, own.until - own.from);
+    const back = rowReach(fight, kit, -ring.r + (ring.r + ring.r) * share).from;
+    const u = unitOf(own.aim);
+    const k = state.rider.pos;
+    return (k.x - ring.x) * u.x + (k.y - ring.y) * u.y >= back;
+  }
+
+  /**
    * What the Warlord writes on its living guards, last thing on a tick (CONTRACT 3, E7 (b) and (c)).
    * `holdAttackUntil` (l.485 "During the Warlord's own tells, guards ... do not attack"): the latest of the
    * hold of its own tells and its beats' walks, a stagger's pause and a beat's grace, and, on every guard
@@ -1890,7 +2020,9 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * on every tick the sending stands; `pausedUntil`, the tick the bag says a stagger's pause ends
    * (Stagger.hold; LA4-scorched-wastes.md l.158). In a tell of the Warlord's own with no beat's sending the
    * place is the guard's keep from the knight (`keepPlace`; l.485), with the same harmless touch, on every
-   * tick of the tell. Each is deleted, never nulled, when what it says stands no
+   * tick of the tell; and so on every tick of the Muster Line's strike on which its row has not passed the
+   * knight (`rowAhead`), with the hold run tick for tick as a beat's sending runs it (`sendGuards`).
+   * Each is deleted, never nulled, when what it says stands no
    * more, and with `off`. Only the Warlord's own guards are written: a helper of another's is left as it is.
    */
   function writeGuards(state: State, ctx: Ctx, fight: BossFight, off: boolean): void {
@@ -1899,8 +2031,13 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     const tick = state.clock.tick;
     const glows = !off && own.planted && !own.toppled && own.phase !== 'opening' && kit.bannerL !== null;
     const to = off ? null : own.guardsTo;
-    // The keep of its own tells (l.485): where the hold of a tell stands and no beat sends the guards.
-    const keepL = off || to !== null || own.phase !== 'tell' ? null : kit.guardKeepL;
+    // The Muster Line's row has not passed the knight (`rowAhead`): the hold runs on, tick for tick, to the
+    // tick after the guards' next step (AHEAD twice, as `sendGuards` has it), before the turn is asked.
+    const ahead = !off && rowAhead(state, fight, kit, own);
+    if (ahead) own.guardsHeldUntil = Math.max(own.guardsHeldUntil, tick + AHEAD + AHEAD);
+    // The keep of its own tells (l.485): where the hold of a tell stands and no beat sends the guards; and
+    // of the Muster Line's march while its row has not passed the knight.
+    const keepL = off || to !== null || (own.phase !== 'tell' && !ahead) ? null : kit.guardKeepL;
     const footing = keepL === null ? null : footingOf(state);
     // The turn (l.485 "Only one guard attack is allowed at a time"): see the doc above.
     const free = off ? null : turnOf(state, own);
@@ -1944,6 +2081,10 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * no further, which held nothing at that step: a sent guard began its cards on the way (MEASURED in the
    * real loop, tests/sim/boss/warlord-sent-ride.test.ts, red before). On the tick the Warlord leaves its
    * beats the hold is written no more, so the guards' step after that tick is free.
+   * A beat that says `guardsHold` (Beat.guardsHold) runs the same hold with no place: MEASURED before it
+   * (tests/sim/boss/warlord-la2-count-others-hold.test.ts, the signs' builder's, red first, row O3338): in
+   * a beat that named no place only the turn stood, and the guard whose turn it was began its card inside
+   * the Broken Hunt Count.
    */
   function sendGuards(state: State, own: WarlordOwn): void {
     if (own.phase !== 'beat') {
@@ -1952,7 +2093,10 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     }
     const to = own.inter?.guardsTo ?? null;
     if (to) own.guardsTo = { x: to.x, y: to.y };
-    if (own.guardsTo) own.guardsHeldUntil = Math.max(own.guardsHeldUntil, state.clock.tick + AHEAD + AHEAD);
+    // A beat that holds the guards off (Beat.guardsHold; LA2-blackwood-weald.md l.141 "Other guards hold
+    // off"): the same hold, tick for tick, with no place and no walk. It stands while that beat is under
+    // way: a beat that follows it and does not say the word leaves the guards' next step free.
+    if (own.guardsTo || own.inter?.guardsHold === true) own.guardsHeldUntil = Math.max(own.guardsHeldUntil, state.clock.tick + AHEAD + AHEAD);
   }
 
   /** What the body does in its phase on this tick. */
@@ -2128,6 +2272,25 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       if (place) warlordOwn(fight).place = { x: place.x, y: place.y };
     },
 
+    /**
+     * A tick of the entry (role.ts, `entry`; ENEMIES-bosses.md l.227): the moments the plan names by an entry
+     * key. The Drowned Bell-Captain's boot suction (the map of the shared entry sound, coverage.tsv: "Drowned
+     * Bell-Captain (LA3) with boot suction at entry key 2"; the keeper's row O3345, the lead's ruling of Dec
+     * 12, 2026, 8:20 AM MT, "ONCE, ON ITS KEY"): once, on the first tick of its key, for the body the data
+     * keys the cue to and for no other (beats.ts, sayMoment). The data holds this cue's key BY THE BODY and
+     * none for the cue alone (the keeper's row O3496: another body plays the same cue at a key of its own
+     * entry), so the key is read by the body (role.ts, entryKeyOfBody and entryKeyBeginsFor, through the
+     * data's door cueNumberOfBody). A Warlord the table names no key for has no such moment and is not
+     * asked: the read by the cue alone stopped every Warlord's entry aloud on such a table (the lead's
+     * ruling lb240z of Dec 13, 2026, 9:01 AM MT). The land's signature is asked after, and says the moments
+     * its own card's sounds name by a key (beat.ts, BeatSeams.entry).
+     */
+    entry(state, ctx, fight, body) {
+      const keyed = entryKeyOfBody(BOOT_SUCTION, body.body, cueNumberOfBody) > 0;
+      if (keyed && entryKeyBeginsFor(ctx, BOOT_SUCTION, body.body, state.clock.tick, warlordOwn(fight).from, cueNumberOfBody)) sayMoment(ctx, body, BOOT_SUCTION);
+      seamsFor(state)?.entry?.(state, ctx, fight, body);
+    },
+
     move(state, ctx, fight, body) {
       const own = warlordOwn(fight);
       const tick = state.clock.tick;
@@ -2139,8 +2302,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         tend(state, ctx, fight, body, false);
         ringClapper(state, ctx, fight, body);
         // A Freeze holds its walk, its rest, its recovery and its opening, and no tell and no strike (LR67).
-        const part = own.inter?.part;
-        if (own.phase !== 'start' && held(state, fight, body, own, own.phase === 'tell' || own.phase === 'strike' || part === 'tell' || part === 'strike')) return;
+        if (own.phase !== 'start' && held(state, fight, body, own, committedOf(own))) return;
         // The land's signature may stagger it; a strike under way is never broken.
         if (own.phase !== 'start' && own.phase !== 'toPlace' && own.phase !== 'strike' && own.phase !== 'opening' && own.phase !== 'beat' && own.phase !== 'toBanner' && own.phase !== 'raise') {
           const stagger = seamsFor(state)?.staggers?.(state, ctx, fight, body) ?? null;
@@ -2188,7 +2350,9 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       // its own stands to be spent.
       if (own.phase === 'toPlace') return;
       const heaving = own.phase === 'raise';
-      for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === body.id) h.phase = 'spent';
+      // What lies stays (l.196 "Lingering pools, clouds and caltrop patches stay"; role.ts, lyingOf): a signature's ground
+      // that stays (beat.ts, `lying`); the role's own hazards are attacks in flight and marks, and go.
+      spendButLying(state, body, bt.lying(state, fight));
       own.hazards = [];
       own.gust = 0;
       own.passed = [];

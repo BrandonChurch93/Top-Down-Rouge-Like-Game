@@ -4938,12 +4938,68 @@
           "lastSeconds": 5
         }
       },
+      "B020": {
+        "cue": "B020",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Brigand Quarrelmaster (LA1): quarrel_click",
+        "numbers": {
+          "entryKey": 4
+        }
+      },
+      "B047": {
+        "cue": "B047",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Skull-Banner Warchief (LA1): warchief_stamp",
+        "numbers": {
+          "entryKey": 3
+        }
+      },
+      "B057": {
+        "cue": "B057",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Fox Plunder-Rider (LA1): boar_hoof_skid",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B064": {
         "cue": "B064",
         "file": "game-plan/sound/cues.tsv",
         "name": "Giant Boar Raider (LA1): giant_boar_snort",
         "numbers": {
           "entryKey": 3
+        }
+      },
+      "B065": {
+        "cue": "B065",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Boar Raider (LA1): cleaver_on_shield",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B071": {
+        "cue": "B071",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Gargoyle Hound (LA1): hound_land",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B108": {
+        "cue": "B108",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Reliquary Hart (LA2): shrine straps",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B122": {
+        "cue": "B122",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Drowned Colossus (LA3): bell lip rasp",
+        "numbers": {
+          "entryKey": 2
         }
       },
       "B179": {
@@ -4962,10 +5018,50 @@
           "entryKey": 3
         }
       },
+      "B226": {
+        "cue": "B226",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Icebound Mortarman (LA5): stone mortar thump",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B246": {
+        "cue": "B246",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Glacial Ram (LA5): Heavy cloven-hoof stomp",
+        "numbers": {
+          "entryKey": 1
+        }
+      },
       "B262": {
         "cue": "B262",
         "file": "game-plan/sound/cues.tsv",
         "name": "Marshal of Ruin (LA6): iron banner shaft slam",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B275": {
+        "cue": "B275",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Iron Juggernaut (LA6): Heavy iron-greave stomp",
+        "numbers": {
+          "entryKey": 1
+        }
+      },
+      "B292": {
+        "cue": "B292",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Lantern Courtier (LA7): vine_arch_grow",
+        "numbers": {
+          "entryKey": 1
+        }
+      },
+      "B293": {
+        "cue": "B293",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Lantern Courtier (LA7): vine_arch_step",
         "numbers": {
           "entryKey": 2
         }
@@ -5003,6 +5099,14 @@
           "lostInTheDustKey": 3
         }
       },
+      "B322": {
+        "cue": "B322",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Hollow Herald (LA7): herald_stilt_step",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B323": {
         "cue": "B323",
         "file": "game-plan/sound/cues.tsv",
@@ -5019,6 +5123,46 @@
           "entryKey": 2
         }
       },
+      "B345": {
+        "cue": "B345",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Gloam Hound (LA7): gloamhound_bound",
+        "numbers": {
+          "entryKey": 1
+        }
+      },
+      "B346": {
+        "cue": "B346",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Gloam Hound (LA7): gloamhound_land",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B353": {
+        "cue": "B353",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Gold-Seam Titan (LA8): titan_grind_step",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B363": {
+        "cue": "B363",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Arbiter of Rays (LA8): arbiter_halo_click",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B373": {
+        "cue": "B373",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Smoke-Chain Bearer (LA8): censer_swing_whoosh",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
       "B403": {
         "cue": "B403",
         "file": "game-plan/sound/cues.tsv",
@@ -5027,12 +5171,88 @@
           "entryKey": 4
         }
       },
+      "B414": {
+        "cue": "B414",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Brazen Eye-Wheel (LA8): eyewheel_spin_up",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B417": {
+        "cue": "B417",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Brazen Eye-Wheel (LA8): rim_sparks",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B420": {
+        "cue": "B420",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Dawn Lancer (LA8): lancer_stamp",
+        "numbers": {
+          "entryKey": 2
+        }
+      },
+      "B429": {
+        "byBody": {
+          "enemy_la1_giant_gargoyle_hound": {
+            "entryKey": 2
+          },
+          "enemy_la6_ember_wyrm": {
+            "entryKey": 1
+          }
+        },
+        "cue": "B429",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "family chain_body: loose chain worn on a body",
+        "numbers": {}
+      },
+      "B430": {
+        "cue": "B430",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "family coin_spill: the Runner spills coins at each fifth of health",
+        "numbers": {
+          "entryKey": 1
+        }
+      },
+      "B447": {
+        "byBody": {
+          "enemy_la3_drowned_bell_captain": {
+            "entryKey": 2
+          },
+          "enemy_la3_drowned_colossus": {
+            "entryKey": 1
+          }
+        },
+        "cue": "B447",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "family steps_LA3: heavy steps in the Mire",
+        "numbers": {}
+      },
+      "B563": {
+        "cue": "B563",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Bog Drowned (LA3): wet hook rasp",
+        "numbers": {
+          "entryKey": 1
+        }
+      },
       "B612": {
         "cue": "B612",
         "file": "game-plan/sound/cues.tsv",
         "name": "Giant Blackthorn Knight (LA7): slab_shield_thud",
         "numbers": {
           "entryKey": 2
+        }
+      },
+      "B613": {
+        "cue": "B613",
+        "file": "game-plan/sound/cues.tsv",
+        "name": "Giant Blackthorn Knight (LA7): glaive_swing",
+        "numbers": {
+          "entryKey": 3
         }
       },
       "B696": {
@@ -5063,7 +5283,33 @@
       "B340",
       "B403",
       "B612",
-      "B696"
+      "B696",
+      "B020",
+      "B047",
+      "B057",
+      "B108",
+      "B226",
+      "B292",
+      "B293",
+      "B322",
+      "B345",
+      "B346",
+      "B363",
+      "B373",
+      "B430",
+      "B429",
+      "B447",
+      "B065",
+      "B071",
+      "B563",
+      "B122",
+      "B246",
+      "B275",
+      "B613",
+      "B353",
+      "B414",
+      "B417",
+      "B420"
     ]
   },
   "dropChances": {
@@ -5990,7 +6236,7 @@
       "Fairy-ring Rank Raise, LA7 elite Summoner": {
         "attack": "Fairy-ring Rank Raise",
         "behaviour": "Summoner",
-        "lines": 1,
+        "lines": 2,
         "ownSound": false,
         "regular": "Fairy-ring Raise, LA7 Ring-Weaver",
         "regularAttack": "Fairy-ring Raise"
@@ -6022,7 +6268,7 @@
       "Rank Raise, elite Summoner": {
         "attack": "Rank Raise",
         "behaviour": "Summoner",
-        "lines": 13,
+        "lines": 12,
         "ownSound": false,
         "regular": "Raise, Summoner",
         "regularAttack": "Raise"
@@ -6566,7 +6812,7 @@
           "trigger": "attackBeat"
         },
         {
-          "key": "enemy_la7_ring_weaver|Rank Raise|strike",
+          "key": "enemy_la7_ring_weaver|Fairy-ring Rank Raise|strike",
           "trigger": "attackBeat"
         },
         {
@@ -8770,9 +9016,11 @@
         "file": "game-plan/ENEMIES-behaviours.md",
         "heading": "Geometric Formation, LA8 Swarmer, Skirmisher and Charger",
         "numbers": {
+          "boltSide_L": 0.45,
           "fileGap_L": 0.8,
           "fileMost": 3,
           "parallelLancers": 2,
+          "ramSide_L": 0.6,
           "release_L": 2
         },
         "strikeClass": "Graze"
@@ -8780,6 +9028,7 @@
     },
     "names": [
       "appear_s",
+      "boltSide_L",
       "clearance_L",
       "diameter_L",
       "dissolve_s",
@@ -8789,6 +9038,7 @@
       "live_s",
       "offset_L",
       "parallelLancers",
+      "ramSide_L",
       "recovery_s",
       "release_L",
       "step_s",
@@ -13774,6 +14024,18 @@
       "unit": "s",
       "value": 1
     },
+    "boss_warning_drum_first_at_s": {
+      "raw": "then two drum beats at 1.0 s and 2.0 s",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 1
+    },
+    "boss_warning_drum_second_at_s": {
+      "raw": "then two drum beats at 1.0 s and 2.0 s",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 2
+    },
     "boss_warning_field_clears_at_s": {
       "raw": "At 1.0 s: the field clears",
       "readFromProse": true,
@@ -14039,6 +14301,12 @@
       "readFromProse": true,
       "unit": "px",
       "value": 2
+    },
+    "gamepad_outer_saturation": {
+      "raw": "(outer saturation `0.92`) on both sticks",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.92
     },
     "giant_cut_in_from_L": {
       "overridden": true,
@@ -14384,6 +14652,12 @@
       "unit": "",
       "value": 1
     },
+    "sound_ad_rise_gate_wait_max_s": {
+      "raw": "waits for the gate, 0.3 s at most",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.3
+    },
     "sound_attack_once_window_s": {
       "raw": "one play for an attack inside 0.05 s however many bodies it strikes",
       "readFromProse": true,
@@ -14420,6 +14694,30 @@
       "unit": "",
       "value": 3
     },
+    "sound_music_drop_dB": {
+      "raw": "the music drops 6 dB under a warning and the level-up hand",
+      "readFromProse": true,
+      "unit": "",
+      "value": 6
+    },
+    "sound_music_drop_recover_s": {
+      "raw": "with one second to recover",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
+    },
+    "sound_music_pause_drop_dB": {
+      "raw": "The drop is 6 dB, the value under the level-up hand",
+      "readFromProse": true,
+      "unit": "",
+      "value": 6
+    },
+    "sound_purchase_sheet_fade_s": {
+      "raw": "they fade out in about 0.2 seconds and come back the same way",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.2
+    },
     "sound_same_enemy_family_voices_max": {
       "raw": "of the same sound at once, at most 3 for a weapon, 2 for an enemy family, 1 for an interface sound",
       "readFromProse": true,
@@ -14444,11 +14742,41 @@
       "unit": "ms",
       "value": 80
     },
+    "sound_true_peak_max_dB": {
+      "raw": "with the true peak not above -1 dB",
+      "readFromProse": true,
+      "unit": "",
+      "value": -1
+    },
+    "sound_varied_loudness_dB": {
+      "raw": "and within about 2 dB of loudness",
+      "readFromProse": true,
+      "unit": "",
+      "value": 2
+    },
+    "sound_varied_rate_max": {
+      "raw": "play at a random rate between 0.94 and 1.06",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1.06
+    },
+    "sound_varied_rate_min": {
+      "raw": "play at a random rate between 0.94 and 1.06",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.94
+    },
     "stampede_lane_wide_L": {
       "raw": "Fodder or Light, lane 2 L wide",
       "readFromProse": true,
       "unit": "L",
       "value": 2
+    },
+    "starter_weapon_rank": {
+      "raw": "with the starter weapon at rank 1.",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
     },
     "status_icon_L": {
       "raw": "| Overhead enemy status icon | 0.40 L (min",
@@ -14669,6 +14997,12 @@
       "unit": "s",
       "value": 0.08
     },
+    "w_bulwark_bleed_stacks_per_hit_evolved": {
+      "raw": "Evolved Bleed: 1 stack per wave hit.",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
+    },
     "w_bulwark_wave_from_L": {
       "raw": "| bulwark | 0.1 | 0.3 | 0.4 | The wave grows from 0.3 L to its radius between 0.10 and 0.40 s;",
       "readFromProse": true,
@@ -14686,6 +15020,18 @@
       "readFromProse": true,
       "unit": "s",
       "value": 0.4
+    },
+    "w_glaive_chill_from_rank": {
+      "raw": "Chill from rank 3: 1 stack per hit.",
+      "readFromProse": true,
+      "unit": "",
+      "value": 3
+    },
+    "w_glaive_chill_stacks": {
+      "raw": "Chill from rank 3: 1 stack per hit.",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
     },
     "w_greatsword_cut1_arc_minus_deg": {
       "raw": "| greatsword | 0.12 | 0.15 | 0.65 | Cut 1 (left side) sweeps from (arc minus 10) deg left of facing to 10 deg right",
@@ -15695,6 +16041,77 @@
     "level": 6,
     "ofSetting": "tier2_from_level",
     "words": "show the tougher version of one previously learned role at a time"
+  },
+  "tougherTiers": {
+    "cards": {
+      "Back Kick, Plunderer": {
+        "from": "Light",
+        "to": "Light"
+      },
+      "Cut-in, Pack Flanker": {
+        "from": "Light",
+        "to": "Medium"
+      },
+      "Dive, Flier": {
+        "from": "Light",
+        "to": "Medium"
+      },
+      "Erupt, Burrower": {
+        "from": "Medium",
+        "to": "Medium"
+      },
+      "Fairy-ring Raise, LA7 Ring-Weaver": {
+        "from": "Light",
+        "to": "Medium"
+      },
+      "Hook, Swarmer": {
+        "from": "Fodder",
+        "to": "Light"
+      },
+      "Lit Fuse, Sapper": {
+        "from": "Light",
+        "to": "Medium"
+      },
+      "Raise, Summoner": {
+        "from": "Light",
+        "to": "Medium"
+      },
+      "Rally, War Banner": {
+        "from": "Medium",
+        "to": "Heavy"
+      },
+      "Ram, Telegraphed Charger": {
+        "from": "Medium",
+        "to": "Heavy"
+      },
+      "Shell Snap, Splitter": {
+        "from": "Medium",
+        "to": "Medium"
+      },
+      "Shield Shove, Heavy Shieldbearer": {
+        "from": "Heavy",
+        "to": "Heavy"
+      },
+      "Single Bolt, Skirmisher": {
+        "from": "Light",
+        "to": "Medium"
+      }
+    },
+    "order": [
+      "Hook, Swarmer",
+      "Cut-in, Pack Flanker",
+      "Shield Shove, Heavy Shieldbearer",
+      "Ram, Telegraphed Charger",
+      "Single Bolt, Skirmisher",
+      "Lit Fuse, Sapper",
+      "Shell Snap, Splitter",
+      "Raise, Summoner",
+      "Fairy-ring Raise, LA7 Ring-Weaver",
+      "Rally, War Banner",
+      "Dive, Flier",
+      "Erupt, Burrower",
+      "Back Kick, Plunderer"
+    ]
   },
   "unlocks": {
     "cell": "Opened by",

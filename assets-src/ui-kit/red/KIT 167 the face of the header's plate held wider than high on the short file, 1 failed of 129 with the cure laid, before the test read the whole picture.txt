@@ -1,0 +1,82 @@
+npx vitest run of fourteen files (the short run's, the faces', the kit's and three of tests/ui that name header.plate, with tests/engine-math.test.ts and tests/no-clock.test.ts), on 94b372c87 with the cure of KIT 167 laid and not yet committed, Dec 11, 2026, about 3:44 PM MT.
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+stdout | tests/ui/binders/wallet-room.test.ts > the wallet: the gold in its pill > a wallet of one digit up to the digits of the most a wallet keeps is drawn at the size of its row, in every carried file of Main, of the Store and of Upgrades, and the pill's right edge stands
+wallets: 698 files, 4886 wallets composed, 0 narrower than their words; 0 with the right edge moved
+stdout | tests/ui/binders/wallet-room.test.ts > the wallet: the gold in its pill > the grown pill meets no word and no control it did not meet as composed, but for the header's title on the upright phone and Main's lettering on the sideways phone
+wallets: 67 meet a word or a control: 67 in the two places owed (the fewest digits: main_menu sideways_phone lettering word: 5, upgrades upright_phone screen title: 4), 0 elsewhere
+ ✓ tests/world/kit/ui_kit.face_inset.test.ts (8 tests) 12244ms
+   ✓ the flat face of a plate up and down, the word face_inset (KIT 65) (8)
+     ✓ the middle of the flat face this file reads on the picture lies no more than 1 px from the middle the table says 2702ms
+     ✓ a table whose inset stands elsewhere than the picture's face fails the same reading 2304ms
+     ✓ refuses to ship a picture whose inset was measured at another size, and still gives the measure its pictures 4776ms
+     ✓ lays no inset in a build given other pictures than the kit ships 2419ms
+stdout | tests/ui/binders/wallet-room.test.ts > the wallet: the gold in its pill > each binder of the second helper's that lays a wallet draws the most a wallet keeps at the size of its row, the right edge where the file has it, in every carried file of its screen
+wallets of the most a wallet keeps, by screen: main_menu: 192, store: 362, upgrades: 144, buy_confirm: 264, refund_confirm: 47, world_map: 78, land_view: 60, loadout: 24, stable: 156, outfitter: 120; 0 narrower than their words; 0 with the right edge moved
+stdout | tests/ui/binders/wallet-room.test.ts > the wallet: the gold in its pill > on the upright phone the header laid for another moment's gold is that moment's header as composed, to the unit by which the composing's measure of the words and the page's differ: the pill, the title and the rule under it, in every screen whose header holds the three on one line
+headers of the upright phone: 2548 pairs of moments in 8 screens (buy_confirm, codex_achievements, codex_armoury, refund_confirm, stable, store, upgrades, world_map): 1717 box for box, the farthest 1 of a unit off, 0 farther than a unit
+ ✓ tests/ui/binders/wallet-room.test.ts (5 tests) 20100ms
+   ✓ the wallet: the gold in its pill (5)
+     ✓ a wallet of one digit up to the digits of the most a wallet keeps is drawn at the size of its row, in every carried file of Main, of the Store and of Upgrades, and the pill's right edge stands 12754ms
+     ✓ each binder of the second helper's that lays a wallet draws the most a wallet keeps at the size of its row, the right edge where the file has it, in every carried file of its screen 5396ms
+     ✓ on the upright phone the header laid for another moment's gold is that moment's header as composed, to the unit by which the composing's measure of the words and the page's differ: the pill, the title and the rule under it, in every screen whose header holds the three on one line 1919ms
+ ✓ tests/ui/binders/g2-row-ink.test.ts (4 tests) 8832ms
+ ✓ tests/world/kit/ui_kit.test.ts (29 tests) 22615ms
+   ✓ the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory, Defeat and Pause (29)
+     ✓ every part and icon the screens' layouts name has a part, is drawn by code, or is listed as lacking with the screens that ask it 1040ms
+     ✓ lays the names taken ahead of their screens, each with the screens that ask it; the chosen and the locked tile are pictures of their own 1296ms
+     ✓ holds every icon a carried layout of any screen names: a picture, a glyph by code, or listed; none is left to the composer's ring unsaid 681ms
+     ✓ reads an icon named by a path into the record's part pictures as the part whose name leads the file's name 2593ms
+     ✓ holds a part in every state a carried layout of any screen names: a picture of its own, or a state the styles make by code 1099ms
+     ✓ gives the same bytes from the same sources 2519ms
+     ✓ checks what it wrote as whole, and names a file that moved, one that is missing and one it did not write 316ms
+     ✓ holds what lies in public/assets/ui/, where it lies there, to the sources as they are now 2703ms
+     ✓ holds the Defeat art as two cuts of the picture Brandon picked, every colour pixel for pixel, each cut free of its ground by the hand-set outline, the one with his sword, the other the knight alone, registered not approved, asked by the placeholder's name 6755ms
+     ✓ THE CONTROL: a limit is read: the kit built again under a limit of one ms goes red 2409ms
+stdout | tests/ui/ink-middle.test.ts > a word in the middle of its plate stands there by its ink > up and down: the middle of the capitals' height of a one-line word is within half a point of the middle of its plate; a word lifted for its tail is drawn above the middle by no more than the cap of ruling (B) and that half point
+ink-middle: 5195 words of one line read on a plate, 0 off the middle before their lift; 948 of them lifted for a tail, the most 2 px, drawn that much above the middle
+stdout | tests/ui/ink-middle.test.ts > a word in the middle of its plate stands there by its ink > across: the middle of the ink of a marked one-line word, set in the middle with no icon beside it, is within half a pixel of the middle of its box
+ink-middle: 5968 marked words of one line set in the middle across, 0 with the ink's middle more than half a pixel off their box's
+stdout | tests/ui/ink-middle.test.ts > a word in the middle of its plate stands there by its ink > across, on every other screen: the same of every marked one-line word of the carried files outside the thirteen folders
+ink-middle: 22984 marked words of one line set in the middle across on the screens outside a ride, 0 with the ink's middle more than half a pixel off their box's
+ ✓ tests/ui/ink-middle.test.ts (5 tests) 10177ms
+ ❯ tests/world/kit/ui_kit.faces.test.ts (8 tests | 1 failed) 8018ms
+   ❯ the painted faces of the label plates (KIT 53) (8)
+     ✓ measures every asked row, and each is a row of the register built without a fault 8ms
+     ✓ measured each face on the very bytes the kit ships 5ms
+     × says on the register's row what the table says: px in from the four sides, a room inside the picture 12ms
+     ✓ gives a tab and a button their air, a share of the face's own height, and no other row one 1ms
+     ✓ gives the head plate its band, the face as a box of the picture, and no other row one 0ms
+     ✓ holds the taller name plate's room of the name inside its face across 0ms
+     ✓ refuses to ship a picture whose face was measured at another size, and still gives the measure its pictures (T52) 5460ms
+     ✓ lays no face in a build given other pictures than the kit ships 2526ms
+ ✓ tests/world/kit/ui_kit.lossless.test.ts (6 tests) 5023ms
+   ✓ the pictures the kit lets go ship as lossless WebP (KIT 108) (6)
+     ✓ the index names each with the PNG it was made of, as the kit cuts it today, and with the bytes that ship; each is fewer bytes than its PNG 920ms
+     ✓ every pixel is the one of the PNG: the script's own check decodes each WebP again and holds it px for px 4046ms
+ ✓ tests/world/kit/ui_kit.hold.test.ts (15 tests) 3530ms
+   ✓ the hold of the kit's pictures (7)
+     ✓ no picture a ride can show while it goes or stands still is let go: it is of a run 311ms
+     ✓ a picture never drawn while a ride goes is not held over a run: what only the screens over a ride that is over or behind Pause name is `over` 1122ms
+     ✓ a picture marked for the menus is named by no screen that stands in a run, and a part built into a control is of a run 978ms
+   ✓ the screens that ask the state `over` (3)
+     ✓ every picture of the word `over` is named or awaited by a screen of that list 1063ms
+ ✓ tests/world/kit/ui_kit.proof.test.ts (2 tests) 144ms
+ ✓ tests/no-clock.test.ts (2 tests) 179ms
+ ✓ tests/world/kit/ui_kit.trim.test.ts (11 tests) 1347ms
+   ✓ the pictures cut wider than any window draws them (11)
+     ✓ the kit's own script finds every trimmed file whole, pixel for pixel, where python3 with Pillow answers 1204ms
+stdout | tests/engine-math.test.ts > engine-math: the ban in src/sim/ and bots/, as a ratchet > says what is owed
+engine-math: the owed list is empty. Nothing in src/sim/ or bots/ is left to the engine; tests/engine-math-owed.json may go.
+ ✓ tests/engine-math.test.ts (14 tests) 20ms
+ ✓ tests/world/kit/ui_kit.short.test.ts (5 tests) 124ms
+stdout | tests/world/kit/ui_kit.memory.test.ts > the pictures held over a ride that the page draws far smaller than they are cut ship at their widest draw (KIT 132) > together they are loaded at fewer bytes than as cut
+ui kit memory: 5 pictures held over a ride, 3709160 bytes loaded as cut, 370248 at their widest draw, 3338912 fewer
+stdout | tests/world/kit/ui_kit.memory.test.ts > two pictures held for the menus that the page draws far smaller than they are cut ship at their widest draw (KIT 159) > together they are loaded at fewer bytes than as cut
+ui kit memory: 2 pictures held for the menus, 4741872 bytes loaded as cut, 1748908 at their widest draw, 2992964 fewer
+stdout | tests/world/kit/ui_kit.memory.test.ts > three more pictures held over a ride that the page draws smaller than they are cut ship at their widest draw (KIT 160) > together they are loaded at fewer bytes than as cut
+ui kit memory: 3 pictures more held over a ride, 3169752 bytes loaded as cut, 1682456 at their widest draw, 1487296 fewer
+ ✓ tests/world/kit/ui_kit.memory.test.ts (15 tests) 19ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/world/kit/ui_kit.faces.test.ts > the painted faces of the label plates (KIT 53) > says on the register's row what the table says: px in from the four sides, a room inside the picture
+AssertionError: header.plate: expected 151 to be greater than 171

@@ -22,12 +22,26 @@ export const RULED_IN_TAKE = 'assets-src/floor-la1/original/floor_tufts_t2.png';
 /** The row until the first cut: the tufts as painted and upright, the yellow named twice of three, six pictures. */
 export const DECALS_WERE: readonly DecalKind[] = DECALS.map((kind) => {
   if (!TUFT_KINDS.includes(kind.name)) return kind;
-  const { sizes: _sizes, lean: _lean, ...plain } = kind;
+  const { sizes: _sizes, lean: _lean, offLots: _offLots, ...plain } = kind;
   return { ...plain, frames: kind.name === 'flowers' ? FLOWERS_WERE : STONES_SIX };
 });
 
 /** The row between the two cuts (look.ts at 1f68412c): today's sizes and lean, the six pictures. */
 export const DECALS_SIX: readonly DecalKind[] = DECALS.map((kind) => {
   if (!TUFT_KINDS.includes(kind.name)) return kind;
-  return { ...kind, frames: kind.name === 'flowers' ? FLOWERS_SIX : STONES_SIX };
+  const { offLots: _offLots, ...on } = kind;
+  return { ...on, frames: kind.name === 'flowers' ? FLOWERS_SIX : STONES_SIX };
+});
+
+/**
+ * Today's row with the small stones and the flowers lying on the paving still, as they lay until the cure of row
+ * O3352 (look.ts, `offLots`; the lead's rulings of Dec 12, 2026, 6:11 and 7:38 AM MT): every other word of every kind is today's. The two rows
+ * above are without that word too, so that a row as it was is held against this one tuft for tuft; that the cure
+ * only takes tufts away is held on its own (stones-off-paving.test.ts, flowers-off-paving.test.ts,
+ * off-paving-laid.test.ts, tufts.test.ts).
+ */
+export const DECALS_ON_LOTS: readonly DecalKind[] = DECALS.map((kind) => {
+  if (kind.offLots === undefined) return kind;
+  const { offLots: _offLots, ...on } = kind;
+  return on;
 });

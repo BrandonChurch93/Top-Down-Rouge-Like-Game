@@ -1,0 +1,37 @@
+"""A READ, nothing written: where the blocks over the guide's bar lie in the worst second, for on, reduced and off, by the tool's own
+functions (assets-src/fx-flare/flash_guide.py: load, lum, count, hz). Prints text alone."""
+import sys, importlib.util
+from pathlib import Path
+import numpy as np
+ROOT = Path('/home/user/workspace/dusk-knight')
+spec = importlib.util.spec_from_file_location('fg', ROOT / 'assets-src/fx-flare/flash_guide.py')
+fg = importlib.util.module_from_spec(spec); sys.dont_write_bytecode = True; spec.loader.exec_module(fg)
+folder = ROOT / 'out/work/guide-o3486-2bdf03af'
+masks, secs = {}, {}
+for word in ('on', 'reduced', 'off'):
+    facts, S, w = fg.load(folder, word, 'wide')
+    scale, block = w['scale'], facts['blockPx']
+    fw, fh = fg.FIELD_CSS[0] * scale, fg.FIELD_CSS[1] * scale
+    got = fg.count(fg.lum(S), fg.hz(), block, fw, fh, round(fw * fh * fg.QUARTER), scale)
+    s = got['thatSecond']
+    masks[word], secs[word] = got['over'], s
+    m = got['over'][s]
+    print(word, 'worst second begins at picture', s, 'step', facts['steps'][s], 'blocks over', int(m.sum()), 'px', int(m.sum()) * block * block,
+          'in one field', got['pxOverInOneSecondInOneField'], 'most flashes', got['mostFlashes'])
+    fl = got['flashes'][s]
+    print('  blocks by their flashes in that second:', {int(k): int((fl == k).sum()) for k in range(0, int(fl.max()) + 1)})
+    g = fg.count(fg.lum(fg.coarser(S, 6)), fg.hz(), block * 6, fw, fh, round(fw * fh * fg.QUARTER), scale)
+    for which in ('thatSecond', 'thatSecondOverTheWindow'):
+        t = g[which]; mm = g['over'][t]; ys, xs = np.nonzero(mm)
+        print('  at 60 css px,', which, 'begins at picture', t, 'step', facts['steps'][t], 'blocks over', int(mm.sum()), 'px', int(mm.sum()) * (block * 6) ** 2,
+              'in one field', g['pxOverInOneSecondInOneField'], '; each block as x, y of its corner in px and its flashes:',
+              [(int(x) * block * 6, int(y) * block * 6, int(g['flashes'][t][y, x])) for y, x in zip(ys, xs)])
+    del S
+s = secs['on']
+a, r, o = masks['on'][s], masks['reduced'][s], masks['off'][s]
+print('IN THE SECOND OF on (picture %d): on %d, reduced %d, off %d blocks; on and off both %d; on alone %d; off alone %d; on and reduced both %d' %
+      (s, a.sum(), r.sum(), o.sum(), (a & o).sum(), (a & ~o).sum(), (o & ~a).sum(), (a & r).sum()))
+for name, m in (('on', a), ('off', o), ('on alone, not off', a & ~o)):
+    print('THE PLACE, %s: blocks over the bar in cells of 12 by 12 blocks (120 px), 9 rows by 16 columns, of 144 each:' % name)
+    for y in range(0, 108, 12):
+        print('  ' + ' '.join('%3d' % int(m[y:y + 12, x:x + 12].sum()) for x in range(0, 192, 12)))

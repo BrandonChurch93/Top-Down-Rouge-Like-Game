@@ -153,6 +153,18 @@ export interface KitPart {
    * (`addressesOf`, `heldIn`).
    */
   land?: string;
+  /**
+   * LINES LENT BY G3 (his yes of Dec 12, 2026, 9:56:15 PM MT; the keeper's row O3483): this word.
+   * THE ROW'S WORD OF ITS PAGE (`SCREENS_KEY`; the keeper's row O3483, the lead's ruling kt110 (4) of Dec 12,
+   * 2026: "the page paintings that never stand together (the Ending, the forge, Mount won and the like) are
+   * held ONE AT A TIME: the app takes a page painting up when its page opens and lets it go when the page
+   * closes"): the `id`s of the screens whose layouts lay the row, as the data names them (src/data/ui), ALWAYS
+   * A LIST (the kit builder's name and form, his mail of Dec 12, 2026, 9:31 PM MT: a prompt that stands over a
+   * page draws the page behind it, so a painting stands under more than one id). A loader told the page that
+   * stands neither fetches nor decodes a row whose list does not name it, and none with the word where no page
+   * is told (`addressesOf`, `heldIn`).
+   */
+  screens?: readonly string[];
   /** THE MARK of the pack (the sheets' pack writes the same): the original the picture was made from, or 'code'. */
   from?: string;
   made?: string;
@@ -317,6 +329,18 @@ const isLandWord = (v: unknown): v is string => typeof v === 'string' && LAND_CO
  * its own land alone (told `null`, no land is shown, and no row with the word is in).
  */
 const inLand = (row: KitPart, land: string | null | undefined): boolean => land === undefined || row.land === undefined || row.land === land;
+
+// LINES LENT BY G3 (his yes of Dec 12, 2026, 9:56:15 PM MT; the keeper's row O3483): the key, the word's shape and `inPage`, to the blank line.
+/** The key of a row's word of its page (`KitPart.screens`). */
+export const SCREENS_KEY = 'screens';
+/** Whether a row's word of its page is of the word's shape: a list of screens' ids, none empty, one at least. Which screens the data has is not asked here. */
+const isScreensWord = (v: unknown): v is readonly string[] => Array.isArray(v) && v.length > 0 && v.every((id) => typeof id === 'string' && id.length > 0);
+/**
+ * Whether a row is a page's: every row where nothing is told of the page (`page` left out: the register's own
+ * list, as before the word), a row without the word under every page and under none, a row with the word under
+ * the pages its list names alone (told `null`, no page stands, and no row with the word is in).
+ */
+const inPage = (row: KitPart, page: string | null | undefined): boolean => page === undefined || row.screens === undefined || (page !== null && row.screens.includes(page));
 
 /** The register of a tree with no pack: every part is a stand-in and the words keep the stand-in face. */
 export const NO_KIT: KitRegister = { version: 0, fonts: {}, parts: {} };
@@ -497,6 +521,12 @@ export function readRegister(raw: unknown): { register: KitRegister; faults: str
       delete read[LAND_KEY];
       faults.push(`${name} carries a word of its land that is no land's code of the data (${LAND_CODES.join(', ')})`);
     }
+    // LINES LENT BY G3 (his yes of Dec 12, 2026, 9:56:15 PM MT; the keeper's row O3483): this reading, five lines.
+    // A word of its page that is no list of screens' ids is said and left unread, as the window's and the land's.
+    if (read[SCREENS_KEY] !== undefined && !isScreensWord(read[SCREENS_KEY])) {
+      delete read[SCREENS_KEY];
+      faults.push(`${name} carries a word of its page that is no list of screens' ids`);
+    }
     parts[name] = faults.length === said ? (row as KitPart) : (read as unknown as KitPart);
   }
   for (const [name, row] of Object.entries(parts)) {
@@ -541,7 +571,12 @@ export const COMMITTED_FAULTS: readonly string[] = read.faults;
  * the box (the thumb of a list's scroll bar, which scrolls down: src/ui/compose.ts `scrollBar`; the look
  * sample's settings.173). Without it a turned part is read lying down, as its row says.
  */
-export interface Piece { part: string; state?: string; pt: number; unit?: number; slice_pt?: number; floor?: string | false; upright?: true }
+/**
+ * `wears`: the bought look the element says its part wears, by the look's data id (src/ui/layouts.ts
+ * `LayoutElement.wears`; row O3262). Told and not drawn: `rowOf` and `lay` do not read it, and the part's own
+ * row draws as before, until the kit holds the looks' pictures.
+ */
+export interface Piece { part: string; state?: string; pt: number; unit?: number; slice_pt?: number; floor?: string | false; upright?: true; wears?: string }
 
 /**
  * How a part is put on the canvas. `slices`: the picture cut at `cut`, drawn `width` by `height` of its own
@@ -1026,9 +1061,24 @@ export function inkMatrix(ink: string): number[] {
  * family are left out (`KitPart.window`); by address: a picture that a row of this window reads too is named.
  * Told the `land` the standing screen shows, the rows of another land are left out (`KitPart.land`), and every
  * row with the word where it is told `null` (no land is shown); left out, nothing is asked of the land.
+ * LINES LENT BY G3 (his yes of Dec 12, 2026, 9:56:15 PM MT; the keeper's row O3483): the fourth word, `page`.
+ * Told the `page` that stands, the rows whose list of screens does not name it are left out (`KitPart.screens`),
+ * and every row with the word where it is told `null` (no page is told); left out, nothing is asked of the page.
  */
-export function addressesOf(register: KitRegister, family?: Family | null, land?: string | null): string[] {
-  return [...new Set(Object.values(register.parts).filter((row) => inWindow(row, family) && inLand(row, land)).flatMap((row) => filesOf(row).map((file) => addressOf(file))))].sort();
+export function addressesOf(register: KitRegister, family?: Family | null, land?: string | null, page?: string | null): string[] {
+  return [...new Set(Object.values(register.parts).filter((row) => inWindow(row, family) && inLand(row, land) && inPage(row, page)).flatMap((row) => filesOf(row).map((file) => addressOf(file))))].sort();
+}
+
+/**
+ * LINES LENT BY G3 (his yes of Dec 12, 2026, 9:56:15 PM MT; the keeper's row O3483): this function.
+ * The addresses of the rows held by their page that a page lays (`KitPart.screens`), sorted, each once: none
+ * where no page is told and where no row names it. The app says them to its telling (src/app/world.ts
+ * `holds`): where they are the same before and after a change of screen the kit holds the same, and is not
+ * told again.
+ */
+export function pageRows(register: KitRegister, page: string | null): string[] {
+  if (page === null) return [];
+  return [...new Set(Object.values(register.parts).filter((row) => row.screens !== undefined && row.screens.includes(page)).flatMap((row) => filesOf(row).map((file) => addressOf(file))))].sort();
 }
 
 /**
@@ -1072,11 +1122,12 @@ const LET_GO: Record<Hold, readonly string[]> = { run: ['menus', 'over'], over: 
  * time lets go read (`LET_GO`). By address: a picture a row that stays reads too stays (a copy of it, a well's
  * shape).
  */
-export function heldIn(register: KitRegister, word: Hold, family?: Family | null, land?: string | null): string[] {
-  const all = addressesOf(register, family, land);
+export function heldIn(register: KitRegister, word: Hold, family?: Family | null, land?: string | null, page?: string | null): string[] {
+  // LINES LENT BY G3 (his yes of Dec 12, 2026, 9:56:15 PM MT; the keeper's row O3483): the fifth word, `page`, here and in `stays`.
+  const all = addressesOf(register, family, land, page);
   const goes = LET_GO[word];
   if (goes.length === 0) return all;
-  const stays = new Set(Object.values(register.parts).filter((row) => inWindow(row, family) && inLand(row, land) && (row.hold === undefined || !goes.includes(row.hold))).flatMap((row) => filesOf(row).map((file) => addressOf(file))));
+  const stays = new Set(Object.values(register.parts).filter((row) => inWindow(row, family) && inLand(row, land) && inPage(row, page) && (row.hold === undefined || !goes.includes(row.hold))).flatMap((row) => filesOf(row).map((file) => addressOf(file))));
   return all.filter((address) => stays.has(address));
 }
 

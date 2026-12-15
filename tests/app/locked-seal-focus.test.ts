@@ -52,6 +52,10 @@
 // `pointerPress`, `keysTakeUp`), each with the page's line: if the cure is laid in the page, and not in the
 // Focus, those helpers take the page's new calls. Each OWED is an expected fail with its row in
 // tests/tools/skips.list.ts. No number of the game is typed here.
+//
+// CURED, Dec 11, 2026 (the app's builder): THE WAIT. `Focus.on` asked with no control at all leaves the focus as
+// it stands (src/app/inputs/intents.ts): OWED 1 and OWED 2 are plain tests now, green in the four windows, and
+// their two rows are out of tests/tools/skips.list.ts. OWED 3 (THE POINTER) stays an expected fail with its row.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
@@ -168,11 +172,11 @@ describe('the Land view: the focus after a press of a locked seal (row O3099)', 
       expect(each(window, (won, level) => { const { core, focus } = keysConfirm(window, won, level); return keysTakeUp(core, focus); }, sealControl)).toEqual([]);
     }, WAY_MS);
 
-    it.fails(`OWED 1 (row O3099), ${window}: by the keys, the picture after the Confirm on a locked seal waiting once before it comes: the focus stands on that seal`, () => {
+    it(`OWED 1 (row O3099), ${window}: by the keys, the picture after the Confirm on a locked seal waiting once before it comes: the focus stands on that seal`, () => {
       expect(each(window, (won, level) => { const { core, focus } = keysConfirm(window, won, level); pictureWaits(core, focus); return keysTakeUp(core, focus); }, sealControl)).toEqual([]);
     }, WAY_MS);
 
-    it.fails(`OWED 2 (row O3099), ${window}: a second Confirm after that wait leaves the chosen level as it was`, () => {
+    it(`OWED 2 (row O3099), ${window}: a second Confirm after that wait leaves the chosen level as it was`, () => {
       expect(each(window, (won, level): number | string => {
         const { core, focus } = keysConfirm(window, won, level);
         pictureWaits(core, focus);

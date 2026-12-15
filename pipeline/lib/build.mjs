@@ -48,6 +48,7 @@ import { readTougherStart, TougherStartError } from './tougherstart.mjs';
 import { readOneBarBosses, OneBarBossesError } from './onebarbosses.mjs';
 import { readRelicTagFills, RelicTagFillsError } from './relictagfills.mjs';
 import { readEliteSummons, EliteSummonsError } from './elitesummons.mjs';
+import { readTougherTiers, TougherTiersError } from './toughertiers.mjs';
 import { readRoleCaps, RoleCapsError } from './rolecaps.mjs';
 import { readTouchStickPlace, TouchStickPlaceError } from './touchstickplace.mjs';
 import { readHitFlashMost, HitFlashMostError } from './hitflashmost.mjs';
@@ -82,6 +83,84 @@ import { readNameInSentence } from './nameinsentence.mjs';
 import { sha256, gitBlobId, stableJson, cmp, withoutAddresses, ADDRESS } from './util.mjs';
 
 export class BuildError extends Error {}
+
+/** The field the build gives every cue beside the columns of its row: the lines of the map that give a sound an entry key. */
+export const CUE_ENTRY_MAP = 'entry_map';
+/**
+ * The lines of the plan's map of the sounds (coverage.tsv) that give a sound an entry key ("<card> with <sound>
+ * at entry key <n>"): each with its line (from one) and the words of its first cell.
+ */
+export function cueEntryMap(text) {
+  return text.split('\n').map((words, i) => ({ line: i + 1, words: words.split('\t')[0] })).filter((l) => / at entry key /.test(l.words));
+}
+/**
+ * A number of a cue read from the map says the map's file and its lines, not the cue's own line; every line of
+ * the map the row's pattern finds must give the number the reader took, or the build stops by name.
+ * @param r what readEliteNumbers made of the cues (its provenance is set here)
+ */
+export function holdCueMapReads(r, entryMap, mapFile, wherePath) {
+  for (const id of r.order) for (const [key, p] of Object.entries(r.provenance[id].names)) {
+    if (p.field !== CUE_ENTRY_MAP) continue;
+    const pattern = new RegExp(p.read.slice(p.read.indexOf('/') + 1, -1)), held = r.cards[id].numbers[key];
+    const found = entryMap.map((l) => ({ line: l.line, word: pattern.exec(l.words)?.[1] })).filter((l) => l.word !== undefined);
+    if (found.length === 0) throw new BuildError(`${wherePath}: ${key} of ${id} is read from ${mapFile}, and no line of it holds the words of ${p.read}`);
+    const other = found.find((l) => Number(l.word) !== held);
+    if (other) throw new BuildError(`${wherePath}: ${key} of ${id} is ${held} on line ${found[0].line} of ${mapFile} and "${other.word}" on line ${other.line}: the map must give the words of ${p.read} one key`);
+    p.file = mapFile; p.line = found[0].line; p.lines = found.map((l) => l.line);
+  }
+}
+/** The field of a read BY BODY (row O3496): the same lines of the map, read where the plan gives a sound one entry key on one body's line and another on another body's. */
+export const CUE_ENTRY_MAP_BY_BODY = 'entry_map_by_body';
+/** What a line of the map that gives an entry key opens with: the shown name of its body and its land ("<shown name> (LA<n>) ..."). */
+const MAP_LINE_BODY = /^(.+?) \(LA(\d+)\)/;
+/**
+ * The ids of the Bestiary by shown name and land (the catalogue's groups "Bestiary / LA<n>: ..."): a function that
+ * gives the id of the one body of that land with that shown name, or undefined where the land holds none or two.
+ */
+export function bestiaryBodyOf(groups) {
+  const plain = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const bodies = [];
+  for (const [name, group] of Object.entries(groups)) {
+    const m = /^Bestiary \/ LA(\d+):/.exec(name);
+    if (!m) continue;
+    for (const id of group.order) bodies.push({ id, land: Number(m[1]), shown: plain(group.items[id]['Shown name'].raw) });
+  }
+  return (shown, land) => { const hits = bodies.filter((b) => b.land === land && b.shown === plain(shown)); return hits.length === 1 ? hits[0].id : undefined; };
+}
+/**
+ * A number of a cue the map gives BY BODY (row O3496; the lead's word of Dec 12, 2026, pb117): every line of the map
+ * the row's pattern finds is one body's own, and its number is that body's. The cue then holds NO one number under
+ * the key (a reader that asks by the cue alone is told none, never another body's): the numbers go out by the body's
+ * id. The build stops by name where the pattern finds no line, where a line opens with no one body of the Bestiary,
+ * where one body stands on two lines with two numbers, and where every body stands on one number (such a cue is
+ * read by the field entry_map, whose one key the map must hold on every line).
+ * @param r what readEliteNumbers made of the cues (its number under such a key is taken out; its provenance is set here)
+ * @param bodyOf (shown name, land) => the body's id, or undefined (bestiaryBodyOf)
+ * @returns {Record<string, Record<string, Record<string, number>>>} by cue, by body id, by key
+ */
+export function cueMapReadsByBody(r, entryMap, mapFile, wherePath, bodyOf) {
+  const out = {};
+  for (const id of r.order) for (const [key, p] of Object.entries(r.provenance[id].names)) {
+    if (p.field !== CUE_ENTRY_MAP_BY_BODY) continue;
+    const pattern = new RegExp(p.read.slice(p.read.indexOf('/') + 1, -1));
+    const found = entryMap.map((l) => ({ line: l.line, words: l.words, word: pattern.exec(l.words)?.[1] })).filter((l) => l.word !== undefined);
+    if (found.length === 0) throw new BuildError(`${wherePath}: ${key} of ${id} is read by body from ${mapFile}, and no line of it holds the words of ${p.read}`);
+    const numbers = {}, lines = {};
+    for (const l of found) {
+      const m = MAP_LINE_BODY.exec(l.words), body = m ? bodyOf(m[1], Number(m[2])) : undefined;
+      if (!body) throw new BuildError(`${wherePath}: ${key} of ${id} is read by body, and line ${l.line} of ${mapFile} opens with no one body of the Bestiary ("${m ? `${m[1]} (LA${m[2]})` : l.words}")`);
+      const n = Number(l.word);
+      if (!Number.isInteger(n) || n < 1) throw new BuildError(`${wherePath}: ${key} of ${id} on line ${l.line} of ${mapFile} is no place from one: "${l.word}"`);
+      if (Object.hasOwn(numbers, body) && numbers[body] !== n) throw new BuildError(`${wherePath}: ${key} of ${id} is ${numbers[body]} on line ${lines[body]} of ${mapFile} and "${l.word}" on line ${l.line}, for the one body ${body}`);
+      if (!Object.hasOwn(numbers, body)) { numbers[body] = n; lines[body] = l.line; }
+    }
+    if (new Set(Object.values(numbers)).size < 2) throw new BuildError(`${wherePath}: ${key} of ${id} is read by body, and every body the map names for it stands on the one key ${Object.values(numbers)[0]}: such a cue is read by the field ${CUE_ENTRY_MAP}`);
+    delete r.cards[id].numbers[key];
+    for (const [body, n] of Object.entries(numbers)) ((out[id] ??= {})[body] ??= {})[key] = n;
+    p.file = mapFile; p.line = found[0].line; p.lines = found.map((l) => l.line); p.byBody = lines;
+  }
+  return out;
+}
 
 /** The files of the list that are not under the root (a sparse clone without them, or a path the planning has not laid). */
 export function missingSources(root, files) {
@@ -548,6 +627,14 @@ export function buildData(root, opt = {}) {
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
   } catch (e) { if (e instanceof EliteSummonsError) throw new BuildError(e.message); throw e; }
+  // The two health classes of a tougher tier, by the card whose Changes opens "Tougher tier" (views.tougherTiers).
+  try {
+    const r = readTougherTiers(enemyCards.values.cards, enemyCards.provenance.cards, settings);
+    views.values.tougherTiers = r.value;
+    views.provenance.tougherTiers = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+  } catch (e) { if (e instanceof TougherTiersError) throw new BuildError(e.message); throw e; }
   // The bosses that share one bar: the one bullet of "What the HUD shows" (views.oneBarBosses).
   try {
     const bossesFile = `${planDir}/ENEMIES-bosses.md`, md = firstRun.byPath.get(bossesFile);
@@ -1005,17 +1092,28 @@ export function buildData(root, opt = {}) {
   const cueNumbersWhere = 'pipeline/cue-numbers.where.tsv';
   const cueNumbers = (() => {
     const cuesFile = `${soundDir}/cues.tsv`, columns = cues.columns.filter((c) => !cues.numericColumns.includes(c));
-    const asCards = { cards: cues.order.map((id) => ({ heading: id, file: cuesFile, fields: Object.fromEntries(columns.map((c) => [c, { raw: String(cues.rows[id][c] ?? ''), measures: [] }])) })) };
-    const asProv = { cards: cues.order.map((id) => ({ line: cues.provenance[id].line, fields: Object.fromEntries(columns.map((c) => [c, cues.provenance[id].line])) })) };
+    // The entry key of a sound whose own row names none (row O3296): the plan writes it in the table of the shared
+    // entry sound, whose lines stand one a card in the map (coverage.tsv): "<card> with <sound> at entry key <n>".
+    // Those lines are one more field of every cue, CUE_ENTRY_MAP, beside the columns of its row: a row of the
+    // where file reads it as it reads a column, by a pattern that names the cue's sound. A sound the map names on
+    // two lines (a family's) must stand on one key in both, or the build stops by name.
+    const mapFile = `${soundDir}/coverage.tsv`, entryMap = cueEntryMap(readSource(mapFile));
+    for (const field of [CUE_ENTRY_MAP, CUE_ENTRY_MAP_BY_BODY]) if (columns.includes(field)) throw new BuildError(`${cuesFile}: the column ${field} of the list has the name of the field the build gives the map's lines`);
+    const mapWords = entryMap.map((l) => l.words).join('\n');
+    const asCards = { cards: cues.order.map((id) => ({ heading: id, file: cuesFile, fields: Object.fromEntries([...columns.map((c) => [c, { raw: String(cues.rows[id][c] ?? ''), measures: [] }]), [CUE_ENTRY_MAP, { raw: mapWords, measures: [] }], [CUE_ENTRY_MAP_BY_BODY, { raw: mapWords, measures: [] }]]) })) };
+    const asProv = { cards: cues.order.map((id) => ({ line: cues.provenance[id].line, fields: Object.fromEntries([...columns, CUE_ENTRY_MAP, CUE_ENTRY_MAP_BY_BODY].map((c) => [c, cues.provenance[id].line])) })) };
     let r;
     try {
       r = readEliteNumbers(asCards, asProv, {}, cuesFile, () => null, { path: cueNumbersWhere, text: fs.readFileSync(path.join(root, cueNumbersWhere), 'utf8') });
     } catch (e) { if (e instanceof EliteNumberError) throw new BuildError(`${e.message} (a card of this file is a cue of ${cuesFile}, a field one of its columns)`); throw e; }
     if (r.order.length === 0) throw new BuildError(`${cueNumbersWhere}: the file names no cue`);
     if (r.counts.numbers !== (r.counts.byPattern ?? 0)) throw new BuildError(`${cueNumbersWhere}: every read of a cue is by a pattern of the plan's words (column/pattern/)`);
-    views.values.cueNumbers = { order: [...r.order], names: [...r.names].sort(cmp), cues: Object.fromEntries(r.order.map((id) => [id, { cue: id, file: cuesFile, name: String(cues.rows[id].name), numbers: r.cards[id].numbers }])) };
+    holdCueMapReads(r, entryMap, mapFile, cueNumbersWhere);
+    // Row O3496: a family's sound the map gives another key on another body's line holds its numbers by the body's id, and no one number.
+    const byBody = cueMapReadsByBody(r, entryMap, mapFile, cueNumbersWhere, bestiaryBodyOf(catalogue.values.groups));
+    views.values.cueNumbers = { order: [...r.order], names: [...r.names].sort(cmp), cues: Object.fromEntries(r.order.map((id) => [id, { cue: id, file: cuesFile, name: String(cues.rows[id].name), numbers: r.cards[id].numbers, ...(byBody[id] ? { byBody: byBody[id] } : {}) }])) };
     views.counts.views++;
-    views.provenance.cueNumbers = { file: cuesFile, line: r.provenance[r.order[0]].line, where: cueNumbersWhere, how: 'the cues of the where file: each key by its read, the plan\'s words of one column of the cue\'s row as a pattern with one group (figures, a count in a word, a place in an order in a word)', counts: { cues: r.order.length, numbers: r.counts.numbers }, cues: r.provenance };
+    views.provenance.cueNumbers = { file: cuesFile, line: r.provenance[r.order[0]].line, where: cueNumbersWhere, how: `the cues of the where file: each key by its read, the plan's words of one column of the cue's row as a pattern with one group (figures, a count in a word, a place in an order in a word); the field ${CUE_ENTRY_MAP} is no column of the row: it is the lines of ${mapFile} that give a sound an entry key; the field ${CUE_ENTRY_MAP_BY_BODY} is the same lines read by body: where the plan gives a sound another key on another body's line the cue holds no one number under the key, and byBody holds each body's under the body's id`, counts: { cues: r.order.length, numbers: r.counts.numbers }, cues: r.provenance };
     views.names = Object.keys(views.values).sort(cmp);
     return r;
   })();

@@ -83,6 +83,10 @@ describe('a giant\'s death is said to the enemies in their own word of a kill', 
     const all = giantFights();
     const last = all.filter(isLast);
     console.log(`GIANTS: ${all.length} fights of a giant in the data, ${last.length} the last of its level: ${last.map((g) => `${g.level} fight ${g.fight} (of the ${g.of})`).join(', ')}`);
+    // Both kinds are played below: a giant that ends its level and a giant that does not. Were the data to
+    // lose the first kind, the last boss's half of the clause below would be played by no giant (J 224: this
+    // expect was not here, and the file stood green with none counted).
+    expect(last.length).toBeGreaterThan(0);
     expect(all.length).toBeGreaterThan(last.length);
   });
 

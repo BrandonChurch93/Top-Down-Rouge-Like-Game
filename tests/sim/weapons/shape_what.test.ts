@@ -39,6 +39,7 @@ import { mutationId } from '../../../src/sim/weapons/mutation';
 import { planWord, planWords } from '../../../src/sim/weapons/plan_words';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
+import { WAIT_WORD, waitWords } from './falcons_wait';
 import { checkRows, forward, fusionRow, liftMarks, rideStraight, run, still, weaponFixture } from './helper';
 import type { CheckRow, Form, WeaponFixture } from './helper';
 
@@ -304,6 +305,13 @@ describe('the words the weapons say: the words of WORDS and no other, the same o
   }
 
   it('the rides above saw every word that is named, and no other', () => {
-    expect([...words].sort()).toEqual(WORDS.map(named).sort());
+    // The words of the birds that wait (row O2951; falcons_wait.ts) hold two numbers of the data, so they are
+    // no names of WORDS: every one seen is one the data allows, and some were seen. Every other word seen is
+    // a word of WORDS, and every word of WORDS was seen, as before.
+    const ofWait = (w: string): boolean => WAIT_WORD.test(w.slice(w.indexOf(' ') + 1));
+    const waiting = [...words].filter(ofWait);
+    expect(waiting.length).toBeGreaterThan(0);
+    expect(waiting.filter((w) => !waitWords().includes(w))).toEqual([]);
+    expect([...words].filter((w) => !ofWait(w)).sort()).toEqual(WORDS.map(named).sort());
   });
 });

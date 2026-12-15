@@ -2,6 +2,10 @@
 // yes of Dec 5, 2026, 9:33 PM MT, on the lords' reading of 9:28 PM MT; the lead's row of 9:18 PM MT, the
 // scene's words).
 //
+// O3163 (the keeper's row of Dec 11, 2026; R181, src/sim/contract/types.ts, BARRIER_ENDS): the row's end is told
+// 'sunk', the plan's own word (ENEMIES-lords.md l.89: "the pikes sink before the next tell"; l.90: "a separate
+// pike row rising, standing and sinking"), at every end the frame gives it. Before it the word was 'lowered':
+//
 // The scene reads how a barrier went from the event barrierEnded and, where the word is 'lowered', from two
 // ticks: gone before its `until` it broke early (a row sinks), gone at its `until` it is spent (gone in one
 // step). So the scene must know on which tick the lords' frame takes a row off (frame.ts, sinkProps, by
@@ -9,9 +13,9 @@
 // recovery's ticks).
 //
 // One clause, one test:
-//   1. THE PLAIN END: at the recovery's end each row's end is told 'lowered' with the word 'pikes', once, and
+//   1. THE PLAIN END: at the recovery's end each row's end is told 'sunk' with the word 'pikes', once, and
 //      ON the tick of the row's own `until`: the last tick the field holds it is the tick before;
-//   2. AN EARLY END, by a gate: told 'lowered' with the word, BEFORE the row's `until`.
+//   2. AN EARLY END, by a gate: told 'sunk' with the word, BEFORE the row's `until`.
 //
 // The fight is Vane's of LA1.10 on the real loop (union-ride.ts, lordRide), struck to Phase II; the card is
 // its first V3 Pike Wall. Nothing of the game is typed here.
@@ -48,7 +52,7 @@ function standing(): { r: LordRide; stood: Barrier[] } {
 }
 
 describe('the tick a pike row\'s end is told on, against its own until, on the real loop', () => {
-  it('1. the plain end: told lowered with the word, once a row, ON the tick of the row\'s until; the field holds it to the tick before', () => {
+  it('1. the plain end: told sunk with the word, once a row, ON the tick of the row\'s until; the field holds it to the tick before', () => {
     const { r, stood } = standing();
     const until = stood[0]!.until;
     expect(stood[1]!.until).toBe(until);
@@ -61,7 +65,7 @@ describe('the tick a pike row\'s end is told on, against its own until, on the r
     const gone = r.state.clock.tick;
     const told = ended(r);
     expect(told.map((e) => e.id).sort()).toEqual(stood.map((b) => b.id).sort());
-    for (const e of told) expect(e).toMatchObject({ how: 'lowered', what: WORD });
+    for (const e of told) expect(e).toMatchObject({ how: 'sunk', what: WORD });
     // The frame took them off at the recovery's end: he is in the recovery no more.
     expect(r.own().step).not.toBe('recovery');
     console.log(`PIKES END TICK 1: raised at tick ${stood[0]!.from}, until ${until}; the last tick the field held them ${last}; told '${told[0]!.how}' on tick ${told[0]!.tick}, the first tick without them ${gone}; he is in '${r.own().step}'`);
@@ -73,7 +77,7 @@ describe('the tick a pike row\'s end is told on, against its own until, on the r
     expect(ended(r)).toHaveLength(2);
   });
 
-  it('2. an early end, by a gate: told lowered with the word, BEFORE the row\'s until', () => {
+  it('2. an early end, by a gate: told sunk with the word, BEFORE the row\'s until', () => {
     const { r, stood } = standing();
     const until = stood[0]!.until;
     r.step();
@@ -86,7 +90,7 @@ describe('the tick a pike row\'s end is told on, against its own until, on the r
     r.step();
     const told = ended(r);
     expect(told.map((e) => e.id).sort()).toEqual(stood.map((b) => b.id).sort());
-    for (const e of told) expect(e).toMatchObject({ how: 'lowered', what: WORD });
+    for (const e of told) expect(e).toMatchObject({ how: 'sunk', what: WORD });
     console.log(`PIKES END TICK 2: raised at tick ${stood[0]!.from}, until ${until}; told '${told[0]!.how}' on tick ${told[0]!.tick} by a gate, ${until - told[0]!.tick} ticks before; he is in '${r.own().step}'`);
     for (const e of told) expect(e.tick).toBeLessThan(until);
     // Told once: nothing more of them at the tick their until comes.

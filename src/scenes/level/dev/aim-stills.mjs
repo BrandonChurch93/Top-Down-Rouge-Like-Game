@@ -1,7 +1,7 @@
 // THE STILLS OF THE AIM (the lead's order of Dec 5, 2026, 10:01 PM MT: "a still of each forward weapon riding
 // up, down and aslant"; Brandon's word of 9:31 PM MT):
 //   node src/scenes/level/dev/aim-stills.mjs [--window wide] [--weapons greatsword,knight_lance] [--seed 20261202]
-//        [--side 520] [--most 3600] [--linger 6] [--label now]
+//        [--side 520] [--most 3600] [--linger 6] [--label now] [--main SHA]
 // For each forward weapon of the list below the dev page (dev/index.html, the game's packs entered) rides the
 // real rules with the knight carrying that weapon alone and one steering input (dev.ts, aimRide), four times:
 // up, down, aslant up and to the right, aslant down and to the left. Each ride stops on a tick the weapon's
@@ -17,7 +17,6 @@
 // end) and the way the scene reads (aim.ts), both as angles, and how far apart the two lie.
 // The page is served by the pinned Vite from the source, with no build; the browser is the machine's own
 // Chromium through playwright-core, headless.
-import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { crc32, deflateSync, inflateSync } from 'node:zlib';
 import { createServer } from 'vite';
@@ -161,7 +160,8 @@ function sheetOf(panels) {
   return pngOf(w, w, out);
 }
 
-const main = execFileSync('git', ['merge-base', 'HEAD', 'origin/main'], { cwd: ROOT, encoding: 'utf8' }).trim().slice(0, 8);
+// The main the tree stands on is named by hand (--main): a clone that fetches no branch name holds a stale origin/main.
+const main = typeof a.main === 'string' ? a.main : 'unnamed';
 const server = await createServer({
   configFile: false, root: ROOT, logLevel: 'error',
   server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, watch: null },

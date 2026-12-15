@@ -42,8 +42,61 @@ const WALK_MS = RIDES_LOOP_MS + RIDES_LOOP_MS;
  * Counted anew by G2 on Dec 10, 2026 with the build's own 72 files of Main with the NEW badge over STORE (the
  * keeper's row O2418, LEAD-RULINGS.md LR430 (2); `main_menu` in CARRY.json's `build`): they hold 24 more (the
  * pointer of the lock tooltip where it stands turned, as their twins without the badge do), none with children.
+ * Counted anew by G2 on Dec 10, 2026 with three carries of the app builder's lot, none with children: the build's
+ * own 144 files of Main with a locked door's tip beside the Resume card (row O2838; `main_menu` in CARRY.json's
+ * `build`) hold 11 more (the tip's pointer where it stands turned); the planning's twelve files of the Land view
+ * after an Abandon (row O2012; `level_after_abandon` in `screens`) hold 226 more and the build's own 24 of a
+ * level's records (`land_view` in `build`) 452 more (the dashes of the land's way, as the others of the screen).
+ * Counted anew by G2 on Dec 10, 2026 with one carry, none with children: the build's own twelve files of the
+ * Settings' paused Save group with Export's tip (floor reader 3's finding; `save_from_pause_export_done`)
+ * hold 36 more (the turned pieces of the group, as its twins without the tip hold them, and the tip's pointer).
+ * Counted anew by G2 on Dec 11, 2026 with one carry, none with children: the build's own 72 files of Main with a
+ * locked door's tip beside VIEW VICTORY (the keeper's row of rev 278, thing (a); floor reader 1's failing test
+ * tests/ui/binders/main-tip-beside-victory.test.ts; `main_menu` in CARRY.json's `build`) hold 28 more (the
+ * tip's pointer where it stands turned).
+ * Counted anew by G2 on Dec 11, 2026 with one carry, none with children: the build's own 120 files of the Pause
+ * and of the three prompts over it, composed under each banner of the save (the keeper's rows O3019, O3033 and
+ * O2870 (b); pipeline/compose/banner_room.py; `pause`, `leave_prompt`, `end_run_confirm` and `restart_confirm`
+ * in CARRY.json's `build`) hold 360 more (the turned pieces of the calm files they are composed of).
+ * Counted anew by G2 on Dec 11, 2026 with one carry, none with children: the build's own 72 files of the Stats
+ * tab of the Pause with the caps of a keyboard or of a controller, and under each banner of the save (the
+ * keeper's row O3043; pipeline/compose/moments/pause.py `caps`; `pause` in CARRY.json's `build`) hold 216 more
+ * (the turned pieces of the planning's Stats tab they are composed of).
+ * Counted anew by G2 on Dec 11, 2026 with one carry, none with children: the build's own 144 files of the Victory
+ * and of the Defeat, composed under each banner of the save (the keeper's row O3042 and the Victory's half of
+ * O3019; pipeline/compose/moments/victory.py, defeat.py; `victory` and `defeat` in CARRY.json's `build`) hold
+ * 216 more (the turned pieces of the planning's own results they are composed of).
+ * Counted anew by G2 on Dec 11, 2026 with one carry, none with children: the build's own 504 files of Main with
+ * the longest record of the open level (the keeper's row O3220; pipeline/compose/moments/main_menu.py;
+ * `<moment>_longest_not_approved` in CARRY.json's `build`) hold 86 more, each the pointer of a lock tooltip
+ * (`tooltip pointer`), as the moments they are composed of hold it. The 96 files of the Loadout's found
+ * weapons carried the same day (row O196) hold none.
+ * Counted anew by G2 on Dec 12, 2026 with one carry, none with children: the build's own 144 files of the
+ * Victory with the strip of the things a ride won and with the deeds' lines (the keeper's row O1789;
+ * pipeline/compose/moments/victory.py `settled`; `<moment>_won_<n>_not_approved` and
+ * `victory_deed_lines_not_approved` in CARRY.json's `build`) hold 432 more (the turned pieces of the planning's
+ * own results they are composed of). The 24 files of the Defeat carried for the same row hold none.
+ * Counted anew by G2 on Dec 12, 2026 with one carry more, none with children: the 264 files of the Victory's
+ * strips' forms in the room under each of the save's banners (the keeper's row O3331;
+ * pipeline/compose/moments/victory.py `more`, pipeline/compose/banner_room.py `under`) hold 792 more, three a
+ * file as their calm forms hold them. The 132 files of the Defeat carried for the same row hold none.
+ * Counted anew by the data's builder on Dec 11, 2026, on the app builder's word of 6:14 AM MT, with the planning's
+ * twelve files of the Pause with key caps in the carry (`pause_key_caps` of `pause`; the keeper's row O3043,
+ * LEAD-RULINGS.md LR402): they hold 36 more (the four corner tiles of the field in nine files), none with children.
+ * And with the planning's twelve files of the Pause with the controller's caps in the carry the same day
+ * (`pause_focus_tab` of `pause`; the same row, the lead's ruling of 6:20 AM MT): 36 more, the same tiles in nine
+ * files, none with children.
+ * Counted anew by the data's builder on Dec 11, 2026 with the build's own 18 files of the mouse's two lessons of
+ * the ride on the three touch families (the keeper's row O3191, the lead's ruling sa104 (2); `teach_captions`,
+ * src/ui/carry/teach_captions.json `build.moments`): they hold 48 more (the four corner tiles of the field in
+ * the twelve files of the iPad and the sideways phone, as the keys' lesson of the same windows holds them), none
+ * with children.
+ * Counted anew by G2 on Dec 12, 2026 with the build's own 48 files of those two moments of the Pause in the room
+ * under each of the save's two banners (the keeper's row O3019; `cannot_save_` and `other_tab_` of
+ * `pause_key_caps_not_approved` and `pause_focus_tab_not_approved`, CARRY.json `build.pause`): they hold 144 more
+ * (the four corner tiles of the field in nine files of each of the four moments), none with children.
  */
-const TURNED = 4339;
+const TURNED = 7458;
 /** Of them, the ones with children, which tests/ui/turned-groups.test.ts holds. */
 const GROUPS = 146;
 

@@ -110,6 +110,12 @@ interface FieldOwn {
    */
   propOwed?: string[];
   /**
+   * Row O3546: the world tick each food breakable that lies far behind was first found so, by the prop's id
+   * (farBarrels). An entry stands only while its breakable is far; absent while none is, so a ride on which
+   * no food breakable is left far behind carries the state it carried before.
+   */
+  propFar?: Record<string, number>;
+  /**
    * Contract 3 (R7): the tick the Phial's freeze is over and `freezeEnded` is sent (usePickup, collect).
    * Absent while no freeze of a Phial runs, so a run with no Phial carries the state it carried before.
    */
@@ -229,6 +235,13 @@ function placeGem(state: State, ctx: Ctx, pos: Vec, xp: number): number | null {
  * of a share that flies and joins a gem at the cap of gem_merge_over): THE GEM JOINED FLIES, with all the XP
  * it held before, from wherever it lies (BALANCE.md l.369: "gems that all fly to him"). A player sees it: a
  * large gem far off comes to him with the shower. To undo: `place` pulls the id only where the gem is new.
+ * PICK (BALANCE.md l.369 and the contract's word give the flight no end of its own): a flying gem follows
+ * him until it lands, the Clear settles it or the run ends; no time and no reach ends it (BALANCE-feel.md
+ * l.194: the pull "always overtakes" the knight, "so magnetized gems never orbit behind him"). To undo: an
+ * age or a reach past which step 9 takes the id out of flyGems, and the gem lies.
+ * PICK (no number of the plan names a speed for it; the contract's words are "as the Rallying Horn pulls a
+ * gem in view"): its speed is the pull's own (pullSpeed, the pull's two numbers of BALANCE-feel.md l.194),
+ * none of its own. To undo: another speed for an id of this door, where step 9 moves it.
  */
 function pullGem(state: State, id: number): void {
   const own = ownOf(state);
@@ -309,6 +322,9 @@ function placePickup(state: State, ctx: Ctx, pos: Vec, kind: PickupKind, amount:
   const at = freePlace(state, ctx, pos, 0);
   state.field.pickups.push({ id: takeId(state, 'pickup'), pos: at, kind, amount });
   // Contract 3 (R7; SOUND.md, P014: "A tactical item or food drops to the ground"): where it came to lie.
+  // PICK (src/sim/contract/events.ts, itemDropped, gives the event a `pos` and does not say which place it
+  // is): the place the pickup came to lie (freePlace), not the place it was asked at. The sweep's survivor
+  // K06. To undo: `pos` for `at` in the line below.
   ctx.emit({ type: 'itemDropped', kind, pos: { x: at.x, y: at.y } });
   return true;
 }
@@ -515,6 +531,62 @@ function owedProps(state: State, ctx: Ctx): void {
   }
 }
 
+/**
+ * A FOOD BREAKABLE LEFT FAR BEHIND FOR A TIME GIVES ITS PLACE BACK (row O3546). The lead's rulings of Dec 13,
+ * 2026, by Brandon's yes of 12:09 AM MT that day, his and not a pick. rf124 (1), 1:27 AM MT: "a food barrel
+ * left far behind for a time gives its place back, so that what a knight leaves behind on level 1 does not
+ * fill the three food places for good ... a standard breakable keeps BALANCE-build.md l.132". rf125, 1:38 AM
+ * MT: "(1) NO NEW SETTING ... The barrel takes the plans one far pair BY REFERENCE: the rule reads
+ * despawn_far_margin_L and despawn_far_delay_s ... (2) MEASURED FROM the visible screen edge, as l.400 says
+ * ... A food breakable that lies more than the margin beyond the visible screen edge, unbroken, continuously
+ * for the delay, is silently removed with no rewards. That is a scripted removal in the sense of l.132: its
+ * place is released at that step. (3) NOTHING is placed in its stead at once. The next food opportunity
+ * places by the plans own schedule (l.122)."
+ * The plan's lines: game-plan/BALANCE-feel.md l.400 (the pair, "the single far-recycle rule across the
+ * plan"), l.404 (off screen is the full bounding box outside the camera rectangle); BALANCE-build.md l.122,
+ * l.132 ("Reserve the slot from spawn to break, death or scripted removal ... or release it on removal").
+ * Silent: no event is sent, nothing is laid. A standard breakable, a loose food, a carrier and a mark that
+ * waits are not read here.
+ * PICK (the ruling and l.400 say "more than the margin" and "continuously for" the delay, and not on which
+ * tick the count is full): as the enemies' far removal reads the same pair (src/sim/enemies/index.ts,
+ * cleanUp): the breakable's box, its centre and its radius, lies MORE than the margin past the edge of the
+ * view; the world tick it is first found so is kept; it leaves on the first tick found so that is the delay
+ * or more past that one; a tick that finds it nearer drops the count. To undo: the two comparisons below.
+ * PICK (rf125 (2), "its place is released at that step", names no order within the step): it is run before
+ * the schedule of the same step (cleanUp), so an opportunity that falls due on the very tick a breakable
+ * leaves finds the place free; that is the schedule's own placing and none "in its stead". It is run with
+ * the wave clock held too, as the enemies' far removal is: no source is made by it (BALANCE-build.md l.132).
+ * To undo: call it after `schedule`.
+ */
+function farBarrels(state: State, ctx: Ctx): void {
+  const own = ownOf(state);
+  const props = state.field.props;
+  const was = own.propFar;
+  if (was === undefined && !props.some((p) => p.kind === PROP.food)) return;
+  const margin = ctx.data.number('despawn_far_margin_L');
+  const delay = ctx.ticks(ctx.data.number('despawn_far_delay_s'));
+  const tick = state.clock.tick;
+  const v = state.view;
+  let far: Record<string, number> | undefined;
+  for (let i = 0; i < props.length; i++) {
+    const p = props[i]!;
+    if (p.kind !== PROP.food) continue;
+    const past = Math.max(Math.abs(p.pos.x - v.x) - v.w / 2 - p.radius, Math.abs(p.pos.y - v.y) - v.h / 2 - p.radius);
+    if (past <= margin) continue;
+    const key = String(p.id);
+    const since = was?.[key] ?? tick;
+    if (tick - since < delay) {
+      (far ??= {})[key] = since;
+      continue;
+    }
+    props.splice(i, 1);
+    i -= 1;
+  }
+  // The counts are written anew each tick: one that broke or came nearer has none.
+  if (far === undefined) delete own.propFar;
+  else own.propFar = far;
+}
+
 /** The schedules of the wave clock: one food opportunity every food_every_s, one standard prop every breakable_every_s. */
 function schedule(state: State, ctx: Ctx): void {
   const own = ownOf(state);
@@ -618,6 +690,10 @@ function clearBand(state: State, ctx: Ctx): void {
   /** Whether a circle at a place reaches between the band's two reaches. */
   const inBand = (pos: Vec, radius: number): boolean => {
     const d = Math.sqrt(distSq(pos, ring));
+    // PICK (BALANCE-feel.md l.132 gives the band a width and not the side its two exact reaches fall on): a
+    // circle that only touches the rim from inside, or the outer reach from outside, is not in the band, and a
+    // centre exactly on either is not. No ride lands on an exact reach but by a bed built to; the sweep of
+    // this builder's record found no test that holds the side. To undo: `>=` and `<=` here.
     return d + radius > ring.r && d - radius < outer;
   };
   /** The nearest free place inside the ring for a thing at a place: on its own line to the middle. */
@@ -643,11 +719,21 @@ function clearBand(state: State, ctx: Ctx): void {
 // ---------------------------------------------------------------------------------------------------
 // The pickups' effects
 
-function usePickup(state: State, ctx: Ctx, kind: PickupKind, amount: number, at: Vec): void {
+/**
+ * A pickup in his touch does its work. True where it is taken; false where it is left lying, which is the
+ * Roast Haunch of a knight who misses no health and nothing else.
+ */
+function usePickup(state: State, ctx: Ctx, kind: PickupKind, amount: number, at: Vec): boolean {
   if (kind === PICKUP.food) {
     // food_heal of missing health, not a share (BALANCE-build.md l.122).
-    ctx.modules.rider.heal(state, ctx, amount, PICKUP.food);
-  } else if (kind === PICKUP.horn) {
+    // A KNIGHT WHO MISSES NOTHING LEAVES IT LYING (row O1949; the lead's ruling of Dec 11, 2026, 8:00 AM MT, his
+    // and no pick: "RULED YES on the plans own line", GAME-PLAN-systems.md l.132, "Pickups stay on the ground
+    // until taken; they never time out, so a heal can be saved for later (D12)"). The rider's heal says what
+    // it gave back (src/sim/contract/modules.ts, `heal`: "gives what was healed"): where that is nothing the
+    // haunch is not taken, not told, and lies as it lay, one of food_field_cap still.
+    return ctx.modules.rider.heal(state, ctx, amount, PICKUP.food) > 0;
+  }
+  if (kind === PICKUP.horn) {
     // Every visible floor XP gem, merged ones too, is pulled to the rider and picked up as ordinary XP on
     // arrival. No gold, chest, food or gem outside the screen (BALANCE-build.md l.123).
     const own = ownOf(state);
@@ -711,7 +797,7 @@ function usePickup(state: State, ctx: Ctx, kind: PickupKind, amount: number, at:
     // time. To undo: a list of ticks in place of the one.
     ownOf(state).thawAt = state.clock.tick + ctx.ticks(freezeS);
     const freeze = ctx.modules.weapons.freeze;
-    if (freeze === undefined) return;
+    if (freeze === undefined) return true;
     const hardSlow = ctx.data.number('phial_hard_body_slow');
     const hardSlowS = ctx.data.number('phial_hard_body_slow_s');
     for (const e of [...state.enemies]) {
@@ -719,6 +805,7 @@ function usePickup(state: State, ctx: Ctx, kind: PickupKind, amount: number, at:
       freeze(state, ctx, e.id, freezeS, hardSlow, hardSlowS, PICKUP.phial);
     }
   }
+  return true;
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -817,6 +904,9 @@ function flyToward(pos: Vec, to: Vec, step: number, touch: number): boolean {
   const dx = to.x - pos.x;
   const dy = to.y - pos.y;
   const d = hypot(dx, dy);
+  // PICK (BALANCE-feel.md l.193 gives the touch a length, pickup_collect_radius_L, and not the side the exact
+  // length falls on): a thing at exactly the touch and one step from him arrives. The sweep of this builder's
+  // record found no test that holds the side. To undo: `<` here.
   if (d <= touch + step) return true;
   pos.x += (dx / d) * step;
   pos.y += (dy / d) * step;
@@ -877,6 +967,29 @@ function heldChest(state: State, ctx: Ctx): number | undefined {
 }
 
 export const field: BuiltField = {
+  /**
+   * O158, THE SEVENTH CLAUSE, THE FIELD'S PART: a take-up from the store (the contract's door `resumed`,
+   * src/sim/contract/modules.ts, `Resumable`; the lead's ruling ct131 of Dec 12, 2026, 6:28 PM MT, as the
+   * contract builder gave it at 6:48 PM MT: "Your doors are `rider.resumed` and `field.resumed`, called
+   * first and second"). Called by the loop's `resumeRide` alone, after the rider's door and before every
+   * other; by the door's rules it writes the field's own keys alone, draws nothing, sends no event.
+   * PICK (work/INTEGRATION.md, "O158, the row for the mapper", clause 2: of every body "a status on it"
+   * is "dropped"; the row names no key of the field; game-plan/GAME-PLAN-exact-rules.md l.119, H1: no
+   * "tell progress" is saved "for resuming combat"): the field's one key of a status is the time of the
+   * Phial's thaw (`thawAt`), and it is dropped with no `freezeEnded`: the bodies are laid anew with no
+   * Freeze on them, so nothing is frozen and nothing "move[s] again" (SOUND.md, P011). The same reading
+   * as at a level's clearing and at a run's end (beginClear, settleRun). To undo: take the line out, and
+   * the cue sounds at its saved time.
+   * PICK (exact-rules l.125, H4, restores "XP and gold" and names nothing of the ground): every other
+   * word of the field stands as saved: what lies on the ground, the gems and coins that fly to him, the
+   * chests, the food's mark, the carriers, the solids, the solids a ring cleared, and the barriers (a
+   * barrier is its raiser's, and its raiser lowers it through `lower` at its own door, which runs after
+   * this one). To undo: lay the key anew here.
+   */
+  resumed(state) {
+    delete ownOf(state).thawAt;
+  },
+
   init(state, ctx) {
     const own: FieldOwn = {
       flyGems: [], flyCoins: [], foodNext: 1, propNext: 1, foodMarkUntil: -1, foodCarriers: [], propLoot: {},
@@ -1034,11 +1147,17 @@ export const field: BuiltField = {
 
     const touchSq = touch * touch;
     if (f.pickups.length > 0) {
-      const taken = f.pickups.filter((p) => distSq(p.pos, at) <= touchSq);
-      if (taken.length > 0) {
-        f.pickups = f.pickups.filter((p) => distSq(p.pos, at) > touchSq);
-        for (const p of taken) {
-          usePickup(state, ctx, pickupKind(p.kind), p.amount, p.pos);
+      const near = f.pickups.filter((p) => distSq(p.pos, at) <= touchSq);
+      if (near.length > 0) {
+        // All in his touch but the Roast Haunch leave the list before any does its work, as ever. A haunch
+        // leaves it at its own turn and only if it is taken (usePickup; row O1949): one left lying never left
+        // the list, so it keeps its place in it and its place under food_field_cap through the work of a Keg
+        // beside it (a carrier of food the Keg fells lays none where the limit is full).
+        const haunch = (p: { kind: string }): boolean => pickupKind(p.kind) === PICKUP.food;
+        f.pickups = f.pickups.filter((p) => haunch(p) || distSq(p.pos, at) > touchSq);
+        for (const p of near) {
+          if (!usePickup(state, ctx, pickupKind(p.kind), p.amount, p.pos)) continue;
+          if (haunch(p)) f.pickups = f.pickups.filter((x) => x.id !== p.id);
           ctx.emit({ type: 'pickupCollected', kind: p.kind, amount: p.amount, pos: { x: p.pos.x, y: p.pos.y } });
         }
       }
@@ -1048,6 +1167,9 @@ export const field: BuiltField = {
     // it is shown (heldChest).
     const held = heldChest(state, ctx);
     for (const c of f.chests) {
+      // PICK (BALANCE-feel.md l.193, the same length, and not the side the exact length falls on): a chest at
+      // exactly his touch is touched. The sweep of this builder's record found no test that holds the side. To
+      // undo: `>=` here.
       if (c.opened || c.touched || distSq(c.pos, at) > touchSq) continue;
       if (c.id === held) continue;
       c.touched = true;
@@ -1061,6 +1183,9 @@ export const field: BuiltField = {
       for (let i = f.props.length - 1; i >= 0; i--) {
         const p = f.props[i]!;
         const r = body + p.radius;
+        // PICK (the pick above names the two circles and not the side of their exact touch): a prop whose
+        // circle meets his at one point breaks. The sweep of this builder's record found no test that holds
+        // the side. To undo: `<` here.
         if (distSq(p.pos, at) <= r * r) breakProp(state, ctx, i);
       }
     }
@@ -1073,12 +1198,19 @@ export const field: BuiltField = {
     if (state.run.phase !== 'live') return;
     // A gem is merged where it is placed, so the ground never holds more than gem_merge_over. This pass
     // holds the same for a list another hand has filled: the newest gems join by the same rule.
+    // PICK (the contract's `flies` is a word of `place`, src/sim/contract/modules.ts, GroundThing; no line
+    // says what this pass does with a gem in flight): the word is read at `place` alone. A flying gem taken
+    // off and laid anew here lies, or joins a gem that lies, and is not pulled again. No hand of the game
+    // fills the list past the cap (`place` holds the cap itself), so it is no path of play; no test holds
+    // it. To undo: pullGem on the id placeGem gives, where the gem taken off stood in flyGems.
     const f = state.field;
     const cap = ctx.data.number('gem_merge_over');
     while (f.gems.length > cap) {
       const last = f.gems.pop()!;
       placeGem(state, ctx, last.pos, last.xp);
     }
+    // Row O3546: a food breakable left far behind gives its place back, before the schedule of this step.
+    farBarrels(state, ctx);
     schedule(state, ctx);
     // The solids near the view, for the view the camera wrote in step 5 of this tick.
     solidsWindow(state, ctx);

@@ -34,7 +34,7 @@ interface Hatchet {
  * Quiver (BALANCE-build.md l.24, "alternate the same firing pattern's left and right edges, from closest to
  * widest, at that pattern's authored spacing"): each extra flies one more spacing of the fan outside an edge.
  * PICK (BALANCE-build.md l.24 names the two edges and no first one): the left edge first, as the words have
- * it; and the spacing of a row of one hatchet, which has none, is the whole fan.
+ * it; and the spacing of a row of one hatchet, which has none, is the whole fan. To undo: the side `fan` begins on, and its spacing for a count of one.
  */
 function fan(f: Fire): { angle: number; extra: boolean }[] {
   const own = row(f, 'count');
@@ -67,9 +67,9 @@ function loose(f: Fire, hatchets: Hatchet[]): void {
  * PICK (BALANCE-weapons.md l.393, "at the point where the hatchet ends after it has hit at least one foe",
  * against l.379 and l.381, "each hatchet bursts at its last hit", "Last-hit burst"): the burst goes off on
  * the tick the hatchet ends, at the place of the body it hit last. So a hatchet that flies on past a lone
- * foe bursts on that foe, which is what the check's One target column counts (check_weapons.py l.189, 1 + b).
- * PICK (l.394, "Burn from rank 3", names the hatchet's hits): the burst is a hit of the row too and lays the
- * row's Burn, at its own strength.
+ * foe bursts on that foe, which is what the check's One target column counts (check_weapons.py l.189, 1 + b). To undo: the place `at` of `burst`.
+ * PICK (BALANCE-weapons.md l.394, "Burn from rank 3", names the hatchet's hits): the burst is a hit of the row too and lays the
+ * row's Burn, at its own strength. To undo: the Burn laid in `burst`.
  */
 function burst(f: Fire, h: Hatchet): void {
   const at: Vec = { x: h.lastX, y: h.lastY };
@@ -163,7 +163,7 @@ export const cinderHatchets: WeaponDef = {
 // its way a tick (the build's Projectile speed); `radius`, its size (the build's Area); `burst`, the row's share
 // of the hit its burst deals (0: the row has no burst); `burstRadius`, the burst's size (the build's Area). A
 // rank taken, a card taken or a gain that ends while it flies moves none of them; the next hatchet takes the new.
-// PICK (l.30 names "hit, speed and shape values" and no list; BALANCE-weapons.md l.379, "each hatchet bursts at
+// PICK (BALANCE-build.md l.30 names "hit, speed and shape values" and no list; BALANCE-weapons.md l.379, "each hatchet bursts at
 // its last hit"): the burst is a hit of its hatchet and a shape of it, so its share, its size and its Burn are
 // taken with the hatchet's. The chance of a critical hit is no value of the shot (BALANCE-build.md l.45) and is
 // read on the tick of the hit, as before; so is the word a guard reads (`pierces`): every row of the file holds

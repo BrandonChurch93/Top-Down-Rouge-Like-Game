@@ -87,12 +87,12 @@
 // NOT HELD HERE: the Text sizes 125 and 150 for every row but (r), (v), (w) and (y), which are asked at 150 (the measure reads them on stills drawn with --text:
 // `node tests/world/kit/lay_measure.mjs --from <dir> --text 125,150`; the kit's report says the figures), and a
 // value of every length but the level's two. No size of the game is typed: see lay_measure.mjs.
-import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { findBrowser } from '../../../tools/browser.mjs';
-import { GROUPS, ROOT, ROWS, groupIs, levelOneLay, measureCell, rowOf, stillsOf } from './lay_measure.mjs';
+import { drawBy, kept } from './drawn.mjs';
+import { GROUPS, ROOT, ROWS, TAIL_CLEAR, groupIs, levelOneLay, measureCell, rowOf, stillsOf } from './lay_measure.mjs';
 
 /** Every test of this file decodes pictures: a named limit of its own in ms (the lead's rule of Dec 4, 2026,
  * 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried file or decodes pictures; none stands on
@@ -103,8 +103,16 @@ const READS_MS = 60_000;
  * KIT 144; six before it). MEASURED Dec 6, 2026, 10:23 AM MT, with rows
  * (u), (v) and (w) and their four moments at the largest Text size: this file whole in 530,285 ms beside the 40
  * other files of the kit's list (it was about 400,000 before them). Twice that and more, so a slower machine or a
- * whole run beside it is no red of time. */
-const DRAWS_MS = 1_200_000;
+ * whole run beside it is no red of time.
+ * SINCE KIT 150 A RUN OF THE TOOL WAITS ITS TURN, AND SINCE KIT 173 ONE RUN DRAWS AT A TIME ON A SEAT (stills_turn.mjs,
+ * `TURNS`; the keeper's row O3308): where this file asks two runs at once the second waits for the first. So this
+ * limit holds the wait behind the five other files of the folder that draw as well as the drawing: the six files'
+ * own runs, one after another, are the most a file can wait. A BOUND RECKONED, NOT MEASURED: what four of the six
+ * took alone with their two runs abreast (the lay test 568 s on another seat, STATED by its rider; rows O1922
+ * 234 s, O1921 121 s, O1794 107 s, MEASURED) taken twice, and the two that already drew one run after the other
+ * (33 s; row O1615 1,716 s): 3,809 s at most. The limit is 1.9 times that. What the list measured is in the kit's
+ * report (work/reports/kit_builder.md, KIT 173). */
+const DRAWS_MS = 7_200_000;
 /** The most bytes that may stand in the folder of the stills at one time (KIT 144, row O2862). A figure of this
  * test's own and none of the game: 256 MiB. The folder held 777 MB on Dec 6 and 704 MB on Dec 10 by two readers'
  * measures, all the stills until the last row was measured. MEASURED Dec 10, 2026, alone, by `du -sb` of the folder
@@ -119,7 +127,7 @@ const browser = (() => { try { return findBrowser() as { path: string; from: str
 const DIR = join(ROOT, 'out', 'work', 'tests', 'lay');
 const TOOL = join('tests', 'world', 'kit', 'stills.mjs');
 
-type Cell = { moment: string; window: string; variant?: string; name?: string; off: number; least?: boolean; holds: boolean; fault: number; says: string };
+type Cell = { moment: string; window: string; variant?: string; name?: string; off: number; least?: boolean; holds: boolean; fault: number; says: string; short?: number; by?: 'room' | 'middle'; over?: number; under?: number };
 type Measured = { cells: Cell[]; worst: Cell; holds: boolean };
 type Row = { row: string; what: string; rule: string; cells: { moment: string; window: string }[] };
 type Group = { name: string; variant: string; windows: string[]; moments: string[]; cells: Record<string, string[]>; text?: string; lay?: boolean };
@@ -144,41 +152,47 @@ const holdOf = (group: string): Hold => {
 /** The readings of the folder, one after each group is drawn and before it is measured and removed. */
 const held: Hold[] = [];
 
-/** One run of the stills tool; rejects with the tool's last lines where it ends in a fault. */
-const draw = (args: string[]): Promise<void> => new Promise((resolve, reject) => {
-  const run = spawn(process.execPath, [TOOL, '--source', ...args], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
-  let said = '';
-  run.stdout.on('data', (d: Buffer) => { said += d.toString(); });
-  run.stderr.on('data', (d: Buffer) => { said += d.toString(); });
-  run.on('error', reject);
-  run.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`stills.mjs ${args.join(' ')} ended with ${code}: ${said.split('\n').slice(-6).join(' | ')}`))));
-});
+/** One run of the stills tool; rejects with the tool's last lines where it ends in a fault (KIT 190: the one run
+ * every kit's test wrote by its own hand, moved to tests/world/kit/drawn.mjs word for word). */
+const draw = drawBy(TOOL, ROOT) as (args: string[]) => Promise<void>;
 
 /**
  * TODAY'S FIGURES, said in each row's name (MEASURED Dec 6, 2026, 2:45 AM MT, child of main 054cb0ea, Text 100).
  * They are words of a name, held by no test: the row's own assertion is the rule's.
+ * COUNTED AGAIN Dec 12, 2026, between 7:52 and 8:01 AM MT (KIT 182, the keeper's row O1794): the twelve rows that
+ * still waited, every cell, by this file's own measure and its own stills (a script of the kit builder's seat that
+ * draws as `beforeAll` below does, one run of the tool at a time), on 94804c03, which holds main e6621f0f. An
+ * expected fail that fails as expected prints no cell, so the figures of Dec 6 had stood here unread while the
+ * composer's rules landed. The words of (b), (d), (f), (s) and (t) are set right by that count; (g), (n), (p), (q),
+ * (u), (v) and (w) read as they were written. The cells: assets-src/ui-kit/red/, KIT 182. Which cells are at fault
+ * IS held by a test since then (`AT_FAULT` below); the px are words of a name still.
  */
 const TODAY: Record<string, string> = {
   h: 'read to the root of the point, L and R stood 6 px apart (wide), 7 (iPad), 3 (upright phone) and 3.5 (sideways phone) at one figure, and 4, 7, 4 and 2.5 at two, the word right; on the capitals\' rows 1, 2, 0 and 0.5, and 1, 2, 1 and 0.5',
-  b: 'on the upright phone the head stands 113.5 px (the land\'s name), 84 (UPGRADES) and 82.5 (LOADOUT) left of what it crowns',
+  b: 'on the upright phone the head stands 113.5 px (the land\'s name), 83 (UPGRADES) and 82.5 (LOADOUT) left of what it crowns',
   c: 'L and R stand apart, Victory: 168 px (wide), 44 (iPad), 511 (upright phone), 145 (sideways phone); Defeat: 9, 4, 475, 5; the word left',
   e: 'L and R stand 23 px apart (wide), 38 (upright phone), 75 (sideways phone), the group left; on the iPad 1',
-  d: 'the tab "Danger Marks" stands 6 px from its studs of 12.8 asked (wide), 10 of 21.8 (iPad), 10 of 26.3 (upright phone), 20 of 26.3 (sideways phone); END THE RUN 11 of 20, 15 of 31.5, 20 of 30.8, and holds on the upright phone',
+  d: 'the tab "Danger Marks" stands 6 px from its studs of 12.5 asked (wide), 10 of 21.8 (iPad), 10 of 26.5 (upright phone), 20 of 26.5 (sideways phone); END THE RUN 10 of 20.3 (wide), 14 of 31.5 (iPad), 21 of 30.8 (sideways phone), and holds on the upright phone',
   a: 'on the upright phone 7 px of the capitals stand over the face\'s top (Dread Hollow Sentinel and the giant alike), T -7 B 4',
-  f: '4 px of the figures stand over the well\'s rim (wide, T -4 B 6) and 5 (iPad, T -5 B 8)',
-  t: 'T and B stand apart: "+550" 18 px (iPad), UPGRADES 9, RIDE 29, the boss\'s name 11, "Level clear" 11, the grey tab "Display" 8 (wide); every word high',
-  s: 'L and R stand apart, the gold: 39 px (wide), 50 (iPad), 55 (upright phone), 48.5 (sideways phone); the kills: 7, 10, 18, 11; the figure left, hard by its icon',
+  f: '1 px of the figures stands over the well\'s rim on the computer (T -1 B 2) and on the iPad (T -1 B 3), the figures 26 rows high in a well of 27 and 33 in one of 35; on Dec 6 it was 4 px (T -4 B 6) and 5 (T -5 B 8)',
+  t: '3 of the 6 cells do not hold, T and B apart: "+550" 4 px (iPad), RIDE 7, the boss\'s name 4, each word high; UPGRADES, "Level clear" and the grey tab "Display" hold, 1 px apart; on Dec 6 none held (18, 9, 29, 11, 11 and 8 px)',
+  s: 'on Dec 6 L and R stood apart, the gold: 39 px (wide), 50 (iPad), 55 (upright phone), 48.5 (sideways phone); the kills: 7, 10, 18, 11; the figure left, hard by its icon. Since the count of Dec 12 the figure stands on the middle of the room between its icon and the pill\'s straight end, on its own rows: the gold 0, 1, 0 and 0 px apart, the kills 0.5, 0, 1 and 2',
   p: 'with the pill the title stands 79.5 px (wide) and 107 (iPad) left of the window\'s middle; without it 1 and 2',
   q: 'on the upright phone the heading stands 132 px left of the window\'s middle with the pill and 1.5 without; on the phone held sideways, in the right rail, 863.5 px right of it with the pill and 864 without',
   n: 'the capitals stand under the middle of the name\'s box: 27 px (wide), 39.5 (iPad), 78.3 (upright phone), 34 (sideways phone)',
   l: 'on the phone held sideways 29 px of the binding button\'s rims stand on the Remap list\'s last row, in each of the three moments: a hard cut, no soft end',
   r: 'the letters of "Escaping" stand 2 rows over the lit flat face\'s top (wide), 1 (iPad), 5 (upright phone) and 5 (sideways phone); under the tail 0, 1, 3 and 0 rows are clear; the same at the largest Text size',
-  // (u), (v), (w): MEASURED Dec 6, 2026, 10:04 AM MT, on agent/world-kit 9d9f7194, which holds T52's joined head 797e7172.
-  u: 'the face is too low for the name in every cell: by 11 rows on the computer (13 for Dread Hollow Sentinel), 14 on the iPad (16), 15 on the upright phone on one line, 15 on the sideways phone (16), and by 45 on the upright phone where the name takes two lines (the giant and Dread Hollow Sentinel); 5 to 8 rows of the capital stand over the face\'s top on one line, 22 on two',
-  v: 'on the computer the face is 2 rows too low at Text 100 (1 row clear over the capital, 1 under the tail) and 3 at Text 150 (1 for the word with no tail); on the iPad it holds at Text 100; in the ten other cells the face is high enough and the word stands off its line, 0 or 1 rows clear under a tail\'s room',
-  w: 'the one-item chest: the face is 7 rows too low (wide), 7 (iPad), 3 (upright phone), 2 (sideways phone) at Text 100 and 9, 9, 7, 7 at Text 150; the middle card of three: 7 (wide) and 4 (iPad) at Text 100, 9, 7 and 3 (upright phone) at Text 150, and it holds on the sideways phone at Text 150; the first card of three on the phones: high enough at Text 100 with the name off its line, 3 too low at Text 150 (upright) and 32 on the sideways phone, where the name takes two lines; KIT 73, the Treasure summary and the chest that overflows (MEASURED Dec 6, 2026, 12:07 PM MT, over agent/world-kit 1adf5a5a, which holds main 7e5612b0), two names each: 6 or 7 rows too low on the computer and 3 to 5 on the iPad at Text 100, 9 or 10 and 8 to 10 at Text 150, 3 or 4 on the upright phone at Text 150; on the upright phone at Text 100 the plate holds its word; on the sideways phone at Text 100 the face is high enough and the name stands off its line (at Text 150 the layout lays lines with no ribbon) KIT 97: the figures before this sentence are the rule\'s as it stood until then (a tail\'s room asked of every name); by the rule turned to the lead\'s ruling of 9:11 AM MT (a name with no tail by its middle, a tail by its own ink, tests/world/kit/ui_kit.lay_middle.test.ts) 41 of the 48 cells do not hold on the kit\'s line over main d76bc4f5, 43 before (MEASURED Dec 6, 2026, 6:39 PM MT, by lay_measure.mjs --from on stills of the four chest moments)',
-  // (x): MEASURED Dec 6, 2026, 11:15 AM MT, on agent/world-kit 30c07055, which holds T52's first joined head 797e7172.
-  x: 'the face is 3 rows too low on the computer and 4 on the sideways phone, for each of the four words (1 and 2 rows of the capital over the face\'s top, 2 clear under a tail\'s room); on the iPad and on the upright phone, where the pill is the plain dark one, it holds (3 or 4 rows clear over, 2 under)',
+  // (u), (v), (x): COUNTED Dec 11, 2026, on stills drawn between 4:45 and 4:56 AM MT (KIT 158), by the kit builder's
+  // probe with the measure of the commit that wrote these words (a tail's room is the deepest tail of the cell's own
+  // window), on a child of agent/world-kit-lands f29f7879, which holds main 57b00891. First MEASURED Dec 6, 2026,
+  // 10:04 AM MT ((u), (v)) and 11:15 AM MT ((x)), on heads that held T52's joined head 797e7172: then the face was too
+  // low for the name in every cell of (u), by 11 to 16 rows on one line, and (x) held on the iPad and the upright phone.
+  // (w): its own words say when.
+  u: 'since KIT 158 3 of the 20 cells do not hold, all on the upright phone: the name on one line in bar_level_clear, bar_runner_escaping and bar_twin, 10 rows clear over the capital and 1 under a tail\'s room of 12 rows, the face high enough and the word off its line; the 17 other cells hold, 2 or 3 rows clear under the room (5 for the giant\'s name on the upright phone)',
+  v: 'the face is too low in 6 of the 16 cells: on the computer by 2 rows at Text 100 (both words) and by 2 and 1 at Text 150, on the iPad by 1 row at Text 100 (both words); in 6 more the face is high enough and the word stands off its line (the two phones at Text 100, 1 row clear under a tail\'s room; the iPad at Text 150, 2 rows of the room under the face\'s foot); the two phones hold at Text 150',
+  w: 'since KIT 157 (a name with no tail is held to the lead\'s rule in its own words, the capitals\' middle within 2 px of the face\'s, the two clear heights no more than 4 rows apart; his YES of Dec 11, 2026, 3:39 AM MT) 2 of the 48 cells do not hold: the one-item chest\'s Greatsword at Text 150 on the two phones, 23 rows clear over the capital and 28 under the letters, 5 apart (the composer lays its line on a whole point). Since KIT 155 (the tall ribbon 250 rows high for 230) the face is high enough in every cell and every name asked a tail\'s room keeps its 2 rows (held by the plain test of (w) below). COUNTED Dec 11, 2026, between 4:04 and 4:08 AM MT by the kit builder\'s probe with this measure on the tree of KIT 157; before the clause was turned 5 of the 48 (KIT 155)',
+  // (x): see over (u).
+  x: 'none of the 16 cells held while each word was asked the room of the deepest tail of the chest\'s names (8 rows on the computer), though none of the four hangs a tail: the face read 3 rows too low on the computer and 5 on the sideways phone, for each of the four words (3 and 4 rows clear over the capital, 2 and 5 rows of a tail\'s room under the face\'s foot); on the iPad and on the upright phone, where the face is high enough, the word stood off its line (8 or 9 and 7 rows clear over, 3 and 2 rows of the room under the foot). Since KIT 168 (a word with no tail is held by its middle alone, the lead\'s ruling of Dec 6, 2026, 9:11 AM MT; the measure turned, no rule of the composer) all 16 hold: 3 rows clear over the capital and 6 under the letters on the computer, 8 or 9 and 10 on the iPad, 7 and 10 on the upright phone, 4 and 7 on the sideways phone, 1 to 3 apart. COUNTED Dec 11, 2026, 6:34 PM MT by the kit builder\'s probe with this measure (lay_measure.mjs --from) on stills of the tree of KIT 168',
   g: 'on the phone held sideways 28 px of the seal stand on the painted experience bar',
   // (k): MEASURED Dec 8, 2026, 12:21 AM MT, on a child of agent/world-kit-boss-plate db650dbd, which holds main d84a114e.
   k: 'on the phone held sideways the ink of LEVEL SELECT stands 25.4 px right of its room\'s middle on the gold plate (the room x404.2..1044, to the rivet in the word\'s rows; ink x447..1051) and 12.4 on the greyed one (the room to the end of the face\'s flat, x1070), the line under it 25.9 and 12.4; the ink\'s middle is that of the room to the plate\'s BOX\'s end, x1095, to 0.1 px; on the gold plate 8 px of the ink\'s box stand on the upper right rivet (it begins at x1044); the greyed plate paints no rivet, 2 px of ground to its cut corner. KIT 117 mended the measure (the room to the rivet, the flat\'s end, the rule read at Text 150): on the third screens helper\'s stills of 50624b49 both cells hold at Text 100 and 125, the word 0.6 px from the room\'s middle at the most',
@@ -226,7 +240,50 @@ const TODAY: Record<string, string> = {
 // 8599b26c (MEASURED by ancestry; that it is the cure is his word, STATED). On the join 61d5d533 of that sha with the
 // kit's 4c964ef4 the row's expected fail came out red, the rule holding in each of its 16 cells, at Text 100 and
 // 150. The red that said so: assets-src/ui-kit/red/, KIT 137 ("Expect test to fail", 1 failed of 44).
-const CURED: string[] = ['a', 'c', 'e', 'h', 'k', 'l', 'r', 'y'];
+// (x), Dec 11, 2026, 6:34 PM MT (KIT 168): held by THE MEASURE, not by a rule of the composer, as (h) is. The lead
+// ruled (Dec 6, 9:11 AM MT) that a tail's room binds a plate only where the word carries a letter with a tail, and
+// that capitals with no tail are held by the middle alone; row (w) has been read so since KIT 97, row (x) had not
+// (lay_measure.mjs, `byMiddle`). None of its four words hangs a tail, and by that reading every cell holds on the
+// pill as it ships (short since KIT 167, the page's lay unmoved). The plain test of (x) below names the day a word
+// with a tail stands on the pill. The red that said so: assets-src/ui-kit/red/, KIT 168 (1 failed of 48).
+// (s), Dec 12, 2026, 8:17 AM MT (KIT 182, the keeper's row O1794): held by a rule of the composer that landed
+// since Dec 6 AND by the measure's reading, the kit builder's ruling by rule 24, said to the lead in the hand-in
+// of KIT 182 and his to judge there. OLD READING (`across`): the room right of the figure ends at the nearest
+// painted thing over the rows of the face's whole height. NEW (`acrossCapitals`, as row (h) since the lead's ruling
+// of Dec 6, 3:23 AM MT): at the nearest painted thing on the figure's own rows. The dark pill of the top strip has
+// CUT CORNERS: over and under the figure the corner stands 9 to 14 px nearer than the straight end the figure
+// stands beside, and the rule's words are "the pill's inner edge". COUNTED Dec 12, 7:52 to 8:01 AM MT on 94804c03:
+// by the old reading none of the 8 cells held (L and R 9, 14, 11 and 11 px apart for the gold, 9, 12, 10 and 11
+// for the kills, the figure RIGHT of the room's middle); by the new every cell holds (0, 1, 0, 0 and 0.5, 0, 1,
+// 2). THE FAULT THE READER SAW IS NOT READ AWAY: on Dec 6 the figure stood hard by its icon, 39 to 55 px and 7 to
+// 18 px off by the old reading, which no cut corner makes; a figure that falls back so is red by the new reading
+// too. Which commit of the composer's line moved the figure was not looked for. No assertion is taken away: the
+// row's clause is the same, plain from now. The red that said so: assets-src/ui-kit/red/, KIT 182 ("Expect test
+// to fail", 2 failed of 49: the second is the clause that a waiting row names its cells at fault).
+const CURED: string[] = ['a', 'c', 'e', 'h', 'k', 'l', 'r', 's', 'x', 'y'];
+
+/**
+ * THE CELLS AT FAULT IN THE ROWS THAT STILL WAIT, each by its name (`label` below), as COUNTED Dec 12, 2026, between
+ * 7:52 and 8:01 AM MT on 94804c03 (KIT 182; the count's own lines: assets-src/ui-kit/red/, KIT 182): 42 cells of
+ * eleven rows. WHY: a row that waits is an expected fail, and an expected fail reads the same whether one cell of it
+ * is at fault or every one. So a draw that makes a waiting row WORSE was green. Held by the plain test below: in a
+ * waiting row no cell is at fault but those named here. A cell named here that holds is no red (a rule of the
+ * composer cures a row cell by cell; the row's own expected fail goes red when the last one holds, and its letter
+ * is then written in `CURED`: the row's line here is read no more and may go with it).
+ */
+const AT_FAULT: Record<string, string[]> = {
+  b: ['land_view/level_open phoneUpright', 'upgrades/forge_save_a phoneUpright', 'loadout/save_a phoneUpright'],
+  d: ['settings/group_sound "tab Danger Marks" wide', 'settings/group_sound "tab Danger Marks" ipad', 'settings/group_sound "tab Danger Marks" phoneUpright', 'settings/group_sound "tab Danger Marks" phoneSideways', 'end_run_confirm/end_run_confirm "END THE RUN" wide', 'end_run_confirm/end_run_confirm "END THE RUN" ipad', 'end_run_confirm/end_run_confirm "END THE RUN" phoneSideways'],
+  f: ['codex_achievements/list_save_a wide', 'codex_achievements/list_save_a ipad'],
+  g: ['chest/chest_summary_one phoneSideways'],
+  n: ['codex_armoury/early wide', 'codex_armoury/early ipad', 'codex_armoury/early phoneUpright', 'codex_armoury/early phoneSideways'],
+  p: ['level_up/hand_standard wide', 'level_up/hand_standard ipad'],
+  q: ['level_up/hand_standard "panel head word" phoneUpright', 'level_up/hand_standard "head word" phoneSideways', 'level_up/hand_pick_banish "head word" phoneSideways'],
+  t: ['chest/chest_war_chest "chest gold amount" ipad', 'title/first_ride "RIDE" ipad', 'boss_bar/bar_dread "boss name" ipad'],
+  u: ['boss_bar/bar_level_clear phoneUpright', 'boss_bar/bar_runner_escaping phoneUpright', 'boss_bar/bar_twin phoneUpright'],
+  v: ['level_up/hand_standard "Knight\'s Lance kind" wide', 'level_up/hand_standard "Knight\'s Lance kind" ipad', 'level_up/hand_standard "Knight\'s Lance kind" phoneUpright', 'level_up/hand_standard "Knight\'s Lance kind" phoneSideways', 'level_up/hand_standard.text "Knight\'s Lance kind" wide', 'level_up/hand_standard.text "Knight\'s Lance kind" ipad', 'level_up/hand_standard "Greatsword kind" wide', 'level_up/hand_standard "Greatsword kind" ipad', 'level_up/hand_standard "Greatsword kind" phoneUpright', 'level_up/hand_standard "Greatsword kind" phoneSideways', 'level_up/hand_standard.text "Greatsword kind" wide', 'level_up/hand_standard.text "Greatsword kind" ipad'],
+  w: ['chest/chest_peak_one.text "Greatsword name" phoneUpright', 'chest/chest_peak_one.text "Greatsword name" phoneSideways'],
+};
 
 describe('the page\'s own faults of lay, measured on the painted still (KIT 53)', { timeout: READS_MS }, () => {
   /** The rows' cells as they were measured, group by group, before the tests (a cell's two stills are gone by then);
@@ -248,7 +305,14 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
   const label = (c: Cell): string => `${c.moment}${c.variant ?? ''}${c.name ? ` "${c.name}"` : ''} ${c.window}`;
   const table = (m: Measured): string => m.cells.map((c) => `${c.holds ? 'holds' : 'FAULT'} ${label(c)}: ${c.says}`).join('\n');
 
-  beforeAll(async () => {
+  /**
+   * KIT 190: THE DRAW'S FAULT IS KEPT, NOT THROWN HERE (tests/world/kit/drawn.mjs). A fault thrown in a `beforeAll`
+   * stands on the describe, and the json reporter writes a row's own errors and a file's own alone: a draw that
+   * ended at once said why in the plain reporter and in no other. So every row below asks the keeper first: a
+   * plain row throws the kept fault (`drawn.said()`); a row that waits as an expected fail returns at once where
+   * the draw fell, which the runner reads as red. Held by tests/world/kit/ui_kit.draw_said.test.ts.
+   */
+  const drawn = kept(async () => {
     if (!browser) return;
     rmSync(DIR, { recursive: true, force: true });
     mkdirSync(DIR, { recursive: true });
@@ -276,7 +340,8 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
       rmSync(words, { recursive: true, force: true });
       rmSync(bare, { recursive: true, force: true });
     }
-  }, DRAWS_MS);
+  });
+  beforeAll(drawn.before, DRAWS_MS);
 
   /** The stills are this file's own and no other reads them: each group goes when its cells are measured, and
    * what is left of the folder when the file ends, held or not (the lead's row of Dec 6, 2026, 4:46 PM MT; the
@@ -285,6 +350,7 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
   afterAll(() => rmSync(DIR, { recursive: true, force: true }));
 
   it('names a figure of today for every row of the table, and no other', () => {
+    drawn.said();
     expect(Object.keys(TODAY).sort()).toEqual((ROWS as Row[]).map((r) => r.row).sort());
     expect(CURED.filter((r) => !(r in TODAY))).toEqual([]);
   });
@@ -294,6 +360,7 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
   // removed before the next is drawn. Held here: every cell is of one group; at each reading the folder holds
   // the stills that group's cells read and no other; and never more bytes than HOLD_MOST_BYTES.
   it('every cell of every row is of one group of stills, and a group names no moment and no window that no cell of it reads', () => {
+    drawn.said();
     const cells = (ROWS as Row[]).flatMap((r) => r.cells);
     expect(cells.filter((c) => (GROUPS as Group[]).filter((g) => groupIs(g, c)).length !== 1)).toEqual([]);
     for (const g of GROUPS as Group[]) {
@@ -304,6 +371,7 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
   });
 
   it('at no time the folder holds a still but those of the one group in hand, and never more than the named bytes (with no browser nothing is drawn and nothing is held)', () => {
+    drawn.said();
     if (!browser) { expect(held).toEqual([]); expect(existsSync(DIR)).toBe(false); return; }
     expect(held.map((h) => h.group)).toEqual((GROUPS as Group[]).map((g) => g.name));
     for (const [i, g] of (GROUPS as Group[]).entries()) expect(held[i]!.stills, `${g.name}: ${held[i]!.stills.length} stills stood in the folder, the group's are ${(stillsOf(g) as string[]).length}`).toEqual(stillsOf(g));
@@ -313,6 +381,7 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
 
   for (const row of ROWS as Row[]) {
     (browser ? it : it.skip)(`(${row.row}) is measured in its ${row.cells.length} cells: ${row.what}`, () => {
+      drawn.said();
       const m = measureOf(row);
       expect(m.cells.length).toBe(row.cells.length);
       for (const c of m.cells) {
@@ -323,11 +392,72 @@ describe('the page\'s own faults of lay, measured on the painted still (KIT 53)'
 
     const held = CURED.includes(row.row);
     (browser ? (held ? it : it.fails) : it.skip)(`(${row.row}) ${row.rule}: holds in every cell. ${held ? 'CURED; before the rule' : 'TODAY'}: ${TODAY[row.row]}`, () => {
+      // KIT 190: where the draw fell, a cured row throws the kept fault; a row that waits (an expected fail) returns
+      // at once, so that it reads red: it would fail here for want of stills and read as held.
+      if (held) drawn.said();
+      if (drawn.fell()) return;
       // Nothing here can fail but the rule: the measure is green in the test above, on the same stills.
       const m = measureOf(row);
       expect(m.cells.filter((c) => !c.holds).map(label), table(m)).toEqual([]);
     });
   }
+
+  // KIT 182 (the keeper's row O1794). A WAITING ROW MAY NOT GROW WORSE UNSEEN. Plain, and red where no browser
+  // stands (no skip without a row of tests/tools/skips.list.ts).
+  it('every row that still waits names its cells at fault, each a cell of the row; and no cell of a waiting row is at fault but those: a cell that held when they were counted holds still', () => {
+    drawn.said();
+    const waiting = (ROWS as Row[]).filter((r) => !CURED.includes(r.row));
+    expect(waiting.map((r) => r.row).filter((r) => !(r in AT_FAULT)), 'a row that waits names no cell at fault').toEqual([]);
+    expect(Object.keys(AT_FAULT).filter((r) => !(ROWS as Row[]).some((row) => row.row === r)), 'a letter of AT_FAULT that is no row of the table').toEqual([]);
+    for (const row of waiting) {
+      const cells = (row.cells as Cell[]).map(label);
+      expect(AT_FAULT[row.row]!.length, `(${row.row}) waits and names no cell at fault`).toBeGreaterThan(0);
+      expect(AT_FAULT[row.row]!.filter((l) => !cells.includes(l)), `(${row.row}): a name of AT_FAULT that is no cell of the row`).toEqual([]);
+    }
+    if (!browser) throw new Error('no browser is found on this host (tools/browser.mjs): the waiting rows are not measured, and nothing holds that none has grown worse');
+    for (const row of waiting) {
+      const m = measureOf(row);
+      expect(m.cells.filter((c) => !c.holds).map(label).filter((l) => !AT_FAULT[row.row]!.includes(l)), `(${row.row}) a cell that held on Dec 12, 2026 is at fault:\n${table(m)}`).toEqual([]);
+    }
+  });
+
+  // KIT 155, row O1921 of the keeper's list (the lead's order of Dec 6, 2026, 10:17 AM MT: "THE FACE GROWS, THE WORD
+  // DOES NOT SHRINK: a tall kind of the chest ribbon whose flat face holds capitals + tail + 2 clear rows on both
+  // sides in the four windows at Text 100 and 150"; his ruling (B) of Dec 7, 1:05 PM MT: "the lift for a tail is
+  // capped at 2 px ... A tail that then keeps fewer than 2 clear rows to the last row of the lit face is LISTED as
+  // a row of the kit (plate too low for its letters, D2), not lifted further"). THE PLATE OF ROW (w) IS HELD APART
+  // FROM THE ROW: the tall ribbon is high enough for every name and keeps every tail's room, at Text 100 and at the
+  // largest. Row (w) itself stays an expected fail above for what is not the plate's: a name with no tail, alone
+  // on its row, whose middle stands more than WITHIN_PX px off its face's middle (the two clear heights more than
+  // MIDDLE_APART rows apart, KIT 157; the composer lays its line on a whole point). Plain, and red where no browser stands (no skip without a row of tests/tools/skips.list.ts).
+  it('(w) the chest\'s tall ribbon is high enough: in no cell the face is too low for its word, every name asked a tail\'s room keeps its rows over the capital and under the room, and a cell that does not hold is a name with no tail on a face that is high enough', () => {
+    drawn.said();
+    if (!browser) throw new Error('no browser is found on this host (tools/browser.mjs): row (w) is not measured, and its plate is not held');
+    const m = measureOf((ROWS as Row[]).find((r) => r.row === 'w')!);
+    expect(m.cells.filter((c) => c.by !== 'room' && c.by !== 'middle').map(label), 'a cell of (w) that does not tell how it was held').toEqual([]);
+    expect(m.cells.filter((c) => c.by === 'room').length, 'no cell of (w) is asked a tail\'s room').toBeGreaterThan(0);
+    expect(m.cells.filter((c) => !(c.short! <= 0)).map(label), table(m)).toEqual([]);
+    expect(m.cells.filter((c) => c.by === 'room' && !c.holds).map(label), table(m)).toEqual([]);
+    expect(m.cells.filter((c) => c.by === 'middle' && !(c.over! >= (TAIL_CLEAR as number) && c.under! >= (TAIL_CLEAR as number))).map(label), table(m)).toEqual([]);
+  });
+
+  // KIT 168 (G3's question on row (x) of the keeper's O3097, Dec 11, 2026, 4:41 PM MT; answered by rule 24 and named
+  // to the lead in the hand-in of KIT 167). THE LEAD'S RULING OF DEC 6, 2026, 9:11 AM MT, over (iii) of 6:41 AM:
+  // "line (ii) binds a plate only where the word carries a letter with a tail; capitals with no tail are held by the
+  // middle alone". Row (w) has been read so since KIT 97. Row (x) was written the same morning (KIT 72) and was not:
+  // none of its four words hangs a tail (Level clear, One health for both, Guarded, a lord's phase tag), and each
+  // was asked the room of the deepest tail of the chest's names. So the pill read 3 rows too low on the computer
+  // and 5 on the phone held sideways FOR A TAIL NO WORD OF IT HANGS. Held here, plain: every cell of (x) tells it
+  // was held by its middle, with TAIL_CLEAR rows of the face clear over its capital and under its letters. THE DAY
+  // A WORD WITH A TAIL STANDS ON THE PILL its cell tells a tail's room and is named by this test: the pill is then
+  // asked that room, as the ruling says, and by the figures of before it is too low for it.
+  it('(x) no word under a boss\'s bar hangs a tail, and a word with no tail is held by its middle alone: every cell tells it was held by its middle, the rows of the face clear over its capital and under its letters', () => {
+    drawn.said();
+    if (!browser) throw new Error('no browser is found on this host (tools/browser.mjs): row (x) is not measured, and its words are not held');
+    const m = measureOf((ROWS as Row[]).find((r) => r.row === 'x')!);
+    expect(m.cells.filter((c) => c.by !== 'middle').map(label), table(m)).toEqual([]);
+    expect(m.cells.filter((c) => !(c.over! >= (TAIL_CLEAR as number) && c.under! >= (TAIL_CLEAR as number))).map(label), table(m)).toEqual([]);
+  });
 });
 
 /** The lead's row of Dec 6, 2026, 4:46 PM MT: "tests/world/kit/ui_kit.lay.test.ts l.88 writes out/work/tests/lay

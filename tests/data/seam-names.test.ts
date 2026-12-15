@@ -20,7 +20,7 @@
 // words of a count, of an order and of a numeral. No number of the game is typed here.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import { behaviourAttackNumber, cueNumber, enemyCards, landRuleAttackNumber, lordNumber, settingNumber, settings, soundCues, views } from '../../src/data/index';
+import { behaviourAttackNumber, cueNumber, cueNumberOfBody, enemyCards, landRuleAttackNumber, lordNumber, settingNumber, settings, soundCues, views } from '../../src/data/index';
 import type { BehaviourAttackCard, BehaviourAttackMeasure, LandRuleAttackCard, LandRuleAttackMeasure, LordNumberCard, LordNumberName, SettingName } from '../../src/data/index';
 import settingsProvenance from '../../src/data/provenance/settings.json';
 import viewsProvenance from '../../src/data/provenance/views.json';
@@ -55,6 +55,8 @@ const cardOf = (heading: string): Record<string, { raw: string; measures: { unit
 
 const CUES_FILE = 'game-plan/sound/cues.tsv';
 const CUES_WHERE = 'pipeline/cue-numbers.where.tsv';
+/** The field of a row read by body: the map's lines, each the line of one body (row O3496). */
+const CUES_BY_BODY = 'entry_map_by_body';
 /** The Skylord's signature of land 7, as its card and the sound list write it. */
 const SIGNATURE = 'Lost in the Dust';
 /** What the code of the fights read off a row of the sound list: the cue, the key of the data and the plan's own words read again. */
@@ -73,6 +75,8 @@ const OF_THE_LAND_RULES: { card: string; key: string; again: (f: ReturnType<type
   { card: FORMATION, key: 'fileMost', again: (f) => countOf(/up to (\w+) bodies per file/.exec(f['When']!.raw)?.[1]) },
   { card: FORMATION, key: 'fileGap_L', again: (f) => Number(/bodies per file, (\d+(?:\.\d+)?) L apart/.exec(f['When']!.raw)?.[1]) },
   { card: FORMATION, key: 'parallelLancers', again: (f) => countOf(/at most (\w+) parallel Lancers/.exec(f['When']!.raw)?.[1]) },
+  { card: FORMATION, key: 'boltSide_L', again: (f) => Number(/ray within (\d+(?:\.\d+)?) L sideways of the rider/.exec(f['When']!.raw)?.[1]) },
+  { card: FORMATION, key: 'ramSide_L', again: (f) => Number(/within (\d+(?:\.\d+)?) L sideways of its lane centre/.exec(f['When']!.raw)?.[1]) },
   { card: GLAMOUR, key: 'lessonCap', again: (f) => countOf(/cap (\w+) in lessons/.exec(f['When']!.raw)?.[1]) },
 ];
 
@@ -138,6 +142,32 @@ describe('the numbers the code read off the plan\'s raw words have a name in the
       const what = `${cue}, ${key}`;
       const row = cues[cue];
       expect(row, `${what}: the sound list holds no such cue`).toBeDefined();
+      if (read.startsWith(`${CUES_BY_BODY}/`)) {
+        // A number BY BODY (row O3496): the plan's map gives the cue's sound another key on another body's line, so
+        // the cue holds NO number under the key (a reader by the cue alone is told none) and one for each body.
+        const held = view!.cues![cue]! as unknown as { numbers: Record<string, number>; byBody?: Record<string, Record<string, number>> };
+        expect(Object.hasOwn(held.numbers, key), `${what}: one number beside the numbers by body`).toBe(false);
+        expect(() => cueNumber(cue as never, key as never), what).toThrow();
+        const from = prov!.cues![cue]!.names[key]! as unknown as { file: string; read: string; where: { file: string; line: number }; lines: number[]; byBody: Record<string, number> };
+        expect(from.where, what).toEqual({ file: CUES_WHERE, line: r.line });
+        expect(from.read, what).toBe(read);
+        expect(from.file, what).not.toBe(CUES_FILE);
+        const map = linesOf(from.file), pattern = new RegExp(read.slice(read.indexOf('/') + 1, -1));
+        const bodies = Object.keys(held.byBody ?? {});
+        expect(bodies.length, what).toBeGreaterThan(1);
+        expect(Object.keys(from.byBody).sort(), what).toEqual([...bodies].sort());
+        for (const body of bodies) {
+          const n = held.byBody![body]![key]!;
+          expect(Number.isInteger(n) && n > 0, `${what}, ${body}: a whole number above nought`).toBe(true);
+          expect(cueNumberOfBody(cue as never, key as never, body), `${what}, ${body}`).toBe(n);
+          expect(from.lines, `${what}, ${body}`).toContain(from.byBody[body]);
+          expect(Number(pattern.exec(map[from.byBody[body]! - 1]!.split('\t')[0]!)?.[1]), `${what}: ${from.file} l.${from.byBody[body]}`).toBe(n);
+        }
+        expect(new Set(bodies.map((b) => held.byBody![b]![key])).size, `${what}: every body on one number`).toBeGreaterThan(1);
+        expect(cueNumberOfBody(cue as never, key as never, 'no such body'), what).toBeUndefined();
+        expect(view!.cues![cue]!.name, what).toBe(row!['name']);
+        continue;
+      }
       const n = view!.cues![cue]!.numbers[key]!;
       expect(Number.isInteger(n) && n > 0, `${what}: a whole number above nought`).toBe(true);
       expect(cueNumber(cue as never, key as never), what).toBe(n);
@@ -150,7 +180,19 @@ describe('the numbers the code read off the plan\'s raw words have a name in the
       // the read names a column of the list, and the row's line holds that column's words
       const column = at.names[key]!.field;
       expect(read.startsWith(`${column}/`), what).toBe(true);
-      expect(plan[at.line - 1]!.includes(String(row![column])), what).toBe(true);
+      if (column in row!) {
+        expect(at.names[key]!.file, what).toBe(CUES_FILE);
+        expect(plan[at.line - 1]!.includes(String(row![column])), what).toBe(true);
+      } else {
+        // or no column of the list: the lines of the map of the sounds that give a sound its entry key (row
+        // O3296). The number's record says the map's file and every line its pattern finds; each gives the number.
+        const from = at.names[key]! as unknown as { file: string; line: number; lines: number[] };
+        expect(from.file, what).not.toBe(CUES_FILE);
+        const map = linesOf(from.file), pattern = new RegExp(read.slice(read.indexOf('/') + 1, -1));
+        expect(from.lines.length, what).toBeGreaterThan(0);
+        expect(from.lines[0], what).toBe(from.line);
+        for (const l of from.lines) expect(Number(pattern.exec(map[l - 1]!.split('\t')[0]!)?.[1]), `${what}: ${from.file} l.${l}`).toBe(n);
+      }
     }
     for (const c of OF_THE_CUES) {
       const what = `${c.cue}, ${c.key}`;
@@ -168,6 +210,12 @@ describe('the numbers the code read off the plan\'s raw words have a name in the
     }
     // the gap is the first length of the card's When, where the code read it by its place
     expect(landRuleAttackNumber(FORMATION as LandRuleAttackCard, 'fileGap_L' as LandRuleAttackMeasure)).toBe(cardOf(FORMATION)['When']!.measures.filter((m) => m.unit === 'L')[0]!.value);
+    // row O3161: the two sideways bounds, the card's `within_L` twice (unclear by name in enemyCardMeasures), are the
+    // second and the fourth length of the When, where src/sim/enemies/formation.ts (formationMeasures) reads them by place
+    const lengths = cardOf(FORMATION)['When']!.measures.filter((m) => m.unit === 'L');
+    expect(landRuleAttackNumber(FORMATION as LandRuleAttackCard, 'boltSide_L' as LandRuleAttackMeasure)).toBe(lengths[1]!.value);
+    expect(landRuleAttackNumber(FORMATION as LandRuleAttackCard, 'ramSide_L' as LandRuleAttackMeasure)).toBe(lengths[3]!.value);
+    expect(lengths[1]!.value).not.toBe(lengths[3]!.value);
   });
 
   it('the lords\' cards: the counts, the phases and the key poses the cards write in words (views.lordNumbers)', () => {

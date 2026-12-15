@@ -4,10 +4,11 @@ import { buildData, parseLevelId } from './data';
 import { STEER_GRID } from './inputs';
 import type { SimData } from './data';
 import { RULE_STREAMS } from './streams';
-import { stepSeconds } from './ticks';
+import { stepSeconds, ticksAtRate } from './ticks';
 import type { SimEventBody } from './events';
+import type { Ctx } from './modules';
 import { PART_STANDS } from './types';
-import type { Barrier, BarrierEndHow, BossFight, BoxShape, CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, EntryMarks, Hazard, HudRect, KillKind, LevelId, NextIds, PlayerOptions, RunStart, SharedStatus, Solid, State, Tick, ViewSize, Vec } from './types';
+import type { Barrier, BarrierEndHow, BossFight, BoxShape, CapRow, CapRowName, DataId, Departure, Enemy, EnemyForm, EntryMarks, Hazard, HudRect, KillKind, LevelId, NextIds, PlayerGiven, PlayerNumbers, PlayerOptions, RunStart, SharedStatus, Solid, State, Tick, ViewSize, Vec } from './types';
 
 /** The names of the player's options that reach the rules, in the order they are read. */
 export const OPTION_NAMES = ['reduceMotion', 'quickChests'] as const satisfies readonly (keyof PlayerOptions)[];
@@ -18,20 +19,52 @@ const OPTION_SETTINGS = { reduceMotion: 'reduce_motion', quickChests: 'quick_che
 /** The word the plan writes for a switch that is on (game-plan/BALANCE-feel.md l.466, l.467). */
 const WORD_ON = 'on';
 
-/** The options given, and no key for what was not given. */
-export function optionsGiven(given: PlayerOptions | undefined): PlayerOptions {
-  const out: PlayerOptions = {};
+/** The names of the player's numbers that reach the rules (PlayerNumbers of types.ts), in the order they are read. */
+export const OPTION_NUMBERS = ['cardInputDelayS'] as const satisfies readonly (keyof PlayerNumbers)[];
+export type OptionNumberName = (typeof OPTION_NUMBERS)[number];
+
+/** The data's number behind each number of the player: its start value, read when he gave none. */
+const NUMBER_SETTINGS = { cardInputDelayS: 'card_input_delay_s' } as const satisfies Record<OptionNumberName, string>;
+
+/**
+ * The options given, and no key for what was not given. A number is held where it is finite and not below
+ * 0 (PlayerNumbers of types.ts, WHAT IS HELD): one that is not is no number given, so a state never holds a
+ * number that a save could not carry or a guard could not count. A zero with a minus sign is held as plain
+ * zero, for the same save.
+ */
+export function optionsGiven(given: PlayerGiven | undefined): PlayerGiven {
+  const out: PlayerGiven = {};
   if (given === undefined) return out;
   for (const name of OPTION_NAMES) {
     const value = given[name];
     if (value !== undefined) out[name] = value;
   }
+  for (const name of OPTION_NUMBERS) {
+    const value = given[name];
+    if (typeof value === 'number' && Number.isFinite(value) && value >= 0) out[name] = value + 0;
+  }
   return out;
 }
 
 /** The loop's write of an option's change (the input `options`): the keys given are set, the others stand. */
-export function setOptions(state: State, given: PlayerOptions): void {
+export function setOptions(state: State, given: PlayerGiven): void {
   state.options = { ...state.options, ...optionsGiven(given) };
+}
+
+/**
+ * A number of the player, in the unit of its data name (`cardInputDelayS`: seconds). What the player gave
+ * stands (RunStart.options, then the inputs `options`); where he gave none, the data's start value
+ * (`card_input_delay_s`). The one reader of a number of his: no module reads `state.options` bare, and a
+ * rule that is the player's to set reads no `data.number` of that name (fault 46, row O3146: the cards' and
+ * the chests' guards read the data's start value, so the Settings' row moved nothing). It writes nothing,
+ * sends no event and draws from no stream.
+ * THE REVIVE PROMPT'S GUARD READS BOTH: the greater of the data's `card_input_delay_s` and this number, at an
+ * opening (row O3164, the rider's promptGuard) and at a Resume (row O3540, `guardAnew` below).
+ */
+export function optionNumber(state: State, data: SimData, name: OptionNumberName): number {
+  const given = state.options?.[name];
+  if (given !== undefined) return given;
+  return data.number(NUMBER_SETTINGS[name]);
 }
 
 /**
@@ -219,6 +252,24 @@ export function wayForward(state: State): Vec {
 function onSteerGrid(v: number | undefined): number {
   if (v === undefined || !Number.isFinite(v)) return 0;
   return Math.max(-STEER_GRID, Math.min(STEER_GRID, Math.round(v)));
+}
+
+/**
+ * O3188 (game-plan/GAME-PLAN-exact-rules.md l.123, H3: "Resume an open hand or chest at its exact decision
+ * state, with fresh input guard"): the loop's write of an open decision's guard, anew. The `inputFrom` of
+ * the hand, the chest or the Revive prompt that stands open becomes what an opening on the gate's tick
+ * `from` would have left: `from` and the guard's seconds after it, as its owner counts them at an opening
+ * (src/sim/cards, src/sim/chests, src/sim/rider; the two builders' yes of Dec 11, 2026, 3:57 PM MT): a hand and a chest the player's number (`optionNumber`, row O3146), the Revive prompt the greater of that and the data's card_input_delay_s (rows O3164 and O3540).
+ * No other word of the overlay is written, and with no decision open nothing is. The count of steps is `ctx.ticks` of the same seconds (ctx.ts), which the owners call.
+ * The loop calls it where the input `resume` closes a Pause, with the tick of that input, and where a ride
+ * is taken up (`resumeSim`), with the last tick of the gate the state has taken: so a state kept at the
+ * checkpoint of an opening, whose guard is whole, is taken up word for word as it was kept.
+ */
+export function guardAnew(state: State, data: SimData, from: Tick): void {
+  const overlay = state.run.overlay;
+  if (overlay === null) return;
+  const own = optionNumber(state, data, 'cardInputDelayS');
+  overlay.inputFrom = from + ticksAtRate(overlay.kind === 'revive' ? Math.max(data.number('card_input_delay_s'), own) : own, data.stepHz);
 }
 
 /**
@@ -641,4 +692,25 @@ export function killKind(of: { credit: boolean; form: EnemyForm; helper?: boolea
 export function gateClosed(state: State): boolean {
   const run = state.run;
   return run.overlay !== null || run.pause !== null || run.frozen || run.phase === 'victory' || run.phase === 'defeat' || run.phase === 'ended';
+}
+
+/**
+ * THE READER OF LR67's "committed" (game-plan/BALANCE-build.md l.96; the lead's ruling ct77 of Dec 10, 2026,
+ * 5:43 PM MT; modules.ts, BossModule.committed): is this hard body committed to a hostile tell or strike on
+ * this tick? The one way to the fight's answer for a rule that is not the boss module's (the weapons, where
+ * a Freeze is laid on a hard body), so that no rule keeps a reading of its own and no module imports another.
+ * THE WORD ADDS AND NEVER TAKES AWAY (the lead's ruling ct81 of Dec 10, 2026, 7:00 PM MT, by LR67: "A fight
+ * is committed when its module says true OR while a hazard of the bodys own still stands, also in a walk,
+ * rest or recovery; a modules false does not lift a standing hazard, so the slow is laid there as before
+ * the word"). So the body is committed where the fight says yes, with or without a hazard (a windup lays
+ * none), and where a hazard of the body's own, of the body's own module, is in its tell or live, whatever
+ * the fight says: yes, no or nothing (the door answers undefined, or the module holds no door: the stubs, a
+ * test's boss). The hazards are read as before the word (the lead's ruling of Dec 2, 2026, 7:44 PM MT). A
+ * marked pick of the lead's; to undo: the one line below (`?? ` in place of `=== true ||`: the fight's no
+ * then stands against a hazard).
+ * It reads the state and asks the door; it writes nothing.
+ */
+export function committedNow(state: State, ctx: Ctx, enemy: Pick<Enemy, 'id' | 'owner'>): boolean {
+  return ctx.modules.boss.committed?.(state, ctx, enemy.id) === true
+    || state.hazards.some((h) => h.ownerId === enemy.id && h.owner === enemy.owner && (h.phase === 'tell' || h.phase === 'live'));
 }

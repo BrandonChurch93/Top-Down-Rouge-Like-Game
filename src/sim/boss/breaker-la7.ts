@@ -40,8 +40,8 @@
 // game is typed here.
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { kitCardNumber } from '../../data/index';
-import { firstHit, placeFree, solidCircle, solidsOf, wholeOf } from '../contract/index';
-import type { BossFight, Ctx, Enemy, State, Vec } from '../contract/index';
+import { firstHit, placeFree, solidCircle, solidGap, solidsOf, wholeOf } from '../contract/index';
+import type { BarrierLowerHow, BossFight, Ctx, Enemy, State, Vec } from '../contract/index';
 import { sayBeat, sayMoment } from './beats';
 import type { BreakerSignature } from './breaker';
 import { laneOfMark } from './lane';
@@ -102,10 +102,17 @@ export function standingStone(): BreakerSignature {
     own.tantrum = false;
   };
 
-  /** The Boggart takes its stone up: off the field. */
-  const hauled = (state: State, ctx: Ctx, fight: BossFight): void => {
+  /**
+   * The Boggart takes its stone up: off the field.
+   * O3512 (the contract's R181, types.ts, BARRIER_ENDS; the contract builder's word of Dec 12, 2026, 10:38 PM
+   * MT: "a thing carried and raised later or not at all stands under the word"): `how` is the end's word.
+   * Where the stone GOES ON in the Boggart's hand (the opening over, a Rise again) the caller says 'moved',
+   * "NOTHING ENDED", and no ending is shown where it stood. Where the fight ends the caller says the card's
+   * own word for that end (the seam `over`, below).
+   */
+  const hauled = (state: State, ctx: Ctx, fight: BossFight, how?: BarrierLowerHow): void => {
     const own = standingStoneOwn(fight);
-    if (own.solid !== undefined) ctx.modules.field.lower?.(state, ctx, own.solid);
+    if (own.solid !== undefined) ctx.modules.field.lower?.(state, ctx, own.solid, how);
     delete own.solid;
     own.armed = false;
     unsheltered(own);
@@ -242,7 +249,11 @@ export function standingStone(): BreakerSignature {
         // wide as the strip is swept along its middle line from the stone's far side to the ring's wall, and no solid but the stone
         // may stand in its way. Its round end reaches half the strip's width back beside the stone, so a
         // prop there denies a strip the bar alone would leave. To undo: a bar's own test in its place.
-        const others = solidsOf(state).filter((x) => !(x.class === 'barrier' && x.id === own.solid));
+        // The strip ends at the ring's wall (l.53, "clear to the ring wall"), and the sweep's round end reaches
+        // half the strip's width past it, further than the band outside a ring (`boss_arena_band_L`): a solid
+        // that stands whole outside the ring, a wall of the map or a prop beyond the ring's wall, is not in the
+        // strip's way and is not swept (the keeper's row O1137; tests/sim/boss/breaker-la7-strip-past-wall.test.ts).
+        const others = solidsOf(state).filter((x) => !(x.class === 'barrier' && x.id === own.solid) && solidGap(x.shape, ring.x, ring.y, ring.r) < 0);
         if (firstHit(others, boss.pos.x + ux * fromL, boss.pos.y + uy * fromL, boss.pos.x + ux * toL, boss.pos.y + uy * toL, halfL) !== null) return null;
         // "and the knight can reach it by a clear path in the tell less 0.3 s" (l.53).
         // PICK (LA7-gloaming-glade.md l.53 names no place of the strip he is to reach): the place of its
@@ -338,17 +349,27 @@ export function standingStone(): BreakerSignature {
       },
       // The opening is over: the stone is hauled out, and the next loop begins with it in hand.
       looped(state, ctx, fight) {
-        hauled(state, ctx, fight);
+        hauled(state, ctx, fight, 'moved');
       },
       // PICK (LR34 "every tell and strike of its own is spent" names no planted stone): a Rise again begins
       // the loop anew with no opening before it, so the stone is taken up with it, as a loop begins with the
       // stone in the Boggart's hand. To undo: drop the seam, and the stone stands on to the next opening.
       rose(state, ctx, fight) {
-        hauled(state, ctx, fight);
+        hauled(state, ctx, fight, 'moved');
       },
-      // What the boss made leaves the field with it (ENEMIES-bosses.md l.111): the stone too.
+      // The fight is over: the stone leaves the field with its Boggart. O3512: here the stone ENDS (the
+      // contract grounds 'moved' on "NOTHING ENDED"), and the card words that end (l.43, the Boggart's death:
+      // "leaving the stone club to sink into the moss and vanish"): a sinking, so by R181 the end is told
+      // 'sunk'.
+      // THAT a planted stone leaves, and WHEN, is the plan's: ENEMIES-bosses.md l.161, "When a boss dies,
+      // everything it made is cleared at once" (l.111 speaks of HELPERS alone). So the end is told at the
+      // death itself, not at the card's step 4, where the picture has the club sink.
+      // PICK, the WORD alone (l.43 is worded of the stone that slips from its hand; l.161 says "cleared",
+      // which is no sinking): the planted stone ends by the card's word for the stone, 'sunk'. To undo the
+      // word: none said here, and the end is told 'lowered' (R181's default;
+      // tests/sim/boss/breaker-carried-solid-moved.test.ts, clause (D), turns).
       over(state, ctx, fight) {
-        hauled(state, ctx, fight);
+        hauled(state, ctx, fight, 'sunk');
       },
     },
   };

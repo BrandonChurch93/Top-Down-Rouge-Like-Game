@@ -46,6 +46,7 @@
     "mathcheck": "node tools/mathcheck.mjs",
     "picks": "node tools/picks.mjs",
     "skips": "node tools/skips.mjs",
+    "skipped": "node tools/skipped.mjs",
     "parts": "node pipeline/parts.mjs",
     "walk": "node tools/walk.mjs",
     "page-opens": "node tools/page-opens.mjs",

@@ -99,11 +99,12 @@ describe('the keg in the air over a ring of the Keg Lob, the keg set on a ring o
         expect(Math.abs(it.t - (tick + alpha - began) / (ring.liveAt - began)), `tick ${tick}, alpha ${alpha}: the share of the tell spent`).toBeLessThan(NEAR);
         expect(it.t).toBeGreaterThan(tBefore);
         tBefore = it.t;
-        // In the air: over every body and over the knight; under the numbers.
+        // In the air: over every body and over the knight, and over the numbers: the keg is a foe's missile
+        // (the lead's ruling of Dec 12, 2026, 10:37 PM MT, scene231; shot-over-shapes.test.ts).
         const at = list.indexOf(it);
         list.forEach((o, n) => {
           if (o.kind === 'enemy' || o.kind === 'rider') expect(n, `tick ${tick}: the ${o.kind} ${o.id} lies under the keg`).toBeLessThan(at);
-          if (o.kind === 'number') expect(n).toBeGreaterThan(at);
+          if (o.kind === 'number') expect(n, `tick ${tick}: a number lies under the keg`).toBeLessThan(at);
         });
         expect(of(list, KEG_BLAST).length + of(list, KEG_SET).length).toBe(0);
       }

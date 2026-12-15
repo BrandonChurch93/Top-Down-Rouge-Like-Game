@@ -44,10 +44,12 @@
 // No number of the game is typed: windows, sizes, names and boxes are read by name. No file of src is touched.
 import { beforeAll, describe, expect, it } from 'vitest';
 import showcase from '../../../config/showcase.json';
+import { PANE } from '../../../src/ui/binders/hand-detail';
 import { bound } from '../../../src/ui/bound';
 import { pctOf } from '../../../src/ui/chest-extras';
 import type { Control, Item } from '../../../src/ui/compose';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
+import { saidBy } from '../../../src/ui/own-words';
 import { textScales } from '../../../src/ui/window-rule';
 import type { Rect } from '../../../src/ui/window-rule';
 import { WINDOW_NAMES, composed, layoutFile, makeCore, toHand } from '../../app/helpers';
@@ -104,10 +106,70 @@ function nameElements(file: LayoutFile): LayoutElement[] {
   const out: LayoutElement[] = [];
   const walk = (el: LayoutElement, inCard: boolean): void => {
     const card = inCard || (el.role === 'row' && el.name.startsWith(CARD_ROW));
-    if (card && el.name.endsWith(NAME_TAIL) && el.text !== undefined && el.hidden !== true) out.push(el);
+    if (card && el.name.endsWith(NAME_TAIL) && saidBy(el) !== '' && el.hidden !== true) out.push(el);
     for (const kid of el.children ?? []) walk(kid, card);
   };
   for (const el of file.elements) walk(el, false);
+  return out;
+}
+
+/**
+ * The rows of the cards a name is read from in a bound file, by the row's own name, as `nameElements` reads them.
+ *
+ * TURNED Dec 11, 2026 by the screens app builder, with the yes of this file's owner, the keeper of the look
+ * sample (5:13 PM MT). Since the cure of row O2925 (the cards builder's c722a735; the lead's cm192 and cm194)
+ * the pane of the sideways phone at the two larger Text sizes takes a press as the open choice does: it is a
+ * control whose id begins as a card's, standing after the last card (src/app/core.ts, the hand's cards: "The
+ * pane is the control after the last card"), and its role is no row's, so no name is read from it here. The
+ * road counted every control so begun and threw: "4 cards composed, 3 names in the bound file" (MEASURED, the
+ * file alone: 2 of 2 green on the app builder's d479baf9, 2 of 2 red on c722a735 and on the line over it). Now
+ * the controls judged are those laid on a row a name was read from, so a pane is judged where its name is read
+ * (the iPad at the largest Text) and left out where it is not; every name judged before is judged still.
+ * THE OWNER'S KEEPING, the first of his two: the throw keeps its force for a CARD. A control left out must
+ * stand past the cards the hand's own state offers; a card composed with no name read is red as before.
+ *
+ * TURNED Dec 13, 2026 by the screens app builder, on the lead's ruling sa167 (9:47 PM MT: "The test yields in
+ * WHERE it reads, not in WHAT it asks") and with the yes by path of this file's owner, the cards builder
+ * (9:48:12 PM MT), read by floor reader 5. Since the page's door gives the file a script has laid for the
+ * Level up hand in the carried file's place (src/ui/layouts.ts; tests/app/helpers.ts `layoutFile` likewise),
+ * the binder of a laid face (src/ui/hand-face.ts) names the card's words by the item's id (`name_id`, or a
+ * text key for a fallback) and leaves no text of its own on the name's element: a bound row may name its
+ * words by id. BEFORE: the two finders (`nameElements`, `nameRows`) counted a name only where the element's
+ * own text field was there, and the road took the name said from that field; a laid hand gave no row and
+ * the road threw at its first card. NOW: all three read the words through `saidBy` (src/ui/own-words.ts),
+ * the words an element shows as the screen is composed (src/ui/compose.ts, by the `nameOf` the page gives
+ * it, src/app/game.ts): its own text, else its text key filled, else the shown name of its item. A name
+ * that shows no words is still no name's row; the said name must still stand once among the composed words
+ * of its card; every expect and every throw stands for a laid face as for a carried one. To undo: the
+ * import of `saidBy` out, and the element's own text field asked again at the three lines.
+ *
+ * TURNED A SECOND TIME Dec 13, 2026 by the screens app builder, on the lead's lb271 (3) (9:55 PM MT: the file
+ * "leaves the panes control out by what it is, not by its place in the count"; the cards builder's yes by
+ * path holds this too by the lead's ruling there), read by floor reader 5. Since the core math builder's
+ * cure of the lead's cm202 (src/ui/binders/hand-detail.ts `handPane`) the press laid over the pane of the
+ * sideways phone at the two larger Text sizes bears in its id the place of the row it says again, no longer
+ * the place after the last row shown: a number under the count the hand offers, so the road threw at it as
+ * at a card without a name (MEASURED by the landing builder on the trial cut 7507e15a, the file alone: at
+ * Text 125 the control named as the pane, "composed and no name of it is read in the bound file"). BEFORE:
+ * the road left out a control with no name row only by the number in its id standing past the cards
+ * offered. NOW: it leaves out first the control that is named as the pane is (`PANE` of that file, taken by
+ * import, not typed) AND whose role is not the rows' (the role word the two finders ask of a card's row), and
+ * the clause by the count stays as it stood for every other control. A row of the cards' own role that
+ * bears that name (the whole choice of the iPad at the largest Text, renamed when bound) is left in: the
+ * pass-over of a row a name was read from comes first and is unchanged, so it is judged where its name is
+ * read, and without a name row it comes to the throw by the clause of the count as any card does. The role
+ * of a composed control is a field that may be absent (src/ui/compose.ts `Control`): a control named as the
+ * pane that bears no role at all is left out as the pane. A card composed with no name row of its own throws
+ * as before. To undo: the import of `PANE` out and the one line of the road that asks it.
+ */
+function nameRows(file: LayoutFile): Set<string> {
+  const out = new Set<string>();
+  const walk = (el: LayoutElement, row: string | null): void => {
+    const at = row ?? (el.role === 'row' && el.name.startsWith(CARD_ROW) ? el.name : null);
+    if (at !== null && el.name.endsWith(NAME_TAIL) && saidBy(el) !== '' && el.hidden !== true) out.add(at);
+    for (const kid of el.children ?? []) walk(kid, at);
+  };
+  for (const el of file.elements) walk(el, null);
   return out;
 }
 
@@ -132,13 +194,24 @@ function road(): { names: Named[]; hands: number; cards: number; sizes: number }
     const file = bound(screen.id, layoutFile(screen.id, moment, family, scale), core.state(), core.ui(), !core.fixed(), sibling, core.view());
     const now = composed(core);
     const words = now.items.filter((item): item is Word => item.kind === 'text');
-    const controls: Control[] = now.controls.filter((control) => control.id.startsWith(CARD));
+    const every: Control[] = now.controls.filter((control) => control.id.startsWith(CARD));
+    const rows = nameRows(file);
+    const controls = every.filter((control) => rows.has(control.name));
     const elements = nameElements(file);
+    // A control left out is no card's: it stands past the cards the hand's own state offers (the pane).
+    const overlay = core.state()?.run.overlay ?? null;
+    const offered = overlay !== null && overlay.kind === 'hand' ? overlay.cards.length : NONE;
+    for (const left of every) {
+      if (rows.has(left.name)) continue;
+      // The press laid over the pane is left out by what it is: its name, and a role that is not the rows' (the second turn, over `nameRows`).
+      if (left.name === PANE && left.role !== 'row') continue;
+      if (Number(left.id.slice(CARD.length)) < offered) throw new Error(`${window}, Text ${pctOf(scale)}: the card ${left.id} ("${left.name}") is composed and no name of it is read in the bound file`);
+    }
     if (elements.length !== controls.length) throw new Error(`${window}, Text ${pctOf(scale)}: ${controls.length} cards composed, ${elements.length} names in the bound file`);
     controls.forEach((control, index) => {
       cards += ONE;
       const el = elements[index]!;
-      const said = el.text!;
+      const said = saidBy(el);
       const mine = words.filter((word) => word.text === said && centreIn(word.rect, control.drawn));
       if (mine.length !== ONE) throw new Error(`${window}, Text ${pctOf(scale)}: the name "${said}" is composed ${mine.length} times in its card`);
       const item = mine[0]!;

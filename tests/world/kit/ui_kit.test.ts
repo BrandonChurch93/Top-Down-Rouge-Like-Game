@@ -7,7 +7,7 @@ import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'no
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { AHEAD, BUILT_LIST, GLYPHS, HOLDS, ICON, KIT_FILES, LAYOUTS, LICENCE_FILE, OUT, PACKER, PLACED, REDRAWN_STATUS, ROOT, SCREENS, SRC, STOOD_FOR, TAKES, asksOf, cutOf as kitCutOf, build, check, faceOf, holdsOf, iconName, keptByTake, listOf, sizeOf, takeAt, write } from '../../../pipeline/art/ui_kit.mjs';
+import { AHEAD, BUILT_LIST, GLYPHS, HOLDS, ICON, KIT_FILES, LAYOUTS, LICENCE_FILE, OUT, PACKER, PLACED, REDRAWN_STATUS, ROOT, SCREENS, SRC, STOOD_FOR, TAKES, asksOf, cutOf as kitCutOf, build, check, faceOf, holdsOf, iconName, keptByTake, listOf, packOf, sizeOf, takeAt, write } from '../../../pipeline/art/ui_kit.mjs';
 import { LICENCE_NAME } from '../../../src/app/doorways/rights.mjs';
 import { licencesBesideFonts } from '../../../tools/lib/outside.mjs';
 
@@ -425,8 +425,16 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
   });
 
   it('gives the size of the picture itself and slices that lie inside it', () => {
+    // KIT 181. A picture written as the strips of its band ships as its pack (pipeline/art/ui_kit.mjs STRIPS): the row
+    // keeps the numbers of the WHOLE picture (`made.whole`, the file as it shipped whole), and the pack is of the
+    // size the register's reader lays its strips by. A row carries `strips` where its file is a pack, and nowhere else.
+    const whole = (made as unknown as { whole: Map<string, Uint8Array> }).whole;
+    expect(whole).toBeInstanceOf(Map);
     for (const [name, row] of Object.entries(register.parts)) {
-      const [w, h] = sizeOf(files.get(row.file)!, row.file);
+      const strips = (row as unknown as { strips?: Sides }).strips;
+      expect(strips !== undefined, `${name}: \`strips\` on the row, and ${row.file} a pack`).toBe(whole.has(row.file));
+      if (strips !== undefined) expect(sizeOf(files.get(row.file)!, row.file), `${name}: the pack`).toEqual(packOf(row.size, strips));
+      const [w, h] = sizeOf(whole.get(row.file) ?? files.get(row.file)!, row.file);
       expect(row.size, name).toEqual([w, h]);
       expect(row.frame, name).toEqual({ x: 0, y: 0, w, h });
       expect(['frame', 'plate', 'piece'], name).toContain(row.kind);
@@ -594,8 +602,16 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     // KIT 122: the Title's rider is the knight painter's picture, its `take` his own in his folder (OF_A_HAND; ui_kit.rider.test.ts); the cut of the approved KN1-1 it was is bound no more.
     // KIT 134: the paintings of the lands the menus' pack does not hold are one more each, the pieces of the folder `lands/`, each a reduced copy of the approved key picture of its land; the `take` of each is that picture's byte copy (ui_kit.lands.test.ts). Read from the binds, not typed.
     const LANDS = taken.filter(([, b]) => b.piece!.startsWith('lands/')).map(([name]) => name);
-    const PICKED = [...CUT, ...PORTRAITS, ...STATUS, ...OF_PICKED, ...LANDS];
-    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, ...TALLER, ...BARE, ...HANDS, ...LIT, ...LOCK, ...STATUS, ...BADGES, ...TREASURE, 'badge.iron', 'button.seat', 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', ...RESTYLED, 'icon.close', 'icon.guide_arrow', 'icon.guide_arrow.elite', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right', ...PORTRAITS, ...LANDS].sort());
+    // KIT 164: the Title's painted lettering is one more a family, the pieces of the folder `lettering/`, each the giants' painter's cut byte for byte; the `take` of each is his picked take's byte copy (ui_kit.lettering.test.ts). Read from the binds, not typed.
+    const LETTERING = taken.filter(([, b]) => b.piece!.startsWith('lettering/')).map(([name]) => name);
+    // KIT 186: the Ending's painting is one more a family, the pieces of the folder `ending/`, each one box of a kept take at the take's own px; the `take` of each is the tool's file as it came (ui_kit.ending.test.ts). Read from the binds, not typed.
+    const ENDING = taken.filter(([, b]) => b.piece!.startsWith('ending/')).map(([name]) => name);
+    expect(ENDING.length).toBeGreaterThan(0);
+    // KIT 192: the round tools of Level up are one more a cut, the pieces of the folder `tool_round/`, each one piece of a kept sheet made smaller once by code; the `take` of each is the tool's file as it came (ui_kit.tool_round.test.ts). Read from the binds, not typed.
+    const TOOL_ROUND = taken.filter(([, b]) => b.piece!.startsWith('tool_round/')).map(([name]) => name);
+    expect(TOOL_ROUND.length).toBeGreaterThan(0);
+    const PICKED = [...CUT, ...PORTRAITS, ...STATUS, ...OF_PICKED, ...LANDS, ...LETTERING];
+    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, ...TITLE, ...TALLER, ...BARE, ...HANDS, ...LIT, ...LOCK, ...STATUS, ...BADGES, ...TREASURE, 'badge.iron', 'button.seat', 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', ...RESTYLED, 'icon.close', 'icon.guide_arrow', 'icon.guide_arrow.elite', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right', ...PORTRAITS, ...LANDS, ...LETTERING, ...ENDING, ...TOOL_ROUND].sort());
     const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { sha256: string; take: string; take_sha256: string; original: string }>;
     const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8'));
     for (const [name, b] of taken) {

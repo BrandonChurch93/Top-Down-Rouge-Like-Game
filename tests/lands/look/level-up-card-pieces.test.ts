@@ -29,8 +29,16 @@
 //      composed with it in every window.
 //   5. THE KIT'S RULE of a picture drawn soft (the lead's ruling of Dec 5, 2026, 5:03 AM MT, as
 //      pipeline/art/ui_kit.trim.mjs carries it): the pill and the icon are drawn larger than cut nowhere.
-//      THE CLAUSE THAT FAILS TODAY (an expected fail, counted in tests/tools/skips.list.ts): the frame is, on
-//      the iPad and on both phones, in every card of every file of the hand. A measure and no look.
+//      THE CLAUSE THAT FAILED UNTIL KIT 178 (an expected fail, counted in tests/tools/skips.list.ts): "the frame
+//      of a card of the hand is drawn larger than it is cut in no judged window". It is, on the iPad and on both
+//      phones, in every card of every file of the hand. A measure and no look.
+//      THE KIT'S BUILDER'S RULING (rule 24; the lead's kt88 of Dec 12, 2026, 4:04 AM MT: "THE BAR IS ONE AND A HALF
+//      TIMES THE CUT. A kit picture drawn at the bar or over it in a judged window is a fault; under the bar it
+//      stands as drawn"): THE FRAME STANDS AS DRAWN, as the land badges do (row O2051, KIT 176). So the clause is
+//      now a plain test AT THE BAR, read by its one name (`OWED_LARGER_AT` of pipeline/art/ui_kit.trim.mjs): the
+//      frame is drawn at the bar or over in no judged window. It turns red when the frame's ends are cut smaller,
+//      or a carried file lays a card so that a window draws them at the bar. The first clause still prints every
+//      scale: no figure of the measure is hidden. A working bar under the guard: no look is called finished by it.
 // What is NOT held: the look (the register's status of each is printed and is the kit's and the lead's; no
 // painted look is called finished before Brandon approves the sample, addendum 052), and whether a ride of
 // level 1 meets a counter (it stands only with hands queued: not ridden here).
@@ -42,6 +50,7 @@ import { describe, expect, it } from 'vitest';
 import { iconWidth } from '../../../src/ui/beside';
 import { each } from '../../../src/ui/bind';
 import { compose } from '../../../src/ui/compose';
+import { OWED_LARGER_AT } from '../../../pipeline/art/ui_kit.trim.mjs';
 import { COMMITTED, lay, REGISTER_FILE, wellOf, type KitRegister, type Piece } from '../../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { FAMILIES, layoutWindow, referenceInsets, referenceSize } from '../../../src/ui/window-rule';
@@ -70,6 +79,8 @@ const MUTATION_ART = 'mutation_steel_war_barding';
 const STAND_IN = 'STAND-IN';
 /** A picture drawn px for px. */
 const AS_CUT = 1;
+/** The bar: a px of a picture drawn as this many px of a judged window, or more, is owed a larger cut (the lead's kt88; the kit's name for it). */
+const BAR: number = OWED_LARGER_AT;
 /** The register's own words of a row that this file prints and src does not type. */
 interface Told { status?: string; from?: string }
 const TOLD = (JSON.parse(readFileSync(new URL(`../../../${REGISTER_FILE}`, import.meta.url), 'utf8')) as { parts: Record<string, Told> }).parts;
@@ -210,15 +221,15 @@ describe(`the look sample, ${LINES}: the frame of a card of the hand, the counte
     expect(faults).toEqual([]);
   }, WALK_MS);
 
-  /** The places of a piece drawn larger than it is cut, a line a window. */
-  const drawnSoft = (read: Walk, pieces: string[]): string[] => {
+  /** The places of a piece drawn over a scale (larger than it is cut, where none is named), a line a window. */
+  const drawnSoft = (read: Walk, pieces: string[], over_ = AS_CUT + FINE, said = 'larger than cut'): string[] => {
     const faults: string[] = [];
     for (const family of FAMILIES) {
       for (const piece of pieces) {
-        const over = read.places.filter((p) => p.family === family && p.piece === piece && p.scale > AS_CUT + FINE);
+        const over = read.places.filter((p) => p.family === family && p.piece === piece && p.scale > over_);
         if (over.length === 0) continue;
         const most = over.reduce((a, p) => (p.scale > a.scale ? p : a));
-        faults.push(`${family}: ${piece} drawn larger than cut in ${over.length} places, at most ${fix(most.scale)} (${most.file}, box ${fix(most.box[0], 1)} x ${fix(most.box[1], 1)} px)`);
+        faults.push(`${family}: ${piece} drawn ${said} in ${over.length} places, at most ${fix(most.scale)} (${most.file}, box ${fix(most.box[0], 1)} x ${fix(most.box[1], 1)} px)`);
       }
     }
     return faults;
@@ -228,23 +239,20 @@ describe(`the look sample, ${LINES}: the frame of a card of the hand, the counte
     expect(drawnSoft(walked(), [PILL, MOUNT])).toEqual([]);
   }, WALK_MS);
 
-  // EXPECTED FAIL (the form the lead ordered of the land badges, Dec 10, 2026, 10:13 AM MT, sm29: "a plain red cannot
-  // ride in a round ... make it an expected fail with a row in the list of skips under the kit builder"). MEASURED: the
+  // UNTIL KIT 178 AN EXPECTED FAIL at "larger than it is cut" (the form the lead ordered of the land badges, Dec 10,
+  // 2026, 10:13 AM MT, sm29; "its owner takes the mark and the row of tests/tools/skips.list.ts out"). MEASURED: the
   // frame's corners are laid by the band (src/ui/kit-register.ts `lay`: the slice in pt times the px of a unit, over
   // the slice in px of the carried picture), and on the iPad and both phones that is more than 1: the carried picture,
   // shipped with a short run and its ends as cut (pipeline/art/ui_kit.trim.mjs `SHORT`), is drawn larger than it is
-  // cut. NO NEW FINDING: the kit's own table lists the file as drawn over its cut in a judged window
-  // (assets-src/ui-kit/BASE-TABLE.md, its row, STATED there by the kit's script), and its trim tool says of it "the
-  // record's cut, not the trim's"; the keeper's row O1401 is that list. PICK (mine, rule 24; no line of the plan): the
-  // frame stands under the same rule as the land badges of the row O2051, so the sample's line has a measure that
-  // turns when the cure lands. The cure (the ends cut larger, as the five painted again larger were) is the kit's
-  // builder's and the lead's; none is made here. Its owner takes the mark and the row of tests/tools/skips.list.ts
-  // out in the sha of the cure.
-  it.fails('EXPECTED FAIL level_up.136 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\'s, not ordered): the frame of a card of the hand is drawn larger than it is cut in no judged window', () => {
-    expect(drawnSoft(walked(), [FRAME])).toEqual([]);
+  // cut, and under the bar in every window. The kit's builder ruled that the frame stands under the lead's bar (the
+  // head of this file, 5): the clause is a plain test at the bar, and its row is out of the list.
+  it('level_up.136: the frame of a card of the hand is drawn at the bar or over in no judged window (the lead\'s bar of a picture owed a larger cut, by the kit\'s name; O1401 ruled by the kit\'s builder: under it the frame stands as drawn)', () => {
+    expect(BAR).toBeGreaterThan(AS_CUT);
+    expect(walked().places.filter((p) => p.piece === FRAME).length).toBeGreaterThan(0);
+    expect(drawnSoft(walked(), [FRAME], BAR - FINE, 'at the bar or over')).toEqual([]);
   }, WALK_MS);
 
-  it('the expected fail above fails by its measure: the frame is laid in every window, and where it is drawn larger than cut the scale is one figure a window', () => {
+  it('the measure the clause above stands on: the frame is laid in every window, and its scale is one figure a window', () => {
     const read = walked();
     for (const family of FAMILIES) {
       const mine = read.places.filter((p) => p.family === family && p.piece === FRAME);

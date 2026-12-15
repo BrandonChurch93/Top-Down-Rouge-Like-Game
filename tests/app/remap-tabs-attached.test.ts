@@ -55,6 +55,13 @@ const told = (window: string): { both: Attached; pad: Attached | null; keys: Att
 const view = (core: Core): RemapView => core.view() as RemapView;
 const controlsOf = (core: Core) => composed(core).controls;
 const live = (core: Core, id: string): boolean => controlsOf(core).some((c) => c.id === id && c.enabled);
+/**
+ * A row has a slot that takes a press: one of its slots, whichever. A slot that shows a fixed binding takes none
+ * (src/ui/binders/remap_keys.ts `FIXED`; the lead's ruling fr7zh of Dec 11, 2026, on floor reader 7's fault 44:
+ * "the cap of Esc in the row of Pause is the fixed binding shown, not a slot a player sets ... The second slot
+ * of Pause stays a slot like any other"; tests/app/pause-esc-cap-is-no-slot.test.ts).
+ */
+const rowLive = (core: Core, action: string): boolean => controlsOf(core).some((c, _, all) => c.enabled && all.some((__, n) => c.id === slotControl(action, n)));
 /** The tabs the screen that stands shows: its controls of the role tab, each once. */
 const tabsOf = (core: Core): string[] => [...new Set(controlsOf(core).filter((c) => c.role === TAB).map((c) => c.id))].sort();
 const TWO = [CONTROL.tab[KEYBOARD], CONTROL.tab[CONTROLLER]].sort();
@@ -77,7 +84,7 @@ function opened(window: string, now: Attached, at: string): Core {
 /** The list that stands is this device's: by the view, and by the slots that take a press. */
 function stands(core: Core, device: string, at: string): void {
   expect(view(core).device, `${at}: the list`).toBe(device);
-  expect(live(core, slotControl(BOTH_ROW, 0)), `${at}: the slot of ${BOTH_ROW} takes a press`).toBe(true);
+  expect(rowLive(core, BOTH_ROW), `${at}: a slot of ${BOTH_ROW} takes a press`).toBe(true);
   expect(controlsOf(core).some((c) => c.id === slotControl(KEY_ROW, 0)), `${at}: the keyboard's row ${KEY_ROW} is on the list`).toBe(device === KEYBOARD);
 }
 

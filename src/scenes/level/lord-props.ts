@@ -13,7 +13,8 @@
 //  - 'pikes' (solid, laid with the field): a solid of state.field.solids, which the scene draws as a
 //    solid already; nothing more is laid for it here.
 //  - 'copy' (the Queen's false figures): the contract carries them as BossFight.figures (B14), a body's
-//    picture and no mark; nothing is laid for it here. NOT DONE: the figures are not drawn by the scene.
+//    picture and no mark; nothing is laid for it here. The scene lists each as a body's item (model.ts,
+//    list, THE FALSE FIGURES OF A LORD; row-figures.ts, lordFiguresOf; row O760).
 import type { BossFight } from '../../sim/contract/index';
 import { lordProps as propsOfTheLords } from '../../sim/boss/lords/index';
 import type { LordProp } from '../../sim/boss/lords/index';

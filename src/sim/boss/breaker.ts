@@ -190,9 +190,9 @@ export interface BreakerSeams {
 }
 
 /**
- * A Breaker's signature: role.ts's Signature with the Breaker's word for its role.
- * OWED (role.ts is the roles' agent's; its RoleName lists the five roles of that hand and not the Breaker):
- * until RoleName holds 'Breaker' the word is typed here.
+ * A Breaker's signature: role.ts's Signature with the Breaker's word alone for its role. RoleName holds
+ * 'Breaker' beside the five roles (role.ts); this type keeps the role to that one word, so that a list of
+ * the Breaker's signatures holds no other role's.
  */
 export type BreakerSignature = Omit<Signature<BreakerSeams>, 'role'> & { role: 'Breaker' };
 

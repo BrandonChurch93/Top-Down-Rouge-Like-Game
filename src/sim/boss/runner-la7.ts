@@ -39,7 +39,7 @@ import type { BossFight, Ctx, Enemy, Json, State, Tick, Vec } from '../contract/
 import { sayBeat, sayMoment } from './beats';
 import { dist, laySignOwn, namedOrNull, signOwn, unitOf } from './role';
 import type { Signature } from './role';
-import { orderOf, runnerOwn } from './runner';
+import { orderOf, runnerOwn, sayEntryCoins } from './runner';
 import type { RunnerSeams } from './runner';
 
 /** The key of fight.own this signature keeps its state under. */
@@ -101,6 +101,18 @@ export function pinTheShadow(): Signature<RunnerSeams> {
       begin(_state, _ctx, fight) {
         const own: ShadowOwn & Record<string, Json> = { owed: null, stretch: null, pinned: false };
         laySignOwn(fight, PIN_THE_SHADOW_KEY, own);
+      },
+
+      /**
+       * The coins of its entry (the map of the shared entry sound, game-plan/sound/coverage.tsv: "Hob
+       * Horse-Thief (LA7) with coin_spill at entry key 1 (line 179)"): the family's cue, said once under
+       * the cue's own id for this body, on the first tick of its key, which is the tick the ring locks;
+       * both forms'. No coin is spilled by it: the coins of a fifth of its health are the role's, as before.
+       * The cue is the family's and the Fox's entry says it too (runner-la1.ts), so its id is named at the
+       * role's one sender (runner.ts, sayEntryCoins).
+       */
+      entry(state, ctx, fight, body) {
+        sayEntryCoins(state, ctx, fight, body);
       },
 
       /**

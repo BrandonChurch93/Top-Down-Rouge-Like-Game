@@ -67,6 +67,29 @@ describe('the turn of the figure on its plinth', () => {
     expect(turnOf(screen.again(front))).toBe(FRONT);
   });
 
+  // A turn that stands BETWEEN two steps (a held key, a drag or the Right Stick turns the plinth smoothly:
+  // game-plan/GAME-PLAN-settings.md, the row "Turn the plinth"; floor reader 4's ask of Dec 10, 2026, 7:06 PM MT,
+  // row O2723): a tap goes to the NEXT WHOLE STEP that way, so the front, the one stand that shows the figure's
+  // own picture, is reached again by taps. From a whole step a tap is the step it was (the test above).
+  it('a tap from between two steps lands on the next whole step that way, and the front is reached again by taps', () => {
+    const step = turnStepDeg(), part = step / [TURN.left, TURN.right].length;
+    // The whole steps of a round, by the arrow itself.
+    const round: number[] = [];
+    let at: number = FRONT;
+    do { round.push(at); at = turned(at, TURN.right)!; } while (!round.includes(at));
+    for (const [n, whole] of round.entries()) {
+      const next = round[(n + [whole].length) % round.length]!;
+      const between = whole + part;
+      expect(turned(between, TURN.right), `right from ${between}`).toBe(next);
+      expect(turned(between, TURN.left), `left from ${between}`).toBe(whole);
+    }
+    // From anywhere between, taps to the right come to the front in no more taps than a round holds.
+    let turn = round[[FRONT].length]! + part, taps = FRONT;
+    while (turn !== FRONT && taps <= round.length) { turn = turned(turn, TURN.right)!; taps += [turn].length; }
+    expect(turn).toBe(FRONT);
+    expect(taps).toBeLessThanOrEqual(round.length);
+  });
+
   it('the Store\'s weapons stand in the medallion: no arrow is composed on their tab, an arrow takes no press there, and a turn kept from a look\'s tab leaves the medallion as it is', () => {
     const fresh = store.viewOf(KEPT);
     expect(fresh.tab).toBe(store.FOUND_TAB);

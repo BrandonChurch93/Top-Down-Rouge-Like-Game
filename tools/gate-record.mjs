@@ -26,8 +26,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { args, at, config, mt } from './lib.mjs';
-import { dataHashOf, gitReadsOf, gitReadsWords, holdForRides, holdForRidesWords, lastLineOf, ofTheCloneWords, PHASE2, printFile, recordNeeds, recordRuns, RECORDS_OF_THE_BUILT_PAGE, wordsOf } from './gate.mjs';
-import { redsOfTheClone } from './lib/git-hold.mjs';
+import { dataHashOf, forTheTreeWords, gitReadsOf, gitReadsWords, holdForRides, holdForRidesWords, lastLineOf, ofTheCloneWords, PHASE2, printFile, recordNeeds, recordRuns, RECORDS_OF_THE_BUILT_PAGE, wordsOf } from './gate.mjs';
+import { notRunForTheTree, redsOfTheClone } from './lib/git-hold.mjs';
 import { equalGates, makeRecord, RECORD_KINDS, RIDDEN_WITH, riddenWithWords, rideEnvOf } from './lib/gate-record.mjs';
 
 /** Where a record is written when no --out names another place. @param {string} kind */
@@ -104,6 +104,11 @@ async function main() {
         const words = ofTheCloneWords(redsOfTheClone({ report: JSON.parse(readFileSync(at(PHASE2.testReport), 'utf8')), root: at('.'), holds: (path) => git('ls-tree', '--name-only', 'HEAD', '--', path) === path, written: (path) => existsSync(at(path)) }));
         if (words) say(words);
       } catch (e) { say(`OF THE CLONE: NOT READ: ${String(e?.message ?? e).split('\n')[0]}`); }
+      // And a test that did not run, in a file that asks for what this clone did not write out (row O3510).
+      try {
+        const left = forTheTreeWords(notRunForTheTree({ report: JSON.parse(readFileSync(at(PHASE2.testReport), 'utf8')), root: at('.'), absent: holds.named?.absent }));
+        if (left) say(left);
+      } catch (e) { say(`NOT RUN FOR THE TREE: NOT READ: ${String(e?.message ?? e).split('\n')[0]}`); }
     }
   });
   // A note may not cost the record: whatever goes wrong in reading the trace is said.

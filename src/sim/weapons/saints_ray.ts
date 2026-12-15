@@ -39,7 +39,7 @@ function tick(f: Fire): void {
   if (cycle(f, cooldown)) {
     // PICK (BALANCE-weapons.md l.871, "the sweep scales only when the cooldown is shorter than it"; the
     // timing table l.139 gives the Ray no end time): the attack's end is the sweep's own length, so the
-    // wind-up and the sweep are scaled by period / sweep only when the period is shorter than the sweep.
+    // wind-up and the sweep are scaled by period / sweep only when the period is shorter than the sweep. To undo: the second word handed to `animScale`.
     const sweepS = row(f, 'sweep_s');
     const scale = animScale(periodS(f, cooldown), sweepS);
     sweeps.push({
@@ -63,8 +63,8 @@ function tick(f: Fire): void {
       // tick, from the knight, the first on his facing as it is now (the start angle is fixed only on the tick
       // the beam appears, so the tell turns with him until then). A shape of its own beside the beam's
       // (`tell<beam>@`, phase `tell` for its whole life): no rule reads it. To undo: this one `show`.
-      // PICK (l.139, "appears on the facing ... and turns one full circle"): the tell is the beam where it
-      // appears, the place the strike starts from, and not the whole circle it then turns through.
+      // PICK (BALANCE-weapons.md l.139, "appears on the facing ... and turns one full circle"): the tell is the beam where it
+      // appears, the place the strike starts from, and not the whole circle it then turns through. To undo: the shape of the tell shown in this loop.
       const facing = facingAngle(f.state);
       const beams = s.taken.length;
       for (let b = 0; b < beams; b++) {
@@ -98,7 +98,7 @@ function tick(f: Fire): void {
         if (taken.includes(e.id) || !reaches(e)) continue;
         taken.push(e.id);
         // PICK (BALANCE-weapons.md l.845, "sweep 50 %, field 50 %"; ENEMIES-behaviours.md l.163): for a guard
-        // a beam's pass is a direct hit from the beam's root, the knight's place, as a cut's is; no pierce.
+        // a beam's pass is a direct hit from the beam's root, the knight's place, as a cut's is; no pierce. To undo: the `from` of this `hit`.
         hit(f, e, damage, { smite, from: at });
       }
     }

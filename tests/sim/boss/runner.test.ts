@@ -11,7 +11,7 @@ const FILE_MS = 60_000;
 vi.setConfig({ testTimeout: FILE_MS });
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, levels, runnerLand, runnerStrongerSpill } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
-import { solidCircle, solidGap } from '../../../src/sim/contract/index';
+import { DANGER_MARK_KINDS, solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { Shape, Solid, Vec } from '../../../src/sim/contract/index';
 import { runner, runnerGates, runnerOwn } from '../../../src/sim/boss/runner';
 import type { GoreLane, LandingMark, RunnerKit, RunnerSeams } from '../../../src/sim/boss/runner';
@@ -28,6 +28,8 @@ const signed = (seams: RunnerSeams): F =>
 /** A time of this test's own for what a signature answers, in seconds: no number of the game. */
 const LIFE = 1 / 4;
 const own = (f: F) => runnerOwn(f.fight);
+/** The word a patch of lingering ground prints (src/sim/contract/types.ts, DANGER_MARK_KINDS): the keeper's row O1467. */
+const PATCH = 'patch';
 const n = (f: F, name: Parameters<F['data']['number']>[0]) => f.data.number(name);
 /** The extra of a first loop's tell (l.146). */
 const extra = (f: F) => n(f, 'boss_first_loop_extra_tell_s');
@@ -185,6 +187,42 @@ describe('card R1, Caltrop Spill (l.553 to l.562)', () => {
     tick(f);
     for (const id of ids) expect(hazardById(f, id).phase).toBe('spent');
     expect(own(f).patches).toHaveLength(0);
+  });
+
+  // The keeper's row O1467 (the lead's br211 of Dec 12, 2026: "the mark of kind patch on the two caltrop
+  // patches"): the marks' painter paints a patch "only where a live round item's `mark` says `patch`", and
+  // the caltrops said no word, so they were drawn "as the SAME generic live circle". The word is its maker's
+  // to write (src/sim/contract/types.ts, DANGER_MARK_KINDS, 'patch': "lingering ground, printed as a disc";
+  // "Patches that are ONE hit share Hazard.group, and the scene hands a painter those discs together").
+  it('O1467: each caltrop of a spill prints the word of lingering ground, its own ring from the tick its tell begins to its end, and the rings of one spill are one cast', () => {
+    for (const strong of [false, true]) {
+      const f = fixture(strong);
+      toCaltrop(f);
+      const told = f.state.clock.tick;
+      const ids = [...own(f).hazards];
+      expect(ids.length).toBeGreaterThan(1);
+      const printed = ids.map((id) => {
+        const h = hazardById(f, id);
+        expect(DANGER_MARK_KINDS).toContain(PATCH);
+        expect(h.mark?.kind, `the word of the caltrop ${id}`).toBe(PATCH);
+        // The print is the ring that hurts, a thing of the mark's own (no shape shared with what hurts).
+        expect(h.mark?.shape).toEqual(h.shape);
+        expect(h.mark?.shape).not.toBe(h.shape);
+        expect(h.mark?.from).toBe(told);
+        expect(h.mark?.preview).toBeUndefined();
+        // One spill is one cast: "one Graze at most once a second, on one shared clock" (l.158).
+        expect(h.group).toBe(ids[0]);
+        return structuredClone(h.mark);
+      });
+      // The word stands while they lie, as it was written.
+      const endAt = hazardById(f, ids[0]!).endAt;
+      park(f);
+      until(f, () => f.state.clock.tick === endAt - 1, 'the last tick of the patches');
+      ids.forEach((id, k) => {
+        expect(hazardById(f, id).phase).toBe('live');
+        expect(hazardById(f, id).mark).toEqual(printed[k]);
+      });
+    }
   });
 
   it('is not played while the rider is beyond its range: the Runner flees on at the loop\'s place', () => {
@@ -1128,16 +1166,24 @@ describe('the Runner\'s loop (l.550, l.552)', () => {
     }
   });
 
-  it('at a Rise again spends its marks and its caltrops, closes its opening, rests the seconds given and starts the loop again with plain tells; its clock keeps its count', () => {
+  it('at a Rise again spends its marks and leaves its caltrops that landed lying (l.196 "caltrop patches stay"; row O3173), closes its opening, rests the seconds given and starts the loop again with plain tells; its clock keeps its count', () => {
     const f = fixture();
     reach(f, 'flick');
-    // The caltrops of the first place still lie.
-    expect(standing(f).length).toBeGreaterThan(0);
+    // The caltrops of the first place still lie, and nothing else of it stands.
+    const lay = standing(f);
+    expect(lay.length).toBeGreaterThan(0);
+    expect(lay.every((h) => h.phase === 'live' && !h.once)).toBe(true);
+    expect(own(f).patches.map((p) => p.id)).toEqual(lay.map((h) => h.id));
+    const ends = lay.map((h) => h.endAt);
     const seconds = n(f, 'revive_boss_rest_s');
     const lived = own(f).lived;
     f.role.rest(f.state, f.ctx, f.fight, f.body, seconds);
-    expect(standing(f)).toHaveLength(0);
-    expect(own(f).patches).toHaveLength(0);
+    // They lie on, live, with the end they had, and the bag keeps them (tests/sim/boss/rise-lying-ground.test.ts
+    // holds their end, and a spill still in its tell).
+    expect(standing(f)).toEqual(lay);
+    expect(lay.map((h) => h.phase)).toEqual(lay.map(() => 'live'));
+    expect(lay.map((h) => h.endAt)).toEqual(ends);
+    expect(own(f).patches.map((p) => p.id)).toEqual(lay.map((h) => h.id));
     park(f);
     const log = phaseLog(f, () => own(f).phase !== 'rest');
     expect(log[0]!.ticks).toBe(f.ctx.ticks(seconds));
@@ -1458,14 +1504,24 @@ describe('the Runner\'s moments (game-plan/sound/cues.tsv; SOUND.md l.169)', () 
 
   it('the coin spill (l.544; the family\'s cue, "the Runner loses a fifth of its health"): said once a spill that paid, with the hit that took the fifth; none for a hit short of a fifth, for the same fifth again, or for a spill past runner.trail_gold_cap (l.545)', () => {
     const f = fixture();
-    const word = momentNamed(f.body.body, SPILL);
+    // Two words of the data stand on this cue of the Fox since the row O3532: the spill's, and the cue's own
+    // id for the first tick of its entry key (runner.ts, sayEntryCoins). The spill's is the one word that is
+    // no cue's id; a spill never says the entry's.
+    const named = cuesNamed(f.body.body, SPILL);
+    const spills = [...new Set(named.filter((c) => c.moment !== c.cue).map((c) => c.moment))];
+    const entrys = [...new Set(named.filter((c) => c.moment === c.cue).map((c) => c.moment))];
+    expect(spills, `the words of ${f.body.body} named ${String(SPILL)} that are no cue's id`).toHaveLength(1);
+    expect(entrys.length).toBeGreaterThan(0);
+    const word = spills[0]!;
     reach(f, 'caltrop');
     // A hit short of the first fifth.
     const from = f.ctx.events.length;
     f.body.hp = HEALTH - (HEALTH * n(f, 'runner.spill_every_share')) / 2;
     f.role.hit!(f.state, f.ctx, f.fight, f.body, 0);
     expect(timesSaid(momentsSince(f, from), word)).toBe(0);
-    expect(timesSaid(lose(f, 1), word)).toBe(1);
+    const first = lose(f, 1);
+    expect(timesSaid(first, word)).toBe(1);
+    for (const entry of entrys) expect(timesSaid(first, entry), `the entry's word ${entry} at a spill`).toBe(0);
     // The same fifth pays once; a hit that takes two more fifths pays two spills.
     expect(timesSaid(lose(f, 1), word)).toBe(0);
     expect(timesSaid(lose(f, 3), word)).toBe(2);
@@ -1551,16 +1607,30 @@ describe('the Runner\'s moments (game-plan/sound/cues.tsv; SOUND.md l.169)', () 
   it.todo('the escape bar ticks "faster as the bar empties" (game-plan/sound/cues.tsv, the Runner\'s escape bar): the plan names no rate');
 });
 
-// The time out of reach (ENEMIES-bosses.md, LR63): every land's Runner has a setting of its own for it, and
-// the data's view runnerLand names the Runner's word the setting opens with. Two cards (the Hart's, LA2 l.172,
-// and the Smuggler's, LA3 l.173: "unreachable time is zero (LR63)") write no name in their own words; the
-// data names both all the same (`hart.unreachable_max_s`, `smuggler.unreachable_max_s`), and the kit reads
-// every land's by its name.
+// The time out of reach (ENEMIES-bosses.md l.542, LR63: "Every Runner card states the longest time it can be
+// out of reach in one go (`<runner>.unreachable_max_s`, 0 when it is always hittable)"): every land's Runner
+// has a setting of its own for it, and the data's view runnerLand names the Runner's word the setting opens
+// with. Two cards (the Hart's, LA2 l.172, and the Smuggler's, LA3 l.173: "unreachable time is zero (LR63)")
+// write no name in their own words; the data names both all the same (`hart.unreachable_max_s`,
+// `smuggler.unreachable_max_s`).
+// The time is the card's statement and the data's. The role reads none of it: its clock stands on every
+// tick its body is no target, however long (the tests of the escape clock, above), and a cap on the
+// standing bar is written by no line of the plan. So the kit carries no such number (the keeper's row
+// O1553: it was read by the kit and by no line after it); that no Runner breaks its card's statement is
+// asked of the fights themselves, on the real loop (runner-out-of-reach-lands-ride.test.ts, every land;
+// runner-reach-gold-lands-ride.test.ts, the dive).
 describe('the Runner\'s time out of reach, land by land (LR63)', () => {
-  it.each(levels.map((l) => l.number))('in land %i the kit holds the land\'s own unreachable_max_s, read by the name of the data\'s view runnerLand', (land) => {
+  it.each(levels.map((l) => l.number))('in land %i the data names the land\'s own unreachable_max_s by the Runner\'s word of the view runnerLand, and the view holds the same', (land) => {
     const f = roleFixture(runner, 'Runner', true, land);
-    const name = `${runnerLand(`LA${land}`).runner}.unreachable_max_s` as Parameters<typeof f.data.number>[0];
-    expect(f.kit.unreachableMaxS).toBe(f.data.number(name));
+    const view = runnerLand(`LA${land}`);
+    const name = `${view.runner}.unreachable_max_s` as Parameters<typeof f.data.number>[0];
+    expect(f.data.number(name)).toBe(view.unreachable_max_s);
+    expect(f.data.number(name)).toBeGreaterThanOrEqual(0);
+  });
+
+  it.each(levels.map((l) => l.number))('in land %i the kit carries no time out of reach: no number of the kit names one, since the role reads none', (land) => {
+    const f = roleFixture(runner, 'Runner', true, land);
+    expect(Object.keys(f.kit).filter((key) => /unreachable/i.test(key))).toEqual([]);
   });
 });
 

@@ -49,6 +49,25 @@ export const RESET = 'reset';
 export const CONTROL = { reset: 'menu.remap.reset', cancel: 'menu.common.cancel', back: 'back', tab: { keyboard: 'menu.remap.tab_keyboard', controller: 'menu.remap.tab_controller' } } as const;
 const SLOT = 'slot:';
 export const slotControl = (action: string, slot: number): string => `${SLOT}${action}:${slot}`;
+/**
+ * THE FIXED BINDINGS A LIST SHOWS AMONG ITS SLOTS (game-plan/GAME-PLAN-settings.md l.309: "Fixed safety
+ * bindings: `Esc` always cancels key-capture mode and backs out of non-locked modals"; l.266, Pause: "`Esc` or
+ * `P`"; the lead's ruling fr7zh of Dec 11, 2026, 8:07 AM MT, on floor reader 7's fault 44: "the cap of Esc in
+ * the row of Pause is the fixed binding shown, not a slot a player sets. Selecting it opens no prompt and no
+ * key takes its place, so no row is ever given Esc and none is left without a key (l.307 kept whole) ... The
+ * second slot of Pause stays a slot like any other"). The keyboard's list: the cap that bears the word of Esc,
+ * in whichever row it stands (the inputs hand Esc to no slot: src/app/inputs/keyboard.ts; tests/app/
+ * remap-fixed-cap-is-the-keys-esc.test.ts holds this word equal to the keys' own cap of Escape). The controller's
+ * list holds none: its `B` is in no row.
+ * PICK, THE LOOK (the lead: "pick a plain working look and say which"): the slot keeps its place in its row
+ * and is switched off (`off`): the composer draws it in the kit's dead state, the cap in it dimmed, as it
+ * draws any control that takes nothing, and it takes no press, no ring of the focus and no mark of a hover.
+ * A plate that looked live and did nothing would be the other reading. No form is drawn for it. To undo:
+ * this list empty.
+ */
+export const FIXED: Readonly<Record<Device, readonly string[]>> = { keyboard: ['Esc'], controller: [] };
+/** Whether a control of the view is a slot's. */
+export const isSlot = (control: string): boolean => control.startsWith(SLOT);
 
 const ACTION = 'menu.remap.';
 const CHOICE = 'menu.settings.choice.';
@@ -179,6 +198,8 @@ export function press(view: RemapView, control: string): Step<RemapView> | null 
     const known = view.keys[view.device];
     if (action === undefined || action === '' || !Number.isInteger(slot) || slot < 0) return null;
     if (known !== undefined && (known[action] === undefined || slot >= known[action].length)) return null;
+    // A fixed binding is no slot (`FIXED`): selected, it opens no prompt.
+    if (FIXED[view.device].includes(known?.[action]?.[slot] ?? '')) return null;
     return stay({ ...view, listening: { action, slot }, swapped: [] });
   }
   if (control === CONTROL.reset) return { kind: 'deed', view: { ...view, swapped: [] }, deed: { type: RESET, device: view.device }, then: 'stay' };
@@ -313,7 +334,9 @@ function show(elements: LayoutElement[], view: RemapView, ctx: BindContext): voi
 export const bind: Binder = pointed((elements, ctx) => {
   const view = viewIn<RemapView>(ctx);
   if (view !== undefined) show(elements, view, ctx);
-  for (const { action, slots } of rowsOn(elements)) slots.forEach((slot, i) => { slot.control = slotControl(action, i); });
+  // A cap that shows a fixed binding is switched off (`FIXED`): it keeps its place and its name, and takes no press and no focus.
+  const device = view?.device ?? deviceOn(elements);
+  for (const { action, slots } of rowsOn(elements)) slots.forEach((slot, i) => { slot.control = slotControl(action, i); if (FIXED[device].includes(wordOf(capOf(slot)) ?? '')) slot.off = true; });
   // The listening prompt stands clear of the head of the list dimmed under it (./g2/prompt-clear.ts; row O1750 (a)).
   layClear(elements, ctx.file);
 });

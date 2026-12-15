@@ -1,0 +1,1246 @@
+{
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "before": {
+  "painterOf": "fc78ade3733949058a5a60c62ba2103d5d908e97",
+  "painterBlob": "1932599e9bfb29dc8c9f15b0b5d1d824c6a8916f",
+  "treeOf": "497edef64a70b8aa15b44d780363f99af1cd4c0a",
+  "trackedFilesChanged": [
+   " M src/world/effects/steel.ts"
+  ],
+  "made": "Dec 12, 2026, 2:28 PM MT",
+  "ticks": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29
+  ],
+  "lifeTicks": 30,
+  "deathTicks": 18,
+  "freeMB": {
+   "before": 1908,
+   "lowest": 1802,
+   "after": 1804
+  }
+ },
+ "after": {
+  "painterOf": "497edef64a70b8aa15b44d780363f99af1cd4c0a",
+  "painterBlob": "6f1357f3bf4b263ee87f33b5357277644a94ffa3",
+  "treeOf": "497edef64a70b8aa15b44d780363f99af1cd4c0a",
+  "trackedFilesChanged": [],
+  "made": "Dec 12, 2026, 2:13 PM MT",
+  "ticks": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29
+  ],
+  "lifeTicks": 30,
+  "deathTicks": 18,
+  "freeMB": {
+   "before": 1813,
+   "lowest": 1707,
+   "after": 1708
+  }
+ },
+ "filesOfSrcThatDiffer": [
+  "src/world/effects/steel.ts"
+ ],
+ "lifeTicks": 30,
+ "deathTicks": 18,
+ "sprayFlat": 0.55,
+ "rows": {
+  "death-blood-on": {
+   "pxPerL": 106.66666666666667,
+   "bodyRadiusPx": 21.333,
+   "cellPx": 170.66666666666666,
+   "ticksToTheSamePartOfAPixel": 3,
+   "equalUntilTick": 5,
+   "differFromTick": 6,
+   "atTheDeathsEnd": {
+    "lowerAfterByPx": 27.91,
+    "lowerAfterByBodyRadii": 1.308,
+    "tallPx": {
+     "before": 63,
+     "after": 29
+    },
+    "middleOverTheLowestPaintedRowOfTick0ByPx": {
+     "before": 54.7,
+     "after": 26.79
+    },
+    "middleOverTheLowestPaintedRowOfTick0ByBodyRadii": {
+     "before": 2.564,
+     "after": 1.256
+    }
+   },
+   "afterTheDeathsEnd": {
+    "beforeWentOnDownByPx": 42.34,
+    "afterMostMovedDownByPx": 0.1,
+    "afterMostMovedAcrossByPx": 0.84,
+    "afterMovedFromTheDeathsEndToTheLastTickByPx": [
+     0.12,
+     -0.51
+    ],
+    "afterMostMovedFromTheTickAtTheSamePartOfAPixelByPx": {
+     "down": 0.04,
+     "across": 0.14
+    }
+   },
+   "cells": [
+    {
+     "tick": 0,
+     "pxThatDiffer": 0,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 1,
+     "pxThatDiffer": 0,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 2,
+     "pxThatDiffer": 0,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 3,
+     "pxThatDiffer": 0,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 4,
+     "pxThatDiffer": 0,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 5,
+     "pxThatDiffer": 0,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 6,
+     "pxThatDiffer": 315,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 7,
+     "pxThatDiffer": 426,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 8,
+     "pxThatDiffer": 546,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 9,
+     "pxThatDiffer": 691,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 10,
+     "pxThatDiffer": 760,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 11,
+     "pxThatDiffer": 790,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 12,
+     "pxThatDiffer": 814,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 13,
+     "pxThatDiffer": 846,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 14,
+     "pxThatDiffer": 835,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 15,
+     "pxThatDiffer": 838,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 16,
+     "pxThatDiffer": 832,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 17,
+     "pxThatDiffer": 789,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 18,
+     "pxThatDiffer": 748,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       78.3,
+       98.13
+      ],
+      "after": [
+       106.21,
+       98.01
+      ]
+     },
+     "rows": {
+      "before": [
+       49,
+       111
+      ],
+      "after": [
+       93,
+       121
+      ]
+     },
+     "pxSeen": [
+      478,
+      271
+     ]
+    },
+    {
+     "tick": 19,
+     "pxThatDiffer": 739,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       81.38,
+       98.01
+      ],
+      "after": [
+       106.22,
+       97.18
+      ]
+     },
+     "rows": {
+      "before": [
+       51,
+       114
+      ],
+      "after": [
+       93,
+       121
+      ]
+     },
+     "pxSeen": [
+      480,
+      264
+     ],
+     "beforeLowerThanTheTickBeforeByPx": 3.08,
+     "afterMovedFromTheTickBeforeByPx": [
+      0.01,
+      -0.84
+     ]
+    },
+    {
+     "tick": 20,
+     "pxThatDiffer": 709,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       84.05,
+       98.8
+      ],
+      "after": [
+       106.28,
+       97.69
+      ]
+     },
+     "rows": {
+      "before": [
+       55,
+       117
+      ],
+      "after": [
+       93,
+       121
+      ]
+     },
+     "pxSeen": [
+      466,
+      249
+     ],
+     "beforeLowerThanTheTickBeforeByPx": 2.68,
+     "afterMovedFromTheTickBeforeByPx": [
+      0.06,
+      0.51
+     ]
+    },
+    {
+     "tick": 21,
+     "pxThatDiffer": 703,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       87.23,
+       98.14
+      ],
+      "after": [
+       106.23,
+       97.98
+      ]
+     },
+     "rows": {
+      "before": [
+       58,
+       120
+      ],
+      "after": [
+       93,
+       121
+      ]
+     },
+     "pxSeen": [
+      458,
+      259
+     ],
+     "afterMovedFromTheTickAtTheSamePartOfAPixelByPx": [
+      0.02,
+      -0.03
+     ],
+     "beforeLowerThanTheTickBeforeByPx": 3.18,
+     "afterMovedFromTheTickBeforeByPx": [
+      -0.05,
+      0.29
+     ]
+    },
+    {
+     "tick": 22,
+     "pxThatDiffer": 682,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       90.63,
+       97.93
+      ],
+      "after": [
+       106.23,
+       97.17
+      ]
+     },
+     "rows": {
+      "before": [
+       61,
+       123
+      ],
+      "after": [
+       93,
+       121
+      ]
+     },
+     "pxSeen": [
+      453,
+      249
+     ],
+     "afterMovedFromTheTickAtTheSamePartOfAPixelByPx": [
+      0.01,
+      -0.01
+     ],
+     "beforeLowerThanTheTickBeforeByPx": 3.4,
+     "afterMovedFromTheTickBeforeByPx": [
+      0.0,
+      -0.81
+     ]
+    },
+    {
+     "tick": 23,
+     "pxThatDiffer": 637,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       94.49,
+       98.9
+      ],
+      "after": [
+       106.29,
+       97.67
+      ]
+     },
+     "rows": {
+      "before": [
+       65,
+       127
+      ],
+      "after": [
+       93,
+       121
+      ]
+     },
+     "pxSeen": [
+      435,
+      241
+     ],
+     "afterMovedFromTheTickAtTheSamePartOfAPixelByPx": [
+      0.01,
+      -0.02
+     ],
+     "beforeLowerThanTheTickBeforeByPx": 3.86,
+     "afterMovedFromTheTickBeforeByPx": [
+      0.06,
+      0.49
+     ]
+    },
+    {
+     "tick": 24,
+     "pxThatDiffer": 657,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       97.95,
+       98.24
+      ],
+      "after": [
+       106.24,
+       97.95
+      ]
+     },
+     "rows": {
+      "before": [
+       69,
+       131
+      ],
+      "after": [
+       93,
+       121
+      ]
+     },
+     "pxSeen": [
+      438,
+      247
+     ],
+     "afterMovedFromTheTickAtTheSamePartOfAPixelByPx": [
+      0.01,
+      -0.03
+     ],
+     "beforeLowerThanTheTickBeforeByPx": 3.46,
+     "afterMovedFromTheTickBeforeByPx": [
+      -0.06,
+      0.28
+     ]
+    },
+    {
+     "tick": 25,
+     "pxThatDiffer": 653,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       102.51,
+       97.9
+      ],
+      "after": [
+       106.24,
+       97.14
+      ]
+     },
+     "rows": {
+      "before": [
+       73,
+       135
+      ],
+      "after": [
+       93,
+       121
+      ]
+     },
+     "pxSeen": [
+      436,
+      243
+     ],
+     "afterMovedFromTheTickAtTheSamePartOfAPixelByPx": [
+      0.01,
+      -0.03
+     ],
+     "beforeLowerThanTheTickBeforeByPx": 4.56,
+     "afterMovedFromTheTickBeforeByPx": [
+      0.0,
+      -0.81
+     ]
+    },
+    {
+     "tick": 26,
+     "pxThatDiffer": 621,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       106.67,
+       98.76
+      ],
+      "after": [
+       106.3,
+       97.66
+      ]
+     },
+     "rows": {
+      "before": [
+       77,
+       139
+      ],
+      "after": [
+       93,
+       121
+      ]
+     },
+     "pxSeen": [
+      426,
+      232
+     ],
+     "afterMovedFromTheTickAtTheSamePartOfAPixelByPx": [
+      0.0,
+      0.0
+     ],
+     "beforeLowerThanTheTickBeforeByPx": 4.16,
+     "afterMovedFromTheTickBeforeByPx": [
+      0.06,
+      0.52
+     ]
+    },
+    {
+     "tick": 27,
+     "pxThatDiffer": 635,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       110.74,
+       98.35
+      ],
+      "after": [
+       106.23,
+       97.97
+      ]
+     },
+     "rows": {
+      "before": [
+       81,
+       144
+      ],
+      "after": [
+       93,
+       121
+      ]
+     },
+     "pxSeen": [
+      432,
+      234
+     ],
+     "afterMovedFromTheTickAtTheSamePartOfAPixelByPx": [
+      -0.01,
+      0.02
+     ],
+     "beforeLowerThanTheTickBeforeByPx": 4.07,
+     "afterMovedFromTheTickBeforeByPx": [
+      -0.06,
+      0.3
+     ]
+    },
+    {
+     "tick": 28,
+     "pxThatDiffer": 584,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       115.76,
+       97.9
+      ],
+      "after": [
+       106.23,
+       97.22
+      ]
+     },
+     "rows": {
+      "before": [
+       86,
+       148
+      ],
+      "after": [
+       93,
+       121
+      ]
+     },
+     "pxSeen": [
+      392,
+      220
+     ],
+     "afterMovedFromTheTickAtTheSamePartOfAPixelByPx": [
+      0.0,
+      0.08
+     ],
+     "beforeLowerThanTheTickBeforeByPx": 5.01,
+     "afterMovedFromTheTickBeforeByPx": [
+      0.0,
+      -0.74
+     ]
+    },
+    {
+     "tick": 29,
+     "pxThatDiffer": 541,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       120.64,
+       98.83
+      ],
+      "after": [
+       106.33,
+       97.52
+      ]
+     },
+     "rows": {
+      "before": [
+       91,
+       153
+      ],
+      "after": [
+       93,
+       121
+      ]
+     },
+     "pxSeen": [
+      373,
+      200
+     ],
+     "afterMovedFromTheTickAtTheSamePartOfAPixelByPx": [
+      0.04,
+      -0.14
+     ],
+     "beforeLowerThanTheTickBeforeByPx": 4.88,
+     "afterMovedFromTheTickBeforeByPx": [
+      0.1,
+      0.3
+     ]
+    }
+   ]
+  },
+  "death-blood-off": {
+   "pxPerL": 106.66666666666667,
+   "bodyRadiusPx": 21.333,
+   "cellPx": 170.66666666666666,
+   "ticksToTheSamePartOfAPixel": 3,
+   "equalUntilTick": 5,
+   "differFromTick": 6,
+   "atTheDeathsEnd": {
+    "lowerAfterByPx": 23.95,
+    "lowerAfterByBodyRadii": 1.123,
+    "tallPx": {
+     "before": 59,
+     "after": 27
+    },
+    "middleOverTheLowestPaintedRowOfTick0ByPx": {
+     "before": 48.69,
+     "after": 24.74
+    },
+    "middleOverTheLowestPaintedRowOfTick0ByBodyRadii": {
+     "before": 2.282,
+     "after": 1.16
+    }
+   },
+   "afterTheDeathsEnd": {
+    "beforeWentOnDownByPx": 42.25,
+    "afterMostMovedDownByPx": 0.05,
+    "afterMostMovedAcrossByPx": 0.72,
+    "afterMovedFromTheDeathsEndToTheLastTickByPx": [
+     0.03,
+     0.17
+    ],
+    "afterMostMovedFromTheTickAtTheSamePartOfAPixelByPx": {
+     "down": 0.04,
+     "across": 0.11
+    }
+   },
+   "cells": [
+    {
+     "tick": 0,
+     "pxThatDiffer": 0,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 1,
+     "pxThatDiffer": 0,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 2,
+     "pxThatDiffer": 0,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 3,
+     "pxThatDiffer": 0,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 4,
+     "pxThatDiffer": 0,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 5,
+     "pxThatDiffer": 0,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 6,
+     "pxThatDiffer": 517,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 7,
+     "pxThatDiffer": 711,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 8,
+     "pxThatDiffer": 851,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 9,
+     "pxThatDiffer": 990,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 10,
+     "pxThatDiffer": 1057,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 11,
+     "pxThatDiffer": 1127,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 12,
+     "pxThatDiffer": 1186,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 13,
+     "pxThatDiffer": 1227,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 14,
+     "pxThatDiffer": 1296,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 15,
+     "pxThatDiffer": 1334,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 16,
+     "pxThatDiffer": 1395,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 17,
+     "pxThatDiffer": 1415,
+     "theSprayAlone": false
+    },
+    {
+     "tick": 18,
+     "pxThatDiffer": 1389,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       84.31,
+       98.64
+      ],
+      "after": [
+       108.26,
+       103.33
+      ]
+     },
+     "rows": {
+      "before": [
+       53,
+       111
+      ],
+      "after": [
+       95,
+       121
+      ]
+     },
+     "pxSeen": [
+      920,
+      506
+     ]
+    },
+    {
+     "tick": 19,
+     "pxThatDiffer": 1347,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       87.21,
+       98.33
+      ],
+      "after": [
+       108.26,
+       102.9
+      ]
+     },
+     "rows": {
+      "before": [
+       56,
+       114
+      ],
+      "after": [
+       95,
+       121
+      ]
+     },
+     "pxSeen": [
+      917,
+      501
+     ],
+     "beforeLowerThanTheTickBeforeByPx": 2.9,
+     "afterMovedFromTheTickBeforeByPx": [
+      0.0,
+      -0.43
+     ]
+    },
+    {
+     "tick": 20,
+     "pxThatDiffer": 1302,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       90.3,
+       98.9
+      ],
+      "after": [
+       108.24,
+       103.62
+      ]
+     },
+     "rows": {
+      "before": [
+       59,
+       117
+      ],
+      "after": [
+       95,
+       121
+      ]
+     },
+     "pxSeen": [
+      913,
+      498
+     ],
+     "beforeLowerThanTheTickBeforeByPx": 3.09,
+     "afterMovedFromTheTickBeforeByPx": [
+      -0.02,
+      0.72
+     ]
+    },
+    {
+     "tick": 21,
+     "pxThatDiffer": 1217,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       93.28,
+       98.62
+      ],
+      "after": [
+       108.27,
+       103.31
+      ]
+     },
+     "rows": {
+      "before": [
+       62,
+       120
+      ],
+      "after": [
+       95,
+       121
+      ]
+     },
+     "pxSeen": [
+      894,
+      492
+     ],
+     "afterMovedFromTheTickAtTheSamePartOfAPixelByPx": [
+      0.01,
+      -0.02
+     ],
+     "beforeLowerThanTheTickBeforeByPx": 2.98,
+     "afterMovedFromTheTickBeforeByPx": [
+      0.03,
+      -0.31
+     ]
+    },
+    {
+     "tick": 22,
+     "pxThatDiffer": 1138,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       96.69,
+       98.33
+      ],
+      "after": [
+       108.26,
+       102.92
+      ]
+     },
+     "rows": {
+      "before": [
+       65,
+       124
+      ],
+      "after": [
+       95,
+       121
+      ]
+     },
+     "pxSeen": [
+      888,
+      490
+     ],
+     "afterMovedFromTheTickAtTheSamePartOfAPixelByPx": [
+      0.0,
+      0.01
+     ],
+     "beforeLowerThanTheTickBeforeByPx": 3.41,
+     "afterMovedFromTheTickBeforeByPx": [
+      -0.01,
+      -0.4
+     ]
+    },
+    {
+     "tick": 23,
+     "pxThatDiffer": 1102,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       100.43,
+       98.93
+      ],
+      "after": [
+       108.24,
+       103.58
+      ]
+     },
+     "rows": {
+      "before": [
+       69,
+       127
+      ],
+      "after": [
+       95,
+       121
+      ]
+     },
+     "pxSeen": [
+      882,
+      486
+     ],
+     "afterMovedFromTheTickAtTheSamePartOfAPixelByPx": [
+      0.0,
+      -0.04
+     ],
+     "beforeLowerThanTheTickBeforeByPx": 3.74,
+     "afterMovedFromTheTickBeforeByPx": [
+      -0.02,
+      0.66
+     ]
+    },
+    {
+     "tick": 24,
+     "pxThatDiffer": 1064,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       104.2,
+       98.55
+      ],
+      "after": [
+       108.27,
+       103.31
+      ]
+     },
+     "rows": {
+      "before": [
+       73,
+       131
+      ],
+      "after": [
+       95,
+       121
+      ]
+     },
+     "pxSeen": [
+      874,
+      478
+     ],
+     "afterMovedFromTheTickAtTheSamePartOfAPixelByPx": [
+      0.0,
+      -0.01
+     ],
+     "beforeLowerThanTheTickBeforeByPx": 3.77,
+     "afterMovedFromTheTickBeforeByPx": [
+      0.03,
+      -0.27
+     ]
+    },
+    {
+     "tick": 25,
+     "pxThatDiffer": 1045,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       108.26,
+       98.35
+      ],
+      "after": [
+       108.27,
+       102.9
+      ]
+     },
+     "rows": {
+      "before": [
+       77,
+       135
+      ],
+      "after": [
+       95,
+       121
+      ]
+     },
+     "pxSeen": [
+      860,
+      468
+     ],
+     "afterMovedFromTheTickAtTheSamePartOfAPixelByPx": [
+      0.01,
+      -0.01
+     ],
+     "beforeLowerThanTheTickBeforeByPx": 4.06,
+     "afterMovedFromTheTickBeforeByPx": [
+      0.0,
+      -0.4
+     ]
+    },
+    {
+     "tick": 26,
+     "pxThatDiffer": 1014,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       112.48,
+       98.98
+      ],
+      "after": [
+       108.25,
+       103.61
+      ]
+     },
+     "rows": {
+      "before": [
+       81,
+       140
+      ],
+      "after": [
+       95,
+       121
+      ]
+     },
+     "pxSeen": [
+      843,
+      461
+     ],
+     "afterMovedFromTheTickAtTheSamePartOfAPixelByPx": [
+      0.02,
+      0.03
+     ],
+     "beforeLowerThanTheTickBeforeByPx": 4.22,
+     "afterMovedFromTheTickBeforeByPx": [
+      -0.01,
+      0.71
+     ]
+    },
+    {
+     "tick": 27,
+     "pxThatDiffer": 1032,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       117.13,
+       98.35
+      ],
+      "after": [
+       108.28,
+       103.3
+      ]
+     },
+     "rows": {
+      "before": [
+       86,
+       144
+      ],
+      "after": [
+       95,
+       121
+      ]
+     },
+     "pxSeen": [
+      821,
+      457
+     ],
+     "afterMovedFromTheTickAtTheSamePartOfAPixelByPx": [
+      0.02,
+      -0.01
+     ],
+     "beforeLowerThanTheTickBeforeByPx": 4.65,
+     "afterMovedFromTheTickBeforeByPx": [
+      0.03,
+      -0.31
+     ]
+    },
+    {
+     "tick": 28,
+     "pxThatDiffer": 1056,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       121.58,
+       98.36
+      ],
+      "after": [
+       108.23,
+       102.98
+      ]
+     },
+     "rows": {
+      "before": [
+       90,
+       149
+      ],
+      "after": [
+       95,
+       121
+      ]
+     },
+     "pxSeen": [
+      781,
+      429
+     ],
+     "afterMovedFromTheTickAtTheSamePartOfAPixelByPx": [
+      -0.04,
+      0.08
+     ],
+     "beforeLowerThanTheTickBeforeByPx": 4.45,
+     "afterMovedFromTheTickBeforeByPx": [
+      -0.05,
+      -0.31
+     ]
+    },
+    {
+     "tick": 29,
+     "pxThatDiffer": 1029,
+     "theSprayAlone": true,
+     "middle": {
+      "before": [
+       126.55,
+       98.97
+      ],
+      "after": [
+       108.28,
+       103.49
+      ]
+     },
+     "rows": {
+      "before": [
+       95,
+       154
+      ],
+      "after": [
+       95,
+       121
+      ]
+     },
+     "pxSeen": [
+      711,
+      386
+     ],
+     "afterMovedFromTheTickAtTheSamePartOfAPixelByPx": [
+      0.03,
+      -0.11
+     ],
+     "beforeLowerThanTheTickBeforeByPx": 4.98,
+     "afterMovedFromTheTickBeforeByPx": [
+      0.05,
+      0.51
+     ]
+    }
+   ]
+  }
+ },
+ "leaf": {
+  "file": "Dusk Knight - The spray of a death lands, tick by tick, BEFORE and AFTER, a regular death on the dev page, the painters of fc78ade3 and 497edef6 - main c8fa7029 - 5152x3305.png",
+  "bytes": 1110842
+ },
+ "faults": "ONE THING READS AS ANOTHER: landed, the blood's two arms still read as one flat V, a mark like a bird in flight, and not as scattered drops (less than the tall V BEFORE, not gone). STRETCHED OR SMEARED SURFACE: the landed drops are the spray's own picture laid less tall, so each drop is a short dash. PARTS PASS THROUGH EACH OTHER: from tick 10 to tick 17 the spray comes down across the lying body and is drawn over it. MOTION THAT FLOATS OR STUTTERS: UNKNOWN on stills, no film; the spray comes down as one picture growing flatter, its drops do not land one by one; no pop seen where it stops, tick 17 to 18. DOES NOT MATCH THE APPROVED PICTURE: FX4-3 moment 3 shows a few specks by the bodies and no shape; the V is more of a shape than that. BLOOD OFF: the grit lies as a pale streak with dark crumbs beside where the body lay, the side the blow threw it: it may read as a smear. NOT SEEN: the game's own floors and a crowd of deaths (the dev page's flat ground alone), the other three windows, an elite's death."
+}

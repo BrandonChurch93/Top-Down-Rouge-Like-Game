@@ -52,7 +52,7 @@ import { sayMoment } from './beats';
 import { rad } from './kit';
 import { marksmanKit, marksmanOwn } from './marksman';
 import type { Bolt, MarksmanSeams } from './marksman';
-import { angleTo, dist, laySignOwn, namedOrNull, signOwn, toFirstWall, unitOf } from './role';
+import { angleTo, dist, entryKeyBegins, laySignOwn, namedOrNull, signOwn, toFirstWall, unitOf } from './role';
 import type { Signature } from './role';
 
 /** The key of fight.own this signature keeps its state under. */
@@ -63,6 +63,8 @@ const STEP = 'arbiter.bearing_step_deg';
 /** The cues of the plan's sound list (game-plan/sound/cues.tsv): ids, no measures. */
 const GRIND = 'B369';
 const SCREECH = 'B370';
+/** The halo's click (cues.tsv, `arbiter_halo_click`), as the Arbiter's entry says it: the cue's id, no measure. */
+const HALO = 'B363';
 
 export type FixedAnglesOwn = {
   /** The shot the Arbiter owes: the loop and the step of the role it was first asked for at; '' when it owes none. */
@@ -156,6 +158,17 @@ export function fixedAngles(): Signature<MarksmanSeams> {
       begin(_state, _ctx, fight) {
         const own: FixedAnglesOwn & Record<string, Json> = { shot: '', tries: 0, bearing: -1, sidesteps: 0, jams: 0, skipped: 0, cancelled: 0 };
         laySignOwn(fight, FIXED_ANGLES_KEY, own);
+      },
+
+      /**
+       * The click of the entry (the map of the shared entry sound, game-plan/sound/coverage.tsv: "Arbiter of
+       * Rays (LA8) [its own] with arbiter_halo_click at entry key 2 (line 70)"; game-plan/SOUND.md l.150: "A
+       * prop that a card's Entry line draws sounds at entry, with its key pose, whether or not the same sound
+       * is a tell later"): said once, on the first tick of its key, both forms'. The sound alone: the halo
+       * takes no bearing by it, no shot is owed, nothing is laid.
+       */
+      entry(state, ctx, fight, body) {
+        if (entryKeyBegins(ctx, HALO, state.clock.tick, marksmanOwn(fight).from)) sayMoment(ctx, body, HALO);
       },
 
       /**

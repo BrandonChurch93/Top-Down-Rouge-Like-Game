@@ -1,0 +1,2307 @@
+{
+ "_note": "NOT APPROVED. Made by pipeline/compose/column_banner.py (the keeper's row O3466): the save's banner as the planning's library lays it at the width of a list, by shape, Text size in per cent and banner. Never changed by hand: run the maker.",
+ "forms": {
+  "sideways_phone": {
+   "100": {
+    "cannot_save": [
+     {
+      "width": 377.5,
+      "gap": 8,
+      "banner": {
+       "name": "banner cannot_save",
+       "box": [
+        0.0,
+        0.0,
+        377.5,
+        84.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner cannot_save words",
+         "box": [
+          10.0,
+          8.0,
+          357.5,
+          24.0
+         ],
+         "style": "label",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 19.0,
+         "gap": 4.0,
+         "text_key": "menu.save.cannot_save"
+        },
+        {
+         "name": "Retry save",
+         "box": [
+          10.0,
+          36.0,
+          175.0,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.retry"
+        },
+        {
+         "name": "Export code",
+         "box": [
+          193.0,
+          36.0,
+          175.0,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.export_btn"
+        }
+       ]
+      }
+     },
+     {
+      "width": 409.0,
+      "gap": 8,
+      "banner": {
+       "name": "banner cannot_save",
+       "box": [
+        0.0,
+        0.0,
+        409.0,
+        84.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner cannot_save words",
+         "box": [
+          10.0,
+          8.0,
+          389.0,
+          24.0
+         ],
+         "style": "label",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 19.0,
+         "gap": 4.0,
+         "text_key": "menu.save.cannot_save"
+        },
+        {
+         "name": "Retry save",
+         "box": [
+          10.0,
+          36.0,
+          190.5,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.retry"
+        },
+        {
+         "name": "Export code",
+         "box": [
+          208.5,
+          36.0,
+          190.5,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.export_btn"
+        }
+       ]
+      }
+     }
+    ],
+    "other_tab": [
+     {
+      "width": 377.5,
+      "gap": 8,
+      "banner": {
+       "name": "banner other_tab",
+       "box": [
+        0.0,
+        0.0,
+        377.5,
+        64.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner other_tab words 1",
+         "box": [
+          10.0,
+          8.0,
+          242.5,
+          48.0
+         ],
+         "style": "label",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 19.0,
+         "gap": 4.0,
+         "text_key": "menu.save.other_tab"
+        },
+        {
+         "name": "Take over",
+         "box": [
+          262.5,
+          12.0,
+          105.0,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "gold",
+         "style": "button_on_gold",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.take_over"
+        }
+       ]
+      }
+     },
+     {
+      "width": 409.0,
+      "gap": 8,
+      "banner": {
+       "name": "banner other_tab",
+       "box": [
+        0.0,
+        0.0,
+        409.0,
+        64.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner other_tab words 1",
+         "box": [
+          10.0,
+          8.0,
+          274.0,
+          48.0
+         ],
+         "style": "label",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 19.0,
+         "gap": 4.0,
+         "text_key": "menu.save.other_tab"
+        },
+        {
+         "name": "Take over",
+         "box": [
+          294.0,
+          12.0,
+          105.0,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "gold",
+         "style": "button_on_gold",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.take_over"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "125": {
+    "cannot_save": [
+     {
+      "width": 353.0,
+      "gap": 8,
+      "banner": {
+       "name": "banner cannot_save",
+       "box": [
+        0.0,
+        0.0,
+        353.0,
+        89.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner cannot_save words",
+         "box": [
+          10.0,
+          8.0,
+          333.0,
+          29.0
+         ],
+         "style": "label",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 23.0,
+         "gap": 4.0,
+         "text_key": "menu.save.cannot_save"
+        },
+        {
+         "name": "Retry save",
+         "box": [
+          10.0,
+          41.0,
+          162.5,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.retry"
+        },
+        {
+         "name": "Export code",
+         "box": [
+          180.5,
+          41.0,
+          162.5,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.export_btn"
+        }
+       ]
+      }
+     },
+     {
+      "width": 377.5,
+      "gap": 8,
+      "banner": {
+       "name": "banner cannot_save",
+       "box": [
+        0.0,
+        0.0,
+        377.5,
+        89.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner cannot_save words",
+         "box": [
+          10.0,
+          8.0,
+          357.5,
+          29.0
+         ],
+         "style": "label",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 23.0,
+         "gap": 4.0,
+         "text_key": "menu.save.cannot_save"
+        },
+        {
+         "name": "Retry save",
+         "box": [
+          10.0,
+          41.0,
+          175.0,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.retry"
+        },
+        {
+         "name": "Export code",
+         "box": [
+          193.0,
+          41.0,
+          175.0,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.export_btn"
+        }
+       ]
+      }
+     },
+     {
+      "width": 409.0,
+      "gap": 8,
+      "banner": {
+       "name": "banner cannot_save",
+       "box": [
+        0.0,
+        0.0,
+        409.0,
+        89.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner cannot_save words",
+         "box": [
+          10.0,
+          8.0,
+          389.0,
+          29.0
+         ],
+         "style": "label",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 23.0,
+         "gap": 4.0,
+         "text_key": "menu.save.cannot_save"
+        },
+        {
+         "name": "Retry save",
+         "box": [
+          10.0,
+          41.0,
+          190.5,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.retry"
+        },
+        {
+         "name": "Export code",
+         "box": [
+          208.5,
+          41.0,
+          190.5,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.export_btn"
+        }
+       ]
+      }
+     }
+    ],
+    "other_tab": [
+     {
+      "width": 353.0,
+      "gap": 8,
+      "banner": {
+       "name": "banner other_tab",
+       "box": [
+        0.0,
+        0.0,
+        353.0,
+        118.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner other_tab words",
+         "box": [
+          10.0,
+          8.0,
+          333.0,
+          58.0
+         ],
+         "style": "label",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 23.0,
+         "gap": 4.0,
+         "text_key": "menu.save.other_tab"
+        },
+        {
+         "name": "Take over",
+         "box": [
+          10.0,
+          70.0,
+          333.0,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "gold",
+         "style": "button_on_gold",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.take_over"
+        }
+       ]
+      }
+     },
+     {
+      "width": 377.5,
+      "gap": 8,
+      "banner": {
+       "name": "banner other_tab",
+       "box": [
+        0.0,
+        0.0,
+        377.5,
+        118.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner other_tab words",
+         "box": [
+          10.0,
+          8.0,
+          357.5,
+          58.0
+         ],
+         "style": "label",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 23.0,
+         "gap": 4.0,
+         "text_key": "menu.save.other_tab"
+        },
+        {
+         "name": "Take over",
+         "box": [
+          10.0,
+          70.0,
+          357.5,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "gold",
+         "style": "button_on_gold",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.take_over"
+        }
+       ]
+      }
+     },
+     {
+      "width": 409.0,
+      "gap": 8,
+      "banner": {
+       "name": "banner other_tab",
+       "box": [
+        0.0,
+        0.0,
+        409.0,
+        74.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner other_tab words 1",
+         "box": [
+          10.0,
+          8.0,
+          274.0,
+          58.0
+         ],
+         "style": "label",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 23.0,
+         "gap": 4.0,
+         "text_key": "menu.save.other_tab"
+        },
+        {
+         "name": "Take over",
+         "box": [
+          294.0,
+          17.0,
+          105.0,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "gold",
+         "style": "button_on_gold",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.take_over"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "150": {
+    "cannot_save": [
+     {
+      "width": 353.0,
+      "gap": 8,
+      "banner": {
+       "name": "banner cannot_save",
+       "box": [
+        0.0,
+        0.0,
+        353.0,
+        128.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner cannot_save words",
+         "box": [
+          10.0,
+          8.0,
+          333.0,
+          67.5
+         ],
+         "style": "label",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 26.5,
+         "gap": 4.0,
+         "text_key": "menu.save.cannot_save"
+        },
+        {
+         "name": "Retry save",
+         "box": [
+          10.0,
+          79.5,
+          162.5,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.retry"
+        },
+        {
+         "name": "Export code",
+         "box": [
+          180.5,
+          79.5,
+          162.5,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.export_btn"
+        }
+       ]
+      }
+     },
+     {
+      "width": 377.5,
+      "gap": 8,
+      "banner": {
+       "name": "banner cannot_save",
+       "box": [
+        0.0,
+        0.0,
+        377.5,
+        128.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner cannot_save words",
+         "box": [
+          10.0,
+          8.0,
+          357.5,
+          67.5
+         ],
+         "style": "label",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 26.5,
+         "gap": 4.0,
+         "text_key": "menu.save.cannot_save"
+        },
+        {
+         "name": "Retry save",
+         "box": [
+          10.0,
+          79.5,
+          175.0,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.retry"
+        },
+        {
+         "name": "Export code",
+         "box": [
+          193.0,
+          79.5,
+          175.0,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.export_btn"
+        }
+       ]
+      }
+     },
+     {
+      "width": 409.0,
+      "gap": 8,
+      "banner": {
+       "name": "banner cannot_save",
+       "box": [
+        0.0,
+        0.0,
+        409.0,
+        94.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner cannot_save words",
+         "box": [
+          10.0,
+          8.0,
+          389.0,
+          34.0
+         ],
+         "style": "label",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 26.5,
+         "gap": 4.0,
+         "text_key": "menu.save.cannot_save"
+        },
+        {
+         "name": "Retry save",
+         "box": [
+          10.0,
+          46.0,
+          190.5,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.retry"
+        },
+        {
+         "name": "Export code",
+         "box": [
+          208.5,
+          46.0,
+          190.5,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.export_btn"
+        }
+       ]
+      }
+     }
+    ],
+    "other_tab": [
+     {
+      "width": 353.0,
+      "gap": 8,
+      "banner": {
+       "name": "banner other_tab",
+       "box": [
+        0.0,
+        0.0,
+        353.0,
+        128.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner other_tab words",
+         "box": [
+          10.0,
+          8.0,
+          333.0,
+          67.5
+         ],
+         "style": "label",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 26.5,
+         "gap": 4.0,
+         "text_key": "menu.save.other_tab"
+        },
+        {
+         "name": "Take over",
+         "box": [
+          10.0,
+          79.5,
+          333.0,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "gold",
+         "style": "button_on_gold",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.take_over"
+        }
+       ]
+      }
+     },
+     {
+      "width": 377.5,
+      "gap": 8,
+      "banner": {
+       "name": "banner other_tab",
+       "box": [
+        0.0,
+        0.0,
+        377.5,
+        128.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner other_tab words",
+         "box": [
+          10.0,
+          8.0,
+          357.5,
+          67.5
+         ],
+         "style": "label",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 26.5,
+         "gap": 4.0,
+         "text_key": "menu.save.other_tab"
+        },
+        {
+         "name": "Take over",
+         "box": [
+          10.0,
+          79.5,
+          357.5,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "gold",
+         "style": "button_on_gold",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.take_over"
+        }
+       ]
+      }
+     },
+     {
+      "width": 409.0,
+      "gap": 8,
+      "banner": {
+       "name": "banner other_tab",
+       "box": [
+        0.0,
+        0.0,
+        409.0,
+        128.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner other_tab words",
+         "box": [
+          10.0,
+          8.0,
+          389.0,
+          67.5
+         ],
+         "style": "label",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 26.5,
+         "gap": 4.0,
+         "text_key": "menu.save.other_tab"
+        },
+        {
+         "name": "Take over",
+         "box": [
+          10.0,
+          79.5,
+          389.0,
+          40.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "gold",
+         "style": "button_on_gold",
+         "size": 18.0,
+         "scales": false,
+         "text_key": "menu.save.take_over"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "ipad": {
+   "100": {
+    "cannot_save": [
+     {
+      "width": 505.0,
+      "gap": 8,
+      "banner": {
+       "name": "banner cannot_save",
+       "box": [
+        0.0,
+        0.0,
+        505.0,
+        96.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner cannot_save words",
+         "box": [
+          14.0,
+          8.0,
+          477.0,
+          31.5
+         ],
+         "style": "label",
+         "size": 26,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 24.5,
+         "gap": 4.0,
+         "text_key": "menu.save.cannot_save"
+        },
+        {
+         "name": "Retry save",
+         "box": [
+          14.0,
+          39.5,
+          234.5,
+          48.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 24.0,
+         "scales": false,
+         "text_key": "menu.save.retry"
+        },
+        {
+         "name": "Export code",
+         "box": [
+          256.5,
+          39.5,
+          234.5,
+          48.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 24.0,
+         "scales": false,
+         "text_key": "menu.save.export_btn"
+        }
+       ]
+      }
+     },
+     {
+      "width": 514.0,
+      "gap": 8,
+      "banner": {
+       "name": "banner cannot_save",
+       "box": [
+        0.0,
+        0.0,
+        514.0,
+        96.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner cannot_save words",
+         "box": [
+          14.0,
+          8.0,
+          486.0,
+          31.5
+         ],
+         "style": "label",
+         "size": 26,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 24.5,
+         "gap": 4.0,
+         "text_key": "menu.save.cannot_save"
+        },
+        {
+         "name": "Retry save",
+         "box": [
+          14.0,
+          39.5,
+          239.0,
+          48.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 24.0,
+         "scales": false,
+         "text_key": "menu.save.retry"
+        },
+        {
+         "name": "Export code",
+         "box": [
+          261.0,
+          39.5,
+          239.0,
+          48.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 24.0,
+         "scales": false,
+         "text_key": "menu.save.export_btn"
+        }
+       ]
+      }
+     }
+    ],
+    "other_tab": [
+     {
+      "width": 505.0,
+      "gap": 8,
+      "banner": {
+       "name": "banner other_tab",
+       "box": [
+        0.0,
+        0.0,
+        505.0,
+        79.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner other_tab words 1",
+         "box": [
+          14.0,
+          8.0,
+          322.0,
+          62.5
+         ],
+         "style": "label",
+         "size": 26,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 24.5,
+         "gap": 4.0,
+         "text_key": "menu.save.other_tab"
+        },
+        {
+         "name": "Take over",
+         "box": [
+          350.0,
+          15.5,
+          141.0,
+          48.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "gold",
+         "style": "button_on_gold",
+         "size": 24.0,
+         "scales": false,
+         "text_key": "menu.save.take_over"
+        }
+       ]
+      }
+     },
+     {
+      "width": 514.0,
+      "gap": 8,
+      "banner": {
+       "name": "banner other_tab",
+       "box": [
+        0.0,
+        0.0,
+        514.0,
+        79.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner other_tab words 1",
+         "box": [
+          14.0,
+          8.0,
+          331.0,
+          62.5
+         ],
+         "style": "label",
+         "size": 26,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 24.5,
+         "gap": 4.0,
+         "text_key": "menu.save.other_tab"
+        },
+        {
+         "name": "Take over",
+         "box": [
+          359.0,
+          15.5,
+          141.0,
+          48.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "gold",
+         "style": "button_on_gold",
+         "size": 24.0,
+         "scales": false,
+         "text_key": "menu.save.take_over"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "125": {
+    "cannot_save": [
+     {
+      "width": 505.0,
+      "gap": 8,
+      "banner": {
+       "name": "banner cannot_save",
+       "box": [
+        0.0,
+        0.0,
+        505.0,
+        102.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner cannot_save words",
+         "box": [
+          14.0,
+          8.0,
+          477.0,
+          37.5
+         ],
+         "style": "label",
+         "size": 26,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 29.5,
+         "gap": 4.0,
+         "text_key": "menu.save.cannot_save"
+        },
+        {
+         "name": "Retry save",
+         "box": [
+          14.0,
+          45.5,
+          234.5,
+          48.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 24.0,
+         "scales": false,
+         "text_key": "menu.save.retry"
+        },
+        {
+         "name": "Export code",
+         "box": [
+          256.5,
+          45.5,
+          234.5,
+          48.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 24.0,
+         "scales": false,
+         "text_key": "menu.save.export_btn"
+        }
+       ]
+      }
+     },
+     {
+      "width": 514.0,
+      "gap": 8,
+      "banner": {
+       "name": "banner cannot_save",
+       "box": [
+        0.0,
+        0.0,
+        514.0,
+        102.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner cannot_save words",
+         "box": [
+          14.0,
+          8.0,
+          486.0,
+          37.5
+         ],
+         "style": "label",
+         "size": 26,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 29.5,
+         "gap": 4.0,
+         "text_key": "menu.save.cannot_save"
+        },
+        {
+         "name": "Retry save",
+         "box": [
+          14.0,
+          45.5,
+          239.0,
+          48.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 24.0,
+         "scales": false,
+         "text_key": "menu.save.retry"
+        },
+        {
+         "name": "Export code",
+         "box": [
+          261.0,
+          45.5,
+          239.0,
+          48.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 24.0,
+         "scales": false,
+         "text_key": "menu.save.export_btn"
+        }
+       ]
+      }
+     }
+    ],
+    "other_tab": [
+     {
+      "width": 505.0,
+      "gap": 8,
+      "banner": {
+       "name": "banner other_tab",
+       "box": [
+        0.0,
+        0.0,
+        505.0,
+        139.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner other_tab words",
+         "box": [
+          14.0,
+          8.0,
+          477.0,
+          74.5
+         ],
+         "style": "label",
+         "size": 26,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 29.5,
+         "gap": 4.0,
+         "text_key": "menu.save.other_tab"
+        },
+        {
+         "name": "Take over",
+         "box": [
+          14.0,
+          82.5,
+          477.0,
+          48.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "gold",
+         "style": "button_on_gold",
+         "size": 24.0,
+         "scales": false,
+         "text_key": "menu.save.take_over"
+        }
+       ]
+      }
+     },
+     {
+      "width": 514.0,
+      "gap": 8,
+      "banner": {
+       "name": "banner other_tab",
+       "box": [
+        0.0,
+        0.0,
+        514.0,
+        91.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner other_tab words 1",
+         "box": [
+          14.0,
+          8.0,
+          331.0,
+          74.5
+         ],
+         "style": "label",
+         "size": 26,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 29.5,
+         "gap": 4.0,
+         "text_key": "menu.save.other_tab"
+        },
+        {
+         "name": "Take over",
+         "box": [
+          359.0,
+          21.5,
+          141.0,
+          48.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "gold",
+         "style": "button_on_gold",
+         "size": 24.0,
+         "scales": false,
+         "text_key": "menu.save.take_over"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "150": {
+    "cannot_save": [
+     {
+      "width": 505.0,
+      "gap": 8,
+      "banner": {
+       "name": "banner cannot_save",
+       "box": [
+        0.0,
+        0.0,
+        505.0,
+        108.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner cannot_save words",
+         "box": [
+          14.0,
+          8.0,
+          477.0,
+          43.5
+         ],
+         "style": "label",
+         "size": 26,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 34.0,
+         "gap": 4.0,
+         "text_key": "menu.save.cannot_save"
+        },
+        {
+         "name": "Retry save",
+         "box": [
+          14.0,
+          51.5,
+          234.5,
+          48.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 24.0,
+         "scales": false,
+         "text_key": "menu.save.retry"
+        },
+        {
+         "name": "Export code",
+         "box": [
+          256.5,
+          51.5,
+          234.5,
+          48.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 24.0,
+         "scales": false,
+         "text_key": "menu.save.export_btn"
+        }
+       ]
+      }
+     },
+     {
+      "width": 514.0,
+      "gap": 8,
+      "banner": {
+       "name": "banner cannot_save",
+       "box": [
+        0.0,
+        0.0,
+        514.0,
+        108.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner cannot_save words",
+         "box": [
+          14.0,
+          8.0,
+          486.0,
+          43.5
+         ],
+         "style": "label",
+         "size": 26,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 34.0,
+         "gap": 4.0,
+         "text_key": "menu.save.cannot_save"
+        },
+        {
+         "name": "Retry save",
+         "box": [
+          14.0,
+          51.5,
+          239.0,
+          48.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 24.0,
+         "scales": false,
+         "text_key": "menu.save.retry"
+        },
+        {
+         "name": "Export code",
+         "box": [
+          261.0,
+          51.5,
+          239.0,
+          48.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 24.0,
+         "scales": false,
+         "text_key": "menu.save.export_btn"
+        }
+       ]
+      }
+     }
+    ],
+    "other_tab": [
+     {
+      "width": 505.0,
+      "gap": 8,
+      "banner": {
+       "name": "banner other_tab",
+       "box": [
+        0.0,
+        0.0,
+        505.0,
+        151.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner other_tab words",
+         "box": [
+          14.0,
+          8.0,
+          477.0,
+          86.5
+         ],
+         "style": "label",
+         "size": 26,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 34.0,
+         "gap": 4.0,
+         "text_key": "menu.save.other_tab"
+        },
+        {
+         "name": "Take over",
+         "box": [
+          14.0,
+          94.5,
+          477.0,
+          48.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "gold",
+         "style": "button_on_gold",
+         "size": 24.0,
+         "scales": false,
+         "text_key": "menu.save.take_over"
+        }
+       ]
+      }
+     },
+     {
+      "width": 514.0,
+      "gap": 8,
+      "banner": {
+       "name": "banner other_tab",
+       "box": [
+        0.0,
+        0.0,
+        514.0,
+        151.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner other_tab words",
+         "box": [
+          14.0,
+          8.0,
+          486.0,
+          86.5
+         ],
+         "style": "label",
+         "size": 26,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 34.0,
+         "gap": 4.0,
+         "text_key": "menu.save.other_tab"
+        },
+        {
+         "name": "Take over",
+         "box": [
+          14.0,
+          94.5,
+          486.0,
+          48.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "gold",
+         "style": "button_on_gold",
+         "size": 24.0,
+         "scales": false,
+         "text_key": "menu.save.take_over"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "computer": {
+   "100": {
+    "cannot_save": [
+     {
+      "width": 974.0,
+      "gap": 11,
+      "banner": {
+       "name": "banner cannot_save",
+       "box": [
+        0.0,
+        0.0,
+        974.0,
+        94.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner cannot_save words 1",
+         "box": [
+          20.0,
+          28.0,
+          454.0,
+          38.5
+         ],
+         "style": "label",
+         "size": 32,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 30.5,
+         "gap": 5.5,
+         "text_key": "menu.save.cannot_save"
+        },
+        {
+         "name": "Retry save",
+         "box": [
+          494.0,
+          11.0,
+          211.0,
+          72.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 34.0,
+         "scales": false,
+         "text_key": "menu.save.retry"
+        },
+        {
+         "name": "Export code",
+         "box": [
+          716.0,
+          11.0,
+          238.0,
+          72.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 34.0,
+         "scales": false,
+         "text_key": "menu.save.export_btn"
+        }
+       ]
+      }
+     }
+    ],
+    "other_tab": [
+     {
+      "width": 974.0,
+      "gap": 11,
+      "banner": {
+       "name": "banner other_tab",
+       "box": [
+        0.0,
+        0.0,
+        974.0,
+        94.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner other_tab words 1",
+         "box": [
+          20.0,
+          28.0,
+          714.0,
+          38.5
+         ],
+         "style": "label",
+         "size": 32,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 30.5,
+         "gap": 5.5,
+         "text_key": "menu.save.other_tab"
+        },
+        {
+         "name": "Take over",
+         "box": [
+          754.0,
+          11.0,
+          200.0,
+          72.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "gold",
+         "style": "button_on_gold",
+         "size": 34.0,
+         "scales": false,
+         "text_key": "menu.save.take_over"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "125": {
+    "cannot_save": [
+     {
+      "width": 606.5,
+      "gap": 11,
+      "banner": {
+       "name": "banner cannot_save",
+       "box": [
+        0.0,
+        0.0,
+        606.5,
+        142.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner cannot_save words",
+         "box": [
+          20.0,
+          11.0,
+          566.5,
+          47.5
+         ],
+         "style": "label",
+         "size": 32,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 37.5,
+         "gap": 5.5,
+         "text_key": "menu.save.cannot_save"
+        },
+        {
+         "name": "Retry save",
+         "box": [
+          20.0,
+          58.5,
+          278.0,
+          72.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 34.0,
+         "scales": false,
+         "text_key": "menu.save.retry"
+        },
+        {
+         "name": "Export code",
+         "box": [
+          309.0,
+          58.5,
+          278.0,
+          72.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 34.0,
+         "scales": false,
+         "text_key": "menu.save.export_btn"
+        }
+       ]
+      }
+     },
+     {
+      "width": 974.0,
+      "gap": 11,
+      "banner": {
+       "name": "banner cannot_save",
+       "box": [
+        0.0,
+        0.0,
+        974.0,
+        117.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner cannot_save words 1",
+         "box": [
+          20.0,
+          11.0,
+          454.0,
+          95.0
+         ],
+         "style": "label",
+         "size": 32,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 37.5,
+         "gap": 5.5,
+         "text_key": "menu.save.cannot_save"
+        },
+        {
+         "name": "Retry save",
+         "box": [
+          494.0,
+          22.5,
+          211.0,
+          72.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 34.0,
+         "scales": false,
+         "text_key": "menu.save.retry"
+        },
+        {
+         "name": "Export code",
+         "box": [
+          716.0,
+          22.5,
+          238.0,
+          72.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 34.0,
+         "scales": false,
+         "text_key": "menu.save.export_btn"
+        }
+       ]
+      }
+     }
+    ],
+    "other_tab": [
+     {
+      "width": 606.5,
+      "gap": 11,
+      "banner": {
+       "name": "banner other_tab",
+       "box": [
+        0.0,
+        0.0,
+        606.5,
+        189.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner other_tab words",
+         "box": [
+          20.0,
+          11.0,
+          566.5,
+          95.0
+         ],
+         "style": "label",
+         "size": 32,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 37.5,
+         "gap": 5.5,
+         "text_key": "menu.save.other_tab"
+        },
+        {
+         "name": "Take over",
+         "box": [
+          20.0,
+          106.0,
+          566.5,
+          72.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "gold",
+         "style": "button_on_gold",
+         "size": 34.0,
+         "scales": false,
+         "text_key": "menu.save.take_over"
+        }
+       ]
+      }
+     },
+     {
+      "width": 974.0,
+      "gap": 11,
+      "banner": {
+       "name": "banner other_tab",
+       "box": [
+        0.0,
+        0.0,
+        974.0,
+        94.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner other_tab words 1",
+         "box": [
+          20.0,
+          23.0,
+          714.0,
+          47.5
+         ],
+         "style": "label",
+         "size": 32,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 37.5,
+         "gap": 5.5,
+         "text_key": "menu.save.other_tab"
+        },
+        {
+         "name": "Take over",
+         "box": [
+          754.0,
+          11.0,
+          200.0,
+          72.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "gold",
+         "style": "button_on_gold",
+         "size": 34.0,
+         "scales": false,
+         "text_key": "menu.save.take_over"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "150": {
+    "cannot_save": [
+     {
+      "width": 504.0,
+      "gap": 11,
+      "banner": {
+       "name": "banner cannot_save",
+       "box": [
+        0.0,
+        0.0,
+        504.0,
+        207.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner cannot_save words",
+         "box": [
+          20.0,
+          11.0,
+          464.0,
+          113.0
+         ],
+         "style": "label",
+         "size": 32,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 44.5,
+         "gap": 5.5,
+         "text_key": "menu.save.cannot_save"
+        },
+        {
+         "name": "Retry save",
+         "box": [
+          20.0,
+          124.0,
+          226.5,
+          72.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 28.5,
+         "scales": false,
+         "text_key": "menu.save.retry"
+        },
+        {
+         "name": "Export code",
+         "box": [
+          257.5,
+          124.0,
+          226.5,
+          72.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 28.5,
+         "scales": false,
+         "text_key": "menu.save.export_btn"
+        }
+       ]
+      }
+     },
+     {
+      "width": 974.0,
+      "gap": 11,
+      "banner": {
+       "name": "banner cannot_save",
+       "box": [
+        0.0,
+        0.0,
+        974.0,
+        135.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner cannot_save words 1",
+         "box": [
+          20.0,
+          11.0,
+          454.0,
+          113.0
+         ],
+         "style": "label",
+         "size": 32,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 44.5,
+         "gap": 5.5,
+         "text_key": "menu.save.cannot_save"
+        },
+        {
+         "name": "Retry save",
+         "box": [
+          494.0,
+          31.5,
+          211.0,
+          72.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 34.0,
+         "scales": false,
+         "text_key": "menu.save.retry"
+        },
+        {
+         "name": "Export code",
+         "box": [
+          716.0,
+          31.5,
+          238.0,
+          72.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "iron",
+         "style": "button_on_iron",
+         "size": 34.0,
+         "scales": false,
+         "text_key": "menu.save.export_btn"
+        }
+       ]
+      }
+     }
+    ],
+    "other_tab": [
+     {
+      "width": 504.0,
+      "gap": 11,
+      "banner": {
+       "name": "banner other_tab",
+       "box": [
+        0.0,
+        0.0,
+        504.0,
+        264.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner other_tab words",
+         "box": [
+          20.0,
+          11.0,
+          464.0,
+          169.5
+         ],
+         "style": "label",
+         "size": 32,
+         "scales": true,
+         "align": "left",
+         "lines": 3,
+         "icon": "icon.warning",
+         "icon_h": 44.5,
+         "gap": 5.5,
+         "text_key": "menu.save.other_tab"
+        },
+        {
+         "name": "Take over",
+         "box": [
+          20.0,
+          180.5,
+          464.0,
+          72.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "gold",
+         "style": "button_on_gold",
+         "size": 34.0,
+         "scales": false,
+         "text_key": "menu.save.take_over"
+        }
+       ]
+      }
+     },
+     {
+      "width": 974.0,
+      "gap": 11,
+      "banner": {
+       "name": "banner other_tab",
+       "box": [
+        0.0,
+        0.0,
+        974.0,
+        135.0
+       ],
+       "role": "read",
+       "part": "banner.save",
+       "children": [
+        {
+         "name": "banner other_tab words 1",
+         "box": [
+          20.0,
+          11.0,
+          714.0,
+          113.0
+         ],
+         "style": "label",
+         "size": 32,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "icon": "icon.warning",
+         "icon_h": 44.5,
+         "gap": 5.5,
+         "text_key": "menu.save.other_tab"
+        },
+        {
+         "name": "Take over",
+         "box": [
+          754.0,
+          31.5,
+          200.0,
+          72.0
+         ],
+         "role": "small",
+         "part": "button.small",
+         "state": "gold",
+         "style": "button_on_gold",
+         "size": 34.0,
+         "scales": false,
+         "text_key": "menu.save.take_over"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}

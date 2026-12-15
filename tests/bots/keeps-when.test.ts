@@ -234,6 +234,9 @@ describe('the When of a giant\'s added attack, kept (the switch keepsWhen)', () 
       // West of the giant's middle, half way to where the touch would reach the When's near end.
       const under = (when.fromL - touch) / 2;
       expect(under).toBeGreaterThan(0);
+      // Row O3326: a food is a thing to take for a knight who misses health (the least he can miss); the knight
+      // who misses none is held by tests/bots/haunch.test.ts.
+      state.rider.hp = state.rider.maxHp - 1;
       state.field.pickups.push({ id: 1, pos: { x: -under, y: 0 }, kind: 'food', amount: 0 });
       // He rides straight away from the giant, as with nothing lying.
       const out = goalOf(state, mind)!;

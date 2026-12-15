@@ -88,6 +88,50 @@ describe('the door of the sound engine', () => {
     expect(context.length).toBe(1);
   });
 
+  // ROW O3078 (the lead's row of Dec 11, 2026, 4:17 AM MT: "the press is drawn at once, before the heavy work of the
+  // page"; MEASURED on the built page that day: of the 308 ms the first press of RIDE held the page before its
+  // picture, 195 ms were the making of the audio context). The page says when its first picture stands, and the
+  // context is made then, outside every press; the first press wakes it and makes none. No voice plays before
+  // that press (game-plan/SOUND.md l.216, "No sound before the first tap"): the engine is not started by it.
+  it('where the page said its first picture stands the context is made then, and the first press makes none: it wakes the one made', { timeout: READS_FILES_MS }, () => {
+    const { context, door } = make();
+    door.ahead();
+    expect(context.length).toBe(1);
+    expect(door.engine!.started).toBe(false);
+    expect(context[0]!.gains.length).toBe(0);
+    expect(context[0]!.resumes).toBe(0);
+    door.ahead();
+    expect(context.length).toBe(1);
+    door.tap();
+    expect(context.length).toBe(1);
+    expect(door.engine!.started).toBe(true);
+    expect(context[0]!.gains.length).toBeGreaterThan(0);
+    expect(context[0]!.resumes).toBe(1);
+    door.ahead();
+    door.tap();
+    expect(context.length).toBe(1);
+  });
+
+  it('a browser that refuses a context ahead of a press throws nothing at the page and is asked again at the press', { timeout: READS_FILES_MS }, () => {
+    const context: FakeContext[] = [];
+    let refuses = true;
+    const kept = store();
+    const door = createSoundDoor({ makeContext: () => { if (refuses) throw new Error('no context yet'); const made = new FakeContext(); context.push(made); return made; }, setting: kept.setting });
+    expect(() => door.ahead()).not.toThrow();
+    expect(context.length).toBe(0);
+    refuses = false;
+    door.tap();
+    expect(context.length).toBe(1);
+    expect(door.engine!.started).toBe(true);
+  });
+
+  it('after the first press nothing is made ahead: the context that sounds is the one', { timeout: READS_FILES_MS }, () => {
+    const { context, door } = make();
+    door.tap();
+    door.ahead();
+    expect(context.length).toBe(1);
+  });
+
   it('reads no setting before the first press: the page makes the door before the core whose store it reads', { timeout: READS_FILES_MS }, () => {
     const kept = store();
     let ready = false;

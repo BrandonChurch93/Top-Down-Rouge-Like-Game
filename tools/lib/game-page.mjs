@@ -5,6 +5,7 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { inflateSync } from 'node:zlib';
 import { at, readJson } from '../lib.mjs';
 import { pngBytes } from '../browser.mjs';
 import { SEAM, windowSpecs } from '../playproof.mjs';
@@ -92,6 +93,128 @@ export async function openGamePage(browser, baseUrl, window, options = {}) {
   return { page, context, outside, faults, address, close: () => context.close() };
 }
 
+/** The data's file of the reference shapes: for each family its window in points, its px a point and whether a finger touches it. */
+export const SHAPES_FILE = 'src/data/ui/rules.json';
+
+/** How long a live page is waited for before it is given up, in milliseconds: the opener's own patience, no number of the game. */
+export const LIVE_PATIENCE_MS = 60_000;
+
+/**
+ * A judged window AS ITS DEVICE OPENS IT (row O3484): the family whose reference shape in the data is the
+ * window (its points times its px a point are the window's pixels in config/showcase.json), and the browser's
+ * context that opens it so: the size in POINTS, the device's scale, touch. The reckoning is the one of
+ * tests/app/true-window.mjs, which tests/doorways/window-opened.mjs hands on; tests/capture/live-window.test.ts
+ * holds the two equal for every window. No number is typed: all are the config's and the data's.
+ * @param {string} name a window of config/showcase.json
+ * @param {object} [cfg]
+ * @param {Record<string, { pt?: number[], px_per_pt?: number, touch?: boolean }>} [shapes]
+ * @returns {{ name: string, family: string, widthPx: number, heightPx: number, context: { viewport: { width: number, height: number }, deviceScaleFactor: number, hasTouch: boolean } }}
+ */
+export function deviceWindow(name, cfg = readJson('config/showcase.json'), shapes = readJson(SHAPES_FILE).shapes) {
+  const all = windowNames(cfg);
+  if (!all.includes(name)) throw new Error(`There is no window "${name}" in config/showcase.json. The windows are: ${all.join(', ')}.`);
+  const win = windowsOf(cfg)[name];
+  const family = Object.keys(shapes).find((f) => Array.isArray(shapes[f].pt) && shapes[f].pt[0] * shapes[f].px_per_pt === win.width && shapes[f].pt[1] * shapes[f].px_per_pt === win.height);
+  if (family === undefined) throw new Error(`No family of ${SHAPES_FILE} has a reference window of ${win.width} by ${win.height} px: the window "${name}" cannot be opened as a device opens it.`);
+  const shape = shapes[family];
+  return { name, family, widthPx: win.width, heightPx: win.height, context: { viewport: { width: shape.pt[0], height: shape.pt[1] }, deviceScaleFactor: shape.px_per_pt, hasTouch: shape.touch === true } };
+}
+
+/**
+ * What the page laid, read from the page itself: the family and the one scale of the window rule
+ * (window.showcase.layout()), and what the browser gave the page. Null family where the page answers no layout.
+ * @param {{ evaluate(f: unknown, given?: unknown): Promise<unknown> }} page
+ */
+export function laidOf(page) {
+  return page.evaluate(() => {
+    const layout = window.showcase.layout();
+    return {
+      family: layout?.family ?? null, scale: layout?.scale ?? null, widthPx: layout?.widthPx ?? null, heightPx: layout?.heightPx ?? null,
+      devicePixelRatio: window.devicePixelRatio, innerWidth: window.innerWidth, innerHeight: window.innerHeight, touchPoints: window.navigator.maxTouchPoints,
+    };
+  });
+}
+
+/** The word of a ride that is stopped because the page laid another family than the window's own. */
+export const NOT_OWN_FAMILY = 'NOT THE WINDOW\'S OWN FAMILY';
+
+/**
+ * The line every log of a live ride carries (row O3484): the window, how it was opened, the family and the
+ * scale the page laid, the window's own family; and, where the two families part, the word of the stop.
+ * @param {ReturnType<typeof deviceWindow>} own
+ * @param {{ family: string | null, scale: number | null } | null} laid
+ * @returns {{ ok: boolean, text: string }}
+ */
+export function laidLine(own, laid) {
+  const ok = laid !== null && laid !== undefined && laid.family === own.family;
+  const { viewport, deviceScaleFactor, hasTouch } = own.context;
+  const opened = `opened as its device (${viewport.width} by ${viewport.height} points at ${deviceScaleFactor} px a point, ${hasTouch ? 'touch' : 'no touch'})`;
+  const text = `${own.name}: ${opened}; the page laid the family ${laid?.family ?? null} at scale ${laid?.scale ?? null}; the window's own family is ${own.family}`;
+  return { ok, text: ok ? text : `${text}: ${NOT_OWN_FAMILY}, this window is not ridden and nothing of it is measured` };
+}
+
+/** A promise given up after `ms` with the words `what`: a call into a page has no limit of its own. */
+function within(promise, ms, what) {
+  let timer;
+  const late = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(what)), ms); });
+  return Promise.race([promise, late]).finally(() => clearTimeout(timer));
+}
+
+/**
+ * A fresh page of the built site ON THE LIVE ADDRESS, in a window opened AS ITS DEVICE OPENS IT (row O3484).
+ * The live page drops the window's name (src/app/mode.ts) and lays a family by the window's points and its
+ * touch alone: opened by its pixels at one px a point, every window is laid as the computer (MEASURED Dec 12,
+ * 2026, the lead's kp110). So here: the context of deviceWindow (points, the device's scale, touch); the PLAIN
+ * address, with at most words that name no mode and no window; and after the page says ready the family and the
+ * scale it laid are read and SAID in one line, through `say` (console.log where none is given, so that no
+ * caller leaves the line out of its log). Where the family is not the window's own, the line is said, what was
+ * opened is closed and the call THROWS with the word NOT_OWN_FAMILY: nothing of that window is ridden.
+ * Every request that leaves this machine is refused and counted, as in openGamePage. The driven page keeps
+ * openGamePage: its address names its window and the page lays that window's own family.
+ * @param {import('playwright-core').Browser} browser
+ * @param {string} baseUrl
+ * @param {string} name a window of config/showcase.json
+ * @param {{ say?: (line: string) => void, address?: string, script?: string | Function, patienceMs?: number }} [options]
+ *   `address`: words after the base address (never `mode=` or `window=`); `script`: laid into the page before
+ *   its own code runs; `patienceMs`: how long the page is waited for.
+ */
+export async function openLivePage(browser, baseUrl, name, options = {}) {
+  const say = options.say ?? ((line) => console.log(line));
+  const address = options.address ?? '';
+  const patienceMs = options.patienceMs ?? LIVE_PATIENCE_MS;
+  if (/(^|[?&])(mode|window)=/.test(address)) throw new Error(`A live ride names no mode and no window in its address (given: ${address}): the driven page is openGamePage's.`);
+  const own = deviceWindow(name);
+  const context = await browser.newContext({ ...own.context, colorScheme: 'dark', reducedMotion: 'no-preference' });
+  const outside = [];
+  await context.route('**/*', (route) => {
+    const url = route.request().url();
+    if (url.startsWith(baseUrl) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+    outside.push(url);
+    return route.abort();
+  });
+  if (options.script !== undefined) await context.addInitScript(options.script);
+  const page = await context.newPage();
+  const faults = [];
+  page.on('pageerror', (e) => faults.push(String(e.message ?? e)));
+  page.on('console', (m) => { if (m.type() === 'error') faults.push(m.text()); });
+  let laid;
+  try {
+    await page.goto(`${baseUrl}${address}`, { waitUntil: 'load', timeout: patienceMs });
+    await within(page.evaluate(() => window.showcase.ready), patienceMs, `the page did not say ready in ${patienceMs} ms`);
+    laid = await within(laidOf(page), patienceMs, `the page did not answer its layout in ${patienceMs} ms`);
+  } catch (e) {
+    await context.close();
+    throw new Error(`The live page${address === '' ? '' : ` at ${address}`} did not open as the game's in the window "${name}": ${String(e.message ?? e).split('\n')[0]}${faults.length ? ` (${faults.join('; ')})` : ''}`);
+  }
+  const line = laidLine(own, laid);
+  say(line.text);
+  if (!line.ok) {
+    await context.close();
+    throw new Error(line.text);
+  }
+  return { page, context, outside, faults, address, own, laid, line: line.text, close: () => context.close() };
+}
+
 /**
  * What the page's storage holds: each name with its words, as openGamePage's `save` lays them.
  * @param {{ evaluate(f: unknown, given?: unknown): Promise<unknown> }} page
@@ -119,6 +242,64 @@ export function pngSize(bytes) {
 }
 
 export const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
+
+/** What a PNG's first chunk says after its size: bits a sample, the kind of colour, and whether its rows are woven. */
+const PNG_BITS_AT = 24;
+const PNG_COLOUR_AT = 25;
+const PNG_WOVEN_AT = 28;
+/** The kinds of colour read here, by the bytes a pixel: red, green, blue; and those with how far it is see-through. */
+const PNG_BYTES_A_PIXEL = { 2: 3, 6: 4 };
+const PNG_BITS = 8;
+const OPAQUE = 255;
+
+/**
+ * The pixels of a PNG, four bytes each (red, green, blue, how far see-through), row by row from the top:
+ * { width, height, data }. Read with node's own inflate and the five filters of a PNG's rows, so that the walk
+ * can look at the very bytes of a still it kept (tools/lib/walk-list.mjs, ringSides) with no browser and no
+ * package. It reads what the page's canvas writes: eight bits a sample, colour with or without the fourth
+ * byte, rows not woven; anything else is refused by name.
+ * @param {Buffer} bytes a PNG
+ */
+export function pngPixels(bytes) {
+  const { width, height } = pngSize(bytes);
+  const [bits, colour, woven] = [bytes[PNG_BITS_AT], bytes[PNG_COLOUR_AT], bytes[PNG_WOVEN_AT]];
+  const per = PNG_BYTES_A_PIXEL[colour];
+  if (bits !== PNG_BITS || per === undefined || woven !== 0) throw new Error(`This PNG is not read here: ${bits} bits a sample, colour kind ${colour}${woven ? ', woven rows' : ''}.`);
+  const parts = [];
+  for (let at = PNG_HEAD.length; at + 8 <= bytes.length;) {
+    const length = bytes.readUInt32BE(at);
+    if (bytes.toString('latin1', at + 4, at + 8) === 'IDAT') parts.push(bytes.subarray(at + 8, at + 8 + length));
+    at += length + 12;
+  }
+  const raw = inflateSync(Buffer.concat(parts));
+  const row = width * per;
+  if (raw.length !== (row + 1) * height) throw new Error(`This PNG holds ${raw.length} bytes of rows, not the ${(row + 1) * height} of ${width} x ${height}.`);
+  const data = new Uint8Array(width * height * 4);
+  let before = new Uint8Array(row);
+  for (let y = 0; y < height; y++) {
+    const filter = raw[y * (row + 1)];
+    const line = raw.subarray(y * (row + 1) + 1, (y + 1) * (row + 1));
+    const now = new Uint8Array(row);
+    for (let i = 0; i < row; i++) {
+      const left = i >= per ? now[i - per] : 0;
+      const up = before[i];
+      const corner = i >= per ? before[i - per] : 0;
+      let add = 0;
+      if (filter === 1) add = left;
+      else if (filter === 2) add = up;
+      else if (filter === 3) add = (left + up) >> 1;
+      else if (filter === 4) { const p = left + up - corner; const [a, b, c] = [Math.abs(p - left), Math.abs(p - up), Math.abs(p - corner)]; add = a <= b && a <= c ? left : b <= c ? up : corner; }
+      else if (filter !== 0) throw new Error(`This PNG's row ${y} has the filter ${filter}, which no PNG has.`);
+      now[i] = (line[i] + add) & OPAQUE;
+    }
+    for (let x = 0; x < width; x++) {
+      const [from, to] = [x * per, (y * width + x) * 4];
+      data[to] = now[from]; data[to + 1] = now[from + 1]; data[to + 2] = now[from + 2]; data[to + 3] = per === 4 ? now[from + 3] : OPAQUE;
+    }
+    before = now;
+  }
+  return { width, height, data };
+}
 
 /**
  * One picture of the game as it stands, written as a PNG. Gives { file, bytes, sha256, width, height }.
@@ -281,6 +462,71 @@ export async function turnBack(hand, turned) {
   for (let k = 0; k < turned.turns; k++) await hand.turn(-1);
   const now = await hand.picture();
   if (now !== turned.first) throw new Error(`the list did not come back to where it stood: after ${turned.turns} turns up the picture is ${now.slice(0, 12)}, and it was ${turned.first.slice(0, 12)} before the list was turned`);
+}
+
+/**
+ * The door by which the walk's hand reaches the lists of a real page (tools/lib/walk-list.mjs, bringLists and
+ * putBack): `lists()` is the page's own word of its lists (window.game.lists(), src/app/list-boxes.ts: each by
+ * its name, its box in the canvas's pixels, how far it can move and has), `turn(list, by)` one turn of the wheel
+ * over the list's middle by so many of the list's own pixels, heard by the page as a player's wheel is (src/app/
+ * game.ts, onWheel: the list under the pointer), and two pictures of the page's clock awaited after it.
+ * THE WHEEL IS SENT WITH NO MOVE OF THE POINTER (the browser's own door, Input.dispatchMouseEvent of a
+ * mouseWheel at the place): a pointer laid over a list could light a control under it, in this still and in
+ * the ones after it. The place is the list's middle brought from the canvas's pixels to the page's by the
+ * canvas's own box (as tools/playproof.mjs `pagePoint` does); the turn is the list's pixels over the window's
+ * device scale, since the page takes a turn in the page's pixels and lays it by that scale. `pxPerUnit()` is the
+ * canvas's pixels a unit of the layout, by which the hand lays a file's place: the layout's scale by the
+ * window's device scale, the page's own rule (src/ui/window-rule.ts, place: pxPerUnit = scale * d). No number
+ * of the game is typed here. Gives null where the page has no such word of its lists: the hand then does nothing.
+ * @param {{ evaluate(f: unknown, given?: unknown): Promise<unknown> }} page
+ * @param {{ send(method: string, params: object): Promise<unknown> }} session the page's session (context.newCDPSession(page))
+ */
+export async function wheelDoor(page, session) {
+  const has = await page.evaluate(() => typeof window.game?.lists === 'function' && typeof window.game?.core?.window === 'function');
+  if (has !== true) return null;
+  return {
+    lists: () => page.evaluate(() => window.game.lists()),
+    pxPerUnit: () => page.evaluate(() => window.showcase.layout().scale * window.game.core.window().deviceScale),
+    turn: async (list, by) => {
+      const on = await page.evaluate(() => {
+        const box = document.querySelector('canvas').getBoundingClientRect();
+        const layout = window.showcase.layout();
+        return { left: box.left, top: box.top, perX: box.width / layout.widthPx, perY: box.height / layout.heightPx, deviceScale: window.game.core.window().deviceScale };
+      });
+      const sideways = list.axis === 'x';
+      await session.send('Input.dispatchMouseEvent', {
+        type: 'mouseWheel', pointerType: 'mouse',
+        x: on.left + (list.x + list.width / 2) * on.perX, y: on.top + (list.y + list.height / 2) * on.perY,
+        deltaX: sideways ? by / on.deviceScale : 0, deltaY: sideways ? 0 : by / on.deviceScale,
+      });
+      await page.evaluate(() => new Promise((drawn) => requestAnimationFrame(() => requestAnimationFrame(drawn))));
+    },
+  };
+}
+
+/**
+ * The door of a real page's focus, for the walk's hand on it (tools/lib/walk-list.mjs, bringFocus and
+ * focusBack): `focus()` the id the page's focus stands on, by the page's own word (window.game.focus(): none
+ * while no key was the last device); `press(key)` one key pressed and let go as a player's hand does, and two
+ * of the page's frames after it; `controls()` the page's controls and `placed(id)` what it says of one's
+ * place (its drawn box in the picture's pixels, `unseen` where a list hides it); `pxPerUnit()` the picture's
+ * pixels a unit of the layout (the page's scale by the window's device scale: the ring's lines are laid by
+ * it). No pointer is moved or pressed. Gives null where the page has no such word of its focus.
+ * @param {{ evaluate(f: unknown, given?: unknown): Promise<unknown>, keyboard: { press(key: string): Promise<unknown> } }} page
+ */
+export async function keysDoor(page) {
+  const has = await page.evaluate(() => typeof window.game?.focus === 'function' && typeof window.game?.controls === 'function' && typeof window.game?.placed === 'function' && typeof window.game?.core?.window === 'function');
+  if (has !== true) return null;
+  return {
+    focus: () => page.evaluate(() => window.game.focus()),
+    press: async (key) => {
+      await page.keyboard.press(key);
+      await page.evaluate(() => new Promise((drawn) => requestAnimationFrame(() => requestAnimationFrame(drawn))));
+    },
+    controls: () => page.evaluate(() => window.game.controls().map((c) => ({ id: c.id, enabled: c.enabled }))),
+    placed: (id) => page.evaluate((asked) => window.game.placed(asked), id),
+    pxPerUnit: () => page.evaluate(() => window.showcase.layout().scale * window.game.core.window().deviceScale),
+  };
 }
 
 /** A still's record in words, where its list was turned: how far, in how many turns, and the picture it was before. */
