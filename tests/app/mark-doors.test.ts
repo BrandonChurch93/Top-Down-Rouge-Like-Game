@@ -92,7 +92,7 @@ function paused(): Core {
 }
 
 describe('THE TWO DOORS OF THE DANGER MARKS: the scene holds the player\'s Danger mark palette and Highlight enemy attacks', () => {
-  it('the two are rows of the plan\'s settings with more values than one, each with a member of the level\'s own view, and the five stay the five', () => {
+  it('the two are rows of the plan\'s settings with more values than one, each with a member of the level\'s own view, and none of the five is one of the two', () => {
     expect(MARK_DOORS.map((door) => door.setting).sort()).toEqual([...TWO].sort());
     const scene = new viewModule.LevelView();
     try {
@@ -168,6 +168,7 @@ describe('THE TWO DOORS OF THE DANGER MARKS: the scene holds the player\'s Dange
     doors.tell(scene, read);
     doors.tell(scene, read);
     expect(heard.map(([member]) => member)).toEqual(['setBlood', 'setMarkPalette', 'setHighlightAttacks']);
+    expect(doors.report(read).filter((door) => TWO.includes(door.setting)).map((door) => door.setting).sort(), 'the report holds the two').toEqual([...TWO].sort());
     for (const told of doors.report(read).filter((door) => TWO.includes(door.setting))) expect(told.told, told.setting).toBe(told.stored);
   });
 
