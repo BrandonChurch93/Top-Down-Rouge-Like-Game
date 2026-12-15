@@ -152,6 +152,7 @@ describe('OWED O355, GAME-PLAN-settings.md l.55: a key set on a row is the accou
     const row = settingRows().find((r) => r.kind === 'choice')!;
     if (row.kind !== 'choice') throw new Error('no setting has choices');
     at.core.store.setSetting(row.setting, row.choices.map(choiceValue).find((choice) => choice !== at.core.store.setting(row.setting))!);
+    expect(at.saves.setting(row.setting), 'a guard of the premise: the other setting stands changed in the save, off a new profile\'s').not.toBe((await page()).saves.setting(row.setting));
     expect(at.saves.setting(NAME)).toEqual(kept);
   });
 });
@@ -184,10 +185,16 @@ describe('OWED O355: the keys go and come with the profile', () => {
   it('Delete Save: the keys are a new profile\'s, on this page at once and on the page opened again', async () => {
     const at = await page();
     setLetter(at.core);
+    await settled(at.saves);
+    expect((await page(new Map(at.map))).core.bindings().keyboard?.[KEY_ROW]?.[0], 'a guard of the premise: before the steps the door holds the key').toBe(LETTER);
     at.core.openLive('delete_save', deleteMoment(STEPS[0]));
     for (const step of STEPS) expect(at.core.act(GO_ON[step]), GO_ON[step]).toBe('screen');
     expect(at.core.bindings().keyboard).toBeUndefined();
     expect(at.saves.setting(NAME)).toBe(DEFAULT);
+    await settled(at.saves);
+    const again = await page(new Map(at.map));
+    expect(again.core.bindings().keyboard, 'the keys on the page opened again').toBeUndefined();
+    expect(again.saves.setting(NAME), 'the kept word of the keys on the page opened again').toBe(DEFAULT);
   });
 
   it('Delete Save on a page with no save: the keys it held go with its profile', () => {
