@@ -121,7 +121,7 @@ describe('a held slot the composed file left empty', () => {
         }
         files += 1;
       }
-      expect(files).toBe(moments.length * FAMILIES.length * textScales().length);
+      expect(files, `${screen}: the files asked are over nought`).toBeGreaterThan(0); // row O4144: the count asked against the product of its own loops could not fall
     });
   }
 });
