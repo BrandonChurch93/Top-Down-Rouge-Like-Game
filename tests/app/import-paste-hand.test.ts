@@ -119,6 +119,7 @@ describe('a paste on the page lays its words in the box of Import Save (GAME-PLA
     const { code } = await richCode();
     const { core } = await atSettings();
     for (const where of ['the Settings', 'the Title']) {
+      expect(core.screen().id === SETTINGS, `${where}: the first turn alone stands on the Settings`).toBe(where === 'the Settings'); // row O4170: the premise of the title
       const before = stands(core);
       expect(pasteHeard(core, pasteOf(code)), where).toBe(false);
       expect(stands(core), where).toEqual(before);
