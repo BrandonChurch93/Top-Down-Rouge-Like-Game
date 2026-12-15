@@ -299,6 +299,7 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
     'body-la1-battering-rammer-tougher', 'body-la1-ironclad-captain',
     'body-la1-ogre-knight-tougher',
     'body-la1-camp-looter-tougher',
+    'body-la1-rookery-gargoyle-tougher',
   ];
   /** Ruled and not yet baked: another owner's folder. A listed part that says the word is red: its owner takes it off the list in the sha that bakes it. */
   // The knight painter's four folders came off on Dec 6, 2026 (the lead's ruling of 9:58 AM MT): baked in his agent/knight-t53 b2ab5f53, merged into the sha that takes them off.
@@ -310,6 +311,7 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
     'body-la1-ironclad-captain': 'Dec 11, 2026, 5:28 AM MT, the lead\'s bod193: his edge baked by the giants painter; the record anew over the pack that holds it is owed by the bodies builder',
     'body-la1-ogre-knight-tougher': 'Dec 14, 2026, 1:45 AM MT, the lead\'s pr325: baked by the bodies builder, working pictures, in no pack; the record anew over the pack that holds it is owed by the bodies builder',
     'body-la1-camp-looter-tougher': 'Dec 14, 2026, 5:33 PM MT, a working pick of the bodies builder read by floor reader 2, on the ground of the lead\'s gp195 as his pr325 has the Ogre Knight\'s: baked by the bodies builder, working pictures, in no pack; the record anew over the pack that holds it is owed by the bodies builder',
+    'body-la1-rookery-gargoyle-tougher': 'Dec 15, 2026, 6:22 AM MT, the lead\'s fr9xl (2) on his bod329a to bod332a: baked by the bodies builder, working pictures, three keys filled, in no pack; the record anew over the pack that holds it is owed by the bodies builder',
   };
   it('the parts that say the word are the ruled ones, and every ruled part says it but those owed by another owner (OWED)', () => {
     expect(withWordOf.map((p) => p.dir).filter((d) => !RULED.includes(d))).toEqual([]);

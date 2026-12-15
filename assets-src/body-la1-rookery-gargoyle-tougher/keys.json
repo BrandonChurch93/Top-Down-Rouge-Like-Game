@@ -1,0 +1,149 @@
+{
+ "note": "Made by make.py from assets-src/body-la1-rookery-gargoyle/keys.json and own.json, never typed: the regular's own keys.json with this form's sheets and its approved figure (EN8-3). Which key stands where on each sheet the picture tool returned (left to right), and how each is set on the keys' one canvas. 'cal' is the pose asked as an unchanged copy of EN2-3; it sets the sheet's scale and is no key. 'unused' is a pose of a kept sheet that is no key. reference.lengthPx: the width of EN2-3's paint on the approved sheet (tail tip to the far wing's tip: the side the plan's drawn length is laid along for this body, RECIPE.md, SIZE) by the cutter's own rule (passed-in/EN2-3-crop-alpha.png; columns that hold more than one pixel over the cutter's alpha): the cutter measures it anew at every run and stops if this number is not its measure. THE SCALE: one factor a sheet, so that its scale figure is as wide as that. calAt, A PICK: on t2_move.png no figure is an unchanged copy of EN2-3 (its first is the top of the stroke), so the sheet's scale figure is its third (counted from 0: 2), the wings level, the pose nearest the approved one; it is also the key move-3. THE SETTING, `set`, a key: 'hang' (the wingbeats: the body holds still and the wings move, so each figure is laid where its BODY lies, found by the cutter's own match of the scale figure's trunk, legs and head against it; a key set by its lowest paint would throw the body up when the wings pass under it); 'air' (a pose in flight whose body turns: the middle of its paint's weight on the scale figure's); 'ground' (a pose that stands or lies on the ground: its lowest paint on the foot line, the middle of its weight on the foot column). In flight the foot line is the lowest talon of the approved pose: the code lifts the key over its shadow by the height it reckons (src/world/bodies/clip.ts, flightOf).",
+ "reference": {
+  "key": "EN8-3",
+  "lengthPx": 544
+ },
+ "canvas": {
+  "width": 1280,
+  "height": 1024,
+  "footX": 640,
+  "footY": 900
+ },
+ "sheets": {
+  "t1_move.png": [
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4",
+   "unused",
+   "move-5",
+   "move-6"
+  ],
+  "t1_arrival.png": [
+   "cal",
+   "arrival-1",
+   "arrival-2",
+   "arrival-3"
+  ],
+  "t1_windup.png": [
+   "cal",
+   "windup-1",
+   "windup-2",
+   "windup-3"
+  ],
+  "t1_strike.png": [
+   "cal",
+   "strike-1",
+   "strike-2",
+   "strike-3"
+  ],
+  "t1_recovery.png": [
+   "cal",
+   "recovery-1",
+   "recovery-2",
+   "recovery-3"
+  ],
+  "t1_hitdeath.png": [
+   "cal",
+   "hit-1",
+   "hit-2",
+   "death-1",
+   "death-2",
+   "death-3"
+  ]
+ },
+ "calAt": {
+  "t1_move.png": 2
+ },
+ "set": {
+  "move-1": "hang",
+  "move-2": "hang",
+  "move-3": "hang",
+  "move-4": "hang",
+  "move-5": "hang",
+  "move-6": "hang",
+  "arrival-1": "air",
+  "arrival-2": "air",
+  "arrival-3": "air",
+  "windup-1": "air",
+  "windup-2": "air",
+  "windup-3": "air",
+  "strike-1": "air",
+  "strike-2": "ground",
+  "strike-3": "ground",
+  "recovery-1": "ground",
+  "recovery-2": "ground",
+  "recovery-3": "air",
+  "hit-1": "air",
+  "hit-2": "air",
+  "death-1": "air",
+  "death-2": "air",
+  "death-3": "ground"
+ },
+ "size": {
+  "rule": "a sheet is cut by the regular's cut-keys.py with ONE factor: its scale figure made as wide as `measurePx`, the whole pixel nearest the regular's measure (keys.json, `reference`) divided by `fit`, the middle value, over the sheet's keys on which the body stands (over all its keys where none shows a body; which those are is the game's own word, read by make.py), of sqrt(painted pixels of this key / of the regular's key of the same name), both measured on the first cut (alpha over 24). `firstFigureFactor` is the sheet's factor of the first cut, by the regular's measure itself. Made by make.py, never typed.",
+  "sheets": {
+   "t1_move.png": {
+    "firstFigureFactor": 2.0,
+    "fit": 1.06116,
+    "measurePx": 513,
+    "factor": 1.88603
+   },
+   "t1_arrival.png": {
+    "firstFigureFactor": 1.18519,
+    "fit": 1.02909,
+    "measurePx": 529,
+    "factor": 1.15251
+   },
+   "t1_windup.png": {
+    "firstFigureFactor": 1.01873,
+    "fit": 1.03573,
+    "measurePx": 525,
+    "factor": 0.98315
+   },
+   "t1_strike.png": {
+    "firstFigureFactor": 1.17749,
+    "fit": 0.99343,
+    "measurePx": 548,
+    "factor": 1.18615
+   },
+   "t1_recovery.png": {
+    "firstFigureFactor": 1.03817,
+    "fit": 0.99868,
+    "measurePx": 545,
+    "factor": 1.04008
+   },
+   "t1_hitdeath.png": {
+    "firstFigureFactor": 1.63363,
+    "fit": 1.05075,
+    "measurePx": 518,
+    "factor": 1.55556
+   }
+  },
+  "fillRule": "a key of `fills` is cut from the figure at its own place on ANOTHER take of its sheet than the one its row of `sheets` (the regular's rows) stands under: own.json, `fills`, says which take and why. That take is cut ONCE by the regular's cut-keys.py, its scale figure made as wide as the regular's own measure (`measurePx`), with NO fit: `firstFigureFactor` is that take's factor of that cut and `factor` the key's own in keys/index.json, and they are one number. The key stays out of its sheet's fit. Made by make.py, never typed.",
+  "fills": {
+   "move-4": {
+    "take": "t3_move.png",
+    "measurePx": 544,
+    "firstFigureFactor": 1.9639,
+    "factor": 1.9639
+   }
+  },
+  "keepRule": "a key of `keeps` keeps the FIRST cut of its own figure on its sheet's take: the cut by the regular's own measure (`measurePx`) with NO fit, while the other keys of the sheet are cut a second time by the sheet's ONE factor: own.json, `keeps`, says which key and why. `firstFigureFactor` is the sheet's factor of the first cut and `factor` the key's own in keys/index.json, and they are one number. The sheet's fit is taken with the key, as the first cut has it. Made by make.py, never typed.",
+  "keeps": {
+   "windup-3": {
+    "take": "t1_windup.png",
+    "measurePx": 544,
+    "firstFigureFactor": 1.01873,
+    "factor": 1.01873
+   }
+  },
+  "againRule": "a key of `again` is ANOTHER key of its sheet laid a second time: own.json, `again`, says which key and why. Its picture in keys/ is that key's, byte for byte, and its row of keys/index.json is that key's row. The sheet's fit is taken with the key's own figure, as the first cut has it. Made by make.py, never typed.",
+  "again": {
+   "arrival-2": {
+    "key": "arrival-3"
+   }
+  }
+ }
+}

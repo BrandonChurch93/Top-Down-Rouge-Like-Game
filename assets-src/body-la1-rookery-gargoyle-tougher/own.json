@@ -1,0 +1,46 @@
+{
+ "note": "What make-prompts.py and make.py read. `approved`: the tougher form's approved figure, cut off its approved sheet by make-prompts.py (passed-in/). `clips`: the name a take is asked under, and the regular's sheet it redraws figure for figure. `canvas`: the regular's sheet whose size every made picture has (make-prompts.py, THE CANVAS: read off that file, typed nowhere). `sheets`: the regular's sheet, and the take of this form that stands for it; a sheet enters here only when its take lies in original/. `heightWithin`: how far a key's paint may part from the regular's key in height. `fills`: a key that is cut from ANOTHER take of its sheet than the one `sheets` names: the key, the take in original/ it is cut from (the figure at the key's own place on that take) and the regular's sheet (`of`); that take is cut by the regular's own measure with no fit, the key stays out of its sheet's fit, and `why` names the ruling and the fault that stays open. `keeps`: a key that keeps the FIRST cut of its own figure on its sheet's take, by the regular's own measure with no fit, while its sisters are cut by the sheet's one factor: the key and the regular's sheet (`of`). `again`: a key that is ANOTHER key of its sheet laid a second time: the key and that other key (`key`). The sheet's fit is moved by neither, and each `why` names the ruling, what was measured before it was written here, and the fault that stays open. `floor`: the land's floor picture of the plan's second gate.",
+ "approved": {
+  "key": "EN8-3",
+  "cut": "passed-in/EN8-3-cut.png",
+  "sheet": "references/approved/Dusk Knight - Approved - EN8 - Stronger tier of Borderland Keep regulars 6 to 10 - 1672x941.png"
+ },
+ "clips": {
+  "move": "t2_move.png",
+  "arrival": "t1_arrival.png",
+  "windup": "t1_windup.png",
+  "strike": "t1_strike.png",
+  "recovery": "t1_recovery.png",
+  "hitdeath": "t1_hitdeath.png"
+ },
+ "canvas": "t1_recovery.png",
+ "sheets": {
+  "t2_move.png": "t1_move.png",
+  "t1_arrival.png": "t1_arrival.png",
+  "t1_windup.png": "t1_windup.png",
+  "t1_strike.png": "t1_strike.png",
+  "t1_recovery.png": "t1_recovery.png",
+  "t1_hitdeath.png": "t1_hitdeath.png"
+ },
+ "fills": {
+  "move-4": {
+   "take": "t3_move.png",
+   "of": "t2_move.png",
+   "why": "The lead's ruling of Dec 15, 2026, 3:13 AM MT (bod330a (3)): on the fourth figure of t1_move.png the regular's cutter does not find the body (0.797 under its line of 0.80), so the key is filled from the fourth figure of t3_move.png, where it finds it (0.8644). THE FAULT, open: beside its five sisters the key reads 4.6 percent larger (RECKONED BY A PROBE in scratch, Dec 15, 2026, 3:42 AM MT, read on no key as it lies and no measure of the game: at one measure the bodies of t3_move.png stand 0.98606 of those of t1_move.png, and 0.98606 times 544 over 513 is 1.0456), and the fourth figure of no take of this clip stood by the look."
+  }
+ },
+ "keeps": {
+  "windup-3": {
+   "of": "t1_windup.png",
+   "why": "The lead's rulings of Dec 15, 2026, 4:41 AM and 5:02 AM MT (bod331a (1), bod332a): cut by its sheet's one factor, the fourth figure of t1_windup.png stands 6.9 percent less tall than the regular's key, outside the line of 0.05, which is not moved. So the key keeps the first cut of that same figure, by the regular's own measure with no fit, where it stands 3.6 percent less tall (printed by a probe in scratch at all three gates, Dec 15, 2026, 5:01 AM MT: pair 49.9, floor 74.7, height -0.0364; the measure is make.py's run with the plan's tool, in gates.json). THE FAULT, open: beside its two sisters the key reads 3.6 percent larger (RECKONED, read on no key as it lies and no measure of the game: the factor of its first cut over the factor of its sheet, 1.01873 over 0.98315, both in keys.json)."
+  }
+ },
+ "again": {
+  "arrival-2": {
+   "key": "arrival-3",
+   "why": "The lead's ruling of Dec 15, 2026, 4:41 AM MT (bod331a (1)): the third figure of t1_arrival.png does not clear the plan's first gate (28.5 under its line of 34.6, which is not moved). So the key is the passed key arrival-3 laid a second time (printed by a probe in scratch at all three gates against the regular's arrival-2, Dec 15, 2026, 5:01 AM MT: pair 52.4, floor 78.0, height -0.0356; the measure is make.py's run with the plan's tool, in gates.json). THE FAULT, open: the arrival shows two poses on its three keys and the braking pose is not shown; against the regular's key the pose differs (the plan's tool notes it: outline 38.3), and the pair's figure stands as high as it does for that."
+  }
+ },
+ "heightWithin": 0.05,
+ "floor": "references/approved/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png"
+}

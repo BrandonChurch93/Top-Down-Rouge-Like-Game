@@ -43,9 +43,9 @@ interface Look { kind: string; look: string; form: string; picture?: number; set
 interface Part { part: string; pack: string; size: { px: number; L: number }; anchor: number[]; frames: Frame[]; looks: Look[] }
 interface Gate { pairGreyPct: number; floorSepPct: number; taller: number; sha256: string; regularSha256: string; passes: boolean }
 interface Gates { lines: { pairGreyPct: number; floorSepPct: number; heightWithin: number }; keys: Record<string, Gate> }
-interface Own { heightWithin: number; sheets: Record<string, string>; approved: { key: string; cut: string } }
+interface Own { heightWithin: number; sheets: Record<string, string>; fills?: Record<string, { take: string; of: string }>; keeps?: Record<string, { of: string }>; again?: Record<string, { key: string }>; approved: { key: string; cut: string } }
 interface Ask { prompt: string; model: string; passedIn: string[] }
-interface Keys { reference: { key: string }; sheets: Record<string, string[]>; size: { sheets: Record<string, { firstFigureFactor: number; fit: number; factor: number }> } }
+interface Keys { reference: { key: string }; sheets: Record<string, string[]>; size: { sheets: Record<string, { firstFigureFactor: number; fit: number; factor: number }>; fills?: Record<string, { take: string; firstFigureFactor: number; factor: number }>; keeps?: Record<string, { take: string; firstFigureFactor: number; factor: number }>; again?: Record<string, { key: string }> } }
 const json = <T>(rel: string): T => JSON.parse(readFileSync(join(ROOT, rel), 'utf8')) as T;
 const sha256 = (rel: string): string => createHash('sha256').update(readFileSync(join(ROOT, rel))).digest('hex');
 /** The picture's size and the height of its paint. */
@@ -286,8 +286,38 @@ describe.each(REGULARS)('%s: its tougher form', (regular) => {
     expect(Object.keys(own().sheets).sort()).toEqual(Object.keys(theirs.sheets).sort());
     expect(Object.entries(mine.sheets)).toEqual(Object.entries(theirs.sheets).map(([sheet, names]) => [own().sheets[sheet], names]));
     expect(mine.reference.key).toBe(own().approved.key);
-    const kept = new Set(Object.values(own().sheets).map((s) => `original/${s}`));
+    // A FILL (own.json, `fills`; the lead's ruling of Dec 15, 2026, 3:13 AM MT, bod330a (3), and floor reader 9's word of
+    // Dec 15, 2026, 3:56 AM MT, said here in my words and not quoted): a key that is cut from ANOTHER take of its sheet
+    // than the one `sheets` names. The takes the frames come from are exactly those of `sheets` and of `fills`; a take of
+    // `fills` is the source of the frame of its own key and of no other. A body whose own.json carries no `fills` is
+    // asked what it was asked before this was turned. TWO FOLDERS, ONE NAME: `take` is this form's take, in this
+    // folder's original/; `of` is the regular's sheet, read in the regular's keys.json. No take is told by `of`.
+    const fills = Object.entries(own().fills ?? {});
+    const kept = new Set([...Object.values(own().sheets), ...fills.map(([, fill]) => fill.take)].map((s) => `original/${s}`));
     expect(new Set(part().frames.map((f) => f.from))).toEqual(kept);
+    for (const [key, fill] of fills) {
+      expect(theirs.sheets[fill.of] ?? [], `${key}: the regular's sheet ${fill.of}`).toContain(key);
+      const filled = fills.filter(([, other]) => other.take === fill.take).map(([name]) => name).sort();
+      expect(part().frames.filter((f) => f.from === `original/${fill.take}`).map((f) => f.name).sort(), `original/${fill.take}`).toEqual(filled);
+    }
+    // A KEY LAID A SECOND TIME (own.json, `again`; the lead's rulings of Dec 15, 2026, 4:41 AM and 5:02 AM MT, bod331a (1)
+    // and bod332a, said here in my words and not quoted): a key that is ANOTHER key of its sheet, laid a second time. The
+    // two are two keys of ONE sheet of the regular; the other is cut from its own figure with its sheet (no key of `fills`,
+    // `keeps` or `again`); this key's picture is the other's, byte for byte, and its row of the index is the other's row;
+    // and the maker's record (keys.json, `size`, `again`) names them key for key. No line of a gate is asked less of such
+    // a key: the cases of the gates read it as they read every key. A body whose own.json carries no `again` is asked
+    // nothing here.
+    const again = own().again ?? {};
+    const rows = json<{ keys: Record<string, unknown> }>(join(dir, 'keys', 'index.json')).keys;
+    expect(mine.size.again ?? {}).toEqual(Object.fromEntries(Object.entries(again).map(([key, row]) => [key, { key: row.key }])));
+    for (const [key, row] of Object.entries(again)) {
+      expect(row.key, key).not.toBe(key);
+      expect(Object.values(theirs.sheets).find((names) => names.includes(key)) ?? [], `${key}: the regular's sheet`).toContain(row.key);
+      expect([...Object.keys(own().fills ?? {}), ...Object.keys(own().keeps ?? {}), ...Object.keys(again)], key).not.toContain(row.key);
+      expect(sha256(join(dir, 'keys', `${key}.png`)), key).toBe(sha256(join(dir, 'keys', `${row.key}.png`)));
+      expect(rows[row.key], row.key).toBeDefined();
+      expect(rows[key], key).toEqual(rows[row.key]);
+    }
   });
 
   it('RED CONTROL: holds each sheet to ONE factor, the first figure\'s over the sheet\'s fit, and no sheet is fitted by more than the line of the height', () => {
@@ -295,15 +325,47 @@ describe.each(REGULARS)('%s: its tougher form', (regular) => {
     interface Index { keys: Record<string, { sheet: string; factor: number; sheetFactor?: number }> }
     const index = json<Index>(join(dir, 'keys', 'index.json')).keys;
     expect(Object.keys(mine.size.sheets).sort()).toEqual(Object.keys(mine.sheets).sort());
+    const keeps = own().keeps ?? {};
     for (const [sheet, row] of Object.entries(mine.size.sheets)) {
       // A key the regular cuts to the height of another key (keys.json, `toHeightOf`) carries two factors in the index:
       // `factor`, the product, and `sheetFactor`, its sheet's own (the regular's cut-keys.py). The sheet's ONE factor is
       // the second. A key with no `sheetFactor` is asked what it was asked before this line was turned: its `factor`.
-      const factors = new Set(Object.values(index).filter((k) => k.sheet === `original/${sheet}`).map((k) => k.sheetFactor ?? k.factor));
+      // A key that keeps its first cut (own.json, `keeps`) is no key of its sheet's ONE factor: it is asked below, by its name.
+      const factors = new Set(Object.entries(index).filter(([key, k]) => k.sheet === `original/${sheet}` && !(key in keeps)).map(([, k]) => k.sheetFactor ?? k.factor));
       expect([...factors], sheet).toEqual([row.factor]);
       expect(Math.abs(row.factor - row.firstFigureFactor / row.fit) / row.factor, sheet).toBeLessThan(0.005);
       // a fit far from one would say the take is no redraw of the regular's sheet at all: that is a new take, not a scale
       expect(Math.abs(row.fit - 1), sheet).toBeLessThanOrEqual(2 * own().heightWithin);
+    }
+    // A FILL (own.json, `fills`; floor reader 9's term of Dec 15, 2026, 4:12 AM MT, said here in my words and not quoted):
+    // the take a key is filled from is cut ONCE, by the regular's own measure, with no fit, and has no row above; so no
+    // line above asks that key's factor. It is asked here: the maker's record (keys.json, `size`, `fills`) names the fills
+    // of own.json, key for key and take for take; the key's row of the index names that take and carries the record's
+    // factor; and that factor is the take's own of its one cut, fitted by nothing. A body with no fills is asked nothing.
+    const fills = own().fills ?? {}, sized = mine.size.fills ?? {};
+    expect(Object.keys(sized).sort()).toEqual(Object.keys(fills).sort());
+    for (const [key, row] of Object.entries(sized)) {
+      expect(row.take, key).toBe(fills[key]?.take);
+      expect(index[key]?.sheet, key).toBe(`original/${row.take}`);
+      expect(index[key]?.sheetFactor ?? index[key]?.factor, key).toBe(row.factor);
+      expect(row.factor, key).toBe(row.firstFigureFactor);
+    }
+    // A KEY THAT KEEPS ITS FIRST CUT (own.json, `keeps`; the lead's rulings of Dec 15, 2026, 4:41 AM and 5:02 AM MT,
+    // bod331a (1) and bod332a, said here in my words and not quoted): the key keeps the first cut of its own figure, by the
+    // regular's own measure with no fit, while its sisters are cut by the sheet's ONE factor; so the line above leaves
+    // it out of that sheet's factors, and it is asked here: the maker's record (keys.json, `size`, `keeps`) names the
+    // keys of own.json, key for key, each with this form's take of the regular's sheet own.json names; the key's row
+    // of the index names that take and carries the record's factor; and that factor is the first figure's own of that
+    // sheet, fitted by nothing. A body with no `keeps` is asked nothing.
+    const kept = mine.size.keeps ?? {};
+    expect(Object.keys(kept).sort()).toEqual(Object.keys(keeps).sort());
+    for (const [key, row] of Object.entries(kept)) {
+      const take = own().sheets[keeps[key]?.of ?? 'no sheet'] ?? 'no take';
+      expect(row.take, key).toBe(take);
+      expect(index[key]?.sheet, key).toBe(`original/${take}`);
+      expect(index[key]?.sheetFactor ?? index[key]?.factor, key).toBe(row.factor);
+      expect(row.factor, key).toBe(row.firstFigureFactor);
+      expect(row.firstFigureFactor, key).toBe(mine.size.sheets[take]?.firstFigureFactor);
     }
     // the control: the first figure's own factor is NOT the sheet's on every sheet (were it, this test would hold nothing)
     expect(Object.values(mine.size.sheets).some((row) => row.factor !== row.firstFigureFactor)).toBe(true);
