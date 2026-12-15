@@ -27,6 +27,10 @@
 //      a note of a stand-in.
 //   4. level_up.137: every counter of the carried files stands on the pill, with no note of a stand-in, and is
 //      composed with it in every window.
+//      SINCE (row O3968, the sample mapper's own FIND 7; Dec 15, 2026): "with it" is held by the counter's OWN
+//      WORDS. The items of a compose bear no element's name, so the walk looks for the words the composer says
+//      of the counter and asks a pill under their middle. Before, a file's pills were only counted against its
+//      counters (no fewer), and in the files that lay other pills another pill could make up for the counter's.
 //   5. THE KIT'S RULE of a picture drawn soft (the lead's ruling of Dec 5, 2026, 5:03 AM MT, as
 //      pipeline/art/ui_kit.trim.mjs carries it): the pill and the icon are drawn larger than cut nowhere.
 //      THE CLAUSE THAT FAILED UNTIL KIT 178 (an expected fail, counted in tests/tools/skips.list.ts): "the frame
@@ -92,6 +96,10 @@ interface Place { family: Family; file: string; piece: string; row: string; how:
 /** What a carried file itself says, before any composing. */
 interface Said { family: Family; file: string; frames: number; counters: { part: string | undefined; note: string }[]; mounts: number; notes: { part: string; note: string }[]; art: boolean }
 interface Walk { places: Place[]; said: Said[]; lost: string[] }
+/** Row O3968: the counters whose own words stand over no laid pill, a line a counter, as the walk finds them. */
+const BARE: string[] = [];
+/** The middle of the box `b` lies in the box `a`. */
+const holdsMiddle = (a: Rect, b: Rect): boolean => { const [x, y] = [b.x + b.width / 2, b.y + b.height / 2]; return x >= a.x && x <= a.x + a.width && y >= a.y && y <= a.y + a.height; };
 
 /** The width and height a PNG says of itself (its first chunk). */
 function sizeOfPng(path: URL): [number, number] {
@@ -115,6 +123,7 @@ function scaleOf(register: KitRegister, piece: Piece, rect: Rect): { scale: numb
 function walk(): Walk {
   const register: KitRegister = COMMITTED;
   const out: Walk = { places: [], said: [], lost: [] };
+  BARE.length = 0;
   const all: Held[] = layoutsOf(HAND);
   for (const held of all) {
     const family = held.file.shape as Family;
@@ -135,6 +144,13 @@ function walk(): Walk {
       well: (piece: Piece, rect: Rect): Rect => wellOf(register, piece, rect),
       iconWidth: (piece: Piece, h: number): number => iconWidth(register, piece, h),
     }).items;
+    // Row O3968: the counter's words as the composer says them (src/ui/compose.ts: `options.words(el.text_key, el.vars)`), and the pill under them.
+    for (const el of els.filter((el) => el.text_key === COUNTER)) {
+      const said = words(COUNTER, el.vars);
+      const word = items.find((item) => item.kind === 'text' && item.text === said);
+      const under = word === undefined ? undefined : items.find((item) => item.kind !== 'text' && item.piece?.part === PILL && holdsMiddle(item.rect, word.rect));
+      if (under === undefined) BARE.push(`${held.name}: the counter "${said}" ${word === undefined ? 'is not among the composed words' : 'stands over no laid pill'}`);
+    }
     for (const item of items) {
       const beside = item.kind === 'text' ? item.icon : undefined;
       const piece = beside?.piece ?? (item.kind === 'text' ? undefined : item.piece);
@@ -219,6 +235,8 @@ describe(`the look sample, ${LINES}: the frame of a card of the hand, the counte
       }
     }
     expect(faults).toEqual([]);
+    // THE ASK (row O3968): the pill is laid under the counter's own words, in every file; no other pill makes up for it.
+    expect(BARE).toEqual([]);
   }, WALK_MS);
 
   /** The places of a piece drawn over a scale (larger than it is cut, where none is named), a line a window. */
