@@ -159,6 +159,14 @@ describe('the Great Barrel\'s burst: its life, its pieces, the player\'s setting
     expect(glow(half, KEGS.flamePale)).toBeCloseTo(glow(full, KEGS.flamePale) * 0.5, 9);
     expect(glow(zero, KEGS.flameWarm)).toBe(0);
     expect(glow(zero, KEGS.flamePale)).toBe(0);
+    // UNDER FLASHING REDUCED THE WARM FLASH IS DIMMED TOO (row O4189; kegs.test.ts asks it of the keg's blast: the reduced share of the brightness): its spark and its warm glow are laid; at half each is half
+    const redFull = sinkOf(0, 'reduced'), redHalf = sinkOf(0, 'reduced');
+    greatBurst(redFull.sink, kegs, burstOf(7, 3));
+    greatBurst(redHalf.sink, kegs, burstOf(7, 3, { bright: 0.5 }));
+    expect(sparks(redFull.pics)[0]!.alpha).toBeGreaterThan(0);
+    expect(sparks(redHalf.pics)[0]!.alpha).toBeCloseTo(sparks(redFull.pics)[0]!.alpha * 0.5, 9);
+    expect(glow(redFull, KEGS.flameWarm)).toBeGreaterThan(0);
+    expect(glow(redHalf, KEGS.flameWarm)).toBeCloseTo(glow(redFull, KEGS.flameWarm) * 0.5, 9);
   });
 });
 
