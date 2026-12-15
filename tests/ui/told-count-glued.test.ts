@@ -94,7 +94,7 @@ describe('the count of a text\'s lines is the count of the words as the record h
     expect(told!.map(plain)).toEqual([plain(said)]);
   });
 
-  it('the name of the case, composed in that room: the painter is told the one line with its last two words paired, no wider than its room, and draws it at its own size', () => {
+  it('the name of the case, composed in that room: the painter is told the one line, a no-break space standing in it, no wider than its room, and draws it at its own size', () => {
     const room = nameRoom();
     const said = nameOf(CASE);
     const word = composedName(room, said);
@@ -113,9 +113,10 @@ describe('the count of a text\'s lines is the count of the words as the record h
     const { el, file } = nameRoom();
     const measure = lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em)!;
     const word = composedName({ el, file }, nameOf(CASE));
+    const names = catalogueNames();
     const more: string[] = [], wide: string[] = [], fewer: string[] = [];
     let seen = 0;
-    for (const said of catalogueNames()) {
+    for (const said of names) {
       const fallen = linesFallen(el, file, said), told = linesTold(el, file, said), drawn = linesDrawn(el, file, said);
       if (fallen === null || told === null || drawn === null) continue;
       seen += 1;
@@ -128,6 +129,7 @@ describe('the count of a text\'s lines is the count of the words as the record h
     }
     console.log(`told-count-glued: ${seen} names of the catalogue in the room of ${SCREEN}/${MOMENT}_${SHAPE}; ${fewer.length} told on fewer lines than their plain words fall on: ${fewer.join('; ')}`);
     expect(seen).toBeGreaterThan(0);
+    expect(seen, `${names.length - seen} of the ${names.length} names walked are left by the leave`).toBe(names.length);
     expect(fewer).toContain(nameOf(CASE));
     expect(more).toEqual([]);
     expect(wide).toEqual([]);
