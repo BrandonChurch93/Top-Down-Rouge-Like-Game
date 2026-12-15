@@ -149,8 +149,10 @@ describe('across, a word the composer marks stands by its ink', () => {
   it('a word whose first or last letter the face\'s table does not tell stands by its letters', () => {
     const untold = String.fromCodePoint(0x4e00);
     expect(wordInk(`${untold}${WORD}`, SIZES[0]!, WEIGHT)).toBeNull();
-    for (const size of SIZES) {
-      const item = word(size, SPACINGS[1]!, { text: `${untold}${WORD}` });
+    // THE LAST LETTER AS WELL (row O4221): the case's name says first or last, and the made letter stood first alone.
+    expect(wordInk(`${WORD}${untold}`, SIZES[0]!, WEIGHT)).toBeNull();
+    for (const text of [`${untold}${WORD}`, `${WORD}${untold}`]) for (const size of SIZES) {
+      const item = word(size, SPACINGS[1]!, { text });
       const { letters: wide, spacing } = lettersOf(item);
       const at = paint.wordSpot(item, item.text, wide, spacing, boxOf(item), 1, true, false);
       expect(Math.abs(at.x + wide / HALF - (BOX.x + BOX.width / HALF))).toBeLessThanOrEqual(HALF_PX + HAIR_PX);
