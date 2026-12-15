@@ -8,6 +8,72 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 14, 2026, 11:12 PM MT, THE KEYS PROOF OF THE CAMP LOOTER'S TOUGHER FORM: commit c5b2913c at origin; ONE PROOF IN TWO PARTS; no key touched, no take; THE THREE FILES STAND RED ON THE HEAD BY NAME
+
+What I ran is said as MEASURED with its hour; what I read in another's line is STATED; what nobody read is UNKNOWN.
+
+### What the commit holds
+
+Commit c5b2913c6cc90bd96347db34dc4a615614bde7e4 over 73de9492c8740ff8180dc90cd5dab8473fa103ab (made 11:07 PM, pushed 11:10:44 PM to `agent/world-bodies-o1607`; tree 87def6fe3ef419b6ac5dd9021229a2ac85d187df; three paths, all new, all in `assets-src/body-la1-camp-looter-tougher/proof/`), by the lead's bod324a (2), (3) and bod325a:
+
+- `keys-proof.py`, 197 lines: the text that makes the two parts. It reads the baked keys of both forms as each part's `part.json` names them and the judge's floors; it reads the kit's limit of bytes by its name (`assets-src/body-common/sheet.py` l.124) and removes a sheet over it and stops; no git, no network.
+- Part 1 of 2, the palest place of land 1's painted floor, 3390x2709, 2,201,138 B; part 2 of 2, the darkest place, 3390x2709, 2,243,768 B. Each: the 23 keys, a clip a block, the regular's keys over the tougher form's, at the size of the game and enlarged two times beside it.
+- No key touched, nothing under `src`, no take, no row of `ASSETS.md` (it holds no rows for proof pictures).
+
+### MEASURED (Dec 14, 2026)
+
+- 11:03 PM: the text laid into the tree by cp (the text of the fourth trial); then run once in the tree: exit 0, two sheets.
+- The check after: three files in the folder and no other; each sheet byte for byte (cmp) the sheet of the fourth trial, the one floor reader 9 and I had looked at whole; each under the kit's limit of 3,000,000 B.
+- The tree of the commit is the tree reckoned beforehand, by me and, from origin with the three blobs, by floor reader 9.
+- The trailer check before the push: `0c73d9b7..HEAD`, 104 commits, each with the trailer once and as its last line.
+- NOT RUN on the commit: every ride, the type check, the whole `npm test`, the build. STATED by one search: no test reads a `.py` or a `.jpg` of a part's proof folder.
+
+### The four trials (scratch, in no tree)
+
+1. 6692x2454 a sheet, 4,776,175 B and 4,779,645 B: the bands wider than the place the judge found, the words too small.
+2. 4500x3968, 5,755,624 B and 5,831,123 B: the two faults of the page cured; too large for a reader's viewer, which did not open it; my forecast of its height was short.
+3. 3390x2709, 3,606,644 B and 3,627,549 B: opens whole; OVER the kit's limit, which I had not read before the three trials.
+4. 3390x2709, 2,201,138 B and 2,243,768 B: saved without the finer colour grid; the sheets of the commit.
+
+### What a fresh eye would fault (kit/FAULTS.md), STATED, my look; open for the look sample, no look is called finished
+
+1. The words over a block are small beside the legend.
+2. One thing reads as another, at the edge: on the dark grass the tougher form's black cloth reads by its edge, its grey head and its pale hem, less strongly than the regular.
+3. The two hit keys are a small crouch, little apart from idle at the size of the game.
+4. In the first strike key the leg goes to the left while the head faces right.
+5. Not visible at this size, and so not judged by this proof: the open eye of death-3 and of hit-1, the brown under the arm of strike-1 (the faults of the takes, as the entry below names them).
+
+### PICKS
+
+- Two parts and not one file: taken by the lead's bod325a (1); by its (5) two parts are right from here on wherever one file of both floors would pass the limit.
+- The save without the finer colour grid, so that each part stays under the limit: said in the commit's message and in NO line of the text (the text's save, l.188, carries the quality and no word of the grid).
+- The page's framing (a key's cell, the feet's line, the enlarging, the gaps, two columns, the width of a band, the bound of pixels a sheet): each named in `keys-proof.py`.
+
+### RED ON THE HEAD, unturned by this commit (MEASURED once on the lay of T, on no commit; the lead's bod305b: no bar)
+
+- `tests/world/sheets/passed.test.ts`: 1 failed | 2 passed. `tests/world/sheets/held.test.ts`: 1 failed | 2 passed. `tests/world/bodies/outline-judge.test.ts`: 3 failed | 22 passed. By case and cause in the messages of 73de9492 and c5b2913c: the pack of land 1 and the judge's record are older than the sources of the regular Gargoyle Hound and the regular Siege Sapper. The cure is the sheets builder's one pack and the judge, later (bod305b (4)).
+
+### Slips of mine in this stretch and the one before
+
+- The message of T (dcda5714) says five lines of three `make.py`; true is three lines of two. A commit is not mended; it is said here.
+- A note line and a clock read stood in the call of the commit of T; a clock read shared a call with a note line twice more (10:08 PM, 10:57 PM); a note and a clock read went as two calls in one block (11:02 PM); two picture reads went in one block.
+- One unnamed python call (a print of one figure).
+- An attachment's name typed before it was read, twice (the second: the paper of the lay, typed with one `.txt` more than the file has).
+- A file said to be weighed that was reckoned; a time written into a note without a clock read.
+- A wide print of two scratch scripts.
+- The tree's status not read after the cuts of the second trial until K1 asked.
+- Three wrong line numbers typed in a mail (10:45 PM), corrected by the next (10:46 PM).
+- The paper of the lay and its mail said the text's head names the pick of the colour grid; it does not. Corrected by mail (10:57 PM) and, on floor reader 9's word, in the message before the commit.
+- A line of the machine after the commit (it stopped background processes the call left running; I had started none): told to K1, who took it as no stop; what was stopped is UNKNOWN.
+
+### NOT DONE
+
+- The merge of main into the head (the lead's bod304a: not now).
+- No round, no pack; the look sample of the tougher Camp Looter; the cure of the three red files (not mine).
+- NOT RUN: the whole `npm test`; the build; any ride or type check on c5b2913c.
+
+NEXT: the Rookery Gargoyle's tougher form (the lead's bod300a (6), bod324a (5)).
+
 ## Dec 14, 2026, 10:00 PM MT, THE CAMP LOOTER'S TOUGHER FORM, PAINTED: commits 74 to 78 at origin; T0 (red first) and T (the cure) local; THE SIX STAND APART BY THE PART; THREE FILES RED ON THE HEAD BY NAME, NONE BY T
 
 What I ran is said as MEASURED with its hour; what I read in another's line is STATED; what nobody read is UNKNOWN.
