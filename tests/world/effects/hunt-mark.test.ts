@@ -15,7 +15,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
-import { paintNumbers } from '../../../src/world/marks/numbers';
+import { dangerPalette, paintNumbers } from '../../../src/world/marks/numbers';
 import { widths } from '../../../src/world/marks/paint';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { weaponLines } from '../../../src/world/effects/index';
@@ -63,6 +63,8 @@ const DARK = widths(paintNumbers(undefined, undefined), undefined, false, undefi
 const WIDE = DARK * MARK.wideInDarks, CORE = DARK * MARK.coreInDarks;
 const TURN = Math.PI * 2;
 const strongest = (l: Laid): number => Math.max(0, ...l.parts.map((p) => p.alpha));
+// the game's three danger palettes, by their words (game-plan/GAME-PLAN-settings.md l.43; the table's rows l.197 to l.199), as hunt.test.ts l.96 names them (row O4097)
+const PALETTES = ['default', 'red_green', 'blue_yellow'];
 
 describe('the Wild Hunt\'s mark: a ring of four arcs at the marked foe\'s feet, on the rules\' word', () => {
   it('the word is the rules\' own', () => {
@@ -186,7 +188,13 @@ describe('the Wild Hunt\'s mark: a ring of four arcs at the marked foe\'s feet, 
 
   it('where its ticks cannot be told it stands whole and fades by nothing; with no size it lays nothing', () => {
     for (const over of [{ until: undefined }, { stateSince: undefined }] as Partial<WorldItem>[]) for (const p of lay(mark(over), UNTIL - 2).parts) expect(p.alpha).toBe(CAP);
+    // and it IS laid there (row O4097): the loop above rides on nothing where no part is laid
+    for (const over of [{ until: undefined }, { stateSince: undefined }] as Partial<WorldItem>[]) expect(lay(mark(over), UNTIL - 2).parts.length).toBeGreaterThan(0);
     for (const p of lay(mark(), undefined).parts) expect(p.alpha).toBe(CAP);
+    // WITH NO TICK AT ALL (row O4097): the line above hands `lay` no tick and so takes its default (FROM + 10); here the sink itself says none, at an item whose told tick would stand in its fade
+    const none = lay(mark(), UNTIL - 2, { now: undefined } as unknown as Partial<WorldSink>);
+    expect(none.parts.length).toBeGreaterThan(0);
+    for (const p of none.parts) expect(p.alpha).toBe(CAP);
     for (const size of [0, -1, Number.NaN]) expect(lay(mark({ size })).parts, String(size)).toEqual([]);
   });
 
@@ -195,14 +203,22 @@ describe('the Wild Hunt\'s mark: a ring of four arcs at the marked foe\'s feet, 
     for (const word of ['on', 'reduced', 'off']) expect(lay(mark(), FROM + 10, { flashing: word } as Partial<WorldSink>), word).toEqual(whole);
     const at = (brightness: number): Part[] => { const s = sink(FROM + 10); huntMark(() => ({ blood: true, brightness }), CAP)(mark(), s.sink); return s.laid.parts; };
     expect(at(1)).toEqual(whole.parts);
+    // every part is still laid at half (row O4097): the line below rides on nothing where none is
+    expect(at(0.5).length).toBe(whole.parts.length);
     at(0.5).forEach((p, i) => expect(p.alpha).toBeCloseTo(whole.parts[i]!.alpha / 2, 9));
     expect(at(0)).toEqual([]);
   });
 
   it('no colour set recolours it (the lead, Dec 9, 2026, 7:56 AM MT: "no weapon is recoloured by a colour set"): the same two colours under every mark palette the sink can say', () => {
     const own = lay(mark()).parts.map((p) => p.colour);
-    for (const markPalette of ['default', 'deuteranopia', 'protanopia', 'tritanopia', 'high_contrast']) expect(lay(mark(), FROM + 10, { markPalette } as unknown as Partial<WorldSink>).parts.map((p) => p.colour), markPalette).toEqual(own);
+    for (const markPalette of PALETTES) expect(lay(mark(), FROM + 10, { markPalette } as unknown as Partial<WorldSink>).parts.map((p) => p.colour), markPalette).toEqual(own);
     expect(FALCON_CUT.violet).not.toBe(MARK.pale);
+  });
+
+  it('NOT THE DANGER COLOUR (game-plan/BALANCE-weapons.md l.1212, weapon_mark_colour_rule: no weapon effect uses the enemy danger mark colour or its dark outer border): under each of the three palettes no part of it is in a colour of any of the three', () => {
+    // the palettes by the marks' own reader, as hunt.test.ts l.303 reads them (row O4097)
+    const danger = PALETTES.flatMap((name) => { const p = dangerPalette(name); return [p.rim, p.core, p.fill, p.bright]; });
+    for (const markPalette of PALETTES) for (const p of lay(mark(), FROM + 10, { markPalette } as unknown as Partial<WorldSink>).parts) expect(danger, markPalette).not.toContain(p.colour);
   });
 
   it('it stands still and reads the tick of the rules alone: the same item at the same tick lays the same twice, and the foe\'s place alone moves it', () => {

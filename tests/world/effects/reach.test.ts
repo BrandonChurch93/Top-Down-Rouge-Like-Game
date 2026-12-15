@@ -268,6 +268,24 @@ describe("the Greatsword's reach: the rules' own wedge, filled, for the item the
     for (const s of l) expect([s.x, s.y]).toEqual([WEDGE.x, WEDGE.y]);
     expect(stacked(l)).toBeCloseTo(REACH.alpha, 12);
   });
+  it('the round AS THE RULES GIVE IT, a rounding short of the half turn, is the whole round too: no soft side, no wedge of ground left bare (row O2983)', () => {
+    // src/sim/weapons/greatsword.ts l.89 to l.92: lo = facing, hi = facing + TURN, dir = (lo + hi) / 2, halfAngle = (hi - lo) / 2
+    const facing = (3 * Math.PI) / 4;
+    const hi = facing + Math.PI * 2;
+    const half = (hi - facing) / 2;
+    // the premise, or this test proves nothing: at this facing the rules' half angle falls short of the half turn
+    expect(half).toBeLessThan(Math.PI);
+    const l = run(greatswordReach(lightLeft), item({ ...WEDGE, angle: (facing + hi) / 2, arc: half, state: REACH_STATE }), 103).shapes;
+    expect(l.length).toBe(REACH.layers);
+    for (const s of l) expect(s.p0).toBe(Math.PI);
+    for (const s of l) expect([s.x, s.y]).toEqual([WEDGE.x, WEDGE.y]);
+    expect(new Set(l.map((s) => s.rot)).size).toBe(1);
+    expect(stacked(l)).toBeCloseTo(REACH.alpha, 12);
+    // and a wedge that IS short of the round, by more than a rounding, keeps its two soft sides
+    const wide = run(greatswordReach(lightLeft), item({ ...WEDGE, arc: Math.PI - REACH.softRad, state: REACH_STATE }), 103).shapes;
+    for (const s of wide) expect(s.p0).toBeLessThan(Math.PI);
+    expect(new Set(wide.map((s) => s.rot)).size).toBe(REACH.layers);
+  });
   it("is the cut's own pale steel: no red in it (blue over green over red), one colour, no rim", () => {
     const l = run(greatswordReach(lightLeft), item({ ...WEDGE, state: REACH_STATE }), 103).shapes;
     expect(new Set(l.map((s) => s.colour))).toEqual(new Set([REACH.colour]));

@@ -1,0 +1,440 @@
+{
+ "madeBy": "assets-src/fx-knife/line_end_sheet.py; never typed by hand",
+ "row": "O2569",
+ "seed": 20261202,
+ "window": [
+  1920,
+  1080
+ ],
+ "the tree, STATED by the one who ran it": "87037cff0a174c968d732bfa550865072fafd609",
+ "theKnifeFollowed": 212,
+ "theShareOfTheTickTheStillsAreDrawnAt": 1,
+ "atTheShare0, the first three sets by their sums": {
+  "afterAndBeforeOneListOfSums": true,
+  "stills": 4,
+  "noneTheSameAsAfterOn": [
+   "keys-wide-t14539-knife-a3-bare.png"
+  ],
+  "md5OfAfterMd5": "b7007a992582b36c8b45f29e1aafef0c",
+  "md5OfBeforeMd5": "b7007a992582b36c8b45f29e1aafef0c",
+  "md5OfNoneMd5": "2b7f9fd621360a5c044795688079d569"
+ },
+ "how": {
+  "seen": 9,
+  "roomPx": 3,
+  "cutL": 1.3,
+  "headL": 0.75,
+  "times": 4
+ },
+ "byName": {
+  "shot_flight_height_L": 0.38,
+  "shot_settle_L": 0.5,
+  "shot_rim_dark_L": 0.031,
+  "shot_rim_bright_L": 0.021,
+  "shot_shadow_w_share": 1,
+  "shot_shadow_h_share": 0.5,
+  "shot_shadow_feather_L": 0.02,
+  "theFrame": {
+   "w": 49,
+   "h": 10,
+   "wL": 0.500266,
+   "hL": 0.097977
+  },
+  "theLaidLengthL": 0.5,
+  "theLeadL": 0.250133
+ },
+ "sets": {
+  "before": {
+   "14539": "6a94e770e99a493aff4d8241df476d17",
+   "14540": "6051b4294beda7d6639773efb145f5b7",
+   "14541": "e3583c8242c69f4d85f22b05128b387c",
+   "14542": "48837cd9594c8de2b50265c6743347d6"
+  },
+  "after": {
+   "14539": "6a94e770e99a493aff4d8241df476d17",
+   "14540": "6051b4294beda7d6639773efb145f5b7",
+   "14541": "00e3c1ed13e6296adcd1c85f3b1a929f",
+   "14542": "48837cd9594c8de2b50265c6743347d6"
+  },
+  "none": {
+   "14539": "e10c36c6c529c0188088b1271448b41c",
+   "14540": "6e2e65077429e6b32864096d1f08a563",
+   "14541": "57e10c4250f4ee4f172d84caf6188786",
+   "14542": "48837cd9594c8de2b50265c6743347d6"
+  }
+ },
+ "ticks": [
+  {
+   "tick": 14539,
+   "missilesListed": 3,
+   "before against after, px that differ": 0,
+   "before against none, px that differ": 1888,
+   "after against none, px that differ": 1888,
+   "pxPerL": 64,
+   "theTwoLinesPx": 4,
+   "knives": [
+    {
+     "id": 212,
+     "wayDeg": 4.08,
+     "flownL": 13.931615484923194,
+     "groundPx": [
+      1391.81,
+      657.92
+     ],
+     "wasPx": [
+      1323.39,
+      653.05
+     ],
+     "stepPx": 68.59,
+     "reckoned, STATED": {
+      "leftPx": 137.17,
+      "leadPx": 16.01,
+      "holdDuePx": 0.0
+     },
+     "lineEndPx": [
+      1528.63,
+      667.68
+     ],
+     "before": {
+      "pxOfPaintInTheBand": 478,
+      "farthestPaintBeyondTheLinesEndPx": -117.96,
+      "farthestPaintAheadOfTheGroundPlacePx": 19.21
+     },
+     "after": {
+      "pxOfPaintInTheBand": 478,
+      "farthestPaintBeyondTheLinesEndPx": -117.96,
+      "farthestPaintAheadOfTheGroundPlacePx": 19.21
+     },
+     "movedBackPx": 0.0
+    },
+    {
+     "id": 213,
+     "wayDeg": 19.08,
+     "flownL": 14.385647386987975,
+     "groundPx": [
+      1372.55,
+      895.45
+     ],
+     "wasPx": [
+      1305.62,
+      872.3
+     ],
+     "stepPx": 70.82,
+     "reckoned, STATED": {
+      "leftPx": 141.64,
+      "leadPx": 16.01,
+      "holdDuePx": 0.0
+     },
+     "lineEndPx": [
+      1506.42,
+      941.74
+     ],
+     "before": {
+      "pxOfPaintInTheBand": 479,
+      "farthestPaintBeyondTheLinesEndPx": -123.66,
+      "farthestPaintAheadOfTheGroundPlacePx": 17.98
+     },
+     "after": {
+      "pxOfPaintInTheBand": 479,
+      "farthestPaintBeyondTheLinesEndPx": -123.66,
+      "farthestPaintAheadOfTheGroundPlacePx": 17.98
+     },
+     "movedBackPx": 0.0
+    },
+    {
+     "id": 214,
+     "wayDeg": 34.08,
+     "flownL": 14.013757101287563,
+     "groundPx": [
+      1245.3,
+      1097.06
+     ],
+     "wasPx": [
+      1188.16,
+      1058.4
+     ],
+     "stepPx": 68.99,
+     "reckoned, STATED": {
+      "leftPx": 137.98,
+      "leadPx": 16.01,
+      "holdDuePx": 0.0
+     },
+     "lineEndPx": [
+      1359.59,
+      1174.37
+     ],
+     "notMeasured": "its band runs past the window"
+    }
+   ],
+   "knivesReckoned": 3,
+   "holdsDue": 0
+  },
+  {
+   "tick": 14540,
+   "missilesListed": 3,
+   "before against after, px that differ": 0,
+   "before against none, px that differ": 1364,
+   "after against none, px that differ": 1364,
+   "pxPerL": 64,
+   "theTwoLinesPx": 4,
+   "knives": [
+    {
+     "id": 212,
+     "wayDeg": 4.08,
+     "flownL": 15.003278214532669,
+     "groundPx": [
+      1460.22,
+      664.35
+     ],
+     "wasPx": [
+      1391.81,
+      659.47
+     ],
+     "stepPx": 68.59,
+     "reckoned, STATED": {
+      "leftPx": 68.59,
+      "leadPx": 16.01,
+      "holdDuePx": 0.0
+     },
+     "lineEndPx": [
+      1528.63,
+      669.23
+     ],
+     "before": {
+      "pxOfPaintInTheBand": 478,
+      "farthestPaintBeyondTheLinesEndPx": -50.74,
+      "farthestPaintAheadOfTheGroundPlacePx": 17.84
+     },
+     "after": {
+      "pxOfPaintInTheBand": 478,
+      "farthestPaintBeyondTheLinesEndPx": -50.74,
+      "farthestPaintAheadOfTheGroundPlacePx": 17.84
+     },
+     "movedBackPx": 0.0
+    },
+    {
+     "id": 213,
+     "wayDeg": 19.08,
+     "flownL": 15.49223564752551,
+     "groundPx": [
+      1439.48,
+      920.14
+     ],
+     "wasPx": [
+      1372.55,
+      896.99
+     ],
+     "stepPx": 70.82,
+     "reckoned, STATED": {
+      "leftPx": 70.82,
+      "leadPx": 16.01,
+      "holdDuePx": 0.0
+     },
+     "lineEndPx": [
+      1506.42,
+      943.29
+     ],
+     "before": {
+      "pxOfPaintInTheBand": 485,
+      "farthestPaintBeyondTheLinesEndPx": -51.73,
+      "farthestPaintAheadOfTheGroundPlacePx": 19.09
+     },
+     "after": {
+      "pxOfPaintInTheBand": 485,
+      "farthestPaintBeyondTheLinesEndPx": -51.73,
+      "farthestPaintAheadOfTheGroundPlacePx": 19.09
+     },
+     "movedBackPx": 0.0
+    },
+    {
+     "id": 214,
+     "wayDeg": 34.08,
+     "flownL": 15.091738416771221,
+     "groundPx": [
+      1302.45,
+      1137.26
+     ],
+     "wasPx": [
+      1245.3,
+      1098.61
+     ],
+     "stepPx": 68.99,
+     "reckoned, STATED": {
+      "leftPx": 68.99,
+      "leadPx": 16.01,
+      "holdDuePx": 0.0
+     },
+     "lineEndPx": [
+      1359.59,
+      1175.92
+     ],
+     "notMeasured": "its band runs past the window"
+    }
+   ],
+   "knivesReckoned": 3,
+   "holdsDue": 0
+  },
+  {
+   "tick": 14541,
+   "missilesListed": 3,
+   "before against after, px that differ": 1118,
+   "before against none, px that differ": 1361,
+   "after against none, px that differ": 1369,
+   "pxPerL": 64,
+   "theTwoLinesPx": 4,
+   "knives": [
+    {
+     "id": 212,
+     "wayDeg": 4.08,
+     "flownL": 15.949940944142146,
+     "groundPx": [
+      1520.65,
+      670.18
+     ],
+     "wasPx": [
+      1460.22,
+      665.87
+     ],
+     "stepPx": 60.59,
+     "reckoned, STATED": {
+      "leftPx": 8.0,
+      "leadPx": 16.01,
+      "holdDuePx": 8.01,
+      "theHoldIsSeenOverThisShareOfTheTick": 0.1322
+     },
+     "lineEndPx": [
+      1528.63,
+      670.75
+     ],
+     "before": {
+      "pxOfPaintInTheBand": 478,
+      "farthestPaintBeyondTheLinesEndPx": 10.35,
+      "farthestPaintAheadOfTheGroundPlacePx": 18.35
+     },
+     "after": {
+      "pxOfPaintInTheBand": 407,
+      "farthestPaintBeyondTheLinesEndPx": 3.37,
+      "farthestPaintAheadOfTheGroundPlacePx": 11.37
+     },
+     "movedBackPx": 6.98
+    },
+    {
+     "id": 213,
+     "wayDeg": 19.08,
+     "flownL": 16.473823908063046,
+     "groundPx": [
+      1498.85,
+      942.2
+     ],
+     "wasPx": [
+      1439.48,
+      921.66
+     ],
+     "stepPx": 62.82,
+     "reckoned, STATED": {
+      "leftPx": 8.0,
+      "leadPx": 16.01,
+      "holdDuePx": 8.01,
+      "theHoldIsSeenOverThisShareOfTheTick": 0.1275
+     },
+     "lineEndPx": [
+      1506.42,
+      944.81
+     ],
+     "before": {
+      "pxOfPaintInTheBand": 484,
+      "farthestPaintBeyondTheLinesEndPx": 10.72,
+      "farthestPaintAheadOfTheGroundPlacePx": 18.72
+     },
+     "after": {
+      "pxOfPaintInTheBand": 398,
+      "farthestPaintBeyondTheLinesEndPx": 2.18,
+      "farthestPaintAheadOfTheGroundPlacePx": 10.18
+     },
+     "movedBackPx": 8.54
+    },
+    {
+     "id": 214,
+     "wayDeg": 34.08,
+     "flownL": 16.04471973225488,
+     "groundPx": [
+      1352.96,
+      1172.96
+     ],
+     "wasPx": [
+      1302.45,
+      1138.78
+     ],
+     "stepPx": 60.99,
+     "reckoned, STATED": {
+      "leftPx": 8.0,
+      "leadPx": 16.01,
+      "holdDuePx": 8.01,
+      "theHoldIsSeenOverThisShareOfTheTick": 0.1313
+     },
+     "lineEndPx": [
+      1359.59,
+      1177.44
+     ],
+     "notMeasured": "its band runs past the window"
+    }
+   ],
+   "knivesReckoned": 3,
+   "holdsDue": 3
+  },
+  {
+   "tick": 14542,
+   "missilesListed": 0,
+   "before against after, px that differ": 0,
+   "before against none, px that differ": 0,
+   "after against none, px that differ": 0,
+   "pxPerL": 64,
+   "theTwoLinesPx": 4,
+   "knives": [],
+   "knivesReckoned": 0,
+   "holdsDue": 0
+  }
+ ],
+ "theCut": {
+  "file": "Dusk Knight - The Runners knife held at its lines end before and after at the end of each tick the computer a working look a cut of page 2 the band of tick 14541 - 1612x570.png",
+  "bytes": 74996,
+  "px": [
+   1612,
+   570
+  ],
+  "md5": "6e12417f847db2c1310671618a02871a",
+  "ofPage": 2,
+  "boxOfThePagePx": [
+   0,
+   2358,
+   1612,
+   2928
+  ],
+  "tick": 14541
+ },
+ "sheet": [
+  {
+   "file": "Dusk Knight - The Runners knife held at its lines end before and after at the end of each tick the computer a working look page 1 of 2 - 1500x2385.jpg",
+   "bytes": 1079614,
+   "px": [
+    1500,
+    2385
+   ],
+   "md5": "c6d702ad53ebc05c582f5b8af0d9dfb5"
+  },
+  {
+   "file": "Dusk Knight - The Runners knife held at its lines end before and after at the end of each tick the computer a working look page 2 of 2 - 1612x2938.jpg",
+   "bytes": 1414730,
+   "px": [
+    1612,
+    2938
+   ],
+   "md5": "fedbf6f975bdb49fed1b9d5c9e9b29bf"
+  }
+ ],
+ "theControlTicks": 1,
+ "ticksBeforeIsNotAfter": 1,
+ "theTickOfTheFarthestHold": 14541,
+ "theHoldIsSeenOverThisShareOfThatTick, STATED": 0.1322,
+ "faults": "LOOKED AT by the painter on the two pages of the first run (the same stills; that run stopped before its cut). One thing reads as another: at the window size the knife is a pale sliver inside a heavy pink and dark outline, and the hold, some seven pixels, is not told from BEFORE without the enlarged page. Parts pass through each other: AFTER the two lines about the figure still lie over the dark edge line at the end of the lane by their own breadth; only the piece itself stops at the end. Visible seam or edge: enlarged, the outline is stepped in hard pixels. Flat or plastic material: the shadow is a faint grey smudge. Motion that stutters or floats, flicker or pop: UNKNOWN, these are stills; the piece holds while its shadow goes on for a small part of one tick and is gone on the next, which a film alone can show."
+}

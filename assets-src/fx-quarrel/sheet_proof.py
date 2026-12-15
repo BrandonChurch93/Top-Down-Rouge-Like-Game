@@ -376,13 +376,13 @@ def main():
                 full = np.zeros(fl.shape[:2], bool)
                 full[by:by + pc.shape[0], bx:bx + pc.shape[1]] = pc
                 contour = np.argwhere(full & ~ndimage.binary_erosion(full))
-                # the gauge is an EDGE's: of the missile and its two lines, not of the tail, which the rule fades to nothing (BALANCE-feel.md l.201: with the tail in, the 10th percentile read 1.0 to 1.2 on every floor, Dec 5)
+                # the gauge is an EDGE's: of the missile and its two lines, not of the tail, which the rule fades to nothing (BALANCE-feel.md l.202: with the tail in, the 10th percentile read 1.0 to 1.2 on every floor, Dec 5)
                 ux, uy = np.cos(s['way']), np.sin(s['way'])
                 along = (contour[:, 1] + 0.5 - s['drawnPx'][0]) * ux + (contour[:, 0] + 0.5 - s['drawnPx'][1]) * uy
                 back = (setting('shot_body_max_len_L') * QUARREL_LEN / 2 + setting('shot_rim_dark_L') + setting('shot_rim_bright_L')) * px + 1
                 contour = contour[along >= -back]
                 gg = gauge(fl, bare, contour)
-                # a shot's edge is its TWO lines, the dark outside and the bright just inside it (l.200): on a dark floor the dark line is the floor's own depth and the bright one carries the shot, and it lies farther in than a body's gauge looks (2 px). Both are said: within 2 px, and within the two lines' own width
+                # a shot's edge is its TWO lines, the dark outside and the bright just inside it (l.201): on a dark floor the dark line is the floor's own depth and the bright one carries the shot, and it lies farther in than a body's gauge looks (2 px). Both are said: within 2 px, and within the two lines' own width
                 lines = int(np.ceil((setting('shot_rim_dark_L') + setting('shot_rim_bright_L')) * px))
                 g2 = gauge(fl, bare, contour, lines)
                 ring = ndimage.binary_dilation(full, iterations=8) & ~full

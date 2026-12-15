@@ -23,10 +23,13 @@ import type { SettingName } from '../../../data/index';
 import { proseNumber, settingNumber, settingNumbers } from '../../../data/index';
 import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
 import type { CapRowName, InputBody, ReplayFile, Sim, State } from '../../../sim/index';
+import { capRow } from '../../../core/window';
+import type { CapRow } from '../../../core/window';
+import { capRule } from '../../../scenes/test/plan';
 import { createLevelScene } from '../../../scenes/level/index';
 import { CHANNEL_WHOLE, GROUND_SHAPE_LOOKS, ITEM_KINDS, SHAPE_KEPT_S, deathBurstTicks, groundShownAt, isNeutralHazard, shapeCases } from '../../../scenes/level/kinds';
-import { isGround, isShot } from '../../../scenes/level/footprint';
-import { hazardsOf, inMark, markOver } from '../../../scenes/level/in-mark';
+import { isGround, isShot, laneOf, lineEndOf, printedOf } from '../../../scenes/level/footprint';
+import { hazardsOf, inHazardItem, inMark, markOver } from '../../../scenes/level/in-mark';
 import type { DrawItem } from '../../../scenes/level/kinds';
 import { LANDS } from '../../floors/index';
 import { GROUND_LAYER, setInMarkDim } from '../../../scenes/level/view';
@@ -46,7 +49,7 @@ import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLi
 import { guardSpark, hitSpark, steelDeath, BIG, BIG_FORMS } from '../steel';
 import type { BigWords } from '../steel';
 import { bigDeathSprayWith } from '../index';
-import { MUTATION_BLIGHT, MUTATION_FIRE, MUTATION_HOLY, MUTATION_STORM, WINGS, flashOf, rotBurst, trailFire, wingsOf } from '../mutations';
+import { MUTATION_BLIGHT, MUTATION_FIRE, MUTATION_HOLY, MUTATION_STORM, WINGS, WING_LIGHT, flashOf, rotBurst, trailFire, wingsOf } from '../mutations';
 import { SWING, greatswordCut, lightAt } from '../greatsword';
 import { FLARE_DROPPED, flareLaid } from '../flare';
 import { installRider } from '../../rider/index';
@@ -55,7 +58,12 @@ import type { SparkFoe, SparkWords } from './sparks';
 import { WING_ROOTED as WING_ROOTED_FRAMES, wingOffer, wingRooted } from './wings';
 import { censerDrift as censerDriftPainter } from './drift';
 import { busiestOf } from './busiest';
+import { crowdAbout } from './crowd';
+import type { CrowdNow } from './crowd';
 import { toTheStep } from './steps';
+import { whiteAt, whiteShareOf } from './white';
+import { foesOf, hitsAs, HIT_STATES, nextLone } from './hits';
+import type { FoeDrawn, HitStand, HitState, HitsWord } from './hits';
 import type { StepEvents } from './busiest';
 import type { DriftCurl, DriftOffer } from './drift';
 import riderRigOfWing from '../../rider/rig.json';
@@ -595,8 +603,29 @@ function watchPops(st: State): void {
  * of the rules' missiles while it rode, read after each step and never written: the tick each hazard the scene lists as
  * a shot (isShot) first stood live, the body of the data that loosed it (the rules' `ownerId`, the body of that id on that
  * tick) and its disk's radius. `shotsBegun` hands them to a search of still.mjs (--shotscan).
+ * AND WHERE ITS LINE ENDS (the keeper's row O2569, for the sheet of the knife held at its line's end): `last`, the last
+ * tick it stood live, and as they stand on that tick `laneL`, the length of its printed line, and `leftL`, how far
+ * along its way the line's end lies beyond its head (lineLeft, by the scene's own reading: footprint.ts, printedOf,
+ * laneOf, lineEndOf): a search says by them which missile's line a wall cut short and on which tick it ends.
  */
-type ShotSeen = { id: number; tick: number; body: string; r: number };
+type ShotSeen = { id: number; tick: number; body: string; r: number; last: number; laneL: number | null; leftL: number | null };
+/**
+ * A live missile's printed line on this tick, read and never written: its length in L and how far along the missile's
+ * way (the step from the place it was to the place it is, as the scene reads an item's `angle`) the line's end lies
+ * beyond the place it is. null: no printed line that is a lane, or (for `leftL`) a step of no length.
+ */
+function lineLeft(h: State['hazards'][number]): { laneL: number | null; leftL: number | null } {
+  const told = printedOf(h);
+  const lane = told !== null ? laneOf(told.shape) : null;
+  if (lane === null) return { laneL: null, leftL: null };
+  const laneL = Math.hypot(lane.x1 - lane.x0, lane.y1 - lane.y0);
+  if (h.shape.kind !== 'capsule') return { laneL, leftL: null };
+  const stepX = h.shape.x1 - h.shape.x0, stepY = h.shape.y1 - h.shape.y0;
+  if (stepX === 0 && stepY === 0) return { laneL, leftL: null };
+  const way = Math.atan2(stepY, stepX);
+  const end = lineEndOf(h, way);
+  return { laneL, leftL: end ? (end.x - h.shape.x1) * Math.cos(way) + (end.y - h.shape.y1) * Math.sin(way) : null };
+}
 const shotsSeen = new Map<number, ShotSeen>();
 let shotsWatchedAt = -1;
 function watchShots(st: State): void {
@@ -604,10 +633,13 @@ function watchShots(st: State): void {
   if (now < shotsWatchedAt) shotsSeen.clear();
   shotsWatchedAt = now;
   for (const h of st.hazards) {
-    if (h.phase !== 'live' || shotsSeen.has(h.id) || !isShot(h)) continue;
+    if (h.phase !== 'live' || !isShot(h)) continue;
+    // one seen before: its last live tick and its line as they stand on this tick (row O2569), and no more
+    const seen = shotsSeen.get(h.id);
+    if (seen) { seen.last = now; Object.assign(seen, lineLeft(h)); continue; }
     const owner = (h as unknown as { ownerId?: number }).ownerId;
     const body = owner === undefined ? '' : String(st.enemies.find((e) => e.id === owner)?.body ?? '');
-    shotsSeen.set(h.id, { id: h.id, tick: now, body, r: h.shape.kind === 'capsule' ? h.shape.r : 0 });
+    shotsSeen.set(h.id, { id: h.id, tick: now, body, r: h.shape.kind === 'capsule' ? h.shape.r : 0, last: now, ...lineLeft(h) });
   }
 }
 /**
@@ -907,6 +939,12 @@ let wingWay: { paint: number; light: number; shape: 'game' | 'offer'; paintAlone
 const wingOfferPainter = wingOffer(frameInfo, effects, settingNumber('rider_body_radius_L'));
 /** What the sheet's offer of the light begun at the wing last laid (dev/wings.ts, wingRooted; `wingsRooted` below): its root on the ground in L and its longest feather. */
 let wingRootedSaid: { x: number; y: number; reach: number } | null = null;
+/**
+ * THE STAND-IN FOR THE SCENE'S WORDS OF THE WING SWEEP (`wingsTold` below): what the page read on the first picture a sweep's box was drawn in, by the
+ * box's id and the sweep's tick: the box as the scene listed it there, his facing as drawn and his way on the ground of that picture, and that picture's tick.
+ */
+const wingToldAt = new Map<string, { x: number; y: number; x2: number; y2: number; facing: 1 | -1; angle: number; tick: number; since: number }>();
+let wingToldGame: WorldPainter | null | undefined;
 /** A sink that lays the paint and the added light each at a share of what its painter lays. */
 function wingSink(sink: WorldSink, paint: number, light: number): WorldSink {
   if (paint === 1 && light === 1) return sink;
@@ -1403,7 +1441,10 @@ function dimmedNew(sink: WorldSink): { sink: WorldSink; flush: () => void } {
  * `reduced` (how `reduced`: what that painter itself does with the word, all else at the player's own), or `off` (how `off`: the same of that word; the
  * search between reduced and off, the lead's (4) of Dec 11, 2026, 1:12 PM MT), or by nothing (how `mute`), or, a body, as if no
  * hit had just landed on it (how `noflash`: the bits FLAG.flash and FLAG.hitTint taken off a copy of its item). The run with a kind calmed set beside the run
- * without tells whose paint a count was. The state, the scene's list and the player's setting are not touched; no painter's file is.
+ * without tells whose paint a count was.
+ * A body may also be painted with the white of its hit at a share of itself (how `white@<share>`, ./white.ts: the search of the lead's fx187 of Dec 13,
+ * 2026; a body of a capped form, and every body under reduced and off, as it is).
+ * The state, the scene's list and the player's setting are not touched; no painter's file is.
  */
 const kindsCalm = new Map<string, string>();
 const CALM_HOWS: readonly string[] = ['reduced', 'off', 'mute', 'noflash'];
@@ -1418,7 +1459,9 @@ function calmListed(): number {
     if (!how) continue;
     const game = lookFor(it.kind, it.look, it.form);
     if (!game || calmPainters.has(game)) continue;
+    const white = whiteShareOf(how);
     const calm: WorldPainter = how === 'mute' ? () => undefined
+      : white !== null ? sayingAs(game, whiteAt(game, white))
       : how === 'noflash' ? sayingAs(game, (item, sink) => game({ ...item, flags: item.flags & ~(FLAG.flash | FLAG.hitTint) }, sink))
         : how === 'off' ? sayingAs(game, (item, sink) => game(item, saidOff(sink)))
           : sayingAs(game, (item, sink) => game(item, unlit(sink)));
@@ -1428,6 +1471,13 @@ function calmListed(): number {
   }
   return wrapped;
 }
+/**
+ * For a sheet alone (`hitsShownAs`; ./hits.ts): the word the foes' painters are laid by, asked at each call, and the game's own painter under each painter the
+ * page has wrapped for it. Until the page is asked, no painter is wrapped.
+ */
+let hitsWord: HitsWord = { state: 'game', share: 1 };
+let hitsStand: HitStand | undefined;
+const hitsGameOf = new WeakMap<WorldPainter, WorldPainter>();
 /**
  * For a sheet alone (`stonesNoCorner`): the Rune Stone is painted as if the scene told no word of its last corner (`arc` below 0 on the item it is handed: "not
  * told", src/contracts/world.ts at `shape`, T55 as kit/REQUESTS.md R228 restates it; 0 is nought there and lays no trace), by the game's own line of weaponLines;
@@ -1674,6 +1724,15 @@ const effectsDev = {
     for (const look of STATUS_LOOKS) unregister(STATUS_KIND as WorldKind, look, ANY);
   },
   set(blood: boolean, brightnessPct: number, quality?: string): { blood: boolean; brightness: number; dust?: number } { setEffects(blood, brightnessPct, quality); return effects(); },
+  /**
+   * THE CAP ROW OF A WINDOW (the stills tool's word `--caprow window`): the row the window rule gives it (src/core/window.ts, capRow: LR515,
+   * point (i)), with the rule's number as the game reads it (src/app/core.ts, capRow: src/scenes/test/plan.ts, capRule). `win`: the window in
+   * device pixels, its device scale and whether it is a touch window, as the plan lays it (src/scenes/test/plan-values.json, windows). The
+   * rule reads no name and no inset: the tool hands in none and the call fills the two with none. It reads no run and keeps nothing.
+   */
+  capRowOf(win: { width: number; height: number; deviceScale: number; touch: boolean }): CapRow {
+    return capRow({ name: null, insets: { top: 0, right: 0, bottom: 0, left: 0 }, ...win }, capRule);
+  },
   /**
    * `fieldAspect`: the width over the height of the window whose field the rules play in (where enemies enter
    * and leave); absent: this window's own. One run shown in several windows is played in one field, as the
@@ -3655,14 +3714,67 @@ const effectsDev = {
     dimWay.share = share; dimWay.raise = raise;
     installEffects(); reRing(); return { looks: [...shapesDim], share, raise };
   },
-  /** The kinds to calm and how, as `kind:how` (calmListed above; how: reduced, off, mute, noflash). Said once, before the stretch is drawn: a run is of one saying. */
+  /** The kinds to calm and how, as `kind:how` (calmListed above; how: reduced, off, mute, noflash, white@<share>). Said once, before the stretch is drawn: a run is of one saying. */
   calmKinds(list: string[]): string[] {
     for (const word of list) {
       const [kind, how] = word.split(':');
-      if (!kind || !how || !CALM_HOWS.includes(how)) throw new Error(`effects dev: calmKinds wants kind:how, how one of ${CALM_HOWS.join(', ')}; got ${word}`);
+      if (!kind || !how || (!CALM_HOWS.includes(how) && whiteShareOf(how) === null)) throw new Error(`effects dev: calmKinds wants kind:how, how one of ${CALM_HOWS.join(', ')} or white@<share>; got ${word}`);
       kindsCalm.set(kind, how);
     }
     return [...kindsCalm].map(([k, h]) => `${k}:${h}`);
+  },
+  /**
+   * FOR A SHEET OF A HIT FOE IN ITS STATES (./hits.ts; the lead's fx187 of Dec 13, 2026, 11:03 AM MT, (4)(d)): from now the foes are laid by the state named
+   * (`game`: as the game lays them; `none`: as if not just hit; `share`: the white of the hit at `share` of itself), asked at each call of their painters, so
+   * one step is cut in every state. The game's own painters of the foes listed for the picture LAST DRAWN are wrapped where they are not yet: call it after a
+   * `show` of the step, then draw. Not in a run that calms the foes (calmKinds): the two would wrap one painter twice. The state, the scene's list and the
+   * player's setting are not touched; no painter's file is.
+   */
+  hitsShownAs(state: string, share = 1): HitsWord {
+    if (kindsCalm.has('enemy')) throw new Error('effects dev: hitsShownAs wants a run that calms no enemy (calmKinds)');
+    if (!(HIT_STATES as readonly string[]).includes(state) || !(share > 0 && share <= 1)) throw new Error(`effects dev: hitsShownAs wants a state of ${HIT_STATES.join(', ')} and a share over 0 and up to 1; got ${state}, ${share}`);
+    hitsWord = { state: state as HitState, share, ...(hitsStand ? { stand: hitsStand } : {}) };
+    for (const it of (scene as unknown as { model: { out: WorldItem[] } }).model.out) {
+      if (it.kind !== 'enemy') continue;
+      const game = lookFor(it.kind, it.look, it.form);
+      if (!game || hitsGameOf.has(game)) continue;
+      const laid = sayingAs(game, hitsAs(game, () => hitsWord));
+      hitsGameOf.set(laid, game);
+      register(it.kind, it.look, it.form, laid);
+    }
+    return hitsWord;
+  },
+  /**
+   * A STAND-IN BODY FOR ONE PANEL OF THAT SHEET, NOT THE RULES (the lead's fx188 of Dec 13, 2026, 11:17 AM MT: "If no stored ride brings a captain to a hit, do
+   * not ride a new one for it: lay him by your tool word, say so on the sheet in plain words, and name the panel as laid by a tool"): from the next
+   * `hitsShownAs` on, the foe of the id `id` is laid by the game's own painter of the body `look` as `form`, handed a copy of the foe's item with that look and
+   * form, the size `sizeL` (the caller's, read from a ride that holds that body) and the hit's bit on. The rules' state and the scene's list are not touched:
+   * no such body stands there, its bar and its mark are the foe's own. `id` 0: no stand-in.
+   */
+  hitStandAt(id: number, look: string, form: string, sizeL: number): { id: number; look: string; form: string; sizeL: number } | null {
+    if (!(id > 0)) { hitsStand = undefined; return null; }
+    const listed = lookFor('enemy', look, form);
+    if (!listed) throw new Error(`effects dev: hitStandAt: the register holds no painter of ${look} as ${form}`);
+    if (!(sizeL > 0)) throw new Error('effects dev: hitStandAt wants a size over 0');
+    hitsStand = { id, paint: hitsGameOf.get(listed) ?? listed, shown: (item) => ({ ...item, look, form, size: sizeL, flags: item.flags | FLAG.flash }) };
+    return { id, look, form, sizeL };
+  },
+  /**
+   * The foes of the picture LAST DRAWN, for that sheet's search (./hits.ts, foesOf: the scene's own list, read): each with where it stands in that picture by
+   * the scene's own camera and shake (pointsDrawn), its radius in px, the hit's bit, and how many other foes stand within `nearL` L of it. Read only.
+   */
+  foesDrawn(nearL: number): { tick: number; pxPerL: number; foes: (FoeDrawn & { px: number; py: number; rPx: number })[] } {
+    const model = (scene as unknown as { model: { out: WorldItem[]; camera: { w: number; h: number } } }).model;
+    const k = Math.max(width / model.camera.w, height / model.camera.h);
+    const foes = foesOf(model.out, nearL);
+    const at = effectsDev.pointsDrawn(foes.map((f) => ({ x: f.x, y: f.y })));
+    return { tick: need().state.clock.tick, pxPerL: k, foes: foes.map((f, i) => ({ ...f, px: at[i]!.px, py: at[i]!.py, rPx: f.size * k })) };
+  },
+  /** Of the picture LAST DRAWN, the lone foe at a hit to cut next (./hits.ts, nextLone), with its place in the picture, or null. Read only. */
+  loneHitDrawn(nearL: number, want: Record<string, number>, taken: Record<string, string[]>): (FoeDrawn & { px: number; py: number; rPx: number }) | null {
+    const seen = effectsDev.foesDrawn(nearL);
+    const lone = nextLone(seen.foes, want, taken);
+    return lone === null ? null : seen.foes.find((f) => f.id === lone.id) ?? null;
   },
   muteShapes(looks: string[]): string[] { shapesMuted.clear(); for (const l of looks) shapesMuted.add(l); installEffects(); reRing(); return [...shapesMuted]; },
   /** The Rune Stone painted as with no word of its last corner (a control of a measure; `stonesCornerOff` above). */
@@ -3693,6 +3805,17 @@ const effectsDev = {
    * the app hands them (src/scenes/level/view.ts, setReduceMotion, setFlashing; null: the setting's start).
    */
   sceneMotion(reduce: boolean, flashing: string | null): { reduce: boolean; flashing: string | null } { scene.setReduceMotion(reduce); if (!scene.setFlashing) throw new Error('This scene takes no word of flashing'); scene.setFlashing(flashing); return { reduce, flashing }; },
+  /**
+   * For a measure alone (the lead's scene238 (3) of Dec 13, 2026, 4:06 AM MT): the player's Screen shake handed to the scene as the setting writes it
+   * (src/scenes/level/view.ts, setScreenShake: a percent of the setting's range; 0: the whole shake out; null: the setting's start). The scene throws on a
+   * percent outside its range. Nothing of the state changes.
+   */
+  sceneShake(pct: number | null): number | null { if (!scene.setScreenShake) throw new Error('This scene takes no Screen shake'); scene.setScreenShake(pct); return pct; },
+  /**
+   * For a measure alone: the shake of the last picture as the scene says it (src/scenes/level/view.ts, shake): its most move in L, and what it moved
+   * and rolled the picture by. Read only.
+   */
+  shakeNow(): { x: number; y: number; roll: number; amplitudeL: number } { return (scene as LevelView).shake(); },
   /**
    * For a sheet alone: the word of the player's `danger_mark_palette` handed to the scene as the app would hand it
    * (src/scenes/level/view.ts, setMarkPalette; null: the setting's start). Nothing of the state changes.
@@ -3885,7 +4008,7 @@ const effectsDev = {
    * is the rules' own of the tick; the knight's picture is laid between his last place and this one, so the
    * two may lie up to a tick's ride apart. Read only.
    */
-  shapesListed(): { look: string; shape: string; sizeL: number; px: number; py: number; p2x: number; p2y: number; endAt?: number; keptUntil?: number; stepL?: number; wayRad?: number; sinceTurnL?: number; heldPx?: number; heldPy?: number; heldEndAt?: number; heldKeptUntil?: number }[] {
+  shapesListed(): { look: string; shape: string; sizeL: number; px: number; py: number; p2x: number; p2y: number; muzzlePx?: number; muzzlePy?: number; endAt?: number; keptUntil?: number; stepL?: number; wayRad?: number; sinceTurnL?: number; heldPx?: number; heldPy?: number; heldEndAt?: number; heldKeptUntil?: number }[] {
     const model = (scene as unknown as { model: { out: WorldItem[]; camera: { x: number; y: number; w: number; h: number } } }).model;
     const cam = model.camera;
     const k = Math.max(width / cam.w, height / cam.h);
@@ -3898,6 +4021,9 @@ const effectsDev = {
     };
     // the second place of the item too (a sector's muzzle where the scene names one, a capsule's far end), and what a kept shape says of its kept time (R94): a sheet's script counts the life as the painter does
     const second = (it: WorldItem): { p2x: number; p2y: number } => { const q = place({ ...it, x: it.x2, y: it.y2 } as WorldItem); return { p2x: q.px, p2y: q.py }; };
+    // where the scene says the muzzle is DRAWN (src/contracts/world.ts, WorldItem.muzzle; row O3849), on the item that carries it: its place in this picture by the same camera
+    // and shake, for a sheet's script that sets the drawn paint of the breath's fall beside it (row O3839). An item without the word says neither key.
+    const muzzled = (it: WorldItem): { muzzlePx?: number; muzzlePy?: number } => { if (!it.muzzle) return {}; const q = place({ ...it, x: it.muzzle.x, y: it.muzzle.y } as WorldItem); return { muzzlePx: q.px, muzzlePy: q.py }; };
     // a flown circle's words as the scene hands them to its painter (src/contracts/world.ts at `shape`): the length of its last step, its way, and how far it
     // has flown since its way last turned (`arc`, T55; 0: not told or nought), so that a sheet's script can set what was drawn beside what the rules said
     const flown = (it: WorldItem): { stepL?: number; wayRad?: number; sinceTurnL?: number } => (it.kind === 'shape' && it.shape === 'circle' && it.size2 > 0 ? { stepL: it.size2, wayRad: it.angle, sinceTurnL: it.arc } : {});
@@ -3909,7 +4035,7 @@ const effectsDev = {
       const q = place(h.item);
       return { heldPx: q.px, heldPy: q.py, heldEndAt: stonesEnd.at, heldKeptUntil: stonesEnd.at + stonesEnd.kept };
     };
-    return model.out.filter((it) => it.kind === 'shape' || it.kind === 'rider').map((it) => ({ look: it.kind === 'rider' ? 'the knight' : it.look, shape: String(it.shape), sizeL: it.size, ...place(it), ...second(it), ...(it.endAt !== undefined ? { endAt: it.endAt } : {}), ...(it.keptUntil !== undefined ? { keptUntil: it.keptUntil } : {}), ...flown(it), ...held(it) }));
+    return model.out.filter((it) => it.kind === 'shape' || it.kind === 'rider').map((it) => ({ look: it.kind === 'rider' ? 'the knight' : it.look, shape: String(it.shape), sizeL: it.size, ...place(it), ...second(it), ...muzzled(it), ...(it.endAt !== undefined ? { endAt: it.endAt } : {}), ...(it.keptUntil !== undefined ? { keptUntil: it.keptUntil } : {}), ...flown(it), ...held(it) }));
   },
   /**
    * FOR THE ONE METHOD OF MEASURING FLASHES (the lead's fx99 of Dec 11, 2026, 12:27 AM MT): the drawn picture read back and brought to blocks of `blockPx`
@@ -4173,6 +4299,39 @@ const effectsDev = {
     });
     return { openShare, wingFrame: WING_ROOTED_FRAMES.wingFrame, horseFrame: WING_ROOTED_FRAMES.horseFrame, root: null, reachL: null, facing: need().state.rider.facing, atReach };
   },
+  /**
+   * THE GAME'S OWN PAINTER OF THE WING SWEEP'S LIGHT ON THE WORDS THE SCENE IS TO TELL, A STAND-IN OF THE PAGE ALONE (row O2121; the lead's fx174 of Dec 13,
+   * 2026, 6:16 AM MT, (1): "(a) with Flashing on the two boxes of the look mutation_holy are listed through their life WHERE THE RULES LAID THEM ON THE SWEEPS
+   * TICK, from the knights place and way of that tick, the same on every picture of that life"; "(b) TWO WORDS MORE on the sweeps boxes in both listings ...:
+   * his facing as drawn and his way on the ground, both of the sweeps tick"; "THE WORDS ARE THE SCENE BUILDERS TO TURN"). Until his head stands the scene lists
+   * a box anew at the knight's place on every step and tells neither word, and the game's painter lays the look as it was built. From here on the page hands the
+   * game's painter each box of the look WITH the two words (`sweepFacing`, `sweepAngle`: the lead's scene242 of 6:45 AM MT) and AT the place of the first picture it was drawn in: read from the state on that picture (his
+   * `facing`; his way forward, frame.ts `wayForward`) and from the item the scene listed there. Nothing of the state or of the scene is touched; nothing of it
+   * is in the game. A STAND-IN: what it shows is read back from the drawn stills by the sheet's script, never from here. Answers what it holds.
+   */
+  wingsTold(): { by: string; wingFrame: string; painter: boolean } {
+    if (wingToldGame === undefined) wingToldGame = lookFor('shape', MUTATION_HOLY, '');
+    const game = wingToldGame;
+    wingToldAt.clear();
+    register('shape', MUTATION_HOLY, ANY, (item, sink) => {
+      if (!game) return;
+      const since = item.stateSince ?? item.endAt;
+      if (item.shape !== 'box' || since === undefined) { game(item, sink); return; }
+      const key = `${item.id}:${since}`;
+      let at = wingToldAt.get(key);
+      if (!at) {
+        const st = need().state, f = wayForward(st);
+        at = { x: item.x, y: item.y, x2: item.x2, y2: item.y2, facing: st.rider.facing < 0 ? -1 : 1, angle: Math.atan2(f.y, f.x), tick: st.clock.tick, since };
+        wingToldAt.set(key, at);
+      }
+      game({ ...item, x: at.x, y: at.y, x2: at.x2, y2: at.y2, sweepFacing: at.facing, sweepAngle: at.angle } as WorldItem, sink);
+    });
+    return { by: 'the dev page: the game\'s own painter of the look on the scene\'s item, with the two words and the place of the first picture the box was drawn in', wingFrame: WING_LIGHT.wingFrame, painter: game !== null };
+  },
+  /** What the stand-in of `wingsTold` holds: each box it has handed on, with the tick of the picture it was first drawn in and the sweep's tick the item names (the two are equal where the place is the sweep's own). */
+  wingsToldSeen(): { key: string; tick: number; since: number; facing: number; angle: number; x: number; y: number; x2: number; y2: number }[] {
+    return [...wingToldAt.entries()].map(([key, at]) => ({ key, ...at }));
+  },
   /** What the offer of `wingsRooted` last laid: its root in px of the drawn window and in L from his place, and the longest feather in L and px; or null. */
   wingsRootedSeen(): { px: number; py: number; dxL: number; dyL: number; reachL: number; reachPx: number; facing: number } | null {
     if (!wingRootedSaid) return null;
@@ -4249,7 +4408,7 @@ const effectsDev = {
    * place of each head and the place it was, in px of the picture, its radius in L and its way. A sheet's script
    * reads the DRAWN shot against these places.
    */
-  shotsListed(): { id: number; groundPx: [number, number]; wasPx: [number, number]; r: number; way: number | null; by: string | null; angle: number; flown: number | null }[] {
+  shotsListed(): { id: number; groundPx: [number, number]; wasPx: [number, number]; lineEndPx?: [number, number]; r: number; way: number | null; by: string | null; angle: number; flown: number | null }[] {
     const model = (scene as unknown as { model: { out: WorldItem[]; camera: { x: number; y: number; w: number; h: number } } }).model;
     const cam = model.camera;
     const k = Math.max(width / cam.w, height / cam.h);
@@ -4264,10 +4423,13 @@ const effectsDev = {
       way: it.x !== it.x2 || it.y !== it.y2 ? Math.atan2(it.y - it.y2, it.x - it.x2) + shake.roll : null,
       // whose missile the scene says it is (WorldItem.by), its way as the scene says it (with the picture's roll) and the way it has flown, in L
       by: it.by ?? null, angle: it.angle + shake.roll, flown: it.flown ?? null,
+      // where the scene says its printed line ends (src/contracts/world.ts, WorldItem.lineEnd; row O3844), on the item that carries it: its place in this
+      // picture by the same camera and shake, for a sheet's script that sets the drawn point of a thrown piece beside it (row O2569). An item without the word says no key.
+      ...(it.lineEnd ? { lineEndPx: place(it.lineEnd.x, it.lineEnd.y) } : {}),
     }));
   },
-  /** The missiles the page saw begin while it rode (watchShots): each one's first live tick, its shooter's body of the data, its disk's radius in L. Read only. */
-  shotsBegun(): { id: number; tick: number; body: string; r: number }[] {
+  /** The missiles the page saw begin while it rode (watchShots): each one's first live tick, its shooter's body of the data, its disk's radius in L; and its last live tick with its printed line's length and what was left of it then (row O2569). Read only. */
+  shotsBegun(): { id: number; tick: number; body: string; r: number; last: number; laneL: number | null; leftL: number | null }[] {
     return [...shotsSeen.values()];
   },
   listed(kind: string): Record<string, number> {
@@ -4480,6 +4642,20 @@ const effectsDev = {
     return out;
   },
   /**
+   * WHO STANDS ABOUT THE KNIGHT ON THIS STEP, for the search of a ride (the stills tool's `--crowd`; ./crowd.ts; the knight painter's row
+   * kp131, Dec 13, 2026): the foes whose middle lies within `reachL` of his, by quarter, and those whose round overlaps his, by the STATE's
+   * own places and radii (his round: `rider_body_radius_L`); the view's zoom as the state holds it; and the enemy danger marks of the
+   * picture LAST SHOWN (the scene's own list, as `inMarkMask` reads it) whose shape holds his ground point. Reads; changes nothing.
+   */
+  crowdNow(reachL: number): CrowdNow {
+    const st = need().state, at = st.rider.pos;
+    const list = (scene as unknown as { model: { out: DrawItem[] } }).model.out;
+    const marks = list.filter((it) => it.kind === 'hazard' && it.line !== true);
+    const crowd = crowdAbout({ x: at.x, y: at.y, r: settingNumber('rider_body_radius_L') }, st.enemies.map((e) => ({ x: e.pos.x, y: e.pos.y, r: e.radius })), reachL);
+    const marksUnder = marks.filter((it) => inHazardItem(it, at.x, at.y)).map((it) => it.look);
+    return { ...crowd, tick: st.clock.tick, viewZoom: st.view.zoom, marksListed: marks.length, marksUnder, inMark: inMark(list.filter((it) => it.kind === 'hazard' || it.kind === 'shot'), at.x, at.y) };
+  },
+  /**
    * Whether a stand-in of `flashHere` stands at this tick. A still of it is drawn at the END of its tick (the
    * share 1), not at its start: the stand-in is laid at the knight's place of this tick under a fresh id, and
    * at the share 0 the scene lays the knight at his LAST place (he is eased from it) while a shape it sees for
@@ -4519,6 +4695,17 @@ const effectsDev = {
       into[key] = (into[key] ?? 0) + 1;
     }
     return { ...(scene as LevelView).counts(), standIns: scene.standIns().length, left: scene.standIns().map((x) => x.id), unpainted, painted };
+  },
+  /**
+   * THE SCENE'S LIST OF THIS STEP, NO PICTURE (the search of `--hits` over many steps of a ride; `foesDrawn`, `loneHitDrawn` and `pointsDrawn` read what it
+   * leaves): the scene's own draw of the state, as `show` calls it, and no more: the picture on the page stays the one drawn last. MEASURED Dec 13, 2026,
+   * 12:33 to 12:39 PM MT (tree 23b5678e…): with `show` at every look, 1,471 looks of the wide window cost 387 s. Gives the tick listed.
+   */
+  listedNow(alpha: number): number {
+    scene.setDiagnostic('none');
+    if (quarrelled) quarrelled.seen = { bodies: [], shots: [] };
+    scene.draw(shownState(), alpha);
+    return need().state.clock.tick;
   },
   png(alpha: number): string {
     effectsDev.show(alpha);

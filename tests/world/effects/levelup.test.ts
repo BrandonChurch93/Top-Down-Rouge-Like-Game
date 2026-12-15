@@ -118,6 +118,9 @@ describe('the ring: a wave of light out from the knight', () => {
       const calmPeak = Math.max(...calm.map(most));
       expect(calmPeak).toBeLessThanOrEqual(LEVEL_UP.ring.calm * peak + 1e-9);
       expect(calmPeak).toBeGreaterThan(0);
+      // IT COMES UP OVER TWO FIFTHS OF ITS RUN (row O4136; levelup.ts, LEVEL_UP.ring.calmRise and calm): until then, wherever the moving form has light, it stands under its share of it; from then on at its share, step for step
+      shares.forEach((s, i) => { if (s < LEVEL_UP.ring.calmRise && most(run[i]!) > 0) expect(most(calm[i]!)).toBeLessThan(LEVEL_UP.ring.calm * most(run[i]!)); });
+      shares.forEach((s, i) => { if (s >= LEVEL_UP.ring.calmRise) expect(most(calm[i]!)).toBeCloseTo(LEVEL_UP.ring.calm * most(run[i]!), 9); });
       // The most it gains in one step of the schedule (21 a run) is under half the moving form's.
       const gain = (form: 'on' | 'reduced' | 'off'): number => Math.max(...Array.from({ length: 21 }, (_, k) => most(levelUpRing((k + 1) / 21, RING, form)) - most(levelUpRing(k / 21, RING, form))));
       expect(gain(word)).toBeLessThan(gain('on') / 2);
@@ -141,6 +144,8 @@ describe('the sparks: struck at the strike of the words (addendum 044: "the spar
   it('"nothing brighter than the words LEVEL UP": a spark at its strongest is no brighter than the letters\' gold', () => {
     const bright = (c: number): number => 0.2126 * ((c >> 16) & 255) + 0.7152 * ((c >> 8) & 255) + 0.0722 * (c & 255);
     expect(LEVEL_UP.sparks.light * bright(LEVEL_UP_PALEST)).toBeLessThanOrEqual(bright(LEVEL_UP_GOLD));
+    // and the drawer lays none stronger (row O4136): over their whole life the strongest corner of the sparks, in the palest the paint goes, is no brighter than the letters' gold
+    expect(Math.max(...shares.map((s) => most(at(s)))) * bright(LEVEL_UP_PALEST)).toBeLessThanOrEqual(bright(LEVEL_UP_GOLD));
     // and it is the look the lead ruled on the sheet of 11:42 AM: not dimmed under it
     expect(LEVEL_UP.sparks.light).toBeGreaterThanOrEqual(0.9);
   });
@@ -320,10 +325,13 @@ describe('the sweep of light over the letters (037 rule 11: "one sweep of light 
   it('one band that crosses the words from their left to their right, dark at its two edges', () => {
     expect(levelUpSweep(null, 1, WORDS, 'on')).toBeNull();
     const mean = (l: Lights): number => { let s = 0, w = 0; for (let v = 0; v < l.strength.length; v++) { s += l.positions[2 * v]! * l.strength[v]!; w += l.strength[v]!; } return s / w; };
+    // THE BAND'S TWO EDGES (row O4136): on its top line and on its foot line, the light of the corner farthest left and of the corner farthest right
+    const ends = (l: Lights): number[] => { const ys = l.positions.filter((_, i) => i % 2 === 1); const out: number[] = []; for (const y of [Math.min(...ys), Math.max(...ys)]) { const line = l.strength.map((light, v) => [l.positions[2 * v]!, light] as [number, number]).filter((_, v) => l.positions[2 * v + 1] === y).sort((a, b) => a[0] - b[0]); out.push(line[0]![1], line[line.length - 1]![1]); } return out; };
     let last = -Infinity;
     for (const s of [0.1, 0.3, 0.5, 0.7, 0.9]) {
       const l = levelUpSweep(s, 1, WORDS, 'on')!;
       sound(l);
+      expect(ends(l)).toEqual([0, 0, 0, 0]);
       expect(mean(l)).toBeGreaterThan(last);
       last = mean(l);
     }
@@ -337,6 +345,9 @@ describe('the sweep of light over the letters (037 rule 11: "one sweep of light 
       expect(levelUpSweep(null, 1, WORDS, word)).toEqual(levelUpSweep(0.8, 1, WORDS, word));
       expect(levelUpSweep(null, 0, WORDS, word)).toBeNull();
       expect(most(levelUpSweep(null, 1, WORDS, word))).toBeLessThan(most(levelUpSweep(0.5, 1, WORDS, 'on')));
+      // THE HIGHLIGHT IS LAID AND WEARS THE WORDS' LIGHT (row O4136; rule 14 as the head of these cases gives it: a steady highlight in the sweep's place): it has light; at half the words' light it has half
+      expect(most(levelUpSweep(null, 1, WORDS, word))).toBeGreaterThan(0);
+      expect(most(levelUpSweep(null, 0.5, WORDS, word))).toBeCloseTo(most(levelUpSweep(null, 1, WORDS, word)) / 2, 9);
     }
   });
 });

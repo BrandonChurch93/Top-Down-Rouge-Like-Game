@@ -24,6 +24,20 @@ a whole pixel. The sector is the rules': rooted at the knight's place, its lengt
   (`mutation_reach_mult_bounds`) and the muzzle is each horse key's own: the fall is then sized by the muzzle's
   height over the cone's upper side, and where its soft lower edge then overlaps the cone's key the two as one
   pass a plume's opacity; how many pixels, and the most.
+
+ROW O1147, Dec 13, 2026 (the lead's fx195a of 3:05 PM MT), counted on the whole key as laid, the fall apart:
+  WHERE THE KEY BEGINS: `beginsL`, the distance from the knight's place to the nearest pixel of the whole key
+  with more than SEEN; `beginsOnTheMiddleL`, the same within MIDDLE degrees of the cone's middle. (Where the
+  muzzle the scene names does not stand over the cone's upper side the painter lays no fall, so what a player
+  sees begins where the whole key begins.)
+  WHETHER THE SIDES ARE RULED: for the cone's upper and lower side, ring by ring of one pixel between the two
+  shares SIDE_BAND of the length, how many degrees INSIDE the side the outermost pixel of at least STRONG lies:
+  `sideLeastInsideDeg`, `sideMostInsideDeg` and their difference `sideWanderDeg`, each [upper, lower]; and the
+  same distance taken ACROSS, in L (the ring's distance by the sine of those degrees): `sideWanderL`, the most
+  less the least, [upper, lower]. A side cut along a ruled line wanders by next to nothing.
+WHERE IT READS AND WRITES: with no word, the part's own pieces/ and src/world/effects/frost.json, and it writes
+pieces/measured.json. `--dir <a folder under out/>`: the keys cut.py wrote there by its `--out`, and
+measured.json beside them there; nothing of the tree.
 """
 import hashlib, json, math, os, sys
 from PIL import Image
@@ -37,6 +51,10 @@ SEEN, STRONG, BIN = 8, 128, 0.5
 HALF = (0.47, 0.53)
 FAR = (0.90, 0.96)
 PAD_L = 0.6
+MIDDLE = 1.0             # degrees: the cone's middle, for where the key begins on it
+SIDE_BAND = (0.5, 0.85)  # shares of the length between which a side's wander is read
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+BASE = HERE              # the folder that holds pieces/: the part's own, or the folder of `--dir`
 
 
 def sample(img, anchor, at, sx, sy, rot, w, h):
@@ -68,7 +86,7 @@ def laid(index, places, px, deg, side, k=1.0, given=None):
     o = (w // 2, h // 2)
     def piece(name):
         f = index['pieces'][name]
-        return Image.open(os.path.join(HERE, f['file'])).convert('RGBA'), f['anchor']
+        return Image.open(os.path.join(BASE, f['file'])).convert('RGBA'), f['anchor']
     whole, wa = piece(f'breath-{deg:g}')
     cone = sample(whole, wa, o, side * k, k, 0.0, w, h)[..., 3]
     m0 = places['muzzleL']
@@ -83,15 +101,28 @@ def laid(index, places, px, deg, side, k=1.0, given=None):
     return cone, fl, o, muzzle
 
 
+def words():
+    """The one word of the call: `--dir <a folder under out/>`; absent: the part's own files."""
+    global BASE
+    args = sys.argv[1:]
+    assert args == [] or (len(args) == 2 and args[0] == '--dir'), 'the one word is --dir, with its folder'
+    if not args:
+        return os.path.join(ROOT, 'src', 'world', 'effects', 'frost.json')
+    BASE = os.path.abspath(os.path.join(ROOT, args[1]))
+    assert (BASE + os.sep).startswith(os.path.join(ROOT, 'out') + os.sep), f"{args[1]} does not lie under the clone's out/ folder: nothing read or written"
+    return os.path.join(BASE, 'frost.json')
+
+
 def main():
-    index = json.load(open(os.path.join(HERE, 'pieces', 'index.json')))
-    places = json.load(open(os.path.join(HERE, '..', '..', 'src', 'world', 'effects', 'frost.json')))
+    places_file = words()
+    index = json.load(open(os.path.join(BASE, 'pieces', 'index.json')))
+    places = json.load(open(places_file))
     px = index['pxPerL']
     fall_l = index['shares']['fallL']
     lo, hi = P.setting('mutation_reach_mult_bounds')
     out = {'madeBy': 'assets-src/fx-frost/measure.py; never typed by hand',
-           'how': {'seen': SEEN, 'strong': STRONG, 'binDeg': BIN, 'halfBand': HALF, 'farBand': FAR},
-           'pieces': {k: hashlib.sha256(open(os.path.join(HERE, v['file']), 'rb').read()).hexdigest() for k, v in index['pieces'].items()},
+           'how': {'seen': SEEN, 'strong': STRONG, 'binDeg': BIN, 'halfBand': HALF, 'farBand': FAR, 'middleDeg': MIDDLE, 'sideBand': SIDE_BAND},
+           'pieces': {k: hashlib.sha256(open(os.path.join(BASE, v['file']), 'rb').read()).hexdigest() for k, v in index['pieces'].items()},
            'rows': [], 'seam': []}
     for stage in index['stages']:
         deg, length = stage['angleDeg'], stage['lengthL']
@@ -122,6 +153,20 @@ def main():
             beyond = outside & ~in_fall
             on_fall = fall > 40
             assert on_fall.any()
+            # ROW O1147: where the whole key begins, and how far its two sides wander
+            on_cone = cone > SEEN
+            least, most, across_by = [], [], []
+            for sign in (-1, 1):
+                inside, across = [], []
+                for ring in np.arange(SIDE_BAND[0] * length, SIDE_BAND[1] * length, 1 / px):
+                    there = (r >= ring) & (r < ring + 1 / px) & (cone >= STRONG) & (np.sign(th) == sign)
+                    if there.any():
+                        inside.append(deg / 2 - float(np.abs(th[there]).max()))
+                        across.append(float(ring) * math.sin(math.radians(inside[-1])))
+                assert inside, (deg, name, sign, 'no strong paint on this side between the two shares')
+                least.append(round(min(inside), 2))
+                most.append(round(max(inside), 2))
+                across_by.append(round(max(across) - min(across), 3))
             row = {'deg': deg, 'side': name, 'lengthL': length,
                    'spanHalf': half, 'widestGapHalfDeg': half_gap, 'spanFar': far, 'widestGapFarDeg': far_gap,
                    'outsideBeyondFallPx': int(beyond.sum()),
@@ -129,7 +174,10 @@ def main():
                    'fallFarthestFromMuzzleL': round(float(from_muzzle[in_fall].max()), 4), 'fallFarthestFromKnightL': round(float(r[in_fall].max()), 4),
                    'muzzleL': [round(muzzle[0], 4), round(muzzle[1], 4)], 'muzzleOffsetL': round(float(from_muzzle[on_fall].min()), 4),
                    'paintBehindMuzzleL': round(float(max(0.0, (side * (muzzle[0] - x[paint > SEEN])).max())), 4),
-                   'mostTogether': int((cone + fall).max()), 'paintedPx': int((paint > SEEN).sum())}
+                   'mostTogether': int((cone + fall).max()), 'paintedPx': int((paint > SEEN).sum()),
+                   'beginsL': round(float(r[on_cone].min()), 4), 'beginsOnTheMiddleL': round(float(r[on_cone & (np.abs(th) < MIDDLE)].min()), 4),
+                   'sideLeastInsideDeg': least, 'sideMostInsideDeg': most, 'sideWanderDeg': [round(b - a, 2) for a, b in zip(least, most)],
+                   'sideWanderL': across_by}
             assert row['outsideBeyondFallPx'] == 0, row
             out['rows'].append(row)
         # the seam where the fall is turned and sized: the rules' least and most reach, every horse key's own muzzle
@@ -141,7 +189,7 @@ def main():
                 both = cone + fall
                 over = both > 255
                 out['seam'].append({'deg': deg, 'reach': k, 'muzzleOf': key, 'mostTogether': int(both.max()), 'overPx': int(over.sum()), 'overAreaL2': round(float(over.sum()) / px / px, 4)})
-    with open(os.path.join(HERE, 'pieces', 'measured.json'), 'w') as f:
+    with open(os.path.join(BASE, 'pieces', 'measured.json'), 'w') as f:
         json.dump(out, f, indent=1)
         f.write('\n')
     for row in out['rows']:

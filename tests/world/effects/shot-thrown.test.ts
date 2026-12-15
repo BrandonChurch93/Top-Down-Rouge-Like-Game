@@ -169,24 +169,25 @@ for (const m of MISSILES) {
     const own = (parts: Part[]): Part[] => parts.filter((p) => p.colour === fig?.dark && p.alpha === 1);
     const len = Math.min(m.size.wL, most);
 
-    it('has a figure of its own, and its dark paint under the picture is no colour of danger in any palette of the marks (l.200 "The painted missile itself carries no danger colour")', () => {
+    it('has a figure of its own, and its dark paint under the picture is no colour of danger in any palette of the marks (l.201 "The painted missile itself carries no danger colour")', () => {
       expect(fig).toBeDefined();
-      for (const name of [undefined, 'deuteranopia', 'protanopia', 'tritanopia', 'high_contrast'] as (string | undefined)[]) {
-        let p: ReturnType<typeof paintNumbers>['palette'];
-        try { p = paintNumbers(false, name).palette; } catch { continue; }
+      // the sink's silence (the setting's own start) and the game's three danger palettes by their words (game-plan/GAME-PLAN-settings.md l.43; the table's rows l.197 to l.199), each read with no catch, and its wash asked with its three lines (row O4096; as row O4097's cure of hunt-mark.test.ts)
+      for (const name of [undefined, 'default', 'red_green', 'blue_yellow'] as (string | undefined)[]) {
+        const p = paintNumbers(false, name).palette;
         expect([p.rim, p.bright, p.core]).not.toContain(fig!.dark);
+        expect(p.fill).not.toBe(fig!.dark);
       }
       expect(own(laid().parts).length).toBe(fig!.parts.length);
     });
 
-    it('keeps a shot\'s shadow, its tail in the palette\'s core and its two lines, the dark rim under the bright line, both under the missile\'s own paint and the picture last of all (l.199 to l.201)', () => {
+    it('keeps a shot\'s shadow, its tail in the palette\'s core and its two lines, the dark rim under the bright line, both under the missile\'s own paint and the picture last of all (l.200 to l.202)', () => {
       const { parts, order } = laid();
       const shadow = parts.filter((p) => p.shape === 'disc' && p.x === AT.x && p.y === AT.y);
       expect(shadow.length).toBe(QUARREL.shadowDiscs);
       const tail = parts.filter((p) => p.colour === palette.core);
       expect(tail.length).toBe(QUARREL.tailPieces);
       expect(tail.reduce((sum, p) => sum + p.sx, 0)).toBeCloseTo(settingNumber('shot_tail_len_L'), 9);
-      // the tail is as broad at its start as the missile's own butt, and never broader than the piece (l.201 "as wide as the missile at its start")
+      // the tail is as broad at its start as the missile's own butt, and never broader than the piece (l.202 "as wide as the missile at its start")
       const f = axes(WAY);
       const butt = own(parts).sort((p, q) => f.along(p.x, p.y) - half(p) - (f.along(q.x, q.y) - half(q)))[0]!;
       expect(Math.max(...tail.map((p) => p.sy))).toBeLessThanOrEqual(broad(butt) + 1e-12);
@@ -236,8 +237,8 @@ for (const m of MISSILES) {
         slack = Math.max(slack, figure - paint);
       }
       expect(outside).toBeLessThanOrEqual(0.1 * halfBreadth + (halfBreadth * 3) / 40);
-      // the figure is never a blanket: beyond the paint by the disk's own radius at the most (the shaft that carries the fit, QUARREL.shaftWide)
-      expect(slack).toBeLessThanOrEqual(m.r);
+      // the figure is never a blanket (row O4096): beyond the paint by HALF THE SHAFT'S BREADTH at the most, the shaft by the disk that carries the fit (src/world/effects/shots.ts, FigurePart.byDisk and FIGURES T2: QUARREL.shaftWide of the disk's radius); the disk's whole radius was asked here before
+      expect(slack).toBeLessThanOrEqual((m.r * QUARREL.shaftWide) / 2);
     });
 
     it('THE FIT (l.203: every point of the disk lies within `shot_fit_tolerance_L` of the shot, missile or lines): on sixteen ways, in L and at the four windows\' pixels, no place of the lifted disk lies farther from the missile\'s figure and its two lines', () => {

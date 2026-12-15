@@ -11,31 +11,36 @@
   "farBand": [
    0.9,
    0.96
+  ],
+  "middleDeg": 1.0,
+  "sideBand": [
+   0.5,
+   0.85
   ]
  },
  "pieces": {
-  "breath-45": "8cfac2c080d2e6bd3ca8107697ffe1026b780bdcdb7603bf1b509266d0d30ea6",
-  "front-45": "0b970be8de26bcedcb1875716ddfe4c0a2f887a5a6569adf5fabbf62848a3709",
-  "tail-45": "fbe2d69569e46f24f64afc912ddb91924a70606734ad808b2e3b19bfc55453a7",
-  "fall-45": "4ee99e36e935ccf874863152f54ceeb31e81d8b053d55aa72d7a6e8f678404ad",
-  "breath-55": "4589ded9acba6eae78a0cc205e3a4f22cd6d57ad43547303bf1c95e645086f41",
-  "front-55": "cc302eb5aef878ff1a35e53cb644c2d9418fe22e290a22d8f5a8d9642c3e5086",
-  "tail-55": "5db33f65fe39c31b920b12450ba90b1a2b683463bd12bfb2fc27753646bc368a",
-  "fall-55": "7f992c8fee261fc64647cc2329c64c6a5ab5dc6e64aaa1023308e56da8d85fbd",
-  "breath-60": "1c91227238e1fc154f549d6d09f90e045f9de7aca2c2b77abb618b1276e9c53a",
-  "front-60": "b711b30f93733eb8a6b69ccfa2d38013bb6ccaf46d1b52cee7e4626998443fc2",
-  "tail-60": "3e44048c304185eb933ece05a5e6989c81ddc4d552449afbadce91bae9f0a529",
-  "fall-60": "2daaaea529cbeb404f01a590ec7a07e5acfe54ac2c84a175174cd54acd52e1e8"
+  "breath-45": "94897656ba8e0f2b19c2456ff0c3212020a7cd1b3aae07ded76fe8a8bb14d7d8",
+  "front-45": "23f56eee03fa76f76fd5804413f2665ff3ce18740c177a47bf257ed82da1bea3",
+  "tail-45": "92d6f9eeef9a3bf515712af43713966d757202d33905fb3e4a7c93d98e43b5d3",
+  "fall-45": "bac1d38082e37a5b3374046d0f55f7ab8a825ce710f64176cc200708c4e307ce",
+  "breath-55": "18138cd1b4b101581e7fa59adf33b7354411791ca58477d4c627c573a0f861c8",
+  "front-55": "33afb5a59e8bfbabd20bda9fcfc3d47f08a4e4dd4cc81b62896bf701447b25f3",
+  "tail-55": "8e407eb4c7bf16dd6b4f23d1575932bc1220d0f32983ab47fc00343f5d54f442",
+  "fall-55": "059537736955137a6062ea9139b7dbbc5bf508b02fb915dd63c9e22f83bdaafe",
+  "breath-60": "903e6a725265c407dd13fc50c60a06a81946f2e30b2914a2616179555a4d5b74",
+  "front-60": "fd82404c86617c5eea9a62841063731bb829cb8138b464427dbef61131b1d945",
+  "tail-60": "f8166258cd64ae4fe9f93f0167a18de9dc0dba581a9fcc97695b9a12152dae0e",
+  "fall-60": "498dc9dc2e4b5d7f150fc14dc280c9fb152a94547d674e9392e8142287871674"
  },
  "rows": [
   {
    "deg": 45,
    "side": "right",
    "lengthL": 1.6,
-   "spanHalf": 0.9556,
-   "widestGapHalfDeg": 1.5,
-   "spanFar": 0.9333,
-   "widestGapFarDeg": 1.5,
+   "spanHalf": 0.9111,
+   "widestGapHalfDeg": 2.5,
+   "spanFar": 0.8222,
+   "widestGapFarDeg": 4.0,
    "outsideBeyondFallPx": 0,
    "fallOutsidePx": 2429,
    "fallOutsideAreaL2": 0.1171,
@@ -46,18 +51,36 @@
     -0.5105
    ],
    "muzzleOffsetL": 0.0069,
-   "paintBehindMuzzleL": 0.007,
+   "paintBehindMuzzleL": 0.1598,
    "mostTogether": 255,
-   "paintedPx": 19303
+   "paintedPx": 18489,
+   "beginsL": 0.3625,
+   "beginsOnTheMiddleL": 0.3646,
+   "sideLeastInsideDeg": [
+    1.58,
+    1.61
+   ],
+   "sideMostInsideDeg": [
+    7.56,
+    6.45
+   ],
+   "sideWanderDeg": [
+    5.98,
+    4.84
+   ],
+   "sideWanderL": [
+    0.114,
+    0.109
+   ]
   },
   {
    "deg": 45,
    "side": "left",
    "lengthL": 1.6,
-   "spanHalf": 0.9556,
-   "widestGapHalfDeg": 1.5,
-   "spanFar": 0.9333,
-   "widestGapFarDeg": 1.5,
+   "spanHalf": 0.9111,
+   "widestGapHalfDeg": 2.5,
+   "spanFar": 0.8222,
+   "widestGapFarDeg": 4.0,
    "outsideBeyondFallPx": 0,
    "fallOutsidePx": 2429,
    "fallOutsideAreaL2": 0.1171,
@@ -68,18 +91,36 @@
     -0.5105
    ],
    "muzzleOffsetL": 0.0069,
-   "paintBehindMuzzleL": 0.007,
+   "paintBehindMuzzleL": 0.1598,
    "mostTogether": 255,
-   "paintedPx": 19303
+   "paintedPx": 18489,
+   "beginsL": 0.3625,
+   "beginsOnTheMiddleL": 0.3646,
+   "sideLeastInsideDeg": [
+    1.58,
+    1.61
+   ],
+   "sideMostInsideDeg": [
+    7.56,
+    6.45
+   ],
+   "sideWanderDeg": [
+    5.98,
+    4.84
+   ],
+   "sideWanderL": [
+    0.114,
+    0.109
+   ]
   },
   {
    "deg": 55,
    "side": "right",
    "lengthL": 2.5,
-   "spanHalf": 0.9455,
-   "widestGapHalfDeg": 1.5,
-   "spanFar": 0.9455,
-   "widestGapFarDeg": 1.5,
+   "spanHalf": 0.9182,
+   "widestGapHalfDeg": 2.5,
+   "spanFar": 0.8909,
+   "widestGapFarDeg": 3.0,
    "outsideBeyondFallPx": 0,
    "fallOutsidePx": 2210,
    "fallOutsideAreaL2": 0.1066,
@@ -90,18 +131,36 @@
     -0.5105
    ],
    "muzzleOffsetL": 0.0069,
-   "paintBehindMuzzleL": 0.007,
+   "paintBehindMuzzleL": 0.1667,
    "mostTogether": 255,
-   "paintedPx": 55976
+   "paintedPx": 53494,
+   "beginsL": 0.3623,
+   "beginsOnTheMiddleL": 0.3646,
+   "sideLeastInsideDeg": [
+    1.97,
+    1.98
+   ],
+   "sideMostInsideDeg": [
+    5.89,
+    6.78
+   ],
+   "sideWanderDeg": [
+    3.92,
+    4.8
+   ],
+   "sideWanderL": [
+    0.15,
+    0.111
+   ]
   },
   {
    "deg": 55,
    "side": "left",
    "lengthL": 2.5,
-   "spanHalf": 0.9455,
-   "widestGapHalfDeg": 1.5,
-   "spanFar": 0.9455,
-   "widestGapFarDeg": 1.5,
+   "spanHalf": 0.9182,
+   "widestGapHalfDeg": 2.5,
+   "spanFar": 0.8909,
+   "widestGapFarDeg": 3.0,
    "outsideBeyondFallPx": 0,
    "fallOutsidePx": 2210,
    "fallOutsideAreaL2": 0.1066,
@@ -112,17 +171,35 @@
     -0.5105
    ],
    "muzzleOffsetL": 0.0069,
-   "paintBehindMuzzleL": 0.007,
+   "paintBehindMuzzleL": 0.1667,
    "mostTogether": 255,
-   "paintedPx": 55976
+   "paintedPx": 53494,
+   "beginsL": 0.3623,
+   "beginsOnTheMiddleL": 0.3646,
+   "sideLeastInsideDeg": [
+    1.97,
+    1.98
+   ],
+   "sideMostInsideDeg": [
+    5.89,
+    6.78
+   ],
+   "sideWanderDeg": [
+    3.92,
+    4.8
+   ],
+   "sideWanderL": [
+    0.15,
+    0.111
+   ]
   },
   {
    "deg": 60,
    "side": "right",
    "lengthL": 3.6,
-   "spanHalf": 0.95,
-   "widestGapHalfDeg": 1.5,
-   "spanFar": 0.9417,
+   "spanHalf": 0.9333,
+   "widestGapHalfDeg": 2.0,
+   "spanFar": 0.9333,
    "widestGapFarDeg": 2.0,
    "outsideBeyondFallPx": 0,
    "fallOutsidePx": 2233,
@@ -134,17 +211,35 @@
     -0.5105
    ],
    "muzzleOffsetL": 0.0069,
-   "paintBehindMuzzleL": 0.007,
+   "paintBehindMuzzleL": 0.1737,
    "mostTogether": 255,
-   "paintedPx": 130015
+   "paintedPx": 121724,
+   "beginsL": 0.3623,
+   "beginsOnTheMiddleL": 0.3646,
+   "sideLeastInsideDeg": [
+    2.13,
+    2.13
+   ],
+   "sideMostInsideDeg": [
+    5.65,
+    5.5
+   ],
+   "sideWanderDeg": [
+    3.52,
+    3.37
+   ],
+   "sideWanderL": [
+    0.162,
+    0.135
+   ]
   },
   {
    "deg": 60,
    "side": "left",
    "lengthL": 3.6,
-   "spanHalf": 0.95,
-   "widestGapHalfDeg": 1.5,
-   "spanFar": 0.9417,
+   "spanHalf": 0.9333,
+   "widestGapHalfDeg": 2.0,
+   "spanFar": 0.9333,
    "widestGapFarDeg": 2.0,
    "outsideBeyondFallPx": 0,
    "fallOutsidePx": 2233,
@@ -156,9 +251,27 @@
     -0.5105
    ],
    "muzzleOffsetL": 0.0069,
-   "paintBehindMuzzleL": 0.007,
+   "paintBehindMuzzleL": 0.1737,
    "mostTogether": 255,
-   "paintedPx": 130015
+   "paintedPx": 121724,
+   "beginsL": 0.3623,
+   "beginsOnTheMiddleL": 0.3646,
+   "sideLeastInsideDeg": [
+    2.13,
+    2.13
+   ],
+   "sideMostInsideDeg": [
+    5.65,
+    5.5
+   ],
+   "sideWanderDeg": [
+    3.52,
+    3.37
+   ],
+   "sideWanderL": [
+    0.162,
+    0.135
+   ]
   }
  ],
  "seam": [
@@ -166,9 +279,9 @@
    "deg": 45,
    "reach": 0.75,
    "muzzleOf": "the keys' own",
-   "mostTogether": 257,
-   "overPx": 4,
-   "overAreaL2": 0.0002
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
   },
   {
    "deg": 45,
@@ -198,8 +311,8 @@
    "deg": 45,
    "reach": 0.75,
    "muzzleOf": "horse-gallop-4",
-   "mostTogether": 257,
-   "overPx": 1,
+   "mostTogether": 255,
+   "overPx": 0,
    "overAreaL2": 0.0
   },
   {
@@ -310,9 +423,9 @@
    "deg": 45,
    "reach": 1.25,
    "muzzleOf": "the keys' own",
-   "mostTogether": 257,
-   "overPx": 3,
-   "overAreaL2": 0.0001
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
   },
   {
    "deg": 45,
@@ -326,8 +439,8 @@
    "deg": 45,
    "reach": 1.25,
    "muzzleOf": "horse-gallop-2",
-   "mostTogether": 257,
-   "overPx": 1,
+   "mostTogether": 255,
+   "overPx": 0,
    "overAreaL2": 0.0
   },
   {
@@ -374,22 +487,6 @@
    "deg": 45,
    "reach": 1.25,
    "muzzleOf": "horse-halt-2",
-   "mostTogether": 259,
-   "overPx": 2,
-   "overAreaL2": 0.0001
-  },
-  {
-   "deg": 55,
-   "reach": 0.75,
-   "muzzleOf": "the keys' own",
-   "mostTogether": 257,
-   "overPx": 4,
-   "overAreaL2": 0.0002
-  },
-  {
-   "deg": 55,
-   "reach": 0.75,
-   "muzzleOf": "horse-gallop-1",
    "mostTogether": 255,
    "overPx": 0,
    "overAreaL2": 0.0
@@ -397,62 +494,6 @@
   {
    "deg": 55,
    "reach": 0.75,
-   "muzzleOf": "horse-gallop-2",
-   "mostTogether": 255,
-   "overPx": 0,
-   "overAreaL2": 0.0
-  },
-  {
-   "deg": 55,
-   "reach": 0.75,
-   "muzzleOf": "horse-gallop-3",
-   "mostTogether": 255,
-   "overPx": 0,
-   "overAreaL2": 0.0
-  },
-  {
-   "deg": 55,
-   "reach": 0.75,
-   "muzzleOf": "horse-gallop-4",
-   "mostTogether": 256,
-   "overPx": 1,
-   "overAreaL2": 0.0
-  },
-  {
-   "deg": 55,
-   "reach": 0.75,
-   "muzzleOf": "horse-gallop-5",
-   "mostTogether": 255,
-   "overPx": 0,
-   "overAreaL2": 0.0
-  },
-  {
-   "deg": 55,
-   "reach": 0.75,
-   "muzzleOf": "horse-gallop-6",
-   "mostTogether": 255,
-   "overPx": 0,
-   "overAreaL2": 0.0
-  },
-  {
-   "deg": 55,
-   "reach": 0.75,
-   "muzzleOf": "horse-halt-1",
-   "mostTogether": 255,
-   "overPx": 0,
-   "overAreaL2": 0.0
-  },
-  {
-   "deg": 55,
-   "reach": 0.75,
-   "muzzleOf": "horse-halt-2",
-   "mostTogether": 255,
-   "overPx": 0,
-   "overAreaL2": 0.0
-  },
-  {
-   "deg": 55,
-   "reach": 1.0,
    "muzzleOf": "the keys' own",
    "mostTogether": 255,
    "overPx": 0,
@@ -460,6 +501,78 @@
   },
   {
    "deg": 55,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-1",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-2",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-3",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-4",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-5",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-6",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 0.75,
+   "muzzleOf": "horse-halt-1",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 0.75,
+   "muzzleOf": "horse-halt-2",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
+   "reach": 1.0,
+   "muzzleOf": "the keys' own",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 55,
    "reach": 1.0,
    "muzzleOf": "horse-gallop-1",
    "mostTogether": 255,
@@ -526,9 +639,9 @@
    "deg": 55,
    "reach": 1.25,
    "muzzleOf": "the keys' own",
-   "mostTogether": 261,
-   "overPx": 6,
-   "overAreaL2": 0.0003
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
   },
   {
    "deg": 55,
@@ -558,9 +671,9 @@
    "deg": 55,
    "reach": 1.25,
    "muzzleOf": "horse-gallop-4",
-   "mostTogether": 258,
-   "overPx": 2,
-   "overAreaL2": 0.0001
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
   },
   {
    "deg": 55,
@@ -582,30 +695,14 @@
    "deg": 55,
    "reach": 1.25,
    "muzzleOf": "horse-halt-1",
-   "mostTogether": 257,
-   "overPx": 1,
+   "mostTogether": 255,
+   "overPx": 0,
    "overAreaL2": 0.0
   },
   {
    "deg": 55,
    "reach": 1.25,
    "muzzleOf": "horse-halt-2",
-   "mostTogether": 256,
-   "overPx": 1,
-   "overAreaL2": 0.0
-  },
-  {
-   "deg": 60,
-   "reach": 0.75,
-   "muzzleOf": "the keys' own",
-   "mostTogether": 260,
-   "overPx": 4,
-   "overAreaL2": 0.0002
-  },
-  {
-   "deg": 60,
-   "reach": 0.75,
-   "muzzleOf": "horse-gallop-1",
    "mostTogether": 255,
    "overPx": 0,
    "overAreaL2": 0.0
@@ -613,62 +710,6 @@
   {
    "deg": 60,
    "reach": 0.75,
-   "muzzleOf": "horse-gallop-2",
-   "mostTogether": 255,
-   "overPx": 0,
-   "overAreaL2": 0.0
-  },
-  {
-   "deg": 60,
-   "reach": 0.75,
-   "muzzleOf": "horse-gallop-3",
-   "mostTogether": 255,
-   "overPx": 0,
-   "overAreaL2": 0.0
-  },
-  {
-   "deg": 60,
-   "reach": 0.75,
-   "muzzleOf": "horse-gallop-4",
-   "mostTogether": 255,
-   "overPx": 0,
-   "overAreaL2": 0.0
-  },
-  {
-   "deg": 60,
-   "reach": 0.75,
-   "muzzleOf": "horse-gallop-5",
-   "mostTogether": 256,
-   "overPx": 1,
-   "overAreaL2": 0.0
-  },
-  {
-   "deg": 60,
-   "reach": 0.75,
-   "muzzleOf": "horse-gallop-6",
-   "mostTogether": 255,
-   "overPx": 0,
-   "overAreaL2": 0.0
-  },
-  {
-   "deg": 60,
-   "reach": 0.75,
-   "muzzleOf": "horse-halt-1",
-   "mostTogether": 256,
-   "overPx": 1,
-   "overAreaL2": 0.0
-  },
-  {
-   "deg": 60,
-   "reach": 0.75,
-   "muzzleOf": "horse-halt-2",
-   "mostTogether": 257,
-   "overPx": 1,
-   "overAreaL2": 0.0
-  },
-  {
-   "deg": 60,
-   "reach": 1.0,
    "muzzleOf": "the keys' own",
    "mostTogether": 255,
    "overPx": 0,
@@ -676,6 +717,78 @@
   },
   {
    "deg": 60,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-1",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-2",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-3",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-4",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-5",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 0.75,
+   "muzzleOf": "horse-gallop-6",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 0.75,
+   "muzzleOf": "horse-halt-1",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 0.75,
+   "muzzleOf": "horse-halt-2",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
+   "reach": 1.0,
+   "muzzleOf": "the keys' own",
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
+  },
+  {
+   "deg": 60,
    "reach": 1.0,
    "muzzleOf": "horse-gallop-1",
    "mostTogether": 255,
@@ -726,8 +839,8 @@
    "deg": 60,
    "reach": 1.0,
    "muzzleOf": "horse-halt-1",
-   "mostTogether": 257,
-   "overPx": 1,
+   "mostTogether": 255,
+   "overPx": 0,
    "overAreaL2": 0.0
   },
   {
@@ -742,9 +855,9 @@
    "deg": 60,
    "reach": 1.25,
    "muzzleOf": "the keys' own",
-   "mostTogether": 260,
-   "overPx": 11,
-   "overAreaL2": 0.0005
+   "mostTogether": 255,
+   "overPx": 0,
+   "overAreaL2": 0.0
   },
   {
    "deg": 60,
@@ -758,8 +871,8 @@
    "deg": 60,
    "reach": 1.25,
    "muzzleOf": "horse-gallop-2",
-   "mostTogether": 256,
-   "overPx": 1,
+   "mostTogether": 255,
+   "overPx": 0,
    "overAreaL2": 0.0
   },
   {
@@ -782,32 +895,32 @@
    "deg": 60,
    "reach": 1.25,
    "muzzleOf": "horse-gallop-5",
-   "mostTogether": 257,
-   "overPx": 1,
+   "mostTogether": 255,
+   "overPx": 0,
    "overAreaL2": 0.0
   },
   {
    "deg": 60,
    "reach": 1.25,
    "muzzleOf": "horse-gallop-6",
-   "mostTogether": 257,
-   "overPx": 1,
+   "mostTogether": 255,
+   "overPx": 0,
    "overAreaL2": 0.0
   },
   {
    "deg": 60,
    "reach": 1.25,
    "muzzleOf": "horse-halt-1",
-   "mostTogether": 257,
-   "overPx": 1,
+   "mostTogether": 255,
+   "overPx": 0,
    "overAreaL2": 0.0
   },
   {
    "deg": 60,
    "reach": 1.25,
    "muzzleOf": "horse-halt-2",
-   "mostTogether": 256,
-   "overPx": 1,
+   "mostTogether": 255,
+   "overPx": 0,
    "overAreaL2": 0.0
   }
  ]

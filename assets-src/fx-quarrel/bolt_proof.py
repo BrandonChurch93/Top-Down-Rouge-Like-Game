@@ -13,7 +13,7 @@ laid by the page. The script PROVES, on the drawn stills:
   - before and after differ pixel for pixel in the strike; in the tell (no bolt flies) they are equal;
   - the stills without the shots (dev.ts, shotsHide) of the two trees are equal pixel for pixel (nothing else moved);
   - as many flights are drawn as the scene listed (five of a fan, one of a burst);
-  - THE FIT of every flight at the height the plan flies a shot (BALANCE-feel.md l.201, `shot_fit_tolerance_L`), and
+  - THE FIT of every flight at the height the plan flies a shot (BALANCE-feel.md l.203, `shot_fit_tolerance_L`), and
     the shadow's middle against the ground point the scene listed (0 wanted).
 The places are the scene's own items of that picture (dev.ts, shotsListed): no stand-in is read here.
 JPEG or PNG into proof/ (sheet_file.write_sheet), numbers into proof/bolt-measured.json. Nothing is repainted.

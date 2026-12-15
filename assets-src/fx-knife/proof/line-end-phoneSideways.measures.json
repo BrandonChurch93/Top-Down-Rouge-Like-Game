@@ -1,0 +1,217 @@
+{
+ "madeBy": "assets-src/fx-knife/line_end_sheet.py; never typed by hand",
+ "row": "O2569",
+ "seed": 20261202,
+ "window": [
+  2556,
+  1179
+ ],
+ "the tree, STATED by the one who ran it": "3094262c21e90812130b9e9395a5e4e320664883",
+ "theKnifeFollowed": 214,
+ "theShareOfTheTickTheStillsAreDrawnAt": 1,
+ "theWindowsWord": "phoneSideways",
+ "atTheShare0": "NO SETS OF THE SHARE 0 WERE MADE ON THIS WINDOW: that proof is the sheet of the computer's window alone",
+ "everyRecordSaysTheCapRowIsTheComputers": true,
+ "how": {
+  "seen": 9,
+  "roomPx": 3,
+  "cutL": 1.3,
+  "headL": 0.75,
+  "times": 4
+ },
+ "byName": {
+  "shot_flight_height_L": 0.38,
+  "shot_settle_L": 0.5,
+  "shot_rim_dark_L": 0.031,
+  "shot_rim_bright_L": 0.021,
+  "shot_shadow_w_share": 1,
+  "shot_shadow_h_share": 0.5,
+  "shot_shadow_feather_L": 0.02,
+  "theFrame": {
+   "w": 49,
+   "h": 10,
+   "wL": 0.500266,
+   "hL": 0.097977
+  },
+  "theLaidLengthL": 0.5,
+  "theLeadL": 0.250133
+ },
+ "sets": {
+  "before": {
+   "14540": "84f6d02c0175eb086e4d1f032da3859e",
+   "14541": "7b873fadc991fe7a1809761ac5e057b6"
+  },
+  "after": {
+   "14540": "03f034ad91bfdd3f6bb3098e74aaa8c3",
+   "14541": "7b873fadc991fe7a1809761ac5e057b6"
+  },
+  "none": {
+   "14540": "8d3552f2d8fe6da9170b597c201b79d8",
+   "14541": "7b873fadc991fe7a1809761ac5e057b6"
+  }
+ },
+ "ticks": [
+  {
+   "tick": 14540,
+   "missilesListed": 3,
+   "before against after, px that differ": 1551,
+   "before against none, px that differ": 1817,
+   "after against none, px that differ": 1828,
+   "pxPerL": 77.15335378322837,
+   "theTwoLinesPx": 4,
+   "knives": [
+    {
+     "id": 214,
+     "wayDeg": 6.85,
+     "flownL": 15.968355670326105,
+     "groundPx": [
+      1874.48,
+      786.36
+     ],
+     "wasPx": [
+      1801.87,
+      777.63
+     ],
+     "stepPx": 73.13,
+     "reckoned, STATED": {
+      "leftPx": 9.64,
+      "leadPx": 19.3,
+      "holdDuePx": 9.65,
+      "theHoldIsSeenOverThisShareOfTheTick": 0.132
+     },
+     "lineEndPx": [
+      1884.06,
+      787.51
+     ],
+     "before": {
+      "pxOfPaintInTheBand": 600,
+      "farthestPaintBeyondTheLinesEndPx": 12.02,
+      "farthestPaintAheadOfTheGroundPlacePx": 21.66
+     },
+     "after": {
+      "pxOfPaintInTheBand": 495,
+      "farthestPaintBeyondTheLinesEndPx": 2.21,
+      "farthestPaintAheadOfTheGroundPlacePx": 11.85
+     },
+     "movedBackPx": 9.81
+    },
+    {
+     "id": 215,
+     "wayDeg": 21.85,
+     "flownL": 16.474532791121703,
+     "groundPx": [
+      1831.01,
+      1112.48
+     ],
+     "wasPx": [
+      1760.72,
+      1084.29
+     ],
+     "stepPx": 75.74,
+     "reckoned, STATED": {
+      "leftPx": 9.64,
+      "leadPx": 19.3,
+      "holdDuePx": 9.65,
+      "theHoldIsSeenOverThisShareOfTheTick": 0.1275
+     },
+     "lineEndPx": [
+      1839.97,
+      1116.07
+     ],
+     "before": {
+      "pxOfPaintInTheBand": 603,
+      "farthestPaintBeyondTheLinesEndPx": 12.42,
+      "farthestPaintAheadOfTheGroundPlacePx": 22.06
+     },
+     "after": {
+      "pxOfPaintInTheBand": 496,
+      "farthestPaintBeyondTheLinesEndPx": 3.88,
+      "farthestPaintAheadOfTheGroundPlacePx": 13.52
+     },
+     "movedBackPx": 8.54
+    },
+    {
+     "id": 216,
+     "wayDeg": 36.85,
+     "flownL": 16.02765693312662,
+     "groundPx": [
+      1640.78,
+      1381.02
+     ],
+     "wasPx": [
+      1582.02,
+      1336.98
+     ],
+     "stepPx": 73.44,
+     "reckoned, STATED": {
+      "leftPx": 9.64,
+      "leadPx": 19.3,
+      "holdDuePx": 9.65,
+      "theHoldIsSeenOverThisShareOfTheTick": 0.1315
+     },
+     "lineEndPx": [
+      1648.5,
+      1386.8
+     ],
+     "notMeasured": "its band runs past the window"
+    }
+   ],
+   "knivesReckoned": 3,
+   "holdsDue": 3
+  },
+  {
+   "tick": 14541,
+   "missilesListed": 0,
+   "before against after, px that differ": 0,
+   "before against none, px that differ": 0,
+   "after against none, px that differ": 0,
+   "pxPerL": 77.15335378322837,
+   "theTwoLinesPx": 4,
+   "knives": [],
+   "knivesReckoned": 0,
+   "holdsDue": 0
+  }
+ ],
+ "theCut": {
+  "file": "Dusk Knight - The Runners knife held at its lines end before and after at the end of each tick the sideways phone a working look a cut of page 2 the band of tick 14540 - 1916x624.png",
+  "bytes": 86424,
+  "px": [
+   1916,
+   624
+  ],
+  "md5": "66a44a99970a50825f9e32b6f139d107",
+  "ofPage": 2,
+  "boxOfThePagePx": [
+   0,
+   1218,
+   1916,
+   1842
+  ],
+  "tick": 14540
+ },
+ "sheet": [
+  {
+   "file": "Dusk Knight - The Runners knife held at its lines end before and after at the end of each tick the sideways phone a working look page 1 of 2 - 1500x2240.jpg",
+   "bytes": 1167165,
+   "px": [
+    1500,
+    2240
+   ],
+   "md5": "0b50e6d842e3be44bafffe06dec90c7b"
+  },
+  {
+   "file": "Dusk Knight - The Runners knife held at its lines end before and after at the end of each tick the sideways phone a working look page 2 of 2 - 1916x1852.jpg",
+   "bytes": 1250044,
+   "px": [
+    1916,
+    1852
+   ],
+   "md5": "777afa7b70e13fe41b158fc49bf17257"
+  }
+ ],
+ "theControlTicks": 1,
+ "ticksBeforeIsNotAfter": 1,
+ "theTickOfTheFarthestHold": 14540,
+ "theHoldIsSeenOverThisShareOfThatTick, STATED": 0.132,
+ "faults": "LOOKED AT by the painter on the two pages of the first making (the same stills), after floor reader 2 had opened them. One thing reads as another: at the window's own size the knife is a small pale sliver in a pink and dark outline on a red lane close to its outline's colour, and the hold is small there: it is told from BEFORE by the point lying across the wall's pale inner line or stopping at it, and plainly only on the enlarged page; the shadow is a dark blot on the lane below the knife and reads as a stain on the ground, not as the knife's. Parts pass through each other: the lane ends flat against the ring wall's inner line, so the lane's round end is not seen and the lane reads as cut off by the wall or as running on under it; BEFORE, enlarged, the knife's point lies across the wall's inner line and onto the wall; AFTER it stops at that line. Where the three lanes of the flick start they lie over each other, the outline of each drawn inside the others (seen on the whole still, not on these cuts). Visible seam or edge: enlarged, the outline and the lane's edge are stepped in hard pixels. Flat or plastic material: the lane is one flat red band laid over the ground, which shows faintly through it; the shadow, the same dark blot, is an oval with nothing of the knife's shape in it. Motion that stutters or floats, flicker or pop: UNKNOWN, these are stills; on the next tick the knife and the lane are gone together, and a film alone can show how that reads. Does not match the approved picture: UNKNOWN, no look is approved yet. NOT IN THIS VIEW: the Fox flicks three knives, and where the measures count the knives reckoned and the holds due the count is the scene's list, not the view. The view holds the ends of two of the three lines: the followed knife's, at the ring wall and far from every edge of the view, and a second's, at the ring wall close above the view's lower edge. The third line runs out of the view at its lower edge: its end, the knife at that end and its hold are NOT SHOWN on this window (floor reader 2's eyes on the whole still, and the painter's after). OF THE SHEET ITSELF, not of the game (left as the computer's sheet is laid so that the sheets are read alike; the bare half is named by floor reader 2 too): on page 1 the words fill the greater part of the page before the first picture; the cells fill the left of each row and the right half is bare; on page 2 the caption of the third picture runs far longer than the others and pushes the four pictures down; the title breaks inside the window's name on page 1 and inside the page's own name on page 2; the text says tick(s) where one tick is meant. AND OF ITS WORDS UNDER NOT SHOWN: that a wall ends each line is STATED by the rules and is read from no picture by this script; by the eye the two line ends in this view lie at the ring wall, and the sheet measures no wall."
+}

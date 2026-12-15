@@ -137,19 +137,19 @@ export const QUARREL = {
    * this share of the radius again; it is measured on sixteen ways when such a shot is built.
    */
   shaftWide: 0.8,
-  /** Q2 (l.200 "The painted missile itself carries no danger colour"): dark ash for the shaft, dark iron for the head, tanned hide for the vanes: paint of the missile, colours of no palette of danger, and DARK, so that the missile stands as a shape inside the palette's bright line (a pale head is lost in it: seen on the first still of Dec 5). */
+  /** Q2 (l.201 "The painted missile itself carries no danger colour"): dark ash for the shaft, dark iron for the head, tanned hide for the vanes: paint of the missile, colours of no palette of danger, and DARK, so that the missile stands as a shape inside the palette's bright line (a pale head is lost in it: seen on the first still of Dec 5). */
   shaft: 0x3a2c20,
   head: 0x565c64,
   vane: 0x7a6748,
-  /** Q3 (l.200 "Both lie outside the missile's own outline"): a line is the missile's own shapes laid once more, pushed out this many times evenly round a turn (a grown shape with round corners, whatever the shape). */
+  /** Q3 (l.201 "Both lie outside the missile's own outline"): a line is the missile's own shapes laid once more, pushed out this many times evenly round a turn (a grown shape with round corners, whatever the shape). */
   rimCopies: 8,
   /** Q3 for the painted piece: its white outline laid this many times round a turn for a line (a line of 2 to 6 px: sixteen leave no notch at a tip). */
   maskCopies: 16,
-  /** Q4 (l.201 "as wide as the missile at its start and a third of that at its end ... falling to nothing"): the tail in this many pieces, each narrower and fainter than the one before it. */
+  /** Q4 (l.202 "as wide as the missile at its start and a third of that at its end ... falling to nothing"): the tail in this many pieces, each narrower and fainter than the one before it. */
   tailPieces: 9,
   tailEndWide: 1 / 3,
   /**
-   * Q4b, THE TAIL OF A BOLT OF SEVERAL PIECES AT A JOINT (PICK; BALANCE-feel.md l.201 says "the tail ... behind it"
+   * Q4b, THE TAIL OF A BOLT OF SEVERAL PIECES AT A JOINT (PICK; BALANCE-feel.md l.202 says "behind the missile"
    * and nothing of a line that bends; the lead's ruling of Dec 6, 2026, 1:00 PM MT, point 5: one thing along the
    * list). The tail lies ON the line and turns each joint ABOUT THE BEND'S INNER CORNER with one round part (a
    * `sector` whose two sides are the end edges of the straight parts it joins: no place painted twice, no hole
@@ -159,7 +159,7 @@ export const QUARREL = {
    * To undo: 0 (no joint is turned).
    */
   tailTurnMost: (2 * Math.PI) / 3,
-  /** Q5 (l.199 "soft edge `shot_shadow_feather_L`"): the shadow as this many discs over each other across the soft edge, whose paint together is `shot_shadow_alpha` in the middle. */
+  /** Q5 (l.200 "soft edge `shot_shadow_feather_L`"): the shadow as this many discs over each other across the soft edge, whose paint together is `shot_shadow_alpha` in the middle. */
   shadowDiscs: 3,
 } as const;
 
@@ -171,7 +171,7 @@ export const GLINT = {
   heart: 0.3,
   /** G2: pale steel, as the quarrel's head; no colour of danger (a regular's wind-up is the warning and he has no mark, l.244). */
   colour: 0xf2f4f5,
-  /** G3 (kit/FAULTS.md "flicker or pop"; BALANCE-feel.md l.201 "Nothing ... pulses or flashes"): it opens over this share of W3 from nothing to its whole size and then STANDS until the release; it never blinks, turns or breathes. */
+  /** G3 (kit/FAULTS.md "flicker or pop"; BALANCE-feel.md l.202 "Nothing ... pulses or flashes"): it opens over this share of W3 from nothing to its whole size and then STANDS until the release; it never blinks, turns or breathes. */
   openOver: 1 / 3,
   /** G4 (Brandon's pick of Dec 4: the dark outline alone on bodies; BALANCE-feel.md l.214): under it the same shapes in the bodies' dark edge colour, grown by the bodies' whole dark edge, so that it stands on a pale floor. */
   edgeAlpha: 0.85,
@@ -216,7 +216,7 @@ export const STOUT = 'fx-quarrel-stout/quarrel', STOUT_MASK = 'fx-quarrel-stout/
  * take"; the stout takes are dropped, so the piece is the kept slim one). The two lines stand as the code arrow's own
  * corners; inside them the arrow's own dark paint, and over it the painted quarrel at its true size, so that no floor
  * shows between the piece and its lines. `arrowedwide`: the same with the piece laid as broad as the arrow itself (its
- * breadth alone grown; a stretched picture, shown to be judged). Plan: BALANCE-feel.md l.200 ("Both lie outside the
+ * breadth alone grown; a stretched picture, shown to be judged). Plan: BALANCE-feel.md l.201 ("Both lie outside the
  * missile's own outline").
  */
 const isArrowed = (l: QuarrelLook): boolean => l === 'arrowed' || l === 'arrowedwide';
@@ -264,7 +264,7 @@ export const THROWN: Readonly<Record<string, string>> = {
 };
 
 /**
- * THE KNIFE'S OWN FIGURE, for the two lines (PICKS K1 to K4; BALANCE-feel.md l.200, "Both lie outside the
+ * THE KNIFE'S OWN FIGURE, for the two lines (PICKS K1 to K4; BALANCE-feel.md l.201, "Both lie outside the
  * missile's own outline"). The lines are laid about these parts, as about the arrow's, and the painted knife lies
  * over them at its own size.
  * K1: each part is a stretch of the knife's length and a share of its breadth, tip at 1, MEASURED on the kept
@@ -300,7 +300,7 @@ export interface FigurePart { shape: 'box' | 'tri' | 'disc'; from: number; to: n
 /** A thrown piece's figure: the parts the two lines are laid about, the one dark paint under the picture, and how broad the tail begins (a share of the piece's breadth: the breadth of the figure's butt). */
 export interface Figure { dark: number; tail: number; parts: readonly FigurePart[] }
 /**
- * THE FIGURE OF EVERY THROWN PIECE, by its frame (BALANCE-feel.md l.200, "Both lie outside the missile's own
+ * THE FIGURE OF EVERY THROWN PIECE, by its frame (BALANCE-feel.md l.201, "Both lie outside the missile's own
  * outline"): the knife's as K1 to K4 say, and the three of fx141. PICKS T1 to T5, mine by rule 24 (1):
  * T1: each figure follows the outline the cut MEASURED on the kept piece in twenty stretches of its length
  * (assets-src/<part>/pieces/index.json, `outline`: assets-src/fx-thorn/cut.py); held slice by slice by
@@ -445,7 +445,7 @@ export function drawnAt(x: number, y: number, facts: QuarrelFacts): { x: number;
   return { x: x + Math.cos(facts.way) * lead, y: y + Math.sin(facts.way) * lead - height, height, lead, side: 0 };
 }
 
-/** THE SHADOW of a shot, on its ground point: what can hit, side to side (BALANCE-feel.md l.199). */
+/** THE SHADOW of a shot, on its ground point: what can hit, side to side (BALANCE-feel.md l.200). */
 function layShadow(item: WorldItem, sink: WorldSink): void {
   const r = item.size;
   const es = edgeAndShadow();
@@ -526,7 +526,7 @@ function bentTail(sink: WorldSink, line: BoltLine, flown: number, ox: number, oy
  * radius). `facts`: what the item does not say; null for an item: nothing is laid for it.
  */
 /**
- * THE TAIL of a shot (BALANCE-feel.md l.201), under its lines: from the missile's back end back, never behind the
+ * THE TAIL of a shot (BALANCE-feel.md l.202), under its lines: from the missile's back end back, never behind the
  * place it left; `len` the missile's length, `wide` its breadth at its start. Along the line of a bolt of several
  * pieces where the facts carry one (bentTail), else straight behind the missile.
  */
@@ -585,7 +585,7 @@ export function quarrelPainter(facts: (item: WorldItem) => QuarrelFacts | null, 
           sink.picture(PIECE_MASK, at.x + Math.cos(a) * grow, at.y + Math.sin(a) * grow, mask.wL, mask.hL, f.way, colour, 1, mask.ax, mask.ay);
         }
       };
-      // THE FIT (l.202 "every point of [the disk] lies within `shot_fit_tolerance_L` of a drawn pixel of the shot
+      // THE FIT (l.203 "every point of [the disk] lies within `shot_fit_tolerance_L` of a drawn pixel of the shot
       // (missile or lines)"): the painted quarrel is slim, so its hugging lines leave the disk's sides bare. Under the
       // look `fitted` the same two lines also stand as a ring about the missile's middle, the least ring that carries
       // the fit: its outer edge `shot_fit_tolerance_L` inside the disk's.
@@ -657,7 +657,7 @@ export function sightGlint(sink: WorldSink, x: number, y: number, share: number,
  * a shot's way and of the place it was first seen (PICKS S1 and S2 of the first build) went when the scene's
  * item came to say both.
  *
- * PICK S1 (BALANCE-feel.md l.201 "the tail ... behind it"): where the scene has seen the missile, its way is
+ * PICK S1 (BALANCE-feel.md l.202 "behind the missile"): where the scene has seen the missile, its way is
  * the scene's word and its tail is never longer than the way it has flown. On an item the scene has seen at
  * no tick (neither `from` nor `flown`: a state shown by hand) the way is the line from the place it was to
  * its head and the tail is whole; where those two places meet as well, no way is told and the shot is drawn
@@ -685,7 +685,7 @@ export function shotFacts(item: WorldItem): QuarrelFacts | null {
 
 /**
  * A shot whose way is not told yet (PICK S1): its shadow, and at the flight height the collision disk itself as
- * the missile's dark iron with the two lines as its edge, so the rule of the fit holds by itself (l.202).
+ * the missile's dark iron with the two lines as its edge, so the rule of the fit holds by itself (l.203).
  */
 export function roundShot(item: WorldItem, sink: WorldSink): void {
   const r = item.size;
@@ -760,7 +760,7 @@ export function knifeShot(item: WorldItem, sink: WorldSink, f: QuarrelFacts, nam
 
 /**
  * ANY THROWN PIECE IN ITS LANE (THROWN, FIGURES): what `knifeShot` says of the knife, for the figure handed in.
- * The tail begins as broad as the figure's butt (`tail`; BALANCE-feel.md l.201, "as wide as the missile at its
+ * The tail begins as broad as the figure's butt (`tail`; BALANCE-feel.md l.202, "as wide as the missile at its
  * start"). It reads the item, the facts and the sink and keeps nothing.
  */
 export function thrownShot(item: WorldItem, sink: WorldSink, f: QuarrelFacts, name: string, piece: { wL: number; hL: number; ax?: number; ay?: number }, fig: Figure): void {
@@ -768,14 +768,40 @@ export function thrownShot(item: WorldItem, sink: WorldSink, f: QuarrelFacts, na
   if (!(r > 0)) return;
   const n = paintNumbers(sink.highlightAttacks, sink.markPalette);
   layShadow(item, sink);
-  const at = drawnAt(item.x, item.y, f);
+  const at0 = drawnAt(item.x, item.y, f);
   const cos = Math.cos(f.way), sin = Math.sin(f.way);
   const len = Math.min(piece.wL, settingNumber('shot_body_max_len_L'));
   const parts = figureParts(fig, len, piece.hL, r);
-  layTail(item, sink, f, at, len, piece.hL * fig.tail, n.palette.core);
+  // HELD AT ITS LINE'S END (the keeper's row O2569; the scene's word `lineEnd`, row O3844, the lead's scene250 of Dec 13, 2026, 5:52 PM MT).
+  // PICK (game-plan/BALANCE-feel.md l.203 lays the disk under the missile's middle, "so its tip leads the disk by `0.14 L` at most", and is
+  // silent on a missile whose printed line ends before its tip; the contract's word, WorldItem.lineEnd: "By it a painter may end the missile's picture where the
+  // told line ends"): the piece is drawn back along its way, whole, so that its foremost painted place stands on the end of its line and no
+  // farther; the shadow stays on the ground point (l.198 "The shadow marks the ground point"; l.200 "the shadow is what can hit"). What it
+  // costs: over the last stretch of a line the disk leads the piece's middle by as much, and the fit of l.203 is not held there. A working
+  // look. To undo: `back` is 0.
+  const back = heldBack(item, at0, cos, sin, Math.max(len / 2, piece.wL * (1 - (piece.ax ?? 0.5))));
+  const at = back > 0 ? { x: at0.x - cos * back, y: at0.y - sin * back } : at0;
+  layTail(item, sink, back > 0 ? { ...f, travelled: Math.max(0, f.travelled - back) } : f, at, len, piece.hL * fig.tail, n.palette.core);
   const { bright, dark } = lineWidths(sink, n.highlight);
   for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, n.palette.rim, 1, bright + dark, QUARREL.rimCopies);
   for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, n.palette.bright, 1, bright, QUARREL.rimCopies);
   for (const p of parts) lay(sink, p, at.x, at.y, cos, sin, f.way, p.colour, 1, 0, 0);
   sink.picture(name, at.x, at.y, piece.wL, piece.hL, f.way, WHITE, 1, piece.ax, piece.ay);
+}
+
+/**
+ * How far a thrown piece is drawn back along its way so that its foremost painted place, `lead` L before its drawn
+ * middle, stands no farther than the end of its line (thrownShot, HELD AT ITS LINE'S END): 0 where the item says no
+ * end, where the end lies at that place or beyond it, and where it lies behind the middle (a state the rules do not
+ * lay). `at`: the drawn middle and its height over the ground.
+ * `lineEnd` is the contract's own word (src/contracts/world.ts, WorldItem.lineEnd; the scene builder's row O3844), read
+ * as it is typed there. The narrow cast it was read through while the word lay in another head (THE DEBT of the lead's
+ * fx200a, Dec 13, 2026) is out since both heads lie under one tree (the join 68c0a5c63adc5dcf80df24f87b32cc6b1189daa4).
+ */
+function heldBack(item: WorldItem, at: { x: number; y: number; height: number }, cos: number, sin: number, lead: number): number {
+  const end = item.lineEnd;
+  if (!end) return 0;
+  // the way left from the ground place under the drawn middle to the line's end, along the missile's way
+  const left = (end.x - at.x) * cos + (end.y - (at.y + at.height)) * sin;
+  return left >= 0 && left < lead ? lead - left : 0;
 }

@@ -1,0 +1,78 @@
+{
+  "what": "a working look: one knife at the end of its line on its last tick beside the same px of the window on the tick after, a touch window on its own cap row; NOTHING OF THE HOLD is proved (no set before, no set none on this row)",
+  "tree": "70a45e86d91f82cfba05227536b2bd3a9103de77",
+  "the tree is": "STATED by the one who ran the script",
+  "window": "phoneUpright",
+  "where": "the upright phone",
+  "width": 1179,
+  "height": 2556,
+  "seed": 20261202,
+  "share": 1,
+  "rideAs": "NOT a stored ride: the page's own rider on level 1.6, seed 20261202, cap row phone by the window rule (dev.ts, capRowOf), kept alive by the contract's test switch keptAlive (dev.ts, startRun)",
+  "the set": {
+    "md5 of after.md5": "6088978c0345cfbca4793b166ed32749",
+    "record": "85af07610a768f0dd9d6663e17628759",
+    "still of tick 14539": "7203b8b1ff601520e7e502710a64c393",
+    "still of tick 14540": "73b5a6a5460028020b941a58c9c187ec"
+  },
+  "ticks": [
+    14539,
+    14540
+  ],
+  "missiles listed on the first tick": 3,
+  "of them inside the window": 1,
+  "all of them, px of the still": "knife 191 at 1369.37, 1623.37; knife 192 at 1314.16, 2030.97; knife 193 at 1075.70, 2366.09",
+  "by": "enemy_la1_fox_plunder_rider",
+  "followed": {
+    "id": 193,
+    "placePx": [
+      1075.70,
+      2366.09
+    ],
+    "lineEndPx": [
+      1085.38,
+      2373.27
+    ]
+  },
+  "the list of the search": {
+    "file": "out/work/knife-o2569/scan-phoneUpright-ownrow/shotscan-phoneUpright.json",
+    "md5": "d827276f30d1ba58ca27992314d87aeb",
+    "the last tick of the followed knife there": 14539
+  },
+  "the hold": {
+    "NOT proved on this row; the caller names the measures of the sheet of this window ridden on the cap row of the computer": "assets-src/fx-knife/proof/line-end-phoneUpright.measures.json",
+    "md5": "9036f63121b2d7e227ad8d80357e054b"
+  },
+  "the same cut is": "the same px of the window on both ticks, NOT the same place of the ground: the view moves between the ticks (STATED)",
+  "cut": {
+    "sidePx": 240,
+    "atPx": [
+      939,
+      2253
+    ],
+    "moved to stand inside the window, px": [
+      -26,
+      0
+    ],
+    "shownTimes": 4,
+    "files": {
+      "tick 14539": "ea53bead6181ce1a06ff0b938b6c4ff7",
+      "tick 14540": "29c7e283fb43109b69c09d29342f7f45"
+    }
+  },
+  "MEASURED on the drawn stills, compare -metric AE, its own word": {
+    "the two cuts differ on": "53424 (0.9275)",
+    "the two whole stills differ on": "2.9903e+06 (0.992292)"
+  },
+  "what the px that differ are": "the knife AND the lanes AND whatever else a tick moved, the view with it: not told apart without a set none; the count tells nothing of the knife",
+  "what a fresh eye would fault": "SEEN BY THE EFFECTS PAINTER ON THE FIRST MAKING OF THIS SHEET, ON STILLS ALONE (a look that moves is not judged on stills). Flicker or pop: the lane and the knife stand whole on the first tick and are both gone on the next, nothing between. Visible seam or edge: a pale rim rings the knife's dark outline, and the lane's pale edge runs in stairs against the grass. One thing reads as another: the dark blot under the knife lies apart from it, down and to the right, and reads as a stain on the lane before it reads as the knife's shadow; at the still's own size the knife is a sliver a player may not find. Flat or plastic material: the lane is one flat red wash over the grass. Blurry where it should be sharp: the grass is soft where the fence, the banner and the knife are crisp. Said as seen, no kind of the kit: the knife stands short of the round end of its lane. A small grey shape right of the rider's lance stands in both whole stills: UNKNOWN what it is, not hunted.",
+  "sheet": {
+    "name": "Dusk Knight - The Runners knife at its lines end the upright phone on its own cap row tick 14539 beside tick 14540 one knife a working look - 1980x2265.jpg",
+    "md5": "66fef140ffa451bf17f0e9c8b85a96a9",
+    "bytes": 1657521
+  },
+  "standing": [
+    "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.",
+    "No sheet already made is made again for the line and nothing already sent is rewritten."
+  ]
+}

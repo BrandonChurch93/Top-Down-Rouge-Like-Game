@@ -12,6 +12,7 @@ import { HOOK_CARD, PACK, hookSwingPainter, installEffects, swingFacts, swingPai
 import { PART, SWING, lightAt } from '../../../src/world/effects/greatsword';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { HOOK, STRIKE, SWING_KIND, fitOf, hookKeyAt, hookSwing, senseOfAim } from '../../../src/world/effects/swing';
+import { dangerPalette } from '../../../src/world/marks/numbers';
 import part from '../../../assets-src/fx-greatsword/part.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
@@ -169,9 +170,20 @@ describe('the swing of a Hook', () => {
       expect(p!.alpha).toBeLessThanOrEqual(1);
     }
     // a pale, nearly grey tone: the three channels close together and bright; a danger colour's red stands far over its green
+    // PICK (game-plan/GAME-PLAN-settings.md l.197 to l.199 name the danger colours and give the tone no bound; the tone is the pick of src/world/effects/swing.ts l.34 to l.37): pale is the least channel over 180, near grey the channels within 40 of each other. To undo: turn the two bounds below; no src moves.
     const r = (HOOK.tint >> 16) & 255, g = (HOOK.tint >> 8) & 255, b = HOOK.tint & 255;
     expect(Math.min(r, g, b)).toBeGreaterThan(180);
     expect(Math.max(r, g, b) - Math.min(r, g, b)).toBeLessThan(40);
+  });
+  it('is no colour of the plan\'s three danger palettes: neither the pick\'s tone nor the tint of the picture laid', () => {
+    // game-plan/GAME-PLAN-settings.md l.197 to l.199, by the marks' own reader, as haulchain.test.ts reads them
+    const danger = ['default', 'red_green', 'blue_yellow'].flatMap((name) => { const p = dangerPalette(name); return [p.rim, p.core, p.fill, p.bright]; });
+    expect(danger).not.toContain(HOOK.tint);
+    for (const t of [0, 0.2, 0.5, 0.9, 1]) {
+      const laid = run(painter, item({ t }));
+      expect(laid).toHaveLength(1);
+      expect(danger).not.toContain(laid[0]!.tint);
+    }
   });
   it('follows the swing: the keys split the strike evenly, each tick of the strike the key of its share, the whole arc last', () => {
     const ticks = 6, seen: number[] = [];
@@ -195,6 +207,7 @@ describe('the swing of a Hook', () => {
     expect(run(painter, item({ t: 0 }))[0]!.alpha).toBeCloseTo(HOOK.body, 12);
     for (const t of [0.75, 5 / 6, 1]) expect(run(painter, item({ t }))[0]!.alpha).toBeCloseTo(HOOK.body * lightAt(t), 12);
     expect(run(painter, item({ t: 1 }))[0]!.alpha).toBeLessThan(run(painter, item({ t: 0.5 }))[0]!.alpha);
+    // PICK (game-plan/ENEMIES-behaviours.md l.84 says the crescent follows the swing and is silent on how faint it may end): on the strike's last tick the paint is over a fifth of whole. To undo: turn the bound below; the paint is HOOK.body and lightAt of src.
     expect(run(painter, item({ t: 1 }))[0]!.alpha).toBeGreaterThan(0.2);
   });
   it('is fainter on a body the rider cannot hit now, by the data\'s share', () => {
@@ -257,6 +270,7 @@ describe('the swing of a Hook', () => {
       near = Math.min(near, x - it0.x); far = Math.max(far, x - it0.x);
     }
     expect(far).toBeGreaterThan(REACH * 0.99);
+    // PICK (game-plan/ENEMIES-behaviours.md l.84 says "One thin crescent at the edge" and gives thin no measure): along the aim the paint is under 0.3 of the reach deep. To undo: turn the bound below.
     expect((far - near) / REACH).toBeLessThan(0.3);
   });
   it('is a function of its item: the same item gives the same picture, and the sink\'s clock is not read', () => {

@@ -75,6 +75,20 @@ const PAGE = '/src/world/effects/dev/index.html';
 /** The window whose field the rules play in, for every window asked: one run in the four windows. `--field own`: each window's own. */
 const field = typeof a.field !== 'string' || a.field === 'own' ? null : cfg.windows[a.field];
 if (typeof a.field === 'string' && a.field !== 'own' && (!field || typeof field !== 'object')) { console.error(`effects still: there is no window "${a.field}" in config/showcase.json`); process.exit(1); }
+/**
+ * --caprow computer | ipad | phone | window: the cap row the page's own rider is started on (dev.ts, startRun, which refuses a word that is
+ * no row). Left out: computer, the row every still before this word was ridden on. `window`: the row the window rule gives the window whose
+ * field the rules play in (src/core/window.ts, capRow: LR515, point (i); dev.ts, capRowOf), read as the plan lays that window (planWindow),
+ * so that a still of a phone's window is a still of the ride a phone is given. A replay rides its file's own row and reads no word of this.
+ * The other calls of startRun in this file are not turned by this word: they stay on the computer's row, as built.
+ * PICK (PLAN.md lays no word of a dev tool's own words; decided inside this piece by the lead's rule 24): left out, the row is the computer's,
+ * so that no script written before the word makes other stills than it made. Undone: the word after the colon in the line below.
+ * PICK (src/core/window.ts l.30 gives a window its row and names no window for a still whose field is another window's; the lead's rule 24):
+ * with --field, `window` is the row of the field's window, the one whose rules play. Undone: `name` alone handed to planWindow, further down.
+ */
+const capRowWord = typeof a.caprow === 'string' ? a.caprow : 'computer';
+/** A judged window as the plan lays it (src/scenes/test/plan-values.json, windows), in the window rule's own words (src/core/window.ts, WindowSpec): device pixels, the device scale, touch or none. */
+const planWindow = (name) => { const w = JSON.parse(readFileSync(at('src/scenes/test/plan-values.json'), 'utf8')).windows[name]; if (!w || typeof w !== 'object' || !(w.widthPx > 0) || !(w.heightPx > 0) || !(w.deviceScale > 0) || typeof w.touch !== 'boolean') throw new Error(`--caprow window: the plan lays no window "${name}" with its size, its device scale and its touch (src/scenes/test/plan-values.json, windows)`); return { width: w.widthPx, height: w.heightPx, deviceScale: w.deviceScale, touch: w.touch }; };
 /** The ground of the strips: the page's own flat colour (the median of FX7-1's grass, as the bodies' strips have it). */
 const GROUND = typeof a.ground === 'string' ? parseInt(a.ground, 16) : 0x626e24;
 /**
@@ -107,7 +121,8 @@ if (typeof a.packed === 'string') {
         const name = `scratch-${part}-${piece.name}.png`;
         writeFileSync(at(`${OUT}/assets/${pack}/${name}`), bytes);
         json.sheets.push({ file: name, width: piece.size[0], height: piece.size[1], bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') });
-        json.frames[`${part}/${piece.name}`] = { sheet: json.sheets.length - 1, x: 0, y: 0, w: piece.size[0], h: piece.size[1], wL: piece.size[0] / json.pxPerL, hL: piece.size[1] / json.pxPerL, ax: piece.root_share[0], ay: piece.root_share[1], from: [from] };
+        // a piece that says its own `wL` and `hL` (assets-src/fx-steel/puff_scratch.mjs: a frame as the pack's own script cuts it, sharper than the pack's px a L) keeps them
+        json.frames[`${part}/${piece.name}`] = { sheet: json.sheets.length - 1, x: 0, y: 0, w: piece.size[0], h: piece.size[1], wL: piece.wL ?? piece.size[0] / json.pxPerL, hL: piece.hL ?? piece.size[1] / json.pxPerL, ax: piece.root_share[0], ay: piece.root_share[1], from: [from] };
       }
       writeFileSync(file, JSON.stringify(json));
       console.log(`effects still: ${index.pieces.length} scratch pieces of ${folder} listed in the copied pack ${pack} as ${part}/<name> (in no pack of the game)`);
@@ -170,8 +185,10 @@ async function open(name) {
     const zoom = typeof a.zoom === 'string' ? Number(a.zoom) : null;
     // --starter rime_glaive: the ride begins with that weapon in the place of the first ride's (dev.ts, startRun)
     const starter = typeof a.starter === 'string' ? a.starter : null;
-    await page.evaluate(([s, f, l, z, st]) => window.effectsDev.startRun('computer', s, f ?? undefined, l ? { land: l[0], level: l[1] } : undefined, z ?? undefined, st ?? undefined), [seed, field ? field.width / field.height : null, lvl, zoom, starter]);
-    if (lvl) rideAs[name] = `NOT a stored ride: the page's own rider on level ${a.level}, seed ${seed}, cap row computer, kept alive by the contract's test switch keptAlive (dev.ts, startRun)${zoom ? `, the field's zoom at the start ${zoom}` : ''}${starter ? `, begun with the weapon ${starter} in the place of the first ride's starter` : ''}${meetAt >= 0 ? `, from tick ${meetAt} steered at the bodies nearest him (dev.ts, meet)` : ''}`;
+    // --caprow: the row of this ride is the word's; for `window`, the row the page says for the window whose field the rules play in (--field, or this window)
+    const row = capRowWord === 'window' ? await page.evaluate(([w]) => window.effectsDev.capRowOf(w), [planWindow(typeof a.field === 'string' && a.field !== 'own' ? a.field : name)]) : capRowWord;
+    await page.evaluate(([r, s, f, l, z, st]) => window.effectsDev.startRun(r, s, f ?? undefined, l ? { land: l[0], level: l[1] } : undefined, z ?? undefined, st ?? undefined), [row, seed, field ? field.width / field.height : null, lvl, zoom, starter]);
+    if (lvl) rideAs[name] = `NOT a stored ride: the page's own rider on level ${a.level}, seed ${seed}, cap row ${row}${capRowWord === 'window' ? ' by the window rule (dev.ts, capRowOf)' : ''}, kept alive by the contract's test switch keptAlive (dev.ts, startRun)${zoom ? `, the field's zoom at the start ${zoom}` : ''}${starter ? `, begun with the weapon ${starter} in the place of the first ride's starter` : ''}${meetAt >= 0 ? `, from tick ${meetAt} steered at the bodies nearest him (dev.ts, meet)` : ''}`;
   }
   const loaded = await page.evaluate(([b]) => window.effectsDev.load(b), [`/${OUT}/assets/`]);
   if (!loaded.effects) { failed = true; console.error(`effects still: ${name}: the effects' painters do not stand (${JSON.stringify(loaded)})`); }
@@ -617,6 +634,9 @@ try {
   }
   if (typeof a.floor === 'string') {
     const [from, to, step] = a.floor.split(',').map(Number);
+    // --crowd 3: each sample says too who stands about the knight within that many L of his middle, the view's zoom as the state holds it and
+    // the danger marks under him (dev.ts, crowdNow; ./crowd.ts; the knight painter's row kp131): the search for a still of him in a crowd
+    const crowdBy = typeof a.crowd === 'string' ? Number(a.crowd) : null;
     for (const name of names) {
       const w = await open(name);
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
@@ -625,7 +645,7 @@ try {
       for (let t = from; t <= to; t += step) {
         const got = await w.page.evaluate(([at]) => window.effectsDev.rideToTick(at), [t]);
         if (got.end !== 'reached') { ended = { tick: got.tick, end: got.end }; break; }
-        const seen = await w.page.evaluate(([half]) => {
+        const seen = await w.page.evaluate(([half, reach]) => {
           window.effectsDev.show(0);
           const c = document.querySelector('canvas');
           const pad = document.createElement('canvas');
@@ -644,14 +664,21 @@ try {
           for (let i = 0; i < d.length; i += 4) { hist[Math.round(0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2])]++; r += d[i]; gr += d[i + 1]; b += d[i + 2]; }
           let acc = 0, median = 0;
           for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc * 2 >= n) { median = v; break; } }
-          return { median, mean: [Math.round(r / n), Math.round(gr / n), Math.round(b / n)], knight: [Math.round(k.px), Math.round(k.py)], censerL: smoke.length ? smoke[0].sizeL : 0 };
-        }, [3 * got.pxPerL]);
+          return { median, mean: [Math.round(r / n), Math.round(gr / n), Math.round(b / n)], knight: [Math.round(k.px), Math.round(k.py)], censerL: smoke.length ? smoke[0].sizeL : 0, ...(reach ? { crowd: window.effectsDev.crowdNow(reach) } : {}) };
+        }, [3 * got.pxPerL, crowdBy]);
         if (seen) samples.push({ tick: got.tick, bodies: got.enemies, ...seen });
       }
       const withSmoke = samples.filter((x) => x.censerL > 0).sort((x, y) => x.median - y.median || x.tick - y.tick);
       writeFileSync(`${OUT}/floor-${name}.json`, JSON.stringify({ window: name, width: w.width, height: w.height, seed, replay: typeof a.replay === 'string' ? a.replay : null, rideAs: rideAs[name] ?? null, from, to, step, ended, sampled: samples.length, withCenser: withSmoke.length, samples }));
       const say = (x) => `tick ${x.tick} (median light ${x.median} of 255, mean colour ${x.mean.join(' ')}, Censer ${x.censerL} L, ${x.bodies} bodies)`;
       console.log(`effects still: ${name}: floor: ${samples.length} samples${ended ? `, the ride ended at tick ${ended.tick} (${ended.end})` : ''}, ${withSmoke.length} with a Censer's smoke listed${withSmoke.length ? `, the first at tick ${Math.min(...withSmoke.map((x) => x.tick))}; the darkest: ${withSmoke.slice(0, 6).map(say).join('; ')}; the palest: ${withSmoke.slice(-4).reverse().map(say).join('; ')}` : ''}`);
+      if (crowdBy) {
+        // the steps a still of the knight in a crowd may be taken on: a foe in every quarter within the reach and none over him; by the floor's light
+        const inCrowd = samples.filter((x) => x.crowd && x.crowd.everySide && x.crowd.over === 0).sort((x, y) => x.median - y.median || x.tick - y.tick);
+        const sayCrowd = (x) => `tick ${x.tick} (median light ${x.median}, view zoom ${x.crowd.viewZoom}, ${x.crowd.within} within ${crowdBy} L, quarters ${x.crowd.quarters.join(' ')}${x.crowd.inMark ? `, inMark yes, the marks whose shape holds his ground point: ${x.crowd.marksUnder.join(' ') || 'none'}` : ''})`;
+        const inMarks = inCrowd.filter((x) => x.crowd.inMark);
+        console.log(`effects still: ${name}: crowd: ${inCrowd.length} of ${samples.length} samples with a foe in every quarter within ${crowdBy} L and none over him; the darkest: ${inCrowd.slice(0, 6).map(sayCrowd).join('; ')}; the palest: ${inCrowd.slice(-6).reverse().map(sayCrowd).join('; ')}; of them inside a danger mark BY THE SCENE'S OWN inMark at his ground point (in-mark.ts: a mark's paint with its outset, a thinning warning, or near a missile) ${inMarks.length}: ${inMarks.slice(0, 8).map(sayCrowd).join('; ')}`);
+      }
       await w.context.close();
     }
   }
@@ -1171,6 +1198,131 @@ try {
         console.log(`effects still: ${file}  ages ${shot.dust.map((d) => d.age).join(',')}`);
       }
       writeFileSync(`${OUT}/dust-${name}.json`, JSON.stringify({ window: name, width: w.width, height: w.height, seed, level: typeof a.level === 'string' ? a.level : null, rideAs: rideAs[name] ?? null, from, count, ages, steps: [...steps.values()], stills: facts }));
+      await w.context.close();
+    }
+  }
+  // A HIT FOE CUT IN ITS STATES, FOR A SHEET (the lead's fx187 of Dec 13, 2026, 11:03 AM MT, (4)(d), and his fx188; dev/hits.ts): stills, no measure.
+  //   --replay <file> --hits <from>,<to>,<every> --hitshare <share> [--hitwant regular:2,elite:2,namedElite:1] [--hitnear 3] [--hitcut 240]
+  //       rides the stored ride and looks, every so many STEPS from <from> to <to>, at the picture of that step. THE FIRST TIME a foe of a form still wanted
+  //       (--hitwant: by form, how many LOOKS) and of a look not yet cut for it wears the hit's bit with no other foe within --hitnear L, the picture is cut
+  //       about it, --hitcut px a side at the picture's own px, in its states: `plain` (before the page's word), `whole` (Flashing on, the white as the game
+  //       lays it), `none` (the body as if not just hit), `share` (on, the white at --hitshare of its strength), `reduced` (the scene told the word as the
+  //       app tells it, at this draw: the ride was ridden under on) and `back` (the scene told its start word again). THE BLOW IS THE RIDE'S OWN.
+  //   [--hitcrowd <from>,<to> [--hitcrowdcut 720]]   between those steps, each time more foes wear the hit's bit than at any step before, the same cuts
+  //       about the knight (the files of the step before are written over: the last stands, the step with the most).
+  //   [--hitstand <from>:<look>:<form>:<size in L>]   A STAND-IN, NOT THE RULES (fx188: "lay him by your tool word ... name the panel as laid by a tool"):
+  //       at the first step from <from> on at which a foe not hit stands with no other foe near and no foe of the picture is hit, that foe is laid by the
+  //       painter of the body named, as that body, at that size, the hit's bit on (dev.ts, hitStandAt), and cut as above; `plain` is the ride's own foe.
+  //   hits-<window>-s<step>-f<id>-<state>.png, hits-<window>-crowd-<state>.png, hits-<window>.json. PROVED IN THE FACTS, by cut: `wrapTurnsNothing` (plain
+  //   and whole are one picture, byte for byte; of a stand-in, not asked) and `backAsItWas` (back is whole again). The run stops when all is cut.
+  //   A LOOK COSTS NO PICTURE (dev.ts, listedNow: the scene's list of the step alone; MEASURED with a picture a look, 1,471 looks of the wide window cost
+  //   387 s): a picture is drawn where a cut is made. `sizesSeen` of the facts: by look and form, the size in L of a body of it the looks saw (the last
+  //   seen), so a stand-in of ANOTHER ride reads its size from a ride that holds that body, cut there or not.
+  //   THE SEARCH ENDS AT <to>, found or not; --hitcrowd's stretch may lie beyond <to> and is ridden after it. --hitstand's size may be the word `seen`:
+  //   the size of a body of that look and form the looks of THIS ride saw (none laid until one is seen); and no stand-in is laid where the ride itself
+  //   has brought that body alone to a hit (`stood` of the facts is then true with no cut marked standIn).
+  if (typeof a.hits === 'string') {
+    const [from, to, every] = a.hits.split(',').map(Number);
+    if (!(from >= 0) || !(to >= from) || !(every >= 1)) throw new Error('--hits wants <from>,<to>,<every>, steps');
+    const share = Number(a.hitshare);
+    if (!(share > 0 && share <= 1)) throw new Error('--hits wants --hitshare <share>, over 0 and up to 1');
+    const want = Object.fromEntries((typeof a.hitwant === 'string' ? a.hitwant : 'regular:2,elite:2,namedElite:1').split(',').map((x) => { const [form, n] = x.split(':'); return [form, Number(n)]; }));
+    const nearL = typeof a.hitnear === 'string' ? Number(a.hitnear) : 3;
+    const side = typeof a.hitcut === 'string' ? Number(a.hitcut) : 240;
+    const crowd = typeof a.hitcrowd === 'string' ? a.hitcrowd.split(',').map(Number) : null;
+    const crowdSide = typeof a.hitcrowdcut === 'string' ? Number(a.hitcrowdcut) : 720;
+    const standAsked = typeof a.hitstand === 'string' ? a.hitstand.split(':') : null;
+    if (standAsked && (standAsked.length !== 4 || !(Number(standAsked[0]) >= 0) || !(standAsked[3] === 'seen' || Number(standAsked[3]) > 0))) throw new Error('--hitstand wants <from>:<look>:<form>:<size in L, or the word seen>');
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const taken = {}, cuts = [], forms = new Set(), hitForms = new Set(), sizes = {};
+      let most = 0, crowdCut = null, stood = standAsked === null, end = 'reached', last = from, looked = 0;
+      const wanted = () => Object.entries(want).some(([form, n]) => (taken[form] ?? []).length < n);
+      // the search for the lone foes and the stand-in ends at <to>, found or not; the crowd's stretch is ridden after it, be it beyond <to>
+      const searching = (s) => s <= to && (wanted() || !stood);
+      for (let s = from; end === 'reached' && (searching(s) || (crowd !== null && s <= crowd[1])); s += every) {
+        // the stand-in is not laid where the ride itself has brought that body alone to a hit; its size is the caller's, or (the word `seen`) that of
+        // such a body the looks of this ride saw: until one is seen, none is laid
+        if (!stood && (taken[standAsked[2]] ?? []).includes(standAsked[1])) stood = true;
+        // nothing left to find, or the search's last step passed, before the crowd's stretch: the ride goes straight to its first step
+        if (!searching(s) && crowd !== null && s < crowd[0]) s = crowd[0];
+        // beyond <to> (the crowd's stretch) no lone foe is cut and no stand-in laid
+        const standSize = stood || s > to ? 0 : standAsked[3] === 'seen' ? sizes[`${standAsked[1]}|${standAsked[2]}`] ?? 0 : Number(standAsked[3]);
+        const got = await w.page.evaluate(([step, n, wants, had, sh, sd, W, H, cr, best, csd, st]) => {
+          const d = window.effectsDev;
+          const g = d.rideToStep(step);
+          if (g.end !== 'reached') return { end: g.end, step: g.step };
+          // PICK (rule 24 (1), inside my piece; the lead's fx187 (4)(d) names the panels of the sheet and is silent on the way they are found): a look
+          // costs no picture, the scene's list of the step alone (dev.ts, listedNow); a cut draws its own pictures (pngCut). MEASURED with a picture a
+          // look: 0.26 s a look. Undo: the page's word `show` at this line in place of `listedNow`.
+          d.listedNow(0);
+          const seen = d.foesDrawn(n);
+          const hit = seen.foes.filter((f) => f.hit);
+          const key = (f) => `${f.look}|${f.form}`;
+          const out = { end: g.end, step: g.step, tick: g.tick, pxPerL: g.pxPerL, foes: seen.foes.length, hits: hit.length, forms: [...new Set(seen.foes.map(key))], hitForms: [...new Set(hit.map(key))], sizes: Object.fromEntries(seen.foes.map((f) => [key(f), f.size])) };
+          const cutAbout = (cx, cy, sidePx, stand) => {
+            const x = Math.max(0, Math.min(W - sidePx, Math.round(cx - sidePx / 2))), y = Math.max(0, Math.min(H - sidePx, Math.round(cy - sidePx / 2)));
+            const of = () => d.pngCut(0, x, y, sidePx, sidePx);
+            const states = { plain: of() };
+            if (stand) d.hitStandAt(stand.id, stand.look, stand.form, stand.size);
+            d.hitsShownAs('game'); states.whole = of();
+            d.hitsShownAs('none'); states.none = of();
+            d.hitsShownAs('share', sh); states.share = of();
+            d.hitsShownAs('game');
+            d.sceneMotion(false, 'reduced'); states.reduced = of();
+            d.sceneMotion(false, null); states.back = of();
+            if (stand) { d.hitStandAt(0, '', '', 0); d.hitsShownAs('game'); }
+            return { box: { x, y, side: sidePx }, states };
+          };
+          const lone = d.loneHitDrawn(n, wants, had);
+          if (lone) out.lone = { foe: lone, ...cutAbout(lone.px, lone.py, sd, null) };
+          else if (st && step >= st.from && hit.length === 0) {
+            const alone = seen.foes.find((f) => f.near === 0 && f.px >= sd / 2 && f.px <= W - sd / 2 && f.py >= sd / 2 && f.py <= H - sd / 2);
+            if (alone) out.stand = { foe: alone, as: st, ...cutAbout(alone.px, alone.py, sd, { id: alone.id, look: st.look, form: st.form, size: st.size }) };
+          }
+          if (cr && step >= cr[0] && step <= cr[1] && hit.length > best) { const k = d.riderNow(); out.crowd = { knight: k, hitIds: hit.map((f) => f.id), ...cutAbout(k.px, k.py, csd, null) }; }
+          return out;
+        }, [s, nearL, s <= to ? want : {}, taken, share, side, w.width, w.height, crowd, most, crowdSide, standSize > 0 ? { from: Number(standAsked[0]), look: standAsked[1], form: standAsked[2], size: standSize } : null]);
+        end = got.end; last = got.step; looked += 1;
+        if (end !== 'reached') break;
+        for (const k of got.forms) forms.add(k);
+        for (const k of got.hitForms) hitForms.add(k);
+        for (const [k, v] of Object.entries(got.sizes)) sizes[k] = v;
+        const store = (states, stem) => {
+          const files = {};
+          for (const [state, url] of Object.entries(states)) {
+            const file = `${OUT}/${stem}-${state}.png`, bytes = pngBytes(url);
+            writeFileSync(at(file), bytes);
+            files[state] = { file, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') };
+          }
+          return files;
+        };
+        const fact = (what, c, stem, standIn) => {
+          const files = store(c.states, stem);
+          return { what, step: got.step, tick: got.tick, pxPerL: got.pxPerL, foesInThePicture: got.foes, foesHit: got.hits, cut: c.box, files, standIn, wrapTurnsNothing: standIn ? null : files.plain.sha256 === files.whole.sha256, backAsItWas: files.back.sha256 === files.whole.sha256 };
+        };
+        if (got.lone) {
+          const f = got.lone.foe;
+          (taken[f.form] ??= []).push(f.look);
+          cuts.push({ ...fact('a lone foe at a hit of the ride', got.lone, `hits-${name}-s${got.step}-f${f.id}`, false), foe: f });
+          console.log(`effects still: ${name}: step ${got.step}: ${f.look} as ${f.form}, alone at a hit`);
+        }
+        if (got.stand) {
+          stood = true;
+          cuts.push({ ...fact('A STAND-IN, NOT THE RULES: a foe of the ride laid as another body by the tool, the hit\'s bit laid by the tool', got.stand, `hits-${name}-s${got.step}-f${got.stand.foe.id}-stand`, true), foe: got.stand.foe, laidAs: got.stand.as });
+          console.log(`effects still: ${name}: step ${got.step}: the foe ${got.stand.foe.id} laid as ${got.stand.as.look} as ${got.stand.as.form} by the tool`);
+        }
+        if (got.crowd) {
+          most = got.hits;
+          crowdCut = { ...fact('the crowd about the knight at the step with the most foes at a hit', got.crowd, `hits-${name}-crowd`, false), knight: got.crowd.knight, hitIds: got.crowd.hitIds };
+        }
+      }
+      const facts = { window: name, width: w.width, height: w.height, seed, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, from, to, every, lastStep: last, stepsLooked: looked, end, share, nearL, cutPx: side, want, taken, stillWanted: wanted(), stood: standAsked === null ? null : stood, crowdAsked: crowd, crowdCutPx: crowdSide, formsSeen: [...forms].sort(), formsSeenAtAHit: [...hitForms].sort(), sizesSeen: sizes, cuts, crowd: crowdCut };
+      writeFileSync(at(`${OUT}/hits-${name}.json`), JSON.stringify(facts, null, 1));
+      console.log(`effects still: hits-${name}.json: ${cuts.length} cuts${crowdCut ? `, the crowd of step ${crowdCut.step} (${crowdCut.foesHit} at a hit)` : ''}, looked at ${looked} steps to ${last} (${end})`);
+      if (cuts.some((c) => c.wrapTurnsNothing === false || !c.backAsItWas) || (crowdCut && (!crowdCut.wrapTurnsNothing || !crowdCut.backAsItWas))) { failed = true; console.error(`effects still: ${name}: a cut's plain and whole, or its whole and back, are not one picture: see the facts`); }
+      if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
       await w.context.close();
     }
   }
@@ -2224,6 +2376,11 @@ try {
     // out of the copy the scene is shown, and its lane, that hazard's mark, goes with it (MEASURED Dec 11, 2026, between 5:23 PM and 5:28 PM MT: about 199,000 px of each flight still of the
     // Fox's flick). The twin of such a missile's own paint is a local trial whose painter lays nothing (assets-src/fx-knife/lane_sheet.py, NONE).
     const keepShots = a.keepshots === true || a.keepshots === 'true';
+    // --keysshare 1: each still of the keys is drawn at that share of its tick (0, its start, is the word left out: the stills as they were); the missile of a still is laid
+    // between the place it was and the place it is by it (src/scenes/level/model.ts, hazard: lerp), so the END of a tick, the share 1, is where a thrown piece stands nearest
+    // its line's end (the keeper's row O2569). Written into each still's record as `share`.
+    const keysShare = typeof a.keysshare === 'string' ? Number(a.keysshare) : 0;
+    if (!(keysShare >= 0 && keysShare <= 1)) throw new Error(`--keysshare ${a.keysshare}: a share of a tick from 0 to 1 is wanted`);
     const hideShots = keepShots && (a.noshots === true || a.noshots === 'true');
     for (const name of names) {
       const w = await open(name);
@@ -2253,11 +2410,11 @@ try {
           : await w.page.evaluate(([f]) => window.effectsDev.flashHere(f), [[l.what]]);
         for (const k of l.after ?? after) {
           await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [l.tick + k]);
-          const shot = await w.page.evaluate(() => { window.effectsDev.show(0); return { url: window.effectsDev.png(0), rider: window.effectsDev.riderNow(), shapes: window.effectsDev.shapesListed(), bodies: window.effectsDev.bodies(), shots: window.effectsDev.shotsListed() }; });
+          const shot = await w.page.evaluate(([sh]) => { window.effectsDev.show(sh); return { url: window.effectsDev.png(sh), rider: window.effectsDev.riderNow(), shapes: window.effectsDev.shapesListed(), bodies: window.effectsDev.bodies(), shots: window.effectsDev.shotsListed() }; }, [keysShare]);
           const file = `${OUT}/keys-${name}-t${l.tick}-${l.what}-a${k}${bare ? '-bare' : ''}${hideShots ? '-noshots' : ''}.png`;
           const bytes = pngBytes(shot.url);
           writeFileSync(at(file), bytes);
-          said.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), window: name, width: w.width, height: w.height, tick: l.tick + k, laidAt: l.tick, what: l.what, after: k, bare, riderAtLay: at0, rider: shot.rider, laid, shapes: shot.shapes.filter((x) => String(x.look ?? '').startsWith('mutation_') || keepLooks.includes(String(x.look ?? ''))), bodies: shot.bodies, ...(keepShots ? { shots: shot.shots, noShots: hideShots } : {}) });
+          said.push({ file, sha256: createHash('sha256').update(bytes).digest('hex'), window: name, width: w.width, height: w.height, tick: l.tick + k, laidAt: l.tick, what: l.what, after: k, share: keysShare, bare, riderAtLay: at0, rider: shot.rider, laid, shapes: shot.shapes.filter((x) => String(x.look ?? '').startsWith('mutation_') || keepLooks.includes(String(x.look ?? ''))), bodies: shot.bodies, ...(keepShots ? { shots: shot.shots, noShots: hideShots } : {}) });
           console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${l.tick + k}`);
         }
       }
@@ -2307,7 +2464,7 @@ try {
       await w.context.close();
     }
   }
-  //   --replay <file> --guide <step>:<n> --guideblock <css px> [--flashing reduced|off] [--scenereduce] [--unlit <looks>|all] [--guidecontrol <k>] [--calm <kind:how,...>] [--guidemute <looks>] [--guidekinds true] [--guideas <name>]
+  //   --replay <file> --guide <step>:<n> --guideblock <css px> [--flashing reduced|off] [--scenereduce] [--unlit <looks>|all] [--guidecontrol <k>] [--calm <kind:how,...>] [--guidemute <looks>] [--guidekinds true] [--screenshake <pct>] [--guideas <name>]
   // --unlit greatsword,pyre_nova or all: those looks painted by the game's own line with their ADDED LIGHT not laid (dev.ts, unlightShapes), all else as it
   // is and the player's Flashing as said: the run beside the run without tells whose light a count was.
   // <n> pictures from that STEP, one a step, each read back in the page and brought to blocks of <css px> times the window's device scale (the plan's:
@@ -2334,10 +2491,17 @@ try {
       const w = await open(name);
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
       if (sceneReduce || word !== 'on') await w.page.evaluate(([r, f]) => window.effectsDev.sceneMotion(r, f), [sceneReduce, word === 'on' ? null : word]);
+      // --screenshake <pct>: A MEASURE ALONE (the lead's scene238 (3) of Dec 13, 2026, 4:06 AM MT: "the screen shake out alone, the lights as they are"): the player's
+      // Screen shake handed to the scene as the setting writes it (dev.ts, sceneShake; 0: the whole shake out, its move, its roll and its reach, from the next
+      // picture on). With --scenereduce the scene reads the reduce share instead (model.ts), so the two are not asked together. Name the run with --guideas.
+      const shakePct = a.screenshake !== undefined ? Number(a.screenshake) : null;
+      if (shakePct !== null && typeof a.guideas !== 'string') throw new Error('--screenshake wants --guideas: a measure is named by its run');
+      if (shakePct !== null && sceneReduce) throw new Error('--screenshake with --scenereduce: under Reduce Motion the scene reads the reduce share, not the setting');
+      const shakeSaid = shakePct !== null ? await w.page.evaluate(([p]) => window.effectsDev.sceneShake(p), [shakePct]) : null;
       const unlit = typeof a.unlit === 'string' ? a.unlit.split(',').filter(Boolean) : [];
       const unlitLooks = unlit.length ? await w.page.evaluate(([l]) => window.effectsDev.unlightShapes(l), [unlit]) : [];
-      // --calm spark:reduced,spark:off,number:mute,enemy:noflash: every thing of those KINDS painted by its own painter handed the word `reduced` or `off`, by nothing, or (a
-      // body) as if not just hit (dev.ts, calmKinds), all else as it is: the run beside the run without tells whose paint a count was, another owner's too.
+      // --calm spark:reduced,spark:off,number:mute,enemy:noflash,enemy:white@<share>: every thing of those KINDS painted by its own painter handed the word `reduced` or `off`, by nothing, or (a
+      // body) as if not just hit, or (a body) with the white of its hit at a share of itself (dev.ts, calmKinds; dev/white.ts), all else as it is: the run beside the run without tells whose paint a count was, another owner's too.
       const calm = typeof a.calm === 'string' ? a.calm.split(',').filter(Boolean) : [];
       const calmed = calm.length ? await w.page.evaluate(([l]) => window.effectsDev.calmKinds(l), [calm]) : [];
       // --guidemute censer,greatsword: the weapons' shapes of those looks painted by nothing, paint and light (dev.ts, muteShapes): what a look carries of a count
@@ -2360,6 +2524,7 @@ try {
       rmSync(at(file), { force: true });
       mkdirSync(at(`${OUT}/guide-control`), { recursive: true });
       const steps = [], ticks = [], control = [];
+      const shaken = { pictures: 0, firstStep: null, lastStep: null, mostAmplitudeL: 0, mostMovedPx: 0, mostRollRad: 0 };
       let rows = 0, cols = 0, pxPerL = 0;
       for (let i = 0; i < n; i++) {
         const got = await w.page.evaluate(([s]) => window.effectsDev.rideToStep(s), [s0 + i]);
@@ -2368,6 +2533,12 @@ try {
         const g = await w.page.evaluate(([b, p, sh]) => window.effectsDev.guideBlocks(sh, b, p), [blockPx, withPng, share]);
         rows = g.rows; cols = g.cols; pxPerL = got.pxPerL;
         appendFileSync(at(file), Buffer.from(g.b64, 'base64'));
+        // THE SCENE'S SHAKE OF THIS PICTURE, as the scene says it after its draw (dev.ts, shakeNow): written into the facts so that a run with the Screen shake
+        // out can be told from a stretch that has no shake in it (the lead's scene238 (3) (a); the first such run gave the bytes of the run with it in)
+        const sk = await w.page.evaluate(() => window.effectsDev.shakeNow());
+        const movedPx = Math.hypot(sk.x, sk.y) * got.pxPerL;
+        if (sk.amplitudeL > 0 || sk.roll !== 0 || movedPx > 0) { shaken.pictures++; shaken.firstStep ??= got.step; shaken.lastStep = got.step; }
+        shaken.mostAmplitudeL = Math.max(shaken.mostAmplitudeL, sk.amplitudeL); shaken.mostMovedPx = Math.max(shaken.mostMovedPx, movedPx); shaken.mostRollRad = Math.max(shaken.mostRollRad, Math.abs(sk.roll));
         steps.push(got.step); ticks.push(got.tick);
         if (tally) {
           const listed = await w.page.evaluate(() => window.effectsDev.allListed());
@@ -2381,7 +2552,7 @@ try {
           control.push({ i, file: png });
         }
       }
-      writeFileSync(at(`${OUT}/guide-${tag}-${name}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, deviceScale: scale, blockCss, blockPx, rows, cols, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, seed, flashing: word, sceneReduce, unlit: unlitLooks, calm: calmed, mutedShapes: mutedLooks, ...(dimmedAs ? { trialDimmed: dimmedAs } : {}), ...(tally ? { listedOverTheStretch: tally } : {}), shareOfTheTick: share, fromStep: s0, pictures: steps.length, hz: JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8')).sim_step_hz.value, pxPerL, steps, ticks, control, blood, brightness, quality }) + '\n');
+      writeFileSync(at(`${OUT}/guide-${tag}-${name}.json`), JSON.stringify({ window: name, width: w.width, height: w.height, deviceScale: scale, blockCss, blockPx, rows, cols, replay: a.replay ?? null, rideAs: rideAs[name] ?? null, seed, flashing: word, sceneReduce, unlit: unlitLooks, calm: calmed, mutedShapes: mutedLooks, ...(shakeSaid !== null ? { screenShakePct: shakeSaid } : {}), theScenesShakeOverTheStretch: shaken, ...(dimmedAs ? { trialDimmed: dimmedAs } : {}), ...(tally ? { listedOverTheStretch: tally } : {}), shareOfTheTick: share, fromStep: s0, pictures: steps.length, hz: JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8')).sim_step_hz.value, pxPerL, steps, ticks, control, blood, brightness, quality }) + '\n');
       console.log(`effects still: ${file}: ${steps.length} pictures from step ${s0}, ${rows} by ${cols} blocks of ${blockPx} px`);
       if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
       await w.context.close();
@@ -2682,11 +2853,13 @@ try {
         await w.page.evaluate(() => { window.effectsDev.markShown(false); window.effectsDev.groundShownAs(null); });
       }
       // --more 14940,14960: the same run ridden on to each later tick, the painted still alone
-      let sparksSaid = null, marksSaid = null, wingsSaid = null, wingsLastSaid = null, wingBeatSaid = null, wingsRootedSaid = null;
+      let sparksSaid = null, marksSaid = null, wingsSaid = null, wingsLastSaid = null, wingBeatSaid = null, wingsRootedSaid = null, wingsToldSaid = null;
       for (const t of more) {
         // --wingsrooted reach: the same offer grown out to the blow's own reach (dev/wings.ts, WING_AT_REACH: a film's third pane)
         // --wingsrooted: THE LIGHT BEGUN AT THE WING, A SHEET'S ONE OFFER (dev.ts, wingsRooted): the look of the Holy line's sweep painted by the offer on the item the scene lists; said before the ride goes on
         if (a.wingsrooted && !wingsRootedSaid) wingsRootedSaid = { ...(await w.page.evaluate(([r]) => window.effectsDev.wingsRooted(r), [a.wingsrooted === 'reach'])), by: 'the dev page: the sheet\'s offer in the place of the game\'s own painter of the look; the item is the scene\'s; nothing of it in the game' };
+        // --wingstold: THE GAME'S OWN PAINTER OF THE WING SWEEP'S LIGHT ON THE WORDS THE SCENE IS TO TELL, the page's stand-in (dev.ts, wingsTold; row O2121): said before the ride goes on
+        if (a.wingstold && !wingsToldSaid) wingsToldSaid = await w.page.evaluate(() => window.effectsDev.wingsTold());
         // --wingslast built|fade|second,<at>,<spread>,<out>: THE WING SWEEP'S LIGHT OF A SHEET (dev.ts, wingsLast): the wings' boxes laid by the page at the tick <at>, as built or one of two offers; said before the ride goes on
         if (typeof a.wingslast === 'string' && !wingsLastSaid) { const [way, at0, sp, out] = a.wingslast.split(','); wingsLastSaid = { ...(await w.page.evaluate(([x, y, z, q]) => window.effectsDev.wingsLast(x, y, z, q), [way, Number(at0), Number(sp), Number(out)])), by: 'the dev page: the wings\' boxes as the rules lay them, into a copy of the list of shapes; the two offers are painted by the page; nothing of it in the game' }; }
         // --wingbeat <stage>,<at>: THE KNIGHT'S WING PLAYING ITS BEAT, a scratch film's (dev.ts, wingBeat): the rider's painter is given the Holy stage and the tick of the sweep; said before the ride goes on
@@ -2805,7 +2978,7 @@ try {
         const riderHurt = await w.page.evaluate(() => window.effectsDev.riderHurt());
         // where the stand-in marks' middles fall in THIS picture by the scene's own camera and shake (dev.ts, pointsDrawn): what a sheet's script reads the drawn mark against
         const marksPx = marksSaid ? await w.page.evaluate(([ps]) => window.effectsDev.pointsDrawn(ps), [marksSaid.laid.map((m) => ({ x: m.shape.x ?? (m.shape.x0 + m.shape.x1) / 2, y: m.shape.y ?? (m.shape.y0 + m.shape.y1) / 2 }))]) : null;
-        facts.push({ file, ...(stepsOn.length ? { stepsOn: t } : {}), ...(veer ? { veer: { fromTick: veer[0], degreesALeg: veer[1], stampsALeg: veer[2], said: 'the dev page: its rider rides straight legs from that tick, each turned so from the leg before (dev.ts, veer): another ride than without' } } : {}), ...(noCorner ? { stonesNoCorner: 'the dev page: the Rune Stone handed `arc` below 0 (not told), as with no word of its last corner' } : {}), ...(muteShapes.length ? { mutedShapes: { looks: muteShapes, by: 'the dev page: the shapes of those looks painted by nothing, for a still to be laid beside the one with them' } } : {}), ...(censerDriftSaid ? { censerDrift: censerDriftSaid } : {}), ...(nomarks ? { nomarks } : {}), ...(groundTwins ? { groundAs: groundTwins, groundShownAt, smokeShownAt, gems } : {}), ...(marksSaid ? { marks: marksSaid, marksPx } : {}), ...(wingsSaid ? { wings: wingsSaid } : {}), ...(wingsLastSaid ? { wingsLast: wingsLastSaid } : {}), ...(wingsRootedSaid ? { wingsRooted: wingsRootedSaid, wingsRootedSeen: await w.page.evaluate(() => window.effectsDev.wingsRootedSeen()) } : {}), ...(wingBeatSaid ? { wingBeat: wingBeatSaid } : {}), ...(riderBox !== undefined ? { riderBox } : {}), ...(sparksSaid ? { sparks: sparksSaid } : {}), ...(sparkFoes ? { sparkFoes } : {}), ...(a.hiderider ? { riderHidden: true } : {}), riderAt, riderHurt, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', share: shot.share, ...(shot.ground ? { ground: shot.ground } : {}), blood, brightnessPct: brightness, counts: shot.counts, swings: shot.swings, knight: shot.knight, shapes: shot.shapes, want, ...(typeof a.hide === 'string' ? { hidden: { looks: a.hide.split(','), by: 'the dev page: the shapes of those looks painted by nothing, for a still to be laid beside the one with them' } } : {}), ...(mute.length ? { mutedRings: { looks: mute, by: 'the dev page: those rings painted by nothing, for a still to be laid beside the one with them' } } : {}), ...motion, ...(smites ? { smites: { mode: smites, by: 'the dev page, not the scene: the scene lists the look smite itself where the event says smite (src/scenes/level/model.ts), so `event` changes no picture; `big` and `all` are not the rules' } } : {}), ...(reviveAs ? { reviveAs: { at: 'levelEarned', by: 'the dev page: a stand-in ride, the scene is handed a revived event in the place of each levelEarned of the report' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(reduce ? { reduceMotion: { on: 'every ring', by: 'the dev page: the bit laid on a copy of each ring item; the scene sets it on the rider alone' } } : {}), ...(pulsed ? { pulse: pulsed } : {}), ...(typeof a.rot === 'string' ? { rot: { mode: a.rot, deaths: shot.rot, by: a.rot === 'none' ? 'the dev page, the control of a measure: the word of the rot that the scene lays on a death\'s burst is taken off before the painter, so the game\'s own splash is painted by nothing; nothing is stood in' : 'the dev page, not a ride: the Blightborn spread stood in at every death of the ride, in a copy of the list of shapes; with `whole` the word on the burst that the scene will lay itself' } } : {}), inView: shot.inView, sha256: save(file, shot.url) });
+        facts.push({ file, ...(stepsOn.length ? { stepsOn: t } : {}), ...(veer ? { veer: { fromTick: veer[0], degreesALeg: veer[1], stampsALeg: veer[2], said: 'the dev page: its rider rides straight legs from that tick, each turned so from the leg before (dev.ts, veer): another ride than without' } } : {}), ...(noCorner ? { stonesNoCorner: 'the dev page: the Rune Stone handed `arc` below 0 (not told), as with no word of its last corner' } : {}), ...(muteShapes.length ? { mutedShapes: { looks: muteShapes, by: 'the dev page: the shapes of those looks painted by nothing, for a still to be laid beside the one with them' } } : {}), ...(censerDriftSaid ? { censerDrift: censerDriftSaid } : {}), ...(nomarks ? { nomarks } : {}), ...(groundTwins ? { groundAs: groundTwins, groundShownAt, smokeShownAt, gems } : {}), ...(marksSaid ? { marks: marksSaid, marksPx } : {}), ...(wingsSaid ? { wings: wingsSaid } : {}), ...(wingsLastSaid ? { wingsLast: wingsLastSaid } : {}), ...(wingsRootedSaid ? { wingsRooted: wingsRootedSaid, wingsRootedSeen: await w.page.evaluate(() => window.effectsDev.wingsRootedSeen()) } : {}), ...(wingBeatSaid ? { wingBeat: wingBeatSaid } : {}), ...(wingsToldSaid ? { wingsTold: wingsToldSaid, wingsToldSeen: await w.page.evaluate(() => window.effectsDev.wingsToldSeen()) } : {}), ...(riderBox !== undefined ? { riderBox } : {}), ...(sparksSaid ? { sparks: sparksSaid } : {}), ...(sparkFoes ? { sparkFoes } : {}), ...(a.hiderider ? { riderHidden: true } : {}), riderAt, riderHurt, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', share: shot.share, ...(shot.ground ? { ground: shot.ground } : {}), blood, brightnessPct: brightness, counts: shot.counts, swings: shot.swings, knight: shot.knight, shapes: shot.shapes, want, ...(typeof a.hide === 'string' ? { hidden: { looks: a.hide.split(','), by: 'the dev page: the shapes of those looks painted by nothing, for a still to be laid beside the one with them' } } : {}), ...(mute.length ? { mutedRings: { looks: mute, by: 'the dev page: those rings painted by nothing, for a still to be laid beside the one with them' } } : {}), ...motion, ...(smites ? { smites: { mode: smites, by: 'the dev page, not the scene: the scene lists the look smite itself where the event says smite (src/scenes/level/model.ts), so `event` changes no picture; `big` and `all` are not the rules' } } : {}), ...(reviveAs ? { reviveAs: { at: 'levelEarned', by: 'the dev page: a stand-in ride, the scene is handed a revived event in the place of each levelEarned of the report' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(reduce ? { reduceMotion: { on: 'every ring', by: 'the dev page: the bit laid on a copy of each ring item; the scene sets it on the rider alone' } } : {}), ...(pulsed ? { pulse: pulsed } : {}), ...(typeof a.rot === 'string' ? { rot: { mode: a.rot, deaths: shot.rot, by: a.rot === 'none' ? 'the dev page, the control of a measure: the word of the rot that the scene lays on a death\'s burst is taken off before the painter, so the game\'s own splash is painted by nothing; nothing is stood in' : 'the dev page, not a ride: the Blightborn spread stood in at every death of the ride, in a copy of the list of shapes; with `whole` the word on the burst that the scene will lay itself' } } : {}), inView: shot.inView, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${on.tick}`);
       }
       // --carried: what the page's rider carries at the tick and the last ticks at which a shape of each weapon began (to find a throw for a clip)

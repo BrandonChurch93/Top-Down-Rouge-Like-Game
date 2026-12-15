@@ -1,0 +1,379 @@
+{
+ "madeBy": "assets-src/fx-frost/cure_sheet.py; never typed by hand",
+ "ride": "out/work/lines/rides/longbow-frost-la1-1-wide-seed-20261202-none-kept-until-14000.json",
+ "sets": {
+  "before": {
+   "720": "bd3dd8e41dfc0deeb69cf754fcba871e",
+   "721": "4b9d26a20d16aca161b33552792913bd",
+   "722": "fdd0b5e412b486985c27daf0f7f15962",
+   "723": "6ce940a81dbdf3e58347eea35f583035",
+   "724": "79fcf6d2b51a72d6bdf041a4d0ca5857",
+   "725": "3b481870e5261ab1b855f9553142843b",
+   "726": "e68d6671e6bfdfce8352e38b2fd796a2",
+   "727": "46b0034d6a7df050f4af24a4aa394455",
+   "728": "74a6173d0ee6149393f1acc351ddcda3",
+   "1443": "e7ee51db35ebe323785e21cf8f78ed4f"
+  },
+  "after": {
+   "720": "bd3dd8e41dfc0deeb69cf754fcba871e",
+   "721": "8478979b52661ec2a5cf65bb6aa7952d",
+   "722": "c7fb18149d7ada12f4b64bb79c778842",
+   "723": "551257878e7ad95257e53c213543eb80",
+   "724": "87febc8d4a8af265d2e9150e7ba3da92",
+   "725": "5fd931518db1cc65509585a5ef78cb3d",
+   "726": "befa264705e00a1300b904839357f834",
+   "727": "b065d960a192f5e6b3dac8dec13196cf",
+   "728": "74a6173d0ee6149393f1acc351ddcda3",
+   "1443": "ee163ff3f24e5b1d39f9c19c67906ce6"
+  },
+  "without": {
+   "720": "bd3dd8e41dfc0deeb69cf754fcba871e",
+   "721": "c6f596b73301f978fa64abfc697ccfe8",
+   "722": "1b8287026791702e27fa5de9b369735c",
+   "723": "a9839d35441da49dec816fa3fe79dae8",
+   "724": "dd03ff14da29d23d80264a5e4d614784",
+   "725": "d3cdd8911516a41f14506f00257cfde5",
+   "726": "35e4d838fe0a009c2d49a9ac02c7b39c",
+   "727": "e127e40dbc756ba592b0620da57be74f",
+   "728": "74a6173d0ee6149393f1acc351ddcda3",
+   "1443": "3cb118a1f42bc9dcd9775ecdc51be992"
+  }
+ },
+ "how": {
+  "seen": 12,
+  "roomPx": 3,
+  "knightL": 0.9,
+  "padL": 0.3,
+  "times": 2
+ },
+ "breaths": [
+  {
+   "ruledTick": 721,
+   "what": "aimed down and to the left",
+   "wayDeg": 112.51,
+   "halfAngleDeg": 22.5,
+   "reachL": 2,
+   "pxPerL": 106.66666666666667,
+   "ticks": [
+    {
+     "tick": 720,
+     "listed": false,
+     "before": {
+      "pxSeen": 0,
+      "sumOfChange": 0,
+      "strength": 0.0
+     },
+     "after": {
+      "pxSeen": 0,
+      "sumOfChange": 0,
+      "strength": 0.0
+     }
+    },
+    {
+     "tick": 721,
+     "listed": true,
+     "before": {
+      "pxSeen": 454,
+      "sumOfChange": 14977,
+      "beginsL": 0.148,
+      "nearestSeenPxL": 0.104,
+      "reachShare": 0.435,
+      "insideShare": 0.6784,
+      "strength": 0.015
+     },
+     "after": {
+      "pxSeen": 2187,
+      "sumOfChange": 131185,
+      "beginsL": 0.242,
+      "nearestSeenPxL": 0.104,
+      "reachShare": 0.439,
+      "insideShare": 0.9332,
+      "strength": 0.129
+     }
+    },
+    {
+     "tick": 722,
+     "listed": true,
+     "before": {
+      "pxSeen": 13451,
+      "sumOfChange": 841713,
+      "beginsL": 0.874,
+      "nearestSeenPxL": 0.13,
+      "reachShare": 0.987,
+      "insideShare": 0.9868,
+      "strength": 0.85
+     },
+     "after": {
+      "pxSeen": 12446,
+      "sumOfChange": 482122,
+      "beginsL": 0.574,
+      "nearestSeenPxL": 0.13,
+      "reachShare": 0.972,
+      "insideShare": 0.9858,
+      "strength": 0.476
+     }
+    },
+    {
+     "tick": 723,
+     "listed": true,
+     "before": {
+      "pxSeen": 13784,
+      "sumOfChange": 985795,
+      "beginsL": 0.852,
+      "nearestSeenPxL": 0.126,
+      "reachShare": 0.989,
+      "insideShare": 0.9797,
+      "strength": 0.996
+     },
+     "after": {
+      "pxSeen": 13166,
+      "sumOfChange": 860491,
+      "beginsL": 0.547,
+      "nearestSeenPxL": 0.126,
+      "reachShare": 0.981,
+      "insideShare": 0.9787,
+      "strength": 0.849
+     }
+    },
+    {
+     "tick": 724,
+     "listed": true,
+     "before": {
+      "pxSeen": 13794,
+      "sumOfChange": 989720,
+      "beginsL": 0.859,
+      "nearestSeenPxL": 0.121,
+      "reachShare": 0.989,
+      "insideShare": 0.986,
+      "strength": 1.0
+     },
+     "after": {
+      "pxSeen": 13219,
+      "sumOfChange": 1013055,
+      "beginsL": 0.566,
+      "nearestSeenPxL": 0.121,
+      "reachShare": 0.985,
+      "insideShare": 0.9853,
+      "strength": 1.0
+     }
+    },
+    {
+     "tick": 725,
+     "listed": true,
+     "before": {
+      "pxSeen": 13460,
+      "sumOfChange": 746823,
+      "beginsL": 0.907,
+      "nearestSeenPxL": 0.118,
+      "reachShare": 0.988,
+      "insideShare": 0.9919,
+      "strength": 0.755
+     },
+     "after": {
+      "pxSeen": 12822,
+      "sumOfChange": 641026,
+      "beginsL": 0.625,
+      "nearestSeenPxL": 0.118,
+      "reachShare": 0.982,
+      "insideShare": 0.992,
+      "strength": 0.633
+     }
+    },
+    {
+     "tick": 726,
+     "listed": true,
+     "before": {
+      "pxSeen": 12690,
+      "sumOfChange": 525832,
+      "beginsL": 0.966,
+      "nearestSeenPxL": 0.116,
+      "reachShare": 0.984,
+      "insideShare": 0.9944,
+      "strength": 0.531
+     },
+     "after": {
+      "pxSeen": 10342,
+      "sumOfChange": 311317,
+      "beginsL": 0.709,
+      "nearestSeenPxL": 0.136,
+      "reachShare": 0.975,
+      "insideShare": 0.9976,
+      "strength": 0.307
+     }
+    },
+    {
+     "tick": 727,
+     "listed": true,
+     "before": {
+      "pxSeen": 9211,
+      "sumOfChange": 341125,
+      "beginsL": 1.294,
+      "nearestSeenPxL": 1.242,
+      "reachShare": 0.978,
+      "insideShare": 1.0,
+      "strength": 0.345
+     },
+     "after": {
+      "pxSeen": 5854,
+      "sumOfChange": 97107,
+      "beginsL": 1.355,
+      "nearestSeenPxL": 1.309,
+      "reachShare": 0.96,
+      "insideShare": 1.0,
+      "strength": 0.096
+     }
+    },
+    {
+     "tick": 728,
+     "listed": false,
+     "before": {
+      "pxSeen": 0,
+      "sumOfChange": 0,
+      "strength": 0.0
+     },
+     "after": {
+      "pxSeen": 0,
+      "sumOfChange": 0,
+      "strength": 0.0
+     }
+    }
+   ],
+   "cutPx": [
+    767,
+    421,
+    1095,
+    830
+   ]
+  },
+  {
+   "ruledTick": 1441,
+   "what": "aimed level, to the right",
+   "wayDeg": 0.0,
+   "halfAngleDeg": 22.5,
+   "reachL": 2,
+   "pxPerL": 106.65165402109399,
+   "ticks": [
+    {
+     "tick": 1443,
+     "listed": true,
+     "before": {
+      "pxSeen": 14781,
+      "sumOfChange": 997608,
+      "beginsL": 0.826,
+      "nearestSeenPxL": 0.621,
+      "reachShare": 0.987,
+      "insideShare": 0.9323,
+      "strength": 1.0
+     },
+     "after": {
+      "pxSeen": 14102,
+      "sumOfChange": 871991,
+      "beginsL": 0.64,
+      "nearestSeenPxL": 0.456,
+      "reachShare": 0.982,
+      "insideShare": 0.9291,
+      "strength": 1.0
+     }
+    }
+   ],
+   "cutPx": [
+    819,
+    457,
+    1193,
+    714
+   ]
+  }
+ ],
+ "theStillsDiffer": [
+  {
+   "tick": 720,
+   "listed": false,
+   "before against after, px that differ": 0,
+   "before against without, px that differ": 0,
+   "after against without, px that differ": 0
+  },
+  {
+   "tick": 721,
+   "listed": true,
+   "before against after, px that differ": 2532,
+   "before against without, px that differ": 974,
+   "after against without, px that differ": 2626
+  },
+  {
+   "tick": 722,
+   "listed": true,
+   "before against after, px that differ": 16659,
+   "before against without, px that differ": 15111,
+   "after against without, px that differ": 14207
+  },
+  {
+   "tick": 723,
+   "listed": true,
+   "before against after, px that differ": 16708,
+   "before against without, px that differ": 15312,
+   "after against without, px that differ": 14522
+  },
+  {
+   "tick": 724,
+   "listed": true,
+   "before against after, px that differ": 15751,
+   "before against without, px that differ": 15272,
+   "after against without, px that differ": 14465
+  },
+  {
+   "tick": 725,
+   "listed": true,
+   "before against after, px that differ": 16593,
+   "before against without, px that differ": 15098,
+   "after against without, px that differ": 14205
+  },
+  {
+   "tick": 726,
+   "listed": true,
+   "before against after, px that differ": 16407,
+   "before against without, px that differ": 14938,
+   "after against without, px that differ": 13842
+  },
+  {
+   "tick": 727,
+   "listed": true,
+   "before against after, px that differ": 11233,
+   "before against without, px that differ": 11238,
+   "after against without, px that differ": 8885
+  },
+  {
+   "tick": 728,
+   "listed": false,
+   "before against after, px that differ": 0,
+   "before against without, px that differ": 0,
+   "after against without, px that differ": 0
+  },
+  {
+   "tick": 1443,
+   "listed": true,
+   "before against after, px that differ": 17125,
+   "before against without, px that differ": 16229,
+   "after against without, px that differ": 15525
+  }
+ ],
+ "sheet": [
+  {
+   "file": "Dusk Knight - The mounts frost breath stage 1 before and after the three cures that are code beside the same ticks without the look Borderland Keep level 1 the computer a working look part 1 of 2 - 3052x2587.jpg",
+   "bytes": 2740455,
+   "px": [
+    3052,
+    2587
+   ],
+   "md5": "ae46afb31a81ab28a30557b41fe4d43d"
+  },
+  {
+   "file": "Dusk Knight - The mounts frost breath stage 1 before and after the three cures that are code beside the same ticks without the look Borderland Keep level 1 the computer a working look part 2 of 2 - 3052x3067.jpg",
+   "bytes": 1369905,
+   "px": [
+    3052,
+    3067
+   ],
+   "md5": "1c0b67ef295f67d4c06961eb64da986a"
+  }
+ ]
+}
