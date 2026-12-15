@@ -68,7 +68,7 @@ async function measure(items: object[], withWords: Uint8ClampedArray, noWords: U
 /** The plate and the word that is read: its room is the plate's; its ink, where a case lays none of its own, stands in the middle of the plate's face. */
 const BOX: Box = { x: 100, y: 120, width: 200, height: 56 };
 const BADGE_INK: Ink = [120, 137, 280, 159];
-const badge = word('Evolution', BOX, 32, 0xdcdcdc);
+const badge = word('Abcde', BOX, 32, 0xdcdcdc);
 const plate = { kind: 'rect', rect: BOX, piece: { part: PLATE }, alpha: 1 };
 
 /** The look of a case: the plate, the badge word with `ink`, one other word with its ink. What is read of the badge word, the judge's rows of it and what it set aside. */
@@ -90,8 +90,8 @@ const OVER: Box = { x: 60, y: BOX.y - 40, width: 280, height: 40 };
 
 describe("what of another word's told lines stands outside its room is not this word's ink, and is not guessed at (row O2967)", () => {
   it("a word whose ink touches the ink of another word's line outside that word's room is set aside, by a line of its own, and not judged", async () => {
-    // A name of 40 px on two lines (48 px a line): its first line's em begins 24 px over its room, on the plate, where the badge word's ink ends 17 px lower.
-    const name = word('Sunderlance Reborn', UNDER, 40, 0xffec9c, { told: ['Sunderlance', 'Reborn'] });
+    // A name of 40 px on two lines (48 px a line): its first line's em begins 24 px over its room, on the plate, 7 px over the foot of the badge word's ink.
+    const name = word('Fghij Klmno', UNDER, 40, 0xffec9c, { told: ['Fghij', 'Klmno'] });
     const got = await read(name, [[130, UNDER.y - 16, 270, UNDER.y + 12], [150, UNDER.y + 32, 250, UNDER.y + 60]]);
     expect(got.read.touched).toBe(true);
     expect(got.rows).toEqual([]);
@@ -101,7 +101,7 @@ describe("what of another word's told lines stands outside its room is not this 
   }, MS);
 
   it('the same name with air between its first line and the badge word: the badge word is read as its own, judged, and nothing is set aside for it', async () => {
-    const name = word('Sunderlance Reborn', UNDER, 28, 0xffec9c, { told: ['Sunderlance', 'Reborn'] });
+    const name = word('Fghij Klmno', UNDER, 28, 0xffec9c, { told: ['Fghij', 'Klmno'] });
     const got = await read(name, [[130, UNDER.y - 7, 270, UNDER.y + 13], [150, UNDER.y + 27, 250, UNDER.y + 47]]);
     expect(got.read.touched).toBe(false);
     expect(got.read.ink).toEqual(OWN);
@@ -112,35 +112,36 @@ describe("what of another word's told lines stands outside its room is not this 
   it("a name set at its room's TOP over the plate: all of its over-reach stands under its room, and its last line there is not the badge word's ink", async () => {
     // 20 px on two lines of 24 px in a room of 40 px: from the room's top the lines end 6 px under it; set in the middle they would end 2 px under it.
     const lines: Ink[] = [[130, OVER.y + 7, 270, OVER.y + 21], [150, OVER.y + 31, 250, OVER.y + 45]];
-    const top = await read(word('Sunderlance Reborn', OVER, 20, 0xffec9c, { told: ['Sunderlance', 'Reborn'], valign: 'top' }), lines);
+    const top = await read(word('Fghij Klmno', OVER, 20, 0xffec9c, { told: ['Fghij', 'Klmno'], valign: 'top' }), lines);
     expect(top.read.ink).toEqual(OWN);
     expect(top.read.touched).toBe(false);
     // The same pictures of a name said to stand in the MIDDLE of its room: no painter lays its ink 5 px under its room, and it is not left to the name.
-    const middle = await read(word('Sunderlance Reborn', OVER, 20, 0xffec9c, { told: ['Sunderlance', 'Reborn'] }), lines);
-    expect(middle.read.ink).not.toEqual(OWN);
+    const middle = await read(word('Fghij Klmno', OVER, 20, 0xffec9c, { told: ['Fghij', 'Klmno'] }), lines);
+    expect(middle.read.ink).toEqual([BADGE_INK[0], BOX.y + 2, BADGE_INK[2], BADGE_INK[3]]);
   }, MS);
 
   it("a name set at its room's FOOT under the plate: all of its over-reach stands over its room, and its first line there is not the badge word's ink", async () => {
     const lines: Ink[] = [[130, UNDER.y - 5, 270, UNDER.y + 9], [150, UNDER.y + 19, 250, UNDER.y + 33]];
-    const foot = await read(word('Sunderlance Reborn', UNDER, 20, 0xffec9c, { told: ['Sunderlance', 'Reborn'], valign: 'bottom' }), lines);
+    const foot = await read(word('Fghij Klmno', UNDER, 20, 0xffec9c, { told: ['Fghij', 'Klmno'], valign: 'bottom' }), lines);
     expect(foot.read.ink).toEqual(OWN);
     expect(foot.read.touched).toBe(false);
-    const middle = await read(word('Sunderlance Reborn', UNDER, 20, 0xffec9c, { told: ['Sunderlance', 'Reborn'] }), lines);
-    expect(middle.read.ink).not.toEqual(OWN);
+    // The same pictures of a name said to stand in the MIDDLE of its room: its lines begin 2 px over it, and what stands higher is not left to the name.
+    const middle = await read(word('Fghij Klmno', UNDER, 20, 0xffec9c, { told: ['Fghij', 'Klmno'] }), lines);
+    expect(middle.read.ink).toEqual([BADGE_INK[0], BADGE_INK[1], BADGE_INK[2], UNDER.y - 2]);
   }, MS);
 
   it('a word of many lines that the painter shrinks into its room spills nothing: ink of the badge word that stands low on its plate stays its own', async () => {
     // Three told lines of 20 px at 30 px a line in a room of 40 px for two lines: drawn no taller than the room. Unshrunk they would reach 20 px onto the plate.
     const LOW: Ink = [120, 137, 280, 170];
     const lines: Ink[] = [[130, UNDER.y + 3, 270, UNDER.y + 9], [150, UNDER.y + 16, 250, UNDER.y + 22], [150, UNDER.y + 29, 250, UNDER.y + 35]];
-    const got = await read(word('Sunderlance Reborn Anew', UNDER, 20, 0xffec9c, { told: ['Sunderlance', 'Reborn', 'Anew'], lines: 2, lineHeight: 1.5 }), lines, LOW);
+    const got = await read(word('Fghij Klmno Prstu', UNDER, 20, 0xffec9c, { told: ['Fghij', 'Klmno', 'Prstu'], lines: 2, lineHeight: 1.5 }), lines, LOW);
     expect(got.read.ink).toEqual([...LOW]);
     expect(got.read.touched).toBe(false);
   }, MS);
 
   it('a word whose lines the composer did not tell (the page breaks it) is left as it was: no reach is known of it, and none is made up', async () => {
     const lines: Ink[] = [[130, UNDER.y - 7, 270, UNDER.y + 13], [150, UNDER.y + 27, 250, UNDER.y + 47]];
-    const { told: _none, ...untold } = word('Sunderlance Reborn', UNDER, 28, 0xffec9c);
+    const { told: _none, ...untold } = word('Fghij Klmno', UNDER, 28, 0xffec9c);
     const got = await read(untold as ReturnType<typeof word>, lines);
     expect(got.read.touched).toBe(false);
     expect(got.read.ink).toEqual([BADGE_INK[0], BADGE_INK[1], BADGE_INK[2], UNDER.y]);
