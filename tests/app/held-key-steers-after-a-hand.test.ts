@@ -32,7 +32,8 @@
 // I5 STANDS (exact rules l.193; row O3221): after Controller lost is put away every device steers only after
 // it was at rest once and moves anew. A key held through THAT clearing is not told by the new reading, whatever
 // put the prompt away: the last test holds it.
-// NOT HELD HERE: the page itself (tests/app/held-key-page-check.mjs holds the built page); a chest's show.
+// NOT HELD HERE: the page itself (tests/app/held-key-page-check.mjs holds the built page). A CHEST'S SHOW IS HELD
+// (the keeper's row O4158): the chest's own `describe`, behind the hand's, on the helper `chestRide`.
 //
 // THE THUMB ON THE TOUCH STICK (the lead's sa142, Dec 12, 2026, 9:57 PM MT; the second `describe`):
 // "(a) THE THUMB HELD THROUGH THE HAND. A steering thumb that was anchored BEFORE the hand opened and is still
@@ -70,6 +71,9 @@ import { stickRest } from '../../src/app/stick-look';
 import { SteerRest } from '../../src/app/steer-rest';
 import type { Held } from '../../src/app/steer-rest';
 import { stepHz } from '../../src/sim/index';
+import { buildModules } from '../../src/sim/index';
+import type { Ctx, Modules, State } from '../../src/sim/index';
+import { KEY_COLLECT, chestOf } from '../../src/ui/binders/chest';
 import { RIDE } from '../../src/ui/binders/title';
 import { LIVE_SCREENS } from '../../src/ui/flow';
 import { settingRow } from '../../src/ui/settings-rows';
@@ -184,6 +188,92 @@ function ride(took: Device, way: { inside?: boolean; lifted?: boolean } = {}): R
   return { before, steerAtLive, after: xOf(core) - x1 };
 }
 
+/** The rules' word of the stage on which a chest is collected (src/sim/chests/index.ts `decisionOf`). */
+const SUMMARY = 'summary';
+
+/**
+ * THE STAGE OF THE CHEST (the keeper's row O4158): the real registry whose field holds no foe and drops ONE
+ * chest at the rider by the rules' own drop (as tests/app/chest-collect-lesson.test.ts lays its chest), once
+ * the key has moved him from where this stage first saw him. No foe, so no hand is earned: the chest alone
+ * stands between the key's first step and the first live step asked. The source `elite` typed below is the
+ * rules' own word of what dropped a chest (src/sim/contract/types.ts `ChestSource`), as that file lays its chest.
+ */
+function oneChest(): Modules {
+  const base = buildModules();
+  let began: number | null = null;
+  let dropped = false;
+  return {
+    ...base,
+    enemies: {
+      ...base.enemies,
+      init() {},
+      move(state: State, ctx: Ctx) {
+        began ??= state.rider.pos.x;
+        if (dropped || state.run.overlay !== null || state.rider.pos.x === began) return;
+        dropped = true;
+        ctx.modules.chests.drop(state, ctx, { ...state.rider.pos }, 'elite');
+      },
+    },
+  };
+}
+
+interface ChestRide extends Ride {
+  /** The chest's show stood over the ride while the key was down. */
+  shown: boolean;
+}
+
+/**
+ * One ride to its one chest, through the chest's show to the summary the show draws by its own end, and a
+ * second past the first live step. The key goes down at the ride's first step and stays down. `took`: the
+ * device that presses Collect, the last one used from that press on.
+ */
+function chestRide(took: Device): ChestRide {
+  const core = createCore({ window: windowOf('wide'), seed: SEED, handMoment: true, modules: oneChest });
+  // The mouse does not steer on this save (the page's `steerFromMouse` tells nothing then).
+  expect(String(core.store.setting(MOUSE_MODE))).not.toBe(MOUSE_STEER);
+  const keys = new KeySteer();
+  const { at, page } = mirror(core, keys);
+  /** One picture of the page and one step, within the limit. */
+  const walk = (what: string, n: number): void => {
+    page();
+    if (n >= handLimit() || !core.step()) throw new Error(`${what} in ${n} steps: ${JSON.stringify(core.screen())}`);
+  };
+  core.act(RIDE);
+  expect(keys.press(KEY)).toBe(true);
+  const x0 = xOf(core);
+  // To the chest open: its show plays over the ride (the reveal, exact rules D7).
+  for (let n = 0; chestOf(core.state()!) === null; n += 1) walk('no chest', n);
+  const before = xOf(core) - x0;
+  // Through the show, ended by no press, to the summary standing with no show over it (as
+  // tests/app/chest-collect-lesson.test.ts walks to it).
+  let shown = false;
+  for (let n = 0; !(chestOf(core.state()!)?.stage === SUMMARY && (core.ui().chestShow ?? null) === null); n += 1) {
+    shown ||= (core.ui().chestShow ?? null) !== null;
+    walk('no summary of the chest', n);
+  }
+  // Collect, pressed when the summary takes presses: the taking device is the one used last from that press on.
+  for (let n = 0; ; n += 1) {
+    if (composed(core).controls.some((c) => c.id === KEY_COLLECT && c.enabled)) {
+      at.last = took;
+      if (took === 'pad') at.lean = { ...REST };
+      if (core.act(KEY_COLLECT) !== 'none') break;
+    }
+    walk('Collect is not taken', n);
+  }
+  // To the first live step, by the loop of `ride`: the first step on which the rules' clock moves with the ride showing.
+  let steerAtLive = NaN;
+  for (let i = 0; ; i += 1) {
+    const tick = tickOf(core);
+    const stood = core.screen().id;
+    page();
+    if (i >= handLimit() || !core.step()) throw new Error(`no live step after the chest in ${i} steps: ${JSON.stringify(core.screen())}`);
+    if (tickOf(core) !== tick && LIVE_SCREENS.includes(stood)) { steerAtLive = core.state()!.rider.steer.x; break; }
+  }
+  const x1 = xOf(core);
+  for (let i = 0; i < stepHz() && LIVE_SCREENS.includes(core.screen().id); i += 1) { page(); core.step(); }
+  return { before, steerAtLive, after: xOf(core) - x1, shown };
+}
+
 describe('a Move key held through a Level up hand steers from the first live step (O3400)', () => {
   /** The same ride with the card taken by another key: the keys stay the device used last. It rides on today. */
   let control: Ride | null = null;
@@ -272,6 +362,20 @@ describe('a Move key held through a Level up hand steers from the first live ste
     at.last = 'keys';
     second();
     expect(steerX(), 'pressed anew it steers').toBeGreaterThan(0);
+  }, TEST_MS);
+});
+
+describe('a Move key held through the show of a chest steers from the first live step (O4158; the lead\'s kp105 (2): "a hand or a chest")', () => {
+  it('a Move key held through the chest\'s show, Collect taken by a click (the pointer is the device used last): the knight moves at the first live step and rides on as under the keys', () => {
+    // The ground of this case: the same ride with Collect taken by another key; the keys stay the device used last.
+    const on = chestRide('keys');
+    const held = chestRide('pointer');
+    expect(on.shown && held.shown, 'the chest\'s show stood over both rides, the key down').toBe(true);
+    expect(held.before, 'the key moves him before the chest').toBeGreaterThan(0);
+    expect(on.steerAtLive, 'the ground: Collect taken by a key, he rides on from the first live step').toBeGreaterThan(0);
+    expect(on.after, 'the ground: his travel over the first second after the chest').toBeGreaterThan(0);
+    expect(held.steerAtLive, 'the rules hold the key\'s steer at the first live step after the chest').toBeGreaterThan(0);
+    expect(held.after, 'his travel over the first second after the chest').toBeGreaterThan(on.after * SHARE);
   }, TEST_MS);
 });
 
