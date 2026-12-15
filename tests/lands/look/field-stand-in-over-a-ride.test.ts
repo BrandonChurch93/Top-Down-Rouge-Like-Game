@@ -31,6 +31,7 @@
 //
 // No number of the game is typed: files, windows and screens are read by name. No file of src is touched by
 // this file.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { compose } from '../../../src/ui/compose';
@@ -58,6 +59,13 @@ const RIDE = 'menu.title.ride';
 const TO_PAUSE = 'pause';
 /** A count of nothing. */
 const NONE = 0;
+/** The page's file and the helper's the road reads, by path from the top of the tree; read as words, never turned. */
+const PAGE = 'src/app/game.ts';
+const HELPER = 'tests/app/helpers.ts';
+/** How the composing of the laid file begins in both, and the flag as both say it while a run is held. */
+const LAID = 'compose(laid, lay, {';
+const HELD = 'core.state() !== null';
+const here = (path: string): URL => new URL(`../../../${path}`, import.meta.url);
 /** The windows of the showcase (its `note` is a line of words, no window). */
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 
@@ -158,4 +166,13 @@ describe(`the composing tool's field over a ride (the look sample's lines ${LINE
     expect(stops.filter((s) => s.field === NONE || s.control < s.field).map((s) => `${where(s)}: ${s.control} of ${s.field}`), 'stops whose file holds no field, or whose field the count cannot see').toEqual([]);
     for (const window of WINDOWS) expect(stops.filter((s) => s.window === window).reduce((n, s) => n + s.field, NONE), `${window}: the field held by the files of the road's stops`).toBeGreaterThan(NONE);
   }, WALK_MS);
+  // THE PAGE'S OWN LINE (row O3957). The road above reads the composing of tests/app/helpers.ts, which types the
+  // flag itself; the page types it at its own composing of the laid file (src/app/game.ts), a file no test under
+  // Node rides. So the page's words are read here, not its drawing: the one line where it composes the laid file
+  // hands the flag the helper's line hands, a run held. This holds the words of that one line and no more.
+  it('the page\'s own composing of the laid file says the flag as the helper the road reads says it: over a scene while a run is held', () => {
+    const flags = (path: string): string[] => readFileSync(here(path), 'utf8').split('\n').filter((line) => line.includes(LAID)).map((line) => /overScene: ([^,}]*)/.exec(line)?.[1]?.trim() ?? 'no flag');
+    expect(flags(HELPER), `${HELPER}: its one composing of the laid file, the flag it hands`).toEqual([HELD]);
+    expect(flags(PAGE), `${PAGE}: its one composing of the laid file, the flag it hands`).toEqual([HELD]);
+  });
 });
