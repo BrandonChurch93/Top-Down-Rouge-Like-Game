@@ -216,3 +216,40 @@ describe('the cards as the machine reads them', () => {
     expect([...read, ...named.flatMap((def) => his(def.name))].sort()).toEqual([...views.enemyAttacks.order].sort());
   });
 });
+
+// The travel of a strike (the keeper's row O4196). The line of l.138 above compares a body's card with itself: a body
+// of the first Ride holds one card a form. What its comment says is asked here of the body's own place:
+// ENEMIES-behaviours.md l.84, the Hook: "Feet do not lunge"; l.95, the Raking Pair: "Each cut is a stationary" cone;
+// l.133, the Cut-in: its lane's length; l.144, the Crossing Pair: "Each cut advances" that length in its strike.
+describe('the travel of a strike', () => {
+  const bodies = bodiesOf(makeBed()).filter((b) => b.form !== 'namedElite');
+
+  it.each(bodies)("$name: a lane's strike carries the body the lane's length, a cone's strike leaves it standing", ({ body, form }) => {
+    const bed = makeBed();
+    const rider = bed.state.rider.pos;
+    // The stage of the first case: set down where the farthest-reaching regular card holds; after each cut the
+    // rider is set where the card's "When" holds again.
+    const e = bed.put(body, form, { x: rider.x + nearOf(cardOf('Cut-in')), y: rider.y });
+    // Where the body stood at the end of each tick of the watch.
+    const stood = new Map<number, { x: number; y: number }>();
+    const note = (all: Seen[]): void => {
+      stood.set(bed.state.clock.tick, { x: e.pos.x, y: e.pos.y });
+      const last = all[all.length - 1];
+      if (!last || last.over < 0) return;
+      bed.state.rider.pos = { x: e.pos.x - nearOf(cardOf(last.attack)), y: e.pos.y };
+    };
+    const run = watch(bed, e, longEnough(['Hook', 'Cut-in']), note);
+    // The strikes whose whole travel the watch saw: over inside it, the tick before the first step noted.
+    const whole = run.seen.filter((s) => s.over >= 0 && stood.has(s.liveAt - 1) && stood.has(s.endAt - 1));
+    expect(whole.length).toBeGreaterThan(0);
+    for (const s of whole) {
+      const card = cardOf(s.attack);
+      // A strike's first step is made on the tick it is live, its last on the tick before its end.
+      const from = stood.get(s.liveAt - 1)!;
+      const to = stood.get(s.endAt - 1)!;
+      const went = Math.hypot(to.x - from.x, to.y - from.y);
+      if (isLane(card)) expect(went, `${s.attack}: the lane's length`).toBeCloseTo(first(card, 'Strike', 'L'));
+      else expect(went, `${s.attack}: standing`).toBe(0);
+    }
+  });
+});
