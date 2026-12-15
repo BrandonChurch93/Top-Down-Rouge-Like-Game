@@ -53,6 +53,7 @@ describe('the window hidden for ten seconds', () => {
       await saves.open();
       const core = createCore({ window: windowOf('wide'), seed: SEED, saves });
       core.store.setSetting(SWITCH, word!);
+      expect(core.store.setting(SWITCH), 'the word of the switch as the store reads it back').toBe(word); // row O4169: the premise of the title
       expect(core.act('menu.title.ride')).toBe('screen');
       while (core.screen().id !== 'hud') core.step();
       // Live play with a foe on the field and nothing standing over it.
