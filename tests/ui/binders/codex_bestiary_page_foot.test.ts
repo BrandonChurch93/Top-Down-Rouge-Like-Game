@@ -132,13 +132,18 @@ describe('the Bestiary\'s page of a body that is met turns as far as its foot', 
     const rows: Laid[] = [];
     let turning = 0;
     for (const { file, moment, family, size } of pages) {
+      // ROW O4112: the bodies laid on this file are counted, so that the title's "every carried file of its page
+      // kind" is not asked of a file on which no body is laid.
+      let bodies = 0;
       for (const id of bodyIds().filter((body) => bestiaryMoment(body) === moment)) {
         const els = structuredClone(file.elements);
         show(els, { ...a, met: bodyIds(), opened: id }, file);
         const got = laidOf(els, `${id} ${family}${size}`);
         turning += got.filter((r) => r.turns).length;
         rows.push(...got);
+        bodies += 1;
       }
+      expect(bodies, `${moment} ${family}${size}`).toBeGreaterThan(0);
     }
     console.log(`${pages.length} files of ${new Set(pages.map((p) => p.moment)).size} page kinds; ${rows.length} panes laid, ${turning} of them turn; ${short(rows).length} end over their foot`);
     expect(rows.length).toBeGreaterThan(0);
