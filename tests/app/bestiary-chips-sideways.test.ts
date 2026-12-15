@@ -22,16 +22,20 @@
 //      composer's (research/round7/compose/SCHEMA.md l.156, "no bar is drawn sideways");
 //   4. at rest the first chip stands whole; with the row moved to its end the last one does, and the first is
 //      out of a finger's reach: the row moves all its way;
-//   at Text size 100:
-//   5. at rest ONE chip shows at the row's right edge, cut by it: the chips before it stand whole and those
-//      after it are out of sight.
+//   at the smallest Text size of the rules, 100 as this file was written:
+//   5. at rest ONE chip shows at the row's right edge, cut by it, and it is the first chip that is not whole,
+//      so the chips before it stand whole; those after it are out of sight.
 //
-// NOT HELD HERE: 5 at Text sizes 125 and 150, where what stands is printed and not asked. MEASURED on d1299406
-// as this file was written: on the computer at Text size 125 the row's edge falls between two chips (six whole,
-// the seventh begins 1 px past the edge), so no cut chip shows at rest; in the other eleven of the twelve one
-// does. That is told to the app's builder and is no part of this file's green. Nor held: the chosen chip brought
-// into view (row O2663; tests/app/chip-pressed-place.test.ts), the fade of the phones (LR511 (11), (12)), the
-// widths and the words of the chips (the binder's).
+// TWO GUARDS OF ITS OWN PREMISES (row O4203): every chip of the row is live, so that a chip not whole is one the
+// row's window cuts or hides, and no other; and a Text size was walked.
+//
+// NOT HELD HERE: 5 at the larger Text sizes, where what stands is printed and not asked: the sister file
+// tests/app/bestiary-cut-chip-owed.test.ts asks it at every Text size. WHAT STOOD, MEASURED on d1299406 as this
+// file was written: on the computer at Text size 125 the row's edge fell between two chips (six whole, the
+// seventh began 1 px past the edge), so no cut chip showed at rest; in the other eleven of the twelve one did.
+// That was row O2679, cured since in src (src/ui/chips-rest.ts; tests/ui/chips-rest.test.ts holds it on the
+// bound files). Nor held: the chosen chip brought into view (row O2663; tests/app/chip-pressed-place.test.ts),
+// the fade of the phones (LR511 (11), (12)), the widths and the words of the chips (the binder's).
 //
 // No number of the game is typed: the nine are counted off the lands of the data.
 import '../ui/fit/limit-loop';
@@ -69,6 +73,7 @@ describe('the Bestiary\'s land row is one row of chips that scrolls sideways (O2
         const row = rest.scrolls.find((sc) => sc.name === CHIPS);
         expect(row, `${at}: the Bestiary lays the row "${CHIPS}"`).toBeDefined();
         const chips = chipsOf(rest.controls);
+        expect(chips.filter((c) => !c.enabled).map((c) => c.id), `${at}: every chip of the row is live`).toEqual([]);
         // 1. The nine.
         expect(chips.length, `${at}: a chip of every land and the one of all the lands`).toBe(NINE);
         expect(new Set(chips.map((c) => c.id)).size, `${at}: each chip its own`).toBe(NINE);
@@ -90,10 +95,10 @@ describe('the Bestiary\'s land row is one row of chips that scrolls sideways (O2
         told.push(`${at}: the row over ${Math.round(row!.over)} px; at rest ${chips.filter(whole).length} whole, ${cut.length} cut at the edge${cut.length > 0 ? ` (${cut.map((c) => `${c.id}, ${Math.round(edgeOf(row!) - c.drawn.x)} px of it before the edge`).join('; ')})` : ''}, ${chips.filter((c) => pastEdge(c, row!)).length} past it`);
         if (pct !== smallest) continue;
         expect(cut.map((c) => c.id), `${at}: one chip shows at the row's edge, cut by it`).toEqual([chips[first]!.id]);
-        expect(chips.slice(0, first).every(whole), `${at}: the chips before it stand whole`).toBe(true);
         expect(chips.slice(first + 1).every((c) => pastEdge(c, row!)), `${at}: the chips after it are out of sight`).toBe(true);
       }
       console.log(`bestiary-chips-sideways:\n${told.join('\n')}`);
+      expect(told.length, `${window}: a Text size was walked`).toBeGreaterThan(0);
     }, CHIPS_SIDEWAYS_MS);
   }
 });
