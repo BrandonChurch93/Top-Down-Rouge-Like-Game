@@ -13,6 +13,12 @@
 // tools' builder's head, written anew here: this folder takes no file of another's): it is started over this
 // folder with a name pattern no test bears, so every file is loaded, every test is passed over, NO BODY RUNS,
 // and each test says the limit it would have run under.
+//
+// THE MODULE CACHE (row O3622, asked as a row by K1 on Dec 13, 2026; this file by the lead's tbl256 of Dec 15,
+// 2026, 4:23 AM MT): the word that turns the runner's module cache off holds only for the runner it is given to,
+// and the vitest asked here is a runner of its own: left to itself it writes a folder under node_modules in
+// every whole run, whatever word the runner of this file was given. So it says in its answer whether it holds
+// that cache, and a test asks that it does not.
 import { execFile } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 
@@ -44,13 +50,16 @@ const files = vitest.state.getFiles();
 for (const file of files) walk(file);
 const failed = files.filter((file) => file.result?.state === 'fail').map((file) => file.name);
 const own = vitest.config.testTimeout;
+const cache = vitest.config.fsModuleCache;
 await vitest.close();
-console.log(mark + JSON.stringify({ own, files: files.map((file) => file.name), failed, rows }));
+console.log(mark + JSON.stringify({ own, cache, files: files.map((file) => file.name), failed, rows }));
 `;
 
 interface Held {
   /** The limit vitest gives a test that names none. */
   own: number;
+  /** Whether the asked vitest keeps its module cache on the disk (row O3622). */
+  cache: boolean;
   files: string[];
   /** The files that did not load. */
   failed: string[];
@@ -86,6 +95,11 @@ describe('the time limit vitest holds for the tests of tests/data', () => {
     expect(h.files).toContain(`${FOLDER}/limits.test.ts`);
     expect(h.files.every((f) => f.startsWith(`${FOLDER}/`)), 'a file of another folder was asked').toBe(true);
     expect(new Set(h.rows.map((r) => r.file)).size, 'files that hold a test').toBe(h.files.length);
+  }, ASKS_VITEST_MS);
+
+  it('is asked of a vitest that keeps no module cache on the disk (row O3622)', async () => {
+    const h = await once();
+    expect(h.cache, 'the asked vitest holds its module cache on').toBe(false);
   }, ASKS_VITEST_MS);
 
   it('is on no test vitest\'s own, and on none under the least', async () => {
