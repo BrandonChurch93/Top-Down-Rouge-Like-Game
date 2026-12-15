@@ -279,4 +279,32 @@ describe('R89 on the real loop: a giant asks its land\'s rule through the enemie
       expect(side, `${where}: within the rule's bound`).toBeLessThanOrEqual(formationMeasures().ramSide);
     }
   }, PLAY_MS);
+
+  // ROW O3759 (the sweep of the teeth, lots 15 and 16): under the rider of the first case the one step begins with its
+  // copy straight along y, and a heading mirrored in x would pass there. Under the bed's every-tick rider the step
+  // begins off both axes (ENEMIES-behaviours.md l.594: the copy stands "beside the carrier perpendicular to its recent
+  // movement"). OFF is how far off each axis a way must lie to be asked here: a heading mirrored in x is then 2 * OFF
+  // or more from the way, against a closeness of DECIMALS places.
+  it(`the ${GLAMOUR_GIANTS[0]}: where the step begins off both of the floor's axes, the body is shown turned to its copy and then the way it is moved, not to a mirror of either`, () => {
+    const OFF = 0.1;
+    const ticks = play(GLAMOUR_GIANTS[0]!, new EveryTickRider(SEED)).ticks;
+    let begun = 0;
+    for (const t of ticks) {
+      if (!t.asks.some((a) => a.word === 'start' && a.answer === 'step') || t.copy === null) continue;
+      const way = unit({ x: t.copy.x - t.to.x, y: t.copy.y - t.to.y });
+      if (Math.abs(way.x) < OFF || Math.abs(way.y) < OFF) continue;
+      begun += 1;
+      expect(hypot(t.dir.x - way.x, t.dir.y - way.y), `tick ${t.tick}, the step begun: shown turned to the copy`).toBeCloseTo(0, DECIMALS);
+    }
+    expect(begun, 'a step is begun with its copy off both axes').toBeGreaterThan(0);
+    let moved = 0;
+    for (const t of ticks) {
+      if (!t.asks.some((a) => a.word === 'carry' && a.answer) || (t.to.x === t.from.x && t.to.y === t.from.y)) continue;
+      const way = unit({ x: t.to.x - t.from.x, y: t.to.y - t.from.y });
+      if (Math.abs(way.x) < OFF || Math.abs(way.y) < OFF) continue;
+      moved += 1;
+      expect(hypot(t.dir.x - way.x, t.dir.y - way.y), `tick ${t.tick}, carried: shown turned the way it is moved`).toBeCloseTo(0, DECIMALS);
+    }
+    expect(moved, 'the body is moved off both axes').toBeGreaterThan(0);
+  }, PLAY_MS);
 });
