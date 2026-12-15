@@ -126,6 +126,8 @@ describe("behind Delete Save and Import Save the Settings' Save status says wher
           for (const c of files) {
             const carried = status(c.file.elements)[0]!.text_key;
             const elements = boundWith(bind, screen, c, viewOf(c, scope, save));
+            // ROW O4164 (the keeper's; sweep sheet 045): the premise of the next line, that a word of a kept save stands that the file does not carry.
+            expect(SCOPE_KEYS.filter((key) => key !== carried).length, `${where(screen, c)}: a word of a kept save the file does not carry`).toBeGreaterThan(0);
             expect(SCOPE_KEYS.filter((key) => key !== carried).flatMap((key) => byKey(elements, key)), `${where(screen, c)} under ${save}`).toEqual([]);
           }
         }
