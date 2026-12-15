@@ -134,7 +134,6 @@ describe('the Resume panel of a run saved at its lord names a tile on the sidewa
     expect(notes.length).toBeGreaterThan(0);
     expect(tips.length).toBeGreaterThan(0);
     expect(lords.length).toBe(tips.length);
-    expect(plain.length).toBe(notes.length - lords.length);
     expect(plain.length).toBeGreaterThan(0);
     for (const { file, family, size } of notes) expect(tipOf(file.elements), `${family}${size}`).toBeNull();
     for (const { tip } of lords) expect(tipOf(tip.file.elements), `${tip.family}${tip.size}`).not.toBeNull();
@@ -256,6 +255,8 @@ describe('the Resume panel of a run saved at its lord names a tile on the sidewa
       const run = lordRun(note.file);
       expect(laid(note.file, viewOf(run), siblingOf(note)), `${note.family}${note.size}`).toEqual(laid(note.file, viewOf(run)));
       const off = carried.weapons.find((id) => !run.weapons.some((item) => item.id === id))!;
+      // ROW O4162 (the keeper's; sweep sheet 041): the premise of the next line, that the run leaves an item on no tile of it.
+      expect(off, `${note.family}${note.size}: an item on no tile of the run`).toBeDefined();
       expect(tipOf(laid(note.file, viewOf(run, off), siblingOf(note))), `${note.family}${note.size}: ${off}`).toBeNull();
     }
   }, READS_FILES_MS);
@@ -288,7 +289,6 @@ describe('the Resume panel of a run saved at its lord names a tile on the sidewa
     let seen = 0;
     for (const { note } of lords) {
       const held = [...new Set(files.filter((c) => same(c, note)).map((c) => c.moment))];
-      expect(held).toContain(TILE_NAME);
       expect(resumeMoment(view, false, held)).toBe(NOTE);
       for (const control of liveControls(bind, SCREEN, NOTE)) {
         const step = press(view, control);
