@@ -2,6 +2,8 @@
 
 WORKING PICTURES. Nothing here is called finished before the look sample is approved (the lead's bod297a (4), Dec 13, 2026, 8:42 PM MT). No key is called passed by reckoning. Every figure below that is named a LOOK or a PROBE is the print of a scratch script of mine, run once; it is no measure of the game and no test holds it. What is MEASURED names who measured it and how.
 
+THE TEST FILE MOVED (Dec 14, 2026, commit d7786094557c8cadd3f9ea3fcab38636b7681826; the lead's bod303a (3), a working pick of the bodies builder read by floor reader 2): `tests/world/bodies/tougher-painted.test.ts` is GONE. Wherever this text names it, it speaks of the file as it stood then. Its cases, none turned, lie now in `tests/world/bodies/tougher-painted.ts` (the reader, no test file), in `tests/world/bodies/tougher-painted/body-la1-camp-looter.test.ts` (this body's cases alone) and in `tests/world/bodies/tougher-painted-controls.test.ts` (the list of the bodies, and the cases of the keys on which no body stands). The comments of this folder's make.py name the old file still: NOT TURNED.
+
 WHERE THE PART STANDS: its 23 keys are cut from seven kept takes; make.py's second run ends 0 on all 23 by the plan's two gates, read by the plan's own tool, and by the line of the height; the part is baked. It waits for the look sample of Phase 3 as the three painted tougher forms before it do: on the passed list of `pipeline/art/held.json`, in no pack. Eight takes of sixteen are spent. The faults a fresh eye would name are listed below under their own head; one of them, the open eye of the lying figure, is written on the held row.
 
 ## The head: where the first words aimed

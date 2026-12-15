@@ -2,6 +2,8 @@
 
 WORKING PICTURES. Nothing here is called finished before the look sample is approved (the lead's bod297a (4), Dec 13, 2026, 8:42 PM MT). No key is called passed by reckoning. Every figure below that is named a LOOK is the print of a scratch script of mine, run once; it is no measure of the game and no test holds it. What is MEASURED names who measured it and how.
 
+THE TEST FILE MOVED (Dec 14, 2026, commit d7786094557c8cadd3f9ea3fcab38636b7681826; the lead's bod303a (3), a working pick of the bodies builder read by floor reader 2): `tests/world/bodies/tougher-painted.test.ts` is GONE. Wherever this text names it, it speaks of the file as it stood then. Its cases, none turned, lie now in `tests/world/bodies/tougher-painted.ts` (the reader, no test file), in `tests/world/bodies/tougher-painted/body-la1-siege-sapper.test.ts` (this body's cases alone) and in `tests/world/bodies/tougher-painted-controls.test.ts` (the list of the bodies, and the cases of the keys on which no body stands). The comments of this folder's make.py name the old file still: NOT TURNED.
+
 WHERE THE PART STANDS (the lead's bod300a, Dec 14, 2026, 5:12 AM MT): it waits as it lies for the look sample, in no round and no pack while a key is red. Three keys are named debts for the look sample: `windup-1` and `windup-2`, NOT PASSED by the plan's first gate, and `strike-3`, whose smoke is not as the lead's words ask. No take now; nine of sixteen are spent.
 
 ## The head: where the first words aimed

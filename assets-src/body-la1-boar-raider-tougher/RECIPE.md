@@ -2,6 +2,8 @@
 
 WORKING PICTURES. Nothing here is called finished before the look sample is approved (b5).
 
+THE TEST FILE MOVED (Dec 14, 2026, commit d7786094557c8cadd3f9ea3fcab38636b7681826; the lead's bod303a (3), a working pick of the bodies builder read by floor reader 2): `tests/world/bodies/tougher-painted.test.ts` is GONE. Wherever this text names it, it speaks of the file as it stood then. Its cases, none turned, lie now in `tests/world/bodies/tougher-painted.ts` (the reader, no test file), in `tests/world/bodies/tougher-painted/body-la1-boar-raider.test.ts` (this body's cases alone) and in `tests/world/bodies/tougher-painted-controls.test.ts` (the list of the bodies, and the cases of the keys on which no body stands).
+
 ## The head (a line laid before the round was done, at floor reader 2's word)
 
 The prompts' KEEP line says the raider keeps "his boar's head in its own colours". What came is other than those
