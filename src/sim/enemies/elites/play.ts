@@ -1022,6 +1022,12 @@ function tendZone(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag): 
     unzone(state, bag);
     return;
   }
+  // "The instant a boss or lord ... warning begins, every living elite halts, cancels any in-progress attack
+  // tell, active ground hazard, rally link or pending summon" (ENEMIES-elites.md l.19): on the tick a warning
+  // falls due a zone that is not over is tended no further (the keeper's rows O3067 and O4308): it lays no
+  // ground, says no snap, lets no body go and asks no link. What it holds is `leave`'s, at the withdrawal on
+  // the same tick; no end is told of any (`endAtWarning`). To undo: this line.
+  if (warningDue(state)) return;
   groundZone(state, ctx, e, z);
   const held = bag.rallied.map((id) => enemyById(state, id)).filter((o): o is Enemy => o !== undefined && !o.gone && linked(state, o));
   // "Links break if a regular leaves 3.20 L" (l.275): the host lets go of the bodies that stand out of the zone,

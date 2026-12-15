@@ -15,6 +15,38 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 170: row O4308, a planted zone asked a link on the tick a warning falls due; the failing test and its cure, on this name before main is laid in (Dec 15, 2026, 12:48:08 PM to 12:50:51 PM MT)
+
+The keeper's row O4308, mine (floor reader 8, Dec 15, 12:16, 12:18 and 12:19 PM MT): a red of src against
+row O3067, found by the aimed turn A of the small lot at 8e90e344, and by his word cured on this name before
+the one laying-in of main (the lead's lb305).
+
+READ: the hand's own step of a tick (play.ts, `tick`) tends the planted zones "whether their bodies think on
+this tick or are held". On the tick a warning falls due `think` halts the body (O3067), but `tendZone` went
+on: it asked the link of a regular that came into the zone (the one `host.link` outside the body's
+thinking), and it let go a linked regular that stood out of the zone and said the snap (floor reader 8's
+read of 12:31 PM). game-plan/ENEMIES-elites.md l.19: "cancels any in-progress attack tell, active ground
+hazard, rally link or pending summon".
+
+THE FAILING TEST (bd3a29fb, a test alone): two cases into tests/sim/enemies/elites/boss-warning-
+halt.test.ts, of a planted zone on the tick a warning falls due: it asks no link of a regular that walks in,
+and says nothing of a linked regular that stands out of it; each with its control with no warning. MEASURED,
+this file alone, by the bin: as the head, Tests 4 passed (4) (5 s); with the cases, Tests 2 failed | 4
+passed (6) (5 s), the places of the falls boss-warning-halt.test.ts:158:52, boss-warning-
+halt.test.ts:180:51; tsc --noEmit with the cases laid exit 0 (23 s).
+
+THE CURE (the commit that brings this record): one guard in `tendZone`, behind the end of a zone that is
+over: on the tick a warning falls due the zone is tended no further (no ground laid, no snap said, no body
+let go, no link asked); what the zone holds is `leave`'s at the withdrawal on the same tick. No PICK: the
+line is l.19's. MEASURED on the cured tree, each ride alone, by the bin: the halt test Tests 6 passed (6) (4
+s); the 16 other test files of the folder that name the zone or write a warning, in one ride: Test Files 16
+passed (16); Tests 640 passed (640) (24 s, exit 0); tsc --noEmit exit 0 (22 s).
+
+NOT RUN: the rest of tests/sim/enemies/elites (the folder whole does not fit the cap of one ride; it rides
+at the laid tip in the shape K1 gives), the rides of the lands, npm test whole, the build. UNKNOWN: whether
+a ride of the real loop meets a planted zone on such a tick, and so whether a stored ride moves with this
+cure.
+
 ## ELITES 169: row O3827, a first card made and cooled before an elite left read as never made when he was back; the cure and my ONE head for the round after the tenth (Dec 13, 2026, 4:13 to 6:16 PM MT)
 
 The side find of row O3824 (el199, 4:00 PM), the keeper's ROW O3827, mine (4:03 PM); the lead's el199a (6)
