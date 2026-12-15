@@ -137,6 +137,49 @@ describe('a named elite halts on the tick a boss\'s or a lord\'s warning falls d
     expect(told(done, asked)).toBe(told([], asked));
   }, LIMIT_MS);
 
+  // THE PLANTED ZONE (the keeper's row O4308, a red of src against O3067, found Dec 15, 2026): the zone is tended by the hand's own step of the tick (play.ts, `tick`), not by the body's thinking, so the halt of the body alone does not hold it. l.19: "cancels any in-progress attack tell, active ground hazard, rally link or pending summon".
+  it('a planted zone links a regular that walks in with no warning, and asks no link of him on the tick the warning falls due', () => {
+    const p = PLAYS.find((x) => x.heading === 'Solar Standard, Sun-Priestess')!;
+    const walkedIn = (warned: boolean): string[] => {
+      const bed = laid(p, true, false);
+      const turn = loopBound(bed, p.heading);
+      do { turn(); bed.step(); } while (bed.bag().zone === null);
+      const z = bed.bag().zone!;
+      const ally = bed.state.enemies.find((o) => o.form === 'regular')!;
+      expect(bed.bag().rallied, 'the ally of the setup is linked').toEqual([ally.id]);
+      expect(z.targets, 'the zone has room').toBeGreaterThan(bed.bag().rallied.length);
+      expect(bed.state.due.bossWarning, 'no warning before').toBeNull();
+      if (warned) bed.state.due.bossWarning = FIRST_FIGHT;
+      // The ally's place mirrored through the staff: as near the staff as the ally, so inside the zone.
+      bed.regular(z.x - (ally.pos.x - z.x), z.y - (ally.pos.y - z.y));
+      return stepped(bed);
+    };
+    expect(walkedIn(false), 'with no warning the zone links him').toContain(LINK);
+    expect(walkedIn(true), 'with the warning due').toEqual([]);
+  }, LIMIT_MS);
+
+  // THE LINKED BODY OUT OF THE ZONE (the same row; floor reader 8's read of Dec 15, 2026, 12:31 PM MT): the same tending lets go a linked regular that stands out of the zone and says the snap (l.275: "links break if a regular leaves"). On the tick the warning falls due it says nothing: the links are the withdrawal's.
+  it('a planted zone says the snap of a linked regular that stands out of it with no warning, and says nothing of him on the tick the warning falls due', () => {
+    const p = PLAYS.find((x) => x.heading === 'Solar Standard, Sun-Priestess')!;
+    const leftOut = (warned: boolean): string[] => {
+      const bed = laid(p, true, false);
+      const turn = loopBound(bed, p.heading);
+      do { turn(); bed.step(); } while (bed.bag().zone === null);
+      const z = bed.bag().zone!;
+      const ally = bed.state.enemies.find((o) => o.form === 'regular')!;
+      expect(bed.bag().rallied, 'the ally of the setup is linked').toEqual([ally.id]);
+      expect(bed.state.due.bossWarning, 'no warning before').toBeNull();
+      if (warned) bed.state.due.bossWarning = FIRST_FIGHT;
+      // The ally taken along the line from the staff through him, the zone's reach farther: out of the zone.
+      const far = Math.hypot(ally.pos.x - z.x, ally.pos.y - z.y);
+      expect(far, 'the ally stands off the staff').toBeGreaterThan(0);
+      ally.pos = { x: ally.pos.x + ((ally.pos.x - z.x) / far) * z.r, y: ally.pos.y + ((ally.pos.y - z.y) / far) * z.r };
+      return stepped(bed);
+    };
+    expect(leftOut(false), 'with no warning the snap is said').toContain(MOMENT);
+    expect(leftOut(true), 'with the warning due').toEqual([]);
+  }, LIMIT_MS);
+
   it.each([false, true])('veteran %s: the touch the module gives him is taken away by the hand on the tick the warning falls due, between cards and as a card would begin', (veteran) => {
     const stands: string[] = [];
     const touches: string[] = [];
