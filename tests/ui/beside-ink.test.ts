@@ -9,8 +9,9 @@
  * arms of the X of Cancel end well inside it) and a word's last letter keeps a margin of its own, so the INK of
  * the group stood off the middle by half the difference of the two.
  * Held here on every carried file, in its family's own window: of a word of one line that is set in the middle
- * across, stands alone in the middle of a plate of the kit (the composer's mark for its capitals, which
- * src/ui/strip-words.ts `capsOnPlates` leaves on such a word only) and carries an icon at its left or its right
+ * across, stands alone in the middle of a plate of the kit (the composer's mark for its capitals: the mark of
+ * src/ui/strip-words.ts `capsOnPlates`, which src/ui/compose.ts lays on every word that pass gives back as well, after
+ * the two passes held here have run, so such a word is asked here too) and carries an icon at its left or its right
  * that the kit has a whole picture of and that is no icon of a plate's seat, the group's ink has its middle on the room's middle within a whole pixel:
  * the icon's paint at its farthest (src/ui/part-edges.json `ends`, read from the kit's own picture), the word's
  * ink by its first and last letter's margins (src/ui/face-ink.json), and how far the composer tells the painter
@@ -107,7 +108,7 @@ function drawnAcross(it: Thing): { x: number; width: number; scale: number | nul
   return { x: drawn.x, width: drawn.width * scale, scale };
 }
 /** The room of a word beside a key cap: from the inner rim of its plate's lit flat face to the cap, or null where no key cap stands on its plate beside it. */
-function capRoom(items: Thing[], at: number): { left: number; right: number } | null {
+function capRoom(items: Thing[], at: number): { left: number; right: number; dead: boolean } | null {
   const word = items[at]!;
   const [mx, my] = [word.rect.x + word.rect.width / HALF, word.rect.y + word.rect.height / HALF];
   const inRows = (it: Thing): boolean => my >= it.rect.y && my <= it.rect.y + it.rect.height;
@@ -133,17 +134,21 @@ function capRoom(items: Thing[], at: number): { left: number; right: number } | 
     if (d.x + d.width / HALF > mx) right = Math.min(right, d.x);
     else left = Math.max(left, d.x + d.width);
   }
-  return { left, right };
+  return { left, right, dead: PAINTED_DEAD.includes(plate.piece.part) };
 }
 
 let groups = 0;
 let moved = 0;
 let capped = 0;
+/** Of the words judged beside a key cap: how many stand on a lit plate and how many on a plate painted dead (the ruling says lit and dimmed alike). */
+const cappedOn = { lit: 0, dead: 0 };
 const cappedParts = new Set<string>();
 const offCap: string[] = [];
 const shapes = new Set<string>();
 const off: string[] = [];
 const stray: string[] = [];
+/** The carried files whose composing threw: the stage leaves such a file, so not one word of it is judged here, and none may be so left. */
+const thrown: string[] = [];
 /** Where a word's letters can stand: the box of its one line, as wide as the table tells it, laid in its room as it is told; its whole room where it may stand on more lines or no table measures it. */
 function lettersOf(word: Told): { x: number; y: number; width: number; height: number } {
   const measure = lineMeasure(ANY_STYLE, word.weight, word.tracking);
@@ -177,7 +182,7 @@ beforeAll(async () => {
       const file = JSON.parse(readFileSync(new URL(name, dir), 'utf8')) as LayoutFile;
       if (!Array.isArray(file.elements) || typeof file.shape !== 'string') continue;
       let items: Thing[];
-      try { items = composed(file); } catch { continue; }
+      try { items = composed(file); } catch { thrown.push(`${screen}/${name}`); continue; }
       for (const [at, item] of items.entries()) {
         if (item.kind !== 'text') continue;
         const word = item as Told;
@@ -195,6 +200,7 @@ beforeAll(async () => {
               : (beside.side === 'left' ? (ends[0] / EDGES[beside.piece.part]!.size[0]) * iconWide - letters.right : letters.left - (ends[1] / EDGES[beside.piece.part]!.size[0]) * iconWide) / HALF;
           if (lean !== null) {
             capped += 1;
+            cappedOn[room.dead ? 'dead' : 'lit'] += 1;
             cappedParts.add(`${file.shape} ${screen}`);
             const by = word.rect.x + word.rect.width / HALF + lean + (word.across ?? 0) - (room.left + room.right) / HALF;
             if (Math.abs(by) > WHOLE_PX) offCap.push(`${said}: the ink stands ${Math.abs(by).toFixed(1)} px ${by < 0 ? 'left' : 'right'} of the middle between the face's inner rim and the cap`);
@@ -246,7 +252,8 @@ beforeAll(async () => {
 const told = (faults: string[]): { count: number; first: string[] } => ({ count: faults.length, first: faults.slice(0, SHOWN) });
 
 describe('an icon and its word, alone in the middle of a plate, are one group by their ink', () => {
-  it('is read on carried files of more than one window', () => {
+  it('is read on carried files of more than one window, and the composing of not one carried file throws', () => {
+    expect(told(thrown)).toEqual(told([]));
     expect(shapes.size).toBeGreaterThan(1);
     expect(groups).toBeGreaterThan(shapes.size);
   }, BESIDE_MS);
@@ -257,8 +264,9 @@ describe('an icon and its word, alone in the middle of a plate, are one group by
   }, BESIDE_MS);
 
   it('where a key cap stands on the plate beside the word, the ink has its middle on the middle of the room from the lit face\'s inner rim to the cap, within a whole pixel, lit and dimmed alike', () => {
-    console.log(`beside-ink: words beside a key cap on their plate: ${capped} (${[...cappedParts].sort().join(', ')}); off the room's middle: ${offCap.length}`);
+    console.log(`beside-ink: words beside a key cap on their plate: ${capped}, on a lit plate ${cappedOn.lit}, on a plate painted dead ${cappedOn.dead} (${[...cappedParts].sort().join(', ')}); off the room's middle: ${offCap.length}`);
     expect(capped).toBeGreaterThan(0);
+    expect({ lit: cappedOn.lit > 0, dead: cappedOn.dead > 0 }).toEqual({ lit: true, dead: true });
     expect(told(offCap)).toEqual(told([]));
   }, BESIDE_MS);
 
