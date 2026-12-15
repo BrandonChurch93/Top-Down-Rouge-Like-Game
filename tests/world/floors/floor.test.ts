@@ -205,7 +205,7 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
     return over;
   };
 
-  it('lays each at the size it was made, turned as its kind allows: any angle, quarter turns or not at all; a tuft at a share of its painted sides, leaning no further than its row says', { timeout: SUMS_MS }, () => {
+  it('lays each at the size it was made, turned as its kind allows: any angle or not at all; a tuft at a share of its painted sides, leaning no further than its row says', { timeout: SUMS_MS }, () => {
     expect(all.length).toBeGreaterThan(1000);
     const sizes = meta.frames as Record<string, { wL: number; hL: number }>;
     for (const d of all) {

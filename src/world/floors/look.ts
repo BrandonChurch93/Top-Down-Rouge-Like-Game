@@ -39,7 +39,7 @@ export interface DecalKind {
   readonly share: number;
   /**
    * How it may be turned: 'any' angle (a patch with no side to it: earth), by 'quarter' turns
-   * (paving: its slabs keep LA1's set on a corner), or 'none' (painted with a side to it: only mirrored).
+   * (no row of this file names it today), or 'none' (painted with a side to it: only mirrored; the paving is such).
    */
   readonly turns: 'any' | 'quarter' | 'none';
   /**
