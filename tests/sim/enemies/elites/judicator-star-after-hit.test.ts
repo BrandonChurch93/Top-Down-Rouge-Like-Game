@@ -15,7 +15,7 @@
 //
 // Every place and time below is made of the card's and the trim's own numbers, read by their keys.
 import { describe, expect, it } from 'vitest';
-import { eliteTrimClass, eliteTrimNumber } from '../../../../src/data/index';
+import { eliteTrimClass, eliteTrimNumber, enemyCards } from '../../../../src/data/index';
 import { cardsOfElite, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { half, makeEliteBed, polar, runOut, start } from './bed';
 
@@ -35,17 +35,23 @@ const JUDICATOR = 'Judicator of the Gate';
 const CROSS = 'Judgement Halberd-Cross, Judicator of the Gate';
 /** No group: a mark that is its own hit (./cards.ts, Mark.group). */
 const OWN = 0;
+/** The plan's file of the elites' cards, as the data names it. */
+const PLAN = 'game-plan/ENEMIES-elites.md';
+/** The cards the plan heads with an elite's name ("<card>, <elite>"), counted off the data: each trim of his holds them all. */
+const planned = (elite: string): number => enemyCards.filter((c) => c.file === PLAN && c.heading.endsWith(`, ${elite}`)).length;
 
 describe('the groups of one hit, act by act (the contract\'s H2; ENEMIES-elites.md l.521, l.525)', () => {
   it('no act of a card lays a hurting mark under a group of one hit that an earlier act of that card laid one under: every elite, plain and veteran', () => {
     const shared: string[] = [];
-    let read = 0;
+    /** The cards read, trim by trim. */
+    const read = new Map<string, number>();
     for (const elite of ELITES) {
       for (const veteran of [false, true]) {
+        const trim = `${elite}${veteran ? ' (veteran)' : ''}`;
         const bed = makeEliteBed(elite, false, veteran);
         const cards = cardsOfElite((s) => bed.ctx.ticks(s), bed.data.stepHz, elite, veteran);
         for (const card of cards) {
-          read += 1;
+          read.set(trim, (read.get(trim) ?? 0) + 1);
           const before = new Set<number>();
           card.acts.forEach((act, at) => {
             const mine = new Set(act.marks.filter((m) => m.cls !== null && m.group !== OWN).map((m) => m.group));
@@ -55,8 +61,11 @@ describe('the groups of one hit, act by act (the contract\'s H2; ENEMIES-elites.
         }
       }
     }
-    // Both trims of every elite were read: two cards each, twice.
-    expect(read).toBeGreaterThanOrEqual(ELITES.length * 2);
+    // Both trims of every elite were read whole: each holds the cards the plan heads with his name, counted off the
+    // data. Held trim by trim (the keeper's row O4149: a sum over all the trims let a read of the plain half alone
+    // through, and the line below then held no veteran).
+    const short = ELITES.flatMap((elite) => [elite, `${elite} (veteran)`].filter((trim) => read.get(trim) !== planned(elite)));
+    expect(short, 'the trims whose cards were not all read').toEqual([]);
     expect(shared).toEqual([]);
   }, LIMIT_MS);
 
