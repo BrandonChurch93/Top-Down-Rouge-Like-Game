@@ -161,19 +161,19 @@ describe('the Mosquito Queen: no called helper begins an attack from her call\'s
     const early = helper(f);
     until(f, () => inCall(f), 'the call\'s tell');
     expect(bag(f).phase).toBe('tell');
-    let calls = NONE;
+    const calls = new Set<string>();
     let meals = NONE;
     let most = NONE;
     until(f, () => {
       if (!inCall(f) && !inMeal(f)) return true;
-      if (inCall(f)) calls += NEXT;
+      if (inCall(f)) calls.add(bag(f).phase);
       else meals += NEXT;
       most = Math.max(most, helpersOf(f).length);
       for (const e of helpersOf(f)) expect(heldNext(f, e), `helper ${e.id} at tick ${f.state.clock.tick}, ${bag(f).phase} ${bag(f).attack} ${bag(f).inter?.part ?? ''}`).toBe(true);
       return false;
     }, 'the call and the Feeding Reach are over');
     // The ride is the case: the call, then the whole beat, with the call's helpers and the one that stood before.
-    expect(calls).toBeGreaterThan(NONE);
+    expect(Array.from(calls).sort(), 'the watch saw the call whole: its tell, its strike, its recovery').toEqual(['recovery', 'strike', 'tell']);
     expect(meals).toBeGreaterThan(NONE);
     expect(most).toBeGreaterThan(NEXT);
     expect(early.gone).toBe(false);
