@@ -64,8 +64,18 @@ const coinOf = (plate: LayoutElement, deep: boolean): Coin | null => {
   if (!others.some(isCoin) || !others.some(isRule) || others.some((kid) => kid.box![X]! + kid.box![W]! > figure.box![X]! + figure.box![W]! / HALF)) return null;
   return { plate, figure, from: Math.max(...others.map((kid) => kid.box![X]! + kid.box![W]!)), to, deep };
 };
-/** Every such plate of a file, and whether it stands inside another element (a list that scrolls shows what is in its sight). */
-const coinsOf = (elements: readonly LayoutElement[], deep = false): Coin[] => elements.flatMap((el) => { const coin = coinOf(el, deep); return coin === null ? coinsOf(kidsOf(el), true) : [coin]; });
+/**
+ * Every such plate of a file, and whether it lies OUT OF THE SIGHT OF A LIST THAT SCROLLS BY THE FILE'S OWN BOXES: inside a window that cuts (the file's
+ * `clip`; src/ui/compose.ts `cut` drops a part of the kit that is wholly out of its window), its top at or under that window's foot where the list stands
+ * at its top. Row O4198: before it every pill inside ANY element was let be counted out of sight where nothing of its part was drawn, so a pill in no
+ * list, or in a list's sight, that the composer did not draw was passed in silence.
+ */
+const coinsOf = (elements: readonly LayoutElement[], foot: number | null = null, top = 0): Coin[] => elements.flatMap((el) => {
+  const at = top + (el.box?.[Y] ?? 0);
+  const coin = coinOf(el, foot !== null && at >= foot);
+  const cuts = el.clip !== undefined && el.clip !== false && el.box !== undefined;
+  return coin !== null ? [coin] : coinsOf(kidsOf(el), cuts ? el.box![H]! : foot, cuts ? 0 : at);
+});
 /** How far the middle of the figure's box stands right of the middle of its room, in the file's units. */
 const off = (coin: Coin): number => coin.figure.box![X]! + coin.figure.box![W]! / HALF - (coin.from + coin.to) / HALF;
 /** The pill's rims as this test tells them to the rule: the table's, at the height of the box. */
@@ -199,6 +209,7 @@ describe('a figure beside its coin stands in the middle of the room the coin and
     const account = keptOf(saveA());
     let movedAtBind = 0;
     let files = 0;
+    let pills = 0;
     for (const { name, folder, file } of reads) {
       if (!(buy_confirm.screens as readonly string[]).includes(folder)) continue;
       files += 1;
@@ -218,6 +229,7 @@ describe('a figure beside its coin stands in the middle of the room the coin and
         const bound: LayoutFile = { ...file, elements };
         buy_confirm.bind(elements, { screen: folder, state: null, ui: freshRunUi(), file: bound, ...(view === undefined ? {} : { view }) } as BindContext);
         const asBound = judge(`${name} bound`, bound, coinsOf(elements), faults, live);
+        pills += coinsOf(elements).length;
         asBound.forEach((middle, n) => {
           const by = middle - (asFile[n] ?? Number.NaN);
           if (!(Math.abs(by) <= NEAR_PX) && asBound.length === asFile.length) faults.push(`${name} bound: the figure stands ${by.toFixed(2)} px right of where it stands unbound`);
@@ -229,6 +241,8 @@ describe('a figure beside its coin stands in the middle of the room the coin and
     expect(files).toBeGreaterThan(0);
     expect(movedAtBind).toBeGreaterThan(0);
     expect(live.composed).toBeGreaterThan(0);
+    // A GUARD (row O4198): EACH figure of every file and view walked is found on its pill as bound, not some: counted by the walk itself.
+    expect(live.composed).toBe(pills);
     expect(told(faults)).toEqual(told([]));
   }, COIN_MS);
 });
