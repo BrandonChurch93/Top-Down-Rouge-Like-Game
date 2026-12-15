@@ -11,7 +11,7 @@ import { LASTS, MOMENT, bind, momentOf, safetyEnds, screens } from '../../../src
 import { RISE, inputOf } from '../../../src/ui/binders/revive_prompt';
 import { BINDERS } from '../../../src/ui/bound';
 import { words } from '../../../src/ui/words';
-import { atTick, fallen, uiWith } from './run_screens_helpers';
+import { atTick, fallen, fallingModules, rideOn, uiWith } from './run_screens_helpers';
 import { WINDOWS, boundBy, everyFile, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
 
 const SCREEN = screens[0];
@@ -51,11 +51,23 @@ describe('the binder of the safety window after a revive', () => {
     expect(until).toBeLessThanOrEqual(risenState.clock.tick + ticksOf(settingNumber(LASTS)));
     const state = stated(risenState, until);
     const ui = uiWith();
+    // ROW O4156 (the keeper's; sweep sheet 039, a lack): the title's "over the plain HUD". What a ride of the rules
+    // holds where the HUD is not plain, beside the lost controller and the prompt over a fall below: a Pause; the
+    // end of a fall with no Revive and its phase (stepped at most as many ticks as the safety lasts).
+    const paused = rideOn();
+    paused.step([{ type: 'pause' }]);
+    expect(paused.state.run.pause).not.toBeNull();
+    const fell = rideOn({}, fallingModules());
+    for (let step = 0; step < ticksOf(settingNumber(LASTS)) && fell.state.run.end === null; step += 1) fell.step([]);
     expect(momentOf(state, ui)).toBe(MOMENT);
     expect(momentOf(atTick(state, until - 1), ui)).toBe(MOMENT);
     expect(momentOf(atTick(state, until), ui)).toBeNull();
     expect(momentOf(state, { ...ui, controllerLost: true })).toBeNull();
     expect(momentOf(stated(fallen().state, until), ui)).toBeNull();
+    // ROW O4156: the risen ride inside its safety, with ONE word of its run turned to that.
+    expect(momentOf({ ...state, run: { ...state.run, pause: paused.state.run.pause } }, ui)).toBeNull();
+    expect(momentOf({ ...state, run: { ...state.run, end: fell.state.run.end } }, ui)).toBeNull();
+    expect(momentOf({ ...state, run: { ...state.run, phase: fell.state.run.phase } }, ui)).toBeNull();
   });
 
   it('shows the health the rise gave and the run\'s own values, in every file', () => {
