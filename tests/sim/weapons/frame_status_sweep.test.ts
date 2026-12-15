@@ -386,7 +386,7 @@ function paidAfter(lay: (f: Fire, foe: Enemy) => void): string[] {
   return paid;
 }
 
-// frame.ts l.1075: "Rot: one mark a source." A mark is renewed by the source that laid it and by no other: a
+// frame.ts l.1075: "Rot: one mark a source". A mark is renewed by the source that laid it and by no other: a
 // weapon's Rot stands beside a line's of the same bonus, and the line is paid only for what it adds above it
 // (l.1087, BALANCE-build.md l.171).
 describe('frame.ts l.1081: a source lays its own mark and renews no other source\'s', () => {
@@ -465,7 +465,7 @@ describe('frame.ts l.1170: a Freeze that is no weapon\'s does not cut a longer o
 });
 
 // frame.ts l.1172: a Freeze takes the body's Chill with it; the src's own word for Chill is "the road to a
-// Freeze" (frame.ts, the head of addChill).
+// Freeze" (frame.ts l.1587).
 describe('frame.ts l.1172: a Freeze that is no weapon\'s clears the body\'s Chill', () => {
   it('a chilled body frozen so holds no stack after', () => {
     const { foe, f } = bed();
