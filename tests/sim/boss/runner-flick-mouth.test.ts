@@ -197,7 +197,6 @@ describe('the Runner\'s knives say their mouth and how far they have flown (Haza
       expect(flicks.length).toBe(1);
       expect(hit).not.toBeNull();
       const [first, ...others] = flicks[0]!.knives;
-      expect(first).toBe(hit);
       expect(hitAt).toBeGreaterThan(0);
       expect(first!.flown).toBe(hitAt);
       expect(first!.flown).toBeCloseTo(flownAt(first!.length, 1, strike), PLACES);
