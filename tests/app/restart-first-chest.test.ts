@@ -164,5 +164,5 @@ describe('the first chest of a later run holds its own roll, not the teaching co
   // stands last and reads what the cases above noted): ridden without them, under a filter of names, it is red.
   it('the Title behind Main was walked on one window at least (read last, after the cases above: red where it is ridden without them)', () => {
     expect(walked.length, 'the windows on which Main offered the way back and the Title was asked').toBeGreaterThan([].length);
-  });
+  }, RIDES_REAL_LOOP_MS);
 });
