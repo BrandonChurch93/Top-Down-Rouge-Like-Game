@@ -261,6 +261,9 @@ export function makeEliteBed(elite: string, takes = false, veteran = false): Eli
   };
   if (veteran) state.meta.level = { ...state.meta.level, level: data.number('elite_veteran_from_level') };
   const links: Link[] = [];
+  // Whose link each linked body carries: the bed's own note of what the module keeps as `ai.rallyBy`
+  // (src/sim/enemies/index.ts, link), by the bodies' ids. No key of a body's bag.
+  const linkedBy = new Map<number, number>();
   const children: Enemy[] = [];
   // The bodies the bed's host calls a Small Child: the bed's own list, no key of the module's.
   const smalls = new Set<number>();
@@ -362,14 +365,25 @@ export function makeEliteBed(elite: string, takes = false, veteran = false): Eli
       },
       link: (by, targets, until, speedOnly, pushCap) => {
         links.push({ by: by.id, targets: targets.map((t) => t.id), until, speedOnly, ...(pushCap === undefined ? {} : { pushCap }) });
-        // The module's own record of a link (src/sim/enemies/hand.ts `linked` reads it).
-        for (const t of targets) t.ai['rallyUntil'] = until;
+        // The module's own record of a link (src/sim/enemies/hand.ts `linked` reads it), on the bodies the module
+        // writes it on: the enemies' own that are not gone (src/sim/enemies/index.ts, link).
+        for (const t of targets) {
+          if (t.owner !== 'enemies' || t.gone) continue;
+          t.ai['rallyUntil'] = until;
+          linkedBy.set(t.id, by.id);
+        }
       },
       unlink: (by, targets) => {
-        if (!targets) return void bed.unlinks.push({ by: by.id, tick: state.clock.tick });
-        bed.unlinks.push({ by: by.id, tick: state.clock.tick, targets: targets.map((t) => t.id) });
-        // The module's record of a link ends with it.
-        for (const t of targets) delete t.ai['rallyUntil'];
+        bed.unlinks.push({ by: by.id, tick: state.clock.tick, ...(targets ? { targets: targets.map((t) => t.id) } : {}) });
+        // The module's record of a link ends with it (src/sim/enemies/frame.ts, Host.unlink: "End every link
+        // `by` holds; with `targets`, its links to those bodies alone"; the module's own in
+        // src/sim/enemies/index.ts, unlink): off each body `by` linked, of those named or, with none named, of all;
+        // and off no body another linked.
+        for (const t of targets ?? state.enemies) {
+          if (linkedBy.get(t.id) !== by.id) continue;
+          delete t.ai['rallyUntil'];
+          linkedBy.delete(t.id);
+        }
       },
       spawnChild: (id, pos) => {
         const child = body(id, 'helper', pos.x, pos.y, radius);
