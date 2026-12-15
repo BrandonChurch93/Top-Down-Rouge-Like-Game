@@ -153,4 +153,14 @@ describe('a body judged along the way: the nearest the two come, each holding it
     expect(steer).not.toEqual({ x: STEER_GRID, y: 0 });
     expect(bodyGap(from, way, seen, mind.senses, 0)).toBeGreaterThan(0);
   }, LOOP_MS);
+
+  it('charges nothing of a meeting past the look ahead: he rides to the place and no farther', () => {
+    const { mind, from, to, seen } = crossing();
+    const look = mind.senses.lookS;
+    // A body that stands one reach past the place: held on past it, his course would have him on it at twice the look ahead.
+    const far = { x: to.x + (to.x - from.x), y: to.y + (to.y - from.y), vx: 0, vy: 0, r: seen.r };
+    expect(gapAt(from, to, far, look + look, mind)).toBeCloseTo(-far.r - mind.senses.bodyR);
+    // The rule reads it where the look ahead ends: he at the place, the body one reach off.
+    expect(bodyGap(from, to, far, mind.senses, 0)).toBeCloseTo(gapAt(from, to, far, look, mind));
+  }, LOOP_MS);
 });
