@@ -19,6 +19,7 @@ import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
 import { ruled } from './g3-rules';
+import { momentsOf } from './screens3_helpers';
 
 const FIRST = 1;
 const SEED = 1;
@@ -171,6 +172,9 @@ describe('the binder of the resting card of a change', () => {
     expect(momentOf(fused, { ...freshRunUi(), reveal: { chestId: chestOf(fused)!.chestId, step: 0 } })).toBeNull();
     // The folder holds each moment's files and no file of another screen's moment.
     expect(BEFORE.map((b) => b.files.length)).toEqual(BEFORE.map(() => FILES.length));
+    // ROW O4128: the moments my binder names are the folder's own, each one and no other (the helper reads
+    // them off the names of the carried files, as the fusion's file does).
+    expect([...MOMENTS].sort()).toEqual(momentsOf(SCREEN).sort());
   });
 
   it('the moments before the card at rest: the weapon and its relic that stays, the name of the weapon made, then its card and its recipe, in every file', () => {
