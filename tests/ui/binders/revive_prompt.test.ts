@@ -71,4 +71,16 @@ describe('the binder of the revive prompt', () => {
       expect(boundBy(bind, SCREEN, file)).toEqual(ruled(file.elements));
     }
   });
+
+  // ROW O4168 (the keeper's; sweep sheet 044b, a lack): the Pause over the prompt, a state play makes. The page gone to
+  // the background pauses every time and leaves an open decision frozen (game-plan/GAME-PLAN-exact-rules.md l.195,
+  // I6): the rules set the Pause's word over their prompt, and the prompt's moment is not handed while it stands.
+  it('does not show while the Pause stands over the rules\' prompt (the page gone to the background)', () => {
+    const sim = fallen();
+    sim.step([{ type: 'background' }]);
+    const { run } = sim.state;
+    expect(run.pause, 'the rules set the Pause\'s word over their prompt').not.toBeNull();
+    expect(momentOf({ ...sim.state, run: { ...run, pause: null } }, uiWith()), 'but for that word the prompt stands').toBe(MOMENT);
+    expect(momentOf(sim.state, uiWith())).toBeNull();
+  });
 });
