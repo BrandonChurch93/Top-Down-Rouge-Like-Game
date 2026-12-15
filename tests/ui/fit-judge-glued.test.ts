@@ -50,6 +50,8 @@ describe('the judge of the fit test and the lines the composer tells (row O3322)
     const { el, file } = nameRoom();
     const said = nameOf(CASE);
     const told = linesTold(el, file, said);
+    // A GUARD (row O4209): the word said is a name of the catalogue. An id the data does not know is said as a made word, and the lines below would pass on that.
+    expect(catalogueNames(), 'the word said for the id of the case').toContain(said);
     expect(told, `the composer tells no lines for "${said}"`).not.toBeNull();
     expect(judge(el, file, said).used, `"${said}" in the room of "${el.name}" (${el.box!.join(', ')}): the composer tells ${told!.join(' / ')}`).toBe(told!.length);
   });
