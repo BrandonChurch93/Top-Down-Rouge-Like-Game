@@ -317,4 +317,20 @@ describe('the pillars of the land\'s courtyards in its boss fights, on the real 
     }));
     for (const m of met) expect(m.runs, `${m.body}: Charges that met a pillar`).toBeGreaterThan(0);
   });
+
+  // The two depths of "stop bodies" are read only of a body that stood on the ground on a tick of the fight (the loop of the
+  // ride), and no ride is owed one: by ENEMIES-bosses.md's live limits (`boss_helper_cap`) a Breaker and a Marksman call no
+  // helper, and of the bosses only the Boggart comes to a pillar on the ground (the head). So that they were read of a body
+  // is asked of the rides together, not of each.
+  it('the boss stood on the ground among the pillars in a ride of each form of the Breaker, so its depth was read of it (l.23 "stop bodies")', () => {
+    const stood = [...new Set(WHERES.filter((w) => w.role === 'Breaker').map((w) => w.body))].map((body) => ({
+      body, rides: RIDES.filter((x) => x.body === body && rideOf(x, x.seed).grounded > 0).length,
+    }));
+    for (const s of stood) expect(s.rides, `${s.body}: rides in which the boss stood on the ground on a tick of its fight`).toBeGreaterThan(0);
+  });
+
+  it('a helper stood on the ground among the pillars in a ride of the list, so a helper\'s depth was read (l.23 "stop bodies")', () => {
+    const rides = RIDES.filter((x) => Number.isFinite(rideOf(x, x.seed).helperIn)).length;
+    expect(rides, 'rides in which a helper stood on the ground on a tick of its fight').toBeGreaterThan(0);
+  });
 });
