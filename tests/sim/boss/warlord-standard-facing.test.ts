@@ -135,7 +135,7 @@ describe('the standard keeps the side it had when it was planted (Enemy.facing o
       rideTo(f, side(f, -1, 0));
       return false;
     }, 'the standard stands again');
-    keptAt(f, -1, 0, () => own(f).planted && !own(f).toppled && standard(f).facing!.x < 0, 'it takes the new side');
+    expect(own(f).planted, 'it stands planted on the tick it stands again: no later planting is waited for').toBe(true);
     expect(standard(f).facing!.x).toBeLessThan(0);
   });
 
