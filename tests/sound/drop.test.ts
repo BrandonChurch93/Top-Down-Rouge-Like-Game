@@ -504,6 +504,8 @@ describe('the music under a drop, by a made budget', () => {
     pass(LONG_S);
     begin('hand');
     near(music(), LEVEL * under(MADE_DB));
+    // Begun again while it is on it stays on: the music is still down when the time to recover has passed.
+    near(musicIn(MADE_RECOVER_S), LEVEL * under(MADE_DB));
     // Begun twice it is on once: one end ends it.
     end('hand');
     near(musicIn(MADE_RECOVER_S), LEVEL);
