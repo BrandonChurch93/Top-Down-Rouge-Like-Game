@@ -101,6 +101,35 @@ export function printedOf(h: Hazard): HazardMark | null {
 }
 
 /**
+ * Where the printed line a missile flies over ends (row O3844; src/contracts/world.ts, WorldItem.lineEnd; the
+ * effects painter's ask for row O2569, the lead's scene250 of Dec 13, 2026, 5:52 PM MT): the farthest place of
+ * the hazard's printed footprint along the missile's way `way` (radians, as an item's `angle`), in L, or
+ * undefined where the hazard carries no printed footprint or one that is no lane (laneOf).
+ * PICK (the ask names "the farthest place of the printed line along the missile's way" and no more): the line
+ * is read as the scene reads every lane, a box as the capsule that lies in it (laneOf); of its two ends the one
+ * that lies farther along `way` is taken, the second where neither does; and the round end is added along the
+ * line's own way, outward from that end, so that a box gives the middle of its far end. A line of no length
+ * has no way of its own: its round end is added along `way`. To undo: this function, its two calls in
+ * model.ts (hazard), the word in kinds.ts (DrawItem.lineEnd) and in src/contracts/world.ts, and
+ * tests/scenes/level/shot-line-end.test.ts.
+ */
+export function lineEndOf(h: Hazard, way: number): { x: number; y: number } | undefined {
+  const told = printedOf(h);
+  const lane = told !== null ? laneOf(told.shape) : null;
+  if (lane === null) return undefined;
+  const wx = cos(way);
+  const wy = sin(way);
+  const first = (lane.x0 - lane.x1) * wx + (lane.y0 - lane.y1) * wy > 0;
+  const endX = first ? lane.x0 : lane.x1;
+  const endY = first ? lane.y0 : lane.y1;
+  const outX = first ? lane.x0 - lane.x1 : lane.x1 - lane.x0;
+  const outY = first ? lane.y0 - lane.y1 : lane.y1 - lane.y0;
+  const len = Math.hypot(outX, outY);
+  if (len === 0) return { x: endX + wx * lane.r, y: endY + wy * lane.r };
+  return { x: endX + (outX / len) * lane.r, y: endY + (outY / len) * lane.r };
+}
+
+/**
  * A missile: a live hazard spent by its first hit whose shape is a capsule, the place it was and the place it
  * is (types.ts, Hazard.once, Hazard.prev). One that carries a printed footprint is ground and no missile (the
  * lead's ruling above), but for the kinds of GROUND_AND_SHOT; and of those kinds one whose shape that hurts

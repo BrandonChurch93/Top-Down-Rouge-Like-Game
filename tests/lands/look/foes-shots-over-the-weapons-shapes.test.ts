@@ -12,12 +12,12 @@
 // the knight and the shots"), so a shot was drawn UNDER those shapes. THE CURE (fba54a5d7847f9300474667dcfba8febbf44949b,
 // then 67f190fde446e990f691524fa31dca6548116b21) lists the shots after them.
 //
-// WHICH SHOT CAN HURT HIM (my reading, said so that it can be undone): every item of the kind `shot` in the
-// scene's list. The scene lays one for a hazard of the rules that is a missile (footprint.ts, isShot), and a
-// hazard of the rules is an enemy's or a boss's and of no other (src/sim/contract/types.ts, Hazard.owner). His
-// own weapons are items of the kind `shape` and never of the kind `shot`.
+// PICK: a shot that can hurt him is every item of the kind `shot` in the scene's list. It rests on the lead's
+// scene227 (i), quoted above, which names no kind of that list. The scene lays one for a hazard of the rules
+// that is a missile (footprint.ts, isShot), an enemy's or a boss's and no other's (src/sim/contract/types.ts,
+// Hazard.owner); his own weapons are items of the kind `shape`. To undo: another kind read at l.136 below.
 //
-// THE RIDES (my PICK; no line of the plan names a ride for a row of the list. To undo: other rides in RIDES):
+// PICK: THE RIDES, since no line of the plan names a ride for a row of the list (to undo: other rides in RIDES):
 // the plan's rider of no upgrades, not kept alive, as new-save-ride.ts beside this file makes him, on the real
 // modules, each ride from its level's first tick to the run's end or, where it has none, to twice the level's
 // own length in the data. A ride on the first level of the first land is a new save's first Ride; a ride on
