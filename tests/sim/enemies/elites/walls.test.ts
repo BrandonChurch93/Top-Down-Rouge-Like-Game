@@ -172,13 +172,13 @@ describe('the elites\' shots and strips at a wall (ENEMIES-elites.md l.20)', () 
       if (form === 'shot') expect(cut.last).toBeLessThan(first.last);
       // The printed footprint ends where the mark does.
       expect(cut.mark).toBeCloseTo(cutAt(first));
-      // The others of the cast go as they went ("clipped individually", l.143, l.341), but for one whose own
-      // line meets that wall, and for what waits on the first's clean travel (the Split-Orb's pair, l.286).
+      // The others of the cast go as they went ("clipped individually", l.143, l.341). What waits on the
+      // first's clean travel is not laid (the Split-Orb's pair, l.286); where the count is kept, none meets that wall.
       expect(walled.lines.length).toBeLessThanOrEqual(open.lines.length);
       if (walled.lines.length === open.lines.length) {
         walled.lines.forEach((l, i) => {
           if (i === 0) return;
-          if (meets(open.lines[i]!, first)) return void expect(l.flew, `mark ${i}`).toBeLessThan(open.lines[i]!.flew);
+          expect(meets(open.lines[i]!, first), `mark ${i} stands clear of the wall on the first's line`).toBe(false);
           expect(l.flew, `mark ${i}`).toBeCloseTo(open.lines[i]!.flew);
           expect(l.last, `mark ${i}`).toBe(open.lines[i]!.last);
         });
@@ -242,4 +242,47 @@ describe('the elites\' shots and strips at a wall (ENEMIES-elites.md l.20)', () 
     // "Can only become shorter": the printed line ends at the ridge from the tick it rose.
     expect(risen.lines[0]!.mark).toBeCloseTo(cutAt(first));
   });
+
+  // A wall on a LATER mark's line (row O4220): that one ends there and no other ("clipped individually", l.143,
+  // l.341). Asked of every card of the form on every later mark of its open ride, where the cast keeps its
+  // count with the wall there. A cast that lays fewer is not asked: what waits on a clean travel (l.286), and
+  // a card that a wall on its own sight keeps from going on.
+  it.each(['shot', 'strip'] as const)('a wall or a gate on a later %s\'s line ends that one there and no other, on every card that keeps its count', (form) => {
+    let asked = 0;
+    for (const card of cards.filter((c) => formOf(c) === form)) {
+      const name = card.heading.slice(0, card.heading.indexOf(','));
+      const open = ride(card, form);
+      for (const cls of ['wall', 'gate'] as const) {
+        open.lines.forEach((on, i) => {
+          if (i === 0) return;
+          // A wall on the card's own sight rises once the card has locked, as in the first case.
+          const late = onSight(card, open, on);
+          const walled = ride(card, form, (bed) => { bed.state.field.solids = [solidOn(on, cls)]; }, late);
+          expect(walled.lines.length, `${name}, a ${cls} on mark ${i}`).toBeLessThanOrEqual(open.lines.length);
+          if (walled.lines.length !== open.lines.length) return;
+          asked += 1;
+          walled.lines.forEach((l, j) => {
+            const o = open.lines[j]!;
+            const say = `${name}, a ${cls} on mark ${i}: mark ${j}`;
+            if (j !== i) {
+              // The others stand clear of it and go as they went.
+              expect(meets(o, on), say).toBe(false);
+              expect(l.laidLen, say).toBeCloseTo(o.laidLen);
+              expect(l.flew, say).toBeCloseTo(o.flew);
+              expect(l.last, say).toBe(o.last);
+              return;
+            }
+            // The one it stands on reaches as far as it is open, in its tell, in its flight and in its printed
+            // footprint; a shot is over there. A mark laid before the wall rose was laid whole.
+            expect(l.laidLen, say).toBeCloseTo(late ? o.laidLen : cutAt(on));
+            expect(l.flew, say).toBeCloseTo(cutAt(on));
+            if (form === 'shot') expect(l.last, say).toBeLessThan(o.last);
+            expect(l.mark, say).toBeCloseTo(cutAt(on));
+          });
+        });
+      }
+    }
+    // Some cast of the form was asked: the case passes on nothing otherwise.
+    expect(asked, `casts of a ${form} card asked with a wall on a later mark`).toBeGreaterThan(0);
+  }, LIMIT_MS);
 });
