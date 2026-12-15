@@ -112,6 +112,8 @@ describe("behind Delete Save and Import Save, under a trouble of the save, the S
   });
 
   it('told a trouble of the save: the rows behind the prompt stand as the Settings\' own rows stand under that trouble, part for part, where the file carries the plain group', () => {
+    // ROW O4166 (the keeper's; sweep sheet 046): the premise of the loop over the scopes below, that there are scopes. That loop walks the scopes and none, as the first case's does (the lead's sh3ch (2)).
+    expect(SCOPES.length, 'the scopes a view is told').toBeGreaterThan(0);
     for (const trouble of TROUBLES) {
       let moved = 0;
       for (const [screen, files, bind, viewOf] of PROMPTS) {
@@ -122,7 +124,7 @@ describe("behind Delete Save and Import Save, under a trouble of the save, the S
           const settings = look(listOf(settingsUnder(trouble, c), name));
           expect(settings.parts.length, `${where(screen, c)}: the Settings' list`).toBeGreaterThan(0);
           if (JSON.stringify(settings) !== JSON.stringify(look(listOf(c.file.elements, name)))) moved += 1;
-          for (const scope of SCOPES) expect(look(listOf(boundWith(bind, screen, c, viewOf(c, scope, trouble)), name)), `${where(screen, c)} under ${trouble}`).toEqual(settings);
+          for (const scope of [...SCOPES, undefined]) expect(look(listOf(boundWith(bind, screen, c, viewOf(c, scope, trouble)), name)), `${where(screen, c)} under ${trouble}`).toEqual(settings);
         }
       }
       expect(moved, `under ${trouble}: files whose rows the Settings move`).toBeGreaterThan(0);
