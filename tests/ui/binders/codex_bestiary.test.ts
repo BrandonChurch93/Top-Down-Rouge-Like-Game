@@ -71,13 +71,17 @@ describe('the binder of the Bestiary', () => {
     for (const id of screens) expect(BINDERS[id]).toBe(bind);
     const all = bodyIds();
     expect(new Set(all).size).toBe(all.length);
+    // ROW O4105: the open tiles named are counted, so that the names are not asked of nothing.
+    let open = 0;
     for (const { file, moment } of files) {
       const ids = tilesOf(file.elements).map((t) => t.id);
       expect(new Set(ids).size).toBe(ids.length);
       for (const id of ids) expect(all).toContain(id);
       if (moment === grid) expect([...ids].sort()).toEqual([...all].sort());
+      open += openIn(file.elements).length;
       for (const { tile, id } of tilesOf(file.elements)) if (!isDark(tile)) expect(tile.name).toBe(`tile ${nameOf(id)}`);
     }
+    expect(open).toBeGreaterThan(0);
   });
 
   it('the grid is Save A laid over it: its five bodies open, the rest dark, the header counting the met of all the bodies', () => {
@@ -131,10 +135,15 @@ describe('the binder of the Bestiary', () => {
   });
 
   it('a body met since opens its tile and raises the count; a body the account has not met keeps the later pages as composed', () => {
+    // ROW O4105: the files on which a dark tile was opened, and those whose own body Save A has not met, are counted,
+    // so that neither clause of the title is asked of nothing.
+    let opened = 0;
+    let unmet = 0;
     for (const { file } of files) {
       const view = viewIn(file.elements);
       const next = tilesOf(file.elements).find((t) => isDark(t.tile));
       if (next !== undefined) {
+        opened += 1;
         const more = { ...view, met: [...view.met, next.id] };
         const elements = laid(file.elements, more);
         const tile = tilesOf(elements).find((t) => t.id === next.id)!.tile;
@@ -146,13 +155,18 @@ describe('the binder of the Bestiary', () => {
         expect(said(named(elements, 'count')!)).toBe(words('menu.codex.bestiary_count', { met: count(more.met.length), met_total: count(bodyIds().length) }));
       }
       const entry = entryIn(file.elements);
+      if (entry !== null && !a.met.includes(entry)) unmet += 1;
       if (entry !== null && !a.met.includes(entry)) expect(boundBy(bind, SCREEN, file)).toEqual(ruled(rested(asCarried(file.elements), file)));
     }
+    expect(opened).toBeGreaterThan(0);
+    expect(unmet).toBeGreaterThan(0);
   });
 
   it('every word is a text key the data holds; it composes in the four windows with the three tabs as controls', () => {
     for (const { file } of files) expect(wordFaults(boundBy(bind, SCREEN, file))).toEqual([]);
     for (const window of WINDOWS) {
+      // ROW O4105: the moments composed with the tabs as controls are counted in each window, so that the tabs are not asked of nothing.
+      let tabbed = 0;
       for (const moment of momentsOf(SCREEN)) {
         const made = inWindow(bind, SCREEN, moment, window);
         // A moment a family does not hold (a page beside the grid, where the page stands alone) has no file to compose there.
@@ -160,8 +174,10 @@ describe('the binder of the Bestiary', () => {
         if (!files.some((f) => f.moment === moment && f.family === familyOf(window) && f.size === '')) { expect(made).toBeNull(); continue; }
         expect(made).not.toBeNull();
         expect(made!.items.length).toBeGreaterThan(0);
+        if (named(fileOf(SCREEN, moment).elements, 'tabs') !== null && made!.controls.some((k) => TABS.includes(k.id))) tabbed += 1;
         if (named(fileOf(SCREEN, moment).elements, 'tabs') !== null && made!.controls.some((k) => TABS.includes(k.id))) for (const id of TABS) expect(made!.controls.filter((k) => k.id === id).length).toBe(1);
       }
+      expect(tabbed, window).toBeGreaterThan(0);
     }
   });
 
@@ -210,6 +226,8 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
   // its name in tests/ui/fit/patience.ts (the lead's ruling of Dec 3, 2026, 1:58 PM MT); vitest's own is not touched.
 
   it.each(kinds)('shows each body on every file of its moment %s in the window %s: its name, its land, its pictures, its words of the data', (moment, shape) => {
+    // ROW O4105: the pictures asked are counted in each case, so that a page's pictures are not asked of nothing.
+    let pictures = 0;
     for (const id of bodyIds().filter((body) => bestiaryMoment(body) === moment)) {
       const sample = entryIn(fileOf(SCREEN, moment).elements)!;
       for (const file of filesOf(moment).filter((f) => f.shape === shape)) {
@@ -230,6 +248,7 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
         for (const [i, kind] of (['health', 'damage', 'speed'] as const).entries()) expect(said(by(`class ${i + 1}`)!), at).toBe(words(`menu.codex.${kind}`, { class_caps: classes[i]!.toUpperCase() }));
         // Every picture of the page is the body's own or its land's, and no name of the body the file was composed for is left.
         for (const el of page) {
+          if (el.picture !== undefined) pictures += 1;
           if (el.picture !== undefined) expect(el.picture.includes(id) || el.picture.includes(landOf(id)!), `${at}: ${el.picture}`).toBe(true);
           if (id !== sample && !nameOf(id).includes(nameOf(sample))) expect(el.name.includes(nameOf(sample)), `${at}: ${el.name}`).toBe(false);
         }
@@ -246,6 +265,7 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
         if (tiles.length > 0) expect(entryIn(elements), at).toBe(id);
       }
     }
+    expect(pictures, `${moment} ${shape}`).toBeGreaterThan(0);
   }, patience('bestiaryEveryBody'));
 
   it('the lord the lists composed names under his phases what the rule of phaseCards gives: the plan\'s own line (SCREENS-menus.md l.264)', () => {
@@ -438,6 +458,8 @@ describe('the Bestiary\'s reducer', () => {
   });
 
   it('a tab stays or opens its sibling, a chip goes to its land or to all, a body opens its page, met or not', () => {
+    // ROW O4105: the tabs the loop presses are counted, so that the steps are not asked of nothing.
+    expect(Object.keys(TAB_SCREENS).length).toBeGreaterThan(0);
     for (const [tab, screen] of Object.entries(TAB_SCREENS)) {
       const step = press(a, tab)!;
       if (screen === SCREEN) expect(step).toEqual({ kind: 'stay', view: a });
