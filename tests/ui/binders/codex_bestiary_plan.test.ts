@@ -154,6 +154,31 @@ describe('the Bestiary\'s land pages in fewer columns (the lists\' page plan, po
     console.log(`bestiary plan: of ${shown} pages (a land file, a land of its kind, every body met) ${fewer} take fewer columns: ${[...stepped].map(([k, n]) => `${k} ${n}`).join(', ')}`);
   });
 
+  // ROW O4116: the case above lays every body of its land met, so no tile of it bears a padlock and its asks after
+  // one are reached on no tile. Here one body of the land stays not met: the land's last that is not the one opened.
+  it('with one body of a land left not met, a page that takes fewer columns keeps that body\'s padlock at its picture\'s foot, in its tile\'s middle', () => {
+    let locks = 0;
+    for (const { file, moment, family, size } of landFiles) {
+      const before = tilesIn(file.elements);
+      for (const land of lands.filter((l) => landMoment(l) === moment)) {
+        const at = `${moment} ${family}${size} ${land}`;
+        const all = allMet(file, land);
+        const left = bodiesOf(land).filter((id) => id !== all.opened).pop();
+        const tiles = tilesIn(laid(file, { ...all, met: all.met.filter((id) => id !== left) }));
+        if (colsOf(tiles) === colsOf(before)) continue;
+        for (const tile of tiles) {
+          const [picture, lock] = [pictureOn(tile), lockOn(tile)];
+          if (lock === undefined) continue;
+          locks += 1;
+          expect(lock.box![Y]! + lock.box![H]!, at).toBeCloseTo(picture.box![Y]! + picture.box![H]!);
+          expect(Math.abs(lock.box![X]! + lock.box![W]! * HALF - tile.box![W]! * HALF), at).toBeLessThanOrEqual(HALF);
+        }
+      }
+    }
+    expect(locks).toBeGreaterThan(0);
+    console.log(`bestiary plan: ${locks} padlocks asked on pages that take fewer columns with one body of the land not met`);
+  });
+
   it('leaves a page as composed where the view is the file\'s own: no tile moves', () => {
     for (const { file, moment, family, size } of landFiles) {
       const sample = entryIn(file.elements);
