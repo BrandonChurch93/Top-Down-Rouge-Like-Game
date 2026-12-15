@@ -88,6 +88,7 @@ describe('the choice of a change shown with no run on hand: the file\'s sample c
   it('IN THE FOUR WINDOWS EVERY PICTURE A SAMPLE CARD SHOWS IS DRAWN, the item\'s own file whole in its box, at rest or where its pane is moved to it: as often as the file\'s cards show it (a cut left on it would leave a bare plate)', () => {
     let seen = 0;
     for (const window of WINDOWS) {
+      const before = seen;
       for (const moment of momentsOf(SCREEN)) {
         const page = inWindow(bind, SCREEN, moment, window);
         if (page === null) continue;
@@ -96,7 +97,7 @@ describe('the choice of a change shown with no run on hand: the file\'s sample c
         // end, a picture once wherever it is met (tests/ui/binders/pane-walk.ts).
         const all = picturesAcross((scroll) => inWindow(bind, SCREEN, moment, window, null, scroll) ?? page);
         const cards = sample(boundBy(bind, SCREEN, fileOf(SCREEN, moment, familyOf(window)))).filter(({ picture }) => !isCue(picture));
-        // The file of the site a picture is drawn from, by the page's own rule (src/ui/item-art.ts): none for a cut one.
+        // The file of the site a picture is drawn from, by the page's own rule (src/ui/item-art.ts): an item's own file, cut or not.
         const files = cards.map(({ picture }) => artAddress(picture));
         for (const file of new Set(files)) {
           expect(file, `${window} ${moment}: a sample card's picture has a file of the site`).not.toBeNull();
@@ -106,6 +107,9 @@ describe('the choice of a change shown with no run on hand: the file\'s sample c
         }
         seen += cards.length;
       }
+      // ROW O4082: the count is kept a window beside the total: a window whose bound sample cards show no
+      // picture in any moment (or that has no page) is no pass.
+      expect(seen - before, `${window}: pictures on show in its sample cards`).toBeGreaterThan(0);
     }
     expect(seen).toBeGreaterThan(0);
   });
