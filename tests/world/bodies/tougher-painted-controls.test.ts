@@ -8,16 +8,24 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { noBodyControlsOf } from './tougher-painted';
 
-const REGULARS = ['body-la1-boar-raider', 'body-la1-camp-looter', 'body-la1-ogre-knight', 'body-la1-siege-sapper'] as const;
+const REGULARS = ['body-la1-camp-looter', 'body-la1-ogre-knight'] as const;
+/** The bodies that stand apart from this head (held below). A name leaves this list in the piece that brings its part back whole. */
+const APART: readonly string[] = ['body-la1-boar-raider', 'body-la1-siege-sapper'];
 
-noBodyControlsOf(REGULARS);
+// A PICK of the bodies builder: the controls of the keys on which no body stands ride THE LIST AND THE BODIES THAT
+// STAND APART together. They read a regular's own part.json and the game's cards (lookOf and cardsOf of the reader)
+// and no file of a tougher form, and both lie on this head for a body that stands apart. Of this file's bodies the
+// one of which the game's cards say that it dies at its own strike is the Siege Sapper, and it stands apart: over
+// THE LIST alone the case "the control holds something" finds no body with such keys and is red. So no case of
+// these controls leaves with a part, and none is loosened.
+noBodyControlsOf([...REGULARS, ...APART].sort());
 
 // ONE FILE A BODY, HELD. A PICK of the bodies builder, read by floor reader 2: THREE lists, each with the line that
 // needs it:
 //  - noFile: a body of the list without `<its name>.test.ts` in the folder. Its cases ride nowhere, and a red key of
 //    it stops no round: the guard of the lead's bod303a (3) by part would hold nothing of that part.
 //  - noBody: a file of the folder whose name is no body of the list. That body rides the cases of its form, but the
-//    cases above, of the keys on which no body stands, ride the list alone and never reach it.
+//    cases above, of the keys on which no body stands, ride the list and the bodies that stand apart, and never reach it.
 //  - otherName: a file that does not hand the reader its own name, once and alone. The body whose name the file
 //    bears rides no case, while noFile finds its file and is silent.
 /** The folder of the bodies' own files. */
@@ -69,8 +77,6 @@ describe('one file a body: every body of the list rides a file of its own, and n
 // THE LIST above. Its part and its cases lie, red by name, at a0670eb4008bf385761ecfe0990802ccf6d77f7c
 // (agent/world-bodies-o1607) and come back together, by one revert. A body that came back by half would ride a
 // part without its cases, or cases without their part: each of the three is asked, and named by a line of its own.
-/** The bodies that stand apart from this head. A name leaves this list in the piece that brings its part back whole. */
-const APART: readonly string[] = ['body-la1-boar-raider', 'body-la1-siege-sapper'];
 /** Where the parts lie. */
 const PARTS = join(__dirname, '..', '..', '..', 'assets-src');
 /** The folder of a body's tougher form, and its file of cases. */
