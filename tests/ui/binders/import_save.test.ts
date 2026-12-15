@@ -1,7 +1,7 @@
 // Import Save's binder: the box and the line of a refused code on the entry view, and what a good code
 // holds on the preview. Every expectation is read from the data, from the fixture or from the layout as carried.
 import '../fit/limit-files';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { byKey, count, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { saveBCode } from '../../../src/ui/binders/fixtures/account';
@@ -271,7 +271,7 @@ describe('Import Save\'s reducer', () => {
     expect(reducer.press(empty, CANCEL)).toEqual({ kind: 'back', view: empty });
     const filled = reducer.typed(empty, pasted);
     expect(filled.pasted).toBe(pasted);
-    expect(pasted).not.toBe('');
+    expect(pasted, 'the folder bears a sample for the box').toBeDefined();
     expect(reducer.press(filled, CONTINUE)).toEqual({ kind: 'deed', view: filled, deed: { type: 'preview_code', code: pasted }, then: 'stay' });
     expect(reducer.press(filled, IMPORT)).toBeNull();
     for (const refusal of reasons) {
@@ -285,4 +285,29 @@ describe('Import Save\'s reducer', () => {
     expect(reducer.press(read, reducer.BOX_CONTROL)).toBeNull();
     expect(reducer.press(read, CANCEL)).toEqual({ kind: 'back', view: read });
   });
+});
+
+// ROW O4151 (the keeper's; sweep sheet 034, a lack): WHAT THE BOX DRAWS BEFORE THE TABLE OF WIDTHS HAS COME
+// (src/ui/binders/import_save.ts `boxLines`: "the box then draws as many letters as its file's own sample has").
+// Every case above that hands the binder a view stands behind the wait for the table. This one stands in a graph
+// of the modules loaded anew, as a page loaded anew holds them (tests/ui/own-words-asked.test.ts does the same):
+// there nothing has asked for the table, so nothing has come, whatever the cases above asked. It is the file's
+// last case, and it waits for the table at its end, so no asking is on its way when the file is done.
+describe('Import Save\'s box before the table of widths has come', () => {
+  it('draws the view\'s code from its first letter, as many letters as the file\'s own sample has and one at the least', async () => {
+    vi.resetModules();
+    const measure = await import('../../../src/ui/own-words');
+    const early = await import('../../../src/ui/binders/import_save');
+    const code = sampleCode().repeat(sampleCode().length);
+    const entry = carried(SCREEN).filter((of) => named(of.file.elements, BOX_WORDS) !== null);
+    expect(entry.length).toBeGreaterThan(0);
+    for (const of of entry) {
+      const sample = named(of.file.elements, BOX_WORDS)!.text?.length ?? 0;
+      const elements = boundOf(early.bind, SCREEN, of, { pasted: code, refusal: null, facts: null } satisfies ImportView);
+      // The guard of the premise: the box asked for a measure and the table has not come, so a width is none here.
+      expect(measure.widthsOwed(), of.name).not.toBeNull();
+      expect(said(named(elements, BOX_WORDS)!), of.name).toBe(code.slice(0, Math.max(sample, 1)));
+    }
+    await measure.widths();
+  }, READS_FILES_MS);
 });
