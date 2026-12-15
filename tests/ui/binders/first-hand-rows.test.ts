@@ -91,6 +91,8 @@ interface Case {
   met: string[];
   /** The names of the shown pieces of the hand, over its dim, that a row of the lessons' file would meet at its file's place. */
   wouldMeet: string[];
+  /** ROW O4183 (the keeper's; sweep sheet 053, a wanting guard): how many pieces the stage found on the hand over its dim that show a box. Were it none, no row could meet a piece and clauses 5 and 8 would ask nothing. */
+  pieces: number;
 }
 
 const LESSONS = carried(LESSON_SCREENS[0]);
@@ -128,6 +130,7 @@ function caseOf(of: Carried, state: State, ui: RunUi, word: string): Case {
     hud,
     met: meets(rows),
     wouldMeet: meets(taught),
+    pieces: pieces.filter((el) => boxesOf(el).length > 0).length,
   };
 }
 
@@ -195,9 +198,11 @@ describe('the build on a hand that draws no strip under a lesson\'s plate (O3449
   it('5. no row meets a shown piece of the hand over its dim: no card, no tag, no tool, no plate, no word; where a row would, none is laid: all the rows or none', () => {
     const laid = owed.filter((c) => c.rows.length > 0);
     expect(laid.length).toBeGreaterThan(0);
+    expect(taught.filter((c) => c.pieces === 0).map((c) => c.at), 'the hands on which no shown piece was found over the dim').toEqual([]);
     expect(taught.filter((c) => c.met.length > 0).map((c) => `${c.at}: ${c.met.join(', ')}`)).toEqual([]);
     expect(lapped.filter((c) => c.rows.length > 0).map((c) => `${c.at}: ${c.rows.length} rows over ${c.wouldMeet.join(', ')}`)).toEqual([]);
-    // KNOWN, as the files are carried: what laps is a pick step's wider plate and its words, on no hand of the choice itself.
+    // As the files are carried no hand is lapped now: clause 8 holds it, since the pick steps' wider plate is drawn narrower (clause 9).
+    // What lapped before was that plate and its words, on no hand of the choice itself: were a hand lapped again, these two say by what and where.
     expect([...new Set(lapped.flatMap((c) => c.wouldMeet))].filter((name) => !TITLE.test(name))).toEqual([]);
     expect(lapped.filter((c) => !PICK_STEP.test(c.at)).map((c) => c.at)).toEqual([]);
   }, RIDES_LOOP_MS);
