@@ -162,7 +162,9 @@ describe('the binder of the Achievements', () => {
     const boxes = (elements: Parameters<typeof show>[0], name: string): unknown => [...each([named(elements, name)!])].map((el) => [el.name.startsWith('chosen prize ') ? 'chosen prize' : el.name, el.box]);
     const first = achievementIds()[0]!;
     for (const c of locked) {
-      const twinOf = (moment: string): Parameters<typeof show>[0] => fileOf(SCREEN, moment, c.family, c.size).elements;
+      // ROW O4090: the tree handed is kept, one a moment and the same at every call, so that what the laying did to it is asked.
+      const handed = new Map<string, Parameters<typeof show>[0]>();
+      const twinOf = (moment: string): Parameters<typeof show>[0] => handed.get(moment) ?? handed.set(moment, fileOf(SCREEN, moment, c.family, c.size).elements).get(moment)!;
       const twin = done.find((d) => d.family === c.family && d.size === c.size)!;
       const elements = structuredClone(c.file.elements);
       show(elements, { ...viewOfB, granted: [first], chosen: first }, twinOf);
@@ -172,6 +174,7 @@ describe('the binder of the Achievements', () => {
       expect(said(named(elements, 'chosen name')!)).toBe(nameOf(first));
       expect(chosenIn(elements)).toBe(first);
       // The sibling is never changed by the binder.
+      expect([...handed.keys()]).toContain(twin.moment);
       expect(twinOf(twin.moment)).toEqual(twin.file.elements);
       // A sibling that has not come yet: no throw, the padlock hidden, and no badge until the screen is laid again.
       const early = structuredClone(c.file.elements);
@@ -180,11 +183,15 @@ describe('the binder of the Achievements', () => {
       expect(named(early, 'chosen done')).toBeNull();
     }
     for (const c of done) {
-      const twinOf = (moment: string): Parameters<typeof show>[0] => fileOf(SCREEN, moment, c.family, c.size).elements;
+      const handed = new Map<string, Parameters<typeof show>[0]>();
+      const twinOf = (moment: string): Parameters<typeof show>[0] => handed.get(moment) ?? handed.set(moment, fileOf(SCREEN, moment, c.family, c.size).elements).get(moment)!;
       const twin = locked.find((d) => d.family === c.family && d.size === c.size && d.moment === plain)!;
       const open = achievementIds().find((id) => !doneIn(c.file.elements).includes(id))!;
       const elements = structuredClone(c.file.elements);
       show(elements, { ...viewOfB, granted: doneIn(c.file.elements), chosen: open }, twinOf);
+      // ROW O4090: the sibling handed here is asked the same way.
+      expect([...handed.keys()]).toContain(twin.moment);
+      expect(twinOf(twin.moment)).toEqual(twin.file.elements);
       expect(named(elements, 'chosen done')).toBeNull();
       expect(named(elements, 'chosen prize locked')!.hidden).toBeUndefined();
       for (const name of ['chosen task', 'chosen task words']) expect(boxes(elements, name)).toEqual(boxes(twin.file.elements, name));
