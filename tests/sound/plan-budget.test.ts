@@ -62,6 +62,8 @@ const MADE_STEP = 0.5;
 const BEATS = 'beatsAtS' satisfies keyof SoundBudget;
 /** The one thing of the budget that is no number: the gap of game-plan/SOUND.md l.152, held or not (tests/sound/flinch-gap.test.ts). */
 const THE_GAP = 'flinchGap' satisfies keyof SoundBudget;
+/** The data's own file, read anew by the case of the day: what this file's memory of the data is measured against. */
+const DATA_FILE = new URL('../../src/data/views.json', import.meta.url);
 /** The days the budget's own block is read on. */
 const DAYS = [
   { day: 'the data as it stands', made: false },
@@ -137,8 +139,16 @@ describe.each(DAYS)('the plan\'s budget of the sounds, read by name: $day', ({ m
   });
 
   it('the day is what it says: a made day holds every name the sound waits for, and takes none from the data', () => {
-    if (made) for (const name of WAITED) expect(held(name), name).toBe(true);
-    else expect(laid).toEqual([]);
+    // Measured against the data's own FILE, read anew, and not against what this block's beforeAll made: under a name
+    // the file holds a value for, this file's memory of the data holds the file's value on either day (a made day takes
+    // none from the data); under a name the file holds none for, the memory holds none as the data stands, and on a
+    // made day the made value of the name's place among such names (it holds every name the sound waits for).
+    const file = (JSON.parse(readFileSync(DATA_FILE, 'utf8')) as { prose: Record<string, { value?: number } | undefined> }).prose;
+    const owed = WAITED.filter((name, at) => file[name]?.value === undefined && WAITED.indexOf(name) === at);
+    for (const name of WAITED) {
+      const want = file[name]?.value ?? (made ? MADE_FIRST + owed.indexOf(name) * MADE_STEP : undefined);
+      expect(prose[name]?.value, name).toBe(want);
+    }
     console.log(`sound budget, ${made ? 'a made day' : 'the data as it stands'}: of the ${WAITED.length} names the sound waits for the data holds ${WAITED.filter(held).length - laid.length}, ${laid.length} laid here (${laid.join(', ')})`);
   });
 
@@ -149,15 +159,19 @@ describe.each(DAYS)('the plan\'s budget of the sounds, read by name: $day', ({ m
       // Its times stand in the budget the day the data holds every one of its names, in the names' order.
       const times = names.every(held) ? names.map((name) => prose[name]!.value) : undefined;
       expect(budget.beatsAtS?.[cue], cue).toEqual(times);
-      const [last] = names.slice(-ONE_PLACE);
-      if (times === undefined || last === undefined || !laid.includes(last)) continue;
-      // With one name of its names not held, the cue is handed no time at all.
-      const kept = prose[last];
-      delete prose[last];
-      try {
-        expect(planBudget().beatsAtS?.[cue], `${cue} without ${last}`).toBeUndefined();
-      } finally {
-        prose[last] = kept;
+      // With one name of its names not held, whichever it is, the cue is handed no time at all (src/sound/budget.ts, the
+      // PICK of planBudget's loop of the cues that beat: a cue with one time of two would beat once at the wrong time).
+      // Each held name in its turn is taken from this file's memory of the data for the one call and laid back as it
+      // was, on either day: the data holds the names of the warning drum, so no day lays them, and the ask must not
+      // sleep behind what a day laid.
+      for (const name of names.filter(held)) {
+        const kept = prose[name];
+        delete prose[name];
+        try {
+          expect(planBudget().beatsAtS?.[cue], `${cue} without ${name}`).toBeUndefined();
+        } finally {
+          prose[name] = kept;
+        }
       }
     }
   });

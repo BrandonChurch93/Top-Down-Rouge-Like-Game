@@ -449,6 +449,47 @@ function once<T>(make: () => T): () => T {
 /** A ride's name in a line: its level, its way, kept or not, and its seed where it is not the bed's first. */
 const nameOf = (ride: Plan): string => `${ride.level} ${ride.way}${ride.kept ? ', kept alive' : ''}${ride.seed === BED_SEEDS[0] ? '' : `, seed ${ride.seed}`}`;
 
+// PICK (the plan names no seed, no rider and no level for the sound's rides, as at OTHER_SEEDS, KEPT_WAYS and
+// DEEP_LEVELS, and so no proof of a count of them: game-plan/sound/cues.tsv and game-plan/sound/coverage.tsv
+// hold the word seed in the takes' and the members' own words alone, in no line of a ride; floor reader 9's
+// read of Dec 13, 2026, 2:18 AM MT: the clauses that count the rides rode green and had no red and no
+// control): the clauses that read of a ride only its name stand in ONE function of a list of names. It is
+// asked of the rides after they rode, by the three tests that held those clauses, and with no ride of the plan
+// and of lists made from the plan with one fault each (the test "red control: a ride left out ..." among the
+// rides' own). To undo: the clauses back in their three tests, and that control out.
+type Clause = 'rides' | 'kept' | 'may' | 'keptSeeds' | 'awaySeeds' | 'sum' | 'away' | 'once' | 'unnamed' | 'perSeed';
+interface CountFault { clause: Clause; line: string }
+/** The clauses of `countFaults`, by the test that asks each of the rides. */
+const PLAN_CLAUSES: readonly Clause[] = ['rides', 'kept'];
+const SEED_CLAUSES: readonly Clause[] = ['may', 'keptSeeds', 'awaySeeds', 'sum'];
+const AWAY_CLAUSES: readonly Clause[] = ['away', 'once', 'unnamed', 'perSeed'];
+/** What a list of rides holds otherwise than the run's switches name, each fault with its clause: none where it is the plan's. */
+function countFaults(list: readonly Plan[]): CountFault[] {
+  const faults: CountFault[] = [];
+  const count = (clause: Clause, what: string, got: number, want: number): void => { if (got !== want) faults.push({ clause, line: `${what}: ${got}, not ${want}` }); };
+  const own = `${OWN_SEED_SWITCH} names ${OWN_SEEDS.length}`;
+  count('rides', 'the rides', list.length, RIDDEN.length * WAYS.length * SEEDS.length + KEPT_RIDDEN.length * KEPT_WAYS.length * KEPT_SEEDS.length + KEPT_AWAY_RIDDEN.length * KEPT_AWAY_WAYS.length * KEPT_AWAY_SEEDS.length);
+  count('kept', 'the rides of a knight kept alive', list.filter((ride) => ride.kept).length, KEPT_RIDDEN.length * KEPT_WAYS.length * KEPT_SEEDS.length + KEPT_AWAY_RIDDEN.length * KEPT_AWAY_WAYS.length * KEPT_AWAY_SEEDS.length);
+  const beyond = list.filter((ride) => ride.seed !== BED_SEEDS[0]);
+  const may = beyond.filter((ride) => !ride.kept);
+  const kept = beyond.filter((ride) => ride.kept && KEPT_WAYS.includes(ride.way));
+  const keptAway = beyond.filter((ride) => ride.kept && KEPT_AWAY_WAYS.includes(ride.way));
+  count('may', `the rides of a knight who may fall beyond the bed's first seed (${SEED_SWITCH} ${SEED ? 'set' : 'not set'}, ${own})`, may.length, RIDDEN.length * WAYS.length * (SEEDS.length - 1));
+  count('keptSeeds', `the kept rides beyond the bed's first seed (${KEPT_SEED_SWITCH} ${KEPT_SEED ? 'set' : 'not set'}, ${own})`, kept.length, KEPT_RIDDEN.length * KEPT_WAYS.length * (KEPT_SEEDS.length - 1));
+  // The away rider's kept rides stay on the bed's first seed unless his own switch of the seeds is set.
+  count('awaySeeds', `the away rider's kept rides beyond the bed's first seed (${KEPT_AWAY_SEED_SWITCH} ${KEPT_AWAY_SEED ? 'set' : 'not set'}, ${own})`, keptAway.length, KEPT_AWAY_RIDDEN.length * KEPT_AWAY_WAYS.length * (KEPT_AWAY_SEEDS.length - 1));
+  count('sum', 'the rides beyond the bed\'s first seed that are one of the three riders\'', may.length + kept.length + keptAway.length, beyond.length);
+  const away = list.filter((ride) => ride.kept && KEPT_AWAY_WAYS.includes(ride.way));
+  count('away', `the away rider's kept rides (${KEPT_AWAY_SWITCH} ${KEPT_AWAY ? 'set' : 'not set'}, ${KEPT_REST_AWAY_SWITCH} ${KEPT_REST_AWAY ? 'set' : 'not set'})`, away.length, ((KEPT_AWAY ? KEPT_AWAY_LEVELS.length : 0) + (KEPT_REST_AWAY ? KEPT_REST_AWAY_LEVELS.length : 0)) * KEPT_AWAY_WAYS.length * KEPT_AWAY_SEEDS.length);
+  count('once', 'the names of the away rider\'s kept rides, each once', new Set(away.map(nameOf)).size, away.length);
+  // On the bed's first seed alone unless his switch of the seeds is set, and on no seed his switches do not name.
+  for (const ride of away) if (!KEPT_AWAY_SEEDS.includes(ride.seed)) faults.push({ clause: 'unnamed', line: `${nameOf(ride)}: a kept ride of the away rider on a seed his switches do not name` });
+  for (const seed of KEPT_AWAY_SEEDS) count('perSeed', `the away rider's kept rides on the seed ${seed}`, away.filter((ride) => ride.seed === seed).length, KEPT_AWAY_RIDDEN.length * KEPT_AWAY_WAYS.length);
+  return faults;
+}
+/** The faults of some clauses of `countFaults`, in lines. */
+const faultsOf = (list: readonly Plan[], clauses: readonly Clause[]): string[] => countFaults(list).filter((fault) => clauses.includes(fault.clause)).map((fault) => fault.line);
+
 /** Every kind of signal the rides sent, once. */
 const sentKinds = once((): Signal[] => [...new Map(rides().flatMap((ride) => ride.kinds).map((signal) => [kindOf(signal), signal])).values()]);
 
@@ -553,6 +594,47 @@ describe('the rides, each a test of its own (the map\'s row O1556)', () => {
     if (KEPT_AWAY_SEED) expect(KEPT_AWAY_RIDDEN.length, `${KEPT_AWAY_SEED_SWITCH} is set with neither ${KEPT_AWAY_SWITCH} nor ${KEPT_REST_AWAY_SWITCH} beside it: no kept ride of the away rider to ride on another seed`).toBeGreaterThan(0);
   });
 
+  it('red control: a ride left out, a ride more of each rider beyond the first seed, a seed and a way that are no rider\'s and a kept ride of the away rider twice are each found by their clauses, with no ride, and the tests after the rides ask every clause', () => {
+    // PICK (as at `countFaults`): held with no ride, in every run, as the file's other red controls are. Each
+    // list is the plan's with ONE fault, each ride of it made of the file's own lists: no level, no way and no
+    // seed is typed here. It shows that the clauses bite; that the rides ridden are the plan's is the test
+    // "every ride of the plan was ridden by its own test" below.
+    const bitten = new Set<Clause>();
+    const hit = (list: readonly Plan[]): Clause[] => {
+      const found = [...new Set(countFaults(list).map((fault) => fault.clause))];
+      for (const clause of found) bitten.add(clause);
+      return found;
+    };
+    expect(countFaults(PLANS).map((fault) => fault.line), 'the plan itself').toEqual([]);
+    // A ride left out: the plan's first, a knight's who may fall on the bed's first seed.
+    expect(hit(PLANS.filter((plan) => plan !== PLANS[0]))).toEqual(['rides']);
+    expect(OTHER_SEEDS.length, 'the bed has one seed alone: no second seed to make a ride on').toBeGreaterThan(0);
+    const far = OTHER_SEEDS[0]!;
+    // A ride more beyond the bed's first seed, of each rider.
+    expect(hit([...PLANS, { level: RIDDEN[0]!, way: WAYS[0]!, kept: false, seed: far }])).toEqual(['rides', 'may']);
+    expect(hit([...PLANS, { level: KEPT_LEVELS[0]!, way: KEPT_WAYS[0]!, kept: true, seed: far }])).toEqual(['rides', 'kept', 'keptSeeds']);
+    // The away rider's: where his switch of the seeds is not set that seed is none his switches name; where it
+    // is set and the ride is the plan's, it is a ride twice.
+    const his: Plan = { level: KEPT_AWAY_LEVELS[0]!, way: KEPT_AWAY_WAYS[0]!, kept: true, seed: far };
+    const twice = PLANS.some((plan) => nameOf(plan) === nameOf(his));
+    expect(hit([...PLANS, his])).toEqual(['rides', 'kept', 'awaySeeds', 'away', ...(twice ? ['once'] : []), KEPT_AWAY_SEED ? 'perSeed' : 'unnamed']);
+    // His on a seed that is none of the bed's and none the run names (a number made of the bed's seeds, summed):
+    // a seed his switches do not name, whatever they are.
+    const noSeed = OTHER_SEEDS.reduce((sum, seed) => sum + seed, BED_SEEDS[0]);
+    expect([...BED_SEEDS, ...OWN_SEEDS], 'the made number is a seed').not.toContain(noSeed);
+    expect(hit([...PLANS, { ...his, seed: noSeed }])).toEqual(['rides', 'kept', 'awaySeeds', 'away', 'unnamed']);
+    // A kept ride beyond the first seed whose way is no rider's (a word made of the ways' names, run together)
+    // is among the rides beyond and is none of the three riders'.
+    const noWay = WAYS.join('') as Way;
+    expect(WAYS, 'the made word is a way').not.toContain(noWay);
+    expect(hit([...PLANS, { level: RIDDEN[0]!, way: noWay, kept: true, seed: far }])).toEqual(['rides', 'kept', 'sum']);
+    // A kept ride of the away rider on the bed's first seed, twice: not once, whatever the switches.
+    const near: Plan = { ...his, seed: BED_SEEDS[0] };
+    expect(hit([...PLANS, near, near])).toEqual(['rides', 'kept', 'away', 'once', 'perSeed']);
+    // The asking: the three tests after the rides ask, between them, every clause that bit above, each once.
+    expect([...PLAN_CLAUSES, ...SEED_CLAUSES, ...AWAY_CLAUSES].sort()).toEqual([...bitten].sort());
+  });
+
   const fitting = readerOf(TABLE, 'The sound');
   for (const plan of PLANS) {
     it(`rides ${nameOf(plan)}, and the sound hears some of the ride and not all`, ({ task }) => {
@@ -589,8 +671,8 @@ describe('the first level of every land, and under the switch the levels the pla
     for (const level of DEEP_LEVELS) expect(() => data.level(level), level).not.toThrow();
     expect(KEPT_WAYS.length).toBeGreaterThan(0);
     expect(KEPT_RIDDEN.length, `${KEPT_SWITCH} ${KEPT ? 'set' : 'not set'}, ${KEPT_REST_SWITCH} ${KEPT_REST ? 'set' : 'not set'}`).toBe((KEPT ? KEPT_LEVELS.length : 0) + (KEPT_REST ? KEPT_REST_LEVELS.length : 0));
-    expect(rides().length).toBe(RIDDEN.length * WAYS.length * SEEDS.length + KEPT_RIDDEN.length * KEPT_WAYS.length * KEPT_SEEDS.length + KEPT_AWAY_RIDDEN.length * KEPT_AWAY_WAYS.length * KEPT_AWAY_SEEDS.length);
-    expect(rides().filter((ride) => ride.kept).length).toBe(KEPT_RIDDEN.length * KEPT_WAYS.length * KEPT_SEEDS.length + KEPT_AWAY_RIDDEN.length * KEPT_AWAY_WAYS.length * KEPT_AWAY_SEEDS.length);
+    // The counts of the rides ridden (`countFaults`, whose teeth its red control shows with no ride).
+    expect(faultsOf(rides(), PLAN_CLAUSES)).toEqual([]);
   });
 
   it('no end of a loop finds it not sounding and is followed by its start on that tick, on any ride (tests/sound/undone.ts)', () => {
@@ -622,11 +704,9 @@ describe('the first level of every land, and under the switch the levels the pla
     const may = beyond.filter((ride) => !ride.kept);
     const kept = beyond.filter((ride) => ride.kept && KEPT_WAYS.includes(ride.way));
     const keptAway = beyond.filter((ride) => ride.kept && KEPT_AWAY_WAYS.includes(ride.way));
-    expect(may.length, `${SEED_SWITCH} ${SEED ? 'set' : 'not set'}, ${OWN_SEED_SWITCH} names ${OWN_SEEDS.length}`).toBe(RIDDEN.length * WAYS.length * (SEEDS.length - 1));
-    expect(kept.length, `${KEPT_SEED_SWITCH} ${KEPT_SEED ? 'set' : 'not set'}, ${OWN_SEED_SWITCH} names ${OWN_SEEDS.length}`).toBe(KEPT_RIDDEN.length * KEPT_WAYS.length * (KEPT_SEEDS.length - 1));
-    // The away rider's kept rides stay on the bed's first seed unless his own switch of the seeds is set.
-    expect(keptAway.length, `${KEPT_AWAY_SEED_SWITCH} ${KEPT_AWAY_SEED ? 'set' : 'not set'}, ${OWN_SEED_SWITCH} names ${OWN_SEEDS.length}`).toBe(KEPT_AWAY_RIDDEN.length * KEPT_AWAY_WAYS.length * (KEPT_AWAY_SEEDS.length - 1));
-    expect(may.length + kept.length + keptAway.length).toBe(beyond.length);
+    // The rides beyond the bed's first seed are what the switches of the seeds name, the away rider's kept
+    // rides among them under his own alone (`countFaults`).
+    expect(faultsOf(rides(), SEED_CLAUSES)).toEqual([]);
     // The kept rides' switch of the seeds with no kept ride to double rides nothing: said, not passed over.
     if (KEPT_SEED) expect(KEPT_RIDDEN.length, `${KEPT_SEED_SWITCH} is set with neither ${KEPT_SWITCH} nor ${KEPT_REST_SWITCH} beside it: no kept ride to ride on another seed`).toBeGreaterThan(0);
     if (beyond.length === 0) return;
@@ -669,11 +749,9 @@ describe('the first level of every land, and under the switch the levels the pla
     for (const way of KEPT_AWAY_WAYS) expect(KEPT_WAYS).not.toContain(way);
     expect([...KEPT_WAYS, ...KEPT_AWAY_WAYS].sort()).toEqual([...WAYS].sort());
     const away = rides().filter((ride) => ride.kept && KEPT_AWAY_WAYS.includes(ride.way));
-    expect(away.length, `${KEPT_AWAY_SWITCH} ${KEPT_AWAY ? 'set' : 'not set'}, ${KEPT_REST_AWAY_SWITCH} ${KEPT_REST_AWAY ? 'set' : 'not set'}`).toBe(((KEPT_AWAY ? KEPT_AWAY_LEVELS.length : 0) + (KEPT_REST_AWAY ? KEPT_REST_AWAY_LEVELS.length : 0)) * KEPT_AWAY_WAYS.length * KEPT_AWAY_SEEDS.length);
-    expect(new Set(away.map(nameOf)).size).toBe(away.length);
-    // On the bed's first seed alone unless his switch of the seeds is set, and on no seed his switches do not name.
-    expect(away.filter((ride) => !KEPT_AWAY_SEEDS.includes(ride.seed)).map(nameOf)).toEqual([]);
-    for (const seed of KEPT_AWAY_SEEDS) expect(away.filter((ride) => ride.seed === seed).length, `seed ${seed}`).toBe(KEPT_AWAY_RIDDEN.length * KEPT_AWAY_WAYS.length);
+    // Each once, on the bed's first seed alone unless his switch of the seeds is set, and on no seed his
+    // switches do not name (`countFaults`).
+    expect(faultsOf(rides(), AWAY_CLAUSES)).toEqual([]);
     const listed = [...KEPT_AWAY_LEVELS, ...KEPT_REST_AWAY_LEVELS];
     expect(new Set(listed).size).toBe(listed.length);
     expect([...listed].sort()).toEqual([...EVERY_LEVEL].sort());
