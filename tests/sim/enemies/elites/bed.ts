@@ -365,8 +365,10 @@ export function makeEliteBed(elite: string, takes = false, veteran = false): Eli
       },
       link: (by, targets, until, speedOnly, pushCap) => {
         links.push({ by: by.id, targets: targets.map((t) => t.id), until, speedOnly, ...(pushCap === undefined ? {} : { pushCap }) });
-        // The module's own record of a link (src/sim/enemies/hand.ts `linked` reads it).
+        // The module's own record of a link (src/sim/enemies/hand.ts `linked` reads it), on the bodies the module
+        // writes it on: the enemies' own that are not gone (src/sim/enemies/index.ts, link).
         for (const t of targets) {
+          if (t.owner !== 'enemies' || t.gone) continue;
           t.ai['rallyUntil'] = until;
           linkedBy.set(t.id, by.id);
         }
