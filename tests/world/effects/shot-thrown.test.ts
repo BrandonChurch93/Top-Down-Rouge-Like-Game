@@ -171,10 +171,11 @@ for (const m of MISSILES) {
 
     it('has a figure of its own, and its dark paint under the picture is no colour of danger in any palette of the marks (l.201 "The painted missile itself carries no danger colour")', () => {
       expect(fig).toBeDefined();
-      for (const name of [undefined, 'deuteranopia', 'protanopia', 'tritanopia', 'high_contrast'] as (string | undefined)[]) {
-        let p: ReturnType<typeof paintNumbers>['palette'];
-        try { p = paintNumbers(false, name).palette; } catch { continue; }
+      // the sink's silence (the setting's own start) and the game's three danger palettes by their words (game-plan/GAME-PLAN-settings.md l.43; the table's rows l.197 to l.199), each read with no catch, and its wash asked with its three lines (row O4096; as row O4097's cure of hunt-mark.test.ts)
+      for (const name of [undefined, 'default', 'red_green', 'blue_yellow'] as (string | undefined)[]) {
+        const p = paintNumbers(false, name).palette;
         expect([p.rim, p.bright, p.core]).not.toContain(fig!.dark);
+        expect(p.fill).not.toBe(fig!.dark);
       }
       expect(own(laid().parts).length).toBe(fig!.parts.length);
     });
@@ -236,8 +237,8 @@ for (const m of MISSILES) {
         slack = Math.max(slack, figure - paint);
       }
       expect(outside).toBeLessThanOrEqual(0.1 * halfBreadth + (halfBreadth * 3) / 40);
-      // the figure is never a blanket: beyond the paint by the disk's own radius at the most (the shaft that carries the fit, QUARREL.shaftWide)
-      expect(slack).toBeLessThanOrEqual(m.r);
+      // the figure is never a blanket (row O4096): beyond the paint by HALF THE SHAFT'S BREADTH at the most, the shaft by the disk that carries the fit (src/world/effects/shots.ts, FigurePart.byDisk and FIGURES T2: QUARREL.shaftWide of the disk's radius); the disk's whole radius was asked here before
+      expect(slack).toBeLessThanOrEqual((m.r * QUARREL.shaftWide) / 2);
     });
 
     it('THE FIT (l.203: every point of the disk lies within `shot_fit_tolerance_L` of the shot, missile or lines): on sixteen ways, in L and at the four windows\' pixels, no place of the lifted disk lies farther from the missile\'s figure and its two lines', () => {
