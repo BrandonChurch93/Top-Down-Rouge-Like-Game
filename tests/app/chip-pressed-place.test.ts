@@ -14,12 +14,17 @@
 //   2. with the row where it stood under the finger, the chip is still cut: the composing itself moves no row;
 //   3. the page's road of a screen's opening (src/app/inputs/lists.ts `openedAt`), asked of the screen as it
 //      stands after the press, names a place of the row, and there the chip stands whole and the road asks no more.
-// So the half of the cure that is a place is standing: what brings the chip into view is one asking of that road.
+// So the road of a screen's opening names a place at which the chip stands whole.
 //
-// NOT HELD HERE, and the row itself: that the page asks it after a press. src/app/game.ts `showScreen` asks it
-// once as a screen opens (READ on d1299406: `openedOn`), and no test of this list reaches the page. By the
-// screens app builder's word of Dec 10, 7:05 AM MT the red is his, in the page's check: "the door is game.ts's
-// own".
+// NOT HELD HERE: that the page asks a road after a press. As this file was written (READ on d1299406) the page
+// asked the road of opening once, as a screen opens, and nothing after a press: that was row O2663. Since then
+// the page asks a road of its own after a press (src/app/inputs/lists.ts `pressedAt`, asked in src/app/game.ts:
+// READ in the texts of 2ee11fb49e2e2a3344e12e750df103f0c80f036e, not ridden for this file), and
+// tests/app/pressed-brought.test.ts asks that road of the chips of the Codex's rows. The road asked here is the
+// one the page asks as a screen comes.
+//
+// A GUARD OF ITS OWN PREMISE (row O4208): a window at a Text size was walked, so that the one case does not pass
+// on nothing where the config names no window or the rules give no Text size.
 //
 // No number of the game is typed. What is typed: the name of the row as its file names it, and the share of a
 // chip this file lays outside the row's edge, which is the test's own.
@@ -84,5 +89,6 @@ describe('a chip of the Bestiary\'s land row pressed while the row cuts it (O266
       told.push(`${where}: ${chips.length} chips, ${chips.filter(whole).length} whole at rest, the row over ${Math.round(row!.over)} px, ${pressed} presses on a cut chip`);
     }
     console.log(`chip-pressed-place:\n${told.join('\n')}`);
+    expect(told.length, 'a window at a Text size was walked').toBeGreaterThan(0);
   }, CHIP_PLACE_MS);
 });
