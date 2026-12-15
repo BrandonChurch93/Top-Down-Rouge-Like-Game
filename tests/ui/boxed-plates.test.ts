@@ -75,6 +75,11 @@ const styles = new Map<string, { style: string | undefined; tracking: number | u
 const plates: Grown[] = [];
 /** What the laid file does that the rule forbids, in words. */
 const faults: string[] = [];
+/** Every shown one-line word of small letters on a plate the table names for its screen that is turned: the lines here do not judge it, so the first clause asks that there is none. */
+const turned: string[] = [];
+/** The screen and the part, as the table names them, of every word that is judged here, and of every plate that is. */
+const boreWords = new Set<string>();
+const borePlates = new Set<string>();
 
 type Box = [number, number, number, number];
 const footOf = (b: Box): number => b[1] + b[3];
@@ -151,7 +156,9 @@ beforeAll(async () => {
       const family = file.shape as Family;
       const ref = referenceSize(family);
       const lay = layoutWindow({ name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) });
+      const from = plates.length;
       judge(`${screen}/${name}`, parts, file.elements, boxedIn(file, lay, { words: said, nameOf }).elements, null);
+      for (const p of plates.slice(from)) borePlates.add(`${file.screen_id} ${p.part}`);
       // The file composed: the words that stand on the named plates, by the rows the line rule counts.
       const items = composed(file);
       items.forEach((word, n) => {
@@ -159,7 +166,8 @@ beforeAll(async () => {
         const mid = { x: word.rect.x + word.rect.width / HALF, y: word.rect.y + word.rect.height / HALF };
         // The plate the word stands on: the last piece laid before it that holds its middle.
         const plate = items.slice(0, n).reverse().find((it) => it.kind !== 'text' && it.piece !== undefined && mid.x >= it.rect.x && mid.x <= it.rect.x + it.rect.width && mid.y >= it.rect.y && mid.y <= it.rect.y + it.rect.height);
-        if (plate === undefined || plate.kind === 'text' || plate.turn !== undefined || !parts.includes(plate.piece!.part)) return;
+        if (plate === undefined || plate.kind === 'text' || !parts.includes(plate.piece!.part)) return;
+        if (plate.turn !== undefined) { turned.push(`${screen}/${name} ${word.text}`); return; }
         const edge = EDGES[plate.piece!.part]!;
         const scale = plate.rect.height / edge.size[1];
         const lit = litRows({ top: plate.rect.y + edge.flat![0] * scale, foot: plate.rect.y + plate.rect.height - edge.flat![1] * scale }, true);
@@ -171,6 +179,7 @@ beforeAll(async () => {
         const measure = known === undefined ? null : lineMeasure(known.style, word.weight, known.tracking);
         const beside = measure === null ? null : (plate.rect.width - measure(word.text, size)) / HALF - Math.max(cornerOf(plate.piece!.part, 0), cornerOf(plate.piece!.part, 1)) * scale;
         words.push({ file: `${screen}/${name}`, part: plate.piece!.part, text: word.text, over: base - Math.round(caps) - lit.first, under: lit.last - tailRow(base, deepTail(size, word.weight)!), lift, tail: tailOf(word.text, size, word.weight) !== null, beside });
+        boreWords.add(`${file.screen_id} ${plate.piece!.part}`);
       });
     }
   }
@@ -179,7 +188,7 @@ beforeAll(async () => {
 /** Of a list of faults, each plate's count and its first two. */
 const told = <T extends { part: string; file: string; text: string }>(off: readonly T[], of: (w: T) => string): string[] => [...new Set(off.map((w) => w.part))].map((part) => `${part}: ${off.filter((w) => w.part === part).length}, e.g. ${off.filter((w) => w.part === part).slice(0, HALF).map((w) => `${w.file} ${w.text} ${of(w)}`).join('; ')}`);
 
-// THE TABLE STOOD EMPTY from Dec 6, 2026, 2:20 PM MT until the rule here (row O3097): with no plate named there is nothing to judge, and the clauses below are skipped, not passed.
+// THE TABLE STOOD EMPTY from Dec 6, 2026, 2:20 PM MT until the rule here (row O3097): the clauses below are ridden always, and with no plate named the first of them falls.
 describe('a plate laid by its word\'s box is as high as its letters ask and takes no row from a piece over it or under it', () => {
   it('the table names such plates by screen, each with a flat face in the table of edges, and carried files lay words on every one', () => {
     expect(Object.keys(BOXED).length).toBeGreaterThan(0);
@@ -187,26 +196,29 @@ describe('a plate laid by its word\'s box is as high as its letters ask and take
     expect(named.filter(({ part }) => EDGES[part]?.flat === undefined).map(({ part }) => part)).toEqual([]);
     expect([...new Set(Object.values(BOXED).flat())].filter((part) => !words.some((w) => w.part === part))).toEqual([]);
     expect([...new Set(Object.values(BOXED).flat())].filter((part) => !plates.some((p) => p.part === part))).toEqual([]);
+    // None is left unjudged for a turn of its plate; and every plate the table names, screen by screen, bore a word and a plate that are judged here.
+    expect(turned).toEqual([]);
+    expect(named.filter(({ screen, part }) => !boreWords.has(`${screen} ${part}`) || !borePlates.has(`${screen} ${part}`)).map(({ screen, part }) => `${screen} ${part}`)).toEqual([]);
   }, BOXED_MS);
 
-  it('2 rows of the lit flat face stay clear over the capitals of every word on such a plate', () => {
+  it('the rows of the lit flat face that the rule keeps clear stay clear over the capitals of every one-line word of small letters on such a plate', () => {
     console.log(`boxed-plates: ${words.length} words, ${words.filter((w) => w.tail).length} with a tail; least over ${Math.min(...words.map((w) => w.over))}, least under a tail ${Math.min(...words.filter((w) => w.tail).map((w) => w.under))}, most lifted ${Math.max(...words.map((w) => w.lift))}`);
     expect(told(words.filter((w) => w.over < TAIL_CLEAR_PX), (w) => `${w.over} over`)).toEqual([]);
   }, BOXED_MS);
 
-  it('2 rows of the lit flat face stay clear under the deepest tail of the size of every word that has a tail', () => {
+  it('the rows of the lit flat face that the rule keeps clear stay clear under the deepest tail of the size of every one-line word of small letters on such a plate that has a tail', () => {
     expect(told(words.filter((w) => w.tail && w.under < TAIL_CLEAR_PX), (w) => `${w.under} under`)).toEqual([]);
   }, BOXED_MS);
 
   // ITS OWN PLATE'S LINE: a word of small letters on such a plate stands on the line a word with a tail would, whichever letters it holds, so that the words of like plates read level and
   // none takes its line from what else stands on the screen (the sheet a resting finger lays over a card: tests/app/hand-sheet-every-window.test.ts, "what was drawn stands").
-  it('a word with no tail on such a plate stands on the line of one with a tail: 2 rows stay clear under where the deepest tail of its size would reach', () => {
+  it('a one-line word of small letters with no tail on such a plate stands on the line of one with a tail: the rows that the rule keeps clear stay clear under where the deepest tail of its size would reach', () => {
     console.log(`boxed-plates: least under where a tail would reach, of the ${words.filter((w) => !w.tail).length} words with none: ${Math.min(...words.filter((w) => !w.tail).map((w) => w.under))}`);
     expect(told(words.filter((w) => !w.tail && w.under < TAIL_CLEAR_PX), (w) => `${w.under} under`)).toEqual([]);
   }, BOXED_MS);
 
   // ACROSS. A plate takes of the room it has a half unit at a time and as much at each side, and no more at a side than it leaves there: one that could take a half unit more and still leave as much has room left.
-  it('the lit flat face stands whole over the letters: the word of such a plate stands between the face\'s ends at the first and the last row of its flat, or its plate has taken of the room across all that it may, as much as it leaves', () => {
+  it('the lit flat face stands whole over the letters: the one-line word of small letters of such a plate stands between the face\'s ends at the first and the last row of its flat, or its plate has taken of the room across all that it may, as much as it leaves', () => {
     const tight = words.filter((w) => w.beside !== null && w.beside < 0);
     const wider = plates.filter((p) => p.wider > SAME);
     // The word's own plate where a file lays two of one word: every plate of that word in the file has the room.
@@ -217,11 +229,11 @@ describe('a plate laid by its word\'s box is as high as its letters ask and take
     expect(told(left, (w) => `${w.beside!.toFixed(1)} px beside`)).toEqual([]);
   }, BOXED_MS);
 
-  it('the box says how tall the plate is made, not where the line stands in it: no word on such a plate is lifted further than the cap of every plate', () => {
+  it('the box says how tall the plate is made, not where the line stands in it: no one-line word of small letters on such a plate is lifted further than the cap of every plate', () => {
     expect(told(words.filter((w) => w.lift > TAIL_LIFT_MOST_PX), (w) => `lifted ${w.lift}`)).toEqual([]);
   }, BOXED_MS);
 
-  it('such a plate is made higher on the file and never lower, its width and its place across kept, and some grow', () => {
+  it('such a plate is made higher on the file and never lower, its middle across kept and its width never made less, made wider only where it is made higher, and some grow', () => {
     console.log(`boxed-plates: ${plates.length} plates with small letters, ${plates.filter((p) => p.up > SAME || p.down > SAME).length} made higher: ${plates.filter((p) => p.up > SAME && p.down > SAME).length} about their middle, ${plates.filter((p) => p.up <= SAME && p.down > SAME).length} downward alone, ${plates.filter((p) => p.up > SAME && p.down <= SAME).length} upward alone`);
     expect(plates.some((p) => p.up > SAME || p.down > SAME)).toBe(true);
     expect(faults.filter((f) => f.endsWith('was made lower') || f.endsWith('across'))).toEqual([]);
