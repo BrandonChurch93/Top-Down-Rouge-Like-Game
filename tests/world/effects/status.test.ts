@@ -57,12 +57,12 @@ describe('the marks and the data', () => {
   it('lays every mark from a frame the pack holds', () => {
     for (const look of STATUS_LOOKS) expect(book(STATUS_PIECES[look]), look).not.toBeNull();
   });
-  it('names one line a look on the scene\'s kind, in every form, for the shared pack, after every other line but the swing\'s, the Banner\'s outline, the pennant and an enemy\'s shot', () => {
+  it('names one line a look on the scene\'s kind, in every form, for the shared pack', () => {
     const lines: string[] = [];
     const n = installEffects({ paint: (pack, kind, look, form) => { lines.push([pack, kind, look, form].join('|')); }, frameInfo: book, ANY: '*' });
     expect(n).toBe(lines.length);
-    // the four lines after them are a regular's swing (swing.test.ts), the War Banner's outline (banner.test.ts), the pennant (pennant.test.ts) and an enemy's shot (shots.test.ts)
-    expect(lines.slice(-STATUS_LOOKS.length - 4, -4)).toEqual(STATUS_LOOKS.map((l) => `${PACK}|${STATUS_KIND}|${l}|*`));
+    // no place is asked here (the turn of l.60 to l.66): the register keeps a line by its kind, its look and its form and answers the most exact, in no order (src/world/index.ts, register and lookFor), and the order of all the lines is held by steel.test.ts; what the scene's asking reads is asked: one line a look, in every form, for the shared pack
+    for (const l of STATUS_LOOKS) expect(lines.filter((line) => line.split('|')[1] === STATUS_KIND && line.split('|')[2] === l), l).toEqual([`${PACK}|${STATUS_KIND}|${l}|*`]);
     expect([...STATUS_LOOKS]).toEqual(['slowed', 'stunned', 'gold']);
   });
   it('the painter of index.ts is the mark with the data\'s facts', () => {
