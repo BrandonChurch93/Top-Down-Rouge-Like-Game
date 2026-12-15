@@ -151,6 +151,14 @@ describe('the Great Barrel\'s burst: its life, its pieces, the player\'s setting
     expect(half.pics).toHaveLength(full.pics.length);
     half.pics.forEach((p, i) => expect(p.alpha).toBeCloseTo(full.pics[i]!.alpha * 0.5, 9));
     for (const p of zero.pics) expect(p.alpha).toBe(0);
+    // THE FLASH'S GLOW IS DIMMED WITH THEM (row O4133): its discs of one colour taken together as they lie over each other (kegs.ts, softDisc): the warm and the pale are laid; at half each is half; at nought each is nought
+    const glow = (s: { parts: Part[] }, colour: number): number => 1 - s.parts.filter((p) => p.colour === colour).reduce((left, p) => left * (1 - p.alpha), 1);
+    expect(glow(full, KEGS.flameWarm)).toBeGreaterThan(0);
+    expect(glow(full, KEGS.flamePale)).toBeGreaterThan(0);
+    expect(glow(half, KEGS.flameWarm)).toBeCloseTo(glow(full, KEGS.flameWarm) * 0.5, 9);
+    expect(glow(half, KEGS.flamePale)).toBeCloseTo(glow(full, KEGS.flamePale) * 0.5, 9);
+    expect(glow(zero, KEGS.flameWarm)).toBe(0);
+    expect(glow(zero, KEGS.flamePale)).toBe(0);
   });
 });
 
