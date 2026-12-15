@@ -23,9 +23,11 @@ const EPS = 1e-9;
 const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'burst', id: 1, x: 0, y: 0, x2: 0, y2: 0, size: 1, size2: 0, angle: 0, arc: 0, facing: 1, look: 'muster.band', form: 'live', t: 0, value: 0, flags: 0, ...over } as WorldItem);
 type Shape = { shape: string; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number; p0: number | undefined; p1: number | undefined };
 type Laid = { shapes: Shape[]; pictures: string[] };
-type Screen = { highlightAttacks?: boolean; pointL?: number; pixelL?: number };
+type Screen = { highlightAttacks?: boolean; pointL?: number; pixelL?: number; markPalette?: string | undefined };
 // a screen of the test's own: a point and a pixel of the ground, as a sink hands them
 const SCREEN: Screen = { highlightAttacks: false, pointL: 1 / 80, pixelL: 1 / 107 };
+// the words of the setting `danger_mark_palette` (game-plan/GAME-PLAN-settings.md l.43), as a sink hands one of them
+const PALETTES = ['default', 'red_green', 'blue_yellow'];
 function run(painter: WorldPainter, it0: WorldItem, now = 300, screen: Screen = SCREEN): Laid {
   const laid: Laid = { shapes: [], pictures: [] };
   const sink = {
@@ -60,7 +62,7 @@ const spanOf = (s: Shape, side = 1): { near: number; far: number; lo: number; hi
 };
 /** What the marks' painter grows a danger mark by, and its two edges inside the grown shape, on the test's screen. */
 const grown = (screen: Screen = SCREEN): { q: number; edges: number } => {
-  const n = paintNumbers(screen.highlightAttacks, undefined);
+  const n = paintNumbers(screen.highlightAttacks, screen.markPalette);
   const w = widths(n, screen.pointL, true, screen.pixelL);
   return { q: n.outsetL, edges: w.dark + w.pale };
 };
@@ -105,14 +107,21 @@ describe("the Muster Line's pale band: pale and see-through, no rim, never a dan
       expect(s.sy).toBeGreaterThan(0);
     }
   });
-  it('is the pale steel of the knight\'s reach light and no colour of the danger palette, with Highlight enemy attacks off and on (the lead: KEEP)', () => {
+  it('is the pale steel of the knight\'s reach light and no colour a danger mark is painted in, whichever palette of the setting the sink hands and with none handed, with Highlight enemy attacks off and on (the lead: KEEP)', () => {
     expect(MUSTER.colour).toBe(REACH.colour);
-    for (const highlightAttacks of [false, true]) {
-      const laid = run(musterBand(), row(), 300, { ...SCREEN, highlightAttacks });
-      const p = paintNumbers(highlightAttacks, undefined).palette;
-      for (const s of laid.shapes) {
-        expect(s.colour).toBe(MUSTER.colour);
-        expect([p.rim, p.core, p.fill, p.bright]).not.toContain(s.colour);
+    // every colour a danger mark is painted in, of every palette: the four of the plan's table and the edge in use
+    const danger = PALETTES.flatMap((name) => [false, true].flatMap((highlightAttacks) => {
+      const n = paintNumbers(highlightAttacks, name);
+      return [n.palette.rim, n.palette.core, n.palette.fill, n.palette.bright, n.edge];
+    }));
+    expect(danger).not.toContain(MUSTER.colour);
+    for (const markPalette of [undefined, ...PALETTES]) {
+      for (const highlightAttacks of [false, true]) {
+        const laid = run(musterBand(), row(), 300, { ...SCREEN, highlightAttacks, markPalette });
+        expect(laid.shapes.length).toBe(MUSTER.layers);
+        for (const s of laid.shapes) {
+          expect(s.colour).toBe(MUSTER.colour);
+        }
       }
     }
   });
@@ -159,12 +168,17 @@ describe("the Muster Line's pale band: its ground is the row's capsule, grown as
     }
     expect(Math.max(...spans.map((p) => p.far))).toBeGreaterThan(LONG);
   });
-  it('with Highlight enemy attacks on, it is grown by that paint\'s outset and that paint\'s two edges', () => {
-    const screen = { ...SCREEN, highlightAttacks: true };
-    const { q, edges } = grown(screen);
-    const spans = run(musterBand(), row(), 300, screen).shapes.map((s) => spanOf(s));
-    expect(Math.max(...spans.map((p) => p.hi))).toBeCloseTo(R + q, 9);
-    for (const p of spans) expect(p.near).toBeCloseTo(-R - Math.max(0, q - edges), 9);
+  it('it is grown by the marks\' paint\'s outset and that paint\'s two edges, with Highlight enemy attacks off and on, under each palette of the setting and with none handed', () => {
+    for (const markPalette of [undefined, ...PALETTES]) {
+      for (const highlightAttacks of [false, true]) {
+        const screen = { ...SCREEN, highlightAttacks, markPalette };
+        const { q, edges } = grown(screen);
+        const spans = run(musterBand(), row(), 300, screen).shapes.map((s) => spanOf(s));
+        expect(spans.length).toBe(MUSTER.layers);
+        expect(Math.max(...spans.map((p) => p.hi))).toBeCloseTo(R + q, 9);
+        for (const p of spans) expect(p.near).toBeCloseTo(-R - Math.max(0, q - edges), 9);
+      }
+    }
   });
   it('a thin row (the march\'s first ticks) keeps its square end at the gap and its own back', () => {
     const thin = 0.04;
@@ -202,6 +216,9 @@ describe("the Muster Line's pale band: strong at its front, nothing at its back 
     const at = (share: number): number => strengthAt(laid, -R + share * depth);
     const whole = 1 - MUSTER.softFront / 2 - 0.001;
     expect(at(whole)).toBeCloseTo(MUSTER.alpha, 9);
+    // PICK (the card W4, game-plan/ENEMIES-bosses.md l.519 to l.528, gives "pale and see-through" and no number of how the wash rises): a tenth
+    // in from the back the wash is under a quarter of its whole strength. It is this test's bar for "nothing at the back", which tells which
+    // way the row marches; the two shares stand under PICK M4 (muster.ts), this bar stood under no mark. To undo: turn the two shares of the next line.
     expect(at(0.1)).toBeLessThan(MUSTER.alpha / 4);
     expect(at(0.5)).toBeGreaterThan(at(0.1));
     expect(at(0.5)).toBeLessThan(at(whole));
