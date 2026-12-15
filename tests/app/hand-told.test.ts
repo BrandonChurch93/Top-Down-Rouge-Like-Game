@@ -11,11 +11,13 @@
 // the same made state, of the data, or of the composed file. No item, stage, rank, word or place is typed here.
 import '../ui/fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { createCore } from '../../src/app/core';
 import { settingNumber, weapons } from '../../src/data/index';
 import { fallbackCard, itemCard } from '../../src/sim/cards/hand';
 import { cardTold, slotReady } from '../../src/sim/cards/told';
 import { weaponsAfter as rowAfter } from '../../src/sim/chests/after';
 import type { HandCard, Slot, State } from '../../src/sim/contract/index';
+import { ticksOf } from '../../src/sim/contract/index';
 import { factsOf } from '../../src/sim/weapons/recipes';
 import { each } from '../../src/ui/bind';
 import { materialKey } from '../../src/ui/binders/codex_armoury';
@@ -24,6 +26,7 @@ import { weaponsAfter } from '../../src/ui/binders/fusion';
 import * as level from '../../src/ui/binders/level_up';
 import { LINES } from '../../src/ui/binders/stable';
 import { bound } from '../../src/ui/bound';
+import { pctOf } from '../../src/ui/chest-extras';
 import { partnerLine } from '../../src/ui/card-lines';
 import type { RunUi } from '../../src/ui/flow';
 import type { LayoutElement } from '../../src/ui/layouts';
@@ -31,7 +34,9 @@ import { widths } from '../../src/ui/own-words';
 import { FAMILIES, textScales } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { FUSION, PARENT_A, PARENT_B } from '../ui/binders/run_screens_helpers';
+import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { layoutFile, makeCore, toHand } from './helpers';
+import { SEED, WINDOW_NAMES, composed, servedLaid, stepTo, windowOf } from './helpers';
 
 /** The moments a live hand of items is shown at (src/ui/flow.ts). */
 const MOMENTS = ['hand_standard', 'hand_pick_hold', 'hand_pick_banish', 'hand_tools_used_up', 'hand_held_card'];
@@ -120,7 +125,9 @@ describe('a card of the hand tells what the rules\' door tells of its pick', () 
   });
 
   for (const family of FAMILIES) for (const scale of textScales()) {
-    it(`${family} at ${scale}: Mutation and the mount's line with the stage's name, Evolve Ready, neither, as the door says; never more tags than the binder's count`, () => {
+    // Whether a card of the shape's files bears a partner's foot: only there is the mount's line asked of a card.
+    const footed = MOMENTS.some((moment) => cardsOf(layoutFile('level_up', moment, family, scale).elements).some((card) => kidsOf(card).some((k) => k.text_key?.startsWith('run.card.partner_') === true)));
+    it(`${family} at ${scale}: Mutation${footed ? ' and the mount\'s line with the stage\'s name' : ''}, Evolve Ready, neither, as the door says${footed ? '' : '; no line of the mount on a card, where none bears a partner\'s feet'}; never more tags than the binder's count`, () => {
       const found: string[] = [];
       const stages = new Set<string>();
       const seen = { cards: 0, feet: 0, mutation: 0, ready: 0, neither: 0, full: 0, horseshoe: 0 };
@@ -186,8 +193,10 @@ describe('a card of the hand tells what the rules\' door tells of its pick', () 
       // is met by none of these builds: the comment over the judge of the list says why, and where its yield is asked.
       expect(seen.cards).toBeGreaterThan(0);
       // Where a card of the shape bears feet the line was met, of a first stage and of a later one. Where none does
-      // (the sideways phone at the two larger Text sizes: the feet stand in the open choice's pane, which is no card
-      // of the file and is bound by no binder yet: its own row, said in the report) no line is laid on a card.
+      // (the phone held on its side, whose hand a script has laid) no line is laid on a card, and such a card is
+      // RIGHT: the mount's line stands on demand and nowhere else (kit/addenda/037-level-up-is-a-moment.md l.130,
+      // rule 4; the lead's fr5zt (1) and (2) of Dec 14, 2026, 10:50 PM MT). The last case of this describe asks it.
+      expect(seen.feet > 0, 'GUARD OF THE PREMISE: the case met a footed card exactly where a card of the shape\'s files bears a foot').toBe(footed);
       if (seen.feet > 0) expect(stages.size, `the stages named: ${[...stages].join(', ')}`).toBeGreaterThan(1);
       expect(seen.mutation).toBeGreaterThan(0);
       expect(seen.horseshoe).toBeGreaterThan(0);
@@ -199,6 +208,52 @@ describe('a card of the hand tells what the rules\' door tells of its pick', () 
       expect(found.slice(0, 12)).toEqual([]);
     });
   }
+
+  // ON DEMAND, ON A HAND A SCRIPT HAS LAID (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4: "Everything
+  // else a card says today stands on demand and nowhere else: [...] the mount's line [...]. On demand is: [...]
+  // the sheet over the card, wherever a finger rests on a card for `level_up_long_press_s`, on every shape"; the
+  // lead's ruling of Dec 6, 2026, 12:19 PM MT, as tests/ui/binders/hand-detail.test.ts holds it on the CARRIED
+  // files: "the stage word above the name, the name, the one line of that stage"). The lead's fr5zt (3) of Dec
+  // 14, 2026, 10:50 PM MT, by floor reader 5's read: no case asked it where the page serves the files a script
+  // lays (src/ui/laid/level_up/: the phone held on its side). THE ROAD, through the core alone: a first ride to
+  // its first hand at rest; every place of the hand set to one card the rules themselves make (`itemCard`) of a
+  // weapon the build does not carry whose pick the rules' door says shows a new stage (`cardTold`); a finger
+  // rested on the first card for the setting's time. No item, stage, word, size or time is typed here. Row O4177.
+  it('ON DEMAND, ON A HAND A SCRIPT HAS LAID (the phone held on its side, at each Text size): a finger rested on a card whose pick would bring a new stage of the mount: the page says the one line of that stage, once', () => {
+    const SIDEWAYS: (typeof FAMILIES)[number] = 'sideways_phone';
+    const [HAND, RIDE, REST, CARD] = ['level_up', 'menu.title.ride', 'rest', /^card:\d+$/] as const;
+    const stageLine = (id: string): string => `card.mutation.${id}.line`;
+    const plain = (line: string): string => line.replace(/\s+/g, ' ').trim();
+    const page = (window: string) => createCore({ window: windowOf(window), seed: SEED, handMoment: true });
+    const window = WINDOW_NAMES.find((name) => page(name).layout().family === SIDEWAYS)!;
+    expect(textScales().length, 'GUARD OF THE PREMISE: the Text sizes are not none').toBeGreaterThan(0);
+    for (const scale of textScales()) {
+      const at = `${window} at Text ${pctOf(scale)}`;
+      const core = page(window);
+      core.setTextSize(pctOf(scale));
+      core.act(RIDE);
+      stepTo(core, HAND);
+      while (core.ui().handMoment!.name !== REST) if (!core.step()) throw new Error(`${at}: the hand came to no rest`);
+      const live = core.state()!;
+      const own = live.build.weapons.map((s) => s.item);
+      const card = Object.keys(weapons).filter((id) => !own.includes(id)).map((id) => itemCard(live, id, false, false)).find((c) => cardTold(live, c).mount !== null);
+      // GUARD OF THE PREMISE: the rules' door tells a new stage of the mount for a weapon this ride can be dealt.
+      expect([at, card !== undefined]).toEqual([at, true]);
+      const dealt = live.run.overlay !== null && live.run.overlay.kind === 'hand' ? live.run.overlay.cards : [];
+      setHand(live, dealt.map(() => ({ ...card! })));
+      // GUARD OF THE PREMISE: with the cards set, the page serves the file a script has laid.
+      expect([at, servedLaid(core)]).toEqual([at, true]);
+      const first = composed(core).controls.find((c) => CARD.test(c.id))!;
+      core.handRest({ id: first.id, name: first.name });
+      for (let step = 0; step < ticksOf(settingNumber('level_up_long_press_s')); step += 1) core.step();
+      // GUARD OF THE PREMISE: the time of the rest is whole and the fact of the finger's rest stands.
+      expect([at, (core.ui().handDetail ?? null) !== null]).toEqual([at, true]);
+      // THE ASK: the one line of the stage the door names, said once on the page as composed.
+      const stage = cardTold(live, card!).mount!.id;
+      const said = composed(core).items.flatMap((item) => (item.kind === 'text' && item.alpha > 0 ? [plain(item.text)] : []));
+      expect([at, stage, said.filter((line) => line === plain(words(stageLine(stage)))).length]).toEqual([at, stage, 1]);
+    }
+  }, RIDES_LOOP_MS);
 });
 
 describe('the HUD\'s slot shows its ready frame and star where the door says the weapon stands ready', () => {
