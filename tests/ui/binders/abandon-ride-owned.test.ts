@@ -108,6 +108,11 @@ describe('behind ABANDON AND RIDE? the Loadout shows what the account owns (game
   it('4. the land line and the line of the mount in focus say what the Loadout\'s own show says of that view', () => {
     for (const { file } of files) {
       const laid = byPrompt(file.elements), loadout = byLoadout(file.elements);
+      // ROW O4078: the two lists set equal below are not two empty ones: the file as carried holds the land
+      // line, and the prompt's laid copy holds it as often as the file.
+      const carried = byKey(file.elements, LAND_LINE).length;
+      expect(carried).toBeGreaterThan(0);
+      expect(byKey(laid, LAND_LINE).length).toBe(carried);
       expect(byKey(laid, LAND_LINE).map(said)).toEqual(byKey(loadout, LAND_LINE).map(said));
       expect(said(named(laid, FOCUS)!)).toBe(said(named(loadout, FOCUS)!));
       expect(said(named(laid, FOCUS)!)).not.toBe(said(named(file.elements, FOCUS)!));
