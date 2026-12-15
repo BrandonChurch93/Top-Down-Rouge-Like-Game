@@ -134,14 +134,17 @@ describe('the carried layouts', () => {
   it('a moment CARRY.json pairs under `inPlace` stands under the planning\'s name with the build\'s bytes in the windows the build\'s source holds, named not approved and by the build\'s file; in every other window the copy is not the build\'s; the build\'s moment is carried under no name of its own', () => {
     expect(pairs.length).toBeGreaterThan(0);
     let placed = 0;
+    /** Over all pairs: the copies under a pair's planning's moment in a window the build composed nothing for. */
+    let kept = 0;
     for (const { screen, moment, own } of pairs) {
       expect(own, `${screen}/${own}`).toContain(NOT_APPROVED);
       // pipeline/ is in every clone: the build's files of the moment are read where they stand.
       const held = existsSync(here(`${BUILD}/${screen}`)) ? readdirSync(here(`${BUILD}/${screen}`)).filter((file) => partsOf(file)?.moment === own) : [];
       expect(held.length, `${BUILD}/${screen} holds files of ${own}`).toBeGreaterThan(0);
       const stood = copiesOf(screen, moment);
-      // For those windows alone: the planning's moment keeps windows the build composed nothing for.
-      expect(stood.length, `${screen}/${moment}`).toBeGreaterThan(held.length);
+      // For those windows alone. A moment the build composed in every window keeps none of the planning's, so the copies are as
+      // many as the build's files at the least; the count after the walk (`kept`) says why the clause of the other windows still bites.
+      expect(stood.length, `${screen}/${moment}`).toBeGreaterThanOrEqual(held.length);
       for (const from of held) expect(stood, `${screen}/${from}`).toContain(`${screen}/${moment}${from.slice(own.length)}`);
       for (const name of stood) {
         const from = `${own}${name.slice(screen.length + 1 + moment.length)}`;
@@ -153,12 +156,15 @@ describe('the carried layouts', () => {
         } else {
           expect(sums[name]!.notApproved, name).toBeUndefined();
           expect(sums[name]!.inPlaceOf, name).toBeUndefined();
+          kept += 1;
         }
       }
       expect(copiesOf(screen, own), `${screen}/${own}`).toEqual([]);
       for (const l of lists.filter((l) => l.screen === screen)) expect(listMoments(l), `${screen}/${own}`).not.toContain(own);
       expect((buildMoments() as Record<string, string[]>)[screen] ?? [], `${screen}/${own}`).not.toContain(own);
     }
+    // The clause of the other windows is asked of one pair at the least: it cannot go empty while every pair stands whole.
+    expect(kept).toBeGreaterThan(0);
     // No copy names a file it stands in place of but those.
     expect(names.filter((name) => sums[name]!.inPlaceOf !== undefined).length).toBe(placed);
   }, patience('carryNotApproved'));
