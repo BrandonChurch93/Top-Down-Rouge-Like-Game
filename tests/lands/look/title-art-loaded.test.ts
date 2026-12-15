@@ -178,6 +178,43 @@ describe(`${ROW}: which files of art.title.* a family loads outside a ride, and 
     }
   }, READS_MS);
 
+  // THE NEW HAVE COME, not only been asked (row O3958). The case above reads where `load` and `unload` lie in the
+  // loader's log, and its loader answers at once: a kit that let the old two go as soon as the new were asked would
+  // write the same log. Here the loader holds its answers back until it is told: while the new two are asked and
+  // have not come, none of the old two has been let go; they go once the new have come.
+  it('at a change of family at the menus, while the new painting and lettering are asked and have not yet come, the old two are not let go; they are once the new have come', async () => {
+    for (const [i, family] of FAMILIES.entries()) {
+      const next = FAMILIES[(i + ONE) % FAMILIES.length]!;
+      const log: string[] = [];
+      const quick = ioOf(log);
+      const waiting: (() => void)[] = [];
+      let late = false;
+      /** The loader of the case above until `late` is said; then a file asked is written down and comes only when told. */
+      const slow: KitIo = {
+        load: (address) => (late ? new Promise<ReturnType<typeof made>>((come) => { log.push(`load ${address}`); waiting.push(() => come(made())); }) : quick.load(address)),
+        unload: (address) => quick.unload(address),
+      };
+      let now: Family = family;
+      const kit = paint.kitOf(COMMITTED, slow, paint.CARD_FREED_AT_RIDE, () => now);
+      await kit.ready;
+      const world = new WorldBoot(noWorld);
+      expect(world.holds(kit, MENUS, undefined, family), family).toBeNull();
+      const from = log.length;
+      late = true;
+      now = next;
+      const coming = world.holds(kit, MENUS, undefined, next);
+      expect(coming, `${family} to ${next}`).not.toBeNull();
+      // The kit is given its turns: whatever it does before the new have come, it has done by now.
+      await new Promise<void>((turn) => { setTimeout(turn); });
+      expect(since(log, from, 'load'), `${family} to ${next}: asked, not yet come`).toEqual(ofWindow(next));
+      expect(since(log, from, 'unload'), `${family} to ${next}: let go while the new have not come`).toEqual([]);
+      for (const come of waiting) come();
+      await coming;
+      expect(since(log, from, 'unload'), `${family} to ${next}: let go once the new have come`).toEqual(ofWindow(family));
+      for (const row of ofWindow(next)) expect(kit.texture(at(row)), `${row}: come`).toBeDefined();
+    }
+  }, READS_MS);
+
   it('prints the figures the row owes: by family the files loaded outside a ride and their bytes, what a kit told no family would load, and the most held at a change of family', () => {
     const size = (row: string): string => `${COMMITTED.parts[row]!.size[NONE]} x ${COMMITTED.parts[row]!.size[ONE]} px`;
     const lines: string[] = [];
