@@ -202,3 +202,31 @@ describe('row O1850: the place of a strike\'s beat is the whole shape\'s middle'
     expect(cut!.beat.hazard).toBe(plain!.beat.hazard);
   });
 });
+
+// ROW O4143 (the sweep of O3676, this file; floor reader 9 and the keeper, Dec 14, 2026). The head of this
+// file promises of siteFree a shape with a hole read WHOLE, the hole filled; the tests above put a footprint
+// in the hole or off the whole shape, or a wall in the hole. None stood ON THE BAND, the part of the whole
+// shape that is not the hole, for a rule's effect that carries a hole (l.127, l.128) or for a footprint that
+// carries one (l.75): a reader that took the hole alone for the shape passed every line above. It falls here.
+describe('row O4143: siteFree reads the band of a shape with a hole, not the hole alone', () => {
+  it.each(['tell', 'live'] as const)('a footprint on the band of a rule\'s effect with a hole is not free (the effect in its %s)', (phase) => {
+    const bed = makeBed(undefined, VIEW_OF_ONE);
+    const at = { x: bed.state.rider.pos.x + bed.state.view.w * 4, y: bed.state.rider.pos.y };
+    const tick = bed.state.clock.tick;
+    const live = bed.ctx.ticks(bed.data.number('arrival_grace_s'));
+    addHazard(bed.state, {
+      ownerId: -1, owner: 'enemies', attack: 'a holed shape of the test', class: NEUTRAL_CLASS, phase,
+      shape: holed(at.x, at.y), liveAt: tick + live, endAt: tick + live + live, once: false, raw: 0,
+      tellAt: tick, own: { rule: 'a rule of the test' },
+    });
+    // Six radii to the side of the middle: clear of the strip, inside the disc.
+    expect(siteFree(bed.state, { kind: 'circle', x: at.x, y: at.y + r * 6, r })).toBe(false);
+  });
+
+  it('a footprint with a hole is not free where a wall to be stands on its band', () => {
+    const bed = makeBed(undefined, VIEW_OF_ONE);
+    const at = { x: bed.state.rider.pos.x + bed.state.view.w * 4, y: bed.state.rider.pos.y };
+    lay(bed, { kind: 'circle', x: at.x, y: at.y + r * 6, r }, 'solid');
+    expect(siteFree(bed.state, holed(at.x, at.y))).toBe(false);
+  });
+});
