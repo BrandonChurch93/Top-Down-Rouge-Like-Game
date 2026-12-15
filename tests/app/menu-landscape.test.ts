@@ -8,7 +8,7 @@
 // top, under their own dim layer: named with the px of the family's reference window, or plainly (Remap keys).
 // It stands for the row of the Title's painting of the file's family (the kit's builder's word of Dec 9, 2026,
 // 2:40 PM MT: "the same row, art.title.<family>"; his `LANDSCAPE_AT` and `LANDSCAPE_STOOD_FOR` of
-// pipeline/art/ui_kit.mjs, read here where his script holds them). Outside a ride the page lays that row in the
+// pipeline/art/ui_kit.mjs, read here as his script bears them). Outside a ride the page lays that row in the
 // placeholder's box, as it lays the Title's (src/app/title-art.ts `withPaintings`). OVER A RIDE NO PAINTING IS
 // LAID AND NONE IS LOADED (the kit holds the four paintings at the menus' time alone): the screen stands on the
 // stopped run, and the placeholder, a violet field with no words, is left out; SEEN before this file on the built
@@ -25,7 +25,7 @@ import { composedOf } from '../ui/binders/g2-kit';
 import { READS_FILES_MS } from '../ui/fit/patience';
 import { layoutsOf, screenFolders } from '../ui/fit/walk';
 
-/** What the page's file may hold beyond what stood before this test: read as it is, so the test compiles red. */
+/** The page's names, read through a cast as when this test was red: a name dropped is a red of the ride, not of the type check. */
 const art = titleArt as unknown as { LANDSCAPE_AT?: string; landscapeAt?(family: string): string; LANDSCAPE_ART_OF?: Record<string, string>; overRide?(file: LayoutFile): LayoutFile };
 const script = kitScript as unknown as { LANDSCAPE_AT?: string; LANDSCAPE_STOOD_FOR?: Record<string, string> };
 /** The placeholder's name as the carried files say it: plainly, or with the px of the family's reference window. */
@@ -57,7 +57,7 @@ const overRide = (file: LayoutFile): LayoutFile => {
 };
 
 describe('the carried files hold the landscape\'s place', () => {
-  it('first at the top of its file, alone, a filled box with no words and no part, of the file\'s own family where it names a size, with the file\'s dim layer next over it', () => {
+  it('first at the top of its file, alone, a filled box that bleeds, with no words, no picture and no part, of the file\'s own family where it names a size, with the file\'s dim layer next over it', () => {
     expect(PLACED.length).toBeGreaterThan(NONE);
     for (const { name, file } of PLACED) {
       const places = file.elements.filter(isPlace);
@@ -77,16 +77,17 @@ describe('the carried files hold the landscape\'s place', () => {
   it('Settings holds it in every family, and in every file that does not stand on the stopped run\'s own field', () => {
     const files = layoutsOf(SETTINGS);
     expect(new Set(files.filter((held) => held.file.elements.some(isPlace)).map((held) => held.file.shape))).toEqual(new Set(FAMILIES));
+    expect(files.some((held) => !held.file.elements.some(isPlace)), 'a file of Settings holds no landscape').toBe(true);
     for (const { name, file } of files) if (!file.elements.some(isPlace)) expect(file.elements[NONE]!.children?.some((kid) => kid.picture !== undefined), `${name}: a file with no landscape stands on the field's own tiles`).toBe(true);
   }, READS_FILES_MS);
 
-  it('the names are the kit\'s own where its script holds them, and each stands for the row of the Title\'s painting of its family', () => {
+  it('the names are the kit\'s own, the two its script bears, and each stands for the row of the Title\'s painting of its family', () => {
     expect(art.LANDSCAPE_AT).toBe(PLAIN);
     for (const family of FAMILIES) expect(art.landscapeAt?.(family), family).toBe(sized(family));
     expect(art.LANDSCAPE_ART_OF).toEqual(Object.fromEntries(FAMILIES.map((family) => [sized(family), paintingOf(family)])));
-    // The kit's builder's list (his KIT 120): read where his script holds it; until it lands the page's own stands alone.
-    if (script.LANDSCAPE_AT !== undefined) expect(art.LANDSCAPE_AT).toBe(script.LANDSCAPE_AT);
-    if (script.LANDSCAPE_STOOD_FOR !== undefined) expect(art.LANDSCAPE_ART_OF).toEqual(script.LANDSCAPE_STOOD_FOR);
+    // The kit's builder's list (his KIT 120) has landed: his script bears the two, and each line below asks always.
+    expect(art.LANDSCAPE_AT).toBe(script.LANDSCAPE_AT);
+    expect(art.LANDSCAPE_ART_OF).toEqual(script.LANDSCAPE_STOOD_FOR);
   });
 });
 
