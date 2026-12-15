@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { fusions, weapons } from '../../../src/data/index';
 import { partnerRelic } from '../../../src/sim/cards/pool';
 import type { DataId, Recipe } from '../../../src/sim/index';
+import { each } from '../../../src/ui/bind';
 import { chestOf } from '../../../src/ui/binders/chest';
 import { changeOf } from '../../../src/ui/binders/evolve_fuse_choice';
 import { CONTINUE, KEY_RECIPE, MOMENTS, SKIP, atRest, bind, fusionOf, momentOf, onward, press, revealOf, screens, weaponsAfter } from '../../../src/ui/binders/fusion';
@@ -57,6 +58,8 @@ describe('the binder of a fusion\'s reveal', () => {
     const evolved = chestWith([EVOLVE]).state;
     expect(fusionOf(evolved)).toBeNull();
     expect(revealOf(evolved)).toBeNull();
+    // The premise of the line below: the evolution's chest stands on its summary too, so its null is the kind's.
+    expect(chestOf(evolved)!.stage).toBe('summary');
     expect(momentOf(evolved, uiWith({ reveal: { chestId: chestOf(evolved)!.chestId, step: 0 } }))).toBeNull();
     expect(revealOf(chestWith([]).state)).toBeNull();
     expect(revealOf(rideOn().state)).toBeNull();
@@ -115,6 +118,34 @@ describe('the binder of a fusion\'s reveal', () => {
           expect([...showing(elements)].filter((el) => el.name.startsWith('mount cue'))).toEqual([]);
         } else expect(card).toContain(recipe);
       }
+    }
+  });
+
+  it('what it lays is the run\'s and not the file\'s: a file whose sample is turned about is bound to the same as the file as carried', () => {
+    const { state } = chestWith([FUSE]);
+    const other = (id: string): DataId => (id === PARENT_A ? PARENT_B : PARENT_A);
+    // The sample turned by the file's own values and the stage's two parents, none typed: every name takes a
+    // parent's id that is not its own, a parent's picture beside a name takes the other parent's, the recipe's
+    // blanks change places, and the key that bears the made one's id bears a parent's.
+    const turn = (elements: LayoutElement[]): LayoutElement[] => {
+      const copy = structuredClone(elements);
+      for (const el of each(copy)) {
+        if (el.name_id !== undefined) el.name_id = other(el.name_id);
+        if (el.text_key?.includes(FUSION) === true) el.text_key = el.text_key.replace(FUSION, other(FUSION));
+        if (el.text_key === KEY_RECIPE && el.vars !== undefined) {
+          const values = Object.values(el.vars).reverse();
+          el.vars = Object.fromEntries(Object.keys(el.vars).map((blank, i) => [blank, values[i]!]));
+        }
+        if (!(el.children ?? []).some((k) => k.name_id !== undefined)) continue;
+        for (const k of el.children ?? []) if (k.picture !== undefined && [PARENT_A, PARENT_B].includes(fileId(k))) k.picture = k.picture.replace(fileId(k), other(fileId(k)));
+      }
+      return copy;
+    };
+    for (const { file } of files) {
+      const turned = { ...file, elements: turn(file.elements) };
+      // The stage's own guard: the turn changed the file's sample.
+      expect(turned.elements).not.toEqual(file.elements);
+      expect(boundBy(bind, SCREEN, turned, state)).toEqual(boundBy(bind, SCREEN, file, state));
     }
   });
 
