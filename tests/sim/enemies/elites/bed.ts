@@ -657,6 +657,7 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
     expect(b.body).toBe(bed.e.body);
     expect(b.class).toBe(l.harm ? l.cls : 'none');
     expect(b.liveAt).toBe(first.find((h) => h.id === b.hazard)!.liveAt === began + ctx.ticks(n(tellKey)) ? began + ctx.ticks(n(tellKey)) : b.liveAt);
+    expect(b.liveAt, 'a tell beat says the tick its own mark goes live').toBe(first.find((h) => h.id === b.hazard)!.liveAt);
     expect(b.liveAt).toBeGreaterThan(began);
   }
   const strikes = beats.filter((b) => b.beat === 'strike');
