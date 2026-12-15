@@ -63,6 +63,7 @@ describe('a controller used last: the controller\'s caps are said, by the family
       const said = capsSaid(core.ui());
       expect(said?.by).toBe('pad');
       const own = ownButtons(family);
+      expect(Object.keys(own).length, `${family}: the rows of the family's own buttons`).toBeGreaterThan(0);
       for (const row of Object.keys(own)) expect(said!.words[row], row).toEqual(held(core.bindings().controller?.[row] ?? own[row]));
       const fixed = fixedPlaces(family);
       expect([said!.back, said!.confirm]).toEqual([padCap(fixed.back, family), padCap(fixed.confirm, family)]);
@@ -77,6 +78,7 @@ describe('the keys used last: the keys\' caps are said', () => {
       const said = capsSaid(core.ui());
       expect(said?.by).toBe('keys');
       const own = ownKeys();
+      expect(Object.keys(own).length, 'the rows of the keys\' own').toBeGreaterThan(0);
       for (const row of Object.keys(own)) expect(said!.words[row], row).toEqual(held(core.bindings().keyboard?.[row] ?? own[row]));
       expect([said!.back, said!.confirm]).toEqual([null, null]);
     }, TOLD_MS);
