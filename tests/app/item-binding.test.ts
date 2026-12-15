@@ -116,6 +116,7 @@ describe('the items\' pictures on the run\'s screens are the run\'s own', () => 
       const dealt = Object.entries(state.stats.damageByWeapon).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([item]) => item);
       expect(dealt.length).toBeGreaterThan(0);
       const rows = shown(files(core).laid.elements, (el) => /^damage row [^,]*$/.test(el.name) && kids(el).length > 0);
+      expect(rows.length, 'the damage rows the Defeat shows: more than none').toBeGreaterThan(0); // row O4171: the premise of the line below
       expect(rows.map(itemsIn)).toEqual(dealt.slice(0, rows.length).map((item) => [shownItem(state.build.weapons.find((s) => s.item === item) ?? { item })]));
     });
   }
