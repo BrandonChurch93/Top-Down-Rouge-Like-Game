@@ -51,6 +51,7 @@ const withGold = (): Modules => {
 function paused(window: string, scale: number, gold: boolean): Core {
   const core = makeCore(window, undefined, gold ? withGold : quietField);
   core.setTextSize(pctOf(scale));
+  expect(core.store.textSizePct(), 'the Text size the core holds is the one handed in').toBe(pctOf(scale)); // row O4173: the premise of every line below
   core.act('menu.title.ride');
   core.step();
   if (gold) expect(core.state()!.gold.collected, 'the ride holds gold').toBeGreaterThan(NOTHING);
