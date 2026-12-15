@@ -2,12 +2,12 @@
 // question: "a push on a Burrower under the soil is planted"). ENEMIES-behaviours.md l.462: under the soil the
 // body is untargetable and "ordinary hits miss"; BALANCE-build.md l.112: "A pose written as planted has zero
 // movement", and l.103 for an elite, "0 x during a planted tell or strike".
-// Every expected number is the data's by its name (the plan's own through the module's planNumber); the module is the real one (./driver.ts).
+// Every expected number is the data's by its name, read from the data itself and never through the module's own planNumber; the module is the real one (./driver.ts).
 import { describe, expect, it } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
+import { proseNumber, settingNumber } from '../../../src/data/index';
 import { sharedStatus } from '../../../src/sim/contract/index';
 import type { Enemy, Vec } from '../../../src/sim/contract/index';
-import { bodyId, enemies, planNumber } from '../../../src/sim/enemies/index';
+import { bodyId, enemies } from '../../../src/sim/enemies/index';
 import { digging, underground } from '../../../src/sim/enemies/burrower';
 import { num } from '../../../src/sim/enemies/reads';
 import { RIDE_LIMIT_MS, makeBed } from './driver';
@@ -20,7 +20,7 @@ type Form = 'regular' | 'elite';
 /** The contract's enemies.pushShare, as a weapon asks it. */
 const shareOf = (bed: Bed, e: Enemy): number => enemies.pushShare!(bed.state, bed.ctx, e);
 /** The share the table gives the body's class while it moves (BALANCE-build.md l.100 to l.103). */
-const moving = (e: Enemy): number => (e.form === 'elite' ? planNumber('other_elite_push_share_most') : e.hpClass === 'Heavy' ? planNumber('heavy_regular_push_share') : 1);
+const moving = (e: Enemy): number => (e.form === 'elite' ? proseNumber('other_elite_push_share_most') : e.hpClass === 'Heavy' ? proseNumber('heavy_regular_push_share') : 1);
 const at = (e: Enemy): Vec => ({ x: e.pos.x, y: e.pos.y });
 
 /** A Root Creeper in the middle of its dig band of the rider. */
@@ -48,7 +48,7 @@ describe('a push on a Burrower under the soil is planted', () => {
     // "It stays targetable and interruptible by death throughout the dig" (l.462): the dig is no planted pose.
     expect([digging(e), shareOf(bed, e)]).toEqual([true, moving(e)]);
     toUnder(bed, e);
-    const planted = form === 'elite' ? planNumber('other_elite_push_share_planted') : 0;
+    const planted = form === 'elite' ? proseNumber('other_elite_push_share_planted') : 0;
     let under = 0;
     while (underground(e)) {
       expect(shareOf(bed, e)).toBe(planted);
