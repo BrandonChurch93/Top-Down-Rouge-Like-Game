@@ -18,6 +18,12 @@
 //     it. A travelling body stops with its front edge at the first solid thing on its lane. Its travel time
 //     is the clipped length divided by the card's pace." So a charge is held to its lane's own length at the
 //     card's pace, the lane read as the role locked it with the tell (runnerOwn(fight).lane.length).
+//     ROW O3929 (Dec 14, 2026), a word of this test's own, no fault of the code: that the charge down the
+//     card's whole lane takes `runner.gore.travel_s` (l.580) was held only of the test's own reckoning of
+//     the kit's two numbers (chargeOf of the card's length against the travel time), which says nothing of
+//     what the code does with them. So where the role locked the card's whole length as the lane, the ticks
+//     from the strike to the opening's first tick are held to be that time itself, read straight and not
+//     through the lane's share of it.
 //   l.587, card R4: "Cart Fishtail (stronger Runner; after Knife Flick)."; l.592: "Strike, 0.3 s";
 //     l.593: "Recovery, 0.5 s".
 //   l.542: "`runner.escape_s` = 30 s ... When it runs out, the Runner finishes the attack under way and
@@ -411,6 +417,7 @@ function walk(f: Form, r: Ride, part: Part): Seen {
       if (holds('gore') || holds('opening')) expect(o, `${what}: the opening after it`).toBeDefined();
       if (o === undefined) return seen;
       spent.push(o);
+      if (holds('gore') && a.laneL === K.gore.longL) expect(o.from - struck, `${what}: its charge down the card's whole lane, in ticks, to the first tick of the opening`).toBe(TRAVEL);
       if (holds('gore')) expect(o.from - struck, `${what}: its charge down a lane of ${a.laneL.toFixed(3)} L, in ticks, to the first tick of the opening`).toBe(chargeOf(a.laneL));
       if (left(o.to)) {
         seen.cut = 'the opening';
