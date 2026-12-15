@@ -32,10 +32,10 @@
 //  - every cell: no throw, every place a finite number, and the body acts again after the control.
 // Every number here is the data's, the state's or one the test itself hands in and reads back.
 import { describe, expect, it } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
+import { proseNumber, settingNumber } from '../../../src/data/index';
 import { firstRideStart, levelId, stubModules } from '../../../src/sim/contract/index';
 import type { AnyShape, DataId, Enemy, Vec } from '../../../src/sim/contract/index';
-import { bodyDef, bodyId, enemies, planNumber } from '../../../src/sim/enemies/index';
+import { bodyDef, bodyId, enemies } from '../../../src/sim/enemies/index';
 import { createSim } from '../../../src/sim/loop/index';
 import type { Sim } from '../../../src/sim/loop/index';
 
@@ -318,7 +318,7 @@ function faults(cell: Cell, control: Control, twin: Ride, got: Ride): string[] {
   if (control === 'push' || control === 'pull') {
     const away = { x: t[at]!.pos.x - twin.rider.x, y: t[at]!.pos.y - twin.rider.y };
     const len = Math.hypot(away.x, away.y);
-    const share = twin.hpClass === 'Heavy' ? planNumber('heavy_regular_push_share') : 1;
+    const share = twin.hpClass === 'Heavy' ? proseNumber('heavy_regular_push_share') : 1;
     const d = (control === 'push' ? z.push : 0 - z.push) * share;
     // A body on the very point is sent the way the rider faces (enemies.push says so: the same every run).
     const want = len > 0 ? { x: (away.x / len) * d, y: (away.y / len) * d } : { x: twin.facing * d, y: 0 };
