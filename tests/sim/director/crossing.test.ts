@@ -266,6 +266,21 @@ describe('a stampede\'s ground group on a level with walls, run by the enemies',
     expect(got.said).toBe(1);
     expect(got.bodies.length).toBeGreaterThan(0);
     expect((bed.state.director.own as { crossing?: unknown }).crossing).toBeUndefined();
-    for (const e of mine(bed.state).filter((x) => x.form === 'event')) expect((e.ai as { laneLeft?: number }).laneLeft).toBeUndefined();
+    // Row O4333. A line stood here that asked the bodies that stand once `cross` has come back, that each bears no
+    // length of a crossing; `cross` rides the turn until every body of it has left, so on an Open Field it asked
+    // none and could not fall: it is out. In its place, the same turn once more (the same seed, the same steps,
+    // one at a time), and each body of the event is asked on every tick it stands.
+    const again = due(undefined, 1, () => undefined);
+    let asked = 0;
+    const lengths = new Set<number | undefined>();
+    for (let i = 0; i < WAIT_S * second(again); i++) {
+      again.steps(1);
+      const standing = mine(again.state).filter((x) => x.form === 'event');
+      for (const e of standing) lengths.add((e.ai as { laneLeft?: number }).laneLeft);
+      asked += standing.length;
+      if (asked > 0 && standing.length === 0) break;
+    }
+    expect(asked).toBeGreaterThan(0);
+    expect([...lengths]).toEqual([undefined]);
   });
 });
