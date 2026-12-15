@@ -265,7 +265,12 @@ describe('a bolt the rules lay as several pieces is one thing of the picture', (
     for (let i = 0; i < AT.tell; i++) {
       state.clock.tick = bolt.from - AT.tell + i;
       model.tick(state, []);
-      for (const o of marks(model.list(state, ALPHAS[0]))) expect(o.boltPath).toBeUndefined();
+      // THE FLOOR (row O4053): in their tell the pieces with no word of a thing are listed as marks, each one by its id.
+      // PICK: by their ids in the rules' order, as the named pieces are asked above, not by a count alone: an id says
+      // WHICH hazards the asks below run over. To undo: `toHaveLength(AT.pieces)` in its place, here and at the two floors below.
+      const inTell = marks(model.list(state, ALPHAS[0]));
+      expect(inTell.map((o) => o.id)).toEqual(bolt.pieces.map((h) => h.id));
+      for (const o of inTell) expect(o.boltPath).toBeUndefined();
     }
     for (let t = 0; t < AT.strike; t++) {
       const live = fly(state, bolt, t, true);
@@ -386,7 +391,12 @@ describe('the two numbers of a bolt drawn as one line (WorldItem.boltTold, World
     const plain = bed();
     const loose = lay(plain.state, WAYS[0], false);
     plain.model.tick(plain.state, []);
-    for (const o of marks(plain.model.list(plain.state, ALPHAS[1]))) expect([o.boltPath, toldOf(o), overOf(o)]).toEqual([undefined, undefined, undefined]);
+    // THE FLOOR (row O4053): the four pieces are listed as marks before they are asked.
+    // PICK: the loop after the first tick of the flight, below, gets no floor of its own: the red control asks that shot
+    // listed by its id (the same bed, the same tick, the same alpha). To undo: a count before that loop.
+    const inTell = marks(plain.model.list(plain.state, ALPHAS[1]));
+    expect(inTell.map((o) => o.id)).toEqual(loose.pieces.map((h) => h.id));
+    for (const o of inTell) expect([o.boltPath, toldOf(o), overOf(o)]).toEqual([undefined, undefined, undefined]);
     fly(plain.state, loose, 0, true);
     plain.model.tick(plain.state, []);
     for (const o of itemsOfBolt(plain.model.list(plain.state, ALPHAS[1]))) expect([o.boltPath, toldOf(o), overOf(o)]).toEqual([undefined, undefined, undefined]);
@@ -492,7 +502,10 @@ describe('where a bolt\'s line still on the ground begins (WorldItem.boltGround)
     const plain = bed();
     const loose = lay(plain.state, WAYS[0], false);
     plain.model.tick(plain.state, []);
-    for (const o of marks(plain.model.list(plain.state, ALPHAS[1]))) expect([o.boltPath, groundOf(o)]).toEqual([undefined, undefined]);
+    // THE FLOOR (row O4053): the four pieces are listed as marks before they are asked.
+    const inTell = marks(plain.model.list(plain.state, ALPHAS[1]));
+    expect(inTell.map((o) => o.id)).toEqual(loose.pieces.map((h) => h.id));
+    for (const o of inTell) expect([o.boltPath, groundOf(o)]).toEqual([undefined, undefined]);
     fly(plain.state, loose, 0, true);
     plain.model.tick(plain.state, []);
     for (const o of itemsOfBolt(plain.model.list(plain.state, ALPHAS[1]))) expect([o.boltPath, groundOf(o)]).toEqual([undefined, undefined]);

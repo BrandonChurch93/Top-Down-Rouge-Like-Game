@@ -5,6 +5,21 @@ Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
 
 
+## O4053: the bolt's pieces with no word are asked listed as marks before three asks run over them (a test alone)
+
+- WHAT IT IS: the keeper's row O4053, a find of my sweep (PART 3, WEAK 8, 9 and 10 as ONE; READS, C): NO TEETH AGAINST SRC by form. In tests/scenes/level/bolt-pieces.test.ts three asks (l.268, l.389, l.495 of the file as it stood) ran over the marks of pieces with no word of a thing in their tell, and no line of the file asked that list filled: with the pieces not listed each of the three asked nothing. The list is made at src/scenes/level/model.ts l.4446.
+- ONE HEAD, a test alone, over aa0ff436: three floors, each before the loop it floors (l.272, l.398, l.507 of the head's file, 513 lines, blob a8bb3ced…): the marks' ids equal the pieces' ids in the rules' order, the form of the named pieces' ask (l.230). No line taken out but the three loops' heads, which now run over the list the floor read; no line of src turned.
+- MEASURED (Dec 14; three rides, each once, alone, by /tmp/gteeth/o4053/ctl.sh d192d23b…, K1's YES 6:42:44 PM, each on floor reader 2's GO; the prints /tmp/gteeth/o4053/green.out, red.out, asis.out). THE FILE THAT RODE in green and red is the head's file to the byte (blob a8bb3ced…), at a path of its own in the same folder.
+  - GREEN, src as the head has it, ended 6:43:00 PM, 10 s, low 1948 MB: 14 passed (14).
+  - RED, under THE CONTROL (model.ts l.4446, one line turned in scratch: in a bed where no hazard names a thing, no hazard in its tell is laid among the marks), ended 6:43:57 PM, 10 s, low 1940 MB: 3 failed, 11 passed (14); the errors at l.272, l.398 and l.507 once each and at no other line, each an empty list where the four ids were asked. As written before the ride.
+  - ASIS, the file as it stood (blob b14029e8…, 500 lines) under the same control, ended 6:44:57 PM, 8 s, low 1946 MB: 14 passed (14). So the file as it stood did not see the fault: the find is shown by a ride, not by reading alone.
+  - model.ts back at blob e50dda72… after red and asis, the status as before.
+- MEASURED AFTER THE LAY (Dec 14, each once, alone, on K1's YES of 6:49:32 PM and floor reader 2's GO of 6:50:13 PM): THE FILE OF THE HEAD as laid at its tracked path (blob a8bb3ced…, 513 lines) by /tmp/gslant/slant-ride.sh, ended 6:50:35 PM, 11 s, low 1939 MB: exit 0, 14 passed (14); the print /tmp/gteeth/o4053/head-ride.out. THE NARROW READ OF THE TYPES by /tmp/gteeth/o4053/types.sh 6db2b117… (the laid test, src through its imports, two declarations, one red control), ended 6:50:47 PM, 2 s: exit 1, faults 1: in the control 1, in the test 0, elsewhere 0; the test, model.ts and kinds.ts read; the print /tmp/gteeth/o4053/types.out. It is NOT the project's type check.
+- NOT RUN: the type check of the whole project (my tree is sparse; it is owed on the joined tree before this head enters a main); the whole test list; the pipeline; the packer; main.
+- MANIFEST not moved. No stored ride moved. No picture made or moved.
+- MY PICKS of O4053, each with its PICK mark in the test (l.269, l.395): (1) the floor asks the ids and not a count alone: an id says WHICH hazards the asks run over; undo: a count in its place at the three. (2) The two loops after the first tick of the flight (l.402, l.511) get no floor of their own: the red control of the same file asks that shot listed by its id, in the same bed, at the same tick and alpha; undo: a count before each.
+- WHAT A PLAYER SEES: nothing new. The game's lines are untouched. What is now held: a bolt laid as several pieces that no thing names shows each of its pieces as a mark on the ground while it is told.
+
 ## O4073: the model's test hands each word of damage_numbers by the model's own setter (a test alone)
 
 - WHAT IT IS: the keeper's row O4073 (his m1133, Dec 14, 4:53 PM), a find of my sweep (PART 28, WEAK 40): the lead's fr2bs (B), (j)(1), behind a word of the data that play can change. tests/scenes/level/model.test.ts read the setting's START alone (big_hits today, src/data/settings.json l.1473 to l.1478): its line of a plain hit's faces (l.221) slept, the case 'gives one body one figure' returns at once where the start is `off`, and no line handed a word by setDamageNumbers (model.ts l.1754).
@@ -11433,3 +11448,6 @@ on eliteWithdrawn; the ring's would-be spot through the warning (J, same field, 
 - Dec 14, 5:47 PM MT, O4073 (the words of damage_numbers handed): ACT NOW: tests/scenes/level/model.test.ts laid from /tmp/g4073/head.model.test.ts (blob 5dc8f13f…), a test alone; the controls stood (green 24 of 24; control 1 and control 2 red at their lines).
 - Dec 14, 5:47 PM MT, O4073 (the words of damage_numbers handed): ACT NOW: the row's section laid into this record before its l.8 (14 lines and one blank), with my picks of O4073 and my two of O4052.
 - Dec 14, 5:54 PM MT, O4073 (the words of damage_numbers handed): ACT NOW: the NOT RUN line of the row's section (l.18) turned into the measures after the lay and NOT RUN anew, two lines.
+- Dec 14, 6:49 PM MT, O4053 (the bolt's pieces with no word, floored): ACT NOW: tests/scenes/level/bolt-pieces.test.ts laid from /tmp/gteeth/o4053/bolt-pieces.test.ts (blob a8bb3ced…), a test alone; the control stood (green 14 of 14; red at l.272, l.398, l.507; the file as it stood green under the same turn).
+- Dec 14, 6:49 PM MT, O4053 (the bolt's pieces with no word, floored): ACT NOW: the row's section laid into this record before its l.8 (13 lines and one blank), with my two picks of O4053.
+- Dec 14, 6:53 PM MT, O4053 (the bolt's pieces with no word, floored): ACT NOW: the NOT RUN line of the row's section (l.17) turned into the measures after the lay and NOT RUN anew, two lines.
