@@ -49,9 +49,9 @@ describe('a task\'s bar shows its share, in the four windows', () => {
         expect(full.rect.width).toBeGreaterThan(0);
         expect([cut.rect.x, cut.rect.y, cut.rect.height]).toEqual([full.rect.x, full.rect.y, full.rect.height]);
         expect(Math.abs(cut.rect.width - (full.rect.width * PART) / TARGET)).toBeLessThan(EPS);
-        // The empty bar holds no shape where the fill lies: the track is another box, or the fill's own at another size.
-        expect(none.some((item) => key(item) === key(full) || key(item) === key(cut))).toBe(false);
       });
+      // ROW O4101: the empty bar draws no fill: nothing it holds that the whole bar does not has a width.
+      expect(added(none, shapes(window, TARGET)).filter((item) => item.rect.width > 0).map((item) => item.rect)).toEqual([]);
       // Past the target the bar is whole, never longer.
       expect(added(shapes(window, TARGET + PART), none).map((item) => item.rect)).toEqual(whole.map((item) => item.rect));
     });
