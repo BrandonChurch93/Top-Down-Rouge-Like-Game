@@ -167,5 +167,6 @@ describe('the lists of the screen laid and their boxes', () => {
     }
     console.log(`lists of ${found.join(', ')}: ${soft} with a soft end's length, ${bare} with no thing cut`);
     expect(soft, 'a list of the three screens is cut by its window').toBeGreaterThan(0);
+    expect(bare, 'a list of the three screens stands with no thing of it cut').toBeGreaterThan(0);
   }, READS_FILES_MS);
 });
