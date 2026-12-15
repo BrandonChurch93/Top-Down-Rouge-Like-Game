@@ -293,3 +293,32 @@ export const SECTION_ORDER = [
   { id: 'stand-ins', title: 'Still a stand-in', short: 'Stand-ins' },
   { id: 'films', title: 'The films', short: 'Films' },
 ];
+
+/**
+ * The windows of the tool's two stills, by their names in config/showcase.json (`windows`): the upright phone
+ * and the wide screen. Row O3655 (the lead's cap103 (1), (2), as the keeper's m1599 of Dec 15, 2026, 3:00 AM MT
+ * holds them): the tool opened its first still at 390 by 844 with one pixel a point, both typed in the tool,
+ * and called it a phone held upright; a still that says phone is the phone's picture only where its window
+ * was opened by points at the device's own scale.
+ * PICK (work/OWED.md, row O3655: cap103 (2) names the fault and its owner, not the way of the cure): the two
+ * windows are the game's own, the sizes from the config and the scale from the plan's reference shapes
+ * (windowsAsked of tools/lib/game-page.mjs), and each is opened by points at its scale (stillWindows below).
+ * RULED so by floor reader 5 (3:10:00 AM MT, Dec 15, 2026) against the other reading, the old window kept and
+ * no longer called a phone. To undo: this list and that function, and their use in tools/review.mjs.
+ */
+export const STILL_WINDOWS = ['phoneUpright', 'wide'];
+
+/**
+ * How the browser opens the window of each still, and what the still is called. The points of the window and
+ * its scale come from `frame` (frameWindow of tools/playproof.mjs, which refuses a window that is no whole
+ * count of points at its scale); the picture is then the window's own pixels, and the still bears them in its
+ * name. The page's width is read in points, so a sideways scroll is told against `viewport.width`.
+ * @param {{ name: string, width: number, height: number, touch?: boolean, deviceScale?: number }[]} specs
+ * @param {(spec: { name: string, width: number, height: number, deviceScale?: number }) => { viewport: { width: number, height: number }, deviceScaleFactor: number }} frame
+ */
+export function stillWindows(specs, frame) {
+  return specs.map((spec) => {
+    const { viewport, deviceScaleFactor } = frame(spec);
+    return { window: spec.name, touch: spec.touch === true, widthPx: spec.width, heightPx: spec.height, viewport, deviceScaleFactor, name: `review-${spec.width}x${spec.height}` };
+  });
+}
