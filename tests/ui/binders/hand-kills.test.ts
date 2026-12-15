@@ -277,6 +277,8 @@ describe('the kills on a hand whose file holds the HUD\'s top only to the gold (
     expect(bare.length).toBeGreaterThan(0);
     expect(bare.filter((c) => said(c.kills) !== said(c.hudKills)).map((c) => `${c.at}: ${c.kills.length} of ${c.hudKills.length} pieces`)).toEqual([]);
     expect(bare.filter((c) => c.lastDim <= c.dim || c.places.some((place) => place <= c.dim || place >= c.lastDim)).map((c) => `${c.at}: the layers at ${c.dim} and ${c.lastDim}, the kills at ${c.places.join(', ')}`)).toEqual([]);
+    // ROW O4185 (the keeper's; sweep sheet 054, a wanting guard): were no ask's file to carry the kills, the first line after the next note would ask nothing.
+    expect(asks.filter((c) => c.own.length > 0).length, 'the asks whose own file carries the kills').toBeGreaterThan(0);
     // As on the hand: an ask that carries the kills shows its own and no other, and none shows a piece twice.
     expect(asks.filter((c) => c.own.length > 0 && said(c.kills.map((el) => el.name)) !== said(c.own)).map((c) => c.at)).toEqual([]);
     expect(asks.filter((c) => new Set(c.kills.map((el) => el.name)).size !== c.kills.length).map((c) => c.at)).toEqual([]);
