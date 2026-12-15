@@ -28,6 +28,9 @@ describe('a press on the Armoury, asked again', () => {
 
   it('the watch sees a name turned into a control\'s id', () => {
     expect(turned(() => { controlOf(`${TILE}${nameOf(met[0]!)}`); })).toBeGreaterThan(0);
+    // ROW O4179 (the keeper's; sweep sheet 049, a wanting guard): the deed above reads a name too, and the reading
+    // of a name replaces in a string by itself. Here the control alone is made, of a name not read in the deed.
+    expect(turned(() => { controlOf(`${TILE}${TILE}`); })).toBeGreaterThan(0);
   });
 
   it('the tile of an entry met: no name is turned into a control\'s id the second time', () => {
