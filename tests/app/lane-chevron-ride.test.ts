@@ -242,7 +242,6 @@ function held(lane: Seen): void {
   expect(lane.back, `${lane.attack}: never back toward the first end`).toBe(0);
   expect(lane.last!, `${lane.attack}: from the first end toward the far end`).toBeGreaterThan(lane.first!);
   expect(lane.toldByCard, `${lane.attack}: told by its card's rectangle, the contract's box, on every tick of its tell (O783; O779, O842)`).toBe(lane.tell);
-  expect(lane.setOut, `${lane.attack}: its strike's first tick seen`).not.toBeNull();
   expect(lane.setOut!.fromCard, `${lane.attack}: the strike sets out from the rectangle's first end, not from the place the stand-in's capsule was drawn in to`).toBeLessThan(lane.setOut!.fromIn);
 }
 const PLACES = 3; // the places a logged measure is written to
