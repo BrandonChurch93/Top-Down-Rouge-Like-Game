@@ -1921,10 +1921,10 @@ export type BarrierWhat = (typeof BARRIER_WHATS)[number];
  *  - 'shattered': ONLY where the plan's word for that end is a break (l.122, "the block shatters"; boss-cards/
  *    LA6-ashen-citadel.md l.107, "The cracked slab breaks"). NO CALLER SAYS IT ELSE: an early end is no break.
  *  - 'sunk': where the plan's word for that end is a sinking (it sinks, they sink).
- *  - 'moved': where NOTHING ENDED: the owner takes the solid off because the thing goes on, raised again
- *    by its owner in that tick to stand longer or in another place (a block a lane ends at; a lying drum
- *    pushed, that rolls on). No ending is shown; the event is sent once all the same, since the id left
- *    the list, and the barrier raised in its place has a new id and is told by no event.
+ *  - 'moved': where NOTHING ENDED: the owner takes the solid off because the thing goes on: raised again by its owner in that tick to
+ *    stand longer or in another place (a block a lane ends at), or carried on by its owner with no solid, to be raised later or not at
+ *    all (a planted stone hauled out; a lying drum pushed, that rolls on). No ending is shown; the event is sent once all the same,
+ *    since the id left the list, and a barrier raised in its place, in that tick or later, has a new id and is told by no event.
  * The words ADD: 'spent', 'lowered' and 'shattered' are sent as before, and a reader that knows no 'sunk'
  * or 'moved' reads what it read of a word it did not know. Which word a call says is its owner's, on its
  * own line, a failing test first. To undo: the two words here; the callers that say them say none.

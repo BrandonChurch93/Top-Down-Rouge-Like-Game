@@ -574,7 +574,7 @@ export interface FieldModule extends Resumable {
    * A barrier that stands sends nothing, and a lowering that finds none sends nothing.
    * R181 (types.ts, BARRIER_ENDS): the owner's word is the plan's word for that end. No word, 'lowered':
    * the barrier's own ending picture. 'shattered' ONLY where the plan says a break. 'sunk' where the plan
-   * says a sinking. 'moved' where nothing ended and the owner raises the thing again in that tick.
+   * says a sinking. 'moved' where nothing ended: the owner raises the thing again in that tick, or carries it on with no solid.
    */
   lower?(state: State, ctx: Ctx, id: number, how?: BarrierLowerHow): boolean;
   /**
