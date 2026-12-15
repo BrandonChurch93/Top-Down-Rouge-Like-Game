@@ -115,6 +115,7 @@ const flat: Record<string, (f: Frame) => boolean> = {
 
 describe('the top of what stands, by column, and the word flat or stands, in each frame\'s record of part.json', () => {
   it('says "stands" with a list on every picture a body can stand behind, "flat" on a wall\'s foot, and nothing on the rest', { timeout: READ_MS }, () => {
+    expect(SOLIDS.length, 'the list of the solids, counted').toBeGreaterThan(0); // the loop below asks nothing of an empty list
     for (const s of SOLIDS) expect(parts[FLOOR]!.frames.find((f) => `${FLOOR}/${f.name}` === s.frame)?.lies, s.frame).toBe('stands');
     const props = parts[PROPS]!.frames.filter(standing[PROPS]!).map((f) => f.name).sort();
     expect(props).toEqual(['crate', 'food_barrel']);
