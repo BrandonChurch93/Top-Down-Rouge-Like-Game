@@ -15,6 +15,28 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 171: row O4309, the Solar Standard cast a second time; a test alone (Dec 15, 2026, 1:22:09 PM to 1:23:15 PM MT)
+
+The keeper's row O4309, mine (floor reader 8, Dec 15, 12:16 and 12:19 PM MT): a lack. In the small lot at
+8e90e344 one line of play.ts was turned in scratch, so that the end a card's cooldown is counted from is
+written on the bag's first cast alone; tests/sim/enemies/elites/standard-cooldown-held.test.ts stayed green
+under it, for each of its three cases makes one cast on a fresh bed.
+
+THE CASE, a test alone, nothing of src turned: the card is ridden to its end, then to the tick before it is
+free again; the first zone is gone and no card is under way; the bed's own `start` begins it again on the
+tick it is free; the second zone stands for the card's own duration from its own Strike's first tick, ends
+later than the first, and the card is free again its own cooldown after the second zone expires
+(game-plan/ENEMIES-elites.md l.272, l.275). No number of the game is typed.
+
+MEASURED, this file alone, by the bin: as it stood, Tests 3 passed (3) (3 s); with the case, Tests 4 passed
+(4) (3 s). THE CONTROL, the same line of play.ts turned in my checkout for one ride and laid back by its id:
+exit 1, Tests 1 failed | 3 passed (4) (3 s), the place of the fall standard-cooldown-held.test.ts:104:103.
+tsc --noEmit with the case laid: exit 0 (22 s).
+
+NOT RUN: any other file, the rides of the lands, npm test whole, the build. WHAT THE CASE CANNOT SEE: a
+second cast begun while the first zone still stands (the card's cooldown does not let it), and the loop's
+own order of steps.
+
 ## ELITES 170: row O4308, a planted zone asked a link on the tick a warning falls due; the failing test and its cure, on this name before main is laid in (Dec 15, 2026, 12:48:08 PM to 12:50:51 PM MT)
 
 The keeper's row O4308, mine (floor reader 8, Dec 15, 12:16, 12:18 and 12:19 PM MT): a red of src against

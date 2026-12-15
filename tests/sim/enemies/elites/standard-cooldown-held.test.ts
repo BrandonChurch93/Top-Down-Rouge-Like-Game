@@ -11,7 +11,7 @@
 // No number is typed: every time is the card's own, read by its key from src/data (eliteNumber); the length
 // of the hold is the card's own Strike, as its neighbour test holds her.
 import { describe, expect, it } from 'vitest';
-import { stepWhile } from './bed';
+import { start, stepWhile } from './bed';
 import { tellOf } from './looks';
 import type { Tell } from './looks';
 
@@ -77,5 +77,30 @@ describe('O2998: Solar Standard, the cooldown counts from the tick the zone expi
     toEnd(t);
     expect(t.bed.state.clock.tick).toBeLessThan(until);
     expect(t.bed.bag().cds[at]! - until, 'ticks from the zone\'s end to the card free again').toBe(t.bed.ctx.ticks(t.n('cooldown_s')));
+  }, LIMIT_MS);
+
+  // THE SECOND CAST (the keeper's row O4309, a lack found Dec 15, 2026 MT under a turn of play.ts in scratch:
+  // the three cases above each make one cast on a fresh bed, so none saw whether a later cast writes anew the
+  // end its cooldown is counted from). l.272 speaks of the zone of the cast: "`Cooldown` 7.50 s after zone
+  // expires". The card is begun again by the bed's own `start` on the tick its cooldown ends.
+  it('cast again on the tick it is free: the card is free again its own cooldown after the second zone expires', () => {
+    const { t, at, until } = planted();
+    toEnd(t);
+    const free = t.bed.bag().cds[at]!;
+    // To the tick before the card is free again: the first zone is over and gone, no card is under way.
+    t.bed.step(free - 1 - t.bed.state.clock.tick);
+    expect(t.bed.state.clock.tick).toBeGreaterThanOrEqual(until);
+    expect(t.bed.bag().zone, 'the first zone is gone').toBeNull();
+    expect(t.bed.bag().card, 'no card under way').toBeLessThan(0);
+    start(t.bed, HEADING);
+    expect(t.bed.state.clock.tick, 'the second cast begins on the tick the card is free').toBe(free);
+    stepWhile(t.bed, () => t.bed.bag().zone === null, () => t.bed.step(), 'the second staff planted');
+    const second = t.bed.bag().zone!.until;
+    // The second zone stands for the card's own duration from its own Strike's first tick (l.275).
+    expect(second - t.bed.state.clock.tick).toBe(t.bed.ctx.ticks(t.n('duration_s')));
+    expect(second).toBeGreaterThan(until);
+    toEnd(t);
+    expect(t.bed.state.clock.tick).toBeLessThan(second);
+    expect(t.bed.bag().cds[at]! - second, 'ticks from the second zone\'s end to the card free again').toBe(t.bed.ctx.ticks(t.n('cooldown_s')));
   }, LIMIT_MS);
 });
