@@ -61,11 +61,15 @@ describe('the single pictures a ride\'s interface shows or is about to show (com
   });
 
   it('a card that is no item\'s is told by its own picture', () => {
+    // A GUARD (row O4199): the list of src walked below holds a kind; empty, the walk would pass on nothing.
+    expect(SUPPLY_KINDS.length).toBeGreaterThan(0);
     for (const kind of SUPPLY_KINDS) expect(comingPictures(state(hand([card(kind, null)])))).toEqual([itemAddress(supplyOf(kind))]);
   });
 
   it('the hand\'s pictures come before the knight\'s: they are what is to be sent', () => {
     const told = comingPictures(state(hand([card('relic', PAIRING)]), { weapons: [slot(WEAPONS[0]!)] }));
+    // A GUARD (row O4199): the hand's picture is told; the place of a thing not told lies before every place.
+    expect(told).toContain(itemAddress(PAIRING));
     expect(told.indexOf(itemAddress(PAIRING))).toBeLessThan(told.indexOf(itemAddress(WEAPONS[0]!)));
   });
 
@@ -77,6 +81,8 @@ describe('the single pictures a ride\'s interface shows or is about to show (com
   it('an open chest: each place\'s item, the form it would become, and what each is made from', () => {
     const evolved = shownItem({ item: PAIRED, form: EVOLVED });
     const told = comingPictures(state(chest([PAIRED, null])));
+    // A GUARD (row O4199): the change that makes the form is known and uses something; else the line below would ask nothing of what it is made from.
+    expect((changeOf(evolved)?.from ?? []).length).toBeGreaterThan(0);
     for (const each of [PAIRED, evolved, ...(changeOf(evolved)?.from ?? [])]) expect(told, each).toContain(itemAddress(each));
   });
 
