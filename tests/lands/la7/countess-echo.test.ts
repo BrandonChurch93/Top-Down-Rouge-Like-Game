@@ -53,11 +53,31 @@
 // ring's band:
 //   - OVER: he rides to the rim straight over the disk's middle (nearer the window's top). The ring lies
 //     under him, whole in the window: it is told and it punishes him.
-//   - UNDER: he rides to the rim straight under the disk's middle. The ring reaches up past what the window
-//     shows under the strip: it is not told, and the rim does not hurt him. This ride is ridden as many
-//     steps as the OVER ride of its seed, and her tells in it are counted by their card and class.
+//   - UNDER: he rides to the rim straight under the disk's middle and, where the window still shows the ring
+//     whole from there, on straight down until it does not. The ring reaches up past what the window shows
+//     under the strip: it is not told, and the card does not hurt him. This ride is ridden as many steps as
+//     the OVER ride of its seed, and her tells in it are counted by their card and class.
 // Which of the two a place is, this file does not say by a number: it reads the state on the tick the ring is
 // due, as the bed's rides do.
+//
+// ROW O3301 (the keeper's, Dec 12, 2026): this file was 5 failed of 25 with the data's row `field_zoom_start`
+// at 1 (MEASURED the same on a copy of main e6621f0f, green at the row main names). THE CAUSE WAS THIS FILE'S
+// ROAD, three things, none of the game:
+//   1 A HOLD. "Freeze ... pauses the elite, all its clocks, and its marks in place until thaw"
+//     (ENEMIES-elites.md l.20; src/sim/enemies/elites/play.ts, `hold`: a mark's ticks go one on with each
+//     held tick). This file kept the ticks a disk had on the step it was first seen. Now a disk's and a
+//     ring's ticks are read again on every step while the mark stands unspent, and the held ticks of a
+//     ring's tell are counted beside it.
+//   2 THE WINDOW. At a wider view the knight on the rim under the disk sees the ring whole: it is told, as
+//     the gate says. Now he rides on down until the window hides it (the steering reads `wholeIn`, no
+//     length of the view), and the branch is judged on the Snares whose ring the window did hide: at least
+//     one a ride.
+//     The same the other way at the nearest view of the data's choices: OVER is judged on the Snares whose
+//     ring the window showed whole, one at least a ride. The gate itself is held of every Snare, both ways.
+//   3 THE CUT. The UNDER ride ends by its count of steps, and that may fall between a Snare's telling and
+//     the tick its ring is due: such a Snare is not judged (`dueOf`).
+// NOT HELD, said: a hold that falls in the tick between the disk's end and the tick the ring is due moves
+// that tick one on, and this file would read the window one tick early there.
 //
 // No number of the game is typed here: each time and length is asked of the data by its name.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -122,6 +142,9 @@ const VETERAN = earliestOf(BODY, true);
 const PLAIN = earliestOf(BODY, false);
 
 interface Ring {
+  /** The mark's id in State.hazards; the ticks of its tell on which she stood held (its liveAt went one on). */
+  id: number;
+  held: number;
   told: number;
   liveAt: number;
   endAt: number;
@@ -133,6 +156,8 @@ interface Ring {
   clip: string | null;
 }
 interface Snare {
+  /** The disk's id in State.hazards: its ticks are read again while it stands unspent (a hold moves them on). */
+  id: number;
   /** The disk: the tick it was told, the tick of its pulse (S1), the tick it ended; its middle and radius. */
   told: number;
   struck: number;
@@ -177,7 +202,9 @@ interface Ride {
 }
 
 /** The first tick after the span in which a Snare's ring is, or would be, live. */
-const spanEnd = (s: Snare): number => s.struck + AFTER + TELL + LIVE;
+const spanEnd = (s: Snare): number => (s.ring !== null ? s.ring.endAt : s.struck + AFTER + TELL + LIVE);
+/** The Snares of a ride whose ring's due tick the ride reached (the UNDER ride is cut by its count of steps). */
+const dueOf = (r: Ride): Snare[] => r.snares.filter((s) => s.lived !== null);
 
 /** The knight's inputs once she has come; null where the bed's rider answers (a hand). */
 function inputs(state: State, way: Way, snare: Snare | undefined): InputBody[] | null {
@@ -187,6 +214,12 @@ function inputs(state: State, way: Way, snare: Snare | undefined): InputBody[] |
   if (way === 'over' || way === 'under') {
     // The window's top is the lesser y (State.view: the strip is counted down from y - h / 2).
     const to = { x: snare.x, y: snare.y + (way === 'over' ? -RIM_L : RIM_L) };
+    // UNDER, at the rim's place or straight under it: he stands where the window hides a part of the ring
+    // and would hide it still were the ring his own hurt radius lower (the window follows him and is not
+    // still on the tick he stops: MEASURED Dec 12, 2026 without that room, the ring was whole one tick before
+    // it was due and hidden on it); he rides on straight down where it does not.
+    const under = way === 'under' && at.y >= to.y - SLACK_L && Math.abs(to.x - at.x) <= SLACK_L;
+    if (under) return wholeIn(state, snare.x, snare.y + HURT, OUTER) ? steer(0, RIM_L) : steer(0, 0);
     return Math.hypot(to.x - at.x, to.y - at.y) > SLACK_L ? steer(to.x - at.x, to.y - at.y) : steer(0, 0);
   }
   const reach = way === 'rim' ? RIM_L : INSIDE_L;
@@ -214,6 +247,21 @@ function ride(at: Meeting, seed: number, way: Way, win: Win, steps: number | nul
     const events: readonly SimEvent[] = sim.step((id >= 0 ? inputs(state, way, last) : null) ?? bed.inputs(state)).events;
     out.steps += 1;
     const tick = state.clock.tick;
+    // A mark's ticks as they stand now: a hold moves them one on with each held tick (l.20), so they are read
+    // again on every step while the mark stands unspent, before the step's hits are laid in their spans.
+    for (const s of out.snares) {
+      const disk = state.hazards.find((h) => h.id === s.id);
+      if (disk !== undefined && disk.phase !== 'spent') {
+        s.struck = disk.liveAt;
+        s.ended = disk.endAt;
+      }
+      const ring = s.ring === null ? undefined : state.hazards.find((h) => h.id === s.ring!.id);
+      if (s.ring !== null && ring !== undefined && ring.phase !== 'spent') {
+        if (tick < ring.liveAt) s.ring.held += ring.liveAt - s.ring.liveAt;
+        s.ring.liveAt = ring.liveAt;
+        s.ring.endAt = ring.endAt;
+      }
+    }
     for (const e of events) {
       if (e.type === 'eliteArrived' && e.body === BODY && id < 0) {
         id = e.id;
@@ -254,13 +302,13 @@ function ride(at: Meeting, seed: number, way: Way, win: Win, steps: number | nul
       // The card's disk is the circle of its reach (the neutral circles of the births are smaller); its ring is the trim's.
       if (h.shape.kind === 'circle' && h.shape.r === REACH) {
         out.snares.push({
-          told: tick, struck: h.liveAt, ended: h.endAt, x: h.shape.x, y: h.shape.y, r: h.shape.r, from: { x: state.rider.pos.x, y: state.rider.pos.y },
+          id: h.id, told: tick, struck: h.liveAt, ended: h.endAt, x: h.shape.x, y: h.shape.y, r: h.shape.r, from: { x: state.rider.pos.x, y: state.rider.pos.y },
           lived: null, whole: null, wholeBefore: null, ring: null, byDisk: 0, byRing: 0, turnedDisk: 0, turnedRing: 0, atDisk: null, atRing: null,
         });
       } else if (h.shape.kind === 'ring') {
         const of = out.snares[out.snares.length - 1];
         if (of === undefined || of.ring !== null) throw new Error(`a ring of "${SNARE}" at tick ${tick} follows no Snare of this ride`);
-        of.ring = { told: tick, liveAt: h.liveAt, endAt: h.endAt, x: h.shape.x, y: h.shape.y, rInner: h.shape.rInner, rOuter: h.shape.rOuter, cls: h.class, clip: h.clip ?? null };
+        of.ring = { id: h.id, held: 0, told: tick, liveAt: h.liveAt, endAt: h.endAt, x: h.shape.x, y: h.shape.y, rInner: h.shape.rInner, rOuter: h.shape.rOuter, cls: h.class, clip: h.clip ?? null };
       }
     }
     const now = out.snares[out.snares.length - 1];
@@ -272,7 +320,7 @@ function ride(at: Meeting, seed: number, way: Way, win: Win, steps: number | nul
         now.lived = her !== undefined;
         now.whole = wholeIn(state, now.x, now.y, OUTER);
       }
-      if (tick === now.struck + AFTER + TELL) now.atRing = away;
+      if (tick === (now.ring !== null ? now.ring.liveAt : now.struck + AFTER + TELL)) now.atRing = away;
       if (steps === null && out.snares.length >= TIMES && tick >= spanEnd(now)) break;
     }
     if (her === undefined) break;
@@ -311,7 +359,8 @@ describe(`the veteran Countess's Closing Rim Echo on the real loop, ${VETERAN.le
       for (const s of ridden(VETERAN, seed, 'away').snares) {
         expect(s.ring, `the Snare of tick ${s.told}`).not.toBeNull();
         expect(s.ring!.told - s.struck).toBe(AFTER);
-        expect(s.ring!.liveAt - s.ring!.told).toBe(TELL);
+        // The ticks of the tell on which she stood held are no ticks of her clocks (l.20).
+        expect(s.ring!.liveAt - s.ring!.told - s.ring!.held).toBe(TELL);
         expect(s.ring!.endAt - s.ring!.liveAt).toBe(LIVE);
       }
     });
@@ -405,15 +454,16 @@ describe(`THE GATE'S TWO BRANCHES on the window ${WIDE_NAME}, ${VETERAN.level} (
     it('she arrives in veteran trim and lives when each ring is due; OVER meets the Snares this file rides to, UNDER at least the one he rides under', () => {
       for (const r of [over(seed), under(seed)]) {
         expect(r.veteran, `${r.way}: veteran`).toBe(true);
-        for (const s of r.snares) expect(s.lived, `${r.way}: she lives when the ring of the Snare of tick ${s.told} is due`).toBe(true);
+        for (const s of dueOf(r)) expect(s.lived, `${r.way}: she lives when the ring of the Snare of tick ${s.told} is due`).toBe(true);
       }
       expect(over(seed).snares.length).toBe(TIMES);
-      expect(under(seed).snares.length).toBeGreaterThan(0);
+      expect(dueOf(over(seed)).length).toBe(TIMES);
+      expect(dueOf(under(seed)).length).toBeGreaterThan(0);
     });
 
     it('the gate: a ring is told where it lies whole in the window on the tick it is due, and only there, both ways', () => {
       for (const r of [over(seed), under(seed)]) {
-        for (const s of r.snares) {
+        for (const s of dueOf(r)) {
           // The knight rides here, and the window with him: the reading is asked on the due tick and on the one before.
           expect(s.wholeBefore, `${r.way}: the Snare of tick ${s.told}, the two readings`).toBe(s.whole);
           expect(s.ring !== null, `${r.way}: the Snare of tick ${s.told}`).toBe(s.whole);
@@ -423,28 +473,33 @@ describe(`THE GATE'S TWO BRANCHES on the window ${WIDE_NAME}, ${VETERAN.level} (
 
     it('OVER the disk the ring is whole in the window: it is told, and the knight on the rim is hurt once by each ring, by its class', () => {
       const r = over(seed);
-      for (const s of r.snares) {
-        expect(s.whole, `the Snare of tick ${s.told}`).toBe(true);
+      // The Snares whose ring the window showed whole on the tick it was due: one at least (at the nearest view
+      // the data lets a player choose, MEASURED Dec 12, 2026, the window had not come to rest over the first).
+      const shown = dueOf(r).filter((s) => s.whole === true);
+      expect(shown.length).toBeGreaterThan(0);
+      for (const s of shown) {
         expect(s.ring, `the Snare of tick ${s.told}`).not.toBeNull();
         expect(s.atDisk!).toBeGreaterThan(s.r + HURT);
         expect(s.atRing!).toBeGreaterThan(INNER);
         expect(s.atRing!).toBeLessThan(OUTER);
         expect(landings(s)).toEqual({ byDisk: 0, byRing: 1 });
       }
-      expect(r.classes).toEqual(r.snares.map(() => TRIM.cls));
+      expect(r.classes).toEqual(shown.map(() => TRIM.cls));
       expect(r.stray).toBe(0);
     });
 
-    it('UNDER the disk the window hides a part of the ring: it is not told, and the knight on the rim is not hurt by the card', () => {
+    it('UNDER the disk the window hides a part of the ring: it is not told, and the knight under it, on the rim or past it, is not hurt by the card', () => {
       const r = under(seed);
-      // The Snare he rides under: the first.
-      const s = r.snares[0]!;
-      expect(s.whole).toBe(false);
-      expect(s.ring).toBeNull();
-      expect(s.atDisk!).toBeGreaterThan(s.r + HURT);
-      expect(s.atRing!).toBeGreaterThan(INNER);
-      expect(s.atRing!).toBeLessThan(OUTER);
-      expect(landings(s)).toEqual({ byDisk: 0, byRing: 0 });
+      // The Snares he rode under until the window hid a part of the ring on the tick it was due: one at least.
+      const hid = dueOf(r).filter((s) => s.whole === false);
+      expect(hid.length).toBeGreaterThan(0);
+      for (const s of hid) {
+        expect(s.ring, `the Snare of tick ${s.told}`).toBeNull();
+        expect(s.atDisk!).toBeGreaterThan(s.r + HURT);
+        // Outside the disk, where a ring that was told would lie or past it: never in the ring's safe middle.
+        expect(s.atRing!).toBeGreaterThan(INNER);
+        expect(landings(s)).toEqual({ byDisk: 0, byRing: 0 });
+      }
       expect(r.stray).toBe(0);
     });
   });

@@ -14,6 +14,7 @@ import { NEUTRAL_CLASS, marksOf, num } from '../../../src/sim/enemies/reads';
 import { wayOut } from '../../../src/sim/rider/way-out';
 import { RIDGE, RIDGE_CARRIERS, RIDGE_RULE, carriesRidges, clearOfSolids, ridgeAt, ridgeMeasures, ridgeOf, ridgeSolid, ridges } from '../../../src/sim/enemies/ridges';
 import type { Ridge } from '../../../src/sim/enemies/ridges';
+import { pairAtItsStart } from './pair-start';
 import { makeBed } from './ridges-bed';
 import type { Bed } from './driver';
 
@@ -896,7 +897,8 @@ describe('Sand Ridges in the module: the three carriers\' attacks (l.561, l.568)
   it('an elite Jackal Raider\'s pair: one ridge, after its last completed movement, from where that one stopped', () => {
     const bed = makeBed();
     atLevel(bed, laterLevel());
-    const e = own(bed, RAIDER, 'elite');
+    // Set where the card lets the second cut follow (./pair-start; the enemies' builder's pick of Dec 10, 2026, 5:00 PM MT).
+    const e = pairAtItsStart(bed, own(bed, RAIDER, 'elite'));
     expect(bodyDef(bed.data, e.body, 'elite').cards[0]!.pair).toBe(true);
     let cut = -1;
     let mid: Vec | undefined;

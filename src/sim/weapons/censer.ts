@@ -17,8 +17,8 @@ type Paid = [number, number];
  * The Thurible's heal for `kills` kill effects (BALANCE-build.md l.193, l.200): a rolling one-second ledger
  * of the health actually restored; each heal is min(the row's amount, missing health, the cap less what
  * the ledger holds); nothing is banked and nothing rounded.
- * STAND-IN (BALANCE-build.md l.193, "combined per-kill weapon heals"): the ledger is kept in the Censer's
- * own state, since no other weapon's row heals on a kill; a second such weapon needs it in the frame.
+ * PICK (BALANCE-build.md l.193, "Combined per-kill weapon heals", names no keeper of the ledger): it is kept
+ * in the Censer's own state, since no other weapon's row heals on a kill. To undo: keep it in the frame.
  */
 function healFor(f: Fire, kills: number): void {
   // A rate a second: its window is one second, sim_step_hz ticks.
@@ -51,7 +51,7 @@ function tick(f: Fire): void {
   const inside = foes(f.state).filter((b) => inCircle(b, at.x, at.y, radius)).sort((a, b) => a.id - b.id);
   // PICK (game-plan/SOUND.md l.322, "once for the whole circle when it burns, however many foes are inside;
   // no play for each foe and none for each tick of damage"): the beat `burn` is sent once on a tick of the
-  // circle that burns one foe or more, and on no tick that burns none.
+  // circle that burns one foe or more, and on no tick that burns none. To undo: the test before this `beat`.
   if (inside.length > 0) beat(f, 'burn', at);
   // Stable id order (BALANCE-build.md l.200: deaths are processed in stable id order).
   for (const e of inside) {

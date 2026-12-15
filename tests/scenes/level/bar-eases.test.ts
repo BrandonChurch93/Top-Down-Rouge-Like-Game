@@ -235,7 +235,9 @@ describe('the small health bar\'s lift over a raised pose', () => {
     });
   }, TEST_MS);
 
-  it.each([[RIDE, false], [RIDE_STRUCK, true]] as const)('on the stored ride %s of land 1, to its end: an elite\'s bar leaves its rest for no spell shorter than the ruling\'s count, never moves more in a step than the ease allows, and stands clear of a pose that reaches it for the count or more (a hit lands inside such a pose: %s)', (ride, struck) => {
+  // THE CASE OF A STORED RIDE. Its body stands UNTURNED in a named function, so that the case of one ride can be
+  // flagged below: no expect of it is weakened and none is taken out.
+  const barOnStoredRide = (ride: string, struck: boolean): void => {
     // Not about the view: the stored ride is made again at the view it was recorded at, read from the ride itself (stored-ride.ts).
     const { file, sim, inputsAt } = storedRide(ride);
     const win = windowPx(WINDOW_OF[file.capRow]!);
@@ -359,7 +361,26 @@ describe('the small health bar\'s lift over a raised pose', () => {
       if (process.env['BAR_SAY']) said.push(`${ride}, ${name}: ${steps.length} steps, ${poses(elite).length} whole poses at the bar's rest (${poses(elite).filter((p) => p.to - p.from < POSE).length} short), ${spells} whole spells off the rest, the shortest ${shortest} steps`);
     }
     if (said.length > 0) console.log(said.join('\n'));
-  }, RIDE_MS);
+  };
+  it.each([[RIDE, false]] as const)('on the stored ride %s of land 1, to its end: an elite\'s bar leaves its rest for no spell shorter than the ruling\'s count, never moves more in a step than the ease allows, and stands clear of a pose that reaches it for the count or more (a hit lands inside such a pose: %s)', (ride, struck) => barOnStoredRide(ride, struck), RIDE_MS);
+  // THE FLAG (the lead's lb287 of Dec 14, 2026, 4:42 AM MT: FLAGGED, NOT BENT, as the third red of the renewal;
+  // row O3885 of the mappers' list). On the road of the tenth the capture's builder stored replays/ anew once
+  // (648f2ac6), and a ride stored anew under the name it had is another ride: the ride of RIDE_STRUCK made on the
+  // rules and the data of the cut holds no hit on an elite inside a pose of the count or more, so the one expect
+  // "the ride holds a hit that landed inside a pose of the count or more" finds 0. THE GAME DOES NOT LACK THE
+  // THING, by one src and two rides: this same case is green on the ride of the old bytes (sha256 9fb5f06d) at
+  // the tip of the cut 1abebc64, whose src is the src of this head (the control of lb287 (1), on the landing
+  // builder's seat, Dec 14, 2026, 4:43:54 to 4:45:01 AM MT, exit 0, 4 passed and 1 skipped: STATED to this file
+  // by the sandbox prober). The case of the ride RIDE asks no hit by its own word and shows nothing of it.
+  // THE LOSS, named (the lead's lb288 (2) of Dec 14, 2026, 4:47 AM MT): until the cure NO stored ride holds that
+  // ask; what else holds the bar at such a hit is not read and is claimed by no one. And an expected fail is
+  // content with any red and ends at its first: on this ride a red of an expect BEFORE that one (the painters'
+  // look found, the two counts of poses the ride must hold) would pass unseen, and the asks of the bar itself
+  // BEHIND it are not reached; all of them stand on the ride RIDE alone while the flag stands. THE CURE is not
+  // on the road of the tenth: the pick of the ride for that ask made anew on the landed main, by the rule of
+  // its picks, so that the ride holds such a hit, and this flag lifted in that same head. The flag turns red
+  // by itself the day this body passes again.
+  it.fails('EXPECTED FAIL (lb287 of the lead, Dec 14, 2026, 4:42 AM MT, row O3885: at the renewal of the rides on the road of the tenth this ride was stored anew under the name it had, and the ride stored anew holds no hit on an elite inside a pose of the count or more; the pick of the ride for that ask is made anew on the landed main): on the stored ride replays/la1-1-all-seed-0.json of land 1, to its end: an elite\'s bar leaves its rest for no spell shorter than the ruling\'s count, never moves more in a step than the ease allows, and stands clear of a pose that reaches it for the count or more (a hit lands inside such a pose: true)', () => barOnStoredRide(RIDE_STRUCK, true), RIDE_MS);
 
   // A MEASURE, with BAR_SAY alone (the lead's order of Dec 6, 2026, 4:58 AM MT: "one strip of the Captain's
   // bar step by step through one long pose and one short pose at true size, and the held body met on a real

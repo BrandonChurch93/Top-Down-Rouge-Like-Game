@@ -6,7 +6,7 @@
 // bearing and where. Pure parts, with no state of their own; the waves call them (./index.ts, runWaves).
 // The march, the release, the bracket and the rule's cap are the enemies' (src/sim/enemies/formation.ts),
 // which reads the word each body of a file is born with: `ai.file = { id, x, y }`.
-import { landRuleAttackNumber } from '../../data/index';
+import { landRuleAttackNumber, landRuleAttackWord } from '../../data/index';
 import type { DataId, LevelData, SimData, Vec } from '../contract/index';
 import { taughtBodies } from './plan-of-level';
 
@@ -15,21 +15,15 @@ export const FILE_CARD = 'Geometric Formation, LA8 Swarmer, Skirmisher and Charg
 /** The key of the word a body of a file is born with, in its bag (Enemy.ai): `{ id, x, y }`. */
 export const FILE_KEY = 'file';
 
-/** The card's When, as the plan words it: read for the body's name alone (`fileBody`); no number is read off it. */
-function when(data: SimData): { raw: string } {
-  const field = data.tables.enemyCards.find((c) => c.heading === FILE_CARD)?.fields['When'];
-  if (!field) throw new Error(`The data holds no card "${FILE_CARD}" with a When`);
-  return { raw: field.raw };
-}
-
 /**
- * The body that comes in files on a level, or null: the body the card's When names first ("Marble Acolyte
- * may use the waves' rostered column budget"), on a level whose waves send a body of that name (the bodies
- * its land has taught by then).
+ * The body that comes in files on a level, or null: the body the card names for the waves' column budget
+ * ("Marble Acolyte may use the waves' rostered column budget", l.605), asked of the data by its name
+ * (views.landRuleWords, `landRuleAttackWord`, `fileBody`; tests/sim/director/file-body-name.test.ts), not
+ * read by its place in the card's When; on a level whose waves send a body of that name (the bodies its
+ * land has taught by then), and null on any other.
  */
 export function fileBody(data: SimData, level: LevelData): { name: string; id: DataId } | null {
-  const name = /^(.+?) may use the waves' rostered column budget/.exec(when(data).raw)?.[1];
-  if (!name) throw new Error(`The card "${FILE_CARD}" names no body of the column budget in its When`);
+  const name = landRuleAttackWord(FILE_CARD, 'fileBody');
   const body = taughtBodies(data, level).find((b) => b.name === name);
   return body ? { name, id: body.id } : null;
 }

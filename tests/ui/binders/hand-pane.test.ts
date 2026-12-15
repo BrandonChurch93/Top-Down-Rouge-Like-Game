@@ -17,7 +17,8 @@
 // choice it shows"; lent a third time by the second screens helper, 7:47 PM MT). MEASURED before it: the rim
 // stood on the file's first row whatever the player did, and no finger reached the pane (it was no control).
 // The last tests of this file hold the hand's part: told the place of the open choice it moves the rim there
-// before it reads it; it lays one clear thing over a pane by name, pressed as the place after the last row; and
+// before it reads it; it lays one clear thing over a pane by name, pressed as the row that wears its rim (till
+// the lead's cm202 of Dec 11, 2026: as the place after the last row, a stop of the focus of its own); and
 // it says of a file whether it is one open (the lead's cm194, 8:04 PM MT: every form that is one open by the
 // count, the upright phone with it). That a tap then opens and takes is held on the app's
 // core by tests/app/hand-open.test.ts.
@@ -215,23 +216,23 @@ describe('the pane beside the rows is handed the card of the row that wears its 
     expect(found, found.join('\n')).toEqual([]);
   }, READS_PANES_MS);
 
-  it('the pane takes a press: one clear thing is laid after it under the pane\'s own name, in the pane\'s own place, in a role that takes a press and is not the rows\' (no reader of the cards by their rows counts it), with no part, picture or words of its own, pressed as the place after the last row shown; none where the pane is hidden', () => {
+  it('the pane takes a press: one clear thing is laid after it under the pane\'s own name, in the pane\'s own place, in a role that takes a press and is not the rows\' (no reader of the cards by their rows counts it), with no part, picture or words of its own, pressed as the row that wears its rim (so the focus finds one stop for the two: the lead\'s cm202); none where the pane is hidden', () => {
     const found: string[] = [];
     const panes = withPane();
     expect(panes.length).toBeGreaterThan(0);
     for (const of of panes) {
       const count = rowsOf(of.file.elements).length;
       const short = count - 1;
-      for (const dealt of [count, short]) {
+      for (const dealt of [count, short]) for (const at of new Set([0, dealt - 1])) {
         if (dealt === 0) continue;
-        const elements = rimOn(of, 0);
+        const elements = rimOn(of, at);
         // A hand one short leaves the last row without a card, hidden, as the hand's binder does.
         if (dealt === short) rowsOf(elements)[short]!.hidden = true;
         const { lay } = recorder();
         door.handPane!(elements, cardsFor(dealt), lay);
         const pane = paneOf(elements)!;
         const press = pressOf(elements);
-        const where = `${of.name}, ${dealt} dealt`;
+        const where = `${of.name}, ${dealt} dealt, the rim on row ${at}`;
         if (press.length !== 1) { found.push(`${where}: ${press.length} things take the pane's press`); continue; }
         const [thing] = press;
         if (elements.indexOf(thing!) !== elements.indexOf(pane) + 1) found.push(`${where}: it is not laid after the pane`);
@@ -244,8 +245,10 @@ describe('the pane beside the rows is handed the card of the row that wears its 
         if (read.length !== count) found.push(`${where}: a reader of the cards by their rows finds ${read.length}, the file lays ${count}`);
         // Nothing of it is drawn: it has a name, a role, a place and the id it is pressed by, and no more.
         if (JSON.stringify(Object.keys(thing!).sort()) !== JSON.stringify(['box', 'control', 'name', 'role'])) found.push(`${where}: it holds ${Object.keys(thing!).sort().join(', ')}`);
-        // The id of the place after the last row shown, as the page composes a card's (src/ui/compose.ts `controlId`).
-        if (thing!.control !== controlId(pane, dealt)) found.push(`${where}: it is pressed as ${thing!.control}, the place after the last row is ${controlId(pane, dealt)}`);
+        // The id of the row that wears the pane's rim, as the page composes a card's (src/ui/compose.ts `controlId`:
+        // "a card by its place"): one control with its row, so one stop of the focus (the lead's cm202).
+        const row = rowsOf(elements)[at]!;
+        if (thing!.control !== controlId(row, at)) found.push(`${where}: it is pressed as ${thing!.control}, its row as ${controlId(row, at)}`);
         if (pane.role !== paneOf(of.file.elements)!.role) found.push(`${where}: the pane's own role was changed`);
       }
       // Hidden, the pane takes no press.

@@ -25,6 +25,8 @@ const SET = 'behaviours';
 const BOLT = 'Single Bolt, Skirmisher';
 const RAM = 'Ram, Telegraphed Charger';
 const GRID = 'Geometric Formation, LA8 Swarmer, Skirmisher and Charger';
+/** The Sapper's fuse: rooted by its own card (ENEMIES-behaviours.md l.280, "Once armed it stays rooted"; the lead's ruling en54 of Dec 10, 2026, 11:56 PM MT). */
+const FUSE = 'Lit Fuse, Sapper';
 
 const shareOf = (bed: Bed, e: Enemy): number => enemies.pushShare!(bed.state, bed.ctx, e);
 /** The share of a push a regular of a class takes while it moves (BALANCE-build.md l.100, l.101). */
@@ -54,7 +56,7 @@ function shove(bed: Bed, e: Enemy): Vec {
 }
 
 describe('BUILD-34 point 2: the tell of a regular\'s close strike or shot is planted (ENEMIES-behaviours.md l.36)', () => {
-  it('the whole roster, body by body: none of a push in the tell of a move l.36 names; the class\'s share in every other tell but the Ram\'s', () => {
+  it('the whole roster, body by body: none of a push in the tell of a move l.36 names; the class\'s share in every other tell but the Ram\'s and the Sapper\'s fuse', () => {
     const bed = makeBed();
     const moves = named();
     const rows = regulars(bed);
@@ -77,10 +79,13 @@ describe('BUILD-34 point 2: the tell of a regular\'s close strike or shot is pla
     // Every card is one or the other: no card with a body planted and a body pushed.
     expect(planted.length + pushed.length).toBe(byCard.size);
     // The moves l.36 names that a body of the rosters plays are planted, each of them, and beside them the Ram
-    // alone (the PICK of charger.ts: its lane is locked from the feet, l.205, l.207, l.208).
+    // (the PICK of charger.ts: its lane is locked from the feet, l.205, l.207, l.208) and the Sapper's fuse
+    // (l.280, "Once armed it stays rooted and targetable"; the lead's ruling en54: "rooted means no push moves
+    // an armed Sapper"), and no other.
     const played = moves.filter((card) => byCard.has(card));
     expect(played.length).toBeGreaterThan(0);
-    expect([...planted].sort()).toEqual([...played, RAM].sort());
+    expect(moves).not.toContain(FUSE);
+    expect([...planted].sort()).toEqual([...played, RAM, FUSE].sort());
     // The one move of l.36 no body carries as its own card is the land rule's (the Cantor's cardinal bolt).
     expect(moves.filter((card) => !byCard.has(card))).toEqual([GRID]);
     // Every other tell keeps the class's own share, whole.

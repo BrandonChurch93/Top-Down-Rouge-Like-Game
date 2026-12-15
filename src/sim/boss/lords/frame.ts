@@ -156,6 +156,29 @@ export function isLordFight(fight: BossFight | null): fight is BossFight {
   return fight !== null && fight.own['kind'] === 'lord';
 }
 
+/**
+ * The contract's door `committed` for a lord (src/sim/contract/modules.ts, BossModule.committed; LR67,
+ * BALANCE-build.md l.96: "A giant, boss or lord may hard-freeze only in a move, rest or recovery without a
+ * committed hostile tell or strike"; the lead's ruling ct77 of Dec 10, 2026, 5:43 PM MT: "A WINDUP IS
+ * COMMITTED"). The contract's form, by the lord's own steps: true "from the first step of a windup to the end
+ * of its strike", his tell and his strike (a lord has no windup apart from his tell: the tell is the first
+ * step of a card); false "while the fight says the body walks, rests or recovers (an opening with them)",
+ * every other step; undefined "for a body that is not the module's, gone or unknown", every id but the
+ * lord's own and the lord once his body is gone. It reads the fight's step and writes nothing.
+ * PICK (the contract names the walk, the rest and the recovery, and not the wait for a mark to drain, the
+ * phase break or the dying): each of the three is a step in which he attacks nothing, so each says false.
+ * PICK (the contract: "a role's frame where a role has a windup of its own"): a helper and a prop of a lord
+ * have no step in his fight, so the frame says nothing of them and the hazards are read as before the word.
+ */
+export function lordCommitted(state: State, enemyId: number): boolean | undefined {
+  const fight = state.boss;
+  if (!isLordFight(fight) || enemyId !== fight.enemyId) return undefined;
+  const body = enemyById(state, enemyId);
+  if (!body || body.gone) return undefined;
+  const step = lordOwn(fight).step;
+  return step === 'tell' || step === 'strike';
+}
+
 /** What a card is handed. */
 export interface CardCtx {
   state: State;
@@ -1714,6 +1737,133 @@ function finish(c: CardCtx): void {
   ctx.emit({ type: 'ringFell', fight: fight.fight });
   ctx.emit({ type: 'bossKilled', fight: fight.fight, card: fight.card, last: fight.last });
   ctx.checkpoint('bossDeath');
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The take-up from the store (O158)
+
+/**
+ * The contract's door `resumed` for a lord's fight (src/sim/contract/modules.ts, Resumable: "a ride taken up
+ * from the store lays its field anew"; the loop's `resumeRide` calls it once for a take-up from the store, in
+ * the order of MODULE_NAMES, so the rider, the field, the weapons, the enemies and the director have laid
+ * theirs anew before it). The plan (GAME-PLAN-exact-rules.md l.125, H4): "On resuming live play, replay its
+ * full warning and start the same boss at full health and the opening phase, not its recorded tell or old
+ * helper positions. Do not run field clearing or pay warning loot a second time. ... A cleared boss does not
+ * restart." The row O158 (work/INTEGRATION.md), clause 3: "the fight is made anew at its full warning with the
+ * boss at full health and the opening phase"; clause 5, the lords: "their helpers, marks and calling cards go
+ * with the fight; none of an old helper's places is kept."
+ *
+ * MY READING of the row's clause 3 (the lords' builder's, Dec 12, 2026; the contract builder, 7:00 PM MT: "MY
+ * READING of the row, not a ruling"): a lord's fight is played by this frame alone (index.ts), so the frame
+ * makes a lord's fight anew, as the built bosses' frame makes theirs.
+ *
+ * WHAT IT DOES. The same body, with its id, stands at the entry gate of a ring drawn anew, unlocked, on the
+ * knight where he stands; it is at full health, no target, in phase I, no card, no slot spent; the warning
+ * runs whole from this tick; the level clock is held as in a warning. Every mark of his, danger and neutral,
+ * every hazard of the fight, every helper, every prop and the card's memory go, and the fight's lasting
+ * memory (`keep`) with them. The warning is said again (`bossWarning`) and his entrance ('lordEnters'). It
+ * asks no checkpoint, moves no tick and draws from no stream: the same save taken up twice gives the same
+ * state.
+ *
+ * PICKS, each to undo by its own line:
+ * - (H4, "A cleared boss does not restart") A lord whose victory is locked (the step 'dying') or whose ring
+ *   has broken (the stage 'dead') is left as saved: his death plays on to its own tick.
+ * - (H4, "Do not run field clearing ... a second time") The clearing stands as saved: a fight whose field was
+ *   cleared clears none again (`cleared` and both `clearAt` stay); a fight saved in its warning before the
+ *   clearing clears once, at the clearing's own place in the warning replayed.
+ * - (clause 5, "none of an old helper's places is kept") Each living helper is taken off by the enemies'
+ *   module as a silent removal: no beat of a helper removed and no departure, since no rule of a fight ended
+ *   it. The props sink without their moment and the marks end without their beat for the same reason: these
+ *   are no ends of a card, the fight they stood in is no more.
+ * - (l.38, "old-phase damage over time on the lord") Bleed and Burn end on him as at a gate (the weapons'
+ *   endDots; absent = nothing ends): he starts at full health.
+ * - A Freeze written before the take-up is not held in the fight made anew (`unheld` is the weapons'
+ *   `stunUntil` as saved; the key stays the weapons' own).
+ * - What is owed to CONTRACT 3 (`owed`, seam.ts) stays as saved: it was earned.
+ * - No elite is withdrawn again (lordWarning's one call stands behind the save), and the lock of the ring
+ *   writes its tick in the stats' bossStartTicks once more, as each lock does.
+ */
+export function lordResumed(state: State, ctx: Ctx): void {
+  const fight = state.boss;
+  if (!isLordFight(fight) || fight.stage === 'dead') return;
+  const body = enemyById(state, fight.enemyId);
+  if (!body || body.gone) return;
+  const c = ctxOf(state, ctx, fight, body);
+  const { own: was, kit } = c;
+  if (was.step === 'dying') return;
+  const tick = state.clock.tick;
+
+  // "their helpers, marks and calling cards go with the fight" (the row, clause 5). Every hazard the boss
+  // owns is his: the marks of his card, danger and neutral, and the marks held over. A helper's own hazard is
+  // an enemy's, and the enemies' door has run before this one (the row, clause 2: "its strike in progress ...
+  // dropped"; clause 1, the bed's guard: "no hazard of an enemy ... stands").
+  for (const h of state.hazards) if (h.owner === 'boss') h.phase = 'spent';
+  for (const e of [...state.enemies]) if (e.form === 'helper' && !e.gone) ctx.modules.enemies.remove(state, ctx, e.id, 'silent');
+  for (const prop of was.props) if (prop.barrier !== undefined) ctx.modules.field.lower?.(state, ctx, prop.barrier, SOLID_PROP_END);
+  holdMend(c, false);
+  ctx.modules.weapons.endDots?.(state, ctx, body.id);
+
+  // "replay its full warning" (H4): as lordWarning lays it, on the body that stands.
+  state.clock.held = 'warning';
+  const ring = { x: state.rider.pos.x, y: state.rider.pos.y, r: kit.ringR, locked: false, gate: gateAngle() };
+  const pos = along(ring, gateAngle(), kit.ringR - kit.bodyR);
+  body.pos.x = pos.x;
+  body.pos.y = pos.y;
+  body.prev.x = pos.x;
+  body.prev.y = pos.y;
+  body.vel.x = 0;
+  body.vel.y = 0;
+  // "start the same boss at full health" (H4), harmless and no target before the ring locks.
+  body.hp = body.maxHp;
+  body.targetable = false;
+  const own: LordOwn = {
+    kind: 'lord',
+    land: was.land,
+    clearAt: was.cleared ? was.clearAt : tick + ctx.ticks(kit.clearAtS),
+    cleared: was.cleared,
+    enteredAt: tick,
+    phase: 1,
+    step: 'warning',
+    from: tick,
+    until: tick + ctx.ticks(kit.warningS),
+    slot: 0,
+    loop: 0,
+    card: '',
+    fallback: false,
+    strikeTicks: 0,
+    plainTells: false,
+    aim: atan2(ring.y - pos.y, ring.x - pos.x),
+    face: atan2(ring.y - pos.y, ring.x - pos.x),
+    hazards: [],
+    held: [],
+    landedAt: -1,
+    propsCleared: -1,
+    propsClearedOnWay: 0,
+    marchTick: -1,
+    marched: 0,
+    shielded: false,
+    helpers: [],
+    window: false,
+    reserved: -1,
+    breakFrom: { x: pos.x, y: pos.y },
+    mem: {},
+    unheld: body.stunUntil,
+    killer: null,
+    marks: [],
+    props: [],
+    owed: was.owed,
+    way: null,
+  };
+  fight.own = own;
+  fight.stage = 'warning';
+  fight.warningUntil = own.until;
+  fight.clearAt = own.clearAt;
+  fight.ring = ring;
+  fight.open = false;
+  fight.openUntil = 0;
+  showsFight(state, ctx);
+  ctx.emit({ type: 'bossWarning', fight: fight.fight, card: fight.card, role: LORD_ROLE });
+  moment(ctx, body, 'lordEnters');
 }
 
 // ---------------------------------------------------------------------------------------------------

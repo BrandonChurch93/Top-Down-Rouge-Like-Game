@@ -306,6 +306,10 @@ export function crossedGraft(): BreakerSignature {
         // it is short of that by no more than the rounding of the sums that put a body on an edge: the
         // contract's own measure of that rounding (solids.ts, liesInSolid: the machine's step of a number,
         // by the size of the numbers summed, twice over).
+        // PICK (the ruling names "his place one rider body radius past it" and no rounding of the sums, and "a
+        // turn on the very step" and no ride round an end of the seam; J 111): short of the line by that
+        // rounding alone he is past it, and round an end he has crossed nothing. To undo: the `rounding`
+        // term; the `through` condition.
         const body = ctx.data.number('rider_body_radius_L');
         const size = Math.abs(rider.x) + Math.abs(rider.y) + body;
         const rounding = Number.EPSILON * (1 + size) * (1 + size);

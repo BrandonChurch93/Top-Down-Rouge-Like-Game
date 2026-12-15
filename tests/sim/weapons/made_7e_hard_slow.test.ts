@@ -59,7 +59,7 @@ interface Frame {
   frozen: number;
   stun: number;
   mult: number;
-  /** The shapes of its own hazards that commit it: in their tell or live (frame.ts, committed). */
+  /** The shapes of its own hazards that commit it: in their tell or live (frame.ts, freeze, by `committedNow` of src/sim/contract/state.ts where the fight says nothing). */
   commits: AnyShape[];
   /** The statuses told as laid on it in this step. */
   laid: string[];

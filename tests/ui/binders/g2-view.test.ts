@@ -7,6 +7,7 @@ import type { BindContext, Binder } from '../../../src/ui/bind';
 import * as buy_confirm from '../../../src/ui/binders/buy_confirm';
 import { saveA } from '../../../src/ui/binders/fixtures/account';
 import { kept, keptOf } from '../../../src/ui/binders/g2/account';
+import { wearBodies, wearPortraits } from '../../../src/ui/binders/g2/portraits';
 import { layClear } from '../../../src/ui/binders/g2/prompt-clear';
 import { layHead, layPrice } from '../../../src/ui/binders/g2/row-ink';
 import { viewIn } from '../../../src/ui/binders/g2/view';
@@ -52,6 +53,9 @@ const HEADED: readonly string[] = ['world_map', 'store', 'stable', 'upgrades', '
 const PRICED: readonly string[] = ['buy_confirm'];
 /** The screens whose binders set their prompt clear of the head of the panel dimmed under it (src/ui/binders/g2/prompt-clear.ts; the lead's order of Dec 9, 2026, 4:11 AM MT). */
 const CLEARED: readonly string[] = ['buy_confirm', 'refund_confirm'];
+/** The screen whose binder lays the kit's bodies where its files lay a mount whole, and the one that lays the kit's head portraits (src/ui/binders/g2/portraits.ts; the lead's s2ap of Dec 10, 2026). */
+const BODIED: readonly string[] = ['stable'];
+const PORTRAITED: readonly string[] = ['buy_confirm'];
 /**
  * What a binder shows of a view: its own showing, the wallet's pill as wide as the gold shown (src/ui/binders/g2/wallet.ts; a screen with no wallet has none to fit),
  * and, on the screens that lay them, the head's row and the price set by their ink and the prompt set clear of the dimmed head.
@@ -60,6 +64,8 @@ function showing(screen: Screen, of: Carried): LayoutElement[] {
   const elements = structuredClone(of.file.elements);
   const fit = walletRoom(elements, of.file);
   screen.show(elements, of);
+  if (BODIED.includes(screen.id)) wearBodies(elements);
+  if (PORTRAITED.includes(screen.id)) wearPortraits(elements);
   fit();
   if (HEADED.includes(screen.id)) layHead(elements, of.file);
   if (PRICED.includes(screen.id)) layPrice(elements, of.file);

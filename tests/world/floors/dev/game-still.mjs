@@ -6,6 +6,8 @@
 //   --along 24       how far along x from the start the rider's goal lies, in L
 //   --in 2           how far inside the wall the goal lies, in L        --lower   the wall of the greater y
 //   --near 0.3       how near the goal the ride ends, in L              --seconds 40   the most seconds of the rules' clock
+//   ON A GROUND WITH NO WALL (an Open Field: the state holds no field.bounds) the goal lies --along along x and --in
+//   along y from the knight's own start; --lower, --side and --mark, which are read from a wall, stop there.
 //   --wait 0         then stand for so many seconds of the rules' clock (what falls lies where it fell)
 //   --mark [share]   the stand of --wait ends at the first tick at which an enemy's danger mark in its tell reaches
 //                    past the wall's line (O1348: "a still when a danger mark falls on a wall's foot") by --past L
@@ -81,9 +83,13 @@ const RIDE = ([alongX, inY, nearL, maxS, low, grid, hz, waitS, sideWall, markAt,
     return [{ type: 'pick', position: 0 }];
   };
   const first = show.gameState();
-  const bound = low ? first.field.bounds.y1 : first.field.bounds.y0;
-  if (bound === null) throw new Error('the legal ground has no such wall');
-  const goal = sideWall ? { x: first.field.bounds.x0 + inY, y: first.rider.pos.y + alongX } : { x: first.rider.pos.x + alongX, y: low ? bound - inY : bound + inY };
+  // An Open Field has no wall at all: its state holds no field.bounds (src/sim/contract/ground.ts, insideBounds).
+  const walls = first.field.bounds ?? null;
+  if (walls === null && (low || sideWall || markAt >= 0)) throw new Error('the legal ground has no wall: --lower, --side and --mark are read from one');
+  const bound = walls === null ? null : low ? walls.y1 : walls.y0;
+  if (walls !== null && bound === null) throw new Error('the legal ground has no such wall');
+  const goal = walls === null ? { x: first.rider.pos.x + alongX, y: first.rider.pos.y + inY }
+    : sideWall ? { x: walls.x0 + inY, y: first.rider.pos.y + alongX } : { x: first.rider.pos.x + alongX, y: low ? bound - inY : bound + inY };
   const steerAt = (gx, gy) => { const d = Math.hypot(gx, gy) || 1; return { type: 'steer', x: Math.round((gx / d) * grid) + 0, y: Math.round((gy / d) * grid) + 0 }; };
   // --round: a ring by the goal, inside the wall, until the clock reads ringS (the way the clock's hand turns on the screen).
   if (ringS > 0) {
@@ -123,7 +129,7 @@ const RIDE = ([alongX, inY, nearL, maxS, low, grid, hz, waitS, sideWall, markAt,
     else if (shape.kind === 'sector') { for (let k = 0; k <= 16; k++) { const t = shape.dir - shape.halfAngle + (2 * shape.halfAngle * k) / 16; pts.push([shape.x + shape.rOuter * Math.cos(t), shape.y + shape.rOuter * Math.sin(t)], [shape.x + shape.rInner * Math.cos(t), shape.y + shape.rInner * Math.sin(t)]); } }
     else return -1;
     const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
-    return sideWall ? first.field.bounds.x0 - Math.min(...xs) : low ? Math.max(...ys) - bound : bound - Math.min(...ys);
+    return sideWall ? walls.x0 - Math.min(...xs) : low ? Math.max(...ys) - bound : bound - Math.min(...ys);
   };
   const firstSeen = new Map();
   let turn = 1;

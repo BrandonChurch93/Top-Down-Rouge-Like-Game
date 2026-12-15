@@ -115,7 +115,7 @@ def measure(window, moment=MOMENT, stills=STILLS, bare=BARE):
 
 
 def ui10(n):
-    im = Image.open(io.BytesIO(subprocess.check_output(['git', '-C', ROOT, 'show', f'origin/main:{UI10_PATH[n]}'])))
+    im = Image.open(io.BytesIO(subprocess.check_output(['git', '-C', ROOT, 'show', f'HEAD:{UI10_PATH[n]}'])))
     return im.convert('RGB')
 
 

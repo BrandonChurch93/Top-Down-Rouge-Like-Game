@@ -172,7 +172,8 @@ describe('a map wall that stands in the list of solids makes no pocket at a ring
         f.state.rider.pos = { ...knight };
         f.state.rider.prev = { ...knight };
         warn(f, w.fight);
-        until(f, () => f.state.boss!.ring !== undefined && f.state.boss!.ring !== null, 'the ring locks');
+        // The ring stands from the warning's first tick (unlocked, where it would lock then): the lock itself is waited for.
+        until(f, () => f.state.boss!.ring?.locked === true, 'the ring locks');
         const ring = f.state.boss!.ring!;
         rings.push({ x: ring.x, y: ring.y, r: ring.r });
       }

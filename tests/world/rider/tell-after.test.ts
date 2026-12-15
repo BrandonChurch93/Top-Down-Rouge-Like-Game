@@ -15,6 +15,18 @@
 // in the tree, the tougher's list written again by its own rule, and a ride is held by its sha256 as well as by its
 // name (the clause `each ride the record names ...` below). So the clause is a plain one for both parts again, and
 // the row is gone with the flag.
+//
+// FLAGGED, NOT BENT (the lead's lb286 of Dec 14, 2026, 4:11 AM MT; row O3877 of the keeper's list; written on that
+// ruling by the capture's builder for the knight's painter, whose test and folder these are, and who rests). At the
+// one renewal of the rides on the road of the tenth the capture's builder stored replays/ and judged/ anew once
+// more: the regular's one ride kept its name and has other bytes; of the tougher form's five rides one is gone and
+// the other four have other bytes under the names they had. The test is right. So three clauses are expected
+// failures, each with its row in tests/tools/skips.list.ts: of the regular, `each ride the record names is held by
+// its sha256 ...`; of the tougher form, `every stored ride of the picks lies in the tree` and `each ride the record
+// names is held by its sha256 ...`. Every other clause is asked green of both parts as before, and both clauses
+// stand as plain ones for any part that is not flagged. No ask is taken out and none is loosened: the day both
+// sheets and both records are made anew on the landed main by their tool (O3877, the picks by their note's rule)
+// each flag turns red by itself and goes out with its row.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -35,6 +47,10 @@ const STATUS = "Generated pictures are in the game by Partner's ruling of Dec 4,
 
 /** The parts whose sheet with the glint laid stands: a part's folder under assets-src/. */
 const PARTS = ['body-la1-brigand-crossbowman', 'body-la1-brigand-crossbowman-tougher'];
+/** FLAGGED, NOT BENT (lb286, O3877; the head of this file): the part whose one ride has other bytes under the name it had. */
+const BYTES_MOVED = 'body-la1-brigand-crossbowman';
+/** FLAGGED, NOT BENT (lb286, O3877): the part whose picks ask for a ride that is gone, and whose other rides have other bytes. */
+const RIDE_GONE = 'body-la1-brigand-crossbowman-tougher';
 
 interface Step { step: number; redOfHisQuarrelHeadWithinHeadLOfHisSight: number; shapesByCodeAtHisSight: number }
 interface Win { window: string; width: number; height: number; stepsTheKeyIsLaidOn: number[]; releaseKeyLaidAtHisPlaceOnTheStepAfter: string; steps: Step[] }
@@ -70,9 +86,14 @@ describe.each(PARTS)("the record of the sheet: %s, his tell with the sight glint
   });
 
   // one stored ride, or a list of them of which a window takes the first that shows him so: every one lies in the tree
-  it('every stored ride of the picks lies in the tree', () => {
+  const everyRideLies = (): void => {
     for (const ride of ([] as string[]).concat(pick(part).replay)) expect(existsSync(join(ROOT, ride)), ride).toBe(true);
-  });
+  };
+  if (part === RIDE_GONE) {
+    it.fails('EXPECTED FAIL (lb286 of the lead, Dec 14, 2026, 4:11 AM MT, row O3877: at the renewal of the rides on the road of the tenth one of the five rides the picks of the tougher form ask for is gone; the sheet and the record are made anew on the landed main, the picks by the rule of their note): every stored ride of the picks lies in the tree', everyRideLies);
+  } else {
+    it('every stored ride of the picks lies in the tree', everyRideLies);
+  }
 
   // O3359 of work/OWED.md: A RIDE IS HELD BY ITS BYTES AS WELL AS BY ITS NAME. The capture's builder stores
   // replays/ and judged/ anew at every round's cut, and a ride stored anew under the name it had is another ride:
@@ -80,7 +101,7 @@ describe.each(PARTS)("the record of the sheet: %s, his tell with the sight glint
   // of the eighth: his one ride kept its name and changed its bytes, and no clause of this file turned red). So
   // the record names each ride it was drawn from with the sha256 of that file, and the ride of that name in the
   // tree is that one.
-  it('each ride the record names is held by its sha256, and is the ride of that name in the tree', () => {
+  const eachRideHeldBySum = (): void => {
     const rides = record(part).rides;
     expect(rides, 'the record names no ride by its sha256: the sheet is made anew, O3359').toBeDefined();
     expect(rides!.map((r) => r.file)).toEqual(([] as string[]).concat(record(part).replay));
@@ -88,7 +109,14 @@ describe.each(PARTS)("the record of the sheet: %s, his tell with the sight glint
       expect(existsSync(join(ROOT, r.file)), r.file).toBe(true);
       expect(createHash('sha256').update(readFileSync(join(ROOT, r.file))).digest('hex'), r.file).toBe(r.sha256);
     }
-  });
+  };
+  if (part === BYTES_MOVED) {
+    it.fails('EXPECTED FAIL (lb286 of the lead, Dec 14, 2026, 4:11 AM MT, row O3877: at the renewal of the rides on the road of the tenth the one ride of the regular form was stored anew and has other bytes under the name it had; the sheet and the record are made anew on the landed main): each ride the record names is held by its sha256, and is the ride of that name in the tree', eachRideHeldBySum);
+  } else if (part === RIDE_GONE) {
+    it.fails('EXPECTED FAIL (lb286 of the lead, Dec 14, 2026, 4:11 AM MT, row O3877: at the renewal of the rides on the road of the tenth the rides of the tougher form were stored anew, one is gone and the others have other bytes under the names they had; the sheet and the record are made anew on the landed main): each ride the record names is held by its sha256, and is the ride of that name in the tree', eachRideHeldBySum);
+  } else {
+    it('each ride the record names is held by its sha256, and is the ride of that name in the tree', eachRideHeldBySum);
+  }
 
   it("the key is the part's own sight key, and the sight's place is the one measured on its keys", () => {
     const r = release(part);

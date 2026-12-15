@@ -407,7 +407,10 @@ describe('the Skylord of the lands (game-plan/sound/cues.tsv; l.227, cards S1 to
     skylordBlink(g.ctx, g.fight, g.body);
     expect(momentsSince(g, at)).toEqual([]);
   });
-  it.todo('the eye-spots on "Lost in the Dust key 3" (LA7-gloaming-glade.md l.141): the key\'s tick stands in the signature\'s file and the plan names no time of a key of that stand');
+  // The eye-spots on "Lost in the Dust key 3" (LA7-gloaming-glade.md l.141) stood here as a todo while the
+  // key's tick was unbuilt. It is built under the PICK of src/sim/boss/skylord-la7.ts (the four keys share
+  // the open stand evenly) and held by tests/sim/boss/skylord-la7.test.ts ("the stronger form's eyes blink
+  // at key 3") and tests/sim/boss/skylord-la7-edge-places.test.ts ("the whole tick, rounded down").
 
   it.each(withWord(CHAIN, false))('land %i, the loose chain ("the body coils, steps or flies"): said once as each dive begins and once as each flight to the ring wall begins, by the frame\'s one call', (land) => {
     const f = inLand(land);

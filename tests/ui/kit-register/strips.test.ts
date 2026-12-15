@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { COMMITTED, COMMITTED_FAULTS, REPEATS, STRETCH, STRIP_APRON, framePieces, lay, readRegister, stripBoxes, type FramePiece, type KitRegister, type Piece, type Sides } from '../../../src/ui/kit-register';
 import type { Rect } from '../../../src/ui/window-rule';
+import { NONE, WRITTEN, madeWrong, mistold } from './written';
 
 /** Whether python3 with Pillow answers here (the script that writes and reads a pack needs both). */
 const PILLOW = spawnSync('python3', ['-c', 'import PIL'], { encoding: 'utf8' }).status === 0;
@@ -192,7 +193,7 @@ describe('a picture written as the strips of its band (R210)', () => {
     }
   });
 
-  it('NO WORD, NOTHING MOVES: a row with no word is laid with no strips and has no crops, and no row of the committed register carries the word', () => {
+  it('NO WORD, NOTHING MOVES: a row with no word is laid with no strips and has no crops, and the rows of the committed register that carry the word are the kit\'s own list of its packs, no more and no fewer', () => {
     for (const name of Object.keys(GOOD).filter((n) => GOOD[n]!.strips === undefined && GOOD[n]!.repeat === undefined)) {
       for (const on of BOXES) {
         const out = laid(name, on);
@@ -200,7 +201,15 @@ describe('a picture written as the strips of its band (R210)', () => {
         expect(framePieces(out, MADE.parts[name]!.size), name).toEqual([]);
       }
     }
-    for (const [name, row] of Object.entries(COMMITTED.parts)) expect(row.strips, name).toBeUndefined();
+    // The kit on hand ships as packs the rows its own list names (pipeline/art/ui_kit.mjs `WRITTEN_AS_STRIPS`, read in
+    // ./written.ts) and no other: every other row carries no word, as every row did before the kit shipped a pack. (A listed row
+    // whose word could not be laid is left out by the reader, and is then named here as one without the word.)
+    expect(mistold(COMMITTED.parts, WRITTEN)).toEqual(NONE);
+    for (const [name, row] of Object.entries(COMMITTED.parts)) if (!WRITTEN.includes(name)) expect(row.strips, name).toBeUndefined();
+    // The judge on what it must fail: a row with the word outside the list, and a listed row without it.
+    const wrong = madeWrong(COMMITTED.parts, WRITTEN, REACH);
+    expect(wrong.length).toBeGreaterThan(1);
+    for (const { what, got, want } of wrong) expect(got, what).toEqual(want);
   });
 
   it('THE PACK: the top strip and the bottom one upright over the picture\'s whole width, the left and the right one between them lying turned, one under the other from the pack\'s top, each an apron in from the pack\'s edge and two aprons from the next; the pack as wide as its longest strip and as high as the four', () => {

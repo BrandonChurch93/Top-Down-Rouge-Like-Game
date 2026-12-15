@@ -7,13 +7,14 @@ import { buildData, firstRideStart } from '../../../src/sim/contract/index';
 import { each, kids, named } from '../../../src/ui/bind';
 import { BINDERS } from '../../../src/ui/bound';
 import type { LayoutElement } from '../../../src/ui/layouts';
-import { OUTFITTER, RIDE_OUT, STARTERS, bind, press, priceOf, screens, show, shownOn, tileControl, tilesOf, viewOf } from '../../../src/ui/binders/loadout';
+import { FOUND, OUTFITTER, RIDE_OUT, STARTERS, bind, press, priceOf, screens, show, shownOn, tileControl, tilesOf, viewOf } from '../../../src/ui/binders/loadout';
 import type { LoadoutView } from '../../../src/ui/binders/loadout';
 import * as buy from '../../../src/ui/binders/buy_confirm';
 import { MOUNTS, mountOf, openWell } from '../../../src/ui/binders/stable';
 import { emptyKept, levelName } from '../../../src/ui/binders/g2/account';
 import { change } from '../../../src/ui/binders/g2/change';
 import { DEED, OPENS } from '../../../src/ui/binders/g2/deeds';
+import { wearPortraits } from '../../../src/ui/binders/g2/portraits';
 import { ABANDON, RIDE_SCREEN, firstRide, rideDeed } from '../../../src/ui/binders/g2/ride';
 import { TURN, turnStepDeg } from '../../../src/ui/binders/g2/turn';
 import { nameOf, words } from '../../../src/ui/words';
@@ -40,6 +41,10 @@ const focusLine = (elements: LayoutElement[]): string => {
   const [line, under] = [named(elements, 'mount in focus'), named(elements, 'mount in focus state')];
   return under === null ? said(line) : `${nameOf(line!.name_id!)} / ${said(under)}`;
 };
+/** The found weapons a composed moment has for sale, by the tiles of them it lays (row O196; tests/ui/binders/g2-loadout-found.test.ts holds what they show). */
+const FOUND_TILE = 'tile found ';
+const foundOn = (elements: LayoutElement[]): string[] =>
+  [...each(elements)].filter((el) => el.name.startsWith(FOUND_TILE)).map((tile) => FOUND.find((id) => nameOf(id) === tile.name.slice(FOUND_TILE.length))!);
 /** The view a composed moment shows, read off its file. */
 function viewOn(elements: LayoutElement[]): LoadoutView {
   const line = [...each(elements)].find((el) => el.text_key === 'menu.main.land_line')!.vars!;
@@ -48,12 +53,12 @@ function viewOn(elements: LayoutElement[]): LoadoutView {
   return {
     gold: plain(named(elements, 'wallet')!.text!),
     level: levelName(levels.find((l) => l.name === line['land'])!.code!, Number(line['level'])),
-    starter: starters[NONE]!, mount: mounts[NONE]!, starters, mounts, focus: null, run: false,
+    starter: starters[NONE]!, mount: mounts[NONE]!, starters, mounts, focus: null, run: false, found: foundOn(elements),
   };
 }
 const shown = (elements: LayoutElement[], view: LoadoutView): LayoutElement[] => { const out = structuredClone(elements); show(out, view); return out; };
 const DEAD: Record<string, string> = { back: 'Back leaves the Loadout for the land and level chosen: the road\'s to take (a null)' };
-const NEW: LoadoutView = { gold: NONE, level: FIRST.level, starter: FIRST.starter, mount: FIRST.mount, starters: [FIRST.starter], mounts: [FIRST.mount], focus: null, run: false };
+const NEW: LoadoutView = { gold: NONE, level: FIRST.level, starter: FIRST.starter, mount: FIRST.mount, starters: [FIRST.starter], mounts: [FIRST.mount], focus: null, run: false, found: [] };
 const BOUGHT = STARTERS.find((id) => id !== FIRST.starter)!;
 const WON = HELD[NONE]!.id;
 const UNDER = HELD[ONE]!.id;
@@ -68,7 +73,10 @@ describe('the Loadout shown from a view of the road', () => {
     for (const of of FILES) {
       expect(tilesOf(of.file.elements, 'starter').map(starterOn), of.name).toEqual(STARTERS);
       expect(tilesOf(of.file.elements, 'mount').map(mountOn), of.name).toEqual(MOUNTS.map((m) => m.id));
-      expect(look(boundOf(bind, SCREEN, of, viewOn(of.file.elements))), of.name).toEqual(look(ruled(of.file.elements)));
+      // The file as carried, with the kit's head portraits on its tiles (row O1502; ./g2/portraits.ts).
+      const carriedWorn = structuredClone(of.file.elements);
+      wearPortraits(carriedWorn);
+      expect(look(boundOf(bind, SCREEN, of, viewOn(of.file.elements))), of.name).toEqual(look(ruled(carriedWorn)));
     }
   });
   it('a starter owned and not equipped says Owned on the line of Equipped, with no price; the one equipped moves with the pick; the others keep their price', () => {
@@ -137,7 +145,7 @@ describe('the road of the Loadout', () => {
     expect(press(view, tileControl('starter', BOUGHT))).toEqual({ kind: 'deed', view: { ...view, starter: BOUGHT }, deed: { type: DEED.equipStarter, starter: BOUGHT }, then: 'stay' });
     expect(press(view, tileControl('starter', FIRST.starter))).toEqual({ kind: 'stay', view });
     const step = press({ ...view, starters: [FIRST.starter] }, tileControl('starter', BOUGHT));
-    expect(step).toEqual({ kind: 'open', view: { ...view, starters: [FIRST.starter] }, screen: OPENS.buy, with: { over: 'loadout', gold: view.gold, mount: view.mount, starter: view.starter, thing: BOUGHT } });
+    expect(step).toEqual({ kind: 'open', view: { ...view, starters: [FIRST.starter] }, screen: OPENS.buy, with: { over: 'loadout', gold: view.gold, mount: view.mount, starter: view.starter, thing: BOUGHT, loadout: { ...view, starters: [FIRST.starter] } } });
     // The prompt takes what the Loadout hands it: the thing is the one bought, at its price.
     const prompt = buy.viewOf({ ...emptyKept(), gold: view.gold }, (step as { with: buy.BuyView }).with);
     expect(buy.momentOf(prompt)).toBe('starter_weapon');
@@ -166,7 +174,7 @@ describe('the road of the Loadout', () => {
     const land = mountOf(WON)!.land!, level = levelName(land.code!, land.levels[NONE]!.level);
     const account = { ...empty, gold: land.levels.length, clears: { [land.code!]: land.levels.map((l) => l.level) }, unlocks: { weapons: [BOUGHT], mounts: [UNDER], cosmetics: [] }, run: {} };
     const view = viewOf(account, { level, focus: UNDER, turn: turnStepDeg() });
-    expect(view).toEqual({ gold: account.gold, level, starter: FIRST.starter, mount: FIRST.mount, starters: [FIRST.starter, BOUGHT], mounts: [FIRST.mount, WON, UNDER].sort((a, b) => MOUNTS.findIndex((m) => m.id === a) - MOUNTS.findIndex((m) => m.id === b)), focus: UNDER, run: true, turn: turnStepDeg() });
+    expect(view).toEqual({ gold: account.gold, level, starter: FIRST.starter, mount: FIRST.mount, starters: [FIRST.starter, BOUGHT], mounts: [FIRST.mount, WON, UNDER].sort((a, b) => MOUNTS.findIndex((m) => m.id === a) - MOUNTS.findIndex((m) => m.id === b)), focus: UNDER, run: true, found: [], turn: turnStepDeg() });
     // Each pick's deed, done on the account, is what the view then shows equipped.
     for (const control of [tileControl('starter', BOUGHT), tileControl('mount', WON)]) {
       const step = press(view, control);

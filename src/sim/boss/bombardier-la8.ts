@@ -81,7 +81,7 @@ import { sayMoment } from './beats';
 import type { Ground } from './beat';
 import { bombardierKit, bombardierOwn } from './bombardier';
 import type { BombardierSeams } from './bombardier';
-import { dist, laneTold, laySignOwn, signOwn, spend } from './role';
+import { dist, entryKeyBegins, laneTold, laySignOwn, signOwn, spend } from './role';
 import type { Signature } from './role';
 
 /** The key of fight.own this signature keeps its state under. */
@@ -92,6 +92,8 @@ const NAME = 'Snag the Chain';
 /** The cues of the plan's sound list (game-plan/sound/cues.tsv): ids, no measures. */
 const CLANK = 'B377';
 const GRUNT = 'B378';
+/** The censer swinging on its chain (censer_swing_whoosh), as the Bearer's entry says it. */
+const SWING = 'B373';
 
 /** The kit card of the Powder Ring, the plan's name of its orientation and the word the Bearer's card sets (l.108). */
 const RING_CARD = 'Bo3';
@@ -336,6 +338,18 @@ export function snagTheChain(): Signature<BombardierSeams> {
     seams: {
       begin(_state, _ctx, fight) {
         laySignOwn<SnagOwn & Record<string, Json>>(fight, SNAG_KEY, { haul: null, owed: false, hauls: 0, snags: 0, snagged: -1, files: [] });
+      },
+
+      /**
+       * The swing of its entry (the map of the shared entry sound, game-plan/sound/coverage.tsv:
+       * "Smoke-Chain Bearer (LA8) with censer_swing_whoosh at entry key 2 (line 98)"; game-plan/SOUND.md
+       * l.150: "A prop that a card's Entry line draws sounds at entry, with its key pose, whether or not the
+       * same sound is a tell later"): said once under the cue's own id for this body, on the first tick of
+       * the key its row names; both forms'. The same sound is the warning of his kit card Bo1 later (its row
+       * of cues.tsv), by that tell's own beat. No chain is laid and no haul owed by it.
+       */
+      entry(state, ctx, fight, body) {
+        if (entryKeyBegins(ctx, SWING, state.clock.tick, bombardierOwn(fight).from)) sayMoment(ctx, body, SWING);
       },
 
       /**

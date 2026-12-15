@@ -67,6 +67,16 @@ export type BeatsOwn = {
   recovered: boolean;
   /** The name and the class of the mark last said, for the class of its card's 'recovery'. */
   last: { attack: string; class: DamageClass | 'none' } | null;
+  /**
+   * The id of the copy a land's rule laid for the fight's body, while it stands (index.ts, sayCopy): kept so
+   * that its end is said once. Absent where none stands, and for a body the data pairs no fading with.
+   */
+  copy?: number;
+  /**
+   * Set once the cuffs of a giant have clinked in the rest now running (index.ts, sayTrot); absent outside a
+   * rest, before the clink, and for a body the data pairs no such clank with.
+   */
+  clinked?: true;
 };
 
 export function beatsBegin(): BeatsOwn {
@@ -176,6 +186,11 @@ export function sayKeyedBeat(ctx: Ctx, body: { id: number; body: DataId }, attac
   return true;
 }
 
+/** Whether the data pairs a moment with this body, or with every body: what `sayMoment` sends by. For a file that keeps a memory for a moment and would keep none for a body that never says it. */
+export function keyedMoment(body: DataId, moment: string): boolean {
+  return MOMENTS.has(body + SOUND_KEY_JOIN + moment) || MOMENTS.has(SOUND_KEY_ANY + SOUND_KEY_JOIN + moment);
+}
+
 /**
  * A moment of the boss that no attack's beat carries. Each word is a cue's id of the plan's sound list (or
  * the short name the data keys the moment by); it is sent where the data pairs it with this body, or with
@@ -183,7 +198,7 @@ export function sayKeyedBeat(ctx: Ctx, body: { id: number; body: DataId }, attac
  */
 export function sayMoment(ctx: Ctx, body: { id: number; body: DataId }, ...moments: readonly string[]): void {
   for (const moment of moments) {
-    if (!MOMENTS.has(body.body + SOUND_KEY_JOIN + moment) && !MOMENTS.has(SOUND_KEY_ANY + SOUND_KEY_JOIN + moment)) continue;
+    if (!keyedMoment(body.body, moment)) continue;
     ctx.emit({ type: 'bossBeat', id: body.id, body: body.body, moment });
   }
 }
@@ -278,6 +293,29 @@ export function sayMarks(state: State, ctx: Ctx, mem: BeatsOwn, silent: readonly
     else if (old.preview && !m.preview && m.phase === 'tell') say(h, 'tell');
   }
   mem.marks = now;
+}
+
+/**
+ * The tell of a mark the land's rule laid for the fight's body (the cue B114 of game-plan/sound/cues.tsv:
+ * "tell of a Briar Snag (0.60 s): after a completed Giant Hook, a root patch uncurls on the floor at the tip
+ * of the fan"; the lead's word of Dec 12, 2026, 6:45 PM MT: "B114: the boss builder (J)"). Such a mark is
+ * the enemies' (src/sim/enemies/lands/la2.ts, laySnag: owner 'enemies', its ownerId the giant's), so the
+ * look above never sees it, and the enemies say a card's stage and no rule's mark. The frame calls this
+ * where it has told the rule of an end (index.ts, ruleEnded), with the ids of the hazards that stood before
+ * the telling: each hazard laid since, of the enemies', for this body, in its tell, says one 'tell' under
+ * its own name, as a mark of the boss says it (the mark, its place read whole, the tick it goes live).
+ * PICK (the data keys the giant's cue to its own body, `enemy_la2_giant_briar_thrall|Briar Snags|tell`, and
+ * the land's cue to every body, `*|Briar Snags|tell`, A055: "Each time an enemy of the land starts the land
+ * rule"; the lead's word names B114 alone): said where the data keys a line to THIS body, the mark's name
+ * and the tell, and not by a line of every body, which is the enemies' to send for their own and would
+ * send for every giant that carries a rule. To undo: ask keyedBeat in its place.
+ */
+export function sayRuleTells(state: State, ctx: Ctx, body: { id: number; body: DataId }, stood: ReadonlySet<number>): void {
+  for (const h of state.hazards) {
+    if (stood.has(h.id) || h.owner !== 'enemies' || h.ownerId !== body.id || h.phase !== 'tell') continue;
+    if (!BEATS.has(body.body + SOUND_KEY_JOIN + h.attack + SOUND_KEY_JOIN + 'tell')) continue;
+    ctx.emit({ type: 'attackBeat', id: body.id, hazard: h.id, body: body.body, attack: h.attack, class: classOf(h), beat: 'tell', pos: placeOf(wholeOf(h.shape)), liveAt: h.liveAt });
+  }
 }
 
 /**

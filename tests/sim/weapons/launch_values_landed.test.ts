@@ -46,6 +46,7 @@ import { settingNumber } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
 import type { Enemy } from '../../../src/sim/contract/index';
 import { planWord } from '../../../src/sim/weapons/plan_words';
+import { isWait } from './falcons_wait';
 import { bound, checkRows, forward, fusionRow, liftMarks, run, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 
@@ -190,7 +191,9 @@ function ride(t: Thing, row: CheckRow, lay: (fx: WeaponFixture) => void): Ridden
     for (const h of blows(sent)) out.old.push([h.tick, bodies.findIndex((b) => b.id === h.enemyId), h.amount]);
     for (const s of fx.state.shapes) {
       const c = s.shape;
-      if (s.weapon !== t.id || c.kind !== 'circle') continue;
+      // A bird that waits is no thing the weapon has sent (row O2951; falcons_wait.ts): its circle is as wide
+      // as a strike begun on this tick would be, held in falcons_perch_shape.test.ts, and is not read here.
+      if (s.weapon !== t.id || c.kind !== 'circle' || isWait(s)) continue;
       if (olds.some((k) => k.at === s.from && (!t.fixed || (k.x === c.x && k.y === c.y)))) out.widths.push([tick, c.r]);
     }
     out.left.push(JSON.stringify(bodies.map((b) => ({ ...b.status, push: null }))));

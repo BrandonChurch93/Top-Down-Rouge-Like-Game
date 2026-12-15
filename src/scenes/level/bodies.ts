@@ -133,6 +133,20 @@ const WIND_UP: EnemyAct['state'] = 'tell';
 export const TURN_LOCKED_STATES: readonly EnemyAct['state'][] = [WIND_UP, 'strike'];
 
 /**
+ * The poses of a fight in which its body's side is locked as in a wind-up, where the body's act says no
+ * attack (row O3266, the boss builder's ask of Dec 12, 2026; game-plan/ENEMIES-behaviours.md l.618, as
+ * above): the Bombardier's Wind-up before its first throw, which its rules name `windup` (BombardierPhase,
+ * src/sim/boss/bombardier.ts) and the fight shows as its pose (BossFight.pose) beside an act of the state
+ * `move` (src/sim/boss/index.ts, actState: "every other phase is no attack"). Read on the body the pose is
+ * said of, the fight's own (BossFight.enemyId), while it carries the act the fight writes with the pose.
+ * PICK: the pose's first step, by its act's first tick (EnemyAct.since), is the last the ordinary rule runs,
+ * as a wind-up's is; the aim does not stand over it on that step, for the Bombardier takes its aim on the
+ * tick of its throw ("It faces its throw"), which is the first step of the tell that follows, and that step
+ * stays the tell's own (aimSide). To undo: this list emptied.
+ */
+export const TURN_LOCKED_POSES: readonly string[] = ['windup'];
+
+/**
  * The side an act's aim leans to (EnemyAct.dir), -1 or 1, or 0 where it leans less than `deadShare` of its
  * length to either side, or has no length. The lead's ruling of Dec 5, 2026, 3:24 AM MT, on the scene's
  * measure of the wind-ups begun against their aim (18 on the nine stored rides): "On a wind-up's first step
@@ -793,15 +807,32 @@ export class BodyMoments {
         m.turnedAt = now - this.hold;
         continue;
       }
+      // HELD BY A FREEZE (the keeper's row O3323; the lead's ruling under LR80: "it keeps its side until
+      // the thaw"): while the rules show it frozen (Enemy.shown, `frozen` above) no rule of the turn runs
+      // for it: not its aim, not the way it is told or thrown, not the rider's side. From the first tick
+      // the ice is gone the rules below run as for every body.
+      // PICKS (the ruling names the Freeze alone): (1) a plain stun is left as it was, it turns by the
+      // rule below; to undo: `|| m.heldSince !== undefined` here. (2) A wind-up whose first step falls
+      // inside the ice has its first step, the aim's, on the first tick after it; to undo: write
+      // `windSince` before this line.
+      // PICK (the ruling names the side "it showed on the step the Freeze took hold"): the step the ice
+      // first stands turns nothing either, so the ice's first picture shows the side of the picture before
+      // it. To undo: ask `m.frozenSince !== now` beside `m.frozen`.
+      // PICK: the turn's hold is not begun anew at the thaw; a body freed may turn on that very step (it
+      // may walk on it, see the thaw above). To undo: `m.turnedAt = now` where `thawAt` is set.
+      if (m.frozen) continue;
       // The side is locked through a wind-up and its strike (TURN_LOCKED_STATES). On the wind-up's first
       // step the side is the aim's where the aim leans past the dead share, the hold not waited for
       // (aimSide); where it leans to no side that step is the last the rule below runs.
       const act = e.act;
-      if (act !== undefined && TURN_LOCKED_STATES.includes(act.state)) {
-        const first = act.state === WIND_UP && m.windSince !== act.since;
-        if (act.state === WIND_UP) m.windSince = act.since;
+      // A pose of the fight that locks as a wind-up does (TURN_LOCKED_POSES), on the fight's own body.
+      const posed = act !== undefined && fight !== null && fight.enemyId === e.id && fight.pose !== undefined && TURN_LOCKED_POSES.includes(fight.pose);
+      if (act !== undefined && (posed || TURN_LOCKED_STATES.includes(act.state))) {
+        const windUp = posed || act.state === WIND_UP;
+        const first = windUp && m.windSince !== act.since;
+        if (windUp) m.windSince = act.since;
         if (!first) continue;
-        const aimed = aimSide(act, this.deadShare);
+        const aimed = posed ? 0 : aimSide(act, this.deadShare);
         if (aimed !== 0) {
           if (aimed !== m.facing) {
             m.facing = aimed;

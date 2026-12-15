@@ -22,8 +22,21 @@ export const RIDING = 'ride';
  * nothing of a ride stands to be measured beside it. So the paused ride is taken up again (`road`) and the
  * knight falls by the check's own hand (`fall`: the fields of the rider laid to nothing), and the rules end
  * the ride by the route of a death: Defeat, over the land still held.
+ * THE ROAD TO A CHEST IS THE KNIGHT'S OWN STEP (`walk`; the lead's lb294 of Dec 14, 2026, 7:08 AM MT: "the
+ * chest is opened by the games own play through a door that stands; no new door is cut"; "The step goes in
+ * through the players input alone; the ride writes nothing of the games state"). A chest is a pickup
+ * (game-plan/GAME-PLAN-systems.md l.128) and the knight takes it at his touch, 0.40 L (`pickup_collect_radius_L`,
+ * game-plan/BALANCE-feel.md l.193). Until the enemies builder's O969 (8d451c07: "the chase ends at touch") a
+ * foe walked onto the standing knight and fell on his very spot, so its chest opened where he stood; since it
+ * a foe stands at his hurt circle and its chest lies beside him, out of his touch, and a knight who stands
+ * opens none (MEASURED, Dec 14, 2026, under Node, the window wide, LA1.1: the first chest 0.7 L from him at step
+ * 7,841; and by the check on the built page: no chest opened in 14,520 steps). So the ride steers him to a chest that
+ * lies on the field, by the input a player's stick gives (`walk.type`, on the grid of `walk.grid`: the
+ * contract's `steer` and STEER_GRID, src/sim/contract/inputs.ts), handed to the page's own door for inputs
+ * (`queueInputs`, the door of the tools' rides: tools/views.mjs, tools/playproof.mjs).
  * tests/doorways/heavy-ride.test.ts holds the Settings' three to the app's own file; end-road.test.ts walks
- * the road and the fall on the app's own core.
+ * the road and the fall on the app's own core; heavy-ride-walk.test.ts holds the walk's two to the contract's
+ * and rides the ride itself, whole, on the app's own core.
  */
 export const DOORS = Object.freeze({
   chest: 'chest',
@@ -34,6 +47,7 @@ export const DOORS = Object.freeze({
   back: 'back',
   road: Object.freeze([[PAUSE, RESUME]]),
   fall: FALL,
+  walk: Object.freeze({ type: 'steer', grid: 1000 }),
 });
 
 /**
@@ -41,7 +55,14 @@ export const DOORS = Object.freeze({
  * level with the knight kept alive (the app's own door for a check, `core.rideAt`), stepped a second of the
  * run at a time and drawn and counted at its first frame and after every `stop` seconds of live play. A hand
  * that opens (a level up, a chest, whatever the rules deal) is drawn and counted as it stands and answered by
- * its first open control, until a chest has been opened and closed and the ride goes again. Then Pause, the
+ * its first open control, until a chest has been opened and closed and the ride goes again. While a chest
+ * lies on the field unopened the knight is steered to the nearest, anew at each second of the ride, under a
+ * hand too (`walk`: the player's input alone, through `queueInputs`; the state is read, by the door the
+ * ride reads it by already, and nothing of it is written here); with none he stands, as he stood before.
+ * PICKS (lb294 (3)): he is laid at rest as soon as no chest lies unopened and untouched, so under the hand
+ * of the chest he took, and he stands where he took it; he walks to no chest after the first that was opened
+ * and closed, for the ride's first part ends there as it did. No step, count or line of the ride is turned
+ * for it: the limit stands (`far` times the app's own). Then Pause, the
  * Settings over the paused ride with each group of their rail, back, the paused ride taken up again (`road`)
  * and the knight's fall by the check's own hand (`fall`), stepped until Defeat stands (at most the app's own
  * limit of a hand, `far` times). Every screen it stands on is drawn and counted. No wait stands in it (the lead's rule of Dec
@@ -56,7 +77,7 @@ export const DOORS = Object.freeze({
  * `rest`, where given, is A MACHINE MADE SLOW (the check's flag --slow, a check of the check): so many ms
  * after every count. The check's own run gives none, and the rule above stands.
  */
-export async function heavyRide({ steps, live, level, far, stop, from, chest, pause, defeat, settings, tab, back, road, fall = [], rest = 0, oldMs }) {
+export async function heavyRide({ steps, live, level, far, stop, from, chest, pause, defeat, settings, tab, back, road, fall = [], walk, rest = 0, oldMs }) {
   const g = window.game;
   const counts = [];
   let stepped = 0;
@@ -76,6 +97,26 @@ export async function heavyRide({ steps, live, level, far, stop, from, chest, pa
     return sc.id;
   };
   const told = (more = {}) => ({ counts, stepped, ms: Math.round(performance.now() - from), ...more });
+  // The knight's steer as the ride gave it last (he begins at rest), and the giving: toward the nearest chest
+  // that lies unopened and untouched, or to rest where none lies. An input goes in only when the steer turns;
+  // its tick is 0, so the rules take it at their next step (src/app/core.ts, the queued inputs).
+  let steered = { x: 0, y: 0 };
+  const steerTo = (x, y) => {
+    if (x === steered.x && y === steered.y) return;
+    g.queueInputs([{ type: walk.type, x, y, tick: 0 }]);
+    steered = { x, y };
+  };
+  const toChest = () => {
+    const s = g.state();
+    let near = null;
+    if (s !== null) for (const c of s.field.chests) {
+      if (c.opened || c.touched) continue;
+      const dx = c.pos.x - s.rider.pos.x, dy = c.pos.y - s.rider.pos.y, d = Math.hypot(dx, dy);
+      if (near === null || d < near.d) near = { dx, dy, d };
+    }
+    if (near === null || near.d === 0) steerTo(0, 0);
+    else steerTo(Math.round(walk.grid * near.dx / near.d), Math.round(walk.grid * near.dy / near.d));
+  };
   try {
     g.openScreen('title', 'first_ride');
     await g.draw();
@@ -86,8 +127,9 @@ export async function heavyRide({ steps, live, level, far, stop, from, chest, pa
     let opened = false, seconds = 0;
     while (stepped < limit) {
       const id = g.screen().id;
+      if (live.includes(id) && opened) break;
+      toChest();
       if (live.includes(id)) {
-        if (opened) break;
         g.advance(steps);
         stepped += steps;
         seconds += 1;
@@ -103,6 +145,8 @@ export async function heavyRide({ steps, live, level, far, stop, from, chest, pa
       }
     }
     if (!opened || !live.includes(g.screen().id)) return told({ fault: `No chest was opened and closed in ${stepped} steps of the ride (on ${g.screen().id}).` });
+    // The knight at rest, whatever lies: nothing steers him through Pause, the Settings and the fall.
+    steerTo(0, 0);
     await count();
     // Pause, and the Settings over the paused ride: each group of their rail, then back to Pause.
     g.pressControl(pause);

@@ -33,6 +33,9 @@
 //   (l.542, LR63), so the bar stands as the contract says it does.
 // - The Runner that got away [the event `bossEscaped`, the frame's]: this role sets `escaped` in its bag on
 //   the tick it reaches the gate and stands; the frame takes the body out, fades its helpers and pays (l.543).
+// - A ride taken up from the store (O158; exact-rules l.125, H4; role.ts, Role.resumed): the role gives the
+//   frame its escape clock, whether it is leaving, the spills paid and the gold spilled (`resumed`), and
+//   reads them back into the bag of the fight made anew (`begin`, `budgetOf`).
 // - The solid props (GAME-PLAN-systems.md l.449, LR71: they "stop bodies (the knight, ground enemies,
 //   bosses)" and stay when a ring forms; a ring locks with props whole inside it, kit/addenda/007): the body
 //   rides round them by role.ts's footing, in its flight (fleeStep), on its way to the gate (l.542 "If its
@@ -70,13 +73,14 @@
 import { TAU } from '../../core/math';
 import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber, runnerStrongerSpill } from '../../data/index';
 import { addHazard } from '../contract/index';
-import type { AnyShape, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BarrierWhat, BossFight, BoxShape, Ctx, DamageClass, Enemy, JsonObject, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
 import { sayMoment } from './beats';
 import { rad } from './kit';
-import { angleTo, boltMark, boltTold, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, lyingOf, momentCount, noRound, ownOf, rideGoal, rideToward, samePlace, sayCaltrops, seamsOf, setOpen, spendButLying, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, boltMark, boltTold, dist, entryKeyBegins, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, lyingOf, momentCount, noRound, ownOf, rideGoal, rideToward, samePlace, sayCaltrops, seamsOf, setOpen, spendButLying, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Flight, Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
+import { committedOf, takeKept } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const RUNNER_KEY = 'runner';
@@ -578,6 +582,55 @@ export function runnerOwn(fight: BossFight): RunnerOwn {
   return ownOf<RunnerOwn>(fight, RUNNER_KEY);
 }
 
+/** The family's spilled coins (game-plan/sound/cues.tsv, coin_spill), as a Runner's entry says them: the cue's id, no measure. */
+const ENTRY_COINS = 'B430';
+
+/**
+ * The coins of a Runner's entry (the map of the shared entry sound, game-plan/sound/coverage.tsv: "<card>
+ * (<land>) with coin_spill at entry key <n>"): the family's cue, said once under the cue's own id for this
+ * body, on the first tick of the key its row names, of the entry begun on the bag's `from`. No coin is
+ * spilled by it: the coins of a fifth of its health are the role's own (`coins`). The kit says nothing on
+ * an entry key by itself: a land's signature whose card the map names calls this from its `entry`
+ * (beat.ts, BeatSeams.entry), and the cue is named here alone (the lead's ruling of Dec 4, 2026, 8:58 PM
+ * MT: a cue at one place of the folder).
+ */
+export function sayEntryCoins(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+  if (entryKeyBegins(ctx, ENTRY_COINS, state.clock.tick, runnerOwn(fight).from)) sayMoment(ctx, body, ENTRY_COINS);
+}
+
+/**
+ * O158, WHAT OF A RUNNER OUTLIVES A FIGHT MADE ANEW AT A TAKE-UP FROM THE STORE (game-plan/
+ * GAME-PLAN-exact-rules.md l.125, H4: "Preserve the saved Runner live-time budget: a running countdown
+ * continues at live play, and an already escaping Runner goes to its exit after the warning without a new
+ * attack ... prevent any repeated phase from paying a one-time grant again"): four words of the bag.
+ *  - `lived`, the escape clock (l.542): the budget. It counts on from here on the first tick of the new
+ *    fight's loop on which the body can be hit, as in any fight (`move`); through the warning and the walk
+ *    in it stands.
+ *  - `leaving`: an escaping Runner. The new fight's loop then begins with the ride for the gate (`move`:
+ *    a Runner that is leaving at its run takes `toGate` before it seeks an attack), with no attack, no
+ *    opening and no helpers (l.546 lets them loose only while it is not leaving).
+ *  - `spills` and `spilt`, the gold spill (l.545).
+ * PICK (H4 "prevent any repeated phase from paying a one-time grant again" names no grant of the Runner;
+ * l.545 "each time it loses a fifth of its health its chest spills a spray of coins" and the cap
+ * runner.trail_gold_cap are one fight's): a fifth of its health that paid its spill before the save pays
+ * none when the boss, at full health again, loses it again, and the gold of the coins the fight spilled
+ * still counts against the cap. The coins that lie stay the field's. To undo: keep neither word, and the
+ * new fight spills from its first fifth with a whole cap.
+ * PICK (H4 "not its recorded tell or old helper positions"; the row's clause 4, "none of an old helper's
+ * places is kept"; l.546 names the helpers by the escape clock's seconds, runner.helpers_at_s): whether
+ * the helpers were let loose is NOT kept. They went with the old fight, and a Runner that is not leaving
+ * and whose kept clock stands past their time lets them loose anew on the first tick of its new loop, at
+ * the rider's flanks of that tick. To undo: keep `helped` beside the four.
+ * Read back word by word: a word that is no count (a save of another making) is read as none.
+ */
+function budgetOf(kept: JsonObject | undefined): { lived: number; leaving: boolean; spills: number; spilt: number } {
+  const count = (word: string): number => {
+    const said = kept?.[word];
+    return typeof said === 'number' && Number.isFinite(said) && said > 0 ? said : 0;
+  };
+  return { lived: count('lived'), leaving: kept?.['leaving'] === true, spills: count('spills'), spilt: count('spilt') };
+}
+
 /**
  * The attacks of a loop, in order (l.550; the stronger form's Cart Fishtail "after Knife Flick", l.587).
  * PICK (l.550 writes a rest between every two attacks and l.587 names none for the slotted card): the land's
@@ -792,10 +845,18 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const liveAt = tell(state, ctx, own, 'caltrop', tellS);
     const endAt = liveAt + Math.max(1, ctx.ticks(seams?.patchLifeS?.(state, ctx, fight) ?? c.lifeS));
     const raw = frame.raw(state, ctx, c.class);
+    // The word of each caltrop's footprint is its maker's to write (the keeper's row O1467; the contract's
+    // types.ts, DANGER_MARK_KINDS, 'patch': "lingering ground, printed as a disc"): the ring itself, a thing of
+    // the mark's own, from the tick its tell begins. The marks' painter paints a patch only where the word
+    // stands; without it the caltrops were the generic live circle.
     const patches = marks.map((shape) =>
-      addHazard(state, { ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape, liveAt, endAt, once: false, raw, own: {} }),
+      addHazard(state, {
+        ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape, liveAt, endAt, once: false, raw, own: {},
+        mark: { kind: 'patch', shape: { ...shape }, from: state.clock.tick },
+      }),
     );
-    // The patches of one spill are lingering ground on one shared clock (l.158).
+    // The patches of one spill are lingering ground on one shared clock (l.158): one cast, which the scene
+    // hands a painter together (Hazard.group).
     lingering(ctx, patches);
     own.hazards = patches.map((h) => h.id);
   }
@@ -1467,6 +1528,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     },
 
     begin(state, ctx, fight, body) {
+      // O158: what a take-up from the store kept of the fight before this one, read once (`budgetOf`).
+      const kept = budgetOf(takeKept(fight, RUNNER_KEY));
       layOwn<RunnerOwn>(fight, RUNNER_KEY, {
         phase: 'start',
         attack: '',
@@ -1488,15 +1551,15 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         turn: 1,
         wall: false,
         round: noRound(),
-        lived: 0,
-        leaving: false,
+        lived: kept.lived,
+        leaving: kept.leaving,
         gate: null,
         escaped: false,
         sinceBurst: 0,
         burstLeft: 0,
         helped: false,
-        spills: 0,
-        spilt: 0,
+        spills: kept.spills,
+        spilt: kept.spilt,
         shied: false,
         resume: 0,
         solids: [],
@@ -1562,8 +1625,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
           loose(state, ctx, fight, body);
         }
         // A Freeze holds its run, its rest, its recovery and its opening, and no tell and no strike (LR67).
-        const part = own.inter?.part;
-        if (own.phase !== 'start' && held(state, fight, body, own, own.phase === 'tell' || own.phase === 'strike' || part === 'tell' || part === 'strike')) return;
+        if (own.phase !== 'start' && held(state, fight, body, own, committedOf(own))) return;
         if (own.phase === 'beat') bt.step(state, ctx, fight, body);
         else if (own.phase !== 'run' && own.phase !== 'gate' && tick >= own.until) next(state, ctx, fight, body);
         // "When it runs out, the Runner finishes the attack under way and starts no other" (l.542).
@@ -1638,6 +1700,16 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
      */
     died(state, ctx, fight) {
       lowerWall(state, ctx, runnerOwn(fight));
+    },
+
+    /**
+     * O158, a ride taken up from the store in a fight under way (Role.resumed, role.ts): the Runner gives
+     * back its budget (`budgetOf`), under its own key of the frame's `kept`. Its wall is lowered with every
+     * solid of the boss before this is asked (`stamped`, lowerRaised); the bag is the frame's to drop.
+     */
+    resumed(_state, _ctx, fight) {
+      const own = runnerOwn(fight);
+      return { [RUNNER_KEY]: { lived: own.lived, leaving: own.leaving, spills: own.spills, spilt: own.spilt } };
     },
 
     /** The body is shut while a beat holds it under (Role.shut, role.ts; beat.ts): no tick of a status pays. */

@@ -54,7 +54,8 @@ const TICKS = 4 * hz;
 const body = (state: State, id: number, form: State['enemies'][number]['form']) => {
   // On screen, a quarter of the view's width from its middle.
   const at = { x: state.view.x + state.view.w / 4, y: state.view.y };
-  state.enemies.push({ ...({} as State['enemies'][number]), id, owner: 'enemies', form, pos: { ...at }, prev: { ...at }, radius: 0, contact: false, gone: false });
+  // With the two bags every body carries (Enemy.status, Enemy.ai): the ride asks the rules for the births promised while an event's body lives (capKindAt).
+  state.enemies.push({ ...({} as State['enemies'][number]), id, owner: 'enemies', form, pos: { ...at }, prev: { ...at }, radius: 0, contact: false, gone: false, status: {}, ai: {} });
 };
 const script = (more: Partial<DoubleScript> = {}): DoubleScript => ({
   ticks: TICKS,

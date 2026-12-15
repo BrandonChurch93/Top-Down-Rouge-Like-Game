@@ -1,0 +1,596 @@
+{
+ "window": "wide",
+ "main": "c8fa7029d88c70e47457b27133c6221084672c38",
+ "cure": "73898cce0c34734d0626cfb5dfbaf3698b714298",
+ "itsParent": "8d0de23bb995576609e89adfd06b9f76b239b541",
+ "painterBlobs": {
+  "before": "7f33102d4703737c580670a894180de45c9de167",
+  "after": "17d0c087a3ce7df41ecbf0a0d08d763bd9e69fe0"
+ },
+ "before": {
+  "painterOf": "026250121ca7508be97fa02b92300b7002c0577e",
+  "trial": null,
+  "painterBlob": "7f33102d4703737c580670a894180de45c9de167",
+  "treeOf": "026250121ca7508be97fa02b92300b7002c0577e",
+  "trackedFilesChanged": [],
+  "made": "Dec 12, 2026, 5:27 PM MT",
+  "window": "wide",
+  "healMuted": false,
+  "riderHidden": false,
+  "ticks": [
+   4760,
+   4761,
+   4762,
+   4763,
+   4764,
+   4765,
+   4766,
+   4767,
+   4768,
+   4769,
+   4770,
+   4771,
+   4772,
+   4773,
+   4774,
+   4775,
+   4776,
+   4777,
+   4778,
+   4779,
+   4780,
+   4781
+  ],
+  "freeMB": {
+   "before": 2017,
+   "lowest": 1796,
+   "after": 1792
+  }
+ },
+ "after": {
+  "painterOf": "73898cce0c34734d0626cfb5dfbaf3698b714298",
+  "trial": null,
+  "painterBlob": "17d0c087a3ce7df41ecbf0a0d08d763bd9e69fe0",
+  "treeOf": "73898cce0c34734d0626cfb5dfbaf3698b714298",
+  "trackedFilesChanged": [],
+  "made": "Dec 12, 2026, 8:43 PM MT",
+  "window": "wide",
+  "healMuted": false,
+  "riderHidden": false,
+  "ticks": [
+   4760,
+   4761,
+   4762,
+   4763,
+   4764,
+   4765,
+   4766,
+   4767,
+   4768,
+   4769,
+   4770,
+   4771,
+   4772,
+   4773,
+   4774,
+   4775,
+   4776,
+   4777,
+   4778,
+   4779,
+   4780,
+   4781
+  ],
+  "freeMB": {
+   "before": 2424,
+   "lowest": 2197,
+   "after": 2199
+  }
+ },
+ "withTheHealMuted": {
+  "painterOf": "caea118495734be57adcfb759d19d8949b953f9b",
+  "trial": null,
+  "painterBlob": "c99256b2eb6a4a2fc8b74c1b7e43d7ed686c5303",
+  "treeOf": "caea118495734be57adcfb759d19d8949b953f9b",
+  "trackedFilesChanged": [],
+  "made": "Dec 12, 2026, 3:40 PM MT",
+  "window": "wide",
+  "healMuted": true,
+  "ticks": [
+   4760,
+   4761,
+   4762,
+   4763,
+   4764,
+   4765,
+   4766,
+   4767,
+   4768,
+   4769,
+   4770,
+   4771,
+   4772,
+   4773,
+   4774,
+   4775,
+   4776,
+   4777,
+   4778,
+   4779,
+   4780,
+   4781
+  ],
+  "freeMB": {
+   "before": 2264,
+   "lowest": 2037,
+   "after": 2039
+  }
+ },
+ "seed": 20261202,
+ "firstTickOfTheHeal": 4761,
+ "lastTickOfTheHeal": 4780,
+ "ticksEqualPixelForPixelInTheThree": [
+  4760,
+  4781
+ ],
+ "ticksAtWhichBeforeAndAfterDiffer": [
+  4761,
+  4762,
+  4763,
+  4764,
+  4765,
+  4766,
+  4767,
+  4768,
+  4769,
+  4770
+ ],
+ "ticksOfTheRunAtWhichTheyAreEqual": [
+  4771,
+  4772,
+  4773,
+  4774,
+  4775,
+  4776,
+  4777,
+  4778,
+  4779,
+  4780
+ ],
+ "theLargestBoxOfOneTicksDifferencePxWanted": 64,
+ "theShareOfBeforesPixelsOnTheFirstTickWantedUnder": 0.5,
+ "theShareMeasured": 0.3852,
+ "closeCutAboutHisPlacePx": [
+  57,
+  62,
+  97,
+  10
+ ],
+ "ticks": [
+  {
+   "tick": 4761,
+   "pxThatDifferBeforeAndAfter": 1230,
+   "healPx": {
+    "before": 1241,
+    "after": 478
+   },
+   "healBoxPx": {
+    "before": [
+     42,
+     40
+    ],
+    "after": [
+     23,
+     29
+    ]
+   },
+   "boxOfWhatDiffersPx": [
+    922,
+    556,
+    42,
+    40
+   ]
+  },
+  {
+   "tick": 4762,
+   "pxThatDifferBeforeAndAfter": 1238,
+   "healPx": {
+    "before": 1242,
+    "after": 570
+   },
+   "healBoxPx": {
+    "before": [
+     42,
+     41
+    ],
+    "after": [
+     27,
+     29
+    ]
+   },
+   "boxOfWhatDiffersPx": [
+    922,
+    553,
+    42,
+    41
+   ]
+  },
+  {
+   "tick": 4763,
+   "pxThatDifferBeforeAndAfter": 1234,
+   "healPx": {
+    "before": 1522,
+    "after": 1052
+   },
+   "healBoxPx": {
+    "before": [
+     78,
+     41
+    ],
+    "after": [
+     74,
+     32
+    ]
+   },
+   "boxOfWhatDiffersPx": [
+    922,
+    550,
+    42,
+    41
+   ]
+  },
+  {
+   "tick": 4764,
+   "pxThatDifferBeforeAndAfter": 1218,
+   "healPx": {
+    "before": 1613,
+    "after": 1476
+   },
+   "healBoxPx": {
+    "before": [
+     78,
+     41
+    ],
+    "after": [
+     77,
+     39
+    ]
+   },
+   "boxOfWhatDiffersPx": [
+    922,
+    548,
+    42,
+    41
+   ]
+  },
+  {
+   "tick": 4765,
+   "pxThatDifferBeforeAndAfter": 1248,
+   "healPx": {
+    "before": 2721,
+    "after": 2095
+   },
+   "healBoxPx": {
+    "before": [
+     87,
+     44
+    ],
+    "after": [
+     84,
+     41
+    ]
+   },
+   "boxOfWhatDiffersPx": [
+    961,
+    543,
+    42,
+    40
+   ]
+  },
+  {
+   "tick": 4766,
+   "pxThatDifferBeforeAndAfter": 1230,
+   "healPx": {
+    "before": 2699,
+    "after": 2332
+   },
+   "healBoxPx": {
+    "before": [
+     86,
+     45
+    ],
+    "after": [
+     83,
+     42
+    ]
+   },
+   "boxOfWhatDiffersPx": [
+    961,
+    540,
+    42,
+    41
+   ]
+  },
+  {
+   "tick": 4767,
+   "pxThatDifferBeforeAndAfter": 1215,
+   "healPx": {
+    "before": 2872,
+    "after": 2693
+   },
+   "healBoxPx": {
+    "before": [
+     87,
+     55
+    ],
+    "after": [
+     85,
+     55
+    ]
+   },
+   "boxOfWhatDiffersPx": [
+    961,
+    538,
+    42,
+    41
+   ]
+  },
+  {
+   "tick": 4768,
+   "pxThatDifferBeforeAndAfter": 1252,
+   "healPx": {
+    "before": 3232,
+    "after": 3081
+   },
+   "healBoxPx": {
+    "before": [
+     99,
+     55
+    ],
+    "after": [
+     99,
+     53
+    ]
+   },
+   "boxOfWhatDiffersPx": [
+    936,
+    532,
+    42,
+    41
+   ]
+  },
+  {
+   "tick": 4769,
+   "pxThatDifferBeforeAndAfter": 1228,
+   "healPx": {
+    "before": 3178,
+    "after": 3066
+   },
+   "healBoxPx": {
+    "before": [
+     98,
+     53
+    ],
+    "after": [
+     98,
+     52
+    ]
+   },
+   "boxOfWhatDiffersPx": [
+    936,
+    530,
+    42,
+    41
+   ]
+  },
+  {
+   "tick": 4770,
+   "pxThatDifferBeforeAndAfter": 1221,
+   "healPx": {
+    "before": 3220,
+    "after": 3147
+   },
+   "healBoxPx": {
+    "before": [
+     99,
+     54
+    ],
+    "after": [
+     99,
+     53
+    ]
+   },
+   "boxOfWhatDiffersPx": [
+    936,
+    527,
+    42,
+    41
+   ]
+  },
+  {
+   "tick": 4771,
+   "pxThatDifferBeforeAndAfter": 0,
+   "healPx": {
+    "before": 3224,
+    "after": 3224
+   },
+   "healBoxPx": {
+    "before": [
+     98,
+     55
+    ],
+    "after": [
+     98,
+     55
+    ]
+   }
+  },
+  {
+   "tick": 4772,
+   "pxThatDifferBeforeAndAfter": 0,
+   "healPx": {
+    "before": 3174,
+    "after": 3174
+   },
+   "healBoxPx": {
+    "before": [
+     99,
+     56
+    ],
+    "after": [
+     99,
+     56
+    ]
+   }
+  },
+  {
+   "tick": 4773,
+   "pxThatDifferBeforeAndAfter": 0,
+   "healPx": {
+    "before": 2828,
+    "after": 2828
+   },
+   "healBoxPx": {
+    "before": [
+     99,
+     49
+    ],
+    "after": [
+     99,
+     49
+    ]
+   }
+  },
+  {
+   "tick": 4774,
+   "pxThatDifferBeforeAndAfter": 0,
+   "healPx": {
+    "before": 2771,
+    "after": 2771
+   },
+   "healBoxPx": {
+    "before": [
+     98,
+     49
+    ],
+    "after": [
+     98,
+     49
+    ]
+   }
+  },
+  {
+   "tick": 4775,
+   "pxThatDifferBeforeAndAfter": 0,
+   "healPx": {
+    "before": 2601,
+    "after": 2601
+   },
+   "healBoxPx": {
+    "before": [
+     98,
+     50
+    ],
+    "after": [
+     98,
+     50
+    ]
+   }
+  },
+  {
+   "tick": 4776,
+   "pxThatDifferBeforeAndAfter": 0,
+   "healPx": {
+    "before": 1845,
+    "after": 1845
+   },
+   "healBoxPx": {
+    "before": [
+     82,
+     42
+    ],
+    "after": [
+     82,
+     42
+    ]
+   }
+  },
+  {
+   "tick": 4777,
+   "pxThatDifferBeforeAndAfter": 0,
+   "healPx": {
+    "before": 1728,
+    "after": 1728
+   },
+   "healBoxPx": {
+    "before": [
+     82,
+     40
+    ],
+    "after": [
+     82,
+     40
+    ]
+   }
+  },
+  {
+   "tick": 4778,
+   "pxThatDifferBeforeAndAfter": 0,
+   "healPx": {
+    "before": 1380,
+    "after": 1380
+   },
+   "healBoxPx": {
+    "before": [
+     81,
+     40
+    ],
+    "after": [
+     81,
+     40
+    ]
+   }
+  },
+  {
+   "tick": 4779,
+   "pxThatDifferBeforeAndAfter": 0,
+   "healPx": {
+    "before": 381,
+    "after": 381
+   },
+   "healBoxPx": {
+    "before": [
+     47,
+     24
+    ],
+    "after": [
+     47,
+     24
+    ]
+   }
+  },
+  {
+   "tick": 4780,
+   "pxThatDifferBeforeAndAfter": 0,
+   "healPx": {
+    "before": 157,
+    "after": 157
+   },
+   "healBoxPx": {
+    "before": [
+     15,
+     15
+    ],
+    "after": [
+     15,
+     15
+    ]
+   }
+  }
+ ],
+ "leaf": {
+  "file": "Dusk Knight - A glint of a heal grows in, every tick of one heal, BEFORE and AFTER, Borderland Keep level 1 from tick 4761, the computer, the painters of 8d0de23b and 73898cce - main c8fa7029 - 3110x1446.jpg",
+  "bytes": 2305930
+ },
+ "faults": "(1) FLICKER OR POP: the growing lasts three to four ticks of this ride, a fifteenth of a second or so; on the stills the first glint is plainly small on ticks 1 and 2 and near whole on tick 4, but at speed a fresh eye may still call it a pop, only a softer one. This leaf is no film and does not settle it. (2) THE SECOND AND THE THIRD GLINT ARE NOT UNDER HALF WHERE THEY ARE FIRST SEEN (ticks 5 and 8): their births fall between two ticks of this ride, so their first drawn picture is already part grown (read in scratch on the stills, not by this sheet's script: the second about three quarters of its whole width). They still grow for two ticks more. The row's own fault, the first glint on the heal's first tick, is the one measured above. (3) ONE THING READS AS ANOTHER: on its first tick the small glint is hardly larger than a mote and may be taken for one; a standing clause of the painter's tests holds it larger than a mote, by little. (4) PARTS PASS THROUGH EACH OTHER: a whole glint still lies over the knight's breastplate and the caparison's painting for some ticks (the keeper's row O2840), before and after alike; not of this cure. (5) NOT SEEN HERE: the iPad and the two phones; Reduce Motion (a test holds that nothing grows there; no still of it); a heal in a crowd; a heal on a pale floor. No approved picture of a heal in motion is known to me, so \"does not match the approved picture\" is not judged. MY PICK: the cure stands as a working look: growFrom 0.48 and grow 0.3 by even steps, between the two bounds its tests hold (under half at its birth; never smaller than a mote)."
+}

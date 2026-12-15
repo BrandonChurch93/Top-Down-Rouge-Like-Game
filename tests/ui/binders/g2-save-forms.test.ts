@@ -43,8 +43,15 @@ const SHOWN = 12;
 const FILES = carried(SCREEN);
 const TROUBLES = [undefined, ...BANNERS] as const;
 /** Every way the save stands. */
-const WAYS: SaveStands[] = [true, false].flatMap((kept) => TROUBLES.flatMap((trouble) => [false, true].map((copied) => ({ kept, ...(trouble === undefined ? {} : { trouble }), copied }))));
-const told = (way: SaveStands): string => `${way.kept ? 'a ride kept' : 'no ride kept'}, ${way.trouble ?? 'no trouble'}${way.copied ? ', the code copied' : ''}`;
+/**
+ * Every way the save stands: outside a run, each of a ride kept or none under each trouble or none, the code
+ * copied or not; and OVER A PAUSED RIDE (floor reader 3's failing test of Dec 10, 2026,
+ * tests/app/export-tip-over-pause.test.ts: Export copied there and said nothing), the code copied or not.
+ */
+const OUTSIDE: SaveStands[] = [true, false].flatMap((kept) => TROUBLES.flatMap((trouble) => [false, true].map((copied) => ({ kept, ...(trouble === undefined ? {} : { trouble }), copied }))));
+const PAUSED: SaveStands[] = [false, true].map((copied) => ({ kept: true, copied, paused: true }));
+const WAYS: SaveStands[] = [...OUTSIDE, ...PAUSED];
+const told = (way: SaveStands): string => `${way.paused === true ? 'over a paused ride' : `${way.kept ? 'a ride kept' : 'no ride kept'}, ${way.trouble ?? 'no trouble'}`}${way.copied ? ', the code copied' : ''}`;
 const WINDOWS = FAMILIES.flatMap((family) => TEXT_SIZES.map((size) => ({ family, size })));
 const heldIn = (family: string, size: string): string[] => FILES.filter((c) => c.family === family && c.size === size).map((c) => c.moment);
 const fileOf = (moment: string | null, family: string, size: string): LayoutFile | null => FILES.find((c) => c.moment === moment && c.family === family && c.size === size)?.file ?? null;
@@ -58,12 +65,19 @@ const NONE = [].length;
  * then moved by Export's own `reach`). The faults a player would see, and how far the tip's foot stands over
  * Export's top, in whole pixels.
  */
-function afterPress(of: Carried, tipKeys: string[]): { faults: string[]; gap: number | null } {
+function afterPress(of: Carried, tipKeys: string[], composed = false): { faults: string[]; gap: number | null } {
   const elements = boundOf(bind, SCREEN, of, viewOf({}));
   const all = [...each(elements)];
   const button = all.find((el) => el.text_key === EXPORT);
   const tip = all.find((el) => (el.children ?? []).some((child) => child.text_key !== undefined && tipKeys.includes(child.text_key)));
   if (button === undefined || tip === undefined) return { faults: ['no tip or no Export'], gap: null };
+  if (composed) {
+    // The tip where the file itself lays it, whatever a binder did with it (it moves none: tests/ui/binders/g2-tip-clear.test.ts).
+    const its = of.file.elements.find((el) => el.name === tip.name);
+    if (its === undefined) return { faults: ['the tip is not the file\'s own'], gap: null };
+    tip.box = structuredClone(its.box);
+    for (const [i, child] of (tip.children ?? []).entries()) child.box = structuredClone(its.children![i]!.box);
+  }
   const parts = (tip.children ?? []).flatMap((child) => (child.part === undefined ? [] : [child.part]));
   const first = composedOf(of.file, elements).controls.find((c) => c.name === button.name);
   if (first === undefined) return { faults: ['Export is no control'], gap: null };
@@ -88,7 +102,7 @@ describe('the Save group of the Settings has a composed form for every way the s
       for (const way of WAYS) if (saveForm(way, held) === null) none.push(`${family}${size}: ${told(way)} (${saveFormName(way)})`);
     }
     expect(none.slice(0, SHOWN), `${none.length} ways with no form`).toEqual([]);
-    const shown = (way: SaveStands): string => JSON.stringify([way.kept, way.trouble ?? null, tipStands(way)]);
+    const shown = (way: SaveStands): string => JSON.stringify([way.kept, way.trouble ?? null, tipStands(way), way.paused === true]);
     expect(new Set(WAYS.map(saveFormName)).size).toBe(new Set(WAYS.map(shown)).size);
     expect(saveFormName(alone({}))).toBe(PLAIN);
   }, G2_READS_FILES_MS);
@@ -105,7 +119,7 @@ describe('the Save group of the Settings has a composed form for every way the s
         const form = fileOf(saveForm(way, held), family, size);
         if (form === null) { faults.push(`${family}${size}: ${told(way)}: no form`); continue; }
         // The single things of this way, each as the planning composed it alone.
-        const singles: SaveStands[] = [...(way.kept ? [] : [alone({ kept: false })]), ...(way.trouble === undefined ? [] : [alone({ trouble: way.trouble })]), ...(tipStands(way) ? [alone({ copied: true })] : [])];
+        const singles: SaveStands[] = [...(way.kept ? [] : [alone({ kept: false })]), ...(way.trouble === undefined ? [] : [alone({ trouble: way.trouble })]), ...(way.paused === true ? [alone({ paused: true })] : []), ...(tipStands(way) ? [alone({ copied: true })] : [])];
         const want = new Set(base);
         for (const single of singles) {
           const its = keysOf(fileOf(saveForm(single, held), family, size)!);
@@ -147,7 +161,9 @@ describe('the Save group of the Settings has a composed form for every way the s
     expect(tips).toBeGreaterThan(0);
   }, G2_READS_FILES_MS);
 
-  it('THE TIP STANDS OVER EXPORT IN THE PAGE AS IT IS: the list begun at its top and brought to Export by the page\'s own least move, the tip lies on no control but Export, Export is whole in the window, and the tip stands over it as in the planning\'s own form', () => {
+  // "As in the planning's own form" is said of the tip as each file is COMPOSED. The binder moves no tip (row O2999
+  // as the lead ruled it; tests/ui/binders/g2-tip-clear.test.ts): bound, it stands where it is composed.
+  it('THE TIP STANDS OVER EXPORT IN THE PAGE AS IT IS: the list begun at its top and brought to Export by the page\'s own least move, the tip lies on no control but Export, Export is whole in the window, the tip is composed over it as in the planning\'s own form, and bound it stands where it is composed', () => {
     const faults: string[] = [];
     let seen = NONE;
     for (const { family, size } of WINDOWS) {
@@ -155,19 +171,40 @@ describe('the Save group of the Settings has a composed form for every way the s
       const base = keysOf(fileOf(saveForm(alone({}), held), family, size)!);
       const tipKeys = less(keysOf(fileOf(saveForm(alone({ copied: true }), held), family, size)!), base);
       // The planning's own form with the tip: a ride kept, no trouble, the code copied.
-      const plan = afterPress(carriedOf(saveForm(alone({ copied: true }), held), family, size)!, tipKeys);
-      for (const fault of plan.faults) faults.push(`${family}${size}: the planning's own form: ${fault}`);
+      const planned = carriedOf(saveForm(alone({ copied: true }), held), family, size)!;
+      const plan = afterPress(planned, tipKeys, true);
+      for (const fault of afterPress(planned, tipKeys).faults) faults.push(`${family}${size}: the planning's own form: ${fault}`);
       for (const way of WAYS.filter(tipStands)) {
         const of = carriedOf(saveForm(way, held), family, size);
         if (of === null) { faults.push(`${family}${size}: ${told(way)}: no form`); continue; }
         const found = afterPress(of, tipKeys);
         for (const fault of found.faults) faults.push(`${family}${size}: ${told(way)}: ${fault}`);
-        if (found.gap !== plan.gap) faults.push(`${family}${size}: ${told(way)}: the tip stands ${found.gap} px over Export, ${plan.gap} in the planning's own form`);
+        const made = afterPress(of, tipKeys, true);
+        if (made.gap !== plan.gap) faults.push(`${family}${size}: ${told(way)}: the tip is composed ${made.gap} px over Export, ${plan.gap} in the planning's own form`);
+        if (found.gap === null || made.gap === null || found.gap !== made.gap) faults.push(`${family}${size}: ${told(way)}: bound, the tip stands ${found.gap} px over Export, not the ${made.gap} it is composed at`);
         seen += 1;
       }
     }
     expect(faults.slice(NONE, SHOWN), `${faults.length} faults`).toEqual([]);
     expect(seen).toBe(WINDOWS.length * WAYS.filter(tipStands).length);
+  }, G2_READS_FILES_MS);
+
+  it('OVER A PAUSED RIDE THE FORM WITH THE TIP IS THE PAUSED GROUP\'S OWN: as the page binds them, every control takes a press in the one exactly where it does in the other, Export in both, and some control is dead in both', () => {
+    const faults: string[] = [];
+    let seen = NONE;
+    for (const { family, size } of WINDOWS) {
+      const held = heldIn(family, size);
+      const [before, after] = PAUSED.map((way) => carriedOf(saveForm(way, held), family, size));
+      if (before === null || before === undefined || after === null || after === undefined) { faults.push(`${family}${size}: no form of the paused group, or none with the tip`); continue; }
+      const controls = (of: Carried): Map<string, boolean> => new Map(composedOf(of.file, boundOf(bind, SCREEN, of, viewOf({}))).controls.map((c) => [c.id, c.enabled]));
+      const [was, now] = [controls(before), controls(after)];
+      if (JSON.stringify([...was].sort()) !== JSON.stringify([...now].sort())) faults.push(`${family}${size}: the controls differ: ${JSON.stringify([...was].filter(([id, on]) => now.get(id) !== on))}`);
+      if (now.get(EXPORT) !== true) faults.push(`${family}${size}: Export takes no press in the form with the tip`);
+      if (![...now.values()].includes(false)) faults.push(`${family}${size}: no control is dead in the form with the tip`);
+      seen += 1;
+    }
+    expect(faults.slice(NONE, SHOWN), `${faults.length} faults`).toEqual([]);
+    expect(seen).toBe(WINDOWS.length);
   }, G2_READS_FILES_MS);
 
   it('A FORM THE BUILD COMPOSED IS NAMED SO: its moment ends as the build\'s moments end, and the carry\'s list names every file of it not approved', () => {

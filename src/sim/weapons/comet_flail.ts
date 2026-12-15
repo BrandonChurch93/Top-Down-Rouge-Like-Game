@@ -18,9 +18,13 @@ import { flailStep, swing } from './spiked_flail';
 function tick(f: Fire): void {
   const period = row(f, 'period_s');
   // PICK (WPN l.1136, "keeps from the Flail: Rot"): the fusion's row sets no Rot time; it is the Flail's at
-  // its last rank, with the ordinary Rot bonus.
+  // its last rank, with the ordinary Rot bonus. To undo: what `rotS` reads.
   const rotS = nums('w_flail_rot_s').at(-1)!;
-  swing(f, period, 1, radial(f, row(f, 'chain_L')), sized(f, row(f, 'comet_radius_L')), row(f, 'comet_damage'), (e, basis) => {
+  // PICK (game-plan/BALANCE-weapons.md l.1136, "Keeps from the Flail: one ball on a 2.1 L chain"): the
+  // fusion's row sets no count of balls; it is the Flail's at its last rank, read by name (w_flail_balls),
+  // as the Rot time above. Held by tests/sim/weapons/comet_flail_balls.test.ts. To undo: what `balls` reads.
+  const balls = nums('w_flail_balls').at(-1)!;
+  swing(f, period, balls, radial(f, row(f, 'chain_L')), sized(f, row(f, 'comet_radius_L')), row(f, 'comet_damage'), (e, basis) => {
     addBurn(f, e, basis);
     addRot(f, e, rotS);
   });
@@ -31,7 +35,7 @@ function tick(f: Fire): void {
   if (turned >= TURN) {
     turned -= TURN;
     // PICK (WPN l.1137): with no group in reach the circle's fireball is not hurled and not kept for later;
-    // the ball flies as the Fireball's does (its wind-up and lob), and the spot is chosen as it is hurled.
+    // the ball flies as the Fireball's does (its wind-up and lob), and the spot is chosen as it is hurled. To undo: keep the ball where `spot` is none; NO CURE on the line below (row O2160; the lead's wb154 (3), Dec 13, 2026).
     const spot = densestSpot(f, radius);
     if (spot) {
       // The beat `fire` (game-plan/SOUND.md l.353, "each full circle it hurls one fireball at the densest group").

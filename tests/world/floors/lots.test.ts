@@ -70,9 +70,10 @@ describe('the paving lies as lots of its groups\' pieces', () => {
         }
       }
       expect(reached.size, `${lot.group} ${lot.pieces.join(',')} hangs together`).toBe(lot.pieces.length);
-      // a whole group is its own one picture, as before; a part of one is its pieces' pictures
+      // a whole group is its own one picture, as before; a part of one is its pieces' pictures, then the picture of each
+      // joint of the group whose two pieces the lot holds, in the group's order, and of no other (pieces.py, A SHORT FACE; O2869)
       if (lot.pieces.length === group.pieces.length) expect(lot.parts.map((p) => p.frame)).toEqual([lot.group]);
-      else expect(lot.parts.map((p) => p.frame)).toEqual(lot.pieces.map((i) => group.pieces[i]!.frame));
+      else expect(lot.parts.map((p) => p.frame)).toEqual([...lot.pieces.map((i) => group.pieces[i]!.frame), ...(group.joints as readonly { frame: string; of: readonly number[] }[]).filter((j) => j.of.every((i) => lot.pieces.includes(i))).map((j) => j.frame)]);
     }
     // no lot stands twice in the row
     expect(new Set(LOTS.map((l) => `${l.group} ${l.pieces.join(',')}`)).size).toBe(LOTS.length);

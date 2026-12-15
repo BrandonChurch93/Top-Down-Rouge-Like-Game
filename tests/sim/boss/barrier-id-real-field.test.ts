@@ -10,16 +10,16 @@
 //     (LA7-gloaming-glade.md l.53), and none stands after its death;
 //   - LA8 Loose Drum: the knight who rides into the drum's side pushes it and it rolls
 //     (LA8-gilded-barrows.md l.57), and a drum that lies leaves the field with the Titan;
-//   - LA2 Thorn Stakes: the stakes sink with the Huntmistress (l.161);
+//   - LA2 Thorn Stakes: the stakes are cleared with the Huntmistress (l.161);
 //   - LA4 Sun-Mirror Flank: a shot is bent on a mirror's gold face (LA4-scorched-wastes.md l.70), and the
-//     mirrors sink with the Sun-Archer.
+//     mirrors are cleared with the Sun-Archer.
 // The knight is kept alive (his health is written full on every step) and the boss is felled through the
 // boss module's own door of a hit (BossModule.damage), by a hit no weapon dealt: the fight's length is not
 // what is proven here. No number of the game is typed: the fights are found in the data by role and land.
 //
 // WHAT WAS NAMED NOT DONE AT THAT CURE (the keeper's row O1986; written Dec 9, 2026), in the same loop and
 // on the same field:
-//   - a Rise again of the Huntmistress with her stakes standing: they sink on the rise (ENEMIES-bosses.md
+//   - a Rise again of the Huntmistress with her stakes standing: they are cleared on the rise (ENEMIES-bosses.md
 //     l.196; marksman-la2.ts, `ended`), and of the Colossus with the disk: the disk is left to its time
 //     (breaker-la3.ts, `rose`, its PICK on LR34). The knight's fall is the test's own: his health is written
 //     to nothing once, with the Revive bought, and the bed's rider answers the prompt with a rise: the
@@ -246,7 +246,7 @@ describe('the sign of a barrier\'s id on the real field: what a signature raised
     expect(seen.leftAtDeath).toBe(0);
   });
 
-  it('LA2 Thorn Stakes: the stakes sink with the Huntmistress; a player would see no stake stand on in the ring after her death', () => {
+  it('LA2 Thorn Stakes: the stakes are cleared with the Huntmistress; a player would see no stake stand on in the ring after her death', () => {
     const seen = ride('Marksman', 2, { fellAfter: { raised: 1, steps: 1 } });
     console.log(`BARRIER IDS, LA2 Thorn Stakes, ${seen.where}: raised ${JSON.stringify(seen.raised)}, felled on tick ${seen.fell}, ${seen.leftAtDeath} stood at the end of that step ${JSON.stringify(seen.left)}`);
     expect(seen.raised.length).toBe(data.number('huntmistress.stake_count'));
@@ -256,7 +256,7 @@ describe('the sign of a barrier\'s id on the real field: what a signature raised
     expect(seen.leftAtDeath).toBe(0);
   });
 
-  it('LA4 Sun-Mirror Flank: a shot is bent on a mirror, and the mirrors sink with the Sun-Archer; a player would see the reflected shot, and no mirror stand on in the level after his death', () => {
+  it('LA4 Sun-Mirror Flank: a shot is bent on a mirror, and the mirrors are cleared with the Sun-Archer; a player would see the reflected shot, and no mirror stand on in the level after his death', () => {
     // A ride of the fight: the sighting on a mirror (the third shot locked on one) is seen in it.
     let sights = 0;
     let was = false;
@@ -273,7 +273,7 @@ describe('the sign of a barrier\'s id on the real field: what a signature raised
     expect(riding.raised.length).toBe(2);
     for (const id of riding.raised) expect(id).toBeLessThan(0);
     expect(sights).toBeGreaterThan(0);
-    // And the mirrors sink with him: felled a while into the fight.
+    // And the mirrors are cleared with him: felled a while into the fight.
     const seen = ride('Marksman', 4, { fellAfter: { raised: 2, steps: A_WHILE } });
     console.log(`BARRIER IDS, LA4 Sun-Mirror Flank, ${seen.where}: raised ${JSON.stringify(seen.raised)}, felled on tick ${seen.fell}, ${seen.leftAtDeath} stood at the end of that step ${JSON.stringify(seen.left)}`);
     expect(seen.fell).toBeGreaterThan(0);
@@ -290,7 +290,7 @@ function lyingDrum(state: State, fight: BossFight): Barrier | undefined {
 }
 
 describe('a Rise again on the real field (O1986): what a signature raised it does with at the knight\'s rise what its file says, by the real field\'s ids', () => {
-  it('LA2 Thorn Stakes: the stakes stand when the knight falls and sink on his rise; a player who rises would see no stake stand on in the ring, and the Huntmistress live', () => {
+  it('LA2 Thorn Stakes: the stakes stand when the knight falls and are cleared on his rise; a player who rises would see no stake stand on in the ring, and the Huntmistress live', () => {
     const seen = ride('Marksman', 2, { fallAfter: { raised: data.number('huntmistress.stake_count'), steps: 1 }, done: (s) => s.rose >= 0 });
     console.log(`RISE AGAIN, LA2 Thorn Stakes, ${seen.where}: raised ${JSON.stringify(seen.raised)}; he fell on tick ${seen.fall} with ${seen.beforeFall.length} standing, rose on tick ${seen.rose} with ${seen.atRise.length} standing`);
     expect(seen.raised.length).toBe(data.number('huntmistress.stake_count'));
@@ -452,7 +452,7 @@ describe('the stronger forms on the real field (O1986): each of the five signatu
     expect(seen.leftAtDeath).toBe(0);
   });
 
-  it('LA2 Thorn Stakes, stronger form: the stakes sink with the Huntmistress', () => {
+  it('LA2 Thorn Stakes, stronger form: the stakes are cleared with the Huntmistress', () => {
     const seen = ride('Marksman', 2, { fellAfter: { raised: 1, steps: 1 } }, true);
     console.log(`STRONGER FORM, LA2 Thorn Stakes, ${seen.where}: raised ${JSON.stringify(seen.raised)}, felled on tick ${seen.fell}, ${seen.leftAtDeath} stood at the end of that step ${JSON.stringify(seen.left)}`);
     expect(seen.raised.length).toBe(data.number('huntmistress.stake_count'));
@@ -462,7 +462,7 @@ describe('the stronger forms on the real field (O1986): each of the five signatu
     expect(seen.leftAtDeath).toBe(0);
   });
 
-  it('LA4 Sun-Mirror Flank, stronger form: the mirrors sink with the Sun-Archer', () => {
+  it('LA4 Sun-Mirror Flank, stronger form: the mirrors are cleared with the Sun-Archer', () => {
     const seen = ride('Marksman', 4, { fellAfter: { raised: 2, steps: A_WHILE } }, true);
     console.log(`STRONGER FORM, LA4 Sun-Mirror Flank, ${seen.where}: raised ${JSON.stringify(seen.raised)}, felled on tick ${seen.fell}, ${seen.leftAtDeath} stood at the end of that step ${JSON.stringify(seen.left)}`);
     expect(seen.raised.length).toBe(2);

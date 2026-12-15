@@ -389,7 +389,7 @@ describe('Standing Stone, the strip asked of the signature\'s own seam with the 
     for (const [kind, count] of Object.entries(seen)) expect(count, kind).toBeGreaterThan([].length);
   });
 
-  it.each(BEARINGS)('the stone at a bearing of %f, one prop at a time at every place of a net over the ring: no strip where the prop lies nearer the strip\'s middle line, from the stone\'s far side to the wall, than half the strip\'s width and its own; the strip everywhere else', (bearing) => {
+  it.each(BEARINGS)('the stone at a bearing of %f, one prop at a time at every place of a net over the ring: no strip where the prop lies nearer the strip\'s middle line, from the stone\'s far side to the wall, than half the strip\'s width and its own, and reaches inside the ring\'s wall; the strip everywhere else, a prop whole outside the wall among them', (bearing) => {
     const f = boggart();
     const ring = ringOf(f);
     const st = planted(f, { x: ring.x, y: ring.y }, bearing);
@@ -402,17 +402,25 @@ describe('Standing Stone, the strip asked of the signature\'s own seam with the 
     expect(ask(f, from, knight).lee).not.toBeNull();
     const r = knightR(f);
     const NET = 24;
-    const seen = { shown: [].length, none: [].length, beside: [].length };
+    const seen = { shown: [].length, none: [].length, beside: [].length, past: [].length };
     for (let a = -NET; a <= NET; a++) {
       for (let b = -NET; b <= NET; b++) {
         const prop = { x: ring.x + (a * ring.r) / NET + NEAR, y: ring.y + (b * ring.r) / NET - NEAR };
         const gap = fromStretch(prop, begin, end) - halfL(f) - r;
         if (Math.abs(gap) < hairOf(f)) continue;
+        // The strip ends at the ring's wall (l.53, "clear to the ring wall"): a prop that stands whole outside
+        // the wall is in no strip's way, though it lies as near the far end of the middle line as the strip is
+        // wide (the keeper's row O1137; breaker-la7-strip-past-wall.test.ts). The corners of the net lie there.
+        const out = far(prop, ring) - r - ring.r;
+        if (Math.abs(out) < hairOf(f)) continue;
+        const clear = gap > [].length || out > [].length;
         f.state.field.solids = [{ id: st.id + 1, class: 'small', shape: solidCircle(prop.x, prop.y, r) }];
         const got = ask(f, from, knight).lee !== null;
-        expect(got, `a prop at ${a} ${b} of the net, ${gap} clear of the strip`).toBe(gap > [].length);
-        if (gap < [].length) seen.none++;
+        expect(got, `a prop at ${a} ${b} of the net, ${gap} clear of the strip, ${out} outside the wall`).toBe(clear);
+        if (!clear) seen.none++;
         else seen.shown++;
+        // Past the wall and within the strip's width of the far end of its line: the place the rule above turned.
+        if (gap < [].length && out > [].length) seen.past++;
         // Beside the line between the Boggart and the stone's far side, as near it as the strip is wide: no part of the strip.
         if (gap > [].length && fromStretch(prop, from, begin) < halfL(f)) seen.beside++;
       }

@@ -12,6 +12,7 @@ import { momentOf as foundBanner } from './binders/found_banner';
 import { momentOf as fusionReveal } from './binders/fusion';
 import { momentOf as landRule } from './binders/land_rules';
 import { momentOf as postRevive } from './binders/post_revive';
+import { ringMoment } from './binders/results';
 import { momentOf as revivePrompt } from './binders/revive_prompt';
 import { lessonNow } from './binders/teach_captions';
 import type { ChestShowShares } from './chest-show-look';
@@ -246,7 +247,7 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
     // stands as it stood, with the boss's bar where a boss stands.
     if (run.end.route === 'death' && (ui.deathMomentLeft ?? 0) > 0) return bossStands(state) ? at('boss_bar', standingBar(state)) : at('hud', 'hud_wave');
     const ring = state.boss !== null && bossStands(state) && state.boss.ring !== null;
-    return at('defeat', ring ? 'defeat_boss_ring' : revealed ? 'defeat_weapon_revealed' : 'defeat_standard');
+    return at('defeat', ring ? ringMoment(state) : revealed ? 'defeat_weapon_revealed' : 'defeat_standard');
   }
   if (ui.controllerLost) return at('controller_lost', lostOverLive(state, ui) ? 'ctrl_lost_live' : 'ctrl_lost_over_overlay');
   if (run.pause !== null) {

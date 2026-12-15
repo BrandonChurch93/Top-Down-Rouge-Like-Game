@@ -4,6 +4,9 @@
 // builder's leave of Dec 7, 2026, 5:54 AM MT. The words of the address are read from the page's own table
 // (`GAME_QUERY`), the modes from the config; none is typed here. The limit of every test is the least of a
 // test that reads a carried file (tests/ui/fit/limit-files.ts).
+// ROW O4120 (the lead's pr363 (2), Dec 14, 2026): the clause on the text of src/app/game.ts asks the line that
+// makes the kit as the keeper's row O3483 widened it: behind the switch's word each of the two calls hands no
+// teller of the lands and the teller of the screen that stands; the call without the switch says no word in its place.
 import './fit/limit-files';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -43,7 +46,7 @@ describe('the switch of the item pictures at the hand, in the address of the pag
 
   it('the page hands the ask to the game and the game to the kit: said only where the address said it', () => {
     expect(read('src/app/main.ts')).toContain('...(ask.itemsAtHand === true ? { itemsAtHand: true } : {})');
-    expect(read('src/app/game.ts')).toContain('dev.itemsAtHand === true ? committedKit(() => core.layout().family, twoParts, true) : committedKit(() => core.layout().family, twoParts)');
+    expect(read('src/app/game.ts')).toContain('dev.itemsAtHand === true ? committedKit(() => core.layout().family, twoParts, true, null, () => core.screen().id) : committedKit(() => core.layout().family, twoParts, undefined, null, () => core.screen().id)');
   });
 
   it('the game tells the kit what is coming once a picture drawn, before the painter shows it', () => {

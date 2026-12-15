@@ -31,7 +31,7 @@ import {
 import { WAITS_ON_A_LOOK, installEffects, weaponLines } from '../../../src/world/effects/index';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { planShadow } from '../../../src/world/effects/stones';
-import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
+import { DIM_IN_MARK, THE_WILD_HUNT } from '../../../src/world/effects/weapons';
 import { expectPaintStays, lightOver } from './flare-pairs';
 import { dangerPalette } from '../../../src/world/marks/numbers';
 
@@ -224,6 +224,33 @@ describe('the Storm Falcons in the weapons\' register', () => {
   it('A TELL LAYS NOTHING: neither the dive\'s circle while the bird rises nor the tell at the foe is a shape on the floor before the blow (weapons.ts, notTell; LEAD-RULINGS l.377: a shape on the floor before a blow is danger\'s)', () => {
     expect(lay(base({ state: 'tell', x: KNIGHT.x + settingNumber('w_falcons_orbit_L'), y: KNIGHT.y, until: BORN + 5 }), BORN + 5).order).toEqual([]);
     expect(lay(base({ state: 'tell', until: BORN + 30 }), BORN + 30).order).toEqual([]);
+  });
+
+  // ROW O2951 (the lead's wb127 of Dec 13, 2026, 2:25 AM MT, 3: "no stand-in ring round the knight rides into main ahead of his bird. Either the two
+  // heads ride in one round, or the armed shape of this weapon stays undrawn until his picture is in; the owner of the file that draws says which").
+  // The weapons builder's shape as he says it (his mails of Dec 13, 2026, 2:26 and 2:31 AM MT): for each falcon not in a dive a circle of the strike's
+  // radius at its perch, in the phase `armed`, `from` the tick it joined or came back, `until` the tick it is said on, the word `perch <n> of <count>`;
+  // the Wild Hunt lays the same. Until the circling bird is painted that circle lays NOTHING: before this test it was drawn as the STRIKE (and on the
+  // tick its `until` is its `from`, as the Eagles' lightning), at the perch, on every tick of the wait.
+  it('A BIRD THAT WAITS LAYS NOTHING YET: the circle in the phase `armed` is neither a strike nor the lightning, with its word and without, base and evolved, on its first tick, through its wait and after the rules let it go; the Wild Hunt\'s the same', () => {
+    const ORBIT = settingNumber('w_falcons_orbit_L');
+    const waits = (over: Partial<WorldItem> = {}): WorldItem => base({ state: 'armed', what: 'perch 0 of 2', x: KNIGHT.x + ORBIT, y: KNIGHT.y, stateSince: BORN, until: BORN + 30, ...over });
+    const held = line().forms![FALCON_HELD_FORM]!;
+    const hunt = weaponLines(book).find((l) => l.look === THE_WILD_HUNT);
+    if (!hunt) throw new Error('no line for the Wild Hunt');
+    for (const form of ['base', 'evolved'] as const) for (const what of ['perch 0 of 2', undefined]) for (const now of [BORN, BORN + 12, BORN + 30]) {
+      const it = waits({ form, what, until: now });
+      expect(lay(it, now).order).toEqual([]);
+      const b = sink(now); held(it, b.sink);
+      expect(b.laid.order).toEqual([]);
+      const h = sink(now); hunt.painter({ ...it, look: THE_WILD_HUNT }, h.sink);
+      expect(h.laid.order).toEqual([]);
+    }
+    // let go by the rules and listed on by the scene: still nothing
+    expect(lay(waits({ endAt: BORN + 30, keptUntil: BORN + 30 + KEPT }), BORN + 32).order).toEqual([]);
+    // the word `armed` alone holds it: the same circle live IS the strike, and on its one tick, evolved, the lightning
+    expect(lay(waits({ state: 'live', what: undefined }), BORN + 30).order.length).toBeGreaterThan(0);
+    expect(lay(waits({ state: 'live', what: undefined, form: 'evolved', size: BOLT_R, until: BORN }), BORN).order.length).toBeGreaterThan(0);
   });
 
   it('a shape the rules do not lay for a dive lays nothing, nor a dive without a radius, nor one whose picture the pack does not hold (no shadow, no trace and no light without its bird)', () => {

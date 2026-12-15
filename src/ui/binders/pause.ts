@@ -2,7 +2,7 @@
 import { partnerLine } from '../card-lines';
 import { chestLuckShift } from '../../sim/chests/index';
 import type { Slot, State } from '../../sim/contract/index';
-import { NO_VALUE, bindHud, byKey, clockText, count, each, find, healthVars, kids, named, setPips, setText, setVars } from '../bind';
+import { NO_VALUE, bindHud, byKey, clockText, coins, count, each, find, healthVars, kids, named, setPips, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
 import type { RunUi } from '../flow';
 import { showItem, shownItem } from '../item-art';
@@ -15,6 +15,7 @@ import { nameOf, words } from '../words';
 import { layClear } from './g2/prompt-clear';
 import { layPromptLines } from './g2/prompt-lines';
 import { layCells, layLines, topIn } from './g2/row-lines';
+import { toldRoom } from './g2/told-room';
 import { STAT_PLATE } from '../strip-words';
 
 export const screens = ['pause', 'leave_prompt', 'end_run_confirm', 'restart_confirm'] as const;
@@ -24,7 +25,7 @@ function statValues(state: State): Record<string, string> {
   const c = state.charges;
   return {
     'run.pause.stat_time': clockText(state.clock.wave),
-    'run.pause.stat_gold': count(state.gold.collected),
+    'run.pause.stat_gold': coins(state.gold.collected),
     'run.pause.stat_hits': count(state.stats.hitsTaken),
     'run.pause.stat_kills': count(state.stats.kills),
     'run.pause.stat_health': words('run.hud.health', healthVars(state.rider)),
@@ -172,6 +173,10 @@ function bindBuildList(elements: LayoutElement[], state: State, file: LayoutFile
   list.children = [...kids(list).filter((r) => !r.name.startsWith('row ')), ...made];
   for (const k of gone) { composed.delete(k); closeRoom(elements, k); }
   growOwnWords(elements, file, (el) => composed.has(el), composed);
+  // A BOX OF OWN WORDS IS AS HIGH AS THE LINES THE PAGE DRAWS (row O3253; ./g2/told-room.ts, with its PICK; tests/ui/
+  // binders/pause-name-told.test.ts): `growOwnWords` counts the lines a browser makes of the words, the page draws
+  // the breaker's; where the two stand apart (the evolved censer's name on the computer) the row stood a line too high.
+  for (const row of made) for (const k of kids(row)) if (composed.has(k)) toldRoom(row, k, file);
   // The rows one under the other again by their own heights: none lower than its picture between the row's pads.
   top = first.box[ROW_TOP]!;
   for (const row of made) {
@@ -288,7 +293,7 @@ function bindPause(elements: LayoutElement[], state: State, file: LayoutFile): v
 }
 
 function bindPrompt(elements: LayoutElement[], state: State, ui: RunUi): void {
-  const amount = count((ui as RunUi & { endKeeps?: number }).endKeeps ?? state.gold.collected);
+  const amount = coins((ui as RunUi & { endKeeps?: number }).endKeeps ?? state.gold.collected);
   for (const key of ['run.pause.leave_end_desc', 'run.pause.restart_desc', 'run.pause.restart_kept']) setVars(elements, key, { amount });
   // Save and leave is live where the app says the ride can be saved and left (the lead's sb11 of Dec 10, 2026, OWED O1360; exact-rules l.103, G6); on every other ride it shows dim and leads nowhere (the manager's ruling O10).
   if ((ui as RunUi & { leaveSaves?: boolean }).leaveSaves !== true) for (const el of byKey(elements, 'run.pause.leave_save_btn')) el.off = true;

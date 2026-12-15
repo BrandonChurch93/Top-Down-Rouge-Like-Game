@@ -32,13 +32,17 @@
 // WAITS: nothing of the contract. The burst (runner.ts; `runner.burst_s`, named by the data since DV15) rides
 // the same trail faster.
 import type { BossFight, Json, Vec } from '../contract/index';
-import { dist, footingOf, laySignOwn, signOwn } from './role';
+import { sayMoment } from './beats';
+import { dist, entryKeyBegins, footingOf, laySignOwn, signOwn } from './role';
 import type { Signature } from './role';
-import { fleeStep, runnerKit } from './runner';
+import { fleeStep, runnerKit, runnerOwn, sayEntryCoins } from './runner';
 import type { Flight, RunnerSeams } from './runner';
 
 /** The key of fight.own this signature keeps its state under. */
 export const HEAD_OFF_KEY = 'runner.la1';
+
+/** The boar's hooves skidding as it turns (game-plan/sound/cues.tsv, boar_hoof_skid), as the Fox's entry says them: the cue's id, no measure. */
+const HOOF_SKID = 'B057';
 
 /**
  * No measure of the game: two lengths no farther apart than this are one length (the rounding of a stride
@@ -66,6 +70,20 @@ export function headOff(): Signature<RunnerSeams> {
       begin(_state, _ctx, fight) {
         const own: HeadOffOwn & Record<string, Json> = { trail: [] };
         laySignOwn(fight, HEAD_OFF_KEY, own);
+      },
+
+      /**
+       * The two sounds of its entry (the map of the shared entry sound, game-plan/sound/coverage.tsv: "Fox
+       * Plunder-Rider (LA1) with coin_spill at entry key 1 (line 161) and boar_hoof_skid at entry key 2
+       * (line 161)"; game-plan/SOUND.md l.150: "A prop that a card's Entry line draws sounds at entry, with
+       * its key pose, whether or not the same sound is a tell later"): each said once under its cue's own
+       * id for this body, on the first tick of the key its row names; both forms'. The coins are the
+       * family's cue, named at the role's one sender (runner.ts, sayEntryCoins); no coin is spilled by it.
+       * The skid is the Fox's own: the same sound tells its Wheel and Gore later, by the tell's own beat.
+       */
+      entry(state, ctx, fight, body) {
+        sayEntryCoins(state, ctx, fight, body);
+        if (entryKeyBegins(ctx, HOOF_SKID, state.clock.tick, runnerOwn(fight).from)) sayMoment(ctx, body, HOOF_SKID);
       },
 
       /**

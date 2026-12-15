@@ -11,6 +11,15 @@ import type { Rect } from './window-rule';
 /** The thinnest a rule is drawn, in px of the screen: a line thinner than one is not a line. A fineness of the drawing, no number of the game. */
 export const HAIR_PX = 1;
 
+/**
+ * How much of itself the gap after a seat's rule yields to its plate's word at the most (src/ui/paint.ts
+ * `wordRoom`; row O3220): where the room between the gap and a rivet in the word's own rows does not hold the
+ * word at its size, the word starts that much nearer the rule, before any ink lies on the rivet and before
+ * anything is made smaller. A share of the painter's, as `HAIR_PX` is a length of its own: the kit's row tells
+ * the gap, not what it may give. Half: the word stays nearer the gap's far end than the rule.
+ */
+export const GAP_YIELDS = 1 / 2;
+
 /** The register's seat: the row that carries the word, by its part. */
 export interface SeatOf { part: string; row: KitPart; seat: SeatWord }
 
@@ -34,20 +43,39 @@ export function growOf(seat: SeatWord, plate: Rect): number {
 }
 
 /**
+ * The height a seat is reckoned from on a plate (my ruling of Dec 11, 2026, 8:23 PM MT, on the second screens'
+ * helper's ask; the keeper's row O3220): the plate's height less what the lines BEYOND THE FIRST under its word
+ * add to it, from the foot of the first line under the word to the foot of the last. UI5-1 paints the seat on a
+ * plate of a word and one line; the planning grows a plate for a further line and sets no word smaller
+ * (pipeline/compose/moments/main_menu.py, "the plate grows; no word is set smaller"), so the socket, the rule's
+ * place and the room after the rule are those of the same plate without that line. `lines`: the words of the
+ * plate that carry no icon; one counts as under the word where its middle lies at or under the word's foot.
+ * A plate with fewer than two such lines is its own height.
+ */
+export function seatTall(plate: Rect, word: Rect, lines: readonly Rect[]): number {
+  const feet = lines.filter((line) => line.y + line.height / 2 >= word.y + word.height).map((line) => line.y + line.height).sort((a, b) => a - b);
+  if (feet.length < 2) return plate.height;
+  const tall = plate.height - (feet[feet.length - 1]! - feet[0]!);
+  return tall > 0 ? tall : plate.height;
+}
+
+/**
  * The seat on a plate drawn in `plate`: the socket `across` of the plate's height wide, in its picture's own
  * shape (the picture less its bleed), its middle `in` of the height from the plate's left end; the rule upright,
  * its middle `rule_in` from the left end, never thinner than `hair`; both on the plate's middle line. EVERY
  * LENGTH ALONG THE PLATE (`across`, `in`, `rule_in`, `rule_thick`, `rule_edge_thick`, `gap`) is laid grown
  * (`growOf`); the rule's height is not. The edge lies under the rule, on its middle, as tall as it, never
  * thinner than the rule as drawn, and moves no word.
+ * `tall`: the height those lengths along the plate are reckoned from (`seatTall`), the plate's own where it is
+ * not told. The middle line and the rule's height stay the whole plate's: the rule parts every line of it.
  */
-export function seatIn(plate: Rect, of: SeatOf, hair: number): Seated {
+export function seatIn(plate: Rect, of: SeatOf, hair: number, tall: number = plate.height): Seated {
   const h = plate.height;
   const { seat, row } = of;
-  const along = h * growOf(seat, plate);
-  const [w, tall] = row.turned === true ? [row.size[1], row.size[0]] : row.size;
+  const along = tall * growOf(seat, { ...plate, height: tall });
+  const [w, high] = row.turned === true ? [row.size[1], row.size[0]] : row.size;
   const innerW = w - (row.bleed?.left ?? 0) - (row.bleed?.right ?? 0);
-  const innerH = tall - (row.bleed?.top ?? 0) - (row.bleed?.bottom ?? 0);
+  const innerH = high - (row.bleed?.top ?? 0) - (row.bleed?.bottom ?? 0);
   const width = seat.across * along;
   const height = innerW > 0 && innerH > 0 ? (width * innerH) / innerW : width;
   const middle = plate.y + h / 2;

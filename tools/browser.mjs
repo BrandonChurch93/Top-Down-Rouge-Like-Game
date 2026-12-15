@@ -127,6 +127,10 @@ export async function serveDist(dir = at('dist'), { sends = sendsFromEnv() } = {
       return;
     }
     const bytes = readFileSync(file);
+    // PICK (row O3018; the lead's order tb199 (3) of Dec 11, 2026, names no value for a validator): the etag is
+    // this tool's own, the sha256 of the bytes it sends. Only ITS BEING THERE follows the host; the host's own
+    // value is not carried, the files built on this machine not being the host's bytes for certain. Easy to
+    // undo: this one line.
     const etag = row.validator ? `"${createHash('sha256').update(bytes).digest('hex')}"` : null;
     const keeping = { ...(row.says === null ? {} : { [HEADER]: row.says }), ...(etag === null ? {} : { etag }) };
     if (etag !== null && req.headers['if-none-match'] === etag) { res.writeHead(304, keeping).end(); return; }

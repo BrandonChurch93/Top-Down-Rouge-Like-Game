@@ -18,6 +18,7 @@ import { DEED } from './g2/deeds';
 import { groundUnderFrame } from './g2/ground-under-frame';
 import { STANDS, standTurned, turnOf, turnView } from './g2/turn';
 import { headed } from './g2/row-ink';
+import { wearBodies } from './g2/portraits';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
 import { pointed } from './g2/pointed';
@@ -272,7 +273,11 @@ export function newSaveView(): StableView {
   return { gold: null, cleared: {}, mount: null, picked: null, cloth: null, preview: {}, legend: null };
 }
 
-const laid: Binder = (elements, ctx) => show(elements, viewIn<StableView>(ctx) ?? newSaveView(), (moment) => ctx.sibling?.(moment) ?? null);
+const laid: Binder = (elements, ctx) => {
+  show(elements, viewIn<StableView>(ctx) ?? newSaveView(), (moment) => ctx.sibling?.(moment) ?? null);
+  // The mounts' bodies, from the kit, after the stall is set to the mount picked (./g2/portraits.ts).
+  wearBodies(elements);
+};
 /** The binder the page calls: what `laid` lays, the wallet's pill as wide as the gold it shows (./g2/wallet.ts), and the head's row set by its ink (./g2/row-ink.ts). */
 // The pointed rules are laid from the kit, once, after every other hand (./g2/pointed.ts; row O2373).
 export const bind: Binder = pointed(headed(walleted(laid)));

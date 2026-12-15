@@ -35,6 +35,8 @@ const script = kitScript as unknown as {
 const READS_MS = 60_000;
 /** What the layouts' own tool names the ground (pipeline/compose/moments/remap_keys.py l.176: `ART OWED: the kept menu landscape`). */
 const GROUND = 'PLACEHOLDER ART OWED: the kept menu landscape';
+/** KIT 189: what the layouts of the Credits name the same ground on the moment opened from a menu (research/round7/compose/STAND-INS.md l.371). */
+const CREDITS_GROUND = 'PLACEHOLDER backdrop owed: the menu landscape';
 
 type El = { name?: string; part?: string; children?: El[] };
 type Part = { file: string; hold?: string; asked_by?: string[] };
@@ -67,13 +69,15 @@ function grounds(): { name: string; shape: string | undefined; screen: string; f
   }
   return out;
 }
-/** The screens whose carried layouts hold an element of a name. */
-function screensOf(name: string): string[] {
+/** The screens whose carried layouts hold an element of a name; with `family`, those of that family's files alone. */
+function screensOf(name: string, family?: string): string[] {
   const out = new Set<string>();
   for (const d of readdirSync(join(ROOT, LAYOUTS), { withFileTypes: true }).filter((x) => x.isDirectory())) {
     for (const f of readdirSync(join(ROOT, LAYOUTS, d.name)).filter((n) => n.endsWith('.json'))) {
+      const layout = read(`${LAYOUTS}/${d.name}/${f}`) as { shape?: string; elements?: El[] };
+      if (family !== undefined && layout.shape !== family) continue;
       const walk = (e: El) => { if (e.name === name) out.add(d.name); for (const c of e.children ?? []) walk(c); };
-      for (const e of (read(`${LAYOUTS}/${d.name}/${f}`) as { elements?: El[] }).elements ?? []) walk(e);
+      for (const e of layout.elements ?? []) walk(e);
     }
   }
   return [...out];
@@ -124,7 +128,10 @@ describe('the menu landscape behind Settings and the save\'s screens stands for 
       expect(row, family).toBeDefined();
       const ground = new Set(found.filter((g) => g.shape === family).map((g) => g.screen));
       expect(ground.size, family).toBeGreaterThan(0);
-      expect(row.asked_by, family).toEqual([...new Set([...screensOf(titleAt(family)), ...ground])].sort());
+      // KIT 189: the Credits opened from a menu hold the same ground under a name of their own (`CREDITS_GROUND`;
+      // tests/world/kit/ui_kit.credits_ground.test.ts), and ask the painting of their file's family as well.
+      const credits = screensOf(CREDITS_GROUND, family);
+      expect(row.asked_by, family).toEqual([...new Set([...screensOf(titleAt(family)), ...ground, ...credits])].sort());
     }
   });
 

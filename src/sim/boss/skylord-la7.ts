@@ -68,6 +68,18 @@ export function dustOwn(fight: BossFight): DustOwn {
   return signOwn<DustOwn>(fight, LOST_IN_THE_DUST_KEY);
 }
 
+/**
+ * The same state for one who asks of ANY fight (the picture, for the dust cloud of l.137): null where the
+ * fight keeps no Lost in the Dust (another boss's fight, or the role with no signature handed in), where
+ * `dustOwn` throws. A reader alone: it lays nothing under the key and writes nothing
+ * (tests/sim/boss/dust-reader.test.ts). The twin of `holdStillKept` (bombardier-la1.ts; the lead's order of
+ * Dec 7, 2026, 2:41 PM MT), asked by the scene for the keeper's row O338.
+ */
+export function dustKept(fight: BossFight): DustOwn | null {
+  const own = fight.own[LOST_IN_THE_DUST_KEY];
+  return own === undefined ? null : (own as unknown as DustOwn);
+}
+
 /** The signature's name, as its card writes it (l.136). */
 const NAME = 'Lost in the Dust';
 

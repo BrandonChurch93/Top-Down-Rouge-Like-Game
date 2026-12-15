@@ -16,6 +16,7 @@ import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { Focus } from '../../src/app/inputs/intents';
 import { firstRideStart } from '../../src/sim/index';
+import { ROOMED } from '../../src/ui/binders/g2/banner-room';
 import { OFFERS, SAYS } from '../../src/ui/binders/save_notices';
 import type { Control } from '../../src/ui/compose';
 import { words } from '../../src/ui/words';
@@ -100,7 +101,20 @@ function losesNothing(under: Core, calm: Core, trouble: typeof STORAGE | typeof 
   if (dead) expect(own.filter((c, i) => c.enabled && !was[i]!.enabled).map((c) => c.id), 'live under the banner and not without it').toEqual([]);
   else expect(own.map((c) => `${c.id} ${c.enabled}`)).toEqual(was.map((c) => `${c.id} ${c.enabled}`));
   // Each of them is where it was, and no offer of the banner lies on one that takes a press: a press there reaches it as before.
-  expect(own.map((c) => c.hit)).toEqual(was.map((c) => c.hit));
+  // ON A SCREEN OF `ROOMED` (src/ui/binders/g2/banner-room.ts; row O3019, with the scaffold builder's yes of
+  // Dec 11, 2026, 7:41 AM MT) the screen's own file is composed anew with the room the banner takes, so its
+  // controls stand lower or closer than with no trouble. WHAT IS NO LONGER HELD THERE: the same box as with no
+  // trouble. What is held in its stead, for every control of the screen: its hit has area and lies whole inside
+  // the window wherever the same control's hit on the calm page lies whole inside it, and no two live controls
+  // of the screen meet: each where a press reaches it. Everywhere else the line stands to the letter.
+  if ((ROOMED as readonly string[]).includes(under.screen().id)) {
+    const lay = under.layout();
+    const whole = (hit: Control['hit']): boolean => hit.x >= 0 && hit.y >= 0 && hit.x + hit.width <= lay.widthPx && hit.y + hit.height <= lay.heightPx;
+    expect(own.filter((c) => !(c.hit.width > 0 && c.hit.height > 0)).map((c) => c.id), 'controls of the screen with no area under the banner').toEqual([]);
+    expect(own.filter((c, i) => whole(was[i]!.hit) && !whole(c.hit)).map((c) => c.id), 'controls whole in the window with no trouble and not under the banner').toEqual([]);
+    const pressed = own.filter((c) => c.enabled);
+    expect(pressed.filter((c, i) => pressed.slice(0, i).some((o) => meet(o.hit, c.hit))).map((c) => c.id), 'live controls of the screen that lie on each other').toEqual([]);
+  } else expect(own.map((c) => c.hit)).toEqual(was.map((c) => c.hit));
   const banner = controls(under).filter((c) => offers.includes(c.id));
   expect(banner.every((c) => c.hit.width > 0 && c.hit.height > 0)).toBe(true);
   expect(own.filter((c, i) => was[i]!.enabled && banner.some((b) => meet(b.hit, c.hit))).map((c) => c.id), 'controls of the screen an offer of the banner lies on').toEqual([]);
@@ -112,7 +126,7 @@ function losesNothing(under: Core, calm: Core, trouble: typeof STORAGE | typeof 
 
 describe('the Pause under the save\'s banner loses nothing of its own (BN; LR365: "outside the prompt"; exact rule I7)', () => {
   for (const window of WINDOWS) {
-    it(`${window}: under "${words(SAYS[STORAGE]!)}": every control of the Pause still live, in order and in place; the focus lands where it landed; not on the ride before it`, async () => {
+    it(`${window}: under "${words(SAYS[STORAGE]!)}": every control of the Pause still live, in order, each where a press reaches it; the focus lands where it landed; not on the ride before it`, async () => {
       const at = await fresh(window);
       await refuse(at);
       toHud(at.core);
@@ -122,7 +136,7 @@ describe('the Pause under the save\'s banner loses nothing of its own (BN; LR365
       losesNothing(at.core, await calmPause(window), STORAGE);
     }, RIDES_LOOP_MS);
 
-    it(`${window}: under "${words(SAYS[OTHER_TAB]!)}", on a ride that lost the profile: every control of the Pause where it stood, none under an offer, and the focus on none of the banner's`, async () => {
+    it(`${window}: under "${words(SAYS[OTHER_TAB]!)}", on a ride that lost the profile: every control of the Pause where a press reaches it, none under an offer, and the focus on none of the banner's`, async () => {
       const at = await fresh(window);
       toHud(at.core);
       at.core.step();

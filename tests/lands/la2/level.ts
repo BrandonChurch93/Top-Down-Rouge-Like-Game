@@ -63,6 +63,8 @@ import { burstFaults, goldMinutes, goldSlotKept, lastWaveOf, lessonCompany, minu
 
 const NONE = 0;
 const ONE = 1;
+/** The word of a ride whose Clear is counted over the seeds of its level's file (landLevel, `ends`). */
+export const COUNTED = 'counted';
 
 /** The card of the data that carries the rest of a site the land's patches share (ENEMIES-elites.md l.111). */
 const SITE_REST_CARD = 'Triple Briar Lunge, Alpha Dire Wolf';
@@ -110,21 +112,24 @@ export type Carried = { readonly [d in keyof typeof HOLDS]?: Carry };
 /** The rides of this process by the rider and the level's place, so that a file with more describes rides once. */
 const rides = new Map<string, LandRide>();
 
-/** The watched ride of the level at a place of the land's list, by the fighter unless the kiter is named; ridden once a process. */
-export function rideOf(place: number, rider: LandRider = 'fighter'): LandRide {
-  const key = `${rider} ${place}`;
+/**
+ * The watched ride of the level at a place of the land's list, by the fighter unless the kiter is named, on
+ * the bed's first seed unless another is named; ridden once a process.
+ */
+export function rideOf(place: number, rider: LandRider = 'fighter', seed: number = SEED): LandRide {
+  const key = `${rider} ${place} ${seed}`;
   let ride = rides.get(key);
   if (ride === undefined) {
-    ride = landRide(place, rider);
+    ride = landRide(place, rider, seed);
     rides.set(key, ride);
     const { level, run, seen, cap } = ride;
     const boss = run.facts.boss;
-    console.log(`  the ${rider} on ${level.id}: ${run.steps} steps of a cap of ${cap}, the end ${run.file.end?.route ?? 'none'} on the world's tick ${run.file.end?.tick ?? 'none'}; ${level.fights.length} fights of the level's row, ${boss.startTicks.length} begun on ${boss.startTicks.join(', ')}, ${boss.killed} killed on ${boss.killTicks.join(', ')}; got away: ${boss.escapes.length === NONE ? 'none' : boss.escapes.map((e) => `fight ${e.fight} (${e.card}) on ${e.tick}, its health ${String(e.hp)} of ${String(e.maxHp)} as last seen`).join('; ')}; ${run.facts.enemies.kills} kills, ${run.facts.cards.hands} hands; chests ${run.facts.chests.dropped} dropped, ${run.facts.chests.opened} opened, ${run.facts.chests.collected} collected; ${seen.bodies.length} bodies and ${seen.hazards.length} hazards seen; faults ${run.faultCount}`);
+    console.log(`  the ${rider} on ${level.id}${seed === SEED ? '' : `, seed ${seed}`}: ${run.steps} steps of a cap of ${cap}, the end ${run.file.end?.route ?? 'none'} on the world's tick ${run.file.end?.tick ?? 'none'}; ${level.fights.length} fights of the level's row, ${boss.startTicks.length} begun on ${boss.startTicks.join(', ')}, ${boss.killed} killed on ${boss.killTicks.join(', ')}; got away: ${boss.escapes.length === NONE ? 'none' : boss.escapes.map((e) => `fight ${e.fight} (${e.card}) on ${e.tick}, its health ${String(e.hp)} of ${String(e.maxHp)} as last seen`).join('; ')}; ${run.facts.enemies.kills} kills, ${run.facts.cards.hands} hands; chests ${run.facts.chests.dropped} dropped, ${run.facts.chests.opened} opened, ${run.facts.chests.collected} collected; ${seen.bodies.length} bodies and ${seen.hazards.length} hazards seen; faults ${run.faultCount}`);
     const out = process.env['LA2_SEEN'];
     if (out !== undefined && out !== '') {
       mkdirSync(out, { recursive: true });
-      writeFileSync(join(out, `${level.id}${rider === 'fighter' ? '' : `-${rider}`}.json`), JSON.stringify({
-        level: level.id, seed: SEED, steps: run.steps, cap, end: run.file.end ?? null, boss, events: run.facts.events,
+      writeFileSync(join(out, `${level.id}${rider === 'fighter' ? '' : `-${rider}`}${seed === SEED ? '' : `-${seed}`}.json`), JSON.stringify({
+        level: level.id, seed, steps: run.steps, cap, end: run.file.end ?? null, boss, events: run.facts.events,
         kills: run.facts.enemies.kills, faults: run.faults, faultCount: run.faultCount, seen,
       }));
     }
@@ -167,14 +172,27 @@ export function endHeld(ends: boolean, capped: () => boolean, held: () => void, 
  * where it ran to the cap (`endHeld`; each such clause says so in its title, and the ride's own line says
  * which of the two was ridden), and the bed's guards and the land's rule are held on the ride either way.
  * The level's end is held on the fighter's ride of every level, always.
+ * `ends`: COUNTED for a ride of the kiter that is one of many seeds of one level, of which some end the level
+ * before the cap and some do not (the lead's rulings en80 and en82 of Dec 11 and 12, 2026: "of any one ride on
+ * the eight seeds no less than all 16 of main's shown", "the Clear counted ... over the bed"): the three
+ * clauses of the level's end are then asked of the ride where it ends before the cap, and ask nothing of a
+ * ride to the cap, which says so; the level's file counts the Clears over its seeds and holds their floor.
+ * `seed`: the ride's seed where the level's file rides more than the bed's first; the title then names it,
+ * and the floor of the site's rest (that the ride lays a slowing patch at all) is the file's, over its seeds.
+ * AT THE LAYING-IN OF MAIN (Dec 15, 2026; the lead's lb305). Main made no clause of the level's end for a ride
+ * marked false (the lead's en82 (3)); this name asks them where such a ride ends before the cap (the lead's
+ * el172 (3) and (4), `endHeld`). The later ruling stands for both words: false and COUNTED ask alike, by the one
+ * form; COUNTED says besides that the level's file counts the Clears over its seeds. To undo: for the body of
+ * `ended`, `if (ends === true) it(holds, held, BED_MS)` and the form of `endHeld` for COUNTED alone.
  */
-export function landLevel(place: number, carried: Carried = {}, rider: LandRider = 'fighter', ends = true): void {
+export function landLevel(place: number, carried: Carried = {}, rider: LandRider = 'fighter', ends: boolean | typeof COUNTED = true, seed?: number): void {
   const level = levelAt(place);
+  /** The level's ride, ridden once before its clauses. */
   let ride: LandRide;
-  /** A clause of the level's end: asked always of a rider who ends the level; of one who may not, where his ride ended (`ends`, `endHeld`). */
+  /** A clause of the level's end: asked always of a rider who ends the level; of one who may not (`ends` false or COUNTED), where his ride ended (`endHeld`). */
   const ended = (holds: string, held: () => void): void => {
-    const unasked = (): void => console.log(`  ${level.id}: the ${rider}'s ride ran to its cap, so nothing is asked of it by: ${holds}`);
-    it(ends ? holds : `${WHERE_IT_ENDS}${holds}`, endHeld(ends, () => ride.run.capped, held, unasked), BED_MS);
+    const unasked = (): void => console.log(`  ${level.id}${seed === undefined ? '' : `, seed ${seed}`}: the ${rider}'s ride ran to its cap of ${ride.cap} steps, so nothing is asked of it by: ${holds}`);
+    it(ends === true ? holds : `${WHERE_IT_ENDS}${holds}`, endHeld(ends === true, () => ride.run.capped, held, unasked), BED_MS);
   };
   /** The test of a clause of the land's rule: the level file's expected fail where its ride shows the difference, else a plain test. */
   const clause = (d: keyof typeof HOLDS, held: () => void): void => {
@@ -183,9 +201,10 @@ export function landLevel(place: number, carried: Carried = {}, rider: LandRider
     else carry(held);
   };
 
-  describe(`the ${rider}'s ride of ${level.id}: ${ends ? 'the whole level' : 'the level to its end or to the cap,'} on the real modules, kept alive, a view of 1`, () => {
+  const how = ends === COUNTED ? 'the level to its end or to the cap, its Clear counted over the seeds,' : ends ? 'the whole level' : 'the level to its end or to the cap,';
+  describe(`the ${rider}'s ride of ${level.id}${seed === undefined ? '' : `, seed ${seed}`}: ${how} on the real modules, kept alive, a view of 1`, () => {
     beforeAll(() => {
-      ride = rideOf(place, rider);
+      ride = rideOf(place, rider, seed);
     }, BED_MS);
 
     ended('the ride ends by a Clear before the cap', () => {
@@ -242,7 +261,10 @@ export function landLevel(place: number, carried: Carried = {}, rider: LandRider
       const all = ride.seen.hazards.filter((h) => h.effect === 'slow');
       const patches = patchesOf(ride);
       expect(patches.length, 'every slowing patch is a circle').toBe(all.length);
-      expect(patches.length).toBeGreaterThan(NONE);
+      // A ride on a seed its level's file names (`seed`) may lay no patch at all; the file holds the floor over
+      // its seeds. MEASURED Dec 12, 2026 by level-1-kiter.test.ts: the kiter's ride of LA2.1 lays none in its
+      // 72000 steps on seed 5 on main e6621f0f's src, and none on seed 2 on the enemies' line 71473e18.
+      if (seed === undefined) expect(patches.length).toBeGreaterThan(NONE);
       const rest = ticksOf(eliteAttackNumber(SITE_REST_CARD, SITE_REST));
       const early: string[] = [];
       let same = NONE;

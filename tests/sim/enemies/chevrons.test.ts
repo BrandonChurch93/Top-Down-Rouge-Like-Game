@@ -19,7 +19,8 @@ import { bodyDef, bodyId, cardDef, laneWay } from '../../../src/sim/enemies/bodi
 import { charger } from '../../../src/sim/enemies/charger';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { num } from '../../../src/sim/enemies/reads';
-import { VIEW_OF_ONE, hazardsOf, makeBed } from './driver';
+import { VIEW_OF_ONE, besideLine, hazardsOf, makeBed } from './driver';
+import { pairStartL } from './pair-start';
 import { makeHandBed } from './handbed';
 
 /**
@@ -134,7 +135,17 @@ describe('Hazard.mark.kind on the lanes of the module (the contract\'s word chev
     const card = bodyDef(bed.data, id, form).cards.find((c) => c.name === name)!;
     const rider = bed.state.rider.pos;
     const e = bed.put(id, form, { x: rider.x + (card.minL + card.rangeL) / 2, y: rider.y });
+    // A pair is set where its card lets the second cut follow, and held there until its tell begins
+    // (./pair-start.ts: begun from the walk of its arrival's grace, the follow-up hung on where that walk
+    // ended); the root is lifted on the tell's first tick, which is noted with every other.
+    if (card.pair) {
+      const at = besideLine(bed.state, e.ai['side'] as number, pairStartL(bed, e));
+      e.pos = { ...at };
+      e.prev = { ...at };
+      e.slowMult = 0;
+    }
     const note = (): void => {
+      if (card.pair && e.ai['st'] === 'tell') e.slowMult = 1;
       for (const h of live(hazardsOf(bed, e), card.name)) each(h, e);
     };
     note();

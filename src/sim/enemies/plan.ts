@@ -1,6 +1,7 @@
 // The values the plan words in prose, read through the typed views of src/data/ (proseNumber, proseNumbers).
 // Every such read of the enemies goes through this file.
 import { pickWord, proseNumber, proseNumbers, settingNumber } from '../../data/index';
+import { num } from './reads';
 
 const READS = {
   flank_near_L: () => proseNumber('flank_near_L'),
@@ -60,6 +61,20 @@ export function warningBudget(land: number): number {
 export function hookCap(land: number): number {
   const [count, fromLand] = proseNumbers('swarmer_hooks_in_progress_max_from_land');
   return count !== undefined && fromLand !== undefined && land >= fromLand ? count : proseNumber('swarmer_hooks_in_progress_max');
+}
+
+/** The Shield Shove's card, by its heading. */
+export const SHOVE_CARD = 'Shield Shove, Heavy Shieldbearer';
+
+/**
+ * The Shield Shove's cap (ENEMIES-behaviours.md l.167, the card's When: "one active, with a second allowed
+ * from LA6 onward only on a different rider approach angle"; the lead's en33 of Dec 10, 2026, point 2): the
+ * count through the early lands, the count from the later land on, and that land. The data's three named
+ * measures of the sentence, in the hands' view behaviourAttacks (`cap`, `capLater`, `capLaterFromLand`; the
+ * data's builder's c13dbf19, asked by me on Dec 10, 2026): no place in a sentence is read here.
+ */
+export function shoveCap(): { cap: number; later: number; fromLand: number } {
+  return { cap: num(SHOVE_CARD, 'cap'), later: num(SHOVE_CARD, 'capLater'), fromLand: num(SHOVE_CARD, 'capLaterFromLand') };
 }
 
 /**

@@ -11,6 +11,7 @@ export * from './modules';
 export * from './data';
 export * from './hash';
 export * from './state';
+export * from './cleared';
 export * from './solids';
 export * from './shapes';
 export * from './marks';

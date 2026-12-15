@@ -272,7 +272,11 @@ export interface BeatSeams {
    * its key pose, whether or not the same sound is a tell later"). It lays nothing and writes its own key only.
    */
   entry?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
-  /** First thing on every tick the role is moved, a held tick too. The signature writes its own key only. */
+  /**
+   * First thing on every tick the role is moved, a held tick too. The signature writes its own key only;
+   * a key of its role's bag only where the role's file gives it leave by name (one such stands: warlord.ts,
+   * `paused`, to warlord-la2.ts; the keeper's row O3479).
+   */
   tick?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
   /** Asked at every joint of the loop. */
   beat?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, joint: Joint): Beat | null;
