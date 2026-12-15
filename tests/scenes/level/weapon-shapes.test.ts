@@ -145,8 +145,10 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
             if (UNDER.includes(it.kind) && it.line !== true) expect(i, it.kind).toBeLessThan(at(trail.id));
             if (OVER.includes(it.kind)) {
               expect(i, it.kind).toBeGreaterThan(at(smoke.id));
-              // Every other shape stays over the bodies, the knight and the shots.
-              expect(i, it.kind).toBeLessThan(at(cut.id));
+              // Every other shape stays over the bodies and the knight; a shot lies over it (the lead's
+              // ruling of Dec 12, 2026, 9:12 PM MT, scene227 (i)).
+              if (it.kind === 'shot') expect(i, it.kind).toBeGreaterThan(at(cut.id));
+              else expect(i, it.kind).toBeLessThan(at(cut.id));
             }
           }
         }
@@ -226,7 +228,7 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
     }
   });
 
-  it('lists each shape of the rules\' list with its geometry, its weapon and its ticks, over the shots and under the scene\'s own marks', () => {
+  it('lists each shape of the rules\' list with its geometry, its weapon and its ticks, under the shots and the scene\'s own marks', () => {
     for (const name of PHASE_1_WINDOWS) {
       const dev = demoScene(aspectOf(name));
       const state = dev.state;
@@ -267,14 +269,16 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
           expect(Math.sin(it.angle) * Math.hypot(s.hx, s.hy)).toBeCloseTo(s.hy, 12);
         }
       }
-      // Over the bodies, the knight and the shots; under every mark of the scene's own, and under the edges
-      // of every danger mark (kinds.ts, DrawItem.edges: "draw marks above weapon effects", ENEMIES-lords.md l.31).
+      // Over the bodies and the knight; under every mark of the scene's own, under the edges of every danger
+      // mark (kinds.ts, DrawItem.edges: "draw marks above weapon effects", ENEMIES-lords.md l.31) and under
+      // every shot (the lead's ruling of Dec 12, 2026, 9:12 PM MT, scene227 (i): "a shot that can hurt the
+      // knight is listed after every weapon shape"; shot-over-shapes.test.ts holds a shot that crosses one).
       const first = list.findIndex((it) => it.kind === 'shape');
       const last = list.length - 1 - [...list].reverse().findIndex((it) => it.kind === 'shape');
       for (const [i, it] of list.entries()) {
         if (it.kind === 'hazard' && it.edges === true) { expect(i, 'a mark\'s edges').toBeGreaterThan(last); continue; }
-        if (['ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'enemy', 'health', 'rider', 'shot'].includes(it.kind)) expect(i, it.kind).toBeLessThan(first);
-        if (['trace', 'ring', 'number'].includes(it.kind)) expect(i, it.kind).toBeGreaterThan(last);
+        if (['ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'enemy', 'health', 'rider'].includes(it.kind)) expect(i, it.kind).toBeLessThan(first);
+        if (['trace', 'ring', 'number', 'shot'].includes(it.kind)) expect(i, it.kind).toBeGreaterThan(last);
         // A foe's spark and the burst of its death lie with the bodies since the lead's fx57, row (b), of
         // Dec 10, 2026, 7:06 AM MT (spark-with-body.test.ts), and so under the weapons' shapes.
         if (['spark', 'burst'].includes(it.kind)) expect(i, it.kind).toBeLessThan(first);

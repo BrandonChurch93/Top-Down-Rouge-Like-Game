@@ -56,6 +56,16 @@
 // it without such a lock, and the clause then says so in its first line; the mend is a new search, never a
 // softer clause. The tick of the lock is found by the test, never typed. Every number of the game is read
 // by name; the bed's file holds a state of the game as a stored ride does, read whole and typed nowhere.
+//
+// THE SEARCH IS THE TEST'S OWN (Dec 12, 2026; the bosses' builder's pick by rule 24, said to the lead): three
+// movers in two days each moved the ride of the one seed off its lock (O2935; the cut of the eighth round;
+// the enemies' builder's f80c9c4a) and left this clause red on a tree with no fault. So the clause now
+// rides the seeds of that same search itself, from MUSTER_SEEDS_ON on and round again, MUSTER_SEEK at most,
+// to the first one whose ride is the ride this clause is of: the two first differ on a tick on which both
+// tell the Muster Line. On that seed EVERY line of the clause is held as before, not one moved or softened;
+// where no seed of the search is such a ride the clause is red and prints each seed tried with what its
+// ride met. On a tree where the seed MUSTER_SEEDS_ON still meets its lock it rides that one seed, the same
+// ride as before, in the same time. To undo: MUSTER_SEEK of one seed.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { kitCard } from '../../../src/data/index';
@@ -88,8 +98,63 @@ vi.setConfig({ testTimeout: REAL_RIDE_MS });
  * the seed 18 on, which met no such lock any more. The same scan on the cut's own files, the 30 seeds from
  * the bed's first, each ridden beside its twin with every line of the clause asked: the lock is turned at
  * 0, 4, 23 and 29 on. Taken: 4 on, which turns before those movers and after them. No clause is moved.
+ * FOUND ANEW ON THE JOIN with the enemies' builder's f80c9c4a (Dec 12, 2026, 6:20 to 6:29 AM MT; the bosses'
+ * builder's record J 179; the lead's bb97 (a): "the Musters number found anew by one scan"): the enemies'
+ * movers moved the ride of 18 on off its lock, as they moved the enemies' own seed of this file (6 on, taken
+ * over f6d80445, which turns no lock on the join either). Of the 30 seeds from the bed's first, each ridden
+ * beside its twin on the joined tree, every line of the clause asked: it holds whole at 0, 5, 8, 10, 14, 16,
+ * 19 and 25 on. Taken: the first of them after the bed's own seed. No clause is moved.
+ * FOUND ANEW ON THE JOIN INTO THE CUT OF THE TENTH ROUND (the bosses' builder's da284e69 joined into the cut
+ * 0b5a593f, not committed yet; Dec 13, 2026, 7:03 to 7:11 AM MT; the lead's lb240s (3): "the scan asks only at
+ * which seeds the Muster comes about on the joined tree, never at which the test is green; the lowest such
+ * seed is taken"): the two numbers above were each found on its own tree, 4 on the cut and 5 on this file's
+ * head, and neither was known to hold on the join. The same scan on the joined tree, by the bosses' builder's
+ * script on the landing builder's seat, the 30 seeds from the bed's first, each ridden beside its twin: the
+ * Muster Line comes about at 0, 5, 8, 14, 16, 19 and 25 on (at 1 and 3 on the lock is turned at a Call to Arms
+ * and not at a Muster Line; at the other 21 no lock is turned; 10 on, which held on this file's head, holds no
+ * more). Taken: the lowest of them. No clause is moved.
+ * FOUND ANEW ON THE JOIN OF THE CONTRACT LINE INTO THE CUT OF THE TENTH ROUND (4d9badb3 joined into 14919fef, the
+ * cut that holds the bosses' builder's da284e69; not committed yet; Dec 13, 2026, 7:52 to 7:54 AM MT; the
+ * lead's lb240s (3), as above): the contract line brought this file's own search (the header, THE SEARCH IS
+ * THE TEST'S OWN), and 0 on, found on the join before it, was not known to hold on this one. Not by the
+ * scan's script this time: with the search in the file a ride begun at any seed rides on to the next that
+ * holds, so the script would tell nothing. ONE ride of this file alone, begun at 0 on, by the landing builder
+ * on his seat: the search rode the seeds upward and printed what each met. At 0, 1, 2, 3, 4 and 5 on the two
+ * fights never differed in the 18000 ticks of the fight: no lock is turned there (what of the contract line
+ * moved the ride of 0 on off its lock was not read). At 6 on both tell the Muster Line on the tick the two
+ * first differ. The seeds after 6 on were not ridden. Taken: 6 on, the lowest seed at which the Muster comes
+ * about on this tree. No clause is moved.
+ * FROM THE ROLES' BUILDER'S LINE (39db74ac), laid here at the join of that line into the cut, after the
+ * paragraphs above though it is older than the last two; his own words, whole:
+ * NEW AGAIN (Dec 12, 2026, 9:31 to 9:36 PM MT; the roles' builder, on the bosses' builder's loan of this one
+ * constant and its comment by name, his yes of 9:27 PM MT; the keeper's row O3453): the cure of O3453
+ * (5bc856a0: the Warlord's guards keep off the knight from the Muster Line's tell until its row has passed
+ * him, ENEMIES-bosses.md l.485) moves the ride of every stronger Warlord from its first marched Muster Line
+ * with living guards; the ride of the seed 4 on met no such lock any more. The same scan on that head, the
+ * 30 seeds from the bed's first, each ridden beside its twin with every line of the clause asked: the lock
+ * is turned at 3, 15, 19, 24, 27 and 29 on; 23 seeds meet no lock, and one (28 on) differs first where the
+ * real fight tells no Muster Line. Taken: 29 on, which turned on the cut of the eighth round and turns after
+ * this mover. No clause is moved. THE OWNER'S OWN LINE holds a newer text of this file with another seed
+ * (his word of 9:27 PM MT): where the two lines meet, this constant is not picked by hand; the scan is
+ * ridden once more on the joined tree and its seed written there.
+ * RIDDEN ONCE MORE ON THE JOINED TREE, AS THAT LINE ASKS (the cut of the tenth round at 48c610d2, which holds
+ * the bosses' builder's b232b997 and the roles' builder's 5084c267 by one merge; Dec 13, 2026, 10:25 to
+ * 10:26 AM MT; the lead's lb240s (3), as above). Not by the scan's script, for the reason given above: ONE
+ * ride of this file alone, begun at 0 on, by the landing builder on his seat; the search rode the seeds
+ * upward and printed what each met. At 0, 1, 2, 3, 4 and 5 on the two fights never differed in the 18000
+ * ticks of the fight: no lock is turned there. At 6 on both tell the Muster Line on the tick the two first
+ * differ. The seeds after 6 on were not ridden. Taken: 6 on, the lowest seed at which the Muster comes about
+ * on this tree; it is the number found on the join of the contract line, found anew here and not carried
+ * over. No clause is moved.
  */
-const MUSTER_SEEDS_ON = 4;
+const MUSTER_SEEDS_ON = 6;
+/**
+ * The seeds the Muster's clause may try: the size of the search that found its seed (the 30 seeds from the
+ * bed's first), tried from MUSTER_SEEDS_ON on and round again. A size of the test, no number of the game.
+ */
+const MUSTER_SEEK = 30;
+/** The limit of the Muster's clause, in the machine's milliseconds: a real ride's for each seed it may try. */
+const MUSTER_SEEK_MS = MUSTER_SEEK * REAL_RIDE_MS;
 
 /** The bed of the Reave's clause: the state of a ride the real fight reached, and the inputs of its next step (the header says whose). */
 interface ReaveBed { level: LevelId; fight: number; seed: number; inputs: InputBody[]; state: State }
@@ -169,6 +234,20 @@ function ride(strong: boolean, seedsOn: number, askings: Asking[] = []): { turne
 }
 
 /**
+ * Whether a ride is the ride the Muster's clause is of: the real fight and its twin first differ on a tick
+ * on which both, under way, tell the Muster Line. What the reader then did is the clause's to hold.
+ */
+function atMuster(turned: Turned | null): turned is Turned {
+  if (turned === null) return false;
+  const who = turned.real.state.boss?.fight;
+  if (who === undefined) return false;
+  return [turned.real, turned.twin].every((sim) => {
+    const fight = fightIn(sim.state, who);
+    return fight !== null && warlordOwn(fight).attack === 'muster' && warlordOwn(fight).phase === 'tell';
+  });
+}
+
+/**
  * THE BED THAT SETS THE STATE UP: the real fight and its twin, each a sim of the real loop on the bed's level
  * and seed, the bed's one state laid on both (each its own copy, over the state the sim began with). It sets
  * the state alone; every step after is the loop's.
@@ -233,14 +312,22 @@ describe("the real reader turns a lock (the lead's order of Dec 7, 2026, 11:19 P
       askings.push({ state, laid: JSON.stringify(marks), open });
       return open;
     });
-    let got: ReturnType<typeof ride>;
+    // THE SEARCH (the header): the seeds from MUSTER_SEEDS_ON on and round again, to the first whose ride
+    // is this clause's. The askings kept are those of the last step of the last ride.
+    let turned: Turned | null = null;
+    const tried: string[] = [];
     try {
-      got = ride(true, MUSTER_SEEDS_ON, askings);
+      for (let on = [].length; on < MUSTER_SEEK && turned === null; on++) {
+        const seedsOn = (MUSTER_SEEDS_ON + on) % MUSTER_SEEK;
+        const one = ride(true, seedsOn, askings);
+        if (atMuster(one.turned)) turned = one.turned;
+        tried.push(`${seedsOn} on: ${one.turned === null ? `the two never differed in ${one.fought} ticks of the fight` : turned === null ? `the two first differ on tick ${one.turned.tick}, not both in the tell of the Muster Line` : `both tell the Muster Line on tick ${one.turned.tick}`}`);
+      }
     } finally {
       watch.mockRestore();
     }
-    const { turned, fought } = got;
-    expect(turned, `the real fight and its twin never differed in ${fought} ticks of the fight: the reader turned no lock`).not.toBeNull();
+    console.info(`[the Muster's ride] ${tried.length} of ${MUSTER_SEEK} seeds tried: ${tried.join('; ')}`);
+    expect(turned, `the reader turned the lock of no Muster Line in the ${tried.length} seeds tried: ${tried.join('; ')}`).not.toBeNull();
     const { tick, real, twin, same } = turned!;
     const who = real.state.boss!.fight;
     const fight = fightIn(real.state, who)!;
@@ -277,7 +364,7 @@ describe("the real reader turns a lock (the lead's order of Dec 7, 2026, 11:19 P
     expect(sides(real.state), "the real fight's sides against the twin's").not.toBe(sides(twin.state));
 
     warned(real, twin, fight, tick);
-  });
+  }, MUSTER_SEEK_MS);
 });
 
 /**

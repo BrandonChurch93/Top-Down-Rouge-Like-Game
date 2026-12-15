@@ -498,3 +498,30 @@ export function resumeSim(state: State, modules: Modules, options: SimOptions = 
   guardAnew(state, data, state.run.gateTick - 1);
   return new Loop(state, new SimCtx(state, data, modules), data, modules, false);
 }
+
+/**
+ * O158 (game-plan/GAME-PLAN-exact-rules.md l.125, H4; the lead's ruling of Dec 7, 2026, 3:22 AM MT, and his
+ * order ct127 of Dec 12, 2026, 5:46 PM MT): take up a run FROM THE STORE, its field laid anew. The state is
+ * taken up as `resumeSim` takes it (the same refusal of another data set in the same words, the same guard
+ * anew of an open decision), and then `resumed` of each module that has one is called once, in the order of
+ * MODULE_NAMES, with the state and the sim's own ctx, before the first step. What is laid anew is each
+ * module's own clause (src/sim/contract/modules.ts, `Resumable`): the loop lays nothing itself, runs no
+ * tick and makes no checkpoint. What the doors draw from the kept streams is written back at once, and
+ * `saved()` is the state as the doors left it; the events they send leave with the report of the first
+ * step. A run that is over lays nothing anew: no door is called.
+ * FOR WHOM: the app, for a take-up from the store alone. A return from the background or from Pause in one
+ * sitting is no resume of H4; the tests, the bed and the tools keep `resumeSim`, which calls no module.
+ */
+export function resumeRide(state: State, modules: Modules, options: SimOptions = {}): Sim {
+  const data = options.data ?? buildData();
+  if (state.meta.dataHash !== data.hash) {
+    throw new Error(`This state was made on the data set ${state.meta.dataHash}; the data set here is ${data.hash}. It is not taken up.`);
+  }
+  guardAnew(state, data, state.run.gateTick - 1);
+  const ctx = new SimCtx(state, data, modules);
+  if (!over(state)) {
+    for (const name of MODULE_NAMES) modules[name].resumed?.(state, ctx);
+    ctx.syncStreams();
+  }
+  return new Loop(state, ctx, data, modules, false);
+}

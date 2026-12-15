@@ -42,6 +42,7 @@ import type { BeatMark, BeatSeams, BeatsOwn, Ground, ToldMark } from './beat';
 import { rad } from './kit';
 import { angleTo, boltMark, boltTold, dist, fleeStep, flownPart, footingOf, held, holdOnGround, layOwn, lingering, lyingOf, noRound, ownOf, roundSolids, sayCaltrops, seamsOf, setOpen, spendButLying, stepBody, strongerForm, tellSeconds, toFirstWall, toSolid, unitOf, stamped } from './role';
 import type { Frame, LaneLine, LoopOwn, Role, RoleKit, Round, Signature } from './role';
+import { committedOf } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const MARKSMAN_KEY = 'marksman';
@@ -831,8 +832,18 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     const liveAt = tell(state, ctx, fight, own, 'fallback', tellS);
     const endAt = liveAt + Math.max(1, ctx.ticks(c.lifeS));
     const raw = frame.raw(state, ctx, c.class);
-    const patches = marks.map((shape) => addHazard(state, { ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape, liveAt, endAt, once: false, raw, own: {} }));
-    // The caltrops of one Fall Back are lingering ground on one shared clock (l.158, l.338).
+    // The word of each caltrop's footprint is its maker's to write (the keeper's row O1467; the contract's
+    // types.ts, DANGER_MARK_KINDS, 'patch': "lingering ground, printed as a disc"): the ring itself, a thing of
+    // the mark's own, from the tick its tell begins. The marks' painter paints a patch only where the word
+    // stands; without it the caltrops were the generic live circle.
+    const patches = marks.map((shape) =>
+      addHazard(state, {
+        ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape, liveAt, endAt, once: false, raw, own: {},
+        mark: { kind: 'patch', shape: { ...shape }, from: state.clock.tick },
+      }),
+    );
+    // The caltrops of one Fall Back are lingering ground on one shared clock (l.158, l.338): one cast, which
+    // the scene hands a painter together (Hazard.group).
     lingering(ctx, patches);
     for (const hazard of patches) own.patches.push({ id: hazard.id, liveAt, endAt });
     const leapt = seams?.leaps?.(state, ctx, fight, body, {
@@ -1198,8 +1209,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
         // Ground the land's signature lays on a tick of its own.
         for (const ground of seamsFor(state)?.lays?.(state, ctx, fight, body) ?? []) bt.ground(state, ctx, fight, body, ground);
         // A Freeze holds its rest, its recovery and its opening, and no tell and no strike (LR67).
-        const part = own.inter?.part;
-        if (own.phase !== 'start' && held(state, fight, body, own, own.phase === 'tell' || own.phase === 'strike' || part === 'tell' || part === 'strike')) return;
+        if (own.phase !== 'start' && held(state, fight, body, own, committedOf(own))) return;
         // The land's signature may stagger it; the leap of a Fall Back is never broken.
         if (own.phase !== 'start' && own.phase !== 'opening' && own.phase !== 'beat' && !(own.phase === 'strike' && own.attack === 'fallback')) {
           const stagger = seamsFor(state)?.staggers?.(state, ctx, fight, body) ?? null;

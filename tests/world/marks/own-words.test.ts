@@ -37,6 +37,15 @@
 // name, read by no cast, read as the item's own in one place. THE RED, on the painter of MARKS 207 (the cast
 // still in bolt-one.ts): out/work/marks/a15/words-red.log, 1 failed of 7 (the cast found where none is named). The law of a word read ahead stays
 // (its two clauses hold for an empty list) for the next word a painter is built ahead of.
+//
+// A SECOND WORD READ AHEAD (Dec 12, 2026; the keeper's row O3450): `roots`, the places the rider has stood on
+// since he crossed the Hollow Sentinel's seam (graft-seam.ts; the law of the look in graft-roots.test.ts). The
+// word stands in the contract's own sha dc6f864b285ead7aa09905eaf58eab92e3784365 (agent/contract-seam-roots;
+// the scene lists it in 7ed74ace96a26cbf39aca5413f4ef12f0c5e0aaf on agent/scene-seam-roots) and in no main
+// under this head (a head over e6621f0f). So the painter is built ahead as the bolt's was: ONE cast in ONE
+// named line, and the danger written above stands while the cast does. OWED, a cure of its own with this
+// test first: when a main holds WorldItem.roots under this head, AHEAD is emptied (red), the cast is taken
+// out, the painter reads `it.roots` and `roots` is a fifth word of WORDS.
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { READ_LIMIT_MS } from './limits';
@@ -46,7 +55,9 @@ vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
 const WORDS = ['path', 'cast', 'gates', 'boltGround'] as const;
 /** The casts allowed, each a file and the whole line as it stands (this file's head): words read ahead of a main. */
-const AHEAD: readonly { readonly file: string; readonly line: string }[] = [];
+const AHEAD: readonly { readonly file: string; readonly line: string }[] = [
+  { file: 'graft-seam.ts', line: 'const roots: unknown = (it as { roots?: unknown }).roots;' },
+];
 const contract = readFileSync(new URL('../../../src/contracts/world.ts', import.meta.url), 'utf8');
 const dir = new URL('../../../src/world/marks/', import.meta.url);
 const files = readdirSync(dir).filter((f) => f.endsWith('.ts'));

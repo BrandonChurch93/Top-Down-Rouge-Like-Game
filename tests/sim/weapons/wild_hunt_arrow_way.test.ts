@@ -80,7 +80,9 @@ describe('the Wild Hunt\'s homing arrow: how far its way leaves the straight lin
       const line = { x: s.after.x - hand.x, y: s.after.y - hand.y };
       const c = (cos(s.after.heading) * line.x + sin(s.after.heading) * line.y) / hypot(line.x, line.y);
       const deg = (Math.acos(Math.min(1, Math.max(-1, c))) * HALF_TURN_DEG) / Math.PI;
-      if (deg > greatest.deg) greatest = { deg, tick: s.tick, n: s.after.n };
+      // Row O3675: an angle that is no number is kept too, and no later angle takes its place (no number is
+      // greater than it), so the expect below can fail: it holds that every angle read is a number.
+      if (deg > greatest.deg || !Number.isFinite(deg)) greatest = { deg, tick: s.tick, n: s.after.n };
     }
     expect(turned, 'ticks on which an arrow\'s way turned').toBeGreaterThan(0);
     expect(Number.isFinite(greatest.deg)).toBe(true);

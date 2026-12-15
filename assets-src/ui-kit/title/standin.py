@@ -9,7 +9,8 @@ The layouts of the Title name the rider's picture `art/cache/knight_1280.webp`, 
 repo does not hold. Its making is in the record: research/round7/compose/art/art_index.json, the row `knight`
 (the path of the picked sheet KN1, Round 3, clean; its `box`; `alpha`; `join`), cut by research/round7/compose/
 art/artlib.py `piece` (the box of the sheet, the paint of a neighbouring figure that reaches into it cleared).
-This does the same, reading the row and the picture out of git (`origin/main`; neither is checked out here):
+This does the same, reading the row and the picture out of git (at HEAD, the commit the seat stands on: KIT 195, row
+O2899, the PICK at `take` of pipeline/art/ui_kit.mjs; neither is checked out here):
 nothing of the cut is typed. Both files are written OUTSIDE the tree's committed folders: a stand-in of a
 sheet is no picture of the kit. Needs Pillow, numpy, scipy. Reads no clock and no random number.
 """
@@ -20,7 +21,7 @@ from scipy import ndimage as ndi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
-REV = 'origin/main'
+REV = 'HEAD'
 INDEX = 'research/round7/compose/art/art_index.json'
 ID = 'knight'
 OUT = os.path.join(ROOT, 'out', 'work', 'title')

@@ -748,6 +748,24 @@ export const TRAIL = {
 //   the trail is for; the time is told by the Khan's keys and the entry mark. To undo: chevronStep.
 export const FORK_TRAIL = { look: 'forkTrail', stepL: 0.05, clearL: TRAIL.offMostL } as const;
 
+// THE SEAM OF CROSSED GRAFT (graft-seam.ts; the keeper's row O1835; game-plan/boss-cards/LA2-blackwood-weald.md
+// l.32, l.33). `look`, `crossed`, `returned`: the role's words of the ground and of its two states (src/sim/
+// boss/breaker-la2.ts, SEAM_KIND, SEAM_STATES; tests/world/marks/graft-seam.test.ts holds them equal).
+// PICK 204, THE FIGURES (the card names a dashed seam, hoof ticks and return arrows, and no measure but the
+// seam's length): the seam wears the neutral cue's line (CUE.widthInDarks) in dashes `dashL` long with `gapL`
+// of floor between them (four on the plan's 1.6 L); a tick is a stroke of the same line `tickLongL` long at
+// right angles beside each dash's middle, its near end `tickClearL` clear of the seam's line; a return arrow
+// is a head as long as the tick, `arrowWideL` across its base. WHY: one line's weight for every neutral cue,
+// and a head broad enough to hold its off-white at the plan's dark edge. A WORKING PICTURE: judged on stills
+// of the game. To undo: the numbers here.
+// PICK 205, "light the nearer side's ticks first" (l.32): the nearer side's ticks are lit from the lock and
+// the far side's stand in the graphite alone until the crossing turns them into arrows. WHY: no clock is
+// read (LR161), and the lit side says where to ride from. To undo: a share of the run in graft-seam.ts at
+// which the far side lights.
+// PICK 206, the return (l.33 names the second root and nothing of the ticks): the arrows are answered, so
+// ticks stand on both sides again, all lit. To undo: `returned` read as `crossed` in graft-seam.ts.
+export const GRAFT_SEAM = { look: 'seam', crossed: 'crossed', returned: 'returned', dashL: 0.28, gapL: 0.16, tickClearL: 0.1, tickLongL: 0.3, arrowWideL: 0.36 } as const;
+
 // THE RALLYING ROAR'S GUST (card W2, game-plan/ENEMIES-bosses.md l.500: "nothing is drawn on the floor but
 // litter stirring at the banner's foot ... On release a neutral gust spreads from the banner, 0 to 6 L:
 // separated puffs of the land's own litter, thin and pale, with no ring line, no band edge, no fill, no glow

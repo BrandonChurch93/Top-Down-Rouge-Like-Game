@@ -40,3 +40,31 @@ export function placesAs(
   if (prompt(screenOf(stands))) return { at: { ...fresh }, under: prompt(screenOf(stood)) ? under : { of: stood, at: { ...at } } };
   return { at: { ...fresh }, under: null };
 }
+
+/**
+ * WHAT A PRESS KEEPS (the keeper's row O3186 of work/OWED.md: on a computer and an iPad the Bestiary's grid,
+ * scrolled far down, jumped under the pointer as a tile was pressed and its page opened beside the grid; the
+ * finder names the Store, the Upgrades, the Stable, the Armoury and the Outfitter with it).
+ * game-plan/rulings/LR511.md l.173, (ad): "Where a moment opens on a chosen or focused row ... the list takes
+ * the shortest move from where it stood ... to a place at which (1) the row in hand is whole in view". So the
+ * list the pressed control stood in begins the moment its press makes WHERE IT STOOD, not at its top, and the
+ * page's asking after a press (src/app/inputs/lists.ts, `pressedAt`) then takes the shortest move from there:
+ * none where the control stands whole. Every other list of that moment begins at its top, as before.
+ * `pressed`: the control as it was composed before the press (undefined: none, or one the screen did not hold);
+ * `at`: the places as they stood then. Given: the places of the list, or the two lists of a window that moves
+ * both ways, that control stood in; a list never moved has none. The page gives them to `placesAs` among the
+ * places a moment begins with (`fresh`), for a moment of the SAME screen alone.
+ * PICK (the plan's words are of the row in hand; a list of the same name that no longer holds the control is
+ * not spoken of): the place is kept by the list's name. To undo: the page gives `placesAs` no place of a press.
+ */
+export function pressedPlaces(
+  pressed: { readonly list?: string; readonly across?: { readonly list: string } } | undefined,
+  at: Readonly<Record<string, number>>,
+): Record<string, number> {
+  const kept: Record<string, number> = {};
+  for (const list of [pressed?.list, pressed?.across?.list]) {
+    const stood = list === undefined ? undefined : at[list];
+    if (list !== undefined && stood !== undefined) kept[list] = stood;
+  }
+  return kept;
+}

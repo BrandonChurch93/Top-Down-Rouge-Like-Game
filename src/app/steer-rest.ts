@@ -58,3 +58,30 @@ export class SteerRest {
     return true;
   }
 }
+
+/**
+ * THE KEYS THAT ARE DOWN STEER, WHATEVER DEVICE WAS USED LAST (the lead's ruling kp105 (2), Dec 12, 2026, row
+ * O3400: "when the last step of a hand or a chest closes and live play starts again, every move key ... that
+ * is down steers from the first live step, held through or pressed inside the hand").
+ *
+ * WHY. The keys tell their steer only while they are the device used last (src/app/game.ts `steerFromKeys`).
+ * A Move key held through a hand whose card a click, a tap or a controller's button took was told to no one
+ * when the ride came back: the knight stood with the key down (MEASURED, tests/app/
+ * held-key-steers-after-a-hand.test.ts).
+ *
+ * THE RULE, asked once a picture after every device has told its own: true where a Move key is down and no
+ * other steering device of the page holds anything; the page then tells the keys' steer.
+ * I5 STANDS (exact-rules l.193; row O3221): keys that were down while the core waited for a rest (Controller
+ * lost was put away) are not told here until they were at rest once, whichever device ended that wait.
+ */
+export class HeldKeys {
+  /** The keys were down while the core waited for a rest, and have not been at rest since. */
+  private through = false;
+
+  /** `waits`: the core takes no steer until a rest is told (`Core.steerWaits`), at this picture. */
+  steer(held: Held, waits: boolean): boolean {
+    if (still(held.keys)) { this.through = false; return false; }
+    if (waits) this.through = true;
+    return !this.through && !held.thumb && still(held.lean) && !held.mouse;
+  }
+}

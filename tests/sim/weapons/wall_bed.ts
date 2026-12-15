@@ -16,7 +16,7 @@
 import { describe, expect, it } from 'vitest';
 import { levels, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, levelId } from '../../../src/sim/contract/index';
-import type { Bounds, DataId, Enemy, InputBody, LevelId, SimEvent, Vec, WeaponShape } from '../../../src/sim/contract/index';
+import type { Bounds, DataId, Enemy, EnemyHit, InputBody, LevelId, SimEvent, Vec, WeaponShape } from '../../../src/sim/contract/index';
 import { boundsOf, shapeOfLevel, walledLevel } from '../../../src/sim/field/maps';
 import { weapons } from '../../../src/sim/weapons/index';
 import { ridden, runWhile, still, weaponFixture } from './helper';
@@ -202,6 +202,8 @@ export interface Ride extends Flown {
   /** The body of the land's roster held against the wall, and the hits the weapon's own blows dealt it. */
   foe: Enemy;
   hits: number;
+  /** Row O3726: of the blows asked for that body, the ones that say they pierce (EnemyHit.pierces): a shot's own where the weapon's other blows say none. */
+  pierced: number;
   /** The beats the weapon sent. */
   fired: Fired[];
   /** How far off the face the knight stood when he threw. */
@@ -254,18 +256,32 @@ export function rideAtWall(level: LevelId, side: Side, weapon: { id: DataId; ran
   const shapes: WeaponShape[][] = [];
   const fired: Fired[] = [];
   let hits = 0;
+  // Row O3726: the enemies' own door for a hit is watched for the span, each ask handed on whole and its answer
+  // back. The door is one for every ride of a file (src/sim/index.ts, buildModules), so it is laid back whether
+  // the span ends or throws.
+  let pierced = 0;
+  const door = m.modules.enemies;
+  const asked = door.damage;
+  door.damage = (s, c, h: EnemyHit) => {
+    if (h.enemyId === foe.id && h.pierces === true) pierced += 1;
+    return asked.call(door, s, c, h);
+  };
   const span = spanOf((s) => ctx.ticks(s));
-  for (let i = 0; i < span; i++) {
-    foe.pos = { ...held };
-    foe.prev = { ...held };
-    for (const e of step(m)) {
-      if (e.type === 'weaponFired') fired.push({ ...e, tick: state.clock.tick });
-      if (e.type === 'enemyHit' && e.id === foe.id && e.weapon === weapon.id && e.kind !== 'status') hits += 1;
+  try {
+    for (let i = 0; i < span; i++) {
+      foe.pos = { ...held };
+      foe.prev = { ...held };
+      for (const e of step(m)) {
+        if (e.type === 'weaponFired') fired.push({ ...e, tick: state.clock.tick });
+        if (e.type === 'enemyHit' && e.id === foe.id && e.weapon === weapon.id && e.kind !== 'status') hits += 1;
+      }
+      shapes.push((state.shapes ?? []).map((s) => ({ ...s, shape: { ...s.shape } })));
     }
-    shapes.push((state.shapes ?? []).map((s) => ({ ...s, shape: { ...s.shape } })));
+  } finally {
+    door.damage = asked;
   }
   expect(foe.gone).toBe(false);
-  return { m, bounds, foe, hits, fired, off, ...flown(shapes, bounds, weapon.id, kind) };
+  return { m, bounds, foe, hits, pierced, fired, off, ...flown(shapes, bounds, weapon.id, kind) };
 }
 
 // ---------------------------------------------------------------------------------------------------

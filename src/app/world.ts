@@ -209,6 +209,8 @@ export interface CoveredBox { x: number; y: number; w: number; h: number }
 export interface TakesCovered { setCovered?(figures: readonly CoveredBox[] | null, standing?: readonly CoveredBox[] | null): void }
 /** The name of the run's clock's part in the layouts of the screens over a ride (src/ui/layouts: at each file's top level, its words the key `run.hud.clock`). */
 export const RUN_CLOCK = 'clock';
+/** The name of the boss warning's banner's part in the layouts of the screens that show a warning (src/ui/layouts/boss_warning and the lessons' files of src/ui/layouts/teach_captions that lay it: at each file's top level, the kit's part `banner.danger`). */
+export const WARNING_BANNER = 'boss warning banner';
 /**
  * THE BOX OF THE RUN'S CLOCK, TOLD TO THE SCENE BEFORE EACH DRAWING (the keeper's row O2577; the lead's pm171 of
  * Dec 10, 2026, 1:51 AM MT: "on the sideways phone at the fields top the runs clock is drawn across the upper
@@ -225,18 +227,34 @@ export const RUN_CLOCK = 'clock';
  * PICK (the door says "the run's clock" and names no part): THE CLOCK'S OWN BOX ALONE, not its two flourishes
  * beside it. Why: the row is of the numerals on the spikes; the flourishes are small and stand lower. To undo:
  * hand the flourishes' boxes with it.
- * PICK (the door takes two lists in one call): THE FIRST LIST IS HANDED null, AS IT STOOD: no file of the page
- * tells the figures' boxes (the keeper's row O893 (iii), not this row), and null "takes a list back", which
- * for a list never told changes nothing. To undo: hand the banner's boxes here when that row is built.
+ * THE BOX OF THE BOSS WARNING'S BANNER, IN THE FIRST LIST (the keeper's row O893 (iii); src/contracts/
+ * level-scene.ts `setCovered`: "`figures`, the boxes the scene holds its damage figures from under (the boss
+ * warning's banner ...)"; this one call lent to the scene's builder by the app's builder, Dec 12, 2026,
+ * 2:34 PM MT). The banner is the laid part named WARNING_BANNER at the list's top level, placed as the clock
+ * is; the first list is null where the screen laid shows no such part with a box and a pin, and under the
+ * same three takings back as the clock's. Each list is told by its own part: a warning with no clock hands
+ * the banner's box and null.
+ * PICK (the door says "the boss warning's banner" and names no part): THE BANNER'S OWN PLATE ALONE, not the
+ * name and the kind word laid on it. Why: the scene keeps a figure under a box's foot, and the plate is what
+ * hides a figure. To undo: hand the words' boxes with it.
+ * PICK: A BANNER A BINDER HAS HIDDEN IS NOT HANDED (src/ui/layouts.ts `hidden`: "leave the element and its
+ * children out"): what is not laid covers nothing. The clock's finding stays as it stood. To undo: drop the
+ * word `hidden` from the banner's finding.
  * PICK: TOLD AT EVERY PICTURE, as `tellFieldHalted` is: the scene keeps the word through reset(), and the same
  * word told again changes nothing in it. To undo: tell at a change of the screen alone.
  */
 export function tellCovered(scene: TakesCovered, laid: { laid: { elements: readonly LayoutElement[] }; family: Family } | null, lay: WindowLayout): void {
-  const clock = laid === null || laid.family !== lay.family ? undefined : laid.laid.elements.find((el) => el.name === RUN_CLOCK && el.box !== undefined && el.pin !== undefined);
-  if (clock === undefined) { scene.setCovered?.(null, null); return; }
-  const [x, y, width, height] = clock.box as [number, number, number, number];
-  const rect = pinnedRect(lay, { x, y, width, height }, clock.pin as Pin);
-  scene.setCovered?.(null, [{ x: rect.x, y: rect.y, w: rect.width, h: rect.height }]);
+  const parts = laid === null || laid.family !== lay.family ? [] : laid.laid.elements;
+  const placed = (el: LayoutElement): boolean => el.box !== undefined && el.pin !== undefined;
+  const boxOf = (part: LayoutElement | undefined): CoveredBox[] | null => {
+    if (part === undefined) return null;
+    const [x, y, width, height] = part.box as [number, number, number, number];
+    const rect = pinnedRect(lay, { x, y, width, height }, part.pin as Pin);
+    return [{ x: rect.x, y: rect.y, w: rect.width, h: rect.height }];
+  };
+  const banner = parts.find((el) => el.name === WARNING_BANNER && placed(el) && el.hidden !== true);
+  const clock = parts.find((el) => el.name === RUN_CLOCK && placed(el));
+  scene.setCovered?.(boxOf(banner), boxOf(clock));
 }
 /**
  * The part of a scene that takes the player's Guide arrows (the level's view, `setGuideArrows`; the scene agent's
@@ -321,6 +339,11 @@ export class WorldBoot {
    * first use and at every telling); null until the page first says one.
    */
   private family: string | null = null;
+  /**
+   * The paintings of the page the page last said (src/ui/paint.ts `ScreenTeller`: the kit reads the screen that
+   * stands at its first use and at every telling); null until the page first says them.
+   */
+  private paged: string | null = null;
   private listing: Promise<void> | null = null;
   /** The land asked for has answered. */
   private entered = false;
@@ -735,13 +758,27 @@ export class WorldBoot {
    * is the one the kit loaded in: nothing is told. Inside a ride and at the time over one a change tells
    * nothing: no row of those times is a family's alone, and the menus told after it read the family then.
    * A caller that says no family is as before.
+   * THE PAGE'S PAINTINGS (`paged`; the keeper's row O3483, the lead's ruling kt110 (4) of Dec 12, 2026: "the
+   * page paintings that never stand together ... are held ONE AT A TIME: the app takes a page painting up when
+   * its page opens and lets it go when the page closes"): a row of the kit may be held by its page
+   * (src/ui/kit-register.ts `KitPart.screens`), and the kit reads the screen that stands at each telling and
+   * not between. The page says, with every asking, the rows the screen that stands lays by that word (the
+   * register's own list of them, `pageRows`, as one word); where it is another than the last and the menus or
+   * the time over a ride stand, that time is told AGAIN and waited for as at its first telling (the kit lets
+   * the left page's paintings go, then takes the told page's). The first said is what the kit loaded in:
+   * nothing is told. Two screens that lay the same rows say the same word: nothing is told between them.
+   * Inside a ride a change tells nothing: a ride holds no painting of the menus or of the time over it, and
+   * the time told after it reads the screen then. A caller that says none is as before.
    */
-  holds(kit: TakesHold, word: Hold, asked?: readonly string[], family: string | null = null): Promise<void> | null {
+  holds(kit: TakesHold, word: Hold, asked?: readonly string[], family: string | null = null, paged: string | null = null): Promise<void> | null {
     const list = word !== 'run' || asked === undefined ? null : asked.join('\n');
     // A TURN AT THE MENUS (`family`, above): the window's family is another than the one last said.
     const turned = family !== null && this.family !== null && family !== this.family;
     if (family !== null) this.family = family;
-    if (word === this.held && (word !== 'run' || list === this.listed) && !(turned && word === 'menus')) return null;
+    // A CHANGE OF PAGE (`paged`, above): the screen that stands lays other paintings than the one last said.
+    const opened = paged !== null && this.paged !== null && paged !== this.paged;
+    if (paged !== null) this.paged = paged;
+    if (word === this.held && (word !== 'run' || list === this.listed) && !(turned && word === 'menus') && !(opened && word !== 'run')) return null;
     const from = this.held;
     const fresh = list !== this.listed;
     this.held = word;

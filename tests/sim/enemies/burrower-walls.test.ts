@@ -1,7 +1,7 @@
 // O32 (work/OWED.md, D's row, "Walls that ... clip a blast"), the Burrower's part: a map's wall cuts its
 // Fissure strip. game-plan/ENEMIES-behaviours.md l.467 (Erupt, Tell): "If terrain blocks the strip, clip it
 // before the tell"; l.478 (Double Break, Tell): "Clip against terrain before either tell". The strip is a
-// capsule that hurts and a box that is painted, shapes the contract's key of the walls cuts nothing on
+// box that hurts and the same box painted (the keeper's rows O778, O780), a shape the contract's key of the walls cuts nothing on
 // (clip.ts, clipCentre), so the hand shortens the strip itself: it ends where its middle line from the seam
 // first meets a solid the contract's key is cut by (clipWalls).
 //
@@ -10,7 +10,7 @@
 // and no number of the game.
 import { describe, expect, it } from 'vitest';
 import { SOLID_STOPS, clipsMark, solidCapsule } from '../../../src/sim/contract/index';
-import type { BoxShape, Enemy, Hazard, Shape, Solid, SolidClass, Vec } from '../../../src/sim/contract/index';
+import type { BoxShape, Enemy, Hazard, Solid, SolidClass, Vec } from '../../../src/sim/contract/index';
 import { burrower } from '../../../src/sim/enemies/burrower';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { num } from '../../../src/sim/enemies/reads';
@@ -26,7 +26,6 @@ const BODY = 'Root Creeper';
 const FILE_MS = RIDE_LIMIT_MS;
 
 type Form = 'regular' | 'elite';
-type Capsule = Extract<Shape, { kind: 'capsule' }>;
 const headingOf = (form: Form): string => (form === 'elite' ? DOUBLE : ERUPT);
 const CLASSES = Object.keys(SOLID_STOPS) as SolidClass[];
 const QUARTER = Math.PI / 2;
@@ -53,13 +52,15 @@ function toTell(bed: HandBed, e: Enemy): Hazard {
   return bed.hazardsOf(e)[0]!;
 }
 
-/** The two ends of a strip's hurt along a bearing from a seam: the least and the most of it, its round ends in. */
+/** The two ends of a strip's hurt along a bearing from a seam: the least and the most of it, and its half width across (`r`): the rectangle that hurts. */
 function reach(h: Hazard, seam: Vec, dir: Vec): { from: number; to: number; r: number } {
-  const c = h.shape as Capsule;
-  expect(c.kind).toBe('capsule');
-  const a = (c.x0 - seam.x) * dir.x + (c.y0 - seam.y) * dir.y;
-  const b = (c.x1 - seam.x) * dir.x + (c.y1 - seam.y) * dir.y;
-  return { from: Math.min(a, b) - c.r, to: Math.max(a, b) + c.r, r: c.r };
+  const b = h.shape as BoxShape;
+  expect(b.kind).toBe('box');
+  const mid = (b.x - seam.x) * dir.x + (b.y - seam.y) * dir.y;
+  const along = Math.abs(b.hx * dir.x + b.hy * dir.y);
+  // A box shorter than wide lies with its half vector across (hand.ts, cardBox): its reach along is then `w`.
+  const across = Math.abs(b.hx * dir.y - b.hy * dir.x);
+  return along >= across ? { from: mid - along, to: mid + along, r: b.w } : { from: mid - b.w, to: mid + b.w, r: across };
 }
 
 /** The two ends of a strip's painted box along a bearing from a seam, and its half width across. */
@@ -208,9 +209,10 @@ describe('the second strip of a Double Break at a map\'s wall (l.478, "Clip agai
     expect(plain.bed.until(() => keysOf(plain.e).st === 'move' || plain.bed.hazardsOf(plain.e).length === 0)).toBe(true);
     const two = toTell(plain.bed, plain.e);
     const seam2 = { x: plain.e.pos.x, y: plain.e.pos.y };
-    const c = two.shape as Capsule;
-    const len = Math.hypot(c.x1 - c.x0, c.y1 - c.y0);
-    const dir = { x: (c.x1 - c.x0) / len, y: (c.y1 - c.y0) / len };
+    const c = two.shape as BoxShape;
+    expect(c.kind).toBe('box');
+    const len = Math.hypot(c.hx, c.hy);
+    const dir = { x: c.hx / len, y: c.hy / len };
     const width = num(DOUBLE, 'secondStripWidth_L');
     const back = num(DOUBLE, 'seamBack_L');
     const ahead = num(DOUBLE, 'secondStripLength_L') - back;

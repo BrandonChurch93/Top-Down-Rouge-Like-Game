@@ -6,7 +6,10 @@ track and shows the fill only inside it (the row's `well_mask`; asked by the scr
 Dec 3, 2026, 11:00 AM MT).
 
     python3 assets-src/ui-kit/wells/make.py                      writes the masks and wells.json
-    python3 assets-src/ui-kit/wells/make.py --rev origin/main    the commit the record's measure is read from
+    python3 assets-src/ui-kit/wells/make.py --rev <commit>       the commit the record's measure is read from; with
+                                                                 no word, HEAD, the commit the seat stands on
+                                                                 (KIT 195, row O2899: the PICK at `take` of
+                                                                 pipeline/art/ui_kit.mjs)
     python3 assets-src/ui-kit/wells/make.py --check              writes nothing; exit 1 when a mask or wells.json is
                                                                  not what the track's picture and the measure
                                                                  wells.json names give now
@@ -287,7 +290,7 @@ def make(text, measure):
 
 def main(argv):
     check = '--check' in argv
-    rev = argv[argv.index('--rev') + 1] if '--rev' in argv else 'origin/main'
+    rev = argv[argv.index('--rev') + 1] if '--rev' in argv else 'HEAD'
     index_path = os.path.join(HERE, INDEX)
     if check:
         # The measure wells.json names, read by its own blob: the same text, whatever main holds now.

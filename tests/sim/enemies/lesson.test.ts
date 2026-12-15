@@ -191,9 +191,13 @@ describe('the lesson tell\'s reserved place', () => {
 });
 
 describe('at most one active warning of the new role in the beat', () => {
-  /** Two bodies of one role that is not the Pack Flanker's (whose Cut-in has a lesson cap of its own), both ready. */
+  /**
+   * Two bodies of one role, both ready: a role whose card lets two stand at once outside a beat. Not the Pack
+   * Flanker's (its Cut-in has a lesson cap of its own) and not the Heavy Shieldbearer's (its Shove is "one
+   * active" by its own card under LA6, ENEMIES-behaviours.md l.167; the lead's en33 of Dec 10, 2026).
+   */
   function pair(bed: Bed): Enemy[] {
-    return [set(bed, 'Ogre-Knight', 'regular', 0, near(SHOVE, true)), set(bed, 'Ogre-Knight', 'regular', 2, near(SHOVE, true))];
+    return [set(bed, 'Boar Raider', 'regular', 0, near(HOOK, true)), set(bed, 'Boar Raider', 'regular', 2, near(HOOK, true))];
   }
 
   it('with no beat two of them hold places at once (the set-up bites)', () => {
@@ -221,7 +225,7 @@ describe('at most one active warning of the new role in the beat', () => {
   it('a body of another role is not held by it: beside the new role\'s one warning it takes the other place', () => {
     const bed = makeBed();
     const two = pair(bed);
-    const other = set(bed, 'Boar Raider', 'regular', 4, near(HOOK, true));
+    const other = set(bed, 'Ogre-Knight', 'regular', 4, near(SHOVE, true));
     beginBeat(bed, two[0]!.role);
     let both = false;
     bed.step(beatOf(bed) - 1, () => {

@@ -19,6 +19,7 @@ import { STRAY_KIND, STRAY_LOOKS } from '../../../src/world/effects/strays';
 import { CUTOFF_ARROW_KIND, CUTOFF_ARROW_LOOK } from '../../../src/world/effects/cutoff';
 import { HOOF_DUST_LOOK } from '../../../src/world/effects/hoof';
 import { RING_LOOKS } from '../../../src/world/effects/rings';
+import { DUST_CLOUD_LOOK } from '../../../src/world/effects/cloud';
 import { SHUFFLE_DUST_LOOK } from '../../../src/world/effects/ogre';
 import { STONE_BOUNCE_LOOK } from '../../../src/world/effects/stones';
 import { RALLIED_LOOK, STATUS_KIND, STATUS_LOOKS } from '../../../src/world/effects/status';
@@ -482,7 +483,8 @@ describe('installEffects', () => {
     expect(n).toBe(lines.length);
     // RESTATED Dec 6, 2026 for the Rune Stones' bounce (stone-bounce.test.ts): one line more on the kind `ring` after the field's small lights
     // RESTATED Dec 7, 2026 for the Ogre's shuffle dust (shuffle-dust.test.ts): one line more on the kind `ring` after the bounce's
-    const rings = [...RING_LOOKS.map((look) => `${PACK}|ring|${look}|${ANY}`), `${PACK}|ring|${STONE_BOUNCE_LOOK}|${ANY}`, `${PACK}|ring|${SHUFFLE_DUST_LOOK}|${ANY}`];
+    // RESTATED Dec 13, 2026 for the Deathshead's dust cloud (dust-cloud.test.ts; the keeper's row O3531): one line more on the kind `ring` after the shuffle dust's
+    const rings = [...RING_LOOKS.map((look) => `${PACK}|ring|${look}|${ANY}`), `${PACK}|ring|${STONE_BOUNCE_LOOK}|${ANY}`, `${PACK}|ring|${SHUFFLE_DUST_LOOK}|${ANY}`, `${PACK}|ring|${DUST_CLOUD_LOOK}|${ANY}`];
     // the marks of a body, then the one line of a regular's swing (status.test.ts, swing.test.ts)
     const marks = STATUS_LOOKS.map((look) => `${PACK}|${STATUS_KIND}|${look}|${ANY}`);
     const swing = `${PACK}|${SWING_KIND}|${ANY}|${ANY}`;

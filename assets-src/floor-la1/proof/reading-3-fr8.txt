@@ -1,0 +1,106 @@
+LOT WZ, A BLIND READING OF THE FLOORS' PICTURES. floor reader 8, Dec 12 2026. No test, no git, no row, no sheet of the builder read.
+Each claim: MEASURED (by a count of pixels, the script named), SEEN (by my eye, at the size named), or NOT. Places are in each picture's own pixels, x across, y down.
+
+HOW BLIND. Two slips of mine, both told at once:
+ 1. At my first quarter-size look of the strip its headings were legible: a heading on what a fresh eye would fault, an item on small stones lying on the paving of lots 22 and 101, the lot numbers. So item (b) of part 1 is NOT wholly blind.
+ 2. At 6:31 AM I read the strip's TEXT HEAD whole (the builder's own list) before this sheet was written; told to the keeper at 6:31:41 AM. Marked below: BLIND = read and noted before that; AFTER THE HEAD = after it.
+    The strip's 600% cuts of lots 22 and 92 I first saw before the head but wrote nothing of them then; all that is written of the strip here is from views made after it: AFTER THE HEAD.
+ Packet 3 was read after the head too; the head spoke of the still's three lots, not of packet 3 as far as I read it. Rows O2869, O3337, O3352, the proof folder, tests/world/floors, recipes, records, commit words: NOT read.
+
+PART 1. THE STILL (2048 x 1536, a JPEG; the iPad's window, the field alone) AND THE STRIP (2275 x 6213, a JPEG).
+(a) PAVING. BLIND. 15 patches MEASURED (a colour mask of the slab's pink grey; boxes x0-x1, y0-y1), each SEEN at 400%:
+   P1 x80-201 y84-164, 4 slabs
+   P2 x634-849 y89-172
+   P3 x1675-1921 y142-249, a band of about 13 slabs rising to the right (the strip's lot 92)
+   P4 x1078-1323 y229-351, two clusters with a gap (lot 101)
+   P5 x708-876 y273-345, 7 slabs in two pairs, grass in the joint
+   P6 x288-353 y405-512, an upright run of 7, one slab notched
+   P7 x1949-2047 y429-532, cut by the window's right edge
+   P8 x1036-1181 y564-648, about 9 slabs, above the knight
+   P9 x743-877 y609-697, a slanted run of 8
+   P10 x532-773 y750-894, the largest, about 20 slabs
+   P11 x1500-1583 y847-933, compact, 9 slabs
+   P12 x220-465 y886-994
+   P13 x705-856 y952-1051, 11 slabs
+   P14 x1158-1281 y1092-1192, 7 slabs, one small slab with a bite
+   P15 x649-774 y1123-1219, 7 slabs (lot 22)
+   and a sliver of slab at the left edge, about (0-15, 835-860).
+ OUTLINE, SEEN 400%, BLIND: every slab is a rhombus with a chipped, ragged contour and a dark olive rim, about 3 px thick under its two lower sides. Slabs are closed shapes with near-square corners.
+ ENDS OF PATCHES, SEEN 400%, BLIND: soft. Small faded, half-sunk slab bits and dark pebbles lie at the ends: P1 (186,139), (148,162); P3 (1918,186), (1716,255); P4 (1074,313); P5 (860,341); P6 (324,514); P7 (2004,538); P8 (1026,634), (1124,647); P14 (1288,1170).
+ ENDS OF RIMS: at 400% of the still NOT told (BLIND). On the strip at 600%, SEEN, AFTER THE HEAD: the thick lower rims taper out toward the slab's side corners (soft). Three places end HARD:
+   - lot 22, the top slab: the thin dark line along its upper right side, still (740,1123) to (757,1133), stops short and square at the slab's right corner. MEASURED: dark 76-100 along 22 px, then 121, 132, 135 in the next 3 px (the ground's median is 124).
+   - lot 101: a short straight dark stub up-left of the top slab, still (1234,236) to (1248,228), lying OUTSIDE the slab like the rim of a slab that is not there. MEASURED: dark 97-113 along 17 px, both ends within 3 px (147, 139, 122 before; 122, 128, 133 after).
+   - lot 92, the right end slab: the dark line along its upper right side ends blunt at the corner about (1926,160). MEASURED: dark 69-102 along 36 px, then 95, 110, 127, 138.
+   No soft end was measured beside them for a comparison: soft or hard is my eye at 600%, the numbers are as they stand.
+ NOTCHED AND STEPPED SLABS, SEEN 600%, AFTER THE HEAD: lot 92's left end slab has a bite out of its lower right side with square inner corners, about (1702-1718, 235-244); lot 92's middle slab is stepped, about (1837-1886, 165-190). BLIND at 400%: a stepped slab (a small slab fused on a bigger one, no joint) in P2 about (712-768, 98-136), in P4, P12, and a like one in P8.
+ LOT 101, SEEN 600%, AFTER THE HEAD: between its two clusters a rhombus of bare earth the size of a slab, about (1249-1278, 257-282), with one straight side: it can be taken for a slab left out.
+ THE PHONE'S CUT of lot 22, SEEN, AFTER THE HEAD: the same lot, the same six boulders in the same places; no difference seen.
+(b) LYING ON THE PAVING AS IF BY CHANCE. SEEN 400% (NOT wholly blind, slip 1); the boulders of lots 22 and 101 SEEN again at 600% AFTER THE HEAD, the same places:
+   P15 (lot 22): SIX boulders, each a grey block with a bright grass fringe at its foot: THREE ON slabs (736,1148) in the joint of two slabs, (680,1174), (721,1185); ONE touching the right edge (768,1168); TWO beside on earth (698,1210), (757,1203).
+   P4 (lot 101): FOUR boulders: ONE ON a slab's corner, big, with a bright grass ring (1226,320); TWO at the slab's edge (1253,326), (1266,328); ONE on grass (1240,346).
+   P10: ONE clump of purple flowers with a grass tuft over a slab's edge (623-679, 826-869); two boulders beside it (677,868), (661,888); a pebble (523,843).
+   COUNT: 5 things ON paving (4 boulders, 1 flower clump), 3 touching an edge, in 3 patches of 15. P12 is the same group as P4's left cluster WITHOUT the boulder.
+(c) THE GRASS. BLIND. SEEN at 100% in four quarters: no hard straight line, no closed square, no seam. MEASURED: no row or column seam (strongest 3.8 deviations); the only one-pixel lines of 200 px or more are the knight's lance and bar (y699-711, y839-857) and the pillar (x262-353, y1244-1536): not the grass. (Measured AFTER THE HEAD by the script that finds the squares of part 2.)
+   A slanted line of slope 0.5 from (0,1202), 7.6 deviations over 666 px: MEASURED; NOT SEEN at 200%.
+   REPEAT OF THE GROUND: MEASURED, the fine picture of the grass repeats every 1,094 px across and down (r 0.37 across, 0.39 down); by eye two places 1,094 px apart do NOT look alike: NOT SEEN.
+   REPEAT OF THE PAVING: MEASURED (cross-correlation of the grey picture): P2, P4, P10 and P12 are FOUR COPIES OF ONE LOT with slabs left out here and there (its big slab r 0.98, 0.97, 0.84; its stepped slab r 0.92 and 0.90; the same offset (167,-47) between its two groups in P2, P4, P10); P11 is that lot's second group alone (r 0.91 in P10). P9's left part again in P10 (r 0.79). P1, P3, P5, P6, P7, P8, P13, P15: no twin at r 0.55 or more. SEEN at 400%: the stepped slab three times.
+(d) WHAT A PLAYER WOULD TAKE FOR A FAULT (my judgment, no measure): boulders with their own grass fringe standing on stone slabs (lot 22 above all: three on one small patch, three more around it, all one drawing); flowers growing out of a slab; the same lot four times in one window, known by its stepped slab; the detached dark stub at lot 101; the bitten slab at lot 92.
+   Other things in the still: a pillar x231-385 y1329-1535, the knight about (960-1150, 640-830) with a red bar and a grey pointer below, purple flowers at (1549-1619,0-29) and (1538-1605,389-448), yellow flowers about (360,165), (62,950), (1390,765), (1940,990), boulder groups at (2005-2047,6-45), (1310-1359,761-814), (1635-1676,1040-1070), (0-33,1420-1485), (398-451,1424-1479).
+(e) WHAT I CANNOT TELL AT THIS SIZE: whether the hard rim ends are in the game's drawing or made by the JPEG and the enlarging (how the strip was enlarged is unknown to me); whether the pebbles belong to the lot or to the scatter; whether a one-pixel seam like those of part 2 would survive this JPEG; whether any of it moves.
+
+PART 2. PACKET 3, EIGHT PICTURES (PNG; sha256 of all eight equal to the builder's list). Each SEEN whole at 100% in tiles (four or six a picture), the places named SEEN at 400%.
+In none of the eight a knight, a pillar or a bar: the floor alone (SEEN). Counts MEASURED by colour masks (m3.py): patches by the slab mask, give or take 2; boulders counted from 60 px up, the eye sees more small ones; flower clumps checked by eye.
+PICTURE 1 (reading-3-01.png, 2048 x 1536). 43 patches of paving, about 336 slabs; boulders: 23 stones over 60 px in 12 groups; purple flower clumps 3; yellow 10.
+   ON THE PAVING (SEEN 400%): 4 places: purple flowers at (680,577), over two slabs in the middle of patch x648-734 y503-621; yellow flowers at (1586,1218), cover the left part of a slab of patch x1574-1700 y1182-1264; purple flowers at (104,372), over the top right slabs of patch x9-125 y354-448; boulder at (700,525), one of three overlaps the top slab of patch x648-734 y503-621.
+   NEAR, NOT ON (SEEN 400%, save where said): boulders (1069,603) at the end of patch x900-1061 y594-687 (100% only).
+   HARD LINES: none SEEN at 100%; none MEASURED (no one-pixel line of 200 px or more).
+   REPEATS, MEASURED: 8 patches have a twin in the same picture at r 0.8 or more (23 at r 0.65 or more); the grass's fine picture repeats at (820,0) r 0.32, (0,715) r 0.24. No repeat of the grass noticed by eye at 100%: NOT SEEN.
+   Shapes: bands rising to the right (x355-545 y1068-1150; x800-995 y1136-1223; x1124-1324 y823-913), an upright run (x776-843 y906-1002), compact lots. Patches cut by the picture's edge: 5 (left 3, bottom 2).
+PICTURE 2 (reading-3-02.png, 2556 x 1179). 19 patches of paving, about 153 slabs; boulders: 7 stones over 60 px in 3 groups; purple flower clumps 6; yellow 2.
+   ON THE PAVING (SEEN 400%): NOTHING.
+   NEAR, NOT ON (SEEN 400%, save where said): a boulder's grass ring touches the end slab at (1030,650); yellow flowers (2029,52) stand 10 px off the end slab of patch x2066-2231 y24-146.
+   HARD LINES: none SEEN; MEASURED two weak short runs (a level one at y62 x1957-2168, an upright one at x178 y224-426, jump 13.1 and 10.4 against 9.1 and 7.1 beside): NOT SEEN at 400%.
+   REPEATS, MEASURED: 5 patches have a twin in the same picture at r 0.8 or more (11 at r 0.65 or more); the grass's fine picture repeats at (1071,0) r 0.38, (414,0) r 0.12. No repeat of the grass noticed by eye at 100%: NOT SEEN.
+   A NEARER VIEW: the slabs are larger than in pictures 1, 3-7. The upper left (x0-600, y0-560) holds NO paving, three purple clumps alone: the scatter is uneven. Patches cut by the edge: 8, slivers counted.
+PICTURE 3 (reading-3-03.png, 2556 x 1179). 41 patches of paving, about 307 slabs; boulders: 13 stones over 60 px in 8 groups; purple flower clumps 4; yellow 8.
+   ON THE PAVING (SEEN 400%): 3 places: boulders at (279,475), two on the slabs of patch x202-296 y441-498; boulders at (1836,980), three on the slabs of patch x1742-1873 y925-1016, the big one in its middle; boulder at (590,690), one of four overlaps the end slab of the long band x565-805 y609-711.
+   NEAR, NOT ON (SEEN 400%, save where said): six boulders (775-822,824-874) stand 5 px off patch x805-867 y864-930; purple (1367,1092) and yellow (1512,1137) 13 and 25 px off the bottom patch.
+   HARD LINES: none SEEN at 100%; none MEASURED.
+   REPEATS, MEASURED: 7 patches have a twin in the same picture at r 0.8 or more (21 at r 0.65 or more); the grass's fine picture repeats at (803,0) r 0.43, (950,0) r 0.23. No repeat of the grass noticed by eye at 100%: NOT SEEN.
+   The long band x565-805 y609-711 (about 13 slabs) rises to the right. A lone slab at (1884-1924,974-994). Patches cut by the edge: 9, slivers counted.
+PICTURE 4 (reading-3-04.png, 2048 x 1536). 36 patches of paving, about 287 slabs; boulders: 18 stones over 60 px in 9 groups; purple flower clumps 8; yellow 7.
+   ON THE PAVING (SEEN 400%): 1 place: boulder at (872,445), one of a cluster of seven overlaps the top slab of patch x799-920 y480-522.
+   NEAR, NOT ON (SEEN 400%, save where said): yellow flowers (579,1188) 10 px under the band x526-655 y1117-1183; yellow (1477,1262) 10 px off patch x1501-1654 y1270-1349.
+   HARD LINES: none SEEN at 100%; none MEASURED.
+   REPEATS, MEASURED: 8 patches have a twin in the same picture at r 0.8 or more (23 at r 0.65 or more); the grass's fine picture repeats at (821,0) r 0.32, (0,715) r 0.26. No repeat of the grass noticed by eye at 100%: NOT SEEN.
+   Patches cut by the edge: 10 (the most of the eight).
+PICTURE 5 (reading-3-05.png, 2556 x 1179). 36 patches of paving, about 271 slabs; boulders: 18 stones over 60 px in 10 groups; purple flower clumps 2; yellow 8 (a ninth cut by the right edge at (2550,225), SEEN).
+   ON THE PAVING (SEEN 400%): 2 places: purple flowers at (396,1121), over the lower right slabs of patch x329-422 y1079-1140; boulder at (912,868), the bigger of two overlaps the left slab of patch x906-970 y828-892.
+   NEAR, NOT ON (SEEN 400%, save where said): yellow flowers (2263,326) touch the left slab of patch x2268-2361 y287-348; four boulders (351-383,268-300) 10 px off patch x229-350 y219-273.
+   HARD LINES: none SEEN at 100%; none MEASURED.
+   REPEATS, MEASURED: 5 patches have a twin in the same picture at r 0.8 or more (20 at r 0.65 or more); the grass's fine picture repeats at (803,0) r 0.44, (950,0) r 0.26. No repeat of the grass noticed by eye at 100%: NOT SEEN.
+   At patch x221-380 y120-165 the lower slabs lie half under earth, pale, their outline fading (a soft worn end, SEEN 400%). Patches cut by the edge: 3.
+PICTURE 6 (reading-3-06.png, 2048 x 1536). 38 patches of paving, about 263 slabs; boulders: 15 stones over 60 px in 13 groups; purple flower clumps 3; yellow 8.
+   ON THE PAVING (SEEN 400%): 4 places: yellow flowers at (1946,1038), on the slabs in the middle of patch x1894-2039 y997-1067; boulders at (1600,420), two over the left slabs' edges of patch x1588-1699 y380-455; boulder at (1165,115), the lower of two overlaps the top slab of patch x1146-1236 y102-182; boulder at (385,1435), one on the top slab of patch x315-395 y1418-1506, its twin beside on grass.
+   NEAR, NOT ON (SEEN 400%, save where said): yellow (1698,197) 20 px under patch x1702-1760 y122-169.
+   HARD LINES: A CLOSED SQUARE ON THE GRASS, MEASURED: four one-pixel lines at x695, x1105, y562, y972, a square of 410 by 410 px (jump 17.7 to 19.6 against 9.0 to 9.9 beside, on all four sides); its middle (900,767), the picture's middle (1024,768). NOT SEEN by me at 100% on the first pass; SEEN at 400% at all four corners as a break where the grass blades do not meet, and faintly at 196% along the right side.
+   REPEATS, MEASURED: 4 patches have a twin in the same picture at r 0.8 or more (19 at r 0.65 or more); the grass's fine picture repeats at (820,0) r 0.28, (0,715) r 0.23. No repeat of the grass noticed by eye at 100%: NOT SEEN.
+   Patches cut by the edge: 9.
+PICTURE 7 (reading-3-07.png, 2556 x 1179). 38 patches of paving, about 295 slabs; boulders: 18 stones over 60 px in 12 groups; purple flower clumps 3; yellow 9 (a tenth cut by the bottom edge at (1555,1172), SEEN).
+   ON THE PAVING (SEEN 400%): 2 places: purple flowers at (1879,195), over two slabs of patch x1832-1960 y173-237; boulders at (2325,915), three of four on the slabs of patch x2270-2420 y895-980.
+   NEAR, NOT ON (SEEN 400%, save where said): purple flowers (567,612) touch the end slab of the long band x352-594 y589-698; yellow (1830,495) 3 px off patch x1829-1914 y483-574.
+   HARD LINES: A CLOSED SQUARE ON THE GRASS, MEASURED: lines at x1076, x1478, y388, y790, a square of 402 by 402 px (jump 15.0 to 19.2 against 8.8 to 9.5 beside); its middle (1277,589) is the picture's middle (1278,590). NOT SEEN at 100% on the first pass; SEEN at 400% at the two corners I cut (1478,388) and (1076,790).
+   REPEATS, MEASURED: 7 patches have a twin in the same picture at r 0.8 or more (22 at r 0.65 or more); the grass's fine picture repeats at (803,0) r 0.40, (950,0) r 0.24. No repeat of the grass noticed by eye at 100%: NOT SEEN.
+   Patches cut by the edge: 7.
+PICTURE 8 (reading-3-08.png, 2048 x 1536). 27 patches of paving, about 237 slabs; boulders: 23 stones over 60 px in 6 groups; purple flower clumps 3; yellow 5 (a sixth cut by the right edge at (2040,1250), SEEN).
+   ON THE PAVING (SEEN 400%): 2 places: yellow flowers at (1608,596), on three slabs' joints in the middle of patch x1520-1675 y559-673; yellow flowers at (1665,1500), over the right slab of the bottom patch x1535-1671 y1429-1536.
+   NEAR, NOT ON (SEEN 400%, save where said): a dark pebble (1483,1118) 10 px off patch x1352-1500 y1049-1143.
+   HARD LINES: none SEEN; MEASURED two weak short runs inside patches (level, y585 x1508-1726 and y1521 x1547-1769, jump 13.3 and 14.6 against 9.0 and 10.2): NOT SEEN at 400%.
+   REPEATS, MEASURED: 5 patches have a twin in the same picture at r 0.8 or more (13 at r 0.65 or more); the grass's fine picture repeats at (954,0) r 0.29, (0,442) r 0.17. No repeat of the grass noticed by eye at 100%: NOT SEEN.
+   A NEARER VIEW like picture 2: larger slabs, 5 to 14 a patch. Patches cut by the edge: 7.
+ALL EIGHT: 18 places where a thing lies ON paving (8 of flowers, 10 of boulders), in 7 of the 8 pictures; picture 2 has none.
+SLABS IN THE PNGS, SEEN 400%: the same rhombi as in part 1, chipped contour, a dark rim under the two lower sides that tapers out at the side corners; small half slabs at the ends; no slab seen cut by a ruler-straight line. Stepped or bitten slabs and rim stubs like those of part 1 were NOT looked for patch by patch in the eight.
+WHAT I CANNOT TELL: which level and which window each picture is (four are 2048 x 1536, four 2556 x 1179; pictures 2 and 8 are nearer views); whether the squares of pictures 6 and 7 are in the game or come from the way the picture was made; whether a boulder that overlaps a slab's edge is meant; the true count of small boulders; whether the scatter differs from run to run.
+
+NOT DONE: no test, no git, no build. I call no look finished and close nothing: the look is the lead's.
+Scripts and notes in /tmp/roads/rd/wz: m3.py (counts), rep3.py (repeats), seam.py (one-pixel lines), notes.txt (my eye, tile by tile), mk.py (this sheet).

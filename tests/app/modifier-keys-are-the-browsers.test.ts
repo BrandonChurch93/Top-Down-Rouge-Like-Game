@@ -91,8 +91,9 @@ describe('a key pressed with Ctrl, Cmd or Alt held is the browser\'s: the keys\'
   });
 
   it('Shift is none of the three: Shift and Tab steps the focus back, as the plan gives it (the control)', { timeout: MODIFIER_KEYS_MS }, () => {
-    expect(ask('Tab', 'page', true)).toEqual({ kind: 'focus', step: -1 });
-    expect(ask('Tab', 'page', true, undefined, false)).toEqual({ kind: 'focus', step: -1 });
+    // Tab's own word on its step (`tab`, the list's order kept on a grid: the keeper's row O3024) rides with it.
+    expect(ask('Tab', 'page', true)).toEqual({ kind: 'focus', step: -1, tab: true });
+    expect(ask('Tab', 'page', true, undefined, false)).toEqual({ kind: 'focus', step: -1, tab: true });
     expect(ask('KeyR', 'hand', false, undefined, false)).toEqual({ kind: 'reroll' });
   });
 

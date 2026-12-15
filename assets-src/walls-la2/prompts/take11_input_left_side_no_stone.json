@@ -1,0 +1,21 @@
+{
+ "of": "assets-src/walls-la2/original/rim_side_upright_t1.png",
+ "box": [
+  20,
+  980,
+  300,
+  1800
+ ],
+ "the_takes_soft_px_left_out": "alpha under 240 (the pale haze)",
+ "on": [
+  118,
+  122,
+  112
+ ],
+ "px": [
+  280,
+  820
+ ],
+ "holds_no_standing_stone": "by eye at its own px, not measured",
+ "sha256": "0042d775190b4ee29d2d86f635c3a427a926a608ef54a46b4f2cbe9640300669"
+}

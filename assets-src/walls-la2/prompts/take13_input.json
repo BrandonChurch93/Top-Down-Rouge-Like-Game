@@ -1,0 +1,38 @@
+{
+ "no_stone": {
+  "of": "assets-src/walls-la2/original/rim_run_top_t1.png",
+  "box": [
+   690,
+   518,
+   1400,
+   700
+  ],
+  "the_takes_soft_px_left_out": "alpha under 240 (the pale haze)",
+  "on": [
+   118,
+   122,
+   112
+  ],
+  "px": [
+   710,
+   182
+  ],
+  "holds_no_stone": "by eye at its own px, not measured",
+  "sha256": "ef4066406c5d64cd9ab45b36a12292d44e9e7646ba02c8ddfdc02e659233539f"
+ },
+ "stones": {
+  "of": "references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+  "of_sha256": "a84c83508470f3e9d6775f62667960441ad0a83cafc66b066eb0fd4737dc3950",
+  "box": [
+   0,
+   560,
+   620,
+   941
+  ],
+  "px": [
+   620,
+   381
+  ],
+  "sha256": "388d7e767891c736825f88b79ffa12eeb2abb46a01b116988c4d7645c215a527"
+ }
+}

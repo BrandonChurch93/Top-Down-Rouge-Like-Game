@@ -46,6 +46,7 @@ import { atan2 } from '../../core/math';
 import { angleTo, chord, dist, held, holdInRing, inBounds, laneBox, laneTold, layOwn, leadingBand, ownOf, ownShape, rolledPart, setOpen, spendButLying, spend, stepBody, stepToward, strongerForm, tellSeconds, unitOf, stamped } from './role';
 import { addPart, cueTicks, entryKeyBegins, fadePart, fallBegins, isTick, keepEntryMarks, sayFall, seamsOf, tellEntryMarks } from './role';
 import type { Frame, LaneLine, LoopOwn, Role, RoleKit, Signature } from './role';
+import { committedOf } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const SKYLORD_KEY = 'skylord';
@@ -344,13 +345,17 @@ function keepBlocks(state: State, ctx: Ctx, own: { blocks: Block[]; gone?: GoneB
  * The block keeps the first tick a lane ended at it (`lanedAt`), for its picture (LA1-borderland-keep.md
  * l.121 "a Swoop lane drawn through a fallen block ends at the block"): written once, at that lane's lock,
  * and it stands though the lane is given up (a Rise again).
+ * O3497 (R181: types.ts, BARRIER_ENDS, "'moved': where NOTHING ENDED: the owner takes the solid off because
+ * the thing goes on, raised again by its owner in that tick to stand longer or in another place (a block a
+ * lane ends at ...)"): the taking off says moved, so that no end of the block is shown; the bag names none
+ * gone. To undo: say no word, and the field tells it lowered as before.
  */
 function holdBlock(state: State, ctx: Ctx, body: Enemy, own: { blocks: Block[] }, id: number, until: Tick): void {
   const block = id < 0 ? undefined : own.blocks.find((b) => b.id === id);
   if (!block) return;
   if (block.lanedAt === undefined) block.lanedAt = state.clock.tick;
   if (block.until >= until) return;
-  if (block.solid !== undefined) ctx.modules.field.lower?.(state, ctx, block.solid);
+  if (block.solid !== undefined) ctx.modules.field.lower?.(state, ctx, block.solid, 'moved');
   raiseBlock(state, ctx, body, block, until);
 }
 
@@ -1686,8 +1691,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         // The land's block that rolls rolls on its own clock, a held tick too.
         rollOn(state, ctx, fight, body);
         // A Freeze holds its flight, its rest, its perch and its opening, and no tell and no dive (LR67).
-        const part = own.inter?.part;
-        if (own.phase !== 'start' && held(state, fight, body, own, own.phase === 'tell' || own.phase === 'strike' || part === 'tell' || part === 'strike')) return;
+        if (own.phase !== 'start' && held(state, fight, body, own, committedOf(own))) return;
         // The land's signature may stagger it; a strike under way is never broken.
         if (own.phase !== 'start' && own.phase !== 'strike' && own.phase !== 'opening' && own.phase !== 'beat') {
           const stagger = seamsFor(state)?.staggers?.(state, ctx, fight, body) ?? null;

@@ -63,13 +63,31 @@ describe('a regular death\'s spray falls', () => {
       for (let k = death; k < life; k++) expect(loose({ t: k / life }).length, `tick ${k} of ${life}`).toBeGreaterThan(0);
     });
 
-    it(`${word}: from the death's end to the end of the burst's life the spray stands lower on EVERY tick: it falls, it does not hang`, () => {
+    // TURNED Dec 12, 2026 (row O2814). Until then: "from the death's end to the end of the burst's life the spray stands
+    // lower on EVERY tick" (ticks 19 to 29 of 30). The spray now LANDS at the death's end, so the fall is read where it
+    // is: on every tick from the first after it has flown apart to the death's end; what it does from the death's end
+    // on (it has landed at the feet, level and flat; it lies still and thins) is held by spray-lands.test.ts.
+    it(`${word}: from the first tick after it has flown apart to the death's end the spray stands lower on EVERY tick, the blow's throw apart: it falls, it does not hang`, () => {
+      /** The last tick at which the spray is whole or only parting (LOOK.sprayParts of the death). */
+      const parted = Math.floor(life * share * LOOK.sprayParts);
+      expect(parted).toBeGreaterThan(0);
+      expect(parted + 1).toBeLessThan(death);
+      /** What the blow's throw alone has carried the larger spray's foot up or down the screen at this tick (LOOK.sprayThrow, fast at first). */
+      const carried = (k: number, angle: number): number => {
+        const t = Math.min(1, k / life / share);
+        return (Number.isFinite(angle) ? Math.sin(angle) : 0) * unit * LOOK.sprayThrow * (1 - (1 - t) * (1 - t));
+      };
       for (const form of ['', 'elite']) for (const angle of WAYS) for (const id of IDS) {
-        let was = loose({ t: death / life, angle, id, form });
-        for (let k = death + 1; k < life; k++) {
+        let was = loose({ t: parted / life, angle, id, form });
+        expect(was.length).toBeGreaterThan(0);
+        for (let k = parted + 1; k <= death; k++) {
           const now = loose({ t: k / life, angle, id, form });
           expect(now.length).toBe(was.length);
-          now.forEach((p, i) => expect(p.y, `tick ${k} of ${life}, way ${angle}, id ${id}, form "${form}", piece ${i}`).toBeGreaterThan(was[i]!.y));
+          now.forEach((p, i) => {
+            // the larger spray is laid last and it alone is thrown
+            const own = i === now.length - 1 ? 1 : 0;
+            expect(p.y - own * carried(k, angle), `tick ${k} of ${life}, way ${angle}, id ${id}, form "${form}", piece ${i}`).toBeGreaterThan(was[i]!.y - own * carried(k - 1, angle));
+          });
           was = now;
         }
       }

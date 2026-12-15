@@ -1,0 +1,16 @@
+CORRECTION 1 to READING-3-fr7.txt (md5 765b30431f8f0dc2f1152f3d0a865eb2), floor reader 7, 04:34 AM MT Dec 12, 2026 (clock read).
+THE FAULT IS MINE. The reading names three slanted runs (pictures 03, 06, 08) by "about y=...". That y was WRONG AS A PLACE: it is the height
+the line would have at x=0 (the number my measure works in), not the height of the run where it lies. The x values and the slopes were right.
+THE RUNS WHERE THEY LIE (MEASURED again on the pictures, the step read straight across the line, picture pixels, y down):
+ 03 (2556x1179): from (x=1968, y=1151) to (x=2208, y=1031). Step across it 20.4 grey; the 24 like lines beside it: mean 11.1, largest 15.5.
+                 At the place the reading named (y about 956): 7.9 against 8.4 beside: NOTHING THERE.
+ 06 (2048x1536): from (x=1008, y=1341) to (x=1248, y=1221). Step 20.4 grey; beside: mean 11.7, largest 14.6.
+                 At the place the reading named (y about 309): 7.7 against 7.7: NOTHING THERE.
+ 08 (2048x1536): from (x=912, y=799) to (x=1152, y=919). Step 15.8 grey; beside: mean 9.9, largest 14.7.
+                 At the place the reading named (y about 343): 5.6 against 5.4: NOTHING THERE.
+ The step lies between the y given and y+1. Each run is 240 px wide, 120 px high.
+BY EYE at 200% (crops slant-03.png, slant-06.png, slant-08.png, each the run with 90 px about it): each run lies along a row of paving stones
+ (03: the cluster low in the middle of the crop; 06: three clusters in a row rising to the right; 08: the large cluster at the left). So the
+ reading's guess, a paving edge, HOLDS BY EYE at the true places. It was never tried at the wrong ones.
+NOT CHANGED: every other figure of the reading. No other figure of it comes from the slanted measure (an13.py; the squares, the faint lines and
+ the repeats come from an.py to an12.py and an14.py to an22.py, which do not shear). The key, the layouts, the tests: not opened.

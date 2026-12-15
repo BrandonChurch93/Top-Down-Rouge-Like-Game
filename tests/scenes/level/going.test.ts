@@ -438,12 +438,13 @@ describe('the going of an elite at a boss\'s warning', () => {
       expect(FORMS_WITH_HEALTH).toContain(form);
       expect(cue!.size2).toBe(healthBarTop(form === 'namedElite', e.radius));
       expect(cue!.size2).toBeGreaterThan(e.radius);
-      // Among the scene's own marks: over every body, mark of health, the knight, shot and weapon's shape.
+      // Among the scene's own marks: over every body, mark of health, the knight, shot and weapon's shape,
+      // and over the numbers, which lie under the shots (the lead's ruling of Dec 12, 2026, 10:37 PM MT,
+      // scene231; shot-over-shapes.test.ts) while a gold cue stays over them.
       const list = model.list(state, 0);
       const at = list.findIndex((o) => o.kind === 'ring' && o.look === RING_GOING);
       for (const [i, o] of list.entries()) {
-        if (['enemy', 'health', 'rider', 'shot', 'shape'].includes(o.kind)) expect(i, o.kind).toBeLessThan(at);
-        if (o.kind === 'number') expect(i, o.kind).toBeGreaterThan(at);
+        if (['enemy', 'health', 'rider', 'shot', 'shape', 'number'].includes(o.kind)) expect(i, o.kind).toBeLessThan(at);
       }
       // `t`: the share of his going that is spent, by the rules' ticks, between two ticks too.
       const end = born + lasts;

@@ -557,6 +557,58 @@ function landWordOf(row, codes) {
   return list;
 }
 
+// A PAGE PAINTING IS COUNTED WITH ITS PAGE ALONE (RULED, the lead's kt110 (4) of Dec 12, 2026, the keeper's row
+// O3483: "the page paintings that never stand together (the Ending, the forge, Mount won and the like) are held
+// ONE AT A TIME: the app takes a page painting up when its page opens and lets it go when the page closes, and
+// the measure counts the heaviest of them, not their sum ... THE MEASURE NEVER COUNTS LESS THAN THE APP HOLDS").
+// A row of a pack's `sheets[]` may carry `screens` (the kit's SCREENS_KEY; the screens' reader,
+// src/ui/kit-register.ts `KitPart.screens`): the ids of the screens whose layouts lay the picture, ALWAYS A LIST
+// (the kit builder's name and form, his mail of Dec 12, 2026, 9:31 PM MT). The loader holds such a row only
+// while a screen of its list is the one told, and lets the left page's rows go before the told page's are
+// fetched (src/ui/paint.ts `ScreenTeller`, held by tests/ui/paint-screen.test.ts), so no page holds the
+// paintings of two pages together. THE RULE: in each group of `PAGED` (the pictures marked menus and over), of
+// the rows that carry the word those of ONE page are counted, the page whose rows of that group weigh most (of
+// equals the first by name); a row two pages lay counts under each. PICKS (the scaffold builder's, rule 24):
+// (1) THE HEAVIEST PAGE IS TAKEN GROUP BY GROUP, not one page for the whole ledger: the page heaviest among the
+// menus need not be the one heaviest over a land, and the sum of the two heaviest is never under what any one
+// page holds; to undo, take one page for both. (2) The KEPT bytes count every file, whatever its page, as the
+// window's and the land's: what was fetched is kept. (3) A word that is no list of ids is a fault and its
+// picture is counted under every page; so is the word on a picture of another group (the base, a land, the
+// pictures marked asked): the heavy side, said. (4) Which screens the data has is not asked here: an id no
+// screen bears is a page of its own and is still counted by its weight, never left out.
+// NOT HELD HERE: that the pack's row and the register's row of one picture carry the same list (the kit's tool
+// writes both; were the pack's alone to carry it, this ledger would count less than the app holds).
+export const SCREENS_FIELD = 'screens';
+export const OTHER_PAGE = 'another page\'s';
+export const PAGED = [MENUS, OVER];
+export const SCREENS_WHY = `a page painting is held only while a screen of its list stands (a pack's \`${SCREENS_FIELD}\`), so of the pictures marked ${PAGED.join(' and ')} that carry the word each of the two sums counts those of the page that weighs most in it; these rows are another page's and are in no sum; their files' kept bytes are counted (what was fetched is kept)`;
+
+/**
+ * The word of its page each picture's pack names: every pack.json under a folder, each row of its `sheets[]`
+ * that carries the field, by the picture's path from that folder, as the pack says it (a list of screens' ids).
+ */
+export function screensOf(dir, read = (p) => readFileSync(p)) {
+  return fieldOf(dir, read, SCREENS_FIELD);
+}
+
+/** The screens a row's word names; null where the row carries none or the word is no list of ids (strings, none empty, one at least). */
+function screensWordOf(row) {
+  const word = row[SCREENS_FIELD];
+  if (word === undefined || word === null) return null;
+  if (!Array.isArray(word) || word.length === 0 || !word.every((id) => typeof id === 'string' && id.length > 0)) return null;
+  return word;
+}
+
+/** Whether a row is held by its page: it carries the word, well made, and is of a group the word is read in. */
+const paged = (r) => PAGED.includes(r.group) && screensWordOf(r) !== null;
+
+/** The page whose rows of a list weigh most (the first of equals by name); null where no row of it is held by its page. */
+function heaviestPage(list) {
+  const named = [...new Set(list.filter(paged).flatMap((r) => screensWordOf(r)))].sort();
+  const weight = (page) => list.reduce((n, r) => n + (paged(r) && screensWordOf(r).includes(page) ? r.bytes ?? 0 : 0), 0);
+  return named.reduce((best, page) => (best === null || weight(page) > weight(best) ? page : best), null);
+}
+
 // THE BROWSER'S OWN PICTURES ARE LEFT OUT (the lead's ruling of Dec 5, 2026, 1:53 AM MT: the six exports of
 // the app's icon that the page never draws "leave the base's count ... by a rule that names why (a file the
 // browser fetches for itself, never a texture)"; MEASURED the same night by name in the four judged windows,
@@ -718,14 +770,14 @@ export function treeLevels(codes = landCodes()) {
 }
 
 /** The ledger's rows and sums of the pictures under a folder (`levels`: the heaviest level of each land the table names, or null). */
-export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = landCodes(), read = (p) => readFileSync(p), holds = holdsOf(dir, read), windows = windowsOf(dir, read), lands = landsOf(dir, read), families = familiesOf(), forecasts = resolve(dir) === join(ROOT, SHIPS) ? forecastsOf(ROOT, codes) : [], page = resolve(dir) === join(ROOT, SHIPS) ? readPageRow() : null, played = resolve(dir) === join(ROOT, SHIPS) ? readPlayedRow() : null, menus = resolve(dir) === join(ROOT, SHIPS) ? readMenusRow() : null, own = resolve(dir) === join(ROOT, SHIPS) ? browsersOwn() : [], levels = resolve(dir) === join(ROOT, SHIPS) ? treeLevels(codes) : null } = {}) {
+export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = landCodes(), read = (p) => readFileSync(p), holds = holdsOf(dir, read), windows = windowsOf(dir, read), lands = landsOf(dir, read), screens = screensOf(dir, read), families = familiesOf(), forecasts = resolve(dir) === join(ROOT, SHIPS) ? forecastsOf(ROOT, codes) : [], page = resolve(dir) === join(ROOT, SHIPS) ? readPageRow() : null, played = resolve(dir) === join(ROOT, SHIPS) ? readPlayedRow() : null, menus = resolve(dir) === join(ROOT, SHIPS) ? readMenusRow() : null, own = resolve(dir) === join(ROOT, SHIPS) ? browsersOwn() : [], levels = resolve(dir) === join(ROOT, SHIPS) ? treeLevels(codes) : null } = {}) {
   const all = pictureFiles(dir).map((file) => {
     const packed = new Uint8Array(read(join(dir, file)));
     const size = pictureSize(packed);
     const hold = holds.get(file) ?? null;
     const group = groupOf(file, codes, hold);
     // What the kit keeps of a picture of the menus, or of one marked over or asked, while it is released: the file itself, byte for byte.
-    return { group, file, width: size?.width ?? null, height: size?.height ?? null, bytes: size ? size.width * size.height * BYTES_A_PIXEL : null, hold, kept: KEPT.includes(group) ? packed.length : 0, ...(windows.has(file) ? { [WINDOW_FIELD]: windows.get(file) } : {}), ...(lands.has(file) ? { [LAND_FIELD]: lands.get(file) } : {}) };
+    return { group, file, width: size?.width ?? null, height: size?.height ?? null, bytes: size ? size.width * size.height * BYTES_A_PIXEL : null, hold, kept: KEPT.includes(group) ? packed.length : 0, ...(windows.has(file) ? { [WINDOW_FIELD]: windows.get(file) } : {}), ...(lands.has(file) ? { [LAND_FIELD]: lands.get(file) } : {}), ...(screens.has(file) ? { [SCREENS_FIELD]: screens.get(file) } : {}) };
   });
   // The browser's own pictures that no pack holds are left out of every count (the rule above).
   const byOf = (r) => (r.hold === null ? own.find((o) => o.file === r.file)?.by : undefined);
@@ -756,11 +808,14 @@ export function sum(rows, plan = planLine(), codes = landCodes(), page = null, f
   /** The sums and the two sides of the rows one window can hold with one land's pictures. */
   const reckon = (counted) => {
     const groups = [BASE, OVER, ASKED, MENUS, ...codes].map((group) => {
-      const mine = counted.filter((r) => r.group === group);
+      const all = counted.filter((r) => r.group === group);
+      // A PAGE PAINTING WITH ITS PAGE ALONE (the rule above): of the rows held by their page, the heaviest page's.
+      const page = heaviestPage(all);
+      const mine = page === null ? all : all.filter((r) => !paged(r) || screensWordOf(r).includes(page));
       const whole = mine.reduce((n, r) => n + (r.bytes ?? 0), 0);
       // A land the table names is counted by its heaviest level (the rule above); its whole stays beside it.
       const most = mine.length > 0 ? levels?.get(group) : undefined;
-      return most === undefined ? { group, files: mine.length, bytes: whole } : { group, files: mine.length, bytes: most.bytes, whole, level: most.level };
+      return most === undefined ? { group, files: mine.length, bytes: whole, ...(page === null ? {} : { page }) } : { group, files: mine.length, bytes: most.bytes, whole, level: most.level };
     });
     const of = (group) => groups.find((g) => g.group === group);
     // The pictures marked over and asked can stand beside the menus and beside a land: counted whole with either.
@@ -791,6 +846,10 @@ export function sum(rows, plan = planLine(), codes = landCodes(), page = null, f
   const windows = familiesNamed.length === 0 ? null : { counted: best.window, of: familiesNamed.map((family) => ({ window: family, files: ownOf(family).length, bytes: bytesOf(ownOf(family)), peakBytes: Math.max(...tried.filter((t) => t.window === family).map((t) => t.standBytes)) })) };
   const ownOfLand = (land) => rows.filter((r) => landWordOf(r, codes)?.includes(land));
   const lands = landsNamed.length === 0 ? null : { counted: best.land, of: landsNamed.map((land) => ({ land, files: ownOfLand(land).length, bytes: bytesOf(ownOfLand(land)) })) };
+  // The pages named by the rows held by their page, and the page counted in each of the two groups (null where the group has no such row).
+  const pagesNamed = [...new Set(rows.filter(paged).flatMap((r) => screensWordOf(r)))].sort();
+  const ownOfPage = (page) => rows.filter((r) => paged(r) && screensWordOf(r).includes(page));
+  const pages = pagesNamed.length === 0 ? null : { counted: Object.fromEntries(PAGED.map((group) => [group, groups.find((g) => g.group === group).page ?? null])), of: pagesNamed.map((page) => ({ page, files: ownOfPage(page).length, bytes: bytesOf(ownOfPage(page)) })) };
   const levelOf = (group) => groups.find((g) => g.group === group)?.level;
   const words = (peakWith) => besideWords(keptBytes, peakWith, { beside, keptOnlyMenus: keptOf(MENUS) === keptBytes, pageBytes, level: levelOf(peakWith) });
   const menusWords = besideWords(keptBytes, groups.find((g) => g.group === MENUS).files > 0 ? MENUS : null, { beside, keptOnlyMenus: keptOf(MENUS) === keptBytes, pageBytes: shown });
@@ -818,12 +877,17 @@ export function sum(rows, plan = planLine(), codes = landCodes(), page = null, f
     if (r[LAND_FIELD] !== undefined && r[LAND_FIELD] !== null && landWordOf(r, codes) === null) faults.push(`${r.file}: its pack's ${LAND_FIELD} is ${JSON.stringify(r[LAND_FIELD])}; the word is a land's code or a list of them (${codes.join(', ')}): the picture is counted with every land`);
   }
   for (const r of rows) {
+    if (r[SCREENS_FIELD] === undefined || r[SCREENS_FIELD] === null) continue;
+    if (screensWordOf(r) === null) faults.push(`${r.file}: its pack's ${SCREENS_FIELD} is ${JSON.stringify(r[SCREENS_FIELD])}; the word is a list of screens' ids: the picture is counted under every page`);
+    else if (!PAGED.includes(r.group)) faults.push(`${r.file}: carries its pack's ${SCREENS_FIELD} and is counted with ${r.group}: the word is read on the pictures marked ${PAGED.join(' and ')} alone; the picture is counted under every page`);
+  }
+  for (const r of rows) {
     if (r.bytes === null) faults.push(`${r.file}: its header names no size this ledger can read`);
     else if (Math.max(r.width, r.height) > plan.sideMax) faults.push(`${r.file}: ${r.width} by ${r.height} px, wider than the ${plan.sideMax} px a side of ${PLAN} l.${plan.line}`);
   }
   if (peakBytes >= plan.dangerBytes) faults.push(`the peak, ${mb(peakBytes)} MB (${words(heaviest.files > 0 ? heaviest.group : null)}), stands at or over the danger line of ${plan.dangerMb} MB (${PLAN} l.${plan.line})`);
   const peakWith = heaviest.files > 0 ? heaviest.group : null;
-  return { plan, rows, groups, keptBytes, page, pageBytes, peakBytes, peakWith, peakLand: peakWith, peakWords: words(peakWith), menusBytes, menusPageBytes: shown, menusWords, windows, lands, levels: leveled, families, codes, faults };
+  return { plan, rows, groups, keptBytes, page, pageBytes, peakBytes, peakWith, peakLand: peakWith, peakWords: words(peakWith), menusBytes, menusPageBytes: shown, menusWords, windows, lands, pages, levels: leveled, families, codes, faults };
 }
 
 export const mb = (bytes) => (bytes / BYTES_A_MB).toFixed(1);
@@ -855,6 +919,8 @@ function besideWords(keptBytes, peakWith, { beside = {}, keptOnlyMenus = true, p
 const otherWindows = (m) => (m.windows ? m.rows.filter((r) => { const of = wordOf(r, m.windows.of.map((w) => w.window)); return of !== null && !of.includes(m.windows.counted); }) : []);
 /** The rows that carry the word of a land and are not the counted land's: in no sum. */
 const otherLands = (m) => (m.lands ? m.rows.filter((r) => { const of = landWordOf(r, m.lands.of.map((l) => l.land)); return of !== null && !of.includes(m.lands.counted); }) : []);
+/** The rows held by their page that are not of the page counted in their group: in no sum. */
+const otherPages = (m) => (m.pages ? m.rows.filter((r) => paged(r) && !screensWordOf(r).includes(m.pages.counted[r.group])) : []);
 const keptRows = (m, group) => m.rows.filter((r) => r.group === group && (r.kept ?? 0) > 0);
 const keptSum = (m, group) => keptRows(m, group).reduce((n, r) => n + r.kept, 0);
 
@@ -901,6 +967,7 @@ export function ledgerText(m) {
     ...(m.leftOut?.length ? [...m.leftOut.map((r) => `# ${LEFT_OUT}\t${r.file}\t${r.width ?? 'UNKNOWN'}\t${r.height ?? 'UNKNOWN'}\t${r.bytes ?? 'UNKNOWN'}\t${r.by}`), `# ${LEFT_OUT}\t${m.leftOut.length} files\t${mb(m.leftOut.reduce((n, r) => n + (r.bytes ?? 0), 0))} MB\t${LEFT_OUT_WHY}`] : []),
     ...(m.windows ? [...otherWindows(m).map((r) => `# ${OTHER_WINDOW}\t${r.file}\t${r.width ?? 'UNKNOWN'}\t${r.height ?? 'UNKNOWN'}\t${r.bytes ?? 'UNKNOWN'}\t${[r[WINDOW_FIELD]].flat().join(', ')}`), `# ${OTHER_WINDOW}\t${otherWindows(m).length} files\t${mb(otherWindows(m).reduce((n, r) => n + (r.bytes ?? 0), 0))} MB\t${WINDOW_WHY}`, ...m.windows.of.map((w) => `# ${WINDOW_FIELD}\t${w.window}\t${w.files} files\t${mb(w.bytes)} MB\t${w.window === m.windows.counted ? 'counted: the heaviest' : 'in no sum'}`)] : []),
     ...(m.lands ? [...otherLands(m).map((r) => `# ${OTHER_LAND}\t${r.file}\t${r.width ?? 'UNKNOWN'}\t${r.height ?? 'UNKNOWN'}\t${r.bytes ?? 'UNKNOWN'}\t${[r[LAND_FIELD]].flat().join(', ')}`), `# ${OTHER_LAND}\t${otherLands(m).length} files\t${mb(otherLands(m).reduce((n, r) => n + (r.bytes ?? 0), 0))} MB\t${LAND_WHY}`, ...m.lands.of.map((l) => `# ${LAND_FIELD}\t${l.land}\t${l.files} files\t${mb(l.bytes)} MB\t${l.land === m.lands.counted ? 'counted: the heaviest' : 'in no sum'}`)] : []),
+    ...(m.pages ? [...otherPages(m).map((r) => `# ${OTHER_PAGE}\t${r.file}\t${r.width ?? 'UNKNOWN'}\t${r.height ?? 'UNKNOWN'}\t${r.bytes ?? 'UNKNOWN'}\t${r[SCREENS_FIELD].join(', ')}`), `# ${OTHER_PAGE}\t${otherPages(m).length} files\t${mb(otherPages(m).reduce((n, r) => n + (r.bytes ?? 0), 0))} MB\t${SCREENS_WHY}`, ...m.pages.of.map((p) => `# ${SCREENS_FIELD}\t${p.page}\t${p.files} files\t${mb(p.bytes)} MB\t${PAGED.filter((group) => m.pages.counted[group] === p.page).map((group) => `counted with the pictures marked ${group}: the heaviest`).join('; ') || 'not the heaviest in either'}`)] : []),
     ...m.groups.map((g) => `# sum\t${g.group}\t${g.files} files\t${mb(g.whole ?? g.bytes)} MB`),
     ...(m.levels ?? []).map((l) => `# ${LEVEL_LINE}\t${l.land}\t${l.level}\t${mb(l.bytes)} MB\tthe land's heaviest level by ${LEVELS} (a level loads the base of its land's pack and the groups of its own bodies): what the peak and the played row count of the land, of its ${mb(l.whole)} MB whole`),
     `# kept\tthe files of the ${MENUS}, as fetched\t${keptRows(m, MENUS).length} files\t${mb(keptSum(m, MENUS))} MB`,

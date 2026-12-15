@@ -22,6 +22,7 @@ import type { DataId, Enemy, Tick, Vec, WeaponShape } from '../../../src/sim/con
 import { forward, run, runWhile, still, weaponFixture } from './helper';
 import type { Form, WeaponFixture } from './helper';
 import { MARK } from '../../../src/sim/weapons/shape_hits';
+import { isWait, waitOf } from './falcons_wait';
 import { HITS_MS, rideBed } from './hits_before';
 import type { HitsRow } from './hits_before';
 
@@ -133,7 +134,13 @@ for (const [id, form] of FLOCKS) {
         // it holds the contract's word (WeaponShape.what) and that word is the mark's (the_wild_hunt.ts; its
         // count and its place are held in the_wild_hunt_mark.test.ts).
         expect(circles(fx).filter((s) => !('what' in s)).length, `the circles at tick ${now}`).toBe(dives.length + dives.filter(out).length);
-        for (const s of circles(fx).filter((x) => 'what' in x)) expect(s.what, `a circle with a word at tick ${now}`).toBe(MARK);
+        // ... or it is the shape of a bird that waits (row O2951; falcons_wait.ts; held in
+        // falcons_perch_shape.test.ts): of a bird that is in no dive, and with the birds in a dive the flock whole.
+        for (const s of circles(fx).filter((x) => 'what' in x && !isWait(x))) expect(s.what, `a circle with a word at tick ${now}`).toBe(MARK);
+        const waiting = circles(fx).map(waitOf).filter((w) => w !== undefined);
+        const diving = new Set(dives.map((d) => d.falcon));
+        expect(waiting.filter((w) => diving.has(w.bird)), `the waiting shapes of birds in a dive at tick ${now}`).toEqual([]);
+        for (const w of waiting) expect(waiting.length + diving.size, `the flock at tick ${now}`).toBe(w.of);
       }
       // The case is the one named: dives began and struck in the ride, and a tell stood through a flight.
       expect(struck.size).toBeGreaterThan(1);

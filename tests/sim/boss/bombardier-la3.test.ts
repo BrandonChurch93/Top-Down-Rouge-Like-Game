@@ -3,13 +3,13 @@
 // stronger form. Every expected number is read from the data by its name, never from the signature's file.
 //
 // Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Ferryman's
-// loop run through the role's maker itself (`bombardier(frame, [falseMoorings()])`: roles.ts does not hand
-// it yet), to prove the pockets warn, vent and open the rack.
+// loop run through the role's maker itself (`bombardier(frame, [falseMoorings()])`: alone, not the list of
+// roles.ts), to prove the pockets warn, vent and open the rack.
 //
-// The partner's warning is ground the signature hands at `lays`, a door the roles' owner named and has not
-// built (its PROPOSAL of Dec 3, 2026, 8:59 PM MT). Where the role does not ask it, the test asks it on the
-// same tick and lays its answer as the role lays ground (`byHand`): a stand-in of that door, behind a check
-// that the role did not ask.
+// The partner's warning is ground the signature hands at `lays`, the roles' owner's door (bombardier.ts,
+// `lays`: asked once on every tick the Bombardier is moved, after its clocks). The role asks it and lays
+// its answer, and the test holds that it did (`trenched`). `byHand` lays ground as the role lays it where
+// the test asks a seam itself.
 import { describe, expect, it, vi } from 'vitest';
 import { TAU } from '../../../src/core/math';
 import { Stream } from '../../../src/core/rng';
@@ -80,7 +80,7 @@ const VENT = /signature False Moorings: a pocket vents/;
 const cue = (f: F) => momentOf(f as unknown as BossFixture, VENT);
 const vents = (f: F) => moments(f as unknown as BossFixture, cue(f)).map((e) => e.tick);
 
-/** Ground laid as the role lays it (beat.ts, `ground`): the test's stand-in where a door of the role's is not built. */
+/** Ground laid as the role lays it (beat.ts, `ground`): the test's hand where it asks a seam itself. */
 function byHand(f: F, ground: Ground): Hazard[] {
   const now = f.state.clock.tick;
   const liveAt = now + f.ctx.ticks(tellSeconds(f.data, own(f), ground.tellS));
@@ -111,15 +111,14 @@ function runTo(f: F, when: number): void {
 
 /**
  * Through the role: the first of the linked pair struck by a jar and vented; on that tick the partner's
- * warning, by the role where it asks `lays`, by the test's hand where it does not.
+ * warning, asked of `lays` and laid by the role: held here, with no hand of the test's.
  */
-function trenched(m: Ferryman): { first: Hazard; partner: Hazard; asked: boolean } {
+function trenched(m: Ferryman): { first: Hazard; partner: Hazard } {
   const f = m.f;
   const first = struck(m, FIRST);
   runTo(f, first.liveAt);
-  const asked = pocket(f, PARTNER).state !== 'fresh';
-  if (!asked) for (const ground of m.lays() ?? []) byHand(f, ground);
-  return { first, partner: warningAt(f, PARTNER)!, asked };
+  expect(pocket(f, PARTNER).state, 'the role asks `lays` on the tick the first vents').not.toBe('fresh');
+  return { first, partner: warningAt(f, PARTNER)! };
 }
 
 describe('False Moorings: the signature of the Marsh-Gas Ferryman (LA3-blighted-mire.md l.84)', () => {

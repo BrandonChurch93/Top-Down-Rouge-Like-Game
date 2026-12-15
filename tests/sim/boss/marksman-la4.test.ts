@@ -3,8 +3,8 @@
 // expected number is read from the data by its name, never from the signature's file.
 //
 // Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Archer's loop
-// run through the role's maker itself (`marksman(frame, [sunMirrorFlank()])`: roles.ts does not hand it
-// yet), to prove the third shot is bent, flies, and is broken by a rider on his shaded side.
+// run through the role's maker itself (`marksman(frame, [sunMirrorFlank()])`: alone, not the list of
+// roles.ts), to prove the third shot is bent, flies, and is broken by a rider on his shaded side.
 import { describe, expect, it, vi } from 'vitest';
 import { solidsOf } from '../../../src/sim/contract/index';
 import type { Hazard, Vec } from '../../../src/sim/contract/index';

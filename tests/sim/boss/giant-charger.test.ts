@@ -253,7 +253,7 @@ describe('the Giant Ram', () => {
     expect(range.fromL).toBe(proseNumber('giant_ram_from_L'));
   });
 
-  it('tells a lane from its feet at the rider, as long and as wide as its card, locked at the tell; Heavy, once', () => {
+  it('tells a lane from its front edge at the rider, as long and as wide as its card, locked at the tell; Heavy, once', () => {
     const f = rammer();
     const b = bossBody(f);
     const d = bothRange();
@@ -285,13 +285,16 @@ describe('the Giant Ram', () => {
     const mark = h.mark!;
     expect(mark.kind).toBe('lane');
     const side = aim + Math.PI / 2;
+    // The lane from the body's front edge to where its front stops (ENEMIES-bosses.md l.153; the ruling of
+    // row O3219). The body's own start stays its feet (above).
+    const edge = at(b.pos, aim, b.hurtRadius);
     for (const shape of [mark.shape, h.shape]) {
-      expect(inside(shape, at(b.pos, aim, NEAR))).toBe(true);
-      expect(inside(shape, at(b.pos, aim, long() - NEAR))).toBe(true);
-      expect(inside(shape, at(b.pos, aim, -NEAR))).toBe(false);
-      expect(inside(shape, at(b.pos, aim, long() + NEAR))).toBe(false);
-      expect(inside(shape, at(at(b.pos, aim, long() / 2), side, half - NEAR))).toBe(true);
-      expect(inside(shape, at(at(b.pos, aim, long() / 2), side, half + NEAR))).toBe(false);
+      expect(inside(shape, at(edge, aim, NEAR))).toBe(true);
+      expect(inside(shape, at(edge, aim, long() - NEAR))).toBe(true);
+      expect(inside(shape, at(edge, aim, -NEAR))).toBe(false);
+      expect(inside(shape, at(edge, aim, long() + NEAR))).toBe(false);
+      expect(inside(shape, at(at(edge, aim, long() / 2), side, half - NEAR))).toBe(true);
+      expect(inside(shape, at(at(edge, aim, long() / 2), side, half + NEAR))).toBe(false);
     }
     // The mark never follows the rider after it appears.
     const locked = structuredClone(h.shape);
@@ -321,11 +324,16 @@ describe('the Giant Ram', () => {
       const gone = (long() * i) / strike;
       expect(Math.hypot(b.pos.x - l.x, b.pos.y - l.y)).toBeCloseTo(gone);
       expect(Math.hypot(b.vel.x, b.vel.y)).toBeCloseTo(long() / ram('Strike', 'in_s'));
-      const middle = Math.min(Math.max(gone, deep / 2), long() - deep / 2);
-      expect(inside(h.shape, at(l, l.aim, middle + deep / 2 - NEAR))).toBe(true);
-      expect(inside(h.shape, at(l, l.aim, middle + deep / 2 + NEAR))).toBe(false);
+      // The leading body is the giant's leading part: its foremost point the body's front edge (the ruling
+      // of row O3219: the lane starts at the front edge; the body's own travel, above, is not changed).
+      // It hurts only where the front has come (the lead's ruling of Dec 11, 2026, 8:21 PM MT, the same row):
+      // until the front has gone the depth it is as deep as the front has gone.
+      const half = Math.min(deep, gone) / 2;
+      const middle = b.hurtRadius + gone - half;
+      expect(inside(h.shape, at(l, l.aim, middle + half - NEAR))).toBe(true);
+      expect(inside(h.shape, at(l, l.aim, middle + half + NEAR))).toBe(false);
       for (const turn of [0, 1, 2, 3]) {
-        const edge = at(at(l, l.aim, middle), l.aim + (turn * Math.PI) / 2, deep / 2 + NEAR);
+        const edge = at(at(l, l.aim, middle), l.aim + (turn * Math.PI) / 2, half + NEAR);
         if (!inside(told, edge)) expect(inside(h.shape, edge)).toBe(false);
       }
     }
@@ -386,8 +394,11 @@ describe('the Wall Breaker (card G3)', () => {
     const half = g3('Tell', 'wide_L') / 2;
     expect(inside(lane.mark!.shape, at(at(from, 0, long() / 2), Math.PI / 2, half - NEAR))).toBe(true);
     expect(inside(lane.mark!.shape, at(at(from, 0, long() / 2), Math.PI / 2, half + NEAR))).toBe(false);
-    // The end ring: round the lane's end, of the card's radius.
-    const centre = at(from, 0, long());
+    // The end ring: round the lane's end, of the card's radius. The lane's end is where the body's front
+    // stops, its hurt radius beyond where its middle stops (the lead's ruling of Dec 11, 2026, 7:44 PM MT,
+    // the keeper's row O3219: "Its middle is THE LANES END ... not the place where the body stops").
+    const stop = at(from, 0, long());
+    const centre = at(stop, 0, bossBody(f).hurtRadius);
     expect(end.card).toBe('G3');
     expect(end.class).toBe('Heavy');
     expect(end.phase).toBe('tell');
@@ -422,8 +433,8 @@ describe('the Wall Breaker (card G3)', () => {
     expect([lane.phase, end.phase]).toEqual(['spent', 'live']);
     expect(end.shape).toEqual(locked[1]);
     const b = bossBody(f);
-    expect(b.pos.x).toBeCloseTo(centre.x);
-    expect(b.pos.y).toBeCloseTo(centre.y);
+    expect(b.pos.x).toBeCloseTo(stop.x);
+    expect(b.pos.y).toBeCloseTo(stop.y);
     until(f, () => {
       if (own(f).phase === 'slam') {
         expect(end.phase).toBe('live');
@@ -442,7 +453,7 @@ describe('the Wall Breaker (card G3)', () => {
     expect(own(f).phase).toBe('opening');
   });
 
-  it('a lane the ring wall cuts short ends in the ring all the same: round the place the giant stops', () => {
+  it('a lane the ring wall cuts short ends in the ring all the same: round the lane\'s end, where the giant\'s front stops at the wall', () => {
     const f = rammer();
     const ring = f.state.boss!.ring!;
     const hurt = f.data.number('enemy_giant_hurt_radius_L');
@@ -454,7 +465,10 @@ describe('the Wall Breaker (card G3)', () => {
     expect(l.travel).toBeCloseTo(room);
     expect(lane.endAt - lane.liveAt).toBe(f.ctx.ticks((g3('Strike', 'in_s') * room) / long()));
     expect(end.liveAt).toBe(lane.endAt);
-    const centre = at(from, 0, room);
+    // The lane's end: where the body's front stops, on the ring's wall (the lead's ruling of Dec 11, 2026,
+    // 7:44 PM MT, the keeper's row O3219: "Its middle is THE LANES END").
+    const centre = at(from, 0, hurt + room);
+    expect(centre.x).toBeCloseTo(ring.x + ring.r);
     expect(inside(end.shape, at(centre, Math.PI, g3('Tell', 'radius_L') - NEAR))).toBe(true);
     expect(inside(end.shape, at(centre, Math.PI, g3('Tell', 'radius_L') + NEAR))).toBe(false);
     untilPhase(f, 'slam', 'wallbreaker');

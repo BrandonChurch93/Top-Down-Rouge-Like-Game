@@ -56,7 +56,7 @@ const NOT_JUDGED = {
   edge: 'a word set at the top or the foot of its box',
   top: 'a word under its own icon (the two are placed as one group)',
   bare: 'a word with nothing drawn under it',
-  panel: 'panels, cards and lists: a word whose box stands in the middle of nothing drawn under it',
+  panel: 'panels, cards and lists: a word whose box stands in the middle of nothing drawn under it, or in the middle of a part with a nearer part inside it, under the word, whose middle is not the word\'s',
   seat: 'a title in the band of its header plate (the ruling\'s (3): no move)',
   unmeasured: 'a word the tables hold no measure of (none: the first test holds it at none)',
 } as const;
@@ -173,6 +173,16 @@ beforeAll(async () => {
         const below = items[under]!;
         if (below.kind !== 'text' && below.piece !== undefined && rowOf(COMMITTED, below.piece)?.row.seat !== undefined) { left.seat += 1; continue; }
         if (on < 0) { left.panel += 1; continue; }
+        // THE NEAREST PART UNDER THE WORD IS WHAT IT STANDS ON, as the composer reads it (src/ui/strip-words.ts
+        // `capsOnPlates`). Where that part lies inside the one whose middle the word shares and does not share the
+        // word's middle itself, the word stands on the nearer part, off its middle (a stat's figure under its label,
+        // a quarter point from the middle of the panel far under it), and the farther part is no plate of it. A
+        // bar's figure stays judged: its track and its fill share one middle.
+        if (under !== on) {
+          const [near, far] = [items[under]!.rect, items[on]!.rect];
+          const inside = near.x >= far.x - HAIR_PX && right(near) <= right(far) + HAIR_PX && near.y >= far.y - HAIR_PX && bottom(near) <= bottom(far) + HAIR_PX;
+          if (inside && Math.abs(midY(near) - mid.y) > QUARTER_PT * unit + HAIR_PX) { left.panel += 1; continue; }
+        }
         const plate = items[on]!;
         const part = plate.kind !== 'text' && plate.piece !== undefined ? plate.piece.part : plate.kind;
         read.push({ file: `${folder}/${name}`, text: item.text, plate: part, unit, offY: drawn.y + drawn.height / HALF - midY(plate.rect), lift: item.lift ?? 0 });

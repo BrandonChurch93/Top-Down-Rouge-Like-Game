@@ -19,7 +19,11 @@
 // where a reason of `unread` would say it, it says "the host". The command prints no address either.
 import { existsSync, readFileSync } from 'node:fs';
 
-/** The environment variable that names a record for every `serveDist` of a command, the option not given. */
+/**
+ * The environment variable that names a record for every `serveDist` of a command, the option not given.
+ * PICK (row O3018; the lead's order tb199 (3) of Dec 11, 2026, names what the server sends and no variable):
+ * the name SHOWCASE_HOST_SENDS, beside SHOWCASE_BROWSER of tools/browser.mjs. Easy to undo: this one word.
+ */
 export const SENDS_ENV = 'SHOWCASE_HOST_SENDS';
 /** The header, and what `serveDist` says with no record and for a file a record does not hold. */
 export const HEADER = 'cache-control';
@@ -38,6 +42,10 @@ const isRow = (row) => row !== null && typeof row === 'object' && (row.says === 
  * A record, held to its shape: `{ format, measured: { at }, files: { <path under the site>: { says,
  * validator } }, unread: [paths] }`. `says` is the host's `cache-control` word for word (null where the host
  * sent none), `validator` whether it sent an `etag` or a `last-modified`. Throws by name what is wrong.
+ * PICK (row O3018; the lead's order tb199 (3) of Dec 11, 2026, names the host's words on keeping a file and
+ * nothing else a host sends): a row carries the `cache-control` and whether a validator was there, and no
+ * more. `expires`, `age`, `vary` and the host's packing (gzip, brotli) are NOT carried, so a slow-line figure
+ * through tools/browser.mjs still sends every file unpacked. Easy to undo: a field more in a row, by `isRow`.
  */
 export function sendsRecord(given, from = 'the record') {
   if (given === null || typeof given !== 'object') throw new Error(`${from} is no record of what a host sends.`);
@@ -65,7 +73,12 @@ export function sendsOf(record, path) {
   return isRow(row) ? row : null;
 }
 
-/** The address of a file at a host: the page at the host's own address, every other file under it. */
+/**
+ * The address of a file at a host: the page at the host's own address, every other file under it.
+ * PICK (row O3018; the lead's order tb199 (3) of Dec 11, 2026, names no address to ask the page at): the page
+ * is asked at the root address and not at `<address>index.html`, since that is what a browser asks. Easy to
+ * undo: the one clause of PAGE below.
+ */
 export function addressOf(address, path) {
   const base = address.endsWith('/') ? address : `${address}/`;
   return path === PAGE ? base : base + path.split('/').map(encodeURIComponent).join('/');

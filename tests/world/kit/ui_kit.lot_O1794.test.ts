@@ -39,21 +39,26 @@
 // The stills are this file's own: drawn before the tests, removed after them.
 //
 // NOT HELD HERE: Text 125 and 150; the other hands of Level Up; C12 across in any window but the computer's.
-import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { findBrowser } from '../../../tools/browser.mjs';
+import { drawBy, kept } from './drawn.mjs';
 import { FAMILY, ROOT, WINDOWS, WITHIN_PX, elementsOf, faceOf, inkOf, stillOf } from './lay_measure.mjs';
 
 /** Every test here decodes pictures: the named limit of a test that does (the lead's rule of Dec 4, 2026). */
 const READS_MS = 60_000;
 /** The drawing before the tests: two runs of the stills tool at one time. MEASURED Dec 10, 2026, alone: this file
  * whole in 106.67 s.
- * SINCE KIT 150 A RUN OF THE TOOL WAITS ITS TURN (stills_turn.mjs: two runs at one time on a seat), so this limit
- * holds the wait behind the four other files of the folder that draw as well as the drawing: the five files' own
- * drawing, one after another, is the most a file can wait. */
-const DRAWS_MS = 2_400_000;
+ * SINCE KIT 150 A RUN OF THE TOOL WAITS ITS TURN, AND SINCE KIT 173 ONE RUN DRAWS AT A TIME ON A SEAT (stills_turn.mjs,
+ * `TURNS`; the keeper's row O3308): where this file asks two runs at once the second waits for the first. So this
+ * limit holds the wait behind the five other files of the folder that draw as well as the drawing: the six files'
+ * own runs, one after another, are the most a file can wait. A BOUND RECKONED, NOT MEASURED: what four of the six
+ * took alone with their two runs abreast (the lay test 568 s on another seat, STATED by its rider; rows O1922
+ * 234 s, O1921 121 s, O1794 107 s, MEASURED) taken twice, and the two that already drew one run after the other
+ * (33 s; row O1615 1,716 s): 3,809 s at most. The limit is 1.9 times that. What the list measured is in the kit's
+ * report (work/reports/kit_builder.md, KIT 173). */
+const DRAWS_MS = 7_200_000;
 /** The rows of the face that stay clear over a capital and under a foot (the lead's ruling of 7:21 AM MT; the
  * kit's TAIL_CLEAR, which lay_measure.mjs does not hand out). */
 const CLEAR_ROWS = 2;
@@ -176,14 +181,9 @@ const CELLS = ROWS.flatMap((r) => r.cells);
 const MOMENTS = [...new Set(CELLS.map((c) => c.moment))];
 const label = (c: Asked): string => `${c.moment} ${c.window}`;
 
-const draw = (args: string[]): Promise<void> => new Promise((resolve, reject) => {
-  const run = spawn(process.execPath, [TOOL, '--source', ...args], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
-  let said = '';
-  run.stdout.on('data', (d: Buffer) => { said += d.toString(); });
-  run.stderr.on('data', (d: Buffer) => { said += d.toString(); });
-  run.on('error', reject);
-  run.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`stills.mjs ${args.join(' ')} ended with ${code}: ${said.split('\n').slice(-6).join(' | ')}`))));
-});
+/** One run of the stills tool; rejects with the tool's last lines where it ends in a fault (KIT 199: the run this
+ * file wrote by its own hand until then is the one of tests/world/kit/drawn.mjs, word for word). */
+const draw = drawBy(TOOL, ROOT) as (args: string[]) => Promise<void>;
 
 /** THE ROWS THAT STAND OPEN TODAY, each with its figure of today (words of a name, held by no test). When a rule
  * cures one its expected fail goes red: its name is taken out here in the commit that cures it. */
@@ -201,7 +201,24 @@ describe('row O1794, what is left: C19, C12, C24 and the lesson plate, measured 
     return measured.get(row.row) ?? [];
   };
 
-  beforeAll(async () => {
+  /**
+   * KIT 199: THE DRAW'S FAULT IS KEPT, NOT THROWN HERE (tests/world/kit/drawn.mjs, KIT 190). A fault thrown in a
+   * `beforeAll` stands on the describe, and the json reporter writes a row's own errors and a file's own alone: a
+   * draw that ended at once said why in the plain reporter and in no other. So every plain row below asks the
+   * keeper first (`drawn.said()`) and is red with the tool's own last lines where the draw fell. The row that
+   * holds a rule is an expected fail where its row stands in OPEN: there it returns at once where the draw fell,
+   * which the runner reads as red (an expected fail that failed because nothing was drawn would read as held);
+   * where its row is not open it is plain and throws the kept fault as the others (`if (!open) drawn.said();`,
+   * the shape of tests/world/kit/ui_kit.lay.test.ts and of ui_kit.lot_O1921.test.ts, KIT 198). What is drawn,
+   * measured and removed is what it was. Held by tests/world/kit/ui_kit.draw_said.test.ts.
+   * PICK (the kit builder's, a WORKING pick, KIT 198 and the same here): the two first lines of that row,
+   * `if (!open) drawn.said();` and `if (drawn.fell()) return;`, are the shape of the lay test's row that holds a
+   * rule (tests/world/kit/ui_kit.lay.test.ts l.397 to l.398, KIT 190: `if (held) drawn.said();`, then
+   * `if (drawn.fell()) return;`). TO UNDO IT: write `drawn.said();` alone as that row's first line and `waits: 0`
+   * in this file's row of TURNED in tests/world/kit/ui_kit.draw_said.test.ts; then no row of ROWS may stand in
+   * OPEN again without this shape (an expected fail that throws the kept fault reads as held).
+   */
+  const drawn = kept(async () => {
     if (!browser) return;
     rmSync(DIR, { recursive: true, force: true });
     mkdirSync(DIR, { recursive: true });
@@ -214,11 +231,13 @@ describe('row O1794, what is left: C19, C12, C24 and the lesson plate, measured 
       try { measured.set(row.row, row.cells.map((cell) => ({ ...cell, ...row.measure(cell) }))); } catch (e) { broke.set(row.row, e); }
     }
     rmSync(DIR, { recursive: true, force: true });
-  }, DRAWS_MS);
+  });
+  beforeAll(drawn.before, DRAWS_MS);
 
   afterAll(() => rmSync(DIR, { recursive: true, force: true }));
 
   it('the folder of the layouts holds the ride\'s lesson with the keys on the computer, and in the three other windows', () => {
+    drawn.said();
     expect(RIDE_PLATES.filter(isC12).length).toBe(1);
     for (const window of WINDOWS as string[]) expect(RIDE_PLATES.filter((c) => c.window === window).length, window).toBeGreaterThan(0);
     expect(Object.keys(OPEN).filter((r) => !ROWS.some((row) => row.row === r))).toEqual([]);
@@ -226,6 +245,7 @@ describe('row O1794, what is left: C19, C12, C24 and the lesson plate, measured 
 
   for (const row of ROWS) {
     (browser ? it : it.skip)(`${row.row} is measured in its ${row.cells.length} cells: ${row.what}`, () => {
+      drawn.said();
       const cells = cellsOf(row);
       expect(cells.length).toBe(row.cells.length);
       for (const c of cells) {
@@ -237,6 +257,8 @@ describe('row O1794, what is left: C19, C12, C24 and the lesson plate, measured 
     const open = row.row in OPEN;
     (browser ? (open ? it.fails : it) : it.skip)(`${row.row} ${row.rule}: holds in every cell. ${open ? `TODAY: ${OPEN[row.row]}` : 'MET'}`, () => {
       // Nothing here can fail but the rule: the measure is green in the test above, on the same stills.
+      if (!open) drawn.said();
+      if (drawn.fell()) return;
       const cells = cellsOf(row);
       const table = cells.map((c) => `${c.holds ? 'holds' : 'FAULT'} ${label(c)}: ${c.says}`).join('\n');
       expect(cells.filter((c) => !c.holds).map(label), table).toEqual([]);
@@ -244,6 +266,7 @@ describe('row O1794, what is left: C19, C12, C24 and the lesson plate, measured 
   }
 
   it('the folder the stills were drawn into is gone when the rows are measured', () => {
+    drawn.said();
     expect(existsSync(DIR), `${DIR} is left on the disk`).toBe(false);
   });
 });

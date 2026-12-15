@@ -7,8 +7,12 @@
 // One clause, one test:
 //   1. the round block's barrier carries the word from the tick it lies;
 //   2. a land's long block carries it too;
-//   3. a block laid again to a dive's end carries it again, and the end of its first barrier is told once,
-//      with the word, as lowered;
+//   3. a block laid again to a dive's end carries it again, and the taking off of its first barrier is told
+//      once, with the word, as moved (R181: types.ts, BARRIER_ENDS, "'moved': where NOTHING ENDED: the owner
+//      takes the solid off because the thing goes on, raised again by its owner in that tick to stand longer
+//      or in another place (a block a lane ends at ...)"; the keeper's row O3497, on the scene builder's
+//      word: told as lowered, the scene lists a gone block under one that stands): the block lies on in the
+//      bag and none of it has gone;
 //   4. a block whose time is over: its end is told once with the word;
 //   5. a dive that ends against the block: its end is told once with the word, as shattered (types.ts,
 //      BARRIER_ENDS: "'shattered': its owner had it taken off and says it broke ... LA1-borderland-keep.md
@@ -146,7 +150,7 @@ describe('the Skylord\'s fallen block says what it is (T49, Barrier.what)', () =
     }
   });
 
-  it('3. a block laid again to a dive\'s end carries the word again, and the end of its first barrier is told once, with the word, as lowered', () => {
+  it('3. a block laid again to a dive\'s end carries the word again, and the taking off of its first barrier is told once, with the word, as moved: nothing ended (R181; O3497)', () => {
     const f = gargoyle();
     const live = dropped(f);
     const first = live.solid;
@@ -158,7 +162,10 @@ describe('the Skylord\'s fallen block says what it is (T49, Barrier.what)', () =
     expect(barriers(f)[0]!.id).not.toBe(first);
     expect(barriers(f)[0]!.what).toBe(WORD);
     expect(ended(f)).toHaveLength(1);
-    expect(ended(f)[0]!).toMatchObject({ id: first, how: 'lowered', what: WORD });
+    expect(ended(f)[0]!).toMatchObject({ id: first, how: 'moved', what: WORD });
+    // Nothing ended: the block lies on in the bag, and the bag names none gone.
+    expect(own(f).blocks.map((b) => b.id)).toEqual([live.id]);
+    expect(own(f).gone ?? []).toEqual([]);
   });
 
   it('4. a block whose time is over: its end is told once, with the word', () => {

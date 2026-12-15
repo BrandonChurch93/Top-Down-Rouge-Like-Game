@@ -34,12 +34,12 @@ interface Bolt extends JsonObject {
 function land(f: Fire, bolts: Bolt[], liveS: number): void {
   const targets = nearestFirst(aimable(f.state), f.state.rider.pos, num('aim_reach_nearest_L'));
   // PICK (BALANCE-weapons.md l.135, l.658): the bolts choose their foes on the tick they land, not on the
-  // tick the bell starts to toll; a peal whose foes all left reach during the toll lands nothing.
-  if (targets.length === 0) { f.own['nextAt'] = f.now; return; } // PICK, l.75: the note at the end of this file.
+  // tick the bell starts to toll; a peal whose foes all left reach during the toll lands nothing. To undo: ask `nearestFirst` on the tick the toll starts and hand its list to `land`.
+  if (targets.length === 0) { f.own['nextAt'] = f.now; return; } // PICK, BALANCE-weapons.md l.75: the note at the end of this file.
   const own = row(f, 'count');
   const count = own + f.d.extraCount;
   // PICK (BALANCE-build.md l.24, "they do not duplicate a ... child effect"): a bolt that Quiver added does
-  // not chain.
+  // not chain. To undo: the `!extra` of `jumpAt`.
   const chains = rowHas(f, 'chain_share');
   // The Bell's jump gap (BALANCE-weapons.md l.102, l.135): the plan's own number, read by the data's view.
   const gap = f.ctx.ticks(proseNumber('bell_chain_jump_gap_s'));
@@ -69,10 +69,10 @@ function jump(f: Fire, b: Bolt): void {
     // The beat `jump` (game-plan/SOUND.md l.311): the bolt jumps to the next foe, or returns on a lone target.
     beat(f, 'jump', next.pos);
     // PICK (the lead's pick of Dec 2, 2026, 10:47 PM MT names a bolt from the sky; a jump is not from the
-    // sky): for a guard the jump is a direct hit from the place it leaves, the body last struck.
+    // sky): for a guard the jump is a direct hit from the place it leaves, the body last struck. To undo: the `from` handed to this `hit`.
     hit(f, next, b.damage, { local: b.share * b.chain, gain: b.gain, from });
     // PICK (BALANCE-weapons.md l.671, l.103): a jump is a hit of its bolt and lays the row's Shock; only a
-    // return adds no status.
+    // return adds no status. To undo: this `addShock`.
     if (b.shock) addShock(f, next);
     return;
   }
@@ -147,7 +147,7 @@ export const thunderBell: WeaponDef = {
 
 // NOTE to what a bolt takes as it lands (l.26, l.55; read at l.67, l.74, l.77 and in `tick`; the keeper's row
 // O2532; tests/sim/weapons/launch_values_landed.test.ts, clauses 1, 2, 4 and 5): BALANCE-build.md l.30,
-// "Active projectile hit, speed and shape values snapshot at launch". PICK (l.30 names no tick for a thing
+// "Active projectile hit, speed and shape values snapshot at launch". PICK (BALANCE-build.md l.30 names no tick for a thing
 // that has no flight): a bolt is sent on the tick it lands (`land`), the tick it takes its foe (the PICK of
 // l.36); from there it is live for the hit span and, under the last row, jumps a gap later. Its strike
 // circle, the row's hit, the build's Damage, the row's Shock and the chain's share and range are those of

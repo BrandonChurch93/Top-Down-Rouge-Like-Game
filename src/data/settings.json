@@ -2837,6 +2837,12 @@
     "raw": "200",
     "value": 200
   },
+  "first_defeat_least_gold": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "181",
+    "value": 181
+  },
   "flashing": {
     "kind": "word",
     "parsed": true,
@@ -6179,6 +6185,13 @@
     "parsed": true,
     "raw": "3",
     "value": 3
+  },
+  "runner_ring_gate_width_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.7 L",
+    "unitInValue": "L",
+    "value": 2.7
   },
   "safety_after_hit_s": {
     "kind": "number",

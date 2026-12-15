@@ -31,6 +31,15 @@
 //  (11) no step moves the camera more than his fastest step, his body is never under the new foot, and
 //      come to rest it stands where a run begun under the new view rests; under Reduce motion the window is
 //      within an input's grid of that run's on the change's own step.
+//  (12) his PAINT there (R96: "no part of the painted knight"; the lead's word of Dec 12, 2026, 11:00 PM MT,
+//      on floor reader 4's doubt that (11) asks his body alone): at rest under a foot the hold does not bite
+//      under, no part of the painted knight is under that foot, as he rides, after a hit or in the fall; his
+//      paint as he rides stands under it by the room his rest place leaves, which is less than the hold's;
+//      and on no step of such a change is his paint as he rides under the new foot, or nearer it than the
+//      lesser of two rooms: the one before the change less what the foot is told deeper, and the one after.
+//      Clause (5) reads every change by the hold's room; where his rest place keeps the wall nearer the room
+//      is the lesser one, and this clause holds the law by it. ITS TEETH, on one made case: the same window
+//      with its foot made deeper than that room lays his plume under it, and the clause's check names him.
 // No number is typed: every foot is the layout's, every length a setting's.
 import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../../config/showcase.json';
@@ -44,7 +53,7 @@ import { BAR_KINDS, barMemoAtStart, barOwedNow, viewInputOf, windowView } from '
 import type { BarKind } from '../../../src/ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../../src/ui/window-rule';
 import { BED_SEEDS } from '../integration/bed';
-import { holdBites } from './camera-hold-bed';
+import { holdBites, restUnder } from './camera-hold-bed';
 import { knightReach } from './knight-reach';
 import { MADE } from './knight-room';
 import { TEST_LIMIT_MS } from './ride-limit';
@@ -209,6 +218,11 @@ function change(w: Window, from: BarKind, to: BarKind, value?: number, options?:
   return { f, e };
 }
 
+/** The painted knight's three reaches, by the words clause (12) names them with. */
+const PAINTS = [['as he rides', KNIGHT.plain], ['after a hit', KNIGHT.hit], ['in the fall of the death moment', KNIGHT.fall]] as const;
+/** Clause (12)'s check: the paints of the knight that stand under a foot of the window, by name; none where he is clear of it. */
+const paintUnder = (f: Fixture, foot: number): string[] => PAINTS.filter(([, reach]) => under(f, reach, foot) < -SMALL).map(([name]) => name);
+
 /** The grid of an input `view`, in L: a view told again lies within it of the view the run began under. */
 const GRID = 1 / VIEW_UNITS_PER_L;
 /** Every window and every pair of kinds whose feet differ in it by more than the input's own grid. */
@@ -294,9 +308,59 @@ describe('the held edge eases to the strip\'s new foot (LA1.3, the showcase\'s w
             expect(Math.abs(wallUnder(still, foot) - wallUnder(held(w.told[p.to], { reduceMotion: true }, value), foot)), `${at}: Reduce motion`).toBeLessThanOrEqual(GRID);
           }
         });
+
+        it(`${w.name}, a start of ${value}: (12) where his rest place keeps the wall nearer than the hold under a foot of the change: at rest under that foot no part of the painted knight is under it, as he rides, after a hit or in the fall, and his paint as he rides stands under it by the room his rest place leaves, less than the hold's; on no step of the change is his paint as he rides under the new foot, or nearer it than the lesser of the room before less the deepening and the room after`, () => {
+          // The hold's room over his paint as he rides: the overscan and his body, less his reach.
+          const most = OVER + BODY - REACH;
+          expect(most).toBeGreaterThan(0);
+          for (const p of loose) {
+            const at = `${w.name} ${p.from} to ${p.to}, a start of ${value}`;
+            // The room over his paint at rest, before the change and after it.
+            const rooms = ([[p.from, w.views[p.from]], [p.to, w.told[p.to]]] as const).map(([kind, view]) => {
+              const f = held(view, undefined, value);
+              const foot = footOf(view);
+              const room = under(f, REACH, foot);
+              if (holdBites(f)) {
+                expect(Math.abs(room - most), `${at}: at rest under ${kind}, held`).toBeLessThanOrEqual(SMALL);
+                return room;
+              }
+              expect(paintUnder(f, foot), `${at}: at rest under ${kind}`).toEqual([]);
+              // Within the grid of an input `view`: the camera's catch-up comes that near his rest place in the stretch.
+              expect(Math.abs(room - (restUnder(f) + BODY - REACH)), `${at}: at rest under ${kind}, the room of his rest place`).toBeLessThanOrEqual(GRID);
+              expect(room, `${at}: at rest under ${kind}, less than the hold's room`).toBeLessThan(most - SMALL);
+              return room;
+            });
+            const before = held(w.views[p.from], undefined, value);
+            const deeper = (footOf(w.told[p.to]) - footOf(w.views[p.from])) * before.state.view.zoom;
+            const { e } = change(w, p.from, p.to, value);
+            expect(e.paintLeast, `${at}: his paint under the new foot`).toBeGreaterThanOrEqual(-SMALL);
+            expect(e.paintLeast, `${at}: his paint nearer the new foot than the rooms leave`).toBeGreaterThanOrEqual(Math.min(rooms[0]! - deeper, rooms[1]!) - GRID);
+          }
+        });
       }
     }
   }
+
+  it('(12) the teeth, on one made case: the same window with its foot made deeper than the room his rest place leaves over his paint lays every paint of his under that foot at rest, and the clause\'s check names each', () => {
+    // The first window, kind of bar and row of the list where his rest place keeps the wall nearer than the hold.
+    const cases = VALUES.flatMap((value) => WINDOWS.flatMap((w) => BAR_KINDS.map((kind) => ({ value, view: w.views[kind] }))));
+    const found = cases.find((c) => !holdBites(held(c.view, undefined, c.value)));
+    expect(found).toBeDefined();
+    const { value, view } = found!;
+    const f = held(view, undefined, value);
+    const room = under(f, REACH, footOf(view));
+    expect(paintUnder(f, footOf(view))).toEqual([]);
+    expect(room).toBeGreaterThan(GRID);
+    // THE MADE CASE: that room and a grid more, laid on the foot (a foot is in L at 1.00x: over the zoom).
+    const more = (room + GRID) / f.state.view.zoom;
+    const made: ViewSize = { ...view, hudTop: view.hudTop! + more, ...(view.hudTray === undefined ? {} : { hudTray: view.hudTray + more }) };
+    const g = held(made, undefined, value);
+    // A deeper foot is no reason for the hold to bite: the camera rests on him as before, and he is under it.
+    expect(holdBites(g)).toBe(false);
+    expect(g.state.view.y).toBe(f.state.view.y);
+    expect(Math.abs(under(g, REACH, footOf(made)) + GRID)).toBeLessThanOrEqual(GRID / TWO);
+    expect(paintUnder(g, footOf(made))).toEqual(PAINTS.map(([name]) => name));
+  });
 
   // THE LIMIT OF THE EASE (OWED O1393; this builder's record of Dec 5, 2026, 3:09 AM MT, "THE RIDER UNDER THE
   // STRIP WHILE IT EASES"): the order's two limits cannot both hold where a strip is told deeper by more than

@@ -109,6 +109,12 @@ export interface SoundBudget {
   chainPauseS?: number;
   /** The most steps a chain rises, a count: the plan names no top, and with none nothing steps (src/sound/chain.ts). */
   chainSteps?: number;
+  /**
+   * "It does not play on every flinch: the build sets the shortest gap between two plays and tunes it at the play
+   * stop" (l.152): true where that gap is held. The gap is no number of the budget: it is the sound's own length
+   * (CueFacts.spareS, and the PICK there).
+   */
+  flinchGap?: boolean;
 }
 
 /** The things of the budget the plan gives no number yet: the data owes each, under a name its builder has given. */
@@ -127,6 +133,8 @@ export type FadeBudget = 'musicFadeInS' | 'musicFadeOutS';
 // carry their own"): each is a field that only a budget made by hand fills, and no name of the data is made up
 // here. To undo, the day the plan gives a number and the data a name: its row in a table as BUDGET_FADES'.
 export type ChainBudget = 'chainStepRate' | 'chainPauseS' | 'chainSteps';
+/** The thing of the budget that is no number: the gap of l.152, which is held or not (CueFacts.spareS). */
+export type GapBudget = 'flinchGap';
 
 /**
  * The name of the plan's value each thing of the budget is read by: the values of the plan's prose the data holds
@@ -157,7 +165,7 @@ export const BUDGET_NAMES = {
   // sheet, and of the ad only "fades"; the data's name is the sheet's, his row O3354): the engine is told a cover
   // and not what covers, so the one time is read for every cover. To undo: this row, and the cover cuts at once.
   coverFadeS: 'sound_purchase_sheet_fade_s', // PICK
-} as const satisfies Record<Exclude<keyof SoundBudget, OwedBudget | BeatBudget | ToComeBudget | FadeBudget | ChainBudget>, ProseValueName>;
+} as const satisfies Record<Exclude<keyof SoundBudget, OwedBudget | BeatBudget | ToComeBudget | FadeBudget | ChainBudget | GapBudget>, ProseValueName>;
 
 /**
  * The values of the plan for the sound that no rule of the sound reads yet: the fade of the sounds of skipped
@@ -223,7 +231,8 @@ const UNIT_MS = 'ms';
  * (BUDGET_TO_COME), and a fade of a change of track (BUDGET_FADES), is absent until the data holds its name.
  */
 export function planBudget(): SoundBudget {
-  const budget: SoundBudget = {};
+  // The gap of l.152 is the plan's and is held; it reads no number (CueFacts.spareS).
+  const budget: SoundBudget = { flinchGap: true };
   for (const [field, name] of Object.entries(BUDGET_NAMES) as [keyof typeof BUDGET_NAMES, ProseValueName][]) {
     const value = proseNumber(name);
     budget[field] = (views.prose[name] as { unit: string }).unit === UNIT_MS ? value / MS_PER_S : value;
@@ -302,6 +311,16 @@ const FLOOD_WORDS = 'flood of gems';
 const GEM_KIND = 'gem';
 /** The trigger of a gem that is large or merged: only a gem has a size. */
 const GEM_SIZE_TRIGGER = 'pickupCollected.size';
+/** The columns of a row's own words of when it plays, and of its length in seconds. */
+const WHEN_COLUMN = 'plays_when';
+const LENGTH_COLUMN = 'length_s';
+// PICK (l.152 says "A sound that a card's Flinch pose names ... does not play on every flinch" and names no row of
+// the list; the rows it added say of themselves "not on every flinch", game-plan/sound/cues.tsv l.921 to l.930, and
+// the lords' rows of effort and flinch "not on every hit", e.g. l.1018): a row is held to the gap where its own
+// words of when it plays hold these, in any case of letters, and is told by no id. The rows that say "each time
+// the body flinches" (Land 4's four) and the coffer's lid ("Flinch key 3") do not say so and are not held. To
+// undo: the line of `spareS` in factsOf.
+const SPARE_WORDS = 'not on every';
 
 /** What a cue is to the budget. */
 export interface CueFacts {
@@ -321,6 +340,15 @@ export interface CueFacts {
   mount: boolean;
   /** True for the flood of gems (l.170). */
   flood: boolean;
+  /**
+   * The shortest gap between two plays of a row that says it does not play on every flinch, or every hit (l.152),
+   * in seconds; null for every other cue.
+   */
+  // PICK (l.152: "the build sets the shortest gap between two plays and tunes it at the play stop"; the plan names
+  // no number and the data holds no setting for it, and no number of the game is typed here): the gap is the
+  // sound's own length, the list's column `length_s`: such a sound does not begin again while its last play still
+  // sounds. To undo: a setting the lead names, read by the budget as its other numbers, in place of this field.
+  spareS: number | null;
 }
 
 const cueRows = soundCues as Readonly<Record<string, Record<string, string | number | null> | undefined>>;
@@ -360,6 +388,7 @@ export function factsOf(cue: string): CueFacts {
     gem: (pairing[cue] ?? []).some((pair) => pair.trigger === GEM_SIZE_TRIGGER || (pair.trigger === 'pickupCollected' && pair.key === GEM_KIND)),
     mount: letter === MOUNT_GROUP && !isLoop(cue) && !hurt,
     flood: !music && String(cueRows[cue]?.[NAME_COLUMN] ?? '').toLowerCase().includes(FLOOD_WORDS),
+    spareS: String(cueRows[cue]?.[WHEN_COLUMN] ?? '').toLowerCase().includes(SPARE_WORDS) ? Number(cueRows[cue]?.[LENGTH_COLUMN]) : null,
   };
   known.set(cue, facts);
   return facts;

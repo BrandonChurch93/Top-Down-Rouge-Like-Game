@@ -1,0 +1,124 @@
+{
+ "made_by": "assets-src/floor-la1/proof_merged_slabs.py",
+ "row": "O3346",
+ "sheet": "Dusk Knight - Working - two slabs of paving_a that run into one another, the cut and the running game - 1480x3378.png",
+ "sheet_bytes": 973410,
+ "sheet_sha256": "9187e97e848a6b717e58a4e0d964d359007593fed6f2f1ee312d05d44409e491",
+ "the_cut": {
+  "group_px": [
+   215,
+   109
+  ],
+  "pale_tops_counted_as_slabs": 15,
+  "the_largest_top_px": 718,
+  "the_next_largest_px": 655,
+  "the_median_slab_px": 381,
+  "its_box_in_the_groups_file": [
+   76,
+   43,
+   120,
+   73
+  ],
+  "the_piece_that_holds_it_whole": "paving_a_p5",
+  "the_pieces_slabs_by_the_cut": 3
+ },
+ "read": {
+  "paving_a.png": "0225391f77398e9d1f39bae7a52a68ad8abc308ced519eb30bc0493df397861d",
+  "paving_a_p5.png": "af89431fa53a0758c2de33790482591bf5fd07c47bccd09978ff20271268e01c",
+  "pieces.py": "586bb4d84cc94586cd823b8ce03a07b7b88594b792ce0364d1960b828d35aad3",
+  "proof/paving-game-sheet.json": "4ac98eb56de37afd5f785cd437c2b18ff6c579233887773e78185a85ef49400c",
+  "proof/Dusk Knight - Working - the paving in the running game, the whole still of the window ipad, the field alone - 2048x1536.jpg": "d3309f9b68ccb9eb83cb02e265500cc8c7eb2284e595243bae16f93c29a5f182"
+ },
+ "the_still": {
+  "level": "LA1.3",
+  "window": "ipad",
+  "tick": 49,
+  "view_start": 0.75,
+  "px_per_L": 131.3768,
+  "head": "06a8cd3544a09d778e0160906d28587ebee6ee87",
+  "made_by": "node tests/world/floors/dev/game-still.mjs --source --pack public/assets --level LA1.3 --windows ipad,phoneSideways --along -2.2 --in 20.6 --seconds 3 --interface off --name paving --out out/work/floors/o2869-paving",
+  "a_jpg": true
+ },
+ "lots_of_the_still_with_the_piece": [
+  {
+   "lot": 86,
+   "px": [
+    622,
+    83,
+    855,
+    183
+   ],
+   "mirrored": true,
+   "pieces": [
+    "paving_a_p1",
+    "paving_a_p3",
+    "paving_a_p5",
+    "paving_a_p7"
+   ]
+  },
+  {
+   "lot": 101,
+   "px": [
+    1064,
+    223,
+    1339,
+    353
+   ],
+   "mirrored": true,
+   "pieces": [
+    "paving_a_p1",
+    "paving_a_p2",
+    "paving_a_p5",
+    "paving_a_p7",
+    "paving_a_p8"
+   ]
+  },
+  {
+   "lot": 114,
+   "px": [
+    1019,
+    559,
+    1195,
+    659
+   ],
+   "mirrored": false,
+   "pieces": [
+    "paving_a_p5",
+    "paving_a_p7"
+   ]
+  },
+  {
+   "lot": 5,
+   "px": [
+    206,
+    882,
+    471,
+    1004
+   ],
+   "mirrored": true,
+   "pieces": [
+    "paving_a_p1",
+    "paving_a_p3",
+    "paving_a_p5",
+    "paving_a_p6",
+    "paving_a_p7",
+    "paving_a_p8"
+   ]
+  }
+ ],
+ "lots_shown": [
+  86,
+  101,
+  114,
+  5
+ ],
+ "picks": {
+  "times_file": 6,
+  "times_still": 3,
+  "edge_px": 16,
+  "most_lots": 4,
+  "page_width": 1480
+ },
+ "not_measured": "whether a rider takes the pair for a fault at the game's size; the look is the lead's and Brandon's",
+ "status": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
+}

@@ -155,7 +155,12 @@ describe('a press on a row of the Settings sets its value', () => {
     }
   });
 
-  it('Reduce Motion set on forces the shake row and sets Flashing to its reduced choice, once (GAME-PLAN-settings.md l.93, l.94)', () => {
+  // TURNED Dec 12, 2026 by the screens' app builder with the cure of row O2936 (the lead's ruling fr7q of Dec 10,
+  // 2026, 8:51 PM MT: "the saved choice returns when Reduce Motion ends"). Before, this clause held the old pick:
+  // the reduced choice written into the store once as Reduce Motion began and never set back. Now the store keeps
+  // the player's own choice throughout, and the scene is told the reduced while Reduce Motion stands
+  // (`Core.flashing`). What the row shows meanwhile is tests/app/flashing-row-under-reduce-motion.test.ts's.
+  it('Reduce Motion set on forces the shake row and holds Flashing at its reduced choice for the scene while it stands; the saved choice returns when it ends (GAME-PLAN-settings.md l.93, l.94; row O2936)', () => {
     const core = toSettings(WINDOWS[0]!);
     const flashing = choice('flashing'), motion = choice(SHAKE.by);
     expect(core.store.setting('flashing')).toBe(flashing.choices[0]);
@@ -164,18 +169,20 @@ describe('a press on a row of the Settings sets its value', () => {
     expect(composed(core).controls.find((c) => c.id === settingControl(SHAKE.setting))!.enabled).toBe(true);
     expect(core.act(moreControl(SHAKE.by))).toBe('screen');
     expect(core.options().reduceMotion).toBe(true);
-    expect(core.store.setting('flashing')).toBe(flashing.choices[1]);
+    expect(core.store.setting('flashing'), 'the store keeps the saved choice').toBe(flashing.choices[0]);
+    expect(core.flashing(), 'the scene is told the reduced choice').toBe(flashing.choices[1]);
     expect(composed(core).controls.find((c) => c.id === settingControl(SHAKE.setting))?.enabled ?? false, 'the shake slider takes no press').toBe(false);
     expect(core.act(settingControl(SHAKE.setting), 1)).toBe('none');
-    // The player's own word after: Flashing set on again stays on while Reduce Motion stands.
-    core.store.setSetting('flashing', flashing.choices[0]!);
+    // Reduce Motion ends: the saved choice returns, in the store and for the scene.
     expect(core.act(moreControl(SHAKE.by))).toBe('screen');
     expect(core.options().reduceMotion).toBe(false);
     expect(core.store.setting('flashing')).toBe(flashing.choices[0]);
-    // The device's ask, where the player's word is the first choice (auto).
+    expect(core.flashing(), 'the scene is told the saved choice again').toBe(flashing.choices[0]);
+    // The device's ask, where the player's word is the first choice (auto): the same.
     const calm = makeCore(WINDOWS[0]!);
     calm.setDeviceReduceMotion(true);
-    expect(calm.store.setting('flashing')).toBe(flashing.choices[1]);
+    expect(calm.store.setting('flashing'), 'the store keeps the saved choice under the device\'s ask').toBe(flashing.choices[0]);
+    expect(calm.flashing(), 'the scene is told the reduced choice under the device\'s ask').toBe(flashing.choices[1]);
   });
 });
 

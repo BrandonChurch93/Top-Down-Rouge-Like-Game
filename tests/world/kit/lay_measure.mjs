@@ -295,6 +295,13 @@ const across = (word) => (dir, cell, text) => {
  * Across, on a plate that ends in a point: the room is read ON THE CAPITALS' ROWS ALONE (the lead's ruling of Dec 6,
  * 2026, 3:23 AM MT, on the level plate: its room ends at the plate's edge over the capitals' rows, not at the root
  * of the point, which lies under and over them). The median reach over the ink's rows, the readers' gap.
+ * AND ON A PILL WHOSE CORNERS ARE CUT (row (s), KIT 182, Dec 12, 2026; the kit builder's ruling by rule 24, a
+ * question inside his piece, said to the lead in the hand-in): the dark pill of the top strip ends in a straight
+ * rim between two cut corners. Its rule's own words are "as far from its icon as from the pill's inner edge": the
+ * edge beside the figure, on the figure's rows. Over the face's whole height the nearest painted thing right of
+ * the figure is the cut corner over and under it, 9 to 14 px nearer than the straight end, which no figure stands
+ * beside; left of it the icon is the nearest thing by both readings. It is the level plate's case: a rim that
+ * comes nearer over and under the letters than beside them.
  */
 const acrossCapitals = (word) => (dir, cell, text) => {
   const { ink, face } = read(dir, cell, text).word(word(cell));
@@ -777,8 +784,8 @@ export const ROWS = [
       { moment: 'boss_bar/bar_level_clear', window: 'ipad', name: 'Level clear' },
       { moment: 'settings/group_sound', window: 'wide', name: 'tab Display' },
     ], measure: upDown((cell) => cell.name) },
-  { row: 's', what: 'the gold and the kills beside their icons on the top strip (the sixth reader\'s rows 1 and 2)', rule: `the figure as far from its icon as from the pill's inner edge, to ${WITHIN_PX} px`,
-    cells: [...four('hud/hud_wave', { name: 'gold' }), ...four('hud/hud_wave', { name: 'kills' })], measure: across((cell) => cell.name) },
+  { row: 's', what: 'the gold and the kills beside their icons on the top strip (the sixth reader\'s rows 1 and 2)', rule: `the figure as far from its icon as from the pill's inner edge on the figure's own rows, to ${WITHIN_PX} px`,
+    cells: [...four('hud/hud_wave', { name: 'gold' }), ...four('hud/hud_wave', { name: 'kills' })], measure: acrossCapitals((cell) => cell.name) },
   { row: 'p', what: 'the LEVEL UP plate on the window\'s middle, with the "1 of 3" pill and without it', rule: `the title's middle within ${WITHIN_PX} px of the window's middle, with the pill beside it and without`,
     cells: ['wide', 'ipad'].flatMap((window) => [{ moment: 'level_up/hand_standard', window, pill: true }, { moment: 'level_up/hand_pick_banish', window, pill: false }]), measure: onWindow(() => 'title banner word') },
   { row: 'q', what: 'the Level up heading on the window\'s middle on the two phones, with the "1 of 3" pill and without it', rule: `the heading's middle within ${WITHIN_PX} px of the window's middle on both phones, with the pill and without`,

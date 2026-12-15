@@ -2,7 +2,7 @@
 row `button.seat` that the painter reads (`seat` in binds.json), every length a share of the plate's drawn height.
 
 Run from the repo's root (this clone holds no references/approved/: the file is passed in, e.g. made by
-`git show "origin/main:references/approved/Dusk Knight - Approved - UI5-1 - Main menu - 1671x941.png" > /tmp/UI5-1.png`):
+`git show "HEAD:references/approved/Dusk Knight - Approved - UI5-1 - Main menu - 1671x941.png" > /tmp/UI5-1.png`):
 
   PYTHONDONTWRITEBYTECODE=1 python3 assets-src/ui-kit/pieces/seat_measure.py /tmp/UI5-1.png            prints the measures
   PYTHONDONTWRITEBYTECODE=1 python3 assets-src/ui-kit/pieces/seat_measure.py /tmp/UI5-1.png --check    and holds binds.json to them

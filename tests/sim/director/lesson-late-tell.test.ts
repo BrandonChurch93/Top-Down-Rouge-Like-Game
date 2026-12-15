@@ -5,10 +5,16 @@
 // `lesson_beat_s` reserves the new role's first display and at most one active warning of that new role". The
 // place is kept for the beat's length and no longer: a tell of the role after the beat is no lesson's first tell,
 // and the bag, which the enemies read and a kept run carries, names none.
-// THE RIDE. MEASURED Dec 4, 2026, 7:13 to 7:29 PM MT, a scan of every level with a lesson's beat in this bed
-// (seed 20261202, each ridden one minute past its last beat; the knight of the bed never moves): the case is
-// live in the Splitter's beat alone, in six rides; the first of them in the lands' order with one beat is
-// ridden here. The Heavy Shieldbearer's beat of every land's second level sees no tell at all in the bed.
+// THE RIDE. The director's own run of the first level, in the lands' order, whose one lesson is the Splitter's
+// (seed 20261202; the knight of the bed never moves), to the end of its beat: bodies of the role come in the
+// beat and none of them tells in it (the crowd round a knight who stands keeps them out of their card's reach).
+// THE LATE TELL IS SET BY THE TEST'S HAND, on the first tick after the beat's end: one regular body of the role
+// is stood within its card's reach of the knight (between the touch of the two circles and the reach), and
+// tells by the enemies' own rule on the next tick. Before Dec 10, 2026 the ride waited for a late tell of the
+// run's own (MEASURED Dec 4, 2026: live in six rides, tick 18,315 on LA4.5); with an elite's card under its
+// regular's cap (src/sim/enemies/index.ts, capCard) that run brings none on LA4.5, LA6.5 and LA8.5 in the whole
+// level and one at tick 21,489 on LA5.5 (STATED, a probe of Dec 10, 2026, 11:13 AM MT): an accident of a ride
+// is no bed for a clause. What is asked is as before: what the bag notes at a tell of the role after its beat.
 // Every expected number is read from the data; the level is found by the plan's own rows.
 // THE VIEW AND THE BOUND (the lead's rule of Dec 5, 2026, 7:54 PM MT: "a test NOT about the view lays its bed at
 // a view of 1 BY NAME; a loop in a test has a bound"). This test is NOT about the view: it asks what the bag
@@ -17,10 +23,11 @@
 // and the setting field_zoom_start does not reach it. The ride's loop counts its steps: no more of them than
 // the level's wave is long, so a wave clock that stands cannot run it for ever; the last test is its control.
 import { beforeAll, describe, expect, it } from 'vitest';
-import { proseNumber } from '../../../src/data/index';
+import { proseNumber, settingNumber } from '../../../src/data/index';
 import { ZOOM_NONE } from '../../../src/sim/contract/index';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
 import { minutePlan, profilesByMinute } from '../../../src/sim/director/index';
+import { cardOf, first } from '../enemies/driver';
 import { makeBed, mine, RIDE_LIMIT_MS } from './driver';
 import type { Bed, BedOptions } from './driver';
 
@@ -29,8 +36,10 @@ const bedAt = (options: BedOptions = {}): Bed => makeBed({ ...options, start: { 
 
 /** The seed of lesson.test.ts's ride and lesson-two-beats.test.ts's: a seed is no number of the game. */
 const RIDE_SEED = 20261202;
-/** The role whose beat ends with no tell in this bed (the scan above): a name, no number. */
+/** The role whose beat ends with no tell in this bed (the header): a name, no number. */
 const LATE_ROLE = 'Splitter';
+/** The reach of the role's card (ENEMIES-behaviours.md l.317, "Rider at most 0.75 L in front"), from the card's own When. */
+const REACH = first(cardOf('Shell Snap'), 'When', 'L');
 
 interface Bag { lessonUntil: number; lessonRole?: string; lessonTold?: number }
 type Note = Pick<Bag, 'lessonUntil' | 'lessonRole' | 'lessonTold'>;
@@ -160,9 +169,21 @@ function ride(id: string, clockStands = false): Ride {
   const length = bed.sim.ctx.ticks(level.lengthS);
   out.bound = length;
   out.waveFrom = bed.state.clock.wave;
+  let stood = false;
   while (out.steps < out.bound && bed.state.run.end === null && bed.state.clock.wave < length && !(out.late >= 0 && bed.state.clock.tick >= out.late + beatTicks)) {
     bed.steps(1, each);
     out.steps += 1;
+    // The test's hand (the header), once, after the beat's end: the first regular body of the role is stood
+    // within its card's reach of the knight, on the bearing it was on, clear of his hurt circle.
+    if (stood || out.begins.length === 0 || bed.state.clock.tick < out.atFrom.lessonUntil) continue;
+    const one = ofRole(bed.state, out.atFrom.lessonRole!)[0];
+    if (!one) continue;
+    const rider = bed.state.rider.pos;
+    const far = Math.hypot(one.pos.x - rider.x, one.pos.y - rider.y);
+    const d = (one.radius + settingNumber('rider_hurt_radius_L') + REACH) / 2;
+    one.pos = { x: rider.x + ((one.pos.x - rider.x) / far) * d, y: rider.y + ((one.pos.y - rider.y) / far) * d };
+    one.prev = { x: one.pos.x, y: one.pos.y };
+    stood = true;
   }
   out.waveTo = bed.state.clock.wave;
   out.end = noteOf(bagOf(bed.state));

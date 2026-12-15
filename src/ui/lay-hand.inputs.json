@@ -1,0 +1,100 @@
+{
+  "_note": "THE INPUTS OF THE LAYOUT SCRIPT OF THE LEVEL UP HAND (src/ui/lay-hand.mjs), written once here and typed nowhere else (kit/addenda/038-level-up-keeps-one-margin.md, rule 4). Lengths in the points of the plan. `source` names the line a row is read from; a row under `picks` rests on no line and is a PICK of the builder named in it.",
+  "floors": {
+    "source": "kit/addenda/037-level-up-is-a-moment.md l.84 (the plan's point 6) and rule 8; the lead's sm112 of Dec 12, 2026: 11 holds on this screen",
+    "finger_pt": 48,
+    "text_pt": 11
+  },
+  "rule": {
+    "source": "kit/addenda/038-level-up-keeps-one-margin.md l.63 (rule 3: within 1 pt), l.43 (a tag at least 2 pt under the build rows), l.42 (the bottom inset plus 4 pt)",
+    "within_pt": 1,
+    "rows_clear_pt": 2,
+    "inset_plus_pt": 4
+  },
+  "well": {
+    "source": "the lead's sa150 (2) to (4) of Dec 13, 2026, 1:16 AM MT, a working PICK of the lead's, undone by this one figure: where the foot band of the card's frame eats the gaps, the card gets shorter by its picture well alone and the gaps hold; NOT FITTING is said only where the well would have to go under this",
+    "min_pt": 56
+  },
+  "foot": {
+    "source": "the lead's sa151 (3) of Dec 13, 2026, 1:32 AM MT, a working PICK of the lead's, undone by this one figure: 'my wish is that no tail touches that line at any Text size (one clear point, or what your rule gives)'; what stands clear between the deepest tail of a card's last line, as the page sets it, and the band of the card's frame",
+    "clear_pt": 1
+  },
+  "families": {
+    "sideways_phone": {
+      "source": "kit/addenda/038-level-up-keeps-one-margin.md l.34 (the second take); kit/addenda/037-level-up-is-a-moment.md l.85 where the second take gives no other (letters 44, the cards' gap, name 19, line 13, the tools' gap)",
+      "window_pt": [
+        852,
+        393
+      ],
+      "letters_pt": 44,
+      "margin_pt": 8.3,
+      "pill_pt": [
+        45.5,
+        64.5
+      ],
+      "hint_pt": [
+        97.1,
+        108.1
+      ],
+      "card_pt": [
+        196,
+        171
+      ],
+      "card_gap_pt": 16,
+      "cards_top_pt": 128.6,
+      "icon_pt": 66,
+      "name_pt": 19,
+      "line_pt": 13,
+      "line_lines": 2,
+      "tool_pt": 48,
+      "tools_top_pt": 336.7,
+      "tool_gap_pt": 16
+    }
+  },
+  "tools": {
+    "source": "the sample mapper's sheet of the four round tools, SHEET-TOOLS.md (md5 321adbdee9280050779cd6afd45a36be; row O3525), taken by the lead's sm112 of Dec 12, 2026: C2 (the count plate round, 20 across, its centre on the circle's rim up and to the right), C3 (the icon half the circle), C4 (the figures at 11, not growing with the Text size), C5 (Skip's plate on the count plates' line, centred on its circle); C1 (the count plates' top 4.5 pt over the circles' top: 038 l.34, the tools' top 336.7 less the lower gap of 32.6 over the cards' foot at 299.6)",
+    "order": [
+      "reroll",
+      "hold",
+      "banish",
+      "skip"
+    ],
+    "count_pt": 20,
+    "icon_share": 0.5,
+    "figure_pt": 11,
+    "count_rise_pt": 4.5
+  },
+  "picks": {
+    "source": "PICKS of the apps builder, each the reading easiest to undo; no line of 037 or 038 gives them for this window",
+    "tag_rise_pt": 7.5,
+    "tag_rise_source": "038 l.35, the computer: the tags' top 128.8 over the cards' top 136.3; taken for every window",
+    "tag_pad_pt": 7,
+    "tag_gap_pt": 4,
+    "kind_pt": 11,
+    "card_pad_pt": 10,
+    "pip_pt": 10,
+    "pip_gap_pt": 4,
+    "partner_pt": 16,
+    "partner_gap_pt": 4,
+    "line_height": 1.15,
+    "pill_pad_pt": 12,
+    "pill_letters_pt": 11,
+    "shade_pad_pt": [
+      10,
+      3
+    ],
+    "shade_fill": "rgba(12,9,6,.65)",
+    "plate_fill": "rgba(12,9,6,.62)",
+    "step_min_pt": 2,
+    "plate_pad_pt": [
+      14,
+      6
+    ],
+    "plate_radius_pt": 8
+  },
+  "heading": {
+    "source": "the lead's sm108 of Dec 12, 2026, F4 (c) (row O3522): the heading's plate inside the room, at least 2 pt clear of the health bar and the gold plate, at most 276 wide",
+    "plate_max_pt": 276,
+    "clear_pt": 2
+  }
+}

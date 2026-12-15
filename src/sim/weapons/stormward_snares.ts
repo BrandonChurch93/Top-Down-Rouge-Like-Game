@@ -44,9 +44,9 @@ const standing = (e: Enemy | undefined): e is Enemy => e !== undefined && !e.gon
  * than the strike circle, so a bolt on the snare's own place would miss the foe that sprang it, and the
  * check's One target counts every bolt): the snared spot is the place of the foe that sprang the snare, the
  * nearest to it of those that touch its trigger circle; the bolt lands there, on that foe and on any other
- * inside its strike circle, as a Bell's bolt lands on its target.
- * PICK (l.1593 gives the strike radius in the setting's words alone; l.1239, "bolts as Bell"): the strike
- * circle and its span are the Bell's (w_bell_strike_radius_L, w_bell_hit_s), sized by Area as the Bell's.
+ * inside its strike circle, as a Bell's bolt lands on its target. To undo: the snare's own place `at` for the bolt, not the foe's.
+ * PICK (BALANCE-weapons.md l.1593 gives the strike radius in the setting's words alone; l.1239, "bolts as Bell"): the strike
+ * circle and its span are the Bell's (w_bell_strike_radius_L, w_bell_hit_s), sized by Area as the Bell's. To undo: the two names read for the bolt.
  */
 function call(f: Fire, s: Snare, bolts: Bolt[]): void {
   const at: Vec = { x: s.x, y: s.y };
@@ -77,7 +77,7 @@ function strike(f: Fire, b: Bolt): void {
       b.amount = result.amount;
     }
     // PICK (BALANCE-weapons.md l.1106, "From the Bell: a bolt and Shock"; the fusion's row has no Shock
-    // flag): every hit of a bolt lays Shock, its jumps' too, as the Doom Bell's jump does; a return lays none.
+    // flag): every hit of a bolt lays Shock, its jumps' too, as the Doom Bell's jump does; a return lays none. To undo: this `addShock`.
     addShock(f, e);
   }
 }
@@ -139,7 +139,7 @@ function tick(f: Fire): void {
   dropOnCooldown(f, row(f, 'cooldown_s'), snares);
   const bolts = ownList<Bolt>(f.own, 'bolts');
   // PICK (BALANCE-weapons.md l.1106, "Keeps from the Snares: ... Bleed"; the fusion's row sets no Bleed time,
-  // as the Comet Flail's sets no Rot time): the Snares' at their last rank.
+  // as the Comet Flail's sets no Rot time): the Snares' at their last rank. To undo: what `bleedS` reads.
   const bleedS = nums('w_snares_bleed_s').at(-1)!;
   // The snaps of this tick first, then the bolts they call ("Each snap calls a bolt", l.1107): a snap never
   // spends the Shock of the bolt it called.

@@ -45,8 +45,10 @@ import { FLICK_LEG_KIND, FLICK_LEG_LOOK, FlickLegs, flickLegHalfWide } from './f
 import { hasBar } from './standard-bar';
 import { BEAT_STRIKE, HAUL_BOSS, KEG_CHAIN, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
+import { DustClouds } from './dust-cloud';
 import { hoofDustBorn } from './hoof-dust';
-import { AURA_BAR_GAP_L, AURA_MARK, RING_HOOF_DUST, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, gaitSwingSteps, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
+import { DUST_CLOUD_FANNED, DUST_CLOUD_HANGS, RING_DUST_CLOUD, dustCloudTicks, dustFanTicks } from './kinds';
+import { AURA_BAR_GAP_L, AURA_MARK, RING_HOOF_DUST, RING_SHUFFLE_DUST, SHAPE_LIVE, SHAPE_REACH, SHAPE_TELL, stripStandingL, SHUFFLE_STEP_CUE, WING_LOOK, WING_SHAPE, gaitSwingSteps, shuffleDustTicks, wingOpenSteps, isShapeKeptItsLife, isShapeReachUnderTheMarks, BARRIER, BEAT_ESCAPE, BREATH_FROM_THE_MUZZLE, DAMAGE_NUMBERS_WORDS, FACING_MARK, FACING_MARK_ID, FACING_MARK_LOOK, HIT_BY_ENEMY, NUMBER_CLEAR_PX, NUMBER_HALF_FADED, NUMBER_STEPS_MOST, MAP_GATE, MARK_PATCH, NO_BLOW_ANGLE, fieldDriftPerTick, hitNumbered, isMutationLine, solidGivesS, solidOverKnightShare, solidSeenThroughShare } from './kinds';
 import { BODY_SLIVER_SHARE, blankGive, columnsAcross, columnsOf, frameOf, frameX, frameY, rampEnds, shownShare, standTop, standsOver, stepGive, strengthsAt, topsOf } from './give-way';
 import type { GiveWay } from './give-way';
 import { ENTRY_LIVE, ENTRY_TELL, ROLE_CALL, ROLE_CALL_KEYS, SPAWN_MARK, spawnMarkTurn } from './entry-marks';
@@ -62,13 +64,18 @@ import { TRAIL_ID, TRAIL_LOOK, foxTrailOf } from './fox-trail';
 import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterRowOf, musterRowSlot, musterSide, musterWay } from './muster-band';
 import { NO_FADES, PatchFades } from './patch-fades';
 import { arenaBandL } from './kinds';
+import { isSpentStone, stoneSpentTicks } from './kinds';
+import { TELL_OVER_ITS_MAKER, isTellUnderItsMaker } from './kinds';
 import { reachesBand } from './wall-solids';
 import type { WallSolid } from './wall-solids';
 import { FIGURE_FORM, FIGURE_ID, figureFacing, figureLook, figureRadius, figureStrength, lordFiguresOf, rowFiguresOf } from './row-figures';
+import { OUTRIDER_KIND, OUTRIDER_RIBBON, OUTRIDER_SNAP, forkOf, snapShare } from './outrider';
 import { GUST_ID, GUST_LIVE, GUST_LOOK, GUST_TELL, RoarGust, roarOf } from './roar-gust';
+import { SEAM_LOOK, SeamRoots } from './seam-roots';
 import type { CutPiece } from './wall-clip';
 import { statusRowLook, statusRowStacks } from './status-row';
 import { lookFor } from '../../world/index';
+import { dustKept } from '../../sim/boss/skylord-la7';
 import { coming as marksComing, comingTopL } from '../../world/marks/paint';
 import { aimAt } from '../../world/rider/index';
 import { strideTicks } from '../../world/effects/hoof';
@@ -148,6 +155,8 @@ interface Effect {
   way?: 1 | -1;
   /** A kick of the Badger's hoof dust (kinds.ts, RING_HOOF_DUST): the facing the knight's own item says on the stride's tick. Absent on every other mark. */
   faced?: 1 | -1;
+  /** A cloud of the Moth's dust that was fanned away (kinds.ts, RING_DUST_CLOUD): the word of its item's `state`. Absent on every other mark. */
+  said?: string;
   /**
    * A number whose body is on the field (O1633; the lead's ruling of Dec 5, 2026, 12:21 PM MT: "while its
    * body lives a numbers foot starts at the pills top over the BODYS own place, never the blows"): the body's
@@ -664,6 +673,8 @@ export class SceneModel {
    */
   private readonly shapesSeen = new Map<number, SeenShape>();
   private readonly shapeKept = ticksOf(SHAPE_KEPT_S);
+  /** The ticks a spent Rune Stone is listed on (kinds.ts, stoneSpentTicks). */
+  private readonly stoneSpent = stoneSpentTicks();
   /** The longest whole life of a short show of the rules, in ticks (kinds.ts, shortShowTicks). */
   private readonly shortShow = shortShowTicks();
   /**
@@ -762,6 +773,8 @@ export class SceneModel {
     if (isShapeKeptItsLife(it.look, it.shape) && it.state === SHAPE_LIVE && it.stateSince !== undefined && it.until !== undefined) {
       return Math.max(0, it.until - it.stateSince + 1);
     }
+    // A spent Rune Stone is kept the time of its own cue (kinds.ts, STONE_SPENT_CUE; row O2866).
+    if (isSpentStone(it.look, it.shape)) return this.stoneSpent;
     return isLineFlash(it) ? this.life.burst - 1 : this.shapeKept;
   }
   /**
@@ -793,6 +806,10 @@ export class SceneModel {
   private readonly dustLife = shuffleDustTicks();
   /** How many ticks a kick of the Badger's hoof dust is listed: one stride of the gallop (kinds.ts, RING_HOOF_DUST; the effects' painter's strideTicks). */
   private readonly hoofLife = strideTicks();
+  /** The Moth's dust clouds as the scene saw them on the last tick (dust-cloud.ts), how many ticks one hangs and how many a fanned one is listed (kinds.ts, RING_DUST_CLOUD). */
+  private readonly dustClouds = new DustClouds();
+  private readonly cloudLife = dustCloudTicks();
+  private readonly fanLife = dustFanTicks();
   /** The words of the mount's mutation in the knight's item (mount-look.ts; kit/REQUESTS.md R120). */
   private readonly mountLook = new MountLook();
   /** The moment of the picture being listed, in ticks of the rules and the share between two (list). */
@@ -874,6 +891,10 @@ export class SceneModel {
    * the game never turns it. A dev page and a test do, to set the two pictures side by side.
    */
   markEdges: boolean = MARK_EDGES_LISTED;
+  /** Whether a harmless patch's tell is listed over its own maker while he stands on it (kinds.ts, TELL_OVER_ITS_MAKER; row O1730): a test takes it off or on by name. */
+  tellOverMaker: boolean = TELL_OVER_ITS_MAKER;
+  /** The tells of the picture being made that are listed after the bodies and not among the marks (list; kinds.ts, isTellUnderItsMaker). */
+  private readonly raised: Hazard[] = [];
   /** Whether a land rule's patch that ran out is listed on through its fade (kinds.ts, PATCH_FADE_LISTED): a test takes it off or on by name. */
   patchFade: boolean = PATCH_FADE_LISTED;
   /**
@@ -1026,6 +1047,8 @@ export class SceneModel {
   private readonly stoodNumbers: StoodNumber[] = [];
   /** The numbers a newborn met on its way up (stackNumbers: "that stack"). */
   private readonly metNumbers: StoodNumber[] = [];
+  /** The group a number born would step beside (stackNumbers): those it met, and those that stand by the same bodies. */
+  private readonly groupNumbers: StoodNumber[] = [];
   /** The item a number is measured with by the stack: never listed. */
   private readonly numberProbe: DrawItem = blankItem();
   /** The box of a number about its own place as it is laid, measured by the stack. */
@@ -1155,6 +1178,8 @@ export class SceneModel {
   private numbers = damageNumbersWord();
   private readonly loose = pickupSize();
   private readonly riderR = riderRadius();
+  /** The knight's places at a fight's seam from tick to tick (seam-roots.ts; WorldItem.roots). */
+  private readonly seamRoots = new SeamRoots(this.riderR);
   /** The knight's place as this picture draws it (list): a raised barrier's item says his footprint by it (solidItem). */
   private readonly drawnRider = { x: 0, y: 0 };
 
@@ -1378,6 +1403,7 @@ export class SceneModel {
     this.letBarsGo();
     this.barsCamOn = false;
     this.roarGust.reset();
+    this.seamRoots.reset();
     this.worn.clear();
     this.numbersLetGo = 0;
     this.bornNumbers.length = 0;
@@ -1385,6 +1411,7 @@ export class SceneModel {
     this.fadeHeld = false;
     this.effects = [];
     this.strayCoins.reset();
+    this.dustClouds.reset();
     this.flickLegs.reset();
     this.cutoffArrows.reset();
     this.nextEffectId = 1;
@@ -1589,8 +1616,10 @@ export class SceneModel {
    * MT, on the mapper's row O893: "a figure's place is kept under the top interface's lower edge by the
    * hudTop you already read"): where the highest part of the figure as laid would stand over the edge, the
    * item's place is moved down by what it lacks, at every picture of its rise, and never sideways. The edge
-   * is the one the coming cue is held by (list(), `top`): the view of this picture less the strip the rules
-   * hold (State.view.base.hudTop times the zoom that stands), without the shake.
+   * is the foot of the boss's block: the view of this picture less the strip the rules hold
+   * (State.view.base.hudTop times the zoom that stands), without the shake. It is the one the coming cue is
+   * held by where a block hangs; in the field the cue reads the row alone (row O592; kinds.ts,
+   * stripStandingL) and a figure keeps this edge, the order's own word, the deeper of the two.
    * PICK (game-plan/BALANCE-feel.md l.153 to l.161 give a figure its floors and no place on the screen; the
    * order names the edge and no more), two readings, each the one easiest to undo:
    *  - a blow that landed OVER THE VIEW'S TOP, outside the picture, keeps its figure there: it is not drawn
@@ -1773,6 +1802,7 @@ export class SceneModel {
     // the scene's own (Effect) is born by the same count.
     const flashTick = now + this.stoodBefore;
     this.roarGust.tell(state.boss, now);
+    this.seamRoots.tell(state.boss, state.rider.pos.x, state.rider.pos.y, now);
     // The rules' view of this tick and of the one before: a picture between two ticks lies between the two.
     const v = state.view;
     const before = this.viewNow;
@@ -1853,6 +1883,22 @@ export class SceneModel {
       const fx = this.add('ring', RING_HOOF_DUST, flashTick, this.hoofLife, r.pos.x, r.pos.y, 0, 0, this.riderR, 0, 0, false);
       fx.since = now;
       fx.faced = r.facing;
+    }
+    // The Moth's dust clouds (kinds.ts, RING_DUST_CLOUD; dust-cloud.ts): what the rules keep of them is read
+    // once a tick of the rules, and a cloud fanned away on this tick is listed on as a mark of the scene's
+    // own, for the length of the fan's cue: its place, its size and the id of its hanging item, the tick, and
+    // the way from the Moth to it (kinds.ts, the PICKS (a) and (b) there).
+    if (worldNew) {
+      const fanned = this.dustClouds.tick(state.boss, now, () => this.nextEffectId++);
+      if (fanned !== null) {
+        const moth = state.boss === null ? undefined : enemyById(state, state.boss.enemyId);
+        const fx = this.add('ring', RING_DUST_CLOUD, flashTick, this.fanLife, fanned.x, fanned.y, 0, 0, fanned.r, 0, 0, false);
+        fx.itemId = fanned.item;
+        fx.since = now;
+        fx.said = DUST_CLOUD_FANNED;
+        fx.wayTold = moth !== undefined;
+        fx.angle = moth ? atan2(fanned.y - moth.pos.y, fanned.x - moth.pos.x) : 0;
+      }
     }
     // THE CAMP LOOTER'S STRAY COINS (stray-coins.ts; kit/REQUESTS.md R162): a burst of the look `coin_stray`
     // on each tick of his Sprint burst the painter names, at his ground point, with his radius and his way,
@@ -2020,7 +2066,8 @@ export class SceneModel {
     for (const e of state.enemies) {
       if (e.gone || !ELITE_FORMS.includes(e.form)) continue;
       const c = this.comings.get(e.id);
-      const top = v.y - v.h / 2 + v.base.hudTop * v.zoom;
+      // The strip is the one that stands on the screen now (row O592; kinds.ts, stripStandingL).
+      const top = v.y - v.h / 2 + stripStandingL(state) * v.zoom;
       const inField = Math.abs(e.pos.x - v.x) - v.w / 2 - e.radius < 0 && e.pos.y + e.radius > top && e.pos.y - e.radius < v.y + v.h / 2;
       if (e.onScreenTick < 0) {
         // Not yet on screen for the rules: a coming begun, or going on. Some of his box in the field
@@ -2333,11 +2380,15 @@ export class SceneModel {
         const byEnemy = e.source === HIT_BY_ENEMY;
         const slot = byEnemy ? -1 : state.build.weapons.findIndex((w) => w.item === e.weapon);
         if (!byEnemy && !tickOfStatus) this.add('trace', String(slot < 0 ? 0 : slot), e.tick + this.stoodBefore, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
-        // The spark carries the direction of the blow (kit/REQUESTS.md R15; blowAngle below); of a blast no
-        // way from the knight (kinds.ts, NO_BLOW_ANGLE).
+        // The spark carries the direction of the blow (kit/REQUESTS.md R15; blowAngle below). A foe's blow
+        // comes from the place its event names (src/sim/contract/events.ts, enemyHit, `from`; kit/REQUESTS.md
+        // R113): the way from that place to the struck place. Where it names none, or names the struck place
+        // itself, there is no side to tell: the one way of kinds.ts, NO_BLOW_ANGLE, never the way from the
+        // knight, who dealt nothing.
         if (!tickOfStatus) {
           const spark = this.add('spark', guarded ? SPARK_GUARD : e.smite === true ? SPARK_SMITE : '', e.tick + this.stoodBefore, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
-          spark.angle = byEnemy ? NO_BLOW_ANGLE : blowAngle(state, e.pos.x, e.pos.y);
+          const cameFrom = byEnemy && e.from !== undefined && (e.from.x !== e.pos.x || e.from.y !== e.pos.y) ? e.from : null;
+          spark.angle = cameFrom ? Math.atan2(e.pos.y - cameFrom.y, e.pos.x - cameFrom.x) : byEnemy ? NO_BLOW_ANGLE : blowAngle(state, e.pos.x, e.pos.y);
           // The spark names the body it struck: its form in `form` and its radius in `size2`, as of this step,
           // stamped here and never read from the body again (the lead's ruling of Dec 5, 2026, 2:58 AM MT: "the
           // struck body's FORM and its RADIUS ... as of the event's step, stamped when the item is made, not the
@@ -2595,8 +2646,9 @@ export class SceneModel {
     const v = state.view;
     const left = e.pos.x - (v.x - v.w / 2);
     const right = v.x + v.w / 2 - e.pos.x;
-    // The top is the strip's foot (the lead's ruling of Dec 9, 2026, 5:46 AM MT: tick(), THE FIELD).
-    const up = e.pos.y - (v.y - v.h / 2 + v.base.hudTop * v.zoom);
+    // The top is the strip's foot (the lead's ruling of Dec 9, 2026, 5:46 AM MT: tick(), THE FIELD), of
+    // the strip that stands on the screen now (row O592; kinds.ts, stripStandingL).
+    const up = e.pos.y - (v.y - v.h / 2 + stripStandingL(state) * v.zoom);
     const down = v.y + v.h / 2 - e.pos.y;
     let least = left;
     let dx = 1;
@@ -2811,6 +2863,14 @@ export class SceneModel {
    *      the oldest PLAIN one; the new one itself where it is the only plain one (it is never listed).
    *  (e) Where a step up would bring its top over the strip's edge at any moment of its rise, it is laid
    *      beside instead: at the height it has, its box the ruling's pixels from the outermost box it met.
+   *  THE ROW BESIDE FOLLOWS THE RULE OF THE STACK (the lead's ruling of Dec 12, 2026, 8:04 PM MT, on the
+   *  keeper's row O2146, the sideways phone, whose middle has no room under the strip for a stack's steps:
+   *  "at most NUMBER_STEPS_MOST steps ..., and the oldest is let go when one more is born, as in the other
+   *  three windows. If steps up and steps beside can mix in one group, the count is of the group"): where
+   *  the next step would be a step beside and the group it would join is already a whole stack (more than
+   *  NUMBER_STEPS_MOST), the cap of (b) falls at once, with (d): the oldest of the group lets go and the
+   *  new one begins again at its own place. MEASURED before this line stood: a fourth number stood beside
+   *  three, since the steps of its own walk alone were counted.
    * PICKS (the ruling names none of these; each is the reading easiest to undo):
    *  - "half faded" is read from what is laid: the strongest part of the number at this tick is laid at
    *    NUMBER_HALF_FADED of the strongest at its birth, or under. To undo: the line of `strength`.
@@ -2829,6 +2889,12 @@ export class SceneModel {
    *    from what is laid at the birth and at the last tick of its life, and carried to the life's end in
    *    proportion); a step beside counts as a step; to the right, to the left where the right would leave
    *    the view. To undo: `side`.
+   *  - the group that is counted is the numbers the new one MET on its way and every number that stands by
+   *    a body one of those stands by (Effect.anchor: "a stack moves as one"), so a number beside a stack of
+   *    three it met two of is the fourth of that group. Counted where it would step beside, in every window
+   *    (the row is one thing; the ruling's own words name the sideways phone, where it showed). A walk of
+   *    steps up alone is counted by its steps as before, so no stack of the three windows of Phase 1 moves.
+   *    To undo: the lines of `of` in stackNumbers.
    *  - the room is kept in L as it was at the birth: a zoom that moves within a number's life moves the room
    *    with it. To undo: keep ox, oy in points and turn them to L at each picture.
    *  - the step beside its own body's health mark (keepUnder, O1633) is judged at each picture and is not
@@ -2914,12 +2980,28 @@ export class SceneModel {
           any = true;
         }
         if (!any) break;
-        if (steps >= NUMBER_STEPS_MOST) {
+        const up = top - clear - y1;
+        const climbs = y0 + up - rises >= edge;
+        // The cap of the steps (b). And the cap of the group, where the next step is a step beside (the
+        // row): the numbers it met on its way and every number that stands by a body one of them stands by.
+        let of = met;
+        if (steps < NUMBER_STEPS_MOST && !climbs) {
+          const group = this.groupNumbers;
+          group.length = 0;
+          for (const s of met) group.push(s);
+          for (let i = 0; i < count; i++) {
+            const s = stood[i]!;
+            if (s.gone || s.fx.anchor < 0 || met.includes(s)) continue;
+            for (const m of met) if (m.fx.anchor === s.fx.anchor) { group.push(s); break; }
+          }
+          if (group.length > NUMBER_STEPS_MOST) of = group;
+        }
+        if (steps >= NUMBER_STEPS_MOST || of !== met) {
           // The cap: one of that stack lets go at once. The oldest; a plain one where big and plain contest.
           let mixed = false;
-          for (const s of met) if (((s.fx.flags & FLAG.big) !== 0) !== big) mixed = true;
+          for (const s of of) if (((s.fx.flags & FLAG.big) !== 0) !== big) mixed = true;
           let out: StoodNumber | null = null;
-          for (const s of met) {
+          for (const s of of) {
             if (mixed && (s.fx.flags & FLAG.big) !== 0) continue;
             if (!out || s.fx.born < out.fx.born || (s.fx.born === out.fx.born && s.fx.id < out.fx.id)) out = s;
           }
@@ -2944,8 +3026,7 @@ export class SceneModel {
           met.length = 0;
           continue;
         }
-        const up = top - clear - y1;
-        if (y0 + up - rises >= edge) {
+        if (climbs) {
           fx.oy = y + up - fx.y;
         } else {
           // The side is taken once for a number: a second step beside goes on the same way, never back.
@@ -3474,6 +3555,63 @@ export class SceneModel {
   }
 
   /**
+   * The Outriders of the Khan's fork (outrider.ts): for each id the fork's bag names, a ribbon where its body
+   * lives (OUTRIDER_RIBBON: its ground point between two ticks, its radius, the standard's foot, how taut) or
+   * a snap where it fell and the scene still lists its body (OUTRIDER_SNAP: where it fell, its radius, the
+   * foot, the share of the body's listing spent). Each only where a painter of its look answers. Not listed
+   * where the whole of it lies off the picture, nor where the standard has no foot (held up, and no Khan).
+   */
+  private outriders(state: State, fight: BossFight, now: number, a: number, seen: (x: number, y: number, size: number) => boolean): void {
+    const ribbons = lookFor(OUTRIDER_KIND, OUTRIDER_RIBBON, '') !== null;
+    const snaps = lookFor(OUTRIDER_KIND, OUTRIDER_SNAP, '') !== null;
+    if (!ribbons && !snaps) return;
+    const fork = forkOf(fight, now, a);
+    if (fork === null) return;
+    let fx = fork.x;
+    let fy = fork.y;
+    if (!fork.planted) {
+      const khan = enemyById(state, fight.enemyId);
+      if (!khan || khan.gone) return;
+      fx = lerp(khan.prev.x, khan.pos.x, a);
+      fy = lerp(khan.prev.y, khan.pos.y, a);
+    }
+    for (const id of fork.riders) {
+      if (typeof id !== 'number') continue;
+      const e = enemyById(state, id);
+      let x: number;
+      let y: number;
+      let size: number;
+      let t: number;
+      let look: string;
+      if (e && !e.gone) {
+        if (!ribbons) continue;
+        x = lerp(e.prev.x, e.pos.x, a);
+        y = lerp(e.prev.y, e.pos.y, a);
+        size = e.radius;
+        t = fork.taut;
+        look = OUTRIDER_RIBBON;
+      } else {
+        if (!snaps) continue;
+        let d: DeadBody | undefined;
+        for (const dead of this.moments.dead) if (dead.id === id) d = dead;
+        if (!d || now + a >= d.until) continue;
+        x = d.x;
+        y = d.y;
+        size = d.radius;
+        t = snapShare(d.at, d.until, now, a);
+        look = OUTRIDER_SNAP;
+      }
+      if (!seen((x + fx) / 2, (y + fy) / 2, Math.hypot(fx - x, fy - y) / 2 + size)) continue;
+      const it = this.item(OUTRIDER_KIND, id, x, y, size);
+      it.look = look;
+      it.x2 = fx;
+      it.y2 = fy;
+      it.t = t;
+      if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
+    }
+  }
+
+  /**
    * The chain of each haul (kegs.ts, THE CHAIN): one item of the look KEG_CHAIN under the haul's hazard's
    * number, at the censer's ground point of this picture (the same sum as the censer's own item, below in
    * list), its second place his ground point: the body the hazard names where the state holds him, shown
@@ -3796,7 +3934,7 @@ export class SceneModel {
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.moveAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thinIn = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
-    it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.path = undefined; it.by = undefined;
+    it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.path = undefined; it.roots = undefined; it.by = undefined;
     it.pose = undefined; it.poseSince = undefined; it.spin = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
@@ -4264,7 +4402,13 @@ export class SceneModel {
     // shown and is no hazard"): with the trail, the first things listed over the floor.
     // PICK (the contract and the card name no place among the floor's own things): where the Fox's dust
     // lies, under every danger mark, as ground of the floor itself. To undo: move this one line.
-    if (fight) this.fightGrounds(fight);
+    if (fight) this.fightGrounds(fight, a < 1, now);
+    // The Outriders' pennants, their gold ribbons to the Khan's standard, and a ribbon's snap (outrider.ts;
+    // the keeper's row O3222; card LA4 l.157, l.160: harmless).
+    // PICK (the knight's painter's words: "over the ground, UNDER every danger mark and under the bodies"; no
+    // place is named among the floor's own things): right over the fight's neutral grounds, so the sand's
+    // trail lies under the ribbon and every mark over it. To undo: move this one line.
+    if (fight) this.outriders(state, fight, now, a, seen);
     // A line's splash at a death (kit/REQUESTS.md R108; the lead's mail of Dec 4, 2026, 11:16 AM MT: the
     // Rot's splash at a rotted body's death "is listed UNDER the living bodies and OVER the floor"): the
     // death's burst that says a mutation line (isSplash), here on the floor.
@@ -4291,6 +4435,16 @@ export class SceneModel {
     // names no order between the two dusts, and no fight of the plan holds both): after the Ogre's, each in
     // the order it was born. To undo: move this one line.
     for (const fx of this.effects) if (isHoofDust(fx)) this.effect(fx, flashNow, a, rx, ry);
+    // The Moth's dust clouds (kinds.ts, RING_DUST_CLOUD; game-plan/boss-cards/LA7-gloaming-glade.md l.140, "the
+    // cloud ... never hides a mark"): the clouds that hang, then a cloud fanned away, here, over the floor and
+    // before the first mark's fill. Listed only where a painter is named for the look by a line of its own (as
+    // fightGrounds asks: no stand-in look).
+    // By the PICK (e) of kinds.ts at RING_DUST_CLOUD (no line orders the cloud with the splash, the Level Up ring and the two dusts; kinds.ts, (e)
+    // there): after them, under the knight's weapons' shapes. To undo: move these lines.
+    if (dustCloudPainted()) {
+      if (fight) this.dustCloudsHang(fight, now, a);
+      for (const fx of this.effects) if (isDustCloud(fx)) this.effect(fx, flashNow, a, rx, ry);
+    }
     // The knight's weapons' shapes that lie on the ground under the marks (kinds.ts, SHAPES_UNDER_THE_MARKS: the
     // Pyre Nova's ring; the effects' painter's ask of Dec 6, 2026, 2:18 AM MT): after the floor and what lies
     // flat on it, before the first mark's fill, so under every hazard's fill, every body and the knight.
@@ -4311,7 +4465,15 @@ export class SceneModel {
     this.castsOf(marks);
     this.boardsOf(marks);
     this.fenceOf(state);
+    const raised = this.raised;
+    raised.length = 0;
     for (const h of marks) {
+      // A harmless patch's tell its own maker stands on (kinds.ts, TELL_OVER_ITS_MAKER; row O1730): not
+      // here, under him, but once after the bodies (below, before the lines).
+      if (this.tellOverMaker && isTellUnderItsMaker(h, state.enemies)) {
+        raised.push(h);
+        continue;
+      }
       const from = this.out.length;
       const it = this.hazard(h, now, a, false, state.enemies);
       // A patch in its fade: the first tick it is listed no more (kinds.ts, DrawItem.keptUntil).
@@ -5121,6 +5283,13 @@ export class SceneModel {
     // a line that warns (kit/addenda/029, rule 5: the line "lies above every body"). To undo: move this one
     // line below the lines'.
     for (const fx of this.effects) if (isDeadFuseShown(fx, DEAD_FUSE_SMOKE)) this.effect(fx, flashNow, a, rx, ry);
+    // THE TELL OF A HARMLESS PATCH ITS OWN MAKER STANDS ON (kinds.ts, TELL_OVER_ITS_MAKER; row O1730): here
+    // and not among the marks, the same item it would have been there, in the marks' own order.
+    // PICK (no line of the plan or the kit orders it): over every body and the Dead Fuse's smoke, as a line
+    // that warns is; under the danger marks' lines, so a mark that hurts is never hidden by one that does
+    // not; and so under every health mark and under the knight (game-plan/ENEMIES-lords.md l.31, "never over
+    // the rider"). To undo: move this one line.
+    for (const h of this.raised) this.hazard(h, now, a, false, state.enemies);
     for (const i of this.lined) this.lineOf(i, bounds !== undefined);
 
     // The health marks (kit/REQUESTS.md R38): one for each living body that has one, an item of its own, over
@@ -5377,7 +5546,7 @@ export class SceneModel {
     // PICK, game-plan/ENEMIES-behaviours.md l.81 ("No ground mark for a regular ... The wind-up is the
     // warning") against game-plan/BALANCE-feel.md l.19 on (the knight is the first thing read): the plan
     // orders no part of a body over the knight; a warning that lies under him for its whole length warns
-    // nobody, so the striking part alone is laid over him, and under the shots and his weapons' shapes
+    // nobody, so the striking part alone is laid over him, and under his weapons' shapes and the shots
     // (the lead's ruling of Dec 3, 2026, 5:40 AM MT). One pass; easy to undo.
     for (const b of winders) {
       if (lookFor('enemy', b.look, b.form)) continue;
@@ -5392,9 +5561,6 @@ export class SceneModel {
       it.windPart = true;
     }
 
-    // Shots over the rider.
-    this.shots(state, now, a);
-
     // The block of the Skylord's Block Drop while it falls (skylord-blocks.ts; the lead's ruling of Dec 5,
     // 2026, 9:29 AM MT, (5): "solid item, look barrier, state falling, over the bodies until it lands"): a
     // solid of the look `barrier` where it will lie, as wide and as long as it will lie, with the word
@@ -5403,9 +5569,9 @@ export class SceneModel {
     // too, and it is listed only where a painter answers for (solid, barrier, falling) that is not the
     // look's own (skylord-blocks.ts, BARRIER_FALLING: a painter of every form would draw it standing). The
     // stand-in has no fall of a block: its warning is the landing ring.
-    // PICK (the ruling says "over the bodies" and names no place among what else lies over them): over the
-    // shots, as a thing that comes down from above every one of them, and under the knight's weapons'
-    // shapes and the scene's own marks, so that none hides where a weapon hits. To undo: move this block.
+    // PICK (the ruling says "over the bodies" and names no place among what else lies over them): under
+    // the knight's weapons' shapes and the scene's own marks, so that none hides where a weapon hits, and
+    // so under the shots too, which lie over the shapes (below). To undo: move this block.
     const falls = fallingBlock(state);
     const fallPainter = falls === null ? null : lookFor('solid', BARRIER, BARRIER_FALLING);
     if (falls !== null && fallPainter !== null && fallPainter !== lookFor('solid', BARRIER, '') && now + a < falls.lands && seen(falls.x, falls.y, Math.hypot(falls.hx, falls.hy) + falls.r)) {
@@ -5421,14 +5587,15 @@ export class SceneModel {
       it.t = span > 0 ? clamp01((now + a - falls.from) / span) : 0;
     }
 
-    // The knight's weapons' shapes (R24), over the shots: those of the rules' list in its order (slot order),
+    // The knight's weapons' shapes (R24), under the shots: those of the rules' list in its order (slot order),
     // then those that left it, kept on for the scene's short time. The shapes that lie on the ground are not
     // among them: they were laid under the bodies (above; kinds.ts, GROUND_SHAPE_LOOKS). Nor are the pulse's
     // circle and the breath's sector: they were laid under the knight (above; R124).
     // PICK (no line of the plan orders a weapon's shape among the bodies; game-plan/BALANCE-feel.md l.326:
-    // a solid never blocks "player weapons"): over the bodies, the knight and the shots, so that none hides
-    // where a weapon hits; under the scene's own marks of a hit. (Since the lead's fx57, row (b), a foe's
-    // spark and the burst of its death lie with the bodies, ofBody above, and so under these shapes.)
+    // a solid never blocks "player weapons"): over the bodies and the knight, so that none hides where a
+    // weapon hits; under the scene's own marks of a hit. (Since the lead's fx57, row (b), a foe's spark and
+    // the burst of its death lie with the bodies, ofBody above, and so under these shapes.) NOT over the
+    // shots: that part of the pick went out by the lead's ruling of Dec 12, 2026, 9:12 PM MT (below).
     this.shapes(state, now, a, rx, ry, SHAPE_LAYER.over);
 
     // THE EDGES of every danger mark that hurts, over the weapons' shapes (kinds.ts, DrawItem.edges; the
@@ -5447,6 +5614,55 @@ export class SceneModel {
     // the numbers): right after the last weapon's shape, under all that is listed after it. To undo: move
     // this one line.
     for (const i of this.edged) this.lineOf(i, bounds !== undefined).edges = true;
+
+    // The scene's own marks, in the order they began (the traces, the bursts, the rings that are no gold
+    // cue; with SPARKS_LIE.onTop the sparks and the death bursts of the foes too, which else lie with their
+    // bodies: ofBody, above; sparksLie). UNDER THE SHOTS (the lead's ruling of Dec 12, 2026, 9:57 PM MT,
+    // scene228 (2)(ii), a fault: "The traces, the sparks, the bursts and every ring that is no gold cue ...
+    // are effects ... THE SHOTS GO OVER THEM"; game-plan/BALANCE-feel.md l.205 and l.206, "the player's own
+    // effects give way"). Until that ruling this loop stood after the Hart's arrow, right before the
+    // numbers, over the shots.
+    // PICK (the ruling orders them against the shots, the gold cues and the numbers alone): right before
+    // the shots' own comment and call, so they stay over the marks' edges as before and lie now UNDER the
+    // gold cues, the keg in the air, the leg of the Runner's knives and the Hart's arrow, which they lay
+    // over. To undo: move this one loop.
+    for (const fx of this.effects) if (fx.kind !== 'number' && (this.sparksLie === SPARKS_LIE.onTop || !isOfBody(fx)) && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isShuffleDust(fx) && !isHoofDust(fx) && !isDustCloud(fx) && !isTakeRing(fx) && !isSplash(fx) && !isDeadFuse(fx) && !isStrayCoin(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
+
+    // THE NUMBERS, over the scene's other marks and UNDER THE SHOTS (the lead's ruling of Dec 12, 2026,
+    // 10:37 PM MT, scene231: "the damage numbers are of the field and lie UNDER a foes missile, since a
+    // number over a shot hides a thing that can hurt; the gold cue of an elite stays over it"; the plan's
+    // line he reads it from: game-plan/BALANCE-feel.md l.205, "The missile, its lines and its tail are drawn
+    // above every body and every weapon effect, under the HUD only"). Until that ruling they were listed
+    // last, on top of all.
+    // None under a screen that halts the field (numbersCut), in a state the scene was not ticked with too.
+    // (A screen of the app's own needs no word here: its door drops the numbers at the call, setFieldHalted.)
+    // PICK (the ruling orders the numbers against a foe's missile and the gold cue alone): right before the
+    // shots' own comment and call, after the loop of the other marks. So they lie now UNDER the gold cues
+    // too (a shot lies under a gold cue), and under the keg in the air (a foe's missile itself), the leg of
+    // the Runner's knives and the Hart's arrow, which are listed after the shots. To undo: move this block
+    // back to right before `this.thinUnder(cam)`.
+    const cutNumbers = numbersCut(state);
+    for (const fx of this.effects) {
+      if (fx.kind !== 'number' || cutNumbers) continue;
+      const it = this.effect(fx, flashNow, a, rx, ry);
+      if (!it) continue;
+      // Where the stack laid it at its birth (stackNumbers), before the strip's push.
+      it.x += fx.ox;
+      it.y += fx.oy;
+      this.keepUnder(state, it, cam, fx);
+    }
+
+    // THE SHOTS, over the rider, over every weapon's shape and over the marks' edges (the lead's ruling of
+    // Dec 12, 2026, 9:12 PM MT, scene227 (i), a fault: "a shot that can hurt the knight is listed after every
+    // weapon shape and is drawn over them"; game-plan/BALANCE-feel.md l.205: the missile is "drawn above every
+    // body and every weapon effect ... a shot that can hurt is never hidden"). Until that ruling they were
+    // listed right after the bodies' striking parts, under the shapes.
+    // PICK (the ruling names the shapes alone): after the edges too, which stay "right after the last
+    // weapon's shape" (above; mark-edges.test.ts), so that a mark's two lines never cross a shot; under the
+    // gold cues as before; over the traces, the sparks, the bursts and the rings that are no gold cue (the
+    // loop above) and, by the ruling of 10:37 PM MT, over the numbers (the block above). To undo: move this
+    // one call.
+    this.shots(state, now, a);
 
     // The gold cue of each elite going off that this picture shows (kit/REQUESTS.md R36): an item of its own
     // on the kind `ring`, the look `going`, at his shown place, with his way, his radius and his form; `t`
@@ -5512,7 +5728,9 @@ export class SceneModel {
       // it. To undo: `top` back to the view's own edge.
       // THIS PICK ENDED for the second place with the lead's ruling of Dec 9, 2026, 4:55 AM MT (it "stood
       // for want of that line and ends here"): the plan names the rectangle (ON THE PLAN'S BORDER, below).
-      const top = cam.y - halfH + state.view.base.hudTop * state.view.zoom;
+      // WHICH STRIP (row O592; kinds.ts, stripStandingL): the one that stands on the screen now, the row
+      // alone in the field and the boss's block where one hangs, as the field of tick() reads it.
+      const top = cam.y - halfH + stripStandingL(state) * state.view.zoom;
       // ACROSS HIS WAY (the lead's ruling of Dec 9, 2026, 2:52 AM MT, on a still of the built page where
       // the cue of an elite who came on at a corner stood half out through the side edge: "the place of
       // the cue across the line he comes on is held to the view as its place along that line is, so that
@@ -5627,22 +5845,7 @@ export class SceneModel {
       if (this.reduceMotion) it.flags = FLAG.reduceMotion;
     }
 
-    // The scene's own marks, in the order they began; the numbers last, on top of all. But the sparks and
-    // the death bursts of the foes, which lie with their bodies (ofBody, above; sparksLie).
-    for (const fx of this.effects) if (fx.kind !== 'number' && (this.sparksLie === SPARKS_LIE.onTop || !isOfBody(fx)) && !isFloorPaint(fx) && !isRingUnderMarks(fx) && !isShuffleDust(fx) && !isHoofDust(fx) && !isTakeRing(fx) && !isSplash(fx) && !isDeadFuse(fx) && !isStrayCoin(fx) && (fx.kind !== 'burst' || (isKegLook(fx.look) ? lookFor(KEG_KIND, fx.look, fx.form) !== null : burstShown(fx.look, fx.form)))) this.effect(fx, flashNow, a, rx, ry);
-    // None under a screen that halts the field (numbersCut), in a state the scene was not ticked with too.
-    // (A screen of the app's own needs no word here: its door drops the numbers at the call, setFieldHalted.)
-    const cutNumbers = numbersCut(state);
     this.thinUnder(cam);
-    for (const fx of this.effects) {
-      if (fx.kind !== 'number' || cutNumbers) continue;
-      const it = this.effect(fx, flashNow, a, rx, ry);
-      if (!it) continue;
-      // Where the stack laid it at its birth (stackNumbers), before the strip's push.
-      it.x += fx.ox;
-      it.y += fx.oy;
-      this.keepUnder(state, it, cam, fx);
-    }
 
     return this.out;
   }
@@ -5964,6 +6167,32 @@ export class SceneModel {
   }
 
   /**
+   * THE MOTH'S DUST CLOUDS THAT HANG (kinds.ts, RING_DUST_CLOUD; the keeper's row O338): one ring of the look
+   * `dustCloud` for each cloud the rules keep, read through its owner's reader (dustKept), with the id the
+   * scene gave it when it first saw it (dust-cloud.ts). A pure reading of the state but for that id.
+   */
+  private dustCloudsHang(fight: BossFight, now: number, a: number): void {
+    const kept = dustKept(fight);
+    if (kept === null) return;
+    for (const c of kept.clouds) {
+      // A cloud the scene was not told of yet (a state shown by hand before its tick is told) has no id to carry.
+      const id = this.dustClouds.itemOf(c.id);
+      if (id === null) continue;
+      const it = this.item('ring', id, c.x, c.y, c.r);
+      const born = c.until - this.cloudLife;
+      it.look = RING_DUST_CLOUD;
+      it.t = clamp01((now - born + a) / this.cloudLife);
+      it.state = DUST_CLOUD_HANGS;
+      it.stateSince = born;
+      // By the PICK (d) of kinds.ts at RING_DUST_CLOUD: the cloud the Moth is lost at says no end. To undo: this condition.
+      // Lost at it, it says the tick the search began at, as the scene saw it (dust-cloud.ts, the PICK 3 there).
+      if (kept.lost === null || kept.lost.cloud !== c.id) it.until = c.until;
+      else it.value = this.dustClouds.lostSinceOf(c.id);
+      if (this.reduceMotion) it.flags = FLAG.reduceMotion;
+    }
+  }
+
+  /**
    * THE NEUTRAL GROUNDS OF A FIGHT (the mapper's row O1835; src/sim/contract/types.ts, BossFight.grounds and
    * FightGround, read with the contract's own groundsOf: "a ground is what the picture may read of it"; the
    * first is the seam of Crossed Graft, game-plan/boss-cards/LA2-blackwood-weald.md l.32 to l.34). No bag
@@ -5989,19 +6218,22 @@ export class SceneModel {
    * NOT DONE: no cut at a map's wall or at the ring's fence (WorldItem.paintCut) is said on it: the seam is
    * locked "on clear floor" by its card (l.32), and no ground that reaches a wall is written yet.
    */
-  private fightGrounds(fight: BossFight): void {
+  private fightGrounds(fight: BossFight, between: boolean, now: number): void {
     const said = groundsOf(fight);
     if (said.length === 0) return;
     const any = lookFor('warning', '', '');
     for (const g of said) {
       const painter = lookFor('warning', g.kind, '');
       if (painter === null || painter === any) continue;
-      this.fightGround(g);
+      this.fightGround(g, between, now);
     }
   }
 
-  /** One ground of a fight as its item (fightGrounds). */
-  private fightGround(g: FightGround): void {
+  /**
+   * One ground of a fight as its item (fightGrounds). The seam's carries the roots under the horse
+   * (seam-roots.ts): `between`, the picture lies before the tick `now`.
+   */
+  private fightGround(g: FightGround, between: boolean, now: number): void {
     const s = g.shape;
     let it: DrawItem;
     switch (s.kind) {
@@ -6033,6 +6265,7 @@ export class SceneModel {
     it.state = g.state;
     it.stateSince = g.stateSince;
     it.value = g.side ?? 0;
+    if (g.kind === SEAM_LOOK) it.roots = this.seamRoots.rootsOf(g, this.drawnRider.x, this.drawnRider.y, between, now);
     if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
   }
 
@@ -6922,6 +7155,7 @@ export class SceneModel {
     if (fx.way !== undefined) it.facing = fx.way;
     if (fx.faced !== undefined) it.facing = fx.faced;
     if (fx.line !== undefined) it.state = fx.line;
+    if (fx.said !== undefined) it.state = fx.said;
     return it;
   }
 }
@@ -7451,6 +7685,17 @@ function isShuffleDust(fx: { kind: string; look: string }): boolean {
 /** True for a kick of the Badger's hoof dust (kinds.ts, RING_HOOF_DUST): listed on the ground under the marks, with the shuffle dust (list). */
 function isHoofDust(fx: { kind: string; look: string }): boolean {
   return fx.kind === 'ring' && fx.look === RING_HOOF_DUST;
+}
+
+/** True for a cloud of the Moth's dust that was fanned away (kinds.ts, RING_DUST_CLOUD): listed on the ground under the marks, with the clouds that hang (list). */
+function isDustCloud(fx: { kind: string; look: string }): boolean {
+  return fx.kind === 'ring' && fx.look === RING_DUST_CLOUD;
+}
+
+/** True where a painter is named for the Moth's dust cloud by a line of its own, and not the painter that answers a ring of no look (fightGrounds asks a ground's the same way). */
+function dustCloudPainted(): boolean {
+  const painter = lookFor('ring', RING_DUST_CLOUD, '');
+  return painter !== null && painter !== lookFor('ring', '', '');
 }
 
 /** An angle brought into the half turn each way, as the rules bring a turn (src/sim/boss/breaker-la1.ts, wrap). */
