@@ -77,8 +77,8 @@ describe('the standard in a ridden fight of the Warchief\'s own level (the real 
       expect(f.bars.length).toBeGreaterThan(0);
       expect(f.hits.length).toBeGreaterThan(0);
       for (const h of f.hits) expect(h.dealt).toBeGreaterThan(0);
-      // Every hit is on the bar: what the bar lost is what the hits dealt.
-      expect(f.bars.reduce((sum, b) => sum + b.hits, 0)).toBe(f.hits.length);
+      expect(f.bars.filter((b) => b.toppled >= 0 && b.dealt < b.full), 'no bar is toppled before the hits on it dealt its whole').toEqual([]);
+      expect(f.bars.reduce((sum, b) => sum + b.hits, 0), 'every hit is on a bar: the two counts of the ride are one').toBe(f.hits.length);
       // BUILD-33 point 7: the role's remaking is a net, and in this ride it catches nothing. No module took
       // the standard's body off behind the role's back, by the role's count and by the events'.
       expect(f.caught, 'the standard\'s body made again by the role').toBe(0);
