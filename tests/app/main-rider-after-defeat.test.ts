@@ -49,6 +49,7 @@ describe('Main after a Defeat holds its rider from the press on (row O2417)', ()
         expect(stepped, 'no step of the rules between the press and Main').toBe(NONE);
         expect(core.screen().id).toBe(MAIN);
         expect(core.state(), 'the ride is gone at the press: the page lays Main as a menu outside a ride').toBeNull();
+        expect(core.store.textSizePct(), 'Main stands at the Text size this case set: the file read below is the one of that size').toBe(pctOf(scale));
         // The file Main stands on, as carried, and as the page's line lays it.
         const family = core.layout().family;
         const file = layoutFile(MAIN, core.screen().moment ?? MAIN, family, scale);
