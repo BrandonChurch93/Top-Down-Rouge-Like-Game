@@ -74,8 +74,8 @@ describe('the attacks a campaign\'s rides met, in its table (row O3436)', () => 
     const setup = setupOf();
     const result = await rideCampaign(setup, (ask) => attempt(setup, ask));
     const lines = campaignText(setup, result, '').split('\n');
-    // The made-up counts hold more attacks met than hits landed for every kind, so every cell is a figure.
-    for (const i of EVERY) ATTACK_KINDS.forEach((_, k) => expect(countOf(i, k).met).toBeGreaterThan(countOf(i, k).landed));
+    // More attacks met than hits landed for every kind, so every cell is a figure: held of the rides the campaign KEPT (its result), not of the made-up counts against each other, which no turn of src could fall (row O4104).
+    for (const id of LEVELS) for (const ride of result.rides[id]![0]! as Counted[]) for (const kind of ATTACK_KINDS) expect(ride.attacks![kind].met, `${id}, ${kind}`).toBeGreaterThan(ride.attacks![kind].landed);
     // The land holds a lord's level and levels of no lord: the lord's share stands beside the boss's on his alone.
     expect(LEVELS.some((id) => levelFactsOf(id, data).lord)).toBe(true);
     expect(LEVELS.some((id) => !levelFactsOf(id, data).lord)).toBe(true);
