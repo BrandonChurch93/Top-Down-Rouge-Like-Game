@@ -80,6 +80,16 @@ function composed(file: LayoutFile): Item[] {
 const outside = (items: Item[]): unknown[] => items.filter((it) => it.clip === undefined).map((it) => [it.kind, it.kind === 'text' ? it.text : it.piece?.part ?? '', it.rect]);
 /** The part in sight of the things a pane cuts: where each stands in sight. */
 const inSight = (items: Item[]): unknown[] => items.filter((it) => it.kind !== 'text' && it.clip !== undefined && it.piece !== undefined).map((it) => [it.kind !== 'text' ? it.piece?.part : '', it.rect.y, it.clip]);
+/** Whether a box holds a place (row O4216). */
+const holds = (r: { x: number; y: number; width: number; height: number }, p: { x: number; y: number }): boolean => p.x >= r.x && p.x <= r.x + r.width && p.y >= r.y && p.y <= r.y + r.height;
+/** Whether, as composed, some word outside every pane has the middle of its box inside the whole box of a thing of `part` that a pane cuts, and outside the part of that thing in sight (row O4216): the pass's own measure of a word's place, as near as this file reads it. */
+const overHidden = (items: Item[], part: string): boolean => {
+  const words = items.filter((it) => it.kind === 'text' && it.clip === undefined).map((it) => ({ x: it.rect.x + it.rect.width / HALF, y: it.rect.y + it.rect.height / HALF }));
+  return items.some((it) => {
+    const seen = it.clip;
+    return it.kind !== 'text' && seen !== undefined && it.piece?.part === part && words.some((w) => holds(it.rect, w) && !holds(seen, w));
+  });
+};
 /** The file with a cut thing given the height that sets its middle at `y` of the page. */
 function longer({ file }: Ridden, cut: Cut, y: number): LayoutFile {
   const copy = structuredClone(file);
@@ -106,6 +116,8 @@ describe('a thing that its pane hides at a place carries no word there (row O303
     for (const one of all) {
       const carried = JSON.stringify(inSight(composed(one.file)));
       expect(inSight(composed(one.file)), one.name).not.toEqual([]);
+      // A GUARD (row O4216): for EACH cut thing, in some turn of it, a word outside every pane stands over the lengthened thing where its pane hides it. Without such a word case (1) passes on nothing for that thing in every turn. It cannot tell a word on a plate of its own, which the pass finds first.
+      expect([one.name, one.cuts.every((cut) => places(one).some((y) => overHidden(composed(longer(one, cut, y)), cut.part)))]).toEqual([one.name, true]);
       for (const cut of one.cuts) for (const y of places(one)) expect(JSON.stringify(inSight(composed(longer(one, cut, y)))), `${one.name}, ${cut.part} at ${y}`).toBe(carried);
     }
   }, TURNS_MS);
