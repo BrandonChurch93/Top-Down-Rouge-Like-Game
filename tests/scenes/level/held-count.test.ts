@@ -10,8 +10,10 @@
 // the scene builder: the count is of the `since` that stands. Where the rules give a living body a new one
 // (an elite brought back, src/sim/enemies/index.ts; a burrower come up, src/sim/enemies/burrower.ts) it
 // begins anew at 0 (T7). While the same `since` stands it is never lowered (T2, T3).
-// NOT HELD HERE: a scene ticked twice with one tick; a reader's use of the word (src/world/bodies/clip.ts, the
-// bodies' builder's, and the giants' painter's, each in its own head).
+// ONCE A TICK OF THE STATE (row O4319): a scene ticked again over a state whose tick has not moved counts
+// nothing; a held tick is counted once, however often the scene is ticked at it (T9).
+// NOT HELD HERE: a reader's use of the word (src/world/bodies/clip.ts, the bodies' builder's, and the giants'
+// painter's, each in its own head).
 import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -203,5 +205,18 @@ describe('O3617: the ticks a body has stood held since its `since`', () => {
     const sentence = lines.slice(open, close).join('\n');
     expect(sentence).toContain('pr293');
     expect(sentence).toContain('To undo:');
+  }, TEST_MS);
+
+  it('T9 the scene ticked again over a state whose tick has not moved leaves the count where it stood: a held tick is counted once, however often the scene is ticked at it (row O4319)', () => {
+    const b = bed();
+    const e = b.body;
+    const until = b.state.clock.tick + 1 + HOLD;
+    for (let i = 1; i <= HOLD; i++) {
+      const first = bodyOf(step(b, () => { e.stunUntil = until; }), e.id);
+      expect(counted(first), `tick ${i} of the hold`).toBe(i);
+      b.model.tick(b.state, []);
+      const again = bodyOf(copy(b.model.list(b.state, 0)), e.id);
+      expect(counted(again), `tick ${i} of the hold, the scene ticked again at it`).toBe(i);
+    }
   }, TEST_MS);
 });
