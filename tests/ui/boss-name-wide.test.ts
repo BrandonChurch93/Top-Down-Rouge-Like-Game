@@ -93,6 +93,7 @@ const laid: Laid[] = [];
 /** By window: the clear room of every carried plate of one line, at each end, in the file's units, with its file. */
 const carried = new Map<string, { file: string; clear: number; wide: number; plate: number; ends: number }[]>();
 let files = 0;
+let naming = 0;
 
 const boxed = (el: LayoutElement): el is LayoutElement & { box: [number, number, number, number] } => el.box !== undefined && el.hidden !== true;
 /** The plate, its one word and its bar in a carried file, null where the file lays none. */
@@ -135,6 +136,7 @@ beforeAll(async () => {
     for (const name of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
       const text = readFileSync(new URL(name, dir), 'utf8');
       if (!Object.keys(NAME_BARS).some((part) => text.includes(`"${part}"`))) continue;
+      naming += 1;
       const file = JSON.parse(text) as LayoutFile;
       const parts = partsOf(file);
       if (parts === null) continue;
@@ -238,6 +240,7 @@ const told = (l: Laid): string => `${l.file} ${l.name}: ${l.lines} lines at ${px
 describe('a boss\'s name and its plate: the plate runs with the name; a name too wide for the bar is set smaller on one line, and on two lines only where the floor of text does not hold it', () => {
   it('the table of the clear room is the carry\'s: by window the least room a carried plate of one line keeps between its sample\'s end and its inner rim, and every such plate is the rule\'s width to half a unit', () => {
     expect(files).toBeGreaterThan(0);
+    expect(files, 'every carried file that names the plate is taken').toBe(naming);
     const table = Object.fromEntries([...carried].sort(([a], [b]) => a.localeCompare(b)).map(([shape, of]) => [shape, Math.floor(Math.min(...of.map((c) => c.clear)) * TENTHS + SUM_PX) / TENTHS]));
     console.log(`boss-name-wide: the carry's clear room at each end, by window: ${JSON.stringify(table)}; from ${[...carried.values()].reduce((n, of) => n + of.length, 0)} carried plates of one line in ${files} files`);
     expect(CLEAR[PART]).toEqual(table);
