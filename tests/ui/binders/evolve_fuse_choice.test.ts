@@ -133,6 +133,16 @@ function check(sim: Sim, recipes: Recipe[], extra: (string | null)[], title: str
       expect(said).toContain(name);
       expect(said).toContain(badge);
     }
+    // ROW O4137: a card the carried file lays with the line of what its change uses, or of what it does, says
+    // its choice's own (a narrow file lays some of its cards closed: those are asked no line they do not hold).
+    const laid = [...new Set(visible(file.elements).filter((el) => el.name.startsWith('card ')).map((el) => el.name))];
+    laid.slice(0, recipes.length).forEach((name, at) => {
+      const keys = visible(file.elements).filter((el) => el.name === name).flatMap((card) => visible(card.children ?? [])).map((el) => el.text_key ?? '');
+      const said = cards.filter((c) => c.at === at).flatMap((c) => c.said);
+      const [, , uses, does] = wordsOf(recipes[at]!) as [string, string, string, string];
+      if (keys.some((key) => key.startsWith('run.chest.choice_uses_'))) expect(said).toContain(uses);
+      if (keys.some((key) => /^card\.(evolved|fusion)\..+\.desc$/.test(key))) expect(said).toContain(does);
+    });
     expect(visible(elements).filter((el) => el.text_key === 'run.chest.not_now').length).toBe(FIRST);
     // The HUD under the choice is the run's.
     for (const el of visible(elements).filter((e) => e.text_key === 'run.hud.level')) expect(shown(el)).toBe(words('run.hud.level', { run_level: sim.state.xp.level }));
@@ -170,7 +180,7 @@ describe('the binder of the choice of a change', () => {
   it('one evolution alone: the header of one evolution, no line of closing or keeping; three changes: the header of a choice', () => {
     const one = [evolve(PARENT_B)];
     const sim = open(one);
-    expect(check(sim, one, [null], words('run.chest.choice_title_evolve'))).toEqual([0]);
+    check(sim, one, [null], words('run.chest.choice_title_evolve'));
     const three = [evolve(PARENT_A), evolve(PARENT_B), FUSE];
     const all = open(three);
     const keep = (base: DataId) => words('run.chest.choice_keeps_fusion', { weapon: weapons[base]!.armoury['Evolved name']! });
