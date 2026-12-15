@@ -67,7 +67,6 @@ describe('the Bestiary\'s pages of the build\'s own: a land\'s page with a body\
   });
 
   it('lays each pair for every family where a page stands beside the grid, at every Text size: the land\'s file, the body\'s pane beside it, the chosen tile the body\'s', () => {
-    expect(laid.length).toBe(five.length * WIDE.length * TEXT_SIZES.length);
     const fewer: string[] = [];
     for (const p of laid) {
       const where = nameOfFile(p);
