@@ -148,7 +148,12 @@ const CASES: TrimCase[] = [
   },
 ];
 
-interface Ride { bed: EliteBed; seen: Seen; hit: boolean[]; missed: boolean[]; base: number; early: boolean }
+/**
+ * What one run shows. `stop`: where the body stood on the first tick the last of the card's own marks was over
+ * (null if that tick did not come). `ridge`: the middle of the first ridge the run laid, as it was laid (null if
+ * it laid none).
+ */
+interface Ride { bed: EliteBed; seen: Seen; hit: boolean[]; missed: boolean[]; base: number; early: boolean; stop: Vec | null; ridge: Vec | null }
 
 /**
  * One run of the card: the rider stands at `rider`, and from the tick the card's own last strike is live at
@@ -176,8 +181,13 @@ function ride(c: TrimCase, veteran: boolean, then: 'stay' | 'away' | 'leaves'): 
   const missed: boolean[] = [];
   let early = false;
   let moved = false;
+  let stop: Vec | null = null;
+  let ridge: Vec | null = null;
   const seen = runOut(bed, at, () => {
     const laid = bed.hazards();
+    if (stop === null && done0(bed, base)) stop = { ...bed.e.pos };
+    const crest = laid.find((h) => h.own['form'] === 'ridge');
+    if (ridge === null && crest !== undefined && crest.shape.kind === 'capsule') ridge = { x: half(crest.shape.x0 + crest.shape.x1), y: half(crest.shape.y0 + crest.shape.y1) };
     // The rider moves once the last of the card's own marks is live: the checks before it are behind.
     if (!moved && seen0(bed, base)) {
       moved = true;
@@ -200,7 +210,7 @@ function ride(c: TrimCase, veteran: boolean, then: 'stay' | 'away' | 'leaves'): 
     hits.forEach((p, i) => { if (bed.touched(p)) hit[i] = true; });
     misses.forEach((p, i) => { if (bed.touched(p)) missed[i] = true; });
   });
-  return { bed, seen, hit: hits.map((_, i) => hit[i] === true), missed: misses.map((_, i) => missed[i] === true), base, early };
+  return { bed, seen, hit: hits.map((_, i) => hit[i] === true), missed: misses.map((_, i) => missed[i] === true), base, early, stop, ridge };
 }
 
 // The ids of the bed's hazards rise as they are laid; the card's own marks are the first `base` of the run.
@@ -366,11 +376,14 @@ describe('Turnback Lance and the Sand Ridge (ENEMIES-elites.md l.247)', () => {
   });
 
   it('the rider leaves the lane in the turn\'s pause: one ridge, laid as the pause ends, at the first rush\'s stop', () => {
-    const { bed, seen } = ride(c, true, 'leaves');
+    const { bed, seen, stop, ridge } = ride(c, true, 'leaves');
+    const n: N = (key) => eliteNumber(c.heading, key);
     const t: N = (key) => eliteTrimNumber('Obsidian Scarab-Guard', key);
     expect(rushes(seen).length).toBe(1);
     expect(ridges(seen).length).toBe(1);
     expect(ridges(seen)[0]!.at - rushes(seen)[0]!.endAt).toBe(bed.ctx.ticks(t('trimTurn_s')));
+    // Where it lies: the ridge's middle is the card's own way ahead of the first rush's stop (the keeper's row O4305).
+    expect(Math.hypot(ridge!.x - stop!.x, ridge!.y - stop!.y)).toBeCloseTo(n('ridgeAhead_L') + half(n('ridgeDeep_L')));
   });
 
   it('a plain Scarab-Guard: one ridge, on the tick the rush is done', () => {

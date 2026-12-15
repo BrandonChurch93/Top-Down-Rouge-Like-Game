@@ -15,6 +15,41 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 172: row O4305, the third test of the ridge reads where the ridge lies; a test alone (Dec 15, 2026, 2:56:13 PM to 2:57:06 PM MT)
+
+The keeper's row O4305, mine (floor reader 8, Dec 15, 12:01 PM MT): a title that says more than its lines.
+The third test of the ridge in tests/sim/enemies/elites/trims.test.ts says that the one ridge is laid at the
+first rush's stop, and no line of it read a place: with one line of play.ts turned in scratch on the tenth's
+tip eb11f0f3 (a ridge of a card that names no tip measured from the place its lock was taken on, not from
+where the body stands) the file stayed green, 33 passed (MEASURED 11:56 AM MT).
+
+THE CURE, a test alone, nothing of src turned: the file's helper `ride` keeps two things more and gives them
+out, the place of the body on the first tick the card's own last mark was over and the middle of the first
+ridge the run laid, as it was laid; the third test asks that the middle lies the card's own way ahead of
+that place (the data's `ridgeAhead_L` and half its `ridgeDeep_L`, by name), as near as vitest's toBeCloseTo
+asks by itself. No title is bent and no other case is touched.
+
+MEASURED at 96d0d306, this file alone, by the bin: with the line laid, Tests 33 passed (33) (4 s). THE
+CONTROL, the same turn at its line of this tip (play.ts l.1470) laid in my checkout for one ride and laid
+back by its id: exit 1, Tests 1 failed | 32 passed (33) (3 s), the place of the fall trims.test.ts:386:64.
+tsc --noEmit with the line laid: exit 0 (24 s).
+
+ALSO MEASURED in this hour at 96d0d306, the sweep of tests/lands/la2/level.ts (floor reader 8's GO of 2:45
+PM, K1's count of six, each ride once, alone). Three turns of one line of its helper endHeld on a copy in
+scratch, tests/lands/la2/ends-form.test.ts alone: Tests 1 failed | 3 passed (4); Tests 1 failed | 3 passed
+(4); Tests 1 failed | 3 passed (4), each fall at the line looked for (:37, :56, :48). Two turns of one line
+of play.ts in siteFree (l.1309, the module's mark of a site at rest; l.1310, a thing that stays) on
+tests/lands/la2/level-6-kiter.test.ts: Tests 10 passed (10) (86 s) and Tests 10 passed (10) (85 s), both
+green, neither red promised and the green of both said in the lot's paper beforehand as my read: other lines
+of src hold the same thing (ruleSiteFree for the patch of the land's rule, and lines of seedPatch).
+tests/lands/la2/level-1-ride.test.ts as it stands, by K1's road: Tests 9 passed (9), 97 s. STATED by floor
+reader 8: l.283 of level.ts stays read, not swept; its missing guard of the pairs lies on the keeper's row
+O3637, a test alone, its cure papered apart.
+
+NOT RUN: any other file, npm test whole, the build. WHAT THE LINE CANNOT SEE: it reads how far the middle
+lies from the stop, not on which side: a ridge laid as far behind the body would pass it; nor the ridge's
+length or its turn.
+
 ## ELITES 171: row O4309, the Solar Standard cast a second time; a test alone (Dec 15, 2026, 1:22:09 PM to 1:23:15 PM MT)
 
 The keeper's row O4309, mine (floor reader 8, Dec 15, 12:16 and 12:19 PM MT): a lack. In the small lot at
