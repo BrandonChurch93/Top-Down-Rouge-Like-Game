@@ -60,6 +60,27 @@ const withGold = (): Modules => {
     },
   };
 };
+/** A registry on the model of `withGold` whose field credits, on each ride's first collecting, the gold of a chest once more than on the ride before: a later ride of the core holds more gold than its first (row O4180). */
+const moreEachRide = (): (() => Modules) => {
+  const chests: number[] = [];
+  return () => {
+    const quiet = quietField();
+    const [, gold] = settingNumbers('chest_gold');
+    return {
+      ...quiet,
+      field: {
+        ...quiet.field,
+        collect: (state, ctx) => {
+          if (state.gold.collected === 0) {
+            chests.push(gold!);
+            for (const sum of chests) ctx.modules.field.addGold(state, ctx, sum, 'coin');
+          }
+          quiet.field.collect(state, ctx);
+        },
+      },
+    };
+  };
+};
 
 /** The first land's first level that lends a found weapon, and an account that has won every level before it (tests/app/loan.test.ts). */
 const LAND = LANDS_KEPT[0]!.code;
@@ -68,8 +89,8 @@ const LENT_LEVEL = LANDS_KEPT[0]!.levels.map((l) => l.level).find((n) => levelNa
 const before = (): Kept => ({ ...emptyKept(), clears: { [LAND]: LANDS_KEPT[0]!.levels.map((l) => l.level).filter((n) => n < LENT_LEVEL) } });
 
 /** The first ride of a profile, one step in, with gold collected. */
-function riding(window = 'wide'): Core {
-  const core = makeCore(window, undefined, withGold);
+function riding(window = 'wide', stage: () => Modules = withGold): Core {
+  const core = makeCore(window, undefined, stage);
   core.act('menu.title.ride');
   core.step();
   expect(core.state()!.gold.collected, 'the ride holds gold').toBeGreaterThan(0);
@@ -179,10 +200,11 @@ describe('the line of what a Restart kept, a passing notice at the Found banner\
   }, RIDES_LOOP_MS);
 
   it('a second Restart says what the second ride banked', () => {
-    const core = riding();
-    restart(core);
+    const core = riding(undefined, moreEachRide());
+    const first = restart(core);
     core.step();
     const banked = restart(core);
+    expect(banked, 'the second ride banked another sum than the first').not.toBe(first); // row O4180: without it the line below cannot tell the second sum from the first
     expect(plate(shown(core)).figures).toEqual([count(banked)]);
   }, RIDES_LOOP_MS);
 
