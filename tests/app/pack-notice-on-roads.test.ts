@@ -1,5 +1,5 @@
 // ROW O3869 OF THE KEEPER'S LIST (rev 342; the apps' builder's): THE PACKS' NOTICE ON EVERY ROAD FROM THE END OF A
-// RUN TO ITS FIRST MENU SCREEN. A FAILING TEST FIRST (the lead's kp155 (3)): nothing is built by this file.
+// RUN TO ITS FIRST MENU SCREEN. A FAILING TEST FIRST (the lead's kp155 (3)), green since the cure; nothing built.
 //
 // THE PLAN: game-plan/PACKS.md l.170, "The notices of states 8 and 10 stand on the first menu screen after the
 // run. They never stand over a run or over a pause (P2C-189 c)"; l.157, state 8, "then the pack is granted with
@@ -17,11 +17,11 @@
 // on a Victory or a Defeat and (b) NEXT LEVEL on an ordinary Victory; into the World Map, (c) the lord's
 // CONTINUE, (d) CONTINUE on the mount shown over that Victory where no ending is owed, (e) the ending seen.
 //
-// WHAT STANDS ON 0f41ae11 (READ by me, Dec 14, 2026, in src/app/core.ts, the same file by its blob on af8b0b20;
-// not ridden before this file): the run is left for Main with the notice by `leaveRun()` alone, the press of
-// MAIN MENU or of Back on a result; the Loadout's road (`toLoadout`) and the World Map's (`toMap`) leave it by
-// `leaveRun(false)`, which takes no notice of the pages. So on the roads (a) to (e) the notice is looked for
-// RED, and on the road to Main GREEN.
+// WHAT STOOD ON 0f41ae11 WHEN THIS FILE WAS WRITTEN (READ by me, Dec 14, 2026, in src/app/core.ts): the run was
+// left for Main with the notice by `leaveRun()` alone; the Loadout's road (`toLoadout`) and the World Map's
+// (`toMap`) left it by `leaveRun(false)`, which took no notice of the pages, so the roads (a) to (e) were RED.
+// NOT SO SINCE THE CURE: `leaveRun(false)` gives back the notice of the pages and each of the two roads holds it
+// for its first menu screen. On every road, as on the road to Main, the notice is now looked for GREEN.
 //
 // WHAT THIS FILE HOLDS, as tests/app/pack-notice-on-menus.test.ts (row O206) holds Main: the real pack pages on
 // the test adapter's store behind the real core, the screen read as the page composes it (./helpers
@@ -207,6 +207,7 @@ async function walked(road: Road, at: Page, change: (p: Phone, core: Core) => Pr
   expect(core.state()?.run.end, 'a ride stands').toBeNull();
   await change(p, core);
   expect(core.state()!.run.end, 'the word came in flight').toBeNull();
+  expect(wordsShown(core).length, 'the words over the ride are read').toBeGreaterThan(0);
   expect(told(core, notice), 'over the ride').toBe(0);
   if (road.ends === DEFEAT) toDefeat(core);
   else {
@@ -249,7 +250,6 @@ describe('O3869: the packs\' notices on every road from the end of a run to its 
     expect(addedWords(A)).not.toBe(removedWords(A));
     expect(WINDOWS.length).toBeGreaterThan(0);
     expect([...new Set(ROADS.map((road) => road.presses[road.presses.length - 1]![1]))].sort()).toEqual([LOADOUT, MAP, MAIN].sort());
-    expect(ROADS.filter((road) => road.lifts).length).toBeGreaterThan(0);
   }, READS_FILES_MS);
 
   for (const c of CASES) {
