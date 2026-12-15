@@ -2,11 +2,11 @@
   "what": "The textures the page makes itself (the words, and whatever else is of no picture file), in bytes, by judged window: `shown` while the menus stand with every screen shown, `ride` in a ride begun after that. Made by `node tests/doorways/picture-memory-check.mjs --write` on the built page; never edited by hand. pipeline/PICTURE-MEMORY.tsv counts the heaviest window of each state.",
   "windows": {
     "wide": {
-      "shown": 15319080,
+      "shown": 16834592,
       "ride": 6098988
     },
     "ipad": {
-      "shown": 24649760,
+      "shown": 26746912,
       "ride": 9834540
     },
     "phoneUpright": {
@@ -14,14 +14,14 @@
       "ride": 9420844
     },
     "phoneSideways": {
-      "shown": 23969832,
+      "shown": 29204520,
       "ride": 8765484
     }
   },
   "played_what": "What a ride begun after the menus were shown holds beside its land's own sheets, in bytes, at the highest count of its heavy moments (a level up, a chest, Pause and the Settings over it, Defeat), by judged window: `beside`, the moment of that count (`at`) and the canvas's size in px. The canvas's own buffers are the browser's and are NOT in the count. Made by the same command; never edited by hand. pipeline/PICTURE-MEMORY.tsv prints it as a row and judges the window ipad with the heaviest land against the tripwire of 290 MB; it moves no sum and no peak.",
   "played": {
     "wide": {
-      "beside": 118263200,
+      "beside": 118335856,
       "at": "pause/pause_build",
       "canvas": {
         "width": 1920,
@@ -29,15 +29,15 @@
       }
     },
     "ipad": {
-      "beside": 126115248,
-      "at": "chest/chest_lands",
+      "beside": 125462896,
+      "at": "chest/chest_summary_one",
       "canvas": {
         "width": 2048,
         "height": 1536
       }
     },
     "phoneUpright": {
-      "beside": 126176688,
+      "beside": 126097760,
       "at": "pause/pause_build",
       "canvas": {
         "width": 1179,
@@ -45,7 +45,7 @@
       }
     },
     "phoneSideways": {
-      "beside": 125566384,
+      "beside": 138266992,
       "at": "chest/chest_summary_one",
       "canvas": {
         "width": 2556,
@@ -57,9 +57,9 @@
   "menus": {
     "wide": {
       "family": "computer",
-      "held": 183191424,
+      "held": 175424176,
       "at": "codex_bestiary/land_page_lord_entry_not_approved",
-      "moments": 356,
+      "moments": 511,
       "made": [
         "assets/mutations/mutation_fire_blazing_hooves.webp",
         "assets/mutations/mutation_steel_forged_plate.webp",
@@ -146,10 +146,15 @@
         "assets/mutations/mutation_storm_stormcrest.webp": 2022120,
         "assets/ui/icon/icon-any-512.png": 1048576,
         "assets/ui/kit/art.title.lettering.computer.webp": 315216,
+        "assets/ui/kit/badge.count.webp": 93636,
+        "assets/ui/kit/badge.count.wide.webp": 244188,
         "assets/ui/kit/bar.bestlord.track.rim.webp": 778240,
         "assets/ui/kit/bar.bestlord.track.webp": 778240,
         "assets/ui/kit/bar.bestlord.track.well.under.webp": 45220,
         "assets/ui/kit/button.danger.webp": 551616,
+        "assets/ui/kit/button.round.gold.webp": 179776,
+        "assets/ui/kit/button.round.iron.webp": 179776,
+        "assets/ui/kit/button.round.lit.webp": 278784,
         "assets/ui/kit/icon.achievement.bound_in_union.webp": 207936,
         "assets/ui/kit/icon.land_badge.falcon.webp": 20448,
         "assets/ui/kit/icon.land_badge.glaive.webp": 20448,
@@ -158,6 +163,10 @@
         "assets/ui/kit/icon.land_badge.ray.webp": 20448,
         "assets/ui/kit/icon.land_badge.snare.webp": 20448,
         "assets/ui/kit/icon.laurel_padlock.webp": 64680,
+        "assets/ui/kit/icon.tool.banish.webp": 179776,
+        "assets/ui/kit/icon.tool.hold.webp": 179776,
+        "assets/ui/kit/icon.tool.reroll.webp": 179776,
+        "assets/ui/kit/icon.tool.skip.webp": 179776,
         "assets/ui/kit/light.ray.not_approved.webp": 602112,
         "assets/ui/kit/picture.land2.webp": 549328,
         "assets/ui/kit/picture.land3.webp": 549328,
@@ -177,9 +186,9 @@
     },
     "ipad": {
       "family": "ipad",
-      "held": 198254568,
+      "held": 190487320,
       "at": "codex_bestiary/land_page_lord_entry_not_approved",
-      "moments": 357,
+      "moments": 512,
       "made": [
         "assets/mutations/mutation_fire_blazing_hooves.webp",
         "assets/mutations/mutation_steel_forged_plate.webp",
@@ -264,10 +273,15 @@
         "assets/mutations/mutation_storm_stormcrest.webp": 2022120,
         "assets/ui/icon/icon-any-512.png": 1048576,
         "assets/ui/kit/art.title.lettering.ipad.webp": 1504224,
+        "assets/ui/kit/badge.count.webp": 93636,
+        "assets/ui/kit/badge.count.wide.webp": 244188,
         "assets/ui/kit/bar.bestlord.track.rim.webp": 778240,
         "assets/ui/kit/bar.bestlord.track.webp": 778240,
         "assets/ui/kit/bar.bestlord.track.well.under.webp": 45220,
         "assets/ui/kit/button.danger.webp": 551616,
+        "assets/ui/kit/button.round.gold.webp": 179776,
+        "assets/ui/kit/button.round.iron.webp": 179776,
+        "assets/ui/kit/button.round.lit.webp": 278784,
         "assets/ui/kit/icon.achievement.bound_in_union.webp": 207936,
         "assets/ui/kit/icon.achievement.forge_master.webp": 207936,
         "assets/ui/kit/icon.achievement.keeper_of_the_bestiary.webp": 207936,
@@ -278,6 +292,10 @@
         "assets/ui/kit/icon.land_badge.ray.webp": 20448,
         "assets/ui/kit/icon.land_badge.snare.webp": 20448,
         "assets/ui/kit/icon.laurel_padlock.webp": 64680,
+        "assets/ui/kit/icon.tool.banish.webp": 179776,
+        "assets/ui/kit/icon.tool.hold.webp": 179776,
+        "assets/ui/kit/icon.tool.reroll.webp": 179776,
+        "assets/ui/kit/icon.tool.skip.webp": 179776,
         "assets/ui/kit/light.ray.not_approved.webp": 602112,
         "assets/ui/kit/picture.land2.webp": 549328,
         "assets/ui/kit/picture.land3.webp": 549328,
@@ -297,9 +315,9 @@
     },
     "phoneUpright": {
       "family": "upright_phone",
-      "held": 186075408,
+      "held": 186178608,
       "at": "codex_bestiary/focus_cell",
-      "moments": 356,
+      "moments": 511,
       "made": [
         "assets/mutations/mutation_fire_blazing_hooves.webp",
         "assets/mutations/mutation_steel_forged_plate.webp",
@@ -378,11 +396,16 @@
         "assets/mutations/mutation_storm_stormcrest.webp": 2022120,
         "assets/ui/icon/icon-any-512.png": 1048576,
         "assets/ui/kit/art.title.lettering.upright_phone.webp": 488064,
+        "assets/ui/kit/badge.count.webp": 93636,
+        "assets/ui/kit/badge.count.wide.webp": 244188,
         "assets/ui/kit/bar.bestlord.track.rim.webp": 778240,
         "assets/ui/kit/bar.bestlord.track.webp": 778240,
         "assets/ui/kit/bar.bestlord.track.well.under.webp": 45220,
         "assets/ui/kit/button.danger.c.t1.webp": 710772,
-        "assets/ui/kit/button.seat.webp": 227504,
+        "assets/ui/kit/button.round.gold.webp": 179776,
+        "assets/ui/kit/button.round.iron.webp": 179776,
+        "assets/ui/kit/button.round.lit.webp": 278784,
+        "assets/ui/kit/button.seat.webp": 444840,
         "assets/ui/kit/icon.achievement.all_six_ablaze.webp": 207936,
         "assets/ui/kit/icon.achievement.bound_in_union.webp": 207936,
         "assets/ui/kit/icon.achievement.forge_master.webp": 207936,
@@ -398,6 +421,10 @@
         "assets/ui/kit/icon.land_badge.ray.webp": 20448,
         "assets/ui/kit/icon.land_badge.snare.webp": 20448,
         "assets/ui/kit/icon.laurel_padlock.webp": 64680,
+        "assets/ui/kit/icon.tool.banish.webp": 179776,
+        "assets/ui/kit/icon.tool.hold.webp": 179776,
+        "assets/ui/kit/icon.tool.reroll.webp": 179776,
+        "assets/ui/kit/icon.tool.skip.webp": 179776,
         "assets/ui/kit/light.ray.not_approved.webp": 602112,
         "assets/ui/kit/picture.land2.webp": 549328,
         "assets/ui/kit/picture.land3.webp": 549328,
@@ -417,9 +444,9 @@
     },
     "phoneSideways": {
       "family": "sideways_phone",
-      "held": 176990568,
-      "at": "settings/save_no_run_read_only_not_approved",
-      "moments": 357,
+      "held": 182285208,
+      "at": "victory/victory_unopened_chests_won_1_not_approved",
+      "moments": 512,
       "made": [
         "assets/mutations/mutation_fire_blazing_hooves.webp",
         "assets/mutations/mutation_steel_forged_plate.webp",
@@ -503,10 +530,15 @@
         "assets/mutations/mutation_storm_stormcrest.webp": 2022120,
         "assets/ui/icon/icon-any-512.png": 1048576,
         "assets/ui/kit/art.title.lettering.sideways_phone.webp": 404544,
+        "assets/ui/kit/badge.count.webp": 93636,
+        "assets/ui/kit/badge.count.wide.webp": 244188,
         "assets/ui/kit/bar.bestlord.track.rim.webp": 778240,
         "assets/ui/kit/bar.bestlord.track.webp": 778240,
         "assets/ui/kit/bar.bestlord.track.well.under.webp": 45220,
         "assets/ui/kit/button.danger.webp": 551616,
+        "assets/ui/kit/button.round.gold.webp": 179776,
+        "assets/ui/kit/button.round.iron.webp": 179776,
+        "assets/ui/kit/button.round.lit.webp": 278784,
         "assets/ui/kit/icon.achievement.bound_in_union.webp": 207936,
         "assets/ui/kit/icon.achievement.forge_master.webp": 207936,
         "assets/ui/kit/icon.achievement.keeper_of_the_bestiary.webp": 207936,
@@ -516,6 +548,10 @@
         "assets/ui/kit/icon.land_badge.mire.webp": 20448,
         "assets/ui/kit/icon.land_badge.ray.webp": 20448,
         "assets/ui/kit/icon.land_badge.snare.webp": 20448,
+        "assets/ui/kit/icon.tool.banish.webp": 179776,
+        "assets/ui/kit/icon.tool.hold.webp": 179776,
+        "assets/ui/kit/icon.tool.reroll.webp": 179776,
+        "assets/ui/kit/icon.tool.skip.webp": 179776,
         "assets/ui/kit/light.ray.not_approved.webp": 602112,
         "assets/ui/kit/medallion.element.webp": 56640,
         "assets/ui/kit/picture.land2.webp": 549328,
@@ -538,13 +574,13 @@
   },
   "played_on_what": "The tree the page was built from when this record was written, by `node tests/doorways/picture-memory-check.mjs --write` alone: `of`, git's own name of each path the page is built from (index.html, src, public, config, vite.config.ts, package-lock.json, pipeline/art/boot-list.mjs, assets-src/body-*/top.json, assets-src/body-*/release.json) at the commit checked out, a path with a star by one name of the files that fit it; `name`, one name of them all; `uncommitted`, the paths of them that held changes not committed, which the name does not tell, or the one word `(not read: git status said no)` where git could not say them. The ledger's check says a record of another tree in a line of its own and does not judge it.",
   "played_on": {
-    "name": "16f82feeb90c5600838225ddf80c58060bc91112fdbc89d88bfd5847c6ca8960",
+    "name": "6efb69df028a956190401f0cb765ebcd43c853543a30002c0477f90364e755e7",
     "of": {
       "index.html": "fe536c1ec9ce78cbe907bd9e86a4027d94d015c0",
-      "src": "ef26e85515919e1c98f25dac3fa149c4813bd2e5",
-      "public": "9b7569dc05cc9e6807de05f7a202871aa659511a",
-      "config": "4ca4245976e88de7800b21c726c04c39708fb108",
-      "vite.config.ts": "0432277f54fa0a681a51202718bd1e3a6a063512",
+      "src": "bfd986194f708be2973911a2b753d5ae47d303fa",
+      "public": "5e765b2e5aac1ff5ef947e1cb052dc3ab3e44294",
+      "config": "cefb23e373a7650a46cd9de33947ec023642324c",
+      "vite.config.ts": "777dc27c1475dfd35ad905467f13ea628690fea0",
       "package-lock.json": "ab2ad570c5fbc92b16f55717108824732b66dad2",
       "pipeline/art/boot-list.mjs": "dcd3ba66311e3e74f42c43331cc85104ec041f2b",
       "assets-src/body-*/top.json": "beb935a37ef35b57b42a1d516ca775d9339b10a2536e9b7dfb599cea69990a8f",
