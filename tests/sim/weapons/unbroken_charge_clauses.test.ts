@@ -421,6 +421,26 @@ describe('unbroken_charge.ts: the lance\'s lane (BALANCE-weapons.md l.1099, l.11
     expect(direct(b, foe)[0]!.amount).toBeCloseTo(b.couchDamage, DIGITS);
   });
 
+  // The lead's row of Dec 14, 2026, 3:47 AM MT (kp173), on floor reader 9's measure uc67: with the y part of the
+  // hitting lane's far end left off (unbroken_charge.ts l.99) no case of this file fell: every body of the
+  // thrusts lay on the bed's own way forward, which lies along x. Here the knight rides off that axis.
+  it('BALANCE-weapons.md l.1101 ("Aim: Facing for the lance; ... Couched lane ..., half damage past ..., pierce all") and unbroken_charge.ts l.99, as built, riding along each of the two ways that are not the bed\'s own way forward: a body a hair inside the far end of the couched lane, on its line, takes the couched thrust on the first tick of its window, `f_unbroken_far_share` of the couched hit; a body a hair past that end is hit on no tick', () => {
+    for (const way of WAYS) {
+      const note = `riding along (${way.x}, ${way.y})`;
+      const b = bed();
+      // The lane ends in a round of its half width (frame.ts, inCapsule): its reach along its line is its length and that half.
+      const reach = b.couchLength + b.half;
+      expect(reach * (1 - HAIR), `${note}: the place a hair inside the far end lies past the far share's limit`).toBeGreaterThan(b.near);
+      const inEnd = still(b.fx, way.x * reach * (1 - HAIR), way.y * reach * (1 - HAIR));
+      const pastEnd = still(b.fx, way.x * reach * (1 + HAIR), way.y * reach * (1 + HAIR));
+      const seen = ride(b, b.gap + b.thrust.end + SPARE, () => along(b, way));
+      expect(ticksOf(seen, 'couchedThrust'), note).toEqual([b.gap]);
+      expect(direct(b, inEnd).map((h) => h.tick), note).toEqual([b.gap + b.thrust.wind]);
+      expect(direct(b, inEnd)[0]!.amount, note).toBeCloseTo(b.couchDamage * settingNumber('f_unbroken_far_share'), DIGITS);
+      expect(direct(b, pastEnd), note).toEqual([]);
+    }
+  });
+
   for (const build of [NONE, AREA]) {
     for (const way of WAYS) {
       it(`BALANCE-build.md l.36 and unbroken_charge.ts l.65, l.68, ${build.name}, riding along (${way.x}, ${way.y}): the armed shape lies from the knight along the way he rides, the couched reach long and half the lane's width to each side under the build`, () => {
