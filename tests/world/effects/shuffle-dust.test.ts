@@ -22,7 +22,7 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
-import { settingNumber, soundCues } from '../../../src/data/index';
+import { planTable, settingNumber, soundCues } from '../../../src/data/index';
 import { RING_SHUFFLE_DUST, SHUFFLE_STEP_CUE } from '../../../src/scenes/level/kinds';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { PACK, installEffects } from '../../../src/world/effects/index';
@@ -32,6 +32,7 @@ import { PART } from '../../../src/world/effects/steel';
 import { edgeAndShadow } from '../../../src/world/bodies/plan';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { STONE_BOUNCE_LOOK } from '../../../src/world/effects/stones';
+import { dangerPalette } from '../../../src/world/marks/numbers';
 
 // The time limit of this file's tests is a named number of its own (the lead's rule: a reader of the pack no less than this).
 const OWN_LIMIT_MS = 60_000;
@@ -93,6 +94,8 @@ const whole = (t: number): number => (t < SHUFFLE_DUST.hold ? 1 : (1 - t) / (1 -
 /** Bearings round a whole turn, each way of his turn: a twelfth of a turn is one step of his (the card, l.37), so every other one is a step's. */
 const BEARINGS = Array.from({ length: 24 }, (_, k) => (k / 24) * Math.PI * 2 - Math.PI);
 const WAYS = [1, -1] as const;
+/** The danger palettes of the plan, each by its own word in the plan's table (game-plan/GAME-PLAN-settings.md l.195 on): none typed here. */
+const PALETTES = planTable('GAME-PLAN-settings').tables.find((t) => (t.header[0] ?? '').includes('danger_mark_palette'))!.rows.map((row) => /`([^`]+)`/.exec(row[0] ?? '')![1]!);
 /** The highest point of a laid thing on the drawn ground: its frame's top by its own anchor (y grows down the screen). No point of the picture lies above it. */
 const topOf = (p: Pic): number => p.y - (p.ay ?? 0.5) * p.sy;
 /** The measure of the offer on its film: the highest picture point of N above his ground point, in his radii, the worse of the two windows. */
@@ -158,6 +161,11 @@ describe('the kick with the dark edge, as ruled', () => {
       expect(l.pics.every((p) => SHUFFLE_DUST_FRAMES.includes(p.frame)), `age ${age}`).toBe(true);
     }
   });
+  it('NOTHING THAT READS AS A DANGER MARK (9:44 AM): on every tick no shape and no piece is laid in a colour of any danger palette of the plan (game-plan/GAME-PLAN-settings.md l.195 on)', () => {
+    const danger = PALETTES.flatMap((name) => { const p = dangerPalette(name); return [p.rim, p.core, p.fill, p.bright]; });
+    expect(danger.length, 'the plan names danger colours').toBeGreaterThan(0);
+    for (const age of AGES) for (const p of puff(age).pics) expect(danger, `age ${age}, ${p.how} ${p.frame}`).not.toContain(p.tint);
+  });
   it('strongest on the step, whole until the share named and then thinned evenly to nothing by the life\'s end: never stronger than a tick before', () => {
     const pale = AGES.map((age) => strength(paleOf(puff(age))));
     expect(pale[0]).toBeCloseTo(SHUFFLE_DUST.paleTimes * SHUFFLE_DUST.paleAlpha, 9);
@@ -191,6 +199,17 @@ describe('the kick with the dark edge, as ruled', () => {
     }
     const a = shuffleBoot(AT.x, AT.y, R, BEARING, 1), b = shuffleBoot(AT.x, AT.y, R, BEARING, -1);
     expect([(a.x + b.x) / 2, (a.y + b.y) / 2].map((v) => +v.toFixed(9))).toEqual([AT.x, AT.y]);
+  });
+  it('THE SIDE OF THE BOOT (row O4141): for every bearing, each way, the boot stands on the side his bearing turns to as the angle grows by the sign of his turn (src/contracts/world.ts, `facing`), the whole share named of his radius', () => {
+    for (const angle of BEARINGS) for (const way of WAYS) {
+      const boot = shuffleBoot(AT.x, AT.y, R, angle, way);
+      // the way a quarter turn on from his bearing, as the angle grows: how far the boot stands along it
+      const along = (boot.x - AT.x) * -Math.sin(angle) + ((boot.y - AT.y) / SHUFFLE_DUST.flat) * Math.cos(angle);
+      expect(along, `bearing ${angle}, way ${way}`).toBeCloseTo(way * R * SHUFFLE_DUST.side, 9);
+    }
+  });
+  it('THE SIDE OF THE PUFF (row O4141): on the step\'s own tick the line of the game lays the pale shape across the screen where that boot stands, for every bearing, each way', () => {
+    for (const angle of BEARINGS) for (const way of WAYS) expect(paleOf(puff(0, { angle, facing: way }))[0]!.x - AT.x, `bearing ${angle}, way ${way}`).toBeCloseTo(-Math.sin(angle) * way * R * SHUFFLE_DUST.side, 9);
   });
   it('THE THROW CUT TO ABOUT 1.2 RADII (12:39 PM, (a)): born at the boot, out to the share named of his radius from his ground point by the share of the life named, and no farther after', () => {
     expect(Math.abs(SHUFFLE_DUST.to - THROW_RULED)).toBeLessThanOrEqual(ABOUT);
