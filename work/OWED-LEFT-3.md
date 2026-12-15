@@ -1,6 +1,6 @@
 # OWED-LEFT-3: what left the page of work/OWED.md at the cut, whole: the readings of the rows O2956 and above
 
-Written 8:18 AM MT, Dec 15 by the mapper (`/root/phase1_mapper`) with OWED rev 397, on `agent/phase2-map`, beside the page and beside `work/OWED-LEFT.md` and `work/OWED-LEFT-2.md`, by the lead's pm288 (10) ("nothing that an open row hangs on leaves the page, and what leaves stays whole in a file beside it on your line.") and his kp152 (3) (a third file by issue 340 at the latest).
+Written 8:35 AM MT, Dec 15 by the mapper (`/root/phase1_mapper`) with OWED rev 398, on `agent/phase2-map`, beside the page and beside `work/OWED-LEFT.md` and `work/OWED-LEFT-2.md`, by the lead's pm288 (10) ("nothing that an open row hangs on leaves the page, and what leaves stays whole in a file beside it on your line.") and his kp152 (3) (a third file by issue 340 at the latest).
 
 What is here: 9448 second readings of 1060 open rows, the rows O2956 and above, each laid on its row as it came and moving no column, each word for word as the page held it, under its row's id, oldest first. The readings of the rows below O2956 stand in `work/OWED-LEFT.md` in the same form; what that file's head says of the cut (which readings leave, which names stay on the page in the row's pointer, how a reading with a bar inside its words leaves) holds for this file too. This file is made anew from the store at every rev: a reading that stood here stands here until its row closes; a closed row's readings stand on the page again, in the closed list.
 
