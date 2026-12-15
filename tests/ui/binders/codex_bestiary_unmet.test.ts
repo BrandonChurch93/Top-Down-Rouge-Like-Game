@@ -38,6 +38,9 @@ const plain = files.filter((f) => entryIn(f.file.elements) !== null && bestiaryM
 describe('the Bestiary\'s page of a body not met (the lock\'s detail; the build\'s own layout, not approved)', () => {
   it('holds the lists\' own look of the unknown: every dark tile carried is darkened so far, wears that padlock, so high', () => {
     let dark = 0;
+    // ROW O4121: the tiles on which the padlock's height is asked are counted (the fork below opens by the very
+    // share it asks after), so that "so high" is not asked of no tile.
+    let sized = 0;
     for (const { file, moment, family, size } of files) for (const { tile } of tilesOf(file.elements).filter((t) => isDark(t.tile))) {
       const at = `${moment} ${family}${size}: ${tile.name}`;
       const picture = kids(tile).find((k) => k.picture !== undefined) as Loose;
@@ -49,9 +52,11 @@ describe('the Bestiary\'s page of a body not met (the lock\'s detail; the build\
       // A tile lower than the padlock's least (the wide tile of a Larger Text phone) is not this share's.
       const side = SILHOUETTE.share * Math.min(tile.box![W]!, tile.box![H]!);
       if (lock.box![H]! <= side + HALF) expect(Math.abs(lock.box![H]! - side), at).toBeLessThanOrEqual(HALF);
+      if (lock.box![H]! <= side + HALF) sized += 1;
       dark += 1;
     }
     expect(dark).toBeGreaterThan(0);
+    expect(sized).toBeGreaterThan(0);
     console.log(`bestiary unmet: ${dark} dark tiles carried, each darkened and locked as the lock's detail is`);
   });
 
@@ -211,12 +216,16 @@ describe('the Bestiary\'s page of a body not met (the lock\'s detail; the build\
   }, patience('bestiaryUnmetEveryFile'));
 
   it('refuses a body not met on the page of an elite, a lord or a land\'s rule: its attacks, phases and rule are not told', () => {
+    // ROW O4121: the files on which the refusal is asked are counted, so that the case is not green on no file.
+    let refused = 0;
     for (const { file, moment, family } of files) {
       const sample = entryIn(file.elements);
       if (sample === null || bestiaryMoment(sample) === PAGES.body) continue;
       const view: BestiaryView = { ...a, met: bodyIds().filter((b) => b !== sample), opened: sample, ...(landIn(file.elements) === null ? {} : { land: landOf(sample)! }) };
       expect(() => show(structuredClone(file.elements), view, file), `${moment} ${family}`).toThrow();
+      refused += 1;
     }
+    expect(refused).toBeGreaterThan(0);
     expect(Object.values(LAND_PAGES).length).toBeGreaterThan(0);
     expect(FAMILIES.some(pagedIn)).toBe(true);
   });
