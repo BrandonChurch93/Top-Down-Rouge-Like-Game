@@ -3,9 +3,10 @@
 // write it in your folder, not in theirs"). None did. Each is shown here on the scene's own list, in the effects' folder; the
 // cure is in no file of the effects.
 //
-// EACH FAULT IS AN EXPECTED FAILURE (`it.fails`), as tests/world/effects/great-order.test.ts holds its own: the day its owner
-// cures it the clause passes, vitest calls that a failure, and `it.fails` is made `it`. Beside each stands a plain clause that
-// says the bed is true, so that an expected failure never rests on a bed that shows nothing.
+// EACH FAULT NOT YET CURED IS AN EXPECTED FAILURE (`it.fails`): the day its owner cures it the clause passes, vitest calls that
+// a failure, and `it.fails` is made `it`. So it went with O2876, whose clause is a plain `it` now; O2877 and O2878 are expected
+// failures still. Beside each stands a plain clause that says the bed is true, so that an expected failure never rests on a
+// bed that shows nothing.
 //
 // THE BED: the real rules and the real scene. A run of Borderland Keep level 1 begun as the stored ride
 // replays/la1-1-none-seed-0.json begins (its start and its row of the cap, read and not changed) but for the starter, which is
@@ -13,10 +14,18 @@
 // replays/ carries the Rune Stones or the Thunder Bell (MEASURED Dec 12, 2026, 1:58 AM MT: the six rides played through, the
 // first step of every weapon's shape read). Nothing is stored.
 //
-// O2876, A RUNE STONE STANDS BEFORE IT FLIES. MEASURED on agent/world-effects-looks over main c8fa7029: the rules throw the
-// stone on tick 9 and fly it one step every tick from that tick (0.1167 L, 0.2333, 0.35, ...); the scene's item is at 0.1167 L
-// in the picture of tick 9 AND of tick 10, then one step behind the rules on every tick. So the standing is ONE tick and is the
-// scene's (floor reader 8 read the same on main, Dec 11, 7:28 AM MT), not a wait of the rules. WHOSE: the scene's builder's.
+// O2876, A RUNE STONE STOOD BEFORE IT FLEW: CURED, and its clause is a plain `it` now. MEASURED THEN on
+// agent/world-effects-looks over main c8fa7029: the rules throw the stone on tick 9 and fly it one step every tick from that
+// tick (0.1167 L, 0.2333, 0.35, ...); the scene's item was at 0.1167 L in the picture of tick 9 AND of tick 10, then one step
+// behind the rules on every tick. So the standing was ONE tick and was the scene's (floor reader 8 read the same on main,
+// Dec 11, 7:28 AM MT), not a wait of the rules. WHOSE: the scene's builder's. THE CURE, each ground as what it is, the first
+// as floor reader 9's mail of Dec 15, 2026, 12:24 PM MT gave it, the second as the prober's of 12:27 PM MT: READ by floor
+// reader 9 by the api, Dec 15, 2026: the cure 46f68ae1 is not in main 14f710cd and the trial tip 00d26944 stands over it.
+// MEASURED on that tip by the landing builder, in the second part of the whole list of the eleventh round, ended Dec 15, 2026,
+// 12:15 PM MT, read by the prober from his print (his line of 12:18:40 PM MT; the count in the runner's own words by his mail
+// of 12:37 PM MT): of the 7 cases of this file 1 failed, 4 passed and 2 were expected failures that held; the one that failed
+// is the case of O2876 (l.150 of the file as it stood), the runner saying it expected the test to fail. So the mark is off.
+// NOT RIDDEN by the effects' painter.
 //
 // O2877, THE STONE OVER THE KNIGHT'S FACING BLADE reads with it as a spear's head. The blade is the marks' painter's piece on
 // the scene's item (warning, facing), listed before every body; the stone's item is listed after the knight, so it is drawn
@@ -147,7 +156,7 @@ describe('a Rune Stone\'s first pictures (the keeper\'s rows O2876 and O2877)', 
     }
   });
 
-  it.fails('O2876, the scene\'s builder\'s: the stone moves in the picture from its first picture on, as it does in the rules (today its first two pictures show it at one place)', () => {
+  it('O2876, cured by the scene\'s builder: the stone moves in the picture from its first picture on, as it does in the rules (before the cure its first two pictures showed it at one place)', () => {
     const stood: number[] = [];
     for (let k = 1; k < pictures.length; k++) {
       const a = pictures[k - 1]!, b = pictures[k]!;
