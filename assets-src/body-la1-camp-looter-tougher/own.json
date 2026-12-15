@@ -1,0 +1,29 @@
+{
+ "note": "What make-prompts.py and make.py read. `approved`: the tougher form's approved figure, cut off its approved sheet by make-prompts.py (passed-in/). `clips`: the name a take is asked under, and the regular's sheet it redraws figure for figure. `canvas`: the regular's sheet whose size every made picture has (make-prompts.py, THE CANVAS: read off that file, typed nowhere). `sheets`: the regular's sheet, and the take of this form that stands for it; a sheet enters here only when its take lies in original/. `heightWithin`: how far a key's paint may part from the regular's key in height. `floor`: the land's floor picture of the plan's second gate.",
+ "approved": {
+  "key": "EN8-5",
+  "cut": "passed-in/EN8-5-cut.png",
+  "sheet": "references/approved/Dusk Knight - Approved - EN8 - Stronger tier of Borderland Keep regulars 6 to 10 - 1672x941.png"
+ },
+ "clips": {
+  "move": "t1_move.png",
+  "idlehit": "t1_idlehit.png",
+  "arrival": "t1_arrival.png",
+  "windup": "t1_windup.png",
+  "strike": "t1_strike.png",
+  "recovery": "t1_recovery.png",
+  "death": "t1_death.png"
+ },
+ "canvas": "t1_idlehit.png",
+ "sheets": {
+  "t1_move.png": "t1_move.png",
+  "t1_idlehit.png": "t1_idlehit.png",
+  "t1_arrival.png": "t1_arrival.png",
+  "t1_windup.png": "t1_windup.png",
+  "t1_strike.png": "t1_strike.png",
+  "t1_recovery.png": "t1_recovery.png",
+  "t1_death.png": "t2_death.png"
+ },
+ "heightWithin": 0.05,
+ "floor": "references/approved/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png"
+}

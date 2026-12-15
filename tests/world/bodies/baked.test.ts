@@ -284,6 +284,9 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
   // of gp195, as pr325 ruled the Boar Raider's): body-la1-siege-sapper-tougher, the tougher form of a baked regular. It says the word and
   // holds no baked picture while the first two keys of its wind-up are red by the plan's first gate: its own case below stays red until
   // then. One line of the lead takes the name off again.
+  // Dec 14, 2026, 5:33 PM MT (a WORKING PICK of the bodies builder, read by floor reader 2 and named by him to the lead; on the ground
+  // of gp195, as pr325 ruled the Ogre Knight's): body-la1-camp-looter-tougher, the tougher form of a baked regular, baked by the bodies
+  // builder: working pictures until its look sample is approved, in no pack. One line of the lead takes the name off again.
   const RULED = [
     'body-la1-boar-raider', 'body-la1-gargoyle-hound', 'body-la1-ogre-knight', 'body-la1-siege-sapper', 'body-la1-rookery-gargoyle',
     'body-la1-carrion-crow-swarm', 'body-la1-camp-looter', 'body-la1-brigand-crossbowman', 'body-la1-warhorn-herald', 'body-la1-battering-rammer',
@@ -292,6 +295,7 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
     'body-la1-battering-rammer-tougher', 'body-la1-ironclad-captain',
     'body-la1-ogre-knight-tougher', 'body-la1-boar-raider-tougher',
     'body-la1-siege-sapper-tougher',
+    'body-la1-camp-looter-tougher',
   ];
   /** Ruled and not yet baked: another owner's folder. A listed part that says the word is red: its owner takes it off the list in the sha that bakes it. */
   // The knight painter's four folders came off on Dec 6, 2026 (the lead's ruling of 9:58 AM MT): baked in his agent/knight-t53 b2ab5f53, merged into the sha that takes them off.
@@ -304,6 +308,7 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
     'body-la1-ogre-knight-tougher': 'Dec 14, 2026, 1:45 AM MT, the lead\'s pr325: baked by the bodies builder, working pictures, in no pack; the record anew over the pack that holds it is owed by the bodies builder',
     'body-la1-boar-raider-tougher': 'Dec 14, 2026, 1:45 AM MT, the lead\'s pr325: ruled baked and not baked while its keys are red (the lead\'s bod297a (1)), in no pack; the record anew over the pack that holds it is owed by the bodies builder',
     'body-la1-siege-sapper-tougher': 'Dec 14, 2026, 4:56 AM MT, a working pick of the bodies builder read by floor reader 2, on the ground of the lead\'s gp195 as his pr325 has the Boar Raider\'s: says the word and is not baked while the first two keys of its wind-up are red, in no pack; the record anew over the pack that holds it is owed by the bodies builder',
+    'body-la1-camp-looter-tougher': 'Dec 14, 2026, 5:33 PM MT, a working pick of the bodies builder read by floor reader 2, on the ground of the lead\'s gp195 as his pr325 has the Ogre Knight\'s: baked by the bodies builder, working pictures, in no pack; the record anew over the pack that holds it is owed by the bodies builder',
   };
   it('the parts that say the word are the ruled ones, and every ruled part says it but those owed by another owner (OWED)', () => {
     expect(withWordOf.map((p) => p.dir).filter((d) => !RULED.includes(d))).toEqual([]);
