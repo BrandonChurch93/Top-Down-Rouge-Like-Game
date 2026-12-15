@@ -110,4 +110,15 @@ describe('the table of the measure', () => {
     expect(() => parseStandArgs(['--seeds', 'none'])).toThrow(STAND_USAGE);
     expect(() => parseStandArgs(['--gallop'])).toThrow(STAND_USAGE);
   }, PACK_MS);
+
+  it('writes the falls under their own head, where the falls, the hits and the early first hits all differ', () => {
+    const rides = [made(seed, captionS / 2, captionS), made(seed + 1, captionS / 2, null), made(seed + 2, captionS * 2, null), made(seed + 3, null, null)];
+    const fell = rides.filter((ride) => ride.fell).length;
+    const hit = rides.filter((ride) => ride.firstHitS !== null).length;
+    const early = rides.filter((ride) => ride.firstHitS !== null && ride.firstHitS < captionS).length;
+    const counts = [fell, hit, early, rides.length];
+    expect(new Set(counts).size).toBe(counts.length);
+    const [head, , row] = standTable(rides, LEVEL_ID, captionS).split('\n').filter((line) => line.startsWith('|')).map((line) => line.split('|').map((cell) => cell.trim()));
+    expect(row![head!.indexOf('Fell')]).toBe(`${fell} of ${rides.length}`);
+  }, PACK_MS);
 });

@@ -84,7 +84,7 @@ describe('the section of the elites', () => {
     return { rider, modelWay: false, records: strip ? records.map((r) => ({ ...r, eliteCameS: [], eliteKilledS: [] })) : records };
   });
   const input = (strip: boolean, more: Partial<TableInput> = {}): TableInput => ({
-    levelId: LEVEL_ID, level, seedFrom: 0, seeds: 3, dataHash: data.hash, buildCommit: 'abc', capRow: data.capRow(CAP_ROW), targets, model, plan, balanceText,
+    levelId: LEVEL_ID, level, fights: data.level(LEVEL_ID).fights, seedFrom: 0, seeds: 3, dataHash: data.hash, buildCommit: 'abc', capRow: data.capRow(CAP_ROW), targets, model, plan, balanceText,
     runs: runsOf(strip), note: 'A note.', ...more,
   });
   const lines = printTable(input(false), simIndex.EVENT_TYPES).split('\n');

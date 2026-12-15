@@ -49,10 +49,13 @@ describe('the three riders', () => {
   }, PACK_MS);
 
   it('does not share its view or its ranks with another start', () => {
+    // The view as it was asked, kept apart before a start is written into: a start that hands on the asked view
+    // itself is widened with it, and held to the asked object alone it would be held to itself (row O4095).
+    const asked = structuredClone(view);
     const a = start('all');
     a.view.w += 1;
     a.permanentRanks[upgradeKinds()[0]!] = 0;
-    expect(start('all').view).toEqual(view);
+    expect(start('all').view).toEqual(asked);
     expect(start('all').permanentRanks[upgradeKinds()[0]!]).toBe(upgradeRanks());
   }, PACK_MS);
 });
