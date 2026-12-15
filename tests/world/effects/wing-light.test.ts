@@ -203,7 +203,7 @@ describe('the light of the wing sweep in the game: the spread wing at the blow\'
     expect(kept(SINCE + KEPT + 1)).toEqual([]);
   });
 
-  it('is paint alone under reduced and off, and paint under its light at the game\'s share under on', () => {
+  it('is paint alone under reduced and off, and paint under its light at the game\'s share under on; the player\'s Effect brightness dims the paint alone and the light, each to its share', () => {
     const item = aged(WAYS[2] as Way, -1, -1, SPREAD);
     // the outermost feather, the first laid: at the tip's share of the strength
     const outer = WING_LIGHT.tipShare;
@@ -222,6 +222,16 @@ describe('the light of the wing sweep in the game: the spread wing at the blow\'
       // every piece of light lies on a piece of paint: the same frame, place, size and turn
       for (const c of calls.filter((k) => k.added)) expect(calls.some((k) => !k.added && k.frame === c.frame && k.x === c.x && k.y === c.y && k.w === c.w && k.h === c.h && k.angle === c.angle)).toBe(true);
     }
+    // THE PLAYER'S SLIDER (row O4134; game-plan/GAME-PLAN-settings.md l.34: Effect brightness dims the mutation layers; game-plan/BALANCE-weapons.md l.1209: the opacity is multiplied by it). The share is this file's own: at half the paint alone is every piece as it was but for its strength, and each strength is half; under on the lights are as many, and each is half
+    const dim = wingLight(book, (() => ({ brightness: 0.5 })) as unknown as SettingsOf, facts);
+    for (const word of ['reduced', 'off']) {
+      const whole = run(light, item, SINCE, word), half = run(dim, item, SINCE, word);
+      expect(half.map((c) => ({ ...c, alpha: 0 }))).toEqual(whole.map((c) => ({ ...c, alpha: 0 })));
+      half.forEach((c, i) => expect(c.alpha).toBeCloseTo(whole[i]!.alpha * 0.5, 12));
+    }
+    const lights = (p: WorldPainter): Call[] => run(p, item, SINCE, 'on').filter((c) => c.added);
+    expect(lights(dim)).toHaveLength(lights(light).length);
+    lights(dim).forEach((c, i) => expect(c.alpha).toBeCloseTo(lights(light)[i]!.alpha * 0.5, 12));
   });
 
   it('lays nothing where the pack holds no wing picture or no feather, and nothing on a box that tells no way', () => {
