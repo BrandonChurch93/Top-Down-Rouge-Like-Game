@@ -55,6 +55,8 @@ interface Sheet {
   mark: number;
   /** The inset of the kit: the frame's band as drawn plus S.pad_s. */
   inset: number;
+  /** The band of the sheet's frame as drawn, by itself (row O4212). */
+  band: number;
   wide: number;
   tall: number;
   /** The card's height with its tags: the sheet is never shorter (the second helper's clause). */
@@ -67,6 +69,8 @@ interface Sheet {
   under: number;
 }
 const sheets: Sheet[] = [];
+/** The cards of the hand for which no sheet was laid, each by its file and its place in the hand (row O4212). */
+const left: string[] = [];
 
 /** The capitals' top of an element's first line and the baseline of its last, from its box's top; a thing that says nothing: its box. */
 function inkOf(el: LayoutElement, file: LayoutFile): { top: number; base: number } {
@@ -99,7 +103,7 @@ beforeAll(async () => {
       const all = structuredClone(elements);
       const sheet = handDetail(all, { state, file: of.file }, { card: i }, plain);
       const card = cards[i];
-      if (sheet === null || card === undefined) return;
+      if (sheet === null || card === undefined) { left.push(`${of.name} card ${i}`); return; }
       const shape = SHAPES.shapes[of.file.shape]!;
       const frame = sheet.part === undefined ? null : frameIn(COMMITTED, sheet.part, sheet.slice_pt);
       const lines = kids(sheet).filter((el) => el.hidden !== true && el.box !== undefined).sort((a, b) => a.box![Y]! - b.box![Y]!);
@@ -111,6 +115,7 @@ beforeAll(async () => {
         family: of.family,
         mark: MARK_PX / shape.px_per_pt,
         inset: (frame?.band ?? 0) + SHAPES.label_inset_pt * shape.scale,
+        band: frame?.band ?? 0,
         wide: sheet.box![W]!,
         tall: sheet.box![H]!,
         card: card.box![H]! - tags,
@@ -128,6 +133,10 @@ const few = (list: string[]): string[] => (list.length === 0 ? [] : [`${list.len
 describe('the sheet over a card of the hand is set as the card it explains (the sixth reader\'s table 28, row 3g)', () => {
   it('a sheet stands on every card of the hand in the four windows, and its frame is a frame of the kit with a band', () => {
     for (const family of FAMILIES) expect([family, sheets.some((s) => s.family === family)]).toEqual([family, true]);
+    // A GUARD (row O4212): no card of the hand is left without its sheet. Such a card was passed over in silence, and the lines below would pass on the other sheets.
+    expect(few(left)).toEqual([]);
+    // A GUARD (row O4212): the band of every sheet's frame is more than nothing. Where a shape's scale is over one, the line below passes a sheet with no band at all.
+    expect(few(sheets.filter((s) => !(s.band > 0)).map((s) => `${s.at}: band ${r(s.band)}`))).toEqual([]);
     expect(few(sheets.filter((s) => !(s.inset > SHAPES.label_inset_pt)).map((s) => `${s.at}: inset ${r(s.inset)}`))).toEqual([]);
   }, SHEET_MS);
 
