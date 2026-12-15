@@ -44,10 +44,10 @@ const CARRIED_FILE_MS = 60_000;
 vi.setConfig({ testTimeout: CARRIED_FILE_MS });
 
 type Laid = { frame: string; alpha: number; sx: number; sy: number; ax: number; ay: number; add: boolean };
-function run(painter: WorldPainter, item: WorldItem, now = 0, brightness = 1): Laid[] {
+function run(painter: WorldPainter, item: WorldItem, now = 0, brightnessPct?: number): Laid[] {
   const laid: Laid[] = [];
   painter(item, {
-    now, blood: true, brightness,
+    now, blood: true, ...(brightnessPct === undefined ? {} : { brightnessPct }), // the sink's own word of the slider, in hundredths (src/contracts/world.ts l.1475 to l.1480); none: the painter lays at the setting's start
     add: () => { throw new Error('the smoke lays no stand-in shape'); },
     picture: (frame: string, _x: number, _y: number, sx: number, sy: number, _rot: number, _tint: number, alpha: number, ax?: number, ay?: number, add?: boolean) => { laid.push({ frame, alpha, sx, sy, ax: ax ?? 0.5, ay: ay ?? 0.5, add: add === true }); },
   } as unknown as WorldSink);
@@ -81,11 +81,13 @@ describe("the Censer's smoke is handed its own setting outside a mark (kit/adden
       expect(laid[0]!.alpha).toBeCloseTo(OWN * CENSER.under, 12);
     }
   });
-  it('never over that setting, in the loudest light and between two ticks of the damage', () => {
+  it('never over that setting, in the loudest light and between two ticks of the damage, and the player\'s slider dims it by its share: the sink is handed the slider in hundredths, as the contract writes it', () => {
+    const START = settingNumber('vfx_brightness_pct');
     for (const paint of [censerPainter(book), line()]) {
       for (const t of [0, 0.25, 0.5, 1]) for (const b of [0.5, 1, 4]) {
-        const sum = run(paint, { ...smoke, t } as WorldItem, 7, b).reduce((a, p) => a + p.alpha, 0);
+        const sum = run(paint, { ...smoke, t } as WorldItem, 7, START * b).reduce((a, p) => a + p.alpha, 0);
         expect(sum, `t ${t} brightness ${b}`).toBeLessThanOrEqual(OWN + 1e-12);
+        expect(sum, `t ${t} brightness ${b}`).toBeCloseTo(run(paint, { ...smoke, t } as WorldItem, 7).reduce((a, p) => a + p.alpha, 0) * Math.min(1, b), 12); // PICK (game-plan/BALANCE-weapons.md l.1209, "every weapon effect's opacity is multiplied by the player's slider"; game-plan/GAME-PLAN-settings.md l.34 gives the slider 25 to 100 and names no share for a test): the lights are the test's own shares of the slider's start, the half a place the slider allows, the fourfold a word over its top, which lifts nothing. To undo: any other place of the slider under the whole, and drop the fourfold.
       }
     }
   });
