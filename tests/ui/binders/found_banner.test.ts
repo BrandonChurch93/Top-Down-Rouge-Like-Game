@@ -8,7 +8,7 @@ import { byKey, count, named } from '../../../src/ui/bind';
 import { FADES, KEY, MOMENT, STAYS, bind, foundOf, momentOf, screens, shareAt } from '../../../src/ui/binders/found_banner';
 import { BINDERS } from '../../../src/ui/bound';
 import { nameOf, words } from '../../../src/ui/words';
-import { atTick, rideOn, uiWith } from './run_screens_helpers';
+import { atTick, fallen, fallingModules, rideOn, uiWith } from './run_screens_helpers';
 import { WINDOWS, boundBy, everyFile, inWindow, momentsOf, said, showing, wordFaults } from './screens3_helpers';
 
 const SCREEN = screens[0];
@@ -45,6 +45,13 @@ describe('the binder of the found-weapon banner', () => {
     paused.step([{ type: 'pause' }]);
     expect(paused.state.run.pause).not.toBeNull();
     expect(momentOf(paused.state, uiWith())).toBeNull();
+    // ROW O4138: the three clauses more of the plain HUD: the lending ride with ONE word of its run turned to what
+    // a ride of the rules holds there (the prompt over a fall; the end of a fall; its phase) shows no banner.
+    const fell = rideOn({}, fallingModules());
+    for (let step = 0; step < stays && fell.state.run.end === null; step += 1) fell.step([]);
+    expect(momentOf({ ...lent, run: { ...lent.run, overlay: fallen().state.run.overlay } }, uiWith())).toBeNull();
+    expect(momentOf({ ...lent, run: { ...lent.run, end: fell.state.run.end } }, uiWith())).toBeNull();
+    expect(momentOf({ ...lent, run: { ...lent.run, phase: fell.state.run.phase } }, uiWith())).toBeNull();
   });
 
   it('names the weapon lent and shows its picture, in every file, with the run\'s own HUD', () => {
