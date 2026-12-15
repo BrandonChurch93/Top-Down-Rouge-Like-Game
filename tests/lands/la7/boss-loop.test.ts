@@ -32,6 +32,14 @@
 //     ./giant-loop.test.ts holds it of the giants.
 //     PICK (LEAD-RULINGS.md l.93 names the hold, not how a test knows one): the cause of a held tick is
 //     read from the freezes the ride laid (statusLaid), not guessed from a late clock.
+//     ROW O3883 (Dec 14, 2026): those two bounds alone let a hold that stood no clock at all go by (a late
+//     clock was asked to be no sooner than its time, and it was not). So a recovery, a rest or an opening in
+//     which a freeze was LAID is held, besides, to be longer by no less than the ticks the boss stood under
+//     that freeze after the tick it was laid on, in that span (sureOf).
+//     PICK (LEAD-RULINGS.md l.93 says the freeze holds, not whether the tick it is laid on is a tick held):
+//     that tick is not counted as held for sure; the upper bound still counts it. A stretch that began before
+//     the span (in a tell or a strike, where l.93 has it hold nothing) is not counted for sure either. The
+//     entry and a wind-up are no rest, recovery or opening: of them the two old bounds stand alone.
 //
 // WHAT THE BOSS BUILDER HOLDS ALREADY (tests/sim/boss/bombardier*.test.ts, marksman*.test.ts,
 // warlord*.test.ts): each role's loop and each card on his own bed, the role and its signature handed in by
@@ -268,6 +276,21 @@ const RIDES = new Map<string, Ride>();
 /** The first tick of each stretch the boss stood held. */
 const heldFrom = (r: Ride): number[] => r.held.filter((t, i) => i === 0 || r.held[i - 1] !== t - 1);
 
+/**
+ * LR67, ROW O3883: the ticks the boss stood held FOR SURE in a rest, a recovery or an opening that runs from
+ * `from` and is over at `till`: of each stretch it stood under a freeze laid in that span (the stretch's first
+ * tick is no sooner than `from` and sooner than `till`), the ticks after its first that are sooner than `till`.
+ */
+const sureOf = (r: Ride, from: number, till: number): number => {
+  let first = -1;
+  let sure = 0;
+  for (const [i, t] of r.held.entries()) {
+    if (i === 0 || r.held[i - 1] !== t - 1) first = t;
+    else if (first >= from && first < till && t < till) sure += 1;
+  }
+  return sure;
+};
+
 describe(`the land's ${ROLES.join(', ')} by the data`, () => {
   it('the land holds each of the three in its plain and in its stronger form, and the kits name where the knight keeps', () => {
     for (const b of BOSSES) {
@@ -309,13 +332,17 @@ describe.each(BOSSES.flatMap((b) => {
   /** The opening of a loop. PICK (ENEMIES-bosses.md l.142 says the opening closes the loop, not which stretch said open it is): the first stretch said open that begins no sooner than the first tell of the loop's last attack. */
   const openingOf = (r: Ride, loop: Attack[]): { from: number; to: number } | undefined =>
     r.open.find((o) => o.from >= loop[N - 1]!.tells[0]!);
-  /** LR67: a clock due at a tick came on it, or, where the boss stood under a freeze in its span, no sooner and later by no more than the ticks so stood. */
-  const due = (r: Ride, got: number, from: number, at: number, what: string): void => {
+  /**
+   * LR67: a clock due at a tick came on it, or, where the boss stood under a freeze in its span, no sooner and later by no more than the ticks so stood.
+   * `till` (ROW O3883) is handed where the span is a rest, a recovery or an opening, the tick it is over: the clock is then later by no less than the ticks stood for sure.
+   */
+  const due = (r: Ride, got: number, from: number, at: number, what: string, till?: number): void => {
     const stood = r.held.filter((t) => t >= from - 1 && t <= got).length;
     if (stood === 0) expect(got, what).toBe(at);
     else {
       expect(got, `${what} (under a freeze for ${stood} ticks)`).toBeGreaterThanOrEqual(at);
       expect(got, `${what} (under a freeze for ${stood} ticks)`).toBeLessThanOrEqual(at + stood);
+      if (till !== undefined) expect(got, `${what} (under a freeze for ${stood} ticks, held for sure for ${sureOf(r, from, till)} of them)`).toBeGreaterThanOrEqual(at + sureOf(r, from, till));
     }
   };
 
@@ -387,7 +414,7 @@ describe.each(BOSSES.flatMap((b) => {
         const got = loop[j + 1]!.tells[0]!;
         const what = `loop ${i + 1}, the ${next.name} after the ${s.name} over at tick ${over}`;
         if (next.late) expect(got, `${what} (the role may walk in before it)`).toBeGreaterThanOrEqual(at);
-        else due(r, got, over - ticksOf(s.recoveryS), at, what);
+        else due(r, got, over - ticksOf(s.recoveryS), at, what, got - ticksOf(next.beforeS));
       }
     }
   });
@@ -409,8 +436,8 @@ describe.each(BOSSES.flatMap((b) => {
         due(r, o!.to, o!.from, o!.from + ticksOf(b.stunS) + OPENING, `loop ${i + 1}: the end of the opening after its own blast at tick ${struck}`);
       } else {
         const over = overAt(last, s);
-        due(r, o!.from, over - ticksOf(s.recoveryS), over, `loop ${i + 1}: the first tick of the opening`);
-        due(r, o!.to, o!.from, o!.from + OPENING, `loop ${i + 1}: the end of the opening begun at tick ${o!.from}`);
+        due(r, o!.from, over - ticksOf(s.recoveryS), over, `loop ${i + 1}: the first tick of the opening`, o!.from);
+        due(r, o!.to, o!.from, o!.from + OPENING, `loop ${i + 1}: the end of the opening begun at tick ${o!.from}`, o!.to);
       }
       const next = r.attacks[(i + 1) * N]!;
       expect(next.tells[0]!, `loop ${i + 2}: its first tell, from the opening's end at tick ${o!.to}`).toBe(o!.to + ticksOf(b.loop[0]!.beforeS));
