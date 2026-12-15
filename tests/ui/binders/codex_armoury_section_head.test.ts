@@ -221,4 +221,19 @@ describe('the Armoury: a section\'s chip stands the list at the section\'s head 
     expect(read).toBeGreaterThan(0);
     expect(lost.length, `${lost.length}: ${lost.slice(0, SHOWN).join(' | ')}`).toBe(0);
   }, READS_FILES_MS);
+
+  // ROW O4093: what the cases (1) to (6) pass by is counted. `stood` gives nothing in two ways: the window's family
+  // carries no file of the moment (no member of the set the head names), and no list is found on a page that
+  // composed (a member, which those cases let through with no fault).
+  it('(8) in every window, on every moment its family carries, the list that holds the tiles is found; and each of the four windows is stood', () => {
+    const lost: string[] = [];
+    const stoodIn = new Set<string>();
+    for (const window of WINDOWS) for (const moment of momentsOf(SCREEN)) {
+      if (inWindow(road, SCREEN, moment, window) === null) continue;
+      if (stood(window, moment) === null) lost.push(`${window} ${moment}`);
+      else stoodIn.add(window);
+    }
+    expect(lost.length, `${lost.length} pages composed with no list found: ${lost.slice(0, SHOWN).join(' | ')}`).toBe(0);
+    expect(WINDOWS.filter((window) => !stoodIn.has(window))).toEqual([]);
+  }, READS_FILES_MS);
 });
