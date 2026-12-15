@@ -60,6 +60,10 @@
 // of the four icons, and the clauses of pause.145 and restart_confirm.93 read the walked files alone: a file that
 // lost its last icon was passed by unseen. A last clause asks now that every carried Pause file of every window
 // and every confirm of the upright phone is among the walked files.
+// SINCE (row O3974, the sample mapper's own FIND 10; Dec 15, 2026): a reading counted as the run's own where the
+// run's words stand anywhere on the page, so one reading's word could stand in for another's (the gold and the kills
+// of a fresh run say the same). The clause of the readings asks now, too, that no reading shows the words its file
+// was composed with. Not held by it: a reading that shows neither the run's words nor its file's.
 //
 // No number of the game is typed: sizes, boxes and windows are read by name. No file of the kit's or of src is
 // touched by this file.
@@ -426,15 +430,24 @@ describe(`the look sample, ${LINES}: the icons of the Pause are the kit's own pi
   it('settings.174 (game-plan/LEAD-RULINGS.md LR398, the Settings opened from Pause lie over the frozen run): where the Settings opened from Pause lay the HUD under the dim, its readings are the run\'s own', () => {
     const read = roadWalked();
     const faults: string[] = [];
+    /** Row O3974: the readings whose file's own words the page shows; and those whose file's words are the run's (nothing to tell apart). */
+    const stale: string[] = [];
+    const alike: string[] = [];
     let told = 0;
     for (const t of read) {
       for (const r of t.readings) {
         told += 1;
         if (!r.shownRun) faults.push(`${t.window}, ${t.moment}: ${r.key} shows the file's "${r.file}", not the run's "${r.run}"`);
+        if (r.file === r.run) alike.push(`${t.window}, ${t.moment}: ${r.key}: the file's words are the run's, "${r.run}"`);
+        else if (r.shownFile) stale.push(`${t.window}, ${t.moment}: ${r.key}: the page shows the file's "${r.file}"`);
       }
     }
     expect(told).toBeGreaterThan(0);
     expect(faults).toEqual([]);
+    // The premise of the ask below (row O3974): the file's words of every reading told are other than the run's.
+    expect(alike).toEqual([]);
+    // THE ASK (row O3974): no reading shows the words its file was composed with.
+    expect(stale).toEqual([]);
   }, WALK_MS);
 
   it('the kit\'s rule of a picture drawn soft: none of the four is drawn larger than it is cut in a judged window', () => {
