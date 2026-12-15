@@ -326,14 +326,19 @@ describe('the binder of the lessons', () => {
     }
   }, CARRIED_FILES_LIMIT_MS);
   it('shows the run\'s own readings round the lesson', () => {
+    // ROW O4178 (the keeper's; sweep sheet 048, a wanting guard): a file with no such reading, or with none that
+    // bears a text key, leaves the loop early; were that so of every file this case would ask nothing.
+    let compared = 0;
     for (const { moment, file } of files) {
       const make = stateOf[moment];
       if (make === undefined) continue;
       const state = make();
       const health = named(boundBy(bind, SCREEN, file, state), 'health');
       if (health === null || health.text_key === undefined) continue;
+      compared += 1;
       expect(words(health.text_key, health.vars)).toBe(words('run.hud.health', healthVars(state.rider)));
     }
+    expect(compared, 'the files a reading was compared in').toBeGreaterThan(0);
   }, CARRIED_FILES_LIMIT_MS);
   it('leaves a moment opened with no run as its file has it', () => {
     for (const { file } of files) expect(boundBy(bind, SCREEN, file, null)).toEqual(ruled(file.elements));
