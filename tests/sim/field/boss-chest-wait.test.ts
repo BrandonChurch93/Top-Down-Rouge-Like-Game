@@ -75,7 +75,7 @@ function touchedAt(f: Fixture, id: number): number {
 
 describe('a boss\'s chest is not taken before it is shown (the lead\'s sc173; ENEMIES-bosses.md l.223, l.231)', () => {
   it('the wait is of the plan\'s death: more than the hitstop, less than the hitstop and the whole fall', () => {
-    expect(WAIT).toBeGreaterThan(ticksOf(settingNumber('boss_death_hitstop_s')));
+    expect(bossChestWaitTicks()).toBeGreaterThan(ticksOf(settingNumber('boss_death_hitstop_s')) + ONCE);
     expect(WAIT).toBeLessThanOrEqual(ticksOf(settingNumber('boss_death_hitstop_s')) + ticksOf(settingNumber('boss_death_fall_s')));
   });
 
