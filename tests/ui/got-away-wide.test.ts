@@ -90,6 +90,8 @@ const laid: Laid[] = [];
 /** By window: of every carried plate, the room between a stud's end and the words' room; of every carried plate of one line narrower than its bar, half of what the words' room is wider than the sample. */
 const carried = new Map<string, { near: number[]; clear: number[] }>();
 let files = 0;
+/** The carried files that name the plate and a part of its bar and whose plate the finder below does not know, each by its name (row O4210). */
+const unread: string[] = [];
 
 type Boxed = LayoutElement & { box: [number, number, number, number] };
 const boxed = (el: LayoutElement): el is Boxed => el.box !== undefined && el.hidden !== true;
@@ -134,7 +136,10 @@ beforeAll(async () => {
       if (!Object.keys(NOTICES).some((part) => text.includes(`"${part}"`))) continue;
       const file = JSON.parse(text) as LayoutFile;
       const parts = partsOf(file);
-      if (parts === null) continue;
+      if (parts === null) {
+        if (Object.entries(NOTICES).some(([part, bar]) => text.includes(`"${part}"`) && text.includes(`"${bar}`))) unread.push(`${screen}/${name}`);
+        continue;
+      }
       files += 1;
       const { plate, word, studs, bar } = parts;
       const key = word.text_key!;
@@ -223,6 +228,8 @@ const oneWide = (l: Laid): number => (CLEAR[PART]?.[l.shape] === undefined ? Num
 describe('the got-away notice and its plate: the plate runs with the sentence, and a sentence too wide for the bar stands on the lines it needs', () => {
   it('the tables are the carry\'s: by window the least clear room a carried plate of one line keeps at each end of its sample, and the nearest a carried stud stands to its words', () => {
     expect(files).toBeGreaterThan(0);
+    // A GUARD (row O4210): no carried file that lays the notice's plate over its bar is left unread. A file the finder did not know was passed over in silence, and the lines below would pass on the others.
+    expect(unread, 'the carried files of the plate over its bar that the finder does not know').toEqual([]);
     const floor = (n: number): number => Math.floor(n * TENTHS + SUM_PX) / TENTHS;
     const clear = Object.fromEntries([...carried].filter(([, of]) => of.clear.length > 0).sort(([a], [b]) => a.localeCompare(b)).map(([shape, of]) => [shape, floor(Math.min(...of.clear))]));
     const near = Object.fromEntries([...carried].sort(([a], [b]) => a.localeCompare(b)).map(([shape, of]) => [shape, floor(Math.min(...of.near))]));
