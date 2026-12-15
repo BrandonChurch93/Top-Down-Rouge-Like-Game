@@ -47,6 +47,12 @@ const BEHIND = 0.5;
 const FIRST = 0.25;
 /** and one past the first stride's end by this share of the radius. No value of the game. */
 const PAST = 0.25;
+/** The test's own, of the prop laid by hand in the last describe: its hit points, which nothing reads here (the
+ *  field is a stub that answers every strike), and its size, none, so that the prop is a point and the premise
+ *  reads the hatchet's radius alone. Neither is a value of the game (the builder lays his prop so,
+ *  cinder_hatchets_clauses.test.ts l.468). */
+const PROP_HP = 1;
+const PROP_SIZE = 0;
 
 describe('the Cinder Hatchets, the sweep of LOT SG: a volley leaves from where the knight is (cinder_hatchets.ts l.53)', () => {
   it('the knight riding: on the tick the volley leaves, each hatchet\'s stretch begins at his place of that tick', () => {
@@ -131,7 +137,7 @@ describe('the Cinder Hatchets, the sweep of LOT SG: a prop anywhere in a hatchet
     expect(Math.hypot(stride * cos(half) + back, stride * sin(half))).toBeGreaterThan(radius);
     const at = fx.state.rider.pos;
     const id = fx.state.nextId.prop++;
-    fx.state.field.props.push({ id, pos: { x: at.x - cos(facing) * back, y: at.y - sin(facing) * back }, kind: 'standard', hp: 1, radius: 0 });
+    fx.state.field.props.push({ id, pos: { x: at.x - cos(facing) * back, y: at.y - sin(facing) * back }, kind: 'standard', hp: PROP_HP, radius: PROP_SIZE });
     run(fx, fx.ctx.ticks(windup) + THROW);
     expect(given).toContain(id);
   });
