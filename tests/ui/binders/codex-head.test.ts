@@ -123,6 +123,8 @@ interface Seen {
   tight: string[]; aired: number;
   /** A seal not drawn where the tabs at their floor held, or the file's own gold; a head that is not laid as the pick has it where the seal is gone, or is not the file's where it is drawn. */
   sealEarly: string[]; head: string[];
+  /** ROW O4181 (the keeper's; sweep sheet 052, four wanting guards): what four clauses stand on. The composed words found that say the gold, and that say a label; the files whose own gold was laid back as their sample, and those of them that bear a seal. Were one none, its clause would ask nothing. */
+  goldWords: number; labelWords: number; sampled: number; sealed: number;
 }
 const seen: Partial<Record<Screen, Seen>> = {};
 /** Every carried file of a tab, bound with a purse of each count of digits: read once a tab. */
@@ -130,7 +132,7 @@ function walk(screen: Screen): Seen {
   const done = seen[screen];
   if (done !== undefined) return done;
   const { bind, view } = LAY[screen];
-  const out: Seen = { files: 0, shared: 0, laid: 0, families: new Set(), narrowPurse: [], narrowTab: [], meets: [], underFloor: [], uneven: [], gaps: [], begins: [], movedAlone: [], movedSample: [], gave: {}, unsealed: {}, shared_: {}, onStuds: [], cleared: 0, tight: [], aired: 0, sealEarly: [], head: [] };
+  const out: Seen = { files: 0, shared: 0, laid: 0, families: new Set(), narrowPurse: [], narrowTab: [], meets: [], underFloor: [], uneven: [], gaps: [], begins: [], movedAlone: [], movedSample: [], gave: {}, unsealed: {}, shared_: {}, onStuds: [], cleared: 0, tight: [], aired: 0, sealEarly: [], head: [], goldWords: 0, labelWords: 0, sampled: 0, sealed: 0 };
   for (const of of carried(screen)) {
     const file = of.file;
     const [purse0, row0] = [purseOf(file.elements), rowOf(file.elements)];
@@ -146,6 +148,9 @@ function walk(screen: Screen): Seen {
       const elements = structuredClone(file.elements);
       bind(elements, contextOf(screen, of, elements, view(Number(purse0.text!.replace(/\D/g, '')))));
       const laid = purseOf(elements);
+      const sample = laid !== null && laid.text === purse0.text;
+      if (sample) out.sampled += 1;
+      if (sample && sealOf(file.elements) !== null) out.sealed += 1;
       if (laid !== null && laid.text === purse0.text && JSON.stringify(rowOf(elements)) !== JSON.stringify(row0)) out.movedSample.push(`${screen}/${of.name}`);
       if (laid !== null && laid.text === purse0.text && sealOf(file.elements) !== null && sealOf(elements)?.hidden === true) out.sealEarly.push(`${screen}/${of.name}: the file's own gold`);
     }
@@ -164,6 +169,7 @@ function walk(screen: Screen): Seen {
       out.families.add(of.family);
       const at = `${screen}/${of.name}: ${count(gold)}`;
       for (const item of wordsOf(file, elements, count(gold), true)) {
+        out.goldWords += 1;
         const { room, need } = fitOf(item, purse0.style);
         if (over(need, room)) out.narrowPurse.push(`${at}: ${need.toFixed(1)} px of gold in ${room.toFixed(1)} px`);
       }
@@ -228,6 +234,7 @@ function walk(screen: Screen): Seen {
         if (airOf(tab) !== null) out.aired += 1;
         if (clear !== null && beside[i]! < clear - HALF - NEAR) out.onStuds.push(`${at}: ${tab.name} keeps ${beside[i]!.toFixed(2)} beside its label, its plate is clear from ${clear.toFixed(2)}`);
         for (const item of wordsOf(file, elements, said(tab), false)) {
+          out.labelWords += 1;
           const { room, need } = fitOf(item, tab.style);
           if (over(need, room)) out.narrowTab.push(`${at}: ${tab.name}: ${need.toFixed(1)} px of label in ${room.toFixed(1)} px`);
         }
@@ -254,6 +261,7 @@ describe('the Codex\'s head: the purse as wide as its gold, the tabs beside it g
   }, RIDES_LOOP_MS);
   for (const screen of SCREENS) {
     it(`${screen}: a purse of one digit up to the most a wallet keeps is drawn at the size of its row`, () => {
+      expect(walk(screen).goldWords, 'the composed words found that say the gold').toBeGreaterThan(0);
       expect(walk(screen).narrowPurse).toEqual([]);
     }, RIDES_LOOP_MS);
     it(`${screen}: the pill stands on no tab, and no nearer the last tab than the file's tabs stand to each other, or than its share of that where the rooms of the line are narrowed`, () => {
@@ -261,6 +269,7 @@ describe('the Codex\'s head: the purse as wide as its gold, the tabs beside it g
     }, RIDES_LOOP_MS);
     it(`${screen}: every tab's label is drawn at its size on one line, never nearer its plate's edge than the rules' floor`, () => {
       const { narrowTab, underFloor } = walk(screen);
+      expect(walk(screen).labelWords, 'the composed words found that say a label').toBeGreaterThan(0);
       expect(narrowTab).toEqual([]);
       expect(underFloor).toEqual([]);
     }, RIDES_LOOP_MS);
@@ -276,6 +285,7 @@ describe('the Codex\'s head: the purse as wide as its gold, the tabs beside it g
     }, RIDES_LOOP_MS);
     it(`${screen}: the head's seal is not drawn only where the tabs with their air do not make the room; the plate then ends earlier by the seal and its room, the title in the middle of its own`, () => {
       const { sealEarly, head } = walk(screen);
+      expect(walk(screen).sealed, 'the files laid back with their own gold that bear a seal').toBeGreaterThan(0);
       expect(sealEarly).toEqual([]);
       expect(head).toEqual([]);
     }, RIDES_LOOP_MS);
@@ -287,6 +297,7 @@ describe('the Codex\'s head: the purse as wide as its gold, the tabs beside it g
     }, RIDES_LOOP_MS);
     it(`${screen}: the row is the file's own with the file's own gold, and whatever the gold where it shares no line with the purse`, () => {
       const { movedSample, movedAlone } = walk(screen);
+      expect(walk(screen).sampled, 'the files whose own gold was laid back as their sample').toBeGreaterThan(0);
       expect(movedSample).toEqual([]);
       expect(movedAlone).toEqual([]);
     }, RIDES_LOOP_MS);
