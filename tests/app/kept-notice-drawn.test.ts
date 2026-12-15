@@ -84,6 +84,7 @@ const platePart = (core: Core, scale: number): string => {
 function restarted(window: string, scale: number, gold: boolean): { core: Core; bank: number; confirm: string[] } {
   const core = makeCore(window, undefined, gold ? withGold : quietField);
   core.setTextSize(pctOf(scale));
+  expect(core.store.textSizePct(), 'the Text size the core holds is the one handed in').toBe(pctOf(scale)); // row O4172: the premise of every line below
   core.act('menu.title.ride');
   core.step();
   if (gold) expect(core.state()!.gold.collected, 'the ride holds gold').toBeGreaterThan(NOTHING);
