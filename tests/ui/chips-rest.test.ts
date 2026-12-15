@@ -16,7 +16,8 @@
 //   4. a made-up row whose gaps cannot give it is left as it is;
 //   5. a made-up row whose words have no measure rests with a chip cut by the edge, by the least move, and no more;
 //   6. in every carried file of the Codex's two screens, bound by the screen's binder: a row of chips that pans
-//      rests with a chip cut through its word, or no move of its gaps gives it and it stands as carried;
+//      rests with a chip cut through its word, or neither a move of its gaps nor a drawing gives it and it
+//      stands as carried; and every carried row that pans comes back from its binder panning;
 //   7. and in every one of them a chip is cut by the window's far edge;
 //   8. (row O2928) a made-up row that no move of its gaps brings to rest so is DRAWN CLOSER OR WIDER: every gap,
 //      and the room of every plate at each side of its word, by one whole number of units, the least that gives
@@ -180,13 +181,15 @@ describe('a row of chips that pans rests with a chip cut by the fade through its
     expect(cut.row).toEqual(stood);
   }, CHIPS_REST_MS);
 
-  it('6. in every carried file of the Codex\'s two screens, bound: a row of chips that pans rests with a chip cut through its word, or no move of its gaps gives it and it stands as carried', () => {
+  it('6. in every carried file of the Codex\'s two screens, bound: a row of chips that pans rests with a chip cut through its word, or neither a move of its gaps nor a drawing gives it and it stands as carried; and every carried row that pans comes back panning', () => {
     const wrong: string[] = [];
     const left = new Set<string>();
+    const parted: string[] = [];
     let rows = NONE;
     for (const [screen, bind] of SCREENS) {
       for (const f of everyFile(screen)) {
         const carried = [...each(f.file.elements)].filter(pans);
+        const before = rows;
         for (const el of each(boundBy(bind, screen, f.file))) {
           if (!pans(el)) continue;
           rows += ONE;
@@ -194,12 +197,15 @@ describe('a row of chips that pans rests with a chip cut by the fade through its
           const as = carried.find((c) => c.name === el.name)!;
           const could = moves(as).filter((d) => through(moved(as, d), f.file).length > NONE);
           if (could.length > NONE || gapsOf(el).join() !== gapsOf(as).join()) wrong.push(`${screen} ${f.moment} ${f.family}${f.size} "${el.name}": no chip cut through its word; a move of ${could.join(' or ')} would do it`);
+          else if (drawings(as, f.file).some((u) => through(drawn(as, u), f.file).length > NONE)) wrong.push(`${screen} ${f.moment} ${f.family}${f.size} "${el.name}": left as carried where a drawing of the row gives a chip cut through its word`);
           else left.add(`${screen} ${f.family}${f.size}`);
         }
+        if (rows - before !== carried.length) parted.push(`${screen} ${f.moment} ${f.family}${f.size}: ${carried.length} carried, ${rows - before} bound`);
       }
     }
     console.log(`chips-rest: ${rows} rows of chips that pan in the carried files of the Codex, bound; ${wrong.length} rest with no chip cut through its word where a move of the gaps gives one; left as carried, no move giving it: ${[...left].sort().join(', ') || 'none'}`);
     expect(rows).toBeGreaterThan(NONE);
+    expect(parted, 'every carried row that pans comes back panning: the files where the two part').toEqual([]);
     expect(wrong).toEqual([]);
   }, CHIPS_REST_MS);
 
