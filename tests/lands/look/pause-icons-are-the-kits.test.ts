@@ -20,8 +20,21 @@
 //   1. NO PLACEHOLDER: each of the four is a row of the committed register whose picture is carried, of the
 //      size the row says; so the composer is told it is cut and lays no stand-in face for it.
 //   2. THE LINES: where the stand-in list said a placeholder stood, the game composes the kit's picture: the
-//      three action icons in every Pause file of the windows whose actions carry icons, the lord's mark in
-//      every Pause file of every window, the restart icon on the confirm of the upright phone.
+//      three action icons in every Pause file of the windows whose actions carry icons that bears no banner of
+//      the save, the lord's mark in every Pause file of every window, the restart icon on the confirm of the
+//      upright phone.
+//      A CLAUSE TURNED (row O4118, under the lead's pr238). BEFORE, it asked the three of EVERY Pause file of
+//      those windows: so it stood while every such file was a calm one. Under a banner of the save (a part
+//      `banner.save` in the file) the room is shorter, and the planning's own order for a short room
+//      (research/round7/compose/screens/pause.py at main, l.404 to l.409 and l.524 to l.536, with the lead's
+//      ruling of Dec 1, 2026, 9:12 PM MT, point 1, as that file quotes it) lets the four actions "lose their
+//      icons"; the stand-in list's own words are "where the actions carry icons". NOW it asks: the three stand
+//      ALL OR NONE in a file; a file with no banner lays all three; a file that lays none is under the banner,
+//      and each of its three actions still stands with its word and names no picture at all (so no stand-in
+//      face); and in each of the three windows some file lays all three. Its teeth are shown by made cases in
+//      a clause of their own. NOT HELD: the order of that ruling (the head's rule gives FIRST, before the four
+//      lose their icons) is not asked of a file that lays none; and whether Brandon wants the Pause under a
+//      banner to give its icons up.
 //   3. settings.174 ("The HUD's lord mark under the dim"): MEASURED ON THE APP'S OWN ROAD (a ride, the Pause, its
 //      Settings, every tab of the rail, composed as the page composes them: tests/app/helpers.ts). The sample's
 //      word "from Pause the Settings draws no HUD" holds of every tab but one: the Save group has a moment
@@ -54,7 +67,7 @@ import { iconWidth } from '../../../src/ui/beside';
 import { bindHud, each } from '../../../src/ui/bind';
 import { compose } from '../../../src/ui/compose';
 import { COMMITTED, lay, REGISTER_FILE, wellOf, type KitRegister, type Piece } from '../../../src/ui/kit-register';
-import type { LayoutFile } from '../../../src/ui/layouts';
+import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { FAMILIES, layoutWindow, referenceInsets, referenceSize } from '../../../src/ui/window-rule';
 import type { Family, Rect } from '../../../src/ui/window-rule';
 import { nameOf, words } from '../../../src/ui/words';
@@ -77,6 +90,8 @@ const ICONS = [...ACTIONS, LORD];
 /** The screens the lines name, by their folders (the Settings are met on the app's road, not by their folder). */
 const PAUSE = 'pause';
 const CONFIRM = 'restart_confirm';
+/** The banner of the save, by the name of its part in a layout. */
+const BANNER = 'banner.save';
 /** The window whose Pause carries no icons on its actions and whose confirm carries one (the stand-in list's own words: "where the actions carry icons (computer, iPad, sideways phone)"; "the upright phone"). */
 const UPRIGHT: Family = 'upright_phone';
 /** A picture drawn px for px. */
@@ -171,10 +186,9 @@ function scaleOf(register: KitRegister, piece: Piece, rect: Rect): number | null
   return drawn.width / row.size[0];
 }
 
-function walk(): Walk {
+function walk(all: Held[] = screenFolders().flatMap((folder) => layoutsOf(folder))): Walk {
   const register: KitRegister = COMMITTED;
   const out: Walk = { places: [], files: [], lost: [] };
-  const all: Held[] = screenFolders().flatMap((folder) => layoutsOf(folder));
   for (const held of all) {
     const text = JSON.stringify(held.file);
     if (!ICONS.some((icon) => text.includes(`"${icon}"`))) continue;
@@ -214,6 +228,72 @@ describe(`the look sample, ${LINES}: the icons of the Pause are the kit's own pi
   const span = (ns: number[], places = 3): string => { const [lo, hi] = [Math.min(...ns), Math.max(...ns)]; return fix(lo, places) === fix(hi, places) ? fix(lo, places) : `${fix(lo, places)} to ${fix(hi, places)}`; };
   const filesOf = (read: Walk, screen: string, family: Family): Held[] => read.files.filter((h) => h.screen === screen && h.file.shape === family);
   const laidIn = (read: Walk, held: Held, icon: string, ride = true): number => read.places.filter((p) => p.screen === held.screen && p.file === held.name && p.icon === icon && p.ride === ride).length;
+  /** Every element of a file, the children with them. */
+  const elementsOf = (file: LayoutFile): LayoutElement[] => {
+    const out: LayoutElement[] = [];
+    const into = (els: LayoutElement[]): void => { for (const el of els) { out.push(el); into(el.children ?? []); } };
+    into(file.elements);
+    return out;
+  };
+  /** The elements of a file that are shown: none hidden itself, none under a hidden parent. */
+  const shownOf = (file: LayoutFile): LayoutElement[] => {
+    const out: LayoutElement[] = [];
+    const into = (els: LayoutElement[]): void => { for (const el of els) { if (el.hidden === true) continue; out.push(el); into(el.children ?? []); } };
+    into(file.elements);
+    return out;
+  };
+  /** Whether a file bears the banner of the save, shown. */
+  const underBanner = (held: Held): boolean => shownOf(held.file).some((el) => el.part === BANNER);
+  /** An action by its own two names in a file: the part it is drawn with and the key of its word. */
+  const actionOf = (el: LayoutElement): string => `${el.part ?? 'no part'} with the word ${el.text_key ?? 'none'}`;
+  /** The action each of the three icons stands on, read off the files that bear it (no name of a word is typed here). */
+  const actionsOf = (files: Held[]): Map<string, Set<string>> => {
+    const out = new Map<string, Set<string>>(ACTIONS.map((icon) => [icon, new Set<string>()]));
+    for (const held of files) for (const el of elementsOf(held.file)) if (el.icon !== undefined && el.text_key !== undefined) out.get(el.icon)?.add(actionOf(el));
+    return out;
+  };
+  /**
+   * What pause.142 to pause.145 hold of the Pause files of a walk (the turned clause, row O4118): the faults, the
+   * files seen, and by window how many files lay all three. A window with no file in the walk is passed over here.
+   */
+  const pauseFaults = (read: Walk): { faults: string[]; seen: number; whole: Map<Family, number> } => {
+    const faults: string[] = [];
+    const whole = new Map<Family, number>();
+    let seen = 0;
+    for (const family of FAMILIES) {
+      const files = filesOf(read, PAUSE, family);
+      if (files.length === 0) continue;
+      const known = actionsOf(files);
+      let all = 0;
+      for (const held of files) {
+        seen += 1;
+        if (laidIn(read, held, LORD) === 0) faults.push(`${family} ${held.name}: no ${LORD}`);
+        if (family === UPRIGHT) continue;
+        const laid = ACTIONS.filter((icon) => laidIn(read, held, icon) > 0);
+        if (laid.length === ACTIONS.length) { all += 1; continue; }
+        if (laid.length > 0) {
+          for (const icon of ACTIONS) if (!laid.includes(icon)) faults.push(`${family} ${held.name}: no ${icon}, while ${laid.join(', ')} stand (all or none)`);
+          continue;
+        }
+        if (!underBanner(held)) {
+          for (const icon of ACTIONS) faults.push(`${family} ${held.name}: no ${icon}, and no ${BANNER}`);
+          continue;
+        }
+        const shown = shownOf(held.file);
+        for (const icon of ACTIONS) {
+          const names = known.get(icon) ?? new Set<string>();
+          const stand = shown.filter((el) => names.has(actionOf(el)));
+          if (stand.length === 0) faults.push(`${family} ${held.name}: under ${BANNER} the action of ${icon} does not stand (${[...names].join('; ') || 'no file of the window bears that icon'})`);
+          for (const el of stand) if (el.icon !== undefined) faults.push(`${family} ${held.name}: under ${BANNER} the action of ${icon} names ${el.icon} and none is laid`);
+        }
+      }
+      if (family !== UPRIGHT) {
+        whole.set(family, all);
+        if (all === 0) faults.push(`${family}: no Pause file lays the three`);
+      }
+    }
+    return { faults, seen, whole };
+  };
 
   it('prints, by screen, window and icon: the places, how high each is drawn and its scale against its cut, over a ride and as the composing tool laid it', () => {
     const read = walked();
@@ -245,22 +325,64 @@ describe(`the look sample, ${LINES}: the icons of the Pause are the kit's own pi
     }
   }, WALK_MS);
 
-  it('pause.142 to pause.144: every Pause file of a window whose actions carry icons lays the three, each beside its word; pause.145: every Pause file of every window lays the lord\'s mark', () => {
+  it('pause.142 to pause.144: in a window whose actions carry icons a Pause file lays the three or none; none only under a banner of the save, where each action still stands with its word and names no picture; pause.145: every Pause file of every window lays the lord\'s mark', () => {
     const read = walked();
-    const faults: string[] = [];
-    let seen = 0;
-    for (const family of FAMILIES) {
-      const files = filesOf(read, PAUSE, family);
-      expect(files.length, `${family}: Pause files that name an icon`).toBeGreaterThan(0);
-      for (const held of files) {
-        seen += 1;
-        if (laidIn(read, held, LORD) === 0) faults.push(`${family} ${held.name}: no ${LORD}`);
-        if (family === UPRIGHT) continue;
-        for (const icon of ACTIONS) if (laidIn(read, held, icon) === 0) faults.push(`${family} ${held.name}: no ${icon}`);
+    for (const family of FAMILIES) expect(filesOf(read, PAUSE, family).length, `${family}: Pause files that name an icon`).toBeGreaterThan(0);
+    const held = pauseFaults(read);
+    expect(held.seen).toBeGreaterThan(0);
+    expect(held.faults).toEqual([]);
+  }, WALK_MS);
+
+  it('the teeth of the turned clause (row O4118), by made files composed as the stored ones are: an icon struck, all three struck with no banner, the lord\'s mark struck, an action taken from under the banner', () => {
+    const stored = walked();
+    /** A stored file made anew in memory under a name of its own, with a turn of its elements; nothing is written. */
+    const remade = (from: Held, how: string, turn: (els: LayoutElement[]) => void): Held => {
+      const file = structuredClone(from.file);
+      turn(elementsOf(file));
+      return { screen: from.screen, name: `${from.name} (made: ${how})`, file };
+    };
+    const strike = (icons: string[]) => (els: LayoutElement[]): void => {
+      for (const el of els) {
+        if (el.icon !== undefined && icons.includes(el.icon)) { delete el.icon; delete el.icon_h; }
+        if (el.part !== undefined && icons.includes(el.part)) el.hidden = true;
       }
+    };
+    let calms = 0;
+    let bares = 0;
+    for (const family of FAMILIES) {
+      if (family === UPRIGHT) continue;
+      const files = filesOf(stored, PAUSE, family);
+      const none = (h: Held): boolean => ACTIONS.every((icon) => laidIn(stored, h, icon) === 0);
+      const three = (h: Held): boolean => ACTIONS.every((icon) => laidIn(stored, h, icon) > 0);
+      const calm = files.find((h) => !underBanner(h) && three(h));
+      expect(calm, `${family}: a Pause file with no banner that lays the three`).toBeDefined();
+      if (calm === undefined) continue;
+      calms += 1;
+      const judged = (file: Held): string[] => pauseFaults(walk([calm, file])).faults;
+      // The premise: the calm file beside itself under another name is sound.
+      expect(judged(remade(calm, 'as it lies', () => undefined)), `${family}: the calm file as it lies`).toEqual([]);
+      // One icon struck: all or none.
+      const one = remade(calm, `no ${RESTART}`, strike([RESTART]));
+      expect(judged(one), `${family}: one icon struck`).toEqual([`${family} ${one.name}: no ${RESTART}, while ${RESUME}, ${QUIT} stand (all or none)`]);
+      // All three struck where no banner stands.
+      const bald = remade(calm, 'no action icon', strike(ACTIONS));
+      expect(judged(bald), `${family}: all three struck, no banner`).toEqual(ACTIONS.map((icon) => `${family} ${bald.name}: no ${icon}, and no ${BANNER}`));
+      // The lord's mark struck.
+      const unmarked = remade(calm, `no ${LORD}`, strike([LORD]));
+      expect(judged(unmarked), `${family}: the lord's mark struck`).toEqual([`${family} ${unmarked.name}: no ${LORD}`]);
+      // Under the banner, where the window holds a file that lays none: sound as it lies; red where an action is taken away.
+      const bare = files.find((h) => underBanner(h) && none(h));
+      if (bare === undefined) continue;
+      bares += 1;
+      expect(judged(remade(bare, 'as it lies', () => undefined)), `${family}: the file under the banner as it lies`).toEqual([]);
+      const action = [...(actionsOf([calm]).get(RESTART) ?? [])];
+      expect(action.length, `${family}: the action the ${RESTART} stands on in the calm file`).toBe(1);
+      const short = remade(bare, 'the restart taken away', (els) => { for (const el of els) if (actionOf(el) === action[0]) el.hidden = true; });
+      expect(judged(short), `${family}: an action taken from under the banner`).toEqual([`${family} ${short.name}: under ${BANNER} the action of ${RESTART} does not stand (${action[0]})`]);
     }
-    expect(seen).toBeGreaterThan(0);
-    expect(faults).toEqual([]);
+    // No vacuous pass: a calm file in each of the three windows, and a file under the banner that lays none in one at least.
+    expect(calms).toBe(FAMILIES.filter((family) => family !== UPRIGHT).length);
+    expect(bares).toBeGreaterThan(0);
   }, WALK_MS);
 
   it('restart_confirm.93: every confirm of the upright phone lays the restart icon', () => {
