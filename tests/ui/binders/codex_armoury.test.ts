@@ -119,6 +119,8 @@ describe('the binder of the Armoury', () => {
   it('the detail names its recipes from the data: the weapon, its relic and its evolved form; a fusion\'s two parents', () => {
     let evolves = 0;
     let fuses = 0;
+    // ROW O4092: the lines that name an evolved form are counted, so that the form is not asked of nothing.
+    let forms = 0;
     for (const { file } of files) {
       for (const el of each(laid(file.elements, viewIn(file.elements)))) {
         const evolve = /^evolve (\w+) line (\d)$/.exec(el.name);
@@ -127,6 +129,7 @@ describe('the binder of the Armoury', () => {
           evolves += 1;
         }
         if (evolve !== null && el.name_id !== undefined) expect(el.name_id).toBe(evolvedOf(evolve[1]!));
+        if (evolve !== null && el.name_id !== undefined) forms += 1;
         const fuse = /^fuse (\w+) line (\d)$/.exec(el.name);
         if (fuse !== null && el.text_key === 'menu.codex.recipe_fuse') {
           const [x, y] = fusions[fuse[1]!]!.parents;
@@ -137,9 +140,12 @@ describe('the binder of the Armoury', () => {
     }
     expect(evolves).toBeGreaterThan(0);
     expect(fuses).toBeGreaterThan(0);
+    expect(forms).toBeGreaterThan(0);
   });
 
   it('a reveal opens the weapon\'s tile and moves the next to find on; a recipe made opens its tile and names the fusion in the detail', () => {
+    // ROW O4092: the recipes taken back and the dark fusions made are counted, so that neither is asked of nothing.
+    let [takenBack, darkNamed] = [0, 0];
     for (const { file } of files) {
       const view = viewIn(file.elements);
       const next = nextToFind(view)!;
@@ -163,6 +169,7 @@ describe('the binder of the Armoury', () => {
         const less = { ...view, made: view.made.filter((m) => m !== id) };
         // The file's own chosen entry too (row O3267): it stands as an entry not met, its detail the dark form (codex_armoury_unmet.test.ts).
         expect(tilesOf(laid(file.elements, less)).find((t) => t.id === id)!.tile.name).toBe(`tile not met ${id}`);
+        takenBack += 1;
       }
       // A dark fusion of the detail, once made, is named with its recipe.
       const dark = [...each(elements)].find((el) => /^fuse \w+ line 1$/.test(el.name) && el.name_id === undefined);
@@ -174,8 +181,11 @@ describe('the binder of the Armoury', () => {
         expect(said(named(made, `fuse ${fusion} line 2`)!)).toBe(words('menu.codex.recipe_fuse', { weapon_a: nameOf(x!), weapon_b: nameOf(y!) }));
         expect(isDark(named(made, `tile fuse ${fusion} link 3`)!)).toBe(false);
         expect(isDark(tilesOf(made).find((t) => t.id === fusion)!.tile)).toBe(false);
+        darkNamed += 1;
       }
     }
+    expect(takenBack).toBeGreaterThan(0);
+    expect(darkNamed).toBeGreaterThan(0);
   });
 
   it('the notice of a revealed weapon shows while it is not bought; the entry not met stands as its dark form, with no notice (row O3267)', () => {
