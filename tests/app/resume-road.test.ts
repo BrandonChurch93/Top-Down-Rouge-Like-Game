@@ -27,7 +27,7 @@ import type { Core } from '../../src/app/core';
 import { createSaves, memoryDoor, readSaveRules } from '../../src/app/save/index';
 import type { SaveRules, Saves } from '../../src/app/save/index';
 import { settingNumbers } from '../../src/data/index';
-import { hashState } from '../../src/sim/index';
+import { hashState, resumeRide } from '../../src/sim/index';
 import type { Modules, RunStart, State } from '../../src/sim/index';
 import type { Moves } from '../../src/sound/count';
 import { SoundSession } from '../../src/sound/session';
@@ -116,6 +116,38 @@ function offered(saves: Saves): State {
   if (run.kind !== 'ready') throw new Error(`No ride is offered that can be taken up: ${run.kind}.`);
   return run.state;
 }
+/**
+ * A ride taken up FROM THE STORE is the store's state as the rules' own door of a take-up lays it (row O158;
+ * src/sim/loop/sim.ts `resumeRide`: "FOR WHOM: the app, for a take-up from the store alone."; exact-rules l.125,
+ * H4, orders the field laid anew there): the door called here on a copy, with the modules the page rides with;
+ * the store's state itself is not handed to it. It is not the store's state to the letter any more: the door
+ * lays anew what `named` leaves out. What the plan names as kept is asked beside it, to the letter (`named`).
+ */
+const takenUp = (kept: State): State => resumeRide(structuredClone(kept), withGold()).state;
+/**
+ * What a take-up keeps to the letter, each at its own place of the state (game-plan/GAME-PLAN-exact-rules.md
+ * l.125, H4: "Resume restores the saved wave clock, health, build, position, facing, XP and gold"; "Preserve
+ * depleted revive charges"; J23's spent charge). LEFT OUT, and nothing else of the build: the two bags of
+ * the weapons module, which the rules' door of a take-up lays anew: the `own` of each weapon's slot
+ * (src/sim/contract/types.ts, `Slot`: "The weapons module's own timers and counters for this slot.") and
+ * the build's `own` (the same file, `Build`: "the weapons' own bag that is no slot's"). Measured on Dec 14,
+ * 2026: on the quiet field four places of the first weapon's slot (startAt, side, circle, faced); on this
+ * file's page one key of the build's bag, shapeIds. The hash asked beside this holds both bags.
+ */
+const named = (state: State) => ({
+  clock: state.clock,
+  health: [state.rider.hp, state.rider.maxHp],
+  build: {
+    weapons: state.build.weapons.map((slot) => ({ item: slot.item, rank: slot.rank, form: slot.form, since: slot.since })),
+    relics: state.build.relics, banished: state.build.banished, closed: state.build.closed, mutation: state.build.mutation, derived: state.build.derived,
+  },
+  position: state.rider.pos,
+  facing: state.rider.facing,
+  xp: state.xp,
+  gold: state.gold,
+  revives: state.rider.reviveLeft,
+  charges: state.charges,
+});
 /** What an Abandon keeps of a saved state: the data's death share of its collected gold, rounded down once (SCREENS-menus.md l.579). */
 const keptOf = (core: Core, state: State): number => Math.floor(state.gold.collected * core.data.number('gold_kept_on_death'));
 
@@ -310,7 +342,7 @@ describe('OWED O1360, H4 l.125, I7 l.197, J23 l.229: Resume', () => {
     expect(await bytes(at)).toBe(before);
   });
 
-  it('H4, J23, "Resume brings back the same collected gold, wave clock and spent charge": RESUME takes the saved state up as the store holds it, to the letter, on the screen it was saved on; no ride is counted and none is begun', async () => {
+  it('H4, J23, "Resume brings back the same collected gold, wave clock and spent charge": RESUME takes the saved state up as the rules\' door of a take-up lays what the store holds, with what H4 names to the letter, on the screen it was saved on; no ride is counted and none is begun', async () => {
     const { at, state } = await left();
     const kept = offered(at.saves);
     const rides = at.saves.rides();
@@ -318,7 +350,8 @@ describe('OWED O1360, H4 l.125, I7 l.197, J23 l.229: Resume', () => {
     openPanel(at.core);
     expect(at.core.act(RESUME)).toBe('screen');
     const now = at.core.state()!;
-    expect(hashState(now)).toBe(hashState(kept));
+    expect(hashState(now)).toBe(hashState(takenUp(kept)));
+    expect(named(now)).toEqual(named(kept));
     expect(now.gold.collected).toBe(state.gold.collected);
     expect(now.clock.wave).toBe(state.clock.wave);
     expect(now.charges).toEqual(kept.charges);
@@ -335,7 +368,8 @@ describe('OWED O1360, H4 l.125, I7 l.197, J23 l.229: Resume', () => {
     expect(again.core.act(TO_MAIN)).toBe('screen');
     openPanel(again.core);
     expect(again.core.act(RESUME)).toBe('screen');
-    expect(hashState(again.core.state()!)).toBe(hashState(kept));
+    expect(hashState(again.core.state()!)).toBe(hashState(takenUp(kept)));
+    expect(named(again.core.state()!)).toEqual(named(kept));
     expect(again.core.screen().id).toBe('pause');
   });
 
@@ -737,7 +771,8 @@ describe('OWED O1360, H6 l.129: "starting, resuming ... is disabled there"; "Aft
     const kept = offered(b.saves);
     openPanel(b.core);
     expect(b.core.act(RESUME)).toBe('screen');
-    expect(hashState(b.core.state()!)).toBe(hashState(kept));
+    expect(hashState(b.core.state()!)).toBe(hashState(takenUp(kept)));
+    expect(named(b.core.state()!)).toEqual(named(kept));
     // The page that let go reads only: its card takes no press.
     expect(a.saves.status()).toBe('elsewhere');
     a.core.screen();

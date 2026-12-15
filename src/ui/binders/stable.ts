@@ -21,6 +21,7 @@ import type { Scrolled } from './g2/stable-seen';
 import { layNewTags } from './g2/stable-tag';
 import { STANDS, standTurned, turnOf, turnView } from './g2/turn';
 import { headed } from './g2/row-ink';
+import { wearBodies } from './g2/portraits';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
 import { pointed } from './g2/pointed';
@@ -305,19 +306,24 @@ export function newSaveView(): StableView {
   return { gold: null, cleared: {}, mount: null, picked: null, cloth: null, preview: {}, legend: null };
 }
 
-const laid: Binder = (elements, ctx) => show(elements, viewIn<StableView>(ctx) ?? newSaveView(), (moment) => ctx.sibling?.(moment) ?? null);
+const laid: Binder = (elements, ctx) => {
+  show(elements, viewIn<StableView>(ctx) ?? newSaveView(), (moment) => ctx.sibling?.(moment) ?? null);
+  // The mounts' bodies, from the kit, after the stall is set to the mount picked (./g2/portraits.ts).
+  wearBodies(elements);
+};
 /** The binder the page calls: what `laid` lays, the wallet's pill as wide as the gold it shows (./g2/wallet.ts), and the head's row set by its ink (./g2/row-ink.ts). */
 // The pointed rules are laid from the kit, once, after every other hand (./g2/pointed.ts; row O2373).
 export const bind: Binder = pointed(headed(walleted(laid)));
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 
-const CLOTH_TAB = ITEMS.find((i) => i.id.startsWith('horse_cloth'))?.tab;
+/** The Store's tab of the horse cloths, read when it is asked for and not at this file's loading: ./store may still be loading then (a ring of imports through ./main_menu). */
+const CLOTH_TAB = (): string | undefined => ITEMS.find((i) => i.id.startsWith('horse_cloth'))?.tab;
 /** The horse cloths a view may wear, in the catalogue's order: the one worn, and those owned from the start, bought, or earned by an achievement done. */
 export function clothsOf(view: StableView): string[] {
-  const as = { gold: view.gold, tab: CLOTH_TAB ?? '', picked: null, owned: view.looks ?? [], cleared: view.cleared, revealed: [], deeds: view.deeds ?? {}, fresh: [] };
+  const as = { gold: view.gold, tab: CLOTH_TAB() ?? '', picked: null, owned: view.looks ?? [], cleared: view.cleared, revealed: [], deeds: view.deeds ?? {}, fresh: [] };
   const worn = clothOf(view);
-  return ITEMS.filter((i) => i.tab === CLOTH_TAB && (i.id === worn || stockState(as, i) === 'owned')).map((i) => i.id);
+  return ITEMS.filter((i) => i.tab === CLOTH_TAB() && (i.id === worn || stockState(as, i) === 'owned')).map((i) => i.id);
 }
 
 /**
@@ -338,7 +344,7 @@ export function viewOf(account: Kept, was?: StableView): StableView {
     owned: [...account.unlocks.mounts],
     mount: account.loadout?.mount ?? null,
     picked: was?.picked ?? null,
-    cloth: account.look[kindOf(CLOTH_TAB ?? '') ?? ''] ?? null,
+    cloth: account.look[kindOf(CLOTH_TAB() ?? '') ?? ''] ?? null,
     looks: [...account.unlocks.cosmetics],
     deeds: { ...account.records.achievements },
     preview: was?.preview ?? {},
@@ -368,7 +374,7 @@ export function press(view: StableView, control: string): Step<StableView> | nul
   if (turnedTo !== null) return { kind: 'stay', view: turnedTo };
   const end = STEPPER_ENDS.findIndex((e) => control === `${CLOTH}:${e}`);
   if (end >= 0) {
-    const cloths = clothsOf(view), kind = kindOf(CLOTH_TAB ?? ''), at = cloths.indexOf(clothOf(view) ?? '');
+    const cloths = clothsOf(view), kind = kindOf(CLOTH_TAB() ?? ''), at = cloths.indexOf(clothOf(view) ?? '');
     const look = at < 0 ? undefined : cloths[end === 0 ? at - 1 : at + 1];
     // No cloth that way (one cloth alone, or the stepper at its end): the cloth worn stays.
     if (kind === undefined || look === undefined) return { kind: 'stay', view };

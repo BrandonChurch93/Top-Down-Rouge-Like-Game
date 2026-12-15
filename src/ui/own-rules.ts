@@ -24,6 +24,9 @@
 // helper's own telling of a wallet and of its twin above a prompt's dim). The test above holds the answer on
 // every carried file by where the rule stands, with no wallet in its reckoning, so a file that broke the
 // telling turns it red.
+// THE SET IS EMPTY TODAY (Dec 12, 2026; the keeper's row O2373, this one line lent to the second helper by the
+// third's word of 6:23 PM MT): the Title's binder lays the rule under the game's name from the kit as Main's
+// does (src/ui/binders/title.ts), so no screen leaves a copied rule by code and a copy is laid as its own is.
 // Pure: no canvas, no state.
 import { each } from './bind';
 import { isWallet } from './binders/g2/wallet';
@@ -31,7 +34,7 @@ import type { LayoutElement } from './layouts';
 import { layPointedRules } from './pointed-rule';
 
 /** The pointed rules that the Title's own binder leaves by code and files of mine carry a copy of, by the name the files give them. */
-export const COPIED_RULES: ReadonlySet<string> = new Set(['lettering divider']);
+export const COPIED_RULES: ReadonlySet<string> = new Set<string>();
 /** Whether a tree is laid over a copy of the Title: it holds no wallet, where a copy of Main holds the menu's. */
 export const overTitle = (elements: LayoutElement[]): boolean => ![...each(elements)].some(isWallet);
 

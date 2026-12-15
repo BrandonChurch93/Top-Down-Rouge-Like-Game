@@ -18,7 +18,7 @@ to the game's size: PX_PER_L, the px a L of the walls' own part (part.json, `siz
 
 HOW LARGE (each a PICK of this sheet, a look value the plan does not name; they go to src/world/floors/look.ts
 with the build): a stake stands STAKE_L tall (the plan: "a low wall", ENEMIES-bosses.md l.83); a gate's two posts
-stand CLEAR_L apart, inner face to inner face (look.ts l.267, RING_GATE.widthL, `runner_ring_gate_width_L`: the
+stand CLEAR_L apart, inner face to inner face (look.ts, RING_GATE.widthL: the data's `runner_ring_gate_width_L`, the
 clear way of a Runner's gate), the barred and the unbarred gate at one size of post.
 THE STAND-IN RUNNER: the fox raider on the war boar of the approved sheet EN5 (references/approved/, read from
 the tree's HEAD by git, never checked out), cut as assets-src/walls-la1/proof13.py cuts it; the land's pack
@@ -58,10 +58,16 @@ def settings():
 
 
 def look_number(name, field):
-    """A number of src/world/floors/look.ts, read as written there (this script types none of them)."""
+    """A number of src/world/floors/look.ts, read as written there (this script types none of them). Where the
+    look reads the field from the data by name (`<field>: settingNumber('<a name>')`; row O3535: the width of a
+    ring's gate), it is the data's own figure under that name. Read in the block of `name` alone."""
     import re
     text = open(os.path.join(ROOT, 'src', 'world', 'floors', 'look.ts')).read()
     block = text[text.index(f'export const {name}'):]
+    block = block[:block.index('\n} as const;')]
+    named = re.search(rf"\b{field}:\s*settingNumber\('([A-Za-z0-9_]+)'\)", block)
+    if named:
+        return float(settings()[named.group(1)]['value'])
     m = re.search(rf'\b{field}:\s*([0-9.]+)', block)
     assert m, f'look.ts: {name} holds no {field}'
     return float(m.group(1))

@@ -35,7 +35,7 @@ import type { BossFight, Ctx, Enemy, Json, State } from '../contract/index';
 import { sayMoment } from './beats';
 import { marksmanKit, marksmanOwn } from './marksman';
 import type { MarksmanSeams } from './marksman';
-import { dist, laySignOwn, signOwn } from './role';
+import { dist, entryKeyBegins, laySignOwn, signOwn } from './role';
 import type { Signature } from './role';
 
 /** The key of fight.own this signature keeps its state under. */
@@ -43,6 +43,8 @@ export const CRANK_WIND_KEY = 'marksman.la1';
 
 /** The cue of the fumble in the plan's sound list (game-plan/sound/cues.tsv, `quarrel_fumble`): an id, no measure. */
 const FUMBLE = 'B024';
+/** The pawl's click (game-plan/sound/cues.tsv, `quarrel_click`), as the Quarrelmaster's entry says it: the cue's id, no measure. */
+const CLICK = 'B020';
 
 export type CrankWindOwn = {
   /** The ticks the crank still spins, this one counted; none when it does not. */
@@ -107,6 +109,17 @@ export function crankWind(): Signature<MarksmanSeams> {
       begin(_state, _ctx, fight) {
         const own: CrankWindOwn & Record<string, Json> = { left: 0, jams: 0, jammed: -1 };
         laySignOwn(fight, CRANK_WIND_KEY, own);
+      },
+
+      /**
+       * The click of his entry (the map of the shared entry sound, game-plan/sound/coverage.tsv: "Brigand
+       * Quarrelmaster (LA1) [its own] with quarrel_click at entry key 4 (line 51)"; game-plan/SOUND.md l.150:
+       * "A prop that a card's Entry line draws sounds at entry, with its key pose, whether or not the same
+       * sound is a tell later"): said once, on the first tick of its key, both forms'. The sound alone: no
+       * bolt is nocked by it, no crank spins, nothing is laid.
+       */
+      entry(state, ctx, fight, body) {
+        if (entryKeyBegins(ctx, CLICK, state.clock.tick, marksmanOwn(fight).from)) sayMoment(ctx, body, CLICK);
       },
 
       /** A spin that something else has ended (`mayWind`) is counted no further: the state says what is. */

@@ -30,7 +30,7 @@ const LINES: Record<string, [string, string, string]> = {
   blight: ['blight_veins', 'plague_hide', 'blightborn'],
 };
 
-/** The weapon id damage of a line is counted under. PICK (the contract's damageByWeapon): `mutation_<line>`. */
+/** The weapon id damage of a line is counted under. PICK (the contract's damageByWeapon): `mutation_<line>`. To undo: the name `mutationId` makes. */
 export { mutationId };
 
 const lineOf = (element: string) => element.toLowerCase();
@@ -71,7 +71,7 @@ export interface Power { D: number; f: number; P: number; G: number }
 /**
  * LR56 (BLD l.167 to l.172). D: the sum of the carried weapons' crowd budgets at their rank or form, each
  * times the build's damage and attack rate. PICK (BLD l.169, "effective attack-rate multiplier"): the
- * build's attack rate is taken whole; the floor cooldown_min_s is not looked at for each weapon.
+ * build's attack rate is taken whole; the floor cooldown_min_s is not looked at for each weapon. To undo: the attack rate `power` reads.
  */
 export function power(state: State): Power {
   const d = state.build.derived;
@@ -194,7 +194,7 @@ function record(m: Ledgers, own: JsonObject, dealt: number): void {
  * underlying hit is the line's own, a weapon's Rot counts in it, and what another line's Rot adds is that
  * line's (BLD l.198).
  * PICK (ENEMIES-behaviours.md l.163 names weapons only; the lead's pick of Dec 2, 2026, 10:47 PM MT): a
- * mutation's hit carries the origin and the kind of its own body if it has one, else none.
+ * mutation's hit carries the origin and the kind of its own body if it has one, else none. To undo: the `guard` handed to `strike`.
  */
 function strike(m: M, line: string, e: Enemy, hp: number, guard: Pick<HitOptions, 'from' | 'area'>, smite = false): void {
   let amount = hp * m.pw.P;
@@ -268,7 +268,7 @@ function controlOf(m: M): Control {
  * bookkeeping for each victim in a 1 s rolling window and clamp effect strength once before the ordinary
  * collision resolver"). What is granted is written on the body; the cap's own unit is the second.
  * PICK (BLD l.172, "by f before class resistance"; l.194 names the sum and not which side of the class
- * share it is taken on): the sum is of the requests after f and before the body's class share, as f is.
+ * share it is taken on): the sum is of the requests after f and before the body's class share, as f is. To undo: the place `pushOf` takes the sum at.
  */
 function pushOf(m: M, e: Enemy, requested: number): number {
   const from = m.now - m.ctx.data.stepHz;
@@ -293,7 +293,7 @@ function touching(m: M): Enemy[] {
 
 /** A small foe (BLD l.140): an ordinary Fodder or Light body, never an elite or larger. */
 // PICK (game-plan/BALANCE-build.md l.157, "small foes"; src/sim/contract/types.ts, EnemyForm 'child'): a
-// body another body summoned is an ordinary body here, as a helper is.
+// body another body summoned is an ordinary body here, as a helper is. To undo: the `'child'` of `small`.
 const small = (e: Enemy) => (e.form === 'regular' || e.form === 'helper' || e.form === 'child') && (e.hpClass === 'Fodder' || e.hpClass === 'Light');
 
 function steel(m: M, stage: number, own: JsonObject): void {
@@ -391,7 +391,7 @@ function fire(m: M, stage: number, own: JsonObject): void {
   // For the scene (contract 3, W1): every piece of the trail that stands, under the line's id and slot -1.
   for (const p of pieces) show(f, `piece@${p.until}`, { kind: 'capsule', x0: p.x0, y0: p.y0, x1: p.x1, y1: p.y1, r: p.half }, { from: p.until - m.ctx.ticks(life!), until: p.until - 1 });
   own['trail'] = pieces as Json;
-  // PICK (BLD l.165): one tick clock for the whole trail; a foe inside takes the newest piece's damage.
+  // PICK (BLD l.165): one tick clock for the whole trail; a foe inside takes the newest piece's damage. To undo: a `tickAt` of its own for each piece.
   const due = every(m, own, 'tickAt', tickS!);
   for (const e of foes(m.state)) {
     const inside = [...pieces].reverse().find((p) => inCapsule(e, p.x0, p.y0, p.x1, p.y1, p.half) && !cutFromSpine(m, p, e));
@@ -459,7 +459,7 @@ function storm(m: M, stage: number, own: JsonObject): void {
   beat(f, 'fire', first.pos);
   // PICK (the lead's pick of Dec 2, 2026, 10:47 PM MT, "its own body if it has one"; BALANCE-build.md l.154,
   // "jump radius from last foe"): the arc leaps from the mount, a direct hit from the knight's place, and
-  // each jump from the foe it leaves.
+  // each jump from the foe it leaves. To undo: the `from` of this `strike` and of each jump.
   strike(m, 'storm', first, hp!, { from: at });
   bolt(f, `${ARC}@${m.now}`, at, first.pos);
   if (stage < 3) return;

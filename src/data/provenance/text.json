@@ -10842,6 +10842,27 @@
     ],
     "status": "PROPOSAL"
   },
+  "run.card.partner_evo": {
+    "file": "kit/addenda/059-the-mark-on-a-partners-icon-is-a-word-of-the-text.md",
+    "fills": "The mark on the small icon of an evolve partner on the face of a level-up card (addendum 037, rule 4). In capitals, as the rule writes it. No blank",
+    "heading": "## The words",
+    "line": 13,
+    "room": {
+      "lines": 1,
+      "sizePt": 11,
+      "widthPt": 24
+    },
+    "section": [
+      "Addendum 059: the mark on a partner's icon is a word of the text",
+      "The words"
+    ],
+    "source": "addendum",
+    "status": "PROPOSAL (addendum 037, rule 4; the lead's order pb122 of Dec 13, 2026)",
+    "where": {
+      "file": "pipeline/addenda-words.where.tsv",
+      "line": 5
+    }
+  },
   "run.card.partner_evolve": {
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "Weapon card's relic",

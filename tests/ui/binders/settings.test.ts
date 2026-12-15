@@ -7,7 +7,7 @@ import rules from '../../../src/data/ui/rules.json';
 import type { SettingName } from '../../../src/data/index';
 import { each, find, kids } from '../../../src/ui/bind';
 import type { BindContext } from '../../../src/ui/bind';
-import { NEEDS, SET, SHAKE, bind, choiceWords, isCalm, isDim, lessControl, moreControl, press, rowsOn, screens, settingControl, shakePairs, viewOf } from '../../../src/ui/binders/settings';
+import { FLASH, NEEDS, SET, SHAKE, bind, choiceWords, isCalm, isDim, lessControl, moreControl, press, rowsOn, screens, settingControl, shakePairs, viewOf } from '../../../src/ui/binders/settings';
 import type { SettingsView } from '../../../src/ui/binders/settings';
 import { BINDERS } from '../../../src/ui/bound';
 import { DEVICE_PARTS, deviceMoment } from '../../../src/ui/device-caps';
@@ -53,12 +53,34 @@ function shown(of: Carried, view?: SettingsView, alone = false): LayoutElement[]
   bind(elements, { screen: screens[0], state: null, ui: freshRunUi(), file: { ...of.file, elements }, ...(alone ? {} : { sibling: sibling(of) }), ...(view ? { view } : {}) } as BindContext);
   return elements;
 }
+/**
+ * A carried file's elements as the binder leaves what is no row's: its rules pointed and its wells lined, and
+ * nothing else: a tip over a button stands as the file lays it and no line gives way to it (row O2999 as the lead
+ * ruled it; tests/ui/binders/g2-tip-clear.test.ts holds it). A copy; the file stays.
+ */
+const left = (of: Carried): LayoutElement[] => asLaid(of.file.elements);
 const part = (row: LayoutElement, role: string): RowPart | null => kids(row).find((k) => k.role === role) ?? null;
 const rowOf = (elements: LayoutElement[], setting: string): LayoutElement | null => rowsOn(elements).find((r) => r.setting === setting)?.row ?? null;
 const numberIn = (text: string): number => Number(/\d+(?:\.\d+)?/.exec(text)?.[0]);
 
-/** The value a row shows, read off its own parts; undefined where the row is forced and shows none of its own. */
-function reading(row: LayoutElement, plan: SettingRow): string | number | undefined {
+/**
+ * Whether Reduce Motion holds a row off its first choice as a view stands (`FLASH`; row O2936, the lead's ruling
+ * fr7q of Dec 10, 2026, 8:51 PM MT: "ON takes no press while Reduce Motion is active").
+ */
+const holds = (view: SettingsView | undefined, setting: string): boolean => view !== undefined && setting === FLASH.setting && isCalm(view);
+/** The value a row shows of a view: the view's own, but the choice after the first where Reduce Motion holds the row and the player's own is the first. */
+function showing(view: SettingsView, setting: string): string | number | undefined {
+  const plan = settingRow(setting)!, own = view.values[setting];
+  if (plan.kind !== 'choice' || !holds(view, setting)) return own;
+  const [first, second] = plan.choices;
+  return own === choiceValue(first!) ? choiceValue(second!) : own;
+}
+/**
+ * The value a row shows, read off its own parts; undefined where the row is forced and shows none of its own.
+ * `view` is the view the row was bound with, where it was bound: a row Reduce Motion holds (`holds`) marks its
+ * start one choice on, its first choice taking no press.
+ */
+function reading(row: LayoutElement, plan: SettingRow, view?: SettingsView): string | number | undefined {
   if (plan.kind === 'choice') {
     const toggle = part(row, 'toggle'), stepper = part(row, 'stepper');
     if (toggle !== null) {
@@ -69,8 +91,8 @@ function reading(row: LayoutElement, plan: SettingRow): string | number | undefi
     }
     const at = plan.choices.findIndex((c) => { const w = choiceWords(plan, c)!; return w.key === stepper!.text_key && said({ ...stepper!, ...(w.vars ? { vars: w.vars } : {}) }) === said(stepper); });
     expect(at, plan.setting).toBeGreaterThanOrEqual(0);
-    // The ends the file marks are the first and the last choice of the plan's order.
-    expect(stepper!.at_start === true, plan.setting).toBe(at === 0);
+    // The ends the file marks are the first and the last choice of the plan's order; a row held stands at its start one choice on.
+    expect(stepper!.at_start === true, plan.setting).toBe(at <= Number(holds(view, plan.setting)));
     expect(stepper!.at_end === true, plan.setting).toBe(at === plan.choices.length - 1);
     return choiceValue(plan.choices[at]!);
   }
@@ -81,6 +103,22 @@ function reading(row: LayoutElement, plan: SettingRow): string | number | undefi
   // The slider stands at the share of the range its words say.
   expect(slider.value, plan.setting).toBe(shareOf(plan, value));
   return value;
+}
+/**
+ * A file's elements as the binder leaves them of a view read off the file: the file's own, but where Reduce
+ * Motion holds a row (`holds`) and the file shows it at the choice after its first, the arrow toward the first is
+ * spent. The planning's forced moment draws that arrow live (the lead, Dec 12, 2026, 4:09 PM MT, row O2936: "THE
+ * ARROW SPENT STANDS ... the carried rows of slider_forced_zero are not turned"): the one thing of a composed
+ * file the binder does not show as composed. The copy given, changed.
+ */
+function spent(elements: LayoutElement[], view: SettingsView): LayoutElement[] {
+  for (const { row, setting } of rowsOn(elements)) {
+    const plan = settingRow(setting)!, stepper = part(row, 'stepper');
+    if (plan.kind !== 'choice' || stepper === null || !holds(view, setting)) continue;
+    const [, second] = plan.choices;
+    if (reading(row, plan) === choiceValue(second!)) stepper.at_start = true;
+  }
+  return elements;
 }
 /** The view a composed file shows, read off the file itself. */
 function viewOn(elements: LayoutElement[]): SettingsView {
@@ -171,7 +209,7 @@ describe('the binder of the Settings\' rows', () => {
     const held = new Set<string>();
     for (const c of FILES) {
       const view = viewOn(c.file.elements);
-      expect(uncontrolled(shown(c, view)), c.name).toEqual(asLaid(c.file.elements));
+      expect(uncontrolled(shown(c, view)), c.name).toEqual(spent(left(c), view));
       for (const { setting } of rowsOn(c.file.elements)) held.add(setting);
     }
     // Every row of the plan's table but the hidden one stands in a composed file.
@@ -179,6 +217,7 @@ describe('the binder of the Settings\' rows', () => {
   });
 
   it('a file that holds no row of a setting (the Save group) leaves the binder as it came, whatever the view', () => {
+    // (But for a tip over a button, laid clear of the words under it: `left` above.)
     // The Save group's rows are laid before this binder: none is moved here. So it is with the packs' files
     // (the restore row's state laid by the packs' pages), which are held here wherever this folder carries them;
     // where they are carried by the packs alone (src/packs/layouts/settings) they are not this test's to read.
@@ -186,8 +225,8 @@ describe('the binder of the Settings\' rows', () => {
     expect(bare.length).toBeGreaterThan([].length);
     const calm = viewOf({ [SHAKE.by]: ON }), other = viewOf({ [NEEDS.by]: NEEDS.choice });
     for (const c of bare) for (const view of [viewOf({}), calm, other, { ...viewOf({}), calm: true }]) {
-      expect(shown(c, view), c.name).toEqual(asLaid(c.file.elements));
-      expect(shown(c, view, true), c.name).toEqual(asLaid(c.file.elements));
+      expect(shown(c, view), c.name).toEqual(left(c));
+      expect(shown(c, view, true), c.name).toEqual(left(c));
     }
     // And the row's control is not this reducer's: a press on it is handed on by the app.
     expect(press(viewOf({}), RESTORE_ROW)).toBeNull();
@@ -207,7 +246,7 @@ describe('the binder of the Settings\' rows', () => {
       for (const setting of named) (differing[c.moment] ??= new Set()).add(setting);
       for (const r of mine) { const plan = settingRow(r.setting)!; if (plan.kind !== 'other') expect(reading(r.row, plan), `${c.name} ${r.setting}`).toBe(plan.default); }
       // Nothing but those rows is changed. (The forced moment takes the plain moment's whole list: see Reduce Motion below.)
-      if (!FORCED_MOMENTS.has(c.moment)) expect(cut(uncontrolled(made), named), c.name).toEqual(cut(asLaid(c.file.elements), named));
+      if (!FORCED_MOMENTS.has(c.moment)) expect(cut(uncontrolled(made), named), c.name).toEqual(cut(left(c), named));
     }
     expect(Object.fromEntries(Object.entries(differing).map(([m, s]) => [m, [...s].sort()]))).toEqual(Object.fromEntries(Object.entries(NOT_DEFAULT).map(([m, s]) => [m, [...s].sort()])));
   });
@@ -299,8 +338,8 @@ describe('Reduce Motion and the dim row', () => {
           expect(top(shake) + tall(shake), who).toBeLessThanOrEqual(top(under(rowsOf(made))));
           expect((listOn(made) as LayoutElement & { content_h?: number }).content_h, who).not.toBe((listOn(plain.file.elements) as LayoutElement & { content_h?: number }).content_h);
         }
-        // Every other row says what the view holds.
-        for (const r of rowsOn(made)) { const plan = settingRow(r.setting)!; if (r.setting !== SHAKE.setting && plan.kind !== 'other') expect(reading(r.row, plan), `${who} ${r.setting}`).toBe(calm.values[r.setting]); }
+        // Every other row says what the view holds (the Flashing row the choice Reduce Motion holds it at: `showing`).
+        for (const r of rowsOn(made)) { const plan = settingRow(r.setting)!; if (r.setting !== SHAKE.setting && plan.kind !== 'other') expect(reading(r.row, plan, calm), `${who} ${r.setting}`).toBe(showing(calm, r.setting)); }
         expect(reading(rowOf(back, SHAKE.setting)!, value), who).toBe(value.least + value.step);
       }
       // At each larger size the forced row is taller in some window.
@@ -330,8 +369,8 @@ describe('Reduce Motion and the dim row', () => {
       expect(shake.state, c.name).toBe(DISABLED);
       expect(part(shake, 'slider')!.value, c.name).toBe(shareOf(value, value.least));
       if (c.size === '') for (const control of [settingControl, lessControl, moreControl]) expect(pressable(c.file, made), c.name).not.toContain(control(SHAKE.setting));
-      // Every other row says what the view holds.
-      for (const r of rowsOn(made)) { const plan = settingRow(r.setting)!; if (r.setting !== SHAKE.setting && plan.kind !== 'other') expect(reading(r.row, plan), `${c.name} ${r.setting}`).toBe(calm.values[r.setting]); }
+      // Every other row says what the view holds (the Flashing row the choice Reduce Motion holds it at: `showing`).
+      for (const r of rowsOn(made)) { const plan = settingRow(r.setting)!; if (r.setting !== SHAKE.setting && plan.kind !== 'other') expect(reading(r.row, plan, calm), `${c.name} ${r.setting}`).toBe(showing(calm, r.setting)); }
       // The player's own off: the plain row, with the value.
       expect(rowOf(back, SHAKE.setting)!.state, c.name).toBeUndefined();
       expect(reading(rowOf(back, SHAKE.setting)!, value), c.name).toBe(value.least + value.step);
@@ -447,13 +486,13 @@ describe('the road of the Settings\' rows', () => {
     return step.view;
   }
   /** What every row of a file reads, bound with a view. */
-  const readings = (of: Carried, view: SettingsView): Record<string, string | number | undefined> => Object.fromEntries(rowsOn(shown(of, view)).filter((r) => settingRow(r.setting)!.kind !== 'other').map((r) => [r.setting, reading(r.row, settingRow(r.setting)!)]));
+  const readings = (of: Carried, view: SettingsView): Record<string, string | number | undefined> => Object.fromEntries(rowsOn(shown(of, view)).filter((r) => settingRow(r.setting)!.kind !== 'other').map((r) => [r.setting, reading(r.row, settingRow(r.setting)!, view)]));
   /** The row shows the view's value, and every other row what it showed. */
   function shows(of: Carried, was: SettingsView, now: SettingsView, setting: string): void {
     const before = readings(of, was), after = readings(of, now);
-    expect(after[setting], `${of.name} ${setting}`).toBe(now.values[setting]);
-    // Reduce Motion is the one setting that changes another row: the Screen shake row it forces.
-    const forces = setting === SHAKE.by ? { [SHAKE.setting]: before[SHAKE.setting] } : {};
+    expect(after[setting], `${of.name} ${setting}`).toBe(showing(now, setting));
+    // Reduce Motion is the one setting that changes another row: the Screen shake row it forces, and the Flashing row it holds (`FLASH`).
+    const forces = setting === SHAKE.by ? { [SHAKE.setting]: before[SHAKE.setting], [FLASH.setting]: before[FLASH.setting] } : {};
     expect({ ...after, ...forces, [setting]: before[setting] }, `${of.name} ${setting}`).toEqual(before);
   }
 
@@ -494,6 +533,59 @@ describe('the road of the Settings\' rows', () => {
       }
       expect(press(view, lessControl(row.setting)), row.setting).toBeNull();
     }
+  });
+
+  // Row O2936 (the lead's ruling fr7q of Dec 10, 2026, 8:51 PM MT: the row "shows the reduced value ...; ON takes no
+  // press while Reduce Motion is active; OFF can always be chosen; the saved choice returns when Reduce Motion ends";
+  // and of Dec 12, 2026, 4:09 PM MT: "the row shows the plain word of the value in force ... with NO mark"; "THE
+  // ARROW SPENT STANDS"). tests/app/flashing-row-under-reduce-motion.test.ts (floor reader 7's) holds it on the
+  // page; this holds the binder and its reducer in every composed file that has the row.
+  it('Reduce Motion active: the Flashing row shows the choice after its first by its plain word, the arrow toward the first spent; the view keeps the player\'s own', () => {
+    const plan = settingRow(FLASH.setting) as ChoiceRow;
+    expect(FLASH.by).toBe(SHAKE.by);
+    expect(plan.kind).toBe('choice');
+    const [first, second] = plan.choices, last = plan.choices[plan.choices.length - [plan].length]!;
+    expect(new Set([first, second, last]).size).toBe(plan.choices.length);
+    const own = viewOf({ [FLASH.setting]: choiceValue(first!) });
+    const calm: SettingsView = { ...own, calm: true }, word = choiceWords(plan, second!)!;
+    expect(isCalm(calm)).toBe(true);
+    let seen = [].length;
+    for (const c of FILES) {
+      if (rowOf(c.file.elements, FLASH.setting) === null) continue;
+      const made = shown(c, calm), stepper = part(rowOf(made, FLASH.setting)!, 'stepper')!;
+      // The value in force, with its start one choice on (`reading`), said by the choice's own key and no words beside it: no mark.
+      expect(reading(rowOf(made, FLASH.setting)!, plan, calm), c.name).toBe(choiceValue(second!));
+      expect([stepper.text_key, stepper.text], c.name).toEqual([word.key, undefined]);
+      expect(stepper.at_start, c.name).toBe(true);
+      // The step toward the first choice takes no press on the composed screen; the step toward the last does.
+      if (c.size === '') {
+        expect(pressable(c.file, made), c.name).not.toContain(lessControl(FLASH.setting));
+        expect(pressable(c.file, made), c.name).toContain(moreControl(FLASH.setting));
+      }
+      // Not active: the same file says the player's own, the first, as a row does.
+      expect(reading(rowOf(shown(c, own), FLASH.setting)!, plan, own), c.name).toBe(choiceValue(first!));
+      // The player's own off of Reduce Motion wins over the device: the row is not held.
+      const free: SettingsView = { ...viewOf({ [FLASH.setting]: choiceValue(first!), [FLASH.by]: OFF }), calm: true };
+      expect(reading(rowOf(shown(c, free), FLASH.setting)!, plan, free), c.name).toBe(choiceValue(first!));
+      seen += [c].length;
+    }
+    expect(seen).toBeGreaterThan([].length);
+    // The reducer: no press toward the first; the plate between the arrows takes none; the last can be chosen.
+    expect(press(calm, lessControl(FLASH.setting))).toBeNull();
+    expect(press(calm, settingControl(FLASH.setting))).toBeNull();
+    const none = set(calm, moreControl(FLASH.setting));
+    expect(none.values[FLASH.setting]).toBe(choiceValue(last));
+    expect(press(none, moreControl(FLASH.setting))).toBeNull();
+    // Back from the last while Reduce Motion is active: the choice after the first, the player's own from then on, and no further.
+    const back = set(none, lessControl(FLASH.setting));
+    expect(back.values[FLASH.setting]).toBe(choiceValue(second!));
+    expect(press(back, lessControl(FLASH.setting))).toBeNull();
+    // The view keeps the player's own first choice while the row shows the second: it returns by itself when Reduce Motion ends.
+    expect(calm.values[FLASH.setting]).toBe(choiceValue(first!));
+    expect(showing(calm, FLASH.setting)).toBe(choiceValue(second!));
+    expect(showing({ ...calm, calm: false }, FLASH.setting)).toBe(choiceValue(first!));
+    // Not active, the first choice takes a press again from the second.
+    expect(set({ ...back, calm: false }, lessControl(FLASH.setting)).values[FLASH.setting]).toBe(choiceValue(first!));
   });
 
   it('a slider takes the value where a press lands, steps by its step, and stops at its two ends', () => {

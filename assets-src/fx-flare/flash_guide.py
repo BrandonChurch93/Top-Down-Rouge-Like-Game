@@ -72,6 +72,10 @@ WHAT THE GUIDE LEAVES OPEN, AND THIS TOOL'S PICK FOR EACH (each a term of the to
      The stretch may be asked for by ONE event of the rules, by the rules' own name for it (still.mjs --busiestby riderHit; the ride
      script's fifth word): the steps in a row where the knight is hit most, which the stretch of every event need not hold. The
      record's `busiest` file says the name.
+     A STAND. While a hand of cards is open the world's tick stands still and the steps go on: such steps are steps of the stretch,
+     each with its picture (the keeper's row O3486; before it the stills tool passed over them and its job ended red). The record names
+     every stand of a run (`standsOfTheWorldTick`: its first step, its steps, the tick that stood). The hand of cards itself is the
+     screens' and is drawn by no page of this tool: what it adds to a flash is NOT MEASURED.
 
   i. WHICH SECOND. BY THE PLACE the record says two one-second periods, which may not be one: the period with the most px of blocks over the
      bar within ONE FIELD (the bar is held to it, `mark` draws it) and the period with the most over the WHOLE WINDOW. Each by its name.
@@ -201,6 +205,21 @@ def share_of(facts):
     if 'shareOfTheTick' in facts:
         return facts['shareOfTheTick']
     return 0 if 'fromStep' in facts else None
+
+
+def stands_of(steps, ticks):
+    """The stands of the world's tick in a run (h): each run of pictures whose tick is the tick of the picture before; None where the facts say no ticks."""
+    if not ticks:
+        return None
+    out = []
+    for i in range(1, len(ticks)):
+        if ticks[i] != ticks[i - 1]:
+            continue
+        if out and out[-1]['fromStep'] + out[-1]['steps'] == steps[i] and out[-1]['tick'] == ticks[i]:
+            out[-1]['steps'] += 1
+        else:
+            out.append({'fromStep': steps[i], 'steps': 1, 'tick': ticks[i]})
+    return out
 
 
 def load(folder, word, window):
@@ -451,6 +470,7 @@ def measure(a):
         m = {
             'replay': facts.get('replay'), 'rideAs': facts.get('rideAs'), 'flashing': facts.get('flashing'), 'sceneReduce': facts.get('sceneReduce'), 'looksWhoseAddedLightIsNotLaid': facts.get('unlit') or [],
             'shareOfTheTick': share, 'pictures': n, 'steps': [facts['steps'][0], facts['steps'][-1]], 'ticks': [facts['ticks'][0], facts['ticks'][-1]] if facts.get('ticks') else None,
+            'standsOfTheWorldTick': stands_of(facts['steps'], facts.get('ticks')),
             'windowPx': [w['width'], w['height']], 'deviceScale': scale, 'blockPx': block, 'fieldPx': [fw, fh], 'safeAreaPx': safe,
             'mostFlashesOfABlockInAOneSecondPeriod': got['mostFlashes'],
             'byThePlace': {
@@ -664,6 +684,12 @@ def selftest(a):
         r = measured('atthetick,half,unsaid', True, 'r4.json')
         if not r or r.get('wordsNotAtTheMethodsShare') != ['half', 'unsaid'] or r['words']['half'].get('shareOfTheTick') != 0.5 or r['words']['unsaid'].get('shareOfTheTick') is not None:
             bad.append('measure --beside: the record does not name the runs that are not at the method\'s share, each with its own')
+    # A STAND (h): twelve steps from step 101, the world's tick standing for the four steps after the fifth, and once more at the last
+    stood = stands_of(list(range(101, 113)), [1, 2, 3, 4, 5, 5, 5, 5, 5, 6, 7, 7])
+    if stood != [{'fromStep': 106, 'steps': 4, 'tick': 5}, {'fromStep': 112, 'steps': 1, 'tick': 7}]:
+        bad.append(f'stands: {stood}; wanted a stand of four steps from step 106 at tick 5 and one of one step at step 112')
+    if stands_of([1, 2, 3], [1, 2, 3]) != [] or stands_of([1, 2, 3], None) is not None:
+        bad.append('stands: a run with no stand names one, or a run whose facts say no ticks is said to hold none')
     if bad:
         die('selftest: ' + ' | '.join(bad))
     print('flash guide: selftest: the hand-made plots, fields and pictures are counted as the guide\'s words give them', flush=True)

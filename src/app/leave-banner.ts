@@ -27,6 +27,11 @@
 // 2. THE FORM (rule BN names the place and no file for a prompt): the Title's first-launch banner, the one of
 //    the notices' two composed banners that stands at the top of the design box (the other, `cannot_save_banner`,
 //    stands under the Settings' header bar). Undo: `BANNER_FORM`.
+//    IT GIVES WAY where the file laid holds a banner of its own: the Leave prompt composed for the room under the
+//    save's banner (row O3033, `cannot_save_leave_prompt_not_approved`) holds the part `banner.save` already,
+//    where the Pause's own stands, and one banner stands, the file's (the screens' app builder's word of Dec 12,
+//    2026, 1:53 PM MT; a WORKING PICK). Where the file laid holds none this pick stands. Undo: the second line of
+//    `underBanner`.
 // 3. ITS OFFERS (LR365 names Retry save; rule BN's banner holds Retry save and Export code): both stand and both
 //    work, as on the Title and on Main, by the notices' own reducer (src/ui/binders/save_notices.ts `press`) and
 //    the core's own `offered`. Undo for one: leave its element out in `bannerIn`.
@@ -66,6 +71,7 @@ export function bannerIn(form: LayoutFile): LayoutElement | null {
  */
 export function underBanner(screen: string, saveStands: string | null, laid: LayoutFile, form: (id: string, moment: string) => LayoutFile | null): LayoutFile | null {
   if (!bannerStands(screen, saveStands)) return laid;
+  if (laid.elements.some((el) => el.part === BANNER_PART)) return laid;
   const held = form(BANNER_FORM.id, BANNER_FORM.moment);
   if (held === null) return null;
   const banner = bannerIn(held);

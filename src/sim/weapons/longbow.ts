@@ -114,7 +114,7 @@ function tick(f: Fire): void {
       // whatever gave it (the row's or Fletching's: the lead's pick of Dec 2, 2026, 10:47 PM MT).
       // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying ... body's place at the hit"):
       // of the arrow's path this tick, the place it came from (the tick's start), so an arrow that has
-      // flown through a body in one tick still comes from the side it flew in from.
+      // flown through a body in one tick still comes from the side it flew in from. To undo: the `from` of this `hit`.
       hit(f, e, a.damage, { local: a.share * big, gain: a.gain, from, pierces: row(f, 'pierce') + f.d.extraPierce > 0 });
       // The row's Chill and Freeze, as the arrow took them at its release.
       if (a.chill > 0) addChill(f, e, a.chill);
@@ -138,7 +138,7 @@ export const longbow: WeaponDef = {
 // stacks (0: none); `freeze`, whether the row freezes; `step`,
 // its way a tick (the row's speed and the build's Projectile speed); `radius`, its size (the build's Area). A
 // rank taken, a card taken or a gain that ends while it flies moves none of them; the next arrow takes the new.
-// PICK (l.30 names "hit, speed and shape values" and no list): the row's bonus on a big target, its Chill and
+// PICK (BALANCE-build.md l.30 names "hit, speed and shape values" and no list): the row's bonus on a big target, its Chill and
 // its Freeze are parts of the arrow's hit and are taken with it. The chance of a critical hit is no value of
 // the shot (BALANCE-build.md l.45) and is read on the tick of the hit, as before; so is the word a guard reads
 // (`pierces`): every row of the file holds a pierce of 1 or more, so no rank and no card moves it. To undo: read

@@ -13,8 +13,9 @@
 // thrown at, the level's line reads `not built`, and the next ride is played. No clock of the machine is read
 // here; the command (bots/levels.mjs) reads the wall time outside. The name `probe` is not this file's: it is
 // the measurement page's (kit/05 l.136).
+import { hypot } from '../src/core/math';
 import { views } from '../src/data/index';
-import { CAP_ROW_NAMES, levelId, parseLevelId } from '../src/sim/contract/index';
+import { CAP_ROW_NAMES, levelId, parseLevelId, ticksAtRate } from '../src/sim/contract/index';
 import type { CapRowName, DataId, EndRoute, LevelFight, LevelId, RunStart, SimData, SimEvent, State, ViewSize } from '../src/sim/contract/index';
 import { barViewOf, owedRule } from './bar-view';
 import type { BarKind, BarRule } from './bar-view';
@@ -26,7 +27,7 @@ import { BOSS_OWNER, NO_END_WORDS, PART_FORM, playRun } from './play';
 import type { SimLike } from './play';
 import { RIDES_WITH, makeMind } from './policy';
 import { expectedGoldOf, ownsRevive, ranksBought, riderStartOfLand } from './riders';
-import { NOT_THE_PLANS_EXPECTED, show } from './table';
+import { NOT_THE_PLANS_EXPECTED, harmNotes, show } from './table';
 
 /** The table the whole ride writes when no file is named, and the record the gate reads. */
 export const LEVELS_TABLE = 'bots/out/levels.md';
@@ -361,13 +362,15 @@ export interface LevelRide {
   /** The most bodies on screen (within the view, by their radius) at the end of any call of step(). */
   mostOnScreen: number;
   /**
-   * The most enemies alive beside each cap: `ordinary` at a step's end with no body of an event alive, `event`
-   * at one with such a body alive. Null for a kind the ride never saw.
+   * The most enemies alive beside each cap, at the end of a step judged under that cap (`capKindAt`): `event`
+   * at a step with a body of an event alive and at one with what an event left standing over the ordinary
+   * cap, `ordinary` at every other. Null for a kind the ride never saw.
    * PICK (kit/07-QUALITY-BAR.md, M6, "the count of enemies alive never passes the cap ..., ordinary or event";
    * game-plan/BALANCE.md l.297 names "Cap during an event" and no state tells an event is on): every enemy
    * alive is counted, whoever owns it, and an event is on while a body of the form `event` lives. The
    * director's own count stands beside it in `mostDirector`, and the director's count is the one judged
-   * (`capHolds`, the manager's BUILD-41B, 2 (b)).
+   * (`capHolds`, the manager's BUILD-41B, 2 (b)). Which cap a step with no such body alive is judged under
+   * is the lead's ruling mp236, at `capKindAt`.
    */
   most: Record<CapKind, number | null>;
   /**
@@ -398,6 +401,65 @@ export interface LevelRide {
   eliteSlots: number[];
   /** Only on a ride whose rider holds a weapon (LevelsSetup.holds, the second table, bots/held.ts): what he held and what it laid. */
   held?: HeldFacts;
+  /** His stays at one place inside a locked ring (`standSeen`, row O1042). Absent on a ride written before this count. */
+  stand?: Stand;
+}
+
+/**
+ * The locked ring's stand count (row O1042 of work/OWED.md): how long the rider stays at one place while a
+ * ring is locked. A stay is a run of world ticks, a ring locked at the end of each, in which he keeps within
+ * STAND_WITHIN_L of the place the run began at; a tick with no ring locked ends it, and a step out of that
+ * reach begins a new stay at the new place.
+ * PICK (the plan names no such count: game-plan/ENEMIES-bosses.md l.78 gives the ring its wall and no word of a
+ * rider who stands; the measure is the riders' own since Dec 4, 2026, work/reports/riders_builder.md, "the
+ * longest he stayed within 0.5 L of one place while a ring was locked", with the rides that hold "a stay of
+ * 600 ticks or more"): the half length and the ten seconds below are that measure's two numbers, no numbers
+ * of the game, and "one place" is read as the place the stay began at. It counts how the TEST rider rides and
+ * judges nothing. To undo: drop `Stand`, `standSeen`, the two calls in `levelRide` and the section in
+ * `printLevels`; no ride, end or other count moves by it.
+ */
+export const STAND_WITHIN_L = 0.5;
+/** The seconds of a long stay: the record's "600 ticks", said in seconds of the rules' clock (`ticksAtRate` turns it to whole ticks at data.stepHz). */
+export const STAND_LONG_S = 10;
+
+export interface Stand {
+  /** The longest stay, in world ticks. */
+  longest: number;
+  /** The stays of STAND_LONG_S or more. */
+  long: number;
+  /** The world ticks that ended with a ring locked. */
+  locked: number;
+}
+
+/** The stay that runs: the place it began at, null with no ring locked, and its ticks so far. */
+export interface StandWatch {
+  at: { x: number; y: number } | null;
+  run: number;
+}
+
+export const standWatch = (): StandWatch => ({ at: null, run: 0 });
+
+/** The head of the stand count's section in the levels' table. */
+export const STAND_HEAD = '## The longest stay at one place inside a locked ring (row O1042)';
+
+/** One world tick's end: the stay goes on, begins anew or ends. `longTicks` is STAND_LONG_S in ticks of the data's clock. */
+export function standSeen(stand: Stand, watch: StandWatch, state: Pick<State, 'boss' | 'rider'>, longTicks: number): void {
+  const ring = state.boss?.ring;
+  if (!ring || !ring.locked) {
+    watch.at = null;
+    watch.run = 0;
+    return;
+  }
+  stand.locked++;
+  const p = state.rider.pos;
+  if (watch.at !== null && hypot(p.x - watch.at.x, p.y - watch.at.y) <= STAND_WITHIN_L) watch.run++;
+  else {
+    watch.at = { x: p.x, y: p.y };
+    watch.run = 1;
+  }
+  if (watch.run > stand.longest) stand.longest = watch.run;
+  // A stay is counted once, at the tick it becomes long.
+  if (watch.run === longTicks) stand.long++;
 }
 
 /** What a ride of a rider who holds a weapon tells of it (bots/held.ts prints it). Plain data. */
@@ -488,7 +550,7 @@ export interface AliveCount extends Beside {
   alive: number;
   /** The director's count: the bodies of owner `enemies` that are no part. `alive` is this and the two of Beside. */
   director: number;
-  /** The cap the state stands under: the event's while a body of the form `event` lives. */
+  /** The event's while a body of the form `event` lives, the ordinary else. The cap a step is judged under is `capKindAt`'s. */
   kind: CapKind;
   /** The bodies within the view, by their radius. */
   onScreen: number;
@@ -511,6 +573,87 @@ export function aliveCount(state: State): AliveCount {
   return out;
 }
 
+/** What a ride keeps from step to step to say which cap a step is judged under (`capKindAt`). */
+export interface CapWatch {
+  /** The ids of the director's bodies seen alive at the end of a step. */
+  seen: Set<number>;
+  /** True when a body of an event was alive at the end of the step before. */
+  eventBefore: boolean;
+  /** The births promised at the end of the step before, when that step read them. */
+  promised: number;
+  /** Of them, those that stood promised while a body of an event was alive and are not yet born. */
+  owed: number;
+  /** True while what stands over the ordinary cap is what an event left, with the births promised beside it. */
+  left: boolean;
+}
+export const capWatch = (): CapWatch => ({ seen: new Set(), eventBefore: false, promised: 0, owed: 0, left: false });
+
+/**
+ * The cap the step that ended in `state` is judged under. Call it once at the end of every step, in order:
+ * it keeps in `watch` what the next step is judged by. `promisedBirths` is the contract's word for the births
+ * the casters have told and not yet laid (src/sim/contract/modules.ts, EnemiesModule.promisedBirths); it is
+ * asked only while a body of an event is alive and while a birth promised beside one is still owed.
+ *
+ * PICK (the lead's ruling mp236 of Dec 12, 2026, 11:26 PM MT, logged as his own pick, where the plan gives no
+ * line for the bodies that stand over the ordinary cap when an event's last body has died: game-plan/BALANCE.md
+ * l.295 to l.301 and l.309, game-plan/ENEMIES-behaviours.md l.340; kit/07-QUALITY-BAR.md, M6): "AS BUILT
+ * STANDS. (a) No body is taken off the field at the end of an event; the count falls by the knight's kills
+ * alone. (b) With no event body alive nothing new is laid over the ordinary cap: no arrival of the director
+ * and no child of a cast, save a birth promised under a shown warning while the event stood ... (c) The count
+ * never passes the event's cap." So, on the director's count:
+ *   - a body of an event alive: the event's cap;
+ *   - none alive and the count within the ordinary cap: the ordinary cap;
+ *   - none alive and the count over the ordinary cap: the event's cap while it is what an event left, with
+ *     the births promised beside it, for (a) lets it stand and (c) still binds it; but the ORDINARY cap, and
+ *     so a FAIL of it, from a step that laid a new body over the ordinary cap that no promise covers (b), and
+ *     on until the count is within the ordinary cap again. A count over the ordinary cap that no event left
+ *     is judged under the ordinary cap, as before.
+ * The readings of this file's own, each the easiest to undo:
+ *   - a body is new at the step its id is first seen alive at;
+ *   - a promise covers a new body that names a parent, one for each birth by which the promised count fell at
+ *     that step, and no more than stood promised at the last step with a body of an event alive. The word
+ *     gives a count and no caster: a promise that leaves with its dead caster at the very step another cast's
+ *     unpromised child is laid over the cap would cover that child. No ride has shown it;
+ *   - the step at which the event's last body died is judged with the event: what was laid at that step was
+ *     laid on a tick the event stood at the start of, and a step's end cannot tell the order within it.
+ * To undo: return `now.kind`, the reading before (a step with no body of an event alive under the ordinary cap).
+ */
+export function capKindAt(state: State, now: AliveCount, watch: CapWatch, promisedBirths: (state: State) => number): CapKind {
+  let fresh = 0;
+  let children = 0;
+  for (const e of state.enemies) {
+    if (e.gone || e.owner === BOSS_OWNER || e.form === PART_FORM || watch.seen.has(e.id)) continue;
+    watch.seen.add(e.id);
+    fresh++;
+    if (e.parent !== undefined) children++;
+  }
+  const eventBefore = watch.eventBefore;
+  watch.eventBefore = now.kind === 'event';
+  if (now.kind === 'event') {
+    watch.promised = promisedBirths(state);
+    watch.owed = watch.promised;
+    watch.left = true;
+    return 'event';
+  }
+  // No body of an event is alive. The births promised beside one that came at this step, if any is still owed.
+  let covered = 0;
+  if (watch.owed > 0) {
+    const promised = promisedBirths(state);
+    covered = Math.min(children, Math.max(0, watch.promised - promised), watch.owed);
+    watch.owed = Math.min(watch.owed - covered, promised);
+    watch.promised = promised;
+  }
+  const over = now.director - state.meta.capRow.ordinary;
+  if (over <= 0) {
+    watch.left = false;
+    return 'ordinary';
+  }
+  if (eventBefore) return 'event';
+  if (Math.min(fresh, over) > covered) watch.left = false;
+  else if (covered > 0) watch.left = true;
+  return watch.left ? 'event' : 'ordinary';
+}
+
 /**
  * Ride one level in one window on one seed: the ride of a level with or without a cell of the model. It
  * never throws: what the rules, the rider or the start throw is kept in `thrown`.
@@ -531,8 +674,12 @@ export function levelRide(setup: LevelsSetup, level: LevelId, window: RideWindow
     // starts with it as the level's loan, so the first hand offers it by the rules' own guarantee and he takes it
     // there (Mind.holds). To undo: no loan, and the weapon in RunStart.poolUnlocks; then a later hand gives it.
     const start: RunStart = { ...riderStartOfLand(planRiderOf(setup.rider), { level, view: barView.start, modelWay: false, data }, setup.read ?? noRead), ...(kept ? { keptAlive: true } : {}), ...(holds !== undefined ? { loan: holds } : {}) };
-    const made = sim.createSim(structuredClone(start), seed, window.capRow, sim.buildModules(), { data, buildCommit: setup.buildCommit ?? '' });
+    const modules = sim.buildModules();
+    const made = sim.createSim(structuredClone(start), seed, window.capRow, modules, { data, buildCommit: setup.buildCommit ?? '' });
     run = made;
+    // The cap each step is judged under (capKindAt): absent, the word of the promised births is 0, as the contract says.
+    const watch = capWatch();
+    const promisedBirths = (state: State): number => modules.enemies.promisedBirths?.(state) ?? 0;
     const heard = setup.cues?.open(start);
     const count = (cues: readonly string[]) => {
       for (const cue of cues) ride.cues[cue] = (ride.cues[cue] ?? 0) + 1;
@@ -548,6 +695,12 @@ export function levelRide(setup: LevelsSetup, level: LevelId, window: RideWindow
       const row = (bag[status] ??= {});
       row[cell] = (row[cell] ?? 0) + 1;
     };
+    // The locked ring's stand count (row O1042): the ride holds it from here on, so a ride that throws keeps it to its throw.
+    const stood: Stand = { longest: 0, long: 0, locked: 0 };
+    ride.stand = stood;
+    const standing = standWatch();
+    // Whole ticks by the rules' own rounding (LR86): a stay becomes long at one tick, whatever the step rate.
+    const longTicks = ticksAtRate(STAND_LONG_S, data.stepHz);
     // The ride's own counts are taken as the events pass, so that a ride that throws keeps what it had.
     const counted: SimLike = {
       get state() {
@@ -593,6 +746,7 @@ export function levelRide(setup: LevelsSetup, level: LevelId, window: RideWindow
           }
         }
         const now = aliveCount(state);
+        const kind = capKindAt(state, now, watch, promisedBirths);
         const beside: Beside = { ofBoss: now.ofBoss, parts: now.parts };
         if (now.alive > ride.mostAlive) {
           ride.mostAlive = now.alive;
@@ -600,11 +754,13 @@ export function levelRide(setup: LevelsSetup, level: LevelId, window: RideWindow
           ride.mostAliveBeside = beside;
         }
         if (now.onScreen > ride.mostOnScreen) ride.mostOnScreen = now.onScreen;
-        if (now.alive > (ride.most[now.kind] ?? -1)) {
-          ride.most[now.kind] = now.alive;
-          ride.beside[now.kind] = beside;
+        if (now.alive > (ride.most[kind] ?? -1)) {
+          ride.most[kind] = now.alive;
+          ride.beside[kind] = beside;
         }
-        if (now.director > (ride.mostDirector[now.kind] ?? -1)) ride.mostDirector[now.kind] = now.director;
+        if (now.director > (ride.mostDirector[kind] ?? -1)) ride.mostDirector[kind] = now.director;
+        // His stays inside a locked ring, by the ticks of the world alone: a step under a pause moves no stay.
+        if (out.worldTick) standSeen(stood, standing, state, longTicks);
         return out;
       },
       replay: () => made.replay(),
@@ -932,6 +1088,13 @@ export function printLevels(input: LevelsTableInput): string {
   out.push('');
   out.push(`One ride a level, window and seed (${input.seeds === 1 ? `seed ${input.seedFrom}` : `seeds ${input.seedFrom} to ${last}`}), each to its end or to its throw, by ${riderWords(input.rider)}. Data ${data.hash}, build ${input.buildCommit || 'not known'}.${input.rules ? ` ${input.rules}` : ''}`);
   if (input.expectedNote) out.push('', input.expectedNote);
+  // PICK (game-plan/ENEMIES-behaviours.md l.168, "No ground mark for a regular", gives the riders' tables no word;
+  // the lead's ruling of Dec 6, 2026, 3:56 PM MT says "every table of yours that counts harm" and names none; row
+  // O3437 of work/OWED.md): this table counts harm for every rider of its own, the end of a ride being a death
+  // where he can fall and `riderHit` standing among the events fired, also for the rider kept alive, who thinks
+  // as the rider `all`. So its head says the lines of the table of rides and of the campaign's (bots/table.ts,
+  // harmNotes), for the levels it holds. No ride and no count moves by it. To undo: drop the line under this.
+  for (const note of harmNotes(levels.map((id) => ({ id, fights: data.level(id).fights })))) out.push('', note);
   out.push('');
   out.push(`${ended.length} of ${levels.length} levels reach their own end (${OWN_END}) in every ride; ${levels.length - ended.length} do not. Of ${rides.length} rides, ${rides.length - thrown.length - other.length} reach the level's own end, ${other.length} end another way, ${thrown.length - noEnd.length} throw${noEnd.length === 0 ? '' : `, ${noEnd.length} reach no end within the guard of the command (${NO_END}: ${noEnd.map((r) => `${r.level} in ${r.window}${input.seeds === 1 ? '' : `, seed ${r.seed}`}`).join('; ')})`}.`);
   out.push('');
@@ -1028,7 +1191,7 @@ export function printLevels(input: LevelsTableInput): string {
   }
   out.push(
     '',
-    "By cap row, each cap beside the two highest counts under it (ordinary: at a step with no body of an event alive; event: at a step with one alive). Every body alive is the kit's letter (kit/07-QUALITY-BAR.md, M6); the director's count is the bodies of owner `enemies` that are no part, the count the director stops its arrivals by. The director's count is the one judged (the manager's BUILD-41B, 2 (b)): within its cap it holds, over it is a FAIL; every body alive is printed beside it and judged by no line:",
+    "By cap row, each cap beside the two highest counts under it (event: at a step with a body of an event alive, and at one with none alive while what the event left still stands over the ordinary cap, for no body is taken off the field at an event's end; ordinary: at every other step, and at one that laid a new body over the ordinary cap with no body of an event alive, but for a birth a cast had promised beside one: the lead's ruling mp236). Every body alive is the kit's letter (kit/07-QUALITY-BAR.md, M6); the director's count is the bodies of owner `enemies` that are no part, the count the director stops its arrivals by. The director's count is the one judged (the manager's BUILD-41B, 2 (b)): within its cap it holds, over it is a FAIL; every body alive is printed beside it and judged by no line:",
     '',
   );
   const lineHeads = ['Cap row', 'Cap', 'Its number', 'Every body alive, highest', 'On level, window', 'Of them of owner boss', "The director's count, highest", 'On level, window', 'Holds'];
@@ -1062,6 +1225,28 @@ export function printLevels(input: LevelsTableInput): string {
   for (const r of rides) for (const name of Object.keys(r.events)) if (!names.includes(name)) names.push(name);
   out.push(bar(['Event', 'Fired, all rides', 'Rides it fired in']), bar(['---', '---', '---']));
   for (const name of names) out.push(bar([name, rides.reduce((a, r) => a + (r.events[name] ?? 0), 0), rides.filter((r) => (r.events[name] ?? 0) > 0).length]));
+
+  // Row O1042: the stays at one place inside a locked ring (the PICK at `Stand`).
+  out.push('', STAND_HEAD, '');
+  out.push(
+    `A stay is a run of ticks of the world, a ring locked, in which the rider keeps within ${show(STAND_WITHIN_L)} L of the place the run began at; a long stay is one of ${show(STAND_LONG_S)} s (${show(ticksAtRate(STAND_LONG_S, data.stepHz))} ticks) or more. ` +
+    'It is a count of how this rider rides and judges no level: a rider who stands inside a ring is a fault of the rider (bots/policy.ts), which tests/bots/round.test.ts holds against. A ride that throws counts to its throw; a ride written before this count is not counted.',
+    '',
+  );
+  const standHeads = ['Window', 'Rides', 'Rides counted', 'Rides with a long stay', 'Long stays', 'The longest stay, ticks', 'On level, seed', 'Ticks in a locked ring'];
+  out.push(bar(standHeads), bar(standHeads.map(() => '---')));
+  for (const w of windows) {
+    const mine = rides.filter((r) => r.window === w.name);
+    const counted = mine.filter((r) => r.stand !== undefined);
+    const top = counted.reduce<LevelRide | null>((a, r) => (a === null || r.stand!.longest > a.stand!.longest ? r : a), null);
+    if (top === null) out.push(bar([w.name, mine.length, 0, '-', '-', '-', '-', '-']));
+    else {
+      out.push(bar([
+        w.name, mine.length, counted.length, counted.filter((r) => r.stand!.long > 0).length, counted.reduce((n, r) => n + r.stand!.long, 0),
+        top.stand!.longest, `${top.level}, seed ${top.seed}`, counted.reduce((n, r) => n + r.stand!.locked, 0),
+      ]));
+    }
+  }
   return `${out.join('\n')}\n`;
 }
 

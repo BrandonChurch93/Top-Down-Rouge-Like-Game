@@ -45,11 +45,15 @@ import { storedRide } from '../../scenes/level/stored-ride';
 import { RIDE_MS } from './limits';
 
 /**
- * The ride. PICK (replays/README.md: the ride of land 1's first level that ends in a defeat before the first
- * boss is the shortest stored ride of that level; MEASURED Dec 10, 2026: both looks of a prop break on it):
- * the short one, for the cost of a whole run. To undo: name another file here.
+ * The ride. PICK (the lead's lb291 (4) of Dec 14, 2026, 5:15 AM MT, by this file's own undo; replays/README.md:
+ * the whole ride of land 1's first level by the rider without upgrades, the first seed of the riders' table):
+ * the whole one. Until that day the short ride of the level stood here (the one that ends in a defeat before
+ * the first boss), for the cost of a whole run; on the short ride as it was stored anew for the tenth cut one
+ * whole show alone was followed (STATED by the capture's builder), so the file did not bite there. What breaks
+ * and what is followed whole on the ride named here stands, MEASURED on the capture seat, in the message of
+ * the commit that named it. To undo: name another file here.
  */
-const RIDE = 'replays/la1-1-death.json';
+const RIDE = 'replays/la1-1-none-seed-0.json';
 /** The window a ride of each cap row is drawn into (config/showcase.json). */
 const WINDOW_OF: Record<string, string> = { computer: 'wide', ipad: 'ipad', phone: 'phoneUpright' };
 const PACKS = ['la1', 'common'].map((name) => JSON.parse(readFileSync(`public/assets/${name}/pack.json`, 'utf8')) as PackJson);
@@ -186,7 +190,7 @@ describe('a prop the rules break on a stored ride of land 1\'s first level leave
       else if (!(wreckAlphas[wreckAlphas.length - 1]! < wreckAlphas[0]!)) faults.push(`${who}: its wreck does not fade (${wreckAlphas[0]} to ${wreckAlphas[wreckAlphas.length - 1]})`);
     }
     expect(faults).toEqual([]);
-    // e. again: a whole show of each look was followed from its first step to its last
+    // e. again: whole shows were followed from their first step to their last, AT LEAST AS MANY AS the floors give looks with break frames. WHAT THIS EXPECT COUNTS: the whole shows of ANY look against the count of the looks. It does NOT hold a whole show of EACH look, as this comment said until the lead's lb291 (4) of Dec 14, 2026: whole shows of ONE look alone, as many as there are looks, pass it. The expect is not turned; that it holds each look is the keeper's row O3888 by lb291 (8), for a round after the tenth, a failing test first.
     expect(followed).toBeGreaterThanOrEqual(BREAKABLE.length);
   });
 });

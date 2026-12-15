@@ -43,6 +43,8 @@ const rowName = (family: string) => `art.title.${family}`;
 const RIDER = 'art.title.rider';
 /** KIT 164: the row of a family's painted lettering, of its window alone as the painting is (tests/world/kit/ui_kit.lettering.test.ts). */
 const letteringName = (family: string) => `art.title.lettering.${family}`;
+/** KIT 186: the Ending's painting, a row of one window as the Title's is (tests/world/kit/ui_kit.ending.test.ts holds it). */
+const endingName = (family: string) => `art.ending.${family}`;
 /** The placeholders of the carried layouts that the rows stand for until the screens name them. */
 const paintingAt = (family: string) => `PLACEHOLDER ART OWED: Title painting, ${pxOf(family).join(' x ')} px`;
 const RIDER_AT = 'rider layer (knight; Greatsword rider owed)';
@@ -137,7 +139,8 @@ describe('the Title\'s painting, working pictures, each a row of its window\'s f
 
   it('gives a window one painting: no row but a painting and (KIT 164) a painted lettering carries a family\'s word, and each family reads one of each four', () => {
     const worded = Object.entries(parts).filter(([, row]) => row.window !== undefined).map(([name]) => name).sort();
-    expect(worded).toEqual([...FAMILIES.map(rowName), ...FAMILIES.map(letteringName)].sort());
+    // KIT 186: and the Ending's painting is a painting, a row of one window too.
+    expect(worded).toEqual([...FAMILIES.map(rowName), ...FAMILIES.map(letteringName), ...FAMILIES.map(endingName)].sort());
     for (const family of FAMILIES) {
       // what a loader told this family reads of the Title's rows: its own painting, its own lettering and the rider (src/ui/kit-register.ts, `inWindow`)
       const mine = Object.entries(parts).filter(([name, row]) => name.startsWith('art.title.') && (row.window === undefined || row.window === family)).map(([name]) => name).sort();
@@ -154,7 +157,8 @@ describe('the Title\'s painting, working pictures, each a row of its window\'s f
     const pack = JSON.parse(Buffer.from(made.files.get('pack.json')!).toString('utf8')) as { sheets: { file: string; hold?: string; window?: string }[] };
     const worded = pack.sheets.filter((s) => s.window !== undefined);
     // KIT 164: and of a painted lettering, a row of one window as a painting is.
-    expect(worded.map((s) => s.file).sort()).toEqual([...FAMILIES.map(rowName), ...FAMILIES.map(letteringName)].map((n) => parts[n]!.file).sort());
+    // KIT 186: and of the Ending's painting.
+    expect(worded.map((s) => s.file).sort()).toEqual([...FAMILIES.map(rowName), ...FAMILIES.map(letteringName), ...FAMILIES.map(endingName)].map((n) => parts[n]!.file).sort());
     for (const family of FAMILIES) {
       for (const name of [rowName(family), letteringName(family)]) {
         const sheet = pack.sheets.find((s) => s.file === parts[name]!.file)!;

@@ -6,7 +6,9 @@
 //
 //   node pipeline/art/ui_kit.trim.mjs            writes assets-src/ui-kit/trim/asked.json
 //   node pipeline/art/ui_kit.trim.mjs --only kit/<file> ...   writes the rows of these files alone into the plan as
-//                                                it stands; every other row stays as it is
+//                                                it stands; every other row stays as it is. A piece cut again
+//                                                from its take is named by its part (`--only button.seat`):
+//                                                its row of `recut` alone
 //   node pipeline/art/ui_kit.trim.mjs --check    writes nothing; exit 1 where a trimmed or recut picture is drawn
 //                                                larger than it is cut in some window, or the made pictures are
 //                                                not those of asked.json
@@ -197,6 +199,14 @@ export const REDRAW_HOW = {
  * A PICK OF MINE, said with the rev. Easy to undo: an empty list, and the three ship as the record cut them.
  */
 export const ENLARGE = ['icon.banish', 'icon.hold', 'icon.reroll'];
+/**
+ * THE BAR OF A PICTURE DRAWN LARGER THAN CUT (the lead's ruling of Dec 5, 2026, 5:03 AM MT, (c), as RECIPE.md, KIT 163,
+ * carries it: a picture a judged window draws at one and a half times its cut or more, at any Text size the carried
+ * layouts hold, is owed a larger cut; everything under it stands as drawn). A px of the picture drawn as this many
+ * px of the window, or more, is over the bar. A figure of the pipeline's judging, no size of the game. Named in
+ * KIT 176 (the keeper's row O2051) so that a test can hold a picture to it; until then it stood in words alone.
+ */
+export const OWED_LARGER_AT = 1.5;
 const BY_CODE = 'made again larger by code of the record\'s own picture, its edge brought back to the record\'s sharpness; no take, nothing generated';
 /**
  * A TRACK WITH A WELL'S MASK IS LEFT AS IT IS, AND ITS MASK (MY PICK, Dec 5, 2026, said to the lead with the rev):
@@ -530,10 +540,13 @@ async function main(argv) {
     const only = argv.includes('--only') ? argv.slice(argv.indexOf('--only') + 1) : null;
     if (only !== null && (only.length === 0 || !existsSync(path))) throw new Error('--only: name the files of the plan to write, on a plan that stands');
     // (KIT 136: a file named may be one painted again or made again larger by code: its row of `redrawn` is taken so.)
-    for (const f of only ?? []) if (!Object.hasOwn(planned.rows, f) && !Object.hasOwn(planned.redrawn, f)) throw new Error(`--only ${f}: the plan made now holds no row of it`);
+    // (KIT 185: or a piece cut again from its take, by its part's name: its row of `recut` is taken so, in the place it
+    // stands in. Until then a piece of `recut` could be asked larger by the whole plan alone, which moves every picture
+    // the measure would today ask another size of.)
+    for (const f of only ?? []) if (!Object.hasOwn(planned.rows, f) && !Object.hasOwn(planned.redrawn, f) && !Object.hasOwn(planned.recut, f)) throw new Error(`--only ${f}: the plan made now holds no row of it`);
     const stands = only !== null ? JSON.parse(readFileSync(path, 'utf8')) : null;
     const byName = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
-    const asked = only === null ? planned : { ...stands, redrawn: byName({ ...stands.redrawn, ...Object.fromEntries(only.filter((f) => Object.hasOwn(planned.redrawn, f)).map((f) => [f, planned.redrawn[f]])) }), rows: byName({ ...stands.rows, ...Object.fromEntries(only.filter((f) => Object.hasOwn(planned.rows, f)).map((f) => [f, planned.rows[f]])) }) };
+    const asked = only === null ? planned : { ...stands, recut: { ...stands.recut, ...Object.fromEntries(only.filter((f) => Object.hasOwn(planned.recut, f)).map((f) => [f, planned.recut[f]])) }, redrawn: byName({ ...stands.redrawn, ...Object.fromEntries(only.filter((f) => Object.hasOwn(planned.redrawn, f)).map((f) => [f, planned.redrawn[f]])) }), rows: byName({ ...stands.rows, ...Object.fromEntries(only.filter((f) => Object.hasOwn(planned.rows, f)).map((f) => [f, planned.rows[f]])) }) };
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, json(asked));
     const files = Object.values(asked.rows);

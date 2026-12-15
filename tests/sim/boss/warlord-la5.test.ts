@@ -6,6 +6,7 @@
 // loop run through the role (the last describe), to prove the answers are played.
 import { describe, expect, it, vi } from 'vitest';
 import { bossHelperCap } from '../../../src/data/index';
+import type { EnemyHit } from '../../../src/sim/contract/index';
 import { tellSeconds } from '../../../src/sim/boss/role';
 import type { Beat, BeatNow, Joint } from '../../../src/sim/boss/role';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
@@ -13,7 +14,7 @@ import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { PLATFORM_CREW, PLATFORM_CREW_KEY, crewOwn, platformCrew } from '../../../src/sim/boss/warlord-la5';
 import { NEAR, at, inside, phaseLog, rideTo, roleFixture, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { momentOf, moments, radians } from './helpers';
+import { TEST_WEAPON, momentOf, moments, radians } from './helpers';
 import type { BossFixture } from './helpers';
 
 /**
@@ -57,7 +58,8 @@ function mammoth(strong = false, land = LAND, crew = true) {
     bag: warlordOwn(f.fight),
     after: (last: string, nth = 1, loop = 0): Joint => ({ next: 'rest', last, nth, step: 0, loop }),
     beat: (joint: Joint) => seams.beat!(f.state, f.ctx, f.fight, f.body, joint),
-    hit: (now: BeatNow | null) => seams.hit!(f.state, f.ctx, f.fight, f.body, 1, now),
+    // `blow`: the hit itself, the last word of the seam (beat.ts, BeatSeams.hit); absent where the frame hands none.
+    hit: (now: BeatNow | null, blow?: EnemyHit) => seams.hit!(f.state, f.ctx, f.fight, f.body, 1, now, blow),
     riders: () => seams.riders!(f.state, f.ctx, f.fight, f.body),
   };
 }
@@ -77,6 +79,13 @@ function facing(way: number, riderTurn: number, strong = false): Mammoth {
   return m;
 }
 const ridesRound = (m: Mammoth, riderTurn: number) => rideTo(m.f, at(m.f.body.pos, m.bag.aim + riderTurn, m.f.body.radius * 4));
+/** A weapon's hit on it as the frame hands it: with no place and no kind, as a hit made before contract 2. */
+const bare = (m: Mammoth): EnemyHit => ({ enemyId: m.f.body.id, amount: m.f.body.maxHp, weapon: TEST_WEAPON, crit: false });
+/**
+ * A direct hit that comes from a place a turn off its facing, as far off as `ridesRound` puts the rider
+ * (EnemyHit.from, contract 2: a body of a weapon that flies or turns on its own).
+ */
+const blowFrom = (m: Mammoth, blowTurn: number): EnemyHit => ({ ...bare(m), kind: 'direct', from: at(m.f.body.pos, m.bag.aim + blowTurn, m.f.body.radius * 4) });
 /** The two rails: the rim of its body a quarter turn to either side of its facing. */
 const rails = (m: Mammoth) => [-1, 1].map((side) => at(m.f.body.pos, m.bag.aim + (side * Math.PI) / 2, m.f.body.radius));
 const linesOf = (beat: Beat) => beat.marks.map((mark) => mark.shape as Capsule);
@@ -203,6 +212,37 @@ describe('Platform Crew, Happens (LA5 l.133), Can do (l.134)', () => {
       expect(m.hit(now(m)), `${riderTurn}`).toBeNull();
       expect(crewOwn(m.f.fight)).toMatchObject({ rattled: -1, silenced: false });
     }
+  });
+
+  // "lands a hit on the Mammoth's flank or rump" (l.133) is where the BLOW falls. The seam is told the hit with the
+  // place it comes from (beat.ts, BeatSeams.hit; the keeper's row O2432), and the contract reads it (hits.ts, hitOrigin).
+  it('the flank or the rump is the blow\'s, not the rider\'s: a hit that comes from its rump or from either flank rattles the platform while he rides before its tusks', () => {
+    for (const blowTurn of [Math.PI, Math.PI / 2, -Math.PI / 2, Math.PI / 4 + NEAR, -Math.PI / 4 - NEAR]) {
+      const m = facing(Math.PI / 7, 0);
+      expect(m.hit(now(m), blowFrom(m, blowTurn)), `${blowTurn}`).toEqual(RATTLE);
+      expect(crewOwn(m.f.fight)).toMatchObject({ rattled: m.bag.loop, silenced: true });
+    }
+  });
+
+  it('a hit that comes from before its tusks rattles nothing while he rides at its rump', () => {
+    for (const blowTurn of [0, Math.PI / 4 - NEAR, -Math.PI / 4 + NEAR]) {
+      const m = facing(Math.PI / 7, Math.PI);
+      expect(m.hit(now(m), blowFrom(m, blowTurn)), `${blowTurn}`).toBeNull();
+      expect(crewOwn(m.f.fight)).toMatchObject({ rattled: -1, silenced: false });
+    }
+  });
+
+  it('a strike that says its kind and has no place on the ground falls on no flank: it rattles nothing', () => {
+    const m = facing(Math.PI / 7, Math.PI);
+    expect(m.hit(now(m), { ...bare(m), kind: 'direct' })).toBeNull();
+    expect(crewOwn(m.f.fight)).toMatchObject({ rattled: -1, silenced: false });
+  });
+
+  it('a hit that says neither a place nor a kind is read from where the rider is, as it was', () => {
+    const rump = facing(Math.PI / 7, Math.PI);
+    expect(rump.hit(now(rump), bare(rump))).toEqual(RATTLE);
+    const tusks = facing(Math.PI / 7, 0);
+    expect(tusks.hit(now(tusks), bare(tusks))).toBeNull();
   });
 
   it('only "during that 0.60 s window": not in the Bolt line\'s time, not in the throw, not in another beat, not with no beat under way', () => {

@@ -23,7 +23,7 @@ import { showItem, supplyOf } from '../item-art';
 import type { Line } from '../card-lines';
 import { LINES } from './stable';
 import { ITEMS, itemOf, kindOf } from './store';
-import { REASON, handDetail, handPane, handStrip } from './hand-detail';
+import { handDetail, handPane, handStrip } from './hand-detail';
 import { handNames } from './g2/hand-names';
 import { layFirstHandLesson, lowerHandForLesson, underLesson } from './first-hand-lesson';
 import { layBuildRows } from './first-hand-rows';
@@ -1116,19 +1116,15 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   for (const [tool, left] of [['reroll', c.reroll], ['hold', c.hold], ['banish', c.banish]] as const) {
     for (const el of byKey(elements, `run.card.tool_${tool}`)) { el.vars = { charges: left }; if (tools[tool] !== TOOL_READY) el.off = true; }
   }
-  // A DIM TOOL SAYS WHY IN ITS HELPER'S PLACE (row O3226, floor reader 7's find; game-plan/LEAD-RULINGS.md
-  // LR350: "A dimmed tool shows its reason in the helper's place"; game-plan/SCREENS-run.md l.1049; exact-rules
-  // C1: "Show a reason when a tool has a charge but no target or alternative"): where the file lays a line
-  // beside a tool, the line of a tool the rules tell any word but ready is its reason, by the lead's mapping
-  // of Dec 6, 2026 (./hand-detail.ts `REASON`, the caption on demand's own); a ready tool keeps the line the
-  // file lays. Skip too: it is never dimmed here, and the rules tell it all the same (noItem on a hand of
-  // supplies alone). The reasons some files type under a tool were composed for one hand each; here the
-  // rules' word is asked on every hand.
-  for (const { tool, line } of toolLines(elements)) {
-    const word = (Object.keys(tools) as (keyof typeof tools)[]).find((name) => tool.name.endsWith(` ${name}`));
-    const reason = word === undefined ? null : REASON[tools[word]](word);
-    if (reason !== null) line.text_key = reason;
-  }
+  // NO CAPTION STANDS UNDER A TOOL AT REST (row O3507; kit/addenda/037-level-up-is-a-moment.md l.128, rule 2 (e):
+  // "Screen 4's and C6's captions of the four tools, visible: no caption at rest; a tool's caption opens on
+  // demand (rule 5)"; l.131, rule 5: "A tool with no charge left and a tool that cannot act keep today's dimmed
+  // states, their reason on demand"): the line a file lays beside a tool, what the tool does or a reason typed
+  // there for one hand, is not drawn. Both stand in the caption on demand (./hand-detail.ts, the plate over
+  // the tool: by the finger's rest, and by the focus at the foot of this binder). It ends row O3226's reading
+  // (LR350, "A dimmed tool shows its reason in the helper's place"), which rule 2 (e) changes for this screen.
+  // To undo: this line out, and the files' lines stand again.
+  for (const { line } of toolLines(elements)) line.hidden = true;
   // Exact-rules C5, LR234, as the cards module pays it: the hand's cost times skip_xp_share, rounded down, never under its floor.
   setVars(elements, 'run.card.tool_skip_xp', { xp: Math.max(SKIP_FLOOR_XP, Math.floor(overlay.cost * settingNumber('skip_xp_share'))) });
   bindBuildStrip(elements, state, sibling);
@@ -1168,12 +1164,18 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // THE DETAIL ON DEMAND (rule 4; the second screens helper's src/ui/binders/hand-detail.ts, his word of
   // 1:16 PM MT): the sheet over the card or the caption over the tool the finger has rested on, laid last.
   // Null or absent: nothing changes.
-  handDetail(elements, { state, file }, (ui as RunUiFacts).handDetail);
+  const rested = handDetail(elements, { state, file }, (ui as RunUiFacts).handDetail);
   // THE DETAIL STRIP (rule 4: "wherever a card or a tool has the focus of a mouse, keys or a controller, on
   // every shape"; the second screens helper's `handStrip`, his word of 6:47 PM MT; the lead's of 6:48 PM: "the
   // call line in level_up.ts is yours"): the room a file names for it, drawn from the fact of the focus. A
   // file that names no room draws no strip.
-  handStrip(elements, { state, file }, (ui as RunUiFacts).handFocus);
+  const focus = (ui as RunUiFacts).handFocus;
+  const strip = handStrip(elements, { state, file }, focus);
+  // A TOOL'S CAPTION BY THE FOCUS, ON A FILE THAT NAMES NO ROOM FOR THE STRIP (row O3507; rule 4: "wherever a
+  // card or a tool has the focus of a mouse, keys or a controller, on every shape"; rule 2 (e): "a tool's
+  // caption opens on demand"): the plate over the tool, as a finger at rest lays it and as `handStrip` lays it
+  // where a room is named. One caption at a time: none beside what a finger's rest has laid.
+  if (strip === null && rested === null && focus !== null && focus !== undefined && 'tool' in focus) handDetail(elements, { state, file }, focus);
 }
 
 /** The list an element lies in: the file's own, or the children of the element that holds it; null where it is in none. */

@@ -25,7 +25,7 @@ import { flareShare, paintUnder } from './flare';
 import { BELL_PART } from './open';
 import { ringLeft } from './pyre';
 import { REDUCE_MOTION } from './rings';
-import { LOOK } from './steel';
+import { LOOK, PART as STEEL_PART } from './steel';
 import type { FrameBook, FrameFacts } from './steel';
 
 export const STONE_LOOK = 'rune_stones';
@@ -128,6 +128,56 @@ export const STONE_FLASH = {
   tickAlpha: 0.95,
   /** sheet.py l.57 (150, 96, 255): violet-indigo, by eye from the ticks of the plan's picture. */
   tickTint: 0x9660ff,
+} as const;
+
+/**
+ * THE FRAMES of a spent stone's grit: NO TAKE AND NO NEW FRAME. They are the steel part's kept pieces (the
+ * common pack, in every land; assets-src/fx-steel/part.json): its ring of shards, tinted to the stone's own
+ * rim, for the chips, and its two dusts for the sand (as the giant's shuffle takes them, ogre.ts).
+ */
+export const STONE_GRIT_FRAMES = { chips: `${STEEL_PART}/shards`, sandThick: `${STEEL_PART}/dust-1`, sandThin: `${STEEL_PART}/dust-2` } as const;
+
+/**
+ * THE PICKS of the grit of a stone the rules have let go (the keeper's row O2866, Dec 12, 2026: "A RUNE STONE
+ * LET GO FADES WHERE IT STANDS WITH NO TRACE"; tests/world/effects/stone-grit.test.ts, red first). THE PLAN'S
+ * WORD for a stone's end is its sound, the cue W040 (game-plan/sound/cues.tsv l.63; game-plan/SOUND.md l.314):
+ * "A small stone crumbling to grit: a soft dry crunch and a short sift of sand. Low and brief." Each pick is a
+ * share, a count or a colour: the lengths are shares of the stone's hit radius, so that Area scales them; the
+ * times are shares of the kept time the item tells (`keptUntil` less `endAt`: no length of the scene's is
+ * read here and none is typed). A working look under the lead's guard (fx20), seen in motion on the strip of
+ * the row. THE FIRST LOOK, said in the record: pieces of the stone's own two frames drawn small read as blue
+ * berries with runes on them, not as crumbs, and the stone going out evenly stood as a ghost over them.
+ */
+export const STONE_GRIT = {
+  /**
+   * The pieces of one stone, in the order laid (the sand under the chips). `across`: a piece's width where it
+   * lies, as a share of the reach's whole width; `body`: its strength at the most (paint, not light: the
+   * player's Effect brightness does not dim it, as the stone and its shadow). The two rings of chips are of
+   * two widths, so that they do not lie spoke on spoke.
+   */
+  pieces: [
+    { frame: STONE_GRIT_FRAMES.sandThick, across: 0.7, body: 0.8 },
+    { frame: STONE_GRIT_FRAMES.chips, across: 1, body: 0.9 },
+    { frame: STONE_GRIT_FRAMES.sandThin, across: 0.9, body: 0.65 },
+    { frame: STONE_GRIT_FRAMES.chips, across: 0.6, body: 0.9 },
+  ],
+  /** The share of its lying width a piece begins at: inside the stone's own round, so that the grit comes out from under it. */
+  from: 0.4,
+  /** How far the grit reaches where it lies, from the ground point, as a share of the HIT radius: inside what the stone could hit, on its shadow's own shape (the plan's, BALANCE-feel.md l.200). */
+  reach: 0.9,
+  /** The share of the kept time in which the grit falls from the height the stone flew at to the ground and flies out to its lying width; it lies from then. */
+  falls: 0.5,
+  /** The share of the kept time over which a piece comes, and the share from which it thins evenly to nothing (kit/FAULTS.md, flicker or pop: none stands whole on its first tick, none is cut off whole). */
+  comes: 0.15,
+  thinsFrom: 0.5,
+  /** The tint laid on the chips: the steel's bright shards greyed to the stone's rim. By eye. */
+  tint: 0xd0cedc,
+  /**
+   * How the stone itself goes: its share left, raised to this. 1 would be the even fall of every other kept
+   * shape (ringLeft), as it stood until this row: the stone then stands half seen at half the time, a ghost
+   * over its own grit. 2: it has gone to a quarter by then, and still falls on every tick.
+   */
+  stoneGoes: 2,
 } as const;
 
 /** The words of the player's `flashing` (game-plan/GAME-PLAN-settings.md l.36), as `WorldSink.flashing` hands them. */
@@ -289,6 +339,43 @@ export function stoneBounce(book: FrameBook, stoneRadiusL: number, lightRadiusL:
 }
 
 /**
+ * THE GRIT of a stone the rules have let go (STONE_GRIT; the row O2866), laid UNDER the stone as it goes out.
+ * `spent`: the share of the kept time gone, by the even fall of a kept shape (ringLeft: over 0 on the first
+ * kept tick, under 1 on the last). Every piece begins small inside the stone's round at the height the stone
+ * flew at, falls to the ground (faster as it falls) while it flies out to its lying width (slower as it
+ * comes to lie), lies there, and thins to nothing with the kept time. A piece is laid as painted or turned
+ * half round, by the stone's id and its place in the row (no other turn: the ground's squash below is the
+ * picture's own height, and a piece turned otherwise would lie on a slanted oval): the same stone on the
+ * same tick is laid the same, and nothing here is random or reads a clock.
+ * `flat`: the ground's own squash, the shadow's height over its width (the plan's, by the painter's
+ * `shadow`): a piece stands upright while it falls and lies at that squash, so that the grit lies on the
+ * shape of what the stone could hit. Under Reduce motion (the bit of `flags`; rings.ts, REDUCE_MOTION:
+ * "nothing of these lights grows; all of it fades as it does") no piece falls or flies out: each
+ * stands as it would come to lie and comes and thins as it does moving. NOT TOLD ON MAIN c8fa7029
+ * (src/scenes/level/model.ts, at the shapes: a weapon's shape carries no bit of Reduce motion): until the
+ * scene says it, the grit falls under Reduce motion too (a fall of the stone's own height, over the kept time).
+ */
+function layGrit(item: WorldItem, sink: WorldSink, book: FrameBook, spent: number, flat: number): void {
+  if (item.endAt === undefined || !(spent > 0)) return;
+  const g = STONE_GRIT;
+  const shown = clamp01(spent / g.comes) * clamp01((1 - spent) / (1 - g.thinsFrom));
+  if (!(shown > 0)) return;
+  const still = ((item.flags ?? 0) & REDUCE_MOTION) !== 0;
+  const fallen = still ? 1 : clamp01(spent / g.falls);
+  const out = 1 - (1 - fallen) * (1 - fallen);
+  const y = item.y - settingNumber('shot_flight_height_L') * STONES.low * (1 - fallen * fallen);
+  const lie = 1 + (flat - 1) * fallen;
+  const id = Math.abs(Math.trunc(item.id));
+  g.pieces.forEach((piece, i) => {
+    const f = book(piece.frame);
+    if (!f || !(f.wL > 0)) return;
+    const wide = 2 * item.size * g.reach * piece.across * (g.from + (1 - g.from) * out);
+    const rot = (((id >> 1) + i) & 1) * 0.5 * TURN;
+    sink.picture(piece.frame, item.x, y, wide, wide * (f.hL / f.wL) * lie, rot, piece.frame === STONE_GRIT_FRAMES.chips ? g.tint : WHITE, piece.body * shown, f.ax, f.ay, false);
+  });
+}
+
+/**
  * The painter of one stone. `partRadiusL`: the radius the part is cut for (STONE_PART_SETTING).
  * `ticksASecond`: the rules' ticks in a second (index.ts hands it; this file reads no clock).
  * `shadow`: the game names none and the plan's stands; a sheet's page may set another beside it (dev/dev.ts).
@@ -302,12 +389,18 @@ export function runeStone(book: FrameBook, partRadiusL: number, ticksASecond: nu
     if (!f) return;
     const left = ringLeft(item, sink);
     if (!(left > 0)) return;
-    layShadow(item, sink, left, shadow());
-    layTrace(item, sink, book(STONE_LIGHT_FRAMES.bolt), left * brightness(sink));
+    const shade = shadow();
+    // a stone let go goes out sooner than evenly (STONE_GRIT.stoneGoes), its shadow with it; one the rules list is whole
+    const whole = item.endAt === undefined ? left : Math.pow(left, STONE_GRIT.stoneGoes);
+    layShadow(item, sink, whole, shade);
+    // the trace goes out with its stone, by the stone's own share (tests/world/effects/stone-bounce.test.ts holds it)
+    layTrace(item, sink, book(STONE_LIGHT_FRAMES.bolt), whole * brightness(sink));
     const k = (item.size / partRadiusL) * STONES.share;
     const flown = item.stateSince !== undefined && sink.now !== undefined && ticksASecond > 0 ? (sink.now - item.stateSince) / ticksASecond : 0;
     const stand = (Math.abs(Math.trunc(item.id)) % STONES.stands) * STONES.apart;
+    // a stone let go: its grit under it (the row O2866); none while the rules list it
+    layGrit(item, sink, book, 1 - left, shade.wide > 0 ? shade.tall / shade.wide : 1);
     const rot = ((flown * STONES.turnsASecond + stand) % 1) * TURN;
-    sink.picture(name, item.x, item.y - settingNumber('shot_flight_height_L') * STONES.low, f.wL * k, f.hL * k, rot, WHITE, left, f.ax, f.ay, false);
+    sink.picture(name, item.x, item.y - settingNumber('shot_flight_height_L') * STONES.low, f.wL * k, f.hL * k, rot, WHITE, whole, f.ax, f.ay, false);
   };
 }

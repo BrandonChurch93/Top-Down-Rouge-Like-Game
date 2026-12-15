@@ -60,6 +60,7 @@ import type { Rect } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { WINDOW_NAMES as NAMED, composed, handLimit, layoutFile, makeCore } from './helpers';
+import { oweHand } from './next-hand';
 
 /** The windows of the showcase (its list holds a note beside them). */
 const WINDOW_NAMES = NAMED.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
@@ -232,6 +233,8 @@ function tell(window: string, scale: number): Told {
   expect(opened.handNo, 'the first hand of the run').toBe(FIRST);
   const first = look(core);
   close(core);
+  // The second hand is owed by the test's hand, not waited for from the fight (./next-hand.ts; lb257, row O3780).
+  oweHand(core);
   toHand(core, opened.handNo);
   return { files, first, second: look(core) };
 }

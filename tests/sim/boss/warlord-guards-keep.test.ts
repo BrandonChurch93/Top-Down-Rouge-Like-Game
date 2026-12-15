@@ -17,6 +17,14 @@
 // tests/sim/boss/warlord-sent-ride.test.ts has it: the knight starts as a first ride starts, the wave's
 // clock is put one tick before the fight and the fights before it are marked done, and his health is filled
 // before every tick (whether he lives among the guards is not asked). Nothing else of the game is written.
+//
+// THE MUSTER LINE'S KEEP LASTS ON INTO ITS MARCH (the keeper's row O3453; l.485 "none may cut off the rider's
+// way out"; src/sim/boss/warlord.ts, `rowAhead`): the stronger form's guards are kept off the knight from
+// the Muster Line's tell until its row has passed him, so to this file a Muster Line's tell ends on the
+// first tick on which the row has passed him (or the march is over), read from the bands that hurt
+// (./warlord-march). Every clause below is asked of those marching ticks as of the tell's own. On a tick on
+// which the row's back crosses him (within one tick's march of his ground point) nothing is asked: neither
+// word is due. tests/sim/boss/warlord-way-out-march.test.ts holds the march by itself, on land 3.
 // No number of the game is typed here.
 import { describe, expect, it, vi } from 'vitest';
 import { WARLORD_KEY, warlordOwn } from '../../../src/sim/boss/warlord';
@@ -25,6 +33,7 @@ import type { BossFight, Enemy, SimEvent, State, Vec } from '../../../src/sim/co
 import { buildModules, createSim } from '../../../src/sim/index';
 import { BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
 import { fightOf } from './role-helpers';
+import { before as rowBefore, marchOf, passed as rowPassed } from './warlord-march';
 
 /**
  * The time limit of a test of this file, in the machine's milliseconds: it rides the real loop with every
@@ -147,6 +156,11 @@ interface Keep {
   kept: number;
   freed: number;
   turn: number;
+  /**
+   * The guards that lived after the tick before and live no more on the tick the tell ended: fallen after the
+   * Warlord's step of that tick (the roles' builder's turn of Dec 10, 2026, 3:47 PM MT, by his yes by name).
+   */
+  fell: number;
   /** After it, before the Warlord's next tell: the cards its guards began, and the guards that came nearer the knight than they stood at its last tick. */
   cardsAfter: number;
   cameOn: number[];
@@ -171,13 +185,21 @@ function keepsOf(strong: boolean, seed: number, still: boolean): Keep[] {
   let before = new Map<number, { at: Vec; to: Vec; walked: boolean }>();
   /** Where every body of the field stood after the tick before. */
   let stood = new Map<number, Vec>();
+  /** The guards that lived after the tick before. */
+  let lived = new Set<number>();
   rideIn(strong, seed, still, (state, fight, events) => {
     const tick = state.clock.tick;
     const own = warlordOwn(fight);
     const guards = guardsOf(state, fight);
+    const livedBefore = lived;
+    lived = new Set(guards.map((e) => e.id));
     const knight = state.rider.pos;
     const ring = fight.ring!;
-    const telling = own.phase === 'tell';
+    // A tell of the Warlord's own; and a Muster Line's march while its row has not passed the knight.
+    const march = marchOf(state, fight);
+    const telling = own.phase === 'tell' || (march !== null && rowBefore(march));
+    // The row's back crosses him on this tick: the keep has neither ended nor stands, to this reading.
+    if (!telling && now !== null && march !== null && !rowPassed(march)) return false;
     if (!telling) {
       before = new Map();
       stood = new Map();
@@ -199,6 +221,7 @@ function keepsOf(strong: boolean, seed: number, still: boolean): Keep[] {
           if (e.holdAttackUntil === undefined || !(tick + 1 < e.holdAttackUntil)) now.freed += 1;
         }
         now.turn = guards.length > 0 && !guards.some((e) => e.act !== undefined && e.act.state !== 'move') ? 1 : 0;
+        now.fell = [...livedBefore].filter((id) => !guards.some((e) => e.id === id)).length;
         out.push(now);
         last = now;
         now = null;
@@ -217,7 +240,7 @@ function keepsOf(strong: boolean, seed: number, still: boolean): Keep[] {
       if (guards.length === 0) return false;
       if (out.length >= KEEPS) return true;
       last = null;
-      now = { attack: own.attack, from: tick, to: tick, guards: [], guardTicks: 0, unsaid: 0, offPlace: 0, touching: 0, begun: [], nearer: 0, stood: 0, farther: 0, crowded: 0, touches: [], strikes: [], strays: [], kept: 0, freed: 0, turn: 0, cardsAfter: 0, cameOn: [], inReach: 0, touchesAfter: 0, strikesAfter: 0 };
+      now = { attack: own.attack, from: tick, to: tick, guards: [], guardTicks: 0, unsaid: 0, offPlace: 0, touching: 0, begun: [], nearer: 0, stood: 0, farther: 0, crowded: 0, touches: [], strikes: [], strays: [], kept: 0, freed: 0, turn: 0, fell: 0, cardsAfter: 0, cameOn: [], inReach: 0, touchesAfter: 0, strikesAfter: 0 };
     }
     now.to = tick;
     const after = new Map<number, { at: Vec; to: Vec; walked: boolean }>();
@@ -306,7 +329,11 @@ describe('the guards keep their distance in the Warlord\'s own tells, in a ridde
         expect(k.touches, what).toEqual([]);
         expect(k.kept, what).toBe(0);
         // The turn after the tell: one guard is free at its next step, none where a card is under way.
-        expect(k.freed, what).toBe(k.turn);
+        // The loop's order (src/sim/loop/sim.ts l.374 to l.377: rider.move, enemies.move, boss.move,
+        // weapons.fire): the Warlord writes the turn on what stands at its step; a guard the knight's weapons
+        // fell after that step, on the same tick, took the turn with it, and the next has it one step later.
+        if (k.fell === 0) expect(k.freed, what).toBe(k.turn);
+        else expect(k.freed, what).toBeLessThanOrEqual(k.turn);
         expect(k.strays, what).toEqual([]);
         // The walk (the enemies', on the role's word): no step of a walking guard leaves the place its
         // step read farther, but where it gives way to a body pressed on it.
@@ -316,6 +343,7 @@ describe('the guards keep their distance in the Warlord\'s own tells, in a ridde
       }
       // Guards walked toward their places in the ride.
       expect(got.reduce((n, k) => n + k.nearer, 0)).toBeGreaterThan(0);
+      console.log(`  ${r.name}: ${got.filter((k) => k.fell > 0).length} of ${got.length} tells ended on a tick a guard fell after the Warlord's step`);
     }, REAL_RIDE_MS);
   }
 });
@@ -328,6 +356,7 @@ describe('THE STILL KNIGHT and the guards of land 1\'s Warlord (ENEMIES-bosses.m
       let near = 0;
       let out = 0;
       let onPlace = 0;
+      let pressedOut = 0;
       for (const k of got) {
         const what = `the ${k.attack}'s tell from tick ${k.from} to ${k.to}`;
         for (const g of k.guards) {
@@ -337,12 +366,17 @@ describe('THE STILL KNIGHT and the guards of land 1\'s Warlord (ENEMIES-bosses.m
           near += 1;
           // It ends farther off than it began, and no farther than the keep: it walked out, to its place.
           if (!g.pressed) expect(g.last, `${what}, guard ${g.id}, ${g.first} L off when it began`).toBeGreaterThan(g.first);
-          expect(g.last, `${what}, guard ${g.id}`).toBeLessThanOrEqual(keepL + HAIR);
+          // A guard a halted body presses out beyond the keep keeps its distance (l.485): two guards on one
+          // bearing have one place (the role's keepPlace), and bodies halt at touch (O969). Turned by the
+          // enemies' builder on the roles' builder's yes by name (Dec 10, 2026, 3:40 PM MT).
+          if (!g.pressed) expect(g.last, `${what}, guard ${g.id}`).toBeLessThanOrEqual(keepL + HAIR);
+          else if (g.last > keepL + HAIR) pressedOut += 1;
           if (g.last > g.first) out += 1;
           if (Math.abs(g.last - keepL) <= HAIR) onPlace += 1;
         }
       }
       // Such guards were there, they walked out, and some stood on their place, the keep from him, at a tell's last tick.
+      console.log(`  ${r.name}: ${near} guards walked a whole tell from nearer than the keep; ${out} ended farther off, ${onPlace} on their place, ${pressedOut} pressed out beyond the keep`);
       expect(near).toBeGreaterThan(0);
       expect(out).toBeGreaterThan(0);
       expect(onPlace).toBeGreaterThan(0);

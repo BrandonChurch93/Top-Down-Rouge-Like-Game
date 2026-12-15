@@ -22,7 +22,7 @@
 // comes through (./elite-return.test.ts, ./elite-top.test.ts), the health and the timers it comes with
 // (./run.test.ts, ./kept-note.test.ts), a return deferred by a map's walls (./walls.test.ts), an elite that
 // fell due in the fight (./elite-return.test.ts: elite_resume_delay_s).
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { enemyById } from '../../../src/sim/contract/index';
 import type { LevelId, SimEvent, State } from '../../../src/sim/contract/index';
 import { levels, settingNumber } from '../../../src/data/index';
@@ -136,6 +136,10 @@ function rideToEnd(level: { id: LevelId; fight: number }, end: 'slain' | 'away')
     resumed.push(st.clock.tick);
     resume(st, cx);
   };
+  // The tap is taken off again when the test that rides here has ended, however it ends (row O3282, the lead's
+  // ruling ct112: the eight module objects are the same for every ride of a test file, so a tap left on would
+  // count the next ride's calls with its own).
+  onTestFinished(() => { modules.director.resume = resume; });
   const rider = new AwayRider(seed, 'far');
   const step = (): SimEvent[] => {
     state.rider.hp = state.rider.maxHp;

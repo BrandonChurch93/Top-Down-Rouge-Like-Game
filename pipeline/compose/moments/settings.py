@@ -100,6 +100,15 @@ planning's module already lays: no code of the module is changed and this file h
    on it alone". A twin of a form with the tip comes out of build() or is not laid (the second screens helper's
    word of Dec 11, 2026, 12:20 PM MT); none is laid another way. The form itself serves there, with no legend.
    No code of the module is changed.
+
+4. The Save group over a paused ride after Export (floor reader 3's failing test of Dec 10, 2026,
+   tests/app/export-tip-over-pause.test.ts; the lead's s2ap). GAME-PLAN-settings.md l.68: Export is "Allowed from
+   Title, Main and Pause"; rulings/LR508.md (g): `Save code copied.` "shows in the `tooltip` part over Export
+   after the code is copied"; (h): "From Pause Import and Delete are dim." The planning lays the paused group
+   (`save_from_pause`) and the tip (`save_export_done`) each alone, the tip outside a run only, so over a
+   paused ride the press copied the code and no file said so. `save_from_pause_export_done_not_approved` is the
+   module's own state of the paused group with `export_done` on, nothing wrapped, the list brought to Export as
+   in part 3.
 """
 TOUCH = ['upright_phone', 'sideways_phone', 'ipad']
 PHONES = ['upright_phone', 'sideways_phone']
@@ -123,6 +132,7 @@ SAVE_FORMS = [
 
 
 MARK = '_not_approved'
+PAUSED_TIP = 'save_from_pause_export_done'      # part 4: the paused group with Export's tip
 EXPORT = 'menu.settings.export'      # the words of the button the tip speaks of (screens/settings.py, the Save group)
 TIP = 'tip over export'              # the name the module gives the tip (screens/settings.py, tip_over())
 STEP = 0.5                           # the library's half point: the least move of a list (screens/settings.py, the list's places)
@@ -269,6 +279,10 @@ def more(mod):
     for mid, entry, state, says in SAVE_FORMS:
         out.append({'id': f'{mid}_not_approved', 'entry': save + entry, 'state': dict({'group': 'save'}, **state),
                     'note': 'NOT APPROVED. PROPOSAL moment (not in the list; the row O2812): ' + says})
+    out.append({'id': f'{PAUSED_TIP}{MARK}', 'entry': 'Pause, SETTINGS, Save, Export save code',
+                'state': {'group': 'save', 'opener': 'pause', 'export_done': True, 'scroll': 'export'},
+                'note': 'NOT APPROVED. PROPOSAL moment (not in the list; floor reader 3\'s finding): the tip of `save_export_done` over '
+                        'Export save code on the paused group of `save_from_pause` (Import and Delete dimmed with their reason).'})
     by_id = {m['id']: m for m in mod.moments()}
     for mid in FORCED:
         m = by_id[mid]; st = dict(m['state']); st['values'] = dict(st.get('values') or {}, reduce_motion='on')

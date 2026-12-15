@@ -2,6 +2,37 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## O3526, a lord's death and the hand queue: CURED IN PART on 7a0cb132. Dec 12, 2026, 11:50 PM MT
+
+- THE HEAD: `7a0cb132069b2be2ee6532b3ebc30f60e548c71a` at origin `agent/cards-o3526-lord-death-no-hand`, the
+  red `c971073516f772f94899d873541489e261c24dec` first, over main `02dfdff035c829feb1a1b9021385ca3a125d15e6`.
+  PASSED by floor reader 5 at 11:49:40 PM MT; pushed 11:50:22 PM MT on K1's line; handed in as cch267.
+- CURED (MEASURED, the new test `tests/sim/cards/lord-death-no-hand.real.test.ts` alone, 8 lands by 2
+  clauses on the real loop): on main's tree 16 failed of 16 (a hand was opened in a lord's death and stood
+  over the play); with the cure 16 of 16. The cure is one fact read in `src/sim/cards/index.ts`: no
+  drafting while `state.boss.stage` is the contract's `'dying'` (the lords builder named the fact). No PICK.
+- A PART LEFT, WHAT A PLAYER SEES: a hand already owed AT the lock stays on the queue to the ring's break, so
+  the HUD says level-ups waiting, for a hand that never comes, through the death (the cure's message: such an
+  entry leaves the queue at the ring's break, or at the first call of the cards before it). It ends with the lords builder's call of
+  `cards.atClear` in `lock()` on his own head, his failing test first (the lead's ct141).
+- A WORD OF THE RED COMMIT'S MESSAGE THAT THE TEST DOES NOT ASK (floor reader 5's finding 1; the message is
+  not amended): its l.17 to l.19 say a hand owed at the lock "is gone after the first step from the lock".
+  The test asks that no hand is opened to the ring's break and that the queue is empty AT the break; it says
+  so at its own head. The step the entry leaves the queue is held by no test of mine.
+- A CLAUSE OF A TEST TURNED (the lead's pr238; K1's yes of 11:42:18 PM MT), `tests/sim/cards/limits.test.ts`.
+  BEFORE: the guard took a file to ride the real rules where its own text names `createSim` or the chests'
+  fixtures, and asked `CARRIED_FILE_MS` of every other file, so of a file that rides the real loop through
+  `lordRide` of `tests/sim/boss/lords/union-ride.ts`. NOW: it asks `REAL_RIDE_MS` of such a file too
+  (`tests/sim/cards/helpers.ts` l.17 to l.21). Teeth: one made case seen red (1 failed | 63 passed of 64),
+  removed; the guard alone 63 of 63. Commit 1 leaves the guard red by one test that is not the row's.
+  A slip of mine on the way: a first wording of the guard's comment named `createSim` and turned the guard's
+  own line red; reworded before the commit.
+- ONE NAME FOR THREE THINGS in the new test (floor reader 5's finding 3): `FIRST` stands for a count of one,
+  for the phase a ride begins from, and for the share handed to `lordRide` (l.59). Not changed on this head.
+- NOT RUN: the whole `npm test`, a build, the stored rides (whether `src/data/MANIFEST.json` moves is UNKNOWN;
+  the head does not write it), the whole-tree type check, `tests/sim/cards/outside-rides.test.ts` (NOT RUN
+  FOR THE TREE: it walks `assets-src`).
+
 ## The Herald's carry of land 7 on the footing of a stride (the enemies' builder's ask): one test file. Dec 11, 2026, 2:08 PM MT
 - THE ASK (the enemies' builder, Dec 11, 2026, 1:57 PM MT; found by floor reader 5): l.294 of `tests/sim/boss/warlord-la7-ride.test.ts` on main turns red over his movers' head 6b9cef499f1ad82c496a95409a0f500ea34f2a6f (agent/enemies-filebody): the stronger form, seed 20261202, the other rider, `carry.beyondL` 0.8200000147211574. STATED by him: a Heavy guard's touch starts a grace, the knight rides into the Herald under it, the grace ends with him deep inside the rim, and the rider's shoveOff brings him out a pace a tick.
 - THE HEAD: agent/cards-la7-carry, cut at main 567ee9a466656a93f6da0c69238ac5473a6f54e5; the test's commit 04347677a0fff7b19f7c324e11402a5b59f220c9; this report over it. One file of tests/ and this report; no file of src/; `src/data/MANIFEST.json` does not move; no stored ride moves.

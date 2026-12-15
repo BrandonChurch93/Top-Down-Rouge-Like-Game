@@ -30,7 +30,10 @@ import { dropFloors, holdFloors, rowsOf, sweep } from './ride-sweep';
 import type { Row, Swept } from './ride-sweep';
 import { rideOfView } from './showcase-ride';
 
-const EIGHTH = 'judged/la1-8-none-seed-20261204-wide.json';
+/** The eighth level, no pick, in the wide window: read by the view of the showcase that names it (config/showcase.json:
+ *  the run's screens, a Defeat inside a boss's ring on the wide screen) and by no name of a file. PICK: that view's
+ *  ride is the walled map with gates this test wants; its first clause bites if a later record gives the view another. */
+const EIGHTH = rideOfView('screens-run', 'still5');
 /** The tenth level, every pick: read by the view of the showcase that names it (config/showcase.json: the land's
  *  lord on the iPad) and by no name of a file (tests/world/floors/showcase-ride.ts). */
 const TENTH = rideOfView('land-1', 'still3');

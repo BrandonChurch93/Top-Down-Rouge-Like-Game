@@ -1,0 +1,90 @@
+{
+  "note": "Written by `python3 assets-src/ui-kit/head_soft/make.py`; never by hand. A WORKING PICTURE, NOT APPROVED: the soft dark plate of the heading of Level up (KIT 194, the keeper's row O3522; kit/addenda/037-level-up-is-a-moment.md l.60; the lead's sm108 of Dec 12, 2026, F4 (c)). Made by code alone, of no take. Bound in no row and cut into no pack (the lead's kp120 (2)).",
+  "status": "not approved",
+  "largest": {
+    "px": 255.12,
+    "window": "3840 x 2160",
+    "sketch": "Computer",
+    "letters_pt": 58.0,
+    "letters_of": "kit/addenda/037-level-up-is-a-moment.md l.86"
+  },
+  "cuts": {
+    "plate.heading.soft": {
+      "file": "plate.heading.soft.png",
+      "size": [
+        310,
+        256
+      ],
+      "bytes": 5667,
+      "sha256": "af4398ee9d6ffc559183ef39e73037b12821d62775ba5f6af6dab5557839409d",
+      "kind": "plate",
+      "caps": [
+        153,
+        153
+      ],
+      "run": 4,
+      "ink": "#1b0e02",
+      "ink_of": "src/data/ui/styles.json treatments.gold.base (the treatment of styles.title)",
+      "strength": 0.65,
+      "strength_of": "kit/addenda/038-level-up-keeps-one-margin.md l.44",
+      "alpha_most": 166,
+      "fall": {
+        "across": [
+          3,
+          5
+        ],
+        "down": [
+          1,
+          5
+        ],
+        "across_px": 152,
+        "down_px": 51
+      },
+      "bleed": null
+    },
+    "plate.hint.soft": {
+      "file": "plate.hint.soft.png",
+      "size": [
+        86,
+        82
+      ],
+      "bytes": 841,
+      "sha256": "319ec2cb3ee481fd2ea76df895eaa77ad92562414d5fc1b78ea147a5982d9dd9",
+      "kind": "plate",
+      "caps": [
+        41,
+        41
+      ],
+      "run": 4,
+      "ink": "#000000",
+      "ink_of": "src/data/ui/styles.json treatments.light.shadow (the treatment of styles.small_bold), the plan's word \"black\"",
+      "strength": 0.65,
+      "strength_of": "kit/addenda/038-level-up-keeps-one-margin.md l.44",
+      "alpha_most": 166,
+      "fall": {
+        "across": [
+          1,
+          2
+        ],
+        "down": [
+          1,
+          6
+        ],
+        "across_px": 40,
+        "down_px": 13
+      },
+      "bleed": null,
+      "largest": {
+        "px": 54.422,
+        "window": "2752 x 2064",
+        "sketch": "iPad",
+        "letters_pt": 13.5,
+        "letters_of": "kit/addenda/038-level-up-keeps-one-margin.md l.37",
+        "text_size": 1.5,
+        "text_size_of": "src/data/ui/rules.json text_scales, its largest",
+        "whole_px": 56
+      },
+      "what": "A WORKING PICTURE, NOT APPROVED: the soft dark shade behind the hint of Level up (KIT 196; kit/addenda/038-level-up-keeps-one-margin.md, its point 5; the lead's pr279 (c) (2) of Dec 13, 2026). Made by code alone, of no take. Bound in no row and cut into no pack."
+    }
+  }
+}

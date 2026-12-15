@@ -1,0 +1,36 @@
+{
+  "note": "KIT 192 (the keeper's row O3525; the lead's sa145 (3), kt115 and kp120 (2) of Dec 12, 2026): the round tools of Level up, THE SHEETS, WORKING PICTURES, NOT APPROVED: Brandon has not seen them. Two takes of the picture tool, each the tool's file, untouched, under original/takes/. `model` is the name the call took, `says` the name the file's own caBX chunk holds. `grid` is the sheet's cells across and down; `pieces` says which piece stands in which cell (across, down, counted from 0). No piece is cut, no row of the kit names a take or a new piece, and nothing of them is in a pack: that waits for the lead's word on the sheets. The four icons keep the names the kit holds today; today's rows stand on their own pictures. Held by tests/world/kit/ui_kit.tool_round.test.ts.",
+  "status": "not approved",
+  "takes": {
+    "tool_round_sheet_t1.png": {
+      "model": "gpt_image_2_6_flare",
+      "says": "gpt-image-2.6-flare",
+      "size": [1536, 1024],
+      "bytes": 2135200,
+      "sha256": "0cc986d1413ec8a63c627172320317bbf27718bc8b6a0e35891593893e191178",
+      "grid": [3, 2],
+      "pieces": {
+        "button.round.gold": [0, 0],
+        "button.round.iron": [1, 0],
+        "button.round.spent": [2, 0],
+        "button.round.lit": [0, 1],
+        "badge.count": [1, 1],
+        "badge.count.wide": [2, 1]
+      }
+    },
+    "tool_icons_sheet_t1.png": {
+      "model": "gpt_image_2_6_flare",
+      "says": "gpt-image-2.6-flare",
+      "size": [1254, 1254],
+      "bytes": 340543,
+      "sha256": "cd48b84abdee68ab0cfbd63588641aebef92addfc81f7518e39a3689a5f11000",
+      "grid": [2, 2],
+      "pieces": {
+        "icon.reroll": [0, 0],
+        "icon.hold": [1, 0],
+        "icon.banish": [0, 1],
+        "icon.skip": [1, 1]
+      }
+    }
+  }
+}

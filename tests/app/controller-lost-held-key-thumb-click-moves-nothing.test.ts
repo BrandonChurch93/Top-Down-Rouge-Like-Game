@@ -22,9 +22,11 @@
 //     RESUME; the knight rides off at once the way the thumb leans.
 //   THE MOUSE THAT STEERS (Mouse control: Steer; Hold click to steer off). He clicks RESUME; the knight rides
 //     at once toward the place of that button, where the pointer stands, the mouse not moved.
-// WHAT STANDS, AND IS HELD GREEN HERE: the Floating stick. A thumb that rested through the prompt has the stick
-// anew where it rests (src/app/inputs/touch.ts `anew`, rows O1874 and O1929), so its lean is nothing until
-// it moves: at rest once, then a fresh movement.
+// THE FLOATING STICK, HELD GREEN HERE BEFORE THE CORE'S CURE AND AFTER IT. Until Dec 12, 2026 a thumb that rested
+// through the prompt had the stick anew where it rests (src/app/inputs/touch.ts `anew`, rows O1874 and O1929),
+// so its lean was nothing until it moved. Since the lead's sa142 of that day (row O3400) a thumb held through
+// a screen KEEPS ITS ANCHOR and leans on; after Controller lost it is the core's wait for a steer at rest
+// (`Core.steerWaits`, I5) that holds the knight, for the Floating stick as for the fixed one.
 // NOT IN THIS FILE, and why. With Hold click to steer on, a click on RESUME holds nothing (src/app/game.ts
 // l.1944: the left button is held "on the field (no control ... was under it)"), and a button held since
 // before the loss steers only while the pointer is the last device, which no key and no controller that puts

@@ -47,7 +47,9 @@ export const paintGround: WorldPainter = (item: WorldItem, sink: WorldSink): voi
   // A Bridge's deck (look.ts, DECK): told by the legal ground the item carries, where the scene hands it one.
   // A Courtyard's pillars (look.ts, offFeet): told the same way; no loose paving by a pillar's foot.
   const feet = feetOfGround(item);
-  for (const p of floor(item.x, item.y, w, h, quality, deckOfGround(item), feet)) sink.picture(p.frame, p.x, p.y, p.sx, p.sy, p.rot, WHITE, p.alpha, 0.5, 0.5);
+  // A lord's locked ring (look.ts, offRing; kit/addenda/009-a-lords-ring.md l.22, rule 5): told by the ring the item
+  // carries, where the scene hands it one; inside it no small stones and no flowers are drawn.
+  for (const p of floor(item.x, item.y, w, h, quality, deckOfGround(item), feet, item.lordRing)) sink.picture(p.frame, p.x, p.y, p.sx, p.sy, p.rot, WHITE, p.alpha, 0.5, 0.5);
   // A Courtyard's pillars' shadows (solids.ts, pillarShadows): with the ground, over all its floor, so that
   // they lie under every danger mark and every body; the pillar's own painter lays none.
   if (feet) pillarShadows(sink, feet, item.x, item.y, w, h);

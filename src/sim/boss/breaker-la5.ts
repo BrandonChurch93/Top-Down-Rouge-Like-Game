@@ -249,7 +249,8 @@ export function twoHeadQuarrel(): BreakerSignature {
         quarrelOwn(fight).quarrelled = false;
       },
       // The frame spends every tell and strike of the boss at a rise again (LR34) and as the boss dies
-      // (ENEMIES-bosses.md l.111): the chunks go with them, and so does a hold or a quarrel that waits.
+      // (ENEMIES-bosses.md l.161, "When a boss dies, everything it made is cleared at once"): the chunks go
+      // with them, and so does a hold or a quarrel that waits.
       rose: (_state, _ctx, fight) => clear(fight),
       over: (_state, _ctx, fight) => clear(fight),
     },

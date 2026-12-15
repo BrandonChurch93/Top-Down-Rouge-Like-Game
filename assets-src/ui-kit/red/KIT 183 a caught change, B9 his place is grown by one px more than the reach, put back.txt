@@ -1,0 +1,54 @@
+KIT 183, a caught change of the rule of row O1615 (tests/world/kit/rider_foot.mjs), turned by hand and PUT BACK.
+B9: his place is grown by one px more than the reach.
+The line as it stands:  near: grown(seen.mask, seen.width, seen.height, within)
+The line as turned:     near: grown(seen.mask, seen.width, seen.height, within + 1)
+Run: npx vitest run tests/world/kit/ui_kit.rider_foot.test.ts --fsModuleCache=false, alone, no browser. Exit 1.
+After the put back the md5 of rider_foot.mjs is 5a2457d33c88f151d4dcc4e2077108af, as before.
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.rider_foot.test.ts (9 tests | 2 failed) 23ms
+   ❯ row O1615, the rule by which a still is read: each clause on stills made by hand, no browser (tests/world/kit/rider_foot.mjs) (9)
+     ✓ finds his paint as the px in which the two stills differ by more than the step, with its box and his foot; none where the two are one still; and it refuses two stills of two sizes 5ms
+     ✓ HE STANDS: on the Title, in a cell that draws him as the Title does, and where his foot is seen up to the reach over the place of his hooves 2ms
+     × HE HANGS, LIFTED OFF HIS PIN: his paint moved up by one px more than the reach is off his place and his foot is seen over the ground (kt82: "it must still turn red when he is lifted off his pin") 5ms
+     ✓ HE HANGS, THE PIN ITSELF LIFTED: where the Title draws him one px more than the reach over the place of his hooves, every cell that draws him as that Title does hangs, though no px of his paint is off his place and none of it is bare 2ms
+     ✓ HE HANGS, CUT OFF WITH NOTHING LIFTED: his last rows are not drawn and the painting shows there as the Title has it without him 1ms
+     ✓ HE IS COVERED AND STANDS: a button drawn over his last rows, in the still with him and in the still without, on his pin (kt82: "must pass where a drawn button covers his feet on his pin") 2ms
+     ✓ A BUTTON THAT DOES NOT REACH ACROSS HIM: where the rest of his last rows is drawn he stands by his foot as seen; where the rest is not drawn and the painting shows, he hangs by the px left bare 2ms
+     × WHERE HIS FOOT IS SEEN ON THE GROUND OR UNDER IT THE PIN IS NOT ASKED: moved sideways, or lower than the painter set him, he is read as standing, and how far under is told 1ms
+     ✓ WHAT THE RULE CANNOT SEE, held as the lot's test says it so that it is not forgotten: a stray px under a lifted rider is read as his foot, and a px drawn over him in the very colour of the painting is read as bare 1ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 passed (9)
+   Start at  16:36:31
+   Duration  512ms (transform 60%, import 16%, setup 15%, tests 8%, worker 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.rider_foot.test.ts > row O1615, the rule by which a still is read: each clause on stills made by hand, no browser (tests/world/kit/rider_foot.mjs) > HE HANGS, LIFTED OFF HIS PIN: his paint moved up by one px more than the reach is off his place and his foot is seen over the ground (kt82: "it must still turn red when he is lifted off his pin")
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/world/kit/ui_kit.rider_foot.test.ts:103:24
+    101|     const lifted = cell(over(painting(), moved(RIDER, 0, -ONE_MORE), I…
+    102|     expect(lifted.over).toBe(ONE_MORE);
+    103|     expect(lifted.off).toBeGreaterThan(0);
+       |                        ^
+    104|     expect([lifted.hangs, lifted.covered]).toEqual([true, false]);
+    105|     // Lifted, and a button drawn where his last rows stood: nothing o…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/world/kit/ui_kit.rider_foot.test.ts > row O1615, the rule by which a still is read: each clause on stills made by hand, no browser (tests/world/kit/rider_foot.mjs) > WHERE HIS FOOT IS SEEN ON THE GROUND OR UNDER IT THE PIN IS NOT ASKED: moved sideways, or lower than the painter set him, he is read as standing, and how far under is told
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/world/kit/ui_kit.rider_foot.test.ts:162:23
+    160|   it('WHERE HIS FOOT IS SEEN ON THE GROUND OR UNDER IT THE PIN IS NOT …
+    161|     const aside = cell(over(painting(), moved(RIDER, ONE_MORE, 0), INK…
+    162|     expect(aside.off).toBeGreaterThan(0);
+       |                       ^
+    163|     expect([aside.over, aside.hangs, aside.covered]).toEqual([0, false…
+    164|     const low = cell(over(painting(), moved(RIDER, 0, ONE_MORE), INK),…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

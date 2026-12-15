@@ -14,8 +14,12 @@
 //   the Keg: every body that is no elite, giant, boss or part, that can be aimed at and whose circle lay
 //     well inside the view before the step it is taken, is gone after that step; no body killed by no weapon
 //     on that step lay well outside the view; an elite well inside takes one hit named the keg's, of the
-//     lesser of its most health times the first share of `keg_large_hit_by_class` and that pair's cap (more
-//     only up to the cap, and one such hit at the least is that amount itself);
+//     lesser of its most health times the first share of `keg_large_hit_by_class` and that pair's cap, and
+//     more only up to the cap. ROW O3914 (the lead's ruling pr349 of Dec 14, 2026, 10:29 AM MT), by what
+//     the body shows of Rot (the contract's Enemy.shown, E14) before the step and after it: one that shows
+//     none at both takes that amount itself; one that shows it at both takes at the least that amount
+//     with its share raised by `status_rot_damage_taken`, and the cap at the most; and one hit at the least
+//     is the pair's own, or the pair's raised by that norm on a body that showed Rot at both;
 //   the Phial: every regular body well inside the view after the step it is taken neither moves nor attacks
 //     (the contract's Enemy.stunUntil) for `phial_freeze_s` of the world's clock at the least; the field's
 //     one event of the freeze's end comes `phial_freeze_s` after a touch, once for each touch that no later
@@ -39,7 +43,24 @@
 // when no seed of the list brought one. The Phial's and the Horn's ask ride on the same way while no Phial
 // met a regular body and no Horn a gem; on that main the first seed brings each its own.
 //
-// NOT held here: the giant's, the boss's and the lord's pair of the Keg (none met one), Rot on a Keg's hit,
+// ROT ON A KEG'S HIT, ROW O3914. The plan: game-plan/BALANCE-build.md l.124, the Powder Keg ("Rot can
+// amplify up to the same listed HP cap"), and l.90, Rot ("`status_rot_damage_taken` ... extra damage taken
+// ... All non-scripted damage gains the strongest unexpired bonus ... The evolved Flail's larger weapon row
+// replaces the normal bonus"). So a raised hit is the plan's own, and that a ride must bring a plain one is
+// more than the plan says: at the tip of the tenth round (Dec 14, 2026) every Keg's hit on a counted body
+// was a raised one (MEASURED by the data builder: three hits, each the pair's share raised by the norm). The
+// last count of use takes a raised hit beside a plain one, and is paid by two asks that ask more than before:
+// EXACTLY the pair's on a body with no Rot (a band before), and the raise at the least on one with Rot (the
+// plain amount was let by before). The larger row of the evolved Flail is why the raise is a least and no
+// exact amount. A body that left the list within the step has no reading after it, and one whose two
+// readings differ took or lost its Rot within the step: both are held to the band as before, and are no
+// RAISED hit of use; a hit on one that is exactly the pair's own counts as a plain one, as it did before.
+// THE PLAIN CASE AS A TEST OF ITS OWN, on made bodies, is tests/sim/field/keg-rot.test.ts (a body that
+// shows no status, or every status but Rot, takes the plain hit; the raise on each of the four classes;
+// the cap).
+//
+// NOT held here: the giant's, the boss's and the lord's pair of the Keg (none met one), how large the Rot
+// on a body is (the weapons' own bag), that the two readings stand for the instant of the hit,
 // the Phial on an elite (the plan's half) and on a hard body, that a gem outside the screen is not pulled,
 // the XP of a pulled gem, the reserved places of the caps, `drop_chances`. What a screen shows. No number,
 // name or word of the game is typed.
@@ -53,7 +74,7 @@ import { decide, makeMind } from '../../bots/policy';
 import { riderStart } from '../../bots/riders';
 import { settingNumber, settingNumbers } from '../../src/data/index';
 import { buildData, firstRideStart } from '../../src/sim/contract/index';
-import type { EnemyForm, RunStart, Vec } from '../../src/sim/contract/index';
+import type { EnemyForm, RunStart, ShownStatus, Vec } from '../../src/sim/contract/index';
 import { ticksOf } from '../../src/sim/contract/ticks';
 import { PICKUP } from '../../src/sim/field/index';
 import { buildModules, createSim } from '../../src/sim/index';
@@ -75,10 +96,15 @@ const RIDERS: RiderName[] = ['none', 'all'];
 const LARGE: EnemyForm[] = ['elite', 'namedElite', 'giant', 'boss', 'part'];
 const ELITES: EnemyForm[] = ['elite', 'namedElite'];
 const REGULAR: EnemyForm = 'regular';
+/** The status a Keg's hit is raised by, a word of the contract's list (src/sim/contract/types.ts, SHOWN_STATUSES): tsc holds it to that list. */
+const ROT: ShownStatus = 'rot';
+/** The whole of a share, to which Rot's norm is added: the test's own arithmetic, no number of the game. */
+const WHOLE = 1;
 
-/** A body as it stood before a step. */
-interface Stood { id: number; form: EnemyForm; maxHp: number; targetable: boolean; inside: boolean; near: boolean }
-interface Keg { wave: number; stood: Stood[]; goneAfter: Set<number>; killedByNone: number[]; hits: { id: number; amount: number }[] }
+/** A body as it stood before a step; `rot`: whether it showed Rot then (Enemy.shown, E14). */
+interface Stood { id: number; form: EnemyForm; maxHp: number; targetable: boolean; inside: boolean; near: boolean; rot: boolean }
+/** `rotAfter`: the bodies still in the list after the step that show Rot then. */
+interface Keg { wave: number; stood: Stood[]; goneAfter: Set<number>; rotAfter: Set<number>; killedByNone: number[]; hits: { id: number; amount: number }[] }
 interface Phial { wave: number; tick: number; regulars: number; least: number }
 interface Horn { wave: number; tick: number; gems: number[]; goneAt: number | null }
 
@@ -117,6 +143,7 @@ describe('the Keg, the Phial and the Horn do what the data says, in play', () =>
       const stood: Stood[] = state.enemies.filter((e) => !e.gone).map((e) => ({
         id: e.id, form: e.form, maxHp: e.maxHp, targetable: e.targetable,
         inside: inView(e.pos, e.radius, -MARGIN_L), near: inView(e.pos, e.radius, MARGIN_L),
+        rot: (e.shown ?? []).includes(ROT),
       }));
       const gems = state.field.gems.filter((g) => inView(g.pos, 0, -MARGIN_L)).map((g) => g.id);
       const report = sim.step(decide(state, mind));
@@ -128,6 +155,7 @@ describe('the Keg, the Phial and the Horn do what the data says, in play', () =>
           kegs.push({
             wave: state.clock.wave, stood,
             goneAfter: new Set(stood.filter((s) => !state.enemies.some((x) => x.id === s.id && !x.gone)).map((s) => s.id)),
+            rotAfter: new Set(state.enemies.filter((x) => !x.gone && (x.shown ?? []).includes(ROT)).map((x) => x.id)),
             killedByNone: report.events.flatMap((x) => (x.type === 'enemyKilled' && x.weapon === null ? [x.id] : [])),
             hits: report.events.flatMap((x) => (x.type === 'enemyHit' && x.weapon === PICKUP.keg ? [{ id: x.id, amount: x.amount }] : [])),
           });
@@ -161,12 +189,16 @@ describe('the Keg, the Phial and the Horn do what the data says, in play', () =>
   it('a Keg kills every ordinary body well inside the view and none well outside, and hits an elite by the first pair of keg_large_hit_by_class', () => {
     const pairs = settingNumbers('keg_large_hit_by_class');
     const [share, most] = [pairs[0]!, pairs[1]!];
+    // l.90: the norm of the extra damage a body with Rot takes, read by its name.
+    const norm = settingNumber('status_rot_damage_taken');
     let taken = 0;
     let killed = 0;
     let elites = 0;
-    let exact = 0;
+    // The hits of use on counted bodies: the pair's own, and the pair's raised by the norm on a body that showed Rot before and after.
+    let plainExact = 0;
+    let raisedExact = 0;
     for (const [n, [who, seed]] of RIDES.entries()) {
-      if (n >= RIDERS.length && killed > 0 && exact > 0) break;
+      if (n >= RIDERS.length && killed > 0 && plainExact + raisedExact > 0) break;
       const { kegs } = ride(who, seed);
       for (const k of kegs) {
         const at = `rider ${who}, seed ${seed}, the Keg of ${seconds(k.wave)} s`;
@@ -181,18 +213,32 @@ describe('the Keg, the Phial and the Horn do what the data says, in play', () =>
           expect(hits.length, at).toBe(1);
           expect(hits[0]!.amount, at).toBeGreaterThanOrEqual(Math.min(s.maxHp * share, most) - 1e-9);
           expect(hits[0]!.amount, at).toBeLessThanOrEqual(most + 1e-9);
+          // ROW O3914, the two asks that pay the count below. What the body showed of Rot before the step and after it:
+          const plain = Math.min(s.maxHp * share, most);
+          const raised = Math.min(s.maxHp * share * (WHOLE + norm), most);
+          const rotAtBoth = s.rot && k.rotAfter.has(s.id);
+          const noneAtBoth = !s.rot && !k.goneAfter.has(s.id) && !k.rotAfter.has(s.id);
+          // l.90, the bonus is Rot's alone: with no Rot shown at both, the pair's own and nothing over it.
+          if (noneAtBoth) expect(Math.abs(hits[0]!.amount - plain), `${at}, body ${s.id} shows no Rot before and after: the pair's own, ${plain}, and it took ${hits[0]!.amount}`).toBeLessThanOrEqual(1e-9);
+          // l.124 and l.90, Rot amplifies up to the cap: with Rot shown at both, the raise by the norm at the least (the cap is asked above).
+          if (rotAtBoth) expect(hits[0]!.amount, `${at}, body ${s.id} shows Rot before and after: the pair's raised by status_rot_damage_taken at the least`).toBeGreaterThanOrEqual(raised - 1e-9);
           elites += 1;
-          if (Math.abs(hits[0]!.amount - Math.min(s.maxHp * share, most)) <= 1e-9) exact += 1;
+          if (Math.abs(hits[0]!.amount - plain) <= 1e-9) plainExact += 1;
+          else if (rotAtBoth && Math.abs(hits[0]!.amount - raised) <= 1e-9) raisedExact += 1;
         }
       }
-      console.log(`first level, rider ${who}, seed ${seed}: ${kegs.length} Kegs taken at ${kegs.map((k) => seconds(k.wave)).join(', ')} s; ordinary bodies well inside the view and killed ${kegs.map((k) => k.stood.filter((s) => s.inside && s.targetable && !LARGE.includes(s.form)).length).join(', ')}; the Keg's hits ${kegs.flatMap((k) => k.hits.map((h) => `${h.amount.toFixed(3)} of ${k.stood.find((s) => s.id === h.id)?.maxHp.toFixed(3)}`)).join(', ') || 'none'}`);
+      console.log(`first level, rider ${who}, seed ${seed}: ${kegs.length} Kegs taken at ${kegs.map((k) => seconds(k.wave)).join(', ')} s; ordinary bodies well inside the view and killed ${kegs.map((k) => k.stood.filter((s) => s.inside && s.targetable && !LARGE.includes(s.form)).length).join(', ')}; the Keg's hits ${kegs.flatMap((k) => k.hits.map((h) => `${h.amount.toFixed(3)} of ${k.stood.find((s) => s.id === h.id)?.maxHp.toFixed(3)} (Rot shown before: ${k.stood.find((s) => s.id === h.id)?.rot === true ? 'yes' : 'no'}, after: ${k.goneAfter.has(h.id) ? 'gone' : k.rotAfter.has(h.id) ? 'yes' : 'no'})`)).join(', ') || 'none'}`);
     }
+    // The proof's two counts (pr349 (3)(c)).
+    console.log(`first level, the Keg's hits on counted bodies (an elite well inside the view) over the rides ridden: ${elites} counted; ${plainExact} plain exact hits (the pair's own); ${raisedExact} raised exact hits (the pair's raised by status_rot_damage_taken = ${norm} on a body that showed Rot before and after the step)`);
     // The rides are of use only if a Keg was taken with bodies on the screen, and one of some seed met an elite.
     expect(taken).toBeGreaterThan(0);
     expect(killed).toBeGreaterThan(0);
     expect(elites).toBeGreaterThan(0);
-    // More than the pair's hit is Rot's alone (l.124): one hit at the least is the pair's own.
-    expect(exact).toBeGreaterThan(0);
+    // More than the pair's hit is Rot's alone (l.124, l.90): one hit at the least is the pair's own, or the
+    // pair's raised by the norm on a body that showed Rot before and after (ROW O3914: the one count that
+    // gives ground, paid by the two asks above; the plain case on made bodies is tests/sim/field/keg-rot.test.ts).
+    expect(plainExact + raisedExact).toBeGreaterThan(0);
   }, RIDES_ON_MS);
 
   it('a Phial stops every regular body well inside the view for phial_freeze_s, and the freeze\'s end is told that long after the touch', () => {

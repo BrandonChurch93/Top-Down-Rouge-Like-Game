@@ -13,7 +13,7 @@
 // OWNERS ANSWERED (Dec 11, 2026, the tools' builder, over main c8fa7029, row O1932 of work/OWED.md, by the
 // keeper's word of 8:27 AM MT): each builder this list named was asked in one LOW mail (2:38 PM MT) whether
 // his rows are his, to take the mark and the row out in the sha of the cure, and each has answered. From here
-// the `owner` of a row is that builder's OWN WORD by mail, but for the one row written UNKNOWN; where a
+// the `owner` of a row is that builder's OWN WORD by mail, but for a row written UNKNOWN; where a
 // paragraph below says of an owner "READ", "not confirmed" or "confirmed by no owner yet", this paragraph is
 // the answer. The times are each mail's own, Mountain Time. tests/tools/skips.test.ts holds every "not mine".
 // YES TO EVERY ROW ASKED: boss roles (2:39 PM), marks painter (2:47 PM), contract (2:39 PM), weapons
@@ -40,9 +40,11 @@
 //     growth stays the second helper's (src/ui/binders/wallet.ts), who called the row shared, helper 3 first;
 //   tests/app/hand-moment/stage.test.ts, the todo: cards and chests, now the app's builder (3:01 PM); it waits
 //     on the layouts of addendum 037 rule 8, on no cure of code.
-// UNKNOWN, one row: tests/lands/la4/sandkhan-outriders.test.ts (row O2379). The prober, whom the list named,
-// said it is the Land 4 team's (2:39 PM); no line names a seat for that team today (the keeper, 2:40 PM), who
-// has named it to the lead with his pick, the bosses' builder. It stands UNKNOWN until the lead rules.
+// UNKNOWN, none: tests/tools/skips-owners.test.ts holds this line to the rows. One row stood so on Dec 11,
+// tests/lands/la4/sandkhan-outriders.test.ts (row O2379): the prober, whom the list named, said it is the Land
+// 4 team's (2:39 PM); no line named a seat for that team (the keeper, 2:40 PM), who named it to the lead with
+// his pick, the bosses' builder. The lead gave its cure to the boss roles' builder (his br202 (4), 3:50 PM),
+// who lifted the mark in the sha of the cure, and the row is out: LIFTED, Dec 11, below.
 // THE OWNERS' NOTES, as they said them, none of them run by the tools' builder: of
 // tests/sim/integration/stored-rides.test.ts the contract builder answers for the mark it.skipIf of the
 // shortest stored ride, and the line under it is the lead's; THE CONTROL of
@@ -647,6 +649,42 @@
 // GONE (Dec 10, 2026, the boss builder, by the lead's bb59 of 10:39 PM MT, his working pick on O2683: there
 // the two gates lie left and right): the mark and the row are out, and the two places are plain tests.
 //
+// ADDED (Dec 10, 2026, the contract builder, on agent/contract-committed over 469b0d2d, by the rule above, TO ADD
+// A SKIP): 2 places new, two `it.fails` of tests/sim/integration/fuse-ride.test.ts, both a fault of the Siege
+// Sapper's hand on the real loop, mailed to the lead and to the enemies' builder; their row of work/OWED.md is
+// the keeper's to write, so `lifts` is UNKNOWN until it has a number. FAIL_APART: a push moves a Sapper in its
+// fuse off its ring, and at the blast the wave is hit about the body's place while the beat and the ring that
+// hurts the knight lie where the fuse was lit (src/sim/enemies/sapper.ts l.203 to l.207). FAIL_FIRST: a Sapper
+// the knight felled on a step a blast's hit did not fell it waits a link's delay (the same file, `died`,
+// l.259). Whoever cures one takes its mark and its row out in the sha of the cure.
+// (Dec 10, 2026, 11:57 PM MT, the keeper's mail: their rows are O2991, FAIL_APART, and O2992, FAIL_FIRST, the
+// owner of both the enemies' builder by the lead's pm238 (g); `lifts` is set to them.)
+// TAKEN OUT (Dec 11, 2026, the enemies' builder, in the sha of the cure of both, src/sim/enemies/sapper.ts, by the
+// lead's ruling en54 of Dec 10, 11:56 PM MT, "turning his two rows of the skips list as you go"): the two rows
+// of tests/sim/integration/fuse-ride.test.ts, FAIL_APART (O2991; `planted`: no push moves a Sapper in its fuse) and
+// FAIL_FIRST (O2992; `blastBodies`: a blast that does not fell a Sapper leaves it no tick). Both clauses are plain now.
+// TAKEN OUT (Dec 11, 2026, the enemies' builder, by R47 and R53, on the join of the contract builder's line with
+// b00cf515, the head that holds the cures): the three rows of tests/sim/integration/freeze-hold-ride.test.ts ((a),
+// `separate`; (b), the strike of a card; the body of an event, `holdGap`; the lead's ct65 and ct69) and the row of
+// tests/sim/integration/shield-shove-ride.test.ts (O2718, the Shield Shove's cap). Each mark reported "Expect test
+// to fail" on that join; the four clauses are plain now.
+//
+// ADDED (Dec 11, 2026, the contract builder, on agent/contract-rides-b00cf over e508bb28, by the rule above, TO ADD
+// A SKIP): 2 places new, two `it.fails` of tests/sim/integration/crow-sweep-ride.test.ts, both a fault of the
+// Carrion Crow-Swarm's hand on the real loop against the contract's E15 of a body's act ("`until` the tick it
+// ends", src/sim/contract/types.ts, EnemyAct), mailed to the lead and to the enemies' builder; their row of
+// work/OWED.md is the keeper's to write, so `lifts` is UNKNOWN until it has a number. FAIL_TELL: a crow's tell
+// names the step its band goes live as its end and its strike begins on the band's launch, steps before
+// (src/sim/enemies/crow.ts, `think`, the tell's `k.until = band.liveAt`). FAIL_PAST: after its band's last step
+// a crow's recovery goes on naming that step as its end, a step already past (the same hand: no `until` is
+// written where the recovery begins). Whoever cures one takes its mark and its row out in the sha of the cure.
+// (Dec 11, 2026, 2:36 AM MT, the keeper's mail: their rows are O3046, FAIL_TELL, and O3047, FAIL_PAST, the
+// owner of both the enemies' builder; `lifts` is set to them.)
+// TAKEN OUT (Dec 11, 2026, the contract builder, by the rule above, TO LIFT ONE, on the join of
+// agent/contract-rides-b00cf with the enemies' builder's agent/enemies-sapper f47b09c7, the head that holds the
+// cure of both, b8134773, src/sim/enemies/crow.ts): those two marks and their two rows. The two clauses are
+// plain now (TELL_ENDS, NONE_PAST) and pass on that join.
+//
 // ADDED (Dec 11, 2026, floor reader 8, on agent/floor_reader_8-o3029 over main caf5e0f3, by the keeper's row
 // O3029 and the lead's bb64): 3 places new in tests/sim/boss/middle-boss-fall-no-hand.test.ts: two `it.fails`
 // (no hand opens on a tick of a middle boss's fall; a level earned in it opens its hand on the tick the fall
@@ -704,11 +742,49 @@
 // tests/app/old-tab-pause.test.ts is a plain test and its row is out: the key legend's pair of a control the
 // app refuses is not drawn. One place, one test.
 //
+// ADDED (Dec 11, 2026, floor reader 8, on agent/floor_reader_8-o3019 over the scaffold builder's 42bdfe3a, by
+// the keeper's row O3019 and the app builder's yes of 12:42 AM MT): 2 places new, the two `it.fails` of
+// tests/app/banner-over-head.test.ts (the save's banner lies over the head word of the Victory on both phones
+// and of the Pause on the sideways phone, and over the prompt's crest in every window; the banner's law is
+// ruled to stay, the lead's sb43). The first place is three tests, the second eight: the name is made for each
+// screen and window it stands on. THE OWNER, by screens helper 2's own word (Dec 11, 2026, 12:46 AM MT): the
+// tests of the Pause are his (the binders of the Pause and of the prompts' lines); for the Victory "G2 or G3,
+// to be read on the red" (screens helper 2 or 3). The room under the banner takes the marks and the rows out.
+//
+// LIFTED (Dec 11, 2026, 5:43 AM MT, screens helper 2, in the sha of the cure of rows O3033 and O2870 (b) and of the
+// Pause's half of O3019: the Pause under a trouble is laid from a file composed with the room under the banner,
+// src/ui/binders/g2/banner-room.ts and pipeline/compose/banner_room.py; by floor reader 8's yes of 4:56 AM MT):
+// the `it.fails` of tests/app/banner-over-frame.test.ts is a plain test and its row is out. One place, eight
+// tests. Of tests/app/banner-over-head.test.ts the two places STAY, each for the Victory alone now (the first two
+// tests, the second four): on the Pause both clauses are plain tests. The Victory's (and the place of
+// tests/app/banner-over-victory-frame.test.ts, row O3042) are screens helper 2's next piece.
+//
+// LIFTED (Dec 11, 2026, screens helper 2, in the sha of the cure of row O3042 and of the Victory's half of O3019:
+// the Victory and the Defeat under a trouble are laid from files composed with the room under the banner,
+// src/ui/binders/g2/banner-room.ts `ROOMED`, pipeline/compose/moments/victory.py and defeat.py; by floor reader
+// 8's yes of 12:20 PM MT): the two `it.fails` of tests/app/banner-over-head.test.ts and the one of
+// tests/app/banner-over-victory-frame.test.ts are plain tests and their three rows are out. Three places,
+// fourteen tests (two, four and eight).
+//
 // ADDED (Dec 11, 2026, the kit's builder, KIT 170, with the tools builder's yes of 8:51 PM MT): 3 places new, of
 // tests/world/kit/ui_kit.lot_O1615.test.ts (the keeper's row O1615, a fault of the first ten minutes: the Title's
 // rider hangs clear of the ground on the Main menu of both phones and the iPad). The expected fail is the row
 // itself, on the painted still; its cure is a rule of the app's or the composer's, not the kit's, and takes the
 // it.fails row out in its own commit. The two it.skip stand only where no browser is found on the host.
+//
+// TAKEN OUT (Dec 11, 2026, the enemies' builder, by R47 and R53 and the lead's en75 (1), on the join of the
+// contract builder's 8cec5c74 with the head that holds the cure of row O2253, 7f986ea2, src/sim/enemies/index.ts,
+// a pack's sides by the count of its own arrivals): the row of tests/sim/integration/flanker-sides-ride.test.ts
+// (l.125, "alternating members by arrival order"). Both marks reported "Expect test to fail" on that join; the
+// clause is plain now, its words the contract builder's.
+// (Dec 12, 2026, the contract builder, on the enemies' builder's yes of 5:48 PM MT: laid here word for word from
+// his 92312eb6, in the join of 2dbc0ff6 with main 02dfdff0, where his cure meets the mark and the row main held.)
+//
+// TAKEN OUT (Dec 11, 2026, the kit's builder, KIT 171, with the tools builder's yes of 9:37 PM MT): the `it.fails`
+// of tests/world/kit/ui_kit.lot_O1615.test.ts is a plain test and its row is out. Main holds the pin of the rider
+// to the painting (d550e7fd), and the test's rule now tells a rider covered on his pin from a hanging one (the
+// lead's kt82): no cell hangs. The file's two it.skip stay, the second under its new name; they stand only where
+// no browser is found on the host. One place less, one test more that is ridden.
 //
 // This file is the runner's TypeScript and plain JavaScript at once, because the tool reads it as the second:
 // one `export const KEPT = [...]`, no import and no type.
@@ -799,15 +875,54 @@
 // ended with a print and a `return` where the lent folder pipeline/compose/layouts/codex_bestiary is not laid in
 // the clone, and so PASSED with nothing compared; there it is told SKIPPED now. Where the folder is laid nothing
 // changes: both compare as before.
+//
+// ADDED (Dec 12, 2026, the riders' builder, over 94079a64, by the lead's mp234 (6) of 11:05 PM MT, "a test in
+// tests/bots that asks the committed table for yes on every row", and his ruling mp236 of 11:26 PM MT): the
+// `it.fails` EXPECTED FAIL O3521 of tests/bots/levels-caps-yes.test.ts, one place for one test of seven: the line
+// cap_phone of bots/out/levels.md says FAIL. The ruling: as built stands, the fault is of the table's own question;
+// the riders' builder writes the question anew and the table is made anew at the one renewal, where the flag
+// turns red by itself.
+//
+// ADDED (Dec 13, 2026, the boss builder, over the tip of the cut of the tenth b4e866c4, by the lead's rulings
+// lb246 (3) of 9:39 AM MT and lb247 (3) of 9:44 AM MT, and by the rule above, TO ADD A SKIP): 2 places new, two
+// clauses (C) written red on purpose with no cure in the cut, marked and not skipped, no expect weakened:
+// the `it.fails` EXPECTED FAIL O3344 of tests/sim/boss/gargoyle-hound-chain-at-entry-key.test.ts, one test (the
+// Giant Gargoyle Hound's chain at its entry key: the cure is owed after the tenth, the data's line and then the
+// frame's); and the `it.fails` EXPECTED FAIL O3477 of tests/sim/boss/entry-prop-sounds-of-three.test.ts, one
+// place for one test, THE RELIQUARY HART'S CARD ALONE of the three (its plain form: the lead's pick, the straps
+// sound at entry key 2 in both forms; the sender of row O3543 says them for the stronger form alone). The
+// Quarrelmaster's and the Arbiter's cards of that file carry NO mark and no row: they are plain tests, red until
+// the three senders of O3543 are laid in the round.
+//
+// ADDED (Dec 14, 2026, the capture's builder, over the walls head 6ef85d3c of the renewal of the stored rides, by
+// the lead's ruling lb286 (3) of 4:11 AM MT, FLAGGED, NOT BENT, and by the rule above, TO ADD A SKIP): 3 places
+// new, the three `it.fails` EXPECTED FAIL O3877 of tests/world/rider/tell-after.test.ts, three cases of twenty,
+// no expect weakened and no clause taken out: the regular form's "each ride the record names is held by its
+// sha256" (its one ride was stored anew and has other bytes under the name it had), and the tougher form's
+// "every stored ride of the picks lies in the tree" and the same case of the sha256 (of its five rides one is
+// gone for good and four have other bytes). The cure is the knight painter's and not on the road of the tenth:
+// both sheets and both records made anew on the landed main; each flag turns red by itself that day. The rows
+// name him as the owner by that ruling: READ from it, not asked of him.
+//
+// ADDED (Dec 14, 2026, the capture's builder, over the list head 445f6058 of the renewal of the stored rides, by
+// the lead's rulings lb287 (2) and (3) of 4:42 AM MT and lb288 of 4:47 AM MT, FLAGGED, NOT BENT, and by the rule
+// above, TO ADD A SKIP): 1 place new, the `it.fails` EXPECTED FAIL O3885 of tests/scenes/level/bar-eases.test.ts,
+// one case of five, no expect weakened and no clause taken out: the case of the stored ride
+// replays/la1-1-all-seed-0.json, whose ask "the ride holds a hit that landed inside a pose of the count or more"
+// finds none on the ride stored anew. The same case is green on the ride of the old bytes at the tip of the cut,
+// one src on both (the control of lb287 (1), the sandbox prober's, on the landing builder's seat). THE LOSS
+// (lb288 (2)): until the cure no stored ride holds that ask; what else holds the bar at such a hit is not read
+// and is claimed by no one. The cure is not on the road of the tenth: the pick of the ride for that ask made
+// anew on the landed main; the flag turns red by itself the day its body passes again. The row names the scene
+// builder as the owner by the keeper's line of 4:43 AM MT and lb287 (3): READ from them, not asked of him.
 export const KEPT = [
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.storage!)}" stands with its two offers (kept), and on every screen Main opens', owner: 'scaffold_builder', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
   { file: 'tests/app/banner-grounds.test.ts', how: 'it.fails', name: '${window}: on Main "${words(SAYS.other_tab!)}" stands with "${words(TAKE_OVER)}" (kept), and on every screen Main opens there', owner: 'scaffold_builder', lifts: 'the lead\'s ruling of the fork of save fault 2b (game-plan/LEAD-RULINGS.md l.447, rule BN): the cure that follows it turns the test and takes this row out' },
-  { file: 'tests/app/banner-over-frame.test.ts', how: 'it.fails', name: '${window}: under "${words(SAYS[trouble]!)}": OWED (row O3033): the banner stands outside the panel: its plate meets no piece of the panel\'s frame', owner: 'screens_app_builder', lifts: 'row O3033, with row O3019: the room under the banner is owed by the composer of the Pause\'s panel (the lead\'s sb43 and fr8r192; rule BN, SCREENS-menus.md l.511); the cure takes the mark and the row out in its sha' },
-  { file: 'tests/app/banner-over-victory-frame.test.ts', how: 'it.fails', name: '${window}: under "${words(SAYS[trouble]!)}": OWED (row O3042): the banner stands outside the panel: its plate meets no piece of the Victory\'s frame', owner: 'screens_app_builder', lifts: 'row O3042, beside rows O3033 and O3019: the room under the banner is owed by the composer of the Victory\'s panel (the lead\'s sb43; rule BN, SCREENS-menus.md l.511); the cure takes the mark and the row out in its sha' },
   { file: 'tests/app/first-hand-lesson-windows.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2673 (${no}. ${cell}: ${owed}): ${title}', owner: 'screens_app_builder', lifts: 'O2747 of the mappers\' list (KNOWN-ITEMS l.89 cannot hold by the shift alone: the cells the shift of O2673 cannot hold; the lead\'s ruling of Dec 10, 2026, 11:08 AM MT): a cell is lifted when the hand\'s composing gives the room (the composing of level_up.py carried into the build, not ordered) or when the planning carries a file that holds the plate (teach_second_hand_* with a tools\' plate); its name then goes out of OWED in the test, and this row with the last of them' },
   { file: 'tests/app/hand-moment/stage.test.ts', how: 'it.todo', name: 'the words\\\' own box of the built screen, read off the layouts of addendum 037 rule 8 in the four windows at Text 100 and 150: they do not exist yet (the cards\\\' face waits for Brandon\\\'s letter)', owner: 'screens_app_builder', lifts: 'UNKNOWN' },
   { file: 'tests/app/locked-seal-focus.test.ts', how: 'it.fails', name: 'OWED 3 (row O3099), ${window}: a pointer\'s press of a locked seal, the pointer having led all the way or the keys having led to the Land view: the focus the keys take up stands on that seal', owner: 'screens_app_builder', lifts: 'O3099 (the pointer: a press by a pointer does not move the focus; src/app/inputs/intents.ts `Focus.press` or src/app/game.ts, the owner\'s to choose)' },
   { file: 'tests/app/muster-line-chevron.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2941 (the lead\'s ruling bb54 of Dec 10, 2026, 9:05 PM MT; the cure is the app\'s builder\'s, in src/ui/lane-entry.ts): BALANCE-feel.md l.105, "every off-screen attack MUST paint an always-on HUD-safe attack-entry chevron ... for the full tell duration": on every tick of its tell on which such a lane\'s rectangle begins off the screen, the chevron stands where that rectangle\'s line comes in, and is laid', owner: 'boss_builder', lifts: 'O2941 of the mappers\' list: the cure is the app\'s builder\'s, in src/ui/lane-entry.ts (the lead\'s ruling bb54)' },
+  { file: 'tests/bots/levels-caps-yes.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O3521 (the rest of the field stands over the ordinary cap after the last body of an event dies; the lead\'s ruling mp236 of Dec 12, 2026: as built stands, and the table\'s question is the riders\' builder\'s to write anew): ${title}', owner: 'riders_builder', lifts: 'O3521 of the mappers\' list (the lead\'s ruling mp236 of Dec 12, 2026, 11:26 PM MT: the question of bots/levels-ride.ts is written anew by the riders\' builder and bots/out/levels.md is made anew at the one renewal): the flag turns red by itself on that table, and the mark and this row go out in that sha' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'is the clip the encoder makes of the same pictures from a folder, byte for byte, with even sides and with odd', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'keeps no picture on the disk unless a folder is named, and then each as it was given, under the names the folder had before', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
   { file: 'tests/capture/clip-encode.test.ts', how: 'it.skipIf', name: 'asks for one picture at a time, the next only when the one before is with the encoder', owner: 'capture_replay_builder', lifts: 'UNKNOWN' },
@@ -822,22 +937,22 @@ export const KEPT = [
   { file: 'tests/capture/not-judged.setup.ts', how: 'ctx.skip', name: 'ctx.skip(reason);', owner: 'capture_replay_builder', lifts: 'none: it skips only where a file of the data set (src/data) is other bytes on disk than its MANIFEST names; it is ridden on the MANIFEST\\\'s own data, which is every hand-in\\\'s' },
   { file: 'tests/capture/not-judged.setup.ts', how: 'now.ctx.skip', name: 'now.ctx.skip(why);', owner: 'capture_replay_builder', lifts: 'none: the same skip as the row above, at the reading of a stored ride: it skips only where a file of the data set (src/data) is other bytes on disk than its MANIFEST names; it is ridden on the MANIFEST\'s own data, which is every hand-in\'s' },
   { file: 'tests/capture/road-land2.test.ts', how: 'describe.runIf', name: 'a player\\\'s own save reaches a run\\\'s start in the land after the first by his own road', owner: 'lords_builder', lifts: 'none: the whole road of a land by the rider with what the gold buys, a measure of twenty and more whole rides; it rides only when asked, by ROAD_LAND2=ride (the head of the file says so); the door into the land after is ridden always by the same file' },
-  { file: 'tests/lands/look/land-badges-larger-than-cut.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2051 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\\\'s, not ordered): no land badge is drawn larger than it is cut in a judged window', owner: 'sample_mapper', lifts: 'O2051' },
-  { file: 'tests/lands/look/level-up-card-pieces.test.ts', how: 'it.fails', name: 'EXPECTED FAIL level_up.136 (pipeline/art/ui_kit.trim.mjs, a picture drawn soft in no judged window; the cure is the kit builder\\\'s, not ordered): the frame of a card of the hand is drawn larger than it is cut in no judged window', owner: 'sample_mapper', lifts: 'O1401 (the kit\\\'s list of the pictures drawn larger than cut: the file stands in the table of assets-src/ui-kit/BASE-TABLE.md as drawn over its cut in a judged window; PICK of the keeper of the look sample, no new row asked)' },
+  { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.fails', name: 'EXPECTED FAIL (lb287 of the lead, Dec 14, 2026, 4:42 AM MT, row O3885: at the renewal of the rides on the road of the tenth this ride was stored anew under the name it had, and the ride stored anew holds no hit on an elite inside a pose of the count or more; the pick of the ride for that ask is made anew on the landed main): on the stored ride replays/la1-1-all-seed-0.json of land 1, to its end: an elite\\\'s bar leaves its rest for no spell shorter than the ruling\\\'s count, never moves more in a step than the ease allows, and stands clear of a pose that reaches it for the count or more (a hit lands inside such a pose: true)', owner: 'scene_builder', lifts: 'O3885 of the mappers\' list (the keeper\'s line of Dec 14, 2026, 4:43 AM MT): the lead\'s lb287 of Dec 14, 2026, 4:42 AM MT (flagged, not bent): the pick of the ride for that ask made anew on the landed main, by the rule of its picks, so that the ride holds such a hit, for the round after the tenth; the flag and its row go out in that sha' },
   { file: 'tests/scenes/level/bar-eases.test.ts', how: 'it.skipIf', name: 'a measure: the poses at the bar\\\'s rest and the held steps of every elite on every stored ride', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/parts.test.ts', how: 'it.skipIf', name: 'finds every key the wired scene carries in the register', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/prop-sounds.test.ts', how: 'it.skipIf', name: 'leaves none of the sound\\\'s lines of the scene unsent', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/ring-spot.test.ts', how: 'it.runIf', name: 'in a warning in which the would-be spot jumps at a prop, the drawn ring moves between two ticks by no more than the knight\\\'s own move and the glide\\\'s step, lies on the boss\\\'s shown spot on every tick, and does not step at the lock', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/warning-seen.test.ts', how: 'it.runIf', name: 'MEASURED, written out: the four windows at the views asked, every card, four sides, four ways of riding', owner: 'scene_builder', lifts: 'UNKNOWN' },
   { file: 'tests/scenes/level/warning-seen.test.ts', how: 'it.runIf', name: 'MET ON THE STORED RIDES, written out: every mark of an elite, a named elite or a boss at the step it begins to hurt, as the ride was recorded', owner: 'scene_builder', lifts: 'UNKNOWN' },
-  { file: 'tests/sim/boss/entry-key-sounds-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O3332 (C) $card (land $land), `$sound`: $cue is asked once in the entry, on the first tick of entry key $key', owner: 'boss_roles_builder', lifts: 'row O3332 of the mappers\' list, the roles\' share (and row O3345 for the Hollow Herald\'s stilt step): the 15 sounds of the file\'s list OWED, each asked on the first tick of the entry key the plan\'s map writes (the data\'s line of the cue with its key, then the role\'s sender); a name leaves OWED in the sha of its cure, the mark and this row with the last' },
+  { file: 'tests/sim/boss/entry-key-sounds-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O3332 (C) $card (land $land), `$sound`: $cue is asked once in the entry, on the first tick of entry key $key', owner: 'boss_roles_builder', lifts: 'row O3332 of the mappers\' list, the roles\' share (and row O3345 for the Hollow Herald\'s stilt step): the sounds of the file\'s list OWED (the file lists them), each asked on the first tick of the entry key the plan\'s map writes (the data\'s line of the cue with its key, then the role\'s sender); a name leaves OWED in the sha of its cure, the mark and this row with the last' },
+  { file: 'tests/sim/boss/entry-prop-sounds-of-three.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O3477, the plain form of the Reliquary Hart (lb247 (2) and (3) of the lead, Dec 13, 2026, 9:44 AM MT: the straps sound at entry key 2 in both forms; the sender of row O3543 says them for the stronger form alone, and the plain form waits for a second head of the roles builder after the tenth): (C) $cue, $head: its entry prop is asked once in the entry, on the first tick of Entry key $key', owner: 'boss_builder', lifts: 'row O3477 of the mappers\' list, for the plain form of the Reliquary Hart (the lead\'s lb247 (2), (3) and (6)): the sender of the straps says them at entry key 2 in the plain form too (a second head of the roles\' builder over his senders of row O3543, a failing test first, after the tenth); in that sha the mark and this row go out' },
+  { file: 'tests/sim/boss/gargoyle-hound-chain-at-entry-key.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O3344 (lb246 (3) and lb247 (3) of the lead, Dec 13, 2026: the cure waits for the round after the tenth, the key under the cue by its body in the data first, then one line of sayEntryKeys): (C) the chain: in every entry of the Hound the family\\\'s cue is asked once, on the first tick of the key the map writes, and on no other tick of the entry', owner: 'boss_builder', lifts: 'row O3344 of the mappers\' list (the lead\'s lb246 (3) and (6)): the data\'s line of the key under the family\'s cue by its body (the data\'s builder\'s), then the line of sayEntryKeys that says the chain on that key (the boss builder\'s), after the tenth; in the sha of that line the mark and this row go out' },
   { file: 'tests/sim/boss/giant-added-in-range.test.ts', how: 'describe.runIf', name: 'MEASURE (GIANT_RANGE_RIDES=1): every fight of the data whose added move has a range, each seed of the bed, on the real loop', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by GIANT_RANGE_RIDES=1 (the head of the file says so)' },
   { file: 'tests/sim/boss/giant-last-resort.test.ts', how: 'it.todo', name: 'pinned with a lane shorter than one tick of the lunge, it still attacks the knight who stands still', owner: 'boss_builder', lifts: 'O1980 of work/OWED.md: a giant pinned with a lane shorter than one tick of its lunge and a knight who stands still (not owed for Land 1, by the lead\'s ruling the row names)' },
   { file: 'tests/sim/boss/giant-no-room.measure.test.ts', how: 'describe.skipIf', name: 'MEASURE: the places of knight and giant that leave a refused giant no room to back off, land 1', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by GIANT_NO_ROOM=1 (the head of the file says so)' },
   { file: 'tests/sim/boss/giant-no-room.measure.test.ts', how: 'it.skipIf', name: '${w.what} of ${w.level} fight ${w.fight} (${w.shape})', owner: 'boss_builder', lifts: 'none: under the measure above; a fight whose giant has no plain attack that is a lunge is not measured' },
   { file: 'tests/sim/boss/land-rule-stored.test.ts', how: 'describe.skipIf', name: 'MEASURE: a made ride of every level whose giant carries its land\\\'s rule at the door, and what the door was asked and answered', owner: 'boss_builder', lifts: 'none: a measure and no rule; it rides only when asked, by LAND_RULE_RIDES=1 (the head of the file says so)' },
   { file: 'tests/sim/boss/land-rule-stored.test.ts', how: 'it.skipIf', name: '${s.name}, which starts in a level with such a giant, played anew: nothing of the watch is broken, and where the giant\'s fight stood the door was asked in it', owner: 'boss_builder', lifts: 'none: a stored ride of another data set than the tree\\\'s is skipped by name until the capture builder records it anew (tests/sim/boss/word-watch.ts, ofThisDataSet)' },
-  { file: 'tests/sim/boss/lands-moments.test.ts', how: 'it.todo', name: 'the eye-spots on "Lost in the Dust key 3" (LA7-gloaming-glade.md l.141): the key\\\'s tick stands in the signature\\\'s file and the plan names no time of a key of that stand', owner: 'boss_roles_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/lords/live-shape.measure.test.ts', how: 'describe.runIf', name: 'a measure: what every lord\\\'s danger hazard is told with, hurts with and prints', owner: 'lords_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/lords/lord-ride-by-play.test.ts', how: 'it.runIf', name: 'the figures of LORD 39\'s mail for ${MAILED.window}: the block ${MAILED.blockPct} per cent, clear ${MAILED.clearL} L, need ${MAILED.need} against the cap boss_camera_max_zoom_out, the ring fitting only under a strip of ${MAILED.fitsUnderL} L or less', owner: 'lords_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/boss/lords/lord-ride-by-play.test.ts', how: 'it.runIf', name: 'clause (2), THE UPRIGHT PHONE\\\'S PHASE I (the probe\\\'s ticks 1202 and 1473 of LORD 39): his body in the band above the strip\\\'s foot, behind the clock and the block, in the window: the marker is laid at the top border at every such step, and there are such steps', owner: 'lords_builder', lifts: 'UNKNOWN' },
@@ -877,16 +992,13 @@ export const KEPT = [
   { file: 'tests/sim/chests/fusions.real.test.ts', how: 'it.skipIf', name: '${name}: Not now keeps every place for ranks and the recipe for a later chest; an evolved parent still counts; the choices stand in the weapons\' list order', owner: 'cards_chests_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/enemies/elites/glamour-pair.test.ts', how: 'describe.runIf', name: 'the pair: the Huntsman carries the land\\\'s Fae Glamour (ENEMIES-elites.md l.437 to l.441)', owner: 'elites_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/enemies/elites/glamour-pair.test.ts', how: 'describe.runIf', name: 'until the rule names him (src/sim/enemies/glamour.ts, its owner\\\'s list): the Spear-Vault is the plain rush', owner: 'elites_builder', lifts: 'UNKNOWN' },
+  { file: 'tests/sim/enemies/glamour-reservation.test.ts', how: 'it.fails', name: 'O559 OWED: through a Glamour step that a Freeze holds past StartGap no other body of the card begins a tell, and the true tell starts when the step ends (l.595, l.597)', owner: 'enemies_builder', lifts: 'O559' },
   { file: 'tests/sim/enemies/mark-none.test.ts', how: 'it.todo', name: 'ENEMIES-behaviours.md l.169: a body of the form giant with the Shield Shove lays the cone of l.169 as its mark, if a giant ever comes through bodyDef', owner: 'enemies_builder', lifts: 'none: no open row and no event of the contract lifts it; it turns into a test on a lead\'s order that gives a body of the form giant to the enemies\' module, spawned through enemies.spawn (the enemies builder\'s word by mail, Dec 6, 2026, 10:09 PM MT; today every giant is added and played by the boss\'s own kit)' },
   { file: 'tests/sim/integration/bed-every-level.test.ts', how: 'describe.runIf', name: 'O2, the bed over every level: one ride a level on the real loop, the contract held every tick, replay equal', owner: 'contract_builder', lifts: 'none: the rides of row O2 lie behind a switch by the lead\'s ruling ct108 (1) of Dec 11, 2026 (a level is ridden twice, minutes each); they ride only when asked, by BED_SWEEP=all, a list of lands or of levels (the head of the file says so)' },
   { file: 'tests/sim/integration/fight.ts', how: 'it.runIf', name: 'addendum 005: the rider reaches the fight and meets more than one opening', owner: 'contract_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/fight.ts', how: 'it.runIf', name: 'addendum 005: never more helpers stand at once than the cap of card G1', owner: 'contract_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/fight.ts', how: 'it.runIf', name: 'addendum 005, rule 7: the giant cries, and every cry that strikes with room under the cap brings helpers in', owner: 'contract_builder', lifts: 'UNKNOWN' },
-  { file: 'tests/sim/integration/flanker-sides-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2253 (the lead\\\'s order of Dec 10, 2026, 3:24 PM MT, as the row gives it; the cure is the enemies\\\' builder\\\'s, in src/sim/enemies/index.ts, the side of a body at its spawn): l.125, "alternating members by arrival order": of every two Pack Flankers that arrive one after the other and both crouch, the second crouches on the other half', owner: 'contract_builder', lifts: 'O2253: the enemies\' builder\'s cure of the side of a Pack Flanker at its spawn, in src/sim/enemies/index.ts; he turns the clause to a plain test in the head that cures it' },
-  { file: 'tests/sim/integration/freeze-hold-ride.test.ts', how: 'it.fails', name: '${EXPECTED}, \\`separate\\`): (a) "the enemy-to-enemy separation moves no frozen body": on the four rides a frozen body in no part of a card, and on the stage every body it froze, with no push waiting on it, stands after the move where it stood', owner: 'contract_builder', lifts: 'O2778 of work/OWED.md (the lead\'s ruling ct65 of Dec 10, 2026): the enemies\' cure in src/sim/enemies/index.ts' },
-  { file: 'tests/sim/integration/freeze-hold-ride.test.ts', how: 'it.fails', name: '${EVENT}: "the body of an event is what its class says, a regular for LR80": on the stage a body of an event it froze, with no push waiting on it, stands after the move where it stood', owner: 'contract_builder', lifts: 'O2816 of work/OWED.md (the lead\'s ruling ct69 of Dec 10, 2026): the enemies\' cure of holdGap in src/sim/enemies/index.ts' },
   { file: 'tests/sim/integration/run-wall.test.ts', how: 'it.runIf', name: 'in the ride\\\'s own fight a push meets the ring\\\'s wall: bodies stood near it and pushed from the ring\\\'s middle stop on it', owner: 'contract_builder', lifts: 'UNKNOWN' },
-  { file: 'tests/sim/integration/shield-shove-ride.test.ts', how: 'it.fails', name: 'EXPECTED FAIL O2718 (the lead\\\'s ruling of Dec 10, 2026, 9:50 AM MT, RULING 2; the row by the keeper\\\'s mail of 10:10 AM MT; the cure is the enemies\\\' builder\\\'s, in src/sim/enemies/index.ts, `capOf`): l.167, "one active, with a second allowed from LA6 onward": on no step of this land, which lies before that one, is more than one body in a Shield Shove', owner: 'contract_builder', lifts: 'O2718' },
   { file: 'tests/sim/integration/stored-rides.test.ts', how: 'it.skipIf', name: 'the shortest stored ride of this tree\\\'s data set, played anew, meets every checkpoint of its file with the same hash, and its end, and ends with the tray\\\'s key and the told side exactly where its file gives them', owner: 'contract_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/suite.ts', how: 'it.runIf', name: 'under the other order of module construction it gives the same hash, stepped by turns with another run on the same modules', owner: 'contract_builder', lifts: 'UNKNOWN' },
   { file: 'tests/sim/integration/suite.ts', how: 'describe.runIf', name: 'a save at a checkpoint, written as text, read back and resumed by resumeSim, ends equal', owner: 'contract_builder', lifts: 'UNKNOWN' },
@@ -963,8 +1075,7 @@ export const KEPT = [
   { file: 'tests/world/kit/ui_kit.lot_O1794.test.ts', how: 'it.fails', name: '${row.row} ${row.rule}: holds in every cell. ${open ? `TODAY: ${OPEN[row.row]}` : \'MET\'}', owner: 'kit_builder', lifts: 'the mappers\' list, row O1794: a rule of the composer that gives the two lines of "Skip" two clear rows of the face on the computer (C24); the row\'s name then comes out of OPEN in the file' },
   { file: 'tests/world/kit/ui_kit.lot_O1794.test.ts', how: 'it.skip', name: '${row.row} ${row.rule}: holds in every cell. ${open ? `TODAY: ${OPEN[row.row]}` : \'MET\'}', owner: 'kit_builder', lifts: 'none: skipped only where no browser is found on the host (tools/browser.mjs); ridden wherever one is' },
   { file: 'tests/world/kit/ui_kit.lot_O1615.test.ts', how: 'it.skip', name: 'O1615 is measured in the ${ASKED.length} cells that hold his layer: his paint is found on the Title in each window, and every cell is either read or shows none of it', owner: 'kit_builder', lifts: 'none: skipped only where no browser is found on the host (tools/browser.mjs); ridden wherever one is' },
-  { file: 'tests/world/kit/ui_kit.lot_O1615.test.ts', how: 'it.fails', name: 'O1615 holds: in no cell his foot is seen more than ${WITHIN_PX as number} px over the place his row gives his hooves. ${OPEN ? `TODAY: ${TODAY}` : \'MET\'}', owner: 'kit_builder', lifts: 'the mappers\' list, row O1615: a rule of the app\'s or the composer\'s that lays the rider by his row\'s on_painting wherever his layer stands (the Main menu); OPEN then turns false in the file' },
-  { file: 'tests/world/kit/ui_kit.lot_O1615.test.ts', how: 'it.skip', name: 'O1615 holds: in no cell his foot is seen more than ${WITHIN_PX as number} px over the place his row gives his hooves. ${OPEN ? `TODAY: ${TODAY}` : \'MET\'}', owner: 'kit_builder', lifts: 'none: skipped only where no browser is found on the host (tools/browser.mjs); ridden wherever one is' },
+  { file: 'tests/world/kit/ui_kit.lot_O1615.test.ts', how: 'it.skip', name: 'O1615 holds: in no cell his hooves are seen more than ${WITHIN} px over the place his row gives them unless he stands on his pin with something drawn over them', owner: 'kit_builder', lifts: 'none: skipped only where no browser is found on the host (tools/browser.mjs); ridden wherever one is' },
   { file: 'tests/world/kit/ui_kit.lot_O1921.test.ts', how: 'it.skip', name: 'O1921 is measured at Text ${TEXT} in its ${CELLS.length} cells: ${row.what}', owner: 'kit_builder', lifts: 'none: skipped only where no browser is found on the host (tools/browser.mjs); ridden wherever one is' },
   { file: 'tests/world/kit/ui_kit.lot_O1921.test.ts', how: 'it.fails', name: 'O1921 holds at Text ${TEXT}: ${row.rule.split(\';\')[0]}: in every cell. ${OPEN ? `TODAY: ${TODAY}` : \'MET\'}', owner: 'kit_builder', lifts: 'the mappers\' list, row O1921: a rule of the composer that holds the tall ribbon\'s words at Text 125; OPEN then turns false in the file' },
   { file: 'tests/world/kit/ui_kit.lot_O1921.test.ts', how: 'it.skip', name: 'O1921 holds at Text ${TEXT}: ${row.rule.split(\';\')[0]}: in every cell. ${OPEN ? `TODAY: ${TODAY}` : \'MET\'}', owner: 'kit_builder', lifts: 'none: skipped only where no browser is found on the host (tools/browser.mjs); ridden wherever one is' },
@@ -985,4 +1096,7 @@ export const KEPT = [
   { file: 'tests/world/rider/double-turn.test.ts', how: 'ctx.skip', name: 'if (given(step(model, state)) === undefined) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/rider/hurt.test.ts', how: 'ctx.skip', name: 'if ((item.flags & bit) === 0) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
   { file: 'tests/world/rider/hurt.test.ts', how: 'ctx.skip', name: 'if (item.endAt === undefined) ctx.skip();', owner: 'knight_painter', lifts: 'UNKNOWN' },
+  { file: 'tests/world/rider/tell-after.test.ts', how: 'it.fails', name: 'EXPECTED FAIL (lb286 of the lead, Dec 14, 2026, 4:11 AM MT, row O3877: at the renewal of the rides on the road of the tenth one of the five rides the picks of the tougher form ask for is gone; the sheet and the record are made anew on the landed main, the picks by the rule of their note): every stored ride of the picks lies in the tree', owner: 'knight_painter', lifts: 'O3877 of the mappers\' list (the keeper\'s line of Dec 14, 2026, 4:12 AM MT): the lead\'s lb286 of Dec 14, 2026, 4:11 AM MT (flagged, not bent): both sheets and both records of the Crossbowman\'s tell made anew on the landed main by their tool, by their owner, the picks of the tougher form by the rule of their note, and the list of removed rides written anew by its tool in that same head; the three flags and their three rows go out in that sha' },
+  { file: 'tests/world/rider/tell-after.test.ts', how: 'it.fails', name: 'EXPECTED FAIL (lb286 of the lead, Dec 14, 2026, 4:11 AM MT, row O3877: at the renewal of the rides on the road of the tenth the one ride of the regular form was stored anew and has other bytes under the name it had; the sheet and the record are made anew on the landed main): each ride the record names is held by its sha256, and is the ride of that name in the tree', owner: 'knight_painter', lifts: 'O3877 of the mappers\' list (the keeper\'s line of Dec 14, 2026, 4:12 AM MT): the lead\'s lb286 of Dec 14, 2026, 4:11 AM MT (flagged, not bent): both sheets and both records of the Crossbowman\'s tell made anew on the landed main by their tool, by their owner, the picks of the tougher form by the rule of their note, and the list of removed rides written anew by its tool in that same head; the three flags and their three rows go out in that sha' },
+  { file: 'tests/world/rider/tell-after.test.ts', how: 'it.fails', name: 'EXPECTED FAIL (lb286 of the lead, Dec 14, 2026, 4:11 AM MT, row O3877: at the renewal of the rides on the road of the tenth the rides of the tougher form were stored anew, one is gone and the others have other bytes under the names they had; the sheet and the record are made anew on the landed main): each ride the record names is held by its sha256, and is the ride of that name in the tree', owner: 'knight_painter', lifts: 'O3877 of the mappers\' list (the keeper\'s line of Dec 14, 2026, 4:12 AM MT): the lead\'s lb286 of Dec 14, 2026, 4:11 AM MT (flagged, not bent): both sheets and both records of the Crossbowman\'s tell made anew on the landed main by their tool, by their owner, the picks of the tougher form by the rule of their note, and the list of removed rides written anew by its tool in that same head; the three flags and their three rows go out in that sha' },
 ];

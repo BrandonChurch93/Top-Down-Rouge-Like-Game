@@ -3,10 +3,16 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { count, each, find, kids, named } from '../../../src/ui/bind';
 import type { BindContext, Binder } from '../../../src/ui/bind';
 import { freshRunUi } from '../../../src/ui/flow';
-import { deedTarget, idOn, itemOf, stateOn, tabOn, tilesOf } from '../../../src/ui/binders/store';
+import { ITEMS, deedTarget, idOn, itemOf, stateOn, tabOn, tilesOf } from '../../../src/ui/binders/store';
 import type { StoreView } from '../../../src/ui/binders/store';
+import { BANNER_FORM, roomedMoment } from '../../../src/ui/binders/g2/banner-room';
+import type { Banner } from '../../../src/ui/binders/g2/trouble';
 import { layStack } from '../../../src/ui/binders/g2/row-ink';
 import { turnStepDeg, turnedOn } from '../../../src/ui/binders/g2/turn';
+import { RING_MOMENTS, WON_FORMS } from '../../../src/ui/binders/results';
+import type { Settled } from '../../../src/ui/binders/g2/settled';
+import { LANDS } from '../../../src/ui/binders/world_map';
+import { dataTableIds } from '../../../src/data/tables';
 import { endCell, isKind, isSingle, rowsOf } from '../../../src/ui/binders/upgrades';
 import type { ForgeView } from '../../../src/ui/binders/upgrades';
 import { layPointedRules } from '../../../src/ui/pointed-rule';
@@ -34,6 +40,21 @@ export const G2_WALK_TOOK_MS = {
   remapSlotListens: 1_909,
   /** settings: the forced Screen shake row on every file that has a sibling. */
   shakeForcedRow: 1_676,
+  /**
+   * land_view (row O2012: the Land view's carried files went from 60 to 96). Each of these is the time of its
+   * test FILE by vitest's own line, inside one run of all of tests/ui/binders with tests/ui/carry.test.ts,
+   * tests/world/kit and tests/tools/parts-screens.test.ts on this machine's four cores (Dec 10, 2026, about 8:20
+   * to 8:31 PM MT); the walk named is the most of its file. landPanelsLaid ran out of the limit of a test that
+   * reads files there (its file alone: 23,879).
+   */
+  /** land_view-panel: every level of the game in each state on every file, laid once before the tests. */
+  landPanelsLaid: 65_486,
+  /** land_view-rows: every level of every land on every file, laid once before the tests. */
+  landRowsLaid: 54_418,
+  /** land_view-records: every level of every land in four stands on every file of its moment. */
+  landRecordsLaid: 47_797,
+  /** land_view-rule: the event with every rule's name, as the page lays it, in every window at every Text size. */
+  landRuleNames: 57_207,
 } as const;
 /** The time limit of a walk, in ms, for the last argument of its `it`: its measured time, as many times over as tests/ui/fit/patience.ts gives its own, and never under the limit of a test that reads files (G2_READS_FILES_MS below). */
 export const g2Patience = (walk: keyof typeof G2_WALK_TOOK_MS): number => Math.max(G2_READS_FILES_MS, G2_WALK_TOOK_MS[walk] * TIMES_OVER);
@@ -56,6 +77,74 @@ export function carried(screen: string): Carried[] {
     const m = NAME.exec(name)!;
     return { name, moment: m[1]!, family: m[2]!, size: m[3] ?? '', file: JSON.parse(readFileSync(new URL(name, folder), 'utf8')) as LayoutFile };
   });
+}
+/**
+ * A moment composed with the room under the save's banner (src/ui/binders/g2/banner-room.ts; rows O3019, O3033,
+ * O3042, O2870 (b)): its trouble and the calm moment it is of, by its own name; null of a calm moment. The
+ * name's two ends are `roomedMoment`'s own, read by composing one, none typed here.
+ */
+const ENDS = (Object.keys(BANNER_FORM) as Banner[]).map((trouble) => ({ trouble, ends: roomedMoment('\n', trouble).split('\n') as [string, string] }));
+export function roomOf(moment: string): { trouble: Banner; calm: string } | null {
+  for (const { trouble, ends: [head, tail] } of ENDS) if (moment.startsWith(head) && moment.endsWith(tail) && moment.length > head.length + tail.length) return { trouble, calm: moment.slice(head.length, moment.length - tail.length) };
+  return null;
+}
+/** In how many rooms a moment of a screen in `ROOMED` is carried: the calm one, and one under each of the save's banners that take room. */
+export const ROOMS = ['calm', ...ENDS].length;
+/** The calm moment a carried file is of: a test that asks "is this the ring's file" asks it of this, so a file with the room under a banner is bound as the page binds it. */
+export const calmOf = (moment: string): string => roomOf(moment)?.calm ?? moment;
+/** The moment named `calm` as it is carried in the same room as `like`: under the same banner, or calm (the page's own way, `roomUnderBanner`'s sibling). */
+export const inRoomOf = (like: string, calm: string): string => { const room = roomOf(like); return room === null ? calm : roomedMoment(calm, room.trouble); };
+/**
+ * A DEFEAT INSIDE A RING, a boss's or a lord's (src/ui/binders/results.ts `RING_MOMENTS`; the keeper's row O1789),
+ * calm or in the room under the save's banner: the page binds each with the rows' form of its own room
+ * (src/app/game.ts, `sibling`), so a walk that binds the carried files gives a ring's file that form and no other
+ * file one.
+ */
+export const isRing = (moment: string): boolean => (Object.values(RING_MOMENTS) as string[]).includes(roadOf(moment));
+/**
+ * The strip's form a carried moment is (`WON_FORMS`): the road's moment it is laid over and how many things it
+ * has lines for. A form is carried calm and once under each of the save's banners (the keeper's row O3331), and
+ * is known by any of its names: its own, its name in the room under a banner, and that name's calm half
+ * (`calmOf`, which has lost the form's own ending). Null of every other moment.
+ */
+function stripOf(screen: string, moment: string): { road: string; things: number } | null {
+  for (const [road, forms] of Object.entries(WON_FORMS[screen] ?? {})) {
+    const at = forms.findIndex((form) => form === moment || ENDS.some(({ trouble }) => roomedMoment(form, trouble) === moment || calmOf(roomedMoment(form, trouble)) === moment));
+    if (at >= Number(false)) return { road, things: at + Number(true) };
+  }
+  return null;
+}
+/**
+ * THE ROAD'S CALM MOMENT A CARRIED FILE IS OF, whatever its room and whether or not it is a strip's form (the
+ * keeper's row O3331): a form is laid over its road's file and the page binds that file's state with it, so a
+ * walk that binds a form asks "a ring's? a weapon revealed?" of the road's moment (`isRing`), never of the form's name.
+ */
+export function roadOf(moment: string): string {
+  for (const screen of Object.keys(WON_FORMS)) { const strip = stripOf(screen, moment); if (strip !== null) return strip.road; }
+  return calmOf(moment);
+}
+/** The road's moment a strip's form is laid over (`WON_FORMS`); every other moment is its own. */
+export const overOf = (screen: string, moment: string): string => stripOf(screen, moment)?.road ?? moment;
+/**
+ * WHAT A STRIP'S FORM IS BOUND WITH (src/ui/binders/results.ts `WON_FORMS`; the keeper's row O1789): a ride whose
+ * settlement won as many things as the form has lines for. A form bound to a ride that won nothing is no state of
+ * the page: the page lays the form of `n` things for a ride that won `n`, and never else. The things are the
+ * data's first of each kind: one thing is a look (the planning's `victory_achievement_lines`), more are a mount
+ * and a land (its `victory_lord_unlocks`) and looks after them. Null for every other moment. A form under a
+ * save's banner is bound as its calm one (the keeper's row O3331).
+ */
+export function wonOf(screen: string, moment: string): Settled | null {
+  const strip = stripOf(screen, moment);
+  if (strip === null) return null;
+  const { things } = strip;
+  const looks = ITEMS.flatMap((item) => (item.lock.kind === 'deed' ? [item.id] : []));
+  const lord = things > Number(true) ? [Number(false)] : [];
+  return {
+    deeds: [],
+    mounts: lord.map((i) => (dataTableIds('mounts') as string[])[i]!),
+    lands: lord.map((i) => LANDS[i]!.code),
+    looks: looks.slice(Number(false), things - lord.length - lord.length),
+  };
 }
 /** Every file the build composed of a screen (pipeline/compose/layouts/<screen>/, not approved), read where it is laid: the carry into src/ui/layouts is not a binder's. */
 export function laid(screen: string): Carried[] {

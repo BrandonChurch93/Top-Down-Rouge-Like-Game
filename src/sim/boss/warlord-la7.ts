@@ -47,6 +47,8 @@ export const BETWEEN_THE_STILTS_KEY = 'warlord.la7';
 
 /** The Herald's standard cracks down (game-plan/sound/cues.tsv, herald_standard_crack): the cue's id, no measure. */
 const CRACK = 'B323';
+/** The Herald's stilts step (game-plan/sound/cues.tsv, herald_stilt_step): the cue's id, no measure. */
+const STILT_STEP = 'B322';
 
 /** A quarter turn: no number of the game. */
 const QUARTER = Math.PI / 2;
@@ -118,11 +120,16 @@ export function betweenTheStilts(): Signature<WarlordSeams> {
        * and the first tell pose of W1 Call to Arms (the standard's foot is stamped down)"; the map of the
        * shared entry sound, coverage.tsv: "Hollow Herald (LA7) [its own] with herald_stilt_step at entry key
        * 2 (line 151) and herald_standard_crack at entry key 3 (line 151)"): said once, on the first tick of
-       * its key, both forms'. The tell's own crack is the kit's beat, as before. NOT SAID HERE: the stilt
-       * step of key 2, which the data pairs with the body's birth and whose line is the lead's to rule on.
+       * its key, both forms'. The tell's own crack is the kit's beat, as before. The stilt step of key 2 the
+       * same way, once, on the first tick of its key (the keeper's row O3345; the lead's ruling of Dec 12,
+       * 2026, 8:20 AM MT, "ONCE, ON ITS KEY": where the map writes an entry key for a line, the line of the
+       * body's birth goes out, and the data pairs the cue with this moment alone).
        */
       entry(state, ctx, fight, body) {
-        if (entryKeyBegins(ctx, CRACK, state.clock.tick, warlordOwn(fight).from)) sayMoment(ctx, body, CRACK);
+        const tick = state.clock.tick;
+        const from = warlordOwn(fight).from;
+        if (entryKeyBegins(ctx, STILT_STEP, tick, from)) sayMoment(ctx, body, STILT_STEP);
+        if (entryKeyBegins(ctx, CRACK, tick, from)) sayMoment(ctx, body, CRACK);
       },
 
       /**

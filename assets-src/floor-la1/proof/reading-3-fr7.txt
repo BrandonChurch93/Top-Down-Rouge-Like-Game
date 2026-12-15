@@ -1,0 +1,178 @@
+O3337, PACKET 3 OF THE FLOOR'S READING, READ BLIND. Reader: floor reader 7 (/root/floor_reader_7). Written 04:17 AM Mountain Time (clock read in this step).
+For the keeper (pick 1089); the scoring against the key is the floors' builder's.
+
+WHAT I OPENED AND WHAT NOT
+ Opened: the eight pictures the floors' builder attached to his mail of 3:59 AM, nothing else. No API call, no fetch, no git.
+ NOT opened: reading-3-key.json, reading-3-key.md, reading_layouts_3.json, reading.test.ts, RECIPE.md, work/reports/floors_builder.md, the words of commit f061b95d, the rows O2869 and O3337.
+ Before the reading I had read in no row and no mail which picture holds what. Known to me beforehand, STATED by your mail of 4:00 AM alone: "a dummy with a hard seam is in the set".
+
+THE PICTURES (sha256 MEASURED here, 8 of 8 the same as the builder's list) AND THE WINDOW
+ 01 2048x1536 499e03aa554cd90c89c381545c6e0319e35f26539a44bbe732bc70b39004fcca
+ 02 2556x1179 2c020bb660baf78918b6be8e50d26ae7617a154cef21bf7dc8d10bd06ef43c4b
+ 03 2556x1179 2de1e4d0b0aae6ea31e205cb6dff1c564a8a4c9c725d7893f6ca1a5f0e5120c7
+ 04 2048x1536 8ceaf8b003d00ec59219a88d9d100c4f99182c753993b0a6eb764192f9af9a4c
+ 05 2556x1179 a2e1a78d224c1b5a003877113fd8c3d20e15ca048e8ad1c20c2e9cc427ee673a
+ 06 2048x1536 76023d412a3f51a372dcd51cc98479076c51afd90e57727dbce8e8d641f787bb
+ 07 2556x1179 2449a07db5dd7229152e8c9ab338528cea652a02ed6a19ad1f8d8add38dccdf7
+ 08 2048x1536 20ade044c08a4bb8f38b86404d52e973514256c54c5316fb695ffc0e2b42b666
+ BY EYE: each whole picture SMALLER, 1280 px wide (62.5% for the 2048 ones, 50% for the 2556 ones); pieces at 100% (strips and crops of 01, 06, 07);
+  pieces at 200% (01), 300% (06, two corners), 400% (06 and 07, one stretch each). I did NOT read every pixel of every picture by eye at 100%.
+ BY MEASURE: every picture whole, at 100%, the picture's own pixels (grey levels of 0 to 255; Python, on this seat).
+ What all eight show: a meadow floor seen from above and aslant: grass, patches of dry tan ground, clusters of square paving stones set aslant,
+  a few grey pebbles, small yellow and purple flowers. No figure, no word, no edge of a room.
+
+HOW A LINE IS SAID HERE
+ "x=695" for a line down means: the break lies between pixel column 695 and column 696 (counted from 0). "y=562" the same between row 562 and 563.
+ z = how many times the usual spread the step across that line stands above the steps beside it, in blocks of 48 px along the line.
+ A HARD line was looked for as a run of 240 px or more where most blocks are hot; the floor's own strongest runs in the pictures with no find reach z 3.1.
+ A FAINT line was looked for another way: how like each pixel column is to the next (and each row to the next), in blocks of 64 px along it, the whole
+ height or width. A block is "unlike" at z over 1.5; the floor gives 11 to 13 blocks in a hundred unlike anywhere. "mean z" is the mean over the whole length;
+ by chance one column or row in a thousand reaches a mean z of 1.0 to 1.65 (said per picture below as "1 in 1000").
+
+A FAINT LINE IN ALL EIGHT (found last, by measure alone; I did NOT see it by eye, not at 400% on 01, 02, 08)
+ In every picture one line DOWN runs the whole height, very faint, and comes again one step of the grass further on. It travels WITH the grass: where the
+ grass of 01 sits moved in 04 and 06, the line sits moved by the same; likewise 03, 05, 07. I take it for the seam of the grass's own repeat. GUESSED as to
+ what it is; MEASURED as to where. The step in grey across it stands 0.3 to 1.6 levels over the columns beside (the squares' edges of 06 and 07: 6 to 11 over).
+ A line ACROSS of the same kind is fainter still and less sure: single rows stand over the 1-in-1000 mark in 01 (y=566), 03 (y=1044), 05 (y=922) and
+ 08 (y=1111); their fellows a step on, and in the pictures that share the grass, are weaker. Said picture by picture below.
+ It is in the pictures I take for the floor as laid as much as in the two with a square, so it does not part them.
+
+---------------------------------------------------------------------------------------------------------------
+PICTURE 01 (2048x1536)
+ 1. LINES, HARD: none found, down or across. Strongest short runs, none taken for a line: down x=294 (y 288 to 528, z 2.0); across y=1480 (x 1728 to 1968, z 2.5).
+    No slanted line.
+    LINES, FAINT (by measure alone): down x=562, the whole height (14 of 24 blocks unlike, mean z 2.21; 1 in 1000: 1.31; step 10.3 grey against 8.9 beside),
+    and again a step on at x=1383 (8 of 24, mean z 1.06). Across y=566, the whole width (17 of 32, mean z 1.43; 1 in 1000: 1.37), and again at y=1387
+    (12 of 32, 1.05). This is the strongest faint line of the set with 02's and 08's.
+ 2. REPEATS: by eye none at the small view. By measure the grass's fine detail (blades, tufts) repeats on a square step of 820.5 px, across AND down
+    (likeness of the fine detail one step on: 0.35 across, 0.34 down; 0.00 at a step of 508 px that is no repeat). So about 2.5 steps across, 1.9 down.
+    By eye, two pieces 820 px apart laid side by side at 200%: the same tufts of grass, yes; the stones and dry ground over them differ.
+    The larger things do not repeat at that step: dry ground -0.03 / -0.01, stones 0.07 / 0.08. Flowers: 10 yellow, 2 purple, none at a like step.
+ 3. I take it for THE FLOOR AS LAID: no break found.
+ 4. Cannot tell apart from the floor: nothing marked.
+
+PICTURE 02 (2556x1179)
+ 1. LINES, HARD: none found. Strongest short runs: down x=1074 (y 48 to 288, z 2.9) and x=1984 (y 288 to 576, z 2.3); across y=84 (x 1968 to 2208, z 2.6).
+    I name x=1074 because it lies 3 px from the grass's step (1071): GUESSED to be the floor's own, one run of 240 px, no fellow, no box.
+    LINES, FAINT (by measure alone): down x=547, the whole height (12 of 18 blocks unlike, mean z 2.58; 1 in 1000: 1.65; step 8.5 grey against 7.3),
+    and again a step on at x=1618 (7 of 18, mean z 1.05). Across: none found (the picture is hardly higher than one step).
+ 2. REPEATS: by eye none. By measure the grass's fine detail repeats ACROSS at a step of 1071 px (likeness 0.46; 102 of 165 blocks alike over 0.5),
+    2.4 steps across. DOWN: not measurable with weight (the picture is 1179 high, the step 1071, 108 rows of overlap).
+    Larger things: one measure gave dry ground 0.16 / 0.22 and stones 0.22 / 0.35 at that step; a second (the stones' mask against itself) gave 0.00 / 0.01;
+    by eye, the piece x 0 to 1071 beside the piece x 1071 to 2142: the dry patches, stones and flowers do NOT repeat. I hold: they do not repeat.
+ 3. NO CUT FOUND. But this picture is NOT like 03, 05, 07 of its size: everything in it is drawn 4/3 larger (step 1071 against 803 = 1.334; stones and
+    blades plainly bigger at 100%) and it is softer (sharpness 295 against 693 to 714). Its grass matches none of theirs (likeness 0.01).
+    6 purple flowers and 2 yellow, against 1 to 2 purple and 8 to 9 yellow in 03, 05, 07.
+    I take it for a floor as laid AT ANOTHER SCALE; why it differs I cannot say.
+ 4. Cannot tell apart: in the small view a dry patch near the top right has a straight-ish edge down; measure finds no line there. Not marked.
+
+PICTURE 03 (2556x1179)
+ 1. LINES, HARD: none found down. Across, strongest short run y=1015 (x 1824 to 2064, z 1.8). One slanted run: slope -0.5, about y=956, x 1968 to 2208, z 5.1,
+    240 px: GUESSED to be the edge of a row of paving stones (they lie at that slope), not a cut.
+    LINES, FAINT (by measure alone): down x=529, x=1332, x=2135, one step apart (8, 8, 7 of 18 blocks unlike; mean z 1.32, 1.69, 1.26; 1 in 1000: 1.55).
+    A second set down, x=639, x=1442, x=2245 (mean z 1.65, 1.84, 0.81): its fellows in 05 and 07 are weaker (0.25 to 1.25), GUESSED of the same kind.
+    Across y=241 and y=1044 (12 and 17 of 39; mean z 0.81, 1.27; 1 in 1000: 1.01): weak.
+ 2. REPEATS: by eye none. Grass's fine detail on a square step of 803 px, across and down (0.44 / 0.43; 109 of 198 blocks alike across). 3.2 steps across, 1.5 down.
+    Larger things do not repeat (dry ground 0.00 / -0.02, stones 0.11 / 0.11). Flowers 8 yellow, 2 purple.
+ 3. THE FLOOR AS LAID.
+ 4. The slanted run above: cannot tell it from a paving edge.
+
+PICTURE 04 (2048x1536)
+ 1. LINES, HARD: none found down. Across, strongest short runs y=239 (x 288 to 528, z 2.4), y=901 (x 576 to 816, z 2.2). No slanted line.
+    LINES, FAINT (by measure alone): down x=161, x=982, x=1802, where 01's line falls by the grass's move (7, 7, 9 of 24 blocks unlike; mean z 0.92, 0.93,
+    1.19; 1 in 1000: 1.36; 1 in 100: 1.04): WEAK, found only because 01 says where to look. Stronger here: x=745 and a step on x=1566 (10 and 10 of 24;
+    mean z 1.48, 1.12), which has NO plain fellow in 01 or 06 (0.33 to 1.01): GUESSED the edges of this picture's own dry patches.
+    Across y=529 and y=1349 (9 and 10 of 32; mean z 1.09, 1.08; 1 in 1000: 1.13), where 01's line across falls by the grass's move.
+ 2. REPEATS: by eye none. Grass's fine detail on a square step of 820.5 px (0.37 / 0.38). Dry ground -0.03 across, 0.15 down (weak; not seen by eye);
+    stones 0.07 / 0.09. Flowers 7 yellow, 5 purple.
+ 3. THE FLOOR AS LAID.
+ 4. In the small view the dry patches near x 600 to 750 have straight-ish edges down; the measure of columns least like their neighbours names x=708
+    and x=745 there (z 6.9, 6.8 by that one measure) but the run measure finds no line of 240 px. GUESSED the floor's own; said so that it can be held against the key.
+
+PICTURE 05 (2556x1179)
+ 1. LINES, HARD: none found down. Across, strongest short run y=373 (x 624 to 912, z 2.0). No slanted line.
+    LINES, FAINT (by measure alone): down x=378, x=1181, x=1984, one step apart (5, 6, 10 of 18 blocks unlike; mean z 1.09, 1.08, 1.88; 1 in 1000: 1.30),
+    where 03's line falls by the grass's move. Across y=922 (21 of 39; mean z 1.57; 1 in 1000: 1.11) with y=119 (12 of 39; 0.94); its fellows in 03 and 07
+    are weak (0.86, 0.83). And y=769 (14 of 39; 1.00), where 03's line across falls. All three across: WEAK to GUESSED.
+ 2. REPEATS: by eye none. Grass's fine detail on a square step of 803 px (0.45 / 0.48; 111 of 198 blocks alike across).
+    Larger things do not repeat (dry ground -0.03 / -0.10; stones 0.10 / 0.11). Flowers 9 yellow, 1 purple.
+ 3. THE FLOOR AS LAID.
+ 4. Nothing marked.
+
+PICTURE 06 (2048x1536)   *** A PLANTED CUT ***
+ 1. LINES: FOUR, and they close a SQUARE of 410 x 410 px:
+      down   x=695   from y 562 to 972   (mean z 4.5; 89% of blocks hot)
+      down   x=1105  from y 562 to 972   (mean z 5.5; every block hot)
+      across y=562   from x 695 to 1105  (mean z 4.0; 82% of blocks hot)
+      across y=972   from x 695 to 1105  (mean z 5.9; every block hot)
+    The step across each of the four, mean of its length: 17.7, 18.3, 18.6, 19.6 grey levels, against 8.7 to 9.4 on the columns and rows beside. One pixel wide, hard.
+    HOW SURE: PLAIN by measure. By eye: NOT seen in the small view; NOT seen by me at 100% nor at 300% on two corners; SEEN at 400% at x=1105
+    (blades of grass end at the line). So FAINT by eye.
+    WHAT IS INSIDE: the square holds the SAME floor moved: its fine detail is found again 566 px to the left and 222 px up (likeness 0.72), and one step
+    of 820 further (254 right, 222 up: 0.54). A like piece outside the square is found again at the true step (820, 0: 0.54), and weakly (0.20) where the square holds its copy. The side, 410, is half the step.
+    Nothing else hard; one slanted run (slope -0.5, y about 309, x 1008 to 1248, z 4.8), GUESSED a paving edge.
+    LINES, FAINT (by measure alone), beside the square: down x=423 and a step on x=1244 (11 and 8 of 24 blocks unlike; mean z 1.41, 0.98; 1 in 1000: 1.41),
+    where 01's line falls by the grass's move. Across: none found with weight (y=329: 10 of 32, mean z 0.84).
+    NOTE: the square's own edges do NOT lie on that faint line (423 and 1244 against 695 and 1105).
+ 2. REPEATS: by eye none. Grass's fine detail on a square step of 820.5 px (0.33 / 0.35). Off that step the picture is like itself ONLY at the square's
+    own move (17 times the usual; the other seven pictures reach 5 to 6 at most off their step). Larger things do not repeat. Flowers 8 yellow, 3 purple.
+ 3. A FLOOR WITH A PLANTED CUT: a square piece of the floor set down out of its place, with four hard edges.
+ 4. By eye at 100% I cannot tell the square's edges from the grass's own texture. I found them by measure and then saw them at 400%.
+
+PICTURE 07 (2556x1179)   *** A PLANTED CUT ***
+ 1. LINES: FOUR, and they close a SQUARE of 402 x 402 px:
+      down   x=1076  from y 388 to 790   (mean z 5.1; every block hot)
+      down   x=1478  from y 388 to 790   (mean z 6.4; every block hot)
+      across y=388   from x 1076 to 1478 (mean z 5.1; every block hot)
+      across y=790   from x 1076 to 1478 (mean z 5.2; every block hot)
+    The step across each: 15.0, 19.2, 18.7, 18.7 grey levels, against 9.0 to 9.5 beside. One pixel wide, hard.
+    HOW SURE: PLAIN by measure; FAINT by eye (seen at 400% at x=1478; not in the small view).
+    WHAT IS INSIDE: the same floor moved: found again 249 px right and 217 px up (0.52), and a step of 803 either side of that (0.56, 0.42).
+    In shares of the step it is the same move as in 06 (0.31 across, 0.27 up) and the side is again half the step (402 of 803).
+    Nothing else hard, no slanted line.
+    LINES, FAINT (by measure alone), beside the square: down x=94, x=897, x=1700, x=2503, one step apart (8, 5, 6, 7 of 18 blocks unlike; mean z 1.33, 1.08,
+    1.42, 1.43; 1 in 1000: 1.54), where 03's line falls by the grass's move. A second set x=28, x=831, x=1634, x=2438 (mean z 0.91, 1.63, 1.76, 0.83),
+    fellows in 03 at 0.89 to 1.23: GUESSED of the same kind. Across y=375 (10 of 39; 0.89): WEAK. The square's edges do not lie on these.
+ 2. REPEATS: by eye none. Grass's fine detail on a square step of 803 px (0.41 / 0.44). Off that step like itself only at the square's own move (17 times the usual).
+    Larger things do not repeat. Flowers 9 yellow, 1 purple.
+ 3. A FLOOR WITH A PLANTED CUT, of the same kind as 06.
+ 4. As 06: by eye at 100% not told from the grass.
+
+PICTURE 08 (2048x1536)
+ 1. LINES: none found down. Across, only short runs of 240 to 288 px, the strongest y=987 (x 528 to 768, z 3.1), y=1286 (x 1008 to 1248, z 2.9),
+    y=30 (x 1056 to 1344, z 2.8); eight such, no two a step apart, none paired with a line down, no box. One slanted run (slope +0.5, y about 343,
+    x 912 to 1152, z 4.5), GUESSED a paving edge. This picture has MORE short runs across than any other; I take them for its softness (see 3), GUESSED.
+    LINES, FAINT (by measure alone): down x=828 and a step on x=1922, the whole height (12 and 10 of 24 blocks unlike; mean z 2.03, 2.14; 1 in 1000: 1.54;
+    step 7.1 and 7.4 grey against 6.4 and 6.6). Across y=1111 with y=16 (8 and 8 of 32; mean z 1.28, 0.89; 1 in 1000: 1.17): WEAK.
+ 2. REPEATS: by eye none. Grass's fine detail on a square step of 1094 px, across and down (0.40 / 0.39; 68 of 126 blocks alike across). 1.9 steps across, 1.4 down.
+    Larger things do not repeat (dry ground -0.08 / 0.00; stones 0.15 / 0.11). Flowers 5 yellow, 3 purple.
+ 3. NO CUT FOUND. But NOT like 01, 04, 06 of its size: drawn 4/3 larger (1094 against 820.5 = 1.333) and softer (sharpness 241 against 645 to 663);
+    its grass matches none of theirs (0.01). I take it for a floor as laid AT ANOTHER SCALE; why it differs I cannot say.
+ 4. The short runs across named in 1: cannot tell them from the floor.
+
+---------------------------------------------------------------------------------------------------------------
+THE SET, IN ONE PLACE
+ Q1 lines:   HARD, PLAIN by measure, FAINT by eye: 06 (x=695, x=1105, y=562, y=972) and 07 (x=1076, x=1478, y=388, y=790). None hard in 01, 02, 03, 04, 05, 08.
+             FAINT, by measure alone, the whole height, one each step of the grass, in ALL EIGHT:
+               01 x=562, 1383 | 02 x=547, 1618 | 03 x=529, 1332, 2135 | 04 x=161, 982, 1802 (weak) | 05 x=378, 1181, 1984 | 06 x=423, 1244
+               07 x=94, 897, 1700, 2503 | 08 x=828, 1922.  Across, weaker: 01 y=566, 1387 | 04 y=529, 1349; the rest weak or not found.
+ Q2 repeats: the grass alone, on a square step: 820.5 px in 01, 04, 06; 803 px in 03, 05, 07; 1071 px in 02; 1094 px in 08. Not seen by eye in a whole picture;
+             seen by eye only with two pieces a step apart laid side by side. Dry ground, stones, flowers: no repeat.
+             Between pictures: 01, 04, 06 carry one grass (likeness 0.31 to 0.37 at a move); 03, 05, 07 carry one (0.28 to 0.34); 02 and 08 match none.
+ Q3:         planted cut: 06, 07. As laid: 01, 03, 04, 05. As laid at another scale and soft, cause UNKNOWN to me: 02, 08.
+             You say "a dummy", one. I found TWO pictures with a square and name both; I do not drop one to fit the count.
+ Q4:         by eye at 100% the squares are not told from the grass; the short runs named in 02, 03, 04, 06, 08 are not told from the floor's own edges;
+             the faint lines are not seen by eye at all, and the second sets in 03, 04, 07 are not told from the first kind or from dry patches' edges.
+
+WHAT THE MEASURE CAN AND CANNOT FIND (so the "none found" is read rightly)
+ CAN: a hard break, one pixel wide, down or across, 240 px long or more; also at slopes of 0.25, 0.5 and 1 either way.
+      Checked on the soft pictures' kind: picture 06 made 4/3 larger and soft (two ways) still shows its square at z 3.6 to 5.3. So a square of that kind
+      in 02 or 08 would have shown. (STATED OF A STAND-IN made on this seat, not of 02 or 08 themselves.)
+ CAN: a faint line of the whole height or width, if it stands over the floor's own in half its blocks or so (the second way above).
+ CAN: a jump in the grass's repeat: the fine detail keeps one phase over each whole picture (offsets 0 or 1 px only), no jump found in any.
+ CANNOT: a cut that is blended over some pixels; a cut shorter than 240 px; a cut along a curve; a cut that follows the edge of a stone or a dry patch;
+      a change in the larger things alone (a patch moved with its grass kept). None of these is excluded by this reading.
+
+NOT DONE
+ Not every pixel read by eye at 100%. No picture held against the game or a built page. No key, no layout, no test, no recipe opened.
+ The cause of 02's and 08's other scale: UNKNOWN. Whether the squares stand where the key puts them: UNKNOWN, the builder's to say.

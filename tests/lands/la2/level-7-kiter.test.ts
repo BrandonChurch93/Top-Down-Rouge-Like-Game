@@ -1,6 +1,23 @@
 // The kiter's ride of the seventh level of the second land, Blackwood Weald (level.ts says what is held;
 // ride.ts what is ridden and what the watcher writes down; level-1-kiter.test.ts says why a second rider).
-// One ride, on the real loop.
+// Eight rides, on the real loop.
+//
+// RESTATED ON EIGHT SEEDS, Dec 12, 2026 (the enemies' builder, by the lead's rulings en80 and en82; kiter-seeds.ts
+// says which seeds and why). Until then this file rode the bed's first seed alone and asked of that one ride
+// a Clear and the Owl's volley. MEASURED by this file's own rides, Dec 12, 2026: of the eight, 1 ends by
+// a Clear on main e6621f0f's src (the bed's first seed, in 71142 steps of a cap of 72000) and none on the
+// enemies' line 71473e18; the Owl draws its volley on 1 of the eight on main's src (the bed's first seed) and
+// on 2 on the line's (seeds 5 and 6). So what one ride showed of them was its seed's.
+// WHAT IS ASKED NOW:
+// - OF EACH OF THE EIGHT RIDES, what every ride shows: the bed's guards find no fault, the waves and the gold
+//   runner keep the table, the land's rule holds (level.ts), the level's first fight begins and the Hollow
+//   Sentinel's Crossed Graft is the card's.
+// - OF EACH RIDE ON WHICH THE OWL'S FIGHT IS REACHED AND IT DRAWS ITS VOLLEY, everything the card says of the
+//   Bare-Wing Volley; a ride on which it draws none says so and asks nothing of it. THE FLOOR: it draws its
+//   volley on one ride at least of the eight.
+// - THE FLOOR OF THE SITE'S REST: a slowing patch is laid on one ride at least of the eight (level.ts asks it of
+//   a ride on the bed's first seed alone).
+// - NOT THE LEVEL'S END (the lead's en82 (3): "in the house's own form of level-6-kiter, ends false"; below).
 //
 // THE PLAN AGAINST THIS RIDE (game-plan/boss-cards/LA2-blackwood-weald.md):
 // - BARE-WING VOLLEY, the Hollowmoon Owl's signature (l.112 to l.117). Sees (l.113): "Only at the second S1
@@ -32,14 +49,15 @@
 //   the rider's place); the opening of the crossed roots (l.34) is held only where a seam is seen 'returned',
 //   and the test's line says how many were: with none it is NOT RIDDEN.
 import { describe, expect, it } from 'vitest';
-import { ticksOf } from '../../../src/sim/index';
+import { NO_TICK, ticksOf } from '../../../src/sim/index';
 import { kitOf, rad } from '../../../src/sim/boss/kit';
 import { SEAM_KIND, SEAM_STATES, crossedGraft } from '../../../src/sim/boss/breaker-la2';
 import { skylordKit } from '../../../src/sim/boss/skylord';
 import { BARE_WING_VOLLEY } from '../../../src/sim/boss/skylord-la2';
 import { data } from '../../sim/integration/bed';
 import { BED_MS, rideLimit } from '../../sim/integration/limits';
-import { landLevel, rideOf } from './level';
+import { KITER_RIDES, KITER_SEEDS } from './kiter-seeds';
+import { landLevel, patchesOf, rideOf } from './level';
 import { land } from './ride';
 import { EPS, NONE, ONE, TWICE, fightOf, isLane, sets, spine, tellsInOrder } from './signs';
 import type { Capsule } from './signs';
@@ -49,7 +67,13 @@ rideLimit();
 /** The level's place in the second land's list, counted from nought: the seventh. No number of the game. */
 const SEVENTH = 6;
 
-landLevel(SEVENTH, {}, 'kiter');
+/**
+ * NOT TO ITS END (MEASURED Dec 12, 2026 by this file's own rides: on the enemies' line 71473e18 each of the
+ * eight is 72000 steps of a cap of 72000 with no end, the first fight begun on every one and the third on two;
+ * on main e6621f0f's src seven of the eight likewise, the bed's first seed ending by a Clear in 71142 steps):
+ * the clauses of the level's end are not asked of these rides (level.ts, `ends`; the lead's en82 (3)).
+ */
+for (const seed of KITER_SEEDS) landLevel(SEVENTH, {}, 'kiter', false, seed);
 
 /** The plan's words for the two roles (the level's rows), the volley's class (l.114), and the ride's rider. */
 const SKYLORD = 'Skylord';
@@ -61,11 +85,37 @@ const HALF_TURN = Math.PI;
 const TURN = TWICE * Math.PI;
 /** The signature's name, as its own file gives it to the role. */
 const CROSSED_GRAFT = crossedGraft().name;
+/** The limit of a test that may ride every one of the eight: the bed's limit of a ride, for each. */
+const EIGHT_MS = BED_MS * KITER_SEEDS.length;
 
-describe('the plan against the kiter\'s ride of the seventh level: the Hollowmoon Owl\'s Bare-Wing Volley', () => {
-  it('every volley is the card\'s count of lines on one tick, each a Hit as wide as the card\'s, told and live the card\'s times, three a side the card\'s step apart with the two wedges open, and only after a second Swoop', () => {
-    const { level } = rideOf(SEVENTH, RIDER);
-    const its = fightOf(SEVENTH, RIDER, SKYLORD);
+/** The tick the fight of a role began on in the ride of a seed (NO_TICK: the ride did not reach it). */
+function begunOf(seed: number, role: string): number {
+  const { level, run } = rideOf(SEVENTH, RIDER, seed);
+  const at = level.fights.findIndex((f) => f.row.role === role);
+  expect(at, `the level's row names a ${role}`).toBeGreaterThanOrEqual(NONE);
+  return run.facts.boss.startTicks[at] ?? NO_TICK;
+}
+/** How many lines of its Bare-Wing Volley the Owl laid on the ride of a seed: none where the ride did not reach its fight. */
+const linesOf = (seed: number): number => (begunOf(seed, SKYLORD) === NO_TICK ? NONE : fightOf(SEVENTH, RIDER, SKYLORD, seed).marks.filter((h) => h.attack === BARE_WING_VOLLEY).length);
+
+describe.each(KITER_RIDES)('the kiter\'s ride of the seventh level, $name: the level\'s first fight', ({ seed }) => {
+  it('the first fight of the level\'s own row began on this ride', () => {
+    const { level, run } = rideOf(SEVENTH, RIDER, seed);
+    expect(level.fights.length, 'the fights of the level\'s row').toBeGreaterThan(NONE);
+    expect(run.facts.boss.startTicks.length, `${level.id}, seed ${seed}: the fights begun in ${run.steps} steps`).toBeGreaterThan(NONE);
+    expect(run.facts.boss.startTicks[NONE], `${level.id}, seed ${seed}: the tick the first fight began on`).not.toBe(NO_TICK);
+  }, BED_MS);
+});
+
+describe.each(KITER_RIDES)('the plan against the kiter\'s ride of the seventh level, $name: the Hollowmoon Owl\'s Bare-Wing Volley', ({ seed }) => {
+  it('where it draws it: every volley is the card\'s count of lines on one tick, each a Hit as wide as the card\'s, told and live the card\'s times, three a side the card\'s step apart with the two wedges open, and only after a second Swoop', () => {
+    const { level, run } = rideOf(SEVENTH, RIDER, seed);
+    if (linesOf(seed) === NONE) {
+      const begun = begunOf(seed, SKYLORD);
+      console.log(`  ${level.id}, seed ${seed}: NO ${BARE_WING_VOLLEY} on this ride of ${run.steps} steps (${begun === NO_TICK ? 'the Owl\'s fight was not reached' : `the Owl's fight began on tick ${begun}`}); the ride asks nothing of it`);
+      return;
+    }
+    const its = fightOf(SEVENTH, RIDER, SKYLORD, seed);
     const kit = skylordKit(data, land.number);
     const n = (name: Parameters<typeof data.number>[0]): number => data.number(name);
     const count = n('owl.feather.count');
@@ -74,7 +124,6 @@ describe('the plan against the kiter\'s ride of the seventh level: the Hollowmoo
     const long = ticksOf(n('owl.feather.tell_s') + kitOf(data, land.number).firstLoopExtraTellS);
     const travel = Math.max(ONE, ticksOf(n('owl.feather.travel_s')));
     const lines = its.marks.filter((h) => h.attack === BARE_WING_VOLLEY);
-    expect(lines.length, `it drew its ${BARE_WING_VOLLEY} on this ride`).toBeGreaterThan(NONE);
     expect(lines.every(isLane), 'every line is told by a capsule').toBe(true);
     const volleys = sets(lines.filter(isLane), NONE);
     const others = its.marks.filter((h) => h.attack !== BARE_WING_VOLLEY).sort((a, b) => a.tick - b.tick);
@@ -102,14 +151,28 @@ describe('the plan against the kiter\'s ride of the seventh level: the Hollowmoo
       since = tick;
     }
     const extra = tellsInOrder('the volley', volleys.map((v) => ({ tick: v[NONE]!.tick, told: v[NONE]!.liveAt - v[NONE]!.tick })), tell, long);
-    console.log(`  ${level.id}, ${its.card} (${its.body}), ${BARE_WING_VOLLEY}: ${volleys.length} volleys of ${count} lines, ${extra} told with the first loop's extra (${long} ticks), the others ${tell}; live ${travel} ticks`);
+    console.log(`  ${level.id}, seed ${seed}, ${its.card} (${its.body}), ${BARE_WING_VOLLEY}: ${volleys.length} volleys of ${count} lines, ${extra} told with the first loop's extra (${long} ticks), the others ${tell}; live ${travel} ticks`);
   }, BED_MS);
 });
 
-describe('the plan against the kiter\'s ride of the seventh level: the Hollow Sentinel\'s Crossed Graft', () => {
+describe(`the kiter's rides of the seventh level over the seeds: what one ride alone need not show is shown on one at least of the ${KITER_SEEDS.length}`, () => {
+  it('THE FLOOR of the site\'s rest (level.ts, the land\'s rule): a slowing patch is laid on one ride at least', () => {
+    const laid = KITER_SEEDS.map((seed) => ({ seed, patches: patchesOf(rideOf(SEVENTH, RIDER, seed)).length }));
+    console.log(`  ${rideOf(SEVENTH, RIDER).level.id}, slowing patches: ${laid.map((r) => `seed ${r.seed}: ${r.patches}`).join('; ')}`);
+    expect(laid.filter((r) => r.patches > NONE).length, `the rides of ${KITER_SEEDS.length} that laid a slowing patch`).toBeGreaterThan(NONE);
+  }, EIGHT_MS);
+
+  it('THE FLOOR of the Bare-Wing Volley: the Owl draws it on one ride at least', () => {
+    const drew = KITER_SEEDS.map((seed) => ({ seed, lines: linesOf(seed) })).filter((r) => r.lines > NONE);
+    console.log(`  ${rideOf(SEVENTH, RIDER).level.id}, ${BARE_WING_VOLLEY}: drawn on ${drew.length} of ${KITER_SEEDS.length} rides${drew.length > NONE ? ` (${drew.map((r) => `seed ${r.seed}: ${r.lines} lines`).join('; ')})` : ''}`);
+    expect(drew.length, `the rides of ${KITER_SEEDS.length} on which the Owl drew its ${BARE_WING_VOLLEY}`).toBeGreaterThan(NONE);
+  }, EIGHT_MS);
+});
+
+describe.each(KITER_RIDES)('the plan against the kiter\'s ride of the seventh level, $name: the Hollow Sentinel\'s Crossed Graft', ({ seed }) => {
   it('every seam is a line of the card\'s length with no width that stands the card\'s tell and no longer, one at a time, with no state but the signature\'s two in their order; no mark and no solid of the fight is the graft\'s', () => {
-    const { level } = rideOf(SEVENTH, RIDER);
-    const its = fightOf(SEVENTH, RIDER, BREAKER);
+    const { level } = rideOf(SEVENTH, RIDER, seed);
+    const its = fightOf(SEVENTH, RIDER, BREAKER, seed);
     const n = (name: Parameters<typeof data.number>[0]): number => data.number(name);
     const tell = ticksOf(n('sentinel.graft.tell_s'));
     const long = ticksOf(n('sentinel.graft.tell_s') + kitOf(data, land.number).firstLoopExtraTellS);
@@ -143,6 +206,6 @@ describe('the plan against the kiter\'s ride of the seventh level: the Hollow Se
     // "No damage, solid wall or slow" (l.33).
     expect(its.inside.filter((h) => h.attack === CROSSED_GRAFT).map((h) => h.tick), `the ticks of marks named ${CROSSED_GRAFT}`).toEqual([]);
     expect(its.solids.map((b) => b.tick), 'the ticks of solids the boss raised in the fight').toEqual([]);
-    console.log(`  ${level.id}, ${its.card} (${its.body}), ${CROSSED_GRAFT}: ${seams.length} seams, ${extra} with the first loop's extra (${long} ticks), the others ${tell}; ${wereCrossed} crossed, ${wereReturned} crossed back${wereReturned === NONE ? ' (the opening of the crossed roots: NOT RIDDEN)' : ''}`);
+    console.log(`  ${level.id}, seed ${seed}, ${its.card} (${its.body}), ${CROSSED_GRAFT}: ${seams.length} seams, ${extra} with the first loop's extra (${long} ticks), the others ${tell}; ${wereCrossed} crossed, ${wereReturned} crossed back${wereReturned === NONE ? ' (the opening of the crossed roots: NOT RIDDEN)' : ''}`);
   }, BED_MS);
 });

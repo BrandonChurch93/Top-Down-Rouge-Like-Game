@@ -45,19 +45,22 @@
 // from the tick its tell ends to its time (runner.ts, `raiseWall`), so the rings are among the solids this
 // signature reads (`solidsOf`, in `firstHit` and in the gap's clear disk) for as long as they stand.
 //
-// WAITS:
-// - The place of a hit (the role's `hit` is told the damage, not where the blow fell): see the PICK at `hit`.
+// THE PLACE OF A HIT (l.169): the seam `hit` is told the hit itself (beat.ts, BeatSeams.hit); the hinge is read by
+// where the RIDER is, as its card places him: see the first PICK at `hit`.
 import { firstHit, placeFree, solidsOf, wholeOf } from '../contract/index';
 import type { AnyShape, BossFight, Ctx, Json, State, Tick, Vec } from '../contract/index';
 import { kitCardNumber } from '../../data/index';
 import { sayMoment } from './beats';
-import { dist, laySignOwn, signOwn, unitOf } from './role';
+import { dist, entryKeyBegins, laySignOwn, signOwn, unitOf } from './role';
 import type { Signature } from './role';
 import { runnerOwn } from './runner';
 import type { RunnerSeams } from './runner';
 
 /** The key of fight.own this signature keeps its state under. */
 export const BRAMBLE_CUTOFF_KEY = 'runner.la2';
+
+/** The straps of the carried shrine (game-plan/sound/cues.tsv, `shrine straps`), as the Hart's entry says them: the cue's id, no measure. */
+const STRAPS = 'B108';
 
 export type CutoffOwn = {
   /** The wall is live from this tick until that one; both 0 before the first link. */
@@ -152,6 +155,18 @@ export function brambleCutoff(): Signature<RunnerSeams> {
       },
 
       /**
+       * The straps of its entry (the map of the shared entry sound, game-plan/sound/coverage.tsv: "Reliquary
+       * Hart (LA2) [its own] with shrine straps at entry key 2 (line 153)"; game-plan/SOUND.md l.150: "A prop
+       * that a card's Entry line draws sounds at entry, with its key pose, whether or not the same sound is a
+       * tell later"): said once, on the first tick of its key. The stronger form's alone: the cue's own row
+       * of cues.tsv opens "Dread form", and the plain Hart swings no shrine. The sound alone: no bramble
+       * grows by it, no link is made, nothing is laid.
+       */
+      entry(state, ctx, fight, body) {
+        if (runnerOwn(fight).strong && entryKeyBegins(ctx, STRAPS, state.clock.tick, runnerOwn(fight).from)) sayMoment(ctx, body, STRAPS);
+      },
+
+      /**
        * Sees (l.167): "husks unwrap on the last beat. The inside end shows a pale arrow and a dry snap."
        * The snap is the cue of game-plan/sound/cues.tsv l.945: "last beat of the linked R1 tell: the husks
        * unwrap and the inside end shows its pale arrow". HIS RULING (the lead's order of Dec 3, 2026, 7:56 PM
@@ -228,7 +243,11 @@ export function brambleCutoff(): Signature<RunnerSeams> {
       /**
        * Can do (l.169): the hinge, hit from the inside flank within `hart.cutoff.range_L` while the wall is
        * live, once a link.
-       * PICK (the role's `hit` tells no place of the blow, WAITS): the blow comes from where the rider is.
+       * PICK (LA2-blackwood-weald.md l.169 "Stay level with the chest on the inside flank and hit the exposed
+       * hinge from within `hart.cutoff.range_L`" places the rider, and names no place of the blow): the
+       * flank, the side and the range are read from where the rider is, whatever the hit's own place; the
+       * seam's last word (beat.ts, BeatSeams.hit) is not read here. To undo: read the contract's hitOrigin
+       * of that word, as skylord-la2.ts does.
        * PICK (l.169 "from within `hart.cutoff.range_L`" names no ends): from the Hart's middle to the rider's.
        * PICK (l.169 "only from the side, not from in front or behind" names no angle): he is at its side
        * when he stands nearer the line across its body than the line it heads along.

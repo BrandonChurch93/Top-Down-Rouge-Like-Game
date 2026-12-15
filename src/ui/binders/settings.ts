@@ -65,6 +65,21 @@ export const shakePairs = (): (readonly [string, string])[] => {
 /** The row that is dim unless another setting stands at one choice, and its reason line (GAME-PLAN-settings.md l.50, LR399). */
 export const NEEDS = { setting: 'mouse_steer_hold_required', by: 'mouse_control_mode', choice: 'steer', reason: 'menu.settings.needs_steer' } as const;
 const DISABLED = 'disabled';
+/**
+ * The choice row Reduce Motion holds at its second choice, and the setting that asks it (GAME-PLAN-settings.md
+ * l.36: "Defaults to `reduced` under Reduce Motion unless set `off`"; l.96: "Defaults `flashing` to `reduced` (if
+ * player had `on`; keeps `off` if player chose `off`)"). The lead's ruling fr7q of Dec 10, 2026, 8:51 PM MT (row
+ * O2936), as tests/app/flashing-row-under-reduce-motion.test.ts quotes it: the row "shows the reduced value,
+ * marked as the shakes row is marked; ON takes no press while Reduce Motion is active; OFF can always be chosen;
+ * the saved choice returns when Reduce Motion ends." The places are the plan's own order of the row's choices
+ * (src/ui/settings-rows.ts): the first is all of it, the second the reduced.
+ * RULED (the lead, Dec 12, 2026, 4:09 PM MT): the made line of the mark fits in none of the Settings files, so the
+ * row shows the plain word of the value in force (menu.settings.choice.reduced) with NO mark. PICKS that stand:
+ * (c) the view's value stays the player's own throughout, so it returns by itself when Reduce Motion ends;
+ * (d) stepping back from the last choice while Reduce Motion is active gives the second, his own from then on.
+ * To undo: FLASH, calmHolds, shownAt and their uses in lay and press.
+ */
+export const FLASH = { setting: 'flashing', by: SHAKE.by } as const;
 
 /** The view of a set of values: each setting the values lack stands at its default. */
 export function viewOf(values: Record<string, string | number>, was?: SettingsView): SettingsView {
@@ -85,7 +100,13 @@ export function isDim(view: SettingsView, setting: string): boolean {
   if (setting === NEEDS.setting) return String(view.values[NEEDS.by] ?? '') !== NEEDS.choice;
   return false;
 }
-
+/** Whether Reduce Motion holds a choice row off its first choice as the view stands (FLASH). */
+const calmHolds = (view: SettingsView, plan: ChoiceRow): boolean => plan.setting === FLASH.setting && plan.choices.length > 1 && isCalm(view);
+/** The place among its choices a choice row shows: the player's own, but the second where Reduce Motion holds the row and his own is the first. */
+function shownAt(view: SettingsView, plan: ChoiceRow): number {
+  const at = choiceAt(plan, valueOf(view, plan));
+  return at === 0 && calmHolds(view, plan) ? 1 : at;
+}
 /**
  * The text key and blanks of a choice: `menu.settings.choice.<word>`; or the one key of the choices that ends
  * `_<word>` (text_100, fps_60, palette_default), the word as the plan writes it or as its number (delay_0);
@@ -124,7 +145,7 @@ const dim = (el: LayoutElement | null, on: boolean): void => { if (el === null) 
 function lay(row: LayoutElement, plan: SettingRow, view: SettingsView): void {
   const value = valueOf(view, plan), off = isDim(view, plan.setting);
   if (plan.kind === 'choice') {
-    const at = choiceAt(plan, value), said = at < 0 ? null : choiceWords(plan, plan.choices[at]!);
+    const at = shownAt(view, plan), said = at < 0 ? null : choiceWords(plan, plan.choices[at]!);
     const toggle = part(row, 'toggle'), stepper = part(row, 'stepper');
     if (toggle !== null) {
       toggle.on = at === 0;
@@ -134,7 +155,9 @@ function lay(row: LayoutElement, plan: SettingRow, view: SettingsView): void {
       dim(row, off); dim(toggle, off);
     } else if (stepper !== null) {
       if (said !== null) { stepper.text_key = said.key; if (said.vars) stepper.vars = said.vars; else delete stepper.vars; }
-      flag(stepper, 'at_start', at === 0);
+      // A value shown that is not the player's own (FLASH) is said by the plain word of the value in force, with NO mark (the lead, Dec 12, 4:09 PM MT): the key's words alone.
+      // The first choice takes no press while Reduce Motion holds the row: the arrow toward it is spent from the second on.
+      flag(stepper, 'at_start', at === 0 || (at === 1 && calmHolds(view, plan)));
       flag(stepper, 'at_end', at === plan.choices.length - 1);
       stepper.control = settingControl(plan.setting);
     }
@@ -253,6 +276,7 @@ function named(control: string): { plan: SettingRow; end: string | null } | null
  * the one value set, and the screen stays. Null where the row is dim, or the value would not change.
  * PICK (game-plan/GAME-PLAN-settings.md l.26 to l.58 names no way round; the composed files mark a stepper's
  * first and last choice, `at_start` and `at_end`): a stepper and a slider stop at their ends.
+ * A row Reduce Motion holds (FLASH) steps from the place it shows, and its first choice takes no press meanwhile.
  */
 export function press(view: SettingsView, control: string, along?: number): Step<SettingsView> | null {
   const hit = named(control);
@@ -260,9 +284,9 @@ export function press(view: SettingsView, control: string, along?: number): Step
   const { plan, end } = hit, now = valueOf(view, plan);
   let next: string | number | null = null;
   if (plan.kind === 'choice') {
-    const at = choiceAt(plan, now);
+    const at = shownAt(view, plan), least = calmHolds(view, plan) ? 1 : 0;
     const to = plan.flag && end === null ? (at === 0 ? 1 : 0) : end === LESS ? at - 1 : end === MORE ? at + 1 : -1;
-    if (at >= 0 && to >= 0 && to < plan.choices.length) next = choiceValue(plan.choices[to]!);
+    if (at >= 0 && to >= least && to < plan.choices.length) next = choiceValue(plan.choices[to]!);
   } else {
     const at = onStep(plan, Number(now));
     next = end === LESS ? onStep(plan, at - plan.step) : end === MORE ? onStep(plan, at + plan.step) : along === undefined ? null : atShare(plan, along);

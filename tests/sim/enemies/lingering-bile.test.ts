@@ -11,6 +11,7 @@ import { BILE_CARRIERS, BILE_CLAIM, BILE_POOL, BILE_RULE, bileMeasures, carriesB
 import { classOf, num } from '../../../src/sim/enemies/reads';
 import { makeBed } from './driver';
 import type { Bed } from './driver';
+import { pairAtItsStart } from './pair-start';
 
 const CARD = 'Lingering Bile, LA3 Flanker, Skirmisher and Sapper';
 const LAND = 'LA3';
@@ -106,7 +107,8 @@ describe('Lingering Bile: the Marsh Leech claims at its Cut-in\'s tell and seeds
   for (const form of ['regular', 'elite'] as const) {
     it(`a ${form} Leech: a claim of no size from its first tell, one ring at its last landing, live for its window, then the site rests`, () => {
       const bed = makeBed();
-      const e = flanker(bed, form);
+      // The pair is set where the card lets its second cut follow (./pair-start; the enemies' builder's pick of Dec 10, 2026, 5:00 PM MT).
+      const e = form === 'elite' ? pairAtItsStart(bed, flanker(bed, form)) : flanker(bed, form);
       const card = bodyDef(bed.data, e.body, form).cards[0]!;
       expect(card.kind).toBe('lane');
       expect(card.pair === true).toBe(form === 'elite');
@@ -163,7 +165,8 @@ describe('Lingering Bile: the Marsh Leech claims at its Cut-in\'s tell and seeds
     const bed = makeBed();
     atLevel(bed, laterLevel());
     expect(ruleCap(bed.state, bed.ctx, CAP)).toBeGreaterThan(1);
-    const e = flanker(bed, 'elite');
+    // Set where the card lets the second cut follow (./pair-start).
+    const e = pairAtItsStart(bed, flanker(bed, 'elite'));
     until(bed, () => e.ai['st'] === 'tell');
     // The body's own second asking is no second claim either.
     expect(claimBile(bed.state, bed.ctx, e)).toBeNull();

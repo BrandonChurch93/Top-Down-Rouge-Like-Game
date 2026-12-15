@@ -11,13 +11,14 @@ import { ANY, register as world } from '../index';
 import { FACING, FACING_KIND, facing } from './facing';
 import { fieldPictures, health, number } from './field';
 import { forkTrail } from './fork-trail';
+import { graftSeam } from './graft-seam';
 import { COMING_LOOK, GOING_LOOK, arena, coming, going, hazard, warning } from './paint';
 import { STATUS_ITEM_LOOKS, statusItem } from './status-item';
 
 export { paintDanger, cardOf, strikesNow, unknownLooks, widths, WARNING_CASES, ENTRY_LOOK, SOLID_LOOK, NEUTRAL_LOOK, NEUTRAL_WORDS, GOING_LOOK, COMING_LOOK } from './paint';
 export { fill, stroke, arcLine, wedgeBuild, type Card, type Lay } from './shapes';
 export { paintNumbers, dangerPalette } from './numbers';
-import { FORK_TRAIL, NEUTRAL } from './numbers';
+import { FORK_TRAIL, GRAFT_SEAM, NEUTRAL } from './numbers';
 export { fieldPictures, health, healthHalfWideL, healthTopL, number, paintHealth } from './field';
 
 type Register = (kind: WorldKind, look: string, form: string, painter: WorldPainter) => void;
@@ -92,6 +93,10 @@ export const MARK_ROWS: readonly (readonly [WorldKind, string, WorldPainter])[] 
   // model.ts, fightGrounds: a ground is listed only where its look has a line of its own here; the look of
   // every warning does not count). It is no danger: where it throws nothing stands in its place.
   ['warning', FORK_TRAIL.look, guarded('warning', forkTrail, false)],
+  // THE SEAM OF CROSSED GRAFT (graft-seam.ts; the keeper's row O1835): the second of a fight's neutral grounds,
+  // the look the role's word of it (src/sim/boss/breaker-la2.ts, SEAM_KIND). With this line the scene lists the
+  // seam (model.ts, fightGrounds). It is no danger: where it throws nothing stands in its place.
+  ['warning', GRAFT_SEAM.look, guarded('warning', graftSeam, false)],
   // THE ROWS OF THE STATUS MARKS OVER A FOE (status-item.ts; MARKS 165, the lead's order of Dec 8, 2026, 8:57
   // AM MT): the kind `status`, each of the 31 looks of a body's row (its words of bleed, burn, chill, rot,
   // shock with one space between), ONE guarded painter, each for every form. The scene lists the item only

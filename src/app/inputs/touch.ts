@@ -106,6 +106,10 @@ export class TouchStick {
    * first such finger alone; a second is ignored, l.279)"; game-plan/BALANCE-feel.md l.270, l.279). The plan
    * words no finger that stays down through a screen; the pick does. Five names, each the page's to call
    * (src/app/game.ts); `begin`, `move`, `steer` and `end` are as they were.
+   * (A) IS NARROWED (the lead's sa142 of Dec 12, 2026, 9:57 PM MT, row O3400): "A steering thumb that was
+   * anchored BEFORE the hand opened and is still down when live play starts again KEEPS ITS ANCHOR. It steers
+   * from the first live step by its offset from that anchor, with the Floating stick and with the fixed one,
+   * as a held key does"; the pick of Dec 6 stands for (B) alone. See `anew`.
    *
    * `waits`: a finger landed off the ride, in the stick's zone, on no control and on no list (the page says
    * which). It waits for the ride if no finger holds the stick and none waits yet: the first such finger
@@ -137,21 +141,31 @@ export class TouchStick {
     return on;
   }
   /**
-   * The ride goes on. A finger that held the stick while the screen stood has it anew where it rests; with no
-   * finger on the stick, the finger that waits begins it where it rests. Either way it is `begin` of that
+   * The ride goes on.
+   * A THUMB THAT HELD THE STICK WHILE THE SCREEN STOOD KEEPS ITS ANCHOR (sa142 (a)): floating, the middle
+   * stays where it was and the thumb leans from it as it rests now, so it steers from the first step of the
+   * ride; fixed, the middle is the stick's place, `restAt`, as the page hands it now (the fixed stick's anchor
+   * is its place, also where the window was turned while the screen stood), and the thumb leans from it.
+   * With no finger on the stick, the finger that waits begins it where it rests (sa142 (b)): `begin` of that
    * finger at that place: floating, the middle is there and the lean nothing until it moves; fixed, the middle
    * is `restAt` and the finger leans from it.
    * A finger that landed on the ride itself, after the screen and before this telling, is the stick as `begin`
    * made it and is left so: it held nothing while the screen stood. No finger waits after this.
-   * PICK (the order says "as `begin` has it"): the mode is read anew, the one that stands as the ride goes on,
-   * as it is the one that stands as a finger lands. To undo: keep `floating` as it was for a held stick.
+   * PICK (the order of Dec 10 says "as `begin` has it"): the mode is read anew, the one that stands as the ride
+   * goes on, as it is the one that stands as a finger lands. To undo: keep `floating` as it was for a held stick.
+   * PICK (sa142 names the hand): the same after every screen that stood over the ride (a chest, a Pause), the
+   * stick's one telling of a ride that goes on. After Controller lost the core takes no steer until one at rest
+   * was told (`Core.steerWaits`, I5), whatever the stick says. To undo: the page tells which screen stood.
    * Whether a finger holds the stick then.
    */
   anew(restAt: { x: number; y: number }): boolean {
     const waited = this.waiting;
     this.waiting = null;
     if (this.pointer !== null) {
-      if (this.pointer === this.through) this.begin(this.pointer, this.at.x, this.at.y, restAt);
+      if (this.pointer === this.through) {
+        this.floating = String(this.read(MODE)) === 'floating';
+        if (!this.floating) this.origin = { ...restAt };
+      }
     } else if (waited !== null) this.begin(waited.id, waited.x, waited.y, restAt);
     this.through = null;
     return this.pointer !== null;

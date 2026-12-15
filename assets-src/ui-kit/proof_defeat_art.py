@@ -4,7 +4,10 @@ sheet of the four windows, the cuts as drawn, no take, under references/working/
 tall boxes that cannot hold the knight whole: show both ways on the sheet (the cut centred on cloak and helm;
 the box as the screens would change it), no box changed").
 
-    python3 assets-src/ui-kit/proof_defeat_art.py [--rev origin/main]
+    python3 assets-src/ui-kit/proof_defeat_art.py [--rev <commit>]
+
+With no --rev the picked picture is read from HEAD, the commit the seat stands on (KIT 195, row O2899: the PICK at
+`take` of pipeline/art/ui_kit.mjs).
 
 NOTHING IS GENERATED AND NOTHING IS PAINTED: every px of art on the sheet is a px of the picture Brandon picked
 (game-plan/LEAD-RULINGS.md l.101, LR75; game-plan/SCREENS-run.md l.856), cut and scaled; where the picture
@@ -158,7 +161,7 @@ def window(picked, shown, name, way):
 
 
 def main(argv):
-    rev = argv[argv.index('--rev') + 1] if '--rev' in argv else 'origin/main'
+    rev = argv[argv.index('--rev') + 1] if '--rev' in argv else 'HEAD'
     raw = subprocess.run(['git', '-C', ROOT, 'show', f'{rev}:{PICKED}'], check=True, capture_output=True).stdout
     if sha256(raw) != PICKED_SHA256:
         raise SystemExit(f'{PICKED} at {rev} is not the picture the places below were read on (sha256)')

@@ -1,0 +1,65 @@
+KIT 181, TERM 4 OF THE LEAD'S pr153 (3) ("one caught change is shown"), B2b: assets-src/ui-kit/lossless/index.json turned by hand, the `bytes` of the row of kit/art.defeat.knight.png (a file that ships whole), 55336 made 55337 (the kit's build reads the row's sha256 and not its bytes, so the test is reached). nice npx vitest run tests/world/kit/ui_kit.lossless.test.ts --fsModuleCache=false, alone, on 94804c03 (the two files of KIT 182 turned in the worktree; neither is read by this test), Dec 12, 2026, 8:33:19 to 8:33:30 AM MT: exit 1, 2 failed, 4 passed (6). CAUGHT AT THE TURNED CLAUSE, l.87 (the index's sha256 and bytes against the file as it shipped whole), and at l.97 (the making script's own check). The file was put back by git restore and reads blob fdf964cc again.
+
+
+ RUN  v5.1.2 /home/user/workspace/dusk-knight
+
+ ❯ tests/world/kit/ui_kit.lossless.test.ts (6 tests | 2 failed) 3971ms
+   ❯ the pictures the kit lets go ship as lossless WebP (KIT 108) (6)
+     ✓ builds with no fault 3ms
+     ✓ no picture held for the menus or for a screen over a land ships as PNG, but the ones the script names with a reason 1ms
+     ✓ every PNG the kit cuts for them is a lossless WebP by its header and by its name; a WebP of the kit's own ships as before; no row names a file that does not ship 11ms
+     × the index names each with the PNG it was made of, as the kit cuts it today, and with the bytes that ship; each is fewer bytes than its PNG 8ms
+     × every pixel is the one of the PNG: the script's own check decodes each WebP again and holds it px for px 3924ms
+     ✓ nothing else of the register moves: with the step left out every row is the same but the names of the files 23ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/world/kit/ui_kit.lossless.test.ts > the pictures the kit lets go ship as lossless WebP (KIT 108) > the index names each with the PNG it was made of, as the kit cuts it today, and with the bytes that ship; each is fewer bytes than its PNG
+AssertionError: kit/art.defeat.knight.png: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    "4e508bb7b31a96720e466f80141a4eb179b8b59d35e29e156080cdbd769d6bf3",
+-   55337,
++   55336,
+  ]
+
+ ❯ tests/world/kit/ui_kit.lossless.test.ts:87:128
+     85|       // the script): the WebP this index holds is the file as it ship…
+     86|       const packed = made.whole?.get(row.ships);
+     87|       expect(packed === undefined ? [sheet.sha256, sheet.bytes] : [kit…
+       |                                                                                                                                ^
+     88|       expect(row.bytes, was).toBeLessThan(row.from_bytes);
+     89|       const png = decodePng(Buffer.from(cut!), was) as { width: number…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/world/kit/ui_kit.lossless.test.ts > the pictures the kit lets go ship as lossless WebP (KIT 108) > every pixel is the one of the PNG: the script's own check decodes each WebP again and holds it px for px
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "kit/art.defeat.knight.png: assets-src/ui-kit/lossless/kit/art.defeat.knight.webp is not the file assets-src/ui-kit/lossless/index.json holds (sha256)",
++ ]
+
+ ❯ tests/world/kit/ui_kit.lossless.test.ts:97:25
+     95|     const script = (await import('../../../pipeline/art/ui_kit.lossles…
+     96|     const said = script.checkLossless(ROOT);
+     97|     expect(said.faults).toEqual([]);
+       |                         ^
+     98|     expect(said.files).toBe(turned.length);
+     99|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  15:33:21
+   Duration  9.37s (import 54%, tests 43%, transform 2%, setup 1%)
+

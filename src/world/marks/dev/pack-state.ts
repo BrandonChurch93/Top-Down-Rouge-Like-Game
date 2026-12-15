@@ -4,8 +4,9 @@
 // drawn stills. It reads no clock and types no number of the game.
 import { levels, settingNumber } from '../../../data/index';
 import { addEnemy, addHazard, buildData, fieldZoomChoices, levelId, makeFixture, parseLevelId, shapeBox, shapeHoled, viewOf } from '../../../sim/contract/index';
-import type { AnyShape, DamageClass, Enemy, EnemyForm, HazardShape, State } from '../../../sim/contract/index';
+import type { AnyShape, DamageClass, Enemy, EnemyForm, Hazard, HazardShape, State } from '../../../sim/contract/index';
 import { landCodeOf } from '../../../scenes/level/lands';
+import { eliteClass, eliteNumber, radians } from '../../../sim/enemies/elites/index';
 import { PACK, barPlaces, denseCone, densePlaces, holedPlaces, holedStrip, packLane, packPlaces, packRing, thinPlaces } from './pack-places';
 import type { CapName } from './pack-places';
 import { slabBoard, slabCard } from './slabs';
@@ -27,6 +28,10 @@ import { layEdge } from './edge-lay';
 import { PREVIEW_LAY, crossCardOf, layPreview, type PreviewWhich } from './preview-lay';
 import { chaseModules, layStatusChase, type ChaseCast } from './status-chase';
 import { STATUS_BAR, layStatus, layStatusClose, layStatusSpots, layStatusWalk } from './status-lay';
+import QUAKE from './quake-strip.json';
+
+/** The card of the lay `cleave`, by its heading in the data (the elites' hand reads it so). */
+const CLEAVE = 'Heavy Cleave, Ironclad Captain';
 
 /**
  * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
@@ -90,7 +95,7 @@ export interface Asked {
    * place and its maker's own: more lines than any state of play holds, a bound from above for the cost
    * owed by kit/addenda/029-the-pale-line-of-a-danger-mark.md, rule 10, and no picture of the game.
    */
-  lay?: 'pair' | 'dense' | 'thin' | 'bar' | 'holed' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark' | 'snag' | 'edge' | 'status' | 'toll' | 'preview';
+  lay?: 'pair' | 'dense' | 'cleave' | 'thin' | 'bar' | 'holed' | 'quake' | 'slabs' | 'every' | 'patch' | 'barrel' | 'trail' | 'entry' | 'gust' | 'lane' | 'sweep' | 'teeth' | 'spark' | 'snag' | 'edge' | 'status' | 'toll' | 'preview';
   cap?: CapName;
   /**
    * Of the lay `patch` alone (dev/patch-lay.ts: the four caltrop patches of a Fall Back in a row through the
@@ -485,6 +490,21 @@ export function packState(asked: Asked, aspect: number): PackState {
         if (near) cone.ownerId = near.id;
       }
     }
+  } else if (asked.lay === 'cleave') {
+    // A LARGER CONE (the keeper's row O2649, cell 1: the growing fill of a cone; the dense cone above is the
+    // land's smallest). The card is the Ironclad Captain's Heavy Cleave (game-plan/ENEMIES-elites.md l.32 on;
+    // the keeper's sheet names it among the first level's cones): its reach, its breadth and its class are
+    // the data's, read by the names the elites' hand reads them by (src/sim/enemies/elites/cards.ts,
+    // coneCard), and held equal to the rules' own cone by tests/world/marks/cleave-lay.test.ts.
+    // PICK (O2649's line of the plan words the look and not which cone a dev page shows; no line says where a
+    // dev page lays one): this card, laid as the dense cone is laid, about the pack's middle and pointing up
+    // the screen, at the page's own moment, nobody's (ownerId -1) and with no body. To undo: take this branch
+    // and the word `cleave` of the lays out, and the test file with them.
+    const c = at[0]!;
+    const cls = eliteClass(CLEAVE);
+    if (cls === null) throw new Error(`The card "${CLEAVE}" names no class`);
+    const reach = eliteNumber(CLEAVE, 'reach_L');
+    lay({ kind: 'sector', x: c.x, y: c.y + reach / 2, rInner: 0, rOuter: reach, dir: -Math.PI / 2, halfAngle: radians(eliteNumber(CLEAVE, 'cone_deg')) / 2 }, cls, 'cleave cone');
   } else if (asked.lay === 'every') {
     // The cap of bodies where the densest pack stands, and of each body one mark: the land's smallest (the
     // Raking Pair's cone, a Graze as above), laid about its maker's own place as the dense cone is laid
@@ -782,6 +802,37 @@ export function packState(asked: Asked, aspect: number): PackState {
     const laid = layTrail(state, v.w >= v.h, asked.ridden ?? 0, asked.on === true, asked.nobody !== true);
     // The Runner's place, then every place of its trail, nearest first: the sheet reads the picture there.
     return { state, tick, at: [{ x: laid.runner.pos.x, y: laid.runner.pos.y }, ...laid.trail.map((p) => ({ x: p.x, y: p.y }))] };
+  } else if (asked.lay === 'quake') {
+    // THE BOGGART'S QUAKE WITH ITS STRIP (the keeper's rows O2625 and O2626: the picture of the strip's near end
+    // and of an arrowhead the strip's side cuts). The hazard is THE RULES' OWN, whole: one tick of the tell and
+    // one of the strike of the plain Boggart's Quake with the knight behind the stone, kept in
+    // dev/quake-strip.json and held equal to the rules' ride by tests/world/marks/quake-wired.test.ts. This
+    // page runs no rules, and nothing of the rules' lay is written again here.
+    // PICK (game-plan/boss-cards/LA7-gloaming-glade.md l.53 and l.56 word the strip; no line of the plan says
+    // how a dev page shows it): the hazard is moved whole so that the rider stands in the strip's middle, and
+    // its ticks so that the kept tick is the page's; no stone, no Boggart and no ring stand here (ownerId -1,
+    // as every mark of this page; no wall cuts the mark). To undo: take this branch, the word `quake` of the
+    // lays and dev/quake-strip.json out, and the test's clauses of the lay with them.
+    if (asked.marks !== 'none') {
+      const live = asked.marks === 'live';
+      const kept = live ? QUAKE.strike : QUAKE.tell;
+      const h = structuredClone(kept.hazard) as unknown as { ownerId: number; shape: { of: { x: number; y: number }; hole: { x: number; y: number } }; mark: { shape: { x: number; y: number }; from: number }; liveAt: number; endAt: number; tellAt: number };
+      const dx = state.rider.pos.x - h.shape.hole.x;
+      const dy = state.rider.pos.y - h.shape.hole.y;
+      const dt = tick - ((live ? h.liveAt : h.tellAt) + kept.k);
+      for (const place of [h.shape.of, h.shape.hole, h.mark.shape]) {
+        place.x += dx;
+        place.y += dy;
+      }
+      h.liveAt += dt;
+      h.endAt += dt;
+      h.tellAt += dt;
+      h.mark.from += dt;
+      h.ownerId = -1;
+      addHazard(state, h as unknown as Omit<Hazard, 'id'>);
+    }
+    // The strip's middle, where the rider stands: the sheet reads the picture about it.
+    return { state, tick, at: [{ x: state.rider.pos.x, y: state.rider.pos.y }] };
   } else if (asked.lay === 'holed') {
     const c = at[0]!;
     const strip = holedStrip(c.x, c.y);

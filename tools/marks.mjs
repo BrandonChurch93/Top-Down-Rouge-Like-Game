@@ -9,6 +9,10 @@
 // made with the refused model or by the tool's default choice. The picture tool's PNG files carry a content
 // credentials block that names the model (tools/lib/c2pa.mjs), so the file itself is asked.
 //
+// A SOUND file's own mark is NOT READ (row O151): this tool asks no sound file. Each sound file among the
+// paths it reads is said so by name, with its row of the table Sounds or without, none is opened, and the
+// last line counts them beside its PASS or FAIL, so that the line is never quoted as a measure of a sound.
+//
 // It reads every picture under assets-src/<part>/original/ and under references/working/: the ones a row of
 // the table Pictures names, and the ones no row names (a take not kept), which are printed and held to the
 // first rule alone. For each it prints: block or none, the model, the maker's service, the second of making.
@@ -79,6 +83,9 @@ export const MARKS = {
   manifest: 'part.json',
   madeByCode: 'code',
   sounds: 'Sounds',
+  // A sound file by its ending: the endings of a sound that ships (src/app/doorways/rights.mjs, ENDINGS.sound;
+  // tests/tools/marks-sounds.test.ts holds the two equal).
+  sound: /\.(ogg|oga|opus|mp3|m4a|aac|wav|flac|weba)$/i,
   picture: /\.(png|jpe?g|webp)$/i,
   // A typeface a part keeps: its name, where it lies, and the first four bytes of the kinds of file
   // (TrueType, OpenType with CFF, Apple's TrueType, a collection, WOFF, WOFF2).
@@ -442,6 +449,10 @@ const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
  * public/assets/, or under src/, ships with no pack.json that could trace it, so it fails by name; the mend
  * is to move it into a pack. Out of this reach, and said in the report: a picture written into code or a
  * style sheet as a data address, a picture of a kind `MARKS.picture` does not name, and one a script draws.
+ * PICK (Partner's ruling of Dec 3, 2026, 1:16 AM MT, by the lead's mail of 1:28 AM, H, names the row of the
+ * shipped piece and not whether its original needs a row of its own): an original behind a shipped file must
+ * have its own row in the table Pictures (a take not kept cannot stand behind a shipped file), since the row
+ * is where its model is named and held. Easy to undo: the fault "has no row in the table" below.
  * @param {{ paths: string[], read: (path: string) => Uint8Array }} source
  * @returns {{ files: { file: string, pack: string | null, sheet: number | null, frames: number, code: string[], originals: string[] | null, faults: string[] }[], originals: Map<string, { sha256: string | null, files: string[] }>, faults: string[] }}
  */
@@ -510,6 +521,43 @@ export function tracesOf(source) {
 }
 
 /**
+ * The line of each sound's row in the table Sounds, by the file the row names.
+ * @param {string} ledger the words of ASSETS.md @returns {Map<string, number>}
+ */
+export function soundRows(ledger) {
+  const table = tableOf(ledger, MARKS.sounds);
+  const fileCell = table ? column(table.header, 'file') : -1;
+  const soundRow = new Map();
+  if (table && fileCell >= 0) for (const r of table.rows) for (const f of coded(r.cells[fileCell] ?? '')) soundRow.set(f, r.line);
+  return soundRow;
+}
+
+/**
+ * Row O151 ("MARKS: no sound file's own mark is read"): this tool asks a PICTURE's own file of its making and
+ * asks no sound file. So that no run passes that by not seeing it, every sound file among the paths read is
+ * SAID, with the line of its row in the table Sounds or null, and its bytes are not opened.
+ * PICK (the row names no line; kit/06-ASSETS.md l.334 gives a kept sound a row and a record and names no mark
+ * of its own): a sound is said NOT READ and is no fault here; the row it owes is held where it ships
+ * (tests/doorways/rights.test.ts, M12.13). Easy to undo: this function and the lines that call it.
+ * @param {{ paths: string[] }} source @param {string} ledger the words of ASSETS.md, or '' where there is none
+ * @returns {{ file: string, row: number | null }[]}
+ */
+export function soundsOf(source, ledger) {
+  const rowOfSound = soundRows(ledger);
+  return source.paths.filter((p) => MARKS.sound.test(p)).sort().map((file) => ({ file, row: rowOfSound.get(file) ?? null }));
+}
+
+/** What a sound's line says: that its own mark is NOT READ, and its row. @param {{ file: string, row: number | null }} s */
+export const soundLine = (s) => `${s.file}: a sound; its own mark NOT READ (this tool asks no sound file); ${s.row === null ? `no row in the table ${MARKS.sounds} of ${MARKS.ledger}` : `row at ${MARKS.ledger} l.${s.row}`}`;
+
+/**
+ * What the tool's last line says of the sounds beside its PASS or FAIL: nothing where there is none, else how
+ * many were NOT READ, so that the line is never quoted as a measure of them.
+ * @param {{ file: string }[]} sounds
+ */
+export const soundGap = (sounds) => (sounds.length === 0 ? '' : `; ${sounds.length} sound ${sounds.length === 1 ? 'file' : 'files'} in the tree, ${sounds.length === 1 ? 'its' : 'their'} own ${sounds.length === 1 ? 'mark' : 'marks'} NOT READ`);
+
+/**
  * The one reader of the ledger for what ships (the lead's mail of Dec 3, 2026, 1:46 AM MT to the packs' agent:
  * "one reader of the ledger, not two"; the call is the one tests/doorways/rights.test.ts makes for M12.13).
  * For each shipped picture: the originals its sheet was packed from, each with the line of its row in the
@@ -526,10 +574,7 @@ export function rightsOf({ pictures = [], sounds = [] } = {}, source = treeSourc
   // The last row that names a file speaks for it; a row that drops it leaves it with none.
   for (const r of rows) for (const f of r.files) pictureRow.set(f, r.dropped ? null : r.line);
   const traced = new Map(tracesOf(source).files.map((f) => [f.file, f]));
-  const table = tableOf(ledger, MARKS.sounds);
-  const fileCell = table ? column(table.header, 'file') : -1;
-  const soundRow = new Map();
-  if (table && fileCell >= 0) for (const r of table.rows) for (const f of coded(r.cells[fileCell] ?? '')) soundRow.set(f, r.line);
+  const soundRow = soundRows(ledger);
   return {
     pictures: pictures.map((file) => {
       const t = traced.get(file);
@@ -551,10 +596,15 @@ export function check(source, rules = null) {
   const text = (path) => new TextDecoder('utf-8').decode(source.read(path));
   const faults = [];
   const lines = [];
-  if (!source.paths.includes(MARKS.ledger)) return { lines, faults: [`there is no ${MARKS.ledger}`], pictures: [], faces: [], texts: [], refused: null, lent: false, shipped: [] };
+  // Row O151: the sound files are said whatever else the tool can read; none of them is opened.
+  if (!source.paths.includes(MARKS.ledger)) {
+    const sounds = soundsOf(source, '');
+    return { lines: sounds.map(soundLine), faults: [`there is no ${MARKS.ledger}`], pictures: [], faces: [], texts: [], refused: null, lent: false, shipped: [], sounds };
+  }
   const ledger = text(MARKS.ledger);
+  const sounds = soundsOf(source, ledger);
   const rows = rowsOf(ledger);
-  if (rows === null) return { lines, faults: [`${MARKS.ledger} holds no table ${MARKS.pictures} with the columns File and Tool and model`], pictures: [], faces: [], texts: [], refused: null, lent: false, shipped: [] };
+  if (rows === null) return { lines: sounds.map(soundLine), faults: [`${MARKS.ledger} holds no table ${MARKS.pictures} with the columns File and Tool and model`], pictures: [], faces: [], texts: [], refused: null, lent: false, shipped: [], sounds };
   const lent = refusedOf(ledger) === null && rules !== null && refusedOf(rules) !== null;
   const ruled = lent ? /** @type {string} */ (rules) : ledger;
   const refused = refusedOf(ruled);
@@ -671,7 +721,8 @@ export function check(source, rules = null) {
     lines.push(`${f.file}: ships; ${parts.join('; ')}${f.faults.length ? '; FAULT' : ''}`);
   }
   faults.push(...traced.faults);
-  return { lines, faults, pictures, faces, texts, refused, lent, shipped: traced.files };
+  lines.push(...sounds.map(soundLine));
+  return { lines, faults, pictures, faces, texts, refused, lent, shipped: traced.files, sounds };
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -719,9 +770,9 @@ function main() {
     `the refused model: ${r.refused ? `\`${r.refused.model}\` (${r.refused.maker ?? 'maker not in the terms table'})${r.lent ? `, read from this tree's ${MARKS.ledger} since the commit's does not name one yet` : ''}` : 'not named'}; ` +
     `${count(r.shipped.filter((f) => f.file.startsWith(`${MARKS.shipped}/`)).length, 'file')} under ${MARKS.shipped}/, ${count(r.shipped.filter((f) => !f.file.startsWith(`${MARKS.shipped}/`)).length, 'picture')} that ship from elsewhere, ${r.shipped.filter((f) => f.faults.length === 0).length} traced to ${r.shipped.some((f) => f.code.length) ? 'marked originals or to code' : 'marked originals'}; ${count(r.faults.length, 'fault')}`;
   mkdirSync(dirname(join(ROOT, MARKS.record)), { recursive: true });
-  writeFileSync(join(ROOT, MARKS.record), `${JSON.stringify({ from, rev, refused: r.refused, rulesFromThisTree: r.lent, pictures: r.pictures, faces: r.faces, texts: r.texts, shipped: r.shipped, faults: r.faults }, null, 1)}\n`);
+  writeFileSync(join(ROOT, MARKS.record), `${JSON.stringify({ from, rev, refused: r.refused, rulesFromThisTree: r.lent, pictures: r.pictures, faces: r.faces, texts: r.texts, shipped: r.shipped, sounds: r.sounds, faults: r.faults }, null, 1)}\n`);
   for (const f of r.faults) console.log(`marks: FAULT ${f}`);
-  console.log(`marks: ${r.faults.length ? 'FAIL' : 'PASS'}  ${summary}; record: ${MARKS.record}`);
+  console.log(`marks: ${r.faults.length ? 'FAIL' : 'PASS'}  ${summary}${soundGap(r.sounds)}; record: ${MARKS.record}`);
   process.exit(r.faults.length ? 1 : 0);
 }
 

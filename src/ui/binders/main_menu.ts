@@ -5,7 +5,8 @@
 // (src/ui/binders/resume_panel.ts `show`: the land's picture, its level, its clock, the build strip); a
 // banner's offers are the notices' reducer's (src/ui/binders/save_notices.ts).
 import { levels } from '../../data/index';
-import { count, each, named, setText, setVars } from '../bind';
+import { stepHz } from '../../sim/contract/ticks';
+import { clockText, count, each, named, setText, setVars } from '../bind';
 import type { BindContext, Binder } from '../bind';
 import { controlId } from '../compose';
 import type { LayoutElement, LayoutFile } from '../layouts';
@@ -14,7 +15,7 @@ import { sizeAt } from '../text-size';
 import type { Step } from '../road';
 import { TABS } from './codex_armoury';
 import type { Kept } from './g2/account';
-import { hasRun, openLevel, rideOf } from './g2/account';
+import { clearsOf, hasRun, levelName, openLevel, rideOf } from './g2/account';
 import type { SavedRun } from './fixtures/account';
 import { UNREADABLE, show as showCard } from './resume_panel';
 import { OPENS } from './g2/deeds';
@@ -44,6 +45,13 @@ export interface MainView {
   open: { land: string; level: number };
   /** Whether a ride is saved: the Resume card stands. */
   run: boolean;
+  /**
+   * THE RECORD OF THE OPEN LEVEL (row O3220; game-plan/GAME-PLAN-text.md l.346, `menu.main.longest`, "Best time on an
+   * uncleared level; left off until a run on that level has ended"; game-plan/SCREENS-menus.md l.191, "Use the same
+   * words wherever the menu repeats a stage record"): the longest a ride of the open level stood, in the wave clock's
+   * ticks. Not named: no ride on it has ended, or the level is won (LR14: "do not show a best time").
+   */
+  longest?: number;
   /**
    * The ride saved is one this build cannot read (GAME-PLAN-exact-rules.md l.135, H9; game-plan/SCREENS-menus.md
    * l.578, LR390 with LR490 N15: it "keeps its Resume card where it was, drawn dark: the heading `RESUME`, the
@@ -142,9 +150,42 @@ export const UNSAVED: Banner = 'storage';
  * 3, 2026, by G's mail of 10:42): the build's copy is shown in the planning's place; the planning's stays as it is.
  */
 export const VICTORY_BUILT = 'view_victory_not_approved';
-export type MainMoment =
+/** How a moment composed by the build and not yet approved ends its name (pipeline/compose/README.md). */
+const NOT_APPROVED = '_not_approved';
+/**
+ * How the moment of Main that says the record of the open level ends its name (row O3220;
+ * pipeline/compose/moments/main_menu.py, `LONGEST`: every carried moment of Main composed once more with LEVEL
+ * SELECT's second line, the build's own, not approved), and that moment by the one that says none. The planning's
+ * `view_victory` has its twin under the name of the build's copy of it.
+ */
+export const WITH_RECORD = `_longest${NOT_APPROVED}`;
+export const RECORD = 'menu.main.longest';
+export function withRecord(calm: string): MainMoment {
+  return `${calm.endsWith(NOT_APPROVED) ? calm.slice(0, -NOT_APPROVED.length) : calm}${WITH_RECORD}`;
+}
+/**
+ * The heads of the files that hold the card of a ride kept, by the card (the gold card of a ride the build
+ * reads, the dark card of one it cannot: row O2618) and by the save's trouble (none, the storage banner, the
+ * other tab's). Each names the file of the card alone (`CARD_FILE`) and, with a lock tip open, the build's own
+ * file of the card and the tip together (row O2838; pipeline/compose/moments/main_menu.py, not approved).
+ */
+type CardHead = 'saved' | 'cannot_save_saved' | 'second_tab' | 'saved_unreadable' | 'cannot_save_unreadable' | 'other_tab_unreadable';
+/**
+ * The heads of the files that hold VIEW VICTORY, by the save's trouble (none, the storage banner, the other
+ * tab's). With a lock tip open each names the build's own file of VIEW VICTORY and the tip together (the keeper's
+ * row of rev 278, thing (a); pipeline/compose/moments/main_menu.py, not approved).
+ */
+type VictoryHead = 'view_victory' | 'cannot_save_view_victory' | 'other_tab_view_victory';
+const CARD_FILE: Readonly<Record<CardHead, Calm>> = {
+  saved: 'saved', cannot_save_saved: 'cannot_save_saved_not_approved', second_tab: 'second_tab',
+  saved_unreadable: 'saved_unreadable', cannot_save_unreadable: 'cannot_save_unreadable_not_approved', other_tab_unreadable: 'other_tab_unreadable_not_approved',
+};
+export type MainMoment = Calm | `${string}${typeof WITH_RECORD}`;
+type Calm =
   | 'saved' | 'second_tab' | 'cannot_save_saved_not_approved'
   | 'saved_unreadable' | 'cannot_save_unreadable_not_approved' | 'other_tab_unreadable_not_approved'
+  | `${CardHead}_tooltip${'' | '_codex'}_not_approved`
+  | `${VictoryHead}_tooltip${'' | '_codex'}_not_approved`
   | 'view_victory' | typeof VICTORY_BUILT | `locked_row_tooltip${'' | '_codex'}` | 'early_locked'
   | 'other_tab_not_approved' | `other_tab_tooltip${'' | '_codex'}_not_approved` | 'other_tab_view_victory_not_approved'
   | 'cannot_save_not_approved' | `cannot_save_tooltip${'' | '_codex'}_not_approved` | 'cannot_save_view_victory_not_approved'
@@ -157,7 +198,7 @@ export type MainMoment =
  * themselves; under the other tab's banner STORE takes no press and no file wears one (PICK, LR430 (2), "Main's
  * entry to that screen": a door that does not open is no entry; the planning's module lays none there).
  */
-export const WITH_NEW: Readonly<Partial<Record<MainMoment, MainMoment>>> = {
+export const WITH_NEW: Readonly<Partial<Record<Calm, Calm>>> = {
   early_locked: 'early_new_not_approved',
   locked_row_tooltip: 'tooltip_new_not_approved',
   locked_row_tooltip_codex: 'tooltip_codex_new_not_approved',
@@ -170,16 +211,32 @@ export const WITH_NEW: Readonly<Partial<Record<MainMoment, MainMoment>>> = {
  * The composed moment of a view. With a ride saved the Resume card stands: read-only under the other tab's
  * banner, whole under the storage banner. With none saved, under each banner and under none: VIEW VICTORY
  * where a presentation is owed, else a lock tip that is open, else the menu alone. A banner and what else
- * Main shows stand together, so no order between them is picked. NOT SHOWN, for no file of Main is composed
- * with them: a lock tip or VIEW VICTORY beside the Resume card, and a lock tip beside VIEW VICTORY (there
- * VIEW VICTORY is shown, as the gold control, and the tip is not). A receipt of an abandoned ride stands on
- * the Resume card's file, in the card's room (`layReceipt`), and what is not shown beside the card is not
- * shown beside it. Where the planning's `view_victory` is
+ * Main shows stand together, so no order between them is picked. A lock tip that is open stands beside the
+ * Resume card too, the gold card and the dark one, under each banner and under none (row O2838;
+ * game-plan/SCREENS-menus.md l.576 and exact rules I3 except no Main that holds a ride): the build's own files,
+ * not approved. So it stands beside VIEW VICTORY, under each banner and under none (the keeper's row of rev 278,
+ * thing (a); the same two lines except no Main with a show owed): the build's own files, not approved. NOT
+ * SHOWN, for no file of Main is composed with it: VIEW VICTORY beside the Resume card. A
+ * receipt of an abandoned ride stands on the Resume card's file, in the card's room (`layReceipt`), with the
+ * lock tip that file holds, and what is not shown beside the card is not shown beside it. Where the planning's `view_victory` is
  * asked for and `moments`, the moments the screen holds in this window, has the build's copy of it
  * (`VICTORY_BUILT`), the copy is taken in its place. While the Store holds a new thing (`fresh`), a Main at
  * rest is the file composed with the gold `NEW` over STORE (`WITH_NEW`).
  */
 export function momentOf(view: MainView, moments: readonly string[] = []): MainMoment {
+  const calm = calmOf(view, moments);
+  // The record of the open level: the same moment composed with LEVEL SELECT's second line; where the window is
+  // told to hold no such file, the file without it (no line is laid where no room is composed).
+  // PICK (rule 24, mine; PACKS.md l.170 gives the packs' notice its place, "the first menu screen after the run",
+  // and GAME-PLAN-text.md l.346 lets the record be "left off"): while the packs' notice stands the record waits
+  // for the press that puts the notice away. The notice is laid in what room a file leaves (`layNotice`), and
+  // under the line the column is higher: MEASURED Dec 11, 2026, on the upright phone at the widest text, under
+  // the storage banner with a ride kept, the file with the line leaves the longest pack's name no room off a
+  // control, and the notice was not laid at all (one file of the 360 with no lock tip, one notice of its six).
+  const told = view.longest === undefined || view.notice !== undefined ? undefined : withRecord(calm);
+  return told === undefined || (moments.length > 0 && !moments.includes(told)) ? calm : told;
+}
+function calmOf(view: MainView, moments: readonly string[]): Calm {
   const of = listed(view);
   if (of === 'view_victory') return moments.includes(VICTORY_BUILT) ? VICTORY_BUILT : of;
   // While the Store holds a new thing or the Stable a new mount, the file composed with the badge and its room
@@ -188,14 +245,19 @@ export function momentOf(view: MainView, moments: readonly string[] = []): MainM
   const worn = view.fresh === true || wearsStable(view) ? WITH_NEW[of] : undefined;
   return worn === undefined || (moments.length > 0 && !moments.includes(worn)) ? of : worn;
 }
-function listed(view: MainView): MainMoment {
+function listed(view: MainView): Calm {
   // A ride the build cannot read: the dark card's own files (row O2618). The planning composes it under no banner
   // (`saved_unreadable`); under each banner the build's own, not approved (pipeline/compose/moments/main_menu.py).
-  // PICK (rule 24; no file composes a lock tip or VIEW VICTORY beside the dark card): as beside the gold card, neither is shown.
-  if (view.run && view.unread === true) return readOnly(view) ? 'other_tab_unreadable_not_approved' : view.trouble === UNSAVED ? 'cannot_save_unreadable_not_approved' : 'saved_unreadable';
+  // PICK (rule 24; no file composes VIEW VICTORY beside the dark card): as beside the gold card, it is not shown.
   // A receipt stands in the Resume card's room on the card's own file, so that nothing else moves (LR385).
-  if (view.run || receiptOf(view) !== null) return readOnly(view) ? 'second_tab' : view.trouble === UNSAVED ? 'cannot_save_saved_not_approved' : 'saved';
   const tip = view.tip === null ? null : TIP_END[view.tip];
+  const card: CardHead | null = view.run && view.unread === true
+    ? (readOnly(view) ? 'other_tab_unreadable' : view.trouble === UNSAVED ? 'cannot_save_unreadable' : 'saved_unreadable')
+    : view.run || receiptOf(view) !== null ? (readOnly(view) ? 'second_tab' : view.trouble === UNSAVED ? 'cannot_save_saved' : 'saved') : null;
+  // The card and an open lock tip together: the build's own file of the two (row O2838).
+  if (card !== null) return tip !== null ? `${card}_tooltip${tip}_not_approved` : CARD_FILE[card];
+  // VIEW VICTORY and an open lock tip together: the build's own file of the two (rev 278 (a)).
+  if (view.victory !== undefined && tip !== null) return `${readOnly(view) ? 'other_tab_view_victory' : view.trouble === UNSAVED ? 'cannot_save_view_victory' : 'view_victory'}_tooltip${tip}_not_approved`;
   if (readOnly(view)) return view.victory !== undefined ? 'other_tab_view_victory_not_approved' : tip !== null ? `other_tab_tooltip${tip}_not_approved` : 'other_tab_not_approved';
   if (view.trouble === UNSAVED) return view.victory !== undefined ? 'cannot_save_view_victory_not_approved' : tip !== null ? `cannot_save_tooltip${tip}_not_approved` : 'cannot_save_not_approved';
   return view.victory !== undefined ? 'view_victory' : tip !== null ? `locked_row_tooltip${tip}` : 'early_locked';
@@ -218,6 +280,8 @@ export function show(elements: LayoutElement[], view: MainView, from?: Pick<Bind
   setText(named(elements, 'wallet'), count(view.gold));
   const land = levels.find((l) => l.code === view.open.land);
   if (land !== undefined) setVars(elements, 'menu.main.land_line', { land: land.name, level: view.open.level });
+  // The record of the open level, where the file holds its line (`momentOf`).
+  if (view.longest !== undefined) setVars(elements, RECORD, { clock: clockText(view.longest) });
   for (const el of each(elements)) {
     const door = EARNED.find((d) => el.text_key === doorKey(d));
     if (door === undefined) continue;
@@ -379,7 +443,8 @@ function layReceipt(elements: LayoutElement[], receipt: Receipt, view: MainView,
   if (plate === null) elements.splice(at, 1); else elements[at] = plate;
   // LEVEL SELECT as the Main of no ride wears it, where its box is the same.
   const { victory: _owed, ...plain } = leftMain(view);
-  const bare = from?.sibling?.(listed({ ...plain, run: false }))?.elements.find((el) => controlled(el, LEVEL_SELECT));
+  const noRide = listed({ ...plain, run: false });
+  const bare = from?.sibling?.(view.longest === undefined ? noRide : withRecord(noRide))?.elements.find((el) => controlled(el, LEVEL_SELECT));
   const select = elements.findIndex((el) => controlled(el, LEVEL_SELECT));
   const mine = select < 0 ? undefined : elements[select]!.box;
   if (bare?.box === undefined || mine === undefined || bare.box[W] !== mine[W] || bare.box[H] !== mine[H]) return;
@@ -676,12 +741,24 @@ export const bind: Binder = pointed(walleted(laid));
  * `was`, holds none: Main was left). PICK (GAME-PLAN-exact-rules.md l.89, F6, "show the oldest first", and the
  * save names no order of `pending`): the first entry of the list is read as the oldest.
  */
+/**
+ * The record Main says of the open level: the longest a ride of it stood, where the save keeps one and the level is
+ * not won (the level to win next is won only where every level is: `openLevel`). The save keeps it in seconds
+ * (src/app/settle.ts); the view holds the clock's ticks.
+ */
+function longestOf(account: Kept): number | undefined {
+  const open = openLevel(account);
+  if (clearsOf(account, open.land).includes(open.level)) return undefined;
+  const seconds = account.records.longest?.[levelName(open.land, open.level)];
+  return seconds === undefined ? undefined : Math.round(seconds * stepHz());
+}
 export function viewOf(account: Kept, was?: MainView): MainView {
   const doors = EARNED.filter((d) => (account.doors ?? []).includes(d));
   const tip = was?.tip ?? null;
   const victory = (account.pending ?? [])[0];
   return {
     gold: account.gold, open: openLevel(account), run: hasRun(account) === true, doors, tip: tip !== null && !doors.includes(tip) ? tip : null,
+    ...(longestOf(account) === undefined ? {} : { longest: longestOf(account)! }),
     ...(account.run === UNREADABLE ? { unread: true as const } : {}),
     ...(victory === undefined ? {} : { victory }), ...(was?.trouble === undefined ? {} : { trouble: was.trouble }),
     fresh: holdsNew(account),
