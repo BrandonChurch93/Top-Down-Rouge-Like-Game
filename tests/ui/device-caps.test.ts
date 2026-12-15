@@ -54,6 +54,8 @@ const PLAIN = SHAKE.plain, FOCUS = SHAKE.under[NONE];
 
 describe('the files are read (the carried Settings and the hand of the computer)', () => {
   it('the plain list of the Settings holds a legend of the keys\' caps, the list under a controller one of the controller\'s; the hand holds tools with the keys\' caps', () => {
+    // A GUARD (row O4205): the plain legend draws a cap. With none drawn the line below would ask every cap of none.
+    expect(capsOf([legendOf(fileOf(SETTINGS, PLAIN))]).length, 'the caps drawn of the plain legend').toBeGreaterThan(NONE);
     expect(capsOf([legendOf(fileOf(SETTINGS, PLAIN))]).every((cap) => cap.part!.startsWith(DEVICE_PARTS.keys))).toBe(true);
     expect(capsOf([legendOf(fileOf(SETTINGS, FOCUS))]).every((cap) => cap.part!.startsWith(DEVICE_PARTS.pad))).toBe(true);
     const hand = fileOf(HAND_STANDARD.id, HAND_STANDARD.moment);
@@ -99,6 +101,8 @@ describe('the letters are the app\'s', () => {
     const legend = legendOf(file), kids = legend.children!;
     const [first, second] = kids.filter((kid) => kid.text_key?.startsWith(REMAP) === true).map((line) => line.text_key!.slice(REMAP.length));
     const said = saidBy('pad', file), [a, b] = [said.words[first!]![NONE]!, said.words[second!]![NONE]!];
+    // A GUARD (row O4205): the letters of the two rows and of Back's cap, as carried, are borne once each. Alike, the trade below would say what stands already.
+    expect([a, b, kids[kids.findIndex((kid) => kid.text_key === BACK) - 1]!.text].filter((borne, at, all) => all.indexOf(borne) !== at), 'the letters borne twice').toEqual([]);
     // The two rows trade their letters, and Back is said with the first row's.
     deviceCaps([legend], { ...said, words: { ...said.words, [first!]: [b], [second!]: [a] }, back: a });
     const letters = (key: string): string | undefined => kids[kids.findIndex((kid) => kid.text_key === key) - 1]!.text;
@@ -121,6 +125,8 @@ describe('the letters are the app\'s', () => {
     const hand = fileOf(HAND_STANDARD.id, HAND_STANDARD.moment);
     const [one, two] = tools(hand), said = saidBy('keys', hand);
     const padded = tools(hand).find((tool) => tool.pad !== undefined && tool !== one)!;
+    // A GUARD (row O4205): the first two tools bear different letters as carried. Alike, the first would bear the second's before anything is said.
+    expect(said.words[rowOf(one!)], 'what is said of the first tool against what is said of the second').not.toEqual(said.words[rowOf(two!)]);
     deviceCaps(tools(hand), { ...said, words: { ...said.words, [rowOf(one!)]: said.words[rowOf(two!)]!, [rowOf(padded)]: [] } });
     expect(capsOf(one!.children!).map((cap) => cap.text)).toEqual(said.words[rowOf(two!)]);
     expect(capsOf(padded.children!)).toEqual([]);
