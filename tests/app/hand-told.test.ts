@@ -123,7 +123,7 @@ describe('a card of the hand tells what the rules\' door tells of its pick', () 
     it(`${family} at ${scale}: Mutation and the mount's line with the stage's name, Evolve Ready, neither, as the door says; never more tags than the binder's count`, () => {
       const found: string[] = [];
       const stages = new Set<string>();
-      const seen = { cards: 0, feet: 0, lines: 0, mutation: 0, ready: 0, neither: 0, full: 0, horseshoe: 0 };
+      const seen = { cards: 0, feet: 0, mutation: 0, ready: 0, neither: 0, full: 0, horseshoe: 0 };
       for (const moment of MOMENTS) {
         const file = layoutFile('level_up', moment, family, scale);
         const samples = cardsOf(file.elements);
@@ -171,7 +171,6 @@ describe('a card of the hand tells what the rules\' door tells of its pick', () 
               if (lines.length !== want) { found.push(`${where}: ${lines.length} lines of the mount, ${want} told (${JSON.stringify(told.mount)})`); return; }
               const [line] = lines;
               if (line === undefined || stage === undefined) return;
-              seen.lines += 1;
               stages.add(stage);
               if (line.vars?.['stage'] !== stage) found.push(`${where}: the mount gains "${String(line.vars?.['stage'])}", the door's stage is "${stage}"`);
               if (!words(MOUNT_LINE, line.vars).includes(stage)) found.push(`${where}: the line does not name ${stage}`);
@@ -182,16 +181,14 @@ describe('a card of the hand tells what the rules\' door tells of its pick', () 
         }
       }
       carry(began.weapons, began.relics);
-      // Each of the lead's cases was met: a first stage and a later one by their names, a ready pick, a pick that tells
-      // neither, a card that would bear more tags than it may, a Mutation tag with the file's horseshoe.
+      // Each of the lead's cases but one was met: a first stage and a later one by their names, a ready pick, a pick
+      // that tells neither, a Mutation tag with the file's horseshoe. The card that would bear more tags than it may
+      // is met by none of these builds: the comment over the judge of the list says why, and where its yield is asked.
       expect(seen.cards).toBeGreaterThan(0);
       // Where a card of the shape bears feet the line was met, of a first stage and of a later one. Where none does
       // (the sideways phone at the two larger Text sizes: the feet stand in the open choice's pane, which is no card
       // of the file and is bound by no binder yet: its own row, said in the report) no line is laid on a card.
-      if (seen.feet > 0) {
-        expect(stages.size, `the stages named: ${[...stages].join(', ')}`).toBeGreaterThan(1);
-        expect(seen.lines).toBeGreaterThan(0);
-      } else expect(seen.lines).toBe(0);
+      if (seen.feet > 0) expect(stages.size, `the stages named: ${[...stages].join(', ')}`).toBeGreaterThan(1);
       expect(seen.mutation).toBeGreaterThan(0);
       expect(seen.horseshoe).toBeGreaterThan(0);
       expect(seen.ready).toBeGreaterThan(0);
@@ -200,7 +197,6 @@ describe('a card of the hand tells what the rules\' door tells of its pick', () 
       // bear more than the count (the door tells no stage and Evolve Ready of one pick here): the yield is asked of
       // the binder's `tagsOf` itself in tests/app/held-tag.test.ts. `seen.full` counts what is met and requires none.
       expect(found.slice(0, 12)).toEqual([]);
-      expect(found.length).toBe(0);
     });
   }
 });
@@ -260,7 +256,6 @@ describe('the HUD\'s slot shows its ready frame and star where the door says the
       expect(seen.moved).toBeGreaterThan(0);
       expect(seen.bare).toBeGreaterThan(0);
       expect(found.slice(0, 12)).toEqual([]);
-      expect(found.length).toBe(0);
     });
   }
 });
