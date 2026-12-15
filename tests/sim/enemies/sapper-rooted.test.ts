@@ -19,10 +19,11 @@
 // card's measures by name, the push by the setting `control_push_cap_L`, every share by its name in the data.
 import { describe, expect, it } from 'vitest';
 import { hypot } from '../../../src/core/math';
+import { proseNumber } from '../../../src/data/index';
 import { sharedStatus } from '../../../src/sim/contract/index';
 import type { Enemy, EnemyForm, Hazard, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { keysOf } from '../../../src/sim/enemies/hand';
-import { bodyId, enemies, planNumber } from '../../../src/sim/enemies/index';
+import { bodyId, enemies } from '../../../src/sim/enemies/index';
 import { num } from '../../../src/sim/enemies/reads';
 import { RIDE_LIMIT_MS, VIEW_OF_ONE, makeBed } from './driver';
 import type { Bed } from './driver';
@@ -40,8 +41,8 @@ const FORMS: readonly (readonly [EnemyForm, string])[] = [['regular', LIT], ['el
 
 /** The share of a push the class of a body takes while it moves (BALANCE-build.md l.100 to l.103). */
 function classShare(e: Enemy): number {
-  if (e.form === 'elite') return planNumber('other_elite_push_share_most');
-  return e.hpClass === 'Heavy' ? planNumber('heavy_regular_push_share') : 1;
+  if (e.form === 'elite') return proseNumber('other_elite_push_share_most');
+  return e.hpClass === 'Heavy' ? proseNumber('heavy_regular_push_share') : 1;
 }
 
 /** The steps a body may take from its spawn to its fuse: the arrival's grace and the fuse's own time, a bound of the test's loop. */
