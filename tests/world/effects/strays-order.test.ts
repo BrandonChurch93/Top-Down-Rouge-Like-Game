@@ -7,17 +7,22 @@
 // The order of a picture is the order of the scene's list (src/scenes/level/model.ts, l.2: "The list is in the
 // order of drawing"); no painter can change it. So the test reads the scene's own list of a Camp Looter the RULES
 // put into his Sprint burst (the bed of the Plunderer's own tests; `playOf(e).burstUntil`, src/sim/enemies/
-// plunderer.ts), with a gem, a coin and a pickup of the rules lying behind him where his stray coins fall.
+// plunderer.ts), with two gems, a coin, a pickup and a chest lying behind him where his stray coins fall.
 //
-// TWO TESTS. The first is an EXPECTED FAIL until the scene lists the item: the day it does, it passes, vitest calls
-// that a failure, and `it.fails` is made `it`. The second is the order itself: it holds for every coin_stray the
-// list holds, which is none today (it says so by the first test alone); from that day on it bites.
-import { describe, expect, it } from 'vitest';
+// THE SCENE HANDS THE ITEM NOW (kit/REQUESTS.md R162; src/scenes/level/stray-coins.ts) and lists it only where a
+// painter is named for the look (model.ts, isStrayCoinShown: no stand-in). The bed names one, as the scene's own
+// test of the item does (tests/scenes/level/stray-coins.test.ts), and takes it back after each case.
+// ROW O4113 (the keeper's, Dec 14, 2026): while this bed named no painter the first test was an expected fail that
+// could not turn, and the order ran over lists that held no stray coin. The first is a plain case now, and the
+// order counts the stray coins it read: over lists that hold none it falls.
+import { afterEach, describe, expect, it } from 'vitest';
 import { playOf, plunderer } from '../../../src/sim/enemies/plunderer';
+import { PICKUP_KINDS } from '../../../src/sim/contract/types';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { num } from '../../../src/sim/enemies/reads';
 import { STRAY_KIND } from '../../../src/world/effects/strays';
+import { ANY, register, unregister } from '../../../src/world/index';
 import { makeHandBed } from '../../sim/enemies/handbed';
 
 const KICK = 'Back Kick, Plunderer';
@@ -27,8 +32,19 @@ const OVER_IT = ['gem', 'coin', 'pickup', 'chest', 'enemy', 'rider'] as const;
 /** Ticks more than a burst needs to begin: a stand-in of this test, no number of the game. */
 const TICKS_MOST = 240;
 
+/**
+ * The scene lists a stray coin only where a painter answers for the look (src/scenes/level/model.ts, isStrayCoinShown).
+ * Under Node no pack is entered, so the game's own fit names none here (tests/world/effects/steel.test.ts holds that).
+ * The bed names one that lays nothing: the list is read here and never painted. It is taken back after each case.
+ */
+function namePainter(): void {
+  register(STRAY_KIND, COIN_STRAY, ANY, () => {});
+}
+afterEach(() => { unregister(STRAY_KIND, COIN_STRAY, ANY); });
+
 /** Every list of the scene from the tick the Looter's burst begins to its end, with real things of the rules behind him. */
 function listsOfABurst(): { lists: (readonly DrawItem[])[]; sprinted: boolean } {
+  namePainter();
   const bed = makeHandBed([plunderer]);
   const { state } = bed;
   // the rider near behind him on the x axis: a fresh Looter with the rider that near bursts first (ENEMIES-behaviours.md l.488)
@@ -52,6 +68,8 @@ function listsOfABurst(): { lists: (readonly DrawItem[])[]; sprinted: boolean } 
       state.field.gems.push({ id: 900001, pos: behind(1.5), xp: 1, tier: 0 });
       state.field.coins.push({ id: 900002, pos: behind(2), gold: 1, line: 'coin' });
       state.field.gems.push({ id: 900003, pos: behind(2.5), xp: 1, tier: 0 });
+      state.field.pickups.push({ id: 900004, pos: behind(3), kind: PICKUP_KINDS[0], amount: 1 });
+      state.field.chests.push({ id: 900005, pos: behind(3.5), source: 'elite', baseGold: 1, opened: false, touched: false });
     }
     state.view.x = e.pos.x;
     state.view.y = e.pos.y;
@@ -69,17 +87,19 @@ function everyStrayUnder(list: readonly Pick<DrawItem, 'kind' | 'look'>[]): bool
 }
 
 describe('a stray coin and the things of the rules', () => {
-  it('the bed is true: the rules put the Looter into his Sprint burst, and the scene lists the gems, the coin and his body on every tick of it', () => {
+  it('the bed is true: the rules put the Looter into his Sprint burst, and the scene lists the gems, the coin, the pickup, the chest and his body on every tick of it', () => {
     const { lists, sprinted } = listsOfABurst();
     expect(sprinted).toBe(true);
     expect(lists.length).toBeGreaterThan(1);
     for (const list of lists) {
       expect(list.filter((it0) => it0.kind === 'gem')).toHaveLength(2);
       expect(list.filter((it0) => it0.kind === 'coin')).toHaveLength(1);
+      expect(list.filter((it0) => it0.kind === 'pickup')).toHaveLength(1);
+      expect(list.filter((it0) => it0.kind === 'chest')).toHaveLength(1);
       expect(list.filter((it0) => it0.kind === 'enemy')).toHaveLength(1);
     }
   });
-  it.fails('EXPECTED FAIL UNTIL THE SCENE HANDS IT (kit/REQUESTS.md, the burst look coin_stray): while a Camp Looter sprints in his burst a list of the scene holds a stray coin', () => {
+  it('while a Camp Looter sprints in his burst a list of the scene holds a stray coin, a painter being named for the look (kit/REQUESTS.md R162, the burst look coin_stray)', () => {
     const { lists } = listsOfABurst();
     expect(lists.some((list) => strays(list).length > 0)).toBe(true);
   });
@@ -90,9 +110,14 @@ describe('a stray coin and the things of the rules', () => {
     expect(everyStrayUnder([k('ground'), k('gem'), k(STRAY_KIND, COIN_STRAY), k('enemy')])).toBe(false);
     expect(everyStrayUnder([k('ground'), k(STRAY_KIND, COIN_STRAY), k('enemy'), k(STRAY_KIND, COIN_STRAY)])).toBe(false);
   });
-  it('no stray coin of any list lies over a gem, a coin, a pickup, a chest or a body: each is listed before the first of them (no list holds one before the scene hands it)', () => {
+  it('no stray coin of any list lies over a gem, a coin, a pickup, a chest or a body: each is listed before the first of them, and the lists read hold stray coins', () => {
     const { lists } = listsOfABurst();
     expect(lists.length).toBeGreaterThan(1);
-    for (const list of lists) expect(everyStrayUnder(list)).toBe(true);
+    let seen = 0;
+    for (const list of lists) {
+      seen += strays(list).length;
+      expect(everyStrayUnder(list)).toBe(true);
+    }
+    expect(seen).toBeGreaterThan(0);
   });
 });

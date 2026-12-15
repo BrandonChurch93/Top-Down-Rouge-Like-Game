@@ -9,9 +9,9 @@
 // Every part the painters ask of the sink is read back here. The numbers of the things are the test's own, none of
 // the game; what the game reads by name is read here by the same name and never typed.
 //
-// NOT HELD HERE, OWED: that a stray coin is never laid over a pickup of the rules or a gem. The order of a picture's
-// list is the scene's (src/scenes/level/model.ts); no list holds an item of the look `coin_stray` before the scene
-// hands it, so the test is written on the scene's list when it does.
+// NOT HELD HERE: that a stray coin is never laid over a pickup of the rules or a gem. The order of a picture's
+// list is the scene's (src/scenes/level/model.ts), so it is held on the scene's own list, where a painter is named
+// for the look: tests/world/effects/strays-order.test.ts (row O4113).
 import { describe, expect, it } from 'vitest';
 import type { WorldSink } from '../../../src/contracts/world';
 import { kitCardDurationS, kitCardNumber, kitNumber, settingNumber } from '../../../src/data/index';
