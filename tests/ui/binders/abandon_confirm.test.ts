@@ -62,8 +62,14 @@ describe('the binder of the Abandon prompt', () => {
       show(elements, view);
       expect(said(byKey(elements, BODY)[0]!)).toBe(words(BODY, { amount: count(view.run.kept) }));
       expect(said(named(elements, 'wallet')!)).toBe(count(view.wallet));
-      for (const el of byKey(elements, 'menu.main.land_line')) expect(said(el)).toBe(words('menu.main.land_line', { land: land.name, level: view.open.level }));
-      for (const el of byKey(elements, 'menu.resume.land')) expect(said(el)).toBe(words('menu.resume.land', { land: land.name }));
+      // ROW O4075: each loop runs over as many lines as the file as carried holds of that key, so a laying that
+      // drops a key does not pass its loop on nothing.
+      const lines = byKey(elements, 'menu.main.land_line');
+      expect(lines.length).toBe(byKey(file.elements, 'menu.main.land_line').length);
+      for (const el of lines) expect(said(el)).toBe(words('menu.main.land_line', { land: land.name, level: view.open.level }));
+      const lands = byKey(elements, 'menu.resume.land');
+      expect(lands.length).toBe(byKey(file.elements, 'menu.resume.land').length);
+      for (const el of lands) expect(said(el)).toBe(words('menu.resume.land', { land: land.name }));
     }
   });
 
@@ -77,13 +83,16 @@ describe('the binder of the Abandon prompt', () => {
       bind(elements, { screen: SCREEN, state: null, ui: freshRunUi(), file, view });
       const laid = structuredClone(file.elements);
       show(laid, view);
+      const fixture = structuredClone(file.elements);
+      show(fixture, a);
+      // ROW O4075, THE PREMISE, like against like (both copies by `show` alone, no rule laid on either): the view
+      // made here lays another copy than the fixture, so the two lines that set the binder's copies beside them
+      // do not pass on one and the same copy.
+      expect(laid).not.toEqual(fixture);
       expect(elements).toEqual(ruled(laid));
       expect(said(byKey(elements, BODY)[0]!)).toBe(words(BODY, { amount: count(view.run.kept) }));
       expect(said(named(elements, 'wallet')!)).toBe(count(view.wallet));
-      const fixture = structuredClone(file.elements);
-      show(fixture, a);
       expect(boundBy(bind, SCREEN, file)).toEqual(ruled(fixture));
-      expect(elements).not.toEqual(fixture);
     }
   });
 
