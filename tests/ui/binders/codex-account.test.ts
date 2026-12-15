@@ -47,6 +47,12 @@ describe('the Armoury reads the account (O2687)', () => {
     expect([view.chosen, view.section]).toEqual([was.chosen, was.section]);
     expect([view.wallet, view.revealed]).toEqual([GOLD, []]);
   });
+  it('the weapons bought and the forms made of the view it had do not stay: they are the account\'s (row O4086)', () => {
+    const account = poor();
+    const was: armoury.ArmouryView = { ...armoury.shownView(), bought: [...account.unlocks.weapons, first], made: [second] };
+    const view = armoury.viewOf(account, was);
+    expect([view.bought, view.made]).toEqual([account.unlocks.weapons, []]);
+  });
   it('a view with nothing chosen names no choice', () => {
     expect('chosen' in armoury.viewOf(poor())).toBe(false);
     expect('section' in armoury.viewOf(poor())).toBe(false);
@@ -75,6 +81,10 @@ describe('the Bestiary reads the account (O2687)', () => {
     const view = bestiary.viewOf(poor(), was);
     expect([view.opened, view.land]).toEqual([was.opened, was.land]);
     expect([view.wallet, view.met]).toEqual([GOLD, []]);
+  });
+  it('the counts slain of the view it had do not stay: they are the account\'s (row O4086)', () => {
+    const was: bestiary.BestiaryView = { ...bestiary.shownView(), slain: { [one]: TALLY } };
+    expect(bestiary.viewOf(poor(), was).slain).toEqual({});
   });
 });
 
@@ -108,12 +118,18 @@ describe('the Achievements read the account (O2687)', () => {
   it('the binder lays the view it is handed, in every file: the purse says the view\'s gold', () => {
     const view = achievements.viewOf(poor());
     const wrong: string[] = [];
+    // ROW O4086: what the leave below passes is counted: the files that name no purse, and the files whose purse was read.
+    const bare: string[] = [];
+    let read = 0;
     for (const { moment, family, size, file } of everyFile('codex_achievements')) {
       const elements = structuredClone(file.elements);
       achievements.bind(elements, { screen: 'codex_achievements', state: null, ui: freshRunUi(), file, view });
       const wallet = named(elements, 'wallet');
+      if (wallet === null) bare.push(`${moment} ${family}${size}`); else read += 1;
       if (wallet !== null && said(wallet) !== count(GOLD)) wrong.push(`${moment} ${family}${size}: ${said(wallet)}`);
     }
+    expect(bare, 'files of the Achievements that name no purse').toEqual([]);
+    expect(read, 'files of the Achievements whose purse was read').toBeGreaterThan(0);
     expect(wrong).toEqual([]);
   }, READS_FILES_MS);
 });
@@ -122,8 +138,10 @@ describe('the Achievements read the account (O2687)', () => {
 // view with another purse was handed (the keeper's row O2687). Those are the files whose entry the view handed had
 // not met: the road chooses the file by the view, so no player stands on one. These two hold what a player can meet.
 describe('a file the account can reach lays the account (O2687)', () => {
-  const laysTheGold = (screen: 'codex_armoury' | 'codex_bestiary', bind: typeof armoury.bind, viewFor: (elements: Parameters<typeof armoury.bind>[0]) => unknown): { laid: number; wrong: string[] } => {
+  const laysTheGold = (screen: 'codex_armoury' | 'codex_bestiary', bind: typeof armoury.bind, viewFor: (elements: Parameters<typeof armoury.bind>[0]) => unknown): { laid: number; wrong: string[]; bare: string[] } => {
     const wrong: string[] = [];
+    /** ROW O4086: the files the view reaches that name no purse, which the leave below passes. */
+    const bare: string[] = [];
     let laid = 0;
     for (const { moment, family, size, file } of everyFile(screen)) {
       const view = viewFor(structuredClone(file.elements));
@@ -131,19 +149,21 @@ describe('a file the account can reach lays the account (O2687)', () => {
       const elements = structuredClone(file.elements);
       bind(elements, { screen, state: null, ui: freshRunUi(), file, view });
       const wallet = named(elements, 'wallet');
+      if (wallet === null) bare.push(`${moment} ${family}${size}`);
       if (wallet === null) continue;
       laid += 1;
       if (said(wallet) !== count(GOLD)) wrong.push(`${moment} ${family}${size}: ${said(wallet)}`);
     }
-    return { laid, wrong };
+    return { laid, wrong, bare };
   };
   it('the Armoury: every file whose entry the account has met says the account\'s gold', () => {
     const view = armoury.viewOf({ ...poor(), revealed: armoury.foundWeapons() });
-    const { laid, wrong } = laysTheGold('codex_armoury', armoury.bind, (elements) => {
+    const { laid, wrong, bare } = laysTheGold('codex_armoury', armoury.bind, (elements) => {
       const chosen = armoury.chosenIn(elements);
       if (chosen === null) return view;
       return armoury.isMet(view, chosen) ? { ...view, chosen } : null;
     });
+    expect(bare, 'files whose entry the account has met that name no purse').toEqual([]);
     expect(wrong).toEqual([]);
     expect(laid).toBeGreaterThan(0);
   }, READS_FILES_MS);
@@ -203,6 +223,9 @@ describe('the file a tab opens on lays the account, whoever it has met (O2687)',
     const files = everyFile('codex_bestiary');
     const wrong = new Set<string>();
     let laid = 0;
+    // ROW O4086: what the two leaves below pass is counted: the views whose moment the family holds no file of, and the files that name a tally.
+    const lacking = new Set<string>();
+    let tallied = 0;
     for (const family of new Set(files.map((f) => f.family))) {
       const own = files.filter((f) => f.family === family && f.size === '');
       const moments = [...new Set(own.map((f) => f.moment))];
@@ -213,6 +236,7 @@ describe('the file a tab opens on lays the account, whoever it has met (O2687)',
             const view: bestiary.BestiaryView = { ...base, ...(land === undefined ? {} : { land }), ...(opened === undefined ? {} : { opened }) };
             const moment = bestiary.viewMoment(view, !bestiary.pagedIn(family), moments);
             const of = own.find((f) => f.moment === moment);
+            if (of === undefined) lacking.add(`${String(moment)} ${family}`);
             if (of === undefined) continue;
             const elements = structuredClone(of.file.elements);
             const at = `${moment} ${family}, ${base.met.length} met, ${land === undefined ? 'no land' : 'a land'}, ${opened === undefined ? 'nothing opened' : base.met.includes(opened) ? 'a body met opened' : 'a body not met opened'}`;
@@ -220,11 +244,14 @@ describe('the file a tab opens on lays the account, whoever it has met (O2687)',
             laid += 1;
             if (said(named(elements, 'wallet')!) !== count(GOLD)) wrong.add(`${at}: the purse says ${said(named(elements, 'wallet')!)}`);
             const tally = tallyOf(elements);
+            if (tally !== undefined) tallied += 1;
             if (tally !== undefined && tally !== count(base.met.length)) wrong.add(`${at}: ${tally} met`);
           }
         }
       }
     }
+    expect([...lacking], 'moments of a view the road can stand on that the family holds no file of').toEqual([]);
+    expect(tallied, 'files laid that name a tally').toBeGreaterThan(0);
     expect([...wrong]).toEqual([]);
     expect(laid).toBeGreaterThan(0);
   }, RIDES_LOOP_MS);
@@ -246,12 +273,15 @@ describe('the file a tab opens on lays the account, whoever it has met (O2687)',
     const files = everyFile('codex_armoury');
     const wrong = new Set<string>();
     let laid = 0;
+    // ROW O4086: the views whose moment no file holds, which the loop below walks nothing for.
+    const lacking = new Set<string>();
     for (const account of [poor(), { ...poor(), revealed: armoury.foundWeapons() }]) {
       const base = armoury.viewOf(account);
       for (const chosen of [undefined, ...armoury.entries().filter((id) => armoury.isMet(base, id))]) {
         const view: armoury.ArmouryView = { ...base, ...(chosen === undefined ? {} : { chosen }) };
         // The road's own line (src/app/roads.ts): with no entry chosen the Armoury stands on its first composed moment.
         const moment = chosen === undefined ? armoury.SHAPES.evolve : armoury.armouryMoment(chosen);
+        if (!files.some((f) => f.moment === moment)) lacking.add(`${String(moment)}: ${String(chosen)}`);
         for (const of of files.filter((f) => f.moment === moment)) {
           const elements = structuredClone(of.file.elements);
           const at = `${moment} ${of.family}${of.size}, ${base.revealed.length === 0 ? 'nothing' : 'all'} revealed, ${chosen === undefined ? 'no entry chosen' : 'an entry chosen'}`;
@@ -261,6 +291,7 @@ describe('the file a tab opens on lays the account, whoever it has met (O2687)',
         }
       }
     }
+    expect([...lacking], 'views the road can stand on whose moment no file holds').toEqual([]);
     expect([...wrong]).toEqual([]);
     expect(laid).toBeGreaterThan(0);
   }, RIDES_LOOP_MS);
