@@ -1,25 +1,29 @@
-// OWED (O2679): THE BESTIARY'S LAND ROW RESTS WITH NO CUT CHIP AT ITS EDGE ON THE COMPUTER AT TEXT SIZE 125.
-// Found at the writing of tests/app/bestiary-chips-sideways.test.ts (row O2645 of work/OWED.md), told to the
-// screens app builder and to the keeper on Dec 10, 2026; the keeper's number of 7:29 AM MT, laid in rev 245:
-// "O2679, the computer's Bestiary row at Text 125 with no cut chip at the row's edge, the app's builder's";
-// the app's builder's yes to this red of 7:25 AM MT: "a new file, kept out likewise".
+// ROW O2679 (cured since): THE BESTIARY'S LAND ROW RESTED WITH NO CUT CHIP AT ITS EDGE ON THE COMPUTER AT TEXT
+// SIZE 125. Found at the writing of tests/app/bestiary-chips-sideways.test.ts (row O2645 of work/OWED.md) and
+// numbered by the keeper on Dec 10, 2026. This file was written as that row's red, on the page's own road. The
+// cure came in src: src/ui/chips-rest.ts rests a row of chips that pans with a chip cut by the fade through its
+// word, and tests/ui/chips-rest.test.ts holds that on the bound files. This file stays as the watch of the road.
 //
 // THE PLAN: game-plan/LEAD-RULINGS.md l.334, LR247 (19): "The Bestiary land row is one row of chips. Where the
 // nine do not fit, the row scrolls sideways with the cut chip showing at the edge, and the chosen chip is brought
 // into view." research/round7/compose/KNOWN-ITEMS.md l.210: "a chip row that scrolls rests with its last chip in
 // view, cut by the fade through its word".
 //
-// WHAT STANDS, MEASURED on d1299406 as that file was written: on the computer at Text size 125 the row's edge
-// falls between two chips (six stand whole, the seventh begins 1 px past the edge), so nothing at the edge tells
-// that more lies beyond it; in the other eleven of the twelve (four windows, three Text sizes) one chip shows
-// cut. The sister file holds the cut chip at Text size 100 alone; this one asks it at every Text size.
+// WHAT STOOD, MEASURED on d1299406 as this file was written, before the cure: on the computer at Text size 125
+// the row's edge fell between two chips (six stood whole, the seventh began 1 px past the edge), so nothing at
+// the edge told that more lay beyond it; in the other eleven of the twelve (four windows, three Text sizes) one
+// chip showed cut. The sister file holds the cut chip at Text size 100 alone; this one asks it at every Text size.
 //
 // WHAT THIS FILE ASKS, in every window at every Text size, of the row at rest where the nine do not fit: ONE
 // chip shows at the row's right edge, cut by it; the chips before it stand whole; those after it are out of
 // sight.
 //
-// NOT HELD here: how much of the cut chip shows (the plan names no measure; on the sideways phone at Text size
-// 125 it is a few px, printed in the run's own line and not asked); the fade (row O2662); the row moved.
+// TWO GUARDS OF ITS OWN PREMISES (row O4200): a Text size was walked; and every chip of the row is live, so that
+// a chip not whole is one the row's window cuts or hides, and no other.
+//
+// NOT HELD here: how much of the cut chip shows (printed in the run's own line and not asked; the measure of
+// research/round7/compose/KNOWN-ITEMS.md l.210, cut by the fade through its word, is held on the bound files by
+// tests/ui/chips-rest.test.ts); the fade (row O2662); the row moved.
 //
 // No number of the game is typed.
 import '../ui/fit/limit-loop';
@@ -52,6 +56,7 @@ describe('O2679: the Bestiary\'s land row at rest shows one cut chip at its edge
         expect(row, `${at}: the Bestiary lays the row "${CHIPS}"`).toBeDefined();
         expect(row!.over, `${at}: the nine do not fit the row's window`).toBeGreaterThan(0);
         const chips = chipsOf(rest.controls);
+        expect(chips.filter((c) => !c.enabled).map((c) => c.id), `${at}: every chip of the row is live`).toEqual([]);
         const cut = chips.filter((c) => showsCut(c, row!));
         const wholes = chips.filter(whole).length, past = chips.filter((c) => pastEdge(c, row!));
         const line = `${at}: ${wholes} whole, ${cut.length} cut at the edge${cut.map((c) => ` (${c.id}, ${Math.round(edgeOf(row!) - c.drawn.x)} px of it before the edge)`).join('')}, ${past.length} past it${past.length > 0 ? ` (the next begins ${Math.round(Math.min(...past.map((c) => c.drawn.x)) - edgeOf(row!))} px past the edge)` : ''}`;
@@ -61,6 +66,7 @@ describe('O2679: the Bestiary\'s land row at rest shows one cut chip at its edge
         if (!holds) wrong.push(line);
       }
       console.log(`bestiary-cut-chip:\n${told.join('\n')}`);
+      expect(told.length, `${window}: a Text size was walked`).toBeGreaterThan(0);
       expect(wrong, `${window}: ${wrong.length} of ${told.length} Text sizes rest with no one cut chip at the row's edge`).toEqual([]);
     }, CUT_CHIP_MS);
   }
