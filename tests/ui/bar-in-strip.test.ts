@@ -79,11 +79,11 @@ function nameOn(file: LayoutFile): LayoutElement | null {
   return said.length === 1 ? said[0]! : null;
 }
 
-/** How many lines the composer draws the name on its plate on. */
+/** How many lines the composer draws the name on its plate on: none where no word stands on the plate. */
 function linesOn(items: Item[]): number {
   const plate = items.find((it) => it.kind !== 'text' && it.piece !== undefined && NAME_BARS[it.piece.part] !== undefined);
   const word = plate === undefined ? undefined : items.find((it): it is Word => it.kind === 'text' && holds(plate.rect, it.rect));
-  return word?.told?.length ?? 1;
+  return word === undefined ? 0 : word.told?.length ?? 1;
 }
 
 /** The room a name of ONE line keeps clear at each end, in the file's units: from its box's end to the plate's inner rim (src/ui/part-edges.json `flat_ends`, at the plate's height); of more lines, or with no plate, without bound. */
@@ -178,6 +178,8 @@ describe('the boss\'s block is drawn inside the top HUD strip the rules read', (
       console.log(`bar-in-strip: THE NAMES UNDER THE ${kind} BAR, ${of.length}: ${of.join('; ')}`);
       expect([kind, [...new Set(named.filter((r) => r.kind === kind).map((r) => r.name!))].sort()]).toEqual([kind, of]);
     }
+    expect(named.length, 'a row for every window, Text size and name of every kind').toBe(WINDOWS.length * textScales().length * BAR_KINDS.reduce((sum, kind) => sum + shownBy.get(kind)!.size, 0));
+    expect(named.filter((r) => r.lines < 1).map((r) => `${r.window} Text ${r.pct} ${r.kind}, ${r.name}`), 'every name laid stands on its plate as a word of one line or more').toEqual([]);
     for (const window of WINDOWS) {
       const of = named.filter((r) => r.window === window);
       const low = of.filter((r) => r.under > WHOLE_PX);
