@@ -32,6 +32,15 @@ describe('the binder of the revive prompt', () => {
     sim.step([inputOf(RISE)!]);
     expect(sim.state.run.overlay).toBeNull();
     expect(momentOf(sim.state, uiWith())).toBeNull();
+    // ROW O4163 (the keeper's; sweep sheet 044, a lack): "at no other time", at a run that has ended
+    // (game-plan/SCREENS-run.md l.1140, l.1142: the prompt stays until an answer, and FALL ends the run). The
+    // made state, which no play makes (the rules take their prompt off as they end the run): the prompt
+    // standing with the one word of the run's end set to the end of a ride that answered FALL.
+    const fell = fallen();
+    fell.step([inputOf(FALL)!]);
+    expect(fell.state.run.end).not.toBeNull();
+    const stood = fallen().state;
+    expect(momentOf({ ...stood, run: { ...stood.run, end: fell.state.run.end } }, uiWith())).toBeNull();
   });
 
   it('its two controls are the rules\' two answers: RISE AGAIN spends the charge and rides on, FALL ends the run; Back is no answer', () => {
