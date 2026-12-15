@@ -301,6 +301,14 @@ describe('the comet', () => {
         expect(d, what).toBeLessThanOrEqual(reach + it.size * COMET.sparkOut + 1e-9);
         expect(behind(about(p.x, p.y), at), what).toBeLessThan(TURN / 2);
       }
+      // each spark by its own place in the row, a tick on, the ball held where it is: one that lies farther behind than it lay is the same spark gone on, not one born anew at the ball (comet.ts l.135: "smaller and fainter as it goes")
+      const next = lay({ ...it, until: now + 1 }, now + 1).parts, back = (p: Part): number => behind(about(p.x, p.y), at);
+      const gone = l.parts.flatMap((p, n) => { const q = next[n]; return q !== undefined && back(q) > back(p) ? [[p, q] as const] : []; });
+      if (gone.length === 0) throw new Error(`${what}: no spark lies farther behind a tick on, so nothing is held smaller or fainter`);
+      for (const [p, q] of gone) {
+        expect(q.sx, what).toBeLessThan(p.sx);
+        expect(q.alpha, what).toBeLessThan(p.alpha);
+      }
     }
     const a = lay(ball(SINCE + 100, 0.7), SINCE + 100).parts, b = lay(ball(SINCE + 103, 0.7), SINCE + 103).parts;
     expect(a).not.toEqual(b);
