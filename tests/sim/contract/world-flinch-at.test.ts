@@ -31,7 +31,7 @@ const NONE = 0;
 
 /** The line of a moment's field, as the file writes it, and the form of every such line. */
 const fieldLine = (word: string): string => `  readonly ${word}?: number | undefined;`;
-const FIELD = /^ {2}readonly [A-Za-z]+\?: number \| undefined;$/;
+const FIELD = /^ {2}readonly [A-Za-z]+\?: (?:number|1 \| -1) \| undefined;$/;
 
 /** A body's item as the scene lists it, never hit: no moment of a hit on it. */
 const body: WorldItem = {
