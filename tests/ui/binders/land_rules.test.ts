@@ -5,11 +5,12 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import type { SimEvent } from '../../../src/sim/contract/index';
 import { ticksOf } from '../../../src/sim/index';
+import { byKey, count } from '../../../src/ui/bind';
 import { FADES, STAYS, bind, hasRule, momentOf, ruleKey, ruleMoment, screens, shareAt } from '../../../src/ui/binders/land_rules';
 import { BINDERS } from '../../../src/ui/bound';
 import { ruleMetAt } from '../../../src/ui/run-moments';
 import { hasWords, words } from '../../../src/ui/words';
-import { LANDS, atTick, rideOn, startOn, uiWith } from './run_screens_helpers';
+import { LANDS, atTick, fallen, fallingModules, rideOn, startOn, uiWith } from './run_screens_helpers';
 import { WINDOWS, boundBy, everyFile, inWindow, momentsOf, said, showing, wordFaults } from './screens3_helpers';
 
 const SCREEN = screens[0];
@@ -20,6 +21,8 @@ const stays = ticksOf(settingNumber(STAYS));
 const fades = ticksOf(settingNumber(FADES));
 const stateOn = (land: number) => rideOn(startOn(land)).state;
 const rules = (elements: Parameters<typeof wordFaults>[0]): string[] => [...showing(elements)].filter((el) => el.text_key !== undefined && /land_rule/.test(el.text_key)).map(said);
+/** The key of the HUD's gold, as src/ui/bind.ts lays it. */
+const GOLD = 'run.hud.gold';
 
 describe('the binder of the land\'s rule', () => {
   it('is found by its file; each land with a rule has its moment and its words, and the folder holds no other moment', () => {
@@ -50,6 +53,14 @@ describe('the binder of the land\'s rule', () => {
 
   it('shows the land\'s moment for land_rule_caption_s from the meeting the app gives, once, over the plain HUD alone', () => {
     expect(stays).toBeGreaterThan(0);
+    // ROW O4152 (the keeper's; sweep sheet 036, a lack): the title's "over the plain HUD alone". What a ride of the
+    // rules holds where the HUD is not plain: a Pause; the prompt over a fall; the end of a fall and its phase.
+    const paused = rideOn();
+    paused.step([{ type: 'pause' }]);
+    expect(paused.state.run.pause).not.toBeNull();
+    const prompt = fallen().state.run.overlay;
+    const fell = rideOn({}, fallingModules());
+    for (let step = 0; step < stays && fell.state.run.end === null; step += 1) fell.step([]);
     for (const land of RULED) {
       const state = stateOn(land);
       const met = state.clock.tick + stays;
@@ -62,6 +73,12 @@ describe('the binder of the land\'s rule', () => {
       expect(momentOf(atTick(state, met), { ...ui, lessonsSeen: [ruleKey(land)] })).toBeNull();
       expect(momentOf(atTick(state, met), { ...ui, lessonsSeen: RULED.filter((l) => l !== land).map(ruleKey) })).toBe(ruleMoment(land));
       expect(momentOf(atTick(state, met), { ...ui, controllerLost: true })).toBeNull();
+      // ROW O4152: the land's own ride at the tick of the meeting, with ONE word of its run turned to that.
+      const live = atTick(state, met);
+      expect(momentOf({ ...live, run: { ...live.run, pause: paused.state.run.pause } }, ui)).toBeNull();
+      expect(momentOf({ ...live, run: { ...live.run, overlay: prompt } }, ui)).toBeNull();
+      expect(momentOf({ ...live, run: { ...live.run, end: fell.state.run.end } }, ui)).toBeNull();
+      expect(momentOf({ ...live, run: { ...live.run, phase: fell.state.run.phase } }, ui)).toBeNull();
     }
     for (const land of PLAIN) {
       const state = stateOn(land);
@@ -108,6 +125,11 @@ describe('the binder of the land\'s rule', () => {
         expect(JSON.stringify(file)).toBe(before);
         expect(rules(elements)).toEqual([words(ruleKey(land))]);
         expect(wordFaults(elements)).toEqual([]);
+        // ROW O4152 (a lack): the title's "with the run's own HUD". The file carries a sum of its own in the HUD's
+        // gold; bound, the line says the ride's.
+        const gold = [words(GOLD, { gold: count(own.gold.collected) })];
+        expect(byKey(file.elements, GOLD).map(said)).not.toEqual(gold);
+        expect(byKey(elements, GOLD).map(said)).toEqual(gold);
         expect(rules(boundBy(bind, SCREEN, file, other))).toEqual([]);
         expect(boundBy(bind, SCREEN, file)).toEqual(file.elements);
       }
