@@ -19,6 +19,11 @@
 // and the vitest asked here is a runner of its own: left to itself it writes a folder under node_modules in
 // every whole run, whatever word the runner of this file was given. So it says in its answer whether it holds
 // that cache, and a test asks that it does not.
+// PICK (work/OWED.md, row O3622: the row names no way of handing the word on): the asked vitest is started with
+// its cache off at EVERY asking, and this file does not ask whether its own runner had the word: the reading
+// floor reader 5 ruled for the tool of the same row (READING A, Dec 15, 2026, 3:54 AM MT). The other reading,
+// off only where the runner of this file has it off, is the one option `fsModuleCache: false` of ASK taken out
+// and put back behind such an asking.
 import { execFile } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 
@@ -39,7 +44,7 @@ const ROOM_BYTES = 2 ** 26;
 const ASK = `
 import { createVitest } from 'vitest/node';
 const [pattern, mark, ...folders] = process.argv.slice(1);
-const vitest = await createVitest('test', { watch: false, reporters: [{}], testNamePattern: pattern });
+const vitest = await createVitest('test', { watch: false, reporters: [{}], testNamePattern: pattern, fsModuleCache: false });
 await vitest.start(folders);
 const rows = [];
 const walk = (task) => {
