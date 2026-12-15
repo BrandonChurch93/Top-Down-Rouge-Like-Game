@@ -57,7 +57,7 @@ describe('the marks and the data', () => {
   it('lays every mark from a frame the pack holds', () => {
     for (const look of STATUS_LOOKS) expect(book(STATUS_PIECES[look]), look).not.toBeNull();
   });
-  it('names one line a look on the scene\'s kind, in every form, for the shared pack, after every other line but the swing\'s, the Banner\'s outline and the pennant', () => {
+  it('names one line a look on the scene\'s kind, in every form, for the shared pack, after every other line but the swing\'s, the Banner\'s outline, the pennant and an enemy\'s shot', () => {
     const lines: string[] = [];
     const n = installEffects({ paint: (pack, kind, look, form) => { lines.push([pack, kind, look, form].join('|')); }, frameInfo: book, ANY: '*' });
     expect(n).toBe(lines.length);
@@ -134,17 +134,24 @@ describe('a slowed body\'s ring', () => {
 });
 
 describe('a stunned body\'s stars', () => {
-  it('are the overhead mark: as wide as the plan\'s status icon, over the body\'s head, light alone', () => {
+  it('are the overhead mark: of the plan\'s status icon\'s size by the shares the src writes of it and never wider, over the body\'s head, light alone', () => {
     const laid = run(paint('stunned'), item({ size: R }), 3);
     expect(laid).toHaveLength(STATUS.stunned.count);
     const icon = FACTS.iconL;
     const f = book(STATUS_PIECES.stunned)!;
+    // ROW O4111 (the keeper's): the mark HAS the icon's size, by the shares status.ts l.63 to l.67 write of it; the lines below hold it never wider,
+    // and a mark of half the size passed them. The stars' way: `orbit` of half the mark's size, flat by `flat`, about the middle of the mark.
+    const wayL = (icon / 2) * STATUS.stunned.orbit, flatL = wayL * STATUS.stunned.flat, cy = -2 - R * STATUS.stunned.above;
     let left = Infinity, right = -Infinity;
     for (const p of laid) {
       expect(p.frame).toBe(STATUS_PIECES.stunned);
       expect(p.add).toBe(true);
       expect(p.sx).toBeLessThanOrEqual(icon * STATUS.stunned.star + 1e-12);
       expect(p.sy / p.sx).toBeCloseTo(f.hL / f.wL, 9);
+      // every star's middle stands ON the stars' way, no nearer in
+      expect(((p.x - 3) / wayL) ** 2 + ((p.y - cy) / flatL) ** 2).toBeCloseTo(1, 9);
+      // one star from tip to tip is `star` of the mark's size, the smaller toward the back of the way by `back` (status.ts l.147, l.148)
+      expect(p.sx).toBeCloseTo(icon * STATUS.stunned.star * (STATUS.stunned.back + (1 - STATUS.stunned.back) * ((p.y - cy) / flatL + 1) / 2), 9);
       left = Math.min(left, p.x - p.sx / 2); right = Math.max(right, p.x + p.sx / 2);
       // every star stands over the body's circle
       expect(p.y + p.sy / 2).toBeLessThan(-2 - R);
