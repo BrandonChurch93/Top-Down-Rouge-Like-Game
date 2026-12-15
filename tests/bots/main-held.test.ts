@@ -83,10 +83,10 @@ const OWN_HEAD = '9'.repeat(OLD.length);
  * A git of that history. HEAD is `head`; `under` names the commits of main's line under HEAD; the clone's
  * ref stands at `ref` ('' for none), the remote says `far` ('' for no net), and the clone holds the commits
  * of `has`. The merge base of HEAD with a tip is HEAD itself where main took HEAD in, else the newest of
- * main's line under HEAD.
+ * main's line under HEAD. A name of `names` is answered for as the commit it names: a name the clone holds.
  */
-function historyOf(spec: { head: string; under: readonly string[]; ref: string; far: string; has: readonly string[]; landing?: string }, asked: string[][] = []): GitWord {
-  const tipOf = (name: string): string => (name === REF ? spec.ref : name);
+function historyOf(spec: { head: string; under: readonly string[]; ref: string; far: string; has: readonly string[]; landing?: string; names?: Readonly<Record<string, string>> }, asked: string[][] = []): GitWord {
+  const tipOf = (name: string): string => (name === REF ? spec.ref : (spec.names?.[name] ?? name));
   const heldBy = (tip: string): string => [...MAIN.slice(0, MAIN.indexOf(tip) + 1)].reverse().find((c) => spec.under.includes(c)) ?? '';
   return (...all) => {
     asked.push(all);
@@ -132,7 +132,7 @@ describe('the main a tree holds, by main\'s first line of parents (the cure of D
     const stale = { head: 'over the tip', under: MAIN, ref: LEFT, landing: TOOK };
     expect(mainHeld(historyOf({ ...stale, far: '', has: MAIN }))).toBe(TOOK);
     expect(mainHeld(historyOf({ ...stale, far: TIP, has: [LEFT, TOOK] }))).toBe(TOOK);
-    expect(mainHeld(historyOf({ ...stale, far: 'no sha at all', has: MAIN }))).toBe(TOOK);
+    expect(mainHeld(historyOf({ ...stale, far: 'no sha at all', has: MAIN, names: { no: TIP } }))).toBe(TOOK);
     // A git that answers none of the new questions gives the base it was handed.
     expect(heldOn(gitOf(MID, NEW), REF, MID)).toBe(MID);
   }, PACK_MS);
