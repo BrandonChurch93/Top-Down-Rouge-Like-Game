@@ -209,10 +209,14 @@ describe('the Armoury: the detail of an entry not yet met is its dark form (O326
     const misses: string[] = [];
     for (const { file, elements, where } of shown(true)) {
       expect(wordFaults(elements), where).toEqual([]);
+      // ROW O4098: the words judged are counted on each file, so that the fit is not asked of nothing.
+      let judged = 0;
       for (const el of detailOf(elements)) {
         if (el.text_key === undefined && el.name_id === undefined) continue;
+        judged += 1;
         if (!judge(el, file, said(el)).fits) misses.push(`${where} | ${el.name}`);
       }
+      expect(judged, where).toBeGreaterThan(0);
     }
     expect(misses).toEqual([]);
   });
@@ -229,6 +233,8 @@ describe('the Armoury: the detail of an entry not yet met is its dark form (O326
 
   it('GUARD: an entry met is shown as before: named, with its own words (green before the cure too)', () => {
     const met = entries().find((id) => isMet(none(), id) && recipesOf(id).length > 0 && relicOf(id) !== '' && evolvedOf(id) !== '')!;
+    // ROW O4098: the files the loop walks are counted, so that the entry met is not asked of nothing.
+    expect(filesOf(met).length, met).toBeGreaterThan(0);
     for (const file of filesOf(met)) {
       const elements = structuredClone(file.elements);
       show(elements, none(met));
