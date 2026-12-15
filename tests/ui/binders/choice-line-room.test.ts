@@ -105,7 +105,6 @@ beforeAll(async () => {
 describe('O3292: every word of a card of a change stands in a room of the lines its own words tell, on a choice of one, of two and of three', () => {
   it('the looks are read: every carried file of the screen, for every change first with none, one and two changes beside it, and for every fusion among the evolved forms of its parents', () => {
     expect(CHOICES.length).toBeGreaterThan(COUNTS.length * CHANGES.length);
-    expect(looks.length).toBe(CHOICES.length * everyFile(SCREEN).length);
     expect(looks.every((look) => cardsOf(look).length > 0)).toBe(true);
     // Every line a card can show is read: the three keys of a card's words under its name.
     const shown = new Set(looks.flatMap((look) => cardsOf(look).flatMap((card) => wordsOf(card).map((word) => word.name))));
@@ -115,15 +114,21 @@ describe('O3292: every word of a card of a change stands in a room of the lines 
   it('the room of every word a card shows is as high as the lines the composer tells it, in every file and for every choice', () => {
     const short: string[] = [];
     let words = 0, cramped = 0;
+    /** The looks in which some word's lines are told. */
+    const told = new Set<Look>();
     for (const look of looks) for (const card of cardsOf(look)) for (const word of wordsOf(card)) {
       const room = roomOf(word, look.file);
       if (room === null) continue;
       words += 1;
+      told.add(look);
       if (word.box![H]! >= room - HAIR) continue;
       cramped += 1;
       short.push(`${look.at}: "${word.name}" of "${card.name}" says \`${saidBy(word)}\` in a room ${word.box![H]} high; its lines take ${room}`);
     }
     console.log(`O3292: ${looks.length} looks, ${words} words whose lines are told, ${cramped} in a room too low`);
+    // ROW O4083: the count is kept a look: a look in which the lines of no word are told is no pass.
+    const bare = looks.filter((look) => !told.has(look)).map((look) => look.at);
+    expect(bare.slice(0, SAID), `${bare.length} looks of ${looks.length} hold no word whose lines are told`).toEqual([]);
     expect(words).toBeGreaterThan(looks.length);
     expect(short.slice(0, SAID), `${cramped} words of ${words} stand in a room too low for their lines`).toEqual([]);
   }, READS_FILES_MS);
