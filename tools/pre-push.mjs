@@ -84,6 +84,18 @@ export const PRE_PUSH = {
   guards: 'tests/tools/guards.list.ts',
   guardsName: 'the guards',
   /**
+   * The runner's own word that turns its cache of modules off. Without it every runner this step starts
+   * writes into a folder under node_modules, whatever word the caller's own runner was given (row O3622,
+   * asked as a row by K1 on Dec 13, 2026, as the keeper's file of Dec 15, 2026 holds it: "hand the word on
+   * to the runners they start").
+   * PICK (work/OWED.md, row O3622: the row names no way of handing it on): the step gives the word to every
+   * runner it starts and does not ask whether its caller had it. The word rides in the line (`args`) and
+   * not in the line as said (`words`): that one stays the lead's line of Dec 6, 2026, and the name a
+   * folder's verdict is said by. The other reading, the word only where the caller gives it, is this field
+   * and its one use in commandOf taken out.
+   */
+  noCache: '--fsModuleCache=false',
+  /**
    * The most a guard rides, in milliseconds: the lead's ruling of Dec 6, 2026, 6:34 PM MT, "a guard over 60 s
    * is named as no guard". A working value of this tool; no number of the game.
    */
@@ -140,7 +152,8 @@ export function asMarkedOf(reportPath, root) {
  * The line the step rides: the runner of the tests over one folder, niced, with its own print and a report
  * by name written to `reportPath`. `words` is the line as a builder would type it. Where `files` are given
  * (the guards) the run is over those files and `folder` is only the name the run is said by. Where `left`
- * are given the run is without those files, each by the runner's own word `--exclude`.
+ * are given the run is without those files, each by the runner's own word `--exclude`. Every line bears
+ * PRE_PUSH.noCache behind what it rides over; `words` does not say it.
  * @param {string} folder @param {string} reportPath @param {string[]} [files] @param {string[]} [left]
  */
 export function commandOf(folder, reportPath, files, left) {
@@ -148,7 +161,7 @@ export function commandOf(folder, reportPath, files, left) {
   const without = (left ?? []).flatMap((file) => ['--exclude', file]);
   return {
     program: 'nice',
-    args: ['npx', 'vitest', 'run', ...over, ...without, '--reporter=default', '--reporter=json', `--outputFile.json=${reportPath}`, `--reporter=${AS_MARKED_REPORTER}`],
+    args: ['npx', 'vitest', 'run', ...over, ...without, PRE_PUSH.noCache, '--reporter=default', '--reporter=json', `--outputFile.json=${reportPath}`, `--reporter=${AS_MARKED_REPORTER}`],
     words: `nice npx vitest run ${[...over, ...without].join(' ')}`,
   };
 }
