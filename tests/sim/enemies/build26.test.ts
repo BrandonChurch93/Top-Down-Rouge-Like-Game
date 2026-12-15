@@ -24,7 +24,7 @@ import { GAITS, radians } from '../../../src/sim/enemies/bodies';
 import { charger } from '../../../src/sim/enemies/charger';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { handOf } from '../../../src/sim/enemies/hands';
-import { bodyDef, bodyId, enemies, gaitSpeed, hostOf, planNumber } from '../../../src/sim/enemies/index';
+import { bodyDef, bodyId, enemies, gaitSpeed, hostOf } from '../../../src/sim/enemies/index';
 import { has, num } from '../../../src/sim/enemies/reads';
 import { cardOf, hazardsOf, makeBed, nearOf, toItsSide } from './driver';
 import type { Bed } from './driver';
@@ -220,7 +220,7 @@ describe('BUILD-26 point 3: a body that is no elite is planted in its tell, and 
       const bed = makeBed();
       const { state, ctx } = bed;
       const e = name === HOUND ? hound(bed, 'regular') : stand(bed, name, 'regular', { x: state.rider.pos.x + nearOf(cardOf(heading.split(',')[0]!)), y: state.rider.pos.y });
-      const own = e.hpClass === 'Heavy' ? planNumber('heavy_regular_push_share') : 1;
+      const own = e.hpClass === 'Heavy' ? proseNumber('heavy_regular_push_share') : 1;
       expect(own).toBeGreaterThan(0);
       expect(shareOf(bed, e), `${heading}: before the tell`).toBe(own);
       expect(until(bed, e, 'tell')).toBe(true);
@@ -360,7 +360,7 @@ describe('BUILD-26 point 4: a rally\'s cap on the push of the bodies it links', 
       const far = state.view.w;
       const by = stand(bed, OGRE, 'elite', { x: state.rider.pos.x - far, y: state.rider.pos.y });
       const e = stand(bed, name, 'regular', { x: state.rider.pos.x + far, y: state.rider.pos.y });
-      const own = e.hpClass === 'Heavy' ? planNumber('heavy_regular_push_share') : 1;
+      const own = e.hpClass === 'Heavy' ? proseNumber('heavy_regular_push_share') : 1;
       const share = (): number => shareOf(bed, e);
       const end = state.clock.tick + ctx.ticks(settingNumber('arrival_grace_s'));
       expect(share()).toBe(own);
