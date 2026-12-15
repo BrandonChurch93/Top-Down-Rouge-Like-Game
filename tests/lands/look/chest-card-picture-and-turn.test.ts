@@ -22,6 +22,11 @@
 //      height at a time from its top to its end (MEASURED first and red in two files: the war chest's five
 //      cards at the largest Text, three or four of them laid with the list at its top. The list's cut and no
 //      fault; the clause was mine and wrong, and is the travel now).
+//      THE ROWS' OWN PLACES (row O3959): that count takes every picture of the item in the file, and a file
+//      that pictures the item outside its reward rows too would make up a row's picture lost. So the file is
+//      bound again with another item on every row: what is still told of the first item's file is of no row,
+//      and the rest, the rows' own places, are no fewer than the rows on show. Which files tell the item of
+//      their turn outside the rows is printed and not held.
 //   3. THE TURN (287): in the carried files that turn a card (an element with a `rotate` that holds a picture
 //      and other parts), composed over a ride as carried: for each angle the file gives, as many of the
 //      card's frames and as many of the items' pictures are told that turn as the file has cards of it, and
@@ -168,6 +173,8 @@ describe(`the picture and the turn of a chest's card (the look sample's lines ${
     expect(chestOf(sim.state)?.stage).toBe('summary');
     expect(CARDS.length).toBeGreaterThan(NONE);
     const faults: string[] = [];
+    const lost: string[] = [];
+    const outside: string[] = [];
     const scales = new Map<string, number[]>(FAMILIES.map((family) => [family, []]));
     let shown = NONE;
     let travelled = NONE;
@@ -181,6 +188,11 @@ describe(`the picture and the turn of a chest's card (the look sample's lines ${
         if (k !== n % all.length) continue;
         const told = toldOver(c.file, elements, itemAddress(pay.item));
         if (told.met < arts.length) faults.push(`${c.name}: ${arts.length} rows on show hold ${pay.item}, and the painter is told its file at ${told.met} places over the travel of ${told.stops}`);
+        // The rows' own places: what is told of this item's file while every row holds another item is of no row.
+        const other = all[(k + FIRST) % all.length]!;
+        const beside = toldOver(c.file, boundWith(c.file, sim, other.item, other.rank).elements, itemAddress(pay.item)).met;
+        if (beside > NONE) outside.push(`${c.name} (${pay.item}, ${beside})`);
+        if (told.met - beside < arts.length) lost.push(`${c.name}: ${arts.length} rows on show hold ${pay.item}, and the painter is told its file at ${told.met - beside} places of the rows' own (${told.met} in all, ${beside} of them told still while the rows hold ${other.item})`);
         if (told.stops > 1) { travelled += 1; if (told.atTop.length < arts.length) cutAtTop += 1; }
         const cut = PACKED.get(itemAddress(pay.item))!;
         for (const item of told.atTop) scales.get(c.family)!.push(Math.min(item.rect.width / cut.width, item.rect.height / cut.height));
@@ -190,6 +202,9 @@ describe(`the picture and the turn of a chest's card (the look sample's lines ${
     expect(shown).toBeGreaterThan(NONE);
     expect(travelled, 'a list of the chest goes over its window, so the travel is taken').toBeGreaterThan(NONE);
     expect(faults).toEqual([]);
+    console.log(`THE LOOK SAMPLE, ${PICTURE_LINE}, MEASURED (row O3959): ${outside.length} of the ${CARDS.length} files tell the file of the item of their turn at places that are of no reward row (the file, the item, the places): ${outside.length > NONE ? outside.join('; ') : 'none'}`);
+    expect(all.length, 'another item to bind the rows with').toBeGreaterThan(FIRST);
+    expect(lost).toEqual([]);
   }, WALK_MS);
 
   it(`${TURN_LINE}, the turn: in the carried files that turn a card, composed over a ride, as many frames and as many items' pictures are told each angle as the file has cards of it, and none is told an angle the file does not give`, () => {
