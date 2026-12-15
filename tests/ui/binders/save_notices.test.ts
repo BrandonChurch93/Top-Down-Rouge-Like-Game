@@ -111,6 +111,9 @@ describe('the notices\' reducer', () => {
   });
 
   it('each offer is a deed of the save or a screen that has a binder; an offer of another trouble is none of this one\'s', () => {
+    // ROW O4174 (the keeper's; sweep sheet 047, a wanting guard): the loops below walk the offers of every trouble
+    // as one set; were that set empty they would walk nothing and this case would ask nothing.
+    expect(offered.size, 'the troubles offer something').toBeGreaterThan(0);
     for (const trouble of TROUBLES) {
       for (const ground of GROUNDS) {
         for (const offer of offered) {
