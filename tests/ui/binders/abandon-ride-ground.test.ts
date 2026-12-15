@@ -89,7 +89,11 @@ describe('behind ABANDON AND RIDE? the Loadout is the ride asked for (game-plan/
   it('2. the land line says the land and the level of the ride asked, not the open one', () => {
     for (const { file } of files) {
       const { ride, land, level } = asked(file.elements);
-      for (const el of byKey(laid(file.elements, ride), LAND_LINE)) expect(said(el)).toBe(words(LAND_LINE, { land, level }));
+      const lines = byKey(laid(file.elements, ride), LAND_LINE);
+      // ROW O4077: the laid copy holds as many land lines as the file as carried (clause 1 holds that the file
+      // holds one or more): a laying that drops the line's key does not pass the loop below on nothing.
+      expect(lines.length).toBe(byKey(file.elements, LAND_LINE).length);
+      for (const el of lines) expect(said(el)).toBe(words(LAND_LINE, { land, level }));
     }
   });
 
