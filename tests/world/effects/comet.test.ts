@@ -289,7 +289,7 @@ describe('the comet', () => {
   it('SHEDS SPARKS: the pick\'s count of small discs of the cut\'s own two colours behind the ball, between its circle and outside it, none larger than the pick\'s share of the ball, each smaller and fainter the farther behind, moved by the tick alone', () => {
     for (const [what, it, now] of every) {
       const l = lay(it, now), reach = Math.hypot(it.x - KNIGHT.x, it.y - KNIGHT.y), at = about(it.x, it.y);
-      expect(l.parts.length, what).toBeLessThanOrEqual(COMET.sparks);
+      expect(l.parts.length, what).toBe(COMET.sparks);
       expect(l.parts.length, what).toBeGreaterThan(0);
       for (const p of l.parts) {
         expect(p.shape, what).toBe('disc');
