@@ -133,8 +133,9 @@ describe('the road after a lord\'s Victory', () => {
     expect(end.mountAwardedId).toBeUndefined();
     const draft = structuredClone(saves.account()) as Parameters<NonNullable<typeof end.also>>[0];
     draft.pending = [];
+    draft.unlocks.mounts = [];
     end.also!(draft, Object.values(saves.account().receipts)[0]!);
     expect(draft.pending).toEqual([]);
-    expect(draft.unlocks.mounts).toEqual(saves.account().unlocks.mounts);
+    expect(draft.unlocks.mounts).toEqual([]);
   }, RIDE_MS);
 });
