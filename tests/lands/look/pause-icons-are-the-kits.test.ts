@@ -56,6 +56,10 @@
 //      window): none of the four is, in any place.
 // What is NOT held: the look. The register's status of each (printed) is the kit's and the lead's; no painted
 // look is called finished before Brandon approves the sample (addendum 052).
+// SINCE (row O3973, the sample mapper's own FIND 9; Dec 15, 2026): the walk takes up only the files that name one
+// of the four icons, and the clauses of pause.145 and restart_confirm.93 read the walked files alone: a file that
+// lost its last icon was passed by unseen. A last clause asks now that every carried Pause file of every window
+// and every confirm of the upright phone is among the walked files.
 //
 // No number of the game is typed: sizes, boxes and windows are read by name. No file of the kit's or of src is
 // touched by this file.
@@ -227,6 +231,10 @@ describe(`the look sample, ${LINES}: the icons of the Pause are the kit's own pi
   const fix = (n: number, places = 3): string => n.toFixed(places);
   const span = (ns: number[], places = 3): string => { const [lo, hi] = [Math.min(...ns), Math.max(...ns)]; return fix(lo, places) === fix(hi, places) ? fix(lo, places) : `${fix(lo, places)} to ${fix(hi, places)}`; };
   const filesOf = (read: Walk, screen: string, family: Family): Held[] => read.files.filter((h) => h.screen === screen && h.file.shape === family);
+  /** Row O3973: the carried files of a screen's folder (of one window, where one is named) that the walk did not take up, a line a file. */
+  const passedBy = (read: Walk, screen: string, family?: Family): string[] => layoutsOf(screen)
+    .filter((h) => (family === undefined || h.file.shape === family) && !read.files.some((w) => w.screen === h.screen && w.name === h.name))
+    .map((h) => `${screen}/${h.name}: is not walked (it names none of the four icons)`);
   const laidIn = (read: Walk, held: Held, icon: string, ride = true): number => read.places.filter((p) => p.screen === held.screen && p.file === held.name && p.icon === icon && p.ride === ride).length;
   /** Every element of a file, the children with them. */
   const elementsOf = (file: LayoutFile): LayoutElement[] => {
@@ -390,6 +398,14 @@ describe(`the look sample, ${LINES}: the icons of the Pause are the kit's own pi
     const files = filesOf(read, CONFIRM, UPRIGHT);
     expect(files.length).toBeGreaterThan(0);
     expect(files.filter((held) => laidIn(read, held, RESTART) === 0).map((held) => held.name)).toEqual([]);
+  }, WALK_MS);
+
+  it('the walk passes no file by (row O3973): every carried Pause file of every window and every confirm of the upright phone is among the walked files, so that neither pause.145 nor restart_confirm.93 is content beside a file that names no icon', () => {
+    const read = walked();
+    // The premise of the ask below: both folders carry such files at all.
+    expect(Math.min(layoutsOf(PAUSE).length, layoutsOf(CONFIRM).filter((h) => h.file.shape === UPRIGHT).length)).toBeGreaterThan(0);
+    // THE ASK (row O3973): no file the two lines speak of is passed by.
+    expect([...passedBy(read, PAUSE), ...passedBy(read, CONFIRM, UPRIGHT)]).toEqual([]);
   }, WALK_MS);
 
   it('settings.174, on the app\'s own road (a ride, Pause, the Settings, every tab): which tabs lay the HUD\'s lord mark under the dim is printed, and the HUD is laid by a tab composed for a paused run alone', () => {
