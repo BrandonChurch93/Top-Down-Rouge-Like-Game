@@ -88,6 +88,7 @@ describe('the ride\'s lesson on a family whose own file shows another device\'s 
       const ours = at(BUILT, built('controller'), family, size) !== null;
       if (theirs === ours) faults.push(`${RIDE_MOMENTS.controller} ${family}${size}: ${theirs ? 'laid by both' : 'no file'}`);
     }
+    expect(plan, 'the names of the planning\'s files of the lesson, read from the commit on hand (none: no family was walked)').not.toBeNull();
     expect(BUILT.filter((f) => f.moment === built('controller')).length).toBeGreaterThan([].length);
     expect(faults).toEqual([]);
   }, G2_READS_FILES_MS);
