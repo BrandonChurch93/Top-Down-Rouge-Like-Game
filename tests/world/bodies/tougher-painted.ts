@@ -11,6 +11,13 @@
 // level's list names for the tougher tier). The plan's two gates (game-plan/ENEMIES-rosters.md, `Tougher tier from
 // level 6`) are measured by make.py with the plan's own tool into gates.json; what is held here is that record
 // against the files as they lie, the takes against what asked them, and no count or size of the game is typed.
+// THE MOVE (the bodies builder, a WORKING PICK read by floor reader 2, Dec 14, 2026, 11:04:43 AM and 11:08:07 AM MT,
+// on the lead's bod303a (3)): ONE FILE A BODY. This text is the READER of those cases and no test file: it holds the
+// two blocks as they stood in tests/world/bodies/tougher-painted.test.ts, word for word, each taking the list of
+// bodies as its one word. "The list REGULARS below" of l.4 is that word: it is typed once, in
+// tests/world/bodies/tougher-painted-controls.test.ts; and "this file" of l.4 is the body's own file under
+// tests/world/bodies/tougher-painted/, which names that body alone. So a part with a red key brings its own red
+// file and no other part's (the lead's bod297a (1)).
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -26,7 +33,6 @@ const LIMIT_MS = 120_000;
 vi.setConfig({ testTimeout: LIMIT_MS });
 
 const ROOT = join(__dirname, '..', '..', '..');
-const REGULARS = ['body-la1-boar-raider', 'body-la1-camp-looter', 'body-la1-ogre-knight', 'body-la1-siege-sapper'] as const;
 /** The picture tool's models a take may name (the lead's word: every take names its model, never the default choice). */
 const MODELS = ['gpt_image_2_6_flare', 'gpt_image_2_6_sunburst', 'nano_banana_2_1', 'nano_banana_pro'];
 /** A pixel counts as paint above this alpha: make.py's own line (`paint`), a unit of the picture, not of the game. */
@@ -132,6 +138,8 @@ const unfitted = (sheet: string, sizes: Record<string, number>, gone: Map<string
   return Math.abs(mid - 1) <= FIT_WITHIN ? [] : [`${sheet}: the keys its fit is taken from (${from.join(', ')}) stand at ${mid.toFixed(3)} of the regular's size, not at one`];
 };
 
+/** The cases of a painted tougher form, for each body of the list given. */
+export const tougherFormsOf = (REGULARS: readonly string[]): void => {
 describe.each(REGULARS)('%s: its tougher form', (regular) => {
   const plain = join('assets-src', regular);
   const dir = `${plain}-tougher`;
@@ -319,7 +327,10 @@ describe.each(REGULARS)('%s: its tougher form', (regular) => {
     expect(faults).toEqual([]);
   });
 });
+};
 
+/** The cases of the keys on which no body stands, over the list given. */
+export const noBodyControlsOf = (REGULARS: readonly string[]): void => {
 describe('the keys on which no body stands are told by the game\'s own word alone (the lead, bod298a (3))', () => {
   const lookOf = (regular: string): Look => json<Part>(join('assets-src', regular, 'part.json')).looks[0]!;
   /** A MADE record of gates in which every key lies under a made line: no file's, no measure of the game. */
@@ -393,3 +404,4 @@ describe('the keys on which no body stands are told by the game\'s own word alon
     expect(counts.some((n) => n === 0)).toBe(true);
   });
 });
+};
