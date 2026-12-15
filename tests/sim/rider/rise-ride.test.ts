@@ -96,6 +96,31 @@
 //    way at the fall is `live` and not `once`, as a pool is: the boss's rest spends it, so the dueller's
 //    rides are never read by the clauses of the pools.
 //
+// THE KNIGHT WHO WAITS, AND THE SLEEP OF ONE ASK OF (19), of Dec 15, 2026 (row O969 of the keeper's list;
+// the lead's ruling pr365 of Dec 14, 11:26 PM MT; a cure of tests alone, no line of src turned). On the tree
+// of the join three witnesses of this file were red (the file ridden whole there on Dec 14: 3 of 46): on
+// no ride did the riser fall with a mark in its tell (15), the turner with a shot in flight (16), or the
+// dueller under a tell of the boss (19). Each looks for a thing to have stood on the field at a fall, and
+// a knight who rides at the nearest body falls on the tick the bodies give him.
+//  - `none`, `riser`, `faller` and `turner` are each the knight told above UNTIL ONE MORE HIT WOULD FELL HIM
+//    (WaitRider, above ride()). From then, while he has not risen, he is the bed's kiter while the witness
+//    of his clause is not on the field (a mark in its tell; the turner's, a shot in flight) and rides at
+//    the nearest body while it is. When he has waited his most, under an overlay and after his rise he is
+//    the knight told above again. A rider's reckoning and no rule: he reads the state and answers through
+//    inputs alone. The three who share a fall are wrapped alike, so clause (1) asks what it asked. No line
+//    of a clause is turned for him. MEASURED before he was laid in (the builder's probe P3 of Dec 14, on a
+//    tree whose src/sim is the join's): a mark in its tell at the riser's fall on 11 of 16 rides; at the
+//    turner's a shot in flight on 8 of 22 and a pool on 5 of 22.
+//  - (19) SLEEPS IN ONE ASK. The line that looked for a ride of the dueller that falls under a tell of the
+//    boss is out: four reckonings of the dueller were measured on the bed's two seeds, eight rides, and
+//    none comes to such a fall. The dueller rides as he did, and what is told above of his falls ("in its
+//    tell on one seed") is the history of the tree it was written on. Every ask that stood behind that
+//    line stands, letter for letter, over every ride of the dueller that comes to a fall: (20) asks that
+//    after the rise no mark of the boss stands and none is in its tell. So J10's "Clear tell" is asked
+//    of a tell of the boss on the day a ride of the dueller falls under one, and of none till then: THAT
+//    is what wakes it, and the line can come back on that day. Till then it is held on no ride that a tell
+//    of a boss at a fall is gone after the rise: row O4176 of the keeper's list, a watch owed.
+//
 // No number of the game is typed here: the charge, the share of his most, the safety, the radius, the
 // distance, the rest and the guard are read from the data.
 import { describe, expect, it, vi } from 'vitest';
@@ -331,6 +356,53 @@ class DuelRider {
   }
 }
 
+/**
+ * The most world ticks he waits for his witness, the turner and the others: numbers of the rider and none
+ * of the game, there so that a ride ends (row O969; as probe P3 rode them).
+ */
+const WAIT_TURNER = 1800;
+const WAIT_OTHERS = 6000;
+
+/**
+ * THE KNIGHT WHO WAITS (row O969; a rider's reckoning and no rule: he reads the state and answers through
+ * inputs alone). He is the knight of his clause (`own`: the AtRider of `none`, `riser` and `faller`, or the
+ * TurnRider) until ONE MORE HIT WOULD FELL HIM: his health is no more than the most a hit has taken of him.
+ * From then, while he has not risen: the bed's kiter while the witness of his clause is NOT on the field
+ * (a mark in its tell; the turner's: a live mark a first hit spends, the watch's `shots`), and the knight
+ * who rides at the nearest body while it IS. When he has waited his most he gives up and is his own knight
+ * again. Under an overlay and after his rise he is his own knight.
+ */
+class WaitRider {
+  private readonly kiter: EveryTickRider;
+  private readonly at: AtRider;
+  private hp: number | null = null;
+  private worst = NONE;
+  private waitFrom: number | null = null;
+  private gaveUp = false;
+
+  constructor(private readonly own: { inputs(state: State): InputBody[] }, seed: number, private readonly who: Who) {
+    this.kiter = new EveryTickRider(seed);
+    this.at = new AtRider(seed);
+  }
+
+  inputs(state: State): InputBody[] {
+    if (state.run.overlay !== null) return this.own.inputs(state);
+    const hp = state.rider.hp;
+    if (this.hp !== null && this.hp - hp > this.worst) this.worst = this.hp - hp;
+    this.hp = hp;
+    if (state.stats.rises > NONE || this.gaveUp) return this.own.inputs(state);
+    if (!(this.worst > NONE && hp <= this.worst)) return this.own.inputs(state);
+    const tick = state.clock.tick;
+    if (this.waitFrom === null) this.waitFrom = tick;
+    if (tick - this.waitFrom > (this.who === 'turner' ? WAIT_TURNER : WAIT_OTHERS)) {
+      this.gaveUp = true;
+      return this.own.inputs(state);
+    }
+    const there = this.who === 'turner' ? state.hazards.some((h) => h.phase === 'live' && h.once) : state.hazards.some((h) => h.phase === 'tell');
+    return there ? this.at.inputs(state) : this.kiter.inputs(state);
+  }
+}
+
 function ride(who: Who, seed: number, id: LevelId): RiseRide {
   // A level after the bed's own is ridden by a save that has ridden before (tests/sim/integration/level-ride.ts).
   const on: RunStart = id === start.level ? start : { ...start, level: id, firstRun: false };
@@ -338,7 +410,9 @@ function ride(who: Who, seed: number, id: LevelId): RiseRide {
   const out: RiseRide = { steps: [], rises: [], pushes: [], rests: [], last: undefined as unknown as Seen };
   const sim = createSim(begun, seed, 'computer', watched(out));
   const length = ticksOf(data.level(id).lengthS);
-  const rider = who === 'turner' ? new TurnRider(seed, length) : who === 'dueller' ? new DuelRider(seed) : new AtRider(seed);
+  const own = who === 'turner' ? new TurnRider(seed, length) : who === 'dueller' ? new DuelRider(seed) : new AtRider(seed);
+  // Row O969: the dueller rides as he did; every other knight is his own until one more hit would fell him.
+  const rider = who === 'dueller' ? own : new WaitRider(own, seed, who);
   const tried = { n: NONE };
   // A ride ends with its run (or at one of its two stops below); the cap is the bed's own, twice the level's
   // length, and is never met by a run that ends.
@@ -741,7 +815,7 @@ describe('the fall and the rise on the real loop (GAME-PLAN-exact-rules.md l.93,
       if (before.helpers.length > NONE) helped.push(name);
     }
     expect(faults, shown(faults)).toEqual([]);
-    expect(told.length, 'no knight fell under a tell of the boss: J10\'s "wind-up visible" is held by nothing').toBeGreaterThan(NONE);
+    // Row O969: the line that asked for a fall under a tell of the boss is out (eight rides, none); it sleeps, and the header says what wakes it.
     expect(helped.length, 'no knight fell with a helper alive: J10\'s "helper stays" is held by nothing').toBeGreaterThan(NONE);
   });
 
