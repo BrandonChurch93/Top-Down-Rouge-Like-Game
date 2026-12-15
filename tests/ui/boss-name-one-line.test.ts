@@ -39,6 +39,8 @@ const tailed = new Set<string>();
 const tailless = new Set<string>();
 /** Every name with no tail: the rows of its plate's lit flat face over its capitals and under them. */
 const plain: { file: string; text: string; over: number; under: number }[] = [];
+/** Every shown word of one line on a name plate that bears no mark for its capitals: the lines here do not judge it, so the first clause asks that there is none. */
+const unmarked: string[] = [];
 
 beforeAll(async () => {
   await ready();
@@ -50,10 +52,11 @@ beforeAll(async () => {
       const file = JSON.parse(text) as LayoutFile;
       const items = composed(file);
       items.forEach((word, n) => {
-        if (word.kind !== 'text' || word.alpha <= 0 || word.lines !== 1 || word.caps !== true) return;
+        if (word.kind !== 'text' || word.alpha <= 0 || word.lines !== 1) return;
         const mid = { x: word.rect.x + word.rect.width / HALF, y: word.rect.y + word.rect.height / HALF };
         const plate = items.slice(0, n).reverse().find((it) => it.kind !== 'text' && it.piece !== undefined && mid.x >= it.rect.x && mid.x <= it.rect.x + it.rect.width && mid.y >= it.rect.y && mid.y <= it.rect.y + it.rect.height);
         if (plate === undefined || plate.kind === 'text' || !NAME_PLATES.includes(plate.piece!.part)) return;
+        if (word.caps !== true) { unmarked.push(`${screen}/${name} ${word.text}`); return; }
         const size = word.sizePx * (word.fit ?? 1);
         const base = Math.round(mid.y + capsOf(size, word.weight)! / HALF) - (word.lift ?? 0);
         const tail = tailOf(word.text, size, word.weight) !== null;
@@ -73,7 +76,8 @@ beforeAll(async () => {
 }, NAME_MS);
 
 describe('the boss\'s name stands on one line of its plate on every screen that draws it', () => {
-  it('more than one screen draws the plate, and on a plate of one height names of one size stand on ONE line, those with a tail and those with none alike', () => {
+  it('no shown word of one line on the plate stands without the mark for its capitals, more than one screen draws the plate, and in one window on a plate of one height names of one size and one weight stand on ONE line, those with a tail and those with none alike', () => {
+    expect(unmarked).toEqual([]);
     expect(new Set([...lines.values()].flatMap((of) => [...of.values()].flatMap((screens) => [...screens]))).size).toBeGreaterThan(1);
     const both = [...lines.keys()].filter((key) => tailed.has(key) && tailless.has(key));
     console.log(`boss-name-one-line: plates as laid (window, height, size): ${lines.size}; of them with a name with a tail and a name with none: ${both.length}`);
@@ -82,7 +86,7 @@ describe('the boss\'s name stands on one line of its plate on every screen that 
   }, NAME_MS);
 
   // MOVED by the same ruling (my own clause; it said: "a name with no tail stands in the middle of the lit flat face: its capitals' middle within a pixel of the face's").
-  it('a name with no tail stands on the plate\'s one line: its capitals\' middle never under the middle of the lit flat face and no more than 2.5 rows over it', () => {
+  it('a name with no tail stands on the plate\'s one line: its capitals\' middle no more than half a pixel under the middle of the lit flat face and no more than the ruling\'s bound over it, and its capitals begin inside the face', () => {
     expect(plain.length).toBeGreaterThan(0);
     const high = (p: { over: number; under: number }): number => (p.under - p.over) / HALF;
     console.log(`boss-name-one-line: ${plain.length} names with no tail; the capitals' middle from the face's ${Math.min(...plain.map(high)).toFixed(2)} to ${Math.max(...plain.map(high)).toFixed(2)} px (more than 0: the capitals stand higher)`);
