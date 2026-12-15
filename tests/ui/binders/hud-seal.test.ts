@@ -91,6 +91,8 @@ describe('the level\'s seal under a hand', () => {
       const stars = made.filter((item) => item.piece!.part === part);
       const seal = made.find((item) => item.piece!.part === named(of.file.elements, SEAL)[0]!.part);
       expect([of.name, stars.length, seal !== undefined && stars[0] !== undefined && laps(stars[0].rect, seal.rect)]).toEqual([of.name, named(hudOf(of)!.file.elements, STAR).length, true]);
+      // Over the seal, by the order painted: the star's piece comes after the seal's in the composed items, which the painter lays in their order (src/ui/paint.ts).
+      expect([of.name, seal !== undefined && stars[0] !== undefined && made.indexOf(stars[0]) > made.indexOf(seal)]).toEqual([of.name, true]);
     }
   }, G2_READS_FILES_MS);
 });
