@@ -9,7 +9,8 @@
 // cut by the measures of kit_parts_measured.json), the game's typefaces (src/data/ui/styles.json,
 // fonts) and the game's own words for its controls (src/data/text.json).
 //
-//   npm run review                 builds the page and takes its two stills (390x844, 1920x1080)
+//   npm run review                 builds the page and takes its two stills (the config's upright phone and
+//                                  its wide screen, each opened by points at the device's own scale)
 //   npm run review -- --no-stills  builds the page only
 //
 // It needs references/kit/parts/ and references/approved/ in the clone (review/README.md). In a
@@ -23,9 +24,11 @@ import { launch, record, serveDist } from './browser.mjs';
 import { imageSize, walk } from './hostcheck.mjs';
 import { section } from './status-lib.mjs';
 import { openScaler } from './status-pictures.mjs';
+import { windowsAsked } from './lib/game-page.mjs';
+import { frameWindow } from './playproof.mjs';
 import {
-  KIT_MEASURES, KIT_PARTS, SECTION_ORDER, fillTemplate, filmsSection, fitBox, foldersNotHeld, fontCss, href, kitRule, markdownTable, navHtml, neededFolders,
-  picturesOfUnit, playSection, refusal, reviewStates, reviewsSection, ridersSection, sectionsHtml, sliceOf, slug, standInsSection, statusSection, unitsSection, viewOfFile, withoutAddresses,
+  KIT_MEASURES, KIT_PARTS, SECTION_ORDER, STILL_WINDOWS, fillTemplate, filmsSection, fitBox, foldersNotHeld, fontCss, href, kitRule, markdownTable, navHtml, neededFolders,
+  picturesOfUnit, playSection, refusal, reviewStates, reviewsSection, ridersSection, sectionsHtml, sliceOf, slug, standInsSection, statusSection, stillWindows, unitsSection, viewOfFile, withoutAddresses,
 } from './review-lib.mjs';
 
 const say = (s) => console.log(`review: ${s}`);
@@ -276,14 +279,15 @@ async function main() {
   for (const f of fonts) say(`typeface ${f.family}: ${f.present ? `${f.href} (${f.bytes} bytes, from ${f.from})` : 'NOT FOUND, the page falls back to a serif stack and says so'}`);
   for (const n of notes) say(`note: ${n}`);
 
-  // The two stills that prove the page on a phone held upright and on a wide screen.
+  // The two stills that prove the page on a phone held upright and on a wide screen: the game's own two
+  // windows, each opened by points at the device's own scale (row O3655, stillWindows of tools/review-lib.mjs).
   const stills = [];
   let stillsBrowser = null;
   if (!a['no-stills']) {
     const { browser, version } = await launch();
     const server = await serveDist(site);
-    for (const [w, h] of [[390, 844], [1920, 1080]]) {
-      const context = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, colorScheme: 'dark' });
+    for (const still of stillWindows(windowsAsked(STILL_WINDOWS), frameWindow)) {
+      const context = await browser.newContext({ viewport: still.viewport, deviceScaleFactor: still.deviceScaleFactor, colorScheme: 'dark' });
       const outside = [];
       await context.route('**/*', (route) => (route.request().url().startsWith(server.url) ? route.continue() : (outside.push(route.request().url()), route.abort())));
       const p = await context.newPage();
@@ -305,17 +309,17 @@ async function main() {
         return imgs.filter((i) => i.naturalWidth === 0).map((i) => i.getAttribute('src'));
       });
       failed.push(...broken);
-      const name = `review-${w}x${h}.png`;
+      const name = `${still.name}.png`;
       writeFileSync(join(work, name), await p.screenshot({ type: 'png' }));
       // One more still per section, as the window shows it when its link is followed.
       mkdirSync(join(work, 'sections'), { recursive: true });
       for (const sec of SECTION_ORDER) {
         await p.evaluate((id) => { document.documentElement.style.scrollBehavior = 'auto'; document.getElementById(id).scrollIntoView(); }, sec.id);
-        writeFileSync(join(work, 'sections', `review-${w}x${h}-${sec.id}.jpg`), await p.screenshot({ type: 'jpeg', quality: 80 }));
+        writeFileSync(join(work, 'sections', `${still.name}-${sec.id}.jpg`), await p.screenshot({ type: 'jpeg', quality: 80 }));
       }
-      const fits = read.scrollWidth <= w;
-      stills.push({ name, width: w, height: h, pageHeight: read.height, scrollWidth: read.scrollWidth, fits, facesLoaded: [...new Set(read.faces)], outside, failed, sha256: sha256(readFileSync(join(work, name))) });
-      say(`still ${rel(join(work, name))}: page ${read.scrollWidth} px wide in a window of ${w} (${fits ? 'no sideways scroll' : 'SIDEWAYS SCROLL'}), ${read.height} px tall; typefaces loaded: ${[...new Set(read.faces)].join(', ') || 'none'}; requests refused ${outside.length}; files not found ${failed.length}`);
+      const fits = read.scrollWidth <= still.viewport.width;
+      stills.push({ name, window: still.window, width: still.widthPx, height: still.heightPx, points: still.viewport, deviceScale: still.deviceScaleFactor, pageHeight: read.height, scrollWidth: read.scrollWidth, fits, facesLoaded: [...new Set(read.faces)], outside, failed, sha256: sha256(readFileSync(join(work, name))) });
+      say(`still ${rel(join(work, name))}: page ${read.scrollWidth} points wide in a window of ${still.viewport.width} points at a scale of ${still.deviceScaleFactor} (${fits ? 'no sideways scroll' : 'SIDEWAYS SCROLL'}), ${read.height} points tall; typefaces loaded: ${[...new Set(read.faces)].join(', ') || 'none'}; requests refused ${outside.length}; files not found ${failed.length}`);
       await context.close();
     }
     await server.close();
