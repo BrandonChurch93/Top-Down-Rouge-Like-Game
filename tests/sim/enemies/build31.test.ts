@@ -8,12 +8,12 @@
 //   regular's cone strike takes no push, of every class; its recovery takes the class's own.
 // Every expected number is a card's own measure by its name, a setting or a named number of the data.
 import { describe, expect, it } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
+import { proseNumber, settingNumber } from '../../../src/data/index';
 import { sharedStatus } from '../../../src/sim/contract/index';
 import type { Enemy, State, Vec } from '../../../src/sim/contract/index';
 import { digging, underground } from '../../../src/sim/enemies/burrower';
 import { keysOf } from '../../../src/sim/enemies/hand';
-import { bodyDef, bodyId, enemies, planNumber, warningBudget } from '../../../src/sim/enemies/index';
+import { bodyDef, bodyId, enemies, warningBudget } from '../../../src/sim/enemies/index';
 import { num } from '../../../src/sim/enemies/reads';
 import { mine } from '../director/driver';
 import { cardOf, hazardsOf, makeBed, nearOf, toItsSide } from './driver';
@@ -171,7 +171,7 @@ describe('BUILD-31 item 7 (e): the Burrower asks its place when its travel ends 
     expect(keysOf(e).cds[0]).toBe(at! + bed.ctx.ticks(num(ERUPT, 'digCooldown_s')));
     // It waits out its grace as any arrival: no dig within it, though the rider stands in its band.
     const grace = bed.ctx.ticks(settingNumber('arrival_grace_s'));
-    expect(grace).toBeGreaterThan(0);
+    expect(grace).toBeGreaterThan(1); // the loop below steps grace - 1 times: at one tick it would ask nothing
     keysOf(e).cds[0] = 0;
     for (let i = grace - 1; i > 0; i--) {
       bed.step();
@@ -194,7 +194,7 @@ describe('BUILD-31 item 7 (f): a regular\'s cone strike takes no push; its recov
     const { state, ctx } = bed;
     const e = bed.put(bodyId(bed.data, 'LA1', name), 'regular', { x: state.rider.pos.x + nearOf(cardOf(attack)), y: state.rider.pos.y });
     e.slowMult = 0;
-    const own = e.hpClass === 'Heavy' ? planNumber('heavy_regular_push_share') : 1;
+    const own = e.hpClass === 'Heavy' ? proseNumber('heavy_regular_push_share') : 1;
     expect(own).toBeGreaterThan(0);
     expect(bodyDef(bed.data, e.body, e.form).cards[0]!.kind).toBe('cone');
     expect(until(bed, e, 'strike')).toBe(true);
