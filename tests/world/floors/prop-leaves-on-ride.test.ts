@@ -23,7 +23,8 @@
 //      frames: the bursting one first, whole, then the wreck, never back; the wreck never grows stronger and
 //      ends weaker than it began;
 //   d. after the show it is listed no more;
-//   e. the test bites: every look of a prop that the floors give break frames breaks on this ride.
+//   e. the test bites: every look of a prop that the floors give break frames breaks on this ride, and a whole
+//      show of EACH such look is followed from its first step to its last.
 // NOT HELD HERE, said so: no pixel is drawn; the shade under the break (a shape under Node, where no texture
 // stands) is not read; the picture between two ticks (the list at a share of a tick) is the scene's own test.
 // The ride is made again at the view it was recorded at, read from the ride itself (stored-ride.ts): not
@@ -137,6 +138,15 @@ function stoodWhole(shows: readonly Pick<Show, 'id' | 'look' | 'at' | 'stoodAs'>
   return { broke: shows.length, looked, faults };
 }
 
+/**
+ * Clause e. again, apart from the ride (row O3888 of work/OWED.md): of the shows that were followed whole, each
+ * named by its look, the looks of the things that have none. The ask that stood here counted the whole shows of
+ * ANY look against the count of the looks, so whole shows of one look alone passed it.
+ */
+function looksNotFollowedWhole(whole: readonly string[], things: readonly Thing[]): string[] {
+  return things.filter((t) => !whole.includes(t.look)).map((t) => t.look);
+}
+
 describe('a prop the rules break on a stored ride of land 1\'s first level leaves by the scene\'s show, laid by the floors\' painter (O248)', () => {
   beforeAll(() => {
     for (const p of PACKS) hold(p);
@@ -161,7 +171,8 @@ describe('a prop the rules break on a stored ride of land 1\'s first level leave
     // printed on every ride, both counts (row O3999): how many broke, and of how many clause a. was asked
     console.log(`PROP LEAVES: ${RIDE}: ${stood.broke} props broke; clause a. (whole at the step before) looked at ${stood.looked} of them`);
     const faults: string[] = stood.faults;
-    let followed = 0;
+    /** The look of each show that was followed whole. */
+    const followed: string[] = [];
     for (const s of shows) {
       const who = `prop ${s.id} "${s.look}" broken at tick ${s.at}`;
       const thing = BREAKABLE.find((t) => t.look === s.look);
@@ -201,14 +212,30 @@ describe('a prop the rules break on a stored ride of land 1\'s first level leave
       // leaves the picture in its show, is not: said, not a fault)
       const whole = s.steps.length > 0 && s.steps[s.steps.length - 1]!.tick - s.at >= BROKEN_SHOW_TICKS && s.steps.every((x) => x.listed || x.tick - s.at >= BROKEN_SHOW_TICKS);
       if (!whole) continue;
-      followed++;
+      followed.push(s.look);
       if (bursts === 0) faults.push(`${who}: its bursting picture was never laid`);
       if (wreckAlphas.length === 0) faults.push(`${who}: its wreck was never laid`);
       else if (!(wreckAlphas[wreckAlphas.length - 1]! < wreckAlphas[0]!)) faults.push(`${who}: its wreck does not fade (${wreckAlphas[0]} to ${wreckAlphas[wreckAlphas.length - 1]})`);
     }
     expect(faults).toEqual([]);
-    // e. again: a whole show of each look was followed from its first step to its last
-    expect(followed).toBeGreaterThanOrEqual(BREAKABLE.length);
+    // printed on every ride (row O3888): the whole shows that were followed, by look
+    console.log(`PROP LEAVES: ${RIDE}: whole shows followed, by look: ${BREAKABLE.map((t) => `"${t.look}" ${followed.filter((l) => l === t.look).length}`).join(', ')}`);
+    // e. again: a whole show of EACH look was followed from its first step to its last
+    expect(looksNotFollowedWhole(followed, BREAKABLE), 'the looks of which no whole show was followed').toEqual([]);
+  });
+
+  // THE CONTROL (row O3888 of work/OWED.md; the lead's lb291 (8)): the last expect of the case above counted the
+  // whole shows of ANY look against the count of the looks, so whole shows of ONE look alone passed it, where
+  // clause e. of WHAT IS HELD in the head of this file says EACH look; CURED: looksNotFollowedWhole names every
+  // look that has no whole show. WHO NEEDS IT: that clause e. Made here, of no ride: as many whole shows as there
+  // are looks that break, every one of them of the first look.
+  it('THE CONTROL (row O3888): of whole shows of one look alone, as many as the looks that break, every other look is named and no pass', () => {
+    expect(BREAKABLE.length).toBeGreaterThan(0);
+    const first = BREAKABLE[0]!.look;
+    const others = BREAKABLE.filter((t) => t.look !== first).map((t) => t.look);
+    expect(others.length).toBeGreaterThan(0);
+    const made = BREAKABLE.map(() => first);
+    expect(looksNotFollowedWhole(made, BREAKABLE)).toEqual(others);
   });
 
   // THE CONTROL (row O3999 of work/OWED.md; a find of the floors' builder's own sweep of his tests' teeth, Dec 14,
