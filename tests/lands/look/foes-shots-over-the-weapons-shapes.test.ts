@@ -15,7 +15,7 @@
 // PICK: a shot that can hurt him is every item of the kind `shot` in the scene's list. It rests on the lead's
 // scene227 (i), quoted above, which names no kind of that list. The scene lays one for a hazard of the rules
 // that is a missile (footprint.ts, isShot), an enemy's or a boss's and no other's (src/sim/contract/types.ts,
-// Hazard.owner); his own weapons are items of the kind `shape`. To undo: another kind read at l.136 below.
+// Hazard.owner); his own weapons are items of the kind `shape`. To undo: another kind read at l.139 below.
 //
 // PICK: THE RIDES, since no line of the plan names a ride for a row of the list (to undo: other rides in RIDES):
 // the plan's rider of no upgrades, not kept alive, as new-save-ride.ts beside this file makes him, on the real
@@ -36,6 +36,9 @@
 //   the shot stays over him: no shot is listed before the knight;
 //   the meeting, where the ride is named to meet it: a shot and a shape of his weapons that lies over him
 //     stand in one list, so the first clause is not held by a ride that never laid the two together.
+//   NO TICK LEFT OUT (row O3961), held in the first clause: the walk below finds a list's knight first and
+//     judges nothing of a list that has none, the first clause's shots and shapes neither; so the first
+//     clause holds too that no list read was without him, and "any tick" is then true of it.
 // PRINTED AND NOT JUDGED: every shot the ride's rules laid, by its attack's name and its card's code as the
 // hazard says them and by the role of the body that made it; when first; how often with a shape over it.
 // NOT HELD: anything painted; a picture; an eye; a page or a window of the game (the view is the fixture's
@@ -197,6 +200,8 @@ describe('a foe\'s shot that can hurt the knight is listed after every shape of 
       it('RULE 22: no shape of his weapons is listed after a shot, on any tick of the ride', () => {
         const over = [...met.by].filter(([, s]) => s.shapeOver > NONE).map(([key, s]) => `${key}: ${s.shapeOver} of ${s.listed}`);
         expect(over, 'shots with a shape of his weapons listed after them').toEqual([]);
+        // (row O3961) The walk leaves a list with no knight unjudged: none was read, so no tick is left out.
+        expect(met.noKnight, 'lists read with no knight in them, which the walk leaves unjudged').toBe(NONE);
       }, READ_MS);
 
       it('the shot stays over him: no shot is listed before the knight, and every missile of the rules is listed', () => {
