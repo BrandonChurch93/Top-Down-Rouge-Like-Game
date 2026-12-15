@@ -171,7 +171,10 @@ describe('where a list stands for what a control brings (`Control.bringsTo`): th
     }, READS_FILES_MS);
 
     it(`${family}: (7) a name no element holds, an element of a window that does not move, an element outside every list: no place`, () => {
+      // THREE GUARDS (row O4202): the chip is a control of each screen composed here. Where it is none, the place asked of it is no place whatever the composer does.
+      expect(of(composed(screen(family, `${HEAD} ${HEAD}`).elements, family).made, CHIP), 'the chip is a control where it names no element').toBeDefined();
       expect(placeOf(of(composed(screen(family, `${HEAD} ${HEAD}`).elements, family).made, CHIP)), 'a name no element holds').toBeUndefined();
+      expect(of(composed(screen(family, 'ground').elements, family).made, CHIP), 'the chip is a control where it names an element outside every list').toBeDefined();
       expect(placeOf(of(composed(screen(family, 'ground').elements, family).made, CHIP)), 'an element outside every list').toBeUndefined();
       // The same rows in a window high enough for all of them: nothing moves.
       const { elements, s } = screen(family, HEAD);
@@ -180,6 +183,7 @@ describe('where a list stands for what a control brings (`Control.bringsTo`): th
       list.box = [list.box[0]!, list.box[1]!, list.box[2]!, s.h * PARTS * PARTS];
       const { made } = composed(elements, family);
       expect(made.scrolls.find((sc) => sc.name === LIST), 'the window does not move').toBeUndefined();
+      expect(of(made, CHIP), 'the chip is a control where the window does not move').toBeDefined();
       expect(placeOf(of(made, CHIP)), 'an element of a window that does not move').toBeUndefined();
     }, READS_FILES_MS);
 
