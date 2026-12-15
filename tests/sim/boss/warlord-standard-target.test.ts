@@ -77,8 +77,9 @@ describe('a toppled standard is no target from the toppling hit\'s own tick (LA1
     expect(part.targetable).toBe(true);
   });
 
-  it('while it lies it is no target on any tick, and the tick it stands again it is one, with a full bar', () => {
+  it('while it lies it is no target on any tick; standing again it is none while the loop it fell in lasts, its bar full; with the next loop it is one', () => {
     const { f, part } = planted();
+    const fell = own(f).loop;
     strike(f, part, part.hp);
     expect(own(f).toppled).toBe(true);
     let lay = 0;
@@ -89,9 +90,25 @@ describe('a toppled standard is no target from the toppling hit\'s own tick (LA1
       expect(part.targetable, `lying, ${lay} ticks on`).toBe(false);
       return false;
     }, 'the standard lies no more');
-    expect(lay).toBeGreaterThan(0);
-    until(f, () => own(f).planted && !own(f).toppled && partsOf(f).some((e) => e.id === own(f).standard && e.targetable), 'the standard stands again, a target');
+    // The first look is before any step of the role (helpers.ts, until): a standard that lay through a step of
+    // the role was seen lying more than once.
+    expect(lay, 'it lay through a step of the role').toBeGreaterThan(1);
+    // The tick it lies no more, with no wait: it stands planted, the loop it fell in is not over, its bar is full.
     const again = partsOf(f).find((e) => e.id === own(f).standard)!;
+    expect(own(f).planted, 'planted on the tick it stands again').toBe(true);
+    expect(own(f).loop, 'the loop it fell in, on the tick it stands again').toBe(fell);
+    expect(again.hp, 'a full bar on the tick it stands again').toBe(again.maxHp);
+    // The land's PICK on the card's "Once per loop" (LA1 l.149; src/sim/boss/warlord-la1.ts, `standard`): the
+    // standard that fell in this loop is no target until the next loop. Held from the tick it stands again, that
+    // tick too, to the last tick of that loop.
+    let stood = 0;
+    until(f, () => {
+      if (own(f).loop !== fell) return true;
+      stood += 1;
+      expect(again.targetable, `standing again in the loop it fell in, ${stood} ticks on`).toBe(false);
+      return false;
+    }, 'the next loop begins');
+    // The first tick of the next loop.
     expect(again.hp).toBe(again.maxHp);
     expect(again.targetable).toBe(true);
   });
