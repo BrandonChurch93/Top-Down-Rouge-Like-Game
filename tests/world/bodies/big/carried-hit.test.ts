@@ -88,6 +88,13 @@ describe('the hit\'s white over the standard in the Warchief\'s fist', () => {
     expect(during.numbers[6]).toBe(tint.alpha);
     const after = hitAt + tint.ticks;
     expect(body.poseAt!({ id: 5, open: false, state: 'tell', card: roar.names[2], stateSince: T0, until: T0 + roar.tell.ticks }, after).frame).toBe('roar-tell-3');
+    // every tick of the tint's own time, not its two ends alone (the keeper's row O4008)
+    expect(tint.ticks).toBeGreaterThan(1);
+    for (let t = 1; t < tint.ticks; t += 1) {
+      const at = laid(telling({ flags: FLAG.flash, hitAt }), hitAt + t, { flashing: REDUCED }).filter((c) => c.how === 'shape' && c.frame.startsWith(`${S}/`));
+      expect(at, `tick ${t} from the hit`).toHaveLength(1);
+      expect(at[0]!.numbers[5]).toBe(tint.rgb);
+    }
     expect(laid(telling({ flags: FLAG.flash, hitAt }), after, { flashing: REDUCED }).filter((c) => c.how === 'shape')).toEqual([]);
     expect(laid(telling({ flags: FLAG.flash, hitAt }), hitAt, { flashing: OFF }).filter((c) => c.how === 'shape')).toEqual([]);
   });
