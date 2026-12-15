@@ -160,11 +160,13 @@ describe('the verdict of a word on its container', () => {
     expect(hang).toBeGreaterThan(OVER);
     const made = word('JAB', MIDDLE - BODY / 2, MIDDLE + BODY / 2, hang);
     const things = [piece(PLATE, BOX), { ...made, ink: { ...made.ink, foot: made.ink.ink[3]! } }];
+    // With no hang told for its letters the same look is off: so the line under this one passes by the hang taken, and not by a hang too short to move the line.
+    expect(judge(look(things), register, edges, { ...faces, '700': { ...faces['700']!, hangs: {} } }).rows.map((r: Row) => [r.judged, r.off])).toEqual([[true, true]]);
     expect(judge(look(things), register, edges, faces).rows.map((r: Row) => [r.judged, r.off, r.down])).toEqual([[true, false, 0]]);
   }, LIMIT_MS);
 
   it('a round letter that runs a row or two under the line of its word leaves the line as read', () => {
-    const made = word('RIDE', MIDDLE - BODY / 2, MIDDLE + BODY / 2, OVER);
+    const made = word('DEF', MIDDLE - BODY / 2, MIDDLE + BODY / 2, OVER);
     const things = [piece(PLATE, BOX), { ...made, ink: { ...made.ink, foot: made.ink.ink[3]! } }];
     expect(judge(look(things), register, edges, faces).rows.map((r: Row) => [r.judged, r.off, r.down])).toEqual([[true, false, 0]]);
   }, LIMIT_MS);
@@ -493,6 +495,8 @@ describe('the verdict of a word on a frame the kit names a plate', () => {
   }, LIMIT_MS);
 
   it('a word alone on a frame the kit names no plate, many times as high as its ink, is set aside as before', () => {
+    // The part the search found stands in the register: a frame, and one the kit names no plate. With none found the lines under this one would pass on no frame.
+    expect([register[OTHER]?.kind, OTHER?.startsWith('plate.')]).toEqual(['frame', false]);
     const { rows, aside } = rowsOf([piece(OTHER, tall), onTall(word('ABC', middle - BODY / 2, middle + BODY / 2))]);
     expect(rows.filter((r) => r.judged)).toEqual([]);
     expect(asideOf(aside)).toBe(1);
@@ -1053,6 +1057,8 @@ describe('the verdict of a word on its container, across', () => {
 
   it('the same word is judged up and down as it is with no filling beside it', () => {
     const down = (things: Parameters<typeof look>[0]) => rowsOf(things).rows.map((r) => [r.judged, r.off, r.down]);
+    // The yardstick is one row, and judged: the line under this one holds the two looks equal, and would pass with no row judged in either.
+    expect(down(onBar(filling(AT), WHOLE)).map((r) => r[0])).toEqual([true]);
     expect(down(onBar(filling(FILL_END), CUT))).toEqual(down(onBar(filling(AT), WHOLE)));
   }, LIMIT_MS);
 
@@ -1285,7 +1291,7 @@ describe('the looks of the page check of the words on their containers', () => {
     expect(lost).toEqual([]);
   }, LIMIT_MS);
 
-  it('names, in every judged window, looks for words under a shade, each kind of container under one once or more', () => {
+  it('names, in every judged window, a kind of container under a shade among its looks, once or more', () => {
     for (const name of judged) expect(table.looks[name]!.flatMap((one) => one.under ?? []).length, name).toBeGreaterThan(0);
   }, LIMIT_MS);
 
@@ -1461,6 +1467,8 @@ describe('the table of the screens the door opens with no ride', () => {
   it('names no screen that a table of looks of the page check shows as the road shows it: such a look would be read as a look of the road and is none', () => {
     const named = road.no_ride.map((row) => row.screen);
     for (const looks of [table.looks, underShade.looks]) {
+      // The table in hand holds a look as the road shows it: with none, the line under the next would pass on nothing of it.
+      expect(Object.values(looks).flat().some((look) => look.live === true)).toBe(true);
       const shown = Object.values(looks).flat().filter((look) => look.live === true && named.includes(look.screen)).map((look) => `${look.screen}/${look.moment}`);
       expect(shown).toEqual([]);
     }
