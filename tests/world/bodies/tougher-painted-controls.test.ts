@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { noBodyControlsOf } from './tougher-painted';
 
-const REGULARS = ['body-la1-camp-looter', 'body-la1-ogre-knight'] as const;
+const REGULARS = ['body-la1-camp-looter', 'body-la1-ogre-knight', 'body-la1-rookery-gargoyle'] as const;
 /** The bodies that stand apart from this head (held below). A name leaves this list in the piece that brings its part back whole. */
 const APART: readonly string[] = ['body-la1-boar-raider', 'body-la1-siege-sapper'];
 
