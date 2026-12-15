@@ -1,5 +1,6 @@
 // THE WORDS THE PASS CAPITALS ON PLATES DID NOT MARK, one clause a test (src/ui/strip-words.ts `capsOnPlates`), on things
-// made here: no file of the game and no word of it is read. The rule of the lead (Dec 7, 2026, 1:00 PM MT), for Brandon's
+// made here: no word of the game is read, and of its files one table alone, src/ui/face-ink.json: the rise and the fall
+// of a line, for the yardstick as the painter lays it. The rule of the lead (Dec 7, 2026, 1:00 PM MT), for Brandon's
 // first point of Dec 5 ("Pretty much everything is misaligned inside of its container"): "every word judged on a
 // container stands with the middle of its capitals body within 2 px of the middle of the painted face of its container,
 // up and down and across ...; where a plate carries two lines, the lines taken together". His rulings of 1:05 PM MT:
@@ -38,7 +39,7 @@ const PLATE: Rect = { x: 100, y: 100, width: 600, height: 80 };
 const whole = (r: Rect): { top: number; foot: number } => ({ top: r.y, foot: r.y + r.height });
 
 describe('a word that the pass capitals on plates does not mark is marked and laid by its capitals (the ruling (A))', () => {
-  it('two words side by side on one plate lose the mark of a word alone, and both are given back to be laid by their capitals', () => {
+  it('two words side by side on one plate are both given back to be laid by their capitals', () => {
     const plate = thing('made.plate', PLATE);
     const left = word('ABC', { ...PLATE, width: PLATE.width / 2 });
     const right = word('DEF', { ...PLATE, x: PLATE.x + PLATE.width / 2, width: PLATE.width / 2 });
@@ -305,6 +306,9 @@ describe('the label of a row over its switch stands so that the group, the label
       return label.rect.y;
     };
     expect(laid(0) - laid(LOWER)).toBe(LOWER);
+    // WHERE the block stands, which the line over this one does not ask: the body, from the top of its first capitals as the painter lays them (the yardstick of the first block of this file; the label's box holds its two lines and no more) to the switch's foot, has its middle on the middle of the face.
+    const top = laid(0) + baseUnder(SIZE * 1.2, { rise: Math.round(LINE.rise * SIZE), fall: Math.round(LINE.fall * SIZE), unit: 1 }) - (Math.round(CAPS) + 1);
+    expect(Math.abs((top + foot(TRACK)) / 2 - (FACE.top + FACE.foot) / 2)).toBeLessThan(HAIR_PX);
   }, LIMIT_MS);
 
   it('a label beside its switch, on the switch\'s own rows, is no label over it: left as the file lays it', () => {
