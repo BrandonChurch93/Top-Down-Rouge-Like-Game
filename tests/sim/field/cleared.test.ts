@@ -134,6 +134,15 @@ describe('addendum 009: the solids inside a lord\'s ring stop blocking for the r
   it('a second clearing gives only what it newly clears, and the first tick stands', () => {
     const f = fixture();
     const at = place(f);
+    stand(f, at.x, at.y);
+    // Row O4332: with the view at the start the list held no solid of the first clearing, and the last line
+    // of this case then held each against itself. The camera comes up with him, as in the case above: until
+    // the list holds every solid of the circle, and so every solid of the first clearing.
+    const inside = about(f, at.x, at.y).filter((s) => solidGap(s.shape, at.x, at.y, 0) < RING);
+    for (let i = 0; !inside.every((s) => listed(f.state).some((x) => x.id === s.id)); i++) {
+      ride(f);
+      expect(i).toBeLessThan(ticksOf((SIDE * LAST) / FULL));
+    }
     const first = field.clearSolids(f.state, f.ctx, at.x, at.y, RING / (1 + 1));
     expect(first.length).toBeGreaterThan(0);
     f.state.clock.tick += LAST;
@@ -144,6 +153,8 @@ describe('addendum 009: the solids inside a lord\'s ring stop blocking for the r
       expect(s.clearedAt).toBe(f.state.clock.tick);
     }
     expect(field.clearSolids(f.state, f.ctx, at.x, at.y, RING)).toEqual([]);
+    // The premise of the line below: the list bears a solid of the first clearing, with its mark.
+    expect(first.some((s) => marked(f.state).some((x) => x.id === s.id))).toBe(true);
     for (const s of first) expect(marked(f.state).find((x) => x.id === s.id) ?? s).toEqual(s);
   });
 
@@ -202,5 +213,13 @@ describe('addendum 009: the solids inside a lord\'s ring stop blocking for the r
         for (const s of solidsOf(f.state)) expect(Object.keys(s).sort()).toEqual(['class', 'id', 'shape']);
       }
     }
+  });
+
+  // Row O4332: every case above reads the list after a clean-up or a clearing, and each of those lays it
+  // anew. This one reads it straight after the init, which lays it first (state.field.solids is absent
+  // until the field fills it): about the start the list holds a solid.
+  it('the init lays the list: straight after it, before any clean-up or clearing, the list holds a solid', () => {
+    const f = fixture();
+    expect(listed(f.state).length).toBeGreaterThan(0);
   });
 });
