@@ -13,11 +13,14 @@
 // the ring's file has them: a rule, a name and a dash.
 //
 // HELD HERE, GREEN, in the four windows at every Text size the data names: a ride of the first level ended by a
-// death (./helpers `toDefeat`), a ring standing about the rider at the fall (set on the state as
-// tests/app/flow.test.ts sets it, the moment being the flow's own answer), the screen laid as the page lays it
-// (./helpers `composedAs`, whose two lines of the binding are said again here, since they are not exported; the
-// same in tests/app/item-binding.test.ts `files`), and composed as the page composes it (./helpers `composed`):
-//   the screen that stands is the Defeat at the ring's moment;
+// death (./helpers `toDefeat`), a BOSS'S ring standing about the rider at the fall (set on the state as
+// tests/app/flow.test.ts sets it: a boss that stands, laid with no place among the level's fights and no count of
+// phases; the flow's own answer for it is the moment of a boss's ring, src/ui/binders/results.ts
+// `RING_MOMENTS.boss`), the screen laid as the page lays it (./helpers `composedAs`: its reading of the carried file
+// and its call of `bound` are said again here, since they are not exported; what that helper lays besides, the
+// page's own file of the packs and the room under a banner of the save, is not said again here; the same in
+// tests/app/item-binding.test.ts `files`), and composed as the page composes it (./helpers `composed`):
+//   the screen that stands is the Defeat at the moment of a boss's ring;
 //   every weapon the ride carried has a row shown, and the row holds that weapon's own picture and a damage a
 //   second with its figure said;
 //   the picture composed is the address of that weapon's own picture in the site, in sight as the screen opens
@@ -25,7 +28,9 @@
 //   THE CONTROL: the same screen bound with no form at hand holds no picture in any row.
 //
 // NOT HELD HERE: the rows' places, widths and lines (the binder's file holds them); a ride with more than the
-// weapons a first ride begins with; the page itself in a browser (tests/app/page-check.mjs is the app's own).
+// weapons a first ride begins with; the page itself in a browser (tests/app/page-check.mjs is the app's own);
+// A DEFEAT INSIDE A LORD'S RING: the binder names two moments of a ring (src/ui/binders/results.ts `RING_MOMENTS`,
+// `ringMoment`: the lord's where the fight has more phases than one), and no case here walks the lord's.
 // No number of the game is typed: the damage dealt is the test's own digits, one of each.
 import '../ui/fit/limit-loop';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -47,7 +52,7 @@ import { WINDOW_NAMES, composed, layoutFile, makeCore, toDefeat } from './helper
 const RING_ROWS_MS = RIDES_LOOP_MS;
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
-/** The screen and its moment inside a ring (src/ui/flow.ts `runScreen`). */
+/** The screen and its moment inside a boss's ring (src/ui/flow.ts `runScreen`; src/ui/binders/results.ts `RING_MOMENTS.boss`). */
 const DEFEAT = { id: 'defeat', moment: 'defeat_boss_ring' };
 /** The key of the words of a row's damage a second (src/data/text.ts). */
 const RATE = 'run.result.damage_dps';
@@ -76,7 +81,7 @@ function fallenInARing(window: string, scale: number): { core: Core; ids: string
   return { core, ids };
 }
 
-/** The file of the screen that stands, as the page binds it (./helpers `composedAs`), with the form the page gives or with none. */
+/** The carried file of the screen that stands, bound by the call ./helpers `composedAs` makes (what that helper lays besides, the page's own file of the packs and the room under a banner of the save, is not said again here), with the form the page gives or with none. */
 function laid(core: Core, withForm: boolean): LayoutFile {
   const screen = core.screen();
   const scale = textScales().find((s) => pctOf(s) === core.store.textSizePct()) ?? textScales()[0]!;
@@ -86,7 +91,7 @@ function laid(core: Core, withForm: boolean): LayoutFile {
   return bound(screen.id, structuredClone(own), core.state(), core.ui(), !core.fixed(), sibling, core.view());
 }
 
-describe('row O1687 at the page: a defeat inside a ring shows each weapon\'s picture and its damage a second', () => {
+describe('row O1687 at the page: a defeat inside a boss\'s ring shows each weapon\'s picture and its damage a second', () => {
   const seen: string[] = [];
   afterAll(() => { console.log(`ring rows at the page:\n${seen.join('\n')}`); });
   for (const window of WINDOWS) for (const scale of textScales()) {
