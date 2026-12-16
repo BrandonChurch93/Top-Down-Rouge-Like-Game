@@ -134,9 +134,13 @@ describe('the single pictures fetched inside a ride are counted by the loader', 
   });
 
   it('the telling of a ride counts none of its own: neither the list\'s pictures nor a row\'s', async () => {
-    const kit = await kitOf();
+    const fetched: string[] = [];
+    const kit = await kitOf(fetched);
     await kit.hold!(MENUS);
+    const before = fetched.length;
     await kit.hold!(RUN, [ONE, TWO, THREE]);
+    // The telling fetched the list's three: with none fetched the line below holds on nothing.
+    for (const address of [ONE, TWO, THREE]) expect(fetched.slice(before)).toContain(address);
     expect(kit.late?.()).toEqual([]);
   });
 
@@ -151,11 +155,15 @@ describe('the single pictures fetched inside a ride are counted by the loader', 
   }
 
   it('the rows a word loads again are not counted', async () => {
-    const kit = await kitOf();
+    const fetched: string[] = [];
+    const kit = await kitOf(fetched);
     await kit.hold!(RUN, []);
+    const after = fetched.length;
     await kit.hold!(OVER);
     await kit.hold!(RUN, []);
     await kit.hold!(MENUS);
+    // A word loaded a row again: with none loaded the line below holds on nothing.
+    expect(fetched.slice(after).length).toBeGreaterThan(0);
     expect(kit.late?.()).toEqual([]);
   });
 
