@@ -2688,6 +2688,7 @@
     "menu.settings.show_mount_health_bar.label": "Health bar under mount",
     "menu.settings.text_size_pct.label": "Text size",
     "menu.settings.title": "SETTINGS",
+    "menu.settings.touch_second_thumb_facing.label": "Second thumb aim",
     "menu.settings.touch_stick_deadzone.label": "Touch stick dead zone",
     "menu.settings.touch_stick_mode.label": "Touch stick placement",
     "menu.settings.touch_stick_sensitivity.label": "Touch stick sensitivity",

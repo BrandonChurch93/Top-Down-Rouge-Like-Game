@@ -8773,6 +8773,27 @@
     ],
     "status": "MEASURED UI11-1"
   },
+  "menu.settings.touch_second_thumb_facing.label": {
+    "file": "kit/addenda/064-on-touch-a-second-thumb-aims-the-forward-weapons.md",
+    "fills": "The label of the setting's row on the Settings screen. A working word, Brandon's to change",
+    "heading": "## The words",
+    "line": 25,
+    "room": {
+      "lines": 1,
+      "sizePt": 16,
+      "widthPt": 200
+    },
+    "section": [
+      "Addendum 064: on touch a second thumb aims the forward weapons",
+      "The words"
+    ],
+    "source": "addendum",
+    "status": "PROPOSAL (addendum 064)",
+    "where": {
+      "file": "pipeline/addenda-words.where.tsv",
+      "line": 6
+    }
+  },
   "menu.settings.touch_stick_deadzone.label": {
     "file": "game-plan/GAME-PLAN-text.md",
     "fills": "",
