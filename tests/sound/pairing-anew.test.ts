@@ -12,7 +12,7 @@
 // throw: the pairing would not say which plays").
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { musicList, soundTriggers } from '../../src/data/index';
-import { CUES_AHEAD, CUES_CAUGHT_UP, CUE_IDS, OWN_TRACKS, pairing } from '../../src/sound/pairing';
+import { CUES_AHEAD, CUES_CAUGHT_UP, CUE_IDS, OWN_TRACKS, cuesOf, pairing } from '../../src/sound/pairing';
 import { ANY, KEY_JOIN } from '../../src/sound/triggers';
 import type { Pair, Signal } from '../../src/sound/triggers';
 import { SOUND_TEST_LIMIT_MS } from './limits';
@@ -96,8 +96,11 @@ describe('the pairing loaded anew over a file and a view of the test\'s own', ()
   });
 
   it('a signal fires a cue by the file\'s line and no more by the view\'s line the file dropped', async () => {
-    // Before: the strange line does not fire the cue, and the cue's own first line does.
-    expect(pairing[two!]!.some((pair) => pair.trigger === strange!.trigger && pair.key === strange!.key)).toBe(false);
+    // Before, asked of the module's own reader as it stands (`cuesOf`) and not of the table, from which the choice of
+    // `strange` above is made: the strange line does not fire the cue, and the cue's own first line with no `*` does.
+    const ownLine = pairing[two!]!.find((pair) => !pair.key.split(KEY_JOIN).includes(ANY));
+    expect(cuesOf(signalOf(strange!))).not.toContain(two);
+    if (ownLine !== undefined) expect(cuesOf(signalOf(ownLine))).toContain(two);
     const made = await anew({ [two!]: [strange!] });
     expect(made.cuesOf(signalOf(strange!))).toContain(two);
     const dropped = plain(view[two!]!).find((pair) => !pair.key.split(KEY_JOIN).includes(ANY));
