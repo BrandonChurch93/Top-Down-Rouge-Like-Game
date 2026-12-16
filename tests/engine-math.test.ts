@@ -169,7 +169,7 @@ describe('engine-math: the walker', () => {
   it('counts the code inside a template', () => {
     expect(words('const u = `a ${Math.sin(1)} b ${ { k: 2 ** 3 }.k } c ${`${Math.exp(1)}`} d`;\nconst v = Math.cos(0);')).toEqual(['1:Math.sin', '1:**', '1:Math.exp', '2:Math.cos']);
   });
-  it('lets a member or a key named Math be', () => {
+  it('lets a member named Math be, and counts a key named Math', () => {
     expect(words('const o = { Math: 1 }; lib.Math.sin(1);')).toEqual(['1:Math (as a value)']);
     expect(words('lib.Math.sin(1);')).toEqual([]);
   });
@@ -177,6 +177,20 @@ describe('engine-math: the walker', () => {
     expect(faultsOf('Math.sin(1)', '../../core/math')[0].use).toBe("import { sin } from '../../core/math'");
     expect(coreFrom(join(ROOT, 'src', 'sim', 'field', 'index.ts'))).toBe('../../core/math');
     expect(coreFrom(join(ROOT, 'bots', 'rider.ts'))).toBe('../src/core/math');
+  });
+  // Parts of the walk at which a fault would let a banned name pass unseen and which no line above holds (the keeper's row O4108): a case a part.
+  it('reads the text of a template anew at the end of a hole: the code behind the template is counted', () => {
+    expect(words("const u = `${a}'`; const v = Math.sin(1); // it's")).toEqual(['1:Math.sin']);
+  });
+  it('keeps the brace of an object inside a hole apart from the end of the hole: the code behind the object is counted', () => {
+    expect(words('const u = `${ { k: 1 }.k + Math.sin(1) }`;')).toEqual(['1:Math.sin']);
+  });
+  it('lets a slash divide behind a name, a number, a closing parenthesis and a closing bracket: the code behind it is counted', () => {
+    const lines = ['a / 2 + Math.sin(1) / 3;', '4 / 2 + Math.sin(1) / 3;', '(a) / 2 + Math.sin(1) / 3;', 'a[0] / 2 + Math.sin(1) / 3;'];
+    expect(words(lines.join('\n'))).toEqual(lines.map((_, i) => `${i + 1}:Math.sin`));
+  });
+  it('finds a Math that ends the text', () => {
+    expect(words('const a = 1;\nexport default Math')).toEqual(['2:Math (as a value)']);
   });
 });
 
