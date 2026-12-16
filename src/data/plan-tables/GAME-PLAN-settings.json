@@ -226,6 +226,16 @@
         ],
         [
           "Controls",
+          "Second thumb aim",
+          "`touch_second_thumb_facing`",
+          "on",
+          "`on`, `off`",
+          "flag",
+          "Lets a second thumb on a touch screen aim forward weapons during a run while the first thumb rides; lifting it returns facing to riding direction (addendum 064). Shown while touch is present, not by the device's shape (LR394).",
+          "Device local"
+        ],
+        [
+          "Controls",
           "Mouse control",
           "`mouse_control_mode`",
           "off",

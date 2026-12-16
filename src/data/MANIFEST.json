@@ -25,6 +25,9 @@
       "kit/addenda/060-a-saves-first-defeat-keeps-a-least-gold-under-one-name.md",
       "kit/addenda/064-on-touch-a-second-thumb-aims-the-forward-weapons.md"
     ],
+    "addendaRowsRead": [
+      "kit/addenda/064-on-touch-a-second-thumb-aims-the-forward-weapons.md"
+    ],
     "addendaSetAnew": [
       {
         "by": {
@@ -163,7 +166,8 @@
     "placeholders": 58,
     "planFilesRead": 89,
     "planSettingsBeforeOverrides": 1114,
-    "planTableRows": 4690,
+    "planTableRows": 4691,
+    "planTableRowsFromAddenda": 1,
     "planTables": 370,
     "rankCards": 72,
     "relics": {
@@ -379,7 +383,7 @@
     },
     "wordOverrideRows": 1
   },
-  "dataSetHash": "8eddd2ffd9631cc11540947d2f6129a1857fdcb9001ef35682722a977520718a",
+  "dataSetHash": "53879096a140fe06002ed25ed1d2adc0475d5ec1781e17ed0629f7f5aba28f24",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "attack-cards.json": "bbc03d800270dfedf7857a21bf4a12e091377074d9b48633e99f3fa356d511e3",
@@ -403,7 +407,7 @@
     "plan-tables/ENEMIES-rosters.json": "9240ff55faf56e795c70a34966b3fced2dcf2e98671fa3b8aaec5e53b9bc0e99",
     "plan-tables/GAME-PLAN-catalogue.json": "3c0b3dd56407fb48519e1d18f26d6a8be783994f456cda248933708c1d2b43e9",
     "plan-tables/GAME-PLAN-exact-rules.json": "a38fdc2e014095bc2f18b92b0f6d8c323e90051dbe37a2960b46ee72297fa656",
-    "plan-tables/GAME-PLAN-settings.json": "25713115df6956bd559d18bb777145463caeef25b914b6463aa65be985eaacec",
+    "plan-tables/GAME-PLAN-settings.json": "89d5f0eab1ce194ae111fd80f2cf1423a1427ec37669e8d59754db8ab01009a7",
     "plan-tables/GAME-PLAN-systems.json": "a5749526db34d620a37bf8edaf87f144edd37209d4c54eecd8b2787127b6187a",
     "plan-tables/PACKS.json": "f2fd3864b6686e971017be33b4b83669c5235a6b847323a8faae83ea017a92c4",
     "plan-tables/SCREENS-menus.json": "bc3694b873cd40b9bdd89e13bd1fc4007d6c0903542ab78cd4bf917c629e4100",
@@ -428,7 +432,7 @@
     "provenance/levels.json": "7191eb3e0429344dc6374af66546f46e0ce4b3d3e2a32f3b7c3e05469d904e3f",
     "provenance/not-parsed.json": "7fcc2e310e391d266d44ca7d6f4410b7d755a77c10333ca0a6cd846723ea2989",
     "provenance/outside-addresses.json": "e739c56f043b8d2eff51eea1a33d78d3797dee3e4b4c1cdaf57db6c5be9c12a3",
-    "provenance/plan-tables.json": "598186821d0bb7af9bf714c0d25869533c36acf844067483af1745496388d1a1",
+    "provenance/plan-tables.json": "fe201918d1b75e029f8a140a3c694c4424492416482a3f20424ce0e8be3b3c8b",
     "provenance/relics.json": "1f71c1be06a03af8b513d0cb7d344bae07be78a5d06d85d50dcba47b48e7dd73",
     "provenance/rosters.json": "119371d0d81706c877aea275cfd669e23e21b8990a9bb9ea3ed990b821f9f968",
     "provenance/setting-tables.json": "a19876c7f45625c5ea87c922af119f011c58b7bb4fd025fe80c6f5fb3b731e66",
@@ -473,7 +477,7 @@
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "ce6d1e69ed115727e85be858dcfb8a7e4c323bbdd5aa3be30033b7c2cab66b14",
+  "provenanceHash": "081d7903a2d71dae06d74c35ae39abdc2d216b84ce346181867f458aadbe99db",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,

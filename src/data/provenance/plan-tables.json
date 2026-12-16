@@ -4054,6 +4054,18 @@
       },
       "L26": {
         "headerLine": 26,
+        "laid": [
+          {
+            "file": "kit/addenda/064-on-touch-a-second-thumb-aims-the-forward-weapons.md",
+            "heading": "## The setting",
+            "line": 17,
+            "row": 21,
+            "where": {
+              "file": "pipeline/addenda-rows.where.tsv",
+              "line": 2
+            }
+          }
+        ],
         "rowLines": [
           28,
           29,
@@ -4076,6 +4088,7 @@
           46,
           47,
           48,
+          null,
           49,
           50,
           51,
