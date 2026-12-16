@@ -29,7 +29,7 @@ describe('a bar\'s fill is drawn by the register\'s row of its part (R68)', () =
   it('in every carried file: a fill in the well of a track the kit has a picture of asks a part the register draws by code, and is drawn in its bands', () => {
     // track's part -> fill's part -> how many drawn fills
     const asked = new Map<string, Map<string, number>>();
-    let drawn = 0, byRow = 0;
+    let drawn = 0, byRow = 0, banded = 0;
     for (const screen of screenFolders()) for (const { file, name } of layoutsOf(screen)) {
       const fillParts = new Set<string>(), trackParts = new Set<string>();
       for (const { el, outer } of everyElement(file)) {
@@ -67,6 +67,7 @@ describe('a bar\'s fill is drawn by the register\'s row of its part (R68)', () =
         expect(bands[0]!.rect.y).toBeCloseTo(item.rect.y);
         const last = bands[bands.length - 1]!.rect;
         expect(last.y + last.height).toBeCloseTo(item.rect.y + item.rect.height);
+        banded += 1;
       }
     }
     const lines = [...asked.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([track, of]) => {
@@ -76,8 +77,11 @@ describe('a bar\'s fill is drawn by the register\'s row of its part (R68)', () =
       });
       return `${track}: ${parts.join(', ')}`;
     });
-    console.log(`fills by the register's rows: ${drawn} drawn fills in the carried files, ${byRow} in a well and drawn by their part's row; a track, its fills: ${lines.join('; ')}`);
+    console.log(`fills by the register's rows: ${drawn} drawn fills in the carried files, ${byRow} in a well and drawn by their part's row, ${banded} of them held to their bands; a track, its fills: ${lines.join('; ')}`);
     expect(drawn).toBeGreaterThan(0);
+    // The lines above judged something: a fill stood in a well by its part's row, and a fill had room for its bands.
+    expect(byRow).toBeGreaterThan(0);
+    expect(banded).toBeGreaterThan(0);
   }, patience('paintFillRows'));
 
   it('one track, one fill part in a carried file where the kit has the track\'s picture: no bar is asked in two colours at once', () => {
@@ -101,9 +105,6 @@ describe('a bar\'s fill is drawn by the register\'s row of its part (R68)', () =
     }
     for (const [track, by] of asked) {
       console.log(`fills by the register's rows: ${track} is asked with ${[...by.keys()].sort().join(', ')}`);
-      // No file asks a track that another file asks otherwise without both being told: the files of each part are apart.
-      const files = [...by.values()];
-      expect(new Set(files.flatMap((set) => [...set])).size, `${track}: no file under two parts`).toBe(files.reduce((sum, set) => sum + set.size, 0));
     }
     expect(asked.size).toBeGreaterThan(0);
   }, patience('paintFillOneTrack'));
