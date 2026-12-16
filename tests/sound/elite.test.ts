@@ -175,6 +175,10 @@ describe('the elite form of a regular\'s move: the regular\'s sound at the plan\
     // cards with no line (the PICK of SOUND 31, undone here).
     const low = readFileSync(join(ROOT, 'src/sound/low.ts'), 'utf8');
     expect(low).toContain('views.eliteMoveSounds.onDeath');
+    // The map's row O4422: a comment of that file names the row as well, and a comment reads nothing from it; so the
+    // words are asked of the file's code alone too, every comment taken out of its text.
+    const code = low.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
+    expect(code, 'the code of src/sound/low.ts, its comments taken out').toContain('views.eliteMoveSounds.onDeath');
     expect(low).not.toContain('PICK');
   });
 
