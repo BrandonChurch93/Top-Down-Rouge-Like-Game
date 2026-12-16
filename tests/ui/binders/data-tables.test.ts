@@ -44,16 +44,16 @@ describe('the binders of G2 on the data\'s own tables (O78)', () => {
     expect(ITEMS.filter((i) => i.lock.kind === 'lord').length).toBeGreaterThan(NONE);
   });
 
-  it('an achievement\'s count is its row\'s number, or the number of the one setting its row names', () => {
+  it('an achievement\'s count is its row\'s number, or the number of the one setting its row names, or, where its row holds neither, not nothing', () => {
     const table = dataTable('achievements');
-    let typed = NONE, bySetting = NONE;
+    let typed = NONE, bySetting = NONE, neither = NONE;
     for (const deed of dataTableIds('achievements')) {
       const row = table.rows[deed], numbers = Object.values(row.cells).filter((c) => c.kind === 'number');
       if (numbers.length > NONE) { typed += 1; expect([deedTarget(deed)], deed).toEqual(numbers.map((c) => c.value)); }
       else if (row.settings.length > NONE) { bySetting += 1; expect([deedTarget(deed)], deed).toEqual(row.settings.map((s) => settingNumber(s))); }
-      else expect(deedTarget(deed), deed).not.toBeNull();
+      else { neither += 1; expect(deedTarget(deed), deed).not.toBeNull(); }
     }
-    expect([typed > NONE, bySetting > NONE]).toEqual([true, true]);
+    expect([typed > NONE, bySetting > NONE, neither > NONE]).toEqual([true, true, true]);
   });
 
   it('the Stable: the mounts of the table in the plan\'s order, each under the land its row names; the mount of no land is the start\'s', () => {
@@ -73,7 +73,7 @@ describe('the binders of G2 on the data\'s own tables (O78)', () => {
     }
   });
 
-  it('the forge: the kinds of the table in the plan\'s order, each at its base price, and the single purchases in theirs', () => {
+  it('the forge: the kinds of the table in the plan\'s order, each base the number of one column of the table, the same column for all, and the single purchases in theirs', () => {
     expect(KINDS.map((k) => k.id)).toEqual(dataTableIds('upgrades'));
     const base = dataTable('upgrades').header.find((column) => dataTableIds('upgrades').every((id) => dataTable('upgrades').rows[id].cells[column]?.kind === 'number' && KINDS.find((k) => k.id === id)?.base === dataTable('upgrades').rows[id].cells[column]?.value));
     expect(base).toBeDefined();
