@@ -21,6 +21,20 @@
 // file of a ride kept under out/, which git never held, by the same shape); a row would say of each that it
 // names a removed ride, and the list would hold what nobody can cure. To undo: take bareNamesIn, the `notTaken`
 // of removedNames and namesOf, notTakenWords and the print of tools/judged.mjs out, or make rows of them here.
+//
+// A STORED RIDE NAMED BY A PLACE THAT CLIMBS (row O4420; the lead's pr447 (1), Dec 16, 2026: "The tool takes a
+// stored ride named by a climbing place, or prints it as a name not taken, so that no name of a stored ride
+// passes in silence"). A test or a tool may open a ride from its own folder: `resolve(here, '../../<folder>/<name>')`.
+// The shape of a path let nothing of a path stand before the folder, so such a name was read past, and being
+// no bare name it was not printed either. Now a climb before a folder of stored rides (steps of one dot or of
+// two, each with its stroke) is read as that folder's path from the root: a row where the tree does not hold
+// the ride, as any path.
+// PICK (the capture builder's, of the two forms the word leaves): taken, not printed. WHY: here the folder is
+// said, so the tree can tell whether it holds the ride, and a set that moves the ride turns the list's test
+// red on the seat that moved it, which a printed line would not. The steps of the climb are not counted against
+// the file's own folder: a text does not say from where its code resolves (its own folder, the root, a folder
+// it joins), and a climb that ends in a folder of stored rides of another place than the root's is then a row
+// somebody reads, never a silence. To undo: take CLIMB out of SHAPE, and rideNamesIn back to the whole match.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -60,15 +74,18 @@ const escaped = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
  * The shape of a stored ride's path in a text: one of the folders of stored rides, then a file's name that
  * begins as a ride's does, with the word of its level (letters, a count, a hyphen, a count, a hyphen: `la1-5-`),
  * and ends in `.json`. A made-up name of a test (`replays/a.json`) has no such word and is no ride's.
+ * Before the folder may stand a climb and nothing else of a path (row O4420): steps of `./` or `../`, as a file
+ * writes that opens a ride from its own folder. The path is the shape's one group, without the climb.
  */
 const NAME = '[a-z]+[0-9]+-[0-9]+-[a-z0-9-]*\\.json';
-const SHAPE = new RegExp(`(?<![A-Za-z0-9_./-])(?:${RIDE_FOLDERS.map(escaped).join('|')})/${NAME}`, 'g');
+const CLIMB = '(?:\\.{1,2}/)*';
+const SHAPE = new RegExp(`(?<![A-Za-z0-9_./-])${CLIMB}((?:${RIDE_FOLDERS.map(escaped).join('|')})/${NAME})`, 'g');
 /** The same file's name with nothing of a path before it: no folder, and not the end of a longer word. */
 const BARE = new RegExp(`(?<![A-Za-z0-9_./-])${NAME}`, 'g');
 
-/** The paths of stored rides a text names, each once, sorted. */
+/** The paths of stored rides a text names, each from the root whether or not a climb stands before it, each once, sorted. */
 export function rideNamesIn(text) {
-  return [...new Set(String(text).match(SHAPE) ?? [])].sort();
+  return [...new Set([...String(text).matchAll(SHAPE)].map((found) => found[1]))].sort();
 }
 
 /**

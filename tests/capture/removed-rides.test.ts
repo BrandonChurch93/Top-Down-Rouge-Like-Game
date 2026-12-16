@@ -17,6 +17,11 @@
 // "a file that names a stored ride by its bare name is either a row of the list or is printed by the tool as a
 // name not taken, so that no such name passes in silence"). The list holds a ride by its path; a bare name is
 // no row, and the cases marked O4415 hold that the tool says each one no folder of stored rides holds.
+//
+// A STORED RIDE NAMED BY A PLACE THAT CLIMBS (row O4420; the lead's pr447 (1), Dec 16, 2026: "The tool takes a
+// stored ride named by a climbing place, or prints it as a name not taken, so that no name of a stored ride
+// passes in silence"). The cases marked O4420 hold that a climb before a folder of stored rides is read as that
+// folder's path from the root: a row of the list where the tree does not hold the ride.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -45,6 +50,8 @@ const fake = (laid: Record<string, string>, stored: Record<string, string> = {})
 const files = (...paths: string[]): FileOf[] => paths.map((path) => ({ path, id: `id-of-${path}` }));
 /** A ride's file name with no folder before it: the last part of its path. */
 const bare = (path: string): string => path.split('/').at(-1)!;
+/** A path as a file writes it that climbs out of its own folder: so many steps up, then the path. */
+const up = (steps: number, path: string): string => `${'../'.repeat(steps)}${path}`;
 
 describe('the names of stored rides in a text', () => {
   it('are the paths in a folder of stored rides whose file begins with a level\'s word, each once, sorted', () => {
@@ -64,6 +71,16 @@ describe('the names of stored rides in a text', () => {
     expect(bareNamesIn(text)).toEqual([bare(ride(1)), bare(ride(2))].sort());
     // A name that is the end of a longer word or of a path is another file's, and a name without a level's word is no ride's.
     expect(bareNamesIn(`my-${bare(ride(1))} a.${bare(ride(1))} a_${bare(ride(1))} A${bare(ride(1))} ${folders[0]}/${bare(ride(1))} a.json`)).toEqual([]);
+  });
+  it('are a path behind a climb, read as the folder\'s path from the root, each once, sorted; and that is no bare name (O4420)', () => {
+    const last = ride(3, folders.at(-1));
+    const text = `resolve(here, '${up(2, ride(2))}') and "./${ride(1)}", then ${up(1, ride(2))} and ${ride(2)} again; \`${up(3, last)}\`.`;
+    expect(rideNamesIn(text)).toEqual([ride(1), ride(2), last].sort());
+    for (const folder of folders) expect(rideNamesIn(`('${up(2, ride(5, folder))}')`)).toEqual([ride(5, folder)]);
+    // The folder is said, so nothing of it is a bare name.
+    expect(bareNamesIn(text)).toEqual([]);
+    // A climb behind another folder or behind a word, and dots that are no step, are another place, as before.
+    expect(rideNamesIn(`elsewhere/${up(1, ride(1))} x${up(1, ride(1))} .${up(1, ride(1))} ..${ride(1)} .${ride(1)}`)).toEqual([]);
   });
 });
 
@@ -144,6 +161,21 @@ describe('the rows of the files that name a ride the tree does not hold', () => 
       { file: 'a/bare.md', kind: 'record', names: [bare(gone)] },
       { file: 'a/both.ts', kind: 'tool', names: [bare(gone), bare(ride(7))].sort() },
     ]);
+  });
+  it('take a ride named behind a climb for the ride of that folder: a row where the tree does not hold it, none where it does (O4420)', () => {
+    const all = [...files('a/b/climbs.test.ts', 'a/held.ts', 'a/near.md'), { path: held, id: 'id-ride' }];
+    const { rows, notRead, notTaken } = removedNames(all, fake({
+      'a/b/climbs.test.ts': `readFileSync(resolve(here, '${up(2, gone)}')) and '${up(2, held)}'`,
+      'a/held.ts': `open('${up(1, held)}') and "./${held}"`,
+      'a/near.md': `measured on ./${gone}`,
+    })) as { rows: Row[]; notRead: string[]; notTaken: Taken[] };
+    expect(rows).toEqual([
+      { file: 'a/b/climbs.test.ts', kind: 'test', rides: [gone] },
+      { file: 'a/near.md', kind: 'record', rides: [gone] },
+    ]);
+    expect(notRead).toEqual([]);
+    // The folder is said: no name of these is one not taken.
+    expect(notTaken).toEqual([]);
   });
 });
 
