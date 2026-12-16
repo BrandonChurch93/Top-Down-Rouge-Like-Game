@@ -14,6 +14,8 @@
 // the word it says, and stands where the file has it; and what stands beside a badge on its line (the name, on
 // the sideways phone at the first Text size) keeps to the badge the gap the file gives it and ends where it
 // ended. No width is typed: each is the file's own.
+// The second half is asked only where a thing stands beside a badge, and a window may have none: the last case
+// holds that across the windows some thing stood beside one. It stands on the cases before it, not alone.
 import '../fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../../config/showcase.json';
@@ -55,6 +57,7 @@ const badges = (list: LayoutElement[], shownOnly: boolean): LayoutElement[] => {
 };
 
 describe('the badge of a change is as wide as its word\'s badge is composed', () => {
+  let besidesInAll = 0;
   it.each(WINDOWS)('%s: every order of two changes, at every Text size', (window) => {
     const faults: string[] = [];
     let seen = 0;
@@ -103,7 +106,11 @@ describe('the badge of a change is as wide as its word\'s badge is composed', ()
       });
     }
     console.log(`the badges of a choice, ${window}: ${seen} badges, ${besides} things beside one, ${faults.length} faults`);
+    besidesInAll += besides;
     expect(seen).toBeGreaterThan(0);
     expect(faults.length, faults.slice(0, 12).join('\n')).toBe(0);
   }, G2_READS_FILES_MS);
+  it('across the windows: some thing stands beside a badge on its line, so its gap and its end are asked of something', () => {
+    expect(besidesInAll, 'no thing beside a badge was found in any window at any Text size: the gap and the end the head claims were asked of nothing').toBeGreaterThan(0);
+  });
 });
