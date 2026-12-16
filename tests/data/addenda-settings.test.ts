@@ -36,6 +36,10 @@ const isSetAnew = (name: string, file: string, line: number): boolean => {
   expect(listed, `${file} line ${line}: ${name} is of ${prov[name]!.file} in the data and is not listed as set anew`).toHaveLength(1);
   return true;
 };
+/** The words the plan's own flags bear in the data (the settings of the plan whose unit is `flag`): no word is typed here. */
+const planFlagWords = (Object.keys(settings) as SettingName[])
+  .filter((n) => prov[n]!.source !== 'addendum' && (settings[n] as unknown as { unit?: string }).unit === 'flag')
+  .map((n) => (settings[n] as unknown as { raw: string }).raw);
 const holds = (l: Line): void => {
   const s = settings[l.name as SettingName] as unknown as { kind: string; of?: string; value: unknown; raw: string };
   if (l.parts) {
@@ -50,6 +54,11 @@ const holds = (l: Line): void => {
     expect(s.value, l.name).toBe(l.number);
     expect(s.raw, l.name).toBe(l.written);
     expect(l.unit, l.name).toBeUndefined();
+  } else if (l.unit === undefined && planFlagWords.includes(l.number!)) {
+    // a flag (addendum 064): a word that a flag of the plan itself bears, as written, and no unit
+    expect(s.kind, l.name).toBe('word');
+    expect(s.value, l.name).toBe(l.number);
+    expect(s.raw, l.name).toBe(l.written);
   } else {
     expect(settingNumber(l.name as SettingName), l.name).toBe(Number(l.number));
   }

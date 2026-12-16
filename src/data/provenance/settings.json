@@ -14210,6 +14210,17 @@
     "source": "table",
     "tableLine": 281
   },
+  "touch_second_thumb_facing": {
+    "file": "kit/addenda/064-on-touch-a-second-thumb-aims-the-forward-weapons.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 24
+    }
+  },
   "touch_stick_deadzone": {
     "also": [
       {

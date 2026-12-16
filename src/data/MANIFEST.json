@@ -22,7 +22,8 @@
       "kit/addenda/049-the-censers-smoke-outside-a-mark-is-set-at-0-45.md",
       "kit/addenda/050-a-status-mark-over-a-plain-foe-is-drawn-smaller.md",
       "kit/addenda/058-the-gate-of-a-runners-ring-has-a-width-under-one-name.md",
-      "kit/addenda/060-a-saves-first-defeat-keeps-a-least-gold-under-one-name.md"
+      "kit/addenda/060-a-saves-first-defeat-keeps-a-least-gold-under-one-name.md",
+      "kit/addenda/064-on-touch-a-second-thumb-aims-the-forward-weapons.md"
     ],
     "addendaSetAnew": [
       {
@@ -159,7 +160,7 @@
       "textKeys": 79
     },
     "placeholders": 58,
-    "planFilesRead": 88,
+    "planFilesRead": 89,
     "planSettingsBeforeOverrides": 1114,
     "planTableRows": 4690,
     "planTables": 370,
@@ -168,7 +169,7 @@
       "relics": 12
     },
     "settingRowsWithNoSetting": 13,
-    "settings": 1373,
+    "settings": 1374,
     "settingsByFile": {
       "game-plan/BALANCE-build.md": 90,
       "game-plan/BALANCE-feel.md": 129,
@@ -214,14 +215,15 @@
       "kit/addenda/049-the-censers-smoke-outside-a-mark-is-set-at-0-45.md": 1,
       "kit/addenda/050-a-status-mark-over-a-plain-foe-is-drawn-smaller.md": 1,
       "kit/addenda/058-the-gate-of-a-runners-ring-has-a-width-under-one-name.md": 1,
-      "kit/addenda/060-a-saves-first-defeat-keeps-a-least-gold-under-one-name.md": 1
+      "kit/addenda/060-a-saves-first-defeat-keeps-a-least-gold-under-one-name.md": 1,
+      "kit/addenda/064-on-touch-a-second-thumb-aims-the-forward-weapons.md": 1
     },
-    "settingsFromAddenda": 80,
+    "settingsFromAddenda": 81,
     "settingsFromProse": 179,
     "settingsFromSentences": 349,
     "settingsFromTables": 765,
     "settingsNotParsed": 24,
-    "settingsParsed": 1349,
+    "settingsParsed": 1350,
     "soundCues": 1356,
     "soundEnds": {
       "byHand": 16,
@@ -376,7 +378,7 @@
     },
     "wordOverrideRows": 1
   },
-  "dataSetHash": "c5a2487a8bcdde1da2ecba57f9ef0df92435b5c4b43b45dbe7926d5b011016d1",
+  "dataSetHash": "37dcb4d94aff5fae41a735b27d98a1b04e94857c2b01cd1cabaed5e3297825e5",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "attack-cards.json": "bbc03d800270dfedf7857a21bf4a12e091377074d9b48633e99f3fa356d511e3",
@@ -429,7 +431,7 @@
     "provenance/relics.json": "1f71c1be06a03af8b513d0cb7d344bae07be78a5d06d85d50dcba47b48e7dd73",
     "provenance/rosters.json": "119371d0d81706c877aea275cfd669e23e21b8990a9bb9ea3ed990b821f9f968",
     "provenance/setting-tables.json": "a19876c7f45625c5ea87c922af119f011c58b7bb4fd025fe80c6f5fb3b731e66",
-    "provenance/settings.json": "f8d72314fb9f1a1da03ab23cd3cefc5f87299ed302803bc8dee5f833dba942a8",
+    "provenance/settings.json": "a323d37b514330af6d18a56bc3bc55d242fe28d665882e624b526aa62dbe9da4",
     "provenance/sound-ends.json": "e8ec1b5fc2f241f8b1c2702076a909e956958af9a77f9ab537c61d613e325678",
     "provenance/sound-triggers.json": "4dbe0d1ebf6c04dc7a83535c1abd0fde31e5b7282928151c81c5ec15fdaa63f0",
     "provenance/sound.json": "0d0f8cec548fc625a6ae7adda6b768d912603a15cee412cd7a444e7468250203",
@@ -440,7 +442,7 @@
     "provenance/weapons.json": "042f0b19f71260484e6b84a05eff8e4ccf8e000c4734a015c80e8fcc21f1586c",
     "relics.json": "c4a9abddf3f92c776c034ef68c33bd0c9ba218f720a536c08fe62d931cbee71c",
     "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
-    "settings.json": "9ccc4297b60728721fef6e22a94170c6b6e3fa009d708173046186a2faf24834",
+    "settings.json": "b3ab8928f1802250d1523125ce0d0eee55ba96b01e624a70415e31038564e801",
     "sound-ends.json": "71b5231d8eb8f072aa588d91ba0c225660b657ea523acda42e8d5d522cc50fa7",
     "sound-triggers.json": "069d807888b0a0aaa23395a85d56be225d6b024e6f890d25a4d0d18543d3fd38",
     "sound.json": "45fbf771dc701dbf15766b0151b78d7c570aa3b0d3bbb4d631db9d7826459a33",
@@ -470,7 +472,7 @@
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "d3c1dc75da324d6142a6de241e8944a7621d2c7558d2cc9feaf546417a198526",
+  "provenanceHash": "094e901dabb6cf736ee38749c815ede866da20671ef05bf9fa4aa504c18c45bd",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,
@@ -852,6 +854,11 @@
       "bytes": 4041,
       "sha256": "103c04fe0250e6076ea6ca00c135385e1e28a0416c8eaa56173198637298c070"
     },
+    "kit/addenda/064-on-touch-a-second-thumb-aims-the-forward-weapons.md": {
+      "atPlanCommit": false,
+      "bytes": 11357,
+      "sha256": "5fdb3051696bc22c5ba920e2cae6bc6e84aa748d9b7daf0bf88d2012460a67eb"
+    },
     "references/kit/kit_parts.json": {
       "atPlanCommit": true,
       "bytes": 144020,
@@ -927,7 +934,7 @@
     "plan-tables.ts": "1fc029e56a0367a7386cf09037c680cd6f39039ceaba93d091d1dd4fa2967833",
     "relics.ts": "721b63bead03def01dc26844cf0156018ce50199a1886ab5fbdc2596310c0973",
     "rosters.ts": "c1832ee7b490792e2fc9bb1ad3b18bf3f086da1099cad4f9c70330d6078d59d1",
-    "settings.ts": "4b388196ea5d0c444d5cd7ccbe343052870cb0c2ec64132ad7087f82e962a190",
+    "settings.ts": "43439cb01af021e2c7f250dcd2c9e5885d7b98c12a74d96568403889cc81f2ce",
     "sound-ends.ts": "b6e092484ef7a6b7133e82e436b78fcf4040d308663b997e91360e174f439ae3",
     "sound-triggers.ts": "0a4f6fbb51e56b81c66034db9bff8035bfea42d78568054e718733276ee40516",
     "sound.ts": "910f790f17177abde85e4c68667b78fc4f6bacde4b1a55c04c1f40000cda610b",
