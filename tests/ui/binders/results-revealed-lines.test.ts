@@ -116,6 +116,8 @@ describe('the two lines of a weapon revealed, taken together, on their row of De
     expect(SOLD.length).toBeGreaterThan(NONE);
     expect(files).toBeGreaterThan(NONE);
     expect(READ.length).toBeGreaterThan(CUT.length + UNDER.length);
+    // Of EACH screen of the binder's own list a row is read with its measure and not parted: such a row the next case holds.
+    expect(screens.filter((screen) => !READ.some((r) => r.off !== null && !r.parted && r.where.startsWith(`${screen} `)))).toEqual([]);
     // A row under the fold of its list is the room's under the save's banner alone: every calm file shows it in its first view.
     expect(UNDER.filter((p) => roomOf(p.moment) === null).map((p) => p.where)).toEqual([]);
     expect(UNREAD.slice(NONE, SHOWN)).toEqual([]);
