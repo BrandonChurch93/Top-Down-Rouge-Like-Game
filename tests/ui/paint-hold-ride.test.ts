@@ -162,6 +162,7 @@ describe('the pictures a ride\'s screens ask', () => {
 
   it(`the register walked: ${Object.keys(REGISTER.parts).length} rows, ${addressesOf(REGISTER).length} pictures, ${gone.length} let go in a ride${OTHER === undefined ? '' : ' (not the committed one)'}`, () => {
     expect(heldIn(REGISTER, MENUS).length).toBe(addressesOf(REGISTER).length);
+    expect(gone.length).toBeGreaterThan(0);
     for (const address of gone) expect(readersOf(REGISTER).get(address), address).toBeDefined();
   });
 
@@ -307,12 +308,13 @@ describe('the pictures a ride\'s screens ask', () => {
       // the ride's screens show what the rider carries (the HUD's slots): an item's own file is asked for
       expect(w.items.size).toBeGreaterThan(0);
       console.log(`hold in a ride, ${window}, the screens: ${screensOf(w).filter((id) => !w.shown.includes(id)).join(' ')}; shown with no ride: ${w.shown.join(' ')}`);
+      expect(w.pictures.size).toBeGreaterThan(0);
       expect(w.misses).toEqual([]);
     }, patience('holdRideWalk'));
   }
 
   for (const window of WINDOWS) {
-    it(`${window}: the controller lost over the field, a pause and a hand asks no picture the ride has let go, and Resume gives the ride back`, async () => {
+    it(`${window}: the controller lost over the field, a pause and a hand asks no picture the ride has let go, and the walk goes on from the notice into the ride`, async () => {
       // Each of the three rides opens on the notice: one screen, none of the ride's own.
       const opened = new Set<string>();
       for (const ride of LOST_RIDES) opened.add(at(await ride.make(window)).split('/')[0]!);
@@ -325,6 +327,7 @@ describe('the pictures a ride\'s screens ask', () => {
       // The walk went on from the notice into the ride.
       expect(lost.length).toBeGreaterThan(0);
       expect(screensOf(w).length).toBeGreaterThan(1);
+      expect(w.pictures.size).toBeGreaterThan(0);
       expect(w.misses).toEqual([]);
     }, patience('holdRideLost'));
 
@@ -333,6 +336,7 @@ describe('the pictures a ride\'s screens ask', () => {
       const w = await walked(window, REGISTER, UNSAVED_RIDES, () => false);
       console.log(`hold in a ride, ${window}, a page that cannot save: ${w.places.size} places of ${screensOf(w).length} screens, ${w.presses} presses, ${w.left} of them left the ride; ${w.pictures.size} pictures asked, ${w.misses.length} of them let go in a ride; a banner of the save on ${w.banners.length} places${w.banners.length > 0 ? `: ${w.banners.join(' ')}` : ''}`);
       expect(w.places.size).toBeGreaterThan(0);
+      expect(w.pictures.size).toBeGreaterThan(0);
       expect(w.misses).toEqual([]);
     }, patience('holdRideUnsaved'));
 
