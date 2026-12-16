@@ -51,8 +51,8 @@ const RIDE_MS = 240_000;
  */
 const eliteRidge = (h: Hazard): boolean => h.own['elite'] === true && h.own['form'] === 'ridge';
 
-/** One hazard of a land rule as the ride saw it, tick by tick. */
-interface Life { first: number; last: number; tellAt: number | undefined; liveAt: number; endAt: number; stood: boolean; group: number | undefined; cls: string; raw: number | undefined; card: string | undefined }
+/** One hazard of a land rule as the ride saw it, tick by tick. `kept`: on every tick it was seen it bore the class of its first sight (O4368). */
+interface Life { first: number; last: number; tellAt: number | undefined; liveAt: number; endAt: number; stood: boolean; group: number | undefined; cls: string; raw: number | undefined; card: string | undefined; kept: boolean }
 
 interface Ride {
   ticks: number;
@@ -69,6 +69,18 @@ interface Ride {
   ruleCrestTicks: number;
   eliteCrestTicks: number;
   orphans: number;
+  /**
+   * O4368, of the crests that stand under a live ridge, the rule's or an elite's:
+   *  - bare: ticks one stood without the word that stops shots (Barrier.stopsShots): the arrows' counts below
+   *    ask only of the barriers that bear it;
+   *  - rose: those that stood new on a tick; roseOver: those of them whose solid held, by more than a hair, a
+   *    ground body as it lay at the end of the tick before, the body living still at this tick's end (l.564,
+   *    "At tell end recheck no rider or ground body overlaps": the land rules' tick comes before any body
+   *    moves on the tick, so it reads the bodies where the tick before left them).
+   */
+  bare: number;
+  rose: number;
+  roseOver: number;
   /**
    * The ridges in play on a tick, whoever laid them, counted by this file's own eyes and not by the rule's
    * count: a mark of the rule's hand or an elite's (eliteRidge), told or live, and a crest with no live mark
@@ -114,10 +126,13 @@ function ride(level: LevelId, part: number, hand: string, rule: string, cap: Set
   const state = sim.state;
   const riderR = data.number('rider_body_radius_L');
   const watch = newSolidWatch();
-  const out: Ride = { ticks: 0, seconds: 0, faults: [], facts: newSolidFacts(), lives: new Map(), crestTicks: 0, ruleCrestTicks: 0, eliteCrestTicks: 0, orphans: 0, across: 0, mostAcross: 0, riderIn: 0, bodyIn: 0, overCap: 0, mostInPlay: 0, cap: 0, hits: new Map(), ruleHits: [], ruleHitTicks: [], shots: { flights: 0, stopped: 0, caught: 0, inside: 0, through: 0, wentOn: 0, firstStop: null } };
+  const out: Ride = { ticks: 0, seconds: 0, faults: [], facts: newSolidFacts(), lives: new Map(), crestTicks: 0, ruleCrestTicks: 0, eliteCrestTicks: 0, orphans: 0, bare: 0, rose: 0, roseOver: 0, across: 0, mostAcross: 0, riderIn: 0, bodyIn: 0, overCap: 0, mostInPlay: 0, cap: 0, hits: new Map(), ruleHits: [], ruleHitTicks: [], shots: { flights: 0, stopped: 0, caught: 0, inside: 0, through: 0, wentOn: 0, firstStop: null } };
   /** The crests seen at the end of the tick before, and the arrows stopped on it. */
   let stoodBefore = new Set<number>();
   let stoppedBefore = new Set<number>();
+  /** O4368: the enemies' barriers and the ground bodies as the end of the tick before left them. */
+  let crestsBefore = new Set<number>();
+  let groundBefore: { id: number; x: number; y: number; radius: number }[] = [];
   const most = Math.floor(sim.ctx.ticks(data.level(level).lengthS) / part);
   while (state.run.end === null && out.ticks < most) {
     state.rider.hp = state.rider.maxHp;
@@ -163,13 +178,23 @@ function ride(level: LevelId, part: number, hand: string, rule: string, cap: Set
         out.orphans += 1;
         ridges += 1;
       }
+      if (marks.some((h) => h.own['hand'] === RIDGE || eliteRidge(h))) {
+        if (b.stopsShots !== true) out.bare += 1;
+        if (!crestsBefore.has(b.id)) {
+          out.rose += 1;
+          if (groundBefore.some((o) => solidGap(b.shape, o.x, o.y, o.radius) < -HAIR && state.enemies.some((e) => e.id === o.id && !e.gone))) out.roseOver += 1;
+        }
+      }
       if (solidGap(b.shape, state.rider.pos.x, state.rider.pos.y, riderR) < -HAIR) out.riderIn += 1;
       if (state.enemies.some((o) => !o.gone && (o.pose === undefined || o.pose === 'ground') && solidGap(b.shape, o.pos.x, o.pos.y, o.radius) < -HAIR)) out.bodyIn += 1;
     }
+    crestsBefore = new Set((state.field.barriers ?? []).filter((b) => b.owner === 'enemies').map((b) => b.id));
+    groundBefore = state.enemies.filter((o) => !o.gone && (o.pose === undefined || o.pose === 'ground')).map((o) => ({ id: o.id, x: o.pos.x, y: o.pos.y, radius: o.radius }));
     for (const h of state.hazards) {
       if (h.own['hand'] !== hand) continue;
-      const life = out.lives.get(h.id) ?? { first: tick, last: tick, tellAt: h.tellAt, liveAt: h.liveAt, endAt: h.endAt, stood: false, group: h.group, cls: h.class, raw: h.raw, card: h.card };
+      const life = out.lives.get(h.id) ?? { first: tick, last: tick, tellAt: h.tellAt, liveAt: h.liveAt, endAt: h.endAt, stood: false, group: h.group, cls: h.class, raw: h.raw, card: h.card, kept: true };
       life.last = tick;
+      if (h.class !== life.cls) life.kept = false;
       if (h.phase === 'live') life.stood = true;
       out.lives.set(h.id, life);
     }
@@ -304,6 +329,9 @@ describe('Sand Ridges on the real loop: the whole of LA4.1 ridden (l.559 to l.56
 
   it('the crest is solid: on no tick does the knight\'s circle or a ground body\'s lie inside one', () => {
     expect([run().riderIn, run().bodyIn]).toEqual([0, 0]);
+    // O4368 (l.564, the recheck at the tell's end): the knight who rides away is under no rising crest, and a ground
+    // body under one is put out of it in the same step, so the line above sees neither. Crests rose, none over a body.
+    expect([run().rose > 0, run().roseOver]).toEqual([true, 0]);
   }, RIDE_MS);
 
   it('the ridge itself hurts nobody (l.564, "No damage or speed status"): it carries no class and nothing raw, and no hit of the knight\'s names it', () => {
@@ -356,8 +384,10 @@ describe('Shatter Shards on the real loop: the first fifth of LA5.1 ridden (l.57
   it('every ray carries its card\'s class, a hit of the shards is of that class, and no solid is raised for them', () => {
     for (const l of lives()) expect(l.cls).toBe(classOf(l.card!));
     expect(lives().every((l) => l.card === lives()[0]!.card)).toBe(true);
-    // No hit of the shards fell in this ride (the line above prints the count): the hit itself is the rule's own tests'.
-    expect(run().ruleHits.every((c) => c === lives()[0]!.cls)).toBe(true);
+    // No hit of the shards falls in this ride (this block's first test prints the count), so a hit's class is not asked
+    // here: it is asked where the knight stands in the shards' lines (the block of the Seeker below, and LA5.8 in the
+    // last). A hit reads its class off the ray as it lands; here: rays flew, and the class told is the class flown (O4368).
+    expect([lives().some((l) => l.stood), lives().every((l) => l.kept)]).toEqual([true, true]);
     expect([run().facts.seen, run().crestTicks]).toEqual([0, 0]);
   }, RIDE_MS);
 });
@@ -399,6 +429,9 @@ describe('Sand Ridges on the real loop: a crest stops the knight\'s arrow (l.564
     const all = runs();
     for (const r of all) expect([...r.lives.values()].filter((l) => l.stood).length).toBeGreaterThan(0);
     expect(all.reduce((sum, r) => sum + r.shots.stopped, 0)).toBeGreaterThan(0);
+    // O4368: that count stands on an elite's crest as on the rule's, and the test below asks only of the barriers
+    // that bear the word that stops shots: a crest stood under a ridge, and every one bore the word on every tick.
+    expect([all.reduce((sum, r) => sum + r.ruleCrestTicks + r.eliteCrestTicks, 0) > 0, all.reduce((sum, r) => sum + r.bare, 0)]).toEqual([true, 0]);
   }, RIDE_MS * SEEDS.length);
 
   it('"no bounce or penetration": no arrow ends inside a crest it flew into, none passes through one, none flies on after its stop', () => {
