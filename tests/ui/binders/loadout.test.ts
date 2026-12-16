@@ -1,7 +1,7 @@
 // The Loadout's binder: the level, the starter and the mount of the start the app rides, from the data.
 // Every expectation is read from the data or from the layout as carried.
 import '../fit/limit-files';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { catalogue, levels } from '../../../src/data/index';
 import { buildData, firstRideStart } from '../../../src/sim/contract/index';
@@ -19,6 +19,10 @@ const MOMENTS = ['save_a', 'focus_ride_out'] as const;
 const layout = (moment: string, family: string = FAMILIES[0], size = ''): LayoutFile =>
   JSON.parse(readFileSync(new URL(`../../../src/ui/layouts/loadout/${moment}_${family}${size}.json`, import.meta.url), 'utf8')) as LayoutFile;
 const every = (): LayoutFile[] => MOMENTS.flatMap((moment) => FAMILIES.flatMap((family) => TEXT_SIZES.map((size) => layout(moment, family, size))));
+/** The names of the files the walk of `every` reads, as the three lists make them. */
+const WALKED: readonly string[] = MOMENTS.flatMap((moment) => FAMILIES.flatMap((family) => TEXT_SIZES.map((size) => `${moment}_${family}${size}.json`)));
+/** The folder's files the walk does not read, but those of a moment the build made and no one approved: its name says so (`foundMoment`, src/ui/binders/loadout.ts; src/ui/binders/g2/turn.ts). */
+const unread = (): string[] => readdirSync(new URL('../../../src/ui/layouts/loadout/', import.meta.url)).filter((name) => !name.includes('_not_approved_') && !WALKED.includes(name)).sort();
 const boundOf = (file: LayoutFile): LayoutElement[] => {
   const elements = structuredClone(file.elements);
   bind(elements, { screen: 'loadout', state: null, ui: freshRunUi(), file });
@@ -98,7 +102,9 @@ describe('the binder of the Loadout', () => {
     expect(start).toEqual(firstRideStart(buildData()));
   });
 
-  it('the land and level line and the wallet, in every moment, family and text size', () => {
+  it('the land and level line and the wallet, in every moment that does not bear the mark not_approved, every family and text size', () => {
+    // The walk is whole but for the moments of the mark not_approved, which no line of this file walks: the three lists make every other file of the folder.
+    expect(unread()).toEqual([]);
     for (const file of every()) {
       const elements = boundOf(file);
       expect(said(named(elements, 'land and level')!)).toBe(words('menu.main.land_line', { land: land.name, level: level.level }));
@@ -112,7 +118,9 @@ describe('the binder of the Loadout', () => {
 
   it('the start\'s starter is Equipped; every other shows its price of the Store\'s table', () => {
     for (const file of every()) expectStarters(boundOf(file), file, start.loadout.starter);
-    expect(priceOf(start.loadout.starter)).toBe(STORE.items[start.loadout.starter]!['Price (gold)']!.value);
+    // The binder's price of each starter the tiles show is the table's own.
+    const shown = new Set(every().flatMap((file) => tilesOf(file.elements, 'starter').map((tile) => STORE.order.find((w) => nameOf(w) === shownOn(tile, 'starter'))!)));
+    for (const id of shown) expect(priceOf(id), id).toBe(STORE.items[id]!['Price (gold)']!.value);
   });
 
   it('any mount of the Stable ridden moves the choice, the tick and the name to its tile', () => {
@@ -128,6 +136,8 @@ describe('the binder of the Loadout', () => {
   it('any starter shown carried moves Equipped and the rim to its tile, and prices the others', () => {
     for (const file of every()) {
       const starters = tilesOf(file.elements, 'starter').map((t) => STORE.order.find((w) => nameOf(w) === shownOn(t, 'starter'))!);
+      // The rim has a tile to move from: the starter the file carries as worn bears one.
+      expect(kid(tilesOf(file.elements, 'starter').find((t) => stateLine(t)?.text_key === 'menu.loadout.equipped')!, 'gold rim')).toBeDefined();
       expect(starters).toContain(start.loadout.starter);
       for (const starter of starters) {
         const elements = structuredClone(file.elements);
