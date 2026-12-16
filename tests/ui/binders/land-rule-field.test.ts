@@ -61,6 +61,8 @@ function rideToNotice(core: Core, level: LevelId, moment: string): boolean {
 
 describe('the land\'s rule notice and its file\'s stand-in field (O1280, fault 8)', () => {
   it('the page: with a ride on and the notice up no loose piece of the notice\'s file is drawn, in each window; with no ride on the pieces stand as the file has them', () => {
+    // The showcase does hold a window: the walk is not empty.
+    expect(WINDOW_NAMES.length).toBeGreaterThan(0);
     for (const window of WINDOW_NAMES) {
       const core = makeCore(window);
       const { land, level } = firstRuled(core);
