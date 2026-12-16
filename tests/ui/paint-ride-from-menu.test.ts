@@ -89,9 +89,12 @@ describe('a ride told while a menu screen stands whose pictures the ride does no
 
     it(`${where}: the menu's drawing again at the telling adds nothing to the late asks`, async () => {
       const { kit, menu } = await atTheMenu(told);
+      const bare = menu.bare;
       await kit.hold!(RUN, [LISTED]);
       await kit.asked!();
       expect(menu.drawings).toBeGreaterThan(1);
+      // A drawing again at the telling lacked a picture of the menu: drawn with them still there it asks nothing, and the line below and that of the next case hold of no asking.
+      expect(menu.bare).toBeGreaterThan(bare);
       expect(kit.late?.()).toEqual([]);
     });
 
@@ -125,9 +128,12 @@ describe('a ride told while a menu screen stands whose pictures the ride does no
     const before = fetched.length;
     const gone = unloaded.length;
     const drawn = end.drawings;
+    const bare = end.bare;
     await kit.hold!(RUN, [LISTED]);
     await kit.asked!();
     expect(end.drawings).toBeGreaterThan(drawn);
+    // A drawing again at the telling lacked a picture of that screen: drawn with them still there it asks nothing, and the two lines below hold of no asking.
+    expect(end.bare).toBeGreaterThan(bare);
     expect(kit.late?.()).toEqual([]);
     expect(fetched.slice(before).filter((address) => MENU.includes(address))).toEqual([]);
     for (const address of MENU) expect(kit.texture(address)).toBeUndefined();
@@ -179,9 +185,12 @@ describe('a ride told while a menu screen stands whose pictures the ride does no
     await kit.asked!();
     const before = fetched.length;
     const drawn = ride.drawings;
+    const bare = ride.bare;
     await kit.hold!(MENUS);
     await kit.asked!();
     expect(ride.drawings).toBeGreaterThan(drawn);
+    // A drawing again at the leaving lacked a picture of the screen left: drawn with them still there it asks nothing, and the two lines below hold of no asking.
+    expect(ride.bare).toBeGreaterThan(bare);
     expect(kit.late?.()).toEqual([LATE]);
     expect(fetched.slice(before).filter((address) => address === LATE || address === LISTED)).toEqual([]);
     expect(kit.texture(LATE)).toBeUndefined();
