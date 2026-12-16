@@ -1,0 +1,373 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The regular Battering Rammer FROZEN in his tell, his Ram at play step by step on an own ride, the dev page's own pixels, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 2522x2835.jpg",
+ "bytes": 2546957,
+ "sha256": "593113c382173873d10b5af6b757788c5b85f7afcb4e4aa8f96ef34c1a6dbbc1",
+ "main": "main caf5e0f3",
+ "tree": "3b5ff22b99051d5ec57e9cc5b1d3868b2c8d2f4c",
+ "notTheBuild": true,
+ "ride": "the sixth level of the first land, rider all, seed 20261202, the wide window, recorded by this seat on Dec 10",
+ "replay": {
+  "file": "out/work/giants/part/la1-6-all-seed-20261202-wide.json",
+  "sha256": "385bbdc074f45d938f4ec81c58e8895034964e8a4cdbd5ae08bfb607f64cadc8",
+  "steps": 43559,
+  "playedAgainEqual": true
+ },
+ "window": {
+  "name": "wide",
+  "width": 1920,
+  "height": 1080
+ },
+ "look": "enemy_la1_battering_rammer",
+ "play": {
+  "nth": 34,
+  "of": 68,
+  "enemy": 3659,
+  "form": "regular",
+  "tougher": false,
+  "card": "Ram, Telegraphed Charger",
+  "spans": "tell 39074 to 39171 (98), strike 39172 to 39204 (33), recover 39205 to 39248 (44)",
+  "shownFrozen": [
+   39077,
+   39078,
+   39079,
+   39080,
+   39081,
+   39082,
+   39083,
+   39084,
+   39085,
+   39086,
+   39087,
+   39088,
+   39089,
+   39090,
+   39091,
+   39092,
+   39093,
+   39094,
+   39095,
+   39096,
+   39097,
+   39098,
+   39099,
+   39100,
+   39101,
+   39102,
+   39103,
+   39104,
+   39105,
+   39106,
+   39107,
+   39108,
+   39109,
+   39110,
+   39111,
+   39112,
+   39113,
+   39114,
+   39115,
+   39116,
+   39117,
+   39118,
+   39119,
+   39120,
+   39121
+  ]
+ },
+ "pack": [
+  "common",
+  "la1",
+  "la2",
+  "la3",
+  "la4",
+  "la5",
+  "la7",
+  "la8",
+  "la6"
+ ],
+ "browser": "159.0.8154.6",
+ "again": "node src/world/bodies/big/dev/regular-steps.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --window wide --look enemy_la1_battering_rammer --nth 34 --every 1 --lead 6 --tail 6 --follow 360x300:180:210 --pack out/work/giants/la6/pack --out out/work/giants/regular-steps/frz34",
+ "every": {
+  "walk": 6,
+  "tell": 4,
+  "strike": 3,
+  "recover": 4
+ },
+ "close": [
+  "tell",
+  6
+ ],
+ "cutPx": [
+  100,
+  100,
+  130,
+  40
+ ],
+ "rows": [
+  {
+   "state": "walk in",
+   "steps": 6,
+   "every": 6,
+   "cells": [
+    {
+     "step": 39068,
+     "sha256": "f3aa25ffdbbbb3227b737e933544d6a1d74bb872afeeb609c01b1811bb20647a"
+    }
+   ]
+  },
+  {
+   "state": "tell",
+   "steps": 98,
+   "every": 4,
+   "cells": [
+    {
+     "step": 39074,
+     "sha256": "ba485e2457508719b2177615127459236e80ee37c9a9a0d43ad97b2b6cb5e036"
+    },
+    {
+     "step": 39078,
+     "sha256": "ff78e39f9cea1ed40f8cb7a7ff731f7bb70a87755a386cd7d482549fe1fa61f1",
+     "shown": [
+      "frozen"
+     ]
+    },
+    {
+     "step": 39082,
+     "sha256": "939b22c43d31a6685e82e2a622a431eaee6e5c57afff2bd666dd696a61fec277",
+     "shown": [
+      "frozen"
+     ]
+    },
+    {
+     "step": 39086,
+     "sha256": "df31c1b2cf0c94e8347ee7bcc976a223178e25449269507d643bfda3cf857ae3",
+     "shown": [
+      "frozen"
+     ]
+    },
+    {
+     "step": 39090,
+     "sha256": "0420843df9611b33a34f7ac2385201018ac7a65881c4d51004f1235efd1485b3",
+     "shown": [
+      "frozen"
+     ]
+    },
+    {
+     "step": 39094,
+     "sha256": "e8980304bb5e6099070af920dbeaea6e74ac7ac86491d694f3b7df539ce3f6cd",
+     "shown": [
+      "frozen"
+     ]
+    },
+    {
+     "step": 39098,
+     "sha256": "878d47ebb1ebcbb11faa3da162002704d585f13fa1a03a1d724926f35d8dc296",
+     "shown": [
+      "frozen"
+     ]
+    },
+    {
+     "step": 39102,
+     "sha256": "73f7fc792407dadd93a16e8394c85a5ab32298e46c3f6acb63da3e7b324c1013",
+     "shown": [
+      "frozen"
+     ]
+    },
+    {
+     "step": 39106,
+     "sha256": "de8e7ae24e2b92a45e526f97728e045f5e24946cffcc76813d6544168b33b791",
+     "shown": [
+      "frozen"
+     ]
+    },
+    {
+     "step": 39110,
+     "sha256": "5bb598437e08afb502e1ab1cc1e2089e93f99d01ffa308d328dd2523b8741fa7",
+     "shown": [
+      "frozen"
+     ]
+    },
+    {
+     "step": 39114,
+     "sha256": "f82758376226f535f13ca5c0f5a0ce5afa67a4048431d3e358517cd9d30df1df",
+     "shown": [
+      "frozen"
+     ]
+    },
+    {
+     "step": 39118,
+     "sha256": "ffb92506c16a5384c5a40a35453a14d7e2fc4359076d58f70de0bfc730acf0d6",
+     "shown": [
+      "frozen"
+     ]
+    },
+    {
+     "step": 39122,
+     "sha256": "4a9321a1bb995e059ce5c69d4c50829e9b0442693a889118ed6ef78ef49e9492"
+    },
+    {
+     "step": 39126,
+     "sha256": "7d326412ee19d8c257430f717a87edc519c137afc2dd9e534e0a62dd29c56c30"
+    },
+    {
+     "step": 39130,
+     "sha256": "63af3641562bca7a1dbf8a3e4f292649fd10df8b3866016f89eba8fee8b22fe9"
+    },
+    {
+     "step": 39134,
+     "sha256": "00a296ace49ec914f5700ca412b98c6f18bc931c3cbcec56269bcd0ee4f26faf"
+    },
+    {
+     "step": 39138,
+     "sha256": "38dc8803141e6d8f5acd8b79c9a4a97c452a27e4c5b0f50a1ea250db4ff5d701"
+    },
+    {
+     "step": 39142,
+     "sha256": "3758fce5da685e6b5947d8e0efbcd78951299d397548b1b7556a3cbd4b9a85b1"
+    },
+    {
+     "step": 39146,
+     "sha256": "04bb990ae71e8d30d7fa4b85da6268f42353cd63d29b5cb15c3b235429f926a1"
+    },
+    {
+     "step": 39150,
+     "sha256": "67eb88783cd198df22554629d22518d7d43bad58d940f37bab6b6796d76e8449"
+    },
+    {
+     "step": 39154,
+     "sha256": "cbf280651b44633e970bc98b8224346b9c345aed40245b0ea8072602775b056a"
+    },
+    {
+     "step": 39158,
+     "sha256": "e3a034921f0d40d21bea8f1c5ae0ca1bc89ce5baae6c1e09c80f7ae592b3a705"
+    },
+    {
+     "step": 39162,
+     "sha256": "3f9bb067f6ebd621aeecca2cd9bb5064374bf289921e33587c74dca5ccc4db78"
+    },
+    {
+     "step": 39166,
+     "sha256": "acc374ec5b652334197c77c2baeeba9eee3be03f8937020de754c0a572d2774f"
+    },
+    {
+     "step": 39170,
+     "sha256": "3d6bfee6249f31514a1021e391a346cb4a0e043b6c14b25abb0b425af8add781"
+    }
+   ]
+  },
+  {
+   "state": "strike",
+   "steps": 33,
+   "every": 3,
+   "cells": [
+    {
+     "step": 39172,
+     "sha256": "ae92c9335c64655f5e259edc4a521d66d51691c42f1a3729599af378ff0a429f"
+    },
+    {
+     "step": 39175,
+     "sha256": "ddf03f069432f97bce0e5b71383d3c44d3c28b16fd5512bfcd81f5a6d62bc933"
+    },
+    {
+     "step": 39178,
+     "sha256": "a1e993afe636923a57f95219550e1b0267f166fd38a28a9afbca9ae2f356de8c"
+    },
+    {
+     "step": 39181,
+     "sha256": "ebc8da529f9787ea3caff3b838be0e6fb1b5c79c08f059ac1702b326b69023ff"
+    },
+    {
+     "step": 39184,
+     "sha256": "7a704de02a9a3abd48c75a125d0fa3995df5ab7578fee866620170d52c3d4615"
+    },
+    {
+     "step": 39187,
+     "sha256": "9e4713b05edc495aa885c825bb6b5ea38912e7da89aec246d0d41a5f65da3906"
+    },
+    {
+     "step": 39190,
+     "sha256": "8fa544628be2cd886744c41264b8d142740f734ae5c1138d0bf05cd430687116"
+    },
+    {
+     "step": 39193,
+     "sha256": "c3e43ed0582aba3a8e7807dbb20b30d93dd4399ad92f7d929dccd14411d2a171"
+    },
+    {
+     "step": 39196,
+     "sha256": "48f0c8dd0ce992a37ed9b529d4e361cfdd29073a62ebb58b4c60189de0edeb39"
+    },
+    {
+     "step": 39199,
+     "sha256": "c789972a7823d10a15aea54d14ccf86dc7fe99aa0a06613d09aaf56a643b2941"
+    },
+    {
+     "step": 39202,
+     "sha256": "a7a7b2bffdcf84d1dafeae53940634ba3e7b599539366c3e68d6d92a863f5191"
+    }
+   ]
+  },
+  {
+   "state": "recover",
+   "steps": 44,
+   "every": 4,
+   "cells": [
+    {
+     "step": 39205,
+     "sha256": "06caf97b852abd85360c47e918721e99c71d50245642ba89339fcbfa87a587a1"
+    },
+    {
+     "step": 39209,
+     "sha256": "5bcdc62457af330c106ad8382e75131d8403b5d0ecf3d12d211f66ada473c30c"
+    },
+    {
+     "step": 39213,
+     "sha256": "ee51a9519890eb31170fff5c0b7747dcf55fb0207237f79b9bb1352f21780cc2"
+    },
+    {
+     "step": 39217,
+     "sha256": "81edf0a2e5d851b9db29833c1ae8b9e773e900a6cb2722f45c02db9538c88198"
+    },
+    {
+     "step": 39221,
+     "sha256": "be26a68fe2e7a71bb6ecc7092d84c668be4b1b2d14b6916bc96a28fb74d24e40"
+    },
+    {
+     "step": 39225,
+     "sha256": "1594e61162698cb396ca376487fb9a12de9aff7dfb862d49439362a02d849ad9"
+    },
+    {
+     "step": 39229,
+     "sha256": "5a9f4b89a88dd1bfaa829784d60ba36ede8fb88ff4e00fa5a0743be3bed45b47"
+    },
+    {
+     "step": 39233,
+     "sha256": "ac48b2fe128b3ac4795ce8a6dbfb5dbfec57830292eb349cb37e66664acf1764"
+    },
+    {
+     "step": 39237,
+     "sha256": "7d98056b7dfd409efaa06308f3ca6e27c68f09b255af0cf438e3f36a541cacb4"
+    },
+    {
+     "step": 39241,
+     "sha256": "044bab70dd3d041a3f6c7bf1eb2099e6d1f0378dc35b22abbeb8a5de8a3d1f98"
+    },
+    {
+     "step": 39245,
+     "sha256": "b84a9fffda634d7e5790c546264cc6cae585df0a0357c70d3291c936d6f60779"
+    }
+   ]
+  },
+  {
+   "state": "walk out",
+   "steps": 6,
+   "every": 6,
+   "cells": [
+    {
+     "step": 39249,
+     "sha256": "065b39a38227a54b60fa118df49a33ef3a785f29a672c2dda007887e9db45745"
+    }
+   ]
+  }
+ ],
+ "seen": "held in ice in his tell he stands upright and still, his helm, tunic and legs washed pale blue, pale shards at his feet and thin panes beside him, the hits' numbers and sparks over him; the lane of his run stays laid before him the while. When the ice ends a pale heap lies at his feet for a few steps, thins and is gone, and he folds low through his tell keys, runs and recovers as a body never held. In this crowd of his own kind the held one is told by the blue of his helm first; the see-through shards read weakly over the red lane. The ice and the held pose are not this seat's; his keys under them are"
+}

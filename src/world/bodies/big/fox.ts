@@ -44,7 +44,7 @@ import type { PartName } from './plan';
 import { bigTimes, bossChargePoseRate, bossRunPoseRate, bossShadowShare, codeMotionOfBig, hitPulseRgb, landOf, partKeys } from './plan';
 import saddlesJson from './saddles.json';
 import { layShape } from './shape';
-import { leanOf } from './way';
+import { leanAt } from './way';
 
 /** The part of assets-src/ that holds his keys. Its id, pack and form are the part's own (keys.json). */
 export const FOX_PART = 'body-la1-fox-plunder-rider' satisfies PartName;
@@ -187,7 +187,7 @@ export function foxBody(part: PartName = FOX_PART): BigBody {
     const u = holds(at) ? 0 : phased(now, at.id, c.ticks), under = keyAt(c, u);
     const ride = saddles.ride[clamp(Math.floor((u / c.ticks) * saddles.ride.length), 0, saddles.ride.length - 1)]!;
     const frame = `${mount}-${under + 1}`;
-    return { frame, clip, key, t, squash: 0, tilt: LEAN * leanOf(at.way), alpha: 1, over: { frame: over ?? ride, dy: saddles.down[frame] ?? 0 } };
+    return { frame, clip, key, t, squash: 0, tilt: LEAN * leanAt(at), alpha: 1, over: { frame: over ?? ride, dy: saddles.down[frame] ?? 0 } };
   };
   /** The most the ride leans: the walk's share of the tilt limit. */
   const LEAN = m.tiltRad * BIG_SHARES.walkLean;

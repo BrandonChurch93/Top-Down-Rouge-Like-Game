@@ -200,6 +200,10 @@ describe('THE CLUSTER GIVES WAY WHERE A MARK IS, AND ONLY THERE (the lead, Dec 4
     regular(noIce)(item({ flags: FLAG.stunned }), code.sink);
     expect([code.boxes.length, code.places.length]).toEqual([0, 0]);
     expect(code.shapes).toHaveLength(ICE.parts);
+    // a dying one: held when it died and its death not yet spent, it is no held body any more (regular.ts,
+    // frozenOf: a dead body is not frozen) and its painter puts no ask, whatever the sink would answer
+    const dying = held(40, { over: () => true, at: () => true }, { deadAt: 38 });
+    expect([dying.boxes.length, dying.places.length]).toEqual([0, 0]);
   });
 
   it('WHERE THE SINK HAS NO BOX ANSWER it is asked by places: a grid of the ice\'s box, its corners among them, no step wider than a round of the painted mark\'s outset can slip through; a yes at any place takes the cluster', () => {

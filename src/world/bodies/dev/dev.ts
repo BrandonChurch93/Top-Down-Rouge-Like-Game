@@ -43,6 +43,7 @@ import type { FrameBook, FrameFacts } from '../regular';
 import { catalogue, enemyAttackNumber } from '../../../data/index';
 import type { EnemyAttackCard } from '../../../data/index';
 import { ticksOf } from '../../../sim/contract/ticks';
+import { entryMarksOf } from '../../../sim/contract/state';
 import { ANY, enter, entered, frame, frameInfo, lookFor, paint as worldPaint, register, unregister } from '../../index';
 import { installField, installMarks } from '../../marks/index';
 import { installEffects } from '../../effects/index';
@@ -52,7 +53,7 @@ import { bodyDef } from '../../../sim/enemies/bodies';
 import { PICKUP } from '../../../sim/field/index';
 import { shapeTouches } from '../../../sim/enemies/hand';
 import { attackAt, poseAt } from '../clip';
-import type { Moment } from '../clip';
+import type { ClipName, Moment } from '../clip';
 import { PAINTED, bodyLines, furtherPictures, installBodies, plainLines } from '../index';
 import type { BodyLine } from '../index';
 import { eliteLines, frozenOf, regularBody, regularPainter, veteranBit } from '../regular';
@@ -130,6 +131,16 @@ async function load(base: string = PACK_BASE): Promise<{ named: number; entered:
     let edge: string | undefined;
     try { edge = (JSON.parse(await said.text()) as { edge?: string }).edge; } catch { edge = undefined; }
     if (edge === 'baked') BAKED_PARTS.add(b.part);
+  }
+  // THE PACK'S OWN WORD (../../sheets/pack.ts, PackPart.edge): every part of a pack this page enters that says it, a
+  // big body's too. The list above asks the part.json of this page's own bodies alone; the Ironclad Captain, baked by
+  // his painter on Dec 12, 2026, is none of them, and the judge's still laid his baked key as a plain one: no frame
+  // of the outline counted, the judge stopped (7:25 AM MT). A part is baked where its pack says so.
+  for (const name of PACKS) {
+    const said = await fetch(`${base}${name}/pack.json`);
+    if (!said.ok) continue;
+    const parts = ((await said.json()) as { parts?: Record<string, { edge?: string }> }).parts ?? {};
+    for (const [part, p] of Object.entries(parts)) if (p.edge === 'baked') BAKED_PARTS.add(part);
   }
   const json = (await (await fetch(`${base}${BOAR.pack}/pack.json`)).json()) as { pxPerL: number; frames: Record<string, unknown> };
   // how many flash frames the draw can make this pack holds for the bodies of this page (0 since the lead's ruling of Dec 4, 2026, 11:12 PM MT)
@@ -901,6 +912,84 @@ function rideToHeldHit(seconds: number, part: string, form: 'regular' | 'elite',
   return last === null ? null : { ...last, tried: said.length, said };
 }
 /**
+ * ROW O1007 (work/OWED.md l.2964: "No still of a body inside a ring's zoom: none of the bodies' rides catches one").
+ * Ride on, a tick at a time, until A PAINTED REGULAR BODY STANDS WELL INSIDE THE VIEW WHILE THE RULES' ZOOM
+ * STANDS STILL (State.view.zoom, the same for `steady` ticks), clear of the knight and of the fight's own body
+ * by rideToFrozen's measure (CLEAR), and its item is handed to its painter at the picture of that tick:
+ *  - 'field': no fight stands (State.boss is null): the field's own zoom (src/sim/rider/field-zoom.ts);
+ *  - 'ring': a fight is in its stage 'fight' and its ring is locked: the body is not the fight's own and its
+ *    circle of the rules lies whole on the ring's floor (a helper the fight called).
+ * `part`: only a body of this part (the field's still asks the part the ring's still found, like for like).
+ * `key`: only a body whose painter laid this key at that tick (the field's still asks the ring's own key: the same
+ * frame both sides). With no `key`: only a body in its walk (a key of the clip WALKING), never one in its arrival,
+ * which a helper is at the tick the fight calls it, on its arrival's mark at the ring's edge.
+ * THE BODY STANDS CLEAR, in both places: no shape of a weapon of the knight (State.shapes) and no hazard's touches a
+ * circle of the body's drawn length about its place, and no hit has named it in this looker's ride (a hit's
+ * spark lies on a body after its tick); in a ring, no entry mark of a call stands in the state
+ * (entryMarksOf: the helpers step in at the marks, by the palisade). What was found says each of these (`clear`).
+ * LATELY: the painters' spark, drops and fan outlast the hit and the shape, so for the last `steady` ticks the looker remembers every
+ * weapon's and hazard's shape and the place of every enemyHit and enemyKilled: a body passes only where none of those shapes touched
+ * that circle and no such hit or kill fell nearer than CLEAR (`clear.lately`: how many did, none where a body is found).
+ * At most `seconds` more of the rules' clock. What was found: the body's place in L and in px of the window,
+ * the px a L drawn, the window's px a L with no zoom and the zoom (zoomOf), how long the zoom has stood, the
+ * key its painter laid, the fight's card, its place in the level's list, its body, its ring in px and in L,
+ * the window's sides in L at no zoom with the HUD's strip (State.view.base: what the rules' fit of a ring
+ * reads), and how many painted regulars lie in the view; or null. The page looks: the rules are not touched, and a picture is
+ * drawn only at a tick on which a body passes all of this (ring-zoom-still.mjs).
+ */
+function rideToZoomBody(seconds: number, place: 'field' | 'ring', steady: number, part?: string, key?: string): { tick: number; clockS: number; id: number; look: string; form: string; part: string; x: number; y: number; px: number; py: number; radiusPx: number; pxPerL: number; basePxPerL: number; zoom: number; stood: number; key: string; card: string; fight: number; lord: number; ring: { px: number; py: number; rPx: number; r: number } | null; base: { w: number; h: number; hudTop: number }; paintedInView: number; clear: { weaponShapes: number; hazards: number; hit: boolean; entryMarks: number; lately: number } } | null {
+  const sim = need();
+  const hz = settingNumber('sim_step_hz');
+  const until = sim.state.clock.tick + seconds * hz;
+  let zoomWas = sim.state.view.zoom, stood = 0;
+  const struck = new Set<number>();
+  const swept: { tick: number; shape: Parameters<typeof shapeTouches>[0] }[] = [], fell: { tick: number; pos: { x: number; y: number } }[] = [];
+  while (sim.state.clock.tick < until && sim.state.run.end === null) {
+    const report = sim.step(inputs(sim.state, hz));
+    scene.tick(sim.state, report.events);
+    follow(sim.state);
+    const at = sim.state.clock.tick;
+    for (const ev of report.events) { if (ev.type === 'enemyHit') struck.add(ev.id); if (ev.type === 'enemyHit' || ev.type === 'enemyKilled') fell.push({ tick: at, pos: ev.pos }); }
+    for (const s of sim.state.shapes) swept.push({ tick: at, shape: s.shape });
+    for (const s of sim.state.hazards) swept.push({ tick: at, shape: s.shape });
+    while (swept.length > 0 && swept[0]!.tick <= at - steady) swept.shift();
+    while (fell.length > 0 && fell[0]!.tick <= at - steady) fell.shift();
+    const st = sim.state, now = st.clock.tick, v = st.view, k = Math.max(width / v.w, height / v.h), f = st.boss;
+    stood = v.zoom === zoomWas ? stood + 1 : 0;
+    zoomWas = v.zoom;
+    if (stood < steady) continue;
+    const ring = f !== null && f.stage === 'fight' && f.ring !== null && f.ring.locked ? f.ring : null;
+    if (place === 'field' ? f !== null : ring === null) continue;
+    const marks = entryMarksOf(f);
+    if (ring !== null && marks !== null) continue;
+    const lord = f === null ? undefined : st.enemies.find((e) => e.id === f.enemyId);
+    const inside = (e: { pos: { x: number; y: number } }): boolean => Math.abs(e.pos.x - v.x) < (INSIDE * width) / k / 2 && Math.abs(e.pos.y - v.y) < (INSIDE * height) / k / 2;
+    const clear = (e: { pos: { x: number; y: number } }, of: { pos: { x: number; y: number } }): boolean => Math.hypot(e.pos.x - of.pos.x, e.pos.y - of.pos.y) >= Math.min(v.w, v.h) * CLEAR;
+    const regulars = st.enemies.filter((e) => !e.gone && e.hp > 0 && !LORDS.includes(e.form) && e.id !== f?.enemyId && BODIES.some((b) => !b.elite && b.id === e.body && b.forms.includes(e.form)));
+    for (const e of regulars) {
+      const b = BODIES.find((x) => !x.elite && x.id === e.body && x.forms.includes(e.form))!;
+      if (part !== undefined && b.part !== part) continue;
+      const reach = Math.max(e.radius, b.body.drawnL);
+      const under = st.shapes.filter((s) => shapeTouches(s.shape, e.pos, reach)).length, on = st.hazards.filter((s) => shapeTouches(s.shape, e.pos, reach)).length;
+      const lately = swept.filter((s) => shapeTouches(s.shape, e.pos, reach)).length + fell.filter((h) => !clear(e, h)).length;
+      if (under > 0 || on > 0 || struck.has(e.id) || lately > 0) continue;
+      if (!inside(e) || !clear(e, st.rider) || (lord !== undefined && !clear(e, lord))) continue;
+      if (ring !== null && Math.hypot(e.pos.x - ring.x, e.pos.y - ring.y) > ring.r - e.radius) continue;
+      show(0);
+      const h = handed.find((it) => it.id === e.id);
+      if (!h) continue;
+      if (key !== undefined ? h.key !== key : h.key.split(KEY_JOIN)[0] !== WALKING) continue;
+      const px = (x: number, y: number): { px: number; py: number } => ({ px: width / 2 + (x - v.x) * k, py: height / 2 + (y - v.y) * k });
+      return {
+        tick: now, clockS: now / hz, id: e.id, look: e.body, form: e.form, part: b.part, x: e.pos.x, y: e.pos.y, ...px(e.pos.x, e.pos.y), radiusPx: e.radius * k, pxPerL: k, ...zoomOf(v), stood, key: h.key,
+        card: f?.card ?? '', fight: f?.fight ?? -1, lord: f?.enemyId ?? -1, ring: ring === null ? null : { ...px(ring.x, ring.y), rPx: ring.r * k, r: ring.r }, base: { w: v.base.w, h: v.base.h, hudTop: v.base.hudTop }, paintedInView: regulars.filter(inside).length,
+        clear: { weaponShapes: under, hazards: on, hit: struck.has(e.id), entryMarks: marks === null ? 0 : marks.marks.length, lately },
+      };
+    }
+  }
+  return null;
+}
+/**
  * Ride on, a tick at a time, until a painted body stands well inside the view and clear of the knight
  * (rideToFrozen's framing) as the proof asks: `elite`, an elite (who wears a health mark); `danger`, a body
  * whose place lies in a mark of danger on the ground that still warns (a hazard of the rules in its tell,
@@ -1240,6 +1329,9 @@ function pictured(): State {
 const INSIDE = 0.7;
 /** The page's framing: the least way from the view's middle, as a share of its shorter side. No number of the game. */
 const CLEAR = 1 / 8;
+/** The clip of a body in its walk, and the sign between a key's clip and its count in a part's frame names (part.json: `move-1`). */
+const WALKING: ClipName = 'move';
+const KEY_JOIN = '-';
 
 /**
  * The camera as the rules hold it at this tick (State.view): the pixels a L of the window with no zoom (the view's
@@ -2495,6 +2587,16 @@ function ringLines(): { rim: { goldRgb: number; darkRgb: number; goldPx: number;
     lightAs: { built: ringLightAs('built'), gold: ringLightAs('gold'), half: ringLightAs('half') },
   };
 }
+/**
+ * What the sheet of the Rallying Roar's haste reads by name (the lead's pr289; kit/REQUESTS.md l.158, R142; game-plan/ENEMIES-bosses.md
+ * l.502: "a pale gold rim glow (an on-body buff cue, to be drawn; never the danger colour)"): the rim's gold and the plan's warm pale
+ * (../plan.ts, eliteRim, veteranRing), the two mixed by `share` (the sheet's own pick, handed in), the rim's two widths in px, and the
+ * haste's length (`warlord.roar_haste_s`) in seconds and in ticks. NOT BUILT: the glow is a lever of this page (outlineStill, `glow`).
+ */
+function hasteGlow(share: number): { rgb: number; goldRgb: number; paleRgb: number; share: number; rim: { goldPx: number; darkPx: number }; hasteS: number; hasteTicks: number } {
+  const rim = eliteRim(), pale = veteranRing().lightRgb, hasteS = settingNumber('warlord.roar_haste_s');
+  return { rgb: mixRgb(rim.goldRgb, pale, share), goldRgb: rim.goldRgb, paleRgb: pale, share, rim: { goldPx: rim.goldPx, darkPx: rim.darkPx }, hasteS, hasteTicks: ticksOf(hasteS) };
+}
 
 /**
  * LIVING BODIES ON A FLOOR with the outline's lever: each of `bodies` (a painted body of the bodies' painter by its part or id, or a big
@@ -2510,12 +2612,24 @@ function ringLines(): { rim: { goldRgb: number; darkRgb: number; goldPx: number;
  * under reduced, which is on's colour: ../plan.ts, reducedHitTint); absent, as the painters lay it. `hitLays` counts those shapes.
  * A body's `speed` (L a second) goes onto its item as the scene says it (src/contracts/world.ts l.211: 0 where it stands); absent, the
  * item says none, as before, and a painter then lays its move (clip.ts l.216, `Absent: it walks`).
+ * THREE WORDS MORE OF THE PAGE FOR A SHEET, NOT BUILT, nothing of the game (the lead's pr289 of Dec 13, 2026, 4:59 AM MT: the sheet of
+ * the Rallying Roar's haste, "may be made NOW by a script; a WORKING look, shown, not approved"; kit/REQUESTS.md l.158, R142: "a soft
+ * glow that breathes and not a crisp line"). A body's `glow`: under the first frame of the body's own picture the page lays that
+ * frame's white shape (the shape an elite's rim is made of: ../regular.ts, RIM_ROUND) in `rgb` at `alpha`, `steps` times round in each
+ * of `rounds` rounds, the k-th round `reachPx` * k / `rounds` device px out and every other round turned half a step: the shapes lie
+ * over one another, more of them the nearer the body, so the strength falls outward with no blur and no filter. `glowLays` counts
+ * them. A body's `roomPx`: so many device px of room more round that body's pictures, so that the stills of one list are of one size
+ * whatever a glow reaches. A body's `noRim`: the page holds back the two lines of an elite's rim (a measure's still: the rim's own
+ * pixels are what a still with it and one without differ by); `rimHeld` counts the shapes held back.
  */
-async function outlineStill(bodies: { look: string; form: string; x: number; y: number; id?: number; facing?: 1 | -1; veteran?: boolean; flash?: boolean; speed?: number }[], px: number, floor: string, win: StripWindow, how: OutlineHow, parts = 'sbe', ring: RingHow = 'built', hit: { flashing?: string; rgb?: number } | null = null): Promise<{ url: string; width: number; height: number; place: { x: number; y: number }; edges: number; frames: string[]; ringLays: number; hitLays: number }> {
+async function outlineStill(bodies: { look: string; form: string; x: number; y: number; id?: number; facing?: 1 | -1; veteran?: boolean; flash?: boolean; speed?: number; glow?: { rgb: number; alpha: number; reachPx: number; rounds: number; steps: number }; roomPx?: number; noRim?: boolean }[], px: number, floor: string, win: StripWindow, how: OutlineHow, parts = 'sbe', ring: RingHow = 'built', hit: { flashing?: string; rgb?: number } | null = null): Promise<{ url: string; width: number; height: number; place: { x: number; y: number }; edges: number; frames: string[]; ringLays: number; hitLays: number; glowLays: number; rimHeld: number }> {
   const bit = veteranBit();
   if (bit === 0 && bodies.some((b) => b.veteran === true)) throw new Error('the world\'s flags carry no veteran bit: no item can say a veteran');
   const ringLight = veteranRing().lightRgb, ringAs = ringLightAs(ring);
-  let ringLays = 0, hitLays = 0;
+  let ringLays = 0, hitLays = 0, glowLays = 0, rimHeld = 0;
+  /** The body whose painter lays now, and whether its glow is laid. */
+  let now = 0, glowDone = false;
+  const rim = eliteRim();
   const painters = bodies.map((b) => {
     const big = BIG_LINES.find((l) => l.look === b.look && l.form === b.form);
     const small = big ? null : BODIES.find((x) => (x.part === b.look || x.id === b.look) && x.forms.includes(b.form)) ?? null;
@@ -2542,9 +2656,10 @@ async function outlineStill(bodies: { look: string; form: string; x: number; y: 
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
   const reach = (x: number, y: number, r: number): void => { x0 = Math.min(x0, x - r); x1 = Math.max(x1, x + r); y0 = Math.min(y0, y - r); y1 = Math.max(y1, y + r); };
   for (let n = 0; n < bodies.length; n++) painters[n]!.painter(itemOf(n, 0, 0), sinkOf(((_name, x, y, sx, sy, _rot, _tint, _alpha, ax = HALF_UNIT, ay = HALF_UNIT) => {
-    const w0 = Math.abs(sx), h0 = Math.abs(sy), side = Math.max(ax, 1 - ax) * w0;
-    x0 = Math.min(x0, x - side); x1 = Math.max(x1, x + side); y0 = Math.min(y0, y - ay * h0); y1 = Math.max(y1, y + (1 - ay) * h0);
+    const w0 = Math.abs(sx), h0 = Math.abs(sy), side = Math.max(ax, 1 - ax) * w0, room = (bodies[n]!.roomPx ?? 0) / px;
+    x0 = Math.min(x0, x - side - room); x1 = Math.max(x1, x + side + room); y0 = Math.min(y0, y - ay * h0 - room); y1 = Math.max(y1, y + (1 - ay) * h0 + room);
   }) as WorldSink['picture'], reach));
+  for (const b of bodies) if (b.glow && b.glow.reachPx > (b.roomPx ?? 0) + ICE_ROOM_L * px) throw new Error(`a glow of ${b.glow.reachPx} px reaches past the still's room: name the body's roomPx`);
   const w = Math.ceil((x1 - x0 + 2 * ICE_ROOM_L) * px), h = Math.ceil((y1 - y0 + 2 * ICE_ROOM_L) * px);
   const at = { x: Math.round((ICE_ROOM_L - x0) * px) / px, y: Math.round((ICE_ROOM_L - y0) * px) / px };
   const alone = document.getElementById('strip') as HTMLCanvasElement;
@@ -2610,6 +2725,23 @@ async function outlineStill(bodies: { look: string; form: string; x: number; y: 
     // THE HIT'S LEVER: the hit's own shape is a flash frame laid in the pulse's colour (hitTint): the page lays it in the colour the lever names
     const hitShape = name.includes('/flash-') && isHit(tint);
     if (hitShape) hitLays++;
+    // THE RIM HELD BACK: the two lines of an elite's rim are the body's white shape in the rim's two colours (../regular.ts, eliteLines)
+    if (bodies[now]!.noRim === true && name.includes('/flash-') && (tint === rim.goldRgb || tint === rim.darkRgb)) { rimHeld++; return; }
+    // THE GLOW'S LEVER: under the first frame of the body's own picture, that frame's white shape round it in rounds of growing reach
+    const glow = bodies[now]!.glow;
+    if (glow && !glowDone && !edge && !shadow && !name.includes('/flash-')) {
+      glowDone = true;
+      const shape = pageFrame(flashNameOf(name));
+      if (!shape) throw new Error(`"${name}": the page makes no white shape of it: no glow can be laid`);
+      for (let k = 1; k <= glow.rounds; k++) {
+        const r = (glow.reachPx * k) / glow.rounds / px;
+        for (let i = 0; i < glow.steps; i++) {
+          const turn = ((i + (k % 2) * HALF_UNIT) / glow.steps) * 2 * Math.PI;
+          lay(shape, x + Math.cos(turn) * r, y + Math.sin(turn) * r, sx, sy, rot, glow.rgb, glow.alpha, ax, ay);
+          glowLays++;
+        }
+      }
+    }
     const s = new Sprite(t);
     s.anchor.set(ax, ay);
     s.position.set(x * px, y * px);
@@ -2620,9 +2752,12 @@ async function outlineStill(bodies: { look: string; form: string; x: number; y: 
     row.addChild(s);
     if (!edge && !shadow && !name.includes('/flash-')) frames.push(name);
   }) as WorldSink['picture'];
-  for (let n = 0; n < bodies.length; n++) painters[n]!.painter(itemOf(n, at.x, at.y), sinkOf(picture, () => { throw new Error('a free body laid a shape: the outline\'s still lays pictures alone'); }));
+  for (let n = 0; n < bodies.length; n++) {
+    now = n; glowDone = false;
+    painters[n]!.painter(itemOf(n, at.x, at.y), sinkOf(picture, () => { throw new Error('a free body laid a shape: the outline\'s still lays pictures alone'); }));
+  }
   app.renderer.render(app.stage);
-  return { url: alone.toDataURL('image/png'), width: w, height: h, place: { x: at.x * px, y: at.y * px }, edges, frames, ringLays, hitLays };
+  return { url: alone.toDataURL('image/png'), width: w, height: h, place: { x: at.x * px, y: at.y * px }, edges, frames, ringLays, hitLays, glowLays, rimHeld };
 }
 /** How far a body walks in one tick at its own pace of the plan, in L: its roster's gait (../plan.ts, bodyOfPlan) by the setting speed_<gait>. */
 function thawStepL(id: string, elite: boolean): number {
@@ -2668,7 +2803,7 @@ const HEAD_LAYER = /^[^/]+\/head-/;
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, hitColours, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, formsOf, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, standInSeen, standInHalf, packNow, veilWay, glCalls, pictures, rideToHit, rideToHeldHit, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToWords, wordsNow, actOf, fullestThrough, crowdNow, statesOf, statesSaid, rideThroughStates, stateNow, reduceMotionIs, pxOf, groundOf, thawSeen, standInsLeft, glint, glintSeen,
+  load, loadTwins, floorOn, gameOn, marksOn, hold, paint, laid, flashes, edgeDarkOn, strip, iceStill, outlineStill, hitColours, hasteGlow, solids, viewOver, groundRadius, ringLines, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, formsOf, startReplay, replayTo, ride, rideTo, flockOf, rideToDeath, rideToAct, rideToFrozen, rideToTell, heldNow, standInAll, standInSeen, standInHalf, packNow, veilWay, glCalls, pictures, rideToHit, rideToHeldHit, rideToZoomBody, rideToPose, fightBody, standIn, where, show, png, flagsThrough, placeOf, cut, bossHit, bossHitSaid, flashingIs, partsOf, partsSaid, rideToWords, wordsNow, actOf, fullestThrough, crowdNow, statesOf, statesSaid, rideThroughStates, stateNow, reduceMotionIs, pxOf, groundOf, thawSeen, standInsLeft, glint, glintSeen,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },

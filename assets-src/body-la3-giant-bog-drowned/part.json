@@ -1,6 +1,7 @@
 {
   "part": "body-la3-giant-bog-drowned",
   "pack": "la3",
+  "dangerTest": true,
   "size": {
     "px": 480,
     "L": 1.85,

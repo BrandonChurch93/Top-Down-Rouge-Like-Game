@@ -381,6 +381,11 @@ const standOf = (item: WorldItem): Stand | undefined => item.stand;
 let LAY: number | null = null;
 let PART: { item: WorldItem; painter: WorldPainter } | null = null;
 
+/** Whether an item the scene hands a painter is a body the rules hold now, or one they held and that died: not a question of the scene's own (a blank item, no body's). */
+function ofTheRules(item: WorldItem): boolean {
+  return item.deadAt !== undefined || calls.gameState()?.enemies.some((x) => x.id === item.id) === true;
+}
+
 /**
  * The words of a boss's part as the rules say them, in the word its item is to carry (the contract's `stand`:
  * src/contracts/world.ts, WorldItem.stand): `how` 'lie' from the tick the standard topples (the bag's `toppled`) with `since`, and
@@ -458,6 +463,14 @@ function says(mode: 'off' | 'item' | 'rules'): void {
     const own = part.painter(frameInfo);
     // under `rules`: the part's item with the rules' words of it, remembered for its boss's death
     paint(part.pack, 'enemy', part.look, part.form, paintedAs(part.form, mode !== 'rules' ? own : (item, sink) => {
+      // THE SCENE'S OWN QUESTION goes to the part's painter as the game hands it, with no word of the rules: an
+      // item that is no body of the rules (src/scenes/level/model.ts, restTopOf: a blank item, asked once a
+      // painter for the top a row of status marks stands over; the part bears no health mark, so its row stands
+      // on that top alone). FOUND Dec 11, 2026, on the stronger Warchief's stills of the upright phone: while he
+      // held the standard up, the page answered that question with the bag's `held`, the standard's painter laid
+      // nothing, the measure fell to the scene's next top, and the part's two marks stood lower under `rules`
+      // than under `item` (865 px of one still, the body equal). The game's own painter never did so.
+      if (!ofTheRules(item)) { own(item, sink); return; }
       // a copy: the scene's items are its own to use again (src/scenes/level/model.ts, item)
       PART = { item: { ...walled(partFromRules(item)) }, painter: own };
       own(PART.item, sink);
@@ -479,7 +492,7 @@ function says(mode: 'off' | 'item' | 'rules'): void {
     const named: { frame: string; over?: { frame: string } | undefined; away?: boolean | undefined } | null = !told ? null : GIANT.poseAt ? GIANT.poseAt(told, sink.now ?? 0) : bigPoseAt(GIANT.clips, told, sink.now ?? 0);
     // an elite's key the same way: the call his painter makes (./elite.ts, elitePoseAt) of the moment it is handed
     const elites = mode === 'rules' && ELITE ? elitePoseAt(ELITE.clips, eliteFromRules(handed), sink.now ?? 0).frame : null;
-    last = { id: item.id, flags: item.flags, flash: (item.flags & FLAG.flash) !== 0, stunned: (item.flags & FLAG.stunned) !== 0, flashing: sink.flashing ?? null, now: sink.now ?? null, hitAt: item.hitAt ?? null, key: named ? named.frame : elites, over: named?.over?.frame ?? null, word: told?.state ?? null, speed: told?.speed ?? null, spin: SPUN, facing: item.facing, side: drawnSide(handed, named?.away) };
+    last = { id: item.id, flags: item.flags, flash: (item.flags & FLAG.flash) !== 0, stunned: (item.flags & FLAG.stunned) !== 0, flashing: sink.flashing ?? null, now: sink.now ?? null, hitAt: item.hitAt ?? null, key: named ? named.frame : elites, over: named?.over?.frame ?? null, word: told?.state ?? null, speed: told?.speed ?? null, spin: SPUN, facing: item.facing, side: drawnSide(handed, named?.away), deadAt: item.deadAt ?? null, diedIn: item.diedIn ?? null, stand: item.stand ? { ...item.stand } : null };
     painter(handed, sink);
     // under `rules`: a dead boss's part, at its last place with the tick he died (the scene lists it no more)
     if (mode === 'rules' && item.deadAt !== undefined && PART) {
@@ -497,7 +510,7 @@ function says(mode: 'off' | 'item' | 'rules'): void {
 }
 
 /** The last item of the shown body the scene handed its painter, and the word of `flashing` its sink carried: what a still of a state stands on. */
-let last: { id: number; flags: number; flash: boolean; stunned: boolean; flashing: string | null; now: number | null; hitAt: number | null; key: string | null; over: string | null; word: string | null; speed: number | null; spin: number | null; /** the side the scene gave the item, and the side its painter drew it to (../painter.ts, drawnSide) */ facing: 1 | -1; side: 1 | -1 } | null = null;
+let last: { id: number; flags: number; flash: boolean; stunned: boolean; flashing: string | null; now: number | null; hitAt: number | null; key: string | null; over: string | null; word: string | null; speed: number | null; spin: number | null; /** the side the scene gave the item, and the side its painter drew it to (../painter.ts, drawnSide) */ facing: 1 | -1; side: 1 | -1; /** the dead item's own words, as the scene said them: the tick it died, the word of its last state, how its part stood */ deadAt: number | null; diedIn: WorldItem['diedIn'] | null; stand: WorldItem['stand'] | null } | null = null;
 const painted = (): typeof last => last;
 
 /** Whether Reduce Motion is on in the game as it stands (src/app/game.ts, reduceMotion: the option, `auto` reading the device), and the word of `flashing` it draws by. */

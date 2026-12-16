@@ -1,0 +1,158 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Siege-Breaker Ogre on the upright phone, the wall and his death, his fight read on an own ride, still by still, the dev page's own stills, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 4352x1681.jpg",
+ "bytes": 1780014,
+ "sha256": "b98a78bacad6bf4be480832b32001fd43538f2cf3cb7eff66c7dd931afe87a89",
+ "main": "main caf5e0f3",
+ "tree": "439e7ba129714fb1903ee2ffc7f08a8837bc5f3c",
+ "dirty": false,
+ "madeWith": {},
+ "notTheBuild": true,
+ "ride": "an own ride of part-ride.mjs in the upright phone's own window, the first level, every weapon, the seed of the build",
+ "replay": "out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json",
+ "replaySha256": "b6255285b91170abb88284f1b994801cb0f3e9a501cda39ef48de0fe303324ef",
+ "window": "phoneUpright",
+ "pxPerL": [
+  96.44
+ ],
+ "fight": 1,
+ "pack": "out/work/giants/la6/pack",
+ "browser": "159.0.8154.6",
+ "cutPx": {
+  "left": 200,
+  "right": 330,
+  "up": 360,
+  "down": 95
+ },
+ "rows": [
+  {
+   "words": "RUN INTO THE WALL (stunned); and KILLED IN A STRIKE OF THE SMASH: two ticks before the blow, the blow, the tick after, his reel, his fall, the fade",
+   "cells": [
+    {
+     "name": "wallStun",
+     "step": 39442,
+     "tick": 38593,
+     "word": "wallStun charge",
+     "pxPerL": 96.44169222903548,
+     "sha256": "97dcebef813da49348529c8994454d6fb48142bc52ff94ac70c80bca1502d662",
+     "box": [
+      358,
+      1344,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"wallStun::0.5\" --nth 0 --pack kept --windows phoneUpright"
+    },
+    {
+     "name": "death@3",
+     "step": 39559,
+     "tick": 38710,
+     "word": "strike smash",
+     "pxPerL": 96.44169222903548,
+     "sha256": "8829b99e7ece0e7019fa5dd75c8b3dc742a3327a7754f545624f2e1a5c073cac",
+     "box": [
+      649,
+      1344,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"strike:smash:0\" --nth 1 --pack kept --after 3 --windows phoneUpright"
+    },
+    {
+     "name": "death@5",
+     "step": 39561,
+     "tick": 38712,
+     "word": "strike smash",
+     "pxPerL": 96.44169222903548,
+     "sha256": "6f0e46afe10e04346ea777e578f68fe75505ca242dc1ca7f8bbf12c31b39ed49",
+     "box": [
+      649,
+      1344,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"strike:smash:0\" --nth 1 --pack kept --after 5 --windows phoneUpright"
+    },
+    {
+     "name": "death@6",
+     "step": 39562,
+     "tick": 38713,
+     "word": "strike smash",
+     "pxPerL": 96.44169222903548,
+     "sha256": "d95ad6bf1eff9b74bd2ef61e4a4bc563405258920c7be46c3d50bbd8cec8e359",
+     "box": [
+      649,
+      1338,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"strike:smash:0\" --nth 1 --pack kept --after 6 --windows phoneUpright"
+    },
+    {
+     "name": "death@15",
+     "step": 39571,
+     "tick": 38722,
+     "word": "strike smash",
+     "pxPerL": 96.44169222903548,
+     "sha256": "7abf394c91377a3faddbc7ce32421c0fefcb4a3d8026de8813f37e8e9675789f",
+     "box": [
+      649,
+      1300,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"strike:smash:0\" --nth 1 --pack kept --after 15 --windows phoneUpright"
+    },
+    {
+     "name": "death@30",
+     "step": 39586,
+     "tick": 38737,
+     "word": "strike smash",
+     "pxPerL": 96.44169222903548,
+     "sha256": "f0478bcc7c99c32cb3db95b406ed5527a2c979276116542359da6a7eaf2ed568",
+     "box": [
+      649,
+      1279,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"strike:smash:0\" --nth 1 --pack kept --after 30 --windows phoneUpright"
+    },
+    {
+     "name": "death@45",
+     "step": 39601,
+     "tick": 38752,
+     "word": "strike smash",
+     "pxPerL": 96.44169222903548,
+     "sha256": "1bdf439cbd6d5e86a236bef2182cee527f577ea59e749418639876ad8541eb83",
+     "box": [
+      649,
+      1273,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"strike:smash:0\" --nth 1 --pack kept --after 45 --windows phoneUpright"
+    },
+    {
+     "name": "death@65",
+     "step": 39621,
+     "tick": 38772,
+     "word": "strike smash",
+     "pxPerL": 96.44169222903548,
+     "sha256": "4e23f3ec5d1ca274171a520a12d480ef47b795164521fe7d1f265c3e7566f245",
+     "box": [
+      649,
+      1271,
+      530,
+      455
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --fight 1 --moment \"strike:smash:0\" --nth 1 --pack kept --after 65 --windows phoneUpright"
+    }
+   ]
+  }
+ ],
+ "close": [
+  "death@5",
+  "death@30"
+ ],
+ "seen": "No fault of the painted body. Stunned at the wall he stands bowed; killed in a strike of the smash he is pale for the blow and the tick after (the scene's flash of a struck body), reels, sits, falls and fades. The word under the cells stays the strike's after his kill: the level's last fight stays in the rules to the stage's end."
+}

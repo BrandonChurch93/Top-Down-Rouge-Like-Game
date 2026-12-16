@@ -1,0 +1,101 @@
+{
+ "made_by": "../body-common/rim-gaps.py",
+ "what": "the holes of each key that the elite rim leaves no floor in, closed by the dark edge in edge/<key>.png (O3370); narrowGapsLeft: the holes within the rim's reach that are the plan's narrow gaps and stay as they lie",
+ "reachPx": 15.25,
+ "clearancePx": 8.418,
+ "narrowGapsLeft": 2399,
+ "keys": {
+  "arrival-2": {
+   "holes": 1,
+   "px": 1
+  },
+  "arrival-4": {
+   "holes": 1,
+   "px": 2
+  },
+  "death-1": {
+   "holes": 6,
+   "px": 225
+  },
+  "death-2": {
+   "holes": 2,
+   "px": 154
+  },
+  "hit-1": {
+   "holes": 4,
+   "px": 28
+  },
+  "hit-2": {
+   "holes": 2,
+   "px": 5
+  },
+  "hit-3": {
+   "holes": 6,
+   "px": 31
+  },
+  "idle-1": {
+   "holes": 3,
+   "px": 126
+  },
+  "idle-2": {
+   "holes": 11,
+   "px": 460
+  },
+  "idle-3": {
+   "holes": 13,
+   "px": 149
+  },
+  "move-1": {
+   "holes": 2,
+   "px": 17
+  },
+  "move-5": {
+   "holes": 2,
+   "px": 261
+  },
+  "move-6": {
+   "holes": 1,
+   "px": 1
+  },
+  "recovery-2": {
+   "holes": 2,
+   "px": 27
+  },
+  "recovery-3": {
+   "holes": 1,
+   "px": 192
+  },
+  "strike-1": {
+   "holes": 4,
+   "px": 10
+  },
+  "strike-2": {
+   "holes": 1,
+   "px": 146
+  },
+  "strike-3": {
+   "holes": 7,
+   "px": 80
+  },
+  "strike-4": {
+   "holes": 4,
+   "px": 47
+  },
+  "windup-1": {
+   "holes": 3,
+   "px": 101
+  },
+  "windup-2": {
+   "holes": 1,
+   "px": 1
+  },
+  "windup-3": {
+   "holes": 1,
+   "px": 1
+  },
+  "windup-4": {
+   "holes": 1,
+   "px": 284
+  }
+ }
+}

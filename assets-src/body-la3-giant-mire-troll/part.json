@@ -1,6 +1,7 @@
 {
   "part": "body-la3-giant-mire-troll",
   "pack": "la3",
+  "dangerTest": true,
   "size": {
     "px": 452,
     "L": 1.85,

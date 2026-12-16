@@ -1,6 +1,7 @@
 {
   "part": "body-la7-giant-redcap-cutthroat",
   "pack": "la7",
+  "dangerTest": true,
   "size": {
     "px": 542,
     "L": 1.85,

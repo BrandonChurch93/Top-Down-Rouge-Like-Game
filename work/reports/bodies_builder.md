@@ -8,6 +8,3070 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 14, 2026, 11:12 PM MT, THE KEYS PROOF OF THE CAMP LOOTER'S TOUGHER FORM: commit c5b2913c at origin; ONE PROOF IN TWO PARTS; no key touched, no take; THE THREE FILES STAND RED ON THE HEAD BY NAME
+
+What I ran is said as MEASURED with its hour; what I read in another's line is STATED; what nobody read is UNKNOWN.
+
+### What the commit holds
+
+Commit c5b2913c6cc90bd96347db34dc4a615614bde7e4 over 73de9492c8740ff8180dc90cd5dab8473fa103ab (made 11:07 PM, pushed 11:10:44 PM to `agent/world-bodies-o1607`; tree 87def6fe3ef419b6ac5dd9021229a2ac85d187df; three paths, all new, all in `assets-src/body-la1-camp-looter-tougher/proof/`), by the lead's bod324a (2), (3) and bod325a:
+
+- `keys-proof.py`, 197 lines: the text that makes the two parts. It reads the baked keys of both forms as each part's `part.json` names them and the judge's floors; it reads the kit's limit of bytes by its name (`assets-src/body-common/sheet.py` l.124) and removes a sheet over it and stops; no git, no network.
+- Part 1 of 2, the palest place of land 1's painted floor, 3390x2709, 2,201,138 B; part 2 of 2, the darkest place, 3390x2709, 2,243,768 B. Each: the 23 keys, a clip a block, the regular's keys over the tougher form's, at the size of the game and enlarged two times beside it.
+- No key touched, nothing under `src`, no take, no row of `ASSETS.md` (it holds no rows for proof pictures).
+
+### MEASURED (Dec 14, 2026)
+
+- 11:03 PM: the text laid into the tree by cp (the text of the fourth trial); then run once in the tree: exit 0, two sheets.
+- The check after: three files in the folder and no other; each sheet byte for byte (cmp) the sheet of the fourth trial, the one floor reader 9 and I had looked at whole; each under the kit's limit of 3,000,000 B.
+- The tree of the commit is the tree reckoned beforehand, by me and, from origin with the three blobs, by floor reader 9.
+- The trailer check before the push: `0c73d9b7..HEAD`, 104 commits, each with the trailer once and as its last line.
+- NOT RUN on the commit: every ride, the type check, the whole `npm test`, the build. STATED by one search: no test reads a `.py` or a `.jpg` of a part's proof folder.
+
+### The four trials (scratch, in no tree)
+
+1. 6692x2454 a sheet, 4,776,175 B and 4,779,645 B: the bands wider than the place the judge found, the words too small.
+2. 4500x3968, 5,755,624 B and 5,831,123 B: the two faults of the page cured; too large for a reader's viewer, which did not open it; my forecast of its height was short.
+3. 3390x2709, 3,606,644 B and 3,627,549 B: opens whole; OVER the kit's limit, which I had not read before the three trials.
+4. 3390x2709, 2,201,138 B and 2,243,768 B: saved without the finer colour grid; the sheets of the commit.
+
+### What a fresh eye would fault (kit/FAULTS.md), STATED, my look; open for the look sample, no look is called finished
+
+1. The words over a block are small beside the legend.
+2. One thing reads as another, at the edge: on the dark grass the tougher form's black cloth reads by its edge, its grey head and its pale hem, less strongly than the regular.
+3. The two hit keys are a small crouch, little apart from idle at the size of the game.
+4. In the first strike key the leg goes to the left while the head faces right.
+5. Not visible at this size, and so not judged by this proof: the open eye of death-3 and of hit-1, the brown under the arm of strike-1 (the faults of the takes, as the entry below names them).
+
+### PICKS
+
+- Two parts and not one file: taken by the lead's bod325a (1); by its (5) two parts are right from here on wherever one file of both floors would pass the limit.
+- The save without the finer colour grid, so that each part stays under the limit: said in the commit's message and in NO line of the text (the text's save, l.188, carries the quality and no word of the grid).
+- The page's framing (a key's cell, the feet's line, the enlarging, the gaps, two columns, the width of a band, the bound of pixels a sheet): each named in `keys-proof.py`.
+
+### RED ON THE HEAD, unturned by this commit (MEASURED once on the lay of T, on no commit; the lead's bod305b: no bar)
+
+- `tests/world/sheets/passed.test.ts`: 1 failed | 2 passed. `tests/world/sheets/held.test.ts`: 1 failed | 2 passed. `tests/world/bodies/outline-judge.test.ts`: 3 failed | 22 passed. By case and cause in the messages of 73de9492 and c5b2913c: the pack of land 1 and the judge's record are older than the sources of the regular Gargoyle Hound and the regular Siege Sapper. The cure is the sheets builder's one pack and the judge, later (bod305b (4)).
+
+### Slips of mine in this stretch and the one before
+
+- The message of T (dcda5714) says five lines of three `make.py`; true is three lines of two. A commit is not mended; it is said here.
+- A note line and a clock read stood in the call of the commit of T; a clock read shared a call with a note line twice more (10:08 PM, 10:57 PM); a note and a clock read went as two calls in one block (11:02 PM); two picture reads went in one block.
+- One unnamed python call (a print of one figure).
+- An attachment's name typed before it was read, twice (the second: the paper of the lay, typed with one `.txt` more than the file has).
+- A file said to be weighed that was reckoned; a time written into a note without a clock read.
+- A wide print of two scratch scripts.
+- The tree's status not read after the cuts of the second trial until K1 asked.
+- Three wrong line numbers typed in a mail (10:45 PM), corrected by the next (10:46 PM).
+- The paper of the lay and its mail said the text's head names the pick of the colour grid; it does not. Corrected by mail (10:57 PM) and, on floor reader 9's word, in the message before the commit.
+- A line of the machine after the commit (it stopped background processes the call left running; I had started none): told to K1, who took it as no stop; what was stopped is UNKNOWN.
+
+### NOT DONE
+
+- The merge of main into the head (the lead's bod304a: not now).
+- No round, no pack; the look sample of the tougher Camp Looter; the cure of the three red files (not mine).
+- NOT RUN: the whole `npm test`; the build; any ride or type check on c5b2913c.
+
+NEXT: the Rookery Gargoyle's tougher form (the lead's bod300a (6), bod324a (5)).
+
+## Dec 14, 2026, 10:00 PM MT, THE CAMP LOOTER'S TOUGHER FORM, PAINTED: commits 74 to 78 at origin; T0 (red first) and T (the cure) local; THE SIX STAND APART BY THE PART; THREE FILES RED ON THE HEAD BY NAME, NONE BY T
+
+What I ran is said as MEASURED with its hour; what I read in another's line is STATED; what nobody read is UNKNOWN.
+
+### What the two commits hold
+
+- Commit 74, e7b6d7187e22e9d33b2165f68ffd2a60f8ec273c (pushed 3:28 PM): the failing test first (the lead's bod303a (1)): the Camp Looter's name on the list of `tests/world/bodies/tougher-painted.test.ts`; his sixteen cases red for a folder that did not lie.
+- Commit 75, fb1f015bd2e3b17be332e530270dc6bdffc4bd2a (made 6:39:52 PM, pushed 6:44:46 PM to `agent/world-bodies-o1607`; tree dd22b6602df240394a526b8168ee5baa1bd0226e; 123 paths, 120 new and 3 turned):
+  - `assets-src/body-la1-camp-looter-tougher/`, 120 files, 29,379,930 B: the regular's seven sheets redrawn in the gear of the approved EN8-5; 23 keys, each with its edge, its flash and its baked frame; RECIPE.md with the takes one by one, the picks with their lines, the two runs of make.py and the faults.
+  - `tests/world/bodies/baked.test.ts`, 5 lines in: the part's name on RULED and on RECORD_OWED (a WORKING PICK, read by floor reader 2).
+  - `pipeline/art/held.json`, 4 lines in: the ONE row of this part on the passed list (the lead's fr2bn (2)); it names the open eye of the key death-3. Read on paper and in the piece by floor reader 5: no line against.
+  - `ASSETS.md`, 8 rows in: one for each take that lies in `original/`; the row of take 7 says NOT IN USE.
+
+### The takes (bod297a (6): three a clip, sixteen a body)
+
+Eight of sixteen, one a call, each naming its model `gpt_image_2_6_flare` (the model the regular's RECIPE.md names; none with the refused model), each 2172x724: move 3:51 PM, idlehit 4:02 PM, arrival 4:08 PM, windup 4:21 PM, strike 4:30 PM, recovery 4:37 PM, death 4:48 PM (take 7, `original/t1_death.png`, not in the map since take 8), death again 5:17 PM (take 8, in the map). Kept in the map: seven. ALL ARE WORKING PICTURES; none is approved; no figure of the look is held as a pass.
+
+### MEASURED (each file alone, one ride each, Dec 14, 2026; before the commit, on the bytes the commit holds but RECIPE.md, held.json's row and the ASSETS rows, which no ridden file of the first two reads)
+
+- `tests/world/bodies/tougher-painted.test.ts`, 5:43 PM: Tests 6 failed | 65 passed (71). The Looter's sixteen: 16 passed, 0 failed. THE SIX RED BY NAME (bod303a (2)): `body-la1-siege-sapper` 3, `body-la1-boar-raider` 3 (first gate on the keys on which the body stands; names the regular's frames; lays every key: no baked frame lies in their tougher folders).
+- `tests/world/bodies/baked.test.ts`, 5:42 PM: Tests 2 failed | 38 passed (40). RED BY NAME: the own cases of `body-la1-siege-sapper-tougher` and `body-la1-boar-raider-tougher`. Before the name was laid, 5:40 PM: 3 failed | 37 passed (40).
+- Type check (`tsc --noEmit -p .`), 5:45 PM: exit 0.
+- `tests/world/bodies/danger.test.ts`: 7 passed (7) before the held row was laid (6:04 PM) and 7 passed (7) after (6:07 PM).
+- `tests/data/assets-rows.test.ts` (not my folder): 3 passed (3) after the eight rows were laid (6:17 PM).
+- NOT RUN: the whole `npm test`; the build; any ride or type check after the commit was made.
+
+### The faults a fresh eye would name (kit/FAULTS.md), none cured
+
+1. Does not match the regular's row: on the key death-3, where he lies, one narrow amber eye is OPEN (the regular's is shut). It is on the held row.
+2. Does not match the regular's key: the flinch (hit-1) shows an open eye where the regular's eyes are shut.
+3. Does not match the approved picture: strike-1, brown under the arm.
+4. Does not match the approved picture: the chest's iron bands are a mid grey, paler than EN8-5's.
+5. One thing reads as another, to watch: the marks of the lid's strap; nothing readable at the size of the game by my look on one dull ground.
+6. Red inside three open mouths alone: weighed NO FAULT by floor reader 2.
+7. Pink in the first figure of the wind-up's sheet: that figure is cut into no key.
+
+### The two stops of commit 75 (their marks stay)
+
+- Try 1, 6:31 PM, `commit-75b.sh`, exit 5, nothing staged: my guard `git check-ignore --no-index` named `pipeline/art/held.json`, a tracked file. Cause, read 6:32:08 PM: line 7 of this clone's `.git/info/exclude` is `pipeline/art/`. Who wrote lines 7 and 8 of that file: UNKNOWN; no seat turns it; it is a QUESTION to the lead.
+- Try 2, 6:35 PM, `commit-75c.sh` (the guard turned, nothing else), exit 7: `git add` by name printed "The following paths are ignored by one of your .gitignore files: pipeline/art", ended not 0, AND staged all 123 paths. My sentence, sent as STATED, that an add by name takes a tracked file under an ignore rule without a word, was false in its second half, and the script leaned on that half.
+- Try 3, 6:39:52 PM, `commit-75d.sh` (it adds nothing: it holds the index as it lay to the 123 names, the three figures and the tree reckoned before): exit 0.
+
+### Slips of this stretch, each told at its hour
+
+A helper called with too few words (exit 1); `rev` is not on the machine (exit 127), told late; "the head's ASSETS.md is main's" sent unread and false; a comment that said no figure was typed where two words of the call were; the message's "the folder as committed" for the rides (RECIPE.md was laid after; the message now says so); two mails to K1 with a clock not read just before; two scratch reads that ended 1.
+
+### After commit 75: THE MOVE and its guard (commits 76, 77, 78), pushed
+
+- Commit 76, d7786094557c8cadd3f9ea3fcab38636b7681826 (made 7:09:57 PM, pushed 7:13:14 PM; tree 9ae3902d): THE MOVE, one file a body. The old `tests/world/bodies/tougher-painted.test.ts` is out; its cases lie in the reader `tests/world/bodies/tougher-painted.ts`; the keys on which no body stands ride `tests/world/bodies/tougher-painted-controls.test.ts` over the whole list; each body rides a file of its own under `tests/world/bodies/tougher-painted/` that hands the reader its own name alone. A red key of one body reddens that body's file and no other's.
+  - MEASURED before the move, 6:53 PM, the old file: Tests 6 failed | 65 passed (71). After the lay, each file alone: type check 6:58 PM exit 0; controls 7 passed (7), Camp Looter 16 passed (16), Ogre-Knight 16 passed (16) at 7:01 PM; Boar Raider 3 failed | 13 passed (16) at 7:02 PM; Siege Sapper 3 failed | 13 passed (16). The 71 names of the cases, before and after, compared by script: the same.
+- Commit 77, 1e5645074e1a01e16183a254a1597ad212b85fe0 (made 7:23:18 PM; tree dce336ed): one paragraph of two lines in each of the four `assets-src/body-la1-<name>-tougher/RECIPE.md` that says where the cases lie since the move. No old line is turned: the hours and counts written there are of the old file, as they were measured.
+- Commit 78, a0670eb4008bf385761ecfe0990802ccf6d77f7c (made 7:53:02 PM; tree e1405dd3): the list against the files, held by a case (floor reader 2's ruling of 7:19:03 PM, by sense: a case is owed, for the guard of bod303a (3) holds nothing of a listed body without a case). One file, the controls file, 54 lines in and 2 out: a function that reads no disk and gives three lists (a body of the list without a file; a file without a body of the list; a file that hands the reader another name), a case over the folder as it lies, and a MADE CONTROL on made names.
+  - MEASURED at that text, each file alone: type check 7:38 PM exit 0; controls 9 passed (9) at 7:39 PM; Camp Looter 16 passed (16); Ogre-Knight 16 passed (16); Boar Raider 3 failed | 13 passed (16) at 7:41 PM; Siege Sapper 3 failed | 13 passed (16) at 7:41 PM. In all 73 cases: 67 passed, 6 failed, 0 skipped; less the two new, the 71 names of before byte for byte.
+  - Seven controls in scratch, 7:42 PM to 7:46 PM, each a bent copy of the controls file laid over and taken back by its sum: three bend where the case points (red at each of its three asks, 1 failed | 8 passed), four bend the function (red at the ask that names the fault). Each was red where it was looked for.
+  - `tests/world/bodies/baked.test.ts` was NOT ridden for 76, 77 or 78: last at 5:42 PM, 2 failed | 38 passed (40).
+- The push of 77 and 78, one, forward, 7:56:55 PM: `agent/world-bodies-o1607` at a0670eb4 (read back by the script, by floor reader 2 and by the prober). The trailer check before it: 100 commits in 0c73d9b7..a0670eb4, none not as asked.
+- NOT DONE of commit 78: five lines of three `make.py` still name the old test file (Camp Looter 2, Ogre-Knight 1, Siege Sapper 2).
+- Line 7 of this clone's `.git/info/exclude` (`pipeline/art/`) is KEPT, by floor reader 2's ruling; who wrote it: UNKNOWN.
+
+### Slips after commit 75, each told at its hour
+
+A size of a scratch folder sent unread ("59,712 B"; read after: 60,069 B); a script that reads the tree run before the prober's line; the split of the eleven RECIPE lines wrong at first and set right; a sentence on two RECIPE files taken from a cut print; the text of the trailer check of commit 75 not kept; a clock read that shared a call with a note, twice (read again alone each time); the reader's go for one step read by me as a go for three and acted on at the first before he confirmed (he confirmed); a room read that also wrote a scratch file; "eight lines" written before it was counted (counted after: 8); a filter of mine in the compare of names that took out no line (73 against 71: a stop, told, cured on their lines by one compare more: the same); a read that printed some 600 lines; a scratch copy of 13,897,565 B written unweighed, which put my paper folder over the prober's bound (told first, removed on his line).
+
+### After commit 78: THE SIX STAND APART BY THE PART (commits T0 and T)
+
+- THE WORD. The lead's bod303a (3), by sense: the Camp Looter's piece comes for a round on a head where no case is red; how the six stand apart is this builder's pick with floor reader 2. The pick went to floor reader 2 on paper (8:05 PM) and to the lead as bod319 (8:06:53 PM). The lead's bod304a of 8:08 PM, by sense: the four picks stand; the six stand apart by the part, whole or not at all; nothing leaves but the two folders, their two test files, their names on the two lists and the two rows of `pipeline/art/held.json`; no key is touched and no take is made.
+- WHERE THE SIX LIE. Commit a0670eb4008bf385761ecfe0990802ccf6d77f7c (at origin as `agent/world-bodies-o1607`) is the place where the six cases and the two of `tests/world/bodies/baked.test.ts` stand red by name:
+  - `body-la1-boar-raider: its tougher form >` three cases: `clears the plan's first gate on every key on which the body stands: it differs from the regular's key of the same name`; `names the regular's frames, a key with its dark edge baked in each, on pictures that lie in its own folder`; `lays every key, its edge and the two baked on the regular's canvas`.
+  - `body-la1-siege-sapper: its tougher form >` the same three cases by name.
+  - `THE BAKED EDGE: the sources (assets-src/body-common/bake.py) >` the own case of `body-la1-boar-raider-tougher` and of `body-la1-siege-sapper-tougher`.
+- Commit T0, 6210e81e92a025b2986ad7edb7a1a8003d5e9e94 (made 8:42 PM; tree def4f085; local): RED FIRST. One file, `tests/world/bodies/tougher-painted-controls.test.ts` (1 line out, 42 in): a list `APART`, a function `stillLying` that reads no disk, and two cases: the tree as it lies (one ask, l.89) and a made control (four asks). A PICK, read by floor reader 2: three things are asked of a body that stands apart (the folder of its tougher form, its file of cases, its name on the list), so that a body which came back by half is red.
+  - MEASURED at that text, each file alone: type check 8:22 PM exit 0; controls 1 failed | 10 passed (11) at 8:23 PM, red at l.89 alone, six lines in its cause; Camp Looter 16 passed (16); Ogre-Knight 16 passed (16); Boar Raider 3 failed | 13 passed (16); Siege Sapper 3 failed | 13 passed (16); `baked.test.ts` 2 failed | 38 passed (40) at 8:25 PM. The five files of the tougher forms by name: 75 cases, 68 passed, 7 failed, 0 skipped; less the two new, the 73 of commit 78 byte for byte.
+  - Four controls in scratch, 8:26 PM to 8:27 PM, each a bent copy of the controls file laid over and taken back by its sum, each 2 failed | 9 passed (11): red at l.89 and at the one ask of the made control that names the fault (l.97, l.99, l.101, l.95).
+  - The head of T0 is red by design, nine cases: the new one, the six, the two of `baked.test.ts`. It went to no round.
+- Commit T, dcda5714dc641ebae5551490d9280b26b7f42513 (made 9:57:29 PM; tree 20eb0c4838206e117a7ff90278d11613afb8cc5b, reckoned before by this builder's script and made by floor reader 9 himself from the trees at origin; local): THE CURE. 198 files leave (the two folders `assets-src/body-la1-boar-raider-tougher/` and `assets-src/body-la1-siege-sapper-tougher/`, 98 files each, and their two files of cases under `tests/world/bodies/tougher-painted/`) and 3 are turned: `pipeline/art/held.json` (8 lines out, the two rows of the passed list), `tests/world/bodies/baked.test.ts` (5 in, 4 out: the two names leave `RULED` and `RECORD_OWED`, four lines of comment, the lead's fr9wp) and `tests/world/bodies/tougher-painted-controls.test.ts` (11 in, 5 out). No key touched, no take, no case skipped, none marked as an expected fail.
+  - THE STAGING: `git add -u --` over the seven names (a PICK: it takes tracked paths alone, turned or removed, and adds no new file): exit 0, 201 paths, 198 removed and 3 turned, and the tree held to the one reckoned before, all before the commit was made. The prober MEASURED the same question on his own seat first (git 2.53.0, the version of this seat too). Why the plain add ended not 0 on this seat at 6:35 PM stays UNKNOWN.
+  - THE STOP OF THE FIRST TEXT (9:09 PM). The first text of T handed the controls of the keys on which no body stands THE LIST alone. MEASURED: 1 failed | 8 passed (9), the case `the control holds something: a body of this file's list has such keys, and one has none` red at `tests/world/bodies/tougher-painted.ts:403`. READ: of this file's bodies the Siege Sapper is the one whose card says both sentences (STATED, a read of the cards), and he stands apart. My count of 11 green for that text was written by hand and never measured. Nothing was mended; the way went to floor reader 9 on paper and to the lead.
+  - THE WAY, each a yes of the lead (fr9ws (1), fr9wt, bod305a): in the controls file alone the call rides THE LIST AND THE BODIES THAT STAND APART together (`noBodyControlsOf([...REGULARS, ...APART].sort())`, l.21, six lines of comment with the word PICK above it); the declaration of `APART` and its doc line are hoisted to l.12 and l.13, the declaration not changed by a letter, the doc line with two words more, `(held below)`; one line of comment (l.28) says what is so. No line of the reader, no case and no ask moves. R takes it out with the rest.
+  - THE TWO CASE NAMES THAT STAY: `body-la1-boar-raider: such keys are only keys of its strike behind its first and keys of its recovery; MADE CONTROL: less one of the two sentences every key is asked` and the same of `body-la1-siege-sapper`. READ: they read the regular's own `part.json` (the reader, l.335) and the game's cards (`cardsOf`, l.77), no file of a tougher form. MEASURED: both green with the two tougher folders off the tree.
+  - THE 34 CASES THAT LEFT with their parts: 16 of the Boar Raider's file and 16 of the Siege Sapper's (on T0 each 3 failed | 13 passed: the six), and the two own cases of `baked.test.ts` (red on T0). 8 red, 26 green. Each stands by name in the message of the commit. T0 differs from a0670eb4 in the controls file alone; no ride at a0670eb4 itself is named.
+  - MEASURED on the text of T (controls file 99fc6a5f), Dec 14, 2026, MT, each file alone, one try: type check 9:28 PM exit 0, 0 lines; controls 11 passed (11) at 9:29 PM (T0's 11 names, its one red green now); Camp Looter 16 passed (16) and Ogre-Knight 16 passed (16), by name and mark T0's (cmp 0); `baked.test.ts` 38 passed (38) (T0's 40 names less the two); `danger.test.ts` 7 passed (7) at 9:45 PM. ONE CONTROL in scratch (9:45 PM): a copy of the controls file with l.94 turned, laid over and taken back by its sum: 1 failed | 10 passed (11), red at l.95 alone, three lines of `body-la1-camp-looter`.
+  - RED ON THIS HEAD, three files, none made or cured by T, each MEASURED once on T and NOT MEASURED at a0670eb4 nor T0:
+    - `tests/world/sheets/passed.test.ts` (9:32 PM): 1 failed | 2 passed (3): `a part passed by whole > has no frame, no look, no source and no original in any pack of the game, and the check says that it is passed by`, 22 faults, at l.37. THIS WAS A STOP OF THE ROW: I had put the file into the row as green by forecast.
+    - `tests/world/sheets/held.test.ts` (9:41 PM): 1 failed | 2 passed (3): `a look the pack holds back > is named by the packer with its reason, and its frames are in no pack of the game`, the same 22 faults byte for byte (cmp 0), at l.83.
+    - `tests/world/bodies/outline-judge.test.ts` (9:46 PM): 3 failed | 22 passed (25): `body-la1-gargoyle-hound (regular)` and `body-la1-siege-sapper (regular)` (each `baked after the judge's run; run the judge again`, at l.244) and `names no body under the gate, the giants' painter's among them, and measured each one's edge frames as they lie` (l.418). A forecast of 2 stood before the ride.
+    - READ: the 22 faults are all of `public/assets/la1` and name the regular Gargoyle Hound and the regular Siege Sapper alone; the pack was last made by da30e066 (Dec 12, 3:10 PM MT), the two sources were turned after it by 271babde (Dec 12, 11:37 PM MT) and 44fcd752 (Dec 13, 2:26 AM MT), all under a0670eb4. The message of 271babde already names the three files red (1 failed of 3 twice, 21 lines; 2 failed of 25).
+    - THE LEAD'S bod305b (9:43 PM), by sense: NO BAR; a fault of the packer's check that names a source newer than its pack is no red key; the cure is the sheets builder's one pack of Land 1 and the judge on the packed line, in the round that takes this line, after the tenth; that round packs first and rides the three files in its whole list before main moves.
+  - NOT RUN: the whole npm test, the build, every other test file.
+  - ONE LINE OF THE MESSAGE OF T IS NOT EXACT, and it stays, since nothing is amended: its NOT DONE names five lines of three `make.py`. READ on the tree of T after the commit: three lines of two (Camp Looter l.52 and l.80, Ogre-Knight l.145); the Siege Sapper's two left with its folder and come back with R.
+- R, LATER, not now (the lead's bod304a, Q2, by sense): ONE commit, a plain revert of T, as the first commit of the piece that cures the two parts, after the look sample of Phase 3 or after a new word of the lead that gives a take.
+- NOT DONE: the merge of main into this head (the lead's bod304a, Q3, by sense: this builder's, one true merge, after his GO has moved main for the tenth); three lines of two `make.py` that still name the old test file (the Siege Sapper's two left with its folder).
+- THE READER. Floor reader 2 read the pick and the texts of T0 and T and gave the go for T0's row; from 8:28 PM floor reader 9 read in his stead (the lead's idle332) and PASSED T0 and T by their full shas (T at 9:59:27 PM).
+
+### Slips after commit 78, each told at its hour
+
+The clock read in one call with a notes echo, twice (8:03 PM, 8:30 PM), read again alone each time; a scratch copy of 13,897,565 B written unweighed, which put the scratch folder over the prober's bound, told first and removed on his line; a weight of prints sent unread ("about 250,000 B"; read after: 104,122 B) and set right in the next line; an hour typed by hand into a note; several reads that printed far more lines than were needed; the control cP first bent at a comment line, seen in its diff and made anew at l.73 before any ride; a first search that passed `pipeline/art/` by (line 7 of the clone's exclude file), run again with the two u's and told.
+
+### Slips of the row of T, each told at its hour
+
+The two sheets files (`passed.test.ts`, `held.test.ts`) put into the row of T as green by forecast, where earlier pieces had said NOT RUN by name: the first rode red and stopped the row; "first ride on this name" written of them, which was false (the message of 271babde names them red); the hours of three commits given in the machine's zone as if they were Mountain Time, set right in the next line; "FOUR calls" written for three; the clock read in one call with a notes echo (9:27 PM), read again alone; an hour typed by hand into a note; the count of 11 green for the first text of T, written by hand and never measured (above); a line of the draft of the message that began with the word tree, caught by my own check before it went; paths and sums sent to the prober without the files, twice (the probe, the paper of the commit): he gives no call he has not read, and the probe was never run; the call of the commit carried a note line before the script and a clock read behind it; the message of T names five lines of three `make.py` where the tree of T holds three of two (above).
+
+### NOT DONE
+
+- T0, T and this entry are local at the hour of this entry: the push is asked of the prober by itself, behind floor reader 9's PASSED.
+- The merge of main into this head (the lead's bod304a, Q3, by sense: this builder's, one true merge, after his GO has moved main for the tenth).
+- R, the plain revert of T, as the first commit of the piece that cures the Boar Raider's and the Siege Sapper's tougher forms: later, on a word of the lead.
+- The cure of the three files red on this head: the sheets builder's one pack of Land 1 and the judge on the packed line, in the round that takes this line (the lead's bod305b (4)); nothing of it by this builder's hand.
+- Three lines of two `make.py` (Camp Looter 2, Ogre-Knight 1) still name the old test file.
+- A case that holds the painted tougher forms to the passed list: its own small piece.
+- Whether the Camp Looter belongs on the list of `danger.test.ts`: UNKNOWN, not asked.
+- `ASSETS.md` rows owed for the tougher Ogre-Knight; those of the tougher Siege Sapper and Boar Raider are owed when their folders come back with R.
+- No eye has judged the 23 keys at the size of the game on land 1's palest and darkest floor.
+- NOT RUN: the whole `npm test`; the build; any ride on a commit itself (every ride was on the lay whose tree the commit holds).
+
+NEXT: the push of T0, T and this entry; the mail of the piece to the lead; then the next body of the list, the Rookery Gargoyle (the lead's bod300a (6)).
+
+## Dec 14, 2026, 5:56 AM MT, ROW O1426: THE TOUGHER SIEGE SAPPER (EN7-5): NINE TAKES, SEVEN WORKING SHEETS, NOT BAKED; THREE ROWS ON THE PASSED LIST; FOUR HEADS AT ORIGIN, THE LAST TWO RED BY NAME
+
+NOT A REV. The body waits red for its look sample, as the tougher Boar Raider does (the lead's bod297a (1), bod300a (4) of Dec 14, 5:12 AM MT). Working pictures: the look sample of Phase 3 is not approved, no key is called passed, no picture is finished. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+THE HEADS, each PASSED by floor reader 2 by its full sha, at origin on `agent/world-bodies-o1607` since 5:54:34 AM MT (ONE push on K1's line, forward, no force; the name stood at 17d783c3c7289d055ea34af559e313b5f24650c1 before):
+
+| head | what it holds | state |
+|---|---|---|
+| 4755e93a5de22044b70f0c726770de0aab7d571b | the failing test of this body; the keys on which no body stands, by the game's own word (`tests/world/bodies/tougher-painted.test.ts`) | red, a failing test first |
+| d7ce8810a7c29f452e6846fe0e069eebd36a58ad | the failing test of the fit: a sheet's one factor is fitted from the keys on which the body stands (the same file) | red, a failing test first |
+| 0b341641ac643f5fd268397f12fed51981f78776 | `assets-src/body-la1-siege-sapper-tougher/` (98 files, new) and the body's name on RULED and RECORD_OWED of `tests/world/bodies/baked.test.ts` | RED BY NAME: nine cases, each with its cause in the commit's message |
+| 43ed041063367e1cd43aae193b52f8e607fc2561 | three rows on the passed list of `pipeline/art/held.json` (the lead's bod301a) and one line of the body's RECIPE.md | RED BY NAME: eight cases, the same but the danger test's |
+
+WHERE THE BODY STANDS (the whole of it is `assets-src/body-la1-siege-sapper-tougher/RECIPE.md`; nothing of it is typed anew here):
+- Nine takes of the body's sixteen are spent, each naming its model in the call; seven sheets are kept as working pictures; the wind-up's first take and the recovery's first take are entered and not kept. Seven takes are left and none is asked: no take of this body without a new word of the lead.
+- THREE DEBTS NAMED FOR THE LOOK SAMPLE by the lead's bod300a: the first two keys of the wind-up, NOT PASSED by the plan's first gate (their figures in RECIPE.md and gates.json); the smoke of the strike's third key, not as his words ask. My pick for the wind-up was NOT taken. The recovery is closed, its second take kept, with its five debts.
+- Not baked: `baked/` holds no picture while a key the first gate is asked of is red. The part is in no pack and no round.
+- make.py is the Boar Raider's tougher form's with the fit of a sheet turned (the lead's bod298a, bod299a (3) and (4)): which keys carry no body it reads from the game's own data; none is listed.
+
+MEASURED by the bodies builder, each file alone, each ride once (the whole `npm test`: NOT RUN):
+- `tests/world/bodies/tougher-painted.test.ts`, behind the folder's last write, 5:25 AM MT: 54 cases, 6 FAILED, 48 passed (this body's three and the Boar Raider's three).
+- `tests/world/bodies/baked.test.ts`, 5:26 AM MT: 39 cases, 2 FAILED, 37 passed (the two bodies' one case each).
+- `tests/world/bodies/danger.test.ts`: RED at 5:23 AM MT, 7 cases, 1 FAILED, 6 passed; behind the three rows, 5:42:56 to 5:43:12 AM MT: 7 passed of 7.
+- `tests/data/passed-packs.test.ts`, 5:43:29 to 5:43:30 AM MT: 2 passed of 2. Floor reader 2's fact: it skips every part whose pack lies in public/assets, and la1 lies there; it says little of the three rows.
+- The type check: clean, 5:06 AM MT, once, before commit 0b341641; no .ts file is turned after it.
+- NOT RIDDEN: `tests/world/sheets/passed.test.ts`, the packer's whole check and the test that holds the three rows. K1 gave it no bound on this machine; by the lead's bod302a (2) the round that takes the piece rides it before main moves. That it is green at this head: UNKNOWN.
+- The two red tests were not ridden again at 43ed0410: their last ride is of 5:25 to 5:26 AM MT.
+
+THE DANGER FINDING (the keeper's row O3890). `danger.test.ts` asks a frame in its pack of every part that says `dangerTest` and is not on the passed list; the three painted tougher forms (Ogre-Knight, Boar Raider, Siege Sapper) say the word and lie in no pack. That the test was red at origin before my heads is RECKONED, not ridden. I offered two cures and picked the second; THE LEAD RULED THE FIRST (bod301a, 5:29 AM MT): one row each on the passed list, each with his why; a row leaves on his word alone; no word of the test is turned, the word stays in the three part files. The data builder's ONE read: YES for the file at md5 84354062aaa2328a3d250539eebde36f (5:45:53 AM MT); that the three folders hold a part.json is STATED by me to him, measured by `ls` on my tree. THE COUNT: ten rows stood on this branch, not the nine of bod301a (the tenth, the Battering Rammer's tougher form, of 21b72f58e; its word, STATED by its own why: the lead's mails of Dec 12, 2026, 6:11 and 6:27 AM MT); thirteen now.
+
+SLIPS, all mine but where said:
+- SLIP 63 AND ITS CAUSE (commit 17d783c3c7289d055ea34af559e313b5f24650c1, the report alone): the close's print held 11 lines where 10 were looked for. I stopped, told K1 first and floor reader 2 then, and mended nothing. THE CAUSE, read in the texts: the closing tool takes the lines of a commit that begin with `parent `; a line of my message began with that word, so the tool took it for a second parent. The commit has ONE parent (MEASURED by a read; floor reader 2 made the commit anew from its texts and read the same sha). K1's ruling of 2:13:58 AM MT: the commit STANDS, nothing amended; since then no line of a message of mine begins with a head word of a commit.
+- THE LEAD'S mp248 (3) and (4), 2:09 AM MT, carried: the find at the tougher Ogre-Knight's first still of the tell is taken as a working pick, no cure and no take, for the eye at the look sample; a head that ends red on the tougher Boar Raider's rows alone is taken as such, NOT a finished head, and nothing lands from it before its look sample.
+- SLIP 64 (2:31 AM): one git READ typed without the two flags. It printed one short sha; the status after, under the flag, was as before. Told to K1 and floor reader 2 at 2:33 AM MT. Nothing mended.
+- SLIP 65 (2:33 AM): I typed the sum of a diff by hand in a mail and typed it wrong (the paper attached to the same mail held the true one). A sum is copied from its print, never typed.
+- SLIP 66 (3:53 AM): a look for live processes before a ride was not named to K1 beforehand; he noted it.
+- SLIP 67 (4:06 AM): a mail of one word, sent to K1 by mistake; corrected at once.
+- SLIP 68 (4:29 AM): I gave small-sheet.py as 163 lines, unmeasured; it has 186. Floor reader 2 counted it.
+- SLIP 69 (4:36 AM): the failing test's paper said "50 cases become 53"; by his count 54. A count by hand.
+- SLIP 70 (4:39 AM): a ride's looked-for count was reckoned from a ride that lay BEFORE the maker's run. MEASURED then: 54 cases, 10 failed, 44 passed. A STOP by the count, to K1 first; nothing mended, not run again.
+- 5:13 AM (his finds in RECIPE.md's first text): his hour mail written as of 5:08 AM, it went at 5:07:40 AM; all five of the recovery's debts given as his, the fourth (the speck) was mine; "below, the wind-up" where the section lies above. Turned before the laying.
+- 5:46:56 AM, A STOP: the commit's first text ended 7 at its `git add`: the store's own exclude file names `pipeline/art/` (not mine, not touched); git staged the tracked file, warned and ended 1. Nothing committed, nothing mended. By K1 and floor reader 2: a second text with NO add that held the staged list, the counts and the two staged ids before the one commit (5:50:03 AM MT). My paper had not asked what the store ignores.
+- The count's line of take 7 says "strike 1 of 1" (bod298a (1)); bod300a (3) speaks of two takes left of that sheet. Both are written as they stand, nothing reckoned between them.
+
+NOT DONE:
+- The look sample: no eye has judged the 23 keys at the size of the game but for the recovery's three (the small sheet) and the strike's two with no body (floor reader 2's look on flat tones). No figure of the look is held as a pass.
+- ASSETS.md carries no row for the takes of the three painted tougher forms: owed by me for all three.
+- Whether a painted tougher form needs the cure of `assets-src/body-common/rim-gaps.py`: UNKNOWN, not read.
+- Which other test files that read assets-src from the disk the new folder turns red: UNKNOWN beyond the four ridden above.
+- The capture builder's line of 5:42:26 AM MT (nothing asked): `assets-src/body-ice/proof/turn-measures.json`, a record, names a judged ride that left with the tenth cut of the stored rides. Whether that measure is taken anew on a ride the tree holds is the lead's and mine to say once the tenth is in.
+- No picture is attached: no new picture was made since the recovery's small sheet of 4:34 AM MT, read by floor reader 2 (his last word on it 4:36:48 AM MT).
+
+NEXT: the Camp Looter's tougher form (EN8-5), then the Rookery Gargoyle's and the Crow Swarm's; the Gargoyle Hound last; the Boar Raider and the Siege Sapper wait for their look sample.
+
+## Dec 14, 2026, 2:07 AM MT, ROW O1426: THE TOUGHER OGRE-KNIGHT (EN7-3): EIGHT WORKING SHEETS, BAKED; ITS HEAD AT ORIGIN, RED BY THE BOAR RAIDER'S ROWS ALONE
+
+STATE: origin `agent/world-bodies-o1607` = 8967316024307220c71925a4e40681646b42beb9 (pushed 2:06:37 to 2:06:44 AM MT,
+forward, no force; floor reader 2's PASSED of each sha by its full name, 2:04:27 and 2:05:27 AM; K1's push line of
+2:06:29 AM, his line to the lead first). Three commits beyond acbb5477:
+- f67dbec0 (commit 64, pushed 9:29 PM Dec 13): the Ogre-Knight's name in the list of `tests/world/bodies/tougher-painted.test.ts`,
+  RED BY INTENT, laid before its first take.
+- 45168375 (commit 65): three asks of that test (T1 a clause TURNED, T2 and T3 new), RED BY INTENT, one path, 30 lines
+  in and 2 out. NOT MEASURED: that head's own tree; the red rides ran with the takes laid untracked.
+- 89673160 (commit 66): `assets-src/body-la1-ogre-knight-tougher/` (139 files, 47,065,328 B, the largest 1,677,777 B)
+  and `tests/world/bodies/baked.test.ts` (7 lines in, 0 out: the two names of pr325).
+THE HEAD ENDS RED on four rows, all of the tougher Boar Raider: three of tougher-painted.test.ts (its two of the bake
+and its first gate) and its own case of baked.test.ts. By the lead's bod297a (1) and pr325 (2) they stay red until its
+look sample. It was pushed and NOT mailed to the lead as a finished rev (a working pick; floor reader 2 names it).
+
+THE LEAD'S WORDS: bod297a (4) to (7) (the Ogre-Knight next; working pictures; three takes a clip, sixteen a body; the
+model the body's RECIPE.md names in every call); pr325 (both tougher forms ruled baked on the ground of gp195; the
+bodies builder the one writer of the list; the red shown once, then the names; which head the names stand over).
+
+MEASURED (each print read by floor reader 2 by his own sum):
+- 11 takes made of 16, each by ONE call that names `gpt_image_2_6_flare`; 8 KEPT AS WORKING PICTURES, one a sheet
+  of own.json; takes 1, 3 and 4 lie in original/ NOT KEPT; all eight clips CLOSED; 0 approved; no key called passed.
+- tougher-painted.test.ts, that one file, one ride each: T1 and T2 laid `Tests 16 failed | 12 passed (28)` (1:06 AM);
+  T3 beside them `Tests 17 failed | 13 passed (30)` (1:26 AM); after make.py's run `Tests 5 failed | 25 passed (30)`
+  (1:35 AM); after the bake `Tests 3 failed | 27 passed (30)` (1:46 AM): this body's fifteen green.
+- baked.test.ts, that one file: as it lay `Tests 2 failed | 36 passed (38)` (1:50 AM); with the two names
+  `Tests 1 failed | 37 passed (38)` (1:51 AM).
+- tsc: `tsc exit 0`, no line (1:52:53 to 1:53:06 AM), after both test texts lay.
+- the bake, once, exit 0 (1:44 AM): baked/ 27 pictures; part.json's content equal to make.py's by `jq -S`.
+- the trailer check over 0c73d9b7..HEAD: 88 commits, 88 with the one trailer once.
+A green mark is the test's measure on working pictures. It calls no key passed and no picture finished.
+
+STATED: make.py's one run, exit 0; the plan's tool's last line `27 keys, 0 fail`, the tool's word on working
+pictures, held as no pass of the look.
+
+A FIND (RECIPE.md, `A find`): the test's T2 holds the BOX of keys/index.json, not the paint over the alpha line. The
+idle's first key has one faint row at its head and one at its foot; the same faint edge rows lie on six keys of this
+form and on five of the regular's own. No painted pixel lies outside a box. No mend, T2 not turned: a working pick
+with floor reader 2's read (1:39:05 AM). UNKNOWN: why the edge rows are faint.
+
+THE LIST (pr325 (5)): on this head `RULED` holds EIGHTEEN names before mine (main's sixteen and the giants painter's
+two, the tougher Battering Rammer and the Ironclad Captain); my two stand in one line behind them; none is turned;
+each has its line in `RECORD_OWED`.
+
+NOT RUN on this head: the whole npm test, the build. No eye has judged the 27 keys at the size of the game.
+UNKNOWN: whether the danger test of this form's pictures is held anywhere (part.json carries the regular's word).
+
+SLIPS of this stretch (mine): 50 a line count of a runner typed unread; 51 a count of differing lines typed one
+short; 52 a looked-for's line count typed unread; 53 a look that named the regular's sheet in the wrong folder and
+ended 1; 54 a looked-for `no pyc` named without its scope; 55 two figures written from memory before a send; 56 a
+sheet's room compared without a read; 57 `tallest of any look` typed from notes, held only among kept sheets; 58 the
+strike's first words would have stopped the maker (found by floor reader 2 on paper); 59 figures by hand in a
+looked-for; 60 a compare typed with wrong line numbers; 61 not found by its number in my notes: UNKNOWN which it
+was; 62 the bake's argument worded with `assets-src/` in front (caught on paper). Each was told when found; none
+went into a record as a measure.
+
+NEXT, in the order I hold: the Siege Sapper, by the same bounds; then Camp Looter, Rookery Gargoyle, Crow Swarm; the
+Gargoyle Hound last. The Boar Raider waits as it lies for its look sample.
+
+## Dec 13, 2026, 9:07 PM MT, ROW O1426: THE TOUGHER BOAR RAIDER STOPS AT 16 TAKES WITH 4 KEYS RED; ITS SOURCES AT ORIGIN
+
+STATE: origin `agent/world-bodies-o1607` = acbb5477a0b2e78af5ebd519625deb30fb3c894d (pushed 9:07:14 PM MT, forward,
+no force; floor reader 2's PASSED of 9:04:16 PM, K1's yes of 9:06:56 PM). It carries two commits beyond e84494da:
+45fb2f46 (the failing test, `tests/world/bodies/tougher-painted.test.ts`, RED BY INTENT) and acbb5477 (the 98 files
+of `assets-src/body-la1-boar-raider-tougher/`, 32,901,833 B, WORKING FILES that enter no round and no pack). The
+head stands over the red test. No key is called passed. The part is registered nowhere and nothing of it is baked.
+
+THE LEAD'S WORDS: bod284a (PAINT THEM); bod289a (16 takes in all, three a clip); bod291a; bod294a (the ONE change
+is THE DARK, a working look in four bounds, a debt for the look sample); bod295a (take 14 lies in the map NOT KEPT;
+at 16 the body stops); bod296a (the eighth and ninth runs, no tenth, no seventeenth take); bod297a (the Boar waits
+as it lies for the look sample of Phase 3; no key is touched; the line 34.6 is not moved; the test stays red; the
+sources to origin are K1's to say; the Ogre-Knight is next, the cause first).
+
+MEASURED (the plan's tool through make.py, nine runs; the line of the first gate 34.6; each print read by floor
+reader 2 by his own sum):
+- 16 takes made of 16, each by ONE call that names `gpt_image_2_6_flare`; 5 KEPT AS WORKING PICTURES (t1_move,
+  t1_idlehit, t1_arrival, t1_windup, t3_strikeend); 0 approved.
+- after the ninth run: 23 keys, 19 PASS, 4 RED: strike-2 34.2 (take 14), death-1 34.4 (take 15), recovery-1 31.2
+  and recovery-2 32.8 (take 16). The second gate and the height hold on all 23.
+- three clips closed at three takes with no kept sheet: the strike, the death, the recovery. Takes 14, 15 and 16
+  lie in the map NOT KEPT. Take 16's paint also lies on the sheet's right edge (floor reader 2's measure).
+- the sixteen takes' sums (sha256) and the map's lie in the part's RECIPE.md, with every take's words.
+
+STATED (my own probe `cause.py`, one ride, exit 0; its pair equals gates.json's on 23 of 23 keys; no test holds
+its figures): a pixel counts only when its lightness moves by more than the tool's step, darker or lighter. The
+regular Boar's own dark paint is 39 to 53 in the hundred of an overlap and little of it counts (10 to 29 in the
+hundred); the lighter paint carries the measure. The red keys count less in every class of lightness and lose most
+at the feet and, on three of the four, at the top fifth. Short of the line: death-1 by 3 px, strike-2 by 5,
+recovery-2 by 25, recovery-1 by 50. Went to the lead as bod300 (8:52:56 PM MT).
+UNKNOWN: that the low top fifth is the regular's pale head kept by the maker's l.47; it is my reading.
+
+NOT RUN on this head: npm test, tsc, build, the bake (baked/ is empty while the maker ends 1 on a red key).
+READ, not run: the test's l.139-142 fail with any key under the line; its l.99-109 ask the baked pictures.
+
+DEBTS FOR THE LOOK SAMPLE (in RECIPE.md): the 4 red keys; the head (the regular's pale head on all 16 takes); the
+gear one step darker than the approved crop by intent (bod294a); the recovery's edge.
+
+SLIPS of this stretch (mine): 42 two `python3 -B -c` looks; 43 an empty python typed; 44 a sheet's size typed
+unread in a paper; 45 a cp of two texts not needed; 46 a `py_compile` named to nobody; 47 a 94 B diff written into
+scratch unnamed; 48 a time typed unread in a paper (mended before its sum); 49 a second unnamed `py_compile`
+(9:03:51 PM; its compiled file out on K1's word); two copies of the commit's papers laid in scratch unnamed.
+
+NEXT: the Ogre-Knight's tougher form (EN7-3), bod297a (4) to (7): the first words aim where the cause points: the
+approved figure's own values where his regular is light, its pale trims where his regular is dark.
+
+## Dec 13, 2026, 5:23 PM MT, ROW O3841 (the keeper's, mine): THE BAKED PARTS' TEST ASKS EVERY BAKED PART'S TRAIL AND PASSES OVER NO PART OF THE RECORD UNSAID
+
+BEFORE THIS ROW, owed to this file: e0f38bc406123dee90d91a4773259d05942731b6 (row O3828's fourth clause and its
+entry, below) went to agent/world-bodies-o1607 in the push of 4:41:54 to 4:41:56 PM MT (my clock), forward only
+from 8da1cda2 (MEASURED by ls-remote before and after in the script's print, the AFTER line read by me against the
+sha), behind floor reader 2's PASSED of the tip and K1's yes. The trailer check before it: 81 of 81. K1 read it
+back at origin (4:43:13 by his clock). bod283 went to the lead at 4:42 PM; his bod283a (5:05 PM): the head TAKEN,
+"a round after the tenth, (A) whole before (B)"; the owed measure takes the fuller pack too at his GO; where an
+event's bodies land against the view stays UNKNOWN and is named so in that measure; the five fenced reds wait.
+
+THE KEEPER'S TWO THINGS (4:53 PM): (1) one line owed to the lead and him, whether tougher pictures are owed or a
+fault stands (row O1426). bod284 (4:55 PM): PICTURES OWED, NO FAULT OF CODE: the catalogue names a tougher picture
+for each of ten regulars of land 1; two hold a further part and stand in the pack; seven are unpainted; the tougher
+Battering Rammer is painted (the giants painter's) and stands in no pack and no line (O3087). The lead's bod284a
+(5:00 PM), O1426: "MY WORD: PAINT THEM", each by its body's own painter, one body at a time; that work is BEGUN
+and is in no part of this head. (2) ROW O3841, this head.
+
+WHAT (commit c7c47ed51f6c3b239e54e066ebddb18ae23fac9f): tests/world/bodies/baked.test.ts alone, 60 lines in, 2 out
+(numstat), no expect out; 449 l. Found by the seat's own sweep of its test files (rule 24 (1)).
+- TOOTH 1. The clause that asks a baked part's trail stood inside `if (existsSync(marksFile))`: a baked part with
+  no marks.json passed, asked nothing (the maker lets such a part through too: assets-src/body-common/bake.py
+  l.70). NEW: the helper noTrail (l.201 to l.211), its two cases on a tree made and removed under the system's
+  temp place (l.238 to l.259), and the case of the sources: every baked part holds its trail (l.340 to l.344).
+- TOOTH 2. The pack case passed over, without a word, a part of the record the pack does not name and a part
+  whose pack size is not the record's. NEW (l.389 to l.400 and l.445 to l.447): a part the record names and the
+  pack does not hold is red; a part at another size is red unless it has its dated line of OTHER_SIZE (empty
+  today); a line for a part at the record's size, or without its date, is red.
+- TWO PICKS (pr250: each opens with the word and says how to undo it), for the seat's record: noTrail at l.203
+  (UNDO: the function, its two cases and the one case of the sources); OTHER_SIZE at l.392 (UNDO: the list, the two
+  lists the case fills and its three last lines). Read by floor reader 2 (5:07:59 PM: "The two PICK marks stand").
+- THE CROSSING, MY PICK, to the lead under pr247 (2)(b) (bod285, 5:02 PM), NOT ANSWERED when this was written: the
+  clause of tooth 1 asks a marks.json of every folder whose part.json says `baked`, the giants painter's and the
+  knight painter's among them. STATED (my own read, held by no count of a test): 18 such folders, 18 hold one.
+  The new case of the sources is green on them, so it asks nothing new of either seat today.
+
+MEASURED, ELEVEN CALLS, each one file alone, node 0 before each, the runner judging the read against a looked-for
+written before the ride (places, counts, AssertionErrors, the ride's exit); behind floor reader 2's GO and K1's yes:
+| Call | What | Read |
+|---|---|---|
+| 1 | the old text | 33 passed |
+| 2 | the new text | 36 passed |
+| 3 | control: the helper asks the part.json | 1 failed, 35 passed; red at l.257 |
+| 4 | control: a dated line of OTHER_SIZE for a part at the record's size | 1 failed, 35 passed; red at l.448 |
+| 5 | control: a line with no date | 1 failed, 35 passed; red at l.446 |
+| 6 | control: a copy of the record with one name more, that the pack does not hold | 2 failed, 34 passed; red at l.362 and l.446 |
+| 7 | control: a copy of the record with the Boar Raider at another size | 1 failed, 35 passed; red at l.447 |
+| 8 | the record's copy of call 6 under the OLD text | 1 failed, 32 passed; red at l.321 |
+| 9 | the record's copy of call 7 under the OLD text | 33 passed: the old text asked nothing of a part at another size |
+| 10b | tsc | exit 0, no lines |
+| 11 | control: the helper asks a file that stands nowhere | 3 failed, 33 passed; red at l.254, l.257 and l.343 |
+Call 11 is floor reader 2's line against (5:07:59 PM, pr271, one control a clause: no control showed l.343 red,
+the row's own clause, nor l.254); answered by the ride. After every control the test and the record came back by
+their sums. The controls of calls 6 to 9 bent COPIES of my own record assets-src/body-common/proof/baked-ledger.json
+in scratch, named to K1 before; no copy of the pack was bent.
+NOT RUN: the whole npm test, the build, every other test file.
+
+THE PUSH OF THIS HEAD: floor reader 2 CLEARED the papers (5:20:09 PM), read close 60 and PASSED the tip c7c47ed5
+(5:21:45 PM); the trailer check before the push: 82 of 82; the push once, alone, by full sha, forward only from
+e0f38bc4, 5:22:28 to 5:22:29 PM MT (my clock), the AFTER line of 5:22:29 PM read by me against the sha (MEASURED by
+ls-remote before and after in the script's print). The end line went to K1, floor reader 2 and floor reader 1, the
+full sha to the keeper, bod286 to the lead (5:22 PM). This entry is a text alone, laid after that push.
+
+(5) OF bod282a, AN ADDENDUM BY READING (4:47 PM), no ride: every body of an arrival and of an event is born off
+screen (src/sim/director/index.ts spawnPlace l.272 to l.275; the stampede l.1366 to l.1369; the ring l.1453 to
+l.1455, its reach at l.529) and comes in by its own motion; state.director.onScreen (l.1732) is written there and
+read by no cap of the director. So by reading nothing of the director bounds how many stand in view at once; only
+a ride can say. NOT READ: the enemies' motion; onScreen outside the director.
+
+FOR FLOOR READER 9, READS ALONE, nothing ridden, nothing written into a tree: the sheets of lists 74 (147 l.),
+80 (45 l.), 85 (38 l.) and 86 (33 l.), each to him and to floor reader 1, each checked by floor reader 1 at main.
+
+THE SEAT'S SWEEP OF ITS OWN TEST FILES (pr289 (4)(ii)), read whole since the last entry: baked (this row),
+battlement, boss-hit-cap, boss-hit-door, clip; crest-rides begun. Candidates kept in the seat's notes and not yet
+told as rows: clip.test.ts l.246 to l.249 (the elite's tell asked against the regular's own card, not the plan's
+least); the regular's cases there hold no key counts of move, idle, arrival, hit and death (keys.test.ts to be
+read first); l.120 types nine names.
+
+SLIPS, mine:
+28. The close of the last head: I typed "11 l" for a file of 10 lines. Found by floor reader 2.
+29. I told floor reader 9 that his lists come after the keeper's two things, and the keeper the reverse. Set right
+    at 4:56 PM: O3841 first.
+30. Sheet 74, two numbers of place: rows 178 and 184 are stubs.ts l.117, not l.118; row 269 is events.ts l.16
+    (l.351 is row 272's). Found by floor reader 1. Classes and counts stand.
+31. An unnamed `bash -n` of the runner row5.sh (it printed nothing, exit 0). Told K1 and floor reader 2.
+32. Sheet 85, two things of words: rows l.30 and l.39 say every case passes the helper, and cases 1 to 3 do,
+    case 4 calls neither; find 1's last sentence overstates (world.ts l.456 is code, and its opening turned would
+    redden l.30). Found by floor reader 1. Not yet set right on the sheet.
+33. Call 10: I typed the tsc script bare, not behind `bash`; it ended 126, "Permission denied", and did not run.
+    Told K1 first; ridden once anew on his yes as call 10b.
+
+## Dec 13, 2026, 4:39 PM MT, ROW O3828, THE FOURTH CLAUSE (the lead's bod282a): THE PACK NO MORE THAN THE EVENT'S CAP OF ITS OWN ROW; THE GAP OF THE TWO COUNTS NAMED
+
+BEFORE THIS CLAUSE, owed to this file: 8da1cda2d7427c5aca1fd02bd9cfade592e9b6f3 (the row's three clauses and their
+entry, below) went to agent/world-bodies-o1607 in the push of 4:22:41 to 4:22:43 PM MT (my clock), forward only
+from 0ffc647d (MEASURED by ls-remote before and after in the script's print, the AFTER line read by me against the
+sha), behind floor reader 2's PASSED of the tip (4:21:11 by his clock) and K1's yes (4:22:35 by his). The trailer
+check before it: 79 of 79. K1 read it back at origin (4:24:25 by his clock). bod282 went to the lead at 4:23 PM.
+
+THE LEAD'S WORD (bod282a, 4:28 PM): (1) the head at 8da1cda2 TAKEN, a round after the tenth, (A) whole before (B).
+(2) "QUESTION (vi), WHICH CAP: YOUR PICK STANDS. The clause bounds the pack by the cap during an event of the
+windows own row, read by its name, no number by hand." (3) "ONE GAP READ BY ME, yours to check at the source
+before the clause is written ... my reading is that its comment names this gap in one line." (4) "THE RIDE: the
+one test file alone, with a control red at the new clause, on K1s yes, once the clause is written and floor
+reader 2 has read it." (5) the owed measure stays owed; before its GO I say by reading whether a Freeze can hold
+more bodies than the ordinary cap inside an event. (6) the request line for kit/REQUESTS.md stands as worded.
+
+WHAT (commit effbbd352d3b2571d20d2edd57afc224dc14b3e8): tests/world/bodies/ice-thaw-time.test.ts, 7 lines in, 1 out
+(a comment's words), no expect out (41 expects before, 42 after; 131 l).
+- l.36: the three names cap_event_phone, cap_event_ipad, cap_event_computer (game-plan/BALANCE.md l.297 to l.301).
+- l.63, THE CLAUSE: each case's held.heldAll is no more than the event's cap of its judged ride's own cap row, read
+  by its name. No number is typed.
+- l.59 to l.62, its comment. PICK (pr250: it opens with the word, and says how to undo it: this expect and
+  EVENT_CAP_OF): the director's arrivals stop at the ordinary cap and an event alone takes the count past it, up
+  to the event's cap (src/sim/director/index.ts l.199 to l.202, the director's own PICK), so a true record may
+  stand over the ordinary cap. The pick is the lead's ruling (bod282a (2)); it is listed here for the seat's record.
+- THE GAP, checked by me at the source at this head before the clause was written, and named in the comment: the
+  record's heldAll is the count of every enemy not gone with health while every one is shown held (the maker
+  src/world/bodies/dev/ice-thaw-time.mjs l.142, l.145; src/world/bodies/dev/dev.ts l.1123, l.1125): any owner,
+  parts too. The director's caps count the owner enemies' bodies that are no part (src/sim/director/index.ts l.192
+  to l.196; the event's cap at l.234, l.830, l.1519). So the record's count may stand over the director's by parts
+  and by another owner's bodies. I read the count as the lead does; the clause reads a stored record and cannot
+  count anew. No file of src/ is turned; the record is not made anew; the maker was not run.
+
+THE FENCE'S RED, CARRIED, NOT CURED: the file's first case is red before and after (l.43 before, l.44 now: the
+same line, one lower). The row's green is 4 passed, 1 failed of 5; NO ride read 5 of 5.
+
+MEASURED, each ONE call alone, node 0 before each, no pipe behind the runner, by /tmp/w/o-tc5/row4.sh over
+/tmp/w/o1995/rides.sh, looked-for lines written before any ride (4:31 PM), floor reader 2's read of the new text
+and his line (4:33:33 by his clock) and K1's yes (4:32:48 by his) before call 1; 4:34:02 to 4:35:26 PM:
+- the text of before on the record as made: red at :43 alone; the new text: red at :44 alone; each 1 failed, 4
+  passed, one AssertionError.
+- TWO CONTROLS RED AT THE CLAUSE, each a COPY of the made record with ONE value turned on ONE line, laid by cp for
+  the one ride, back by its sum in the same call, never staged: wide heldAll 162 to 451 (one over the computer's
+  450): red at :44 and :63; ipad heldAll 139 to 301 (one over its own 300, under the computer's 450, so the row
+  is the case's own): red at :44 and :63. Each 2 failed, 3 passed, two AssertionErrors, no other place.
+- THE EDGE, a third copy: wide heldAll 162 to 450: red at :44 alone, 1 failed, 4 passed: at the cap is let through.
+- THE TEXT OF BEFORE OVER EACH OF THE FIRST TWO COPIES: red at :43 alone, 1 failed, 4 passed: it let each through.
+- the type check once, alone, last: exit 0, no line (4:35:11 to 4:35:26 PM).
+NOT RUN: the whole npm test, the build, every other test file (this clause turns one test file and no source).
+
+BY READING, NO RIDE, the lead's bod282a (5): CAN A FREEZE HOLD MORE BODIES THAN THE ORDINARY CAP INSIDE AN EVENT?
+YES, by what I read. The Stillwater Phial asks the Freeze once for every body not gone whose circle reaches the
+screen, a helper too, and asks no count (src/sim/field/index.ts l.698 to l.722, the loop at l.717 to l.720, the
+view's test at l.425 to l.428). The Freeze itself is laid a body a call and asks no count; it lays no hold on a
+part that is a thing, and a hard body takes a slow in its place (src/sim/weapons/frame.ts l.1160 to l.1177;
+src/sim/weapons/index.ts l.74 to l.78). An event fills the field up to the event's cap (director l.234, l.830,
+l.1519). So inside an event as many bodies are held as stand in view, and that may be more than the ordinary cap:
+the fuller pack is to be measured too. NOT READ: where an event's bodies land against the view, so whether a
+whole event's cap can stand in view at once; the measure itself waits the lead's GO and stays OWED.
+
+ALSO, the dry seat for floor reader 9 (bod280a (6)): LIST 69 (tests/sim/contract/boss-stronger.test.ts, 4 expect
+lines; it lay on a file already swept, floor reader 9's deal, the sheet stands as data beside) and LIST 73
+(tests/sim/contract/contract3c.test.ts, 48 expect lines classed, six controls named and not ridden, nine finds),
+each a READ ALONE, nothing ridden, nothing committed, nothing written into a tree; the sheets went to floor
+readers 9 and 1 (4:18 PM, 4:28 PM). Floor reader 1 checked both 65 and 73 at the source on main (his sheets). LIST
+74 (contract3.test.ts) is dealt and is read in this row's waits; not done.
+
+SLIPS, mine, since the entry below (numbered on from its twenty-three): FOUR; nothing of the tree or the store
+moved by any.
+24. A COUNT TYPED in the sheet of list 65: 19 runs of words for 17 (its l.160 and find 4). Found by floor reader
+    1's script; his count stands.
+25. A COUNT TYPED in this clause's looked-for sheet: "6 lines in" for 7. Set right by rg before the sheet was sent.
+26. TWO LOOKED-FOR LINES OF NAMED CONTROLS WRONG in the sheet of list 73, both by sums of my hand: under C4 its
+    l.165 stays green (a rounding), under C6 its l.70 stays green (the other leg). Found by floor reader 1's port
+    and read; the controls were named, not ridden, and the sheet said its sums were by hand.
+27. A LINE NUMBER ONE OFF in bod282 and in the entry below: "dev.ts l.1124, l.1125" for the count of the living;
+    the lines are l.1123 (the living) and l.1125 (the held). Set right here; the entry below is not turned.
+
+## Dec 13, 2026, 4:19 PM MT, ROW O3828 (the lead's bod280a (v)): THE THAW'S TIME TEST SAYS WHAT IS MEASURED AND ASKS WHOSE RIDE AND WHOSE CAP; THE MEASURE AT THE CAP STAYS OWED
+
+BEFORE THIS ROW, owed to this file: 0ffc647d6cfbff67c654dc4c71ad7e93efe27e17 (row O3792 and its entry, below) went
+to agent/world-bodies-o1607 in the push of 4:03:56 to 4:03:58 PM MT (my clock),
+forward only from cb28a4e1 (MEASURED by ls-remote before and after in the script's print, the AFTER line read by me
+against the sha), behind floor reader 2's PASSED of the tip (4:02:22 by his clock) and K1's yes (4:03:52 by his).
+The trailer check before it: 77 of 77. The lead took it in bod280a (4:05 PM): head (A) with the two commits over
+it LISTED for a round after the tenth; the five fenced reds NAMED, waiting his GO for the one renewal.
+
+THE LEAD'S WORD (bod280a (v)): "YOUR PICK STANDS: the tooth row (the cap by its name, the pack no more than the
+cap) and the head set to the words of what is measured. BUT THE LINE OF BUILD-56 1 (e) IS NOT MET in three windows
+of four and STAYS OWED, not dropped ... The head names it as owed. A ride at the cap is a stored ride made anew
+and waits my GO with the five. No figure by hand."
+
+WHAT: tests/world/bodies/ice-thaw-time.test.ts, 15 lines in, 2 out (the head's first line and the describe line,
+words alone), no expect out (38 expects before, 41 after; 125 l).
+(h) THE HEAD: "the fullest pack of each window's judged ride, its cap beside"; l.5 to l.9 name the plan's measure
+    with a whole pack frozen at each window's cap as OWED, NOT MET, with no figure; the describe line says the same.
+(1) l.55: the case's seed is its judged ride's own (the test reads judged/<ride>.json, as the record names it);
+(2) l.56: the case's cap row is that ride's own;
+(3) l.57: the case's cap is the plan's ordinary cap of that row by its name (cap_phone, cap_ipad, cap_computer).
+No file of src/ is turned; the record is not made anew; the maker was not run. The debt itself (the measure at the
+cap) is laid by the keeper under row O1216 and waits the lead's GO.
+
+HELD OUT, the lead's to rule (floor reader 2, 4:10:33 PM by his clock, pr247 (2)(c)): the clause "the pack no more
+than the cap". READ, no ride: the record's heldAll counts every living body (src/world/bodies/dev/dev.ts l.1124,
+l.1125); the director stops its arrivals at the ordinary cap "counted over every body of the field; only the
+bodies of an event may take the count past it, up to the event's cap" (src/sim/director/index.ts l.199 to l.202).
+So a bound by the ordinary cap is no law of the game and would redden a true record whose fullest view falls in
+an event; a bound by the event's cap (cap_event_<row>) is the law. Both hold on the record as made. MY PICK, asked
+of the lead in the head's mail: the event's cap. Nothing of it is in this row and nothing was ridden for it.
+
+THE FENCE'S RED, CARRIED, NOT CURED: the file's first case is red before and after this row (l.35 before, l.43
+now: the same line, eight lower). The row's green is 4 passed, 1 failed of 5; NO ride read 5 of 5.
+
+MEASURED, each ONE call alone, node 0 before each, no pipe behind the runner, by /tmp/w/o-tc/row3.sh over
+/tmp/w/o1995/rides.sh, looked-for lines written before any ride (4:08:44 PM, turned to three clauses at 4:11:30 PM),
+K1's yes and floor reader 2's line before call 1; 4:13:43 to 4:14:35 PM:
+- the text of before on the record as made: red at :35 alone; the new text: red at :43 alone; each 1 failed, 4
+  passed, one AssertionError.
+- THREE CONTROLS, each a COPY of the made record with ONE value turned on ONE line (the case wide), laid by cp for
+  the one ride, back by its sum in the same call, never staged: seed 20261202 to 20261203: red at :43 and :55;
+  capRow computer to ipad: :43 and :56; cap 300 to 301: :43 and :57. Each 2 failed, 3 passed, two
+  AssertionErrors, no other place.
+- THE TEXT OF BEFORE OVER EACH OF THE THREE COPIES: red at :35 alone, 1 failed, 4 passed: it let each through.
+- the type check once, alone, last: exit 0, no line (4:14:41 to 4:14:56 PM).
+NOT RUN: the whole npm test, the build, every other test file (this row turns one test file and no source).
+
+ALSO, by floor reader 9's deal on the lead's bod280a (6) (a dry seat until head (B) stands over (A)): LIST 65 of
+the contract sweep, a READ ALONE of tests/sim/contract/hazard-seen.test.ts (24 expect lines classed, six controls
+named and not ridden, six finds, no cure by me); the sheet went to floor readers 9 and 1 at 4:13 PM and stands by
+floor reader 9's line of 4:14:06 PM (his clock). Nothing ridden, nothing committed, nothing written into a tree.
+
+SLIPS, mine, since the entry below (numbered on from its twenty-one): TWO; nothing of the tree or the store moved.
+22. A LINE NUMBER TYPED: the row's looked-for sheet said "l.84" for l.81 of the text of before; set right by a
+    line under its own clock before the sheet was sent.
+23. A PICK NAMED WITH THE WRONG READER: I sent the event's cap to floor reader 2 as a working pick though the
+    lead's own letters stood against it; he turned it to the lead (pr247 (2)(c)). K1's yes for the eleven calls
+    was void by it and was not used; the row was named anew with nine.
+
+## Dec 13, 2026, 4:00 PM MT, ROW O3792 (pr289 (4) (ii)): FOUR THIN TEETH OF THE THAW'S TIME TEST, OVER THE FENCE'S RED
+
+BEFORE THIS ROW, owed to this file: cb28a4e16e41ec3b545b51b5bacbc6e826750d60 (head (A) and its entry, below) went to
+agent/world-bodies-o1607 in the push of 3:47:37 to 3:47:40 PM MT (my clock), forward only from 067b9aa3 (MEASURED by
+ls-remote before and after in the script's print, the AFTER line read by me against the sha), behind floor reader 2's
+PASSED of the tip (3:47:09 by his clock) and K1's yes (3:47:18 by his). The trailer check before it: 75 of 75.
+
+WHAT: tests/world/bodies/ice-thaw-time.test.ts, nine lines in, none out, no expect out (112 l). The file's head
+says more than its lines asked of the made record assets-src/body-ice/proof/thaw-time-measures.json:
+(1) l.67: nothing is still held in view on the thaw's own tick, in thawFirst and thawFirstReduced;
+(2) l.83: no fewer thaws are handed than bodies were held in view ("of each of them");
+(3) l.89: the cap of pictures a body (THAW.pictures, by its name) holds under reduced Flashing too;
+(4) l.108, l.109: the two 95th quotients the record holds beside the four asked ones.
+No file of src/ is turned; the record is not made anew; the maker (it plays a stored ride) was not run.
+
+THE FENCE'S RED, CARRIED, NOT CURED: the file's first case is red at l.35 before and after this row: the record
+holds the sum of src/world/bodies/regular.ts of before the cure 067b9aa3 and waits the lead's GO for the one
+renewal. So the row's green is 4 passed, 1 failed of 5, and NO ride of this row read 5 of 5.
+PICK (mine, read by floor reader 2 at 3:54:03 PM by his clock, a working pick, pr247): the row was ridden over
+that red and judged by the places, not held for the renewal. Ground: the nine lines lie in the cases 3 to 5; the
+red of case 1 reads the record's tree, freeze and sources alone, none of the values a control turns. To undo:
+take the nine lines out again (git revert of this row's commit); nothing else hangs on them.
+
+MEASURED, each ONE call alone, node 0 before each, by /tmp/w/o-tt2/row2.sh over /tmp/w/o1995/rides.sh (the bin by
+its path, niced, the cache word off, one try), looked-for lines written at 3:51:32 PM before any ride, K1's yes
+and floor reader 2's line before call 1; 3:54:22 to 3:55:43 PM:
+- the OLD text and the NEW text on the record as made: red at :35 alone; 1 failed, 4 passed; one AssertionError.
+- FIVE CONTROLS, each a COPY of the made record with ONE value turned on ONE line (the case wide), laid by cp for
+  the one ride, back by its sum in the same call, never staged: thawFirstReduced.thawPictures 409 to 484: red at
+  :35 and :89; thawFirstReduced.thawedItems 161 to 160: :35 and :83; thawFirst.heldInView 0 to 1: :35 and :67;
+  thawOverSameTick.ninetyFifth 0.957 to 0.958: :35 and :108; thawOverFree.ninetyFifth 0.958 to 0.959: :35 and
+  :109. Each 2 failed, 3 passed, two AssertionErrors, no other place.
+- THE OLD TEXT OVER EACH OF THE FIVE COPIES: red at :35 alone, 1 failed, 4 passed: the old text let each through.
+- the type check once, alone, last: exit 0, no line (3:55:52 to 3:56:07 PM).
+NOT RUN: the whole npm test, the build, every other test file (this row turns one test file and no source).
+
+SEEN AND LEFT, read of the record alone, for the lead (a question of the head's mail): the file's head and the
+plan's line (BUILD-56 1 (e)) say "a whole pack at each window's cap". The record's packs beside its caps: wide
+162 of 300, iPad 139 of 220, upright phone 147 of 150, sideways phone 150 of 150 (the caps are cap_computer,
+cap_ipad, cap_phone by their names, read from the page by the maker). The words are borne by the sideways phone
+alone. The record's cap and capRow are asked by no line of the test. A row of its own; a ride at the cap would be
+a stored ride made anew and waits the lead's GO.
+
+SLIPS, mine, since the entry below (numbered on from its nineteen): TWO; nothing of the tree or the store moved by it.
+20. In call 4 (the control cB) I piped the runner into cut, so the exit I printed was cut's and the runner's own
+    was not read. Its line reads AS LOOKED FOR, which it prints only where it returns 0, and the record and the
+    test came back by their sums. Not ridden again; told to K1 and floor reader 2. From call 5 on no pipe.
+21. A LINE NUMBER COUNTED, NOT READ: the looked-for sheet named its own lines "l.41 to l.48"; read by sed they are
+    l.42 to l.48. Set right by a line under its own clock (3:51:41 PM) before the sheet was sent and before any ride.
+
+## Dec 13, 2026, 3:41 PM MT, ROWS O2983 (b) AND O3790: HEAD (A) OF fx192: THE WHITE OF A HIT FOE UNDER FLASHING ON AT HIT_LOOK.onAlpha OF THE WHOLE FORM (THE BODIES THIS SEAT LAYS; NOTHING UNDER big/); THE MARK'S RECORD MADE ANEW; FIVE REDS NAMED BY THE FENCE; THE FREEZE'S MEASURE (O3790)
+
+BEFORE THIS ROW, owed to this file: 48df85ca84cfcd2598c1f93e5dc46de5586b68bd (row O3785 and its entry, below)
+went to agent/world-bodies-o1607 in the push of 2:56:40 to 2:56:43 PM MT (my clock) together with the three
+commits over it (48df85ca to 067b9aa3, MEASURED by ls-remote before and after in the script's print, the AFTER
+line read by me against the sha), behind floor reader 2's PASSED of the tip (2:55:00 by his clock) and K1's yes
+(2:56:20 by his clock), under the standing leave. The push of THIS entry's tip is owed to the next entry.
+
+THE FOUR COMMITS OF THIS ENTRY, oldest first; each message holds its measure whole and is not said twice here:
+- 7bae164266ae98af08dd634bf37ea7c666d2721a, ROW O3790 (the keeper's; pr289 (4) (ii), the sweep of the teeth
+  of the seat's own tests):
+  tests/world/bodies/ice-phial.test.ts, three new expects (l.78 a real case's window is its name; l.188 the
+  pictures of each way of each real case are the record's count; l.199 a trial body's touchedPx is over none).
+  MEASURED: old 11 of 11; new 11 of 11; three controls on copies of the record, each RED at its one line; the
+  old text under each control 11 of 11; the type check exit 0. Nine calls, 1:54:40 to 1:55:52 PM.
+- 98540274857c90184ccafaa50fe94cbfa243453d, THE FAILING MEASURE (bod276b (2) (A), bod277a (2), first step):
+  tests/world/bodies/hit-white.test.ts, new, 4 cases. It asks the three roles by name (bod277a (6)): a regular,
+  an elite, a captain; under on the white lies at HIT_LOOK.onAlpha of the whole form, under reduced at
+  HIT_LOOK.reducedAlpha, and reduced is not over half of on. LEFT OUT BY NAME, with bod276b (2) as the ground:
+  the bodies laid under big/ (the giants painter's) and the Warchief's standard (bod277a (5)).
+  MEASURED on the code of before: 3 of 4 RED (l.69, l.77, l.82), each ONE AssertionError.
+- 067b9aa3cb087977aafb6fa4d87f2e033bb3e54a, THE CURE: src/world/bodies/plan.ts (HIT_LOOK.onAlpha, typed there
+  once by the lead's ruling fx192 (2) and (5); the name is this seat's PICK, "under a name of your pick"; the
+  words of reducedAlpha turned to the whole form, its value unchanged) and src/world/bodies/regular.ts (the one
+  expression of l.402 and its import); six tests of this seat turned to the new white (hit-colour, frozen,
+  boss-hit-cap, boss-hit-door, reduced-hit, hit-look). Pushed as named, and its full name given at once to the
+  giants painter and K1; not turned again.
+  MEASURED: hit-white 4 of 4; seven controls, each RED at the line written before it; the old texts RED where
+  written; the six turned files green (7, 26, 7, 2, 3, 4 cases); the 29 other files of tests/world/bodies/
+  that are not named below, each ONE call alone: 29 of 29 ended 0, 489 passed (skipped, as before: keys 23,
+  top 14, crest-stays 1); the type check exit 0, three times, the last after the last .ts change.
+  Step 1 in all: 31 calls, 61 rides of one file, three type checks; the lowest room 3,690 MB.
+- 5c1d907cdedc974ad13b03ac0fff982c1175593f, THE MARK'S RECORD MADE ANEW (bod277a (1), second step):
+  assets-src/body-ice/proof/mark-measures.json
+  by its own maker, the sheet under its new name, the sheet of before removed by the maker. No stored ride is
+  played for it (floor reader 2's read of both stills makers at this head). MEASURED: five calls, each alone,
+  on K1's bounds (the marks' dense set and pair set, the ice's stills, the judge, the test):
+  tests/world/bodies/ice-mark-proof.test.ts 6 of 6 (1 of 6 red at l.50 before). WHAT MOVED BESIDE THE FOUR
+  LOOKED FOR (the tree, marksTree, the sum of regular.ts, the sheet's name), named and not smoothed, WHY
+  UNKNOWN: "seenFree" 2110 to 2112 in the case "LA5 phoneUpright tell" of each of the nine lays; "both" in the
+  lay "shown", "LA2 phoneUpright tell" 752 to 753 and "LA2 phoneUpright live" 829 to 830. No "hidden", no
+  "patches", no "gaveWay" moved. All 72 stills of the marks moved in their sum against those that lay on this
+  disk (71 in their bytes; the pair set's LA5-wide-live-held.png kept its bytes): WHY UNKNOWN.
+
+THE REDS THIS HEAD CARRIES, FIVE, each ONE case of its file, ONE AssertionError, read at its line; each is the
+sum of regular.ts in a made record whose maker plays a STORED ride (the fence, pr271 (2); pr311 for the red the
+cure itself makes): tests/world/bodies/boss-flash.test.ts 1 of 6 (l.38), ice-half.test.ts 1 of 6 (l.34),
+ice-phial.test.ts 1 of 11 (l.68), ice-come.test.ts 1 of 5 (l.31), ice-thaw-time.test.ts 1 of 5 (l.35). No sum
+by hand, no figure smoothed, no such maker run. They turn green by the one renewal on the lead's GO.
+
+PICKS of this head (pr250: each says how to undo it; pr247: read by floor reader 2):
+- PICK, the helper `moved` of tests/world/bodies/reduced-hit.test.ts (l.101 to l.106), A CLAUSE TURNED: the
+  clause of l.163 asks reduced against on through it, exactly. TO UNDO: lay the clause of before back from
+  the text of that file as it stands at 98540274… (before the cure); the edge of l.141 then stands alone.
+- PICK, THE MARKS' STILLS MADE ANEW FIRST, before the mark's record. TO UNDO: run the ice's stills, the judge
+  and the test alone over the stills that lie, and write of marksTree NOT KNOWN.
+- PICK, the name HIT_LOOK.onAlpha (plan.ts l.470). TO UNDO: one rename in plan.ts, regular.ts and the tests
+  that read it.
+
+AT THE EDGE, held with NO ROOM (reduced against half of on, equal as doubles): frozen l.145 and l.536,
+reduced-hit l.141, hit-white l.71.
+NOT REACHED IN THE GAME, by a read of src alone: the lord's whole white (lord.ts l.369; hit-colour l.97 and
+l.106): the game's door (index.ts l.233) lays paintedAs round every capped form.
+THE 29 OTHER FILES, by name (tests/world/bodies/<name>.test.ts):
+painter ice-mark dead-spent-others lord-top rookery glass baked dead-spent rammer-line keys tougher-states
+battlement top flash-laid two-lines giant-hit warm-hit flash-made flash-out held-strip sample-cases sight-glint
+sweep clip crest-rides crest-stays pose-rate-view rim-gaps plan-names
+NOT RUN: the whole npm test, the build, every test file outside tests/world/bodies/ (tests/ui/carry.test.ts and
+carried-blanks.test.ts by K1's rule; tests/world/sheets/passed.test.ts and held.test.ts, bod235; tests/scenes/
+and the rest), tests/world/bodies/big/; the makers of the five records the fence names.
+OWED AFTER THIS HEAD: row O3814 (the keeper's, mine): boss-hit-cap l.147, boss-hit-door l.102 and the last
+case of hit-white take the bodies under big/ in again once head (B) has landed (4324f12d… of the giants
+painter; READ by him, not ridden: reduced-hit l.135 stays, bigPainter is asked with no form); row O3792.
+NOT DONE, asked of the lead in the head's mail: assets-src/body-common/proof/warm-hit.json (and
+giant-hit.json, not opened) describe on's whole white of before fx192 and hold no sum; the scene's stand-in
+(src/scenes/level/table.ts l.358; tests/scenes/level/flashing.test.ts l.214 to l.219) lays its flash whole
+under on; the comment of src/core/look/index.ts l.128 to l.130 says "about a third of on's".
+The lead's words of fx192 are quoted here as this seat's record holds them: STATED.
+
+SLIPS, mine, since the entry below (numbered on from its four): FIFTEEN; nothing of the tree or the store
+touched by any; K1's word: slips of the sheet, not of the tree.
+5. A COUNT TYPED AND NOT READ: a staged list of mine said 17 where the file held 19 (staged-48).
+6. A FORM NAMED WITHOUT READING IT: I called the Quarrelmaster a captain; his line says boss.
+7. A SUM TYPED: "57 rides" written, not summed from the rows.
+8. A RED OF ANOTHER TREE TAKEN AS MINE: boss-flash's red of the tree over 0f11c6cf (pr271).
+9. A LINE NOT FOUND BECAUSE THE FILE WAS NOT READ WHOLE: frozen l.125.
+10. A CASE COUNTED BY ITS EXPECTS: l.567 lies in the case of l.526.
+11. A LINE NUMBER WRONG BY ONE: :158 written for :157.
+12. TWO CALLS TYPED IN ONE STEP (calls 18 and 19), against the deputy's one call a step.
+13. A CLOSE PRINTED A SECOND TIME AFTER THE NEXT COMMIT WAS STAGED: close-50's second print shows m51's index in
+    its write-tree line; the first print, made before the staging, is the one that stands.
+14. A RED SET UNDER THE WRONG GROUND: the first text of m51 laid the mark's red (ice-mark-proof) under the
+    fence; no stored ride is played for it. Caught by floor reader 2 before the commit; the text turned.
+15. TWO NAMES OF CASES LEFT SAYING THE WHITE OF BEFORE (frozen l.121, l.504) in the second text;
+    floor reader 2's line; turned before the commit.
+16. A RIDE BEFORE ITS READER'S LINE: call E (the mark's test, one file) rode on K1's line of 3:37:00 PM before
+    floor reader 2's line of 3:38:05 reached me, which wanted it on a line of his with the room said first.
+    Once, green; not run again.
+17. A LOOK BEFORE A READ THAT WAS PUT FIRST: the look of the new sheet (S8) ran before I had read K1's line
+    that put the read of the room by du first. It wrote in scratch alone.
+18. A COUNT TYPED: "15 hunks" of the record's diff; 14 by count (floor reader 2's read). Set right in the
+    message before the commit.
+19. A NOTES LINE BY A RELATIVE PATH: it went into a stray file of my scratch (/tmp/w/o-mk/notes.md), which
+    stays where it lies; named to K1.
+
+## Dec 13, 2026, 1:45 PM MT, ROW O3785: A DEATH IN THE ICE MEASURED: THE TWO TICKS OF THE DEATH ARE ASKED; THE THIRTEEN READ; O3706 c3 SET RIGHT (TESTS ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: 6b63b7106548358f6ed916d054d854d134976238 (row O3779, its entry and the
+correcting entry, below) was pushed at 1:23:34 to 1:23:36 PM MT (my clock) to agent/world-bodies-o1607 (0719ae11
+to 6b63b710, MEASURED by ls-remote before and after in the script's print, the AFTER line read by me against
+the sha) behind floor reader 2's PASSED of the tip and his own line (1:23:03 by his clock), under the standing
+leave; K1 read it back at 1:25:34 PM by his clock. The lead has it as bod274, the keeper by its full sha.
+
+SLIPS, mine, since the entry below: FOUR; nothing of the tree or the store touched by any.
+1. ONE CALL SENT CUT OFF. A call of mine that wrote notes through an open heredoc left my seat cut off in its
+   middle: three half lines went into a notes file under /tmp. I set the file right from a copy of its lines
+   before them and wrote the row anew; the stray copy stays where it lies (nothing is removed without K1's line).
+   What I do now: a call is read to its last line before it is sent, and a note goes in by a closed, quoted text.
+2. A PRINT OF MINE MISREAD FOR A MOMENT. A ride of the old text under a control showed in its status the record
+   alone and not the test; I took that for a moment for a lay that had not happened. It was right: the old text
+   is the head's own blob, so the test shows in no status line. Checked by one read of the blob before I went
+   on. What I do now: a status a ride saw and a status read live are each printed under their own name.
+3. A CLOCK WRITTEN AND NOT READ. Two mails of mine (to floor reader 2 and to K1) and one note said "clock read
+   1:44 PM"; I had not read the clock for them: it was about 1:38 (the looked-for's own clock, 1:37:45, was
+   read by the command). K1 named it by his own clock (1:40:06). No measure and no hour of this file stood on
+   it. What I do now: the clock is read by the command in the same call that writes a time, every mail.
+4. A LINE'S NUMBER ONE OFF, in my looked-for lines of the true control (this entry): I named the old text's line of
+   the lists "old l.130" (the comment's line); it is old l.131. Floor reader 2 read it right before the rides.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (4) (ii)), the keeper's
+ROW O3785 (1:26 PM by his clock): tests/world/bodies/ice-come.test.ts, read whole (l.1 to l.94, 5 cases by a
+search of the whole file). The fifth case's title says the body is "held and living on the tick before it,
+dead on it". Its walk asked of every tick THAT IS THERE its rules by its k and its number; no line asked that
+the tick before the death (k -1) or the death's own tick (k 0) is in the dying strip: a record whose dying
+strip has neither was green.
+THE CURE, a test alone, in that case, before the walk: TWO new expects under two lines of comment (l.88: a tick
+k -1 is in the strip; l.89: a tick k 0 is in the strip; the window in each line). 4 lines in, none out; no
+expect out; the case count stays 5. No source of the game, no byte of the record and no file of another seat
+is turned.
+
+THE COMMIT: 652831fdc27e5a1f8821a254a086a0beb13419e2 over 6b63b710, one path, 4 lines in and none out. The new
+text, the two controls, the old text under each and the looked-for lines were read whole by floor reader 2
+before the rides, his GO (1:26:02 by his clock); K1's yes for the seven calls, the two copies of the made
+record and the old text's lay named to him (1:25:57 by his clock); the end line of the seven and the message
+read by floor reader 2 (1:30:02 by his clock), the staged list CLEARED (1:31:34 by his clock), his PASSED of
+the commit, 1:32:52 by his clock.
+
+MEASURED, Dec 13, 2026, MT (my clock), the file ONE call alone each time, niced, --fsModuleCache=false, node 0
+before each, free room 3,705 MB throughout; seven calls, each once, each as written before it rode:
+- OLD, the text as it lay (981c1ee4…): 5 of 5 (1:26:36 to 1:26:37 PM).
+- GREEN, the new text (a940c5a7…): 5 of 5 (1:26:48 to 1:26:50 PM).
+- TWO CONTROLS, one a clause: EACH TURNED A COPY OF A RECORD AND NO CODE OF THE GAME. The record is a made file
+  of a maker (assets-src/body-ice/proof/come-measures.json, come-proof.py over a browser's measure). Each
+  control is a copy of it with ONE tick's OBJECT out of the wide window's dying strip (8 lines out, none in; no
+  k turned, so that no old line of the walk is broken by it); laid over the record by cp for the one ride and
+  the record laid back by its sum (6091a1c8…) in the same step by the runner; never staged; the maker not run.
+  cA, the tick k -1 out: the new text RED at l.88 and at no other (1:26:58 to 1:27:00 PM).
+  cB, the tick k 0 out: the new text RED at l.89 and at no other (1:27:10 to 1:27:12 PM).
+  Each in one clause, ONE AssertionError (wide: expected false to be true) and no other kind of error, 1 failed
+  and 4 passed, at the line written before its ride.
+- THE OLD TEXT UNDER EACH CONTROL, RIDDEN (the lesson of the correcting entry below): the old text laid over
+  the test by cp for the one ride beside the copy, the new text and the record laid back by their sums in the
+  same step, never staged. Under cA: 5 of 5 (1:27:20 to 1:27:22 PM). Under cB: 5 of 5 (1:28:03 to 1:28:04 PM).
+  So it is MEASURED, not stated, that the old text let such a record through.
+- The type check once, alone, after the last turn: exit 0, the compiler wrote no line (1:28:13 to 1:28:28 PM).
+  The status before the first call: clean; after the last: the test file alone.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and
+held.test.ts (bod235); the maker and its browser's measure.
+NOT SEEN RED: the phone's dying strip without one of the two ticks (the same lines, the walk's second turn;
+STATED by reading).
+NOT ASKED by the new lines: that the strip has one tick k -1 and one k 0 and no second.
+
+THE THIRTEEN EARLIER ENTRIES, READ ROW BY ROW (owed by the correcting entry below, which called their words "the
+control(s) on the OLD text (that the old text passes ...) is STATED by reading" UNKNOWN). Reading alone, in my
+kept copies in scratch, no ride and no git; each old text read against each of its controls. THE RULE I READ
+BY: where the cure is a NEW CASE, the control's own ride measured the old cases (its "passed" count is theirs);
+where it is a line INSIDE an old case, the lines after it were masked by the throw, and those I read one by
+one against the turned line.
+ 1. O3774 (ice-mark-proof): TRUE BY READING (the turned lay stands by its name in no old line; 5 old cases green).
+ 2. O3770 (ice-mark): TRUE BY READING (the turned word stands in no old line).
+ 3. O3762 (flash-out): TRUE, MEASURED by the control's own ride (a new case; the eleven old cases green under it).
+ 4. O3758 (ice-half): TRUE BY READING (the turned words stand in the old text's type line alone).
+ 5. O3756 (hold-end): NOT KNOWN BY READING ALONE. The controls turn copies of source and the new expects stand
+    inside two old cases; the nine other cases are MEASURED green; whether a masked old line would be red is
+    not to be had from the test's text. It stays UNKNOWN here; it would take one ride of the old text under
+    each of its four controls, named first with its count. NOT ASKED YET.
+ 6. O3753 (death-box): TRUE BY READING (one old call alone reaches the turned line, and it asks "not undefined").
+ 7. O3747 (thaw): TRUE BY READING (three controls; the masked lines ask a face's colour against another lay's
+    face, walk an empty list, or ask a count that is none).
+ 8. O3738 (painter): TRUE BY READING (three controls; the masked lines ask the gold half, the key, the opacity
+    and the greatest reach, none of them moved by the one more).
+ 9. O3731 (glass): TRUE BY READING (two controls; the masked lines ask the ice's told box and the ice's pieces
+    after the wash, both moved alike).
+10. O3725 (frozen): TRUE BY READING (the two masked lines find the rim by its two colours and ask the told box).
+11. O3709 (baked): TRUE BY READING (three controls; the masked lines lay a tinted body, a body not held, or ask
+    the shapes in the ice's colour alone).
+12. O3708 (reduced-hit): TRUE BY READING (every old expect read the FIRST flash picture alone; each control's
+    second is the first once more).
+13. O3707 (boss-hit-door), all four controls: TRUE BY READING (every old expect went through a reader that kept
+    the pulse's colour alone). O3706 (boss-hit-cap): c1, c2, c4 TRUE BY READING; c3 FALSE BY READING, below.
+
+THE ONE FOUND FALSE: ROW O3706 (boss-hit-cap.test.ts), ITS CONTROL c3. THE FALSE LINE, MINE, by its words: the
+entry of O3706 with O3707 below says under NOT RUN "the four controls on the OLD texts (that the old texts pass
+them is STATED by reading)". For the cap's c3 that is FALSE BY READING. c3 (regular.ts l.406) lays its one shape
+more beside the tint, so under REDUCED alone; a regular under ON lays the white (l.402) and no more. The old
+text's own line (old l.131, now l.142: the frames and colours of EVERY flash picture under on against those
+under reduced) has one picture more under reduced than under on: the old text would have been red on c3 too
+(by reading; NOT ridden). So c3 did not show that the old text was thin. What stands of that row: the new line
+l.138 is red under c3 (MEASURED then, 9:34 AM), so it has its tooth; the three other new lines and the door's
+four are as the entry says. What was false is only that the old text let c3 through.
+THE TRUE CONTROL, RIDDEN NOW (no amend; nothing of the tree is turned by it): cT, a copy of
+src/world/bodies/regular.ts (30975d58…) with ONE line in after l.407, inside the hit's block after both ways
+of the hit: wherever a hit is laid, one flash shape more at the body's place, a bit off the pulse's colour,
+at the body's opacity: under on AND under reduced alike. A copy of SOURCE of my own folder, no made record;
+laid over the source by cp for the one ride and laid back by its sum in the same step by the runner, never
+staged, no type check over it. The texts, the runner and the looked-for lines (their clock 1:37:45 PM, mine)
+read by floor reader 2 before a call rode (1:43:29 by his clock); K1's yes for the two calls and the old
+text's lay (1:40:06 by his clock). TWO CALLS, each once, ONE call alone, niced, --fsModuleCache=false, node 0
+before each, each as written before it rode:
+- T1, the PRESENT text (44193ab7…, 7 cases) over cT: RED at l.138 and at no other (1:44:06 to 1:44:11 PM): ONE
+  AssertionError, 1 failed and 6 passed.
+- T2, THE OLD TEXT (901c219a…, the text before row O3706, laid over the test by cp for this one ride, the
+  present text laid back by its sum) over cT: 7 of 7 (1:44:20 to 1:44:24 PM).
+So it is now MEASURED that the old text was green on a hit that lays a shape of another colour under on and
+under reduced alike, and that the line l.138 catches it.
+NOT RUN for this: the old text under c3 (its red is by reading); the door's test under cT; the type check (no
+.ts of the tree turned).
+
+STILL HELD, seen in files read whole and not taken yet, each a row of its own before anything is laid:
+- tests/world/bodies/ice-phial.test.ts (211 l, 11 cases), the keeper's ROW O3790: three thin teeth (a real case's window by
+  its name; the count of pictures timed, asked of the caps alone; the trial's touchedPx). Its texts are with
+  floor reader 2, the find with the keeper, K1's yes for its nine calls had (1:43:32 by his clock). NEXT.
+- tests/world/bodies/ice-thaw-time.test.ts (103 l, 5 cases) and tests/world/bodies/ice-turn-proof.test.ts (93 l,
+  5 cases): read whole, things weighed in each, not named as finds yet.
+- tests/world/bodies/ice-offers.test.ts (123 l), its last case (no file shown read by its walker): WEIGHED AND
+  NOT TAKEN, a working pick of mine: the walker throws where src/ is not there, and that it read no file can be
+  shown by no control without turning the test's own walker.
+
+BESIDE, the white of a hit foe under Flashing on (row O2983 (b)): NOTHING IS LAID and no test of it is
+committed before the lead's word on the effects painter's sheet. Not come by this entry.
+
+## Dec 13, 2026, 1:18 PM MT, ROW O3779, A CORRECTION: A LINE OF ITS COMMIT AND OF ITS ENTRY WAS FALSE; THE TRUE CONTROL MEASURED (A TEXT ALONE)
+
+NOTHING OF ROW O3779 WAS PUSHED BEFORE THIS ENTRY. The two commits below it stand as they were made (no
+amend): 2e52963c1e7d6a58164f6b461073dc9e55334aee (the test) and 2248e9bd0c6e68edb67f4e6f6c9031e89d146320 (its
+entry, the next below). This entry lies on top and says what in them is false.
+
+THE FALSE LINE, MINE, by its words. The message of 2e52963c says under NOT RUN: "the control on the OLD text
+(that the old text passes it is STATED by reading, not ridden)". The entry below says under NOT RUN: "the
+control on the OLD text (that the old text passes it is STATED by reading)". BOTH ARE FALSE BY READING. The
+control cA turned the k of the touch's tick from 0 to 7 in a copy of the record and left that tick's number
+(35259, the touch's own). The old text's walk asked of every tick its number against the touch's and its k
+(old l.68): on that copy the OLD text would have been red too. I did not read the old text against the
+control before I wrote the line; I carried it as a line of the form.
+WHAT cA SHOWED: the new line (l.68) is red on a strip that has no tick k 0. WHAT IT DID NOT SHOW: that the old
+text let such a record through. The words of both texts "a record whose strip had no tick of the touch was
+green" were true only of a strip with the tick's OBJECT out, and were then STATED by reading, not measured.
+EVERY MEASURED LINE of the commit and of the entry below stands as written (old 5 of 5, new 5 of 5, cA red at
+l.68 and at no other, the type check exit 0).
+
+HOW IT WAS FOUND: by my own read at 1:14 PM MT (my clock), while I built the controls of the next row and saw
+that a turned k makes the old walk red. Floor reader 2 had given his PASSED of both commits and his GO for the
+push (1:13:46 by his clock); I HELD THE PUSH and told him and K1 before anything was typed (1:14:13 PM, my
+clock). Floor reader 2 (1:15:11 by his clock): the hold stands, his GO of the push taken back until the
+correction lies on top; he names the fault his too (he had written at 1:06:18 that the walk's line would be
+red under cA were the new line not first, and cleared the message at 1:10:32). K1 (1:15:25 by his clock): the
+hold is right, no amend, the correcting entry on top as a new commit.
+
+THE TRUE CONTROL, cT, MEASURED, Dec 13, 2026, MT (my clock): A COPY OF A RECORD AND NO CODE OF THE GAME. The
+record is the made file assets-src/body-ice/proof/come-measures.json (a maker's, come-proof.py). cT is a copy
+of it with the OBJECT of the touch's tick out of the wide window's coming strip (l.54 to l.61, 8 lines out,
+none in; 595 l, 80a7696b…; a whole JSON by reading, the ticks left k -2, -1, 1, 2, 3, 4, 5, 6, 8, 12, each
+with its own number). Laid over the record by cp for one ride and the record laid back by its sum (6091a1c8…)
+in the same step by a runner; never staged; the maker not run. The runner, the diff and the looked-for were
+read whole by floor reader 2 before the rides, NO LINE AGAINST, his GO (1:16:45 by his clock). K1's yes for
+the two calls (1:15:25 by his clock) and for the old text's lay in the second (1:17:21 by his clock).
+Each ONE call alone, niced, --fsModuleCache=false, node 0 before, free room 3,707 MB, once, as written before:
+- T1, THE NEW TEXT (981c1ee4…) under cT: RED at l.68 and at no other (1:17:12 to 1:17:14 PM): ONE
+  AssertionError (wide: expected false to be true) and no other kind of error, 1 failed and 4 passed.
+- T2, THE OLD TEXT (4eb0fcd2…, laid over the test by cp for this one ride, the new text laid back by its sum
+  in the same step, never staged) under cT: 5 of 5 (1:17:26 to 1:17:27 PM).
+  After each: the record 6091a1c8…, the test 981c1ee4…; the status after T2 clean, as before T1.
+So it is now MEASURED: the old text was green on a record whose coming strip has no tick of the touch, and
+the new text is red on it at the new line alone.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and
+held.test.ts (bod235); the type check (no .ts turned since the last, 1:09:05 to 1:09:19 PM); the phone's
+strip with its tick's object out (the same line, the walk's second turn; STATED by reading).
+
+THE SAME WORDS IN THE ENTRIES BELOW, UNKNOWN: "the control(s) on the OLD text (that the old text passes ...
+is STATED by reading)" stand in thirteen earlier entries of this sweep: rows O3774, O3770, O3762, O3758,
+O3756, O3753, O3747, O3738, O3731, O3725, O3709, O3708, O3706 with O3707. I have NOT read them anew for this
+entry. Whether each is true is UNKNOWN until each row's old text is read against its control, or ridden
+under it. That reading is a piece of its own; it goes to floor reader 2 by its count before it is begun, and
+what it finds is said row by row in this file. No row of them is called false here, and none is called true.
+WHAT I DO NOW: that line is written only after the old text is read against the control, the line that
+would be red named; and a control is built so that the old text is green on it (a thing taken OUT or put IN
+that no old line asks), and where the row's leave allows the old text is ridden under it.
+
+SLIPS, mine, since the entry below: this one; and my mail of the hold and the looked-for of cT named the old
+walk's line l.67 where it is l.68 (l.67 asks the rules by the k, which cA leaves green). No other known.
+STILL HELD: the second thing of tests/world/bodies/ice-come.test.ts (its controls built anew as objects
+taken out, for the reason above); one thing weighed in tests/world/bodies/ice-offers.test.ts.
+
+BESIDE, the white of a hit foe under Flashing on (row O2983 (b)): NOTHING IS LAID and no test of it is
+committed before the lead's word on the effects painter's sheet. Not come by this entry.
+
+## Dec 13, 2026, 1:11 PM MT, ROW O3779: THE ICE'S COMING MEASURED: THE TOUCH'S OWN TICK IS ASKED IN THE STRIP (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: 0719ae11aead4c8dd8f0e73c8da6e2eb6cecde9e (row O3774 and its entry, below) was
+pushed at 1:03:57 to 1:03:59 PM MT (my clock) to agent/world-bodies-o1607 (185bcdeb to 0719ae11, MEASURED by
+ls-remote before and after in the script's print, the AFTER line read by me against the sha) behind floor
+reader 2's PASSED of the tip and his own line (1:03:31 by his clock), under the standing leave; K1 read it
+back at 1:04:36 PM by his clock. The lead has it as bod273, the keeper by its full sha (held for his rev 326).
+
+SLIPS, mine, since the entry below: ONE, in my own scratch, caught by me before anything left my seat.
+My first build of the second text laid the title's apostrophe bare inside the quoted title (a broken text). I
+saw it in the diff, built the text anew with the escaped form and said it in the looked-for. Nothing of the
+tree or the store touched. What I do now: a text made by a script is read in its diff before its sum is taken.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (4) (ii)), the keeper's
+ROW O3779 (1:07 PM by his clock): tests/world/bodies/ice-come.test.ts, read whole (l.1 to l.91, 5 cases by a
+search of the whole file). The fourth case's title ended "and the first held picture is not the last free
+one". No line asked that the touch's own tick (k 0) is in the coming strip, and none asked its picture
+against the one before: a record whose strip had no tick of the touch was green.
+THE CURE, a test alone, in that case: ONE new expect (l.68: a tick k 0 is in the strip, the window in the
+line) under two lines of comment, 3 lines after l.65; and THE TITLE's last words turned to what is asked
+("and the touch's own tick is in the strip", l.60). 4 lines in, 1 out; no expect out; the case count stays 5.
+No source of the game, no byte of the record and no file of another seat is turned.
+
+THREE LINES FOR THE LEAD (pr247 (2)(c): a written line stands against a pick of mine; nothing waits on it):
+(1) WHAT MY FIRST TEXT ASKED BESIDE: that the record's count of the pixels that differ between the touch's
+    picture and the picture of the tick before is over none (the title's old words, asked).
+(2) THE LINE AGAINST IT: the file's own header, l.8, "NO FIGURE OF THE LOOK IS HELD AS A PASS" (the lead's b5,
+    Dec 9, 1:51 PM MT). Floor reader 2's read (1:06:18 by his clock): the count is taken from two pictures,
+    and a look that lets the ice come in from nothing on the touch's tick would be red while the rules are right.
+(3) MY PICK WAS that it stand (it asks only that two pictures are not one); FLOOR READER 2'S, that it go out.
+    IT IS OUT, before anything rode; the comment says what no line asks and why. If the lead wants it asked,
+    it is one line and one control (the copy stands ready in my scratch, not ridden).
+THE TITLE: floor reader 2 left me two ways (turn its last words, or leave them and say in the comment that no
+line asks them). MY PICK, a working pick read by him: the title turned, so that it says what is asked.
+
+THE COMMIT: 2e52963c1e7d6a58164f6b461073dc9e55334aee over 0719ae11, one path, 4 lines in and 1 out. The first
+texts were read whole by floor reader 2 (1:06:18 by his clock: the second expect out); the second texts (the
+new text, the diff, the looked-for, the sums; the runner's bytes as he had read them, the runner of row O3774
+with its names turned by sed, one control name less) read by him, NO LINE AGAINST, his GO (1:08:03 by his
+clock); the message and the staged list CLEARED by him (1:10:32 by his clock); his PASSED of the commit,
+1:11:34 by his clock.
+
+MEASURED, Dec 13, 2026, MT (my clock), the file ONE call alone each time, niced, --fsModuleCache=false, node 0
+before each, free room 3,709 MB throughout; four calls, each once, each as written before it rode:
+- OLD, the text as it lay (4eb0fcd2…): 5 of 5 (1:08:25 to 1:08:26 PM).
+- GREEN, the new text (981c1ee4…): 5 of 5 (1:08:41 to 1:08:43 PM).
+- ONE CONTROL: IT TURNED A COPY OF A RECORD AND NO CODE OF THE GAME. The record is a made file of a maker
+  (assets-src/body-ice/proof/come-measures.json, come-proof.py over a browser's measure). The control is a
+  copy of it with ONE line turned (l.55, the wide window's coming strip: the tick's k 0 to 7, no tick of the
+  touch left); laid over the record by cp for the one ride and the record laid back by its sum (6091a1c8…) in
+  the same step by the runner, the sum read once more by me; never staged; the maker not run. Named anew to
+  K1 before any call (his YES, once, 1:06:42 by his clock; for the four calls, 1:07:36 by his clock).
+  cA: RED at l.68 and at no other (1:08:52 to 1:08:54 PM): ONE AssertionError (wide: expected false to be
+  true) and no other kind of error, 1 failed and 4 passed, at the line written before its ride. The status
+  before the first call: clean; after the last: the test file alone; the record in no status line at any read.
+- The type check once, alone, after the last turn: exit 0, the compiler wrote no line (1:09:05 to 1:09:19 PM).
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and
+held.test.ts (bod235); the control on the OLD text (that the old text passes it is STATED by reading); the
+maker and its browser's measure; the second control of my first text (out with its expect).
+NOT SEEN RED: the phone's strip without its tick of the touch (the same line, the walk's second turn; STATED
+by reading).
+NOT ASKED by the new line: the picture of the touch's tick against the one before (out, b5); that the strip
+has one tick k 0 and no second.
+STILL HELD, seen in files read whole and not taken yet: tests/world/bodies/ice-come.test.ts, its second thing
+(the fifth case asks no tick before the death and none on it); tests/world/bodies/ice-offers.test.ts, read
+whole (l.1 to l.123), one thing weighed (its last case shows no file read by its walker). Each comes to floor
+reader 2 and the keeper as a row of its own before anything is laid.
+
+BESIDE, the white of a hit foe under Flashing on (row O2983 (b)): NOTHING IS LAID and no test of it is
+committed before the lead's word on the effects painter's sheet. Not come by this entry.
+
+## Dec 13, 2026, 12:59 PM MT, ROW O3774: THE ICE'S ALLOWANCE MEASURED: A LAY'S SUMS ARE ASKED AGAINST ITS OWN CASES (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: 185bcdebcf67301abd0817b44a4400a1d532fd2e (row O3770 and its entry, below) was
+pushed at 12:49:45 to 12:49:47 PM MT (my clock) to agent/world-bodies-o1607 (8baa7ae0 to 185bcdeb, MEASURED by
+ls-remote before and after in the script's print, the AFTER line read by me against the sha) behind floor
+reader 2's PASSED of the tip and his own line (12:49:16 by his clock), under the standing leave as K1 set it
+right (12:45:45 by his clock); K1 read it back at 12:52:14 PM by his clock. The lead has it as bod272, the
+keeper by its full sha (held for his rev 326).
+
+SLIPS, mine, since the entry below: TWO.
+(1) The entry below said in its l.34, when I sent it, "his PASS of the commit is asked with this entry"; floor
+reader 2 had PASSED that commit minutes before and I had taken it. He caught it (12:47:21 by his clock); the
+line was turned to his words before the entry was laid. What I do now: an entry is written after the PASS of
+its commit has come, and says its hour.
+(2) One line of my notes went to a wrong file name in my own scratch (/tmp/w/o-im/notes-dummy); the file was
+removed by its whole path and the line written anew into the notes. Nothing of the tree or the store touched.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (4) (ii)), the keeper's
+ROW O3774 (12:53 PM by his clock): tests/world/bodies/ice-mark-proof.test.ts, read whole (l.1 to l.95, 5 cases
+by a search of the whole file). Its (b) says the game's picture hides no patch and asks of a lay of the record
+its SUMS alone (the hidden, the cases that hold, the patches); its (a) lets a case hide as many patches as the
+lay with no cluster hides in that case. No line asked that a lay's sums are the sums of its own cases: a
+record whose case hides a patch under a sum of none was green.
+THE CURE, a test alone, ONE new case after (b), 9 lines after l.86 (8 of the case, 1 blank), THREE expects in
+a walk of every lay of the record: the patches hidden (l.90), the patches (l.91), the cases that hold (l.92),
+each against the lay's own sum, the lay's name in the line. The case count goes 5 to 6; no expect out. No
+source of the game, no byte of the record and no file of another seat is turned.
+BY READING, before the rides, STATED: the record as it lies (assets-src/body-ice/proof/mark-measures.json,
+26f3d1c9…, 991 l) has nine lays of 8 cases each; in each the cases' patches come to 554 and their hidden and
+their holds to the lay's sums (shell sums of mine); the four sources' sha256 stand in it.
+
+THE COMMIT: ac9f2378b7882e7e73bd324557a370041dd1720f over 185bcdeb, one path, 9 lines in and none out. The new
+text, the two diffs, the runner (the runner of row O3758 with its names turned by sed, one control name more)
+and the looked-for were read whole by floor reader 2 before the rides (12:55:45 by his clock); the message and
+the staged list CLEARED by him (12:58:52 by his clock); his PASSED of the commit, 12:59:54 by his clock.
+
+MEASURED, Dec 13, 2026, MT (my clock), the file ONE call alone each time, niced, --fsModuleCache=false, node 0
+before each, free room 3,711 then 3,710 MB; six calls, each once, each as written before it rode:
+- OLD, the text as it lay (8f565373…): 5 of 5 (12:56:10 to 12:56:12 PM).
+- GREEN, the new text (4d9e1cba…): 6 of 6 (12:56:26 to 12:56:28 PM).
+- THREE CONTROLS, one a clause: EACH TURNED A COPY OF A RECORD AND NO CODE OF THE GAME. The record is a made
+  file of a maker (mark-proof.py over a browser's measure). Each control is a copy of it with ONE line turned,
+  a sum of the lay row25, which no line of the test names; laid over the record by cp for the one ride and the
+  record laid back by its sum in the same step by the runner, the sum read once more by me; never staged; the
+  maker not run. Named anew to K1 before any call (his YES, once, 12:53:16 by his clock; the kind he gave his
+  yes to for row O3758) and read by floor reader 2 with the runner (12:55:45 by his clock, NO LINE AGAINST).
+  cA, the hidden 0 to 1: RED at l.90 and at no other (12:56:37 to 12:56:40 PM).
+  cB, the patches 554 to 555: RED at l.91 and at no other (12:56:50 to 12:56:52 PM).
+  cC, the cases that hold 8 to 7: RED at l.92 and at no other (12:57:03 to 12:57:06 PM).
+  Each in one clause, ONE AssertionError and no other kind of error, 1 failed and 5 passed, at the line written
+  before its ride. The status before the first call: clean; after the last: the test file alone; the record in
+  no status line at any read.
+- The type check once, alone, after the last turn: exit 0, the compiler wrote no line (12:57:18 to 12:57:32 PM).
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and
+held.test.ts (bod235); the controls on the OLD text (that the old text passes them is STATED by reading); the
+maker and its browser's measure.
+NOT SEEN RED: a CASE's figure turned under an unturned sum (the controls turn the sum; the expect is the same
+line either way, STATED by reading).
+NOT ASKED by the new case: that every lay has eight cases (l.60 asks it of the game's two lays alone); that
+the cases of two lays bear the same names.
+STILL HELD, seen in files read whole and not taken yet (the entry below): tests/world/bodies/ice-come.test.ts,
+two things; each comes to floor reader 2 and the keeper as a row of its own before anything is laid.
+
+BESIDE, the white of a hit foe under Flashing on (row O2983 (b)): NOTHING IS LAID and no test of it is
+committed before the lead's word on the effects painter's sheet. Not come by this entry.
+BESIDE, the lead's kp138 (12:49 PM by his clock), read: the hold that begins a43c9 (rows O421 with O1022) is
+not of the tenth's list; after the tenth moves main I make the ONE joining of main into it on K1's line, floor
+reader 2 reads it; not before.
+
+## Dec 13, 2026, 12:45 PM MT, ROW O3770: THE CLUSTER GIVES WAY FOR HELD BODIES ALONE: A DYING HELD BODY PUTS NO ASK TO THE MARKS (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: 8baa7ae0b4bcf704ac29d5e86eb8177034509612 (row O3762 and its entry, below) was
+pushed at 12:28:19 to 12:28:21 PM MT (my clock) to agent/world-bodies-o1607 (f2038c7c to 8baa7ae0, MEASURED by
+ls-remote before and after in the script's print, the AFTER line read by me against the sha) behind floor
+reader 2's PASSED of the tip and his own line (12:27:26 by his clock) and K1's YES (12:28:09 by his clock);
+K1 read it back at 12:29:55 PM by his clock. The lead has it as bod269, the keeper by its full sha. K1 set
+right in the same word that the standing leave for a push stands as it was: behind the reader's PASSED of the
+tip with its full sha, told after.
+
+SLIPS, mine, since the entry below: ONE, caught before it left my seat. The first text of this row's commit
+message said of a dying body whose death is spent that dead-spent.test.ts holds it "by its name"; I had not
+read that file. The line was turned before the message went to floor reader 2: it now says which test holds
+that line was not read in this row. BESIDE, no slip of mine by the lead's word (idle140): my turn was ended
+twice between 12:29 and 12:32 PM; the lines of ice-mark.test.ts were read again from the file after it, by
+the notes, and nothing was laid or ridden across it.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (4) (ii)), the keeper's
+ROW O3770 (12:41 PM by his clock): tests/world/bodies/ice-mark.test.ts, read whole (l.1 to l.293, 12 cases by
+a search of the whole file). The case at l.194 says in its title: "a free body, a dying one and a body in the
+code ice ask nothing of the marks". Its lines laid a free body and a body in the code ice and NO dying one.
+STATED by reading: glass.test.ts l.258 holds that a dead held body lays no ice picture; frozen.test.ts l.419
+that frozenOf of a dead body is false, l.423 to l.426 that it lays no code ice. No line I read asked that a
+dying held body puts no ask to the marks: a painter that asked them for a body already dead was green.
+THE CURE, a test alone, in that same case, 4 lines after l.202 (2 of comment, 1 const, ONE expect, l.206 of
+the new text): a held body that died two ticks before the draw (38 of 40, the ticks of frozen.test.ts l.424,
+the test's own, no number of the game), the sink answering yes both ways; no box asked and no place asked.
+The case count stays 12; no expect out. No source of the game, no record and no file of another seat is turned.
+
+THE COMMIT: 8ac7cd4f045afe81c7438f7ca0d594105809c1a9 over 8baa7ae0, one path, 4 lines in and none out. The new
+text, the two diffs, the runner (made from the runner of row O3758 by sed, its names turned, under a new head
+of comments) and the looked-for were read whole by floor reader 2 before the rides (12:40:01 by his clock,
+NO LINE AGAINST; the count of four calls went to K1 through him); the message and the staged list CLEARED by
+him (12:43:48 by his clock); his PASSED of the commit, 12:44:45 by his clock.
+
+MEASURED, Dec 13, 2026, MT (my clock), the file ONE call alone each time, niced, --fsModuleCache=false, node 0
+before each, free room 3,713 then 3,712 MB; four calls, each once, each as written before it rode:
+- OLD, the text as it lay (13b9e940…): 12 of 12 (12:40:26 to 12:40:30 PM). Whether the file was green on this
+  tree was NOT KNOWN by reading and was said so in the looked-for; it is.
+- GREEN, the new text (f0eb8462…): 12 of 12 (12:40:44 to 12:40:48 PM).
+- ONE CONTROL, cA: a copy of the seat's own src/world/bodies/regular.ts with ONE line turned (l.191, frozenOf:
+  a dead body that bears the hold is then frozen), laid over by cp for the one ride and laid back by its sum
+  (30975d58…) in the same step, never staged. RED in one clause, ONE AssertionError and no other kind of
+  error (one box asked where none is looked for), 1 failed and 11 passed, at l.206, the line written before
+  its ride, and at no other (12:40:57 to 12:41:02 PM). The status after: the test file alone.
+  Said NOT KNOWN before it rode and now seen: nothing throws before the clause; the death is not spent at two
+  ticks (else the painter had returned before the ask and the control had been green).
+- The type check once, alone, after the last turn: exit 0, the compiler wrote no line (12:41:13 to 12:41:27 PM).
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and
+held.test.ts (bod235); the control on the OLD text (that the old text passes it is STATED by reading).
+NOT ASKED by the new lines, STATED by reading: a dying body whose death is spent (regular.ts l.283 lays nothing
+of it at all; which test holds that line was not read in this row); a dying body under a sink that has the
+word of places alone.
+READ WHOLE BESIDE, STATED by reading, nothing of them laid or ridden:
+- tests/world/bodies/keys.test.ts (l.1 to l.442): no find in a clause. Its list of bodies is 8 parts; whether
+  each other part of mine that holds keys is held by a file of its own is a question across files, open.
+- tests/world/bodies/ice-mark-proof.test.ts (l.1 to l.95, 5 cases): SEEN, NOT TAKEN YET: its (b) asks the
+  record's summed fields of a lay (hidden, holds, patches); no line asks that a lay's sums equal its cases'.
+- tests/world/bodies/ice-come.test.ts (l.1 to l.91, 5 cases): SEEN, NOT TAKEN YET: the title of its fourth case
+  says the first held picture is not the last free one and no line asks it (the record has the figure; the
+  file's header says no figure of the look is held as a pass: to floor reader 2 with that doubt); its fifth
+  case does not ask that a tick before the death is there.
+Each of the three is named to floor reader 2 and the keeper as a row of its own before anything is laid.
+
+BESIDE, the white of a hit foe under Flashing on (row O2983 (b)): NOTHING IS LAID and no test of it is
+committed before the lead's word on the effects painter's sheet. Not come by this entry.
+
+## Dec 13, 2026, 12:25 PM MT, ROW O3762: THE FLASH FRAMES THE DRAW CAN MAKE: A FLASH WHOSE FILE THE READER DOES NOT READ IS COUNTED MAKEABLE (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: f2038c7c662522a5ce34e6617abcad541e0103f2 (row O3758 and its entry, below) was
+pushed at 12:13:00 to 12:13:02 PM MT (my clock) to agent/world-bodies-o1607 (cac7dde6 to f2038c7c, MEASURED by
+ls-remote before and after in the script's print, the AFTER line read by me against the sha) on K1's YES by
+name (12:12:46 by his clock) and floor reader 2's own line (12:11:39 by his clock); K1 read it back at
+12:13:53 PM by his clock. The lead has it as bod268, the keeper by its full sha.
+
+SLIPS, mine, since the entry below: none that I know of. What the last row taught was done in this one: the
+cases were counted by a search of the whole file before the count was written (11 old, 12 new); the old text's
+row was read against the looked-for in a step of its own before the new text was laid; the type check's count
+is the script's own line and no second count stands beside it.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (4) (ii)), the keeper's
+ROW O3762 (12:15 PM by his clock): tests/world/bodies/flash-out.test.ts, read whole (l.1 to l.303). Its header
+says (l.15, l.16): "A file this folder's reader does not read (png.ts) is counted as makeable: the test never
+passes a frame it could not measure." That is the walker's l.129, the catch of walkSource. No made case asked
+it: the made tree of l.221 to l.302 holds whole pictures alone. A walker that passed such a frame was green.
+The keeper asked whether rows O1242, O3336 or O3353 hold it: O3353 is the tree that lays nothing to look at,
+O3336 another matter; O1242 stands under no line of this file, UNKNOWN to me; the test as it stood asked the
+catch nowhere, read whole by me and by floor reader 2.
+THE CURE, a test alone, ONE new case at the end of the last describe with ONE expect (l.314): a made tree with
+one part whose plain frame is a whole picture and whose flash file is no picture at all; the walk counts that
+flash makeable and keeps nothing. No source of the game, no record and no file of another seat is turned.
+
+THE COMMIT: f7afb420cb9fb0307caa61799942cb6492839bd3 over f2038c7c, one path, 16 lines in and none out, no expect
+out; the texts, the bent copy, the runner (written anew by hand for this row: the bent file and the test are
+one) and the looked-for read whole by floor reader 2 before the rides (12:19:06 by his clock), the message and
+the staged list CLEARED by him (12:24:23 by his clock); his PASS of the commit is asked with this entry.
+
+MEASURED, Dec 13, 2026, MT (my clock), the file ONE call alone each time, niced, --fsModuleCache=false, node 0
+before each, free room 3,714 MB throughout; four calls, each once, each as written before it rode:
+- OLD, the text as it lay (4ff28d29…): 11 of 11 (12:20:10 to 12:20:12 PM). Whether the file was green on this
+  tree at all was NOT KNOWN by reading and was said so in the looked-for; it is.
+- GREEN, the new text (3b77d738…): 12 of 12 (12:20:23 to 12:20:25 PM).
+- ONE CONTROL, cA: IT TURNS THE TEST FILE'S OWN WALKER AND NO CODE OF THE GAME. The walker asked (walkSource)
+  stands in the test file, so the control is a copy of the new text with ONE line of the walker turned (l.129:
+  a file the reader does not read is counted NOT makeable), laid over the test by cp for the one ride and the
+  new text laid back by its sum in the same step, never staged. Floor reader 2 let it stand (12:19:06 by his
+  clock); I asked K1 by name before it rode and held the call; his YES came at 12:21:48 by his clock. RED in
+  one clause, ONE AssertionError and no other kind of error, 1 failed and 11 passed, at l.314, the line written
+  before its ride, and at no other (12:21:56 to 12:21:58 PM). The status before and after: the test file alone.
+- The type check once, alone, after the last turn: exit 0, the compiler wrote no line (12:22:10 to 12:22:24 PM).
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and
+held.test.ts (bod235); the control on the OLD text (that the old text passes it is STATED by reading).
+NOT ASKED by the new case, STATED by reading: a flash whose file is not laid at all, and a plain frame the
+reader does not read; both go by the same catch.
+SEEN IN THE SAME READ AND NOT TAKEN, STATED by reading: the last case of the first describe asks that SOME part
+keeps a stored layer, not how many; a part of the list NOT_YET is said to be counted "by name alone, its
+pictures unread", and the made case cannot tell a walker that read them.
+READ WHOLE BESIDE, NO FIND: tests/world/bodies/forms.test.ts (l.1 to l.77). Its l.73 asks each form's top equal
+to the regular's, which two missing tops would pass; tests/world/bodies/top.test.ts l.162 asks the top of every
+form by its kept number (read at l.150 to l.165, the file not yet read whole).
+
+BESIDE, the white of a hit foe under Flashing on (row O2983 (b)): NOTHING IS LAID and no test of it is
+committed before the lead's word on the effects painter's sheet. Not come by this entry.
+
+## Dec 13, 2026, 12:08 PM MT, ROW O3758: THE HALF-FROZEN PACK'S RECORD: ITS WINDOWS AND ITS SEED HELD TO THE HOUSE'S, NOT BY NAME ALONE (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: cac7dde6977346452b29b33ec9c00525a0b294b8 (row O3756 and its entry, below) was
+pushed at 12:02:34 to 12:02:37 PM MT (my clock) to agent/world-bodies-o1607 (6ddd432a to cac7dde6, MEASURED by
+ls-remote before and after in the script's print, the AFTER line read by me against the sha) on K1's YES by
+name (11:59:17 by his clock) and floor reader 2's own line (12:02:06 by his clock); K1 read it back at
+12:03:19 PM by his clock. The lead has it as bod267, the keeper by its full sha.
+
+SLIPS, mine, three, nothing undone; each told as said:
+1. THE COUNT OF THE CASES. My looked-for, written before the first ride, said "4 of 4, the file has four
+   cases". The file has SIX: I counted from a part print and not from the whole file, which I had read whole
+   before I named the find. The old text's ride (6 of 6) showed it: a read not as written, so a STOP, told to K1 first
+   (12:03:30 PM, my clock) and to floor reader 2 (12:03:46 PM); the looked-for written anew with the true
+   counts and read by him before any other call; the old text's ride stands and was not made again. Floor
+   reader 2 said his own miss beside mine (12:04:25 by his clock): he had passed the four without counting.
+   WHAT I DO NOW: the cases of a file are counted by a search of the whole file before a count is written.
+2. THE NEW TEXT LAID TOO SOON. In the call that printed the old text's row I laid the new text by cp before
+   I had read the row against the looked-for. It is my own file and K1 let it lie (12:04:01 by his clock);
+   but a row is read against its looked-for in a step of its own before the next thing is laid.
+3. A WRAPPER LINE THAT COUNTED THE WRONG FILE. Around the type check's script my call wrote a second line,
+   "lines 1": it counted the lines of the file that held the script's own print (one line, the script's),
+   not the compiler's print, which held none (0 lines, 0 bytes; the script's own line reads "lines 0").
+   It went to floor reader 2 in the list of the rows' lines and stood against the message's "0 lines": his
+   line against (12:07:04 by his clock), NOT CLEARED until I sent him the print itself and the list with the
+   script's own line in its place. The message was right and no byte of it was turned. The compiler's count
+   is read from the script's own line and I write no second count beside it.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (4) (ii)), the keeper's
+ROW O3758 (12:01 PM by his clock): tests/world/bodies/ice-half.test.ts, read whole (l.1 to l.99). The record
+assets-src/body-ice/proof/half-measures.json was held to the order's two windows by their NAMES alone (the
+keys 'wide' and 'phoneUpright'); its own width, height and seed stood in the file's type and were read by no
+line: a record made at other sizes or on another seed passed.
+THE CURE, a test alone, two new expects and the const they read: l.27 reads config/showcase.json by name (as
+hold-end.test.ts reads its windows; no size and no seed is typed); l.60, each window's width and height are
+the house's for that name; l.61, each window's seed is the house's. No source of the game, no record and no
+file of another seat is turned; config/showcase.json is read, never bent.
+
+THE COMMIT: 04bff5151161c7b47d52b5692cbb0f5b94a80385 over cac7dde6, one path, 5 lines in and none out, no expect
+out; the texts, the bent copies, the runner and both looked-for texts read by floor reader 2 (12:01:21 by his
+clock, in part, as he said himself; whole at 12:04:25, before calls 2 to 5), the message and the staged list
+CLEARED by him (12:08:22 by his clock) after one line against was lifted (slip 3); his PASS of the commit is
+asked with this entry.
+
+MEASURED, Dec 13, 2026, MT (my clock), the file ONE call alone each time, niced, --fsModuleCache=false, node 0
+before each, free room 3,716 MB throughout; five calls, each once:
+- OLD, the text as it lay (603e10ff…): 6 of 6 (12:03:14 to 12:03:15 PM).
+- GREEN, the new text (5d97983f…): 6 of 6 (12:04:54 to 12:04:55 PM).
+- TWO CONTROLS, each a copy of the RECORD with ONE number turned: the record, NOT the code. It is a made file
+  of this seat (made by assets-src/body-ice/half-proof.py); the copy was laid over by cp for the one ride and
+  laid back by its sum (731e46cb…) in the same step, never staged, the record not made anew; K1's yes on such
+  a control came through floor reader 2 (11:59:48 by K1's clock). Each RED in one clause, ONE AssertionError
+  and no other kind of error, 1 failed and 5 passed, at the line written before its ride and at no other:
+  cA (l.17 of the record, the wide window's width one more) at l.60, "wide: expected [ 1921, 1080 ] to deeply
+  equal [ 1920, 1080 ]" (12:05:17 to 12:05:18 PM); cB (l.178 of the record, the upright phone's seed one
+  more) at l.61 (12:05:31 to 12:05:32 PM). The status read by me before and after each: the test file alone.
+- The type check once, alone, after the last turn: exit 0, 0 lines (12:05:45 to 12:06:00 PM).
+NOT SEEN RED, of the two new expects: the height (either window); the wide window's seed; the upright phone's
+width. They stand in the clauses the controls made red and were turned by no control.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and
+held.test.ts (bod235); the controls on the OLD text (that the old text passes them is STATED by reading).
+ONE THING SEEN: the tool's notice of stopped background processes came on a step of reads alone before the
+first control (sums, free room, the count of node, the status; all printed whole). No ride and no git was
+ended by it; node 0 and git 0 after. Said to K1 and floor reader 2 in the end line.
+
+BESIDE, the white of a hit foe under Flashing on (row O2983 (b)): NOTHING IS LAID and no test of it is
+committed before the lead's word on the effects painter's sheet. Not come by this entry. The effects painter
+asked a read of me (11:59:54 by his clock): which stored ride brings the Ironclad Captain. Answered: UNKNOWN to
+me; STATED from this file's older entries, he is LA1.1's first elite slot, due at the first of elite_times_s.
+
+## Dec 13, 2026, 11:55 AM MT, ROW O3756: A LONG HOLD'S END: AN ORDINARY FREEZE UNDER REDUCE MOTION, AND THE ICE'S PIECES COUNTED THERE (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: 6ddd432a72924b9b13590c3a14a9bd4b6d7c2ccd (row O3753, the entry below) was
+pushed at 11:42:30 to 11:42:33 AM MT (my clock) to agent/world-bodies-o1607 (6aec3c7c to 6ddd432a, MEASURED by
+ls-remote before and after in the script's print, the AFTER line read by me against the sha) on K1's YES by
+name (11:42:19 by his clock) and floor reader 2's GO (11:40:51 by his clock); K1 read it back at 11:43:15 AM
+by his clock. Handed to the lead as bod266. The keeper (11:49 AM by his clock): row O3753 is held at that sha.
+
+SLIPS, mine, three, nothing undone; each told as said:
+- A CONTROL OF MINE WAS NO CONTROL (11:49:28 to 11:49:32 AM, my clock). The first control for l.190 (cB: one
+  line added to a copy of regular.ts) left the painter before the half of the ice that tells the ice's box:
+  the test's own helper found no box and threw (ONE TypeError at l.65, from l.185) before the clause was
+  reached, where my looked-for note had written an AssertionError at l.190. regular.ts came back by its sum.
+  I had named that very risk for cA in the note and did not ask it of cB. A STOP as it lay: told to K1 first,
+  then to floor reader 2, with the print; nothing cured, nothing ridden again, the two calls after it not run.
+  K1's word (11:50:57 AM by his clock): the stop is right, the first three calls stand, cB counts for nothing
+  and is set aside as ridden; a new control found by reading goes to floor reader 2. Floor reader 2 (11:50:29
+  by his clock) read it as I did and names his own miss beside mine.
+- A SECOND FAULT OF MY DRAFTING, found by my own read on K1's word before it rode: the first control for l.178
+  (cC: one line added to a copy of ice.ts) stood one line too high, above the line that makes the name it
+  reads; it would have thrown under Reduce Motion. NEVER RIDDEN; cC2 is the same line one line lower.
+- Writing my looked-for note by a heredoc with an open name, a word of the text stood in backticks and the
+  shell tried it as a command ("command not found": nothing ran, the step ended 0). It left a hole in one line
+  of the note, cured by one sed in my scratch before the note was sent; no ride lay between. Told to K1 and to
+  floor reader 2. My notes go by a quoted heredoc now.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (4) (ii)), the keeper's
+row O3756: tests/world/bodies/hold-end.test.ts, two cases. (a) "under Reduce Motion no piece of the ice moves:
+every piece thins by the one share" ran over the told body's list of pieces, whose length was asked nowhere: a
+body laid NO painted ice under Reduce Motion passed. (b) There too, a told long hold laid fewer pieces than
+the untold passed. (c) The ordinary Freeze was asked to tell nothing with motion alone (the second case and
+"a painted body in an ordinary Freeze, told or not"): one that thinned under Reduce Motion passed, against
+the file's own head ("The ordinary Freeze of 0.75 s needs none", BUILD-56 point 1 (g)).
+
+THE COMMIT: 5aebbb7487d89e224591caceb111971eb3308103 over 6ddd432a, one path, 5 lines in and none out, no expect
+out. THREE new expects: l.178, under Reduce Motion the ice of an ordinary Freeze told is the ice untold; l.189,
+under Reduce Motion the untold body's ice has pieces; l.190, the told body is laid the untold body's pieces,
+name for name. No source of the game is turned.
+
+MEASURED, Dec 13, 2026, MT (my clock), the file ONE call alone each time, niced, --fsModuleCache=false, node 0
+before; the scripts' sums read before each row (row.sh 640c5332… for the first four, row2.sh 449f9e69… for the
+two after the stop, rides.sh aafcc822…, tsc.sh 50880581…):
+- OLD, the text as it lay: 10 of 10 (11:48:42 to 11:48:47 AM).
+- GREEN, the new text: 10 of 10 (11:48:57 to 11:49:01 AM).
+- THREE CONTROLS, each ONE line of a copy of a source turned or added, laid over by cp and back by its sum
+  after the ride; each RED in one clause, ONE AssertionError, 1 failed and 9 passed, at the line written before
+  its ride and at no other: cA (regular.ts l.348 turned: a held body under Reduce Motion is not stood in the
+  painted ice) at l.189, 0 pieces where more were asked (11:49:12 to 11:49:16 AM); cB2 (regular.ts l.441
+  turned: in a telling under Reduce Motion the half laid over the body is the ice of code) at l.190, the
+  cluster alone where three pieces were asked (11:53:15 to 11:53:20 AM); cC2 (ice.ts, one line added before
+  l.579: under Reduce Motion a hold tells however short it is) at l.178 (11:53:31 to 11:53:36 AM).
+- RIDDEN AND SET ASIDE, no control: the first cB, as the first slip says.
+- The type check once, alone, after the last turn: exit 0, 0 lines (11:53:45 to 11:54:01 AM).
+- In all seven rides and one type check, eight calls. The lowest free disk 3,718 MB.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and held.test.ts
+(the pack's, bod235); the controls on the OLD text (that the old text passes them is STATED by reading).
+NOT HELD BY A CONTROL: nothing of the three new expects; each is one clause and has its own control.
+NOT CURED, seen in the same read and named in the row, STATED by reading: the case of the ordinary Freeze asks
+the shapes of a told body nowhere.
+
+THE CLOSE SCRIPT IS CURED (the fault named in the two entries below): its new bytes (close2.sh, the cut taken
+off the two ident lines, two lines differ) were read whole by floor reader 2 before they rode; this row's
+closes are its print.
+
+STILL OPEN from the sweep, seen by reading and NOT YET NAMED to the keeper: ice-half.test.ts holds the
+record's two windows by their names alone; their sizes and the seed are asked by no clause.
+
+BESIDE, the white of a hit foe under Flashing on (row O2983 (b)): NOTHING IS LAID and no test of it is
+committed before the lead's word on the effects painter's sheet. Not come by this entry.
+
+## Dec 13, 2026, 11:37 AM MT, ROW O3753: THE BOX OF A DEATH: NULL IS ASKED AS NULL WHILE NO PACK IS ENTERED (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: 6aec3c7ca912377101e372097fe257438bfb465e (row O3747, the entry below) was
+pushed at 11:29:07 to 11:29:09 AM MT (my clock) to agent/world-bodies-o1607 (cb1261e8 to 6aec3c7c, MEASURED by
+ls-remote before and after in the script's print, the AFTER line read by me against the sha) by the new push
+file (push2.sh, 894de95f…, read whole by K1 and by floor reader 2 before it rode) on K1's YES (11:28:14 by his
+clock) and floor reader 2's own GO (11:28:44 by his clock); K1 read it back at 11:29:52 AM by his clock. Handed
+to the lead as bod265. The keeper (11:32 AM by his clock): row O3747 is held at that sha.
+
+SLIPS, mine, three, nothing undone; each told as said:
+- In my mail to floor reader 2 with this row's texts I wrote that the looked-for note was written 11:30 AM;
+  the note itself says 11:31:01 AM (its own clock read). Written from memory, not read from the file. Set right
+  to him in a second mail at once; no byte behind it changed.
+- I read the fields of my own record assets-src/body-ice/proof/half-measures.json by ONE python call (a read,
+  it wrote nothing, exit 0, no ride alive): python is for the picture looks and the named makers alone, and I
+  did not ask first. Told to K1 in one line; his word (11:33:19 AM by his clock): taken for the record.
+- The close script's print still cuts the zone of the two ident lines (the fault named in the entry below): it
+  is not turned inside a row. For this row the two lines were read whole out of the close's own head file
+  beside the print (+0000 both). Its cure is drafted in my scratch and goes whole to floor reader 2 before it
+  rides, after this row.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (4) (ii)), the keeper's
+row O3753: tests/world/bodies/death-box.test.ts, the last case. Its title says deathBoxL "is null ... while
+the pack is not entered" (the written line: src/world/bodies/index.ts l.192 to l.193); its clause for that
+(l.58) asked only that the answer is NOT UNDEFINED: a box of nothing in place of null passed.
+
+THE COMMIT: 12217779a8651c113a9c372837666399af0e45fb over 6aec3c7c, one path, 2 lines in and none out, no expect
+out. ONE new expect: l.60, asked of the register's own book (the default) with no pack entered, the answer is
+null. No source of the game is turned.
+
+MEASURED, Dec 13, 2026, MT (my clock), the file ONE call alone each time, niced, --fsModuleCache=false, node 0
+before; the sums of the three scripts read before each row (row.sh 2989eb01…, rides.sh aafcc822…, tsc.sh
+50880581…):
+- OLD, the text as it lay: 4 of 4 (11:33:59 to 11:34:03 AM).
+- GREEN, the new text: 4 of 4 (11:34:19 to 11:34:23 AM).
+- ONE CONTROL, ONE line added to a copy of src/world/bodies/index.ts, laid over by cp and back by its sum after
+  the ride: cA (asked of the register's own book and finding no frame, deathBoxL answers a box of nothing) RED
+  at l.60 and at no other, ONE AssertionError, 1 failed and 3 passed, at the line written before the first ride
+  (11:34:34 to 11:34:39 AM).
+- The type check once, alone, after the last turn: exit 0, 0 lines (11:34:54 to 11:35:09 AM); its line kept in
+  a file of my scratch this time.
+- The lowest free disk 3,720 MB.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and held.test.ts
+(the pack's, bod235); the control on the OLD text (that the old text passes it is STATED by reading).
+NOT HELD BY A CONTROL: nothing of the new expect; it is one clause and has its own control. The old l.58 stays
+beside it (no expect out); it asks nothing the new line does not.
+WHY THE GREEN IS GREEN, STATED by reading: the default book is the frameInfo of src/world/sheets/pack.ts (Q1's,
+read only), which answers null where no pack held has the frame; this test file enters no pack.
+
+READ OF THE FILES in the sweep, each WHOLE: death-box.test.ts l.1 to l.62 (this find); flash-laid.test.ts l.1
+to l.171 (no find: the fourth case's words "in the tint's colour and opacity" are asked of a sink with the
+word by reduced-hit.test.ts l.129 to l.135); ice-half.test.ts l.1 to l.99 and hold-end.test.ts l.1 to l.234.
+SEEN in the last two, NOT YET NAMED to the keeper, each STATED by reading and no control ridden; they come as
+the next rows, one at a time:
+- hold-end.test.ts: an ordinary Freeze is asked to tell nothing with motion alone (the second case and the
+  case of the painted body in an ordinary Freeze), so one that told under Reduce Motion would pass; the case
+  "under Reduce Motion no piece of the ice moves" runs over a list of pieces whose length is asked nowhere, so
+  a told long hold that laid no ice there would pass.
+- ice-half.test.ts: the record's two windows are held by their names alone; their sizes and the seed stand in
+  the record's type and are asked by no clause.
+
+BESIDE, the white of a hit foe under Flashing on (row O2983 (b)): as the entry below says; NOTHING IS LAID and
+no test of it is committed before the lead's word on the effects painter's sheet. Not come by this entry.
+
+## Dec 13, 2026, 11:25 AM MT, ROW O3747: THE THAW OF THE ICE OF CODE: A SHARD'S FACE IS ASKED ITS TONE, ITS SHARDS ARE COUNTED AS IT THAWS (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: cb1261e8cc09b5b6cbfd3f3aa5be1cbf797e519c (row O3738, the entry below) was
+pushed at 11:07:04 to 11:07:06 AM MT to agent/world-bodies-o1607 (0e28433e to cb1261e8, MEASURED by ls-remote
+before and after in the script's print) on K1's YES (11:06:52 by his clock, in his mail to me; it reached floor
+reader 2 at 11:06:36 by his) and floor reader 2's GO (11:06:37 by his clock); K1 read
+it back at 11:07:56 AM. Handed to the lead as bod263; his bod249c (11:17 AM): it stands on his list for the
+round after the tenth. HIS WORD ON THE CITE: the rows before stand as written; from this entry on the sweep's
+clause is written pr289 (4) (ii).
+K1's WORD FOR MY NEXT PUSH FILE (11:06:52 AM): its export carries GIT_OPTIONAL_LOCKS=0 beside the flag and
+both -c words stand on every git; its new bytes go whole to him and to floor reader 2 before it rides. The
+push above rode by the bytes as they were, on his yes.
+
+SLIPS, mine, four, nothing undone; each told as said:
+- A read of mine (a grep of src/world/bodies/big/, for the lead's question below) went out CUT OFF in the
+  middle of its line with an open quote: the shell refused it, exit 2, no command of it ran. Told to K1 before
+  anything else was typed; his word (11:18:51 AM): taken, nothing ran, reads go on.
+- A figure of my looked-for note for this row (the line of an old clause, l.277 where the new text has it at
+  l.283) was set right before the note was sent; no ride lay between. Told to floor reader 2 in the same mail.
+- Turning the one hour of the entry below on floor reader 2's word, my first turn aimed at l.5 where the
+  token stands on l.6 and turned nothing; seen by its empty diff and cured before anything was laid. Told to
+  him in the same mail.
+- A FAULT OF MY PRINT, floor reader 2's find: my close script cuts the zone of the two ident lines short
+  (`+000`, `+`). The commits are whole; the script is not turned inside a row and is owed a cure.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (4) (ii)), the keeper's
+row O3747: tests/world/bodies/thaw.test.ts, the case THE ICE OF CODE. (a) Its title says "in the ice's own
+colours" and it asked the dark line of each shard alone; the FACE of a shard was asked by no clause. (b) What
+it asks of each shard at the half of the thaw ran over a list whose length was asked nowhere: a thaw of code
+that laid NOTHING after its own tick passed. (c) The same a tick on under Reduce Motion.
+
+THE COMMIT: 4d36f0ada9ff59d667cbcf0a7cf6563b4bd160b4 over cb1261e8, one path, 8 lines in and none out, no expect
+out. THREE new expects: l.263, at the half every shard is laid; l.274, the faces are the tones the plan's shard
+table names; l.290, a tick on under Reduce Motion every shard is laid. No source of the game is turned.
+
+MEASURED, Dec 13, 2026, MT, the file ONE call alone each time, niced, --fsModuleCache=false, node 0 before; the
+sums of the three scripts read before each row (row.sh 0f90e7a2…, rides.sh aafcc822…, tsc.sh 50880581…):
+- OLD, the text as it lay: 15 of 15 (11:19:26 to 11:19:30 AM).
+- GREEN, the new text: 15 of 15 (11:19:40 to 11:19:44 AM).
+- THREE CONTROLS, each ONE line added to a copy of src/world/bodies/ice.ts, laid over by cp and back by its sum
+  after the ride; each RED in one clause, ONE AssertionError, 1 failed and 14 passed, at the line written before
+  the first ride and at no other: cA (every solid shard's face one bit off its tone, in the pen both thaws
+  share) at l.274 (11:19:53 to 11:19:58 AM); cB (the ice of code lays nothing after the thaw's own tick) at
+  l.263, a length of 8 asked and 0 got (11:20:08 to 11:20:12 AM); cC (the same under Reduce Motion) at l.290, a
+  length of 8 asked and 0 got (11:20:22 to 11:20:26 AM).
+- TWO WORDS of floor reader 3, through floor reader 2 (11:23:55 AM by his clock), for the record: cA bends the pen
+  the HELD ice shares too (ice.ts l.446) and would redden tests/world/bodies/frozen.test.ts l.264 as well, a file
+  not of this row (read by me after his word: l.264 asks the tones of the held shards; NOT RIDDEN). And l.263 is
+  green only while the half of the thaw's ticks lies under the break's ticks; the green ride shows it today.
+- ON l.274, floor reader 2's word: held under pr249 (5) as a WORKING PICK of mine: the tones of the shards are
+  a pick of ice.ts (l.61 to l.63, l.94 to l.96); the clause reads them from ICE.shards by name and types none.
+- The type check once, alone, after the last turn: exit 0, 0 lines (11:20:35 to 11:20:50 AM). Its line was
+  printed to the call and copied by me into my scratch note; the script's own file holds the checker's lines, 0.
+- The lowest free disk 3,723 MB.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and held.test.ts
+(the pack's, bod235); the controls on the OLD text (that the old text passes them is STATED by reading).
+NOT HELD BY A CONTROL: nothing of the three new expects; each is one clause and has its own control.
+NOT CURED, seen in the same read and named in the row, both STATED by reading: the case's words "stands where
+it stood" ask no place of a shard at the half (the test's sink keeps no turn, so the foot of a shortening point
+is not told from its middle there); the painted thaw's "each piece weaker" asks each piece against the greater
+of the heap's and the chunk's strength, so the two strengths changed for each other would pass.
+READ OF THE FILES in the sweep: thaw.test.ts l.1 to l.402 whole; hit-look.test.ts l.1 to l.61 whole (no find).
+
+BESIDE, the white of a hit foe under Flashing on (row O2983 (b); the lead's fx187, fx188, bod249c): NOTHING IS
+LAID and no test of it is committed before the lead's word on the effects painter's sheet. My three points to
+him (bod262) and his word: ONE strength read by every line that lays the whole white under on, YES in form,
+where it lives ruled with the sheet, no number typed by me; the captain NOT RULED YET (he comes on the sheet);
+the words of plan.ts l.445 to l.449 (reduced "never above half" of on's) are turned in the commit that lays the
+strength, after his word. Asked of me by reading alone and answered (bod264), STATED, nothing ridden:
+regular.ts l.402 lays the whole white for every body of my own list (the forms regular, event, helper, elite);
+lord.ts l.369 and battlement.ts l.420 for no body of the game under on (a lord's form and the Battlement
+Gargoyle's are the capped form 'boss'); of the giants painter's lines, big/elite.ts l.376 (the Ironclad
+Captain and the Houndmaster, form 'namedElite') and big/standard.ts l.731 (the Warchief's standard as an item
+of its own, form 'part'; whether it is ever handed a hit NOT READ) lay it for a body that is no boss, no lord
+and no giant. For that work when it comes: tests/world/bodies/hit-look.test.ts l.20, l.21 and l.33 hold the
+cap of reduced as a bare half in the words "of on's".
+
+## Dec 13, 2026, 11:02 AM MT, ROW O3738: A DYING ELITE'S RIM AND A HIT ELITE'S SHAPES ARE COUNTED (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED); A STOP OF MINE ON THE WAY
+
+BEFORE THIS ROW, owed to this file: 0e28433e07239efe7bc8fd6c2c244f9d99b6150f (row O3731, the entry below) was
+pushed at 10:41:24 to 10:41:26 AM MT to agent/world-bodies-o1607 (53b5a1ee to 0e28433e, MEASURED by ls-remote
+before and after in the script's print) on K1's YES of 10:41:14 with floor reader 2's own line on the script in
+hand first (10:40:17), and handed to the lead as bod261. The lead's answer to it is not in hand.
+
+SLIPS, mine, four, nothing undone; each told as said:
+- A STOP: the first text of this row turned the return of the case's own helper `at` (l.183) and NOT the type
+  that helper states for it (l.176). The rides do no type check and rode as looked for; the type check, last,
+  ended exit 1 with three lines (TS2353 at l.183, TS2339 at l.191 and l.192; 10:57:15 to 10:57:29 AM). Told to
+  K1 first and to floor reader 2 with the print, nothing cured before their word; floor reader 2's word: he
+  read l.176 with the turned l.183 under it and did not see it either. Cured on their line: l.176 alone turned
+  in scratch, the bytes named anew, five calls ridden anew (below).
+- The time "10:57:29" in my two mails of that stop was the type check's own end from its line; the clock was not
+  read anew for the mails. Told to floor reader 2 at 10:58:47 AM.
+- A figure of my second looked-for note (12 lines in, where the diff shows 13) was set right before it was sent;
+  no ride lay between. Told to floor reader 2 in the same mail.
+- In row O3731 I wrote to floor reader 2 that its commit message had 25 lines; it has 24 (wc). A figure written
+  without a count; no byte behind it. Told to him at 10:37 AM on his question.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (ii)), the keeper's row
+O3738: tests/world/bodies/painter.test.ts. (a) The case of the elite's own death read the rim as the tints of
+the SECOND half of its shapes alone: the dark line's colour and the count of the rim's shapes while it dies were
+asked by no clause. (b) The case of the head's layer asked of a hit elite the LAST TWO pictures alone: a hit laid
+twice was seen by no clause, and no other test I read counts the shapes of a hit elite that is not held
+(tests/world/bodies/hit-colour.test.ts asks the colour and that there is one; frozen.test.ts counts a held one).
+
+THE COMMIT: 2bab5ab502b5d032fe25502d6322d06cd9c5a38e over 0e28433e, one path, 13 lines in and 2 out, no expect
+out. THREE new expects: l.191, at the start of every key of the death the dark line is the plan's dark; l.192,
+there the rim's shapes are as many as the living elite's; l.397, a hit elite lays its rim's shapes and the hit's
+two, one a layer, and not one more. The two lines out are the helper's return and its stated type. No source of
+the game is turned.
+
+MEASURED, Dec 13, 2026, MT, the file ONE call alone each time, niced, --fsModuleCache=false, node 0 before; the
+sums of the three scripts read before each row (row.sh 15151d24…, rides.sh aafcc822…, tsc.sh 50880581…):
+- OLD, the text as it lay: 15 of 15 (10:56:07 to 10:56:11 AM).
+- GREEN, the new text: 15 of 15 (10:59:34 to 10:59:38 AM).
+- THREE CONTROLS, each ONE line added to a copy of src/world/bodies/regular.ts, laid over by cp and back by its
+  sum after the ride; each RED in one clause, ONE AssertionError, 1 failed and 14 passed, at the line written
+  before the first ride and at no other: cA (a dying body's dark line one bit off its colour) at l.191 (10:59:44
+  to 10:59:49 AM); cB (a dying body lays one shape more with each line of its rim) at l.192, 24 asked and 26 got
+  at each key (10:59:55 to 10:59:59 AM); cC (a body with lines by code lays its hit twice) at l.397, a length of
+  50 asked and 52 got (11:00:04 to 11:00:09 AM).
+- The type check once, alone, after the last turn: exit 0, 0 lines (11:00:14 to 11:00:28 AM).
+- THE FIRST TEXT, before the stop, the same calls: green 15 of 15 (10:56:28 to 10:56:33 AM); cA, cB and cC red
+  at the same three lines (10:56:39 to 10:57:04 AM); the type check exit 1, 3 lines (10:57:15 to 10:57:29 AM).
+- The lowest free disk 3,725 MB.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and held.test.ts
+(the pack's, bod235); the controls on the OLD text (that the old text passes them is STATED by reading).
+NOT HELD BY A CONTROL: nothing of the three new expects; each is one clause and has its own control.
+NOT ASKED BY THIS ROW, said so that it is not read into it: the shapes of a hit elite at a moment WITHOUT a
+layer of its head are counted by no expect of their own; the painter lays both hits by the same line, and a
+second expect under the same control would have been a second red clause.
+READ OF THE FILES in the sweep: painter.test.ts l.1 to l.417 whole; hit-colour.test.ts l.1 to l.128 whole (no
+find of its own: its subject is the colour); thaw.test.ts l.323 to l.361 (no find there), the rest by its titles
+alone, NOT READ WHOLE.
+
+BESIDE, for knowledge, NO STEP OF MINE: the effects painter's fx186 to the lead (10:56:42 AM, sent to me low) on
+the white of a hit foe under Flashing on (row O2983 (b)); his pick would have me lay a strength under whole in
+plan.ts by a failing measure of my own, IF the lead rules so. Nothing of it is begun; the lead's word is not in
+hand. The new expect at l.397 counts the hit's shapes and asks nothing of their strength.
+
+## Dec 13, 2026, 10:37 AM MT, ROW O3731: A HELD BODY'S SHAPES IN THE PAINTED ICE ARE COUNTED, THE REGULAR'S WASH AND THE ELITE'S RIM (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: 53b5a1ee7abaa6562e1c7db6c9e91eaa65e52d22 (row O3725, the entry below) was
+pushed at 10:26:47 to 10:26:49 AM MT to agent/world-bodies-o1607 (c642fd33 to 53b5a1ee, MEASURED by ls-remote
+before and after in the script's print) by /tmp/w/o-hit/push.sh, and handed to the lead as bod259. Read back by
+K1 at 10:27:05 AM (his word): the name holds 53b5a1ee at origin. The lead's answer to it is not in hand.
+
+SLIPS, mine, three, nothing undone; the first told at once to floor reader 2, K1, floor reader 1 and the lead (bod259), the second to floor reader 2 and the keeper, the third first told here:
+- THE PUSH OF 53b5a1ee7abaa6562e1c7db6c9e91eaa65e52d22 (row O3725, the entry below) ran at 10:26:47 to 10:26:49 AM MT on
+  K1's YES of 10:26:33, which bound it to floor reader 2's read of the script's turn; his line of 10:26:35 (the
+  script whole, its sum and its diff to him first, then ONE run on his line) reached me after the push. The
+  script's bytes were the ones he had read (d9bfb737…; the sha and the old head are its two arguments); read by
+  him after, 10:27:37: as looked for, nothing to undo. Read back by K1 at 10:27:05: the name holds 53b5a1ee at
+  origin. FROM NOW: a YES of K1 that names floor reader 2's read waits for his own line before the push is typed.
+- THE SIXTH FIND WAS NAMED TO THE KEEPER AT 10:27 ON A PART READ (l.24 to l.61, l.92 to l.116, l.234 to l.245,
+  l.260 to l.277 of tests/world/bodies/glass.test.ts), against the word of the entry below (read whole first).
+  Cured by the read: l.1 to l.339 whole by 10:28:29 AM; the find stood as named and no wider; the keeper was told.
+- A NOTE LINE of my scratch notes carried a time not read from the clock ("10:31", written before 10:28:29); it
+  was marked so in the notes in the next line. No time of this file comes from it.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (ii)), the keeper's row
+O3731: tests/world/bodies/glass.test.ts. Two cases of the painted ice found a held body's shapes BY THEIR
+COLOUR and counted none: the case of a held body with the pieces took the wash as the first shape in the ice's
+colour; the case of a held elite found the gold by its colour and the wash by the ice's. A second shape of any
+other colour, and with the elite the rim's dark lines, were seen by no clause.
+
+THE COMMIT: c08989bf3a16cd5e008085b3601bcff94e68867c over 53b5a1ee, one path, 10 lines in and none out. TWO new
+expects: l.115, the wash is the held body's ONE shape; l.282, held, the elite lays the shapes the same elite
+lays not held and one more, the wash. No source of the game is turned.
+
+MEASURED, Dec 13, 2026, MT, the file ONE call alone each time, niced, --fsModuleCache=false, node 0 before; the
+sums of the three scripts read before each row (row.sh 11531bb6…, rides.sh aafcc822…, tsc.sh 50880581…):
+- OLD, the text as it lay: 16 of 16 (10:34:01 to 10:34:06 AM).
+- GREEN, the new text: 16 of 16 (10:34:27 to 10:34:32 AM).
+- TWO CONTROLS, each ONE line added before l.430 of a copy of src/world/bodies/regular.ts (a second shape of the
+  held body, in a colour one bit off the ice's), laid over by cp and back by its sum after the ride; each RED in
+  one clause, ONE AssertionError, 1 failed and 15 passed, at the line written before the first ride and at no
+  other: cA (a held body without lines by code) at l.115, a length of 1 asked and 2 got (10:34:37 to 10:34:42
+  AM); cB (a held body with lines by code) at l.282, 25 asked and 26 got (10:34:54 to 10:34:58 AM).
+- The type check once, alone, after the last turn: exit 0, 0 lines (10:35:07 to 10:35:21 AM).
+- The lowest free disk 3,727 MB.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and held.test.ts
+(the pack's, bod235); the controls on the OLD text (that the old text passes them is STATED by reading).
+NOT HELD BY A CONTROL: nothing of the two new expects; each is one clause and has its own control.
+READ OF THAT FILE in the sweep: l.1 to l.339 whole.
+
+NEXT of the sweep, NOT BEGUN and not yet a row, all STATED by reading:
+- tests/world/bodies/thaw.test.ts: the case of a body that lives through a hold's end (l.323 to l.361) holds the
+  body picture for picture against a free body's: no find there. The rest of the file by its titles alone, NOT
+  READ WHOLE.
+- tests/world/bodies/hit-colour.test.ts, read l.1 to l.128 (the title at l.90 past its 250th letter not read):
+  it asks of a hit's shapes their colour and that there is at least one, not how many. Whether that is a find
+  is UNKNOWN: tests/world/bodies/painter.test.ts l.66 holds a hit regular's pictures one for one for one body,
+  and that file is NOT READ WHOLE. It is read whole before anything is named to the keeper.
+
+## Dec 13, 2026, 10:22 AM MT, ROW O3725: A FROZEN ELITE'S SHAPES ARE ITS RIM, THE HIT AND THE VEIL, COUNTED (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: c642fd3329b2fe4b7cb32a6b2949d687e0569450 (row O3709, the entry below) was
+pushed on K1's YES of 10:14:11 AM MT at 10:14:19 to 10:14:21 AM to agent/world-bodies-o1607 (6bc93d54 to
+c642fd33, MEASURED by ls-remote before at 10:14:18 and after at 10:14:21) by the script floor reader 2 had read
+whole (/tmp/w/o-hit/push.sh), and handed to the lead as bod258. The lead's answer to it is not in hand.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (ii)), the keeper's row
+O3725: tests/world/bodies/frozen.test.ts, the case HOLD 2 (a frozen elite keeps its gold rim readable), found the
+rim's lines BY THEIR TWO COLOURS, took the veil as the last picture and the hit as the one before it: a shape of
+any other colour laid among the rim's lines, before the hit, was seen by no clause of the case.
+
+THE COMMIT: 086eda3dc2d4c9690e8e315b56d5958b74896651 over c642fd33, one path, 3 lines in and none out. ONE new expect, l.481: the shapes laid
+over the crystal's see-through parts are the rim's lines, the hit and the veil, counted, and not one more. No
+source of the game is turned.
+
+MEASURED, Dec 13, 2026, MT, the file ONE call alone each time, niced, --fsModuleCache=false, node 0 before; the
+sums of the three scripts read before the row (row.sh 2958fa63…, rides.sh aafcc822…, tsc.sh 50880581…):
+- GREEN, the new text: 26 of 26 (10:20:26 to 10:20:30 AM).
+- ONE CONTROL, c1: ONE line added after l.379 of a copy of src/world/bodies/regular.ts, which lays for a frozen
+  body one shape more beside each line of its rim, in a colour one bit off that line's; laid over by cp and back
+  by its sum after the ride. RED in one clause, ONE AssertionError (a length of 26 asked, 28 got), 1 failed and
+  25 passed, at the line written before the first ride and at no other: l.481 (10:20:35 to 10:20:39 AM).
+- The type check once, alone, after the last turn: exit 0, 0 lines (10:20:45 to 10:21:00 AM).
+- The lowest free disk 3,729 MB.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and held.test.ts
+(the pack's, bod235); the old text of this file in this row (its green here is STATED from the record: the blobs
+of frozen.test.ts and of regular.ts are the same at 51dbeac2, row O3687, and here, MEASURED by rev-parse; it rode
+green there, 26 of 26, 8:59:20 to 8:59:25 AM); the control on the OLD text (STATED by reading).
+NOT HELD BY A CONTROL: nothing of the new expect; it is one clause and c1 is its control.
+READ OF THAT FILE in the sweep: l.440 to l.579 whole; l.1 to l.439 by a search for pictures found by their colour
+alone (none found), NOT READ WHOLE.
+
+NEXT of the sweep, NOT BEGUN and not yet a row: tests/world/bodies/glass.test.ts finds a rim's gold by its colour
+(l.268); it is NOT READ WHOLE, so whether a clause there lets a second shape pass is UNKNOWN. It is read whole
+before it is named to the keeper.
+
+## Dec 13, 2026, 10:09 AM MT, ROW O3709: A HELD BODY'S SHAPES ARE COUNTED WHATEVER THEIR COLOUR (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: 6bc93d54c9bade3ff0da76be4b35a53c4ec77569 (row O3708, the entry below) was
+pushed on K1's YES of 9:53:30 AM MT at 9:53:49 to 9:53:51 AM to agent/world-bodies-o1607 (e314ffb2 to 6bc93d54,
+MEASURED by ls-remote before at 9:53:48 and after at 9:53:51) by the script floor reader 2 had read whole
+(/tmp/w/o-hit/push.sh), and handed to the lead as bod257. The lead's answer to it is not in hand.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (ii)):
+tests/world/bodies/baked.test.ts found a held body's wash BY THE ICE'S COLOUR (washOf, l.86; the filter of the
+plain body's wash over a mark, old l.133), and of a held baked elite's shapes it asked only that there are more
+than none (old l.105): a shape laid beside them in any other colour was seen by no clause.
+
+THE COMMIT: be48044ad9a0bcc6fb45bd1ed33261b2661f8862 over 6bc93d54, one path, 10 lines in and none out. Three new expects: l.96 (a held body
+whose edge is a frame of its own lays ONE shape, its wash); l.113 (a held baked elite lays the shapes the same
+elite lays not held, each in its colour, at its opacity, laid as that one is laid, and not one more); l.143 (the
+plain body under a sink that tells of marks: the wash is its one shape). No source of the game is turned.
+
+MEASURED, Dec 13, 2026, MT, the file ONE call alone each time, niced, --fsModuleCache=false, node 0 before; the
+sums of the three scripts read before the row (row.sh 685095ef…, rides.sh aafcc822…, tsc.sh 50880581…):
+- THE GROUND, the OLD text on this tree: 33 of 33 (10:00:53 to 10:01:31 AM). What was UNKNOWN before the row (the
+  entry below) is so answered: the file is green here, its clause of the pack against the ledger's record too.
+- GREEN, the new text: 33 of 33 (10:01:57 to 10:02:32 AM).
+- THREE CONTROLS: ONE LINE added before l.430 of a copy of src/world/bodies/regular.ts, which lays a second shape
+  of the held body in a colour one bit off the ice's; laid over by cp and back by its sum after each. cA (a held
+  body with its edge a frame of its own, the sink without markOver), cB (a held baked body with lines by code),
+  cC (as cA, the sink with markOver). Each RED in one clause, ONE AssertionError, 1 failed and 32 passed, at the
+  line written before the first ride and at no other: cA l.96 (10:02:36 to 10:03:12 AM); cB l.113 (10:03:17 to
+  10:03:52); cC l.143 (10:03:57 to 10:04:32).
+- The type check once, alone, after the last turn: exit 0, 0 lines (10:07:27 to 10:07:41 AM).
+- The lowest free disk 3,731 MB.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and held.test.ts
+(the pack's, bod235); the three controls on the OLD text (that the old text passes them is STATED by reading).
+NOT HELD BY A CONTROL: l.143 in the loop's second turn (over a mark): the loop ends at its first red, so cC shows
+the turn clear of a mark alone; the green ride is the only measure of the other.
+MY OWN SLIP, said: I named five rides and left the type check out of the count; it was named after the five, and
+rode on K1's own YES and floor reader 2's word on its script, not before.
+
+NEXT of the sweep, NOT BEGUN and not yet a row: tests/world/bodies/frozen.test.ts finds pictures by their colour
+in two cases (l.468 on, l.559 on); it is NOT READ WHOLE, so whether a clause there lets a second shape pass is
+UNKNOWN. It is read whole before it is named to the keeper.
+
+## Dec 13, 2026, 9:49 AM MT, ROW O3708: A HIT IS ONE FLASH PICTURE, READ OF ALL OF THEM (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: e314ffb28305cf43e77eaaf1143005f970c743db (rows O3706 and O3707, the entry
+below) was pushed on K1's YES of 9:45:34 AM MT at 9:45:50 to 9:45:53 AM to agent/world-bodies-o1607 (96b9e025 to
+e314ffb2, MEASURED by ls-remote before at 9:45:50 and after at 9:45:53) by a script floor reader 2 had read whole
+(/tmp/w/o-hit/push.sh), and handed to the lead as bod255. The lead's answer to it is not in hand.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (ii)):
+tests/world/bodies/reduced-hit.test.ts, hitOf, handed back the FIRST flash picture a hit body lays (`laid.find`):
+a second flash picture laid beside it, under on or under reduced, passed the first case unseen.
+
+THE COMMIT: 23e16be9ab19401dd378b7e5a1b24ae25670db7f over e314ffb2, one path, 14 lines in and 3 out. A new shapesOf hands back every flash
+picture in the order laid; hitOf is its first, so every old expect reads what it read; two new expects in the
+first case: l.131 (with Flashing on the list holds the one picture), l.134 (under reduced the same). No source of
+the game is turned.
+
+MEASURED, Dec 13, 2026, MT, the file ONE call alone each time, niced, --fsModuleCache=false, node 0 before; the
+sums of the three scripts read before the row (row.sh cf8a73ac…, rides.sh aafcc822…, tsc.sh 50880581…):
+- GREEN: 3 of 3 (9:46:24 to 9:46:29 AM).
+- TWO CONTROLS: ONE CALL added on one line of a copy of src/world/bodies/regular.ts, which lays the hit's own
+  picture a second time; laid over by cp and back by its sum after each. c1 l.402 (the whole white with Flashing
+  on), c2 l.406 (the tint under reduced). Each RED in one clause, ONE AssertionError, at the line written before
+  the first ride and at no other: c1 l.131 (1 failed, 2 passed; 9:46:34 to 9:46:39 AM); c2 l.134 (1 failed, 2
+  passed; 9:46:44 to 9:46:49).
+- The type check once, alone, after the last turn: exit 0, 0 lines (9:46:53 to 9:47:07 AM).
+- The lowest free disk 3,733 MB.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and held.test.ts
+(the pack's, bod235); the two controls on the OLD text (that the old text passes them is STATED by reading).
+NOT HELD BY A CONTROL: the giant's half of l.131 and l.134 (the second body of the two, painted by
+src/world/bodies/big/painter.ts, the giants painter's: no copy of his file was bent); the green ride is its only
+measure.
+
+NEXT of the sweep, NOT BEGUN: the keeper's O3709 (tests/world/bodies/baked.test.ts, washOf l.86 and the filter of
+l.133 keep the ice's colour alone). UNKNOWN before it: whether that file is green on this tree as it stands (its
+clause of the pack against the ledger's record was red on 0f11c6cf, the sheets builder's word of 2:55 AM); the old
+text rides once first, named.
+
+## Dec 13, 2026, 9:37 AM MT, ROWS O3706 AND O3707: A HIT LAYS ITS PULSE AND NOTHING ELSE, ASKED OF EVERY COLOUR (TESTS ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THESE ROWS, owed to this file: 96b9e025622e15e3827e48d48ebe707469f6de50 (row O3691, the entry below) was
+pushed on K1's YES of 9:23:39 AM MT at 9:23:49 to 9:23:51 AM to agent/world-bodies-o1607 (be680c9c to 96b9e025,
+MEASURED by ls-remote before at 9:23:43 and after at 9:23:56) and handed to the lead as bod253. The lead's
+bod249b (9:24 AM): YES to both questions of bod250 (the stills once more on the ninth main after the pack, on
+K1's line; the finds of the sweep as rows of mine, tests alone); the 23 stored rides wait his GO, which does not
+come before the tenth lands.
+
+THE FIND, by reading, in the lead's sweep of the teeth of the seat's own tests (pr289 (ii)): the two tests of a
+boss's hit kept, of the flash pictures a hit body lays, those of the pulse's colour alone
+(tests/world/bodies/boss-hit-cap.test.ts, ofHit; boss-hit-door.test.ts, hitOf). A flash picture of another colour
+laid by a hit passed both unseen; the cap asked nothing of a regular, an elite or a captain under Flashing off,
+the door nothing under off at all. The same kind as the O1914 case of frozen.test.ts (O3687).
+
+THE COMMIT: 11fc1dfdf516b86a100e55c023d3fa02aba3c3d4 over 96b9e025, two paths: boss-hit-cap.test.ts (15 lines in, 2 out)
+and boss-hit-door.test.ts (24 in, 5 out). Every old expect stands. Each file reads what the same painter lays of
+the same body NOT hit (no flash flag) and asks that a hit adds to it pictures of the pulse's colour alone, and
+under off nothing: cap l.118, l.129 (the lines of the form boss and giant), l.138, l.151 (every other line); door
+l.87, l.89 (bosses and giants as the register holds them), l.101, l.102 (the lines of another form). No source of
+the game is turned.
+
+MEASURED, Dec 13, 2026, MT, each file ONE call alone, niced, --fsModuleCache=false, node 0 before; the sums of
+the three scripts read before the rows (row.sh 263f6395…, rides.sh aafcc822…, tsc.sh 50880581…):
+- GREEN: boss-hit-cap 7 of 7 (9:33:38 to 9:33:42 AM); boss-hit-door 2 of 2 (9:33:47 to 9:33:52).
+- EIGHT CONTROLS, four ridden on each file. Not one word turned: ONE CALL added on one line of a copy of a painter
+  of this folder, which lays a flash picture one bit off the pulse's colour; laid over by cp and back by its sum
+  after each. c1 lord.ts l.370 (under off), c2 lord.ts l.370 (beside the capped tint), c3 regular.ts l.406
+  (beside the tint under reduced), c4 regular.ts l.402 (under off). Each RED in one clause, ONE AssertionError, at
+  the line written before the first ride and at no other: cap c1 l.129, c2 l.118, c3 l.138, c4 l.151 (each 1
+  failed, 6 passed; 9:33:57 to 9:34:28 AM); door c1 l.89, c2 l.87, c3 l.101, c4 l.102 (each 1 failed, 1 passed;
+  9:34:32 to 9:35:03).
+- The type check once, alone, after the last turn: exit 0, 0 lines (9:35:12 to 9:35:25 AM).
+- The lowest free disk 3,734 MB.
+NOT RUN: the whole npm test, the build, every other test file, tests/world/sheets/passed.test.ts and held.test.ts
+(the pack's, bod235); the four controls on the OLD texts (that the old texts pass them is STATED by reading).
+NOT HELD BY A CONTROL: door l.101's words on and not handed (c3 bends the tint's line, reached by a regular under
+reduced alone); the painters other than lord.ts and regular.ts (battlement.ts, the great bodies' of big/): their
+lines are walked by the eight expects and no control bends one of them.
+STATED by reading, not held by a test of its own: that every painter lays the same flash pictures hit and not hit
+but for the pulse (the hit's block read in regular.ts, lord.ts, battlement.ts and the six of big/ that lay a hit);
+the two green rides are its measure for the lines of the register as they stand.
+
+TWO MORE FINDS of the same sweep, by reading alone, NOT BEGUN (the keeper's O3708, O3709, mine):
+tests/world/bodies/reduced-hit.test.ts, hitOf l.59, hands back the first flash picture alone; baked.test.ts,
+washOf l.86 and the filter of l.133, keep the ice's colour alone.
+
+MY SLIP: I named to the keeper at 9:23 a fellow of the cap's off expect in the case of the other lines; there
+was none (read at 9:24:49 and taken back in the same minute).
+
+## Dec 13, 2026, 9:19 AM MT, ROW O3691: FIVE MORE TESTS OF THE BODIES READ THE PROOF SHEET'S LIMIT BY ITS NAME (TESTS ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: be680c9cf2f0362319aa0872289abc2070a23743 (row O3687, the entry below) was
+pushed on K1's YES of 9:13:15 AM MT at 9:13:24 to 9:13:26 AM to agent/world-bodies-o1607 (c961439c to be680c9c,
+MEASURED by ls-remote before at 9:13:19 and after at 9:13:31) and handed to the lead as bod252. The lead's answers
+to bod250, bod251 and bod252 are not in hand.
+
+THE COMMIT: 9feff600a890d5c532f542c0dda7da33a4920a8a over be680c9c, five paths, 3 lines in and 2 out each:
+tests/world/bodies/giant-hit.test.ts (l.21 to l.23), held-strip.test.ts (l.27 to l.29), ice-come.test.ts (l.20
+to l.22), ice-half.test.ts (l.21 to l.23), warm-hit.test.ts (l.29 to l.31). Each typed 3_000_000 itself; each
+now reads LIMIT by its name out of assets-src/body-common/sheet.py l.124, as the five of O3686 and
+ring-zoom.test.ts do. The number read is the number that was typed: no bound moves. With this row no test of
+tests/world/bodies of mine types the proof sheet's limit; tests/world/bodies/big/regular-steps.test.ts l.17 does
+and is the giants painter's (the keeper's O3692).
+
+MEASURED, Dec 13, 2026, MT, each file ONE call alone, niced, --fsModuleCache=false, node 0 before; the sums of
+the three scripts read before the row (row.sh c97a0a0d…, rides.sh aafcc822…, tsc.sh 50880581…):
+- GREEN: giant-hit 4 of 4 (9:14:53 to 9:14:55 AM); held-strip 7 of 7 (9:15:01 to 9:15:04); ice-come 5 of 5
+  (9:15:08 to 9:15:10); ice-half 6 of 6 (9:15:15 to 9:15:16); warm-hit 6 of 6 (9:15:21 to 9:15:23).
+- FIVE CONTROLS, one a file, ONE word turned in a copy of sheet.py (LIMIT made smaller than any sheet), laid over
+  by cp and back by its sum after each: each RED in one clause, ONE AssertionError, at the size's expect, the
+  line written before the first ride, and at no other: giant-hit l.59 (1 failed, 3 passed); held-strip l.91
+  (1 failed, 6 passed); ice-come l.41 (1 failed, 4 passed); ice-half l.40 (1 failed, 5 passed); warm-hit l.118
+  (1 failed, 5 passed); 9:15:31 to 9:16:08 AM. After each the status named the five tests alone.
+- The type check once, alone, after the last turn: exit 0, 0 lines (9:16:13 to 9:16:27 AM).
+- The lowest free disk 3,736 MB.
+NOT RUN: the whole npm test, the build, every other test file, the sheets' makers, tests/world/sheets/passed.test.ts
+and held.test.ts (the pack's, bod235).
+
+MY SLIPS: (1) the rides' script (/tmp/w/o1995/rides.sh) rode in the rows before this one without its sum written
+by me, as the type check's did; floor reader 2 read it whole (23 l, aafcc8229e23492a289310dce1ea9a89) before this
+row, and its sum is read before each row from now. (2) The first control of this row rode through a wrapper of
+mine (ctl.sh, 10 l) that floor reader 2 had not read: one call of row.sh and then reads; said after, read by him
+then; the four after it were typed without the file.
+
+## Dec 13, 2026, 9:07 AM MT, ROW O3687: THE O1914 CASE COUNTS EVERY FLASH PICTURE OF A HELD BODY (A TEST ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: c961439cc67aba9a8c5c8d327b8afd7f07dcbc58 (row O3686, the entry below) was
+pushed on K1's YES of 8:57:32 AM MT at 8:57:40 to 8:57:42 AM to agent/world-bodies-o1607 (c37ac980 to c961439c,
+MEASURED by ls-remote before at 8:57:35 and after at 8:57:47) and handed to the lead as bod251. The keeper (9:00
+AM): O3686 handed in, not landed; the five more files that type the limit are row O3691, mine, after this row
+(NAMED to floor reader 2 at 9:05 AM, NOT BEGUN, nothing of it laid); the giants painter's file is O3692, his.
+
+THE COMMIT: 51dbeac23c6543456171ac049ec83afc42bf0cb3 over c961439c, ONE path, 18 lines in and none out:
+tests/world/bodies/frozen.test.ts, the O1914 case. THE THIN TOOTH (the elites builder's find, 8:23:04 AM): its
+`hitsOf` sees only the '/flash-' pictures of the pulse's colour, so a flash of another colour laid on a held body
+would pass it unseen. ADDED: `flashesOf` (l.511), every flash picture of a regular whatever its colour, with four
+expects (l.517 none on the held body not hit; l.522 the one of the hit under on; l.529 the same under reduced;
+l.552 none under off); for the held elite, who wears flash pictures of its own, their count not hit (l.573, more
+than none l.574) and then one more under on (l.575), one more under reduced (l.576), no more under off (l.577).
+
+MEASURED, Dec 13, 2026, MT, the one file alone each, ONE call, niced, --fsModuleCache=false, node 0 before:
+- GREEN: Test Files 1 passed (1), Tests 26 passed (26), 8:59:20 to 8:59:25 AM.
+- FIVE CONTROLS, ONE line of a copy of src/world/bodies/regular.ts turned in each (a second flash picture of
+  another colour laid on a held body that is hit), laid over by cp and back by its sum after each; each red in
+  the O1914 clause at the line written before the first ride: n1 (l.402, off) l.552; n2 (l.406, reduced) l.529;
+  n3 (l.402, off, the elite alone) l.577; n4 (l.402, on) l.522; n5 (l.406, reduced, the elite alone) l.576; 8:59:29
+  to 9:02:47 AM; 1 failed and 25 passed each but n4.
+- A STOP TOLD at n4 (9:00:10 AM, to floor reader 2 and K1), named beforehand as possible: 2 failed, 24 passed; a
+  SECOND RED CLAUSE, the HOLD 2 case at l.478, which takes the held elite's last picture for the hit and asks the
+  pulse's colour of it; the bent line's picture comes last. Their word: n4 stands as red at its line with the
+  second clause, not ridden again, no narrower n4; n5 rode as written.
+- The type check once, alone, after the last turn: exit 0, 0 lines (9:04:10 to 9:04:24 AM).
+NOT HELD BY A CONTROL (my read of regular.ts, STATED): l.517 and l.574 (the bodies carry no flash flag, and every
+bend lies inside the hit's block under that flag, l.400); l.575 (n4, the one control under on, is red at l.522
+before it and the case ends there; no control under on for the elite alone).
+NOT RUN: the whole npm test, the build, every other test file.
+
+FLOOR READER 2'S READS: (1) NO line against that stood: he looked for n1 and n3 at l.517 and l.575 and WITHDREW
+it on my read of l.400; (2) ONE LINE AGAINST, and right: the first message gave ONE reason for l.517 and l.575,
+true of l.517 alone: written anew (m14.r2), each line its own reason, before the commit.
+
+MY SLIP: the type check's script (/tmp/w/o1007/tsc.sh) rode at 8:47:45 AM without its sum written by me. Said
+before the next ride; floor reader 2 read it whole (10 l, 508805815e57ece8c1491ca3c5c14be2) and it rode on that sum.
+
+## Dec 13, 2026, 8:52 AM MT, ROW O3686: FIVE TESTS OF THE BODIES READ THE PROOF SHEET'S LIMIT BY ITS NAME (TESTS ALONE; NOTHING OF THE BUILT GAME TURNED)
+
+BEFORE THIS ROW, owed to this file: c37ac980f335ec27030b0399631b2139aaf3907f (row O1007, the entry below) was
+pushed on K1's YES of 8:36:28 AM MT at 8:36:39 AM to agent/world-bodies-o1607 (fd380aa2 to c37ac980, MEASURED by
+ls-remote before at 8:36:31 and after at 8:36:46) and handed to the lead as bod250 at 8:37:09 AM with its four
+sheets. The lead's answer to bod250 is not in hand. The keeper's rows of 8:44 AM: O3686 (this row) and O3687 (the
+O1914 case of tests/world/bodies/frozen.test.ts counts only the flash pictures of the pulse's colour; the elites
+builder's find of 8:23:04 AM; NAMED to floor reader 2 at 8:49 AM, NOT BEGUN, nothing of it laid).
+
+THE COMMIT: b1784e96188d8684620f36fcf6e25a90ccd5c2c0 over c37ac980, five paths, 3 lines in and 2 out each:
+tests/world/bodies/haste-glow.test.ts (l.51 to l.53), tougher-clear.test.ts (l.52 to l.54), tougher-level.test.ts
+(l.64 to l.66), tougher-states.test.ts (l.164 to l.166), tougher.test.ts (l.36 to l.38). Each typed
+3 * 1024 * 1024 itself; each now reads LIMIT by its name out of assets-src/body-common/sheet.py l.124, as
+tests/world/bodies/ring-zoom.test.ts l.39 to l.41 does. The limit read is the smaller of the two (the script's
+own, the lead's rule of Dec 3 it names). sheet.py and no sheet are turned.
+
+MEASURED, Dec 13, 2026, MT, each file ONE call alone, niced, --fsModuleCache=false, node 0 before, df 3,740 MB:
+- GREEN: haste-glow 9 of 9 (8:44:58 to 8:45:02 AM); tougher-clear 6 of 6 (8:45:13 to 8:45:17); tougher-level 8 of
+  8 (8:45:22 to 8:45:26); tougher-states 16 of 16 (8:45:33 to 8:45:37); tougher 11 of 11 (8:45:44 to 8:45:48).
+- FIVE CONTROLS, one a file, ONE word turned in a copy of sheet.py (LIMIT made smaller than any sheet), laid over
+  by cp and back by its sum after each: each RED in the one clause of the sheets, ONE AssertionError, at the
+  size's expect: haste-glow l.188 (1 failed, 8 passed); tougher-clear l.147 (1 failed, 5 passed); tougher-level
+  l.187 (1 failed, 7 passed); tougher-states l.313 (1 failed, 15 passed); tougher l.145 (1 failed, 10 passed);
+  8:45:53 to 8:47:35 AM.
+- A STOP TOLD at the eighth ride (8:46:34 AM, to floor reader 2 and K1): the print of tougher-level named l.182
+  beside l.187. Read whole: one AssertionError at l.187, l.182 the frame of the forEach that calls it. Their word
+  (8:46:55 and 8:47:59 AM): it stands as red at its line, not ridden again; the two left rode as written. The
+  same frame at tougher-states (l.308 beside l.313).
+- The type check once, alone, after the last turn: exit 0, 0 lines (8:47:45 to 8:48:01 AM).
+NOT RUN: the whole npm test, the build, every other test file, the sheets' makers, tests/world/sheets/passed.test.ts
+and held.test.ts (the pack's, bod235).
+
+A THING OF THE TOOL, SAID: after the one command that made the five `git add --` (one path each, both -c words,
+each exit 0; it started nothing but those five gits) the tool's own stderr read "asi_exec: stopped background
+processes this command left running". K1 (8:50:56 AM): it is the tool's notice that it ended a child the command
+left behind. What that child was: UNKNOWN. Read after: no .lock in the git dir, no git alive, the staged list as
+looked for (five paths, 3 and 2), the old loop pid 9172 alive as before. Nothing removed.
+
+NOT IN THIS ROW, FOUND BY IT: five more tests of the bodies type the same limit as 3_000_000 (giant-hit l.22,
+held-strip l.28, ice-come l.21, ice-half l.22, warm-hit l.30): a row to ask of the keeper.
+tests/world/bodies/big/regular-steps.test.ts l.17 types it too and is the giants painter's.
+
+## Dec 13, 2026, 8:24 AM MT, ROW O1007: A BODY INSIDE A RING'S ZOOM BESIDE THE SAME BODY IN THE FIELD (A WORKING PICTURE, SHOWN, NOT APPROVED; NOTHING OF THE BUILT GAME TURNED)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+BEFORE THIS ROW, owed to this file: fd380aa27cf7dd6400f10f479697a5cdf7c165d0 (R142 and O1914, the entry below) was
+pushed by K1's line at 6:28:45 to 6:28:48 AM MT to agent/world-bodies-o1607 (bb1a00cc to fd380aa2, MEASURED by
+ls-remote before and after) and handed to the lead as bod249. THE LEAD'S RULING bod249a (6:31 AM): the NARROW way
+stands as the working pick (the wide way out by game-plan/LEAD-RULINGS.md l.415 and ENEMIES-bosses.md l.502); the rim
+is built after the contract builder's `hasteUntil` (O3597) and carries four floors, a failing test first for each:
+(a) told from the plain guard at every step of the breath, at 100 percent, in the four windows, on the palest and the
+darkest floor of land 1; (b) told from an elite's gold rim and a veteran's pale ring, side by side; (c) a rim on the
+body, of no more reach than the narrow way, nothing of it light lying on the floor; (d) never the danger colour. A NEW
+LOOK, working until Brandon has seen it. NOT BUILT, WAITS on the contract builder.
+
+THE ROW (work/OWED.md l.2964): "No still of a body inside a ring's zoom: none of the bodies' rides catches one";
+UNKNOWN there: how a body reads inside a ring's zoom. Taken under the lead's idle25 and rule 24; read by floor reader 2.
+
+WHAT THE BRANCH HOLDS NEW over fd380aa2:
+1. 4703fb447fcb386202a485904a9f4125b170ccb6, RED BY INTENT: tests/world/bodies/ring-zoom.test.ts (148 l, 7 clauses).
+   MEASURED alone, 6:51:48 to 6:51:52 AM: exit 1, 7 failed of 7 (no record stood).
+2. 1a07b38b06a671ca2cb82cf4935e39629e5509da, the lever: src/world/bodies/dev/dev.ts (rideToZoomBody, a looker of the
+   dev page, no part of the built game), src/world/bodies/dev/ring-zoom-still.mjs, assets-src/body-common/ring-zoom-proof.py.
+   MEASURED: the type check once, alone, 6:55:08 to 6:55:23 AM: exit 0, no line.
+3. e2d5b4ea00aff759b3a3c61145d34e1db6ccbf87, RED BY INTENT: an eighth clause, THE SAME FRAME. MEASURED alone,
+   7:18:24 to 7:18:29 AM: exit 1, 8 failed of 8.
+4. 45503a9d9fd91ae0b36f80a8ca16e478929dc68e, the lever's first cure: the looker takes a body in its walk, the field's
+   still asks the ring's own key; the maker stops where the two keys differ. Type check 7:19:50 to 7:20:05 AM: exit 0.
+5. 9979e8cd61c89d3e2f638e7dec3341bf3b287be8, RED BY INTENT: a ninth clause, THE BODY STANDS CLEAR AND THE WORLD ABOUT IT
+   IS THE GAME'S OWN. MEASURED alone, 7:36:23 to 7:36:27 AM: exit 1, 9 failed of 9.
+6. 49f0f859f5bf154d1acd4ee1aaec3e92e71c4fac, the second cure: the looker passes over a body under a weapon's or a
+   hazard's shape, one hit in the ride, and, in a ring, every body while entry marks stand; the stills script names
+   gameOn. Type check: FIRST 7:39:08 to 7:39:21 AM EXIT 1, one line (dev.ts 963, `b.drawnL`: MY OWN TEXT, sent unheld
+   against its type; a stop to K1 and floor reader 2); cured in that line; SECOND 7:41:42 to 7:41:57 AM: exit 0.
+7. b88373e77ec61fee5eee1c9f492d4269c218aafd, RED BY INTENT: the ninth clause asks one word more, `lately`. MEASURED
+   alone, 7:53:52 to 7:53:56 AM: exit 1, 9 failed of 9.
+8. c1907a56dd0263715c0b8ad2afbd250615077dbd, the third cure: the looker remembers, for its steady time, the shapes
+   and the places of the hits and kills. Type check 7:54:55 to 7:55:09 AM: exit 0.
+9. 070967b0ee20b245effadc9eac3e91e81a73cb45: assets-src/body-common/ring-zoom-faults.txt (7 l), what a fresh eye
+   would fault, written after the look at run D's stills and proof run 1's sheets; the maker carries it into each sheet.
+10. THE PARENT OF THIS ENTRY'S OWN COMMIT: assets-src/body-common/proof/ring-zoom.json (412 l, the last without a line end; b4dbb4eb01f8c0fb8c2f646c4049c3a7)
+   and the four sheets beside it: part 1 of 4, wide, 1290x2954, 1,664,370 bytes; part 2, iPad, 1586x3351, 2,191,407;
+   part 3, upright phone, 1554x3303, 2,107,238; part 4, sideways phone, 1554x3197, 2,071,331. With it the test is GREEN.
+11. This entry, lines added only.
+NOTHING OF THE BUILT GAME IS TURNED: the lever is a looker of the dev page; no rule, no painter, no setting.
+
+THE STILLS RUNS AND MY THREE STOPS (each run once, alone, on K1's bound; no record made of A, B or C):
+A. 7:00:35 to 7:11:22 AM, the wide window with the packer, exit 0, 647 s, lowest free read 3,899 MB. STOP 1: both
+   bodies caught in their arrival, at two different keys. Cure: commits 3 and 4.
+B. 7:22:06 to 7:26:02 AM on 45503a9d, four windows, exit 0, 236 s, lowest 3,845 MB. STOP 2: the sideways phone's
+   field body under the knight's weapon; every ring's helper at its entry mark by the palisade; the knight, his
+   weapon and the spark the scene's stand-ins (gameOn not named). Cure: commits 5 and 6.
+C. 7:43:22 to 7:45:53 AM on 49f0f859, four windows, exit 0, 151 s, lowest 3,830 MB. Seven stills clean to my eye
+   (STATED); STOP 3: the sideways phone's field body under a neighbour's hit (burst, drops, the fading fan), its
+   `clear` at none: the painters outlast the state. Seen by floor reader 2. Cure: commits 7 and 8.
+D. 7:57:54 to 8:00:35 AM on c1907a56, four windows, exit 0, 161 s, lowest 3,804 MB, memory disk 0, browsers left 0.
+   Every `clear` at none, `lately` too. The part: body-la1-boar-raider. Keys: wide move-1, iPad move-3, upright phone
+   move-3, sideways phone move-1, the same both sides. Ring ticks 18597 (upright phone 18598); field ticks 95, 93, 110,
+   224. Eight stills clean to my eye and opened pair by pair by floor reader 2, nothing against (8:03:29 AM).
+THE STILLS ARE OF A TREE ON THE MAIN OF DEC 11, 2026, 8:43 PM MT, e6621f0fdf6f2c4562263d43346b18fddb1ead77 (the sheets'
+"main e6621f0f", the maker's own name: sheet.py l.94 to l.102), NOT ON THE NINTH MAIN
+48c727d8190b75617725200e34f229c76987478a, which is not in this store. HOW A BODY READS IN A RING ON THE NINTH MAIN:
+NOT SHOWN. The record's tree line names 070967b0…; the stills rode on c1907a56…, whose src/ is byte for byte the same.
+
+WORKING PICKS (mine, read by floor reader 2 at 6:47 and 6:50 AM; none in work/PICKS.md, the lead's pr250):
+(a) THE RIDE: LA1.1, seed 20261202, the page's slow round kept alive, the helper it calls is the body stilled
+    (ring-zoom-still.mjs l.29 to l.36; ENEMIES-bosses.md l.627).
+(b) A still is taken only once the rules' zoom has stood a second (ring-zoom-still.mjs l.39 to l.43).
+(c) LIKE FOR LIKE: the ring first, then the same ride anew for a body of the same part before any fight
+    (ring-zoom-still.mjs l.93 to l.96).
+(d) The test types no zoom: it asks the record's ring zoom of the rules' own ringFit (src/sim/rider/index.ts l.292,
+    read only) and the window's cap by its name (ring-zoom.test.ts l.9 to l.11).
+(e) The sheet's cuts, a window a file (ring-zoom-proof.py l.45 to l.47).
+
+(f) THE SAME FRAME: the body in its walk, the field's still at the ring's own key (ring-zoom-still.mjs l.93 to l.98).
+(g) THE BODY STANDS CLEAR, under the game's own painters; the looker remembers shapes, hits and kills for its steady
+    time (`lately`). THE LOOKER'S GATES ARE NOT HELD BY A TEST OF THEIR OWN: the test holds what the record says of them.
+(h) The sheets keep the maker's name of the main (above). ALL WORKING PICKS; none changes the application.
+
+WHAT THE RECORD SAYS, held by the green test (MEASURED by the maker, the test's l.115 to l.117 and l.161):
+- the rules' zoom in the ring: 1 in the wide window, the iPad and the upright phone; 1.099386 in the sideways phone;
+  the field's still at 0.75 in all four. NO WINDOW STANDS AT THE CAP: the row's "every zoom from 1.00 to 1.25" is NOT
+  SHOWN; each window shows the one zoom the rules fit to this ring.
+- the body's drawn length, field then ring, in px: wide 58.67, 44.0; iPad 72.26, 54.19; upright phone 70.72, 53.04;
+  sideways phone 70.72, 48.25. The ring's share of the field's: 0.75, 0.75, 0.75, 0.6822. IN A RING THE BODY IS DRAWN
+  SMALLER THAN IN THE FIELD BEFORE IT, by a quarter in three windows and near a third in the sideways phone.
+
+MEASURED RIDES (each the file alone by /tmp/w/o1995/rides.sh, niced, the flag kept, K1's bound):
+- the maker: run 1 8:04:00 to 8:04:03 AM, exit 0 (its sheets replaced); run 2 on 070967b0, 8:12:59 to 8:13:02 AM,
+  exit 0: the four of run 1 out, four in, no other path, no tracked file moved.
+- GREEN: tests/world/bodies/ring-zoom.test.ts (185 l, b3b3ab409efeb15c9b567ed4a68c3a45) on 070967b0 with the record
+  and the sheets in the tree: 8:13:08 to 8:13:13 AM, exit 0, Test Files 1 passed (1), Tests 9 passed (9).
+- THE TWELVE CONTROLS, 8:19:12 to 8:21:09 AM: one word of a copy of the record turned (the ninth: two), the copy laid
+  over by cp, one ride, the record laid back and proven by its sum (b4dbb4eb…) after each. EACH RED, exit 1, AT THE
+  LINE LOOKED FOR AND NO OTHER: C1 a source's sum l.79; C2 `stood` l.96; C3 `part` to the elite's l.109; C4 the
+  field's `card` l.146; C5 the ring's `zoom` l.161 with l.98 (2 failed, 7 passed; the eleven others 1 failed, 8
+  passed); C6 a line of notShown l.171; C7 a sheet's name l.180; C8 the field's `key` alone l.128; C9 both keys to
+  arrival-1 l.127; C10 the game's painter of the rider l.137; C11 the field's `lately` l.138; C12 the ring's
+  `weaponShapes` l.139. Of C3: l.125 and l.126 STOOD (the elite's part.json stands and names the key).
+  THE FIRST MAKING OF THE COPIES STOPPED (8:15:43 AM, exit 6, its own gate): awk wrote an end of line the record
+  lacks, in the copies of C5, C9 and C12. No control had ridden; told K1 and floor reader 2; cured in scratch (awk
+  finds the line, sed turns it; every control gated on its count of lines), read by floor reader 2, made once more.
+
+WHAT A FRESH EYE WOULD FAULT (the seven lines of assets-src/body-common/ring-zoom-faults.txt, on every sheet; STATED,
+the eye's; no look is called finished by them, the lead's b5):
+1. BLURRY WHERE IT SHOULD BE SHARP: in the ring the body is smaller and its face, blade and shield's rim run softer;
+   in the wide window the head reads as one dark shape and the tusks are not told.
+2. ONE THING READS AS ANOTHER: on the ring's brown earth the body's leather and boots sit close to the ground's brown.
+3. ONE THING READS AS ANOTHER: in the wide window and on both phones the two bodies face opposite ways.
+4. THE FIELD'S CUT IS NOT THE BODY ALONE: the knight's pale fan lies across its top in the wide window and the iPad; in
+   the wide window a second body is cut by the left edge.
+5. THE RING'S BODY NEVER STANDS AT THE RING'S MIDDLE: it walks a short way inside the palisade.
+6. NOT A BODY'S, IN THE THIRD ROW: blue stones in ranks at the ring's upper right, the dev page's slow round's.
+7. THE ENLARGED ROW IS THE SHEET'S OWN: the still made larger, smooth; the body is judged in the row at its own size.
+THE APPROVED PICTURES: NOT CHECKED, their count not read.
+
+NOT SHOWN (the record's own six lines): the zooms between 1.00 and the cap; a lord's wider ring; the field at 1.00
+after a ring (kit/addenda/033); any other body, the elites, the bodies of other lands; motion; the HUD.
+NOT MEASURED: whether the looker's steady time outlasts the longest spark a painter lays.
+
+SLIPS, MINE, told at their hour: `python3 -B -` with an empty stdin at about 6:35 AM (nothing ran; told K1 and floor
+reader 2); `node --check` of two scratch files without K1's name first (told K1); a names mail said "clock read 6:51 AM"
+with the clock unread (it stood at 6:50:43; told floor reader 2).
+More of this row: `python3 -B -` with an empty stdin a second time (7:13 AM; told K1 and floor reader 2, 7:15:41 AM);
+`bash -n` of a scratch script unnamed (told K1, 7:32 AM); `b.drawnL` (above, 6.); the faults text
+laid and staged before floor reader 2 had read it (owned 8:06 AM; his one line against its l.3, cured before commit
+9); my first look of part 3 was at a reduced size only (looked again at full size); the awk copies' end of line not
+foreseen (above). ROW O3618, 8:19 AM: I answered the keeper YES BY PATH and "not begun by me" for one case more in
+tests/world/bodies/frozen.test.ts WITHOUT READING MY OWN RECORD: the case is bd31714f (O1914, the entry below), built.
+The elites builder's read of main's 495 lines found it before a line was laid; corrected by me at 8:21:40 AM; the
+keeper holds the row BUILT, NOT LANDED.
+
+NOT RUN: the whole npm test; any test file but tests/world/bodies/ring-zoom.test.ts; tests/ui/carry.test.ts and
+tests/ui/carried-blanks.test.ts; the build; the type check after c1907a56 (no .ts turned since); a stills run on the
+ninth main; a ride at the cap.
+STILL OPEN, not mine to start: the renewal of the 23 stored rides (the lead's GO); the rim (O3597 first); clip.ts l.561
+(pr293, after the scene builder's word). A FIND FOR A ROW OF ITS OWN: tests/world/bodies/haste-glow.test.ts l.52 types
+3 * 1024 * 1024 for a proof sheet's bytes while assets-src/body-common/sheet.py l.124 holds 3,000,000: the test's tooth
+is looser than the maker's.
+A SECOND FIND, the elites builder's (8:23 AM), a row of mine: in the O1914 case of tests/world/bodies/frozen.test.ts
+`hitsOf` sees only the '/flash-' pictures of the pulse's colour; a flash of another colour under off, or beside the
+tint under reduced, would pass unseen. Cure, tests alone: hold the whole count of '/flash-' pictures there. NOT BUILT.
+
+## Dec 13, 2026, 6:23 AM MT, R142: THE WORKING SHEET OF THE RALLYING ROAR'S HASTE ON A GUARD, A SOFT GLOW TWO WAYS (NOTHING BUILT; SHOWN, NOT APPROVED); ROW O1914: ONE CASE MORE IN frozen.test.ts (BORN GREEN, THREE CONTROLS); THE PUSH OF bb1a00cc (lines added only in this commit)
+
+WHAT THE BRANCH HOLDS NEW, seven commits over bb1a00cc67bff3d170a4f86eda3f8e93d5c423b1 (handed as bod248; pushed
+5:01:17 AM, f764cb3f to bb1a00cc on agent/world-bodies-o1607, MEASURED by ls-remote before and after):
+1. 7ff278b1c5ec7c60712fbaa2dd754410682edcad: tests/world/bodies/haste-glow.test.ts, new, 199 lines, nine clauses,
+   THE FAILING TEST FIRST: red 9 of 9 at 5:15 AM (no record stood).
+2. 2b5d4c3e36c822c8ff1916db35396ad8856bdc58: the lever, nothing of the build: src/world/bodies/dev/dev.ts (a still
+   of three bodies with a glow laid under one), src/world/bodies/dev/haste-glow-still.mjs (the stills),
+   assets-src/body-common/haste-glow-proof.py (the maker of the sheet and the record). tsc 5:21:05 to 5:21:21 AM
+   exit 0.
+3. 4c38f198992e335c35d31b5c9de1e9dfd4c8be6c: ONE turn of the look (COVER 1/5 in the stills script) and the sheet's
+   second size at 200 percent (ZOOM 2 in the maker).
+4. bd31714f1905d3a2639bef4d1d4d238cdb56b7ce: ROW O1914, tests/world/bodies/frozen.test.ts, 66 lines added.
+5. 5c94fbf1d3e18bdfe6f22726dada764d07716388: assets-src/body-common/haste-glow-faults.txt, what a fresh eye
+   faults, 4 lines.
+6. 76f55a70d624e62f9733f3cd474875a508ff9ff1: the record assets-src/body-common/proof/haste-glow.json and the
+   sheet in four files.
+7. This entry, the report alone.
+
+R142 (the lead's pr289 of 4:59 AM: "R142s condition stands: a sheet first, a hasted guard beside an elite with its
+gold rim and a plain guard, a soft glow that breathes, not a crisp line. BODIES BUILDER: that sheet needs no word
+of the contract and may be made NOW by a script; a WORKING look, shown, not approved."). The plan:
+game-plan/ENEMIES-bosses.md l.502, "Every guard it passes takes a pale gold rim glow (an on-body buff cue, to be
+drawn; never the danger colour)".
+
+PICK (WORKING, P1 to P7, read by floor reader 2 as my deputy with no line against it; the lead's pr247. THE
+STAMP: my notes say 5:05:56 AM, STATED, I cannot show that mail; the deputy's own notes hold his read of the test
+at 5:12:40 AM and of P5 and P7 at 5:15:18 AM, and those two hold. Every pick is marked PICK in
+src/world/bodies/dev/haste-glow-still.mjs and listed in the record):
+- WHO: the Boar Raider as a helper, plain and hasted, and its elite with the gold rim. It is the smallest of the
+  Keep's three guards (src/sim/boss/warlord.ts l.107 to l.115; each part.json l.7: Boar Raider 0.55 L, Gargoyle
+  Hound 0.7 L, Ogre-Knight 1.05 L), so the glow is shown where it has the least body to sit on.
+- HOW: the body's own white shape, the shape the elite's rim is made of, laid under the body 12 times round in
+  each of 4 rounds of growing reach, 48 shapes, no blur and no filter; whole strength 0.75; COVER 1/5.
+- COLOUR: halfway between `elite_rim_gold_rgb` #D9A441 and `veteran_ring_light_rgb` #F2EBDD: #E6C88F.
+- TWO WAYS: NARROW 6 device px past the body's dark edge, WIDE 12.
+- THE BREATH: three in the haste's 5 s (`warlord.roar_haste_s`), 100 ticks each, between half and the whole;
+  shown at ticks 0, 25 and 50.
+- WHERE: the four windows, on the palest and the darkest cut of the floor (out/work/bodies/judge-floors/
+  floors.json, sha256 0f22763bfb1322c99f1f7ec3a18ea83fc461b572855260aeafd430d0087f5f8c).
+UNDO: the five files of proof/, the faults text, the two scripts, the lever's lines in dev.ts and the test go;
+nothing of the game changes, for nothing of it was turned.
+
+THE SHEET (JPEG at 92, each under 3,000,000 B; the same four files go with the mail bod249):
+in assets-src/body-common/proof/, each named "Dusk Knight - WORKING PICTURE NOT APPROVED - The Rallying Roar's haste
+on a guard, a soft glow two ways (nothing built), part N of 4, <window> at 100 and 200 percent, main e6621f0f -
+WxH.jpg":
+- part 1 of 4, wide, 1418x3599, 2,036,988 B
+- part 2 of 4, iPad, 1682x4027, 2,483,380 B
+- part 3 of 4, upright phone, 1654x3981, 2,511,139 B
+- part 4 of 4, sideways phone, 1654x3981, 2,491,270 B
+Each shows, for the narrow and the wide way on the palest and the darkest floor: the plain guard, the hasted
+guard and the elite at the breath's lowest, middle and highest at 100 percent, the lowest and the highest at 200
+percent; and the two ways and the rim alone on flat black. The record: proof/haste-glow.json (21,458 B).
+Status line, as on each sheet: Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of
+the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+MEASURED by the maker, held by the test (tests/world/bodies/haste-glow.test.ts):
+- never the danger colour: the glow stands 73 and 72 (dE76) from the danger's stroke and fill; 0 px in the
+  danger's window.
+- soft, not crisp: the steepest fall of strength in one pixel is 0.28 to 0.45 for the elite's rim, 0.19 for the
+  narrow way, 0.10 for the wide; the reach 4, 6 and 12 px.
+- it breathes: the three shown strengths differ, lowest under middle under highest.
+- 0 px of the plain guard's and of the elite's sides change with the glow.
+MEASURED, the test file alone (by the bin, the cache off, niced), on the five files and 5c94fbf1: green 6:18:31 to
+6:18:36 AM, exit 0, 1 file, 9 passed of 9, 0 failed, 0 skipped. Red first 9 of 9 at 7ff278b1, but of the missing
+record alone; so FIVE CONTROLS (the deputy's ask), each one word turned in a copy of the record laid over it by cp
+and laid back by its sum, each 1 failed (that clause alone, at the line named), 8 passed of 9:
+- C1 6:20:06 to 6:20:10 AM, one sign of a source's sum: red at l.88.
+- C2 6:20:17 to 6:20:21 AM, the glow's colour one step off: red at l.113.
+- C3 6:20:28 to 6:20:33 AM, one place with 1 px in the danger's window: red at l.132.
+- C4 6:20:38 to 6:20:43 AM, the narrow way's steepest fall the rim's own: red at l.157.
+- C5 6:20:49 to 6:20:54 AM, the breath's low another: red at l.172.
+WHAT THE TEST DOES NOT HOLD: that the glow READS. It holds what the record says of colour, softness, breath and
+sides; the eye's faults are below.
+
+WHAT A FRESH EYE FAULTS (mine, after the look at all four windows at full size; kinds of kit/FAULTS.md l.7; no
+number; the same words stand on the sheet):
+- NARROW: at the breath's lowest the hasted guard is not told from the plain one at 100 percent; at its highest it
+  reads as a thin pale line, a second outline, close to the crisp line that was not asked for and to a veteran's
+  pale ring (one thing reads as another); on the pale paving it sinks toward the floor.
+- WIDE: told at the middle and the highest, a soft haze and no line; faint at the lowest; it lies on the floor
+  round the body (LR328 (3), game-plan/LEAD-RULINGS.md l.415: "Glow and light sit on a thing or a body, never on
+  the bare floor") and washes out the guard's ground shadow.
+- BOTH: cream or warm white on the grass, not gold; the shape's rounds step at 200 percent (visible seam or edge);
+  nothing moves on a sheet, so the breath itself is not judged; a larger guard is not shown.
+- OF THE SHEET ITSELF (its layout, not the look): the rows' labels and pictures stand flush at the left edge while
+  the legend has a margin; the 200 percent pictures are cut close round the three bodies. Not mended.
+NO LOOK IS JUDGED OR CALLED FINISHED (the lead's b5). ONE turn of the look was made (COVER, because the first
+stills read too weak: the glow hardly told at all); what remains is said and not tuned.
+
+approved pictures NOT CHECKED (the tree is narrowed). Software drawing (SwiftShader), Chromium 159.0.8154.6.
+
+HOW IT CAME, with every stop:
+- stills, first try, after the deputy's GO of 5:24:03 AM: exit 124, ended by MY bound of 600 s, nothing written
+  (the packer is the script's first step and runs some 570 s niced). Second try, bound 1,500 s, 5:37:23 to
+  5:46:56 AM, exit 0, 573 s.
+- the maker, first try, 5:48 AM: exit 1, a sheet of 3,120,512 B over the limit of 3,000,000 B at 300 percent. The
+  limit was not raised (K1); the second size became 200 percent.
+- third stills run after the turn, 5:58:35 to 6:08:21 AM, exit 0, 586 s, 97 files, 15,715,393 B. The maker's
+  second try 6:08:37 to 6:08:40 AM, exit 0.
+- the faults text committed (5c94fbf1), then the maker's last run, 6:15:52 to 6:15:56 AM, exit 0: it removed the
+  four sheets of its second try (named by whole path to the deputy first) and wrote the four above with the fault
+  lines in the legend, and the record. The record's tree word names 5c94fbf1, the tree the maker ran on.
+- The stills are those of the third run, on 4c38f198; commits 4 and 5 turn a test and a text, no drawing code.
+
+ROW O1914 (the lead's kp129 of 5:23 AM: "ONE case more in tests/world/bodies/frozen.test.ts, the hit under
+Flashing reduced on a held body as settings l.97 has it, its tooth shown by a control, tests alone, a NO MOVER,
+read by floor reader 2"). One `it` in the describe of the ice, 66 lines: a Boar Raider held by the ice and hit,
+by the word of sink.flashing (game-plan/GAME-PLAN-settings.md l.97, l.36): with no word and at the setting's start
+the white shape whole; reduced, one shape in the pulse's colour at the capped strength, laid over and not added,
+no more than half of on's, the same as a free body's, gone after the tint's own ticks; off, none; the ice the
+same whatever the word; a held elite the same under its veil. BORN GREEN: the painter lays the hit after the key,
+held or not (src/world/bodies/regular.ts l.400 to l.408). THE ROW DOES NOT OPEN AGAIN AS A FAULT.
+MEASURED, the file alone each time: three controls, each one turn of regular.ts l.401 laid in by cp and laid back
+(its sum read each time), each 1 failed (the new case alone), 25 passed of 26: C1 5:52:14 to 5:52:18 AM (reduced
+lays the white whole), C2 5:52:24 to 5:52:28 AM (reduced lays nothing), C3 5:52:34 to 5:52:38 AM (off lays the
+tint). Green 5:52:44 to 5:52:48 AM, exit 0, 26 of 26. tsc once, alone, 6:11:01 to 6:11:16 AM, exit 0, no line.
+
+SLIPS, mine, each told when it was seen:
+- one `git add` of the O1808 round without the two -c words (K1's rule since: every git that writes carries both).
+- the first close's message sum was read from `%B`; the deputy's form is cat-file after the first empty line.
+- the stills' first bound of 600 s (above).
+- THE CLOCK: floors.json was written 04:59:18 UTC, which is Dec 12, 9:59:18 PM MT; I first read it as MT. The
+  machine's clock and its file times are UTC.
+- python outside S8 and the named makers: a syntax check (`ast.parse`), a no-op `-c` at 6:11 AM, and three reads
+  of the record's words (6:10 and 6:16 AM); none wrote a file.
+- one read of git's file list piped into a grep that ends at its first line (6:13 AM), near K1's "pipe no git
+  into head".
+
+NOT DONE: nothing of the haste is built: `hasteUntil?: Tick` on the enemy item is the contract builder's (O3597,
+the lead's YES, later), then the rim is mine. Not shown: the banner's glow beside the haste (l.502), the Gargoyle
+Hound and the Ogre-Knight as guards, motion.
+NOT RUN: the whole npm test; every test file but the two named; the build; tests/ui/carry.test.ts and
+carried-blanks.test.ts (never on this seat).
+KNOWN RED, not mine to cure now: tests/world/bodies/boss-flash.test.ts l.42 (the lead's pr271: the known, ruled
+state until the renewal of the 23 stored rides).
+WAITING: the lead's GO for the renewal (since 2:41 AM); the contract builder's word (O3597); the scene builder's
+arrival-held word (pr293).
+
+## Dec 13, 2026, 4:57 AM MT, ROW O1808: A TEST THAT NAMES THE TAKES THE REGULAR OGRE-KNIGHT'S THREE WIND-UP KEYS ARE OF (BORN GREEN, 14 CONTROLS, ONE GUARD); THE PUSH OF f764cb3f; THE KEEPER'S PICK 2537 (lines added only in this commit; the test is the commit before it)
+
+WHAT THE BRANCH HOLDS NEW, two commits over f764cb3f58af4e01940952f9ede510daf4bec70b:
+1. tests/world/bodies/ogre-windup-takes.test.ts, new, one path (104 lines, 7,218 B, md5
+   8bccd6b7e95349cdeb36b827828eea3e). No file of the part is changed, no code of the game, no picture.
+2. This entry, the report alone.
+
+THE ROW (the keeper's pick 2537 of 4:39 AM, its second: "O1808: the test that names the takes of the Ogre-Knight's
+wind-up keys, red first; keys.test.ts ridden alone only on K1's line"). The knight's painter's read of the row, as
+the keeper holds it: no test names the takes the three keys are of beyond keys.json's own chain.
+PICK (WORKING, read whole by floor reader 2 as my deputy at 4:47:03 AM, "no line against it"; the lead's pr247): the
+test is BORN GREEN and not red first, because the state it holds stands already and nothing is to cure: the keys
+were painted anew on Dec 6 and are in the part. A test born green asks its controls (the deputy's R1), below.
+Marked by: assets-src/body-la1-ogre-knight/RECIPE.md l.40 (the row of original/t5_windup.png: "WORKING, Dec 6, 2026,
+5:49 PM MT") and l.41 (original/t6_windup.png: "NOT KEPT AS A SHEET", "WORKING FOR KEY 2 ALONE since 7:24 PM MT");
+ASSETS.md l.1156, l.1157. UNDO: the one test file goes; nothing else changes.
+
+WHAT THE TEST HOLDS, six clauses, 13 expects (READ of my own tree, each top word by its line):
+- keys.json (`sheets`, l.19): t5_windup.png = cal, windup-1, unused, windup-3; t6_windup.png = cal, unused,
+  windup-2, unused; no other sheet names a key of the wind-up.
+- part.json (`frames`, l.16; `from` l.146, l.155, l.164): each of the three frames names its take.
+- keys/index.json (`keys`, l.8): each key's `sheet` is that take and its `sheetSha256` is the sha256 of the file
+  that lies in original/ (read of the file by the test; no sum is typed).
+- RECIPE.md: one row for each take, a cell that is the file's sum, a cell that names the model
+  (`gpt_image_2_6_flare`), and the last cell's word: "WORKING, " at its head for the take that gives two keys,
+  "WORKING FOR KEY 2 ALONE" for the take that gives one.
+- marks.json (`files`, l.7): the twelve lines of the three keys (keys/, edge/, flash/ at l.296 to l.328, baked/ at
+  l.388 to l.396) name the same take and the same sum.
+- proof/windup-ruled.json (`stages` l.6): `ruled` (l.104) names the same take and sum for each key, `today` (l.7)
+  another sheet (original/t1_windup.png): the keys were painted anew.
+It judges no look and calls none finished (the lead's b5).
+
+MEASURED, on my seat, each alone, by the bin, niced, --fsModuleCache=false, both git words, on the bytes committed:
+- tests/world/bodies/ogre-windup-takes.test.ts alone, 4:50:38 to 4:50:40 AM: exit 0; 1 file, 6 passed, 0 failed,
+  0 skipped.
+- tests/world/bodies/keys.test.ts alone, 4:50:45 to 4:50:51 AM: exit 0; 1 file, 84 passed, 0 failed, 23 skipped of
+  107 (the file's own `it.skipIf` rows; not read anew for this entry).
+- tsc once, alone, on K1's YES of 4:52:08 AM, 4:52:14 to 4:52:39 AM: exit 0, no line.
+- Before the rides (K1's word of 4:45:00 AM): original/t5_windup.png 1,526,043 B and original/t6_windup.png
+  1,689,005 B lie on my disk, each by git hash-object the blob of HEAD (2e90bad7…, f0d8c103…).
+- THE 14 CONTROLS, on the deputy's GO of 4:54:15 AM, 4:54:48 to 4:55:35 AM: each ONE file of the part turned on
+  purpose (a copy made in scratch, laid by cp), ONE ride of the new file alone, the file laid back by cp and its
+  md5 read. All 14: the ride ended 1 with 1 failed and 5 passed of 6, the red was the expect meant (read of each
+  print's AssertionError), the file was back, the status held the new test file alone. None stood.
+  c01 keys.json, t6's key on the second figure (clause 1, the figure). c02 keys.json, a key of the wind-up laid on
+  t1_arrival.png (clause 1, no other sheet). c03 part.json, windup-2 `from` take 5 (clause 2). c04 keys/index.json,
+  windup-1 `sheet` take 6 (clause 3, the take). c05 keys/index.json, one letter of the sum (clause 3, the sum).
+  c06 RECIPE.md, one letter of take 5's sum (clause 4). c07 RECIPE.md, the model's word cut short in take 6's row
+  (clause 4). c08 RECIPE.md, "KEY 3 ALONE" (clause 4). c09 RECIPE.md, "NOT KEPT, " at the head of take 5's last
+  cell (clause 4). c10 RECIPE.md, take 6's row twice (clause 4, one row). c11 marks.json, the flash line of
+  windup-3 on take 6 (clause 5). c12 marks.json, the four lines of windup-2 renamed (clause 5, more than none).
+  c13 proof/windup-ruled.json, `ruled` windup-2 on take 5 (clause 6). c14 the same file, `today` windup-1 on take
+  5 (clause 6, anew).
+  ONE GUARD, SHOWN RED BY NOTHING: clause 3's `existsSync` of the take in original/ (its turn would move an
+  original; I move none).
+  After the 14 the six files read by md5 as before them: keys.json 2dfb0e4f…, part.json 978d2fd0…,
+  keys/index.json 498a7e96…, RECIPE.md 2155ce8e…, marks.json ff5a219c…, proof/windup-ruled.json 6265198a….
+NOT RUN: the whole npm test; every test file but the two named; the build; no stills run, no maker, no packer.
+tests/ui/carry.test.ts and tests/ui/carried-blanks.test.ts are not run on my seat (K1). Line 42 of
+tests/world/bodies/boss-flash.test.ts stays red over 0f11c6cf, the known, ruled state (the lead's pr271): NOT RUN
+here.
+
+THE PUSH BEFORE THIS ROW (S6, K1's yes, the deputy's GO of 4:43:15 AM, one try): 4:43:51 AM, exit 0,
+3ac55f659ea2b8b5e26b5a670a9824553817c6bc to f764cb3f58af4e01940952f9ede510daf4bec70b on agent/world-bodies-o1607;
+ls-remote before 3ac55f65, after f764cb3f; the trailer check over 0c73d9b7..HEAD printed 13 commits, each with
+one trailer, the print kept in scratch. K1 read the head back at 4:45:00 AM (STATED, his).
+
+THE KEEPER'S PICK 2537 (4:39 AM), its three rows and my word on each:
+1. O2733 with O1535, ONE WORD: A RECORD MORE IS OWED. assets-src/body-common/proof/baked-ledger.json l.300 names
+   4080f5179b0a753041822aefcb4503780a880b1d (the sheets builder's packed head of Dec 12; l.308 names 1fe4ea41 for
+   the two-layered), but it was made anew there for one part alone (commit c0c9662e, the tougher Ogre-Knight). The
+   elite Crossbowman's line still holds 31 frames against 140 in his part.json, and AHEAD stands at
+   tests/world/bodies/baked.test.ts l.175. Over which pack: the pack of the renewed cut (the lead's pr271 (3)). It
+   frees no build of mine now.
+2. O1808: this entry.
+3. O1534, the one played picture-memory check: NOT NOW, my pick. tests/doorways/picture-memory-check.mjs asks a
+   build (no dist/ lies on my seat) and rides four windows; once, on the cut that holds the new pack, on K1's
+   line. The written half stands: a peak of 290.7 of 300 MB on 4080f517 (baked-ledger.json l.303), STATED until
+   a test holds it.
+And O1007 (a still of a painted body inside a fight ring's zoom): MINE ALONE by the scene builder's word of
+4:37 AM; the pick passed as a working pick by the deputy at 4:40:07 AM. READ so far, nothing typed: the field
+clearing takes every ordinary body out during the warning (src/sim/boss/index.ts l.253 to l.270, l.4528), so a
+regular in a ring is a called one (game-plan/ENEMIES-bosses.md l.625 to l.630, the giant's Warcry Rally;
+game-plan/boss-cards/LA1-borderland-keep.md l.117, the Rookery Call); the upright phone's cap is the setting
+`boss_camera_phone_portrait_max_zoom_out` (1.00 by its raw word, READ, src/data/settings.json l.530). NEXT.
+
+O1478 (the Rallying Roar's haste on a guard's body): STILL AN ASK. The contract builder's word of 4:41 AM (STATED,
+his): he words `hasteUntil?: Tick` on the Enemy item beside `rallyUntil`, written by the Warlord's role alone,
+read by the scene's painter alone, "not at once". Nothing is built by me for it; kit/REQUESTS.md l.158 (R142)
+asks a sheet first.
+
+MY SLIPS, said:
+- The first text of the test read `marks.keys`; marks.json holds `files` at its top and no `keys`. I had named
+  the top word without reading it, and said BORN GREEN of a text that would have thrown at its first ride. The
+  deputy found it by his own read (4:47:03 AM) before the file was laid; two lines turned (l.87, l.90), the md5
+  a57377c6… became 8bccd6b7…. Since then the top word of each of the six files is read by its line, above.
+- The deputy's GO said each control ONE call, alone. I typed c01 alone and then three chains in one shell call
+  each (c02 to c05, c06 to c10, c11 to c14), every chain stopping at the first exit not 0, with a pgrep before
+  each control and df after each. Each ride stood alone and nothing is void by the deputy's read (4:56:47 AM),
+  but a chain of rides in one call is a list, and a list is K1's line: I did not name it to him first. The
+  deputy names it to K1.
+- The controls' runner as first written asked a clean tree; with the new test file not yet committed it would
+  have stopped at once. Turned before it was shown; and the fall of 300 MB was added only on the deputy's word.
+
+STILL WAITING, one line a thing: the lead's GO for the renewal of the 23 stored rides, then the baked record anew
+over the sheets builder's pack of that cut and the two makers of boss-flash on his seat by YES BY PATH (pr271
+(3)), since 2:41 AM: O2733, O1535, my part of O3087 and O1534's played check hang on it. The contract builder's
+`hasteUntil` on his head, since 4:41 AM. NEXT OF MINE, waiting on no one: O1007.
+Disk 3,958 MB at 4:56 AM.
+
+## Dec 13, 2026, 4:38 AM MT, AFTER THE HAND-IN OF ROW O1995: THE THREE SUMS, THE PUSH, THE KEEPER'S THREE LINE-TASKS AND FOUR READS (lines added only; no code, no picture, no test in this commit)
+
+NOTHING BUILT AND NOTHING RIDDEN for this entry. Every line below is a read (rg, sed, ls; on my own store git
+ls-tree, git cat-file under md5sum and sha256sum, git log for the trailers, git merge-base --is-ancestor) or a mail.
+NOT RUN: every test, tsc, build, the whole npm test. The tree read is my head
+3ac55f659ea2b8b5e26b5a670a9824553817c6bc, NOT main: main 48c727d8190b75617725200e34f229c76987478a is not in my store.
+
+THE THREE SUMS OF THE COMMITTED BLOBS (owed by floor reader 2's line of 4:28:38 AM; MEASURED at 4:37 AM MT by md5sum
+and sha256sum over `git cat-file blob` of the three blobs of 3ac55f65, sizes by `git ls-tree -l`; all three under
+assets-src/body-common/proof/; equal to the sums taken of the files before the commit):
+- tougher-clear.json: 27,158 B, md5 866bbbede49a725aca9f57f46d1316f1,
+  sha256 79997510b0b5002f6851ec52e8a22a74cb2787618ac7ffc352275c9cae41ca72.
+- the sheet of the computer and the upright phone, 2311x3417: 2,341,155 B, md5 7be67d94bd985f79893bd098ec42697a,
+  sha256 660c6c1b0975e85be3f7dcf2e6e7f42225f48ae090dab276d4f6fc6c00b7a531.
+- the sheet of the iPad and the sideways phone, 2352x3596: 2,544,267 B, md5 5c451d433d6ba33a515e46339bfc0481,
+  sha256 b57b5a48357854e4f61d16951a5292aa94b93fa2d00b64d4362cdaefad70df89.
+
+THE PUSH (MEASURED, its print kept): 4:31:38 AM MT, exit 0, by the sandbox prober's form and yes and floor reader 2's
+S6 GO of 4:30:55 AM; origin agent/world-bodies-o1607 went forward from 44fcd752e9979850caeddb1ea28030aa2c3466d1 to
+3ac55f659ea2b8b5e26b5a670a9824553817c6bc. No force. THE TRAILER CHECK: I hold no print of it from before this push,
+so whether I read it then is UNKNOWN. Read after, at 4:37 AM MT, MEASURED: the 12 commits of 0c73d9b7..3ac55f65 each
+carry the one trailer, none empty, none twice.
+THE HAND-IN: mail bod245 to the lead, 4:32 AM MT, the two sheets attached, the status line word for word, the faults a
+fresh eye would name, the three working picks, NOT DONE, RED UNTIL THE PACK. In the keeper's ledger by his pick 2535;
+not under main, the row stays open.
+
+THE KEEPER'S PICK 2535 (4:32 AM): no row of my column is a build that can start now; each hangs on the renewal of the
+stored rides, the look sample, the sheets builder's pack or the lead's taking. Three line-tasks instead, all done:
+1. O1478 (the pale gold rim glow on a hasted guard). READ: `hasted` stands in the Warlord's bag alone
+   (src/sim/boss/warlord.ts l.441, l.442, l.1978 to l.1980); rg finds no `hasted` under src/contracts, src/scenes or
+   src/world. kit/REQUESTS.md l.158 (R142) is open, with the lead's condition of a sheet first. ASKED of the boss
+   builder in one line: is the word his to hand or the contract builder's, and is it built on a head of his. MY PICK:
+   a read-only word on the guard's item; I draw nothing before it. HIS ANSWER, 4:36 AM, STATED (read by him on his
+   head ef4fd605, nothing ridden): not built on a head of his; the word on a guard's Enemy item is a field of the
+   contract, the contract builder's to word (src/sim/contract/types.ts l.861 to l.862, read by me: "it has no field
+   here"), and the Warlord's role would write it (warlord.ts, writeGuards, the boss roles builder's file); he finds
+   no line against my pick. THEN ASKED of the contract builder in one line, the boss roles builder copied: will he
+   word it, by what name and kind. MY PICK: an optional field beside `tougher` (types.ts l.827), the tick the haste
+   ends, absent = not hasted. ANSWER of the contract builder: none by the clock of this entry.
+2. O1007 (no still of a body inside a fight ring's zoom). ASKED of the scene builder in one line: is a ride that
+   holds the rider in a fight's ring owed of him still, or does one stand already; and whose is the rule. MY PICK, if
+   nothing of his is owed: the still is made in the bodies' own page (src/world/bodies/dev/still.mjs, its l.32) and
+   the row turns to me alone. HIS ANSWER, 4:37 AM, STATED (read by him on his head 7859a4b4): nothing owed of him,
+   no ride of his was made for it; a lever that is there, src/scenes/level/dev/ring-spot-still.mjs with dev.ts l.230
+   (ringSpot), rides to the first boss's warning and shows the field whole, not a body close, and does not hold the
+   rider in a locked ring; where a ring locks is the rules' (src/sim/boss/index.ts, ringSpot) and the zoom in a ring
+   is src/sim/rider/field-zoom.ts l.86 (fieldZoomStep); whether a rule holds the rider inside he did not read; YES
+   to my pick. SO THE ROW IS MINE ALONE: the still at a zoom over 1.00 in the bodies' own page. Not begun.
+3. ONE MAIL TO THE LEAD, bod246, the four rows that read not owed and stay open for him to close:
+   - O1610: rests on tests/world/bodies/flier.test.ts l.142 to l.146 (the lead's yes of Dec 5, 8:27 AM). PICK: close.
+   - O1815: rests on tests/world/bodies/tougher.test.ts l.13 to l.22 (game-plan/ENEMIES-rosters.md l.23;
+     game-plan/LEAD-RULINGS.md l.255). PICK: no lift by script stands as a working pick; the row turns to a look for
+     Brandon at the sample, not closed.
+   - O1914: rests on game-plan/GAME-PLAN-settings.md l.97; no test of mine names the row. PICK: close as a build; it
+     stays on the look list for after the sample.
+   - O1915: rests on game-plan/ENEMIES-animation.md l.87 and l.112, game-plan/GAME-PLAN-settings.md l.96 and the
+     lead's line of Dec 12, 4:09 PM. PICK: close. I added there "l.96 says warm-white, the shape laid is plain
+     white": FALSE, see the slips below.
+   THE LEAD'S WORD (his bod246a of 4:35 AM and bod246b of 4:36 AM, STATED): O1610 CLOSE; O1815 not closed, it turns to
+   a look at the sample and the sheet of bod245 goes with it, no lift by script stands as the working pick; O1914
+   CLOSE as a build, on the look list for after the sample; O1915 CLOSES WHOLE, no row and no failing test for the
+   warm white of a foe's body. Nothing is built by me for any of the four.
+
+FLOOR READER 3's FOUR READS NOT AS THE CELL (his LOT BDY, read on an older main), each read on my tree and told to the
+keeper in one line:
+- O339: RIGHT that l.128 is no skip. On my tree the it.skipIf of tests/world/bodies/keys.test.ts stand at l.183,
+  l.270, l.343, l.384 and l.403, five of them, named in tests/tools/skips.list.ts l.782 to l.786.
+- O1007: RIGHT. The file is src/world/bodies/dev/still.mjs; no still.mjs lies under assets-src/body-common/.
+- O3343: RIGHT for his tree. On mine the clause of tests/world/bodies/pinholes.test.ts begins at l.128, its expect is
+  l.180, and a group before it (l.94 to l.111) refuses a part with no key laid; 30f3baf0 and 3b615a87 are under my
+  head by ancestry.
+- O3370: RIGHT, the cell is behind. tests/world/bodies/rim-gaps.test.ts stands on my tree; 64b5330f, d42e1c4b and
+  c0c9662e are under my head by ancestry.
+
+SLIPS OF MINE IN THIS STRETCH:
+- A STALE WORD MAILED TO THE LEAD AS READ. In bod246 I wrote that the shape a hit lays is plain white. That was true
+  on Dec 6 and I copied it from this record (its line "Does not match the plan's word: l.96 says warm-white, the
+  shape laid is plain white", below) without reading the code. On my tree the hit is laid in the setting
+  HitFlash_rgb (kit/addenda/047-a-hits-pulse-is-warm-white.md; src/data/settings.json l.34;
+  src/world/bodies/plan.ts l.431; regular.ts l.397 to l.406; lord.ts l.332), held by
+  tests/world/bodies/hit-colour.test.ts l.49 to l.110, NOT RUN now. The lead had already asked the keeper for a row
+  with a failing test on my word; I told both at 4:36 AM (bod247) and the lead voided that line (bod246b).
+- In my mail of the second commit's texts to floor reader 2 I counted eleven slips; the entry names ten. He counted.
+- At 4:34 AM I printed floor reader 3's whole file of 51 kB into my tool's print: a long print against the house rule.
+- The two asks and the keeper's line carry "4:35 AM" typed before the clock was read; the clock read after them said
+  4:34:11 AM.
+
+STILL WAITING, one line a thing: the lead's GO for the renewal of the 23 stored rides, then the baked record over the
+sheets builder's pack and the two makers of boss-flash on his seat by YES BY PATH (the lead's pr271 (3)), since
+2:41 AM; the contract builder's answer on O1478, since 4:36 AM. NEXT OF MINE: row O1007, which waits on no one now.
+Disk 3,961 MB at 4:34 AM.
+
+## Dec 13, 2026, 4:25 AM MT, ROW O1995, THE REST: A TOUGHER BODY IN THE REAL LEVEL ON A CLEAR GROUND, THE STILL CHOSEN BY HAND (by script, no take; five commits over 44fcd752e9979850caeddb1ea28030aa2c3466d1, local and not pushed when this was written)
+
+THE FIVE, in order: 07149533 (the Hound's recipe line and the entry below), cc0f3711 (the test, RED BY INTENT), 651a9159 (the lever), d70d53d7 (the maker), and the commit that holds this entry (the record, the two sheets, this report).
+
+WORKING PICTURE, NOT APPROVED. A still by script is a proof of what the game draws: it judges no look and calls none finished (b5: the look sample is Brandon's first).
+
+WHAT IT HOLDS, a line a thing:
+- `src/world/bodies/dev/tougher-level.mjs`: the lever `--clear <seconds>` (commit 651a9159). From the tick the ride met a body well inside the view the same ride goes on for at most that long of the rules' clock and cuts him again each time he stands clearer of the other living bodies in the view, by a step named in the file. It rides by the rules alone in the bodies' page; no stored ride is played.
+- `tests/world/bodies/tougher-clear.test.ts` (commit cc0f3711, RED BY INTENT until the record): holds `assets-src/body-common/proof/tougher-clear.json`.
+- `assets-src/body-common/tougher-clear-proof.py` (commit d70d53d7): the maker (three ways: `--look`, `--draft --choose`, `--choose` with the fault lines). IT REMOVES NOTHING.
+- `assets-src/body-common/proof/tougher-clear.json` (911 lines, 27,158 B) and two sheets beside it, each named `Dusk Knight - A tougher body in the real level on a clear ground beside the tick the ride met it at, the still chosen by hand, WORKING PICTURE NOT APPROVED, at 100 percent and enlarged, <which>, seed 20261202 - <W>x<H>.jpg`: `the computer and the upright phone`, 2311x3417, 2,341,155 B; `the iPad and the sideways phone`, 2352x3596, 2,544,267 B (JPEG of quality 92).
+
+PICK (marked at the lever's l.67 with its UNDO; the mapper's row O1995, `work/OWED.md` l.2988; my record of Dec 8, 2026, "PICK 4, NOT DONE: no still is chosen by hand for a clear ground"; read as a working pick by floor reader 2 at 2:42 AM MT): the still for a clear ground is made now and does not wait on the look sample.
+
+WHAT "CLEAR" MEASURES AND WHAT IT DOES NOT: the gap from the body's rim to the rim of the nearest other living body whose ground point lies in the view, in thousandths of the body's radius. NOT MEASURED: the knight, the effects, the floor's props; of those my eye alone spoke when it chose. "MET AT" is the tick the ride met him: his first of the level for the first body a level's ride met; a body met after another was followed is met where the ride seeks again.
+
+MEASURED (each alone, niced, on the head named):
+- tsc `--noEmit -p .` on 651a9159: exit 0, 2:58:32 to 2:58:51 AM.
+- On 651a9159, 3:14:46 to 3:15:08 AM: `tests/world/bodies/tougher-clear.test.ts` exit 1, 6 failed of 6 (RED BY INTENT, the record not there); `tougher-level.test.ts` 8 passed; `tougher-more.test.ts` 7 passed; `page-rows.test.ts` 4 passed; `page-rows-all-tools.test.ts` 6 passed; `tests/data/assets-rows.test.ts` 3 passed.
+- THE FOUR STILLS RUNS, each one window a start on K1's line, a narrowed (sparse) tree (approved pictures NOT CHECKED, 172 of 172 not laid), HEAD 651a9159, seed 20261202, `--within 700 --clear 10`:
+  - wide: exit 0, 782 s (3:00:15 to 3:13:17 AM), 55 files, 17,786,945 B; the packer's highest memory UNKNOWN (one reading, 1,649 MB).
+  - iPad: exit 0, 838 s (3:16:29 to 3:30:27 AM), 149 files, 71,673,961 B; the packer's highest reading 1,556 MB of 20.
+  - upright phone: exit 0, 752 s (3:31:56 to 3:44:28 AM), 25 files, 11,052,882 B; the packer's highest reading 1,914 MB of 21.
+  - sideways phone: exit 0, 807 s (3:45:19 to 3:58:46 AM), 59 files, 26,959,317 B; the packer's highest reading 1,985 MB of 21.
+  - together 288 files, 127,473,105 B under the ignored `out/work/bodies/tougher-clear/`; they stay lying (their removal is by its own word); disk 4,237 MB before the first, 4,115 MB after the fourth; no browser left after any, /dev/shm 0.
+- THE MAKER, `python3 -B`, alone, niced, its bytes md5 dffde6501c3e74811b0a51c28a7fb783 (340 lines):
+  - run one (`--look`, without -B): exit 0, 8 s (4:01:07 to 4:01:15 AM); four LOOK sheets in the tree's scratch (2596x2898, 1820x1978, 3156x8908, 3092x1976). It left two python cache files under the ignored `assets-src/body-common/__pycache__/` (`sheet.cpython-314.pyc` 19,900 B, `differ.cpython-314.pyc` 4,803 B); they stay lying on floor reader 2's and K1's word; WHETHER THE TWO LAY THERE BEFORE: UNKNOWN.
+  - run two (`--draft`, 16 choices): exit 0, 2 s (4:11:54 to 4:11:56 AM), disk 4,037 to 4,032 MB; two draft sheets in the tree's scratch (2311x3277, 2,140,631 B; 2352x3400, 2,355,471 B); no new cache file. Both seen whole at about 0.45 and every picture cell and both legends at 100 percent. The look turned three whys (ticks unturned), the legend's "of 1 cuts", and the order: the maker is committed before the record is made, because the sheet's last line reads the tree when the sheet is laid.
+  - the maker turned by 8 lines after the draft (md5 1866b8ea32115a8cf30cf276fb41b6d4, 343 lines) and was committed alone (d70d53d7), so that the sheets are laid on a tree without an uncommitted file.
+  - run three (16 choices, the two fault lines; the runner set GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0): exit 0, 2 s (4:21:04 to 4:21:06 AM), disk 3,998 to 3,993 MB; the record and the two sheets, nothing else new, no new cache file. Both sheets seen whole (at 0.44 and 0.42) and both legends whole at 100 percent; each last line names d70d53d7 with no uncommitted file, and each says the stills were cut on 651a9159. The 24 picture cells were seen at 100 percent on the draft (same ticks), on the final in the whole view only.
+- AFTER THE RECORD, on d70d53d7 with the record and the two sheets lying uncommitted, 4:24:27 to 4:24:45 AM, each file alone in its own call: `tests/world/bodies/tougher-clear.test.ts` exit 0, 6 passed of 6 (the red turned green by the record); `tougher-level.test.ts` 8 passed; `tougher-more.test.ts` 7 passed; `page-rows.test.ts` 4 passed; `page-rows-all-tools.test.ts` 6 passed; `tests/data/assets-rows.test.ts` 3 passed. The status was the same three lines after each. tsc NOT run again: no .ts turned since 651a9159.
+
+WHAT THE RUNS MET (MEASURED by the lever, its logs):
+(T the body with the word, P without; the id of the body, the tick it was met at, its cuts, the gap of the first and of the last cut in radii)
+- wide: Crossbowman T, LA1.6, id 377, 10965, 1 cut, 24.08. Herald T, LA1.6, id 1535, 36586, 4 cuts, 9.40 to 13.25. Crossbowman P, LA1.6, id 1637, 38184, 15 cuts, 2.42 to 7.09. Herald P, LA1.5, id 1452, 35514, 1 cut, 18.79.
+- iPad: Crossbowman T, id 378, 10853, 2 cuts, 2.13 to 2.43. Herald T, id 1574, 36889, 29 cuts, 0.21 to 12.80. Crossbowman P, LA1.6, id 1595, 37309, 18 cuts, -0.18 to 5.92. Herald P, LA1.5, id 1478, 35590, 19 cuts, 7.28 to 12.47.
+- upright phone: Crossbowman T, id 385, 10860, 1 cut, 26.89. Herald T, id 1548, 36716, 2 cuts, 2.50 to 8.31. Crossbowman P, LA1.6, id 1589, 38336, 2 cuts. Herald P, LA1.5, id 1491, 35649, 1 cut, 19.37.
+- sideways phone: Crossbowman T, id 365, 10986, 1 cut, 21.39. Herald T, id 1484, 36023, 4 cuts, -0.06 to 2.95. Crossbowman P, LA1.6, id 1550, 37797, 1 cut, 25.91. Herald P, LA1.5, id 1382, 34987, 1 cut.
+- In no window was a plain Herald met in LA1.6 (the maker takes LA1.5's); no tougher body is in LA1.5.
+
+WHAT I SAW OF THE LOOK SHEETS: wide, upright phone and sideways phone whole at a reduced scale (about 0.39, 0.57, 0.43); the iPad's in six named pieces, all six, at about 0.49; then the finalists in 12 strips at 100 percent, each whole (24 field cuts). The cuts dropped at the reduced look were not seen at 100 percent.
+
+THE CHOICES, BY HAND, each with its why (window, body, word, tick, why; as the record holds them):
+- wide crossbowman tougher 10965 the only cut; he stands alone on open grass, nothing of the fight near him
+- wide herald tougher 36616 the last and clearest of four; alone on grass, one gem above him, the knight low in the field
+- wide crossbowman plain 38721 open grass round him, gems lying near; the horde stays in the field's upper corner and a tougher Herald at its lower edge
+- wide herald plain 35514 the only cut; on paving, with gems lying against him
+- ipad crossbowman tougher 10862 the clearer of two; another of his kind and three brutes stand close round him in the field
+- ipad herald tougher 37015 the last and clearest of his cuts; alone on grass beside a stone pillar
+- ipad crossbowman plain 37484 the last and clearest of his cuts; open ground round him, the horde at the field's right edge, gems below
+- ipad herald plain 35621 alone on paving, before his own horn ring opens round him
+- phoneUpright crossbowman tougher 10860 the only cut; he stands against a crate of the floor, so his ground is not clear
+- phoneUpright herald tougher 36716 the first of two; on paving with a brute near him; the other cut lies under the knight's strike
+- phoneUpright crossbowman plain 38366 the clearer of two; alone on bare ground
+- phoneUpright herald plain 35649 the only cut; alone on paving
+- phoneSideways crossbowman tougher 10986 the only cut; alone on grass
+- phoneSideways herald tougher 36043 no cut of four is clear; here his whole body shows, with blood, sparks and the knight's ice beside him
+- phoneSideways crossbowman plain 37797 the only cut; alone on grass
+- phoneSideways herald plain 34987 the only cut; alone on paving
+
+SEEN AGAIN on the final sheet at 100 percent (the iPad's tougher Crossbowman, tick 10862): besides the one of his kind at his right and the three brutes, a further crossbowman is cut by the field's left edge; the why on the sheet does not name him.
+
+A SECOND PICK, read by floor reader 2 at 4:09:37 AM as a working pick (pr247 (1)): THE LEVER MEASURES CLEAR AGAINST BODIES ALONE, so three of the eight tougher stills do not stand on a clear ground (the upright phone's Crossbowman at a crate; the sideways phone's Herald in blood, sparks and ice; the iPad's Crossbowman among his kind). I went on with these 16 and said each fault on the sheet. UNDO: a turn of the lever (a red test first) that weighs the floor's props, the gems and the knight's effects, and four new runs of about 13 minutes each.
+
+WHAT A FRESH EYE WOULD FAULT (by the kinds of kit/FAULTS.md), as the two sheets say it:
+- The computer and the upright phone: Three of the eight tougher stills of the two sheets do not stand on a clear ground (the upright phone's Crossbowman at a crate; the sideways phone's Herald in blood, sparks and ice; the iPad's Crossbowman among his kind), because clear is measured against bodies alone. ON THIS SHEET: the upright phone's tougher Crossbowman stands against a crate and his dark bow lies over its dark side, so at the game's size the bow is lost in the crate (one thing reads as another). The computer's plain Herald has gems lying against him, one over his banner's edge (parts pass through each other). The upright phone's tougher Herald has a brute at the upper edge of his box. The tougher Crossbowman is the darkest shape on the field and little of his inner drawing is left at the game's size (flat material), where the plain one keeps hood, leather and bow apart. In both kinds the Crossbowman's bolt carries a bright red and pink tip: a fresh eye would ask whether that is the danger colour on a weapon. The look itself is not judged here: it waits on Brandon's look sample.
+- The iPad and the sideways phone: Three of the eight tougher stills of the two sheets do not stand on a clear ground (the upright phone's Crossbowman at a crate; the sideways phone's Herald in blood, sparks and ice; the iPad's Crossbowman among his kind), because clear is measured against bodies alone. ON THIS SHEET: the sideways phone's tougher Herald has no clear cut of his four; in the chosen one blood drops lie over him and his banner, a struck brute flashes white at his feet and the knight's ice fills the field's corner (parts pass through each other; one thing reads as another: the white flash hides which body was struck). The iPad's tougher Crossbowman stands with another of his kind and three brutes close by, and the two dark Crossbowmen read as one group. The iPad's tougher Herald has a stone pillar at the edge of his box. At three times the tougher Herald shows a small red glint under his helm: a fresh eye would ask whether that is the danger colour on a body. The look itself is not judged here: it waits on Brandon's look sample.
+
+NOT RUN: the whole npm test; every test file but the six named; the build; tests/ui/carry.test.ts and tests/ui/carried-blanks.test.ts. NOT DONE: no still of a tougher body on a ground clear of props, gems and effects in three of eight (above); no plain Herald of LA1.6 (none met in any window); the look is not judged (b5); the baked record over Q1's pack and the two makers of boss-flash wait on the renewal of the stored rides (pr271 (3)); RED UNTIL THE PACK stands (bod235).
+
+
+MY SLIPS OF THIS STRETCH, named:
+- Commit (a) 07149533 was made before floor reader 2's CLEARED (the order); he read it after and passed it.
+- I wrote "269" for a draft of 313 lines.
+- `node --check` was run and told after, not named first.
+- The runner's execute bit was not tried: the first wide start did not begin ("Permission denied"); started by `bash` on K1's yes.
+- I named K1 "the server and the browser" as the run's heavy thing and NOT the packer the lever starts first (its l.87, about ten minutes of each run); told him at 3:07 AM while it ran, untouched.
+- The iPad's start line was typed with the runner's print turned into one more scratch file, which the line K1 read did not hold.
+- Long prints of tools (one `ls` of a whole folder at 3:07 AM); python in scratch for the keeper's answer (named in the entry below).
+- Floor reader 2 got my first mail of the choices without the files it named (no attachment); sent after.
+- Run two's helper `sheet.py` asked git for the tree's name and state without K1's two words (no lazy fetch, no optional locks); told K1 after; the next runner sets both.
+- I wrote into three whys what the cut did not show (a strike's marked ground; two of his kind and one brute for one and three; the horde's corner); the draft showed it and the three were turned before the record.
+
+## Dec 13, 2026, 2:46 AM MT, AFTER THE HAND-IN OF ROW O443: FLOOR READER 2'S FOUR LINES SET RIGHT, THE PUSH, BOSS-FLASH AS RULED, THE KEEPER'S 50 CELLS (one commit over 44fcd752e9979850caeddb1ea28030aa2c3466d1: one line of the Hound's RECIPE.md and this entry). Takes none.
+
+- PASSED AND PUSHED: floor reader 2 PASSED 44fcd752 at 2:33:03 AM. Pushed forward once at 2:34:26 AM on K1's line to agent/world-bodies-o1607 (it read 11ca9aef before and 44fcd752 after, read back). Mailed to the lead as bod243 at 2:35 AM with the sheet as a file (2355x3148). RED UNTIL THE PACK (the lead's bod235).
+- HIS LINE 1, MY SLIP: at 2:23:30 AM I rode keys, danger and marks again after a turn of two words of RECIPE.md, without his line first. His rule: "A ride on other bytes is a new ride and is named first." Named first since.
+- HIS LINE 2, SET RIGHT IN THIS COMMIT: `assets-src/body-la1-gargoyle-hound/RECIPE.md` l.15 said "its factor (1.036 to 1.286)". `keys/index.json` holds 0.81213 (take 17) to 1.36228 (take 2), READ 2:39 AM; the line says that now. MEASURED after the turn, each file alone, one try, 2:42:58 to 2:43:28 AM, exit 0 each: `tests/world/bodies/keys.test.ts` 84 passed, 23 skipped of 107; `tests/world/bodies/danger.test.ts` 7 passed; `tests/tools/marks.test.ts` 65 passed.
+- HIS LINE 3: of the entry below, both were NOT RUN on 44fcd752: `node tools/skips.mjs --check` and `npm run picks -- --check`. Neither is run on this head.
+- HIS LINE 4: the takes' count and my strict count stand in the first line of bod243 (13 made this night, 2 kept; the wind-up 17; the Hound 29; by the strict count the longest run without a kept picture is seven). They are the lead's to read against ASSETS.md l.14 (pr247 (2)(d)).
+- BOSS-FLASH (the lead's bod242a and pr271). K1 gave no fetch on my seat, so I gave the sheets' builder a YES BY PATH at 2:18 AM. STATED by him: his one run of `src/world/bodies/dev/boss-flash.mjs` on 0f11c6cf with the ride ending 20261203, 2:26:32 to 2:36:44 AM, exit 1. By the rules alone the fight is found (id 964, 423 hits from step 13395 to 14931, 26 in its thickest second); the page refuses the ride (it was made on the data set bfd6a73f, the tree's is d80155b5). I said it to the lead before any change (bod244, 2:38 AM). RULED (pr271, 2:41 AM): a known state; the 23 stored rides are made anew once, by the capture builder, on the lead's GO; my pick (one ride made anew ahead of that) is NOT taken; `tests/world/bodies/boss-flash.test.ts` l.42 stays red over 0f11c6cf, named, mine, its cause a stored ride of another data set; after the renewal my two makers run once on the sheets' seat by the same YES BY PATH, one commit, floor reader 2 reads it.
+- MY ONE LINE OF pr271 (5), to the sheets' builder at 2:42 AM, READ and not run: the two makers turn no packed byte. They write `out/work/bodies/boss-flash/` and `assets-src/body-common/proof/` alone; the pack reads only what a `part.json` names (`pipeline/art/pack.mjs` l.8), and `assets-src/body-common/part.json` names `shadow.png` alone.
+- THE KEEPER'S 50 OPEN ROWS (his rev 316, 2:31 AM), answered at 2:37 AM, a line a cell, by reads and `git merge-base --is-ancestor` on my own store alone. Main 48c727d8190b75617725200e34f229c76987478a is not in my store: of every sha, "under 48c727d8" is UNKNOWN by my measure. His cells behind this record: O3370 (built: 64b5330f, d42e1c4b, c0c9662e), O1607 (157f5336), O1815 (PICK 2, PASSED 12:50:19 AM), O1808, O339 (84 passed, 23 skipped of 107), O1955 (it waits now on a tree of the new main). My next row by his word: the rest of O1995.
+- A PICK OF MINE CHANGED, read and PASSED as a working pick by floor reader 2 at 2:42:30 AM: row O1995's still chosen by hand for a clear ground is made now. My pick 3 of Dec 11 (the entry of 12:29 AM below: it "WAITS on the look sample") gives way. The reason and the undo stand at the mark in `src/world/bodies/dev/tougher-level.mjs`, in the lever's own commit over this one.
+- SLIPS, mine: the three re-rides above; a time typed a minute off in mails (2:19 for 2:18; 2:35 for 2:34:49); several long tool prints; a small python script in my scratch to set two cells of the keeper's answer right (python is for pictures alone on my seat); those two cells were wrong as first written (row O171's lines, row O1132's pack) and were set right before the answer was sent.
+- NOT RUN on this head: the whole npm test; the build; tsc (no .ts is turned in this commit); `tests/world/bodies/outline-judge.test.ts` and the sheets' `passed.test.ts` and `held.test.ts` (they wait on the pack); `node tools/skips.mjs --check`; `npm run picks -- --check`; every file of tests/ but the three named above.
+- DISK: 4,238 MB free.
+
+## Dec 13, 2026, 2:25 AM MT, ROW O443 AGAIN: THE WOUND-UP GARGOYLE HOUND STANDS ON ITS PAWS AND KEEPS ITS WINGS, WORKING PICTURES (the lead's idle25 of 12:57 AM; one commit over the red test c8b300e9, local, not pushed when this was written)
+
+RED UNTIL THE PACK (the lead's bod235; floor reader 2, 2:15 AM): this head changes three keys of the Hound. public/assets/
+and src/world/sheets/packs.json are the sheets builder's alone and still hold the keys of 11ca9aef. So the game draws
+the new keys only where a tree packs them (my stills ran the pack's own script into out/, nothing committed), and
+tests/world/bodies/outline-judge.test.ts, tests/world/sheets/passed.test.ts and tests/world/sheets/held.test.ts stay
+as they stood: NOT RUN on this head. Nothing here is called finished: a look is a working pick until the look sample
+is approved (the lead's b5, pr247 (3)).
+
+WHY THIS ROW: it bears the mark of the first ten minutes; the Hound is the Pack Flanker of land 1's level 1, the look
+sample's own level; the wind-up is the only warning of a regular's Cut-in (game-plan/ENEMIES-behaviours.md l.130).
+The fault was mine, named in my record of Dec 12, 10:27 PM MT: "the last key lies so flat that it can read as a body
+lying down". A second fault showed on the way (below): the first cure's keys had no wings to see.
+
+THE RED TEST: c8b300e9cb4519be6adc021eb246348ea21dc4da, tests/world/bodies/cut-in-tell.test.ts, the clause "on its
+paws: no wind-up key touches the ground along its length as the dead key does". MEASURED alone on it: 1 failed,
+6 passed; tsc 0. PASSED by floor reader 2 at 1:06:41 AM MT.
+
+PICK 3 (mine, a working pick by the lead's pr247 (1); read by floor reader 2 at 1:06 AM): the mark stands at
+tests/world/bodies/cut-in-tell.test.ts l.82 to l.86 (its two words GROUND_BAND l.24 and SOLID l.26). The plan
+(ENEMIES-behaviours.md l.130, l.132) gives no measure that tells a crouch on the paws from a body lying. The ground
+is the lowest band of a key's paint, as deep as GROUND_BAND of the walk's lowest key; every wind-up key must stand
+nearer the walk's greatest share of it than the dead key's. TO UNDO: the clause and its two words go.
+
+WHAT THE COMMIT HOLDS (the Hound's folder, the test, ASSETS.md, this file; nothing else):
+- keys.json: `original/t12_windup.png` gives windup-1 (its second figure), `original/t17_windup.png` gives windup-2
+  and windup-3 (its second and third). Take 4's sheet is in use no more and lies in original/not-kept/.
+- MADE BY THE MAKERS, none by hand (cut-keys.py, derive.py, bake.py; first on a copy under /tmp, then on the tree,
+  the two equal file for file): keys/, edge/, flash/ and baked/ of windup-1 to windup-3, keys/index.json, part.json,
+  marks.json; original/prompts.json by its maker (29 prompts).
+- tell-proof.py turned (the takes named, the verdict of length and trunk said apart, a line on the wings); the sheet
+  of Dec 12 (2349x3008) out, the new sheet in (below).
+- RECIPE.md: l.13, l.25 to l.28, l.39 (its last sentence), l.41 to l.43, the table of takes (take 4's row and 13
+  new), l.81, l.84 to l.86, and the words of takes 5 to 17 as sent, at the end. ASSETS.md: 15 rows, l.1163 to
+  l.1177 (take 4 dropped from its place and lying in not-kept/, takes 5 to 17).
+
+THE TAKES OF THE CURE: 13 made (takes 5 to 17 of the wind-up), 2 kept (12 and 17). Tool `generate_image`,
+`model: "gpt_image_2_6_flare"` named in each call, background transparent, 16:9; each file's own block says
+gpt-image-2.6-flare (MEASURED); each looked at whole and figure by figure at its full size before the next was
+asked. The take is my leave by ASSETS.md l.13 to l.14 (floor reader 2, 1:10:53 AM). API calls 35 to 47. The sums
+whole: ASSETS.md l.1164 to l.1177; the words: RECIPE.md.
+- Take 5, 1:12 AM, 2034x773, c0c17b77: set aside at 1:13 AM, kept at 1:19 AM for windup-1, cut, and TAKEN BACK at 1:59 AM. Its third and
+  fourth figures lie on the belly.
+- Take 6, 1:14 AM, 2035x773, 8678fd85: NOT KEPT, nearly a copy of take 5, two figures touch.
+- Take 7, 1:16 AM, 2079x756, d598bb5a: NOT KEPT, two figures drawn smaller (507 and 524 long at the keys' scale; the
+  walk's shortest 528): a shrink.
+- Take 8, 1:17 AM, 2128x739, 5c2235ca: kept at 1:19 AM for windup-2 and windup-3, cut, and TAKEN BACK at 1:29 AM:
+  with its fourth figure as the held key the four window clauses of the test were red (below).
+- Take 9, 1:18 AM, 2129x739, 709c9b97: NOT KEPT, every figure taller than take 8's.
+- Take 10, 1:28 AM, 2172x724, e1b69d65: NOT KEPT, two figures drawn smaller (527 and 524 long): a shrink.
+- Take 11, 1:29 AM, 2014x780, f01116b7: kept for windup-2 and windup-3, cut, ridden green, seen in the four windows,
+  and TAKEN BACK at 1:59 AM: its wings were thin dark slivers and read as none at the game's size (the lead's bod233
+  of Dec 12 named that fault).
+- Take 12, 1:49 AM, 2034x773, b789f6ab (passed in beside the two approved pictures: take 11 and take 4): KEPT,
+  windup-1.
+- Take 13, 1:50 AM, 2034x773, 79433b14: NOT KEPT, two figures touch, the last 503 long.
+- Take 14, 1:52 AM, 2172x724, ae1ca0fd: NOT KEPT, its lowest figure 207 tall, too tall for the held key.
+- Take 15, 1:52 AM, 2172x724, 903bd861: NOT KEPT, a figure 522 long and one at the sheet's edge.
+- Take 16, 1:53 AM, 2125x740, e108f11d: NOT KEPT, two figures only, one 497 long: a shrink.
+- Take 17, 1:54 AM, 2172x724, 247269d2 (passed in: take 14 and take 12): KEPT, windup-2 and windup-3.
+THE COUNT: the wind-up 17 takes, the Hound 29 made, 8 sheets in use. THE TRIPWIRE (ASSETS.md l.14): by the strict
+count, which takes a keep that was taken back for none, the longest run without a kept picture is seven (5 to 11).
+The figures "long" and "tall" of a not-kept take are my own looks under S8: STATED, no test holds them.
+
+A RED OF MY OWN KEYS ON THE WAY, 1:25 AM: with take 8's figures cut in the tree the test alone gave 4 failed,
+3 passed (the four window clauses: 7.2 px under the walk's lowest step against the walk's own rise and fall of 9.1
+at the wide window). Told to K1 at 1:25:40 AM before anything else was typed. Nothing of it is in this commit.
+
+MEASURED ON THIS TREE (tests/world/bodies/cut-in-tell.test.ts alone, its own print):
+- the walk's keys 531x294, 568x301, 567x316, 553x272; the wind-up 535x248, 551x227, 534x198 (OLD, 11ca9aef:
+  543x260, 540x207, 540x168).
+- the ground band 14 px; the wind-up keys touch it in 0.14, 0.14, 0.22 of their length (OLD 0.15, 0.26, 0.69); the
+  walk at most 0.14, the dead key 0.71.
+- under the walk's lowest step: 10.0 px at the wide window (the walk's rise and fall 9.1), 12.3 at the iPad (11.2),
+  12.0 at each phone (11.0). OLD at the wide window: 13.8. The tell reads less far than it did: said as a fault.
+- derive.py's own print: 19 pinholes with no pair, 50,952 px of the outer strip left open (RECIPE.md l.39 holds the
+  older figures by their dates: 18 of 19 closed holes, 52,333 px).
+
+THE STILLS, two runs of `src/world/bodies/dev/still.mjs --act` through the pack's script, each alone, exit 0:
+1:34:01 to 1:46:17 AM (take 11's keys; begun by me without asking a bound of time: a slip) and 2:01:00 to 2:13:01 AM
+(these keys; K1's GO of 2:00:45 AM; 721 s, /dev/shm 0 MB at its highest, no browser alive after, free disk 4,263 MB
+before and after). Nothing of out/ is committed.
+
+THE SHEET: `assets-src/body-la1-gargoyle-hound/proof/Dusk Knight - Gargoyle Hound wound up for its Cut-in among the
+walking ones, WORKING PICTURE NOT APPROVED, beside the keys in use, move-4 and EN1-2 at the game size, the four
+windows at 100 percent and wide at 300, seed 20261202 - 2355x3148.jpg` (1,563,211 B, JPEG 92). The first sheet of
+the night (2355x3120, 1,535,707 B, take 11's keys) was never committed and is gone.
+- ITS TREE LINE says c8b300e9 "with 33 uncommitted file(s) of src/ or assets-src/". THE 33, all in this commit
+  (the list as git gave it: scratch st7-before-sheet.txt; the sheet's own count leaves proof/ out): of
+  `assets-src/body-la1-gargoyle-hound/`: baked/, edge/, flash/ and keys/ windup-1.png, windup-2.png, windup-3.png
+  (12); keys.json; keys/index.json; marks.json; part.json; original/prompts.json; tell-proof.py; original/t4_windup.png
+  (gone from there); original/t12_windup.png; original/t17_windup.png; original/not-kept/ t4, t5, t6, t7, t8, t9,
+  t10, t11, t13, t14, t15, t16 _windup.png (12). To make the sheet again from this head: the stills run, then
+  tell-proof.py; its tree line will then name this head and no uncommitted file.
+- WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md's kinds; RECIPE.md l.84 to l.86): does not match the approved picture:
+  the laid-back wings read as a pale band along the back and not plainly as wings, and the fan is larger than EN1-2's
+  small ragged wings. One thing reads as another: on the wide row the wound-up Hound is low and small beside the
+  horde and can read as a walking Hound that ducks. Pop: from the walk into windup-1 the wings drop within one key;
+  windup-1 (take 12) curls its tail, windup-2 and windup-3 (take 17) hold it straight. On the iPad and sideways rows
+  a walking Hound stands over part of the wound-up one.
+
+RIDDEN ON THE TREE AS COMMITTED, each alone, niced, no module cache, one try a file:
+- 2:20:16 to 2:22:53 AM MT, the row of 12, all exit 0: tests/world/bodies/keys.test.ts 84 passed, 23 skipped;
+  baked.test.ts 33 passed; pinholes.test.ts 7; flash-made.test.ts 9; pale-line.test.ts 6; rim-gaps.test.ts 10;
+  danger.test.ts 7; page-rows.test.ts 4; page-rows-all-tools.test.ts 6; tests/data/assets-rows.test.ts 3;
+  tests/tools/marks.test.ts 65; tests/world/bodies/cut-in-tell.test.ts 7. No file failed. The status of the tree
+  was the same before and after.
+- THEN two words of RECIPE.md's table were set right (the hour take 5 and take 8 were kept: 1:19 AM, where I had
+  typed 1:12 and 1:18), and the three files of the row that read RECIPE.md were ridden again on those bytes,
+  2:23:30 to 2:24:00 AM MT, all exit 0: keys.test.ts 84 passed, 23 skipped; danger.test.ts 7; marks.test.ts 65.
+  The other nine were not ridden again: none of them names RECIPE.md.
+tsc: exit 0, no line, once, alone, 2:24:00 to 2:25:27 AM MT, after the last turn of a .ts file and before this entry was laid.
+NOT RUN, by name: the whole npm test; the build; tests/world/bodies/outline-judge.test.ts,
+tests/world/sheets/passed.test.ts, tests/world/sheets/held.test.ts (they wait on the pack); every other file of
+tests/world/bodies; tests/ui/carry.test.ts; tests/ui/carried-blanks.test.ts; `npm run picks -- --check`.
+
+BOSS-FLASH (not in this commit): tests/world/bodies/boss-flash.test.ts is red on the sheets builder's join
+0f11c6cf6ea441abfb74271e46928ba9feb0d7d5 (its record names a ride main removed). By the lead's bod242a (2) and K1's
+NO to a fetch on my seat (2:16:48 AM) I gave the sheets builder a YES BY PATH: on his clean tree the record made
+anew by its two makers on the ride judged/la1-5-none-seed-20261203-phone-upright.json (my pick of ride, bod242a (3)),
+then the ride's name turned in two lines each of src/world/bodies/dev/boss-flash.mjs and crowd-edge.mjs, ONE commit
+of his that says the words are mine. NOT MEASURED by me: whether that ride carries a boss's thick fight.
+
+OWED FROM THE LAST RECORD, said here:
+- PICK 2 (O1815, tests/world/bodies/tougher.test.ts l.13 to l.22) was PASSED as a working pick by floor reader 2 on
+  Dec 13, 12:50:19 AM MT; my entries of 12:45 and 12:49 AM say "not yet read".
+- The subject of 11ca9aef is 120 letters long (floor reader 2's count): too long, not turned (no amend).
+- 11ca9aef went forward onto agent/world-bodies-o1607 at 12:53 AM MT on K1's word and was read back by him at
+  12:54:10 AM. The tool printed a line of "stopped background processes" on that push: nothing was killed by me.
+
+SLIPS OF MINE, NAMED:
+- To the keeper, 1:03 AM: I called O1995 "open, not begun" without reading my record; corrected at 1:11 AM.
+- To floor reader 2, 1:02 AM: "5 of 12" for the tripwire; take 4 was kept, the count stood at 0.
+- I read the first figure of takes 5 and 6 as wrong ("striding"); EN1-2 itself strides. Take 6's words carry that
+  wrong sentence and stand in prompts.json and RECIPE.md as they were sent.
+- For take 5's call I wrote a scratch file by a python json dump outside an S8 look; at 1:57 AM one python parse of
+  tell-proof.py outside S8.
+- The first stills run was begun without asking its bound of time.
+- The first sheet's verdict said length and trunk both SHORTER where the trunk alone was; mended in tell-proof.py.
+- make7.sh's count of files "outside the part" said 3 where 1 was true (its pattern missed two quoted paths).
+- One call of mine before take 13 threw on my own check of a length: no take was made by it.
+- RECIPE.md's table said take 5 KEPT at 1:12 AM and take 8 at 1:18 AM; by my notes both were kept at 1:19 AM, and
+  take 5 had first been set aside at 1:13 AM. Set right before the commit (above).
+- My three mails of the YES BY PATH say 2:19 AM; the machine's clock read 2:18 AM when they went: a time typed
+  before the clock was read.
+
+DISK: 4253 MB free.
+
+## Dec 13, 2026, 12:49 AM MT, THE MARK OF ROW O1815 RESTS ON THE TRUE LINES OF THE PLAN (a mend over 1164d821, by floor reader 2's read of 12:46 AM MT; a comment and this entry alone)
+
+WHAT WAS WRONG, MINE: the mark of pick 2 in 1164d821e47e5b88f7264d1433c6be1b9f3e8656 (tests/world/bodies/tougher.test.ts
+l.13 to l.14) and the entry below (its l.25 to l.26 when written) say the plan "asks a darker form and gives no measure".
+It gives one. I named l.985, the research table, and had not read the rule over it. Floor reader 2 named the lines:
+game-plan/ENEMIES-rosters.md l.23 (DR-4) and game-plan/LEAD-RULINGS.md l.255 (LR198): every tougher regular must pass
+two gates by research/round6/tools/tougher_check.py, the second of them against the median lightness of its own land's
+floor picture. Both lines read by me on this tree after his mail. The words of the entry below are left as written
+and are WRONG in that one clause; this entry is the mend.
+
+THE PICK ITSELF STANDS, on these lines: the plan measures the tougher form by its two gates and asks no lift of a
+painted form that clears them; so no lift by a script. The mark now names rosters l.23, LR198 gate (2), the figure
+and what is unknown (tougher.test.ts l.13 to l.22).
+- By gate (2) his 23 keys AS CUT read 82.9 to 87.9 against the line of 10.0; by gate (1) 36.8 to 50.0 against 34.6.
+  These are the knight's painter's measure (assets-src/body-la1-brigand-crossbowman-tougher/gates.json, his make.py
+  with the plan's tool), READ by me in that file and its RECIPE.md l.24; STATED as his, not run by me.
+- MEASURED by me: tests/world/rider/bodies-tougher.test.ts alone, 12:47:49 to 12:48:07 AM MT, 1 file, 22 passed,
+  exit 0: it holds gates.json to the keys as they lie, here and in the regular's folder.
+- UNKNOWN: the gate on the frames as packed and baked. Nobody's measure of it is known to me.
+- Not yet read by floor reader 2 as mended: asked with this head.
+
+MEASURED after the last turn, each alone, niced, no module cache (12:48 to 12:49 AM MT): tests/world/bodies/tougher.test.ts
+1 file, 11 passed, exit 0; tsc exit 0, once. NOT RUN, by name: the whole npm test; the build; `npm run picks -- --check`;
+tests/tools/picks.test.ts; tests/world/bodies/keys.test.ts on this head (not turned by it; 84 passed, 23 skipped on
+1164d821); every other file of tests/world/bodies; tests/ui/carry.test.ts; tests/ui/carried-blanks.test.ts.
+STILL RED, untouched: tests/world/sheets/passed.test.ts, tests/world/sheets/held.test.ts,
+tests/world/bodies/outline-judge.test.ts, as below.
+
+A SLIP OF MINE, NAMED: at 12:47 AM MT I printed the whole of that gates.json (10,660 B) into my own tool's print where
+a few lines were owed.
+
+## Dec 13, 2026, 12:45 AM MT, TWO PICK MARKS AND THREE WORDS SET RIGHT, OVER 157f5336 (comments and this report alone; local, not pushed when this was written)
+
+WHAT THIS HEAD HOLDS: comments in two test files of mine and this entry. No line of code, no clause of a test, no
+picture, no made file. It moves no stored ride and no loaded picture (STATED: comments alone).
+
+PICKS, 2, each marked where it governs (the lead's pr247 (1) and pr250 of Dec 13: the mark in the code, the undo, the
+name in the record; work/PICKS.md is the lead's and is not written by me):
+1. tests/world/bodies/keys.test.ts l.26 to l.32, at the list BLAST_OWED. The Siege Sapper's six blast keys are packed
+   as WORKING PICTURES with their faults named, no second take before the look sample; none is called finished. The
+   plan: game-plan/ENEMIES-behaviours.md l.283 to l.285 asks the six and is silent on loading a picture not yet
+   approved. Read by floor reader 2 at 12:40 AM MT against the plan, the addenda, addendum 052 l.31 (7), AGENTS.md
+   l.196 and pr247 (3): PASSED as a working pick, no line found against it. TO UNDO: the six keys and their rows out
+   of the part's keys.json and part.json by its makers; the part's name back into the list.
+2. tests/world/bodies/tougher.test.ts l.13 to l.18. The mapper's row O1815: the darks of the tougher Brigand
+   Crossbowman are not lifted by a script. The plan: game-plan/ENEMIES-rosters.md l.985 (DR-4) asks a darker form
+   and gives no measure. It stood in this report alone (Dec 9, 3:29 PM MT, point 6); the keeper asked the mark at
+   11:33 PM MT, Dec 12. TO UNDO: the trial of two strengths (cd7e8d3567646250a415cd4c56bd87d242d6333a, on no main)
+   becomes one step of that part's recipe by its owner, the knight's painter. This second pick is NOT yet read by
+   floor reader 2 under pr247 (1): asked with this head.
+
+THREE WORDS SET RIGHT
+- THE SHEET OF THE BLAST AND THE LEAD'S RULING OF DEC 5, 8:24 AM MT ("beside the effects painter's burst and the
+  giants' painter's keg on one sheet"). The sheet of the entry below holds both as PICTURES OF THE PACK at the pack's
+  own length: fx-keg/stand-1, puff-1, puff-2, splinter-1 and body-la1-powder-badger/lob-tell-3 (blast-proof.py l.44).
+  It does NOT hold the effects' burst as the game's code lays and sizes it at a blast (src/world/effects/kegs.ts,
+  deadfuse.ts): no still of a played blast was made. So the ruling is met by his keg's pictures, not by a burst in
+  play. Asked by floor reader 2 at 12:40 AM MT and answered so.
+- THE CLAUSE "names bodies of this file alone, each a regular" of keys.test.ts (now l.427 to l.429): with the list
+  empty it walks no name and cannot fail (floor reader 2, 11:57 PM MT, Dec 12). It holds nothing today; a comment
+  over it (l.424 to l.425) says so. The clause itself is not turned.
+- The comment of keys.test.ts l.18 names the plan's lines as l.284 to l.286; on this tree they stand at l.283 to
+  l.285. Said in the comment (l.24 to l.25); the old words are left as they were.
+
+MEASURED, each alone, niced, no module cache, on this tree after the last turn (12:43 to 12:44 AM MT):
+tests/world/bodies/keys.test.ts 1 file, 84 passed, 23 skipped, exit 0; tests/world/bodies/tougher.test.ts 1 file,
+11 passed, exit 0; tsc exit 0; node tools/skips.mjs --check exit 0 (PASS).
+NOT RUN, by name: the whole npm test; the build; `npm run picks -- --check` (that my two marks are gathered by
+tools/picks.mjs is STATED from a read of its l.31 and l.11 to l.17, not run); tests/tools/picks.test.ts; every other
+file of tests/world/bodies; tests/ui/carry.test.ts; tests/ui/carried-blanks.test.ts.
+STILL RED UNDER THIS HEAD, as in the entry below, untouched by it: tests/world/sheets/passed.test.ts and
+tests/world/sheets/held.test.ts until the sheets builder's pack; tests/world/bodies/outline-judge.test.ts until the
+judge has run on the packed head.
+
+THE ROOM ROUND (floor reader 2's GO of 12:40 AM MT, by S10): /tmp/o1607-out1 (9,227,967 B) and /tmp/o1607-out1b
+(19,123,653 B) removed, each by its whole path, each read before (a folder, no link, the bytes named) and after (no
+such file). Free 4,524 MB after. Left and named: assets-src/body-ice/__pycache__ (old, untracked, K1: it stays);
+/tmp/n9seat/df3eea3a and /tmp/n9seat/c99e962d (records).
+
+FOR THE TENTH (the lead's lb239 and pr247 (5)): main is 48c727d8 by the lead's mail; my seat has fetched nothing
+since, and this head is NOT over it. One line went to K1 at 12:38 AM MT: the head rides as it stands on the seat he
+names, inside the sheets builder's pack cut, or I merge 48c727d8 on his seat and hour. No answer when this was
+written.
+
+OWED STILL: the stale comment of src/world/bodies/index.ts l.82 to l.84 (with the two records that hold that file's
+hash made anew); any later run of blast-proof.py needs K1's line first (its l.140 to l.142 remove by the beginning of
+a name: floor reader 2, 11:54 PM MT, Dec 12).
+
+## Dec 12, 2026, 11:38 PM MT, ROW O1607: THE SIEGE SAPPER'S SIX BLAST KEYS, WORKING PICTURES; RED UNTIL THE PACK AND THE JUDGE (local, not pushed when this was written)
+
+Trees by full sha. The Hound's head: 0c73d9b704bad626af0c90a4d831a1f89f015b7b (pushed 10:49:39 PM MT as
+agent/world-bodies-o443). The red test over it: 8cfbaeb21de5ed9a60409e562d759952f4879c9f. The cure over it:
+271babde03fede0c3afddfb490e01cc7a7b938ce (tree 2aa60da11adc9e062edbd2a0d13f30fc4688f436, read by
+`git write-tree --missing-ok` before the commit and the same after), LOCAL. The commit that holds this entry lies
+over it and holds this report alone.
+
+THE ORDER: the lead's bod234 of 9:04 PM MT (the cure as one head over main, the red test first); the row's own
+words (the blast's keys are owed after the scene's item of the blast); the lead's ruling of Dec 5, 2026, 8:24 AM MT
+(the blast's keys beside the effects painter's burst and the giants painter's keg on one sheet).
+
+WHAT WAS MADE
+- Two takes, both kept as WORKING PICTURES (API calls 33 and 34, `gpt_image_2_6_flare`, Dec 12, 8:58 and 9:00 PM MT):
+  `original/t1_strike.png`, `original/t1_recovery.png`. Strike 1 of 12, recovery 1 of 12. No piece at 12.
+- Six keys, `strike-1` to `strike-3`, `recovery-1` to `recovery-3` (`game-plan/ENEMIES-behaviours.md` l.283 to l.285),
+  by the makers (cut-keys.py, derive.py, body-common/bake.py --again), first on a copy outside the clone
+  (10:52:58 PM MT), then in the tree (11:00:51 PM MT). MEASURED: 25 files differ from before (the 24 files of the six
+  keys and `keys/index.json`), 0 from the copy's; no file of the 17 standing keys changed.
+- `blast-proof.py` and its sheet, `proof/Dusk Knight - Siege Sapper blast keys, take 1, at the game size on land 1's
+  painted floor beside the keg's pieces and the Powder-Badger's keg (over 8cfbaeb2) - 1497x4099.jpg` (2,080,442 B),
+  with `proof/blast-measures.json`. Looked at whole and in five cuts at its own pixels. Not a still of a played blast.
+- RECIPE.md of the Sapper: the section "The blast's six keys" (the takes, the cut, the sheet, seven faults a fresh
+  eye would name); two rows of ASSETS.md; one comment of `src/world/bodies/dev/still.mjs`.
+- No line of code. The scene's item (`src/scenes/level/bodies.ts`, BlastBody; read only) asks the sets by name.
+
+TURNED LINES OF A RECIPE, NAMED (K1's rule)
+- The Sapper's, in 271babde: l.5 (STATE), l.19 (the bullet "WHAT HIS KIND NEEDED"), l.24 (the pictures passed in),
+  l.27 (the heading "Takes", 7 made and 5 kept to 9 made and 7 kept), l.43 (cut-keys.py), l.44 (derive.py),
+  l.45 (part.json). MEASURED by `git diff -U0`: six hunks, seven lines that stood.
+- OWED FROM THE HOUND'S HEAD AND SAID HERE: in d62b43c92ae2043ea1c5130ec9e82cdb8eeb8c90 seven lines of
+  `assets-src/body-la1-gargoyle-hound/RECIPE.md` that stood were turned and its message named none of them: l.25 to
+  l.28 (the four bullets "MEASURED on all 14 files", "Passed in", "The ground", "Dates"), l.41 (the heading
+  "Takes: 14 made, 7 sheets in use"), l.51 (the table's row of `original/t2_windup.png`), l.64 (the sentence "Of
+  the faults of rev ebae86da, four are mended"). MEASURED tonight by `git diff -U0` of a98fdeed against d62b43c9.
+
+MEASURED (each file alone; `node_modules/.bin/vitest run <file> --fsModuleCache=false`, niced, under the flag)
+- Red first, on 8cfbaeb2: sapper 1 failed, 6 passed; keys 1 failed, 83 passed, 23 skipped.
+- On the cure's tree before the commit: sapper 7 passed; keys 84 passed, 23 skipped; baked 33; pinholes 7;
+  flash-made 9; pale-line 6; rim-gaps 10; danger 7; page-rows 4; page-rows-all-tools 6; forms 32; sweep 30;
+  closer-line 6; looter 7; reduced-hit 3; tests/data/assets-rows.test.ts 3; tests/tools/marks.test.ts 65;
+  tests/tools/keys-laid.test.ts 103 passed, 7 expected fail; tests/tools/picture-record-tree.test.ts 28;
+  tests/world/sheets/part-words.test.ts 39; tests/world/sheets/baked.test.ts 7;
+  tests/world/sheets/pictures-words.test.ts 77; tests/world/rider/bodies-baked.test.ts 28;
+  tests/data/passed-packs.test.ts 2.
+- The 72 files of tests/world/bodies (not big/), one after another, 11:25:27 to 11:32:40 PM MT: 69 exit 0, 3 not:
+  outline-judge (below); boss-flash (1 failed, 5 passed) and tougher-level (1 failed, 7 passed), both by a comment
+  of `src/world/bodies/index.ts` that I had turned (two records hold that file's hash). After the restore of that
+  one path: boss-flash 6 passed, tougher-level 8 passed, sapper 7, keys 84 and 23 skipped.
+- `node_modules/.bin/tsc --noEmit`: exit 0 at 11:22 PM MT and again at 11:35 PM MT, after the restore.
+
+RED ON 271babde, NAMED, NOT CURED BY ME
+- `tests/world/sheets/passed.test.ts` (first at l.37) and `tests/world/sheets/held.test.ts` (first at l.83), 1 failed
+  and 2 passed each: the packer's check names 21 lines: the pack of land 1 is older than two parts, 15 lines of the
+  Siege Sapper and 6 of the Gargoyle Hound. RED UNTIL THE PACK (the sheets builder's; the lead's bod235 of 11:25 PM
+  MT: the cure comes to him only together with the pack over it; K1 holds 0c73d9b7 and what lies over it out of
+  every round until then).
+- `tests/world/bodies/outline-judge.test.ts`, 2 failed, 23 passed: the Sapper's `edge/` was baked after the judge's
+  run. RED UNTIL THE JUDGE RUNS on the packed head. PICK (rule 24, mine): not run tonight on this head; it must ride
+  on the packed head by the lead's pr239 (3), one run there and not two.
+
+A HOLE OF MY HAND-IN bod237, SAID TO THE LEAD AS bod239 AT 11:22 PM MT: the 6 lines of the Hound stand since
+0c73d9b7. I rode the 72 body files there and neither file of tests/world/sheets, and my NOT RUN line did not name
+them. NOT MEASURED on 0c73d9b7 itself: read from tonight's print on the cure's tree. From here on a NOT RUN line of
+mine names its files (the lead's bod235).
+
+NOT RUN: the whole `npm test`; the build; the pack; the judge; a still of a played blast; the page checks;
+`tests/ui/carry.test.ts` and `tests/ui/carried-blanks.test.ts`; every test file outside those named above.
+STATED, held by no test: the danger's colour on the six keys, 0 px at 595.7, 128.59 and 80 px a L (my own probe).
+UNKNOWN: what the pale disks in five blocks of the sheet's floor are in the scene (they are of the floor's stills).
+
+A FAULT OF WORDS LEFT STANDING: `src/world/bodies/index.ts` l.82 to l.84, the comment over the Sapper's line, still
+says his part holds no key of the strike or the recovery. False of the part since 271babde, true of the game until
+the pack. Owed to the head in which `boss-flash.json` and `tougher-level.json` are made anew.
+
+THE QUARRELMASTER'S OPEN PAIR (O3363), NOT MINE TO CLOSE: on the sheets builder's packed head 389f0fad the sideways
+phone's pair reads 1.98 where it read 1.95, the same place (1001, 444), still under the gate of 2, still open. THE
+CAUSE, his measure, ruled by the lead in pr241: the giants painter's O3439 narrowed the gaps of his own edge frames.
+The figure and the comment are typed in my test by the sheets builder on my leave (his 396816a7 and 367ee345, local
+on his seat); I have not run the judge on that tree. NOT MEASURED by me: how far two runs of the judge on one set
+of files differ.
+
+OWED, NOT IN THIS HEAD
+- The keeper's row O1815 (11:33 PM MT): my pick "no lift of the tougher Crossbowman's darks by script" stands in
+  this report alone (the entry of Dec 9, 3:29 PM MT, point 6); it is to be marked PICK in a comment of the code
+  with the plan's line and the way to undo it, in my next head that turns code.
+- The join of main into this line after the ninth (K1 names seat and hour), the judge on the join.
+
+SLIPS OF MINE, NAMED
+- No `git write-tree --missing-ok` read before 4d69f5bf; the word UNKNOWN before d62b43c9 where a read was owed.
+- Python reads outside the picture leave at 9:41, 10:26 and 10:42 PM MT; `python3 -c "print(1)"` at 11:08 PM MT;
+  `sed -i` at 10:29 PM MT where the editor was owed.
+- A clock word ("11:05 PM") to the sheets builder without a read of the clock; one more ("11:33 PM") to floor
+  reader 2, taken from a mail's own stamp and said so.
+- blast-proof.py's first run ended 1 (my text walked a fifth key of the floors' file), and I mended the text
+  before I mailed the stop. The comment of index.ts turned without a thought of the two records that hold its hash.
+- One print of a list far longer than the rule of short output allows (the tests that read assets-src).
+- The old wait of Dec 3 without a bound (pid 9172) still stands by K1's word of 11:03:50 PM MT: no kill tonight.
+
+DEAD SCRATCH, to be named in a room round by whole path: `/tmp/o1607-out1` (9,227,967 B), `/tmp/o1607-out1b`
+(19,123,653 B). An old folder not of tonight: `assets-src/body-ice/__pycache__` (untracked, Dec 11), untouched.
+
+- API calls: 34 since 2 AM of Dec 12 by my count, 2 in this piece (33 and 34). Disk 4,501 MB free.
+- Not approved and not finished: no painted look is judged before the look sample is approved.
+- Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+## Dec 12, 2026, 10:27 PM MT, ROW O443: THE GARGOYLE HOUND'S WIND-UP CUT FROM TAKE 4, A WORKING PICTURE; THE JUDGE RUN AGAIN; MY PART OF THE THIRD CUT (local, not pushed when this was written)
+
+Trees by full sha. The one head: 0212bc0cd185efd55995f40e2b1ebe33934d78fb (pushed 6:44 PM MT as
+agent/world-bodies-one-head). The red test: 4d69f5bf1641f41b2c912409ea955cc350f53ff8, then
+a98fdeeda8ff279fbabbf0d260a78e0b3a09afab (the measure of bod231 added to it). The keys over it:
+d62b43c92ae2043ea1c5130ec9e82cdb8eeb8c90 (tree 0150cfd2116d9c19388aa9dd4c95296b3890a839), LOCAL, not pushed.
+The commit that holds this entry lies over it and holds the judge's file and this report alone.
+
+THE ORDERS: the lead's bod228 (6:47 PM MT: the row bears the first-ten mark; the keys ride as a working picture
+over my red test, green by my own pick), bod231 (the measure of length as well as height: a crouch or a shrink),
+bod233 (7:13 PM MT: the wing fan gone in take 3 is a FAULT, his pick; a second take owed, the wings laid back and
+still pale).
+
+WHAT WAS MADE
+- Take 3 (API call 31, 6:49 PM MT, `gpt_image_2_6_flare`): NOT KEPT, in no pack; `original/not-kept/t3_windup.png`.
+- Take 4 (API call 32, 7:14 PM MT, `gpt_image_2_6_flare`; passed in: EN1-2's crop, the approved sheet EN1, take 3):
+  KEPT as a WORKING PICTURE; `original/t4_windup.png`. Wind-up: 4 takes of 12.
+- `original/t2_windup.png`, in use since Dec 3, moved to `original/not-kept/`, bytes unchanged.
+- keys/, edge/, flash/, baked/, part.json, marks.json, prompts.json: by the makers (cut-keys.py, derive.py,
+  body-common/bake.py --again), first on a copy outside the tree, then in the tree; MEASURED: 13 made files
+  differ from before, 0 from the copy's.
+- `tests/world/bodies/cut-in-tell.test.ts`: the guard. `tell-proof.py`: the sheet's maker. `still.mjs --game`.
+- RECIPE.md of the Hound (16 takes, both prompts whole) and 4 rows of ASSETS.md.
+
+PICKS (2), marked where they stand
+1. cut-in-tell.test.ts: "as long" is no shorter nose to tail than the walk's shortest key; "lower" is lower than
+   the walk's lowest key; no wind-up key taller than the one before (the lead's bod231 gives the words, not the
+   numbers; the walk's keys are the body's own measure).
+2. RECIPE.md l.26: take 3, a working picture of this body's own, was passed in for take 4. It is no rejected
+   direction of references/approved/REJECTED.tsv.
+
+MEASURED on the made tree, each file alone by vitest, --fsModuleCache=false, niced
+- cut-in-tell 6 passed (on a98fdeed: 5 failed, 1 passed). New keys 543, 540, 540 long and 260, 207, 168 tall;
+  the walk's four keys 531 to 568 long, 272 to 316 tall. A crouch, not a shrink.
+- keys 84 passed, 23 skipped; baked 33; pinholes 7; flash-made 9; pale-line 6; rim-gaps 10; page-rows 4;
+  page-rows-all-tools 6; tests/data/assets-rows.test.ts 3; tests/tools/marks.test.ts 65. tsc --noEmit exit 0.
+- RED on d62b43c9: outline-judge.test.ts, 2 failed of 25: the Hound's edge folder was baked after the judge's
+  run. CURED by the judge's own run on d62b43c9 (floor reader 2's line as my deputy, the lead's pr228; K1's
+  bounds of 4:55 PM MT): 9:49:23 to 10:18:42 PM MT, the four steps each exit 0, lowest free disk 4,554 MB.
+  Its file `assets-src/body-common/proof/outline-judge.json` moved by 2 lines: the tree's word and the hash of
+  the Hound's edge folder; no figure of the judge moved. Then outline-judge.test.ts alone: 25 passed.
+- THE 72 FILES of tests/world/bodies (not big/), one after another on the made tree (d62b43c9 with the judge's
+  file not yet committed), 10:19:10 to 10:26:27 PM MT: 72 files exit 0; 882 passed, 0 failed, 38 skipped.
+- ONE stills run (8:40:14 to 8:52:04 PM MT, exit 0), then the sheet: 2349x3008, 1,385,138 B, in the Hound's proof/.
+
+WHAT A FRESH EYE WOULD FAULT (no number; kit/FAULTS.md kinds)
+- At the wide window's true size the last key lies so flat that it can read as a body lying down.
+- The fan of the laid-back wing is larger than EN1-2's small ragged wings.
+- From the walk into windup-1 the wings drop from raised to laid back within one key.
+- At 100 percent on wide and iPad the fan reads as a pale ribbed back, not as wings.
+
+NOT DONE, NOT RUN: tests/world/bodies/big/; the build; the pack (Q1's); the push and its close (asked of floor
+reader 2 after this commit); the whole npm test; a join of main (the tools builder's dry sweep reads a knot
+between the one head and the ninth cut: K1's word of 10:20 PM MT, mine to untie after main has moved, by a
+join of main, never a rebase). STATED, not measured: that the pack's cut of these keys draws as the dev
+page's; that this head, which touches no file of public/assets/, moves no stored ride and no stored picture
+until Q1 packs it.
+
+THE ROOM ROUND (K1's yes of 9:45 PM MT): three folders of my own scratch removed, each by its whole path:
+the old stills of my dev tools (out/work/bodies, 1,652,660,504 B) and the two copies of the Hound's makers'
+work under /tmp. Free disk 3,359 MB before, 4,984 MB after. Cost, MEASURED: the judge's two packs were made
+anew, about nine minutes each.
+
+ROW O1607, BEGUN, IN NO TREE: two takes for the Siege Sapper's blast (API calls 33 and 34, `gpt_image_2_6_flare`;
+strike and recovery, game-plan/ENEMIES-behaviours.md l.283 to l.285), looked at whole, kept by my eye as working
+pictures. The red test, the keys and the sheet follow.
+
+THE NINTH'S THIRD-CUT REHEARSALS ON THIS SEAT (K1's lines)
+- df3eea3a (forecast), c99e962d (tip), each laid and ended by a kill when the head moved.
+- a32528f495f3ce19d81f1b5d17824cbc5b216776: my part of 511 files ridden whole 7:54:48 to 8:29:24 PM MT, exit 1:
+  510 green, 1 red; tests 9,904: 9,848 passed, 1 failed, 3 expected fail, 50 skipped, 2 todo. The red is the
+  named red `tests/scenes/level/sliver-ride.test.ts:69:27`, `expect(ride.asStored).toBe(true)`,
+  "AssertionError: expected false to be true". Nothing cured on the seat.
+
+MY PART OF THE THIRD CUT'S WHOLE TEST (K1's lines; the lead's pr229: trial/t69c)
+No file of my part reads the art folders by the list of readers (K1's word of 8:52 PM MT).
+- The tree: 70f9d3264fa46b34023b39523bdfcc3f21f10be6 (tree 380fc3d205cffb466ab215c215382c36361b109a), laid
+  8:58:57 to 8:59:04 PM MT. The part: 493 files (K1's 494 less tests/ui/carried-blanks.test.ts, his word of
+  8:56 PM MT), md5 fdcb7de1b12a75d60b509d926abe2ea5. No file of tests/world/bodies/ is in it: those rode on the
+  landing builder's seat.
+- tests/sim/stub-beside-real.test.ts alone first: 134 passed, 0 failed.
+- The ride, 9:01:06 to 9:38:23 PM MT, exit 1: 491 files green, 2 red; tests 10,178: 10,093 passed, 33 failed,
+  50 pending, 2 todo.
+- RED, NOT ONE OF THE NINE NAMED: `tests/bots/table-data.test.ts:21:193`, 1 failed, 1 passed: "bots/out/LA1.1.md
+  is of another data set than src/data: make it anew". Once more alone: the same.
+- RED, NAMED: `tests/capture/players-ride.test.ts`, 32 failed, 3 passed, first line :59:24. Once more alone: the
+  same.
+- Nothing cured on the seat. Sent 9:39 PM MT to K1, the landing builder, floor reader 4 and the lead.
+
+SLIPS, mine, each told to K1
+- 7:57 PM: a python text-turn of a scratch file beside a ride, not named first.
+- 8:35 PM: still.mjs turned in the tree by python, not by the editor, not named first.
+- 8:38 PM and 8:57 PM: a mail's clock written before it was read.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a
+store or given a copyright line before Brandon's word in writing.
+
+## Dec 12, 2026, 6:42 PM MT, THE ONE HEAD: MY RIM-LINE HEAD 69b7b139 WITH ROW O3343 AND ROW O3353 MERGED INTO IT, by the lead's bod225. Two merges and this entry over 69b7b1391210a35f243ba042bf0198b5538e346d (over c0c9662e, over 4080f517, over e6621f0f, NOT over 02dfdff035c829feb1a1b9021385ca3a125d15e6), local line bb-one-head
+
+- THE HEAD OF THE ENTRY BELOW, which could not name itself: committed at 6:17 PM on the prober's YES as 69b7b1391210a35f243ba042bf0198b5538e346d (tree 3e02ff7659830db7b875556264b5520c537d2c8f, one parent c0c9662eb700594d714c49ba2991c2977883886c), pushed on his GO at 6:20 PM as agent/world-bodies-rim-line, read back. The lead's bod225 (1), 6:22 PM: it takes the place of c0c9662e on the list of the round after the ninth.
+- THE ORDER, bod225 (2): "bring them as ONE HEAD of yours: 69b7b139 with O3343 and O3353 merged into it (merges, never a rebase, never by force), each step on the probers line, nothing begun under 2,400 MB free; green means the test files of tests/world/bodies that the three touch, each whole, and the type check whole; say NOT RUN for the rest." It then takes the place of 69b7b139 on the list.
+- 21d7e3b3bdc72408317b40c4c0c815bc1b32c3cc STAYS OUT, the lead's ruling bod226 on my pick: it is the first 14 commits of the hold a43c9a234ce7c357227c40ae50c498275aadcebc (is-ancestor MEASURED, 6:24 PM) and holds eight takes cut (rows O421, O1607, O1022), the regular bodies' lean by the way they go (3f6d45e1), tests/world/bodies/own-rides.test.ts with the Phial's own ride made anew, and the records over them. The lean turns every judged still and its records were made over the takes, so it rides with the hold's one merge (bod221 (2)).
+- MERGE 1, c0160d48bc7f077d633624fe3105457d513f6177 (tree 721c48446c58e4acaa21b79ded0c93e88fc8eefe; parents 69b7b139 and 30f3baf07343021027b926be8d9663fa659fea31, ROW O3343): one path, tests/world/bodies/pinholes.test.ts, 53 lines added and 5 removed. MERGE 2, 8fb5d7527b086143857e58c993be78b07e97ec1e (tree 3051e37563c35521b339f158b241288e690ee414; parents c0160d48 and 2e01f6c83ee9d3346584d299bebb7d6ae800be25, ROW O3353): three paths, tests/world/bodies/baked.test.ts, flash-out.test.ts, page-rows-all-tools.test.ts; baked.test.ts is turned on both sides (ROW O3370's lines in 69b7b139, ROW O3353's here) and git joined it with no hand of mine. Each merge by the prober's form (no renames, no fast forward, no commit before his YES).
+- MEASURED on the tree of merge 2 before its commit, each alone and niced, under the flag: the type check whole, exit 0 and no line of print (6:36:56 to 6:38:30 PM); tests/world/bodies/pinholes.test.ts 7 passed; baked.test.ts 33 passed; flash-out.test.ts 11 passed; page-rows-all-tools.test.ts 6 passed; tests/engine-math.test.ts with tests/no-clock.test.ts 2 files, 18 passed; 0 failed and 0 skipped in each (6:38:31 to 6:39:22 PM); pinholes.test.ts also alone on merge 1's tree before its commit, 7 passed (6:31:58 PM); 3,871 MB free throughout.
+- NOT RUN: the rest of tests/world/bodies, the whole npm test, npm run build, the pack's check, tests/ui/carry.test.ts, tests/ui/carried-blanks.test.ts, any ride over 02dfdff035c829feb1a1b9021385ca3a125d15e6.
+- THE KEEPER'S ROWS of today (his picks 1562 and 1571), by reads alone, nothing built: O3229, O3336, O3349 are inside this head; O1216 is in e6621f0f; O1995 closed by my three picks of Dec 11; O421: nothing left that code or a maker cures with no take (the pinholes and the foreleg under the jaw are in e6621f0f; the two tougher bodies' strikes and hits are cut anew in the hold; PICKS that stand: the second cut's tell reuses the first's keys, game-plan/ENEMIES-behaviours.md l.97; no turn of the head, the plan names none); O1534: the two sheets and the armour's measure are in e6621f0f, his first wind-up key (O3336) is here, whether the top's rise of one tick still reads as a pop NOT READ ANEW; O1607 and O1022: cut in the hold alone, takes, they wait on the hold's merge and the look sample; O1955: the Phial's own ride made anew is in the hold, NOT READ ANEW.
+- ROW O443 (the mark of the first ten minutes; the Hound's Cut-in is told by its crouch alone), TAKEN as my next, the count first. READ, nothing measured: a regular's Cut-in has no ground mark (game-plan/ENEMIES-behaviours.md l.130; game-plan/ENEMIES-animation.md l.76: the wind-up keys carry the warning); the code already sinks and leans the tell to the plan's limit (src/world/bodies/clip.ts l.299 to l.336); so a cure is a look, and a working picture goes to the lead before it is built.
+- PICKS: none new in code. SLIPS of mine in this stretch, no file turned by any: a git log printed uncut at 6:23 PM (2,013 lines, the merge-base with this head lay far back); a python read of assets-src/body-la1-gargoyle-hound/keys.json at 6:27 PM run without naming it to the prober first (said to him at 6:32 PM); part.json and keys/index.json of that body printed nearly whole at 6:28 PM (a cut by columns where a cut by bytes was meant); and, of the stretch before, the print of about 5:31 PM that the entry of 5:57 PM does not name (a grep for one word, uncut).
+- DISK: 3871 MB free. API calls: none new (30 since 2 AM).
+
+## Dec 12, 2026, 6:13 PM MT, ONE PARAGRAPH AT THE HEAD OF `assets-src/body-common/rim-gaps.py`: IT IS NOT FOR A BODY WITH A MADE RIM, AND THAT IS NO FAULT. One commit over my green head c0c9662eb700594d714c49ba2991c2977883886c (over 4080f517, over e6621f0f, NOT over 02dfdff035c829feb1a1b9021385ca3a125d15e6), local line bb-rim-line
+
+- THE GREEN HEAD OF THE ENTRY BELOW, which could not name itself: committed at 6:03 PM on the prober's YES as c0c9662eb700594d714c49ba2991c2977883886c (tree 1ffd9a6f73005c15ed9742144d278bc919b42334, one parent 4080f5179b0a753041822aefcb4503780a880b1d), pushed on his GO at 6:05 PM as agent/world-bodies-judge-o3370, read back by me and by him (6:08 PM). The lead's bod223 of 6:07 PM: TAKEN; "it lands as it stands over 4080f517, with no pack anew"; it takes the place of 4080f517 on the list of the round after the ninth; "Owed on the cut and not on you: the whole type check and the whole npm test of the round."
+- THE ASK, the giants' painter's of 5:48 PM, by the lead's gp230 as he quotes it: "write it in one line where the shared rule is written and in your test, so that no later reader takes it for a fault". On his two bodies with a made rim (body-la1-houndmaster, body-la1-ironclad-captain) the rim is a picture laid over the key and its edge, it lays nothing in a hole narrower than the rim's two sides, and the hole stays open; my script closes such a hole dark for a rim by code. The lead accepted the difference. His bod223 (2): the line "rides in your next head, not in this one".
+- WHAT IS LAID: eight lines (seven of words and a blank one) in the opening words of `assets-src/body-common/rim-gaps.py`, over the paragraph that begins "The elite rim is the body's own shape". No line of code moved. STATED by the giants' painter and not in this tree: his test `tests/world/bodies/big/rim-holes.test.ts` and his two `derive.py`, in the head that follows e84105be10fb2078e4aeac5313438a2b7c39443c on agent/world-giants-rim-holes. READ on this tree: `src/world/bodies/big/elite.ts` l.307, `elitePainter`.
+- MEASURED on this tree before the commit, each step alone, niced, under the flag: the changed script parses (exit 0); the tougher Boar Raider made again by it, `python3 assets-src/body-la1-boar-raider-elite/make.py` exit 0 (6:11:28 to 6:12:25 PM; "changed: nothing") and `python3 assets-src/body-common/bake.py --again body-la1-boar-raider-elite` exit 0, his files counted equal before and after (keys 32, edge 31, flash 31, crest 109, baked 31, original 9); `tests/world/bodies/rim-gaps.test.ts` 10 passed; `tests/engine-math.test.ts` and `tests/no-clock.test.ts` 2 files, 18 passed; status after: the one path `assets-src/body-common/rim-gaps.py` (8 lines added, 0 removed) and no other.
+- NOT RUN: tsc (no .ts moved since its ride of 5:48 PM, 0 lines, on the parent's tree); `tests/world/bodies` whole (145 files green on the parent, the entry below); the makers of the three other tougher parts; the whole `npm test`; `npm run build`; `tests/ui/carry.test.ts` and `tests/ui/carried-blanks.test.ts`; any ride over 02dfdff035c829feb1a1b9021385ca3a125d15e6.
+- SLIPS OF MINE in this piece: a comment of the rides' script first named `make.py` l.89 among the lines that remove keys, edge and flash (it removes a file of `original/` no key is cut from), set right before the script went to the prober; the prober read this entry's template to 340 letters a line, the ends of five lines not read by him: they are my record alone.
+- API calls: 30 since 2 AM, 0 in this piece. Disk 3,872 MB free.
+
+## Dec 12, 2026, 5:57 PM MT, ROW O3370, THE GREEN HEAD: THE OUTLINE'S JUDGE ONCE ON THE SHEETS' PACKED HEAD 4080f5179b0a753041822aefcb4503780a880b1d. One commit over it (over e6621f0f, NOT over 02dfdff035c829feb1a1b9021385ca3a125d15e6), local line bb-judge-o3370
+
+- WHY: the lead's bod221 of 11:38 AM (4): "the sheets builder packs; you run the judge once and hand in the green head, as O3336 went. That head stands on no list and enters no round before both are green: no known red is carried into main." His bod222 of 2:23 PM took 677a9b4d red in the two places named. The sheets builder's mail of 3:39 PM: his packed head 4080f517 (at origin as agent/world-sheets-giants) is red in two files alone, both mine: `tests/world/bodies/baked.test.ts` l.334 (the record says 6588288, the pack gives the tougher Ogre-Knight 6598080) and `tests/world/bodies/outline-judge.test.ts` l.239 four times and l.413 once (the four tougher bodies' edge frames baked after the judge's run). STATED by him; MEASURED here by the rides below, which are green over the cure.
+- THE HEAD JUDGED, the sheets builder's, first parent over dfad5138: ebce5f40390d4674e098ab8c7f5cc31d5d062229 (the join of my 6eb22fe04a9f3fc9d96619f5cccfc33a407e5e4c), 64dc784a0af4d667d25dca0be386a2421902f616 (the join of my 677a9b4d3b9fabfccb25c3e9cc77f2fffc513333), da30e0665fc23e3dba1ac6caa81affd0066a4bc7 (the pack), 4080f517 (his report). His two knots in the join, answered yes to his picks at 2:33 PM and MEASURED on the join: the tougher Crossbowman's `marks.json` is the blob eb056dc58000adea42acdeb2e66629ec4d842722 whole; this file holds the block of 1:12 PM over the block of 8:27 AM.
+- LAID ON MY SEAT by the prober's lines, under the lead's bounds pr175 (6), no kill: a fetch of the head by its full sha with no blobs (4:31:21 to 4:31:32 PM, exit 0), a count of what the changed paths lacked (15 ids on 18 paths), a fetch of those ids (4:36:51 to 4:36:52 PM, exit 0; lacking after: 0), the switch at 4:39 PM. Every git under GIT_NO_LAZY_FETCH=1.
+- THE REMAKE CHECK, MEASURED 4:45:38 to 4:51:53 PM: the makers of my four tougher parts run again on the join: the tougher Ogre-Knight's `make.py`, `crest-height.py`, `make.py` again and `assets-src/body-common/bake.py --again`; for the tougher Boar Raider, Gargoyle Hound and Brigand Crossbowman `make.py` and `bake.py --again` each. Ten steps, each exit 0; the files of keys, edge, flash, crest, baked and original counted equal before and after in each part; `git status` after: 0 lines. The made files of the join are what these makers make of it. READ, not counted apart: `make.py` itself runs `crest.py`, `assets-src/body-common/danger-word.py` and `rim-gaps.py` (the Ogre-Knight's l.24, l.26, l.231). NOT RUN in the check: `tone.py`, `look-sheet.py`, the regular forms' own makers as steps of their own.
+- THE JUDGE, ONE RUN, MEASURED 5:00:36 to 5:30:31 PM, in a group of its own under a watcher that would have ended it under 2,000 MB free (lowest seen 3,871; the kill road NOT TRIED): the floor's still exit 0 (to 5:11:13), the cuts exit 0 (to 5:11:16), the stills exit 0 (to 5:25:03), `assets-src/body-common/outline-judge.py` exit 0 (to 5:30:28). Its words: under the gate 2: 0; the lowest of the patches 2.29 (the tougher Gargoyle Hound, wide, the darkest place); the cut a L smaller and larger, 448 numbers, the lowest 2.21 (the Boar Raider, upright phone); the whole floor, 112 numbers, 0 under the gate, the lowest 2.14 (the Carrion Crow Swarm, wide); against a solid 11 named, the same eleven the test's list holds (the Warhorn Herald in four windows, the Siege Sapper on the iPad, the Carrion Crow Swarm in four, the Quarrelmaster on both phones at 1.88 (312, 1133) and 1.95 (1001, 444)), the lowest 1.75 (the Herald, iPad).
+- THE RECORD `assets-src/body-common/proof/outline-judge.json`, as the judge wrote it: 10 lines moved (the tree's line to 4080f517, the edge hashes of the four tougher bodies, one worst with its place and its gap, one patch's figure). No line of it typed by hand.
+- THE LEDGER `assets-src/body-common/proof/baked-ledger.json`, by `python3 assets-src/body-common/baked-proof.py ledger baked body-la1-ogre-knight-elite` on this tree: the tougher Ogre-Knight's sheets 6,588,288 to 6,598,080 bytes; the baked side names 4080f517, Land 1 184,261,840 bytes, the peak 290.7 MB of 300. NOT MEASURED: which of his frames the pack cuts larger since O3370 closed his holes.
+- THE COMMENT in `tests/world/bodies/outline-judge.test.ts` over the Quarrelmaster's two rows (no line of code moved): from "THE CAUSE IS UNKNOWN" to READ, NOT MEASURED. READ by the giants' painter on his tree (9:01 AM) and by me on 4080f517: a big body that says no way and no speed walks at its whole lean (`src/world/bodies/big/big.ts` l.550, `way.ts` l.60 to 62: the lead's gp176), and the judge's item says neither. The two rows stay OPEN (the keeper's row O3363; the lead's bod218, bod220 and bod221 (3): "No picture is mended now", open for the look sample).
+- MEASURED on this tree before the commit, each ride alone, niced, under the flag, vitest with `--fsModuleCache=false`: tsc --noEmit exit 0, 0 lines (5:48:59 to 5:50:30 PM); `tests/world/bodies/outline-judge.test.ts` 25 passed; `tests/world/bodies/baked.test.ts` 30 passed; `tests/world/bodies/rim-gaps.test.ts` 10 passed; `tests/world/bodies` whole (5:51:41 to 5:55:25 PM): 145 files, 145 passed; 2,788 tests, 2,723 passed, 0 failed, 65 skipped; `tests/engine-math.test.ts` and `tests/no-clock.test.ts`: 2 files, 18 passed; `node tools/skips.mjs --check` exit 0, "skips: PASS: the kept list holds every one, and every row of it stands in the code" (180 rows); `node pipeline/art/pack.mjs --check` exit 0, "92 parts, 6 packs, 65 sheets, 3342 frames, 63368016 bytes: whole". Status after the rides: the three paths of this commit and no other.
+- NOT RUN: the whole `npm test`; `npm run build`; `tests/ui/carry.test.ts` and `tests/ui/carried-blanks.test.ts`; any ride over 02dfdff035c829feb1a1b9021385ca3a125d15e6; the game in a window (no still of the game was made for this commit: the cure of O3370 and its sheets are of 677a9b4d, the block below).
+- LEFT, nothing built: the rim gold in the narrow gaps of the four tougher bodies (3,160, 2,869, 2,399 and 2,633 px, STATED) is a keeper row until the look sample is approved (the lead's bod222, kp67 D); two things a fresh eye may fault and no row yet: faint olive points in the closed dark, a gold point at a gap's tip. The hold a43c9a234ce7c357227c40ae50c498275aadcebc gets one merge of main on the prober's line after my heads land (bod221 (2)).
+- SLIPS OF MINE in this piece: three long prints of a tool (a batch-check fed whole lines, a grep of the picture ledger uncut, a listing of a folder); the clock read at 3:42:49 PM in a call it shared (read again alone); my first word on `make.py` ("removes the part's made folders") was wrong and set right before the run (keys, edge and flash only: l.85, l.89); the second fetch begun with one python3 alive, the machine's own telemetry flush, said to the prober; a `git cat-file` piped into `head` in a draft, struck before it ran; one assert of a draft failed and wrote nothing; at 5:45 PM the script of the comment above stopped on an assert of mine that counted its own lines wrong (4 more for 5 more), before its write: nothing written, said to the prober, mended in that one line and run again at 5:48 PM.
+- API calls: 30 since 2 AM, 0 in this piece. Disk 3,873 MB free.
+
+## Dec 12, 2026, 1:12 PM MT, ROW O3370: THE DARK EDGE CLOSES A HOLE OF A TOUGHER BODY THAT THE RIM LEAVES NO FLOOR IN. Four commits over O3349's 890b39b728b80300ae19e17a103f4b0e6af12028 (over e6621f0f, NOT over 02dfdff035c829feb1a1b9021385ca3a125d15e6), local line bb-o3370
+
+- THE ROW: the keeper's O3370 (10:48 AM: mine), found blind by floor reader 4 on 12 stills of the tougher Ogre-Knight's tell (a flat gold fleck in the gap between his arm and his belly). The lead's bod221 of 11:38 AM (4): build over the red test, hand in red in two places alone and named. The prober's line for each step.
+- THE FAULT, THE CURE, THE MAKERS, THE SHEET: `assets-src/body-la1-ogre-knight-elite/RECIPE.md`, the section of this row; a short section in the three other tougher parts' `RECIPE.md`. By code, no take, no paint by hand.
+- THIS HEAD IS RED IN TWO NAMED PLACES, by the lead's word (bod221): (1) `tests/world/bodies/outline-judge.test.ts`, 5 tests: l.224 for the four tougher parts (Ogre-Knight, Boar Raider, Gargoyle Hound, Brigand Crossbowman) and l.398; (2) `node pipeline/art/pack.mjs --check`, 196 faults: 193 of this cure and 3 of row O3349 (the tougher Ogre-Knight's `crest/flash-head/windup-1.png`, `crest/flash-nohead/windup-1.png`, `crest/head/windup-1.png`). Both turn green when the sheets' builder packs anew and the judge is run once. The head stands on no list and enters no round before.
+- ALSO RED, carried, not of this row: `node tools/skips.mjs --check` exit 1, 1 new without a row, `tests/world/bodies/keys.test.ts` l.259, row O3336's; its row stands on the judge's head (6eb22fe0).
+- COMMITS: 64b5330f203b24d543515239352e284ef2e3947e (the failing test; MEASURED 11:01 to 11:02 AM: 8 failed, 2 passed). 40a5f2f34badd4348d17eac3c87ddfd0d9cd028e (the test turned, and why in its words; MEASURED on the pictures before the cure, 12:10 to 12:11 PM: tsc exit 0; 8 failed, 2 passed; `tests/world/bodies/pinholes.test.ts` 5 passed). d42e1c4ba41c6092f7fb5f0c520700d0d05469d9 (the cure, 307 paths). This commit (the proof script cut in parts, the eye's lines, the sheet, the record).
+- THE FIRST CURE WENT RED AND WAS TAKEN BACK, my slip: it closed every hole within the rim's reach. MEASURED 11:54 AM to 12:02 PM: `tests/world/bodies/pinholes.test.ts` l.132 red (the tougher Boar Raider 6 keys, 258 px; the tougher Gargoyle Hound 11 keys). `game-plan/BALANCE-feel.md` l.214 forbids the fill of a narrow gap, and I had not read it against the cure. Never committed; taken back by `git restore` of the worktree on the prober's line.
+- MEASURED on the cure (the tree of d42e1c4b, before the proof script was laid), each ride alone, niced, under GIT_NO_LAZY_FETCH=1, `--fsModuleCache=false`, 12:24 to 12:30 PM: tsc exit 0. `tests/world/bodies/rim-gaps.test.ts` 10 passed. `tests/world/bodies` whole, 131 files: 1 failed, 130 passed; 5 tests failed (all of `outline-judge.test.ts`), 2,387 passed, 65 skipped. Quick two (`tests/engine-math.test.ts`, `tests/no-clock.test.ts`): 18 passed.
+- MEASURED ON THE TREE OF THIS COMMIT (d42e1c4b with the proof script, the eye's lines, the sheet, the four `RECIPE.md` and this entry laid, all but this one line), the same way, 1:20 to 1:26 PM: `tests/world/bodies/rim-gaps.test.ts` 10 passed. `tests/world/bodies` whole, 131 files: 1 failed, 130 passed; 5 tests failed (the five of `outline-judge.test.ts` named above, no other), 2,387 passed, 65 skipped. Quick two: 18 passed. `node tools/skips.mjs --check` exit 1, the 1 carried. `node pipeline/art/pack.mjs --check` exit 1, 196 faults. No tsc: no .ts changed since the tsc of 12:24 PM. Disk 4,328 MB free at 1:26 PM.
+- CLOSED, by each part's `gaps.json` (the makers, 12:16 to 12:22 PM, ten steps exit 0; the red ride of 12:10 PM counted the same holes): Ogre-Knight 54 holes in 28 keys, 8,301 px; Boar Raider 53 in 19, 4,992; Gargoyle Hound 79 in 23, 2,349; Brigand Crossbowman 97 in 30, 9,892.
+- LEFT, THE GOLD STILL STANDS THERE: the plan's narrow gaps within the rim's reach, 3,160, 2,869, 2,399, 2,633 in the same order (the maker's count, STATED: no test holds it). A row for the keeper at the hand-in: whether the rim's gold may stand in a narrow gap is the plan's to say, not this piece's.
+- NOT RUN: the whole `npm test`; `npm run build`; `tests/ui/carry.test.ts`; `tests/ui/carried-blanks.test.ts`; the judge of the outline; any ride over 02dfdff0.
+- NOT LOOKED AT: the three other tougher bodies in the game; the iPad and the sideways phone; the hit flash at a closed hole (`flash/` is not touched by the cure); the frozen and the dead forms; the tell at speed.
+- PICKS (Rule 24, each with its reason in `assets-src/body-common/rim-gaps.py`'s head): (1) the cure lies in `edge/`, not in the key: an elite's key stays its regular's file byte for byte. (2) A pixel is the body where its paint is half solid or more. (3) One of the plan's narrow gaps is left as it lies (`game-plan/BALANCE-feel.md` l.214); a hole that is closed is closed whole. (4) The reach is taken at the smaller of the plan's two proofs. (5) The sheet's BEFORE is row O3349's stage `after` (its own word: 7d719412 with 8 uncommitted files; STATED the tree of 890b39b7). (6) The sheet is cut in two parts by pairs of rows, the gap enlarged 4 times.
+- THE SHEET'S FIRST FORMS, none kept: one sheet of 3508x7220 at 5,446,577 B, over the limit (12:50 PM); three parts cut by rows, a BEFORE row apart from its AFTER row (1:02 PM; faulted by my look). The two parts kept were made 1:10 PM with 2 files uncommitted (the proof script and the eye's lines), as their legend says: `Dusk Knight - The dark edge closes a hole of a tougher body that the rim leaves no floor in, before and after, part 1 of 2, over e6621f0f - 2924x3887.jpg` (2,760,882 B); `Dusk Knight - The dark edge closes a hole of a tougher body that the rim leaves no floor in, before and after, part 2 of 2, over e6621f0f - 2356x3770.jpg` (2,680,152 B).
+- WHAT A FRESH EYE WOULD FAULT: on the sheet and in `assets-src/body-la1-ogre-knight-elite/rim-gaps-eye.json`.
+- FLOOR READER 4, BLIND (10:44 AM, 12 stills of the tougher Ogre-Knight's tell, upright phone, both places, no word of what to look for): named the gold rim and a faint shade (the keeper's row O3371, the lead's) and the gold fleck in the gap (this row). Named neither the smear nor the step of the two rows under.
+- OTHER ROWS, NOTHING BUILT. O3367 (a soft dark smear under the tougher Ogre-Knight's chin) and O3368 (a small dark step in the rim at his helm's top): PICK, no cure for either. Reason: at the size of the game neither is seen (my look at 100 percent, upright phone, both places, the tell's first 16 ticks; seen at 4 times alone), the blind reader named neither, and a cure moves every key's fill behind the head, a matter of the look before the look sample is approved. Both stay open with the keeper. O2504: my pick stands, no cure (`src/world/bodies/ice.ts` l.395 to l.404, the ice's tint is the whole colour times the picture, shown to the lead Dec 6, 7:31 AM MT); it waits on the lead's look. O3363 (the two Quarrelmaster pairs of the outline judge): the cause is READ by the giants' painter on his tree, NOT MEASURED, and not read by me on this one (his lines of 9:01 AM: `big.ts` l.550, `way.ts` l.60 to l.62; `dev.ts` l.2550, `outline-still.mjs` l.36; they are not this tree's lines); the lead's bod221 (3): it stays open for the look sample; the test's comment is turned with the judge's commit after the sheets' builder packs.
+- SLIPS since the entry of 9:47 AM: `game-plan/BALANCE-feel.md` l.214 not read against the first cure; the clock read in a call with other reads at 10:38:13, 10:43:39, 11:05:47 and 11:51:39 AM (read again alone each time); a line to the keeper of 10:38 AM said "ticks 0 to 15" for a still every third tick (set right 10:43 AM); probes for O3367 and O3370 and a python read of pictures about 11:53 AM run without naming them to the prober; the two painters' rows named to the keeper without a read of the binder (set right 11:52 AM); a shell loop that wrote over `$?`; the first mend of the proof script stopped on its own guard, a miscount of mine, before it wrote anything; four copies made under /tmp without naming them first (said after); several tool prints longer than needed.
+- API calls: 3 new since the entry of 9:47 AM (30 since 2 AM).
+
+## Dec 12, 2026, 9:47 AM MT, ROW O3349: THE TOUGHER OGRE-KNIGHT'S CHEEK SPIKES RIDE WITH HIS HEAD. Two commits over O3336's 6a8c9bec3a358547fd057c8f439a9af233cfdb81 (main e6621f0f), local line bb-o3349
+
+- THE ROW: the keeper's O3349 (the flat patch beside his face in the first wind-up key, found by my look at O3336's sheet). The prober's lines of 9:05, 9:31 and 9:41 AM for each step.
+- THE FAULT, THE CURE, THE MAKERS, THE SHEET: `assets-src/body-la1-ogre-knight-elite/RECIPE.md`, the section of this row. By code, no take, no paint by hand. The makers left 4 pictures (the four layers of `windup-1` under `crest/`) and no other file.
+- COMMIT 1, the failing test: 7d719412d38bcf5bc1fb0a43cc32e7a87ef1a835, `tests/world/bodies/crest-rides.test.ts`, three clauses.
+- THE THIRD CLAUSE WAS TURNED AFTER ITS FIRST RIDE ON THE CURE, AND WHY. First ride, 9:34 AM, on the cured pictures: 1 failed, 2 passed, `windup-1: solid pixels of the key in the place: expected 0 to be greater than 0`. The fault was the test's, mine: it took for painted only a pixel of the key at alpha 255, and the key holds none such deep in the place (STATED by a read of mine: 2,659 px looked at, 492 painted, none at 254 or 255). Turned by `test-mend.py` of my working folder (read by the prober before it ran): the clause now counts every pixel the key painted, and the head holds there no less than the key. MEASURED by vitest, the turned clause: on the four pictures as 7d719412 holds them (git restore of the four paths, the place named): 1 failed, 2 passed, `pixels of the place in the body's layer: expected 538 to be +0` (9:42 AM); the pictures back by the makers (9:42:20 to 9:44:07 AM, seven sha256 equal to my hold list); on the cured pictures: 3 passed (9:44 AM).
+- MEASURED on this tree, each alone, 9:44:15 to 9:47:09 AM: tsc 0 lines. `tests/world/bodies` whole, 130 files: 1 failed, 129 passed (2 tests failed, 2,380 passed, 65 skipped). Quick two (`tests/engine-math.test.ts`, `tests/no-clock.test.ts`): 18 passed.
+- THE TWO REDS, INHERITED from O3336's head: `tests/world/bodies/outline-judge.test.ts` l.224 and l.398 (this line holds the judge's old record; the record of the judge's run of 7:31 AM stands on `agent/world-bodies-judge-giants` 6eb22fe0). READ: the judge's sum (`edgesSha`) reads 62 files of this part and none of the 4 pictures, so this cure moves no sum of the judge.
+- `node tools/skips.mjs --check`, 9:34 AM: RED, 1 new without a row, `tests/world/bodies/keys.test.ts` l.259, O3336's; its row stands on the judge's head (a59411dc). No file of this head cures it.
+- NOT RUN: the whole `npm test`; `npm run build`; `node pipeline/art/pack.mjs --check` (STATED red on the 4 pictures until the sheets' builder packs anew); `tests/ui/carry.test.ts`; `tests/ui/carried-blanks.test.ts`; the judge of the outline.
+- PICKS: (1) the place of the spikes, a polygon set by eye on the key (`crest.json`, `rides`; held by the third clause). (2) The floor's still made anew on this tree before the stage `after` (9:08 to 9:19 AM): the stills under `out/` were the judge's, of another tree. (3) The sheet's BEFORE is O3336's stage `after`, made 5:07 AM on 20814898 with 13 files uncommitted, STATED the tree of 6a8c9bec.
+- WHAT A FRESH EYE WOULD FAULT: on the sheet and in `helm-spikes-eye.json`. Still there, not of this row: a soft dark smear under the chin; a small dark step in the rim at the helm's top at tick 15.
+- SLIPS since the entry of 8:27 AM: a quote of the lead given wrong ("no cure"; set right to him 8:09 AM); a false line in a draft comment, struck before it was laid; the boss-flash proof maker's removal of the old sheet not read before I named the run (said to the prober; the lead: it stays out); this row's third clause never ridden against the cure before the red commit; the clock read twice in a call with other reads (read again alone each time); several tool prints longer than needed.
+- API calls: 0 new (27 since 2 AM). Disk 4,477 MB free at 9:47 AM.
+
+## Dec 12, 2026, 8:27 AM MT, THE OUTLINE'S JUDGE ON THE SHEETS' HEAD 9008c6fa (one pack of Land 1 over both pieces: the giants' tip b4dfd631 and my row O3336). Three commits over 9008c6fae1219aeb84e088bff35b6dc27df965fc (the third added 8:50 AM), local line bb-judge-giants, name at origin `agent/world-bodies-judge-giants`. Working minutes 12,883. Takes none.
+
+- THE ORDER: the lead's bod215 (c), bod216 and bod217 of 7:38 AM (two commits and a second run; terms 1 to 5), bod218 of 8:13 AM (the two finds); the sheets' builder's ground of 6:50 AM and his list of 7:09 AM; every step on the prober's line (K1).
+- THE RED OF THE CURE (bod217, term 1): the judge's first run on 9008c6fa, 6:59:14 to 7:25:48 AM, STOPPED at its fourth step, exit 1, with the line "STOPPED: enemy_la1_ironclad_captain.namedElite, wide: the painter laid no frame of the outline" (`assets-src/body-common/outline-judge.py` l.274). The cure has no failing test of its own; that stop is its red. Beside it, MEASURED on 9008c6fa at 7:30 AM: `tests/world/bodies/outline-judge.test.ts` 3 failed, 22 passed (l.224, l.389, l.398).
+- THE CAUSE: the judge's page read the word "baked" from the part files of its own bodies alone (`src/world/bodies/dev/dev.ts` l.126 to l.133); the giants' 49a63ffb bakes the Ironclad Captain, a body of the big page.
+- COMMIT 1, 60bf1d02c2711e531e8f20950c575a6e87ddef6d: `src/world/bodies/dev/dev.ts`, 10 lines added: the page also reads the baked parts from "parts" of each pack's pack.json. tsc 0 lines.
+- THE HEAD THE JUDGE RODE (bod217, term 2): 60bf1d02, no uncommitted file of src/ or assets-src/. The second run, 7:31:57 to 8:02:24 AM, exit 0 at each of its four steps (floor, cuts, 1,568 stills, judge). No third run was made.
+- MEASURED by that run (`assets-src/body-common/proof/outline-judge.json`, 394,104 B): 28 bodies, none under the gate 2.0 on the open floor; the lowest 2.29 (body-la1-gargoyle-hound-elite, computer, darkest patch); the lowest of a whole floor 2.14 (the Carrion Crow Swarm, computer). The Ironclad Captain reads baked, one edge frame in each of the four windows, lowest 2.80. The tougher Ogre-Knight 2.32. The Houndmaster 2.80.
+- UNDER THE GATE IN FRONT OF A SOLID: 11 pairs of body and window, the 9 the test named and 2 that came back: the Brigand Quarrelmaster on the upright phone 1.88 at (312, 1133) and on the sideways phone 1.95 at (1001, 444), each beside the small solid 5.
+- THE QUARRELMASTER'S TWO PAIRS STAND ON THE LIST AS OPEN (bod218: "the cause is not ruled away"; no picture mended). THE CAUSE IS UNKNOWN. MEASURED: his contour 1,212 px on the phones where the record of 16dba55d held 1,161 (computer 965 to 1,003, iPad 1,185 to 1,235); the nine other bodies of the big page moved by 24 px at most, the 18 others by none; his four frames (move-1, bow-1, the edge of each) have the same place, size and anchor in the packs of both trees; the record's hash of his edge frames is the same; `src/world/bodies/big/quarrelmaster.ts` did not move between the two trees. What moved: `big.ts` (16 lines added, 4 out), `layered.ts` (12, 2), `way.ts` (26, 3) of the giants' painter; `src/world/bodies/dev/dev.ts` (73, 12) and `still.mjs` (3, 1) of the judge's page.
+- THE ONE MEASURE THAT WOULD PART IT, NOT RUN: on this head's pack, the stills of that one body alone (`node src/world/bodies/dev/outline-still.mjs --judge --only`, l.32) once as it stands and once with each of `big.ts`, `layered.ts`, `way.ts` as of 16dba55d laid in the working tree and taken back, the contour read from each. COST, STATED: four rides of a chrome for one body, each alone, nothing committed; three files of another owner in my working tree for the length of a ride, so it needs the giants' painter's yes. MY PICK: he is asked first, since one line of his may part it with no ride.
+- COMMIT 2 holds: the judge's record; the Quarrelmaster's two rows of `tests/world/bodies/outline-judge.test.ts`; my one row of `tests/tools/skips.list.ts` (the row O3336 lacked); `tests/world/bodies/danger.test.ts`; the ledger of the baked edge and one clause of its maker (4 lines in, 1 out); this report.
+- `tests/world/bodies/danger.test.ts`, THE TURNED CLAUSE (bod217, term 4; the sheets' builder's find of 7:09 AM: l.115 red, no public/assets/la2/pack.json). OLD READING: every part that says the word, and every part of mine, is measured. NEW READING: the same, but a part named in "passed" of `pipeline/art/held.json` is left out, since no pack holds it; the names are read from that file alone, none is written into the test. ONE CAUGHT CHANGE, held by a clause of its own: a part that is not passed and lacks the word still fails.
+- THE LEDGER OF THE BAKED EDGE (bod218, find 2). Made whole it took the Captain's line and the tougher Crossbowman's and turned `tests/world/bodies/baked.test.ts` red (2 failed, 28 passed: l.274, l.297), since their two-layered side is owed. PICK: the record taken back; `assets-src/body-common/baked-proof.py` l.66 keeps the other parts' lines in a run for named parts; the maker run for the tougher Ogre-Knight alone (6,580,672 to 6,588,288 B). OWED TO THE HEAD OF THE NINTH, since bod193 and O1535: the Captain's line and the tougher Crossbowman's.
+- MEASURED on commit 2's tree, each ride alone, niced, under GIT_NO_LAZY_FETCH=1, `--fsModuleCache=false`: tsc 0 lines; `tests/world/bodies/outline-judge.test.ts` 25 passed; `tests/world/bodies/baked.test.ts` 30 passed; `tests/world/bodies/danger.test.ts` 7 passed; `tests/tools/skips.test.ts` 14 passed; `node tools/skips.mjs --check` exit 0, "skips: PASS: the kept list holds every one, and every row of it stands in the code"; `tests/engine-math.test.ts` and `tests/no-clock.test.ts` 2 files, 18 passed; `tests/world/bodies` whole, 8:20:59 to 8:24:53 AM: 143 files, 142 passed, 1 failed; 2,775 tests, 2,709 passed, 1 failed, 65 skipped.
+- THE ONE RED, OF THE JOIN, NOT CURED IN THIS COMMIT: `tests/world/bodies/boss-flash.test.ts` l.38 (alone again: 1 failed, 5 passed). The record `assets-src/body-common/proof/boss-flash.json` holds the hash of `src/world/bodies/big/index.ts`; the giants' tip in 9008c6fa added one name to one export line of it. Red on 9008c6fa as it stands. The cure is the record made anew by its two makers on a tree with no uncommitted file (l.40), so after this commit, as a commit of its own: asked of the lead 8:25 AM, my pick yes.
+- COMMIT 2: a59411dc3f58b682eed29226fe1f2d7d56724027, seven files.
+- COMMIT 3, THE BOSS-FLASH RECORD MADE ANEW (the lead's bod219 of 8:28 AM: "a THIRD commit on the same name: the boss-flash record made anew by its two makers on the clean tree of commit 2, nothing else in it"). MEASURED: `node src/world/bodies/dev/boss-flash.mjs` 8:29:45 to 8:48:02 AM, exit 0, on a59411dc with no uncommitted file; the stored ride `judged/la1-5-none-seed-20261202-phone-upright.json` PLAYED, not refused; `python3 assets-src/body-common/boss-flash-proof.py` exit 0; `tests/world/bodies/boss-flash.test.ts` alone 6 passed. The boss, his fight, its thickest second and every count of the flag are as in the record before (the Powder Badger, 754 hits, steps 13734 to 17381, 231 flagged steps of 3,648, white in 0 of 60 frames as built and in 6 as it stood). What moved is the picture under them, by a little: the whole shape's share 0.6506 to 0.6699; inside his shape as built the spread 0.151 to 0.204 became 0.143 to 0.191; the white of the knight's blow that crosses his box stands in 8 steps where it stood in 10 (at most 1.3 percent of it, was 1.6); the line of a white beside the flag left the legend (3 steps before, none now), so the sheet is 28 px shorter. WHY the picture moved is not separated by a measure (STATED: the giants' tip repaints the big bodies' lay).
+- THE SHEET of commit 3: `assets-src/body-common/proof/Dusk Knight - A boss when hit, the capped pulse as built with Flashing on, reduced and off, beside the whole white as it stood, each step of the thickest second of a fight, upright phone, main e6621f0f - 2410x2630.jpg` (2,896,507 B), looked at whole at half its size and at its foot at full size. The maker takes away the sheet the record named before (`boss-flash-proof.py` l.265 to l.267), so the sheet of main 57b00891 leaves with this commit. A fresh eye would fault what the sheet itself names (`kit/FAULTS.md`, flicker or pop, milder), nothing new.
+- A SLIP, mine: I named the maker to the prober with the words that the two sheets of before stay; the maker removes the one its record named. Said to him at the run's end, before the commit.
+- NOT RUN: the whole `npm test`; `npm run build`; `tests/ui/carry.test.ts`; `tests/ui/carried-blanks.test.ts`.
+- NOTHING OF THE GAME MOVES (bod217, term 5): no file under `src/` but the judge's page; no picture, no pack.
+- PICKS, mine: (1) the big page's baked parts are read from the pack, not from a list in the page; (2) the ledger's maker keeps what it was not asked to measure; (3) the Quarrelmaster's parting measure goes to his painter first.
+- RECORDS OWED FROM EARLIER THIS MORNING follow, each a head of its own over main e6621f0fdf6f2c4562263d43346b18fddb1ead77, tests alone, not in this head.
+- ROW O3343, `agent/world-bodies-o3343` = 30f3baf07343021027b926be8d9663fa659fea31 (red first 3b615a87c44c7afb3a9e3855915325c8e2c8dc81: MEASURED 2 failed, 5 passed). `tests/world/bodies/pinholes.test.ts`: a key whose picture is not laid turns the test red, it no longer passes on 0 keys. MEASURED on the cure: the file 7 passed; `tests/world/bodies` 129 files, 2,369 passed, 61 skipped; the quick two 18 passed; tsc 0 lines.
+- ROW O3353, `agent/world-bodies-o3353` = 2e01f6c83ee9d3346584d299bebb7d6ae800be25 (red first e385b0447fd3796e30a6c6ee844fe84467a7df7e: MEASURED 3 files, 8 failed, 40 passed). The listing tests say so and fail where they find nothing to look at. MEASURED on the cure: those files 48 passed; `tests/world/bodies` 129 files, 2,376 passed, 61 skipped; the quick two 18 passed; tsc 0 lines.
+- ROW O339: `tests/world/bodies/keys.test.ts` on plain main e6621f0f, alone, once, 6:32 AM: MEASURED 72 passed, 19 skipped of 91; every path it reads was laid (1,860 paths of 9 folders).
+- ROW O1955: the scan of main's judged rides for the Frost Phial, 5:59 to 6:01 AM, STATED (a probe, no test holds it): level 1 seed 20261202 and level 5 seed 20261203 hold no Phial; level 8 seed 20261205 holds one at tick 4261. PICK: the Phial's record is made anew with the ninth's head, not before.
+- The floor reader's four rows, answered to the keeper 5:47 AM: O171 built on main as far as it is mine (`tests/world/bodies/ice-phial.test.ts` l.54, l.110); O1098 built on the held line (38f009c7, 194ee775 under a43c9a234ce7c357227c40ae50c498275aadcebc), its sheet owed with the ninth; O1533 not begun, the folder is the giants' painter's now; O1535 built on main.
+- ROW O3356, the step down where the tougher Ogre-Knight's second wind-up key begins: PICK no fault, nothing built. Reason, read in `keys/index.json` at 6a8c9bec: the wind-up lowers key by key (376, 360, 358, 258 px), its first step (16 px) is under the idle's own first step (28 px). The keeper laid it at rev 311, waiting on the look sample.
+- ROW O3349, the flat patch beside the tougher Ogre-Knight's face in his first wind-up key: begun, local only (`bb-o3349`, the failing test 7d719412d38bcf5bc1fb0a43cc32e7a87ef1a835: MEASURED 2 failed, 1 passed). Set aside for this judge on the prober's word; its cure is not in this head.
+- SLIPS OF MINE since 2 AM, said as they are: row O3336 handed in without `node tools/skips.mjs --check` (the sheets' builder found the missing row, cured here); 5:08 AM a removal with a star took 19 tracked pictures of `proof/` (the prober's restore, 19 equal); 6:54 AM a count of lacking ids mailed wrong (2,284 where 620 was true: a list cut at a path's first space), set right 6:56 AM; three stamps typed without a clock read (2:26 AM, 5:38 AM, 7:13 AM), each set right; long tool prints three times; one mail call to a path that does not exist, not delivered; 8:08 AM a quote of the lead ("no cure") set on the wrong pair of rows, set right 8:09 AM; a draft of the Quarrelmaster's comment said his painter's files had not moved, which a read of the two trees showed false (four files of his folder moved), struck before it was laid.
+- API calls of mine counted since 2 AM: 27.
+- Disk 4397 MB free.
+
+## Dec 12, 2026, 5:25 AM MT, ROW O3336: THE TOUGHER OGRE-KNIGHT'S FIRST WIND-UP KEY AT HIS IDLE'S HEIGHT. Three commits over main e6621f0fdf6f2c4562263d43346b18fddb1ead77, local line bb-o3336, name at origin `agent/world-bodies-o3336` (my pick: a name of its own, bod213). Working minutes 12,701. Takes none (Ogre-Knight elite 6 made, 4 kept).
+
+- THE ROW: the keeper's O3336 of 3:40 AM; the lead's bod213 of 3:37 AM (terms a to e) and bod214 of 5:13 AM (YES to the eleventh path, `crest.json`).
+- THE FAULT: `assets-src/body-la1-ogre-knight/keys.json` l.75 names `windup-1` under `toHeightOf` `idle-1`. The tougher form's `keys/index.json` held `windup-1` 449 px high beside the idle's 488.
+- A SECOND FAULT, found on the stills 4:50 AM, never committed: the makers alone cut the head's layer of `windup-1` by the oval set on the old box (it took the pauldron, left the iron cap). Stopped, mailed, ruled.
+- COMMITS: 5773396053f9e051e5042efdf86c63613eabd29b (failing clause 1: MEASURED 1 failed, 79 passed, 19 skipped; tsc 0 lines); 20814898979e664209151af23a4b0573bd3f18b4 (failing clause 2: MEASURED 2 failed, 82 passed, 23 skipped; tsc 0 lines); the cure, this commit.
+- THE CURE, by the makers alone in the order `assets-src/body-la1-ogre-knight-elite/RECIPE.md` names (make.py, crest-height.py, make.py, bake.py --again): 11 paths, each named in the commit's words. MEASURED: box [318, 151, 450, 449] to [318, 112, 489, 488]; oval [574, 216, 50, 64, 0] to [596, 183, 54, 70, 0]. A second pass of all four: MEASURED 5:21 to 5:22 AM, the folder's 294 files by sha256 before and after: 0 moved.
+- MEASURED on the cure's tree, the committed pack, each ride alone, niced, under GIT_NO_LAZY_FETCH=1, `--fsModuleCache=false`: `tests/world/bodies/keys.test.ts` 1 file, 84 passed, 23 skipped (5:23 AM); `tests/world/bodies` whole 129 files, 128 passed, 1 failed; 2,444 tests: 2,377 passed, 2 failed, 65 skipped (5:25 AM; the same counts at 5:13 AM); the quick list (`tests/engine-math.test.ts`, `tests/no-clock.test.ts`) 2 files, 18 passed; tsc --noEmit exit 0, 0 lines at 20814898 (no .ts changed since).
+- IT STAYS RED, by the lead's term (c): `node pipeline/art/pack.mjs --check` exit 1, 5 faults (the 5 files of `windup-1` the pack reads), until the sheets' builder packs anew. The head rides in no round by itself and lands only under the sheets' head that packs it.
+- ALSO RED, 2 clauses: `tests/world/bodies/outline-judge.test.ts` l.224 and l.398 (`baked after the judge's run; run the judge again`). PICK, mine, by Rule 24 (1): the judge is not run again in this piece. Reason: its record `assets-src/body-common/proof/outline-judge.json` names its tree and holds all 28 bodies; it is a ride made anew at the landing (bod209), not a maker's file of this folder; the judge measures the idle's key alone, which the cure does not touch. STATED, my probe, no test: the floor stills of the computer's and the upright phone's window made 4:24 AM on main e6621f0f are not the pictures that record names by sha256; the iPad's and the sideways phone's files of Dec 11 are. UNKNOWN why.
+- NOT RUN: the whole `npm test`; `npm run build`; `tests/ui/carry.test.ts`; `tests/ui/carried-blanks.test.ts`.
+- THE SHEETS, main e6621f0f, land 1's painted floor, upright phone and computer, each stage's own trial pack (366 stills a stage): `assets-src/body-la1-ogre-knight-elite/proof/Dusk Knight - The tougher Ogre-Knight's first wind-up key at his idle's height, before and after, main e6621f0f - 1966x3938.jpg` (2,757,885 B); `... first wind-up key, the head's layer, the shield's corner and the crest, before and after, enlarged, main e6621f0f - 2068x2635.jpg` (1,429,138 B).
+- MEASURED on the flat stills, the body's height: upright phone idle 186 px, `windup-1` before 172, after 186, next key 182; computer 156, 144, 156, 153.
+- WHAT A FRESH EYE WOULD FAULT (kinds of `kit/FAULTS.md`, my look, no measure): flicker or pop, a step down of 4 px (upright phone) stays where key 2 begins; empty or unfinished area, from tick 9 to tick 15 of the tell a flat brown patch between the face and the shield's upper corner, before and after alike. The patch is for a row of its own: to the keeper at the hand-in. NOT LOOKED AT: iPad, sideways phone, the flash and frozen forms, the tell at speed.
+- THE FIRST TEN MINUTES, STATED by the plan, no ride: `game-plan/ENEMIES-behaviours.md` l.678 to l.684 and l.688: no slot of land 1's level 1 is C (the Ogre-Knight); C stands in level 2 slot 4 (`game-plan/BALANCE.md` l.315), levels 6 to 9 slot 5 (l.316), level 10 slot 1 (l.317).
+- PICKS, mine: (1) clause 2 and `crest.json` `setOn` (the box an oval stands on), held by the test; (2) the name `agent/world-bodies-o3336`; (3) the judge at the landing, above; (4) the enlarged rows of the first sheet on the darkest floor only, and the head on a sheet of its own (both on one sheet pass 3 MB); (5) the head's sheet's cut of a still (`windup-height-proof.py` `HEAD_CUT`, `HEAD_ZOOM`, `PAPER`: the sheet's layout, no number of the game).
+- SLIPS, mine: an `rm -f` with a star took 19 tracked pictures of `proof/` (5:08 AM; K1's one restore, 19 read equal to HEAD at 5:09 AM); a long print of `FLOOR-PAINTED.json` (4:11 AM); the first sheet's script stopped twice on limits of its own before it was mended.
+- API calls: 0. Disk 4,768 MB free.
+
+## Dec 12, 2026, 4:03 AM MT. Row O3229, the body test at the final cut size, MADE AGAIN OVER MAIN e6621f0f ALONE: RED BY INTENT. Working minutes 12,619
+
+THIS LINE STAYS RED UNTIL THE SHEETS' BUILDER PACKS ANEW, AND IT LANDS ONLY UNDER HIS HEAD (the lead's pr142 (5) and pr143 (3) of Dec 12, 2026). `node pipeline/art/pack.mjs --check` is red on it for the pack `la1`: its 8 lines name the 8 `part.json` of this line and nothing else. `tests/world/bodies/danger.test.ts` is red on it: 2 failed, 3 passed. It rides in no round and no join by itself.
+
+WHY AGAIN: the lead's bod213 of 3:37 AM MT: "THE NAME THE SHEETS BUILDER JOINS CARRIES THE ROW ALONE". The first making (local `bb-o3229-red`, 60882162) stood over 19 commits of the ninth's line that are not handed in. It is pushed to no name and stays where it is.
+
+What it holds, four commits over main e6621f0fdf6f2c4562263d43346b18fddb1ead77:
+- 26fcc74e0121585f8616f8a8b885b27ebfd41ef8: RED, `tests/world/bodies/danger.test.ts`, new. 4 failed, 1 passed.
+- 724abe7e85a3c52e035ac91507477535027bd4bb: the word `"dangerTest": true` in my 8 `part.json`; the quarrel's box on 39 rows of the elite Brigand Crossbowman; `assets-src/body-common/danger-word.py`; the last step of each elite's `make.py`; 23 paths. 2 failed, 3 passed.
+- e969b2f7abcecdca26d742acdfec302926eaa876: the sheet, `assets-src/body-la1-brigand-crossbowman-elite/proof/Dusk Knight - The elite Crossbowman's quarrel boxed on his keys, main e6621f0f - 2610x2418.jpg` (875,654 bytes).
+- this record.
+
+PICKS, each with its reason:
+- Over main e6621f0f and not over my pushed 21d7e3b3. Reason: no file of the row needs one of the 19 or of 21d7e3b3; over main the name carries the row alone.
+- Six paths are not taken from the first making: `part.json` and `RECIPE.md` of the Boar Raider elite, the Gargoyle Hound elite and the Siege Sapper. Reason: main holds older pictures of the three (those of 21d7e3b3 are not on main). The three `part.json` took the word from `danger-word.py` on main's own file, the three `RECIPE.md` their section by script on main's own text. The other 17 paths by `git restore --source=f19aef683b185732c8acfb1c4e371aabb85dfedf`.
+- The cure of a frame over the line is the packer's (`game-plan/GAME-PLAN-settings.md` l.124, point (c): at the final cut size). The sheets builder's yes, Dec 12, 2:08 AM MT; his form of the word and the box, 2:26 AM MT.
+- The elite Crossbowman's boxes are the maker's own record, `assets-src/body-la1-brigand-crossbowman-elite/keys/quarrel.json` (`keys.<name>.after.box`, written by the knight painter's `quarrel.py`, which my `make.py` runs on the folder). I measure no box of my own. Reason: the lead's pr143 (3), "a part that holds such a crimson carries its box, as the knight writes it for the quarrel".
+- Each elite's `make.py` ends by running `danger-word.py` on its own part. Reason: `make.py` writes `part.json` anew from the regular's, and pr143 (3) asks that each part's own maker, run again, keeps the word.
+- The box stands right behind `"file"` on a row. Reason: `bake.py --again` adds `"of"` to a row after it, so the file is the same bytes either way.
+- The elite Crossbowman's `marks.json` is committed as the maker writes it. It parts from main's file in order only: 233 rows equal as a set.
+
+MEASURED on the tree of 724abe7e (alone, niced, under `GIT_NO_LAZY_FETCH=1`, 3:50 to 4:02 AM MT):
+- Each part's own maker run again, sha256 of every file before and after. In the tree, `make.py` then `bake.py --again`: Boar Raider elite 264 of 264 files the same bytes; Gargoyle Hound elite 274 of 274; elite Brigand Crossbowman 289 of 289; Ogre-Knight elite 278 of 288. On a copy of main's folders without `proof/`, `derive.py` then `bake.py --again`: Boar Raider 121 of 121; Gargoyle Hound 122 of 122; Ogre-Knight 146 of 146; Siege Sapper 89 of 89.
+- The Ogre-Knight elite's ten (`keys.json`, `keys/index.json`, eight files of `windup-1`) are the keeper's row O3336 and not this row: put back to HEAD on the prober's line, read equal to HEAD's blobs 10 of 10. None is in this line.
+- `danger-word.py --check`: nothing would change.
+- `tests/world/bodies/danger.test.ts`: 1 file, 2 failed, 3 passed. What stands over the line on main's committed pack, by the test: Boar Raider 20 of 23 frames, the worst 0.706 percent (hit-1); Boar Raider elite 75 of 140, 1.393 (nohead-death-1); Ogre-Knight 3 of 27, 0.163 (idle-2); Ogre-Knight elite 17 of 140, 0.418 (head-hit-2); elite Brigand Crossbowman 45 of 140, 0.404 (hit-1), a count that holds the quarrel itself since the committed pack carries no box. The Gargoyle Hound, his elite and the Siege Sapper: none.
+- `tests/world/bodies` whole on the committed pack: 130 files, 1 failed; 2 failed, 2,370 passed, 61 skipped.
+- `tests/engine-math.test.ts`, `tests/no-clock.test.ts`: 2 files, 18 passed.
+- `tsc --noEmit`: exit 0, 0 lines, at 26fcc74e; no `.ts` changed after it.
+- `node pipeline/art/pack.mjs --check`: exit 1, 49 lines, 8 of them the 8 `part.json`.
+- NOT RUN: the whole `npm test`, the build, `npm run art`. Nothing ridden on the trees of e969b2f7 and of this record (724abe7e and one picture, one `.md`).
+
+THE SHEET, what a fresh eye would fault (a tool's sheet on a flat ground, not what a player sees): on hit-2 the box holds a piece of the bow's limb beside the quarrel's head; on every boxed key the dark line round the head and a few pixels of the bow's tip lie in the box and go unmeasured; the shaft is not in the box. NOT LOOKED AT: the 18 `nohead-` rows one by one; the boxes at the game's size, which the packer makes.
+
+FOR THE SHEETS' BUILDER: the test is 26fcc74e's file (blob 988270e7, the same bytes as in the first making); the box rows are in `assets-src/body-la1-brigand-crossbowman-elite/part.json` at 724abe7e, 39 rows, files `baked/<key>.png` and `crest/nohead/<key>.png`.
+
+Takes: none. The road (the prober's lines): one fetch of 703 ids of main's tree, 3:45 AM MT, one pack of 154,506,355 bytes; `git switch -c bb-o3229-row`. API calls: 14 (the sizes of the 703).
+
+SLIPS: a mail stamped 3:47 AM beside a clock read of 3:46:12; two long prints of paths in my own tool output.
+
+OWED after it: the ninth's head (`agent/world-bodies-ninth-hold`, a hold, not handed in) changes `part.json` and `RECIPE.md` of the Boar Raider elite, the Gargoyle Hound elite and the Siege Sapper, and writes on top of this file: its join with this line will meet in those seven files; closing it is mine, by the makers.
+
+Disk 4,408 MB free at 4:03 AM.
+
 ## Dec 11, 2026, 6:54 AM MT, SCRATCH MERGE OF MAIN 567ee9a4 UNDER 8dc2e104, NEVER COMMITTED, NEVER PUSHED (the prober's yes of 6:44 AM, K1). Working minutes 11,350. Takes none.
 
 - HEADS: mine 8dc2e1042dcc107cc6f09e6afa3f65bc05b8d664; main 567ee9a466656a93f6da0c69238ac5473a6f54e5; base 2c91d46201ddb3b1a05c77c780a23c6c98a00921.

@@ -67,7 +67,7 @@ describe('A HIT\'S PULSE IS THE SETTING HitFlash_rgb (addendum 047), AND NO PAIN
       expect(hit.length, name(line)).toBeGreaterThan(0);
       for (const l of hit) {
         expect(l.tint, `${name(line)}, ${l.frame}`).toBe(PULSE);
-        expect(l.alpha, `${name(line)}, ${l.frame}`).toBe(hitCapped(line.form) ? HIT_LOOK.reducedAlpha : 1);
+        expect(l.alpha, `${name(line)}, ${l.frame}`).toBe(hitCapped(line.form) ? HIT_LOOK.reducedAlpha : HIT_LOOK.onAlpha);
       }
     }
   });

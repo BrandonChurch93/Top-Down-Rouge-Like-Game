@@ -84,6 +84,15 @@ describe('THE ICE\'S ALLOWANCE, MEASURED (the lead, Dec 4, 2026, 3:14 PM MT; ass
     }
   });
 
+  it('a lay\'s sums are its cases\': the patches hidden, the patches and the cases that hold, of every lay of the record ((b) asks a lay\'s sums alone)', () => {
+    for (const [name, lay] of Object.entries(M.lays)) {
+      const cases = Object.values(lay.cases);
+      expect(`${name} hidden ${cases.reduce((n, c) => n + c.hidden, 0)}`).toBe(`${name} hidden ${lay.hidden}`);
+      expect(`${name} patches ${cases.reduce((n, c) => n + c.patches, 0)}`).toBe(`${name} patches ${lay.patches}`);
+      expect(`${name} holds ${cases.filter((c) => c.holds).length}`).toBe(`${name} holds ${lay.holds}`);
+    }
+  });
+
   it('RED CONTROL: the same judge on the same pack fails where every body wears its cluster, and it is the row that hides what a lay with no cluster hides', () => {
     expect(M.lays['shown']!.hidden).toBeGreaterThan(M.lays['nocluster']!.hidden);
     expect(M.lays['shown']!.holds).toBe(0);

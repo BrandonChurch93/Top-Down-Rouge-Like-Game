@@ -1,6 +1,7 @@
 {
   "part": "body-la2-giant-barkskin-treant",
   "pack": "la2",
+  "dangerTest": true,
   "size": {
     "px": 385,
     "L": 1.85,

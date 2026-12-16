@@ -1,6 +1,7 @@
 {
   "part": "body-la7-giant-gloam-hound",
   "pack": "la7",
+  "dangerTest": true,
   "size": {
     "px": 541,
     "L": 1.85,

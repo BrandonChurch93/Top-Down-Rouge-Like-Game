@@ -1,0 +1,532 @@
+{
+ "made": "assets-src/body-la1-ogre-knight-elite/rim-gaps-proof.py --sheet",
+ "seed": 20261202,
+ "every": 3,
+ "zoom": 4,
+ "over": "e6621f0fdf6f2c4562263d43346b18fddb1ead77",
+ "source": {
+  "body-la1-ogre-knight-elite": {
+   "key": "windup-1",
+   "largestHolePx": 319.0,
+   "hole": [
+    412,
+    324,
+    433,
+    362
+   ],
+   "cutOfTheSource": [
+    308,
+    229,
+    536,
+    457
+   ]
+  },
+  "body-la1-boar-raider-elite": {
+   "key": "arrival-3",
+   "largestHolePx": 679.0,
+   "hole": [
+    277,
+    341,
+    306,
+    383
+   ],
+   "cutOfTheSource": [
+    165,
+    236,
+    417,
+    488
+   ]
+  },
+  "body-la1-gargoyle-hound-elite": {
+   "key": "windup-4",
+   "largestHolePx": 284.0,
+   "hole": [
+    474,
+    414,
+    522,
+    427
+   ],
+   "cutOfTheSource": [
+    354,
+    276,
+    642,
+    564
+   ]
+  },
+  "body-la1-brigand-crossbowman-elite": {
+   "key": "recovery-1",
+   "largestHolePx": 606.0,
+   "hole": [
+    501,
+    469,
+    533,
+    500
+   ],
+   "cutOfTheSource": [
+    421,
+    388,
+    613,
+    580
+   ]
+  }
+ },
+ "closed": {
+  "body-la1-ogre-knight-elite": {
+   "keys": 28,
+   "holes": 54,
+   "px": 8301,
+   "reachPx": 13.194,
+   "clearancePx": 7.283,
+   "narrowGapsLeft": 3160
+  },
+  "body-la1-boar-raider-elite": {
+   "keys": 19,
+   "holes": 53,
+   "px": 4992,
+   "reachPx": 11.833,
+   "clearancePx": 6.532,
+   "narrowGapsLeft": 2869
+  },
+  "body-la1-gargoyle-hound-elite": {
+   "keys": 23,
+   "holes": 79,
+   "px": 2349,
+   "reachPx": 15.25,
+   "clearancePx": 8.418,
+   "narrowGapsLeft": 2399
+  },
+  "body-la1-brigand-crossbowman-elite": {
+   "keys": 30,
+   "holes": 97,
+   "px": 9892,
+   "reachPx": 11.25,
+   "clearancePx": 6.21,
+   "narrowGapsLeft": 2633
+  }
+ },
+ "stages": {
+  "before": {
+   "stills": "out/work/bodies/helm-spikes/after",
+   "tree": "TREE: 7d719412d38bcf5bc1fb0a43cc32e7a87ef1a835, with 8 uncommitted file(s) of src/ or assets-src/",
+   "floors": {
+    "phoneUpright": {
+     "palest": {
+      "atPx": [
+       348,
+       0
+      ],
+      "sidePx": 349,
+      "luminance": 0.24899355126189252
+     },
+     "darkest": {
+      "atPx": [
+       609,
+       1566
+      ],
+      "sidePx": 349,
+      "luminance": 0.2061416306166437
+     }
+    },
+    "wide": {
+     "palest": {
+      "atPx": [
+       1296,
+       216
+      ],
+      "sidePx": 290,
+      "luminance": 0.25254739607208515
+     },
+     "darkest": {
+      "atPx": [
+       144,
+       0
+      ],
+      "sidePx": 290,
+      "luminance": 0.20246123331144827
+     }
+    }
+   }
+  },
+  "after": {
+   "stills": "out/work/bodies/rim-gaps/after",
+   "tree": "TREE: d42e1c4ba41c6092f7fb5f0c520700d0d05469d9, no uncommitted file of src/ or assets-src/",
+   "floors": {
+    "phoneUpright": {
+     "palest": {
+      "atPx": [
+       348,
+       0
+      ],
+      "sidePx": 349,
+      "luminance": 0.24899355126189252
+     },
+     "darkest": {
+      "atPx": [
+       609,
+       1566
+      ],
+      "sidePx": 349,
+      "luminance": 0.2061416306166437
+     }
+    },
+    "wide": {
+     "palest": {
+      "atPx": [
+       1296,
+       216
+      ],
+      "sidePx": 290,
+      "luminance": 0.25254739607208515
+     },
+     "darkest": {
+      "atPx": [
+       144,
+       0
+      ],
+      "sidePx": 290,
+      "luminance": 0.20246123331144827
+     }
+    }
+   }
+  }
+ },
+ "windows": {
+  "phoneUpright": {
+   "pxPerL": 128.5889229720473,
+   "zoom": 0.75,
+   "stills": [
+    "idle, key 1",
+    "tell 0, key 1",
+    "tell 3, key 1",
+    "tell 6, key 1",
+    "tell 9, key 1",
+    "tell 12, key 1",
+    "tell 15, key 1",
+    "tell 18, key 2"
+   ],
+   "cutAtTheHole": [
+    87,
+    66,
+    183,
+    162
+   ],
+   "largestDifferPx": 77,
+   "beforeAndAfterDiffer": [
+    {
+     "floor": "palest",
+     "still": "idle, key 1",
+     "first": false,
+     "differPx": 114,
+     "byMoreThanSeenPx": 28,
+     "mostOf255": 181
+    },
+    {
+     "floor": "palest",
+     "still": "tell 0, key 1",
+     "first": true,
+     "differPx": 191,
+     "byMoreThanSeenPx": 77,
+     "mostOf255": 195
+    },
+    {
+     "floor": "palest",
+     "still": "tell 3, key 1",
+     "first": false,
+     "differPx": 189,
+     "byMoreThanSeenPx": 78,
+     "mostOf255": 191
+    },
+    {
+     "floor": "palest",
+     "still": "tell 6, key 1",
+     "first": false,
+     "differPx": 187,
+     "byMoreThanSeenPx": 75,
+     "mostOf255": 191
+    },
+    {
+     "floor": "palest",
+     "still": "tell 9, key 1",
+     "first": false,
+     "differPx": 186,
+     "byMoreThanSeenPx": 77,
+     "mostOf255": 195
+    },
+    {
+     "floor": "palest",
+     "still": "tell 12, key 1",
+     "first": false,
+     "differPx": 192,
+     "byMoreThanSeenPx": 78,
+     "mostOf255": 194
+    },
+    {
+     "floor": "palest",
+     "still": "tell 15, key 1",
+     "first": false,
+     "differPx": 182,
+     "byMoreThanSeenPx": 77,
+     "mostOf255": 192
+    },
+    {
+     "floor": "palest",
+     "still": "tell 18, key 2",
+     "first": false,
+     "differPx": 316,
+     "byMoreThanSeenPx": 154,
+     "mostOf255": 195
+    },
+    {
+     "floor": "darkest",
+     "still": "idle, key 1",
+     "first": false,
+     "differPx": 114,
+     "byMoreThanSeenPx": 28,
+     "mostOf255": 181
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 0, key 1",
+     "first": true,
+     "differPx": 191,
+     "byMoreThanSeenPx": 77,
+     "mostOf255": 195
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 3, key 1",
+     "first": false,
+     "differPx": 189,
+     "byMoreThanSeenPx": 78,
+     "mostOf255": 191
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 6, key 1",
+     "first": false,
+     "differPx": 187,
+     "byMoreThanSeenPx": 75,
+     "mostOf255": 191
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 9, key 1",
+     "first": false,
+     "differPx": 186,
+     "byMoreThanSeenPx": 77,
+     "mostOf255": 195
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 12, key 1",
+     "first": false,
+     "differPx": 192,
+     "byMoreThanSeenPx": 78,
+     "mostOf255": 194
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 15, key 1",
+     "first": false,
+     "differPx": 182,
+     "byMoreThanSeenPx": 77,
+     "mostOf255": 192
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 18, key 2",
+     "first": false,
+     "differPx": 316,
+     "byMoreThanSeenPx": 154,
+     "mostOf255": 195
+    }
+   ]
+  },
+  "wide": {
+   "pxPerL": 106.66666666666667,
+   "zoom": 0.75,
+   "stills": [
+    "idle, key 1",
+    "tell 0, key 1",
+    "tell 3, key 1",
+    "tell 6, key 1",
+    "tell 9, key 1",
+    "tell 12, key 1",
+    "tell 15, key 1",
+    "tell 18, key 2"
+   ],
+   "cutAtTheHole": [
+    72,
+    56,
+    150,
+    134
+   ],
+   "largestDifferPx": 53,
+   "beforeAndAfterDiffer": [
+    {
+     "floor": "palest",
+     "still": "idle, key 1",
+     "first": false,
+     "differPx": 74,
+     "byMoreThanSeenPx": 20,
+     "mostOf255": 150
+    },
+    {
+     "floor": "palest",
+     "still": "tell 0, key 1",
+     "first": true,
+     "differPx": 129,
+     "byMoreThanSeenPx": 53,
+     "mostOf255": 197
+    },
+    {
+     "floor": "palest",
+     "still": "tell 3, key 1",
+     "first": false,
+     "differPx": 133,
+     "byMoreThanSeenPx": 52,
+     "mostOf255": 195
+    },
+    {
+     "floor": "palest",
+     "still": "tell 6, key 1",
+     "first": false,
+     "differPx": 127,
+     "byMoreThanSeenPx": 50,
+     "mostOf255": 197
+    },
+    {
+     "floor": "palest",
+     "still": "tell 9, key 1",
+     "first": false,
+     "differPx": 121,
+     "byMoreThanSeenPx": 51,
+     "mostOf255": 196
+    },
+    {
+     "floor": "palest",
+     "still": "tell 12, key 1",
+     "first": false,
+     "differPx": 128,
+     "byMoreThanSeenPx": 52,
+     "mostOf255": 196
+    },
+    {
+     "floor": "palest",
+     "still": "tell 15, key 1",
+     "first": false,
+     "differPx": 126,
+     "byMoreThanSeenPx": 54,
+     "mostOf255": 196
+    },
+    {
+     "floor": "palest",
+     "still": "tell 18, key 2",
+     "first": false,
+     "differPx": 216,
+     "byMoreThanSeenPx": 104,
+     "mostOf255": 193
+    },
+    {
+     "floor": "darkest",
+     "still": "idle, key 1",
+     "first": false,
+     "differPx": 75,
+     "byMoreThanSeenPx": 20,
+     "mostOf255": 150
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 0, key 1",
+     "first": true,
+     "differPx": 129,
+     "byMoreThanSeenPx": 53,
+     "mostOf255": 197
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 3, key 1",
+     "first": false,
+     "differPx": 133,
+     "byMoreThanSeenPx": 52,
+     "mostOf255": 195
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 6, key 1",
+     "first": false,
+     "differPx": 127,
+     "byMoreThanSeenPx": 50,
+     "mostOf255": 197
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 9, key 1",
+     "first": false,
+     "differPx": 121,
+     "byMoreThanSeenPx": 51,
+     "mostOf255": 196
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 12, key 1",
+     "first": false,
+     "differPx": 128,
+     "byMoreThanSeenPx": 52,
+     "mostOf255": 196
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 15, key 1",
+     "first": false,
+     "differPx": 126,
+     "byMoreThanSeenPx": 54,
+     "mostOf255": 196
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 18, key 2",
+     "first": false,
+     "differPx": 216,
+     "byMoreThanSeenPx": 104,
+     "mostOf255": 193
+    }
+   ]
+  }
+ },
+ "sheets": [
+  {
+   "file": "Dusk Knight - The dark edge closes a hole of a tougher body that the rim leaves no floor in, before and after, part 1 of 2, over e6621f0f - 2924x3887.jpg",
+   "bytes": 2760882,
+   "rows": [
+    "BEFORE, the source on the keys' canvas, no floor and NO RIM, each pixel 3 times: the key as the game lays it whole (baked/), cut at the largest hole the cure closes in it: the paper shows through the hole before, the dark edge fills it after",
+    "AFTER, the source on the keys' canvas, no floor and NO RIM, each pixel 3 times: the key as the game lays it whole (baked/), cut at the largest hole the cure closes in it: the paper shows through the hole before, the dark edge fills it after",
+    "BEFORE, the game's own stills, the palest place of the floor (upright phone), each pixel 4 times: the gap between his arm and his belly through the tell while its key 1 is drawn, a still every 3 ticks",
+    "AFTER, the game's own stills, the palest place of the floor (upright phone), each pixel 4 times: the gap between his arm and his belly through the tell while its key 1 is drawn, a still every 3 ticks"
+   ]
+  },
+  {
+   "file": "Dusk Knight - The dark edge closes a hole of a tougher body that the rim leaves no floor in, before and after, part 2 of 2, over e6621f0f - 2356x3770.jpg",
+   "bytes": 2680152,
+   "rows": [
+    "BEFORE, the game's own stills, the darkest place of the floor (upright phone), each pixel 4 times: the gap between his arm and his belly through the tell while its key 1 is drawn, a still every 3 ticks",
+    "AFTER, the game's own stills, the darkest place of the floor (upright phone), each pixel 4 times: the gap between his arm and his belly through the tell while its key 1 is drawn, a still every 3 ticks",
+    "BEFORE, the palest place of the floor, 100 percent (upright phone): the tell's stills while its key 1 is drawn",
+    "AFTER, the palest place of the floor, 100 percent (upright phone): the tell's stills while its key 1 is drawn",
+    "BEFORE, the darkest place of the floor, 100 percent (upright phone): the tell's stills while its key 1 is drawn",
+    "AFTER, the darkest place of the floor, 100 percent (upright phone): the tell's stills while its key 1 is drawn",
+    "BEFORE, the palest place of the floor, 100 percent (computer): the tell's stills while its key 1 is drawn",
+    "AFTER, the palest place of the floor, 100 percent (computer): the tell's stills while its key 1 is drawn",
+    "BEFORE, the darkest place of the floor, 100 percent (computer): the tell's stills while its key 1 is drawn",
+    "AFTER, the darkest place of the floor, 100 percent (computer): the tell's stills while its key 1 is drawn"
+   ]
+  }
+ ],
+ "eye": [
+  "WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md (the painter's word after a look at this sheet's two parts at their full size, cut in tiles of 1,200 px, pixel for pixel; Dec 12, 2026, 1:08 PM MT; no measure, no number given: the comparison sets do not exist):",
+  "(1) one thing reads as another: BEFORE, the rim's gold reads as a flat gold wedge of the body: it stands in the gap between his arm and his belly through the whole tell, on both places and in both windows at 100 percent. AFTER the wedge is dark on both places and in both windows. Whether the row is closed is a fresh reviewer's word, not the painter's (kit/FAULTS.md, Who closes).",
+  "(2) visible seam or edge, AFTER, seen enlarged and not at 100 percent: one small gold point stays at the upper tip of the closed gap, and faint olive points stand in the closed dark along its old contour. READ, NOT MEASURED: the tip is one of the plan's narrow gaps, left by BALANCE-feel.md l.214; the points are the dark edge's own soft pixels between half and whole solid, which rim-gaps.py counts as body and leaves at their own alpha, so the rim under them shows through. The source's AFTER row shows the same as a dotted line in each closed hole.",
+  "(3) empty or unfinished area, AFTER, the source: the tougher Brigand Crossbowman's bow is one dark fan between its limb, its stock and its string, and the tougher Gargoyle Hound's wing gap is closed dark. BEFORE the same places held small holes that the rim filled with gold. Neither is looked at in the game on this sheet.",
+  "NOT LOOKED AT: the three other tougher bodies in the game (their source alone is on the sheet); the iPad and the sideways phone; the idle, the strike, the recovery, the arrival, the hit and the death at the gap; the flash, the frozen and the dead forms (flash/ is not touched by the cure); the tell at speed (no film made); the plan's narrow gaps one by one."
+ ]
+}

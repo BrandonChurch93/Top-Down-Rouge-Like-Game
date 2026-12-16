@@ -1,0 +1,277 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The regular Battering Rammer, his Ram at play step by step on an own ride, the dev page's own pixels, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 2522x2622.jpg",
+ "bytes": 1930595,
+ "sha256": "709c00c5973d0180dee3a6e541c4467b7bfccf943fe1854bbe6db652e0a325fa",
+ "main": "main caf5e0f3",
+ "tree": "ca90b5ba40986051793d98fc792fa0d4c95d3096",
+ "notTheBuild": true,
+ "ride": "the sixth level of the first land, rider all, seed 20261202, the wide window, recorded by this seat on Dec 10",
+ "replay": {
+  "file": "out/work/giants/part/la1-6-all-seed-20261202-wide.json",
+  "sha256": "385bbdc074f45d938f4ec81c58e8895034964e8a4cdbd5ae08bfb607f64cadc8",
+  "steps": 43559,
+  "playedAgainEqual": true
+ },
+ "window": {
+  "name": "wide",
+  "width": 1920,
+  "height": 1080
+ },
+ "look": "enemy_la1_battering_rammer",
+ "play": {
+  "nth": 0,
+  "of": 68,
+  "enemy": 1537,
+  "form": "regular",
+  "tougher": true,
+  "card": "Ram, Telegraphed Charger",
+  "spans": "tell 24581 to 24634 (54), strike 24635 to 24671 (37), recover 24672 to 24715 (44)"
+ },
+ "pack": [
+  "common",
+  "la1",
+  "la2",
+  "la3",
+  "la4",
+  "la5",
+  "la7",
+  "la8",
+  "la6"
+ ],
+ "browser": "159.0.8154.6",
+ "again": "node src/world/bodies/big/dev/regular-steps.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --window wide --look enemy_la1_battering_rammer --nth 0 --every 1 --lead 18 --tail 18 --follow 360x300:180:210 --pack out/work/giants/la6/pack --out out/work/giants/regular-steps/p0f",
+ "every": {
+  "walk": 6,
+  "tell": 6,
+  "strike": 2,
+  "recover": 4
+ },
+ "close": [
+  "strike",
+  3
+ ],
+ "cutPx": [
+  100,
+  100,
+  130,
+  40
+ ],
+ "rows": [
+  {
+   "state": "walk in",
+   "steps": 18,
+   "every": 6,
+   "cells": [
+    {
+     "step": 24563,
+     "sha256": "bdd75b0e0ba0e9f7fbda7b227fe01a0eb5d37788f0d1df5b544f0398925bb892"
+    },
+    {
+     "step": 24569,
+     "sha256": "ac2f858aaab162d5f91cdbfa28db735eace541bd2393b9bd205b806b163b326c"
+    },
+    {
+     "step": 24575,
+     "sha256": "4eaf96ae57da831dfae0ace831efb82c75fb59a910a5527954de58b2123dfa60"
+    }
+   ]
+  },
+  {
+   "state": "tell",
+   "steps": 54,
+   "every": 6,
+   "cells": [
+    {
+     "step": 24581,
+     "sha256": "478a108a8c4f64b3b9f5a9e0eeaa577470b4046b541c5fd13db401ef5f8b7efb"
+    },
+    {
+     "step": 24587,
+     "sha256": "274c7ea90da4ef6fedfaf40e33446e062a4e43897aba0775cb9d7d30679724ef"
+    },
+    {
+     "step": 24593,
+     "sha256": "84e61c5e583622b48a863c884a8d870c2793078aa8dffa54cf92b36985d5e767"
+    },
+    {
+     "step": 24599,
+     "sha256": "2187c61667a3e85e588c876698a5c8aee4f9c565bcd15a600b02755d506680c8"
+    },
+    {
+     "step": 24605,
+     "sha256": "3059e9ebf96a900e87674948975893ff8a3e4b19d6fd8c1f23ede0297c369740"
+    },
+    {
+     "step": 24611,
+     "sha256": "757f3f366b69984822e313d2a0744d542834fae1885113480c5b42fe356f7eb7"
+    },
+    {
+     "step": 24617,
+     "sha256": "359ddceed28e9bdeef8b939597b425e64c034b05f38bcb880c1058391b4e864d"
+    },
+    {
+     "step": 24623,
+     "sha256": "c55fe24d43481ec53bf9b05b9332cc341b4b0a9472f3f1ea36a29bef221775b7"
+    },
+    {
+     "step": 24629,
+     "sha256": "ce0facf0608bc920b4bc76f8cca727b14218f11fbbc6442261bd03e7be5cb7cd"
+    }
+   ]
+  },
+  {
+   "state": "strike",
+   "steps": 37,
+   "every": 2,
+   "cells": [
+    {
+     "step": 24635,
+     "sha256": "d2f4da297d1efc5f649eb97011f1c05cd48f9267e47ef68301734e627e5ec9b8"
+    },
+    {
+     "step": 24637,
+     "sha256": "09d72aa78466d56f16e53833a80b98fbe33d2283c57e4520fd7077c803f5aa3b"
+    },
+    {
+     "step": 24639,
+     "sha256": "da77bd415eb3e0d15e243485fd92b8a3c0b24107cca2060191650ca9d7a48163"
+    },
+    {
+     "step": 24641,
+     "sha256": "f6a1500941040aa3b0f2e8ec7dbf0cfb4c7e034bfeb9e16bf2b71070d3fd3792"
+    },
+    {
+     "step": 24643,
+     "sha256": "93e58d24bb4a2757d2bef9d9d5e104baeaafd20eb7351c44e5caf2f3e1d44ad9"
+    },
+    {
+     "step": 24645,
+     "sha256": "e99271e9406c640d10617e577894105293b889b07e07983030d8ae7869c07954"
+    },
+    {
+     "step": 24647,
+     "sha256": "7e1eee2c63e4cfb0ab2a70560dc1ec53f5f2e2fa337a0aa51e14aa96f5934315"
+    },
+    {
+     "step": 24649,
+     "sha256": "f003b12ed1a19b9b7a0f0c0407bb54de192c3dab551d786a83f9011587e8b9e0"
+    },
+    {
+     "step": 24651,
+     "sha256": "ce8402a553e5bdf755d296eb84f2373b2fc5850d585d8445ae2364b62b238e1e"
+    },
+    {
+     "step": 24653,
+     "sha256": "6bd3e2d1474c6e27919a59314fecd6f8b87107bbf952ea7b7450c0e0bc9dd640"
+    },
+    {
+     "step": 24655,
+     "sha256": "fe5d911ba69d298893618e88fd618812827ba7c33b9ebd39b84a31127fab9b00"
+    },
+    {
+     "step": 24657,
+     "sha256": "7106362cb4bb3e749fff2ee68ac21b544d6e874fcbc469fec61202ea4a612eae"
+    },
+    {
+     "step": 24659,
+     "sha256": "1c75affa39bc516120733d3752246154ae6d1d7ced379a0cb88db6443f5ad5f0"
+    },
+    {
+     "step": 24661,
+     "sha256": "444c2990f88a3ee086e9eaedaec572d3a872ee426b99d8fdca022f636bcff050"
+    },
+    {
+     "step": 24663,
+     "sha256": "e54c00ebdcda375a4cbdef12ca6324dbad61ddeeee225ad4bf27d9ec2c8a0fb2"
+    },
+    {
+     "step": 24665,
+     "sha256": "d6bfecc6891ece63c87db5b77da575d36cf91004db430561b2458e71a7202eb6"
+    },
+    {
+     "step": 24667,
+     "sha256": "2769dfc51b3fbe0324fe5ef510d6484ab9df5fe5689675598de75da504c36176"
+    },
+    {
+     "step": 24669,
+     "sha256": "16b581244ca56630f71015bd03f6ea9c78a2e3126863f87cf0881bbfff1120e7"
+    },
+    {
+     "step": 24671,
+     "sha256": "d1ffbbb3f24c2a1c084c98119f8efb69f6ad4f63748b1ecec567e11461ab0310"
+    }
+   ]
+  },
+  {
+   "state": "recover",
+   "steps": 44,
+   "every": 4,
+   "cells": [
+    {
+     "step": 24672,
+     "sha256": "0ce6201e71cf5a0d80a02436e16ea8e9b45a9ad547fedcf2e3b2562e283620ef"
+    },
+    {
+     "step": 24676,
+     "sha256": "a2f28080ff3d3d2006841062092388ab34bbcf9d854e3d18adfa550d19c0e482"
+    },
+    {
+     "step": 24680,
+     "sha256": "809fc0aaba52345c08658e0e3571962c74dadcba18d9aeb6775ea9581a9e3b9e"
+    },
+    {
+     "step": 24684,
+     "sha256": "4271e3df37fee50cc6e1b7a54673dbfb629cf3177038337a7eaf3745cadea115"
+    },
+    {
+     "step": 24688,
+     "sha256": "d2e7490a21e194abe16fc8df5f314e4a34d0c68cf87b670bb87071c8f21c94c3"
+    },
+    {
+     "step": 24692,
+     "sha256": "5ae779ee429200e4a80640188eeed68321acffd08db2ea2185abaab30a07ec59"
+    },
+    {
+     "step": 24696,
+     "sha256": "29269673f5b170bf748ca8f94d048ccf3238c16b07c7befc22fc9719fc51f948"
+    },
+    {
+     "step": 24700,
+     "sha256": "8f29134a89cbd0df2338af112b3197f40fdc58dbb392a1e26444d1caca632301"
+    },
+    {
+     "step": 24704,
+     "sha256": "c3503fbf99dc353ece7b30db26ebabeeef4a2a2954c3811260191eb30ddd0ec8"
+    },
+    {
+     "step": 24708,
+     "sha256": "f177d430ee90176a6b997a1e5482597250e5f3f6b36d9a88576d52db0aaa3235"
+    },
+    {
+     "step": 24712,
+     "sha256": "bfe16db46384210e764f40206ab628b1aaeec25ff1c99a9ac9b8f9a42e091c5e"
+    }
+   ]
+  },
+  {
+   "state": "walk out",
+   "steps": 18,
+   "every": 6,
+   "cells": [
+    {
+     "step": 24716,
+     "sha256": "229565035d1d1b19d19a01000af201764c7018645618fe466a601162ecff3c36"
+    },
+    {
+     "step": 24722,
+     "sha256": "f4be701905e3a46d55f93872a2438d09e0e6c856f59349ceb0ce2ba80ab53d70"
+    },
+    {
+     "step": 24728,
+     "sha256": "dd13a8af849f8b5177263ee1753705bea4bc999a3e89181e68b67a90b831f899"
+    }
+   ]
+  }
+ ],
+ "seen": "he walks in, stands and folds low through his three tell keys, the ram's head along the lane, the last held to the charge; in the strike he goes along the lane through his three strike keys in turn (the kick off, the stretch with a leg trailing, the brake), each held while he slides over the ground, no step of the legs between: the card's own three frames, no run clip stands in the plan; then he skids with his arms out, hangs, comes up to his height and walks. No walk key shows from the tell's first step to the recovery's last. THIS BODY CAME IN ITS TOUGHER FORM AND WEARS THE PLAIN LOOK: no picture of the tougher Battering Rammer stands. His strike is the tougher's 37 steps where the painter's clip is 33, and the first key holds the longer for it."
+}

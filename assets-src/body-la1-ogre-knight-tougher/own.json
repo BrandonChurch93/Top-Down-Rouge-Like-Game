@@ -1,0 +1,30 @@
+{
+ "note": "What make-prompts.py and make.py read. `approved`: the tougher form's approved figure, cut off its approved sheet by make-prompts.py (passed-in/). `clips`: the name a take is asked under, and the regular's sheet it redraws figure for figure (the regular Ogre-Knight holds TWO sheets of the wind-up: `windup` its first and third keys, `windupmid` its second). `sheets`: the regular's sheet, and the take of this form that stands for it; a sheet enters here only when its take lies in original/. `heightWithin`: how far a key's paint may part from the regular's key in height. `floor`: the land's floor picture of the plan's second gate.",
+ "approved": {
+  "key": "EN7-3",
+  "cut": "passed-in/EN7-3-cut.png",
+  "sheet": "references/approved/Dusk Knight - Approved - EN7 - Stronger tier of Borderland Keep regulars 1 to 5 - 1672x941.png"
+ },
+ "clips": {
+  "move": "t3_move.png",
+  "idlehit": "t1_idlehit.png",
+  "arrival": "t1_arrival.png",
+  "windup": "t5_windup.png",
+  "windupmid": "t6_windup.png",
+  "strike": "t1_strike.png",
+  "recovery": "t1_recovery.png",
+  "death": "t1_death.png"
+ },
+ "sheets": {
+  "t3_move.png": "t2_move.png",
+  "t1_idlehit.png": "t3_idlehit.png",
+  "t1_arrival.png": "t1_arrival.png",
+  "t5_windup.png": "t1_windup.png",
+  "t6_windup.png": "t1_windupmid.png",
+  "t1_strike.png": "t1_strike.png",
+  "t1_recovery.png": "t1_recovery.png",
+  "t1_death.png": "t1_death.png"
+ },
+ "heightWithin": 0.05,
+ "floor": "references/approved/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png"
+}

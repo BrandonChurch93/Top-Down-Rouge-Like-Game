@@ -1,0 +1,378 @@
+{
+ "made_by": [
+  "make.py",
+  "assets-src/body-la1-camp-looter/cut-keys.py",
+  "assets-src/body-la1-camp-looter/derive.py",
+  "../body-common/bake.py"
+ ],
+ "files": {
+  "assets-src/body-la1-camp-looter-tougher/keys/arrival-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_arrival.png",
+   "sha256": "74cd6190c2253e5287a677fe13053d5e447cd16a68d7962a092b10312d9eff6b"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/arrival-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_arrival.png",
+   "sha256": "74cd6190c2253e5287a677fe13053d5e447cd16a68d7962a092b10312d9eff6b"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/arrival-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_arrival.png",
+   "sha256": "74cd6190c2253e5287a677fe13053d5e447cd16a68d7962a092b10312d9eff6b"
+  },
+  "assets-src/body-la1-camp-looter-tougher/keys/arrival-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_arrival.png",
+   "sha256": "74cd6190c2253e5287a677fe13053d5e447cd16a68d7962a092b10312d9eff6b"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/arrival-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_arrival.png",
+   "sha256": "74cd6190c2253e5287a677fe13053d5e447cd16a68d7962a092b10312d9eff6b"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/arrival-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_arrival.png",
+   "sha256": "74cd6190c2253e5287a677fe13053d5e447cd16a68d7962a092b10312d9eff6b"
+  },
+  "assets-src/body-la1-camp-looter-tougher/keys/arrival-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_arrival.png",
+   "sha256": "74cd6190c2253e5287a677fe13053d5e447cd16a68d7962a092b10312d9eff6b"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/arrival-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_arrival.png",
+   "sha256": "74cd6190c2253e5287a677fe13053d5e447cd16a68d7962a092b10312d9eff6b"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/arrival-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_arrival.png",
+   "sha256": "74cd6190c2253e5287a677fe13053d5e447cd16a68d7962a092b10312d9eff6b"
+  },
+  "assets-src/body-la1-camp-looter-tougher/keys/death-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t2_death.png",
+   "sha256": "66ef8c62d295b59f1738cde16275ad2abdaf43fa69f222e3100154fbce4f0a25"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/death-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t2_death.png",
+   "sha256": "66ef8c62d295b59f1738cde16275ad2abdaf43fa69f222e3100154fbce4f0a25"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/death-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t2_death.png",
+   "sha256": "66ef8c62d295b59f1738cde16275ad2abdaf43fa69f222e3100154fbce4f0a25"
+  },
+  "assets-src/body-la1-camp-looter-tougher/keys/death-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t2_death.png",
+   "sha256": "66ef8c62d295b59f1738cde16275ad2abdaf43fa69f222e3100154fbce4f0a25"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/death-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t2_death.png",
+   "sha256": "66ef8c62d295b59f1738cde16275ad2abdaf43fa69f222e3100154fbce4f0a25"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/death-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t2_death.png",
+   "sha256": "66ef8c62d295b59f1738cde16275ad2abdaf43fa69f222e3100154fbce4f0a25"
+  },
+  "assets-src/body-la1-camp-looter-tougher/keys/death-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t2_death.png",
+   "sha256": "66ef8c62d295b59f1738cde16275ad2abdaf43fa69f222e3100154fbce4f0a25"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/death-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t2_death.png",
+   "sha256": "66ef8c62d295b59f1738cde16275ad2abdaf43fa69f222e3100154fbce4f0a25"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/death-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t2_death.png",
+   "sha256": "66ef8c62d295b59f1738cde16275ad2abdaf43fa69f222e3100154fbce4f0a25"
+  },
+  "assets-src/body-la1-camp-looter-tougher/keys/hit-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_idlehit.png",
+   "sha256": "ff62b9af580729fca6ca20c846cce34ed0d823ecc57ba3bf8f24c9e1a0ca3d8c"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/hit-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_idlehit.png",
+   "sha256": "ff62b9af580729fca6ca20c846cce34ed0d823ecc57ba3bf8f24c9e1a0ca3d8c"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/hit-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_idlehit.png",
+   "sha256": "ff62b9af580729fca6ca20c846cce34ed0d823ecc57ba3bf8f24c9e1a0ca3d8c"
+  },
+  "assets-src/body-la1-camp-looter-tougher/keys/hit-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_idlehit.png",
+   "sha256": "ff62b9af580729fca6ca20c846cce34ed0d823ecc57ba3bf8f24c9e1a0ca3d8c"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/hit-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_idlehit.png",
+   "sha256": "ff62b9af580729fca6ca20c846cce34ed0d823ecc57ba3bf8f24c9e1a0ca3d8c"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/hit-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_idlehit.png",
+   "sha256": "ff62b9af580729fca6ca20c846cce34ed0d823ecc57ba3bf8f24c9e1a0ca3d8c"
+  },
+  "assets-src/body-la1-camp-looter-tougher/keys/idle-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_idlehit.png",
+   "sha256": "ff62b9af580729fca6ca20c846cce34ed0d823ecc57ba3bf8f24c9e1a0ca3d8c"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/idle-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_idlehit.png",
+   "sha256": "ff62b9af580729fca6ca20c846cce34ed0d823ecc57ba3bf8f24c9e1a0ca3d8c"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/idle-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_idlehit.png",
+   "sha256": "ff62b9af580729fca6ca20c846cce34ed0d823ecc57ba3bf8f24c9e1a0ca3d8c"
+  },
+  "assets-src/body-la1-camp-looter-tougher/keys/idle-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_idlehit.png",
+   "sha256": "ff62b9af580729fca6ca20c846cce34ed0d823ecc57ba3bf8f24c9e1a0ca3d8c"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/idle-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_idlehit.png",
+   "sha256": "ff62b9af580729fca6ca20c846cce34ed0d823ecc57ba3bf8f24c9e1a0ca3d8c"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/idle-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_idlehit.png",
+   "sha256": "ff62b9af580729fca6ca20c846cce34ed0d823ecc57ba3bf8f24c9e1a0ca3d8c"
+  },
+  "assets-src/body-la1-camp-looter-tougher/keys/move-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_move.png",
+   "sha256": "7933f4be63345d78e036c082949205bc6acd837bc1a3d5e31e59deec8af54558"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/move-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_move.png",
+   "sha256": "7933f4be63345d78e036c082949205bc6acd837bc1a3d5e31e59deec8af54558"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/move-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_move.png",
+   "sha256": "7933f4be63345d78e036c082949205bc6acd837bc1a3d5e31e59deec8af54558"
+  },
+  "assets-src/body-la1-camp-looter-tougher/keys/move-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_move.png",
+   "sha256": "7933f4be63345d78e036c082949205bc6acd837bc1a3d5e31e59deec8af54558"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/move-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_move.png",
+   "sha256": "7933f4be63345d78e036c082949205bc6acd837bc1a3d5e31e59deec8af54558"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/move-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_move.png",
+   "sha256": "7933f4be63345d78e036c082949205bc6acd837bc1a3d5e31e59deec8af54558"
+  },
+  "assets-src/body-la1-camp-looter-tougher/keys/move-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_move.png",
+   "sha256": "7933f4be63345d78e036c082949205bc6acd837bc1a3d5e31e59deec8af54558"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/move-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_move.png",
+   "sha256": "7933f4be63345d78e036c082949205bc6acd837bc1a3d5e31e59deec8af54558"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/move-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_move.png",
+   "sha256": "7933f4be63345d78e036c082949205bc6acd837bc1a3d5e31e59deec8af54558"
+  },
+  "assets-src/body-la1-camp-looter-tougher/keys/move-4.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_move.png",
+   "sha256": "7933f4be63345d78e036c082949205bc6acd837bc1a3d5e31e59deec8af54558"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/move-4.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_move.png",
+   "sha256": "7933f4be63345d78e036c082949205bc6acd837bc1a3d5e31e59deec8af54558"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/move-4.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_move.png",
+   "sha256": "7933f4be63345d78e036c082949205bc6acd837bc1a3d5e31e59deec8af54558"
+  },
+  "assets-src/body-la1-camp-looter-tougher/keys/recovery-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_recovery.png",
+   "sha256": "1cd5332f4d8397c346086928e363fe0ce4d12ab02c58e23d8137893d7d1b40c8"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/recovery-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_recovery.png",
+   "sha256": "1cd5332f4d8397c346086928e363fe0ce4d12ab02c58e23d8137893d7d1b40c8"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/recovery-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_recovery.png",
+   "sha256": "1cd5332f4d8397c346086928e363fe0ce4d12ab02c58e23d8137893d7d1b40c8"
+  },
+  "assets-src/body-la1-camp-looter-tougher/keys/recovery-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_recovery.png",
+   "sha256": "1cd5332f4d8397c346086928e363fe0ce4d12ab02c58e23d8137893d7d1b40c8"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/recovery-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_recovery.png",
+   "sha256": "1cd5332f4d8397c346086928e363fe0ce4d12ab02c58e23d8137893d7d1b40c8"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/recovery-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_recovery.png",
+   "sha256": "1cd5332f4d8397c346086928e363fe0ce4d12ab02c58e23d8137893d7d1b40c8"
+  },
+  "assets-src/body-la1-camp-looter-tougher/keys/recovery-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_recovery.png",
+   "sha256": "1cd5332f4d8397c346086928e363fe0ce4d12ab02c58e23d8137893d7d1b40c8"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/recovery-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_recovery.png",
+   "sha256": "1cd5332f4d8397c346086928e363fe0ce4d12ab02c58e23d8137893d7d1b40c8"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/recovery-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_recovery.png",
+   "sha256": "1cd5332f4d8397c346086928e363fe0ce4d12ab02c58e23d8137893d7d1b40c8"
+  },
+  "assets-src/body-la1-camp-looter-tougher/keys/strike-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_strike.png",
+   "sha256": "178ebe4e2ad62de380af5ea5289b78cd21003eba68893b3e4845862100279b11"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/strike-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_strike.png",
+   "sha256": "178ebe4e2ad62de380af5ea5289b78cd21003eba68893b3e4845862100279b11"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/strike-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_strike.png",
+   "sha256": "178ebe4e2ad62de380af5ea5289b78cd21003eba68893b3e4845862100279b11"
+  },
+  "assets-src/body-la1-camp-looter-tougher/keys/strike-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_strike.png",
+   "sha256": "178ebe4e2ad62de380af5ea5289b78cd21003eba68893b3e4845862100279b11"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/strike-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_strike.png",
+   "sha256": "178ebe4e2ad62de380af5ea5289b78cd21003eba68893b3e4845862100279b11"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/strike-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_strike.png",
+   "sha256": "178ebe4e2ad62de380af5ea5289b78cd21003eba68893b3e4845862100279b11"
+  },
+  "assets-src/body-la1-camp-looter-tougher/keys/strike-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_strike.png",
+   "sha256": "178ebe4e2ad62de380af5ea5289b78cd21003eba68893b3e4845862100279b11"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/strike-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_strike.png",
+   "sha256": "178ebe4e2ad62de380af5ea5289b78cd21003eba68893b3e4845862100279b11"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/strike-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_strike.png",
+   "sha256": "178ebe4e2ad62de380af5ea5289b78cd21003eba68893b3e4845862100279b11"
+  },
+  "assets-src/body-la1-camp-looter-tougher/keys/windup-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_windup.png",
+   "sha256": "ed648bd71bf0c50d7e3ee8299a6678de22e45823ce1f95a53d6366fb0212f20f"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/windup-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_windup.png",
+   "sha256": "ed648bd71bf0c50d7e3ee8299a6678de22e45823ce1f95a53d6366fb0212f20f"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/windup-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_windup.png",
+   "sha256": "ed648bd71bf0c50d7e3ee8299a6678de22e45823ce1f95a53d6366fb0212f20f"
+  },
+  "assets-src/body-la1-camp-looter-tougher/keys/windup-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_windup.png",
+   "sha256": "ed648bd71bf0c50d7e3ee8299a6678de22e45823ce1f95a53d6366fb0212f20f"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/windup-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_windup.png",
+   "sha256": "ed648bd71bf0c50d7e3ee8299a6678de22e45823ce1f95a53d6366fb0212f20f"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/windup-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_windup.png",
+   "sha256": "ed648bd71bf0c50d7e3ee8299a6678de22e45823ce1f95a53d6366fb0212f20f"
+  },
+  "assets-src/body-la1-camp-looter-tougher/keys/windup-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_windup.png",
+   "sha256": "ed648bd71bf0c50d7e3ee8299a6678de22e45823ce1f95a53d6366fb0212f20f"
+  },
+  "assets-src/body-la1-camp-looter-tougher/edge/windup-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_windup.png",
+   "sha256": "ed648bd71bf0c50d7e3ee8299a6678de22e45823ce1f95a53d6366fb0212f20f"
+  },
+  "assets-src/body-la1-camp-looter-tougher/flash/windup-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_windup.png",
+   "sha256": "ed648bd71bf0c50d7e3ee8299a6678de22e45823ce1f95a53d6366fb0212f20f"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/move-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_move.png",
+   "sha256": "7933f4be63345d78e036c082949205bc6acd837bc1a3d5e31e59deec8af54558"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/move-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_move.png",
+   "sha256": "7933f4be63345d78e036c082949205bc6acd837bc1a3d5e31e59deec8af54558"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/move-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_move.png",
+   "sha256": "7933f4be63345d78e036c082949205bc6acd837bc1a3d5e31e59deec8af54558"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/move-4.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_move.png",
+   "sha256": "7933f4be63345d78e036c082949205bc6acd837bc1a3d5e31e59deec8af54558"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/idle-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_idlehit.png",
+   "sha256": "ff62b9af580729fca6ca20c846cce34ed0d823ecc57ba3bf8f24c9e1a0ca3d8c"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/idle-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_idlehit.png",
+   "sha256": "ff62b9af580729fca6ca20c846cce34ed0d823ecc57ba3bf8f24c9e1a0ca3d8c"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/hit-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_idlehit.png",
+   "sha256": "ff62b9af580729fca6ca20c846cce34ed0d823ecc57ba3bf8f24c9e1a0ca3d8c"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/hit-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_idlehit.png",
+   "sha256": "ff62b9af580729fca6ca20c846cce34ed0d823ecc57ba3bf8f24c9e1a0ca3d8c"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/arrival-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_arrival.png",
+   "sha256": "74cd6190c2253e5287a677fe13053d5e447cd16a68d7962a092b10312d9eff6b"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/arrival-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_arrival.png",
+   "sha256": "74cd6190c2253e5287a677fe13053d5e447cd16a68d7962a092b10312d9eff6b"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/arrival-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_arrival.png",
+   "sha256": "74cd6190c2253e5287a677fe13053d5e447cd16a68d7962a092b10312d9eff6b"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/windup-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_windup.png",
+   "sha256": "ed648bd71bf0c50d7e3ee8299a6678de22e45823ce1f95a53d6366fb0212f20f"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/windup-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_windup.png",
+   "sha256": "ed648bd71bf0c50d7e3ee8299a6678de22e45823ce1f95a53d6366fb0212f20f"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/windup-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_windup.png",
+   "sha256": "ed648bd71bf0c50d7e3ee8299a6678de22e45823ce1f95a53d6366fb0212f20f"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/strike-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_strike.png",
+   "sha256": "178ebe4e2ad62de380af5ea5289b78cd21003eba68893b3e4845862100279b11"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/strike-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_strike.png",
+   "sha256": "178ebe4e2ad62de380af5ea5289b78cd21003eba68893b3e4845862100279b11"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/strike-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_strike.png",
+   "sha256": "178ebe4e2ad62de380af5ea5289b78cd21003eba68893b3e4845862100279b11"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/recovery-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_recovery.png",
+   "sha256": "1cd5332f4d8397c346086928e363fe0ce4d12ab02c58e23d8137893d7d1b40c8"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/recovery-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_recovery.png",
+   "sha256": "1cd5332f4d8397c346086928e363fe0ce4d12ab02c58e23d8137893d7d1b40c8"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/recovery-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t1_recovery.png",
+   "sha256": "1cd5332f4d8397c346086928e363fe0ce4d12ab02c58e23d8137893d7d1b40c8"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/death-1.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t2_death.png",
+   "sha256": "66ef8c62d295b59f1738cde16275ad2abdaf43fa69f222e3100154fbce4f0a25"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/death-2.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t2_death.png",
+   "sha256": "66ef8c62d295b59f1738cde16275ad2abdaf43fa69f222e3100154fbce4f0a25"
+  },
+  "assets-src/body-la1-camp-looter-tougher/baked/death-3.png": {
+   "original": "assets-src/body-la1-camp-looter-tougher/original/t2_death.png",
+   "sha256": "66ef8c62d295b59f1738cde16275ad2abdaf43fa69f222e3100154fbce4f0a25"
+  }
+ }
+}

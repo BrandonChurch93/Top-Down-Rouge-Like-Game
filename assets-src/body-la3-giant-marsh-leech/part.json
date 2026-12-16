@@ -1,6 +1,7 @@
 {
   "part": "body-la3-giant-marsh-leech",
   "pack": "la3",
+  "dangerTest": true,
   "size": {
     "px": 492,
     "L": 1.85,

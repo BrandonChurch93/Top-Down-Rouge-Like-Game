@@ -1,6 +1,7 @@
 {
   "part": "body-la1-gargoyle-hound",
   "pack": "la1",
+  "dangerTest": true,
   "size": {
     "px": 549,
     "L": 0.7,
@@ -115,7 +116,7 @@
     {
       "name": "windup-1",
       "file": "baked/windup-1.png",
-      "from": "original/t2_windup.png",
+      "from": "original/t12_windup.png",
       "of": [
         "keys/windup-1.png",
         "edge/windup-1.png"
@@ -124,7 +125,7 @@
     {
       "name": "windup-2",
       "file": "baked/windup-2.png",
-      "from": "original/t2_windup.png",
+      "from": "original/t17_windup.png",
       "of": [
         "keys/windup-2.png",
         "edge/windup-2.png"
@@ -133,7 +134,7 @@
     {
       "name": "windup-3",
       "file": "baked/windup-3.png",
-      "from": "original/t2_windup.png",
+      "from": "original/t17_windup.png",
       "of": [
         "keys/windup-3.png",
         "edge/windup-3.png"

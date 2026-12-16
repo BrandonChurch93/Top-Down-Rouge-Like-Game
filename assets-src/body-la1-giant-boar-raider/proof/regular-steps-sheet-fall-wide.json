@@ -1,0 +1,429 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Giant Boar Raider's FALL, wide window, his Giant Hook and his fall at play step by step on a stored ride, the dev page's own pixels, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 1710x3645.jpg",
+ "bytes": 2327481,
+ "sha256": "013c6a6eb02faf6d4f8245eaadc52de123f2f83f24758b4bad2fd84ee185c099",
+ "main": "main caf5e0f3",
+ "tree": "a063786807d805f9a51dd716a258cab367e89979",
+ "notTheBuild": true,
+ "ride": "the first level of the first land, rider all, seed 0, the wide window: the stored ride replays/la1-1-all-seed-0.json",
+ "replay": {
+  "file": "replays/la1-1-all-seed-0.json",
+  "sha256": "fca3ef480c481440b3919b61277eb04eee603f49b2adc787ef276b88d48bbf2d",
+  "steps": 39357,
+  "playedAgainEqual": true
+ },
+ "window": {
+  "name": "wide",
+  "width": 1920,
+  "height": 1080
+ },
+ "look": "enemy_la1_giant_boar_raider",
+ "play": {
+  "nth": 3,
+  "of": 4,
+  "enemy": 1723,
+  "form": "giant",
+  "tougher": false,
+  "card": "Giant Hook, inherited giant Swarmer move",
+  "spans": "tell 19390 to 19443 (54), strike 19444 to 19449 (6), recover 19450 to 19479 (30)",
+  "shownFrozen": [],
+  "lastLivingStep": 19498,
+  "felledShown": [
+   "bleed",
+   "chill",
+   "slow"
+  ]
+ },
+ "pack": [
+  "common",
+  "la1",
+  "la4",
+  "la5",
+  "la7",
+  "la8"
+ ],
+ "browser": "159.0.8154.6",
+ "again": "node src/world/bodies/big/dev/regular-steps.mjs --replay replays/la1-1-all-seed-0.json --window wide --look enemy_la1_giant_boar_raider --nth 3 --every 1 --lead 0 --tail 19 --after 110 --follow 320x300:160:225 --pack out/work/giants/capb/pack --out out/work/giants/regular-steps/ogre-trial",
+ "every": {
+  "walk": 3,
+  "tell": 9,
+  "strike": 2,
+  "recover": 6,
+  "gone": 4
+ },
+ "close": [
+  "gone",
+  5
+ ],
+ "cutPx": [
+  80,
+  80,
+  185,
+  40
+ ],
+ "rows": [
+  {
+   "state": "tell",
+   "steps": 54,
+   "every": 9,
+   "cells": [
+    {
+     "step": 19390,
+     "sha256": "3f498369f2d95b65093586fcb252797e8446847d3d9262057e8015faf49fc147",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19399,
+     "sha256": "6f1b23c2196d374bfff2638219502b182bf1c256a32966948e9fc952022d7e07",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19408,
+     "sha256": "2d7011a62c29944156ea5b7713019155825ee7c824f16c560193e548bd5f445d",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19417,
+     "sha256": "31493413cba3f1def33ab1936716d3dcaabc4101635b6bb66e5cd8bb7e1591dd",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19426,
+     "sha256": "3fd196bba6aef7a58b826a92451a99a285e529740aed976e892b4d63ec2ff753",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19435,
+     "sha256": "18d392ab1c558215c08664c9f96c8bee5ab3b85a738369f747b6300542be80c1",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "strike",
+   "steps": 6,
+   "every": 2,
+   "cells": [
+    {
+     "step": 19444,
+     "sha256": "c6aac497fafaf7b35bc078a3d4e0b5f1039ef79ae0ce38b14224209dfc6939a6",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19446,
+     "sha256": "d79390f06d725c5df268a4aa32879a40705bd845672500ffc7ea4a336a39ae06",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19448,
+     "sha256": "75dfe6203e8343f7256201e62327775396212c903b58dd5ab04ebb474d7b6bff",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "recover",
+   "steps": 30,
+   "every": 6,
+   "cells": [
+    {
+     "step": 19450,
+     "sha256": "52f460b3de06f38f8c3a31927b21174127f80ffaef936c69e03112d9e84f01b6",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19456,
+     "sha256": "5f21793a60f79ef9d8836f17885d56ada4580a1af078c2a5110852bf0d601541",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19462,
+     "sha256": "877e812f7121503dcd44a9ba7a85532a0f80152035b551b28b77abdc55f95d87",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19468,
+     "sha256": "8ea84acc65669bfb531811b6510f0034406c7ab778bc4510a9776e8ce45e4219",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19474,
+     "sha256": "e0ade43db18ad9110c2360bb57bbb5102cc4cde2e807df8a26623da5043cf40c",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "walk out",
+   "steps": 19,
+   "every": 3,
+   "cells": [
+    {
+     "step": 19480,
+     "sha256": "c2a9ccbe19d289e305e5ccd9e87bfa0a019ab28f546078136e4ddcd1bc5508ba",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19483,
+     "sha256": "ee92446f731623a21d02942bf06e1a2f10dd81fe54ca15cd35e5f5aca0cb71b3",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19486,
+     "sha256": "c15cb6c72fb8475cade2e0c169ff4fcaf3290ac742641decc101c6bcc0462df3",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19489,
+     "sha256": "f3ed33bf6c752f2b2905266e24befc1061d36cfce0b9761633d50c6f4b162fe9",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19492,
+     "sha256": "60bee8292aa0766da0267f9fbcda03af4f80ade0ffa033052826051f0af5ef36",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19495,
+     "sha256": "24e3dda7f4cd0f7426324fe95dd45180f2dd4ede5791ea7bb8b4e20a53ccc2fd",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19498,
+     "sha256": "7ed7118ff7b12d171e3f6d8a46851b89fe34e181fab534489b8058cfcb85ee66",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "gone",
+   "steps": 110,
+   "every": 4,
+   "cells": [
+    {
+     "step": 19499,
+     "sha256": "e4c588e265852e5db1b106fef2613e92cf757e8544c22c7fd600215ab5a3e463"
+    },
+    {
+     "step": 19503,
+     "sha256": "e4c588e265852e5db1b106fef2613e92cf757e8544c22c7fd600215ab5a3e463"
+    },
+    {
+     "step": 19507,
+     "sha256": "e4c588e265852e5db1b106fef2613e92cf757e8544c22c7fd600215ab5a3e463"
+    },
+    {
+     "step": 19511,
+     "sha256": "e4c588e265852e5db1b106fef2613e92cf757e8544c22c7fd600215ab5a3e463"
+    },
+    {
+     "step": 19515,
+     "sha256": "e4c588e265852e5db1b106fef2613e92cf757e8544c22c7fd600215ab5a3e463"
+    },
+    {
+     "step": 19519,
+     "sha256": "e4c588e265852e5db1b106fef2613e92cf757e8544c22c7fd600215ab5a3e463"
+    },
+    {
+     "step": 19523,
+     "sha256": "b95fd6ac021ceb538157f4d17b72900c787f6d4ca7fd7ac4693fd8373f06fe01"
+    },
+    {
+     "step": 19527,
+     "sha256": "0c066d02ef09d52dfe478b44c332f612c159d1fb345ecd3459772bac467a39f5"
+    },
+    {
+     "step": 19531,
+     "sha256": "85c01450cb5db7759d29eb7810a3f10f67b36039f9f0ee64cc98773440ab79e3"
+    },
+    {
+     "step": 19535,
+     "sha256": "8afae53aa2b84ae4e8df0e9b39bc7192f38dea7f89423019c2a3646992499878"
+    },
+    {
+     "step": 19539,
+     "sha256": "87c968dc24a398bd62f05192365721ab1ad42c225dd7a8787ee328c27cb84974"
+    },
+    {
+     "step": 19543,
+     "sha256": "ecae24317940acfa3b202c1c8a85746b6b6bb9a9f2097102faf6ce28069bf820"
+    },
+    {
+     "step": 19547,
+     "sha256": "07599ba505ebb6bf4e5a003f082fd781215f6f1e5abd57cac8cee8c5d07240f0"
+    },
+    {
+     "step": 19551,
+     "sha256": "844264010a1a7248408b3af749e9c9e6f09ec955328a55df03ebca42c69a0729"
+    },
+    {
+     "step": 19555,
+     "sha256": "0cc17cf658bf94ea9865971186b87656c12d43ba84014df2fce22d67fc2412da"
+    },
+    {
+     "step": 19559,
+     "sha256": "9d1aeda916fbcc2e3d9e33498bbd129c582888404c2bd1c2aa47445e764a53db"
+    },
+    {
+     "step": 19563,
+     "sha256": "f2c59681c92d55967c79a84721265755e7cb8e7462e43257be3720544acd63bd"
+    },
+    {
+     "step": 19567,
+     "sha256": "efc95fb918a69812b3f6508b3dc4ba08e024da8ecc8cf7bbdb489ec6c676d86c"
+    },
+    {
+     "step": 19571,
+     "sha256": "b8072078398d972269b2eaf0e6505e5580d8b4ec19529d8b905a1708b6c73d2c"
+    },
+    {
+     "step": 19575,
+     "sha256": "c5083769f5b6131ec2b001e11841b665aef59f4a077f682ddfe97a50bc8b3d93"
+    },
+    {
+     "step": 19579,
+     "sha256": "13b220f08720b34d3eed20233f678d0a677db009c10fd1da3d6d619a2f66d606"
+    },
+    {
+     "step": 19583,
+     "sha256": "27a783dfaac5d8a4aefb6faa6771b09b7c89bd042851e5bce4b4da2f9c0dfb9d"
+    },
+    {
+     "step": 19587,
+     "sha256": "b84c7581b237c96167df826bfb234f211b4dc209f55de38b11ce088ede4c7b36"
+    },
+    {
+     "step": 19591,
+     "sha256": "ab218385aeae6f689aedadbd59bf2cc3f84b7cd5cc3b08a4031db6d308fc14e4"
+    },
+    {
+     "step": 19595,
+     "sha256": "748dad9b6125727248ea46196a52335bf91e408a4d85a8d1f3e7304097c27ad2"
+    },
+    {
+     "step": 19599,
+     "sha256": "a32e7907effc201be41c7380951899e1147e091a5b8a0d2985674e99a70f1c94"
+    },
+    {
+     "step": 19603,
+     "sha256": "0a891ab22c6d2c9798d1d2a5d7678249f94d66b3a7a75e9d9f899d888b28b347"
+    },
+    {
+     "step": 19607,
+     "sha256": "8bae161a0305d7296c855b55675bc887a8c252c0be3c27e718cb3d9d32bb9138"
+    }
+   ]
+  }
+ ],
+ "seen": "his last play of the Hook runs whole (tell, strike, recovery) and he walks on, chilled, slowed and bleeding; 19 steps later, at step 19498, the rules hold him for the last time. FROM THE VERY NEXT STEP THE GAME'S OWN CHOICE SCREEN COVERS THE WINDOW (its words Mutation, Fireball, Fire, New), in every picture from 19499 to 19519, 21 steps on this ride whose rider chooses at once; nothing of the fall is seen under it and none of it is lost: at 19520, the first picture after the screen, he still stands as he walked, a bright burst over his chest (it fades by about 19533), and his fall begins there. 19526 to 19540 he reels back, head up, the hook sunk low; 19541 to 19555 he is on his knees, the hook on the ground before him; from 19556 he lies face down on his shield; from about 19571 a dark spray rises from his back, from about 19576 he pales out, and by about 19583 nothing of him is left but the last specks of the spray. A chest stands at his feet from 19520 on, before he has fallen; his body is drawn over it and it stays when he is gone. The red wash with its dark edge and the pink arrow marks over the ground, the arrow, the lance and the bar that pass by him are the game's, of other bodies and of the knight. Each change of pose is one step from one key to the next; no step between is drawn.",
+ "closeSteps": [
+  19520,
+  19525,
+  19530,
+  19535,
+  19540,
+  19545,
+  19550,
+  19555,
+  19560,
+  19565,
+  19570,
+  19575,
+  19580,
+  19585
+ ],
+ "goneSteps": [
+  19499,
+  19608
+ ],
+ "felledShown": [
+  "bleed",
+  "chill",
+  "slow"
+ ],
+ "strikeIs": "HIS GIANT HOOK"
+}

@@ -105,6 +105,12 @@ describe('the packer lays a named part of the shared pack on sheets of its own',
   it('names a fault where the table names a part that is no part of the shared pack', () => {
     const wrong = buildAll({ src, format: 'png', shared: { 'fx-none': ['w_one'] } });
     expect(wrong.faults.join('\n')).toMatch(/fx-none.*no part of the shared pack/);
+    // a shared pack of ONE part is a shared pack: the table is asked of it as of any other
+    const one = sharedParts('one');
+    rmSync(join(one, 'fx-two'), { recursive: true, force: true });
+    const alone = buildAll({ src: one, format: 'png', shared: { 'fx-none': ['w_one'] } });
+    expect(alone.faults.join('\n')).toMatch(/fx-none.*no part of the shared pack/);
+    expect(buildAll({ src: one, format: 'png', shared: { 'fx-one': ['w_one'] } }).faults).toEqual([]);
   });
 });
 

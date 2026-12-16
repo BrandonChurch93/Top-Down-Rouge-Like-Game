@@ -1,0 +1,440 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Siege-Breaker Ogre, the first boss a player meets, his fight read on the game's stored ride, still by still, the dev page's own stills, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 2904x2643.jpg",
+ "bytes": 2629725,
+ "sha256": "2b9f0cb33febbf141dc70eab184d626cb88857769a6a36e75d6bdbb46dad2b01",
+ "main": "main caf5e0f3",
+ "tree": "1ee947435eca0fc9c28a84e07dd4d9ef220ec753",
+ "dirty": true,
+ "madeWith": {
+  "src/world/bodies/big/dev/fight-stills-sheet.py": "3323647cb957dd77c2901a766adcab392836b3d2ae6ce60e11ab53ff4ef0d1ec"
+ },
+ "notTheBuild": true,
+ "ride": "the game's own stored ride of the first level, every weapon (replays/la1-1-all-seed-0.json, read, not recorded)",
+ "replay": "replays/la1-1-all-seed-0.json",
+ "replaySha256": "fca3ef480c481440b3919b61277eb04eee603f49b2adc787ef276b88d48bbf2d",
+ "window": "wide",
+ "pxPerL": [
+  64.92,
+  65.34,
+  67.31,
+  70.46,
+  75.46
+ ],
+ "fight": 1,
+ "pack": "out/work/giants/la6/pack",
+ "browser": "159.0.8154.6",
+ "cutPx": {
+  "left": 150,
+  "right": 250,
+  "up": 240,
+  "down": 65
+ },
+ "rows": [
+  {
+   "words": "HE COMES IN: three stills of his entry",
+   "cells": [
+    {
+     "name": "enter@0",
+     "step": 38125,
+     "tick": 37216,
+     "word": "entry",
+     "pxPerL": 64.91815476190476,
+     "sha256": "2649ab3d80f9220226f549813bbd93817dda16ec39ae7479ac487f1f0839f42d",
+     "box": [
+      1191,
+      367,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"entry::0\" --nth 0 --pack kept --after 0"
+    },
+    {
+     "name": "enter@30",
+     "step": 38155,
+     "tick": 37246,
+     "word": "entry",
+     "pxPerL": 64.91815476190476,
+     "sha256": "a03997c963b945e8bf02d8c871f7a3d40f1e3f995a95ea73499743d723c26ee1",
+     "box": [
+      1161,
+      425,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"entry::0\" --nth 0 --pack kept --after 30"
+    },
+    {
+     "name": "enter@59",
+     "step": 38184,
+     "tick": 37275,
+     "word": "entry",
+     "pxPerL": 64.91815476190476,
+     "sha256": "cd61f44ba043cb5ceed20578254520d41faac5ab57f9ebd0ebeaa8cd8e8c187d",
+     "box": [
+      1161,
+      425,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"entry::0\" --nth 0 --pack kept --after 59"
+    }
+   ]
+  },
+  {
+   "words": "BREAKER CHARGE: its tell, three stills of the run, its recovery",
+   "cells": [
+    {
+     "name": "tellB1",
+     "step": 38231,
+     "tick": 37322,
+     "word": "tell charge",
+     "pxPerL": 64.91815476190476,
+     "sha256": "9becf7b1cc32cd6c9807d994368305b7cbb627eb6a3bdb00f633fd8af19051d5",
+     "box": [
+      1161,
+      425,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"tell:charge:0.6\" --nth 0 --pack kept"
+    },
+    {
+     "name": "strikeB1@10",
+     "step": 38273,
+     "tick": 37364,
+     "word": "strike charge",
+     "pxPerL": 64.91815476190476,
+     "sha256": "3cbf3463961776ac23206cc5f358f7c24bc58dbef261b90c940bbd160233c831",
+     "box": [
+      1065,
+      424,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"strike:charge:0\" --nth 0 --pack kept --after 10"
+    },
+    {
+     "name": "strikeB1@30",
+     "step": 38293,
+     "tick": 37384,
+     "word": "strike charge",
+     "pxPerL": 64.91815476190476,
+     "sha256": "610a99b1748d608714e772d3ba26b2a26158f6de1b2248bc3fefdd7036f9f213",
+     "box": [
+      892,
+      422,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"strike:charge:0\" --nth 0 --pack kept --after 30"
+    },
+    {
+     "name": "strikeB1@50",
+     "step": 38313,
+     "tick": 37404,
+     "word": "strike charge",
+     "pxPerL": 64.91815476190476,
+     "sha256": "c4f72f83f2b2ef48d33e5dd4d334d61fe5812c1a30412a36d8caa224b7c426b1",
+     "box": [
+      719,
+      421,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"strike:charge:0\" --nth 0 --pack kept --after 50"
+    },
+    {
+     "name": "recB1",
+     "step": 38335,
+     "tick": 37426,
+     "word": "recovery charge",
+     "pxPerL": 64.91815476190476,
+     "sha256": "7b77cfd4cf6734fe3dfddb474a289889a35bf2ea879a83c6f01ba8c6c6c58468",
+     "box": [
+      641,
+      420,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"recovery:charge:0.3\" --nth 0 --pack kept"
+    }
+   ]
+  },
+  {
+   "words": "OVERHEAD SMASH: its tell, its strike at the first tick and four and eight ticks on, its recovery; and WRONG FOOT, the opening he is tripped into",
+   "cells": [
+    {
+     "name": "tellB2",
+     "step": 38478,
+     "tick": 37569,
+     "word": "tell smash",
+     "pxPerL": 64.91815476190476,
+     "sha256": "00e2dfbbfed6a57873d990033605f61181076305c8ee7fc0cca8fbca04eb7625",
+     "box": [
+      737,
+      414,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"tell:smash:0.6\" --nth 0 --pack kept"
+    },
+    {
+     "name": "strikeB2@0",
+     "step": 38507,
+     "tick": 37598,
+     "word": "strike smash",
+     "pxPerL": 64.91815476190476,
+     "sha256": "39c29775c1f1fc11e21b8145ac1a8ff0763887e1dc1ad84e150d65e85e22fb02",
+     "box": [
+      737,
+      414,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"strike:smash:0\" --nth 0 --pack kept --after 0"
+    },
+    {
+     "name": "strikeB2@4",
+     "step": 38511,
+     "tick": 37602,
+     "word": "strike smash",
+     "pxPerL": 64.91815476190476,
+     "sha256": "a76a57b11c1bad0bdfef213ef68e02d303cf1c67db893698c7ea0c94875741ac",
+     "box": [
+      737,
+      414,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"strike:smash:0\" --nth 0 --pack kept --after 4"
+    },
+    {
+     "name": "strikeB2@8",
+     "step": 38515,
+     "tick": 37606,
+     "word": "strike smash",
+     "pxPerL": 64.91815476190476,
+     "sha256": "3d7fd7f70f711bf52fce5397d284c258c681bd3ddb7b98d3cd406eb64714d8b0",
+     "box": [
+      737,
+      414,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"strike:smash:0\" --nth 0 --pack kept --after 8"
+    },
+    {
+     "name": "recB2",
+     "step": 38537,
+     "tick": 37628,
+     "word": "recovery smash",
+     "pxPerL": 64.91815476190476,
+     "sha256": "2750be726cc1fc0c50681a921bb66cdb8cd7581cbb5ab7386b702d64ac231931",
+     "box": [
+      737,
+      414,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"recovery:smash:0.3\" --nth 0 --pack kept"
+    },
+    {
+     "name": "wrongFoot",
+     "step": 38683,
+     "tick": 37774,
+     "word": "earned smash",
+     "pxPerL": 64.91815476190476,
+     "sha256": "aca1ce5ea7ffb4afbc43268c76f7a0b103b08d02f178c2205e63f1426e5bfd68",
+     "box": [
+      808,
+      396,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"earned::0.5\" --nth 0 --pack kept"
+    }
+   ]
+  },
+  {
+   "words": "QUAKE STOMP: its tell, strike and recovery; and his OPENING",
+   "cells": [
+    {
+     "name": "tellB3",
+     "step": 38802,
+     "tick": 37893,
+     "word": "tell quake",
+     "pxPerL": 64.91815476190476,
+     "sha256": "a2e84f1118a0df90c46e0e297ca567e0e55e66981c93221c19bdd6fab4ba9659",
+     "box": [
+      808,
+      396,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"tell:quake:0.6\" --nth 0 --pack kept"
+    },
+    {
+     "name": "strikeB3",
+     "step": 38861,
+     "tick": 37952,
+     "word": "strike quake",
+     "pxPerL": 64.91815476190476,
+     "sha256": "9b527fd9102a826f28a4b97a0ff555c6e44fef6d37131d592f262f628f9f9ca5",
+     "box": [
+      808,
+      396,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"strike:quake:0.5\" --nth 0 --pack kept"
+    },
+    {
+     "name": "recB3",
+     "step": 38905,
+     "tick": 37996,
+     "word": "recovery quake",
+     "pxPerL": 64.91815476190476,
+     "sha256": "6c0ebb4449285998dd3c77e72937d670a0b74a47d9e99536b3f429b9a6ce3822",
+     "box": [
+      808,
+      396,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"recovery:quake:0.3\" --nth 0 --pack kept"
+    },
+    {
+     "name": "opening",
+     "step": 39021,
+     "tick": 38112,
+     "word": "opening quake",
+     "pxPerL": 64.91815476190476,
+     "sha256": "92182a4b6e53e06f19d4eb4804d9effb10aad1b4a5003a17f9caa0833fbdb968",
+     "box": [
+      808,
+      396,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"opening::0.5\" --nth 0 --pack kept"
+    }
+   ]
+  },
+  {
+   "words": "RUN INTO THE WALL AND KILLED IN THE STUN: stunned, the tick before the blow, the blow, his reel, his fall, the fade",
+   "cells": [
+    {
+     "name": "death@50",
+     "step": 39235,
+     "tick": 38326,
+     "word": "wallStun charge",
+     "pxPerL": 64.91815476190476,
+     "sha256": "7771dd6c7d25f02620c39defb29d9e59d521ed1e3a90ecd1f9a566ce32588d70",
+     "box": [
+      519,
+      253,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"wallStun::0\" --nth 0 --pack kept --after 50"
+    },
+    {
+     "name": "death@98",
+     "step": 39283,
+     "tick": 38374,
+     "word": "wallStun charge",
+     "pxPerL": 64.91815476190476,
+     "sha256": "5c8c31bb7a3d2396c864908a845997fd73f138ce734bd5640afd57a978dde48d",
+     "box": [
+      519,
+      253,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"wallStun::0\" --nth 0 --pack kept --after 98"
+    },
+    {
+     "name": "death@100",
+     "step": 39285,
+     "tick": 38376,
+     "word": "wallStun charge",
+     "pxPerL": 64.91815476190476,
+     "sha256": "026fd3715adebc49948a17d0840e6633c6084f49981a3f774dd613a08b446dad",
+     "box": [
+      519,
+      253,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"wallStun::0\" --nth 0 --pack kept --after 100"
+    },
+    {
+     "name": "death@110",
+     "step": 39295,
+     "tick": 38386,
+     "word": "wallStun charge",
+     "pxPerL": 65.34058988899308,
+     "sha256": "65181832e6abff8310b30d01cc165f144087db7c69b06ea989f87ee38e7324c0",
+     "box": [
+      521,
+      254,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"wallStun::0\" --nth 0 --pack kept --after 110"
+    },
+    {
+     "name": "death@125",
+     "step": 39310,
+     "tick": 38401,
+     "word": "wallStun charge",
+     "pxPerL": 67.31163475128731,
+     "sha256": "105b045112b625b7a826506ff2214e18b49b75a0af6f4e5ea855cedf50f222ec",
+     "box": [
+      533,
+      258,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"wallStun::0\" --nth 0 --pack kept --after 125"
+    },
+    {
+     "name": "death@140",
+     "step": 39325,
+     "tick": 38416,
+     "word": "wallStun charge",
+     "pxPerL": 70.45721406812517,
+     "sha256": "bba22fa5f92819df0b449db0dc03b5f3933e51ce24eaf4adf496783869377f8e",
+     "box": [
+      552,
+      265,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"wallStun::0\" --nth 0 --pack kept --after 140"
+    },
+    {
+     "name": "death@160",
+     "step": 39345,
+     "tick": 38436,
+     "word": "wallStun charge",
+     "pxPerL": 75.45522973687162,
+     "sha256": "e5d00ca5e565bb393c867e5495867832878e5ee548e7cdf2060f9845fe1a322e",
+     "box": [
+      582,
+      278,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 1 --moment \"wallStun::0\" --nth 0 --pack kept --after 160"
+    }
+   ]
+  }
+ ],
+ "close": [
+  "strikeB1@30",
+  "strikeB2@4",
+  "death@125"
+ ],
+ "seen": "No fault of the painted body: he comes in at the ring's wall with the club on his shoulder, charges down his lane, smashes, is tripped open, stomps, stands open, runs into the wall and, killed in the stun, reels, sits, falls and fades. He is pale where a weapon strikes him (the scene's flash). The word under the last row stays wallStun after his kill at step 39285: the level's last fight stays in the rules."
+}

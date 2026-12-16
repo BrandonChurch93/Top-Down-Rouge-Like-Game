@@ -61,8 +61,9 @@ const M = (existsSync(resolve(RECORD)) ? JSON.parse(readFileSync(resolve(RECORD)
 const WINDOWS = ['ipad', 'phoneSideways', 'phoneUpright', 'wide'];
 /** What each sheet's name says its two windows by. */
 const SHEETS = ['the computer and the upright phone', 'the iPad and the sideways phone'];
-/** A proof sheet is a JPEG of at most 3 MB a file (the lead's standing ruling on proof sheets). Not a number of the game. */
-const PROOF_SHEET_BYTES = 3 * 1024 * 1024;
+/** A proof sheet is a JPEG of at most its limit a file: the bytes are read by their name out of the sheets' own script (assets-src/body-common/sheet.py, LIMIT: "no proof over 3 MB"), as ring-zoom.test.ts reads them; no figure is typed here. Not a number of the game. */
+const LIMIT_LINE = /^LIMIT = ([\d_]+)\b/m.exec(readFileSync(resolve('assets-src/body-common/sheet.py'), 'utf8'));
+const PROOF_SHEET_BYTES = LIMIT_LINE === null ? NaN : Number(LIMIT_LINE[1]!.split('_').join(''));
 const FROM = settingNumber('tier2_from_level');
 const ALL = furtherPictures();
 /** The regulars a window's level showed with the word: measured. The others the window names (`notMet`) with the reason. */

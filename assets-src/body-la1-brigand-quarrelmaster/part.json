@@ -1,6 +1,7 @@
 {
   "part": "body-la1-brigand-quarrelmaster",
   "pack": "la1",
+  "dangerTest": true,
   "size": {
     "px": 512,
     "L": 1.85,
@@ -14,91 +15,349 @@
     {
       "name": "move-1",
       "file": "keys/move-1.png",
+      "dangerExclude": [
+        [
+          691,
+          622,
+          727,
+          649
+        ],
+        [
+          729,
+          634,
+          747,
+          656
+        ]
+      ],
       "from": "original/t1_bare_walk.png"
     },
     {
       "name": "move-2",
       "file": "keys/move-2.png",
+      "dangerExclude": [
+        [
+          696,
+          618,
+          732,
+          643
+        ],
+        [
+          736,
+          631,
+          753,
+          651
+        ]
+      ],
       "from": "original/t1_bare_walk.png"
     },
     {
       "name": "move-3",
       "file": "keys/move-3.png",
+      "dangerExclude": [
+        [
+          695,
+          625,
+          730,
+          651
+        ],
+        [
+          731,
+          643,
+          749,
+          660
+        ]
+      ],
       "from": "original/t1_bare_walk.png"
     },
     {
       "name": "move-4",
       "file": "keys/move-4.png",
+      "dangerExclude": [
+        [
+          690,
+          620,
+          709,
+          643
+        ],
+        [
+          710,
+          624,
+          726,
+          643
+        ],
+        [
+          730,
+          629,
+          748,
+          650
+        ]
+      ],
       "from": "original/t1_bare_walk.png"
     },
     {
       "name": "rest-1",
       "file": "keys/rest-1.png",
+      "dangerExclude": [
+        [
+          632,
+          620,
+          690,
+          655
+        ]
+      ],
       "from": "original/t1_bare_rest.png"
     },
     {
       "name": "rest-2",
       "file": "keys/rest-2.png",
+      "dangerExclude": [
+        [
+          648,
+          624,
+          685,
+          654
+        ],
+        [
+          686,
+          641,
+          705,
+          661
+        ]
+      ],
       "from": "original/t1_bare_rest.png"
     },
     {
       "name": "rest-3",
       "file": "keys/rest-3.png",
+      "dangerExclude": [
+        [
+          648,
+          615,
+          704,
+          652
+        ]
+      ],
       "from": "original/t1_bare_rest.png"
     },
     {
       "name": "flinch-1",
       "file": "keys/flinch-1.png",
+      "dangerExclude": [
+        [
+          650,
+          618,
+          685,
+          643
+        ],
+        [
+          687,
+          635,
+          705,
+          654
+        ]
+      ],
       "from": "original/t1_bare_rest.png"
     },
     {
       "name": "entry-1",
       "file": "keys/entry-1.png",
+      "dangerExclude": [
+        [
+          759,
+          522,
+          794,
+          546
+        ],
+        [
+          795,
+          533,
+          814,
+          554
+        ]
+      ],
       "from": "original/t1_bare_entry.png"
     },
     {
       "name": "entry-2",
       "file": "keys/entry-2.png",
+      "dangerExclude": [
+        [
+          619,
+          658,
+          654,
+          682
+        ],
+        [
+          655,
+          679,
+          675,
+          697
+        ]
+      ],
       "from": "original/t1_bare_entry.png"
     },
     {
       "name": "entry-3",
       "file": "keys/entry-3.png",
+      "dangerExclude": [
+        [
+          640,
+          678,
+          651,
+          689
+        ],
+        [
+          650,
+          642,
+          685,
+          668
+        ],
+        [
+          686,
+          659,
+          704,
+          677
+        ]
+      ],
       "from": "original/t1_bare_entry.png"
     },
     {
       "name": "death-1",
       "file": "keys/death-1.png",
+      "dangerExclude": [
+        [
+          649,
+          617,
+          685,
+          642
+        ],
+        [
+          687,
+          625,
+          702,
+          644
+        ]
+      ],
       "from": "original/t1_death.png"
     },
     {
       "name": "death-2",
       "file": "keys/death-2.png",
+      "dangerExclude": [
+        [
+          587,
+          694,
+          601,
+          710
+        ],
+        [
+          605,
+          700,
+          619,
+          716
+        ]
+      ],
       "from": "original/t1_death.png"
     },
     {
       "name": "death-3",
       "file": "keys/death-3.png",
+      "dangerExclude": [
+        [
+          664,
+          757,
+          701,
+          796
+        ]
+      ],
       "from": "original/t1_death.png"
     },
     {
       "name": "open-1",
       "file": "keys/open-1.png",
+      "dangerExclude": [
+        [
+          608,
+          683,
+          639,
+          705
+        ],
+        [
+          643,
+          696,
+          659,
+          713
+        ]
+      ],
       "from": "original/t1_open.png"
     },
     {
       "name": "open-2",
       "file": "keys/open-2.png",
+      "dangerExclude": [
+        [
+          589,
+          725,
+          602,
+          734
+        ],
+        [
+          596,
+          688,
+          628,
+          712
+        ],
+        [
+          631,
+          705,
+          648,
+          719
+        ]
+      ],
       "from": "original/t1_open.png"
     },
     {
       "name": "brace-1",
       "file": "layers/body.png",
+      "dangerExclude": [
+        [
+          635,
+          618,
+          688,
+          654
+        ]
+      ],
       "from": "original/t1_body.png"
     },
     {
       "name": "bow-1",
       "file": "layers/bow.png",
+      "dangerExclude": [
+        [
+          821,
+          463,
+          833,
+          472
+        ],
+        [
+          834,
+          491,
+          845,
+          499
+        ],
+        [
+          843,
+          516,
+          854,
+          524
+        ],
+        [
+          848,
+          541,
+          859,
+          549
+        ]
+      ],
       "from": "original/t1_arms.png",
       "anchor": [
         630.8,
@@ -108,6 +367,32 @@
     {
       "name": "bow-2",
       "file": "layers/bow-2.png",
+      "dangerExclude": [
+        [
+          821,
+          463,
+          833,
+          472
+        ],
+        [
+          834,
+          491,
+          845,
+          499
+        ],
+        [
+          843,
+          516,
+          854,
+          524
+        ],
+        [
+          848,
+          541,
+          859,
+          549
+        ]
+      ],
       "from": "original/t1_arms.png",
       "anchor": [
         630.8,
@@ -117,6 +402,32 @@
     {
       "name": "bow-3",
       "file": "layers/bow-3.png",
+      "dangerExclude": [
+        [
+          821,
+          463,
+          833,
+          472
+        ],
+        [
+          834,
+          491,
+          845,
+          499
+        ],
+        [
+          843,
+          516,
+          854,
+          524
+        ],
+        [
+          848,
+          541,
+          859,
+          549
+        ]
+      ],
       "from": "original/t1_arms.png",
       "anchor": [
         630.8,
@@ -126,6 +437,32 @@
     {
       "name": "bow-4",
       "file": "layers/bow-4.png",
+      "dangerExclude": [
+        [
+          821,
+          463,
+          833,
+          472
+        ],
+        [
+          834,
+          491,
+          845,
+          499
+        ],
+        [
+          843,
+          516,
+          854,
+          524
+        ],
+        [
+          848,
+          541,
+          859,
+          549
+        ]
+      ],
       "from": "original/t1_arms.png",
       "anchor": [
         630.8,

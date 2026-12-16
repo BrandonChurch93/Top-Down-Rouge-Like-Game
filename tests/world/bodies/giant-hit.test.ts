@@ -18,8 +18,9 @@ const M = JSON.parse(readFileSync(resolve(PROOF, 'giant-hit.json'), 'utf8')) as 
   tree: string; colours: Record<string, string>; capped: { rgb: number; alpha: number; ticks: number }; blownFromL: number; seenOver: number; bodyPx: number;
   floors: Record<string, Floor>; sheet: { file: string; bytes: number };
 };
-/** The lead's rule of Dec 3, 2026, 1:03 AM MT for a proof sheet: at most 3 MB a file. A number of the kit, not of the game. */
-const SHEET_LIMIT = 3_000_000;
+/** The proof sheets' limit in bytes, read by its name out of the sheets' own script (assets-src/body-common/sheet.py, LIMIT: "no proof over 3 MB", the lead's rule), as ring-zoom.test.ts reads it. A number of the kit, not of the game. */
+const LIMIT_LINE = /^LIMIT = ([\d_]+)\b/m.exec(readFileSync(resolve('assets-src/body-common/sheet.py'), 'utf8'));
+const SHEET_LIMIT = LIMIT_LINE === null ? NaN : Number(LIMIT_LINE[1]!.split('_').join(''));
 const PULSE = settingWord('HitFlash_rgb');
 
 describe('THE GIANT AT A HIT, BEFORE AND AFTER THE WIRING: THE SHEET\'S MEASURE (assets-src/body-common/proof/giant-hit.json)', () => {

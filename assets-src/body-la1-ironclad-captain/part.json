@@ -1,6 +1,7 @@
 {
   "part": "body-la1-ironclad-captain",
   "pack": "la1",
+  "dangerTest": true,
   "size": {
     "px": 374,
     "L": 1.35,
@@ -10,426 +11,385 @@
     500,
     680
   ],
+  "edge": "baked",
   "frames": [
     {
       "name": "move-1",
-      "file": "keys/move-1.png",
-      "from": "original/t2_move.png"
+      "file": "baked/move-1.png",
+      "from": "original/t2_move.png",
+      "of": [
+        "keys/move-1.png",
+        "edge/move-1.png"
+      ]
     },
     {
       "name": "move-2",
-      "file": "keys/move-2.png",
-      "from": "original/t2_move.png"
+      "file": "baked/move-2.png",
+      "from": "original/t2_move.png",
+      "of": [
+        "keys/move-2.png",
+        "edge/move-2.png"
+      ]
     },
     {
       "name": "move-3",
-      "file": "keys/move-3.png",
-      "from": "original/t2_move.png"
+      "file": "baked/move-3.png",
+      "from": "original/t2_move.png",
+      "of": [
+        "keys/move-3.png",
+        "edge/move-3.png"
+      ]
     },
     {
       "name": "move-4",
-      "file": "keys/move-4.png",
-      "from": "original/t2_move.png"
+      "file": "baked/move-4.png",
+      "from": "original/t2_move.png",
+      "of": [
+        "keys/move-4.png",
+        "edge/move-4.png"
+      ]
     },
     {
       "name": "move-5",
-      "file": "keys/move-5.png",
-      "from": "original/t2_move.png"
+      "file": "baked/move-5.png",
+      "from": "original/t2_move.png",
+      "of": [
+        "keys/move-5.png",
+        "edge/move-5.png"
+      ]
     },
     {
       "name": "move-6",
-      "file": "keys/move-6.png",
-      "from": "original/t2_move.png"
+      "file": "baked/move-6.png",
+      "from": "original/t2_move.png",
+      "of": [
+        "keys/move-6.png",
+        "edge/move-6.png"
+      ]
     },
     {
       "name": "idle-1",
-      "file": "keys/idle-1.png",
-      "from": "original/t2_idle.png"
+      "file": "baked/idle-1.png",
+      "from": "original/t2_idle.png",
+      "of": [
+        "keys/idle-1.png",
+        "edge/idle-1.png"
+      ]
     },
     {
       "name": "idle-2",
-      "file": "keys/idle-2.png",
-      "from": "original/t2_idle.png"
+      "file": "baked/idle-2.png",
+      "from": "original/t2_idle.png",
+      "of": [
+        "keys/idle-2.png",
+        "edge/idle-2.png"
+      ]
     },
     {
       "name": "idle-3",
-      "file": "keys/idle-3.png",
-      "from": "original/t2_idle.png"
+      "file": "baked/idle-3.png",
+      "from": "original/t2_idle.png",
+      "of": [
+        "keys/idle-3.png",
+        "edge/idle-3.png"
+      ]
     },
     {
       "name": "arrival-1",
-      "file": "keys/arrival-1.png",
-      "from": "original/t1_arrival.png"
+      "file": "baked/arrival-1.png",
+      "from": "original/t1_arrival.png",
+      "of": [
+        "keys/arrival-1.png",
+        "edge/arrival-1.png"
+      ]
     },
     {
       "name": "arrival-2",
-      "file": "keys/arrival-2.png",
-      "from": "original/t1_arrival.png"
+      "file": "baked/arrival-2.png",
+      "from": "original/t1_arrival.png",
+      "of": [
+        "keys/arrival-2.png",
+        "edge/arrival-2.png"
+      ]
     },
     {
       "name": "arrival-3",
-      "file": "keys/arrival-3.png",
-      "from": "original/t1_arrival.png"
+      "file": "baked/arrival-3.png",
+      "from": "original/t1_arrival.png",
+      "of": [
+        "keys/arrival-3.png",
+        "edge/arrival-3.png"
+      ]
     },
     {
       "name": "arrival-4",
-      "file": "keys/arrival-4.png",
-      "from": "original/t1_arrival.png"
+      "file": "baked/arrival-4.png",
+      "from": "original/t1_arrival.png",
+      "of": [
+        "keys/arrival-4.png",
+        "edge/arrival-4.png"
+      ]
     },
     {
       "name": "rally-tell-1",
-      "file": "keys/rally-tell-1.png",
-      "from": "original/t1_rallytell.png"
+      "file": "baked/rally-tell-1.png",
+      "from": "original/t1_rallytell.png",
+      "of": [
+        "keys/rally-tell-1.png",
+        "edge/rally-tell-1.png"
+      ]
     },
     {
       "name": "rally-tell-2",
-      "file": "keys/rally-tell-2.png",
-      "from": "original/t1_rallytell.png"
+      "file": "baked/rally-tell-2.png",
+      "from": "original/t1_rallytell.png",
+      "of": [
+        "keys/rally-tell-2.png",
+        "edge/rally-tell-2.png"
+      ]
     },
     {
       "name": "rally-tell-3",
-      "file": "keys/rally-tell-3.png",
-      "from": "original/t1_rallytell.png"
+      "file": "baked/rally-tell-3.png",
+      "from": "original/t1_rallytell.png",
+      "of": [
+        "keys/rally-tell-3.png",
+        "edge/rally-tell-3.png"
+      ]
     },
     {
       "name": "rally-tell-4",
-      "file": "keys/rally-tell-4.png",
-      "from": "original/t1_rallytell.png"
+      "file": "baked/rally-tell-4.png",
+      "from": "original/t1_rallytell.png",
+      "of": [
+        "keys/rally-tell-4.png",
+        "edge/rally-tell-4.png"
+      ]
     },
     {
       "name": "rally-strike-1",
-      "file": "keys/rally-strike-1.png",
-      "from": "original/t3_rallystrike.png"
+      "file": "baked/rally-strike-1.png",
+      "from": "original/t3_rallystrike.png",
+      "of": [
+        "keys/rally-strike-1.png",
+        "edge/rally-strike-1.png"
+      ]
     },
     {
       "name": "rally-strike-2",
-      "file": "keys/rally-strike-2.png",
-      "from": "original/t3_rallystrike.png"
+      "file": "baked/rally-strike-2.png",
+      "from": "original/t3_rallystrike.png",
+      "of": [
+        "keys/rally-strike-2.png",
+        "edge/rally-strike-2.png"
+      ]
     },
     {
       "name": "rally-strike-3",
-      "file": "keys/rally-strike-3.png",
-      "from": "original/t3_rallystrike.png"
+      "file": "baked/rally-strike-3.png",
+      "from": "original/t3_rallystrike.png",
+      "of": [
+        "keys/rally-strike-3.png",
+        "edge/rally-strike-3.png"
+      ]
     },
     {
       "name": "rally-strike-4",
-      "file": "keys/rally-strike-4.png",
-      "from": "original/t3_rallystrike.png"
+      "file": "baked/rally-strike-4.png",
+      "from": "original/t3_rallystrike.png",
+      "of": [
+        "keys/rally-strike-4.png",
+        "edge/rally-strike-4.png"
+      ]
     },
     {
       "name": "rally-recovery-1",
-      "file": "keys/rally-recovery-1.png",
-      "from": "original/t1_rallyrecovery.png"
+      "file": "baked/rally-recovery-1.png",
+      "from": "original/t1_rallyrecovery.png",
+      "of": [
+        "keys/rally-recovery-1.png",
+        "edge/rally-recovery-1.png"
+      ]
     },
     {
       "name": "rally-recovery-2",
-      "file": "keys/rally-recovery-2.png",
-      "from": "original/t1_rallyrecovery.png"
+      "file": "baked/rally-recovery-2.png",
+      "from": "original/t1_rallyrecovery.png",
+      "of": [
+        "keys/rally-recovery-2.png",
+        "edge/rally-recovery-2.png"
+      ]
     },
     {
       "name": "rally-recovery-3",
-      "file": "keys/rally-recovery-3.png",
-      "from": "original/t1_rallyrecovery.png"
+      "file": "baked/rally-recovery-3.png",
+      "from": "original/t1_rallyrecovery.png",
+      "of": [
+        "keys/rally-recovery-3.png",
+        "edge/rally-recovery-3.png"
+      ]
     },
     {
       "name": "cleave-tell-1",
-      "file": "keys/cleave-tell-1.png",
-      "from": "original/t1_cleavetell.png"
+      "file": "baked/cleave-tell-1.png",
+      "from": "original/t1_cleavetell.png",
+      "of": [
+        "keys/cleave-tell-1.png",
+        "edge/cleave-tell-1.png"
+      ]
     },
     {
       "name": "cleave-tell-2",
-      "file": "keys/cleave-tell-2.png",
-      "from": "original/t1_cleavetell.png"
+      "file": "baked/cleave-tell-2.png",
+      "from": "original/t1_cleavetell.png",
+      "of": [
+        "keys/cleave-tell-2.png",
+        "edge/cleave-tell-2.png"
+      ]
     },
     {
       "name": "cleave-tell-3",
-      "file": "keys/cleave-tell-3.png",
-      "from": "original/t1_cleavetell.png"
+      "file": "baked/cleave-tell-3.png",
+      "from": "original/t1_cleavetell.png",
+      "of": [
+        "keys/cleave-tell-3.png",
+        "edge/cleave-tell-3.png"
+      ]
     },
     {
       "name": "cleave-tell-4",
-      "file": "keys/cleave-tell-4.png",
-      "from": "original/t1_cleavetell.png"
+      "file": "baked/cleave-tell-4.png",
+      "from": "original/t1_cleavetell.png",
+      "of": [
+        "keys/cleave-tell-4.png",
+        "edge/cleave-tell-4.png"
+      ]
     },
     {
       "name": "cleave-strike-1",
-      "file": "keys/cleave-strike-1.png",
-      "from": "original/t1_cleavestrike.png"
+      "file": "baked/cleave-strike-1.png",
+      "from": "original/t1_cleavestrike.png",
+      "of": [
+        "keys/cleave-strike-1.png",
+        "edge/cleave-strike-1.png"
+      ]
     },
     {
       "name": "cleave-strike-2",
-      "file": "keys/cleave-strike-2.png",
-      "from": "original/t1_cleavestrike.png"
+      "file": "baked/cleave-strike-2.png",
+      "from": "original/t1_cleavestrike.png",
+      "of": [
+        "keys/cleave-strike-2.png",
+        "edge/cleave-strike-2.png"
+      ]
     },
     {
       "name": "cleave-strike-3",
-      "file": "keys/cleave-strike-3.png",
-      "from": "original/t1_cleavestrike.png"
+      "file": "baked/cleave-strike-3.png",
+      "from": "original/t1_cleavestrike.png",
+      "of": [
+        "keys/cleave-strike-3.png",
+        "edge/cleave-strike-3.png"
+      ]
     },
     {
       "name": "cleave-strike-4",
-      "file": "keys/cleave-strike-4.png",
-      "from": "original/t1_cleavestrike.png"
+      "file": "baked/cleave-strike-4.png",
+      "from": "original/t1_cleavestrike.png",
+      "of": [
+        "keys/cleave-strike-4.png",
+        "edge/cleave-strike-4.png"
+      ]
     },
     {
       "name": "cleave-recovery-1",
-      "file": "keys/cleave-recovery-1.png",
-      "from": "original/t1_cleaverecovery.png"
+      "file": "baked/cleave-recovery-1.png",
+      "from": "original/t1_cleaverecovery.png",
+      "of": [
+        "keys/cleave-recovery-1.png",
+        "edge/cleave-recovery-1.png"
+      ]
     },
     {
       "name": "cleave-recovery-2",
-      "file": "keys/cleave-recovery-2.png",
-      "from": "original/t1_cleaverecovery.png"
+      "file": "baked/cleave-recovery-2.png",
+      "from": "original/t1_cleaverecovery.png",
+      "of": [
+        "keys/cleave-recovery-2.png",
+        "edge/cleave-recovery-2.png"
+      ]
     },
     {
       "name": "cleave-recovery-3",
-      "file": "keys/cleave-recovery-3.png",
-      "from": "original/t1_cleaverecovery.png"
+      "file": "baked/cleave-recovery-3.png",
+      "from": "original/t1_cleaverecovery.png",
+      "of": [
+        "keys/cleave-recovery-3.png",
+        "edge/cleave-recovery-3.png"
+      ]
     },
     {
       "name": "hit-1",
-      "file": "keys/hit-1.png",
-      "from": "original/t1_hit.png"
+      "file": "baked/hit-1.png",
+      "from": "original/t1_hit.png",
+      "of": [
+        "keys/hit-1.png",
+        "edge/hit-1.png"
+      ]
     },
     {
       "name": "hit-2",
-      "file": "keys/hit-2.png",
-      "from": "original/t1_hit.png"
+      "file": "baked/hit-2.png",
+      "from": "original/t1_hit.png",
+      "of": [
+        "keys/hit-2.png",
+        "edge/hit-2.png"
+      ]
     },
     {
       "name": "hit-3",
-      "file": "keys/hit-3.png",
-      "from": "original/t1_hit.png"
+      "file": "baked/hit-3.png",
+      "from": "original/t1_hit.png",
+      "of": [
+        "keys/hit-3.png",
+        "edge/hit-3.png"
+      ]
     },
     {
       "name": "death-1",
-      "file": "keys/death-1.png",
-      "from": "original/t1_death.png"
+      "file": "baked/death-1.png",
+      "from": "original/t1_death.png",
+      "of": [
+        "keys/death-1.png",
+        "edge/death-1.png"
+      ]
     },
     {
       "name": "death-2",
-      "file": "keys/death-2.png",
-      "from": "original/t1_death.png"
+      "file": "baked/death-2.png",
+      "from": "original/t1_death.png",
+      "of": [
+        "keys/death-2.png",
+        "edge/death-2.png"
+      ]
     },
     {
       "name": "death-3",
-      "file": "keys/death-3.png",
-      "from": "original/t1_death.png"
+      "file": "baked/death-3.png",
+      "from": "original/t1_death.png",
+      "of": [
+        "keys/death-3.png",
+        "edge/death-3.png"
+      ]
     },
     {
       "name": "death-4",
-      "file": "keys/death-4.png",
-      "from": "original/t1_death.png"
-    },
-    {
-      "name": "edge-move-1",
-      "file": "edge/move-1.png",
-      "from": "original/t2_move.png"
-    },
-    {
-      "name": "edge-move-2",
-      "file": "edge/move-2.png",
-      "from": "original/t2_move.png"
-    },
-    {
-      "name": "edge-move-3",
-      "file": "edge/move-3.png",
-      "from": "original/t2_move.png"
-    },
-    {
-      "name": "edge-move-4",
-      "file": "edge/move-4.png",
-      "from": "original/t2_move.png"
-    },
-    {
-      "name": "edge-move-5",
-      "file": "edge/move-5.png",
-      "from": "original/t2_move.png"
-    },
-    {
-      "name": "edge-move-6",
-      "file": "edge/move-6.png",
-      "from": "original/t2_move.png"
-    },
-    {
-      "name": "edge-idle-1",
-      "file": "edge/idle-1.png",
-      "from": "original/t2_idle.png"
-    },
-    {
-      "name": "edge-idle-2",
-      "file": "edge/idle-2.png",
-      "from": "original/t2_idle.png"
-    },
-    {
-      "name": "edge-idle-3",
-      "file": "edge/idle-3.png",
-      "from": "original/t2_idle.png"
-    },
-    {
-      "name": "edge-arrival-1",
-      "file": "edge/arrival-1.png",
-      "from": "original/t1_arrival.png"
-    },
-    {
-      "name": "edge-arrival-2",
-      "file": "edge/arrival-2.png",
-      "from": "original/t1_arrival.png"
-    },
-    {
-      "name": "edge-arrival-3",
-      "file": "edge/arrival-3.png",
-      "from": "original/t1_arrival.png"
-    },
-    {
-      "name": "edge-arrival-4",
-      "file": "edge/arrival-4.png",
-      "from": "original/t1_arrival.png"
-    },
-    {
-      "name": "edge-rally-tell-1",
-      "file": "edge/rally-tell-1.png",
-      "from": "original/t1_rallytell.png"
-    },
-    {
-      "name": "edge-rally-tell-2",
-      "file": "edge/rally-tell-2.png",
-      "from": "original/t1_rallytell.png"
-    },
-    {
-      "name": "edge-rally-tell-3",
-      "file": "edge/rally-tell-3.png",
-      "from": "original/t1_rallytell.png"
-    },
-    {
-      "name": "edge-rally-tell-4",
-      "file": "edge/rally-tell-4.png",
-      "from": "original/t1_rallytell.png"
-    },
-    {
-      "name": "edge-rally-strike-1",
-      "file": "edge/rally-strike-1.png",
-      "from": "original/t3_rallystrike.png"
-    },
-    {
-      "name": "edge-rally-strike-2",
-      "file": "edge/rally-strike-2.png",
-      "from": "original/t3_rallystrike.png"
-    },
-    {
-      "name": "edge-rally-strike-3",
-      "file": "edge/rally-strike-3.png",
-      "from": "original/t3_rallystrike.png"
-    },
-    {
-      "name": "edge-rally-strike-4",
-      "file": "edge/rally-strike-4.png",
-      "from": "original/t3_rallystrike.png"
-    },
-    {
-      "name": "edge-rally-recovery-1",
-      "file": "edge/rally-recovery-1.png",
-      "from": "original/t1_rallyrecovery.png"
-    },
-    {
-      "name": "edge-rally-recovery-2",
-      "file": "edge/rally-recovery-2.png",
-      "from": "original/t1_rallyrecovery.png"
-    },
-    {
-      "name": "edge-rally-recovery-3",
-      "file": "edge/rally-recovery-3.png",
-      "from": "original/t1_rallyrecovery.png"
-    },
-    {
-      "name": "edge-cleave-tell-1",
-      "file": "edge/cleave-tell-1.png",
-      "from": "original/t1_cleavetell.png"
-    },
-    {
-      "name": "edge-cleave-tell-2",
-      "file": "edge/cleave-tell-2.png",
-      "from": "original/t1_cleavetell.png"
-    },
-    {
-      "name": "edge-cleave-tell-3",
-      "file": "edge/cleave-tell-3.png",
-      "from": "original/t1_cleavetell.png"
-    },
-    {
-      "name": "edge-cleave-tell-4",
-      "file": "edge/cleave-tell-4.png",
-      "from": "original/t1_cleavetell.png"
-    },
-    {
-      "name": "edge-cleave-strike-1",
-      "file": "edge/cleave-strike-1.png",
-      "from": "original/t1_cleavestrike.png"
-    },
-    {
-      "name": "edge-cleave-strike-2",
-      "file": "edge/cleave-strike-2.png",
-      "from": "original/t1_cleavestrike.png"
-    },
-    {
-      "name": "edge-cleave-strike-3",
-      "file": "edge/cleave-strike-3.png",
-      "from": "original/t1_cleavestrike.png"
-    },
-    {
-      "name": "edge-cleave-strike-4",
-      "file": "edge/cleave-strike-4.png",
-      "from": "original/t1_cleavestrike.png"
-    },
-    {
-      "name": "edge-cleave-recovery-1",
-      "file": "edge/cleave-recovery-1.png",
-      "from": "original/t1_cleaverecovery.png"
-    },
-    {
-      "name": "edge-cleave-recovery-2",
-      "file": "edge/cleave-recovery-2.png",
-      "from": "original/t1_cleaverecovery.png"
-    },
-    {
-      "name": "edge-cleave-recovery-3",
-      "file": "edge/cleave-recovery-3.png",
-      "from": "original/t1_cleaverecovery.png"
-    },
-    {
-      "name": "edge-hit-1",
-      "file": "edge/hit-1.png",
-      "from": "original/t1_hit.png"
-    },
-    {
-      "name": "edge-hit-2",
-      "file": "edge/hit-2.png",
-      "from": "original/t1_hit.png"
-    },
-    {
-      "name": "edge-hit-3",
-      "file": "edge/hit-3.png",
-      "from": "original/t1_hit.png"
-    },
-    {
-      "name": "edge-death-1",
-      "file": "edge/death-1.png",
-      "from": "original/t1_death.png"
-    },
-    {
-      "name": "edge-death-2",
-      "file": "edge/death-2.png",
-      "from": "original/t1_death.png"
-    },
-    {
-      "name": "edge-death-3",
-      "file": "edge/death-3.png",
-      "from": "original/t1_death.png"
-    },
-    {
-      "name": "edge-death-4",
-      "file": "edge/death-4.png",
-      "from": "original/t1_death.png"
+      "file": "baked/death-4.png",
+      "from": "original/t1_death.png",
+      "of": [
+        "keys/death-4.png",
+        "edge/death-4.png"
+      ]
     },
     {
       "name": "rim-move-1",

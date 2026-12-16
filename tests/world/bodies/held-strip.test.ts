@@ -24,8 +24,9 @@ const M = JSON.parse(readFileSync(resolve(PROOF, 'held-strip-body-la1-warhorn-he
   tree: string; part: string; hitColour: string; blownFromL: number; mostPerS: Record<string, number>; holds: Record<string, number>;
   mostBegunInOneHold: { status: Record<string, number>; phial: Record<string, number> }; cases: Case[]; sheets: { window: string; word: string; file: string; bytes: number }[];
 };
-/** The lead's rule of Dec 3, 2026, 1:03 AM MT for a proof sheet: at most 3 MB a file. A number of the kit, not of the game. */
-const SHEET_LIMIT = 3_000_000;
+/** The proof sheets' limit in bytes, read by its name out of the sheets' own script (assets-src/body-common/sheet.py, LIMIT: "no proof over 3 MB", the lead's rule), as ring-zoom.test.ts reads it. A number of the kit, not of the game. */
+const LIMIT_LINE = /^LIMIT = ([\d_]+)\b/m.exec(readFileSync(resolve('assets-src/body-common/sheet.py'), 'utf8'));
+const SHEET_LIMIT = LIMIT_LINE === null ? NaN : Number(LIMIT_LINE[1]!.split('_').join(''));
 /** How many times the ice's own blown-out share the pulse's must be, to be called the pulse's. A number of this test, not of the game. */
 const SEVERAL = 5;
 const perS: Record<string, number> = { on: hitFlashMostPerS('on'), reduced: hitFlashMostPerS('reduced') };

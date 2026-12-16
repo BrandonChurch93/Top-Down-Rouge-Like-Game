@@ -40,7 +40,7 @@ import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
 import type { PartName } from './plan';
 import { bigTimes, bossMovePoseRate, bossRunPoseRate, bossShadowShare, codeMotionOfBig, landOf, partKeys } from './plan';
-import { leanOf } from './way';
+import { leanAt } from './way';
 
 /** The part of assets-src/ that holds his keys. Its id, pack and form are the part's own (keys.json). */
 export const BADGER_PART: PartName = 'body-la1-powder-badger';
@@ -298,7 +298,7 @@ export function badgerBody(part: PartName = BADGER_PART): BigBody {
       if (after < each) return shown({ frame: '', clip: TURN_TO_RUN, key: 0, t: after, squash: 0, tilt: 0, alpha: 1 });
       if (at.speed !== undefined && at.speed > 0) {
         const into = (after - each) % stride.ticks;
-        return shown({ frame: '', clip: RUN, key: clamp(Math.floor(into / each), 0, SHOWN[RUN]!.length - 1), t: into, squash: 0, tilt: m.tiltRad * BIG_SHARES.walkLean * leanOf(at.way), alpha: 1 });
+        return shown({ frame: '', clip: RUN, key: clamp(Math.floor(into / each), 0, SHOWN[RUN]!.length - 1), t: into, squash: 0, tilt: m.tiltRad * BIG_SHARES.walkLean * leanAt(at), alpha: 1 });
       }
       return shown({ frame: '', clip: LOOK, key: 0, t: after, squash: breathing(after), tilt: 0, alpha: 1 });
     }

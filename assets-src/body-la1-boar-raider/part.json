@@ -1,6 +1,7 @@
 {
   "part": "body-la1-boar-raider",
   "pack": "la1",
+  "dangerTest": true,
   "size": {
     "px": 426,
     "L": 0.55,

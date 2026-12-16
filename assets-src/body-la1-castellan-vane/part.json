@@ -1,6 +1,7 @@
 {
   "part": "body-la1-castellan-vane",
   "pack": "la1",
+  "dangerTest": true,
   "size": {
     "px": 609,
     "L": 2.2,

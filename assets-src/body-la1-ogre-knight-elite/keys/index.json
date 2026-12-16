@@ -429,14 +429,16 @@
     830,
     569
    ],
-   "factor": 1.23377,
+   "factor": 1.34093,
    "box": [
     318,
-    151,
-    450,
-    449
+    112,
+    489,
+    488
    ],
-   "setBy": "rear heel"
+   "setBy": "rear heel",
+   "toHeightOf": "idle-1",
+   "sheetFactor": 1.23377
   },
   "windup-2": {
    "sheet": "original/e2_windup.png",

@@ -131,10 +131,14 @@ describe('two layers at the run', () => {
     for (let now = 0; now < 2 * loop; now++) {
       const p = pose(run, now);
       expect(p.over).toEqual({ frame: saddles.ride[Number(p.frame.slice(p.frame.lastIndexOf('-') + 1)) <= keys.move! * HALF ? 0 : 1], dy: saddles.down[p.frame] });
-      // the keys hold the trunk's rise and fall: the code adds no bob; he leans by the way he goes, and a
-      // moment that says no way rides upright (O2633; lean-way.test.ts holds the lean way by way)
+      // the keys hold the trunk's rise and fall: the code adds no bob; he leans by the way he goes; a moment
+      // that says no way leans the whole share as before, as going straight down, where he moves or says no
+      // speed, and rides upright where he stands (O2633; the lead's ruling gp176; lean-way.test.ts holds the
+      // lean way by way)
       expect(p.squash).toBe(0);
-      expect(p.tilt).toBe(0);
+      expect(p.tilt).toBeGreaterThan(0);
+      expect(p.tilt).toBe(pose({ ...run, way: Math.PI * HALF }, now).tilt);
+      expect(pose({ ...run, speed: 0 }, now).tilt).toBe(0);
       expect(pose({ ...run, way: Math.PI * HALF }, now).tilt).toBeGreaterThan(0);
       expect(pose({ ...run, way: -Math.PI * HALF }, now).tilt).toBeLessThan(0);
       expect(p.alpha).toBe(1);

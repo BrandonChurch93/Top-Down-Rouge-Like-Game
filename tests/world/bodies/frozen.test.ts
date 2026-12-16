@@ -118,11 +118,11 @@ describe('what a hit lays under the player\'s flashing (the scene\'s sink.flashi
     expect([hitLookOf(undefined), hitLookOf(settingWord('flashing')), hitLookOf(FLASHING_REDUCED), hitLookOf(FLASHING_OFF)]).toEqual(['white', 'white', 'tint', 'none']);
   });
 
-  it('RED CONTROL: with no word, and with the setting\'s start, the white shape as before', () => {
+  it('RED CONTROL: with no word, and with the setting\'s start, the white shape whole in its form, at on\'s strength (HIT_LOOK.onAlpha: fx192)', () => {
     for (const word of [undefined, settingWord('flashing')]) {
       const f = flashOf(word);
       expect(f).toHaveLength(1);
-      expect(f[0]).toMatchObject({ tint: PULSE, alpha: 1 });
+      expect(f[0]).toMatchObject({ tint: PULSE, alpha: HIT_LOOK.onAlpha });
     }
     expect(flashOf(undefined, 0)).toHaveLength(0);
   });
@@ -141,7 +141,7 @@ describe('what a hit lays under the player\'s flashing (the scene\'s sink.flashi
     expect(f[0]).toMatchObject({ tint: tint.rgb, alpha: tint.alpha, add: false });
     expect(tint).toEqual({ rgb: PULSE, alpha: HIT_LOOK.reducedAlpha, ticks: ticksOf(proseNumber('reduce_motion_HitFlash_tint_s')) });
     expect(tint.alpha).toBeGreaterThan(0);
-    // capped: never above half of on's (on lays its shape whole)
+    // capped: never above half of on's (on lays its shape at HIT_LOOK.onAlpha of the whole form: the lead's fx192 of Dec 13, 2026)
     expect(tint.alpha).toBeLessThanOrEqual(flashOf(undefined)[0]!.alpha / 2);
     // the tint's own time, by its name in the data, from the hit's tick where the item gives it: gone after
     // it though the scene's flag still stands; the white shape is not timed here (the flag is the scene's)
@@ -476,6 +476,9 @@ describe('the ice over a frozen body: the crystals (BUILD-31, 8 (d); game-plan/G
     expect(over.filter((p) => p.tint === ice.rgb)).toHaveLength(1);
     const hit = over[over.length - 2]!;
     expect([hit.frame.includes('/flash-'), hit.tint]).toEqual([true, PULSE]);
+    // THE BODY'S SHAPES ARE THE RIM'S LINES, THE HIT AND THE VEIL, AND NOT ONE MORE: the rim is found above by its two colours, so a shape of
+    // any other colour laid among its lines was counted by no clause; here every shape laid over the crystal's see-through parts is counted
+    expect(over.filter((p) => p.frame.includes('/flash-'))).toHaveLength(gold.length + dark.length + 2);
     // the rim lies outside the veil: no line of it at the body's own place
     expect([...gold, ...dark].some((p) => p.x === 3 && p.y === 4)).toBe(false);
     expect(icedBox()).toEqual({ id: 0, cx: 3, cy: 4 - every('')!.hL / 2, w: every('')!.wL, h: every('')!.hL, alpha: 1 });
@@ -491,5 +494,89 @@ describe('the ice over a frozen body: the crystals (BUILD-31, 8 (d); game-plan/G
     elite(item({ form: 'elite', flags: FLAG.flash }), e.sink);
     expect(e.shapes).toHaveLength(0);
     expect(e.pics.some((p) => p.tint === ice.rgb)).toBe(false);
+  });
+
+  // ROW O1914 (the lead's kp129 of Dec 13, 2026, 5:23 AM MT: "ONE case more in tests/world/bodies/frozen.test.ts, the hit under
+  // Flashing reduced on a held body as settings l.97 has it, its tooth shown by a control, tests alone"; floor reader 9's read: no
+  // test held a reduced hit on a body the ice holds). game-plan/GAME-PLAN-settings.md l.97: "enemy `HitFlash` becomes a gentle
+  // 0.05 s opacity tint with no bright pulse"; l.36: "`off` removes all flashes". BORN GREEN: the painter lays the hit after the
+  // key whether the body is held or not (src/world/bodies/regular.ts, "The hit:"); no code is turned by this case.
+  it('O1914: a hit on a body the ice holds, under the player\'s flashing: reduced, the capped tint as on a free body and never above half of on\'s strength; off, none; the ice the same whatever the word', () => {
+    const tint = reducedHitTint();
+    const held = (word: string | undefined, flags: number = FLAG.stunned | FLAG.flash, more: Partial<WorldItem> = {}, now = 40): { pics: Pic[]; shapes: Shape[]; order: string[] } => {
+      const s = sink(now, word === undefined ? {} : { flashing: word });
+      paint({ ...item({ flags }), ...more } as WorldItem, s.sink);
+      return s;
+    };
+    const hitsOf = (s: { pics: Pic[] }): Pic[] => s.pics.filter((p) => p.frame.includes('/flash-') && p.tint === PULSE);
+    // every flash picture, whatever its colour: a regular wears no rim and no veil, so the hit's shape is the only one and the whole count is held
+    // (hitsOf alone sees the pulse's colour: a flash of another colour would pass it unseen; the elites builder's find of Dec 13, 2026)
+    const flashesOf = (s: { pics: Pic[] }): Pic[] => s.pics.filter((p) => p.frame.includes('/flash-'));
+    // the body is held: the ice stands, and it is the ice of a held body that is not hit
+    const bare = held(undefined, FLAG.stunned);
+    expect(frozenOf(item({ flags: FLAG.stunned | FLAG.flash }))).toBe(true);
+    expect(bare.shapes).toHaveLength(ICE.parts);
+    expect(hitsOf(bare)).toHaveLength(0);
+    expect(flashesOf(bare)).toHaveLength(0);
+    // RED CONTROL: with no word, and with the setting's start, the held body's hit is the white shape at on's strength (HIT_LOOK.onAlpha of the whole form: the lead's fx192 of Dec 13, 2026)
+    for (const word of [undefined, settingWord('flashing')]) {
+      const s = held(word), h = hitsOf(s);
+      expect(h).toHaveLength(1);
+      expect(flashesOf(s)).toEqual(h);
+      expect([h[0]!.x, h[0]!.y, h[0]!.alpha, h[0]!.add]).toEqual([3, 4, HIT_LOOK.onAlpha, false]);
+      expect(s.shapes).toEqual(bare.shapes);
+    }
+    // REDUCED: one shape, the body's own at the body's place, in the pulse's colour at the capped strength, laid over and not added
+    const r = held(FLASHING_REDUCED), h = hitsOf(r);
+    expect(h).toHaveLength(1);
+    expect(flashesOf(r)).toEqual(h);
+    expect([h[0]!.x, h[0]!.y, h[0]!.tint, h[0]!.alpha, h[0]!.add]).toEqual([3, 4, tint.rgb, tint.alpha, false]);
+    expect(h[0]!.alpha).toBeGreaterThan(0);
+    // capped at half of on's: the lead's ruling of Dec 4, 2026, 6:12 AM MT (BUILD-47), as the case 'reduced: a capped pulse' of this file has it
+    expect(h[0]!.alpha).toBeLessThanOrEqual(hitsOf(held(undefined))[0]!.alpha / 2);
+    // the same shape of the same key as under on, and the same tint as a free body's (held or free, one capped pulse)
+    expect(h[0]!.frame).toBe(hitsOf(held(undefined))[0]!.frame);
+    const free = sink(40, { flashing: FLASHING_REDUCED });
+    paint(item({ flags: FLAG.flash }), free.sink);
+    expect([h[0]!.tint, h[0]!.alpha, h[0]!.add]).toEqual(hitsOf(free).map((p) => [p.tint, p.alpha, p.add])[0]);
+    // the ice is the same ice, and it lies over the tint as over the white: every shape of it after the last picture
+    expect(r.shapes).toEqual(bare.shapes);
+    expect(r.order.findIndex((o) => o.startsWith('shape '))).toBe(r.pics.length);
+    // the tint's own time from the hit's tick, on a held body too: gone after it though the scene's flag still stands
+    expect(tint.ticks).toBeGreaterThan(0);
+    const at = (now: number, word: string | undefined): Pic[] => hitsOf(held(word, FLAG.stunned | FLAG.flash, { hitAt: 100 }, now));
+    expect(at(100, FLASHING_REDUCED)).toHaveLength(1);
+    expect(at(100 + tint.ticks - 0.5, FLASHING_REDUCED)).toHaveLength(1);
+    expect(at(100 + tint.ticks, FLASHING_REDUCED)).toHaveLength(0);
+    expect(at(100 + tint.ticks, undefined)).toHaveLength(1);
+    // OFF: no hit on the held body, and the ice stands
+    const off = held(FLASHING_OFF);
+    expect(hitsOf(off)).toHaveLength(0);
+    expect(flashesOf(off)).toHaveLength(0);
+    expect(off.shapes).toEqual(bare.shapes);
+    // A HELD ELITE: the hit under the ice's veil is the capped tint under reduced and none under off; the rim and the veil stand
+    const elite = regularPainter(regularBody(ELITE.id, ELITE.part, true), every);
+    const rim = eliteRim();
+    const eliteOf = (word: string | undefined): Pic[] => {
+      const s = sink(40, word === undefined ? {} : { flashing: word });
+      elite(item({ form: 'elite', flags: FLAG.stunned | FLAG.flash }), s.sink);
+      expect(s.pics.filter((p) => p.tint === ice.rgb)).toHaveLength(1);
+      expect(s.pics.filter((p) => p.tint === rim.goldRgb).length).toBeGreaterThan(0);
+      return hitsOf(s);
+    };
+    expect(eliteOf(undefined).map((p) => p.alpha)).toEqual([HIT_LOOK.onAlpha]);
+    expect(eliteOf(FLASHING_REDUCED).map((p) => [p.x, p.y, p.alpha, p.add])).toEqual([[3, 4, tint.alpha, false]]);
+    expect(eliteOf(FLASHING_OFF)).toHaveLength(0);
+    // the held elite wears flash pictures of its own (the rim's, the veil's): the hit adds its one shape to them under on and under reduced, and none under off
+    const eliteFlashes = (word: string | undefined, flags: number): number => {
+      const s = sink(40, word === undefined ? {} : { flashing: word });
+      elite(item({ form: 'elite', flags }), s.sink);
+      return s.pics.filter((p) => p.frame.includes('/flash-')).length;
+    };
+    const unhit = eliteFlashes(undefined, FLAG.stunned);
+    expect(unhit).toBeGreaterThan(0);
+    expect(eliteFlashes(undefined, FLAG.stunned | FLAG.flash)).toBe(unhit + 1);
+    expect(eliteFlashes(FLASHING_REDUCED, FLAG.stunned | FLAG.flash)).toBe(unhit + 1);
+    expect(eliteFlashes(FLASHING_OFF, FLAG.stunned | FLAG.flash)).toBe(unhit);
   });
 });

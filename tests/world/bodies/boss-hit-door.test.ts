@@ -18,23 +18,36 @@ import * as world from '../../../src/world/index';
 import { FLAG } from '../../../src/world/index';
 import { installBodies, plainLines } from '../../../src/world/bodies/index';
 import { BODIES, installBig } from '../../../src/world/bodies/big/index';
-import { FLASHING_REDUCED, HIT_CAPPED_FORM, HIT_CAPPED_FORMS, hitCapped, reducedHitTint } from '../../../src/world/bodies/plan';
+import { FLASHING_OFF, FLASHING_REDUCED, HIT_CAPPED_FORM, HIT_CAPPED_FORMS, HIT_LOOK, hitCapped, reducedHitTint } from '../../../src/world/bodies/plan';
 import { withWord } from './made';
 
 /** The colour of a hit's pulse: the setting HitFlash_rgb of the data as 0xRRGGBB (kit/addenda/047-a-hits-pulse-is-warm-white.md), read by its name here and not from the painter. */
 const PULSE = parseInt(settingWord('HitFlash_rgb').slice(1), 16);
 const ON = settingWord('flashing');
 type Laid = { frame: string; tint: number; alpha: number };
-/** The white layers a painter lays of a hit body's shape under a word of `flashing` (./boss-hit-cap.test.ts, hitOf). */
-function hitOf(painter: WorldPainter, look: string, form: string, flashing: string | undefined): Laid[] {
+/**
+ * Every flash picture a painter lays of a body under a word of `flashing`, of whatever colour: hit (the flash flag, as the scene hands a hit body)
+ * or, with no flag, not hit. `hitOf` below keeps the pulse's colour alone, so a flash picture of another colour laid by a hit would pass it unseen
+ * (the elites builder's find of Dec 13, 2026, as the O1914 case of frozen.test.ts, O3687): the cases below ask it of these.
+ */
+function flashOf(painter: WorldPainter, look: string, form: string, flashing: string | undefined, flags: number = FLAG.flash): Laid[] {
   const laid: Laid[] = [];
   const sink = withWord({
     now: 0, add: () => { /* no shape is asked of here */ },
     picture: (frame: string, _x: number, _y: number, _sx: number, _sy: number, _rot: number, tint: number, alpha: number) => { laid.push({ frame, tint, alpha }); },
     ...(flashing === undefined ? {} : { flashing }),
   } as unknown as WorldSink);
-  painter({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 1, size2: 0, angle: 0, arc: 0, facing: 1, look, form, t: 0, value: 1, flags: FLAG.flash } as WorldItem, sink);
-  return laid.filter((l) => l.frame.includes('/flash-') && l.tint === PULSE);
+  painter({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 1, size2: 0, angle: 0, arc: 0, facing: 1, look, form, t: 0, value: 1, flags } as WorldItem, sink);
+  return laid.filter((l) => l.frame.includes('/flash-'));
+}
+/** The white layers a painter lays of a hit body's shape under a word of `flashing` (./boss-hit-cap.test.ts, hitOf). */
+function hitOf(painter: WorldPainter, look: string, form: string, flashing: string | undefined): Laid[] {
+  return flashOf(painter, look, form, flashing).filter((l) => l.tint === PULSE);
+}
+/** What a hit adds that is not of the pulse's colour, word by word of Flashing: the flash pictures of another colour, less those the body lays not hit. Nothing, for every painter. */
+function strange(painter: WorldPainter, look: string, form: string, words: readonly (string | undefined)[]): string[] {
+  const own = JSON.stringify(flashOf(painter, look, form, undefined, 0));
+  return words.filter((word) => JSON.stringify(flashOf(painter, look, form, word).filter((l) => l.tint !== PULSE)) !== own).map((word) => `${look} (Flashing ${word ?? 'not handed'})`);
 }
 
 /** The lines of the register as the two doors leave them: kind, look and form, the last naming standing. */
@@ -70,6 +83,10 @@ describe('THE HIT ON A BOSS BY THE GAME\'S OWN DOOR (src/world/index.ts, install
         if (laid.some((l, n) => l.alpha > (reduced[n]?.alpha ?? 0)) || laid.some((l) => l.alpha > tint.alpha)) whole.push(`${line.look} (Flashing ${on ?? 'not handed'})`);
         else expect(laid, line.look).toEqual(reduced);
       }
+      // the hit lays its pulse and nothing else: no flash picture of another colour than those the body lays not hit
+      expect(strange(painter!, line.look, line.form, [undefined, ON, FLASHING_REDUCED]), line.look).toEqual([]);
+      // and under off nothing at all: the body as it stands not hit
+      expect(flashOf(painter!, line.look, line.form, FLASHING_OFF), line.look).toEqual(flashOf(painter!, line.look, line.form, undefined, 0));
     }
     expect(whole, 'bosses and giants whose line in the register lays the whole white with Flashing on').toEqual([]);
   });
@@ -80,7 +97,11 @@ describe('THE HIT ON A BOSS BY THE GAME\'S OWN DOOR (src/world/index.ts, install
       const painter = named.get(`enemy ${line.look} ${line.form}`)!;
       const on = hitOf(painter, line.look, line.form, ON), reduced = hitOf(painter, line.look, line.form, FLASHING_REDUCED);
       expect(on.length, line.look).toBeGreaterThan(0);
-      on.forEach((l, n) => { expect(reduced[n]!.alpha, line.look).toBeCloseTo(l.alpha * tint.alpha); });
+      // on's strength is HIT_LOOK.onAlpha of the whole form (the lead's fx192 of Dec 13, 2026). The bodies laid under big/ are left out of this one clause (the lead's
+      // bod276b (2)(A): theirs is the giants painter's head (B)); hit-white.test.ts names them.
+      if (!BODIES.some((g) => g.look === line.look && g.form === line.form)) on.forEach((l, n) => { expect(reduced[n]!.alpha * HIT_LOOK.onAlpha, line.look).toBeCloseTo(l.alpha * tint.alpha); });
+      expect(strange(painter, line.look, line.form, [undefined, ON, FLASHING_REDUCED]), line.look).toEqual([]);
+      expect(flashOf(painter, line.look, line.form, FLASHING_OFF), line.look).toEqual(flashOf(painter, line.look, line.form, undefined, 0));
     }
   });
 });

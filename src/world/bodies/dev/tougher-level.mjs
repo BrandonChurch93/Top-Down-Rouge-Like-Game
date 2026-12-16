@@ -21,7 +21,14 @@
 // from the seed (fixed step, seeded; no clock of the wall).
 //
 //   node src/world/bodies/dev/tougher-level.mjs [--window wide] [--within 600] [--upto <level>] [--ride round]
-//        [--only <look>] [--seed <n>] [--out out/work/bodies/tougher-level/<window>]
+//        [--only <look>] [--seed <n>] [--out out/work/bodies/tougher-level/<window>] [--clear <seconds>]
+//
+// --clear <seconds> (the mapper's row O1995, "no still was chosen for a clear ground"): the same ride goes on from
+// each body's first tick for that long and cuts him again each time he stands clearer of the other bodies; the
+// hand chooses among those cuts (assets-src/body-common/tougher-clear-proof.py). With it the run is of that row
+// alone: it writes to out/work/bodies/tougher-clear/<window> unless --out names another folder, never over the
+// body-by-body record's runs, and that record is not made from it. While one body is followed no other is
+// watched, so a body met after him is met where the ride seeks again, not at his first tick of the level.
 //
 // A run a window. It writes the stills and TOUGHER-LEVEL.json under --out; assets-src/body-common/
 // tougher-level-proof.py reads the runs of the computer and the upright phone, stops where a drawn picture does
@@ -38,7 +45,8 @@ import { pageRowOf } from './rows.mjs';
 const a = args();
 const cfg = config();
 const WINDOW = typeof a.window === 'string' ? a.window : 'wide';
-const OUT = typeof a.out === 'string' ? a.out : `out/work/bodies/tougher-level/${WINDOW}`;
+// a run with --clear is of another row and writes beside the body-by-body record's runs, never over them
+const OUT = typeof a.out === 'string' ? a.out : `out/work/bodies/${a.clear === undefined ? 'tougher-level' : 'tougher-clear'}/${WINDOW}`;
 /** How long a level is ridden at most, in seconds of the rules' clock. The page's own, no number of the game. */
 const WITHIN = typeof a.within === 'string' ? Number(a.within) : 600;
 /**
@@ -52,6 +60,21 @@ const BOX_RADII = 4;
 /** The field cut round a body with the word, in his radii each way (never more than the window): where he stands in the game. The page's own. */
 const FIELD_RADII = 12;
 const AFTER = 12;
+/**
+ * --clear: how long the ride goes on from the tick it met a body well inside the view, in seconds of the rules' clock
+ * (0: not at all, the run as it ever was); and by how many thousandths of his radius a later cut must be clearer
+ * than every cut before it. The page's own, no number of the game.
+ * PICK (the mapper's row O1995, work/OWED.md l.2988; my record of Dec 8, 2026, "PICK 4, NOT DONE: no still is
+ * chosen by hand for a clear ground"; read as a working pick by floor reader 2, Dec 13, 2026, 2:42 AM MT): the
+ * still for a clear ground is made now and does not wait on the look sample: a still by script is a proof of what
+ * the game draws, it judges no look and calls none finished. "Clear" is measured against the other living bodies
+ * in the view alone; the knight, the effects and the floor's props are the choosing eye's.
+ * UNDO: this lever, tests/world/bodies/tougher-clear.test.ts, assets-src/body-common/tougher-clear-proof.py and
+ * its record and sheets go; nothing of the game changes.
+ */
+const CLEAR = a.clear === undefined ? 0 : Number(a.clear);
+if (a.clear !== undefined && !(typeof a.clear === 'string' && Number.isFinite(CLEAR) && CLEAR > 0)) { console.error('bodies tougher level: --clear asks seconds of the rules\' clock, more than 0'); process.exit(1); }
+const CLEAR_STEP = 250;
 const setting = (name) => JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8'))[name].value;
 const HZ = setting('sim_step_hz');
 const FROM = setting('tier2_from_level');
@@ -77,6 +100,7 @@ const facts = {
   tree: `${tree}${dirty ? `, with these files not of that tree: ${dirty.split('\n').map((l) => l.slice(3)).join(', ')}` : ', no uncommitted file of src/ or assets-src/'}`,
   browser: version, drawing, page: 'Vite\'s dev server, not the built site', stepHz: HZ, tier2FromLevel: FROM, upto: UPTO, seed: SEED, only: ONLY, ride: RIDE, window: WINDOW, width, height, capRow: row, within: WITHIN, after: AFTER, word: 'Enemy.tougher', levels: {},
 };
+if (CLEAR > 0) Object.assign(facts, { clearS: CLEAR, stepMilliRadii: CLEAR_STEP, measuredAgainst: 'the other living bodies whose ground point lies in the view', notMeasured: ['the knight', 'the effects', 'the floor\'s props'], metAtIs: 'the tick the ride met him well inside the view: his first of the level for the first body a level\'s ride met; for a body met after another was followed, his first after the ride sought him again (while one is followed no other is watched)' });
 let failed = false;
 try {
   mkdirSync(at(OUT), { recursive: true });
@@ -97,6 +121,47 @@ try {
   facts.marks = await page.evaluate(() => { window.bodiesDev.floorOn(); return window.bodiesDev.marksOn(); });
   facts.game = await page.evaluate(() => window.bodiesDev.gameOn());
   const say = (fn, ...rest) => page.evaluate(([f, r]) => window.bodiesDev[f](...r), [fn, rest]);
+  /**
+   * --clear: the same ride on from the first tick of the found body `f`, a tick at a time, for at most CLEAR
+   * seconds of the rules' clock, while he lives and his ground point lies in the view. He is cut on that first
+   * tick, and again each time the gap from his rim to the rim of the nearest other living body in the view is wider
+   * by CLEAR_STEP than in every cut before, where the box round him lies whole in the window. The cuts in their
+   * order, and why the following ended. Nothing of the state is written: the ride's own steps and reads.
+   * WHILE HE IS FOLLOWED NO OTHER SOUGHT BODY IS WATCHED (rideToWords with nothing sought): a body met after him is
+   * met at the first tick he stands well inside the view once the ride seeks again, which need not be his first
+   * of the level. The run says so (`metAtIs`).
+   */
+  const clearest = async (level, f) => {
+    const cuts = [];
+    let best = -Infinity, ended = 'the seconds ran out';
+    for (let k = 0; k <= CLEAR * HZ; k++) {
+      if (k > 0 && (await say('rideToWords', (f.tick + k) / HZ, [])).end) { ended = 'the run ended'; break; }
+      const crowd = await say('crowdNow');
+      const b = crowd.bodies.find((o) => o.id === f.id);
+      if (!b) { ended = 'he no longer lived or his ground point left the view'; break; }
+      // after his first tick: only where the box cut round him lies whole in the window
+      const sd = Math.round(2 * BOX_RADII * b.radiusPx);
+      if (k > 0 && !(b.px - sd / 2 >= 0 && b.py - sd / 2 >= 0 && b.px + sd / 2 <= width && b.py + sd / 2 <= height)) continue;
+      // rim to rim to the nearest other living body in the view, in thousandths of his own radius (whole numbers)
+      const gaps = crowd.bodies.filter((o) => o.id !== b.id).map((o) => Math.round((1000 * (Math.hypot(o.px - b.px, o.py - b.py) - o.radiusPx - b.radiusPx)) / b.radiusPx));
+      const gap = gaps.length > 0 ? Math.min(...gaps) : Infinity;
+      if (k > 0 && gap < best + CLEAR_STEP) continue;
+      best = gap;
+      await say('show', 0);
+      const x = Math.min(width - sd, Math.max(0, Math.round(b.px - sd / 2))), y = Math.min(height - sd, Math.max(0, Math.round(b.py - sd / 2)));
+      const bytes = pngBytes(await say('cut', 0, x, y, sd, sd));
+      const file = `${OUT}/${level}-${f.word}-${f.look}-clear-${crowd.tick}.png`;
+      writeFileSync(at(file), bytes);
+      const fw = Math.min(width, Math.round(2 * FIELD_RADII * b.radiusPx)), fh = Math.min(height, Math.round(2 * FIELD_RADII * b.radiusPx));
+      const fx = Math.min(width - fw, Math.max(0, Math.round(b.px - fw / 2))), fy = Math.min(height - fh, Math.max(0, Math.round(b.py - fh / 2)));
+      const wide = pngBytes(await say('cut', 0, fx, fy, fw, fh));
+      const field = { file: `${OUT}/${level}-${f.word}-${f.look}-clear-${crowd.tick}-field.png`, sha256: createHash('sha256').update(wide).digest('hex'), x: fx, y: fy, w: fw, h: fh };
+      writeFileSync(at(field.file), wide);
+      cuts.push({ tick: crowd.tick, gapMilliRadii: Number.isFinite(gap) ? gap : null, others: crowd.bodies.length - 1, file, sha256: createHash('sha256').update(bytes).digest('hex'), x, y, side: sd, radiusPx: b.radiusPx, px: b.px, py: b.py, field });
+      if (!Number.isFinite(gap)) { ended = 'no other body was in the view'; break; }
+    }
+    return { cuts, ended };
+  };
   /**
    * One ride of a level from its start: each of the sought (a look, a form, the body's word) to its first tick well
    * inside the view, a still and the steps after it drawn there; the ride ends when every one was met, at --within
@@ -135,10 +200,16 @@ try {
       stills.push({ look: f.look, form: f.form, word: f.word, level, id: body.id, tick: crowd.tick, waveS: now.waveS, file: name, sha256: createHash('sha256').update(bytes).digest('hex'), x, y, side: sd, radiusPx: body.radiusPx, pxPerL: crowd.pxPerL, px: body.px, py: body.py, field, beside: now.inView, heldThen: now.held });
       console.log(`bodies tougher level: ${WINDOW}, ${level}: ${f.look} ${f.word.toUpperCase()}: first well inside the view at tick ${f.tick} (the wave's clock at ${now.waveS.toFixed(1)} s), id ${f.id}; regulars in the view then: ${now.inView.plain} plain, ${now.inView.tougher} tougher`);
       // and the steps after it, a picture each, for the note (the same ride: the word's first tick is still watched)
-      for (let k = 1; k <= AFTER; k++) {
+      for (let k = 1; CLEAR === 0 && k <= AFTER; k++) {
         const on = await say('rideToWords', (f.tick + k) / HZ, []);
         await say('show', 0);
         if (on.end) break;
+      }
+      // --clear: and on from that tick, he cut again each time he stands clearer of the others (the same ride)
+      if (CLEAR > 0) {
+        const clear = await clearest(level, f);
+        stills[stills.length - 1].clear = clear;
+        console.log(`bodies tougher level: ${WINDOW}, ${level}: ${f.look} ${f.word.toUpperCase()}: ${clear.cuts.length} cuts over ${clear.cuts[clear.cuts.length - 1].tick - f.tick} ticks, the gap to the nearest other body from ${clear.cuts[0].gapMilliRadii} to ${clear.cuts[clear.cuts.length - 1].gapMilliRadii ?? 'none in the view'} thousandths of his radius; it ended because ${clear.ended}`);
       }
     }
     const end = await say('rideToWords', 0, left);

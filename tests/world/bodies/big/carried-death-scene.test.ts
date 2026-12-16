@@ -10,10 +10,13 @@
 // scene's own). What the model lists, tick by tick, is painted by the game's own two lines (./index.ts, LINES)
 // in the order the model lists it, on one sink a picture.
 // HELD: alive in the tell there is one standard a picture, his; from the tick he dies to the end of his fall
-// there is one standard in every picture, the part's, and never two; through the hitstop it stands upright and
-// the same on every tick; his dead item says no state, the part's 'held'; and the dead part is listed before
-// him, as it left before him, so its standard is laid behind his body (the sheet of dev/carried-death.mjs
-// lays the two in that order).
+// there is one standard in every picture and never two. THROUGH THE HITSTOP IT IS HIS TO LAY, the same on every
+// tick (the row of Dec 10, 2026: he holds it through the freeze): where the scene's dead item of him says
+// `diedIn` (the scene's head 441f48b3 and every tree with it) he shows the key of the tick he died, a key of
+// FIST, the standard in that fist; where it says no word (a tree before that head) he shows no such key and
+// lays the part's standard standing upright, by the word the part's painter left him. From the hitstop's end it
+// is the part's, and falls with him. His dead item says no state, the part's 'held'; and the dead part is
+// listed before him, as it left before him (the sheet of dev/carried-death.mjs lays the two in that order).
 // Every tick is read from the state and from the bodies' own clips. No number of the game is typed.
 import { afterEach, describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
@@ -23,14 +26,14 @@ import { demoScene } from '../../../../src/scenes/level/dev/demo-state';
 import { bodyLook } from '../../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../../src/scenes/level/model';
-import { register, unregister } from '../../../../src/world/index';
+import { FLAG, register, unregister } from '../../../../src/world/index';
 import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
-import { attackOf } from '../../../../src/world/bodies/big/big';
+import { attackOf, bigMomentOf } from '../../../../src/world/bodies/big/big';
 import { FIST } from '../../../../src/world/bodies/big/carried';
 import { LINES } from '../../../../src/world/bodies/big/index';
 import { partKeys } from '../../../../src/world/bodies/big/plan';
-import { STANDARD_PART, standardBody, standardKeyAt } from '../../../../src/world/bodies/big/standard';
+import { STANDARD_PART, forgetStandard, standardBody, standardKeyAt } from '../../../../src/world/bodies/big/standard';
 import { WARCHIEF_PART, warchiefBody } from '../../../../src/world/bodies/big/warchief';
 import { PHASE_1_WINDOWS, aspectOf, copy } from '../../../scenes/level/run';
 
@@ -110,6 +113,7 @@ function picture(b: Bed, painters: ReturnType<typeof paintBoth>): { items: DrawI
 describe('a Warchief killed in his Roar with the standard in his hands: the scene\'s own items, painted by the game\'s own lines', () => {
   it.each(PHASE_1_WINDOWS.flatMap((w) => [[w, true], [w, false]] as const))('%s window, the killing hit told on that tick: %s; one standard in every picture, alive and dead, and never two', (window, hit) => {
     const b = bed(window), painters = paintBoth();
+    forgetStandard();
     // alive in the tell: the scene lists the held part right before him, the part lays nothing and he lays it
     b.state.clock.tick++;
     b.model.tick(b.state, []);
@@ -124,6 +128,8 @@ describe('a Warchief killed in his Roar with the standard in his hands: the scen
     // the kill, as the fight's frame writes it: the part's record with no credit, the boss's with it, the kill told of the boss alone
     b.state.clock.tick++;
     const died = b.state.clock.tick;
+    // the key he would show alive on the tick he dies (the rules step him no more: his act is as it was)
+    const blowKey = body.poseAt!(bigMomentOf(alive.items[1] as WorldItem, FLAG.open, FLAG.stunned), died).frame;
     noteDeparture(b.state, b.part, false, null);
     noteDeparture(b.state, b.boss, true, null);
     b.state.enemies = [];
@@ -146,19 +152,34 @@ describe('a Warchief killed in his Roar with the standard in his hands: the scen
       // what the scene lays on the two: no state on him, the part's last word
       expect(his.state, `${where}: his dead item says no state`).toBeUndefined();
       expect(its.stand?.how, `${where}: the dead part says the word it bore last`).toBe(HELD);
-      expect(got.byHim, `${where}: the dead hold nothing`).toHaveLength(0);
-      if (got.hisKey !== undefined) expect(got.hisKey in FIST, `${where}: ${got.hisKey}`).toBe(false);
-      expect(got.byPart.length, `${where}: never two`).toBeLessThanOrEqual(1);
+      const all = [...got.byPart, ...got.byHim];
+      expect(all.length, `${where}: never two`).toBeLessThanOrEqual(1);
       if (t < stop) {
-        // the freeze: the one standard, upright, in the key of the tick he died, the same on every tick
-        expect(got.byPart.map((c) => c.frame), where).toEqual([`${S}/${standardKeyAt(standard, died)!}`]);
-        expect(got.byPart[0]!.numbers[4], `${where}: upright`).toBe(0);
-        stood ??= got.byPart;
-        expect(got.byPart, where).toEqual(stood);
-      } else if (standard.strengthAt(t - stop) > 0) {
-        expect(got.byPart, `${where}: it falls with him, and is there`).toHaveLength(1);
+        // the freeze: the one standard is HIS to lay, the same on every tick
+        expect(got.byPart, `${where}: the part lays nothing through the freeze`).toHaveLength(0);
+        expect(got.byHim, `${where}: he lays the one standard`).toHaveLength(1);
+        expect(got.byHim.map((c) => c.frame), where).toEqual([`${S}/${standardKeyAt(standard, died)!}`]);
+        // (read as the contract's item: the scene's own type of a tree before its head 441f48b3 names no such word)
+        const word = (his as WorldItem).diedIn;
+        if (word !== undefined) {
+          // the scene says the word of his last state: the key of the tick he died, the standard in that fist
+          expect(word, where).toBe(TELL);
+          expect(got.hisKey! in FIST, `${where}: ${got.hisKey}`).toBe(true);
+          expect(got.hisKey, where).toBe(blowKey);
+        } else {
+          // no word: no key that holds it, and the standard stands upright beside him
+          expect(got.hisKey! in FIST, `${where}: ${got.hisKey}`).toBe(false);
+          expect(got.byHim[0]!.numbers[4], `${where}: upright`).toBe(0);
+        }
+        stood ??= got.byHim;
+        expect(got.byHim, where).toEqual(stood);
+      } else {
+        expect(got.byHim, `${where}: after the freeze he lays none`).toHaveLength(0);
+        if (got.hisKey !== undefined) expect(got.hisKey in FIST, `${where}: ${got.hisKey}`).toBe(false);
+        if (standard.strengthAt(t - stop) > 0) expect(got.byPart, `${where}: it falls with him, and is there`).toHaveLength(1);
+        if (t === stop) expect(got.byPart[0]!.numbers[4], `${where}: upright on the tick the freeze ends`).toBe(0);
       }
-      withOne += got.byPart.length;
+      withOne += all.length;
     }
     // red control of the count: it was drawn through the freeze and on into the fall
     expect(withOne).toBeGreaterThan(stop);

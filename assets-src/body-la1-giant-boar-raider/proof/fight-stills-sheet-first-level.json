@@ -1,0 +1,386 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Giant Boar Raider, the first big body a player meets, his fight read on the game's stored ride, still by still, the dev page's own stills, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 2496x2290.jpg",
+ "bytes": 2124615,
+ "sha256": "be602b03dc9cfd5c503c9db72e486cb805eae7af7e3c12faaaa3a9bf5ecbb470",
+ "main": "main caf5e0f3",
+ "tree": "1ee947435eca0fc9c28a84e07dd4d9ef220ec753",
+ "dirty": true,
+ "madeWith": {
+  "src/world/bodies/big/dev/fight-stills-sheet.py": "3323647cb957dd77c2901a766adcab392836b3d2ae6ce60e11ab53ff4ef0d1ec"
+ },
+ "notTheBuild": true,
+ "ride": "the game's own stored ride of the first level, every weapon (replays/la1-1-all-seed-0.json, read, not recorded)",
+ "replay": "replays/la1-1-all-seed-0.json",
+ "replaySha256": "fca3ef480c481440b3919b61277eb04eee603f49b2adc787ef276b88d48bbf2d",
+ "window": "wide",
+ "pxPerL": [
+  64.92,
+  64.94,
+  65.43,
+  67.49,
+  70.7,
+  75.7
+ ],
+ "fight": 0,
+ "pack": "out/work/giants/la6/pack",
+ "browser": "159.0.8154.6",
+ "cutPx": {
+  "left": 150,
+  "right": 250,
+  "up": 240,
+  "down": 65
+ },
+ "rows": [
+  {
+   "words": "HE COMES IN (three stills of his entry) and walks at the rider",
+   "cells": [
+    {
+     "name": "enter@0",
+     "step": 18643,
+     "tick": 18180,
+     "word": "entry",
+     "pxPerL": 64.91815476190476,
+     "sha256": "b8cb0bb1b7bf9c231ca27d57884ffa278b6de15409c2250c21428f7b235feff3",
+     "box": [
+      1157,
+      385,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 0 --moment \"entry::0\" --nth 0 --pack kept --after 0"
+    },
+    {
+     "name": "enter@22",
+     "step": 18665,
+     "tick": 18202,
+     "word": "entry",
+     "pxPerL": 64.91815476190476,
+     "sha256": "b108d5cf79b03a2954a0728ac071d2a6a7beb415eb9692c52a9f04dea5faf174",
+     "box": [
+      1161,
+      425,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 0 --moment \"entry::0\" --nth 0 --pack kept --after 22"
+    },
+    {
+     "name": "enter@44",
+     "step": 18687,
+     "tick": 18224,
+     "word": "entry",
+     "pxPerL": 64.91815476190476,
+     "sha256": "6ab141fcd4a0e96fab97cc12522b0090e7b929f6df429f1e8b52c9f72276adfa",
+     "box": [
+      1161,
+      425,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 0 --moment \"entry::0\" --nth 0 --pack kept --after 44"
+    },
+    {
+     "name": "approach",
+     "step": 18733,
+     "tick": 18270,
+     "word": "approach hook",
+     "pxPerL": 64.91815476190476,
+     "sha256": "abec13d4194ee5ab6a4aecc9c5219fe35804c89d39be1a3c2522d5207ac8bbb1",
+     "box": [
+      1082,
+      430,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 0 --moment \"approach::0.5\" --nth 0 --pack kept"
+    }
+   ]
+  },
+  {
+   "words": "GIANT HOOK: its tell, its strike at the first tick and three and five ticks on, its recovery",
+   "cells": [
+    {
+     "name": "tellHook",
+     "step": 18816,
+     "tick": 18353,
+     "word": "tell hook",
+     "pxPerL": 64.91815476190476,
+     "sha256": "e557a294b967723d4d8d1cfa2949a85d5500693866430d1069f9b989af1076b9",
+     "box": [
+      1039,
+      393,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 0 --moment \"tell:hook:0.6\" --nth 0 --pack kept"
+    },
+    {
+     "name": "strikeHook@0",
+     "step": 18843,
+     "tick": 18380,
+     "word": "strike hook",
+     "pxPerL": 64.91815476190476,
+     "sha256": "9c6a0251ab635553b976c34b6950f5d17eaffa618a9e31c2d9e6aeaa877fde75",
+     "box": [
+      1039,
+      393,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 0 --moment \"strike:hook:0\" --nth 0 --pack kept --after 0"
+    },
+    {
+     "name": "strikeHook@3",
+     "step": 18846,
+     "tick": 18383,
+     "word": "strike hook",
+     "pxPerL": 64.91815476190476,
+     "sha256": "d8a1232b663e1bf5bcff19d6c64af8755e43e45e2e65372167cac15012ab413b",
+     "box": [
+      1039,
+      393,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 0 --moment \"strike:hook:0\" --nth 0 --pack kept --after 3"
+    },
+    {
+     "name": "strikeHook@5",
+     "step": 18848,
+     "tick": 18385,
+     "word": "strike hook",
+     "pxPerL": 64.91815476190476,
+     "sha256": "3fde2b859b3b1182bd516bd625941e5d42a55682a7051a487c275193d5a7e3b7",
+     "box": [
+      1039,
+      393,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 0 --moment \"strike:hook:0\" --nth 0 --pack kept --after 5"
+    },
+    {
+     "name": "recHook",
+     "step": 18858,
+     "tick": 18395,
+     "word": "recovery hook",
+     "pxPerL": 64.91815476190476,
+     "sha256": "db584e6173be3cebf3d1c24b4145be86ea31bc5d91b93317e930d7de51231fde",
+     "box": [
+      1039,
+      393,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 0 --moment \"recovery:hook:0.3\" --nth 0 --pack kept"
+    }
+   ]
+  },
+  {
+   "words": "WARCRY RALLY: its tell, strike and recovery; and his OPENING",
+   "cells": [
+    {
+     "name": "tellG1",
+     "step": 19138,
+     "tick": 18675,
+     "word": "tell warcry",
+     "pxPerL": 64.91815476190476,
+     "sha256": "86aa06d0708438f9f1c22d1d888d10fe8598896fe80d4398a0ddeb5bc1a8b88d",
+     "box": [
+      893,
+      310,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 0 --moment \"tell:warcry:0.6\" --nth 0 --pack kept"
+    },
+    {
+     "name": "strikeG1",
+     "step": 19180,
+     "tick": 18717,
+     "word": "strike warcry",
+     "pxPerL": 64.91815476190476,
+     "sha256": "02a083b728abb988d904b6c597066d381f0defd344ad99e4008959320ef546b6",
+     "box": [
+      893,
+      310,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 0 --moment \"strike:warcry:0.5\" --nth 0 --pack kept"
+    },
+    {
+     "name": "recG1",
+     "step": 19205,
+     "tick": 18742,
+     "word": "recovery warcry",
+     "pxPerL": 64.91815476190476,
+     "sha256": "4fe1ba1be8ba86cd2e2b18719278426c5dfe237ae5165cdc5c5943c988290cfd",
+     "box": [
+      893,
+      310,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 0 --moment \"recovery:warcry:0.3\" --nth 0 --pack kept"
+    },
+    {
+     "name": "opening",
+     "step": 19291,
+     "tick": 18828,
+     "word": "opening warcry",
+     "pxPerL": 64.91815476190476,
+     "sha256": "6181009109d1d656a91db267a2b0b64a55473574a0251b2173fc793021a21351",
+     "box": [
+      893,
+      310,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 0 --moment \"opening::0.5\" --nth 0 --pack kept"
+    }
+   ]
+  },
+  {
+   "words": "KILLED AT REST: the tick before, the blow (after a card panel that covers him, left out), his reel, his fall, the fade",
+   "cells": [
+    {
+     "name": "death@17",
+     "step": 19497,
+     "tick": 19034,
+     "word": "rest hook",
+     "pxPerL": 64.91815476190476,
+     "sha256": "6c7cd12def5f53938cc25f786df198645951b2c6a6fc1e9fd1d3f6eb4383bdf9",
+     "box": [
+      890,
+      301,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 0 --moment \"rest::0\" --nth 2 --pack kept --after 17"
+    },
+    {
+     "name": "death@21",
+     "step": 19521,
+     "tick": 19038,
+     "word": "no fight stands, the dead item says no diedIn",
+     "pxPerL": 64.9360222818103,
+     "sha256": "69028983485904cff56df85736d8076f830587edfbc50b8910de2c5bd8d581aa",
+     "box": [
+      890,
+      301,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 0 --moment \"rest::0\" --nth 2 --pack kept --after 21 --past-end on",
+     "handed": {
+      "id": 1723,
+      "now": 19039,
+      "deadAt": 19036,
+      "diedIn": null,
+      "stand": null,
+      "flags": 0
+     }
+    },
+    {
+     "name": "death@30",
+     "step": 19530,
+     "tick": 19047,
+     "word": "no fight stands, the dead item says no diedIn",
+     "pxPerL": 65.42587391643984,
+     "sha256": "026cdb3ce9e9c3df278ef68eae9e5fcbfbc822bda90a62952fc98f10f0a6e3d7",
+     "box": [
+      888,
+      309,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 0 --moment \"rest::0\" --nth 2 --pack kept --after 30 --past-end on",
+     "handed": {
+      "id": 1723,
+      "now": 19048,
+      "deadAt": 19036,
+      "diedIn": null,
+      "stand": null,
+      "flags": 0
+     }
+    },
+    {
+     "name": "death@45",
+     "step": 19545,
+     "tick": 19062,
+     "word": "no fight stands, the dead item says no diedIn",
+     "pxPerL": 67.49021395478798,
+     "sha256": "7c1b68494588e1a88dc018d31a5c595130ce9417d01e8b1294cd7ea9288c5448",
+     "box": [
+      862,
+      352,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 0 --moment \"rest::0\" --nth 2 --pack kept --after 45 --past-end on",
+     "handed": {
+      "id": 1723,
+      "now": 19063,
+      "deadAt": 19036,
+      "diedIn": null,
+      "stand": null,
+      "flags": 0
+     }
+    },
+    {
+     "name": "death@60",
+     "step": 19560,
+     "tick": 19077,
+     "word": "no fight stands, the dead item says no diedIn",
+     "pxPerL": 70.69587633774532,
+     "sha256": "d492f919f079d8554dd65d9f92bbf97cfcfaf35b222df8a565d9387a8e68a5f9",
+     "box": [
+      807,
+      414,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 0 --moment \"rest::0\" --nth 2 --pack kept --after 60 --past-end on",
+     "handed": {
+      "id": 1723,
+      "now": 19078,
+      "deadAt": 19036,
+      "diedIn": null,
+      "stand": null,
+      "flags": 0
+     }
+    },
+    {
+     "name": "death@80",
+     "step": 19580,
+     "tick": 19097,
+     "word": "no fight stands, the dead item says no diedIn",
+     "pxPerL": 75.69887497685848,
+     "sha256": "4b4df7370c3198992598af362b640c77e6136376c1f357e9f2b6045d33936b4b",
+     "box": [
+      726,
+      515,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay replays/la1-1-all-seed-0.json --fight 0 --moment \"rest::0\" --nth 2 --pack kept --after 80 --past-end on",
+     "handed": {
+      "id": 1723,
+      "now": 19098,
+      "deadAt": 19036,
+      "diedIn": null,
+      "stand": null,
+      "flags": 0
+     }
+    }
+   ]
+  }
+ ],
+ "close": [
+  "strikeHook@3",
+  "strikeG1",
+  "death@45"
+ ],
+ "seen": "No fault of the painted body: he bursts through the stakes, walks (held in the ice in the fourth cell), hooks, cries, stands open, and killed at rest he reels, kneels, falls and fades. Not his: the broad red lane with arrowheads that crosses his death is a warning of no card of his (UNKNOWN whose)."
+}

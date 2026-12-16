@@ -1,0 +1,261 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The regular Battering Rammer FROZEN in the middle of his run, his Ram at play step by step on an own ride, the dev page's own pixels, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 2522x2205.jpg",
+ "bytes": 2125950,
+ "sha256": "eb153081768579a26599dc481f24d2a2bc56713a22a73c4b39571685807c13f9",
+ "main": "main caf5e0f3",
+ "tree": "dc9496df1cf8ae9b703ac33b79c2902b5241e6e9",
+ "notTheBuild": true,
+ "ride": "the sixth level of the first land, rider all, seed 20261202, the wide window, recorded by this seat on Dec 10",
+ "replay": {
+  "file": "out/work/giants/part/la1-6-all-seed-20261202-wide.json",
+  "sha256": "385bbdc074f45d938f4ec81c58e8895034964e8a4cdbd5ae08bfb607f64cadc8",
+  "steps": 43559,
+  "playedAgainEqual": true
+ },
+ "window": {
+  "name": "wide",
+  "width": 1920,
+  "height": 1080
+ },
+ "look": "enemy_la1_battering_rammer",
+ "play": {
+  "nth": 53,
+  "of": 68,
+  "enemy": 3976,
+  "form": "regular",
+  "tougher": false,
+  "card": "Ram, Telegraphed Charger",
+  "spans": "tell 40734 to 40787 (54), strike 40788 to 40832 (45), recover none",
+  "shownFrozen": [
+   40816,
+   40817,
+   40818,
+   40819,
+   40820,
+   40821,
+   40822,
+   40823,
+   40824,
+   40825,
+   40826,
+   40827,
+   40828,
+   40829,
+   40830,
+   40831,
+   40832
+  ]
+ },
+ "pack": [
+  "common",
+  "la1",
+  "la2",
+  "la3",
+  "la4",
+  "la5",
+  "la7",
+  "la8",
+  "la6"
+ ],
+ "browser": "159.0.8154.6",
+ "again": "node src/world/bodies/big/dev/regular-steps.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-wide.json --window wide --look enemy_la1_battering_rammer --nth 53 --every 1 --lead 6 --tail 6 --follow 360x300:180:210 --pack out/work/giants/la6/pack --out out/work/giants/regular-steps/frzrun",
+ "every": {
+  "walk": 6,
+  "tell": 6,
+  "strike": 2,
+  "recover": 4
+ },
+ "close": [
+  "strike",
+  3
+ ],
+ "cutPx": [
+  100,
+  100,
+  130,
+  40
+ ],
+ "rows": [
+  {
+   "state": "walk in",
+   "steps": 6,
+   "every": 6,
+   "cells": [
+    {
+     "step": 40728,
+     "sha256": "9d09c2b651091bc7f9387b3fa8fc0f81c9b0e77f507e154a90f0554da0ff9a16"
+    }
+   ]
+  },
+  {
+   "state": "tell",
+   "steps": 54,
+   "every": 6,
+   "cells": [
+    {
+     "step": 40734,
+     "sha256": "34b662d0d701f46e7282b30a94c0a70a22c4d408d73870ead8efaf1e39cfaef6"
+    },
+    {
+     "step": 40740,
+     "sha256": "85589e2b26c2240f6dab7d5e5d9cf4cdd3ceed595944e114ff40665de0a46449"
+    },
+    {
+     "step": 40746,
+     "sha256": "e7be82c30f1d5739d5bc22e7685e5816049974cd56cf3f607b4c10e52f2773b4"
+    },
+    {
+     "step": 40752,
+     "sha256": "402a0df4fc4d457a8e57df91a8b5d574648cf543e6f4a371f1c6587a862c3c1e"
+    },
+    {
+     "step": 40758,
+     "sha256": "514c4ce2879dc10451793c466c017b577f226bcd0acaa94bc4d5d471655de7b4"
+    },
+    {
+     "step": 40764,
+     "sha256": "3c546edb76acc3db9ed85a783fe51cfd79d9d7c2132d15c03d31dbbce468eadb"
+    },
+    {
+     "step": 40770,
+     "sha256": "e1147e4ffa560ffcb050b924bd804b4090dbe56a8df5e1bd4a422e5a2f03db7c"
+    },
+    {
+     "step": 40776,
+     "sha256": "0181b81e26f7ba47e241c9ee6a508f7cc9a98ad219c864b16b05e7536ee7ff4e"
+    },
+    {
+     "step": 40782,
+     "sha256": "8a20479db4d54997adff6ce0768fbdfe39421132974ae414c5cb1d17bb028da2"
+    }
+   ]
+  },
+  {
+   "state": "strike",
+   "steps": 45,
+   "every": 2,
+   "cells": [
+    {
+     "step": 40788,
+     "sha256": "61182c9b147d4d4d2a4a3886895d69024ee242363ff559d7eee1d21503e8836b"
+    },
+    {
+     "step": 40790,
+     "sha256": "95784d5f2ecc2e95b5ddf3247bc883dc8b8d5376968df7ebc4c8fe79a356be68"
+    },
+    {
+     "step": 40792,
+     "sha256": "680a9147f9735d914239db4bed331e87c47073307033147eb5dd1867dcd3335f"
+    },
+    {
+     "step": 40794,
+     "sha256": "5c3008a551abc13fd64de6b7344ac20f18ad9b2e1af04ec819820947290b6e6c"
+    },
+    {
+     "step": 40796,
+     "sha256": "74a54aa8ca39e94e1b749fb81cf545038d768a29031580e8697cd77c296a0649"
+    },
+    {
+     "step": 40798,
+     "sha256": "93a4a527abf6d4468a7d65455d19fdd7a9c24364cd1b62be804dfe0e79df94d3"
+    },
+    {
+     "step": 40800,
+     "sha256": "8429f9f2cba8c08bf96d946e306911df934e5e89dd1631ca2d3635d9aadc109c"
+    },
+    {
+     "step": 40802,
+     "sha256": "64704350530ab2c71d7f2b8df6d2a9057e6de1cdbbcbbf901ee439fee54ccc87"
+    },
+    {
+     "step": 40804,
+     "sha256": "29380fdc1fa2053418e67799107e5462f68b6bf9459596dd044b82aaf06ad26c"
+    },
+    {
+     "step": 40806,
+     "sha256": "3e9996b8833222abe12b17824e0f6c6f918d718e8cf0fa520d0c6ab96f7e6946"
+    },
+    {
+     "step": 40808,
+     "sha256": "fc61e181454847b0259113db05529c6c71043d1d0ee015a7064bfa7a38eba01f"
+    },
+    {
+     "step": 40810,
+     "sha256": "6d7db9414e8a91492a841c8a6719353686c1ab047ad52f35ea7f5ca08b9cfcd2"
+    },
+    {
+     "step": 40812,
+     "sha256": "fce890b7737866d3e87751156812122061db420e2320bea3a390dec769c4f5e9"
+    },
+    {
+     "step": 40814,
+     "sha256": "6995d12e8a954c8082ca3fe9e8077f64b881471b1f824b8136e1f8fe1343885c"
+    },
+    {
+     "step": 40816,
+     "sha256": "39f317dceb86d01d968b796a483f862f216bd24101aa773b7755d8567921f157",
+     "shown": [
+      "frozen"
+     ]
+    },
+    {
+     "step": 40818,
+     "sha256": "bf02189971c69bcb1fbfdbabb20af58577a346714c3353f91fdc70e764affac8",
+     "shown": [
+      "frozen"
+     ]
+    },
+    {
+     "step": 40820,
+     "sha256": "211066fbf17ddd26cdd65039c4173dcbe482c371ed1289f2a9c809856ccd1d12",
+     "shown": [
+      "frozen"
+     ]
+    },
+    {
+     "step": 40822,
+     "sha256": "881aef294b031c6a96e1d13b6b98bb2474c8a343890acb8922a9d44038d3b270",
+     "shown": [
+      "frozen"
+     ]
+    },
+    {
+     "step": 40824,
+     "sha256": "55e09056747616a263948f360d6545fccc6f60d18f2260a5c2efa917d84b559f",
+     "shown": [
+      "frozen"
+     ]
+    },
+    {
+     "step": 40826,
+     "sha256": "02d9359030f246fbca05bac5fd9349355251765ef30a4882f5c2f7ca2487a2af",
+     "shown": [
+      "frozen"
+     ]
+    },
+    {
+     "step": 40828,
+     "sha256": "f1639a9fd053137ba7ae0a166cffb19a0542c7b32f65f9d58a1f9581d12ad018",
+     "shown": [
+      "frozen"
+     ]
+    },
+    {
+     "step": 40830,
+     "sha256": "fd7bda081ef8bc30ebcbc096fb7f3f62ebeb68d7f35bbaeb66ad49cf0e267c3a",
+     "shown": [
+      "frozen"
+     ]
+    },
+    {
+     "step": 40832,
+     "sha256": "e1c3d0b0154039ed8498ac8dc7c8e44458fb5c05f55a171188bf8cdfc9ae3fbb",
+     "shown": [
+      "frozen"
+     ]
+    }
+   ]
+  }
+ ],
+ "seen": "caught by ice in the middle of his run he stops where the hit found him and holds the low pose of his run, his helm, tunic and limbs washed pale blue, pale shards at his feet, the hits' numbers and sparks over him; the lane of his run stays laid under and before him the while. A second Rammer close beside him is washed the same blue at the same steps. The rules hold him no longer at the step after the last picture: he is felled while still held, so this play shows no thaw out of a run, and the tool, which follows a living body, shows no step of his fall. Here the blue of the two bodies reads over the red lane; the see-through shards read weakly over it. The ice and the held pose are not this seat's; his keys under them are"
+}

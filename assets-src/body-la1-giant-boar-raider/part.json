@@ -1,6 +1,7 @@
 {
   "part": "body-la1-giant-boar-raider",
   "pack": "la1",
+  "dangerTest": true,
   "size": {
     "px": 484,
     "L": 1.85,

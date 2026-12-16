@@ -1,6 +1,7 @@
 {
   "part": "body-la5-giant-frost-draugr",
   "pack": "la5",
+  "dangerTest": true,
   "size": {
     "px": 430,
     "L": 1.85,

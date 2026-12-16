@@ -1,0 +1,490 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Siege-Breaker Ogre HELD BY ICE IN THE RECOVERY OF HIS QUAKE, upright phone, his Quake at play step by step on an own ride, the dev page's own pixels, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 2282x3515.jpg",
+ "bytes": 2543999,
+ "sha256": "b67b9084d82c25e68e387e743e2de6b4d6ff596978944790dc2035bffacc3033",
+ "main": "main caf5e0f3",
+ "tree": "ac704acfe320ea54f3115593a16247e1f67c2c21",
+ "notTheBuild": true,
+ "ride": "the first level of the first land, rider all, seed 20261202, the upright phone's window, recorded by this seat on Dec 11",
+ "replay": {
+  "file": "out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json",
+  "sha256": "b6255285b91170abb88284f1b994801cb0f3e9a501cda39ef48de0fe303324ef",
+  "steps": 39633,
+  "playedAgainEqual": true
+ },
+ "window": {
+  "name": "phoneUpright",
+  "width": 1179,
+  "height": 2556
+ },
+ "look": "enemy_la1_siege_breaker_ogre",
+ "play": {
+  "nth": 2,
+  "of": 5,
+  "enemy": 5052,
+  "form": "boss",
+  "tougher": false,
+  "card": "B3",
+  "spans": "tell 38956 to 39027 (72), strike 39028 to 39087 (60), recover 39088 to 39157 (70)",
+  "shownFrozen": [
+   39103,
+   39104,
+   39105,
+   39106,
+   39107,
+   39108,
+   39109,
+   39110,
+   39111,
+   39112,
+   39113,
+   39114,
+   39115,
+   39116,
+   39117,
+   39118,
+   39119,
+   39120,
+   39121,
+   39122,
+   39123,
+   39124,
+   39125
+  ]
+ },
+ "pack": [
+  "common",
+  "la1",
+  "la4",
+  "la5",
+  "la7",
+  "la8"
+ ],
+ "browser": "159.0.8154.6",
+ "again": "node src/world/bodies/big/dev/regular-steps.mjs --replay out/work/giants/part/la1-1-all-seed-20261202-phone-upright.json --window phoneUpright --look enemy_la1_siege_breaker_ogre --nth 2 --every 1 --lead 6 --tail 6 --follow 400x340:200:250 --pack out/work/giants/capb/pack --out out/work/giants/regular-steps/ogreice-ph2",
+ "every": {
+  "walk": 6,
+  "tell": 9,
+  "strike": 6,
+  "recover": 4
+ },
+ "close": [
+  "recover",
+  6
+ ],
+ "cutPx": [
+  90,
+  90,
+  250,
+  40
+ ],
+ "rows": [
+  {
+   "state": "walk in",
+   "steps": 6,
+   "every": 6,
+   "cells": [
+    {
+     "step": 38950,
+     "sha256": "4d789edf0ec71607e93d355410d30a45ac8bee80186ceed6750ef77b1891a524",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "tell",
+   "steps": 72,
+   "every": 9,
+   "cells": [
+    {
+     "step": 38956,
+     "sha256": "786163208fb618e11f781a4244ed6de26a40fa182b5bf89a22aa8a3a953de0cc",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 38965,
+     "sha256": "7858d55cb8c35c40c89adabe32714414efb8d3294d4f01bed19d25c7c518fbd1",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 38974,
+     "sha256": "08b59229a5e490a632a201e9896572f61333a60599c994f2b69190b77156ec89",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 38983,
+     "sha256": "c8dd43b77e9b9a3a89c797f8460fd444576817c099602420df0e8405a04ec912",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 38992,
+     "sha256": "81e8e49de174f83b181c88299e9da69f0c965d382babd4e6ebf7e09171861795",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39001,
+     "sha256": "3a331a7ed23a0bd09eb3ee76fde584bbd6e355b4e33a4a3bdf97b0026e317fb8",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39010,
+     "sha256": "d9f3205c6c59415979b5410b3c05a86e69978a1ce12c31a01d40af24562dd40f",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39019,
+     "sha256": "fb5febdf6c6eae1c2a8ae239a5d73162b737b0d5afea82f81dc03d8dc6323b94",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "strike",
+   "steps": 60,
+   "every": 6,
+   "cells": [
+    {
+     "step": 39028,
+     "sha256": "31f3a30705a9c0cffd1f2d94e4282ab8f2bad7b3354e68008e8d37d1904f84b6",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39034,
+     "sha256": "312ce5fdb84163e8c2bd7430d7b842feb4215968ae9d1cfca007d2fe12db609a",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39040,
+     "sha256": "1b87f1ce3b1ad7e654c9757c4ab860047d451766b24f63b7a5debc899061a2d2",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39046,
+     "sha256": "1f16a97187a173dc706c50ca66c2444fd53ffe45c7c2b5993be478ba5b10e286",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39052,
+     "sha256": "3c07f659cff1968f1bbcb8a5c7c3143b7be1b97937d3fd80ed6111a2e0816b3e",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39058,
+     "sha256": "beaef6a327d27e911e984c4f955dddb8be8cdb3d7777bce3dbe40f03ab3ffd80",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39064,
+     "sha256": "95432e845f01b12311315867def6fe0a263efd5aaacf69588d0a0dae7e1b6bd3",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39070,
+     "sha256": "f91844c0d77414fce455d95948234e1e7c34f7849c75b4656bd5a140d965096a",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39076,
+     "sha256": "5fe3559c0ec989a4abb31ba51b09259958c6f6aebcf0cce61d55cea45f5af9bd",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39082,
+     "sha256": "e72af99c9f1ef13e0549bbedff16636586dc4891867b93188950bebd4af71f07",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "recover",
+   "steps": 70,
+   "every": 4,
+   "cells": [
+    {
+     "step": 39088,
+     "sha256": "ac25ded600632eef6d0381d52846b1d1848eafa010559ac02b92050f438b3d0a",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39092,
+     "sha256": "defad96194dde94e7075c501ba4a6f09c6298b2eda364372e8750552e65aa477",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39096,
+     "sha256": "d3b18a90d37480569f88c16f919aebddd0920e0a5c8bde2115523ecc45dbecfb",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39100,
+     "sha256": "91d16f9b6f389799a2ff4f05cd77f7cb12b738202cab9fff6722ceaf9ae2e0a3",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39104,
+     "sha256": "c6da7b409a371d732abecfc50814580305abcec96012ee10cd244f4974213b7e",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 39108,
+     "sha256": "897a7df1a091bcf260d4b6d445c2d260fe3d977c5cffd94f09ea368be7fe32a7",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 39112,
+     "sha256": "d00570f1d794e0929e8b64aef3f45d7682f50dcc32dd9203cf08e7f5be86fc1f",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 39116,
+     "sha256": "a716a057b336f427267173628028c23612592472c714ff145ecab719ef022b2b",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot",
+      "shock"
+     ]
+    },
+    {
+     "step": 39120,
+     "sha256": "d792c558bf3bca19bd0d17001421ce1bb940edfd9ea82f83a1e5082b70e91f8b",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 39124,
+     "sha256": "8af77cda2522de977a26a1dbe9cceb384548f057e144dcc2c2926f17b8f8f151",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 39128,
+     "sha256": "94bc8ed79ef6496e600bd6d54cb8206a5150fe884af765cb1716510f419e4336",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    },
+    {
+     "step": 39132,
+     "sha256": "9b973949487bec7ac5c9053cf171981045c76d8b7d23c494ae664d42fd152796",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    },
+    {
+     "step": 39136,
+     "sha256": "9dae0fcac46279672da1b0fd39356b37b116775a7557f1c2bb81408369eb2c0b",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    },
+    {
+     "step": 39140,
+     "sha256": "8343ce5b535a7b66c0647355ad42cc9aa095f26fd232d448b933a7c2494dc84f",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39144,
+     "sha256": "3237fbfe48fe80b80be9ed511bd61672becd99d959aef3cbee2b7c60bf913bb8",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39148,
+     "sha256": "27a5a7311137f00252833199f6803e6ae339587c4e38f822afe7875de33954a2",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39152,
+     "sha256": "ff2b0213171f6666d269304b9578be169e6352238707a69c8782b95976fb26d2",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    },
+    {
+     "step": 39156,
+     "sha256": "b2651a6461f400ccf5fe9d64cd58b1cf00736cd779368cc06e970e339df0e142",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "walk out",
+   "steps": 6,
+   "every": 6,
+   "cells": [
+    {
+     "step": 39158,
+     "sha256": "162c02ef8771fe3499bca96177a1e46fb21e68e56a78cb6cdd3cf72b53e33836",
+     "shown": [
+      "bleed",
+      "chill",
+      "rot",
+      "slow"
+     ]
+    }
+   ]
+  }
+ ],
+ "seen": "he tells his Quake with the knight pressed to him and the ground's red mark spreading round his feet, strikes, and stands in the recovery upright with his club on his shoulder. Caught by ice early in the recovery, the ice stands over him as a block of pale shards a good third taller than he is; under it he is seen pale and blue grey in the key of the recovery he stood in, and does not move, the knight's hits and their sparks going over the block. When the ice ends he stands in that same key, a few shards thinning at his feet, to the recovery's end. On the upright phone he is large enough to be read under the ice at 100 percent. By the rules (read again by this seat's scratch) he stands on one spot at every step of the recovery and it is not shortened by the ice: its start and its end are both put off at every step shown frozen but the first. The ice block and its place are not this seat's; his keys under it are.",
+ "strikeIs": "HIS QUAKE",
+ "heldBy": "The ice is laid by the scene's own item round the box the body tells of the key it stands in (src/world/bodies/ice.ts, noteBody; src/world/bodies/big/painter.ts): held, he stands in one key with no motion of the code's and no hit is read (src/world/bodies/big/big.ts); the keys under the ice are this body's."
+}

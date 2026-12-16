@@ -110,6 +110,9 @@ describe('the painted ice as cut, the lay GLASS (the lead\'s ruling of Dec 4, 20
     expect(row).toBe(s.order.length - 1);
     // the wash: the body's own shape at the body's place in the plan's ice, at half the code ice's shaft (GLASS.wash: the lay BOTH, the lead, Dec 4, 2026, 2:20 PM MT; tests/world/bodies/ice-mark.test.ts)
     expect([veil.x, veil.y, veil.alpha, veil.add]).toEqual([3, 4, ICE.fill * GLASS.wash, false]);
+    // THE WASH IS THE BODY'S ONE SHAPE: it is found above as the first shape in the ice's colour, so a second shape of any other colour was
+    // counted by no clause; here every shape of the held body is counted
+    expect(s.pics.filter((p) => p.frame.includes('/flash-'))).toHaveLength(1);
     // the ice is told round the body's own box
     expect(icedBox()).toEqual({ id: 0, ...BOX, alpha: 1 });
   });
@@ -270,6 +273,13 @@ describe('the painted ice as cut, the lay GLASS (the lead\'s ruling of Dec 4, 20
     expect(gold.every((n) => s.pics[n]!.alpha === 1)).toBe(true);
     const veil = s.pics.findIndex((p) => p.frame.includes('/flash-') && p.tint === iceBlock().rgb);
     expect(veil).toBeGreaterThan(Math.max(...gold));
+    // THE ELITE'S SHAPES ARE ITS RIM'S LINES AND THE WASH, AND NOT ONE MORE: the gold is found above by its colour and the wash by the ice's, so
+    // the rim's dark lines and a shape of any other colour were counted by no clause; held, it lays the shapes the same elite lays not held and
+    // one more, the wash
+    const free = sink(40);
+    elite(item({ form: 'elite' }), free.sink);
+    const shapes = (pics: Pic[]): number => pics.filter((p) => p.frame.includes('/flash-')).length;
+    expect(shapes(s.pics)).toBe(shapes(free.pics) + 1);
     const before = s.pics.map((p, n) => (isIce(p) && n !== cluster ? n : -1)).filter((n) => n >= 0);
     expect(before.length).toBeGreaterThanOrEqual(2);
     expect(Math.min(...before)).toBeGreaterThan(veil);

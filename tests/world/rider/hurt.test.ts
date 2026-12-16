@@ -67,13 +67,15 @@ describe('the hurt\'s outline: the rider\'s painter on the scene\'s own item', (
     expect(poseAt(item, end).hurt).toBe(0);
   });
 
-  it('holds one steady width for the whole safety and is thrown by reduce_motion_rider_hit_jolt_L only while the scene says Reduce Motion is on (the bit reduceMotion, R63): skipped until the scene sets it and FLAG names it', (ctx) => {
+  it('holds one steady width for the whole safety and is thrown by reduce_motion_rider_hit_jolt_L only while the scene says Reduce Motion is on (the bit reduceMotion, R63), which the scene sets and FLAG names', () => {
     const bit = FLAG.reduceMotion;
     const { model, state } = begin();
     model.setReduceMotion(true);
     step(model, state);
     let item = step(model, state, true);
-    if ((item.flags & bit) === 0) ctx.skip();
+    // the guard that skipped this test where the scene set no bit is gone (Dec 11, 2026, the keeper's LOT PG):
+    // a scene that sets none is red here, and not unrun
+    expect((item.flags & bit) !== 0, 'the scene sets the bit reduceMotion on its rider').toBe(true);
     const at = state.clock.tick, end = item.endAt ?? at + safety;
     const widths = new Set<number>();
     for (let now = at; now < end; now++) {
@@ -89,11 +91,13 @@ describe('the hurt\'s outline: the rider\'s painter on the scene\'s own item', (
     expect(poseAt(item, end).hurt).toBe(0);
   });
 
-  it('ends on the tick the scene names as the safety\'s end (endAt, R63 of kit/REQUESTS.md): skipped until the scene\'s rider carries it', (ctx) => {
+  it('ends on the tick the scene names as the safety\'s end (endAt, R63 of kit/REQUESTS.md), which the scene\'s rider carries', () => {
     const { model, state } = begin();
     step(model, state);
     const item = step(model, state, true);
-    if (item.endAt === undefined) ctx.skip();
+    // the guard that skipped this test where the scene's rider carried no endAt is gone (Dec 11, 2026, the
+    // keeper's LOT PG): a rider without it is red here, and not unrun
+    expect(item.endAt, 'the scene\'s rider carries the tick the safety ends (endAt)').toBeDefined();
     const end = item.endAt!;
     expect(end).toBeGreaterThan(state.clock.tick);
     expect(poseAt(item, end - 1).hurt).toBeGreaterThanOrEqual(lineNumber('edge_dark_L'));

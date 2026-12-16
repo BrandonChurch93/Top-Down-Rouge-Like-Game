@@ -1,0 +1,346 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Skull-Banner Warchief SHOWN IN ICE WHILE HIS ROAR RUNS ON, upright phone, his Roar at play step by step on an own ride, the dev page's own pixels, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 2018x3730.jpg",
+ "bytes": 2408234,
+ "sha256": "1e1b9a26e5e5fc62d008e28b53e9e87265b5b1418c7d257142db22d1f6f3eeaf",
+ "main": "main caf5e0f3",
+ "tree": "c8bba86b877860b9f55749a33e876bb203d1d84c",
+ "notTheBuild": true,
+ "ride": "the sixth level of the first land, rider all, seed 20261202, the upright phone's window, recorded by this seat on Dec 11",
+ "replay": {
+  "file": "out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json",
+  "sha256": "a58f71ea5d342fa47ff5d6b3740eea5b73ea630cb5df5e5176ab963a6be494ca",
+  "steps": 43825,
+  "playedAgainEqual": true
+ },
+ "window": {
+  "name": "phoneUpright",
+  "width": 1179,
+  "height": 2556
+ },
+ "look": "enemy_la1_skull_banner_warchief",
+ "play": {
+  "nth": 4,
+  "of": 6,
+  "enemy": 4569,
+  "form": "boss",
+  "tougher": false,
+  "card": "W2",
+  "spans": "tell 43547 to 43600 (54), strike 43601 to 43660 (60), recover 43661 to 43696 (36)",
+  "shownFrozen": [
+   43627,
+   43628,
+   43629,
+   43630,
+   43631,
+   43632,
+   43633,
+   43634,
+   43635,
+   43636,
+   43637,
+   43638,
+   43639,
+   43640,
+   43641,
+   43642,
+   43643,
+   43644,
+   43645,
+   43646,
+   43647,
+   43648,
+   43649
+  ]
+ },
+ "pack": [
+  "common",
+  "la1",
+  "la4",
+  "la5",
+  "la7",
+  "la8"
+ ],
+ "browser": "159.0.8154.6",
+ "again": "node src/world/bodies/big/dev/regular-steps.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json --window phoneUpright --look enemy_la1_skull_banner_warchief --nth 4 --every 2 --lead 6 --tail 6 --follow 440x470:220:410 --pack out/work/giants/capb/pack --out out/work/giants/regular-steps/wcice-ph4",
+ "every": {
+  "walk": 6,
+  "tell": 8,
+  "strike": 4,
+  "recover": 12
+ },
+ "close": [
+  "strike",
+  16
+ ],
+ "cutPx": [
+  120,
+  120,
+  370,
+  20
+ ],
+ "rows": [
+  {
+   "state": "walk in",
+   "steps": 6,
+   "every": 6,
+   "cells": [
+    {
+     "step": 43541,
+     "sha256": "4fdc324fdccf18557752c0e69ba90c5c41cea2c5a814f5fd98bfc4c1a20579ea",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "tell",
+   "steps": 54,
+   "every": 8,
+   "cells": [
+    {
+     "step": 43547,
+     "sha256": "7cb290a2a1386d49c99f5581d2b8d4ac737cddf56f23438e1a875fce9052da44",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    },
+    {
+     "step": 43555,
+     "sha256": "af229687df305da757acef5a4464068e1f0216631cfdd609a6338ef95d31d834",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    },
+    {
+     "step": 43563,
+     "sha256": "f082a2b73fe99fe5064e737cd33bab919c95cffc628302d794f68c8240ee938b",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    },
+    {
+     "step": 43571,
+     "sha256": "0dbc4e41ca876728759bfe65ba50cb5c75f89c7f546eff0df460e36094540d7a",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    },
+    {
+     "step": 43579,
+     "sha256": "0d79e4b34ae9de944d0217a802adba98d858acb269090da8316d8c132c039626",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    },
+    {
+     "step": 43587,
+     "sha256": "9d574e80f98f733bd1703fe37bed49a05c8501425044b8a358518bd84cec58df",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    },
+    {
+     "step": 43595,
+     "sha256": "11e5b63bf3edb29f9baae9c66a77c673d9850f9a0b3e188a73d0ae4d9ca04e96",
+     "shown": [
+      "bleed",
+      "rot",
+      "smite"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "strike",
+   "steps": 60,
+   "every": 4,
+   "cells": [
+    {
+     "step": 43601,
+     "sha256": "1e3a155dfaae86ea13dba46b17429fe14f2d23f8e5dd36d9c8f9c54de4f53ca2",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    },
+    {
+     "step": 43605,
+     "sha256": "fafe36458c66c3c518a9efdcc37701d7273194fcf9d363c75125cb160bc8c7a5",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    },
+    {
+     "step": 43609,
+     "sha256": "5b394c933130d065473a754e1db6f3e2d46945dab9c10cc6182bda9a540be59d",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    },
+    {
+     "step": 43613,
+     "sha256": "81b310fe50e19e6c04a8451e2545145783675492cea77008b597edb6d83cc433",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    },
+    {
+     "step": 43617,
+     "sha256": "c9316b7e3bfa374fd1a27943e7e629077642be9efc9aef8a5808110145134a6d",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    },
+    {
+     "step": 43621,
+     "sha256": "8410e2209bed7ec03c2c139347fdb9dd7a921a97e961a819c83ed4cbfd813876",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    },
+    {
+     "step": 43625,
+     "sha256": "610eaed5114ea0dde303f2b198cde1dec2a4d1780f01828d22be7777dfcbcc18",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    },
+    {
+     "step": 43629,
+     "sha256": "0f44d8d91dea8f9d167d3d254a2490c7e2d7dd8e3456ec13de5a79c394e3e073",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 43633,
+     "sha256": "f68a14507b596a9f0cc795a6cf1f84aec2fe9ec5203363f904dac1ab5213ea7a",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 43637,
+     "sha256": "2174da7311292a70287f78c8421fea65770ea119532d1aeed0ed67f449a92ee2",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 43641,
+     "sha256": "2bb4acb31fc1ed67720bc03001d6ea4e22afd78ea4987ecbf9e8e96f0acb79d7",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 43645,
+     "sha256": "395da091f49973ad2e5ec41ebc155cd1d4d58afb295a29228f0a62a86e6e8ffb",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 43649,
+     "sha256": "52171304bb807f5086e0998bcb79809aa1d845eaac81933d3891a44dfc1298d0",
+     "shown": [
+      "bleed",
+      "frozen",
+      "rot"
+     ]
+    },
+    {
+     "step": 43653,
+     "sha256": "3d0986b3371daf2c057223086870b03bd301a64ae24e1a0b7ee4d86298b4ce2e",
+     "shown": [
+      "bleed",
+      "rot",
+      "smite"
+     ]
+    },
+    {
+     "step": 43657,
+     "sha256": "5c5d172e19b60781821d0fc3c9f4a5ce8aa3b2b68c05ac0f4314ae812a05280d",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "recover",
+   "steps": 36,
+   "every": 12,
+   "cells": [
+    {
+     "step": 43661,
+     "sha256": "0265089d2915b070fe788f6153b07e32d45c7aeedd9b921581720f5f64d0d20a",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    },
+    {
+     "step": 43673,
+     "sha256": "44c80a453756040998d692626a6bdec32fdfaed09e7a06778e12bd36d66a6f0e",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    },
+    {
+     "step": 43685,
+     "sha256": "7e1a0483b25df53cc360068f22972cd770e327f0a2548db552900e525a6ae3a2",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "walk out",
+   "steps": 6,
+   "every": 6,
+   "cells": [
+    {
+     "step": 43697,
+     "sha256": "58a2ca477bb2829ffa114127b76ba5a3bb1d6d18056c0d67c164a2d686b1468d",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    }
+   ]
+  }
+ ],
+ "seen": "he tells standing hunched with his sword low, then throws the standard up in his fist and roars, the gust's pale curls going out over the ground, and stands in that one key through the strike. Part way through it the ice comes: a block of pale shards stands over his body while the Roar goes on; under it he is seen pale and blue grey in the roar's key, the skull and the top of the banner standing clear above the block. I saw no change of key under the ice in these cells (the strike of the Roar is one key held), so nothing is seen to move under the block but the game's own marks. The ice ends inside the strike; he stands in the same key and goes into the recovery. One cell before the ice is the pale flash of a hit. What it reads as to my eye: a boss cased in ice whose attack is not stopped. By the rules (read again by this seat's scratch) he stands on one spot, and the start and the end of the strike do not move at any of the 23 steps shown frozen: the recovery begins at the step it would have begun at without the ice. The ice block and its place are not this seat's; his keys under it are.",
+ "strikeIs": "HIS ROAR",
+ "heldBy": "HE IS NOT HELD HERE: a freeze that falls in a boss's tell or strike holds nothing and the attack's timing does not change (game-plan/LEAD-RULINGS.md, LR67; src/sim/boss/index.ts, frozen), so his keys run on (src/world/bodies/big/big.ts, FREE_OF_A_HOLD). The ice is laid by the scene's own item round the box the body tells of the key it stands in (src/world/bodies/ice.ts, noteBody); the keys under it are this body's.",
+ "pictureEvery": 2
+}

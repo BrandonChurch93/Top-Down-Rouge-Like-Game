@@ -84,6 +84,19 @@ describe('the target buildPart is handed', () => {
     }
   });
 
+  it('a number above 0 and under 1 is a number above 0 too: it builds at that number, every frame a picture of one pixel at least and of all its bytes', () => {
+    // the test's own: half a pixel for 1 L, under every window's and above 0
+    const UNDER_ONE = 0.5;
+    const built = build(UNDER_ONE);
+    expect(built.pxPerL).toBe(UNDER_ONE);
+    expect(built.frames.map((f) => f.key)).toEqual([`${FOLDER}/p`]);
+    for (const f of built.frames) {
+      expect(f.img.width).toBeGreaterThanOrEqual(1);
+      expect(f.img.height).toBeGreaterThanOrEqual(1);
+      expect(f.img.data.length).toBe(f.img.width * f.img.height * CHANNELS.length);
+    }
+  });
+
   for (const [what, target, told] of NO_TARGET) {
     it(`${what} is refused by a word that says what was handed (${told})`, () => {
       let said = '';

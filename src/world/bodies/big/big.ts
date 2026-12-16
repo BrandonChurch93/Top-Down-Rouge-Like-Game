@@ -16,7 +16,7 @@ import type { Clip } from '../clip';
 import { easeInOut, easeOut, keyAt, tellLoad } from '../clip';
 import type { CodeMotion } from '../plan';
 import type { BigTimes } from './plan';
-import { leanOf, wayOf } from './way';
+import { leanAt, wayOf } from './way';
 
 /** The three clips of one attack of a fight, with its times in ticks as the rules count them. */
 export interface BigAttack {
@@ -545,8 +545,9 @@ function posed(clips: BigClips, at: BigMoment, now: number, still: boolean): Big
     return recoiled(clips, { frame: `rest-${keyAt(c, t) + 1}`, clip: 'rest', key: keyAt(c, t), t, squash: sq * BREATH_SHARE * Math.sin((TURN * t) / c.ticks), tilt: 0, alpha: 1 }, at, now);
   }
   // the walk: two bobs to a stride of two steps, leaning where it goes: up or down the screen by the share of
-  // its way that goes there, upright on a level way and where it says no way (./way.ts)
-  const lean = tilt * WALK_LEAN_SHARE, leant = lean * leanOf(at.way);
+  // its way that goes there, upright on a level way; where it says no way, the whole lean as before where
+  // it moves or says no speed, and none where it stands (./way.ts, leanAt: the lead's ruling gp176)
+  const lean = tilt * WALK_LEAN_SHARE, leant = lean * leanAt(at);
   const pace = clips.pace;
   if (pace && (at.speed === undefined || at.speed <= pace.maxLs)) {
     const c = pace.clip, t = clock(c.ticks), shown = keyAt(c, t), key = pace.keys?.[shown] ?? shown;

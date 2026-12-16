@@ -102,16 +102,17 @@ describe('a turn inside a turn: the rider\'s painter on the scene\'s own item', 
   // MEASURED on the scene's own item (Dec 3, 2026, the tree of main 7fcf9876, which gives `sinceBefore` and no
   // `turnFrom`): five turns each 1 to 4 ticks after the last jump on the third, fourth and fifth (at 3 ticks apart
   // by a width of 1.0, where a step of the flip is a third). The scene's builder gives `turnFrom` in SCENE 27
-  // (on main since 2b954df4, T31), and from that tree on this test runs; where a scene's item carries none it
-  // skips itself.
-  it('takes a third turn inside the second, and every turn of a row, up where he stood, where the scene gives turnFrom: rows of five turns 1 to 5 ticks apart, no jump of width on any tick, no picture of no width at any quarter of a tick', (ctx) => {
+  // (on main since 2b954df4, T31), and from that tree on this test runs. It skipped itself where a scene's item
+  // carried none; that guard is gone (Dec 11, 2026, the keeper's LOT PG): where the scene's item carries none
+  // this test is red, and not unrun.
+  it('takes a third turn inside the second, and every turn of a row, up where he stood, where the scene gives turnFrom: rows of five turns 1 to 5 ticks apart, no jump of width on any tick, no picture of no width at any quarter of a tick', () => {
     const given = (item: WorldItem): number | undefined => item.turnFrom;
     {
       const { model, state } = begin();
       model.setReduceMotion(false);
       step(model, state);
       turn(state);
-      if (given(step(model, state)) === undefined) ctx.skip();
+      expect(given(step(model, state)), 'the scene\'s item names where the turn before stood (turnFrom)').toBeDefined();
     }
     const rows: number[][] = [];
     for (let gap = 1; gap < flip; gap += 1) rows.push([gap, gap, gap, gap]);

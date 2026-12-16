@@ -174,6 +174,8 @@ describe('a long hold tells its end before it comes (BUILD-56 point 1 (g))', () 
       const told = held(now, FREEZE, true), bare = held(now, FREEZE, false);
       expect(told.ice).toEqual(bare.ice);
       expect(told.rest).toEqual(bare.rest);
+      // the same under Reduce Motion ("The ordinary Freeze of 0.75 s needs none"): no still change either, the ice as strong told as untold
+      expect(held(now, FREEZE, true, true).ice).toEqual(held(now, FREEZE, false, true).ice);
     }
   });
 
@@ -183,6 +185,9 @@ describe('a long hold tells its end before it comes (BUILD-56 point 1 (g))', () 
       const h = held(now, PHIAL, true, true), bare = held(now, PHIAL, false, true);
       const see = holdEndSee(holdEndAt(SINCE, SINCE + PHIAL, now, true));
       expect(h.rest).toEqual(bare.rest);
+      // every piece: the ice stands under Reduce Motion, and the told body is laid the untold body's pieces, one for one
+      expect(bare.ice.length).toBeGreaterThan(0);
+      expect(h.ice.map((p) => p.frame)).toEqual(bare.ice.map((p) => p.frame));
       h.ice.forEach((p, k) => {
         expect(p.x).toBe(bare.ice[k]!.x);
         expect(p.alpha).toBeCloseTo(bare.ice[k]!.alpha * see, 12);

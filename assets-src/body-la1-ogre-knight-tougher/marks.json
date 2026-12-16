@@ -1,0 +1,442 @@
+{
+ "made_by": [
+  "make.py",
+  "assets-src/body-la1-ogre-knight/cut-keys.py",
+  "assets-src/body-la1-ogre-knight/derive.py",
+  "../body-common/bake.py"
+ ],
+ "files": {
+  "assets-src/body-la1-ogre-knight-tougher/keys/arrival-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_arrival.png",
+   "sha256": "cea036f5c340d1f21540c8da01205afb7864f92067725de4aedee58efd67854e"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/arrival-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_arrival.png",
+   "sha256": "cea036f5c340d1f21540c8da01205afb7864f92067725de4aedee58efd67854e"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/arrival-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_arrival.png",
+   "sha256": "cea036f5c340d1f21540c8da01205afb7864f92067725de4aedee58efd67854e"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/arrival-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_arrival.png",
+   "sha256": "cea036f5c340d1f21540c8da01205afb7864f92067725de4aedee58efd67854e"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/arrival-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_arrival.png",
+   "sha256": "cea036f5c340d1f21540c8da01205afb7864f92067725de4aedee58efd67854e"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/arrival-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_arrival.png",
+   "sha256": "cea036f5c340d1f21540c8da01205afb7864f92067725de4aedee58efd67854e"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/arrival-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_arrival.png",
+   "sha256": "cea036f5c340d1f21540c8da01205afb7864f92067725de4aedee58efd67854e"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/arrival-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_arrival.png",
+   "sha256": "cea036f5c340d1f21540c8da01205afb7864f92067725de4aedee58efd67854e"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/arrival-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_arrival.png",
+   "sha256": "cea036f5c340d1f21540c8da01205afb7864f92067725de4aedee58efd67854e"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/death-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_death.png",
+   "sha256": "2fe50f4307401ceb1480b1cc6a375675510719093b2faf972dafc91006775506"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/death-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_death.png",
+   "sha256": "2fe50f4307401ceb1480b1cc6a375675510719093b2faf972dafc91006775506"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/death-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_death.png",
+   "sha256": "2fe50f4307401ceb1480b1cc6a375675510719093b2faf972dafc91006775506"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/death-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_death.png",
+   "sha256": "2fe50f4307401ceb1480b1cc6a375675510719093b2faf972dafc91006775506"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/death-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_death.png",
+   "sha256": "2fe50f4307401ceb1480b1cc6a375675510719093b2faf972dafc91006775506"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/death-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_death.png",
+   "sha256": "2fe50f4307401ceb1480b1cc6a375675510719093b2faf972dafc91006775506"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/death-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_death.png",
+   "sha256": "2fe50f4307401ceb1480b1cc6a375675510719093b2faf972dafc91006775506"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/death-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_death.png",
+   "sha256": "2fe50f4307401ceb1480b1cc6a375675510719093b2faf972dafc91006775506"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/death-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_death.png",
+   "sha256": "2fe50f4307401ceb1480b1cc6a375675510719093b2faf972dafc91006775506"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/death-4.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_death.png",
+   "sha256": "2fe50f4307401ceb1480b1cc6a375675510719093b2faf972dafc91006775506"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/death-4.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_death.png",
+   "sha256": "2fe50f4307401ceb1480b1cc6a375675510719093b2faf972dafc91006775506"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/death-4.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_death.png",
+   "sha256": "2fe50f4307401ceb1480b1cc6a375675510719093b2faf972dafc91006775506"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/hit-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t3_idlehit.png",
+   "sha256": "048f09e9d1538c5feda350c7cef3812a7657dcf23d68646bacc4cf2bd203aba7"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/hit-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t3_idlehit.png",
+   "sha256": "048f09e9d1538c5feda350c7cef3812a7657dcf23d68646bacc4cf2bd203aba7"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/hit-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t3_idlehit.png",
+   "sha256": "048f09e9d1538c5feda350c7cef3812a7657dcf23d68646bacc4cf2bd203aba7"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/hit-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t3_idlehit.png",
+   "sha256": "048f09e9d1538c5feda350c7cef3812a7657dcf23d68646bacc4cf2bd203aba7"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/hit-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t3_idlehit.png",
+   "sha256": "048f09e9d1538c5feda350c7cef3812a7657dcf23d68646bacc4cf2bd203aba7"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/hit-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t3_idlehit.png",
+   "sha256": "048f09e9d1538c5feda350c7cef3812a7657dcf23d68646bacc4cf2bd203aba7"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/hit-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t3_idlehit.png",
+   "sha256": "048f09e9d1538c5feda350c7cef3812a7657dcf23d68646bacc4cf2bd203aba7"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/hit-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t3_idlehit.png",
+   "sha256": "048f09e9d1538c5feda350c7cef3812a7657dcf23d68646bacc4cf2bd203aba7"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/hit-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t3_idlehit.png",
+   "sha256": "048f09e9d1538c5feda350c7cef3812a7657dcf23d68646bacc4cf2bd203aba7"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/idle-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t3_idlehit.png",
+   "sha256": "048f09e9d1538c5feda350c7cef3812a7657dcf23d68646bacc4cf2bd203aba7"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/idle-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t3_idlehit.png",
+   "sha256": "048f09e9d1538c5feda350c7cef3812a7657dcf23d68646bacc4cf2bd203aba7"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/idle-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t3_idlehit.png",
+   "sha256": "048f09e9d1538c5feda350c7cef3812a7657dcf23d68646bacc4cf2bd203aba7"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/idle-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t3_idlehit.png",
+   "sha256": "048f09e9d1538c5feda350c7cef3812a7657dcf23d68646bacc4cf2bd203aba7"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/idle-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t3_idlehit.png",
+   "sha256": "048f09e9d1538c5feda350c7cef3812a7657dcf23d68646bacc4cf2bd203aba7"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/idle-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t3_idlehit.png",
+   "sha256": "048f09e9d1538c5feda350c7cef3812a7657dcf23d68646bacc4cf2bd203aba7"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/move-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/move-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/move-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/move-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/move-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/move-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/move-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/move-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/move-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/move-4.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/move-4.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/move-4.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/move-5.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/move-5.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/move-5.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/move-6.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/move-6.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/move-6.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/recovery-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_recovery.png",
+   "sha256": "17cabd5d62bc9c7f458ab08eb726a938ed7e532b6c51ac8969f621fca7371fcb"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/recovery-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_recovery.png",
+   "sha256": "17cabd5d62bc9c7f458ab08eb726a938ed7e532b6c51ac8969f621fca7371fcb"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/recovery-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_recovery.png",
+   "sha256": "17cabd5d62bc9c7f458ab08eb726a938ed7e532b6c51ac8969f621fca7371fcb"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/recovery-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_recovery.png",
+   "sha256": "17cabd5d62bc9c7f458ab08eb726a938ed7e532b6c51ac8969f621fca7371fcb"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/recovery-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_recovery.png",
+   "sha256": "17cabd5d62bc9c7f458ab08eb726a938ed7e532b6c51ac8969f621fca7371fcb"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/recovery-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_recovery.png",
+   "sha256": "17cabd5d62bc9c7f458ab08eb726a938ed7e532b6c51ac8969f621fca7371fcb"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/recovery-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_recovery.png",
+   "sha256": "17cabd5d62bc9c7f458ab08eb726a938ed7e532b6c51ac8969f621fca7371fcb"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/recovery-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_recovery.png",
+   "sha256": "17cabd5d62bc9c7f458ab08eb726a938ed7e532b6c51ac8969f621fca7371fcb"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/recovery-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_recovery.png",
+   "sha256": "17cabd5d62bc9c7f458ab08eb726a938ed7e532b6c51ac8969f621fca7371fcb"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/strike-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_strike.png",
+   "sha256": "957f790b9b96bc3f768813d2c3a65a8fb7dc7c5688302b84ead7cbbdd318cadd"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/strike-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_strike.png",
+   "sha256": "957f790b9b96bc3f768813d2c3a65a8fb7dc7c5688302b84ead7cbbdd318cadd"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/strike-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_strike.png",
+   "sha256": "957f790b9b96bc3f768813d2c3a65a8fb7dc7c5688302b84ead7cbbdd318cadd"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/strike-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_strike.png",
+   "sha256": "957f790b9b96bc3f768813d2c3a65a8fb7dc7c5688302b84ead7cbbdd318cadd"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/strike-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_strike.png",
+   "sha256": "957f790b9b96bc3f768813d2c3a65a8fb7dc7c5688302b84ead7cbbdd318cadd"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/strike-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_strike.png",
+   "sha256": "957f790b9b96bc3f768813d2c3a65a8fb7dc7c5688302b84ead7cbbdd318cadd"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/strike-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_strike.png",
+   "sha256": "957f790b9b96bc3f768813d2c3a65a8fb7dc7c5688302b84ead7cbbdd318cadd"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/strike-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_strike.png",
+   "sha256": "957f790b9b96bc3f768813d2c3a65a8fb7dc7c5688302b84ead7cbbdd318cadd"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/strike-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_strike.png",
+   "sha256": "957f790b9b96bc3f768813d2c3a65a8fb7dc7c5688302b84ead7cbbdd318cadd"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/windup-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_windup.png",
+   "sha256": "ca3be3215e0a98d1609660a2bd4d66608acaaf7c56de7dd2f659d42016af74b2"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/windup-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_windup.png",
+   "sha256": "ca3be3215e0a98d1609660a2bd4d66608acaaf7c56de7dd2f659d42016af74b2"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/windup-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_windup.png",
+   "sha256": "ca3be3215e0a98d1609660a2bd4d66608acaaf7c56de7dd2f659d42016af74b2"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/windup-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_windupmid.png",
+   "sha256": "db5bcbeb2e7cab8256e0bdf6be72bc2015efa483ab7b40c112b05c9813bc7fb0"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/windup-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_windupmid.png",
+   "sha256": "db5bcbeb2e7cab8256e0bdf6be72bc2015efa483ab7b40c112b05c9813bc7fb0"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/windup-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_windupmid.png",
+   "sha256": "db5bcbeb2e7cab8256e0bdf6be72bc2015efa483ab7b40c112b05c9813bc7fb0"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/keys/windup-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_windup.png",
+   "sha256": "ca3be3215e0a98d1609660a2bd4d66608acaaf7c56de7dd2f659d42016af74b2"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/edge/windup-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_windup.png",
+   "sha256": "ca3be3215e0a98d1609660a2bd4d66608acaaf7c56de7dd2f659d42016af74b2"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/flash/windup-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_windup.png",
+   "sha256": "ca3be3215e0a98d1609660a2bd4d66608acaaf7c56de7dd2f659d42016af74b2"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/move-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/move-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/move-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/move-4.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/move-5.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/move-6.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t2_move.png",
+   "sha256": "f1097577a3ffa6c73fd9356f11c85c1950adb7c9f931571028bd5b9f89fe36f9"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/idle-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t3_idlehit.png",
+   "sha256": "048f09e9d1538c5feda350c7cef3812a7657dcf23d68646bacc4cf2bd203aba7"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/idle-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t3_idlehit.png",
+   "sha256": "048f09e9d1538c5feda350c7cef3812a7657dcf23d68646bacc4cf2bd203aba7"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/hit-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t3_idlehit.png",
+   "sha256": "048f09e9d1538c5feda350c7cef3812a7657dcf23d68646bacc4cf2bd203aba7"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/hit-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t3_idlehit.png",
+   "sha256": "048f09e9d1538c5feda350c7cef3812a7657dcf23d68646bacc4cf2bd203aba7"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/hit-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t3_idlehit.png",
+   "sha256": "048f09e9d1538c5feda350c7cef3812a7657dcf23d68646bacc4cf2bd203aba7"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/arrival-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_arrival.png",
+   "sha256": "cea036f5c340d1f21540c8da01205afb7864f92067725de4aedee58efd67854e"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/arrival-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_arrival.png",
+   "sha256": "cea036f5c340d1f21540c8da01205afb7864f92067725de4aedee58efd67854e"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/arrival-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_arrival.png",
+   "sha256": "cea036f5c340d1f21540c8da01205afb7864f92067725de4aedee58efd67854e"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/windup-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_windup.png",
+   "sha256": "ca3be3215e0a98d1609660a2bd4d66608acaaf7c56de7dd2f659d42016af74b2"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/windup-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_windupmid.png",
+   "sha256": "db5bcbeb2e7cab8256e0bdf6be72bc2015efa483ab7b40c112b05c9813bc7fb0"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/windup-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_windup.png",
+   "sha256": "ca3be3215e0a98d1609660a2bd4d66608acaaf7c56de7dd2f659d42016af74b2"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/strike-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_strike.png",
+   "sha256": "957f790b9b96bc3f768813d2c3a65a8fb7dc7c5688302b84ead7cbbdd318cadd"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/strike-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_strike.png",
+   "sha256": "957f790b9b96bc3f768813d2c3a65a8fb7dc7c5688302b84ead7cbbdd318cadd"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/strike-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_strike.png",
+   "sha256": "957f790b9b96bc3f768813d2c3a65a8fb7dc7c5688302b84ead7cbbdd318cadd"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/recovery-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_recovery.png",
+   "sha256": "17cabd5d62bc9c7f458ab08eb726a938ed7e532b6c51ac8969f621fca7371fcb"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/recovery-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_recovery.png",
+   "sha256": "17cabd5d62bc9c7f458ab08eb726a938ed7e532b6c51ac8969f621fca7371fcb"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/recovery-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_recovery.png",
+   "sha256": "17cabd5d62bc9c7f458ab08eb726a938ed7e532b6c51ac8969f621fca7371fcb"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/death-1.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_death.png",
+   "sha256": "2fe50f4307401ceb1480b1cc6a375675510719093b2faf972dafc91006775506"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/death-2.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_death.png",
+   "sha256": "2fe50f4307401ceb1480b1cc6a375675510719093b2faf972dafc91006775506"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/death-3.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_death.png",
+   "sha256": "2fe50f4307401ceb1480b1cc6a375675510719093b2faf972dafc91006775506"
+  },
+  "assets-src/body-la1-ogre-knight-tougher/baked/death-4.png": {
+   "original": "assets-src/body-la1-ogre-knight-tougher/original/t1_death.png",
+   "sha256": "2fe50f4307401ceb1480b1cc6a375675510719093b2faf972dafc91006775506"
+  }
+ }
+}

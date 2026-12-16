@@ -1,14 +1,16 @@
 {
- "sheet": "Dusk Knight - Work In Progress - The Skull-Banner Warchief killed with the standard in his hands, key by key, the game's two painters on the dev page, NOT AT PLAY, 100 and 200 percent, main 988badfc - 2498x2772.jpg",
- "bytes": 888186,
- "sha256": "16d68808fe67cfe42965882548d9c9222c05bdc37615f457ff0dec27b6e38a5e",
- "main": "main 988badfc",
- "tree": "855b73c9443efd4aaa53c4b603dbf450ff94a47b",
+ "sheet": "Dusk Knight - Work In Progress - The Skull-Banner Warchief killed with the standard in his hands, key by key, the game's two painters on the dev page, NOT AT PLAY, 100 and 200 percent, main caf5e0f3 - 2498x2772.jpg",
+ "bytes": 937713,
+ "sha256": "e0d466776dfbc24ebc287e217ebc17102b3970a1c22a47d0cc017eb141801627",
+ "main": "main caf5e0f3",
+ "tree": "03c517580b6b297a1a91425106155b963bce9c23",
  "dirty": true,
  "madeWith": {
-  "src/world/bodies/big/dev/carried-death-sheet.py": "b4508c4ad244ecc032519f9d6b7dbe626115050bd4ba60640914a184cbe6d160",
-  "src/world/bodies/big/dev/carried-death.mjs": "8922a07c3af39e492605072cde2a30d564e3b8bf1bbd3de9efd33d4e55e7f2e0",
-  "src/world/bodies/big/dev/dev.ts": "dd270a42c81e8365df17909b8caaf4936a9563100e82577f0672dc5df5e9fa6f"
+  "src/world/bodies/big/carried.ts": "62dc10a48696590420fa3d523ddf98d65aaff6e22aefac947ba502853f1548a1",
+  "src/world/bodies/big/dev/carried-death-sheet.py": "6d10f3e1f6e2e99195c7605c2e62d49e7ab88e5687eab8e20464c1fd80448721",
+  "src/world/bodies/big/dev/carried-death.mjs": "5c2337696d9482d413451d4ac5ca227864ed27269e3500a0a15bda1309990f92",
+  "src/world/bodies/big/standard.ts": "3994e2303d490fb2f25413697ed4ccde0471162cdeb9ab69864e0086250ab8e1",
+  "src/world/bodies/big/warchief.ts": "d0b6ab452951ce933ec4dcc564577232fff207b83f249647485e25b777818510"
  },
  "notAtPlay": true,
  "card": "W2",
@@ -38,8 +40,8 @@
   "left": 1.7,
   "right": 2.0
  },
- "stripSha256": "8cd3dedfdc3b6d210aca5ce842cd462313e5d808a913d44d3456aee9b89d9375",
- "factsSha256": "9b0aa91001f98da78cf514f18135cdebf070810af10b17e6face24b3811be045",
+ "stripSha256": "d9968d7c28612f1d9bff27cb53c89af91e9a53fbfb2d3ee177e5fc7d8a039994",
+ "factsSha256": "2ac23d2c1f3a7e1a348fa64dea27571a626bf36bb9fe64aa84cc32906ed5e1ba",
  "browser": "159.0.8154.6",
- "seen": "alive he holds it (over his head in tell 3 and strike 1); on the tick he dies it stands planted on the ground at his side, laid behind his body, through the hitstop and death 1; it tilts with death 2, lies with death 3 and fades with him. One standard in every cell, none over his head once he is dead."
+ "seen": "alive he holds it (over his head in tell 3 and strike 1); on the tick he dies and through the hitstop he stands as at the blow with the standard in his fist, the hit's white on him and on it; on the first tick after the hitstop it stands on the ground beside him as he goes down on his knee, then it tilts and falls with him"
 }

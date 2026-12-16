@@ -6,7 +6,8 @@
 // This file holds: what the painter lays of a baked body and of any other; where the lines by code stand round a
 // baked elite; and, on the sources, that a part with the word names no `edge-` frame and that each of its keys is
 // its edge laid over its plain key (assets-src/body-common/bake.py), pixel for pixel.
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
@@ -90,6 +91,9 @@ describe('THE BAKED EDGE: what the painter lays (src/world/bodies/regular.ts)', 
     expect(keyOf(a).map((l) => l.tint)).toEqual([WHITE]);
     expect(a.filter((l) => l.frame.includes('/edge-'))).toHaveLength(1);
     expect(washOf(a).map((l) => l.alpha)).toEqual([ICE.fill * GLASS.wash]);
+    // ONE SHAPE AND NO SECOND (row O3709): the wash above is found by its colour, so a shape laid beside it in any
+    // other colour was not counted; here every shape of the held body is, whatever its colour
+    expect(a.filter((l) => l.frame.includes('/flash-'))).toHaveLength(1);
     // the baked body: its key in the ice's colour (the colour times the key: a dark edge stays dark), whole; and no shape of it
     for (const book of [baked, bakedWithEdges]) {
       const b = heldOf(book);
@@ -102,6 +106,11 @@ describe('THE BAKED EDGE: what the painter lays (src/world/bodies/regular.ts)', 
     expect(keyOf(e).map((l) => [l.tint, l.add])).toEqual([[ice, false]]);
     expect(washOf(e)).toHaveLength(0);
     expect(e.filter((l) => l.frame.includes('/flash-')).length).toBeGreaterThan(0);
+    // ITS SHAPES ARE ITS LINES AND NO MORE (row O3709): `more than none` and `none in the ice's colour` let a shape
+    // in any other colour stand beside the lines; held, it lays the shapes the same elite lays not held, each in its
+    // colour, at its opacity, laid as that one is laid, and not one more
+    const shapesOf = (laid: Laid[]): [number, number, boolean][] => laid.filter((l) => l.frame.includes('/flash-')).map((l) => [l.tint, l.alpha, l.add]);
+    expect(shapesOf(e)).toEqual(shapesOf(heldOf(baked, 'elite', { flags: 0 })));
     // a baked body that is not held is drawn plain
     const s = sink(0);
     regularPainter(body, baked)(item(BOAR.id, 'regular'), s.sink);
@@ -130,6 +139,8 @@ describe('THE BAKED EDGE: what the painter lays (src/world/bodies/regular.ts)', 
       const plain = heldOn(two, over);
       expect(plain.some((l) => l.add)).toBe(false);
       expect(plain.filter((l) => l.frame.includes('/flash-') && l.tint === ice).map((l) => l.alpha)).toEqual([wash]);
+      // and that wash is its one shape, of whatever colour (row O3709)
+      expect(plain.filter((l) => l.frame.includes('/flash-'))).toHaveLength(1);
     }
     // at a hit the added key is the last picture still, over the hit's shape in the pulse's colour
     const hit = heldOn(baked, true, FLAG.stunned | FLAG.flash);
@@ -177,6 +188,76 @@ const AHEAD: Record<string, string> = {
 /** The frames the source of a part names (assets-src/<part>/part.json). */
 const framesOfPart = (name: string): number => (JSON.parse(readFileSync(resolve(`assets-src/${name}/part.json`), 'utf8')) as { frames: unknown[] }).frames.length;
 
+/**
+ * The ruled parts a tree lays (each with its part.json under `src`), for the clauses of the sources below.
+ * ROW O3353 (the lead's pm308 (6) of Dec 12, 2026, 4:04 AM MT: "a test that finds nothing to look at says so and
+ * fails"; his bod215 of 6:11 AM MT): on a tree that lays no part.json those clauses passed having asked 0 parts.
+ */
+function ruledLaid(src: string, ruled: readonly string[]): string[] {
+  for (const d of ruled) if (!existsSync(join(src, d, 'part.json'))) throw new Error(`NOT RUN FOR THE TREE: ${join(src, d, 'part.json')} is not laid`);
+  return [...ruled];
+}
+
+/**
+ * The baked parts of a tree that hold no trail (`marks.json` beside the part.json), for the clause of the sources below.
+ * PICK (row O3841 of work/OWED.md, Dec 13, 2026, 4:59 PM MT; rule 24 (1), the seat's own test): the clause of each baked
+ * part that asks its trail stands inside `if (existsSync(marksFile))`, so a baked part with no marks.json passed it
+ * having asked nothing of the trail (the maker lets such a part through too: assets-src/body-common/bake.py l.70).
+ * Every baked part holds its trail, by name. UNDO: take out this function, its two cases and the one case of the
+ * sources that calls it; the clauses that stood before are not touched.
+ */
+function noTrail(src: string, dirs: readonly string[]): string[] {
+  return dirs.filter((d) => !existsSync(join(src, d, 'marks.json')));
+}
+
+describe('the ruled parts a tree lays for the clauses of the baked sources to look at (row O3353)', () => {
+  /** A folder under the system's temp place, made and removed here, with a part.json for each name given. */
+  const tree = (laid: readonly string[], ask: (src: string) => void): void => {
+    const src = mkdtempSync(join(tmpdir(), 'dusk-baked-laid-'));
+    try {
+      for (const d of laid) {
+        mkdirSync(join(src, d));
+        writeFileSync(join(src, d, 'part.json'), '{}');
+      }
+      ask(src);
+    } finally {
+      rmSync(src, { recursive: true, force: true });
+    }
+  };
+  it('a tree that lays every ruled part gives them all', () => {
+    tree(['a', 'b'], (src) => expect(ruledLaid(src, ['a', 'b'])).toEqual(['a', 'b']));
+  });
+  it('a tree that lays no ruled part is NOT RUN FOR THE TREE, and the words name the first part.json not laid', () => {
+    tree([], (src) => expect(() => ruledLaid(src, ['a', 'b'])).toThrow(`NOT RUN FOR THE TREE: ${join(src, 'a', 'part.json')} is not laid`));
+  });
+  it('a tree that lays some of the ruled parts is NOT RUN FOR THE TREE too', () => {
+    tree(['a'], (src) => expect(() => ruledLaid(src, ['a', 'b'])).toThrow(`NOT RUN FOR THE TREE: ${join(src, 'b', 'part.json')} is not laid`));
+  });
+});
+
+describe('the baked parts of a tree that hold no trail (row O3841)', () => {
+  /** A folder under the system's temp place, made and removed here: a part.json for each name, and a marks.json for those of `trailed`. */
+  const tree = (laid: readonly string[], trailed: readonly string[], ask: (src: string) => void): void => {
+    const src = mkdtempSync(join(tmpdir(), 'dusk-baked-trail-'));
+    try {
+      for (const d of laid) {
+        mkdirSync(join(src, d));
+        writeFileSync(join(src, d, 'part.json'), '{}');
+        if (trailed.includes(d)) writeFileSync(join(src, d, 'marks.json'), '{}');
+      }
+      ask(src);
+    } finally {
+      rmSync(src, { recursive: true, force: true });
+    }
+  };
+  it('a tree whose every part holds its marks.json names none', () => {
+    tree(['a', 'b'], ['a', 'b'], (src) => expect(noTrail(src, ['a', 'b'])).toEqual([]));
+  });
+  it('a part with a part.json and no marks.json is named, and it alone', () => {
+    tree(['a', 'b'], ['a'], (src) => expect(noTrail(src, ['a', 'b'])).toEqual(['b']));
+  });
+});
+
 describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
   const SRC = resolve('assets-src');
   type Frame = { name: string; file: string; of?: [string, string] };
@@ -184,6 +265,7 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
   const withWordOf = parts.filter((p) => p.json.edge !== undefined);
 
   it('the word is `baked` or it is not there', () => {
+    ruledLaid(SRC, RULED);
     for (const p of withWordOf) expect(`${p.dir} ${p.json.edge}`).toBe(`${p.dir} baked`);
   });
 
@@ -191,23 +273,53 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
   // 1:27 AM MT, the four elite forms and the two tougher forms; "the named elites, the giants, the bosses and the
   // lord are NOT ruled yet"). A part's own scripts write its part.json anew (bake.py, `--again`): a ruled part that
   // lost the word, and a part that says it with no ruling, are both red here.
+  // Dec 11, 2026, 4:17 AM MT (the lead's gp195): body-la1-battering-rammer-tougher, a tougher form of a baked regular follows it.
+  // Dec 11, 2026, 5:28 AM MT (the lead's bod193): body-la1-ironclad-captain, his edge alone, a working pick that brings the tougher
+  // Battering Rammer under the ledger's peak line; the other named elites, the giants, the bosses and the lord stay not ruled.
+  // Dec 14, 2026, 1:45 AM MT (the lead's pr325, on the ground of gp195): body-la1-ogre-knight-tougher and body-la1-boar-raider-tougher,
+  // each the tougher form of a baked regular. The list says how a part's edge is made and calls no look finished: both are working
+  // pictures until their look sample is approved. The Boar Raider's says the word and holds no baked picture while its keys are red
+  // (the lead's bod297a (1)): its own case below stays red until then.
+  // Dec 14, 2026, 4:56 AM MT (a WORKING PICK of the bodies builder, read by floor reader 2 and named by him to the lead; on the ground
+  // of gp195, as pr325 ruled the Boar Raider's): body-la1-siege-sapper-tougher, the tougher form of a baked regular. It says the word and
+  // holds no baked picture while the first two keys of its wind-up are red by the plan's first gate: its own case below stays red until
+  // then. One line of the lead takes the name off again.
+  // Dec 14, 2026, 5:33 PM MT (a WORKING PICK of the bodies builder, read by floor reader 2 and named by him to the lead; on the ground
+  // of gp195, as pr325 ruled the Ogre Knight's): body-la1-camp-looter-tougher, the tougher form of a baked regular, baked by the bodies
+  // builder: working pictures until its look sample is approved, in no pack. One line of the lead takes the name off again.
+  // Dec 14, 2026, 8:08 PM MT (the lead's bod304a (b) and Q1): body-la1-boar-raider-tougher and body-la1-siege-sapper-tougher STAND APART
+  // BY THE PART from this head: their two names are off this list and off RECORD_OWED, with their folders, their files of cases and
+  // their rows of pipeline/art/held.json. They lie, their own cases red by name, at a0670eb4008bf385761ecfe0990802ccf6d77f7c
+  // (agent/world-bodies-o1607) and come back whole by one revert (tests/world/bodies/tougher-painted-controls.test.ts holds it).
   const RULED = [
     'body-la1-boar-raider', 'body-la1-gargoyle-hound', 'body-la1-ogre-knight', 'body-la1-siege-sapper', 'body-la1-rookery-gargoyle',
     'body-la1-carrion-crow-swarm', 'body-la1-camp-looter', 'body-la1-brigand-crossbowman', 'body-la1-warhorn-herald', 'body-la1-battering-rammer',
     'body-la1-boar-raider-elite', 'body-la1-gargoyle-hound-elite', 'body-la1-ogre-knight-elite', 'body-la1-brigand-crossbowman-elite',
     'body-la1-brigand-crossbowman-tougher', 'body-la1-warhorn-herald-tougher',
+    'body-la1-battering-rammer-tougher', 'body-la1-ironclad-captain',
+    'body-la1-ogre-knight-tougher',
+    'body-la1-camp-looter-tougher',
+    'body-la1-rookery-gargoyle-tougher',
   ];
   /** Ruled and not yet baked: another owner's folder. A listed part that says the word is red: its owner takes it off the list in the sha that bakes it. */
   // The knight painter's four folders came off on Dec 6, 2026 (the lead's ruling of 9:58 AM MT): baked in his agent/knight-t53 b2ab5f53, merged into the sha that takes them off.
   const OWED: Record<string, string> = {
+  };
+  /** Ruled and baked, its line of the ledger's record owed: the record (assets-src/body-common/proof/baked-ledger.json) is made of a pack and holds a part only once the sheets' builder has packed it. A listed part the record names is red: its line goes in the sha that makes the record anew. */
+  const RECORD_OWED: Record<string, string> = {
+    'body-la1-battering-rammer-tougher': 'Dec 11, 2026, 4:17 AM MT, the lead\'s gp195: baked by the giants painter; the record anew over the pack that holds it is owed by the bodies builder',
+    'body-la1-ironclad-captain': 'Dec 11, 2026, 5:28 AM MT, the lead\'s bod193: his edge baked by the giants painter; the record anew over the pack that holds it is owed by the bodies builder',
+    'body-la1-ogre-knight-tougher': 'Dec 14, 2026, 1:45 AM MT, the lead\'s pr325: baked by the bodies builder, working pictures, in no pack; the record anew over the pack that holds it is owed by the bodies builder',
+    'body-la1-camp-looter-tougher': 'Dec 14, 2026, 5:33 PM MT, a working pick of the bodies builder read by floor reader 2, on the ground of the lead\'s gp195 as his pr325 has the Ogre Knight\'s: baked by the bodies builder, working pictures, in no pack; the record anew over the pack that holds it is owed by the bodies builder',
+    'body-la1-rookery-gargoyle-tougher': 'Dec 15, 2026, 6:22 AM MT, the lead\'s fr9xl (2) on his bod329a to bod332a: baked by the bodies builder, working pictures, three keys filled, in no pack; the record anew over the pack that holds it is owed by the bodies builder',
   };
   it('the parts that say the word are the ruled ones, and every ruled part says it but those owed by another owner (OWED)', () => {
     expect(withWordOf.map((p) => p.dir).filter((d) => !RULED.includes(d))).toEqual([]);
     expect(Object.keys(OWED).filter((d) => !RULED.includes(d))).toEqual([]);
     for (const why of Object.values(OWED)) expect(why).toMatch(/^[A-Z][a-z]{2} \d{1,2}, \d{4}, \d{1,2}:\d{2} [AP]M MT, \S/);
     const said = new Set(withWordOf.map((p) => p.dir));
-    // a part of another owner is in a whole tree and may be outside a sparse one: only a folder that is here is asked
-    const here = RULED.filter((d) => existsSync(join(SRC, d, 'part.json')));
+    // every ruled part is asked: a tree that does not lay one of them stops here and says so (ruledLaid, row O3353)
+    const here = ruledLaid(SRC, RULED);
     expect(here.filter((d) => !said.has(d) && OWED[d] === undefined), 'ruled, here, and not baked: python3 assets-src/body-common/bake.py --again <folder>').toEqual([]);
     expect(here.filter((d) => said.has(d) && OWED[d] !== undefined), 'baked and still on OWED').toEqual([]);
   });
@@ -246,6 +358,12 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
     });
   }
 
+  // ROW O3841 (noTrail, above): the clause of the trail in the case of each part is asked only where a marks.json stands
+  it('every baked part holds its trail: a marks.json beside its part.json', () => {
+    ruledLaid(SRC, RULED);
+    expect(noTrail(SRC, withWordOf.map((p) => p.dir)), 'baked, and no marks.json: the trail of its baked keys is asked of nothing').toEqual([]);
+  });
+
   // THE FIGURE OF THE LEDGER (the lead, Dec 6, 2026, 12:49 AM MT: "the megabytes MEASURED by the ledger before and
   // after ... Red first where a test can hold it (the figure of the ledger ...)"). The record is written by
   // `python3 assets-src/body-common/baked-proof.py ledger <two|baked>` on a tree where the packer, the levels and the
@@ -262,7 +380,8 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
     expect(existsSync(LEDGER), 'python3 assets-src/body-common/baked-proof.py ledger <two|baked>').toBe(true);
     const led = JSON.parse(readFileSync(LEDGER, 'utf8')) as Ledger;
     // every ruled part but those still owed (OWED): the record is made of the pack, which says the word of the knight painter's four since his bake b2ab5f53
-    expect(Object.keys(led.parts).sort()).toEqual(RULED.filter((d) => OWED[d] === undefined).sort());
+    expect(Object.keys(led.parts).sort()).toEqual(RULED.filter((d) => OWED[d] === undefined && RECORD_OWED[d] === undefined).sort());
+    expect(Object.keys(RECORD_OWED).filter((d) => !RULED.includes(d) || led.parts[d] !== undefined), 'not ruled, or the record names it: its line comes off RECORD_OWED').toEqual([]);
     for (const name of Object.keys(led.parts)) expect(withWordOf.map((p) => p.dir)).toContain(name);
     let two = 0, bakedBytes = 0;
     for (const [name, part] of Object.entries(led.parts)) {
@@ -288,6 +407,18 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
     }
   });
 
+  /**
+   * THE PARTS THE PACK CUTS AT ANOTHER SIZE THAN THE RECORD'S: their bytes are not judged below until the record is
+   * made anew over that pack. Each line opens with its date, as OWED's, and names its row and what is owed.
+   * PICK (row O3841 of work/OWED.md, Dec 13, 2026, 4:59 PM MT; rule 24 (1), the seat's own test): the case below
+   * passed over a part of the record the pack does not name and over a part cut at another size, and asked at its end
+   * only that one part or more was held. Now a part of the record the pack does not name is red (the record is made
+   * of a pack), and the parts at another size are these lines, name for name: a part at another size with no line
+   * is red, and so is a line whose part stands at the record's size. UNDO: take out this list, the two lists the
+   * case fills and its three last lines; the clauses that stood before are not touched.
+   */
+  const OTHER_SIZE: Record<string, string> = {
+  };
   it('the pack of this tree agrees with the ledger\'s record: each part\'s frames on the side the pack\'s word says, and its sheets\' bytes the record\'s of one lay where it is cut at the record\'s size', () => {
     const packFile = resolve('public/assets/la1/pack.json');
     const led = JSON.parse(readFileSync(LEDGER, 'utf8')) as Ledger;
@@ -295,9 +426,10 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
     const pack = JSON.parse(readFileSync(packFile, 'utf8')) as { parts: Record<string, { sizeL: number; pxPerL: number; edge?: string }>; frames: Record<string, unknown>; groups: Record<string, { memoryBytes: number }> };
     let held = 0;
     const lays = new Set<string>();
+    const notNamed: string[] = [], otherSize: string[] = [];
     for (const [name, part] of Object.entries(led.parts)) {
       const said = pack.parts[name];
-      if (said === undefined) continue;
+      if (said === undefined) { notNamed.push(name); continue; }
       const side = said.edge === 'baked' ? part.baked : part.two;
       const names = Object.keys(pack.frames).filter((n) => n.startsWith(`${name}/`));
       // A PART AHEAD OF THE RECORD (AHEAD): its head's layers were cut after the record was made, and the record is
@@ -324,11 +456,15 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
         expect(`${name} ${bytes}: ${lay}`, `the record says ${side.bytes}${before ? `, before ${before.bytes}` : ''}`).not.toBe(`${name} ${bytes}: neither`);
         // a side the record holds no `Before` of was not moved by the new lay or was not measured on it: it tells no lay
         if (before !== undefined && lay !== 'either') lays.add(lay);
-      }
+      } else otherSize.push(name);
       held++;
     }
     expect(held).toBeGreaterThan(0);
     // ONE PACK, ONE LAY: no pack holds some parts of the record and some of the record before
     expect([...lays].sort().join(' and ')).not.toBe('before and now');
+    // ROW O3841 (OTHER_SIZE, above): what the case passed over is said, by name
+    for (const why of Object.values(OTHER_SIZE)) expect(why).toMatch(/^[A-Z][a-z]{2} \d{1,2}, \d{4}, \d{1,2}:\d{2} [AP]M MT, \S/);
+    expect(notNamed, 'the record names it and the pack of this tree does not').toEqual([]);
+    expect(otherSize.sort(), 'cut at another size than the record\'s: its bytes are not judged; each such part has its line of OTHER_SIZE, and no other part has one').toEqual(Object.keys(OTHER_SIZE).sort());
   });
 });

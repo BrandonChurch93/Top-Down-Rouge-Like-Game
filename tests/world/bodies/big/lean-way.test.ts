@@ -5,7 +5,8 @@
 // travel can sell direction but never change the hurt shape."
 // WHAT IS HELD: the word is read off the item by its name, a way straight to the right told as a way; a walk and
 // a ride lean by the walk's own share of the limit times the share of the way that goes down the screen, upright
-// on a level way and where the item says none; a hit throws such a pose back no farther than that share, so it
+// on a level way; an item that says no way leans the whole share as before where it moves or says no speed and is
+// upright where it stands (the lead's ruling gp176 of Dec 10, 2026, 6:35 PM MT; ./way.ts, leanAt); a hit throws such a pose back no farther than that share, so it
 // lies under the row of its key (top.ts); and the painters lay the picture's head lifted where the body goes up
 // the screen and dipped where it goes down, on either side. The ways and the ticks walked are the test's own; no
 // number of the game is typed.
@@ -30,7 +31,7 @@ import { bigPainter } from '../../../../src/world/bodies/big/painter';
 import { codeMotionOfBig, landOf } from '../../../../src/world/bodies/big/plan';
 import { keyMotion } from '../../../../src/world/bodies/big/top';
 import { warchiefBody } from '../../../../src/world/bodies/big/warchief';
-import { leanOf, wayOf } from '../../../../src/world/bodies/big/way';
+import { leanAt, leanOf, wayOf } from '../../../../src/world/bodies/big/way';
 
 const EPS = 1e-9;
 const TURN = 2 * Math.PI;
@@ -40,6 +41,8 @@ const WAYS = Array.from({ length: WAYS_A_TURN }, (_, k) => (TURN * k) / WAYS_A_T
 const UP = -TURN / 4, DOWN = TURN / 4, RIGHT = 0, LEFT = Math.PI;
 /** A first tick of a state, and how long the states here are walked (the test's own). */
 const T0 = 1000, WALKED = 240;
+/** A speed above none, for a body that goes (the test's own: the walk reads no size of it below a gait's limit). */
+const GOES = 1e-3;
 
 const big = codeMotionOfBig(), regular = codeMotionOfRegular();
 const BIG_LEAN = big.tiltRad * BIG_SHARES.walkLean;
@@ -58,11 +61,13 @@ const WALKERS: Walker[] = [
     // the ride for a gate, past the hold of its first key
     moment({ state: 'gate', stateSince: T0 - fox.clips.times.hold, speed: runLs }),
   ] },
-  { name: 'the Giant Boar Raider, walking', pose: (m, now) => bigPoseAt(boar.clips, m, now), lean: BIG_LEAN, from: T0, recoils: false, moments: [moment({ state: 'approach', until: T0 + WALKED }), moment({})] },
+  { name: 'the Giant Boar Raider, walking', pose: (m, now) => bigPoseAt(boar.clips, m, now), lean: BIG_LEAN, from: T0, recoils: false, moments: [moment({ state: 'approach', until: T0 + WALKED }), moment({ speed: GOES })] },
   { name: 'a giant with a walk and a lope of its own, at each', pose: (m, now) => bigPoseAt(wolf.clips, m, now), lean: BIG_LEAN, from: T0, recoils: true,
     moments: gait ? [moment({ state: 'approach', until: T0 + WALKED, speed: gait.maxLs }), moment({ state: 'approach', until: T0 + WALKED, speed: 2 * gait.maxLs })] : [] },
-  { name: 'the Warchief, running to his fallen standard', pose: (m, now) => chief.poseAt!(m, now), lean: BIG_LEAN, from: T0, recoils: false, moments: [moment({ state: 'toBanner', stateSince: T0, until: T0 + WALKED, speed: 0 })] },
+  { name: 'the Warchief, running to his fallen standard', pose: (m, now) => chief.poseAt!(m, now), lean: BIG_LEAN, from: T0, recoils: false, moments: [moment({ state: 'toBanner', stateSince: T0, until: T0 + WALKED, speed: 0 }), moment({ state: 'toBanner', stateSince: T0, until: T0 + WALKED, speed: runLs }), moment({ state: 'toBanner', stateSince: T0, until: T0 + WALKED })] },
 ];
+/** A moment whose body stands: it says a speed, and none above 0 (./way.ts, leanAt). */
+const stands = (m: { readonly speed?: number | undefined }): boolean => m.speed !== undefined && m.speed <= 0;
 const sameBut = (p: BigPose): unknown[] => [p.frame, p.clip, p.key, p.squash, p.alpha, p.over?.frame, p.over?.dy, p.away ?? false];
 
 describe('O2633: the word of the way is read off the item by its name', () => {
@@ -98,11 +103,12 @@ describe('O2633: a big body that walks or rides leans by the way it goes, and by
     expect(gait, 'the flanker giant has a walk of its own').toBeDefined();
   });
   for (const w of WALKERS) {
-    it(`${w.name}: upright with no way and on a level way, the head down by the walk's share going straight down, up by it going straight up, and the same key at every way`, () => {
+    it(`${w.name}: upright on a level way, with no way upright where it stands and at the walk's whole share where it moves or says no speed, the head down by the walk's share going straight down, up by it going straight up, and the same key at every way`, () => {
       let leaned = 0;
       for (const m of w.moments) for (let now = w.from; now < w.from + WALKED; now++) {
         const none = w.pose(m, now);
-        expect(none.tilt, `${w.name} at ${now}, no way`).toBe(0);
+        if (stands(m)) expect(none.tilt, `${w.name} at ${now}, no way, standing`).toBe(0);
+        else expect(none.tilt, `${w.name} at ${now}, no way, moving or of no speed`).toBeCloseTo(w.lean, 12);
         for (const way of [...WAYS, RIGHT, UP, DOWN, LEFT]) {
           const p = w.pose({ ...m, way }, now);
           expect(p.tilt, `${w.name} at ${now}, way ${way}`).toBeCloseTo(w.lean * Math.sin(way), 12);
@@ -137,14 +143,15 @@ describe('O2633: a big body that walks or rides leans by the way it goes, and by
     });
   }
 
-  it('the Powder-Badger running from his barrel leans the same way, and is upright with no way', () => {
+  it('the Powder-Badger running from his barrel leans the same way; with no way he leans the whole share where he moves and is upright where he stands', () => {
     let ran = 0;
     for (const a of badger.clips.attacks) for (let now = T0; now < T0 + WALKED; now++) {
       const m = moment({ state: 'tell', card: a.names[0], stateSince: T0, until: T0 + WALKED, speed: runLs });
       const none = badger.poseAt!(m, now), down = badger.poseAt!({ ...m, way: DOWN }, now), up = badger.poseAt!({ ...m, way: UP }, now);
-      if (Math.abs(down.tilt - none.tilt) < EPS) continue;
-      // only the run differs by the way: there he is upright with none and leans by the walk's share
-      expect(none.tilt).toBe(0);
+      if (Math.abs(down.tilt - up.tilt) < EPS) continue;
+      // only the run differs by the way: there he leans by the walk's share, the whole of it with no way
+      expect(none.tilt).toBeCloseTo(BIG_LEAN, 12);
+      expect(badger.poseAt!({ ...m, speed: 0 }, now).tilt).toBe(0);
       expect(down.tilt).toBeCloseTo(BIG_LEAN, 12);
       expect(up.tilt).toBeCloseTo(-BIG_LEAN, 12);
       expect(sameBut(down)).toEqual(sameBut(none));
@@ -156,11 +163,12 @@ describe('O2633: a big body that walks or rides leans by the way it goes, and by
   it('an elite walks the same way by the regular\'s limit: the Ironclad Captain', () => {
     const lean = regular.tiltRad * ELITE_SHARES.walkLean;
     for (let now = 0; now < WALKED; now++) {
-      const none = elitePoseAt(captain.clips, { id: 0 }, now);
+      const none = elitePoseAt(captain.clips, { id: 0, speed: GOES }, now);
       expect(none.clip).toBe('move');
-      expect(none.tilt).toBe(0);
+      // no way and he moves: the whole share, as before the way turned it
+      expect(none.tilt).toBeCloseTo(lean, 12);
       for (const way of [...WAYS, RIGHT, UP, DOWN, LEFT]) {
-        const p = elitePoseAt(captain.clips, { id: 0, way }, now);
+        const p = elitePoseAt(captain.clips, { id: 0, speed: GOES, way }, now);
         expect(p.tilt, `way ${way} at ${now}`).toBeCloseTo(lean * Math.sin(way), 12);
         expect([p.frame, p.squash, p.alpha]).toEqual([none.frame, none.squash, none.alpha]);
       }
@@ -185,10 +193,10 @@ describe('O2633: the painters lay the head toward the way the body goes, on eith
     { name: 'the Fox on his ride for a gate', part: FOX_PART, paint: bigPainter({ ...fox, behind: undefined }, book), item: (over) => item(fox.id, 'boss', { state: 'gate', stateSince: T0 - fox.clips.times.hold, speed: runLs, ...over }) },
     { name: 'the Fox on his run', part: FOX_PART, paint: bigPainter({ ...fox, behind: undefined }, book), item: (over) => item(fox.id, 'boss', { state: 'run', speed: runLs, ...over }) },
     { name: 'the Giant Boar Raider walking', part: boar.part, paint: bigPainter(boar, book), item: (over) => item(boar.id, 'giant', { state: 'approach', until: T0 + WALKED, ...over }) },
-    { name: 'the Ironclad Captain walking', part: captain.part, paint: elitePainter(captain, book), item: (over) => item(captain.id, 'namedElite', over) },
+    { name: 'the Ironclad Captain walking', part: captain.part, paint: elitePainter(captain, book), item: (over) => item(captain.id, 'namedElite', { speed: GOES, ...over }) },
   ];
   for (const p of PAINTERS) {
-    it(`${p.name}: up the screen the head is lifted, down it the head is dipped, level and with no way it is as painted, facing either side`, () => {
+    it(`${p.name}: up the screen the head is lifted, down it the head is dipped, level it is as painted, with no way it is dipped as before where the body moves and as painted where it stands, facing either side`, () => {
       for (const facing of [1, -1]) for (let now = T0; now < T0 + WALKED; now++) {
         for (const way of WAYS) {
           const turned = head(p.paint, p.part, p.item({ facing, moveAngle: way }), now), goes = Math.sin(way);
@@ -196,11 +204,66 @@ describe('O2633: the painters lay the head toward the way the body goes, on eith
           // the floor reader's rule (fox-lean-rides-up.test.ts, `away`): never turned away from the way it goes
           else expect(turned * goes, `${p.name} facing ${facing}, way ${way} at ${now}`).toBeGreaterThan(0);
         }
-        expect(head(p.paint, p.part, p.item({ facing }), now)).toBe(0);
+        expect(head(p.paint, p.part, p.item({ facing }), now)).toBeGreaterThan(0);
+        expect(Math.abs(head(p.paint, p.part, p.item({ facing, speed: 0 }), now))).toBeLessThan(EPS);
         expect(head(p.paint, p.part, p.item({ facing, moveAngle: RIGHT }), now)).toBe(0);
         expect(head(p.paint, p.part, p.item({ facing, moveAngle: UP }), now)).toBeLessThan(0);
         expect(head(p.paint, p.part, p.item({ facing, moveAngle: DOWN }), now)).toBeGreaterThan(0);
       }
     });
   }
+  it('the painters asked with the item that says no way, speed nor state (the scene\'s question for the resting top) lay the head dipped on either side, as before the lean', () => {
+    for (const facing of [1, -1]) for (let now = T0; now < T0 + WALKED; now++) {
+      expect(head(elitePainter(captain, book), captain.part, item(captain.id, 'namedElite', { facing }), now), `the Captain facing ${facing} at ${now}`).toBeGreaterThan(0);
+      expect(head(bigPainter(boar, book), boar.part, item(boar.id, 'giant', { facing }), now), `the Boar Raider facing ${facing} at ${now}`).toBeGreaterThan(0);
+    }
+  });
+});
+
+// AN ITEM THAT SAYS NO WAY (./way.ts, leanAt; the lead's ruling gp176 of Dec 10, 2026, 6:35 PM MT: "a body that
+// moves and says no way leans as before, a body that stands is upright, a body that says a way leans by its
+// share"). WHY IT MATTERS BEYOND A TREE WHOSE SCENE WRITES NO WAY: the scene's question for the top a body rests
+// under (src/scenes/level/model.ts, restTopOf, REST_SPEEDS: an item that is no body of the state, its speed "not
+// known", "which the bodies' painters draw as a walk") says no way; answered upright it measured lower, and the
+// health mark of the Ironclad Captain stood lower over him and rose in the raised tell of his Heavy Cleave
+// (FOUND Dec 10, 2026, on clips before and after the lean by the way; ./bar-against-lean.test.ts holds the mark).
+describe('O2633: an item that says no way leans the whole share where it moves or says no speed, and is upright where it stands', () => {
+  it('the share: whole for no speed and for a speed above none; none for a speed of none or under; the way\'s own where one is said, whatever the speed', () => {
+    expect(leanAt({})).toBe(1);
+    expect(leanAt({ speed: undefined, way: undefined })).toBe(1);
+    expect(leanAt({ speed: GOES })).toBe(1);
+    expect(leanAt({ speed: 0 })).toBe(0);
+    expect(leanAt({ speed: -GOES })).toBe(0);
+    for (const way of [...WAYS, RIGHT, UP, DOWN, LEFT]) for (const over of [{}, { speed: GOES }, { speed: 0 }]) expect(leanAt({ ...over, way })).toBe(leanOf(way));
+  });
+
+  it('a giant: the walk of the item that says nothing, and of one that says a speed alone, leans the walk\'s whole share at every tick, the same key as going straight down; standing in a walk\'s state it is upright', () => {
+    for (let now = T0; now < T0 + WALKED; now++) {
+      const down = bigPoseAt(boar.clips, moment({ speed: GOES, way: DOWN }), now);
+      for (const asked of [bigPoseAt(boar.clips, moment({}), now), bigPoseAt(boar.clips, moment({ speed: GOES }), now)]) {
+        expect(asked.clip).toBe('move');
+        expect(asked.tilt, `at ${now}`).toBeCloseTo(BIG_LEAN, 12);
+        expect(sameBut(asked)).toEqual(sameBut(down));
+      }
+      const stood = bigPoseAt(boar.clips, moment({ state: 'approach', until: T0 + WALKED, speed: 0 }), now);
+      expect(stood.clip).toBe('move');
+      expect(stood.tilt, `standing at ${now}`).toBe(0);
+    }
+  });
+
+  it('an elite: the same of the Ironclad Captain, by the regular\'s limit; where he stands he shows his idle, upright', () => {
+    const lean = regular.tiltRad * ELITE_SHARES.walkLean;
+    expect(lean).toBeGreaterThan(0);
+    for (let now = 0; now < WALKED; now++) {
+      const down = elitePoseAt(captain.clips, { id: 0, speed: GOES, way: DOWN }, now);
+      for (const asked of [elitePoseAt(captain.clips, { id: 0 }, now), elitePoseAt(captain.clips, { id: 0, speed: GOES }, now)]) {
+        expect(asked.clip).toBe('move');
+        expect(asked.tilt, `at ${now}`).toBeCloseTo(lean, 12);
+        expect([asked.frame, asked.squash, asked.alpha]).toEqual([down.frame, down.squash, down.alpha]);
+      }
+      const stood = elitePoseAt(captain.clips, { id: 0, speed: 0 }, now);
+      expect(stood.clip).toBe('idle');
+      expect(stood.tilt).toBe(0);
+    }
+  });
 });

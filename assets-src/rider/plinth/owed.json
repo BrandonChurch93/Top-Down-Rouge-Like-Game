@@ -1,0 +1,246 @@
+{
+ "say": "WHAT THE KNIGHT ON THE LOADOUT'S PLINTH STILL LACKS, AND THE RECIPE OF HIS SECOND PAINTED SIDE (the keeper's LOT RU of Dec 12, 2026, 1:08 AM MT, on the rows O1568 and O1570; written Dec 12, 2026, 1:14 AM MT, the clock read). A LIST AND A RECIPE, NO TAKE AND NO PICTURE: under the guard nothing new is painted before Brandon has approved the look sample. `tests/world/rider/plinth-owed.test.ts` reads this file and is red on purpose (marked to fail, with its rows in the kept list) for each thing named here that does not stand yet.",
+ "rows": [
+  "O1568",
+  "O1569",
+  "O1570"
+ ],
+ "waits": "Brandon's word on the look sample (the guard); for the pack and the binding, the sheets' builder's recipe and the app's builder's binder, which are theirs",
+ "pack": {
+  "file": "public/assets/pictures/pack.json",
+  "recipe": "assets-src/pictures/recipe.json",
+  "name": "picture.knight"
+ },
+ "shade": {
+  "row": "O1570 (4)",
+  "file": "knight-plinth-hooves.png",
+  "facts": "plinth-hooves.json",
+  "replaces": "knight-plinth.png",
+  "lacks": "the pack holds the picture with the one ellipse; the picture with the shade under each hoof stands in no pack and is bound nowhere (the lead's kp25: it goes to Brandon with the look sample beside the old; the pack holds the old one)"
+ },
+ "secondSide": {
+  "row": "O1570 (5)",
+  "looks": "left",
+  "file": "knight-plinth-left.png",
+  "facts": "plinth-left.json",
+  "script": "left.py",
+  "lacks": "no picture of his left side is painted, and the binder shows no turn today (see stops.today); a plain mirror of his right side would put the lance in his other hand, so his left side is a picture of its own",
+  "byScript": {
+   "take": "none",
+   "mirrored": [
+    "tail-1",
+    "horse-halt-1",
+    "mane-1",
+    "cape-hang-1"
+   ],
+   "knight": {
+    "file": "assets-src/rider/original/t8_nolance.png",
+    "sha256": "bbfaae6dd24d75cfc717a183bc4471407d4c885e51b54da9bc5e508f39385f4b",
+    "marks": "assets-src/rider/lance-turn.json"
+   },
+   "lance": {
+    "cutFrom": "assets-src/rider/keys/knight.png",
+    "sha256": "1b72ac8e7f3c582f33074b7a131adc901125a700fff68b065b74ce08ea699b6c",
+    "laid": "under every other layer, on his far side"
+   }
+  },
+  "byTake": {
+   "take": "t13",
+   "prompt": "assets-src/rider/prompts/t13_left_side.txt",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent",
+   "aspectRatio": "16:9",
+   "passedIn": [
+    {
+     "file": "assets-src/rider/passed-in/KN1-1-crop.png",
+     "sha256": "5374b93917a1356042d350f3d68bb9163a08314bbbf76e37773724ace4e52bee"
+    },
+    {
+     "file": "references/approved/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png",
+     "gitBlob": "62959c111a1496ab6febb7bbfb618de1f684630b"
+    },
+    {
+     "file": "assets-src/mount-destrier/passed-in/MO1-1-crop.png",
+     "sha256": "544aebcae246c2eb4f6b5d85f798653ee2d3da6ab073f8ac5238c4731285ec12"
+    },
+    {
+     "file": "assets-src/rider/passed-in/plinth-left-on-white.png",
+     "made": "by left.py from the script's own picture, the hour the take is made; not in the tree today"
+    }
+   ],
+   "kept": "only the knight's layer of it (the knight with his far lance and his rein hand), and only if at the windows' size it reads better than the script's picture"
+  }
+ },
+ "stops": {
+  "row": "O1568",
+  "source": {
+   "file": "src/data/ui/screens_menus.json",
+   "reads": "The plinth turned (\\d+) degrees by an arrow tap"
+  },
+  "lacks": "of the stops of a whole turn one has a picture, his right side; the others have none, and the arrows of the Loadout turn nothing today",
+  "list": [
+   {
+    "stop": "his right side",
+    "file": "knight-plinth.png",
+    "by": "painted"
+   },
+   {
+    "stop": "three-quarter front, looking right",
+    "file": "knight-plinth-front-quarter-right.png",
+    "by": "take"
+   },
+   {
+    "stop": "head-on",
+    "file": "knight-plinth-front.png",
+    "by": "take"
+   },
+   {
+    "stop": "three-quarter front, looking left",
+    "file": "knight-plinth-front-quarter-left.png",
+    "by": "take"
+   },
+   {
+    "stop": "his left side",
+    "file": "knight-plinth-left.png",
+    "by": "script",
+    "script": "left.py"
+   },
+   {
+    "stop": "three-quarter back, looking left",
+    "file": "knight-plinth-back-quarter-left.png",
+    "by": "take"
+   },
+   {
+    "stop": "back",
+    "file": "knight-plinth-back.png",
+    "by": "take"
+   },
+   {
+    "stop": "three-quarter back, looking right",
+    "file": "knight-plinth-back-quarter-right.png",
+    "by": "take"
+   }
+  ],
+  "today": {
+   "file": "src/ui/binders/loadout.ts",
+   "says": "NOT SHOWN: the turn",
+   "measured": "floor reader 2 on the built page of main e6621f0f (his LOT RT of Dec 12, 2026, 1:29 AM MT, by the keeper's mail of 1:33 AM; his own scripts, STATED until a test holds it): the Loadout is first met by RETRY after a first Defeat; in each of the four windows the two arrows are there and enabled, and the stills before and after each press are one picture byte for byte",
+   "setRight": "my words of 1:14 AM MT in this file and in RECIPE.md, that the binder turns him by the mirror, were wrong: no mirror is shown"
+  },
+  "order": "PICK: the list runs as he turns to his own right from the side painted today, his face coming toward the viewer first; which arrow steps which way along it is the binder's",
+  "fit": "every picture as large as the first, his hooves' middle on the first's column and his lowest hoof on the first's row, so a binder changes the file and moves nothing",
+  "firstLook": {
+   "why": "the row's own wait (the lead's ruling of Dec 5, 9:22 AM MT): no take for the stops without the lead's word and Brandon's eye on a first look. One take shows him from the six sides no picture holds, small, on one sheet; nothing of it goes into the game",
+   "take": "t14",
+   "prompt": "assets-src/rider/prompts/t14_turn_first_look.txt",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent",
+   "aspectRatio": "16:9",
+   "passedIn": [
+    {
+     "file": "assets-src/rider/passed-in/KN1-1-crop.png",
+     "sha256": "5374b93917a1356042d350f3d68bb9163a08314bbbf76e37773724ace4e52bee"
+    },
+    {
+     "file": "references/approved/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png",
+     "gitBlob": "62959c111a1496ab6febb7bbfb618de1f684630b"
+    },
+    {
+     "file": "assets-src/mount-destrier/passed-in/MO1-1-crop.png",
+     "sha256": "544aebcae246c2eb4f6b5d85f798653ee2d3da6ab073f8ac5238c4731285ec12"
+    },
+    {
+     "file": "assets-src/rider/original/t6_toward.png",
+     "sha256": "474b707a84648ee247d62f42b8ca45209ca02eb6e4aba5dc73726f15b996c233"
+    },
+    {
+     "file": "assets-src/rider/original/t5_away.png",
+     "sha256": "cb21d2052d5afe5b9ee70f63556d4889a798a54ce4c2e5555c1fd152ecc6f031"
+    }
+   ],
+   "kept": "as a sheet for Brandon's eye beside the two painted sides, laid on the plinth's stone at the size of the four windows; no figure of it is cut into a pack"
+  },
+  "takes": {
+   "after": "Brandon's word on the first look",
+   "each": "one take a stop that is made by a take, with the tool, the model and the clear ground of the first look, passing in the approved pictures of the first look and that stop's own figure cut from the first look",
+   "words": "NOT WRITTEN: each passes in a figure of the first look, which is not made",
+   "count": "with the left side's one take at most and the first look, the rider's takes would pass the count a piece allows (RECIPE.md, Takes): asked of the lead with the first look"
+  },
+  "waits": "the lead's word for the first look's take; Brandon's eye on it; and before any of it, Brandon's word on the look sample (the guard)"
+ },
+ "weapons": {
+  "row": "O1569",
+  "source": {
+   "file": "game-plan/SCREENS-menus.md",
+   "says": "pose it with the selected weapon"
+  },
+  "starters": "the starters of the Loadout as the data tells them: the weapons of the Store's list, in its order, that the data marks a starter",
+  "group": "Store and Outfitter / Weapons",
+  "held": "knight_lance",
+  "lacks": "on the plinth he holds the lance whatever starter is chosen: no picture of him holds another weapon",
+  "each": "a picture of the knight a starter that is not the lance, at each stop of the turn that stands: the knight without his lance as the base, the weapon in his right hand; the horse, the mane, the tail and the cape stay the keys' own, so the pictures differ in no stroke but his arm and the weapon",
+  "base": {
+   "file": "assets-src/rider/original/t8_nolance.png",
+   "sha256": "bbfaae6dd24d75cfc717a183bc4471407d4c885e51b54da9bc5e508f39385f4b"
+  },
+  "list": [
+   {
+    "starter": "greatsword",
+    "file": "knight-plinth-greatsword.png",
+    "hold": "upright in his right fist before his hip, the blade leaning on his pauldron"
+   },
+   {
+    "starter": "spiked_flail",
+    "file": "knight-plinth-spiked-flail.png",
+    "hold": "the handle upright in his right fist, the chain and the ball hanging still beside his shin"
+   },
+   {
+    "starter": "longbow",
+    "file": "knight-plinth-longbow.png",
+    "hold": "upright by its grip in his right fist, the string toward him, a quiver at his hip"
+   }
+  ],
+  "holdIsAPick": "PICK: how he holds each is mine and for Brandon's eye on the first look; the plan says only that he is posed with the weapon chosen",
+  "firstLook": {
+   "why": "the row's own wait (the lead's ruling of Dec 5, 9:22 AM MT): no take without the lead's word and Brandon's eye on a first look. One take shows him with each weapon on one sheet; nothing of it goes into the game",
+   "take": "t15",
+   "prompt": "assets-src/rider/prompts/t15_weapons_first_look.txt",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent",
+   "aspectRatio": "16:9",
+   "passedIn": [
+    {
+     "file": "assets-src/rider/passed-in/KN1-1-crop.png",
+     "sha256": "5374b93917a1356042d350f3d68bb9163a08314bbbf76e37773724ace4e52bee"
+    },
+    {
+     "file": "references/approved/Dusk Knight - Approved - KN1-1 - Knight on the horse game view left figure of three on sheet KN1 - 1672x941.png",
+     "gitBlob": "62959c111a1496ab6febb7bbfb618de1f684630b"
+    },
+    {
+     "file": "assets-src/mount-destrier/passed-in/MO1-1-crop.png",
+     "sha256": "544aebcae246c2eb4f6b5d85f798653ee2d3da6ab073f8ac5238c4731285ec12"
+    },
+    {
+     "file": "references/approved/Dusk Knight - Approved - UI6-2 - Loadout screen - 1672x941.png",
+     "gitBlob": "96b75f8da2c8336e8d65aada19edb44213e97936"
+    },
+    {
+     "file": "assets-src/rider/passed-in/plinth-right-on-white.png",
+     "made": "from assets-src/rider/plinth/knight-plinth-hooves.png laid on white, the hour the take is made; not in the tree today"
+    }
+   ],
+   "kept": "as a sheet for Brandon's eye, laid on the plinth's stone at the size of the four windows; no figure of it is cut into a pack"
+  },
+  "takes": {
+   "after": "Brandon's word on the first look",
+   "each": "one take a weapon for the side painted today, keeping the knight's layer alone; the other stops of the turn take their weapons with their own takes",
+   "words": "NOT WRITTEN: each passes in a figure of the first look, which is not made",
+   "count": "asked of the lead with the first look, with the count of the stops' takes"
+  },
+  "waits": "the lead's word for the first look's take; Brandon's eye on it; and before any of it, Brandon's word on the look sample (the guard)"
+ }
+}
