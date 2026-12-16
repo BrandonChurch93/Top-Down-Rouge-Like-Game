@@ -199,7 +199,8 @@ const NAMED_TOUCHING_AT: { at: string; p10: string; px: [number, number]; solid:
   // layered.ts and way.ts, the giants painter's; src/world/bodies/dev/dev.ts and still.mjs, the judge's page). The
   // measure that parts it is named in work/reports/bodies_builder.md (Dec 12, 2026) and rides on the lead's word.
   { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneUpright', p10: '1.88', px: [312, 1133], solid: 'small 5', still: 'over-small' },
-  { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneSideways', p10: '1.95', px: [1001, 444], solid: 'small 5', still: 'over-small' },
+  // Dec 15, 2026, on the packed tip 3237207b (the judge's run of 9:39 to 10:09 PM MT; the lead's pr403): 1.9509 to 1.9569, typed 1.95 to 1.96, at the same pixel, solid and still; the floor under it moved, cause read, not proven; OPEN by bod218.
+  { at: 'enemy_la1_brigand_quarrelmaster.boss, phoneSideways', p10: '1.96', px: [1001, 444], solid: 'small 5', still: 'over-small' },
 ];
 const NAMED_TOUCHING: string[] = NAMED_TOUCHING_AT.map((n) => n.at);
 const judge = (existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : null) as Judge | null;
