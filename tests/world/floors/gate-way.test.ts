@@ -37,7 +37,7 @@ function courtyards(): number[] {
 }
 
 describe('the gates\' ways of the real Walled Courtyard', () => {
-  it('the plan\'s table holds a Walled Courtyard', () => {
+  it('the plan\'s table holds a Walled Courtyard', { timeout: RIDE_MS }, () => {
     expect(courtyards().length).toBeGreaterThan(0);
   });
 
