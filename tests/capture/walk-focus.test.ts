@@ -16,7 +16,7 @@ import { FILE_HOLDS, FOCUS_KEY, LAYOUTS, UI_RULES, fileHoldsOf, layoutNames } fr
 import { contactSheet, flatStills, stateWords } from '../../tools/walk.mjs';
 import { windowNames, windowsAsked } from '../../tools/lib/game-page.mjs';
 import { at, readJson } from '../../tools/lib.mjs';
-import { controlId, takesPress } from '../../src/ui/compose';
+import { DEAD_STATE, controlId, takesPress } from '../../src/ui/compose';
 import { ringAt } from '../../src/app/focus-ring';
 import styles from '../../src/data/ui/styles.json';
 
@@ -33,14 +33,15 @@ vi.setConfig({ testTimeout: READ_LIMIT_MS, hookTimeout: READ_LIMIT_MS });
  * yet: a name the tools do not give is no function here, and its case alone fails.
  */
 type El = { name: string; role?: string; control?: string; text_key?: string; focus?: boolean; children?: El[] };
-type Asks = { name: string; ids: string[] }[];
+type Asks = { name: string; ids: string[]; noPressBy?: string }[];
 type KeysDoor = { focus(): Promise<string | null>; press(key: string): Promise<void>; controls(): Promise<{ id: string; enabled: boolean }[]>; placed(id: string): Promise<{ unseen?: boolean } | null> };
-type FocusHand = { target: string | null; own: string | null; way: string[]; under: { name: string; id: string; control: boolean }[]; marks: string[]; byPage: boolean; fault?: string };
+type FocusHand = { target: string | null; own: string | null; way: string[]; under: { name: string; id: string; control: boolean; by?: string }[]; marks: string[]; byPage: boolean; fault?: string };
 type FocusSaid = { focus?: { id: string; keys: string[]; byPage?: boolean }; focusUnder?: string[]; focusMarks?: string[]; focusLeft?: string | null };
 type Picture = { width: number; height: number; data: Uint8Array };
 type Box = { x: number; y: number; width: number; height: number };
 type Sides = { top: number; bottom: number; left: number; right: number };
 const hands = (await import('../../tools/lib/walk-list.mjs')) as unknown as {
+  STATE_KEY: string; DISABLED: string; DIM_KEY: string; NO_PRESS_BY: { disabled: string; prompt: string };
   UI_STYLES: string; NO_PRESS_ROLE: string; RING_SOFT_PX: number; FOCUS_KEYS: { on: string; back: string; wake: string };
   pressRoles(): string[]; controlIdOf(el: El, cards: number): string;
   pressIdsOf(layout: unknown): { name: string; id: string }[]; focusAsksOf(layout: unknown): Asks; focusAsks(file: string): Asks;
@@ -120,6 +121,52 @@ describe('the control a layout file\'s focus names', () => {
     expect(hands.focusAsksOf({ elements: [{ name: 'plaque LA5', role }, { name: 'focus ring of plaque LA5', [FOCUS_KEY]: true }] })).toEqual([{ name: 'focus ring of plaque LA5', ids: [] }]);
     // A word is no focus; every focus of the file is named, in the file's order.
     expect(hands.focusAsksOf({ elements: [{ name: 'a', role, [FOCUS_KEY]: 'yes' }, { name: 'b', role, [FOCUS_KEY]: true, children: [{ name: 'c', role, [FOCUS_KEY]: true }] }] })).toEqual([{ name: 'b', ids: ['b'] }, { name: 'c', ids: ['c'] }]);
+  });
+
+  // The lead's ruling tbl249 (4), on the keeper's rows O3470, O3471 and O3472: "the walk reads a focus shown on
+  // a marked thing that takes no press as allowed where the layout file marks that element state disabled or
+  // where it lies under a prompt, and as a fault everywhere else".
+  it('says of a focus element, from the file alone, why it may take no press: its own state disabled, else a dim layer laid after it and outside it', () => {
+    const role = press();
+    const { STATE_KEY, DISABLED, DIM_KEY, NO_PRESS_BY } = hands;
+    expect(DISABLED).toBe(DEAD_STATE);
+    expect(new Set([NO_PRESS_BY.disabled, NO_PRESS_BY.prompt]).size).toBe(Object.keys(NO_PRESS_BY).length);
+    const ride = { name: 'Ride', role, control: 'menu.ride', [FOCUS_KEY]: true };
+    const by = (elements: unknown[]): (string | undefined)[] => hands.focusAsksOf({ elements }).map((ask) => ask.noPressBy);
+    // Its own state, the app's word of a control turned off; no other state, and no state of a child.
+    expect(hands.focusAsksOf({ elements: [{ ...ride, [STATE_KEY]: DISABLED }] })).toEqual([{ name: 'Ride', ids: ['menu.ride'], noPressBy: NO_PRESS_BY.disabled }]);
+    expect(hands.focusAsksOf({ elements: [{ ...ride, [STATE_KEY]: 'a state of the test' }] })).toStrictEqual([{ name: 'Ride', ids: ['menu.ride'] }]);
+    expect(hands.focusAsksOf({ elements: [{ ...ride, children: [{ name: 'its word', [STATE_KEY]: DISABLED }] }] })).toStrictEqual([{ name: 'Ride', ids: ['menu.ride'] }]);
+    // A dim layer laid after it: said true, or by the name of a ground; one said false is none.
+    expect(by([ride, { name: 'dim layer', [DIM_KEY]: true }, { name: 'prompt' }])).toEqual([NO_PRESS_BY.prompt]);
+    expect(by([ride, { name: 'dim layer', [DIM_KEY]: 'a ground of the test' }])).toEqual([NO_PRESS_BY.prompt]);
+    expect(by([ride, { name: 'no dim', [DIM_KEY]: false }])).toEqual([undefined]);
+    // Laid after it inside another thing; under it though it lies inside a thing itself.
+    expect(by([ride, { name: 'a panel', children: [{ name: 'a frame', children: [{ name: 'dim layer', [DIM_KEY]: true }] }] }])).toEqual([NO_PRESS_BY.prompt]);
+    expect(by([{ name: 'a panel', children: [{ name: 'a frame', children: [ride] }] }, { name: 'dim layer', [DIM_KEY]: true }])).toEqual([NO_PRESS_BY.prompt]);
+    // Not one laid before it (it stands on the prompt), and not one it holds itself.
+    expect(by([{ name: 'dim layer', [DIM_KEY]: true }, ride])).toEqual([undefined]);
+    expect(by([{ ...ride, children: [{ name: 'its own shade', [DIM_KEY]: true }] }])).toEqual([undefined]);
+    // Both: the element's own state is said first. Each element of a file by itself.
+    expect(by([{ ...ride, [STATE_KEY]: DISABLED }, { name: 'dim layer', [DIM_KEY]: true }, { name: 'Cancel', role, [FOCUS_KEY]: true }])).toEqual([NO_PRESS_BY.disabled, undefined]);
+  });
+
+  it('says so of every focus element of the tree that its file marks disabled, and finds both kinds among the files of the tree', () => {
+    const { STATE_KEY, NO_PRESS_BY } = hands;
+    /** The test's own reading of a file: its focus elements whose own state is the app's word of a control turned off, in the file's order. */
+    const marked = (elements: El[] | undefined): string[] => (elements ?? []).flatMap((el) => {
+      const said = el as unknown as Record<string, unknown>;
+      return [...(said[FOCUS_KEY] === true && said[STATE_KEY] === DEAD_STATE ? [el.name] : []), ...marked(el.children)];
+    });
+    const parted: string[] = [];
+    const found = new Set<string>();
+    for (const [file, layout] of layouts) {
+      const asks = hands.focusAsksOf(layout);
+      for (const ask of asks) if (ask.noPressBy !== undefined) found.add(ask.noPressBy);
+      if (JSON.stringify(asks.filter((ask) => ask.noPressBy === NO_PRESS_BY.disabled).map((ask) => ask.name)) !== JSON.stringify(marked(layout.elements))) parted.push(file);
+    }
+    expect(parted).toEqual([]);
+    expect([...found].sort()).toEqual([NO_PRESS_BY.disabled, NO_PRESS_BY.prompt].sort());
   });
 
   it('counts the cards of the hand as the page does: a card in focus is named by how many stand before it', () => {
@@ -259,13 +306,6 @@ describe('the walk\'s hand on the focus of a page', () => {
     expect([hand.target, hand.way.length, hand.fault]).toEqual(['hidden', 2, undefined]);
   });
 
-  it('names beside the one in focus the file\'s focus elements whose control takes no press, and presses no key for them', async () => {
-    const page = fakePage(['cancel', 'buy'], 'cancel', { awake: true, dead: ['row might'] });
-    const hand = await hands.bringFocus(page, [ask('row might'), ask('buy'), ask('no such')]);
-    expect([hand.target, hand.way.length]).toEqual(['buy', 1]);
-    expect(hand.under).toEqual([{ name: 'the element row might', id: 'row might', control: true }, { name: 'the element no such', id: 'no such', control: false }]);
-  });
-
   it('fails, with no key pressed, where none of the file\'s focus elements takes a press on the page, and where more than one may', async () => {
     const dead = fakePage(['resume'], 'resume', { dead: ['tab build'] });
     const none = await hands.bringFocus(dead, [ask('tab build'), ask('gone')]);
@@ -279,6 +319,37 @@ describe('the walk\'s hand on the focus of a page', () => {
     expect(more.fault).toContain('more than one');
     expect(more.fault).toContain('a, b');
     expect(two.keys).toEqual([]);
+  });
+
+  it('takes a focus on a thing that takes no press as allowed where its file says why, names it beside the one in focus with the file\'s word, and presses no key for it', async () => {
+    const { NO_PRESS_BY } = hands;
+    const page = fakePage(['cancel', 'buy'], 'cancel', { awake: true, dead: ['row might'] });
+    const hand = await hands.bringFocus(page, [{ ...ask('row might'), noPressBy: NO_PRESS_BY.disabled }, ask('buy'), { ...ask('no such'), noPressBy: NO_PRESS_BY.prompt }]);
+    expect(hand.fault).toBeUndefined();
+    expect([hand.target, hand.way.length]).toEqual(['buy', 1]);
+    expect(hand.under).toEqual([{ name: 'the element row might', id: 'row might', control: true, by: NO_PRESS_BY.disabled }, { name: 'the element no such', id: 'no such', control: false, by: NO_PRESS_BY.prompt }]);
+  });
+
+  it('fails, with no key pressed, where the file\'s focus stands on a thing that takes no press and the file says neither why, though another of its elements may have the focus', async () => {
+    const { NO_PRESS_BY } = hands;
+    const page = fakePage(['cancel', 'buy'], 'cancel', { awake: true, dead: ['row might', 'tab build'] });
+    const hand = await hands.bringFocus(page, [ask('row might'), ask('buy'), { ...ask('tab build'), noPressBy: NO_PRESS_BY.prompt }, ask('no such')]);
+    expect(hand.target).toBeNull();
+    expect(hand.fault).toContain('neither');
+    expect(hand.fault).toContain('"the element row might" (row might) takes no press on the page');
+    expect(hand.fault).toContain('"the element no such" (no such) is no control of the page');
+    expect(hand.fault).not.toContain('tab build');
+    expect(page.keys).toEqual([]);
+  });
+
+  it('leaves the focus the page\'s own where the file\'s focus names only things that take no press as the file allows', async () => {
+    const { NO_PRESS_BY } = hands;
+    const page = fakePage(['resume'], 'resume', { dead: ['ride'] });
+    const hand = await hands.bringFocus(page, [{ ...ask('ride'), noPressBy: NO_PRESS_BY.disabled }]);
+    expect(hand.fault).toBeUndefined();
+    expect([hand.target, hand.byPage, hand.way]).toEqual(['resume', true, []]);
+    expect(hand.under).toEqual([{ name: 'the element ride', id: 'ride', control: true, by: NO_PRESS_BY.disabled }]);
+    expect(said(page)).toEqual([WAKE]);
   });
 
   it('fails where the page says no focus after a key', async () => {
@@ -496,6 +567,16 @@ describe('the order a window\'s stills are kept in, and what the record says aft
     still('focus_mark', { holds: [FILE_HOLDS.focus], focus: { id: 'plaque', keys: [], byPage: true }, focusMarks: ['focus ring of plaque'], focusLeft: 'rail' }),
     still('focus_none', { holds: [FILE_HOLDS.focus], focus: { id: 'a', keys: ['Shift+Tab'] }, focusLeft: null }),
   ];
+
+  it('says under a still whose file\'s focus names only a thing that takes no press that the ring is the page\'s own, and names the thing', () => {
+    const words = stateWords({ madeUp: [], fixed: true, ...still('focus_dead', { holds: [FILE_HOLDS.focus], focus: { id: 'resume', keys: [], byPage: true }, focusUnder: ['ride'] }) } as never);
+    expect(words).toBe(`made up: no kind named by its layout file. a fixed moment. Its layout file holds ${FILE_HOLDS.focus}. The ring stands round "resume", the page's own focus (its file's focus names no control the keys may come to). Its file's focus names "ride", which takes no press under this picture and has no ring`);
+  });
+
+  it('says under a still whose ring stands on the very thing that takes no press that it bears the ring, as its file allows', () => {
+    const words = stateWords({ madeUp: [], fixed: true, ...still('focus_on_dead', { holds: [FILE_HOLDS.focus], focus: { id: 'ride', keys: [], byPage: true }, focusUnder: ['ride', 'row might'] }) } as never);
+    expect(words).toBe(`made up: no kind named by its layout file. a fixed moment. Its layout file holds ${FILE_HOLDS.focus}. The ring stands round "ride", the page's own focus (its file's focus names no control the keys may come to). Its file's focus names "row might", which takes no press under this picture and has no ring. Its file's focus names "ride", which takes no press under this picture and bears the ring, as its file allows`);
+  });
 
   it('carries the focus onto a still\'s line where the keys stood it, and nothing of it where the file holds none', () => {
     const flat = flatStills([{ window: windowA, stills }] as never) as unknown as FocusSaid[];

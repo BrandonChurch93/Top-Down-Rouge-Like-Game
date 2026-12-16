@@ -219,6 +219,21 @@ export function madeUpOf(layout, notInPlan = false) {
 export const FILE_HOLDS = Object.freeze({ scroll: 'a list moved', focus: 'a focus' });
 export const SCROLL_KEYS = Object.freeze(['scroll', 'scroll_x']);
 export const FOCUS_KEY = 'focus';
+/**
+ * WHERE A FILE'S FOCUS MAY STAND ON A THING THAT TAKES NO PRESS (the lead's ruling tbl249 (4), on the keeper's
+ * rows O3470, O3471 and O3472: "the walk reads a focus shown on a marked thing that takes no press as allowed
+ * where the layout file marks that element state disabled or where it lies under a prompt, and as a fault
+ * everywhere else"). Both are read from the file: the element's own `state`,
+ * the word DISABLED (the app's own: src/ui/compose.ts, DEAD_STATE; a test holds the two against each other);
+ * and a dim layer, an element whose `dim` is said and not false, as the app takes one (src/ui/compose.ts,
+ * src/ui/save-banner.ts isDim), that the file lays after the element and outside it, so over it. PICK, the
+ * walk's reading of "under a prompt": any dim layer so laid, whatever its word (true, or the name of a
+ * ground). The words the walk says of the two are NO_PRESS_BY's.
+ */
+export const STATE_KEY = 'state';
+export const DISABLED = 'disabled';
+export const DIM_KEY = 'dim';
+export const NO_PRESS_BY = Object.freeze({ disabled: 'disabled', prompt: 'prompt' });
 
 /** What a layout holds of FILE_HOLDS, in its order. @param {{ elements?: unknown }} layout a layout file, read */
 export function fileHoldsOf(layout) {
@@ -458,9 +473,12 @@ export function controlIdOf(el, cards) {
  *   else those of the controls it holds, in the file's order (a row of the Settings whose slider is the control);
  *   else that of the nearest control that holds it (a plaque's plate);
  *   else none: the file marks a drawn thing that no control holds (a ring laid beside the map's lands).
+ * And `noPressBy`, only where the file itself says why its focus may stand on a thing that takes no press
+ * (NO_PRESS_BY): `disabled` where the element's own state is DISABLED, else `prompt` where the file lays a dim
+ * layer after the element and outside it.
  * @param {{ elements?: unknown }} layout a layout file, read
  * @param {string[]} [roles] pressRoles'
- * @returns {{ name: string, ids: string[] }[]}
+ * @returns {{ name: string, ids: string[], noPressBy?: string }[]}
  */
 export function focusAsksOf(layout, roles = pressRoles()) {
   return readPress(layout, roles).asks;
@@ -482,6 +500,10 @@ function readPress(layout, roles) {
   const asks = [];
   const controls = [];
   let cards = 0;
+  // The file's order of drawing: each element by its place, a focus element by its own and by its last child's.
+  let place = 0;
+  const dims = [];
+  const spans = new Map();
   const within = (elements, above) => {
     const held = [];
     for (const el of Array.isArray(elements) ? elements : []) {
@@ -491,14 +513,22 @@ function readPress(layout, roles) {
       if (id !== null && el.name.startsWith(CARD_NAME)) cards += 1;
       const ask = el[FOCUS_KEY] === true ? { name: el.name, ids: [] } : null;
       if (ask !== null) asks.push(ask);
+      place += 1;
+      if (el[DIM_KEY] !== undefined && el[DIM_KEY] !== false) dims.push(place);
       const below = within(el.children, id ?? above);
       if (ask !== null) ask.ids = id !== null ? [id] : below.length ? below : above !== null ? [above] : [];
+      if (ask !== null) spans.set(ask, { last: place, disabled: el[STATE_KEY] === DISABLED });
       if (id !== null) held.push(id);
       held.push(...below);
     }
     return held;
   };
   within(layout?.elements, null);
+  for (const ask of asks) {
+    const { last, disabled } = spans.get(ask);
+    if (disabled) ask.noPressBy = NO_PRESS_BY.disabled;
+    else if (dims.some((dim) => dim > last)) ask.noPressBy = NO_PRESS_BY.prompt;
+  }
   return { asks, controls };
 }
 
@@ -520,18 +550,23 @@ export const focusOn = (now, id) => typeof now === 'string' && (now === id || no
  * control's place ({ unseen }, or null). In order:
  *   the file's focus elements are parted: `target`, the first id of an element that the page has as a control
  *   which takes a press or which it calls unseen (a list hides it: the keys may still come to it); `under`, the
- *   elements whose controls take no press now (a screen under a prompt) or are no control of the page;
- *   `marks`, the elements that name no control at all;
+ *   elements whose controls take no press now or are no control of the page, each with `by`, the file's own
+ *   word of why it may be so (the ask's `noPressBy`: its state disabled, or a prompt laid over it); `marks`,
+ *   the elements that name no control at all;
+ *   an element under whose file says neither is a FAULT (the lead's ruling tbl249 (4): allowed where the
+ *   layout file marks that element state disabled or where it lies under a prompt, a fault everywhere else);
  *   a page with no focus yet is told of a key (FOCUS_KEYS.wake), once;
- *   where the file names marks alone the focus is the page's own and no key steps it (`byPage`);
+ *   where the file names no control the keys may come to (marks, or things that take no press as the file
+ *   allows) the focus is the page's own and no key steps it (`byPage`);
  *   else the focus is stepped on while it moves to a control it has not stood on, until it stands on the
  *   target; if it does not, those steps are taken back and it is stepped the other way the same way.
  * Gives the hand: { target, own (where the focus stood before a step), way (the keys that moved it, in order),
  * under, marks, byPage } and `fault`, a sentence, where the focus could not be brought (then every step is
- * taken back before it returns): more than one element may have the focus, none may, the page has no focus
- * after a key, or the keys do not come to the target. Nothing here knows a browser.
+ * taken back before it returns): the file's focus stands on a thing that takes no press and the file says
+ * neither why, more than one element may have the focus, the page has no focus after a key, or the keys do
+ * not come to the target. Nothing here knows a browser.
  * @param {{ focus(): Promise<string | null>, press(key: string): Promise<unknown>, controls(): Promise<{ id: string, enabled: boolean }[]>, placed(id: string): Promise<{ unseen?: boolean } | null> }} door
- * @param {{ name: string, ids: string[] }[]} asks focusAsksOf's
+ * @param {{ name: string, ids: string[], noPressBy?: string }[]} asks focusAsksOf's
  */
 export async function bringFocus(door, asks) {
   const hand = { target: null, own: null, way: [], under: [], marks: [], byPage: false };
@@ -546,10 +581,11 @@ export async function bringFocus(door, asks) {
       if (mine.length && (await door.placed(mine[0].id))?.unseen === true) { found = id; break; }
     }
     if (found !== null) may.push(found);
-    else hand.under.push({ name: ask.name, id: ask.ids[0], control: controls.some((c) => ask.ids.some((id) => focusOn(c.id, id))) });
+    else hand.under.push({ name: ask.name, id: ask.ids[0], control: controls.some((c) => ask.ids.some((id) => focusOn(c.id, id))), ...(ask.noPressBy === undefined ? {} : { by: ask.noPressBy }) });
   }
+  const barred = hand.under.filter((u) => u.by === undefined);
+  if (barred.length) return { ...hand, fault: `its file's focus stands on a thing that takes no press, which the file neither marks disabled nor lays under a prompt: ${barred.map((u) => `"${u.name}" (${u.id}) ${u.control ? 'takes no press on the page' : 'is no control of the page'}`).join(', ')}` };
   if (may.length > 1) return { ...hand, fault: `more than one of its file's focus elements may have the focus (${may.join(', ')}): the page has one` };
-  if (may.length === 0 && hand.under.length) return { ...hand, fault: `none of its file's focus elements is a control the keys may come to: ${hand.under.map((u) => `"${u.name}" (${u.id}) ${u.control ? 'takes no press on the page' : 'is no control of the page'}`).join(', ')}` };
   if (await door.focus() === null) await door.press(FOCUS_KEYS.wake);
   hand.own = await door.focus();
   if (hand.own === null) return { ...hand, fault: 'the page has no control in focus after a key' };
@@ -641,8 +677,9 @@ export const ringShows = (sides) => Object.values(sides).every((n) => n > 0);
 /**
  * What a still's line says of the focus, from bringFocus' hand and focusBack's word: `focus`, the control the
  * ring stands round under the picture, the keys that brought it there (`keys`, none where the page's own focus
- * stood on it) and `byPage` where the file names no control and the focus is the page's own; `focusUnder`, the
- * file's focus elements whose control takes no press under the picture (the page rings none of them);
+ * stood on it) and `byPage` where the file names no control the keys may come to and the focus is the page's own; `focusUnder`, the
+ * file's focus elements whose control takes no press under the picture, as the file allows (the page's own
+ * focus may stand on one: the caption says which bears the ring);
  * `focusMarks`, those that name no control; `focusLeft`, where the focus stands after the keys were taken back,
  * where that is not where it stood before them.
  */
@@ -658,7 +695,7 @@ export function focusLine(hand, after) {
 /**
  * The stills of a walk by what the focus' hand did: those kept with the ring round their file's control
  * (`set`); of them those the keys stepped to (`stepped`), those where the focus is the page's own because the
- * file names no control (`byPage`), those with a focus element under that takes no press (`under`), and those
+ * file names no control the keys may come to (`byPage`), those with a focus element under that takes no press (`under`), and those
  * where the focus did not stand after as before (`left`).
  * @param {{ focus?: { keys: string[], byPage?: boolean }, focusUnder?: string[], focusLeft?: string | null }[]} stills
  */
