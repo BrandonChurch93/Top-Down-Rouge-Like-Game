@@ -82,7 +82,7 @@ import type { Intent } from './inputs/intents';
 import { placesAs, pressedPlaces } from './places-under';
 import type { PlacesUnder } from './places-under';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
-import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
+import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceBearing, faceTold } from './inputs/face';
 import type { Side } from './inputs/face';
 import { MOUSE_HOLD, MOUSE_LEFT, MOUSE_MODE, MOUSE_STEER, groundOf, mouseRamp, mouseSteer } from './inputs/mouse';
 import { listenPlinth, plinthTurn, withBrowsersKey } from './inputs/plinth-turn';
@@ -1851,8 +1851,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const mouseOn = String(core.store.setting(FACE_MODE)) === MOUSE_FACE;
     const stickOn = String(core.store.setting(STICK_FACE)) === flagWords()[0];
     const pointer = mouseOn && mouse.at !== null && !mouse.out ? groundOf(mouse.at, canvas, state.view) : null;
-    faceWas = faceTold({ stickOn, aim: padAim, mouseOn, pointer, mount: state.rider.pos, was: faceWas });
-    core.face(faceWas);
+    // The bearing beside the side (kit/addenda/036, rule 5), of the same facts: the side that stood is read by both.
+    const facts = { stickOn, aim: padAim, mouseOn, pointer, mount: state.rider.pos, was: faceWas };
+    const way = faceBearing(facts);
+    faceWas = faceTold(facts);
+    core.face(faceWas, way?.x, way?.y);
   }
 
   /** The devices' steering of one step, in one order for both drives. */

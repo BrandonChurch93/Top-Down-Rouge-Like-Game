@@ -4,6 +4,10 @@
 // BALANCE-feel.md l.281, l.282). It goes to the rules as the input `face` (R101, src/sim/contract/inputs.ts):
 // side 1 right, -1 left, as rider.facing; no side takes the told side away. Which side a pointer or a stick
 // tells is the page's, and is here; the page sends it only while one of the two options is on.
+// Beside the side goes a bearing (kit/addenda/036, rule 5: "the told facing becomes a direction (the pointer's
+// bearing from the knight, the right stick's own bearing)"; T51 of the input `face`; the keeper's row O4436):
+// `faceBearing`, below.
+import { STEER_GRID } from '../../sim/contract/index';
 import { MOUSE_MODE } from './mouse';
 
 /** A side as the rules hold it: 1 right, -1 left (rider.facing). */
@@ -54,4 +58,32 @@ export function faceTold(f: FaceFacts): Side | undefined {
   const byStick = f.stickOn && f.aim !== null ? faceOfStick(f.aim, f.was) : undefined;
   if (byStick !== undefined) return byStick;
   return f.mouseOn && f.pointer !== null ? faceOfPointer(f.pointer, f.mount, f.was) : undefined;
+}
+
+/** A bearing as the input `face` carries it: whole numbers on the grid of STEER_GRID, y down the screen. */
+export interface Bearing { x: number; y: number }
+
+/**
+ * A reach brought onto the grid: its direction at the grid's length, each part the nearest whole number, as
+ * the steer of the keys is made (./keyboard.ts); none of a reach of no length.
+ * `+ 0`: a part less than half a step of the grid on the far side of nought is nought, not minus nought.
+ */
+function onGrid(dx: number, dy: number): Bearing | undefined {
+  const len = Math.sqrt(dx * dx + dy * dy);
+  if (!(len > 0)) return undefined;
+  return { x: Math.round((dx / len) * STEER_GRID) + 0, y: Math.round((dy / len) * STEER_GRID) + 0 };
+}
+
+/**
+ * The bearing the page tells beside the side of `faceTold`, of the same teller by the same pick: the stick's
+ * own lean while it tells a side, else the pointer's place from the knight on the ground; none where no side
+ * is told. So it never lies on the other side than that side: across it is of the side, or nought.
+ * PICK (src/sim/contract/inputs.ts, T51: "How coarse the page makes the bearing is the page's: it is logged at
+ * each change, as the stick is"): the grid of the steer at its whole length, whatever the strength of the lean
+ * or the distance of the pointer. To undo: make it coarser in `onGrid`.
+ */
+export function faceBearing(f: FaceFacts): Bearing | undefined {
+  if (f.stickOn && f.aim !== null && faceOfStick(f.aim, f.was) !== undefined) return onGrid(f.aim.x, f.aim.y);
+  if (!f.mouseOn || f.pointer === null || faceOfPointer(f.pointer, f.mount, f.was) === undefined) return undefined;
+  return onGrid(f.pointer.x - f.mount.x, f.pointer.y - f.mount.y);
 }
