@@ -215,7 +215,8 @@ type Place = { x: number; y: number };
 /**
  * A touch that is down on the field and neither rides nor aims. `landed`: where it came down; `low`: it came
  * down in the low part of the window; `trail`: where it went since it landed, while no step has settled it
- * (null after that step); `passed`: it was passed over and is ignored until it lifts.
+ * (null after that step); `passed`: it was passed over and is ignored until it lifts, or it landed on a
+ * dimmed control (`Thumbs.lands`): it never comes to aim, and rides if it is the one to ride.
  */
 interface Laid { id: number; x: number; y: number; landed: Place; low: boolean; trail: Place[] | null; passed: boolean }
 
@@ -250,9 +251,14 @@ export class Thumbs {
   constructor(reachPx: number, private readonly read: ReadSetting) { this.stick = new TouchStick(reachPx, read); }
   /** The radius of the player's size of the stick, for both thumbs (rule 5: "Its dead zone and its size are those of the touch control"). */
   fit(pxPerPt: number): void { this.stick.fit(pxPerPt); }
-  /** A touch landed on the ride, on the field and on no button, in a window of this height. */
-  lands(id: number, x: number, y: number, heightPx: number): void {
-    this.laid.push({ id, x, y, landed: { x, y }, low: y >= stickZoneTop(heightPx), trail: [], passed: false });
+  /**
+   * A touch landed on the ride, on no live button and on no list, in a window of this height. `onButton`: a
+   * DIMMED control lies under it (the lead's pr508 of Dec 16, 2026, 2:35 PM MT, (1): "It never aims and may
+   * ride as today"; "a dimmed button is a button and holds its place; the riding thumb is not changed"):
+   * it is passed over from its landing on, and it rides if it is the one to ride, as it did.
+   */
+  lands(id: number, x: number, y: number, heightPx: number, onButton = false): void {
+    this.laid.push({ id, x, y, landed: { x, y }, low: y >= stickZoneTop(heightPx), trail: [], passed: onButton });
   }
   moves(id: number, x: number, y: number): void {
     if (this.stick.pointer === id) { this.stick.move(x, y); return; }
