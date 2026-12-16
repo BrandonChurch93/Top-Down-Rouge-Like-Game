@@ -55,10 +55,17 @@ describe('the leg as it is named', () => {
     expect(REAL_FRAMES.lookMs).toBeLessThan(stallMs);
   });
 
-  it('names the cure by a file of the app this tree may or may not hold, said as it stands', () => {
+  it('names the cure by a file of the app, and this tree holds that file', () => {
     expect(REAL_FRAMES.cure.startsWith('src/app/')).toBe(true);
     // The tool reads the same: a tree with the file holds the leg in its pair's pass.
     expect(typeof existsSync(join(ROOT, REAL_FRAMES.cure))).toBe('boolean');
+    // The line above holds of every text and stays, not turned (ROW O4426, the expect 9 of this file in the second
+    // pass of row O3690: NO TEETH). What the tool's line says with each answer is asked in the block of the leg's
+    // line below, with true and with false. What no line asked is that this tree holds the file: where it has left
+    // or goes by another name, the tool calls every red of the leg a named step and fails no gate
+    // (tools/playproof.mjs, `joins`). The answer is read here as the tool reads it.
+    const there = existsSync(join(ROOT, REAL_FRAMES.cure));
+    expect(there, `this tree holds the cure's file ${REAL_FRAMES.cure}`).toBe(true);
   });
 
   it('is said in the tool\'s own head, with its flag', () => {
