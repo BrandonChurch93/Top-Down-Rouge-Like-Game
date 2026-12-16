@@ -141,7 +141,7 @@ describe('what the knight on the plinth lacks: the list and the recipe, held as 
     countsItsPictures(read(take.prompt).toString('utf8'), take.passedIn);
   });
 
-  it('says of today what the binder of the Loadout says of itself: the turn is not shown (the keeper\'s line of Dec 12, 2026, 1:33 AM MT, on floor reader 2\'s measure)', () => {
+  it('says of today what the binder of the Loadout says of itself: it turns him, and a figure turned from its front shows the build\'s composed stand-in, no painted picture (the knight painter\'s read of the binder\'s text on the trial tip, Dec 15, 2026, by the lead\'s pr407; until then the record said the turn was not shown, on floor reader 2\'s measure of Dec 12, 2026)', () => {
     expect(read(owed.stops.today.file).toString('utf8')).toContain(owed.stops.today.says);
     expect(owed.stops.today.measured.length).toBeGreaterThan(0);
     for (const said of [owed.secondSide.lacks, owed.stops.lacks]) expect(said).not.toContain('by the mirror');

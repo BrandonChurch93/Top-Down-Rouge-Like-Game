@@ -24,7 +24,7 @@
   "file": "knight-plinth-left.png",
   "facts": "plinth-left.json",
   "script": "left.py",
-  "lacks": "no picture of his left side is painted, and the binder shows no turn today (see stops.today); a plain mirror of his right side would put the lance in his other hand, so his left side is a picture of its own",
+  "lacks": "no picture of his left side is painted; the binder turns him today, and a figure turned from its front shows the build's composed stand-in, no painted picture (see stops.today); a plain mirror of his right side would put the lance in his other hand, so his left side is a picture of its own",
   "byScript": {
    "take": "none",
    "mirrored": [
@@ -78,7 +78,7 @@
    "file": "src/data/ui/screens_menus.json",
    "reads": "The plinth turned (\\d+) degrees by an arrow tap"
   },
-  "lacks": "of the stops of a whole turn one has a picture, his right side; the others have none, and the arrows of the Loadout turn nothing today",
+  "lacks": "of the stops of a whole turn one has a picture, his right side; the others have none: the binder of the Loadout turns him today, and a figure turned from its front shows the build's composed stand-in, for no rider is painted turned (see stops.today)",
   "list": [
    {
     "stop": "his right side",
@@ -124,9 +124,9 @@
   ],
   "today": {
    "file": "src/ui/binders/loadout.ts",
-   "says": "NOT SHOWN: the turn",
-   "measured": "floor reader 2 on the built page of main e6621f0f (his LOT RT of Dec 12, 2026, 1:29 AM MT, by the keeper's mail of 1:33 AM; his own scripts, STATED until a test holds it): the Loadout is first met by RETRY after a first Defeat; in each of the four windows the two arrows are there and enabled, and the stills before and after each press are one picture byte for byte",
-   "setRight": "my words of 1:14 AM MT in this file and in RECIPE.md, that the binder turns him by the mirror, were wrong: no mirror is shown"
+   "says": "a figure turned from its front shows the build's composed stand-in",
+   "measured": "the knight painter, Dec 15, 2026, 11:00 PM MT, BY READING the binder's text as the trial tip f35ab5ad holds it (blob 35959608, sent by the prober; the lead's pr407): the comment over its show() names THE TURN as a thing it does and cites the plan for it (game-plan/GAME-PLAN-settings.md l.249, l.295: the Loadout's figure turns as the Store's; the plan itself NOT READ by me), show() lays the stand by the view's turn (its l.246) and a press its turnView takes turns the view (its l.332 to l.333); at the front the figure shows its picture, turned from it the build's composed stand-in, for no rider is painted turned. MEASURED is the text alone, and tests/world/rider/plinth-owed.test.ts holds the phrase against it; the built page of today is NOT MEASURED by me",
+   "setRight": "until Dec 15, 2026 this entry said 'NOT SHOWN: the turn', a phrase of the binder's older text, on floor reader 2's measure of the built page of main e6621f0f (his LOT RT of Dec 12, 2026, 1:29 AM MT, by the keeper's mail of 1:33 AM; his own scripts: the Loadout first met by RETRY after a first Defeat; in each of the four windows the two arrows there and enabled, and the stills before and after each press one picture byte for byte); the binder's text has moved since, the phrase stands in it no more, and the test fell red on the trial tip (the lead's pr407: the record was old, the binder not at fault). Before that: my words of 1:14 AM MT in this file and in RECIPE.md, that the binder turns him by the mirror, were wrong: no mirror is shown"
   },
   "order": "PICK: the list runs as he turns to his own right from the side painted today, his face coming toward the viewer first; which arrow steps which way along it is the binder's",
   "fit": "every picture as large as the first, his hooves' middle on the first's column and his lowest hoof on the first's row, so a binder changes the file and moves nothing",
