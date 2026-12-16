@@ -82,7 +82,7 @@ describe('an enemy\'s shot in the game', () => {
     expect(pics).toEqual([]);
   });
 
-  it('carries no danger colour on the missile\'s own paint, and its own paint lies over the two lines (l.200)', () => {
+  it('carries no danger colour on the missile\'s own paint, and its own paint lies over the two lines (l.201)', () => {
     const { sink, parts } = sinkOf(RELEASE + 5);
     shotPainter(none)(shot(), sink);
     for (const c of OWN) expect(DANGER).not.toContain(c);

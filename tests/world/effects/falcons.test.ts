@@ -412,13 +412,16 @@ describe('the strike at the foe', () => {
   });
 
   it('the crackle grows across the strike\'s ticks and is never smaller on a later tick', () => {
-    let last = 0;
+    let last = 0, first = 0;
     for (let age = 0; age < HIT; age++) {
       const c = lay(strike(), STRIKE_FROM + age).pics.find((x) => x.frame === FALCON_STRIKE)!;
       expect(Math.abs(c.sx)).toBeGreaterThanOrEqual(last);
       last = Math.abs(c.sx);
+      if (age === 0) first = last;
     }
     expect(near(last, 2 * R * FALCONS.burst)).toBe(true);
+    // IT GROWS (row O4127): smaller on the strike's first tick than on its last (falcons.ts, FALCONS.burstFrom: the share of the whole it starts at)
+    expect(first).toBeLessThan(last);
   });
 
   it('the bird heads from the knight\'s side to the foe (the dive\'s way is not told on a strike), mirrored as in flight', () => {
@@ -448,17 +451,21 @@ describe('the strike at the foe', () => {
     const gone = { endAt, keptUntil: endAt + KEPT };
     const way = Math.atan2(FOE.y - KNIGHT.y, FOE.x - KNIGHT.x);
     let far = 0, last = 1, up = HEIGHT * FALCONS.strikeLow;
+    let rise = 0;
     for (let j = 1; j <= KEPT; j++) {
       const p = bird(lay(strike(gone), endAt + j));
       const along = (p.x - FOE.x) * Math.cos(way) + (p.y + up - FOE.y) * Math.sin(way);
       expect(along).toBeGreaterThanOrEqual(far - 1e-9);
       far = along;
+      // AND UP (row O4127): how far the bird stands over the place its swoop alone would give it; the swoop is read off its x, the way being no upright one
+      rise = FOE.y - up + Math.tan(way) * (p.x - FOE.x) - p.y;
       expect(p.alpha).toBeLessThan(last);
       expect(p.alpha).toBeGreaterThan(0);
       last = p.alpha;
     }
     expect(far).toBeGreaterThan(0);
     expect(far).toBeLessThanOrEqual(FALCONS.awayR * R + HEIGHT + 1e-9);
+    expect(rise).toBeGreaterThan(1e-9);
     expect(lay(strike(gone), endAt + KEPT + 1).order).toEqual([]);
   });
 });
@@ -509,17 +516,22 @@ describe('the Storm Eagles\' lightning (BALANCE-weapons.md l.770, l.780; SOUND.m
   });
 
   it('the strike grows and thins and the bolt stands and is gone, over the time the scene lists the circle on: never larger than its file at the data\'s radius, nothing after; under Flashing reduced and off its light is not laid and its paint stays', () => {
-    let last = 0, bolts = 0;
+    let last = 0, bolts = 0, first = 0, strong = 0, faint = 0;
     for (let j = 0; j <= KEPT; j++) {
       const l = lay(bolt(gone), endAt + j);
       const round = l.pics.find((x) => x.frame === EAGLE_STRIKE && !x.add);
       if (round) {
         expect(Math.abs(round.sx)).toBeGreaterThanOrEqual(last);
         expect(Math.abs(round.sx)).toBeLessThanOrEqual(S.wL + 1e-9);
+        if (first === 0) { first = Math.abs(round.sx); strong = round.alpha; }
         last = Math.abs(round.sx);
+        faint = round.alpha;
       }
       if (l.pics.some((x) => x.frame === EAGLE_BOLT)) bolts = j;
     }
+    // IT GROWS AND THINS (row O4127): on the last tick the strike is listed it is larger and fainter than on the first (falcons.ts, FALCONS.flashFrom; open.ts, BELL.fadeFrom)
+    expect(first).toBeLessThan(last);
+    expect(faint).toBeLessThan(strong);
     // the bolt is a flash: gone before the strike's light is
     expect(bolts).toBeLessThan(KEPT);
     expect(lay(bolt(gone), endAt + KEPT + 1).order).toEqual([]);

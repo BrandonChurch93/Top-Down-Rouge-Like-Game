@@ -13,6 +13,8 @@ describe('the middle of a list', () => {
     expect(median(even)).toBe((even[2]! + even[3]!) / 2);
     expect(median([])).toBeNull();
     expect(median([...odd].reverse())).toBe(odd[2]);
+    // The reverse above keeps the middle value in the middle place; this list does not, so only an ordering finds it.
+    expect(median([...odd.slice(3), ...odd.slice(0, 3)])).toBe(odd[2]);
   }, PACK_MS);
 });
 
@@ -61,6 +63,9 @@ describe('the 95% interval of a median (order statistics)', () => {
     const narrow = medianInterval(list(300))!;
     expect((narrow.hi - narrow.lo) / 300).toBeLessThan((wide.hi - wide.lo) / 20);
     expect(medianInterval([])).toBeNull();
+    // The same values in another order give the same interval: the ranks are read off the ordered list.
+    const inOrder = list(20);
+    expect(medianInterval([...inOrder.slice(7), ...inOrder.slice(0, 7)])).toEqual(medianInterval(inOrder));
   }, PACK_MS);
 
   it('the ranks left out on each side are within one of n / 2 - Z95 * sqrt(n) / 2', () => {

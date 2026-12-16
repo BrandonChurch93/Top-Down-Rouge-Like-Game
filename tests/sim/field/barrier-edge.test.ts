@@ -6,7 +6,7 @@
 // raised and asks that he does not pass").
 // The clauses, on the real field and the real rider (Contract 3, S1: Barrier.passUntilClear, Barrier.passing):
 //  (1) the bed: round a ridge's round end there are places, his body's radius off its rim, whose gap is under
-//      nought by less than the rounding of the sums that make the place (the machine's own step);
+//      nought by less than the rounding of its sums (the machine's own step), each under the row to the field;
 //  (2) a row raised on a knight who stands at such a place does not note him as passing;
 //  (3) and he does not pass: steered straight at the row from there he is on no tick in it;
 //  (4) a body of the enemies' at such a place is not noted either;
@@ -86,13 +86,13 @@ function step(f: FieldFixture): void {
 }
 
 describe('a body on a barrier\'s edge is not in it', () => {
-  it('(1) the bed: round a row\'s round end there are places a body\'s radius off its rim whose gap is under nought, each by less than the rounding of its sums', () => {
+  it('(1) the bed: round a row\'s round end there are places a body\'s radius off its rim whose gap is under nought, each by less than the rounding of its sums, and the field reads each as under the row: a breakable laid there is moved off it at the raise', () => {
     const f = fieldFixture();
     const shape = row(clearPlace(f)) as SolidShape & { kind: 'capsule' };
     const places = edgePlaces(shape, BODY);
     expect(places.length).toBeGreaterThan(0);
     for (const p of places) {
-      expect(p.gap).toBeLessThan(0);
+      expect(gapOfPropRaisedOn(f, shape, p.at, BODY), `a breakable laid at a gap of ${p.gap}: its gap after the raise`).toBeGreaterThan(0);
       expect(-p.gap).toBeLessThanOrEqual(rounding(shape, p.at, BODY));
     }
   });
@@ -231,3 +231,22 @@ describe('a body on a barrier\'s edge is not in it', () => {
     expect(found).toBeGreaterThan(0);
   });
 });
+
+/**
+ * Clause (1), the field's own word for "under nought" (src/sim/field/barriers.ts, `under`: "what is under a
+ * barrier is moved", which the gems, the coins, the pickups and the breakables keep where the bodies read
+ * `within`): a breakable of that radius is laid at the place, the row is raised on it and lowered, and the
+ * breakable is taken off again. Given: its gap to the row as the raise left it. Where the field reads the
+ * place as under the row the breakable is moved to a free place, at a gap over nought; where it does not,
+ * it lies as it was laid, at the gap under nought of the place.
+ * It stands below the clauses so that their lines keep their numbers.
+ */
+function gapOfPropRaisedOn(f: FieldFixture, shape: SolidShape, at: Vec, radius: number): number {
+  const id = f.state.field.props.reduce((most, p) => Math.max(most, p.id), 0) + 1;
+  f.state.field.props.push({ id, pos: { ...at }, kind: 'standard', hp: 1, radius });
+  const raised = field.raise(f.state, f.ctx, ask(shape));
+  const lies = f.state.field.props.find((p) => p.id === id)!.pos;
+  field.lower(f.state, f.ctx, raised);
+  f.state.field.props = f.state.field.props.filter((p) => p.id !== id);
+  return solidGap(shape, lies.x, lies.y, radius);
+}

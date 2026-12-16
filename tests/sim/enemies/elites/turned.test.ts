@@ -164,6 +164,24 @@ const QUARTER: Lay = { name: 'moved off the origin and turned a quarter', a: 0, 
 const OFF_BOTH: Lay = { name: 'moved off the origin and turned off both axes', a: 3 / 5, b: -4 / 5, c: 4 / 5, d: 3 / 5, o: OFF };
 /** The cards whose lines name the ground's own axes (ENEMIES-elites.md l.507, l.519). */
 const OF_THE_GROUND = ['Cardinal Bastion March, Judicator of the Gate', 'Judgement Halberd-Cross, Judicator of the Gate'];
+/**
+ * The cards that land no hit on the rider where PLAYS has him (the mapper's row O4165; a ride of Dec 14, 2026,
+ * 11:00 PM MT measured these seven and no other). Five are cards of no damage: their own tests name no place
+ * they hurt (ironclad-captain, houndmaster, alpha-dire-wolf, coven-mire-witch, blizzard-caller; ./bed prove, "a
+ * card of no damage lays neutral marks only"). The Countess's two hurt beside him: her Ring-Volley's test names
+ * his place a miss (armillary-countess.test.ts, "round an open arch on the rider"), and her Snare's disk lies
+ * ahead of her. The list is held both ways below: a card of it that lands a hit turns the file red, and so does
+ * a card off it that lands none.
+ */
+const UNSTRUCK = [
+  'Shield-Wall Rally, Ironclad Captain',
+  'Kennel Call, Houndmaster',
+  'Pack Snarl, Alpha Dire Wolf',
+  'Drowned Toll, Coven Mire-Witch',
+  'Drift Summon, Blizzard Caller',
+  'Fairy Ring Snare, Armillary Countess',
+  'Armillary Ring-Volley, Armillary Countess',
+];
 /** The body laid plain with a rider no mark hurts, and a veteran with a rider every mark lands on. */
 const BODIES: [string, boolean, boolean][] = [['plain', false, false], ['a veteran, the rider struck', true, true]];
 
@@ -182,7 +200,7 @@ describe('the ground has no favoured place and no favoured bearing', () => {
   describe.each(BODIES)('%s', (_name, veteran, takes) => {
     it.each(PLAYS.map((p) => [p.heading, p] as const))('%s: moved off the origin and turned a quarter, the ride is the same ride', (heading, play) => {
       const told = ride(play, veteran, takes, AS_LAID, QUARTER);
-      expect(told.ticks.length).toBeGreaterThan(0);
+      expect(takes && told.hits.length > 0, 'the real rider is struck by every card but those that leave him unstruck where he stands').toBe(takes && !UNSTRUCK.includes(heading));
       expect(takes ? told.beats.length : told.hits.length, 'the beats of a rider no mark hurts, the hits of one they land on').toBe(0);
       expect(takes || told.beats.length > 0, 'beside a rider no mark hurts, the card\'s beats are kept').toBe(true);
       expect(firstApart(told, ride(play, veteran, takes, QUARTER, AS_LAID), OF_THE_GROUND.includes(heading))).toBeNull();

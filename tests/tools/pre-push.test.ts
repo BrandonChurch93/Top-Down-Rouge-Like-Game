@@ -69,9 +69,27 @@ describe('the step before a push: the line it rides', () => {
     expect(PRE_PUSH.folder).toBe('tests/tools');
     expect(commandOf(PRE_PUSH.folder, '/tmp/r.json')).toEqual({
       program: 'nice',
-      args: ['npx', 'vitest', 'run', 'tests/tools', '--reporter=default', '--reporter=json', '--outputFile.json=/tmp/r.json', reporterOf()],
+      args: ['npx', 'vitest', 'run', 'tests/tools', PRE_PUSH.noCache, '--reporter=default', '--reporter=json', '--outputFile.json=/tmp/r.json', reporterOf()],
       words: 'nice npx vitest run tests/tools',
     });
+  });
+
+  it('gives every runner it starts the word that turns its cache of modules off, in the line it rides and not in the line it says (row O3622)', () => {
+    const word: string = PRE_PUSH.noCache;
+    expect(word).toBe('--fsModuleCache=false');
+    const without = (args: string[]): string[] => args.filter((a) => a !== word);
+    const rides = (args: string[]): boolean => args.filter((a) => a === word).length === 1 && args.indexOf(word) > args.indexOf('run');
+    const shapes = [
+      commandOf(PRE_PUSH.folder, '/tmp/r.json'),
+      commandOf(PRE_PUSH.guardsName, '/tmp/r.json', ['tests/tools/a.test.ts', 'tests/tools/b.test.ts']),
+      commandOf(PRE_PUSH.folder, '/tmp/r.json', undefined, ['tests/tools/c.test.ts']),
+    ];
+    for (const shape of shapes) {
+      expect(rides(shape.args)).toBe(true);
+      expect(shape.words).not.toContain(word);
+    }
+    // The control: beside the word the first line is to the letter the line the step rode before.
+    expect(without(shapes[0].args)).toEqual(['npx', 'vitest', 'run', 'tests/tools', '--reporter=default', '--reporter=json', '--outputFile.json=/tmp/r.json', reporterOf()]);
   });
 
   it('asks, beside the report by name, the tests that failed as marked, written by a reporter of the tools that stands', () => {
@@ -278,7 +296,7 @@ describe('the step before a push: the tests it leaves to the step after a push',
   it('rides the folder without it, and says so in the line it rode', () => {
     expect(commandOf('tests/tools', '/tmp/r.json', undefined, [LEFT])).toEqual({
       program: 'nice',
-      args: ['npx', 'vitest', 'run', 'tests/tools', '--exclude', LEFT, '--reporter=default', '--reporter=json', '--outputFile.json=/tmp/r.json', reporterOf()],
+      args: ['npx', 'vitest', 'run', 'tests/tools', '--exclude', LEFT, PRE_PUSH.noCache, '--reporter=default', '--reporter=json', '--outputFile.json=/tmp/r.json', reporterOf()],
       words: `nice npx vitest run tests/tools --exclude ${LEFT}`,
     });
     // with nothing left the line reads to the letter as it did

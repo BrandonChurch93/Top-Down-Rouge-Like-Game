@@ -21,16 +21,17 @@ import { barViewOf } from './bar-view';
 import type { Teller } from './bar-view';
 import { CAP_ROW, GATE_SEEDS, REPLAY_FOLDER, levelFactsOf, startWindow, weaponIdsByName } from './command';
 import type { CommandIo, HudStrip, SimApi } from './command';
-import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, SYSTEMS_FILE, modelLevelColumn, readBuyOrder, readCampaignRule, readCardScore, readLandArrival, readModelCampaign, readModelSeeds, readRecipes } from './plan';
-import type { CampaignRule, CardScore, Cited, LandArrival, LevelFacts, ModelCampaign, TargetRow } from './plan';
+import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, SYSTEMS_FILE, S_PER_MIN, modelLevelColumn, readBuyOrder, readCampaignRule, readCardScore, readLandArrival, readModelCampaign, readModelOutput, readModelSeeds, readRecipes } from './plan';
+import type { CampaignRule, CardScore, Cited, LandArrival, LevelFacts, ModelCampaign, ModelOutput, TargetRow } from './plan';
 import { readTargetsMore } from './bands';
 import { playRun } from './play';
-import type { SimLike } from './play';
-import { RIDES_WITH, makeMind } from './policy';
+import type { AttackCount, SimLike } from './play';
+import { ATTACK_KINDS, RIDES_WITH, makeMind } from './policy';
+import type { AttackKind } from './policy';
 import { campaign, ownsRevive, ranksBought, riderStart } from './riders';
 import type { Campaign, CampaignRide } from './riders';
 import { median, rateInterval, readLr93 } from './stats';
-import { harmNotes, show } from './table';
+import { attackCells, attacksOf, harmNotes, show } from './table';
 
 /** Where the campaign's record and the shares of an attempt are written: under out/, never committed. */
 export const CAMPAIGN_FOLDER = `${REPLAY_FOLDER}/campaign`;
@@ -265,6 +266,12 @@ export interface AttemptRide extends CampaignRide {
   kills: number;
   /** In fight order, for each fight that began. */
   fights: FightSight[];
+  /**
+   * The attacks he met, by kind, as the ride itself counts them (bots/play.ts, `attacks`): what the table's
+   * section of the attacks reads, and the record keeps (row O3436). Absent in a ride that was made without
+   * the count (a made-up ride of a test): the section then counts the ride out and says so.
+   */
+  attacks?: Record<AttackKind, AttackCount>;
 }
 
 /**
@@ -318,7 +325,7 @@ export function playAttempt(setup: CampaignSetup, ask: AttemptAsk, part: { index
           return tell(state);
         },
       });
-      rides.push({ seed, route: record.route, cleared: record.cleared, goldBanked: record.goldBanked, steps: record.steps, waveS: record.waveS, runLevel: record.runLevel, kills: record.kills, fights });
+      rides.push({ seed, route: record.route, cleared: record.cleared, goldBanked: record.goldBanked, steps: record.steps, waveS: record.waveS, runLevel: record.runLevel, kills: record.kills, fights, attacks: record.attacks });
     } catch (error) {
       throw new Error(`${ask.level}, attempt ${ask.attempt + 1}, seed ${seed}: ${error instanceof Error ? error.message : String(error)}`);
     }
@@ -384,6 +391,42 @@ export function arrivalWords(arrival: CampaignArrival, model: LandArrival): stri
     return `The land is come to with ${show(arrival.banked)} gold banked: the gold the riders' own campaign banked by the end of land ${arrival.after} (the record ${arrival.file}, ${arrival.own.seeds} rides an attempt, ridden on commit ${arrival.own.commit === '' ? 'not named' : arrival.own.commit}), and not the model's: the model's campaign has banked ${show(model.banked)} by then (${model.file} l.${model.line}), the corrected copy.`;
   }
   return `The land is come to with ${show(arrival.banked)} gold banked: the gold the model's campaign has banked by the end of land ${arrival.after} (${arrival.file} l.${arrival.line}), the corrected copy, and not gold the riders banked (${BALANCE_FILE} l.39: the expected rider is the rider of the model's campaign; the riders' own campaign of the lands before is ridden with \`--after RECORD\` alone).`;
+}
+
+/** The head of the table's section of the attacks. */
+export const ATTACKS_HEAD = 'Attacks met and really avoided on the first attempts, by kind (ruling O10; row O3436)';
+/** The name of the section's rows of all the levels together. */
+export const ALL_LEVELS = 'All levels ridden';
+
+/**
+ * The section of the attacks: for the rides of the first attempt of each level, and of all the levels together,
+ * the attacks met by kind, how many a minute, and the share really avoided beside the model's dodge share.
+ * PICK (NO PLAN LINE; the keeper's order of Dec 13, 2026, 2:31 AM MT on row O3436 of work/OWED.md asks "the
+ * attacks met and the share avoided by kind" and names no attempt and no clock): the rides of the first
+ * attempts alone are counted, as the level's row counts its clears, and a minute is one of the wave clock of
+ * the rides counted, which holds in a boss's warning and in his fight (bots/play.ts, `waveS`).
+ * To undo: hand every attempt's rides here, or take the column of the minute out.
+ */
+export function attackSection(levels: readonly { level: LevelId; lord: boolean; first: readonly AttemptRide[] }[], share: ModelOutput['dodge']): string[] {
+  const out = [
+    '', `## ${ATTACKS_HEAD}`, '',
+    `An attack met is one that would have landed as the rider saw it; really avoided is the share of those after which no hit of the kind landed, counted as the table of a level counts them (bots/table.ts, attackCells; bots/play.ts, \`attacks\`). A minute is one of the wave clock of the rides counted, which holds in a boss's warning and in his fight. The model prints its dodge share of the kind (${CORRECTED_OUTPUT_FILE} l.${share.line}) and no count of attacks met to lay beside the riders'.`,
+    '',
+    bar(['Level', 'Kind', 'Rides counted', 'Minutes of the wave clock', 'Attacks met', 'Met a minute', 'Reacted to in time', 'Hits landed', 'Really avoided (95% interval)', "The model's share"]),
+    bar(Array.from({ length: 10 }, () => '---')),
+  ];
+  const rows = (name: string, lord: boolean, rides: readonly AttemptRide[]): void => {
+    const counts = rides.flatMap((r) => (r.attacks === undefined ? [] : [{ attacks: r.attacks, waveS: r.waveS }]));
+    const minutes = counts.reduce((sum, r) => sum + r.waveS, 0) / S_PER_MIN;
+    for (const kind of ATTACK_KINDS) {
+      const [met, reacted, landed, avoided] = attackCells(attacksOf(counts.map((r) => r.attacks), kind));
+      const model = kind === 'boss' && lord ? `${share.value.boss} (a lord: ${share.value.lord})` : String(share.value[kind]);
+      out.push(bar([name, kind, `${counts.length} of ${rides.length}`, show(minutes), met, minutes > 0 ? show(met / minutes) : '-', reacted, landed, avoided, model]));
+    }
+  };
+  for (const l of levels) rows(l.level, l.lord, l.first);
+  rows(ALL_LEVELS, levels.some((l) => l.lord), levels.flatMap((l) => l.first));
+  return out;
 }
 
 /** The table of a campaign. */
@@ -462,6 +505,9 @@ export function campaignText(setup: CampaignSetup, result: CampaignResult, rules
     const word = readLr93((mean.hits / mean.n) * PERCENT, interval && { lo: interval.lo * PERCENT, hi: interval.hi * PERCENT }, mean.row.bands.expected);
     out.push('', `${mean.row.name} (${BALANCE_FILE} l.${mean.row.line}), the levels ridden of them (${mean.levels.join(', ')}), first attempts together: ${shareWords(mean.hits, mean.n)}; the plan: ${mean.row.bands.expected.text}: ${word}.`);
   }
+  const firsts = result.campaign.levels.map((l) => ({ level: l.level, lord: levelFactsOf(l.level, data).lord, first: result.rides[l.level]![0]! }));
+  // The model's dodge shares stand in its first lines, the same for every level: read once, for the first level ridden.
+  if (firsts.length > 0) out.push(...attackSection(firsts, readModelOutput(io.read(CORRECTED_OUTPUT_FILE), levelFactsOf(firsts[0]!.level, data)).dodge));
   return `${out.join('\n')}\n`;
 }
 

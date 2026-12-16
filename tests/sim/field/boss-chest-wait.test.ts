@@ -75,7 +75,7 @@ function touchedAt(f: Fixture, id: number): number {
 
 describe('a boss\'s chest is not taken before it is shown (the lead\'s sc173; ENEMIES-bosses.md l.223, l.231)', () => {
   it('the wait is of the plan\'s death: more than the hitstop, less than the hitstop and the whole fall', () => {
-    expect(WAIT).toBeGreaterThan(ticksOf(settingNumber('boss_death_hitstop_s')));
+    expect(bossChestWaitTicks()).toBeGreaterThan(ticksOf(settingNumber('boss_death_hitstop_s')) + ONCE);
     expect(WAIT).toBeLessThanOrEqual(ticksOf(settingNumber('boss_death_hitstop_s')) + ticksOf(settingNumber('boss_death_fall_s')));
   });
 
@@ -207,5 +207,43 @@ describe('a boss\'s chest is not taken before it is shown (the lead\'s sc173; EN
     field.collect(f.state, f.ctx);
     expect(f.state.clock.tick).toBe(died + WAIT);
     expect(f.state.field.touchedChests).toEqual([id]);
+  });
+
+  // THE THREE LACKS OF THE KEEPER'S ROW O4214 (the sweep of this file, Dec 15, 2026: three cuts of the src, each
+  // ONE line, rode green under every case above), one clause a test. TESTS ALONE: no line of src moves.
+  //
+  // THE READER OF NUMBERS (the row's first clause). Above, the place is handed the data's own reader or a
+  // Ctx's that reads the same, so nothing told a length read by the reader given from one read off the data.
+  it.each(['boss_death_hitstop_s', 'boss_death_fall_s', 'boss_death_key_s'] as const)('the one place of the figure reads the %s by the reader of numbers it is given: with that one length twice the data\'s and the others as the data has them, the sum is of the lengths as that reader gives them', (one) => {
+    const read = (name: Parameters<typeof settingNumber>[0]): number => (name === one ? TWO : ONCE) * settingNumber(name);
+    const own = ticksOf(read('boss_death_hitstop_s')) + Math.max(NONE, ticksOf(read('boss_death_fall_s')) - ticksOf(read('boss_death_key_s'))) + ONCE;
+    expect(bossChestWaitTicks(read, ticksOf)).toBe(own);
+  });
+
+  // THE READER OF TICKS (the row's third clause). Above, the longer reader adds one tick to the fall and one
+  // to the key, and the one is taken from the other: only the hitstop told. Twice over does not cancel.
+  it('the one place of the figure counts the hitstop, the fall and the key by the reader of ticks it is given: with every count twice the build\'s, the sum is of the doubled counts', () => {
+    const twice = (seconds: number): number => TWO * ticksOf(seconds);
+    const own = twice(settingNumber('boss_death_hitstop_s')) + Math.max(NONE, twice(settingNumber('boss_death_fall_s')) - twice(settingNumber('boss_death_key_s'))) + ONCE;
+    expect(bossChestWaitTicks(settingNumber, twice)).toBe(own);
+  });
+
+  // NO DEATH TOLD (the row's second clause). Above, the cases with no tick of a death on record ride a wait
+  // and more before the chest is laid, so nothing told no death from a death at no tick, its wait long over.
+  // Here the chest is laid on the first tick of a run (a fixture begins at tick 0: src/sim/contract/fixture.ts,
+  // makeFixture), inside what the wait of a death at no tick would be.
+  it.each(OF_A_FIGHT)('a %s chest with no death of a boss on record is touched at once on the first tick of a run too', (source) => {
+    const f = fieldFixture();
+    const now = f.state.clock.tick;
+    expect(now).toBeLessThan(NO_TICK + WAIT);
+    expect(touchedAt(f, lay(f, source, f.state.rider.pos))).toBe(now);
+  });
+
+  it('a Runner that got away with no boss dead before it (NO_TICK alone on record) holds no chest either: a chest of a fight under the knight on the first tick of a run is touched at once', () => {
+    const f = fieldFixture();
+    f.state.stats.bossKillTicks.push(NO_TICK);
+    const now = f.state.clock.tick;
+    expect(now).toBeLessThan(NO_TICK + WAIT);
+    expect(touchedAt(f, lay(f, 'boss', f.state.rider.pos))).toBe(now);
   });
 });

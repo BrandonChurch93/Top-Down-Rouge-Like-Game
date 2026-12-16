@@ -20,7 +20,7 @@ import { atan2, cos, hypot, sin } from '../src/core/math';
 import { bossOwn } from '../src/sim/boss/index';
 import { PICKUP } from '../src/sim/field/index';
 import { giantOf, kitOf } from '../src/sim/boss/kit';
-import { slideTo, solidsWithin, wayRound } from './solids';
+import { SLIDE_FREE, slideTo, solidsWithin, wayRound } from './solids';
 import type { Stop } from './solids';
 
 /** The name of the rider's own stream. It is no stream of the rules (RULE_STREAMS) and no draw of the plan. */
@@ -177,6 +177,14 @@ export interface Mind {
   rulesReach: boolean;
   /** Whether he keeps the distance at which a giant's added attack begins (MindOptions.keepsWhen); false: he fights a giant from where his weapon reaches it, the rider of every stored ride. */
   keepsWhen: boolean;
+  /** Whether a body that is on him is charged by the gap a heading leaves him (MindOptions.breaksAway); false: every heading alike, the rider of every stored ride. */
+  breaksAway: boolean;
+  /** Whether a heading that a stop slows is left out where a free heading leads the same way farther (MindOptions.ridesAlong); false: every heading is judged, the rider of every stored ride. */
+  ridesAlong: boolean;
+  /** Whether he comes to the stand beside an elite as to a thing he takes (MindOptions.takesStand); false: a stand nearer than half a look ahead holds him where he is, the rider of every stored ride. */
+  takesStand: boolean;
+  /** Whether he rides at a boss that can leave before every other goal (MindOptions.chases); false: his goals are as they were, the rider of every stored ride. */
+  chases: boolean;
   /** The When he keeps on this step in the fight that stands (whenKept, by the data he was made with, where keepsNow says so); null where the fight has none and through a move of the giant. Asked only while keepsWhen is on. */
   whenOf: (state: State) => KeptWhen | null;
 }
@@ -279,6 +287,68 @@ export interface MindOptions {
    * with the switch off. It is his mind's alone: nothing of the rules moves. No command of bots/ turns it on.
    */
   keepsWhen?: boolean;
+  /**
+   * A named switch, off when absent (row O3749 of work/OWED.md, the riders' own record RIDERS-CX, the fault F1;
+   * the lead's rb52 of Dec 13, 2026, 1:15 PM MT: "YES, THE CURE IS BUILT, the way rows O1941 and O2553 went: as
+   * a NAMED SWITCH of the riders mind, OFF in every ride a file of bots/ makes ... THE SWITCH GOES ON ONLY BY MY
+   * GO, together with the ONE renewal of the stored rides and the table"). Off, a body that is on him charges
+   * every heading alike: the nearest the two come is read from his next thought on with the body holding its
+   * course (bodyGap), a body on him is still on him then whichever way he rides, and every such pass costs the
+   * same (OWN.leastGap). So nothing of that body tells one heading from another: under a body alone he stands,
+   * with a goal he rides at it and stops, and in a ride he turns at every other thought, in the touch of a body
+   * that walks slower than he rides till he dies (LA2.5, seeds 1, 2 and 5 of the stored record of Dec 12,
+   * 2026: 34 touches of an Alpha Dire Wolf; work/reports/riders_builder.md, RIDERS-CX). On, a body on him is
+   * charged by the gap a heading leaves him at the end of the look ahead, the body reckoned as walking at him
+   * all the way at the pace it has now (onHimCost): the deeper it is still on him there, the more; so he rides
+   * straight off its middle and holds that way while it is on him. A body that is not on him is charged as
+   * with the switch off. It is his mind's alone: nothing of the rules moves. No command of bots/ turns it on.
+   */
+  breaksAway?: boolean;
+  /**
+   * A named switch, off when absent (row O3749 of work/OWED.md, the riders' own record RIDERS-CX, the fault F3:
+   * "he steers into the field's edge and slides at a share of his speed"; the lead's rb52 of Dec 13, 2026,
+   * 1:15 PM MT, and rb54 of 1:39 PM MT: "ONE NAMED SWITCH FOR EACH OF F1, F2 AND F3 ... each OFF in every ride
+   * a file of bots/ makes"). Off, every heading of the grid is judged by the place it takes him to, slid along
+   * what stops him (landsAt): a heading into a wall is a slower ride along it, and where his goal lies behind
+   * him and bodies follow him the slower ride costs him less of his goal than the free heading along the wall
+   * and no more in bodies while they are not yet near (a body is charged by the nearest pass, bodyGap, which
+   * for a body behind him is the start): he slides on the wall's face at a share of his speed, and a body that
+   * walks slower than he rides gains on him (LA2.5, seed 5 of the stored record of Dec 12, 2026: 225 ticks on
+   * the wall's face at 2.98 a second and less, an Alpha Dire Wolf that walks 3.2 behind him, till it and a
+   * body beside him closed him in; work/reports/riders_builder.md, RIDERS-CZ). On, a heading that a stop slows
+   * is not judged where a free heading leads the same way farther (slowedBy); the stand and every free heading
+   * are judged as with the switch off. It is his mind's alone: nothing of the rules moves. No command of bots/
+   * turns it on.
+   */
+  ridesAlong?: boolean;
+  /**
+   * A named switch, off when absent (row O3749 of work/OWED.md, the riders' own record RIDERS-CX, the fault F2:
+   * "he takes the stand 1.69 beside a named elite for his goal and stands there"; the lead's rb52 and rb54 of
+   * Dec 13, 2026, as above). Off, the stand beside an elite (goalOf) is judged by the place a whole look ahead
+   * on, as every goal that is no thing lying: from half a look ahead off it no heading's place lies nearer it
+   * than he stands, and he stands where he is, anywhere in a stretch a look ahead across about the stand: as
+   * near the elite as its body's charge lets him, or where his weapon does not reach it. On, the stand is
+   * judged as a thing he takes is, by the place that far along the heading, and from the elite's side he
+   * comes to within one thought's ride of it (steerOf, the PICK there). From beyond the stand a heading at
+   * the elite is charged as before for the elite's body at the place a whole look ahead on (placeCost), and
+   * he comes only as near as that charge lets him: that is not cured here. The stand itself is not moved. It
+   * is his mind's alone: nothing of the rules moves. No command of bots/ turns it on.
+   */
+  takesStand?: boolean;
+  /**
+   * A named switch, off when absent (row O2179 of work/OWED.md; the lead's kp146 of Dec 13, 2026, 3:29 PM MT:
+   * "a NAMED SWITCH of the riders mind, OFF in every ride a file of bots/ makes ... on only by my GO"; his
+   * first order of Dec 4, 2026, 9:30 PM MT: "the rider who chases, for the evolved Snares on the levels not
+   * ridden (row O1060)"). Off, in a fight whose boss can leave his goals are what they are everywhere: a chest
+   * or a thing lying that he can come to comes before the boss, and while it lies he holds it (the weapons'
+   * helper's measure of seven fights of a Runner, work/reports/weapons_helper.md, O1048: "the KNIGHT DID NOT
+   * CHASE: for the whole fight the rider's mind (bots/policy.ts) held one goal, a chest it never opened (5
+   * fights) or a pickup it never took (2)"). On, in a locked ring whose fight holds an escape clock
+   * (BossState.escapeLeft: the Runner, game-plan/ENEMIES-bosses.md l.540 to l.543) the boss's body is his
+   * first goal (goalOf, the PICK there). It is his mind's alone: nothing of the rules moves. No command of
+   * bots/ turns it on.
+   */
+  chases?: boolean;
 }
 
 /**
@@ -320,6 +390,10 @@ export function makeMind(options: MindOptions): Mind {
     bossBody: options.bossBody ?? false,
     rulesReach: options.rulesReach ?? false,
     keepsWhen: options.keepsWhen ?? false,
+    breaksAway: options.breaksAway ?? false,
+    ridesAlong: options.ridesAlong ?? false,
+    takesStand: options.takesStand ?? false,
+    chases: options.chases ?? false,
     whenOf: (state) => (keepsNow(state) ? whenKept(state, options.data) : null),
   };
 }
@@ -763,7 +837,7 @@ export function pickupsToTake(state: State): State['field']['pickups'] {
 }
 
 /** Where the rider wants to go when nothing threatens: a chest, then what lies in sight, then round the boss, then the nearest body. Null: nowhere. */
-export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
+export function goalOf(state: State, mind: Mind, strike = 0, told?: { stand: boolean }): Vec | null {
   const p = state.rider.pos;
   const nearest = <T extends { pos: Vec }>(things: readonly T[]): T | null => {
     let best: T | null = null;
@@ -779,6 +853,30 @@ export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
   };
   const ring = state.boss?.ring;
   const reachable = (v: Vec) => !ring || !ring.locked || dist(v.x, v.y, ring.x, ring.y) < ring.r - mind.senses.bodyR;
+  // THE RIDER WHO CHASES (the switch Mind.chases, off in every stored, judged and table ride; row O2179 of
+  // work/OWED.md): in a locked ring whose fight holds an escape clock the boss's body is his first goal.
+  // PICK (the plan gives the test rider no order of goals; game-plan/ENEMIES-bosses.md l.541, the Runner
+  // "runs at Run, always away from the rider ... The knight at full speed is faster than its Run, so a
+  // straight chase gains on it", and l.542, `runner.escape_s`): he rides at a boss that can
+  // leave before every other goal, a chest and what lies loose among them: for the point on his own side of
+  // its body that his weapon's reach covers by the share he stands off an elite at (OWN.eliteStand), or a
+  // body of his own off its body's edge where he holds no reach. A point past the locked ring's wall is taken
+  // on the body's side toward the ring's middle, as the way round a boss is below. It is no stand told to
+  // steerOf (the switch Mind.takesStand does not judge it) and the When kept (Mind.keepsWhen) is not asked:
+  // a boss that leaves is no giant. To undo: the switch off, or this block out; `chases` is then a word with
+  // no effect.
+  if (mind.chases && state.boss && state.boss.escapeLeft !== undefined && ring && ring.locked) {
+    const body = fightBody(state);
+    if (body) {
+      const stand = body.radius + (strike > 0 ? strike * OWN.eliteStand : mind.senses.bodyR);
+      const d = dist(p.x, p.y, body.pos.x, body.pos.y);
+      const to = d > 0 ? { x: body.pos.x + ((p.x - body.pos.x) / d) * stand, y: body.pos.y + ((p.y - body.pos.y) / d) * stand } : { x: body.pos.x, y: body.pos.y };
+      if (reachable(to)) return to;
+      const m = dist(body.pos.x, body.pos.y, ring.x, ring.y);
+      const inside = m > 0 ? { x: body.pos.x + ((ring.x - body.pos.x) / m) * stand, y: body.pos.y + ((ring.y - body.pos.y) / m) * stand } : to;
+      return reachable(inside) ? inside : to;
+    }
+  }
   // THE WHEN KEPT (the switch Mind.keepsWhen, off in every stored, judged and table ride; row O2553 of
   // work/OWED.md): in the fight of a giant whose added attack's When has a near end (whenKept) a thing is his
   // goal only where a place inside that When takes it, and he rounds the giant at a distance inside the When
@@ -815,6 +913,9 @@ export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
     const stand = elite.radius + strike * OWN.eliteStand;
     const ux = d > 0 ? (p.x - elite.pos.x) / d : 1;
     const uy = d > 0 ? (p.y - elite.pos.y) / d : 0;
+    // Told to the one who asks (steerOf, the switch Mind.takesStand): the goal given is this stand. Every
+    // caller below gives the stand back as the goal where it is one.
+    if (told) told.stand = true;
     return { x: elite.pos.x + ux * stand, y: elite.pos.y + uy * stand };
   };
   const reach = state.build.derived.pickupRadius;
@@ -949,10 +1050,40 @@ export function bodyGap(from: Vec, to: Vec, b: Seen['bodies'][number], senses: S
 }
 
 /**
+ * Whether a body is on him where he stands: the gap between the two bodies is under the least gap he counts
+ * (OWN.leastGap), the gap at which bodyGap's charge stops telling a nearer pass from a farther one.
+ */
+export function onHim(p: Vec, b: Seen['bodies'][number], senses: Senses): boolean {
+  return hypot(b.x - p.x, b.y - p.y) - b.r - senses.bodyR < OWN.leastGap;
+}
+
+/**
+ * What a body that is on him charges the place a heading takes him to in one look ahead (the switch
+ * Mind.breaksAway): by the gap left between the two bodies there, the body reckoned as walking at him all the
+ * way at the pace it has now. A gap of OWN.leastGap or more costs what a body that near costs with the switch
+ * off (one over the gap squared, times OWN.bodyWeight); under it, that charge at the least gap and as much
+ * again for every L the gap falls short of it: the charge of a mark by its depth (placeCost, `whole`), on the
+ * bodies' own scale. So of two headings the one that leaves him less deep under the body costs less, at any
+ * depth.
+ * PICK (the plan gives the rider no rule for a body that is on him; game-plan/BALANCE.md l.45 is the share
+ * a touch is measured by): the body is read as walking at him, not as holding its course as bodyGap reads a
+ * body that is not on him. A body that is on him follows him: charged by a gap with its course held, the
+ * heading back through its middle would part the two fastest (his speed and its own add up), the body would
+ * turn after him, and the heading back again would part them fastest in its turn. Read as walking at him,
+ * every heading is left the same pace behind and the way straight off its middle leaves him farthest: he
+ * holds it. To undo: the switch off.
+ */
+export function onHimCost(to: Vec, b: Seen['bodies'][number], senses: Senses): number {
+  const left = hypot(b.x - to.x, b.y - to.y) - hypot(b.vx, b.vy) * senses.lookS - b.r - senses.bodyR;
+  const least = Math.max(OWN.leastGap, left);
+  return (OWN.bodyWeight / (least * least)) * (1 + (least - left));
+}
+
+/**
  * The cost of riding from where he is to a place after the look ahead: the marks on the way there (so that of
  * two ways out of a mark the shorter one costs less), the bodies and the locked ring at the place itself.
  */
-function placeCost(x: number, y: number, seen: Seen, state: State, senses: Senses, laneClock: boolean, laneDread: boolean, rulesReach: boolean): number {
+function placeCost(x: number, y: number, seen: Seen, state: State, senses: Senses, laneClock: boolean, laneDread: boolean, rulesReach: boolean, breaksAway: boolean): number {
   let cost = 0;
   // THE RULES' REACH (the switch Mind.rulesReach, off in every stored, judged and table ride; row O1941 of
   // work/OWED.md). The rules hurt him by his hurt radius alone (game-plan/BALANCE-feel.md l.188: "used for
@@ -1012,6 +1143,13 @@ function placeCost(x: number, y: number, seen: Seen, state: State, senses: Sense
   // the pack, and a body counts only from the moment the grace is over (the place at the end always counts).
   const grace = OWN.graceUse > 0 ? graceLeftS(state, senses) : 0;
   for (const b of seen.bodies) {
+    // A BODY ON HIM (the switch Mind.breaksAway, off in every stored, judged and table ride; row O3749 of
+    // work/OWED.md, the fault F1): charged by the gap the heading leaves him (onHimCost), not by the nearest
+    // pass, which is the same for every heading while the body is on him.
+    if (breaksAway && onHim(p, b, senses)) {
+      cost += onHimCost({ x, y }, b, senses);
+      continue;
+    }
     const least = Math.max(OWN.leastGap, bodyGap(p, { x, y }, b, senses, grace));
     cost += OWN.bodyWeight / (least * least);
   }
@@ -1129,6 +1267,30 @@ function landsAt(about: readonly Stop[], p: Vec, bodyR: number, reach: number, s
   return about.length > 0 ? slideTo(about, p.x, p.y, bodyR, x - p.x, y - p.y) : { x, y };
 }
 
+/**
+ * Which headings a stop slows where a free heading leads the same way farther (the switch Mind.ridesAlong, off
+ * in every stored, judged and table ride; row O3749 of work/OWED.md, the fault F3): one answer for each heading
+ * of `grid`, in its order. A heading is FREE where it takes him to its own straight place (within the rounding
+ * of a push-out, SLIDE_FREE of bots/solids.ts) and SLOWED where what stops him leaves him short of it. A slowed
+ * heading is answered true where some free heading takes him farther along the slowed heading's own slid way
+ * than that way is long: the free heading rides the same way and is not held up.
+ * PICK (game-plan/BALANCE-feel.md l.330 gives the knight's slide along a pillar or wall, "preserves the full
+ * tangential velocity component", and the plan gives the rider no rule of steering): a slowed heading is left
+ * out and not charged, since no charge holds against every pull (a goal behind him pulls by the L); a heading
+ * whose slid way is no longer than that rounding is a stand and is judged as before; where no free heading
+ * leads the same way (a pocket, a gap he is held in) every heading is judged as before. The slower ride is no
+ * place of its own that he loses: the stand is always judged. To undo: the switch off.
+ */
+export function slowedBy(about: readonly Stop[], p: Vec, bodyR: number, reach: number, grid: readonly Vec[]): boolean[] {
+  const ways = grid.map((h) => {
+    const to = landsAt(about, p, bodyR, reach, h.x, h.y);
+    const x = to.x - p.x;
+    const y = to.y - p.y;
+    return { x, y, len: hypot(x, y), free: hypot(x - (h.x / STEER_GRID) * reach, y - (h.y / STEER_GRID) * reach) <= SLIDE_FREE };
+  });
+  return ways.map((w) => !w.free && w.len > SLIDE_FREE && ways.some((f) => f.free && (f.x * w.x + f.y * w.y) / w.len > w.len));
+}
+
 /** The place he judges a heading by (steerOf): where the steering (sx, sy) of the grid takes him in one look ahead, by his own sums. */
 export function ridesTo(state: State, mind: Mind, sx: number, sy: number): Vec {
   const reach = state.build.derived.mountSpeed * mind.senses.lookS;
@@ -1156,7 +1318,8 @@ export function steerOf(state: State, mind: Mind): Vec {
   // are what they were: the goal itself and the straight place.
   const solids = OWN.roundSolids > 0 ? solidsOf(state) : [];
   const about = stops(state, mind, solids, reach);
-  const wanted = goalOf(state, mind, strike);
+  const told = { stand: false };
+  const wanted = goalOf(state, mind, strike, told);
   let goal = wanted;
   if (wanted && solids.length > 0) {
     const beside = wayRound(solids, p, wanted, senses.bodyR, senses.bodyR * OWN.solidClear);
@@ -1240,7 +1403,7 @@ export function steerOf(state: State, mind: Mind): Vec {
   let bestCost = Infinity;
   const judge = (sx: number, sy: number) => {
     const { x, y } = landsAt(about, p, senses.bodyR, reach, sx, sy);
-    let cost = placeCost(x, y, seen, state, senses, mind.laneClock, mind.laneDread, mind.rulesReach);
+    let cost = placeCost(x, y, seen, state, senses, mind.laneClock, mind.laneDread, mind.rulesReach, mind.breaksAway);
     if (when && giant) {
       let out = 0;
       for (let i = 1; i <= OWN.pathSamples; i++) {
@@ -1269,7 +1432,21 @@ export function steerOf(state: State, mind: Mind): Vec {
       // taken at the touch alone, game-plan/BALANCE-build.md l.118). A goal a look ahead off or farther, and a
       // goal that is no thing lying (the place beside an elite, round the boss, a body) are judged as before.
       // To undo: `near` = 1.
-      const near = taken && goalD < reach ? goalD / reach : 1;
+      // THE STAND TAKEN (the switch Mind.takesStand, off in every stored, judged and table ride; row O3749 of
+      // work/OWED.md, the fault F2): the stand beside an elite (goalOf, fightElite) is judged as a thing to
+      // take is, by the place that far along the heading, from one thought's ride off it on; nearer than
+      // that he is at it and it is judged as before, so he stands.
+      // PICK (the plan gives the rider no rule of steering and no stand beside an elite; the stand is the
+      // PICK in goalOf): off, a stand nearer than half a look ahead holds him where he is, as a food did
+      // (above): every heading's place lies farther from it than he stands. So the stand he chose is a
+      // stretch of a look ahead across, from deep under the elite's walk to where his weapon does not
+      // reach it, and he stands anywhere in it (LA2.5, seeds 1 and 2 of the stored record of Dec 12, 2026:
+      // the stand his goal in 38 and 66 of the 80 thoughts before the alpha's first touch, he 1.08 from
+      // its middle where the stand is 1.69, no steer at all in 34 of the 80; work/reports/riders_builder.md,
+      // RIDERS-CX and RIDERS-CZ). Where the stand lies behind a solid his goal is the place beside the
+      // solid (above) and this does not hold. To undo: the switch off.
+      const stood = mind.takesStand && told.stand && goal === wanted && goalD >= state.build.derived.mountSpeed / OWN.thinksPerS;
+      const near = (taken || stood) && goalD < reach ? goalD / reach : 1;
       // PICK (the plan gives the rider no rule of steering): the way a heading makes toward such a near thing is counted as the same share of a whole look ahead
       // (divided by `near`): the thing pulls as hard at any distance inside the look ahead as it does one
       // look ahead off. Counted in L as it was, its pull shrank as he neared it, and gems that the place one
@@ -1285,12 +1462,18 @@ export function steerOf(state: State, mind: Mind): Vec {
       best = { x: sx, y: sy };
     }
   };
-  judge(0, 0);
+  const grid: Vec[] = [];
   for (let i = 0; i < OWN.headings; i++) {
     const a = (2 * Math.PI * i) / OWN.headings;
     // "+ 0": a rounded -0 is given as 0, as the replay file writes it.
-    judge(Math.round(cos(a) * STEER_GRID) + 0, Math.round(sin(a) * STEER_GRID) + 0);
+    grid.push({ x: Math.round(cos(a) * STEER_GRID) + 0, y: Math.round(sin(a) * STEER_GRID) + 0 });
   }
+  // THE WAY ALONG A STOP (the switch Mind.ridesAlong, off in every stored, judged and table ride; row O3749 of
+  // work/OWED.md, the fault F3): a heading that a stop slows is not judged where a free heading leads the same
+  // way farther (slowedBy). Off, and with nothing that stops him near, every heading is judged, in this order.
+  const slowed = mind.ridesAlong && about.length > 0 ? slowedBy(about, p, senses.bodyR, reach, grid) : null;
+  judge(0, 0);
+  for (let i = 0; i < grid.length; i++) if (!slowed || !slowed[i]) judge(grid[i]!.x, grid[i]!.y);
   return best;
 }
 

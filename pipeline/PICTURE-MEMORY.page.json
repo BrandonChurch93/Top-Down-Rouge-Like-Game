@@ -21,7 +21,7 @@
   "played_what": "What a ride begun after the menus were shown holds beside its land's own sheets, in bytes, at the highest count of its heavy moments (a level up, a chest, Pause and the Settings over it, Defeat), by judged window: `beside`, the moment of that count (`at`) and the canvas's size in px. The canvas's own buffers are the browser's and are NOT in the count. Made by the same command; never edited by hand. pipeline/PICTURE-MEMORY.tsv prints it as a row and judges the window ipad with the heaviest land against the tripwire of 290 MB; it moves no sum and no peak.",
   "played": {
     "wide": {
-      "beside": 118335856,
+      "beside": 118811696,
       "at": "pause/pause_build",
       "canvas": {
         "width": 1920,
@@ -29,7 +29,7 @@
       }
     },
     "ipad": {
-      "beside": 125462896,
+      "beside": 125938736,
       "at": "chest/chest_summary_one",
       "canvas": {
         "width": 2048,
@@ -37,7 +37,7 @@
       }
     },
     "phoneUpright": {
-      "beside": 126097760,
+      "beside": 126573600,
       "at": "pause/pause_build",
       "canvas": {
         "width": 1179,
@@ -45,7 +45,7 @@
       }
     },
     "phoneSideways": {
-      "beside": 138266992,
+      "beside": 138742832,
       "at": "chest/chest_summary_one",
       "canvas": {
         "width": 2556,
@@ -574,11 +574,11 @@
   },
   "played_on_what": "The tree the page was built from when this record was written, by `node tests/doorways/picture-memory-check.mjs --write` alone: `of`, git's own name of each path the page is built from (index.html, src, public, config, vite.config.ts, package-lock.json, pipeline/art/boot-list.mjs, assets-src/body-*/top.json, assets-src/body-*/release.json) at the commit checked out, a path with a star by one name of the files that fit it; `name`, one name of them all; `uncommitted`, the paths of them that held changes not committed, which the name does not tell, or the one word `(not read: git status said no)` where git could not say them. The ledger's check says a record of another tree in a line of its own and does not judge it.",
   "played_on": {
-    "name": "6efb69df028a956190401f0cb765ebcd43c853543a30002c0477f90364e755e7",
+    "name": "f878d0de08c8c10a20001f0231df4989df4650a98c2d48c7dc788862507aca39",
     "of": {
       "index.html": "fe536c1ec9ce78cbe907bd9e86a4027d94d015c0",
-      "src": "bfd986194f708be2973911a2b753d5ae47d303fa",
-      "public": "5e765b2e5aac1ff5ef947e1cb052dc3ab3e44294",
+      "src": "3b72670b8389a710b561344632479285cba4db5a",
+      "public": "d1dca48b07b268887f5e15ae875134445446553a",
       "config": "cefb23e373a7650a46cd9de33947ec023642324c",
       "vite.config.ts": "777dc27c1475dfd35ad905467f13ea628690fea0",
       "package-lock.json": "ab2ad570c5fbc92b16f55717108824732b66dad2",

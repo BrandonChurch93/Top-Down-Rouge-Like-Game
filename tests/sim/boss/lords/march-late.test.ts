@@ -2,6 +2,9 @@
 // (agent/lords 95e9b783, LORD MARCH), word for word but for the lands it names: the march is the frame's (its
 // walk in, its walk up, a reset through a break), and no card of the lords of lands 5 to 8 marches. Where
 // that file moves, this one is to be copied again.
+// But one line of that file is not carried: its `if (land === 1) expect(went).toBeGreaterThan(0);` (Vane's
+// reset, in its last case) could never be asked here, where no land is 1, and the last case's title says
+// what this file asks. A copy made again leaves that line there.
 //
 // The march's step (game-plan/ENEMIES-lords.md l.838 to l.840, "March and stop"; game-plan/SOUND.md D009, D026, D043,
 // D061: "one sound on each weight transfer"): the moment `step` of bossBeat, said at each weight transfer of a
@@ -151,7 +154,7 @@ describe('the march\'s step, against the plan', () => {
     });
   }
 
-  it('Vane resets in the gate-side half through a break: he marches there and says his steps; a lord who stands through the break says none', () => {
+  it('through a break a lord moves if his Fight order resets him and no other does: he who marches there says his steps; a lord who stands through the break says none', () => {
     for (const land of LANDS) {
       const f = lordFixture({ land });
       enter(f);
@@ -173,7 +176,7 @@ describe('the march\'s step, against the plan', () => {
       else expect(said).toBe(0);
       // He moves through his break who resets (his Fight order's word, numbers.test.ts), and no other.
       expect(went > 0, `land ${land}`).toBe(lordSection(f.data, land).resets);
-      if (land === 1) expect(went).toBeGreaterThan(0);
+      // That a lord who resets does move is asked of Vane, land 1, in the like case of march.test.ts; no land of this file is 1.
     }
   });
 });

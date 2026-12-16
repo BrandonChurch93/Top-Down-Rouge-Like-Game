@@ -33,7 +33,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import type { LevelId } from '../../../src/sim/contract/index';
-import { bossFixture, enter, events, own, tick, until } from './helpers';
+import { boss } from '../../../src/sim/boss/index';
+import { bossFixture, enter, events, fieldStep, own, tick, until } from './helpers';
 import type { BossFixture } from './helpers';
 
 /** The double's switches: what each seam answers when it is next asked (null: nothing), and what was asked. */
@@ -152,6 +153,21 @@ describe('earned ends: the opening a stun was laid over is forgotten when it has
   });
 });
 
+/**
+ * One world tick as `tick` of ./helpers makes it (the clock on, step 6, the field's step) WITHOUT the fixture's
+ * guard `oneBossOpenATick`. ROW O3705 (the keeper's, Dec 13, 2026, 9:24 AM MT): on the tick a shut is taken
+ * back (index.ts, setOpen, its first arm: the boss was shut in this tick's turn of the loop and opens again
+ * on it), neither the false nor the true is sent. The guard holds that by a throw, inside `tick`, before the
+ * expect that asks it here is reached: measured Dec 13, 2026, with the false and the true both sent in that
+ * arm, the test below came red by the guard's throw and by no expect. So that ONE tick is made by this step,
+ * and the expect after it answers. Where `tick` of ./helpers gains a step, this gains it too.
+ */
+function tickNoGuard(f: BossFixture): void {
+  f.state.clock.tick += 1;
+  boss.move(f.state, f.ctx);
+  fieldStep(f);
+}
+
 describe('Wall Stun ends: at the loop\'s last place it runs into the loop\'s opening, and what the signature owes waits for that opening\'s end', () => {
   it('a stronger Breaker\'s Twin Charge ends in the wall: as the stun ends the loop\'s opening begins and nothing is asked; as the opening ends the owed one begins', () => {
     const f = breaker(true);
@@ -174,12 +190,14 @@ describe('Wall Stun ends: at the loop\'s last place it runs into the loop\'s ope
     until(f, () => own(f).until - f.state.clock.tick <= 1, 'the opening\'s last tick');
     expect(own(f).phase).toBe('opening');
     expect(sw.owingAsked).toBe(0);
-    tick(f);
+    // This tick without the fixture's guard (row O3705): the last expect below holds the shut taken back.
+    tickNoGuard(f);
     // The opening is over and no opening of the loop follows on it: the owed one is asked, and begins.
     expect(sw.owed).toBe(1);
     expect(own(f).phase).toBe('earned');
     expect(own(f).loop).toBe(loop + 1);
     expect(f.state.boss!.open).toBe(true);
+    // The boss was shut as the opening ended and opened again on the same tick: one stretch, nothing sent.
     expect(events(f, 'bossOpen').length).toBe(said);
   });
 });

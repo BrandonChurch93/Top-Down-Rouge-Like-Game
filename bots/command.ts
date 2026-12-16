@@ -529,7 +529,7 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit: 
     ? `The rules under the riders: every module of src/sim/ is the real one.${rules ? ` ${rules}` : ''}${sameNote}`
     : `STAND-IN RULES: ${standIns.length} of the ${sim.MODULE_NAMES.length} modules of src/sim/ are the contract's stubs in this build (${standIns.join(', ')}). The riders' readings below are of those stand-ins, not of the game, and no row of them says anything of the balance.`);
   const input: TableInput = {
-    levelId: args.level, level, seedFrom, seeds, dataHash: data.hash, buildCommit,
+    levelId: args.level, level, fights: data.level(args.level).fights, seedFrom, seeds, dataHash: data.hash, buildCommit,
     capRow: data.capRow(CAP_ROW), targets, model, plan, balanceText, runs, note, gemCap: data.number('gem_merge_over'), pickupShare: readPickupShare(modelText, balanceText),
   };
   let text = printTable(input, sim.EVENT_TYPES);

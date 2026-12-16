@@ -57,7 +57,6 @@ const REASON: Record<ToolWord, (tool: Tool) => string | null> = {
 /** Every line a caption of a tool can say: what each does, and each reason. */
 const LINES: readonly string[] = [...new Set([...TOOLS.map(helpOf), ...TOOLS.map((tool) => words(dimOf(tool))), words(USED)])];
 const NONE = 0;
-const ONE = 1;
 
 const texts = (core: Core): string[] => composed(core).items.flatMap((item) => (item.kind === 'text' ? [item.text] : []));
 /** The lines of the tools' captions that stand on the screen, each as often as it stands. */
@@ -121,7 +120,6 @@ describe('addendum 037, rule 2 (e): "no caption at rest; a tool\'s caption opens
       const told = toolTold(state, state.run.overlay as Parameters<typeof toolTold>[1]);
       expect(TOOLS.filter((tool) => told[tool] !== 'ready').length, 'tools the rules tell dim').toBeGreaterThan(NONE);
       asked(core, 'the hand with its Reroll, its Hold and its Banish spent');
-      expect(ONE).toBe(ONE);
     });
   }
 });

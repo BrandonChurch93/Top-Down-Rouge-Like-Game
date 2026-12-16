@@ -182,6 +182,24 @@ describe('the three parts of the keys', () => {
       expect(r.muzzleOffsetL).toBeLessThanOrEqual(2 / frostPieces.pxPerL);
     }
   });
+  it('ROW O1147 (the lead\'s fx195a, Dec 13, 2026, 3:05 PM MT: the faults of the breath whose cure is a script over the kept picture), MEASURED by assets-src/fx-frost/measure.py on the keys as written, at all three stages, right and left: THE NEAR PART IS NOT BARE, the whole key\'s paint on the cone\'s middle begins within NEAR of the rider\'s body\'s round (where the muzzle the scene names does not stand over the cone\'s upper side there is no fall, so what is seen begins where this key begins); THE SIDES ARE NOT RULED, between half and 0.85 of the length each side\'s strong paint wanders in and out by at least WANDER, taken across in L', () => {
+    // The test's own two bars. NEAR: a tenth of an L past the round (the keys of before began 0.6 to 0.75 L from the knight, the round
+    // being rider_body_radius_L). WANDER: 0.08 L across (the sides of the keys of before, cut along a ruled line, wandered by 0.02 to 0.04 L,
+    // which is the picture's own light and dark at that line).
+    // PICK of the effects painter, the two bars NEAR and WANDER (no line of the plan names a bar for the breath's paint; a working look's,
+    // under the lead's fx20). To undo: the two constants below.
+    const NEAR = 0.1, WANDER = 0.08;
+    const rows = frostMeasured.rows as unknown as { deg: number; side: string; beginsOnTheMiddleL?: number; sideWanderL?: number[] }[];
+    expect(rows.length).toBe(2 * frostStagesOfTheData().length);
+    // every bar is read at every row and what fails is said together, so one run shows each bar's figure
+    const faults: string[] = [];
+    for (const r of rows) {
+      if (!(r.beginsOnTheMiddleL! <= settingNumber('rider_body_radius_L') + NEAR)) faults.push(`${r.deg} ${r.side}: the key begins ${r.beginsOnTheMiddleL} L out on the cone's middle`);
+      if (r.sideWanderL?.length !== 2) faults.push(`${r.deg} ${r.side}: no wander of the two sides is measured`);
+      for (const w of r.sideWanderL ?? []) if (!(w >= WANDER)) faults.push(`${r.deg} ${r.side}: a side wanders ${w} L across`);
+    }
+    expect(faults).toEqual([]);
+  });
   it('the rot: the widest key\'s width stands for the splash of the largest body the data names (twice its radius, ROT_KEYS.wide times), each key is low and anchored on the middle of its widest row, and the stain is as wide as the rider\'s body\'s round', () => {
     const SIZED_BY = rotPart.size.setting as Parameters<typeof settingNumber>[0];
     const radii = Object.entries(settings as Record<string, { value: unknown }>).filter(([k]) => /^enemy_[a-z]+_body_radius_L$/.test(k)).map(([, v]) => v.value as number);
@@ -648,6 +666,77 @@ describe('the frost line\'s breath, from its keys', () => {
       }
     }
   });
+  it('ROW O3839 (the lead\'s scene254, Dec 13, 2026, 7:24 PM MT: "you read muzzle only where it is there"): where the breath\'s item carries `muzzle`, the place where the horse\'s muzzle is DRAWN, the fall\'s anchor is on it and not on x2, y2 (the rules\' muzzle turned to the breath\'s way); a `muzzle` that does not stand over the cone\'s upper side has no fall, whatever x2, y2; THE GUARD of that word ("x2 and y2 of the breath stay filled as they are today. Where the breath BEGINS stays ... at aimAt"): the cone\'s own pictures are the same with `muzzle` and without it, and the item is read and never written; an item without `muzzle` has its fall on x2, y2 as before', () => {
+    const painter = frostBreath(book, bright, stages);
+    const [mx, my] = frostPlaces.muzzleL as [number, number];
+    // a share of the breath's life at which the whole key stands alone and the fall is as strong as it
+    const t = FROST.outBy;
+    // the bare figures below are the test's own, none the game's: 2 and 3 are the place the helper `cone` of this block gives the knight (x: 2, y: 3),
+    // and 12 and 9 are the closeness asked, as in the two cases over this one
+    for (const s of stages) {
+      const half = (s.deg * Math.PI) / 360;
+      /** How far over the cone's upper side a place stands, in the key's own frame (ahead, down). */
+      const over = (x: number, y: number): number => -(Math.cos(half) * y + Math.sin(half) * x);
+      for (const side of [1, -1]) {
+        let drawnOver = 0, drawnUnder = 0;
+        // aims off the level, down the screen and up it, by the stage's own half angle and by half of it
+        // THE EDGE (ROW O3839, the stop of the cure's first ride, Dec 13, 2026, 10:18 PM MT): the keys' muzzle stands on the diagonal, so at a stage's angle one of
+        // these four aims can put the drawn muzzle ON the cone's upper side to the last bit; there this test's sum and the painter's fall on different sides of
+        // nought and neither clause below can say what is wanted. Such an aim is asked as TWO, one a little to each side of it, so no aim is left out and the
+        // steep aims stand on both sides of the cone's upper side. 1e-9 is the closeness asked of the sizes below (9) and 0.01 the little, in radians: the test's own
+        const heightAt = (a: number): number => {
+          const r = side > 0 ? a : -a;
+          return over(side * (Math.cos(r) * side * mx + Math.sin(r) * my), -Math.sin(r) * side * mx + Math.cos(r) * my);
+        };
+        const aims = [half / 2, half, -half / 2, -half].flatMap((a) => (Math.abs(heightAt(a)) < 1e-9 ? [a - 0.01, a + 0.01] : [a]));
+        for (const a of aims) {
+          const angle = side > 0 ? a : Math.PI - a, rot = side > 0 ? a : -a;
+          const c = Math.cos(rot), sn = Math.sin(rot);
+          // what the scene fills today: the keys' own muzzle TURNED about the knight to the breath's way
+          const turned = { x2: 2 + c * side * mx - sn * my, y2: 3 + sn * side * mx + c * my };
+          // where the muzzle is drawn: the keys' own muzzle on the rider as he is painted, right or left, not turned
+          const drawn = { x: 2 + side * mx, y: 3 + my };
+          const ahead = side * (c * (drawn.x - 2) + sn * (drawn.y - 3)), down = -sn * (drawn.x - 2) + c * (drawn.y - 3);
+          const without = cone(s, t, { angle, ...turned });
+          const withIt = cone(s, t, { angle, ...turned, muzzle: drawn });
+          const asGiven = structuredClone(withIt);
+          const laidWithout = run(painter, without), laid = run(painter, withIt);
+          // THE GUARD: the item is read, never written; the cone's own pictures do not know the word
+          expect(withIt).toEqual(asGiven);
+          expect(ofCone(laid).length).toBeGreaterThan(0);
+          expect(ofCone(laid)).toEqual(ofCone(laidWithout));
+          // an item without the word: its fall on x2, y2, as before
+          const old = fallOf(laidWithout);
+          expect(old.length).toBe(1);
+          expect(old[0]!.x).toBeCloseTo(turned.x2, 12);
+          expect(old[0]!.y).toBeCloseTo(turned.y2, 12);
+          // with the word: the fall on the drawn muzzle where that stands over the cone's upper side, else none
+          const fall = fallOf(laid);
+          if (!(over(ahead, down) > 0)) { expect(fall).toEqual([]); drawnUnder += 1; continue; }
+          drawnOver += 1;
+          expect(fall.length).toBe(1);
+          const p = fall[0]!, f = book(p.frame)!;
+          expect(p.x).toBeCloseTo(drawn.x, 12);
+          expect(p.y).toBeCloseTo(drawn.y, 12);
+          expect(p.rot).toBeCloseTo(rot, 12);
+          const scale = over(ahead, down) / over(mx, my);
+          expect(p.sx).toBeCloseTo(side * f.wL * scale, 9);
+          expect(p.sy).toBeCloseTo(f.hL * scale, 9);
+          expect([p.ax, p.ay]).toEqual([f.ax, f.ay]);
+          expect(p.alpha).toBeCloseTo(old[0]!.alpha, 12);
+        }
+        // the case is not empty: at this stage and on this side the drawn muzzle stands over the cone's upper side at one of the aims at the least
+        expect(drawnOver).toBeGreaterThan(0);
+        // nor one-sided: at this stage and on this side a steep aim puts the drawn muzzle under the cone's upper side at the least once, and there is no fall
+        expect(drawnUnder).toBeGreaterThan(0);
+        // a `muzzle` inside the cone, on its middle line, while x2, y2 stands over the upper side: no fall, the cone alone
+        const inside = { x: 2 + side * Math.abs(mx), y: 3 };
+        const laid = run(painter, cone(s, t, { angle: side > 0 ? 0 : Math.PI, x2: 2 + side * mx, y2: 3 + my, muzzle: inside }));
+        expect(fallOf(laid)).toEqual([]);
+        expect(ofCone(laid).length).toBeGreaterThan(0);
+      }
+    }
+  });
   it('runs out, stands, and goes from the knight outward: the front alone on the tick it is laid, the whole key from FROST.outBy, and from FROST.tailFrom the near part thins while the far part stays, the whole losing FROST.fade of its opacity by its end', () => {
     const s = stages[stages.length - 1]!;
     const painter = frostBreath(book, bright, stages);
@@ -686,6 +775,82 @@ describe('the frost line\'s breath, from its keys', () => {
       far = whole;
     }
     expect(0 < FROST.outBy && FROST.outBy <= FROST.tailFrom && FROST.tailFrom < 1).toBe(true);
+  });
+  it('ROW O1147, NO POP (the lead\'s fx195a, Dec 13, 2026, 3:05 PM MT): on an item of the scene\'s kept time the breath comes and goes by steps. What is SEEN of the cone on a tick is the opacity of its pictures as one, each weighed by the share of the whole key\'s paint its own key holds, as a share of FROST.most. From nothing to its first picture, from each listed tick to the next and from its last picture to nothing it changes by at most STEP; its last picture is at most LAST; and on one tick at least it is whole, at the most', () => {
+    // The test's own two bars: no step over half the most; the last picture a quarter of the most or less.
+    // PICK of the effects painter, the two bars STEP and LAST (no line of the plan names a pace for the breath's paint; a working look's,
+    // under the lead's fx20). To undo: the two constants below.
+    const STEP = 0.5, LAST = 0.25;
+    // the scene's kept time, as the R94 clause below lays it: listed from the rules' tick to six ticks after it (src/scenes/level/kinds.ts, SHAPE_KEPT_S, at the rules' pace)
+    const FROM = 300, UNTIL = 306;
+    const painted = frostPieces.pieces as unknown as Record<string, { painted: number }>;
+    const line = mutationLines(book).find((l) => l.look === MUTATION_FROST)!.painter;
+    // every bar is read at every stage and what fails is said together, so one run shows each bar's figure
+    const faults: string[] = [];
+    for (const s of stages) {
+      const kept = cone(s, 1, { stateSince: FROM, until: FROM, endAt: FROM, keptUntil: UNTIL });
+      const share = (p: Laid): number => painted[`${kind(p)}-${s.deg}`]!.painted / painted[`breath-${s.deg}`]!.painted;
+      const seenAt = (now: number): number => ofCone(run(line, kept, now)).reduce((a, p) => a + (1 - a) * p.alpha * share(p), 0) / FROST.most;
+      const seen = Array.from({ length: UNTIL - FROM + 1 }, (_, i) => seenAt(FROM + i));
+      expect(seenAt(UNTIL + 1)).toBe(0);
+      const steps = [0, ...seen, 0];
+      for (let i = 1; i < steps.length; i++) if (!(Math.abs(steps[i]! - steps[i - 1]!) <= STEP)) faults.push(`stage ${s.deg}, tick ${FROM + i - 1}: a step from ${steps[i - 1]!.toFixed(3)} to ${steps[i]!.toFixed(3)}`);
+      const last = seen[seen.length - 1]!;
+      if (!(last > 0 && last <= LAST)) faults.push(`stage ${s.deg}: the last picture is ${last.toFixed(3)}`);
+      expect(Math.max(...seen), `stage ${s.deg}: whole on one tick at least`).toBeCloseTo(1, 9);
+    }
+    expect(faults).toEqual([]);
+  });
+  it('ROW O1147, THE SECOND HEAD (the lead\'s fx196a (3), Dec 13, 2026, 4:39 PM MT: "a failing test first at a grown reach"): AT EVERY REACH OF THE RULES THE BREATH BEGINS AT THE RIDER\'S ROUND. The game\'s own painter of the look (mutationLines), on an item of the scene\'s kept time, at each stage, right and left, at the least reach the data allows, at the stage\'s own and at the greatest (mutation_reach_mult_bounds): the place of each cone key that stands on the rider\'s round at the key\'s own size (rider_body_radius_L from the cone\'s point) is laid ON the round; where the key\'s paint begins on the cone\'s middle (measure.py) is laid at or beyond the round and no farther past it than the bar; the key\'s place at the stage\'s length is laid at the rules\' reach; and the key is as broad as the reach makes the cone', () => {
+    // MEASURED on the drawn stills of the game's page (assets-src/fx-frost/RECIPE.md, the sheet of Dec 13, 2026, 4:20 PM MT): at a reach of
+    // 2 L where the key's own is 1.6 the paint began 0.46 L from the rules' point, the round being 0.36 L, for the painter sized the key
+    // from the cone's POINT by the reach; at a reach under the key's own the same law laid the paint INSIDE the round.
+    // PICK of the effects painter, the bar NEAR (the same tenth of an L past the round as the clause of the keys' own size above; no line
+    // of the plan names a bar for the breath's paint; a working look's, under the lead's fx20). To undo: the constant below.
+    const NEAR = 0.1;
+    const FROM = 300, UNTIL = 306;
+    const round = settingNumber('rider_body_radius_L');
+    const [lo, hi] = settingNumbers('mutation_reach_mult_bounds') as [number, number];
+    expect(lo < 1 && 1 < hi).toBe(true);
+    const rows = frostMeasured.rows as unknown as { deg: number; side: string; beginsOnTheMiddleL?: number }[];
+    const line = mutationLines(book).find((l) => l.look === MUTATION_FROST)!.painter;
+    // every bar is read at every stage, side and reach, and what fails is said together, so one run shows each bar's figure
+    const faults: string[] = [];
+    for (const s of stages) {
+      for (const side of ['right', 'left'] as const) {
+        const begins = rows.find((r) => r.deg === s.deg && r.side === side)!.beginsOnTheMiddleL!;
+        expect(begins).toBeGreaterThanOrEqual(round);
+        for (const k of [lo, 1, hi]) {
+          const reach = s.lengthL * k;
+          const kept = cone(s, 1, { size: reach, angle: side === 'right' ? 0 : Math.PI, stateSince: FROM, until: FROM, endAt: FROM, keptUntil: UNTIL });
+          let pictures = 0;
+          // the figure farthest from what is looked for, of all the pictures of the kept time
+          const worst = { round, near: Number.POSITIVE_INFINITY, far: Number.NEGATIVE_INFINITY, reach, broad: 0 };
+          for (let now = FROM; now <= UNTIL; now++) {
+            for (const p of ofCone(run(line, kept, now))) {
+              const f = book(p.frame)!;
+              // how far along the cone, from the rules' point, the picture as laid holds the place that is `x` L from the key's own anchor at its own size
+              const lands = (x: number): number => (f.ax + x / f.wL - p.ax) * Math.abs(p.sx);
+              pictures += 1;
+              if (Math.abs(lands(round) - round) > Math.abs(worst.round - round)) worst.round = lands(round);
+              worst.near = Math.min(worst.near, lands(begins));
+              worst.far = Math.max(worst.far, lands(begins));
+              if (Math.abs(lands(s.lengthL) - reach) > Math.abs(worst.reach - reach)) worst.reach = lands(s.lengthL);
+              worst.broad = Math.max(worst.broad, Math.abs(p.sy - f.hL * k));
+            }
+          }
+          const at = `stage ${s.deg} ${side}, the reach ${k} of the stage's own (${pictures} pictures)`;
+          if (pictures === 0) { faults.push(`${at}: nothing is laid`); continue; }
+          // PICK of the effects painter, THE LAW OF THE CURE: along the cone the keys are stretched FROM THE RIDER'S ROUND, so the key's place on the round stays on the round to the letter (no line of the plan says how the breath's paint follows a reach other than the stage's own; the lead's fx196a (3) asks a failing test at a grown reach and names no law; a working look's, under the lead's fx20).
+          // To undo: this bar out; then the bar of the paint's begin alone holds the round, which lets a law from the cone's point through at the grown reach (0.4558 L, inside NEAR).
+          if (!(Math.abs(worst.round - round) <= 1e-9)) faults.push(`${at}: the key's place on the rider's round is laid ${worst.round.toFixed(4)} L from the point, the round being ${round}`);
+          if (!(worst.near >= round - 1e-9 && worst.far <= round + NEAR)) faults.push(`${at}: the paint begins ${worst.near.toFixed(4)} L from the point on the cone's middle`);
+          if (!(Math.abs(worst.reach - reach) <= 1e-9)) faults.push(`${at}: the key's far place is laid ${worst.reach.toFixed(4)} L from the point, the reach being ${reach}`);
+          if (!(worst.broad <= 1e-9)) faults.push(`${at}: a key is not as broad as the reach makes the cone, by ${worst.broad.toFixed(4)} L`);
+        }
+      }
+    }
+    expect(faults).toEqual([]);
   });
   it('obeys the slider, and never over the most', () => {
     const s = stages[0]!;

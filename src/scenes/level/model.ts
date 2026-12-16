@@ -30,7 +30,7 @@ import { ShotFlights } from './shot-flights';
 import { BoltPaths, flownBefore, namedAfter, stepOf } from './bolt-paths';
 import type { BoltPath } from './bolt-paths';
 import { GateLeavers } from './gate-leaving';
-import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, printedOf } from './footprint';
+import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, lineEndOf, printedOf } from './footprint';
 import type { BodyCircle } from './footprint';
 import { landCodeOf } from './lands';
 import { RALLY_LOOK, RALLY_ROUND, isRallyOutline, rallyShapeOf } from './rally-outline';
@@ -65,6 +65,7 @@ import { MUSTER_BAND_FORM, MUSTER_BAND_KIND, MUSTER_BAND_LOOK, musterRowOf, must
 import { NO_FADES, PatchFades } from './patch-fades';
 import { arenaBandL } from './kinds';
 import { isSpentStone, stoneSpentTicks } from './kinds';
+import { isTrailStamp } from './kinds';
 import { TELL_OVER_ITS_MAKER, isTellUnderItsMaker } from './kinds';
 import { reachesBand } from './wall-solids';
 import type { WallSolid } from './wall-solids';
@@ -77,7 +78,7 @@ import { statusRowLook, statusRowStacks } from './status-row';
 import { lookFor } from '../../world/index';
 import { dustKept } from '../../sim/boss/skylord-la7';
 import { coming as marksComing, comingTopL } from '../../world/marks/paint';
-import { aimAt } from '../../world/rider/index';
+import { aimAt, muzzleAt } from '../../world/rider/index';
 import { strideTicks } from '../../world/effects/hoof';
 import { MOUNT_BAR_ID, MOUNT_BAR_LOOK, mountBar, mountBarAtStart, mountBarWay } from './mount-bar';
 import { bodyTopL } from '../../world/bodies/top';
@@ -734,16 +735,20 @@ export class SceneModel {
     const wing = this.wing;
     if (wing.fired !== now || wing.tick === now) return;
     let n = 0;
-    const way = wayForward(state);
+    // His facing as drawn (the rider's item's `facing`) and his way on the ground (aim.ts, aimAngle, as the
+    // Charge's block says it), of this tick: the two words of the sweep's boxes (row O2121; fx174 (1)(b)).
+    const facing = state.rider.facing;
+    const angle = aimAngle(state);
     for (const sh of state.shapes ?? NO_SHAPES) {
       const s = sh.shape;
       if (sh.weapon !== WING_LOOK || s.kind !== WING_SHAPE || sh.from !== now) continue;
       if (n === 0) wing.boxes.length = 0;
       n++;
-      // Out to which side of his way it lies: across is a quarter turn from the way forward (mutation.ts, holy).
-      const out = s.hx * -way.y + s.hy * way.x;
-      wing.boxes.push({ id: sh.id, slot: sh.slot, form: sh.form, half: Math.hypot(s.hx, s.hy), wide: s.w, side: out < 0 ? -1 : 1 });
-      wing.swept.add(sh.id);
+      // The box whole, where the rules laid it on this tick (mutation.ts, holy: from the knight out, across
+      // his way): the light is listed there through its life (row O2121; fx174 (1)(a)).
+      const box: WingBox = { id: sh.id, slot: sh.slot, form: sh.form, x: s.x, y: s.y, hx: s.hx, hy: s.hy, wide: s.w, facing, angle };
+      wing.boxes.push(box);
+      wing.swept.set(sh.id, box);
     }
     if (n === 0) return;
     wing.tick = now;
@@ -764,6 +769,51 @@ export class SceneModel {
   /** True for a shape of the rules that is a box of a sweep, where the row lists the light in its place. */
   private isSweptBox(id: number): boolean {
     return this.wingLit() && this.wing.swept.has(id);
+  }
+  /**
+   * A STAMP OF A TRAIL IS COUNTED ONCE, ON THE TICK THE SCENE FIRST SEES IT (row O2797; the lead's ruling
+   * scene239 (2) and (3) (c): "counted from 0 at the first stamp of an unbroken run; a stop begins a new run
+   * at 0"; it "does not change while its stamp lives"). From the shapes alone (src/sim/weapons/mutation.ts,
+   * fire): the first stamp of a run begins where it ends; every later one begins, to the number, where the
+   * stamp before it ended. The stamp before it is the newest stamp the scene holds that ends there; this
+   * one is its `after` and that one this one's `before`. The rules count a shape's id on and give none
+   * twice (src/sim/weapons/frame.ts, writeShapes), so an id kept here names that stamp or none.
+   * PICK (the ruling names no case of a later stamp that begins where it ends, nor of one that begins on no
+   * stamp's end; the rules lay neither while the knight travels): each begins a run. To undo: the line of the
+   * return below, and the test of the two places in the loop.
+   */
+  private countStamp(id: number, stamp: SeenShape): void {
+    const it = stamp.item;
+    stamp.nth = 0;
+    if (it.x === it.x2 && it.y === it.y2) return;
+    for (const [other, seen] of this.shapesSeen) {
+      if (other === id || seen.nth === NO_STAMP) continue;
+      if (seen.item.x2 !== it.x || seen.item.y2 !== it.y) continue;
+      stamp.nth = seen.nth + 1;
+      stamp.before = other;
+    }
+    const before = this.shapesSeen.get(stamp.before);
+    if (before !== undefined) before.after = id;
+  }
+  /**
+   * THE TWO WORDS OF A TRAIL'S STAMP, AT EVERY LISTING OF IT (row O2797; kinds.ts, DrawItem.joined, nth; the
+   * lead's ruling scene239 (3) (d): `joined` "says what stands at the step of the picture; an end whose
+   * neighbour has run out is no longer joined"): its number as counted (countStamp), and an end joined where
+   * the neighbour of that end is in the rules' list on the picture's tick. Nothing on an item that is no
+   * stamp, nor on a stamp the scene was told no tick of.
+   * PICK (the ruling says nothing of a stamp the scene lists a short time after its end, SHAPE_KEPT_S): it
+   * keeps its number and says its ends by the same word, and it is no neighbour that stands. To undo: the
+   * call in the loop of the kept shapes (shapes).
+   */
+  private stampWords(it: DrawItem, id: number, now: number): void {
+    const stamp = this.shapesSeen.get(id);
+    if (stamp === undefined || stamp.nth === NO_STAMP) return;
+    const before = this.shapesSeen.get(stamp.before);
+    const after = this.shapesSeen.get(stamp.after);
+    const near = before !== undefined && before.tick === now;
+    const far = after !== undefined && after.tick === now;
+    it.nth = stamp.nth;
+    it.joined = near ? (far ? 'both' : 'near') : far ? 'far' : 'none';
   }
   private keptAfter(it: DrawItem): number {
     // The Charge's shield is not kept on (kinds.ts, CHARGE_ARMED): it ends on the first tick the rules list it no more.
@@ -799,7 +849,7 @@ export class SceneModel {
    * boxes of every sweep the scene still keeps as seen (shapesSeen), the last one's and an earlier one's a
    * second sweep overtook: none of them is listed as the rules laid it while the row lists the light.
    */
-  private readonly wing = { fired: -1, born: -1, tick: -1, boxes: [] as WingBox[], swept: new Set<number>() };
+  private readonly wing = { fired: -1, born: -1, tick: -1, boxes: [] as WingBox[], swept: new Map<number, WingBox>() };
   /** How many steps the wing's light is listed: the steps the knight's wing is open (kinds.ts, wingOpenSteps). */
   private readonly wingLife = wingOpenSteps();
   /** How many ticks a puff of the shuffle dust is listed (kinds.ts, shuffleDustTicks). */
@@ -2236,14 +2286,17 @@ export class SceneModel {
       let seen = this.shapesSeen.get(sh.id);
       const follows = seen !== undefined && seen.tick === now - 1;
       const again = seen !== undefined && seen.tick === now;
+      const first = seen === undefined;
       if (!seen) {
-        seen = { tick: now, dx: 0, dy: 0, sense: 1, item: blankItem(), until: sh.until, show: false, runs: false, base: 0, left: -1 };
+        seen = { tick: now, dx: 0, dy: 0, sense: 1, firstAngle: undefined, item: blankItem(), until: sh.until, show: false, runs: false, base: 0, left: -1, nth: NO_STAMP, before: NO_STAMP, after: NO_STAMP };
         this.shapesSeen.set(sh.id, seen);
       }
       const it = seen.item;
       const px = it.x;
       const py = it.y;
       shapeInto(it, sh);
+      // A stamp of a trail is counted once, on the tick the scene first sees it (row O2797).
+      if (first && isTrailStamp(it.look, it.shape)) this.countStamp(sh.id, seen);
       {
         // A short show of the rules (shapes): its end is told and its whole life is short. WHETHER IT RUNS
         // OUT on the scene's clock where the world stands is the word of kinds.ts (SHOW_RUNS_OUT_WHEN; the
@@ -2259,13 +2312,28 @@ export class SceneModel {
         seen.until = sh.until;
       }
       seen.left = -1;
-      seen.sense = sweepSense(sh, aimAngle(state));
+      // THE SENSE IS SAID ONCE, ON THE FIRST TICK THE SCENE SEES THE SHAPE, AND KEPT (row O3669; the effects'
+      // painter's find of Dec 13, 2026, 7:45:58 AM MT): the rules keep a side cut's facing from its wind-up
+      // (src/sim/weapons/greatsword.ts, `faced`), so its middle stands while his aim turns; read anew on each
+      // tick the sense turned to its mirror inside the cut. To undo: say it on every tick, as before.
+      if (first) seen.sense = senseFirstSeen(sh, this.shapesSeen, now, aimAngle(state));
+      // A WHOLE ROUND KEEPS THE ANGLE OF ITS FIRST TICK (row O3674; the lead's scene248 of Dec 13, 2026,
+      // 7:56 AM MT; src/contracts/world.ts, WorldItem.firstAngle): the rules turn a whole round with his
+      // facing on every step (src/sim/weapons/greatsword.ts), so a painter that sweeps once round from `angle`
+      // would begin anew at each turn. `angle` stays the rules' own. To undo: this line and the word's lines.
+      if (first) seen.firstAngle = roundAngle(sh);
       if (follows) {
         seen.dx = it.x - px;
         seen.dy = it.y - py;
       } else if (!again) {
-        seen.dx = 0;
-        seen.dy = 0;
+        // A NEWBORN STONE COMES FROM THE KNIGHT'S PLACE (row O2876; the effects' painter's ask of Dec 13, 2026,
+        // 4:45 AM MT; the weapons' builder's word of 4:42 AM MT: on the tick the wind-up ends the stone is made
+        // at the knight's place and flies its first step in that same tick): its move since the tick before is
+        // its way from the knight's place, so its pictures of that tick run from him to it (newbornFromKnight).
+        // Every other shape seen for the first time stands, as before.
+        const born = newbornFromKnight(sh, it, state.rider.pos, now);
+        seen.dx = born ? it.x - state.rider.pos.x : 0;
+        seen.dy = born ? it.y - state.rider.pos.y : 0;
       }
       seen.tick = now;
     }
@@ -3932,10 +4000,11 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
-    it.speed = undefined; it.moveAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
+    it.speed = undefined; it.moveAngle = undefined; it.firstAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.sweepFacing = undefined; it.sweepAngle = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thinIn = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
-    it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.path = undefined; it.roots = undefined; it.by = undefined;
-    it.pose = undefined; it.poseSince = undefined; it.spin = undefined;
+    it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.heldTicks = undefined; it.path = undefined; it.roots = undefined; it.by = undefined; it.lineEnd = undefined;
+    it.muzzle = undefined;
+    it.pose = undefined; it.poseSince = undefined; it.spin = undefined; it.joined = undefined; it.nth = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
     // interior motion": a painter steps its travelling part by it; the marks' painter's lane chevrons, the
     // lead's row of Dec 5, 2026, 4:11 PM MT, MARKS 27), as on the rider's item and on every spark and ring.
@@ -5095,6 +5164,10 @@ export class SceneModel {
       // while it stands (DrawItem.moveAngle; O2633).
       it.moveAngle = e.vel.x !== 0 || e.vel.y !== 0 ? Math.atan2(e.vel.y, e.vel.x) : undefined;
       it.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
+      // THE TICKS IT HAS STOOD HELD SINCE THAT `since` (kinds.ts, DrawItem.heldTicks; row O3617; the lead's
+      // ruling pr293): the scene's count, absent where it is 0 (a body with no `since` is not counted).
+      const stood = this.moments.heldTicksOf(e.id);
+      it.heldTicks = stood > 0 ? stood : undefined;
       it.hitAt = this.moments.hitAtOf(e.id);
       // THE HIT THAT BEGAN THE FLINCH IN COURSE (kinds.ts, DrawItem.flinchAt; the lead's order sc42 of Dec 9,
       // 2026, 12:24 PM MT): on a boss's and a lord's item, the form `boss` alone.
@@ -5525,6 +5598,14 @@ export class SceneModel {
         way.y = Math.sin(it.angle);
         const m = aimAt(r, now + a, way, 'muzzle');
         if (m !== null) { it.x2 = it.x + (m.x - r.x); it.y2 = it.y + (m.y - r.y); }
+        // The muzzle as painted (src/contracts/world.ts, WorldItem.muzzle; row O3849, the lead's scene254 of
+        // Dec 13, 2026, 7:24 PM MT): the painter's own answer for the knight's item of this very list, no
+        // number of the scene's. `x2` and `y2` above are not touched by it.
+        // PICK (the scene's builder, row O3849): it is told as the place itself, where the muzzle is drawn,
+        // and is not laid off from the breath's own point as `x2` is, so that the puff stands on the head
+        // while he rides. To undo: `it.x + (d.x - r.x)` and `it.y + (d.y - r.y)` in the line below.
+        const d = muzzleAt(r, now + a);
+        it.muzzle = d === null ? undefined : { x: d.x, y: d.y };
       }
     }
 
@@ -5898,6 +5979,7 @@ export class SceneModel {
       if (ended && now - (sh.until - off) > this.keptAfter(seen!.item)) continue;
       const it = this.item('shape', sh.id, 0, 0, 0);
       shapeInto(it, sh);
+      this.stampWords(it, sh.id, now);
       if (kept) {
         // Between two ticks, as the knight it follows is: back by the share of its last move not yet shown.
         const back = 1 - a;
@@ -5909,7 +5991,8 @@ export class SceneModel {
         // A CIRCLE IN FLIGHT SAYS ITS LAST STEP (the effects' painter's ask of Dec 6, 2026, 2:47 AM MT, (B):
         // "`angle` = atan2(dy, dx) and `size2` = the step's length in L (0 = not told)"): the move the scene
         // saw from the tick before to this one, whole, the same at every picture between the two ticks. Not
-        // told (0 and 0) on its first tick, where it stood, and on a circle the rules give no `flight`.
+        // told (0 and 0) on the first tick the scene sees it, where it stood (a newborn stone's first step is
+        // told: newbornFromKnight, O2876), and on a circle the rules give no `flight`.
         if (sh.flight === true && it.shape === 'circle' && (seen.dx !== 0 || seen.dy !== 0)) {
           it.angle = Math.atan2(seen.dy, seen.dx);
           it.size2 = Math.hypot(seen.dx, seen.dy);
@@ -5917,6 +6000,17 @@ export class SceneModel {
       } else {
         it.facing = sweepSense(sh, aimAngle(state));
       }
+      // A whole round says the angle of the first tick the scene listed it (row O3674; scene248): kept from
+      // that tick (tick, SeenShape.firstAngle); a scene that has not seen the shape says the angle as it
+      // stands, the angle of the tick it first lists it on (scene248: "a ride taken up again").
+      it.firstAngle = seen !== undefined ? seen.firstAngle : roundAngle(sh);
+      // A box of a wing sweep says his facing and his way of the sweep's tick (row O2121; fx174 (1)(b),
+      // scene242), under every word of Flashing; no other shape says them.
+      // PICK 1 (O2121): fx174 (1)(b) and scene242 are silent on a box of the look that the rules list with
+      // no sweep (no event of the line on its tick: wingSwept); it says neither word, for there is no sweep's
+      // tick to say them of. To undo: lay the two words in wingSwept for every box of the look begun on a tick.
+      const swept = this.wing.swept.get(sh.id);
+      if (swept !== undefined) { it.sweepFacing = swept.facing; it.sweepAngle = swept.angle; }
       // A circle's second place is the knight's shown place in this picture (kit/REQUESTS.md R48): the far
       // end of a ball's chain, the start of a fall from him. A circle has no second place of its own.
       if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
@@ -5956,10 +6050,19 @@ export class SceneModel {
       it.look = from.look; it.form = from.form; it.value = from.value; it.shape = from.shape;
       // The weapon's word of which of its shapes it is, kept as it was last said (WorldItem.what).
       it.what = from.what;
+      this.stampWords(it, id, now);
       it.state = from.state;
       it.stateSince = from.stateSince === undefined ? undefined : from.stateSince - off;
       it.until = from.until === undefined ? undefined : from.until - off;
       it.facing = seen.sense;
+      it.firstAngle = seen.firstAngle;
+      // A box of a wing sweep says his facing and his way of the sweep's tick (row O2121; fx174 (1)(b),
+      // scene242), under every word of Flashing; no other shape says them.
+      // PICK 2 (O2121): fx174 (1)(b) names "the one-tick box of reduced and off" and is silent on the short
+      // time it is kept after its tick; the kept box says the two words still, so a reader finds them on
+      // every picture the box is in. To undo: the two lines under this mark.
+      const sweptKept = this.wing.swept.get(id);
+      if (sweptKept !== undefined) { it.sweepFacing = sweptKept.facing; it.sweepAngle = sweptKept.angle; }
       it.t = 1;
       it.endAt = endAt;
       // The last tick it is listed (kit/REQUESTS.md R94): the tick tick() forgets it after (keptAfter), or
@@ -6006,22 +6109,24 @@ export class SceneModel {
     }
     // THE LIGHT OF THE WING SWEEP (kinds.ts, WING_LOOK; the lead's rows of Dec 7, 2026, 5:29 AM MT): the two
     // boxes of the last sweep, from its tick to the last step before the knight's wing begins to close, each
-    // listed anew on every picture as the rules would lay it there: from the knight's shown place out across
-    // his way of this step, as long and as wide as the rules laid it on the sweep's tick. On the ground
-    // under the marks, after the Pyre Nova's ring, and outside the ground looks' cap (`noCap`).
+    // listed WHERE THE RULES LAID IT ON THE SWEEP'S TICK, from the knight's place and way of that tick, the
+    // same on every picture of that life (row O2121; the lead's fx174 (1)(a) of Dec 13, 2026, 6:16 AM MT,
+    // which turns "listed anew on every picture ... from the knight's shown place"), with his facing and his
+    // way of that tick (`sweepFacing`, `sweepAngle`; fx174 (1)(b), scene242). On the ground under the marks,
+    // after the Pyre Nova's ring, and outside the ground looks' cap (`noCap`).
     const wing = this.wing;
     if (!reach && layer === SHAPE_LAYER.underMarks && wing.tick >= 0 && this.wingLit()) {
       const off = this.wingOff(stood);
       const age = now - wing.tick + off;
       if (age >= 0 && age < this.wingLife) {
-        const way = wayForward(state);
         for (const b of wing.boxes) {
-          // Half its length out across his way: its middle from him, and its far short side from its middle.
-          const hx = -way.y * b.side * b.half;
-          const hy = way.x * b.side * b.half;
-          const it = this.item('shape', b.id, rx + hx, ry + hy, b.wide);
-          it.x2 = it.x + hx; it.y2 = it.y + hy;
-          it.angle = Math.atan2(hy, hx);
+          // The rules' own box of the sweep's tick, as every box is said (shapeInto): its middle, the middle
+          // of its far short side, its half width, the way of its long side.
+          const it = this.item('shape', b.id, b.x, b.y, b.wide);
+          it.x2 = b.x + b.hx; it.y2 = b.y + b.hy;
+          it.angle = Math.atan2(b.hy, b.hx);
+          it.sweepFacing = b.facing;
+          it.sweepAngle = b.angle;
           it.look = WING_LOOK;
           it.form = b.form;
           it.value = b.slot;
@@ -6508,6 +6613,8 @@ export class SceneModel {
       const stepX = s.x1 - s.x0;
       const stepY = s.y1 - s.y0;
       it.angle = stepX !== 0 || stepY !== 0 ? Math.atan2(stepY, stepX) : flight !== undefined ? flight.way : 0;
+      // Where the printed line it flies over ends (footprint.ts, lineEndOf; row O3844): absent with no line.
+      it.lineEnd = lineEndOf(h, it.angle);
       // THE RULES' OWN WORDS where its maker writes them (T49: src/sim/contract/types.ts, Hazard.mouth and
       // Hazard.flown) stand over the scene's memory, each for itself: the mouth as written; the way flown
       // behind the head of this picture.
@@ -6535,6 +6642,8 @@ export class SceneModel {
       it.x2 = was.x;
       it.y2 = was.y;
       it.angle = lane.way ?? 0;
+      // Where the printed line it flies over ends (footprint.ts, lineEndOf; row O3844): absent with no line.
+      it.lineEnd = lineEndOf(h, it.angle);
       if (h.mouth !== undefined) it.from = h.mouth;
       else if (flight !== undefined) it.from = flight.mouth;
       if (h.flown !== undefined) it.flown = Math.max(0, h.flown) + alpha * Math.hypot(lane.x1 - was.x, lane.y1 - was.y);
@@ -7226,11 +7335,13 @@ function showRunsOut(spent: boolean, ended: boolean): boolean {
 }
 
 /** A box of the last wing sweep as the rules laid it on the sweep's tick (model.ts, wing; kinds.ts, WING_LOOK). */
-interface WingBox { id: number; slot: number; form: string; half: number; wide: number; side: 1 | -1 }
+interface WingBox { id: number; slot: number; form: string; x: number; y: number; hx: number; hy: number; wide: number; facing: 1 | -1; angle: number }
 
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape {
   tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem;
+  /** A whole round's angle on the first tick the scene saw it (roundAngle; row O3674), `undefined` on every other shape. */
+  firstAngle: number | undefined;
   /**
    * The rules' `until` of it at `tick`; whether it is a short show of the rules (SceneModel.isShortShow); and
    * whether it RUNS OUT on the scene's own clock where the world stands (kinds.ts, SHOW_RUNS_OUT_WHEN).
@@ -7238,7 +7349,16 @@ interface SeenShape {
   until: number; show: boolean; runs: boolean;
   /** What the world had stood, in the gate's ticks, when its show's clock began; and when it left the rules' list, -1 while it is in it. */
   base: number; left: number;
+  /**
+   * A stamp of a trail (kinds.ts, TRAIL_STAMP; row O2797): its number in its unbroken run, and the ids of the
+   * stamp laid before it and of the one laid after it in that run; NO_STAMP each where there is none, and
+   * all three on a shape that is no stamp (SceneModel.countStamp).
+   */
+  nth: number; before: number; after: number;
 }
+
+/** No stamp, and no number of a stamp (SeenShape.nth, before, after): the rules count a shape's id from one (src/sim/weapons/frame.ts, writeShapes). */
+const NO_STAMP = -1;
 
 /** 1 for a regular or an elite in its tell or its strike (Enemy.act), 0 for every other body: the bodies' order (list). */
 /**
@@ -7274,6 +7394,30 @@ function winds(e: Enemy, now: number): number {
  * what it is. To undo: another value below 0 here; tests/scenes/level/rune-stones.test.ts asks for below 0 alone.
  */
 const ARC_NOT_TOLD = -1;
+
+/**
+ * How far a newborn stone's `sinceTurn` may lie from its way from the knight's place and still be read as
+ * that way, in L (newbornFromKnight). No number of the game: the slack of two sums of the machine.
+ * PICK (no line of the plan names it): a millionth of L, far under a pixel at any view. To undo: this number.
+ */
+const NEWBORN_WAY_SLACK_L = 1e-6;
+/**
+ * Whether a shape the scene sees for the first time is a Rune Stone BORN ON THIS TICK ONE STEP FROM THE
+ * KNIGHT: it flies, its `from` is this tick, and the rules' own word of how far it has flown (`sinceTurn`) is
+ * its way from the knight's place (src/sim/contract/types.ts, WeaponShape.from and sinceTurn; the stone is
+ * made so, src/sim/weapons/rune_stones.ts). `it` is the shape's item as shapeInto laid it.
+ * PICK (no line of the plan says where a newborn shape was the tick before; the contract's `sinceTurn` on the
+ * tick of the release is the first step, measured from the place it was released): the scene reads the place
+ * of the release as the knight's place for the Rune Stones alone, the one weapon whose builder has said so,
+ * and ONLY where that word and the way from him agree, so it makes up no move the rules do not say; a stone
+ * that says no `sinceTurn`, one seen later than its `from`, one made elsewhere and every other weapon's shape
+ * stand as before. To undo: return false here.
+ */
+function newbornFromKnight(sh: WeaponShape, it: DrawItem, knight: { x: number; y: number }, now: number): boolean {
+  if (sh.weapon !== RUNE_STONES_LOOK || sh.flight !== true || sh.from !== now) return false;
+  if (sh.sinceTurn === undefined) return false;
+  return Math.abs(Math.hypot(it.x - knight.x, it.y - knight.y) - sh.sinceTurn) <= NEWBORN_WAY_SLACK_L;
+}
 
 /**
  * A weapon's shape of the rules laid into an item, as the rules hold it at their tick (src/contracts/world.ts,
@@ -7363,6 +7507,39 @@ function sweepSense(sh: WeaponShape, face: number): 1 | -1 {
   if (side < -SIDE_EPS) return CLOCKWISE === 1 ? -1 : 1;
   return 1;
 }
+
+/**
+ * The sense a shape says for its life, found on the first tick the scene sees it (row O3669): that of the
+ * aim of that tick (sweepSense), but for a cut that follows its tell.
+ * PICK (game-plan/BALANCE-weapons.md l.124 names the sense of each cut and is silent on the tick it is read
+ * on; the rules give a shape no kept aim, kit/REQUESTS.md R24): a sector first seen says the sense kept by
+ * another sector of the same slot with the same middle and half angle that the scene saw on this
+ * tick or the tick before, where there is one: the rules lay a cut's tell and the cut itself as two shapes
+ * on one arc (src/sim/weapons/greatsword.ts), the cut beginning the tick after its tell ends, and he may
+ * turn inside the wind-up. Of several, the one the scene saw first. To undo: the loop (every sector first
+ * seen then says the sense by the aim of its own first tick).
+ */
+function senseFirstSeen(sh: WeaponShape, seenAll: ReadonlyMap<number, SeenShape>, now: number, face: number): 1 | -1 {
+  const s = sh.shape;
+  if (s.kind === 'sector') {
+    for (const [id, was] of seenAll) {
+      const it = was.item;
+      if (id === sh.id || was.tick < now - 1 || it.shape !== 'sector') continue;
+      if (it.value === sh.slot && it.angle === s.dir && it.arc === s.halfAngle) return was.sense;
+    }
+  }
+  return sweepSense(sh, face);
+}
+
+/**
+ * The angle a whole round says as its first (DrawItem.firstAngle; row O3674, the lead's scene248 of Dec 13,
+ * 2026, 7:56 AM MT): the middle of a sector whose half angle is pi or more, as the rules say it on this
+ * tick (the item's `angle`, shapeInto); `undefined` for every other shape.
+ */
+function roundAngle(sh: WeaponShape): number | undefined {
+  return sh.shape.kind === 'sector' && sh.shape.halfAngle >= Math.PI ? sh.shape.dir : undefined;
+}
+
 /** Under this sine a sector's middle is on the facing or straight behind it: a rounding of an angle, not a side. */
 const SIDE_EPS = 1e-9;
 

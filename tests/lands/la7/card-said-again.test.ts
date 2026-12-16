@@ -204,7 +204,9 @@ describe('the land\'s card: the kits\' numbers it says again (card l.13)', () =>
       expect(tables.has(g), `${g} has no table`).toBe(false);
       expect(PLACES.filter((p) => p.body === g).map((p) => p.cell), g).toEqual(GIANT_LINES);
     }
-    expect(SAID.length, 'sayings held').toBeGreaterThan(0);
+    // The card says figures with a unit in these places at all: with one found, (C) falls unless a saying holds it.
+    const figures = PLACES.reduce((n, p) => n + [...p.text.matchAll(FIGURE)].length, 0);
+    expect(figures, 'figures with a unit in the places').toBeGreaterThan(0);
   });
 
   describe('(B) every figure said again is the kit\'s', () => {
@@ -212,7 +214,10 @@ describe('the land\'s card: the kits\' numbers it says again (card l.13)', () =>
       it(`${s.body}, ${s.attack.replace(/^- |:$/g, '')}, ${s.cell === s.attack ? 'its line' : s.cell}: ${s.words.source}`, () => {
         const { place, hit } = matchOf(s);
         const said = hit.slice(1).map(Number);
-        expect(said.length, `figures of l.${place.line}`).toBe(s.is.length);
+        // As many figures as owners, counted two ways: the groups the saying takes, and what the measure of (C) finds in the
+        // words of the card it met ((C) counts every figure inside a saying as held).
+        const measured = [...hit[0].matchAll(FIGURE)].length;
+        expect({ taken: said.length, measured }, `figures of l.${place.line} "${hit[0]}"`).toEqual({ taken: s.is.length, measured: s.is.length });
         said.forEach((figure, at) => {
           expect(Number.isFinite(figure), `l.${place.line} figure ${at + 1}`).toBe(true);
           expect(figure, `l.${place.line} "${hit[0]}", figure ${at + 1}, against its owner`).toBeCloseTo(s.is[at]!(), CLOSE);

@@ -681,13 +681,22 @@ describe('G7 Silver Footfall', () => {
   const count = Math.max(keys, lordData.number('tell_keys_min'), Math.ceil(tellS! / lordData.number('tell_key_every_s')));
   const stepFrom = (lordData.number('tell_last_key_share') * PLACES.indexOf(stepFirst!)) / (count - 1);
   const stepTo = (lordData.number('tell_last_key_share') * PLACES.indexOf(stepLast!)) / (count - 1);
-  /** To the first tell of Phase III, G7, with the bodiless rider at a place. */
-  function toG7(f: LordFixture, p: (f: LordFixture) => Vec): void {
+  /**
+   * To the first tell of Phase III, G7, with the bodiless rider at a place. Gives her place as it stood after
+   * the last tick of the break, the tick before the one that began the tell.
+   */
+  function toG7(f: LordFixture, p: (f: LordFixture) => Vec): Vec {
     enter(f);
     toPhase(f, 2);
     rideTo(f, p(f));
     toGate(f);
-    until(f, () => own(f).step !== 'break', 'the break ends');
+    let before: Vec = { ...lordBody(f).pos };
+    until(f, () => {
+      if (own(f).step !== 'break') return true;
+      before = { ...lordBody(f).pos };
+      return false;
+    }, 'the break ends');
+    return before;
   }
 
   it('from its warning to its strike: a disk locked where her step will end; she goes the path between two keys of the wind-up with a copy to either side; the disk hurts for the whole strike', () => {
@@ -764,14 +773,17 @@ describe('G7 Silver Footfall', () => {
   // HIS RULING (the same mail, point 7): "the disk is locked at the actual endpoint before moving (l.630)".
   it('the disk is locked on the tell\'s first tick at the place her heel will reach and never moves, wherever the rider rides after; a rider who rides into her path does not stop her short of it', () => {
     const f = queen();
-    toG7(f, (g) => at(lordBody(g).pos, bearingOf(lordBody(g).pos, ringOf(g)), far! * 2 + r!));
+    const before = toG7(f, (g) => at(lordBody(g).pos, bearingOf(lordBody(g).pos, ringOf(g)), far! * 2 + r!));
     const body = lordBody(f);
     const aim = own(f).aim;
     const start = { ...body.pos };
     const stop = at(start, aim, far!);
     const disk = () => hazards(f)[0]!.shape as unknown as Vec;
-    // Locked before she has moved.
-    expect(away(body.pos, start)).toBe(0);
+    // Locked before she has moved: after the tell's first tick, the tick that locked the disk, she stands
+    // where she stood after the break's last tick (ROW O4129: the line asked her place of its own copy, taken
+    // four lines above with no tick between, and was 0 whatever queen.ts did).
+    expect(own(f)).toMatchObject({ step: 'tell', card: 'G7' });
+    expect(away(body.pos, before)).toBe(0);
     expect(away(disk(), stop)).toBeLessThan(NEAR);
     const locked = { x: disk().x, y: disk().y };
     // The rider rides onto the middle of her path, his body where hers will pass.

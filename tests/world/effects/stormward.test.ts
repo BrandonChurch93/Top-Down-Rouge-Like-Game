@@ -233,12 +233,15 @@ describe('which of its two shapes a circle is', () => {
 });
 
 describe('the rules every look of a weapon holds', () => {
-  it('NEVER THE DANGER COLOUR (BALANCE-weapons.md l.1212): no part is laid in a colour of any of the three danger palettes', () => {
+  it('NEVER THE DANGER COLOUR (BALANCE-weapons.md l.1212): no part is laid in a colour of any of the three danger palettes, and no picture is tinted in one', () => {
     const danger = PALETTES.flatMap((name) => { const p = dangerPalette(name); return [p.rim, p.core, p.fill, p.bright]; });
     for (const [what, it, now] of EVERY) {
       const l = lay(it, now);
       expect(l.order.length, what).toBeGreaterThan(0);
       for (const p of l.parts) expect(danger, what).not.toContain(p.colour);
+      // ROW O4109 (the keeper's): the bolt lays pictures alone, so for its three states the line above read nothing. A picture's TINT is the code's
+      // colour over the paint; whether the paint of a frame holds a danger colour is a measure of the picture, which this file does not make.
+      for (const p of l.pics) expect(danger, what).not.toContain(p.tint);
     }
   });
 

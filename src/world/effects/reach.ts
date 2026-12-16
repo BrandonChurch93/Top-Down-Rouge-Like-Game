@@ -158,12 +158,23 @@ export function greatswordReach(left: (item: WorldItem, sink: WorldSink) => numb
   };
 }
 
+/**
+ * PICK (no line of the plan speaks of a rounding; game-plan/BALANCE-weapons.md l.124 names the evolved cut "a
+ * full circle"): under this much short of the half turn a half angle is the whole round, a rounding of an
+ * angle and not a side.
+ * The rules give the evolved cut's round as (facing + TURN - facing) / 2 (src/sim/weapons/greatsword.ts l.89 to
+ * l.92), which falls a hair under pi at some facings; read as a wedge it was laid with two soft sides and left
+ * a thin wedge of ground bare along his facing (row O2983, measured Dec 13, 2026). No number of the game: no
+ * wedge of the data is within it of the round. To undo: `arc >= Math.PI` in layWedge.
+ */
+const ROUND_EPS = 1e-9;
+
 /** The wedge of `item` (its point, its radius, its way) of the half angle `arc`, filled to the strength `whole`: the layers of greatswordReach. */
 function layWedge(item: WorldItem, arc: number, sink: WorldSink, whole: number): void {
   if (!(whole > 0)) return;
   const n = layersOf(whole, REACH.layers);
   const a = each(whole, n);
-  const round = arc >= Math.PI;
+  const round = arc >= Math.PI - ROUND_EPS;
   const soft = round ? 0 : Math.min(REACH.softRad, arc / 2);
   const half = round ? Math.PI : arc - soft;
   const dealt = DEALT[n]!;

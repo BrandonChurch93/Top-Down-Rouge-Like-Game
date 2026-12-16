@@ -1,0 +1,148 @@
+{
+ "theTreeTheJobsWereRiddenOn, STATED": "90530c265522924330667a1354a86590665caf61",
+ "theClockOfTheJobs, STATED": "Dec 13, 2026, 12:32 AM to 12:35 AM MT",
+ "theRed, STATED": "644e6434ecb5ff0bc26dbed245a61e901481eb18",
+ "looks": [
+  "knight_lance",
+  "greatsword"
+ ],
+ "aboutL": 1.0,
+ "hands": {
+  "painted": {
+   "a": "out/work/hide-o3528-a/level-wide-t4760-painted.png",
+   "b": "out/work/hide-o3528-b/level-wide-t4760-painted.png",
+   "c": "out/work/hide-o3528-c/level-wide-t4760-painted.png",
+   "tick": 4760,
+   "pxPerL": 89.62157983036933,
+   "knightPx": [
+    953,
+    606
+   ],
+   "shapesOfTheLooksByAsFacts": [
+    {
+     "look": "knight_lance",
+     "shape": "capsule",
+     "sizeL": 0.3,
+     "px": 951.0027092572021,
+     "py": 611.2180967280293,
+     "p2x": 1020.5835036935836,
+     "p2y": 426.72057946895586,
+     "endAt": 4757,
+     "keptUntil": 4765
+    },
+    {
+     "look": "knight_lance",
+     "shape": "capsule",
+     "sizeL": 0.3,
+     "px": 951.0027092572021,
+     "py": 611.2180967280293,
+     "p2x": 1020.5835036935836,
+     "p2y": 426.72057946895586,
+     "endAt": 4757,
+     "keptUntil": 4765
+    },
+    {
+     "look": "greatsword",
+     "shape": "sector",
+     "sizeL": 2,
+     "px": 955.4192555342667,
+     "py": 600.1139460451948,
+     "p2x": 955.4192555342667,
+     "p2y": 600.1139460451948
+    }
+   ],
+   "differPx_AB": 8665,
+   "withinReach": 8665,
+   "withinReachOf": {
+    "knight_lance": 8665,
+    "greatsword": 8665
+   },
+   "differPx_AC": 0,
+   "box": [
+    926,
+    1046,
+    400,
+    610
+   ],
+   "md5": {
+    "a": "09cde8eb86ecb6a9316438edbd323cbf",
+    "b": "34eaba17b53fd7ab6c15a27021e3b223",
+    "c": "09cde8eb86ecb6a9316438edbd323cbf"
+   }
+  },
+  "standin": {
+   "a": "out/work/hide-o3528-a/level-wide-t4760-standin.png",
+   "b": "out/work/hide-o3528-b/level-wide-t4760-standin.png",
+   "c": "out/work/hide-o3528-c/level-wide-t4760-standin.png",
+   "tick": 4760,
+   "pxPerL": 89.62157983036933,
+   "knightPx": [
+    953,
+    606
+   ],
+   "shapesOfTheLooksByAsFacts": [
+    {
+     "look": "knight_lance",
+     "shape": "capsule",
+     "sizeL": 0.3,
+     "px": 951.0027092572021,
+     "py": 611.2180967280293,
+     "p2x": 1020.5835036935836,
+     "p2y": 426.72057946895586,
+     "endAt": 4757,
+     "keptUntil": 4765
+    },
+    {
+     "look": "knight_lance",
+     "shape": "capsule",
+     "sizeL": 0.3,
+     "px": 951.0027092572021,
+     "py": 611.2180967280293,
+     "p2x": 1020.5835036935836,
+     "p2y": 426.72057946895586,
+     "endAt": 4757,
+     "keptUntil": 4765
+    },
+    {
+     "look": "greatsword",
+     "shape": "sector",
+     "sizeL": 2,
+     "px": 955.4192555342667,
+     "py": 600.1139460451948,
+     "p2x": 955.4192555342667,
+     "p2y": 600.1139460451948
+    }
+   ],
+   "differPx_AB": 6876,
+   "withinReach": 6876,
+   "withinReachOf": {
+    "knight_lance": 4716,
+    "greatsword": 6876
+   },
+   "differPx_AC": 0,
+   "box": [
+    778,
+    1046,
+    400,
+    637
+   ],
+   "md5": {
+    "a": "7248a9735f2ebbd9411cd4f7f996ab88",
+    "b": "f9d34f3c6e36ef948675aed86e6f0bcc",
+    "c": "7248a9735f2ebbd9411cd4f7f996ab88"
+   }
+  }
+ },
+ "theSeedByTheStillsOwnRecords": 20261202,
+ "theWindowByTheStillsThemselves": {
+  "window": "wide",
+  "width": 1920,
+  "height": 1080
+ },
+ "sheet": "Dusk Knight - Working - The stills tool hides the named shapes on the first still of a job too, with them, without, and before the cure, a dev tools proof, the tree 90530c26 - 1212x2197.png",
+ "bytes": 872478,
+ "said": [
+  "the pictures of the pack: 8665 px differ between A and B, all 8665 within the reach of a shape of the named looks by A's own facts and 1.0 L more (of them within reach of: knight_lance 8665, greatsword 8665); their box x 926..1046, y 400..610; outside it A and B are equal pixel for pixel. A and C: 0 px differ.",
+  "the stand-ins: 6876 px differ between A and B, all 6876 within the reach of a shape of the named looks by A's own facts and 1.0 L more (of them within reach of: knight_lance 4716, greatsword 6876); their box x 778..1046, y 400..637; outside it A and B are equal pixel for pixel. A and C: 0 px differ."
+ ]
+}

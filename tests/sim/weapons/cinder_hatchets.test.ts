@@ -234,6 +234,11 @@ describe('the Cinder Hatchets: Wildfire Volley\'s burst', () => {
     still(fx, -range / 2 * forward(fx).x, 0);
     run(fx, flight(fx));
     expect(fx.hits.length).toBe(0);
+    // A body out of a burst's reach is no witness of it (row O3799): the ride's own word is asked. A burst is told
+    // as the beat `burst` where it goes off (src/sim/weapons/cinder_hatchets.ts, `burst`): the volley is told, no burst.
+    const said = fx.ctx.takeEvents().flatMap((e) => (e.type === 'weaponFired' && e.weapon === ID ? [e.beat] : []));
+    expect(said.length).toBeGreaterThan(0);
+    expect(said).not.toContain('burst');
     const base = rows.at(-1 - 1)!;
     const plain = weaponFixture(ID, base.rank, base.form);
     at(plain, angleOf(base, 0), range / 2);

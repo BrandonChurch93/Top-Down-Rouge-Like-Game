@@ -33,6 +33,9 @@ const CLASSES: readonly Solid['class'][] = ['small', 'medium', 'long'];
 /** How many cells each way the tests look over. */
 const OUT = PER_L2;
 const SEEDS = [...BED_SEEDS];
+/** The seeds the clear start is asked over: the bed's and a run of the test's own size, no number of the game. On the
+ *  bed's seeds alone no solid reaches into the clear start (./bridge-start-clear.test.ts tells how seldom one does). */
+const START_SEEDS = [...SEEDS, ...Array.from({ length: 1 << (TWO * TWO * TWO + 1) }, (_, i) => i + 1)];
 
 const SHAPES = planTable('GAME-PLAN-systems').tables.find((t) => t.header.includes('Map shape'))!;
 const BRIDGE_LEVELS: number[] = SHAPES.rows.filter((r) => r[SHAPES.header.indexOf('Map shape')] === BRIDGE).map((r) => Number(r[SHAPES.header.indexOf('Level')]));
@@ -144,7 +147,7 @@ describe('the Bridge\'s solids stand near its rails at the plan\'s density (BALA
   });
 
   it('none stands with its edge within prop_start_clear_L of the start (l.325)', () => {
-    for (const seed of SEEDS) {
+    for (const seed of START_SEEDS) {
       const f = fixture(seed);
       for (const s of row(f).values()) expect(solidGap(s.shape, 0, 0, 0)).toBeGreaterThanOrEqual(START_CLEAR);
       expect(solidsNear(f.state, f.ctx, { x: 0, y: 0 }, START_CLEAR)).toEqual([]);
@@ -188,11 +191,11 @@ describe('the Bridge\'s solids stand near its rails at the plan\'s density (BALA
 describe('the knight on the Bridge and its solids', () => {
   const DT = stepSeconds();
   const ACCEL = ticksOf(settingNumber('rider_accel_s'));
-  const ride = (seed: number, y: number, cells: number): { f: Fixture; least: number } => {
+  const ride = (seed: number, y: number, cells: number, into = 0): { f: Fixture; least: number } => {
     const f = makeFixture({ seed, start: { level: levelId({ land: levels[0]!.number, level: BRIDGE_LEVELS[0]! }) }, modules: { rider, field } });
     f.state.rider.pos = { x: 0, y };
     f.state.rider.prev = { x: 0, y };
-    rider.steer(f.state, f.ctx, { type: 'steer', x: STEER_GRID, y: 0, tick: f.state.run.gateTick });
+    rider.steer(f.state, f.ctx, { type: 'steer', x: STEER_GRID, y: into * STEER_GRID, tick: f.state.run.gateTick });
     let least = Infinity;
     const ticks = ACCEL + Math.ceil((cells * LEN) / (FULL * DT));
     for (let i = 0; i < ticks; i++) {
@@ -233,6 +236,18 @@ describe('the knight on the Bridge and its solids', () => {
         // His middle is past the line of the solids' edges, on the rail's side.
         expect(Math.abs(f.state.rider.pos.y)).toBeGreaterThan(HALF - GAP);
         expect(f.state.rider.pos.x).toBeGreaterThan((OUT * LEN) / TWO);
+      }
+    }
+  });
+
+  it('steered into a rail he comes to it and is held on it: his edge never passes the rail\'s face', () => {
+    for (const seed of SEEDS) {
+      for (const side of [1, -1]) {
+        // He starts in the middle of the clear way between the solids' edges and the rail, where no solid
+        // reaches, and steers along the bridge and as much into the rail. The ride asks of every tick that
+        // his edge is not past the rail's face; at its end he stands against it.
+        const { f } = ride(seed, side * (HALF - GAP / TWO), TWO, side);
+        expect(f.state.rider.pos.y).toBe(side * (HALF - BODY));
       }
     }
   });

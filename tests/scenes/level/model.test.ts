@@ -3,7 +3,7 @@ import { planTable, proseNumber, settingNumber, settingNumbers } from '../../../
 import { ZOOM_NONE, addHazard, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { DamageClass, SimEvent } from '../../../src/sim/contract/index';
 import { PHASE_1_BODIES, capScene, demoScene, placeBody } from '../../../src/scenes/level/dev/demo-state';
-import { BOSS_HIT_FORMS, ENEMY_FORMS, deathBurstTicks, FLAG, FLASHING, HAZARD_SHAPES, ITEM_KINDS, RING_COMING, RING_GOING, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, ENTRY_MARK_LOOK, WARNING_ENTRY, SPARK_GUARD, SPARK_LOOKS, SPARK_SMITE, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers, isKnight } from '../../../src/scenes/level/kinds';
+import { BOSS_HIT_FORMS, DAMAGE_NUMBERS, DAMAGE_NUMBERS_WORDS, ENEMY_FORMS, deathBurstTicks, FLAG, FLASHING, HAZARD_SHAPES, ITEM_KINDS, RING_COMING, RING_GOING, RINGS_OF_A_TAKE, RINGS_UNDER_THE_MARKS, ENTRY_MARK_LOOK, WARNING_ENTRY, SPARK_GUARD, SPARK_LOOKS, SPARK_SMITE, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem, HitFacts, ItemKind } from '../../../src/scenes/level/kinds';
 import { isKegLook } from '../../../src/scenes/level/kegs';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -308,6 +308,79 @@ describe('the model of a level\'s scene', () => {
     const [ofWeapon, ofGuard] = DRAW_TABLE.spark.standIns;
     expect(DRAW_TABLE.spark.standIns.length).toBe(new Set(SPARK_LOOKS.map((look) => look === SPARK_GUARD)).size);
     expect(SPARK_LOOKS.map((look) => [...standInCases()].filter(([, cases]) => cases.some(([kind, l]) => kind === 'spark' && l === look)).map(([id]) => id))).toEqual(SPARK_LOOKS.map((look) => [look === SPARK_GUARD ? ofGuard : ofWeapon]));
+  });
+
+  // ROW O4073 (the lead's fr2bs (B), (j)(1), Dec 14, 2026): the case above reads the setting's START alone, so
+  // under today's start, big_hits, its line of a plain hit's faces sleeps and `off` is never seen; the case
+  // 'gives one body one figure' returns at once where the start is `off`. In the three cases below each of the
+  // plan's three words is handed by the model's own door (model.ts, setDamageNumbers), whatever the start is.
+  // PICK (ROW O4073): the three cases stand here, behind the case that reads the setting's start; that case and
+  // the return of 'gives one body one figure' are left as they stand. To undo: one word of floor reader 2 or the lead.
+  // PICK (ROW O4073): null (the setting's start), the throw of a word that is none of the three and the word's
+  // stand through reset() are NOT ASKED here: none is of the find, and each wants a made fault of its own. To
+  // undo: one word of floor reader 2 or the lead; then a case each, red once under its own fault.
+  it('gives a hit a number as the word handed by setDamageNumbers says, for each of the plan\'s three words', () => {
+    const dev = demoScene(aspectOf('wide'));
+    const tick = dev.state.clock.tick;
+    const weapon = dev.state.meta.start.loadout.starter;
+    const plain = dev.state.enemies.find((e) => e.form === 'regular')!;
+    const boss = dev.state.enemies.find((e) => e.form === 'boss')!;
+    const amount = settingNumber('hp_fodder');
+    const numbersFor = (word: string, id: number, crit: boolean): DrawItem[] => {
+      const model = new SceneModel();
+      model.setDamageNumbers(word);
+      const target = dev.state.enemies.find((e) => e.id === id)!;
+      model.tick(dev.state, [{ type: 'enemyHit', tick, id, weapon, amount, crit, pos: { ...target.pos } }]);
+      return copy(model.list(dev.state, 0)).filter((it) => it.kind === 'number');
+    };
+    // The reading of game-plan/GAME-PLAN-settings.md l.38 for each word: a plain hit, a crit, a plain hit on a boss.
+    // PICK (ROW O4073): the table's words are written as the plan writes them, not taken from src's constants; the
+    // line under the table holds src's list to the same three. To undo: one word; the keys are then src's.
+    const TABLE: Record<string, number[]> = { off: [0, 0, 0], big_hits: [0, 1, 1], all: [1, 1, 1] };
+    expect([...DAMAGE_NUMBERS_WORDS].sort()).toEqual(Object.keys(TABLE).sort());
+    const counts = (word: string): number[] => [numbersFor(word, plain.id, false).length, numbersFor(word, plain.id, true).length, numbersFor(word, boss.id, false).length];
+    for (const word of DAMAGE_NUMBERS_WORDS) expect(counts(word), `damage_numbers "${word}"`).toEqual(TABLE[word]);
+    // Under each word that shows them, a crit bears both faces and a boss's plain hit the big one alone.
+    for (const word of [DAMAGE_NUMBERS.bigHits, DAMAGE_NUMBERS.all]) {
+      expect(numbersFor(word, plain.id, true)[0]!.flags & (FLAG.big | FLAG.crit), word).toBe(FLAG.big | FLAG.crit);
+      expect(numbersFor(word, boss.id, false)[0]!.flags & (FLAG.big | FLAG.crit), word).toBe(FLAG.big);
+    }
+  });
+
+  it('gives a plain hit on a plain body, under the word `all`, a number that bears neither the big face nor the crit\'s', () => {
+    const dev = demoScene(aspectOf('wide'));
+    const tick = dev.state.clock.tick;
+    const weapon = dev.state.meta.start.loadout.starter;
+    const plain = dev.state.enemies.find((e) => e.form === 'regular')!;
+    const amount = settingNumber('hp_fodder');
+    const model = new SceneModel();
+    model.setDamageNumbers(DAMAGE_NUMBERS.all);
+    model.tick(dev.state, [{ type: 'enemyHit', tick, id: plain.id, weapon, amount, crit: false, pos: { ...plain.pos } }]);
+    const numbers = copy(model.list(dev.state, 0)).filter((it) => it.kind === 'number');
+    // The number is there, one, at the body, with the hit's amount.
+    expect(numbers.map((n) => [n.value, n.x, n.y])).toEqual([[Math.round(amount), plain.pos.x, plain.pos.y]]);
+    // The line that sleeps above (l.221) under today's start: neither face.
+    expect(numbers[0]!.flags & (FLAG.big | FLAG.crit)).toBe(0);
+  });
+
+  it('gives one body one figure, the sum of two hits, under each word that shows it, and none under `off`', () => {
+    const weapon = demoScene(aspectOf('wide')).state.meta.start.loadout.starter;
+    const amount = settingNumber('hp_fodder');
+    const life = ticksOf(LIFE_S.number);
+    const values: Record<string, number[]> = {};
+    for (const word of DAMAGE_NUMBERS_WORDS) {
+      const dev = demoScene(aspectOf('wide'));
+      const boss = dev.state.enemies.find((e) => e.form === 'boss')!;
+      const model = new SceneModel();
+      model.setDamageNumbers(word);
+      const hit = (crit: boolean): void => model.tick(dev.state, [{ type: 'enemyHit', tick: dev.state.clock.tick, id: boss.id, weapon, amount, crit, pos: { ...boss.pos } }]);
+      hit(false);
+      dev.state.clock.tick += life - 1;
+      hit(true);
+      values[word] = copy(model.list(dev.state, 0)).filter((it) => it.kind === 'number').map((n) => n.value);
+    }
+    const sum = [Math.round(amount) * 2];
+    expect(values).toEqual({ off: [], big_hits: sum, all: sum });
   });
 
   it('runs a tell from the tick the hazard was first seen to the tick it strikes', () => {

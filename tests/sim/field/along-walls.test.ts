@@ -89,21 +89,19 @@ function atWalls(f: FieldFixture, inset: (clear: number, radius: number, k: numb
   return out;
 }
 
-/** What freePlaceAlong moved of the places, along every way: how many asks, and the first. */
-function moved(f: FieldFixture, places: readonly AtWall[]): { asks: number; moved: number; first: string | null } {
-  let asks = 0;
+/** What freePlaceAlong moved of the places, along every way: how many, and the first. */
+function moved(f: FieldFixture, places: readonly AtWall[]): { moved: number; first: string | null } {
   let count = 0;
   let first: string | null = null;
   for (const p of places) {
     for (const w of WAYS) {
-      asks += 1;
       const to = freePlaceAlong(f.state, f.ctx, p.pos, p.radius, w.x, w.y);
       if (to.x === p.pos.x && to.y === p.pos.y && to !== p.pos) continue;
       count += 1;
       first ??= `radius ${p.radius} at ${p.pos.x}, ${p.pos.y} along ${w.x}, ${w.y}: given ${to.x}, ${to.y} (in the pad of: ${p.met.join(', ')})`;
     }
   }
-  return { asks, moved: count, first };
+  return { moved: count, first };
 }
 
 /** True where no solid but the map's edge has the thing in its pad: the walls alone are asked. */
@@ -132,7 +130,6 @@ describe('freePlaceAlong leaves the map\'s edge to its caller, as freePlace does
         expect(new Set(places.flatMap((p) => p.met))).toEqual(new Set(EDGE));
         for (const p of places) expect(freePlace(f.state, f.ctx, p.pos, p.radius)).toEqual(p.pos);
         const said = moved(f, places);
-        expect(said.asks).toBe(places.length * WAYS.length);
         expect({ moved: said.moved, first: said.first }).toEqual({ moved: 0, first: null });
       });
 
@@ -142,7 +139,6 @@ describe('freePlaceAlong leaves the map\'s edge to its caller, as freePlace does
         expect(places.filter((p) => p.met.length === 0)).toEqual([]);
         expect(new Set(places.flatMap((p) => p.met))).toEqual(new Set(EDGE));
         const said = moved(f, places);
-        expect(said.asks).toBe(places.length * WAYS.length);
         expect({ moved: said.moved, first: said.first }).toEqual({ moved: 0, first: null });
       });
 

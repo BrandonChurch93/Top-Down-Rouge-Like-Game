@@ -178,7 +178,7 @@ describe('one run measured', () => {
 describe('the table', () => {
   const records = (route: 'clear' | 'death', n: number) => Array.from({ length: n }, (_, i) => play(route, i).record);
   const input = (): TableInput => ({
-    levelId: LEVEL_ID, level, seedFrom: 0, seeds: 3, dataHash: data.hash, buildCommit: 'abc', capRow: data.capRow(CAP_ROW), targets, model, plan, balanceText,
+    levelId: LEVEL_ID, level, fights: data.level(LEVEL_ID).fights, seedFrom: 0, seeds: 3, dataHash: data.hash, buildCommit: 'abc', capRow: data.capRow(CAP_ROW), targets, model, plan, balanceText,
     runs: [
       ...RIDER_NAMES.map((rider) => ({ rider, modelWay: false, records: records(rider === 'all' ? 'clear' : 'death', 3) })),
       { rider: 'none' as const, modelWay: true, records: records('clear', 3) },

@@ -159,6 +159,13 @@ export interface DrawItem {
    * model.ts and in tests/scenes/level/move-way.test.ts (WORD).
    */
   moveAngle: number | undefined;
+  /**
+   * kind shape, a sector whose `arc` is pi or more (a whole round; row O3674, the lead's scene248 of Dec 13,
+   * 2026, 7:56 AM MT; src/contracts/world.ts, WorldItem.firstAngle): the angle the shape had on the first tick
+   * the scene listed it (model.ts, SeenShape.firstAngle), the same while the rules turn `angle`. `undefined`
+   * on every other shape and every other kind.
+   */
+  firstAngle: number | undefined;
   since: number | undefined;
   /** kind rider: the tick of his turn before `since` (src/contracts/world.ts, WorldItem.sinceBefore; kit/REQUESTS.md R22). */
   sinceBefore: number | undefined;
@@ -197,6 +204,19 @@ export interface DrawItem {
    * by. Undefined before the first sweep and on every other kind. Told under every word of Flashing.
    */
   sweepAt: number | undefined;
+  /**
+   * kind shape, a box of a wing sweep (WING_LOOK, WING_SHAPE; row O2121 of work/OWED.md; the lead's fx174
+   * (1)(b) of Dec 13, 2026, 6:16 AM MT and his scene242 of 6:45 AM MT, which names the two words): HIS
+   * FACING AS DRAWN, 1 or -1 as the rider's item's `facing` says it, and HIS WAY ON THE GROUND, in radians
+   * as the block item of the Charge says its `angle` (aim.ts, aimAngle), both OF THE SWEEP'S TICK and the
+   * same on every picture the box is listed in: lit under Flashing on, and on its tick and while kept under
+   * Reduced and Off. Undefined on every other look and every other kind; a way straight to the right is
+   * told as 0, so a painter asks whether the word is there, never whether it is nought. `facing` and
+   * `angle` of the box stay what they were (the sense of a sweep; the way of its long side).
+   * To undo: the two words, their lines in model.ts (wingSwept, shapes) and their sentences in the contract.
+   */
+  sweepFacing: 1 | -1 | undefined;
+  sweepAngle: number | undefined;
   deadAt: number | undefined;
   /**
    * A solid prop a lord's ring cleared (kit/addenda/009-a-lords-ring.md): the tick it was cleared. With it
@@ -557,6 +577,18 @@ export interface DrawItem {
    */
   by: string | undefined;
   /**
+   * kind shot (src/contracts/world.ts, WorldItem.lineEnd; row O3844, the lead's scene250 of Dec 13, 2026,
+   * 5:52 PM MT): where the printed line the missile flies over ends, in L (footprint.ts, lineEndOf).
+   * Undefined where the hazard prints no line that is a lane, and on every other kind.
+   */
+  lineEnd: { x: number; y: number } | undefined;
+  /**
+   * a breath from the muzzle (src/contracts/world.ts, WorldItem.muzzle; row O3849, the lead's scene254 of Dec
+   * 13, 2026, 7:24 PM MT): where the muzzle of the knight's picture of this list is drawn, in L (the rider's
+   * painter, muzzleAt). Undefined where it answers none, after the run's end, and on every other item.
+   */
+  muzzle: { x: number; y: number } | undefined;
+  /**
    * kinds shot and hazard (src/contracts/world.ts, WorldItem.boltPath; bolt-paths.ts): the middle line of a
    * bolt the rules lay as several pieces (src/sim/contract/types.ts, Hazard.pieceOf), x then y in L: the
    * bow's mouth, each joint once, the far tip. The same array on every piece of the thing told on the
@@ -610,6 +642,20 @@ export interface DrawItem {
   heldSince: number | undefined;
   heldUntil: number | undefined;
   /**
+   * kind enemy, a living body: the ticks it has stood held since its `since` (src/contracts/world.ts,
+   * WorldItem.heldTicks; row O3617; the lead's ruling pr293): the scene's count (bodies.ts, heldTicksOf),
+   * undefined where it is 0 and on every other item.
+   */
+  heldTicks: number | undefined;
+  /**
+   * kind shape, a stamp of a trail (TRAIL_STAMP; src/contracts/world.ts, WorldItem.joined, nth; row O2797,
+   * the lead's ruling scene239): which of its ends is joined to a neighbour of its run that the rules list
+   * on the picture's tick, and its number in its unbroken run from 0 (model.ts, countStamp, stampWords).
+   * Undefined on every other item. A reader reads them and never writes them.
+   */
+  joined: TrailJoin | undefined;
+  nth: number | undefined;
+  /**
    * kind warning, look `trail` alone (src/contracts/world.ts, WorldItem.path; fox-trail.ts): the places the
    * Runner will stand on, in L, nearest first: the rules' own list as it stands (src/sim/boss/runner-la1.ts,
    * fight.own['runner.la1'].trail), handed and not copied. Undefined on every other item. A reader reads it
@@ -625,6 +671,9 @@ export interface DrawItem {
    */
   roots: readonly (readonly { readonly x: number; readonly y: number }[])[] | undefined;
 }
+
+/** The four words of a stamp's joined ends (DrawItem.joined): the contract's own (src/contracts/world.ts, WorldItem.joined). */
+export type TrailJoin = NonNullable<WorldItem['joined']>;
 
 /** A gate of a boss's ring (DrawItem.gates): the angle of its middle from the ring's centre, and whether it is open. */
 export interface RingGate {
@@ -740,10 +789,10 @@ export function tougherFromLevel(): number {
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, moveAngle: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, gaitFrom: undefined, hitAt: undefined, flinchAt: undefined, sweepAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined, thinIn: undefined,
+    speed: undefined, moveAngle: undefined, firstAngle: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, gaitFrom: undefined, hitAt: undefined, flinchAt: undefined, sweepAt: undefined, sweepFacing: undefined, sweepAngle: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, lanedAt: undefined, what: undefined, liveAt: undefined, endAt: undefined, keptUntil: undefined, thins: undefined, ash: undefined, pale: undefined, gives: undefined, givePart: undefined, thinIn: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, diedIn: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
-    pose: undefined, poseSince: undefined, spin: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, board: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, by: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, boltGround: undefined, entryForm: undefined, strikeBeat: undefined, heldSince: undefined, heldUntil: undefined, path: undefined, roots: undefined,
+    pose: undefined, poseSince: undefined, spin: undefined, joined: undefined, nth: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined, paintCut: undefined, part: undefined, stand: undefined, line: undefined, noCap: undefined, event: undefined, edges: undefined, maker: undefined, cast: undefined, board: undefined, gates: undefined, solids: undefined, seen: undefined, from: undefined, flown: undefined, by: undefined, lineEnd: undefined, muzzle: undefined, boltPath: undefined, boltTold: undefined, boltOver: undefined, boltGround: undefined, entryForm: undefined, strikeBeat: undefined, heldSince: undefined, heldUntil: undefined, heldTicks: undefined, path: undefined, roots: undefined,
   };
 }
 
@@ -2177,6 +2226,19 @@ export function stripStandingL(state: State): number {
  */
 export const GROUND_SHAPE_LOOKS: readonly string[] = ['mutation_fire', 'censer', 'mutation_holy', 'mutation_blight', 'iron_snares', 'plague_mire'];
 
+/**
+ * THE STAMP OF A TRAIL (row O2797; the lead's ruling scene239 of Dec 13, 2026, 5:15 AM MT): the look and the
+ * shape of the one trail the rules lay by stamps, the Fire line's (src/sim/weapons/mutation.ts, fire: "A
+ * stamp every stampS of valid travel, joined to the last by one swept capsule; a stop breaks the join").
+ * Its items say `joined` and `nth` (DrawItem.joined). To undo: a look no shape has here, and no item says them.
+ */
+export const TRAIL_STAMP: readonly [look: string, shape: string] = ['mutation_fire', 'capsule'];
+
+/** True for a weapon's shape of the look and the shape of a trail's stamp (TRAIL_STAMP). */
+export function isTrailStamp(look: string, shape: string | undefined): boolean {
+  return look === TRAIL_STAMP[0] && shape === TRAIL_STAMP[1];
+}
+
 /** The head of a mutation line's id as the rules name its shapes and its damage (src/sim/weapons/frame.ts, mutationId). */
 const MUTATION_HEAD = 'mutation_';
 
@@ -2217,6 +2279,12 @@ export function traceLooks(): string[] {
  *      gone; in the layer under the marks, outside the cap."
  *  (2) "the riders item says the tick of the last weaponFired of mutation_holy" (DrawItem.sweepAt).
  *  "Under Reduced and Off nothing of this is listed (the paint whole, no light laid: his words)."
+ * TURNED IN ONE THING (row O2121; the lead's fx174 (1) of Dec 13, 2026, 6:16 AM MT): the boxes no longer
+ * ride and turn with the knight. (a) "with Flashing on the two boxes of the look mutation_holy are listed
+ * through their life WHERE THE RULES LAID THEM ON THE SWEEPS TICK, from the knights place and way of that
+ * tick, the same on every picture of that life, and no longer anew from his shown place across his way of
+ * each step". (b) Each box says his facing and his way of the sweep's tick besides, in both listings
+ * (DrawItem.sweepFacing, sweepAngle; his scene242 of 6:45 AM MT). All else of (1) and (2) stands.
  * The look is the Holy line's id as the rules name its shapes (src/sim/weapons/frame.ts, mutationId), made
  * of the word the rider's rig knows the line by; the shape is the kind of the wings' geometry
  * (src/sim/weapons/mutation.ts, holy: `shapeBox`, a box a side for one tick).

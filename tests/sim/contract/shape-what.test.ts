@@ -167,7 +167,7 @@ describe('WeaponShape.what: which of its shapes a weapon\'s shape is', () => {
 
   it('the sentence over WeaponShape says the Wild Hunt\'s word on the circle of a mark, a picture that hits nothing, with the plan\'s line of the mark', () => {
     const said = sentenceOver('src/sim/contract/types.ts', 'export interface WeaponShape {');
-    for (const words of [`the Wild Hunt says ${MARK} on the circle of a mark on a marked body and nothing on a falcon's or an arrow's`, 'the circle is a picture and hits nothing', 'Absent on every other shape']) expect(said, words).toContain(words);
+    for (const words of [`the Wild Hunt says ${MARK} on the circle of a mark on a marked body and nothing on a diving falcon's or an arrow's`, 'the circle is a picture and hits nothing', 'Absent on every other shape']) expect(said, words).toContain(words);
     const plan = fs.readFileSync(path.join(ROOT, 'game-plan/BALANCE-weapons.md'), 'utf8').split('\n');
     const words = 'A falcon dive marks its target';
     const lines = plan.map((row, i) => (row.includes(words) ? i + ONE : NONE)).filter((line) => line > NONE);

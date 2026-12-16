@@ -590,7 +590,7 @@ export interface Build {
  *    a weapon's shape in flight is listed as a circle at its place and not as the piece flown. To undo: the word's sentence, and its writer takes the last step off.
  *  - `what` (the lead's order ct31 of Dec 9, 2026; kit/REQUESTS.md R208): which of its shapes a shape is, where a weapon lays two of one kind: the weapon's own word, the same on every tick the shape is listed. The Frostfire Maelstrom says `ice` and `fire`
  *    (BALANCE-weapons.md l.1115, "Each cooldown sends an ice ring, then a fire ring"); the Stormward Snares say `bolt` on a bolt's circle and nothing on a snare's (BALANCE-weapons.md l.1107, "Each snap calls a bolt on the snared spot"; the lead's yes wb28 of Dec 9, 2026, 3:52
- *    PM MT to the weapons' builder); the Wild Hunt says `mark` on the circle of a mark on a marked body and nothing on a falcon's or an arrow's (BALANCE-weapons.md l.1122, "A falcon dive marks its target"; the circle is a picture and hits nothing; the weapons' builder's word of Dec 9, 2026, 9:03 PM MT, by the lead's fx26 and fx29 to him). Absent on every other shape: as before the word. The weapons fill it; no rule reads it; the scene carries it as it is to the item's `what` on kind shape (src/contracts/world.ts). The guard is shapeWhatStrays of shapes.ts, asked by the bed
+ *    PM MT to the weapons' builder); the Wild Hunt says `mark` on the circle of a mark on a marked body and nothing on a diving falcon's or an arrow's (BALANCE-weapons.md l.1122, "A falcon dive marks its target"; the circle is a picture and hits nothing; the weapons' builder's word of Dec 9, 2026, 9:03 PM MT, by the lead's fx26 and fx29 to him). The Storm Falcons' flock (src/sim/weapons/storm_falcons.ts, `flock`; the Wild Hunt rides the same) says `perch <number> of <count>` on the circle of a bird that waits, one for each bird not in a dive, phase `armed`: the bird's number among the flock from nought, and the flock's count; and nothing on the dive's tell, the dive or the lightning (a PICK of the weapons' builder, marked in that file: the plan names no shape for a bird that waits and no such word; BALANCE-weapons.md l.137, "Each falcon circles", l.766, l.782; the effects painter's ask of Dec 13, 2026, 2:28 AM MT; the keeper's row O2951; the lead's wb127 of Dec 13, 2026, 2:25 AM MT). Absent on every other shape: as before the word. The weapons fill it; no rule reads it; the scene carries it as it is to the item's `what` on kind shape (src/contracts/world.ts). The guard is shapeWhatStrays of shapes.ts, asked by the bed
  *    of every state of every ride. Hashed with its shape (hash.ts, rule 9). PICK (the order names "an optional string said by the weapon" and no list of words): no list in the contract; the words are the weapon's. To undo: a list beside BARRIER_WHATS, and the guard asks it.
  *  - `shape`: the shapes a hazard carries and the box (AnyShape); every angle in radians, a sector's `dir`
  *    and `halfAngle` as there, a sweep running from dir - halfAngle to dir + halfAngle.
@@ -1921,10 +1921,10 @@ export type BarrierWhat = (typeof BARRIER_WHATS)[number];
  *  - 'shattered': ONLY where the plan's word for that end is a break (l.122, "the block shatters"; boss-cards/
  *    LA6-ashen-citadel.md l.107, "The cracked slab breaks"). NO CALLER SAYS IT ELSE: an early end is no break.
  *  - 'sunk': where the plan's word for that end is a sinking (it sinks, they sink).
- *  - 'moved': where NOTHING ENDED: the owner takes the solid off because the thing goes on, raised again
- *    by its owner in that tick to stand longer or in another place (a block a lane ends at; a lying drum
- *    pushed, that rolls on). No ending is shown; the event is sent once all the same, since the id left
- *    the list, and the barrier raised in its place has a new id and is told by no event.
+ *  - 'moved': where NOTHING ENDED: the owner takes the solid off because the thing goes on: raised again by its owner in that tick to
+ *    stand longer or in another place (a block a lane ends at), or carried on by its owner with no solid, to be raised later or not at
+ *    all (a planted stone hauled out; a lying drum pushed, that rolls on). No ending is shown; the event is sent once all the same,
+ *    since the id left the list, and a barrier raised in its place, in that tick or later, has a new id and is told by no event.
  * The words ADD: 'spent', 'lowered' and 'shattered' are sent as before, and a reader that knows no 'sunk'
  * or 'moved' reads what it read of a word it did not know. Which word a call says is its owner's, on its
  * own line, a failing test first. To undo: the two words here; the callers that say them say none.

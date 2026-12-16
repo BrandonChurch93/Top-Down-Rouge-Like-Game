@@ -17,7 +17,7 @@
 // WHAT IS HELD HERE, under Node, with no page, on each window of the showcase, in the first land with the first
 // half of its levels cleared (so that open and locked levels both stand), by the arrows and by the D-pad:
 //   (1) wherever the ring comes to stand on a seal, that level is the view's level (`LandView.level`, the level
-//       the panel tells), and the ring comes to more seals than one;
+//       the panel tells), and the ring comes to more seals than one, to an open one and to a locked one;
 //   (2) the ring moved from a seal to a control that is no seal (START, Back): the level is still the level last
 //       in focus.
 //   AS IT STANDS (passes today and after the cure: "Tap and click pick as today"): a tap on a seal picks its
@@ -120,6 +120,8 @@ describe('the Land view: the level in focus is the level picked', () => {
           if (land.view().level !== level) apart.push(`${sealControl(level)} (${isOpenLevel(land.view(), level) ? 'open' : 'locked'})`);
         }
         expect(stood.size, 'the seals the ring came to stand on').toBeGreaterThan(1);
+        expect([...stood].some((n) => isOpenLevel(land.view(), n)), 'the ring stood on the seal of an open level').toBe(true);
+        expect([...stood].some((n) => !isOpenLevel(land.view(), n)), 'the ring stood on the seal of a locked level').toBe(true);
         expect([...new Set(apart)], 'the levels in focus that were not the level picked').toEqual([]);
       });
       it(`${window}, ${by}: (2) the ring moved off a seal keeps the level last in focus`, { timeout: TEST_MS }, () => {

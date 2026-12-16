@@ -14,7 +14,8 @@
 //  (2) after a Restart of that ride, and after a second, the first chest holds its roll (a chest was touched);
 //  (3) the same where no chest was touched in the first ride (the Restart asked before one fell);
 //  (4) the same after a Defeat, by Retry and the Loadout's Ride out;
-//  (5) the same after End the run, by Main and the map; and the Title that stands behind Main offers no Ride.
+//  (5) the same after End the run, by Main and the map; and, where Main offers the way back, the Title behind it
+//      offers no Ride: the windows that walked that Title are counted, and the last case asks more than none.
 // NOT HELD HERE: a run of a profile kept by a save (the page's store alone stands here); Resume.
 // No number of the game is typed: the teaching count is the data's setting, the second is the data's step rate.
 import { describe, expect, it } from 'vitest';
@@ -90,11 +91,15 @@ function restart(core: Core, at: string): void {
 function ownRoll(core: Core, at: string): void {
   const chest = firstChest(core, at);
   expect(chest.first, `${at}: no first run (exact-rules l.227, J21)`).toBe(false);
+  // Else the line below proves nothing: the roll of this chest is not the teaching count.
+  expect(chest.rolled, `${at}: the chest's own roll is not the teaching count ${TEACHING}`).not.toBe(TEACHING);
   expect(chest.count, `${at}: the first chest holds its own roll, not the teaching count ${TEACHING} (exact-rules l.49, D2)`).toBe(chest.rolled);
 }
 const TIMES = ['a Restart', 'a second Restart'];
 
 describe('the first chest of a later run holds its own roll, not the teaching count (O2194)', () => {
+  /** The windows on which the case of End the run walked the Title behind Main: counted by the last case. */
+  const walked: string[] = [];
   for (const window of WINDOWS) {
     it(`${window}: the first ride's first chest holds the teaching count; after a Restart, and a second, the first chest holds its roll`, () => {
       const core = firstRide(window, FIRST);
@@ -133,7 +138,7 @@ describe('the first chest of a later run holds its own roll, not the teaching co
       ownRoll(core, `${window}, after Retry`);
     }, RIDES_REAL_LOOP_MS);
 
-    it(`${window}: after End the run Main stands, the Title behind it offers no Ride, and a ride from the map is a later run: its first chest holds its roll`, () => {
+    it(`${window}: after End the run Main stands, the Title behind it offers no Ride where Main offers the way back, and a ride from the map is a later run: its first chest holds its roll`, () => {
       const core = firstRide(window, LATER);
       for (const id of ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) { expect(core.act(id), `${window}: ${id}`).toBe('input'); core.step(); }
       expect(core.screen().id, `${window}: End the run lands on Main (exact-rules l.113)`).toBe('main_menu');
@@ -141,10 +146,11 @@ describe('the first chest of a later run holds its own roll, not the teaching co
       // The way back to the Title, where Main offers one: no Ride of a first run stands there again.
       if (composed(core).controls.some((c) => c.id === 'back' && c.enabled)) {
         expect(core.act('back'), `${window}: Back`).toBe('screen');
-        expect(core.screen().id).toBe('title');
+        expect(core.screen().id, `${window}: Back on Main opens the Title`).toBe('title');
         expect(composed(core).controls.map((c) => c.id), `${window}: the Title of a profile that rode`).not.toContain(RIDE);
         expect(core.act(RIDE), `${window}: and its press is taken by nothing`).toBe('none');
         expect(core.act('menu.title.main_menu'), `${window}: the Title leads to Main`).toBe('screen');
+        walked.push(window);
       }
       for (const id of ['level_select', 'menu.map.enter', 'menu.land.start', RIDE_OUT]) expect(core.act(id), `${window}: ${id}`).toBe('screen');
       core.step();
@@ -152,4 +158,11 @@ describe('the first chest of a later run holds its own roll, not the teaching co
       ownRoll(core, `${window}, after End the run`);
     }, RIDES_REAL_LOOP_MS);
   }
+
+  // THE WALK IS COUNTED: the cases of End the run above ask the Title only where Main offers the way back; were it
+  // offered on no window, they would pass with the Title never asked. This case leans on the order as written (it
+  // stands last and reads what the cases above noted): ridden without them, under a filter of names, it is red.
+  it('the Title behind Main was walked on one window at least (read last, after the cases above: red where it is ridden without them)', () => {
+    expect(walked.length, 'the windows on which Main offered the way back and the Title was asked').toBeGreaterThan([].length);
+  }, RIDES_REAL_LOOP_MS);
 });

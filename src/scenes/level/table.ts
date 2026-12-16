@@ -33,8 +33,11 @@ export const STATIC_SHAPES = [
  * cue that is ring-shaped is laid with one of these (game-plan/LEAD-RULINGS.md l.377, LR290 (2)).
  */
 export const BROKEN_RING_SHAPES: readonly StaticShape[] = ['dash'];
-/** The shapes made for their numbers: an annulus by its inner share, a sector by its half angle and inner share. */
-export const DYNAMIC_SHAPES = ['annulus', 'sector'] as const;
+/**
+ * The shapes made for their numbers: an annulus by its inner share, a sector by its half angle and inner
+ * share; the two cut boxes (shapes.ts, cutBox; row O3598) by the slants of their near and far ends.
+ */
+export const DYNAMIC_SHAPES = ['annulus', 'sector', 'fadeCut', 'boxCut'] as const;
 export type StaticShape = (typeof STATIC_SHAPES)[number];
 export type DynamicShape = (typeof DYNAMIC_SHAPES)[number];
 export type ShapeName = StaticShape | DynamicShape;

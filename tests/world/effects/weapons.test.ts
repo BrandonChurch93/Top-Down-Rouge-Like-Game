@@ -155,6 +155,16 @@ describe('a shape the rules let go', () => {
     line.painter(item({ ...cut, id: 2 }), sink);
     expect(seen.map((s) => s.brightness)).toEqual([0.6, 1]);
   });
+  it('the player\'s slider dims a fading shape too: its painter reads the slider\'s share times what is left (row O4123; game-plan/GAME-PLAN-settings.md l.34)', () => {
+    // A reader under the whole, of this case alone (as `dim` of tests/world/effects/reach.test.ts l.39): under the reader of the whole, which the other cases of this file ride, the product and what is left are one number.
+    // PICK: the share of this reader is the test's own, a place the slider allows (game-plan/GAME-PLAN-settings.md l.34: 25 to 100, step 5); the plan names no share for a test. To undo: any other place of the slider under the whole.
+    const dim = (): EffectSettings => ({ blood: true, brightness: 0.5 });
+    const seen: Seen[] = [];
+    const line = shapeLines(spies(seen), dim, FACTS).find((l) => l.look === 'greatsword')!;
+    const gone = item({ ...cut, endAt: 19 }), sink = { now: 21, add: () => undefined, picture: () => undefined };
+    line.painter(gone, sink);
+    expect(seen[0]!.brightness).toBeCloseTo(dim().brightness * lightLeft(gone, sink), 12);
+  });
   it('the ball of iron and the arrow of wood are where the rules say and nowhere after', () => {
     expect(lay('spiked_flail', { shape: 'circle', endAt: 30 }, 31)).toEqual([]);
     expect(lay('longbow', { shape: 'capsule', x2: 2, endAt: 30 }, 31)).toEqual([]);

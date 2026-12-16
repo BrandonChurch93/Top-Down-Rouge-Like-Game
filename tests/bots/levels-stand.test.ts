@@ -105,6 +105,11 @@ describe("the locked ring's stand count in the levels' ride (row O1042)", () => 
     const half = LONG / 2;
     const moved = ridden((t) => (t >= BEFORE && t < BEFORE + half ? HERE : t >= BEFORE + half && t < BEFORE + LONG ? THERE : riding(t)), lockedAfter);
     expect(moved.stand).toEqual({ longest: half, long: 0, locked: TICKS - BEFORE });
+    // A slow walk out of the reach, every step of it inside the reach of the step before: the place of a stay is the place it began at, so he begins a new stay as he leaves its reach.
+    const pace = (2 * WITHIN_L) / 3;
+    const held = Math.floor(WITHIN_L / pace) + 1;
+    const walked = ridden((t) => (t >= BEFORE && t < BEFORE + LONG ? { x: pace * (t - BEFORE), y: 0 } : riding(t)), lockedAfter);
+    expect(walked.stand).toEqual({ longest: held, long: 0, locked: TICKS - BEFORE });
   }, LOOP_MS);
 
   it('counts no stay with no ring and with a ring that is not locked, and a ring that opens ends the stay', () => {

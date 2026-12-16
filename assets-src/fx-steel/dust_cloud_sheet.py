@@ -299,8 +299,7 @@ def main():
     sheet.save(path, optimize=True)
     size = os.path.getsize(path)
     if size > MOST_BYTES:
-        os.remove(path)
-        sys.exit(f'STOP: the sheet is {size} B, {MOST_BYTES} at the most; taken out again')
+        sys.exit(f'STOP: the sheet is {size} B, {MOST_BYTES} at the most; it stands at {path}, nothing is removed; it is not mailed and not committed')
     rec = {'line': LINE, 'row': 'O3531', 'what': "the Deathshead's dust cloud, a first take, a working look", 'head': a.head, 'theHeadLiesOver': a.over, 'theMainThatStandsNotUnderIt': a.stands, 'treeReadAt': a.read,
            'terms': {'SEEN': SEEN, 'LEAST': LEAST, 'NEAR': NEAR, 'FAR': FAR, 'CROP': CROP}, 'sheet': name, 'sheetBytes': size,
            'sheetMd5': hashlib.md5(open(path, 'rb').read()).hexdigest(), 'faults': faults,

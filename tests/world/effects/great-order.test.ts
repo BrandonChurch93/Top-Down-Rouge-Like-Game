@@ -8,11 +8,15 @@
 // begin (the stronger Bombardier's loop, src/sim/boss/bombardier.ts, startBarrel; card Bo4,
 // game-plan/ENEMIES-bosses.md l.409), on the role's fixture, as tests/scenes/level/stampede.test.ts reads a lane.
 //
-// THREE TESTS. The first says the bed is true. The second is an EXPECTED FAIL until the scene lists the item
-// (kit/REQUESTS.md, the effects' ask of FX 40 (b)): the day it does, it passes, vitest calls that a failure, and
-// `it.fails` is made `it`. The third is the order itself: it holds for every great_barrel the list holds, which is
-// none today (the second test alone says so); from that day on it bites. Its rule is shown to bite on lists made
-// by hand.
+// THE SCENE HANDS THE ITEM NOW (src/scenes/level/kegs.ts, the lead's row of Dec 5, 2026, 4:11 PM MT; model.ts, the
+// standing barrels) and lists it only where a painter answers for the look. The bed names one that lays nothing, as
+// the scene's own test of the item does (tests/scenes/level/great-barrel.test.ts), and takes it back after each case.
+// ROW O4125 (the keeper's, Dec 14, 2026): while this bed named no painter the second test was an expected fail that
+// could not turn, and the order ran over lists that held no barrel.
+//
+// FOUR TESTS. The first says the bed is true. The second: a list of the tell holds the standing barrel. The third is
+// the order itself, and it counts the barrels it read: over lists that hold none it falls. The fourth shows its rule
+// to bite on lists made by hand.
 //
 // PICKS of the order, each where the ruling says no more than "by its foot":
 //  - a body at the barrel's own height lies OVER it (as a solid at one height with a body lies under it,
@@ -22,12 +26,13 @@
 //    rider's item"), so the barrel, a thing of the bodies' pass, is listed before him: never over the knight.
 //  A body that winds up or strikes is laid over the pack by the scene's own pick; none stands in this bed, and the
 //  rule here names it not.
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
 import type { BombardierKit } from '../../../src/sim/boss/bombardier';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { GREAT_KIND } from '../../../src/world/effects/great';
+import { ANY, register, unregister } from '../../../src/world/index';
 import { roleFixture, until } from '../../sim/boss/role-helpers';
 import type { RoleFixture } from '../../sim/boss/role-helpers';
 
@@ -40,8 +45,19 @@ const RIDER = 'rider';
 
 const isBarrel = (it0: Listed): boolean => it0.kind === GREAT_KIND && it0.look === GREAT_BARREL;
 
+/**
+ * The scene lists the standing barrel only where a painter answers for the look (src/scenes/level/model.ts, the
+ * standing barrels: `lookFor(KEG_KIND, look, '')`). Under Node no pack is entered, so the game's own fit names none
+ * here. The bed names one that lays nothing: the list is read here and never painted. It is taken back after each case.
+ */
+function namePainter(): void {
+  register(GREAT_KIND, GREAT_BARREL, ANY, () => {});
+}
+afterEach(() => { unregister(GREAT_KIND, GREAT_BARREL, ANY); });
+
 /** Every list of the scene from the first tick of a Great Barrel's tell to the tick it bursts. */
 function listsOfABarrel(): { lists: (readonly DrawItem[])[]; began: boolean; burst: boolean } {
+  namePainter();
   // The stronger form: its loop alone holds the barrel (game-plan/ENEMIES-bosses.md l.134; bombardier.ts, loopOf).
   const f: F = roleFixture((frame) => bombardier(frame), 'Bombardier', true);
   const own = () => bombardierOwn(f.fight);
@@ -89,14 +105,19 @@ describe('the standing Great Barrel among the bodies', () => {
     }
   });
 
-  it.fails('the scene lists the standing barrel on a tick of the tell (EXPECTED FAIL until the scene hands the item: then `it`)', () => {
+  it('the scene lists the standing barrel on a tick of the tell', () => {
     const { lists } = listsOfABarrel();
     expect(lists.some((list) => list.some(isBarrel))).toBe(true);
   });
 
-  it('on every tick the scene lists it, the barrel lies among the bodies by its foot and under the rider', () => {
+  it('on every tick the scene lists it, the barrel lies among the bodies by its foot and under the rider, and the lists hold a barrel', () => {
     const { lists } = listsOfABarrel();
-    for (const list of lists) expect(barrelByItsFoot(list)).toBe(true);
+    let seen = 0;
+    for (const list of lists) {
+      expect(barrelByItsFoot(list)).toBe(true);
+      seen += list.filter(isBarrel).length;
+    }
+    expect(seen).toBeGreaterThan(0);
   });
 
   it('the rule bites: lists made by hand', () => {

@@ -10,12 +10,12 @@
 // names the tell alone for a shot, and this file goes.
 // No number of the game is typed: every share is the class's own by its name in the data.
 import { describe, expect, it } from 'vitest';
-import { attackCards } from '../../../src/data/index';
+import { attackCards, proseNumber } from '../../../src/data/index';
 import { sharedStatus } from '../../../src/sim/contract/index';
 import type { Enemy } from '../../../src/sim/contract/index';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { handOf } from '../../../src/sim/enemies/hands';
-import { bodyDef, bodyId, enemies, planNumber } from '../../../src/sim/enemies/index';
+import { bodyDef, bodyId, enemies } from '../../../src/sim/enemies/index';
 import { num } from '../../../src/sim/enemies/reads';
 import { makeBed } from './driver';
 import type { Bed } from './driver';
@@ -28,7 +28,7 @@ const BOLT = 'Single Bolt, Skirmisher';
 
 const shareOf = (bed: Bed, e: Enemy): number => enemies.pushShare!(bed.state, bed.ctx, e);
 /** The share of a push a regular of a class takes while it moves (BALANCE-build.md l.100, l.101). */
-const classShare = (e: Enemy): number => (e.hpClass === 'Heavy' ? planNumber('heavy_regular_push_share') : 1);
+const classShare = (e: Enemy): number => (e.hpClass === 'Heavy' ? proseNumber('heavy_regular_push_share') : 1);
 /** The cards of the behaviours l.36 names: no ground mark for a regular, the wind-up is the warning. */
 const named = (): string[] => attackCards.cards.filter((c) => c.set === SET && c.groundMark.regularNone).map((c) => c.card);
 

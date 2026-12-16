@@ -232,7 +232,8 @@ describe('the ice ring', () => {
         const it = ice(last, into);
         for (const l of paint(lay(it, 400 + into))) {
           const foot = footOf(l);
-          expect(foot).toBeGreaterThanOrEqual(0);
+          // NEVER BEHIND THE KNIGHT (row O4132): the foot read along the chord's own way out (its upper side's way, `rot` less a quarter turn); `footOf` is a length and is never under nought
+          expect(Math.cos(l.rot - Math.PI / 2) * (l.x - AT.x) + Math.sin(l.rot - Math.PI / 2) * (l.y - AT.y), `${last} step ${into}: the foot along its way out`).toBeGreaterThanOrEqual(-1e-9);
           expect(foot + ICE.bodyTop * l.sy, `${last} step ${into}: the body's top`).toBeGreaterThanOrEqual(it.size! - 1e-6);
           expect(foot + ICE.bodyFoot * l.sy, `${last} step ${into}: the body's foot`).toBeLessThanOrEqual(it.size2! + 1e-6);
           // and no chord is higher than the pick: the shard tips past the outer edge are the picture's own, not a stretch
@@ -295,7 +296,7 @@ describe('the ice ring', () => {
     }
   });
 
-  it('the glint is light laid over the paint, chord for chord, at the side\'s own length: the halves of two feathered ends add up to one light along the ring', () => {
+  it('the glint is light laid over the paint, chord for chord, at the side\'s own length, or at the shortest a chord is laid where the side is shorter (`squeeze.from`): the halves of two feathered ends add up to one light along the ring', () => {
     for (const into of [0, 12, SPAN - 1]) {
       const got = lay(ice(LASTS[0]!, into), 400 + into);
       const p = paint(got), g = light(got);
@@ -309,6 +310,11 @@ describe('the ice ring', () => {
         expect(l.alpha).toBeCloseTo((alone[i]!.alpha / ICE.body) * ICE.glow * FLARE.share, 9);
         expect(Math.abs(l.sx)).toBeLessThanOrEqual(Math.abs(under.sx) + 1e-9);
       });
+      // AT THE SIDE'S OWN LENGTH (row O4132): between the half-strength points of its two feathered ends a light is as long as its side of the ring's own polygon at the foot, so that two ends add up to one light on the joint; where the side is shorter it is held at the shortest a chord is laid (maelstrom.ts, ICE.squeeze.from)
+      for (const group of byCount(g)) {
+        const side = 2 * footOf(group[0]!) * Math.tan(Math.PI / group.length);
+        for (const l of group) expect(Math.abs(l.sx), `step ${into}, a light of ${group.length}`).toBeCloseTo(Math.max(side / (1 - ICE.feather), OWN * ICE.squeeze.from), 9);
+      }
     }
   });
 

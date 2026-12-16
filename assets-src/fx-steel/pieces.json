@@ -65,6 +65,35 @@
           "origin": "root"
         }
       ]
+    },
+    "t1_puff.png": {
+      "glow": false,
+      "pieces": [
+        {
+          "name": "puff-1",
+          "origin": "mass"
+        },
+        {
+          "name": "puff-2",
+          "origin": "mass"
+        },
+        {
+          "name": "puff-3",
+          "origin": "mass"
+        },
+        {
+          "name": "puff-4",
+          "origin": "mass"
+        },
+        {
+          "name": "puff-5",
+          "origin": "mass"
+        },
+        {
+          "name": "puff-6",
+          "origin": "mass"
+        }
+      ]
     }
   }
 }

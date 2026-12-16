@@ -9,7 +9,7 @@ What it does, and nothing else (the same cut as assets-src/fx-quarrel/cut.py):
   2. pieces/knife.png: that box with MARGIN clear pixels round it, the tool's own colours and alpha, pixel for
      pixel (alpha at or under SEEN is set clear; nothing is repainted, scaled or turned);
   3. MEASURES the knife's length (the box of alpha over HALF, pommel to point) and writes it into the part as the
-     pixels that stand for `shot_body_max_len_L` (game-plan/BALANCE-feel.md l.202: "a painted missile is at most
+     pixels that stand for `shot_body_max_len_L` (game-plan/BALANCE-feel.md l.203: "a painted missile is at most
      `shot_body_max_len_L` long"; PICK K1: the knife takes the whole of it, as the quarrel does), with its
      breadths at the pommel, the grip and the blade into pieces/index.json.
 
