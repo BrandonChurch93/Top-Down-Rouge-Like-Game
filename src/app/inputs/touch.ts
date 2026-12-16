@@ -5,6 +5,7 @@
 import { proseNumber, settingNumber, settingWord } from '../../data/index';
 import { touchStickRadiusPt } from '../open';
 import { STEER_GRID } from '../../sim/contract/index';
+import { flagWords } from '../../ui/settings-rows';
 
 const PCT = 100; // per cent: a unit
 
@@ -205,4 +206,115 @@ export class TouchStick {
  */
 export function playerStick(setting: ReadSetting): TouchStick {
   return new TouchStick(1, setting);
+}
+
+/** The name of the setting of the second thumb (kit/addenda/064, rule 6): a flag. */
+export const SECOND_THUMB = 'touch_second_thumb_facing';
+
+type Place = { x: number; y: number };
+/**
+ * A touch that is down on the field and neither rides nor aims. `landed`: where it came down; `low`: it came
+ * down in the low part of the window; `trail`: where it went since it landed, while no step has settled it
+ * (null after that step); `passed`: it was passed over and is ignored until it lifts.
+ */
+interface Laid { id: number; x: number; y: number; landed: Place; low: boolean; trail: Place[] | null; passed: boolean }
+
+/**
+ * THE THUMBS (kit/addenda/064-on-touch-a-second-thumb-aims-the-forward-weapons.md; the lead's pr482 of Dec 16,
+ * 2026, 11:36 AM MT; tests/app/second-thumb.test.ts). The page tells every touch that lands on the ride, on the
+ * field and on no button, its moves and its lift, and each step of the game. At the step the touches landed
+ * since the step before are settled: one may ride (the stick, as it was), one may aim.
+ * WHO CAN RIDE (pr482 (1); BALANCE-feel.md l.270): only a touch that lands in the low part of the window, and
+ * only while no thumb rides. Of those landed in one step the left one rides (rule 4: "If two land in the same
+ * step of the game, the left one rides"); a touch that rests never comes to ride (l.279).
+ * WHO AIMS (rule 3; pr482 (2)): while a thumb rides and none aims, the touch laid first of those down on the
+ * field that were not passed over. One that landed in this step is anchored where it landed (rule 2); one laid
+ * before, where it lies at this step. It stays the aim thumb until it lifts, also when the riding thumb is up
+ * (pr482 (3)), and never rides. The others down at that step are passed over, as a third finger is.
+ * PICK (the addendum words no third finger that rests when the aim thumb lifts; l.279 of the stick, by
+ * likeness): a touch passed over does not aim later; a new touch does. To undo: clear `passed` where the aim
+ * thumb lifts.
+ * PICK (rule 4: "Any grace beyond this, for two thumbs that land a few steps apart, is the team's pick"): none.
+ * "One step" is the time between two tellings of `step`. To undo: settle the riding thumb some steps late.
+ * OFF (rule 6): the first touch to land in the low part while no thumb rides is the stick, as it was; no touch
+ * aims; every other is ignored.
+ * The stick's own names for a screen that stands over the ride (`waits`, `slid`, `lifted`, `turns`, `anew`) are
+ * the page's to call on `stick`, as they were.
+ */
+export class Thumbs {
+  /** The stick of the riding thumb. */
+  readonly stick: TouchStick;
+  private laid: Laid[] = [];
+  private aimer: { id: number; anchor: Place; dir: Place | null } | null = null;
+  /** `reachPx`, `read`: as the stick's. `read` is asked the flag of the second thumb too, at each step. */
+  constructor(reachPx: number, private readonly read: ReadSetting) { this.stick = new TouchStick(reachPx, read); }
+  /** The radius of the player's size of the stick, for both thumbs (rule 5: "Its dead zone and its size are those of the touch control"). */
+  fit(pxPerPt: number): void { this.stick.fit(pxPerPt); }
+  /** A touch landed on the ride, on the field and on no button, in a window of this height. */
+  lands(id: number, x: number, y: number, heightPx: number): void {
+    this.laid.push({ id, x, y, landed: { x, y }, low: y >= stickZoneTop(heightPx), trail: [], passed: false });
+  }
+  moves(id: number, x: number, y: number): void {
+    if (this.stick.pointer === id) { this.stick.move(x, y); return; }
+    if (this.aimer !== null && this.aimer.id === id) { this.tell(x, y); return; }
+    const touch = this.laid.find((t) => t.id === id);
+    if (touch === undefined) return;
+    touch.x = x;
+    touch.y = y;
+    touch.trail?.push({ x, y });
+  }
+  lifts(id: number): void {
+    if (this.stick.pointer === id) { this.stick.end(); return; }
+    if (this.aimer !== null && this.aimer.id === id) { this.aimer = null; return; }
+    this.laid = this.laid.filter((t) => t.id !== id);
+  }
+  /**
+   * The aim thumb is here now. Inside its dead zone it tells nothing new: none before it left the zone, the
+   * last direction after (rule 5). The measure is the stick's radius and the stick's dead zone; the
+   * sensitivity is not in it ("an aim has a direction and no strength").
+   */
+  private tell(x: number, y: number): void {
+    if (this.aimer === null) return;
+    const dx = x - this.aimer.anchor.x, dy = y - this.aimer.anchor.y;
+    const far = Math.sqrt(dx * dx + dy * dy);
+    if (far / this.stick.reach() < Number(this.read(DEAD_ZONE)) || !(far > 0)) return;
+    this.aimer.dir = { x: dx / far, y: dy / far };
+  }
+  /** One step of the game. `restAt`: the place of the fixed stick, as `TouchStick.begin` takes it. */
+  step(restAt: Place): void {
+    const on = String(this.read(SECOND_THUMB)) === flagWords()[0];
+    if (!on) this.aimer = null;
+    if (this.stick.pointer === null) {
+      const can = this.laid.filter((t) => t.trail !== null && t.low);
+      const rider = can.length === 0 ? null : on ? can.reduce((left, t) => (t.landed.x < left.landed.x ? t : left)) : can[0]!;
+      if (rider !== null) {
+        this.laid = this.laid.filter((t) => t !== rider);
+        this.stick.begin(rider.id, rider.landed.x, rider.landed.y, restAt);
+        for (const p of rider.trail ?? []) this.stick.move(p.x, p.y);
+      }
+    }
+    if (on && this.stick.pointer !== null && this.aimer === null) {
+      const first = this.laid.find((t) => !t.passed);
+      if (first !== undefined) {
+        this.laid = this.laid.filter((t) => t !== first);
+        this.aimer = { id: first.id, anchor: first.trail !== null ? { ...first.landed } : { x: first.x, y: first.y }, dir: null };
+        for (const p of first.trail ?? []) this.tell(p.x, p.y);
+      }
+    }
+    // A touch waits to aim only while the setting is on, no thumb rides and none aims; else it is passed over.
+    const waits = on && this.stick.pointer === null && this.aimer === null;
+    for (const t of this.laid) {
+      t.trail = null;
+      if (!waits) t.passed = true;
+    }
+  }
+  /** The touch that rides, the touch that aims; null where none does. */
+  rides(): number | null { return this.stick.pointer; }
+  aims(): number | null { return this.aimer === null ? null : this.aimer.id; }
+  /** The riding thumb's steer: the stick's. */
+  steer(): { x: number; y: number } { return this.stick.steer(); }
+  /** What the aim thumb tells (rule 2): a direction of length 1, y down the screen; null while it tells nothing. */
+  aim(): { x: number; y: number } | null { return this.aimer === null || this.aimer.dir === null ? null : { ...this.aimer.dir }; }
+  /** Where the aim thumb is anchored, in the px the finger is told in; null with none. For the drawn ring (rule 7) and for the tests. */
+  aimMiddle(): { x: number; y: number } | null { return this.aimer === null ? null : { ...this.aimer.anchor }; }
 }
