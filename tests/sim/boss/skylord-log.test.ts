@@ -28,7 +28,7 @@ const landsWith = (ending: string) => Object.keys(bossCards)
 const LONG = landsWith(ENDING);
 const ROLLING = landsWith('.roll_len_L');
 const PLAIN = Object.keys(bossCards).map((code) => Number(code.replace('LA', ''))).filter((land) => !LONG.includes(land) && !ROLLING.includes(land));
-const NAME = (bossCards[`LA${LONG[0]!}`] ?? []).find((c) => c.role === 'Skylord')!.settings.find((s) => s.endsWith(ENDING))!;
+const NAME = (bossCards[`LA${LONG[0]!}`] ?? []).find((c) => c.role === 'Skylord')?.settings.find((s) => s.endsWith(ENDING)) ?? ''; // no such land: an empty name, so the first case falls at its own ask and not the file at its load
 
 const fixture = (land: number): F => {
   const f = roleFixture(skylord, 'Skylord', false, land);
