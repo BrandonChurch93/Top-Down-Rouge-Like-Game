@@ -1,7 +1,7 @@
 // The pictures held in a ride and outside one (KIT 7: `hold` on the register's rows, "run" or "menus"; the check
 // tests/doorways/picture-memory-check.mjs, M12.8: "after a ride is entered no texture of a menus-only sheet may be
 // held", and they are held again after the ride is left; the first screens agent's seam of Dec 3, 2026, 1:24 PM
-// MT: the painter gives `hold(word)`). The register and the pictures of this file are made up; no number of the game.
+// MT: the painter gives `hold(word)`). The register and the pictures of this file are made up, but in the two cases that read the committed register; no number of the game.
 import './fit/limit-files';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -47,6 +47,8 @@ describe('which pictures are held (heldIn)', () => {
 
   it('RED CONTROL: with no row of hold menus a ride lets nothing go', () => {
     const { register } = readRegister({ ...RAW, parts: Object.fromEntries(Object.entries(RAW.parts).map(([name, part]) => [name, { ...part, hold: RUN }])) });
+    // The reading gave a row: its pictures are more than none.
+    expect(addressesOf(register).length).toBeGreaterThan(0);
     expect(heldIn(register, RUN)).toEqual(addressesOf(register));
   });
 
@@ -57,9 +59,17 @@ describe('which pictures are held (heldIn)', () => {
     const held = heldIn(COMMITTED, RUN);
     const words = Object.values(raw.parts ?? {}).filter((part) => part.hold !== undefined).length;
     console.log(`hold: the committed register has ${Object.keys(raw.parts ?? {}).length} rows, ${words} with a word; ${all.length} pictures, ${all.length - held.length} let go in a ride`);
+    // The tree holds a pack: with none the committed register is that of no kit and every line below holds on nothing.
+    expect(all.length).toBeGreaterThan(0);
+    // The pictures each row is drawn by, read from src's own list over a register of that one row: its file, and its rim and grown shape, or else its well's shape.
+    const drawn = Object.entries(COMMITTED.parts).map(([name, part]) => ({ part, by: addressesOf({ ...COMMITTED, parts: { [name]: part } }) }));
+    // The rows that read a picture, by every picture they are drawn by.
+    const readers = (address: string) => drawn.filter((row) => row.by.includes(address)).map((row) => row.part);
     // A row a ride lets go has one of the two words (`menus`, and since Dec 4, 2026 `over`: tests/ui/paint-over.test.ts); every other row's picture stays.
-    for (const part of Object.values(COMMITTED.parts)) if (part.hold === undefined || part.hold === RUN) expect(held).toContain(addressOf(part.file));
-    for (const address of all.filter((one) => !held.includes(one))) expect(Object.values(COMMITTED.parts).filter((part) => addressOf(part.file) === address || (part.well_mask !== undefined && addressOf(part.well_mask) === address)).every((part) => part.hold !== undefined && part.hold !== RUN), address).toBe(true);
+    for (const row of drawn) if (row.part.hold === undefined || row.part.hold === RUN) for (const address of row.by) expect(held, row.part.file).toContain(address);
+    // Each picture let go has a reader, so the line below asks its word of a row.
+    for (const address of all.filter((one) => !held.includes(one))) expect(readers(address).length, address).toBeGreaterThan(0);
+    for (const address of all.filter((one) => !held.includes(one))) expect(readers(address).every((part) => part.hold !== undefined && part.hold !== RUN), address).toBe(true);
     if (words === 0) expect(held).toEqual(all);
   });
 });
@@ -177,7 +187,7 @@ describe('the kit lets the menus\' pictures go in a ride and loads them again af
     painter.show(composed, null, null);
     expect(kinds()).toEqual(['sprite in_menus_too', 'sprite in_run']);
 
-    // RED CONTROL: a painter that is destroyed watches no more; the kit lets go without it.
+    // RED CONTROL: with the painter destroyed the kit lets go all the same: as many pictures as the typed list, and the first of them has no texture.
     painter.destroy();
     seen.length = 0;
     await kit.hold!(RUN);
@@ -273,6 +283,8 @@ describe('the kit lets the menus\' pictures go in a ride and loads them again af
       const stays = new Set(heldIn(COMMITTED, RUN));
       const goes = addressesOf(COMMITTED).filter((address) => !stays.has(address));
       const sizes = goes.map((address) => resolve('public', address)).filter((path) => existsSync(path)).map((path) => statSync(path).size);
+      // A ride lets a picture go: on a register that bears no word of hold the line below holds on nothing.
+      expect(goes.length).toBeGreaterThan(0);
       expect(sizes.length).toBe(goes.length);
       console.log(`paint-hold: the committed register lets ${goes.length} of its ${addressesOf(COMMITTED).length} pictures go in a ride; their packed bytes, kept so that the menus come back with no network: ${sizes.reduce((a, b) => a + b, 0)}`);
     });
