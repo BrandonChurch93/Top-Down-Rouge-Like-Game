@@ -17,8 +17,8 @@
 //   the live phase before the same footprint may host another instance (any intersection of shapes counts
 //   as the same site)"; game-plan/ENEMIES-elites.md l.143, the glyph: "obeying `LandRule.SiteRest` 1.50 s").
 //   The rest is read from the data by its name.
-//   D6: the kiter's ride of the sixth level shows a snag laid on the site of the Witch's glyph sooner than
-//   the rest after the glyph's end; carried there as an expected fail.
+//   D6: the kiter's ride of the sixth level showed a snag laid on the site of the Witch's glyph sooner than
+//   the rest after the glyph's end; it was carried there as an expected fail, and is a plain test today.
 // - D3, NO SLOWING PATCH IS LAID OVER ANOTHER (ENEMIES-behaviours.md l.519: "Newly placed rule effects may
 //   not overlap another pending or live rule footprint, or obscure another mark"; ENEMIES-elites.md l.143,
 //   the glyph: "obeying `LandRule.SiteRest` 1.50 s, no overlap ... 1.16 L to a solid or another patch").
@@ -46,6 +46,9 @@
 // TO FLIP ONE (the owner of the cure, in the sha of the cure): take the difference's entry out of the level
 // file's `carried`, or write `it` for its `it.fails` and take EXPECTED FAIL and its bracket off the title;
 // and take its row out of tests/tools/skips.list.ts. Until then vitest reds the expected fail that passes.
+// TODAY (read Dec 13, 2026; the keeper's row O3632): no file of this folder writes an `it.fails` and none
+// hands landLevel a `carried`: each of D1 to D6 is flipped, and every clause here is a plain test. The words
+// above and the making below stand for a difference a later ride may find.
 // No number of the game is typed.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -56,7 +59,7 @@ import { eliteAttackNumber } from '../../../src/data/index';
 import { NO_TICK, ticksOf } from '../../../src/sim/index';
 import { SEED, landRide, levelAt } from './ride';
 import type { LandRide, LandRider, SeenHazard } from './ride';
-import { burstFaults, goldMinutes, goldSlotKept, lastWaveOf, lessonCompany, minuteOf, offTheRow, ordinaryOf, runnerTimes, runnersAtOnce, slotsUnsent, strangersOf } from './waves';
+import { burstFaults, goldMinutes, goldSlotKept, lastWaveOf, lessonCompany, minuteOf, offTheRow, ordinaryOf, runnerTimes, runnersAtOnce, runnersOwed, slotsUnsent, strangersOf } from './waves';
 
 const NONE = 0;
 const ONE = 1;
@@ -82,7 +85,7 @@ const meet = (a: Patch, b: Patch): boolean => Math.hypot(a.shape.x - b.shape.x, 
 const pairOf = (a: Patch, b: Patch): string =>
   `${b.attack} of ${String(b.makerBody)} (${String(b.makerForm)}) laid on tick ${b.tick} over ${a.attack} of ${String(a.makerBody)} (${String(a.makerForm)}) laid on tick ${a.tick}, live to tick ${a.endAt}`;
 
-/** The differences of the plan and the game this land's rides found that stand uncured, by their codes in work/reports/land-2.md. */
+/** The differences of the plan and the game this land's rides found that a clause of this file may carry, by their codes in work/reports/land-2.md (none is carried today). */
 export type Difference = 'D1' | 'D2' | 'D3' | 'D4' | 'D6';
 
 /** Each difference's lines of the plan (files under game-plan/) and the owner of the folder its cure is made in. */
@@ -134,15 +137,41 @@ export function rideOf(place: number, rider: LandRider = 'fighter', seed: number
   return ride;
 }
 
+/** The first words of the title of a clause of the level's end on a ride that may run to the cap (`ends` false). */
+export const WHERE_IT_ENDS = 'where the ride ends before the cap: ';
+
+/**
+ * The body of the test of a clause of the level's end. Of a rider who ends his level (`ends`) the clause is
+ * asked, always: a ride of his that ran to the cap is red by it. Of a rider who may not, the clause is asked
+ * whole where his ride did end before the cap, and nothing is asked where it ran to the cap (`unasked` then
+ * says so on the test's own line): the mark hides no clause on the day a ride so marked ends again, and no
+ * ride flaps at the cap's edge.
+ * PICK (the lead's el172 of Dec 13, 2026, 2:20 AM MT, (3) and (4): "A form that still asks the three clauses
+ * wherever a ride so marked does end, and asks nothing where it ran to the cap, drops no check and cannot
+ * flap at the caps edge"; the cap is the bed's own, ride.ts: "a bound, not a figure of a rule", and the
+ * rider who turns from every body is the bed's own too, so no line of the plan is of his end before it):
+ * until this head a ride marked `ends` false was asked none of the three, ended or not. To undo:
+ * `if (ends) it(holds, held, BED_MS)` for the body of `ended` in landLevel, and this function, its title's
+ * words and its test (ends-form.test.ts) go.
+ */
+export function endHeld(ends: boolean, capped: () => boolean, held: () => void, unasked: () => void): () => void {
+  return () => {
+    if (ends || !capped()) held();
+    else unasked();
+  };
+}
+
 /**
  * The tests of a ride of one level of the data's second land, by its place in the land's list.
  * `carried`: the differences of the land's rule (D3, D4, D6) this level's ride shows today, each with the
  * level file's own `it.fails` that carries it until its owner's cure. `rider`: the bed's fighter, or the
  * bed's kiter (ride.ts) for the ride that draws what a body keeps for a rider at a distance; the clauses are
- * the same for both. `ends`: false for a ride of the kiter that is MEASURED not to end its level before the
- * cap (he turns from every body, so on some levels he kills too little): the three clauses of the level's
- * end are then not made, and the bed's guards and the land's rule are held on the ride to the cap. The
- * level's end is held on the fighter's ride of every level, always.
+ * the same for both. `ends`: false for a ride of the kiter that is MEASURED to run to the cap or to end
+ * its level at the cap's edge (he turns from every body, so on some levels he kills too little): the three
+ * clauses of the level's end are then asked whole where the ride did end before the cap and ask nothing
+ * where it ran to the cap (`endHeld`; each such clause says so in its title, and the ride's own line says
+ * which of the two was ridden), and the bed's guards and the land's rule are held on the ride either way.
+ * The level's end is held on the fighter's ride of every level, always.
  * `ends`: COUNTED for a ride of the kiter that is one of many seeds of one level, of which some end the level
  * before the cap and some do not (the lead's rulings en80 and en82 of Dec 11 and 12, 2026: "of any one ride on
  * the eight seeds no less than all 16 of main's shown", "the Clear counted ... over the bed"): the three
@@ -150,20 +179,20 @@ export function rideOf(place: number, rider: LandRider = 'fighter', seed: number
  * ride to the cap, which says so; the level's file counts the Clears over its seeds and holds their floor.
  * `seed`: the ride's seed where the level's file rides more than the bed's first; the title then names it,
  * and the floor of the site's rest (that the ride lays a slowing patch at all) is the file's, over its seeds.
+ * AT THE LAYING-IN OF MAIN (Dec 15, 2026; the lead's lb305). Main made no clause of the level's end for a ride
+ * marked false (the lead's en82 (3)); this name asks them where such a ride ends before the cap (the lead's
+ * el172 (3) and (4), `endHeld`). The later ruling stands for both words: false and COUNTED ask alike, by the one
+ * form; COUNTED says besides that the level's file counts the Clears over its seeds. To undo: for the body of
+ * `ended`, `if (ends === true) it(holds, held, BED_MS)` and the form of `endHeld` for COUNTED alone.
  */
 export function landLevel(place: number, carried: Carried = {}, rider: LandRider = 'fighter', ends: boolean | typeof COUNTED = true, seed?: number): void {
   const level = levelAt(place);
   /** The level's ride, ridden once before its clauses. */
   let ride: LandRide;
-  /** A clause of the level's end: asked of a rider who ends the level, and of no other (`ends`). */
+  /** A clause of the level's end: asked always of a rider who ends the level; of one who may not (`ends` false or COUNTED), where his ride ended (`endHeld`). */
   const ended = (holds: string, held: () => void): void => {
-    if (ends === true) it(holds, held, BED_MS);
-    else if (ends === COUNTED) {
-      it(`where the ride ends before the cap: ${holds}`, () => {
-        if (ride.run.capped) console.log(`  ${level.id}${seed === undefined ? '' : `, seed ${seed}`}: ridden to the cap of ${ride.cap} steps with no end: this clause of the level's end asks nothing of the ride`);
-        else held();
-      }, BED_MS);
-    }
+    const unasked = (): void => console.log(`  ${level.id}${seed === undefined ? '' : `, seed ${seed}`}: the ${rider}'s ride ran to its cap of ${ride.cap} steps, so nothing is asked of it by: ${holds}`);
+    it(ends === true ? holds : `${WHERE_IT_ENDS}${holds}`, endHeld(ends === true, () => ride.run.capped, held, unasked), BED_MS);
   };
   /** The test of a clause of the land's rule: the level file's expected fail where its ride shows the difference, else a plain test. */
   const clause = (d: keyof typeof HOLDS, held: () => void): void => {
@@ -172,7 +201,7 @@ export function landLevel(place: number, carried: Carried = {}, rider: LandRider
     else carry(held);
   };
 
-  const how = ends === COUNTED ? 'the level to its end or to the cap, its Clear counted over the seeds,' : ends ? 'the whole level' : 'the level to the cap, not to its end,';
+  const how = ends === COUNTED ? 'the level to its end or to the cap, its Clear counted over the seeds,' : ends ? 'the whole level' : 'the level to its end or to the cap,';
   describe(`the ${rider}'s ride of ${level.id}${seed === undefined ? '' : `, seed ${seed}`}: ${how} on the real modules, kept alive, a view of 1`, () => {
     beforeAll(() => {
       ride = rideOf(place, rider, seed);
@@ -220,7 +249,7 @@ export function landLevel(place: number, carried: Carried = {}, rider: LandRider
     it('the gold runner keeps its place (ENEMIES-behaviours.md l.488, l.500, l.648, l.661; BALANCE.md l.328, l.330): none before the level that first meets it, each in the order of the level\'s times and not before its own, one at a time, alone with the companion in its lesson\'s beat, the slot its event takes sends no body while it stands, and each burst and its rest are the tier\'s', () => {
       const w = { level, seen: ride.seen };
       const runners = ride.seen.runners;
-      console.log(`  ${level.id}: ${runners.length} gold runners, on the wave's ticks ${runners.map((r) => r.wave).join(', ') || 'none'}; ${runners.reduce((n, r) => n + r.bursts.length, NONE)} bursts seen; a runner stood in the minutes ${goldMinutes(w).join(', ') || 'none'} of a gold event's slot`);
+      console.log(`  ${level.id}: ${runners.length} gold runners, on the wave's ticks ${runners.map((r) => r.wave).join(', ') || 'none'}; ${runners.reduce((n, r) => n + r.bursts.length, NONE)} bursts seen; a runner stood in the minutes ${goldMinutes(w).join(', ') || 'none'} of a gold event's slot; the floor of the runners asks ${runnersOwed(w)}`);
       expect(runnerTimes(w)).toEqual([]);
       expect(runnersAtOnce(w)).toEqual([]);
       expect(lessonCompany(w)).toEqual([]);

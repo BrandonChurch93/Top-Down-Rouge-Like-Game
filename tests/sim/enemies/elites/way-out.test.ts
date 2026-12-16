@@ -4,10 +4,18 @@
 // rider's answer is the bed's (`bed.out`): the tests say what the hand asks, when, and what it does with a no.
 // That every shape that hurts was asked before it was laid is read on every tick of every ride of this folder
 // (./bed.ts `wayHolds`). Every place and time below is made of the cards' own numbers, by their keys.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import { beatsOf, half, makeEliteBed, NEVER, PLAYS, runOut, start } from './bed';
 import type { Ask, EliteBed, Seen } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 type N = (key: string) => number;
 const eliteOf = (heading: string): string => heading.slice(heading.indexOf(',') + 1).trim();

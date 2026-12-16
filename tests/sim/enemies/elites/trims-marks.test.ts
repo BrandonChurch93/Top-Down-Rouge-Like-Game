@@ -4,7 +4,7 @@
 // card, and a veteran's card holds it), a veteran lays it with the trim's own times and it hurts where the
 // line says and not beside, and below the level the data names the same ride lays the card's own marks alone.
 // Every place and time below is made of the card's and the trim's own numbers, read by their keys.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { eliteTrimClass, eliteTrimNumber, eliteTrimOfCard } from '../../../../src/data/index';
 import { addHazard, HAZARD_CLIPS, wholeOf } from '../../../../src/sim/contract/index';
 import type { AnyShape, Vec } from '../../../../src/sim/contract/index';
@@ -14,6 +14,14 @@ import { restSite } from '../../../../src/sim/enemies/landrule';
 import { shapeTouchesRider } from '../../../../src/sim/rider/geometry';
 import { half, loopBound, makeEliteBed, NEVER, polar, runOut, start } from './bed';
 import type { EliteBed, Seen } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 type N = (key: string) => number;
 type Mark = Seen['laid'][number];

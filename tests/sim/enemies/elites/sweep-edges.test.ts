@@ -871,16 +871,24 @@
 // eight (the one first read as not ended: on its second run), and the probe's 832 plays, all equal, took
 // 483,666 ms and so overran the probe's own limit of 240,000 ms.
 // Every length and time is the card's own, read by its key.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { catalogue, eliteTrimMeasures, proseNumber, rosterChild } from '../../../../src/data/index';
 import type { SettingName } from '../../../../src/data/index';
-import { addHazard, enemyById } from '../../../../src/sim/contract/index';
+import { addHazard, enemyById, markFamilyOf } from '../../../../src/sim/contract/index';
 import type { Barrier, BossFight, DataId, Enemy, EnemyHit, Hazard, Solid, Vec } from '../../../../src/sim/contract/index';
 import { births, eliteBand, eliteCards, eliteGait, eliteHas, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Card, Lock, Look } from '../../../../src/sim/enemies/elites/index';
 import { rect } from '../../../../src/sim/enemies/elites/cards';
 import { beatsOf, half, loopBound, makeEliteBed, NEVER, PLAYS, runOut, start, stepWhile } from './bed';
 import type { EliteBed } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 /** A test of this file reads the data's views through a bed: the rule's least for one that reads a carried file. */
 const LIMIT_MS = 60_000;
@@ -1499,7 +1507,8 @@ describe('the third sweep: edges', () => {
   }, LIMIT_MS);
 
   it('a rider who stands on two of the Judicator\'s axes at once is marched at down one, the same each time (l.507)', () => {
-    // PICK OF THE SRC, marked here (l.507 names "one of the four terrace cardinal axes" and none for a rider
+    // The src's reading, marked PICK at the March's `when` in ./cards.ts (l.507 names "one of the four
+    // terrace cardinal axes" and none for a rider
     // within the width of two, which he is only on a diagonal of the boots, between the least range and the
     // axis's width times the root of two): the axis he is farther down; level on two, the one that comes
     // first going round from the ground's +x through +y. To undo: `when` of the March, ./cards.ts.
@@ -2191,8 +2200,10 @@ describe('the seventh sweep: the pace a body bears while the hand moves it (CONT
 
 describe('the seventh sweep: the bag\'s list of landed groups at a next cast ("The groups of casts whose marks are all gone are forgotten", play.ts `tend`)', () => {
   it('the Witch\'s crossed bolts, cast twice at a rider they strike: the list names the cast in hand alone, on every tick of both', () => {
-    // WORKING PICK of the test, as the sixth sweep's (the plan names no such list): the list is what its
-    // readers take it for, and a group of a cast whose marks are gone is no longer in it.
+    // PICK (a working one of the test, as the sixth sweep's, work/reports/elites_builder.md, ELITES 90; the
+    // plan names no such list): the list is what its
+    // readers take it for, and a group of a cast whose marks are gone is no longer in it. To undo, if the
+    // lead rules that the list keeps a cast whose marks are gone: this describe.
     const heading = 'Crossed Hex-Wands, Elder Briar Witch';
     const n = num(heading);
     const bed = makeEliteBed(eliteOf(heading), true);
@@ -3176,7 +3187,8 @@ describe('the twentieth sweep: a count that ends on the first tick of a hold (EN
 describe('the twentieth sweep: the rest of a glyph\'s site when its Witch leaves at a warning (ENEMIES-elites.md l.19, l.143; ENEMIES-behaviours.md l.523)', () => {
   // The hand's own words (play.ts): "the patches that slow and hurt nobody (a snag, the Hex-Cross Root Glyph)
   // go with their elite too", and of the module's mark of a site at rest, "it does not go with the body".
-  // WORKING PICK of the test (no line of the plan says what a site rests after an effect that was cancelled):
+  // PICK (a working one of the test; no line of the plan says what a site rests after an effect that was
+  // cancelled):
   // the mark stands as it stood, to the end it had. To undo, if the lead rules that the rest goes with the
   // glyph or runs from the cancelling tick: the last two clauses.
   const warning = (): BossFight => ({ fight: 0, last: false, card: 'A fight of the test', enemyId: -1, stage: 'warning', warningUntil: NEVER, ring: null, open: false, openUntil: 0, own: {} });
@@ -5682,7 +5694,7 @@ describe('the forty-ninth sweep: the Solar Standard with another body\'s mark on
     const far = off(n('reach_L'));
     if (foreign) addHazard(bed.state, { ownerId: NEVER, owner: 'enemies', attack: '', class: 'Hit', phase: 'live', shape: { kind: 'circle', x: far.x, y: far.y, r: 0 }, liveAt: 0, endAt: NEVER, once: true, own: {} });
     const at = start(bed, heading);
-    const auras = (): number => bed.hazards().filter((h) => h.phase !== 'spent' && h.card === heading && h.mark?.kind === 'aura').length;
+    const auras = (): number => bed.hazards().filter((h) => h.phase !== 'spent' && h.card === heading && h.mark !== undefined && markFamilyOf(h.mark.kind) === 'aura').length;
     let zoned = 0;
     const read = (): void => {
       const zone = bed.bag().zone;
@@ -7167,6 +7179,9 @@ describe('the sixty-third sweep: what the count of a spill leans on (ENEMIES-eli
 // THE SIXTY-FOURTH SWEEP (seed 64).
 
 describe('the sixty-fourth sweep: the order of the list of whom a zone links (ENEMIES-elites.md l.275, "up to `SolarStandardTargets` 6 walking desert regulars inside it"; l.42, "nearest walking regulars (ties by arrival"; play.ts `tendZone`, the hand\'s own word and no line of the plan: the list is state, and ../../../../src/sim/contract/hash.ts hashes a list in its order)', () => {
+  // PICK (of the tests; the list of whom a zone links is the hand's own word, no line of the plan names its
+  // order and the state's hash reads it): the order they came in, comers of one tick the nearer first, as
+  // l.42's "nearest walking regulars (ties by arrival". To undo: this describe.
   it.each([false, true])('a veteran %s: the body of the Strike first, then two comers of one tick the nearer first, then a later comer', (veteran) => {
     const heading = 'Solar Standard, Sun-Priestess';
     const n = num(heading);
@@ -7605,6 +7620,9 @@ describe('the sixty-sixth sweep: a strike that ends leaves the body no pace: he 
 });
 
 describe('the sixty-sixth sweep: the groups of a cast that landed or that a wall stopped are kept in the order they came (play.ts `EliteBag.landed`; `tick`, "bag.landed.push(stoppedKey(", and `tend` the same; no rule of the hand reads the order, the state does: ../../../../src/sim/contract/hash.ts `walk`)', () => {
+  // PICK (of the tests, as the sixty-fourth's; no line of the plan names the bag's list of landed groups,
+  // play.ts `EliteBag.landed`, no rule of the hand reads its order and the state's hash does): the order
+  // they came in. To undo: this describe.
   type Line = { x: number; y: number; ux: number; uy: number; len: number; r: number };
   const laid = (heading: string, takes: boolean): EliteBed => {
     const play = PLAYS.find((p) => p.heading === heading)!;
@@ -8093,6 +8111,9 @@ describe('the sixty-ninth sweep: the key `hz` names a mark of the act under way 
 });
 
 describe('the sixty-ninth sweep: the children a call bore stand in the bag in the order they were born (play.ts `EliteBag.adds`; `strikeBegins`, "bag.adds.push(born.id);"; no rule of the hand reads the order, the state does: a list of numbers is hashed in its order, ../../../../src/sim/contract/hash.ts `walk`; PICK of the tests, as the sixty-fourth\'s and the sixty-sixth\'s: the order they came in)', () => {
+  // PICK (of the tests, as the sixty-fourth's and the sixty-sixth's; no line of the plan names the bag's list
+  // of a call's children, play.ts `EliteBag.adds`, no rule of the hand reads its order and the state's hash
+  // does): the order they came in. To undo: this describe.
   it.each([false, true])('a veteran %s, each card that summons, played out: the bag\'s list is the children\'s numbers in the order the host bore them, on every tick from the birth on', (veteran) => {
     let rode = 0;
     let most = 0;

@@ -5,11 +5,19 @@
 // A GROUND MARK is a hazard of the card first seen in its tell that is no neutral cue. A neutral cue (a rally's
 // outline, a birth circle) is the contract's `Hazard.effect: 'none'` ("it is no danger mark").
 // The one line the gate reads is printed by the last test; its two counts are the cards played here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { attackCardLaysMark, attackCardsOf } from '../../../../src/data/index';
 import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { makeEliteBed, PLAYS, runOut, start } from './bed';
 import type { Play, PlayNumber } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 type N = PlayNumber;
 

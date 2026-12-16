@@ -10,13 +10,21 @@
 // walls") and lets a Plunderer alone pass; it names no shot and no mark that goes through one. The contract's
 // table (src/sim/contract/solids.ts SOLID_STOPS, the lead's PICK of Dec 3, 2026, 10:49 PM MT) reads the gate
 // by the wall's row, and its words stopsShot and clipsMark are what the hand asks: no class named by hand.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { GATE_PASSER } from '../../../../src/sim/contract/index';
 import type { Barrier, Solid, Vec } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import type { Card } from '../../../../src/sim/enemies/elites/index';
 import { half, makeEliteBed, NEVER, runOut } from './bed';
 import type { EliteBed } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 /** The clock's limit of each test that rides a gate (a bed, not the real loop). No rule reads it. */
 const LIMIT_MS = 60_000;

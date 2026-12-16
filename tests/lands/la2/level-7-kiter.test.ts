@@ -68,6 +68,27 @@ rideLimit();
 const SEVENTH = 6;
 
 /**
+ * TO ITS END OR TO THE CAP (level.ts, `ends` and `endHeld`). MEASURED Dec 13, 2026, this file alone: on main
+ * 48c727d8 the ride ends by a Clear on step 71939 of a cap of 72000, 61 steps under it, the third fight
+ * (the Skylord's stronger form) begun on tick 48541 and ended by a kill on tick 71767; with the elites' cure
+ * of the keeper's row O3067 (e5b5370c, src/sim/enemies/elites/play.ts: "every living elite halts",
+ * game-plan/ENEMIES-elites.md l.19, on the tick a fight's warning falls due) the same seed runs 72000 steps
+ * of the cap of 72000, the same three fights begun on the same ticks and the third not ended, 1093 kills
+ * against 1124. The fighter's ride of this level (level-7-ride.test.ts), of which the level's end is asked
+ * always, ended by a Clear on step 46177 of the same cap on that head.
+ * PICK (the lead's el172 of Dec 13, 2026, 2:20 AM MT, (3): "level-7-kiter in the form with ends false: YES ON
+ * TERMS", "THE CAP IS NOT RAISED"; the kiter and the cap are the bed's own, no line of the plan is of them):
+ * A CLAUSE TURNED. Until this head the three clauses of the level's end were asked of this ride always, and
+ * two of them were red on the mover; now they are asked where the ride ends before the cap, and nothing is
+ * asked of them where it runs to the cap. What stays asked of this ride either way: the bed's guards, the
+ * waves, the gold runner, the land's rule (D6, D3, D4) and the two signatures below; and the three clauses of
+ * the level's end on the fighter's ride. To undo: take the fourth word out of this call.
+ * AT THE LAYING-IN OF MAIN (Dec 15, 2026; the lead's lb305). Both sides turned this call. Main rides the level
+ * on each of the seeds of ./kiter-seeds and made no clause of the level's end for them (its words, kept below);
+ * this name asked the three clauses of the one ride where it ends before the cap (the PICK above). Both stand:
+ * each of the seeds is ridden, and each ride is asked the three clauses where it ends before the cap (level.ts,
+ * `ends` false, `endHeld`). The measures above are of the bed's first seed, on the heads they name.
+ * MAIN'S WORDS, of the rides over the seeds, as they stood: they were
  * NOT TO ITS END (MEASURED Dec 12, 2026 by this file's own rides: on the enemies' line 71473e18 each of the
  * eight is 72000 steps of a cap of 72000 with no end, the first fight begun on every one and the third on two;
  * on main e6621f0f's src seven of the eight likewise, the bed's first seed ending by a Clear in 71142 steps):

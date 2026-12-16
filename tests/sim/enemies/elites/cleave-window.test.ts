@@ -10,13 +10,21 @@
 // (game-plan/BALANCE-feel.md l.189).
 // Each case moves the window alone: the body, the rider and the card stay as they are. The fan is read off
 // the hazard the card lays in the open; no number of the game is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { ZOOM_NONE } from '../../../../src/sim/contract/index';
 import type { Shape, State, Vec } from '../../../../src/sim/contract/index';
 import { settingNumber } from '../../../../src/data/index';
 import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { half, makeEliteBed, start } from './bed';
 import type { EliteBed } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const ELITE = 'Ironclad Captain';
 const CLEAVE = 'Heavy Cleave, Ironclad Captain';

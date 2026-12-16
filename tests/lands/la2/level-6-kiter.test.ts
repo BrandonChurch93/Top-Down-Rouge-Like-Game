@@ -37,8 +37,11 @@ rideLimit();
 const SIXTH = 5;
 
 /**
- * NOT TO ITS END (MEASURED Dec 9, 2026, on main 988badfc: 72000 steps of a cap of 72000, the third fight begun
- * on tick 63427 and not ended): the clauses of the level's end are not asked of this ride (level.ts, `ends`).
+ * TO ITS END OR TO THE CAP (MEASURED Dec 9, 2026, on main 988badfc: 72000 steps of a cap of 72000, the third
+ * fight begun on tick 63427 and not ended; MEASURED Dec 13, 2026, 2:07 AM MT, on the elites' one head d831a0b1
+ * over main 48c727d8: 71254 steps of the same cap, the end a Clear): the clauses of the level's end are
+ * asked of this ride where it ends before the cap, and nothing is asked of them where it runs to the cap
+ * (level.ts, `ends` and `endHeld`).
  */
 landLevel(SIXTH, {}, 'kiter', false);
 

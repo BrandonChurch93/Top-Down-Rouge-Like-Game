@@ -15,7 +15,7 @@
 // rider standing on the far point at the card's length is touched; one standing clear of the mark's end by
 // less than the mark's own half width is not, nor one standing as far clear of its beginning. Every place is
 // made of what the card itself says; no size is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { isNeutralMarkKind, shapeBox } from '../../../../src/sim/contract/index';
 import type { Hazard, Vec } from '../../../../src/sim/contract/index';
 import { shapeTouchesRider } from '../../../../src/sim/rider/geometry';
@@ -23,6 +23,14 @@ import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/e
 import type { Card } from '../../../../src/sim/enemies/elites/index';
 import { half, makeEliteBed, NEVER, runOut } from './bed';
 import type { EliteBed } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const FORMS = ['rush', 'lash', 'strip', 'shot'] as const;
 type LaneForm = (typeof FORMS)[number];

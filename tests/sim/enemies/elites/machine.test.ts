@@ -1,12 +1,20 @@
 // The machine of the elites' hand (src/sim/enemies/elites/play.ts) apart from any one card: which bodies it
 // plays, the host's refusal, a held tick, the leaving, a rush cut at a solid, a group that lands once, a
 // summoner's cap. The places and the times are the cards' own numbers, read by their keys.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { wholeOf } from '../../../../src/sim/contract/index';
 import type { Hazard, Solid } from '../../../../src/sim/contract/index';
 import { makeHandBed } from '../handbed';
 import { eliteCards, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import { half, idByName, makeEliteBed, runOut, start } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const num = (heading: string) => (key: string): number => eliteNumber(heading, key);
 const probeBed = makeEliteBed('Houndmaster');
