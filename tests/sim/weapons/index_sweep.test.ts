@@ -16,6 +16,8 @@ const UNBROKEN = 'unbroken_charge';
 const BULWARK = 'iron_bulwark';
 /** What the Bulwark's own count of its blocks reads after the one hit it turned (iron_bulwark.ts l.120). */
 const ONE_BLOCK = 1;
+/** One tick past the couch's last: the test's own step, no number of the game. */
+const A_TICK_PAST = 1;
 
 /** An id no row of the data bears and no file of the pool is written for (the premise is asked below). */
 const NO_SUCH = 'no_such_weapon';
@@ -36,7 +38,7 @@ describe('index.ts l.31: of two carried shields the first in slot order turns th
     expect(first).toBe(fx.slot);
     expect(second?.item).toBe(BULWARK);
     // Couched, the Unbroken Charge's shield can turn a hit (tests/sim/weapons/fusions.test.ts).
-    run(fx, fx.ctx.ticks(settingNumber('f_unbroken_couch_s')) + 1, rideStraight);
+    run(fx, fx.ctx.ticks(settingNumber('f_unbroken_couch_s')) + A_TICK_PAST, rideStraight);
     expect(first!.own['blockAt']).toBeUndefined();
     expect(second!.own['blocks']).toBeUndefined();
 
