@@ -2355,6 +2355,19 @@ export const elites: Hand = {
     return yes;
   },
 
+  // O158 (../frame.ts, Hand.anew; the module's door `resumed`, ../index.ts), the keeper's row O4345: a ride was
+  // taken up from the store and the module has laid his bag anew. He keeps the children he raised that still
+  // stand, against whom the cap of his summon is counted ("never overshooting `LiveAdds`", ENEMIES-elites.md
+  // l.21); each of them keeps the word of who called it (the door itself). Their ids alone are copied: `play`
+  // forgets the gone among them on his next tick, as on every tick. Every word of a card under way stays
+  // behind with the old bag, as the frame has it. A saved bag that bears no list (an older text) gives none.
+  anew(state: State, ctx: Ctx, e: Enemy, old: JsonObject): void {
+    const was = old['elite'] as unknown as EliteBag | undefined;
+    if (was === undefined || !Array.isArray(was.adds) || was.adds.length === 0) return;
+    const cards = cardsFor(state, ctx, e);
+    if (cards.length > 0) bagOf(e, cards.length).adds = [...was.adds];
+  },
+
   think(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
     // "Every living elite halts" (ENEMIES-elites.md l.19) on the tick a warning falls due (O3067): no card is
     // begun or carried on, so nothing is laid after `tick` ended his marks, and the module does not walk him.
