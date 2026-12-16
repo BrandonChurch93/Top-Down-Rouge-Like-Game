@@ -98,8 +98,9 @@ describe('the frame\'s time on the tick of the thaw, the fullest pack of each wi
         const s = c.states[name]!;
         expect(s.thawedItems, `${w}, ${name}`).toBeGreaterThan(0);
         expect(s.thawedItems!).toBeLessThanOrEqual(c.states.held!.heldAll!);
-        // "of each of them" (the head): no fewer thaws are handed than bodies were held in view.
-        expect(s.thawedItems!, w + ', ' + name).toBeGreaterThanOrEqual(c.states.held!.heldInView);
+        // "of each of them" (the head), of the living: no fewer thaws are handed on the thaw's step than bodies stand in view on that step. A body that
+        // dies while held gets none: kit/addenda/025-the-thaw-and-two-rules-for-a-mark.md, the thaw, rules 1, 3, 4; row R211. The lead's pr464 (2), Dec 16, 2026.
+        expect(s.thawedItems!, w + ', ' + name).toBeGreaterThanOrEqual(s.inView);
         expect(s.thawPictures!, `${w}, ${name}`).toBeGreaterThan(0);
         expect(s.thawShapes, `${w}, ${name}`).toBe(0);
       }

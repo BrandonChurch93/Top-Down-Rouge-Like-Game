@@ -68,7 +68,7 @@ describe('a pack of the level half frozen, beside the same pack free (O1216, BUI
     for (const w of WINDOWS) for (const c of Object.values(m.windows[w]!.cases)) expect(c.heldByTheRules, `${w}, step ${c.step}`).toBe(0);
   });
 
-  it('in both windows half of the living bodies in view are held, at the fullest view and over the mark', () => {
+  it('in both windows the held of the living bodies in view are a fair draw from the half of the pack, at the fullest view and over the mark', () => {
     const m = read();
     expect(Object.keys(m.windows).sort()).toEqual([...WINDOWS].sort());
     for (const w of WINDOWS) {
@@ -79,7 +79,12 @@ describe('a pack of the level half frozen, beside the same pack free (O1216, BUI
       expect(win.seed, w).toBe(lowestJudgedSeed(win.ride, w));
       expect(Object.keys(win.cases).sort()).toEqual(['full', 'mark']);
       for (const c of Object.values(win.cases)) {
-        expect(Math.abs(2 * c.heldInView - c.inView), `${w}, step ${c.step}`).toBeLessThanOrEqual(1);
+        // TURNED BY THE LEAD'S pr466 (2), Dec 16, 2026, 9:41 AM MT. The listed words ask the half of the PACK (BUILD-53
+        // 6 (d)), and the stand-in gives it: every second living body of the whole level (dev.ts, halfOf), those outside
+        // the view among them. So the held IN VIEW are a draw from a half, and twice their count stands no more than
+        // twice the square root of the bodies in view from the bodies in view: what a fair draw keeps. Red where the
+        // view shows the held or the free by far the more. It was "no more than 1", which no listed line names.
+        expect(Math.abs(2 * c.heldInView - c.inView), `${w}, step ${c.step}`).toBeLessThanOrEqual(2 * Math.sqrt(c.inView));
         expect(c.pairs).toBeGreaterThan(0);
       }
       expect(win.cases.full.inView).toBeGreaterThanOrEqual(win.cases.mark.inView);

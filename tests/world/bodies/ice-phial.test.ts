@@ -7,6 +7,7 @@
 // nothing the measure stands on has changed since: a change of the ice or of the bodies' painter after the measure is
 // red here until it is measured again. THE TIMES ARE OF A SOFTWARE DRAWING on the builders' machine: what a phone's
 // own chip makes of the same draws is UNKNOWN here.
+// ON DEC 16, 2026 THE TIME STOOD UNDER THE TENTH (1.073 in the stand-in) AND THE BAR WAS TAKEN OFF (the lead's pr466).
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -108,7 +109,7 @@ describe('THE FIFTH WAY\'S COST IN THE REAL LEVEL AT A PHIAL\'S FREEZE, MEASURED
     }
   });
 
-  it('THE SIDEWAYS PHONE\'S FREEZE IS OF THE MEASURE\'S OWN RIDE, a file of the bodies\' own folder that the record holds by its sum: a ride made anew is red here until it is measured again', () => {
+  it('THE SIDEWAYS PHONE\'S FREEZE IS OF A RIDE THE FOLDERS HOLD, a judged ride of its window or the measure\'s own; the own rides are files of the bodies\' own folder that the record holds by their sums: an own ride made anew is red here until it is measured again', () => {
     const own = readdirSync(resolve(OWN_RIDES)).filter((f) => f.endsWith('.json')).map((f) => `${OWN_RIDES}/${f}`).sort();
     expect(own.length).toBeGreaterThan(0);
     expect(Object.keys(M.ownRides).sort()).toEqual(own);
@@ -116,7 +117,14 @@ describe('THE FIFTH WAY\'S COST IN THE REAL LEVEL AT A PHIAL\'S FREEZE, MEASURED
       const bytes = readFileSync(resolve(path));
       expect(`${path} ${bytes.length} ${createHash('sha256').update(bytes).digest('hex')}`).toBe(`${path} ${M.ownRides[path]!.bytes} ${M.ownRides[path]!.sha256}`);
     }
-    expect(own).toContain(M.cases.phoneSideways!.ride);
+    // TURNED BY THE LEAD'S pr466 (3), Dec 16, 2026, 9:41 AM MT, which mends the ruling of Dec 7 in this one point: where
+    // a judged ride of the window bears a Phial, the measure takes the fullest of its listed rides (ice-phial.mjs, CASES),
+    // and no judged view moves. So the case's ride is a file the judged folder holds in the case's window (by the
+    // window's word in the file's name: tools/lib/judged-ride.mjs, replayName), or a file of the bodies' own folder:
+    // read from the folders, not typed. It was "a file of the own folder" alone. The own ride stays as it lies.
+    const c = M.cases.phoneSideways!, word = c.window.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+    const judged = readdirSync(resolve('judged')).filter((f) => new RegExp(`-seed-\\d+-${word}\\.json$`).test(f)).map((f) => `judged/${f}`);
+    expect([...own, ...judged]).toContain(c.ride);
   });
 
   it('THE CASE NOT HAD is said by name with its rides and its reason, and is no case of the record', () => {
@@ -180,8 +188,16 @@ describe('THE FIFTH WAY\'S COST IN THE REAL LEVEL AT A PHIAL\'S FREEZE, MEASURED
   // a tenth at the median (the two figures are in work/reports/bodies_builder.md). So the rules' own Freezes are held
   // to cost MORE than the colour alone, and the tenth is held where the screen is fullest, in the stand-in. A time of a
   // software drawing moves from run to run: the draw calls (the test above) do not.
-  it('THE REASON OF THE ORDER\'S SECOND HALF: laid on every held body the added picture costs more than a tenth of the picture\'s time at the median on the fullest screen (the stand-in), and more than the colour alone in the rules\' own Freezes', () => {
-    expect(M.cases[STAND_IN]!.timeMs.allOverTint.median).toBeGreaterThan(TENTH);
+  it('THE REASON OF THE ORDER\'S SECOND HALF, BY THE COUNT (pr466): laid on every held body the added picture adds no fewer draw calls over the colour alone than there are held bodies in view on the fullest screen (the stand-in), its quotient is the division of the two medians written, and it costs more than the colour alone in the rules\' own Freezes', () => {
+    // TURNED BY THE LEAD'S pr466 (4), Dec 16, 2026, 9:41 AM MT. This line held the stand-in's time over the colour alone
+    // to more than a tenth, and that time moves from run to run (1.103 in the record of Dec 6, called narrow then; 1.073
+    // on Dec 16). It holds no time to a bar now. It holds the count: the lay on every held body adds no fewer draw calls
+    // over the colour alone than there are held bodies in view; and that the quotient written is the division of the two
+    // medians written. The order of Dec 6 stands and the game is as built, the added picture over a mark alone: the
+    // cheaper road on every figure of the record (the last test of this file).
+    const cap = M.cases[STAND_IN]!;
+    expect(cap.drawCalls.all.draws - cap.drawCalls.tint.draws).toBeGreaterThanOrEqual(cap.held.inView);
+    expect(cap.timeMs.allOverTint.median).toBeCloseTo(cap.timeMs.all.median / cap.timeMs.tint.median, 3);
     for (const name of REAL) expect(M.cases[name]!.timeMs.allOverTint.median).toBeGreaterThan(1);
     expect(M.picturesTimed).toBeGreaterThanOrEqual(100);
     // every real Freeze's time is of that many pictures, each way: the caps' are asked above (O1216), the real cases' were asked by no line
