@@ -80,6 +80,11 @@ describe('a row of kind glyph in the register\'s by_code', () => {
       const half = glyphStrokes(wide, square)!;
       const full = glyphStrokes(row, square)!;
       half.forEach((stroke, at) => expect(stroke.width * 2).toBeCloseTo(full[at]!.width));
+      // The wide row's points by this file's own sum: the scale of the tighter side, the row's box in the middle of the square.
+      const scale = Math.min(square.width / wide.box[0], square.height / wide.box[1]);
+      const [originX, originY] = [square.x + (square.width - wide.box[0] * scale) / 2, square.y + (square.height - wide.box[1] * scale) / 2];
+      const runs = glyphRuns(row)!;
+      half.forEach((stroke, at) => stroke.points.forEach(([x, y], p) => expect(Math.abs(x - originX - runs[at]!.points[p]![0] * scale) + Math.abs(y - originY - runs[at]!.points[p]![1] * scale)).toBeCloseTo(0)));
     }
   });
 
@@ -88,6 +93,8 @@ describe('a row of kind glyph in the register\'s by_code', () => {
     const raw = existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as { by_code?: Record<string, { kind: string }> }) : {};
     const names = Object.entries(raw.by_code ?? {}).filter(([, row]) => row.kind === KIND).map(([name]) => name).sort();
     console.log(`by_code: the committed register gives ${names.length} of kind glyph${names.length > 0 ? `: ${names.join(', ')}` : ''}`);
+    // The paper gives a row of the kind: without one the walk below asks nothing (row O4348).
+    expect(names.length).toBeGreaterThan(0);
     for (const name of names) {
       expect(COMMITTED.by_code?.[name], name).toEqual(raw.by_code![name]);
       expect(COMMITTED_FAULTS.filter((fault) => fault.startsWith(`${name} `)), name).toEqual([]);
@@ -159,6 +166,8 @@ describe('the painter draws a glyph of the register', () => {
     const both = readRegister({ version: 1, fonts: {}, parts: { [MADE_UP]: { file: 'kit/made_up.icon.webp', size: [64, 64], kind: 'piece' } }, by_code: { [MADE_UP]: OWN } }).register;
     const painter = shown(both, [box(MADE_UP), ring()]);
     expect(painter.root.children[0]!.constructor).toBe(pixi.Sprite);
+    // And no thing on the root is the icon drawn by strokes under that name.
+    expect(painter.root.children.map((kid) => [kid.constructor, kid.label])).not.toContainEqual([pixi.Graphics, MADE_UP]);
     painter.destroy();
   });
 });
