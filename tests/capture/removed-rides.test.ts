@@ -22,12 +22,20 @@
 // stored ride named by a climbing place, or prints it as a name not taken, so that no name of a stored ride
 // passes in silence"). The cases marked O4420 hold that a climb before a folder of stored rides is read as that
 // folder's path from the root: a row of the list where the tree does not hold the ride.
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { describe, expect, it, vi } from 'vitest';
+//
+// WHAT THE TREE HOLDS (row O3881; the lead's lb283 (4), Dec 14, 2026: a failing test first). The tool took a
+// ride for held where the index held its path, so a ride that had left the disk and was not yet staged was
+// held, and the list written then came short. The cases marked O3881 make a small store of their own and tell
+// apart what the standing case of a narrowed tree cannot: a path of the index the tree lays and the disk lacks
+// (gone), and one a narrowed tree does not lay (held, as it was).
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import './not-judged.setup';
 import { RIDE_FOLDERS } from '../../tools/lib/judged-data.mjs';
-import { LIST_WORDS, NAMES_LIST, NAMES_WRITE, NOT_WALKED, TEXT_ENDINGS, bareNamesIn, isWalked, kindOfFile, listFaults, listOf, namesOf, namesWords, notTakenWords, removedNames, rideNamesIn, storedNow } from '../../tools/lib/judged-names.mjs';
+import { LIST_WORDS, NAMES_LIST, NAMES_WRITE, NOT_WALKED, TEXT_ENDINGS, bareNamesIn, isWalked, kindOfFile, listFaults, listOf, namesOf, namesWords, notTakenWords, removedNames, repoFiles, rideNamesIn, storedNow } from '../../tools/lib/judged-names.mjs';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 /** The whole tree is walked and git asked twice: seconds on a quiet machine, held far under this beside others. */
@@ -262,6 +270,66 @@ describe('what a reading says of itself', () => {
     expect(namesWords({ rows: [], notRead: [], carried: [], notTaken: [entry, { ...entry, file: 'a/other.md' }] })).toMatch(/; 2 files give /);
     // Where no file gives one, the line is as it was, to the letter.
     expect(namesWords({ rows: [], notRead: [], carried: [], notTaken: [] })).toBe('no file names a stored ride the tree does not hold');
+  });
+});
+
+describe('the files of a tree, as git and the disk hold them (O3881)', () => {
+  // Each case makes a small store of its own under the machine's scratch folder: files laid and taken into the
+  // index, nothing committed, no remote, no config but its own. All are removed behind the cases.
+  const made: string[] = [];
+  const quiet = { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_SYSTEM: '/dev/null', GIT_NO_LAZY_FETCH: '1' };
+  const git = (dir: string, ...words: string[]): string => {
+    const res = spawnSync('git', ['-c', 'gc.auto=0', '-c', 'maintenance.auto=false', '-c', 'core.quotePath=false', ...words], { cwd: dir, encoding: 'utf8', env: quiet });
+    expect(res.status, `git ${words.join(' ')}: ${res.stderr}`).toBe(0);
+    return res.stdout;
+  };
+  const store = (laid: Record<string, string>): string => {
+    const dir = mkdtempSync(join(tmpdir(), 'removed-rides-'));
+    made.push(dir);
+    git(dir, 'init', '-q');
+    for (const [path, text] of Object.entries(laid)) {
+      mkdirSync(dirname(join(dir, path)), { recursive: true });
+      writeFileSync(join(dir, path), text);
+    }
+    git(dir, 'add', '-A');
+    return dir;
+  };
+  afterAll(() => { for (const dir of made) rmSync(dir, { recursive: true, force: true }); });
+  const pathsOf = (dir: string): string[] => (repoFiles(dir) as FileOf[]).map((f) => f.path);
+  const indexOf = (dir: string): string[] => git(dir, 'ls-files').split('\n').filter((line) => line !== '');
+  const reading = (dir: string) => namesOf(dir) as { paths: string[]; rows: Row[]; notRead: string[]; written: string };
+
+  it('take a ride that left the disk for gone before it is staged: the list written then is the list written behind the staging', () => {
+    const [stays, leaves, leavesToo] = [ride(1), ride(2), ride(3)];
+    const all = ['a/clean.ts', 'a/left.md', 'a/names.md', stays, leaves, leavesToo].sort();
+    const dir = store({ [stays]: '{}', [leaves]: '{}', [leavesToo]: '{}', 'a/names.md': `measured on ${stays} and ${leaves}`, 'a/left.md': `measured on ${leavesToo}`, 'a/clean.ts': 'no ride' });
+    expect(pathsOf(dir)).toEqual(all);
+    expect(reading(dir).rows).toEqual([]);
+    // Two rides and a file that names one leave the disk and nothing is staged: the index holds all six still.
+    for (const path of [leaves, leavesToo, 'a/left.md']) rmSync(join(dir, path));
+    expect(indexOf(dir).sort()).toEqual(all);
+    const before = reading(dir);
+    expect(before.paths).toEqual(['a/clean.ts', 'a/names.md', stays].sort());
+    expect(before.rows).toEqual([{ file: 'a/names.md', kind: 'record', rides: [leaves] }]);
+    expect(before.notRead).toEqual([]);
+    // The rides the tree holds in the place of the one that left are those of the disk, not one that left with it.
+    expect((JSON.parse(before.written) as { storedNow: Record<string, string[]> }).storedNow).toEqual({ [leaves]: [stays] });
+    // Staged, it is the same tree and the same list, to the byte.
+    git(dir, 'add', '-A');
+    expect(indexOf(dir).sort()).toEqual(before.paths);
+    expect(pathsOf(dir)).toEqual(before.paths);
+    expect(reading(dir).written).toBe(before.written);
+  });
+  it('take a path a narrowed tree does not lay for a file of the tree still: its ride is held, its text read from the store', () => {
+    const [far, gone] = [ride(1), ride(2)];
+    const dir = store({ [far]: '{}', 'a/far.md': `measured on ${gone}`, 'a/near.md': `measured on ${far}` });
+    // The mark a narrowed tree sets on a path it does not lay; then the two are off the disk, as on such a seat.
+    git(dir, 'update-index', '--skip-worktree', '--', far, 'a/far.md');
+    for (const path of [far, 'a/far.md']) rmSync(join(dir, path));
+    const read = reading(dir);
+    expect(read.paths).toEqual(['a/far.md', 'a/near.md', far].sort());
+    expect(read.rows).toEqual([{ file: 'a/far.md', kind: 'record', rides: [gone] }]);
+    expect(read.notRead).toEqual([]);
   });
 });
 

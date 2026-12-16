@@ -35,6 +35,18 @@
 // the file's own folder: a text does not say from where its code resolves (its own folder, the root, a folder
 // it joins), and a climb that ends in a folder of stored rides of another place than the root's is then a row
 // somebody reads, never a silence. To undo: take CLIMB out of SHAPE, and rideNamesIn back to the whole match.
+//
+// WHAT THE TREE HOLDS (row O3881; the lead's lb283 (4), Dec 14, 2026: the capture builder's own, a failing test
+// first). The files of the repo were the paths of the index, so that a narrowed seat, which lays only some
+// folders, can read the list. So a ride that had left the disk and was not yet staged counted as held: the
+// list was written and held green for a tree that was not the commit's, and from that commit on it was short
+// by the rides that left. Now a path of the index that the tree lays and the disk lacks is no file of the tree
+// (repoFiles asks git for them: `ls-files --deleted`, which names no path a narrowed tree leaves out). A path
+// a narrowed tree does not lay is a file of the tree as before. Where the taking is (removedNames: a ride is
+// held where its path is a file of the repo) no line is turned: it is given other files.
+// So a list written before what left is staged is the list written behind the staging, to the byte.
+// PICK: a file of the repo that left the disk unstaged is not walked either, and is no file a row may name;
+// the same tree as the commit that stages it. To undo: take the third ask out of repoFiles.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -141,9 +153,10 @@ export function kindOfFile(path) {
 }
 
 /**
- * The files of the repo as git holds them: every path of the index with the id of its blob, and every file of
- * the tree git neither holds nor ignores (no id: it lies on the disk alone). A path of the index may lie on
- * no disk: a narrowed tree lays only some folders.
+ * The files of the repo as the tree holds them: every path of the index with the id of its blob, but one the
+ * tree lays and the disk lacks (it left, and is not staged yet: row O3881); and every file of the tree git
+ * neither holds nor ignores (no id: it lies on the disk alone). A path of the index may lie on no disk: a
+ * narrowed tree lays only some folders, and git names none of those as gone.
  * @param {string} root
  * @returns {{ path: string, id: string | null }[] | null} sorted by path; null where git does not answer
  */
@@ -151,13 +164,15 @@ export function repoFiles(root) {
   const ask = (...words) => spawnSync('git', ['-c', 'core.quotePath=false', 'ls-files', '-z', ...words], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28, env: { ...process.env, GIT_NO_LAZY_FETCH: '1' } });
   const held = ask('-s');
   const other = ask('--others', '--exclude-standard');
-  if (held.error || held.status !== 0 || other.error || other.status !== 0) return null;
+  const left = ask('--deleted');
+  if (held.error || held.status !== 0 || other.error || other.status !== 0 || left.error || left.status !== 0) return null;
   const files = new Map();
   for (const line of held.stdout.split('\0')) {
     const tab = line.indexOf('\t');
     if (tab < 0) continue;
     files.set(line.slice(tab + 1), line.slice(0, tab).split(' ')[1] ?? null);
   }
+  for (const path of left.stdout.split('\0')) files.delete(path);
   for (const path of other.stdout.split('\0')) if (path !== '' && !files.has(path)) files.set(path, null);
   return [...files].map(([path, id]) => ({ path, id })).sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
 }
