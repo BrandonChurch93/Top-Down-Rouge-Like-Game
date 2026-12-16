@@ -31,6 +31,7 @@
 //       rider answers Rise again, the rider rises him and calls the boss's rest.
 //       PICK (l.20 names no moment of the fall): in the tell of the first attack of another name, so that
 //       "from the first attack" is told apart from the loop going on. To undo: another moment.
+//       NOT RIDDEN: a fall on the tick behind the cue of the Breaker's signature, in a recovery (CUE below is no tell of an attack: the stage passes over it).
 //   (3) his weapons are taken from the fall on, so that no Freeze of his holds the boss's rest longer
 //       (LEAD-RULINGS.md LR67) and the rest's end is asked to the tick. A freeze that still stood on the boss
 //       at the rise would be said aloud: the ride asks that none does.
@@ -59,6 +60,7 @@
 
 import { describe, expect, it, vi } from 'vitest';
 import { bombardierKit } from '../../../src/sim/boss/bombardier';
+import { standingStone } from '../../../src/sim/boss/breaker-la7';
 import { kitOf } from '../../../src/sim/boss/kit';
 import { marksmanKit } from '../../../src/sim/boss/marksman';
 import { warlordKit } from '../../../src/sim/boss/warlord';
@@ -95,6 +97,10 @@ const KEEP: Record<string, number | null> = {
 const ROLES = Object.keys(KEEP);
 /** The ticks before an attack's first tell that are the attack's own and no tell (card Bo1, ENEMIES-bosses.md l.376, "Wind-up, 0.6 s before the first throw"). */
 const leadOf = (attack: string): number => (attack === BO.lob.name ? ticksOf(BO.lob.windupS) : 0);
+/** The attacks whose tell lays no mark (card W2, ENEMIES-bosses.md l.500, "nothing is drawn on the floor"). */
+const NO_MARK: readonly string[] = [WA.roar.name];
+/** The cue of the Breaker's signature (breaker-la7.ts: its tell is "a beat of no hazard", said as a card's recovery begins): no tell of an attack; the stage passes over it. */
+const CUE = standingStone().name;
 
 interface Where {
   role: string;
@@ -144,6 +150,8 @@ interface Ride {
   /** As the prompt opened; the prompts said. */
   prompt: Seen | null;
   prompts: number;
+  /** The boss's last beat said as the prompt opened (null: none was said), read from the loop's words beside the stage's branches below. */
+  fell: { attack: string; beat: string } | null;
   /** Steps on which the loop stood while the prompt showed, and those of them on which the bar moved. */
   still: number;
   barMoved: number;
@@ -166,10 +174,11 @@ function ride(where: Where, seed: number): Ride {
   state.rider.reviveLeft = CHARGES;
   const keepL = KEEP[where.role] ?? null;
   const out: Ride = {
-    steps: 0, fought: -1, fullHp: 0, first: '', firstTell: -1, firstStrike: -1, other: null, prompt: null, prompts: 0, still: 0, barMoved: 0,
+    steps: 0, fought: -1, fullHp: 0, first: '', firstTell: -1, firstStrike: -1, other: null, prompt: null, prompts: 0, fell: null, still: 0, barMoved: 0,
     rose: null, rises: 0, early: [], next: null, nextStrike: -1, ended: '',
   };
   let id = -1;
+  let last: Ride['fell'] = null;
   const seen = (tick: number): Seen => {
     const body = state.enemies.find((e) => e.id === id);
     return {
@@ -215,6 +224,7 @@ function ride(where: Where, seed: number): Ride {
     for (const e of events) {
       if (e.type === 'revivePrompt') {
         out.prompts += 1;
+        if (out.prompt === null) out.fell = last;
         out.prompt ??= seen(tick);
       }
       if (e.type === 'revived') {
@@ -224,6 +234,7 @@ function ride(where: Where, seed: number): Ride {
       }
       if (e.type === 'bossKilled' || e.type === 'bossEscaped') out.ended = e.type;
       if (e.type !== 'attackBeat' || e.id !== id) continue;
+      if (out.prompt === null) last = { attack: e.attack, beat: e.beat };
       if (out.rose !== null) {
         if (out.next === null && tick < out.rose.from + REST + leadOf(out.first)) out.early.push(`${e.attack} ${e.beat} at ${tick - out.rose.from}`);
         else if (out.next === null) out.next = { attack: e.attack, beat: e.beat, tick };
@@ -238,7 +249,7 @@ function ride(where: Where, seed: number): Ride {
         out.first = e.attack;
         out.firstTell = tick;
       } else if (e.beat === 'strike' && e.attack === out.first && out.firstStrike < 0) out.firstStrike = tick;
-      else if (e.beat === 'tell' && e.attack !== out.first) out.other = { attack: e.attack, tick };
+      else if (e.beat === 'tell' && e.attack !== out.first && e.attack !== CUE) out.other = { attack: e.attack, tick };
     }
   }
   if (SAY) console.log(JSON.stringify({ ...where, seed, ...out }));
@@ -272,7 +283,7 @@ describe('a Rise again in a boss fight of the land, on the real loop (LA7-gloami
       expect(r.fought, 'the fight came').toBeGreaterThanOrEqual(0);
       expect(r.first, 'the loop\'s first attack was told').not.toBe('');
       expect(r.other, 'an attack of another name was told').not.toBeNull();
-      expect(r.other!.attack, 'the attack he falls in').not.toBe(r.first);
+      expect(r.fell, 'the boss\'s last beat as the prompt opened: the tell he falls in').toEqual({ attack: r.other!.attack, beat: 'tell' });
       expect(r.prompt, 'the prompt came').not.toBeNull();
       expect(r.prompts, 'prompts').toBe(CHARGES);
       expect(r.still, 'steps the loop stood while the prompt showed').toBeGreaterThan(0);
@@ -287,6 +298,9 @@ describe('a Rise again in a boss fight of the land, on the real loop (LA7-gloami
       expect(r.prompt!.hp, 'it lives').toBeGreaterThan(0);
       expect(r.rose!.hp, 'its health at the rise').toBeLessThanOrEqual(r.prompt!.hp);
       expect(r.rose!.hp, 'it lives at the rise').toBeGreaterThan(0);
+      // The premise of the next line, ride by ride: a mark stood to be cleared. In a ride that falls in an attack whose tell lays none the clause is NOT ASKED: said, and held.
+      if (NO_MARK.includes(r.other!.attack)) expect(r.prompt!.marks, `${r.other!.attack} lays no mark: none stood as the prompt opened, the clause is not asked here`).toBe(0);
+      else expect(r.prompt!.marks, 'its marks in their tell as the prompt opened: the marks to clear').toBeGreaterThan(0);
       expect(r.rose!.marks, 'its marks in their tell at the rise').toBe(0);
     });
 
@@ -316,7 +330,7 @@ describe('a Rise again in a boss fight of the land, on the real loop (LA7-gloami
   });
 
   it('"every mark is cleared" was asked of marks that stood: a mark of the boss stood in its tell as the prompt opened in some ride of more than half the roles', () => {
-    // A role whose attack he falls in lays no mark of its own has none to clear (measured: the Warlord's, told as he falls); it is said, not asked.
+    // The premise is held ride by ride in each ride's own case (NO_MARK names the attacks whose tell lays no mark); this is the floor over the roles, as it stood.
     const marked = ROLES.map((role) => ({ role, rides: RIDES.filter((x) => x.role === role).filter((x) => (rideOf(x, x.seed).prompt?.marks ?? 0) > 0).length }));
     expect(marked.filter((m) => m.rides > 0).length, `rides with a mark standing, role by role: ${marked.map((m) => `${m.role} ${m.rides}`).join(', ')}`).toBeGreaterThan(ROLES.length / 2);
   });
