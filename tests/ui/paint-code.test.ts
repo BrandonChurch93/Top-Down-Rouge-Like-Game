@@ -12,7 +12,7 @@ import type { Item } from '../../src/ui/compose';
 import { glyphStrokes } from '../../src/ui/icon-strokes';
 import { codeOf, COMMITTED, dashesOf, NO_KIT, rampBands, rampRows, readRegister, REGISTER_FILE, type Dashed, type KitRegister, type Ramp } from '../../src/ui/kit-register';
 import type { Kit } from '../../src/ui/paint';
-import type { Rect } from '../../src/ui/window-rule';
+import { FAMILIES as WINDOW_FAMILIES, type Rect } from '../../src/ui/window-rule';
 
 const FLAT = 'made_up.fill.flat';
 const DULL = 'made_up.fill.dull';
@@ -51,6 +51,7 @@ describe('the register\'s parts drawn by code (by_code)', () => {
   it('reads the made-up rows whole', () => {
     expect(MADE_UP_FAULTS).toEqual([]);
     expect(Object.keys(MADE_UP.by_code ?? {}).sort()).toEqual(Object.keys(RAW.by_code).sort());
+    expect(MADE_UP.by_code).toEqual(RAW.by_code);
   });
 
   it('a register with no part drawn by code holds no by_code, as before', () => {
@@ -92,6 +93,8 @@ describe('the register\'s parts drawn by code (by_code)', () => {
     const file = resolve(process.cwd(), REGISTER_FILE);
     const raw = existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as { by_code?: Record<string, { kind: string }> }) : {};
     const names = Object.keys(raw.by_code ?? {}).sort();
+    // The paper holds a row drawn by code, or the lines below hold none against none.
+    expect(names.length).toBeGreaterThan(0);
     expect(Object.keys(COMMITTED.by_code ?? {}).sort()).toEqual(names);
     console.log(`by_code: the committed register holds ${names.length}: ${names.map((name) => `${name} (${raw.by_code![name]!.kind})`).join(', ')}`);
     for (const { pt } of FAMILIES) {
@@ -141,6 +144,11 @@ describe('a bar\'s fill made by code (kind ramp)', () => {
         else if (inGloss === 0) {
           // The split crosses this row: its share of each colour, channel by channel.
           expect(channels(colour)).toEqual(channels(hex(TOP)).map((c, at) => Math.floor(c * upper + channels(hex(BOTTOM))[at]! * (1 - upper))));
+        } else {
+          // An edge of the gloss crosses this row (SCHEMA.md l.616): the gloss's share over the share of the two colours, channel by channel.
+          const share = inGloss * row.gloss_strength;
+          const under = channels(hex(TOP)).map((c, at) => c * upper + channels(hex(BOTTOM))[at]! * (1 - upper));
+          expect(channels(colour), `row ${i} of ${n}`).toEqual(under.map((c, at) => Math.floor(c * (1 - share) + channels(hex(GLOSS))[at]! * share)));
         }
       });
     }
@@ -154,6 +162,7 @@ describe('a bar\'s fill made by code (kind ramp)', () => {
     expect(row.split).toBeUndefined();
     for (const n of HEIGHTS.filter((h) => h % 2 === 0)) {
       const rows = rampRows(row, n);
+      expect(rows.length).toBe(n);
       expect(rows.slice(0, n / 2).every((colour) => colour === hex(TOP))).toBe(true);
       expect(rows.slice(n / 2).every((colour) => colour === hex(BOTTOM))).toBe(true);
     }
@@ -215,7 +224,7 @@ describe('a bar\'s fill made by code (kind ramp)', () => {
 
 describe('the spent tool\'s plate made by code (kind dashed), in the four windows', () => {
   it('has the four windows', () => {
-    expect(FAMILIES.length).toBe(Object.keys(rules.shapes).length);
+    expect(FAMILIES.map(({ family }) => family).sort()).toEqual([...WINDOW_FAMILIES].sort());
     expect(FAMILIES.every(({ pt }) => pt > 0)).toBe(true);
   });
 
