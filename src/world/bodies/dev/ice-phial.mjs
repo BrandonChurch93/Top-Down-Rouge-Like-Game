@@ -30,7 +30,7 @@
 // Facts to <out>/PHIAL.json. The page is served by Vite's dev server (not the built site).
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
@@ -41,6 +41,19 @@ const a = args();
 const cfg = config();
 const num = (v, d) => (typeof v === 'string' ? Number(v) : d);
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/bodies/phial';
+/**
+ * THE JUDGED RIDE OF A LEVEL IN A WINDOW'S OWN SHAPE, FOUND FROM THE FOLDER, NOT TYPED (the lead's pr412 (2), Dec 16,
+ * 2026, 12:09 AM MT: "each typed ride gives place to the ride of the same level and window that the judged folder
+ * holds, the lowest setting where it holds several; where it holds none of that level and window, stop"; the typed
+ * rides were of seed 20261202, which the folder holds in no window any more). By the file's own name, the rider none
+ * (tools/lib/judged-ride.mjs, replayName: level, rider, seed, window), as ice-come-still.mjs lists the folder, so that
+ * rides made anew move it with no edit here. To undo: the typed names again.
+ */
+const judgedRide = (level, end) => {
+  const held = readdirSync(at('judged')).map((f) => new RegExp(`^${level}-none-seed-(\\d+)-${end}\\.json$`).exec(f)).filter((m) => m !== null);
+  if (held.length === 0) throw new Error(`STOP (pr412 (2)): the judged folder holds no ride of ${level}, rider none, in the window ${end}`);
+  return `judged/${held.sort((x, y) => Number(x[1]) - Number(y[1]))[0][0]}`;
+};
 /**
  * The cases: a window, the stored rides of the repo it may play, and whether the Freeze is the page's stand-in. NEITHER
  * THE RIDE NOR THE STEP IS TYPED AS FOUND: each of a case's rides is played with the rules alone at each run
@@ -55,7 +68,7 @@ const OUT = typeof a.out === 'string' ? a.out : 'out/work/bodies/phial';
  */
 const CASES = {
   wide: { window: 'wide', rides: ['replays/la1-1-none-seed-0.json'], standIn: false },
-  phoneUpright: { window: 'phoneUpright', rides: ['judged/la1-1-none-seed-20261202-phone-upright.json', 'judged/la1-1-none-seed-20261203-phone-upright.json'], standIn: false },
+  phoneUpright: { window: 'phoneUpright', rides: [judgedRide('la1-1', 'phone-upright')], standIn: false },
   // the heaviest Freeze by a Phial any stored ride gives (the scan of every ride, alone, Dec 6, 2026, 1:13 PM MT): the
   // lead's row of 1:10 PM MT, what the game's way of today costs at its worst
   // THE MEASURE'S OWN RIDE (the lead's ruling of Dec 7, 2026, 5:54 AM MT: "the ride is YOUR MEASURES OWN, no judged view
@@ -65,14 +78,14 @@ const CASES = {
   // SINCE ROUND B2 OF T62 (main 817cc4b7, Dec 10, 2026): every stored ride was recorded anew; the own ride was made anew
   // by the capture builder too and bears three Phials (phial-scan.mjs, 1:31 AM MT Dec 10); the judged ride of LA1.5 on
   // this window is now of seed 20261203 and bears none.
-  phoneSideways: { window: 'phoneSideways', rides: ['judged/la1-1-none-seed-20261202-phone-sideways.json', 'judged/la1-5-none-seed-20261203-phone-sideways.json', 'src/world/bodies/dev/rides/la1-1-none-seed-20261203-phone-sideways.json'], standIn: false },
-  cap: { window: 'wide', rides: ['judged/la1-1-none-seed-20261202-wide.json'], standIn: true },
+  phoneSideways: { window: 'phoneSideways', rides: [judgedRide('la1-1', 'phone-sideways'), judgedRide('la1-5', 'phone-sideways'), 'src/world/bodies/dev/rides/la1-1-none-seed-20261203-phone-sideways.json'], standIn: false },
+  cap: { window: 'wide', rides: [judgedRide('la1-1', 'wide')], standIn: true },
   // THE STAND-IN AT EACH WINDOW'S CAP (the keeper's row O1216; work/manager/BUILD-53.md point 6 (d): "And MEASURED: the
   // frame's time with a whole pack frozen at each window's cap"; Dec 10, 2026): as `cap`, on the judged ride of the same
   // level and seed in each other window's own shape (its own cap row: rows.mjs, pageRowOf). Timed, not shown.
-  capIpad: { window: 'ipad', rides: ['judged/la1-1-none-seed-20261202-ipad.json'], standIn: true },
-  capPhoneUpright: { window: 'phoneUpright', rides: ['judged/la1-1-none-seed-20261202-phone-upright.json'], standIn: true },
-  capPhoneSideways: { window: 'phoneSideways', rides: ['judged/la1-1-none-seed-20261202-phone-sideways.json'], standIn: true },
+  capIpad: { window: 'ipad', rides: [judgedRide('la1-1', 'ipad')], standIn: true },
+  capPhoneUpright: { window: 'phoneUpright', rides: [judgedRide('la1-1', 'phone-upright')], standIn: true },
+  capPhoneSideways: { window: 'phoneSideways', rides: [judgedRide('la1-1', 'phone-sideways')], standIn: true },
 };
 const NAMES = typeof a.cases === 'string' ? a.cases.split(',') : Object.keys(CASES);
 const INTO = num(a.into, 12), PICTURES = num(a.pictures, 120);

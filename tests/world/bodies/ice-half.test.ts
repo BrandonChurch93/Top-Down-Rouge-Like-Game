@@ -8,7 +8,7 @@
 // since: a change of the ice or of the bodies' painter after the measure is red here until the sheet is made again.
 // NO FIGURE OF THE LOOK IS HELD AS A PASS: the ice as built is a working look (the lead's b5, Dec 9, 1:51 PM MT).
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -25,6 +25,23 @@ const LIMIT = LIMIT_LINE === null ? NaN : Number(LIMIT_LINE[1]!.split('_').join(
 const WINDOWS = ['wide', 'phoneUpright'] as const;
 /** The house's own windows and seed, by their names (config/showcase.json, as hold-end.test.ts reads its windows): no size and no seed is typed here. */
 const SHOW = JSON.parse(readFileSync(resolve('config/showcase.json'), 'utf8')) as { seed: number; windows: Record<string, { width: number; height: number }> };
+/**
+ * THE LOWEST SEED OF THE RIDES THE JUDGED FOLDER HOLDS FOR A LEVEL AND A WINDOW (PICK: the lead's pr412 (3), Dec 16,
+ * 2026, 12:09 AM MT: "in place of the top setting of the house list it holds each window of the record to the lowest
+ * setting of the rides the judged folder holds for that level and window, read from the house files, not typed"; why:
+ * the folder's README says the house's top seed was passed over in every window, so no ride the folder holds can meet
+ * it). The level and the rider are the record's own ride's (the rider as the maker finds its rides: ice-half-still.mjs,
+ * judgedRide) and the window the record's own, each by its word in a judged file's name (tools/lib/judged-ride.mjs,
+ * replayName: level, rider, seed, window); the seed is read out of each ride itself. Where the folder holds none it
+ * is Infinity, and red. To undo: SHOW.seed again at the one line that asks this.
+ */
+const NAMED = /^(.+)-([^-]+)-seed-\d+-([a-z-]+)\.json$/;
+const lowestJudgedSeed = (ride: string, shape: string): number => {
+  const of = NAMED.exec(ride.replace(/^judged\//, ''));
+  const word = shape.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+  const held = readdirSync(resolve('judged')).filter((f) => { const m = NAMED.exec(f); return m !== null && of !== null && m[1] === of[1] && m[2] === of[2] && m[3] === word; });
+  return Math.min(...held.map((f) => (JSON.parse(readFileSync(resolve('judged', f), 'utf8')) as { seed: number }).seed));
+};
 
 describe('a pack of the level half frozen, beside the same pack free (O1216, BUILD-53 6 (d), BUILD-56 2)', () => {
   it('the record is of a tree with no uncommitted file, and nothing it stands on has changed since', () => {
@@ -56,9 +73,10 @@ describe('a pack of the level half frozen, beside the same pack free (O1216, BUI
     expect(Object.keys(m.windows).sort()).toEqual([...WINDOWS].sort());
     for (const w of WINDOWS) {
       const win = m.windows[w]!;
-      // the record is of the house's own two windows and of its seed: their names alone hold neither
+      // the record is of the house's own two windows, and of the lowest seed the judged folder holds for its ride's
+      // level and rider in that window (pr412 (3), lowestJudgedSeed above): their names alone hold neither
       expect([win.width, win.height], w).toEqual([SHOW.windows[w]!.width, SHOW.windows[w]!.height]);
-      expect(win.seed, w).toBe(SHOW.seed);
+      expect(win.seed, w).toBe(lowestJudgedSeed(win.ride, w));
       expect(Object.keys(win.cases).sort()).toEqual(['full', 'mark']);
       for (const c of Object.values(win.cases)) {
         expect(Math.abs(2 * c.heldInView - c.inView), `${w}, step ${c.step}`).toBeLessThanOrEqual(1);

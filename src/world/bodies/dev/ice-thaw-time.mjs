@@ -28,7 +28,7 @@
 // No step, tick, count or time of the game is typed here: the thaw's ticks are read from the page (iceCost().thaw).
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch } from '../../../../tools/browser.mjs';
@@ -39,12 +39,25 @@ const a = args();
 const cfg = config();
 const num = (v, d) => (typeof v === 'string' ? Number(v) : d);
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/bodies/thawtime';
+/**
+ * THE JUDGED RIDE OF A LEVEL IN A WINDOW'S OWN SHAPE, FOUND FROM THE FOLDER, NOT TYPED (the lead's pr412 (2), Dec 16,
+ * 2026, 12:09 AM MT: "each typed ride gives place to the ride of the same level and window that the judged folder
+ * holds, the lowest setting where it holds several; where it holds none of that level and window, stop"; the typed
+ * rides were of seed 20261202, which the folder holds in no window any more). By the file's own name, the rider none
+ * (tools/lib/judged-ride.mjs, replayName: level, rider, seed, window), as ice-come-still.mjs lists the folder, so that
+ * rides made anew move it with no edit here. To undo: the typed names again.
+ */
+const judgedRide = (level, end) => {
+  const held = readdirSync(at('judged')).map((f) => new RegExp(`^${level}-none-seed-(\\d+)-${end}\\.json$`).exec(f)).filter((m) => m !== null);
+  if (held.length === 0) throw new Error(`STOP (pr412 (2)): the judged folder holds no ride of ${level}, rider none, in the window ${end}`);
+  return `judged/${held.sort((x, y) => Number(x[1]) - Number(y[1]))[0][0]}`;
+};
 /** The cases: a window and its judged ride (ice-phial.mjs's stand-ins at each window's cap). */
 const CASES = {
-  wide: { window: 'wide', ride: 'judged/la1-1-none-seed-20261202-wide.json' },
-  ipad: { window: 'ipad', ride: 'judged/la1-1-none-seed-20261202-ipad.json' },
-  phoneUpright: { window: 'phoneUpright', ride: 'judged/la1-1-none-seed-20261202-phone-upright.json' },
-  phoneSideways: { window: 'phoneSideways', ride: 'judged/la1-1-none-seed-20261202-phone-sideways.json' },
+  wide: { window: 'wide', ride: judgedRide('la1-1', 'wide') },
+  ipad: { window: 'ipad', ride: judgedRide('la1-1', 'ipad') },
+  phoneUpright: { window: 'phoneUpright', ride: judgedRide('la1-1', 'phone-upright') },
+  phoneSideways: { window: 'phoneSideways', ride: judgedRide('la1-1', 'phone-sideways') },
 };
 /** The record and the files the measure stands on. */
 const RECORD = 'assets-src/body-ice/proof/thaw-time-measures.json';
