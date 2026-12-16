@@ -71,7 +71,10 @@ describe('the icons drawn by strokes (icon.arrow, icon.plus)', () => {
   });
 
   it('a name is read through the data\'s aliases; a part that is no icon, or has no glyph, has none', () => {
-    for (const [alias, to] of Object.entries(icons.aliases)) expect(glyphOf(`icon.${alias}`)).toBe(GLYPHS[to]);
+    const aliases = Object.entries(icons.aliases);
+    // An alias leads to a glyph: over aliases that lead to none the line below holds none equal to none.
+    expect(aliases.filter(([, to]) => Object.hasOwn(GLYPHS, to)).length).toBeGreaterThan(0);
+    for (const [alias, to] of aliases) expect(glyphOf(`icon.${alias}`)).toBe(GLYPHS[to]);
     for (const name of Object.keys(GLYPHS)) expect(glyphOf(`icon.${name}`)).toBeDefined();
     expect(glyphOf('icon.made_up')).toBeUndefined();
     expect(glyphOf('icon.toString')).toBeUndefined();
@@ -98,12 +101,12 @@ describe('the icons drawn by strokes (icon.arrow, icon.plus)', () => {
           });
         });
       }
-      expect(iconStrokes(part, { x: 0, y: 0, width: 0, height: 10 })).toBeNull();
+      for (const none of [{ x: 0, y: 0, width: 0, height: 10 }, { x: 0, y: 0, width: 10, height: 0 }]) expect(iconStrokes(part, none), JSON.stringify(none)).toBeNull();
     }
     for (const name of Object.keys(GLYPHS)) if (!STROKED_ICONS.includes(`icon.${name}`)) expect(iconStrokes(`icon.${name}`, BOXES[0]!), name).toBeNull();
   });
 
-  it('in the carried layouts: how many elements name each, alone (drawn now) and beside words (owed: the composer tells no box for it yet)', () => {
+  it('in the carried layouts: how many elements name each, alone (drawn now) and beside words (the composer tells no box for it: the painter lays it with its word)', () => {
     const count = new Map(STROKED_ICONS.map((part) => [part, { alone: 0, beside: 0, files: new Set<string>() }]));
     for (const screen of screenFolders()) {
       for (const { name, file } of layoutsOf(screen)) {
