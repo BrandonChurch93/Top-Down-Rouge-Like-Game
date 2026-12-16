@@ -204,6 +204,12 @@ describe('the fly-in of a clear pays nothing again (GAME-PLAN-exact-rules.md l.8
     const paid = { xp: [...f.xp], gold: f.state.gold.collected, hp: f.state.rider.hp, events: f.ctx.events.filter((e) => e.type === 'pickupCollected').length };
     expect(paid.xp).toEqual([{ amount: settingNumber('xp_fodder'), source: 'gem' }]);
     expect(paid.gold).toBeGreaterThan(0);
+    // LAID BY HAND (row O4367): at the clear the bed's payUnopened opened the chest of id 1, and step 9 passes
+    // an opened chest by, so the two lines on the chests below could not fall whatever step 9 did. The test's
+    // own hand shuts it again and draws it to half his touch, off the exact length whose side no test holds:
+    // now only step 9's standing still in the settling keeps it unnoted.
+    f.state.field.chests[1]!.opened = false;
+    f.state.field.chests[1]!.pos = { x: here.x, y: here.y - TOUCH / TWO };
     const settle = ticksOf(settingNumber('victory_settle_s'));
     expect(settle).toBeGreaterThan(1);
     for (let i = 1; i < settle; i++) {
@@ -218,6 +224,26 @@ describe('the fly-in of a clear pays nothing again (GAME-PLAN-exact-rules.md l.8
       expect(f.state.field.touchedChests).toEqual([]);
       expect(f.state.field.chests.map((c) => c.touched)).toEqual([false, false]);
       expect(f.ctx.events.filter((e) => e.type === 'pickupCollected').length).toBe(paid.events);
+    }
+  });
+
+  it('(5b) after the clear a chest never opened that lies inside his touch, with nothing else in his reach, is not noted on any tick of the fly-in', () => {
+    const f = fieldFixture();
+    const here = f.state.rider.pos;
+    field.beginClear(f.state, f.ctx);
+    expect(f.state.run.phase).toBe('settling');
+    // LAID BY HAND, after the clear (row O4367): the bed's payUnopened opens every chest that lies at the
+    // clear, and step 9 passes an opened chest by. So the test's own hand lays one never opened inside his
+    // touch once the clear is done, and nothing else lies in his reach: only step 9's standing still in the
+    // settling keeps it from being noted, and no other line of this case can fall before the one on it.
+    chestAt(f, { x: here.x, y: here.y - TOUCH / TWO });
+    const settle = ticksOf(settingNumber('victory_settle_s'));
+    expect(settle).toBeGreaterThan(1);
+    for (let i = 1; i < settle; i++) {
+      f.state.clock.tick += 1;
+      field.collect(f.state, f.ctx);
+      field.settle(f.state, f.ctx);
+      expect({ noted: f.state.field.touchedChests, touched: f.state.field.chests.map((c) => c.touched) }).toEqual({ noted: [], touched: [false] });
     }
   });
 });
