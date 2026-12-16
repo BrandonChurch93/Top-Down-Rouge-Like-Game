@@ -169,7 +169,7 @@
           "shows": "iPad: the Level up hand over the field",
           "seed": 20261203,
           "level": "LA1.1",
-          "second": 607.483,
+          "second": 489.383,
           "replay": "judged/la1-1-none-seed-20261203-ipad.json"
         },
         "still4": {
@@ -190,7 +190,7 @@
           "replay": "judged/la1-1-none-seed-20261203-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 14, 2026, 12:24 AM MT on the data set c5a2487a8bcd by `node tools/judged.mjs --set sample`, recorded again: the data set moved from bfd6a73f2a82 to c5a2487a8bcd, the build moved from 13e37adf6c to 1abebc64bb; views moved: still1: second 575.95 to 586.667; still2: second 643.733 to 636.65; still3: second 613.183 to 607.483; still4: second 279.083 to 262.633. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 16, 2026, 1:43 AM MT on the data set c5a2487a8bcd by `node tools/judged.mjs --set sample`, recorded again: the data set is the one of the replays before (c5a2487a8bcd), the build moved from 1abebc64bb to 30efd75988; views moved: still3: second 607.483 to 489.383. First values: they may move until the unit's first round, not after."
     },
     "land-1": {
       "name": "Borderland Keep",
@@ -240,7 +240,7 @@
           "replay": "judged/la1-5-none-seed-20261203-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 14, 2026, 12:24 AM MT on the data set c5a2487a8bcd by `node tools/judged.mjs --set land-1`, recorded again: the data set moved from bfd6a73f2a82 to c5a2487a8bcd, the build moved from 13e37adf6c to 1abebc64bb; views moved: still1: second 287.517 to 628.3; still3: second 1035.65 to 1002.9; still4: second 265.783 to 239.833; clip: second 211.5 to 211.667. By the lead's ruling of Dec 4, 2026, 3:27 PM MT (the land's lord in a later phase: \"a ride by a rider of the plan that meets the land's lord in a later phase\"), still3 (seed 20261204, rider all) rides apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 16, 2026, 1:43 AM MT on the data set c5a2487a8bcd by `node tools/judged.mjs --set land-1`, recorded again: the data set is the one of the replays before (c5a2487a8bcd), the build moved from 1abebc64bb to 30efd75988; every view was found again by its rule where it stood. By the lead's ruling of Dec 4, 2026, 3:27 PM MT (the land's lord in a later phase: \"a ride by a rider of the plan that meets the land's lord in a later phase\"), still3 (seed 20261204, rider all) rides apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. First values: they may move until the unit's first round, not after."
     },
     "land-2": {
       "name": "Blackwood Weald",
@@ -649,7 +649,7 @@
           "replay": "judged/la1-1-none-seed-20261203-wide.json"
         }
       },
-      "viewsNote": "Set Dec 14, 2026, 12:24 AM MT on the data set c5a2487a8bcd by `node tools/judged.mjs --set rider`, recorded again: the data set moved from bfd6a73f2a82 to c5a2487a8bcd, the build moved from 13e37adf6c to 1abebc64bb; views moved: still1: second 584.033 to 577.383; still3: second 575.95 to 586.667; clip: second 323.817 to 300.417. Met by the presses of a road, as a player meets the screen, kept by the set as the config holds it and walked by `node tools/judged.mjs --check`: still2 on stable/stall_save_a (on a save made by riding judged/la1-1-none-seed-20261203-ipad.json on the page to its end, 2 presses from the Title of the route returning). First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 16, 2026, 1:43 AM MT on the data set c5a2487a8bcd by `node tools/judged.mjs --set rider`, recorded again: the data set is the one of the replays before (c5a2487a8bcd), the build moved from 1abebc64bb to 30efd75988; every view was found again by its rule where it stood. Met by the presses of a road, as a player meets the screen, kept by the set as the config holds it and walked by `node tools/judged.mjs --check`: still2 on stable/stall_save_a (on a save made by riding judged/la1-1-none-seed-20261203-ipad.json on the page to its end, 2 presses from the Title of the route returning). First values: they may move until the unit's first round, not after."
     },
     "arsenal": {
       "name": "The arsenal",
@@ -678,7 +678,7 @@
           "shows": "iPad: pickups and statuses in view",
           "seed": 20261203,
           "level": "LA1.1",
-          "second": 620.15,
+          "second": 624.7,
           "replay": "judged/la1-1-none-seed-20261203-ipad.json"
         },
         "still4": {
@@ -699,7 +699,7 @@
           "replay": "judged/la1-1-none-seed-20261203-wide.json"
         }
       },
-      "viewsNote": "Set Dec 14, 2026, 12:24 AM MT on the data set c5a2487a8bcd by `node tools/judged.mjs --set arsenal`, recorded again: the data set moved from bfd6a73f2a82 to c5a2487a8bcd, the build moved from 13e37adf6c to 1abebc64bb; views moved: still1: seed 20261205 to 20261204, second 513.25 to 588.05, replay judged/la1-1-none-seed-20261205-wide.json to judged/la1-1-none-seed-20261204-wide.json; still2: second 597.583 to 614.817; still3: second 463.783 to 620.15; clip: second 323.817 to 300.417. By the manager's ruling BUILD-40, point 6 (Dec 4, 2026, 12:10 AM MT), still1 (seed 20261204, rider none) and still2 (seed 20261206, rider none) ride apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 16, 2026, 1:43 AM MT on the data set c5a2487a8bcd by `node tools/judged.mjs --set arsenal`, recorded again: the data set is the one of the replays before (c5a2487a8bcd), the build moved from 1abebc64bb to 30efd75988; views moved: still3: second 620.15 to 624.7. By the manager's ruling BUILD-40, point 6 (Dec 4, 2026, 12:10 AM MT), still1 (seed 20261204, rider none) and still2 (seed 20261206, rider none) ride apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. First values: they may move until the unit's first round, not after."
     },
     "screens-run": {
       "name": "The screens of a run",
@@ -736,7 +736,7 @@
           "shows": "sideways phone: Results",
           "seed": 20261203,
           "level": "LA1.1",
-          "second": 657.5,
+          "second": 659.983,
           "replay": "judged/la1-1-none-seed-20261203-phone-sideways.json",
           "end": "Victory"
         },
@@ -814,19 +814,19 @@
         "still11": {
           "window": "wide",
           "shows": "wide screen: the knight thrown from the saddle at his death",
-          "seed": 20261206,
+          "seed": 20261204,
           "level": "LA1.5",
-          "second": 407.367,
-          "replay": "judged/la1-5-none-seed-20261206-wide.json",
+          "second": 411.517,
+          "replay": "judged/la1-5-none-seed-20261204-wide.json",
           "afterEnd": 16
         },
         "still12": {
           "window": "ipad",
           "shows": "iPad: the knight thrown from the saddle at his death",
-          "seed": 20261205,
+          "seed": 20261207,
           "level": "LA1.5",
-          "second": 416.3,
-          "replay": "judged/la1-5-none-seed-20261205-ipad.json",
+          "second": 283.433,
+          "replay": "judged/la1-5-none-seed-20261207-ipad.json",
           "afterEnd": 16
         },
         "still13": {
@@ -848,7 +848,7 @@
           "afterEnd": 16
         }
       },
-      "viewsNote": "Set Dec 14, 2026, 12:24 AM MT on the data set c5a2487a8bcd by `node tools/judged.mjs --set screens-run`, recorded again: the data set moved from bfd6a73f2a82 to c5a2487a8bcd, the build moved from 13e37adf6c to 1abebc64bb; views moved: still1: second 651.533 to 642.267; still2: second 611.417 to 625.6; still3: second 266.267 to 286.967; still4: second 654.4 to 657.5; clip: second 322.55 to 480.4; still5: second 275 to 284.6; still6: seed 20261205 to 20261204, second 274.233 to 276.817, replay judged/la1-8-none-seed-20261205-ipad.json to judged/la1-8-none-seed-20261204-ipad.json; still7: second 313.583 to 303.583; still8: second 265.217 to 278.633; still9: second 313.583 to 303.583; still10: second 265.217 to 278.633; still11: seed 20261205 to 20261206, second 393.517 to 407.367, replay judged/la1-5-none-seed-20261205-wide.json to judged/la1-5-none-seed-20261206-wide.json; still12: seed 20261204 to 20261205, second 345.983 to 416.3, replay judged/la1-5-none-seed-20261204-ipad.json to judged/la1-5-none-seed-20261205-ipad.json; still13: seed 20261205 to 20261204, second 394.45 to 236.167, replay judged/la1-5-none-seed-20261205-phone-upright.json to judged/la1-5-none-seed-20261204-phone-upright.json; still14: second 398.517 to 248.35. By the lead's words of Dec 7, 2026, 2:54 AM MT (\"Seed 20261202 stays in every window\": the Defeat inside a ring by way A) and 12:39 PM MT (on the level whose first boss is the Warlord) and of Dec 9, 2026, 9:20 PM MT (\"The four stills of the knight thrown (screens-run still11 to still14) ride APART\": each window's first seed whose ride of the middle level ends by death), still5 (seed 20261204, rider none) and still6 (seed 20261204, rider none) and still7 (seed 20261206, rider none) and still8 (seed 20261205, rider none) and still9 (seed 20261206, rider none) and still10 (seed 20261205, rider none) and still11 (seed 20261206, rider none) and still12 (seed 20261205, rider none) and still13 (seed 20261204, rider none) and still14 (seed 20261205, rider none) ride apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. By the manager's ruling BUILD-41A, point 5 (b) (Dec 4, 2026, 12:42 AM MT), clip moved once, by its rule and by no hand: from the first chest of the ride that opens into an evolution to the one of them whose clip holds the most hands opened and closed, for the ruling's reason: a clip that shares its twenty seconds with the rider's shows the judge one thing twice; the move is logged as that ruling's. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 16, 2026, 1:43 AM MT on the data set c5a2487a8bcd by `node tools/judged.mjs --set screens-run`, recorded again: the data set is the one of the replays before (c5a2487a8bcd), the build moved from 1abebc64bb to 30efd75988; views moved: still4: second 657.5 to 659.983; still11: seed 20261206 to 20261204, second 407.367 to 411.517, replay judged/la1-5-none-seed-20261206-wide.json to judged/la1-5-none-seed-20261204-wide.json; still12: seed 20261205 to 20261207, second 416.3 to 283.433, replay judged/la1-5-none-seed-20261205-ipad.json to judged/la1-5-none-seed-20261207-ipad.json. By the lead's words of Dec 7, 2026, 2:54 AM MT (\"Seed 20261202 stays in every window\": the Defeat inside a ring by way A) and 12:39 PM MT (on the level whose first boss is the Warlord) and of Dec 9, 2026, 9:20 PM MT (\"The four stills of the knight thrown (screens-run still11 to still14) ride APART\": each window's first seed whose ride of the middle level ends by death), still5 (seed 20261204, rider none) and still6 (seed 20261204, rider none) and still7 (seed 20261206, rider none) and still8 (seed 20261205, rider none) and still9 (seed 20261206, rider none) and still10 (seed 20261205, rider none) and still11 (seed 20261204, rider none) and still12 (seed 20261207, rider none) and still13 (seed 20261204, rider none) and still14 (seed 20261205, rider none) ride apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. By the manager's ruling BUILD-41A, point 5 (b) (Dec 4, 2026, 12:42 AM MT), clip moved once, by its rule and by no hand: from the first chest of the ride that opens into an evolution to the one of them whose clip holds the most hands opened and closed, for the ruling's reason: a clip that shares its twenty seconds with the rider's shows the judge one thing twice; the move is logged as that ruling's. First values: they may move until the unit's first round, not after."
     },
     "screens-menus": {
       "name": "The menu screens",
@@ -939,7 +939,7 @@
           "ride": "judged/la1-1-none-seed-20261203-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 14, 2026, 12:24 AM MT on the data set c5a2487a8bcd by `node tools/judged.mjs --set screens-menus`. Of clip, the route returning: its level LA1.1 is entered on the seed 20261203 of the ride the views name for it in phoneUpright, and ridden by the tape of judged/la1-1-none-seed-20261203-phone-upright.json. Met by the presses of a road, as a player meets the screen, kept by the set as the config holds them and walked by `node tools/judged.mjs --check`: still1 on main_menu/saved (on a save made by riding judged/la1-1-none-seed-20261203-ipad.json on the page, the ride left midway, 1 press from the Title of the route returning); still2 on world_map/realm_save_a (on a save made by riding judged/la1-1-none-seed-20261203-ipad.json on the page to its end, 2 presses from the Title of the route returning); still3 on loadout/save_a (on a save made by riding judged/la1-1-none-seed-20261203-ipad.json on the page to its end, 4 presses from the Title of the route returning); still4 on store/weapons_found_none (on a save made by riding judged/la1-1-none-seed-20261203-ipad.json on the page to its end, 3 presses from the Title of the route returning). First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 16, 2026, 1:43 AM MT on the data set c5a2487a8bcd by `node tools/judged.mjs --set screens-menus`. Of clip, the route returning: its level LA1.1 is entered on the seed 20261203 of the ride the views name for it in phoneUpright, and ridden by the tape of judged/la1-1-none-seed-20261203-phone-upright.json. Met by the presses of a road, as a player meets the screen, kept by the set as the config holds them and walked by `node tools/judged.mjs --check`: still1 on main_menu/saved (on a save made by riding judged/la1-1-none-seed-20261203-ipad.json on the page, the ride left midway, 1 press from the Title of the route returning); still2 on world_map/realm_save_a (on a save made by riding judged/la1-1-none-seed-20261203-ipad.json on the page to its end, 2 presses from the Title of the route returning); still3 on loadout/save_a (on a save made by riding judged/la1-1-none-seed-20261203-ipad.json on the page to its end, 4 presses from the Title of the route returning); still4 on store/weapons_found_none (on a save made by riding judged/la1-1-none-seed-20261203-ipad.json on the page to its end, 3 presses from the Title of the route returning). First values: they may move until the unit's first round, not after."
     },
     "game": {
       "name": "The whole game",
@@ -977,7 +977,7 @@
           "shows": "iPad: the Results of the first run",
           "seed": 20261203,
           "level": "LA1.1",
-          "second": 651.1,
+          "second": 652.983,
           "replay": "judged/la1-1-none-seed-20261203-ipad.json",
           "end": "Victory"
         },
@@ -991,7 +991,7 @@
           "replay": "judged/la1-1-none-seed-20261203-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 14, 2026, 12:24 AM MT on the data set c5a2487a8bcd by `node tools/judged.mjs --set game`, recorded again: the data set moved from bfd6a73f2a82 to c5a2487a8bcd, the build moved from 13e37adf6c to 1abebc64bb; views moved: still3: second 308.483 to 312.517; still4: second 660.6 to 651.1. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 16, 2026, 1:43 AM MT on the data set c5a2487a8bcd by `node tools/judged.mjs --set game`, recorded again: the data set is the one of the replays before (c5a2487a8bcd), the build moved from 1abebc64bb to 30efd75988; views moved: still4: second 651.1 to 652.983. First values: they may move until the unit's first round, not after."
     },
     "film": {
       "name": "The showcase film",

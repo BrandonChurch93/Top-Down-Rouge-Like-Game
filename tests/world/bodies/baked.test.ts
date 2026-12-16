@@ -183,7 +183,6 @@ describe('THE BAKED EDGE: what the painter lays (src/world/bodies/regular.ts)', 
  * record is made anew over his pack (the case under the record's holds it: a line whose part the record counts whole fails).
  */
 const AHEAD: Record<string, string> = {
-  'body-la1-brigand-crossbowman-elite': 'row O1535, Dec 10, 2026: his head on its own layer (109 frames more, crest.py); the record anew over the sheets\' builder\'s pack of this cut is owed by the bodies\' builder',
 };
 /** The frames the source of a part names (assets-src/<part>/part.json). */
 const framesOfPart = (name: string): number => (JSON.parse(readFileSync(resolve(`assets-src/${name}/part.json`), 'utf8')) as { frames: unknown[] }).frames.length;
@@ -308,7 +307,6 @@ describe('THE BAKED EDGE: the sources (assets-src/body-common/bake.py)', () => {
   /** Ruled and baked, its line of the ledger's record owed: the record (assets-src/body-common/proof/baked-ledger.json) is made of a pack and holds a part only once the sheets' builder has packed it. A listed part the record names is red: its line goes in the sha that makes the record anew. */
   const RECORD_OWED: Record<string, string> = {
     'body-la1-battering-rammer-tougher': 'Dec 11, 2026, 4:17 AM MT, the lead\'s gp195: baked by the giants painter; the record anew over the pack that holds it is owed by the bodies builder',
-    'body-la1-ironclad-captain': 'Dec 11, 2026, 5:28 AM MT, the lead\'s bod193: his edge baked by the giants painter; the record anew over the pack that holds it is owed by the bodies builder',
     'body-la1-ogre-knight-tougher': 'Dec 14, 2026, 1:45 AM MT, the lead\'s pr325: baked by the bodies builder, working pictures, in no pack; the record anew over the pack that holds it is owed by the bodies builder',
     'body-la1-camp-looter-tougher': 'Dec 14, 2026, 5:33 PM MT, a working pick of the bodies builder read by floor reader 2, on the ground of the lead\'s gp195 as his pr325 has the Ogre Knight\'s: baked by the bodies builder, working pictures, in no pack; the record anew over the pack that holds it is owed by the bodies builder',
     'body-la1-rookery-gargoyle-tougher': 'Dec 15, 2026, 6:22 AM MT, the lead\'s fr9xl (2) on his bod329a to bod332a: baked by the bodies builder, working pictures, three keys filled, in no pack; the record anew over the pack that holds it is owed by the bodies builder',

@@ -52,7 +52,8 @@ import type { RunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { needOf, over, panesOf, widestPiece, widths } from '../../../src/ui/own-words';
 import { nameOf, words } from '../../../src/ui/words';
-import { carried, G2_READS_FILES_MS } from './g2-kit';
+import { RIDES_LOOP_MS } from '../fit/patience';
+import { carried } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 const DEFEAT = 'defeat';
@@ -158,7 +159,7 @@ describe('The hint of the first defeat', () => {
       expect(need!.height, `${c.name}, ${id}: the line's height`).toBeLessThanOrEqual(line.box![H]! + NEAR);
       expect(over(widestPiece(line, c.file)!, line.box![W]!), `${c.name}, ${id}: a word wider than the box`).toBe(false);
     }
-  }, G2_READS_FILES_MS);
+  }, RIDES_LOOP_MS);
 
   it('in every other case the line is hidden', () => {
     const { state, ui } = fallen();
@@ -176,7 +177,7 @@ describe('The hint of the first defeat', () => {
     // A Victory holds no line and is given none.
     const won = { ...state, run: { ...state.run, end: { ...state.run.end!, route: 'clear' as const } } };
     for (const c of carried(VICTORY)) expect(byKey(boundAs(VICTORY, c, won, { ...ui, firstBuy: told(covers) }), HINT).length, c.name).toBe(0);
-  }, G2_READS_FILES_MS);
+  }, RIDES_LOOP_MS);
 
   it('a tick after the first boss time shows it as the tick of it does', () => {
     const { state, ui } = fallen();
@@ -306,7 +307,7 @@ describe('The hint of the first defeat', () => {
         if (rows.length > 0) expect(pane.box[H]!, `${c.name}: ${pane.name} holds its first row`).toBeGreaterThanOrEqual(rows[0]!.top + rows[0]!.high - NEAR);
       }
     }
-  }, G2_READS_FILES_MS);
+  }, RIDES_LOOP_MS);
 
   it('inside a ring, the damage\'s window the hint made shorter rests on whole rows, at its start and at its end, and a row that grew keeps its words together', () => {
     // The lead's yes of Dec 6, 2026, 2:41 PM MT ("by my rule of 8:50 AM (what scrolls rests on whole rows): the
@@ -376,7 +377,7 @@ describe('The hint of the first defeat', () => {
     console.log(`results-first-buy: ${String(held.length)} window(s) of the damage made shorter by the hint; ${String(faults.length)} fault(s)`);
     expect(held.length).toBeGreaterThan(0);
     expect(faults, faults.join('\n')).toEqual([]);
-  }, G2_READS_FILES_MS);
+  }, RIDES_LOOP_MS);
 
   it('inside a ring with the line not shown, or with no form at hand, the file is bound as it was', () => {
     const { state, ui } = fallen();
@@ -386,7 +387,7 @@ describe('The hint of the first defeat', () => {
       expect(JSON.stringify(boundAs(DEFEAT, c, state, { ...ui, firstBuy: told([]) })), c.name).toBe(plainly);
       expect(JSON.stringify(boundAs(DEFEAT, c, state, { ...ui, firstBuy: told([KINDS[0]![0]]) }, false)), c.name).toBe(JSON.stringify(boundAs(DEFEAT, c, state, ui, false)));
     }
-  }, G2_READS_FILES_MS);
+  }, RIDES_LOOP_MS);
 
   it('a ride on the first level holds no loan: no weapon is revealed on it, and the moment of a weapon revealed never meets the line', () => {
     expect(loanAt(levelId(FIRST), [])).toBeNull();
