@@ -131,6 +131,8 @@ describe('a ride left lets its single pictures go', () => {
   it('every row of the register is held in the menus after the ride, as before', async () => {
     const { kit } = await kitOf();
     await kit.hold!(RUN, [ONE]);
+    // In the ride some row of the register is not given: with none let go, or no row at all, the walk below holds on nothing.
+    expect(addressesOf(MADE_UP).filter((address) => kit.texture(address) === undefined).length).toBeGreaterThan(0);
     await kit.hold!(MENUS);
     for (const address of addressesOf(MADE_UP)) expect(kit.texture(address), address).toBeDefined();
   });
@@ -203,6 +205,8 @@ describe('a ride left lets its single pictures go', () => {
     kit.ask!(ONE);
     await kit.asked!();
     const one = kit.texture(ONE);
+    // The asking brought the picture: with none the last line of the case holds none equal to none.
+    expect(one).toBeDefined();
     const from = log.length;
     await kit.hold!(MENUS);
     expect(since(log, from, 'unload')).toEqual([]);
@@ -215,6 +219,8 @@ describe('a ride left lets its single pictures go', () => {
     kit.ask!(ONE);
     await kit.asked!();
     const one = kit.texture(ONE);
+    // The asking brought the picture: with none the last line of the case holds none equal to none.
+    expect(one).toBeDefined();
     const from = log.length;
     await kit.hold!(MENUS);
     expect(since(log, from, 'unload')).toEqual([]);
