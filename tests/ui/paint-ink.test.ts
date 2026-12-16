@@ -92,7 +92,7 @@ describe('a part the register draws in one ink', () => {
       }
     }
     console.log(`ink: the committed register holds ${inked.length} rows in one ink: ${inked.map((name) => `${name} ${COMMITTED.parts[name]!.ink_colour}, asked ${asks.get(name) ?? 0} times in ${screens.get(name)?.size ?? 0} screens`).join('; ') || 'none'}`);
-    expect(inked.length).toBeGreaterThanOrEqual(0);
+    expect(inked.length).toBeGreaterThan(0);
   }, patience('paintInkAsked'));
 });
 
@@ -110,7 +110,7 @@ describe('the painter draws a part in its ink', () => {
     pixi.DOMAdapter.set({ ...pixi.DOMAdapter.get(), createCanvas: () => ({ getContext: () => null }) } as unknown as Parameters<typeof pixi.DOMAdapter.set>[0]);
   });
 
-  const kit = (): Kit => ({ register: MADE, texture: () => pixi.Texture.WHITE, face: () => paint.STAND_IN_FACE, stamp: () => 1, ready: Promise.resolve(), faults: [] }) as unknown as Kit;
+  const kit = (): Kit => ({ register: MADE, texture: () => pixi.Texture.WHITE, face: () => paint.STAND_IN_FACE, stamp: () => 1, ready: Promise.resolve(), faults: () => [] });
   const icon = (part: string): Item => ({ kind: 'rect', rect: BOX, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: 1, piece: piece(part) });
   type Kid = { constructor: unknown; label: string; filters: unknown; children: Kid[] };
   const drawn = (part: string): { painter: { destroy(): void }; kids: Kid[] } => {
