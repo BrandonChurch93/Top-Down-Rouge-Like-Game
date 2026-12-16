@@ -78,6 +78,8 @@ describe('which pictures are held at each of the three times (heldIn)', () => {
 
   it('RED CONTROL: with no row of hold over the time over a ride holds what a ride holds', () => {
     const { register } = readRegister({ ...RAW, parts: Object.fromEntries(Object.entries(RAW.parts).filter(([, part]) => part.hold !== OVER)) });
+    // A ride holds some row of this register: with none held the line below holds none equal to none.
+    expect(heldIn(register, RUN).length).toBeGreaterThan(0);
     expect(heldIn(register, OVER)).toEqual(heldIn(register, RUN));
   });
 });
@@ -113,6 +115,8 @@ describe('the kit at the three times, and the single pictures asked for', () => 
     const kit = paint.kitOf(MADE_UP, ioOf(log));
     await kit.ready;
     const stays = new Map(heldIn(MADE_UP, RUN).map((address) => [address, kit.texture(address)]));
+    // Each picture a ride holds is there at the start: with none the last line of the case holds none equal to none.
+    for (const [address, texture] of stays) expect(texture, address).toBeDefined();
 
     let from = log.length;
     await kit.hold!(RUN, []);
@@ -205,6 +209,8 @@ describe('the kit at the three times, and the single pictures asked for', () => 
       kit.ask!(TWO);
       await kit.asked!();
       const two = kit.texture(TWO);
+      // The asking brought the picture of TWO: with none the line that holds it the same after the telling holds none equal to none.
+      expect(two).toBeDefined();
       expect(kit.texture(ONE)).toBeDefined();
 
       const from = log.length;
@@ -272,6 +278,8 @@ describe('the kit at the three times, and the single pictures asked for', () => 
       kit.ask!(ONE);
       await kit.asked!();
       const one = kit.texture(ONE);
+      // The asking brought the picture: with none the last line of the case holds none equal to none.
+      expect(one).toBeDefined();
       const from = log.length;
       await kit.hold!(RUN);
       expect(since(log, from, 'unload')).not.toContain(ONE);
