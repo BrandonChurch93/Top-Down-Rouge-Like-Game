@@ -34,7 +34,10 @@
 //                                                      (tools/lib/judged-names.mjs); exit 1 names each file the
 //                                                      list lacks and each row that stands no longer. A file a
 //                                                      narrowed tree does not lay is read from git's own store,
-//                                                      nothing fetched; one the store lacks is said NOT READ
+//                                                      nothing fetched; one the store lacks is said NOT READ.
+//                                                      A file that gives a ride's file name with no folder
+//                                                      before it, held by no folder of stored rides, is
+//                                                      printed NOT TAKEN: no row of the list and no fault
 //   node tools/judged.mjs --names --write             the same reading, and the list written by it: after a set
 //                                                      that stores rides under other names, and after a cure
 //   --seed N        the first seed tried (default: `seed` of the config); with --ride, the one seed ridden
@@ -66,7 +69,7 @@ import { CLIP_ROUTES, CONFIG, configWindows, kindOf, roadLacks, ROUTE_LEVEL_SECO
 import { ROUTE_PAGE_NEEDS, routeWalk, writeWindow } from './views.mjs';
 import { JUDGED_DIR, REPLAY_DIRS, checkFile, differenceWords, knownWords, openRules } from './lib/replay-run.mjs';
 import { refuseDataOnDisk } from './lib/judged-data.mjs';
-import { NAMES_LIST, NAMES_WRITE, namesOf, namesWords } from './lib/judged-names.mjs';
+import { NAMES_LIST, NAMES_WRITE, namesOf, namesWords, notTakenWords } from './lib/judged-names.mjs';
 import { findMoment } from './lib/judged-find.mjs';
 import { childHand, jobsOf, ridePool } from './lib/judged-jobs.mjs';
 import { BOTS, chestShowOf, dropMeasures, endScreen, fallMeasures, firstChestFault, firstMomentOf, flashMeasures, momentsOf, keptAlive, pictureMeasures, raiseWords, raisesOf, recordRide, replayName, rideReadings, traceMeasures, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
@@ -1815,6 +1818,8 @@ async function rideLevels(a) {
  * `--names`: the files that name a stored ride the tree does not hold, read against their list; with `--write`
  * the list is written by the reading (the lead's word of Dec 12, 2026, 7:38 AM MT: "one list of every file
  * that still names a removed ride, and a test that holds it"). It rides nothing and reads no data of the game.
+ * Before its last line it prints each file that gives a ride's file name bare which no folder of stored rides
+ * holds (row O4415, the lead's pr443 (2): "so that no such name passes in silence"); the exit is the list's alone.
  * @param {boolean} write
  * @returns {number} the exit code
  */
@@ -1822,6 +1827,7 @@ export function names(write) {
   const read = namesOf(at('.'));
   if (read === null) throw new Error('git does not answer for the files of the repo: the names are NOT READ, and nothing is said of the list.');
   const said = namesWords(read);
+  for (const entry of read.notTaken) console.log(`judged: ${notTakenWords(entry, read.paths)}`);
   if (write) {
     writeFileSync(at(NAMES_LIST), read.written);
     console.log(`judged: PASS  ${NAMES_LIST} is written: ${said}; read it, then commit it`);

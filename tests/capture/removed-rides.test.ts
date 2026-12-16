@@ -12,12 +12,17 @@
 // (tests/capture/data-on-disk.test.ts): where the data on disk is turned it says NOT JUDGED, though no name
 // hangs on the data (PICK: the folder's rule kept whole; to undo, the list's two cases in a file that names
 // no command).
+//
+// A RIDE'S FILE NAME WITH NO FOLDER BEFORE IT (row O4415; the lead's pr434 (1) (iii), as pr443 (2) gives it, Dec 16, 2026:
+// "a file that names a stored ride by its bare name is either a row of the list or is printed by the tool as a
+// name not taken, so that no such name passes in silence"). The list holds a ride by its path; a bare name is
+// no row, and the cases marked O4415 hold that the tool says each one no folder of stored rides holds.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import './not-judged.setup';
 import { RIDE_FOLDERS } from '../../tools/lib/judged-data.mjs';
-import { LIST_WORDS, NAMES_LIST, NAMES_WRITE, NOT_WALKED, TEXT_ENDINGS, isWalked, kindOfFile, listFaults, listOf, namesOf, namesWords, removedNames, rideNamesIn, storedNow } from '../../tools/lib/judged-names.mjs';
+import { LIST_WORDS, NAMES_LIST, NAMES_WRITE, NOT_WALKED, TEXT_ENDINGS, bareNamesIn, isWalked, kindOfFile, listFaults, listOf, namesOf, namesWords, notTakenWords, removedNames, rideNamesIn, storedNow } from '../../tools/lib/judged-names.mjs';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 /** The whole tree is walked and git asked twice: seconds on a quiet machine, held far under this beside others. */
@@ -27,6 +32,7 @@ vi.setConfig({ testTimeout: TREE_TIME_LIMIT_MS, hookTimeout: TREE_TIME_LIMIT_MS 
 
 type Row = { file: string; kind: string; rides: string[] };
 type FileOf = { path: string; id: string | null };
+type Taken = { file: string; kind: string; names: string[] };
 
 // Names of the cases' own, made of parts so that this file names no ride: a level's word, a rider, a seed.
 const folders = RIDE_FOLDERS as readonly string[];
@@ -37,6 +43,8 @@ const fake = (laid: Record<string, string>, stored: Record<string, string> = {})
   stored: (id: string) => stored[id] ?? null,
 });
 const files = (...paths: string[]): FileOf[] => paths.map((path) => ({ path, id: `id-of-${path}` }));
+/** A ride's file name with no folder before it: the last part of its path. */
+const bare = (path: string): string => path.split('/').at(-1)!;
 
 describe('the names of stored rides in a text', () => {
   it('are the paths in a folder of stored rides whose file begins with a level\'s word, each once, sorted', () => {
@@ -49,6 +57,13 @@ describe('the names of stored rides in a text', () => {
     expect(rideNamesIn(`x${ride(1)} my-${ride(1)}`)).toEqual([]);
     // A longer path that ends in a ride's folder is named whole by its text and is another file.
     expect(rideNamesIn(`out/work/${ride(1)}`)).toEqual([]);
+  });
+  it('are not a ride\'s file name with no folder before it: that is given apart, each once, sorted (O4415)', () => {
+    const text = `--ride ${bare(ride(2))} and '${bare(ride(1))}', then \`${bare(ride(2))}\`; ${ride(3)}; elsewhere/${bare(ride(4))}; out/work/${ride(5)}`;
+    expect(rideNamesIn(text)).toEqual([ride(3)]);
+    expect(bareNamesIn(text)).toEqual([bare(ride(1)), bare(ride(2))].sort());
+    // A name that is the end of a longer word or of a path is another file's, and a name without a level's word is no ride's.
+    expect(bareNamesIn(`my-${bare(ride(1))} a.${bare(ride(1))} a_${bare(ride(1))} A${bare(ride(1))} ${folders[0]}/${bare(ride(1))} a.json`)).toEqual([]);
   });
 });
 
@@ -111,6 +126,24 @@ describe('the rows of the files that name a ride the tree does not hold', () => 
     const out = Object.keys(NOT_WALKED)[0]!;
     removedNames(files(ride(7), `${out}a.md`, 'a/b.md'), disk);
     expect(read).toEqual(['a/b.md']);
+  });
+  it('take no bare file name for a ride, and say apart each file that gives one no folder of stored rides holds (O4415)', () => {
+    const last = ride(4, folders.at(-1));
+    const all = [...files('a/bare.md', 'a/both.ts', 'a/far.md', 'a/held.mjs', 'a/last.md'), { path: held, id: 'id-ride' }, { path: last, id: 'id-last' }];
+    const { rows, notRead, notTaken } = removedNames(all, fake({
+      'a/bare.md': `measured on \`${bare(gone)}\``,
+      'a/both.ts': `${gone} and '${bare(gone)}' and '${bare(ride(7))}'`,
+      'a/held.mjs': `at('${folders[0]}', '${bare(held)}')`,
+      'a/last.md': `the ride ${bare(last)}`,
+    })) as { rows: Row[]; notRead: string[]; notTaken: Taken[] };
+    // The rows are as they were: the path alone makes one.
+    expect(rows).toEqual([{ file: 'a/both.ts', kind: 'tool', rides: [gone] }]);
+    expect(notRead).toEqual(['a/far.md']);
+    // A bare name some folder of stored rides holds a file of is said of no file; of a file not read nothing is said.
+    expect(notTaken).toEqual([
+      { file: 'a/bare.md', kind: 'record', names: [bare(gone)] },
+      { file: 'a/both.ts', kind: 'tool', names: [bare(gone), bare(ride(7))].sort() },
+    ]);
   });
 });
 
@@ -181,6 +214,23 @@ describe('what a reading says of itself', () => {
     expect(far).toContain('1 row of the list carried');
     expect(far).toContain('a/far.md');
   });
+  it('counts the files that give a ride\'s file name bare, and says of each which names are NOT TAKEN and what the tree holds of their kind (O4415)', () => {
+    const tall = bare(ride(2, folders[0], '-tall'));
+    const entry: Taken = { file: 'a/bare.md', kind: 'record', names: [bare(ride(2)), tall].sort() };
+    const paths = ['a/bare.md', ride(3), ride(6, folders.at(-1))];
+    const words = notTakenWords(entry, paths) as string;
+    expect(words).toMatch(/^NOT TAKEN {2}a\/bare\.md \(record\)/);
+    expect(words).toContain(`${bare(ride(2))} (the tree holds of its level, rider and window: ${[ride(3), ride(6, folders.at(-1))].join(', ')})`);
+    expect(words).toContain(`${tall} (the tree holds no ride of its level, rider and window)`);
+    for (const folder of folders) expect(words, folder).toContain(`${folder}/`);
+    expect(words).toMatch(/no row of the list and no fault/);
+    const one = namesWords({ rows: [], notRead: [], carried: [], notTaken: [entry] }) as string;
+    expect(one).toMatch(/^no file names a stored ride the tree does not hold; 1 file gives /);
+    expect(one).toContain('NOT TAKEN');
+    expect(namesWords({ rows: [], notRead: [], carried: [], notTaken: [entry, { ...entry, file: 'a/other.md' }] })).toMatch(/; 2 files give /);
+    // Where no file gives one, the line is as it was, to the letter.
+    expect(namesWords({ rows: [], notRead: [], carried: [], notTaken: [] })).toBe('no file names a stored ride the tree does not hold');
+  });
 });
 
 describe('the list of this repo', () => {
@@ -190,6 +240,30 @@ describe('the list of this repo', () => {
     expect(read!.faults).toEqual([]);
     expect(existsSync(join(ROOT, NAMES_LIST))).toBe(true);
     expect(readFileSync(join(ROOT, NAMES_LIST), 'utf8')).toBe(read!.written);
+  }, TREE_TIME_LIMIT_MS);
+  it('is moved by no bare name, and the command prints each file that gives one before its last line (O4415)', async () => {
+    const read = namesOf(ROOT) as { paths: string[]; rows: Row[]; faults: string[]; notTaken: Taken[] } | null;
+    expect(read, 'git does not answer for the files of the repo').not.toBeNull();
+    const lines = read!.notTaken.map((entry) => `judged: ${notTakenWords(entry, read!.paths)}`);
+    // What is not taken is of files of the repo, each once, in their order, and every name is held by no folder.
+    const givers = read!.notTaken.map((entry) => entry.file);
+    expect(givers).toEqual([...new Set(givers)].sort());
+    for (const entry of read!.notTaken) {
+      expect(read!.paths, entry.file).toContain(entry.file);
+      expect(entry.names.length, entry.file).toBeGreaterThan(0);
+      for (const name of entry.names) for (const folder of folders) expect(read!.paths, `${entry.file}: ${name}`).not.toContain(`${folder}/${name}`);
+    }
+    const { names } = await import('../../tools/judged.mjs');
+    const said: string[] = [];
+    const log = vi.spyOn(console, 'log').mockImplementation((line?: unknown) => { said.push(String(line)); });
+    let exit: number;
+    try { exit = names(false) as number; } finally { log.mockRestore(); }
+    // The exit is the list's alone: a bare name makes no fault.
+    expect(exit).toBe(read!.faults.length === 0 ? 0 : 1);
+    expect(said.filter((line) => line.startsWith('judged: NOT TAKEN'))).toEqual(lines);
+    expect(said.at(-1)).toMatch(read!.faults.length === 0 ? /^judged: PASS / : /^judged: FAIL /);
+    if (lines.length > 0) expect(said.at(-1)).toContain('NOT TAKEN');
+    expect(said.slice(0, lines.length)).toEqual(lines);
   }, TREE_TIME_LIMIT_MS);
 });
 
