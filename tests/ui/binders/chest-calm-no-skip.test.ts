@@ -15,6 +15,7 @@ import { kids } from '../../../src/ui/bind';
 import { bind, chestOf, showMoment } from '../../../src/ui/binders/chest';
 import type { ShowAt, ShowPart } from '../../../src/ui/binders/chest';
 import { FIRST } from '../../../src/ui/binders/teach_captions';
+import { standInPart } from '../../../src/ui/compose';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { RunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
@@ -58,6 +59,12 @@ function shown(elements: LayoutElement[]): LayoutElement[] {
   return out;
 }
 const says = (elements: LayoutElement[], key: string): number => shown(elements).filter((el) => el.text_key === key).length;
+/** The piece an element is drawn as: its part, else the kit's piece its picture stands in for (src/ui/compose.ts `standInPart`). */
+const anyCut = (): boolean => true;
+const pieceOf = (el: LayoutElement): string | undefined => el.part ?? standInPart(el.picture, anyCut);
+/** The chest by the name the carried file gives it: the piece an element of its own stands in for, as the binder finds a file's chest. */
+const chestsOf = (file: LayoutFile): string[] => file.elements.filter((el) => el.part === undefined).map(pieceOf).filter((piece): piece is string => piece !== undefined);
+const stands = (elements: LayoutElement[], piece: string): number => shown(elements).filter((el) => pieceOf(el) === piece).length;
 
 describe('the calm frame of the chest\'s show', () => {
   let sim: Sim;
@@ -75,12 +82,15 @@ describe('the calm frame of the chest\'s show', () => {
     const files = calm();
     expect(files.length).toBeGreaterThan(FIRST);
     for (const c of files) {
+      const chests = chestsOf(c.file);
+      if (chests.length !== FIRST) faults.push(`${c.name}: the carried file names ${chests.length} chests`);
       for (const [which, state] of [['the first chest', sim.state], ['a later chest', later]] as const) {
         const elements = bound(structuredClone(state), c.file, given(CALM));
         const skips = says(elements, KEY_SKIP);
         if (skips > 0) faults.push(`${which}, ${c.name}: ${skips} Skip shown on the calm frame`);
         if (says(elements, KEY_TITLE) !== FIRST) faults.push(`${which}, ${c.name}: ${says(elements, KEY_TITLE)} titles`);
         if (says(elements, KEY_GOLD) !== FIRST) faults.push(`${which}, ${c.name}: ${says(elements, KEY_GOLD)} gold figures`);
+        for (const chest of chests) if (stands(elements, chest) !== FIRST) faults.push(`${which}, ${c.name}: ${stands(elements, chest)} of ${chest} shown`);
       }
     }
     console.log(`the calm frame: ${files.length} files, each on the first chest and a later one; ${faults.length} faults`);
