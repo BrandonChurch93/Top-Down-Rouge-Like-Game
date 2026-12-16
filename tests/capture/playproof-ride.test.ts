@@ -12,6 +12,7 @@ import './not-judged.setup';
 import { gameCalls } from '../../src/capture/game-interface';
 import { buildData, createSim, firstRideStart } from '../../src/sim/index';
 import type { InputBody, ReplayFile, State } from '../../src/sim/index';
+import type { Modules } from '../../src/sim/contract/index';
 import { LIVE_SCREENS } from '../../src/ui/flow';
 import { SEAM, playRoute } from '../../tools/playproof.mjs';
 import { createFakeGame } from './fake/game';
@@ -58,6 +59,34 @@ function headless(): ReplayFile {
   return run.replay();
 }
 
+/**
+ * The fake's rules with the chest of each minute, where each chest PAYS: at its Collect the run's gold grows by one
+ * draw of the run's own seed (a whole number of the rules' stream of the gold carrier; no number of the game). The
+ * fake's own rules end every ride of the level alike, whatever seed rode and whatever the page asked; on these the
+ * end of a ride (the banked gold of its RunEnd) says which seed it rode on. Row O4427.
+ */
+function payingModules(): Modules {
+  const own = buildChestModules();
+  return {
+    ...own,
+    chests: {
+      ...own.chests,
+      overlayInput(state, ctx, input) {
+        const open = state.run.overlay;
+        own.chests.overlayInput(state, ctx, input);
+        if (open !== null && open.kind === 'chest' && state.run.overlay === null) state.gold.collected += ctx.stream('gold.carrier').uint32();
+      },
+    },
+  };
+}
+
+/** The end of a ride of the paying rules under Node, on a seed. */
+function paidEnd(seed: number): ReplayFile['end'] {
+  const run = createSim(firstRideStart(), seed, 'computer', payingModules(), { data });
+  while (run.state.run.end === null) run.step(answer(run.state));
+  return run.replay().end;
+}
+
 const collects = (file: ReplayFile): number => file.inputs.filter((i) => i.type === 'prompt' && i.prompt === 'chestCollect').length;
 const picks = (file: ReplayFile): number => file.inputs.filter((i) => i.type === 'pick').length;
 
@@ -73,8 +102,9 @@ afterEach(() => vi.unstubAllGlobals());
 interface Pressed { id: string; screen: string }
 
 /** The page and the device of a ride on the fake: what the proof calls, with the fake under it. */
-function stand({ asksLand = false, ...options }: { chests?: boolean; reveal?: boolean; lesson?: boolean; asksLand?: boolean }) {
-  const game: FakeGame = createFakeGame({ windows: windows(), window: 'wide', ...options });
+function stand({ asksLand = false, pays = false, ...options }: { chests?: boolean; reveal?: boolean; lesson?: boolean; asksLand?: boolean; pays?: boolean }) {
+  // `pays`: the runs of this page ride the paying rules (payingModules), whose end tells the seed.
+  const game: FakeGame = createFakeGame({ windows: windows(), window: 'wide', ...options, ...(pays ? { rules: payingModules } : {}) });
   const calls = gameCalls(game);
   // A page that asks the door for the level's land at the press that starts it (src/app/core.ts, R119, the
   // lead's ruling of Dec 4, 2026, 2:58 PM MT): the ride begins when the door has answered, the screen before
@@ -227,14 +257,23 @@ describe('a page that asks for the level\'s land at the press that starts it', (
     expect(played.replay.inputs).toEqual(whole.inputs);
   });
 
+  it('can tell a ride by its end where the chests pay: on such rules the ride of the next seed ends otherwise', () => {
+    expect(paidEnd(SEED + 1)).not.toEqual(paidEnd(SEED));
+  });
+
   it('rides the state-reading rider on such a page as on one that asks nothing', async () => {
-    const one = stand({ chests: true, asksLand: true });
+    // Both pages ride the paying rules: on the fake's own the end of a ride is the level's, whatever seed rode,
+    // and so are its steps and its inputs. Here a ride that began on another seed than the proof gave the page
+    // ends otherwise, and the end can tell it (row O4427).
+    const one = stand({ chests: true, asksLand: true, pays: true });
     const played = await playRoute({ page: one.page }, one.device, tape(), 'first', dir, live());
-    const plain = stand({ chests: true });
+    const plain = stand({ chests: true, pays: true });
     const before = await playRoute({ page: plain.page }, plain.device, tape(), 'first', dir, live());
     expect(played.end).toEqual(before.end);
     expect(played.steps).toBe(before.steps);
     expect(played.replay.inputs).toEqual(before.replay.inputs);
+    // The pages rode the paying rules, on the seed the proof gave: the plain page ends as their ride under Node.
+    expect(before.end).toEqual(paidEnd(SEED));
   });
 });
 
