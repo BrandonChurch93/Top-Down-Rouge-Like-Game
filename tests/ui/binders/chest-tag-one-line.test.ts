@@ -27,7 +27,7 @@ import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { linesTold } from '../../../src/ui/line-break';
 import { widths } from '../../../src/ui/own-words';
 import { words } from '../../../src/ui/words';
-import { G2_READS_FILES_MS, carried, composedOf } from './g2-kit';
+import { FAMILIES, G2_READS_FILES_MS, TEXT_SIZES, carried, composedOf } from './g2-kit';
 
 const FIRST = 1;
 const SEED = 1;
@@ -63,9 +63,9 @@ function firstChest(): Sim {
 function* shownIn(list: LayoutElement[]): Generator<LayoutElement> { for (const el of list) if (el.hidden !== true) { yield el; yield* shownIn(kids(el)); } }
 const said = (el: LayoutElement): string => words(el.text_key!, el.vars);
 /** The files of the chest whose rows hold a stat line as composed. */
-const summaries = (): { name: string; file: LayoutFile }[] => carried(SCREEN)
+const summaries = (): { name: string; family: string; size: string; file: LayoutFile }[] => carried(SCREEN)
   .filter((c) => rewardRows(c.file.elements).some((row) => [...each(kids(row))].some((el) => el.text_key !== undefined && el.text_key !== KEY_RANK)))
-  .map((c) => ({ name: c.name, file: c.file }));
+  .map((c) => ({ name: c.name, family: c.family, size: c.size, file: c.file }));
 /** The page of a file with its rows paid by `mix`, bound as the folder's tests bind (the page binds alike: chest-as-the-page-binds.test.ts). */
 function bindNow(state: State, file: LayoutFile): { elements: LayoutElement[]; rows: LayoutElement[] } {
   const elements = structuredClone(file.elements);
@@ -78,15 +78,19 @@ describe("a word of the chest's list is told no more lines than its row gives it
   let sim: Sim;
   beforeAll(async () => { await widths(); sim = firstChest(); }, G2_READS_FILES_MS);
 
-  it('for every rank the data can pay, in every summary of every window at the three Text sizes: the breaker tells each word of a row the lines its element has, and the composer hands the painter no more', () => {
+  it('for every rank the data can pay, in every summary of every window at the three Text sizes: the breaker tells no word of a row more lines than its element has, and the composer, asked of every page a fault was found on and of every page that begins a new set of rows, hands the painter no more', () => {
     const state = structuredClone(sim.state);
     const overlay = chestOf(state)!;
     const pattern = overlay.places.find((p) => p.kind === 'rank')!;
     const all = pays();
     const told: string[] = [];
     let asked = 0;
+    let answered = 0;
     let composed = 0;
-    for (const { name, file } of summaries()) {
+    let handed = 0;
+    const files = summaries();
+    const lacking = FAMILIES.flatMap((family) => TEXT_SIZES.map((size) => `${family}${size}`)).filter((pair) => !files.some((s) => `${s.family}${s.size}` === pair));
+    for (const { name, file } of files) {
       const rows = rewardRows(file.elements).length;
       const stride = Math.max(FIRST, Math.floor(all.length / rows));
       for (let k = 0; k < all.length; k++) {
@@ -100,6 +104,7 @@ describe("a word of the chest's list is told no more lines than its row gives it
           if (el.text_key === undefined) continue;
           asked += FIRST;
           const lines = linesTold(el, file, said(el));
+          if (lines !== null) answered += FIRST;
           const may = el.lines ?? FIRST;
           if (lines !== null && lines.length > may) { wrong = true; told.push(`${at}, ${el.name}: ${JSON.stringify(lines)} in [${(el.box ?? []).join(', ')}], where it may take ${may}`); }
         }
@@ -107,14 +112,18 @@ describe("a word of the chest's list is told no more lines than its row gives it
         if (!wrong && k % rows !== 0) continue;
         composed += FIRST;
         for (const item of composedOf(file, b.elements).items) {
+          if (item.kind === 'text' && item.told !== undefined) handed += FIRST;
           if (item.kind !== 'text' || item.told === undefined || item.told.length <= item.lines) continue;
           told.push(`${at}, composed: ${JSON.stringify(item.told)} in a room of ${item.rect.width} by ${item.rect.height} px, where it may take ${item.lines}`);
         }
       }
     }
-    console.log(`the chest's list, the lines told: ${asked} words asked of the breaker, ${composed} pages composed, ${told.length} told more lines than they may take`);
+    console.log(`the chest's list, the lines told: ${asked} words asked of the breaker, ${answered} answered by it, ${composed} pages composed, ${handed} text items told lines by the composer, ${told.length} told more lines than they may take`);
     expect(asked).toBeGreaterThan(0);
+    expect(answered).toBeGreaterThan(0);
     expect(composed).toBeGreaterThan(0);
+    expect(handed).toBeGreaterThan(0);
+    expect(lacking, 'a family at a Text size with no summary').toEqual([]);
     expect(told.length, told.slice(0, 40).join('\n')).toBe(0);
   }, G2_READS_FILES_MS);
 });
