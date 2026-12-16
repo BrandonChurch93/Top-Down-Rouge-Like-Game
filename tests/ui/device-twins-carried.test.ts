@@ -72,6 +72,9 @@ const NO_TOUCH = 'computer';
  *    tip where the page stands after the press, and with the legend at the foot it finds "no place of the list
  *    at which Export is whole in view and the tip lies on it alone". A twin of a form with the tip comes out of
  *    that build() or is not laid (the second screens helper's word of Dec 11, 2026, 12:20 PM MT).
+ *  - save_from_pause_export_done_not_approved: the twins of both devices are OWED. The moment came from main at
+ *    the laying-in of Dec 15, 2026 and was never laid by the tool (pipeline/compose/lay.py for the module
+ *    settings); the keeper's row O4361. The line goes the day they are laid.
  */
 const NO_TWIN: readonly { moment: string; family?: string; size?: number }[] = [
   { moment: 'controls_touch_only' },
@@ -80,6 +83,7 @@ const NO_TWIN: readonly { moment: string; family?: string; size?: number }[] = [
   { moment: 'save_no_run_read_only_not_approved', family: 'upright_phone' },
   { moment: 'save_cannot_save_export_done_not_approved', family: 'sideways_phone' },
   { moment: 'save_no_run_cannot_save_export_done_not_approved', family: 'sideways_phone' },
+  { moment: 'save_from_pause_export_done_not_approved' },
 ];
 
 type Element = { part?: unknown; text?: unknown; name?: unknown; box?: unknown; [key: string]: unknown };
