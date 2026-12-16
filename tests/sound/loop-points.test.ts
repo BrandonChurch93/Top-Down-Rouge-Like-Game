@@ -138,7 +138,9 @@ function engine(planned = false, tapped = true) {
   const hold = (cue: string, points?: Points): void => (sound.hold as Hold).call(sound, cue, bufferOf(cue), points);
   /** The voices made for a cue, oldest first. */
   const voices = (cue: string): FakeSource[] => context.sources.filter((source) => source.buffer === bufferOf(cue));
-  return { sound, hold, voices };
+  /** Every voice the made browser was asked for, whatever it plays: one made with another buffer, or with none, is among them. */
+  const all = (): FakeSource[] => context.sources;
+  return { sound, hold, voices, all };
 }
 
 /** What a voice that loops between two points was told when it started. */
@@ -229,9 +231,11 @@ describe('a loop is looped between the two points handed beside its buffer', () 
 
   it('(F) a loop asked for before it had a buffer gets its voice with the points when the buffer is laid in', () => {
     for (const cue of [aLoop, aLoopTrack]) {
-      const { sound, hold, voices } = engine();
+      const { sound, hold, voices, all } = engine();
       expect(sound.fire(cue), cue).toBe(false);
-      expect(voices(cue).length, cue).toBe(NONE);
+      // No voice at all, whatever it would play: the engine has not been handed the cue's buffer yet, so a voice made
+      // by now could not be known by that buffer.
+      expect(all().length, cue).toBe(NONE);
       hold(cue, POINTS);
       expect(voices(cue).map((voice) => voice.atStart), cue).toEqual([between(POINTS)]);
     }
