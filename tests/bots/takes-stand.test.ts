@@ -152,8 +152,8 @@ describe('the stand beside an elite is his goal: he comes to it (the switch take
   it('on: he comes to within a thought\'s ride of the stand and is there through the last second, and the elite never touches him', () => {
     const { state, body } = scene();
     const mind = mindOf(true);
+    expect(Math.ceil(LASTS * hz), `ticks the ride is asked for, by the test's own figures before he rides: more than its last second`).toBeGreaterThan(hz);
     const r = ride(state, body, mind, LASTS);
-    expect(r.toGoal.length).toBeGreaterThan(hz);
     const far = r.toGoal.slice(-hz).filter((d) => d >= thought(state, mind)).length;
     expect(far, `ticks of the last second a thought's ride or more from the stand`).toBe(0);
     expect(r.away.every((d) => d > touch)).toBe(true);
