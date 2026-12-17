@@ -59,7 +59,6 @@ describe('the turn of the figure on its plinth', () => {
     let view = front;
     do { stands.push(turnOf(view)); view = screen.press(view, TURN.right)!.view; } while (!stands.includes(turnOf(view)));
     expect(turnOf(view)).toBe(FRONT);
-    expect(new Set(stands).size).toBe(stands.length);
     expect(stands.length).toBeGreaterThan([TURN.left, TURN.right].length);
     for (const stand of stands.slice().reverse()) { view = screen.press(view, TURN.left)!.view; expect(turnOf(view)).toBe(stand); }
     // The turn is the screen's own: the account's view made again keeps it.
