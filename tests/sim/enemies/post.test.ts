@@ -95,17 +95,33 @@ describe('a guard\'s post (LA8 card l.170 to l.173; addendum 014)', () => {
     const ticks = Math.ceil(dist(from, post) / step);
     expect(bed.state.clock.tick + ticks).toBeGreaterThan(first);
     let left = dist(e.pos, post);
+    // The knight rides beside the walk, due east of the guard as he began: in the reach of its Hook on every tick
+    // of it, past the arrival grace (row O4452). `could` counts the ticks of the walk on which a tell could begin
+    // were a walking guard let: the grace over, the knight in the card's range, the bearing outward of the post.
+    const home = { ...bed.state.rider.pos };
+    const card = bodyDef(bed.data, e.body, e.form).cards[0]!;
+    const grace = bed.ctx.ticks(bed.data.number('arrival_grace_s'));
+    let could = 0;
     for (let i = 0; i < ticks; i++) {
+      const knight = bed.state.rider.pos;
+      const far = dist(e.pos, knight);
+      const graceOver = e.onScreenTick >= 0 && bed.state.clock.tick + 1 >= e.onScreenTick + grace;
+      if (graceOver && far >= card.minL && far <= card.rangeL && outward(post, knight.x - e.pos.x, knight.y - e.pos.y)) could += 1;
       bed.step();
       const now = dist(e.pos, post);
+      bed.state.rider.pos = { x: home.x, y: e.pos.y };
+      // No tell while it walks (l.170), read first: a tell would hold the stride the next lines read.
+      expect(told(bed, e)).toBe(false);
       // Straight at the post, a stride a tick; the last step sets it on the point.
       expect(left - now).toBeCloseTo(Math.min(step, left));
       expect(e.pos.x).toBe(from.x);
-      expect(told(bed, e)).toBe(false);
       // Walking, it faces the way it walks; set on its post, outward at once.
       expect(e.facing).toEqual(now > 0 ? NORTH : EAST);
       left = now;
     }
+    // The premise of the line that reads the tell: a tick of the walk could bear one. With none, it says so and fails.
+    expect(could, 'no tick of the walk could bear a tell: the line that reads no tell has no teeth').toBeGreaterThan(0);
+    bed.state.rider.pos = home;
     expect(e.pos).toEqual({ x: post.x, y: post.y });
     expect(onPost(e, post)).toBe(true);
     // On its post it stands, facing outward (l.171).
