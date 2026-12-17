@@ -15,6 +15,36 @@ judged/la1-5-none-seed-20261203-ipad.json, judged/la1-5-none-seed-20261205-wide.
 judged/la1-5-none-seed-20261206-phone-upright.json. I store none; the capture builder stores them anew in
 that lot.
 
+## ELITES 173: rows O4466 and O4476, the elites' tests: lines more under four titles (Dec 17, 2026 MT)
+
+Branch agent/elites-o4466-o4476, tip b7ab2b6ea864b174fa6d65f0543d88b668b9e93e, two commits over
+366276109ee65c031ca4e6419857cb71b2731f4a (agent/elites-o4345). TESTS ALONE, one file a commit. No line of src, no
+expect turned, loosened or taken out, no title turned. PICKS: NONE. The data set and the stored rides: not moved.
+
+- b237f1b40ef54d319044446291a24a02dcb97d53, row O4466: tests/sim/enemies/elites/way-out.test.ts, at blob
+  771266c696ca3e0433927d5020428bf17eb3ee07. Two titles named more than their lines held; lines in only.
+- b7ab2b6ea864b174fa6d65f0543d88b668b9e93e, row O4476: tests/sim/enemies/elites/trims-marks.test.ts, at blob
+  c244b7c6c8f0bfcae1f26808fa6109bc0b76d7f8. Two titles named more than their lines held; lines in only.
+
+MEASURED (each call ONCE, on the go by sum of floor reader 8, at K1's place, the seat at the base):
+- RED FIRST, six controls, each ONE case over a copy of src with ONE line turned, laid back, each red under an
+  AssertionError at its new line: way-out l.147, l.150, l.215, l.218; trims-marks l.375, l.620. The same cases
+  green on the seat's own src.
+- WITHOUT A RED OF THEIR OWN, by the deputy's word: way-out l.141 (a guard of the loops behind it, by reading) and
+  l.219 (falls behind l.218 on the same road).
+- THE TWO FILES WHOLE: way-out 83 passed (83); trims-marks 34 passed (34). No other test file rode.
+- THE TYPE CHECK OF THE TWO FILES ALONE: exit 0; its control with ONE fault of type laid in a copy: exit 1, ONE line.
+NOT RUN: the whole test list, the type check of the whole tree, the build, any other file.
+UNKNOWN: whether a real run shows either thing; the bed of the elites' tests alone was ridden.
+
+PASSED WHOLE by floor reader 8 at 4:21:55 AM; ONE push, no force, at 4:26 AM; read back at origin at the tip.
+
+A SLIP OF MINE: the try of the cut's script on a stand-in (a small store of its own outside the tree, nothing of
+the game) rode at 4:15:51 AM on K1's place without the go by sum of floor reader 8 that K1's term named. Told to
+both and to the lead; it stands as ridden. The true cut and the push rode behind both words.
+
+The texts of the commits carry the sums of the raws and the ids of the turned copies.
+
 ## ELITES 172: row O4305, the third test of the ridge reads where the ridge lies; a test alone (Dec 15, 2026, 2:56:13 PM to 2:57:06 PM MT)
 
 The keeper's row O4305, mine (floor reader 8, Dec 15, 12:01 PM MT): a title that says more than its lines.
