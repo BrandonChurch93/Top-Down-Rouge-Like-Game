@@ -40,14 +40,15 @@
 // pngPixels). The page shows a ring from the first key on and the walk presses no pointer to end it: so a
 // window's stills whose file holds no focus are all kept first, before any key, and those with one after
 // (focusLast); the record keeps the plan's order. A line says `focus` (the control, the keys that stepped to
-// it), `focusUnder` (focus elements of the file whose control takes no press under the picture: a screen
-// under a prompt, which the page rings nowhere), `focusMarks` (those that name no control), and `focusLeft`
+// it), `focusUnder` (focus elements of the file whose control takes no press under the picture, as the file
+// allows: its own state disabled, or a prompt laid over it), `focusMarks` (those that name no control), and `focusLeft`
 // where the focus did not stand after the keys were taken back as it stood before them.
 //
 // A step fails when the screen does not open, when another screen or moment stands after it, when the
 // picture has not the window's size, when the page faults on it, when a list its file moves does not come to
 // its place under the wheel, or does not come back after the still, when the keys do not bring the focus to
-// the one control its file's focus names (none of them takes a press on the page, or more than one may), or
+// the one control its file's focus names (one of them takes no press on the page and the file neither marks
+// it disabled nor lays it under a prompt, or more than one may have the focus), or
 // when the still kept shows no whole ring round that control. The command fails (exit 1) when a step
 // failed, when nothing was walked, or when the page asked for an address outside this machine.
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -115,8 +116,10 @@ export function stateWords(still) {
   const absent = still.listsAbsent?.length ? `. The page names no list "${still.listsAbsent.join('", "')}" to turn` : '';
   const rested = (still.listsRested ?? []).map((l) => `. The walk's hand turned the list "${l.name}" back to its beginning, where its file draws it: ${l.byFocus ? `the page had moved it to ${placeWord(l.from)} to show the control in focus` : `the moment before had left it at ${placeWord(l.from)}`}`).join('');
   const keys = still.focus?.keys ?? [];
-  const focus = still.focus ? `. The ring stands round "${still.focus.id}", ${still.focus.byPage ? "the page's own focus (its file's focus names no control)" : keys.length ? `brought by the keys (${keys[0]} x ${keys.length})` : "where the page's own focus stood after a key"}` : '';
-  const under = still.focusUnder?.length ? `. Its file's focus also names "${still.focusUnder.join('", "')}", which takes no press under this picture and has no ring` : '';
+  const focus = still.focus ? `. The ring stands round "${still.focus.id}", ${still.focus.byPage ? `the page's own focus (its file's focus names no control${still.focusUnder?.length ? ' the keys may come to' : ''})` : keys.length ? `brought by the keys (${keys[0]} x ${keys.length})` : "where the page's own focus stood after a key"}` : '';
+  const ringed = (still.focusUnder ?? []).filter((id) => focusOn(still.focus?.id, id));
+  const bare = (still.focusUnder ?? []).filter((id) => !ringed.includes(id));
+  const under = `${bare.length ? `. Its file's focus ${still.focus?.byPage ? '' : 'also '}names "${bare.join('", "')}", which takes no press under this picture and has no ring` : ''}${ringed.length ? `. Its file's focus names "${ringed.join('", "')}", which takes no press under this picture and bears the ring, as its file allows` : ''}`;
   const leftAt = 'focusLeft' in still ? `. After the keys were taken back the focus stood on ${still.focusLeft === null ? 'nothing' : `"${still.focusLeft}"`}, not where it stood before` : '';
   const same = still.sameAs ? `. THE SAME PICTURE, byte for byte, as ${still.sameAs}${still.oneLayout ? ' (one layout under two names)' : ''}` : '';
   return `made up: ${kinds.length ? kinds.join('; ') : 'no kind named by its layout file'}. ${stood}${holds}${lists}${absent}${rested}${focus}${under}${leftAt}${same}`;
@@ -363,7 +366,7 @@ export async function main(a = args()) {
   console.log(`walk: ${stillsAre}; made-up kinds read from the layout files: ${Object.entries(madeUp.kinds).map(([kind, n]) => `${kind} ${n}`).join(', ')}; none named ${madeUp.none}`);
   console.log(`walk: ${sameAs.stills} stills equal an earlier still of their window and text size byte for byte; of them the layout file holds ${Object.entries(sameAs.ofThemHolding).map(([kind, n]) => `${kind} in ${n}`).join(', ')}; ${sameAs.oneLayout} are one layout under two names, ${sameAs.nothingOfItsOwn} show nothing of their own (the still or the one it equals holding one), ${sameAs.noCauseRead} with no cause read (in all stills: ${Object.entries(sameAs.holding).map(([kind, n]) => `${kind} in ${n}`).join(', ')})`);
   console.log(`walk: the walk's hand stood a list at the place its layout file asks in ${hand.brought} stills; in ${hand.absent} the file moves a list the page does not name; in ${hand.rested} it turned a list its file gives no figure back to its beginning`);
-  console.log(`walk: the walk's keys stood the focus on the control its layout file names in ${focus.set} stills, the ring shown round it in each (${focus.stepped} stepped to by Tab or Shift+Tab, ${focus.byPage} the page's own where the file names no control); in ${focus.under} the file's focus also names a control that takes no press under the picture; after ${focus.left} the focus did not stand as before the keys`);
+  console.log(`walk: the walk's keys stood the focus on the control its layout file names in ${focus.set} stills, the ring shown round it in each (${focus.stepped} stepped to by Tab or Shift+Tab, ${focus.byPage} the page's own where the file names no control the keys may come to); in ${focus.under} the file's focus names a thing that takes no press under the picture, as the file allows; after ${focus.left} the focus did not stand as before the keys`);
   console.log(`walk: ${pass ? 'PASS' : 'FAIL'}  ${stills} stills of ${new Set(results.flatMap((r) => r.stills.map((s) => s.screen))).size} of the ${counts.screens} composed screens in ${results.length} windows, ${failed} failed; record: ${recordFile}; every still on one page: ${pageFile}`);
   return pass ? 0 : 1;
 }
