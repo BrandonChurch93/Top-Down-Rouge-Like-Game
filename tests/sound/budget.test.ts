@@ -139,6 +139,9 @@ describe('what a cue is to the budget', () => {
 
   it('a mount effect is played once, the music and an ambience loop are no effect voices, and every other voice is one', () => {
     for (const cue of mounts) expect(isLoop(cue), cue).toBe(false);
+    // The map's row O4477: the list above is drawn from the cues that do not loop, so that ask cannot fall; the
+    // budget itself is asked here, over every loop of the list: it calls none a mount effect.
+    for (const cue of LOOP_CUES) expect(factsOf(cue).mount, cue).toBe(false);
     for (const cue of CUE_IDS) {
       const bed = isLoop(cue) && factsOf(cue).group === 'ambience';
       expect(factsOf(cue).effect, cue).toBe(!(cue in musicList) && !bed);
@@ -288,6 +291,9 @@ describe('a flood of gems is one sound (game-plan/SOUND.md l.170)', () => {
     expect(facts.gem).toBe(false);
     expect(facts.group).toBe(factsOf(gems[0]!).group);
     expect(isLoop(cue)).toBe(false);
+    // The map's row O4477: the flood above is drawn from the cues that do not loop, so that ask cannot fall; the
+    // budget itself is asked here, over every row of the list it calls a flood: none loops.
+    for (const other of CUE_IDS) if (factsOf(other).flood) expect(isLoop(other), other).toBe(false);
     expect(String(soundCues[cue as keyof typeof soundCues]?.plays_when)).toMatch(/many gems reach the knight/i);
     for (const other of CUE_IDS) if (other !== cue) expect(factsOf(other).flood, other).toBe(false);
     console.log(`sound budget, the flood of gems: ${floods.join(' ')}; the gem ticks it holds: ${gems.join(' ')}`);
