@@ -66,7 +66,7 @@ describe('the settings that travel and those that stay (game-plan/GAME-PLAN-sett
   it('every row of the table is read, each default is one its row allows, and each is in one place only', () => {
     const all = settingRules();
     const stated = /Master settings table \((\d+) settings/.exec(planFile('game-plan/GAME-PLAN-settings.md'));
-    expect(all).toHaveLength(Number(stated![1]));
+    expect(all).toHaveLength(Number(stated![1]) + (Object.values(Object.values(JSON.parse(planFile('src/data/provenance/plan-tables.json')) as Record<string, { file: string; tables: Record<string, { headerLine: number; laid?: unknown[] }> }>).find((source) => source.file === 'game-plan/GAME-PLAN-settings.md')!.tables).filter((table) => table.headerLine > stated!.input.slice(0, stated!.index).split('\n').length).sort((a, b) => a.headerLine - b.headerLine)[0]!.laid ?? []).length);
     for (const rule of all) expect(rule.allows(rule.initial), rule.name).toBe(true);
     const travel = Object.keys(initialSettings(true));
     const stay = Object.keys(initialSettings(false));

@@ -1,5 +1,5 @@
 {
- "screen": "Settings, controls_touch_only",
+ "screen": "Settings, controls_touch_only_touch_rows_not_approved",
  "screen_id": "settings",
  "shape": "sideways_phone",
  "proposals": [
@@ -274,7 +274,7 @@
     688.0,
     176.0
    ],
-   "content_h": 230.0,
+   "content_h": 292.0,
    "children": [
     {
      "name": "row Touch stick placement",
@@ -464,6 +464,16 @@
        "text_key": "menu.settings.touch_stick_sensitivity.label"
       },
       {
+       "name": "Touch stick sensitivity line",
+       "box": [
+        10.0,
+        53.0,
+        656.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
        "name": "Touch stick sensitivity slider",
        "box": [
         373.0,
@@ -488,6 +498,57 @@
        "align": "right",
        "text": "1.0",
        "free": true
+      }
+     ]
+    },
+    {
+     "name": "row Second thumb aim",
+     "box": [
+      0.0,
+      238.0,
+      676.0,
+      54.0
+     ],
+     "role": "row",
+     "children": [
+      {
+       "name": "Second thumb aim label",
+       "box": [
+        10.0,
+        15.0,
+        531.0,
+        24.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.touch_second_thumb_facing.label"
+      },
+      {
+       "name": "Second thumb aim word",
+       "box": [
+        551.0,
+        -4.0,
+        32.0,
+        62.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "right",
+       "text_key": "menu.settings.choice.on"
+      },
+      {
+       "name": "Second thumb aim toggle",
+       "box": [
+        591.0,
+        11.0,
+        75.0,
+        32.0
+       ],
+       "role": "toggle",
+       "on": true
       }
      ]
     }

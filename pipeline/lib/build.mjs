@@ -67,6 +67,7 @@ import { readOwnTables } from './owntables.mjs';
 import { readProseSettings, holdLandsOfProseSettings, ProseSettingError } from './prosesettings.mjs';
 import { readAddendaSettings } from './addenda.mjs';
 import { readAddendaWords, AddendumWordError } from './addendawords.mjs';
+import { readAddendaRows, AddendumRowError } from './addendarows.mjs';
 import { readAttackCards } from './attackcards.mjs';
 import { readSoundTriggers } from './soundtriggers.mjs';
 import { readSoundEnds, SoundEndError, triggersThatWait } from './soundends.mjs';
@@ -310,6 +311,15 @@ export function buildData(root, opt = {}) {
 
   // 5. Every table of the plan's catalogue files, as the plan's own cells (not interpreted).
   const planTables = readPlanTables(mds, planDir);
+  // The rows an addendum of the kit lays into a table of the plan (pipeline/addenda-rows.where.tsv): one table of
+  // that table's own header under a heading of the addendum, laid behind the row the where-file names, here, before
+  // any reader of the tables. An addendum that is read is a source of the manifest beside the plan's files.
+  const addendaRowsWhere = 'pipeline/addenda-rows.where.tsv';
+  let addendaRows;
+  try {
+    addendaRows = readAddendaRows((p) => (fs.existsSync(path.join(root, p)) ? readSource(p) : null), config.paths.addenda.replace(/\/$/, ''),
+      planTables, planDir, { path: addendaRowsWhere, text: fs.readFileSync(path.join(root, addendaRowsWhere), 'utf8') });
+  } catch (e) { if (e instanceof AddendumRowError) throw new BuildError(e.message); throw e; }
 
   // 6. What the first playable run needs, read from those tables by their headings.
   const wherePath = 'pipeline/first-run.where.tsv';
@@ -1272,6 +1282,8 @@ export function buildData(root, opt = {}) {
     music: music.order.length,
     planTables: planTables.count,
     planTableRows: planTables.rows,
+    planTableRowsFromAddenda: addendaRows.laid.length,
+    addendaRowsRead: addendaRows.files,
     firstRun: firstRun.counts,
     levels: levels.counts,
     catalogue: catalogue.counts,

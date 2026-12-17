@@ -529,6 +529,7 @@ export type TextKey =
   | "menu.settings.show_mount_health_bar.label"
   | "menu.settings.text_size_pct.label"
   | "menu.settings.title"
+  | "menu.settings.touch_second_thumb_facing.label"
   | "menu.settings.touch_stick_deadzone.label"
   | "menu.settings.touch_stick_mode.label"
   | "menu.settings.touch_stick_sensitivity.label"

@@ -55,7 +55,7 @@ describe('the words of the two options are the settings\' own', () => {
     expect(mode.choices).toContain(MOUSE_FACE);
     expect(mode.choices).toContain(MOUSE_STEER);
     expect(MOUSE_FACE).not.toBe(MOUSE_STEER);
-    expect(mode.default).not.toBe(MOUSE_FACE);
+    expect(mode.default).toBe(MOUSE_FACE); // kit/addenda/065: `mouse_control_mode` starts at face where the plan starts it at off (rule 6)
     const stick = settingRow(STICK_FACE)!;
     expect(stick.kind).toBe('choice');
     if (stick.kind !== 'choice') return;

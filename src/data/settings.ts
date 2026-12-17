@@ -1009,6 +1009,7 @@ export type SettingName =
   | "tithe_rider.unreachable_max_s"
   | "tithe_rider.whip.coins"
   | "topup_share_per_s"
+  | "touch_second_thumb_facing"
   | "touch_stick_deadzone"
   | "touch_stick_mode"
   | "touch_stick_rest_strength"

@@ -52,6 +52,12 @@ test('addenda: every line of a list under the heading of a row is a setting of t
         assert.equal(settings[name].value, number, name);
         assert.equal(settings[name].raw, number, name);
         assert.equal(unit, undefined, name);
+      } else if (unit === undefined && Object.values(plans).some((s) => s.unit === 'flag' && s.raw === number)) {
+        // a flag (addendum 064): a word that a flag of the plan itself bears, as written, and no unit
+        assert.equal(settings[name].kind, 'word', name);
+        assert.equal(settings[name].value, number, name);
+        assert.equal(settings[name].raw, number, name);
+        assert.equal(settings[name].unitInValue, undefined, name);
       } else {
         assert.equal(settings[name].kind, 'number', name);
         assert.equal(settings[name].value, Number(number), name);

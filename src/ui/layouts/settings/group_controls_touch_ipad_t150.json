@@ -1,5 +1,5 @@
 {
- "screen": "Settings, group_controls_touch",
+ "screen": "Settings, group_controls_touch_touch_rows_not_approved",
  "screen_id": "settings",
  "shape": "ipad",
  "proposals": [
@@ -314,9 +314,9 @@
     298.0,
     193.0,
     672.0,
-    508.0
+    506.0
    ],
-   "content_h": 657.0,
+   "content_h": 770.5,
    "children": [
     {
      "name": "row Touch stick placement",
@@ -324,7 +324,7 @@
       0.0,
       4.0,
       656.0,
-      88.0
+      94.0
      ],
      "role": "read",
      "children": [
@@ -332,7 +332,7 @@
        "name": "Touch stick placement label",
        "box": [
         14.0,
-        1.0,
+        4.0,
         333.0,
         86.5
        ],
@@ -347,7 +347,7 @@
        "name": "Touch stick placement line",
        "box": [
         14.0,
-        91.0,
+        97.0,
         628.0,
         1.0
        ],
@@ -357,7 +357,7 @@
        "name": "Touch stick placement stepper",
        "box": [
         361.0,
-        22.0,
+        25.0,
         281.0,
         44.0
        ],
@@ -374,9 +374,9 @@
      "name": "row Touch stick size",
      "box": [
       0.0,
-      100.0,
+      106.0,
       656.0,
-      54.0
+      60.0
      ],
      "role": "read",
      "children": [
@@ -384,7 +384,7 @@
        "name": "Touch stick size label",
        "box": [
         14.0,
-        5.0,
+        8.0,
         333.0,
         43.5
        ],
@@ -398,7 +398,7 @@
        "name": "Touch stick size line",
        "box": [
         14.0,
-        57.0,
+        63.0,
         628.0,
         1.0
        ],
@@ -408,7 +408,7 @@
        "name": "Touch stick size stepper",
        "box": [
         361.0,
-        5.0,
+        8.0,
         281.0,
         44.0
        ],
@@ -424,9 +424,9 @@
      "name": "row Touch stick dead zone",
      "box": [
       0.0,
-      162.0,
+      174.0,
       656.0,
-      88.0
+      94.0
      ],
      "role": "read",
      "children": [
@@ -434,7 +434,7 @@
        "name": "Touch stick dead zone label",
        "box": [
         14.0,
-        1.0,
+        4.0,
         277.0,
         86.5
        ],
@@ -449,7 +449,7 @@
        "name": "Touch stick dead zone line",
        "box": [
         14.0,
-        91.0,
+        97.0,
         628.0,
         1.0
        ],
@@ -459,7 +459,7 @@
        "name": "Touch stick dead zone slider",
        "box": [
         305.0,
-        20.0,
+        23.0,
         240.0,
         48.0
        ],
@@ -472,7 +472,7 @@
         559.0,
         -4.0,
         83.0,
-        96.0
+        102.0
        ],
        "style": "number",
        "size": 22,
@@ -487,9 +487,9 @@
      "name": "row Touch stick sensitivity",
      "box": [
       0.0,
-      258.0,
+      276.0,
       656.0,
-      88.0
+      94.0
      ],
      "role": "read",
      "children": [
@@ -497,7 +497,7 @@
        "name": "Touch stick sensitivity label",
        "box": [
         14.0,
-        1.0,
+        4.0,
         277.0,
         86.5
        ],
@@ -512,7 +512,7 @@
        "name": "Touch stick sensitivity line",
        "box": [
         14.0,
-        91.0,
+        97.0,
         628.0,
         1.0
        ],
@@ -522,7 +522,7 @@
        "name": "Touch stick sensitivity slider",
        "box": [
         305.0,
-        20.0,
+        23.0,
         240.0,
         48.0
        ],
@@ -535,7 +535,7 @@
         559.0,
         -4.0,
         83.0,
-        96.0
+        102.0
        ],
        "style": "number",
        "size": 22,
@@ -547,12 +547,73 @@
      ]
     },
     {
+     "name": "row Second thumb aim",
+     "box": [
+      0.0,
+      378.0,
+      656.0,
+      58.0
+     ],
+     "role": "row",
+     "children": [
+      {
+       "name": "Second thumb aim label",
+       "box": [
+        14.0,
+        7.0,
+        471.0,
+        43.5
+       ],
+       "style": "label",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.touch_second_thumb_facing.label"
+      },
+      {
+       "name": "Second thumb aim line",
+       "box": [
+        14.0,
+        61.0,
+        628.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "Second thumb aim word",
+       "box": [
+        499.0,
+        -4.0,
+        56.0,
+        66.0
+       ],
+       "style": "label",
+       "size": 26,
+       "scales": true,
+       "align": "right",
+       "text_key": "menu.settings.choice.on"
+      },
+      {
+       "name": "Second thumb aim toggle",
+       "box": [
+        563.0,
+        12.0,
+        79.0,
+        34.0
+       ],
+       "role": "toggle",
+       "on": true
+      }
+     ]
+    },
+    {
      "name": "row Right-stick facing",
      "box": [
       0.0,
-      354.0,
+      444.0,
       656.0,
-      54.0
+      58.0
      ],
      "role": "row",
      "children": [
@@ -560,7 +621,7 @@
        "name": "Right-stick facing label",
        "box": [
         14.0,
-        5.0,
+        7.0,
         471.0,
         43.5
        ],
@@ -574,7 +635,7 @@
        "name": "Right-stick facing line",
        "box": [
         14.0,
-        57.0,
+        61.0,
         628.0,
         1.0
        ],
@@ -586,7 +647,7 @@
         499.0,
         -4.0,
         56.0,
-        62.0
+        66.0
        ],
        "style": "label",
        "size": 26,
@@ -598,7 +659,7 @@
        "name": "Right-stick facing toggle",
        "box": [
         563.0,
-        10.0,
+        12.0,
         79.0,
         34.0
        ],
@@ -611,9 +672,9 @@
      "name": "row Controller dead zone",
      "box": [
       0.0,
-      416.0,
+      510.0,
       656.0,
-      88.0
+      92.0
      ],
      "role": "read",
      "children": [
@@ -621,7 +682,7 @@
        "name": "Controller dead zone label",
        "box": [
         14.0,
-        1.0,
+        3.0,
         277.0,
         86.5
        ],
@@ -636,7 +697,7 @@
        "name": "Controller dead zone line",
        "box": [
         14.0,
-        91.0,
+        95.0,
         628.0,
         1.0
        ],
@@ -646,7 +707,7 @@
        "name": "Controller dead zone slider",
        "box": [
         305.0,
-        20.0,
+        22.0,
         240.0,
         48.0
        ],
@@ -659,7 +720,7 @@
         559.0,
         -4.0,
         83.0,
-        96.0
+        100.0
        ],
        "style": "number",
        "size": 22,
@@ -674,9 +735,9 @@
      "name": "row Controller vibration",
      "box": [
       0.0,
-      512.0,
+      610.0,
       656.0,
-      54.0
+      58.0
      ],
      "role": "row",
      "children": [
@@ -684,7 +745,7 @@
        "name": "Controller vibration label",
        "box": [
         14.0,
-        5.0,
+        7.0,
         471.0,
         43.5
        ],
@@ -698,7 +759,7 @@
        "name": "Controller vibration line",
        "box": [
         14.0,
-        57.0,
+        61.0,
         628.0,
         1.0
        ],
@@ -710,7 +771,7 @@
         499.0,
         -4.0,
         56.0,
-        62.0
+        66.0
        ],
        "style": "label",
        "size": 26,
@@ -722,7 +783,7 @@
        "name": "Controller vibration toggle",
        "box": [
         563.0,
-        10.0,
+        12.0,
         79.0,
         34.0
        ],
@@ -735,9 +796,9 @@
      "name": "row Button prompts",
      "box": [
       0.0,
-      574.0,
+      676.0,
       656.0,
-      54.0
+      58.0
      ],
      "role": "read",
      "children": [
@@ -745,7 +806,7 @@
        "name": "Button prompts label",
        "box": [
         14.0,
-        5.0,
+        7.0,
         333.0,
         43.5
        ],
@@ -759,7 +820,7 @@
        "name": "Button prompts stepper",
        "box": [
         361.0,
-        5.0,
+        7.0,
         281.0,
         44.0
        ],
@@ -772,7 +833,8 @@
       }
      ]
     }
-   ]
+   ],
+   "note": "LABEL ROSE 23.5 BY 1: read from a trial window: at the list's first place the label rule would raise this window's foot by 23.5 (1 more line(s) of words out of view); the rows over the cut row share that room instead, the cut row is out of view whole and the window keeps its height (the lead, Dec 2, 5:00 AM MT)"
   }
  ]
 }

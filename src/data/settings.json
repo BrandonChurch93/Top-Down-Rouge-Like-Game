@@ -4702,10 +4702,11 @@
   },
   "mouse_control_mode": {
     "kind": "word",
+    "overridden": true,
     "parsed": true,
-    "raw": "off",
+    "raw": "face",
     "unit": "enum",
-    "value": "off"
+    "value": "face"
   },
   "mouse_steer_deadzone_L": {
     "kind": "number",
@@ -7221,6 +7222,12 @@
     "parsed": true,
     "raw": "0.25",
     "value": 0.25
+  },
+  "touch_second_thumb_facing": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "on",
+    "value": "on"
   },
   "touch_stick_deadzone": {
     "kind": "number",

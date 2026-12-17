@@ -1,5 +1,5 @@
 {
- "screen": "Settings, group_controls_touch",
+ "screen": "Settings, group_controls_touch_touch_rows_not_approved",
  "screen_id": "settings",
  "shape": "upright_phone",
  "proposals": [
@@ -309,7 +309,7 @@
     323.0,
     442.0
    ],
-   "content_h": 1124.5,
+   "content_h": 1230.5,
    "children": [
     {
      "name": "row Touch stick placement",
@@ -504,10 +504,63 @@
      ]
     },
     {
-     "name": "row Right-stick facing",
+     "name": "row Second thumb aim",
      "box": [
       0.0,
       600.0,
+      311.0,
+      98.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "Second thumb aim label",
+       "box": [
+        12.0,
+        15.0,
+        148.0,
+        67.5
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.settings.touch_second_thumb_facing.label"
+      },
+      {
+       "name": "Second thumb aim word",
+       "box": [
+        172.0,
+        0.0,
+        44.0,
+        98.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "right",
+       "text_key": "menu.settings.choice.on"
+      },
+      {
+       "name": "Second thumb aim toggle",
+       "box": [
+        224.0,
+        33.0,
+        75.0,
+        32.0
+       ],
+       "role": "toggle",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "row Right-stick facing",
+     "box": [
+      0.0,
+      706.0,
       311.0,
       98.0
      ],
@@ -560,7 +613,7 @@
      "name": "row Controller dead zone",
      "box": [
       0.0,
-      706.0,
+      812.0,
       311.0,
       150.0
      ],
@@ -614,7 +667,7 @@
      "name": "row Controller vibration",
      "box": [
       0.0,
-      864.0,
+      970.0,
       311.0,
       98.0
      ],
@@ -667,7 +720,7 @@
      "name": "row Button prompts",
      "box": [
       0.0,
-      970.0,
+      1076.0,
       311.0,
       116.0
      ],

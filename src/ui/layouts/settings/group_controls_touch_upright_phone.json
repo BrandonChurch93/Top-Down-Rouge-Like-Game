@@ -1,5 +1,5 @@
 {
- "screen": "Settings, group_controls_touch",
+ "screen": "Settings, group_controls_touch_touch_rows_not_approved",
  "screen_id": "settings",
  "shape": "upright_phone",
  "proposals": [
@@ -309,7 +309,7 @@
     323.0,
     448.0
    ],
-   "content_h": 888.0,
+   "content_h": 1000.0,
    "children": [
     {
      "name": "row Touch stick placement",
@@ -504,10 +504,63 @@
      ]
     },
     {
-     "name": "row Right-stick facing",
+     "name": "row Second thumb aim",
      "box": [
       0.0,
       448.0,
+      311.0,
+      104.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "Second thumb aim label",
+       "box": [
+        12.0,
+        28.0,
+        160.0,
+        48.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.settings.touch_second_thumb_facing.label"
+      },
+      {
+       "name": "Second thumb aim word",
+       "box": [
+        184.0,
+        0.0,
+        32.0,
+        104.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "right",
+       "text_key": "menu.settings.choice.on"
+      },
+      {
+       "name": "Second thumb aim toggle",
+       "box": [
+        224.0,
+        36.0,
+        75.0,
+        32.0
+       ],
+       "role": "toggle",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "row Right-stick facing",
+     "box": [
+      0.0,
+      560.0,
       311.0,
       104.0
      ],
@@ -560,7 +613,7 @@
      "name": "row Controller dead zone",
      "box": [
       0.0,
-      560.0,
+      672.0,
       311.0,
       104.0
      ],
@@ -614,7 +667,7 @@
      "name": "row Controller vibration",
      "box": [
       0.0,
-      672.0,
+      784.0,
       311.0,
       104.0
      ],
@@ -667,7 +720,7 @@
      "name": "row Button prompts",
      "box": [
       0.0,
-      784.0,
+      896.0,
       311.0,
       104.0
      ],

@@ -91,13 +91,33 @@ test('M3 fixture check_build.py: the data holds what find_setting, relic and per
 
 test('M3 fixture check_settings.py: the data holds the three tables it parses, cell for cell', () => {
   const fx = planFixtures().check_settings, T = loadData('plan-tables/GAME-PLAN-settings.json'), S = loadData('settings.json'), P = loadData('provenance/settings.json');
+  const lines = loadData('provenance/plan-tables.json'), at = lines['GAME-PLAN-settings'].tables;
   const strip = (rows) => rows.map((r) => r.map((c) => c.trim()));
   let rows = 0;
   for (const [key, head] of [['master', 'Master settings table'], ['save', 'Save and About rows'], ['bindings', 'Bindings for every screen']]) {
     const t = T.tables.find((x) => x.section[x.section.length - 1].startsWith(head));
     assert.ok(t, `no table under ${head}`);
-    assert.deepEqual(strip(t.rows), strip(fx[key]), `${head}: the rows differ`);
-    rows += t.rows.length;
+    // The master table alone may bear rows an addendum of the kit lays into it (pipeline/lib/addendarows.mjs, by the
+    // rows of pipeline/addenda-rows.where.tsv; the lead's orders pr478 and pr508 (2) of Dec 16, 2026). Such a row is
+    // no row of the plan's file: its place in rowLines holds no line and the table's `laid` names it. The plan's own
+    // rows, in their order, are the script's, row for row and cell for cell, and none of them bears the key; every
+    // other row is one `laid` names, by a paper that stands on the disk in the folder of the addenda.
+    const plans = key === 'master' ? t.rows.filter((_, i) => at[t.id].rowLines[i] !== null) : t.rows;
+    assert.deepEqual(strip(plans), strip(fx[key]), `${head}: the rows differ`);
+    if (key === 'master') {
+      const laid = at[t.id].laid ?? [];
+      assert.equal(at[t.id].rowLines.length, t.rows.length, `${head}: the rows and their lines one for one`);
+      assert.deepEqual(t.rows.map((_, i) => i).filter((i) => at[t.id].rowLines[i] === null), laid.map((l) => l.row), `${head}: the rows with no line of the plan's file are the rows an addendum laid, and no row of the plan bears the key`);
+      for (const l of laid) assert.ok(path.dirname(l.file) === 'kit/addenda' && fs.statSync(path.join(ROOT, l.file), { throwIfNoEntry: false })?.isFile(), `${head}: row ${l.row} names ${l.file}, which is no paper that stands in kit/addenda`);
+      assert.equal(t.rows.length, fx[key].length + laid.length, `${head}: the plan's rows and the laid ones, and no other`);
+      // THE COUNT OF THE ROWS AN ADDENDUM LAID IS HELD: ONE, the lead's number (pr508 (2) (a) of Dec 16, 2026), in
+      // every table of every file of the plan together, and that one is of this table. A second row laid later
+      // falls here until his word.
+      const everywhere = Object.values(lines).flatMap((f) => Object.values(f.tables)).reduce((n, x) => n + (x.laid ?? []).length, 0);
+      assert.equal(everywhere, 1, 'the rows an addendum laid, in every table of the plan: the lead holds one (pr508 (2) (a))');
+      assert.equal(laid.length, everywhere, `${head}: every row an addendum laid is of this table`);
+    }
+    rows += plans.length;
   }
   const bad = [];
   for (const row of fx.master) {

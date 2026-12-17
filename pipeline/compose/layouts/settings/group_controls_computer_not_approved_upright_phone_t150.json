@@ -309,7 +309,7 @@
     323.0,
     442.0
    ],
-   "content_h": 699.0,
+   "content_h": 868.0,
    "children": [
     {
      "name": "row Touch stick placement",
@@ -504,10 +504,63 @@
      ]
     },
     {
-     "name": "REMAP KEYS",
+     "name": "row Second thumb aim",
      "box": [
       0.0,
       600.0,
+      311.0,
+      98.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "Second thumb aim label",
+       "box": [
+        12.0,
+        15.0,
+        148.0,
+        67.5
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.settings.touch_second_thumb_facing.label"
+      },
+      {
+       "name": "Second thumb aim word",
+       "box": [
+        172.0,
+        0.0,
+        44.0,
+        98.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "right",
+       "text_key": "menu.settings.choice.on"
+      },
+      {
+       "name": "Second thumb aim toggle",
+       "box": [
+        224.0,
+        33.0,
+        75.0,
+        32.0
+       ],
+       "role": "toggle",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "REMAP KEYS",
+     "box": [
+      0.0,
+      706.0,
       311.0,
       52.0
      ],

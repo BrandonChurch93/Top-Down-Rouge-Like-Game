@@ -1,5 +1,5 @@
 {
- "screen": "Settings, controls_touch_only",
+ "screen": "Settings, controls_touch_only_touch_rows_not_approved",
  "screen_id": "settings",
  "shape": "upright_phone",
  "proposals": [
@@ -501,6 +501,59 @@
        ],
        "role": "slider",
        "value": 0.4
+      }
+     ]
+    },
+    {
+     "name": "row Second thumb aim",
+     "box": [
+      0.0,
+      344.0,
+      311.0,
+      64.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "Second thumb aim label",
+       "box": [
+        12.0,
+        8.0,
+        160.0,
+        48.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.settings.touch_second_thumb_facing.label"
+      },
+      {
+       "name": "Second thumb aim word",
+       "box": [
+        184.0,
+        0.0,
+        32.0,
+        64.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "right",
+       "text_key": "menu.settings.choice.on"
+      },
+      {
+       "name": "Second thumb aim toggle",
+       "box": [
+        224.0,
+        16.0,
+        75.0,
+        32.0
+       ],
+       "role": "toggle",
+       "on": true
       }
      ]
     }

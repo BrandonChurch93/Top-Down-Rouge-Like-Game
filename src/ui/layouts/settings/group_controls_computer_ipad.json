@@ -1,5 +1,5 @@
 {
- "screen": "Settings, group_controls_computer",
+ "screen": "Settings, group_controls_computer_touch_rows_not_approved",
  "screen_id": "settings",
  "shape": "ipad",
  "proposals": [
@@ -506,6 +506,16 @@
        "text_key": "menu.settings.touch_stick_sensitivity.label"
       },
       {
+       "name": "Touch stick sensitivity line",
+       "box": [
+        14.0,
+        57.0,
+        628.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
        "name": "Touch stick sensitivity slider",
        "box": [
         330.0,
@@ -534,10 +544,61 @@
      ]
     },
     {
+     "name": "row Second thumb aim",
+     "box": [
+      0.0,
+      252.0,
+      656.0,
+      54.0
+     ],
+     "role": "row",
+     "children": [
+      {
+       "name": "Second thumb aim label",
+       "box": [
+        14.0,
+        11.0,
+        486.0,
+        31.5
+       ],
+       "style": "label",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.touch_second_thumb_facing.label"
+      },
+      {
+       "name": "Second thumb aim word",
+       "box": [
+        514.0,
+        -4.0,
+        41.0,
+        62.0
+       ],
+       "style": "label",
+       "size": 26,
+       "scales": true,
+       "align": "right",
+       "text_key": "menu.settings.choice.on"
+      },
+      {
+       "name": "Second thumb aim toggle",
+       "box": [
+        563.0,
+        10.0,
+        79.0,
+        34.0
+       ],
+       "role": "toggle",
+       "on": true
+      }
+     ]
+    },
+    {
      "name": "REMAP KEYS",
      "box": [
       14.0,
-      256.0,
+      318.0,
       628.0,
       68.0
      ],
