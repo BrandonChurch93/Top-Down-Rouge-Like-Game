@@ -89,9 +89,10 @@ import { listenPlinth, plinthTurn, withBrowsersKey } from './inputs/plinth-turn'
 import { RUMBLE_SETTING, rumbler } from './inputs/rumble';
 import { flagWords } from '../ui/settings-rows';
 import type { KeyGround } from './inputs/keyboard';
-import { playerStick, STICK_MODE, stickZoneTop } from './inputs/touch';
+import { STICK_MODE, Thumbs, stickZoneTop } from './inputs/touch';
 import { HeldKeys, SteerRest } from './steer-rest';
-import { stickDrawn, stickRest } from './stick-look';
+import { aimDrawn, stickDrawn, stickRest } from './stick-look';
+import { ThumbWire } from './thumb-wire';
 import { handShowFrame } from './hand-show';
 import { levelUpShow, levelUpShown } from './level-up-show';
 import type { LevelUpPart, LevelUpShowLayers } from './level-up-show';
@@ -475,7 +476,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const keys = new KeySteer();
   const pad = new PadReader();
   // The stick reads the player's own rows of it (the Settings' Controls), not the data's start.
-  const stick = playerStick((name) => core.store.setting(name));
+  // THE THUMBS (kit/addenda/064-on-touch-a-second-thumb-aims-the-forward-weapons.md; src/app/inputs/touch.ts
+  // `Thumbs`): the stick is the riding thumb's, as it was. The touches of the ride are told to them by the wire
+  // (src/app/thumb-wire.ts), and they are settled once a picture, at the head of `steerAll` and in the picture
+  // that steps nothing (the lead's pr506 (2) of Dec 16, 2026: "one reading of the devices by the page, once a
+  // picture, the idle picture too"). The 1 is the stick's radius before it is fitted, the figure `playerStick`
+  // gave it (src/app/inputs/touch.ts); the fit follows where a finger lands and where the ride goes on.
+  const thumbs = new Thumbs(1, (name) => core.store.setting(name));
+  const stick = thumbs.stick;
+  const thumbWire = new ThumbWire(thumbs, {
+    rest: () => steerTo(0, 0),
+    restAt: () => stickRest(core.window(), core.layout()),
+    pxPerPt: () => core.layout().scale * core.window().deviceScale,
+  });
   const ringColor = parsePaint(styles.focus_ring.gold)!.color;
   let stage: Stage | null = null;
   /** True while the screen showing waits for its layout: the controls laid are the screen before's. */
@@ -1643,10 +1656,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const pxPerPt = core.layout().scale * win.deviceScale;
     // With no finger on it the stick is as large as the player's row says now: the ring at rest is that size.
     if (stick.pointer === null) stick.fit(pxPerPt);
-    return stickDrawn({
-      riding: core.state() !== null && ground() === 'ride', touch: win.touch, mode: String(core.store.setting(STICK_MODE)),
-      middle: stick.middle(), finger: stick.finger(), rest: stickRest(core.window(), core.layout()), reachPx: stick.reach(), pxPerPt,
-    });
+    const riding = core.state() !== null && ground() === 'ride';
+    // WHERE THE AIM THUMB'S RING STANDS, THIS ONE LINE (kit/addenda/064, rule 7; the lead's pr530 of Dec 16, 2026,
+    // 5:18 PM MT: "The ring stands at the anchor, the point the bearing and the dead zone are taken from"). To
+    // turn it: this line alone (the landing place is kept by the thumbs for no aim thumb today: one reader more).
+    const aimRingAt = thumbs.aimMiddle();
+    return [
+      ...stickDrawn({
+        riding, touch: win.touch, mode: String(core.store.setting(STICK_MODE)),
+        middle: stick.middle(), finger: stick.finger(), rest: stickRest(core.window(), core.layout()), reachPx: stick.reach(), pxPerPt,
+      }),
+      // The ring and the knob under the aim thumb, in the stick's look and size, drawn over it (src/app/stick-look.ts `aimDrawn`).
+      ...aimDrawn({ riding, middle: aimRingAt, finger: thumbs.aimFinger(), reachPx: stick.reach(), pxPerPt }),
+    ];
   }
   /** What the Graphics holds, and the same as a word: it is drawn anew only when the stick moved. */
   let stickShown: StickCircle[] = [];
@@ -1852,7 +1874,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const stickOn = String(core.store.setting(STICK_FACE)) === flagWords()[0];
     const pointer = mouseOn && mouse.at !== null && !mouse.out ? groundOf(mouse.at, canvas, state.view) : null;
     // The bearing beside the side (kit/addenda/036, rule 5), of the same facts: the side that stood is read by both.
-    const facts = { stickOn, aim: padAim, mouseOn, pointer, mount: state.rider.pos, was: faceWas };
+    // The aim thumb is the third teller (kit/addenda/064, rule 2; src/app/inputs/face.ts): what it tells, and the knight's own side.
+    const facts = { stickOn, aim: padAim, mouseOn, pointer, mount: state.rider.pos, was: faceWas, thumb: thumbs.aim(), facing: state.rider.facing };
     const way = faceBearing(facts);
     faceWas = faceTold(facts);
     core.face(faceWas, way?.x, way?.y);
@@ -1860,6 +1883,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   /** The devices' steering of one step, in one order for both drives. */
   function steerAll(): void {
+    // The thumbs' step, before the stick's steer is told and before a thumb on the stick is asked (src/app/thumb-wire.ts).
+    thumbWire.read();
     const waited = core.steerWaits();
     pollPad();
     steerFromKeys();
@@ -2182,12 +2207,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // A finger landed off the ride, in the stick's zone, on no control (a dimmed one is one) and on no list: it
     // waits for the ride (row O1929; src/app/inputs/touch.ts `waits`).
     if (!byMouse && under === null && ground() !== 'ride' && p.y >= stickZoneTop(win.height)) stick.waits(e.pointerId, p.x, p.y);
-    if (e.pointerType !== 'mouse' && ground() === 'ride' && stick.pointer === null && p.y >= stickZoneTop(win.height)) {
-      // The size is the one that stands as the finger lands: a row of Controls set since the window was last fitted counts.
-      stick.fit(core.layout().scale * win.deviceScale);
-      stick.begin(e.pointerId, p.x, p.y, stickRest(core.window(), core.layout()));
-      steerTo(0, 0);
-    }
+    // A touch on the ride, on no live control and on no list, is told to the thumbs: who rides and who aims is
+    // settled at the next reading (`steerAll`). A DIMMED control under it is told with it: such a touch never
+    // aims and may ride as it did (the lead's pr508 of Dec 16, 2026, 2:35 PM MT, (1)). The rest of a low
+    // landing while no thumb rides is told here, in the event, as it was (src/app/thumb-wire.ts).
+    if (e.pointerType !== 'mouse' && ground() === 'ride') thumbWire.landed(e.pointerId, p.x, p.y, win.height, under !== null);
   });
   /**
    * THE FINGER'S REST BY THE PAGE'S CLOCK. The browser stamps an event and a picture of the loop with the same
@@ -2291,8 +2315,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     const p = toCanvas(e);
     // A finger that waits for the ride rests where it slid to (row O1929).
+    if (e.pointerType !== 'mouse') thumbWire.moved(e.pointerId, p.x, p.y);
     if (stick.pointer !== e.pointerId) { stick.slid(e.pointerId, p.x, p.y); return; }
-    stick.move(p.x, p.y);
     steerFromTouch();
   });
   /** The mouse's pointer left the window: it tells no facing side until it is back (R101: "the pointer gone"). */
@@ -2358,15 +2382,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
       return;
     }
+    // The riding thumb's lift ends the stick and tells a rest, in the event, as it was (src/app/thumb-wire.ts `lifted`).
+    thumbWire.lifted(e.pointerId);
     // A finger that waited for the ride and lifted waits no more (row O1929).
-    if (stick.pointer !== e.pointerId) { stick.lifted(e.pointerId); return; }
-    stick.end();
-    steerTo(0, 0);
+    stick.lifted(e.pointerId);
   });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
   const letGo = (): void => {
     keys.clear();
-    if (stick.pointer !== null) stick.end();
+    thumbWire.letGo();
     stick.lifted();
     drag = null;
     slide = null;
@@ -2429,7 +2453,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         // The controller is read once per step; the accumulator says how many steps this picture runs.
         // (The finger's rest on the open hand is told by the clock before the steps: `core.handRested`.)
         step: (frameS) => { clocked = true; steerAll(); tellHandFocus(); tellRest(t); return core.frame(frameS); },
-        idle: () => { clocked = false; pollPad(); },
+        idle: () => { clocked = false; thumbWire.read(); pollPad(); },
         // A picture has passed: where the door's answer to a level brought to its ride has come, its hold ends with this one.
         paint: (alpha) => { paint(alpha); painted += 1; world.pictured(); },
         wait: () => { if (stage) finish(stage); },

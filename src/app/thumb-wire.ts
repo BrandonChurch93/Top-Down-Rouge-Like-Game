@@ -1,0 +1,86 @@
+// THE WIRE OF THE THUMBS: what the page (src/app/game.ts) does with a touch on the ride, in one small file that
+// a test can ride under Node (tests/app/thumb-wire.test.ts). The thumbs themselves, who rides and who aims, are
+// src/app/inputs/touch.ts (`Thumbs`; kit/addenda/064-on-touch-a-second-thumb-aims-the-forward-weapons.md).
+//
+// THE STEP OF THE THUMBS ON THE PAGE (the lead's pr506 (2) of Dec 16, 2026, his pick P1): "one reading of the
+// devices by the page, once a picture, the idle picture too; two thumbs that land within one picture land
+// together"; "where a picture runs several steps of the rules the thumbs are settled once before the first of
+// them, as the stick is read today". So `read` is called once a picture, by `steerAll` at its head (before the
+// stick's steer is told and before a thumb on the stick is asked) and by the picture that steps nothing.
+//
+// WHAT STAYS AT A TOUCH'S OWN EVENT, as the page had it before this file: the rest told at a low landing while
+// no thumb rides, and the rest told at the lift of the riding thumb. The first ends the wait after Controller
+// lost (src/app/core.ts `steerWaits`: "every steering device steer[s] only after that device has been at rest
+// once since the clearing"); both are what the page remembers of a steer that stands (src/app/steer-rest.ts).
+// The rules take a steer only where a step gathers it, so a steer told at the next reading is, for them, the
+// steer told at the event: the setting off rides as it did (rule 6 of the addendum).
+//
+// NOT THIS FILE'S: which touch is told here at all, and whether a dimmed control lies under it (the page: a
+// touch on the ride, on no live control and on no list); the stick's own names for a screen that stands over
+// the ride (`waits`, `slid`, `lifted`,
+// `turns`, `anew`), which the page calls on the thumbs' stick as it did; the rest the page tells when it lets
+// every held input go. This file holds no number of the game.
+
+import { stickZoneTop } from './inputs/touch';
+import type { Thumbs } from './inputs/touch';
+
+/** What the wire asks of the page. */
+export interface ThumbPage {
+  /** The page's own telling of a rest (`steerTo(0, 0)`). */
+  rest(): void;
+  /** The place of the fixed stick (src/app/stick-look.ts `stickRest`). */
+  restAt(): { x: number; y: number };
+  /** The px of one pt, for the stick's size: the layout's scale times the window's. */
+  pxPerPt(): number;
+}
+
+export class ThumbWire {
+  /** The touches told and not lifted. */
+  private readonly down = new Set<number>();
+  /** A low touch landed since the last reading while no thumb rode: its rest is told, once. */
+  private landedLow = false;
+
+  constructor(private readonly thumbs: Thumbs, private readonly page: ThumbPage) {}
+
+  /**
+   * A touch (no mouse) landed on the ride, on no live control and on no list, in a window so high. `onButton`:
+   * a dimmed control lies under it: the thumbs never let it aim, and it may ride as it did (the lead's pr508
+   * (1) of Dec 16, 2026; src/app/inputs/touch.ts `Thumbs.lands`).
+   */
+  landed(id: number, x: number, y: number, heightPx: number, onButton = false): void {
+    this.down.add(id);
+    this.thumbs.lands(id, x, y, heightPx, onButton);
+    if (y < stickZoneTop(heightPx) || this.thumbs.rides() !== null || this.landedLow) return;
+    this.landedLow = true;
+    // The size is the one that stands as the finger lands: a row of Controls set since the window was last fitted counts.
+    this.thumbs.fit(this.page.pxPerPt());
+    this.page.rest();
+  }
+
+  moved(id: number, x: number, y: number): void {
+    this.thumbs.moves(id, x, y);
+  }
+
+  /** A touch is up. The riding thumb's lift tells a rest; a finger that waited for the ride and has the stick is that thumb. */
+  lifted(id: number): void {
+    this.down.delete(id);
+    const rode = this.thumbs.rides() === id;
+    this.thumbs.lifts(id);
+    if (rode) this.page.rest();
+  }
+
+  /** One reading of the devices by the page: the step of the thumbs. */
+  read(): void {
+    this.landedLow = false;
+    this.thumbs.step(this.page.restAt());
+  }
+
+  /** No finger is held any more (the page's `letGo`): every touch is lifted. The rest is the page's to tell. */
+  letGo(): void {
+    const rides = this.thumbs.rides();
+    if (rides !== null) this.thumbs.lifts(rides);
+    for (const id of this.down) this.thumbs.lifts(id);
+    this.down.clear();
+    this.landedLow = false;
+  }
+}
