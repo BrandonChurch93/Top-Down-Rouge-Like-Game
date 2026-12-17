@@ -4,6 +4,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { planTable, settings, strings } from '../../../src/data/index';
 import rules from '../../../src/data/ui/rules.json';
+import carry from '../../../src/ui/layouts/CARRY.json';
 import type { SettingName } from '../../../src/data/index';
 import { each, find, kids } from '../../../src/ui/bind';
 import type { BindContext } from '../../../src/ui/bind';
@@ -634,7 +635,13 @@ describe('the Controls group the build composed for the row that opens the key v
   it('no file of the planning shows the row on a phone; a built Controls group shows it on each, at every Text size, beside the rows of what is attached', () => {
     expect(OPENS in strings).toBe(true);
     expect(PHONES.length).toBeGreaterThan([].length);
-    const ours = OURS.filter((c) => controls(c));
+    const ours = OURS.filter((c) => controls(c) && !FILES.some((o) => !o.moment.endsWith(BUILT) && o.family === c.family && o.size === c.size && JSON.stringify(o.file) === JSON.stringify(c.file)));
+    // THE GUARD of the line above (the lead's pr532; not approved). The list leaves out a built form the carry laid, byte for byte,
+    // under a name of the planning's: there it is the planning's moment of this group (FILES), and tests/ui/touch-rows-carried.test.ts
+    // holds it. CARRY.json, which the line above does not read, is asked: the forms left out are the built forms of this group whose
+    // moment it names in place of a planning's (`inPlace`), each of them and no other.
+    const placed: string[] = Object.values(carry.inPlace.settings);
+    expect(OURS.filter((c) => controls(c) && !ours.includes(c)).map((c) => c.name)).toEqual(OURS.filter((c) => controls(c) && placed.includes(c.moment)).map((c) => c.name));
     expect(ours.length).toBeGreaterThan([].length);
     for (const c of ours) expect(holds(c), c.name).toBe(true);
     for (const family of PHONES) for (const size of new Set(FILES.map((c) => c.size))) {

@@ -1,5 +1,5 @@
 {
- "screen": "Settings, group_controls_touch",
+ "screen": "Settings, group_controls_touch_touch_rows_not_approved",
  "screen_id": "settings",
  "shape": "ipad",
  "proposals": [
@@ -314,9 +314,9 @@
     298.0,
     190.0,
     672.0,
-    511.0
+    510.0
    ],
-   "content_h": 511.0,
+   "content_h": 568.0,
    "children": [
     {
      "name": "row Touch stick placement",
@@ -324,7 +324,7 @@
       0.0,
       4.0,
       656.0,
-      54.0
+      56.0
      ],
      "role": "read",
      "children": [
@@ -332,7 +332,7 @@
        "name": "Touch stick placement label",
        "box": [
         14.0,
-        11.0,
+        12.0,
         387.0,
         31.5
        ],
@@ -346,7 +346,7 @@
        "name": "Touch stick placement line",
        "box": [
         14.0,
-        57.0,
+        59.0,
         628.0,
         1.0
        ],
@@ -356,7 +356,7 @@
        "name": "Touch stick placement stepper",
        "box": [
         415.0,
-        5.0,
+        6.0,
         227.0,
         44.0
        ],
@@ -373,9 +373,9 @@
      "name": "row Touch stick size",
      "box": [
       0.0,
-      66.0,
+      68.0,
       656.0,
-      54.0
+      56.0
      ],
      "role": "read",
      "children": [
@@ -383,7 +383,7 @@
        "name": "Touch stick size label",
        "box": [
         14.0,
-        11.0,
+        12.0,
         387.0,
         31.5
        ],
@@ -397,7 +397,7 @@
        "name": "Touch stick size line",
        "box": [
         14.0,
-        57.0,
+        59.0,
         628.0,
         1.0
        ],
@@ -407,7 +407,7 @@
        "name": "Touch stick size stepper",
        "box": [
         415.0,
-        5.0,
+        6.0,
         227.0,
         44.0
        ],
@@ -423,9 +423,9 @@
      "name": "row Touch stick dead zone",
      "box": [
       0.0,
-      128.0,
+      132.0,
       656.0,
-      54.0
+      56.0
      ],
      "role": "read",
      "children": [
@@ -433,7 +433,7 @@
        "name": "Touch stick dead zone label",
        "box": [
         14.0,
-        11.0,
+        12.0,
         302.0,
         31.5
        ],
@@ -447,7 +447,7 @@
        "name": "Touch stick dead zone line",
        "box": [
         14.0,
-        57.0,
+        59.0,
         628.0,
         1.0
        ],
@@ -457,7 +457,7 @@
        "name": "Touch stick dead zone slider",
        "box": [
         330.0,
-        3.0,
+        4.0,
         240.0,
         48.0
        ],
@@ -470,7 +470,7 @@
         584.0,
         -4.0,
         58.0,
-        62.0
+        64.0
        ],
        "style": "number",
        "size": 22,
@@ -485,9 +485,9 @@
      "name": "row Touch stick sensitivity",
      "box": [
       0.0,
-      190.0,
+      196.0,
       656.0,
-      54.0
+      56.0
      ],
      "role": "read",
      "children": [
@@ -495,7 +495,7 @@
        "name": "Touch stick sensitivity label",
        "box": [
         14.0,
-        11.0,
+        12.0,
         302.0,
         31.5
        ],
@@ -509,7 +509,7 @@
        "name": "Touch stick sensitivity line",
        "box": [
         14.0,
-        57.0,
+        59.0,
         628.0,
         1.0
        ],
@@ -519,7 +519,7 @@
        "name": "Touch stick sensitivity slider",
        "box": [
         330.0,
-        3.0,
+        4.0,
         240.0,
         48.0
        ],
@@ -532,7 +532,7 @@
         584.0,
         -4.0,
         58.0,
-        62.0
+        64.0
        ],
        "style": "number",
        "size": 22,
@@ -544,12 +544,73 @@
      ]
     },
     {
+     "name": "row Second thumb aim",
+     "box": [
+      0.0,
+      260.0,
+      656.0,
+      56.0
+     ],
+     "role": "row",
+     "children": [
+      {
+       "name": "Second thumb aim label",
+       "box": [
+        14.0,
+        12.0,
+        486.0,
+        31.5
+       ],
+       "style": "label",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.touch_second_thumb_facing.label"
+      },
+      {
+       "name": "Second thumb aim line",
+       "box": [
+        14.0,
+        59.0,
+        628.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "Second thumb aim word",
+       "box": [
+        514.0,
+        -4.0,
+        41.0,
+        64.0
+       ],
+       "style": "label",
+       "size": 26,
+       "scales": true,
+       "align": "right",
+       "text_key": "menu.settings.choice.on"
+      },
+      {
+       "name": "Second thumb aim toggle",
+       "box": [
+        563.0,
+        11.0,
+        79.0,
+        34.0
+       ],
+       "role": "toggle",
+       "on": true
+      }
+     ]
+    },
+    {
      "name": "row Right-stick facing",
      "box": [
       0.0,
-      252.0,
+      324.0,
       656.0,
-      54.0
+      56.0
      ],
      "role": "row",
      "children": [
@@ -557,7 +618,7 @@
        "name": "Right-stick facing label",
        "box": [
         14.0,
-        11.0,
+        12.0,
         486.0,
         31.5
        ],
@@ -571,7 +632,7 @@
        "name": "Right-stick facing line",
        "box": [
         14.0,
-        57.0,
+        59.0,
         628.0,
         1.0
        ],
@@ -583,7 +644,7 @@
         514.0,
         -4.0,
         41.0,
-        62.0
+        64.0
        ],
        "style": "label",
        "size": 26,
@@ -595,7 +656,7 @@
        "name": "Right-stick facing toggle",
        "box": [
         563.0,
-        10.0,
+        11.0,
         79.0,
         34.0
        ],
@@ -608,9 +669,9 @@
      "name": "row Controller dead zone",
      "box": [
       0.0,
-      314.0,
+      388.0,
       656.0,
-      54.0
+      56.0
      ],
      "role": "read",
      "children": [
@@ -618,7 +679,7 @@
        "name": "Controller dead zone label",
        "box": [
         14.0,
-        11.0,
+        12.0,
         302.0,
         31.5
        ],
@@ -632,7 +693,7 @@
        "name": "Controller dead zone line",
        "box": [
         14.0,
-        57.0,
+        59.0,
         628.0,
         1.0
        ],
@@ -642,7 +703,7 @@
        "name": "Controller dead zone slider",
        "box": [
         330.0,
-        3.0,
+        4.0,
         240.0,
         48.0
        ],
@@ -655,7 +716,7 @@
         584.0,
         -4.0,
         58.0,
-        62.0
+        64.0
        ],
        "style": "number",
        "size": 22,
@@ -670,7 +731,7 @@
      "name": "row Controller vibration",
      "box": [
       0.0,
-      376.0,
+      452.0,
       656.0,
       54.0
      ],
@@ -731,7 +792,7 @@
      "name": "row Button prompts",
      "box": [
       0.0,
-      438.0,
+      514.0,
       656.0,
       54.0
      ],
