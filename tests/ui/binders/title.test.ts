@@ -52,7 +52,7 @@ function ruleless(elements: LayoutElement[]): LayoutElement[] {
 }
 
 describe('the binder of the Title', () => {
-  it('is found by its file and lays the pointed rule alone: every file stands as composed but for its rule, in its own box, with a view and with none', () => {
+  it('is in the page\'s table for each of its screens and lays the pointed rule alone: every file stands as composed but for its rule, in its own box, with a view and with none', () => {
     for (const id of screens) expect(BINDERS[id]).toBe(bind);
     expect(FILES.length).toBeGreaterThan(NONE);
     expect(Object.keys(VIEWS).sort()).toEqual([...new Set(FILES.map((f) => f.moment))].sort());
@@ -68,7 +68,7 @@ describe('the binder of the Title', () => {
     }
     expect(rules).toBeGreaterThan(NONE);
   });
-  it('loads nothing of the rules: the binder and what it reads import the data and the road only', () => {
+  it('loads nothing of the rules: the binder and what it reads import nothing of the sim and nothing of the app', () => {
     const read = ['src/ui/binders/title.ts', 'src/ui/binders/g2/pointed.ts', 'src/ui/pointed-rule.ts', 'src/ui/binders/g2/ride.ts', 'src/ui/binders/g2/deeds.ts', 'src/ui/binders/g2/account.ts', 'src/ui/binders/g2/trouble.ts'];
     for (const path of read) expect(importsOf(path).filter((from) => from.includes('/sim/') || from.includes('/app/')), path).toEqual([]);
   });
@@ -80,7 +80,9 @@ describe('the binder of the Title', () => {
 
 describe('the road of the Title', () => {
   it.each(FAMILIES)('every control a composed moment leaves live is taken by press, or is named dead with its reason (%s)', (family) => {
-    for (const of of FILES.filter((f) => f.family === family)) {
+    const files = FILES.filter((f) => f.family === family);
+    expect(files.length, family).toBeGreaterThan(NONE);
+    for (const of of files) {
       const view = VIEWS[of.moment]!;
       const controls = pressable(of.file, boundOf(bind, SCREEN, of, view));
       expect(controls.length, of.name).toBeGreaterThan(NONE);
@@ -100,13 +102,17 @@ describe('the road of the Title', () => {
     expect(BANNERS.every((b) => (TROUBLES as readonly string[]).includes(b))).toBe(true);
     expect(momentOf(REFUSED)).toBe('first_ride_cannot_save');
     expect(new Set([FRESH, BACK, ...TROUBLED].map(momentOf)).size).toBe([FRESH, BACK, ...TROUBLED].length);
-    for (const view of TROUBLED) {
+    const troubled = TROUBLED;
+    expect(troubled.length).toBeGreaterThan(NONE);
+    for (const view of troubled) {
       const trouble = view.trouble!;
+      const offers = OFFERS[trouble];
+      expect(offers.length, trouble).toBeGreaterThan(NONE);
       const files = FILES.filter((f) => f.moment === momentOf(view));
       expect(files.length, momentOf(view)).toBeGreaterThan(NONE);
       for (const of of files) {
         const controls = pressable(of.file);
-        for (const id of OFFERS[trouble]) {
+        for (const id of offers) {
           expect(controls, `${of.name} ${id}`).toContain(id);
           expect(press(view, id), id).toBeNull();
           expect(pressNotice({ trouble, ground: SCREEN }, id)?.kind, id).toBe('deed');
