@@ -2040,6 +2040,78 @@ try {
     }
   }
 
+  // THE STEPS OF MOUSE CONTROL (the lead's cm312 (2), cm314 (1) and cm317 (1) of Dec 17, 2026). The parts below
+  // reach a value of Mouse control from whichever value they find, where they once counted clicks from the
+  // start value, or took it with no step, and broke each time that value moved. The choices and their order
+  // are the plan's own, read here from the table the page reads its rows from (src/data/plan-tables/
+  // GAME-PLAN-settings.json, the columns `Setting name` and `Range or choices`; src/ui/settings-rows.ts): no
+  // value is typed here. A step is one click of an end of the stepper, back or on, toward the value wanted by
+  // that order; it is waited for as the old lines waited, and a step that does not come ends the walk short,
+  // so the say that reads where the walk ends falls.
+  const mouseModeSteps = (run, until, click) => {
+    const ENDS = ['setting:mouse_control_mode:less', 'setting:mouse_control_mode:more'];
+    const CHOICES = (() => {
+      for (const t of JSON.parse(readFileSync(at('src', 'data', 'plan-tables', 'GAME-PLAN-settings.json'), 'utf8')).tables ?? []) {
+        const name = (t.header ?? []).indexOf('Setting name'), list = (t.header ?? []).indexOf('Range or choices');
+        const row = name < 0 || list < 0 ? undefined : (t.rows ?? []).find((r) => r[name] === '`mouse_control_mode`');
+        if (row !== undefined) return [...String(row[list]).matchAll(/`([^`]+)`/g)].map((m) => m[1]);
+      }
+      return [];
+    })();
+    // The page gives an empty list of controls while it is not yet laid anew (src/app/game.ts, `controlsNow`), so
+    // every click and every read of a row waits first for an end of the stepper to be laid and to take a press.
+    const laid = () => until((ends) => window.game.controls().some((c) => ends.includes(c.id) && c.enabled), 20000, ENDS);
+    const mode = () => run(() => String(window.game.core.store.setting('mouse_control_mode')));
+    /** One step toward `want` by the plan's order: the click, and whether the value then changed; null where there is no step to make. */
+    const step = async (want) => {
+      await laid();
+      const was = await mode(), here = CHOICES.indexOf(was), there = CHOICES.indexOf(want);
+      if (here < 0 || there < 0 || here === there) return null;
+      const id = ENDS[there > here ? 1 : 0];
+      const went = await click(id);
+      const moved = went && (await until((was) => String(window.game.core.store.setting('mouse_control_mode')) !== was, 20000, was));
+      return { id, went, moved };
+    };
+    /**
+     * A walk to `want`, a step at a time, no more steps than the plan has choices: the values met. `told` takes
+     * each click that moved. `ahead`, where given, is read ahead of each step, and the walk keeps the read made
+     * ahead of the step that reached `want`.
+     */
+    const walk = async (want, told = null, ahead = null) => {
+      const met = [await mode()];
+      let read = null;
+      for (let n = 0; n < CHOICES.length && met.at(-1) !== want; n += 1) {
+        await laid();
+        const now = ahead === null ? null : await ahead();
+        const s = await step(want);
+        if (s === null || !s.moved) break;
+        told?.push([s.id, s.went]);
+        met.push(await mode());
+        if (met.at(-1) === want) read = now;
+      }
+      return { met, read };
+    };
+    /** The control set at `from` by its own steps, from wherever it stands: by which steps, in words. */
+    const setAt = async (from) => {
+      const was = await mode(), { met } = await walk(from);
+      return met.length === 1 ? 'as it stood' : `${met.length - 1} ${CHOICES.indexOf(from) < CHOICES.indexOf(was) ? 'back' : 'on'}`;
+    };
+    /** The walk `to` made from the value the page is found at, then from each choice of the plan, each set by steps of the control itself and by no other means. */
+    const fromEach = async (to) => {
+      const found = await mode();
+      const walks = [{ from: found, began: found, how: 'as found', ...(await to()), ends: await mode() }];
+      for (const from of CHOICES) {
+        const how = await setAt(from);
+        walks.push({ from, began: await mode(), how, ...(await to()), ends: await mode() });
+      }
+      return { found, walks };
+    };
+    /** Whether every walk began at its value and ends at `want`, one walk for the value found and one for each choice of the plan. */
+    const allEnd = (want, found, walks) => CHOICES.includes(want) && CHOICES.includes(found) && walks.length === CHOICES.length + 1
+      && walks.every((w, i) => w.began === w.from && w.ends === want && (i === 0 || w.from === CHOICES[i - 1]));
+    return { CHOICES, laid, mode, walk, fromEach, allEnd };
+  };
+
   // THE MOUSE ALONE (game-plan/GAME-PLAN-settings.md l.274, LR90; BALANCE-feel.md l.282): on the built live page
   // in the computer's window, by real presses and moves of a mouse and nothing else: the Settings' gear on the
   // Title, Controls, Mouse control to Steer (and, the second time, Hold click to steer), Back, Ride. Then the
@@ -2095,9 +2167,26 @@ try {
       route.push(['settings', await click('settings')]);
       await until(() => window.game.screen().id === 'settings' && window.game.controls().some((c) => c.id === 'menu.settings.group_controls' && c.enabled), 20000);
       route.push(['menu.settings.group_controls', await click('menu.settings.group_controls')]);
-      await until(() => window.game.controls().some((c) => c.id === 'setting:mouse_control_mode:more' && c.enabled), 20000);
-      const dimmed = (await middle('setting:mouse_steer_hold_required')) === null;
-      route.push(['setting:mouse_control_mode:more', await click('setting:mouse_control_mode:more')]);
+      const walker = mouseModeSteps(run, until, click);
+      await walker.laid();
+      // THE WALK ENDS AT STEER FROM WHICHEVER VALUE IT FINDS (the lead's cm314 of Dec 17, 2026, (1)). Ahead of each
+      // step it reads whether Hold click to steer takes no press, and keeps the read made ahead of the step that
+      // reached Steer (the lead's cm317, (2)(viii)). That row is dim at every value but Steer, so a walk found at
+      // Steer first steps off it, to the plan's next choice or else the one before, and comes back.
+      const holdDim = async () => (await middle('setting:mouse_steer_hold_required')) === null;
+      const toSteer = async () => {
+        const met = [await walker.mode()];
+        if (met[0] === 'steer') {
+          const i = walker.CHOICES.indexOf('steer'), off = walker.CHOICES[i + 1] ?? walker.CHOICES[i - 1];
+          if (off !== undefined) met.push(...(await walker.walk(off, route)).met.slice(1));
+        }
+        const back = await walker.walk('steer', route, holdDim);
+        return { met: [...met, ...back.met.slice(1)], dim: back.read };
+      };
+      const { found, walks } = await walker.fromEach(toSteer);
+      const dimmed = walks.every((w) => w.dim === true);
+      say(walker.allEnd('steer', found, walks),
+        `${tag}: the walk ends at Steer from the value it found (${found}) and from each choice of Mouse control as the plan holds them (${walker.CHOICES.join(', ')}), each set by steps of the control itself, back or on; dim tells whether Hold click to steer took no press ahead of the step that reached Steer: ${JSON.stringify(walks)}`);
       await until(() => window.game.controls().some((c) => c.id === 'setting:mouse_steer_hold_required' && c.enabled), 20000);
       if (hold) route.push(['setting:mouse_steer_hold_required', await click('setting:mouse_steer_hold_required')]);
       const set = await run(() => ({ mode: String(window.game.core.store.setting('mouse_control_mode')), hold: String(window.game.core.store.setting('mouse_steer_hold_required')) }));
@@ -2233,16 +2322,25 @@ try {
       await until(() => window.game.screen().id === 'settings' && window.game.controls().some((c) => c.id === 'menu.settings.group_controls' && c.enabled), 20000);
       route.push(['menu.settings.group_controls', await click('menu.settings.group_controls')]);
       if (by === 'mouse') {
-        await until(() => window.game.controls().some((c) => c.id === 'setting:mouse_control_mode:more' && c.enabled), 20000);
-        // Off, Steer, Face: two steps on.
-        for (const want of ['steer', 'face']) {
-          route.push(['setting:mouse_control_mode:more', await click('setting:mouse_control_mode:more')]);
-          await until((want) => String(window.game.core.store.setting('mouse_control_mode')) === want, 20000, want);
-        }
+        // THE ROUTE ENDS AT FACE FROM WHICHEVER VALUE IT FINDS (the lead's cm312 of Dec 17, 2026, (2)). Where Face
+        // cannot be reached the line of the settings below still falls (it reads the setting and asserts Face).
+        const walker = mouseModeSteps(run, until, click);
+        await walker.laid();
+        const { found, walks } = await walker.fromEach(async () => ({ met: (await walker.walk('face', route)).met }));
+        say(walker.allEnd('face', found, walks),
+          `${tag}: the route ends at Face from the value it found (${found}) and from each choice of Mouse control as the plan holds them (${walker.CHOICES.join(', ')}), each set by steps of the control itself, back or on: ${JSON.stringify(walks)}`);
       } else {
         await until(() => window.game.controls().some((c) => c.id === 'setting:right_stick_facing' && c.enabled), 20000);
         route.push(['setting:right_stick_facing', await click('setting:right_stick_facing')]);
         await until(() => String(window.game.core.store.setting('right_stick_facing')) === 'on', 20000);
+        // THE STICK'S PART WALKS MOUSE CONTROL TO OFF FROM WHICHEVER VALUE IT FINDS (the lead's cm317 of Dec 17,
+        // 2026, (1)): the say of the route below asks the mouse's mode off, once the start value, taken with no
+        // step. Where Off cannot be reached that say still falls (it reads the setting and asserts off).
+        const walker = mouseModeSteps(run, until, click);
+        await walker.laid();
+        const { found, walks } = await walker.fromEach(async () => ({ met: (await walker.walk('off', route)).met }));
+        say(walker.allEnd('off', found, walks),
+          `${tag}: Mouse control is walked to Off from the value it found (${found}) and from each choice of the control as the plan holds them (${walker.CHOICES.join(', ')}), each set by steps of the control itself, back or on: ${JSON.stringify(walks)}`);
       }
       const set = await run(() => ({ mode: String(window.game.core.store.setting('mouse_control_mode')), stick: String(window.game.core.store.setting('right_stick_facing')) }));
       route.push(['back', await click('back')]);
@@ -2303,9 +2401,16 @@ try {
           `${tag}: the right stick leaning right tells 1, left -1, each sent once: ${JSON.stringify({ right, left })}`);
         if (stills) await page.screenshot({ path: `${out}/face--${name}--stick--left.png` });
         const up = await tell('the right stick straight up', () => aim(0, -1));
-        say(up.told === -1 && up.faces === left.faces, `${tag}: the right stick straight up keeps the side that stood: ${JSON.stringify(up)}`);
+        // The bearing goes beside the side (kit/addenda/036, rule 5; src/app/inputs/face.ts `faceBearing`; src/app/core.ts
+        // `face`): where the side stands and the bearing changes, one input more is sent. The lead's cm353 of Dec 17,
+        // 2026: straight up "exactly left.faces + 1, last face side -1 x 0 y -STEER_GRID"; let go "exactly up.faces + 1
+        // and last face with no side, x or y".
+        const STEER_GRID = 1000; // src/sim/contract/inputs.ts l.13: "A code constant of the file format, not a number of the game".
+        say(up.told === -1 && up.faces === left.faces + 1 && up.last?.side === -1 && up.last?.x === 0 && up.last?.y === -STEER_GRID,
+          `${tag}: the right stick straight up keeps the side that stood, and one input more tells the bearing straight up beside it (side -1, x 0, y ${-STEER_GRID}): ${JSON.stringify(up)}`);
         const gone = await tell('the right stick let go', () => aim(0, 0));
-        say(gone.told === null && gone.last !== null && !('side' in gone.last) && gone.faces === left.faces + 1, `${tag}: the right stick let go: the told side is taken away by an input with no side: ${JSON.stringify(gone)}`);
+        say(gone.told === null && gone.last !== null && !('side' in gone.last) && !('x' in gone.last) && !('y' in gone.last) && gone.faces === up.faces + 1,
+          `${tag}: the right stick let go: the told side is taken away by one input more, with no side and no bearing: ${JSON.stringify(gone)}`);
         say(gone.steers === 0, `${tag}: the right stick steers nothing: steer inputs ${gone.steers}`);
       }
       await ownResumed(page, tag);
