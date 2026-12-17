@@ -156,7 +156,7 @@ describe('BUILD-26 point 2a: a lane of the module reaches no farther than its ca
       expect(s.rear).toBeCloseTo(Math.max(at - depth, 0));
     });
     expect(live).toBe(strike);
-    expect(lock.tick).toBeGreaterThan(0);
+    expect(lock.tick, 'the lane was locked inside the arrival grace').toBeGreaterThanOrEqual(e.onScreenTick + bed.ctx.ticks(settingNumber('arrival_grace_s')));
   });
 
   it('the elite\'s mark lies on the whole lane for the whole tell: from the origin to the far rim, as wide as the card', () => {
