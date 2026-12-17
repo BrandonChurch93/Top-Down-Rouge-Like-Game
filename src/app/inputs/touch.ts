@@ -246,7 +246,8 @@ export class Thumbs {
   /** The stick of the riding thumb. */
   readonly stick: TouchStick;
   private laid: Laid[] = [];
-  private aimer: { id: number; anchor: Place; dir: Place | null } | null = null;
+  /** `at`: where the aim thumb is now, for its drawn knob (rule 7); the direction is not read from it. */
+  private aimer: { id: number; anchor: Place; at: Place; dir: Place | null } | null = null;
   /** `reachPx`, `read`: as the stick's. `read` is asked the flag of the second thumb too, at each step. */
   constructor(reachPx: number, private readonly read: ReadSetting) { this.stick = new TouchStick(reachPx, read); }
   /** The radius of the player's size of the stick, for both thumbs (rule 5: "Its dead zone and its size are those of the touch control"). */
@@ -281,6 +282,7 @@ export class Thumbs {
    */
   private tell(x: number, y: number): void {
     if (this.aimer === null) return;
+    this.aimer.at = { x, y };
     const dx = x - this.aimer.anchor.x, dy = y - this.aimer.anchor.y;
     const far = Math.sqrt(dx * dx + dy * dy);
     if (far / this.stick.reach() < Number(this.read(DEAD_ZONE)) || !(far > 0)) return;
@@ -303,7 +305,7 @@ export class Thumbs {
       const first = this.laid.find((t) => !t.passed);
       if (first !== undefined) {
         this.laid = this.laid.filter((t) => t !== first);
-        this.aimer = { id: first.id, anchor: first.trail !== null ? { ...first.landed } : { x: first.x, y: first.y }, dir: null };
+        this.aimer = { id: first.id, anchor: first.trail !== null ? { ...first.landed } : { x: first.x, y: first.y }, at: { x: first.x, y: first.y }, dir: null };
         for (const p of first.trail ?? []) this.tell(p.x, p.y);
       }
     }
@@ -323,4 +325,6 @@ export class Thumbs {
   aim(): { x: number; y: number } | null { return this.aimer === null || this.aimer.dir === null ? null : { ...this.aimer.dir }; }
   /** Where the aim thumb is anchored, in the px the finger is told in; null with none. For the drawn ring (rule 7) and for the tests. */
   aimMiddle(): { x: number; y: number } | null { return this.aimer === null ? null : { ...this.aimer.anchor }; }
+  /** Where the aim thumb is now, in the same px; null with none. For the drawn knob (rule 7: "Under the aim thumb a ring and a knob"). */
+  aimFinger(): { x: number; y: number } | null { return this.aimer === null ? null : { ...this.aimer.at }; }
 }

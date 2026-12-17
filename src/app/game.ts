@@ -91,7 +91,7 @@ import { flagWords } from '../ui/settings-rows';
 import type { KeyGround } from './inputs/keyboard';
 import { STICK_MODE, Thumbs, stickZoneTop } from './inputs/touch';
 import { HeldKeys, SteerRest } from './steer-rest';
-import { stickDrawn, stickRest } from './stick-look';
+import { aimDrawn, stickDrawn, stickRest } from './stick-look';
 import { ThumbWire } from './thumb-wire';
 import { handShowFrame } from './hand-show';
 import { levelUpShow, levelUpShown } from './level-up-show';
@@ -1656,10 +1656,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const pxPerPt = core.layout().scale * win.deviceScale;
     // With no finger on it the stick is as large as the player's row says now: the ring at rest is that size.
     if (stick.pointer === null) stick.fit(pxPerPt);
-    return stickDrawn({
-      riding: core.state() !== null && ground() === 'ride', touch: win.touch, mode: String(core.store.setting(STICK_MODE)),
-      middle: stick.middle(), finger: stick.finger(), rest: stickRest(core.window(), core.layout()), reachPx: stick.reach(), pxPerPt,
-    });
+    const riding = core.state() !== null && ground() === 'ride';
+    // WHERE THE AIM THUMB'S RING STANDS, THIS ONE LINE (kit/addenda/064, rule 7; the lead's pr530 of Dec 16, 2026,
+    // 5:18 PM MT: "The ring stands at the anchor, the point the bearing and the dead zone are taken from"). To
+    // turn it: this line alone (the landing place is kept by the thumbs for no aim thumb today: one reader more).
+    const aimRingAt = thumbs.aimMiddle();
+    return [
+      ...stickDrawn({
+        riding, touch: win.touch, mode: String(core.store.setting(STICK_MODE)),
+        middle: stick.middle(), finger: stick.finger(), rest: stickRest(core.window(), core.layout()), reachPx: stick.reach(), pxPerPt,
+      }),
+      // The ring and the knob under the aim thumb, in the stick's look and size, drawn over it (src/app/stick-look.ts `aimDrawn`).
+      ...aimDrawn({ riding, middle: aimRingAt, finger: thumbs.aimFinger(), reachPx: stick.reach(), pxPerPt }),
+    ];
   }
   /** What the Graphics holds, and the same as a word: it is drawn anew only when the stick moved. */
   let stickShown: StickCircle[] = [];

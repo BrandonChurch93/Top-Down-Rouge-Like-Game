@@ -8,6 +8,7 @@
 // game-plan/LEAD-RULINGS.md LR338: "Default `floating`: nothing is drawn until the first touch, and the ring
 // appears where the thumb lands. `fixed`: the ring is drawn at rest."
 // The lead's order of Dec 5, 2026, 7:49 PM MT (a row of the first ten minutes for a player by touch).
+// And the ring and the knob under the aim thumb, in the same look (kit/addenda/064, rule 7): `aimDrawn`.
 //
 // This file says WHAT is drawn, as circles in the canvas's px; src/app/game.ts draws them. It holds no state.
 import { settingNumber } from '../data/index';
@@ -133,6 +134,40 @@ export function stickDrawn(now: StickNow): StickCircle[] {
     ...(c.fill === undefined ? {} : { fill: { ...c.fill, alpha: c.fill.alpha * REST_STRENGTH } }),
     ...(c.line === undefined ? {} : { line: { ...c.line, alpha: c.line.alpha * REST_STRENGTH } }),
   }));
+}
+
+/** What the page knows of the aim thumb at a drawing (kit/addenda/064, rule 7). No mode, no place at rest, no window: it has none of them. */
+export interface AimNow {
+  /** The ride takes steering, as `StickNow.riding`. */
+  riding: boolean;
+  /** Where the ring stands while a thumb aims, else null: THE PAGE'S ONE WORD (src/app/game.ts `stickNow`). */
+  middle: { x: number; y: number } | null;
+  /** Where that thumb is, else null (Thumbs.aimFinger). */
+  finger: { x: number; y: number } | null;
+  reachPx: number;
+  pxPerPt: number;
+}
+
+/**
+ * THE RING AND THE KNOB UNDER THE AIM THUMB (kit/addenda/064-on-touch-a-second-thumb-aims-the-forward-weapons.md,
+ * rule 7: "Under the aim thumb a ring and a knob are drawn by code in the look of the touch control
+ * (`BALANCE-feel.md`, lines 274 and 275): no red, no gold. They float where the thumb lands, also when
+ * `touch_stick_mode` is `fixed`: no second fixed place is drawn."; rule 5: "Its dead zone and its size are those
+ * of the touch control"). The circles are the stick's own (`stickCircles`), at the plan's strength: the half
+ * strength above is the fixed stick's at rest, and the aim thumb has no rest. With no aim thumb, nothing.
+ * WHERE THE RING STANDS is the page's to say (`middle`): the lead's pr530 of Dec 16, 2026, 5:18 PM MT, the
+ * anchor (`Thumbs.aimMiddle`), "the point the bearing and the dead zone are taken from".
+ * PICKS (rule 7 gives the look and the place, and not when it goes nor how the knob moves), each by likeness to
+ * the stick: nothing is drawn while the ride takes no steering (`stickDrawn`, its pick); the knob's middle is
+ * where the thumb is and never farther from the ring's middle than the reach (`stickCircles`, pick (c)), so
+ * back inside the dead zone the knob rests in the middle while the last direction told holds (rule 5; the blade
+ * shows the aim). The ring does not come after the thumb: the anchor holds (rule 2). To undo: this function.
+ * A WORKING LOOK (rule 7: "Brandon's to refuse"); the mark that tells the two controls apart is the marks
+ * painter's to offer, and none is drawn here.
+ */
+export function aimDrawn(now: AimNow): StickCircle[] {
+  if (!now.riding || now.middle === null) return [];
+  return stickCircles(now.middle, now.finger, now.reachPx, now.pxPerPt);
 }
 
 /**
