@@ -133,6 +133,21 @@ describe('the linked lunges of Triple Briar Lunge, Alpha Dire Wolf (ENEMIES-elit
     // Each asking falls on the tick its lane is laid, with the lane's own two ticks.
     expect(lanes.map((a) => a.tick)).toEqual(lunges.map((l) => l.at));
     expect(lanes.map((a) => a.laid.map((l) => [l.from, l.to]))).toEqual(lunges.map((l) => [[l.liveAt, l.endAt]]));
+    // "From real landed feet" (l.108): the answer of the way out notes where he stands each time it is asked.
+    const feet: { x: number; y: number }[] = [];
+    let its: EliteBed | undefined;
+    const again = ride(h, d, () => { feet.push({ ...its!.e.pos }); return true; }, false, (bed) => { its = bed; });
+    const from = again.bed.asked.map((a, i) => ({ a, i })).filter(({ a }) => a.how === 'room');
+    expect(from.length).toBe(lunges.slice(1).length);
+    // Each later lane begins at his feet on the tick it is asked: the box's middle less its half (shapeBox).
+    for (const { a, i } of from) {
+      const s = a.laid[0]!.shape;
+      if (s.kind !== 'box') throw new Error(`A ${s.kind} is no lane`);
+      const off = Math.hypot(s.x - s.hx - feet[i]!.x, s.y - s.hy - feet[i]!.y);
+      expect(off).toBeCloseTo(0);
+    }
+    // And he has landed: they are not the feet of the asking before.
+    for (const { i } of from) expect(Math.hypot(feet[i]!.x - feet[i - 1]!.x, feet[i]!.y - feet[i - 1]!.y)).toBeGreaterThan(0);
   });
 
   // "A delayed follow-up consumes one `WarningBudget` place from its tell to the last possible harmful hit,
@@ -190,6 +205,18 @@ describe('the linked lunges of Triple Briar Lunge, Alpha Dire Wolf (ENEMIES-elit
     const two = ride(h, d, (_l, how) => how !== 'room' || (asked += 1) === 1);
     expect(two.forms).toEqual(['rush', 'rush', 'patch']);
     expect(rooms(two.bed).length).toBe(1 + 1);
+    // "At the last stop he completed": the snag as it was asked (the follow bears its circle) lies where he stood
+    // when the card ended; a lunge alone moves him.
+    const snagAt = (r: Ride): { x: number; y: number } => {
+      const s = r.bed.asked.find((a) => a.how === 'follow')!.laid[0]!.shape;
+      if (s.kind !== 'circle') throw new Error(`A ${s.kind} is no snag`);
+      return { x: s.x, y: s.y };
+    };
+    for (const r of [one, two]) expect(snagAt(r)).toEqual(r.seen.stood);
+    // Each lunge carries him on: the snag of two lunges lies neither where the snag of one lies nor where the whole card's does.
+    const apart = (a: Ride, b: Ride): number => Math.hypot(snagAt(a).x - snagAt(b).x, snagAt(a).y - snagAt(b).y);
+    expect(apart(one, two)).toBeGreaterThan(0);
+    expect(apart(two, whole)).toBeGreaterThan(0);
   });
 });
 
