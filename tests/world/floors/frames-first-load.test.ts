@@ -100,7 +100,7 @@ describe('the page\'s first load carries of the floor\'s frames only what the ga
     }
   });
 
-  it('the bed, green before and after: what the layout knows of the lots and the frames is the record\'s', () => {
+  it('the bed, green before and after: what the layout knows of the lots and the frames is the record\'s', { timeout: READ_MS }, () => {
     expect({ PART, PACK, PAINTED_L, UNDER }).toEqual({ PART: record.part, PACK: record.pack, PAINTED_L: record.tileL, UNDER: parseInt(record.under.slice(1), 16) });
     expect(LOTS.length).toBe(record.lots.row.length);
     for (const [i, lot] of record.lots.row.entries()) {
