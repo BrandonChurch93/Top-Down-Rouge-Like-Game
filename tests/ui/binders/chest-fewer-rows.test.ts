@@ -76,11 +76,19 @@ function pages(window: string, scale: number, source: ChestSource, rows: number,
   return { file, laid: bound(screen.id, taken, state, core.ui(), true, sibling, core.view()), moment: screen.moment! };
 }
 
+/** What the walk of a window weighed: its faults, its rows of cards, its lists, and the files of cards it met. */
+interface Walk { faults: string[]; cards: number; lists: number; cardFiles: number }
+
 describe('a chest that shows fewer rows than its file holds', () => {
-  it.each(WINDOWS)('%s: the cards shown of a row stand centred on the file\'s row, and a list ends on its last line', (window) => {
+  /** The walk of a window, kept: a window is walked once, whichever case asks it first. */
+  const walks = new Map<string, Walk>();
+  const walk = (window: string): Walk => {
+    const kept = walks.get(window);
+    if (kept !== undefined) return kept;
     const faults: string[] = [];
     let cards = 0;
     let lists = 0;
+    let cardFiles = 0;
     for (const scale of textScales()) for (const source of SOURCES) for (const countOf of COUNTS) for (let rows = STEP; rows <= countOf; rows += STEP) {
       const { file, laid, moment } = pages(window, scale, source, rows, countOf);
       const names = rewardRows(file.elements).map((row) => row.name);
@@ -91,6 +99,7 @@ describe('a chest that shows fewer rows than its file holds', () => {
       if (after.length !== rows) { faults.push(`${where}: ${after.length} rows are shown, not ${rows}`); continue; }
       const list = before.every((p) => p.holder !== null && p.el.part === undefined);
       if (!list) {
+        cardFiles += STEP;
         // The file's rows of cards, by their tops; the cards shown of each, by their names.
         const tops = [...new Set(before.map((p) => p.box[Y]!))];
         for (const top of tops) {
@@ -114,8 +123,24 @@ describe('a chest that shows fewer rows than its file holds', () => {
       const under = holder.box[Y]! + holder.box[H]! - Math.max(...inside.map((p) => p.box[Y]! + p.box[H]!));
       if (under > over + GRAIN) faults.push(`${where}: the ${isWindow(holder.el) ? 'window' : 'frame'} keeps ${under} under its last line and ${over} over its first`);
     }
-    console.log(`fewer rows than the file's, ${window}: ${cards} rows of cards, ${lists} lists, ${faults.length} faults`);
+    const walked: Walk = { faults, cards, lists, cardFiles };
+    walks.set(window, walked);
+    return walked;
+  };
+
+  it.each(WINDOWS)('%s: the cards shown of a row stand centred on the file\'s row, and a list, where the window lays one, ends on its last line', (window) => {
+    const { faults, cards, lists, cardFiles } = walk(window);
+    console.log(`fewer rows than the file's, ${window}: ${cards} rows of cards, ${lists} lists, ${cardFiles} files of cards met, ${faults.length} faults`);
     expect(cards + lists).toBeGreaterThan(0);
+    // Rows of cards are weighed where a file of cards is met, and only there: one truth against the other, no ask under an if.
+    expect(cards > 0, `${cards} rows of cards weighed, ${cardFiles} files of cards met`).toBe(cardFiles > 0);
     expect(faults.length, faults.slice(0, 14).join('\n')).toBe(0);
   }, G2_READS_FILES_MS);
+
+  it('the sieve of the showcase leaves a window, and among the windows a row of cards and a list are weighed', () => {
+    expect(WINDOWS.length, 'the sieve left no window of config/showcase.json: no window is walked').toBeGreaterThan(0);
+    const weighed = WINDOWS.map((window) => walk(window));
+    expect(weighed.filter((w) => w.cards > 0).length, 'no window weighed a row of cards').toBeGreaterThan(0);
+    expect(weighed.filter((w) => w.lists > 0).length, 'no window weighed a list').toBeGreaterThan(0);
+  }, G2_READS_FILES_MS * WINDOWS.length);
 });
