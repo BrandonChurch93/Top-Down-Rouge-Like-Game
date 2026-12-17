@@ -149,7 +149,7 @@ describe("the blight line's puff keeps the inked curls (the lead, Dec 8, 2026, 1
   it('the packer makes the two frames as large, in px and in L, with one anchor: the puff lies where and as large as it lay', () => {
     const own = FRAMES.get(CENSER_FRAME)!, inked = FRAMES.get(INKED)!;
     expect(inked).toBeDefined();
-    expect(own.img.width * own.img.height).toBeGreaterThan(0);
+    expect((own?.img.width ?? 0) * (own?.img.height ?? 0)).toBeGreaterThan(0); // PICK (row O4448): a frame that is not in the pack reads here as no pixels, so this line falls red where it threw before; to undo, read own.img plainly as before
     expect([inked.img.width, inked.img.height]).toEqual([own.img.width, own.img.height]);
     expect([inked.wL, inked.hL, inked.ax, inked.ay]).toEqual([own.wL, own.hL, own.ax, own.ay]);
   });
