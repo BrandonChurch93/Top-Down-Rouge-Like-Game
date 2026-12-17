@@ -4,6 +4,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Update to the checkpoint for status 377, Dec 17, 2026, 2:34 PM MT. The Level Up check passed in isolation. The two live rides on the intermediate version ended in defeat during the test. Stop there under cm414. No change to main, to the joined trial or to what Brandon can play.
 - Build: in progress (started Dec 2, 2026, 4:48 PM MT, on the opener `BUILD MODE` in the build chat)
 - Phase: 2 (Engine and blockout), since Dec 2, 2026, 11:25 PM MT. Phase 1 is done: the machine part of its gate passed Dec 2, 2026, 11:25 PM MT, on commit 57d980ca, the address question stands logged, and Play review 1 was delivered with the sixth status. Phase 0 is done: its gate passed Dec 2, 2026, 6:15 PM MT, at commit 6a615bb1 on a clean tree (Phases; Push log)
 - Review: play review 1: waiting (delivered with the sixth status; his words `Play review 1 approved` close it; the build keeps working). Play review 2: not reached. Play review 3: not reached
@@ -607,7 +608,7 @@ The change of setting is temporary help for a player using one thumb on a comput
 
 ## Clock
 
-Last tick of `npm run clock` copied here before status 377, Dec 17, 2026, 2:30 PM MT. Quality clock not started: game 0 of 18 hours used, film 0 of 18 used. Project unscored, no lowest unit. Phase 2 build time 233.21 hours, a measurement and not a limit. The earlier tick follows.
+Last tick of `npm run clock` copied here before status 377, Dec 17, 2026, 2:34 PM MT. Quality clock not started: game 0 of 18 hours used, film 0 of 18 used. Project unscored, no lowest unit. Phase 2 build time 233.25 hours, a measurement and not a limit. The earlier tick follows.
 
 ```text
 Clock tick, Dec 4, 2026, 12:29 PM MT
@@ -1460,6 +1461,8 @@ Checkpoint at status 375, Dec 17, 2026. No change to game settings, balance or r
 - cm408. Do not replace the mixed-input requirement of cm403 with an instruction to switch Mouse control Off. Off is a temporary player workaround, not the intended handoff. With Face selected the new combined build must yield to touch, stay silent on release and take the mouse again only after a qualifying field move.
 - cm409. Keep the new effects report `f2646929` in the later records batch. Do not add it to the closed T76 list just because its parent was last in the trial. No credit for running tests from a written report.
 - cm410 to cm412. Check expanded size and remaining free space before unpacking even one archive entry. Keep the existing limits. The keeper's safety check comes before the interval between records. For the final controls test count actual cases on the final tip, not the number on the older branch. Keep the reader 9 handoff to floors, outside the controls batch.
+- cm413. Reader 9 continues the remaining review and sends the reasons for each uncertainty and the original negative check on file 37. No second run, no credit from a reading.
+- cm414. Stop after H8. A check cannot pass if any reading it uses is invalid, even when a comparison printed PASS. Do not count the downward miss or success on returning from Pause. The apps builder and reader 5 independently compare G8 and H8 and propose shorter rides on paper. Split only independent groups. Keep each linked sequence in one ride, every real control, guard, timing, comparison and failure, and account for setup, teardown and all named readings in a single invocation. No change to the game, ride conditions, protection or settings. No failed group may disappear. No splicing, retry or run on the correction.
 
 ## Notes from Brandon
 
@@ -3452,6 +3455,8 @@ Dec 17, 2026, 2:14 PM MT. cm404 supersedes the request for a proposal in cm402. 
 
 Dec 17, 2026, 2:26 PM MT. STATED at 2:22 PM MT by the apps builder: reader 5 approved and the coordinator placed H1 to H8 on page `2b5d579f`. MEASURED by the lead: it parses and enforces cm407. Read the prints before giving any credit. The expected negative is eight passes and only refusals g, h and i failing, then eleven clean. On the retained intermediate live build require 119 passes, both vertical misses alone and no unknown, then the same check clean on the correction. Do not widen the 2 PM list. The controls, save, tutorial, input handoff, replay and final checks of the 2:06 PM entry still apply.
 
+Dec 17, 2026, 2:34 PM MT. The stop in cm414 supersedes the conditional next step of 2:26. The coordinator holds the slot. No further run ordered. Compare both proposals before deciding. The held drag, lift and new mouse move are still required with Face, not Off. The working pick is for the knight to turn left or right toward the aim, not the travel, with the little blade on the ground showing the precise direction. The release requirements of 2:06 PM stand.
+
 ## Running agents
 
 | Agent | Machine | Branch | Started | Limit | Job | State |
@@ -3837,3 +3842,8 @@ none
 - MEASURED by reading, not execution: at `5973660d`, removed-rides has 27 case declarations, not 19 as on the earlier kit branch. The other four files to name after the full run, censer-setting and the three kit checks head_soft, hint_soft and tool_round, have 9, 8, 8 and 13 respectively. All five match main. T76 has 4,235 test files ending in .test.ts under tests. K1 and reader 5 have the distinction. Require the final tree and actual case prints.
 - MEASURED at 2:28 PM MT: 9 of 42 helpers running (floor_reader_10, floor_reader_9, floor_reader_7, effects_painter, floors_builder, core_math_builder, screens_app_builder, enemies_builder and phase1_mapper). The next merge depends on the controls proof. Replay renewal and matched runs depend on the combined version. Play review 1 stays open without pausing work. No new public build, showcase render or paid sound. Continue on Astra.
 - MEASURED at 2:29 PM MT: 10 of 42 working. Reader 8 joined those nine and reports a second reading on O4482. The checks of the first Level Up are awaiting prints, not passed. Four screenshots 274 through 277 attached. No new override since status 376. The next scheduled wake is 2:38 PM MT.
+- MEASURED at 2:34 PM MT from the original prints. H3, page `0c03b8b3`, log `9d5aed012bf094d7f3a9eb0a58b307ae`: 8 PASS and only g, h and i FAIL. H6, page `2b5d579f`, log `56fd3150ca62655da3838c22549f83c8`: all 11 PASS. These are the driven Level Up checkpoint checks, not live proof of the controls.
+- MEASURED H8 on the retained intermediate build, not T76 or the correction. Print `d0ab6b51e2d7c429b8dc0cd18f0d69fc`, log `4c13cf8173beda3986a1132fef5fc540`. Exit 1 after 343 seconds, 115 PASS and 14 FAIL printed, not 14 defects. First choices met at 555 and 623, back on the field at 621 and 689. The straight-up move at 256 gave no aim (line 96, counted). The two rides ended in defeat at 1414 and 1104. Eight of 33 readings invalid: lines 107, 109, 128, 130, 132, 133, 134 and 136. The comparison at 108 printed PASS using 107. The downward event at 1043 preceded a hand at 1080; the read at 1104 was not on the field. Line 129 printed FAIL. Both comparisons are UNKNOWN.
+- MEASURED the 33 readings in G8 and H8 have the same names in order. In G8 the leftward move at 404, 410 and 410 was split by a hand. In H8 it was clean at 699, 705 and 711. The move down after the controller shifted from 672 to 1043. Do not combine results across the two checks. STATED by core math: 51 plus 12 plus 78 of 191 lines read, 50 left in files 22 to 25, 27, 28 and 31. No test credit from this count.
+- MEASURED 2:34 PM MT, 11 of 42 working: floor readers 5, 7, 9 and 10, the effects painter, floors, core math, apps, enemies, the keeper and the coordinator. The wake is active. Only the separate records branch advances. No new play, recording, score, paid sound or request for Brandon.
+- Workspace: an extra check of a temporary index attempted a lazy download. Interrupted, free space 1497 MB. Matched all 86766 index entries to the pushed record before dropping that temporary index. Consolidated 105 byte-for-byte duplicate old scratch pictures, verifying the same hashes for all 111 files before and after. 1627 MB free. No change to originals, attached files or git history. Use missing-object mode for sparse metadata work.
