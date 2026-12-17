@@ -370,6 +370,9 @@ describe('Jarl Frost-Splinters: the veteran trim of Glacial Cleave, Frost Giant 
     const { bed, seen, over } = watch(h, false, rider, places());
     const rays = splinters(seen);
     expect(rays.length).toBeLessThan(t('trimRays'));
+    // "From his buried axe blade facing forward and 35 degrees left and right" (l.309): the card's own bearings, by its key.
+    const own = [0, n('splinter_deg'), -n('splinter_deg')];
+    expect(rays.length).toBe(own.length);
     for (const l of rays) expect(l.liveAt - l.at).toBe(bed.ctx.ticks(n('splinterTell_s')));
     expect(over(3).filter((l) => rays.includes(l)).length).toBe(0);
     expect(over(4).filter((l) => rays.includes(l)).length).toBe(0);
@@ -594,8 +597,11 @@ describe('Cinder Burst: the veteran trim of Tri-Orb Barrage, Brimstone Warlock (
   it('a wall on the third orb\'s line: the ring is warned where the orb\'s disk met the wall, on the tick the orb ended', () => {
     // A wall as wide as the orb on the middle of the line the third orb will fly.
     const mid: Vec = { x: half(n('travel_L')), y: 0 };
+    // The tick a shot ended: the one tick the list shows it spent (the bed drops it behind this hand).
+    const ended = new Map<number, number>();
     const { bed, seen, shape } = watch(h, true, rider, [], (b) => {
       stepsOff(b);
+      for (const x of b.hazards()) if (x.phase === 'spent') ended.set(x.id, b.state.clock.tick);
       if (b.bag().act === 2 && (b.state.field.solids ?? []).length === 0) b.state.field.solids = [{ id: 0, class: 'wall', shape: { kind: 'circle', x: mid.x, y: mid.y, r: half(n('shot_L')) } }];
     });
     const third = shots(seen)[shots(seen).length - 1]!;
@@ -611,6 +617,7 @@ describe('Cinder Burst: the veteran trim of Tri-Orb Barrage, Brimstone Warlock (
     expect(ring.r).toBe(t('trimRadius_L'));
     expect(burst.at, 'before the orb\'s own time is out').toBeLessThan(third.liveAt + bed.ctx.ticks(n('travel_s')));
     expect(burst.at).toBeGreaterThan(third.liveAt);
+    expect(burst.at, 'on the tick the orb ended').toBe(ended.get(third.id));
     expect(burst.liveAt - burst.at).toBe(bed.ctx.ticks(t('trimTell_s')));
   });
 

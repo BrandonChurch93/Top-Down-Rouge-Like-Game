@@ -7,7 +7,7 @@
 // Burn stand in the weapons' own bag, so the frame's gate asks the weapons to end them, by
 // `ctx.modules.weapons.endDots?.(state, ctx, body.id)`. This file holds the lords' half: the call, where and
 // when. What the call ends is the weapons' own test.
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import type { Ctx, State } from '../../../../src/sim/contract/index';
 import { enter, hit, kit, lordBody, lordFixture, own, tick, toGate, until } from './helpers';
 import type { LordFixture } from './helpers';
@@ -37,11 +37,26 @@ interface Heard {
   hp: number;
 }
 
+/** What each weapons module had for an endDots before a test of this file laid its listener: given back at the test's end. */
+const hadEndDots = new Map<LordFixture['modules']['weapons'], LordFixture['modules']['weapons']['endDots']>();
+
 /** A lord's fight at the lock, with a weapons module that writes down every call of endDots. */
 function listening(land: number): { f: LordFixture; heard: Heard[] } {
   const f = lordFixture({ land });
   const heard: Heard[] = [];
-  f.modules.weapons.endDots = (state, ctx, id) => {
+  // A module may be handed to more than one bed: the test that lays the listener takes it off again when it
+  // ends (the keeper's row O3282), so the weapons are left as the test found them.
+  const weapons = f.modules.weapons;
+  if (!hadEndDots.has(weapons)) {
+    hadEndDots.set(weapons, weapons.endDots);
+    onTestFinished(() => {
+      const had = hadEndDots.get(weapons);
+      hadEndDots.delete(weapons);
+      if (had === undefined) delete weapons.endDots;
+      else weapons.endDots = had;
+    });
+  }
+  weapons.endDots = (state, ctx, id) => {
     const body = lordBody(f);
     heard.push({ state, ctx, id, tick: state.clock.tick, step: own(f).step, phase: own(f).phase, targetable: body.targetable, hp: body.hp });
   };

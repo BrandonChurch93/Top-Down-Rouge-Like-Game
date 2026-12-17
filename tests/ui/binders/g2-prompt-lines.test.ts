@@ -61,6 +61,7 @@ function paused() {
 }
 let ride: ReturnType<typeof paused> | null = null;
 interface Prompt { screen: string; lay: (of: Carried, gold: number) => LayoutElement[] }
+const OVER_PAUSE = pause.screens.slice(ONE);
 const PROMPTS: Prompt[] = [
   {
     screen: abandon.screens[NONE],
@@ -69,7 +70,7 @@ const PROMPTS: Prompt[] = [
       return boundOf(abandon.bind, abandon.screens[NONE], of, { ...view, run: { ...view.run, kept: gold } });
     },
   },
-  ...pause.screens.slice(ONE).map((screen) => ({
+  ...OVER_PAUSE.map((screen) => ({
     screen,
     lay: (of: Carried, gold: number): LayoutElement[] => {
       ride ??= paused();
@@ -83,10 +84,16 @@ const PROMPTS: Prompt[] = [
 describe('a prompt that grows by a line of its words (O2284)', () => {
   beforeAll(async () => { await widths(); });
 
+  it('the binder of the Pause names a prompt over it', () => {
+    expect(OVER_PAUSE.length).toBeGreaterThan(NONE);
+  });
+
   it.each(PROMPTS.map((prompt) => [prompt.screen, prompt] as const))('%s: with the longest figure the prompt grows whole and stays in the design box; with a short one nothing grows', (_screen, prompt) => {
     let [files, grew] = [NONE, NONE];
+    let passed = NONE;
     for (const of of carried(prompt.screen)) {
       const was = promptOf(of.file.elements);
+      if (was === null) passed += ONE;
       if (was === null) continue;
       files += ONE;
       const names = was.things.map((el) => el.name);
@@ -129,8 +136,9 @@ describe('a prompt that grows by a line of its words (O2284)', () => {
         expect(low, `${at}: its foot in the design box`).toBeLessThanOrEqual(design.y + design.height + HAIR);
       }
     }
+    expect(passed, `${prompt.screen}: every file holds a prompt`).toBe(NONE);
     expect(files).toBeGreaterThan(NONE);
     expect(grew, `${prompt.screen}: some file grows`).toBeGreaterThan(NONE);
-    console.info(`O2284 ${prompt.screen}: ${grew} of ${files} carried files grow by a line with the longest figure`);
+    console.info(`O2284 ${prompt.screen}: ${grew} of ${files} carried files grow by a line with the longest figure; ${passed} hold no prompt`);
   });
 });
