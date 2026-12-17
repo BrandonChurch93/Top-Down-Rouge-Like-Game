@@ -643,6 +643,14 @@ describe('the Controls group the build composed for the row that opens the key v
     const placed: string[] = Object.values(carry.inPlace.settings);
     expect(OURS.filter((c) => controls(c) && !ours.includes(c)).map((c) => c.name)).toEqual(OURS.filter((c) => controls(c) && placed.includes(c.moment)).map((c) => c.name));
     expect(ours.length).toBeGreaterThan([].length);
+    // THE COUNT of the list (the lead's pr542 (6); row O4455; not approved). The guard above asks CARRY.json, and CARRY.json, the
+    // carry's own list and the bytes all follow a pair: were a moment of this group named in place and laid, each of them agrees
+    // and the list is shorter in silence. So the count is read from the build's own forms by the row itself: the list holds as
+    // many forms as the build composed with the row for this group, less those that lie, byte for byte, under a name of the
+    // planning's whose moment bears the row itself in a window that is still the planning's own bytes (the planning shows it there).
+    const bears = OURS.filter((c) => controls(c) && holds(c));
+    const planShows = bears.filter((c) => FILES.some((o) => !o.moment.endsWith(BUILT) && o.family === c.family && o.size === c.size && JSON.stringify(o.file) === JSON.stringify(c.file) && FILES.some((p) => !p.moment.endsWith(BUILT) && p.moment === o.moment && holds(p) && !OURS.some((b) => JSON.stringify(b.file) === JSON.stringify(p.file)))));
+    expect(ours.length).toBe(bears.length - planShows.length);
     for (const c of ours) expect(holds(c), c.name).toBe(true);
     for (const family of PHONES) for (const size of new Set(FILES.map((c) => c.size))) {
       const here = ours.filter((c) => c.family === family && c.size === size);
