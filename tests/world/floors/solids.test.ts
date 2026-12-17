@@ -38,36 +38,33 @@ const BODY_L: Record<string, number> = {
   // a Walled Courtyard's pillar is a Small solid (game-plan/BALANCE-feel.md l.305)
   pillar: 2 * settingNumber('prop_small_radius_L'),
 };
-/**
- * The classes of the rules whose picture for land 1 is owed: no frame of assets-src/floor-la1 holds one yet,
- * so this painter names none for them and the scene's own stand-in row draws them (a pillar of a Walled
- * Courtyard is drawn as a Small solid: tests/scenes/level/solids.test.ts). The lead's ruling of Dec 3, 2026,
- * 6:31 AM MT. A class leaves this list in the commit that brings its picture.
- */
-const OWED: readonly string[] = [];
-/** The scene's classes as plain words, so that a class the contract does not hold yet can be asked of them. */
+// NO CLASS IS OWED A PICTURE ANY MORE. The lead's ruling of Dec 3, 2026, 6:31 AM MT let a class of the rules
+// stand without a frame of assets-src/floor-la1 until its picture came. Every class has its picture now, and
+// the lead's ruling of Dec 17, 2026, 10:55 AM MT retires that leave: the classes this part paints are held
+// exactly equal to the scene's, and the list of the waiting is held empty (the first case).
+/** The scene's classes as plain words, so that the plain words of the data can be held against them. */
 const CLASSES: readonly string[] = SOLID_CLASSES;
 /** The classes this part paints: those of its frames. */
 const PAINTED: readonly string[] = [...new Set(SOLIDS.map((s) => s.class))];
 /**
  * Every made frame of a solid: those the painter reads and those that wait, cut and packed, for the scene's
- * list of classes to hold their class (assets-src/floor-la1/solids.py, WAITING).
+ * list of classes to hold their class (assets-src/floor-la1/solids.py, WAITING). None waits: the first case
+ * holds that list empty, so these are the painter's frames.
  */
 const MADE = [...solids.solids, ...solids.waiting];
 /** The rows that wait, by a type that also holds when none waits (an empty list of a JSON file has no row type). */
 const WAITING: readonly { frame: string; class: string }[] = solids.waiting;
 
 describe('the solid props of land 1 (assets-src/floor-la1/solids.py)', () => {
-  it('give every class of the rules a picture, in the land\'s pack, and no other class', { timeout: READ_MS }, () => {
+  it('give every class of the rules a picture, in the land\'s pack, and no other class; no frame waits', { timeout: READ_MS }, () => {
     expect(SOLIDS_PACK).toBe(PACK);
-    // every class of the rules is painted or owed, and the two together are the rules' classes and no more
-    for (const c of CLASSES) expect(PAINTED.includes(c) || OWED.includes(c), c).toBe(true);
-    expect([...PAINTED, ...OWED.filter((c) => CLASSES.includes(c))].sort()).toEqual([...CLASSES].sort());
-    // no painted class is outside the rules' classes; no class is both painted and owed
+    // every class of the rules is painted, and the painted classes are exactly the rules' classes, no more and no fewer
+    for (const c of CLASSES) expect(PAINTED.includes(c), c).toBe(true);
+    expect([...PAINTED].sort()).toEqual([...CLASSES].sort());
+    // no painted class is outside the rules' classes
     for (const c of PAINTED) expect(CLASSES, c).toContain(c);
-    for (const c of OWED) expect(PAINTED, c).not.toContain(c);
-    // a frame that waits is of a class whose painter is owed, and the painter reads none of them
-    for (const s of WAITING) expect(OWED, s.frame).toContain(s.class);
+    // no frame waits: no class is owed a picture, so a row in the list of the waiting has no class to wait for
+    expect(WAITING, 'the list of the waiting').toEqual([]);
     expect(SOLIDS).toHaveLength(solids.solids.length);
     // a wall is painted in more than one direction; a round thing has none
     for (const s of SOLIDS) expect(s.angleDeg !== undefined, s.frame).toBe(s.class === 'long');
@@ -141,17 +138,13 @@ describe('the painter of the solids (src/world/floors/solids.ts)', () => {
   const walls = SOLIDS.filter((s) => s.class === 'long');
   const ways = walls.flatMap((row) => [{ row, mirror: false, angle: row.angleDeg! * DEG }, { row, mirror: true, angle: HALF_TURN - row.angleDeg! * DEG }]);
 
-  it('is found by the scene for every painted class once registered, and not before; an owed class has no painter before or after', { timeout: READ_MS }, () => {
+  it('is found by the scene for every painted class once registered, and neither before nor after', { timeout: READ_MS }, () => {
     for (const c of SOLID_CLASSES) expect(lookFor('solid', c, '')).toBeNull();
-    for (const c of OWED) expect(lookFor('solid', c, ''), c).toBeNull();
     registerSolids();
     try {
       for (const c of PAINTED) expect(lookFor('solid', c, ''), c).not.toBeNull();
-      // the scene's stand-in row draws an owed class: no painter of this part stands in its way
-      for (const c of OWED) expect(lookFor('solid', c, ''), c).toBeNull();
     } finally { unregisterSolids(); }
     for (const c of SOLID_CLASSES) expect(lookFor('solid', c, '')).toBeNull();
-    for (const c of OWED) expect(lookFor('solid', c, ''), c).toBeNull();
   });
 
   it('names a painter of its own for the foot of each class the scene lists a foot of (small, medium, long), for as long as the solids are named, and none for the pillar; with no picture in the pack the foot lays nothing, as the stone lays nothing', { timeout: READ_MS }, () => {
@@ -315,7 +308,7 @@ describe('the painter of the solids (src/world/floors/solids.ts)', () => {
   it('a solid that a lord\'s lock cleared sinks to its foot and fades by the share the scene hands, and is then not drawn (addendum 009)', { timeout: SUMS_MS }, () => {
     hold(json as never); registerSolids();
     try {
-      // the painted classes: an owed class has no painter of this part to leave by
+      // the painted classes, which are the classes of the rules (held in the first case)
       expect(PAINTED.length).toBeGreaterThan(0);
       for (const c of PAINTED) {
         // the solid is ALL its painter lays: a pillar's shadow is the ground's to lay, every other solid's its foot's
