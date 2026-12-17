@@ -437,6 +437,7 @@ describe('the moment of a stinger, whole, as the rules and the app make it', () 
     expect(filled.length, 'a group whose rows can fill the cap').toBeGreaterThan(NONE);
     const kept = new Set<string>();
     const lost = new Set<string>();
+    let owed = NONE;
     for (const group of filled) {
       const place = PRIORITY_GROUPS.indexOf(group);
       for (const moment of MOMENTS) {
@@ -445,10 +446,13 @@ describe('the moment of a stinger, whole, as the rules and the app make it', () 
         // A cue of the row that fires at this moment and may take a voice of the group that fills the cap (l.171).
         const fired = firedAt(moment);
         const may = namedBy(moment.stinger).filter((cue) => fired.includes(cue) && factsOf(cue).place <= place);
+        if (may.length > NONE) owed += ONE;
         if (may.length > NONE) expect(heardOf(heard).length, `${moment.what} under a cap full of "${group}": a cue of the row is heard (${may.join(', ')} may take a voice)`).toBeGreaterThan(NONE);
         (heardOf(heard).length > NONE ? kept : lost).add(`${moment.stinger} under "${group}"`);
       }
     }
+    // The map's row O4222: the ask of a cue heard stands behind its premise (a cue of the row may take a voice); that the premise held at a moment at least is asked here.
+    expect(owed, 'the moments under a full cap at which a cue of the row may take a voice of the group, where the ask of a cue heard is owed').toBeGreaterThan(NONE);
     const unfilled = PRIORITY_GROUPS.filter((group) => !filled.includes(group));
     console.log(`stinger moment: the cap is ${CAP}; filled with one group, Music at ${OFF}: a cue of the row is heard at every moment of ${[...kept].filter((one) => !lost.has(one)).join('; ') || 'none'}. NOT HEARD at a moment at least of ${[...lost].join('; ') || 'none'}. Groups whose rows cannot fill the cap, not ridden: ${unfilled.map((group) => `"${group}"`).join(', ') || 'none'}`);
   });
