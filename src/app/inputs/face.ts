@@ -66,6 +66,21 @@ export interface FaceFacts {
 }
 
 /**
+ * The side that stands for a pointer straight over or under the knight (kit/addenda/065; the lead's cm349 of
+ * Dec 17, 2026: "Once active and beyond the dead zone, where x is equal and no previous side exists, use the
+ * rider's existing side for the pointer only; tell the exact vertical bearing"): the side told before; where
+ * none was told, the knight's own side (rider.facing), so that the bearing straight up or down is told with
+ * a side. For the pointer alone: the stick is handed `was` and no more, as it was. At his very place, level
+ * with him, nothing is added: a reach of no length has no bearing (`onGrid`). The page hands a pointer only
+ * while it tells (rules 3 to 5, ./pointer-voice.ts): a silent pointer is none here, and within the dead zone
+ * the reach handed is the last one told. `faceOfPointer` is as it was: with no side handed it tells none.
+ */
+function stoodForPointer(f: FaceFacts, pointer: { x: number; y: number }): Side | undefined {
+  if (f.was !== undefined) return f.was;
+  return pointer.y !== f.mount.y ? f.facing : undefined;
+}
+
+/**
  * The side the page tells at a step; none while neither option is on.
  * PICK (GAME-PLAN-systems.md l.93 names "the mouse or right stick" and does not say which tells while both
  * options are on and both are in hand): the stick while it leans, the pointer when it is let go. To undo:
@@ -78,7 +93,7 @@ export function faceTold(f: FaceFacts): Side | undefined {
   if (byThumb !== undefined) return byThumb;
   const byStick = f.stickOn && f.aim !== null ? faceOfStick(f.aim, f.was) : undefined;
   if (byStick !== undefined) return byStick;
-  return f.mouseOn && f.pointer !== null ? faceOfPointer(f.pointer, f.mount, f.was) : undefined;
+  return f.mouseOn && f.pointer !== null ? faceOfPointer(f.pointer, f.mount, stoodForPointer(f, f.pointer)) : undefined;
 }
 
 /** A bearing as the input `face` carries it: whole numbers on the grid of STEER_GRID, y down the screen. */
@@ -106,6 +121,6 @@ function onGrid(dx: number, dy: number): Bearing | undefined {
 export function faceBearing(f: FaceFacts): Bearing | undefined {
   if (f.thumb !== undefined && f.thumb !== null && faceOfThumb(f.thumb, f.was, f.facing) !== undefined) return onGrid(f.thumb.x, f.thumb.y);
   if (f.stickOn && f.aim !== null && faceOfStick(f.aim, f.was) !== undefined) return onGrid(f.aim.x, f.aim.y);
-  if (!f.mouseOn || f.pointer === null || faceOfPointer(f.pointer, f.mount, f.was) === undefined) return undefined;
+  if (!f.mouseOn || f.pointer === null || faceOfPointer(f.pointer, f.mount, stoodForPointer(f, f.pointer)) === undefined) return undefined;
   return onGrid(f.pointer.x - f.mount.x, f.pointer.y - f.mount.y);
 }
