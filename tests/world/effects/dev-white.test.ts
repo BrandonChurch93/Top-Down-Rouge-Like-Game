@@ -131,6 +131,22 @@ describe('the word\'s sink', () => {
       expect(other.calls[0]!.call, flashing).toEqual(['part/key', 3, 4, 1, 2, 0, PULSE, 1, 0.5, 1]);
     }
   });
+
+  // THE KEEPER'S ROW O4474 (Dec 17, 2026). The case above asks the word's sink of a sink at a lone share, and no body of the register
+  // lays an added call in the pulse's colour: so the cases stay green where `whiteSink` hands on the sink it made for another share,
+  // and where the rule on a call takes an added call for the white of a hit as it goes through the sink. The cases below ask each.
+  it('a sink asked again at another share lays the white at the share asked last', () => {
+    const { sink, calls } = writing(ON);
+    whiteSink(sink, SHARE);
+    whiteSink(sink, OTHER_SHARE).shapeOf!('part/key', 3, 4, 1, 2, 0, PULSE, 1, 0.5, 1);
+    expect(calls[0]!.call).toEqual(['part/key', 3, 4, 1, 2, 0, PULSE, OTHER_SHARE, 0.5, 1]);
+  });
+
+  it('an added call in the pulse\'s colour goes through the word\'s sink as it is handed', () => {
+    const { sink, calls } = writing(ON);
+    whiteSink(sink, SHARE).shapeOf!('part/key', 3, 4, 1, 2, 0, PULSE, 1, 0.5, 1, true);
+    expect(calls[0]!.call).toEqual(['part/key', 3, 4, 1, 2, 0, PULSE, 1, 0.5, 1, true]);
+  });
 });
 
 describe('the game\'s own painters under the word (every line of the register, read and not edited)', () => {
