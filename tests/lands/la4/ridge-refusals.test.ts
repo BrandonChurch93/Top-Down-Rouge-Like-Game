@@ -29,6 +29,8 @@
 // the plain parent result", l.519), and how many there are moves with every rule of the fight.
 // No number of the game is typed: the giants are named by the plan's words, the level and the fight are the
 // data's, each measure is asked by its name.
+// MENDED (Dec 11, 2026, row O3282, the tools' builder by the keeper's lot OY): the wrap of the door is taken off
+// at the ride's end; no expect, no clause and no step of the ride moved.
 import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { solidsOf } from '../../../src/sim/contract/index';
@@ -123,28 +125,34 @@ function ride(card: string): Seen {
       if (reason !== UNNAMED) out.misread.push(reason);
     } else out.refused[reason] = (out.refused[reason] ?? NONE) + 1;
   };
-  const sim = createSim({ ...firstRideStart(data), level: level.id, firstRun: false }, SEED, 'computer', modules);
-  const { state, ctx } = sim;
-  state.build.weapons = [];
-  modules.weapons.rebuild(state, ctx);
-  state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < level.fight);
-  state.clock.wave = ctx.ticks(row.fights[level.fight]!.atS) - 1;
-  const span = ctx.ticks(SPAN_S);
-  const most = WARNINGS * ctx.ticks(data.number('boss_warning_s')) + span;
-  let reached = false;
-  let fought = NONE;
-  for (let i = NONE; i < most && fought < span; i++) {
-    state.rider.hp = state.rider.maxHp;
-    const fight = state.boss;
-    const body = fight !== null && fight.stage === 'fight' ? state.enemies.find((e) => e.id === fight.enemyId && !e.gone) : undefined;
-    if (reached && body === undefined) break;
-    if (body !== undefined) giant = body.id;
-    sim.step([]);
-    if (fight === null || body === undefined) continue;
-    reached = true;
-    fought += 1;
+  // The wrap comes off with the ride, whatever its end (row O3282): buildModules() hands the rules' own module
+  // objects, the same to every file of a worker, so a wrap left on would be heard by the next ride.
+  try {
+    const sim = createSim({ ...firstRideStart(data), level: level.id, firstRun: false }, SEED, 'computer', modules);
+    const { state, ctx } = sim;
+    state.build.weapons = [];
+    modules.weapons.rebuild(state, ctx);
+    state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < level.fight);
+    state.clock.wave = ctx.ticks(row.fights[level.fight]!.atS) - 1;
+    const span = ctx.ticks(SPAN_S);
+    const most = WARNINGS * ctx.ticks(data.number('boss_warning_s')) + span;
+    let reached = false;
+    let fought = NONE;
+    for (let i = NONE; i < most && fought < span; i++) {
+      state.rider.hp = state.rider.maxHp;
+      const fight = state.boss;
+      const body = fight !== null && fight.stage === 'fight' ? state.enemies.find((e) => e.id === fight.enemyId && !e.gone) : undefined;
+      if (reached && body === undefined) break;
+      if (body !== undefined) giant = body.id;
+      sim.step([]);
+      if (fight === null || body === undefined) continue;
+      reached = true;
+      fought += 1;
+    }
+    out.cap = ruleCap(state, ctx, CAP);
+  } finally {
+    modules.enemies.landRuleEnded = door;
   }
-  out.cap = ruleCap(state, ctx, CAP);
   rode.set(card, out);
   return out;
 }
