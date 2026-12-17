@@ -25,10 +25,10 @@
 // WHAT A FRESH EYE WOULD FAULT, AND IS NOT CURED HERE:
 //  - the rules move the standard's body to his place on the Roar's first tick, wherever it stood: a standard he
 //    planted a few steps off is in his fist at once (the rules' own; as before this file);
-//  - a Warchief who dies with the standard overhead: the dead lay none here (`layCarried`), and from the tick
-//    he dies the part's own painter stands it on the ground beside him through the hitstop and lets it fall
-//    with him (./standard.ts, standardInHand: why, and what was found). The drop of the lift is one picture,
-//    the same in which his own key changes from the Roar's to the hit's.
+//  - a Warchief who dies with the standard overhead holds it so through the freeze of his death (`layCarried`,
+//    THE FREEZE); on the tick the freeze ends the part's own painter stands it on the ground beside him and
+//    lets it fall with him (./standard.ts, standardFrozen: why, and what was found). The drop of the lift is
+//    one picture, the same in which his own key changes from the Roar's to his death's first.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
 import { FLAG } from '../../index';
 import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
@@ -42,7 +42,7 @@ import type { PartName } from './plan';
 import { bigTimes, codeMotionOfBig, hitPulseRgb, landOf, partKeys } from './plan';
 import { layShape } from './shape';
 import type { StandardBody } from './standard';
-import { STANDARD_PART, forgetCarried, plantedStandardKey, standardKeyAt, strongerStandardKey, tellCarried } from './standard';
+import { STANDARD_PART, forgetCarried, layStandard, leftStandard, plantedStandardKey, standardKeyAt, strongerStandardKey, tellCarried } from './standard';
 import { drawnTopL, partReach } from './top';
 import { PLAIN, WARCHIEF_PART } from './warchief';
 
@@ -77,6 +77,8 @@ export const GRIP_PX = 342;
 export const SHAKE = { share: 1, swingsAHold: 2 } as const;
 
 const TURN = 2 * Math.PI;
+/** The name of the pose a dead big body shows through its hitstop (./big.ts, bigPoseAt; ./warchief.ts, poseAt). */
+const HITSTOP = 'hitstop';
 const WHITE = 0xffffff;
 
 /** The lengths of a part's keys: L for a pixel, by the part's own measure (tops.json: its top in both). */
@@ -111,18 +113,40 @@ export function shakeAt(now: number, hold: number): number {
  * shake too; on the ground it stands upright with its foot on the ground under the fist, wherever his breath
  * and his load move the fist, and casts its own shadow, as planted.
  */
-function layCarried(body: BigBody, standard: StandardBody, frames: FrameBook, hold: number, item: WorldItem, sink: WorldSink, pose: BigPose, scale: number, alpha: number): void {
-  const frame = pose.frame;
-  // THE DEAD HOLD NOTHING: the scene lays no state on a dead item, so his hitstop shows no key of FIST, and the
-  // part's painter lays a dead boss's standard itself (./standard.ts, standardInHand). A dead item that still
-  // said the tell (a test's; no scene lays one) would else lay a second standard beside the part's.
-  if (item.deadAt !== undefined) { forgetCarried(item.look); return; }
-  if (holdsPaintedStandard(frame)) { tellCarried(sink, item.look); return; }
-  // every painting of him says anew whether he holds it
-  forgetCarried(item.look);
+function layCarried(body: BigBody, standard: StandardBody, frames: FrameBook, standing: WorldPainter, hold: number, item: WorldItem, sink: WorldSink, pose: BigPose, scale: number, alpha: number): void {
+  const frame = pose.frame, dead = item.deadAt !== undefined;
+  // THE FREEZE (./standard.ts, standardFrozen; the lead's word of Dec 10, 2026, 6:35 PM MT: "the Warchief holding
+  // his standard through the freeze: yes"). A DEAD Warchief lays a standard through the hitstop alone
+  // (./warchief.ts, poseAt, names the pose of those ticks `hitstop`), and what he lays is the picture of the
+  // tick he died, held: every moment below is read at that tick, the standard's ripple and the shake too.
+  //  - his key holds it in a fist (FIST: his dead item says the word of his last state, the Roar's tell or
+  //    strike): laid in that fist as alive, unless the part's painter said it laid the standard itself in this
+  //    death (`leftStandard` null: a part that stood planted or lay when he died; no rule writes the two
+  //    together, and no picture holds two);
+  //  - his key is painted with it (the stronger form's Muster Line): nothing is laid;
+  //  - his key holds none (his dead item says no word: a scene before the head that lays `diedIn`): the part's
+  //    standard, standing upright where the rules held it, laid here with the item the part's painter left him
+  //    (`leftStandard`; ./standard.ts, layStandard), behind his body as the part itself is listed.
+  // From the hitstop's end he lays none: it is the part's painter's, and falls with him.
+  // The dead tell no word of `carried`: a dead part reads its own item (`standardFrozen`), not his word.
+  // To undo: `if (dead) { forgetCarried(item.look); return; }` here, `standardFrozen` answering false, and
+  // ./warchief.ts, poseAt, showing the death of before for a key of a clip of PLAIN.
+  if (dead) {
+    forgetCarried(item.look);
+    if (pose.clip !== HITSTOP) return;
+    const part = leftStandard(item);
+    if (holdsPaintedStandard(frame)) return;
+    if (!(frame in FIST)) { if (part) standing(part, sink); return; }
+    if (part === null) return;
+  } else {
+    if (holdsPaintedStandard(frame)) { tellCarried(sink, item.look); return; }
+    // every painting of him says anew whether he holds it
+    forgetCarried(item.look);
+  }
   const at = carriedAt(frame, body.part as PartName, standard.part as PartName);
   if (!at) return;
-  const now = sink.now ?? 0, strong = item.picture === STRONGER_PICTURE;
+  // the moment the standard is read at: this picture's; of a dead boss the tick he died (the freeze holds one picture)
+  const now = item.deadAt ?? sink.now ?? 0, strong = item.picture === STRONGER_PICTURE;
   const plain = standardKeyAt(standard, now);
   if (plain === null) return;
   const further = strong ? standardKeyAt(standard, now, true) : null;
@@ -150,18 +174,20 @@ function layCarried(body: BigBody, standard: StandardBody, frames: FrameBook, ho
   // planted standard's own hits are its painter's (./standard.ts). To undo: these lines.
   if ((item.flags & FLAG.flash) !== 0) {
     const hit = hitLookOf(sink.flashing), tint = reducedHitTint(), pulse = hitPulseRgb();
-    const shown = hit === 'white' || (hit === 'tint' && (item.hitAt === undefined || now - item.hitAt < tint.ticks));
+    // (the tint's own time runs on through the freeze: the moment of the picture, not the tick he died)
+    const shown = hit === 'white' || (hit === 'tint' && (item.hitAt === undefined || (sink.now ?? 0) - item.hitAt < tint.ticks));
     // (a frame the book answers hangs on the grip: the key's own for a sink that makes the shape, the stored shape's else)
     const hung: FrameBook = (name) => { const g = frames(name); return g ? { ...g, ay: g.ay - grip / g.hL } : g; };
     if (shown) layShape(sink, hung, standard.part, key, hung(`${standard.part}/${key}`)!, (g) => [g.wL * scale * item.facing, g.hL * scale], x, y, turn, hit === 'tint' ? tint.rgb : pulse, hit === 'tint' ? alpha * tint.alpha : alpha);
   }
-  tellCarried(sink, item.look);
+  if (!dead) tellCarried(sink, item.look);
 }
 
 /** The Warchief's painter: the big bodies' own, with his standard laid behind his body where his key holds it. */
 export function warchiefPainter(body: BigBody, standard: StandardBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open, FLAG.stunned)): WorldPainter {
   const hold = bigTimes(landOf(partKeys(body.part as PartName).look)).hold;
-  return bigPainter(body, frames, moment, (item, sink, pose, scale, alpha) => layCarried(body, standard, frames, hold, item, sink, pose, scale, alpha));
+  const standing = layStandard(standard, frames);
+  return bigPainter(body, frames, moment, (item, sink, pose, scale, alpha) => layCarried(body, standard, frames, standing, hold, item, sink, pose, scale, alpha));
 }
 
 /**

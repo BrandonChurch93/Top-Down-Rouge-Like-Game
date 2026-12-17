@@ -1,0 +1,216 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Fox Plunder-Rider's FALL, wide window, his Knife Flick cut short and his fall at play step by step on an own ride, the dev page's own pixels, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 2178x2901.jpg",
+ "bytes": 2098646,
+ "sha256": "80a8907be57fb0d9b1247d522695c97db62e9ec8bc589bb9405bccfb2d6724c6",
+ "main": "main caf5e0f3",
+ "tree": "aa3a7ee090d4af147db422674a7a98349ea9d6e4",
+ "notTheBuild": true,
+ "ride": "an own ride of the sixth level of the first land by the rider that plays every weapon, seed 20261203, recorded in the wide window; not a stored ride",
+ "replay": {
+  "file": "out/work/giants/part/la1-6-all-seed-20261203-wide.json",
+  "sha256": "15430b387bd3270965ec45ed4615c41603f7f80a079165812e6ac1f22b091db8",
+  "steps": 40142,
+  "playedAgainEqual": true
+ },
+ "window": {
+  "name": "wide",
+  "width": 1920,
+  "height": 1080
+ },
+ "look": "enemy_la1_fox_plunder_rider",
+ "play": {
+  "nth": 4,
+  "of": 5,
+  "enemy": 1251,
+  "form": "boss",
+  "tougher": false,
+  "card": "R2",
+  "spans": "tell 14120 to 14139 (20), strike none, recover none",
+  "shownFrozen": [],
+  "lastLivingStep": 14139,
+  "felledShown": [
+   "bleed",
+   "rot",
+   "shock"
+  ]
+ },
+ "pack": [
+  "common",
+  "la1",
+  "la4",
+  "la5",
+  "la7",
+  "la8"
+ ],
+ "browser": "159.0.8154.6",
+ "again": "node src/world/bodies/big/dev/regular-steps.mjs --replay out/work/giants/part/la1-6-all-seed-20261203-wide.json --window wide --look enemy_la1_fox_plunder_rider --nth 4 --every 1 --lead 0 --tail 0 --after 185 --follow 460x400:230:290 --pack out/work/giants/capb/pack --out out/work/giants/regular-steps/fox-wide",
+ "every": {
+  "walk": 6,
+  "tell": 4,
+  "strike": 2,
+  "recover": 4,
+  "gone": 12
+ },
+ "close": [
+  "gone",
+  2
+ ],
+ "cutPx": [
+  130,
+  130,
+  175,
+  45
+ ],
+ "rows": [
+  {
+   "state": "tell",
+   "steps": 20,
+   "every": 4,
+   "cells": [
+    {
+     "step": 14120,
+     "sha256": "dc84dbece8085a80f5177f57134c462c87b5747bce6352f56ca066f0a48bfeac",
+     "shown": [
+      "bleed",
+      "rot",
+      "shock"
+     ]
+    },
+    {
+     "step": 14124,
+     "sha256": "9c4de4410e1c29b3cfda0588370dcf3d1d62340cd8ca24e9e1c664a19185ae92",
+     "shown": [
+      "bleed",
+      "rot",
+      "shock"
+     ]
+    },
+    {
+     "step": 14128,
+     "sha256": "8e46e8594f487dab3178f75165a7c71fa05e0373767d504764b031680c5a4048",
+     "shown": [
+      "bleed",
+      "rot",
+      "shock"
+     ]
+    },
+    {
+     "step": 14132,
+     "sha256": "2dc51965c0ff71b917bb8c0024874acff8dd5876c80dc37d6b3f8d514b21c56a",
+     "shown": [
+      "bleed",
+      "rot",
+      "shock"
+     ]
+    },
+    {
+     "step": 14136,
+     "sha256": "a5b8c47ac4c37f29dfd377dd0e74eef8dd6adb34ddb4ed457dca588b3bb968a4",
+     "shown": [
+      "bleed",
+      "rot",
+      "shock"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "gone",
+   "steps": 185,
+   "every": 12,
+   "cells": [
+    {
+     "step": 14140,
+     "sha256": "3c3a25a5bfdb40ccb370b72ad894a356b509e0fc98152f4c47ec691b404e7a99"
+    },
+    {
+     "step": 14152,
+     "sha256": "afa3d2090f496985093c59390226dac9f6ec9f800c4559c4aac13bbab2e04fe5"
+    },
+    {
+     "step": 14164,
+     "sha256": "d4cba209d0d9ca14c1c5093eae75ef024248da10deb206ced9fcd3b3ce96e7b9"
+    },
+    {
+     "step": 14176,
+     "sha256": "14027a1b34f095ed12516636a02907e4bbb6a866ae10943c3f172b37c1bc4216"
+    },
+    {
+     "step": 14188,
+     "sha256": "d582508c0d5276a961d9587b162b36627f28ca70b24bdcfc4641e15a8c56f649"
+    },
+    {
+     "step": 14200,
+     "sha256": "bbb72b27b271a1bfe6ff5736da2f3f4924dc331d0f5f7e4fd9b575e3caeeb749"
+    },
+    {
+     "step": 14212,
+     "sha256": "a3e35fe95f20034d058d3db5e0ed9f118eefe12b2de341de3d68276a2da7dbe4"
+    },
+    {
+     "step": 14224,
+     "sha256": "8b1e25388ab98c7c04f671633041ddef2fb5b4439682ffa42e0def5c1e56d2e4"
+    },
+    {
+     "step": 14236,
+     "sha256": "9ebe2eb0b2d298b3f73f19fdcbe4a93fdedadfe58cd7bd87009e4263ca178d1d"
+    },
+    {
+     "step": 14248,
+     "sha256": "02ab068dc03914879050140dc5b8481eab1231732ee29fe50a66240a640edd34"
+    },
+    {
+     "step": 14260,
+     "sha256": "02ab068dc03914879050140dc5b8481eab1231732ee29fe50a66240a640edd34"
+    },
+    {
+     "step": 14272,
+     "sha256": "1501ec728b8f561fab61dc9936e3daf59724202c45c79f79791956a96a20ab13"
+    },
+    {
+     "step": 14284,
+     "sha256": "8cb117b24f0b7fbc4fd7a9c1dd436fba809a302f08c6840acc59bb5f6b62614f"
+    },
+    {
+     "step": 14296,
+     "sha256": "fbdf9d9405e78e7252b3e07e5317215d885dcf2a6c08e3afb83953918be8dcaa"
+    },
+    {
+     "step": 14308,
+     "sha256": "cb28064f210f836603a54cb94dd15d998548083d1295a1e6d845c2810fb22b32"
+    },
+    {
+     "step": 14320,
+     "sha256": "6268b20a9cad9a11902cf7b19a63607e46b5cc6324b1cbe776df06bc877554fd"
+    }
+   ]
+  }
+ ],
+ "seen": "He is felled 20 steps into the tell of his Knife Flick. Two screens of the game cover most of his fall on this ride (the level's cards from his death, then the weapon's evolving): the rider chooses at once, and the rules' clock stands under a screen. When the field is seen again he lies in the key before his last, the burst of treasure painted over him (to 14294); from 14296 his last key, the wreck, with the ring of loose coins small on the ground round it, fades under the short spray; all is gone by 14310. The knight stands on the spot; the band is another enemy's tell.",
+ "closeSteps": [
+  14284,
+  14286,
+  14288,
+  14290,
+  14292,
+  14294,
+  14296,
+  14298,
+  14300,
+  14302,
+  14304,
+  14306,
+  14308,
+  14310
+ ],
+ "goneSteps": [
+  14140,
+  14324
+ ],
+ "felledShown": [
+  "bleed",
+  "rot",
+  "shock"
+ ],
+ "strikeIs": "HIS KNIFE FLICK"
+}

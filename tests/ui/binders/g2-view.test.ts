@@ -1,5 +1,5 @@
 // The view the road hands a binder (BindContext.view): each binder of G2 shows it when it is there, and the
-// new save's view when it is not. The view is made of an account of the fixtures by the screen's own viewOf.
+// new save's view when it is not (mount_won, which asks no save: the mount its file is composed for, else the first a lord gives). The view is made of an account of the fixtures by the screen's own viewOf.
 import { describe, expect, it, vi } from 'vitest';
 import { newAccount } from '../../../src/app/save/account';
 import { readSaveRules } from '../../../src/app/save/numbers';
@@ -31,17 +31,17 @@ import type { Carried } from './g2-kit';
 vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 const ACCOUNT = keptOf(saveA());
-/** A screen: its binder, the view of the account, and its own showing of a view on a file's elements. */
-interface Screen { id: string; bind: Binder; view: unknown; show(elements: LayoutElement[], of: Carried): void }
+/** A screen: its binder, the view of the account, its own showing of a view on a file's elements, and its showing of what its binder takes where the road gave no view (born: the new save's view; for mount_won the mount of the file). */
+interface Screen { id: string; bind: Binder; view: unknown; show(elements: LayoutElement[], of: Carried): void; born(elements: LayoutElement[], of: Carried): void }
 const SCREENS: Screen[] = [
-  { id: 'world_map', bind: world_map.bind, view: world_map.viewOf(ACCOUNT), show: (el, of) => world_map.show(el, world_map.viewOf(ACCOUNT), of.file.shape as Family) },
-  { id: 'mount_won', bind: mount_won.bind, view: mount_won.viewOf(ACCOUNT), show: (el) => mount_won.show(el, mount_won.viewOf(ACCOUNT)) },
-  { id: 'upgrades', bind: upgrades.bind, view: upgrades.viewOf(ACCOUNT), show: (el) => upgrades.show(el, upgrades.viewOf(ACCOUNT)) },
-  { id: 'refund_confirm', bind: refund_confirm.bind, view: refund_confirm.viewOf(ACCOUNT), show: (el) => refund_confirm.show(el, refund_confirm.viewOf(ACCOUNT)) },
-  { id: 'store', bind: store.bind, view: store.viewOf(ACCOUNT), show: (el) => store.show(el, store.viewOf(ACCOUNT)) },
-  { id: 'buy_confirm', bind: buy_confirm.bind, view: buy_confirm.viewOf(ACCOUNT), show: (el) => buy_confirm.show(el, buy_confirm.viewOf(ACCOUNT)) },
-  { id: 'outfitter', bind: outfitter.bind, view: outfitter.viewOf(ACCOUNT), show: (el) => outfitter.show(el, outfitter.viewOf(ACCOUNT)) },
-  { id: 'stable', bind: stable.bind, view: stable.viewOf(ACCOUNT), show: (el) => stable.show(el, stable.viewOf(ACCOUNT)) },
+  { id: 'world_map', bind: world_map.bind, view: world_map.viewOf(ACCOUNT), show: (el, of) => world_map.show(el, world_map.viewOf(ACCOUNT), of.file.shape as Family), born: (el, of) => world_map.show(el, world_map.newSaveView(), of.file.shape as Family) },
+  { id: 'mount_won', bind: mount_won.bind, view: mount_won.viewOf(ACCOUNT), show: (el) => mount_won.show(el, mount_won.viewOf(ACCOUNT)), born: (el) => { const view = mount_won.shownView(el); if (view !== null) mount_won.show(el, view); } },
+  { id: 'upgrades', bind: upgrades.bind, view: upgrades.viewOf(ACCOUNT), show: (el) => upgrades.show(el, upgrades.viewOf(ACCOUNT)), born: (el) => upgrades.show(el, upgrades.newSaveView()) },
+  { id: 'refund_confirm', bind: refund_confirm.bind, view: refund_confirm.viewOf(ACCOUNT), show: (el) => refund_confirm.show(el, refund_confirm.viewOf(ACCOUNT)), born: (el) => refund_confirm.show(el, refund_confirm.newSaveView()) },
+  { id: 'store', bind: store.bind, view: store.viewOf(ACCOUNT), show: (el) => store.show(el, store.viewOf(ACCOUNT)), born: (el) => { const tab = store.tabOn(el); if (tab !== undefined) store.show(el, store.newSaveView(tab)); } },
+  { id: 'buy_confirm', bind: buy_confirm.bind, view: buy_confirm.viewOf(ACCOUNT), show: (el) => buy_confirm.show(el, buy_confirm.viewOf(ACCOUNT)), born: (el) => { const over = buy_confirm.overOn(el); buy_confirm.show(el, buy_confirm.newSaveView(over, over === 'store' ? store.tabOn(buy_confirm.split(el).under) : undefined)); } },
+  { id: 'outfitter', bind: outfitter.bind, view: outfitter.viewOf(ACCOUNT), show: (el) => outfitter.show(el, outfitter.viewOf(ACCOUNT)), born: (el, of) => { const tab = store.tabOn(el); if (tab !== undefined) outfitter.show(el, outfitter.newSaveView(tab), undefined, of.file); } },
+  { id: 'stable', bind: stable.bind, view: stable.viewOf(ACCOUNT), show: (el) => stable.show(el, stable.viewOf(ACCOUNT)), born: (el) => stable.show(el, stable.newSaveView()) },
 ];
 function bound(screen: Screen, of: Carried, view?: unknown): LayoutElement[] {
   const elements = structuredClone(of.file.elements);
@@ -60,10 +60,10 @@ const PORTRAITED: readonly string[] = ['buy_confirm'];
  * What a binder shows of a view: its own showing, the wallet's pill as wide as the gold shown (src/ui/binders/g2/wallet.ts; a screen with no wallet has none to fit),
  * and, on the screens that lay them, the head's row and the price set by their ink and the prompt set clear of the dimmed head.
  */
-function showing(screen: Screen, of: Carried): LayoutElement[] {
+function showing(screen: Screen, of: Carried, lay: Screen['show'] = screen.show): LayoutElement[] {
   const elements = structuredClone(of.file.elements);
   const fit = walletRoom(elements, of.file);
-  screen.show(elements, of);
+  lay(elements, of);
   if (BODIED.includes(screen.id)) wearBodies(elements);
   if (PORTRAITED.includes(screen.id)) wearPortraits(elements);
   fit();
@@ -97,15 +97,18 @@ describe('the view the road hands a binder of G2', () => {
   });
 
   for (const screen of SCREENS) {
-    it(`${screen.id}: a view given is the view shown, on every file; none given, the new save's`, () => {
+    it(`${screen.id}: a view given is the view shown, on every file; none given, ${screen.id === 'mount_won' ? 'the mount of the file, else the first a lord gives' : "the new save's"}`, () => {
       const files = carried(screen.id);
       expect(files.length).toBeGreaterThan([].length);
       let differs = [].length;
       for (const of of files) {
         const given = bound(screen, of, screen.view);
         expect(given, of.name).toEqual(showing(screen, of));
+        // None given: the page is, whole, the showing of what the binder takes then (the new save's view; for mount_won the mount of the file).
+        const none = bound(screen, of);
+        expect(none, of.name).toEqual(showing(screen, of, screen.born));
         // The account of the fixture is not a new save: the view given is seen.
-        if (JSON.stringify(given) !== JSON.stringify(bound(screen, of))) differs += [of].length;
+        if (JSON.stringify(given) !== JSON.stringify(none)) differs += [of].length;
       }
       expect(differs).toBeGreaterThan([].length);
     });

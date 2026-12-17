@@ -28,6 +28,7 @@ import { ART_OF } from '../../src/ui/binders/results';
 import { pctOf } from '../../src/ui/chest-extras';
 import { textFloor } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
+import { widths } from '../../src/ui/own-words';
 import { textScales } from '../../src/ui/window-rule';
 import { HAIR, HALVES, RIDES_REAL_LOOP_MS, WINDOWS, foot, middle, partOf } from './hand-head';
 import { composed, layoutFile, makeCore, toDefeat } from './helpers';
@@ -102,9 +103,26 @@ describe('Defeat as the road lays it after a death', () => {
     }, RIDES_REAL_LOOP_MS);
   }
 
-  it('one shape lays the knight over the panel and the panel in the middle; the others lay him beside it', () => {
-    const over = WINDOWS.map((window) => { const { laidKnight, laidPanel } = lookOf(window, textScales()[0]!); return laidKnight![Y]! + laidKnight![HEIGHT]! <= laidPanel![Y]!; });
+  for (const scale of textScales()) it(`at ${scale}: at least one shape lays the knight over the panel and more shapes lay him beside it, so the cases above walk both sides of their fork`, () => {
+    const over = WINDOWS.map((window) => { const { laidKnight, laidPanel } = lookOf(window, scale); return laidKnight![Y]! + laidKnight![HEIGHT]! <= laidPanel![Y]!; });
     expect(over.filter((it) => it).length).toBeGreaterThan(0);
     expect(over.filter((it) => !it).length).toBeGreaterThan(over.filter((it) => it).length);
   }, RIDES_REAL_LOOP_MS);
+
+  // Row O4227 of the keeper's list: the cases above read a word's LAID size. A word is DRAWN at that size times the share the composer gives it where it is wider than its room.
+  for (const window of WINDOWS) for (const scale of textScales()) {
+    it(`${window} at ${scale}: no word is DRAWN under the floor of text, each at its size times the share it is drawn at, the table of widths known`, async () => {
+      // The share (src/ui/compose.ts, a word's `fit`) is the composer's own count of what the painter fits the word to; it is told only where the table of widths is known (src/ui/own-words.ts `widths`): wait for it.
+      await widths();
+      const { id, lay, words } = lookOf(window, scale);
+      expect(id).toBe(SCREEN);
+      expect(words.length).toBeGreaterThan(0);
+      const floor = textFloor(lay.family);
+      const drawn = words.map((word) => ({ word, px: word.sizePx * (word.fit ?? 1) }));
+      const shares = drawn.filter((it) => it.word.fit !== undefined).length;
+      const least = Math.min(...drawn.map((it) => it.px / (it.word.unit ?? 1)));
+      console.log(`defeat-road-look: ${window} at ${scale}: ${drawn.length} words, ${shares} of them drawn at a share of their size; the smallest is drawn at ${least} to a floor of ${floor}`);
+      expect(drawn.filter((it) => it.word.unit === undefined || it.px < floor * it.word.unit - HAIR).map((it) => `"${it.word.text}" drawn at ${it.px} px, laid at ${it.word.sizePx} px`)).toEqual([]);
+    }, RIDES_REAL_LOOP_MS);
+  }
 });

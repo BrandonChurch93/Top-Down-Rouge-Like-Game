@@ -70,13 +70,11 @@ describe('the lord\'s bar: its number in the rules, and the ring under it', () =
     expect(captioned.length).toBeGreaterThan(0);
     expect(captioned.filter((f) => !f.lord || f.r !== data.number('lord_arena_radius_L')).map((f) => `${f.level} fight ${f.at} ${f.card}: ring ${f.r}`)).toEqual([]);
     expect(fights.filter((f) => f.lord && f.kind !== LORDS_BAR).map((f) => `${f.level} fight ${f.at}`)).toEqual([]);
-    // The row's own case: a ring of boss_arena_radius_L under the captioned bar.
+    // The row's own case, a ring of boss_arena_radius_L under the captioned bar: the two rings are two numbers, so the line of the lords' ring above holds it.
     expect(data.number('boss_arena_radius_L')).not.toBe(data.number('lord_arena_radius_L'));
-    expect(fights.filter((f) => f.kind === LORDS_BAR && f.r === data.number('boss_arena_radius_L')).map((f) => `${f.level} fight ${f.at} ${f.card}`)).toEqual([]);
-    // A level's last fight that is no lord's keeps its own kind of bar, never the captioned.
+    // A level's last fight that is no lord's: the data holds one, the premise of the title's last clause; the line of the lords' fights above holds that none stands under the captioned bar.
     const lastNoLords = fights.filter((f) => f.last && !f.lord);
     expect(lastNoLords.length).toBeGreaterThan(0);
-    expect(lastNoLords.filter((f) => f.kind === LORDS_BAR).map((f) => `${f.level} fight ${f.at} ${f.card}`)).toEqual([]);
     const tally: Record<string, number> = {};
     for (const f of fights) { const key = `${f.kind}, ring ${f.r}${f.last ? ', last' : ''}`; tally[key] = (tally[key] ?? 0) + 1; }
     console.log(`captioned-bar-ring: ${fights.length} fights of the data, by kind of bar and ring: ${JSON.stringify(tally)}`);
@@ -84,7 +82,6 @@ describe('the lord\'s bar: its number in the rules, and the ring under it', () =
 
   it('O799: in every lord\'s fight, on every window at every Text size, the rules hold the captioned bar\'s number: told once before the fight by the app\'s own rule, never in it, and no deeper block of the kind stands under it', () => {
     const lords = fights.filter((f) => f.kind === LORDS_BAR);
-    let met = 0;
     for (const window of WINDOWS) for (const scale of textScales()) {
       const pct = pctOf(scale);
       for (const f of lords) {
@@ -119,10 +116,8 @@ describe('the lord\'s bar: its number in the rules, and the ring under it', () =
         // The camera is at the zoom its own sum gives under that number, for the ring the rules laid.
         const fit = ringFit(core.data, core.state()!.view.base, core.state()!.boss!.ring!.r);
         expect([window, pct, f.land, core.state()!.view.zoom]).toEqual([window, pct, f.land, fit.zoom]);
-        met += 1;
       }
     }
-    expect(met).toBe(WINDOWS.length * textScales().length * lords.length);
   }, RIDES_REAL_LOOP_MS);
 
   it('the standard ring under the number of each kind of bar it is fought under: on a window wider than high it is held across, and top to bottom it fits or is held at the cap (kit/addenda/019, rule 1)', () => {
@@ -132,18 +127,21 @@ describe('the lord\'s bar: its number in the rules, and the ring under it', () =
     expect(kinds.length).toBeGreaterThan(0);
     const off: string[] = [];
     const short: string[] = [];
+    let measured = 0;
     for (const window of WINDOWS) for (const scale of textScales()) {
       const pct = pctOf(scale);
       const core = makeCore(window);
       for (const kind of kinds) {
         const base = baseOf(core, window, pct, kind);
         if (base.h > base.w) continue;
+        measured += 1;
         const fit = ringFit(core.data, base, standard);
         const said = `${window} Text ${pct} ${kind}: the strip ${base.hudTop} L, the ring needs ${fit.need.toFixed(3)}, the cap ${fit.cap}`;
         if (!fit.fitsX || !(fit.fitsY || fit.held) || fit.zoom > fit.cap) off.push(said);
         if (!fit.fitsY) short.push(said);
       }
     }
+    expect(measured, 'no window wider than high was measured under any kind of bar: all were passed over at the leave, and the line below would pass on nothing').toBeGreaterThan(0);
     console.log(`captioned-bar-ring: the standard ring (${standard} L) under the bars of ${kinds.join(', ')}; held at the cap with its outer ring not whole top to bottom (kit/addenda/019): ${short.join('; ') || 'none'}`);
     expect(off).toEqual([]);
   }, RIDES_REAL_LOOP_MS);

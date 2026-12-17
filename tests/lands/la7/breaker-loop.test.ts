@@ -63,6 +63,13 @@
 // loop and its place by the frame's own count (src/sim/boss/index.ts, bossOwn(fight).loop and .step), read
 // and never written. Every tick held here is an event's (attackBeat) or the fight's own word (BossFight.open).
 //
+// THE PREMISE, ride by ride: a case below asks of a ride what the ride came to, and nothing of a ride that came
+// to nothing of the kind: a first place that told, a Charge in the place of the Smash, a run into the wall, a
+// tantrum, a clock under a freeze, an opening of its own. What each ride comes to is the table COMES, MEASURED
+// in these rides; a ride is asked to come to its row and to no other thing, so the test says which rides ask
+// what; and every thing of THINGS is asked to be come to in some ride.
+// PICK (no line of the plan: what a ride comes to is the hand's and the seed's): the rows are the measure's.
+//
 // NOT HELD: why a place was not told (above); where a mark lies; the stone and its strip
 // (./signatures.test.ts).
 //
@@ -281,9 +288,12 @@ const rideOf = (f: Form, hand: Hand, where: Where, seed: number): Ride => {
 /** The first tick of each stretch the Boggart stood held. */
 const heldFrom = (r: Ride): number[] => r.held.filter((t, i) => i === 0 || r.held[i - 1] !== t - 1);
 
+/** The ticks the Boggart stood held in the span of a clock: from the tick before the clock began to the tick it came. */
+const stoodIn = (r: Ride, got: number, from: number): number => r.held.filter((t) => t >= from - 1 && t <= got).length;
+
 /** LR67: a clock due at a tick came on it, or, where the Boggart stood under a freeze in its span, no sooner and later by no more than the ticks so stood. */
 const due = (r: Ride, got: number, from: number, at: number, what: string): void => {
-  const stood = r.held.filter((t) => t >= from - 1 && t <= got).length;
+  const stood = stoodIn(r, got, from);
   if (stood === 0) expect(got, what).toBe(at);
   else {
     expect(got, `${what} (under a freeze for ${stood} ticks)`).toBeGreaterThanOrEqual(at);
@@ -302,15 +312,34 @@ interface Seen {
   twoRuns: number;
   tantrums: number;
 }
+/** What a walk saw besides, for THE PREMISE: the things the cases lean on, each counted where the walk comes to it. */
+interface Came extends Seen {
+  /** The first place of the first loop told its attack. */
+  first: number;
+  /** A Charge told in the place of the Smash. */
+  second: number;
+  /** A Twin Charge whose last run ended in the wall, and one whose last run ended short of it: of `stuns` and of `skids`. */
+  twinStuns: number;
+  twinSkids: number;
+  /** An opening of its own: one that is not the end of the open stretch of a tantrum or of a Wall Stun. */
+  openings: number;
+  /** A clock of the plan in whose span the Boggart stood under a freeze. */
+  frozen: number;
+}
 
 /**
  * A ride walked by the plan, loop by loop and place by place: where each place's attack is due, what follows
  * it, and the opening. It goes on from the ticks the ride said (a tell, a recovery, the end of an open
  * stretch), so that a held clock moves nothing after it; it holds the one part named and counts what it saw.
  */
-function walk(f: Form, r: Ride, part: Part): Seen {
-  const seen: Seen = { told: {}, rests: 0, stuns: 0, skids: 0, twoRuns: 0, tantrums: 0 };
+function walk(f: Form, r: Ride, part: Part): Came {
+  const seen: Came = { told: {}, rests: 0, stuns: 0, skids: 0, twoRuns: 0, tantrums: 0, first: 0, second: 0, twinStuns: 0, twinSkids: 0, openings: 0, frozen: 0 };
   const holds = (p: Part): boolean => p === part;
+  /** A clock of the plan: held by `due` where the part named is this walk's; counted where the Boggart stood under a freeze in its span. */
+  const clock = (p: Part, got: number, from: number, when: number, what: string): void => {
+    if (stoodIn(r, got, from) > 0) seen.frozen += 1;
+    if (holds(p)) due(r, got, from, when, what);
+  };
   const last = f.places.length - 1;
   /** The stretch said open from a tick. */
   const openFrom = (tick: number): Stretch | undefined => r.open.find((o) => o.from === tick);
@@ -338,7 +367,8 @@ function walk(f: Form, r: Ride, part: Part): Seen {
       }
       const what = `loop ${i + 1}, place ${p + 1}, the ${a.name} told at tick ${a.tells[0]!}`;
       seen.told[a.name] = (seen.told[a.name] ?? 0) + 1;
-      if (holds(i === 0 && p === 0 ? 'first' : 'rests')) due(r, a.tells[0]!, from, at, `${what}: its tell, due from tick ${from}`);
+      if (i === 0 && p === 0) seen.first += 1;
+      clock(i === 0 && p === 0 ? 'first' : 'rests', a.tells[0]!, from, at, `${what}: its tell, due from tick ${from}`);
       if (holds('tells')) {
         expect(a.strikes.length, `${what}: a strike a tell`).toBe(a.tells.length);
         expect(a.tells.length, `${what}: its tells`).toBeLessThanOrEqual(a.name === B.twin.name ? 2 : 1);
@@ -347,13 +377,15 @@ function walk(f: Form, r: Ride, part: Part): Seen {
       }
       const struck = a.strikes[a.strikes.length - 1]!;
       if (a.name === B.charge.name) {
+        // l.253: "otherwise a second Charge": a Charge told in a place that may tell the Smash.
+        if (f.places[p]!.includes(B.smash.name)) seen.second += 1;
         runOf('charge', struck, a.rec, what);
         const stun = openFrom(a.rec);
         if (stun !== undefined) {
           // l.253, l.262: the Wall Stun, open, in the place of the recovery and of the next rest.
           seen.stuns += 1;
           spent.push(stun);
-          if (holds('charge')) due(r, stun.to, a.rec, a.rec + WALL, `${what}: the end of the Wall Stun begun at tick ${a.rec}`);
+          clock('charge', stun.to, a.rec, a.rec + WALL, `${what}: the end of the Wall Stun begun at tick ${a.rec}`);
           at = stun.to;
           from = stun.to;
         } else {
@@ -368,7 +400,7 @@ function walk(f: Form, r: Ride, part: Part): Seen {
         if (holds('smash')) expect(o, `${what}: open from its recovery, said at tick ${a.rec}`).toBeDefined();
         if (o === undefined) return seen;
         spent.push(o);
-        if (holds('smash')) due(r, o.to, a.rec, a.rec + ticksOf(B.smash.recoveryS), `${what}: the end of its open recovery`);
+        clock('smash', o.to, a.rec, a.rec + ticksOf(B.smash.recoveryS), `${what}: the end of its open recovery`);
         at = o.to + REST;
         from = o.to;
       } else if (a.name === B.quake.name) {
@@ -385,13 +417,13 @@ function walk(f: Form, r: Ride, part: Part): Seen {
           if (holds('quake')) expect(o, `${what}: the tantrum it owed`).toBeDefined();
           if (o === undefined) return seen;
           spent.push(o);
-          if (holds('quake')) due(r, o.from, a.rec, ends, `${what}: the tantrum begins as its recovery ends`);
+          clock('quake', o.from, a.rec, ends, `${what}: the tantrum begins as its recovery ends`);
           if (p === last) {
             // "Then it goes to haul out the stone, which is its normal opening": the two are one open stretch.
-            if (holds('quake')) due(r, o.to, o.from, o.from + TANTRUM + OPENING, `${what}: the end of the tantrum and the opening after it`);
+            clock('quake', o.to, o.from, o.from + TANTRUM + OPENING, `${what}: the end of the tantrum and the opening after it`);
             opened = o;
           } else {
-            if (holds('quake')) due(r, o.to, o.from, o.from + TANTRUM, `${what}: the end of the tantrum`);
+            clock('quake', o.to, o.from, o.from + TANTRUM, `${what}: the end of the tantrum`);
             // The rest is used up: the Twin Charge is told as the tantrum ends.
             at = o.to;
             from = o.to;
@@ -409,12 +441,14 @@ function walk(f: Form, r: Ride, part: Part): Seen {
         if (stun !== undefined) {
           // A run that reached the wall: the Wall Stun, open, and the opening after it, one open stretch.
           seen.stuns += 1;
+          seen.twinStuns += 1;
           spent.push(stun);
-          if (holds('twin')) due(r, stun.to, a.rec, a.rec + WALL + OPENING, `${what}: the end of the Wall Stun begun at tick ${a.rec} and of the opening after it`);
+          clock('twin', stun.to, a.rec, a.rec + WALL + OPENING, `${what}: the end of the Wall Stun begun at tick ${a.rec} and of the opening after it`);
           opened = stun;
         } else {
           // The skid, after the second run or after a second run that was cancelled.
           seen.skids += 1;
+          seen.twinSkids += 1;
           at = a.rec + ticksOf(B.twin.recoveryS);
           from = a.rec;
         }
@@ -426,10 +460,9 @@ function walk(f: Form, r: Ride, part: Part): Seen {
       if (holds('opening')) expect(o, `loop ${i + 1}: its opening`).toBeDefined();
       if (o === undefined) return seen;
       spent.push(o);
-      if (holds('opening')) {
-        due(r, o.from, from, at, `loop ${i + 1}: the first tick of the opening, due from tick ${from}`);
-        due(r, o.to, o.from, o.from + OPENING, `loop ${i + 1}: the end of the opening begun at tick ${o.from}`);
-      }
+      seen.openings += 1;
+      clock('opening', o.from, from, at, `loop ${i + 1}: the first tick of the opening, due from tick ${from}`);
+      clock('opening', o.to, o.from, o.from + OPENING, `loop ${i + 1}: the end of the opening begun at tick ${o.from}`);
       opened = o;
     }
     // A loop holds the open stretches the plan gives it and no other.
@@ -440,6 +473,64 @@ function walk(f: Form, r: Ride, part: Part): Seen {
   }
   return seen;
 }
+
+/**
+ * THE PREMISE: the things a ride may come to, each by the count the walk keeps of it. A case that leans on a thing
+ * asks nothing of a ride that did not come to it. The lines of the plan the cases hold stand above each.
+ */
+const THINGS: Record<string, (s: Came) => boolean> = {
+  // LR108.
+  'first place told': (s) => s.first > 0,
+  // l.261; then l.253 and l.267, a Charge where the Smash is out of range; l.262, the Wall Stun; l.262 and l.134, the recovery and the rest behind a run that ends short.
+  'Charge': (s) => (s.told[B.charge.name] ?? 0) > 0,
+  'Charge in the place of the Smash': (s) => s.second > 0,
+  'Charge into the wall': (s) => s.stuns - s.twinStuns > 0,
+  'Charge short of the wall': (s) => s.skids - s.twinSkids > 0,
+  // l.267, l.270 and l.271.
+  'Smash': (s) => (s.told[B.smash.name] ?? 0) > 0,
+  // l.283; then LA7 l.54.
+  'Quake': (s) => (s.told[B.quake.name] ?? 0) > 0,
+  'tantrum': (s) => s.tantrums > 0,
+  // l.292 to l.296.
+  'Twin Charge': (s) => (s.told[B.twin.name] ?? 0) > 0,
+  'Twin Charge that ran again': (s) => s.twoRuns > 0,
+  'Twin Charge into the wall': (s) => s.twinStuns > 0,
+  'Twin Charge short of the wall': (s) => s.twinSkids > 0,
+  // l.145.
+  'rest in a place': (s) => s.rests > 0,
+  // l.142.
+  'opening of its own': (s) => s.openings > 0,
+  // LR67.
+  'clock under a freeze': (s) => s.frozen > 0,
+};
+/**
+ * What each ride comes to, MEASURED in these rides: a row a seed, in the order of SEEDS. A ride that says otherwise
+ * fails at THE PREMISE till its row is put right.
+ */
+const COMES: Record<'plain' | 'stronger', Record<Hand, string[][]>> = {
+  plain: {
+    near: [
+      ['Charge', 'Charge into the wall', 'Smash', 'Quake', 'tantrum', 'rest in a place', 'opening of its own', 'clock under a freeze'],
+      ['first place told', 'Charge', 'Charge into the wall', 'Charge short of the wall', 'Smash', 'Quake', 'opening of its own'],
+    ],
+    far: [
+      ['Charge', 'Charge in the place of the Smash', 'Charge short of the wall', 'Quake', 'rest in a place', 'opening of its own'],
+      ['first place told', 'Charge', 'Charge in the place of the Smash', 'Charge into the wall', 'Charge short of the wall', 'Quake', 'opening of its own'],
+    ],
+  },
+  stronger: {
+    near: [
+      ['first place told', 'Charge', 'Charge into the wall', 'Smash', 'Quake', 'tantrum', 'Twin Charge', 'Twin Charge short of the wall', 'rest in a place', 'opening of its own'],
+      ['first place told', 'Charge', 'Charge into the wall', 'Charge short of the wall', 'Smash', 'Quake', 'Twin Charge', 'Twin Charge short of the wall', 'rest in a place', 'opening of its own'],
+    ],
+    far: [
+      ['first place told', 'Charge', 'Charge in the place of the Smash', 'Charge into the wall', 'Charge short of the wall', 'Quake', 'Twin Charge', 'Twin Charge that ran again', 'Twin Charge into the wall', 'Twin Charge short of the wall', 'rest in a place', 'opening of its own'],
+      ['first place told', 'Charge', 'Charge in the place of the Smash', 'Charge into the wall', 'Charge short of the wall', 'Quake', 'Twin Charge', 'Twin Charge that ran again', 'Twin Charge into the wall', 'Twin Charge short of the wall', 'opening of its own'],
+    ],
+  },
+};
+/** The things a walk came to, by their names in THINGS. */
+const comes = (s: Came): string[] => Object.keys(THINGS).filter((thing) => THINGS[thing]!(s));
 
 describe('the land\'s Breaker by the data', () => {
   it('the land holds it in its plain and in its stronger form; its rest is the land\'s (l.136 to l.141), its opening `boss_opening_s` (l.142); the near keep is inside the Charge\'s range and the Smash\'s, the far keep outside the Smash\'s', () => {
@@ -492,6 +583,11 @@ describe.each(FORMS.flatMap((f) => {
   // 20261203; until then no test asked that the place be met.)
   it('the rides hold such a place: the first place of the first loop tells its attack on some seed', () => {
     expect(SEEDS.filter(({ seed }) => of(seed).attacks.some((x) => x.loop === 0 && x.place === 0)).length, 'the seeds whose first place told').toBeGreaterThan(0);
+  });
+
+  it.each(SEEDS)('$name, THE PREMISE: the ride comes to the things of its row of COMES, and to no other', ({ seed }) => {
+    const row = COMES[f.strong ? 'stronger' : 'plain'][hand][SEEDS.findIndex((s) => s.seed === seed)] ?? [];
+    expect(comes(walk(f, of(seed), 'none')).sort(), 'the things this ride came to, against its row of COMES').toEqual([...row].sort());
   });
 
   it.each(SEEDS)('$name, l.146: each tell runs its card\'s time to its strike, in the first loop the kit\'s longer one, and in no later loop; a Twin Charge has one or two', ({ seed }) => {
@@ -556,5 +652,17 @@ describe.each(FORMS.flatMap((f) => {
     expect(sum.skids, 'runs that ended short of it').toBeGreaterThan(0);
     expect(sum.rests, 'places that held a rest').toBeGreaterThan(0);
     if (f.strong) expect(sum.twoRuns, 'Twin Charges of two runs').toBeGreaterThan(0);
+  });
+});
+
+describe('what the rides of the land\'s Breaker come to, every form and every hand', () => {
+  it('every thing of THINGS is come to in some ride: no case that leans on a thing asks nothing in all of them', () => {
+    const came = new Set<string>();
+    for (const f of FORMS) {
+      const where = whereOf(f.strong);
+      if (where === undefined) continue;
+      for (const hand of HANDS) for (const { seed } of SEEDS) for (const thing of comes(walk(f, rideOf(f, hand, where, seed), 'none'))) came.add(thing);
+    }
+    for (const thing of Object.keys(THINGS)) expect(came.has(thing), `${thing}: come to in some ride`).toBe(true);
   });
 });

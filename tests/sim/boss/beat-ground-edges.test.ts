@@ -122,7 +122,7 @@ describe('three edges of a signature\'s ground (beat.ts, keepGround and layGroun
   }
 
   it('2. shared ground that stays, with two marks that travel: each mark that travels is of the first mark\'s group, the first of them too', () => {
-    const { seen, ids } = play((fx) => {
+    const { f, laidOn, seen, ids } = play((fx) => {
       const lanes = lanesOf(fx);
       fx.answer = () => true;
       return {
@@ -135,7 +135,7 @@ describe('three edges of a signature\'s ground (beat.ts, keepGround and layGroun
     const [first, ...travel] = ids as [number, number, number];
     for (const id of travel) {
       const rows = seen.filter((s) => s.id === id);
-      expect(rows.length).toBeGreaterThan(NONE);
+      expect(rows.length, `mark ${id}: a row on each tick ridden, from the tick it is laid on`).toBe(f.state.clock.tick - laidOn + ONE);
       for (const s of rows) expect(s.group, `mark ${id}, tick ${s.tick}`).toBe(first);
     }
   });

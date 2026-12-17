@@ -42,6 +42,18 @@
    "death-1",
    "death-2",
    "death-3"
+  ],
+  "t1_strike.png": [
+   "cal",
+   "strike-1",
+   "strike-2",
+   "strike-3"
+  ],
+  "t1_recovery.png": [
+   "cal",
+   "recovery-1",
+   "recovery-2",
+   "recovery-3"
   ]
  }
 }

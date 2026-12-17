@@ -1,0 +1,138 @@
+{
+ "floor": "references/approved/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png",
+ "scale": 0.22,
+ "patchPx": [
+  1432,
+  254
+ ],
+ "slotPx": 179,
+ "floorMeanL": 52.7,
+ "places": {
+  "palest": {
+   "at": [
+    172,
+    296
+   ],
+   "meanL": 55.9,
+   "figures": [
+    {
+     "key": "move-1",
+     "plainPx": 108,
+     "tougherPx": 105,
+     "pxThatDiffer": 5674
+    },
+    {
+     "key": "idle-1",
+     "plainPx": 110,
+     "tougherPx": 107,
+     "pxThatDiffer": 5869
+    },
+    {
+     "key": "hit-1",
+     "plainPx": 108,
+     "tougherPx": 106,
+     "pxThatDiffer": 5397
+    },
+    {
+     "key": "arrival-2",
+     "plainPx": 94,
+     "tougherPx": 95,
+     "pxThatDiffer": 5714
+    },
+    {
+     "key": "windup-2",
+     "plainPx": 81,
+     "tougherPx": 81,
+     "pxThatDiffer": 5503
+    },
+    {
+     "key": "strike-2",
+     "plainPx": 85,
+     "tougherPx": 86,
+     "pxThatDiffer": 6574
+    },
+    {
+     "key": "recovery-2",
+     "plainPx": 93,
+     "tougherPx": 92,
+     "pxThatDiffer": 4976
+    },
+    {
+     "key": "death-2",
+     "plainPx": 90,
+     "tougherPx": 88,
+     "pxThatDiffer": 5436
+    }
+   ]
+  },
+  "darkest": {
+   "at": [
+    0,
+    0
+   ],
+   "meanL": 50.1,
+   "figures": [
+    {
+     "key": "move-1",
+     "plainPx": 108,
+     "tougherPx": 105,
+     "pxThatDiffer": 5786
+    },
+    {
+     "key": "idle-1",
+     "plainPx": 110,
+     "tougherPx": 107,
+     "pxThatDiffer": 6050
+    },
+    {
+     "key": "hit-1",
+     "plainPx": 108,
+     "tougherPx": 106,
+     "pxThatDiffer": 5552
+    },
+    {
+     "key": "arrival-2",
+     "plainPx": 94,
+     "tougherPx": 95,
+     "pxThatDiffer": 5767
+    },
+    {
+     "key": "windup-2",
+     "plainPx": 81,
+     "tougherPx": 81,
+     "pxThatDiffer": 5510
+    },
+    {
+     "key": "strike-2",
+     "plainPx": 85,
+     "tougherPx": 86,
+     "pxThatDiffer": 6542
+    },
+    {
+     "key": "recovery-2",
+     "plainPx": 93,
+     "tougherPx": 92,
+     "pxThatDiffer": 5224
+    },
+    {
+     "key": "death-2",
+     "plainPx": 90,
+     "tougherPx": 88,
+     "pxThatDiffer": 5494
+    }
+   ]
+  }
+ },
+ "keys": [
+  "move-1",
+  "idle-1",
+  "hit-1",
+  "arrival-2",
+  "windup-2",
+  "strike-2",
+  "recovery-2",
+  "death-2"
+ ],
+ "file": "Dusk Knight - Work In Progress - Battering Rammer tougher form beside the plain form on the palest and the darkest place of the approved floor picture, WORKING PICTURES, not the game - 2912x2044.jpg",
+ "bytes": 2089216
+}

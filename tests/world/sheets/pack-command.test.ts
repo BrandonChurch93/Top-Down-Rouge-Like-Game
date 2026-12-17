@@ -237,6 +237,34 @@ describe('the command packs the folder it is given into the folder it is given',
     expect(existsSync(join(dir, 'out'))).toBe(false);
   });
 
+  it('packed twice into one folder: the pack\'s folder holds what the second run made and nothing of the first', () => {
+    const out = join(scratch(), 'out');
+    expect(run('--src', TEST_PART, '--out', out, '--format', format).status).toBe(0);
+    const first = readdirSync(join(out, 'test')).sort();
+    // a file the first run left and the second does not make
+    writeFileSync(join(out, 'test', 'left-over.txt'), 'of the first run');
+    const ran = run('--src', TEST_PART, '--out', out, '--format', format);
+    expect(ran.err).toBe('');
+    expect(ran.status).toBe(0);
+    expect(readdirSync(join(out, 'test')).sort()).toEqual(first);
+    expect(ran.out.split('\n').slice(1)).toEqual([...said(out, 'test'), '']);
+  });
+
+  it('a pack named as another script\'s folder of the folder it is given: one line by the folder and the pack, exit 1, nothing written and the folder as it was', () => {
+    // foreign() is held by the builder's own tests; this holds that the COMMAND asks it before it writes
+    const dir = scratch();
+    const out = join(dir, 'out');
+    mkdirSync(join(out, 'test'), { recursive: true });
+    writeFileSync(join(out, 'test', 'theirs.txt'), 'another script wrote this');
+    const ran = run('--src', TEST_PART, '--out', out, '--format', format);
+    expect(ran.status).toBe(1);
+    expect(ran.out).toBe('');
+    expect(ran.err).toBe(`pack: ${rel(join(out, 'test'))} is another script's folder (no pack.json of this packer): no part may name the pack "test"\npack: 1 faults; nothing was written\n`);
+    expect(readdirSync(out)).toEqual(['test']);
+    expect(readdirSync(join(out, 'test'))).toEqual(['theirs.txt']);
+    expect(readFileSync(join(out, 'test', 'theirs.txt'), 'utf8')).toBe('another script wrote this');
+  });
+
   it('a frame that holds nothing: warned of on the error stream, and the rest is packed, exit 0', () => {
     const dir = scratch();
     cpSync(join(ROOT, TEST_PART), join(dir, 'src'), { recursive: true });
@@ -308,6 +336,20 @@ describe('the command checks with --check and writes nothing', () => {
     expect(faults).toContain(`pack --check: ${rel(join(out, 'test'))}/stray.txt is not named by pack.json (public/assets/ is written by the pack alone)`);
     expect(ran.out).toBe(`${whole(out, 2)}${faults.length} faults\n`);
     expect(stamps(dir)).toBe(before);
+  });
+
+  it('the game\'s folder against other sources: the packs\' line alone, no line of the game\'s single pictures or menus (the list is the game\'s two folders TOGETHER); nothing written', () => {
+    const before = game();
+    const dir = scratch();
+    cpSync(join(ROOT, TEST_PART), join(dir, 'src'), { recursive: true });
+    const ran = run('--check', '--src', join(dir, 'src'));
+    // the game's packs are of no part of these sources: faults, and they are the packs' own
+    expect(ran.status).toBe(1);
+    const lines = ran.out.split('\n');
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toMatch(/^pack --check: 2 parts, \d+ packs, \d+ sheets, \d+ frames, \d+ bytes: \d+ faults$/);
+    expect(lines[1]).toBe('');
+    expect(game()).toBe(before);
   });
 
   it('the game\'s own folder: the three lines of the packs, the single pictures and the menus\' pictures, as the checks themselves count them; nothing written', () => {

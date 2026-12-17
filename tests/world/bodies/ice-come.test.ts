@@ -17,8 +17,9 @@ type Strip = { id: number; part: string; form: string; fit: number; ticks: Tick[
 type Case = { ride: string; seed: number; touch: { step: number; tick: number; until: number }; coming: Strip & { heldNeighbours: number }; dying: Strip & { tick: number; intoTheHold: number; livingNeighbours: number } };
 const FILE = 'assets-src/body-ice/proof/come-measures.json';
 const read = (): { tree: string; sources: Record<string, string>; notHad: Record<string, string>; cases: Record<string, Case>; sheets: Record<string, string> } => JSON.parse(readFileSync(resolve(FILE), 'utf8'));
-/** The sheets' limit (the lead's rule of Dec 3, 8:41 PM MT: at most 3 MB a file). */
-const LIMIT = 3_000_000;
+/** The proof sheets' limit in bytes, read by its name out of the sheets' own script (assets-src/body-common/sheet.py, LIMIT: "no proof over 3 MB", the lead's rule), as ring-zoom.test.ts reads it. A number of the kit, not of the game. */
+const LIMIT_LINE = /^LIMIT = ([\d_]+)\b/m.exec(readFileSync(resolve('assets-src/body-common/sheet.py'), 'utf8'));
+const LIMIT = LIMIT_LINE === null ? NaN : Number(LIMIT_LINE[1]!.split('_').join(''));
 /** The two windows of the sheet of the pack half frozen, which the same point of the order names. */
 const WINDOWS = ['wide', 'phoneUpright'] as const;
 
@@ -56,12 +57,15 @@ describe('the ice coming and a death in it, tick by tick on a stored ride (O1216
     }
   });
 
-  it('the coming: the body is free on every tick before the touch and held from it, and the first held picture is not the last free one', () => {
+  it('the coming: the body is free on every tick before the touch and held from it, and the touch\'s own tick is in the strip', () => {
     const m = read();
     for (const w of WINDOWS) {
       const s = m.cases[w]!.coming;
       expect(s.ticks.some((t) => t.k < 0), w).toBe(true);
       expect(s.ticks.some((t) => t.k > 0)).toBe(true);
+      // the touch's own tick is in the strip. That its picture is not the one of the tick before is a figure of
+      // the look and is asked by no line (the header: no figure of the look is held as a pass, the lead's b5).
+      expect(s.ticks.some((t) => t.k === 0), w).toBe(true);
       for (const t of s.ticks) {
         expect(t.rules, `${w}, tick ${t.k}`).toBe(t.k < 0 ? 'free, living' : 'held, living');
         expect(t.tick).toBe(m.cases[w]!.touch.tick + t.k);
@@ -79,6 +83,10 @@ describe('the ice coming and a death in it, tick by tick on a stored ride (O1216
       expect(s.tick, w).toBeGreaterThan(c.touch.tick);
       expect(s.tick).toBeLessThan(c.touch.until);
       expect(s.intoTheHold).toBe(s.tick - c.touch.tick);
+      // the tick before the death and the death's own tick are in the strip: the walk below asks nothing of a
+      // strip that has neither.
+      expect(s.ticks.some((t) => t.k === -1), w).toBe(true);
+      expect(s.ticks.some((t) => t.k === 0), w).toBe(true);
       for (const t of s.ticks) {
         expect(t.tick).toBe(s.tick + t.k);
         if (t.k < 0) expect(t.rules, `${w}, tick ${t.k}`).toBe('held, living');

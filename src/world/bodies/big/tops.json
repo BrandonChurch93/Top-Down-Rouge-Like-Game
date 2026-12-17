@@ -118,7 +118,7 @@
   "body-la1-ironclad-captain": {
    "look": "enemy_la1_ironclad_captain",
    "form": "namedElite",
-   "frames": 126,
+   "frames": 84,
    "topPx": 514,
    "topFrame": "rim-rally-strike-3",
    "sidePx": 233,
@@ -169,7 +169,7 @@
     "death-3": [[0.924064, 0.624465]],
     "death-4": [[0.462032, 0.826604]]
    },
-   "framesSha256": "1c3b970ac0dcb40f66e2cbd05734770f6eff52e6f99dfa6439cbe23c74f1ccd6"
+   "framesSha256": "163b5897a59a6ecb7d04701b21c6279d93dd73fcacfc16c3c0032758a0bf7f97"
   },
   "body-la1-giant-gargoyle-hound": {
    "look": "enemy_la1_giant_gargoyle_hound",
@@ -376,7 +376,7 @@
     "death-2": [[0.670841, 0.885234]],
     "death-3": [[0.612056, 0.895607]]
    },
-   "framesSha256": "24443400b78c62692fe215b9e72b135b83d189a6e2f8e483cb485423926eb2a6"
+   "framesSha256": "4f646bb6fc8d05f9b07d80c01682149b94f882d9b1428100432efa06e4d9f2f8"
   },
   "body-la2-giant-barkskin-treant": {
    "look": "enemy_la2_giant_barkskin_treant",
@@ -427,7 +427,7 @@
     "slam-strike-1": [[1.806753, 0.874545]],
     "slam-strike-2": [[1.595325, 0.879351]]
    },
-   "framesSha256": "944417bba48b4aad7651752b5162d50c336b732b4fc54f8eefd23ff740f4afc5"
+   "framesSha256": "070b5332fade33287b00e68dc60cf9ed6ea86445bd9751a033743e623da29905"
   },
   "body-la1-houndmaster": {
    "look": "enemy_la1_houndmaster",
@@ -483,7 +483,7 @@
     "death-3": [[0.911335, 0.799118]],
     "death-4": [[0.618892, 1.111965]]
    },
-   "framesSha256": "0565986986edcbc65d189916c3489ea9d0c6e45590f8a604ddc27c77442ea622"
+   "framesSha256": "72c218b0e855147e66cf1ddcb5dd833e8646c7d6a7d6ec5ca34529f7dee156d8"
   },
   "body-la3-giant-bog-drowned": {
    "look": "enemy_la3_giant_bog_drowned",
@@ -739,7 +739,7 @@
     "death-5": [[0.703982, 0.857876]],
     "death-6": [[0.510796, 0.851327]]
    },
-   "framesSha256": "88c9f0dd7087734bed916240b9a1c2fe87c0e3a205779f25ebbb2bc98919e408"
+   "framesSha256": "6bc4a6fc1315dad1e8bd8d1b3956844cf3d2d5d866e5d0c2aec41769318c6e50"
   },
   "body-la4-giant-sandstone-golem": {
    "look": "enemy_la4_giant_sandstone_golem",
@@ -1448,7 +1448,7 @@
     "cutin-recovery-2": [[1.201512, 0.895374]],
     "cutin-recovery-3": [[1.85, 0.799911]]
    },
-   "framesSha256": "70567f23eedd282f942f525b0666c6f6e919b65f45242ee7b6274ceea881758a"
+   "framesSha256": "c0510e13adc52da490f05b5e15b70b60b18789ea49559ce3490f799689073ae9"
   },
   "body-la8-giant-dawn-lancer": {
    "look": "enemy_la8_giant_dawn_lancer",

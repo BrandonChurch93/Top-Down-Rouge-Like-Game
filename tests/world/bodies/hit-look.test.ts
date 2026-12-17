@@ -17,7 +17,7 @@ const look = (): { reducedAlpha: number } | undefined => (plan as unknown as { H
 const shadow = settings.contact_shadow_alpha_pct as { value: number };
 const SHADOW_WAS = shadow.value;
 const TINT_WAS = look()?.reducedAlpha;
-/** The ruling's cap: never above half of on's (on lays its shape whole). */
+/** The cap as it stood while on laid its shape whole: half of the whole form. Since the lead's fx192 of Dec 13, 2026 on lays its shape at HIT_LOOK.onAlpha of it; that the reduced one is no more than half of on's is held in hit-white.test.ts. */
 const CAP = 1 / 2;
 
 afterEach(() => {

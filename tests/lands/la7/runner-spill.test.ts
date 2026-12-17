@@ -290,8 +290,8 @@ describe('the Hob Horse-Thief\'s fight on the real loop, its health left as the 
         expect(l.pouches, `${what}: the gold of each new pouch`).toEqual(Array.from({ length: due.pouches }, () => POUCH.gold));
         expect(l.coins, `${what}: the gold of each new coin`).toEqual(Array.from({ length: due.coins }, () => COIN.gold));
       }
-      // Every fifth lost was laid for on its own tick: the fifths of the ticks are the fifths lost.
-      expect(r.laid.reduce((n, l) => n + l.fifths, 0), 'the fifths of the ticks').toBe(r.fifths);
+      // Every fifth lost fell on a tick that is read, so the loop above held each of them: the fifths of the ticks READ are the fifths lost.
+      expect(rows.reduce((n, l) => n + l.fifths, 0), 'the fifths of the ticks read (a fifth lost on a tick another body died is not read)').toBe(r.fifths);
     });
 
     it('the fifths and the thumps all count toward runner.trail_gold_cap: the fight\'s own count is their gold (l.198)', () => {

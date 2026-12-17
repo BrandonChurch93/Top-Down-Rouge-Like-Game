@@ -1,6 +1,7 @@
 {
   "part": "body-la1-warhorn-herald-tougher",
   "pack": "la1",
+  "dangerTest": true,
   "size": {
     "px": 362,
     "L": 0.78,

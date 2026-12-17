@@ -14,7 +14,7 @@ import { visibleArea } from '../../../src/core/window';
 import { settingNumber, settingWord } from '../../../src/data/index';
 import { FLAG } from '../../../src/world/index';
 import { PAINTED } from '../../../src/world/bodies/index';
-import { FLASHING_OFF, FLASHING_REDUCED, lineColour, reducedHitTint } from '../../../src/world/bodies/plan';
+import { FLASHING_OFF, FLASHING_REDUCED, HIT_LOOK, lineColour, reducedHitTint } from '../../../src/world/bodies/plan';
 import { regularBody, regularPainter } from '../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../src/world/bodies/regular';
 import { GIANT_BOAR_PART, bigPainter, giantBody } from '../../../src/world/bodies/big/index';
@@ -45,8 +45,12 @@ const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 1 });
 const BOAR = PAINTED[0]!;
 
 type Laid = { frame: string; tint: number; alpha: number; add: boolean };
-/** What a painter lays as the hit's shape under a word of `flashing`: its colour and opacity, or nothing. */
-function hitOf(paint: (item: WorldItem, sink: WorldSink) => void, look: string, form: string, flashing: string | undefined): Laid | undefined {
+/**
+ * Every flash picture a painter lays of a hit body under a word of `flashing`, in the order laid: the colour and the opacity of each. `hitOf`
+ * below hands back the first alone, so a second flash picture laid by a hit would pass it unseen (found by reading in the lead's sweep of the
+ * seat's own tests, row O3708): the first case asks it of these.
+ */
+function shapesOf(paint: (item: WorldItem, sink: WorldSink) => void, look: string, form: string, flashing: string | undefined): Laid[] {
   const laid: Laid[] = [];
   // the sink has the word `shapeOf`: a made flash is written down under its flash frame's name (./made.ts)
   const sink = withWord({
@@ -55,7 +59,11 @@ function hitOf(paint: (item: WorldItem, sink: WorldSink) => void, look: string, 
     ...(flashing === undefined ? {} : { flashing }),
   } as unknown as WorldSink);
   paint({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look, form, t: 0, value: 1, flags: FLAG.flash } as WorldItem, sink);
-  return laid.find((l) => l.frame.includes('/flash-'));
+  return laid.filter((l) => l.frame.includes('/flash-'));
+}
+/** What a painter lays as the hit's shape under a word of `flashing`: its colour and opacity, or nothing. */
+function hitOf(paint: (item: WorldItem, sink: WorldSink) => void, look: string, form: string, flashing: string | undefined): Laid | undefined {
+  return shapesOf(paint, look, form, flashing)[0];
 }
 
 /** A picture scaled down by whole-area means of its premultiplied channels (a box filter), to `share` of its size. */
@@ -90,8 +98,12 @@ function moved(key: Picture, shape: Picture, sourcePx: number, lengthPx: number,
     let mean = 0;
     for (let c = 0; c < 3; c++) {
       const body = (k.sum[o + c]! / n) / (a / FULL);
-      const after = body + over * (tint[c]! - body);
-      by += after - body;
+      // PICK, the bodies builder's, Dec 13, 2026 (A CLAUSE TURNED; read by floor reader 2): the move is summed as it is laid (the shape's share times the way to the tint)
+      // and not as (body + move) - body. Reduced stands AT half of on's strength (the lead's fx192 (4) of Dec 13, 2026: "the edge of my never above half"), and there the
+      // rounding of that difference decided the clause below (one place of the last digit, in one window of four). To undo: the two old lines back,
+      // `const after = body + over * (tint[c]! - body);` and `by += after - body;`.
+      const lift = over * (tint[c]! - body), after = body + lift;
+      by += lift;
       mean += after / 3;
     }
     light += mean; light2 += mean * mean;
@@ -118,9 +130,14 @@ describe('a hit under Flashing reduced: a capped pulse in on\'s colour, seen on 
     expect(tint.alpha).toBeLessThanOrEqual(CAP);
     for (const b of BODIES) {
       const on = hitOf(b.paint, b.look, b.form, undefined), reduced = hitOf(b.paint, b.look, b.form, FLASHING_REDUCED);
-      expect(on, b.name).toMatchObject({ tint: PULSE, alpha: 1 });
+      // on's strength is HIT_LOOK.onAlpha of the whole form (the lead's fx192 of Dec 13, 2026). The giant is called here by his own painter under big/ and not through the game's
+      // door (where a giant is capped): he is left out of the strength's clause (the lead's bod276b (2)(A): what big/ lays is the giants painter's head (B)).
+      expect(on, b.name).toMatchObject(b.form === 'giant' ? { tint: PULSE } : { tint: PULSE, alpha: HIT_LOOK.onAlpha });
+      // the hit's shape is ONE picture: no second flash picture beside it, under on as under reduced
+      expect(shapesOf(b.paint, b.look, b.form, undefined), b.name).toEqual([on]);
       expect(reduced, b.name).toMatchObject({ tint: on!.tint, alpha: tint.alpha, add: false });
       expect(reduced!.frame, b.name).toBe(on!.frame);
+      expect(shapesOf(b.paint, b.look, b.form, FLASHING_REDUCED), b.name).toEqual([reduced]);
       expect(reduced!.alpha, b.name).toBeLessThanOrEqual(CAP * on!.alpha);
       expect(hitOf(b.paint, b.look, b.form, FLASHING_OFF), b.name).toBeUndefined();
     }

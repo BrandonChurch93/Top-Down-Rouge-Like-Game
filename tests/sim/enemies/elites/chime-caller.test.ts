@@ -1,13 +1,21 @@
 // Chime Caller (game-plan/ENEMIES-elites.md l.529): one test a card. It reads, it lays its tell, it hurts where
 // the plan says, it ends. The bed and the proof are ./bed.ts; every place below is made of the card's own
 // numbers, read by their keys.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../../src/data/index';
 import type { DataId, Enemy, EnemyHit, Hazard } from '../../../../src/sim/contract/index';
 import { eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import { beatsOf, cued, half, makeEliteBed, momentsOf, NEVER, prove, runOut, start, stepWhile } from './bed';
 import { ringPrintsAura } from './looks';
 import type { EliteBed } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 describe('Chime Caller (ENEMIES-elites.md l.529)', () => {
   it('Resonant Chime-Staff: an arc round the planted staff, open on the rider', () => {
@@ -43,8 +51,8 @@ describe('Chime Caller (ENEMIES-elites.md l.529)', () => {
   // Caller's shadow under all danger marks for 0.92 s" (l.552). The lead's ruling of Dec 5, 2026, 5:55 AM MT:
   // "with the two auras (LA3 Drowned Toll, LA8 Harmonic Cadence)" (R71: 'aura', "a broken neutral aura about
   // a body"). The octagon is the painter's, by the card; the shape that is drawn by is the ring's own.
-  it('Harmonic Cadence: the ring of its tell prints the contract\'s neutral mark `aura`, the ring as it lies, from the tell\'s first tick to its last, and stands locked through the Strike (l.552; R71; the lead, 6:15 AM)', () => {
-    ringPrintsAura('Harmonic Cadence, Chime Caller');
+  it('Harmonic Cadence: the ring of its tell prints the contract\'s neutral mark `aura.chime`, the ring as it lies, from the tell\'s first tick to its last, and stands locked through the Strike (l.552; R71; the lead, 6:15 AM)', () => {
+    ringPrintsAura('Harmonic Cadence, Chime Caller', 'aura.chime');
   });
   it('Harmonic Cadence refreshes its links once, on the bodies it linked that live, to the same end; a Caller that left refreshes none (l.554)', () => {
     const heading = 'Harmonic Cadence, Chime Caller';

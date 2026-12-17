@@ -38,6 +38,10 @@
 //         never lies behind its lane's near end nor beyond its far end, nor off its middle line.
 //       LEADING EDGE: the band of a travelling body (TRAVEL) is as wide as its lane, never deeper than its
 //         card's leading edge, and as deep as it on some tick where the lane is that long.
+//       THE PREMISE, ride by ride: a ride holds, told and run on a lane as long as its leading edge, the
+//         travelling bodies of TRAVEL that its body lays by the table LAYS, and no other: so the lines of
+//         ORIGIN, of the band and of the leading edge ask in every ride of a body that lays one, and the
+//         test says which rides those are.
 //       A CARD SAYS SO WHERE IT DIFFERS: every lane or line seen is one of FRONT, or of OWN with the
 //         line that places it; a mark of a new name fails here till it is read and put in one of the two.
 //
@@ -130,13 +134,15 @@ describe('l.21, the figures: by their names and off the plan\'s own lines', () =
     expect(swoopLead(data), 'the Skylord\'s swoop against the name').not.toBe(name);
   });
 
-  it('the card holds one line of the shared rules: its "1 L deep" is the name\'s figure and its "as S1 gives 1.8 L" the Skylord\'s', () => {
+  // The plan's line with its figures: game-plan/boss-cards/LA7-gloaming-glade.md l.21.
+  it('the card holds one line of the shared rules: the figure of its "L deep" is that of `boss_leading_edge_L`, and the figure of its "as S1 gives" that of the Skylord\'s swoop', () => {
     expect(CARD_LINE.length, 'lines of the card that begin so').toBe(1);
     expect(figure(CARD_DEEP, CARD_LINE[0]), 'the card\'s L deep').toBe(data.number(LEADING));
     expect(figure(CARD_S1, CARD_LINE[0]), 'the card\'s S1').toBe(swoopLead(data));
   });
 
-  it('the bosses file holds one line of the travel hurt box and one of the origin: "1 L deep" is the name\'s; "0.8 L from its centre on a 1.6 L body" is the hurt radius of a boss and of a giant, and twice it', () => {
+  // The plan's lines with their figures: game-plan/ENEMIES-bosses.md l.155 (the travel hurt box) and l.153 (the origin).
+  it('the bosses file holds one line of the travel hurt box and one of the origin: the figure of its "L deep at its front" is that of `boss_leading_edge_L`; that of its "L from its centre", of `enemy_boss_hurt_radius_L` and of `enemy_giant_hurt_radius_L`; that of its "L body", twice it', () => {
     expect(TRAVEL_LINE.length, 'lines that begin "- Travel hurt box: "').toBe(1);
     expect(ORIGIN_LINE.length, 'lines that begin "- Origin: "').toBe(1);
     expect(figure(PLAN_DEEP, TRAVEL_LINE[0]), 'L deep at its front').toBe(data.number(LEADING));
@@ -177,6 +183,19 @@ const TRAVEL: Record<string, () => number> = {
 const PAST_THE_RING = new Set(['Muster Line']);
 /** The bodies that lay no mark of the fight with the far rider of these rides. */
 const QUIET = new Set(['Hob Horse-Thief', 'Dread Hob Horse-Thief', 'Hollow Herald']);
+/**
+ * The travelling bodies of TRAVEL that each body lays in these rides: by its card the Boggart is a Breaker, the Duchess
+ * a Bombardier, the Moth a Skylord (boss-cards/LA7-gloaming-glade.md l.33, l.89, l.117), and MEASURED in these rides,
+ * each seed. A body with no row here lays none; a ride that says otherwise fails at THE PREMISE till its row is put right.
+ */
+const LAYS: Record<string, string[]> = {
+  'Briar Boggart': ['Breaker Charge'],
+  'Dread Briar Boggart': ['Breaker Charge', 'Twin Charge'],
+  'Spore Duchess': ['Fuse Roll'],
+  'Dread Spore Duchess': ['Fuse Roll'],
+  'Death\'s-Head Moth': ['Swoop'],
+  'Dread Death\'s-Head Moth': ['Cross Swoop', 'Swoop'],
+};
 
 interface Line {
   x0: number;
@@ -346,11 +365,12 @@ const say = (m: Mark): string => `${m.attack}, first seen on tick ${m.first} of 
 describe('l.21 on the real loop: "hold on every card"', () => {
   it('the rides hold a tell and a live band of every travelling body of TRAVEL, and a lane of every name of FRONT', () => {
     const marks = all();
+    // A name of FRONT is a travelling body: asked of the rides, where the band of a lane is read for a name of TRAVEL alone.
+    for (const attack of Object.keys(FRONT)) expect(marks.filter((m) => m.attack === attack && m.lives > 0).length, `${attack} of FRONT is a travelling body: its lanes run`).toBeGreaterThan(0);
     for (const attack of Object.keys(TRAVEL)) {
       expect(marks.filter((m) => m.attack === attack && m.line !== null && m.tells > 0).length, `${attack}: lanes told`).toBeGreaterThan(0);
       expect(marks.filter((m) => m.attack === attack && m.lives > 0).length, `${attack}: lanes run`).toBeGreaterThan(0);
     }
-    for (const attack of Object.keys(FRONT)) expect(TRAVEL[attack], `${attack} of FRONT is a travelling body`).toBeDefined();
   });
 
   it('a card says so where it differs: every lane or line seen is of FRONT, or of OWN with the line that places it, and of one alone', () => {
@@ -368,7 +388,16 @@ describe('l.21 on the real loop: "hold on every card"', () => {
       expect(r.ticks, 'ticks of the fight ridden').toBeGreaterThan(0);
       expect(['the ride\'s seconds', 'the body is gone'], r.ended).toContain(r.ended);
       if (QUIET.has(where.body)) expect(r.marks.length, 'marks of a body of QUIET: take it out of QUIET').toBe(0);
-      else expect(r.marks.filter((m) => m.tells > 0).length, 'marks told').toBeGreaterThan(0);
+      else expect(r.marks.filter((m) => m.tells > 1).length, 'marks told on a tick behind their first, where LOCK asks').toBeGreaterThan(0);
+    });
+
+    it.each(SEEDS)('$name, THE PREMISE: the ride holds, told and run on a lane as long as its leading edge, the travelling bodies of its row of LAYS, and no other', ({ seed }) => {
+      const r = rideOf(where, seed);
+      const lays = [...(LAYS[where.body] ?? [])].sort();
+      const names = (held: (m: Mark) => boolean): string[] => [...new Set(r.marks.filter((m) => TRAVEL[m.attack] !== undefined && held(m)).map((m) => m.attack))].sort();
+      expect(names((m) => m.line !== null && m.tells > 0), 'the travelling bodies told in this ride, against the row of LAYS').toEqual(lays);
+      expect(names((m) => m.lives > 0), 'the travelling bodies run in this ride, against the row of LAYS').toEqual(lays);
+      expect(names((m) => m.line !== null && m.lives > 0 && lengthOf(m.line) >= TRAVEL[m.attack]!()), 'the travelling bodies run on a lane as long as their leading edge, against the row of LAYS').toEqual(lays);
     });
 
     it.each(SEEDS)('$name, LOCK: on every tick of its tell each mark has the shape of its first tick', ({ seed }) => {

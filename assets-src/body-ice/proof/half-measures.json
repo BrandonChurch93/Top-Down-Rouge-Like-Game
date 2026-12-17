@@ -1,12 +1,12 @@
 {
- "tree": "63b9e3788e1d54a230911eb7076f360ac8c40723, no uncommitted file of src/ or assets-src/",
+ "tree": "6fd9543d2529af509bea96dcb6d2dfa5224e4de9, no uncommitted file of src/ or assets-src/",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "page": "Vite's dev server, not the built site",
  "freeze": "A STAND-IN OF THE PAGE: every second living body, in the order of the rules' ids, shown frozen in a copy of the state",
  "sources": {
   "src/world/bodies/ice.ts": "4e462836ffec81157e807da9fa09b7940f8a869a0a2c12aab2fd8acba85e6c7d",
-  "src/world/bodies/regular.ts": "5549029ad58928921025d361a615c73ca70cedbbe07a02b00c309d95bfd8d37b"
+  "src/world/bodies/regular.ts": "cdeea52ac2025c13312306a6891e804501adabe06352c3e086dd4bae73e5b06c"
  },
  "cutL": 4.4,
  "nearL": 1.5,
@@ -16,157 +16,157 @@
    "window": "wide",
    "width": 1920,
    "height": 1080,
-   "ride": "judged/la1-1-none-seed-20261202-wide.json",
-   "seed": 20261202,
+   "ride": "judged/la1-1-none-seed-20261203-wide.json",
+   "seed": 20261203,
    "capRow": "computer",
    "cases": {
-    "full": {
-     "step": 36874,
-     "tick": 36273,
-     "pxPerL": 80,
-     "inView": 161,
-     "heldInView": 81,
-     "heldByTheRules": 0,
-     "pairs": 74
-    },
     "mark": {
-     "step": 36942,
-     "tick": 36341,
-     "pxPerL": 80,
-     "inView": 156,
-     "heldInView": 78,
+     "step": 13181,
+     "tick": 12941,
+     "pxPerL": 88.5826,
+     "inView": 56,
+     "heldInView": 29,
      "heldByTheRules": 0,
-     "pairs": 60,
+     "pairs": 22,
      "under": {
       "attack": "Shield-Wall Rally",
       "phase": "tell",
       "shape": "circle",
-      "livingBodiesInside": 120
+      "livingBodiesInside": 44
      },
      "marks": {
-      "markPx": 9736,
-      "seenInTheFreePack": 23,
-      "stillSeenHalfHeld": 13,
-      "keptShare": 0.5652,
+      "markPx": 7312,
+      "seenInTheFreePack": 30,
+      "stillSeenHalfHeld": 29,
+      "keptShare": 0.9667,
       "inTheCut": {
-       "markPx": 4478,
-       "seenInTheFreePack": 12,
-       "stillSeenHalfHeld": 2
+       "markPx": 7312,
+       "seenInTheFreePack": 30,
+       "stillSeenHalfHeld": 29
       }
      }
+    },
+    "full": {
+     "step": 34633,
+     "tick": 33714,
+     "pxPerL": 80,
+     "inView": 87,
+     "heldInView": 43,
+     "heldByTheRules": 0,
+     "pairs": 16
     }
    },
    "places": {
-    "palest": {
-     "step": 36874,
+    "mark": {
+     "step": 13181,
      "held": {
-      "id": 1191,
+      "id": 774,
       "part": "body-la1-boar-raider",
       "form": "regular"
      },
      "free": {
-      "id": 1201,
+      "id": 812,
       "part": "body-la1-boar-raider",
       "form": "regular"
      },
-     "apartL": 1.299,
-     "floorLuminance": 0.3011,
+     "apartL": 0.379,
+     "floorLuminance": 0.2045,
      "cut": [
-      894,
-      446,
-      1246,
-      798
+      1224,
+      160,
+      1614,
+      550
      ],
      "heldBody": {
-      "changedShare": 0.2966,
-      "luminanceFree": 0.2308,
-      "luminanceHeld": 0.2561,
-      "blueLessRedFree": -78.48,
-      "blueLessRedHeld": -65.4
+      "changedShare": 0.7779,
+      "luminanceFree": 0.0942,
+      "luminanceHeld": 0.2012,
+      "blueLessRedFree": -41.82,
+      "blueLessRedHeld": -3.08
      },
      "freeBodyBeside": {
-      "changedShare": 0.3522,
-      "luminanceFree": 0.171,
-      "luminanceHeld": 0.1951,
-      "blueLessRedFree": -61.69,
-      "blueLessRedHeld": -38.72
+      "changedShare": 0.8703,
+      "luminanceFree": 0.0763,
+      "luminanceHeld": 0.1991,
+      "blueLessRedFree": -38.85,
+      "blueLessRedHeld": 5.04
      },
-     "bodiesInCut": 25,
-     "heldInCut": 13
+     "bodiesInCut": 31,
+     "heldInCut": 16
+    },
+    "palest": {
+     "step": 34633,
+     "held": {
+      "id": 5050,
+      "part": "body-la1-gargoyle-hound",
+      "form": "regular"
+     },
+     "free": {
+      "id": 5041,
+      "part": "body-la1-gargoyle-hound",
+      "form": "regular"
+     },
+     "apartL": 1.118,
+     "floorLuminance": 0.2602,
+     "cut": [
+      295,
+      703,
+      647,
+      1055
+     ],
+     "heldBody": {
+      "changedShare": 0.2103,
+      "luminanceFree": 0.253,
+      "luminanceHeld": 0.2661,
+      "blueLessRedFree": -88.88,
+      "blueLessRedHeld": -79.67
+     },
+     "freeBodyBeside": {
+      "changedShare": 0.0,
+      "luminanceFree": 0.2336,
+      "luminanceHeld": 0.2336,
+      "blueLessRedFree": -90.38,
+      "blueLessRedHeld": -90.38
+     },
+     "bodiesInCut": 4,
+     "heldInCut": 3
     },
     "darkest": {
-     "step": 36874,
+     "step": 34633,
      "held": {
-      "id": 1128,
+      "id": 4973,
       "part": "body-la1-boar-raider",
-      "form": "regular"
+      "form": "event"
      },
      "free": {
-      "id": 1179,
+      "id": 4972,
       "part": "body-la1-boar-raider",
-      "form": "regular"
+      "form": "event"
      },
-     "apartL": 0.37,
-     "floorLuminance": 0.1964,
+     "apartL": 0.816,
+     "floorLuminance": 0.1954,
      "cut": [
-      1152,
-      457,
-      1504,
-      809
+      494,
+      389,
+      846,
+      741
      ],
      "heldBody": {
-      "changedShare": 0.4188,
-      "luminanceFree": 0.0877,
-      "luminanceHeld": 0.1261,
-      "blueLessRedFree": -36.25,
-      "blueLessRedHeld": -20.89
+      "changedShare": 0.2548,
+      "luminanceFree": 0.1792,
+      "luminanceHeld": 0.1958,
+      "blueLessRedFree": -78.37,
+      "blueLessRedHeld": -66.43
      },
      "freeBodyBeside": {
-      "changedShare": 0.5745,
-      "luminanceFree": 0.0872,
-      "luminanceHeld": 0.1276,
-      "blueLessRedFree": -38.56,
-      "blueLessRedHeld": -16.04
+      "changedShare": 0.1091,
+      "luminanceFree": 0.17,
+      "luminanceHeld": 0.1766,
+      "blueLessRedFree": -72.21,
+      "blueLessRedHeld": -68.71
      },
-     "bodiesInCut": 77,
-     "heldInCut": 32
-    },
-    "mark": {
-     "step": 36942,
-     "held": {
-      "id": 1153,
-      "part": "body-la1-boar-raider",
-      "form": "regular"
-     },
-     "free": {
-      "id": 1194,
-      "part": "body-la1-boar-raider",
-      "form": "regular"
-     },
-     "apartL": 0.456,
-     "floorLuminance": 0.2353,
-     "cut": [
-      1030,
-      684,
-      1382,
-      1036
-     ],
-     "heldBody": {
-      "changedShare": 0.7106,
-      "luminanceFree": 0.1133,
-      "luminanceHeld": 0.1604,
-      "blueLessRedFree": -41.87,
-      "blueLessRedHeld": -16.36
-     },
-     "freeBodyBeside": {
-      "changedShare": 0.5419,
-      "luminanceFree": 0.1181,
-      "luminanceHeld": 0.1697,
-      "blueLessRedFree": -52.13,
-      "blueLessRedHeld": -28.33
-     },
-     "bodiesInCut": 75,
-     "heldInCut": 34
+     "bodiesInCut": 6,
+     "heldInCut": 3
     }
    }
   },
@@ -174,160 +174,160 @@
    "window": "phoneUpright",
    "width": 1179,
    "height": 2556,
-   "ride": "judged/la1-1-none-seed-20261202-phone-upright.json",
-   "seed": 20261202,
+   "ride": "judged/la1-1-none-seed-20261203-phone-upright.json",
+   "seed": 20261203,
    "capRow": "phone",
    "cases": {
-    "full": {
-     "step": 15524,
-     "tick": 15384,
-     "pxPerL": 96.4417,
-     "inView": 140,
-     "heldInView": 70,
-     "heldByTheRules": 0,
-     "pairs": 60
-    },
     "mark": {
-     "step": 33069,
-     "tick": 32449,
-     "pxPerL": 96.4417,
-     "inView": 102,
-     "heldInView": 51,
+     "step": 13915,
+     "tick": 13695,
+     "pxPerL": 105.2311,
+     "inView": 50,
+     "heldInView": 25,
      "heldByTheRules": 0,
-     "pairs": 44,
+     "pairs": 10,
      "under": {
-      "attack": "Shield-Wall Rally",
+      "attack": "Heavy Cleave",
       "phase": "tell",
-      "shape": "circle",
-      "livingBodiesInside": 87
+      "shape": "sector",
+      "livingBodiesInside": 36
      },
      "marks": {
-      "markPx": 15801,
-      "seenInTheFreePack": 2855,
-      "stillSeenHalfHeld": 2643,
-      "keptShare": 0.9257,
+      "markPx": 119034,
+      "seenInTheFreePack": 83231,
+      "stillSeenHalfHeld": 81246,
+      "keptShare": 0.9762,
       "inTheCut": {
-       "markPx": 6647,
-       "seenInTheFreePack": 911,
-       "stillSeenHalfHeld": 786
+       "markPx": 117486,
+       "seenInTheFreePack": 81683,
+       "stillSeenHalfHeld": 79698
       }
      }
+    },
+    "full": {
+     "step": 35179,
+     "tick": 34069,
+     "pxPerL": 96.4417,
+     "inView": 92,
+     "heldInView": 45,
+     "heldByTheRules": 0,
+     "pairs": 19
     }
    },
    "places": {
-    "palest": {
-     "step": 15524,
+    "mark": {
+     "step": 13915,
      "held": {
-      "id": 426,
+      "id": 874,
+      "part": "body-la1-boar-raider",
+      "form": "regular"
+     },
+     "free": {
+      "id": 797,
+      "part": "body-la1-boar-raider",
+      "form": "regular"
+     },
+     "apartL": 0.477,
+     "floorLuminance": 0.1994,
+     "cut": [
+      621,
+      1026,
+      1084,
+      1489
+     ],
+     "heldBody": {
+      "changedShare": 0.1772,
+      "luminanceFree": 0.1509,
+      "luminanceHeld": 0.1621,
+      "blueLessRedFree": -66.99,
+      "blueLessRedHeld": -62.86
+     },
+     "freeBodyBeside": {
+      "changedShare": 0.2637,
+      "luminanceFree": 0.1335,
+      "luminanceHeld": 0.1545,
+      "blueLessRedFree": -58.34,
+      "blueLessRedHeld": -49.66
+     },
+     "bodiesInCut": 28,
+     "heldInCut": 16
+    },
+    "palest": {
+     "step": 35179,
+     "held": {
+      "id": 4879,
       "part": "body-la1-boar-raider",
       "form": "event"
      },
      "free": {
-      "id": 427,
+      "id": 4880,
       "part": "body-la1-boar-raider",
       "form": "event"
      },
-     "apartL": 1.106,
-     "floorLuminance": 0.2515,
+     "apartL": 0.633,
+     "floorLuminance": 0.243,
      "cut": [
-      240,
-      892,
-      664,
-      1316
+      565,
+      720,
+      989,
+      1144
      ],
      "heldBody": {
-      "changedShare": 0.518,
-      "luminanceFree": 0.1681,
-      "luminanceHeld": 0.21,
-      "blueLessRedFree": -62.18,
-      "blueLessRedHeld": -42.54
+      "changedShare": 0.4745,
+      "luminanceFree": 0.1654,
+      "luminanceHeld": 0.216,
+      "blueLessRedFree": -61.69,
+      "blueLessRedHeld": -38.31
      },
      "freeBodyBeside": {
-      "changedShare": 0.1144,
-      "luminanceFree": 0.1515,
-      "luminanceHeld": 0.1614,
-      "blueLessRedFree": -68.81,
-      "blueLessRedHeld": -65.22
+      "changedShare": 0.1759,
+      "luminanceFree": 0.164,
+      "luminanceHeld": 0.1894,
+      "blueLessRedFree": -68.39,
+      "blueLessRedHeld": -58.74
      },
-     "bodiesInCut": 14,
-     "heldInCut": 7
+     "bodiesInCut": 11,
+     "heldInCut": 8
     },
     "darkest": {
-     "step": 15524,
+     "step": 35179,
      "held": {
-      "id": 332,
+      "id": 4883,
       "part": "body-la1-boar-raider",
-      "form": "regular"
+      "form": "event"
      },
      "free": {
-      "id": 368,
+      "id": 4882,
       "part": "body-la1-boar-raider",
-      "form": "regular"
+      "form": "event"
      },
-     "apartL": 0.374,
-     "floorLuminance": 0.1901,
+     "apartL": 0.753,
+     "floorLuminance": 0.2005,
      "cut": [
-      356,
-      302,
-      780,
-      726
+      708,
+      862,
+      1132,
+      1286
      ],
      "heldBody": {
-      "changedShare": 0.3638,
-      "luminanceFree": 0.082,
-      "luminanceHeld": 0.0995,
-      "blueLessRedFree": -41.18,
-      "blueLessRedHeld": -26.52
+      "changedShare": 0.2726,
+      "luminanceFree": 0.1569,
+      "luminanceHeld": 0.1766,
+      "blueLessRedFree": -68.35,
+      "blueLessRedHeld": -55.83
      },
      "freeBodyBeside": {
-      "changedShare": 0.283,
-      "luminanceFree": 0.0981,
-      "luminanceHeld": 0.1151,
-      "blueLessRedFree": -45.3,
-      "blueLessRedHeld": -34.97
+      "changedShare": 0.1408,
+      "luminanceFree": 0.1805,
+      "luminanceHeld": 0.1927,
+      "blueLessRedFree": -78.78,
+      "blueLessRedHeld": -69.57
      },
-     "bodiesInCut": 63,
-     "heldInCut": 32
-    },
-    "mark": {
-     "step": 33069,
-     "held": {
-      "id": 707,
-      "part": "body-la1-boar-raider",
-      "form": "regular"
-     },
-     "free": {
-      "id": 693,
-      "part": "body-la1-boar-raider",
-      "form": "regular"
-     },
-     "apartL": 0.362,
-     "floorLuminance": 0.2102,
-     "cut": [
-      516,
-      1638,
-      940,
-      2062
-     ],
-     "heldBody": {
-      "changedShare": 0.5107,
-      "luminanceFree": 0.0913,
-      "luminanceHeld": 0.1369,
-      "blueLessRedFree": -37.99,
-      "blueLessRedHeld": -15.96
-     },
-     "freeBodyBeside": {
-      "changedShare": 0.2785,
-      "luminanceFree": 0.0847,
-      "luminanceHeld": 0.1098,
-      "blueLessRedFree": -37.85,
-      "blueLessRedHeld": -26.93
-     },
-     "bodiesInCut": 72,
-     "heldInCut": 38
+     "bodiesInCut": 9,
+     "heldInCut": 5
     }
    }
   }
  },
- "sheet": "Dusk Knight - Ice of a Freeze, a pack of the level half frozen by the page's stand-in beside the same pack free, on the palest and the darkest floor and over a danger mark, wide and upright phone at 100 percent, main 57b00891 - 1291x3552.jpg"
+ "sheet": "Dusk Knight - Ice of a Freeze, a pack of the level half frozen by the page's stand-in beside the same pack free, on the palest and the darkest floor and over a danger mark, wide and upright phone at 100 percent, main 8a23d073 - 1408x3609.jpg"
 }

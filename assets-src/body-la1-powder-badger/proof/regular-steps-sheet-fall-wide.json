@@ -1,0 +1,322 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Powder-Badger's FALL, wide window, his Powder Ring cut short and his fall at play step by step on a stored ride, the dev page's own pixels, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 1724x2734.jpg",
+ "bytes": 1531433,
+ "sha256": "ba20a843830fcce16d760564af3d5c951d4c43bbb1b8f266c03d603ec5b97582",
+ "main": "main caf5e0f3",
+ "tree": "7c7e80778f22d23350213efd63bf9bd63aa0c221",
+ "notTheBuild": true,
+ "ride": "the fifth level of the first land, rider all, seed 0, the wide window: the stored ride replays/la1-5-all-seed-0.json",
+ "replay": {
+  "file": "replays/la1-5-all-seed-0.json",
+  "sha256": "fc1e97c2004a4e95a297f8c5738ab44b876f44850bd9b344a996254e700eaf02",
+  "steps": 41988,
+  "playedAgainEqual": true
+ },
+ "window": {
+  "name": "wide",
+  "width": 1920,
+  "height": 1080
+ },
+ "look": "enemy_la1_powder_badger",
+ "play": {
+  "nth": 8,
+  "of": 9,
+  "enemy": 1208,
+  "form": "boss",
+  "tougher": false,
+  "card": "Bo3",
+  "spans": "tell 15387 to 15428 (42), strike none, recover none",
+  "shownFrozen": [],
+  "lastLivingStep": 15428,
+  "felledShown": [
+   "bleed",
+   "burn"
+  ]
+ },
+ "pack": [
+  "common",
+  "la1",
+  "la4",
+  "la5",
+  "la7",
+  "la8"
+ ],
+ "browser": "159.0.8154.6",
+ "again": "node src/world/bodies/big/dev/regular-steps.mjs --replay replays/la1-5-all-seed-0.json --window wide --look enemy_la1_powder_badger --nth 8 --every 1 --lead 12 --tail 0 --after 212 --follow 400x340:200:250 --pack out/work/giants/capb/pack --out out/work/giants/regular-steps/ogre-trial",
+ "every": {
+  "walk": 6,
+  "tell": 7,
+  "strike": 2,
+  "recover": 4,
+  "gone": 6
+ },
+ "close": [
+  "gone",
+  4
+ ],
+ "cutPx": [
+  90,
+  90,
+  110,
+  40
+ ],
+ "rows": [
+  {
+   "state": "walk in",
+   "steps": 12,
+   "every": 6,
+   "cells": [
+    {
+     "step": 15375,
+     "sha256": "6a57ebb76ca4ddd29953712ff47220b4b7a1e2192e5d1109aff3dac0d6f9d6a4",
+     "shown": [
+      "bleed",
+      "burn"
+     ]
+    },
+    {
+     "step": 15381,
+     "sha256": "b5827b414999d82f27a9fed0b63a97596c5a67b464a325e66de3f5516bd5656e",
+     "shown": [
+      "bleed",
+      "burn"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "tell",
+   "steps": 42,
+   "every": 7,
+   "cells": [
+    {
+     "step": 15387,
+     "sha256": "d412cab2ef5652c886a580fcefafc8c24417d295c21a4c3928140cba4b0ad216",
+     "shown": [
+      "bleed",
+      "burn"
+     ]
+    },
+    {
+     "step": 15394,
+     "sha256": "fe8f64bed18aeb1be6d3374b52ff5daf9fee960efe3e34a290ded52cf437d05c",
+     "shown": [
+      "bleed",
+      "burn"
+     ]
+    },
+    {
+     "step": 15401,
+     "sha256": "40ec38549d9eb0bb327e991c7ca6e9c1f9ecca6f9f9766e090cbc3b0ed1683dd",
+     "shown": [
+      "bleed",
+      "burn"
+     ]
+    },
+    {
+     "step": 15408,
+     "sha256": "5eacdfc1bb3d3035f84e6265573b46ef46115fab399849b090b743847fcc1d87",
+     "shown": [
+      "bleed",
+      "burn"
+     ]
+    },
+    {
+     "step": 15415,
+     "sha256": "9dae861dd825aca47e033e9f4d7c593c612e5fa4f882733486711249c6aebba2",
+     "shown": [
+      "bleed",
+      "burn"
+     ]
+    },
+    {
+     "step": 15422,
+     "sha256": "e77bd1756153e7cdf7365fa03fad0c473d902e4ae3cfc2aa269425a6d4260dff",
+     "shown": [
+      "bleed",
+      "burn"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "gone",
+   "steps": 212,
+   "every": 6,
+   "cells": [
+    {
+     "step": 15429,
+     "sha256": "0b50f8429fd366794459d30e91df4014985010d68187982b45629bff46e3528e"
+    },
+    {
+     "step": 15435,
+     "sha256": "40552c6fc590ba180420a5c3fbb429ef98f39e4e5fde62cc670b2ab6e0fcba73"
+    },
+    {
+     "step": 15441,
+     "sha256": "068a3792fdbfc4067341a84294e120bed40c14167327681d4ad9e44db95aa337"
+    },
+    {
+     "step": 15447,
+     "sha256": "6cf66331c210f61d568e1b77a3ef7bf21df43a4ec96dbdb59be137ab7688af9d"
+    },
+    {
+     "step": 15453,
+     "sha256": "0d396dc5aeea1ad927d64b3fba5e346c57e602c75c2b424e41b9adb66c864129"
+    },
+    {
+     "step": 15459,
+     "sha256": "0d396dc5aeea1ad927d64b3fba5e346c57e602c75c2b424e41b9adb66c864129"
+    },
+    {
+     "step": 15465,
+     "sha256": "0d396dc5aeea1ad927d64b3fba5e346c57e602c75c2b424e41b9adb66c864129"
+    },
+    {
+     "step": 15471,
+     "sha256": "bb4dbf1e54903ba4b63d07bec7c2da8c8bef5834e966a29404714799524745e2"
+    },
+    {
+     "step": 15477,
+     "sha256": "82417394637961aca80a0e7560c50fb6a6bbbd719ea68fb36191beacd4a72122"
+    },
+    {
+     "step": 15483,
+     "sha256": "547c32f80e5e1e53939cc9effa35a11fb40995adc1dc3fe810188ee5000490d2"
+    },
+    {
+     "step": 15489,
+     "sha256": "fee68c24533e8af61aa8658d40d7886f8f8194c5cf8a5a0e2e58fc704d21e787"
+    },
+    {
+     "step": 15495,
+     "sha256": "1d1330fb5cf4e7824652ce75ec29b7c6ad36f84259f9482b8314c6d7fe5de8ff"
+    },
+    {
+     "step": 15501,
+     "sha256": "ca5919539d1c5e979d550dd6dbe26a914fca3d0e3dd4e2e89a5a9ebea37057c1"
+    },
+    {
+     "step": 15507,
+     "sha256": "ca5919539d1c5e979d550dd6dbe26a914fca3d0e3dd4e2e89a5a9ebea37057c1"
+    },
+    {
+     "step": 15513,
+     "sha256": "ca5919539d1c5e979d550dd6dbe26a914fca3d0e3dd4e2e89a5a9ebea37057c1"
+    },
+    {
+     "step": 15519,
+     "sha256": "ca5919539d1c5e979d550dd6dbe26a914fca3d0e3dd4e2e89a5a9ebea37057c1"
+    },
+    {
+     "step": 15525,
+     "sha256": "d7f69f4b6746fb337ecdb596674ed8e6bb789c8b6f8360608037c5b8231155ef"
+    },
+    {
+     "step": 15531,
+     "sha256": "d7f69f4b6746fb337ecdb596674ed8e6bb789c8b6f8360608037c5b8231155ef"
+    },
+    {
+     "step": 15537,
+     "sha256": "d7f69f4b6746fb337ecdb596674ed8e6bb789c8b6f8360608037c5b8231155ef"
+    },
+    {
+     "step": 15543,
+     "sha256": "bcd0b9682c0660e32fad15ac28e86a00da9accc3cee47010b12dd2d6ac54f6d8"
+    },
+    {
+     "step": 15549,
+     "sha256": "8b459e9936c71820a15cd416086582ea1fe1f9fa6e94e44873c088dfdd800e12"
+    },
+    {
+     "step": 15555,
+     "sha256": "e11f2f7bf5d715d4490ce5a4d07aafa48755823fef32ac3e5c8941b32afae436"
+    },
+    {
+     "step": 15561,
+     "sha256": "d5520c65bd4538e6594179bf1c4bc4642ef420f2e93d63f2bc61aa4fa2e8cd57"
+    },
+    {
+     "step": 15567,
+     "sha256": "b1329f23c3db2ec98d008d8fc08ebefcf614bc7a724a2622b1d736785d6e1646"
+    },
+    {
+     "step": 15573,
+     "sha256": "f418d49b278a062657157eed49086635f01803f790474300ff9d3e51ee4bf3de"
+    },
+    {
+     "step": 15579,
+     "sha256": "a28417f8b09484003c317573f133ae9360e69d6ee3c3c5b84f0de262a6e5e8f3"
+    },
+    {
+     "step": 15585,
+     "sha256": "1bb520a6ff2af943fff2c9ad98f3a3f88f518f52517d93ed3c746004a05ae2c9"
+    },
+    {
+     "step": 15591,
+     "sha256": "53c9ef88f3c83f42c86e0c68314ad66a5e3bebb2de44ae0161dc967307166491"
+    },
+    {
+     "step": 15597,
+     "sha256": "c8b623ffce6961a3ac16716a30ed403e096ea16ad62bfc5914f002b14a32a05a"
+    },
+    {
+     "step": 15603,
+     "sha256": "41aa8aab9de1248d89ce8cb65b408c90c9a5b4dbb7dd9f096299689ca04e45fc"
+    },
+    {
+     "step": 15609,
+     "sha256": "5a5218e07a9dc15e3979547fe94b113c2fe077cc6eeaa730e12802589f7880db"
+    },
+    {
+     "step": 15615,
+     "sha256": "9b5caea1b2716c33159b3418e8db59da845747f7c8f0fd10773db842b406be5d"
+    },
+    {
+     "step": 15621,
+     "sha256": "9432f7e96e4152076d063075e83ac92c547295eb8095fae0e3473d1b98173be8"
+    },
+    {
+     "step": 15627,
+     "sha256": "77c9da6d62eb7c3bca5fef663eada8997f0cf5d34d983eb85691a4eacff11e53"
+    },
+    {
+     "step": 15633,
+     "sha256": "55b7d2de8be00eea7a70bcd583185d2410fb361fab39ab8962d579ae926cc039"
+    },
+    {
+     "step": 15639,
+     "sha256": "49f2a65cc1af51f9b89cc54ff00bdbac8e7fa685aa09ab6ba44a3b0d7368862a"
+    }
+   ]
+  }
+ ],
+ "seen": "On these pictures at 100 and 200 percent, by the painter's eye: he is felled in the tell of his Powder Ring (15428). THE GAME'S OWN SCREENS STAND OVER THE 112 STEPS AFTER IT, ALL BUT SEVEN: 15429 to 15449 a level up choice, 15450 to 15470 a second one; 15471 to 15477 THE FIELD IN THE OPEN, he stands hunched, the knight upon him; 15478 to 15498 the field darkened, he a dim still shape; 15499 to 15519 a dark choice screen; 15520 to 15540 the field darkened under a pale card. FROM 15541 THE FIELD IS OPEN AND HIS FALL READS WHOLE: 15541 to 15568 he staggers back, his arms thrown wide, his barrel dropped beside him; 15570 to 15588 he sits slumped over the barrel; from 15590 he pales under a dark spray and is gone at 15600. His pose at 15541 is much the pose of 15477: the fall waits while the screens stand. No star and no number of a blow lies over him in the open steps. A red band lies across the field over the place from 15471 to 15622 (whose it is I did not read).",
+ "closeSteps": [
+  15541,
+  15545,
+  15549,
+  15553,
+  15557,
+  15561,
+  15565,
+  15569,
+  15573,
+  15577,
+  15581,
+  15585,
+  15589,
+  15593,
+  15597,
+  15601
+ ],
+ "goneSteps": [
+  15429,
+  15640
+ ],
+ "felledShown": [
+  "bleed",
+  "burn"
+ ],
+ "strikeIs": "HIS POWDER RING"
+}

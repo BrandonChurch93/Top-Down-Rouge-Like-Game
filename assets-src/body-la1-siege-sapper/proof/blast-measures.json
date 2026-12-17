@@ -1,0 +1,162 @@
+{
+ "part": "body-la1-siege-sapper",
+ "new": [
+  "strike-1",
+  "strike-2",
+  "strike-3",
+  "recovery-1",
+  "recovery-2",
+  "recovery-3"
+ ],
+ "others": [
+  "fx-keg/stand-1",
+  "fx-keg/puff-1",
+  "fx-keg/puff-2",
+  "fx-keg/splinter-1",
+  "body-la1-powder-badger/lob-tell-3"
+ ],
+ "windows": {
+  "wide": {
+   "pxPerL": 106.66666666666667,
+   "floorPicture": "out/work/bodies/floor-painted-wide.png",
+   "floorPictureSha256": "17d27c188dcf52ea130db6c6011ccd7fb40774048f78b8a16db5ff532d71a09c",
+   "paintPx": {
+    "windup-3": [
+     66,
+     68
+    ],
+    "strike-1": [
+     69,
+     63
+    ],
+    "strike-2": [
+     81,
+     64
+    ],
+    "strike-3": [
+     69,
+     33
+    ],
+    "recovery-1": [
+     66,
+     35
+    ],
+    "recovery-2": [
+     63,
+     66
+    ],
+    "recovery-3": [
+     62,
+     39
+    ]
+   }
+  },
+  "ipad": {
+   "pxPerL": 131.37926125559483,
+   "floorPicture": "out/work/bodies/floor-painted-ipad.png",
+   "floorPictureSha256": "3d5c70ce342f942a7c82b9848e9b7c4a48fea7726bbae05fa7ad9e22f16a03f1",
+   "paintPx": {
+    "windup-3": [
+     79,
+     82
+    ],
+    "strike-1": [
+     83,
+     77
+    ],
+    "strike-2": [
+     97,
+     76
+    ],
+    "strike-3": [
+     84,
+     37
+    ],
+    "recovery-1": [
+     79,
+     42
+    ],
+    "recovery-2": [
+     76,
+     80
+    ],
+    "recovery-3": [
+     75,
+     46
+    ]
+   }
+  },
+  "phoneUpright": {
+   "pxPerL": 128.5889229720473,
+   "floorPicture": "out/work/bodies/floor-painted-phoneUpright.png",
+   "floorPictureSha256": "3e0f0e3cc819d301ea024f46908b84dc02eac92e9f11e32dcc9b97eeace24546",
+   "paintPx": {
+    "windup-3": [
+     78,
+     81
+    ],
+    "strike-1": [
+     81,
+     75
+    ],
+    "strike-2": [
+     95,
+     74
+    ],
+    "strike-3": [
+     83,
+     36
+    ],
+    "recovery-1": [
+     78,
+     41
+    ],
+    "recovery-2": [
+     75,
+     79
+    ],
+    "recovery-3": [
+     74,
+     45
+    ]
+   }
+  },
+  "phoneSideways": {
+   "pxPerL": 128.58892297204727,
+   "floorPicture": "out/work/bodies/floor-painted-phoneSideways.png",
+   "floorPictureSha256": "685f3ccb8d06623e01ae57bcc893a68b140fc32cc11034c4c97039f110f2844e",
+   "paintPx": {
+    "windup-3": [
+     78,
+     81
+    ],
+    "strike-1": [
+     81,
+     75
+    ],
+    "strike-2": [
+     95,
+     74
+    ],
+    "strike-3": [
+     83,
+     36
+    ],
+    "recovery-1": [
+     78,
+     41
+    ],
+    "recovery-2": [
+     75,
+     79
+    ],
+    "recovery-3": [
+     74,
+     45
+    ]
+   }
+  }
+ },
+ "sheet": "assets-src/body-la1-siege-sapper/proof/Dusk Knight - Siege Sapper blast keys, take 1, at the game size on land 1's painted floor beside the keg's pieces and the Powder-Badger's keg (over 8cfbaeb2) - 1497x4099.jpg",
+ "bytes": 2080442
+}

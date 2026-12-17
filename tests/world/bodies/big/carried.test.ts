@@ -1,11 +1,12 @@
 // The Warchief's standard in his fist (src/world/bodies/big/carried.ts): through the tell and the strike of the
 // Rallying Roar the rules hold the standard at his place, and his painter lays the standard's planted keys behind
 // his body, hung by the pole on the fist his keys clench; the part's painter, laid after him, is told and
-// lays nothing, and laid before him it lays nothing by its item's own word that he holds it. A dead boss holds
-// nothing: his standard is the part's to lay from the tick he died. The fists and the grip are MEASURED on the pictures, and the pictures are read here.
+// lays nothing, and laid before him it lays nothing by its item's own word that he holds it. A boss killed with
+// it in his hands holds it through the freeze of his death, as at the blow; from the freeze's end it is the
+// part's to lay, and it falls with him. The fists and the grip are MEASURED on the pictures, and the pictures are read here.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
 import { FLAG } from '../../../../src/world/index';
 import { edgeAndShadow } from '../../../../src/world/bodies/plan';
@@ -16,7 +17,7 @@ import { FIST, GRIP_PX, SHAKE, carriedAt, carriedTopL, holdsPaintedStandard, sha
 import { LINES, bigTopL } from '../../../../src/world/bodies/big/index';
 import { bigPainter } from '../../../../src/world/bodies/big/painter';
 import { codeMotionOfBig, partKeys } from '../../../../src/world/bodies/big/plan';
-import { STANDARD_PART, plantedStandardKey, standardBody, standardKeyAt, standardPainter, strongerStandardKey } from '../../../../src/world/bodies/big/standard';
+import { STANDARD_PART, forgetStandard, plantedStandardKey, standardBody, standardKeyAt, standardPainter, strongerStandardKey } from '../../../../src/world/bodies/big/standard';
 import { partReach, partWholeTopL } from '../../../../src/world/bodies/big/top';
 import { WARCHIEF_PART, strongerKey, warchiefBody } from '../../../../src/world/bodies/big/warchief';
 import { readPng } from '../png';
@@ -74,6 +75,9 @@ function topOf(c: Call, y: number): number {
   }
   return top;
 }
+
+// the word a dead part leaves its boss lives from picture to picture (./standard.ts, leaveStandard): no test reads another's
+beforeEach(() => { forgetStandard(); });
 
 describe('the fists and the grip are the pictures\' own', () => {
   it('names a fist for every key of the Roar\'s tell and strike and for no other key, and every one is a key of his part', () => {
@@ -244,13 +248,18 @@ describe('the Warchief\'s painter lays the standard behind his body, in his fist
     expect(ofStandard(fallen)).toHaveLength(2);
   });
 
-  it('the dead hold nothing: from the tick he died he lays no standard, though a dead item still said the tell (the part lays a dead boss\'s standard)', () => {
-    const died = tellAt(3) + 1, item = telling(roar, { deadAt: died });
-    // red control: alive on that tick he holds it
-    expect(ofStandard(lay(telling(roar), died))).toHaveLength(2);
-    expect(ofStandard(lay(item, died))).toHaveLength(0);
-    expect(ofStandard(lay(item, died + clips.times.deathHitstop - 1))).toHaveLength(0);
-    expect(ofStandard(lay(item, died + clips.times.deathHitstop))).toHaveLength(0);
+  it('killed in the tell: through the freeze he holds it as on the tick he died, the same on every tick; from the freeze\'s end he lays none (the part lays it as it falls)', () => {
+    const died = tellAt(3) + 1, stop = clips.times.deathHitstop;
+    // a dead item that still says the tell as a state (a test's; no scene lays one), and one as the scene's head lays it (the word `diedIn`)
+    const said = { speed: 0, since: T0, hitAt: died };
+    for (const [item, living] of [[telling(roar, { deadAt: died }), telling(roar)], [itemOf({ ...said, deadAt: died, diedIn: 'tell', card: roar.names[2], stateSince: T0, until: T0 + roar.tell.ticks }), telling(roar, said)]] as const) {
+      // alive on that tick he holds it: the standard's key and its edge
+      const alive = ofStandard(lay(living, died));
+      expect(alive).toHaveLength(2);
+      for (let t = 0; t < stop; t++) expect(ofStandard(lay(item, died + t)), `tick ${t}`).toEqual(alive);
+      expect(ofStandard(lay(item, died + stop))).toHaveLength(0);
+      expect(ofStandard(lay(item, died + stop + 1))).toHaveLength(0);
+    }
   });
 });
 
@@ -347,58 +356,95 @@ describe('the part laid BEFORE him, as the scene lays it: one standard in every 
 });
 
 // A WARCHIEF KILLED WITH THE STANDARD IN HIS HANDS (the row O1729 of work/OWED.md: "a Warchief who dies with the
-// standard overhead"). THE DEAD ITEMS AS THE SCENE LAYS THEM (src/scenes/level/model.ts, layDead: "The word of
-// `state` is not laid: on a dead item it says 'aloft' alone"; `it.stand = d.stand`, "A part that died with its
-// boss says how it stood"): his dead item says the tick he died and his last hit and NO state and NO card, so
-// through the hitstop he shows no key that holds the standard (./big.ts: a dead moment says no state); the part's
-// dead item still says 'held'. FOUND by reading on Dec 9, 2026: by his word no fist key laid it, and by the
-// part's own word it was still "in his hands" through the hitstop, so for those ticks NO ONE drew the standard,
-// and at their end it stood beside him out of nothing and fell. The tests of before handed a dead item that
-// still said the tell, which no scene lays.
+// standard overhead"). THE DEAD ITEMS AS THE SCENE LAYS THEM (src/scenes/level/model.ts, layDead): the part's dead
+// item says the tick its boss died and the `stand` it bore last ('held'); his dead item says the tick he died,
+// his last hit and NO state, and, from the scene's head 441f48b3 on, `diedIn`, the word of state his living item
+// said last, with its card and its two ticks.
+// THE FREEZE HOLDS THE PICTURE OF THE BLOW (game-plan/ENEMIES-bosses.md l.223, "a tiny freeze"): where his dead
+// item says the word he stands through the hitstop as he stood alive on the tick he died, THE STANDARD IN HIS
+// FIST, laid by his painter; from the hitstop's end the part's painter lays it, upright where the rules held it,
+// and it falls with him. NEVER NONE AND NEVER TWO, and on a dead item that says no word too (a scene before that
+// head): there the one standard stands upright through the freeze, as before this row, laid by HIS painter with
+// the part's own item, which the part's painter leaves him (./standard.ts, leaveStandard).
+// THE ORDER: the scene lists the dead part before him (carried-death-scene.test.ts holds it), so the part's word
+// is there when he is painted. Laid with him first, he reads the word the part left in the picture before, of
+// the same death: `pictures` paints that picture before, as the game would have; the one picture such an order
+// could not answer is the first of a death, and the last test of this block says what it shows. HISTORY: found by reading on Dec 9, 2026, no one drew it through the hitstop; cured then by
+// the part standing beside him, he showing no key that holds it; this row (Dec 10, 2026) gives it to his fist.
 describe('a Warchief killed with the standard in his hands, the dead items as the scene lays them: one standard in every picture of his death', () => {
   const died = tellAt(3) + 1, stop = clips.times.deathHitstop;
-  /** His dead item: the tick he died, the hit that killed him, and no word of a state or of a card. */
+  /** His dead item of a scene that lays no word: the tick he died, the hit that killed him, and no word of a state or of a card. */
   const deadHim = (over: Record<string, unknown> = {}): WorldItem => itemOf({ speed: 0, since: T0, hitAt: died, deadAt: died, ...over });
+  /** His dead item as the scene's head lays it: the word of his last state, its card and its two ticks. */
+  const wordedHim = (over: Record<string, unknown> = {}): WorldItem => deadHim({ diedIn: 'tell', card: roar.names[2], stateSince: T0, until: T0 + roar.tell.ticks, ...over });
   /** The part's dead item: the tick its boss died and the `stand` it bore at its last living tick. */
   const deadPart = (over: Record<string, unknown> = {}): WorldItem => partItem({ deadAt: died, stand: { how: 'held', since: T0 }, ...over });
   /** Both painters on one sink, the part before him or after: what the part laid of the standard, and what he laid of it. */
-  const pictures = (first: 'part' | 'him', now: number, him: WorldItem = deadHim(), part: WorldItem = deadPart()): { part: Call[]; his: Call[] } => {
+  const pictures = (first: 'part' | 'him', now: number, him: WorldItem = deadHim(), part: WorldItem = deadPart(), before = true): { part: Call[]; his: Call[]; all: Call[] } => {
+    // the picture before, of a painting that lays him first: the part's painter alone, on a sink of its own
+    forgetStandard();
+    if (first === 'him' && before) standardPainter(standard, book)(part, sinkOf(now).sink);
     const { calls, sink } = sinkOf(now);
     const lays = { part: () => standardPainter(standard, book)(part, sink), him: () => warchiefPainter(body, standard, book)(him, sink) };
     lays[first]();
     const n = calls.length;
     lays[first === 'part' ? 'him' : 'part']();
     const [a, b] = [calls.slice(0, n), calls.slice(n)];
-    return first === 'part' ? { part: ofStandard(a), his: ofStandard(b) } : { part: ofStandard(b), his: ofStandard(a) };
+    return { ...(first === 'part' ? { part: ofStandard(a), his: ofStandard(b) } : { part: ofStandard(b), his: ofStandard(a) }), all: ofStandard(calls) };
   };
   const ORDERS = ['part', 'him'] as const;
+  const keyOfHim = (item: WorldItem, now: number): string => lay(item, now).find((c) => c.frame.startsWith(`${P}/`) && !c.frame.includes('/edge-'))!.frame.slice(P.length + 1);
 
-  it('his dead item shows no key that holds the standard through the hitstop, and he lays none', () => {
+  it.each(ORDERS)('laid with the %s first, his dead item saying the word: on every tick of the hitstop he stands as on the tick he died with the standard in his fist, and the part lays nothing', (first) => {
+    // (his living item with the hit and the speed his dead item says: the pose of the blow is the pose of that item)
+    const alive = pictures(first, died, telling(roar, { speed: 0, since: T0, hitAt: died }), partItem({ stand: { how: 'held', since: T0 } }));
+    expect(alive.his).toHaveLength(2);
+    const key = keyOfHim(telling(roar), died);
+    expect(key in FIST, key).toBe(true);
     for (let t = 0; t < stop; t++) {
-      const key = lay(deadHim(), died + t).find((c) => c.frame.startsWith(`${P}/`) && !c.frame.includes('/edge-'))!.frame.slice(P.length + 1);
-      expect(key in FIST, `tick ${t}: ${key}`).toBe(false);
-      expect(holdsPaintedStandard(key), `tick ${t}: ${key}`).toBe(false);
-      expect(ofStandard(lay(deadHim(), died + t)), `tick ${t}`).toHaveLength(0);
+      expect(keyOfHim(wordedHim(), died + t), `tick ${t}`).toBe(key);
+      const got = pictures(first, died + t, wordedHim());
+      expect(got.part, `tick ${t}`).toHaveLength(0);
+      // the picture of the blow, held: what he laid alive on the tick he died, the same on every tick of the freeze
+      expect(got.his, `tick ${t}`).toEqual(alive.his);
     }
   });
 
-  it.each(ORDERS)('laid with the %s first: on every tick of the hitstop the part lays the one standard, standing upright in the key of the tick he died', (first) => {
+  it.each(ORDERS)('laid with the %s first, his dead item saying the word: at the hitstop\'s end the part lays it, upright, and it falls with him; no picture is without it or holds two until his fall is spent', (first) => {
+    const upright = standardKeyAt(standard, died)!;
+    const after = pictures(first, died + stop, wordedHim());
+    expect(after.his).toHaveLength(0);
+    expect(after.part.map((c) => c.frame)).toEqual([`${S}/${upright}`, `${S}/edge-${upright}`]);
+    expect(after.part[0]!.numbers[4]).toBe(0);
+    expect(FIST[keyOfHim(wordedHim(), died + stop)]).toBeUndefined();
+    for (let t = 0; t < stop + standard.death.fall; t++) {
+      const got = pictures(first, died + t, wordedHim());
+      if (t >= stop) expect(got.his, `tick ${t}`).toHaveLength(0);
+      const bare = got.all.filter((c) => !c.frame.includes('/edge-'));
+      expect(bare.length, `tick ${t}`).toBeLessThanOrEqual(1);
+      if (t < stop || standard.strengthAt(t - stop) > 0) expect(bare, `tick ${t}`).toHaveLength(1);
+    }
+    expect(pictures(first, died + stop + standard.death.fall, wordedHim()).all).toHaveLength(0);
+  });
+
+  it('a dead item of his that says no word shows no key that holds the standard through the hitstop', () => {
+    for (let t = 0; t < stop; t++) {
+      const key = keyOfHim(deadHim(), died + t);
+      expect(key in FIST, `tick ${t}: ${key}`).toBe(false);
+      expect(holdsPaintedStandard(key), `tick ${t}: ${key}`).toBe(false);
+    }
+  });
+
+  it.each(ORDERS)('laid with the %s first, his dead item saying no word: on every tick of the hitstop the one standard stands upright in the key of the tick he died, and falls from there', (first) => {
     const key = standardKeyAt(standard, died)!;
-    const stood = pictures(first, died).part;
+    const stood = pictures(first, died).all;
     expect(stood.map((c) => c.frame)).toEqual([`${S}/${key}`, `${S}/edge-${key}`]);
     // upright and whole
     expect(stood[0]!.numbers[4]).toBe(0);
     expect(stood[0]!.numbers[6]).toBe(1);
-    for (let t = 0; t < stop; t++) {
-      const got = pictures(first, died + t);
-      expect(got.his, `tick ${t}`).toHaveLength(0);
-      // the picture of the tick he died, held: the same on every tick of the freeze
-      expect(got.part, `tick ${t}`).toEqual(stood);
-    }
-  });
-
-  it.each(ORDERS)('laid with the %s first: at the hitstop\'s end it falls with him from where it stood through the freeze, and no picture is without it or holds two until his fall is spent', (first) => {
-    const stood = pictures(first, died + stop - 1).part, after = pictures(first, died + stop);
+    // the picture of the tick he died, held: the same on every tick of the freeze
+    for (let t = 0; t < stop; t++) expect(pictures(first, died + t).all, `tick ${t}`).toEqual(stood);
+    const after = pictures(first, died + stop);
     expect(after.his).toHaveLength(0);
     expect(after.part.map((c) => c.frame)).toEqual(stood.map((c) => c.frame));
     // the pole's foot does not move on the tick the freeze ends
@@ -409,25 +455,63 @@ describe('a Warchief killed with the standard in his hands, the dead items as th
       expect(got.part.length, `tick ${t}`).toBeLessThanOrEqual(2);
       if (standard.strengthAt(t - stop) > 0) expect(got.part.filter((c) => !c.frame.includes('/edge-')), `tick ${t}`).toHaveLength(1);
     }
-    expect(pictures(first, died + stop + standard.death.fall).part).toHaveLength(0);
+    expect(pictures(first, died + stop + standard.death.fall).all).toHaveLength(0);
   });
 
-  it.each(ORDERS)('laid with the %s first: a dead item that still said the tell (no scene lays one) lays no second standard', (first) => {
+  it.each(ORDERS)('laid with the %s first: a dead item of his that still said the tell as a state (no scene lays one) holds it through the freeze as the word does, and no picture holds two', (first) => {
     for (const now of [died, died + stop - 1, died + stop]) {
       const got = pictures(first, now, telling(roar, { deadAt: died }));
-      expect(got.his, String(now - died)).toHaveLength(0);
-      expect(got.part.filter((c) => !c.frame.includes('/edge-')), String(now - died)).toHaveLength(1);
+      expect(got.all.filter((c) => !c.frame.includes('/edge-')), String(now - died)).toHaveLength(1);
+      expect(got.his.length > 0, String(now - died)).toBe(now < died + stop);
     }
   });
 
-  it('red controls: alive in the same tick he holds it and the part lays nothing; a part that stood planted when he died is laid as before', () => {
+  it.each(ORDERS)('laid with the %s first: a part that stood PLANTED when he died is the part\'s own to lay, whatever his item says, and no picture holds two', (first) => {
+    const planted = deadPart({ stand: { how: 'planted', since: T0 } });
+    const stood = pictures(first, died, deadHim(), planted);
+    expect(stood.part.map((c) => c.frame)).toEqual([`${S}/${standardKeyAt(standard, died)!}`, `${S}/edge-${standardKeyAt(standard, died)!}`]);
+    expect(stood.his).toHaveLength(0);
+    // (no rule writes these two together: a boss in the Roar's tell whose standard is planted)
+    for (let t = 0; t < stop + 2; t++) {
+      const got = pictures(first, died + t, wordedHim(), planted);
+      expect(got.all.filter((c) => !c.frame.includes('/edge-')), `tick ${t}`).toHaveLength(1);
+    }
+  });
+
+  it('red control: alive in the same tick he holds it and the part lays nothing', () => {
     for (const first of ORDERS) {
       const alive = pictures(first, died, telling(roar), partItem({ stand: { how: 'held', since: T0 } }));
       expect(alive.part).toHaveLength(0);
       expect(alive.his).toHaveLength(2);
-      const planted = pictures(first, died, deadHim(), deadPart({ stand: { how: 'planted', since: T0 } }));
-      expect(planted.part).toEqual(pictures(first, died).part);
     }
+  });
+
+  it('the same moment painted again and again on one sink (a paused game): every picture holds the one standard, the same', () => {
+    for (const first of ORDERS) for (const him of [deadHim(), wordedHim()]) for (const t of [0, stop - 1, stop]) {
+      forgetStandard();
+      const { calls, sink } = sinkOf(died + t), part = deadPart();
+      const lays = { part: () => standardPainter(standard, book)(part, sink), him: () => warchiefPainter(body, standard, book)(him, sink) };
+      if (first === 'him') lays.part();
+      const start = calls.length;
+      let once: Call[] | undefined;
+      for (let n = 0; n < 3; n++) {
+        const from = calls.length;
+        lays[first]();
+        lays[first === 'part' ? 'him' : 'part']();
+        const got = ofStandard(calls.slice(from));
+        expect(got.filter((c) => !c.frame.includes('/edge-')), `${first} first, tick ${t}, picture ${n}`).toHaveLength(1);
+        once ??= got;
+        expect(got).toEqual(once);
+      }
+      expect(calls.length).toBeGreaterThan(start);
+    }
+  });
+
+  it('NOT ANSWERED, and said: laid with him first, the FIRST picture of a death in which his item says no word holds no standard (the part has left him no word yet); the next holds it', () => {
+    const first = pictures('him', died, deadHim(), deadPart(), false);
+    expect(first.all).toHaveLength(0);
+    // his item saying the word, that first picture holds it too: his fist needs no word of the part
+    expect(pictures('him', died, wordedHim(), deadPart(), false).his).toHaveLength(2);
   });
 });
 

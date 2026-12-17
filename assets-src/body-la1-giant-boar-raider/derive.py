@@ -17,7 +17,7 @@ It ends by writing the mark's trail (the lead's mail of Dec 3, 1:30 AM MT): on e
 pack.json; and marks.json, each made file with that original's path and sha256.
 Not done: the plan's line on narrow gaps (no dark in ground bracketed by paint within two pixels).
 """
-import json, os
+import json, os, re
 import numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -53,6 +53,18 @@ def band(s, lo, hi):
     return np.clip(s - lo + 0.5, 0, 1) * np.clip(hi - s + 0.5, 0, 1)
 
 
+def pack_clears():
+    """The faintest alpha the pack clears from a frame before it trims it, read from the pack's own cleaner
+    (pipeline/art/lib/image.mjs, cleanAlpha: alpha at or under its `lo` comes out 0), as
+    src/world/bodies/big/dev/build.py reads it. The script stops where the cleaner is not written as it was
+    read here."""
+    text = open(os.path.join(ROOT, 'pipeline/art/lib/image.mjs')).read()
+    found = re.search(r'export function cleanAlpha\(img, lo = (\d+), hi = \d+\)', text)
+    if found is None:
+        raise SystemExit('pipeline/art/lib/image.mjs: cleanAlpha(img, lo = ..., hi = ...) is not found: what the pack clears cannot be read')
+    return int(found.group(1))
+
+
 def main():
     inside = value('edge_dark_inside_L') * PX_PER_L
     outside = (value('edge_dark_L') - value('edge_dark_inside_L')) * PX_PER_L
@@ -61,6 +73,7 @@ def main():
     ivory = value('edge_ivory_L') * PX_PER_L
     pale_share = strength()
     level = value('edge_contour_alpha_pct') / 100 * 255
+    clears = pack_clears()
     dark, pale = np.array(rgb('edge_dark_rgb'), float), np.array(rgb('edge_ivory_rgb'), float)
     for sub in ('edge', 'flash'):
         os.makedirs(os.path.join(HERE, sub), exist_ok=True)
@@ -77,7 +90,10 @@ def main():
         w = np.maximum(cd + ci, 1e-9)[..., None]
         out[..., :3] = np.round((dark * cd[..., None] + pale * ci[..., None]) / w).astype(np.uint8)
         out[..., 3] = np.round(total * 255).astype(np.uint8)
-        out[out[..., 3] == 0] = 0
+        # NO PIXEL THE PACK CLEARS IS LAID (row O3330, Dec 12, 2026; build.py's rule since Dec 6): a band whose
+        # width falls a hair past a whole pixel ends in a ring one pixel wide of a faint alpha; the pack clears
+        # it before it trims, so the file would reach a pixel farther than the sheet.
+        out[out[..., 3] <= clears] = 0
         if out[0].any() or out[-1].any() or out[:, 0].any() or out[:, -1].any():
             raise SystemExit(f'{name}: the edge touches the canvas; the canvas of keys.json is too small')
         Image.fromarray(out, 'RGBA').save(os.path.join(HERE, 'edge', name + '.png'), optimize=True)

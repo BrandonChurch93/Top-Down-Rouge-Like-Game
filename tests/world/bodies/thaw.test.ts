@@ -19,6 +19,7 @@ import { ANY, FLAG, lookFor, register, unregister } from '../../../src/world/ind
 import { PAINTED, STATUS_FORM, bodyLines, installBodies } from '../../../src/world/bodies/index';
 import { THAW_OF_DEATH, eliteClipTable, heavyClipTable, iceBlock, regularClipTable, thawTimes } from '../../../src/world/bodies/plan';
 import { GLASS, ICE, THAW, THAWED_ITEM, icedBox, layGlass, layThaw, thawMarkOf, thawStands } from '../../../src/world/bodies/ice';
+import { mixRgb } from '../../../src/world/bodies/colour';
 import { regularBody, regularPainter } from '../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../src/world/bodies/regular';
 import { BODY_TEST_LIMIT_MS } from './limit';
@@ -258,6 +259,8 @@ describe('the thaw: the ice of a hold that ends on a living body breaks and fall
       expect(p.alpha).toBeGreaterThan(0);
     });
     const half = thaw(0.5, 0, false, noIce);
+    // the shards stand at the half, every one: what is asked of each below is asked of no empty list
+    expect(half.shapes).toHaveLength(THAW.shapes);
     half.shapes.forEach((p, k) => {
       // each point is shorter than it was and thinner, and stands where it stood: none flies
       expect(p.sx).toBeLessThan(first.shapes[k]!.sx);
@@ -266,6 +269,9 @@ describe('the thaw: the ice of a hold that ends on a living body breaks and fall
     });
     // each shard: its dark line under its face
     first.shapes.forEach((p, k) => { if (k % 2 === 0) expect(p.colour).toBe(ice.darkRgb); });
+    // and its face in the tone the plan's shard names (ICE.shards: 0 the ice's colour, 1 the pale, 2 the deep, mixed of the plan's colours)
+    const TONES = [ice.rgb, mixRgb(ice.rgb, ice.lightRgb, ICE.pale), mixRgb(ice.rgb, ice.darkRgb, ICE.deep)] as const;
+    expect(first.shapes.filter((_, k) => k % 2 === 1).map((p) => p.colour)).toEqual(ICE.shards.map((s) => TONES[s[4]]));
     expect(thaw(thawTimes().breakTicks / thawTimes().ticks, 0, false, noIce).laid).toBe(0);
     const calm = thaw(0, 0, true, noIce);
     expect(calm.pics).toHaveLength(0);
@@ -280,6 +286,8 @@ describe('the thaw: the ice of a hold that ends on a living body breaks and fall
     }
     expect(thaw(thawTimes().fadeTicks / thawTimes().ticks, 0, true, noIce).laid).toBe(0);
     const later = thaw(1 / thawTimes().ticks, 0, true, noIce);
+    // the shards stand a tick on under Reduce Motion, every one: the thinning below is asked of no empty list
+    expect(later.shapes).toHaveLength(THAW.shapes);
     later.shapes.forEach((p, k) => {
       expect([p.shape, p.x, p.y, p.sx, p.sy]).toEqual([calm.shapes[k]!.shape, calm.shapes[k]!.x, calm.shapes[k]!.y, calm.shapes[k]!.sx, calm.shapes[k]!.sy]);
       expect(p.alpha).toBeLessThan(calm.shapes[k]!.alpha);

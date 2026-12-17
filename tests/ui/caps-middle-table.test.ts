@@ -15,8 +15,9 @@
 // the plan: Dec 5, 2026, 11:52 PM MT, "holds the ink within half a point of the plate's middle up and down"
 // (tests/ui/ink-middle.test.ts, the thirteen folders of a ride); Dec 7, 2026, 1:00 PM MT, "within 2 px of the middle of
 // the painted face of its container" (tests/ui/words-middle.mjs, on the built page; tests/ui/caps-on-plates.test.ts).
-// SO NOTHING OF A WORD'S PLACE IS ASSERTED HERE. The three tests below assert that the read is whole (the four windows,
-// the three kinds read in each, every class set aside named) and PRINT the figures.
+// SO NOTHING OF A WORD'S PLACE IS ASSERTED HERE. The first test below asserts that the read is whole (the four windows,
+// the three kinds read in each, no word's lines left untold, every class set aside named); the two after it PRINT the
+// figures and judge nothing: they hold no assertion.
 //
 // WHAT IS READ: every carried file of every folder of src/ui/layouts at Text 100 percent, composed in its own window.
 // A WORD OF A BUTTON, A TAB OR A CHIP (PICK 1; the plan names no rule of it): a word drawn on one line whose CONTAINER,
@@ -45,7 +46,8 @@
 // THE CONTROL (MEASURED Dec 10, 2026, 6:10 AM MT, in the working tree alone, this file changed and put back): with the
 // composer's mark `caps` and its `lift` taken off every word before it is read, every word read alone stands HIGH of its
 // own box and of its container's (the readers' fault of Dec 6), so the measure sees the fault where the cure is not.
-// No word and no number of the game is typed: the numbers below are the test's own.
+// No word and no number of the game is typed but two, each said where it stands: the first names of the three kinds of
+// part (`KINDS`) and the 2 px of the lead's mail (`SAID_PX`, counted, not asserted). The rest are the test's own.
 import { readdirSync, readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { groupOf, iconWidth, wordsRoom } from '../../src/ui/beside';
@@ -120,6 +122,8 @@ const unlaidOn = new Map<string, number>();
 const innerOn = new Map<string, number>();
 const seen = new Set<string>();
 let files = 0;
+/** The words whose lines the helper could not tell: its throw is caught in the hook and the word taken as of one line. Asked to be none. */
+const caught: string[] = [];
 
 /**
  * Where the capitals of a one-line word are drawn, up and down, in device px, by the painter's own sums: `top`, the row
@@ -201,7 +205,7 @@ beforeAll(async () => {
         const part = plate === undefined || plate.kind === 'text' ? undefined : plate.piece?.part;
         const kind = kindOf(part);
         let lines: string[];
-        try { lines = linesOf(item, el, file); } catch { lines = [item.text]; }
+        try { lines = linesOf(item, el, file); } catch { caught.push(`${folder}/${name}: "${item.text}"`); lines = [item.text]; }
         if (kind === null || plate === undefined || plate.kind === 'text' || plate.piece === undefined || part === undefined) {
           if (laidIn === null) { if (lines.length === 1) left.other += 1; continue; }
           left.inner += 1;
@@ -282,8 +286,8 @@ describe('O1721, a measure: where the capitals of a word stand on a button, a ta
     expect(textScales()).toContain(WHOLE);
     expect([...seen].sort()).toEqual([...FAMILIES].sort());
     for (const family of FAMILIES) for (const kind of KINDS) expect({ family, kind, read: read.some((r) => r.family === family && r.kind === kind) }).toEqual({ family, kind, read: true });
-    // Every word read stands in one place alone: alone on its container, or in one block.
-    expect(blocks.every((b) => b.texts.length > 1)).toBe(true);
+    // No word's lines were left untold: where the helper throws, the hook takes the word as of one line, and the table would call a word of many lines a word of one.
+    expect(caught, 'the words whose lines the helper could not tell, each taken as of one line').toEqual([]);
     expect(Object.keys(left).sort()).toEqual(Object.keys(NOT_READ).sort());
   }, TABLE_MS);
 
@@ -310,7 +314,6 @@ describe('O1721, a measure: where the capitals of a word stand on a button, a ta
     out.push(`UNSEEN, of the words the file's tree lays in a button, a tab or a chip: hidden by their state ${unseenIn.hidden}, not laid as carried ${unseenIn.unlaid} (by the part of the word's own element: ${[...unlaidOn.entries()].sort((x, y) => y[1] - x[1]).map(([on, n]) => `${on} ${n}`).join('; ') || 'none'})`);
     out.push(`INNER, by what the word stands on: ${[...innerOn.entries()].sort((a, b) => b[1] - a[1]).map(([on, n]) => `${on} ${n}`).join('; ') || 'none'}`);
     console.log(out.join('\n'));
-    expect(out.length).toBeGreaterThan(FAMILIES.length);
   }, TABLE_MS);
 
   it('THE FURTHEST WORDS, printed and not judged: by the container\'s box, and those past the mail\'s 2 px by every reading', () => {
@@ -331,6 +334,5 @@ describe('O1721, a measure: where the capitals of a word stand on a button, a ta
       `caps-middle-table, the blocks furthest off the middle of their container's box (${Math.min(SHOWN, blocks.length)} of ${blocks.length}):`,
       ...[...blocks].sort((a, b) => Math.abs(b.box) - Math.abs(a.box)).slice(0, SHOWN).map((b) => `${b.file}: ${b.texts.map((t) => `"${t}"`).join(' over ')} on ${b.part}: container's box ${px(b.box)}, lit face ${b.lit === null ? 'not told' : px(b.lit)} px`),
     ].join('\n'));
-    expect(far.length).toBeLessThanOrEqual(SHOWN);
   }, TABLE_MS);
 });

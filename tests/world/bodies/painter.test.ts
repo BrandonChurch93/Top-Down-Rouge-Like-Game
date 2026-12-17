@@ -173,15 +173,23 @@ describe('the painter of a regular painted body', () => {
     expect(elite.clips.attacks.get(own)!.windup.starts).toHaveLength(table.tellKeys);
     expect(elite.clips.attacks.get(own)!.times.tell).toBe(Math.ceil(enemyAttackNumber(own as Parameters<typeof enemyAttackNumber>[0], 'tell_s') * settingNumber('sim_step_hz') - 1e-9));
     const rim = eliteRim(), look = edgeAndShadow(), DEAD = 100, last = death.starts[death.starts.length - 1]!, tail = death.ticks - last;
-    const at = (t0: number): { key: string; golds: number[]; alpha: number; reach: number } => {
+    const at = (t0: number): { key: string; golds: number[]; darks: number[]; count: number; alpha: number; reach: number } => {
       const s = sink(DEAD + t0);
       regularPainter(elite, every)(item({ form: 'elite', deadAt: DEAD } as Partial<WorldItem>), s.sink);
       const rings = s.laid.filter((l) => l.frame.includes('/flash-'));
       const key = s.laid.find((l) => l.frame.startsWith(`${ELITE.part}/death-`))!;
       // the rim's outermost reach about the body's place (the item of this test stands at 3, 4)
       const reach = Math.max(0, ...rings.map((l) => Math.hypot(l.x - 3, l.y - 4)));
-      return { key: key.frame, golds: [...new Set(rings.slice(rings.length / 2).map((l) => l.tint))], alpha: key.alpha, reach };
+      return { key: key.frame, golds: [...new Set(rings.slice(rings.length / 2).map((l) => l.tint))], darks: [...new Set(rings.slice(0, rings.length / 2).map((l) => l.tint))], count: rings.length, alpha: key.alpha, reach };
     };
+    // THE DYING ELITE'S RIM IS THE LIVING ELITE'S, LINE FOR LINE, UNTIL THE LAST KEY: the gold is read above as the second half of the rim's
+    // shapes, so the dark line's colour and the count of the shapes were asked by no clause; here both, at the start of every key
+    const living = sink(0);
+    regularPainter(elite, every)(item({ form: 'elite' }), living.sink);
+    const worn = living.laid.filter((l) => l.frame.includes('/flash-')).length;
+    const dying = death.starts.map((start) => at(start));
+    expect(dying.map((d) => d.darks)).toEqual(dying.map(() => [rim.darkRgb]));
+    expect(dying.map((d) => d.count)).toEqual(dying.map(() => worn));
     // the four keys in turn, the rim gold and the body whole until the last key
     death.starts.forEach((start, k) => {
       const seen = at(start);
@@ -384,6 +392,9 @@ describe('the painter of a regular painted body', () => {
     const flash = sink(half);
     regularPainter(elite, book(near))(item({ form: 'elite', flags: FLAG.flash }), flash.sink);
     expect(flash.laid.slice(-2).map((l) => l.frame)).toEqual([p('flash-nohead-move-1'), p('flash-head-move-1')]);
+    // AND IT IS LAID ONCE: the last two pictures alone are asked above, so a hit laid twice was seen by no clause; a hit elite lays the
+    // shapes of its rim as at the same moment not hit, and the hit's two, one a layer
+    expect(flash.laid.filter((l) => l.frame.includes('/flash-'))).toHaveLength(rings.length + 2);
     // the last key of a tell is held and left by a cut: the head stands in it (ENEMIES-animation.md l.50, l.55)
     const card = [...elite.clips.attacks.values()][0]!;
     const hold = sink(card.times.tell - 1);

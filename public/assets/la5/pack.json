@@ -32,15 +32,27 @@
  "parts": {
   "body-la5-giant-frost-draugr": {
    "sizeL": 1.85,
-   "pxPerL": 98.534446
+   "pxPerL": 98.534446,
+   "dangerTest": {
+    "frames": 58,
+    "recoloured": 0
+   }
   },
   "body-la5-giant-glacial-ram": {
    "sizeL": 1.85,
-   "pxPerL": 98.534446
+   "pxPerL": 98.534446,
+   "dangerTest": {
+    "frames": 64,
+    "recoloured": 0
+   }
   },
   "body-la5-giant-snow-stalker": {
    "sizeL": 1.85,
-   "pxPerL": 98.534446
+   "pxPerL": 98.534446,
+   "dangerTest": {
+    "frames": 70,
+    "recoloured": 0
+   }
   }
  },
  "frames": {
@@ -2992,7 +3004,7 @@
   "assets-src/body-la5-giant-frost-draugr/keys/open-2.png": "09bcea51d67bf8d782eaeaf6fec8050e831ca8a9925f84b6ba695e03a7d79973",
   "assets-src/body-la5-giant-frost-draugr/keys/rest-1.png": "1685ecd27516fd59da94c6ab553cc95cb8bcabc1ef6c5fcd313c57f872642175",
   "assets-src/body-la5-giant-frost-draugr/keys/rest-2.png": "061cc4c6585c7ca45f7988ebf977938dcf8d906107d55b90e705c52085fb8a4e",
-  "assets-src/body-la5-giant-frost-draugr/part.json": "4603c2217fc352a63a3929c8fe6d1a515a1f893ae50762139b6c3ca5e6fb9a58",
+  "assets-src/body-la5-giant-frost-draugr/part.json": "b1ca1aa0fdbbbfc9a939ec84f3f8fbef77d360f7664c6a777cc8e2426fc06d16",
   "assets-src/body-la5-giant-glacial-ram/edge/breaker-recovery-1.png": "c59a436649f50de55a4caef915d923f69035859eae56d106151ab108eb8ae708",
   "assets-src/body-la5-giant-glacial-ram/edge/breaker-recovery-2.png": "6deec83049bb037140e502bd40dcd78f58dd19bb4b00bce2b20e34f4a042900f",
   "assets-src/body-la5-giant-glacial-ram/edge/breaker-recovery-3.png": "8eb0c10d8c5d480b5013b3d0b0197b51c7dbb36a112fd195d1ff84828b6b1fcc",
@@ -3057,7 +3069,7 @@
   "assets-src/body-la5-giant-glacial-ram/keys/ram-tell-3.png": "bfe6d0f1081fef9148a85c2ebdd6e4574682426a52a447049e10fc51cb3b9d14",
   "assets-src/body-la5-giant-glacial-ram/keys/rest-1.png": "f16193ca41cae203c02765274f0dce5788f809be764e375a628eee83b628afcd",
   "assets-src/body-la5-giant-glacial-ram/keys/rest-2.png": "bcdf4d199eb347ebec7ef44e9c0a37a5b8fee994410289dbe29aa389dddc8b57",
-  "assets-src/body-la5-giant-glacial-ram/part.json": "28eedde383418954584bbd8566ab98251748e7e0c579d2a5626326ddb9ac4b4e",
+  "assets-src/body-la5-giant-glacial-ram/part.json": "d44c00268b4bd69afe52ec7d7b17e0bbcee97c872625a6c83c49eb08cdd4ff8e",
   "assets-src/body-la5-giant-snow-stalker/edge/cutin-recovery-1.png": "19b4859e4c62327571681f5343a86d736d0c20748a288b3c1e73b26338781780",
   "assets-src/body-la5-giant-snow-stalker/edge/cutin-recovery-2.png": "cc6fbabfb267c3ca128c1c6338105909b640a7b44c9859573b2ae45ca8bf79f4",
   "assets-src/body-la5-giant-snow-stalker/edge/cutin-recovery-3.png": "0151472b3b5528608ff59110a7b5501db02c73699de70b9c2f3300e5f45104c7",
@@ -3128,7 +3140,7 @@
   "assets-src/body-la5-giant-snow-stalker/keys/pounce-travel-1.png": "5c941a461daccf6db96d6e424c9fe1a2964252402c932dd6091c8b3d0ac6e3cc",
   "assets-src/body-la5-giant-snow-stalker/keys/rest-1.png": "0ddf88409343cf8be0818d2c72bd86320dab5a3b0eda765fef4b7c9013474232",
   "assets-src/body-la5-giant-snow-stalker/keys/rest-2.png": "f4718944ac6b3d86c54d60e35e1af01ae3208374c200f2ef97d3b0966a0a2f13",
-  "assets-src/body-la5-giant-snow-stalker/part.json": "c2229e5affd47b203ad2ea48bd283cfeac33e9189da9b3ab77fbc8b92c6f818f"
+  "assets-src/body-la5-giant-snow-stalker/part.json": "880f36a774534ddc41bc24c7b310e78683d361b73c64a6f5779abcac9d06e614"
  },
  "originals": {
   "assets-src/body-la5-giant-frost-draugr/original/t1_death.png": "5c80013a15d528cd75cf5cc9fbb2b9ccc2511b30511e8f5a7ff39e61e0c38152",

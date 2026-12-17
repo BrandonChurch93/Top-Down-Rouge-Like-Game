@@ -1,0 +1,653 @@
+{
+  "what": "the haste of the Rallying Roar on a guard, a working look on a sheet, nothing built (assets-src/body-common/haste-glow-proof.py)",
+  "tree": "TREE: 5c94fbf1d3e18bdfe6f22726dada764d07716388, no uncommitted file of src/ or assets-src/",
+  "main": "main e6621f0f",
+  "seed": 20261202,
+  "sources": {
+    "src/world/bodies/dev/haste-glow-still.mjs": "3858876e4fa1699dcb6204efb1c78c8af9b713b5648860857a18688900fe1851",
+    "assets-src/body-common/haste-glow-proof.py": "958b392a3d1abd992d3e9f724e72d1c4a1325323f94fd6b851bb3ebdfe8bb9ab"
+  },
+  "floors": {
+    "file": "out/work/bodies/judge-floors/floors.json",
+    "sha256": "0f22763bfb1322c99f1f7ec3a18ea83fc461b572855260aeafd430d0087f5f8c",
+    "cuts": {
+      "wide/palest": "a1ec163a0906d2bc38b6e513e6b1e6afbf8d1302cf0062d09a110539819764ac",
+      "wide/darkest": "3c3f02378c6b0daef5692f571172c6c08d248c3ee92459c409e116d94d0a0ca5",
+      "ipad/palest": "8176122054ee5cc40e9670a81b94e8c6e00fb27db515885134129dd58ba53916",
+      "ipad/darkest": "66445e9cb06128e988a7d62d2e1f9ea5f082be4654842b83131e9ff5098b9fce",
+      "phoneUpright/palest": "60ff407904e02fc84483fc15769b0e7cfd8c0de869989964b112a926f8f47d15",
+      "phoneUpright/darkest": "744c6bdce205a2924fd633ffca756949afcec34e361a4c0736a33d2ed8e34659",
+      "phoneSideways/palest": "e656994f5fb0dde086ed3e04148d1889f3ffd500adb7cd7cec80392b8831219e",
+      "phoneSideways/darkest": "9ae985645523a5c776f24dee0176fe9b2551c336ea3e6b62e95b4e77e7d8f23b"
+    }
+  },
+  "bodies": {
+    "plain": {
+      "look": "body-la1-boar-raider",
+      "form": "helper"
+    },
+    "hasted": {
+      "look": "body-la1-boar-raider",
+      "form": "helper"
+    },
+    "elite": {
+      "look": "body-la1-boar-raider-elite",
+      "form": "elite"
+    }
+  },
+  "glow": {
+    "rgb": 15124623,
+    "goldRgb": 14263361,
+    "paleRgb": 15920093,
+    "share": 0.5,
+    "steps": 12,
+    "rounds": 4,
+    "peak": 0.75,
+    "cover": 0.2,
+    "shapesAGuard": 48,
+    "ways": {
+      "narrow": {
+        "rimWidths": 2,
+        "reachPx": 6
+      },
+      "wide": {
+        "rimWidths": 4,
+        "reachPx": 12
+      }
+    }
+  },
+  "rim": {
+    "goldPx": 2,
+    "darkPx": 1
+  },
+  "breath": {
+    "hasteS": 5,
+    "hasteTicks": 300,
+    "breathsAHaste": 3,
+    "periodTicks": 100,
+    "low": 0.5,
+    "shown": [
+      {
+        "word": "lowest",
+        "tick": 0,
+        "share": 0.5
+      },
+      {
+        "word": "middle",
+        "tick": 25,
+        "share": 0.75
+      },
+      {
+        "word": "highest",
+        "tick": 50,
+        "share": 1
+      }
+    ]
+  },
+  "danger": {
+    "under": 20.0,
+    "stroke": "CD2449",
+    "fill": "E63962"
+  },
+  "glowFromDanger": {
+    "stroke": 72.66,
+    "fill": 72.39
+  },
+  "notShown": [
+    "a hasted guard that also holds the banner's glow (game-plan/ENEMIES-bosses.md l.502: \"Other buffs (the banner's glow) are separate and both apply\")",
+    "the Gargoyle Hound and the Ogre-Knight as guards (src/sim/boss/warlord.ts l.107 to l.115): the Boar Raider alone stands here",
+    "the breath in motion: a still shows three ticks of one breath",
+    "the guard's walk: the body stands at the first frame of its walk in every still, the breath alone moves"
+  ],
+  "notBuilt": "a lever of the bodies' dev page (src/world/bodies/dev/dev.ts, outlineStill, a body's `glow`); the game's painters lay no glow, and the page is no part of the built game (vite.config.ts names no input; no file of src/ outside a dev folder reads a dev folder: tests/world/bodies/haste-glow.test.ts)",
+  "faults": [
+    "NARROW: at the breath's lowest the hasted guard is not told from the plain one at 100 percent, on either floor, in any window. At its highest it reads as a thin pale line round the fighter, a second outline, close to the crisp line that was not asked for and to a veteran's pale ring (one thing reads as another). On the pale paving it sinks toward the floor.",
+    "WIDE: told at the middle and the highest of the breath in every window, a soft haze and no line; at the lowest it is faint and on the pale paving hardly there. It lies on the floor round the body, not on the body (LR328 (3)), and at its highest it washes out the guard's own ground shadow, so that the fighter stands less firmly on the floor.",
+    "BOTH: the colour reads as cream or warm white on the grass, not as gold, and so stands near the warm white of a hit and of a veteran's ring; it is told from the elite's gold rim at once, side by side. The glow is the body's shape laid in rounds, so at 200 percent its outer line steps at the mane's spikes and the cleaver's corners (visible seam or edge); not seen at 100 percent.",
+    "BOTH: nothing moves on a sheet: whether three breaths in the haste read as a calm breath or as a flicker (flicker or pop) is not judged here. The guard is the smallest body that can be hasted; a larger guard is not shown."
+  ],
+  "windows": {
+    "wide": {
+      "width": 1920,
+      "height": 1080,
+      "pxPerL": 106.66666666666667,
+      "zoom": 0.75,
+      "soft": {
+        "rim": {
+          "profile": [
+            0.6228,
+            0.1735,
+            0.0542,
+            0.0011
+          ],
+          "steepest": 0.4494,
+          "reachPx": 4
+        },
+        "narrow": {
+          "profile": [
+            0.7576,
+            0.5948,
+            0.409,
+            0.2348,
+            0.0739,
+            0.0235
+          ],
+          "steepest": 0.1858,
+          "reachPx": 6
+        },
+        "wide": {
+          "profile": [
+            0.8659,
+            0.8015,
+            0.7346,
+            0.657,
+            0.5528,
+            0.4645,
+            0.3839,
+            0.2803,
+            0.1927,
+            0.1177,
+            0.0522,
+            0.0164
+          ],
+          "steepest": 0.1042,
+          "reachPx": 12
+        }
+      },
+      "places": {
+        "palest/narrow/lowest": {
+          "sha256": "39812ab7265646aef219ff4770a15207b419531a19cb672a1863036d154c0567",
+          "glowPx": 2176,
+          "weight": 106323,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "palest/narrow/middle": {
+          "sha256": "8068862ac540ac54e150b22f830c4840228abb6b510a8eb0e2ff84264cec10fa",
+          "glowPx": 2221,
+          "weight": 153444,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "palest/narrow/highest": {
+          "sha256": "992ca19a2637c857863b6e208137edebe1e0a3ebc483786337eec355527f9203",
+          "glowPx": 2244,
+          "weight": 197703,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "palest/wide/lowest": {
+          "sha256": "67edd87af7498647aff841cffabcf5254140d0a4fd39b52f3d581c372158e7b8",
+          "glowPx": 3676,
+          "weight": 195231,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "palest/wide/middle": {
+          "sha256": "d0e546e5ec58e29bcfcb87966390eedae818e9b50bf9063e7bd424fcf99462b1",
+          "glowPx": 3727,
+          "weight": 286088,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "palest/wide/highest": {
+          "sha256": "6ba2d724bf4102cfba8945e1c73c4807847563f76a4c211e71353f1e7e5a1063",
+          "glowPx": 3752,
+          "weight": 373831,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/narrow/lowest": {
+          "sha256": "db1e6f226a522d2fb8f8806e7fe4d05e2d36ee4ba102aa4b4875826bccf89239",
+          "glowPx": 2279,
+          "weight": 142975,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/narrow/middle": {
+          "sha256": "862341a5a06c9e3230c194f6f4810e75704fe248a78d8b6dd08e750434639742",
+          "glowPx": 2313,
+          "weight": 204711,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/narrow/highest": {
+          "sha256": "e8841af2149a3571ce9294a2fef973e313a35c9c972fe6819975e196019293e2",
+          "glowPx": 2332,
+          "weight": 261949,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/wide/lowest": {
+          "sha256": "012d7ebc9375e57ecf4e9d5539e01e168fffe244fe0a8278b1f236f0323ddca2",
+          "glowPx": 3776,
+          "weight": 255851,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/wide/middle": {
+          "sha256": "0dbc9d5f74692afc1b444c91871155497295f208de0683cd41e63fe72d23a62f",
+          "glowPx": 3824,
+          "weight": 373455,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/wide/highest": {
+          "sha256": "feb2501d623bb6e48303319f5c10ed8ded91ea34fcb123b0416daf024b2097ec",
+          "glowPx": 3846,
+          "weight": 486241,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        }
+      }
+    },
+    "ipad": {
+      "width": 2048,
+      "height": 1536,
+      "pxPerL": 131.37926125559483,
+      "zoom": 0.75,
+      "soft": {
+        "rim": {
+          "profile": [
+            0.4147,
+            0.1336,
+            0.0517,
+            0.0012
+          ],
+          "steepest": 0.281,
+          "reachPx": 4
+        },
+        "narrow": {
+          "profile": [
+            0.6987,
+            0.5269,
+            0.3363,
+            0.1738,
+            0.0553,
+            0.0213
+          ],
+          "steepest": 0.1907,
+          "reachPx": 6
+        },
+        "wide": {
+          "profile": [
+            0.8498,
+            0.7873,
+            0.7131,
+            0.6313,
+            0.5277,
+            0.4444,
+            0.3463,
+            0.2525,
+            0.1786,
+            0.0882,
+            0.0405,
+            0.0166
+          ],
+          "steepest": 0.1036,
+          "reachPx": 12
+        }
+      },
+      "places": {
+        "palest/narrow/lowest": {
+          "sha256": "bdd3e794e9a9eacf9e8e8b4387556c9c9b3e1f1c4269815eee69b4cf50ce0c1b",
+          "glowPx": 2968,
+          "weight": 149802,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "palest/narrow/middle": {
+          "sha256": "0d350a7b5fff3a5edd7edf01a9c5cfed73cca39960041d72fb4d38e7a052e188",
+          "glowPx": 3025,
+          "weight": 213694,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "palest/narrow/highest": {
+          "sha256": "f4e7b46413dad68bb2679d22aee33e0b8c52a88102ab1120c42929a84020c8f7",
+          "glowPx": 3058,
+          "weight": 272447,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "palest/wide/lowest": {
+          "sha256": "915a74387ed18cb997190a8d8f63e684d406ae95fe1ef7d12eca6202f210c36f",
+          "glowPx": 4782,
+          "weight": 264577,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "palest/wide/middle": {
+          "sha256": "3c1e6b6360e776ab75e3d5744764cb0fcdb571977e940a6c3263f84b67c93b59",
+          "glowPx": 4857,
+          "weight": 384475,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "palest/wide/highest": {
+          "sha256": "eb437f398afb15f4a842ab3fc696ded9f741dd052d27a7bdc0940fc8f33d9729",
+          "glowPx": 4901,
+          "weight": 498836,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/narrow/lowest": {
+          "sha256": "4e6aa50cee460c04ad16eb8250020ad5f5664e8c295c7371dd2e81b5e1377395",
+          "glowPx": 3026,
+          "weight": 179476,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/narrow/middle": {
+          "sha256": "0fb757fe0be54a57d4300c28bd0774f166f1ac671053657de222884eebb111df",
+          "glowPx": 3082,
+          "weight": 256067,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/narrow/highest": {
+          "sha256": "f37913e741ba139873f2d757168de067d7baf571d0a173ee26cb4664ba9f645f",
+          "glowPx": 3109,
+          "weight": 326572,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/wide/lowest": {
+          "sha256": "493ef35e40371da2a7e12898e08b63f6a2fbe3c6dbc15eac8aff8eaa5b70188e",
+          "glowPx": 4833,
+          "weight": 323464,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/wide/middle": {
+          "sha256": "34dea86e35e3272c307557a1690d25994f546ff0f4d0811d3e881b97c9986e08",
+          "glowPx": 4913,
+          "weight": 470761,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/wide/highest": {
+          "sha256": "c422415f06668db8f71eae870fe0cd7974bc885976bf42b6a3fa70c7d060df44",
+          "glowPx": 4955,
+          "weight": 611782,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        }
+      }
+    },
+    "phoneUpright": {
+      "width": 1179,
+      "height": 2556,
+      "pxPerL": 128.5889229720473,
+      "zoom": 0.75,
+      "soft": {
+        "rim": {
+          "profile": [
+            0.4614,
+            0.1365,
+            0.0572,
+            0.0023
+          ],
+          "steepest": 0.3249,
+          "reachPx": 4
+        },
+        "narrow": {
+          "profile": [
+            0.7159,
+            0.538,
+            0.347,
+            0.1864,
+            0.0565,
+            0.0233
+          ],
+          "steepest": 0.191,
+          "reachPx": 6
+        },
+        "wide": {
+          "profile": [
+            0.8571,
+            0.791,
+            0.7187,
+            0.634,
+            0.5325,
+            0.4498,
+            0.3568,
+            0.2583,
+            0.1809,
+            0.0946,
+            0.0444,
+            0.016
+          ],
+          "steepest": 0.1014,
+          "reachPx": 12
+        }
+      },
+      "places": {
+        "palest/narrow/lowest": {
+          "sha256": "100c3b76f05d44cd33117b9c5538849ad9e87761d93303e4e2d8a43c64201b41",
+          "glowPx": 2865,
+          "weight": 134476,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "palest/narrow/middle": {
+          "sha256": "8ac78ded232d936ddf1d0ea4d8f15123fd72617ffde34e681de3d85b5a5471ee",
+          "glowPx": 2920,
+          "weight": 192068,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "palest/narrow/highest": {
+          "sha256": "63cc977375c34e93c8c561b53bfb18e53238e2331f3bb588d9bc9de9cdb33341",
+          "glowPx": 2964,
+          "weight": 245645,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "palest/wide/lowest": {
+          "sha256": "8eb8cf36ede0041601d3b3031eac36172d95a0c28469350af2fd1885557f77f7",
+          "glowPx": 4633,
+          "weight": 240764,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "palest/wide/middle": {
+          "sha256": "e2ea3507cdfe02e83e740dd91136352a9dc4d798398c87a95442ad7a7e4c041a",
+          "glowPx": 4704,
+          "weight": 350657,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "palest/wide/highest": {
+          "sha256": "3cf0be35dbdca54ee69462a9251069d09761e878817de83e1a162daee75081c6",
+          "glowPx": 4752,
+          "weight": 455441,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/narrow/lowest": {
+          "sha256": "825c125d3ad707031b77e923d5582e0431cfc41642c70a7bbf951e9f837f3bb0",
+          "glowPx": 2952,
+          "weight": 171084,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/narrow/middle": {
+          "sha256": "7d7d30a7f612433226654e09f586a2a27074af8e61f4dabd29e4c006484c19e7",
+          "glowPx": 3004,
+          "weight": 243512,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/narrow/highest": {
+          "sha256": "71700053e379e7f88543383aa8f61a0d8868b0c70ee04ef872529e81f89cd220",
+          "glowPx": 3037,
+          "weight": 309976,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/wide/lowest": {
+          "sha256": "ace7b1ad84704d9853c02d0e977ab8a9ceb5a48ffed3da550fb5967faf25bd57",
+          "glowPx": 4727,
+          "weight": 306685,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/wide/middle": {
+          "sha256": "d332b05a890127571e26b8640a97844d515a916763fba48450553663c1fcffed",
+          "glowPx": 4783,
+          "weight": 445631,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/wide/highest": {
+          "sha256": "5701cbd8f2e3d2e1409413f02ee15f170c98ccaacaf48b4441b16f96a6ccf999",
+          "glowPx": 4827,
+          "weight": 578273,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        }
+      }
+    },
+    "phoneSideways": {
+      "width": 2556,
+      "height": 1179,
+      "pxPerL": 128.58892297204727,
+      "zoom": 0.75,
+      "soft": {
+        "rim": {
+          "profile": [
+            0.4614,
+            0.1365,
+            0.0572,
+            0.0023
+          ],
+          "steepest": 0.3249,
+          "reachPx": 4
+        },
+        "narrow": {
+          "profile": [
+            0.7159,
+            0.538,
+            0.347,
+            0.1864,
+            0.0565,
+            0.0233
+          ],
+          "steepest": 0.191,
+          "reachPx": 6
+        },
+        "wide": {
+          "profile": [
+            0.8571,
+            0.791,
+            0.7187,
+            0.634,
+            0.5325,
+            0.4498,
+            0.3568,
+            0.2583,
+            0.1809,
+            0.0946,
+            0.0444,
+            0.016
+          ],
+          "steepest": 0.1014,
+          "reachPx": 12
+        }
+      },
+      "places": {
+        "palest/narrow/lowest": {
+          "sha256": "d04e0b37e9a591fe4c15d24227a578526c17972cf531fe131b48b6ed12edd91a",
+          "glowPx": 2886,
+          "weight": 136428,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "palest/narrow/middle": {
+          "sha256": "18a0ac049f8d79c994093d0f4034edd14ff3d74e409e1a83c36ef99db313c0b3",
+          "glowPx": 2932,
+          "weight": 195308,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "palest/narrow/highest": {
+          "sha256": "f86fad6bfc86af5092ab4a9a2ef16bab83b84bce88eab789f740b22c0c428e7b",
+          "glowPx": 2965,
+          "weight": 250282,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "palest/wide/lowest": {
+          "sha256": "1b478cba1132a055f2e36d101b8eb8ea8252cf35f066233e2a8de824cc4cd79d",
+          "glowPx": 4648,
+          "weight": 249164,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "palest/wide/middle": {
+          "sha256": "2fc7a85515fa8d0f0a29375098c73fcb16a072e7a72c58d6dd44d84dc16e799e",
+          "glowPx": 4715,
+          "weight": 364246,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "palest/wide/highest": {
+          "sha256": "4f7010b2ac1eb97cd213a439d9cdbc81573002b9db53df1a703eec52f2238fc1",
+          "glowPx": 4756,
+          "weight": 475175,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/narrow/lowest": {
+          "sha256": "d313b5818a09d4fb1f3f9649c19e46173f03b9f9bddbadbf4c883e9e6c6516c3",
+          "glowPx": 2952,
+          "weight": 177077,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/narrow/middle": {
+          "sha256": "ef593da027aa0dcf207e961f6582b94426d87f61ca8562f462616f64ddb86701",
+          "glowPx": 3004,
+          "weight": 252685,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/narrow/highest": {
+          "sha256": "bcdc86b80e735f2ada56cfce24aaf8971ade31aa4bc2ff736f6869f1629bf0c8",
+          "glowPx": 3042,
+          "weight": 322655,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/wide/lowest": {
+          "sha256": "2555a3f5489d8bc891846e1657d9f31754cfd4831c90e668bcb7a221430f4dfc",
+          "glowPx": 4728,
+          "weight": 319604,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/wide/middle": {
+          "sha256": "814efa5d68f43c6fdfa8fb9b2d13b6f1835bcd06f8c473fd8a61155c95ce8b6d",
+          "glowPx": 4786,
+          "weight": 464875,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        },
+        "darkest/wide/highest": {
+          "sha256": "eee810d00cf31b6718f161db680950e59e147b9183b9a3b1ddf032cc17d9da45",
+          "glowPx": 4836,
+          "weight": 603936,
+          "outsideItsSide": 0,
+          "inDangerWindow": 0
+        }
+      }
+    }
+  },
+  "sheets": [
+    "Dusk Knight - WORKING PICTURE NOT APPROVED - The Rallying Roar's haste on a guard, a soft glow two ways (nothing built), part 1 of 4, wide at 100 and 200 percent, main e6621f0f - 1418x3599.jpg",
+    "Dusk Knight - WORKING PICTURE NOT APPROVED - The Rallying Roar's haste on a guard, a soft glow two ways (nothing built), part 2 of 4, iPad at 100 and 200 percent, main e6621f0f - 1682x4027.jpg",
+    "Dusk Knight - WORKING PICTURE NOT APPROVED - The Rallying Roar's haste on a guard, a soft glow two ways (nothing built), part 3 of 4, upright phone at 100 and 200 percent, main e6621f0f - 1654x3981.jpg",
+    "Dusk Knight - WORKING PICTURE NOT APPROVED - The Rallying Roar's haste on a guard, a soft glow two ways (nothing built), part 4 of 4, sideways phone at 100 and 200 percent, main e6621f0f - 1654x3981.jpg"
+  ]
+}

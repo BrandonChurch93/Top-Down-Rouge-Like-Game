@@ -9,14 +9,14 @@
 // as any other). The bag is plain JSON: a save carries it.
 import { cos, hypot, sin } from '../../../core/math';
 import { catalogue, rosterChild } from '../../../data/index';
-import { addHazard, clipsMark, enemyById, firstHit, hudOverGround, sharedStatus, solidGap, solidsOf, stopsShot, wholeOf } from '../../contract/index';
-import type { AnyShape, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
+import { addHazard, clipsMark, enemyById, firstHit, hudOverGround, markFamilyOf, sharedStatus, solidGap, solidsOf, stopsShot, wholeOf } from '../../contract/index';
+import type { AnyShape, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, NeutralMarkKind, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host, Laid as Asked } from '../frame';
 import { bearing, dist, faceRider, hasRoom, inLesson, keysOf, linked, shapeTouches } from '../hand';
 import { restSite, ruleCap, ruleInPlay } from '../landrule';
 import { births, cardsOfElite, flight, lane, rect } from './cards';
 import type { Act, Card, Clear, Lock, Look, Mark, Motion, Patch, Pool, Prop, Ridge, Spill, Whom } from './cards';
-import { eliteBand, eliteGait, eliteHas, eliteNumber, rosterGait } from './reads';
+import { eliteBand, eliteBandOnCooldown, eliteGait, eliteHas, eliteNumber, rosterGait } from './reads';
 import type { EliteBand } from './reads';
 
 /** A hazard of this hand that still runs: its id, its group, its cast and the tick it ends. */
@@ -51,12 +51,17 @@ export interface EliteBag {
   adds: number[];
   /** The guard's pose this tick; the module reads it in enemies.damage. */
   guard: GuardPose;
-  /** What was left of each cooldown when the body left (ENEMIES-bosses.md l.71). */
+  /**
+   * What was left of each cooldown when the body left (ENEMIES-bosses.md l.71); `NEVER_MADE` for a card that
+   * another waits on (`Card.after`) and that it had not made (`made`), so that such a card made and cooled,
+   * with nought left, is told from it when the body is back.
+   */
   left: number[];
   /**
    * The bodies the last rally linked, the tick it first laid their links to, and the tick of its one refresh
-   * (-1: none waits). No rule reads `rallyUntil` since the refresh lays each link to its own end (`refresh`):
-   * it is the record of the end as it was first laid, kept so that the bag's shape stands.
+   * (-1: none waits). No link reads `rallyUntil` since the refresh lays each link to its own end (`refresh`):
+   * it is the record of the end as it was first laid, and the end of a zone that stays, from which the card's
+   * cooldown counts (`playOn`, the recovery's end).
    */
   rallied: number[];
   rallyUntil: number;
@@ -957,29 +962,37 @@ function strikeBegins(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBa
 
 /**
  * The planted zone on the ground (ENEMIES-elites.md l.275: "anchoring a fixed ground aura zone (radius 3.20 L)
- * for `SolarStandardDuration` 5.00 s", "the bone-gold sun-ring settles on the floor under all danger marks";
+ * for `SolarStandardDuration` 5.00 s", "bone-gold sun-ring settles on the floor under all danger marks";
  * l.277 "bone-gold floor ring overlay"; l.278 "the 3.20 L gold circle"; the lead's ruling of Dec 5, 2026,
  * 7:54 AM MT: "a neutral aura hazard for the zones time, hurting nobody"). The ring of the tell stands through
  * the Strike (`lay`); on the tick it is off the ground the zone itself is laid as one hazard of its own: the
  * zone's circle where the staff stands, live to the zone's last tick, effect 'none', the contract's neutral
- * word 'aura' (../../contract/types.ts, NEUTRAL_MARK_KINDS) with the circle as the shape that is drawn. So on
- * no tick two rings of the card lie, and on every tick of the zone one does.
+ * word of the aura's family (../../contract/types.ts, NEUTRAL_MARK_KINDS) with the circle as the shape that is
+ * drawn. So on no tick two rings of the card lie, and on every tick of the zone one does.
+ * THE WORD (the keeper's row O1738): the zone says the word its card's own ring says ('aura.sun' for the Solar
+ * Standard), read off the card and typed nowhere here, and the ring that still lies is known by its family
+ * (the contract's `markFamilyOf`), not by a word.
+ * PICK (l.275 "bone-gold sun-ring settles on the floor"; the contract words the card's Tell, l.273, and
+ * names no line of the zone): the planted zone is the same card's aura and prints the same word. To undo:
+ * `word` below. A card that stays and whose ring names no word of the family (none today) prints the plain one.
  * It is no mark of a cast (`bag.hz` holds none of it): a freeze of the body does not hold it, as it does not
  * hold the zone (`tendZone`). It ends with the zone, and so with its body (l.275: "immediately when
  * Sun-Priestess dies"): it carries no `own.stays`, the module spends it with a body that leaves, and `unzone`
  * spends it wherever this hand ends the zone. It gates nothing: `canHurt` reads marks that hurt, `siteFree`
  * what stays, the ridge's own read skips what has the effect 'none' (`seedRidge`).
  */
+const ZONE_AURA = 'aura' satisfies NeutralMarkKind;
 function groundZone(state: State, ctx: Ctx, e: Enemy, z: Zone): void {
   if (z.hz >= 0) return;
   const card = cardsFor(state, ctx, e)[z.card];
   if (!card) return;
-  if (state.hazards.some((h) => h.owner === 'enemies' && h.ownerId === e.id && h.phase !== 'spent' && h.own['elite'] === true && h.card === card.heading && h.mark?.kind === 'aura')) return;
+  if (state.hazards.some((h) => h.owner === 'enemies' && h.ownerId === e.id && h.phase !== 'spent' && h.own['elite'] === true && h.card === card.heading && h.mark !== undefined && markFamilyOf(h.mark.kind) === ZONE_AURA)) return;
   const tick = state.clock.tick;
+  const word = card.acts.flatMap((a) => a.marks).map((m) => m.neutral).find((k) => k !== undefined && markFamilyOf(k) === ZONE_AURA) ?? ZONE_AURA;
   const h = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: 'Graze', phase: 'live', shape: { kind: 'circle', x: z.x, y: z.y, r: z.r },
     liveAt: tick, endAt: z.until, once: false, raw: 0, effect: 'none', tellAt: tick,
-    mark: { kind: 'aura', shape: { kind: 'circle', x: z.x, y: z.y, r: z.r }, from: tick },
+    mark: { kind: word, shape: { kind: 'circle', x: z.x, y: z.y, r: z.r }, from: tick },
     own: { elite: true, form: 'zone', harm: false, g: 0, flock: 0, m: { k: 'stand' }, body: e.body },
   });
   z.hz = h.id;
@@ -1009,6 +1022,12 @@ function tendZone(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag): 
     unzone(state, bag);
     return;
   }
+  // "The instant a boss or lord ... warning begins, every living elite halts, cancels any in-progress attack
+  // tell, active ground hazard, rally link or pending summon" (ENEMIES-elites.md l.19): on the tick a warning
+  // falls due a zone that is not over is tended no further (the keeper's rows O3067 and O4308): it lays no
+  // ground, says no snap, lets no body go and asks no link. What it holds is `leave`'s, at the withdrawal on
+  // the same tick; no end is told of any (`endAtWarning`). To undo: this line.
+  if (warningDue(state)) return;
   groundZone(state, ctx, e, z);
   const held = bag.rallied.map((id) => enemyById(state, id)).filter((o): o is Enemy => o !== undefined && !o.gone && linked(state, o));
   // "Links break if a regular leaves 3.20 L" (l.275): the host lets go of the bodies that stand out of the zone,
@@ -1085,9 +1104,11 @@ function snap(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, cut?: readonly En
  * "whoever laid it"): were a body left on it past its link, a link the War Banner of his land lays on that body
  * afterwards would be read as his, and his next Recovery would say a snap that cuts nothing (l.57, "active
  * Shield-Wall Rally links snap immediately"; the lead's line el52 of Dec 11, 2026, 3:50 PM MT).
- * Asked in the hand's own tick, before any body thinks, and not in his think: a held body does not think while
- * its links run on, and a Banner that thinks before him on the tick his link ends would link the body first.
- * A rally links only a body with no link, so none lays one between the end of his and this.
+ * PICK (l.57 says the links "snap immediately" and names no tick on which a link that ran out leaves his
+ * list; work/reports/elites_builder.md, ELITES 136, PICK 1): asked in the hand's own tick, before any body
+ * thinks, and not in his think: a held body does not think while its links run on, and a Banner that thinks
+ * before him on the tick his link ends would link the body first. A rally links only a body with no link, so
+ * none lays one between the end of his and this. To undo: the one line of `tick` that asks it, and `shed`.
  */
 function shed(state: State, bag: EliteBag): void {
   bag.rallied = bag.rallied.filter((id) => {
@@ -1720,6 +1741,41 @@ function ridgeRouteOpen(state: State, ctx: Ctx, h: Hazard): boolean {
 }
 
 /**
+ * True on a tick a fight's warning falls due (State.due.bossWarning, "What falls due on this tick (step 3). The
+ * loop writes it", ../../contract/types.ts): "The instant a boss or lord ... warning begins" (ENEMIES-elites.md
+ * l.19). The warning itself starts, and the director takes the elites off (`leave` below), at a later step of
+ * the same tick, after the knight has taken his hits (../../contract/steps.ts).
+ */
+function warningDue(state: State): boolean {
+  return state.due.bossWarning !== null;
+}
+
+/**
+ * "The instant a boss or lord ... warning begins, every living elite halts, cancels any in-progress attack
+ * tell, active ground hazard, rally link or pending summon, and withdraws" (ENEMIES-elites.md l.19); "An elite
+ * alive when the warning starts withdraws with an edge cue: remove any in-progress marks or effects"
+ * (ENEMIES-behaviours.md l.697). The lead's ruling on the keeper's row O3067 (Dec 11, 2026, 6:45 AM MT; his
+ * order of Dec 12, 2026, 2:23 PM MT: "on a tick where state.due.bossWarning is written the hand ends its own
+ * marks at its own tick"): no hurt comes from an elite from that instant. So every mark of a living elite is
+ * over at the hand's own step of that tick, before the knight takes his hits: a tell, a live mark, what a card
+ * left on the ground to stay (a ridge's crest is lowered with it, as in `leave`), and, the lead's WORKING PICK
+ * where the plan is silent, "a shot of an elite already in flight at that instant is removed with its mark and
+ * hurts no one". No end is told of any: it was cancelled. The links, the births that wait and the bag are
+ * `leave`'s, at the withdrawal on the same tick: they hurt nobody before it.
+ * PICK (l.19 speaks of a living elite; ENEMIES-behaviours.md l.517): what a dead elite left stands, as in
+ * `leave` (its PICK there). To undo: the read of `by` here.
+ */
+function endAtWarning(state: State, ctx: Ctx): void {
+  for (const h of state.hazards) {
+    if (h.owner !== 'enemies' || h.own['elite'] !== true || h.phase === 'spent') continue;
+    const by = enemyById(state, h.ownerId);
+    if (!by || by.gone || by.hp <= 0) continue;
+    h.phase = 'spent';
+    lowerCrest(state, ctx, h);
+  }
+}
+
+/**
  * The ridges of this hand, once a tick, before any body thinks.
  * The brackets whose tell is over: "At tell end recheck no rider or ground body overlaps and at least one
  * complete reachable route stays open through the full 2.00 s solid window. If
@@ -1805,8 +1861,6 @@ export const switches = { backOffToLeastRange: false };
 interface Keep { band: EliteBand | null; gait: Gait; idle: boolean }
 const keeps = new Map<DataId, Keep | null>();
 const GAITS: readonly Gait[] = ['Slow', 'Walk', 'Run', 'Sprint'];
-/** "Retreats along `RitualBand` 2.60 to 4.40 L when both moves are on cooldown" (l.67): the one elite whose band is his cooldown's alone. */
-const ON_COOLDOWN: readonly string[] = ['Houndmaster'];
 
 function keepOf(e: Enemy): Keep | null {
   let keep = keeps.get(e.body);
@@ -1816,7 +1870,8 @@ function keepOf(e: Enemy): Keep | null {
     if (name !== undefined) {
       const gait = GAITS.find((g) => g === eliteGait(name));
       if (!gait) throw new Error(`The roster names no gait of "${name}"`);
-      keep = { band: eliteBand(name), gait, idle: ON_COOLDOWN.includes(name) };
+      // "Retreats along `RitualBand` 2.60 to 4.40 L when both moves are on cooldown" (l.67): whose band is his cooldown's alone is the data's word.
+      keep = { band: eliteBand(name), gait, idle: eliteBandOnCooldown(name) };
     }
     keeps.set(e.body, keep);
   }
@@ -1843,6 +1898,20 @@ function leastOf(card: Card): number | null {
  * (`Card.arrives`, the Judicator's March: the lead's ruling of 7:58 PM MT the same day) is made from the
  * arrival's end: the hand asks this only where the host lets a card begin (`mayStart`), so always.
  */
+/**
+ * The hand's word in `left` for a card never made when the body left, where another card waits on its making
+ * (`Card.after`: there alone the return reads it; every other card's entry is its remainder, as it was):
+ * under nought, which no remainder is.
+ * PICK (game-plan/ENEMIES-elites.md l.19 names the cooldowns' remainders alone as preserved and is silent on
+ * how a card's making is kept; the lead's el202a (2) of Dec 13, 2026, 4:32 PM MT, row O3827: "the hands leave
+ * marks what was made, the hands return reads the mark", "The cure carries MADE alone"): the body come back
+ * is a new body with a new bag, of the old one its `left` alone (../index.ts, the contract's CARRY_WORDS), so
+ * the making is said in that list: a number as its others, the list's length as it was (the module makes
+ * the new bag by it); nought left stays the word of a card made and cooled. To undo: `Math.max(0, c - tick)`
+ * for every card in `leave`, and nought read as never made in `playOn`.
+ */
+const NEVER_MADE = -1;
+
 function made(bag: EliteBag, cards: Card[], at: number): boolean {
   return cards[at]!.arrives || (bag.cds[at] ?? 0) > 0;
 }
@@ -1936,6 +2005,10 @@ function keepBand(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, c
     end = least;
     pursues = true;
   }
+  // PICK (l.331, "retreats at Slow if rider closes inside 2.00 L", says not whether a rider AT that length is
+  // inside): he is not, `<` of `begin` below, for a band and for a least range alike. The Belly Belch's
+  // "closes inside 1.80 L" (l.185) is read the other way (./cards.ts). A place a rider stands on for no
+  // time. To undo: the sign.
   if (d >= end) bag.back = false;
   else if (d < begin) bag.back = true;
   if (bag.back) {
@@ -2038,10 +2111,11 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
   // l.71): the remainders count from the first tick the host lets the body start a card again.
   if (bag.left.length > 0) {
     if (!host.mayStart(e)) return 'free';
-    // A card never made that another waits on (`Card.after`) is still never made when he is back: "in this
-    // fight" is his whole time on the field, away and back. Every other card counts as it did.
-    const was = bag.cds;
-    bag.cds = bag.left.map((left, at) => (left === 0 && (was[at] ?? 0) === 0 && cards.some((c) => c.after === at) ? 0 : tick + left));
+    // A card never made that another waits on (`NEVER_MADE`, the hand's own word as he left, `leave`) is
+    // still never made when he is back, and one made before he left is still made, its cooldown over or
+    // not: "in this fight" is his whole time on the field, away and back. The old note of the cooldown
+    // cannot say which: the one come back is a new body, its bag new. Every other card counts as it did.
+    bag.cds = bag.left.map((left) => (left < 0 ? 0 : tick + left));
     bag.left = [];
   }
   refresh(state, ctx, e, host, bag);
@@ -2122,8 +2196,11 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       } else recover(state, ctx, e, host, bag, card, bag.until - card.chain!.rest);
     } else if (bag.st === 'recover' && tick >= bag.until) {
       // "`Cooldown` 7.50 s after zone expires" (l.272): a card whose effect stays counts its cooldown from the
-      // later of its recovery's end and the effect's end.
-      const free = Math.max(tick, bag.start + card.stays) + card.cooldown;
+      // later of its recovery's end and the effect's end. The effect's end is the tick its zone was laid to on
+      // the strike's first tick (`bag.rallyUntil`, `strikeBegins`), which no hold moves (`tendZone`: the zone is
+      // the staff's), and not the strike's first tick as a hold inside the Strike moves it (`hold`, `bag.start`):
+      // by that count a Priestess held in her Strike came free later by the hold's length (the keeper's row O2998).
+      const free = Math.max(tick, card.stays > 0 ? bag.rallyUntil : tick) + card.cooldown;
       bag.cds[bag.card] = free;
       if (bag.first >= 0) bag.cds[bag.first] = tick + cards[bag.first]!.cooldown;
       fresh = bag.card;
@@ -2279,6 +2356,30 @@ export const elites: Hand = {
   },
 
   think(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
+    // "Every living elite halts" (ENEMIES-elites.md l.19) on the tick a warning falls due (O3067): no card is
+    // begun or carried on, so nothing is laid after `tick` ended his marks, and the module does not walk him.
+    // PICK (l.19 names no tick of the halt apart from "the instant"): he stands for that one tick, his bag as it
+    // was but for the card's own clock; `leave` settles it at the withdrawal. To undo: these lines.
+    if (warningDue(state)) {
+      e.vel = { x: 0, y: 0 };
+      // "No hurt comes from an elite from that instant" (the lead's ruling on O3067): his body's touch among
+      // it. The touch is the module's rule and "a hand only takes it away" (../index.ts): it is taken away here.
+      e.contact = false;
+      const cards = cardsFor(state, ctx, e);
+      if (cards.length === 0) return 'busy';
+      const bag = bagOf(e, cards.length);
+      // The card he halts in waits this one tick, its own clock alone, so that the tick lies in his act
+      // (contract 3, E15; ../frame.ts, CardKeys: the hand writes the key's `until`); no cooldown is moved.
+      if (bag.card >= 0) {
+        bag.until += 1;
+        if (bag.st === 'strike') bag.start += 1;
+        keys(e).until = bag.until;
+      }
+      // With his marks over nothing of his may hurt: the place he held for them is given back (`givePlace`).
+      givePlace(state, e, host, bag, cards);
+      show(state, ctx, e);
+      return 'busy';
+    }
     const says = playOn(state, ctx, e, host);
     show(state, ctx, e);
     return says;
@@ -2321,7 +2422,9 @@ export const elites: Hand = {
    * (l.143 "capped at one Hit total", l.341 "Hit once maximum", l.486 "capped at one Hit maximum"): when one of a flock is gone before its end, the rest go.
    */
   tick(state: State, ctx: Ctx, host: Host): void {
-    packRidges(state, ctx);
+    // On the tick a warning falls due no ridge rises: the marks are ended first, below (O3067).
+    const warned = warningDue(state);
+    if (!warned) packRidges(state, ctx);
     // The planted zones, whether their bodies think on this tick or are held.
     for (const e of state.enemies) {
       const bag = e.ai['elite'] as unknown as EliteBag | undefined;
@@ -2330,6 +2433,12 @@ export const elites: Hand = {
       if (bag && bag.zone && !e.gone) tendZone(state, ctx, e, host, bag);
       // A held body does not think: its place is given back here when its last shot in flight is gone.
       if (bag && bag.place && !e.gone && state.clock.tick < e.stunUntil) givePlace(state, e, host, bag, cardsFor(state, ctx, e));
+    }
+    // A warning falls due on this tick: the marks of the living elites are over before anything strikes (O3067),
+    // a ridge whose tell ends on it among them: it packs no crest and says no strike. The ridges are read after.
+    if (warned) {
+      endAtWarning(state, ctx);
+      packRidges(state, ctx);
     }
     const flying = new Map<string, number>();
     const key = (h: Hazard): string => `${h.ownerId}:${String(h.own['cast'])}:${String(h.own['g'])}`;
@@ -2451,6 +2560,14 @@ export const elites: Hand = {
     if (cards.length === 0) return;
     const bag = bagOf(e, cards.length);
     const tick = state.clock.tick;
+    // PICK (the frame's `leave`, ../frame.ts, "spend its hazards and links", names no kind; ENEMIES-elites.md
+    // l.20 has "shots already loosed fly on" through a Freeze and no line names a loosed shot whose elite is
+    // killed or withdraws; ENEMIES-behaviours.md l.269, "Shooter death does not cancel a warned released
+    // glob", is said of the Toad alone): every hazard of his list goes with a body that leaves, killed or
+    // withdrawn, a shot already loosed too, as the module spends a regular's (../index.ts, `spendHazards`).
+    // For the withdrawn half ENEMIES-bosses.md l.72 goes the same way, of the field clearing in which every
+    // living elite withdraws: "Enemy shots and harmful ground marks still on screen vanish". The killed half
+    // rests on no line. To undo: pass by a `loosed` one here, and the module's own.
     for (const rec of bag.hz) {
       const h = hazardOf(state, rec.id);
       if (h) h.phase = 'spent';
@@ -2480,7 +2597,7 @@ export const elites: Hand = {
       }
     }
     // "Killing Houndmaster during Wind-up cancels all pending births" (l.77): the sites go with the attack.
-    bag.left = bag.cds.map((c) => Math.max(0, c - tick));
+    bag.left = bag.cds.map((c, at) => (c > 0 || !cards.some((x) => x.after === at) ? Math.max(0, c - tick) : NEVER_MADE));
     bag.hz = [];
     bag.later = [];
     bag.landed = [];

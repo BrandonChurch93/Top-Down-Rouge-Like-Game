@@ -1,6 +1,7 @@
 {
   "part": "body-la8-giant-brazen-eye-wheel",
   "pack": "la8",
+  "dangerTest": true,
   "size": {
     "px": 562,
     "L": 1.85,

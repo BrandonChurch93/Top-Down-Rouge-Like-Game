@@ -1,0 +1,412 @@
+{
+  "what": "a body inside a ring's zoom beside the same body in the field, the game's own stills on a sheet (assets-src/body-common/ring-zoom-proof.py)",
+  "tree": "TREE: 070967b0ee20b245effadc9eac3e91e81a73cb45, no uncommitted file of src/ or assets-src/",
+  "main": "main e6621f0f",
+  "seed": 20261202,
+  "level": "LA1.1",
+  "rider": "round",
+  "keptAlive": true,
+  "steadyS": 1,
+  "steadyTicks": 60,
+  "sources": {
+    "src/world/bodies/dev/ring-zoom-still.mjs": "b9d5f06819c9cb97236f6d6268e5be921db0f7615cbc6f5d0cf9996efba8cdf1",
+    "assets-src/body-common/ring-zoom-proof.py": "fbc27652e890a72b2ff94a90ce6590d013e980a5d880f70b871ea9c255f98405"
+  },
+  "notShown": [
+    "the zooms between: each window shows the one zoom the rules fit to this ring (src/sim/rider/index.ts, ringFit), not every zoom from 1.00 to the cap",
+    "a lord's ring, which is wider (lord_arena_radius_L)",
+    "the field at 1.00 after a ring (kit/addenda/033-a-ring-ends-the-close-view.md): the field's still is of the ride before its first fight",
+    "any other body in a ring: the still is of the first helper the fight called that stood clear in its walk; the elites and the bodies of other lands are not in this ride",
+    "motion: two ticks of one ride",
+    "the HUD: the dev page draws the world alone"
+  ],
+  "faults": [
+    "BLURRY WHERE IT SHOULD BE SHARP: inside the ring the body is drawn smaller than in the field and its face, its blade and the rim of its shield run softer; in the wide window, the smallest, the head reads as one dark shape and the tusks are not told.",
+    "ONE THING READS AS ANOTHER: on the brown earth of the ring's floor the body's leather and boots sit close to the ground's own brown; its dark line carries it, its shadow is hard to find.",
+    "ONE THING READS AS ANOTHER: in the wide window and on both phones the two bodies face opposite ways (the same frame of the walk, turned by the painter toward the knight), so the eye must turn one to hold it against the other; on the iPad alone both face one way.",
+    "THE FIELD'S CUT IS NOT THE BODY ALONE: in the wide window and the iPad the pale fan of the knight's weapon lies across the top of the field's cut, over the grass and not on the body; in the wide window a second body of the kind is cut by the left edge.",
+    "THE RING'S BODY NEVER STANDS AT THE RING'S MIDDLE: in every window the helper stilled walks a short way inside the palisade, the wall and its pale line in the cut beside it.",
+    "NOT A BODY'S, SEEN IN THE THIRD ROW: blue stones lie in ranks at the ring's upper right, what the dev page's slow round leaves where it rides its round; the HUD is not drawn.",
+    "THE ENLARGED ROW IS THE SHEET'S OWN: it is the still made larger, smooth, and shows no more than the row above it; the body is judged in the row at the window's own size."
+  ],
+  "windows": {
+    "wide": {
+      "width": 1920,
+      "height": 1080,
+      "capRow": "computer",
+      "part": "body-la1-boar-raider",
+      "drawnL": 0.55,
+      "game": {
+        "effects": 68,
+        "rider": 1,
+        "big": 29,
+        "painted": {
+          "rider": true,
+          "spark": true,
+          "trace": true
+        }
+      },
+      "field": {
+        "sha256": "98aef85a6f1b688a99b126e015f384be086a8c838b7edf079cbee66c162014ad",
+        "tick": 95,
+        "clockS": 1.5833333333333333,
+        "id": 3,
+        "look": "enemy_la1_boar_raider",
+        "form": "regular",
+        "px": 1039.5935403674048,
+        "py": 839.7186538248341,
+        "radiusPx": 21.333333333333336,
+        "pxPerL": 106.66666666666667,
+        "basePxPerL": 80,
+        "zoom": 0.75,
+        "stood": 95,
+        "key": "move-1",
+        "card": "",
+        "fight": -1,
+        "lord": -1,
+        "ring": null,
+        "base": {
+          "w": 24,
+          "h": 13.5,
+          "hudTop": 0
+        },
+        "paintedInView": 2,
+        "clear": {
+          "weaponShapes": 0,
+          "hazards": 0,
+          "hit": false,
+          "entryMarks": 0,
+          "lately": 0
+        }
+      },
+      "ring": {
+        "sha256": "f80acdc7f56ba92e19424d1d1923dc145238a2b8baa4f8b68778930aa4b7f4fa",
+        "tick": 18597,
+        "clockS": 309.95,
+        "id": 507,
+        "look": "enemy_la1_boar_raider",
+        "form": "helper",
+        "px": 592.6565339534901,
+        "py": 773.5433170739727,
+        "radiusPx": 16,
+        "pxPerL": 80,
+        "basePxPerL": 80,
+        "zoom": 1,
+        "stood": 12087,
+        "key": "move-1",
+        "card": "Giant Boar Raider",
+        "fight": 0,
+        "lord": 505,
+        "ring": {
+          "px": 960,
+          "py": 565.6,
+          "rPx": 480,
+          "r": 6
+        },
+        "base": {
+          "w": 24,
+          "h": 13.5,
+          "hudTop": 0
+        },
+        "paintedInView": 5,
+        "clear": {
+          "weaponShapes": 0,
+          "hazards": 0,
+          "hit": false,
+          "entryMarks": 0,
+          "lately": 0
+        }
+      },
+      "drawnPx": {
+        "field": 58.67,
+        "ring": 44.0
+      },
+      "ringShareOfField": 0.75
+    },
+    "ipad": {
+      "width": 2048,
+      "height": 1536,
+      "capRow": "ipad",
+      "part": "body-la1-boar-raider",
+      "drawnL": 0.55,
+      "game": {
+        "effects": 68,
+        "rider": 1,
+        "big": 29,
+        "painted": {
+          "rider": true,
+          "spark": true,
+          "trace": true
+        }
+      },
+      "field": {
+        "sha256": "f866494282053557bd5d5ff75d4665406ca01c2764293a1513f979ef53429d52",
+        "tick": 93,
+        "clockS": 1.55,
+        "id": 4,
+        "look": "enemy_la1_boar_raider",
+        "form": "regular",
+        "px": 936.5267331113341,
+        "py": 1253.1006048115414,
+        "radiusPx": 26.275852251118966,
+        "pxPerL": 131.37926125559483,
+        "basePxPerL": 98.53444594169613,
+        "zoom": 0.75,
+        "stood": 93,
+        "key": "move-3",
+        "card": "",
+        "fight": -1,
+        "lord": -1,
+        "ring": null,
+        "base": {
+          "w": 20.784609690826528,
+          "h": 15.588457268119896,
+          "hudTop": 0
+        },
+        "paintedInView": 2,
+        "clear": {
+          "weaponShapes": 0,
+          "hazards": 0,
+          "hit": false,
+          "entryMarks": 0,
+          "lately": 0
+        }
+      },
+      "ring": {
+        "sha256": "05a2efcb50ff128f8c18cbe5d1b432ac727c2daccd232cb1464b1649125a7038",
+        "tick": 18597,
+        "clockS": 309.95,
+        "id": 498,
+        "look": "enemy_la1_boar_raider",
+        "form": "helper",
+        "px": 571.5537272051902,
+        "py": 1055.6570247435175,
+        "radiusPx": 19.70688918833923,
+        "pxPerL": 98.53444594169613,
+        "basePxPerL": 98.53444594169613,
+        "zoom": 1,
+        "stood": 12211,
+        "key": "move-3",
+        "card": "Giant Boar Raider",
+        "fight": 0,
+        "lord": 496,
+        "ring": {
+          "px": 1024,
+          "py": 799.5310227013427,
+          "rPx": 591.2066756501767,
+          "r": 6
+        },
+        "base": {
+          "w": 20.784609690826528,
+          "h": 15.588457268119896,
+          "hudTop": 0
+        },
+        "paintedInView": 5,
+        "clear": {
+          "weaponShapes": 0,
+          "hazards": 0,
+          "hit": false,
+          "entryMarks": 0,
+          "lately": 0
+        }
+      },
+      "drawnPx": {
+        "field": 72.26,
+        "ring": 54.19
+      },
+      "ringShareOfField": 0.75
+    },
+    "phoneUpright": {
+      "width": 1179,
+      "height": 2556,
+      "capRow": "phone",
+      "part": "body-la1-boar-raider",
+      "drawnL": 0.55,
+      "game": {
+        "effects": 68,
+        "rider": 1,
+        "big": 29,
+        "painted": {
+          "rider": true,
+          "spark": true,
+          "trace": true
+        }
+      },
+      "field": {
+        "sha256": "ea54995d43ea134bc554ccc783c5ca70eddec3d72b3bca1845b6a9c34ef85060",
+        "tick": 110,
+        "clockS": 1.8333333333333333,
+        "id": 3,
+        "look": "enemy_la1_boar_raider",
+        "form": "regular",
+        "px": 901.9178678436334,
+        "py": 2073.4690734623905,
+        "radiusPx": 25.717784594409462,
+        "pxPerL": 128.5889229720473,
+        "basePxPerL": 96.44169222903548,
+        "zoom": 0.75,
+        "stood": 110,
+        "key": "move-3",
+        "card": "",
+        "fight": -1,
+        "lord": -1,
+        "ring": null,
+        "base": {
+          "w": 12.22500324030027,
+          "h": 26.503060459887607,
+          "hudTop": 0
+        },
+        "paintedInView": 2,
+        "clear": {
+          "weaponShapes": 0,
+          "hazards": 0,
+          "hit": false,
+          "entryMarks": 0,
+          "lately": 0
+        }
+      },
+      "ring": {
+        "sha256": "27e61150abf415323405824f21d7f070f970372fa40fb8f29a3bce89b4f8ea0b",
+        "tick": 18598,
+        "clockS": 309.96666666666664,
+        "id": 357,
+        "look": "enemy_la1_boar_raider",
+        "form": "helper",
+        "px": 234.0761792801817,
+        "py": 384.2969806424046,
+        "radiusPx": 19.2883384458071,
+        "pxPerL": 96.44169222903548,
+        "basePxPerL": 96.44169222903548,
+        "zoom": 1,
+        "stood": 11672,
+        "key": "move-3",
+        "card": "Giant Boar Raider",
+        "fight": 0,
+        "lord": 354,
+        "ring": {
+          "px": 616.0136380421783,
+          "py": 654.6540757426939,
+          "rPx": 578.6501533742129,
+          "r": 6
+        },
+        "base": {
+          "w": 12.22500324030027,
+          "h": 26.503060459887607,
+          "hudTop": 0
+        },
+        "paintedInView": 2,
+        "clear": {
+          "weaponShapes": 0,
+          "hazards": 0,
+          "hit": false,
+          "entryMarks": 0,
+          "lately": 0
+        }
+      },
+      "drawnPx": {
+        "field": 70.72,
+        "ring": 53.04
+      },
+      "ringShareOfField": 0.75
+    },
+    "phoneSideways": {
+      "width": 2556,
+      "height": 1179,
+      "capRow": "phone",
+      "part": "body-la1-boar-raider",
+      "drawnL": 0.55,
+      "game": {
+        "effects": 68,
+        "rider": 1,
+        "big": 29,
+        "painted": {
+          "rider": true,
+          "spark": true,
+          "trace": true
+        }
+      },
+      "field": {
+        "sha256": "ce112cfa73f417998e1384f3e8bddc2ca2786297c9d4e6c8ebc2873718735ca2",
+        "tick": 224,
+        "clockS": 3.7333333333333334,
+        "id": 9,
+        "look": "enemy_la1_boar_raider",
+        "form": "regular",
+        "px": 1512.0719664776614,
+        "py": 952.2178933342195,
+        "radiusPx": 25.717784594409455,
+        "pxPerL": 128.58892297204727,
+        "basePxPerL": 96.44169222903547,
+        "zoom": 0.75,
+        "stood": 224,
+        "key": "move-1",
+        "card": "",
+        "fight": -1,
+        "lord": -1,
+        "ring": null,
+        "base": {
+          "w": 26.50306045988761,
+          "h": 12.225003240300271,
+          "hudTop": 0
+        },
+        "paintedInView": 2,
+        "clear": {
+          "weaponShapes": 0,
+          "hazards": 0,
+          "hit": false,
+          "entryMarks": 0,
+          "lately": 0
+        }
+      },
+      "ring": {
+        "sha256": "1a96ac8053554185e38daa454bfdaa74f304956aa41efcf567d1817e3e776ec2",
+        "tick": 18597,
+        "clockS": 309.95,
+        "id": 363,
+        "look": "enemy_la1_boar_raider",
+        "form": "helper",
+        "px": 875.1925586235386,
+        "py": 845.58848198974,
+        "radiusPx": 17.544642857142858,
+        "pxPerL": 87.72321428571428,
+        "basePxPerL": 96.44169222903547,
+        "zoom": 1.099386211669412,
+        "stood": 527,
+        "key": "move-1",
+        "card": "Giant Boar Raider",
+        "fight": 0,
+        "lord": 361,
+        "ring": {
+          "px": 1278,
+          "py": 617.5714285714286,
+          "rPx": 526.3392857142857,
+          "r": 6
+        },
+        "base": {
+          "w": 26.50306045988761,
+          "h": 12.225003240300271,
+          "hudTop": 0
+        },
+        "paintedInView": 5,
+        "clear": {
+          "weaponShapes": 0,
+          "hazards": 0,
+          "hit": false,
+          "entryMarks": 0,
+          "lately": 0
+        }
+      },
+      "drawnPx": {
+        "field": 70.72,
+        "ring": 48.25
+      },
+      "ringShareOfField": 0.6822
+    }
+  },
+  "sheets": [
+    "Dusk Knight - WORKING PICTURE NOT APPROVED - A body inside a ring's zoom beside the same body in the field, part 1 of 4, wide at 100 and 200 percent, main e6621f0f - 1290x2954.jpg",
+    "Dusk Knight - WORKING PICTURE NOT APPROVED - A body inside a ring's zoom beside the same body in the field, part 2 of 4, iPad at 100 and 200 percent, main e6621f0f - 1586x3351.jpg",
+    "Dusk Knight - WORKING PICTURE NOT APPROVED - A body inside a ring's zoom beside the same body in the field, part 3 of 4, upright phone at 100 and 200 percent, main e6621f0f - 1554x3303.jpg",
+    "Dusk Knight - WORKING PICTURE NOT APPROVED - A body inside a ring's zoom beside the same body in the field, part 4 of 4, sideways phone at 100 and 200 percent, main e6621f0f - 1554x3197.jpg"
+  ]
+}

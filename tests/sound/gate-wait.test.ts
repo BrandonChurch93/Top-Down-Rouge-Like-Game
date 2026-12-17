@@ -214,6 +214,24 @@ describe('the rise sound waits for the gate', () => {
     }
   });
 
+  it('(D) after the lift nothing waits, asked where no window of a play could drop a rise that waited still: a cover and a lift with no rise between them make no voice', () => {
+    for (const rise of RISES) {
+      // A made budget that hands the time of the gate and no window of a play. Under the plan's budget (the case
+      // above) a rise the lift had not forgotten is fired again at a clock that has not moved and the window of a
+      // play drops it unheard: there the lift's forgetting is asked nothing.
+      const { sound, heard } = engine(timed());
+      sound.cover();
+      sound.fire(rise);
+      sound.uncover();
+      const atTheLift = heard();
+      sound.cover();
+      sound.uncover();
+      expect([atTheLift, heard()], `${rise}: at the lift, and after a later cover and lift`).toEqual([[rise], [rise]]);
+      // THE PREMISE of the line above: at this clock a rise that is asked for is a voice, as one that waited still would be.
+      expect(sound.fire(rise), `${rise}: asked for at the clock of that lift`).toBe(true);
+    }
+  });
+
   it('(E) with two covers on it waits until the last is off, whichever goes first', () => {
     for (const rise of RISES) {
       for (const [first, last] of [[COVER.fullScreen, COVER.background], [COVER.background, COVER.fullScreen]] as const) {

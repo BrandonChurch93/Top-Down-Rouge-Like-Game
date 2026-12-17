@@ -387,6 +387,8 @@ describe('the size of a WebP, read from its head', () => {
     const b = head('VP8X');
     b.writeUIntLE(W - 1, 24, 3);
     b.writeUIntLE(H - 1, 27, 3);
+    // the byte after the height's three is the first letter of the next chunk's name, and no part of the height
+    b.write('A', 30, 'latin1');
     sheetOf('canvas.webp', b);
     expect(check().faults).toEqual([]);
   });
@@ -396,6 +398,12 @@ describe('the size of a WebP, read from its head', () => {
     wrong.push(['other.webp', head('VP8Q')]);
     const noStart = head('VP8 '); noStart.writeUInt16LE(W, 26); noStart.writeUInt16LE(H, 28);
     wrong.push(['nostart.webp', noStart]);
+    // the start code is three bytes and all three are asked: one of them right, whichever, is no start
+    const START: [at: number, byte: number][] = [[23, 0x9d], [24, 0x01], [25, 0x2a]];
+    for (const [at, byte] of START) {
+      const one = head('VP8 '); one[at] = byte; one.writeUInt16LE(W, 26); one.writeUInt16LE(H, 28);
+      wrong.push([`start-${at}.webp`, one]);
+    }
     const noMark = head('VP8L'); noMark.writeUInt32LE(((W - 1) | ((H - 1) << 14)) >>> 0, 21);
     wrong.push(['nomark.webp', noMark]);
     // the lossless mark and the lossless size under another kind's name: the kind is asked, not the mark alone

@@ -36,6 +36,8 @@ const LORDS = levels.flatMap((land) => (land.lord?.name === undefined ? [] : [la
 interface Laid extends NameDrawn { file: string; shape: string; scale: number; lord: string; fullPx: number; floorPx: number }
 const laid: Laid[] = [];
 let files = 0;
+/** The carried files that name the plate's part and are passed over at the leave below: no plate in sight, or not one word on it. */
+const left: string[] = [];
 
 beforeAll(async () => {
   await ready();
@@ -46,7 +48,7 @@ beforeAll(async () => {
       if (!Object.keys(NAME_BARS).some((part) => text.includes(`"${part}"`))) continue;
       const file = JSON.parse(text) as LayoutFile;
       const found = nameOf(file);
-      if (found === null) continue;
+      if (found === null) { left.push(`${screen}/${name}`); continue; }
       const slot = Object.keys(found.word.vars ?? {});
       // The key is the name alone: a key that sets words of its own beside the name is a stronger form's, no lord's.
       if (slot.length !== 1 || words(found.word.text_key!, { [slot[0]!]: '' }) !== '') continue;
@@ -61,11 +63,11 @@ beforeAll(async () => {
   }
 }, LORDS_MS);
 
-describe('every lord\'s name stands inside its plate, in every carried file that lays the plate', () => {
+describe('every lord\'s name stands inside its plate, in every carried file that lays the plate with a key that is the name alone', () => {
   it('the data names more than one lord, and each is laid in files of every shape at every Text size, as the data writes it', () => {
     expect(new Set(LORDS).size).toBeGreaterThan(1);
     expect(files).toBeGreaterThan(0);
-    expect(laid.length).toBe(files * LORDS.length);
+    expect(left, 'a carried file names the part of the name\'s plate and lays no plate in sight with one word on it: it is passed over and no line here asks it').toEqual([]);
     expect(laid.filter((l) => l.name !== l.lord).map((l) => `${l.file}: "${l.name}" for "${l.lord}"`)).toEqual([]);
     for (const lord of new Set(LORDS)) for (const shape of Object.keys(FLOORS).sort()) for (const scale of textScales()) {
       expect([lord, shape, scale, laid.some((l) => l.shape === shape && l.scale === scale && l.lord === lord)]).toEqual([lord, shape, scale, true]);

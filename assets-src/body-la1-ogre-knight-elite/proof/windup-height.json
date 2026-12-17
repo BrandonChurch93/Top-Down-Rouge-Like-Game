@@ -1,0 +1,513 @@
+{
+ "made": "assets-src/body-la1-ogre-knight-elite/windup-height-proof.py --sheet",
+ "seed": 20261202,
+ "every": 3,
+ "zoom": 3,
+ "stages": {
+  "before": {
+   "tree": "TREE: 5773396053f9e051e5042efdf86c63613eabd29b, with 1 uncommitted file(s) of src/ or assets-src/",
+   "keys": {
+    "windup-1": {
+     "sheet": "original/e2_windup.png",
+     "sheetSha256": "f984ca1c9fab1ecb69ea4e342f2531f6eb98dd026a0cbea8e107d1e3ef4b0eff",
+     "sheetBox": [
+      465,
+      205,
+      830,
+      569
+     ],
+     "factor": 1.23377,
+     "box": [
+      318,
+      151,
+      450,
+      449
+     ],
+     "setBy": "rear heel"
+    }
+   },
+   "floors": {
+    "phoneUpright": {
+     "palest": {
+      "atPx": [
+       348,
+       0
+      ],
+      "sidePx": 349,
+      "luminance": 0.24899355126189252
+     },
+     "darkest": {
+      "atPx": [
+       609,
+       1566
+      ],
+      "sidePx": 349,
+      "luminance": 0.2061416306166437
+     }
+    },
+    "wide": {
+     "palest": {
+      "atPx": [
+       1296,
+       216
+      ],
+      "sidePx": 290,
+      "luminance": 0.25254739607208515
+     },
+     "darkest": {
+      "atPx": [
+       144,
+       0
+      ],
+      "sidePx": 290,
+      "luminance": 0.20246123331144827
+     }
+    }
+   }
+  },
+  "after": {
+   "tree": "TREE: 20814898979e664209151af23a4b0573bd3f18b4, with 13 uncommitted file(s) of src/ or assets-src/",
+   "keys": {
+    "windup-1": {
+     "sheet": "original/e2_windup.png",
+     "sheetSha256": "f984ca1c9fab1ecb69ea4e342f2531f6eb98dd026a0cbea8e107d1e3ef4b0eff",
+     "sheetBox": [
+      465,
+      205,
+      830,
+      569
+     ],
+     "factor": 1.34093,
+     "box": [
+      318,
+      112,
+      489,
+      488
+     ],
+     "setBy": "rear heel",
+     "toHeightOf": "idle-1",
+     "sheetFactor": 1.23377
+    }
+   },
+   "floors": {
+    "phoneUpright": {
+     "palest": {
+      "atPx": [
+       348,
+       0
+      ],
+      "sidePx": 349,
+      "luminance": 0.24899355126189252
+     },
+     "darkest": {
+      "atPx": [
+       609,
+       1566
+      ],
+      "sidePx": 349,
+      "luminance": 0.2061416306166437
+     }
+    },
+    "wide": {
+     "palest": {
+      "atPx": [
+       1296,
+       216
+      ],
+      "sidePx": 290,
+      "luminance": 0.25254739607208515
+     },
+     "darkest": {
+      "atPx": [
+       144,
+       0
+      ],
+      "sidePx": 290,
+      "luminance": 0.20246123331144827
+     }
+    }
+   }
+  }
+ },
+ "windows": {
+  "phoneUpright": {
+   "pxPerL": 128.5889229720473,
+   "zoom": 0.75,
+   "stills": [
+    "idle, key 1",
+    "tell 0, key 1",
+    "tell 3, key 1",
+    "tell 6, key 1",
+    "tell 9, key 1",
+    "tell 12, key 1",
+    "tell 15, key 1",
+    "tell 18, key 2"
+   ],
+   "bodyHeightPxOnTheFlatStills": {
+    "before": {
+     "idle, key 1": 186,
+     "tell 0, key 1": 172,
+     "tell 3, key 1": 173,
+     "tell 6, key 1": 173,
+     "tell 9, key 1": 175,
+     "tell 12, key 1": 176,
+     "tell 15, key 1": 176,
+     "tell 18, key 2": 182
+    },
+    "after": {
+     "idle, key 1": 186,
+     "tell 0, key 1": 186,
+     "tell 3, key 1": 187,
+     "tell 6, key 1": 187,
+     "tell 9, key 1": 187,
+     "tell 12, key 1": 187,
+     "tell 15, key 1": 187,
+     "tell 18, key 2": 182
+    }
+   },
+   "beforeAndAfterDiffer": [
+    {
+     "floor": "palest",
+     "still": "idle, key 1",
+     "cured": false,
+     "differPx": 65,
+     "byMoreThanSeenPx": 0,
+     "mostOf255": 1
+    },
+    {
+     "floor": "palest",
+     "still": "tell 0, key 1",
+     "cured": true,
+     "differPx": 27747,
+     "byMoreThanSeenPx": 22513,
+     "mostOf255": 239
+    },
+    {
+     "floor": "palest",
+     "still": "tell 3, key 1",
+     "cured": true,
+     "differPx": 27594,
+     "byMoreThanSeenPx": 22359,
+     "mostOf255": 224
+    },
+    {
+     "floor": "palest",
+     "still": "tell 6, key 1",
+     "cured": true,
+     "differPx": 27467,
+     "byMoreThanSeenPx": 22261,
+     "mostOf255": 232
+    },
+    {
+     "floor": "palest",
+     "still": "tell 9, key 1",
+     "cured": true,
+     "differPx": 27294,
+     "byMoreThanSeenPx": 22104,
+     "mostOf255": 234
+    },
+    {
+     "floor": "palest",
+     "still": "tell 12, key 1",
+     "cured": true,
+     "differPx": 27165,
+     "byMoreThanSeenPx": 21950,
+     "mostOf255": 230
+    },
+    {
+     "floor": "palest",
+     "still": "tell 15, key 1",
+     "cured": true,
+     "differPx": 27116,
+     "byMoreThanSeenPx": 21872,
+     "mostOf255": 220
+    },
+    {
+     "floor": "palest",
+     "still": "tell 18, key 2",
+     "cured": false,
+     "differPx": 143,
+     "byMoreThanSeenPx": 0,
+     "mostOf255": 1
+    },
+    {
+     "floor": "darkest",
+     "still": "idle, key 1",
+     "cured": false,
+     "differPx": 65,
+     "byMoreThanSeenPx": 0,
+     "mostOf255": 1
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 0, key 1",
+     "cured": true,
+     "differPx": 27659,
+     "byMoreThanSeenPx": 22560,
+     "mostOf255": 239
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 3, key 1",
+     "cured": true,
+     "differPx": 27509,
+     "byMoreThanSeenPx": 22399,
+     "mostOf255": 224
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 6, key 1",
+     "cured": true,
+     "differPx": 27352,
+     "byMoreThanSeenPx": 22260,
+     "mostOf255": 232
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 9, key 1",
+     "cured": true,
+     "differPx": 27210,
+     "byMoreThanSeenPx": 22133,
+     "mostOf255": 234
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 12, key 1",
+     "cured": true,
+     "differPx": 27075,
+     "byMoreThanSeenPx": 22025,
+     "mostOf255": 230
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 15, key 1",
+     "cured": true,
+     "differPx": 27030,
+     "byMoreThanSeenPx": 21965,
+     "mostOf255": 220
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 18, key 2",
+     "cured": false,
+     "differPx": 140,
+     "byMoreThanSeenPx": 0,
+     "mostOf255": 1
+    }
+   ]
+  },
+  "wide": {
+   "pxPerL": 106.66666666666667,
+   "zoom": 0.75,
+   "stills": [
+    "idle, key 1",
+    "tell 0, key 1",
+    "tell 3, key 1",
+    "tell 6, key 1",
+    "tell 9, key 1",
+    "tell 12, key 1",
+    "tell 15, key 1",
+    "tell 18, key 2"
+   ],
+   "bodyHeightPxOnTheFlatStills": {
+    "before": {
+     "idle, key 1": 156,
+     "tell 0, key 1": 144,
+     "tell 3, key 1": 145,
+     "tell 6, key 1": 145,
+     "tell 9, key 1": 146,
+     "tell 12, key 1": 147,
+     "tell 15, key 1": 148,
+     "tell 18, key 2": 153
+    },
+    "after": {
+     "idle, key 1": 156,
+     "tell 0, key 1": 156,
+     "tell 3, key 1": 157,
+     "tell 6, key 1": 156,
+     "tell 9, key 1": 157,
+     "tell 12, key 1": 156,
+     "tell 15, key 1": 157,
+     "tell 18, key 2": 153
+    }
+   },
+   "beforeAndAfterDiffer": [
+    {
+     "floor": "palest",
+     "still": "idle, key 1",
+     "cured": false,
+     "differPx": 62,
+     "byMoreThanSeenPx": 0,
+     "mostOf255": 1
+    },
+    {
+     "floor": "palest",
+     "still": "tell 0, key 1",
+     "cured": true,
+     "differPx": 19378,
+     "byMoreThanSeenPx": 15698,
+     "mostOf255": 228
+    },
+    {
+     "floor": "palest",
+     "still": "tell 3, key 1",
+     "cured": true,
+     "differPx": 19276,
+     "byMoreThanSeenPx": 15615,
+     "mostOf255": 221
+    },
+    {
+     "floor": "palest",
+     "still": "tell 6, key 1",
+     "cured": true,
+     "differPx": 19215,
+     "byMoreThanSeenPx": 15542,
+     "mostOf255": 228
+    },
+    {
+     "floor": "palest",
+     "still": "tell 9, key 1",
+     "cured": true,
+     "differPx": 19058,
+     "byMoreThanSeenPx": 15488,
+     "mostOf255": 227
+    },
+    {
+     "floor": "palest",
+     "still": "tell 12, key 1",
+     "cured": true,
+     "differPx": 18978,
+     "byMoreThanSeenPx": 15307,
+     "mostOf255": 214
+    },
+    {
+     "floor": "palest",
+     "still": "tell 15, key 1",
+     "cured": true,
+     "differPx": 18943,
+     "byMoreThanSeenPx": 15327,
+     "mostOf255": 227
+    },
+    {
+     "floor": "palest",
+     "still": "tell 18, key 2",
+     "cured": false,
+     "differPx": 87,
+     "byMoreThanSeenPx": 0,
+     "mostOf255": 1
+    },
+    {
+     "floor": "darkest",
+     "still": "idle, key 1",
+     "cured": false,
+     "differPx": 62,
+     "byMoreThanSeenPx": 0,
+     "mostOf255": 1
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 0, key 1",
+     "cured": true,
+     "differPx": 19317,
+     "byMoreThanSeenPx": 15780,
+     "mostOf255": 228
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 3, key 1",
+     "cured": true,
+     "differPx": 19225,
+     "byMoreThanSeenPx": 15706,
+     "mostOf255": 221
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 6, key 1",
+     "cured": true,
+     "differPx": 19149,
+     "byMoreThanSeenPx": 15627,
+     "mostOf255": 228
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 9, key 1",
+     "cured": true,
+     "differPx": 19004,
+     "byMoreThanSeenPx": 15533,
+     "mostOf255": 227
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 12, key 1",
+     "cured": true,
+     "differPx": 18915,
+     "byMoreThanSeenPx": 15404,
+     "mostOf255": 214
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 15, key 1",
+     "cured": true,
+     "differPx": 18889,
+     "byMoreThanSeenPx": 15400,
+     "mostOf255": 227
+    },
+    {
+     "floor": "darkest",
+     "still": "tell 18, key 2",
+     "cured": false,
+     "differPx": 89,
+     "byMoreThanSeenPx": 0,
+     "mostOf255": 1
+    }
+   ]
+  }
+ },
+ "sheet": {
+  "file": "Dusk Knight - The tougher Ogre-Knight's first wind-up key at his idle's height, before and after, main e6621f0f - 1966x3938.jpg",
+  "bytes": 2757885
+ },
+ "eye": [
+  "WHAT A FRESH EYE WOULD FAULT, by the kinds of kit/FAULTS.md (the painter's word after a look at this sheet at its full size and at the tell's stills of ticks 0 to 21, upright phone, both floors, each pixel 6 times; Dec 12, 2026, 5:10 AM MT; no measure, no number given: the comparison sets do not exist):",
+  "(1) flicker or pop: BEFORE, the body shrinks at the tell's first still and grows again where its next key begins; AFTER, the first still stands as the idle does. A step down to the next key stays (the heights MEASURED on the flat stills, on the sheet of the body whole, say by how much); whether an eye tells it at speed is not looked at.",
+  "(2) empty or unfinished area: from tick 9 to tick 15 of the tell, as the head draws back, a flat brown patch shows between the face and the shield's upper corner, BEFORE and AFTER alike, on both floors. Not of this row; it is written in the painter's record for a row of its own.",
+  "(3) visible seam or edge: none found round the head AFTER (the iron cap, the ear and the face travel as one).",
+  "NOT LOOKED AT: the iPad and the sideways phone; the strike, the recovery and the death; the flash, the frozen and the dead forms of the key; the tell at speed (no film made); the computer's window at more than its own size but for one row of three stills."
+ ],
+ "head": {
+  "cutOfTheSource": [
+   463,
+   31,
+   712,
+   363
+  ],
+  "layers": [
+   "crest/head/windup-1.png",
+   "crest/nohead/windup-1.png",
+   "baked/windup-1.png"
+  ],
+  "stills": [
+   {
+    "window": "phoneUpright",
+    "cutOfTheStill": [
+     161,
+     20,
+     245,
+     92
+    ],
+    "ticks": [
+     0,
+     3,
+     6,
+     9,
+     12,
+     15
+    ]
+   }
+  ],
+  "sheet": {
+   "file": "Dusk Knight - The tougher Ogre-Knight's first wind-up key, the head's layer, the shield's corner and the crest, before and after, enlarged, main e6621f0f - 2068x2635.jpg",
+   "bytes": 1429138
+  }
+ }
+}

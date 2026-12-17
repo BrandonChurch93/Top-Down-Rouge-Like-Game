@@ -1,0 +1,126 @@
+{
+ "note": "Made by make.py from assets-src/body-la1-ogre-knight/keys.json and own.json, never typed: the regular's own keys.json with this form's sheets and its approved figure (EN7-3). Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the sheet's first figure: on the move sheet the working look's own first figure, on the others the pose asked as a copy of it; it sets the sheet's scale (the lead, Dec 4, 2026, 8:19 AM MT: one scale for all by the first figure) and is not a key. 'rearHeel' names the sheets whose keys are set by the rear boot's heel and not by the middle of the stance: the card's wind-up, strike and recovery (game-plan/ENEMIES-behaviours.md l.171: S1 stamps forward within its stance, without moving the feet anchor).",
+ "reference": {
+  "key": "EN7-3",
+  "heightPx": 475
+ },
+ "canvas": {
+  "width": 1024,
+  "height": 640,
+  "footX": 512,
+  "footY": 600
+ },
+ "rearHeel": [
+  "t1_windup.png",
+  "t1_windupmid.png",
+  "t1_strike.png",
+  "t1_recovery.png"
+ ],
+ "sheets": {
+  "t2_move.png": [
+   "cal",
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4",
+   "move-5",
+   "move-6"
+  ],
+  "t3_idlehit.png": [
+   "cal",
+   "idle-1",
+   "idle-2",
+   "hit-1",
+   "hit-2",
+   "hit-3"
+  ],
+  "t1_arrival.png": [
+   "cal",
+   "arrival-1",
+   "arrival-2",
+   "arrival-3"
+  ],
+  "t1_windup.png": [
+   "cal",
+   "windup-1",
+   "unused",
+   "windup-3"
+  ],
+  "t1_windupmid.png": [
+   "cal",
+   "unused",
+   "windup-2",
+   "unused"
+  ],
+  "t1_strike.png": [
+   "cal",
+   "strike-1",
+   "strike-2",
+   "strike-3"
+  ],
+  "t1_recovery.png": [
+   "cal",
+   "recovery-1",
+   "recovery-2",
+   "recovery-3"
+  ],
+  "t1_death.png": [
+   "cal",
+   "death-1",
+   "death-2",
+   "death-3",
+   "death-4"
+  ]
+ },
+ "toHeightOf": {
+  "note": "A key named here is brought, after its sheet's one factor, to the height of the key it names (the lead's ruling of Dec 6, 2026, 7:09 PM and 7:19 PM MT: key 1 of the wind-up is cut to the height of the idle, no step up at the first still of the tell; by the cut, no new take). The named key stands on a sheet cut before it.",
+  "keys": {
+   "windup-1": "idle-1"
+  }
+ },
+ "size": {
+  "rule": "a sheet is cut by the regular's cut-keys.py with ONE factor: its first figure's (the regular's rule) divided by `fit`, the middle value over the sheet's keys of sqrt(painted pixels of this key / of the regular's key of the same name), both measured on the first cut (alpha over 24); a key the regular cuts to the height of another key (`toHeightOf`) is left out of that middle value and is brought, after its sheet's ONE factor, to the height the other key has here. Made by make.py, never typed.",
+  "sheets": {
+   "t2_move.png": {
+    "firstFigureFactor": 1.46605,
+    "fit": 0.99962,
+    "factor": 1.46661
+   },
+   "t3_idlehit.png": {
+    "firstFigureFactor": 1.33803,
+    "fit": 0.98505,
+    "factor": 1.35833
+   },
+   "t1_arrival.png": {
+    "firstFigureFactor": 0.98958,
+    "fit": 0.98686,
+    "factor": 1.00276
+   },
+   "t1_windup.png": {
+    "firstFigureFactor": 0.99581,
+    "fit": 0.99261,
+    "factor": 1.00322
+   },
+   "t1_windupmid.png": {
+    "firstFigureFactor": 0.96545,
+    "fit": 1.00228,
+    "factor": 0.96325
+   },
+   "t1_strike.png": {
+    "firstFigureFactor": 1.10723,
+    "fit": 0.99986,
+    "factor": 1.10738
+   },
+   "t1_recovery.png": {
+    "firstFigureFactor": 1.04167,
+    "fit": 0.99217,
+    "factor": 1.04989
+   },
+   "t1_death.png": {
+    "firstFigureFactor": 1.30854,
+    "fit": 0.98897,
+    "factor": 1.32314
+   }
+  }
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Skull-Banner Warchief, the Skull Reave, his fight read on an own ride, still by still, the dev page's own stills, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 3312x1584.jpg",
+ "bytes": 1706209,
+ "sha256": "bd44f7442816f14151215bb708384dd6f5beb020fe2088123d375466817f07c8",
+ "main": "main caf5e0f3",
+ "tree": "0148a80da9c09e08decd4584900310767c8d9af0",
+ "dirty": true,
+ "madeWith": {
+  "src/world/bodies/big/dev/dev.ts": "e7efd18cf69b83a3e73f2285d9978c720af2f6ee3f7925369ccf9a4bd0e51ed1",
+  "src/world/bodies/big/dev/fight-stills-sheet.py": "8031cc300a979501a878eeac89dcd5070f7114d1c762fdcf94368ffb16d3f1e7",
+  "src/world/bodies/big/dev/still.mjs": "6c4b93b00cc8d5d80dff3a899288b3b65f416d24bdfac059247ae49787c4ca1e"
+ },
+ "notTheBuild": true,
+ "ride": "an own ride of part-ride.mjs, the level of his fight, every weapon, the seed next after the build's (on the ride of the build's own seed the rider never comes within the Reave's reach)",
+ "replay": "out/work/giants/part/la1-6-all-seed-20261203-wide.json",
+ "replaySha256": "15430b387bd3270965ec45ed4615c41603f7f80a079165812e6ac1f22b091db8",
+ "window": "wide",
+ "pxPerL": [
+  64.92
+ ],
+ "fight": 2,
+ "pack": "out/work/giants/la6/pack",
+ "browser": "159.0.8154.6",
+ "cutPx": {
+  "left": 260,
+  "right": 140,
+  "up": 240,
+  "down": 65
+ },
+ "rows": [
+  {
+   "words": "SKULL REAVE (W3), the standard planted behind him: its tell, the blade drawn back",
+   "cells": [
+    {
+     "name": "tellW3",
+     "step": 39995,
+     "tick": 38820,
+     "word": "tell W3",
+     "pxPerL": 64.91666666666667,
+     "sha256": "49ace1c90381ca826d91951cd40934f75465853cffdc19c887405395e1a5cf66",
+     "box": [
+      1050,
+      413,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261203-wide.json --fight 2 --moment \"tell:W3:0.6\" --nth 0 --pack kept"
+    }
+   ]
+  },
+  {
+   "words": "ITS STRIKE, the blade swept across the cone, a still every second tick; and its recovery",
+   "cells": [
+    {
+     "name": "strikeW3@0",
+     "step": 40022,
+     "tick": 38847,
+     "word": "strike W3",
+     "pxPerL": 64.91666666666667,
+     "sha256": "eb0e2dcd9a047164b1d5441e95cd80fe621c0c1e6f5ce91b27e610d51e6c3f17",
+     "box": [
+      1050,
+      413,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261203-wide.json --fight 2 --moment \"strike:W3:0\" --nth 0 --pack kept --after 0"
+    },
+    {
+     "name": "strikeW3@2",
+     "step": 40024,
+     "tick": 38849,
+     "word": "strike W3",
+     "pxPerL": 64.91666666666667,
+     "sha256": "e524eaa4657ca013025572c972cd6421ca4f4508ecc304047e66998bf222556b",
+     "box": [
+      1050,
+      413,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261203-wide.json --fight 2 --moment \"strike:W3:0\" --nth 0 --pack kept --after 2"
+    },
+    {
+     "name": "strikeW3@4",
+     "step": 40026,
+     "tick": 38851,
+     "word": "strike W3",
+     "pxPerL": 64.91666666666667,
+     "sha256": "bf6f3b775c324c96a64bb5ac0d6bf2c7f95c1ce16039d731b1e64982bd6204e7",
+     "box": [
+      1050,
+      413,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261203-wide.json --fight 2 --moment \"strike:W3:0\" --nth 0 --pack kept --after 4"
+    },
+    {
+     "name": "strikeW3@6",
+     "step": 40028,
+     "tick": 38853,
+     "word": "strike W3",
+     "pxPerL": 64.91666666666667,
+     "sha256": "e1c8fe5d972bd37393de347e5e97b81829df42e29f5751a052f8e77a04ed9e6d",
+     "box": [
+      1050,
+      413,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261203-wide.json --fight 2 --moment \"strike:W3:0\" --nth 0 --pack kept --after 6"
+    },
+    {
+     "name": "strikeW3@8",
+     "step": 40030,
+     "tick": 38855,
+     "word": "strike W3",
+     "pxPerL": 64.91666666666667,
+     "sha256": "dc7fbf8fb01786ebf8770f1511180a5d3a0379daa06c1f76eece5564af4b9f14",
+     "box": [
+      1050,
+      413,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261203-wide.json --fight 2 --moment \"strike:W3:0\" --nth 0 --pack kept --after 8"
+    },
+    {
+     "name": "strikeW3@10",
+     "step": 40032,
+     "tick": 38857,
+     "word": "strike W3",
+     "pxPerL": 64.91666666666667,
+     "sha256": "1240f6f854f42f35600ace33998b75b4b4b2af61ca27a90dd45c3819df451aa7",
+     "box": [
+      1050,
+      413,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261203-wide.json --fight 2 --moment \"strike:W3:0\" --nth 0 --pack kept --after 10"
+    },
+    {
+     "name": "strikeW3@12",
+     "step": 40034,
+     "tick": 38859,
+     "word": "recovery W3",
+     "pxPerL": 64.91666666666667,
+     "sha256": "951824283b66ccebce3ec22c07141746da78dc72692224c2c3774b01afb2dd15",
+     "box": [
+      1050,
+      413,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261203-wide.json --fight 2 --moment \"strike:W3:0\" --nth 0 --pack kept --after 12"
+    },
+    {
+     "name": "recW3",
+     "step": 40048,
+     "tick": 38873,
+     "word": "recovery W3",
+     "pxPerL": 64.91666666666667,
+     "sha256": "5acc7dbcb79561a8e2dc996689ce4b959aadf8873737f05a1cc63ba0cf83ffc6",
+     "box": [
+      1050,
+      413,
+      400,
+      305
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261203-wide.json --fight 2 --moment \"recovery:W3:0.3\" --nth 0 --pack kept"
+    }
+   ]
+  }
+ ],
+ "close": [
+  "tellW3",
+  "strikeW3@0",
+  "strikeW3@4",
+  "recW3"
+ ],
+ "seen": "one standard in every cell, planted behind him; he turns to the rider, draws the blade back, sweeps it across and comes back to his guard. No fault of the painted body seen."
+}

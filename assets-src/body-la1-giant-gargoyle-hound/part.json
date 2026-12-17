@@ -1,6 +1,7 @@
 {
   "part": "body-la1-giant-gargoyle-hound",
   "pack": "la1",
+  "dangerTest": true,
   "size": {
     "px": 665,
     "L": 1.85,

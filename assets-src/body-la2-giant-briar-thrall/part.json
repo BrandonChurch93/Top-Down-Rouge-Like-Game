@@ -1,6 +1,7 @@
 {
   "part": "body-la2-giant-briar-thrall",
   "pack": "la2",
+  "dangerTest": true,
   "size": {
     "px": 531,
     "L": 1.85,

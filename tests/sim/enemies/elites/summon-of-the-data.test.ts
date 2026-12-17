@@ -13,10 +13,15 @@
 //     Alpha Dire Wolf's Pack Snarl, l.119, once typed a list of bodies there: the data gives it now, and
 //     ./names-of-the-data.test.ts holds it);
 //  4. the file that read the class and the gait from a card's words (./words.ts) is gone, and the cards'
-//     file asks no card's words.
+//     file asks no card's words;
+//  5. NO FILE OF THE HAND (the keeper's row O3649: until then the cards' file alone was read under a title
+//     that said every file): every file of src/sim/enemies/elites/ is read from the disk; none names
+//     ./words; the data's cards with their words (`enemyCards`, and the names that begin as it does) are
+//     named in ONE file, ./way.ts, whose one read of a card's words is the FX code of a lane (its PICK), and
+//     that file names no child, no summon and no gait.
 // No rule of play moves: a player sees the same children, of the same class, at the same gait.
 // Not about the view of the field. No number and no word of the game is typed here.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { eliteSummon, views } from '../../../../src/data/index';
 import { eliteCards } from '../../../../src/sim/enemies/elites/index';
@@ -32,6 +37,14 @@ const summons = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz).filter(
 const source = (name: string): URL => new URL(`../../../../src/sim/enemies/elites/${name}`, import.meta.url);
 const CARDS_FILE = 'cards.ts';
 const WORDS_FILE = 'words.ts';
+/** The one file of the hand that reads a card's words: the FX code of a lane (src/sim/enemies/elites/way.ts, its PICK). */
+const WAY_FILE = 'way.ts';
+/** How the data's names that give a card's words, or a measure by its place in them, begin (src/data: enemyCards, enemyCardNumber, enemyCardMeasures). */
+const CARD_WORDS = 'enemyCard';
+/** The import of the file that is gone, as an import writes it, in its quotes (a comment that says it is gone names it without them: ./reads.ts). */
+const WORDS_IMPORT = '\'./words\'';
+/** What a file that reads a card's words may not name: what a summoning card raises. Lower case. */
+const OF_A_CHILD = ['child', 'summon', 'gait'] as const;
 
 describe('what a summoning card of an elite raises is the data\'s word', () => {
   it('the hand\'s summoning cards are the cards of the data\'s view, one for one', { timeout: READS_FILES_MS }, () => {
@@ -67,5 +80,14 @@ describe('what a summoning card of an elite raises is the data\'s word', () => {
     expect(existsSync(source(WORDS_FILE)), `src/sim/enemies/elites/${WORDS_FILE} stands`).toBe(false);
     const text = readFileSync(source(CARDS_FILE), 'utf8');
     for (const word of ['enemyCards', '.raw', './words']) expect(text.includes(word), `the file of the cards holds ${word}`).toBe(false);
+    // Every file of the hand, read from the disk (row O3649).
+    const files = readdirSync(source('')).filter((name) => name.endsWith('.ts')).sort();
+    expect(files).toContain(CARDS_FILE);
+    expect(files).toContain(WAY_FILE);
+    const texts = new Map(files.map((name) => [name, readFileSync(source(name), 'utf8')]));
+    expect(files.filter((name) => texts.get(name)!.includes(WORDS_IMPORT)), `the files of the hand that name ${WORDS_IMPORT}`).toEqual([]);
+    expect(files.filter((name) => texts.get(name)!.includes(CARD_WORDS)), `the files of the hand that name the data's cards with their words (${CARD_WORDS}...)`).toEqual([WAY_FILE]);
+    const way = texts.get(WAY_FILE)!.toLowerCase();
+    expect(OF_A_CHILD.filter((word) => way.includes(word)), `what ${WAY_FILE} names of a child`).toEqual([]);
   });
 });

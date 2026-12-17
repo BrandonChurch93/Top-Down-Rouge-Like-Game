@@ -1,9 +1,17 @@
 // Coven Mire-Witch (game-plan/ENEMIES-elites.md l.196): one test a card. It reads, it lays its tell, it hurts where
 // the plan says, it ends. The bed and the proof are ./bed.ts; every place below is made of the card's own
 // numbers, read by their keys.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { half, prove } from './bed';
 import { ringPrintsAura, summonPrintsSpots } from './looks';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 describe('Coven Mire-Witch (ENEMIES-elites.md l.196)', () => {
   it('Drowned Toll: a neutral aura and a circle a child, then the births and the link', () => {
@@ -28,8 +36,8 @@ describe('Coven Mire-Witch (ENEMIES-elites.md l.196)', () => {
   it('Drowned Toll: the circles of its tell print the contract\'s neutral mark `spot`, one a child told, and no other mark does (l.207, l.21; R71)', () => {
     summonPrintsSpots('Drowned Toll, Coven Mire-Witch');
   });
-  it('Drowned Toll: the ring about her raft prints the contract\'s neutral mark `aura`, the ring as it lies, from the tell\'s first tick to its last, stands locked through the Strike, and no circle of a child does (l.207; R71; the lead, 6:15 AM)', () => {
-    const { t, ring } = ringPrintsAura('Drowned Toll, Coven Mire-Witch');
+  it('Drowned Toll: the ring about her raft prints the contract\'s neutral mark `aura.toll`, the ring as it lies, from the tell\'s first tick to its last, stands locked through the Strike, and no circle of a child does (l.207; R71; the lead, 6:15 AM)', () => {
+    const { t, ring } = ringPrintsAura('Drowned Toll, Coven Mire-Witch', 'aura.toll');
     for (const h of t.marks) if (h !== ring) expect(h.mark?.kind).not.toBe(ring.mark!.kind);
   });
   it('Mire Grasp: two remote disks ahead of the rider, one after the other', () => {

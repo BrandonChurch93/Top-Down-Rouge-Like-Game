@@ -1,6 +1,6 @@
 // THE SKULL-BANNER WARCHIEF KILLED WITH THE STANDARD IN HIS HANDS, key by key (the row O1729 of work/OWED.md;
-// ../standard.ts, standardInHand; ../carried.ts, layCarried): what the game's two painters lay, his and his
-// standard's, from the last tick he lives to the end of his fall, the two alone on the strips' flat ground.
+// ../standard.ts, standardFrozen; ../carried.ts, layCarried, THE FREEZE): what the game's two painters lay, his
+// and his standard's, from the last tick he lives to the end of his fall, the two alone on the strips' flat ground.
 //   node src/world/bodies/big/dev/carried-death.mjs --card "<name>" --facts out/work/giants/part/FACTS-part.json
 //   --card "<name>"   the card that holds the standard, by the name the page's moments say it (`<name>, tell 1`);
 //                     without it the names are printed
@@ -8,12 +8,15 @@
 //                     rules' view in its first row of the fight (what that window draws a L while he fights)
 //   --zoom 2          each pixel that many times (2 where none is given)
 //   --out out/work/giants/carried-death   another folder under out/ for what it writes
+//   --bare            his dead item as a scene before the head 441f48b3 lays it: no word of his last state
+//                     (without it: `diedIn`, the card and the state's two ticks, as that head's layDead lays them)
 // A ROW A KEY of the card's tell and strike that is painted with the standard in his fist (../carried.ts, FIST).
 // Its cells: (1) alive in that key, the part's item saying 'held'; (2) the tick he dies, the hit told on it
 // (his item carries the flash); (3) the last tick of the hitstop, no flash; then each key of his fall at the
 // middle of its time and the fade at its middle (the page's own moments of his death, moved to the tick he
 // died). In every cell the part's own line is handed its item first and he after it, as the scene lists them
-// (dev.ts, StripMoment.part), the dead part still saying 'held' (src/scenes/level/model.ts, layDead).
+// (dev.ts, StripMoment.part), the dead part still saying 'held' (src/scenes/level/model.ts, layDead), and his
+// dead item saying the word of the state the row's key is of (`diedIn`), with its card and its two ticks.
 // NO CLAIM OF WHAT THE GAME SHOWS AT PLAY: no scene, no rules, no camera (the scene zooms on a boss's death),
 // no floor, no knight. It plays no replay. It writes carried-death.png and FACTS-carried-death.json (what the
 // sink was handed, cell by cell, and where). No number of the game is typed.
@@ -29,6 +32,7 @@ const cfg = config();
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/giants/carried-death';
 const CARD = typeof a.card === 'string' ? a.card : '';
 const ZOOM = a.zoom !== undefined ? Number(a.zoom) : 2;
+const BARE = Boolean(a.bare);
 const PAGE = '/src/world/bodies/big/dev/index.html';
 /** The ground of the strips, as still.mjs has it. */
 const GROUND = 0x626e24;
@@ -87,7 +91,9 @@ try {
       const lived = Math.floor(m.now), died = lived + 1;
       // held since the page's own first tick of a card (the tick its moments count from)
       const part = { stand: { how: HELD, since: from }, deadAt: died };
-      const dead = { deadAt: died, hitAt: died };
+      // the word of his last state, as the scene's head lays it on the dead item of a fight's body (the moment's own state, card and ticks)
+      const said = BARE || m.at.state === undefined ? {} : { diedIn: m.at.state, card: m.at.card, stateSince: m.at.stateSince, until: m.at.until };
+      const dead = { deadAt: died, hitAt: died, ...said };
       return [
         { ...m, now: lived, part: { stand: part.stand }, label: `${m.label}: ALIVE, the tick before` },
         { at: dead, now: died, flash: true, part, label: `${m.label}: the tick he dies, the hit told` },
@@ -99,7 +105,7 @@ try {
     const s = await page.evaluate(([m, px, z, g, n]) => window.bigDev.strip(m, px, z, g, n), [list, PX, ZOOM, GROUND, perRow]);
     const bytes = pngBytes(s.url);
     writeFileSync(at(`${OUT}/carried-death.png`), bytes);
-    writeFileSync(at(`${OUT}/FACTS-carried-death.json`), JSON.stringify({ browser: version, drawing, pack: 'public/assets', body: look, part: PART, card: CARD, facts: a.facts, window: facts.window, pxPerL: PX, zoom: ZOOM, hitstop, width: s.width, height: s.height, cellW: s.cellW, cellH: s.cellH, perRow, labels: list.map((m) => m.label), now: list.map((m) => m.now), cells: s.cells, places: s.places, sha256: createHash('sha256').update(bytes).digest('hex') }, null, 1) + '\n');
+    writeFileSync(at(`${OUT}/FACTS-carried-death.json`), JSON.stringify({ browser: version, drawing, pack: 'public/assets', body: look, part: PART, card: CARD, word: BARE ? 'none' : 'diedIn', facts: a.facts, window: facts.window, pxPerL: PX, zoom: ZOOM, hitstop, width: s.width, height: s.height, cellW: s.cellW, cellH: s.cellH, perRow, labels: list.map((m) => m.label), now: list.map((m) => m.now), cells: s.cells, places: s.places, sha256: createHash('sha256').update(bytes).digest('hex') }, null, 1) + '\n');
     console.log(`carried death: ${OUT}/carried-death.png  ${s.width}x${s.height}  ${look}, ${CARD}; ${held.length} keys that hold it by ${perRow} cells; hitstop ${hitstop} ticks; ${PX} px a L`);
     for (let i = 0; i < list.length; i++) console.log(`  ${list[i].label}: ${s.cells[i].join(' | ')}`);
   }

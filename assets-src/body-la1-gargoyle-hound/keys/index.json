@@ -194,54 +194,54 @@
    ]
   },
   "windup-1": {
-   "sheet": "original/t2_windup.png",
-   "sheetSha256": "df8f8b8ffa601aa23d2d3754c49f0a655269f6983e6f5db195fd63492ae21c5a",
+   "sheet": "original/t12_windup.png",
+   "sheetSha256": "b789f6ab30033852287554b142678293ca49ef61b664cf64eb008b5088e81b2b",
    "sheetBox": [
-    532,
-    248,
-    1030,
-    512
+    543,
+    304,
+    1031,
+    530
    ],
-   "factor": 1.1002,
+   "factor": 1.09581,
    "box": [
-    262,
-    310,
-    548,
-    290
+    287,
+    352,
+    535,
+    248
    ]
   },
   "windup-2": {
-   "sheet": "original/t2_windup.png",
-   "sheetSha256": "df8f8b8ffa601aa23d2d3754c49f0a655269f6983e6f5db195fd63492ae21c5a",
+   "sheet": "original/t17_windup.png",
+   "sheetSha256": "247269d2a2a1d235cf66b8eccc56a674e5cbc7787e2f63abddf31753c040fff1",
    "sheetBox": [
-    1047,
-    286,
-    1535,
-    520
+    760,
+    264,
+    1438,
+    543
    ],
-   "factor": 1.1002,
+   "factor": 0.81213,
    "box": [
-    276,
-    343,
-    537,
-    257
+    268,
+    373,
+    551,
+    227
    ]
   },
   "windup-3": {
-   "sheet": "original/t2_windup.png",
-   "sheetSha256": "df8f8b8ffa601aa23d2d3754c49f0a655269f6983e6f5db195fd63492ae21c5a",
+   "sheet": "original/t17_windup.png",
+   "sheetSha256": "247269d2a2a1d235cf66b8eccc56a674e5cbc7787e2f63abddf31753c040fff1",
    "sheetBox": [
-    1563,
-    312,
-    2047,
-    528
+    1493,
+    287,
+    2151,
+    531
    ],
-   "factor": 1.1002,
+   "factor": 0.81213,
    "box": [
-    269,
-    362,
-    532,
-    238
+    272,
+    402,
+    534,
+    198
    ]
   },
   "strike-1": {

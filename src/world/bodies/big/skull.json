@@ -1,0 +1,54 @@
+{
+ "note": "MADE BY src/world/bodies/big/skull.mjs from the planted keys of assets-src/body-la1-warchief-standard/. Never edit by hand. The under edge of the skull (its lower jaw) above the ground point: `row` and `col` in the pixels of the key's own picture, `underPx` from the ground point's row up to the lower edge of that row, `underL` in L by the part's size. `plain` and `stronger`: the lowest of a form's keys (`stronger` null where the part holds none). src/world/bodies/big/standard.ts, standardSkullUnderL, reads them.",
+ "part": "body-la1-warchief-standard",
+ "dark": 60,
+ "keys": {
+  "stand-1": {
+   "row": 355,
+   "col": 712,
+   "underPx": 544,
+   "underL": 1.965625
+  },
+  "stand-2": {
+   "row": 355,
+   "col": 711,
+   "underPx": 544,
+   "underL": 1.965625
+  },
+  "stand-3": {
+   "row": 354,
+   "col": 710,
+   "underPx": 545,
+   "underL": 1.969238
+  },
+  "dreadstand-1": {
+   "row": 164,
+   "col": 722,
+   "underPx": 735,
+   "underL": 2.655762
+  },
+  "dreadstand-2": {
+   "row": 163,
+   "col": 722,
+   "underPx": 736,
+   "underL": 2.659375
+  },
+  "dreadstand-3": {
+   "row": 160,
+   "col": 720,
+   "underPx": 739,
+   "underL": 2.670215
+  }
+ },
+ "plain": {
+  "key": "stand-1",
+  "underPx": 544,
+  "underL": 1.965625
+ },
+ "stronger": {
+  "key": "dreadstand-1",
+  "underPx": 735,
+  "underL": 2.655762
+ },
+ "framesSha256": "ae33cd4d2a0152929cfa6b1517c248b874f27ab3d62e918ad89941f905a436be"
+}

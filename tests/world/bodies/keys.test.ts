@@ -19,8 +19,19 @@ vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
  * on the strike's first tick, so no item stands to draw them on. The lead's word of Dec 5, 2026, 8:24 AM MT: his,
  * in his part, 3 and 3, `Not painted before the item exists`. A part named here holds NO strike and NO recovery;
  * the day they are painted the name comes off and the plan's count holds it as every other body.
+ * ROW O1607 of work/OWED.md: the scene's item of the blast stands (src/scenes/level/bodies.ts, BlastBody), so the
+ * Sapper's name is off the list and the plan's count holds his strike and his recovery, 3 and 3. The list is empty.
+ * (The plan's three lines stand at l.283 to l.285 of that file on the tree this was written on; `l.284 to l.286`
+ * above is one line off.)
+ * PICK (game-plan/ENEMIES-behaviours.md l.283 to l.285, `3 / 3 / 3`: the plan asks the six keys and is silent on
+ * whether a picture not yet approved may be loaded; the lead's pr247 (1) and (3) of Dec 13, 2026, 12:37 AM MT, read
+ * against the plan and the addenda by floor reader 2 at 12:40 AM MT, no line found against it): the six keys of the
+ * Sapper's blast are packed as WORKING PICTURES, their faults named in assets-src/body-la1-siege-sapper/RECIPE.md,
+ * with no second take before the look sample is approved; none of them is called finished. TO UNDO: the six keys
+ * and their rows go out of the part's keys.json and part.json by its makers, and the part's name comes back into
+ * this list.
  */
-const BLAST_OWED: readonly string[] = ['body-la1-siege-sapper'];
+const BLAST_OWED: readonly string[] = [];
 
 /** Moments looked at in one tick of the rules: a count of this test's looking, not a number of the game. */
 const STEPS = 4;
@@ -32,7 +43,7 @@ const BODIES = [
   // a Size: 1.4x regular: the Heavy row of the size table (BALANCE-feel.md l.244), the Heavy column of the clip table
   { name: 'Ogre-Knight', part: 'body-la1-ogre-knight', look: 'enemy_la1_ogre_knight', className: 'Heavy', side: 'heightPx', form: 'regular', of: '', own: [], heavy: true },
   // the Siege Sapper: a Size: 1x regular of Light health (the row Light, BALANCE-feel.md l.236, l.244), upright.
-  // His strike and recovery are the Lit Fuse's blast (BLAST_OWED, below).
+  // His strike and recovery are the Lit Fuse's blast, held by the plan's count as every other body's (row O1607).
   { name: 'Siege Sapper', part: 'body-la1-siege-sapper', look: 'enemy_la1_siege_sapper', className: 'Light', side: 'heightPx', form: 'regular', of: '', own: [], heavy: false },
   // the elite of each: the regular's keys at the Elite's length and the elite's own keys (assets-src/<part>/make.py,
   // own.json). `own`: the clips the elite's own sheets hold. An elite's keys are its own in every clip but the
@@ -79,9 +90,15 @@ interface Part {
 }
 interface Index {
   canvas: { width: number; height: number; footX: number; footY: number };
-  keys: Record<string, { sheet: string; sheetSha256: string; box: [number, number, number, number]; factor: number }>;
+  /** `toHeightOf`: the key this one was brought to the height of at the cut (cut-keys.py), where keys.json names one. */
+  keys: Record<string, { sheet: string; sheetSha256: string; box: [number, number, number, number]; factor: number; toHeightOf?: string }>;
 }
-interface Spec { reference: { key: string; heightPx?: number; lengthPx?: number }; sheets: Record<string, string[]> }
+interface Spec {
+  reference: { key: string; heightPx?: number; lengthPx?: number };
+  sheets: Record<string, string[]>;
+  /** A KEY CUT TO ANOTHER'S HEIGHT (the lead's ruling of Dec 6, 2026, 7:09 PM and 7:19 PM MT: key 1 of the Ogre-Knight's wind-up at the idle's height). */
+  toHeightOf?: { keys: Record<string, string> };
+}
 
 
 /** The first number of a cell of the plan's table of clips: "4 frames: near step ..." gives 4. */
@@ -232,6 +249,41 @@ describe(`the ${B.name}'s keys`, () => {
     expect([...seen.keys()].sort()).toEqual(Object.keys(spec.sheets).map((s) => `original/${s}`).sort());
   });
 
+  it('cuts a key that keys.json names under toHeightOf to the height of the key it names, and an elite names what its regular names (ROW O3336)', () => {
+    // THE FAULT OF ROW O3336 (the lead's bod213 of Dec 12, 2026, 3:37 AM MT: "the tougher forms key 1 at the idles
+    // height, as the regulars"): the regular Ogre-Knight's keys.json names key 1 of his wind-up under `toHeightOf`
+    // (the lead's ruling of Dec 6, 2026, 7:09 PM and 7:19 PM MT: no step up at the first still of the tell). The
+    // elite's keys.json is made of the regular's (assets-src/<part>/make.py), so the elite names the same keys and
+    // its cut brings each to the height of the key named. A folder cut before the regular's word came is red here.
+    const named = (s: Spec): Record<string, string> => s.toHeightOf?.keys ?? {};
+    const want = B.of === '' ? named(spec) : named(JSON.parse(readFileSync(join('assets-src', B.of, 'keys.json'), 'utf8')) as Spec);
+    for (const [k, like] of Object.entries(want)) {
+      expect(index.keys[k]?.box[3], `${B.part}/keys/index.json: the height of ${k} beside the height of ${like}`).toBe(index.keys[like]?.box[3]);
+      expect(index.keys[k]?.toHeightOf, `${B.part}/keys/index.json, ${k}: the key it was brought to the height of`).toBe(like);
+    }
+    expect(named(spec), `${B.part}/keys.json names under toHeightOf what its regular's keys.json names`).toEqual(want);
+    // and the index says it of no key that keys.json does not name
+    const said = Object.entries(index.keys).filter(([, v]) => v.toHeightOf !== undefined).map(([k, v]) => [k, v.toHeightOf]);
+    expect(said.sort()).toEqual(Object.entries(want).sort());
+  });
+
+  it.skipIf(B.of === '' || HEAD_OWED[B.part] !== undefined)('sets the head\'s oval of a key cut to another\'s height on the box that key is cut to (crest.json, setOn; ROW O3336)', () => {
+    // THE SECOND FAULT OF ROW O3336 (seen Dec 12, 2026, 4:50 AM MT, on the stills of the makers' cure): crest.json
+    // names a key's head as an oval, and what stays with the body as polygons, in pixels of the canvas AS THE KEY
+    // WAS CUT when they were set. A key under `toHeightOf` is scaled once more at the cut and stands in another
+    // box: by the oval set before, the head's layer of the elite Ogre-Knight's windup-1 took the pauldron and left
+    // the iron cap on the body. So crest.json says, for each such key, the box its oval and polygons stand on
+    // (`setOn`, written by assets-src/<part>/crest-height.py, which moves them with the key), and that box is the
+    // index's. A key cut anew to another box is red here until the step is run again.
+    const regular = JSON.parse(readFileSync(join('assets-src', B.of, 'keys.json'), 'utf8')) as Spec;
+    const want = Object.keys(regular.toHeightOf?.keys ?? {}).sort();
+    const crest = read<{ setOn?: { keys: Record<string, [number, number, number, number]> } }>('crest.json');
+    for (const k of want) {
+      expect(crest.setOn?.keys[k], `${B.part}/crest.json, setOn: the box the head's oval of ${k} stands on, beside the box of keys/index.json`).toEqual(index.keys[k]?.box);
+    }
+    expect(Object.keys(crest.setOn?.keys ?? {}).sort(), `${B.part}/crest.json, setOn names the keys under toHeightOf and no other`).toEqual(want);
+  });
+
   it('has the count of keys the plan gives a regular for each clip, and an elite for a clip of its own', () => {
     const set = part.looks[0]!.sets;
     // a clip of the part's own sheets is counted by the column Elite, every other by the column Regular; a
@@ -369,6 +421,8 @@ describe(`the ${B.name}'s keys`, () => {
 });
 }
 
+// With the list empty (row O1607) the clause below walks no name and so cannot fail (floor reader 2's read of Dec 12,
+// 2026, 11:57 PM MT): it holds nothing today and stands for the day a name comes back, by the undo written at the list.
 describe('the list of parts whose blast is owed (BLAST_OWED)', () => {
   it('names bodies of this file alone, each a regular', () => {
     for (const part of BLAST_OWED) expect(BODIES.filter((b) => b.part === part && b.of === '').map((b) => b.part), part).toEqual([part]);

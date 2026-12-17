@@ -30,7 +30,7 @@ import { FAMILIES, G2_READS_FILES_MS, TEXT_SIZES, carried } from './g2-kit';
 const FIRST = 1;
 const SEED = 1;
 const SCREEN = 'chest';
-const PARTS: readonly ShowPart[] = ['lands', 'lid', 'rise', 'lock', 'peak'];
+const PARTS: readonly ShowPart[] = ['lands', 'lid', 'rise', 'lock', 'calm', 'peak'];
 /** A made-up length of a moment in steps: the test's own, not the game's. */
 const STEPS = 40;
 
@@ -91,8 +91,8 @@ describe('the chest is bound to one page, whichever way its file is handed to th
           if (JSON.stringify(asPage) !== JSON.stringify(beside)) told.push(`${at}, ${moment} ${what}: the page's ${asPage.length} elements are not the test's ${beside.length}`);
         };
         for (const part of PARTS) {
-          both(showMoment(part, overlay), counted(part, n), 'in the show');
-          both(showMoment(part, overlay), freshRunUi(), 'as a still');
+          both(showMoment(part, overlay), counted(part, n), `on the ${part} part of the show`);
+          both(showMoment(part, overlay), freshRunUi(), `as a still of the ${part} part`);
         }
         both(summaryMoment(state, overlay), freshRunUi(), 'the summary');
       }

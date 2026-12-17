@@ -1,41 +1,41 @@
 {
- "tree": "6fdf1393e09f51539625adac9f053e461a51b9d6, no uncommitted file of src/ or assets-src/",
+ "tree": "6fd9543d2529af509bea96dcb6d2dfa5224e4de9, no uncommitted file of src/ or assets-src/",
  "browser": "159.0.8154.6",
  "drawing": "software (SwiftShader)",
  "page": "Vite's dev server, not the built site",
  "sources": {
-  "src/world/bodies/plan.ts": "177db14df113461bb0b90b8f54847e0896e4a92c18a9adece49b6b12007e6512",
+  "src/world/bodies/plan.ts": "ed7099394d76133c82bc1b69c9dae690a4a17472a94903f52ceed8aa643aa0e6",
   "src/world/bodies/index.ts": "d9997e1f450d062bbe17d20905da89f73ff82343415a63356df67ee9fbe0482f",
-  "src/world/bodies/big/index.ts": "fc023444f9eb1a60b441311c3c3a05a30e11d840fb54de4487123a5eb424d209"
+  "src/world/bodies/big/index.ts": "d50a58bcd1b014eb812ef1be8cf8a0a8bfbb1fd43bd183f13e3122bbd73f0faa"
  },
  "ride": "judged/la1-5-none-seed-20261203-phone-upright.json",
  "window": "phoneUpright",
  "width": 1179,
  "height": 2556,
- "pxPerL": 96.4417,
+ "pxPerL": 96.4419,
  "stepHz": 60,
  "boss": {
-  "id": 964,
-  "body": "enemy_la1_powder_badger",
-  "hits": 423,
+  "id": 5820,
+  "body": "enemy_la1_siege_breaker_ogre",
+  "hits": 469,
   "guardedHits": 0,
-  "first": 13395,
-  "last": 14931,
-  "thickFrom": 14055,
-  "thickHits": 26
+  "first": 41098,
+  "last": 41915,
+  "thickFrom": 41752,
+  "thickHits": 44
  },
  "flag": {
-  "steps": 1537,
-  "flagged": 141,
-  "plain": 1396,
+  "steps": 818,
+  "flagged": 99,
+  "plain": 719,
   "notListed": 0,
-  "flashes": 47,
+  "flashes": 33,
   "flashStepsLeast": 3,
   "flashStepsMost": 3,
   "wholeFlashStepsLeast": 3,
   "short": [],
   "startToStartLeast": 20,
-  "share": 0.0917,
+  "share": 0.121,
   "fullestSecond": 9
  },
  "plan": {
@@ -47,22 +47,71 @@
  "colours": {
   "cappedPulse": "#FFF4DE",
   "wholeShapeMeasured": "#FFF4DE",
-  "wholeShapeShare": 0.8246
+  "wholeShapeShare": 0.1666
  },
  "whiteNotOfTheFlash": {
   "what": "white in the frame of Flashing off at the same step: the level's own, counted out of every way",
-  "shareMost": 0.0046,
-  "steps": [],
+  "shareMost": 0.0269,
+  "steps": [
+   41778,
+   41779,
+   41780,
+   41781,
+   41782,
+   41783,
+   41784,
+   41785,
+   41786,
+   41787,
+   41788,
+   41789,
+   41790,
+   41791,
+   41792,
+   41793,
+   41794,
+   41795,
+   41796,
+   41797,
+   41798,
+   41799,
+   41800,
+   41801,
+   41802,
+   41803,
+   41804,
+   41805,
+   41806,
+   41807
+  ],
   "besideTheFlag": {
    "what": "white with Flashing on and not with it off, in a frame the scene does not flag where the whole white and the game's own way are one picture pixel for pixel: another painter's, counted to no way",
-   "shareMost": 0.0,
-   "steps": []
+   "shareMost": 0.0685,
+   "steps": [
+    41778,
+    41779,
+    41780,
+    41797,
+    41798,
+    41800,
+    41801,
+    41802,
+    41803,
+    41804,
+    41805,
+    41806,
+    41807,
+    41808,
+    41809,
+    41810,
+    41811
+   ]
   }
  },
  "theSecond": {
-  "built": "000000000000000000000000000000000001110000000000000000000000",
-  "white": "000000000000000000000000000000000001110000000000000000000000",
-  "reduced": "000000000000000000000000000000000001110000000000000000000000",
+  "built": "000000000000000001110000000000000000011100000000000000000000",
+  "white": "000000000000000001110000000000000000011100000000000000000000",
+  "reduced": "000000000000000001110000000000000000000000000000000000000000",
   "off": "000000000000000000000000000000000000000000000000000000000000"
  },
  "ways": {
@@ -72,33 +121,33 @@
    },
    "flashing": "on",
    "framesAsBuilt": 60,
-   "flaggedFramesAsBuilt": 3,
-   "fightSteps": 1537,
-   "fightStepsFlagged": 141,
-   "fightShare": 0.0917,
+   "flaggedFramesAsBuilt": 6,
+   "fightSteps": 818,
+   "fightStepsFlagged": 99,
+   "fightShare": 0.121,
    "fullestSecond": 9,
-   "secondFlagged": 3,
+   "secondFlagged": 6,
    "secondFramesWhite": 0,
-   "whiteShareMost": 0.0089,
-   "spreadInShapeLeast": 0.1337,
-   "spreadInShapeMost": 0.1482
+   "whiteShareMost": 0.0098,
+   "spreadInShapeLeast": 0.138,
+   "spreadInShapeMost": 0.2409
   },
   "white": {
    "lever": {
     "way": "white"
    },
    "flashing": "on",
-   "framesAsBuilt": 57,
+   "framesAsBuilt": 54,
    "flaggedFramesAsBuilt": 0,
-   "fightSteps": 1537,
-   "fightStepsFlagged": 141,
-   "fightShare": 0.0917,
+   "fightSteps": 818,
+   "fightStepsFlagged": 99,
+   "fightShare": 0.121,
    "fullestSecond": 9,
-   "secondFlagged": 3,
-   "secondFramesWhite": 3,
-   "whiteShareMost": 0.0697,
-   "spreadInShapeLeast": 0.02,
-   "spreadInShapeMost": 0.0228
+   "secondFlagged": 6,
+   "secondFramesWhite": 6,
+   "whiteShareMost": 0.0699,
+   "spreadInShapeLeast": 0.0218,
+   "spreadInShapeMost": 0.0515
   },
   "reduced": {
    "lever": {
@@ -107,15 +156,15 @@
    "flashing": "reduced",
    "framesAsBuilt": 0,
    "flaggedFramesAsBuilt": 0,
-   "fightSteps": 1537,
-   "fightStepsFlagged": 63,
-   "fightShare": 0.041,
+   "fightSteps": 818,
+   "fightStepsFlagged": 42,
+   "fightShare": 0.0513,
    "fullestSecond": 3,
    "secondFlagged": 3,
    "secondFramesWhite": 0,
-   "whiteShareMost": 0.001,
-   "spreadInShapeLeast": 0.1172,
-   "spreadInShapeMost": 0.1205
+   "whiteShareMost": 0.0009,
+   "spreadInShapeLeast": 0.1131,
+   "spreadInShapeMost": 0.2605
   },
   "off": {
    "lever": {
@@ -124,16 +173,16 @@
    "flashing": "off",
    "framesAsBuilt": 0,
    "flaggedFramesAsBuilt": 0,
-   "fightSteps": 1537,
+   "fightSteps": 818,
    "fightStepsFlagged": 0,
    "fightShare": 0,
    "fullestSecond": 0,
    "secondFlagged": 0,
    "secondFramesWhite": 0,
    "whiteShareMost": 0.0,
-   "spreadInShapeLeast": 0.1095,
-   "spreadInShapeMost": 0.1108
+   "spreadInShapeLeast": 0.0947,
+   "spreadInShapeMost": 0.2593
   }
  },
- "sheet": "Dusk Knight - A boss when hit, the capped pulse as built with Flashing on, reduced and off, beside the whole white as it stood, each step of the thickest second of a fight, upright phone, main e6621f0f - 2410x2602.jpg"
+ "sheet": "Dusk Knight - A boss when hit, the capped pulse as built with Flashing on, reduced and off, beside the whole white as it stood, each step of the thickest second of a fight, upright phone, main 8a23d073 - 2410x2658.jpg"
 }

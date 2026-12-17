@@ -3,7 +3,7 @@
 // and name. First on LA1.1 in the real module (the Captain's Rally and the Gargoyle Hound, a runner,
 // game-plan/ENEMIES-rosters.md l.51), then card by card in the hand's own bed: each with the bodies its line
 // names and the bodies it does not.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Enemy, Vec as Vec2 } from '../../../../src/sim/contract/index';
 import { enemyCards, proseNumber, rosterChild, rosters, views } from '../../../../src/data/index';
 import { eliteCards, eliteHas, eliteNumber, named } from '../../../../src/sim/enemies/elites/index';
@@ -12,6 +12,14 @@ import { childClass } from '../../../../src/sim/enemies/splitter';
 import { hazardsOf, makeBed } from '../driver';
 import { atWindowItself, gaitWord, half, idByName, makeEliteBed, NEVER, runOut, start } from './bed';
 import type { EliteBed } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const probe = atWindowItself(makeBed());
 const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);

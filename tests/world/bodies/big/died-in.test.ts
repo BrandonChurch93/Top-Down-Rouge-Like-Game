@@ -97,21 +97,19 @@ describe('a big body killed in the tell, the strike or the recovery of a card, i
     let seen = 0, held = 0;
     for (const [word, card, ticks, died] of blows(b)) {
       const alive = b.pose(living(word, card, ticks, died), died);
-      // THE WARCHIEF IN A KEY THAT HOLDS THE STANDARD (the Roar's and the Muster Line's tell and strike): the dead
-      // hold nothing, so that word is not read and he shows the death of before (src/world/bodies/big/warchief.ts,
-      // poseAt, THE DEAD HOLD NOTHING; Dec 10, 2026; tests/world/bodies/big/death-word-stands.test.ts).
+      // (THE WARCHIEF IN A KEY THAT HOLDS THE STANDARD, the Roar's and the Muster Line's tell and strike, is no
+      // exception since Dec 10, 2026: he holds that pose through the freeze and his painter lays the standard in
+      // his fist, src/world/bodies/big/carried.ts, THE FREEZE; tests/world/bodies/big/carried.test.ts.)
       const clip = alive.frame.slice(0, alive.frame.lastIndexOf('-'));
-      const inHands = b.part === WARCHIEF_PART && (clip in PLAIN || Object.values(PLAIN).includes(clip));
-      if (inHands) held += 1;
+      if (b.part === WARCHIEF_PART && (clip in PLAIN || Object.values(PLAIN).includes(clip))) held += 1;
       for (let now = died; now < died + b.clips.times.deathHitstop; now++) {
-        expect(bared(b.pose(dead(word, card, ticks, died), now)), `${word} ${card}, died ${died}, tick ${now}`).toEqual(bared(inHands ? b.pose(bare(died), now) : alive));
+        expect(bared(b.pose(dead(word, card, ticks, died), now)), `${word} ${card}, died ${died}, tick ${now}`).toEqual(bared(alive));
         seen += 1;
       }
     }
     expect(seen).toBeGreaterThan(0);
-    // red control of the clause above: it is met on the Warchief and on no other, and not on all his blows
-    expect(held > 0, b.part).toBe(b.part === WARCHIEF_PART);
-    if (b.part === WARCHIEF_PART) expect(held).toBeLessThan([...blows(b)].length);
+    // red control of the note above: the blows asked hold some in which the Warchief has the standard in his hands, and some in which he has not
+    if (b.part === WARCHIEF_PART) { expect(held).toBeGreaterThan(0); expect(held).toBeLessThan([...blows(b)].length); }
   });
 
   it.each(GIANTS.map((b) => [b.part, b] as const))('%s red control: the dead item that says no word shows no key of the card through the freeze, as before', (_part, b) => {
@@ -165,14 +163,23 @@ describe('the Fox Plunder-Rider killed in the tell or the strike of a card aimed
   it('says `away` through the freeze and through the whole fall, and the freeze holds the riding pose he showed', () => {
     for (const [word, clip] of [['tell', flick.tell], ['strike', flick.strike]] as const) {
       const ticks = Math.ceil(clip.ticks), died = T0 + Math.floor(ticks / 2);
-      // alive he rides (the scene says his speed); his dead item says speed 0
-      const alive = pose(living(word, 'R2', ticks, died, { speed: kit.runLs }), died);
-      expect(alive.away).toBe(true);
-      for (let now = died; now < died + deathTicks(clips); now++) {
-        const p = pose(dead(word, 'R2', ticks, died), now);
-        expect(p.away, `${word}, tick ${now}`).toBe(true);
-        if (now < died + clips.times.deathHitstop) expect(bared(p)).toEqual(bared(alive));
-        else expect(p.frame).toMatch(/^death-/);
+      // alive he rides (the scene says his speed); his dead item says speed 0.
+      // THE LEAN OF THE FREEZE (O2633; src/world/bodies/big/way.ts, leanAt): he leans by the way he rides, and
+      // the freeze holds that lean WHERE THE DEAD ITEM SAYS THE WAY HE WENT. A dead item that says none is a
+      // body that stands (speed 0, the lead's ruling gp176) and is laid upright: every other word of the pose
+      // is held, the lean is not. NAMED, not cured here: the scene's dead item says no way today (the scene
+      // builder's head 441f48b3, model.ts: the way is written of a living body alone); asked of the lead for
+      // kit/REQUESTS.md, Dec 10, 2026.
+      for (const way of [undefined, Math.PI / 2, -Math.PI / 2, 0, Math.PI / 4, -3 * Math.PI / 4]) {
+        const alive = pose(living(word, 'R2', ticks, died, { speed: kit.runLs, way }), died);
+        expect(alive.away).toBe(true);
+        for (let now = died; now < died + deathTicks(clips); now++) {
+          const p = pose(dead(word, 'R2', ticks, died, { way }), now);
+          expect(p.away, `${word}, way ${way}, tick ${now}`).toBe(true);
+          if (now >= died + clips.times.deathHitstop) expect(p.frame).toMatch(/^death-/);
+          else if (way !== undefined) expect(bared(p), `${word}, way ${way}, tick ${now}`).toEqual(bared(alive));
+          else expect({ ...bared(p), tilt: 0 }, `${word}, no way, tick ${now}`).toEqual({ ...bared(alive), tilt: 0 });
+        }
       }
     }
   });

@@ -183,6 +183,8 @@ describe('the table of the shared pack\'s groups, as it is read', () => {
     const got = sharedGroupsOf(tree(WINDOWS, JSON.stringify(table))) as Record<string, string[]>;
     expect(got).toEqual({ 'fx-b': ['w_two', 'f_one'], 'fx-a': ['w_one'] });
     expect(Object.keys(got)).toEqual(['fx-b', 'fx-a']);
+    // an id is a text of one letter at least: one letter is an id
+    expect(sharedGroupsOf(tree(WINDOWS, JSON.stringify({ 'fx-a': ['w'] })))).toEqual({ 'fx-a': ['w'] });
     expect(sharedGroupsOf(tree(WINDOWS, '{}'))).toEqual({});
     expect(sharedGroupsOf(tree(WINDOWS, JSON.stringify({ 'fx-always': SHARED_ALWAYS })))).toEqual({});
   });

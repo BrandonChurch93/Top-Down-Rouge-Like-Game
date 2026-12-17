@@ -1,0 +1,452 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Giant Boar Raider HELD BY ICE IN THE RECOVERY OF HIS HOOK, wide window, his Giant Hook at play step by step on a stored ride, the dev page's own pixels, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 1910x3730.jpg",
+ "bytes": 2539501,
+ "sha256": "569bfd1dc5d4091baa780f7e20fa4207c4131ed92ba60be13524e304c8c9b43b",
+ "main": "main caf5e0f3",
+ "tree": "4d258f0e168bd8e31e7650ae62e747cb31285d31",
+ "notTheBuild": true,
+ "ride": "the first level of the first land, rider all, seed 0, the wide window: the stored ride replays/la1-1-all-seed-0.json",
+ "replay": {
+  "file": "replays/la1-1-all-seed-0.json",
+  "sha256": "fca3ef480c481440b3919b61277eb04eee603f49b2adc787ef276b88d48bbf2d",
+  "steps": 39357,
+  "playedAgainEqual": true
+ },
+ "window": {
+  "name": "wide",
+  "width": 1920,
+  "height": 1080
+ },
+ "look": "enemy_la1_giant_boar_raider",
+ "play": {
+  "nth": 1,
+  "of": 4,
+  "enemy": 1723,
+  "form": "giant",
+  "tougher": false,
+  "card": "Giant Hook, inherited giant Swarmer move",
+  "spans": "tell 18927 to 18992 (66), strike 18993 to 18998 (6), recover 18999 to 19050 (52)",
+  "shownFrozen": [
+   19021,
+   19022,
+   19023,
+   19024,
+   19025,
+   19026,
+   19027,
+   19028,
+   19029,
+   19030,
+   19031,
+   19032,
+   19033,
+   19034,
+   19035,
+   19036,
+   19037,
+   19038,
+   19039,
+   19040,
+   19041,
+   19042,
+   19043
+  ]
+ },
+ "pack": [
+  "common",
+  "la1",
+  "la4",
+  "la5",
+  "la7",
+  "la8"
+ ],
+ "browser": "159.0.8154.6",
+ "again": "node src/world/bodies/big/dev/regular-steps.mjs --replay replays/la1-1-all-seed-0.json --window wide --look enemy_la1_giant_boar_raider --nth 1 --every 2 --lead 0 --tail 0 --follow 320x300:160:225 --pack out/work/giants/capb/pack --out out/work/giants/regular-steps/ogre-trial",
+ "every": {
+  "walk": 6,
+  "tell": 6,
+  "strike": 2,
+  "recover": 2
+ },
+ "close": [
+  "recover",
+  4
+ ],
+ "cutPx": [
+  90,
+  90,
+  215,
+  45
+ ],
+ "rows": [
+  {
+   "state": "tell",
+   "steps": 66,
+   "every": 6,
+   "cells": [
+    {
+     "step": 18927,
+     "sha256": "77dde6e6dc5992e4aa9fb505f7643dec012ff3d515fa53804131de86fe9b1d36",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 18933,
+     "sha256": "13b39c0e6ef7c37833b4a1346478619d73447df4f35382f06b0d75327a9ee88b",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 18939,
+     "sha256": "631d88cfe73e8a71a11988419f7e3196ea3664c282128b0ee9e777f102219373",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 18945,
+     "sha256": "e0ff8549b66d1a948a82962a7aacb26c79338a281336d9404f709ff912a28582",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 18951,
+     "sha256": "d66394c9e7ce7e8a8513223fc23cd2b8ef74c21d7a130e2ebcd8617129d68f2c",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 18957,
+     "sha256": "d4534e1f9857def7578f122aff9d83091e494d383026ff0efce2deff21c86bd0",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 18963,
+     "sha256": "7a75f02001d97bce553bdb8c9647a8975b03397e7b8afb23684ea66d442da15a",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 18969,
+     "sha256": "b73f56a119952a9e81d8ff5c0c049cea923d93ae1ea323febfd4283135ad7caf",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 18975,
+     "sha256": "79022c7580dbfe7d7092276aad076da5e80be9f5b3475e6e2a86494020c221d0",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 18981,
+     "sha256": "6e6303d1491a198845680bc5a7ea4c3b957e173cf015be938828e8c32ec71c8e",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 18987,
+     "sha256": "8a5d4d0e80a5d114655031cd7136a35d621a1df606da58bd1b8c286b3c11ffc1",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "strike",
+   "steps": 6,
+   "every": 2,
+   "cells": [
+    {
+     "step": 18993,
+     "sha256": "6e22f8fe2b67291682080f42a7df1ce6ad5738b7f72e1796723177af32318fcb",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 18995,
+     "sha256": "ed1f1c0a1c3cd812f5b81a3ffeda55fd0b4c827d8d27332e4a94ef2e33e07f4f",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 18997,
+     "sha256": "aa82dfc80893ac4419653c825fe5fa2bcc6d2c6a5c3eabdf2834506a59d891a8",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "recover",
+   "steps": 52,
+   "every": 2,
+   "cells": [
+    {
+     "step": 18999,
+     "sha256": "d4cf0830da88fb5b4cd890cacbc015dcd0d10e75e0db95b9ba9972cc6612702c",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19001,
+     "sha256": "10e713c4b46bcd761469e50d27decff8ec03548b44ec7e71ed77b22ada99aae5",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19003,
+     "sha256": "68c2bf39b6a916325bd257a7c01317058cf2e25e5a80ad4821dbe1614aeb225a",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19005,
+     "sha256": "b5a385750528cef5613ca60d4b8203e0c44fa1939112086fa92ce01702259f04",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19007,
+     "sha256": "81d0a03df048c0f7b7809244e4e8b5ab172280fdb4c2877fc73d06604a1f52d5",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19009,
+     "sha256": "b37b46a69ac06711cfb89187d6fa7a4efbb231875dc63392f4e84aee2ffb1a0e",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19011,
+     "sha256": "c3c5fab371701ed886a0c6886af97cbd504bad8ede147597522b17a06ccd6aca",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19013,
+     "sha256": "944d23ce93d1728cb4527bd27e5f12beaaec2e90910fbc1c44c3b57dcbdb18a5",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19015,
+     "sha256": "780c73549017004668b712d32cb7dd6040f0d6a7f36764162c0c8cb2e1ca6891",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19017,
+     "sha256": "c629ceac0c5c07008475c221fa63251caa35fa50eb40116e78f96cf370c1de1d",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19019,
+     "sha256": "a1865b42740003d3fe2dccf6dbd4f02060166bf0f3e5f88b37cb18e886248287",
+     "shown": [
+      "bleed",
+      "chill",
+      "slow"
+     ]
+    },
+    {
+     "step": 19021,
+     "sha256": "a46bd2be1cc9af0fddc5c831550d0a243b3e4e176623a2c864d2814f9911cca0",
+     "shown": [
+      "bleed",
+      "frozen",
+      "slow"
+     ]
+    },
+    {
+     "step": 19023,
+     "sha256": "3bd8038639af2cbb79378904bf69e8adef402d63f11d9e43a83a74241b14ea64",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 19025,
+     "sha256": "0432a9279ddb295b8472bd2bf3ddad23f37b987b6e398eeda036a8a27e360929",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 19027,
+     "sha256": "2d9ebe6a78ca6ecc92e3b1a63a5e3fc84e8a337e4f5d016606fd917e3df48b31",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 19029,
+     "sha256": "c8ea85daa214cb0045995c1fb33cbdb0e48eaea31f347028b28b0cfb9901e719",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 19031,
+     "sha256": "256d76ea941fca22b816a1c87918a5685c267af1e558c6d18a860f144097854c",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 19033,
+     "sha256": "898b0c4f293bdef307242d412fb538f7f46de4273b7054d12911df8efe6141d8",
+     "shown": [
+      "bleed",
+      "frozen",
+      "smite"
+     ]
+    },
+    {
+     "step": 19035,
+     "sha256": "64411f5170cb9cd7fce95ece6ee7c83370a2b91d00ffb1654cb7d35500005079",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 19037,
+     "sha256": "0a047ec09cf0ab105853b6c87b859e8de15f4b8aad1fd47544e2e9d1d057ff43",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 19039,
+     "sha256": "309f893113c1a14d738240d0d5d7256838efa1f1f6f5396cce6ad3302f7c6f2d",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 19041,
+     "sha256": "b65afc3cc0fa730a4bbc3d13327858bae8b91aee0b7fe07d5a28d0ed36a067b3",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 19043,
+     "sha256": "65725d4771c21c4bcdf8425bffdb58cfe88de102bfa3f0ab19769c392632fc9e",
+     "shown": [
+      "bleed",
+      "frozen"
+     ]
+    },
+    {
+     "step": 19045,
+     "sha256": "0301e9daca369e876da69df33445ed69eeb3c9b078d2a591cbafa47b5b546c84",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 19047,
+     "sha256": "0db8416eaf785c0929d327c2f7445a96f360a8576fd480b6ecab12d4f52acacf",
+     "shown": [
+      "bleed"
+     ]
+    },
+    {
+     "step": 19049,
+     "sha256": "0c228e19f3c13dfd1fc16dc87c0f1bbb8504779317fff8122a4978b1725b9f98",
+     "shown": [
+      "bleed"
+     ]
+    }
+   ]
+  }
+ ],
+ "seen": "By this seat's eye on this sheet: he tells with the hook raised behind him, strikes in three pictures and lowers it. Ten pictures into the recovery a tall ice of panes stands whole over him at once; under it he is pale blue and stands in the one key of that step for all 12 frozen pictures, while two hits spark on him and no flinch key shows. At the step after the last frozen one the ice is gone, a few shards lie on the ground by his feet, and he stands in the same key and ends the recovery.",
+ "strikeIs": "HIS GIANT HOOK",
+ "heldBy": "HE IS HELD HERE: a Freeze holds a giant while it walks, rests or recovers (game-plan/LEAD-RULINGS.md, LR67). MEASURED on this ride: over the 23 frozen steps the recovery's since and until both move on by 22 and he stands on one spot; this recovery is 52 steps where the play before it has 30. The ice is laid by the scene's own item round the box the body tells of the key it stands in (src/world/bodies/ice.ts, noteBody; src/world/bodies/big/painter.ts): held, he stands in one key with no motion of the code's and no hit is read (src/world/bodies/big/big.ts); the box told is the same at every pictured frozen step and lies over no danger mark; the keys under the ice are this body's.",
+ "pictureEvery": 2
+}

@@ -270,8 +270,10 @@ def write_part(folder, plan, cv, ref_px, measure, index, order, side_words=None)
               for sub, pre in PART_FRAMES for n in names]
     side = side_words or ('length, nose to tail tip,' if measure == 'width' else 'height')
     index_from = json.load(open(os.path.join(folder, 'keys', 'index.json'), encoding='utf8'))['reference'].get('pxFrom')
+    # "dangerTest": the owner's word that this part is a body of the plan's body test (game-plan/GAME-PLAN-settings.md,
+    # Body test, point (c): measured and recoloured at the final cut size). tests/world/bodies/big/danger-word.test.ts holds it.
     part = {
-        'part': os.path.basename(os.path.abspath(folder)), 'pack': f"la{plan['land']}",
+        'part': os.path.basename(os.path.abspath(folder)), 'pack': f"la{plan['land']}", 'dangerTest': True,
         'size': {'px': ref_px, 'L': L,
                  'pick': f"game-plan/BALANCE-feel.md l.{line}: {CLASS}, drawn length {L} L, and no setting holds it; "
                          + (f"{ref_px} px is the {plan['name']}'s {side} on its approved painting "

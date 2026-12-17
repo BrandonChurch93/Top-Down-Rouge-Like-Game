@@ -172,7 +172,7 @@ describe('the sentence beside the list of the neutral words', () => {
       'a reader that asks whether a mark is an aura asks markFamilyOf of marks.ts',
       'a painter that knows the family alone paints the aura it painted before',
       'No rule reads which',
-      'No maker writes one yet',
+      'Each is written by its card',
     ]) {
       const at = text.indexOf(bound, from);
       expect(at, bound).toBeGreaterThan(-ONCE);

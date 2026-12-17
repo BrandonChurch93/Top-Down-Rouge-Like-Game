@@ -237,6 +237,16 @@ export function layeredPoseAt(body: LayeredBody, at: BigMoment, now: number): Bi
 }
 
 /**
+ * The tick the layers are laid by: through the hitstop of a death the tick it died, as its pose is (layeredPoseAt,
+ * above): the freeze is the picture of the tick it died, the weapon in it. A layer that reads the clock of a state
+ * (./quarrelmaster.ts, the kick of each bolt of a Tracking Burst, from `stateSince`, which the dead item keeps)
+ * would else go on playing through the freeze. Held by tests/world/bodies/big/dead-aim.test.ts.
+ */
+export function layClock(body: LayeredBody, at: BigMoment, now: number): number {
+  return at.deadAt !== undefined && now - at.deadAt < body.clips.times.deathHitstop ? at.deadAt : now;
+}
+
+/**
  * The painter of a layered body: the shadow, the body's key and its dark edge, the weapon and its dark edge,
  * the hood, the flash of a hit over body and weapon, as bigPainter lays a whole key (painter.ts); and after them
  * what the body names as its `over`, where it names one.
@@ -248,7 +258,7 @@ export function layeredPainter(body: LayeredBody, frames: FrameBook, moment: (it
     const at = moment(item), now = sink.now ?? 0;
     const pose = layeredPoseAt(body, at, now);
     if (pose.alpha <= 0) return;
-    const plain = body.lay(pose, at, aimOf(item.angle, item.facing, margin), now);
+    const plain = body.lay(pose, at, aimOf(item.angle, item.facing, margin), layClock(body, at, now));
     const laid = at.picture === STRONGER_PICTURE ? strongerLaid(plain, l, (name) => !!frames(`${body.part}/${name}`)) : plain;
     const f = frames(`${body.part}/${laid.body}`);
     if (!f) return;
@@ -334,7 +344,7 @@ export function knuckleOf(body: LayeredBody, item: WorldItem, now: number, frame
   const l = body.layers, at = moment(item);
   const pose = layeredPoseAt(body, at, now);
   if (pose.alpha <= 0) return undefined;
-  const plain = body.lay(pose, at, aimOf(item.angle, item.facing, aimMarginRad()), now);
+  const plain = body.lay(pose, at, aimOf(item.angle, item.facing, aimMarginRad()), layClock(body, at, now));
   const laid = at.picture === STRONGER_PICTURE ? strongerLaid(plain, l, (name) => !!frames(`${body.part}/${name}`)) : plain;
   if (!laid.bow || !frames(`${body.part}/${laid.body}`)) return undefined;
   const bow = bowAt(l, laid.bow.rad, laid.bow.turn, laid.bow.of, laid.bow.strong === true);

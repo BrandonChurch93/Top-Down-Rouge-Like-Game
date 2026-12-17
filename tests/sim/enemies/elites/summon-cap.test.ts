@@ -12,7 +12,7 @@
 // "When" has him. The cap the births are held to is the state's row (src/sim/enemies/index.ts, spawnChild);
 // a test here sets that row's count to the bodies that stand and the room it speaks of, so the rule is read of
 // the room whatever the row's own count is.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { DataId, Enemy, Hazard, Vec } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import type { Card } from '../../../../src/sim/enemies/elites/index';
@@ -20,6 +20,14 @@ import { hazardsOf, makeBed } from '../driver';
 import type { Bed } from '../driver';
 import { atWindowItself, half, idByName, makeEliteBed, NEVER, PLAYS, runOut, start } from './bed';
 import type { EliteBed } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 /** A test that rides the real loop has its own limit (the lead's three rules of Dec 4, 2026, 1:22 AM MT). */
 const LIMIT_MS = 240_000;

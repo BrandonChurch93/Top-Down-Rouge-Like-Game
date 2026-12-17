@@ -1,6 +1,7 @@
 {
   "part": "body-la8-giant-dawn-lancer",
   "pack": "la8",
+  "dangerTest": true,
   "size": {
     "px": 637,
     "L": 1.85,

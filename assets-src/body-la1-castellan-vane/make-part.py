@@ -45,6 +45,9 @@ def main():
         keys.sort(key=lambda n: int(n.rsplit('-', 1)[1]))
     part = {
         'part': os.path.basename(HERE), 'pack': 'la1',
+        # the body test at the game's cut size (game-plan/GAME-PLAN-settings.md, `Body test`): measured and cured by the
+        # sheets' builder's packer where a part says this word; the owner of a part says it (Dec 12, 2026).
+        'dangerTest': True,
         'size': {'px': SPEC['reference']['heightPx'], 'L': L,
                  'pick': f"game-plan/BALANCE-feel.md l.{line}: {CLASS}, drawn length {L} L, and no setting holds it; "
                          f"{SPEC['reference']['heightPx']} px is the height this part gives Castellan Vane from the top of his helmet to "

@@ -16,6 +16,11 @@
 // l.20: a cast whose act's end moved while it ran, or whose body stood stunned, is left out of the lengths
 // and in for the shapes), and each such test asks that the ride shows one such cast at least.
 //
+// THE STEER OF THE DRAG (the lead's pr421 (2), Dec 16, 2026, 1:28 AM MT): on the level of the plain trim the
+// ride's own steer takes the reins on the steps `dragSteer` names, below, so that the Jarl's Frost-Wake Drag
+// is shown wherever the test rider's own road falls; every other step of that ride is the test rider's, and
+// the ride of the veteran trim has no steer.
+//
 // NOT HELD HERE, for the rides show none of it: a hit of a card on the rider (the kept-alive rider of the
 // tables was hit by none of the four cards: "Heavy once", "Hit once", "Graze once for the group" are read
 // here as ONE GROUP of the marks, not as a hit taken); the push and root shares of l.20; the WarningBudget
@@ -98,6 +103,7 @@ import { eliteBand, eliteClass, eliteNumber, eliteTrimOf } from '../../../src/si
 import { planNumber } from '../../../src/sim/enemies/index';
 import { ticksOf } from '../../../src/sim/index';
 import { RIDE_LIMIT_MS, landData, rideLevel } from './ride';
+import type { Steer } from './ride';
 
 const LAND = 5;
 const JARL = 'Frost Giant Jarl';
@@ -196,7 +202,73 @@ function arrivalSlot(seen: Pick<Seen, 'came' | 'left' | 'back'>, b: Seen['back']
   return arrivalSlot(seen, seen.back.find((r) => r.id === left.id)!);
 }
 
-function ride(level: LevelId): Seen {
+/**
+ * THE STEER OF THE DRAG (the lead's pr421 (2) and (3), Dec 16, 2026, 1:28 AM MT, in the form of his lb253 (3):
+ * what a body does with the rider near it is brought about by the ride's own steer; the fourth red of the
+ * trial). The Jarl's Frost-Wake Drag starts "while Glacial Cleave is on cooldown" with the rider inside the
+ * Drag's own range (ENEMIES-elites.md l.317), the narrower of the two (l.306). Where the test rider keeps wide
+ * after a Cleave (l.300) the Cleave has cooled before he is near again and takes the next start, and the plain
+ * ride showed no Drag at all (the elites' builder's print of Dec 16, 2026, on the trial: three Cleaves, and
+ * after each Recovery the Drag held by its own When until the next Cleave began). So the ride brings it about
+ * itself: from the step a Cleave of his has run to the end of its Recovery until his next card begins, on a
+ * step he is not stunned on, the steer takes the reins and closes on him: at him while he stands farther off
+ * than the middle of the Drag's range, from him while he stands nearer than its near edge, still between the
+ * two. The Drag is aimed at the rider on the tick it starts, so the rider stands in front. The steer reads
+ * where the Jarl stands and no place of the floor, so it holds wherever the game walks him, and it reads the
+ * Drag's range by its names: no number of the game.
+ * PICKS of this steer (l.317 names no rider and no road of his): it lets go for good once it has seen a Drag
+ * run from its Tell to the end of its Recovery with no hold on it (the cast the lengths below are read on,
+ * `clean`), or has held the reins on thirty seconds' steps; every other step of the ride is the test rider's.
+ * To undo: give the plain ride no steer again.
+ */
+function dragSteer(): Steer {
+  const near = n(DRAG, 'rangeFrom_L');
+  const far = n(DRAG, 'range_L');
+  const most = 30 * landData.stepHz;
+  /** Of each Jarl, his last card as the watch below reads a cast: its first and last phase, and whether a hold stretched it. */
+  const last = new Map<number, { card: string; first: string; state: string; since: number; until: number; held: boolean; over: boolean }>();
+  let shown = false;
+  let held = 0;
+  return (state) => {
+    const tick = state.clock.tick;
+    let him: Enemy | null = null;
+    for (const e of state.enemies) {
+      if (e.form !== 'namedElite' || e.gone || BODY[e.body] !== JARL) continue;
+      const act = e.act && e.act.state !== 'move' ? e.act : null;
+      const stunned = e.stunUntil > tick;
+      let c = last.get(e.id);
+      if (act) {
+        if (!c || c.over || c.card !== act.card) {
+          c = { card: act.card, first: act.state, state: act.state, since: act.since, until: act.until, held: stunned, over: false };
+          last.set(e.id, c);
+        } else if (c.state !== act.state || c.since !== act.since) {
+          c.state = act.state;
+          c.since = act.since;
+          c.until = act.until;
+          if (stunned) c.held = true;
+        } else {
+          if (c.until !== act.until || stunned) c.held = true;
+          c.until = act.until;
+        }
+        continue;
+      }
+      if (!c) continue;
+      if (!c.over) {
+        c.over = true;
+        if (c.card === DRAG && c.first === 'tell' && c.state === 'recover' && !c.held) shown = true;
+      }
+      if (him === null && c.card === CLEAVE && c.state === 'recover' && !stunned) him = e;
+    }
+    if (him === null || shown || held >= most) return null;
+    held += 1;
+    const away = { x: state.rider.pos.x - him.pos.x, y: state.rider.pos.y - him.pos.y };
+    const apart = Math.hypot(away.x, away.y);
+    if (apart > (near + far) / 2) return { x: -away.x, y: -away.y };
+    return apart < near ? away : { x: 0, y: 0 };
+  };
+}
+
+function ride(level: LevelId, steer?: Steer): Seen {
   const stays = new Map<number, Stay>();
   const seen: Seen = { stays: [], came: [], left: [], back: [] };
   const marks = new Set<number>();
@@ -390,7 +462,7 @@ function ride(level: LevelId): Seen {
     gems = new Set(state.field.gems.map((g) => g.id));
     coins = new Set(state.field.coins.map((c) => c.id));
     rider = { ...state.rider.pos };
-  });
+  }, undefined, steer);
   return seen;
 }
 
@@ -796,7 +868,8 @@ function reward(seen: () => Seen): void {
 
 describe(`Land 5, ${PLAIN}: the two named elites in plain trim, on the real loop (ENEMIES-elites.md l.296 to l.356)`, () => {
   let seen!: Seen;
-  beforeAll(() => { seen = ride(PLAIN); }, RIDE_LIMIT_MS);
+  // His Drag is brought about by the ride's own steer (`dragSteer`, pr421 (2)).
+  beforeAll(() => { seen = ride(PLAIN, dragSteer()); }, RIDE_LIMIT_MS);
   const got = (): Seen => seen;
 
   body(got, JARL, false);

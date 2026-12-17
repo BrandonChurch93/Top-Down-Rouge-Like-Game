@@ -4,11 +4,19 @@
 // the move is the hand's: while the beat runs a body begins no card it has not begun before. The bed has no
 // director: the test writes the beat's end into the director's bag as the director does. Every number is read
 // from the data by its name.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { proseNumber } from '../../../../src/data/index';
 import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { beatsOf, half, makeEliteBed, NEVER } from './bed';
 import type { EliteBed } from './bed';
+
+/**
+ * The time limit of every test of this file that names none beside its own title, in the machine's
+ * milliseconds: a named number of its own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: none stands on
+ * vitest's own; the keeper's row O3634). No test of this file rides the real loop. No number of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const ELITE = 'Alpha Dire Wolf';
 const FIRST = 'Triple Briar Lunge, Alpha Dire Wolf';

@@ -11,7 +11,7 @@
 // with the rider where its "When" has him (./bed PLAYS, as the card's own test), and the marks of its tell's
 // first tick are handed back. No number is typed: a size is the card's, read by its key.
 import { expect } from 'vitest';
-import { isNeutralMarkKind, neutralMarkStrays } from '../../../../src/sim/contract/index';
+import { isNeutralMarkKind, markFamilyOf, neutralMarkStrays } from '../../../../src/sim/contract/index';
 import type { Hazard, NeutralMarkKind } from '../../../../src/sim/contract/index';
 import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { half, makeEliteBed, PLAYS, start } from './bed';
@@ -88,14 +88,16 @@ export function summonPrintsSpots(heading: string): Tell {
 }
 
 /**
- * A rally's ring about the body (the key names its radius): one, printing 'aura' from the tell's first tick to
+ * A rally's ring about the body (the key names its radius): one, printing its card's word of the aura's family
+ * (`word`: the plain 'aura' for the Captain, the card's own for the four others; O1738) from the tell's first tick to
  * its last, and then locked through the card's Strike (the lead's ruling of Dec 5, 2026, 6:15 AM MT): the
  * hazard is live for the Strike's ticks and no longer, the ring where it was laid with the word and the shape
  * as written, and it hurts nobody: the rider's own module takes every tick's hits with him inside the ring,
  * and none lands.
  */
-export function ringPrintsAura(heading: string, key = 'reach_L'): { t: Tell; ring: Hazard } {
-  const AURA: NeutralMarkKind = 'aura';
+export function ringPrintsAura(heading: string, word: NeutralMarkKind, key = 'reach_L'): { t: Tell; ring: Hazard } {
+  const AURA: NeutralMarkKind = word;
+  expect(markFamilyOf(word)).toBe('aura');
   const t = tellOf(heading, true);
   const rings = t.circles(key);
   expect(rings).toHaveLength(1);

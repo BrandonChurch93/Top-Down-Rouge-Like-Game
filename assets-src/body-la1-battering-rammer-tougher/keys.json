@@ -1,0 +1,103 @@
+{
+ "note": "Made by make.py from assets-src/body-la1-battering-rammer/keys.json and own.json, never typed: the regular's own keys.json with this form's sheets and its approved figure (EN8-2). Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of EN2-2; it sets the sheet's scale and is not a key. 'unused' is a pose of a kept sheet that is no key.",
+ "reference": {
+  "key": "EN8-2",
+  "lengthPx": 468
+ },
+ "canvas": {
+  "width": 960,
+  "height": 640,
+  "footX": 480,
+  "footY": 600
+ },
+ "sheets": {
+  "t4_move.png": [
+   "cal",
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4",
+   "move-5",
+   "move-6"
+  ],
+  "t1_idlehit.png": [
+   "cal",
+   "idle-1",
+   "idle-2",
+   "hit-1",
+   "hit-2",
+   "hit-3"
+  ],
+  "t2_arrival.png": [
+   "cal",
+   "arrival-1",
+   "arrival-2",
+   "arrival-3"
+  ],
+  "t5_windup.png": [
+   "cal",
+   "windup-1",
+   "windup-2",
+   "windup-3"
+  ],
+  "t6_strike.png": [
+   "cal",
+   "strike-1",
+   "strike-2",
+   "strike-3"
+  ],
+  "t3_recovery.png": [
+   "cal",
+   "recovery-1",
+   "recovery-2",
+   "recovery-3"
+  ],
+  "t2_death.png": [
+   "cal",
+   "death-1",
+   "death-2",
+   "death-3",
+   "death-4"
+  ]
+ },
+ "size": {
+  "rule": "a sheet is cut by the regular's cut-keys.py with ONE factor: its first figure's (the regular's rule) divided by `fit`, the middle value over the sheet's keys of sqrt(painted pixels of this key / of the regular's key of the same name), both measured on the first cut (alpha over 24). Made by make.py, never typed.",
+  "sheets": {
+   "t4_move.png": {
+    "firstFigureFactor": 1.31092,
+    "fit": 1.04005,
+    "factor": 1.26044
+   },
+   "t1_idlehit.png": {
+    "firstFigureFactor": 1.20619,
+    "fit": 1.05051,
+    "factor": 1.14819
+   },
+   "t2_arrival.png": {
+    "firstFigureFactor": 0.93227,
+    "fit": 1.00183,
+    "factor": 0.93056
+   },
+   "t5_windup.png": {
+    "firstFigureFactor": 0.97297,
+    "fit": 1.04047,
+    "factor": 0.93512
+   },
+   "t6_strike.png": {
+    "firstFigureFactor": 1.04232,
+    "fit": 1.02158,
+    "factor": 1.0203
+   },
+   "t3_recovery.png": {
+    "firstFigureFactor": 0.94929,
+    "fit": 1.01581,
+    "factor": 0.93452
+   },
+   "t2_death.png": {
+    "firstFigureFactor": 1.14988,
+    "fit": 1.03663,
+    "factor": 1.10925
+   }
+  }
+ }
+}

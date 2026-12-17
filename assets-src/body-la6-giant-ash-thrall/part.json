@@ -1,6 +1,7 @@
 {
   "part": "body-la6-giant-ash-thrall",
   "pack": "la6",
+  "dangerTest": true,
   "size": {
     "px": 582,
     "L": 1.85,

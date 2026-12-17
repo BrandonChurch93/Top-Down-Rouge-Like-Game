@@ -1,7 +1,7 @@
 // The Siege Sapper (EN1-5; game-plan/ENEMIES-behaviours.md l.274 to l.309), a `Size: 1x` regular of Light health
 // that runs at the rider with a lit keg: the count of his tell's keys by the plan's own arithmetic, his line of
-// the register, and what his painter lays through the Lit Fuse (the wind-up's three keys over the tell; nothing
-// of a body at the blast, whose keys are owed: tests/world/bodies/keys.test.ts, BLAST_OWED).
+// the register, and what his painter lays through the Lit Fuse (the wind-up's three keys over the tell; the
+// strike's three and the recovery's three over the blast, row O1607 of work/OWED.md).
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
@@ -101,7 +101,22 @@ describe('the Siege Sapper\'s line of the register', () => {
     expect([...keys].sort()).toEqual([1, 2, 3].map((k) => `${SAPPER.part}/windup-${k}`));
   });
 
-  it('lays nothing of a body at the blast while its keys are owed (the rules take the body off on the strike\'s first tick; no stand-in is drawn in its place)', () => {
-    expect(laidAt({ state: 'strike', until: 1, card: SAPPER.card } as Partial<WorldItem>, 0)).toEqual([]);
+  // ROW O1607 of work/OWED.md: THE BLAST'S KEYS. The scene keeps a body that perished at its own live blast and
+  // says a living body's words of it, 'strike' then 'recover' (src/scenes/level/bodies.ts, BlastBody, BLAST_STRIKE,
+  // BLAST_RECOVER), so the card's keys have an item to be drawn on: game-plan/ENEMIES-behaviours.md l.283 (S1 the
+  // vessel opens, S2 a low pressure skirt, S3 only bent empty hoops), l.284 (R1 to R3) and l.285 ("Frames to draw:
+  // 3 / 3 / 3"). Held here: on every tick of the strike and of the recovery the painter lays ONE picture of the
+  // part's own, and over each all three keys in their order, the last held to the end.
+  it('lays, on every tick of the blast, ONE picture of his part: the strike\'s three keys over the strike, the recovery\'s three over the recovery, each in order', () => {
+    const a = regularBody(SAPPER.id, SAPPER.part).clips.attacks.get(SAPPER.card)!;
+    for (const [state, ticks, set] of [['strike', a.times.strike, 'strike'], ['recover', a.times.recovery, 'recovery']] as const) {
+      const seen: string[] = [];
+      for (let t = 0; t < ticks; t++) {
+        const laid = laidAt({ state, until: ticks, card: SAPPER.card } as Partial<WorldItem>, t).filter((name) => name !== SHADOW_FRAME);
+        expect(laid, `${state}, tick ${t}`).toHaveLength(1);
+        if (seen[seen.length - 1] !== laid[0]) seen.push(laid[0]!);
+      }
+      expect(seen, state).toEqual([1, 2, 3].map((k) => `${SAPPER.part}/${set}-${k}`));
+    }
   });
 });

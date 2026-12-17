@@ -1,0 +1,225 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Skull-Banner Warchief on the upright phone, the standard struck, his death, his fight read on an own ride, still by still, the dev page's own stills, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 3096x2404.jpg",
+ "bytes": 2407932,
+ "sha256": "9e5f0eb0ce3804baa71574f4d8a0e45d0f18e3c2eed163861fc3ffca0a2befec",
+ "main": "main caf5e0f3",
+ "tree": "4df287ab1a05eebc30b4cc38536ed40e5a7888dd",
+ "dirty": true,
+ "madeWith": {
+  "src/world/bodies/big/dev/fight-stills-sheet.py": "bac51cc91c45a67245634286f0a00ab29de97068ad32f1e084bde9d278510de3"
+ },
+ "notTheBuild": true,
+ "ride": "an own ride of part-ride.mjs in the upright phone's own window, the level of his fight, every weapon, the seed of the build",
+ "replay": "out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json",
+ "replaySha256": "a58f71ea5d342fa47ff5d6b3740eea5b73ea630cb5df5e5176ab963a6be494ca",
+ "window": "phoneUpright",
+ "pxPerL": [
+  96.44
+ ],
+ "fight": 2,
+ "pack": "out/work/giants/la6/pack",
+ "browser": "159.0.8154.6",
+ "cutPx": {
+  "left": 210,
+  "right": 290,
+  "up": 420,
+  "down": 90
+ },
+ "rows": [
+  {
+   "words": "STRIKE THE STANDARD: it stands, it topples, he lunges for the pole, heaves it up with both arms, and it stands again",
+   "cells": [
+    {
+     "name": "topple@14",
+     "step": 42620,
+     "tick": 41770,
+     "word": "rest",
+     "pxPerL": 96.4419122363506,
+     "sha256": "a69c818a89eee78d9070b34e72b758534e41578a1094cf195e054a13b4c9117e",
+     "box": [
+      629,
+      891,
+      500,
+      510
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json --fight 2 --moment \"rest::0\" --nth 0 --pack kept --after 14 --windows phoneUpright"
+    },
+    {
+     "name": "topple@16",
+     "step": 42622,
+     "tick": 41772,
+     "word": "raise",
+     "pxPerL": 96.4419122363506,
+     "sha256": "2797f9b4a97eb94cef9cdf0ee4841cab238f010042c4c3389b68c004d09c2809",
+     "box": [
+      614,
+      886,
+      500,
+      510
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json --fight 2 --moment \"rest::0\" --nth 0 --pack kept --after 16 --windows phoneUpright"
+    },
+    {
+     "name": "topple@19",
+     "step": 42625,
+     "tick": 41775,
+     "word": "raise",
+     "pxPerL": 96.4419122363506,
+     "sha256": "84851f4ae86eefc8e6cc24b9bf4e35407653e94b929b714e7858e6c75e88606b",
+     "box": [
+      615,
+      886,
+      500,
+      510
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json --fight 2 --moment \"rest::0\" --nth 0 --pack kept --after 19 --windows phoneUpright"
+    },
+    {
+     "name": "topple@40",
+     "step": 42646,
+     "tick": 41796,
+     "word": "raise",
+     "pxPerL": 96.4419122363506,
+     "sha256": "6418446cf6df13db776dcd0aedcbf3f9bf26933bcefeb72782f6d3754e2f2648",
+     "box": [
+      613,
+      886,
+      500,
+      510
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json --fight 2 --moment \"rest::0\" --nth 0 --pack kept --after 40 --windows phoneUpright"
+    },
+    {
+     "name": "topple@120",
+     "step": 42726,
+     "tick": 41876,
+     "word": "raise",
+     "pxPerL": 96.4419122363506,
+     "sha256": "b9a81b82bd8e8edb7fca9ced6c9f23fbe081a1e32fd6bbe48dc8798b8e70c421",
+     "box": [
+      623,
+      886,
+      500,
+      510
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json --fight 2 --moment \"rest::0\" --nth 0 --pack kept --after 120 --windows phoneUpright"
+    },
+    {
+     "name": "topple@137",
+     "step": 42743,
+     "tick": 41893,
+     "word": "rest",
+     "pxPerL": 96.4419122363506,
+     "sha256": "1d1a3ee8f17b3929e39de5a71d5a88341b326b7ac8cba49cd089e3eeeb7b39e7",
+     "box": [
+      582,
+      935,
+      500,
+      510
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json --fight 2 --moment \"rest::0\" --nth 0 --pack kept --after 137 --windows phoneUpright"
+    }
+   ]
+  },
+  {
+   "words": "KILLED IN THE CALL'S TELL, the standard planted beside him: the tick before, the blow, the freeze, his fall, the fade",
+   "cells": [
+    {
+     "name": "death@7",
+     "step": 43752,
+     "tick": 42902,
+     "word": "tell W1",
+     "pxPerL": 96.4419122363506,
+     "sha256": "6c15d39ac849522250d304c68421b312dbaec00be8b71b6f5c429d8210d197bb",
+     "box": [
+      601,
+      894,
+      500,
+      510
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json --fight 2 --moment \"tell:W1:0\" --nth 2 --pack kept --after 7 --windows phoneUpright"
+    },
+    {
+     "name": "death@9",
+     "step": 43754,
+     "tick": 42904,
+     "word": "no fight stands",
+     "pxPerL": 96.4419122363506,
+     "sha256": "d3774243a0d6eca0a82e176e4d512912c273aef6fa4e9dd5a09d6713085190e8",
+     "box": [
+      606,
+      882,
+      500,
+      510
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json --fight 2 --moment \"tell:W1:0\" --nth 2 --pack kept --after 9 --windows phoneUpright"
+    },
+    {
+     "name": "death@18",
+     "step": 43763,
+     "tick": 42913,
+     "word": "no fight stands",
+     "pxPerL": 96.4419122363506,
+     "sha256": "89fab32a27fe236bef71e303755f0a1e8ac5c1ef075dbead606da7d305c720fd",
+     "box": [
+      605,
+      879,
+      500,
+      510
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json --fight 2 --moment \"tell:W1:0\" --nth 2 --pack kept --after 18 --windows phoneUpright"
+    },
+    {
+     "name": "death@35",
+     "step": 43780,
+     "tick": 42930,
+     "word": "no fight stands",
+     "pxPerL": 96.4419122363506,
+     "sha256": "60adcb8dd9868bcbead2c9e23fb98f8d1f313d01c2cae8f116970992744893bc",
+     "box": [
+      605,
+      876,
+      500,
+      510
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json --fight 2 --moment \"tell:W1:0\" --nth 2 --pack kept --after 35 --windows phoneUpright"
+    },
+    {
+     "name": "death@50",
+     "step": 43795,
+     "tick": 42945,
+     "word": "no fight stands",
+     "pxPerL": 96.4419122363506,
+     "sha256": "3df0abcaad1a41753c0686ef9d26b62161bbf82c2c23c60827ddfcef70d79708",
+     "box": [
+      605,
+      876,
+      500,
+      510
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json --fight 2 --moment \"tell:W1:0\" --nth 2 --pack kept --after 50 --windows phoneUpright"
+    },
+    {
+     "name": "death@70",
+     "step": 43815,
+     "tick": 42965,
+     "word": "no fight stands",
+     "pxPerL": 96.4419122363506,
+     "sha256": "d484beb23b0fd0b67d0b1855cd4b3bc6b169d5a6ae209527efb817af0e230a2f",
+     "box": [
+      605,
+      876,
+      500,
+      510
+     ],
+     "again": "node src/world/bodies/big/dev/still.mjs --replay out/work/giants/part/la1-6-all-seed-20261202-phone-upright.json --fight 2 --moment \"tell:W1:0\" --nth 2 --pack kept --after 70 --windows phoneUpright"
+    }
+   ]
+  }
+ ],
+ "close": [
+  "topple@120",
+  "death@35"
+ ],
+ "seen": "No fault of the painted body on the phone: one standard in every cell, none doubled. Struck, it flashes white, topples and lies along the ground over the stakes; he lunges for the pole, heaves it up with both arms and it stands again. Killed in the Call's tell with the standard planted beside him: he reels, kneels beside it and goes down, the standard down with him, and both fade."
+}

@@ -1,0 +1,453 @@
+{
+ "rows": [
+  "O1565 (2)",
+  "O1565 (5)"
+ ],
+ "plan": "game-plan/ENEMIES-lords.md",
+ "part": "assets-src/body-la1-castellan-vane/part.json",
+ "keys": "assets-src/body-la1-castellan-vane/keys.json",
+ "said": "made by tests/world/rider/vane-keys-owed.test.ts from the plan's lines `Keys`, the part's sets and the sheets of keys.json; `cardNames` null: the card names no count of that kind; `short`: keys the card names more than the part holds; `sheets`: the sheets the picture tool returned that the set's keys were cut from; `ofMoreThanOneSheet`: the sets whose keys are of more than one sheet, by kind",
+ "sets": [
+  {
+   "set": "p1-v1-tell",
+   "card": "v1",
+   "kind": "tell",
+   "cardNames": 5,
+   "holds": 4,
+   "short": 1,
+   "sheets": [
+    "t1_p1sweepmid.png",
+    "t1_p1sweeptell.png"
+   ],
+   "take": true,
+   "wantsFigures": 6
+  },
+  {
+   "set": "p1-v1-strike",
+   "card": "v1",
+   "kind": "strike",
+   "cardNames": null,
+   "holds": 2,
+   "short": 0,
+   "sheets": [
+    "t2_p1sweep.png"
+   ],
+   "take": false,
+   "wantsFigures": 3
+  },
+  {
+   "set": "p1-v1-rec",
+   "card": "v1",
+   "kind": "rec",
+   "cardNames": 3,
+   "holds": 1,
+   "short": 2,
+   "sheets": [
+    "t2_p1sweep.png"
+   ],
+   "take": true,
+   "wantsFigures": 4
+  },
+  {
+   "set": "p1-v2-tell",
+   "card": "v2",
+   "kind": "tell",
+   "cardNames": 4,
+   "holds": 3,
+   "short": 1,
+   "sheets": [
+    "t1_p1thrusttell.png",
+    "t2_p1thrust.png"
+   ],
+   "take": true,
+   "wantsFigures": 5
+  },
+  {
+   "set": "p1-v2-strike",
+   "card": "v2",
+   "kind": "strike",
+   "cardNames": 4,
+   "holds": 2,
+   "short": 2,
+   "sheets": [
+    "t1_p1thrust.png",
+    "t2_p1thrust.png"
+   ],
+   "take": true,
+   "wantsFigures": 5
+  },
+  {
+   "set": "p1-v2-recopen",
+   "card": "v2",
+   "kind": "recopen",
+   "cardNames": 3,
+   "holds": 1,
+   "short": 2,
+   "sheets": [
+    "t2_p1thrust.png"
+   ],
+   "take": true,
+   "wantsFigures": 4
+  },
+  {
+   "set": "p1-v2-rec",
+   "card": "v2",
+   "kind": "rec",
+   "cardNames": 3,
+   "holds": 1,
+   "short": 2,
+   "sheets": [
+    "t1_p1thrust.png"
+   ],
+   "take": true,
+   "wantsFigures": 4
+  },
+  {
+   "set": "p2-v3-tell",
+   "card": "v3",
+   "kind": "tell",
+   "cardNames": 5,
+   "holds": 4,
+   "short": 1,
+   "sheets": [
+    "t1_p2seam.png",
+    "t2_p2piketell.png"
+   ],
+   "take": true,
+   "wantsFigures": 6
+  },
+  {
+   "set": "p2-v2-tell",
+   "card": "v2",
+   "kind": "tell",
+   "cardNames": 4,
+   "holds": 3,
+   "short": 1,
+   "sheets": [
+    "t1_p2seam.png",
+    "t1_p2thrusttell.png",
+    "t2_p2heads.png"
+   ],
+   "take": true,
+   "wantsFigures": 5
+  },
+  {
+   "set": "p2-v3-strike",
+   "card": "v3",
+   "kind": "strike",
+   "cardNames": null,
+   "holds": 1,
+   "short": 0,
+   "sheets": [
+    "t2_p2pike.png"
+   ],
+   "take": false,
+   "wantsFigures": 2
+  },
+  {
+   "set": "p2-v3-rec",
+   "card": "v3",
+   "kind": "rec",
+   "cardNames": 3,
+   "holds": 2,
+   "short": 1,
+   "sheets": [
+    "t2_p2pike.png"
+   ],
+   "take": true,
+   "wantsFigures": 4
+  },
+  {
+   "set": "p2-v6-rec",
+   "card": "v6",
+   "kind": "rec",
+   "cardNames": 3,
+   "holds": 1,
+   "short": 2,
+   "sheets": [
+    "t1_p2banner.png"
+   ],
+   "take": true,
+   "wantsFigures": 4
+  },
+  {
+   "set": "p2-v6-tell",
+   "card": "v6",
+   "kind": "tell",
+   "cardNames": 4,
+   "holds": 4,
+   "short": 0,
+   "sheets": [
+    "t1_p2bannerside.png",
+    "t1_p2bannertell.png"
+   ],
+   "take": true,
+   "wantsFigures": 5
+  },
+  {
+   "set": "p2-v2-strike",
+   "card": "v2",
+   "kind": "strike",
+   "cardNames": 4,
+   "holds": 2,
+   "short": 2,
+   "sheets": [
+    "t1_p2thrust.png",
+    "t1_p2thrusttell.png"
+   ],
+   "take": true,
+   "wantsFigures": 5
+  },
+  {
+   "set": "p2-v2-rec",
+   "card": "v2",
+   "kind": "rec",
+   "cardNames": 3,
+   "holds": 1,
+   "short": 2,
+   "sheets": [
+    "t1_p2thrust.png"
+   ],
+   "take": true,
+   "wantsFigures": 4
+  },
+  {
+   "set": "p2-v2-recopen",
+   "card": "v2",
+   "kind": "recopen",
+   "cardNames": 3,
+   "holds": 1,
+   "short": 2,
+   "sheets": [
+    "t1_p2thrust.png"
+   ],
+   "take": true,
+   "wantsFigures": 4
+  },
+  {
+   "set": "p3-v5-tell",
+   "card": "v5",
+   "kind": "tell",
+   "cardNames": 4,
+   "holds": 4,
+   "short": 0,
+   "sheets": [
+    "t1_p3hooktell.png",
+    "t1_p3tells.png"
+   ],
+   "take": true,
+   "wantsFigures": 5
+  },
+  {
+   "set": "p3-v5-strike",
+   "card": "v5",
+   "kind": "strike",
+   "cardNames": null,
+   "holds": 2,
+   "short": 0,
+   "sheets": [
+    "t1_p3hook.png"
+   ],
+   "take": false,
+   "wantsFigures": 3
+  },
+  {
+   "set": "p3-v5-rec",
+   "card": "v5",
+   "kind": "rec",
+   "cardNames": 3,
+   "holds": 1,
+   "short": 2,
+   "sheets": [
+    "t1_p3hook.png"
+   ],
+   "take": true,
+   "wantsFigures": 4
+  },
+  {
+   "set": "p3-v4-tell",
+   "card": "v4",
+   "kind": "tell",
+   "cardNames": 5,
+   "holds": 5,
+   "short": 0,
+   "sheets": [
+    "t1_p3lasttell.png",
+    "t1_p3tells.png"
+   ],
+   "take": true,
+   "wantsFigures": 6
+  },
+  {
+   "set": "p3-v4-strike",
+   "card": "v4",
+   "kind": "strike",
+   "cardNames": null,
+   "holds": 3,
+   "short": 0,
+   "sheets": [
+    "t2_p3last.png"
+   ],
+   "take": false,
+   "wantsFigures": 4
+  },
+  {
+   "set": "p3-v4-rec",
+   "card": "v4",
+   "kind": "rec",
+   "cardNames": 3,
+   "holds": 1,
+   "short": 2,
+   "sheets": [
+    "t2_p3lastrec.png"
+   ],
+   "take": true,
+   "wantsFigures": 4
+  },
+  {
+   "set": "p3-v4-recopen",
+   "card": "v4",
+   "kind": "recopen",
+   "cardNames": 3,
+   "holds": 2,
+   "short": 1,
+   "sheets": [
+    "t2_p3lastrec.png"
+   ],
+   "take": true,
+   "wantsFigures": 4
+  },
+  {
+   "set": "p3-v2-tell",
+   "card": "v2",
+   "kind": "tell",
+   "cardNames": 4,
+   "holds": 3,
+   "short": 1,
+   "sheets": [
+    "t1_p3tellhead.png",
+    "t1_p3thrusttell.png"
+   ],
+   "take": true,
+   "wantsFigures": 5
+  },
+  {
+   "set": "p3-v2-strike",
+   "card": "v2",
+   "kind": "strike",
+   "cardNames": 4,
+   "holds": 2,
+   "short": 2,
+   "sheets": [
+    "t1_p3thrust.png",
+    "t1_p3thrusttell.png"
+   ],
+   "take": true,
+   "wantsFigures": 5
+  },
+  {
+   "set": "p3-v2-rec",
+   "card": "v2",
+   "kind": "rec",
+   "cardNames": 3,
+   "holds": 1,
+   "short": 2,
+   "sheets": [
+    "t1_p3thrust.png"
+   ],
+   "take": true,
+   "wantsFigures": 4
+  },
+  {
+   "set": "p2-v6-strike",
+   "card": "v6",
+   "kind": "strike",
+   "cardNames": null,
+   "holds": 1,
+   "short": 0,
+   "sheets": [
+    "t2_p2bannerside.png"
+   ],
+   "take": false,
+   "wantsFigures": 2
+  },
+  {
+   "set": "p3-v2-recopen",
+   "card": "v2",
+   "kind": "recopen",
+   "cardNames": 3,
+   "holds": 1,
+   "short": 2,
+   "sheets": [
+    "t1_p3gasp.png"
+   ],
+   "take": true,
+   "wantsFigures": 4
+  }
+ ],
+ "short": {
+  "tell": 5,
+  "strike": 6,
+  "rec": 15,
+  "recopen": 7
+ },
+ "shortInAll": 33,
+ "ofMoreThanOneSheet": {
+  "tell": [
+   "p1-v1-tell",
+   "p1-v2-tell",
+   "p2-v3-tell",
+   "p2-v2-tell",
+   "p2-v6-tell",
+   "p3-v5-tell",
+   "p3-v4-tell",
+   "p3-v2-tell"
+  ],
+  "strike": [
+   "p1-v2-strike",
+   "p2-v2-strike",
+   "p3-v2-strike"
+  ],
+  "rec": [],
+  "recopen": []
+ },
+ "takes": {
+  "said": "NOT MADE, COUNTED: a set is owed a take where it is short of its card's count or is a tell of more than one sheet; `atLeast` is one take a set; `sheetsByFigures`: how many kept sheets hold how many figures (the passed-in figure counted); `wantMoreThanAnySheetHolds`: the sets whose one sheet would want more figures than any kept sheet holds",
+  "atLeast": 23,
+  "sets": [
+   "p1-v1-tell",
+   "p1-v1-rec",
+   "p1-v2-tell",
+   "p1-v2-strike",
+   "p1-v2-recopen",
+   "p1-v2-rec",
+   "p2-v3-tell",
+   "p2-v2-tell",
+   "p2-v3-rec",
+   "p2-v6-rec",
+   "p2-v6-tell",
+   "p2-v2-strike",
+   "p2-v2-rec",
+   "p2-v2-recopen",
+   "p3-v5-tell",
+   "p3-v5-rec",
+   "p3-v4-tell",
+   "p3-v4-rec",
+   "p3-v4-recopen",
+   "p3-v2-tell",
+   "p3-v2-strike",
+   "p3-v2-rec",
+   "p3-v2-recopen"
+  ],
+  "sheetsByFigures": {
+   "4": 35,
+   "5": 2
+  },
+  "mostFigures": 5,
+  "wantMoreThanAnySheetHolds": [
+   "p1-v1-tell",
+   "p2-v3-tell",
+   "p3-v4-tell"
+  ]
+ }
+}

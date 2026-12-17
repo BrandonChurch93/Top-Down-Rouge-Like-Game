@@ -428,6 +428,10 @@ describe('the giants prepared up to the take', () => {
       }
       expect(recipe.includes('## The takes made'), folder).toBe(made.length > 0);
       expect(recipe).toContain(plan.sentence);
+      // O2084: every giant is prepared again since the ruling, so no recipe keeps the line of Dec 3 or its words (the
+      // rows of ASSETS.md written before the ruling keep it, above: nothing already sent is rewritten)
+      expect(recipe, `${folder}: the recipe holds the withdrawn line no more`).not.toContain(WITHDRAWN);
+      expect(recipe, `${folder}: the recipe names no plan of the account`).not.toContain("the account's plan");
       expect(recipe).toContain(plan.parent.cut.sha256);
       expect(recipe).toContain(plan.parent.crop.sha256);
       expect(recipe).toContain(plan.parent.blob);

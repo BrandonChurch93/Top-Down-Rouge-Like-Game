@@ -1,0 +1,187 @@
+{
+ "sheet": "Dusk Knight - Work In Progress - The Fox Plunder-Rider's FALL, upright phone, his Gore cut short and his fall at play step by step on an own ride, the dev page's own pixels, NOT THE BUILD, 100 and 200 percent, main caf5e0f3 - 2498x3005.jpg",
+ "bytes": 2074620,
+ "sha256": "31041016f4b98f4c291a43fd13efe6983c9edc7f98dbe6dd5a9d4711a3d0d172",
+ "main": "main caf5e0f3",
+ "tree": "aa3a7ee090d4af147db422674a7a98349ea9d6e4",
+ "notTheBuild": true,
+ "ride": "an own ride of the sixth level of the first land by the rider that plays every weapon, seed 20261203, recorded in the upright phone's window on Dec 11, 2026; not a stored ride",
+ "replay": {
+  "file": "out/work/giants/part/la1-6-all-seed-20261203-phone-upright.json",
+  "sha256": "d1abacd94f18dc1a7fd9819326fb0a4e0a237f2bff40e498239cd54dbb73b60a",
+  "steps": 40176,
+  "playedAgainEqual": true
+ },
+ "window": {
+  "name": "phoneUpright",
+  "width": 1179,
+  "height": 2556
+ },
+ "look": "enemy_la1_fox_plunder_rider",
+ "play": {
+  "nth": 5,
+  "of": 6,
+  "enemy": 1328,
+  "form": "boss",
+  "tougher": false,
+  "card": "R3",
+  "spans": "tell 14115 to 14168 (54), strike 14169 to 14169 (1), recover none",
+  "shownFrozen": [],
+  "lastLivingStep": 14169,
+  "felledShown": [
+   "bleed",
+   "rot",
+   "shock"
+  ]
+ },
+ "pack": [
+  "common",
+  "la1",
+  "la4",
+  "la5",
+  "la7",
+  "la8"
+ ],
+ "browser": "159.0.8154.6",
+ "again": "node src/world/bodies/big/dev/regular-steps.mjs --replay out/work/giants/part/la1-6-all-seed-20261203-phone-upright.json --window phoneUpright --look enemy_la1_fox_plunder_rider --nth 5 --every 2 --lead 0 --tail 0 --after 220 --follow 600x520:300:380 --pack out/work/giants/capb/pack --out out/work/giants/regular-steps/fox-phone",
+ "every": {
+  "walk": 6,
+  "tell": 18,
+  "strike": 2,
+  "recover": 4,
+  "gone": 24
+ },
+ "close": [
+  "gone",
+  2
+ ],
+ "cutPx": [
+  110,
+  190,
+  200,
+  50
+ ],
+ "rows": [
+  {
+   "state": "tell",
+   "steps": 54,
+   "every": 18,
+   "cells": [
+    {
+     "step": 14115,
+     "sha256": "0ab627aff6b45addbfae9401ff4ca4b7aeef5315ad7a653f7687f2371ecef0af",
+     "shown": [
+      "bleed",
+      "rot"
+     ]
+    },
+    {
+     "step": 14133,
+     "sha256": "d94be66f1b5bb038af1ffff3da1749d06078ae6970001924743639745b49481b",
+     "shown": [
+      "bleed",
+      "rot",
+      "shock"
+     ]
+    },
+    {
+     "step": 14151,
+     "sha256": "f811937285b4e21f7997d1fea1adcaf0c388ef1ca4b2b9643a1357f499b1f9c7",
+     "shown": [
+      "bleed",
+      "rot",
+      "shock"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "strike",
+   "steps": 1,
+   "every": 2,
+   "cells": [
+    {
+     "step": 14169,
+     "sha256": "54be65dae404821438a40b2f71533540ce6b93f44de47e29ebdb5048d735869c",
+     "shown": [
+      "bleed",
+      "rot",
+      "shock"
+     ]
+    }
+   ]
+  },
+  {
+   "state": "gone",
+   "steps": 220,
+   "every": 24,
+   "cells": [
+    {
+     "step": 14171,
+     "sha256": "5771f6713705b5f65e31f8577b7f8a8edb45fe9bf1fd7d29d70402409d49dce6"
+    },
+    {
+     "step": 14195,
+     "sha256": "b5828d0d5eb042294322f80039a1c1e8241fcc3c3ca33cf78d8f90322a78e0da"
+    },
+    {
+     "step": 14219,
+     "sha256": "a910bd3e3b27d903c24c1680c3df9b9087da2fe044fc9e3af452acc65065734d"
+    },
+    {
+     "step": 14243,
+     "sha256": "54ecd3245682b574807c4eb66c5a27ef1c5f405c659019e254ac534247e73cc5"
+    },
+    {
+     "step": 14267,
+     "sha256": "fe06cf48566d2c77edbba83c73880c5133e96984426ae47e6881f05d11c3c28e"
+    },
+    {
+     "step": 14291,
+     "sha256": "5462efeca15ae4e09e8cc27c9cb3107bf78560fb5c6a2c3b0425fa8a6f8acbfb"
+    },
+    {
+     "step": 14315,
+     "sha256": "f8eabf6380e950853ab2ca11ca2ba623076755f40ba492eda27f67a5d00a5688"
+    },
+    {
+     "step": 14339,
+     "sha256": "7586d896f4e1cd4ad80ce22a7f7f4d2cccc38309468d9f4b76e8a59f7d2a6439"
+    },
+    {
+     "step": 14363,
+     "sha256": "d6b14921c9ba419e341e69ebba4fbf0165480fd44e7922397492849f8201986a"
+    },
+    {
+     "step": 14387,
+     "sha256": "95f41504a8fc58cd58c433276375b03bf58da8dabac6633338d13349d3c9273d"
+    }
+   ]
+  }
+ ],
+ "seen": "He is felled at the first step of the strike of his Gore. Two screens of the game cover most of his fall on this ride (the level's cards from his death, then the treasure and the weapon's evolving): the rider chooses at once, and the rules' clock stands under a screen. When the field is seen again (14321) he lies in the key before his last, the burst of treasure painted over him; from 14325 his last key, the wreck, with the ring of loose coins small on the ground round it, fades under the short spray; all is gone by 14339. The knight stands on the spot.",
+ "closeSteps": [
+  14321,
+  14323,
+  14325,
+  14327,
+  14329,
+  14331,
+  14333,
+  14335,
+  14337,
+  14339,
+  14341
+ ],
+ "goneSteps": [
+  14171,
+  14389
+ ],
+ "felledShown": [
+  "bleed",
+  "rot",
+  "shock"
+ ],
+ "strikeIs": "HIS GORE",
+ "pictureEvery": 2
+}

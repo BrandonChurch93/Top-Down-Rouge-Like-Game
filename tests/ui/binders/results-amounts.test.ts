@@ -21,7 +21,7 @@ import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { lineMeasure, needOf, over, widths, wordWidth } from '../../../src/ui/own-words';
 import type { State } from '../../../src/sim/contract/index';
 import { layoutsOf } from '../fit/walk';
-import { composedOf, roomOf, wonOf } from './g2-kit';
+import { FAMILIES, TEXT_SIZES, composedOf, roomOf, wonOf } from './g2-kit';
 
 /** A ride ended by a death (`toDefeat` of tests/app/helpers.ts): a state with its end and its receipt, for the binder. */
 function ended(): { state: State; ui: ReturnType<ReturnType<typeof makeCore>['ui']> } {
@@ -74,10 +74,13 @@ describe('the results: the amounts of the gold lines', () => {
     const narrow: string[] = [];
     /** The files, not the sideways phone's, whose lines the binder made as wide as the list beside the sum. */
     const beside = new Map<string, string>();
+    /** The screen, the family and the Text size of each file counted, as the end of its name tells them. */
+    const counted = new Set<string>();
     for (const screen of screens) for (const { file, name } of layoutsOf(screen)) {
       const sample = pairs(file.elements);
       if (sample.length === 0) continue;
       files += 1;
+      counted.add(`${screen}${name.slice(name.lastIndexOf(`_${file.shape}`), name.lastIndexOf('.'))}`);
       // The widest digit of the amounts' face at this file's size: the amount of each count of digits is made of it.
       const one = sample[0]!.amount;
       const wide = [...DIGITS].sort((a, b) => wordWidth(one, file, b)! - wordWidth(one, file, a)!)[0]!;
@@ -126,6 +129,9 @@ describe('the results: the amounts of the gold lines', () => {
     }
     console.log(`gold lines: ${files} files, ${held} amounts laid, ${drawn} composed, ${grown} lines' words on a line more in a row grown for them, ${narrow.length} narrower than their words${narrow.length > 0 ? `; the first: ${narrow.slice(0, 3).join(' | ')}` : ''}; ${stood} right edges stood where the file has them; ${beside.size} files not of the sideways phone with the sum beside the list: ${[...beside.keys()].join(', ')}`);
     expect(files).toBeGreaterThan(0);
+    // Every carried file (the header): each screen of the binder has a file counted of each family at each Text
+    // size (./g2-kit.ts `FAMILIES`, `TEXT_SIZES`); the moments stay words, no line here counts them.
+    expect(screens.flatMap((screen) => FAMILIES.flatMap((family) => TEXT_SIZES.map((size) => `${screen}_${family}${size}`))).filter((triple) => !counted.has(triple)), 'a screen, a family and a Text size with no file counted').toEqual([]);
     expect(stood).toBeGreaterThan(0);
     // The form is the room's under the save's banner alone: no calm file of the computer, the iPad or the upright phone has it.
     // And the form is a strip's of the things a ride won (row O1789), where the strip takes the room the banner
@@ -133,6 +139,8 @@ describe('the results: the amounts of the gold lines', () => {
     // weapon revealed).
     expect([...beside].filter(([, moment]) => roomOf(moment) === null && !STRIPS.includes(moment)).map(([name]) => name)).toEqual([]);
     expect(drawn).toBeGreaterThan(files);
+    // The title's last clause is asked inside a fork: some line's words did ask a line more, so it was asked of something.
+    expect(grown).toBeGreaterThan(0);
     expect(narrow).toEqual([]);
   });
 });

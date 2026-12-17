@@ -73,7 +73,7 @@ export const OUTRIDER = {
   /** PICK O4 (a bound of the work and the grain of the curve, no look of its own): a piece of the ribbon, in ribbon widths, and the most pieces laid. */
   piece: 5, most: 96,
   /**
-   * PICK O5 (l.157 "gold" on the Scorched Wastes' pale sand; kit/FAULTS.md, a thing not seen on its ground): under
+   * PICK O5 (l.157 "gold" on the Scorched Wastes' pale sand, where gold alone is lost: the painter's reason): under
    * the gold lies the plan's dark, standing out past it on each side by this share of the plan's dark edge
    * (`edge_dark_L`, by name). The gold itself is as broad as the row's ribbon width.
    */

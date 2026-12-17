@@ -3,8 +3,8 @@
 // itemDropped and freezeEnded (R7) and the size of a gem on pickupCollected (R8). Every expected number is
 // read from the data, computed from it, or made by the test itself; none of the game is typed.
 import { describe, expect, it, vi } from 'vitest';
-import { levels, planTable, settingNumber } from '../../../src/data/index';
-import { levelId, stubModules, ticksOf } from '../../../src/sim/contract/index';
+import { courtyardPillars, levels, planTable, settingNumber } from '../../../src/data/index';
+import { levelId, planPoint, stubModules, ticksOf } from '../../../src/sim/contract/index';
 import type { Bounds, SimEvent } from '../../../src/sim/contract/index';
 import { LINE, PICKUP, PROP, field } from '../../../src/sim/field/index';
 import { BRIDGE, WALLED_COURTYARD } from '../../../src/sim/field/maps';
@@ -165,6 +165,24 @@ describe('propBroken and itemDropped (Contract 3, R7; SOUND.md P013, P014)', () 
     }
     expect(laid).toBeGreaterThan(0);
     expect(told).toBe(laid);
+  });
+
+  // Row O4331: the cases above ask a free place, where the place asked and the place the item came to lie
+  // are one and the same; here the place asked is a pillar's own, so the two differ and the event must tell
+  // the second (src/sim/field/index.ts, placePickup: "where it came to lie").
+  it('an item asked where a pillar stands tells itemDropped where it came to lie, not where it was asked', () => {
+    const land = levels[0]!;
+    const yard = land.levels.find((l) => SHAPE_OF.get(l.level) === WALLED_COURTYARD)!;
+    const f = fieldFixture({ level: levelId({ land: land.number, level: yard.level }) });
+    // The place asked: the centre of the first pillar the plan pins in the Courtyard.
+    const pillar = courtyardPillars()[0]!;
+    const asked = planPoint(pillar.x_L, pillar.y_L);
+    f.ctx.takeEvents();
+    field.place(f.state, f.ctx, { kind: 'pickup', pos: { ...asked }, pickup: PICKUP.horn, amount: 0 });
+    const laid = f.state.field.pickups[f.state.field.pickups.length - 1]!;
+    // The case's own premise: the place asked is not free, so the item came to lie at another.
+    expect(laid.pos).not.toEqual(asked);
+    expect(ofType(f, 'itemDropped')).toEqual([{ type: 'itemDropped', kind: PICKUP.horn, pos: laid.pos }]);
   });
 });
 
