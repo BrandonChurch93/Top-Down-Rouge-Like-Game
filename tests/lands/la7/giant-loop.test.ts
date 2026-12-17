@@ -566,6 +566,8 @@ describe.each(WAYS.flatMap((w) => GIANTS.map((g) => ({ ...w, g, where: whereOf(g
 
     it.each(SEEDS)('$name, addenda 010 rule 4 and 011 rule 3: the third place tells one attack at most, inside its time, and on its first tick where the knight is not beyond the added attack\'s far end', ({ seed }) => {
       const r = of(seed);
+      // The map's row O4334: the walk below asks nothing of a ride with a freeze in every loop. Such a ride is red here, by its name; none is passed in silence.
+      expect(plainOf(r).length, `${g.kind} ${way} ${seed}: loops in which the giant stood under no freeze`).toBeGreaterThan(0);
       for (const { i, loop, at, told } of plainOf(r)) {
         if (SAY) console.log(`THIRD ${g.kind} ${way} ${seed} loop ${i + 1}: at ${at - loop.start}, apart ${r.apart[at]}, told ${told.map((a) => `${a.name} ${a.told - at}`).join('; ')}, open ${loop.open.from - at} for ${loop.open.to - loop.open.from}`);
         expect(told.length, `loop ${i + 1}: told from its third place on`).toBeLessThanOrEqual(1);
@@ -602,6 +604,10 @@ describe.each(WAYS.flatMap((w) => GIANTS.map((g) => ({ ...w, g, where: whereOf(g
 
     it.each(SEEDS)('$name, addendum 011 rules 3 and 4: where the knight is beyond the far end on the third place\'s first tick and nothing is told in it, he was beyond it for the whole of the added attack\'s own time, and the opening follows on its tick', ({ seed }) => {
       const r = of(seed);
+      // The map's row O4334: the walk below asks nothing of a ride that holds no such place. Of addendum 011's own subject (the condition of the floor below) a ride
+      // without one is red here, seed by seed; of every other ride it is said, not passed in silence.
+      if (way === 'round' && g.added.name === G.bulwark.name) expect(emptyOf(r).length, `${g.kind} ${way} ${seed}: third places that told nothing with the knight beyond the far end`).toBeGreaterThan(0);
+      else if (emptyOf(r).length === 0) console.log(`ASKED NOTHING ${g.kind} ${way} ${seed}: no third place told nothing with the knight beyond the far end, so addendum 011 rules 3 and 4 asked nothing of this ride`);
       for (const { i, loop, at } of emptyOf(r)) {
         const what = `loop ${i + 1}, its third place begun at ${at}`;
         for (let tick = at; tick < at + ADDED_SLOT; tick += 1) expect(beyond(r, tick), `${what}: the knight beyond ${g.beyondL} L at tick ${tick} (${r.apart[tick]})`).toBe(true);
@@ -653,6 +659,10 @@ describe.each(WAYS.flatMap((w) => GIANTS.map((g) => ({ ...w, g, where: whereOf(g
 
     it.each(SEEDS)('$name, addendum 005 rules 1 and 3: where a loop\'s first told attack is the added one, both slots passed, and it is told two slots and two rests after the loop began', ({ seed }) => {
       const r = of(seed);
+      // The map's row O4334: the walk below asks nothing of a ride that holds no such loop. Where every seed held one (MEASURED Dec 15, 2026 at the row's parent 86ff3619: the
+      // knight kept far of the giants but the Heavy, and the Heavy's rider round the wall) a ride without one is red here, seed by seed; of every other ride it is said.
+      if (way === 'far' ? g.added.name !== G.bulwark.name : way === 'round' && g.added.name === G.bulwark.name) expect(passedOf(r).length, `${g.kind} ${way} ${seed}: loops whose first told attack is the added one`).toBeGreaterThan(0);
+      else if (passedOf(r).length === 0) console.log(`ASKED NOTHING ${g.kind} ${way} ${seed}: no loop's first told attack is the added one, so addendum 005 rules 1 and 3 asked nothing of this ride`);
       for (const { i, loop, first } of passedOf(r)) due(r, first.told, loop.start, loop.start + 2 * (SLOT + REST), `loop ${i + 1}, the ${first.name}`);
     });
 

@@ -32,7 +32,8 @@
 //   (D) THE PAUSE dulls at once, to the budget's strength, and stays; when it ends the dulling runs back in a
 //       straight line over the time to recover, as the volume does.
 //   (E) A WARNING, THE HAND AND THE CHEST dull nothing; the Pause dulls under a deeper drop too; a Pause that
-//       begins on the way back dulls at once; a Pause begun twice tells the filter nothing more.
+//       begins on the way back dulls at once; a Pause begun twice tells the filter nothing more. THE ENTRANCE
+//       OF A LORD takes the music down and dulls nothing either (the map's row O4191).
 //   (F) BEFORE THE TAP a Pause is remembered and the music is dulled when the sound starts; a run that ends
 //       ends the dulling.
 //   (G) THE PLAN'S BUDGET of today makes a filter only if the data holds the strength.
@@ -57,7 +58,8 @@
 //
 // NOT HELD, each said: what a real browser sounds like (no file of music exists; ElevenLabs is 0); the app's own
 // call with the key (src/app/core.ts, the app's builder's, a failing test of his first); "the lord's own entrance
-// sound alone, with no music under it" (l.186): NOT BUILT, its moments asked of the lords' builder.
+// sound alone, with no music under it" (l.186): it is built since (src/sound/drop.ts) and held by
+// tests/sound/lord-entrance.test.ts; of it this file holds only that it dulls nothing, (E).
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
@@ -335,6 +337,24 @@ describe('the dulling of the music on the Pause', () => {
     near(hzIn(LONG_S), MADE_HZ);
     end('pause');
     near(hzIn(LONG_S), MADE_OPEN_HZ);
+  });
+
+  // The map's row O4191: the case above lays the warning, the hand and the chest, and no line of this file laid the
+  // entrance of a lord, a drop of the music as they are (src/sound/drop.ts): so an entrance that dulled beside the
+  // Pause would have been said by nothing here.
+  it('(E) the entrance of a lord takes the music down and dulls nothing either', () => {
+    const { context, begin, end, hz, hzIn, filter } = engine(made());
+    const frequency = filter().frequency as FakeParam;
+    const told = frequency.told;
+    const music = context.gains[MUSIC]!.gain;
+    const loud = music.value;
+    begin('entrance');
+    // The entrance is on: the music is lower than it was. Without it the lines below would say nothing.
+    expect(music.value).toBeLessThan(loud);
+    near(hz(), MADE_OPEN_HZ);
+    end('entrance');
+    near(hzIn(LONG_S), MADE_OPEN_HZ);
+    expect(frequency.told).toBe(told);
   });
 
   it('(E) a Pause that begins on the way back dulls at once, and one begun twice or ended when it is not on tells the filter nothing', () => {

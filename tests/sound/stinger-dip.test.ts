@@ -29,6 +29,8 @@
 //       dip at once and is back at once as the stinger is over.
 //   (J) WHAT CHANGES NOTHING: the browser's word that the stinger is over, said twice; and a budget that hands no
 //       ramp and no fade, where a track has no volume of its own: such a track is not dipped (a pick).
+//   (K) THE PREMISES OF THE ASKS ABOVE (the map's row O4207), beside (A): the list says the dip of no track; and
+//       under the plan's drop every track stands where `near` tells it from its own level.
 //
 // THE PICKS, each marked in src and in the report (work/reports/land-7.md): which stingers (the list's words, no
 // id typed); how deep (the plan says "dips" and no number: as under the level-up hand); from when to when (the
@@ -262,6 +264,18 @@ describe('the stingers the music dips under, by the list\'s own words', () => {
     console.log(`stinger dip: ${dippers.length} of the ${stingers.length} stingers of the music list say the music dips under them (${dippers.join(', ')}); ${tracks.length} tracks; the plan's drop ${DROP_DB} dB (a share of ${under(DROP_DB).toFixed(3)}), ${RECOVER_S} s to recover`);
     expect(typeof readers.dipsMusic, 'the sound\'s door hands a reader of the list\'s words').toBe('function');
     expect(Object.keys(music).filter((cue) => readers.dipsMusic!(cue))).toEqual(dippers);
+  });
+
+  // The map's row O4207: in the case above the ask that no dipper is a track cannot fall, for this file itself
+  // parts the tracks from the stingers by the one word of the list; and its ask that the plan's drop is over
+  // nothing lets through a drop too small for `near` to tell from none, under which every ask of a dip below
+  // would pass with no dip. The asks here hold what those lean on.
+  it('(K) the list says the dip of no track, and under the plan\'s drop every track stands where `near` tells it from its own level', () => {
+    expect(tracks.filter((cue) => DIP_WORDS.test(whereOf(cue)))).toEqual([]);
+    for (const track of tracks) {
+      const { base } = engine(planBudget()).settled(track);
+      expect(base * under(DROP_DB), `${track}: under the plan's drop`).not.toBeCloseTo(base, DIGITS);
+    }
   });
 });
 

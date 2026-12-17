@@ -122,6 +122,9 @@ describe('THE FIFTH WAY\'S COST IN THE REAL LEVEL AT A PHIAL\'S FREEZE, MEASURED
     // and no judged view moves. So the case's ride is a file the judged folder holds in the case's window (by the
     // window's word in the file's name: tools/lib/judged-ride.mjs, replayName), or a file of the bodies' own folder:
     // read from the folders, not typed. It was "a file of the own folder" alone. The own ride stays as it lies.
+    // BY THE LEAD'S pr479 (2) AND (3), Dec 16, 2026, 11:26 AM MT: the line stands at the WINDOW alone and no level is
+    // typed; and a judged ride is held here BY ITS NAME ALONE: the record holds no sum of a judged ride (the own
+    // rides' sums it holds are asked above) and none is typed by hand. Both are asked once the maker writes them.
     const c = M.cases.phoneSideways!, word = c.window.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
     const judged = readdirSync(resolve('judged')).filter((f) => new RegExp(`-seed-\\d+-${word}\\.json$`).test(f)).map((f) => `judged/${f}`);
     expect([...own, ...judged]).toContain(c.ride);
@@ -186,15 +189,19 @@ describe('THE FIFTH WAY\'S COST IN THE REAL LEVEL AT A PHIAL\'S FREEZE, MEASURED
   // fullest Freeze by a Phial on the computer holds fewer bodies than the ride this was first measured on. MEASURED in
   // that Freeze, twice the same day, each run alone: the added picture on every held body cost about a tenth and under
   // a tenth at the median (the two figures are in work/reports/bodies_builder.md). So the rules' own Freezes are held
-  // to cost MORE than the colour alone, and the tenth is held where the screen is fullest, in the stand-in. A time of a
-  // software drawing moves from run to run: the draw calls (the test above) do not.
+  // to cost MORE than the colour alone. THE TENTH WAS HELD where the screen is fullest, in the stand-in, UNTIL DEC 16,
+  // 2026 (the lead's pr466 (4)); since then no time of the stand-in is held to a bar in this test: its lines hold the
+  // stand-in's count of draw calls and that its quotient is the division of its two medians. A time of a software
+  // drawing moves from run to run: the draw calls (the test above) do not.
   it('THE REASON OF THE ORDER\'S SECOND HALF, BY THE COUNT (pr466): laid on every held body the added picture adds no fewer draw calls over the colour alone than there are held bodies in view on the fullest screen (the stand-in), its quotient is the division of the two medians written, and it costs more than the colour alone in the rules\' own Freezes', () => {
     // TURNED BY THE LEAD'S pr466 (4), Dec 16, 2026, 9:41 AM MT. This line held the stand-in's time over the colour alone
     // to more than a tenth, and that time moves from run to run (1.103 in the record of Dec 6, called narrow then; 1.073
     // on Dec 16). It holds no time to a bar now. It holds the count: the lay on every held body adds no fewer draw calls
     // over the colour alone than there are held bodies in view; and that the quotient written is the division of the two
-    // medians written. The order of Dec 6 stands and the game is as built, the added picture over a mark alone: the
-    // cheaper road on every figure of the record (the last test of this file).
+    // medians written. THE COUNT LINE IS A GUARD BEHIND THE TEST ABOVE (the lead's pr479 (6)), which asks of every case
+    // two draw calls a held BAKED body in view: the stronger ask wherever half or more of the held in view are baked
+    // (MEASURED Dec 16, 2026 in the record of that day: all were; no line asks it). The order of Dec 6 stands and the game is as built, the added picture over a
+    // mark alone (the last test of this file holds its time under a tenth over the colour alone in every case).
     const cap = M.cases[STAND_IN]!;
     expect(cap.drawCalls.all.draws - cap.drawCalls.tint.draws).toBeGreaterThanOrEqual(cap.held.inView);
     expect(cap.timeMs.allOverTint.median).toBeCloseTo(cap.timeMs.all.median / cap.timeMs.tint.median, 3);
