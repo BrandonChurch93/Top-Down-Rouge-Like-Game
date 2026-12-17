@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=stick | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=refused | only=list | only=fault | only=review | only=turn | only=net | only=parts | only=cut]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=stick | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse | only=face | only=gap | only=refused | only=list | only=fault | only=review | only=turn | only=net | only=parts | only=cut]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -119,7 +119,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'stick' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' || only === 'taps' || only === 'press' || only === 'taken' || only === 'parts' || only === 'cut' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'stick' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' || only === 'refused' || only === 'list' || only === 'fault' || only === 'review' || only === 'turn' || only === 'net' || only === 'taps' || only === 'press' || only === 'taken' || only === 'parts' || only === 'cut' || only === 'gap' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -2265,24 +2265,188 @@ try {
 
   // THE TOLD FACING SIDE (R101, the input `face`; game-plan/GAME-PLAN-systems.md l.93, D4; GAME-PLAN-settings.md
   // l.49, l.51, l.279): on the built live page in the computer's window. By the mouse: Mouse control set to Face
-  // by clicks, then the pointer's side of the knight is told, taken away when the pointer leaves the window, and
+  // by clicks, then the pointer's side of the knight is told, held when the pointer leaves the window (kit/addenda/065,
+  // rule 3: its last place holds), and
   // the mouse steers nothing (the keys do). By the controller: Right-stick facing turned on by a click, then the
   // right stick's lean past the dead zone is told and its letting go takes it away. What is read is the rules'
   // own: state.rider.faceTold and the ride's log. The dead zone and the distance are the data's.
-  if (only === null || only === 'face') {
+  if (only === null || only === 'face' || only === 'gap') {
     const name = windows[0][0];
-    for (const by of ['mouse', 'stick']) {
-      const tag = `${name}: face by the ${by === 'mouse' ? 'mouse' : 'right stick'}`;
+    // THE FIELD BY THE PAGE'S OWN WORD (the lead's cm388 of Dec 17, 2026): the screens the page itself rides on, read
+    // from src/ui/flow.ts `LIVE_SCREENS` as it stands in the tree (src/app/game.ts `ground`: a ride and one of these);
+    // none is typed here. Where the line is not found the list is empty and every telling below is no reading.
+    const LIVE = (/export const LIVE_SCREENS: readonly string\[\] = \[([^\]]*)\];/.exec(readFileSync(at('src', 'ui', 'flow.ts'), 'utf8'))?.[1] ?? '').split(',').map((w) => w.trim().replace(/^'|'$/g, '')).filter((w) => w !== '');
+    // THE SIX RIDES (the lead's cm415 and cm417 of Dec 17, 2026; floor reader 5's terms of 2:44:59 PM and his ordered
+    // inventory of 2:48:02 PM). WHY: the ride of log 4c13cf81 waited at its first hand's checkpoint with nothing
+    // sent (299 steps by the mouse, 376 by the stick) and each of the two long rides then stood on the screen defeat
+    // before its last tellings (stamps at tick 1,414 and 1,104); eight tellings were refused by the helper and one
+    // say of a rule printed PASS over a refused telling. WHAT: the same tellings, each once and in its old order,
+    // ride on SIX fresh rides, A to C by the mouse and D to F by the right stick, each with the whole route, its
+    // says and its close as they stood. A state the old ride handed on is laid anew by a deed the text had (a wake
+    // by the deed of 6 in B, of 14 in C, of 29 in F; the walk over the Pause and the three tellings 23 to 25 again
+    // in E). The first hand's checkpoint is the helper as it stood, called where it stood in A and in D, and in B and
+    // E at a place where the pointer is silent and nothing is told. No deed, wait, guard, clock, seed, route or
+    // number of the game is turned; no deed is made within a checkpoint.
+    // `PLAN`: every member of each ride in its order, TYPED FROM THE PLAN and held against what the helpers
+    // themselves lay (`member`, `ridden`). `tell`: one of the 33 tellings that stood (each once); `wake`: a telling
+    // added to lay a told side anew (3); `again`: a telling of D made again in E (3): 39 readings. The others are
+    // no readings and are members of their ride's group all the same: `walk` (the clicks of a walk, answered for
+    // by `walked`), `door` (a Pause opened and closed), `key` (the block of the key), `pause` (the deed under the
+    // Pause), `checkpoint` (the first hand's).
+    const ROUTE = ['walk', 'the route, by clicks alone'];
+    const OVER = [['door', 'the Pause opened, each click of the walk laid, back to the Pause and on to the ride'], ['walk', 'the walk over the Pause to Face, by clicks']];
+    const PLAN = {
+      A: [
+        ROUTE,
+        ['tell', 'the pointer where the click of Ride left it'],
+        ['tell', 'a move shorter than the dead zone'],
+        ['tell', 'a move of a pointer the browser calls touch'],
+        ['tell', 'a move of a pointer the browser calls pen'],
+        ['tell', 'the pointer moved straight over him, the first move of the ride past the dead zone'],
+        ['checkpoint', 'behind the first wake straight over him, before the pointer to his right and to his left'],
+        ['tell', 'the pointer to his right'],
+        ['tell', 'the pointer to his left'],
+        ['tell', 'the pointer out of the window'],
+        ['tell', 'the pointer back, to his right'],
+      ],
+      B: [
+        ROUTE,
+        ['wake', 'the pointer to his right, the wake of this ride'],
+        ['key', 'a key held to the left while the pointer tells'],
+        ['tell', 'the pointer within the dead zone of the knight, on his left'],
+        ['tell', 'a touch that lands on the field and lifts'],
+        ['tell', 'the pointer still behind the touch'],
+        ['checkpoint', 'behind the pointer lying still behind the touch, before the move shorter than the dead zone'],
+        ['tell', 'a move shorter than the dead zone behind the touch'],
+        ['tell', 'the pointer moved again, to his left'],
+      ],
+      C: [
+        ROUTE,
+        ['wake', 'the pointer moved again, to his left, the wake of this ride'],
+        ['tell', 'a second touch that lands and lifts'],
+        ['pause', 'the pointer moved far to his right under the Pause'],
+        ['door', "the Pause opened and closed by the page's own door"],
+        ['tell', 'the pointer where it lay under the Pause'],
+        ['tell', 'the pointer moved again, to his left, behind the Pause'],
+      ],
+      D: [
+        ROUTE,
+        ['tell', 'the right stick inside the dead zone'],
+        ['tell', 'the right stick to the right'],
+        ['tell', 'the right stick to the left'],
+        ['tell', 'the right stick straight up'],
+        ['tell', 'the right stick let go'],
+        ...OVER,
+        ['checkpoint', 'behind the walk over the Pause to Face, before the pointer moved far to his right, then far to his left'],
+        ['tell', 'the pointer moved far to his right, then far to his left'],
+        ['tell', 'the right stick leaned to the right, the pointer not moved'],
+        ['tell', 'the right stick let go, the pointer not moved'],
+      ],
+      E: [
+        ROUTE,
+        ...OVER,
+        ['again', 'the pointer moved far to his right, then far to his left'],
+        ['again', 'the right stick leaned to the right, the pointer not moved'],
+        ['again', 'the right stick let go, the pointer not moved'],
+        ['tell', 'the pointer still behind the stick'],
+        ['checkpoint', 'behind the pointer lying still behind the stick, before the move shorter than the dead zone'],
+        ['tell', 'a move shorter than the dead zone behind the stick'],
+        ['tell', 'the pointer moved again, straight under him, behind the stick'],
+        ['tell', 'the pointer moved again, to his right'],
+      ],
+      F: [
+        ROUTE,
+        ...OVER,
+        ['wake', 'the pointer moved again, to his right, the wake of this ride'],
+        ['tell', 'the left stick leaned to the right, the pointer not moved'],
+        ['tell', 'the left stick let go, the pointer not moved'],
+        ['tell', 'the pointer still behind the left stick'],
+        ['tell', 'the pointer moved again, far to his right, then far to his left'],
+      ],
+    };
+    /** The kinds of the plan that are readings, and how many of each the lead's ruling holds (cm415, cm417): typed from the plan, no number of the game. */
+    const READS = ['tell', 'wake', 'again'];
+    const HELD = { tell: 33, wake: 3, again: 3 };
+    /** A reading the helper did not refuse: it carries its list `unknown`, and the list is empty. Anything else is refused. */
+    const valid = (t) => t !== null && typeof t === 'object' && Array.isArray(t.unknown) && t.unknown.length === 0;
+    // NO SAY OF A RULE PRINTS PASS OVER A READING THE HELPER REFUSED (the lead's cm414 (4) and cm415; floor reader
+    // 5's term 3: log 4c13cf81 l.108 printed PASS on the Pause over the refused telling of l.107, and log 2f3e08be
+    // l.98 over that of l.97). `reads`: every reading the say's clause reads. Where each is valid the say is the say
+    // it was, clause and words; where one is refused it falls by words of its own, NO CREDIT, and no fall of its rule.
+    const ruled = (tag, reads, ok, text) => {
+      const no = reads.filter((t) => !valid(t)).map((t) => String(t?.what ?? 'no reading'));
+      if (no.length > 0 || reads.length === 0) return [false, `${tag}: NO CREDIT, UNKNOWN OF THE PAGE, no fall of a rule: this say reads ${reads.length} readings and the helper refused ${no.length} of them (${no.map((w) => `"${w}"`).join(', ')}): it prints no PASS and tells no fall of its rule; its words were: ${text}`];
+      return [ok, text];
+    };
+    // THE GROUP OF A RIDE (cm415; floor reader 5's term 4): the members the helpers laid in this ride against the
+    // plan's, by kind, name and order, each not refused. Each `why` begins with a word of its own and a colon.
+    const grouped = (plan, parts) => {
+      const why = parts.filter((p) => !valid(p)).map((p) => `refused: the ${p?.kind} "${p?.what}"`);
+      const want = plan.map(([kind, what]) => `${READS.includes(kind) ? 'tell' : kind}: ${what}`);
+      const got = parts.map((p) => `${p?.kind}: ${p?.what}`);
+      for (const w of new Set(want)) { const n = got.filter((g) => g === w).length; if (n !== 1) why.push(`${n === 0 ? 'missing' : 'twice'}: the member "${w}" was laid ${n} times`); }
+      for (const g of new Set(got)) if (!want.includes(g)) why.push(`stray: a member no plan names: "${g}"`);
+      if (why.length === 0 && JSON.stringify(got) !== JSON.stringify(want)) why.push('order: the members do not stand in the order of the plan');
+      return why;
+    };
+    // THE INVENTORY (cm415: "inventory names/order/identities of all 33 originals and six added readings
+    // independently, plus each close/stall, not counts alone"; floor reader 5's term 5): the readings the helper
+    // itself laid, by ride, name and order, against the plan's; each group said once; each ride's page closed once
+    // with one STALLS line of a page that answered (tests/app/stall-watch.mjs `stallsHeld` says once where it lays
+    // that line). It falls on a name missing, twice, strange or out of its place.
+    const inventory = (plan, ridden, groups, closes) => {
+      const why = [];
+      const legs = Object.keys(plan);
+      const named = (kind) => legs.flatMap((leg) => plan[leg].filter(([k]) => k === kind).map(([, what]) => what));
+      if (READS.some((kind) => named(kind).length !== HELD[kind]) || new Set(named('tell')).size !== HELD.tell || named('again').some((what) => !named('tell').includes(what))) why.push(`plan: the plan does not hold ${JSON.stringify(HELD)}, the old ones each once: ${JSON.stringify(Object.fromEntries(READS.map((kind) => [kind, named(kind).length])))}`);
+      const want = legs.flatMap((leg) => plan[leg].filter(([kind]) => READS.includes(kind)).map(([, what]) => `${leg}: ${what}`));
+      const got = ridden.map((t) => `${t.leg}: ${t.what}`);
+      for (const w of want) { const n = got.filter((g) => g === w).length; if (n !== 1) why.push(`${n === 0 ? 'missing' : 'twice'}: the reading "${w}" was ridden ${n} times`); }
+      for (const g of new Set(got)) if (!want.includes(g)) why.push(`stray: a reading no plan names: "${g}"`);
+      if (why.length === 0 && JSON.stringify(got) !== JSON.stringify(want)) why.push('order: the readings do not stand in the order of the plan');
+      for (const leg of legs) { const n = groups.filter((g) => g === leg).length; if (n !== 1) why.push(`${n === 0 ? 'group-missing' : 'group-twice'}: the group ${leg} was said ${n} times`); }
+      for (const g of new Set(groups)) if (!legs.includes(g)) why.push(`group-stray: a group no plan names: "${g}"`);
+      for (const leg of legs) { const c = closes.filter((k) => k.leg === leg); if (c.length !== 1 || c[0].lines !== 1 || c[0].gone !== false) why.push(`close: the page of ride ${leg}: ${JSON.stringify(c)}: one close with one STALLS line of a page that answered is looked for`); }
+      return why;
+    };
+    /** What the helpers laid in the rides: the readings (`tell`), the groups said, the pages closed. */
+    const ridden = [];
+    const groups = [];
+    const closes = [];
+    // `gap`: the helper of the tellings asked of itself in the driven drive (part F below); it rides with the whole
+    // check and by `only=gap`, and not by `only=face`.
+    for (const leg of [...(only === 'gap' ? [] : Object.keys(PLAN)), ...(only === 'face' ? [] : ['gap'])]) {
+      const by = leg === 'gap' ? 'gap' : 'ABC'.includes(leg) ? 'mouse' : 'stick';
+      const began = Date.now();
+      const tag = `${name}: ${by === 'gap' ? 'the stamps of a telling, in the driven drive' : `face by the ${by === 'mouse' ? 'mouse' : 'right stick'}, ride ${leg} of six`}`;
       const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
       await context.addInitScript(OWN_PAUSE_WATCH);
       const page = await context.newPage();
       const faults = [];
       page.on('pageerror', (e) => faults.push(String(e.message)));
       // The controller of this check: both sticks at rest, no button down; `aim` leans its right stick.
+      // THE STAMPS (the lead's cm387 of Dec 17, 2026, part C; this check's own, the page's code hears nothing of
+      // them): every event of a pointer the page can hear is stamped in its own task, before the page's own ears
+      // (capture, at the window), with its type, kind, place, whether the browser made it (`real`), the screen, whether
+      // a ride stands and the tick. A pointer's leaving is stamped where the page listens for it (the document's root).
+      // A lean of the pad is stamped at the first asking of the pads behind it (the page asks once a picture, src/app/
+      // game.ts `pollPad`). A hand is stamped by `handAway` below before it is answered.
       await page.addInitScript((there) => {
         window.__aim = [0, 0];
+        window.__stamps = [];
+        window.__padDue = false;
+        window.__stamp = (of) => {
+          let screen = null;
+          let rides = false;
+          let tick = null;
+          try { const g = window.game; if (g) { screen = g.screen(); const s = g.state(); rides = s !== null; tick = s === null ? null : s.clock.tick; } } catch { /* the page is not up yet */ }
+          window.__stamps.push({ n: window.__stamps.length, ...of, screen, rides, tick });
+        };
+        for (const type of ['pointermove', 'pointerdown', 'pointerup', 'pointercancel', 'pointerleave']) {
+          window.addEventListener(type, (e) => { if (type !== 'pointerleave' || e.target === document.documentElement) window.__stamp({ type, kind: e.pointerType, x: e.clientX, y: e.clientY, real: e.isTrusted }); }, true);
+        }
         const pad = { connected: true, get axes() { return [0, 0, window.__aim[0], window.__aim[1]]; }, buttons: Array.from({ length: 17 }, () => ({ pressed: false })) };
-        navigator.getGamepads = () => (there ? [pad] : []);
+        navigator.getGamepads = () => { if (window.__padDue === true) { window.__padDue = false; window.__stamp({ type: 'pad', axes: [...pad.axes] }); } return there ? [pad] : []; };
       }, by === 'stick');
       const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
       const until = (fn, ms, arg = null) => page.waitForFunction(fn, arg, { timeout: ms }).then(() => true, () => false);
@@ -2292,7 +2456,13 @@ try {
         const k = window.game.controls().find((b) => b.id === id && b.enabled && !b.unseen);
         return k ? { x: r.left + ((k.x + k.width / 2) / c.width) * r.width, y: r.top + ((k.y + k.height / 2) / c.height) * r.height } : null;
       }, id);
-      const click = async (id) => { const at = await middle(id); if (at === null || at.fault) return false; await page.mouse.click(at.x, at.y); return true; };
+      // Where the last click lay on the page: the pointer lies there until it is moved (kit/addenda/065, rule 3).
+      let clicked = null;
+      // `lies`: where the pointer lies as this check last sent it, the place a move of steps begins at (playwright-core
+      // lib/coreBundle.js `Mouse.move`: nought and nought on a page not yet moved on). `clicks`: the clicks since the last answer for a walk.
+      let lies = { x: 0, y: 0 };
+      const clicks = [];
+      const click = async (id) => { const at = await middle(id); if (at === null || at.fault) return false; await page.mouse.click(at.x, at.y); clicked = at; lies = { x: at.x, y: at.y }; clicks.push(id); return true; };
       /** The ride as the rules hold it: the told side, the log's `face` and `steer` inputs, and where a point `ahead` L to the knight's right lies on the page. */
       const ride = (ahead = 0) => run((ahead) => {
         const g = window.game;
@@ -2309,8 +2479,475 @@ try {
           reach: g.core.data.number('mouse_steer_full_L'), dead: g.core.data.number('gamepad_deadzone'), wait: g.core.data.stepHz,
         };
       }, ahead);
-      const stepped = async (steps) => { const from = (await ride())?.tick ?? 0; return until((to) => (window.game.state()?.clock.tick ?? 0) >= to, 20000, from + steps); };
-      const aim = (x, y) => run(([x, y]) => { window.__aim = [x, y]; }, [x, y]);
+      // A HAND OVER THE RIDE (MEASURED Dec 17, 2026, the first ride of the rules text, log 3417c2a7 l.100: screen
+      // level_up at tick 423, and nothing of the pointer heard behind it): the says of 065 make this ride longer than
+      // the first hand is far. A hand is answered as a press does, its first card that can be pressed (as the part of
+      // the fights above does), by the page's own control (`window.game.pressControl`) and not by a click, a touch, a
+      // key or a controller: the pointer is not moved and nothing rules 3 and 4 hear is used (floor reader 5's term
+      // (1) of Dec 17, 2026). `window.__hands` counts the presses. It gives back whether no hand stands.
+      const handAway = () => until(() => {
+        const g = window.game;
+        if (g.screen().id !== 'level_up') return true;
+        const card = g.controls().find((c) => c.id.startsWith('card:') && c.enabled);
+        // The hand's screen and tick are stamped BEFORE the press (cm387: "Stamp the first hand before answering it").
+        if (card !== undefined) { window.__stamp({ type: 'hand' }); if (g.pressControl(card.id) === true) window.__hands = (window.__hands ?? 0) + 1; }
+        return false;
+      }, 20000);
+      // The wait ends at the step asked or at a hand; a hand is answered and the wait goes on, four times at most. It
+      // gives back whether the step asked was reached (counted). A wait that ran out with no hand ends there.
+      const stepped = async (steps) => {
+        const to = ((await ride())?.tick ?? 0) + steps;
+        for (let n = 0; n < 4; n++) {
+          // A hand not answered within its look ends the wait there, not counted (floor reader 5's turn two).
+          if (!(await handAway())) return false;
+          await until((to) => (window.game.state()?.clock.tick ?? 0) >= to || window.game.screen().id === 'level_up', 20000, to);
+          if (await run((to) => (window.game.state()?.clock.tick ?? 0) >= to, to)) return true;
+          if (!(await run(() => window.game.screen().id === 'level_up'))) return false;
+        }
+        return false;
+      };
+
+      // THE STAMPS OF A TELLING (the lead's cm387 and cm388 of Dec 17, 2026; this check's own: no line of the game, of a
+      // clock, of the pictures, of the stall watch, of the order of a deed's events or of a wait is turned). WHY: three
+      // rides of this part on one build (logs 5fd8e52f, 61fae9bc, d896c5e9) each met a hand between the look before a
+      // deed and the read behind it, and the print could not say whether the page had heard the deed on the field.
+      // WHAT STANDS NOW:
+      // (1) The deeds of a telling go by the senders below (`move`, `make`, `aim`). Each takes its LAST LOOK in ONE task
+      //     of the page straight before its events (`look`: the screen, whether it is the field, the tick, the hands
+      //     answered, the count of stamps and the place asked, read fresh). Events made in the page and a lean of the
+      //     pad are made in that very task.
+      // (2) Before the FIRST event of a telling, and never behind one, a hand found by the look is answered by
+      //     `handAway` as it stands, and the look is made anew (four looks at most). A deed is made once.
+      // (3) At the reading the stamps must be the events sent: the same number, type, kind, order and places, each on
+      //     the field, their ticks in order behind the look. A place the browser hands is `Math.fround` of the place
+      //     sent (MEASURED in the logs above: 282.1333333333334 sent, 282.1333312988281 handed); a place of an event
+      //     made in the page is read off the event itself.
+      // (4) A hand answered behind the deed, in the wait or at the reading, stands only where its tick is the last
+      //     event's tick plus `WHOLE_STEP` or more: one whole step of the field lies between them. A hand at the read
+      //     behind the deed (`atDeed`) is credited only so, and only to a telling that sent events and whose stamps
+      //     hold in all else; a telling that sent none keeps the guard as it was.
+      // (5) THE FIELD is what the page itself rides on (`LIVE` above, with a ride that stands): no screen passes for
+      //     not being a hand (cm388).
+      // (6) The move made on purpose under the Pause is answered for apart (`paused`: the same compare, each event
+      //     under the Pause); the clicks of a walk over screens apart (`walked`: a real mouse's alone, one press and
+      //     one lift a click; their places and their moves are printed and not asked, NOT MEASURED).
+      // Anything else, a stamp too many or too few, a read that failed: the helper's own say falls, UNKNOWN OF THE
+      // PAGE and no fall of a rule. No say of a rule, no clause, no wait and no count below is turned.
+      const WHOLE_STEP = 2; // The lead's cm387: "hand tick >= last stamp + 2". A measure of this check, not a number of the game.
+      let r = null;
+      /** The pad's axes as this check last set them (left stick, right stick). */
+      let pads = [0, 0, 0, 0];
+      /** The stamps of the page answered for so far, and the tick of the last event among them. */
+      let seen = 0;
+      let lastTick = null;
+      /** The telling, or the deed under the Pause, under way. */
+      let h = null;
+      /** Where a fall of the helper's own say goes: the check's `say`, but for part F, whose cases ask that the helper refused (it hands a list). */
+      let refused = null;
+      const voided = (text) => { if (refused !== null) refused.push(text); else say(false, text); };
+      /** The members of this ride's group, as the helpers lay them (`grouped` above holds them against the plan). */
+      const parts = [];
+      const member = (kind, what, unknown) => { const m = { kind, what, unknown }; parts.push(m); return m; };
+      /** The say of a rule over the readings it reads (`ruled` above). */
+      const rule = (reads, ok, text) => say(...ruled(tag, reads, ok, text));
+      // ONE TASK OF THE PAGE: the look, the place asked (`ahead` L to the knight's right, as `ride` reckons it; `to`, a
+      // place of the page; `under`, the straight place `upright` seeks) and, where a deed made in the page is handed
+      // and the field stands (or `force`), the deed itself. The count of stamps is read before the deed.
+      const look = (place, deed, force) => run(([place, deed, force, LIVE]) => {
+        const g = window.game;
+        const s = g.state();
+        const screen = g.screen();
+        const seen = { screen, field: s !== null && LIVE.includes(screen.id), tick: s === null ? null : s.clock.tick, hands: window.__hands ?? 0, stamps: window.__stamps.length, at: null, spot: null, made: null };
+        if (s === null) return seen;
+        const b = document.getElementById('stage').getBoundingClientRect();
+        if (place !== null && 'ahead' in place) seen.at = { x: b.left + ((s.rider.pos.x + place.ahead - (s.view.x - s.view.w / 2)) / s.view.w) * b.width, y: b.top + ((s.rider.pos.y - (s.view.y - s.view.h / 2)) / s.view.h) * b.height };
+        if (place !== null && 'to' in place) seen.at = place.to;
+        if (place !== null && 'under' in place) { seen.spot = window.__seek(place.under); seen.at = seen.spot.x === null ? null : { x: seen.spot.x, y: seen.spot.y }; }
+        if (deed === null || !(seen.field || force)) return seen;
+        const sent = (target, type, init) => { const e = new PointerEvent(type, init); target.dispatchEvent(e); return { type, kind: e.pointerType, x: e.clientX, y: e.clientY, real: false }; };
+        if (deed.make === 'alien' && seen.at !== null) seen.made = [sent(window, 'pointermove', { pointerId: 7, pointerType: deed.kind, clientX: seen.at.x, clientY: seen.at.y, bubbles: true, cancelable: true })];
+        if (deed.make === 'leave') seen.made = [sent(document.documentElement, 'pointerleave', { pointerType: 'mouse' })];
+        if (deed.make === 'touch' && seen.at !== null) {
+          const init = { pointerId: 9, pointerType: 'touch', button: 0, clientX: seen.at.x, clientY: seen.at.y, bubbles: true, cancelable: true };
+          seen.made = [sent(document.getElementById('stage'), 'pointerdown', init), sent(window, 'pointerup', init)];
+        }
+        if (deed.make === 'aim') { window.__aim = deed.to; window.__padDue = true; seen.made = []; }
+        if (deed.make === 'lean') { window.__lean = deed.to; window.__padDue = true; seen.made = []; }
+        return seen;
+      }, [place, deed, force, LIVE]);
+      // The last look of a sender. Off the field a deed of the page is made all the same, once, as the text before
+      // this one made it: its stamps then say where it fell.
+      const sight = async (place = null, deed = null) => {
+        const t = h;
+        const first = t.from === null;
+        let s = await look(place, deed, false);
+        for (let n = 0; n < 4 && first && !s.fault && !s.field && s.screen.id === 'level_up'; n++) {
+          if (!(await handAway())) break;
+          s = await look(place, deed, false);
+        }
+        if (!s.fault && deed !== null && s.made === null) s = await look(place, deed, true);
+        if (first) { t.from = s.fault ? seen : s.stamps; t.clear = s.field === true; t.hands0 = s.fault ? null : s.hands; t.tick0 = s.fault ? null : s.tick; }
+        return s;
+      };
+      // A MOVE OF THE MOUSE, the browser's own, in `steps` places as playwright hands them (playwright-core lib/
+      // coreBundle.js `Mouse.move`: from + (to - from) * (i / steps)). `between`: part F's alone, what the page does
+      // between the look and the events (the very gap the look cannot shut); the rides above hand none.
+      const move = async (place, steps, between = null) => {
+        const s = await sight(place);
+        if (between !== null) await between();
+        if (s.fault) { h.sent.push({ type: 'no look', look: s }); return s; }
+        if (s.at === null) return s;
+        for (let i = 1; i <= steps; i++) h.sent.push({ type: 'pointermove', kind: 'mouse', x: Math.fround(lies.x + (s.at.x - lies.x) * (i / steps)), y: Math.fround(lies.y + (s.at.y - lies.y) * (i / steps)), real: true });
+        await page.mouse.move(s.at.x, s.at.y, { steps });
+        lies = { x: s.at.x, y: s.at.y };
+        return s;
+      };
+      // A DEED MADE IN THE PAGE (a pointer the browser calls a touch or a pen, a pointer's leaving, a touch that lands
+      // and lifts) or A LEAN OF THE PAD, in the task of its look.
+      const make = async (deed, place = null) => {
+        const s = await sight(place, deed);
+        if (s.fault || s.made === null) { h.sent.push({ type: 'not made', look: s }); return s; }
+        if (deed.make === 'aim') pads = [pads[0], pads[1], deed.to[0], deed.to[1]];
+        if (deed.make === 'lean') pads = [deed.to[0], deed.to[1], pads[2], pads[3]];
+        h.sent.push(...(deed.make === 'aim' || deed.make === 'lean' ? [{ type: 'pad', axes: pads }] : s.made));
+        return s;
+      };
+      const aim = (x, y) => make({ make: 'aim', to: [x, y] });
+      /** The stamps of the page from the last answer on. */
+      const stamps = () => run((seen) => window.__stamps.slice(seen), seen);
+      const account = (got) => {
+        if (!Array.isArray(got)) return;
+        seen += got.length;
+        for (const g of got) if (g.type !== 'hand' && typeof g.tick === 'number') lastTick = g.tick;
+      };
+      // THE PROOF: what the stamps say of the deed `t` sent. Each `why` begins with a word of its own and a colon.
+      const proven = (t, got, under) => {
+        if (!Array.isArray(got)) return { why: [`unread: the stamps of the page were not read: ${JSON.stringify(got)}`], events: [], hands: [] };
+        const why = [];
+        const from = t.from ?? seen;
+        const events = got.filter((g) => g.type !== 'hand' && g.n >= from);
+        const bare = (e) => JSON.stringify([e.type, e.kind ?? null, e.x ?? null, e.y ?? null, e.real ?? null, e.axes ?? null]);
+        if (got.some((g) => g.type !== 'hand' && g.n < from)) why.push('stray: a stamp no telling answers for stands before the last look');
+        if (events.length !== t.sent.length) why.push(`count: ${t.sent.length} events sent, ${events.length} heard`);
+        else if (events.some((e, i) => bare(e) !== bare(t.sent[i]))) why.push('other: the events heard are not the events sent, by type, kind, order or place');
+        if (events.some((e) => !(e.rides === true && (under === 'pause' ? e.screen?.id === 'pause' : LIVE.includes(e.screen?.id))))) why.push(under === 'pause' ? 'off: an event not under the Pause' : 'off: an event off the field');
+        if (events.some((e, i) => typeof e.tick !== 'number' || e.tick < (i === 0 ? (t.tick0 ?? e.tick) : events[i - 1].tick))) why.push('order: the ticks of the events do not stand in order behind the look');
+        let last = lastTick;
+        const hands = [];
+        for (const g of got) {
+          if (g.type !== 'hand') { if (g.n >= from && typeof g.tick === 'number') last = g.tick; continue; }
+          hands.push(g.tick);
+          if (events.length > 0 && g.n >= from && g.n < events.at(-1).n) why.push('split: a hand answered between the events');
+          if (typeof g.tick !== 'number' || (last !== null && g.tick < last + WHOLE_STEP)) why.push(`near: a hand at tick ${g.tick}, the last event at tick ${last}: no whole step of the field between them`);
+        }
+        return { why, events, hands };
+      };
+      // A DEED MADE ON PURPOSE UNDER THE PAUSE, no telling: its events are answered for here.
+      const paused = async (what, act) => {
+        const t = h = { what, sent: [], from: null, clear: false, hands0: null, tick0: null };
+        await act();
+        const got = await stamps();
+        const proof = proven(t, got, 'pause');
+        if (proof.why.length > 0 || t.sent.length === 0) voided(`${tag}: UNKNOWN OF THE PAGE, no fall of a rule: the deed under the Pause "${what}" is not answered for: ${JSON.stringify({ why: proof.why, sent: t.sent, stamps: got })}`);
+        account(got);
+        return member('pause', what, [...proof.why, ...(t.sent.length === 0 ? ['count: nothing was sent under the Pause'] : [])]);
+      };
+      // THE CLICKS OF A WALK OVER SCREENS, no telling.
+      const walked = async (what) => {
+        const got = await stamps();
+        const of = Array.isArray(got) ? got.filter((g) => g.type !== 'hand') : [];
+        const count = (type) => of.filter((g) => g.type === type).length;
+        const mouse = of.every((g) => g.kind === 'mouse' && g.real === true && ['pointermove', 'pointerdown', 'pointerup'].includes(g.type));
+        const off = !Array.isArray(got) || !mouse || count('pointerdown') !== clicks.length || count('pointerup') !== clicks.length;
+        if (!Array.isArray(got) || !mouse || count('pointerdown') !== clicks.length || count('pointerup') !== clicks.length) voided(`${tag}: UNKNOWN OF THE PAGE, no fall of a rule: the clicks of "${what}" are not answered for: ${JSON.stringify({ clicks, stamps: got })}`);
+        console.log(`page-check: NOTE  ${tag}: ${what}: ${clicks.length} clicks, stamped ${count('pointerdown')} presses, ${count('pointerup')} lifts and ${count('pointermove')} moves of a real mouse, on the screens ${[...new Set(of.map((g) => g.screen?.id ?? null))].join(', ')}`);
+        clicks.length = 0;
+        account(got);
+        return member('walk', what, off ? ['clicks: the clicks of the walk are not answered for'] : []);
+      };
+      // WHAT A TELLING HANDS ON BESIDE WHAT WAS TOLD (floor reader 5's terms (2) and (3) of Dec 17, 2026): `clear`, the
+      // last look before the first event of the deed lay on the field (a hand is looked for and answered before it: a
+      // move made under a hand is a move under a screen by rule 3 and does not count); `counted`, the wait reached its
+      // step; `screen`, the screen at the reading; `hands`, the hands answered on this page so far, and `met`, those
+      // answered within this telling behind that look; `heard`, the events sent and stamped with their ticks, and the
+      // ticks of the hands stamped; `unknown`, why the telling is no reading of the field (empty where it is one).
+      const tell = async (what, act) => {
+        const t = h = { what, sent: [], from: null, clear: false, hands0: null, tick0: null };
+        await act();
+        // A telling with no deed: the look all the same, and a hand before it answered.
+        if (t.from === null) await sight();
+        const clear = t.clear;
+        // `atDeed`: ONE read of the screen straight behind the deed and before the wait (floor reader 5's turn one of
+        // Dec 17, 2026): a hand cannot close of itself, so a hand that stood at the deed stands at this read.
+        const deedAt = await run((LIVE) => { const g = window.game; const screen = g.screen(); return { screen, field: g.state() !== null && LIVE.includes(screen.id) }; }, LIVE);
+        const atDeed = deedAt.fault ? deedAt : deedAt.screen;
+        const counted = await stepped(r.wait);
+        const first = await ride();
+        // `again`: a hand that stands at the reading behind a counted wait is answered by the same helper and the
+        // reading is taken again, ONCE, on the field (floor reader 5's ruling of Dec 17, 2026, 12:50 PM), as the wait
+        // does with a hand that opens inside it; the hand so answered counts in `met`. The first reading is NOT
+        // dropped (his term of 12:51 PM): it is handed on as `under` with its tick, and the two must be EQUAL in
+        // what the says read (the side told, the count of faces, the last face, the count of steers), so no reading
+        // that would make a rule's say fall is replaced by one that makes it stand.
+        const again = counted && first.screen.id === 'level_up';
+        const away = again ? await handAway() : true;
+        const now = again ? await ride() : first;
+        const read = (of) => ({ told: of.told, faces: of.faces, last: of.last, steers: of.steers, tick: of.tick });
+        const both = again ? { under: read(first), field: read(now) } : {};
+        const same = !again || JSON.stringify({ ...both.under, tick: 0 }) === JSON.stringify({ ...both.field, tick: 0 });
+        const hands = await run(() => window.__hands ?? 0);
+        const got = await stamps();
+        const proof = proven(t, got, 'field');
+        account(got);
+        // A hand at the read behind the deed: credited to a deed of events proven heard a whole step before it.
+        const hand = atDeed.id === 'level_up';
+        const credited = t.sent.length > 0 && proof.why.length === 0;
+        const why = [...proof.why];
+        if (!clear) why.push('look: the last look before the deed did not lie on the field');
+        if (hand ? !credited : !deedAt.field) why.push(hand ? 'deed-hand: a hand stood at the read behind the deed' : 'deed-screen: the screen at the read behind the deed is not the field');
+        if (!counted) why.push('wait: the wait did not reach its step');
+        if (!away) why.push('answer: the hand at the reading was not answered');
+        if (!same) why.push('unequal: the reading under the hand and the reading on the field are not equal');
+        if (!LIVE.includes(now.screen.id)) why.push('reading: the screen at the reading is not the field');
+        const met = hands - t.hands0;
+        const heard = { sent: t.sent.length, events: proof.events.length, ticks: proof.events.map((e) => e.tick), hands: proof.hands };
+        if (why.length > 0) voided(`${tag}: UNKNOWN OF THE PAGE, no fall of a rule: the telling "${what}" is no reading of the field: ${JSON.stringify({ why, clear, atDeed, counted, again, ...both, screen: now.screen, tick: now.tick, hands, met, sent: t.sent, stamps: got })}`);
+        member('tell', what, why);
+        ridden.push({ leg, what, valid: why.length === 0 });
+        return { what, told: now.told, faces: now.faces, last: now.last, steers: now.steers, clear, atDeed, counted, again, ...both, screen: now.screen, hands, met, heard, unknown: why };
+      };
+
+      // THE FIRST HAND'S CHECKPOINT (the lead's cm402 and cm404 of Dec 17, 2026). WHY: in the ride of log 2f3e08be the
+      // first hand of the mouse's ride opened WITHIN the move of three places of the telling "the pointer to his left"
+      // (the first place heard on the field at tick 404, the two behind it under the hand; the hand's one stamp tick
+      // read there is 410). WHAT: ONE place of the
+      // ride, behind a reading and before the next deed, where this check sends NOTHING and lets the ride run until
+      // its first hand opens of itself; the hand is answered by the helper that stood (`handAway`), once. Behind a
+      // hand answered HERE (under the wait, or one standing at the look) the wait that stood is made whole
+      // (`stepped(r.wait)`) and must be counted (`wait`) BEFORE the last read, so that a face told in the first steps
+      // behind the hand is read. A hand already met on this page in an earlier wait is the checkpoint met: no wait is
+      // made, nothing is sent and no second hand may be answered here. `hands`: the hands answered behind the
+      // checkpoint are not the first hand alone, once (one exactly where it was answered here; as many as before it
+      // where it was met before).
+      // WHAT IT ASKS, or the helper's own say falls (UNKNOWN OF THE PAGE, no fall of a rule; its words by their first
+      // word): `unread`, a read failed; `bound`, no hand opened within the bound, by the ride's own tick (the bound is
+      // the page's `handLimitSteps`, the bound this check gives a first hand everywhere else; `limit` is part F's
+      // alone); `answer`, the hand was not answered; the words of `proven` with nothing sent (`count`, an event of a
+      // pointer or of the pad stamped within the window: no input is added; `stray`, `off`, `order`, `near`);
+      // `unequal`, the side told, the count of faces, the last face and the count of steers are not the same before
+      // the window, under the hand and behind it; `field`, the ride does not stand on the field behind it.
+      // No deed is made, none is made again, no wait of a telling and no say is turned. `inside` is part F's alone:
+      // what the page does once the window stands open (the clock of the driven drive, and the faults F asks of it).
+      const firstHand = async (what, limit = null, inside = null) => {
+        const t = h = { what, sent: [], from: null, clear: false, hands0: null, tick0: null };
+        const ok = (of) => of !== null && of !== undefined && !of.fault;
+        const read = (of) => (ok(of) ? { told: of.told, faces: of.faces, last: of.last, steers: of.steers } : null);
+        const before = await ride();
+        const pre = await run(() => window.__hands ?? 0);
+        // The look: a hand that stands at it is answered there, as before the first event of a telling.
+        const s = await sight();
+        const hands0 = await run(() => window.__hands ?? 0);
+        const bound = limit ?? (await run(() => window.game.handLimitSteps()));
+        const waited = !s.fault && typeof s.tick === 'number' && hands0 === 0 && typeof bound === 'number';
+        let under = null;
+        let opened = false;
+        let away = true;
+        let counted = null;
+        let ran = null; // what the checkpoint's own wait gave back (cm407): false where it was refused or ran out in real time.
+        if (waited) {
+          if (inside !== null) await inside();
+          const to = s.tick + bound;
+          ran = await until((to) => { const g = window.game; return g.screen().id === 'level_up' || (g.state()?.clock.tick ?? to) >= to; }, Math.ceil(bound / r.wait) * 1000 + 20000, to);
+          under = await ride();
+          // The hand counts where it opened at a tick of the bound; a hand that stands is answered all the same.
+          opened = ran === true && ok(under) && under.screen.id === 'level_up' && under.tick <= to;
+          if (ok(under) && under.screen.id === 'level_up') { away = await handAway(); if (away) counted = await stepped(r.wait); }
+        } else if (typeof pre === 'number' && typeof hands0 === 'number' && hands0 > pre) counted = await stepped(r.wait); // a hand answered at the look
+        const now = await ride();
+        const hands = await run(() => window.__hands ?? 0);
+        const got = await stamps();
+        const proof = proven(t, got, 'field');
+        account(got);
+        const why = [...proof.why];
+        if (s.fault || !ok(before) || !ok(now) || typeof pre !== 'number' || typeof hands !== 'number' || typeof bound !== 'number' || (waited && !ok(under))) why.push('unread: a read of the page failed');
+        if (waited && ran !== true) why.push('poll: the wait for the hand was refused or ran out in real time: no credit for a hand read behind it');
+        if (waited ? ran === true && !opened : !(hands0 > 0)) why.push(`bound: no hand opened within ${bound} steps of the look at tick ${s.tick}`);
+        if (!away) why.push('answer: the hand was not answered');
+        if (counted === false) why.push(`wait: the wait of ${r.wait} steps behind the hand answered was not counted`);
+        if ((waited ? opened : hands0 > 0) && hands !== Math.max(pre, 1)) why.push(`hands: ${hands} hands answered behind the checkpoint, ${pre} before it: not the first hand alone, once`);
+        if (JSON.stringify(read(before)) !== JSON.stringify(read(now)) || (waited && JSON.stringify(read(before)) !== JSON.stringify(read(under)))) why.push('unequal: the side told, the faces, the last face or the steers are not the same before the window, under the hand and behind it');
+        if (!ok(now) || !LIVE.includes(now.screen.id)) why.push('field: the ride does not stand on the field behind the checkpoint');
+        const out = { what, waited, bound, from: s.tick ?? null, hand: opened ? under.tick : null, ran, pre, hands0, hands, counted, before: read(before), under: read(under), field: read(now), screen: ok(now) ? now.screen : null, tick: ok(now) ? now.tick : null, heard: { events: proof.events.length, hands: proof.hands }, unknown: why };
+        if (why.length > 0) voided(`${tag}: UNKNOWN OF THE PAGE, no fall of a rule: the first hand's checkpoint "${what}" is not met: ${JSON.stringify({ ...out, stamps: got })}`);
+        console.log(`page-check: NOTE  ${tag}: the first hand's checkpoint, ${what}: ${waited ? `waited from tick ${s.tick}, the hand ${opened ? `opened at tick ${under.tick}` : 'did not open within the bound'}` : `no wait, ${hands0} met before`}; the wait behind a hand answered here ${counted === null ? 'not made' : counted ? 'counted' : 'NOT counted'}; hands ${hands}; behind it tick ${out.tick}`);
+        member('checkpoint', what, why);
+        return out;
+      };
+
+      // PART F (the lead's cm387 of Dec 17, 2026): THE SAME HELPER ASKED OF ITSELF, IN THE DRIVEN DRIVE, AT THE TRUE
+      // BOUND. The page of the driven drive steps only when it is asked (src/app/game.ts `advance`), so the step of a
+      // hand can be met to the step. THE HAND'S STEP IS FOUND, NOT TYPED: one ride goes by steps of one from the Title
+      // to its first hand and its tick is read; each case then rides anew on a page loaded anew (the same ride: the
+      // case itself says so, by the tick its own hand was stamped at) and stops as many steps before that tick as it
+      // names. The moves are the browser's own, by the sender `move` of the rides above; the wait of `tell` is fed by a
+      // clock of this check (a step of the page at a time, begun by `forth` behind the deed and never before it).
+      // THE CASES: (a) a whole move of three places, then two steps, the second of which opens the hand: one whole
+      // step of the field lies between: THE TELLING STANDS (it fell by the text before this one, 808099eb, which
+      // refused every hand at the read behind a deed). (b) the same move one step before the hand; (c) the move made
+      // under the hand, which opened between the look and the events; (d) the three places split by the hand: EACH IS
+      // REFUSED, and the case asks the helper's own words for it, by their first word, the events' ticks and the
+      // hand's. A case that was not made as it names itself falls. No case hides a fall of a ride above: `refused` is
+      // handed here alone.
+      if (by === 'gap') {
+        const board = async () => {
+          await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+          const rides = await run(async () => {
+            await window.showcase.ready;
+            const g = window.game;
+            g.openScreen('title', 'first_ride');
+            await g.draw();
+            const ride = g.controls().find((c) => c.id === 'menu.title.ride');
+            if (!ride || !ride.enabled) return false;
+            g.pressControl('menu.title.ride');
+            window.__go = false;
+            setInterval(() => { if (window.__go === true) window.game.advance(1); }, 1);
+            return g.state() !== null;
+          });
+          seen = 0;
+          lastTick = null;
+          pads = [0, 0, 0, 0];
+          r = rides === true ? await ride() : null;
+          return r !== null && !r.fault;
+        };
+        const found = (await board()) ? await run(() => {
+          const g = window.game;
+          const limit = g.handLimitSteps();
+          const screens = [];
+          let steps = 0;
+          while (g.screen().id !== 'level_up' && steps < limit) { g.advance(1); steps += 1; if (screens.at(-1) !== g.screen().id) screens.push(g.screen().id); }
+          return { tick: g.state().clock.tick, screen: g.screen(), steps, screens };
+        }) : null;
+        const H = found !== null && !found.fault && found.screen.id === 'level_up' ? found.tick : null;
+        say(H !== null && H > WHOLE_STEP, `${tag}: the first hand of the ride is found by steps of one, its tick read and not typed: ${JSON.stringify(found)}`);
+        if (H === null) { await context.close(); continue; }
+        const PLACES = 3; // The places of a move, as the rides above send them (`{ steps: 3 }`).
+        // Two places of the page; a move goes to the one the pointer does not lie at.
+        const spots = [{ x: 300, y: 200 }, { x: 420, y: 260 }];
+        const next = () => (lies.x === spots[0].x && lies.y === spots[0].y ? spots[1] : spots[0]);
+        const forth = (steps) => run((steps) => { if (steps > 0) window.game.advance(steps); window.__go = true; }, steps);
+        const gapCase = async (what, back, act) => {
+          if (!(await board())) return { what, made: false };
+          const stood = await run((to) => { const g = window.game; while (g.state().clock.tick < to && g.screen().id !== 'level_up') g.advance(1); return { tick: g.state().clock.tick, screen: g.screen() }; }, H - back);
+          refused = [];
+          const now = await tell(what, act);
+          const said = refused;
+          refused = null;
+          await run(() => { window.__go = false; });
+          // `made`: the case stood where it names itself, on the field, and its hand opened at the tick found.
+          const made = stood.tick === H - back && LIVE.includes(stood.screen?.id) && now.heard.events === PLACES && now.heard.hands[0] === H && now.atDeed.id === 'level_up';
+          return { what, made, stood, words: [...new Set(now.unknown.map((w) => w.split(':')[0]))], ticks: now.heard.ticks, said, now };
+        };
+        const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+        const a = await gapCase('a whole move of three places, two steps before the hand', WHOLE_STEP, async () => { await move({ to: next() }, PLACES); await forth(WHOLE_STEP); });
+        say(a.made === true && same(a.ticks, [H - WHOLE_STEP, H - WHOLE_STEP, H - WHOLE_STEP]) && a.words.length === 0 && a.said.length === 0 && a.now.counted && a.now.met > 0 && LIVE.includes(a.now.screen.id),
+          `${tag}: (a) a whole move of ${PLACES} places heard on the field at tick ${H - WHOLE_STEP}, the hand at tick ${H}, one whole step between: THE TELLING STANDS, the hand behind a proven deed counted as met: ${JSON.stringify(a)}`);
+        const b = await gapCase('a whole move of three places, one step before the hand', 1, async () => { await move({ to: next() }, PLACES); await forth(1); });
+        say(b.made === true && same(b.ticks, [H - 1, H - 1, H - 1]) && same(b.words, ['near', 'deed-hand']) && b.said.length === 1 && b.said[0].includes('UNKNOWN OF THE PAGE'),
+          `${tag}: (b) the move heard on the field at tick ${H - 1}, the hand at tick ${H}, no whole step between: THE HELPER REFUSED IT (near, deed-hand): ${JSON.stringify(b)}`);
+        const c = await gapCase('a whole move of three places under the hand', WHOLE_STEP, async () => { await move({ to: next() }, PLACES, () => run((steps) => { window.game.advance(steps); }, WHOLE_STEP)); await forth(0); });
+        say(c.made === true && same(c.ticks, [H, H, H]) && same(c.words, ['off', 'near', 'deed-hand']) && c.said.length === 1 && c.said[0].includes('UNKNOWN OF THE PAGE'),
+          `${tag}: (c) the look on the field at tick ${H - WHOLE_STEP}, the hand opened before the events, the move heard under it at tick ${H}: THE HELPER REFUSED IT (off, near, deed-hand): ${JSON.stringify(c)}`);
+        const d = await gapCase('a move of three places split by the hand', 1, async () => {
+          const from = lies;
+          const to = next();
+          const part = (i) => ({ x: from.x + (to.x - from.x) * (i / PLACES), y: from.y + (to.y - from.y) * (i / PLACES) });
+          await move({ to: part(1) }, 1);
+          await run(() => { window.game.advance(1); });
+          await move({ to: part(2) }, 1);
+          await move({ to }, 1);
+          await forth(0);
+        });
+        say(d.made === true && same(d.ticks, [H - 1, H, H]) && same(d.words, ['off', 'near', 'deed-hand']) && d.said.length === 1 && d.said[0].includes('UNKNOWN OF THE PAGE'),
+          `${tag}: (d) the first place heard on the field at tick ${H - 1}, the hand opened, the two places behind heard under it at tick ${H}: THE HELPER REFUSED IT (off, near, deed-hand): ${JSON.stringify(d)}`);
+        // THE FIRST HAND'S CHECKPOINT ASKED OF ITSELF (the lead's cm402: "include tests for checkpoint failures"; cm404: the five cases), on
+        // pages loaded anew, at the bound found above. The clock of this check starts INSIDE the window (`go`), so no
+        // step lies between the look and the wait but the ones the case names. (e) the checkpoint two steps before
+        // the hand: it waits, the hand opens at the tick found, is answered, the readings are the same: MET. (f) a
+        // hand met in the wait of a telling before it: MET with no wait. (g) a bound of two steps, far before the
+        // hand: REFUSED (bound). (h) a move of the mouse inside the window, sent by no telling: REFUSED (count). (i) a
+        // steering key held inside the window: REFUSED (unequal). No case hides a fall of a ride above.
+        const go = () => run(() => { window.__go = true; });
+        const handCase = async (what, back, act) => {
+          if (!(await board())) return { what, made: false };
+          const stood = await run((to) => { const g = window.game; while (g.state().clock.tick < to && g.screen().id !== 'level_up') g.advance(1); return { tick: g.state().clock.tick, screen: g.screen() }; }, H - back);
+          refused = [];
+          const now = await act();
+          const said = refused;
+          refused = null;
+          await run(() => { window.__go = false; });
+          return { what, made: stood.tick === H - back && LIVE.includes(stood.screen?.id), stood, words: [...new Set(now.unknown.map((w) => w.split(':')[0]))], said, now };
+        };
+        const met = await handCase('the checkpoint two steps before the hand', WHOLE_STEP, () => firstHand('two steps before the hand', null, go));
+        say(met.made === true && met.now.waited === true && met.now.hand === H && met.words.length === 0 && met.said.length === 0 && met.now.pre === 0 && met.now.hands === 1 && met.now.counted === true && same(met.now.before, met.now.under) && same(met.now.before, met.now.field) && LIVE.includes(met.now.screen?.id),
+          `${tag}: (e) the first hand's checkpoint at tick ${H - WHOLE_STEP}: it waits, the hand opens of itself at tick ${H} and is answered, one hand, the wait behind it counted, nothing sent, the readings the same before, under and behind: THE CHECKPOINT IS MET: ${JSON.stringify(met)}`);
+        const prior = await handCase('the checkpoint behind a hand met in a wait', WHOLE_STEP, async () => {
+          await tell('a whole move of three places, two steps before the hand', async () => { await move({ to: next() }, PLACES); await forth(WHOLE_STEP); });
+          await run(() => { window.__go = false; });
+          return firstHand('behind a hand met in the wait of a telling');
+        });
+        say(prior.made === true && prior.now.waited === false && prior.now.counted === null && prior.now.pre > 0 && prior.now.hands0 === prior.now.pre && prior.now.hands === prior.now.hands0 && prior.now.heard.events === 0 && prior.words.length === 0 && prior.said.length === 0 && same(prior.now.before, prior.now.field) && LIVE.includes(prior.now.screen?.id),
+          `${tag}: (f) a hand met in the wait of the telling before it: THE CHECKPOINT IS MET with no wait, no second hand and nothing sent: ${JSON.stringify(prior)}`);
+        const late = await handCase('the checkpoint with a bound of two steps, far before the hand', H - WHOLE_STEP, () => firstHand('a bound of two steps', WHOLE_STEP, go));
+        say(late.made === true && late.now.waited === true && late.now.hand === null && same(late.words, ['bound']) && late.said.length === 1 && late.said[0].includes('UNKNOWN OF THE PAGE'),
+          `${tag}: (g) the bound of ${WHOLE_STEP} steps run out at tick ${WHOLE_STEP + WHOLE_STEP}, no hand within it: THE HELPER REFUSED IT (bound): ${JSON.stringify(late)}`);
+        const added = await handCase('the checkpoint with a move of the mouse inside its window', WHOLE_STEP, () => firstHand('a move of the mouse inside the window', null, async () => {
+          const to = next();
+          await page.mouse.move(to.x, to.y);
+          lies = { x: to.x, y: to.y };
+          await go();
+        }));
+        say(added.made === true && added.now.waited === true && added.now.heard.events === 1 && same(added.words, ['count']) && added.said.length === 1 && added.said[0].includes('UNKNOWN OF THE PAGE'),
+          `${tag}: (h) a move of the mouse no telling sent, inside the window: an input was added: THE HELPER REFUSED IT (count): ${JSON.stringify(added)}`);
+        const other = await handCase('the checkpoint with a steering key held inside its window', WHOLE_STEP, async () => {
+          const told = await firstHand('a steering key held inside the window', null, async () => { await page.keyboard.down('KeyD'); await go(); });
+          await page.keyboard.up('KeyD');
+          return told;
+        });
+        say(other.made === true && other.now.waited === true && other.now.heard.events === 0 && same(other.words, ['unequal']) && other.said.length === 1 && other.said[0].includes('UNKNOWN OF THE PAGE'),
+          `${tag}: (i) a steering key held inside the window, no event of a pointer: the steers are not the same through it: THE HELPER REFUSED IT (unequal): ${JSON.stringify(other)}`);
+        // THE SAY OF A RULE, THE GROUP AND THE INVENTORY ASKED OF THEMSELVES (the lead's cm415: "Negative control for
+        // false PASS on a rejected telling, missing or duplicated name/group"; floor reader 5's term 6). (j) the
+        // telling the helper refused in (b), read by a say whose clause holds: NO PASS, by its own words; the telling
+        // of (a) alone: the say as it was. (k) the group the refused telling stands in falls; the telling of (a) alone
+        // is a group that stands. (l) to (o): the whole list of the plan stands; with a name missing, a name twice, a
+        // group missing, a group twice the inventory falls by that word alone.
+        const words = (why) => [...new Set(why.map((x) => x.split(':')[0]))];
+        const part = (now) => ({ kind: 'tell', what: now?.what, unknown: now?.unknown });
+        const j = {
+          over: ruled(tag, [a.now, b.now], true, 'a say whose clause holds'), clean: ruled(tag, [a.now], true, 'a say whose clause holds'), fallen: ruled(tag, [a.now], false, 'a say whose clause falls'),
+          group: grouped([['tell', a.what], ['tell', b.what]], [part(a.now), part(b.now)]), whole: grouped([['tell', a.what]], [part(a.now)]),
+        };
+        say(a.made === true && b.made === true && j.over[0] === false && j.over[1].includes('NO CREDIT') && j.clean[0] === true && j.clean[1] === 'a say whose clause holds' && j.fallen[0] === false && !j.fallen[1].includes('NO CREDIT'),
+          `${tag}: (j) a say of a rule that reads the telling refused in (b): NO PASS, by words of its own (NO CREDIT); over the telling of (a) alone the say stands or falls by its clause, its words as they were: ${JSON.stringify({ over: j.over, clean: j.clean, fallen: j.fallen })}`);
+        say(a.made === true && b.made === true && same(words(j.group), ['refused']) && j.group.length === 1 && j.whole.length === 0,
+          `${tag}: (k) the group that holds the telling refused in (b) falls (refused), once; the group of the telling of (a) alone stands: ${JSON.stringify({ group: j.group, whole: j.whole })}`);
+        const legs = Object.keys(PLAN);
+        const whole = legs.flatMap((leg) => PLAN[leg].filter(([kind]) => READS.includes(kind)).map(([, what]) => ({ leg, what })));
+        const shut = legs.map((leg) => ({ leg, lines: 1, gone: false }));
+        const clean = inventory(PLAN, whole, legs, shut);
+        const lost = inventory(PLAN, whole.filter((x, i) => i !== 0), legs, shut);
+        say(whole.length === 39 && clean.length === 0 && same(words(lost), ['missing']) && lost.length === 1,
+          `${tag}: (l) the inventory over the plan's own list of ${whole.length} readings stands; with the first name left out it falls (missing), once: ${JSON.stringify({ clean, lost })}`);
+        const doubled = inventory(PLAN, [whole[0], ...whole], legs, shut);
+        say(clean.length === 0 && same(words(doubled), ['twice']) && doubled.length === 1, `${tag}: (m) with a name ridden twice the inventory falls (twice), once: ${JSON.stringify({ doubled })}`);
+        const gone = inventory(PLAN, whole, legs.slice(1), shut);
+        say(clean.length === 0 && same(words(gone), ['group-missing']) && gone.length === 1, `${tag}: (n) with a group not said the inventory falls (group-missing), once: ${JSON.stringify({ gone })}`);
+        const again = inventory(PLAN, whole, [...legs, legs[0]], shut);
+        say(clean.length === 0 && same(words(again), ['group-twice']) && again.length === 1, `${tag}: (o) with a group said twice the inventory falls (group-twice), once: ${JSON.stringify({ again })}`);
+        say(faults.length === 0, `${tag}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+        await context.close();
+        continue;
+      }
 
       await page.goto(`${site.url}?mode=live&window=${name}`);
       await run(async () => { await window.showcase.ready; });
@@ -2350,21 +2987,125 @@ try {
       say(route.every(([, went]) => went) && riding && (by === 'mouse' ? set.mode === 'face' && set.stick === 'off' : set.stick === 'on' && set.mode === 'off'),
         `${tag}: the route by clicks alone: ${route.map(([id, went]) => `${id}${went ? '' : ' (NOT LAID)'}`).join(', ')}; the settings then: ${JSON.stringify(set)}; the ride begun: ${riding}`);
 
-      let r = await ride();
+      r = await ride();
       if (r === null || r.fault) { say(false, `${tag}: no ride to read: ${JSON.stringify(r)}`); await context.close(); continue; }
-      const tell = async (what, act) => { await act(); await stepped(r.wait); const now = await ride(); return { what, told: now.told, faces: now.faces, last: now.last, steers: now.steers }; };
+      await walked('the route, by clicks alone');
+      // 065, THE POINTER STRAIGHT OVER OR UNDER THE KNIGHT WHERE NO SIDE WAS TOLD BEFORE (the lead's cm349 of Dec 17,
+      // 2026: "Once active and beyond the dead zone, where x is equal and no previous side exists, use the rider's
+      // existing side for the pointer only; tell the exact vertical bearing"; src/app/inputs/face.ts). "Straight"
+      // is to the last digit: `upright` seeks a place of the page whose x the page's own sums (src/app/game.ts
+      // `toCanvas`, src/app/inputs/mouse.ts `groundOf`, `tellFace`) bring onto the knight's x, moves the pointer
+      // there, `down` L under him (over him where `down` is less than nought), and tells whether the x the browser
+      // then handed is such a place. Where none is found the pointer is not moved and the say falls.
+      const GRID = 1000; // src/sim/contract/inputs.ts `STEER_GRID`: "A code constant of the file format, not a number of the game".
+      const upright = async (what, down) => {
+        await run(() => {
+          if (window.__overHim === undefined) {
+            window.__handedX = null;
+            window.__handedY = null;
+            window.__handedN = 0;
+            window.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { window.__handedX = e.clientX; window.__handedY = e.clientY; window.__handedN += 1; } }, true);
+            // The pointer's place on the ground by the page's own sums, in the picture that stands, beside the knight's.
+            window.__places = (cx, cy) => {
+              const s = window.game.state();
+              const c = document.getElementById('stage');
+              const r = c.getBoundingClientRect();
+              return {
+                pointer: { x: s.view.x - s.view.w / 2 + ((((cx - r.left) / r.width) * c.width) / c.width) * s.view.w, y: s.view.y - s.view.h / 2 + ((((cy - r.top) / r.height) * c.height) / c.height) * s.view.h },
+                knight: { x: s.rider.pos.x, y: s.rider.pos.y },
+              };
+            };
+            // Straight is as src/app/inputs/face.ts `faceOfPointer` reads it: neither more nor less than his x.
+            window.__overHim = (cx) => { const at = window.__places(cx, 0); return at.pointer.x === at.knight.x; };
+            // The seeking, as it stood, now asked by the last look of the telling in that look's own task (`look`,
+            // cm387): the place is read straight before the move and not a trip of the page earlier.
+            window.__seek = (down) => {
+              const s = window.game.state();
+              const r = document.getElementById('stage').getBoundingClientRect();
+              const mid = r.left + ((s.rider.pos.x - (s.view.x - s.view.w / 2)) / s.view.w) * r.width;
+              const x = [Math.round(mid), Math.floor(mid), Math.ceil(mid), mid].find((cx) => window.__overHim(cx)) ?? null;
+              return { x, mid, y: r.top + ((s.rider.pos.y + down - (s.view.y - s.view.h / 2)) / s.view.h) * r.height, facing: s.rider.facing, n: window.__handedN };
+            };
+          }
+        });
+        const before = await ride();
+        // ONE step: the straight place is the only place the browser hands on this move, so no place between, off his x,
+        // is heard past the dead zone before it (floor reader 5's finding of Dec 17, 2026). `handed.n` less `spot.n` is
+        // the count of the mouse's places the browser handed the page from the seeking to the reading: it must be one.
+        let spot = { x: null, mid: null, y: null, facing: null, n: null };
+        const now = await tell(what, async () => { spot = (await move({ under: down }, 1)).spot ?? spot; });
+        // `places`: where the pointer and the knight stand, read behind the telling by the same sums, so that a fall for a
+        // place not straight over him is told apart from a fall of the rule by the print alone (floor reader 5, Dec 17, 2026).
+        const handed = await run(() => ({
+          x: window.__handedX, y: window.__handedY, n: window.__handedN,
+          straight: window.__handedX !== null && window.__overHim(window.__handedX),
+          places: window.__handedX === null ? null : window.__places(window.__handedX, window.__handedY),
+        }));
+        return { ...now, spot, handed, was: before.told, facesBefore: before.faces };
+      };
+      // A WAKE THAT LAYS A TOLD SIDE ANEW ON A FRESH RIDE (cm415), by a deed the text had: the pointer moved `ahead` L
+      // to the knight's right in three places, a real mouse's, as the tellings 6, 14 and 29 move it. `from`: where the
+      // pointer lay before it, and `to`: where it was sent, are a print alone (floor reader 5's term of 2:47:41 PM: the
+      // place of the click that left it there stands in no stamp kept; NOT MEASURED until a ride prints it).
+      const wake = async (what, ahead) => {
+        const from = { ...lies };
+        const stood = await ride();
+        let to = null;
+        const now = await tell(what, async () => { to = (await move({ ahead }, 3)).at ?? null; });
+        return { ...now, from, to, facesBefore: stood?.faces ?? null };
+      };
       if (by === 'mouse') {
-        const right = await tell('the pointer to his right', async () => { const at = (await ride(r.reach)).at; await page.mouse.move(at.x, at.y, { steps: 3 }); });
-        const left = await tell('the pointer to his left', async () => { const at = (await ride(-r.reach)).at; await page.mouse.move(at.x, at.y, { steps: 3 }); });
-        say(right.told === 1 && right.last?.side === 1 && left.told === -1 && left.last?.side === -1 && left.faces === right.faces + 1,
+        // 065, RULES 3 AND 4 THROUGH THE PAGE'S EARS (kit/addenda/065-on-a-computer-the-pointer-aims-the-forward-
+        // weapons-from-the-first-ride.md; src/app/inputs/pointer-voice.ts): in each ride the pointer is silent at the
+        // start; a move shorter than `mouse_steer_deadzone_L` is long in this window is no move; a pointer the browser
+        // calls a touch or a pen is no mouse and moves nothing of it (src/app/game.ts hears the kind). The pointer lies
+        // where the click of Ride left it. The move that wakes it is the one straight over him below (cm349); the old one, to his right, comes behind it.
+        const deadL = await run(() => window.game.core.data.number('mouse_steer_deadzone_L'));
+        const perL = await run(() => document.getElementById('stage').getBoundingClientRect().width / window.game.state().view.w);
+        const SHORT = 2;
+        const touch = () => make({ make: 'touch' }, { ahead: r.reach });
+        // RIDE A: the tellings 1 to 5, the first hand's checkpoint where it stood, 6 to 9. The lines of each ride stand
+        // at the indent they had, within the braces of their ride: no line of them is turned but the head of a say.
+        if (leg === 'A') {
+        const still = await tell('the pointer where the click of Ride left it', async () => {});
+        rule([still], still.told === null && still.faces === 0, `${tag}: 065 rule 3: the pointer lies still at the start of the ride: nothing told: ${JSON.stringify(still)}`);
+        const short = await tell('a move shorter than the dead zone', () => move({ to: { x: clicked.x + (deadL * perL) / SHORT, y: clicked.y } }, 3));
+        rule([short], typeof deadL === 'number' && deadL > 0 && typeof perL === 'number' && perL > 0 && short.told === null && short.faces === 0,
+          `${tag}: 065 rule 3: a move of ${deadL / SHORT} L, shorter than the dead zone (${deadL} L; ${perL} px of the page to one L): nothing told: ${JSON.stringify(short)}`);
+        const alien = {};
+        for (const kind of ['touch', 'pen']) {
+          alien[kind] = await tell(`a move of a pointer the browser calls ${kind}`, () => make({ make: 'alien', kind }, { ahead: -r.reach }));
+        }
+        rule([alien.touch, alien.pen], ['touch', 'pen'].every((kind) => alien[kind].told === null && alien[kind].faces === 0),
+          `${tag}: 065 rule 4: a move the browser calls a touch's or a pen's, ${r.reach} L to his left, is no mouse's: nothing told: ${JSON.stringify(alien)}`);
+        // The first move of the ride past the dead zone goes straight over him (cm349): no side was told before.
+        const over = await upright('the pointer moved straight over him, the first move of the ride past the dead zone', -r.reach);
+        rule([over], over.handed.straight && over.handed.n === over.spot.n + 1 && over.was === null && over.told === over.spot.facing && over.last?.side === over.spot.facing && over.last?.x === 0 && over.last?.y === -GRID && over.faces === over.facesBefore + 1,
+          `${tag}: 065 rule 3, the first wake straight over him (cm349): the pointer ${r.reach} L over the knight, its x his to the last digit (${over.handed.straight}), the one place the browser handed on the way (${over.handed.n - over.spot.n}), no side told before (${over.was}): it tells his own side (${over.spot.facing}) and the bearing straight up (0, ${-GRID}), sent once: ${JSON.stringify(over)}`);
+        // THE FIRST HAND'S CHECKPOINT (the lead's cm402 and cm404 of Dec 17, 2026): behind the first reading straight over
+        // him and before the pair of right and left, the ride's first hand is met here, of itself, with nothing sent.
+        await firstHand('behind the first wake straight over him, before the pointer to his right and to his left');
+        const right = await tell('the pointer to his right', () => move({ ahead: r.reach }, 3));
+        const left = await tell('the pointer to his left', () => move({ ahead: -r.reach }, 3));
+        rule([right, left], right.told === 1 && right.last?.side === 1 && left.told === -1 && left.last?.side === -1 && left.faces === right.faces + 1,
           `${tag}: the pointer ${r.reach} L to his right tells 1, to his left -1, each sent once: ${JSON.stringify({ right, left })}`);
-        say(left.steers === 0, `${tag}: the mouse steers nothing while Mouse control is Face (one mouse never has two jobs, D4): steer inputs ${left.steers}`);
+        rule([left], left.steers === 0, `${tag}: the mouse steers nothing while Mouse control is Face (one mouse never has two jobs, D4): steer inputs ${left.steers}`);
         if (stills) await page.screenshot({ path: `${out}/face--${name}--mouse--left.png` });
-        const gone = await tell('the pointer out of the window', () => run(() => { document.documentElement.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse' })); }));
-        say(gone.told === null && gone.last !== null && !('side' in gone.last) && gone.faces === left.faces + 1, `${tag}: the pointer leaves the window: the told side is taken away by an input with no side: ${JSON.stringify(gone)}`);
-        const back = await tell('the pointer back, to his right', async () => { const at = (await ride(r.reach)).at; await page.mouse.move(at.x, at.y, { steps: 3 }); });
+        const gone = await tell('the pointer out of the window', () => make({ make: 'leave' }));
+        // Out of the window its last place holds (kit/addenda/065, rule 3; the lead's cm312 of Dec 17, 2026, (1)):
+        // the side told stands, and no input without a side is sent, so the count of face inputs does not grow.
+        rule([gone, left], gone.told === -1 && gone.last?.side === -1 && gone.faces === left.faces, `${tag}: the pointer leaves the window: its last place holds: the side told stands and no input without a side is sent: ${JSON.stringify(gone)}`);
+        const back = await tell('the pointer back, to his right', () => move({ ahead: r.reach }, 3));
         // On its way back it crosses him from the left, where it was: more than one telling may be logged.
-        say(back.told === 1 && back.last?.side === 1 && back.faces > gone.faces, `${tag}: the pointer back in the window tells again: ${JSON.stringify(back)}`);
+        rule([back, gone], back.told === 1 && back.last?.side === 1 && back.faces > gone.faces, `${tag}: the pointer back in the window tells again: ${JSON.stringify(back)}`);
+        }
+        // RIDE B: a wake to his right in the place of the telling 9, by the deed of 6, asked as 9 was (it tells 1, the
+        // last face of side 1, the faces more than before: from where the click of Ride left it the pointer may cross
+        // him); then the key, 10, 11, 12, the first hand's checkpoint while the pointer is silent, 13, 14. The key reads
+        // this wake where it read 9 (`back`); `within`, `lay`, `landed` are this ride's own.
+        if (leg === 'B') {
+        const back = await wake('the pointer to his right, the wake of this ride', r.reach);
+        rule([back], back.told === 1 && back.last?.side === 1 && typeof back.facesBefore === 'number' && back.faces > back.facesBefore, `${tag}: 065 rule 3: the wake of this ride: the pointer moved ${r.reach} L to his right from where the click of Ride left it tells 1: ${JSON.stringify(back)}`);
         // The keys steer while the pointer aims (BALANCE-feel.md l.282): he is steered to the left, the told side stays the pointer's.
         // WHAT THE LINE BELOW SAYS OF ITSELF (the lead's sa140 (2) of Dec 12, 2026: this line fell once in three whole
         // runs with a steer of 0,0 and its log could not say whether the script lost the key or the game did): the
@@ -2374,6 +3115,7 @@ try {
         // the page held the focus.
         // The listener is laid once on a page (floor reader 2's reading of Dec 12, 2026, 8:31 PM MT: laid at each run of the part, a key could print twice on a page not loaded anew).
         await run(() => { if (window.__keysDown === undefined) window.addEventListener('keydown', (e) => { window.__keysDown.push(e.code); }, true); window.__keysDown = []; });
+        await handAway();
         const before = await ride();
         await page.keyboard.down('a');
         // THE STEER IS READ WHEN IT STANDS, AND THE WAIT ENDS WHERE A HAND OPENS (the cause of the fall, as measured
@@ -2390,14 +3132,76 @@ try {
         const keyed = await ride();
         const heard = await run(() => ({ keys: window.__keysDown, focus: document.hasFocus() }));
         await page.keyboard.up('a');
-        say(steered && first.steer.x < 0 && keyed.told === 1 && keyed.faces === back.faces, `${tag}: a key steers him left while the pointer, to his right, still tells 1: ${JSON.stringify({ steer: first.steer, told: keyed.told, faces: keyed.faces, before: { tick: before.tick, screen: before.screen, steers: before.steers }, steered: { tick: first.tick, screen: first.screen }, at: { tick: keyed.tick, screen: keyed.screen, steer: keyed.steer, steers: keyed.steers, lastSteer: keyed.lastSteer }, counted, heard })}`);
+        // THE BLOCK OF THE KEY IS NO TELLING: what it read is answered for here (cm415: "validity of every group
+        // including walks, key, pause, checkpoint"). `keyRead`: the reading the says below read (the field before the
+        // key and at the reading, the wait counted by the ride's own tick); the group's member asks the steer besides.
+        const keyWhy = [
+          ...(LIVE.includes(before?.screen?.id) ? [] : ['look: the ride did not stand on the field before the key']),
+          ...(counted === true && typeof keyed?.tick === 'number' && keyed.tick >= goal ? [] : ['wait: the wait behind the key did not reach its step']),
+          ...(LIVE.includes(keyed?.screen?.id) ? [] : ['reading: the screen at the reading behind the key is not the field']),
+        ];
+        member('key', 'a key held to the left while the pointer tells', [...keyWhy, ...(steered === true ? [] : ['steer: he was not steered to the left within the look'])]);
+        const keyRead = { what: 'the reading behind the key held to the left', unknown: keyWhy };
+        rule([back, keyRead], steered && first.steer.x < 0 && keyed.told === 1 && keyed.faces === back.faces, `${tag}: a key steers him left while the pointer, to his right, still tells 1: ${JSON.stringify({ steer: first.steer, told: keyed.told, faces: keyed.faces, before: { tick: before.tick, screen: before.screen, steers: before.steers }, steered: { tick: first.tick, screen: first.screen }, at: { tick: keyed.tick, screen: keyed.screen, steer: keyed.steer, steers: keyed.steers, lastSteer: keyed.lastSteer }, counted, heard })}`);
+        // 065, RULE 5: while the pointer lies within the dead zone of the knight's place the last direction told
+        // holds. It comes from his right, where it told 1, to his left and within the dead zone: 1 still, nothing sent.
+        let lay = null;
+        const within = await tell('the pointer within the dead zone of the knight, on his left', async () => { lay = (await move({ ahead: -deadL / SHORT }, 3)).at; });
+        rule([within, keyRead], within.told === 1 && within.faces === keyed.faces, `${tag}: 065 rule 5: the pointer ${deadL / SHORT} L to his left, within the dead zone: the side told last holds, nothing sent: ${JSON.stringify(within)}`);
+        // 065, RULE 4: a touch that lands in the ride silences the pointer until it moves again as rule 3 has it,
+        // the move counted from the place where it lay when the touch landed (the lead's cm298 of Dec 17, 2026).
+        const landed = await tell('a touch that lands on the field and lifts', touch);
+        rule([landed, within], landed.told === null && landed.last !== null && !('side' in landed.last) && landed.faces === within.faces + 1,
+          `${tag}: 065 rule 4: a touch lands: the pointer is silent, the told side taken away by an input with no side: ${JSON.stringify(landed)}`);
+        const lying = await tell('the pointer still behind the touch', async () => {});
+        // THE FIRST HAND'S CHECKPOINT OF RIDE B (cm415: "firstHand while silent"): behind the reading of the pointer
+        // lying still behind the touch and before its short move. The pointer is silent and nothing is told; a hand
+        // met in a wait before it is the checkpoint met, with no wait.
+        await firstHand('behind the pointer lying still behind the touch, before the move shorter than the dead zone');
+        const crept = await tell('a move shorter than the dead zone behind the touch', () => move({ to: { x: lay.x - (deadL * perL) / SHORT, y: lay.y } }, 3));
+        rule([lying, crept, landed], lying.told === null && lying.faces === landed.faces && crept.told === null && crept.faces === landed.faces,
+          `${tag}: 065 rule 4: behind the touch the pointer lying still, and moved ${deadL / SHORT} L, tells nothing: ${JSON.stringify({ lying, crept })}`);
+        const again = await tell('the pointer moved again, to his left', () => move({ ahead: -r.reach }, 3));
+        rule([again, landed], again.told === -1 && again.last?.side === -1 && again.faces === landed.faces + 1, `${tag}: 065 rule 4: moved again further than the dead zone, to his left, it tells -1, sent once: ${JSON.stringify(again)}`);
+        }
+        // RIDE C: a wake far to his left by the deed of 14 (it tells -1, the last face of side -1, the faces more than
+        // before; "sent once" is not asked of it: the place the pointer comes from is in no stamp kept), then 15, the
+        // Pause, 16, 17. No checkpoint: the ride ends before its first hand is looked for.
+        if (leg === 'C') {
+        const roused = await wake('the pointer moved again, to his left, the wake of this ride', -r.reach);
+        rule([roused], roused.told === -1 && roused.last?.side === -1 && typeof roused.facesBefore === 'number' && roused.faces > roused.facesBefore, `${tag}: 065 rule 3: the wake of this ride: the pointer moved ${r.reach} L to his left from where the click of Ride left it tells -1: ${JSON.stringify(roused)}`);
+        // 065, RULE 3, UNDER A SCREEN: "A move of the pointer under a screen does not count." Silenced by a second
+        // touch, the Pause opened and closed by the page's own door (no move of the mouse), the pointer moved far to
+        // his right under it: back on the field it tells nothing until it moves again. THIS CASE FALLS where the page
+        // does not tell the voice of a step under a screen (src/app/game.ts `tellFace`): the move under the Pause
+        // would then count at the first live step. The measure and the moves are both in the page's pixels.
+        const hushed = await tell('a second touch that lands and lifts', touch);
+        await handAway();
+        const pauseId = await run(() => window.game.controls().find((c) => c.enabled && !c.unseen && /pause/.test(c.id))?.id ?? null);
+        const opened = typeof pauseId === 'string' && (await run((id) => window.game.pressControl(id), pauseId)) === true && await until(() => window.game.screen().id === 'pause', 20000);
+        const moved = await paused('the pointer moved far to his right under the Pause', () => move({ ahead: r.reach }, 3));
+        const closing = await run(() => window.game.pressControl('run.pause.resume'));
+        const closed = closing === true && await until(() => window.game.screen().id !== 'pause', 20000);
+        member('door', "the Pause opened and closed by the page's own door", opened && closed ? [] : [`door: the Pause opened ${opened}, closed ${closed}`]);
+        const after = await tell('the pointer where it lay under the Pause', async () => {});
+        rule([hushed, moved, after], hushed.told === null && opened && closed && after.told === null && after.faces === hushed.faces,
+          `${tag}: 065 rule 3: a move of ${r.reach + r.reach} L made under a Pause does not count: back on the field nothing is told: ${JSON.stringify({ pauseId, opened, closed, hushed, after })}`);
+        const woken = await tell('the pointer moved again, to his left, behind the Pause', () => move({ ahead: -r.reach }, 3));
+        // On its way it crosses him from the right, where it lay: more than one telling may be logged.
+        rule([woken, after], woken.told === -1 && woken.last?.side === -1 && woken.faces > after.faces, `${tag}: 065 rule 3: moved again behind the Pause it tells: ${JSON.stringify(woken)}`);
+        }
       } else {
         const HALF = 2;
+        // RIDE D: the tellings 18 to 22, the walk over the Pause to Face, the first hand's checkpoint where it stood,
+        // 23 to 25. RIDE E: the same walk with its say, 23 to 25 again with their say whole, 26, the checkpoint while
+        // the pointer is silent, 27, 28, 29. RIDE F: the same walk with its say, a wake to his right by the deed of 29,
+        // asked as 29 was, then 30 to 33; the say of the left stick reads this wake where it read 29 (`anew`).
+        if (leg === 'D') {
         const inside = await tell('the right stick inside the dead zone', () => aim(r.dead / HALF, 0));
-        say(inside.told === null && inside.faces === 0, `${tag}: the right stick at ${r.dead / HALF}, inside the dead zone (${r.dead}): nothing told: ${JSON.stringify(inside)}`);
+        rule([inside], inside.told === null && inside.faces === 0, `${tag}: the right stick at ${r.dead / HALF}, inside the dead zone (${r.dead}): nothing told: ${JSON.stringify(inside)}`);
         const right = await tell('the right stick to the right', () => aim(1, 0));
         const left = await tell('the right stick to the left', () => aim(-1, 0));
-        say(right.told === 1 && right.last?.side === 1 && left.told === -1 && left.last?.side === -1 && left.faces === right.faces + 1,
+        rule([right, left], right.told === 1 && right.last?.side === 1 && left.told === -1 && left.last?.side === -1 && left.faces === right.faces + 1,
           `${tag}: the right stick leaning right tells 1, left -1, each sent once: ${JSON.stringify({ right, left })}`);
         if (stills) await page.screenshot({ path: `${out}/face--${name}--stick--left.png` });
         const up = await tell('the right stick straight up', () => aim(0, -1));
@@ -2406,16 +3210,131 @@ try {
         // 2026: straight up "exactly left.faces + 1, last face side -1 x 0 y -STEER_GRID"; let go "exactly up.faces + 1
         // and last face with no side, x or y".
         const STEER_GRID = 1000; // src/sim/contract/inputs.ts l.13: "A code constant of the file format, not a number of the game".
-        say(up.told === -1 && up.faces === left.faces + 1 && up.last?.side === -1 && up.last?.x === 0 && up.last?.y === -STEER_GRID,
+        rule([up, left], up.told === -1 && up.faces === left.faces + 1 && up.last?.side === -1 && up.last?.x === 0 && up.last?.y === -STEER_GRID,
           `${tag}: the right stick straight up keeps the side that stood, and one input more tells the bearing straight up beside it (side -1, x 0, y ${-STEER_GRID}): ${JSON.stringify(up)}`);
         const gone = await tell('the right stick let go', () => aim(0, 0));
-        say(gone.told === null && gone.last !== null && !('side' in gone.last) && !('x' in gone.last) && !('y' in gone.last) && gone.faces === up.faces + 1,
+        rule([gone, up], gone.told === null && gone.last !== null && !('side' in gone.last) && !('x' in gone.last) && !('y' in gone.last) && gone.faces === up.faces + 1,
           `${tag}: the right stick let go: the told side is taken away by one input more, with no side and no bearing: ${JSON.stringify(gone)}`);
-        say(gone.steers === 0, `${tag}: the right stick steers nothing: steer inputs ${gone.steers}`);
+        rule([gone], gone.steers === 0, `${tag}: the right stick steers nothing: steer inputs ${gone.steers}`);
+        }
+        // 065, RULE 4, THE CONTROLLER'S HALF THROUGH THE PAGE (the lead's cm317 of Dec 17, 2026, (1 iii) and (3);
+        // kit/addenda/065-on-a-computer-the-pointer-aims-the-forward-weapons-from-the-first-ride.md, rule 4: "Where a
+        // touch lands in a ride, or a controller is used in it, the pointer is silent until it moves again as rule 3
+        // has it"). THE CASE A PLAYER MEETS FROM THE FIRST RIDE UNDER 065: the stick on while Mouse control stands at
+        // Face. WHICH STICK: the controller's RIGHT stick, axes 2 and 3 of the pad this part lays in (`aim` above),
+        // Right-stick facing on by its click in the route. Mouse control was walked to Off for the old say of the
+        // route; here it is laid to Face BY CLICKS in this very ride: the Pause by the page's own door, then its
+        // Settings, Controls, the control's own steps (`mouseModeSteps`), Back and Resume. A controller is used at a
+        // step where a stick of it lies past its dead zone (the lead's pick (ii) of cm317). THIS CASE FALLS where the
+        // page lets the pointer tell again as soon as the stick is let go (src/app/inputs/face.ts `faceTold`: "the
+        // pointer when it is let go"). It asks what rule 4 says and no more.
+        await handAway();
+        const padPause = await run(() => window.game.controls().find((c) => c.enabled && !c.unseen && /pause/.test(c.id))?.id ?? null);
+        const padOpened = typeof padPause === 'string' && (await run((id) => window.game.pressControl(id), padPause)) === true && await until(() => window.game.screen().id === 'pause', 20000);
+        const over = [];
+        over.push(['run.pause.settings', await click('run.pause.settings')]);
+        await until(() => window.game.controls().some((c) => c.id === 'menu.settings.group_controls' && c.enabled), 20000);
+        over.push(['menu.settings.group_controls', await click('menu.settings.group_controls')]);
+        const stepper = mouseModeSteps(run, until, click);
+        await stepper.laid();
+        const toFace = await stepper.walk('face', over);
+        over.push(['back', await click('back')]);
+        const padBack = await until(() => window.game.screen().id === 'pause' && window.game.controls().some((c) => c.id === 'run.pause.resume' && c.enabled), 20000);
+        over.push(['run.pause.resume', await click('run.pause.resume')]);
+        const padOn = await until(() => window.game.state() !== null && !window.game.controls().some((c) => c.id === 'run.pause.resume'), 20000);
+        const both = await run(() => ({ mode: String(window.game.core.store.setting('mouse_control_mode')), stick: String(window.game.core.store.setting('right_stick_facing')) }));
+        member('door', 'the Pause opened, each click of the walk laid, back to the Pause and on to the ride', padOpened && over.every(([, went]) => went) && padBack && padOn ? [] : [`door: the Pause opened ${padOpened}, the clicks ${over.map(([id, went]) => `${id} ${went}`).join(', ')}, back ${padBack}, on ${padOn}`]);
+        const strode = await walked('the walk over the Pause to Face, by clicks');
+        rule([strode], padOpened && over.every(([, went]) => went) && padBack && padOn && both.mode === 'face' && both.stick === 'on',
+          `${tag}: 065 rule 4, the controller's half: Mouse control laid to Face by clicks in this ride, over the Pause (${toFace.met.join(' > ')}): ${over.map(([id, went]) => `${id}${went ? '' : ' (NOT LAID)'}`).join(', ')}; the settings then: ${JSON.stringify(both)}; the Pause (${padPause}) opened: ${padOpened}, met again behind Back: ${padBack}, the ride on: ${padOn}`);
+        const padDeadL = await run(() => window.game.core.data.number('mouse_steer_deadzone_L'));
+        const padPerL = await run(() => document.getElementById('stage').getBoundingClientRect().width / window.game.state().view.w);
+        const PART = 2;
+        let padLay = null;
+        // THE FIRST HAND'S CHECKPOINT of the stick's ride (cm404): behind the whole walk over the Pause to Face and its
+        // say, before the move of six places. No checkpoint stands for a later hand of either ride.
+        if (leg === 'D') await firstHand('behind the walk over the Pause to Face, before the pointer moved far to his right, then far to his left');
+        if (leg === 'D' || leg === 'E') {
+        const awake = await tell('the pointer moved far to his right, then far to his left', async () => {
+          await move({ ahead: r.reach }, 3);
+          padLay = (await move({ ahead: -r.reach }, 3)).at;
+        });
+        const leaned = await tell('the right stick leaned to the right, the pointer not moved', () => aim(1, 0));
+        const freed = await tell('the right stick let go, the pointer not moved', () => aim(0, 0));
+        rule([awake, leaned, freed], awake.told === -1 && freed.told === null,
+          `${tag}: 065 rule 4: the pointer on his left told -1; the right stick leaned and let go, a controller used, the pointer not moved: the pointer is silent: ${JSON.stringify({ awake, leaned, freed })}`);
+        if (leg === 'E') {
+        const rested = await tell('the pointer still behind the stick', async () => {});
+        // THE FIRST HAND'S CHECKPOINT OF RIDE E (cm415: "firstHand while silent"): behind the reading of the pointer
+        // lying still behind the stick and before its short move. The pointer is silent and nothing is told.
+        await firstHand('behind the pointer lying still behind the stick, before the move shorter than the dead zone');
+        const inched = await tell('a move shorter than the dead zone behind the stick', () => move({ to: { x: padLay.x - (padDeadL * padPerL) / PART, y: padLay.y } }, 3));
+        rule([rested, inched, freed], rested.told === null && rested.faces === freed.faces && inched.told === null && inched.faces === freed.faces,
+          `${tag}: 065 rule 4: behind the stick the pointer lying still, and moved ${padDeadL / PART} L, tells nothing: ${JSON.stringify({ rested, inched })}`);
+        // Behind the handoff the pointer's first move past the dead zone goes straight under him (cm349): the stick
+        // took the told side away, so no side was told before.
+        const under = await upright('the pointer moved again, straight under him, behind the stick', r.reach);
+        rule([under], under.handed.straight && under.handed.n === under.spot.n + 1 && under.was === null && under.told === under.spot.facing && under.last?.side === under.spot.facing && under.last?.x === 0 && under.last?.y === GRID && under.faces === under.facesBefore + 1,
+          `${tag}: 065 rule 4, behind the stick straight under him (cm349): the pointer ${r.reach} L under the knight, its x his to the last digit (${under.handed.straight}), the one place the browser handed on the way (${under.handed.n - under.spot.n}), no side told before (${under.was}): it tells his own side (${under.spot.facing}) and the bearing straight down (0, ${GRID}), sent once: ${JSON.stringify(under)}`);
+        const anew = await tell('the pointer moved again, to his right', () => move({ ahead: r.reach }, 3));
+        rule([anew], anew.told === 1 && anew.last?.side === 1, `${tag}: 065 rule 4: moved again further than the dead zone, to his right, it tells 1: ${JSON.stringify(anew)}`);
+        }
+        }
+        if (leg === 'F') {
+        const anew = await wake('the pointer moved again, to his right, the wake of this ride', r.reach);
+        rule([anew], anew.told === 1 && anew.last?.side === 1, `${tag}: 065 rule 3: the wake of this ride: the pointer moved ${r.reach} L to his right from where the walk's last click left it tells 1: ${JSON.stringify(anew)}`);
+        // 065, RULE 4, THE OTHER HALF OF A CONTROLLER USED (the lead's pick (ii) of cm317, as I tell it: any button of it
+        // down or a stick of it past its dead zone; floor reader 5's find of Dec 17, 2026: the page lays its flag
+        // from the reader's `active` or from the right stick's aim, src/app/game.ts, and the lines above lean the right
+        // stick alone, so nothing held that the page lays the flag from `active`). Here the LEFT stick is leaned past
+        // its dead zone and let go: the pointer, telling 1 from the lines above, is silent until it moves again. The
+        // pad of this part reads its left stick as at rest by a line of its own; in this ride that read is laid over
+        // on the same pad (the page meets no new controller): the left stick as `window.__lean` has it, the right
+        // stick by the old read. The left stick steers him: its own deed, printed here and asked nothing of. THIS CASE
+        // FALLS where the page lays the flag from the right stick alone, or lets the pointer tell behind the stick.
+        const leanable = await run(() => {
+          const pad = navigator.getGamepads()[0] ?? null;
+          const old = pad === null ? undefined : Object.getOwnPropertyDescriptor(pad, 'axes')?.get;
+          if (typeof old !== 'function') return false;
+          window.__lean = [0, 0];
+          Object.defineProperty(pad, 'axes', { configurable: true, get() { const a = old.call(pad); return [window.__lean[0], window.__lean[1], a[2], a[3]]; } });
+          return true;
+        });
+        const lean = (x, y) => make({ make: 'lean', to: [x, y] });
+        const leftLeaned = await tell('the left stick leaned to the right, the pointer not moved', () => lean(1, 0));
+        const leftFreed = await tell('the left stick let go, the pointer not moved', () => lean(0, 0));
+        const leftRested = await tell('the pointer still behind the left stick', async () => {});
+        rule([anew, leftLeaned, leftFreed, leftRested], leanable === true && anew.told === 1 && leftFreed.told === null && leftRested.told === null && leftRested.faces === leftFreed.faces,
+          `${tag}: 065 rule 4: the pointer told 1; the LEFT stick leaned and let go, a controller used, the pointer not moved: the pointer is silent, and lying still tells nothing (the stick steered him: steer inputs ${anew.steers} before, ${leftLeaned.steers} with it): ${JSON.stringify({ leanable, leftLeaned, leftFreed, leftRested })}`);
+        const leftAnew = await tell('the pointer moved again, far to his right, then far to his left', async () => {
+          await move({ ahead: r.reach }, 3);
+          await move({ ahead: -r.reach }, 3);
+        });
+        rule([leftAnew], leftAnew.told === -1 && leftAnew.last?.side === -1, `${tag}: 065 rule 4: moved again further than the dead zone, to his left, it tells -1: ${JSON.stringify(leftAnew)}`);
+        }
       }
+      // THE GROUP'S SAY (cm415; floor reader 5's term 4): UNKNOWN OF THE PAGE where any member of this ride was
+      // refused, is missing, stands twice or out of its place: every telling, wake and telling made again, the
+      // clicks of the route and of the walk, the Pause's door, the block of the key, the deed under the Pause, the
+      // checkpoint. No say of a rule is hidden by it: each stands or falls above by itself. The hands are printed.
+      const held = grouped(PLAN[leg], parts);
+      const answered = await run(() => window.__hands ?? 0);
+      groups.push(leg);
+      say(held.length === 0, `${tag}: ${held.length === 0 ? `THE GROUP ${leg} STANDS` : `UNKNOWN OF THE PAGE, no fall of a rule: THE GROUP ${leg} DOES NOT STAND`}: ${parts.length} members laid, ${PLAN[leg].length} in the plan, ${parts.filter((x) => !valid(x)).length} refused; hands answered on this page: ${JSON.stringify(answered)}: ${JSON.stringify({ why: held, members: parts.map((x) => `${x.kind}: ${x.what}${valid(x) ? '' : ' (REFUSED)'}`) })}`);
       await ownResumed(page, tag);
       say(faults.length === 0, `${tag}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+      const lines = stallLines.length;
       await context.close();
+      closes.push({ leg, lines: stallLines.length - lines, gone: stallLines.slice(lines).some((line) => line.includes('the page no longer answered')) });
+      // K1's line of Dec 17, 2026, 2:42:43 PM: the seconds of each ride, a print alone; nothing is asked of it.
+      console.log(`page-check: NOTE  ${tag}: this ride took ${((Date.now() - began) / 1000).toFixed(1)} s from its window opened to its page closed (a print alone)`);
+    }
+    // THE INVENTORY'S SAY, behind the six rides (not by `only=gap`, which rides none: its cases (k) to (o) ask the
+    // same helper).
+    if (only !== 'gap') {
+      const lived = ridden.filter((x) => x.leg !== 'gap');
+      const why = inventory(PLAN, lived, groups, closes);
+      say(why.length === 0, `${name}: face: THE INVENTORY OF THE SIX RIDES: ${lived.length} readings laid by the helper, ${Object.values(PLAN).flat().filter(([kind]) => READS.includes(kind)).length} in the plan (${JSON.stringify(HELD)}), ${lived.filter((x) => x.valid).length} of them not refused; groups said: ${groups.join(', ')}; pages closed: ${JSON.stringify(closes)}; ${why.length === 0 ? 'each name once, in its ride and in its place' : `IT DOES NOT STAND: ${JSON.stringify(why)}`}: ${JSON.stringify(lived.map((x) => `${x.leg}: ${x.what}`))}`);
     }
   }
   // R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): NO RIDE BEGINS ON STAND-INS OF A PACK THAT EXISTS.

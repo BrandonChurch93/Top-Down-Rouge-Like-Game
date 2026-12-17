@@ -85,6 +85,7 @@ import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceBearing, faceTold } from './inputs/face';
 import type { Side } from './inputs/face';
 import { MOUSE_HOLD, MOUSE_LEFT, MOUSE_MODE, MOUSE_STEER, groundOf, mouseRamp, mouseSteer } from './inputs/mouse';
+import { PointerVoice } from './inputs/pointer-voice';
 import { listenPlinth, plinthTurn, withBrowsersKey } from './inputs/plinth-turn';
 import { RUMBLE_SETTING, rumbler } from './inputs/rumble';
 import { flagWords } from '../ui/settings-rows';
@@ -647,6 +648,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     core.steer(x, y);
   }
   let faceWas: Side | undefined;
+  // WHEN THE POINTER TELLS (kit/addenda/065, rules 3, 4 and 5; src/app/inputs/pointer-voice.ts): the ride's
+  // voice, and the two facts of rule 4 the page hears between two steps: a touch landed, a controller is used.
+  const voice = new PointerVoice();
+  let touchLanded = false;
+  let padUsed = false;
   let padSteered = false;
   /** A controller is attached, as last read; a key of a keyboard has been pressed on this page. */
   let padThere = false;
@@ -898,6 +904,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   };
   core.onRun = () => {
     scene.reset(); calmTold = null; tellCalm();
+    // Each ride starts with a silent pointer (kit/addenda/065, rule 3). PICK (the rule says "In each ride"; a
+    // ride taken up as the save kept it begins here too): silent at its taking up as well. To undo: begin the
+    // voice where no ride is taken up alone.
+    voice.begin(); touchLanded = false;
     // The land of the level that begins: asked for now, waited for before the scene shows (paint) and, by the clock, before the rules step (loop).
     // The kit is told the ride with its list of single pictures (src/app/ride-list.ts; the lead's ruling of Dec
     // 4, 2026, 6:25 PM MT): they are waited for with the land, so no hand, chest or slot fetches one in the ride.
@@ -1788,6 +1798,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!found) {
       padAim = null;
       padLean = null;
+      padUsed = false;
       aimLeaned = true;
       // The controller went: no button of it lifts any more, so no press of it waits (row O2642; `PAD_SOURCES`).
       for (const source of PAD_SOURCES) lifts.drop(source);
@@ -1799,6 +1810,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const read = pad.read(found, riding, tabbed(core.screen().id), core.bindings(), ground() === 'listen');
     padAim = read.aim;
     padLean = read.steer;
+    // A controller is used at this step (kit/addenda/065, rule 4; the lead's cm298 of Dec 17, 2026: "any use of
+    // a controller in the ride silences the pointer, not the lean of its right control alone"): a button down
+    // or the left stick past its dead zone (`active`), or the right stick past it. The flag is as last read:
+    // between the head of this function and this line stands one way out, where no controller is found, and it
+    // sets the flag false; so no true of a controller that went stands behind it.
+    padUsed = read.active || read.aim.x !== 0 || read.aim.y !== 0;
     // THE RIGHT STICK ON A SCREEN THAT PAGES (O3110; l.296, l.318): one lean up or down after a rest is one step
     // of the focus, as the D-pad's (src/app/inputs/intents.ts, `stickStep`: the pick and its plan lines).
     const lean = stickStep(read.aim, aimLeaned);
@@ -1863,16 +1880,31 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /**
    * The facing side of one step (R101, the input `face`; GAME-PLAN-systems.md l.93, D4): the pointer's side of
    * the knight on the ground while Mouse control is Face, the right stick's lean while Right-stick facing is
-   * on (src/app/inputs/face.ts); none while neither is on, the stick is let go or the pointer is out of the
-   * window, which takes the told side away. Off the ride (a hand, a chest, Pause) nothing new is told: the
+   * on (src/app/inputs/face.ts); none while neither is on, the stick is let go or the pointer is silent
+   * (kit/addenda/065, rules 3 to 5; src/app/inputs/pointer-voice.ts), which takes the told side away. Off the ride (a hand, a chest, Pause) nothing new is told: the
    * rules step no world there, and the side is made anew at the ride's next step.
    */
   function tellFace(): void {
     const state = core.state();
-    if (state === null || ground() !== 'ride') return;
+    if (state === null) return;
+    // The voice is told every step of a ride, live or under a screen (kit/addenda/065, rule 3: "A move of the
+    // pointer under a screen does not count"; rule 4). The measure is the data's dead zone as long as it is
+    // across this window at this step. PICK (the rule says "further across the window than
+    // `mouse_steer_deadzone_L` is long there"): by the window's width and the view's; to undo: by the heights.
+    // The two ways differ only where the window's share of the view across is not its share down (`groundOf`
+    // scales each side by its own). The measure and the place (`mouse.at`) are both in the canvas's pixels.
+    const live = ground() === 'ride';
+    const deadL = mouseRamp(core.data).deadzoneL;
+    const tells = voice.step({ live, at: mouse.at, out: mouse.out, touched: touchLanded, padUsed, deadPx: (deadL * canvas.width) / state.view.w });
+    touchLanded = false;
+    if (!live) return;
     const mouseOn = String(core.store.setting(FACE_MODE)) === MOUSE_FACE;
     const stickOn = String(core.store.setting(STICK_FACE)) === flagWords()[0];
-    const pointer = mouseOn && mouse.at !== null && !mouse.out ? groundOf(mouse.at, canvas, state.view) : null;
+    // Rule 5: within the dead zone of the knight the last reach told holds; out of the window the last place
+    // holds (rule 3), so `mouse.out` takes nothing away any more. The pointer handed on is the knight's place
+    // and that reach.
+    const reach = mouseOn && tells !== null ? voice.aim(groundOf(tells, canvas, state.view), state.rider.pos, deadL) : null;
+    const pointer = reach === null ? null : { x: state.rider.pos.x + reach.x, y: state.rider.pos.y + reach.y };
     // The bearing beside the side (kit/addenda/036, rule 5), of the same facts: the side that stood is read by both.
     // The aim thumb is the third teller (kit/addenda/064, rule 2; src/app/inputs/face.ts): what it tells, and the knight's own side.
     const facts = { stickOn, aim: padAim, mouseOn, pointer, mount: state.rider.pos, was: faceWas, thumb: thumbs.aim(), facing: state.rider.facing };
@@ -2081,6 +2113,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   };
   const onPointerDown = caught((e: PointerEvent): void => {
     soundDoor.tap();
+    // A touch that lands silences the pointer (kit/addenda/065, rule 4). PICK (the rule says "Where a touch
+    // lands in a ride"; a landing the deaf moment drops below has landed too): told before that drop. To undo:
+    // tell it beside `fingerLast`. A touch is whatever the browser does not call a mouse (a pen with it).
+    if (e.pointerType !== 'mouse') touchLanded = true;
     // A finger says where it landed: a landing in the stick's zone is dropped for a short time after a Pause the player did not ask for has opened (src/app/deaf-moment.ts, O1365).
     if (!core.pressed(e.pointerType === 'mouse' ? undefined : toCanvas(e))) return;
     lastDevice = 'pointer';
