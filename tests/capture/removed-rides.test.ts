@@ -38,7 +38,11 @@ import { RIDE_FOLDERS } from '../../tools/lib/judged-data.mjs';
 import { LIST_WORDS, NAMES_LIST, NAMES_WRITE, NOT_WALKED, TEXT_ENDINGS, bareNamesIn, isWalked, kindOfFile, listFaults, listOf, namesOf, namesWords, notTakenWords, removedNames, repoFiles, rideNamesIn, storedNow } from '../../tools/lib/judged-names.mjs';
 
 const ROOT = join(import.meta.dirname, '..', '..');
-/** The whole tree is walked and git asked twice: seconds on a quiet machine, held far under this beside others. */
+/**
+ * The whole tree is walked and git asked three times for its lists of files (those it holds, those beside them
+ * and those gone from the disk), and once more for the texts of files a narrowed tree does not lay: seconds on a
+ * quiet machine, held far under this beside others.
+ */
 const TREE_TIME_LIMIT_MS = 120_000;
 // Every case and hook of this file stands on it, never on the runner's own limit (tests/capture/time-limits.test.ts).
 vi.setConfig({ testTimeout: TREE_TIME_LIMIT_MS, hookTimeout: TREE_TIME_LIMIT_MS });

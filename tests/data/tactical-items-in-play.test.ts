@@ -19,7 +19,11 @@
 //     the body shows of Rot (the contract's Enemy.shown, E14) before the step and after it: one that shows
 //     none at both takes that amount itself; one that shows it at both takes at the least that amount
 //     with its share raised by `status_rot_damage_taken`, and the cap at the most; and one hit at the least
-//     is the pair's own, or the pair's raised by that norm on a body that showed Rot at both;
+//     is the pair's own, or the pair's raised by that norm on a body that showed Rot at both. ROW O3945 (the
+//     lead's cap112 (2)): an elite a Keg hits that the watch does not count (it lay on the view's edge or
+//     outside it, or could not be aimed at) and that shows no Rot at both takes that amount itself too; and
+//     of the rides ridden one hit at the least was asked that amount on an elite with no Rot at both, counted
+//     or not, and one at the least was the pair's raised on a counted body that showed Rot at both;
 //   the Phial: every regular body well inside the view after the step it is taken neither moves nor attacks
 //     (the contract's Enemy.stunUntil) for `phial_freeze_s` of the world's clock at the least; the field's
 //     one event of the freeze's end comes `phial_freeze_s` after a touch, once for each touch that no later
@@ -29,7 +33,8 @@
 //   the caps: never more Kegs, Phials or Horns lying than `keg_field_cap`, `phial_field_cap`,
 //     `horn_field_cap`.
 // "Well inside" and "well outside" are the view of the step before, drawn in or out by the test's own
-// margin: the view moves with the knight inside the step, so a body on its edge is asked nothing.
+// margin: the view moves with the knight inside the step, so a body on its edge is asked nothing, but for
+// an elite a Keg did hit (ROW O3945 above): how much it took, never that it was hit.
 //
 // THE BED: the plan's rider with no upgrade and the one with every upgrade, by the riders' own start and
 // mind, read and not changed (bots/riders.ts riderStart, bots/policy.ts makeMind and decide), kept alive
@@ -39,9 +44,11 @@
 // THE SEEDS: every ask rides the first seed of the test's own list. Whether a Keg is taken while an elite
 // stands on the screen is the ride's luck and no rule of the game: on the landed main c1274b26 (Dec 7, 2026)
 // seeds 2 and 3 brought one and seeds 1 and 4 none (MEASURED), where the tree before brought one on seed 1.
-// So the Keg's ask rides on through the list, a seed at a time, until a Keg met an elite, and is red only
-// when no seed of the list brought one. The Phial's and the Horn's ask ride on the same way while no Phial
-// met a regular body and no Horn a gem; on that main the first seed brings each its own.
+// So the Keg's ask rides on through the list, a ride at a time behind the first seed, until a Keg met an
+// elite, one hit was asked the pair's own on an elite with no Rot at both and one was a raised exact hit
+// (ROW O3945), and is red where the list brought not all three. The Phial's and the Horn's ask ride on a
+// seed at a time while no Phial met a regular body and no Horn a gem; on that main the first seed brings
+// each its own.
 //
 // ROT ON A KEG'S HIT, ROW O3914. The plan: game-plan/BALANCE-build.md l.124, the Powder Keg ("Rot can
 // amplify up to the same listed HP cap"), and l.90, Rot ("`status_rot_damage_taken` ... extra damage taken
@@ -55,12 +62,22 @@
 // exact amount. A body that left the list within the step has no reading after it, and one whose two
 // readings differ took or lost its Rot within the step: both are held to the band as before, and are no
 // RAISED hit of use; a hit on one that is exactly the pair's own counts as a plain one, as it did before.
+// ROW O3945: the two last asks of use want each, a hit asked the pair's own on an elite with no Rot at both
+// AND a raised exact hit. That is the luck of the ride and no rule of the game; it is asked by the lead's
+// cap112 (2), "give that ask a body in its proof and a made fault, or strike it": in the proof of the cure
+// a2a9318a every counted elite showed Rot, so the ask of the pair's own bit nothing. MEASURED Dec 16, 2026
+// on the tree of this piece, by six rides of the list's three seeds: ONE ride alone, the rider with no
+// upgrade on the first seed, brought a hit on an elite with no Rot at both, on a body the watch did not
+// count; the counted elites, three, all showed Rot. Where the sim, the data or the riders move, that body
+// may not be met, and the case is then red at that last ask behind every ride of the list with no fault of
+// the game.
 // THE PLAIN CASE AS A TEST OF ITS OWN, on made bodies, is tests/sim/field/keg-rot.test.ts (a body that
 // shows no status, or every status but Rot, takes the plain hit; the raise on each of the four classes;
 // the cap).
 //
 // NOT held here: the giant's, the boss's and the lord's pair of the Keg (none met one), how large the Rot
-// on a body is (the weapons' own bag), that the two readings stand for the instant of the hit,
+// on a body is (the weapons' own bag), that the two readings stand for the instant of the hit, of an elite
+// outside the watch's count that a Keg hits it at all and that it takes one hit alone,
 // the Phial on an elite (the plan's half) and on a hard body, that a gem outside the screen is not pulled,
 // the XP of a pulled gem, the reserved places of the caps, `drop_chances`. What a screen shows. No number,
 // name or word of the game is typed.
@@ -197,8 +214,10 @@ describe('the Keg, the Phial and the Horn do what the data says, in play', () =>
     // The hits of use on counted bodies: the pair's own, and the pair's raised by the norm on a body that showed Rot before and after.
     let plainExact = 0;
     let raisedExact = 0;
+    // ROW O3945: the hits that were asked the pair's own, each on an elite that showed no Rot before and after, counted by the watch or not.
+    let plainAsked = 0;
     for (const [n, [who, seed]] of RIDES.entries()) {
-      if (n >= RIDERS.length && killed > 0 && plainExact + raisedExact > 0) break;
+      if (n >= RIDERS.length && killed > 0 && plainExact + raisedExact > 0 && plainAsked > 0 && raisedExact > 0) break;
       const { kegs } = ride(who, seed);
       for (const k of kegs) {
         const at = `rider ${who}, seed ${seed}, the Keg of ${seconds(k.wave)} s`;
@@ -223,14 +242,26 @@ describe('the Keg, the Phial and the Horn do what the data says, in play', () =>
           // l.124 and l.90, Rot amplifies up to the cap: with Rot shown at both, the raise by the norm at the least (the cap is asked above).
           if (rotAtBoth) expect(hits[0]!.amount, `${at}, body ${s.id} shows Rot before and after: the pair's raised by status_rot_damage_taken at the least`).toBeGreaterThanOrEqual(raised - 1e-9);
           elites += 1;
+          if (noneAtBoth) plainAsked += 1;
           if (Math.abs(hits[0]!.amount - plain) <= 1e-9) plainExact += 1;
           else if (rotAtBoth && Math.abs(hits[0]!.amount - raised) <= 1e-9) raisedExact += 1;
+        }
+        // ROW O3945 (the lead's cap112 (2)). l.90 holds of every elite a Keg hits, counted above or not: one the watch
+        // does not count (it stood at the view's edge, or could not be aimed at) and that showed no Rot before the step
+        // and after it takes the pair's own and nothing over it. How many hits a body takes is asked of the counted alone.
+        for (const h of k.hits) {
+          const s = k.stood.find((b) => b.id === h.id);
+          if (s === undefined || !ELITES.includes(s.form) || (s.inside && s.targetable)) continue;
+          if (s.rot || k.goneAfter.has(s.id) || k.rotAfter.has(s.id)) continue;
+          const plain = Math.min(s.maxHp * share, most);
+          expect(Math.abs(h.amount - plain), `${at}, body ${s.id}, outside the watch's count, shows no Rot before and after: the pair's own, ${plain}, and it took ${h.amount}`).toBeLessThanOrEqual(1e-9);
+          plainAsked += 1;
         }
       }
       console.log(`first level, rider ${who}, seed ${seed}: ${kegs.length} Kegs taken at ${kegs.map((k) => seconds(k.wave)).join(', ')} s; ordinary bodies well inside the view and killed ${kegs.map((k) => k.stood.filter((s) => s.inside && s.targetable && !LARGE.includes(s.form)).length).join(', ')}; the Keg's hits ${kegs.flatMap((k) => k.hits.map((h) => `${h.amount.toFixed(3)} of ${k.stood.find((s) => s.id === h.id)?.maxHp.toFixed(3)} (Rot shown before: ${k.stood.find((s) => s.id === h.id)?.rot === true ? 'yes' : 'no'}, after: ${k.goneAfter.has(h.id) ? 'gone' : k.rotAfter.has(h.id) ? 'yes' : 'no'})`)).join(', ') || 'none'}`);
     }
     // The proof's two counts (pr349 (3)(c)).
-    console.log(`first level, the Keg's hits on counted bodies (an elite well inside the view) over the rides ridden: ${elites} counted; ${plainExact} plain exact hits (the pair's own); ${raisedExact} raised exact hits (the pair's raised by status_rot_damage_taken = ${norm} on a body that showed Rot before and after the step)`);
+    console.log(`first level, the Keg's hits on counted bodies (an elite well inside the view) over the rides ridden: ${elites} counted; ${plainExact} plain exact hits (the pair's own); ${raisedExact} raised exact hits (the pair's raised by status_rot_damage_taken = ${norm} on a body that showed Rot before and after the step); ${plainAsked} hits asked the pair's own on an elite that showed no Rot before and after, counted or not`);
     // The rides are of use only if a Keg was taken with bodies on the screen, and one of some seed met an elite.
     expect(taken).toBeGreaterThan(0);
     expect(killed).toBeGreaterThan(0);
@@ -239,6 +270,11 @@ describe('the Keg, the Phial and the Horn do what the data says, in play', () =>
     // pair's raised by the norm on a body that showed Rot before and after (ROW O3914: the one count that
     // gives ground, paid by the two asks above; the plain case on made bodies is tests/sim/field/keg-rot.test.ts).
     expect(plainExact + raisedExact).toBeGreaterThan(0);
+    // ROW O3945: each of the two asks above met a body. The ask of the pair's own bit nothing in the proof of the cure
+    // a2a9318a (every counted elite showed Rot); it is given the elites a Keg hits outside the watch's count, and the
+    // rides go on, a ride at a time, until one such hit and one raised exact hit are met.
+    expect(plainAsked).toBeGreaterThan(0);
+    expect(raisedExact).toBeGreaterThan(0);
   }, RIDES_ON_MS);
 
   it('a Phial stops every regular body well inside the view for phial_freeze_s, and the freeze\'s end is told that long after the touch', () => {

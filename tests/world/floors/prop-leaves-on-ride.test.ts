@@ -23,7 +23,9 @@
 //      frames: the bursting one first, whole, then the wreck, never back; the wreck never grows stronger and
 //      ends weaker than it began;
 //   d. after the show it is listed no more;
-//   e. the test bites: every look of a prop that the floors give break frames breaks on this ride.
+//   e. the test bites: every look of a prop that the floors give break frames breaks on this ride, and of
+//      EACH such look one show at the least is followed whole, from its first step to its last (ROW O3888,
+//      the lead's lb291 (8) of Dec 14, 2026: "the expect of l.190 made to hold a whole show of EACH look").
 // NOT HELD HERE, said so: no pixel is drawn; the shade under the break (a shape under Node, where no texture
 // stands) is not read; the picture between two ticks (the list at a share of a tick) is the scene's own test.
 // The ride is made again at the view it was recorded at, read from the ride itself (stored-ride.ts): not
@@ -143,6 +145,8 @@ describe('a prop the rules break on a stored ride of land 1\'s first level leave
     for (const thing of BREAKABLE) expect(shows.filter((s) => s.look === thing.look).length, `breaks of the prop "${thing.look}" on the ride`).toBeGreaterThan(0);
     const faults: string[] = [];
     let followed = 0;
+    /** The whole shows followed, by the look of the prop (ROW O3888). */
+    const wholeOf = new Map<string, number>();
     for (const s of shows) {
       const who = `prop ${s.id} "${s.look}" broken at tick ${s.at}`;
       const thing = BREAKABLE.find((t) => t.look === s.look);
@@ -185,12 +189,19 @@ describe('a prop the rules break on a stored ride of land 1\'s first level leave
       const whole = s.steps.length > 0 && s.steps[s.steps.length - 1]!.tick - s.at >= BROKEN_SHOW_TICKS && s.steps.every((x) => x.listed || x.tick - s.at >= BROKEN_SHOW_TICKS);
       if (!whole) continue;
       followed++;
+      wholeOf.set(s.look, (wholeOf.get(s.look) ?? 0) + 1);
       if (bursts === 0) faults.push(`${who}: its bursting picture was never laid`);
       if (wreckAlphas.length === 0) faults.push(`${who}: its wreck was never laid`);
       else if (!(wreckAlphas[wreckAlphas.length - 1]! < wreckAlphas[0]!)) faults.push(`${who}: its wreck does not fade (${wreckAlphas[0]} to ${wreckAlphas[wreckAlphas.length - 1]})`);
     }
+    if (process.env.PROP_LEAVES === 'all') console.log(`PROP LEAVES: whole shows followed, by look: ${BREAKABLE.map((t) => `"${t.look}" ${wholeOf.get(t.look) ?? 0}`).join(', ')}; ${followed} in all`);
     expect(faults).toEqual([]);
-    // e. again: whole shows were followed from their first step to their last, AT LEAST AS MANY AS the floors give looks with break frames. WHAT THIS EXPECT COUNTS: the whole shows of ANY look against the count of the looks. It does NOT hold a whole show of EACH look, as this comment said until the lead's lb291 (4) of Dec 14, 2026: whole shows of ONE look alone, as many as there are looks, pass it. The expect is not turned; that it holds each look is the keeper's row O3888 by lb291 (8), for a round after the tenth, a failing test first.
+    // e. again, ROW O3888 (the lead's lb291 (8)): of EACH look the floors give break frames, one show at the least was
+    // followed whole, from its first step to its last. Until this row the one expect below stood here alone, and whole
+    // shows of ONE look, as many as there are looks, passed it.
+    for (const thing of BREAKABLE) expect(wholeOf.get(thing.look) ?? 0, `whole shows of the prop "${thing.look}" followed on the ride, from the first step to the last`).toBeGreaterThan(0);
+    // The count that stood before the row, not turned: the whole shows of ANY look against the count of the looks.
+    // It asks no more than the line above and stays: no expect is taken out.
     expect(followed).toBeGreaterThanOrEqual(BREAKABLE.length);
   });
 });

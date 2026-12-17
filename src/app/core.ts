@@ -314,8 +314,12 @@ export interface Core {
   /**
    * The facing side the devices tell (R101, the input `face`: 1 right, -1 left; none takes it away); sent when
    * it changes. Which side is the page's (src/app/inputs/face.ts).
+   * `x`, `y`: the bearing told beside the side (T51 of the input `face`; kit/addenda/036, rule 5), on the grid
+   * of the steer, the page's too (`faceBearing`); sent beside the side when either changes. With no side, with
+   * one part alone, with a part that is no finite number or with a bearing of no length, none goes: the side
+   * alone, as before (what `setFaceTold` of the contract asks of a bearing, asked here at the door).
    */
-  face(side?: 1 | -1): void;
+  face(side?: 1 | -1, x?: number, y?: number): void;
   /** Press a control of the screen showing, by its id (src/ui/controls.ts names them). */
   /**
    * `along`: where along a slider the press landed, from its left end to its right, none to all (a pointer's
@@ -833,6 +837,9 @@ export function createCore(options: CoreOptions): Core {
   /** The facing side told by the devices and the one the ride was last sent (R101); none: no side. */
   let facing: 1 | -1 | undefined;
   let faceSent: 1 | -1 | undefined;
+  /** The bearing told beside that side and the one sent beside the side sent (T51); each counts only while its side stands. */
+  let bearing: { x: number; y: number } | undefined;
+  let bearingSent: { x: number; y: number } | undefined;
   let carry = 0;
   /**
    * A screen stood over the ride and the field has not yet drawn one frame under the stall length since it came
@@ -3133,7 +3140,7 @@ export function createCore(options: CoreOptions): Core {
     }
     queued = later;
     // A replay plays its own inputs and no other: what the page gathered is dropped.
-    if (playback) { held = []; steering = { ...steerSent }; facing = faceSent; }
+    if (playback) { held = []; steering = { ...steerSent }; facing = faceSent; bearing = bearingSent; }
     // THE PAUSE'S CLOSE CLEARS OLD INPUT (game-plan/GAME-PLAN-exact-rules.md l.167, the Back table: "Pause | Same
     // live ride | Resumes; clears old input"; l.147, I4: Escape, the controller's B, the Back arrow and Android
     // Back "use the same route"): at the step that carries the Pause's resume to the rules, by whichever road
@@ -3146,9 +3153,13 @@ export function createCore(options: CoreOptions): Core {
       steerSent = { ...steering };
     }
     // R101: the told facing side, logged when it changes as the steer is; with no side it is taken away.
-    if (facing !== faceSent && state.run.end === null) {
-      bodies.push(facing === undefined ? { type: 'face' } : { type: 'face', side: facing });
+    // T51: its bearing beside it, logged when either changes; a bearing counts only while its side stands.
+    const way = facing === undefined ? undefined : bearing;
+    const waySent = faceSent === undefined ? undefined : bearingSent;
+    if ((facing !== faceSent || way?.x !== waySent?.x || way?.y !== waySent?.y) && state.run.end === null) {
+      bodies.push(facing === undefined ? { type: 'face' } : way === undefined ? { type: 'face', side: facing } : { type: 'face', side: facing, x: way.x, y: way.y });
       faceSent = facing;
+      bearingSent = way;
     }
     // The bar ahead is of another kind than the one told: its number is sent when no fight is on hand and the
     // camera's way back from the last one is over, so the view moves in no fight: the rule is src/ui/hud-top.ts's
@@ -3991,7 +4002,10 @@ export function createCore(options: CoreOptions): Core {
       steering = { x, y };
     },
     steerWaits: () => restOwed,
-    face(side) { facing = side; },
+    face(side, x, y) {
+      facing = side;
+      bearing = side !== undefined && x !== undefined && y !== undefined && Number.isFinite(x) && Number.isFinite(y) && (x !== 0 || y !== 0) ? { x, y } : undefined;
+    },
     shut: (control) => shut(control),
     saveStands: () => (saves === null ? null : saves.status()),
     saveChanged: () => bannerHere() !== undefined && changedNow(),
