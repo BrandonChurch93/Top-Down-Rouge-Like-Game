@@ -31,6 +31,8 @@ function viewOf(name: string): { w: number; h: number } {
 const FOUR = ['wide', 'ipad', 'phoneUpright', 'phoneSideways'];
 /** Which lots of the row are of one outline with a lot, though they are other lots: measured on the pieces' paint by assets-src/floor-la1/pieces.py (outlines), the sheets' own measure. */
 const LIKE: readonly (readonly number[])[] = meta.lots.row.map((l) => l.like);
+/** The cut's own list of those pairs (frames.json, lots.outline.pairs), which twins() does not read: the second road the outline's count is held against. */
+const PAIRS: readonly (readonly number[])[] = meta.lots.outline.pairs;
 /** The lots wholly in a view about (cx, cy); how many of them have a twin there by the row (the same lot, mirrored or not); and how many BY THE OUTLINE (the same lot, or another of one outline with it). */
 function twins(cx: number, cy: number, w: number, h: number, feet?: ReturnType<typeof feetOf>): { whole: LaidLot[]; twin: number; alike: number } {
   const whole = lotsIn(cx, cy, w, h, 'high', undefined, feet).filter((l) => Math.abs(l.x - cx) + l.wide / 2 <= w / 2 && Math.abs(l.y - cy) + l.high / 2 <= h / 2);
@@ -155,7 +157,10 @@ describe('the paving lies as lots of its groups\' pieces', () => {
       const { w, h } = viewOf(name);
       for (const at of PLACES) {
         const got = twins(at.x, at.y, w, h);
-        expect(got.alike).toBeGreaterThanOrEqual(got.twin);
+        // the outline's count by the cut's OTHER list, a road twins() does not take: the same lot again, or the partner of a pair. So the row's
+        // word of a lot (like) and the cut's pairs name the same pairs wherever lots lie; and the count is never under the row's own, by its making.
+        const byPairs = got.whole.filter((l, i) => got.whole.some((o, j) => j !== i && (o.lot === l.lot || PAIRS.some(([a, b]) => (a === l.lot && b === o.lot) || (b === l.lot && a === o.lot))))).length;
+        expect(got.alike, `${name} at ${at.x}, ${at.y}: the outline's count by the row's word of a lot and by the cut's pairs`).toBe(byPairs);
         expect(got.alike, `${name} at ${at.x}, ${at.y}: ${got.alike} of ${got.whole.length} have a twin by the outline`).toBeLessThanOrEqual(LOT_BOUNDS.twins * got.whole.length);
         if (got.alike > got.twin) seen++;
       }
