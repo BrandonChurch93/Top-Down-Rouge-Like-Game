@@ -8,6 +8,7 @@
 import type { ControlBox, Game, GameWindowAsk, LayoutNow, ScreenNow } from '../../../src/contracts/game';
 import { STEER_GRID, createSim, firstRideStart, viewOf } from '../../../src/sim/index';
 import type { CapRowName, InputBody, InputEvent, ReplayFile, RunStart, Sim, State } from '../../../src/sim/index';
+import type { Modules } from '../../../src/sim/contract/index';
 import { buildModules } from './modules';
 
 /** The screens of a chest's reveal, taken in turn by the chest's number, and its two controls. */
@@ -55,6 +56,11 @@ export interface FakeOptions {
    * and the steering are the HUD's), until a device has steered off the rest. Not given: the HUD from the start.
    */
   lesson?: boolean;
+  /**
+   * The rules of the fake's runs, where a test brings a registry of its own (as ./modules.ts builds one): asked
+   * for anew at each run that starts. Not given: the registry of ./modules.ts by `chests` and `reveal`, as before.
+   */
+  rules?: () => Modules;
 }
 
 /** What the fake adds to Game: a press by a control's id, for the tests. */
@@ -182,7 +188,7 @@ export function createFakeGame(options: FakeOptions): FakeGame {
   }
 
   function startRun(start: RunStart, seed: number, row: CapRowName, buildCommit?: string): void {
-    sim = createSim(start, seed, row, buildModules({ chests: options.chests === true || options.reveal === true }), buildCommit === undefined ? {} : { buildCommit });
+    sim = createSim(start, seed, row, options.rules?.() ?? buildModules({ chests: options.chests === true || options.reveal === true }), buildCommit === undefined ? {} : { buildCommit });
     screen = { id: 'hud', moment: null };
     queued = [];
     waiting = [];
