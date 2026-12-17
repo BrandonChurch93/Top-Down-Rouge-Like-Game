@@ -103,6 +103,7 @@ describe('THE SEALS UNDER THE BANNER: a named gap of air under the banner\'s foo
       for (const n of counts()) {
         const { state, overlay } = chestOfCount(sim, n);
         const peak = showMoment('peak', overlay);
+        const peaksBefore = peaks;
         for (const c of own.filter((f) => f.moment === peak)) {
           peaks++;
           const elements = structuredClone(c.file.elements);
@@ -116,6 +117,7 @@ describe('THE SEALS UNDER THE BANNER: a named gap of air under the banner\'s foo
           expect([c.name, banner.length > FIRST]).toEqual([c.name, true]);
           const foot = Math.max(...banner.map(bottom));
           let least = Infinity;
+          const sealsBefore = seals;
           for (const top of tops) {
             const out = Math.max(0, ...(top.children ?? []).filter((k) => k.hidden !== true && k.box !== undefined).map((k) => -box(k)[Y]!));
             if (out <= NEAR) { bare++; continue; }
@@ -124,8 +126,10 @@ describe('THE SEALS UNDER THE BANNER: a named gap of air under the banner\'s foo
             least = Math.min(least, room);
             if (room < gap! - NEAR) faults.push(`${c.name}, a chest of ${n}: the seal of ${top.name} stands ${room} under the banner's foot, the gap is ${gap!}`);
           }
+          expect(seals, c.name).toBeGreaterThan(sealsBefore);
           told.push(`${c.name}: ${least} (gap ${gap!})`);
         }
+        expect(peaks, `${family}${size}, a chest of ${n}`).toBeGreaterThan(peaksBefore);
       }
     }
     console.log(`the seals under the banner: ${peaks} peaks bound, ${seals} seals, ${bare} cards with none; the least room a file, in its units:\n  ${told.join('\n  ')}`);
