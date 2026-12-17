@@ -367,6 +367,38 @@ export interface SavesOptions {
 }
 
 const KEY = { account: 'account', run: 'run', device: 'device', probe: 'probe', claim: 'claim' } as const;
+/**
+ * How the device's settings lie in the store from rule 6 of
+ * kit/addenda/065-on-a-computer-the-pointer-aims-the-forward-weapons-from-the-first-ride.md on (the lead's
+ * ruling of 12:13 AM MT, Dec 17, 2026, his point (1)): one record that names its form, the map of the
+ * settings inside it. A record with no form is the first form: the bare map, which a build before this step
+ * wrote whole the first time a player set any one of them, so it does not tell a chosen value from a kept
+ * one. Where the start of a setting was turned since (./setting-rules, `planned`), the table's own default
+ * in a record of the first form is read as kept, and the start stands; every other value of it stands as
+ * stored. A value in a record of this form was chosen, or was the start when it was written, and stands. A
+ * record of a form this build does not know is one that does not read. Nothing is written at a load: the
+ * first form lies in the store until a player sets a setting of the device. The count is the form's own, no
+ * number of the game. WIDER THAN THE RULING IN ONE POINT: the kept value is told by the data, not by a name,
+ * so a later line of the overrides that turns another start of choices on the device is read so in every
+ * record of the first form without a new ruling, and is not read at all in a record of this form, which
+ * keeps the start of its day: such a line asks a ruling and a step of its own. A test holds the starts so
+ * turned to the ONE the lead ruled for (his word of 12:38 AM MT, Dec 17, 2026, point (1)(b)): in
+ * tests/app/save/device-form.test.ts, "ONE setting of the device has its start turned", which falls first
+ * when a line turns a second; its fall is a question to him before that line lands. To undo: write the bare
+ * map again and read it whole.
+ */
+const DEVICE_FORM = { form: 'form', settings: 'settings', now: 1 } as const;
+/** The device's settings that a record of the store holds; null for one that does not read. */
+function deviceSettingsIn(read: Json | undefined): Record<string, SettingValue> | null {
+  if (!isObject(read)) return null;
+  if (Object.hasOwn(read, DEVICE_FORM.form)) {
+    const map = read[DEVICE_FORM.settings];
+    return read[DEVICE_FORM.form] === DEVICE_FORM.now && isObject(map) && settingsFault(map, false) === null ? (map as Record<string, SettingValue>) : null;
+  }
+  if (settingsFault(read, false) !== null) return null;
+  const kept = new Set(settingRules().filter((rule) => !rule.portable && rule.planned !== undefined && read[rule.name] === rule.planned).map((rule) => rule.name));
+  return Object.fromEntries(Object.entries(read).filter(([name]) => !kept.has(name))) as Record<string, SettingValue>;
+}
 /** Between the count of a token and its page's own name, and between the ride's key and the token in a ride's name. */
 const TOKEN_MARK = '-';
 const NAME_MARK = '.';
@@ -930,14 +962,17 @@ export function createSaves(options: SavesOptions): Saves {
     }
   }
 
+  /** The device's settings as the store holds them: the record of DEVICE_FORM. */
+  const deviceRecord = (): string => canonical({ [DEVICE_FORM.form]: DEVICE_FORM.now, [DEVICE_FORM.settings]: device as Json });
+
   async function commitDevice(): Promise<boolean> {
     if (readsOnly() || movedAway) return false;
     if (!devicePending) return true;
     try {
-      const text = canonical(device as Json);
+      const text = deviceRecord();
       await guarded.write(KEY.device, text);
       wrote = true;
-      if (text === canonical(device as Json)) devicePending = false;
+      if (text === deviceRecord()) devicePending = false;
       return true;
     } catch (e) {
       failed(e);
@@ -1109,7 +1144,8 @@ export function createSaves(options: SavesOptions): Saves {
       const deviceText = await door.read(KEY.device);
       const deviceRead = deviceText === null ? undefined : parseJson(deviceText);
       // A device's settings that do not read are the plan's defaults again: nothing earned rides on them.
-      if (isObject(deviceRead) && settingsFault(deviceRead, false) === null) device = { ...device, ...(deviceRead as Record<string, SettingValue>) };
+      const deviceKept = deviceSettingsIn(deviceRead);
+      if (deviceKept !== null) device = { ...device, ...deviceKept };
 
       // The account that counts (addendum 021, rule 1): the one under the name of the holder the store names.
       const named = await door.read(KEY.claim);

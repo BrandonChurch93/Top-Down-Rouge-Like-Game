@@ -1,7 +1,7 @@
 // Which player settings travel with the account and which stay on the device, and what each may hold:
 // read from the plan's master settings table as src/data carries it (game-plan/GAME-PLAN-settings.md
-// l.24 to l.59, the columns "Setting name", "Range or choices", "Unit" and "Where saved"). No setting, no
-// choice and no bound is typed here.
+// l.24 to l.59, the columns "Setting name", "Default", "Range or choices", "Unit" and "Where saved"). No
+// setting, no choice and no bound is typed here.
 import { planTable, settingFlag, settings } from '../../data/index';
 import type { Setting } from '../../data/index';
 import { isObject } from './json';
@@ -16,11 +16,20 @@ export interface SettingRule {
   unit: string;
   /** The plan's default, in the form the save holds. */
   initial: SettingValue;
+  /**
+   * For a setting of choices that stays on the device: the table's own default where a line of
+   * pipeline/OVERRIDES.tsv turned the start (the made data marks the setting `overridden`) and the start
+   * is another; left out for every other setting. The device's settings in their first form hold this
+   * value kept, not chosen
+   * (kit/addenda/065-on-a-computer-the-pointer-aims-the-forward-weapons-from-the-first-ride.md, rule 6;
+   * ./saves, DEVICE_FORM).
+   */
+  planned?: number | string;
   /** Whether the save may hold this value. */
   allows(value: unknown): boolean;
 }
 
-const COLUMN = { name: 'Setting name', choices: 'Range or choices', unit: 'Unit', where: 'Where saved' } as const;
+const COLUMN = { name: 'Setting name', planned: 'Default', choices: 'Range or choices', unit: 'Unit', where: 'Where saved' } as const;
 /** The words of the column "Where saved" and of the column "Unit" that this file reads. */
 const WHERE_ACCOUNT = 'Account save';
 const WHERE_DEVICE = 'Device local';
@@ -42,7 +51,7 @@ function choice(text: string): number | string {
   return new RegExp(`^${NUMBER}$`).test(text) ? Number(text) : text;
 }
 
-function ruleOf(name: string, choices: string, unit: string, where: string): SettingRule {
+function ruleOf(name: string, choices: string, unit: string, where: string, planned: string): SettingRule {
   const portable = where === WHERE_ACCOUNT ? true : where === WHERE_DEVICE ? false : fail(name, `"${where}" is neither ${WHERE_ACCOUNT} nor ${WHERE_DEVICE}`);
   const setting = (settings as Record<string, Setting | undefined>)[name];
   if (setting === undefined) fail(name, 'src/data/settings.json does not hold the setting');
@@ -66,7 +75,9 @@ function ruleOf(name: string, choices: string, unit: string, where: string): Set
   const ticked = [...choices.matchAll(/`([^`]+)`/g)].map((m) => choice(m[1]!));
   if (ticked.length > 0) {
     if (!ticked.includes(value as number | string)) fail(name, `the default "${String(value)}" is none of its choices`);
-    return { ...base, initial: value as number | string, allows: (v) => (typeof v === 'number' || typeof v === 'string') && ticked.includes(v) };
+    const was = choice(planned);
+    const turned = !portable && setting.overridden === true && was !== value;
+    return { ...base, initial: value as number | string, allows: (v) => (typeof v === 'number' || typeof v === 'string') && ticked.includes(v), ...(turned ? { planned: was } : {}) };
   }
 
   const range = RANGE.exec(choices);
@@ -100,7 +111,7 @@ export function settingRules(): SettingRule[] {
   const at = (c: string): number => table.header.indexOf(c);
   made = table.rows.map((row) => {
     const cell = (c: string): string => (row[at(c)] ?? '').trim();
-    return ruleOf(cell(COLUMN.name).replace(/`/g, ''), cell(COLUMN.choices), cell(COLUMN.unit), cell(COLUMN.where));
+    return ruleOf(cell(COLUMN.name).replace(/`/g, ''), cell(COLUMN.choices), cell(COLUMN.unit), cell(COLUMN.where), cell(COLUMN.planned));
   });
   return made;
 }
