@@ -102,7 +102,9 @@ describe('the chest\'s light lies under the head', () => {
     const told: string[] = [];
     let read = 0;
     let bare = 0;
+    let itemed = 0;
     for (const family of FAMILIES) for (const size of TEXT_SIZES) {
+      const before = read;
       const own = all.filter((c) => c.family === family && c.size === size);
       const fileOf = (moment: string): LayoutFile | null => own.find((c) => c.moment === moment)?.file ?? null;
       for (const n of counts()) {
@@ -123,13 +125,16 @@ describe('the chest\'s light lies under the head', () => {
           const over = head.filter((el) => elements.indexOf(el) < mark);
           if (over.length > 0) told.push(`${at}: the light lies over ${over.map((el) => el.name).join(', ')}`);
           const items = elements.filter((el) => el.depth !== undefined && el.depth.startsWith(D.place(0).slice(0, -FIRST)));
+          if (items.length > 0) itemed += FIRST;
           if (items.some((el) => elements.indexOf(el) < mark)) told.push(`${at}: the light lies over an item`);
         }
       }
+      expect(read, `${family}${size}`).toBeGreaterThan(before);
     }
     expect(read).toBeGreaterThan(0);
     // The fault's own ground is read: a show with no chest drawn stands among them.
     expect(bare).toBeGreaterThan(0);
+    expect(itemed).toBeGreaterThan(0);
     expect(told.length, `${told.length} of ${read} (${bare} with no chest drawn)\n${told.slice(0, 40).join('\n')}`).toBe(0);
   }, G2_READS_FILES_MS);
 });
