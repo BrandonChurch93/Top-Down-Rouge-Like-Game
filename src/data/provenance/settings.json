@@ -9893,6 +9893,14 @@
     },
     "file": "game-plan/BALANCE-feel.md",
     "line": 532,
+    "overridden": {
+      "date": "2026-12-16",
+      "new_value": "face",
+      "overridesLine": 8,
+      "plan_value": "off",
+      "reason": "addendum 065 (kit/addenda/065-on-a-computer-the-pointer-aims-the-forward-weapons-from-the-first-ride.md), rule 6: on a computer the pointer aims the forward weapons from the first ride",
+      "who_asked": "Brandon, in the build chat, Dec 16, 2026, 10:36 PM MT"
+    },
     "ownerBy": "a setting row that is not a mirror",
     "section": [
       "Dusk Knight: Camera, Feel, Bodies and World Numbers",

@@ -4702,10 +4702,11 @@
   },
   "mouse_control_mode": {
     "kind": "word",
+    "overridden": true,
     "parsed": true,
-    "raw": "off",
+    "raw": "face",
     "unit": "enum",
-    "value": "off"
+    "value": "face"
   },
   "mouse_steer_deadzone_L": {
     "kind": "number",

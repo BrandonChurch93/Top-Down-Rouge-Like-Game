@@ -10,6 +10,7 @@ import { buildData, missingSources } from '../lib/build.mjs';
 import { verifyData } from '../lib/verify.mjs';
 import { OVERRIDES_HEADER, OverrideError } from '../lib/overrides.mjs';
 import { NUMBER_WORDS } from '../lib/views.mjs';
+import { parseValue } from '../lib/value.mjs';
 
 const HEADER = OVERRIDES_HEADER.join('\t') + '\n';
 const REAL = fs.readFileSync(OVERRIDES, 'utf8'); // the real file, as it stands before these tests
@@ -19,14 +20,20 @@ const baseViewsProv = JSON.parse(base.files['provenance/views.json']);
 const realNames = new Set(base.overrides.map((o) => o.setting.split('#')[0]));
 
 // A setting as the plan alone gives it: where a line of the real file changes it, the line's record undoes the
-// change (the plan's own text, read as the number it is). The tests below build with a file of their own, in
+// change (the plan's own text, read as the number or the word it is). The tests below build with a file of their own, in
 // which no line of the real file stands.
 function planOf(n) {
   const s = base.settings[n];
   if (!s.overridden) return s;
   const { overridden: _o, ...plain } = s;
   const raw = base.settingsProv[n].overridden.plan_value;
-  assert.equal(s.kind, 'number', `${n}: the test undoes a line of the real file for a number only`);
+  // a line that turns one of the plan's words for another (addendum 065): the plan's own word, read as the maker reads a word
+  if (s.kind === 'word') {
+    const word = parseValue(raw);
+    assert.equal(word.kind, 'word', `${n}: the plan's value of the line's record reads as no word`);
+    return { ...plain, raw, value: word.value };
+  }
+  assert.equal(s.kind, 'number', `${n}: the test undoes a line of the real file for a number or a word only`);
   // a setting read from the plan's words where the plan writes the number as a word: the word's number
   const value = base.settingsProv[n].numberInAWord ? NUMBER_WORDS[raw.toLowerCase()] : Number(raw);
   assert.ok(Number.isFinite(value), `${n}: the plan's value of the line's record reads as no number`);

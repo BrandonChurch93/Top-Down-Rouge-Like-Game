@@ -193,6 +193,10 @@ const NOT_DEFAULT: Record<string, string[]> = {
   ...Object.fromEntries(SHAKE.under.map((m) => [`${m}${SHAKE.built}`, ['screen_shake_pct', 'flashing', 'reduce_motion']])),
   text_size_125: ['text_size_pct'],
   text_size_150: ['text_size_pct'],
+  // Addendum 065, rule 6 (kit/addenda/065-on-a-computer-the-pointer-aims-the-forward-weapons-from-the-first-ride.md):
+  // the data starts this row where the plan did not; the files composed before it show the plan's start.
+  group_controls_computer: ['mouse_control_mode'],
+  group_controls_keys_only_not_approved: ['mouse_control_mode'],
 };
 
 describe('the binder of the Settings\' rows', () => {
