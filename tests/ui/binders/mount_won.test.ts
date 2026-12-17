@@ -33,7 +33,9 @@ const caps = (mount: string): string => words('menu.mount_won.name', { mount_cap
 
 describe('the binder of Mount won', () => {
   it('is found by its file; every land\'s lord gives one mount, the start\'s mount is given by none', () => {
-    for (const id of screens) expect(BINDERS[id]).toBe(bind);
+    const ids = screens;
+    expect(ids.length).toBeGreaterThan([].length);
+    for (const id of ids) expect(BINDERS[id]).toBe(bind);
     expect(MOUNTS).toEqual(catalogue['Stable']!.order);
     expect(WON.map(landOfMount)).toEqual(levels.map((l) => l.code));
     expect(MOUNTS.filter((m) => !WON.includes(m)).map(landOfMount)).toEqual([null]);

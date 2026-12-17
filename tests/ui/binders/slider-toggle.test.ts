@@ -46,6 +46,13 @@ const whole = (control: Control): boolean => !control.unseen && control.stop ===
 const files = (): Carried[] => SCREENS.flatMap((screen) => carried(screen));
 
 describe('the slider and the switch, laid by the record\'s rule', () => {
+  it('each screen of the list holds a slider or a switch in a file it carries', () => {
+    for (const screen of SCREENS) {
+      const held = carried(screen).some((of) => [...each(of.file.elements)].some((el) => el.role === 'slider' || el.role === 'toggle'));
+      expect([screen, held]).toEqual([screen, true]);
+    }
+  }, G2_READS_FILES_MS);
+
   it('a slider is its track at the groove\'s height in the middle of its box, the gold fill from its left end to the knob\'s middle, and the knob at its value', () => {
     let seen = 0;
     for (const of of files()) {
