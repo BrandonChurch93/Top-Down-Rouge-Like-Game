@@ -69,4 +69,24 @@ describe('the dev page rides to a step of the rules', () => {
     expect(got.end).toBe(ENDED);
     expect(got.step).toBe(STEPS);
   });
+
+  // THE KEEPER'S ROW O4472 (Dec 17, 2026). The ride above plays nothing on where it is asked for no step or for fewer, and its `now`
+  // never says an end: so the cases above stay green where `toTheStep` asks the ride on although no step lacks, or although the ride
+  // has said its end. The ride below plays nothing: it writes down what it was ASKED, and each case holds that it was asked nothing.
+  function asking(at: Rode) {
+    const asked: number[] = [];
+    return { asked, now: (): Rode => at, on: (steps: number): Rode => { asked.push(steps); return at; } };
+  }
+
+  it('a step already played, and the step the ride stands at, ask the ride for nothing', () => {
+    const r = asking({ end: 'reached', tick: TICK_AFTER[STAND_FROM - 1]!, step: STAND_FROM });
+    toTheStep(r, STAND_FROM - 1); toTheStep(r, STAND_FROM);
+    expect(r.asked).toEqual([]);
+  });
+
+  it('a ride that has said its end is asked for nothing more, though steps lack', () => {
+    const r = asking({ end: ENDED, tick: TICK_AFTER[STEPS - 1]!, step: STEPS });
+    toTheStep(r, STEPS + STAND_STEPS);
+    expect(r.asked).toEqual([]);
+  });
 });
