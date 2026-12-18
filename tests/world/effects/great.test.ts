@@ -340,6 +340,21 @@ describe('the two looks in the game: the lines of index.ts, the painters on the 
     expect(e.pics.length + e.parts.length).toBe(0);
   });
 
+  // row O4494: a share WITHIN the strike, where the flash and its glow are laid (the case above hands the painter shares past the strike alone)
+  it('great_burst: a share within the strike: the flash and its glow, the same parts as greatBurst and in its order', () => {
+    const facts = () => ({ strikeTicks: STRIKE, shadowAlpha: SHADOW });
+    const share = STRIKE / 2 / greatBurstLife(STRIKE);
+    expect(share * greatBurstLife(STRIKE)).toBeLessThan(STRIKE);
+    const item = { id: 41, x: 10, y: -4, x2: 0, y2: 0, size: RING, angle: 0, t: share };
+    const a = sinkOf(), b = sinkOf();
+    greatPainter('great_burst', kegs, facts)(item, a.sink);
+    greatBurst(b.sink, kegs, burstOf(41, share * greatBurstLife(STRIKE)));
+    expect(a.parts.filter((p) => p.colour === KEGS.flameWarm).length).toBeGreaterThan(0);
+    expect(a.parts).toEqual(b.parts);
+    expect(a.pics).toEqual(b.pics);
+    expect(a.order).toEqual(b.order);
+  });
+
   it('great_barrel: x, y the spot, t the share of the tell that is spent: the same parts as greatBarrel', () => {
     const facts = () => ({ strikeTicks: STRIKE, shadowAlpha: SHADOW });
     const item = { id: 5, x: 3, y: 2, x2: 0, y2: 0, size: RING, angle: 0, t: 0.7 };
