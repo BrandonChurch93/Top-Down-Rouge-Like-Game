@@ -268,4 +268,20 @@ describe('The War Banner\'s seeking (ENEMIES-behaviours.md l.410)', () => {
     expect(think(bed, e)).toBe('busy');
     expect(e.pos.x).toBeCloseTo(whole / 2);
   });
+
+  // "seeks the middle of the nearest group" (l.410): of a group of more than one the middle is the mean of
+  // their places and not their sum (row O4493). From the origin, where the bed puts the Banner, the two bear
+  // alike, so the first stride does not tell them: where the Banner stops does.
+  it('comes to the middle of a pack of two and stands between them: on the mean of their places, no step past it', () => {
+    const { bed, e } = bedOf();
+    bed.allow.start = false;
+    const m = between();
+    const h = (seek() - m) / 2;
+    ally(bed, { x: m, y: h });
+    ally(bed, { x: m, y: -h });
+    bed.step(Math.ceil(m / stride(bed, e)) + 1);
+    expect(e.pos.x).toBeCloseTo(m);
+    expect(e.pos.y).toBeCloseTo(0);
+    expect(e.vel).toEqual({ x: 0, y: 0 });
+  });
 });

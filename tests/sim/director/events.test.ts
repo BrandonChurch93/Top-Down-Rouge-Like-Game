@@ -6,6 +6,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { enemyCards, proseNumber, settingNumber, settings } from '../../../src/data/index';
 import { enemyById, shapeBox } from '../../../src/sim/contract/index';
 import type { Enemy, Hazard, SimEvent, Vec } from '../../../src/sim/contract/index';
+import { nearestEdge } from '../../../src/sim/director/index';
 import { attacking } from '../../../src/sim/enemies/index';
 import { bossDouble, makeBed, mine, pastEdge, RIDE_LIMIT_MS, LEVEL_RIDE_LIMIT_MS } from './driver';
 import type { Bed } from './driver';
@@ -344,7 +345,7 @@ describe('an elite that withdraws and returns', () => {
     expect(r.maxHp).toBe(e.maxHp);
     // It stood left of the middle, nearer the left edge than the top or the bottom: it enters by the left
     // edge, level with where it left, the whole body spawn_ring_margin_L past the edge.
-    expect(Math.abs(left.x)).toBeGreaterThan(Math.abs(left.y));
+    expect(nearestEdge(bed.state, left.x, left.y)).toBe('left');
     const at = bed.events.find((x) => x.type === 'enemySpawned' && x.id === back.id);
     if (!at || at.type !== 'enemySpawned') throw new Error('the returned elite was never spawned');
     expect(at.pos.x).toBeLessThan(bed.state.view.x);

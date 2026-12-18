@@ -25,8 +25,8 @@ const last = (land: number): LevelData => all.filter((l) => l.land === land).red
 const rule = minuteRule();
 const [FLANKER, SWARMER] = rule.emptyRequiredSlot as [string, string];
 
-/** A land whose last level holds two supports or more, and its bodies. */
-const rich = all.map((l) => last(l.land)).find((l) => taughtBodies(data, l).filter((b) => rule.supports.includes(b.role)).length > 1)!;
+/** A land whose last level holds two supports or more, and its bodies; where no land does, the first level of all, so that the first case says so at its own line. */
+const rich = all.map((l) => last(l.land)).find((l) => taughtBodies(data, l).filter((b) => rule.supports.includes(b.role)).length > 1) ?? all[0]!;
 const bodies = taughtBodies(data, rich);
 const supports = bodies.filter((b) => rule.supports.includes(b.role)).map((b) => b.role);
 /** Two roles of the land that are neither a support nor one of the required slot's two. */
