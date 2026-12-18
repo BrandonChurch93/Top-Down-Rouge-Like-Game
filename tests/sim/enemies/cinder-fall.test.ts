@@ -2,7 +2,7 @@
 // l.533; the shared placement of l.519). Every number is read from the data: the card's measures, the
 // settings, the views.
 import { afterEach, describe, expect, it } from 'vitest';
-import type { Enemy, EnemyForm, Hazard, State, Vec } from '../../../src/sim/contract/index';
+import type { Enemy, EnemyForm, Hazard, LevelId, State, Vec } from '../../../src/sim/contract/index';
 import type { RemoveHow } from '../../../src/sim/contract/index';
 import { attackCardLaysMark, eliteAttackNumber, enemyCardNumber, enemyCards } from '../../../src/data/index';
 import { bodyDef, bodyId, hostOf } from '../../../src/sim/enemies/index';
@@ -269,17 +269,17 @@ describe('Cinder Fall: the cap, the view, the site, the land\'s place and the wa
     const bed = makeBed();
     atLevel(bed, laterLevel());
     const budget = warningBudget(bed.state.meta.level.land);
-    for (let i = 1; i < budget; i++) holder(bed, i);
+    const holders = Array.from({ length: budget - 1 }, (_, i) => holder(bed, i + 1)); // kept: the last line asks their places again
     const pulse = fell(bed, HOUND, 'regular', spot(bed))!;
     expect(pulse).not.toBeUndefined();
     expect(ruleInPlay(bed.state, CINDER_RULE)).toBeLessThan(ruleCap(bed.state, bed.ctx, CAP));
     // Every place is held: the next corpse plays its ordinary finish alone.
     expect(fell(bed, KNIGHT, 'regular', spot(bed, 1))).toBeUndefined();
-    const asker = bed.put(idOf(bed, 'Boar Raider', 'LA1'), 'regular', { x: bed.state.rider.pos.x + bed.state.view.w * 4, y: bed.state.rider.pos.y });
+    const asker = bed.put(idOf(bed, 'Gargoyle Hound', 'LA1'), 'regular', { x: bed.state.rider.pos.x + bed.state.view.w * 4, y: bed.state.rider.pos.y });
     expect(hostOf(bed.state, bed.ctx).place!(asker)).toBe(false);
     until(bed, () => pulsesOf(bed).length === 0);
     expect(bed.state.clock.tick).toBe(pulse.endAt);
-    expect(hostOf(bed.state, bed.ctx).place!(asker)).toBe(true);
+    expect([...holders, asker].map((o) => hostOf(bed.state, bed.ctx).place!(o))).toEqual([...holders, asker].map(() => true));
   });
 
   it('a carrier killed holding the land\'s last place leaves its pulse: the place it held is free for it', () => {
@@ -303,5 +303,24 @@ describe('Cinder Fall: the cap, the view, the site, the land\'s place and the wa
     open = true;
     expect(fell(bed, HOUND, 'regular', spot(bed))).not.toBeUndefined();
     expect(way.told).toEqual(['cancelled', 'begun']);
+  });
+
+  it('on the rule\'s own land a place of the land is left over at the cap: the cap alone turns the next corpse back, pending and live, until a pulse is spent', () => {
+    const bed = makeBed(undefined, undefined, `${LAND}.${laterLevel()}` as LevelId);
+    const later = bed.data.number(CAP);
+    // Here the land's budget is over the rule's cap (on the first land the two are alike): a place stays free.
+    expect(warningBudget(bed.state.meta.level.land)).toBeGreaterThan(later);
+    expect(ruleCap(bed.state, bed.ctx, CAP)).toBe(later);
+    for (let i = 0; i < later; i++) expect(fell(bed, HOUND, 'regular', spot(bed, i))).not.toBeUndefined();
+    expect(ruleInPlay(bed.state, CINDER_RULE)).toBe(later);
+    // Pending: the next corpse, on a clear site in the view, is turned back.
+    expect(fell(bed, KNIGHT, 'regular', spot(bed, later))).toBeUndefined();
+    until(bed, () => pulsesOf(bed).every((h) => h.phase === 'live'));
+    expect(pulsesOf(bed).length).toBe(later);
+    // Live: turned back still.
+    expect(fell(bed, KNIGHT, 'regular', spot(bed, later))).toBeUndefined();
+    until(bed, () => pulsesOf(bed).length === 0);
+    // Spent: the next corpse is let in.
+    expect(fell(bed, JUGGERNAUT, 'regular', spot(bed, later))).not.toBeUndefined();
   });
 });
