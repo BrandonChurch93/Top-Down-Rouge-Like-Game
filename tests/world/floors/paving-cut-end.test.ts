@@ -23,7 +23,7 @@
 // reads the pack and is red until the pack is cut again from these files). So the same rule is asked here a
 // second time of each file's paint after the packer's own cleaning, by the packer's own function: the files
 // can then not pass while the pack cut from them fails by that step.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { cleanAlpha } from '../../../pipeline/art/lib/image.mjs';
@@ -78,8 +78,13 @@ describe("a piece of the paving laid without its neighbour (pieces.py, the lead'
     expect(groups.length).toBeGreaterThan(0);
     for (const [name, g] of groups) {
       expect(g.pieces.length, name).toBe((meta.lots.pick.pieces as Record<string, number>)[name]);
-      for (const p of g.pieces) expect(picture(p.frame).width, p.frame).toBeGreaterThan(0);
+      // the file is asked for before any picture is read: a piece without one falls here and throws nothing (row O4464)
+      for (const p of g.pieces) expect(existsSync(join(SRC, `${p.frame}.png`)), p.frame).toBe(true);
     }
+    // a file of its OWN: no two pieces of the groups name one frame
+    const named: string[] = [];
+    for (const [, g] of groups) for (const p of g.pieces) named.push(p.frame);
+    expect(named.filter((f, i) => named.indexOf(f) !== i), 'the frames that two pieces name').toEqual([]);
   });
 
   it('shows no straight upright end and no straight level end longer than the longest its own group shows as painted', { timeout: READ_MS }, () => {
