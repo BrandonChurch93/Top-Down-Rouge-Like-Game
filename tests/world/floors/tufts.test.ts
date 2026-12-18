@@ -15,8 +15,11 @@
 // stones"; look.ts, `offLots`) the game lays fewer tufts than the rows as they were. The two clauses that hold a row
 // as it was tuft for tuft are held against the game's row WITHOUT that word (ON_LOTS), and a clause of its own holds
 // that the word takes tufts of those kinds away and does nothing else.
-// It is not about the view and lays no bed: boxes of the field in L alone. It types no number of the game: the
-// row's values are read from look.ts; its own bounds are named below.
+// It is not about the view and lays no bed: boxes of the field in L alone. The ACTUAL values of the row are read
+// from look.ts; its own bounds are named below. ONE fixture is frozen in it (KEPT below, row O4482): the picture
+// answers of the stones' and of the flowers' row as they stood BEFORE the cut, typed here and NOT derived from
+// look.ts when the test runs. They are picks of the look (the head of look.ts, its l.1 to l.13); no setting of
+// the plan is copied.
 import { describe, expect, it } from 'vitest';
 import meta from '../../../src/world/floors/frames.json';
 import { PART, decals, decalsBy, keepShare, type FloorPart } from '../../../src/world/floors/layout';
@@ -55,6 +58,17 @@ const NEAR_EVEN = 0.05;
 
 describe('the tufts not all alike: the game\'s row (look.ts, DECALS)', () => {
   const rows = DECALS.filter((k) => k.sizes !== undefined || k.lean !== undefined);
+  // KEPT, THE FROZEN FIXTURE OF ROW O4482: the frozen picture answers of BEFORE THE CUT of the tufts, five words (its
+  // name, its cell, its share, its turns, its alpha) of each of the two tuft rows, as they stand in
+  // src/world/floors/look.ts at the revision 2d26d2ecf62de96e00ea38034eec6f0d3e3dc2d5, l.170 (stones) and l.171
+  // (flowers). They are EXPECTED values, typed here and not derived from look.ts when the test runs; the ACTUAL
+  // values are those of DECALS, read below. The rows of tufts-were.ts are built from the actual ones, so against
+  // them the line below could not fall. They are picks of the look and no settings of the plan (look.ts l.1 to
+  // l.13: "No row of src/data holds these values.").
+  const KEPT: Readonly<Record<string, readonly (string | number)[]>> = {
+    stones: ['stones', 3.1, 0.3, 'none', 1],
+    flowers: ['flowers', 2.9, 0.34, 'none', 1],
+  };
 
   it('the small stones and the flowers, and no other kind, name a size and a lean; the least size is the ruled one; the pictures are the six and the two ruled in', () => {
     expect(rows.map((k) => k.name).sort()).toEqual([...TUFT_KINDS].sort());
@@ -62,7 +76,7 @@ describe('the tufts not all alike: the game\'s row (look.ts, DECALS)', () => {
       const was = WERE[k]!;
       if (!rows.includes(kind)) { expect(kind).toBe(was); return; }
       // the same cells, the same share of them; the pictures are the six that were and the two ruled in, no other
-      expect([kind.name, kind.cellL, kind.share, kind.turns, kind.alpha]).toEqual([was.name, was.cellL, was.share, was.turns, was.alpha]);
+      expect([kind.name, kind.cellL, kind.share, kind.turns, kind.alpha]).toEqual(KEPT[kind.name]);
       expect([...new Set(kind.frames)].sort()).toEqual([...new Set([...was.frames, ...RULED_IN[kind.name]!])].sort());
       // each of the two is of the ruled take, and the part's own file holds its sides
       for (const f of RULED_IN[kind.name]!) expect(SIZES[f]?.original, f).toBe(RULED_IN_TAKE);
