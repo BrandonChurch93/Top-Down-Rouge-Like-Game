@@ -7,7 +7,9 @@
 //  (c) nothing else of him changes: his place, his speed, his heading and his rear hoof point are the ride's;
 //  (d) where none is told, facing follows the riding direction as before (l.92, facing_flip_deadzone);
 //  (e) when the told side is taken away he follows the riding direction again: at once where he rides
-//      sideways past the dead zone, and he keeps the side he has where he does not (a marked pick of
+//      sideways past the dead zone; where he does not, he takes the side of his heading where it has one
+//      (addendum 067, O4492: rule by rule in tests/sim/rider/aim-ends.test.ts) and keeps the side he has
+//      where his heading is straight up or down or inside the dead zone (a marked pick of
 //      src/sim/rider/index.ts, step 5);
 //  (f) while a carry stands his facing stands as it was at the ask (the carry's own rule); the told side is
 //      his at the first whole step after it.
@@ -57,8 +59,17 @@ const turns = (f: Fixture): object[] => f.ctx.takeEvents().filter((e) => e.type 
  * ways of those steps, and every other key of his own part, stay in.
  */
 function rest(f: Fixture): unknown {
-  const { facing: _facing, faceTold: _told, ...others } = f.state.rider;
-  const all = JSON.parse(JSON.stringify(others)) as { own: { rode?: { f?: number; t?: number }[] } };
+  const { facing, faceTold: told, ...others } = f.state.rider;
+  const all = JSON.parse(JSON.stringify(others)) as { own: { rode?: { x: number; y: number; f?: number; t?: number }[] } };
+  // Addendum 067, rule 4 ("When the ordinary history expires, spare only the last step if told, as a step at
+  // rest with its side and telling, not as travel"): a memory that is exactly that one step holds the told
+  // side and nothing of the ride, so it is left out whole here, and only where its two sides are the two left
+  // out above, as he bears them now: the side his picture shows and the side told. A lone step at rest with
+  // any other side stays in, and the compare falls on it. The step is asserted for itself in R102 (c), 'the
+  // one step the compare leaves out whole'. Every other memory stays in, each step's way with it.
+  const kept = all.own.rode ?? [];
+  const lone = kept.length === 1 ? kept[0] : undefined;
+  if (lone !== undefined && lone.x === 0 && lone.y === 0 && told !== undefined && lone.t === told && lone.f === facing) delete all.own.rode;
   for (const step of all.own.rode ?? []) {
     delete step.f;
     delete step.t;
@@ -198,6 +209,31 @@ describe('R102 (c): nothing else of him changes', () => {
     }
     expect(kept).toBeGreaterThan(0);
   });
+
+  it('the one step the compare leaves out whole (addendum 067, rule 4): at a told standstill past the look back his memory is exactly that step, at rest, with its side and the telling; the same ride with none told holds none', () => {
+    type Kept = { x: number; y: number; f: Rider['facing']; t?: Rider['facing'] };
+    const memory = (f: Fixture): Kept[] | undefined => (f.state.rider.own as unknown as { rode?: Kept[] }).rode;
+    for (const side of [START, OTHER]) {
+      const f = fixture();
+      const bare = fixture();
+      tell(f, side);
+      for (const g of [f, bare]) steer(g, START, 1);
+      for (const g of [f, bare]) tick(g, ACCEL + STOP);
+      for (const g of [f, bare]) steer(g, 0, 0);
+      for (let i = 0; i < ACCEL + STOP; i++) {
+        for (const g of [f, bare]) tick(g);
+        if (i < STOP) {
+          // Through the stop a ridden step is still kept, by both: nothing is left out of the compare above.
+          // A memory that is not there falls here by its count, and does not throw.
+          expect((memory(f) ?? []).length).toBe((memory(bare) ?? []).length);
+          expect((memory(f) ?? []).length).toBeGreaterThan(1);
+        } else {
+          expect(memory(f)).toEqual([{ x: 0, y: 0, f: side, t: side }]);
+          expect(memory(bare)).toBeUndefined();
+        }
+      }
+    }
+  });
 });
 
 describe('R102 (d): where none is told, facing follows the riding direction as before', () => {
@@ -227,8 +263,17 @@ describe('R102 (e): the told side is taken away', () => {
     expect(turns(f).at(-1)).toEqual({ type: 'riderTurned', facing: START });
   });
 
-  it('he stands, or rides straight up or down, or sideways inside the dead zone: he keeps the side he has until he rides sideways past it', () => {
+  it('his heading is straight down (addendum 067, rule 3: it has no side): he stands, or rides straight up or down, or sideways inside the dead zone: he keeps the side he has until he rides sideways past it', () => {
     const f = fixture();
+    // He has ridden straight down and stands, so his heading has no side to take (addendum 067, rule 3). The
+    // fixture began at the start's heading before, which is whole sideways: that ride is the next case, held
+    // apart (the lead's cm750: "Correct the stated old R102(e) fixture to vertical and hold the original
+    // starting heading as a distinct new case").
+    steer(f, 0, 1);
+    tick(f, ACCEL);
+    steer(f, 0, 0);
+    tick(f, ACCEL);
+    expect(f.state.rider.dir.x).toBe(0);
     tell(f, OTHER);
     tick(f);
     tell(f);
@@ -243,6 +288,35 @@ describe('R102 (e): the told side is taken away', () => {
     steer(f, START * (DEAD + 1) / STEER_GRID, -1);
     tick(f);
     expect(f.state.rider.facing).toBe(START);
+  });
+
+  it('the start\'s heading (addendum 067, rules 2 and 3; the old fixture\'s own ride, held apart): he never rode, a side is told and turns him, then none: on the first whole step he faces his heading\'s side again, one riderTurned', () => {
+    const f = fixture();
+    // A run starts with its heading whole sideways, toward the side it faces (src/sim/rider/index.ts, init).
+    expect(Math.sign(f.state.rider.dir.x)).toBe(START);
+    tell(f, OTHER);
+    tick(f);
+    expect(f.state.rider.facing).toBe(OTHER);
+    expect(turns(f)).toEqual([{ type: 'riderTurned', facing: OTHER }]);
+    tell(f);
+    tick(f);
+    expect(f.state.rider.facing).toBe(START);
+    expect(turns(f)).toEqual([{ type: 'riderTurned', facing: START }]);
+    tick(f, ACCEL);
+    expect(f.state.rider.facing).toBe(START);
+    expect(turns(f)).toEqual([]);
+  });
+
+  it('a start with none told is no end of aim: nothing turns on his first steps, whichever side he is laid to face', () => {
+    for (const side of [START, OTHER]) {
+      const f = fixture();
+      // The side he stands with, as a start or a save leaves it him: the state's own key, written by no ride.
+      f.state.rider.facing = side;
+      tick(f, ACCEL + STOP);
+      expect(f.state.rider.facing).toBe(side);
+      expect(turns(f)).toEqual([]);
+      expect('rode' in f.state.rider.own).toBe(false);
+    }
   });
 });
 
