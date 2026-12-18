@@ -442,6 +442,19 @@ describe('the trace on the way out (the lead, 5:22 AM MT: "each stroke a sliver 
       expect(near(tris[i]!.x, KNIGHT.x, 1e-9)).toBe(true);
     }
   });
+
+  it('a knight who has run after his glaive stands nearer it than its ticks of flight carry it: no sliver is laid from behind him, and the slivers begun ahead of him stay', () => {
+    // PICK (the effects painter, by the lead's rule 24; no line of the plan or the kit names it): the glaive is half the trace's ticks of flight from the
+    // knight, at the age of the other cases, so the older strokes still seen began behind where he now stands. Undo: any share of GLAIVE.traceTicks
+    // under the whole serves, so long as no stroke begins on the knight himself.
+    const ahead = GLAIVE.traceTicks / 2;
+    const whole = slivers(out(), GLAIVE_CUT.deep);
+    // of the slivers of a glaive that flew its whole age from him: those begun no farther back than a knight `ahead` ticks of flight behind the glaive
+    const kept = whole.filter((v) => v.mx - (STEP * GLAIVE.dashOn) / 2 >= KNIGHT.x + STEP * (AGE - ahead) - 1e-9);
+    expect(kept.length).toBeGreaterThan(0);
+    expect(kept.length).toBeLessThan(whole.length);
+    expect(slivers(lay(item(STEP * ahead, 0, 0), AGE), GLAIVE_CUT.deep).length).toBe(kept.length);
+  });
 });
 
 describe('the chips on the way back (the lead: "The chips on the way back stay as drawn")', () => {
