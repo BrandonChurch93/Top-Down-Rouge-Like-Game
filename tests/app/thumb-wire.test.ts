@@ -36,6 +36,7 @@
 // and the store throws for a name it lacks (src/app/saves.ts); the reader of this file answers that one name
 // itself and asks the store every other. Where the row stands, the reader is the store's own.
 
+import '../ui/fit/limit-files';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
