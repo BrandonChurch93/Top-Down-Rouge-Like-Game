@@ -260,7 +260,7 @@ describe('the blight line\'s puff and its spread', () => {
     expect(half[1]!.alpha).toBeGreaterThan(0);
     expect(half[1]!.alpha).toBeLessThan(full[1]!.alpha);
     for (const laid of [full, half]) expect(1 - (1 - laid[0]!.alpha) * (1 - laid[1]!.alpha)).toBeLessThanOrEqual(cap + 1e-12);
-    expect(run(sporePuff(book, bright, 0, cap), spread)).toEqual([]);
+    expect(run(sporePuff(book, bright, 0, cap), { ...spread, t: 0.2 })).toEqual([]);
     // with no most given there is no paint for the floor: nothing is laid, at a death as at the knight
     expect(run(sporePuff(book, bright, R, 0), { ...spread, t: 0.2 })).toEqual([]);
     expect(run(sporePuff(book, bright, R, 0), { ...puff, t: 0.2 })).toEqual([]);
