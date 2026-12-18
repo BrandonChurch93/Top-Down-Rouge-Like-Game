@@ -284,4 +284,20 @@ describe('The War Banner\'s seeking (ENEMIES-behaviours.md l.410)', () => {
     expect(e.pos.y).toBeCloseTo(0);
     expect(e.vel).toEqual({ x: 0, y: 0 });
   });
+
+  // The pair above has a mean y of zero. A sum, a mean or a missing y would all put it there.
+  // In this triangle the offsets cancel on both axes and no ally stands at the middle.
+  it('stops at both coordinates of the middle of three allies off the axes', () => {
+    const { bed, e } = bedOf();
+    bed.allow.start = false;
+    const h = between() / 4;
+    const middle = { x: -2 * h, y: h };
+    ally(bed, { x: middle.x - h, y: middle.y });
+    ally(bed, { x: middle.x, y: middle.y - h });
+    ally(bed, { x: middle.x + h, y: middle.y + h });
+    bed.step(Math.ceil(far(e.pos, middle) / stride(bed, e)) + 1);
+    expect(e.pos.y).toBeCloseTo(middle.y);
+    expect(e.pos.x).toBeCloseTo(middle.x);
+    expect(e.vel).toEqual({ x: 0, y: 0 });
+  });
 });
