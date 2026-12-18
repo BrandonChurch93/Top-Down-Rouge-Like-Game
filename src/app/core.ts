@@ -69,6 +69,7 @@ import { BIND as BIND_KEY, BUILT, DEVICES as KEY_DEVICES, RESET as RESET_KEYS, h
 import type { Bindings, RemapView } from '../ui/binders/remap_keys';
 import { GAMEPAD_PROMPTS, boundButton, heldIn, promptsFamily } from './inputs/gamepad';
 import { bound, ownKeys } from './inputs/keyboard';
+import { MOUSE_MODE, MOUSE_STEER } from './inputs/mouse';
 import { turnedBy } from './inputs/plinth-turn';
 import type { Deed, Step } from '../ui/road';
 import { ENDING_SEEN, NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
@@ -918,9 +919,24 @@ export function createCore(options: CoreOptions): Core {
    * The device the ride's lesson draws. PICK (game-plan/SCREENS-run.md l.889, "the icon of the device last
    * used", before any device has steered on this page): the touch in a window of touch, the keys in a window
    * with none (LR515 (d): no touch means the primary pointer is fine). The mouse's two icons are told by the
-   * page while the mouse steers (`mouse_control_mode`, off by the data: src/app/game.ts, steerFromMouse).
+   * page while the mouse steers (`mouse_control_mode` at Steer; the data starts it at face, kit/addenda/065
+   * rule 6: src/app/game.ts, steerFromMouse).
+   *
+   * A MOUSE FORM TOLD IS THE LESSON'S ONLY WHILE THE MOUSE STEERS (row O4483; the lead's ruling fr7r3 (4): "the
+   * mouse form shows where a pointer is attached and Mouse control is Steer"; his cm431 of Dec 17, 2026). The
+   * page tells a form at a press or a step made under Steer and tells nothing when the control leaves Steer, so
+   * a form told then is stale under Face and under Off: the first ride behind Off, Steer, Face by clicks alone
+   * opened on `Point to ride` with no key pressed and nothing steered. This is read by the lesson and is no
+   * door of the inputs. What was told is kept as told and is not rewritten (back at Steer the form told stands
+   * again); only the answer falls back to the window, as where nothing was told. The keys, the touch and the
+   * controller, once told, are answered as told under every choice of the control.
    */
-  const deviceNow = (): RideDevice => deviceTold ?? (win.touch ? 'touch' : 'keys');
+  const MOUSE_FORMS: readonly RideDevice[] = ['mouse_hold', 'mouse_point'];
+  const deviceNow = (): RideDevice => {
+    const told = deviceTold;
+    const stale = told !== null && MOUSE_FORMS.includes(told) && String(store.setting(MOUSE_MODE)) !== MOUSE_STEER;
+    return told === null || stale ? (win.touch ? 'touch' : 'keys') : told;
+  };
   /**
    * What the lessons need beside the state (RunFacts.lesson), read when asked: the device, the palette of the
    * marks (the first boss's lesson names red only on the data's own: l.900) and the files this window holds at

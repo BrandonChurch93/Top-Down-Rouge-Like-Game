@@ -57,6 +57,7 @@ function opens(window: string, device: RideDevice, size: number): { core: Core; 
   core.act('menu.settings.group_display');
   for (let i = 0; i < size; i += 1) core.act('setting:text_size_pct:more');
   core.act('back');
+  if (MOUSE.includes(device)) core.store.setSetting('mouse_control_mode', 'steer'); // row O4483: a mouse form is the lesson's only while Mouse control is Steer (the ruling above); the touch's rig runs as it ran
   core.setRideDevice(device);
   core.act('menu.title.ride');
   core.step();
