@@ -100,6 +100,17 @@ afterAll(() => {
 
 const WALLS: [string, number, number][] = [['the upper wall', 0, -1], ['the lower wall', 0, 1], ['the left wall', -1, 0], ['the right wall', 1, 0]];
 const CORNERS: [string, number, number][] = [['the upper left corner', -1, -1], ['the upper right corner', 1, -1], ['the lower left corner', -1, 1], ['the lower right corner', 1, 1]];
+// THE PLACES A MAP HAS BY RIGHT, each once and in the order of the two lists above (row O4473). It is the plan's
+// answer and none of the field's: game-plan/BALANCE-feel.md l.304 (the Walled Courtyard, a closed square: its four
+// walls and so its four corners) and l.306 (the Bridge, endless along X, walled top and bottom: the upper and the
+// lower wall and no corner). The places the field's bounds let through are held against it, name for name.
+const BY_RIGHT: Readonly<Record<string, { readonly walls: readonly string[]; readonly corners: readonly string[] }>> = {
+  [WALLED_COURTYARD]: {
+    walls: ['the upper wall', 'the lower wall', 'the left wall', 'the right wall'],
+    corners: ['the upper left corner', 'the upper right corner', 'the lower left corner', 'the lower right corner'],
+  },
+  [BRIDGE]: { walls: ['the upper wall', 'the lower wall'], corners: [] },
+};
 
 describe('how much of a window is ground with the knight at a walled map\'s line', () => {
   for (const shape of [WALLED_COURTYARD, BRIDGE]) {
@@ -109,8 +120,13 @@ describe('how much of a window is ground with the knight at a walled map\'s line
           const b = on(shape, w, start).state.field.bounds!;
           return list.filter(([, sx, sy]) => (sx === 0 || (sx < 0 ? b.x0 : b.x1) !== null) && (sy === 0 || (sy < 0 ? b.y0 : b.y1) !== null));
         };
+        const walls = places(WALLS);
+        const corners = places(CORNERS);
         describe(`${shape}, ${w.name}, the view's start at ${start}`, () => {
-          for (const [name, sx, sy] of places(WALLS)) {
+          it('the places stood at are the map\'s by right, each once: the cases below are made of these same two lists (row O4473)', () => {
+            expect({ walls: walls.map(([name]) => name), corners: corners.map(([name]) => name) }).toEqual(BY_RIGHT[shape]);
+          });
+          for (const [name, sx, sy] of walls) {
             it(`at ${name}: past it the window shows the overscan and no more, and at least two thirds of the window is ground`, () => {
               const f = on(shape, w, start);
               const b = f.state.field.bounds!;
@@ -127,7 +143,7 @@ describe('how much of a window is ground with the knight at a walled map\'s line
               expect(s.clear).toBeGreaterThanOrEqual(GROUND_LEAST);
             });
           }
-          for (const [name, sx, sy] of places(CORNERS)) {
+          for (const [name, sx, sy] of corners) {
             it(`in ${name}, where two rims show: more than half of the window is ground`, () => {
               const f = on(shape, w, start);
               const b = f.state.field.bounds!;
