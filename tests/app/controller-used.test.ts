@@ -6,6 +6,7 @@
 // `active` OF THE READER (src/app/inputs/gamepad.ts): a pad at rest, a button alone, the left stick alone. The
 // silence itself is asked of the voice in its own test and through the page (tests/app/page-check.mjs, the part
 // of the right stick). The dead zone is the data's; no number of the game is typed here.
+import '../ui/fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { PAD, PAD_AXES, PadReader } from '../../src/app/inputs/gamepad';
 import type { PadLike } from '../../src/app/inputs/gamepad';

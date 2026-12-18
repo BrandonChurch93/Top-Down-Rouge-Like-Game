@@ -10,6 +10,7 @@
 // zone (src/app/inputs/pointer-voice.ts; tests/app/pointer-voice.test.ts), and the line of src/app/game.ts that
 // hands the knight's side (`tellFace`); the page check holds both through the page (tests/app/page-check.mjs).
 // No number of the game is typed: the grid is the contract's; the place and the reach are lengths of the test.
+import '../ui/fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { STEER_GRID } from '../../src/sim/contract/index';
 import { faceBearing, faceOfPointer, faceTold } from '../../src/app/inputs/face';

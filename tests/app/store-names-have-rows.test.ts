@@ -10,6 +10,7 @@
 // NOT HELD HERE: the names the store reads by its own table (`NAME` in src/app/store.ts); a name handed on from
 // a caller or from a row of the data (`setting(name)`, `read(door.setting)`); a name this file could not
 // resolve, which it prints by file and by count and does not pass as held. The page itself is not mounted.
+import '../ui/fit/limit-files';
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';

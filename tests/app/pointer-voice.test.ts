@@ -24,6 +24,7 @@
 // Two more, each at its case: a move past the measure that ends out of the window wakes it; the measure is
 // that of the step at hand. And `aim` keeps and tells a reach only at a step where `step` told a place.
 // No number of the game is typed: the dead zone is the data's; the places and the scale are lengths of the test.
+import '../ui/fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../src/data/index';
 
