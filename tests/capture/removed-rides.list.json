@@ -44,9 +44,6 @@
     "judged/la1-5-none-seed-20261203-phone-sideways.json": [
       "judged/la1-5-none-seed-20261205-phone-sideways.json"
     ],
-    "judged/la1-5-none-seed-20261205-ipad.json": [
-      "judged/la1-5-none-seed-20261207-ipad.json"
-    ],
     "judged/la1-5-none-seed-20261205-wide.json": [
       "judged/la1-5-none-seed-20261203-wide.json",
       "judged/la1-5-none-seed-20261204-wide.json"
@@ -54,10 +51,6 @@
     "judged/la1-5-none-seed-20261206-phone-upright.json": [
       "judged/la1-5-none-seed-20261203-phone-upright.json",
       "judged/la1-5-none-seed-20261204-phone-upright.json"
-    ],
-    "judged/la1-5-none-seed-20261206-wide.json": [
-      "judged/la1-5-none-seed-20261203-wide.json",
-      "judged/la1-5-none-seed-20261204-wide.json"
     ],
     "judged/la1-8-none-seed-20261203-ipad.json": [
       "judged/la1-8-none-seed-20261204-ipad.json"
@@ -699,14 +692,6 @@
         "judged/la1-5-none-seed-20261202-phone-upright.json",
         "judged/la1-5-none-seed-20261203-ipad.json",
         "judged/la1-5-none-seed-20261203-phone-sideways.json"
-      ]
-    },
-    {
-      "file": "config/showcase.json",
-      "kind": "data",
-      "rides": [
-        "judged/la1-5-none-seed-20261205-ipad.json",
-        "judged/la1-5-none-seed-20261206-wide.json"
       ]
     },
     {
