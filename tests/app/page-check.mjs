@@ -2479,6 +2479,33 @@ try {
           reach: g.core.data.number('mouse_steer_full_L'), dead: g.core.data.number('gamepad_deadzone'), wait: g.core.data.stepHz,
         };
       }, ahead);
+      // THE RIDE'S LESSON AS THE PAGE HOLDS AND DRAWS IT NOW (row O4483; the lead's cm368, cm431 and cm433 of Dec
+      // 17, 2026; floor reader 5's terms T1 to T5 of 4:01:49 PM MT that day). MEASURED on the build of the pointer
+      // rules (log ce037532 l.91, 93, 96, 111, 127): behind the route Off, Steer, Face by clicks alone, no key
+      // pressed and nothing steered, the first ride stood on teach_ride_mouse_point (`Point to ride`). One read by
+      // the page's own doors, which change nothing: the device the lesson reads (`core.ui().lesson.device`: the touch
+      // and the keys stand on one moment by name, so the device is read apart), the screen with its moment, Mouse
+      // control, the steer inputs so far, the words drawn (`shownTexts`), and the pieces drawn of the keys' caps
+      // (`key.square`, src/ui/layouts/teach_captions/teach_ride_computer.json) and of the mouse's two icons
+      // (`icon.lesson.mouse`, `icon.lesson.mouse_hold`). No key, no move, no click and no wait is made for it.
+      const taughtNow = () => run(() => {
+        const g = window.game;
+        const words = g.shownTexts();
+        return {
+          device: g.core.ui().lesson?.device ?? null, screen: g.screen(), mode: String(g.core.store.setting('mouse_control_mode')),
+          tick: g.state()?.clock.tick ?? null, steers: g.replay().inputs.filter((i) => i.type === 'steer').length,
+          words, caps: g.drawn('key.square').length, mouse: g.drawn('icon.lesson.mouse').length + g.drawn('icon.lesson.mouse_hold').length,
+        };
+      });
+      // The keys' moment is held EQUAL to one of its two names, never by its first letters: teach_ride_mouse_point
+      // begins as teach_ride does (src/ui/binders/teach_captions.ts: RIDE_MOMENTS.keys, and the build's own file of
+      // the keys, `builtRide`). The controller's the same way.
+      const KEYS_MOMENTS = ['teach_ride', 'teach_ride_keys_not_approved'];
+      const PAD_MOMENTS = ['teach_ride_controller', 'teach_ride_controller_not_approved'];
+      // The words of the two lessons, the data's own (src/data/text.json), found in the words drawn joined by a space.
+      const STRINGS = JSON.parse(readFileSync(at('src', 'data', 'text.json'), 'utf8')).strings;
+      const WORDS = { ride: String(STRINGS['run.teach.ride']), point: String(STRINGS['run.teach.ride_point']) };
+      const wordsOf = (taught) => { const all = ` ${taught.words.join(' ')} `; return { ride: WORDS.ride.length > 0 && all.includes(WORDS.ride), point: WORDS.point.length > 0 && all.includes(WORDS.point) }; };
       // A HAND OVER THE RIDE (MEASURED Dec 17, 2026, the first ride of the rules text, log 3417c2a7 l.100: screen
       // level_up at tick 423, and nothing of the pointer heard behind it): the says of 065 make this ride longer than
       // the first hand is far. A hand is answered as a press does, its first card that can be pressed (as the part of
@@ -2989,6 +3016,22 @@ try {
 
       r = await ride();
       if (r === null || r.fault) { say(false, `${tag}: no ride to read: ${JSON.stringify(r)}`); await context.close(); continue; }
+      // ROW O4483, THE LESSON BEFORE ANY KEY, at the first read of the ride: the route above went by clicks of a real
+      // mouse through Steer (each ride walks Mouse control from each of its choices) and ended at Face (the mouse's
+      // rides) or at Off (the stick's, before any stick is leaned). No key was pressed, no controller used, nothing
+      // steered: the lesson is the keys', in a window with no touch. THREE SAYS, each able to fall of itself: the
+      // moment by equality; the device the lesson reads; what is drawn (the keys' caps and words, never the mouse)
+      // with the steer inputs through the route at nought. EACH FALLS on a page that keeps the mouse's form told
+      // under Steer as the lesson's device once the control has left Steer.
+      const taught = await taughtNow();
+      const drew = wordsOf(taught);
+      const lessonAt = `O4483, the lesson before any key, at the first read of the ride behind the route by clicks alone, Mouse control ${taught.mode}`;
+      say(taught.screen.id === 'teach_captions' && KEYS_MOMENTS.includes(taught.screen.moment),
+        `${tag}: ${lessonAt}: THE MOMENT is the keys' own, held equal to ${KEYS_MOMENTS.join(' or ')}: ${JSON.stringify({ screen: taught.screen, tick: taught.tick })}`);
+      say(taught.device === 'keys',
+        `${tag}: ${lessonAt}: THE DEVICE the lesson reads is the keys (a window with no touch; no key, no stick, nothing steered): ${JSON.stringify({ device: taught.device })}`);
+      say(taught.caps > 0 && drew.ride && taught.mouse === 0 && !drew.point && taught.steers === 0 && r.steers === 0,
+        `${tag}: ${lessonAt}: DRAWN are the keys' caps and words (\`${WORDS.ride}\`), never the mouse's icon nor its words (\`${WORDS.point}\`), and nothing steered through the route: ${JSON.stringify({ caps: taught.caps, words: drew, mouseIcons: taught.mouse, steers: taught.steers, steersAtFirstRead: r.steers })}`);
       await walked('the route, by clicks alone');
       // 065, THE POINTER STRAIGHT OVER OR UNDER THE KNIGHT WHERE NO SIDE WAS TOLD BEFORE (the lead's cm349 of Dec 17,
       // 2026: "Once active and beyond the dead zone, where x is equal and no previous side exists, use the rider's
@@ -3306,6 +3349,15 @@ try {
         const leftRested = await tell('the pointer still behind the left stick', async () => {});
         rule([anew, leftLeaned, leftFreed, leftRested], leanable === true && anew.told === 1 && leftFreed.told === null && leftRested.told === null && leftRested.faces === leftFreed.faces,
           `${tag}: 065 rule 4: the pointer told 1; the LEFT stick leaned and let go, a controller used, the pointer not moved: the pointer is silent, and lying still tells nothing (the stick steered him: steer inputs ${anew.steers} before, ${leftLeaned.steers} with it): ${JSON.stringify({ leanable, leftLeaned, leftFreed, leftRested })}`);
+        // ROW O4483, A GUARD (it stands before the correction and behind it, and is not the fail first): a controller
+        // used is never replaced. Behind the left stick, which steered him, the device the lesson reads is the
+        // controller; the ride's lesson is over ("fades as soon as the player steers", game-plan/SCREENS-run.md
+        // l.907) or is the controller's own moment by equality; no icon of the mouse is drawn. One read, nothing
+        // made for it. THIS FALLS where a stale form of the mouse, or the window's fallback, answers over a
+        // controller told.
+        const padTaught = await taughtNow();
+        say(padTaught.device === 'controller' && (padTaught.screen.id !== 'teach_captions' || PAD_MOMENTS.includes(padTaught.screen.moment)) && padTaught.mouse === 0 && !wordsOf(padTaught).point && leftLeaned.steers > anew.steers,
+          `${tag}: O4483, behind the left stick leaned and let go, Mouse control ${padTaught.mode}: THE DEVICE the lesson reads is the controller, never replaced; the ride's lesson is over or is the controller's own (${PAD_MOMENTS.join(' or ')}), and nothing of the mouse's lesson is drawn (the stick steered him: steer inputs ${anew.steers} before, ${leftLeaned.steers} with it): ${JSON.stringify({ device: padTaught.device, screen: padTaught.screen, tick: padTaught.tick, mouseIcons: padTaught.mouse, words: wordsOf(padTaught) })}`);
         const leftAnew = await tell('the pointer moved again, far to his right, then far to his left', async () => {
           await move({ ahead: r.reach }, 3);
           await move({ ahead: -r.reach }, 3);
