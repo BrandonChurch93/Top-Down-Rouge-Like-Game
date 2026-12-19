@@ -1,6 +1,7 @@
 // I5 and addendum 065, rules 2–5. Exercise the page's listeners, controller polling and whole
 // steerAll → tellFace on a real ride. No rendering or browser here. As in card-told.test.ts, execute
 // the page's own words: a mirror of pointMouse would still pass if the page stopped using it.
+import '../ui/fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { transformSync } from 'rolldown/utils';
 import { describe, expect, it } from 'vitest';

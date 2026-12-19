@@ -1,6 +1,7 @@
 // I5, SCREENS-run screen 24, LR370 and LR498 (6). Compare the items the painter receives, not just
 // the screen id the core remembers. The carried example under the prompt is not the player's Pause.
 // This exercises the core, Focus, layout loader, binders and composer, not the page's wheel or Pixi.
+import './fit/limit-loop';
 import { isDeepStrictEqual } from 'node:util';
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';

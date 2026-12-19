@@ -1,6 +1,7 @@
 // I5 (GAME-PLAN-exact-rules, 193), SCREENS-run, 1178. A dimmed Pause is the same picture,
 // including a list the rider moved. Exercise the page's actual scroll/refresh and focus paths,
 // not a copy of the screen-transition rule. No renderer, browser, timers or game changes.
+import '../ui/fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { transformSync } from 'rolldown/utils';
 import { describe, expect, it } from 'vitest';
