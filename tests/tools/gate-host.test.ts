@@ -4,6 +4,7 @@
 // again alone, and a red with a full disk in its words is not its builder's. The gate now says in notes what
 // its host was and of what kind a red is. A note changes no line: these tests hold the words and the kinds.
 import { describe, expect, it, vi } from 'vitest';
+import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
@@ -158,6 +159,67 @@ describe('the gate calls them', () => {
     expect(body).toContain("console.log(`gate: (a red's kind, ${mt()}) ${text}`)");
     expect(body.slice(0, body.indexOf('};'))).not.toMatch(/\bsay\(/);
   });
+});
+
+// Pure checks of the command and its result. Never run a listing to test which fields it would read.
+function checkHostPrivacy() {
+  const source = readFileSync(resolve(ROOT, 'tools/lib/gate-host.mjs'), 'utf8');
+  assert.deepEqual(source.match(/spawnSync\('ps'.*/g), [
+    "spawnSync('ps', ['-e', '-o', 'pid=,ppid=,pcpu=,etimes=,comm='], {",
+  ]);
+  assert.ok(source.includes('beside = workOf(r, process.pid);'));
+
+  const base = '1 0 0.0 900 init\n20 1 0.5 90 npm\n30 20 1.0 80 node\n';
+  const ok = { status: 0, stdout: base, stderr: '', signal: null };
+  assert.deepEqual(host.workOf({ ...ok, stdout: base + '31 1 0.0 1 sleep\n' }, 30), []);
+  const rows = [
+    '50 40 95.0 20 git', '40 30 96.0 21 node', '60 20 88.5 22 node (vitest 2)',
+    '61 60 0.0 11 npm run PRIVATE', '62 1 112.5 4 chrome-PRIVATE', '63 1 0.1 7 PRIVATE',
+  ];
+  const beside = host.workOf({ ...ok, stdout: rows.join('\n') + '\n' + base }, 30);
+  assert.deepEqual(beside, [
+    { pid: 60, pcpu: 88.5, seconds: 22, args: 'vitest' },
+    { pid: 61, pcpu: 0, seconds: 11, args: 'npm' },
+    { pid: 62, pcpu: 112.5, seconds: 4, args: 'browser' },
+  ]);
+  const first = { root: '/repo', freeMb: 6012, gcAuto: '0', load: 3.2, cores: 4, beside };
+  const lines = [{ id: 'M1', state: host.NOT_MEASURED }, { id: 'DEEP', state: 'FAIL' }];
+  const tail = host.tailOf({ first, least: null, end: null, reds: [] }, lines);
+  assert.deepEqual(tail.slice(0, 3), host.hostWords(first));
+  assert.match(tail[2], /NOT ALONE: 3 processes.*pid 60, 88\.5% of a core, 22 s old: vitest/);
+  assert.doesNotMatch(JSON.stringify({ first, tail }), /PRIVATE|chrome|vitest 2|npm run/);
+  assert.deepEqual(lines.map((line) => line.state), ['NOT MEASURED ON THIS HOST', 'FAIL']);
+
+  for (const [label, names] of Object.entries({
+    node: ['node', 'nodejs'], npm: ['npm', 'npm run', 'npm exec vite', 'npm test', 'npm install'],
+    npx: ['npx', 'npx PRIVATE'], vitest: ['vitest', 'vitest 3', 'node (vitest 12'],
+    vite: ['vite'], tsc: ['tsc'], esbuild: ['esbuild'], git: ['git', 'git-remote-http'],
+    browser: ['chrome', 'chromium', 'google-chrome', 'chrome-headless', 'headless_shell',
+      'firefox', 'firefox-esr', 'WebKitWebProces', 'WebKitNetworkPr'],
+  })) {
+    for (const name of names) {
+      const stdout = base + '  99    20  2.0    7 ' + name + '\n';
+      assert.deepEqual(host.workOf({ ...ok, stdout }, 30), [{ pid: 99, pcpu: 2, seconds: 7, args: label }]);
+    }
+  }
+
+  for (const stdout of ['', '1 0 0.0 10 init\n', '30 20 1.0 3 node\n', base + 'broken\n',
+    base + '31 1 0.0 2 node', base + '31 1 0.0 2 /PRIVATE/node\n', base + '31 1 0.0 2 notchrome\n',
+    base + '31 1 0.0 2 gitish\n', base + '31 1 0.0 2 node\tPRIVATE\n', base + '31 1 1..2 2 git\n',
+    base + '31 1 0.0 9007199254740992 git\n', base + '30 1 0.0 2 git\n', base + '31 99 0.0 2 git\n',
+    base + '31 32 1.0 2 git\n32 31 0.0 1 node\n', '1 0 0.0 9 init\n30 30 0.0 3 node\n']) {
+    assert.equal(host.workOf({ ...ok, stdout }, 30), null);
+  }
+  for (const failure of [{ status: 1 }, { status: null }, { signal: 'SIGTERM' }, { stderr: 'PRIVATE' },
+    { error: new Error('PRIVATE') }]) {
+    const unknown = host.workOf({ ...ok, ...failure }, 30);
+    assert.equal(unknown, null);
+    assert.match(host.hostWords({ ...first, beside: unknown })[2], /NOT READ/);
+  }
+}
+
+describe('the privacy of the host notes', () => {
+  it('reads only fixed fields, keeps sibling work under fixed labels and never guesses alone', checkHostPrivacy);
 });
 
 describe('the host of a gate', () => {
