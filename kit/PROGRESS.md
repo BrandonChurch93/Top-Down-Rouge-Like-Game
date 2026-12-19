@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 19, 2026, 10:46 AM MT, status 456 on Astra. Phase 2. MEASURED in two private stills: steer left and cut right, then steer left and cut left with the other stick gone. STATED the second cut began after the aiming thumb lifted. Simulated touch, not a clean browser pass or a physical phone test. No change to public play or decision needed. About 36 percent, Jan 13, 2027 working estimate only.
+
 - Dec 19, 2026, 10:12 AM MT, status 455 on Astra. Phase 2. MEASURED Z stills: a left Greatsword arc before Pause and a right one after Resume on PC. On emulated touch, left stick left, right stick right, knight and marker right while the earlier cut is on the left. Not a new strike. STATED 1318 ordinary checks across 140 additional T files. No public change. No decision. About 36 percent, Jan 13, 2027 working estimate only.
 
 - Dec 19, 2026, 9:25 AM MT, status 454 on Astra. Phase 2. MEASURED on the private trial with Steer selected and Hold click to steer Off: the knight and the mark on the grass point left at 00:00, then right at 00:01. No independent strike shown in this pair. STATED 2380 ordinary checks passed in 135 additional files. No public change. No decision. About 36 percent, Jan 13, 2027 working estimate only.
@@ -1258,9 +1260,14 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 512 - Greatsword Right After Resume - 960x540.jpg. PC 00:04, 95/100 and 4 kills as before Pause. 125863 B SHA256 e554e0b55eb2ec9514fba268fa97d8d80598164a4de1086049686550c4256fe0.
 - Dusk Knight - Screenshot 513 - Steering Left and Aiming Right - 844x390.jpg. Touch emulation 00:06, five kills. Z, all four inspected and attached. Hosted game instead of clip. 87582 B SHA256 1a2ede12877b908d35e2ff678da1c3ef44462e856d20e9b7357ed4534ea6c865.
 
-Next screenshot number: 514.
+- Dusk Knight - Screenshot 514 - Steer Left and Swing Right - 852x393.jpg. 00:01, sticks opposed. The knight, marker and sword arc point right. 83063 B SHA256 6cbd05de1e6af9bb207b0bcfbc68ad482242e9b47831a48a9403c67c9e0b021e.
+- Dusk Knight - Screenshot 515 - Next Swing After the Right Thumb Lifts - 852x393.jpg. 00:02, left stick still pulled left, knight, marker and arc left. 83450 B SHA256 11b015c825a03cc272bc76ecc86cb5e516fc6a4719f6fda2581f10438779fbc1. Both inspected and attached. Z private touch emulation, 100/100 and no kills in both. Public game address instead of a clip.
+
+Next screenshot number: 516.
 
 ## Clock
+
+Dec 19, 2026, status 456. MEASURED 455 marked 10:24:14 AM MT. Tick 10:45:39, Phase 2 build 268.93 h. Quality not started. Game and film each 0 h used, 18 h left. No score or lowest unit. No film renders, music or ElevenLabs calls or credits. CLOCK records delivery separately.
 
 Dec 19, 2026, status 455. MEASURED 454 marked 9:32:06 AM MT. Start 9:46:26, tick 10:08:41, Phase 2 268.32 h. No quality time used: 18 h game and 18 h film left. No score or lowest unit. No film render, music or ElevenLabs calls or credits. Delivery in CLOCK.
 
@@ -2519,6 +2526,8 @@ Checkpoint at status 375, Dec 17, 2026. No change to game settings, balance or r
 
 - Dec 19, 2026, status 451. Keep the actual screen and its totals behind the warning, not sample numbers. Dismissing the warning must not click through. A list should stay in place while dim and on return; a real tab change still resets it. Keep UI binding apart from list ownership. No new reference, override or Planner pick.
 
+- Dec 19, 2026, status 456. Two separate Greatsword wind-ups decide this case, not the horse turning inside one attack. Keep the two painted sides, directional aim and movement separate. Keep the pictures and input trace as observations but not the monitor as a pass. No new reference, override or Planner pick.
+
 - Dec 19, 2026, status 455. Keep the two painted sides facing the aim where it has a side. The Greatsword keeps the direction set at its wind-up; judge the next swing separately. Do not count the attempted lift until an up event arrives. Keep a partial browser observation apart from a clean run. No new reference, override or Planner pick.
 
 - Dec 19, 2026, status 454. Keep mouse Steer separate from Face. The working choice is still two painted sides, facing the aim where it has a side. A committed strike stays where it was promised. Never infer a hit from the side of the horse. Separate the four image decoder checks from JS-only coverage; no missing image, skipped test or unconfirmed exit treated as a pass. No new reference, override or Planner pick.
@@ -2628,6 +2637,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 19, 2026, status 456. Still need a clean browser finish, Hold click On, Point to ride and a one CSS pixel change after controller loss. Device feel UNKNOWN. O4492 separate. On T two large body checks stopped before the runner. Earlier Standard D2 and Sapper D3 timeouts are not passes. No landing under 052 until whole checks. Play review 1 open, nonblocking.
 
 Dec 19, 2026, status 455. Owe a fresh independent strike, clean release with the other thumb held, Point, Hold On and +1 px after pad loss. Device feel UNKNOWN. O4492 separate. T incomplete, Z checks separate, 052 holds main. Play review 1 open, nonblocking.
 
@@ -4577,6 +4588,8 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 19, 2026, status 456. MEASURED T 4094 + 10 Copper + 7 Gilt + 22 Tin + 9 Pewter + 11 Cobalt = 4153 of 4249 test files assigned, NOT passed. The 96 outside that list in original order have LF SHA256 9f07d51506743f087e8e638afe97d6c55bc0617466d8c41b565b0ddf70272658. Gilt 4 and 142 inside that list did NOT run. Narrow their file inputs, keep every necessary picture and the same RAM checks. Keep the lead floors 855/585/1790 MiB. No further Z transfers.
+
 Dec 19, 2026, status 455. MEASURED T 3998 + 96 more names = 4094 of 4249 assigned, NOT passed. R replaced by S and W, Y stopped before tests and replaced by Ash; no double count. Outside 155, LF names SHA256 c869b0784507bd5424fb7f9b098813ec05abadc45a880112a69e58b69d7cc571. Earlier timeouts not passes. Hooves stopped before C: row 71 references plinth-hooves comparison JPEG. Reissued ten unrun names with that one input 7d2d97b9, 897494 B. Preserve lead floors 855/585/1790 MiB. No more Z transfers.
 
 Dec 19, 2026, status 454. T roster MEASURED 4249 stock test files. 3819 initially assigned + P 94 + Q 41 + R 44 = 3998 assigned; 251 outside, SHA256 of LF paths 7f113024a2557f592e415fa701d49c74b09fdbde47ca832d0a124a7cb4e86457. Not a pass count. Standard D2 19 and Sapper D3 26 timed out, no credit. R 44 held before test: missing rider title original and take; 50,252,253,255 of the 430 invoke a Python WebP reader. Correct inputs and separate these before any launch. Preserve 855/585/1790 MiB lead floors and proofs. No unchanged retries or more T transfers.
@@ -5081,6 +5094,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 19, 2026, 10:45 AM MT, status 456. MEASURED 11 helpers running then, lead excluded, isolated Astra Cobalt cm5904-14 to 12:08:48 PM MT (85 min from 10:43:48). Phase, window, icons, first, sums, badge, paint, struck, lands, take, crops. Each one T file. cm5915 allowed only stock offline status and rev-parse from the picture record. All reported back by 10:46. Earlier cm5808-11 Copper, 5829-35 Gilt, 5845-58 Tin, 5859-67 Pewter. cm5869-5903 reporting. Z cm5844 loom_site_builder reported; cm5916-17 recaps only. cm5868 rivet_ledger_integrator prepared on progress branch only to 12:05. Wake active.
+
 Dec 19, 2026, 10:12:34 AM MT. MEASURED 1 helper running excluding lead, cm5769 resole_shoe_tester, to 11:35:49. Others finished or held while the next dependencies are checked. cm5581-90 linen, 5611-14 weave, 5719-31 ash, 5756-68 static review of 155. cm5771-5804 reporting only. Isolated Astra. cm5652 loom_ledger_integrator progress only to 11:08. Wake active.
 
 Dec 19, 2026, 9:25:20 AM MT. MEASURED 1 running helper excluding lead: cm5529 legend_project_checker. The ten tablet dependency readers cm5530-39 finished: fieldwork, mist, thumb, wells, contrast, crestwork, faces, leaves, retouch, treasure. At 9:26:07 15 helpers including receipt checks, not 15 new runs. Isolated Astra. cm5506 quill_ledger_integrator progress only to 10:05. Wake active.
@@ -5331,6 +5346,8 @@ none
 none
 
 ## Push log
+
+- Dec 19, 2026, status 456. MEASURED all 2851 remote heads matched at 10:46 AM MT. Last agent/lead-progress-368 585d2d3181df9b64ab156f703cc2d2a24faf43f3. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba. T trial/aim-452 4f6739183939f78cc02ddf319bb9fe40f3bb8231. Z agent/test-legend-453 0ca1c49b05c2aabd92bd2189cf8fd8dba6a6eeee adds only a test change to T. CLOCK unstaged. Hosted d323d3f2 unchanged.
 
 - Dec 19, 2026, status 455. MEASURED 2851 remote heads matched at 10:12 AM MT. Last agent/lead-progress-368 7872e99b49828c39834a66f550ba9fc29ba07212. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba. T trial/aim-452 4f6739183939f78cc02ddf319bb9fe40f3bb8231. Z agent/test-legend-453 0ca1c49b05c2aabd92bd2189cf8fd8dba6a6eeee differs only at tests/app/legend-pair-roads.test.ts. CLOCK unstaged. Hosted d323d3f2 unchanged.
 
@@ -5636,6 +5653,9 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 19, 2026, status 456. STATED Z cm5844 in Chromium 159, 852 by 393 DPR 1. Touch 11 steered left, 22 aimed right. Tick 48 velocity -4, aim (1,0). New tell 67-74, active right 75-83. Up 22 alone at 7574.6 ms; 11 still dragging left, aim null by 115. New tell 133-140, active left 141-149. Up 11 stopped steering. No pause. Image brackets 81-95 and 145-162 cross the ends of the cuts. Exact capture ticks and hits UNKNOWN. Z unchanged, 489/489 response bodies matched. Live command exit 0 in 15.948 s, 12 owned identities drained. Monitor STOP at 429.885 s: quiet 0, new process IDs not attributed. Not a clean run.
+- MEASURED matched 43 reported D1 proof digests to assignments, 57 distinct T paths in order Copper/Gilt except 4 and 142/Tin/Pewter/Cobalt. LF SHA256 73b39e3451c11e8108519b2b6213fd91e6a1f83e12ed53d27f5f3e800d7c3508. STATED 109, 340, 453, 120 and 180 ordinary = 1202. Separately two marked World Map cases in 262 (O2803); 27 skips at 10 for packs absent in LA2, LA3 and LA6 and 23 at 163 for body conditions. No todo or unexpected failures reported. No whole suite verdict, art approval or public release.
 
 - Dec 19, 2026, status 455. STATED Z cm5670 optional Steer, Hold click Off, NOT Face. Parked mouse left on Resume; D at tick 251 turned right by 257; wind-up 282, live +pi/4 at 289, stopped 361. No hit inferred. cm5671 two touches: steer left 317, facing right 352; prior swing still 225 degrees at 355. vx -4 before left lift request. No up event seen by 370. Both observations lack clean drain and final seals. cm5636 Hold stopped at wrong JS MIME in fixture; 5638 no page, scratch limit; 5650 stopped on pointer distance before pad loss.
 - STATED cm5632/5655 Z Vite 8.4.1 exit 0, 7184 modules, 11.75 s. 1130 files 190025423 B, 459 public and 6 replays copied exactly, not replayed. cm5640 D2 TS 7.0.2 --noEmit --singleThreaded exit 0, no diagnostics, 76.204 s including guard. Separate sparse checks, not a full build or a check of 172 approved pictures.
