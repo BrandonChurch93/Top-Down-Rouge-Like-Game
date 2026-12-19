@@ -80,7 +80,7 @@ import type { SaveStands } from '../ui/binders/g2/save-forms';
 import type { RoadScreen, Where } from './roads';
 import type { ReviewDoor } from './review-door';
 import { momentData, partsData, restData, stageData } from './hand-moment/data';
-import { asked as handAsked, shown as handShownOf, start as handStart } from './hand-moment/index';
+import { asked as handAsked, shown as handShownOf, start as handStart, turned as handTurned } from './hand-moment/index';
 import type { Player as HandPlayer } from './hand-moment/index';
 import { partsOf } from './hand-moment/parts';
 import { oneOpenAt } from './hand-open';
@@ -226,6 +226,13 @@ export interface Core {
   layout(): WindowLayout;
   capRow(): CapRowName;
   setWindow(spec: WindowSpec): void;
+  /**
+   * O4498: how many times, in the life of this core, the window was laid anew inside a ride by a change that
+   * asks the Pause (src/ui/window-rule.ts `changeAsksPause`), whether or not a Pause stood already. It only
+   * grows. The page reads it at the head of its events and of its readings of the devices: where it has moved,
+   * what the player held on the layout that is no more is at an end (src/app/thumb-wire.ts `ThumbWire.turned`).
+   */
+  turnsLaid(): number;
   setTextSize(pct: number): void;
   /**
    * The player's options that reach the rules (src/sim/contract: PlayerGiven), as they stand: Reduce motion
@@ -321,6 +328,36 @@ export interface Core {
    * alone, as before (what `setFaceTold` of the contract asks of a bearing, asked here at the door).
    */
   face(side?: 1 | -1, x?: number, y?: number): void;
+  /**
+   * THE TELLING OF THE SIDE THE RULES WERE LAST HANDED in a step of this ride (rows O4495, O4502): the side and,
+   * where a bearing went beside it, the two whole numbers of the grid, read off the bodies given to the rules'
+   * step, so it is what they took and not what a device told or the page asked (the loop takes each telling
+   * handed it while the run is not over). Null: no side (none handed yet in this ride, or the side was taken
+   * away: the Pause's close, Controller lost put away, a page gone out of sight), and through a ride played
+   * back, whose tellings are its own. The page reads it in place of the rider's keys, which are not its to read.
+   */
+  faceLaid(): { side: 1 | -1; x?: number; y?: number } | null;
+  /**
+   * AN ACCEPTED COLLECT WAITS FOR ITS STEP (row O4504): true from the press of a chest's Collect that this core
+   * took itself (`act`: past the guard, the show and the reveal) until the step that hands it to the rules.
+   * False before and behind; for a press not taken; for a body pressed from outside (`press`); through a ride
+   * played back; and for a Collect that waited under Controller lost, once the prompt is put away: its step
+   * goes with steer and side at rest, as it did (exact-rules l.193, I5). That step closes the chest and, where
+   * nothing else waits to open, steps the world: the page tells the side of now ahead of it (src/app/
+   * steer-rest.ts `sideTellingOn`). It is read; nothing is changed by the asking.
+   */
+  closeOwed(): boolean;
+  /**
+   * A RISE TAKEN WAITS FOR ITS STEP (row O4505): true from the press of the FALLEN prompt's Rise that this core
+   * took itself (`act`: past the guard, with no Pause and no Controller lost over it), while that Rise is the
+   * first of all that waits for the next step, until the step that hands it to the rules. False before and
+   * behind; for a Fall; where a Fall, a stop asked or any other body waits ahead of it; for a body pressed from
+   * outside (`press`); through a ride played back; and for a Rise that waited under Controller lost, once the
+   * prompt is put away: its step goes with steer and side at rest, as it did (exact-rules l.193, I5). That step
+   * closes the prompt and steps the world: the page tells the side of now ahead of it (src/app/steer-rest.ts
+   * `sideTellingAtRise`). It is read; nothing is changed by the asking.
+   */
+  riseOwed(): boolean;
   /** Press a control of the screen showing, by its id (src/ui/controls.ts names them). */
   /**
    * `along`: where along a slider the press landed, from its left end to its right, none to all (a pointer's
@@ -807,6 +844,8 @@ export function createCore(options: CoreOptions): Core {
   // this core counts the moment. A card is the rules' own, kept by reference and never read by the player.
   const moments = options.handMoment === true;
   let handPlayer: HandPlayer<HandCard> = handStart();
+  /** O4498: the layings inside a ride that asked the Pause (`Core.turnsLaid`). */
+  let turnsLaid = 0;
   // A RESULTS SCREEN RISES (kit/addenda/043; `CoreOptions.resultsRise`): the page steps since the first on which
   // Defeat or Victory stood; null while none stands or this core counts none.
   const rises = options.resultsRise === true;
@@ -841,6 +880,14 @@ export function createCore(options: CoreOptions): Core {
   /** The bearing told beside that side and the one sent beside the side sent (T51); each counts only while its side stands. */
   let bearing: { x: number; y: number } | undefined;
   let bearingSent: { x: number; y: number } | undefined;
+  /** The Rise of the FALLEN prompt this core took and holds for its step (`Core.riseOwed`); null: none it answers for. */
+  let riseTaken: InputBody | null = null;
+  /** The telling of the side the rules were last handed in a step of this ride (`Core.faceLaid`); none: no side. */
+  let faceLaid: { side: 1 | -1; x?: number; y?: number } | undefined;
+  /** The Collect of a chest this core took and holds for its step (`Core.closeOwed`); null: none it answers for. */
+  let closeTaken: InputBody | null = null;
+  /** The Collect or the Redraw of a chest's summary this core took last (row O4506); null: none yet. It is read only against what waits for its step. */
+  let rewardTaken: InputBody | null = null;
   let carry = 0;
   /**
    * A screen stood over the ride and the field has not yet drawn one frame under the stall length since it came
@@ -1428,6 +1475,7 @@ export function createCore(options: CoreOptions): Core {
     queued = [];
     steerSent = { x: 0, y: 0 };
     faceSent = undefined;
+    faceLaid = undefined;
     carry = 0;
     stoodUnder = false;
     relay = null;
@@ -2583,7 +2631,9 @@ export function createCore(options: CoreOptions): Core {
       // controller's Start and its B here as BACK (src/app/inputs/intents.ts `takeIntent`).
       // "REQUIRE NEUTRAL THEN A FRESH MOVEMENT WHEN LIVE" (I5; the lead's ruling fr7r5 (2), row O3221): from here
       // no steer is taken until one at rest was told (`steer`, `steerWaits`), whichever device tells it.
-      if (control === 'run.ctrl.lost_resume' || control === BACK) { ui.controllerLost = false; steering = { x: 0, y: 0 }; facing = undefined; restOwed = true; return 'screen'; }
+      // A Collect that waited under the prompt goes with that rest, as it did: no side is told ahead of it (row O4504, `Core.closeOwed`).
+      // A Rise that waited under it goes so too (row O4505, `Core.riseOwed`).
+      if (control === 'run.ctrl.lost_resume' || control === BACK) { ui.controllerLost = false; steering = { x: 0, y: 0 }; facing = undefined; restOwed = true; closeTaken = null; riseTaken = null; return 'screen'; }
       return 'none';
     }
     if (run.pause !== null) {
@@ -2648,7 +2698,14 @@ export function createCore(options: CoreOptions): Core {
       return 'none';
     }
     // The FALLEN prompt: RISE and FALL are the rules' own input; Back is no control of it (src/ui/binders/revive_prompt.ts).
-    if (overlay.kind === 'revive') { const body = reviveInput(control); return body === null ? 'none' : send(body); }
+    // The Rise taken is kept by its own body, where none taken waits already, so the page can ask whether it is
+    // the first to go with the next step (row O4505, `Core.riseOwed`). Each press is sent as it was.
+    if (overlay.kind === 'revive') {
+      const body = reviveInput(control);
+      if (body === null) return 'none';
+      if (control === 'run.revive.rise' && (riseTaken === null || !held.includes(riseTaken))) riseTaken = body;
+      return send(body);
+    }
     if (overlay.kind === 'hand') {
       // THE APP'S GATE (kit/addenda/037, rule 10): no press of a hand is taken before its moment is at rest.
       if (handShut()) return 'none';
@@ -2760,8 +2817,14 @@ export function createCore(options: CoreOptions): Core {
         ui.revealLeft = 0;
         return 'screen';
       }
-      if (control === 'run.chest.collect') return send({ type: 'prompt', prompt: 'chestCollect' });
-      if (control === 'run.chest.redraw') return redrawDim(state, overlay) === null ? send({ type: 'prompt', prompt: 'chestRedraw' }) : 'none';
+      // A SUMMARY TAKES ONE REWARD PRESS (row O4506): while the Collect or the live Redraw this core took waits for
+      // its step, a further Collect or Redraw is not taken and nothing is sent for it. The step that hands the one
+      // taken to the rules ends the wait: the summary that stands behind it takes a press anew. Nothing is cleared,
+      // delayed or put in another order, and a body pressed from outside (`Core.press`) is no press of this door.
+      if (rewardTaken !== null && held.includes(rewardTaken)) return 'none';
+      // The Collect taken is kept by its own body, so the page can ask whether it still waits for its step (row O4504, `Core.closeOwed`).
+      if (control === 'run.chest.collect') { const close: InputBody = { type: 'prompt', prompt: 'chestCollect' }; closeTaken = close; rewardTaken = close; return send(close); }
+      if (control === 'run.chest.redraw' && redrawDim(state, overlay) === null) { const redraw: InputBody = { type: 'prompt', prompt: 'chestRedraw' }; rewardTaken = redraw; return send(redraw); }
       return 'none';
     }
     return 'none';
@@ -3044,7 +3107,12 @@ export function createCore(options: CoreOptions): Core {
     if (sim === null || sim.state.run.end !== null) return;
     held.push(viewInput());
     held.push({ type: 'thaw' });
-    if (changeAsksPause(before, lay, windowSideChangeShare()) && sim.state.run.pause === null) { deaf.owed(); held.push({ type: 'pause' }); }
+    const asks = changeAsksPause(before, lay, windowSideChangeShare());
+    // O4498: AT THE SETTLED LAYING THAT ASKS THE PAUSE, under a Pause that stands already too, what the player
+    // held on the layout that is no more is at an end: the press a choice of the hand keeps, here (a stored
+    // ride's is not moved); his touches, by the page, which reads the count.
+    if (asks) { turnsLaid += 1; if (!playback) handPlayer = handTurned(handPlayer); }
+    if (asks && sim.state.run.pause === null) { deaf.owed(); held.push({ type: 'pause' }); }
   }
 
   /**
@@ -3212,7 +3280,12 @@ export function createCore(options: CoreOptions): Core {
     if (sent === null) return true;
     // The stages the build holds before the step: one told that it held already is none gained (`earnDoors`).
     const stages: Stages = { ...state.build.mutation };
+    // The telling of the side the rules take with this step (`Core.faceLaid`): the loop takes each one handed
+    // it while the run is not over; a ride played back is handed its own, which are not this page's.
+    const takes = state.run.end === null;
     const report = sim.step(sent);
+    if (playback) faceLaid = undefined;
+    else if (takes) for (const body of sent) if (body.type === 'face') faceLaid = body.side === undefined ? undefined : body.x === undefined || body.y === undefined ? { side: body.side } : { side: body.side, x: body.x, y: body.y };
     // The deaf moment begins where this step opened a Pause the page laid, and is gone with its Pause (src/app/deaf-moment.ts).
     deaf.stepped(stood, state.run.pause !== null && state.run.end === null);
     // Main's earned doors, heard before the ride's end is settled: a door of the step that ends a ride is the profile's still.
@@ -3964,6 +4037,7 @@ export function createCore(options: CoreOptions): Core {
     },
     window: () => win,
     layout: () => lay,
+    turnsLaid: () => turnsLaid,
     capRow: () => (sim !== null && last !== null ? last.capRow : capRowOfWindow()),
     setWindow(spec) {
       // Under the plate of a loop that threw no step comes to end a rest: the window is laid at once, and the rules are told nothing.
@@ -4022,6 +4096,9 @@ export function createCore(options: CoreOptions): Core {
       facing = side;
       bearing = side !== undefined && x !== undefined && y !== undefined && Number.isFinite(x) && Number.isFinite(y) && (x !== 0 || y !== 0) ? { x, y } : undefined;
     },
+    faceLaid: () => faceLaid ?? null,
+    closeOwed: () => !playback && closeTaken !== null && held.includes(closeTaken),
+    riseOwed: () => !playback && riseTaken !== null && held[0] === riseTaken,
     shut: (control) => shut(control),
     saveStands: () => (saves === null ? null : saves.status()),
     saveChanged: () => bannerHere() !== undefined && changedNow(),

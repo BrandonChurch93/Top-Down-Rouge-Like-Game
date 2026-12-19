@@ -81,17 +81,19 @@ import { reasonPress, tipOverPage } from './paused-reason';
 import type { Intent } from './inputs/intents';
 import { placesAs, pressedPlaces } from './places-under';
 import type { PlacesUnder } from './places-under';
-import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
+import { KeySteer, keyIntent } from './inputs/keyboard';
 import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceBearing, faceTold } from './inputs/face';
 import type { Side } from './inputs/face';
 import { MOUSE_HOLD, MOUSE_LEFT, MOUSE_MODE, MOUSE_STEER, groundOf, mouseRamp, mouseSteer } from './inputs/mouse';
+import { reachTold } from './inputs/pointer-column';
 import { PointerVoice } from './inputs/pointer-voice';
 import { listenPlinth, plinthTurn, withBrowsersKey } from './inputs/plinth-turn';
 import { RUMBLE_SETTING, rumbler } from './inputs/rumble';
 import { flagWords } from '../ui/settings-rows';
 import type { KeyGround } from './inputs/keyboard';
 import { STICK_MODE, Thumbs, stickZoneTop } from './inputs/touch';
-import { HeldKeys, SteerRest } from './steer-rest';
+import { FaceSaid, FirstLiveStep, HeldKeys, RiddenTelling, SteerRest, sideTellingAtRise, sideTellingOn, stepIsLive, tellingOn } from './steer-rest';
+import type { Telling } from './steer-rest';
 import { aimDrawn, stickDrawn, stickRest } from './stick-look';
 import { ThumbWire } from './thumb-wire';
 import { handShowFrame } from './hand-show';
@@ -486,7 +488,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const thumbs = new Thumbs(1, (name) => core.store.setting(name));
   const stick = thumbs.stick;
   const thumbWire = new ThumbWire(thumbs, {
-    rest: () => steerTo(0, 0),
+    rest: () => { restOfThumbs(); },
     restAt: () => stickRest(core.window(), core.layout()),
     pxPerPt: () => core.layout().scale * core.window().deviceScale,
   });
@@ -609,8 +611,40 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let answer: number | null = null;
   /** The pointer heard last was a finger's, not the mouse's: the mouse's place, if it ever had one, is stale and has no focus. */
   let fingerLast = false;
+  /**
+   * A finger's press turned the device to the pointer from the keys or a controller, and the mouse has not been
+   * pressed since (row O4513): the mouse steers nothing then (`steerFromMouse`). Not `fingerLast`, which a move
+   * of the mouse turns back: a move is no press.
+   */
+  let fingerLed = false;
+  /**
+   * AT THE HEAD BEFORE, THE MOUSE THAT POINTS ALONE KEPT THE CORE WAITING (row O4514; exact-rules l.193, I5;
+   * `steerAll`): the ride was live, the core waited for a rest, and the keys, the stick's thumb and the
+   * controller were at rest as that head read them. False from a picture that steps nothing and from a letting
+   * go (`letGo`): the two readings a fresh command is known by lie one behind the other.
+   */
+  let mouseKept = false;
   /** A finger's press on a control inside a list that scrolls, held until it lifts or drags (src/app/inputs/tap.ts). */
   const taps = new TapWatch();
+  /**
+   * O4498: THE WINDOW WAS LAID ANEW INSIDE A RIDE BY A CHANGE THAT ASKS THE PAUSE (`Core.turnsLaid`), since this
+   * was asked last: what the player held on the layout that is no more is AT AN END, once. The wire ends every
+   * touch and the finger that waits (src/app/thumb-wire.ts `turned`); here the press in the making on a control
+   * goes with them: a drag of a list, a slider carried, a finger's tap, the mouse's press of a card, the answer
+   * owed at a lift, the finger's rest on the open hand. None of them is finished at its lift and none presses
+   * anything. NOT MOVED: the keys held, the mouse's place and its button held on the field, the controller, the
+   * pointer's voice, the plinth, a Skip owed; no steer is told but the rest of a thumb that rode. Asked at the
+   * head of every event of a pointer and of the window, and of every reading of the devices.
+   */
+  const turnSeen = (): void => {
+    if (!thumbWire.turned(core.turnsLaid())) return;
+    drag = null;
+    slide = null;
+    taps.drop();
+    pick = null;
+    answer = null;
+    if (rest !== null) { rest = null; core.handLift(); }
+  };
   /**
    * THE PLINTH TURNED BY A HELD KEY, A DRAG AND THE RIGHT STICK (row O2723; src/app/inputs/plinth-turn.ts, which
    * says the plan's lines and its picks). Its listeners only note what is held; `pollPad` gives it each picture.
@@ -642,15 +676,94 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** The steer the page's devices told last, and the rest owed for it (src/app/steer-rest.ts). */
   const steerRest = new SteerRest();
   const heldKeys = new HeldKeys();
+  /** The telling owed where a step of a picture turns a hand into the ride (row O4495; src/app/steer-rest.ts `FirstLiveStep`). */
+  const firstLive = new FirstLiveStep();
   /** A device of the page tells the core its steer: every telling of the page goes by here, so the rest owed is known. */
   function steerTo(x: number, y: number): void {
     steerRest.told(x, y);
     core.steer(x, y);
   }
+  /**
+   * WHAT THE STICKS TELL AT THIS PICTURE (row O4496; src/app/steer-rest.ts `tellingOn`): on the field what they
+   * hold; while the cards of a taken hand fall, the same, so the step that closes the hand moves by the lean
+   * and the side of now; under a stop over that choice nothing fresh. The stop is the very one the hand's
+   * moment is told (src/app/hand-moment/seen.ts `seenOf`: Controller lost, Pause, the window's freeze), read
+   * off the state and the core's word, not off the screen. Asked by the tellers alone: what wakes, silences
+   * or anchors a device asks the page's real ground, as it did (`ground`).
+   */
+  function tellingNow(): Telling {
+    const moment = core.ui().handMoment ?? null;
+    return tellingOn(ground(), moment === null ? null : moment.name, stopStands());
+  }
+  /** A stop stands over the ride: Controller lost, Pause or the window's freeze (the three `tellingNow` names). */
+  function stopStands(): boolean {
+    const state = core.state();
+    return state !== null && (core.ui().controllerLost || state.run.pause !== null || state.run.frozen);
+  }
+  /** A device that holds this steer tells it as the picture's telling lets it (src/app/steer-rest.ts `SteerRest.on`). */
+  function steerBy(steer: { x: number; y: number }): void {
+    // WHILE THE CORE WAITS FOR A REST NO DEVICE TELLS ITS OWN (row O4509; exact-rules l.193, I5; row O3221). Off
+    // the field a device is told at rest whatever it holds (`SteerRest.on`), and that made rest ended the wait
+    // under a prompt: a lean held through the putting away of Controller lost steered behind it without ever
+    // having been let go. The core's steer is at rest from the putting away and takes nothing but a rest, so
+    // nothing is lost by telling nothing; the wait ends where every device is at rest (`steerAll`, the rest owed).
+    if (core.steerWaits()) return;
+    const s = steerRest.on(tellingNow(), steer);
+    if (s !== null) steerTo(s.x, s.y);
+  }
   let faceWas: Side | undefined;
+  /** The side and the bearing told the core last, by the field or by a hand's choice (src/app/steer-rest.ts `FaceSaid`). */
+  const faceSaid = new FaceSaid();
   // WHEN THE POINTER TELLS (kit/addenda/065, rules 3, 4 and 5; src/app/inputs/pointer-voice.ts): the ride's
   // voice, and the two facts of rule 4 the page hears between two steps: a touch landed, a controller is used.
   const voice = new PointerVoice();
+  // I5, O4519. Keep the last combat point apart from the physical pointer under Controller lost.
+  // Only this mouse contact is consumed. A fresh move can turn an active weapon by one pixel.
+  let aimBeforeLoss: typeof mouse.at | undefined;
+  let dismissPointer: number | null = null;
+  let dismissAt: NonNullable<typeof mouse.at> | undefined;
+  function pointMouse(at: NonNullable<typeof mouse.at>, e: PointerEvent): void {
+    const drag = e.type === 'pointermove' && e.pointerId === dismissPointer && e.buttons !== 0;
+    if (!drag && e.pointerId === dismissPointer) dismissPointer = null;
+    if (drag || core.ui().controllerLost === true) {
+      if (aimBeforeLoss === undefined) aimBeforeLoss = mouse.at;
+      if (e.type === 'pointerdown') dismissPointer = e.pointerId;
+      if (e.pointerId === dismissPointer) dismissAt = at;
+    } else if (mouse.at === null || mouse.at.x !== at.x || mouse.at.y !== at.y) {
+      aimBeforeLoss = undefined;
+    }
+    mouse.at = at; mouse.out = false;
+  }
+  function combatPoint(at: typeof mouse.at): typeof mouse.at {
+    return at === null || aimBeforeLoss === undefined ? at : aimBeforeLoss;
+  }
+  /**
+   * THE TELLING A STEP OF THE WORLD USED (rows O4502, O4495, O4496; kit/addenda/065, rule 5; src/app/
+   * steer-rest.ts `RiddenTelling`). Every telling of the side sent to the core is offered (`tellFace`). The
+   * side that stood (`faceWas`) and the reach the dead zone answers with (`PointerVoice.spent`) are written
+   * HERE ALONE: behind the first LIVE step of the world that TOOK the side and bearing that were told, asked
+   * first in `core.onStep`, before anything else is told. TOOK: the rules were handed that very telling, by
+   * the core's own record of what it gave them (`Core.faceLaid`); no key of the rider is read. LIVE: before
+   * the step the ride was live (`stepIsLive`): not the camera's own steps, not a lord's finish, not behind the
+   * ride's end. A carried knight rides live steps and his weapons go by the telling (kit/addenda/065), so a
+   * telling taken in a carry is remembered; his picture alone is not turned there, and it is not asked here.
+   * No telling writes them: not under a screen, not on the field in a picture that runs no step, not under a
+   * stop. An aim let go and so ridden leaves no side that stood. No device is read, nothing wakes and no move
+   * is counted.
+   */
+  const riddenTelling = new RiddenTelling();
+  function tellingUsed(): void {
+    const state = core.state();
+    if (state === null) return;
+    const laid = core.faceLaid();
+    const used = riddenTelling.ridden(state.clock.tick, laid?.side, laid !== null && laid.x !== undefined && laid.y !== undefined ? { x: laid.x, y: laid.y } : undefined);
+    // What stands before the step that comes is said behind every step: never a telling's older picture of it.
+    riddenTelling.stood(state.clock.tick, stepIsLive(state));
+    if (used === null) return;
+    faceWas = used.side;
+    // The reach is the pointer's alone: a side the aim thumb or the right stick told writes none.
+    if (used.reach !== null) voice.spent(used.reach);
+  }
   let touchLanded = false;
   let padUsed = false;
   let padSteered = false;
@@ -658,6 +771,20 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let padThere = false;
   /** The attached controller's own word (W3C Gamepad `id`), where the browser gives one. */
   let padId: string | undefined;
+  /** Its place in the list of the controllers read (W3C `getGamepads`); -1: none is attached. One of the same word at another place is another controller. */
+  let padSlot = -1;
+  /**
+   * The browser told the going of the controller read last, since the last reading (row O4515; `onPadGone`):
+   * the next reading is one with no controller, whatever stands at its place by then, and spends this (`pollPad`).
+   */
+  let padGoneHeard = false;
+  // THE SCREEN BENEATH CONTROLLER LOST NOT YET DRAWN AGAIN (exact-rules I5; kit/addenda/037 rule 10): true from each
+  // real opening of the prompt until the first root render of the screen that stands, whole, after the prompt was put
+  // away. While it stands a pointer's landing on a control presses nothing and stores nothing for its lift. The unit
+  // is the render submitted; nothing is said of what was seen, and no time is counted.
+  let beneathUndrawn = false;
+  /** Whether that bar stands for a landing: the prompt is away, no such render has come, and no plate stands (a plate's own control stays usable). */
+  const barStands = (): boolean => beneathUndrawn && core.ui().controllerLost !== true && !core.halted() && core.refused() === null && core.formRefused() === null;
   let keysThere = false;
   let dead = false;
   const clock = frameClock();
@@ -799,7 +926,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // step of its events, the setting read then (l.18, at once), of the first attached controller's own actuator;
   // a controller with none is asked nothing.
   const rumble = rumbler();
-  core.onStep = (state, events) => { tellCalm(); scene.tick(state, events); if (fetches.stepped()) world.stepped(); rumble(events, String(core.store.setting(RUMBLE_SETTING)) === flagWords()[0], typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : []); };
+  // BEHIND THE STEP THAT TURNED A HAND INTO THE RIDE THE PAGE TELLS AGAIN (row O4495; src/app/steer-rest.ts
+  // `FirstLiveStep`): once a picture, last in this line, so the next step of the same picture goes by what the
+  // devices held at the picture's head and not by the telling made under the hand (`steerAll`, the second telling).
+  // Not under a stop and not behind a laying of the window that asks the Pause (`FirstLiveStep`, the bounds).
+  // Ahead of it the telling this step used is remembered (rows O4502, O4495; `tellingUsed`).
+  core.onStep = (state, events) => { tellCalm(); scene.tick(state, events); if (fetches.stepped()) world.stepped(); rumble(events, String(core.store.setting(RUMBLE_SETTING)) === flagWords()[0], typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : []); tellingUsed(); if (firstLive.owed(ground(), core.turnsLaid(), stopStands())) steerAll(false); };
   // R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): the press that starts a level asks the door for the
   // level's packs; the ride begins when they stand, and the plate of src/ui/land-refused.ts stands where they
   // do not. Not asked on a page that rides on stand-ins on purpose (the one dev switch).
@@ -907,7 +1039,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // Each ride starts with a silent pointer (kit/addenda/065, rule 3). PICK (the rule says "In each ride"; a
     // ride taken up as the save kept it begins here too): silent at its taking up as well. To undo: begin the
     // voice where no ride is taken up alone.
-    voice.begin(); touchLanded = false;
+    voice.begin(); touchLanded = false; aimBeforeLoss = undefined; dismissPointer = null; dismissAt = undefined;
+    // The side that stood and a telling that waits are the ride's own as well (rows O4502, O4495): none where
+    // a ride begins or is taken up, so no side of the ride before is given to a teller straight over the knight.
+    faceWas = undefined; riddenTelling.drop();
     // The land of the level that begins: asked for now, waited for before the scene shows (paint) and, by the clock, before the rules step (loop).
     // The kit is told the ride with its list of single pictures (src/app/ride-list.ts; the lead's ruling of Dec
     // 4, 2026, 6:25 PM MT): they are waited for with the land, so no hand, chest or slot fetches one in the ride.
@@ -1658,6 +1793,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }));
     showStick();
     stage.renderer.render(root);
+    // The screen beneath Controller lost is drawn again: this root render is of the screen that stands, laid under its
+    // whole name, not fading, with no prompt and no plate. The bar ends here. No claim that the picture was seen.
+    const beneath = core.screen();
+    if (beneathUndrawn && !stale && composed !== null && core.fading() === null && core.ui().controllerLost !== true && !core.halted() && core.refused() === null && core.formRefused() === null && laidAs === `${beneath.id}/${beneath.moment ?? beneath.id}`) beneathUndrawn = false;
   }
 
   /** The stick as it is drawn now (LR338; src/app/stick-look.ts): nothing off the ride, nothing floating with no finger on it. */
@@ -1704,6 +1843,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (core.state() !== null && LIVE.includes(id)) return 'ride';
     return HAND.includes(id) ? 'hand' : 'page';
   }
+  const LOST_RESUME = 'run.ctrl.lost_resume';
   function intent(i: Intent): void {
     refresh();
     // AFTER A PAGE, THE FOCUS OUT OF SIGHT (the lead's term on O3110): an arrow or confirm first turns the list to
@@ -1785,12 +1925,41 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   /** The controller, read once per step in both drives. */
   function pollPad(): void {
+    // The going heard since the last reading is taken here and spent by this reading, whatever it finds (row O4515).
+    const goneHeard = padGoneHeard;
+    padGoneHeard = false;
     const pads = typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : [];
-    const found = [...pads].find((p): p is Gamepad => p !== null && p.connected) as PadLike | undefined;
+    const first = [...pads].find((p): p is Gamepad => p !== null && p.connected) as PadLike | undefined;
+    // THE CONTROLLER THAT WAS READ IS GONE AND ANOTHER STANDS IN ITS PLACE (row O4510; GAME-PLAN-settings.md
+    // l.322-325: the active controller). This reading is then one with no controller: what the first held is
+    // forgotten, its going is told where it was used, and what waited on its buttons is dropped, all below; the
+    // other is taken up at the next reading as one that came back, its held buttons no presses. The controller
+    // read last is the one at the same place of the list under the same word (W3C `getGamepads`, Gamepad `id`):
+    // while that one stands nothing is gone; one of the same word at another place is another controller; one
+    // changed for its like at the same place with no reading between is told apart only where the browser told
+    // the going of the one read last since the last reading (row O4515; `onPadGone`): this reading is then one
+    // with no controller, once, and its like is taken up at the next. Untold, it is not told apart. The list is
+    // the one read above: no device is read twice.
+    const slot = [...pads].findIndex((p) => p !== null && p.connected);
+    const prior = padSlot < 0 ? null : ([...pads][padSlot] ?? null);
+    const stays = prior !== null && prior.connected && prior.id === padId;
+    const displaced = padThere && first !== undefined && (!stays || goneHeard);
+    const found = displaced ? undefined : first;
+    // ANOTHER CONTROLLER IS READ WHILE THE ONE READ LAST STILL STANDS (row O4510): which one is read is as it
+    // was, the first that is connected; no going, and nothing is told. Nothing of the first goes over to the
+    // other: what it held is forgotten, so what the other holds is no press until it was let go; no press of it
+    // waits for the other's lift; its use is not the other's to be told gone; a lean held on the other's right
+    // stick is no step.
+    if (padThere && found !== undefined && slot !== padSlot) { pad.forget(); for (const source of PAD_SOURCES) lifts.drop(source); padSteered = false; aimLeaned = true; }
+    padSlot = found !== undefined ? slot : -1;
     plinth.frame(pictureAt, found?.axes[PAD_AXES.rightX]);
     // A controller attached, or gone (the Settings' Controls group is chosen by it: GAME-PLAN-settings.md l.55).
     // Which controller it is goes with it (its own word, W3C Gamepad `id`): the caps' family is read off it where the player's setting leaves it to the controller (src/app/inputs/gamepad.ts `promptsFamily`).
     if ((found !== undefined) !== padThere || (found !== undefined && found.id !== padId)) {
+      // A CONTROLLER THAT WAS THERE IS GONE (row O4507): what it held is held no more, and what is held when one
+      // comes back is no press until it was let go (src/app/inputs/gamepad.ts `PadReader.forget`), whether or not
+      // its going is told below. One that was never there is not forgotten: its first buttons are presses.
+      if (padThere && found === undefined) pad.forget();
       padThere = found !== undefined;
       padId = found?.id;
       core.setAttached({ controller: padThere, ...(found?.id !== undefined ? { pad: found.id } : {}) });
@@ -1802,7 +1971,21 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       aimLeaned = true;
       // The controller went: no button of it lifts any more, so no press of it waits (row O2642; `PAD_SOURCES`).
       for (const source of PAD_SOURCES) lifts.drop(source);
-      if (padSteered) { padSteered = false; pad.forget(); core.setControllerLost(true); if (lastDevice === 'pad') steerTo(0, 0); }
+      // PRESSES THAT WAIT FOR THEIR LIFT DO NOT OUTLAST CONTROLLER LOST (exact-rules l.193, I5; kit/addenda/037,
+      // rule 10: "A choice needs a press and a release on the same card"). The controller's own are dropped
+      // above. A key or the mouse pressed on a card of the open hand, and a finger's tap not yet lifted, would
+      // choose at a lift made after the prompt was put away, on the same screen come back: a choice by a press
+      // from before the interruption. They are dropped where the core has just taken Controller lost, once, and
+      // not where it refuses it (a ride ended, a replay, a halted page). What is HELD stays held: the keys that
+      // steer, the mouse's button, a thumb, a finger's rest on a card, a list or a slider carried; the rest the
+      // core then waits for is theirs to give. A press made after this reading is new and is not touched.
+      if (padSteered) {
+        padSteered = false;
+        const stood = core.ui().controllerLost === true;
+        core.setControllerLost(true);
+        if (!stood && core.ui().controllerLost === true) { lifts.clear(); pick = null; taps.drop(); beneathUndrawn = true; }
+        if (lastDevice === 'pad') steerTo(0, 0);
+      }
       return;
     }
     const riding = ground() === 'ride';
@@ -1810,6 +1993,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const read = pad.read(found, riding, tabbed(core.screen().id), core.bindings(), ground() === 'listen');
     padAim = read.aim;
     padLean = read.steer;
+    // THE PRESS THAT PUTS CONTROLLER LOST AWAY IS THE ONLY ONE OF ITS READING (row O4508; exact-rules l.193, I5):
+    // two buttons pressed at one reading were two presses, and the second chose on the screen beneath. What that
+    // reading holds besides is dropped, its lifts too; a button down in it is no press until it was let go
+    // (`PadReader`). A press of another device, or of a later reading, is taken as it was.
+    const lostAt = core.ui().controllerLost;
+    const putAway = (): boolean => (lostAt ? !core.ui().controllerLost : false);
     // A controller is used at this step (kit/addenda/065, rule 4; the lead's cm298 of Dec 17, 2026: "any use of
     // a controller in the ride silences the pointer, not the lean of its right control alone"): a button down
     // or the left stick past its dead zone (`active`), or the right stick past it. The flag is as last read:
@@ -1821,24 +2010,28 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const lean = stickStep(read.aim, aimLeaned);
     aimLeaned = read.aim.x !== 0 || read.aim.y !== 0;
     if (lean !== 0 && core.pressed() && pageStep(core.screen().id, controlsNow(), { kind: 'scroll', step: lean }) !== 0) { lastDevice = 'pad'; intent({ kind: 'focus', step: lean }); }
-    if (read.active) { lastDevice = 'pad'; padSteered = true; core.setRideDevice('controller'); }
-    if (lastDevice === 'pad') { const s = steerOn(ground(), read.steer); steerTo(s.x, s.y); }
+    if (read.active) { lastDevice = 'pad'; core.setRideDevice('controller'); }
+    // ANY USE OF THE CONTROLLER IS TOLD WHEN IT GOES (row O4507; exact-rules l.193, I5): the right stick alone
+    // too. It makes the controller no steering device: the device used last stands as it was.
+    if (padUsed) padSteered = true;
+    if (lastDevice === 'pad') steerBy(read.steer);
     // A button of the controller is a press of the player; one pressed while the context is gone is dropped.
-    if (read.intents.length > 0 && core.pressed()) for (const [n, i] of read.intents.entries()) {
+    if (!putAway() && read.intents.length > 0 && core.pressed()) for (const [n, i] of read.intents.entries()) {
       // A button's press on a card of the open hand (Confirm; a quick pick set on a button) waits for the lift
       // of THAT button, under its own word (row O2642; floor reader 9's `PadRead.by`, `padSource`).
       const card = liftCard(i);
       const by = read.by[n] ?? null;
       if (card !== null && by !== null) lifts.press(padSource(by), card.id, handKey()); else intent(i);
+      if (putAway()) break;
     }
+    if (putAway()) { for (const place of read.lifted) lifts.drop(padSource(place)); return; }
     // The buttons lifted since the reading before: the one a press waits under chooses its card (`PadRead.lifted`).
     for (const place of read.lifted) if (lifts.holds(padSource(place))) liftOf(padSource(place));
   }
 
   function steerFromKeys(): void {
     if (lastDevice !== 'keys') return;
-    const s = steerOn(ground(), keys.steer());
-    steerTo(s.x, s.y);
+    steerBy(keys.steer());
   }
 
   /** The finger on the stick: its steer on the ride, none off it, as the keys and the controller. */
@@ -1850,8 +2043,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       stick.anew(stickRest(core.window(), core.layout()));
     }
     if (lastDevice !== 'pointer' || stick.pointer === null) return;
-    const s = steerOn(ground(), stick.steer());
-    steerTo(s.x, s.y);
+    steerBy(stick.steer());
   }
 
   /** Whether the mouse steers by the player's setting, and whether its left button must be held for it (GAME-PLAN-settings.md l.49, l.50). */
@@ -1863,17 +2055,85 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * click to steer, only while the left button is held on the field. It goes in as the input `steer`, as a
    * stick's (src/app/inputs/mouse.ts). The mouse is the device from a press of it until a key or a controller
    * steers (game-plan/SCREENS-run.md l.889: "pressing a movement key turns it to the caps and a mouse press
-   * turns it back"); a finger on the stick is the touch's.
+   * turns it back"); a finger on the stick is the touch's, and a finger's press that turns the device from
+   * the keys or a controller leaves the mouse steering nothing until it is pressed itself (row O4513; `fingerLed`).
    */
   function steerFromMouse(): boolean {
-    if (lastDevice !== 'pointer' || stick.pointer !== null || mouse.at === null || !mouseSteers()) return false;
+    if (lastDevice !== 'pointer' || fingerLed || stick.pointer !== null || mouse.at === null || !mouseSteers()) return false;
     const hold = mouseHolds();
     // The ride's lesson draws the mouse's own icon, by the way it steers (the device told: src/app/core.ts, deviceNow).
     core.setRideDevice(hold ? 'mouse_hold' : 'mouse_point');
     const state = core.state();
-    const riding = state !== null && ground() === 'ride' && (!hold || mouse.held);
-    const s = riding ? mouseSteer(groundOf(mouse.at, canvas, state.view), state.rider.pos, mouseRamp(core.data)) : { x: 0, y: 0 };
-    steerTo(s.x, s.y);
+    // WHILE THE CORE WAITS FOR A REST (row O4509; `steerBy`) the mouse tells nothing, and what it would steer by
+    // is asked on every ground, so that a pointer away from the knight under a prompt is no rest: off the field
+    // it was told at rest outright and ended the wait. A button held counts for nothing there: it is forgotten
+    // while the core waits (`holdForgot`) and steers from a press made after the wait. No device is read for it.
+    const waits = core.steerWaits();
+    const leans = state !== null && (ground() === 'ride' || waits) && (!hold || mouse.held);
+    const s = leans ? mouseSteer(groundOf(mouse.at, canvas, state.view), state.rider.pos, mouseRamp(core.data)) : { x: 0, y: 0 };
+    if (!waits) steerTo(s.x, s.y);
+    return s.x !== 0 || s.y !== 0;
+  }
+  /**
+   * A KEY'S LIFT WHILE THE CORE WAITS FOR A REST (rows O4509, O3221; exact-rules l.193, I5). The keys are told at
+   * their own events too, and while the core waits no device tells its own (`steerBy`): a Move key let go and
+   * another pressed inside one picture was a true rest that no head saw, and the fresh key stood locked out.
+   * So the rest is asked HERE by the very word of the head: every steering device at rest (`SteerRest.owed`).
+   * The stick is as the last head read it. The mouse that steers counts as held only where it points away from
+   * the knight now (`mousePoints`): its place is reckoned here and not left to a head, and its button holds
+   * nothing while the core waits (`holdForgot`). A mouse that only faces is no steer. The keys' own memory is
+   * told the same (`HeldKeys`: at rest once, then anew).
+   * Nothing is read from a device.
+   */
+  function restAtLift(): void {
+    if (!core.steerWaits()) return;
+    holdForgot();
+    const mouseHeld = mousePoints();
+    const held = { keys: keys.steer(), thumb: stick.pointer !== null, lean: padLean, mouse: mouseHeld };
+    heldKeys.steer(held, true);
+    if (steerRest.owed(held, true)) steerTo(0, 0);
+  }
+  /**
+   * A THUMB'S REST WHILE THE CORE WAITS FOR A REST (row O4511; rows O3221, O4509; exact-rules l.193, I5). The
+   * thumbs tell a rest at their own events (src/app/thumb-wire.ts: a low landing while no thumb rides, the
+   * riding thumb's lift, the window laid anew), and told outright it ended the wait while a key, a stick or
+   * the mouse was still held. While the core waits it is told only where every steering device is at rest, by
+   * the word of the head (`SteerRest.owed`): the keys as they are now, the stick as the last head read it, the
+   * mouse as it points now (`mousePoints`), a thumb where one rides still. A first finger with
+   * nothing else held ends the wait as it did and steers from the next reading. Outside the wait the rest is
+   * told as it was. Nothing is read from a device.
+   */
+  function restOfThumbs(): void {
+    if (!core.steerWaits()) { steerTo(0, 0); return; }
+    holdForgot();
+    const held = { keys: keys.steer(), thumb: thumbs.rides() !== null, lean: padLean, mouse: mousePoints() };
+    if (steerRest.owed(held, true)) steerTo(0, 0);
+  }
+  /**
+   * THE MOUSE'S BUTTON HOLDS NOTHING WHILE THE CORE WAITS FOR A REST (row O4513; exact-rules l.193, I5). With Hold
+   * click to steer, a button held through the putting away of Controller lost with the pointer inside the dead
+   * zone counted as at rest, the wait ended, and it steered by itself as soon as the pointer left the zone.
+   * Counted as held it would keep every other device waiting on a lift that may never be heard. So what the
+   * button held is forgotten wherever the wait is asked, as at a blur (`letGo`): it counts as nothing, and the
+   * mouse steers again from a press on the field made after the wait (`onPointerDown`). Nothing is read from
+   * a device.
+   */
+  function holdForgot(): void {
+    if (core.steerWaits()) mouse.held = false;
+  }
+  /**
+   * WHETHER THE MOUSE THAT STEERS POINTS NOW (row O4511; `steerFromMouse`, by the same reckoning, on every
+   * ground): asked where a rest is told between two heads. What the last head found is stale there both ways: a
+   * mouse pressed since, which leads from that press, was taken as at rest, and the wait ended under a pointer
+   * away from the knight; one come onto the knight since, or put behind another device, was taken as held, and
+   * a true rest waited for a head. A thumb on the stick hides the mouse and is no rest of it, so the stick is
+   * not asked. Nothing is told, and nothing is read from a device: the pointer's place is the page's memory.
+   */
+  function mousePoints(): boolean {
+    if (lastDevice !== 'pointer' || fingerLed || mouse.at === null || !mouseSteers()) return false;
+    const state = core.state();
+    if (state === null || (mouseHolds() && !mouse.held)) return false;
+    const s = mouseSteer(groundOf(mouse.at, canvas, state.view), state.rider.pos, mouseRamp(core.data));
     return s.x !== 0 || s.y !== 0;
   }
 
@@ -1882,9 +2142,25 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * the knight on the ground while Mouse control is Face, the right stick's lean while Right-stick facing is
    * on (src/app/inputs/face.ts); none while neither is on, the stick is let go or the pointer is silent
    * (kit/addenda/065, rules 3 to 5; src/app/inputs/pointer-voice.ts), which takes the told side away. Off the ride (a hand, a chest, Pause) nothing new is told: the
-   * rules step no world there, and the side is made anew at the ride's next step.
+   * rules step no world there, and the side is made anew at the ride's next step; but while the cards of a
+   * taken hand fall it is told, for the step that closes the hand steps the world (row O4496, below).
+   * AND AT THE HEAD WHOSE STEP CARRIES AN ACCEPTED COLLECT OF A CHEST it is told (row O4504, below): that step
+   * closes the chest and, where nothing else waits to open, steps the world.
+   * `fresh` false: the second telling of a picture, behind the step that turned a hand into the ride (row
+   * O4495). THE POINTER'S VOICE IS NOT STEPPED A SECOND TIME: no move is counted, nothing wakes or is silenced,
+   * no edge of a touch or of a controller is taken twice, and the memory of the dead zone learns nothing by the
+   * asking. The reach is ASKED of it and not kept, as while the cards fall (`PointerVoice.stands`): a pointer
+   * that was awake tells from where it lay at the picture's head, a silent one tells nothing. The right stick
+   * and the aim thumb tell as they were read at the head. The voice takes its first step of the field at the
+   * next picture's head, as it did.
+   * WHAT IS REMEMBERED (rows O4502, O4495; rule 5): nothing at a telling. Every telling sent is offered, and
+   * the side that stood and the reach of the dead zone are written behind the step of the world that used
+   * it (`tellingUsed`): on the field, at the closing step of a taken hand, behind the second telling alike.
+   * A telling told over before any step of the world is not remembered.
    */
-  function tellFace(): void {
+  function tellFace(fresh = true): void {
+    // A telling no step of the world used is dropped before the next one (`tellingUsed`).
+    riddenTelling.drop();
     const state = core.state();
     if (state === null) return;
     // The voice is told every step of a ride, live or under a screen (kit/addenda/065, rule 3: "A move of the
@@ -1895,46 +2171,139 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // scales each side by its own). The measure and the place (`mouse.at`) are both in the canvas's pixels.
     const live = ground() === 'ride';
     const deadL = mouseRamp(core.data).deadzoneL;
-    const tells = voice.step({ live, at: mouse.at, out: mouse.out, touched: touchLanded, padUsed, deadPx: (deadL * canvas.width) / state.view.w });
-    touchLanded = false;
-    if (!live) return;
+    if (fresh && dismissAt !== undefined) {
+      voice.uncounted(dismissAt);
+      dismissAt = undefined;
+    }
+    const tells = fresh ? voice.step({ live, at: mouse.at, out: mouse.out, touched: touchLanded, padUsed, deadPx: (deadL * canvas.width) / state.view.w }) : null;
+    if (fresh) touchLanded = false;
+    // WHILE THE CARDS OF A TAKEN HAND FALL THE SIDE IS TOLD TOO (row O4496; src/app/steer-rest.ts `tellingOn`):
+    // the hand's moment keeps it and sends it on the closing step behind the pick, so the cut that winds up
+    // on that step takes the side of now. The voice above was told the REAL ground: nothing wakes under the
+    // cards, and a touch or a controller of this picture has silenced the pointer already.
+    // AT THE HEAD WHOSE STEP CARRIES AN ACCEPTED COLLECT THE SIDE IS TOLD TOO (row O4504; src/app/steer-rest.ts
+    // `sideTellingOn`; `Core.closeOwed`): the side of now goes to the rules ahead of the Collect, in its own
+    // step, so the cut or the warning due on that step of the world takes it. Asked here, behind this
+    // picture's read of the controller (`steerAll`), whose button may be the one that took the Collect. The
+    // side alone: the steer is told behind that step, as it was. Under a stop nothing. The voice above was
+    // told the REAL ground: nothing wakes under the chest, and the reach is asked of where the pointer lies.
+    // AT THE HEAD WHOSE STEP CARRIES A RISE TAKEN LIKEWISE (row O4505; src/app/steer-rest.ts `sideTellingAtRise`;
+    // `Core.riseOwed`): the side of now goes to the rules ahead of the Rise, so the step of the world the Rise
+    // opens, and each further step of its picture, takes it. The side alone; under a stop nothing; for a Fall
+    // nothing. The voice above was told the REAL ground: nothing wakes under the prompt.
+    const by = sideTellingAtRise(sideTellingOn(tellingNow(), ground(), stopStands(), core.closeOwed()), ground(), stopStands(), core.riseOwed());
+    if (by === 'none') return;
     const mouseOn = String(core.store.setting(FACE_MODE)) === MOUSE_FACE;
     const stickOn = String(core.store.setting(STICK_FACE)) === flagWords()[0];
     // Rule 5: within the dead zone of the knight the last reach told holds; out of the window the last place
     // holds (rule 3), so `mouse.out` takes nothing away any more. The pointer handed on is the knight's place
-    // and that reach.
-    const reach = mouseOn && tells !== null ? voice.aim(groundOf(tells, canvas, state.view), state.rider.pos, deadL) : null;
+    // and that reach. The reach is ASKED and not kept (`PointerVoice.stands`), on the field as off it: of the
+    // place the stepped voice told (a silent pointer tells none; out of the window its last place), else of
+    // where the pointer lies. The memory of the dead zone learns behind the step that used it (`tellingUsed`).
+    const stepped = live && fresh;
+    // ON THE KNIGHT'S OWN COLUMN (row O4503; ./inputs/pointer-column.ts `reachTold`, `overKnight`): the place
+    // is reckoned onto the ground, and one whose ground x lies within the rounding of `groundOf` of the
+    // knight's x is handed on with his x itself, so the side that stood stands and no rounding turns it; then
+    // the voice is asked, its dead zone and its memory its own. For the pointer alone, for the place the
+    // stepped voice told and the place where the pointer lies alike, before the reach is told or remembered.
+    const reach = !mouseOn ? null : reachTold(voice, combatPoint(stepped ? tells : mouse.at), canvas, state.view, state.rider.pos, deadL);
     const pointer = reach === null ? null : { x: state.rider.pos.x + reach.x, y: state.rider.pos.y + reach.y };
     // The bearing beside the side (kit/addenda/036, rule 5), of the same facts: the side that stood is read by both.
     // The aim thumb is the third teller (kit/addenda/064, rule 2; src/app/inputs/face.ts): what it tells, and the knight's own side.
     const facts = { stickOn, aim: padAim, mouseOn, pointer, mount: state.rider.pos, was: faceWas, thumb: thumbs.aim(), facing: state.rider.facing };
     const way = faceBearing(facts);
-    faceWas = faceTold(facts);
-    core.face(faceWas, way?.x, way?.y);
+    const side = faceTold(facts);
+    // UNDER A STOP OVER THE CHOICE NOTHING FRESH IS TOLD (the lead's cm1066): a side that stands as it was told
+    // last is left; one let go, silenced or turned under the stop is taken away, now, and told anew where the
+    // choice goes on. So no side of before the stop is sent behind the pick for a thumb that is up.
+    if (by === 'stopped') {
+      if (!faceSaid.same(side, way)) { faceSaid.told(undefined, undefined); core.face(undefined); }
+      return;
+    }
+    // The side that stood (`faceWas`) is written by no telling: every one reckons from it and leaves it, and
+    // the step of the world that uses what is told here writes it (rows O4502, O4495; `tellingUsed`).
+    faceSaid.told(side, way);
+    core.face(side, way?.x, way?.y);
+    // THE TELLING SENT IS OFFERED (rows O4502, O4495; `tellingUsed`): the side whoever told it, and an aim let
+    // go as none. The reach goes with it only where the pointer was the teller of this side (with the pointer
+    // away no side is told: no aim thumb and no right stick spoke): a thumb or a stick writes no pointer's reach.
+    const byPointer = reach !== null && side !== undefined && faceTold({ ...facts, pointer: null }) === undefined;
+    riddenTelling.offer(side, way, state.clock.tick, byPointer ? reach : null, stepIsLive(state));
   }
 
-  /** The devices' steering of one step, in one order for both drives. */
-  function steerAll(): void {
-    // The thumbs' step, before the stick's steer is told and before a thumb on the stick is asked (src/app/thumb-wire.ts).
-    thumbWire.read();
+  /** A reading of the live ride: the field shows, no stop stands and the step that comes is a live one (`stepIsLive`). */
+  function liveHead(): boolean {
+    const state = core.state();
+    return state !== null && ground() === 'ride' && !stopStands() && stepIsLive(state);
+  }
+
+  /**
+   * The devices' steering of one step, in one order for both drives.
+   * `fresh` false: THE SECOND TELLING OF A PICTURE, behind the step that turned a hand into the ride (row
+   * O4495; src/app/steer-rest.ts `FirstLiveStep`). NO DEVICE IS READ A SECOND TIME: the window's turn is not
+   * asked, the thumbs are not settled, the controller is not read (no button, no edge, no press of it), the
+   * pointer's voice is not stepped (`tellFace`). Each device tells what it held at the picture's head, by the
+   * ground of now: the keys that are down; the thumb on the stick, which has the stick anew here, where the
+   * ride goes on (rows O1874, O1929); the mouse that steers, by its place as last heard; the controller's lean
+   * as last read. The rest owed, the keys held through and the wait behind Controller lost are asked as at
+   * every telling (I5, I6).
+   */
+  function steerAll(fresh = true): void {
+    if (fresh) {
+      turnSeen();
+      // The thumbs' step, before the stick's steer is told and before a thumb on the stick is asked (src/app/thumb-wire.ts).
+      thumbWire.read();
+    }
     const waited = core.steerWaits();
-    pollPad();
+    // The controller as the head before read it, kept ahead of this head's one reading (`mouseKept`, below).
+    const padWas = { lean: padLean, slot: padSlot, id: padId };
+    if (fresh) pollPad();
+    else if (lastDevice === 'pad' && padLean !== null) steerBy(padLean);
     steerFromKeys();
     steerFromTouch();
+    holdForgot();
     const mouseLeads = steerFromMouse();
     const held = { keys: keys.steer(), thumb: stick.pointer !== null, lean: padLean, mouse: mouseLeads };
+    // A FRESH COMMAND BEHIND THE MOUSE THAT POINTS (row O4514; rows O3221, O4509; exact-rules l.193, I5:
+    // "require neutral then a fresh movement when live"). A mouse that points away from the knight keeps the
+    // core waiting, and a Move key or a lean begun behind it took the lead and was then itself what was not at
+    // rest: the wait stood until that key's lift or that stick's rest, and the command was lost. Where at the
+    // head before the mouse alone kept the wait on the live ride (`mouseKept`), and at this head, live in the
+    // same wait, the keys or the controller lead and that one device alone holds anything, the rest the mouse
+    // kept back is told and the device tells its steer. Each was read at rest by that head: the keys up, no
+    // thumb, the controller still, and it is the same controller, by its place and its word; one first read at
+    // this head, or changed or gone since, frees nothing. A key and a lean together free nothing. The second
+    // telling frees nothing. The mouse is not called at rest: it has lost the lead and steers nothing until it
+    // is pressed. The mouse's own way back (the dead zone), Hold click to steer and a mouse that faces are as
+    // they were. No device is read for it: the controller's lean is this head's one reading, told again as the
+    // second telling tells it.
+    const keysMove = held.keys.x !== 0 || held.keys.y !== 0;
+    const leanMoves = held.lean !== null && (held.lean.x !== 0 || held.lean.y !== 0);
+    const noThumb = !held.thumb && thumbs.rides() === null;
+    const samePad = padSlot === padWas.slot && padId === padWas.id;
+    const byKeys = lastDevice === 'keys' && keysMove && !leanMoves;
+    const byPad = lastDevice === 'pad' && leanMoves && !keysMove && padWas.lean !== null && padWas.lean.x === 0 && padWas.lean.y === 0;
+    const freed = fresh && mouseKept && core.steerWaits() && liveHead() && samePad && noThumb && (byKeys || byPad);
+    if (freed) {
+      steerTo(0, 0);
+      if (byPad && held.lean !== null) steerBy(held.lean);
+      else steerFromKeys();
+    }
     // THE KEYS THAT ARE DOWN STEER, WHATEVER DEVICE WAS USED LAST (the lead's kp105 (2), row O3400; src/app/
     // steer-rest.ts `HeldKeys`): a Move key held through a hand whose card a click, a tap or a controller's
     // button took steers from the first live step. Asked at every picture, so that keys held through the
-    // putting away of Controller lost are known (I5: at rest once, then anew).
-    if (heldKeys.steer(held, waited || core.steerWaits()) && lastDevice !== 'keys') { const s = steerOn(ground(), keys.steer()); steerTo(s.x, s.y); }
+    // putting away of Controller lost are known (I5: at rest once, then anew). A key freed above was read at
+    // rest in the wait and is not held through it (row O4514).
+    if (heldKeys.steer(held, !freed && (waited || core.steerWaits())) && lastDevice !== 'keys') steerBy(keys.steer());
     // NO STEER STANDS THAT NO DEVICE HOLDS (exact-rules l.195, I6: "always clear stale input"; src/app/
     // steer-rest.ts): each device above tells its steer only while it is the one used last, so a Move key lifted
     // after a mouse's press was told to no one and the knight rode on. Where every device is at rest and a
     // steer of the page still stands, or the core waits for a rest after Controller lost (row O3221), the rest
     // is told here.
     if (steerRest.owed(held, core.steerWaits())) steerTo(0, 0);
-    tellFace();
+    // What this head found, for the next (`mouseKept`): written at a first telling alone, behind the rest owed.
+    if (fresh) mouseKept = core.steerWaits() && liveHead() && mouseLeads && !mouseHolds() && !keysMove && !leanMoves && noThumb;
+    tellFace(fresh);
   }
 
   /**
@@ -2042,7 +2411,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!browsers && (steers || i !== null)) e.preventDefault();
     steerFromKeys();
   });
-  const onKeyUp = caught((e: KeyboardEvent): void => { keys.release(e.code); steerFromKeys(); liftOf(e.code); });
+  const onKeyUp = caught((e: KeyboardEvent): void => { keys.release(e.code); restAtLift(); steerFromKeys(); liftOf(e.code); });
   /** The browser's paste on the page: its words go to the box of Import Save while it takes them (src/app/code-hand.ts; GAME-PLAN-settings.md l.69, "Opens paste box"). */
   const onPaste = caught((e: ClipboardEvent): void => {
     if (!core.pressed()) return;
@@ -2112,6 +2481,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     return overlay !== null && overlay.kind === 'hand' && overlay.banishAsk !== null;
   };
   const onPointerDown = caught((e: PointerEvent): void => {
+    turnSeen();
     soundDoor.tap();
     // A touch that lands silences the pointer (kit/addenda/065, rule 4). PICK (the rule says "Where a touch
     // lands in a ride"; a landing the deaf moment drops below has landed too): told before that drop. To undo:
@@ -2119,6 +2489,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (e.pointerType !== 'mouse') touchLanded = true;
     // A finger says where it landed: a landing in the stick's zone is dropped for a short time after a Pause the player did not ask for has opened (src/app/deaf-moment.ts, O1365).
     if (!core.pressed(e.pointerType === 'mouse' ? undefined : toCanvas(e))) return;
+    // A FINGER'S PRESS IS NO PRESS OF THE MOUSE (row O4513; game-plan/SCREENS-run.md l.889: "a mouse press turns
+    // it back"). The device turns to the pointer at any press, and a mouse left pointing, or held down, behind
+    // the keys or a controller steered from a finger's landing with nothing done by it. Where a finger turns
+    // the device from the keys or a controller the mouse stays as it was behind them, steering nothing, until
+    // it is pressed itself. A finger that lands while the mouse is the device takes nothing from it.
+    if (e.pointerType === 'mouse') fingerLed = false;
+    else if (lastDevice !== 'pointer') fingerLed = true;
     lastDevice = 'pointer';
     // PICK (game-plan/SCREENS-run.md l.889, "pressing a movement key turns it to the caps and a mouse press turns
     // it back", said of the mouse that steers): a pointer pressed in a window of touch is the touch; in a window
@@ -2128,7 +2505,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const p = toCanvas(e);
     const byMouse = e.pointerType === 'mouse';
     fingerLast = !byMouse;
-    if (byMouse) { mouse.at = p; mouse.out = false; }
+    if (byMouse) pointMouse(p, e);
     // A press of the mouse that steers is the ride's device from the press on (the press of Ride itself, on the route by the mouse alone).
     if (byMouse && mouseSteers()) core.setRideDevice(mouseHolds() ? 'mouse_hold' : 'mouse_point');
     // THE WAY BACK OF THE WAIT, by a finger or the mouse (src/ui/press-taken.ts `TAKEN_BACK`): the arrow laid
@@ -2145,6 +2522,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // own way below, is used up there (LR358) and is no start of a steer or of a stick. The bar of a list dragged
     // by the mouse stays the bar's.
     const hit = on ?? (bar ? null : skipAnywhere());
+    if ((hit === null || (hit.id !== LOST_RESUME && hit.id !== BACK)) && (!byMouse || e.button === MOUSE_LEFT)
+        && core.ui().controllerLost === true && !core.halted() && core.refused() === null && core.formRefused() === null
+        && !core.asking() && core.screen().id === 'controller_lost' && core.act(LOST_RESUME) !== 'none') { e.preventDefault(); return; }
+    // A landing on a control while the bar stands presses nothing, and nothing of it waits for its lift (`barStands`).
+    if (hit !== null && barStands()) { e.preventDefault(); return; }
     // Where along the control the press landed, none to all: a slider is set there ("tap its groove", GAME-PLAN-settings.md l.297).
     // A slider is read along its knob's travel, as a drag of it is (src/app/inputs/lists.ts `alongOf`; floor reader 7's fault 50, row O3159).
     const grooveAt = on !== null && composed !== null ? sliderOf(composed.items, on) : null;
@@ -2160,7 +2542,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // and the controller press as they did: their detail is the focus's (rule 4: "Computer: when a card has focus").
     // A dimmed tool takes the rest too, for its reason (rule 5); its tap acts on nothing, as it did.
     const under = byMouse || bar ? null : hit ?? controlAt(p, true);
-    if (under !== null && core.handRest({ id: under.id, name: under.name })) {
+    if (under !== null && !barStands() && core.handRest({ id: under.id, name: under.name })) {
       taps.begin({ pointer: e.pointerId, id: under.id, screen: screenKey(), x: p.x, y: p.y, along });
       rest = e.pointerId;
       restAt = restLanded(e.timeStamp);
@@ -2174,7 +2556,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // PICK (the ruling names the finger): the mouse, the keys and the controller answer the prompt at the press
     // as they did (game-plan/SCREENS-run.md l.1050: "Mouse click, touch tap, keyboard ... or controller `A`").
     // A finger on the box of Import Save answers at its lift too: the browser gives the clipboard to a lift, not to a landing (src/app/code-hand.ts `asksAtLift`, a PICK with its undo there).
-    if (!byMouse && hit !== null && (prompted() || asksAtLift(core, hit.id))) {
+    if (!byMouse && hit !== null && core.screen().id !== 'controller_lost' && (prompted() || asksAtLift(core, hit.id))) {
       taps.begin({ pointer: e.pointerId, id: hit.id, screen: screenKey(), x: p.x, y: p.y, along });
       answer = e.pointerId;
       e.preventDefault();
@@ -2306,7 +2688,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     core.restOn(on, 'mouse');
   }
   const onPointerMove = caught((e: PointerEvent): void => {
-    if (e.pointerType === 'mouse') { mouse.at = toCanvas(e); mouse.out = false; fingerLast = false; tellMouseRest(); }
+    turnSeen();
+    if (e.pointerType === 'mouse') { pointMouse(toCanvas(e), e); fingerLast = false; tellMouseRest(); }
     if (rest === e.pointerId) {
       // PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, names the rest and the lift, and no finger
       // that slides): a finger that leaves its landing, by the stick's dead zone as a tap in a list is told,
@@ -2368,7 +2751,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     e.preventDefault();
   });
   const onPointerUp = caught((e: PointerEvent): void => {
+    turnSeen();
     if (e.pointerType === 'mouse' && (e.type === 'pointercancel' || e.button === MOUSE_LEFT)) mouse.held = false;
+    if (e.pointerType === 'mouse' && e.pointerId === dismissPointer) {
+      dismissPointer = null;
+      // I5, O4519. A release can arrive without its final move. Its position is still
+      // part of the warning press, not a new combat point. Leave Point and Hold alone.
+      if (e.type === 'pointerup' && !mouseSteers()) {
+        const at = toCanvas(e);
+        if (Number.isFinite(at.x) && Number.isFinite(at.y)) {
+          mouse.at = at; dismissAt = at;
+        }
+      }
+    }
     if (pick !== null && pick.pointer === e.pointerId) {
       // The mouse released: the card pressed is chosen where the release lies on it, on the screen that stood
       // then; released elsewhere, or taken away by the browser (pointercancel), it chooses nothing.
@@ -2436,8 +2831,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     answer = null;
     if (rest !== null) { rest = null; core.handLift(); }
     mouse.held = false;
+    mouseKept = false;
     plinth.letGo();
-    steerTo(0, 0);
+    // THE LETTING GO IS NO REST FOR A CORE THAT WAITS (rows O3221, O4509; exact-rules l.193, I5; l.195, I6). What
+    // no lift will come for is let go above, and the core's steer is at rest from the putting away of
+    // Controller lost and takes nothing but a rest. Told here outright, the rest ended that wait at a blur or a
+    // hidden page, and a stick still leaning, or a mouse still pointing, steered behind it without ever having
+    // rested. So while the core waits nothing is told here: the wait ends where every steering device is at
+    // rest, at a head (`steerAll`), a key's lift (`restAtLift`) or a thumb's rest (`restOfThumbs`). Outside
+    // the wait the rest is told as it was.
+    if (!core.steerWaits()) steerTo(0, 0);
   };
   /**
    * The window lost the focus while the page is still seen: the held input goes, and the rules are told a
@@ -2459,8 +2862,27 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const onHide = caught((): void => { soundDoor.hidden(document.hidden); if (document.hidden) letGo(); });
   let stopWatch: (() => void) | null = null;
   let stopDoors: (() => void) | null = null;
-  const onResize = caught((): void => { if (followsPage) { core.setWindow(realWindow()); fit(); } });
-  const onPadGone = caught((): void => { /* seen at the next step by pollPad */ });
+  const onResize = caught((): void => { turnSeen(); if (followsPage) { core.setWindow(realWindow()); fit(); } });
+  /**
+   * THE BROWSER TELLS THAT A CONTROLLER WENT (row O4515; row O4510; exact-rules l.193, I5). Where it is the one
+   * read last (a controller is read; the event's is connected no more, at the same place of the list, under the
+   * same word), the going is remembered for the next reading alone, which is then one with no controller
+   * (`pollPad`): one of its like that stands at its place by then is another controller, taken up after it.
+   * Another place is another controller, also under the same word. An event that carries no controller, or one
+   * still connected, is nothing; so is every event while no controller is read. Told twice before one reading it
+   * is one going. Nothing is read from a device and nothing is told here: no reading of the list, no word to the
+   * core, no device turned.
+   * PICK (I5 asks that no steer be taken from a controller that was not read at rest; no line says which going
+   * an event is of): a going told LATE, after a reading that had found the controller gone and after its like
+   * was taken up and used, is taken for the like's going, and the ride stops once more. A stop too many is
+   * chosen over a going missed. No list of goings is kept: one event that never came would then swallow a true
+   * one. To undo: the body emptied, as it stood.
+   */
+  const onPadGone = caught((e: Event): void => {
+    const gone = (e as Partial<GamepadEvent>).gamepad;
+    if (gone == null) return;
+    if (gone.connected === false && padThere && padId !== undefined && gone.index === padSlot && gone.id === padId) padGoneHeard = true;
+  });
 
   function loop(t: number): void {
     if (dead) return;
@@ -2488,8 +2910,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (pace.draws(t, capOf(core.store.setting('frame_cap')))) onePicture(clock, t, core.state() !== null && !world.entering() && !world.renewing() && !formsOwed && !core.holding(), {
         // The controller is read once per step; the accumulator says how many steps this picture runs.
         // (The finger's rest on the open hand is told by the clock before the steps: `core.handRested`.)
-        step: (frameS) => { clocked = true; steerAll(); tellHandFocus(); tellRest(t); return core.frame(frameS); },
-        idle: () => { clocked = false; thumbWire.read(); pollPad(); },
+        // The ground the head's telling was made on (ahead of it and behind it) and the count of the window's
+        // layings it saw are kept, and the picture's steps run inside the frame of the telling owed behind a
+        // hand (row O4495; src/app/steer-rest.ts `FirstLiveStep`; `core.onStep` above).
+        step: (frameS) => { clocked = true; const before = ground(); steerAll(); firstLive.head(ground(), core.turnsLaid(), before); tellHandFocus(); tellRest(t); return firstLive.frame(() => core.frame(frameS)); },
+        idle: () => { clocked = false; mouseKept = false; turnSeen(); thumbWire.read(); pollPad(); },
         // A picture has passed: where the door's answer to a level brought to its ride has come, its hold ends with this one.
         paint: (alpha) => { paint(alpha); painted += 1; world.pictured(); },
         wait: () => { if (stage) finish(stage); },
@@ -2657,7 +3082,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       painter.root.visible = true;
       if (stage) finish(stage);
     },
-    setWindow(ask) { followsPage = false; core.setWindow(askedWindow(ask)); fit(); },
+    setWindow(ask) { turnSeen(); followsPage = false; core.setWindow(askedWindow(ask)); fit(); },
     setTextSize(pct) { core.setTextSize(pct); },
     graphicsQualities: () => choicesOf('graphics_quality'),
     setGraphicsQuality(word) { core.store.setGraphicsQuality(word); },

@@ -39,6 +39,8 @@ export class ThumbWire {
   private readonly down = new Set<number>();
   /** A low touch landed since the last reading while no thumb rode: its rest is told, once. */
   private landedLow = false;
+  /** O4498: the count of the core's layings that asked the Pause, as it was told last (`turned`). */
+  private turns = 0;
 
   constructor(private readonly thumbs: Thumbs, private readonly page: ThumbPage) {}
 
@@ -82,5 +84,24 @@ export class ThumbWire {
     for (const id of this.down) this.thumbs.lifts(id);
     this.down.clear();
     this.landedLow = false;
+  }
+
+  /**
+   * O4498: THE WINDOW WAS LAID ANEW BY A CHANGE THAT ASKS THE PAUSE. Told the core's count of such layings
+   * (src/app/core.ts `Core.turnsLaid`): where it has moved since it was told last, every touch that is down
+   * and the finger that waits for the ride are AT AN END, once, as if lifted: they were made on the layout that
+   * is no more. The rest is told where a thumb rode, as its lift tells it. A touch that is still down then
+   * moves nothing and its lift is nothing; a touch that lands afterwards is a fresh one. Keys, the mouse and
+   * the controller are not this wire's and are not moved. It answers whether the count had moved, so that the
+   * page lets go what it holds of a press in the making.
+   */
+  turned(count: number): boolean {
+    if (count === this.turns) return false;
+    this.turns = count;
+    const rode = this.thumbs.rides() !== null;
+    this.letGo();
+    this.thumbs.stick.lifted();
+    if (rode) this.page.rest();
+    return true;
   }
 }

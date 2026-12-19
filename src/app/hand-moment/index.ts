@@ -158,6 +158,7 @@ const PAUSE_PRESSES: readonly string[] = ['pause', 'resume'];
 const OUT_OF_SIGHT: readonly string[] = ['background', 'focusLost'];
 const ofHand = (body: InputBody): boolean => HAND_BODIES.includes(body.type);
 const ofStick = (body: InputBody): boolean => STICK_BODIES.includes(body.type);
+const isFreeze = (body: InputBody): boolean => body.type === 'freeze';
 
 function stepsOf(seconds: number, what: string): number {
   if (!Number.isFinite(seconds) || seconds < 0) throw new Error(`The Level Up moment's length ${what} is no length: ${seconds}`);
@@ -297,9 +298,16 @@ function pressed<C>(p: Player<C>, hand: SeenHand<C>, told: Told<C>, steps: Steps
         // The choice (rule 12; the ONE MAIL, line 3): the rules are held BEFORE the pick, since a step of the
         // rules takes its inputs and then runs a world tick in the same call where the gate is open.
         const heard = told.stored ? rest : rest.filter((b) => !ofHand(b) && !PAUSE_PRESSES.includes(b.type));
+        // O4499: A FREEZE TOLD ON THE STEP OF THE PRESS GOES THROUGH AT ONCE, told before the press or behind
+        // it, as the freeze goes through on every later step of the choice (`asked`, below). Kept for the
+        // close it would reach the rules behind its own thaw and leave the ride frozen for good; ahead of the
+        // pick there it would have the pick refused. The hand is still open in the rules, so their step moves
+        // nothing of the field; the count then stands under the freeze. A stored ride is not moved.
+        const frozen = told.stored ? [] : [...out, ...heard].filter(isFreeze);
+        const keeps = (bodies: readonly InputBody[]): InputBody[] => (told.stored ? [...bodies] : bodies.filter((b) => !isFreeze(b)));
         return {
-          player: { part: 'choice', hand: { handNo: hand.handNo, op: hand.op }, count: 0, since, cards: hand.cards, cause: made, kept: [...out, body, ...heard] },
-          hold: true, send: [], open,
+          player: { part: 'choice', hand: { handNo: hand.handNo, op: hand.op }, count: 0, since, cards: hand.cards, cause: made, kept: [...keeps(out), body, ...keeps(heard)] },
+          hold: frozen.length === 0, send: frozen, open,
         };
       }
       out.push(body);
@@ -310,6 +318,20 @@ function pressed<C>(p: Player<C>, hand: SeenHand<C>, told: Told<C>, steps: Steps
     if (hand.banishAsk !== null && body.type === 'confirm') cause = { by: 'confirm', chosen: hand.banishAsk };
   }
   return { player: rested(hand, cause, since), hold: false, send: out, open };
+}
+
+/**
+ * O4498: THE WINDOW WAS LAID ANEW BY A CHANGE THAT ASKS THE PAUSE (src/app/core.ts `applyWindow`; the rule is
+ * src/ui/window-rule.ts `changeAsksPause`). A press the choice keeps was made on the layout that is no more:
+ * IT IS AT AN END, by what it is and whenever it was made: it is sent to the rules never, and no fall is
+ * played for it. The hand stands at its rest with the same cards and the same count since its first step, and
+ * takes a fresh press as a hand at its rest does. What the choice kept that is no press of the hand stays
+ * kept, in its order (`asked`, the stop). A hand in any other part is the same: a pick the rules took stands.
+ * The core calls this on a live ride alone: nothing of a stored ride is dropped.
+ */
+export function turned<C>(player: Player<C>): Player<C> {
+  if (player.part !== 'choice') return player;
+  return { ...player, part: 'rest', count: 0, cause: null, kept: player.kept.filter((body) => !ofHand(body)) };
 }
 
 /**
@@ -326,7 +348,22 @@ export function asked<C>(player: Player<C>, told: Told<C>, data: MomentData): An
   // Pause, a lost controller or the freeze stands: the count stands and the rules are not held (rule 9). No
   // press of the hand is heard; a kept press of a choice stays kept.
   if (seen.stopped) {
-    if (p.part === 'choice') return { player: p, hold: false, send: heard, open: false };
+    if (p.part === 'choice') {
+      // O4496 (Dec 18, 2026): A WORD OF A STICK HEARD UNDER THE STOP OVERTAKES NO
+      // OLDER ONE. What a stick told before the stop is kept for the closing step; what it tells under the
+      // stop goes at once. So the kept words of the sticks go first, in their order, on this same step, and
+      // only what is no stick stays kept, the pick with it: no old word of a stick is sent again at the close.
+      // A stored ride is not moved; where no word of a stick is heard, or none is kept, the player is the same.
+      const old = told.stored || !heard.some(ofStick) ? [] : p.kept.filter(ofStick);
+      if (old.length === 0) return { player: p, hold: false, send: heard, open: false };
+      return { player: { ...p, kept: p.kept.filter((body) => !ofStick(body)) }, hold: false, send: [...old, ...heard], open: false };
+    }
+    // O4498: THE WORDS A CHOICE KEPT OUTLIVE ITS ENDED PRESS (`turned`) and wait as they waited in the choice
+    // (O4496, above): under the stop they go first, in their order, on the step that hears a word of a stick;
+    // else on the first step that is not stopped (`pressed`). A hand at rest keeps no word but behind `turned`.
+    if (p.part === 'rest' && p.kept.length > 0 && !told.stored && !heard.some(ofStick)) {
+      return { player: { ...rested(hand, null, p.since), kept: p.kept }, hold: false, send: heard, open: false };
+    }
     const stands = p.part === 'rest' ? rested(hand, null, p.since) : { ...p, kept: [] };
     return { player: stands, hold: false, send: [...p.kept, ...heard], open: false };
   }

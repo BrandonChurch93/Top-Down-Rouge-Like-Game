@@ -60,6 +60,15 @@ export class PointerVoice {
   }
 
   /**
+   * I5, O4519. A slide of the press that dismissed Controller lost belongs to that press.
+   * Count the next move of a silent mouse from here. Do not wake it, silence an active
+   * mouse, forget its reach, or take the place of the first step back on the field.
+   */
+  uncounted(at: { x: number; y: number }): void {
+    if (!this.awake) this.from = at;
+  }
+
+  /**
    * The place in the window that tells at this step; null while it is silent or the field is not live.
    * PICK (rule 3, "has moved further across the window"; cm298, "counted from the place where the pointer
    * lay"): the straight distance from that place, not the length of the path. To undo: sum the moves.
@@ -113,5 +122,40 @@ export class PointerVoice {
     const reach = { x: pointer.x - mount.x, y: pointer.y - mount.y };
     if (Math.hypot(reach.x, reach.y) > deadL) this.told = reach;
     return this.told;
+  }
+
+  /**
+   * THE REACH AN AWAKE POINTER STANDS AT, ASKED AND NOT KEPT (row O4496; the lead's cm1013 and cm1019 of Dec
+   * 18, 2026: "Only an already awake pointer still entitled to speak may use the latest position in the
+   * choice"; "don't teach the dead-zone memory an uncommitted excursion under a menu"). For the page while the
+   * cards of a taken hand fall, behind `step` of the same picture (a touch or a controller of that picture has
+   * silenced it already): none unless it is awake and a place is known; its own reach while it lies beyond
+   * the dead zone of the knight, else the last one told on the field (rule 5). It WRITES NO FIELD: it wakes
+   * nothing, counts no move, keeps no reach, and `aim` answers after it as it did before it.
+   */
+  stands(pointer: { x: number; y: number } | null, mount: { x: number; y: number }, deadL: number): { x: number; y: number } | null {
+    if (!this.awake || pointer === null) return null;
+    const reach = { x: pointer.x - mount.x, y: pointer.y - mount.y };
+    if (Math.hypot(reach.x, reach.y) > deadL) return reach;
+    return this.told === null ? null : { x: this.told.x, y: this.told.y };
+  }
+
+  /**
+   * A STEP OF THE WORLD WENT BY A REACH `stands` ANSWERED (rows O4502, O4495, O4496; rule 5: "the last
+   * direction told holds"). `stands` keeps nothing, so a reach asked while the cards fell, or behind the step
+   * that closed a hand or a chest, and then RIDDEN was forgotten: a pointer that lay within the dead zone at
+   * the next step told the reach of before the screen, and the side went back to it. The page says here, behind
+   * a step of the world whose rules hold the very side and bearing it told of that reach, and before it tells
+   * anything else (src/app/game.ts `tellingUsed`; src/app/steer-rest.ts `RiddenTelling`): the reach is then
+   * the last one told in this ride. The page keeps a reach nowhere else: on the field too it asks `stands`
+   * and says here what a step used. A reach no step of the world took is never said here: an excursion under
+   * a screen, or on the field in a picture that runs no step, teaches the memory nothing.
+   * It writes the kept reach ALONE, and only for a pointer that is awake: it wakes nothing, counts no move,
+   * silences nothing, and `step` answers after it as it did before it. A touch or a controller silences
+   * behind it as before and forgets no reach (rule 4).
+   */
+  spent(reach: { x: number; y: number }): void {
+    if (!this.awake) return;
+    this.told = { x: reach.x, y: reach.y };
   }
 }
