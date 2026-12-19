@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 19, 2026, 11:28 AM MT, status 457 on Astra. Phase 2. MEASURED on private game records: in Face a new right cut began during leftward travel. In simulated touch, after steering left with aim up-right, he stopped when the left stick centered and began a new cut down-right. Both contacts were down. No public change. No decision needed. About 36 percent, Jan 13, 2027 working estimate only.
+
 - Dec 19, 2026, 10:46 AM MT, status 456 on Astra. Phase 2. MEASURED in two private stills: steer left and cut right, then steer left and cut left with the other stick gone. STATED the second cut began after the aiming thumb lifted. Simulated touch, not a clean browser pass or a physical phone test. No change to public play or decision needed. About 36 percent, Jan 13, 2027 working estimate only.
 
 - Dec 19, 2026, 10:12 AM MT, status 455 on Astra. Phase 2. MEASURED Z stills: a left Greatsword arc before Pause and a right one after Resume on PC. On emulated touch, left stick left, right stick right, knight and marker right while the earlier cut is on the left. Not a new strike. STATED 1318 ordinary checks across 140 additional T files. No public change. No decision. About 36 percent, Jan 13, 2027 working estimate only.
@@ -1263,9 +1265,16 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 514 - Steer Left and Swing Right - 852x393.jpg. 00:01, sticks opposed. The knight, marker and sword arc point right. 83063 B SHA256 6cbd05de1e6af9bb207b0bcfbc68ad482242e9b47831a48a9403c67c9e0b021e.
 - Dusk Knight - Screenshot 515 - Next Swing After the Right Thumb Lifts - 852x393.jpg. 00:02, left stick still pulled left, knight, marker and arc left. 83450 B SHA256 11b015c825a03cc272bc76ecc86cb5e516fc6a4719f6fda2581f10438779fbc1. Both inspected and attached. Z private touch emulation, 100/100 and no kills in both. Public game address instead of a clip.
 
-Next screenshot number: 516.
+- Dusk Knight - Screenshot 516 - Steering Left and Aiming Up-Right - 852x393.jpg. 00:05, flash on knight. 83739 B SHA256 bd63b6e8f251a23f6049378b87eda85c1e6245fb6e31c5fe9eef39364e70a8eb.
+- Dusk Knight - Screenshot 517 - Swinging Down-Right at Rest - 852x393.jpg. 00:06, left centered. 84697 B SHA256 3c27e072178e0acad91e1a8158c2b396c35c955c0257a3a0f0dee7a584c89409.
+- Dusk Knight - Screenshot 518 - Controller Lost While Facing Right - 1024x576.jpg. 00:06, 8 kills. 132509 B SHA256 ba9f1bad7af7fc686788fe9488bd6076d1586f5a40de11504fb9d05e37622824.
+- Dusk Knight - Screenshot 519 - Swinging Left After Resume - 1024x576.jpg. 00:06, 9 kills. 135072 B SHA256 544902b7ad6c950c3d3d7dcb881f44ed4bc2024901c2a8caa58f65b77afa5242. All Z private, inspected, attached, hashes matched again. Hosted game instead of clip.
+
+Next screenshot number: 520.
 
 ## Clock
+
+Dec 19, 2026, status 457. MEASURED 456 marked 10:51:11 AM MT. Wake 11:16:33, tick 11:27, Phase 2 build 269.21 h. Quality not started, game 0 used/18 h left, film 0/18 h. Score and lowest UNKNOWN. No film renders, music or ElevenLabs calls or credits.
 
 Dec 19, 2026, status 456. MEASURED 455 marked 10:24:14 AM MT. Tick 10:45:39, Phase 2 build 268.93 h. Quality not started. Game and film each 0 h used, 18 h left. No score or lowest unit. No film renders, music or ElevenLabs calls or credits. CLOCK records delivery separately.
 
@@ -2526,6 +2535,8 @@ Checkpoint at status 375, Dec 17, 2026. No change to game settings, balance or r
 
 - Dec 19, 2026, status 451. Keep the actual screen and its totals behind the warning, not sample numbers. Dismissing the warning must not click through. A list should stay in place while dim and on return; a real tab change still resets it. Keep UI binding apart from list ownership. No new reference, override or Planner pick.
 
+- Dec 19, 2026, status 457. Keep two painted sides facing the aim while it is held, open for play review. Centering is not lifting. An awake mouse may move under Controller Lost and tell on Escape. Different test: a click to dismiss, drag, up and echo keep the old aim until a distinct fresh move. MEASURED controller-lost-free-mouse.test.ts:265-282,297-309 and pointer-voice.test.ts:118-135,199-216. No new reference, override or Planner pick.
+
 - Dec 19, 2026, status 456. Two separate Greatsword wind-ups decide this case, not the horse turning inside one attack. Keep the two painted sides, directional aim and movement separate. Keep the pictures and input trace as observations but not the monitor as a pass. No new reference, override or Planner pick.
 
 - Dec 19, 2026, status 455. Keep the two painted sides facing the aim where it has a side. The Greatsword keeps the direction set at its wind-up; judge the next swing separately. Do not count the attempted lift until an up event arrives. Keep a partial browser observation apart from a clean run. No new reference, override or Planner pick.
@@ -2637,6 +2648,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 19, 2026, status 457. Need a sustained single contact after steering lifts, a distinct one-pixel bearing after a spent click, the Point to ride lesson itself and real device feel. O4492 separate. Earlier Standard D2 and Sapper D3 timeouts not passes. No main landing under 052 before whole checks. Play review 1 open, nonblocking.
 
 Dec 19, 2026, status 456. Still need a clean browser finish, Hold click On, Point to ride and a one CSS pixel change after controller loss. Device feel UNKNOWN. O4492 separate. On T two large body checks stopped before the runner. Earlier Standard D2 and Sapper D3 timeouts are not passes. No landing under 052 until whole checks. Play review 1 open, nonblocking.
 
@@ -4588,6 +4601,8 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 19, 2026, status 457. MEASURED T 4153 + 7 = 4160 of 4249 test files assigned, NOT passed. 89 outside, names LF SHA256 727db392c10fa8737d4703142281d75c1e759147ab29f3766e7332ac97bcc34e. Brass covered 4 and 142 already assigned but never launched. STATED Brass 94+33 ordinary, Bronze 93+22+77+17+21+7+16 ordinary. Nine files, 380 ordinary, none marked, skipped or unexpected. Not a whole-suite verdict. Separate WebP round trip before seven; at build-words:283 four sampled Python children support more than probe only, not a branch trace.
+
 Dec 19, 2026, status 456. MEASURED T 4094 + 10 Copper + 7 Gilt + 22 Tin + 9 Pewter + 11 Cobalt = 4153 of 4249 test files assigned, NOT passed. The 96 outside that list in original order have LF SHA256 9f07d51506743f087e8e638afe97d6c55bc0617466d8c41b565b0ddf70272658. Gilt 4 and 142 inside that list did NOT run. Narrow their file inputs, keep every necessary picture and the same RAM checks. Keep the lead floors 855/585/1790 MiB. No further Z transfers.
 
 Dec 19, 2026, status 455. MEASURED T 3998 + 96 more names = 4094 of 4249 assigned, NOT passed. R replaced by S and W, Y stopped before tests and replaced by Ash; no double count. Outside 155, LF names SHA256 c869b0784507bd5424fb7f9b098813ec05abadc45a880112a69e58b69d7cc571. Earlier timeouts not passes. Hooves stopped before C: row 71 references plinth-hooves comparison JPEG. Reissued ten unrun names with that one input 7d2d97b9, 897494 B. Preserve lead floors 855/585/1790 MiB. No more Z transfers.
@@ -5094,6 +5109,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 19, 2026, 11:27 AM MT, status 457. MEASURED 10 helpers running then, lead excluded, Astra. Earlier cm5931-34 Loom Hold, Refit, Point and Travel, cm5940 Pair; count only the four returned game records here. Brass cm5935-36 Flare/Summit; Bronze cm5959-65 Items/Build/Pictures/Repeat/Layout/Baked/WebP. All nine T reports in. cm5966-68 source and contact review. cm5969-77 read-only profiles, not new test credit. cm5978-82 receipt checks. cm5945 brass_ledger_integrator progress only until 12:41 PM MT. Wake active.
+
 Dec 19, 2026, 10:45 AM MT, status 456. MEASURED 11 helpers running then, lead excluded, isolated Astra Cobalt cm5904-14 to 12:08:48 PM MT (85 min from 10:43:48). Phase, window, icons, first, sums, badge, paint, struck, lands, take, crops. Each one T file. cm5915 allowed only stock offline status and rev-parse from the picture record. All reported back by 10:46. Earlier cm5808-11 Copper, 5829-35 Gilt, 5845-58 Tin, 5859-67 Pewter. cm5869-5903 reporting. Z cm5844 loom_site_builder reported; cm5916-17 recaps only. cm5868 rivet_ledger_integrator prepared on progress branch only to 12:05. Wake active.
 
 Dec 19, 2026, 10:12:34 AM MT. MEASURED 1 helper running excluding lead, cm5769 resole_shoe_tester, to 11:35:49. Others finished or held while the next dependencies are checked. cm5581-90 linen, 5611-14 weave, 5719-31 ash, 5756-68 static review of 155. cm5771-5804 reporting only. Isolated Astra. cm5652 loom_ledger_integrator progress only to 11:08. Wake active.
@@ -5346,6 +5363,8 @@ none
 none
 
 ## Push log
+
+- Dec 19, 2026, status 457. MEASURED all 2851 remote heads matched at 11:26 AM MT. Last agent/lead-progress-368 13b1b2c5b9929242d2f6e12419484f66656f3c25. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba. T trial/aim-452 4f6739183939f78cc02ddf319bb9fe40f3bb8231. Z agent/test-legend-453 0ca1c49b05c2aabd92bd2189cf8fd8dba6a6eeee differs by tests/app/legend-pair-roads.test.ts only. CLOCK unstaged. Hosted d323d3f2 unchanged.
 
 - Dec 19, 2026, status 456. MEASURED all 2851 remote heads matched at 10:46 AM MT. Last agent/lead-progress-368 585d2d3181df9b64ab156f703cc2d2a24faf43f3. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba. T trial/aim-452 4f6739183939f78cc02ddf319bb9fe40f3bb8231. Z agent/test-legend-453 0ca1c49b05c2aabd92bd2189cf8fd8dba6a6eeee adds only a test change to T. CLOCK unstaged. Hosted d323d3f2 unchanged.
 
@@ -5653,6 +5672,10 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 19, 2026, status 457. STATED four Z Chromium 159 runs with four quiet readings and clean post seals. MEASURED on received records, no exact JPEG step, hit or hardware inference. Pair steer left 310, center 336, stopped by 342, lower right 349, cut 7 start 397 live sample 407. Both up 431, left by 435 and cut 8 left 463. Refit mouse right 334, moved left under loss 361. Escape returned HUD 361 right, first advanced sample 367 left with replay change 361. New left cut 397 before one pixel left at 424. No new delta through 491.
+- MEASURED PC: Face hover right 140, A left 190, fresh cut 199 pointed right with velocity x -4 at 200. A up 288. After Pause, Steer Hold Off, hover right to x 1.633 by sim 427 (replay steer 1416). Hold On separate: unpressed x -4.826 through 221, then down moved right to x 0.300 at 300, release sent stop.
+- MEASURED st457/tally.cjs matched 52 reported digests to 66 distinct paths since Copper, receipt table SHA256 102fa60d9a32bc403be5cdb2f000623484ba815b71f9c8fab416251cca788044. STATED 1582 ordinary, two marked and 50 stock skips in those reports. Separate audits found assets, browsers and fixture needs for further checks; do not induce skips. Flare disclosed reading two own T inventory listings outside the source folder during desk review; no execution authority from it.
 
 - Dec 19, 2026, status 456. STATED Z cm5844 in Chromium 159, 852 by 393 DPR 1. Touch 11 steered left, 22 aimed right. Tick 48 velocity -4, aim (1,0). New tell 67-74, active right 75-83. Up 22 alone at 7574.6 ms; 11 still dragging left, aim null by 115. New tell 133-140, active left 141-149. Up 11 stopped steering. No pause. Image brackets 81-95 and 145-162 cross the ends of the cuts. Exact capture ticks and hits UNKNOWN. Z unchanged, 489/489 response bodies matched. Live command exit 0 in 15.948 s, 12 owned identities drained. Monitor STOP at 429.885 s: quiet 0, new process IDs not attributed. Not a clean run.
 - MEASURED matched 43 reported D1 proof digests to assignments, 57 distinct T paths in order Copper/Gilt except 4 and 142/Tin/Pewter/Cobalt. LF SHA256 73b39e3451c11e8108519b2b6213fd91e6a1f83e12ed53d27f5f3e800d7c3508. STATED 109, 340, 453, 120 and 180 ordinary = 1202. Separately two marked World Map cases in 262 (O2803); 27 skips at 10 for packs absent in LA2, LA3 and LA6 and 23 at 163 for body conditions. No todo or unexpected failures reported. No whole suite verdict, art approval or public release.
