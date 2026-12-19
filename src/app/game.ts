@@ -1816,7 +1816,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         middle: stick.middle(), finger: stick.finger(), rest: stickRest(core.window(), core.layout()), reachPx: stick.reach(), pxPerPt,
       }),
       // The ring and the knob under the aim thumb, in the stick's look and size, drawn over it (src/app/stick-look.ts `aimDrawn`).
-      ...aimDrawn({ riding, middle: aimRingAt, finger: thumbs.aimFinger(), reachPx: stick.reach(), pxPerPt }),
+      ...aimDrawn({ riding, middle: aimRingAt, finger: thumbs.aimFinger(), reachPx: stick.reach(), pxPerPt }, win),
     ];
   }
   /** What the Graphics holds, and the same as a word: it is drawn anew only when the stick moved. */

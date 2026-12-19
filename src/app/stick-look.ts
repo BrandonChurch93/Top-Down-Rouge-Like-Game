@@ -161,13 +161,43 @@ export interface AimNow {
  * the stick: nothing is drawn while the ride takes no steering (`stickDrawn`, its pick); the knob's middle is
  * where the thumb is and never farther from the ring's middle than the reach (`stickCircles`, pick (c)), so
  * back inside the dead zone the knob rests in the middle while the last direction told holds (rule 5; the blade
- * shows the aim). The ring does not come after the thumb: the anchor holds (rule 2). To undo: this function.
+ * shows the aim). The ring does not come after the thumb: the anchor holds (rule 2).
+ * For paint only, a viewport may pull the knob back to the last point on that same segment where the whole
+ * disc fits. If none fits, keep the usual position. This changes neither the input nor the anchor and does
+ * not try to fit the ring. To undo: this function.
  * A WORKING LOOK (rule 7: "Brandon's to refuse"); the mark that tells the two controls apart is the marks
  * painter's to offer, and none is drawn here.
  */
-export function aimDrawn(now: AimNow): StickCircle[] {
+export function aimDrawn(now: AimNow, viewport?: { width: number; height: number }): StickCircle[] {
   if (!now.riding || now.middle === null) return [];
-  return stickCircles(now.middle, now.finger, now.reachPx, now.pxPerPt);
+  const circles = stickCircles(now.middle, now.finger, now.reachPx, now.pxPerPt);
+  if (!viewport || !now.finger) return circles;
+  const disc = circles.find(c => c.part === 'disc');
+  if (!disc) return circles;
+
+  // The disc includes the rim. Allow a few ulps so a tangent survives radius and position rounding.
+  const { width, height } = viewport;
+  const { r } = disc;
+  const eps = 8 * Number.EPSILON * Math.max(width, height, r);
+  const fits = (x: number, y: number) =>
+    x >= r - eps && x <= width - r + eps && y >= r - eps && y <= height - r + eps;
+  if (fits(disc.x, disc.y)) return circles;
+
+  // Last possible point on the already reach-limited segment, not separate clamps that turn the aim.
+  const { x, y } = now.middle;
+  const dx = disc.x - x, dy = disc.y - y;
+  const tx = dx === 0 ? 1 : ((dx < 0 ? r : width - r) - x) / dx;
+  const ty = dy === 0 ? 1 : ((dy < 0 ? r : height - r) - y) / dy;
+  const t = Math.max(0, Math.min(1, tx, ty));
+  const atX = x + t * dx, atY = y + t * dy;
+  // If the segment never enters the inset, keep the old pose rather than invent a bearing.
+  if (!fits(atX, atY)) return circles;
+  for (const c of circles) {
+    if (c.part !== 'disc' && c.part !== 'rim') continue;
+    c.x = atX;
+    c.y = atY;
+  }
+  return circles;
 }
 
 /**
