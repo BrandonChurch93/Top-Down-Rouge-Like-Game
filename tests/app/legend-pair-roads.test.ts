@@ -29,8 +29,9 @@
 //        (src/ui/binders/g2/banner-room.ts `LEGEND_CANCEL`). The app does not refuse it on the page that reads
 //        only, so by the rule the pair stands with the rest, and it takes its press: the prompt goes, the Pause
 //        stands, the ride's clock stands. The Pause itself carries the pair of RESUME as before.
-//   (2)  the controller-lost panel over the Pause and over each prompt, in every window (its files carry the
-//        caps in every family): the same.
+//   (2)  Controller lost over the Pause and each prompt, every window (LR370, LR498, I5): the real menu
+//        stays under the shade, not the example in the warning's file. The default touch menus have no
+//        legend. The warning alone takes the first press; the old page's banner stands on return.
 //   (3)  the road after the last lord's first Victory (tests/app/ending-road.test.ts, the same making): Mount
 //        won, the ending, the first viewing of the Credits, the World Map, each lost while it stands and taken
 //        back after. The rule above; which side of it a screen stands on is logged, not held.
@@ -43,15 +44,17 @@
 // on each of the three prompts the pair of the prompts' Cancel stands on the page that reads only, with the pair
 // of CONFIRM, and Cancel takes its press there; on the Pause the pair of RESUME is not drawn; (2) and (3) as above.
 // NOT HELD HERE: what the key Esc does on a prompt (tests/app/legend-pair-under-prompt.test.ts, floor reader 8's,
-// holds that the pair under a prompt names what it does); the controller-lost panel's own file over a prompt,
-// which lays the Pause's legend with RESUME still;
-// whether a page that reads only may ride that road on (the reducers', not this row's); the banner on those
-// screens; real keys; the built page. No number and no word of the game is typed here.
+// holds that the pair under a prompt names what it does); device switching; whether a page that reads only
+// may ride the ending road on (the reducers', not this row's); real keys; the built page.
 import '../ui/fit/limit-loop';
+import { isDeepStrictEqual } from 'node:util';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
+import { PAD, padCap } from '../../src/app/inputs/gamepad';
+import { Focus, takeIntent } from '../../src/app/inputs/intents';
+import { codeCap } from '../../src/app/inputs/keyboard';
 import { CLEAR } from '../../src/app/settle';
 import { lordSection } from '../../src/sim/boss/lords/numbers';
 import { levelId } from '../../src/sim/contract/data';
@@ -60,11 +63,15 @@ import { TO_MAP, WORLD_MAP } from '../../src/ui/binders/credits';
 import { LEGEND_CANCEL as CANCEL, ROOMED } from '../../src/ui/binders/g2/banner-room';
 import { CONTINUE as MOUNT_CONTINUE } from '../../src/ui/binders/mount_won';
 import { CONTINUE } from '../../src/ui/binders/results';
+import { OFFERS, SAYS } from '../../src/ui/binders/save_notices';
 import { LANDS } from '../../src/ui/binders/world_map';
-import { controlId, takesPress } from '../../src/ui/compose';
+import { bound } from '../../src/ui/bound';
+import { compose, controlId, takesPress } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
+import { formMoment } from '../../src/ui/flow';
+import { loadLayout } from '../../src/ui/layouts';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
-import { words } from '../../src/ui/words';
+import { nameOf, words } from '../../src/ui/words';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { composed, layoutFile, quietField, SEED, WINDOW_NAMES, windowOf } from './helpers';
 import { faultyDoor, lastingStore } from './save/kit';
@@ -87,6 +94,9 @@ const PROMPTS: Readonly<Record<string, readonly string[]>> = {
   end_run_confirm: ['run.pause.leave', 'run.pause.leave_end_btn'],
 };
 const LOST = 'controller_lost';
+const DISMISS = 'run.ctrl.lost_resume';
+const CONFIRM = 'menu.common.confirm';
+const SAVE_AND_LEAVE = 'run.pause.leave_save_btn';
 const MOUNT_WON = 'mount_won';
 const ENDING = ENDING_SCREENS[0]!;
 
@@ -165,12 +175,12 @@ async function takeBack(at: Two): Promise<void> {
  * as everywhere). NOT HELD there, and held x by x everywhere else: that nothing is moved into the place of a
  * pair left out.
  */
-function holdsRule(core: Core, before: Map<Pair, { word: number[]; cap: number[] }>, at: string): string[] {
+function holdsRule(core: Core, before: Map<Pair, { word: number[]; cap: number[] }>, at: string, file = carried(core)): string[] {
   const refused: string[] = [];
   const roomed = (ROOMED as readonly string[]).includes(core.screen().id) && core.banner() !== null;
   for (const [pair, was] of before) {
     const now = shows(core, pair);
-    const named = controlsOf(carried(core)).has(pair.key);
+    const named = controlsOf(file).has(pair.key);
     const shut = named && core.shut(pair.key);
     if (shut) refused.push(pair.key);
     const less = shut ? 1 : 0;
@@ -196,8 +206,8 @@ function all(core: Core): { named: Pair[]; rest: Pair[]; before: Map<Pair, { wor
   return { named, rest, before: new Map([...named, ...rest].map((pair) => [pair, shows(core, pair)])) };
 }
 
-/** Page A on the Pause of its first ride, a prompt opened over it, the controller lost over that where asked. */
-async function onPrompt(window: string, prompt: string, lost: boolean): Promise<Two> {
+/** Page A on the Pause of its first ride, a prompt opened over it where asked. */
+async function onPrompt(window: string, prompt: string): Promise<Two> {
   const at = await two(window);
   const { core } = at;
   expect(core.act(RIDE)).not.toBe('none');
@@ -209,32 +219,107 @@ async function onPrompt(window: string, prompt: string, lost: boolean): Promise<
   core.step();
   for (const press of PROMPTS[prompt]!) { expect(core.act(press), press).not.toBe('none'); core.step(); }
   expect(core.screen().id).toBe(prompt);
-  if (lost) { core.setControllerLost(true); core.step(); expect(core.screen().id).toBe(LOST); }
   return at;
+}
+
+/** The page holds the ride's forms; helpers.layoutFile reads a copy without warming that cache.
+ * Keep the actual menu, including the change of ownership under the shade. */
+async function interrupt(at: Two, pairs: Pair[], where: string): Promise<void> {
+  const { core } = at;
+  const screen = core.screen(), lay = core.layout(), pct = core.store.textSizePct();
+  const own = await loadLayout(screen.id, formMoment(screen.id, screen.moment ?? screen.id, lay.family, pct), lay.family, pct);
+  const options = { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut };
+  const prior = composed(core);
+  function saveButton(view: typeof prior, enabled: boolean): void {
+    if (screen.id !== 'leave_prompt') return;
+    expect(view.controls.filter((c) => c.id === SAVE_AND_LEAVE).map((c) => c.enabled)).toEqual([enabled]);
+    expect(view.items.filter(isText).map((i) => i.text)).toContain(words(SAVE_AND_LEAVE));
+  }
+  saveButton(prior, true);
+  const choice = screen.id === PAUSE ? RESUME : CANCEL;
+  expect(prior.controls.find((c) => c.id === choice)?.enabled).toBe(true);
+  expect(prior.items.filter(isText).map((i) => i.text)).toContain(words(choice));
+  const tick = core.state()!.clock.tick;
+  const pause = structuredClone(core.state()!.run.pause);
+  const focus = new Focus();
+  const place = focus.on(screen, prior.controls);
+  expect(place).not.toBeNull();
+  core.setControllerLost(true);
+  core.step();
+  const warning = core.screen();
+  expect(warning).toEqual({ id: LOST, moment: 'ctrl_lost_over_overlay' });
+  const file = await loadLayout(LOST, warning.moment!, lay.family, pct);
+  const dim = file.elements.map((el) => el.dim === 'play').lastIndexOf(true);
+  expect(dim).toBeGreaterThan(0);
+  const top = compose({ ...file, elements: file.elements.slice(dim) }, lay, options);
+  expect(top.items.length).toBeGreaterThan(0);
+  function check(under: Item[]) {
+    expect(core.screen()).toEqual(warning);
+    expect(core.banner()).toBeNull();
+    const view = composed(core);
+    expect(isDeepStrictEqual(view.items, [...under, ...top.items]), 'the whole menu then only the warning').toBe(true);
+    expect(view.controls.filter((c) => c.enabled).map((c) => c.id)).toEqual([DISMISS]);
+    expect(focus.on(warning, view.controls)).toBe(DISMISS);
+    for (const cap of [padCap(PAD.b), padCap(PAD.a)]) expect(view.items.filter(isText).map((i) => i.text)).not.toContain(cap);
+    expect(core.act(RESUME)).toBe('none');
+    expect(core.act(CANCEL)).toBe('none');
+    if (screen.id === 'leave_prompt') expect(core.act(SAVE_AND_LEAVE)).toBe('none');
+    return view.controls;
+  }
+  check(prior.items);
+  // Count with the prompt on both sides: its own button can have the very same word as Pause's.
+  const before = new Map(pairs.map((pair) => [pair, shows(core, pair)]));
+  await lose(at);
+  expect(core.shut(RESUME)).toBe(true);
+  expect(holdsRule(core, before, where, own)).toEqual(pairs.some((p) => p.key === RESUME) ? [RESUME] : []);
+  // G6/H6: the Pause binder also reads leaveSaves, independently of shut. Lift only the warning.
+  const menu = bound(screen.id, own, core.state(), { ...core.ui(), controllerLost: false }, true, undefined, core.view());
+  const under = compose(menu, lay, options);
+  saveButton(under, false);
+  const controls = check(under.items);
+  for (let n = 0; n < core.data.stepHz; n += 1) core.step();
+  expect(core.screen()).toEqual(warning);
+  expect(takeIntent(core, focus, controls, { kind: 'confirm' })).toBe('screen');
+  core.step(); // a leaked press could be queued until this step
+  expect(core.screen()).toEqual(screen);
+  expect(core.state()!.run.pause).toEqual(pause);
+  expect(core.state()!.clock.tick).toBe(tick);
+  expect(core.saveStands()).toBe('elsewhere');
+  expect(core.banner()).toBe('other_tab');
+  const back = composed(core);
+  saveButton(back, false);
+  if (screen.id === 'leave_prompt') expect(core.act(SAVE_AND_LEAVE)).toBe('none');
+  expect(back.items.filter(isText).map((i) => i.text)).toContain(words(SAYS.other_tab!));
+  for (const offer of OFFERS.other_tab) expect(back.controls.find((c) => c.id === offer)?.enabled).toBe(true);
+  expect(back.controls.find((c) => c.id === choice)?.enabled).toBe(choice === CANCEL);
+  if (back.controls.some((c) => c.id === place && c.enabled)) expect(focus.on(screen, back.controls)).toBe(place);
 }
 
 describe('row O3034, the measure on the other screens: a legend pair is drawn if and only if the app does not refuse its control', () => {
   for (const lost of [false, true]) for (const window of lost ? WINDOWS : KEYED) for (const prompt of Object.keys(PROMPTS)) {
     const where = lost ? `the controller-lost panel over ${prompt}` : prompt;
-    // Row O3076 (the lead's word fr8r209): under a prompt the legend's pair names the prompts' own Cancel, not RESUME:
-    // the Pause itself and the controller-lost panel over any of them lay the pair of RESUME as before.
-    const pairOf = !lost && prompt !== PAUSE ? CANCEL : RESUME;
-    it(`${window}, ${where}: (${lost ? '2' : '1'}) the page that reads only stays there; the pair of ${pairOf === RESUME ? 'RESUME is gone, the rest stands' : 'the prompt\'s Cancel stands with the rest and takes its press'}; RESUME takes no press and the ride stands`, async () => {
-      const at = await onPrompt(window, prompt, lost);
+    // O3076: the word is the prompt's Cancel even when the prompt itself is interrupted.
+    const pairOf = prompt !== PAUSE ? CANCEL : RESUME;
+    const keyed = KEYED.includes(window);
+    const legend = !keyed ? 'the touch menu has no legend' : pairOf === RESUME ? 'the RESUME pair is gone, the rest stands' : 'the Cancel pair stands and Cancel takes its own press';
+    it(`${window}, ${where}: (${lost ? '2' : '1'}) the page that reads only stays there; ${legend}; RESUME takes no press and the ride stands`, async () => {
+      const at = await onPrompt(window, prompt);
       const { core } = at;
       const screen = core.screen();
       const { named, rest, before } = all(core);
-      // CONTROL: the file carries the one pair that names a control and one pair more, and the page that holds the claim draws them.
-      expect(named.map((pair) => pair.key)).toEqual([pairOf]);
-      expect(rest.length).toBeGreaterThan(0);
+      // The default menu, not the warning file's example, supplies both the device and the words.
+      expect(named.map((p) => [p.key, p.cap.text])).toEqual(keyed ? [[pairOf, codeCap('Escape')]] : []);
+      expect(rest.map((p) => [p.key, p.cap.text])).toEqual(keyed ? [[CONFIRM, codeCap('Enter')]] : []);
+      if (!keyed) for (const cap of [codeCap('Escape'), codeCap('Enter')]) expect(drawn(core, cap!)).toEqual([]);
       for (const [pair, was] of before) { expect(was.word.length, `"${words(pair.key)}" is drawn`).toBeGreaterThan(0); expect(was.cap.length, `the cap "${pair.cap.text}" is drawn`).toBeGreaterThan(0); }
       expect(core.shut(RESUME), 'the page that holds the claim is refused no RESUME').toBe(false);
 
-      await lose(at);
+      if (lost) await interrupt(at, [...named, ...rest], where);
+      else await lose(at);
       expect(core.screen(), 'the page stays where it stood').toEqual(screen);
       // CONTROL: the app refuses RESUME there, so the rule is asked on its refusing side; the prompts' Cancel it does not refuse.
       expect(core.shut(RESUME), 'the page that reads only is refused RESUME').toBe(true);
-      expect(holdsRule(core, before, `${window}, ${where}`)).toEqual(pairOf === RESUME ? [RESUME] : []);
+      expect(holdsRule(core, before, `${window}, ${where}`)).toEqual(keyed && pairOf === RESUME ? [RESUME] : []);
       const tick = core.state()!.clock.tick;
       expect(core.act(RESUME), 'RESUME takes no press').toBe('none');
       for (let n = 0; n < core.data.stepHz; n += 1) core.step();
