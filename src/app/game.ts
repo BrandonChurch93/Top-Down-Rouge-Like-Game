@@ -569,7 +569,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** The screen the wheel's reader was last told of. */
   let wheelOn = '';
   let scrollOf = '';
-  /** The screen moment of the composing that stands (`laid`): `scrollOf` as it was when that was composed. While a screen waits for its pictures (`kitHolds`) the one before stands, and this names it. */
+  /** The screen moment actually laid, even when Controller lost covers the owner of the lists. While a screen waits for its pictures (`kitHolds`) the one before stands, and this names it. */
   let laidAs = '';
   /** The places of the moment the Buy prompt stands over, kept until it closes (src/app/places-under.ts; row O3038). */
   let placesUnder: PlacesUnder | null = null;
@@ -1467,9 +1467,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (more.length > 0) laid = { ...laid, elements: [...laid.elements, ...clearOfHud(more, [...laid.elements, ...barParts], lay, state.view)] };
     }
     const stands = `${screen.id}/${moment}`;
+    // I5: the interrupted overlay still owns its lists. Compose its picture at those offsets, but let
+    // no drag or slide continue under the warning, even while the warning waits for its pictures.
+    const interrupted = stands === 'controller_lost/ctrl_lost_over_overlay' && !plated && !core.fixed();
+    if (interrupted) {
+      drag = null;
+      slide = null;
+    }
     // The view of a land that did not load holds no list and moves none: after its BACK the screen the press
     // came from stands as it stood, each list where it was.
-    if (!plated && stands !== scrollOf) {
+    if (!plated && !interrupted && stands !== scrollOf) {
       // A list begins at its top on every screen moment. A place that moves by its file's own word (the World Map
       // of the phones) stays where it stands through the moments of its screen: a land picked changes the moment,
       // and "A tap on a land in view does not move the map; the map moves only to bring a focused or newly opened
@@ -1500,7 +1507,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     composed = next;
     // The calm frame as laid for this window: kept for its fade.
     if (framed && !fades) calmFrame = { key: calmKey, composed: next };
-    laidAs = scrollOf;
+    laidAs = interrupted ? stands : scrollOf;
     laidNow = { laid, family: lay.family };
     // A results screen composed with its rise not whole: how it is laid at rest if the page comes to wait under it (`risen`).
     risen = null;
