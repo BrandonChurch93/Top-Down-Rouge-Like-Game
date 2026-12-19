@@ -575,22 +575,51 @@ describe('the thumbs are told that a touch landed on a dimmed control (src/app/i
 
 describe('the page calls the wire (src/app/game.ts, by its text; the built page is a ride of its own)', () => {
   const PAGE = readFileSync(new URL('../../src/app/game.ts', import.meta.url), 'utf8');
-  /** The text of the page from one mark to the next; empty where either is not found. */
-  const between = (from: string, to: string): string => {
-    const a = PAGE.indexOf(from);
-    const b = a < 0 ? -1 : PAGE.indexOf(to, a);
-    return a < 0 || b < 0 ? '' : PAGE.slice(a, b);
+  /** These two siblings close at their own indentation. No comment or neighbouring function can supply a call. */
+  const code = PAGE.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g, '').split('\n');
+  const scope = (name: 'steerAll' | 'tellFace') => {
+    const head = '  function ' + name + '(fresh = true): void {';
+    const declaration = new RegExp('^\\s*function\\s+' + name + '\\b');
+    expect(code.filter((line) => declaration.test(line)), name).toEqual([head]);
+    const at = code.indexOf(head);
+    const lines = code.slice(at + 1);
+    const end = lines.findIndex((line) => line.trim() !== '' && !line.startsWith('    '));
+    expect(lines[end], name).toBe('  }');
+    const text = lines.slice(0, end).filter((line) => line.trim() !== '').join('\n');
+    expect(text, name).not.toBe('');
+    return { at, text };
   };
+  const fields = (text: string, name: 'held' | 'facts') => {
+    const prefix = '    const ' + name + ' = ';
+    const rows = text.split('\n').filter((line) => line.startsWith(prefix));
+    expect(rows, name).toHaveLength(1);
+    const entries = rows[0]?.slice(prefix.length).match(/^\{ ([^{};]+) \};$/)?.[1]?.split(', ') ?? [];
+    const keys = entries.map((entry) => entry.split(':')[0]);
+    expect(new Set(keys).size, name).toBe(entries.length);
+    expect(entries.some((entry) => entry.startsWith('...')), name).toBe(false);
+    return entries;
+  };
+  const calls = (text: string) => text.match(/\b(?:turnSeen|thumbWire\.read|pollPad|voice\.step|steerAll|tellFace)\s*\(/g);
   const READ = 'thumbWire.read();';
   const NOT_READ = 'the page reads the thumbs (`thumbWire.read()`) here';
 
   it('TERM (a): `steerAll` reads the thumbs before the stick\'s steer is told and before a thumb on the stick is asked', () => {
-    const all = between('function steerAll(): void {', 'tellFace();');
-    expect(all, 'read back: `steerAll` stands in the page and tells the stick\'s steer').toContain('steerFromTouch();');
-    expect(all, 'read back: `steerAll` asks whether a thumb is on the stick').toContain('thumb:');
+    const all = scope('steerAll').text;
+    expect(all, 'read back: `steerAll` stands in the page and tells the stick\'s steer').toMatch(/^    steerFromTouch\(\);$/m);
+    expect(fields(all, 'held'), 'read back: `steerAll` asks whether a thumb is on the stick').toContain('thumb: stick.pointer !== null');
     expect(all, NOT_READ).toContain(READ);
     expect(all.indexOf(READ), 'before the stick\'s steer is told').toBeLessThan(all.indexOf('steerFromTouch();'));
-    expect(all.indexOf(READ), 'before a thumb on the stick is asked').toBeLessThan(all.indexOf('thumb:'));
+    expect(all.indexOf(READ), 'before a thumb on the stick is asked').toBeLessThan(all.indexOf('const held = {'));
+    // The first live step tells the same picture over: no second settling of the thumbs or poll of the pad.
+    const steps = code.filter((line) => line.startsWith('  core.onStep = '));
+    expect(steps).toHaveLength(1);
+    const step = steps[0] ?? '';
+    expect(step).toContain('if (firstLive.owed(ground(), core.turnsLaid(), stopStands())) steerAll(false);');
+    expect(calls(step)).toEqual(['steerAll(']);
+    expect(calls(all)).toEqual(['turnSeen(', 'thumbWire.read(', 'pollPad(', 'tellFace(']);
+    expect(all).toMatch(/^    if \(fresh\) \{\s+turnSeen\(\);\s+thumbWire\.read\(\);\s+\}/);
+    expect(all).toMatch(/^    if \(fresh\) pollPad\(\);$/m);
+    expect(all.endsWith('\n    tellFace(fresh);')).toBe(true);
   });
 
   it('TERM (c): the picture that steps nothing reads the thumbs too', () => {
@@ -605,10 +634,14 @@ describe('the page calls the wire (src/app/game.ts, by its text; the built page 
   });
 
   it('the thumb in the teller of the face: the page gives the teller what the aim thumb tells, and the knight\'s own side', () => {
-    const tells = between('function tellFace(): void {', 'function steerAll(): void {');
-    expect(tells, 'read back: `tellFace` stands in the page, before `steerAll`').not.toBe('');
-    expect(tells, 'the aim thumb\'s direction').toMatch(/thumb:\s*thumbs\.aim\(\)/);
-    expect(tells, 'the knight\'s own side').toMatch(/facing:/);
+    const { at, text: tells } = scope('tellFace');
+    expect(at, 'read back: `tellFace` stands in the page, before `steerAll`').toBeLessThan(scope('steerAll').at);
+    const facts = fields(tells, 'facts');
+    expect(facts, 'the aim thumb\'s direction').toContain('thumb: thumbs.aim()');
+    expect(facts, 'the knight\'s own side').toContain('facing: state.rider.facing');
+    expect(tells).toContain('\n    const way = faceBearing(facts);\n    const side = faceTold(facts);');
+    expect(calls(tells)).toEqual(['voice.step(']);
+    expect(tells).toMatch(/^    const tells = fresh \? voice\.step\(\{/m);
   });
 
   it('the lead\'s pr508 (1): the page tells the wire whether a control lay under the finger (a dimmed one: a live one took its press before)', () => {
