@@ -721,15 +721,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // Only this mouse contact is consumed. A fresh move can turn an active weapon by one pixel.
   let aimBeforeLoss: typeof mouse.at | undefined;
   let dismissPointer: number | null = null;
-  let dismissAt: NonNullable<typeof mouse.at> | undefined;
+  let uncountedAt: NonNullable<typeof mouse.at> | undefined;
+  let roamedUnderLoss = false;
   function pointMouse(at: NonNullable<typeof mouse.at>, e: PointerEvent): void {
+    const moved = mouse.at === null || mouse.at.x !== at.x || mouse.at.y !== at.y;
     const drag = e.type === 'pointermove' && e.pointerId === dismissPointer && e.buttons !== 0;
     if (!drag && e.pointerId === dismissPointer) dismissPointer = null;
     if (drag || core.ui().controllerLost === true) {
       if (aimBeforeLoss === undefined) aimBeforeLoss = mouse.at;
-      if (e.type === 'pointerdown') dismissPointer = e.pointerId;
-      if (e.pointerId === dismissPointer) dismissAt = at;
-    } else if (mouse.at === null || mouse.at.x !== at.x || mouse.at.y !== at.y) {
+      // A press spends the approach to the button too. An echo at the lift's place is no move.
+      if (e.type === 'pointerdown') { dismissPointer = e.pointerId; roamedUnderLoss = false; }
+      else if (!drag && moved) roamedUnderLoss = true;
+      uncountedAt = at;
+    } else if (moved) {
       aimBeforeLoss = undefined;
     }
     mouse.at = at; mouse.out = false;
@@ -1039,7 +1043,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // Each ride starts with a silent pointer (kit/addenda/065, rule 3). PICK (the rule says "In each ride"; a
     // ride taken up as the save kept it begins here too): silent at its taking up as well. To undo: begin the
     // voice where no ride is taken up alone.
-    voice.begin(); touchLanded = false; aimBeforeLoss = undefined; dismissPointer = null; dismissAt = undefined;
+    voice.begin(); touchLanded = false; aimBeforeLoss = undefined; dismissPointer = null; uncountedAt = undefined; roamedUnderLoss = false;
     // The side that stood and a telling that waits are the ride's own as well (rows O4502, O4495): none where
     // a ride begins or is taken up, so no side of the ride before is given to a teller straight over the knight.
     faceWas = undefined; riddenTelling.drop();
@@ -1983,7 +1987,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         padSteered = false;
         const stood = core.ui().controllerLost === true;
         core.setControllerLost(true);
-        if (!stood && core.ui().controllerLost === true) { lifts.clear(); pick = null; taps.drop(); beneathUndrawn = true; }
+        if (!stood && core.ui().controllerLost === true) { lifts.clear(); pick = null; taps.drop(); beneathUndrawn = true; roamedUnderLoss = false; }
         if (lastDevice === 'pad') steerTo(0, 0);
       }
       return;
@@ -2171,9 +2175,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // scales each side by its own). The measure and the place (`mouse.at`) are both in the canvas's pixels.
     const live = ground() === 'ride';
     const deadL = mouseRamp(core.data).deadzoneL;
-    if (fresh && dismissAt !== undefined) {
-      voice.uncounted(dismissAt);
-      dismissAt = undefined;
+    // I5, addendum 065. Escape consumes the key, not the free mouse. Use its new point on
+    // the first telling back, but count no travel under the warning, even between two readings.
+    if (fresh && roamedUnderLoss && !core.ui().controllerLost) {
+      aimBeforeLoss = undefined;
+      roamedUnderLoss = false;
+    }
+    if (fresh && uncountedAt !== undefined) {
+      voice.uncounted(uncountedAt);
+      uncountedAt = undefined;
     }
     const tells = fresh ? voice.step({ live, at: mouse.at, out: mouse.out, touched: touchLanded, padUsed, deadPx: (deadL * canvas.width) / state.view.w }) : null;
     if (fresh) touchLanded = false;
@@ -2522,9 +2532,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // own way below, is used up there (LR358) and is no start of a steer or of a stick. The bar of a list dragged
     // by the mouse stays the bar's.
     const hit = on ?? (bar ? null : skipAnywhere());
-    if ((hit === null || (hit.id !== LOST_RESUME && hit.id !== BACK)) && (!byMouse || e.button === MOUSE_LEFT)
+    // I5: the middle and right buttons dismiss on the bare field too. Leave their browser actions alone.
+    if ((hit === null || (hit.id !== LOST_RESUME && hit.id !== BACK)) && (!byMouse || e.button === MOUSE_LEFT || e.button === 1 || e.button === 2)
         && core.ui().controllerLost === true && !core.halted() && core.refused() === null && core.formRefused() === null
-        && !core.asking() && core.screen().id === 'controller_lost' && core.act(LOST_RESUME) !== 'none') { e.preventDefault(); return; }
+        && !core.asking() && core.screen().id === 'controller_lost' && core.act(LOST_RESUME) !== 'none') {
+      if (!byMouse || e.button === MOUSE_LEFT) e.preventDefault();
+      return;
+    }
     // A landing on a control while the bar stands presses nothing, and nothing of it waits for its lift (`barStands`).
     if (hit !== null && barStands()) { e.preventDefault(); return; }
     // Where along the control the press landed, none to all: a slider is set there ("tap its groove", GAME-PLAN-settings.md l.297).
@@ -2760,7 +2774,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (e.type === 'pointerup' && !mouseSteers()) {
         const at = toCanvas(e);
         if (Number.isFinite(at.x) && Number.isFinite(at.y)) {
-          mouse.at = at; dismissAt = at;
+          mouse.at = at; uncountedAt = at;
         }
       }
     }
