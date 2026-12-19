@@ -1396,7 +1396,24 @@ function crosses(part: Rect, box: Rect): boolean {
  */
 export const CHEST_GROUND = { screen: 'chest', says: 'play', lays: 'chest' } as const;
 
+/** Only on the bound prompt's shade, never in a carried file. Keeping the interrupted form on the
+ * element makes its contents part of the page's composition key (src/app/game.ts, refresh). */
+export interface InterruptedDim extends LayoutElement { interrupted?: LayoutFile }
+
 export function compose(carried: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
+  const shade: InterruptedDim | undefined = carried.elements[0];
+  const under = shade?.interrupted;
+  if (under === undefined) return composeOne(carried, lay, options);
+  // The underlying screen has its own layout rules (notably the chest's ground), depths and scroll
+  // offsets. Keep its picture only. Neither focus nor a drag can reach through to its controls or lists.
+  const picture = composeOne(under, lay, options);
+  const prompt = composeOne(carried, lay, options);
+  const n = picture.items.length;
+  const depths = [...(picture.depths ?? []), ...(prompt.depths ?? []).map((d) => ({ ...d, at: d.at + n, from: d.from + n, to: d.to + n }))];
+  return { ...prompt, items: [...picture.items, ...prompt.items], ...(depths.length ? { depths } : {}) };
+}
+
+function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
   // A plate that holds a name and its kind word lays them by the rooms its row of the register names, on the
   // taller plate where the name needs two lines (the lead's order of Dec 5, 2026, 7:55 PM MT; `platedWords`):
   // a copy of the file's top row, in the file's own units, before anything is laid. Every other file is as carried.
