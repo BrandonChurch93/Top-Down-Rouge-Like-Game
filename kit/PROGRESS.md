@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 19, 2026, 6:01 AM MT, status 447 on Astra. Phase 2, engine and blockout. MEASURED the private compiler change on S leaves the game, art and recorded rides alone. The reported outputs of all 23 old rides match; direct exits known for 20 only. STATED full private build passed. No promotion to main, public update or decision. About 36 percent overall; Jan 13, 2027 working estimate.
+
 - Dec 19, 2026, 5:35 AM MT, status 446 on Astra. MEASURED private join J brings the right-thumb drawing fix and rider checks together. K adds the missing fit-test setup; no game change from J. Eight recorded rides matched their expected reports. No landing on main, release or decision. Phase 2 continues. STATED about 36 percent overall; Jan 13, 2027 working estimate, not a promise.
 
 - Dec 19, 2026, 5:04 AM MT, status 445 drawing check on Astra. MEASURED the private change moves the right-thumb knob in by 6.36 pixels on the clipped 393 by 852 example, leaving the touch anchor, angle and knob size alone. The independent test readback found 315 passes over 19 files. Not a phone run. Still need a built page, the real next attack, save and reload. The two title probes stopped before input and the first private R build hit its memory guard. No merge to main, release or decision. Phase 2 continues.
@@ -1194,9 +1196,14 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 479 - Landscape Title Before the Ride - 852x393.jpg. Private J landscape title before any touch. Sent 95065 B SHA256 df741b5a41ea4676525722f4e8abf1a23e512cd740d341b4ec7396e641e1a399.
 - Dusk Knight - Screenshot 480 - First Fight Before Mouse Input - 960x540.jpg. Private J, 00:00, 100/100, WASD lesson and first white sweep before mouse input. Sent 78893 B SHA256 be1d764b4db2ccc722ae4030c9f8a76c2664e2e558c5256f981005e8a8619fbb. Both inspected and rehashed. No new finished preview.
 
-Next screenshot number: 481.
+- Dusk Knight - Screenshot 481 - Before the Two-Thumb Ride - 852x393.jpg. Private J, landscape title before touching RIDE. 83832 B SHA256 db07f0d95bcfc44a4c7d5e877dfe79fae98b11e58a3557acec89a6adad1aa85a.
+- Dusk Knight - Screenshot 482 - Two Thumbs at the Right Edge - 852x393.jpg. Same J run at 00:00: left control points left, right control points up-right by the edge. Not a picture of a new attack or of S. Both inspected and rehashed. 118948 B SHA256 e25110031f809d828fc32222a539aaed177326505d6e884b9a044295d698a29a. No new preview.
+
+Next screenshot number: 483.
 
 ## Clock
+
+Dec 19, 2026, status 447. MEASURED last status 5:42:55 AM MT, start 5:46:38, tick 6:00:59, Phase 2 build 264.53 h. Quality not started. Game 0 of 18 h used, film 0 of 18 h used; each has 18 left. No score or lowest unit. No music, film renders, ElevenLabs calls or credits. Delivery recorded separately in CLOCK.
 
 Dec 19, 2026, status 446. MEASURED last status 5:07:02 AM MT, start 5:07:46, tick 5:29:32, Phase 2 build 264.02 h. Quality not started. No score or lowest unit. Game and film each 0 of 18 h used, 18 left. No music, renders, ElevenLabs calls or credits. CLOCK records delivery separately.
 
@@ -2401,6 +2408,8 @@ Checkpoint at status 375, Dec 17, 2026. No change to game settings, balance or r
 
 - Dec 19, 2026, 3:20 AM MT, status 443 setup. Change only the warm locked dependency admission to greater than 6080 MiB effective; retain strict 5120 live stop. Prior H low B 6340665344 to C 5900206080 was about 420 MiB apart, not a guaranteed peak. Allow 960 MiB extra, over twice that difference, rather than a cold checkout estimate of 6350 that neither staged copy could reach. No credit for reclaimable files. Guard the minimum of available host and ancestor headroom, shared space, disk and process reserve throughout. No change to the game, the automatic pause or any pass criterion.
 
+- Dec 19, 2026, 6:01 AM MT. Run the same type checks on one thread. Do not drop a file or raise time limits. Never count a partial test as passed, a matching replay report as a recovered process exit, or a control drawn at the edge as a strike. Validate browser input separately from the game. At dependency setup keep platform certificate trust unchanged; a zero npm exit alone proves nothing.
+
 - Dec 19, 2026, 5:35 AM MT. Keep the ordinary limits and every assertion. Register the six edge tests with the existing named timeout rather than exempt them. A browser acknowledging a drag does not tell us when the game read it. Require input, a new attack and a matching frame; an earlier sweep or an unbracketed image cannot stand in for them. No network exemptions.
 
 - Dec 19, 2026, 5:04 AM MT. A thumb near an edge can point farther out than the drawing fits. Restrict only the painted disc and rim along that bearing, not the touch that controls the attack. If no legal point exists between the anchor and the old centre, keep the old pose. The artificial extreme cases are not a failure rate for play. Examine natural page traffic separately from pacing. Do not count a prefetch before first positive focus as proof of lost focus, nor a canceled transfer as a pass. Original H and C attempts stay spent.
@@ -2524,6 +2533,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 19, 2026, 6:01 AM MT. O4495/4496: prove fresh mouse and thumb aim opposite motion through the warning and cut, right edge fit, each lift order, Level Up and save/reopen on the complete build. Finish missing whole-suite work, account for skipped and nested results and the unknown first replay exit. No physical phone verdict. Play review 1 open; nothing waits on it. No new reference, planning pick or override.
 
 Dec 19, 2026, 5:35 AM MT. O4495/4496 still open: confirm a new attack against movement by mouse and two thumbs, knob fit, release order, Level Up and real save/reopen. K build and tests must include 14 body-top and 3 release maps missing in the small J page checkout. Keep full types, nested suites, replay exits and browser checks outstanding. Do not infer a game fault from a stopped test.
 
@@ -4451,6 +4462,9 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 19, 2026, 6:01 AM MT. CURRENT at cut. See st447/next.md and later mail, st447/receipts.cjs and wave.cjs. Preserve 11 older deltas and delta447.json. Ledger floors 855/585/1790 MiB disk/shared/available RAM; serialize. No inbound files, heavy launch, cache work, lazy fetch, cleanup, repack, CLOCK staging, rebase or force here. Half-hour wake active when checked.
+- K build stopped in type check at 110.637 s by the memory guard, no bundle. S build STATED direct exit 0 in 83.536 s including drain, 7184 modules and all 17 eager file groups, only a timing-label advisory. Both independent readers report 1130 matching files, 190024079 bytes, manifest SHA256 319fb9ee9600f797ad2cb471d816d61e8e53ce79ddb6e0d595ada5785d939add. Lead checked 465 public and replay files against Git, 104354063 bytes.
+
 Dec 19, 2026, 5:35 AM MT. CURRENT at cut. Read st446/next.md and later mail. Preserve 10 prior deltas and st446/delta446.json. Use st446/record.cjs verify, filtered fetch progress only, sync once if due. Lead nearly at 855/585/1790 MiB free disk/shared/available RAM. Serialize. No inbound files, heavy job, cache changes, lazy fetch, cleanup, repack, CLOCK staging, force or rebase. Half-hour wake active at check.
 - J sample groups and replays 4/5 running. K cm4295 build preparation only; cm4296-4300 isolated groups, cm4305 read-only B proof correction for guard umask 077. Keep original evidence and hard limits. No release.
 
@@ -4932,6 +4946,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 19, 2026, 6:01 AM MT. MEASURED 33 running at the count: 6 aim and 27 serial helpers, including two browser harnesses. Isolated read-only checks, not new art or approvals. S group deadlines 7:22-7:24 AM; serial_record_verifier prepared only for this ledger to 7:12. Wave scopes: 800 split once after overruns, 1451 unstarted at allocation, 15 held separately; not a result. Job estimates in wave.json, caps twice, including drain. Private setup stops and corrections retained.
+
 Dec 19, 2026, 5:35 AM MT. MEASURED 20 running aim helpers at 5:35:25: 12 on J test groups, two replay, six on K including production preparation. Separate sandboxes, no writes to main. West and east to 6:36, new K seats per orders to 6:58 or earlier. field_record_verifier to 5:50 for the progress branch only. See later mail for stops.
 
 Dec 19, 2026, 5:04 AM MT. MEASURED three helpers at 5:03:29 AM: rim_site_verifier on the smaller checkout, choice_integrity_verifier on the existing package, app_rim_integrator checking the original limits. Fewer than ten to avoid overlapping work on the same build and to keep the stopped trials intact. New site seat through 6:22, dependency seat to 5:32, app to 6:03, field_record_verifier docs only cm4055 to 5:50. Others parked.
@@ -5160,6 +5176,8 @@ none
 none
 
 ## Push log
+
+- Dec 19, 2026, 6:01 AM MT. MEASURED previous progress 86609f6d9841e5fc3c63c3528264da9c3a145f76, main f1b70b1c713c8b25432fe4e029ab7d51108be3ba current. S agent/tools-serial-447 c40d32b9285f07632174af17d0712e63f532bb2a tree fecdaef0b26baf3801f075044ee3b24323fad1af after adbf64b5545affd1bab426c2a7a078db723773d8 on K 995f0e18. Verified test first, then only tools/build.mjs and package.json. No game landing.
 
 - Dec 19, 2026, 5:35 AM MT. MEASURED prior progress 05103760b0b8eef1d0afb5e7bab52f3a22ad0459. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba fetched and current. J trial/aim-446 bfa74851219124052b811bd128f71edb54604059 tree 6d77ecfa8ca964dc6076d8bae518dbd881fe6fe6 parents e6cf58f8 and 7aa8ee61. K trial/aim-446-patience 995f0e181fc2092d5644ee57efc89ecba3d51149 tree 57cb62a41539de26f941963a351b1f9b913ee58a. Verified sole 32-byte prefix in tests/app/aim-knob-viewport.test.ts, old tail unchanged. Neither hosted.
 
@@ -5443,6 +5461,9 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 19, 2026, 6:01 AM MT, status 447. MEASURED reconstructed all six pairs of private J replay report digests and sizes from the stored data. They agree with runner receipts for 23 rides, 709927 steps, 2131 checkpoints. STATED direct exits 0 on 2-6 (20 rides, 593232 steps, 1784 checkpoints). Part 1 wrapper 1, direct exit UNKNOWN. No aiming commands among 101994 old inputs.
+- STATED J last 26 landing files 921 pass, K two slow files 24 and 34 pass. First two browser fixtures stopped before inputs. A separate blank-page test showed either touch lifting while the other still moved (36 trusted events). Not gameplay. Diagnostic found a page blob request finishing in its own worker. Keep the full request accounting, stop on unknowns and test the real game separately.
 
 - Dec 19, 2026, 5:35 AM MT, status 446. MEASURED J replay parts 2 and 3 stdout and JSON digests reconstructed for 8 rides, 233406 steps, 661 checkpoints; STATED both direct exits 0. Part 1 output matches but child exit UNKNOWN; 6 not run. STATED focus 287 passes, separate 25-file group 246 passes. J patience 4 pass 1 fail; six missing registrations. The 943 files and 12526 collected tests are not passes.
 - STATED private J: E stopped before input with two canceled transfers, F after 488 completions as seven early next-level loads tripped its check. G left steering confirmed, drag acknowledged, first sample still centered at tick 37. Later image reportedly shows both controls but no measured fresh swing. Missing eager maps in sparse builds limit inference. All three stopped, no retries. No physical phone verdict or override.
