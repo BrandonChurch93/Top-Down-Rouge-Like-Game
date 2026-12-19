@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 19, 2026, 4:23 PM MT checkpoint, status 466 on Astra. Phase 2. MEASURED in private J, Borderland Keep level 2. Riding right, centering the right thumb kept the greatsword aimed left; lifting it sent the next swing right. With D held, the pointer could leave the canvas and return to aim the next cut up-left without a click. Not live. About 36 percent and Jan 13, 2027 estimated. No decision needed.
+
 - Dec 19, 2026, 3:50 PM MT checkpoint, status 465 on Astra. Phase 2. MEASURED private J, Borderland Keep level 1. The greatsword killed two boar raiders on the left while D carried the knight right. On simulated touch, the lance killed two on the right while the left thumb steered left. Damage, not just a turn of the picture. Not live. About 36 percent, Jan 13, 2027 estimated. No decision needed.
 
 - Dec 19, 2026, 3:27 PM MT checkpoint, status 464 on Astra. Phase 2. MEASURED private J, Borderland Keep level 5. Steering right, the greatsword aimed left with the second thumb and right on the next swing after that thumb lifted. With D held, mouse motion alone turned aim down-left then up-right. Emulation, not a hardware or hit claim. Not live. About 36 percent and Jan 13, 2027 are estimates. No decision needed.
@@ -1322,9 +1324,16 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 546 - Steer Left and Aim Right With Two Thumbs - 852x393.jpg. 84223 B SHA256 63d0c28ca44cbbab1a31d9cda9cc6aa4da6e86cb9b347748f9805ea855490a36.
 - Dusk Knight - Screenshot 547 - Lance Strikes Right While Riding Left - 852x393.jpg. 84923 B SHA256 12c7c7e440b6617587c075d3da04887328e10e9630e76288af9fda7d0584c201. Private J browser emulations. Inspected originals, attached exact copies. Game link instead of a clip.
 
-Next screenshot number: 548.
+- Dusk Knight - Screenshot 548 - Aim Stays Left With the Right Thumb Centered - 852x393.jpg. 93272 B SHA256 b64feab27668f74959cba56693b1027d825240a196f8344e267b87f9f093b4d3.
+- Dusk Knight - Screenshot 549 - Aim Returns Right After Lift - 852x393.jpg. 93033 B SHA256 208526c51c062127f2d895bf677a809fde73e5cbae7c6a8929e8f7d0a1efa2c3.
+- Dusk Knight - Screenshot 550 - Left Aim With the Mouse Outside - 1024x576.jpg. 142178 B SHA256 c121774822a6b584a8fc43bf471eb9db3ac76a6b672cbb383e858f3b0a7ae19e.
+- Dusk Knight - Screenshot 551 - Up-Left Aim When the Mouse Returns - 1024x576.jpg. 142909 B SHA256 bd9f895e1273bf0ad56c245e0b73cb207a3a99567bec1e6fbfb3650f8a8d6727. Private J browser emulations. Originals inspected, exact copies attached. Game link in place of a clip.
+
+Next screenshot number: 552.
 
 ## Clock
+
+Dec 19, 2026, status 466. MEASURED 465 marked 3:55:11 PM MT. Same wake started 3:16:30. Tick 4:20:41 PM MT Phase 2 build 273.23 h. Quality not begun: game 0 used/18 h left, film 0 used/18 h left. Score and lowest UNKNOWN. No music, film renders, ElevenLabs calls or credits.
 
 Dec 19, 2026, status 465. MEASURED 464 marked 3:32:34 PM MT. Wake started 3:16:30; no restart on mail. Tick 3:50:21 PM MT, Phase 2 build 272.73 h. Quality not begun, game 0 used/18 h left, film 0 used/18 h left. Score and lowest UNKNOWN. No music, film renders, ElevenLabs calls or credits.
 
@@ -1712,6 +1721,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 19, 2026, status 466. Do not equate centering with releasing, or leaving the canvas with losing page focus. A promised cut did not turn. Check aim against attack directions, not just the two-sided picture. Count a complete K file once, never nested surveys, earlier heads or a stopped run. No new reference, pick, override or approval.
 
 - Dec 19, 2026, status 465. Count a hit only with opposing travel and aim, weapon, raider position, hit IDs, credited deaths, lost health and weapon damage aligned. Never assign a single simulation tick to a JPEG. The two touch frames span several attacks. Keep the two sides. No new reference, rule, override or approval.
 
@@ -2732,6 +2743,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 19, 2026, status 466. Addendum 052: reconcile four quarters for K before main. Check late receipts, three Gale stops against Gust, Tempest and replacements, #426 and #429. Keep expected failures (including twelve in #272/428), skips and todo apart. 130 tall panels are not 130 proved clips. Hardware feel UNKNOWN; Review 1 nonblocking. O4492 separate after release. Public d323d3f2 still lacks automatic mouse and independent thumb aim.
 
 Dec 19, 2026, status 465. Addendum 052: finish all four test quarters on K before main. No pooling T/J passes. Keep marked, skipped and todo cases separate, including twelve marked in #272/428. Check 38 special files, stopped rows and #429. Physical feel and browser cleanup not established. Review 1 nonblocking. O4492 separate after release. Public d323d3f2 lacks automatic mouse and independent thumb aim.
 
@@ -4701,6 +4714,9 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 19, 2026, status 466. MEASURED K and historical 0163011230bdc61429fdf94de8baa99c0f0ca3e6 same KN1 blob 62959c111a1496ab6febb7bbfb618de1f684630b 1202725 B. Larch restored the stock historical lookup in an isolated test checkout for #80 and supplied pinned uharfbuzz 0.57.0 to both composers, not the game. STATED cm7072 #79 2 ordinary (replaces 1 + 1 skipped); cm7071 #80 8 ordinary incl panel_rules --check, neither skipped or marked. 96 layouts matched exactly. 4032 checked, 130 beyond height allowance (59 iPad, 71 upright), no other counted faults. Not a visual verdict.
+STATED D proofs #79 a09cf63463b356a88cf2f3ea6859a501ed9088df1f2eddec0fc9446d8d30542d, #80 e3d7f17f98f4817e4f914c3bbcd3a9fa42b66e11da835443cf9ce44d82e1f2a8. #425 cm7062 3 ordinary, 0 failures, proof 32eeb2bde4427e220016088d82bb2fe1c98b9fed19d6cda801c49c65016fd379. All runner/guard/validator 0; 16.92/45.12/79.57s incl checks. No credit for the 170 files inspected within #425.
+
 Dec 19, 2026, status 465. MEASURED disjoint K inventory: Wind 3819, prior specials 14, Gale 308, Squall 72, bespoke 38 = 4251 files, not a pass count. Plan SHA256 94314d79f5efa9653c18a8be3030053c01b11986f1f315bb281161c3d6f9b480. STATED stopped before testing: cm6808 #122 process identity, cm6835 #93 unfinished process substitution and cm6860 #414,416,419,420,421 stock temp writes outside P. Hold for fresh scoped checks.
 STATED cm6843 four kit files 15 ordinary, guard0 29.97819s. cm6839 five files 109 ordinary and two known marked zoom cases, guard0 20.98094s proof 2b9209684863ae23ad6f618c1c02b0ce45ac73d11441ca1c17f15e1fbdab03b4. No visual or device verdict.
 
@@ -5228,6 +5244,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 19, 2026, status 466. MEASURED 4:23:11 PM MT six Astra helpers excluding lead: four reading receipts, Aspen #426 and Saddle #429. Other test slices returned. Wake active. Gust cm6971-73, Tempest 7001-30, Cedar 7030s, Boreal 7041-43, Spruce 7051-55, Aspen 7061-62, Larch 7071-72. Fresh testers limited to 85 minutes incl idle. North 7081-98 read-only reviews of 315 rows, 30 min incl idle, not tests. Pearl cm7076 notebook only to 5:11 PM MT.
+
 Dec 19, 2026, status 465. MEASURED 3:50:17 PM MT 44 Astra helpers excluding lead: 14 Wind, 1 Gale, 28 Squall, 1 Saddle. Issued cm6701-6772, cm6801-6869, cm6901-6928 through this count; 85 min incl idle each. Saddle #429 61422 since 3:23:18 PM, term through 1797723963; do not duplicate. Wake active.
 
 Dec 19, 2026, status 464. MEASURED 3:27:04 PM MT 46 Astra helpers excluding lead. Wind cm6701-6745, 45 isolated testers issued 3:25-3:26 PM, 85 min incl idle each. Saddle #429 command 61422, issued 1797718863 until 1797723963, runner 3:23:18, 1900/3800s once. Prior Glass stopped on process identity at 3108.90s, UNKNOWN result. No duplicate. Wake active.
@@ -5498,6 +5516,8 @@ none
 none
 
 ## Push log
+
+- Dec 19, 2026, status 466. Notes parent agent/lead-progress-368 1f408b9b370f00efb2da9b58dd3bee0a784d15fa. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba. Private J 4275560534b96fc5f2332364cc1cdb4fcd31d72f and K trial/aim-463 f92e29629b5c10529daae1458a109bfd614402ab identical src and public. MEASURED 2859 matching heads at 4:23 PM, main already current. CLOCK unstaged. No game change or deployment.
 
 - Dec 19, 2026, status 465. Notes parent agent/lead-progress-368 fe2d0182bcc54d4e921930e03fe3458cdf462867. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba. Private J 4275560534b96fc5f2332364cc1cdb4fcd31d72f. K trial/aim-463 f92e29629b5c10529daae1458a109bfd614402ab combines fb7b73f9477eea81fc8994f7d29abe38b9fc8caf and 2109905e32b19b7d79fffd784b6e7994ff186b8f. MEASURED 2859 matched heads, main already current. No play deployment, no main advance. CLOCK unstaged.
 
@@ -5823,6 +5843,9 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 19, 2026, status 466. MEASURED private J: touch steering +594. Aim remained left through centered samples 409 and 425; released between samples 431 and 434. New swing 463, live right at 471. PC KeyD 311-475, pointer left canvas above 349, new swing 397 held left, returned at 413. Second cut up-left live 421, first unchanged. Fresh swing up-left 463. Both reached Level Up. Pictures 548-551 bracketed by ticks 409-425, 484-492, 397-413, 465-475. Neither exact photo ticks nor evidence of damage.
+- SHA256 touch log e6202b2f58a9a318db7a3220ae1d7e9091330c58738e9c8951ae2206a4204bd3, PC c197a42c1ba31e418b5f7f5765b43557d68ef80ad33dafb23758d1a9ecddaf53. North input index 0eed4193daae864988072ed9a5ae7506c14f5c305583a84ab499893778d2e1e7. Cut at history 553, not a suite verdict.
 
 - Dec 19, 2026, status 465. MEASURED J PC: D and pointer move to (96,310) at 305, no attack click. Greatsword cut start 331 kills IDs 6/12 tick 339, damage +16.056, visible count 3 to 5. Touch: rank 1 lance picked at Level Up. Third couched thrust start 723 kills IDs 17/18 tick 728, damage +16.11697778, no change in greatsword damage across hit. All four boar raiders. Both displacements opposite their targets. Photos bracketed by ticks 311-329,335-358,633-648,728-740.
 - Log SHA256 PC 8205ed4aa1cd98cb84fbd42d46ecd5efbc5e5668148a77cf9429a259a91307fb; touch d859909cf68e326ce6bb8ba23f019d802d2bd434082a3493a600ef57e200c7b1. STATED tracked browsers gone but post checks include unidentified entries. No double-hit credit to cm6791.
