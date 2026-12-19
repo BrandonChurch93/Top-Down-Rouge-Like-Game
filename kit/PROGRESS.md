@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 19, 2026, 12:04 PM MT, status 458 on Astra. Phase 2. MEASURED private stills: one visible stick turns from up-right to down-right and the Greatsword follows. On PC the knight faces right after Resume, then swings left. STATED the steering contact lifted, and it took a fresh mouse movement, not the click to dismiss Controller Lost, to redirect aim. No public change or decision needed. About 36 percent and Jan 13, 2027 are working estimates.
+
 - Dec 19, 2026, 11:28 AM MT, status 457 on Astra. Phase 2. MEASURED on private game records: in Face a new right cut began during leftward travel. In simulated touch, after steering left with aim up-right, he stopped when the left stick centered and began a new cut down-right. Both contacts were down. No public change. No decision needed. About 36 percent, Jan 13, 2027 working estimate only.
 
 - Dec 19, 2026, 10:46 AM MT, status 456 on Astra. Phase 2. MEASURED in two private stills: steer left and cut right, then steer left and cut left with the other stick gone. STATED the second cut began after the aiming thumb lifted. Simulated touch, not a clean browser pass or a physical phone test. No change to public play or decision needed. About 36 percent, Jan 13, 2027 working estimate only.
@@ -1270,9 +1272,16 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 518 - Controller Lost While Facing Right - 1024x576.jpg. 00:06, 8 kills. 132509 B SHA256 ba9f1bad7af7fc686788fe9488bd6076d1586f5a40de11504fb9d05e37622824.
 - Dusk Knight - Screenshot 519 - Swinging Left After Resume - 1024x576.jpg. 00:06, 9 kills. 135072 B SHA256 544902b7ad6c950c3d3d7dcb881f44ed4bc2024901c2a8caa58f65b77afa5242. All Z private, inspected, attached, hashes matched again. Hosted game instead of clip.
 
-Next screenshot number: 520.
+- Dusk Knight - Screenshot 520 - Aiming Up-Right With One Thumb - 692x320.jpg. 00:05, no left stick. 57272 B SHA256 17596ae8816e2dad336bff5576f65261e6a599a400d9b94c53af4c540ea235ff.
+- Dusk Knight - Screenshot 521 - Swinging Down-Right With One Thumb - 692x320.jpg. 00:06, still one. 56868 B SHA256 762948ea2948d1022b17ad369ad6f37d93ec3033ef82c29bceda933f91799a4e.
+- Dusk Knight - Screenshot 522 - Facing Right After the Resume Click - 1024x576.jpg. 00:08, 12 kills. 135903 B SHA256 430a707ba60ab13d0ef89bee07a25f52732d8e82b11a6d9756e6e21488860ab2.
+- Dusk Knight - Screenshot 523 - Swinging Left After a Fresh Mouse Move - 1024x576.jpg. 00:09, 13 kills. 134933 B SHA256 01fed97b6adeb71a2f840abafb80dfa3c682f4d2e4a2b22af1831897d6e9dfc1. Z private. Inspected, attached, all four hashes matched again. Game address instead of clip.
+
+Next screenshot number: 524.
 
 ## Clock
+
+Dec 19, 2026, status 458. MEASURED 457 marked 11:34:16 AM MT, tick 12:01 PM MT Phase 2 build 269.77 h. Quality not started, game 0 used/18 h left, film 0/18 h. Score and lowest UNKNOWN. No film render, music or ElevenLabs calls or credits.
 
 Dec 19, 2026, status 457. MEASURED 456 marked 10:51:11 AM MT. Wake 11:16:33, tick 11:27, Phase 2 build 269.21 h. Quality not started, game 0 used/18 h left, film 0/18 h. Score and lowest UNKNOWN. No film renders, music or ElevenLabs calls or credits.
 
@@ -2535,6 +2544,8 @@ Checkpoint at status 375, Dec 17, 2026. No change to game settings, balance or r
 
 - Dec 19, 2026, status 451. Keep the actual screen and its totals behind the warning, not sample numbers. Dismissing the warning must not click through. A list should stay in place while dim and on return; a real tab change still resets it. Keep UI binding apart from list ownership. No new reference, override or Planner pick.
 
+- Dec 19, 2026, status 458. A Resume click belongs to the warning, not to the weapon. Test an actual change in the released pointer position separately from repeated coordinates. For the lesson, wait on a stable, enabled Controls target instead of a timer. No changes to the game from this check. No new reference, override or Planner pick.
+
 - Dec 19, 2026, status 457. Keep two painted sides facing the aim while it is held, open for play review. Centering is not lifting. An awake mouse may move under Controller Lost and tell on Escape. Different test: a click to dismiss, drag, up and echo keep the old aim until a distinct fresh move. MEASURED controller-lost-free-mouse.test.ts:265-282,297-309 and pointer-voice.test.ts:118-135,199-216. No new reference, override or Planner pick.
 
 - Dec 19, 2026, status 456. Two separate Greatsword wind-ups decide this case, not the horse turning inside one attack. Keep the two painted sides, directional aim and movement separate. Keep the pictures and input trace as observations but not the monitor as a pass. No new reference, override or Planner pick.
@@ -2648,6 +2659,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 19, 2026, status 458. Point to ride untested: group_sound had no controls in three early reads. No proof of a lesson fault. Need full integration checks under 052 before main, independent real-device feel and the separate O4492 checks. Play review 1 open, nonblocking.
 
 Dec 19, 2026, status 457. Need a sustained single contact after steering lifts, a distinct one-pixel bearing after a spent click, the Point to ride lesson itself and real device feel. O4492 separate. Earlier Standard D2 and Sapper D3 timeouts not passes. No main landing under 052 before whole checks. Play review 1 open, nonblocking.
 
@@ -4601,6 +4614,8 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 19, 2026, status 458. MEASURED 4174 + 12 = 4186 of 4249 T files assigned, NOT passed. 63 left LF SHA256 e8dbfe45aa7c9c7438b9003b41cfe511789fe2d157db2ca091c3f119ae747153. No credit for earlier timeouts. New whole-file groups: Relay 45, Argent 14, Mercury 12. STATED 900 + 125 + 133 = 1158 ordinary, four stock run-walled skips with suite.more false, no marked or unexpected results. No inference of success for skipped cases, other files or every short child.
+
 Dec 19, 2026, status 457. MEASURED T 4153 + 7 = 4160 of 4249 test files assigned, NOT passed. 89 outside, names LF SHA256 727db392c10fa8737d4703142281d75c1e759147ab29f3766e7332ac97bcc34e. Brass covered 4 and 142 already assigned but never launched. STATED Brass 94+33 ordinary, Bronze 93+22+77+17+21+7+16 ordinary. Nine files, 380 ordinary, none marked, skipped or unexpected. Not a whole-suite verdict. Separate WebP round trip before seven; at build-words:283 four sampled Python children support more than probe only, not a branch trace.
 
 Dec 19, 2026, status 456. MEASURED T 4094 + 10 Copper + 7 Gilt + 22 Tin + 9 Pewter + 11 Cobalt = 4153 of 4249 test files assigned, NOT passed. The 96 outside that list in original order have LF SHA256 9f07d51506743f087e8e638afe97d6c55bc0617466d8c41b565b0ddf70272658. Gilt 4 and 142 inside that list did NOT run. Narrow their file inputs, keep every necessary picture and the same RAM checks. Keep the lead floors 855/585/1790 MiB. No further Z transfers.
@@ -5109,6 +5124,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 19, 2026, status 458. MEASURED 12 Mercury helpers at work 12:01 PM MT, lead excluded. Astra. cm5986-87 postmortems, 5988-97 Relay; 6002-13 Loom Refit, Point, Pair; 6014-27 Argent; 6029-31 and 6065-67 records; 6069 silver_ledger_integrator notes only to 1:10 PM. cm6070-81 Mercury 11:58:25 AM to 1:23:25 PM cap, 6082-93 read-only profiles for 63, 6094-6105 receipts. cm6106-12 recap only. cm6113-14 Point recovery prep 460/920 s cap 12:47:05 PM. Wake active.
+
 Dec 19, 2026, 11:27 AM MT, status 457. MEASURED 10 helpers running then, lead excluded, Astra. Earlier cm5931-34 Loom Hold, Refit, Point and Travel, cm5940 Pair; count only the four returned game records here. Brass cm5935-36 Flare/Summit; Bronze cm5959-65 Items/Build/Pictures/Repeat/Layout/Baked/WebP. All nine T reports in. cm5966-68 source and contact review. cm5969-77 read-only profiles, not new test credit. cm5978-82 receipt checks. cm5945 brass_ledger_integrator progress only until 12:41 PM MT. Wake active.
 
 Dec 19, 2026, 10:45 AM MT, status 456. MEASURED 11 helpers running then, lead excluded, isolated Astra Cobalt cm5904-14 to 12:08:48 PM MT (85 min from 10:43:48). Phase, window, icons, first, sums, badge, paint, struck, lands, take, crops. Each one T file. cm5915 allowed only stock offline status and rev-parse from the picture record. All reported back by 10:46. Earlier cm5808-11 Copper, 5829-35 Gilt, 5845-58 Tin, 5859-67 Pewter. cm5869-5903 reporting. Z cm5844 loom_site_builder reported; cm5916-17 recaps only. cm5868 rivet_ledger_integrator prepared on progress branch only to 12:05. Wake active.
@@ -5363,6 +5380,8 @@ none
 none
 
 ## Push log
+
+- Dec 19, 2026, status 458. MEASURED 2851 heads matched 12:03 PM MT. Last agent/lead-progress-368 da3884ff36ed7f10aa20b4d8646fa087b1a19546. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba. T trial/aim-452 4f6739183939f78cc02ddf319bb9fe40f3bb8231. Z agent/test-legend-453 0ca1c49b05c2aabd92bd2189cf8fd8dba6a6eeee differs only in tests/app/legend-pair-roads.test.ts. CLOCK unstaged. Hosted d323d3f2 unchanged.
 
 - Dec 19, 2026, status 457. MEASURED all 2851 remote heads matched at 11:26 AM MT. Last agent/lead-progress-368 13b1b2c5b9929242d2f6e12419484f66656f3c25. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba. T trial/aim-452 4f6739183939f78cc02ddf319bb9fe40f3bb8231. Z agent/test-legend-453 0ca1c49b05c2aabd92bd2189cf8fd8dba6a6eeee differs by tests/app/legend-pair-roads.test.ts only. CLOCK unstaged. Hosted d323d3f2 unchanged.
 
@@ -5672,6 +5691,9 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 19, 2026, status 458. STATED Z emulation: Pair left UP 334, stationary by 341, same right contact turns 361. Swing 7 tell 397, live 405 sampled 406, right UP 419. Event digest 8ab30aaa44d99d71defced95db2ceee88e7f7932d1db274f0a1f1695930e1909. Refit simulated controller loss: Resume down 368, held drag and up, echo 390. Swings 7 and 8 right. Unheld one CSS pixel left 493, bearing -711,-703, swing 9 tell 529 live 537. Proof 454f11bd8bdae223008080132778c34e822f6bb83ff12868967d424cac42be71. No exact JPEG tick, hit or hardware claim. Outside processes 6060 and 5252 unattributed.
+- STATED Point stop player 2 guard 1 before Controls, no picture or post seal. Audit 21c4ef944de386ffda0f1c6b7e8df88938f9f88e4e1a5dafea2ec86039ffe0ad. MEASURED st458/sealed.cjs matched the file lists for 88 reported digests since Copper to 137 distinct paths, table SHA256 59cc8652e5e267575c5b9493eb49115685c154ec3a1bf3fd13d575385a553bf8. STATED 2740 ordinary, two marked, 54 skips therein. Not a whole verdict.
 
 - Dec 19, 2026, status 457. STATED four Z Chromium 159 runs with four quiet readings and clean post seals. MEASURED on received records, no exact JPEG step, hit or hardware inference. Pair steer left 310, center 336, stopped by 342, lower right 349, cut 7 start 397 live sample 407. Both up 431, left by 435 and cut 8 left 463. Refit mouse right 334, moved left under loss 361. Escape returned HUD 361 right, first advanced sample 367 left with replay change 361. New left cut 397 before one pixel left at 424. No new delta through 491.
 - MEASURED PC: Face hover right 140, A left 190, fresh cut 199 pointed right with velocity x -4 at 200. A up 288. After Pause, Steer Hold Off, hover right to x 1.633 by sim 427 (replay steer 1416). Hold On separate: unpressed x -4.826 through 221, then down moved right to x 0.300 at 300, release sent stop.
