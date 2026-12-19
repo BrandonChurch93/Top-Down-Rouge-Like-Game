@@ -25,7 +25,23 @@ const FIXED_ARGS = [
 ];
 // Cloud machines draw in software (kit/shared/PERPLEXITY-FACTS.md). `--gpu` leaves these out, for a
 // machine with a graphics card (render:local on the MacBook Pro).
-const SOFTWARE_ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
+const SOFTWARE_ARGS = ['--use-gl=angle', '--use-angle=swiftshader'];
+
+// Playwright adds its own switches even with an explicit executable. Keep Chromium's protections
+// on both drawing paths; a host that cannot run this way must fail the check, not retry unguarded.
+function launchOptions(executablePath, gpu = false) {
+  return {
+    executablePath,
+    headless: true,
+    chromiumSandbox: true,
+    ignoreDefaultArgs: [
+      '--enable-unsafe-swiftshader',
+      '--unsafely-disable-devtools-self-xss-warnings',
+      '--disable-ipc-flooding-protection',
+    ],
+    args: [...FIXED_ARGS, ...(gpu ? [] : SOFTWARE_ARGS)],
+  };
+}
 
 function cacheCandidates() {
   const roots = [process.env.PLAYWRIGHT_BROWSERS_PATH, join(homedir(), '.cache', 'ms-playwright'), join(homedir(), 'Library', 'Caches', 'ms-playwright'), join(homedir(), 'AppData', 'Local', 'ms-playwright')].filter(Boolean);
@@ -68,11 +84,7 @@ export function findBrowser() {
 
 export async function launch({ gpu = false } = {}) {
   const found = findBrowser();
-  const browser = await chromium.launch({
-    executablePath: found.path,
-    headless: true,
-    args: [...FIXED_ARGS, ...(gpu ? [] : SOFTWARE_ARGS)],
-  });
+  const browser = await chromium.launch(launchOptions(found.path, gpu));
   return { browser, found, version: browser.version(), drawing: gpu ? 'the graphics card (--gpu)' : 'software (SwiftShader)' };
 }
 
@@ -83,7 +95,8 @@ export async function launch({ gpu = false } = {}) {
  */
 export async function launchProfile(dir, context = {}) {
   const found = findBrowser();
-  return chromium.launchPersistentContext(dir, { executablePath: found.path, headless: true, args: [...FIXED_ARGS, ...SOFTWARE_ARGS], ...context });
+  // Context settings such as viewport and touch must not replace the process environment or launch policy.
+  return chromium.launchPersistentContext(dir, { ...context, env: undefined, ...launchOptions(found.path) });
 }
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
