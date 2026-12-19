@@ -133,7 +133,8 @@ const FROM_SOURCE = SOURCE || WHOLE !== null || WITHOUT !== null || AS !== null 
 // every one (the painter loads them after its first use, each on its own, and draws a part's stand-in until
 // its picture is there). A file that fails is said, never passed over.
 const REGISTER = 'public/assets/ui/kit/register.json';
-const register = existsSync(at(REGISTER)) ? JSON.parse(readFileSync(at(REGISTER), 'utf8')) : { parts: {}, fonts: {} };
+const hasRegister = existsSync(at(REGISTER));
+const register = hasRegister ? JSON.parse(readFileSync(at(REGISTER), 'utf8')) : { parts: {}, fonts: {} };
 if (TRIAL !== null) for (const [name, row] of Object.entries(TRIAL)) {
   if (register.parts[name] !== undefined) throw new Error(`--trial names ${name}, a part the register holds already`);
   if (!existsSync(at(row.from))) throw new Error(`--trial names ${row.from} for ${name}, no file of the tree`);
@@ -146,7 +147,6 @@ if (ROWS !== null) for (const [name, row] of Object.entries(ROWS)) {
 }
 const TRIAL_FILES = new Map([...Object.values(TRIAL ?? {}), ...Object.values(ROWS ?? {})].map((row) => [`/assets/ui/${row.file}`, row.from]));
 const KINDS = { '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
-const kitFiles = new Set([...Object.values(register.parts), ...Object.values(register.fonts)].map((row) => row.file));
 /** The files a window's family is answered for: a part cut for another family (`window` in its row) is never asked
  *  of this page, and a wait for it is the whole wait at every page (KIT 52: 200 draws before the first still). */
 const kitFilesOf = (family) => new Set([...Object.values(register.parts).filter((row) => row.window === undefined || row.window === family), ...Object.values(register.fonts)].map((row) => row.file));
@@ -280,8 +280,13 @@ async function serveWhole() {
       },
     }],
   });
-  await server.listen();
-  return { url: `http://127.0.0.1:${server.httpServer.address().port}/`, close: () => server.close() };
+  try {
+    await server.listen();
+    return { url: `http://127.0.0.1:${server.httpServer.address().port}/`, close: () => server.close() };
+  } catch (error) {
+    await finish('source server', () => server.close());
+    throw error;
+  }
 }
 
 /**
@@ -303,13 +308,20 @@ if (!FROM_SOURCE) ensureBuilt();
 // ends, however it ends; a run that is told to stop ends by its own `exit`, so that the turn goes with it.
 for (const sign of ['SIGINT', 'SIGTERM']) process.once(sign, () => process.exit(1));
 const turn = await takeTurn();
-const site = !FROM_SOURCE ? await serveDist() : await serveWhole();
-const { browser } = await launch();
+let site, browser;
 let made = 0;
 const missed = [];
-try {
-  for (const [name, { width, height, unnamed }] of Object.entries(windows)) {
-    const p = await openPage(browser, site.url, { width, height, mode: 'capture', window: unnamed === true ? null : name });
+// A layout absent in this family is a note, not a broken draw. Keep faults separate, and last:
+// drawn.mjs carries the last lines to each test. No failed closer may prevent the next one.
+const faults = [];
+async function finish(what, close) {
+  try { await close(); } catch (error) { faults.push(`${what}: ${error}`); }
+}
+
+async function drawWindow(name, { width, height, unnamed }) {
+  let p;
+  try {
+    p = await openPage(browser, site.url, { width, height, mode: 'capture', window: unnamed === true ? null : name });
     if (WORDLESS) await p.page.addInitScript(() => {
       for (const kind of [globalThis.CanvasRenderingContext2D, globalThis.OffscreenCanvasRenderingContext2D]) {
         if (kind === undefined) continue;
@@ -320,13 +332,17 @@ try {
     const answered = new Set();
     const failed = new Set();
     const fileOf = (request) => { const i = request.url().indexOf('/assets/ui/'); return i < 0 ? null : decodeURIComponent(request.url().slice(i + '/assets/ui/'.length).split('?')[0]); };
-    p.page.on('requestfinished', (r) => { const f = fileOf(r); if (f !== null) answered.add(f); });
+    // Playwright also finishes a request with a 404. Only a successful answer counts, even on a retry.
+    const refused = new WeakSet();
+    p.page.on('response', (r) => { if (r.status() >= 400) refused.add(r.request()); });
+    p.page.on('requestfinished', (r) => { const f = fileOf(r); if (f !== null) (refused.has(r) ? failed : answered).add(f); });
     p.page.on('requestfailed', (r) => { const f = fileOf(r); if (f !== null) failed.add(f); });
     let kitIn = false;
     /** Waits, once a page, until every file of the kit has been answered and two draws in a row are equal. */
     const kitLoaded = async () => {
       if (kitIn) return;
       kitIn = true;
+      if (!hasRegister) faults.push(`${name}: missing ${REGISTER}`);
       let last = null;
       const mine = kitFilesOf(family);
       for (let waited = 0; waited < WAIT_MS; waited += STEP_MS) {
@@ -338,7 +354,7 @@ try {
         await p.page.waitForTimeout(STEP_MS);
       }
       const lacking = [...mine].filter((f) => !answered.has(f));
-      if (lacking.length > 0) missed.push(`${name}: ${lacking.length} of the kit's ${mine.size} files not answered (${failed.size} failed): ${lacking.slice(0, 5).join(', ')}`);
+      if (lacking.length > 0) faults.push(`${name}: ${lacking.length} of the kit's ${mine.size} files not answered (${lacking.filter((f) => failed.has(f)).length} failed): ${lacking.slice(0, 5).join(', ')}`);
       else console.log(`stills: ${name}: the kit's ${mine.size} files of the family ${family} answered`);
     };
     await p.page.goto(unnamed === true ? `${site.url}?mode=capture&scene=game` : `${site.url}?mode=capture&window=${encodeURIComponent(name)}&scene=game`, { waitUntil: 'load' });
@@ -386,13 +402,33 @@ try {
         }
       }
     }
-    if (p.faults.length > 0) missed.push(`${name}: ${p.faults.join(' | ')}`);
-    await p.close();
+    // A finished transfer need not decode. Only the kit's own failures, not the game's other stand-ins.
+    if (kitIn) {
+      const rows = await p.page.evaluate(() => window.showcase.info().standIns.screens);
+      for (const row of rows) if (row.id === 'ui.kit.file' || row.id === 'ui.kit') faults.push(`${name}: ${row.what}`);
+    }
+  } finally {
+    if (p) {
+      await finish(name, () => p.close());
+      if (p.faults.length > 0) faults.push(`${name}: ${p.faults.join(' | ')}`);
+      if (p.outside.length > 0) faults.push(`${name}: outside requests: ${p.outside.join(' | ')}`);
+    } else {
+      // openPage may fail after creating a context but before handing it back. This browser is ours alone.
+      for (const context of browser.contexts()) await finish(name, () => context.close());
+    }
   }
+}
+
+try {
+  site = !FROM_SOURCE ? await serveDist() : await serveWhole();
+  ({ browser } = await launch());
+  for (const [name, size] of Object.entries(windows)) await drawWindow(name, size);
+} catch (error) {
+  faults.unshift(String(error));
 } finally {
-  await browser.close();
-  await site.close?.();
-  turn.release();
+  if (browser) await finish('browser', () => browser.close());
+  if (site) await finish('server', () => site.close());
+  await finish('turn', () => turn.release());
 }
 console.log(`stills: ${made} made in ${OUT}/`);
 if (OTHER !== null) console.log(`stills: ${otherRead} readings of a file of src/ answered from ${OTHER} (${otherRead === 0 ? 'NONE: these stills are the tree\'s own' : 'the tool\'s trial, not a moment of the game'})`);
@@ -402,6 +438,7 @@ else if (WITHOUT !== null) console.log(`stills: ${wholeChanged} elements of ${WI
 else if (WHOLE !== null) console.log(`stills: ${wholeChanged} pieces of ${WHOLE} answered at their whole amount (${wholeChanged === 0 ? 'NONE: these are not stills of a whole fill' : 'the tool\'s trial, not a moment of the game'})`);
 if (ROWS !== null) console.log(`stills: ${Object.keys(ROWS).length} rows of the register answered in the form of ${process.argv[ROWS_AT + 1]} (${Object.keys(ROWS).join(', ')}), their files answered ${rowsAnswered} times from the trial's own bytes (${rowsAnswered === 0 ? 'NONE: these stills are the register\'s own' : 'the tool\'s trial, not a moment of the game'})`);
 for (const m of missed) console.log(`stills: ${m}`);
+for (const fault of faults) console.log(`stills: ${fault}`);
 // THE END (KIT 174): the tool ends by an exit of its own when its last line is said. Until then it ended by
 // letting its loop run empty, so any handle that anything left open (a watcher of files in the server of the
 // source, in a plugin, in a library) kept it alive after its work was done: STATED by the second screens helper
@@ -409,4 +446,4 @@ for (const m of missed) console.log(`stills: ${m}`);
 // MEASURED here with a watcher held open on purpose (ui_kit.stills_end.test.ts; the red in assets-src/ui-kit/red/,
 // KIT 174). Everything it had to close is closed above, and its turn is given back. The exit waits for the lines
 // to be written out, whatever they are written to.
-process.stdout.write('', () => process.exit(0));
+process.stdout.write('', () => process.exit(faults.length > 0 ? 1 : 0));
