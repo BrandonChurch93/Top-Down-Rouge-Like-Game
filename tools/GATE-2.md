@@ -166,8 +166,14 @@ skipped silently; the host notes stand in the record's last lines"):
 
 What "beside" is: a process of node, npm, npx, vitest, vite, tsc, esbuild, git or a browser that is neither
 the gate, nor above it (the shell and the npm that launched it), nor under it (what it rides itself). A shell
-that waits is no work. It is read from `ps -eo pid,ppid,pcpu,etimes,args`; where that cannot be run the note
-says NOT READ.
+that waits is no work. A sibling of the gate counts, even under the same npm. The only listing is
+`ps -e -o pid=,ppid=,pcpu=,etimes=,comm=`. No command lines or environments are requested, even on failure.
+The gate, pre-push, after-push and page checks get only pid, CPU share, age and a fixed tool or browser
+label in the old `args` slot. They never get the name as read. The old argument parser is for fixtures only.
+
+Names can be shortened or changed; this sample cannot prove isolation. A failed or malformed listing,
+a missing gate or an incomplete or cyclic family tree reads NOT READ. Unrecognized names outside the
+family also mean NOT READ unless known work already proves NOT ALONE. Neither note changes a verdict.
 
 What a red by a time limit ALONE is: every red of the run's report is a test whose every error is vitest's
 "Test timed out in N ms" and nothing else. One red of another kind beside them and the note says

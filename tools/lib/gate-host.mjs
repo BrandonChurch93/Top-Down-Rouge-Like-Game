@@ -163,7 +163,7 @@ const BROWSER = /chrome|chromium|headless_shell|firefox|webkit/i;
 const WORK_WORDS = 'node, npm, npx, vitest, vite, tsc, esbuild, git or a browser';
 
 /**
- * The work that rides beside a process, from a listing as `ps -eo pid,ppid,pcpu,etimes,args` prints it:
+ * Compatibility parser for supplied argument fixtures only. Never feed it a live listing. It finds
  * every process of the programs above that is neither the process itself, nor one above it (the shell and
  * the npm that launched it), nor one under it (what it rides itself).
  * @param {string} listing @param {number} own the pid of the gate
@@ -175,6 +175,18 @@ export function besideOf(listing, own) {
     const m = /^\s*(\d+)\s+(\d+)\s+([\d.]+)\s+(\d+)\s+(.*)$/.exec(line);
     if (m) all.push({ pid: Number(m[1]), ppid: Number(m[2]), pcpu: Number(m[3]), seconds: Number(m[4]), args: m[5].trim() });
   }
+  const isWork = (args) => {
+    const first = args.split(/\s+/)[0].split('/').pop() ?? '';
+    return WORK.has(first) || BROWSER.test(first);
+  };
+  return outsideFamily(all, own).filter((p) => isWork(p.args)).map(({ pid, pcpu, seconds, args }) => ({ pid, pcpu, seconds, args: cut(args, 120) }));
+}
+
+/** Exclude ancestors, but not their other children.
+ * @template {{ pid: number, ppid: number }} T
+ * @param {T[]} all @param {number} own
+ */
+function outsideFamily(all, own) {
   const by = new Map(all.map((p) => [p.pid, p]));
   const family = new Set([own]);
   for (let p = by.get(own); p && !family.has(p.ppid); p = by.get(p.ppid)) family.add(p.ppid);
@@ -184,11 +196,58 @@ export function besideOf(listing, own) {
     grew = false;
     for (const p of all) if (under.has(p.ppid) && !under.has(p.pid)) { under.add(p.pid); grew = true; }
   }
-  const isWork = (args) => {
-    const first = args.split(/\s+/)[0].split('/').pop() ?? '';
-    return WORK.has(first) || BROWSER.test(first);
-  };
-  return all.filter((p) => !family.has(p.pid) && !under.has(p.pid) && isWork(p.args)).map(({ pid, pcpu, seconds, args }) => ({ pid, pcpu, seconds, args: cut(args, 120) }));
+  return all.filter((p) => !family.has(p.pid) && !under.has(p.pid));
+}
+
+// comm can be renamed and truncated. Return a fixed label, never the matched text.
+function workLabel(name) {
+  for (const tool of WORK) if (name === tool) return tool;
+  if (/^nodejs$/.test(name)) return 'node';
+  if (/^(?:node \(vitest|vitest)(?: \d+)?\)?$/.test(name)) return 'vitest';
+  if (/^npm /.test(name)) return 'npm';
+  if (/^npx /.test(name)) return 'npx';
+  if (/^git-[a-z0-9-]+$/.test(name)) return 'git';
+  if (/^(?:(?:google-)?chrome|chromium|headless_shell|firefox|webkit)/i.test(name)) return 'browser';
+  if (/^(?:init|systemd|sh|bash|dash|zsh|sleep)$/.test(name)) return '';
+  return null;
+}
+
+/**
+ * Convert the single fixed-field read to notes. 'args' is the existing display slot, not a command line.
+ * @param {{status: number | null, stdout: string, stderr: string, signal: string | null, error?: Error}} r
+ * @param {number} own
+ * @returns {ReturnType<typeof besideOf> | null}
+ */
+export function workOf(r, own) {
+  if (r.status !== 0 || r.error || r.signal || r.stderr || !r.stdout?.endsWith('\n')) return null;
+  const all = [];
+  const parents = new Map();
+  for (const line of r.stdout.slice(0, -1).split('\n')) {
+    const m = /^ *(\d+) +(\d+) +(\d+(?:\.\d+)?) +(\d+) +([ -~]+)$/.exec(line);
+    if (!m) return null;
+    const [pid, ppid, pcpu, seconds] = m.slice(1, 5).map(Number);
+    if (!pid || ![pid, ppid, seconds].every(Number.isSafeInteger) || !Number.isFinite(pcpu) || parents.has(pid)) return null;
+    parents.set(pid, ppid);
+    all.push({ pid, ppid, pcpu, seconds, label: workLabel(m[5]) });
+  }
+  // A broken chain or a cycle makes family membership uncertain, even in an otherwise quiet sample.
+  if (parents.get(1) !== 0 || !parents.has(own)) return null;
+  const checked = new Set([0]);
+  for (const { pid } of all) {
+    const seen = new Set();
+    for (let p = pid; !checked.has(p); p = parents.get(p)) {
+      if (!parents.has(p) || seen.has(p)) return null;
+      seen.add(p);
+    }
+    for (const p of seen) checked.add(p);
+  }
+  const work = [];
+  let uncertain = false;
+  for (const { pid, pcpu, seconds, label } of outsideFamily(all, own)) {
+    if (label === null) uncertain = true;
+    else if (label) work.push({ pid, pcpu, seconds, args: label });
+  }
+  return uncertain && !work.length ? null : work;
 }
 
 /**
@@ -203,8 +262,10 @@ export function hostOf(root) {
   } catch { /* said as not set */ }
   let beside = null;
   try {
-    const r = spawnSync('ps', ['-eo', 'pid,ppid,pcpu,etimes,args'], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
-    if (r.status === 0) beside = besideOf(r.stdout, process.pid);
+    const r = spawnSync('ps', ['-e', '-o', 'pid=,ppid=,pcpu=,etimes=,comm='], {
+      encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, env: { LC_ALL: 'C' },
+    });
+    beside = workOf(r, process.pid);
   } catch { /* said as NOT READ */ }
   let load = null;
   try { load = loadavg()[0]; } catch { /* said as not read */ }
