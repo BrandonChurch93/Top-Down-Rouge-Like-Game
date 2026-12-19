@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 19, 2026, 6:45 AM MT, status 449 transfer on Astra. Phase 2. The repair is still not in main or the play copy. Use a clean transfer of the existing commits. Keep this log separate from a delivered status. No new pick, override or decision needed.
+
 - Dec 19, 2026, 6:41 AM MT, status 449 preparation on Astra. Phase 2 continues. O4519 reproduced on the S page: the mouse moved across the knight while Controller lost was up, but a new sword cut after Escape still used the old side. No release. The repair is local to its owner, both attempts to publish its branch stopped. No paid work.
 
 - Dec 19, 2026, 6:23 AM MT, status 448 on Astra. Phase 2 continues. MEASURED on four private S pictures: the Greatsword cuts right on PC; both sticks, then only the right, then a turn up at rest in portrait. STATED input traces below. No new public game or decision. About 36 percent overall; Jan 13, 2027 working estimate.
@@ -2419,6 +2421,8 @@ Checkpoint at status 375, Dec 17, 2026. No change to game settings, balance or r
 
 - Dec 19, 2026, 3:20 AM MT, status 443 setup. Change only the warm locked dependency admission to greater than 6080 MiB effective; retain strict 5120 live stop. Prior H low B 6340665344 to C 5900206080 was about 420 MiB apart, not a guaranteed peak. Allow 960 MiB extra, over twice that difference, rather than a cold checkout estimate of 6350 that neither staged copy could reach. No credit for reclaimable files. Guard the minimum of available host and ancestor headroom, shared space, disk and process reserve throughout. No change to the game, the automatic pause or any pass criterion.
 
+- Dec 19, 2026, 6:45 AM MT. A third old version of the same file blocked the shallow push. End that route, not the test. The original commits alone go to an isolated non-shallow but blob-filtered sparse copy for publication and a second independent copy for building. Verify both copies against the same Git identities; never create replacement commits, relax the guard or rewrite a ref. Allow a build of the exact local tree for QA, not a deployment. No paid work.
+
 - Dec 19, 2026, 6:41 AM MT. O4519, I5, 065: keep the current point of an already active mouse after free motion and a key dismissal. Do not hand through a dismissing press, its drag or a repeat of its release point. Do not count travel behind the warning toward a silent mouse's threshold. Separate the weapon's committed direction from a picture of its sweep. Match this on the built page. No change to controls, rules, balance, reference, or override.
 
 - Dec 19, 2026, 6:23 AM MT. Use the second Lance thrust for the aim test: the first started before fresh input. Do not substitute the marker, a kill or a report digest for an active attack. Keep the portrait guard failure separate from the child exit. Preserve wrapper failures even when the original stdout is the game's own measurement. No new override or pick.
@@ -2548,6 +2552,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 19, 2026, 6:45 AM MT. O4519: a clean transfer, a stock build and play after the warning still owed. The historical object is readable here. The optional wider path search did not complete; do not repeat it. Earlier verification stops remain on record. A clean test of the saved Off setting needs a visible settings pane, not a guess while the page is changing.
 
 Dec 19, 2026, 6:41 AM MT. O4519 still open. Require remote two-commit verification, exact production build, then new page comparison before accepting G. Keep the failed saved-Off page assertion separate; verify using visible controls. Also check Point and Hold, prior settings, restored screens and resize across an echo. No verdict from a guard stop, and no main landing on this evidence.
 
@@ -4481,6 +4487,8 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 19, 2026, 6:45 AM MT. cm4749 isolated S checkout, receive exact G through R, verify all ten objects and ancestry, dry pack 200/400s; actual push only on separate order. cm4750 independent S clone plus same R/G, exact tree and 16561 chosen paths, private locked install 240/480s. Build if admitted 180/360s. Effective RAM admission, events, free disk, shared, PIDs and through-drain checks. Lead optional historic scan stopped after 79s, no verdict. No more attempts on the original shallow checkout.
+
 Dec 19, 2026, 6:41 AM MT. First G upload attempt failed at 6:39:17. See Push log. Keep both original commits and all stops. No paid calls while push fails. Verify the historical versions of only the changed path, not a broad or lazy download. Retry on the next commit with pinned fetch and forward-only merge. No change to the public copy or current main.
 
 Dec 19, 2026, 6:23 AM MT. CURRENT at cut. st448/next.md and later mail; keep 12 older packets and delta448.json. Same ledger floors 855/585/1790 MiB. No unplanned inbound, heavy lead job, lazy fetch, cache changes, cleanup, CLOCK staging, rebase or force. Half-hour wake active. st447/wave.json, st448/tail.json and recover.json are allocations, NOT results. After first overruns on J, split only lean D1 and field D2, 323 distinct files verified. Never retry a guard stop.
@@ -4969,6 +4977,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 19, 2026, 6:45 AM MT. cm4747 loss_branch_integrator, boot fe50e842, by 7:55 AM MT, transfer only, no authorship. cm4751 loss_app_builder sent just the retained 98692-byte pack to that seat and loss_release_builder, no direct lead copy. Release seat boot 5335eca6. Other terms stand. Owner parked, no one else is editing the game.
+
 Dec 19, 2026, 6:41 AM MT. On top of the S seats, loss_app_builder owns the repair and its new file of tests through 7:54, loss_release_builder reserved independently to 7:58, loss_input_reviewer supplied eight files only through 7:19. Lance and sword page seats to 7:10 and 7:08. Serial_ipad_verifier #361 only to 7:50. Serial_record_verifier ledger only to 7:12. Terms MT; each stops earlier at its own ceiling. No other game writer.
 
 Dec 19, 2026, 6:22 AM MT. MEASURED 26 running at count (22 serial, three aim, one portrait play). Deadlines and caps per original orders. cm4650 steps direct 0, 112 pass in final eight, wrapper 1 after seals. Verified S sound budget source and test: warnings and hurt is a category. Original exceptions separately checked by owner. No rerun. Serial record only until 7:12.
@@ -5203,6 +5213,8 @@ none
 none
 
 ## Push log
+
+- Dec 19, 2026, 6:45 AM MT. MEASURED bf83ac8acb849567482857318c821116e1913f29 after 448, remote, full bytes and local progress-only change. Main and S unchanged. After the new commit, cm4742 STATED pinned main fetch and no-op merge, explicit no-thin push 6:43:05-07 AM failed for b16d7a9ea1d430feb755cacbb6aecece1262eb65. MEASURED agent/app-loss-449 still absent 6:43:15-22. That old Game file starts with the contract and canvas comment, 116761 bytes SHA256 d4a2347d81815c8f3856dbab9076312705495569e2e1310bbb01533022fdd034. Not a new G object. Do not change code for it. Next try after this log from a clean copy only.
 
 - Dec 19, 2026, 6:41 AM MT. MEASURED 448 progress-only 3c2ebd9d8ee9a295ea655da6de7cd5484efe8fee, main f1b70b1c713c8b25432fe4e029ab7d51108be3ba, S c40d32b9285f07632174af17d0712e63f532bb2a. Agent/app-loss-449 absent at 6:39:26 and 6:40:49. STATED cm4727 explicit push stopped at 6:39:17. cm4734 fetched just fd24716cbe78059d19dfcfb381db92a1bf49c9f5, fresh main and no-op ff, then ordinary no-thin retry at 6:40:37-38 failed for 492170289118383db6b11923c67c7fac2a3e85e4. Both missing historical game.ts versions verified here, 196562 and 196770 bytes. Lazy fetch stayed off. Not a rejection of the game.
 
@@ -5492,6 +5504,9 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 19, 2026, 6:45 AM MT. STATED cm4751 retained JSON and logs: new test before 7 pass 6 fail; after 13 pass. Separate 18 files 347 pass. Neither green set has skips, as-marked, todo or stderr. MEASURED names exist on S, unique and distinct from new test. Ordered LF names SHA256 a7e31883bd5fc793a1bee74bc4eb6414b951f53ab026653c368c2d38f56f1fed; blob, path, stated count separated by spaces 08a1d57f8932524306a875d03bf65c79af84aef741d605e8103c9cd57c7c1fe6. This is not a whole-suite result.
+- STATED G excluding S 10 objects, 281123 B, pack SHA256 af9c68af0f6f3b6e17a0661044afbda82507b6ac57a56b0a0d28c5ce2b2efa36. cm4752 flanker D3 60 files 2099 pass direct 0, summary 1 matched warning in three titles. MEASURED field-zoom-ring-ride.test.ts:68,111, the word belongs to the boss state. Keep both exits. No waiver for other warnings.
 
 - Dec 19, 2026, 6:41 AM MT. STATED S simulated pad loss: pointer (140,202) to (821,420) behind warning, Escape, sword 7 at t397-413 stayed left. Dismissal drag correctly kept old aim. 976 requests, child 0 guard 1. MEASURED two images: warning and left sweep, both 00:06. The cursor position comes from the input report, not a visible cursor.
 - STATED owner: 6 of 13 red before, 13 green plus 347/347 controls in 18 files; not the whole suite. Local R c13ad6220fa8df395cfb8431c56db596d7f83dd4 then G 3689d5a354e47a1a60c5b46aba593b5ffc1f9afa. MEASURED lead read and rebuilt test and app diff against S, 16639 bytes SHA256 582c647e9cc2db770ebd8ec14e64f15131a94b678b7b5260029aa05ea4bd88c9. Predicted tree cbdb4ffd2296c27b44ba4f9ca59de7fe01d5f8b3. Independent static reader matched eight Git blobs; no fixed-layout blocker found. Not a browser result on G.
