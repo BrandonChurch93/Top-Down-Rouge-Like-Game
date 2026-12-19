@@ -61,6 +61,7 @@ const imports = {
 type Point = { x: number; y: number };
 type Listener = (event: object) => void;
 interface Input {
+  toCanvas(event: { clientX: number; clientY: number }): Point;
   steerAll(): void;
   tellingUsed(): void;
   controlAt(point: Point): { id: string } | null;
@@ -78,19 +79,21 @@ const input = new Function(...Object.keys(imports), 'core', 'canvas', 'navigator
   const stale = false, taken = null, refresh = () => { composed = lay(core); };
   const soundDoor = { tap() {} }, guarded = run => run();
   ${compiled.code}
-  return { steerAll, tellingUsed, controlAt, onPointerMove, onPointerDown, onPointerUp, onKeyDown, onKeyUp };
+  return { steerAll, tellingUsed, controlAt, onPointerMove, onPointerDown, onPointerUp, onKeyDown, onKeyUp, toCanvas };
 `) as (...args: unknown[]) => Input;
 
 const buttons = [
   { name: 'left', button: 0, mask: 1 }, { name: 'middle', button: 1, mask: 4 }, { name: 'right', button: 2, mask: 2 },
 ];
 const pixel = (p: Point): Point => ({ x: p.x, y: p.y + 1 });
-function ride(awake = true) {
+function ride(awake = true, desktop = false) {
   const core = makeCore();
+  if (desktop) core.setWindow({ ...core.window(), width: 1280, height: 720, deviceScale: 1 });
   core.act(RIDE);
   for (let i = 0; i < 30; i++) core.step();
   const { widthPx: width, heightPx: height } = core.layout();
-  const canvas = { width, height, getBoundingClientRect: () => ({ left: 0, top: 0, width, height }) };
+  const rect = { left: 0, top: 0, width, height };
+  const canvas = { width, height, getBoundingClientRect: () => ({ ...rect }) };
   const left = { x: width / 4, y: height / 2 }, right = { x: 3 * width / 4, y: height / 2 };
   const pad = { connected: true, id: 'pad', axes: [0, 0, 0, 0], buttons: [] };
   let attached = true;
@@ -154,8 +157,84 @@ function ride(awake = true) {
     const { hit } = composed(core).controls.find(c => c.enabled && c.id === 'run.ctrl.lost_resume')!;
     return { x: hit.x + hit.width / 2, y: hit.y + hit.height / 2 };
   }
-  return { left, right, page, live, move, down, up, escape, loss, waiting, resumed, resumeButton, bearing, reconnect: () => { attached = true; } };
+  return { core, canvas, rect, left, right, page, live, move, down, up, escape, loss, waiting, resumed, resumeButton, bearing, reconnect: () => { attached = true; } };
 }
+
+// I5, O4519. A release belongs to the client position, not the projection that
+// happened to be in force when the button came up. Use the page's own projection.
+function released(paused: boolean, awake = true) {
+  const r = ride(awake, true);
+  const { core, page, right } = r;
+  expect(r.left).toEqual({ x: 320, y: 360 });
+  expect(right).toEqual({ x: 960, y: 360 });
+  if (paused) {
+    r.escape();
+    page.steerAll();
+    core.step();
+    expect(core.screen().id).toBe('pause');
+  }
+  const before = core.screen();
+  r.loss();
+  expect(page.controlAt(right)).toBeNull();
+  r.down(right, buttons[0]!);
+  r.up(right, buttons[0]!);
+  expect(core.screen()).toEqual(before);
+  return r;
+}
+
+describe('Controller lost: client travel and a changed canvas', () => {
+  for (const echoes of [0, 1, 2]) {
+    it(`keeps the pre-loss bearing through Pause and a refit with ${echoes} release echoes`, () => {
+      const r = released(true);
+      const { core, page, rect, canvas, right } = r;
+      const tick = core.state()!.clock.tick;
+      const client = { clientX: right.x, clientY: right.y };
+      expect(page.toCanvas(client)).toEqual(right);
+      core.setWindow({ ...core.window(), width: 1365 });
+      for (let i = 0; i < core.data.stepHz && core.window().width !== 1365; i++) {
+        page.steerAll();
+        core.step();
+        expect(core.state()!.clock.tick).toBe(tick);
+      }
+      expect(core.screen().id).toBe('pause');
+      expect(core.window().width).toBe(1365);
+      rect.width = canvas.width = core.window().width;
+      expect(page.toCanvas(client)).toEqual({ x: 960.0000000000001, y: 360 });
+      for (let i = 0; i < echoes; i++) r.move(right);
+      r.escape();
+      page.steerAll();
+      core.step(); // Pause's resume clears old input. Inspect the next live telling.
+      expect(core.state()!.run.pause).toBeNull();
+      expect(core.faceLaid()).toBeNull();
+      r.live(r.left);
+    });
+  }
+
+  for (const dx of [1, 0.25]) {
+    it(`accepts a fresh ${dx} CSS pixel move even when the projection is identical`, () => {
+      const r = released(false);
+      r.live(r.left);
+      r.rect.left = dx;
+      const next = { x: r.right.x + dx, y: r.right.y };
+      expect(r.page.toCanvas({ clientX: next.x, clientY: next.y })).toEqual(r.right);
+      r.move(next);
+      r.live(r.right);
+    });
+  }
+
+  it('a shifted origin and repeated echoes cannot wake a silent mouse after a live dismissal', () => {
+    const r = released(false, false);
+    r.live(null);
+    r.rect.left = 160;
+    r.move(r.right);
+    r.move(r.right);
+    r.live(null);
+    r.move(pixel(r.right));
+    r.live(null);
+    r.move({ x: r.left.x + r.rect.left, y: r.left.y });
+    r.live(r.left);
+  });
+});
 
 describe('Controller lost: only the dismissing contact is consumed', () => {
   it('reconnecting and a held button do not dismiss; Escape without travel keeps the bearing', () => {
