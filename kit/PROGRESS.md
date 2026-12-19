@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 19, 2026, 3:27 PM MT checkpoint, status 464 on Astra. Phase 2. MEASURED private J, Borderland Keep level 5. Steering right, the greatsword aimed left with the second thumb and right on the next swing after that thumb lifted. With D held, mouse motion alone turned aim down-left then up-right. Emulation, not a hardware or hit claim. Not live. About 36 percent and Jan 13, 2027 are estimates. No decision needed.
+
 - Dec 19, 2026, 2:35 PM MT checkpoint, status 463 on Astra. Phase 2. MEASURED in private J phone and tablet stills of Borderland Keep level 5: the weapon hint, Crow Sweep and three boss times, then the full +200 gold first-clear reward after scrolling. START stayed put. STATED both taps opened Loadout. Tablet cleanup check incomplete. No public change or decision needed. About 36 percent and Jan 13, 2027 are estimates.
 
 - Dec 19, 2026, 2:00 PM MT checkpoint, status 462 on Astra. Phase 2. MEASURED portrait trial Z at 00:05 and 00:06: left stick held left, right stick up-right then down-right, Greatsword arcing above then to the right of the rider. STATED the new aim guided the next swing, not the one under way. No public change or decision needed. About 36 percent and Jan 13, 2027 are estimates.
@@ -1308,9 +1310,16 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 538 - Level 5 Weapon and Bosses on Tablet - 1024x768.jpg. 120190 B SHA256 9ad944a2f03d676c0e75b8e4a6a692c895702298e7f748125d0568783f359c78.
 - Dusk Knight - Screenshot 539 - Level 5 First Clear Reward on Tablet - 1024x768.jpg. 118724 B SHA256 83685ba89c74815917c410a25131164285c118cd7de83f3b5edce5d5911841a2. Private J emulations. Originals inspected, copies attached and rechecked. Game link instead of clip.
 
-Next screenshot number: 540.
+- Dusk Knight - Screenshot 540 - Ride Right and Aim Left - 852x393.jpg. 90449 B SHA256 c6bc7229da9ed9e9466d27bbbacad4fb194deaae64bb84dc3b3e4cdc18a50130.
+- Dusk Knight - Screenshot 541 - Next Swing After Lifting Aim - 852x393.jpg. 90325 B SHA256 fc830925d37f956011c3b4062e6dc2a209360f00d8113c00ddfdffcd5ac9413c.
+- Dusk Knight - Screenshot 542 - Mouse Aim Down-Left With D Held - 1024x576.jpg. 138304 B SHA256 145219898cea3ead7d00c6a7a6816581c1f965f72682d4220c92ab0b2f680af1.
+- Dusk Knight - Screenshot 543 - Mouse Aim Up-Right With D Held - 1024x576.jpg. 137206 B SHA256 a7d0cdc3a5a5964345b4400f9430c21c973d56c647abfb29efde7bda8471232d. Private J emulations. Originals inspected, copies attached and rechecked. Game link instead of clip.
+
+Next screenshot number: 544.
 
 ## Clock
+
+Dec 19, 2026, status 464. MEASURED 463 marked 2:37:51 PM MT. Wake started 3:16:30. Tick 3:27:50 PM MT, Phase 2 build 272.35 h. Quality not started, game 0 used/18 h left, film 0 used/18 h left. Score and lowest UNKNOWN. No film renders, music, ElevenLabs calls or credits.
 
 Dec 19, 2026, status 463. MEASURED 462 marked 2:04:47 PM MT. Same wake started 1:46:51. Tick 2:35:31 PM MT, Phase 2 build 272.12 h. Quality not started. Game 0 used/18 h left, film 0 used/18 h left. Score and lowest UNKNOWN. No film renders, music, ElevenLabs calls or credits.
 
@@ -1694,6 +1703,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 19, 2026, status 464. Keep the stock tests and limits. Split slow groups by file, not by weaker clauses. Free only checked closed private artwork from the test machine cache. Use an anchored session check with process birth on the long title test. The knight still has only two sides. No reference, approval, override or game rule change.
 
 - Dec 19, 2026, status 463. No clipping fix on height alone. Check the last row and the button independently. Keep mock checks separate from browser draws, expected layout faults separate from ordinary passes, runner separate from guard. Keep the knight facing the aim while riding the other way open for play feedback. No new reference, override, game rule or Planner pick.
 
@@ -2710,6 +2721,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 19, 2026, status 464. Addendum 052 whole checks on K before main. No pooling T or J passes. Twelve known marked layout cases #272/428 stay open. Keep J tablet cleanup and #426 cache guard stops separate. Await #429. Physical feel and separate O4492 after release open. Review 1 nonblocking. Public d323d3f2 lacks automatic mouse and independent touch aim.
 
 Dec 19, 2026, status 463. Addendum 052 whole checks owed before main. No pooling different heads as a pass. K sheet setups below 5550 MiB entry after install, no D1 attempted. Need clean tablet closure receipt. Twelve known layout faults in two tests remain. Real hardware feel and separate O4492 after release still open. Play review 1 open, nonblocking. Public d323d3f2 lacks automatic mouse and independent thumb aim.
 
@@ -4675,6 +4688,9 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 19, 2026, status 464. STATED K #52 Mount Won and ending 12 ordinary guard0 117.13347s proof 2c344532d72cac44586a66db53d97fc9fa5913b3a1ab7a79aabd4a9c4c3e4311. Frost #336/344/381 14 ordinary guard0 69.5474s proof 1e0d4bd49cbc6fa6561b56b007ab9e1b60e0adef48a2fa84e739524451240166. #341 23 ordinary guard0 47.26215s proof 155accd3148f6b53f4f82b5687cc6bd74773a0290af4486bc4de077a7f91d506. No marks, skips or todos in these. Not a complete run.
+MEASURED K quarters rider 1276 effects 1263 tools 992 site 720. Verified native sparse rules, disjoint rows and ordered blob seals. Wind queue SHA256 f6e0b4bdc76f62a6f2b2e80b7a895988850eaa1aa4b4103fab382d4e14b4443d covers 3819 distinct files in 184 rows, 72 roles, leaves 432 in special scopes. Not a pass count. STATED cm6701 first ten rider files, 331 ordinary, guard0 53.69999s a77bef8ca9b6ac499f41aeef907fd828c449ba7e5873943895b581afc9dd04e0.
+
 Dec 19, 2026, status 463. T 4230/4249 assigned, NOT passed. STATED J cm6600: 254 missing flash inputs restored in the sparse copy, #128 alone passed 158 ordinary; proof 367e35ecd4ce3c87301b5872573d2b9382d8c516f725a6963324ab52e6803b08. #7 seven earlier, not rerun. J tsc no emit rc0 89.078s on 16073 paths. J #426 runner0 five ordinary 524.1118s; 946 files surveyed, not passed. Guard1 on 2277 extra .vitest-cache files; separate cm6597 read-only audit0 baseline packages intact. Retain stop.
 STATED K #363,377,378,287: 4+5+2+1 ordinary, guard0. #272 runner0 nine ordinary and C24 marked, #428 runner0 38 ordinary and b,d,f,t,p,q,n,u,v,w,g marked. No skips, todos or unexpected failures. Both guards stopped only on no-marks, no credit as clean. MEASURED these cases match OPEN and TODAY minus CURED. No independent WebGL proof. STATED #431/432 mock launch and exit: 3+9 ordinary, runner0 guard0, proof 7648a5f0c7f0c57d6ce634e2fcd9bbec661cd72291ee3f9e23bbf4b3f1f75a3e.
 
@@ -5196,6 +5212,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 19, 2026, status 464. MEASURED 3:27:04 PM MT 46 Astra helpers excluding lead. Wind cm6701-6745, 45 isolated testers issued 3:25-3:26 PM, 85 min incl idle each. Saddle #429 command 61422, issued 1797718863 until 1797723963, runner 3:23:18, 1900/3800s once. Prior Glass stopped on process identity at 3108.90s, UNKNOWN result. No duplicate. Wake active.
+
 Dec 19, 2026, status 463. MEASURED 2:34:56 PM MT four Astra helpers excluding lead: glass_rider_tester #429 ID 23054, chalk_strips_tester #52 ID 49015, chalk_sheets_tester #336/344/381 and chalk_command_tester #341. Smaller batches returned. Last two reported RAM holds 5424/5368 MiB. Glass issued 1797715360/61, Chalk 1797715958, 5100s each incl idle. Quartz notes only until 3:02:10 PM. Wake active.
 
 Dec 19, 2026, status 462. MEASURED at 2:00:47 PM MT four Astra helpers excluding lead: saffron_nine_tester (#426), jade_giants_tester (asset counts), juniper_capsule_verifier (types), juniper_menu_builder (review). Smaller runs returned, two Cobalt players waiting on complete site, separate machines for memory. Quartz ledger cm6553/6567 to 3:02:10 PM; aim cm6570. Cobalt to 3:15:10. Juniper type cm6577/6583/6585/6588/6591/6594 to 3:22:15; menu cm6587/6589 to 3:24:32. Wake active.
@@ -5462,6 +5480,8 @@ none
 none
 
 ## Push log
+
+- Dec 19, 2026, status 464. Notes parent agent/lead-progress-368 07c0ea96e670da4bf4f1c8630435fdf52b3dd1d1. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba. Private J trial/aim-462 4275560534b96fc5f2332364cc1cdb4fcd31d72f. K trial/aim-463 f92e29629b5c10529daae1458a109bfd614402ab joins fb7b73f9477eea81fc8994f7d29abe38b9fc8caf and 2109905e32b19b7d79fffd784b6e7994ff186b8f, only two tools and two new tests above J. No release, no merge to main. CLOCK unstaged.
 
 - Dec 19, 2026, status 463. MEASURED 2859 remote heads matched at 2:34 PM MT. Notes parent agent/lead-progress-368 b3891fa4abc9530435c4a2d6ab215b42d7b38da0. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba. J trial/aim-462 4275560534b96fc5f2332364cc1cdb4fcd31d72f. K trial/aim-463 f92e29629b5c10529daae1458a109bfd614402ab joins guarded-browser-463 fb7b73f9477eea81fc8994f7d29abe38b9fc8caf and stills-exit-463 2109905e32b19b7d79fffd784b6e7994ff186b8f. K tree 83ed200a095819d5312f25e626ae59094a4a329e, 86831 NUL rows SHA256 6635cf5cf1f74436b1a00bf76d6705772808da8661692c52c2d2676b6433406c. Two tools and their two new tests only since J. 4251 test files. CLOCK unstaged.
 
@@ -5783,6 +5803,9 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 19, 2026, status 464. MEASURED passive J review logs alongside pictures: 852x393 steering +829 throughout both sampled attacks, left bearing pi at start 463 then 0 at 529 after aim lifted. 1024x576 D +1000, pointer (65,520) then (965,55), greatsword aim 2.70255 then -0.51108 radians at starts 397 and 463. No aim clicks. These are attack starts, not JPEG ticks or proof of damage.
+- SHA256 of the two local receipts: 958eb186e710a178e4fb8b1919e7bfebc831a4c64bb40f03e0148e88e97d31f4 and ea563dae67f4b10e4fdd3decc837940a964c33347f0bbe8c4449767002cee0b9. Real device feel UNKNOWN.
 
 - Dec 19, 2026, status 463. STATED J private review copy 1137 files, 190046115 B, D.sha256 a7847471fb720cf0d94be464d74914b80d130f5a9e81d3aaf5ad8c5fa241abee. Browser responses 404/404 matched on each. Cobalt cm6612 upright: 12 owned drained, one unattributed remained. cm6614 tablet player0, guard1 at 428.946s, zero quiet samples, 80 cumulative unattributed, not 80 remaining. No ride. MEASURED matching RGB crops of START before/after: 312x66+42+721 and 308x78+666+628.
 - STATED K native sparse Chalk setups: 4091 and 4192 pack rows; strips 523 UI rows with six outside PNGs included and 218 proof files omitted. No approved-picture claim from sparse. AB/C only for sheets and command. No release.
