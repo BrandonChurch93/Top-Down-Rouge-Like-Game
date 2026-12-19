@@ -74,23 +74,40 @@ def _load(name, path):
 REL_CACHE = 'art/cache/'      # dk.art.path's own name of a cache picture, from the composer's root
 
 
+def _local(root, suffix):
+    """Only a relative name under the selected root may follow a planning alias."""
+    if os.path.isabs(suffix) or os.pardir in suffix.split(os.sep):
+        raise ValueError(f'unsafe composer path: {suffix!r}')
+    path = os.path.join(root, suffix)
+    if not _inside(path, root):
+        raise ValueError(f'composer path leaves its root: {suffix!r}')
+    return path
+
+
 def _stage(tool, cache):
     """Put the composer on the path and keep it from writing where it stands: the picture cache goes to `cache`.
     The art library is the planning's (<tool>/art/artlib.py), its pictures read from the repo's git objects."""
     sys.path.insert(0, tool)
     from PIL import Image
     sys.path.insert(0, os.path.join(tool, 'art')); import artlib
-    if not os.path.exists(os.path.join(artlib.REPO, '.git')): artlib.REPO = REPO       # the planning machine's root: the pictures are read from this repo's objects
-    real_open = Image.open
+    artlib.REPO = REPO       # even if the planning machine's checkout still exists
+    real_open = getattr(Image.open, '_lay_original', Image.open)  # do not chain earlier stages' caches
     from dk import shapes, el, art
     at = os.path.join(os.path.abspath(shapes.ROOT), 'art', 'cache') + os.sep
 
     def open_(fp, *a, **k):
-        if isinstance(fp, str) and not os.path.exists(fp):
-            if fp.startswith(KIT_AT): fp = os.path.join(REPO, fp[len(KIT_AT):])          # the planning's parts.json names its kit pictures from another root: read them from this repo
-            elif os.path.abspath(fp).startswith(at): fp = os.path.join(cache, os.path.abspath(fp)[len(at):])      # a cache picture: it stands in `cache`, not beside the composer
-            elif fp.startswith(REL_CACHE): fp = os.path.join(cache, fp[len(REL_CACHE):])      # the same picture by the name dk.art.path returns, read by a module that stands at the composer's root (land_rules)
+        if isinstance(fp, (str, bytes, os.PathLike)):
+            name = os.fsdecode(fp)
+            # All prefixes end in a separator. Never probe the old machine's paths.
+            for prefix in (at, REL_CACHE, *ROOTS):
+                if name.startswith(prefix):
+                    fp = _local(cache if prefix in (at, REL_CACHE) else REPO, name[len(prefix):])
+                    break
+            else:
+                absolute = os.path.abspath(name)
+                if absolute.startswith(at): fp = _local(cache, absolute[len(at):])
         return real_open(fp, *a, **k)
+    open_._lay_original = real_open
     Image.open = open_
     if not os.path.exists(os.path.join(shapes.ROOT, 'kit', 'kit_parts.json')):        # the composer's kit/ is in no tree: the kit's list is the repo's
         ids = {p['id'] for p in json.load(open(os.path.join(REPO, 'references', 'kit', 'kit_parts.json'), encoding='utf-8'))['parts']}
