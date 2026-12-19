@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 19, 2026, 2:00 PM MT checkpoint, status 462 on Astra. Phase 2. MEASURED portrait trial Z at 00:05 and 00:06: left stick held left, right stick up-right then down-right, Greatsword arcing above then to the right of the rider. STATED the new aim guided the next swing, not the one under way. No public change or decision needed. About 36 percent and Jan 13, 2027 are estimates.
+
 - Dec 19, 2026, 1:28 PM MT, status 461 on Astra. Phase 2. MEASURED private landscape stills: the same left stick position at 00:01, two rings and the Greatsword swinging right with Second thumb aim on, one ring and the sword left with it off. STATED the same two drags, negative horizontal speed in both rides, off persisted after reload. No public change or decision needed. About 36 percent and Jan 13, 2027 are estimates.
 
 - Dec 19, 2026, 1:02 PM MT, status 460 on Astra. Phase 2. MEASURED in the private PC trial and reported input rows: A rode left while two Greatsword swings aimed up-right then down-right without a click. In Steer with hold on, he stopped on release and finished the swing already underway. No change to public play. No decision needed. About 36 percent and Jan 13, 2027 are estimates.
@@ -1296,9 +1298,14 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 532 - Aim Off After Reload - 852x393.jpg. 44121 B SHA256 d5e39846b3ca9c2666c0a7ba5dcc0f7e839f3139b1b66c1dac9a30afae35d3c9.
 - Dusk Knight - Screenshot 533 - Swing Left With Aim Off - 852x393.jpg. 84676 B SHA256 ce25103568b1b3c355d0a85b43427a354cb3d4005946cc16ff6cd73ad623ef38. Z, emulated. Inspected, attached, digests rechecked. Game link instead of clip.
 
-Next screenshot number: 534.
+- Dusk Knight - Screenshot 534 - Riding Left and Aiming Up-Right - 393x852.jpg. 88033 B SHA256 3181cf31d6b7721b59b4e1d9b76fdb36b68e07cba859b8882f81684313ac63fd.
+- Dusk Knight - Screenshot 535 - Riding Left and Aiming Down-Right - 393x852.jpg. 87110 B SHA256 f034096b94384469826a7a7d0e6c4958bdf732ea44450e95ce7784a90feece78. Both Z, emulated touch. Original stills inspected, attached and rechecked. Game link instead of clip.
+
+Next screenshot number: 536.
 
 ## Clock
+
+Dec 19, 2026, status 462. MEASURED 461 marked 1:35:21 PM MT. Wake started 1:46 PM. Tick 1:59:53 PM MT, Phase 2 build 271.53 h. Quality not started. Game 0 used/18 h left; film 0 used/18 h left. Score and lowest UNKNOWN. No film renders, music, ElevenLabs calls or credits.
 
 Dec 19, 2026, status 461. MEASURED 460 marked 1:03:34 PM MT. Tick 1:26:49 PM MT, Phase 2 build 271.02 h. Quality not started: game 0 used/18 h left, film 0 used/18 h left. Score and lowest UNKNOWN. No film renders, music or ElevenLabs calls or credits.
 
@@ -1678,6 +1685,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 19, 2026, status 462. Distinguish the direction being aimed from the one a swing has committed to. No change to controls. Separate type and menu checks: keep every test in the type check, and real Git and every site dependency in the private menu build. Neither alone is a release. No new reference, override, game rule or Planner pick.
 
 - Dec 19, 2026, status 461. Apply the existing real-loop timeout to the three new controller-loss files, not a new exception or a weaker guard. Keep motion and weapon direction distinct in the touch comparison. Check the build composer against this checkout, never an old machine's absolute paths. No new reference, override or Planner pick.
 
@@ -2690,6 +2699,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 19, 2026, status 462. Addendum 052 whole checks owed. T #426 red; J verification under way. J #128 missing 254 tracked flash PNGs in its sparse checkout, not in the game. Large kit and sheets tests open. Level Select height excess is not proof of clipping: check scrolling and START on Borderland Keep 5 upright and tablet. Hardware feel and separate O4492 open. Lead disk 833 MiB below 855; no local sync of ledger. Play review 1 nonblocking.
 
 Dec 19, 2026, status 461. Need whole checks under 052 before main. T #426 red. New guard run on A to verify. Heavy picture sets, composer inputs, host, browser and listener work held. Separate O4492 after release and real-device feel still open. Lead disk 834 MiB below 855, no local sync of new notes. Play review 1 open, nonblocking.
 
@@ -4651,6 +4662,8 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 19, 2026, status 462. Keep T 4230/4249 assigned, not passed. STATED separately J 130 ordinary tests across host, pre-push, floor, controller-loss and legend (30+32+3+44+21). J #426 alone started 1:52:47 PM MT, 1100/2200 s. First J type check stopped at 2447.67 MiB free and first review build at 4063.95; neither passed, no index.html. New type transfer 46739358 B SHA256 9609af860d9d135a6df4994e930b700d3b21c067730475417faa23fcadce475b, 16073 files incl all 4249 tests. New private menu profile 8700 paths, J raw NUL SHA256 e49bec7f3765a7d223db468994ef03fd524bcba82a5c875f84a4b516c55f4e0c.
+
 Dec 19, 2026, status 461. MEASURED T 4229 + #165 = 4230/4249 assigned, NOT passed. 19 still unassigned in scope-p.txt order: 7,52,79,80,85,103,128,272,287,336,341,344,363,377,378,381,397,428,429. LF SHA256 3f786019642c0c47390f8795a3d2656a69adf580672cac89ad79ea2929029893. STATED T #165 seven ordinary, no skips, zero pale pixels in 1850 source and 939 packed frames; 97b1c5a4c37fc576aaaf87958686069fa61af379e51fae41f39f3c3086fcea67. No pass inferred for other files.
 
 Dec 19, 2026, status 460. MEASURED T 4226 + #263 + #425 + #426 = 4229/4249 files assigned, NOT passed. 20 left in scope-p.txt order: 7,52,79,80,85,103,128,165,272,287,336,341,344,363,377,378,381,397,428,429. LF names SHA256 50e5df377e111b334a399c0cb946d8f5cfd3bdb208fd1048ae4d38a8b1bf154d. STATED #263 eight ordinary including both conditional, #425 three ordinary. No marks, skips or failures in those two. No credit for timeouts or the 1041 limits read in 170 files. Lapis #53/51/289/339 45 ordinary and one expected failure already in the 459 chat. #426 has 946 nested files to load, not 946 passes.
@@ -5167,6 +5180,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 19, 2026, status 462. MEASURED at 2:00:47 PM MT four Astra helpers excluding lead: saffron_nine_tester (#426), jade_giants_tester (asset counts), juniper_capsule_verifier (types), juniper_menu_builder (review). Smaller runs returned, two Cobalt players waiting on complete site, separate machines for memory. Quartz ledger cm6553/6567 to 3:02:10 PM; aim cm6570. Cobalt to 3:15:10. Juniper type cm6577/6583/6585/6588/6591/6594 to 3:22:15; menu cm6587/6589 to 3:24:32. Wake active.
+
 Dec 19, 2026, status 461. MEASURED 3 helpers at 1:28:14 PM MT, lead excluded. Astra. Agate on guard, compiler setup and layout tools. Smaller tasks returned; remaining large runs need more memory or isolated inputs. Loom cm6412, Slate and Umber results cm6424-26. Amber A. Coral cm6422-23 held, prior scratch only. Silver cm6411/6429 notes only to 1:48 PM. Agate patience cm6414-21/6431 epoch 1797711852 cap 2:49:12 PM; project and composer cm6427-28/6430 epoch 1797712056 cap 2:52:36 PM. Wake active.
 
 Dec 19, 2026, status 460. MEASURED 2 helpers at 1:01:22 PM MT, lead excluded. Astra. Finished checks parked; Umber and Zinc reviewing the next nested test while larger jobs wait for measured headroom. Lapis cm6260-63, Jasper 6301/6325/6338, Loom 6331-32, Coral 6333-37. Static 6339-45. Umber patience cm6346-49/6353/6355 epoch 1797710331 cap 2:23:51 PM, AB and C only so far. Evidence 6350-52. Silver 6354 notes only to 1:48 PM. Wake active.
@@ -5429,6 +5444,8 @@ none
 none
 
 ## Push log
+
+- Dec 19, 2026, status 462. MEASURED 2856 heads. Notes parent agent/lead-progress-368 ac91657efa88bb9be82f9186c1052e2144922ae0. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba. J trial/aim-462 4275560534b96fc5f2332364cc1cdb4fcd31d72f tree eb87fd43b260fb2437444b14919ae00b02ee294d joins host-privacy-462 fc715689 and test-loopback-462 e4058a64 after compose-local-461 803de766. Seven commits, 11 paths since Z, tests/tools/composer only. MEASURED J raw Git rows 86829 NUL SHA256 6a3cfbecf3d71e055fceca1e2a94c58a11da230e108d3ad52cdf187d2be327aa. Hosted d323d3f2 unchanged; CLOCK unstaged.
 
 - Dec 19, 2026, status 461. MEASURED 2852 heads at 1:25 PM MT. Parent agent/lead-progress-368 24e953899319781853837421a62e6379469bfdad. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba. T trial/aim-452 4f6739183939f78cc02ddf319bb9fe40f3bb8231. Z agent/test-legend-453 0ca1c49b05c2aabd92bd2189cf8fd8dba6a6eeee. A agent/test-patience-461 9731952c02779ec393e08b1a1eb4cd6b228a3c9f sole parent Z. Exactly three first imports of limit-loop, no game change. A 86828 NUL rows SHA256 ada84ead28dd448ea2573c596a9e68c9656d07d3adbeec23f7d63397d7610694. Hosted d323d3f2 unchanged. CLOCK unstaged.
 
@@ -5746,6 +5763,9 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 19, 2026, status 462. STATED Z: held west through Greatsword attack 6 committed -45 degrees at tick 331. Right thumb moved during it; change visible at 358-362. Attack 7 committed +45 at 397. Log c7b48729511550bccca8d1e7b4dda359b72f41922a1eb2d4c21a792a85652118. No exact JPEG tick, hit or hardware claim.
+- STATED J cm6586: #7 prepared 7/7, #128 keys 157/158, no marks/skips, runner 1. JSON 32499fdf9b7dac7103c88ad27e47a95b8495d7fbaa67010ebe88c7bbf5eeb31b. MEASURED readKeys covers 32 parts, not only the 26 of the main test loop. assets-src/body-la1-houndmaster/flash/move-1.png tracked c77a3cc39256428ad111bdd792776ed236584409. Six extra flash directories 254 rows NUL SHA256 aab1dd363ef628663fe9674e937495f53818c17a9e8d09ee414bfbd40f720d74. Extend inputs, not the test. No credit for missing inputs.
 
 - Dec 19, 2026, status 461. STATED Z two fresh Chromium rides, same drags (186 to 99 at y287, 611 to 700 at y164). By steps 48/51 vx -4. Swing 2 starts 67, live 75, return 91. On: face right, sector -45/+45. Off: no second aim, sector 135/225. live.events 809488c4f38dfaf1439ff71ff1169cca2a9e51dc7263421c63bcc774165fe3ab. Not exact JPEG timing, hit or hardware proof.
 - STATED T #426 three of five outer passes. First ASK timed out at 893072 ms; 49 under 60000 ms vs five allowed in tap. 946 files, 12570 limits surveyed, not body results. Report 3bf4621fdb4ef13e12bec0980b1d7bcb5207c3230d4bda3affe124a37041dd73. A D1 19+8+17 ordinary, all 44 held 240000 ms not 5000, zero marked/skipped, guard and runner 0, proof 5cf946a8f7b13e7d3bc72a81dc4c8fdc350f57840ba9fe71cc608823a2da6ac0. D2 unchanged #426 alone, three CPUs, 1100 s estimate, 2200 hard including drain. No nested credit.
