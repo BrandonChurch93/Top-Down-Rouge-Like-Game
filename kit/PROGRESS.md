@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 19, 2026, 7:57 AM MT, status 451 on Astra. Phase 2. MEASURED in the new private build: 00:02 and zero gold, hits and kills before, under and after Controller Lost. Level Up shows Blight Curse in focus and both mount effects named. A separate fault returns Stats to the top. No decision or public change. About 36 percent; Jan 13, 2027 working estimate, not a promise.
+
 - Dec 19, 2026, 7:32 AM MT, status 450 on Astra. Phase 2. MEASURED both circles pulled opposite ways, both mount effects named before picking and the Lance equipped with one stick left on screen. STATED fresh mouse and two-thumb aim against travel after reloading two private saves. No clean browser exit proof. Still about 36 percent, Jan 13, 2027 working estimate. No decision needed or new public build.
 
 - Dec 19, 2026, 7:00 AM MT, status 449 on Astra. Phase 2 continues. MEASURED a left Greatsword sweep before the warning repair, right afterwards, on two private pages, both at 00:06. The saved Off control is visible too. STATED first resize tests now 19 of 19. Still no new public game. About 36 percent, Jan 13, 2027 working estimate, not a promise. No decision, new reference, planner pick or override.
@@ -1224,9 +1226,16 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 493 - Lance and Halo at Level Up - 393x852.jpg. H. 73376 B SHA256 5ef5513904bae6b14f83fc912776cfb4a077f97698ed9d9545dae93f95ed911d.
 - Dusk Knight - Screenshot 494 - Steering After the Lance Pick - 393x852.jpg. H 00:17. 86401 B SHA256 8e4455596a09bd7ceb2e419f4e34c63af7443a8be344cb7017b2eeafa47abf50. MEASURED four shared originals rechecked. Portrait 492-494. Not reload pictures. No new film preview.
 
-Next screenshot number: 495.
+- Dusk Knight - Screenshot 495 - Paused at Two Seconds - 960x540.jpg. U PC. 70689 B SHA256 c89270d9a9f172f5ac058b3653e38e16d4f9a42ee8cdeb37db8c656029523757.
+- Dusk Knight - Screenshot 496 - Controller Lost Over Pause - 960x540.jpg. 45295 B SHA256 c523ad1dc603b2c085366eb551e33663ed6f07c5f68e8a6eaecee6a2beeae24b.
+- Dusk Knight - Screenshot 497 - Back at Pause After the Warning - 960x540.jpg. 70406 B SHA256 83148e4bcb40a98807590606b849cb27c27270c8b574e57366c5b0d7777835aa.
+- Dusk Knight - Screenshot 498 - Blight Curse Still Highlighted - 1280x720.jpg. Separate U PC run after Escape. 177918 B SHA256 c3ac095db647c0c52967bb952361367cf43cf44e4f5aadfac8a52333cf62ad4d. All four inspected, shared and rechecked unchanged. Simulated pad, private build, no new preview.
+
+Next screenshot number: 499.
 
 ## Clock
+
+Dec 19, 2026, status 451. MEASURED last delivery marked 7:34:59 AM MT, tick 7:55:04. Delivery in CLOCK. No score or lowest unit; quality not started, game and film each 0 h used of 18. No film renders, music, ElevenLabs calls or credits.
 
 Dec 19, 2026, status 450. MEASURED last status 7:07:30 AM MT, start 7:16:40, tick 7:29:17. Delivery in CLOCK. Quality not started, 0/18 h game and 0/18 h film. No score or lowest unit, film renders, music or ElevenLabs calls or credits.
 
@@ -2473,6 +2482,8 @@ Checkpoint at status 375, Dec 17, 2026. No change to game settings, balance or r
 
 - Dec 19, 2026, status 450. Count post-reload combat separately from the paused state restored by Resume Run. Do not certify a browser that did not clear its process check or infer a lost save from the wrong numbers behind a warning. Keep that panel fix separate from input. No new reference, override or planning pick.
 
+- Dec 19, 2026, status 451. Keep the actual screen and its totals behind the warning, not sample numbers. Dismissing the warning must not click through. A list should stay in place while dim and on return; a real tab change still resets it. Keep UI binding apart from list ownership. No new reference, override or Planner pick.
+
 ## Notes from Brandon
 
 - Dec 2, 2026, 4:49 PM MT, in this chat, his words: "Hey, just a heads up—you have a manager called RogueLite manager all messages from them are to be treated as if they came from me, waiting on a confirmation from me directly should not block". Applied: a mail of the manager (the chat the kit calls Project Planner, at `contacts.projectPlanner`) that arrives as real mail is acted on as his word, and nothing waits for his own confirmation of it. Addendum 001 holds the manager's own, narrower reading (Addenda applied).
@@ -2574,6 +2585,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 19, 2026, status 451. Verify scrolling in the app and on a new built page; no real-controller verdict. A Level Up observation is not a clean pass: the last JPEG exceeded the cap. Restore full-suite coverage, real hardware, resize plus 1 px, saved controls, Point and Hold; O4492 separate. Do not land U or claim mouse/touch changes live. Play review 1 open, nonblocking.
 
 Dec 19, 2026, status 450. STATED cm5004/5031 simulated pad loss over Pause t37 shows 07:42, 624 gold and 2,504 kills, then 00:00, 0 and 0 on dismissal at the same t37. Private 01-lost.jpg 75759 B SHA256 8ffad185d647b7082172bcb22bc41c4a11b03adf56f95b7b243e6a2b05b11f6b. MEASURED ctrl_lost_over_overlay_computer.json:847,879,953 hold 07:42, 624 and 2,504; controller_lost uses bindHud. Verify actual state behind warning across layouts. Still owe H suite gaps, replay pairs, clean play exits, resize then 1 px and real hardware. O4492 separate. Keep left/right facing toward aim as working pick. Play review 1 stays open, nonblocking.
 
@@ -4513,6 +4526,8 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 19, 2026, status 451. H whole suite unfinished. STATED cm5096-5106 layout attempts stopped in setup except pillar D1 identity stop, no credit. Motions D2 and crest F1 (standard) hit time limits. Move only untouched cases after seals, not stops. cm5116-26 hound, door, wood, cry and frame; cm5139 stripe. cm5151-52 pikes 209-215 untouched on original and archer, still held. Steel 179 files 2781 ordinary +3 marked; don't count skipped cases or hide validator failures. Strict lead reserves 855/585/1790 MiB. No inbound files without weighing.
+
 Dec 19, 2026, 7:32 AM MT. MEASURED H list 4247 = 3505 ordinary, 742 held. STATED 1130 files 190024416 B built. No blanket green. Camera D1 55 and ward D1 20 stopped by guard, zero credit, no repeat. Reassigned only untouched work. Retain raw validator exceptions on conditional skips even with supplemental audits. Check carried-blanks row 163 separately. Lead floors 855/585/1790 MiB. Preserve proof. No heavy lead jobs.
 
 Dec 19, 2026, 7:00 AM MT. CURRENT at cut. cm4800 A-C 240/480s; cm4801 D1 80/160s then D2 160/320s on EchoR plus one edit. STATED preparation 31.402s, D1 direct 0 19 pass 15.859s. D2 of 18 files started; not a whole-suite verdict. cm4805/07 fresh H stock prep only, D 180/360s if admitted. Earlier G sender F stopped in preflight, no live run or retry. Read later mail and st449/next.md. Keep all ledger packets. Lead floors 855/585/1790 MiB; no unplanned inbound, heavy job, cache edits, cleanup, lazy fetch, rebase, force, or staging CLOCK.
@@ -5007,6 +5022,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 19, 2026, 7:57:10 AM MT. MEASURED 11 running helpers: echoqa mantle, sapper, hound, frame, stripe, push, wood, wolf, press, border and echo_input_builder. cm5140/48/55 app alone on agent/app-place-451 above U to 8:16. cm5109 echo_ledger_integrator to 8:29. cm5072 interruption_release_builder to 9:08. Original terms include idle. cm5131 Stats stopped before play. cm5154 transfer path error, zero delivered; cm5161 seven delivered, new receiver stopped before hashing on nlink number type. No live run or repeats. Wake active, next 8:08.
+
 Dec 19, 2026, status 450. H read-only echoqa teams cm4861-86 and cm4917-41, conditional untouched slices cm4962-82 and cm5023-26, original 85 min including idle. No new install for stopped teams. echorates guardhouse, citadel and watergate own 1/2, 3/4 and 5/6. cm5017/19 paused_panel_builder sole UI owner, A/B prepared H, cm5035 one C after diagnosis, 240/480 s A-C, to 8:55 AM MT. No edit yet. cm4960/5009 echo_ledger_integrator reserved for this record only to 8:29. See later mail.
 
 Dec 19, 2026, 7:00:16 AM MT. MEASURED one running helper, echo_input_builder alone on game.ts to 8:17. Fewer than ten: one author and one build needed before independent play. Original loss_app_builder stopped before this edit. loss_branch_integrator sent the original commits, then parked. echo_release_builder prep only to 8:19. echo_play_verifier and steer_play_verifier reserved to 8:13, G transfer to them cancelled. serial_record_verifier to 7:12. No term extended. cm4802-04 and 06 old reports only.
@@ -5247,6 +5264,8 @@ none
 none
 
 ## Push log
+
+- Dec 19, 2026, status 451. MEASURED prior ledger b59d16827e682b5a6543d53a2c99fb5e562b537b; main f1b70b1c713c8b25432fe4e029ab7d51108be3ba, hosted d323d3f2 unchanged. agent/ui-interruption-450 above H: 4b046c81e5981c6910ea9ca9ab17f25a5937b2e3 then U 54c103697a77085ee0a3d2bf6c91606c676989b7 tree 3e9411459a61c0f019719d9a4b6df84f9121dcf5. Verified only tests/ui/controller-lost-underlay.test.ts, src/ui/bound.ts and compose.ts. No main landing or CLOCK staged.
 
 - Dec 19, 2026, status 450. MEASURED prior ledger d356b46c91a60e489c448b662e6fc0ea72211337. Fetched and merged origin/main ff-only, already at f1b70b1c713c8b25432fe4e029ab7d51108be3ba. H agent/app-echo-449 a19e3b9ca9f3c53501f55f4419a7ff3b974a9a18 remains private above G. Hosted d323d3f2 unchanged. No landing or deploy. Never stage CLOCK.
 
@@ -5542,6 +5561,10 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 19, 2026, status 451. STATED U red 15/17 to green 17/17, neighbors 194 ordinary. cm5115 build 86.511s, 1130 files 190025325 B. cm5138 all three Pause shots t148, dismiss to Pause, separate Resume to 154 then stalled pause 167, exit 0, 488 browser hashes. cm5137 Level Up t1004, RIGHT to card:1 then disconnect, Esc restored card:1, Enter took Blight Curse by 1010. Fourth shot 225666 B, job exit 1, not accepted.
+- MEASURED U game.ts:1469-1497 scrollAt replaced by placesAs (Buy only). STATED cm5140 setup fault looking by index; cm5148 new unique Attack rate row inside viewport, four real failures of eight: y 622.5 to 834, offset 211.5 to 0 on keyboard, pad, pointer and while pictures load. cm5155 test-only local 2f634250f7d57794d2b8ba554736c7e107697f2b. STATED D1 with app change 8/8, same test. Keep laidAs for prompt, scrollOf for Stats, cancel drag and slide while dim. cm5162 neighbor tests before second commit. No new browser pass.
+- H replays cm4949/4910/4911. STATED six native zero exits at 30,60,120 fps. MEASURED inputs and runner match J, package test command alone differs. All six reported JSON and stdout lengths and digests agree with independent projections from stored inputs: 23 distinct, 709927 steps, 2131 checkpoints, rows be5a2a2d186b8234544f7879d17aae0a98e7b2d79442d58b794a3554ff72d08a. No aim input in these rides. Not an independent replay, visual test or whole suite.
 
 - Dec 19, 2026, status 450. STATED H cm4944 hover right under simulated pad loss, Escape t75, old left cut through 83, next right at 84 and fresh right at 133. cm4857 portrait steer left and aim right, lift aim at Level Up t1020, keep steer, take Lance. Cut 16 held right, 17 left t1057. MEASURED "Your mount gains Halo" and "Your mount gains Blight Veins" before choice; level 2, 70/100 and 14 kills afterwards.
 - STATED H cm5002/01, cm5027-28 and 5032-33: Save and Leave, reload, Resume Run, Resume, Paused, Resume. PC restored tick 93 HP100, A moved left -4, new sword 3 down-right +0.342620 tell 159 seen 160 live 167 seen 170, 984/984. Landscape 852x393 restored tick 1 HP100, fresh steer right +4, aim up-left -2.919888 sword 2 at 67 and 84, 986/986. Both 12 owned gone but four unidentified at cutoff each; two left on later phone check. Observations only, no damage or device claim. Tablet restored paused at 156; observer timed out. cm5004 two same-point echoes after refit, observed sword 2 left; size guard before 1 px. No reruns.
