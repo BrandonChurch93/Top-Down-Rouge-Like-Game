@@ -4,6 +4,9 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 19, 2026, 4:47 AM MT, status 445 on Astra. Phase 1 done, Play review 1 open. Phase 2 engine and blockout in progress. MEASURED the earlier private PC ride after Level Up: the rider went left while aiming up-right. In replay, moving just that aim one step later flipped the new sword cut left but kept the Lance pointing right during its strike. No hit in that interval. Not the controls candidate, a phone or the public copy.
+- Both new held-thumb checks stopped on the title before input. Cause UNKNOWN. Keep working. STATED about 36 percent overall, Jan 13, 2027 a working estimate. No new release, override, reference, pick or decision needed.
+
 - Dec 19, 2026, 4:23 AM MT, status 444 title check on Astra. MEASURED on the earlier joined trial: all five in the last file passed. 4240 of 4240 files accounted for; 4233 ran tests, seven entirely skipped. 67819 ordinary passes, 89 failed as marked, 333 skips and eight to do. Not one green full run. The newer controls and the public game are different versions. Phase 2 continues. No decision needed.
 
 - Dec 19, 2026, 4:19 AM MT, status 444 compiler update on Astra. MEASURED: the controls branch passed the serial TypeScript check. Its 309 focused test cases passed separately. In the private keyboard replay the old cut finished right and the new cut went left after choosing the Lance. Still not proof of cursor or two-thumb play on that version or of a browser save. No change to main or the play copy. No decision needed.
@@ -1181,9 +1184,14 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 475 - Ride on the Smaller PC Window - 960x540.jpg. Full title and Ride button from the private H plus seven AB app changes at 960x540. Not the hosted game. Sent 111608 B SHA256 53b1c30a09091ed5cdef552aa35afddbcd5ed2e28219463f1708ed0aa0a9251b.
 - Dusk Knight - Screenshot 476 - Choosing the Lance With A Held - 960x540.jpg. Same ride before the pick. Level 2, 90/100 health, 9 kills. The three choices include Knight's Lance (Halo), Blight Curse (Blight Veins) and Troll's Heart. Sent 120698 B SHA256 71294d5b02f47da68efdf592002040cbd610e638d2338be38d105e94ca3b7eba. Both inspected whole and rehashed. The picture does not prove the key, attack or a save. No post-pick frame passed. No reference or override added.
 
-Next screenshot number: 477.
+- Dusk Knight - Screenshot 477 - Level Up Before the Lance Pick - 960x540.jpg. Private H mouse ride, 90/100, eight kills. Knight's Lance with Halo, Blight Curse with Blight Veins, Troll's Heart. Sent 123360 B SHA256 846047504c6e71a4fb8316bbe20a830048cd25498958e7a62f54639fabeebeeb.
+- Dusk Knight - Screenshot 478 - Aiming Up-Right After the Pick - 960x540.jpg. Same ride at 00:17, sword and Lance equipped, marker up-right. Not a picture of a hit or a save. Sent 159624 B SHA256 58dfbfc1ca8c44d1634911db41eec972eba8e578f5c1006725e3738380b023ea. Both inspected and rehashed.
+
+Next screenshot number: 479.
 
 ## Clock
+
+Dec 19, 2026, status 445. MEASURED last status tick 4:25:07 AM MT, new start 4:46:23 AM MT, 21 min elapsed. Phase 2 build time 263.31 h. Quality not started, stand-ins remain. Game and film each 0 of 18 h used, 18 left. Unscored, no lowest unit. No music, renders or ElevenLabs calls or credits. CLOCK logs actual delivery.
 
 Dec 19, 2026, status 444. MEASURED wake start 3:16:43 AM MT, last delivered status 3:23:12 AM, tick 3:53:01 AM, 30 min since 443. Phase 2 build time 262.43 h at this tick, measurement only. Quality clock stopped, stand-ins remain. Game 0 of 18 h used, 18 left; film 0 of 18 h used, 18 left. No comparison set scored, project and lowest unit unscored. No renders or ElevenLabs calls or credits this interval. Clock records actual delivery separately.
 
@@ -2384,6 +2392,8 @@ Checkpoint at status 375, Dec 17, 2026. No change to game settings, balance or r
 
 - Dec 19, 2026, 3:20 AM MT, status 443 setup. Change only the warm locked dependency admission to greater than 6080 MiB effective; retain strict 5120 live stop. Prior H low B 6340665344 to C 5900206080 was about 420 MiB apart, not a guaranteed peak. Allow 960 MiB extra, over twice that difference, rather than a cold checkout estimate of 6350 that neither staged copy could reach. No credit for reclaimable files. Guard the minimum of available host and ancestor headroom, shared space, disk and process reserve throughout. No change to the game, the automatic pause or any pass criterion.
 
+- Dec 19, 2026, 4:47 AM MT, status 445. Compare actual input onsets, choices and attack shapes. Even identical after-pick checks and paths can hide opposite swings. A server 200 does not clear a canceled transfer. Retain failed trials. No retries, dropping prefetch, bypassing pause or weakening the gate. New T-keep protocol only: one move, passive prefix checks up to 24 waits of 12 ms under 500 ms. Not yet proved on the page.
+
 - Dec 19, 2026, 4:23 AM MT, status 444. Close only the joined file count after comparing the independent reader with the Git source list. Title only once. Keep all 25 unseen and 160 covered distinct from the 972 standing observations; do not claim a visual pass for every layout. Do not add the later 309 or compiler. No game merge.
 
 - Dec 19, 2026, 4:19 AM MT, status 444. Accept the compiler result on the exact controls selection only after independent readback, not as another test file or a game release. Keep both the private replay and the inconclusive save observation. With only eight narrow reads and no logged backend, neither a save failure nor a save success is proved. The two canceled control requests fit the title warm-up path; no evidence to change the request policy.
@@ -2501,6 +2511,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 19, 2026, 4:47 AM MT. O3282 H files accounted only. O4495/4496 still need matched real PC and touch, actual post-pick attack, save/readback and reopen. Trace title first. Keep 067 separate, O3091, O4492, O4515-19, clipped aim knob and 33 missing Vane poses open. No evidence yet for a physical device.
 
 Dec 19, 2026, 3:54 AM MT, status 444. No issue closed. O3282 still needs the final title layout file with both setups on H. O4495 and O4496: the candidate page now reached a pick and the replay confirms the turn at that step. Still need matched original and candidate through acceptance and a new attack, storage confirmation, and genuine mouse and touch checks across changes, pause, resize, reload and reconnect. Confirm saved PC preferences and both thumb release orders, including neutral, both phones, tablet, and High quality. Physical phone feel UNKNOWN. Keep O3091, O4492, O4515 to O4519, the clipped aim knob and 33 missing Castellan Vane attack poses open. The 18 files are not the full regression gate.
 
@@ -4422,6 +4434,8 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 19, 2026, 4:47 AM MT. CURRENT at cutoff. Read newer mail and st445/next.md first. In /home/user/workspace/dusk-knight source /tmp/v/m214/st445/env.sh; set -eo pipefail. Use $p, not main; H is $joined430 not $t76. 444f synced. Preserve eight deltas plus st445/delta445.json. record.cjs verify child, filtered fetch progress only, sync once if due. Entries ledger 855/585/1790 scratch 850/585/2080 MiB, serialize. No big jobs or more files to lead. No cleanup, lazy fetch, touching cache, links, old trials, CLOCK staging, rebase or force. Wake active, next 5:08 AM MT at check.
+
 Dec 19, 2026, 4:23 AM MT, status 444. CURRENT over 4:19 on differences. cm3382 finished, no retry. cm3764-69 done. cm3770 for lead_record_verifier title only through 4:27 AM. Read later messages. 444e synced. Keep prior seven deltas plus st444/delta444f.json. Check 444f by recordf.cjs verify, filtered fetch progress only then sync if still due. No new incoming proofs to lead. Same room rules. Wake active. Next Phase 2: matched mouse and two-thumb rides around Level Up, pause, release order, save and reload on the exact controls branch. Keep title prefetch and automatic pause intact. No rerun of the spent page orders.
 
 Dec 19, 2026, 4:19 AM MT, status 444. CURRENT over 4:16 on differences. Read later messages first. cm3761 commissioned, cm3762 for the ledger, next cm3763 unless superseded. Half-hour wake active; next 4:38 AM at check. Source /tmp/v/m214/st444/env.sh; set -eo pipefail in /home/user/workspace/dusk-knight. Use $p not main for status and $joined430 NOT $t76 for H. Preserve all six earlier delta files plus st444/delta444e.json. 444d synced. Use recorde.cjs verify then fetch filtered progress branch and sync 444e only if still due. Same 855/585/1790 ledger and 850/585/2080 scratch entries MiB, serialize reads, no inbound lead data or heavy jobs. Do not change old worktrees, caches, hard links, runs or index, stage CLOCK, prune, rebase, force, repeat or lower floors.
@@ -4895,6 +4909,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 19, 2026, 4:47 AM MT. Three helpers running at 4:46 count; fewer than ten to isolate writes and avoid duplicate runs. cm3922/23 spent. cm3927-31 static only. choice_field_original H and choice_field_controls C through 5:50, retain at least 2585/2842 incl 672; no launch. aim_rim_builder sole author through 5:54. app_rim_integrator through 6:03, C isolated stock test RED pending. field_record_verifier cm3901 through 5:50, docs only. Next cm3932 unless newer.
+
 Dec 19, 2026, 4:23 AM MT, status 444. Title producer done, raw seven originals held there and on batch_receipt_reader only (cm3767,68). Both parked; no second run. cm3769 runtime floor clarified. Ledger seat cm3766 one more small title packet if in by 4:24. Prior deadlines otherwise unchanged. Fewer than ten to avoid duplicating work and to protect storage.
 
 Dec 19, 2026, 4:19 AM MT, status 444. MEASURED list at 4:19 AM: three running - trial_title_cold_verifier and two small-page reviewers. The latter returned notes and stopped. Fewer than ten to avoid repeating the long run or overlapping writers. choice_integrity_verifier until 5:32 AM, original compiler complete, cm3761 text only. batch_receipt_reader new independent Astra reader cm3754, empty preflight 17840/3978/7356 MiB, 96 MiB total incl 32 reserve, 75 minutes through 5:33 AM. cm3757 done. Later title read up to 20 MiB by separate order only. lead_record_verifier cm3755: one more progress packet by 4:22 AM, ends 4:27. trial_types_verifier held; app_choice_packager parked.
@@ -5117,6 +5133,8 @@ none
 none
 
 ## Push log
+
+- Dec 19, 2026, 4:47 AM MT. MEASURED 444f progress only 7fe911734ae19d8756437fcaf632440ed5ffa5be blob b23e282ea2a3e64aed97bf0715f4d04281c8c6b4. All 2841 heads matched. Main f1b70b1c fetched and merged, already current. H 7c57d83b, C 06616ad7. Neither ready to land. Play copy d323d3f2 unchanged.
 
 - Dec 19, 2026, 4:23 AM MT. MEASURED progress 444e d2e00bfaa4046a0ca71e2681b9c1c56d3ae74553 child of 47da980b99c7f123042c54236b93b43cf566d0b8, verified and synced. Only kit/PROGRESS.md, 3487989 bytes aa2423a52801d3c2eb8fa18c95f557e10eb59b5d SHA256 0b72ed4dd903a11cb9bc3cb3424ec07b1e094a2572c06fa1682d514cc09e4830. No change to main, H, controls or hosting.
 
@@ -5394,6 +5412,9 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 19, 2026, 4:47 AM MT, status 445. MEASURED H P-awake 980 B selected fields 91a2b91d, 1117 steps, 13 commands and four checks on earlier start. Pick G1077, steer and aim G1080. T1005-07 stationary, new sword locks T1008, live 1015-23. Lance right 1011-18. Four-case readback 61fc9958a3cd225ce900cee9e8ac1ab1c90dce69cc1503c1695d27bd0015eb28: move only aim to T1009, 1011 or 1012 in simulation; all three turn sword left, last also turns the first live thrust step left. No browser persistence proof.
+- STATED C P-awake and T-lift canceled LA1 fetches; H T-lift missing move by first read. FieldKeep 72755 B 3ea7d257, 40 fixtures, static review. T-keep both stopped on canceled title requests, no inputs. H f41ca078 C ad0f0cea, drained. cm3911 verified C offline dependencies 5481 files 7 links a1d1fb0b, not npm success. cm3924-25 one test 3493 B bd021bae, no production edit. Prove numeric red first. Keep anchor, ray and size; change drawing only.
 
 - Dec 19, 2026, 4:23 AM MT, status 444. MEASURED st444/joined.cjs check 3b7c7f8455000e8b5c9f6dfdfc8ed9ef9ad731965d0609e61b2382bab0f80e96 confirmed H 7c57d83b only, seal dd53b025bc0f452acdf31eac82db38717a1398a859f2d7eb00e09456d95d1872 proof e7a89e12a913524c47f2db000ff8d25a42c5e0ecd2e3eddfe8132e8f4f6c17e6. Paths digest 9dd2f753b3b8cc51396eb9d54b044d39b5640006324c6460f0acc2d9a9826ae4, none left. Five more ordinary, reordered, omitted, duplicated, skipped, retitled and recount rejected. No new execution by lead.
 - cm3767 independent seven files 219080 bytes, filenames lengths and hashes a996cdf746c26e7ebda921902cad90a9d38a5dcddc0ff1c0b466c56bdff40785. Ordered five statuses and labels match st443/lot.cjs a0dbd98cb3433b9a8ca56b7cd63e20e17577d392e4d784f46d20493977fc08c3. 58 groups, 116 turns, open/125/150 text totals 397/386/374. Wide, tablet, upright, sideways 306/306/236/309; 0 hanging; 155 covered upright and five tablet. Unseen not individually named. No frames delivered from this test.
