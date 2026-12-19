@@ -1,3 +1,4 @@
+import '../ui/fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { aimDrawn, stickCircles } from '../../src/app/stick-look';
 import type { AimNow, StickCircle } from '../../src/app/stick-look';
