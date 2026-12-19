@@ -665,6 +665,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * list of the interface: such a press never steers, the lead's ruling of Dec 4, 2026, 9:56 AM MT, A 2).
    */
   const mouse: { at: { x: number; y: number } | null; held: boolean; out: boolean } = { at: null, held: false, out: false };
+  // Like mouse.at, the last place heard belongs to the page; the guard below belongs to one ride.
+  let mouseClient: Pick<MouseEvent, 'clientX' | 'clientY'> | null = null;
   /** The controller's right stick after its dead zone at the last read (null: no controller), and the facing side told last (R101). */
   let padAim: { x: number; y: number } | null = null;
   /** The right stick was out of its rest at the read before: it steps no list until it has been at rest (src/app/inputs/intents.ts, `stickStep`). */
@@ -724,7 +726,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let uncountedAt: NonNullable<typeof mouse.at> | undefined;
   let roamedUnderLoss = false;
   function pointMouse(at: NonNullable<typeof mouse.at>, e: PointerEvent): void {
-    const moved = mouse.at === null || mouse.at.x !== at.x || mouse.at.y !== at.y;
+    const { clientX, clientY } = e;
+    if (!Number.isFinite(clientX) || !Number.isFinite(clientY)) return;
+    // A refit can move the canvas point under a still mouse, or hide a real move.
+    const moved = mouseClient === null || mouseClient.clientX !== clientX || mouseClient.clientY !== clientY;
     const drag = e.type === 'pointermove' && e.pointerId === dismissPointer && e.buttons !== 0;
     if (!drag && e.pointerId === dismissPointer) dismissPointer = null;
     if (drag || core.ui().controllerLost === true) {
@@ -733,9 +738,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (e.type === 'pointerdown') { dismissPointer = e.pointerId; roamedUnderLoss = false; }
       else if (!drag && moved) roamedUnderLoss = true;
       uncountedAt = at;
-    } else if (moved) {
-      aimBeforeLoss = undefined;
+    } else if (aimBeforeLoss !== undefined) {
+      // Count from the spent contact in today's rectangle. After the first real move
+      // even an echo must leave that origin alone: small moves can still add up.
+      if (mouseClient !== null) uncountedAt = moved ? toCanvas(mouseClient) : at;
+      if (moved) aimBeforeLoss = undefined;
     }
+    mouseClient = { clientX, clientY };
     mouse.at = at; mouse.out = false;
   }
   function combatPoint(at: typeof mouse.at): typeof mouse.at {
@@ -2427,7 +2436,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!core.pressed()) return;
     if (pasteHeard(core, e.clipboardData)) e.preventDefault();
   });
-  const toCanvas = (e: MouseEvent): { x: number; y: number } => {
+  const toCanvas = (e: Pick<MouseEvent, 'clientX' | 'clientY'>): { x: number; y: number } => {
     const r = canvas.getBoundingClientRect();
     return { x: ((e.clientX - r.left) / r.width) * canvas.width, y: ((e.clientY - r.top) / r.height) * canvas.height };
   };
@@ -2774,6 +2783,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (e.type === 'pointerup' && !mouseSteers()) {
         const at = toCanvas(e);
         if (Number.isFinite(at.x) && Number.isFinite(at.y)) {
+          mouseClient = { clientX: e.clientX, clientY: e.clientY };
           mouse.at = at; uncountedAt = at;
         }
       }
