@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 19, 2026, 8:50 AM MT, status 453 on Astra. Phase 2. MEASURED on the private trial: the two touch sticks point opposite ways. At release both disappear and the marker points left. PC shows both sides of a downward Greatsword sweep. A test now checks the actual menus under Controller Lost. No change to play on main. No decision. About 36 percent, Jan 13, 2027 working estimate.
+
 - Dec 19, 2026, 8:23 AM MT, status 452 on Astra. Phase 2. MEASURED the scrolled Stats picture before Controller Lost and after Escape is identical down to the last byte. The warning leaves the list dimmed behind it. This is a private trial. No new public play or decision. About 36 percent, Jan 13, 2027 working estimate only.
 
 - Dec 19, 2026, 7:57 AM MT, status 451 on Astra. Phase 2. MEASURED in the new private build: 00:02 and zero gold, hits and kills before, under and after Controller Lost. Level Up shows Blight Curse in focus and both mount effects named. A separate fault returns Stats to the top. No decision or public change. About 36 percent; Jan 13, 2027 working estimate, not a promise.
@@ -1238,9 +1240,16 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 501 - Controller Lost Over Scrolled Stats - 852x393.jpg. 41070 B SHA256 f5be8473942b4cf126e5afbfdec159cd514c5cc87af20fdbdbdfb5be835d7a7b.
 - Dusk Knight - Screenshot 502 - Stats After Escape - 852x393.jpg. 62818 B SHA256 e85424a69694937bfe7ceb2d0f5de992320bd6cadac1fa5138ac471b69604948. All four private trial T, inspected, shared and rechecked unchanged. Simulated controller. Hosted game instead of a new clip.
 
-Next screenshot number: 503.
+- Dusk Knight - Screenshot 503 - Steering Left and Aiming Right - 844x390.jpg. 00:06. 87191 B SHA256 9e43d9b238aeadb62e2804a93ebabdbff3a2a2c484068c93f3971fa0831e3025.
+- Dusk Knight - Screenshot 504 - Facing Left After Both Thumbs Lift - 844x390.jpg. 00:07. 87330 B SHA256 6ebc738867b32ae76073bd8ea3e7f41af5b2976e23781b46b60dc5bc59d026f1.
+- Dusk Knight - Screenshot 505 - Greatsword Sweeps Down-Right - 960x540.jpg. 125814 B SHA256 5f755ad19dc062e1f05642f42885153617ed3d5b36e3ffa2a34181783ad9759d.
+- Dusk Knight - Screenshot 506 - Greatsword Sweeps Down-Left - 960x540.jpg. 126047 B SHA256 1a57f65f450a7c058cb557bdd113f2c10958a00fbcfeb48c3fd956dc61178b4b. PC pair 00:15, 90/100, 8 kills. Private T browser shots, inspected, shared, verified unchanged. Hosted game instead of clip.
+
+Next screenshot number: 507.
 
 ## Clock
+
+Dec 19, 2026, status 453. MEASURED delivery 452 marked 8:27:37 AM MT, new wake start 8:46:37, tick 8:49:32. Build Phase 2 267.10 h. Quality game 0 used and 18 left, film 0 used and 18 left; not running. No score or lowest unit. No film render or ElevenLabs calls or credits. No music. Delivery in CLOCK.
 
 Dec 19, 2026, status 452. MEASURED prior delivery marked 8:03:33 AM MT; tick 8:23:38. Phase 2 build 266.78 h. Quality not running: game and film 0 of 18 h each, each has 18 left. No comparison score, lowest unit, film render, music, ElevenLabs call or credit. Delivery in CLOCK.
 
@@ -2493,6 +2502,8 @@ Checkpoint at status 375, Dec 17, 2026. No change to game settings, balance or r
 
 - Dec 19, 2026, status 451. Keep the actual screen and its totals behind the warning, not sample numbers. Dismissing the warning must not click through. A list should stay in place while dim and on return; a real tab change still resets it. Keep UI binding apart from list ownership. No new reference, override or Planner pick.
 
+- Dec 19, 2026, status 453. The two touches and release are observations only. Do not count a failed process check as a pass. Keep the current Pause or Leave prompt in the test, not a sample, and assert that the player cannot save after losing ownership. No new reference, override or Planner pick.
+
 - Dec 19, 2026, status 452. Count the wheel and Escape route only. The first low touch rides on either side per 066. A mouse-directed attack is not a controller reconnection test. Keep earlier stops separate. Do not drop a case or relax a limit to land a batch. No new reference, override or Planner pick.
 
 ## Notes from Brandon
@@ -2596,6 +2607,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 19, 2026, status 453. Need clean paired touch run, physical feel still UNKNOWN. Hold, movement by a single pixel after controller loss, and independent cursor direction versus riding in Point not cleared by these stills. O4492 separate. Whole T suite and next private join outstanding, 052 hold. Play review 1 still open, nonblocking.
 
 Dec 19, 2026, status 452. T whole suite open, including 430 files outside the first 3819. Real device feel, paired thumb on latest trial, saved settings in play, Point, Hold and movement by 1 px after loss not cleared. O4492 separate. No approval inferred. Play review 1 open, nonblocking. No release yet.
 
@@ -4539,6 +4552,8 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 19, 2026, status 453. T 4249 stock files. First assignments cover 3819, not a pass count. Scope outstanding asset and fixture dependencies, including the 430 outside that set. Check exact ordinals and initial stops before another assignment. Supplement N: torch after D1, crest after D4, previously unlaunched only, exact 22639 paths. Standard D2 timed out, 19 files not counted. Preserve 855/585/1790 MiB on lead. Do not retry unchanged work.
+
 Dec 19, 2026, status 452. T roster 4249 files, SHA256 d3890f5e7cd6ba670cc70e4a34d5c9507163607e91e7b9dec68c0c105e539ba7. Rider 1276, effects 1263, tools 991, site 719. 62 assignments, 176 ordinary slices. Setup expected 240 s hard 480; launch estimates and twice limits in T-queue.json. Eight layout setups stopped before tests. L keeps all 3914 layouts, 22557 paths. Check empty stock fixture parents by exact name and identity. Only unlaunched work, no relaunch or credit for stops. cm5297 missing land_view under elites, no C/D. Main hold under 052. Lead reserves 855/585/1790 MiB.
 
 Dec 19, 2026, status 451. H whole suite unfinished. STATED cm5096-5106 layout attempts stopped in setup except pillar D1 identity stop, no credit. Motions D2 and crest F1 (standard) hit time limits. Move only untouched cases after seals, not stops. cm5116-26 hound, door, wood, cry and frame; cm5139 stripe. cm5151-52 pikes 209-215 untouched on original and archer, still held. Steel 179 files 2781 ordinary +3 marked; don't count skipped cases or hide validator failures. Strict lead reserves 855/585/1790 MiB. No inbound files without weighing.
@@ -5037,6 +5052,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 19, 2026, 8:49:56 AM MT. MEASURED 10 running helpers not counting lead: trial mantle, sapper, hoof, flanks, ward, rider, border; lean motions, archer; reserve torch. cm5434-35 crest and torch, isolated Astra from 8:46:46, 85 min incl idle. cm5383 field_ledger_integrator for progress alone until 9:44. cm5406 legend_roads_builder test on T. Wake active.
+
 Dec 19, 2026, 8:23:24 AM MT. MEASURED 39 running helpers: 23 trial, 14 lean, echoqa press and border. cm5109 echo_ledger_integrator until 8:29. T private QA place, hold, travel; separate wheel, thrust and offset. Original trial testers cm5220 contact; 5226-29 replays sentinel wolf pikes; 5231-41 gallery pursuit range chase beam rescue sound meal pillar plots sheets; 5246-52 motions border course rider stripe camera steel; 5263-69 archer cry chief ward standard menu warning; 5291-97 quarry retreat flanks crest wood thorns relics. L cm5282-88 gallery archer motions camera standard pause plots; 5298-5304 frame pillar sound meal rescue beam sheets; 5305-07 ribbon marks trim. cm5308-16 walls hoof lane push press plinth chest door bars; cm5328 second empty directory for bars only. Four more refused at 50 concurrent; no runs. cm5307 trim checked scope and stopped before C, needs missing PNGs. Capped at 85 min including idle for T testers. Camera and standard split after original D2. Wake active.
 
 Dec 19, 2026, 7:57:10 AM MT. MEASURED 11 running helpers: echoqa mantle, sapper, hound, frame, stripe, push, wood, wolf, press, border and echo_input_builder. cm5140/48/55 app alone on agent/app-place-451 above U to 8:16. cm5109 echo_ledger_integrator to 8:29. cm5072 interruption_release_builder to 9:08. Original terms include idle. cm5131 Stats stopped before play. cm5154 transfer path error, zero delivered; cm5161 seven delivered, new receiver stopped before hashing on nlink number type. No live run or repeats. Wake active, next 8:08.
@@ -5281,6 +5298,8 @@ none
 none
 
 ## Push log
+
+- Dec 19, 2026, status 453. MEASURED ledger 452 f1c3789a3c89db5edec4f36bb2b1950e0b0e0eaa. agent/test-legend-453 0ca1c49b05c2aabd92bd2189cf8fd8dba6a6eeee sole parent trial/aim-452 4f6739183939f78cc02ddf319bb9fe40f3bb8231, tree 7920167afed098d546ea58af576c807e10b3fb67. Only tests/app/legend-pair-roads.test.ts changed, blob b41ac6f29d60831e78554f70665b9e457f07179d 25691 B SHA256 593d9fac96096bfb7c1281448fc862465db7c5ab9464c04ed4291be003d5f81d. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba and hosted d323d3f2 unchanged. No CLOCK staged.
 
 - Dec 19, 2026, status 452. MEASURED prior ledger 8213455602b8d6620038e58c819064c46977c2c1. agent/app-place-451 above U: 2f634250f7d57794d2b8ba554736c7e107697f2b test, 9f30bc8fb82467ae577d8a67c98c012098b7041a app. trial/aim-452 4f6739183939f78cc02ddf319bb9fe40f3bb8231 parents 995f0e181fc2092d5644ee57efc89ecba3d51149 and that app, same tree d20842d45d1f9b9c94091115051692d921341c52. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba and play copy d323d3f2 unchanged. No CLOCK staged.
 
@@ -5580,6 +5599,10 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 19, 2026, status 453. STATED cm5403/5436 landscape, riding left with aim right, new right swings ticks 405-413 and 421-429. Both up tick 450, stopped by 455, later left swings. Browser and player 0, monitor 1, quiet 0, five unknown processes. Neither still shows a swing. No device verdict.
+- STATED cm5371 PC Steer with Hold off after save and reload, mouse below, no field click or key. Down from tick 541 to 984, sectors 0.784 and 2.355, 873 files checked, quiet 5. Not a Hold or loss test. cm5416 and cm5426 not cleared.
+- STATED cm5406 test expected sample instead of live menu, 16 failed on T. cm5419 revised 21 green, cm5425 adjacent 102 green. MEASURED final GitHub file adds the ownership check, not the earlier draft. STATED cm5268 menu 155 files 2173 ordinary, cm5434 crest 17 files 454 ordinary, no marked, skipped, todo or failed in either report. Keep these separate from the revised test.
 
 - Dec 19, 2026, status 452. STATED T packet 1130 files 190025423 B. cm5279 Stats moved 72 px by wheel, Attack rate y209-220 before simulated removal, behind warning and on Escape; seven rows kept y, still paused tick 3, 489 GETs, clean exit. MEASURED pre-loss 5-position and post-loss 7-return both match 502, cmp equal, decoded AE 0. Not cm5224: no play proof, player and guard 1. Earlier mouse attempt stopped before play. Hold setting visible, not a completed Hold ride.
 - STATED cm5278 A down velocity -4 with cursor right, Greatsword tell t67 faced -0.067. Simulated stick left after key up, second tell left. No loss, resize or reconnect reached. cm5275 one low touch pulled up-left; second not tried. No device claims. cm5248 course 52 files 739 ordinary, cm5269 warning 37 files 424 ordinary and 2 optional skips, no whole verdict.
