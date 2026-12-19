@@ -19,7 +19,7 @@ function run(label, cmd, a, env = process.env) {
 // 1. The plan's values the scaffold reads, made new from game-plan/ (never typed).
 run('plan values', process.execPath, [at('tools', 'plan-values.mjs')]);
 // 2. Types.
-run('tsc', process.execPath, [at('node_modules', 'typescript', 'bin', 'tsc'), '--noEmit']);
+run('tsc', process.execPath, [at('node_modules', 'typescript', 'bin', 'tsc'), '--noEmit', '--singleThreaded']);
 // 3. The site. Vite validates config/showcase.json when it starts and stops on a fault. It is built with no
 // NODE_ENV of the caller: a tool that loaded the rules before it found dist/ stale carried `development`
 // here, and Vite then built with import.meta.env.DEV true (tools/lib/build-env.mjs).

@@ -13,7 +13,7 @@
     "plan": "node tools/plan-values.mjs",
     "check-config": "node tools/check-config.mjs",
     "build": "node tools/build.mjs",
-    "test": "node tools/plan-values.mjs --check && tsc --noEmit && vitest run",
+    "test": "node tools/plan-values.mjs --check && tsc --noEmit --singleThreaded && vitest run",
     "data": "node pipeline/data.mjs && node --test pipeline/tests/",
     "data:check": "node pipeline/data.mjs --check",
     "art": "node pipeline/art/pack.mjs",

@@ -6,8 +6,12 @@ import type { BinderModule } from './bind';
 import { handRestStrip } from './binders/hand-parts';
 import { screens as HAND_SCREENS } from './binders/level_up';
 import type { State } from '../sim/contract/index';
+import { chestFile, pctOf } from './chest-extras';
+import type { InterruptedDim } from './compose';
+import { formMoment, runScreen } from './flow';
 import type { RunUi } from './flow';
 import { KEPT_SCREEN, bindKept, keptMoment } from './kept-notice';
+import { loadedLayout } from './layouts';
 import type { LayoutFile } from './layouts';
 import type { RunUiFacts } from './run-moments';
 
@@ -40,6 +44,40 @@ for (const [path, mod] of Object.entries(found)) {
  * To undo: `hand`, `handAtRest`, their two uses below and the three imports they read.
  */
 export function bound(screen: string, file: LayoutFile, state: State | null, ui: RunUi, live: boolean, sibling: (moment: string) => LayoutFile | null = () => null, view?: unknown, flashing?: string): LayoutFile {
+  // SCREENS-run, 24; LR498 (6). The Pause before the last shade is the planning's example, not
+  // part of the prompt. Over live play the dim is local (no such shade): bind the HUD as usual.
+  if (live && state !== null && screen === LOST) {
+    const at = file.elements.map((el) => el.dim === 'play').lastIndexOf(true);
+    if (at >= 0) {
+      const elements = structuredClone(file.elements.slice(at));
+      const ground: InterruptedDim = elements[0]!;
+      const under = interrupted(file, state, ui, view, flashing);
+      if (under !== null) ground.interrupted = under;
+      return { ...file, elements };
+    }
+  }
+  return bindOne(screen, file, state, ui, live, sibling, view, flashing);
+}
+
+const LOST = 'controller_lost';
+
+/** I5: ask the same flow, at the same instant, with only the interruption lifted. A ride holds the
+ * forms of its family and Text size (src/app/forms.ts, rideForms). Without one, draw just the shade
+ * and prompt: never borrow a previous ride's picture or the example. The chest summary can borrow
+ * another Text size, and any sibling must be the interrupted screen's own, not Controller lost's. */
+function interrupted(prompt: LayoutFile, state: State, facts: RunUi, view?: unknown, flashing?: string): LayoutFile | null {
+  if (state.run.pause === null && state.run.overlay === null) return null;
+  const ui = { ...facts, controllerLost: false };
+  const { id, moment } = runScreen(state, ui);
+  const pct = pctOf(prompt.text_scale);
+  const sibling = (from: string): LayoutFile | null => loadedLayout(id, from, prompt.shape, pct);
+  const file = sibling(formMoment(id, moment ?? id, prompt.shape, pct));
+  if (file === null) return null;
+  const whole = id === 'chest' ? chestFile(file, state, (from, scale) => loadedLayout(id, from, prompt.shape, pctOf(scale))) : file;
+  return whole === null ? null : bindOne(id, whole, state, ui, true, sibling, view, flashing);
+}
+
+function bindOne(screen: string, file: LayoutFile, state: State | null, ui: RunUi, live: boolean, sibling: (moment: string) => LayoutFile | null, view?: unknown, flashing?: string): LayoutFile {
   // The line of what a Restart kept stands in the Found banner's file and place, by its own binder
   // (src/ui/kept-notice.ts): a screen has one binder by its file, and this notice has no file of its own.
   const binder = screen === KEPT_SCREEN && state !== null && keptMoment(state, ui) !== null ? bindKept : BINDERS[screen];
