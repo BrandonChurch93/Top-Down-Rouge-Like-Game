@@ -1722,6 +1722,8 @@ none
 
 ## Decisions made by the Builder
 
+- Dec 19, 2026, 4:28 PM MT, status 466 follow-up. Use the cm3382 outer allowance for the one unbroken title rider file. The earlier 1900 s estimate was too short; 92 reported draws out of 116 suggest about 4750 s at that pace, not 92 tests or even 92 verified images. One fresh sandbox after the overrun; a second overrun stays open. Keep the native hook, assertions, process checks and resource limits.
+
 - Dec 19, 2026, status 466. Do not equate centering with releasing, or leaving the canvas with losing page focus. A promised cut did not turn. Check aim against attack directions, not just the two-sided picture. Count a complete K file once, never nested surveys, earlier heads or a stopped run. No new reference, pick, override or approval.
 
 - Dec 19, 2026, status 465. Count a hit only with opposing travel and aim, weapon, raider position, hit IDs, credited deaths, lost health and weapon damage aligned. Never assign a single simulation tick to a JPEG. The two touch frames span several attacks. Keep the two sides. No new reference, rule, override or approval.
@@ -2743,6 +2745,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 19, 2026, 4:28 PM MT, status 466 follow-up. K #429 still open. Reconcile all four quarters and keep known marks, skips and stops visible before main. No credit for sub-surveys. No public change.
 
 Dec 19, 2026, status 466. Addendum 052: reconcile four quarters for K before main. Check late receipts, three Gale stops against Gust, Tempest and replacements, #426 and #429. Keep expected failures (including twelve in #272/428), skips and todo apart. 130 tall panels are not 130 proved clips. Hardware feel UNKNOWN; Review 1 nonblocking. O4492 separate after release. Public d323d3f2 still lacks automatic mouse and independent thumb aim.
 
@@ -4714,6 +4718,10 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 19, 2026, 4:28 PM MT, status 466 follow-up. STATED #429 Saddle 61422 stopped at about 4:25 PM, outer timer at 3735 s. Runner 143, no result or final seals. Prior Glass ownership stop separate. Cantle 87273 on the same K, one fresh run from 4:28:02. Forecast 5400 s; native hook 7200 s; preflight and runner 7620 s plus 300 s to close, hard 7920 s. One file, one worker. No game, test, assertion or browser change.
+STATED #426 cm7061 tests/ui/patience.test.ts runner 0 in 524.4429 s, guard and validator 0 in 539.33342 s total. Five ordinary passes; no marked, skipped, todo or failed tests. Proof 21a5f4937ef3cd3b8395f9a9361c9e7cd06890608da456241a276c7780f4f6dc. Nested 946 files and 12570 test time limits surveyed, no extra passes. 2274 cache references accounted for.
+MEASURED 21 late rows match the planned file counts. STATED by the testers: 625 files, 11652 ordinary, 2 marked, 34 skipped, 0 todo, 0 failed. Separately Gust cm6971-73 reports 187 ordinary in 7 files replacing 6808, 6835 and 6860 only. Count each result once, not a full-suite total.
+
 Dec 19, 2026, status 466. MEASURED K and historical 0163011230bdc61429fdf94de8baa99c0f0ca3e6 same KN1 blob 62959c111a1496ab6febb7bbfb618de1f684630b 1202725 B. Larch restored the stock historical lookup in an isolated test checkout for #80 and supplied pinned uharfbuzz 0.57.0 to both composers, not the game. STATED cm7072 #79 2 ordinary (replaces 1 + 1 skipped); cm7071 #80 8 ordinary incl panel_rules --check, neither skipped or marked. 96 layouts matched exactly. 4032 checked, 130 beyond height allowance (59 iPad, 71 upright), no other counted faults. Not a visual verdict.
 STATED D proofs #79 a09cf63463b356a88cf2f3ea6859a501ed9088df1f2eddec0fc9446d8d30542d, #80 e3d7f17f98f4817e4f914c3bbcd3a9fa42b66e11da835443cf9ce44d82e1f2a8. #425 cm7062 3 ordinary, 0 failures, proof 32eeb2bde4427e220016088d82bb2fe1c98b9fed19d6cda801c49c65016fd379. All runner/guard/validator 0; 16.92/45.12/79.57s incl checks. No credit for the 170 files inspected within #425.
 
@@ -5244,6 +5252,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 19, 2026, 4:28 PM MT, status 466 follow-up. Astra. Aspen returned, North readers idle. Cantle cm7101 on #429 only, 4:26:26 to 6:51:26 PM MT including idle, one 145 min exception. AB and C reported green, combined 44.19163 s, D1 authorized once. Pearl cm7102 notebook only, existing term to 5:11 PM. No second test run. Wake active.
+
 Dec 19, 2026, status 466. MEASURED 4:23:11 PM MT six Astra helpers excluding lead: four reading receipts, Aspen #426 and Saddle #429. Other test slices returned. Wake active. Gust cm6971-73, Tempest 7001-30, Cedar 7030s, Boreal 7041-43, Spruce 7051-55, Aspen 7061-62, Larch 7071-72. Fresh testers limited to 85 minutes incl idle. North 7081-98 read-only reviews of 315 rows, 30 min incl idle, not tests. Pearl cm7076 notebook only to 5:11 PM MT.
 
 Dec 19, 2026, status 465. MEASURED 3:50:17 PM MT 44 Astra helpers excluding lead: 14 Wind, 1 Gale, 28 Squall, 1 Saddle. Issued cm6701-6772, cm6801-6869, cm6901-6928 through this count; 85 min incl idle each. Saddle #429 61422 since 3:23:18 PM, term through 1797723963; do not duplicate. Wake active.
@@ -5516,6 +5526,8 @@ none
 none
 
 ## Push log
+
+- Dec 19, 2026, 4:28 PM MT, status 466 follow-up. MEASURED 2859 remote heads matched tracking at 4:28:08 PM. Notes parent 5d400b8491d858ec75e5fff99b65dbd38e332161 checked by Git, PROGRESS only, one trailer. Game remains on the private trial, no deployment.
 
 - Dec 19, 2026, status 466. Notes parent agent/lead-progress-368 1f408b9b370f00efb2da9b58dd3bee0a784d15fa. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba. Private J 4275560534b96fc5f2332364cc1cdb4fcd31d72f and K trial/aim-463 f92e29629b5c10529daae1458a109bfd614402ab identical src and public. MEASURED 2859 matching heads at 4:23 PM, main already current. CLOCK unstaged. No game change or deployment.
 
