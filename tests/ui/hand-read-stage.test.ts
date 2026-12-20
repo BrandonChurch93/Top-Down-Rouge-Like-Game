@@ -23,8 +23,7 @@ import type { RunUiFacts } from '../../src/ui/run-moments';
 import type { Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 
-// Private G4 RED seam only. Replace with the production import, never ship this.
-const bindGeneratedRead = (_elements: LayoutElement[], _file: LayoutFile, _state: State, _ui: RunUiFacts): void => {};
+import { bindGeneratedRead } from '../../src/ui/binders/g2/hand-read';
 
 type Core = ReturnType<typeof makeCore>;
 type Text = Extract<Item, { kind: 'text' }>;
@@ -298,4 +297,39 @@ it('each of the 24 generated files is inert without demand and retains its neste
     const p = measure(c, file, ui);
     expect(p.page.items).toEqual(p.base.items);
   }
+});
+
+it('all generated layouts place a complete read clear of the real held hit', () => {
+  const c = open(), supplies = open(true);
+  ready(c);
+  ready(supplies);
+  for (const [number, { name, file }] of files.entries()) {
+    const core = name.startsWith('hand_fallback_only') ? supplies : c;
+    const ui: RunUiFacts = seen(core.ui());
+    if (name.includes('pick_hold')) ui.handMode = 'hold';
+    if (name.includes('pick_banish')) ui.handMode = 'banish';
+    const s = core.state()!;
+    const index = number % hand(s).cards.length;
+    const p = measure(core, file, { ...ui, handDetail: { card: index } });
+    ink(p, expected(s, hand(s).cards[index]!), p.control('card:' + index));
+  }
+});
+
+it('a declined read cannot disturb the lesson or leave a partial sheet', () => {
+  const c = open();
+  ready(c);
+  const file = live(c);
+  const elements = structuredClone(file.elements);
+  const s = c.state()!;
+  const ui = { ...c.ui(), handDetail: { card: 1 } };
+  const lesson = bindGeneratedLesson(elements, file, s, ui);
+  expect(lesson.length).toBeGreaterThan(0);
+  const untouched = structuredClone(elements);
+  expect(bindGeneratedRead(elements, file, s, { ...ui, controllerLost: true })).toBe('unavailable');
+  expect(elements).toEqual(untouched);
+  // Adversarial copy: insufficient vertical room, not an alternate layout.
+  elements.find(e => e.kind === 'tool')!.box![1] = lesson[0]!.box![1]!;
+  const before = structuredClone(elements);
+  expect(bindGeneratedRead(elements, file, s, ui)).toBe('nonfit');
+  expect(elements).toEqual(before);
 });
