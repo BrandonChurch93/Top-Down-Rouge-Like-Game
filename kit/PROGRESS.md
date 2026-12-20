@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 20, 2026, status 490. 6:38 AM MT checkpoint on Astra. Phase 2 active. MEASURED at 150 percent on a sideways phone, Reroll help covers 60/100 health. Neither earned hand showed or credited a lesson. Six layout candidates checked separately. No public change. STATED about 36 percent, planning Jan 13, 2027. No decision needed.
+
 - Dec 20, 2026, status 489. 6:09 AM MT checkpoint on Astra. Phase 2 active. MEASURED both first lessons appear together on PC and on successive hands on tablet. Reroll still hides instructions on PC. Trial only. STATED about 36 percent, planning Jan 13, 2027. No decision needed.
 
 - Dec 20, 2026, status 488. 5:24 AM MT checkpoint on Astra. Phase 2 active. MEASURED portrait at 150 percent shows what Halo does and keeps the other choices in view. Landscape hides them. First lesson credit fixed in separate private tests, not public. STATED about 36 percent, Jan 13, 2027 estimate. No decision needed.
@@ -1479,9 +1481,14 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 627 - PC First Level Up at 100 Percent - 960x540.jpg. 153368 B SHA256 7190c4f154dfba1afe6dbf83a4c2b3e622dfebda710c7cc50220b8bb880a75df.
 - Dusk Knight - Screenshot 628 - PC Reroll Over the Tools Lesson - 960x540.jpg. 152275 B SHA256 166fbdc18cbfd5dcbd581321c6d3acaacbf0307480b02fab42970fbb6990234d.
 
-Next screenshot number: 629.
+- Dusk Knight - Screenshot 631 - Landscape Choices at 150 Percent - 852x393.jpg. 121844 B SHA256 8e69215685b3e4523f090c3e6cf9e35bbd640419bcfcb1480a060d6c17722c8e.
+- Dusk Knight - Screenshot 632 - Landscape Reroll and Health at 150 Percent - 852x393.jpg. 122173 B SHA256 dde2686e7168f0aa85f707fbc4c84e6e980a4ef877ee10cf8a25dd34075cc77b.
+
+Next screenshot number: 633.
 
 ## Clock
+
+Dec 20, 2026, status 490. MEASURED prior status 6:18:31 AM MT. Same wake since 5:46:53 AM. Phase 2 build 285.98 h at 6:38 AM. Game quality 0 h used/18 left; film 0/18. Score and lowest UNKNOWN. Play review 1 open, nonblocking. No film renders, music, ElevenLabs, new references, overrides or Planner picks.
 
 Dec 20, 2026, status 489. MEASURED prior status 5:28:38 AM MT, start 5:46:53 AM. Phase 2 build 285.49 h at 6:09 AM. Game quality 0 h used/18 left, film 0/18. Score and lowest UNKNOWN. Play review 1 open, nonblocking. No film renders, music, ElevenLabs, new references, overrides or Planner picks.
 
@@ -1919,6 +1926,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 20, 2026, status 490. Keep both failures visible. No extending the wait or shortening the animation to make a timeout pass. On trial successors keep full choice benefits, gear partners and actual hit areas. Count lessons only on visible current submissions. Keep the old landscape rail under 057. A rejected layout is not permission to hide information or shift controls mid-press. No A-F decision or activation.
 
 - Dec 20, 2026, status 489. Judge readable pixels as well as reported words. Do not count final PASS as another assertion. Retain the tablet Banish failure, do not extend 30 s or skip checks. Do not freeze the field for speed: marks and flashes can still change. No design selection, G2 activation or public change.
 
@@ -2994,6 +3003,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 20, 2026, status 490. O2673: retain 15 expected failures, 4/9/2. Check actual foreground and background through focus, press, release and resize. Landscape still needs three readable choices during detail at 150, distinct from isolated tool help. Keep tablet 150 and portrait holds under review, check actual credit. PC 125 stopped at resource guard, no 629/630 delivered. O1569 Loadout shows a lance for Greatsword. Compiler, browser, full regressions and landing gates owed.
 
 Dec 20, 2026, status 489. O2673: keep all 15 expected failures. Fix Reroll over PC lesson, focus and vertical spacing, landscape duplicate and hidden choices, health overlap; check both phones 150 and PC 125. Diagnose slow redraws separately from prompt state. O1569 Loadout shows a lance even for Greatsword. More type, browser, full suite and release checks due.
 
@@ -5017,6 +5028,10 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 20, 2026, status 490. MEASURED X, accelerated software Chrome, sideways at 150. 23 passes and 8 lesson checks. Missing both lessons on successive earned hands; both closes still uncredited. Held Reroll kept one charge. 221/257 frames over 500 ms. Not device timing; stills are redraws.
+Banish fourth wait, 558 polls. One timeout, two failure lines. At +1576 ms the charge was 0 and prompt absent (swap picture 144, gate 635). At +30047 ms still settling, 644 of 655. Later rest at picture 177, choice 178. Do not blame double spending or call the wait green. Full trace SHA256 83e947fcb658aed0f7d1da378d7e1ec644b6a14a2254947420004b5410118a5c.
+MEASURED isolated red/green evidence: V Leaf 1/2 to 4/4, Alcove 0/1 to 3/3. Y Span 1/4 to 8/8, Steeple 0/2 to 6/6, Saddle 0/1 to 10/10, Seam 0/1 to 3/3, Vault 0/2 to 7/7, Cove 0/2 then 8/9 then 9/9 after waiting for real resize. Not additive coverage or live pixels. Seam only 100; Span unfocused, Saddle needs focus. Check the Steeple hold and Vault credit scope before use.
+
 Dec 20, 2026, status 489. MEASURED X accelerated software Chrome, not device timing. PC 100: 32 passes plus 8 lesson checks, Banish debit at 492 ms, ready 3622 ms. Gaps over 500 ms 19/166. Both lessons credited only on close; neither repeats on next earned hand. Tablet 150: 30 passes plus 8 lesson checks. First caption credited on close, tools only on next close. O3780 queued second hand, not earned. Gaps 258/282. Stills are redraws, not natural compositor proof.
 Tablet fourth wait: 558 polls. At +1458 ms Banish 1 to 0, prompt gone, swap picture 158. Gate at 723 through 170. At +21461 settle 173. At +30050 picture 179, gate 732 short of 743: ONE timeout (two failure lines). At 191 rest 744 and selection later worked. Tempo found the 12-step hold fits code; cause of stalls UNKNOWN.
 X verified 648 ordinary passes and 15 marked in 31 files; compiler reported plan and full TS green. Later inert helper failed separately. Birch post-check not certified. Dial remaps 2 red then 10 green. Y X+Dial tree 0daf648445949b552d7de43a2619f2e1c2d22b73 verified both ways. Checked raw reports: 658 ordinary and exactly 15 marked O2673 (4/9/2) over 32 files; 8064 bank entries. No gate credit.
@@ -5661,6 +5676,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 20, 2026, status 490. MEASURED 1 active Astra helper at 6:38 AM MT excluding lead: joint integrator cm10002/36/41. Below ten because six separate layouts and three independent reviews returned for inspection. Trial tests next: private count corrected before launch, 6+35+7=48 args. Trough found 69 pt vs 76 required, no clearance. Notes cm10027 ready. Leaf worker stopped after push at a tracking assumption, then a memory guard; lead verified both exact branches independently. No launch or release gate credit.
+
 Dec 20, 2026, status 489. MEASURED 7 active Astra helpers at 6:09 AM MT excluding lead. Bridge cm9924 Y, Mica/Sable cm9925-26 browser, Pillar cm9927 evidence, Juniper cm9928/32 portrait, Leaf cm9930 replaces stopped Folio, Alcove PC. Below ten: completed checks and held independent patches under review. Balance, Rim and Pillar detached only. Cedar notes. Leaf stopped for an inter-command gap, Alcove cm9933 at a prelaunch check. Preserve evidence and guards; restart uncompleted work, no change claimed.
 
 Dec 20, 2026, status 488. MEASURED 10 Astra helpers running at 5:24 AM MT excluding lead. cm9763 Join X (cm9775); cm9764-72 Tower PC, Pillar tablet, Crown portrait, Balance vertical fit, Scribe wording, Dial remaps, Rim focus, Reveal other choices, Lesson sequencing (hand-sequence). cm9773-74 Rim and Pillar, cm9777-78 Scribe and Lesson follow-ups. Original terms to 6:45/6:49 AM MT; no new activation. Fir cm9776 notes only, not counted.
@@ -5985,6 +6002,8 @@ none
 none
 
 ## Push log
+
+- Dec 20, 2026, status 490. MEASURED 2904 heads at 6:37 AM MT. Main 40919ba5005996b1f85b0218f126c685e028b74e unchanged, build published at 2:18 AM MT. Notes parent 1f18c4d1d3ac06d97b184e74c9ce4c9cd97f4c71. X c3cc574b793e2a32bccb75e0456e008649b961c5, V d4e1d6078d094aca1e2a297795183a1fceffc092, agent/ui-layout-leaf-488 eae169dc807ff976c4c82c48af39c07df8c34a0a then 17c9254aeb1ce32d6600bf96903064f2ffba1513, agent/ui-layout-alcove-488 4c230b60b6ece40c5aa5bbfcccb6505ea1150659 then 855b4bbc2c59b3cd0d6b094e1c9ddf1d46dfb1df. Fetched and verified. Y bee812279160d40df9a3ac44ff9acdbf1d5852f1 plus balance 41a98c8bc179ad9fe0c9753d138b15f84ce789ac, pillar 18f37c66cc9c25c11a00b153d6b52fa0f6084662, rim f1bba6d33f76a214af3128c957c42f50dcec802a on a private trial, raw merge parents and trees checked; final tree 9b6a581673245a7434a9e130f592e4c2afc51b8b. Not main. No rebase or force.
 
 - Dec 20, 2026, status 489. MEASURED 2899 heads 6:10 AM MT. Main 40919ba5005996b1f85b0218f126c685e028b74e unchanged; 1:43 AM MT main published 2:18 AM. Notes parent 43774acea6c4431f31bb68965c1e05e94ed3fca5. V d4e1d6078d094aca1e2a297795183a1fceffc092, X trial/level-up-489 c3cc574b793e2a32bccb75e0456e008649b961c5, agent/ui-layout-dial-488 4948b6c7e13d35712d74e8f53ac84e4168d7280c then f826b8750f4c998387cbc11f0d0c12c5f1309150. Joined X and Dial. Fetched and verified Y trial/level-up-490 bee812279160d40df9a3ac44ff9acdbf1d5852f1 after push. No rebase or force.
 
@@ -6364,6 +6383,9 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 20, 2026, status 490. LOOKED AT 631. X phone 852x393 at 150. Knights Lance, Blight Curse and Trolls Heart, Lance details name Halo and Gilded Spurs. Health 60/100 at upper right. No lesson.
+- LOOKED AT 632. Same choices. Redraw unheld choices. Guarantees stay. The caption covers health and the top right of the detail frame, not the Lance text. Reroll still 1.
 
 - Dec 20, 2026, status 489. LOOKED AT 625. X tablet 150. Choose a weapon or relic. Lance, Halo and Gilded Spurs on right. Three choices at left.
 - LOOKED AT 626. Tools lesson with Thunder Bell, Static Charge and Hourglass. Frost Horn and Spiked Flail visible. Banish spent.
