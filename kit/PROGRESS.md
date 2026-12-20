@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 19, 2026, 8:31 PM MT checkpoint, status 472 on Astra. Phase 2. MEASURED F470 on a simulated tablet: two swings right while riding left. Separately, steering released and aim turned down at rest. Both runs stopped early. Found the seal over LEVEL UP in motion. No release or decision. Estimate 36 percent, Jan 13, 2027.
+
 - Dec 19, 2026, 8:05 PM MT checkpoint, status 471 on Astra. Phase 2. MEASURED private F470: stop to choose the Lance and keep right-thumb aim; mouse directed three successive swings without clicking. All 23 existing replays matched. Full tests under way. No decision or release. Estimate 36 percent, Jan 13, 2027.
 
 - Dec 19, 2026, 7:30 PM MT checkpoint, status 470 on Astra. Phase 2. MEASURED private E: the steering knob stays fully on the upright screen at either edge with full speed and stops on lift. Desktop Level Up still uses the old Skip. Earlier paired K runs checked. No decision or release. Estimate 36 percent, Jan 13, 2027.
@@ -1367,9 +1369,15 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 569 - Mouse Aiming Down-Right With A Held - 1024x576.jpg. 136025 B SHA256 b843494d4d4c3de298dd5bd80b4a3cd0741b21fe8c0c2bf497167644800e4e3b.
 - Dusk Knight - Screenshot 570 - Mouse Aiming Down-Left at Rest - 1024x576.jpg. 136870 B SHA256 d34439339049902cb78fb002cd70d7c4b6a969d6e7a5807fd5f1155cd64cff61. Private F470, simulated inputs, not hardware. Original stills attached. Play address instead of video.
 
-Next screenshot number: 571.
+- Dusk Knight - Screenshot 571 - Tablet Steering Left and Aiming Right - 1024x768.jpg. 177646 B SHA256 3d13ba4bbc46de638e82cdd80d85af7cdf757a83f7c9c26757365b89be96efef.
+- Dusk Knight - Screenshot 572 - Level Up With Both Thumbs Still Down - 1024x768.jpg. 136290 B SHA256 69819d0a43da91ed7042f3362f7b284989faa88e3711220c38c4860a8aa20e52.
+- Dusk Knight - Screenshot 573 - Aiming Down After Releasing Steering - 1024x768.jpg. 179281 B SHA256 5d93535f78a41b75203cb982c121f20e4ac237607361478d1bfdd0d2f9a96063. Private F470. Two simulated tablet runs. Original stills attached. Play address instead of video.
+
+Next screenshot number: 574.
 
 ## Clock
+
+Dec 19, 2026, status 472. MEASURED 471 marked 8:09:23 PM MT. Tick 8:29:48 PM MT, Phase 2 build 276.96 h. Game and film quality clocks each 0 used/18 h left. Score and lowest UNKNOWN. No new approval, override, reference, planner pick, music, film render or ElevenLabs. Play review 1 nonblocking.
 
 Dec 19, 2026, status 471. MEASURED 470 marked 7:42:28 PM MT. Tick 7:56:21 PM MT Phase 2 build 276.41 h. Quality not started. Game 0 used/18 h left; film 0 used/18 h left. Score and lowest UNKNOWN. No new approval, override, reference, planner pick, music, film render or ElevenLabs. Play review 1 nonblocking.
 
@@ -1771,6 +1779,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 19, 2026, status 472. Keep the full gold explanation of the mount change and the exciting entrance. Check the seal against the title through the drop, not only at rest. Do not fix a collision by removing information. No rule or reward change. 065:7 still open for play: the knight turns to the aim side, left or right only.
 
 - Dec 19, 2026, status 471. Count the saved runs only as proof of unchanged play without independent aim. Check steering, aim, weapon direction and hit separately on fresh rides. Do not treat a screenshot or a kill count as proof of contact. No change to game rules or balance.
 
@@ -2810,6 +2820,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 19, 2026, status 472. Complete the right-thumb release and next swing on tablet. Audit all 052 receipts, failures, skips, stops and duplicates on F470. No K result carried. Verify production and play before main. Independent 037/038/057 hand work: red round Reroll, measure actual button and card fit at 150 percent, keep the mutation detail. 572 introduces a separate title motion case.
 
 Dec 19, 2026, status 471. Before main, finish fresh 052 quarters on F470 (4252 files), account for each stop, exception and duplicate, verify production and play on that head. No K result carried. No physical device claim. Separate red round-button test first: measure fit before changing the layout generator. 037:5 round tools and Skip XP, 038 margins and 057 sideways fit before HUD. No hand edits to layouts or changes to rewards.
 
@@ -4797,6 +4809,10 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 19, 2026, status 472. MEASURED 4252 F470 test paths mapped once each in 364 assignments across 252 seats: rider 1276, effects 1263, tools 992, site 721. Sorted path and blob proof e897ccf62178788a08502e078df41291383cb8ec892182c458827dd186a79d6b. No pass inferred from dispatch. Count no partial nested runs.
+MEASURED two private F470 1024x768 runs, 496 GETs on 485 paths each. First ended at Level Up before lifts. Second exceeded its 175 KiB photo cap by 81 B before aim release. Each ended with 12 owned and five unattributed gone. Not hardware or proof of contact.
+MEASURED title-motion test draft 1ed67a41c89ce417a9d4ce465158adcb90d54cff and 16103-row input set including seal and star wax. No run credited yet. STATED Alder cm8073: at 150 percent with 21 pt inset and caps, Greatsword needs 179.109 pt even with no gaps vs 175.5 available. Only 7/30 descriptions fit in two lines at 176 pt. Expanded reader a scratch idea, not a live switch.
+
 Dec 19, 2026, status 471. MEASURED 6 F470 replay reports and original stdout: jobs 26364, 42228, 38291, 64553, 15763, 57752. 23 rides, 709927 steps, 2131 checkpoints. Same endings (13 clears and 10 deaths), hashes at 30, 60 and 120 fps. Reports SHA256 777a2f825f5597804ef1f3d82bf09463e9172b17c0652a26bc70a75a6e01e8fe, console 9551a697f6aa68c9aa4af60257f5b0d39b0c45f2d21d5cd5239044427fa2a6cc. 11 damaged-input probes rejected. No independent aim in the saved inputs.
 MEASURED previous E plus revised checks 11 devices and 10 stick passed; 3666 GETs finished, 574 URLs. 12 transients, 103 SSL errors, process silence UNKNOWN. Hand-layout test 5ae1ed2f6bca3836ec3eb8ecc79bc128be10ce99 alone failed as intended: no round Reroll. F470 adds only the browser tests to E; the separate red test is not in it.
 STATED Sequoia 99/99 and TAP 501. Sorrel review Vite 1137 files 190046118 B; Citron plain 1130 files 190025428 B. After an install-check stop Whitebark cm7980/7981 fresh plan and TypeScript 7.0.2 noEmit singleThreaded exit 0, compiler 74.554 s. Not a complete build or suite result.
@@ -5362,6 +5378,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 19, 2026, status 472. MEASURED six active Astra helpers 8:31:33 PM MT: three quarter workers, Cantle on 429, Alder on the hand and Elm on 572. Fewer than ten: all test paths assigned; reviewing returns before repeating work. Pearl cm7990 notes separately. Do not duplicate a live run.
+
 Dec 19, 2026, status 471. MEASURED 8:05:41 PM MT 37 active Astra helpers, all isolated checks including Cantle cm7708 #429. Wind first, Gale continuing, Squall and ten special assignments prepared. cm7748 stopped before install, cm7794 replacement. Do not restart a live seat. 85 min terms incl idle except Cantle 145 min. Pearl cm7990 separate notes only.
 
 Dec 19, 2026, status 470. MEASURED 7:30:34 PM MT five Astra helpers: Elm cm7632 PREP to 7:52, Hazel cm7634 overlay to 8:09, Shore cm7635 seal to 8:51, Rill cm7636 courier only to 8:03, Den cm7637 fit inputs to 8:25. Other readers and runs returned. Sequential control checks, isolated fit and one compiler; no duplicate edits. Pearl cm7562 notes only to 8:25.
@@ -5650,6 +5668,8 @@ none
 none
 
 ## Push log
+
+- Dec 19, 2026, status 472. MEASURED 2861 remote heads 8:31 PM MT. Notes parent 1bfdf3900d04c3e0bbf3502b2628ecbdc8ea1eb7. Private agent/app-stick-read-470 4811ebcceaafb29bec185b2a6a544dd139ba0180 on E 1b3ec88864551880d8f25a51920cbb409ed877c3. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba and play d323d3f2 unchanged.
 
 - Dec 19, 2026, status 471. MEASURED 2861 remote heads 8:04 PM MT. Notes parent 9637c542a7345ad815778e668d94b81a32b13f24. Private agent/app-stick-read-470 4811ebcceaafb29bec185b2a6a544dd139ba0180 on E 1b3ec88864551880d8f25a51920cbb409ed877c3. Full 86832-row tree f630584f3c91c4f1703ef979d881c370706178c4. Sim, data and public unchanged from K. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba and play d323d3f2 unchanged.
 
@@ -5993,6 +6013,9 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 19, 2026, status 472. MEASURED 571 (376-395) shows both controls, not a strike. Full left velocity -4, aim right. Greatsword 7 live to the right at 407, 413, 426 and 8 at 475. 572 at 478: both touches held as Level Up opens; red wax crosses the heading.
+- Separate run 573: left pointer 3 lifted after 373. Stale state at 385, stopped at 391 and 397. Same right pointer 4 dragged down. Still stopped at 415 and 434, looking right, aim (0,1). Second direction of swing 7 locked down. Tell at 415; no live down sample. Do not join the two runs.
 
 - Dec 19, 2026, status 471. MEASURED 3 private F470 browser runs, 496/496/495 verified GETs. Landscape: lifting steer left Level Up open at 1552. A new tap chose the Lance with Halo. At rest by 1558 with aim held. Lance up-right at 1560 and sword at 1593. Upright: opposite edges, both discs whole, full left speed. Swing right, aim stays right at centre; after lifting aim next swing left. PC holding A: sword up-right then down-right, then down-left stopped. No gameplay click. Cuts already under way kept direction.
 - Next: complete the remaining quarter runs and verify the returned controls and builds against one candidate. Keep main and the delivered copy distinct.
