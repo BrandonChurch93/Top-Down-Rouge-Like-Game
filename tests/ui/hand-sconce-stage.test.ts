@@ -1,26 +1,30 @@
 // One carried PC hand. The surface below is synchronous, not a browser or a texture loader.
 import { beforeAll, expect, it } from 'vitest';
-import { createCore, type Core } from '../../src/app/core';
+import { BACK, createCore, SETTINGS, type Core } from '../../src/app/core';
 import { ringOn } from '../../src/app/focus-ring';
 import { LESSONS } from '../../src/app/hand-ahead-dress';
+import { handSconce } from '../../src/app/hand-sconce';
+import type { HandFrame } from '../../src/app/hand-submit';
+import { PAD_SOURCES } from '../../src/app/inputs/gamepad';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
-import { capCode, keyIntent, ownKeys } from '../../src/app/inputs/keyboard';
+import { capCode, keyIntent, ownKeys, QUICKS } from '../../src/app/inputs/keyboard';
 import { underBanner } from '../../src/app/leave-banner';
 import { LiftChoice } from '../../src/app/lift-choice';
+import { SETTINGS_OPENS } from '../../src/app/roads';
 import { overRide } from '../../src/app/title-art';
 import { settingNumber } from '../../src/data/index';
 import { iconWidth } from '../../src/ui/beside';
 import { firstHandLesson, handRoom, handRoomPct } from '../../src/ui/binders/first-hand-lesson';
 import { roomUnderBanner } from '../../src/ui/binders/g2/banner-room';
-import { handBalcony } from '../../src/ui/binders/g2/hand-balcony';
 import { captureHandFaces } from '../../src/ui/binders/g2/hand-face';
 import { handCards } from '../../src/ui/binders/hand-parts';
+import { slotControl } from '../../src/ui/binders/remap_keys';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, platesOf } from '../../src/ui/binders/teach_captions';
 import { bound } from '../../src/ui/bound';
 import { compose, type Composed, type ComposeOptions, type Item } from '../../src/ui/compose';
 import { itemOf } from '../../src/ui/item-art';
 import { COMMITTED, lay, wellOf } from '../../src/ui/kit-register';
-import { loadedLayout, loadLayout } from '../../src/ui/layouts';
+import { loadedLayout, loadLayout, type LayoutFile } from '../../src/ui/layouts';
 import { lineMeasure, widths } from '../../src/ui/own-words';
 import type { Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
@@ -44,6 +48,7 @@ const cost = (c: Core) => {
 beforeAll(async () => {
   await widths();
   await loadLayout('level_up', 'hand_standard', 'computer', 150);
+  await loadLayout('level_up', 'hand_pick_banish', 'computer', 150);
   for (const moment of Object.values(HAND_MOMENTS)) {
     await loadLayout(LESSONS, moment, 'computer', 150);
     await loadLayout(LESSONS, moment, 'computer', handRoomPct());
@@ -55,14 +60,27 @@ function until(c: Core, ready: () => boolean) {
   expect(ready()).toBe(true);
 }
 
-function earn() {
+function earn(remap?: string) {
   const c = createCore({ seed: SEED, window: windowOf('wide'), handMoment: true });
   c.setTextSize(150);
   c.setRideDevice('keys');
+  if (remap) {
+    c.setAttached({ keyboard: true });
+    expect(c.act(SETTINGS)).toBe('screen');
+    expect(c.act('menu.settings.group_controls')).toBe('screen');
+    expect(c.act(Object.entries(SETTINGS_OPENS).find(([, id]) => id === 'remap_keys')![0])).toBe('screen');
+    expect(c.act(slotControl(QUICKS[1], 1))).toBe('screen');
+    expect(c.heard(remap)).toBe('screen');
+    expect(c.bindings().keyboard?.[QUICKS[1]]?.[1]).toBe(remap);
+    expect(c.act(BACK)).toBe('screen');
+    expect(c.act(BACK)).toBe('screen');
+    expect(c.screen().id).toBe('title');
+  }
   toHand(c);
   until(c, () => c.ui().handMoment?.name === 'rest');
   expect(firstHandLesson(c.state()!, c.ui())?.keys).toEqual(pair);
-  const t = { c, focus: new Focus(), lifts: new LiftChoice(), page: null as Composed | null };
+  const t = { c, focus: new Focus(), lifts: new LiftChoice(), page: null as Composed | null,
+    frame: null as HandFrame | null, content: '', sconce: handSconce(), mixed: false, stale: false };
   // First bind without any previous page. Let the actual live controls establish focus.
   draw(t);
   tell(t);
@@ -105,33 +123,34 @@ function draw(t: Table) {
     c.bindings(), c.store.textSizePct(), c.saveStands(), clear(), ring(), lifts.holds(key),
     t.page, source, first, second, base, carried, c.replay()?.inputs]);
   const original = stamp(), pristine = JSON.stringify([source, first, second, base]);
-  const request: Parameters<typeof handBalcony>[0] = {
-    screen, source, carried, first, second, base, sibling: room.sibling, view, flashing, state, ui, layout,
-    bindings: c.bindings(), ownKeys, capCode, owner: 'keys', ring: ring(), pressed: lifts.holds(key), clear: clear(),
-    current: r => r === request && c.state() === state && c.ui() === ui && c.layout() === layout
-      && sibling(screen.moment!) === source && borrow(LESSONS, HAND_MOMENTS.first) === first
-      && borrow(LESSONS, HAND_MOMENTS.second) === second
-      && loadedLayout(LESSONS, HAND_MOMENTS.first, layout.family, handRoomPct()) === base && stamp() === original,
-  };
+  const keyOf = (host: LayoutFile) => JSON.stringify([screen, false, layout, pct, options.scroll, c.saveStands(), host.elements]);
   const start = performance.now();
-  const laid = handBalcony(request) ?? carried;
+  const proposal = t.sconce.propose(carried, { core: c, room, state, facts: ui, view, flashing, options,
+    command: () => ({ lastDevice: 'keys', focus, lifts, mixed: t.mixed, clear: clear() && !t.stale,
+      page: t.page, frame: t.frame, controls: !t.stale && t.page ? t.page.controls : [] }) }, keyOf);
+  const laid = proposal?.laid ?? carried;
   const ms = performance.now() - start;
   expect(stamp() === original).toBe(true);
-  const content = JSON.stringify([screen, false, layout, pct, options.scroll, c.saveStands(), laid.elements]);
-  const seal = c.prepareHand(source, laid);
-  const page = compose(laid, layout, options);
+  const content = proposal?.key ?? keyOf(laid);
+  const seal = proposal?.seal ?? c.prepareHand(source, laid);
+  // The game's ordinary cache check happens before kit acceptance and seal.
+  const same = content === t.content && (seal ? t.frame?.current(source, t.page) : t.frame === null);
+  const page = same ? t.page! : compose(laid, layout, options);
   const kit = page.items.flatMap(i => {
     const part = i.kind === 'text' ? i.icon?.piece : i.piece;
     return part ? [[part.part, lay(COMMITTED, part, i.rect).kind]] : [];
   });
   expect(kit.length).toBeGreaterThan(0);
-  const frame = seal?.(page);
+  const frame = same ? t.frame : seal?.(page) ?? null;
   expect(JSON.stringify([source, first, second, base]) === pristine).toBe(true);
   t.page = page;
+  t.frame = frame;
+  t.content = content;
   focus.sees(screen);
   const id = focus.on(screen, page.controls);
   const on = page.controls.find(p => p.id === id && p.enabled && !p.unseen);
-  return { laid, carried, source, frame, page, base, on, content, ms, kit, ring: ringOn(on, layout.pxPerUnit) };
+  const ordinary = () => compose(structuredClone(carried), layout, options);
+  return { laid, carried, source, frame, page, base, on, content, ms, kit, ordinary, ring: ringOn(on, layout.pxPerUnit) };
 }
 
 function show(p: ReturnType<typeof draw>) {
@@ -237,6 +256,7 @@ it('A pending window change invalidates the submitted geometry even before a new
   const charges = structuredClone(c.state()!.charges);
   expect(p.frame?.current(p.source, p.page)).toBe(true);
   c.setWindow({ ...win, name: null, width: win.width - 1 });
+  console.log('SCONCE pending resize', win.width, win.width - 1);
   expect(p.frame!.current(p.source, p.page)).toBe(false);
   p.frame!.submit(p.page, { visible: () => true, render: page => page });
   expect(seen(c)).toEqual([]);
@@ -264,16 +284,23 @@ it('Enter keeps the original visible targets through refresh and chooses its lan
   expect(landing.on?.id).toBe('card:' + slot);
   c.handFocus(landing.on!);
   expect(c.ui().handFocus).toEqual({ card: slot });
+  expect(landing.page).toBe(hot.page);
+  expect(t.sconce.land(key, landing.on!.id, t.page, t.frame)).toBe(landing.on!.id);
   lifts.press(key, landing.on!.id, handKey());
   const down = draw(t);
+  show(down);
   expect(lifts.holds(key)).toBe(true);
   expect(move(t)).not.toBe(landing.on!.id);
   c.step();
   tell(t);
   const release = draw(t);
+  expect(release.page).not.toBe(down.page);
+  expect(release.on?.id).not.toBe(landing.on!.id);
+  show(release);
   expect(cost(c)).toBe(before);
   expect(lifts.holds(key)).toBe(true);
   const id = lifts.lift(key, handKey());
+  t.sconce.clear();
   expect(id).toBe(landing.on!.id);
   expect(c.pressed()).toBe(true);
   const target = release.page.controls.find(p => p.id === id && p.enabled && !p.unseen)!;
@@ -297,4 +324,141 @@ it('Enter keeps the original visible targets through refresh and chooses its lan
   expect(stationary, 'Keep all visible choices and tool landings fixed until Enter lifts')
     .toEqual([targets(hot.page), targets(hot.page)]);
   for (const p of [down, release]) expect(platesOf(p.laid.elements).flatMap(l => l.lines.map(k => k.text_key))).toEqual(pair);
+});
+
+function opening(c: Core) {
+  const s = c.screen(), h = c.state()!.run.overlay;
+  return s.id + '/' + s.moment + '/' + (h?.kind === 'hand' ? h.handNo : '');
+}
+
+function stock(t: Table) {
+  const p = draw(t);
+  expect(p.laid).toBe(p.carried);
+  const independent = p.ordinary();
+  expect(p.page.controls).toEqual(independent.controls);
+  expect(p.page.items).toEqual(independent.items);
+  console.log('SCONCE stock', p.page.controls.map(c => c.id).join(','));
+}
+
+it('A secondary quick binding keeps the real ring but releases its numbered card', () => {
+  const cap = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].find(k => !Object.values(ownKeys()).flat().includes(k))!;
+  const t = earn(cap), { c, lifts, focus } = t, code = capCode(cap)!;
+  const p = draw(t), charge = structuredClone(c.state()!.charges);
+  show(p);
+  const intent = keyIntent(code, 'hand', false, c.bindings());
+  expect(intent).toMatchObject({ kind: 'quick', position: 1 });
+  const row = p.page.controls.find(k => k.id === 'card:1' && k.enabled && !k.unseen)!;
+  expect(row.id).not.toBe(p.on?.id);
+  c.handFocus(row);
+  expect(c.ui().handFocus).toEqual({ card: 1 });
+  expect(tell(t)).toBe(p.on?.id);
+  expect(t.sconce.land(code, row.id, t.page, t.frame)).toBe(row.id);
+  lifts.press(code, row.id, opening(c));
+  c.step();
+  tell(t);
+  const held = draw(t);
+  expect(targets(held.page)).toEqual(targets(p.page));
+  expect(held.ring).toEqual(p.ring);
+  show(held);
+  const chosen = lifts.lift(code, opening(c));
+  console.log('SCONCE quick', code, chosen, held.on?.id, held.ms);
+  t.sconce.clear();
+  expect(chosen).toBe(row.id);
+  expect(c.pressed()).toBe(true);
+  const on = held.page.controls.find(k => k.id === chosen && k.enabled && !k.unseen)!;
+  c.handFocus(on);
+  focus.press(c.screen(), on.id);
+  expect(c.act(on.id)).toBe('input');
+  until(c, () => c.state()!.run.overlay?.kind !== 'hand');
+  expect(c.replay()!.inputs.filter(i => i.type === 'pick').map(i => i.position)).toEqual([1]);
+  expect(c.state()!.charges).toEqual(charge);
+  expect(seen(c)).toEqual(pair);
+});
+
+it('A fresh bind or a copy of a picture cannot stand in for the submitted landing', () => {
+  const t = earn(), before = cost(t.c);
+  const p = draw(t), id = p.on!.id;
+  expect(t.sconce.land(key, id, t.page, t.frame)).toBeNull();
+  const q = draw(t);
+  show(q);
+  expect(t.sconce.land(key, id, structuredClone(q.page), t.frame)).toBeNull();
+  const r = draw(t);
+  r.frame!.submit(r.page, { visible: () => true, render: page => structuredClone(page) });
+  expect(t.sconce.land(key, id, t.page, t.frame)).toBeNull();
+  t.lifts.press(key, id, opening(t.c));
+  stock(t);
+  expect(cost(t.c)).toBe(before);
+});
+
+it('A changed hit box or unseen control revokes the landing instead of carrying a stale choice', () => {
+  const t = earn(), before = cost(t.c);
+  const p = draw(t);
+  show(p);
+  p.on!.unseen = true;
+  expect(t.sconce.land(key, p.on!.id, t.page, t.frame)).toBeNull();
+  t.page = null;
+  t.frame = null;
+  t.content = '';
+  draw(t);
+  tell(t);
+  const q = draw(t);
+  show(q);
+  expect(t.sconce.land(key, q.on!.id, t.page, t.frame)).toBe(q.on!.id);
+  t.lifts.press(key, q.on!.id, opening(t.c));
+  q.on!.hit.x += 1;
+  stock(t);
+  expect(cost(t.c)).toBe(before);
+});
+
+it('Simultaneous keys and controller buttons cannot promote a pending stock page', () => {
+  const t = earn(), before = cost(t.c);
+  for (const other of ['Space', PAD_SOURCES[0]]) {
+    const p = draw(t);
+    show(p);
+    expect(t.sconce.land(key, p.on!.id, t.page, t.frame)).toBe(p.on!.id);
+    t.lifts.press(key, p.on!.id, opening(t.c));
+    t.lifts.press(other, p.on!.id, opening(t.c));
+    stock(t);
+    t.lifts.drop(other);
+    stock(t);
+    t.lifts.clear();
+    t.sconce.clear();
+    expect(cost(t.c)).toBe(before);
+  }
+});
+
+it('Contact conflict and a stale page require a new visible keyboard landing', () => {
+  const t = earn(), before = cost(t.c);
+  for (const flag of ['mixed', 'stale'] as const) {
+    const p = draw(t);
+    show(p);
+    expect(t.sconce.land(key, p.on!.id, t.page, t.frame)).toBe(p.on!.id);
+    t.lifts.press(key, p.on!.id, opening(t.c));
+    t[flag] = true;
+    stock(t);
+    t[flag] = false;
+    stock(t);
+    t.lifts.clear();
+    t.sconce.clear();
+  }
+  const q = draw(t);
+  show(q);
+  t.sconce.clear();
+  expect(t.sconce.land(key, q.on!.id, t.page, t.frame)).toBeNull();
+  expect(cost(t.c)).toBe(before);
+});
+
+it('Banish keeps its ordinary pick page and cancellation cannot resurrect the old landing', () => {
+  const t = earn(), { c } = t, before = cost(c);
+  const p = draw(t);
+  show(p);
+  expect(c.act('run.card.tool_banish')).toBe('screen');
+  expect(c.ui().handMode).toBe('banish');
+  const b = draw(t);
+  console.log('SCONCE banish', c.screen().moment);
+  expect(b.laid).toBe(b.carried);
+  expect(c.act(BACK)).toBe('screen');
+  expect(c.ui().handMode).toBe('pick');
+  expect(t.sconce.land(key, p.on!.id, p.page, p.frame)).toBeNull();
+  expect(cost(c)).toBe(before);
 });
