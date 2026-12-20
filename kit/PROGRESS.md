@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 20, 2026, status 499. 1:50 PM MT checkpoint on Astra. Phase 2 continues. MEASURED six merges on private trial 516, 1090 ordinary passes, 15 expected failures. Two unintended Banish spends on private tablet 501. No release or public change. STATED about 36 percent; planning estimate Jan 13, 2027, not a commitment. No decision needed.
+
 - Dec 20, 2026, status 498. 12:57 PM MT checkpoint on Astra. Phase 2 continues. MEASURED five merges on trial 501: 1053 ordinary passes and the same 15 expected failures. Both tablet rides on 498 earned Level 3 with no repeat instructions. The charges line still disappears during a hold. No public change. STATED about 36 percent; planning estimate Jan 13, 2027, not a commitment. No decision needed.
 
 - Dec 20, 2026, status 497. 12:19 PM MT checkpoint on Astra. Phase 2 continues. MEASURED on tablet at Text 125: holding Lance explains Halo without hiding the two alternatives. Reroll help leaves health in sight. The charges lesson disappears during these reads. Earned next Level Up not proved. Private trials only. STATED about 36 percent; Jan 13, 2027 planning date, not a commitment. No decision needed.
@@ -1537,9 +1539,16 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 660 - Tablet Level 3 at 100 Percent - 1024x768.jpg. 340537 B SHA256 e051244913749815b8da93a94aee9b8751201f88bac27700e2c5cc695a63ae4b.
 - Dusk Knight - Screenshot 661 - Tablet Level 3 at 125 Percent - 1024x768.jpg. 348598 B SHA256 663d72701e3055645bed4c76f9c1ece691ae352c931bb28ea6f3570079736bbf.
 
-Next screenshot number: 662.
+- Dusk Knight - Screenshot 662 - Blight Curse and Blight Veins - 1024x768.jpg. 183789 B SHA256 dd7ee9418b54e1fe05b173533b6833e134666ea03b638771174ada5034148362.
+- Dusk Knight - Screenshot 663 - Troll's Heart and Healing - 1024x768.jpg. 181398 B SHA256 abc7917f58be4fe86b017eaeefe056bcd561fe0520a0bdbd58851fb58ed023b2.
+- Dusk Knight - Screenshot 664 - Hold at 125 Percent - 1024x768.jpg. 193249 B SHA256 571a15b4c8ee5f03c82cc62f897c3684f61e37b5216ab35767d69badd51447a3.
+- Dusk Knight - Screenshot 665 - Banish at 125 Percent - 1024x768.jpg. 195060 B SHA256 91a578a203bc57115101666da04b9820f14a959c377a43c4c77a39e05150ed68.
+
+Next screenshot number: 666.
 
 ## Clock
+
+Dec 20, 2026, status 499. MEASURED previous status 1:20:36 PM MT. Phase 2 build 292.56 h at 1:48 PM. Game quality 0 used, 18 h left. Film quality 0 used, 18 h left. Score and lowest unit UNKNOWN. No new reference or override, Planner question, music, film render or ElevenLabs call. Play review 1 open and nonblocking.
 
 Dec 20, 2026, status 498. MEASURED previous status 12:27:19 PM MT. Phase 2 build 291.91 h on the 12:57 PM poll. Game quality 0 used, 18 h left. Film quality 0 used, 18 h left. Project score and lowest scene UNKNOWN. No new reference, Planner pick, override, music, film render or ElevenLabs call. Play review 1 open, nonblocking.
 
@@ -1995,6 +2004,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 20, 2026, status 499. A Banish tap must start and finish on Confirm with one and the same finger. An outside lift or another finger while Cancel is held must not spend a charge. Keep a fresh intentional tap working. Test privately before joining. A Red or Green on a component alone does not prove the live page. No A-F choice inferred.
 
 - Dec 20, 2026, status 498. Keep the second deal proof separate from the failure on the first deal. Clearing a charges line while holding a choice is not the same as delivering both lessons throughout. Fit and freeze the actual on-screen card and tool positions from first display. On loss of that picture cancel the contact instead of switching targets under a finger. No A-F choice inferred. Keep 125 functional only; its browser guard failed.
 
@@ -3088,6 +3099,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 20, 2026, status 499. O2673: 15 marked failures (4/9/2). Join lesson layouts to the submitted picture, prove seven reads, interrupted/restarted rides, later hands, remapped keys and prompt ownership. Recheck the overlap between the effect and maximum health on Troll's Heart. O1569 Greatsword shown as Lance on Loadout. Painted looks not approved. No full gate, main change or deployment.
 
 Dec 20, 2026, status 498. O2673: 15 marked failures (4/9/2). Verify every card and tool read with a real submitted page, close, later deal, interrupted input, remaps and late releases. Vigil caught overlap between the effect and Max health +10% on Troll's Heart. O1569: Greatsword shown as Lance on Loadout, art waits for the look sample. No main or public release based on focused tests.
 
@@ -5129,6 +5142,10 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 20, 2026, status 499. MEASURED six real merge bodies, parents and roots matched. Trial 516 after 501: two PC lesson layouts, tablet lesson layout, selected item flight, XP light, level number roll. Focused result 99 files, 158 suites, 1090 ordinary passes + 15 expected failures in 656.01 s. Analysis confirmed the previous Vigil text overlap. Next detached pieces Guild, Oriel, Gable, Folio: 5/7/5/2 tests. Not yet a combined result.
+MEASURED private tablet 501 at 100, untrusted synthetic events. Confirm down and up outside with no move: charge 1 to 0 on frame 209. Cancel held, second finger down and up on Confirm: 1 to 0 on frame 205. Both entered swap. Control runs 100/125: Cancel and sliding off spent nothing, a proper Confirm spent once. Earned hand 2 at tick 773, closed at 775/779. Both runs still fail 15 lesson diagnostics each, distinct from the suite marks. Not hardware input, performance, or a clean browser gate.
+MEASURED two private fixes for restart and remapped PC keys under test on 516. Six fresh isolated checks commissioned on exact 501 plus the same seven-hunk change to game.ts. First two build memory stops and an unexpected 25 extra files require review. No patched browser pass yet. Keep stopped receipts. No rerun on main.
+
 Dec 20, 2026, status 498. MEASURED combined trial 501 after 499. Five merges verified, 93 test files, 152 suites, 1053 ordinary passes, same 15 expected failures in 657.62 s. A press stays with the original deal. The first shipping check looked for a cache alias as a literal file and stopped before Git. Verified its original bytes and the other aliases, then one nonforced push. Not the full suite or a release.
 MEASURED private tablet 498, Text 100 and 125. Both runs passed 33 functional checks. First tick 621 both lessons, only the first during Lance and Reroll holds, lift chose nothing. Banish spent once. Close 622 with 45/100 health, both lessons now seen, empty queue. Diagnostic rider steered and aimed 23 times each in 137 accelerated field steps. Earned Level 3 at tick 773, no lessons. Fresh tap closed at 777 and 779. No injected deal or credit. Software stalls above 500 ms: 196/232 and 183/219. Text 125 private Chrome directory guard failed despite functional success. Not device speed or a clean guard pass.
 MEASURED detached 505 and 510 branches after failing tests: PC at 125/150 and tablet at 100/125 (7/6/6), tablet pick to slot, XP highlight and level counter roll (3/7/8). Next six-way trial 516 targets 99 files, not a result. The 505 layout changes still need connection. Hold separate PC 150 and portrait 100 second hands and portrait 125 first hand off the app until checked.
@@ -5816,6 +5833,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 20, 2026, status 499. MEASURED 8 active helpers besides lead at 1:50 PM MT: restart, keyboard and six Banish checks (three gestures, two text sizes). Below ten: the six component owners finished, the notes keeper was idle, and the four-way join needs one checked base. No idle helpers counted.
+
 Dec 20, 2026, status 498. MEASURED 3 active helpers besides lead at 12:57 PM MT: independent checks of portrait 100, portrait 125 and PC 150. Below ten because six owners finished their changes and combined tests need the verified common branch. Do not count idle owners.
 
 Dec 20, 2026, status 497. MEASURED 4 active helpers at 12:19 PM MT besides lead: two earned-level rides, trial 501 integration and notes verification. Below ten as three layout owners finished their independent work and the matched builds must be checked before the next round in play. Idle helpers excluded.
@@ -6158,6 +6177,8 @@ none
 none
 
 ## Push log
+
+- Dec 20, 2026, status 499. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e and public build unchanged. Notes parent 59c09afb60df0f0d5e6ffff4a513c264bc4d5c87. Verified trial/level-up-516 c8f472439419a0c6d1c721ebd53ef2adda706861 tree c6c830f85fe44adfaa14686e4ef2b96c89fe8a8c. Six merges in order: 0a9544ffccc0, 2576f51ced30, f37f764dd7b9, eb442b60b8a1, 4d38f634ecb1, c8f472439419. No rebase or force.
 
 - Dec 20, 2026, status 498. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e and public build unchanged. Notes parent 497178452508d9cf54e94dfb34c914594b4c0289. Verified trial/level-up-501 f7c7c70720360fff73a259bfbef0acbc94262d08 tree c578da94a0fdab3c99270453c574baa5f68ced0f. Six independent branches: portal db5e05dea377, tympanum 11c1d1ec5e0c, tracery fd3d0410b0db, ferry 93be66524c8c, beacon 51017546b7ed, reel cc5687c9296b. No rebase or force.
 
@@ -6555,6 +6576,11 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 20, 2026, status 499. LOOKED AT 662. Half-size private tablet 501 game redraws, not compositor captures. Text 100: Blight Curse explains that foes touching the mount get Rot. Both other cards still visible.
+- LOOKED AT 663. Text 100: Troll's Heart shows +10% max health, 0.1 health/s and Evolves Censer. The other choices remain on screen.
+- LOOKED AT 664. Text 125: Hold saves a card for the next hand. Charge counters remain but their lesson disappears.
+- LOOKED AT 665. Text 125: Banish removes a card for this run, not the right to choose. Counters visible, charges lesson missing. Not evidence of the fix.
 
 - Dec 20, 2026, status 498. LOOKED AT 658. Private 498 game redraws, half dimensions, not compositor captures or public. Tablet 100: both lessons above Knight's Lance, Blight Curse and Troll's Heart.
 - LOOKED AT 659. Lance explains its jab, Halo healing per kill and evolution with Gilded Spurs. Both other effects readable. Charges lesson missing.
