@@ -28,7 +28,7 @@
 //   `swap`             null outside a swap. Through a swap's first half the cards laid are the cards before
 //                      it, going out; from its half on they are the new hand's, coming in at rest
 //                      (`laysNew`): the one who lays the hand lays those cards on those frames.
-//   the words' `fall`  none: they stand as far over their rest as there is room under the strip (`roomOver`);
+//   the words' `fall`  none: they stand as far over their rest as the strip and crest allow (`roomOver`);
 //                      the whole: at rest. They come down fast and settle (`wordsEased`).
 //   the words' `scale` their size as a share of their size at rest; the schedule runs it evenly through the
 //                      sizes of `level_up_heading_scales`, and the easing bends each leg (`wordsEased`): up to
@@ -86,7 +86,7 @@
 //  W2. (rule 11: "drop in at the top centre", and no line says from where; the schedule's P8) the fall is the
 //      room between the words at the most of their sizes and the lowest piece of the strip that stays over
 //      them (a pinned piece that is not of the centre), or the top of what the file lays where none does.
-//      Counted in the file's own units: exact in the four windows the files are drawn for (LR515).
+//      The largest capitals must also fit below the seal of the crest (W3). Count both in the file's units.
 //  W3. (rule 11 names the words alone) only the element that says `run.card.title` drops; the plate, the
 //      crest and the counter beside it stand as laid.
 //  W4. (rule 7: "the centre of the top strip ... fades out under the heading"; the lead, Dec 6, 2026, 1:12 AM
@@ -98,6 +98,7 @@ import styles from '../../data/ui/styles.json';
 import type { Binder } from '../bind';
 import { supplyOf } from '../item-art';
 import type { LayoutElement } from '../layouts';
+import { capsOf } from '../strip-words';
 
 /**
  * This file binds no screen. Every file of src/ui/binders/ is taken as a binder by being there (src/ui/bound.ts),
@@ -293,12 +294,17 @@ function placeOf(elements: readonly LayoutElement[], el: LayoutElement, left = N
   return null;
 }
 
-/**
- * PICK W2: how far over their rest the words begin their fall, in the file's units: the room between the
- * words at the most of their sizes and the lowest piece of the strip that stays over them, or the top of what
- * the file lays where none does. So the whole fall lies under what stays, and where there is no room there
- * is no fall (the schedule's P8, src/app/hand-moment/stage.ts `dropOf`).
- */
+/** The crest and the words are siblings, inside the panel on the upright phone. */
+function headingRow(elements: readonly LayoutElement[], word: LayoutElement): readonly LayoutElement[] | undefined {
+  if (elements.includes(word)) return elements;
+  for (const el of elements) {
+    if (!shown(el) || !el.children) continue;
+    const row = headingRow(el.children, word);
+    if (row) return row;
+  }
+}
+
+/** PICK W2: the strip clears the whole line; the seal need only clear the centred capitals. */
 function roomOver(elements: readonly LayoutElement[], word: LayoutElement): number {
   const rest = placeOf(elements, word);
   if (rest === null) return NONE;
@@ -314,7 +320,19 @@ function roomOver(elements: readonly LayoutElement[], word: LayoutElement): numb
     const bottom = box[Y]! + box[HEIGHT]!;
     if (box[X]! < right && left < box[X]! + box[WIDTH]! && bottom <= top && bottom > ceiling) ceiling = bottom;
   }
-  return Math.max(NONE, top - ceiling);
+  let room = top - ceiling;
+  const caps = typeof word.size === 'number' ? capsOf(word.size * most, styles.styles.title.weight) : null;
+  if (caps !== null) {
+    const capTop = rest[Y]! + (rest[HEIGHT]! - caps) / HALVES;
+    for (const group of headingRow(elements, word) ?? []) {
+      if (!shown(group)) continue;
+      const seal = kidsOf(group).find((el) => shown(el) && el.part === 'seal' && kidsOf(el).some((kid) => shown(kid) && kid.part === 'seal.star.wax'));
+      if (!seal) continue;
+      const box = placeOf(elements, seal);
+      if (box && box[X]! < right && left < box[X]! + box[WIDTH]!) room = Math.min(room, capTop - (box[Y]! + box[HEIGHT]!));
+    }
+  }
+  return Math.max(NONE, room);
 }
 
 /**

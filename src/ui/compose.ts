@@ -8,6 +8,7 @@ import styles from '../data/ui/styles.json';
 import kitParts from '../data/ui/kit_parts.json';
 import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { artAddress, artLaid } from './item-art';
+import { HAND_DEPTHS } from './hand-moment';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { wonGround } from './menu-pictures';
 import { linesTold, platedWords, toldMeet } from './line-break';
@@ -2233,6 +2234,15 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
       return drawn !== null && drawn.kind === 'whole' ? { left: drawn.x, right: drawn.x + drawn.width } : { left: item.rect.x, right: item.rect.x + item.rect.width };
     },
   };
+  // The hand's words grow as they fall. Their two centres, not their tops, tell the lift still to go.
+  const heading = depths.find((d) => d.name === HAND_DEPTHS.words);
+  const rest = depths.find((d) => d.name === HAND_DEPTHS.rest);
+  if (heading && rest) {
+    const word = items.slice(heading.from, heading.to).find((item) => item.kind === 'text');
+    const middleY = (d: Depth): number => d.rect.y + d.rect.height / 2;
+    const lift = middleY(rest) - middleY(heading);
+    if (word && lift > 0) plateWords.motion = { word, lift };
+  }
   const byCapitals = capsOnPlates(items, plateWords);
   // A key cap on the plate ends the word's room: the word stands in the middle between the inner rim of the plate's lit
   // flat face and the cap (the lead's ruling (A) of Dec 6, 2026, 10:35 AM MT, the computer's tool row; `capRooms`).

@@ -1469,6 +1469,8 @@ export function faceEnds(drawn: Drawn, box: Rect): { left: number; right: number
 
 /** What `capsOnPlates` asks of the kit about a thing that is drawn. */
 export interface PlateWords {
+  /** A falling word's height above its rest in the window, before centring it on its plate. */
+  motion?: { word: Item; lift: number };
   /** The screen the words are of (the carried file's own `screen_id`). */
   screen: string;
   /** The window the items are laid in, in their own px: a thing that holds all of it is a backdrop, no container of a word. */
@@ -2109,7 +2111,9 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     }
     const dy = (room.top + room.foot) / HALF - mid.y;
     if (panel || (!shared && blocks.has(word)) || room.foot - room.top < caps || Math.abs(dy) >= caps / HALF) continue;
-    if (dy !== 0) shift(word, dy);
+    // Centre the rest, not the flight. Keep the lift once, within the room left above the capitals.
+    const lift = shared && kit.motion?.word === word ? Math.min(kit.motion.lift, (room.foot - room.top - caps) / HALF) : 0;
+    if (dy !== lift) shift(word, dy - lift);
   }
   // THE WORDS OF A ROW OVER ITS SLIDER STAND TOGETHER IN THE MIDDLE OF THE ROOM THE SLIDER LEAVES (the same ruling (C); the rule of 1:00 PM: "where a plate carries two
   // lines, the lines taken together"). MEASURED on the built page of a1e435a4, Dec 8, 2026 (upright phone, Settings): a row's label and its value over the knob of the
