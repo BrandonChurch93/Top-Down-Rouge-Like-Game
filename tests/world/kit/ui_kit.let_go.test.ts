@@ -2,7 +2,7 @@
 // 1:33 PM MT on the kit builder's read of 1:28 PM: "A: YES, by the hold menus, your pick: rows and files stay, nothing
 // outside your folders"; its two mendings of 1:38 and 1:39 PM MT and his word of 1:38 PM: "the hand-in says for EACH
 // ... by what it is proven undrawn (the register row, the .ts of src, tallKinds), not by the column of the base table").
-// Five pictures, of two kinds:
+// Three pictures remain, of two kinds:
 //   (1) NOT DRAWN YET (pipeline/art/ui_kit.mjs NOT_DRAWN_YET, `letGoFaults`): a row a ride's screen waits for (`awaited_by`) whose
 //       painter no code of the game holds: no carried layout names it, no other row of the register names it (as
 //       banner.danger names banner.danger.tall by `words.taller`, which the composer follows: that one stays of a
@@ -77,16 +77,11 @@ const THE_RIBBON = 'ribbon.card';
  * 5:14 PM MT, for evolve_fuse_choice.146: "Have `divider.plain` off NOT_DRAWN_YET in KIT 121's own sha"; the lead's word of 4:26 PM MT:
  * "YES, the child first"). It is held for a run as its waiter holds it (tests/world/kit/ui_kit.hands.test.ts). */
 const THE_PLAIN = 'divider.plain';
-/** KIT 192: the round tools of Level up, the cuts of the two sheets (assets-src/ui-kit/tool_round/cut.json), working pictures no code
- * lays yet (the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): "after the red test you cut the pieces into the kit as WORKING pictures";
- * his precedent of Dec 9, 2026, 4:26 PM MT, for the hands: "each a NEW ROW beside what stands, not approved, on NOT_DRAWN_YET; the swap
- * on a screen is the screens helpers rev"). Level up opens in a ride, so each is of the menus until the rev that lays it: no ride holds
- * its px; the kept bytes of its file stand in the ledger's peak, as those of every picture of the menus do (MEASURED Dec 13, 2026, by
- * the ledger's own measure(): 291,137,679 B before the nine, 291,403,981 B with them; these lines said before that no ride's peak moves
- * by a picture no ride draws, which that reading shows false). tests/world/kit/ui_kit.tool_round.test.ts holds the cuts themselves. */
+/** Take the nine working cuts of KIT 192 off the list BEFORE the Level up binder joins, as for the card's ribbon.
+ * A ride must hold all nine files. The four light marks share the icons' pictures (ui_kit.tool_round.test.ts). */
 const THE_TOOLS = ['button.round.gold', 'button.round.iron', 'button.round.lit', 'badge.count', 'badge.count.wide', 'icon.tool.reroll', 'icon.tool.hold', 'icon.tool.banish', 'icon.tool.skip'];
-const NOT_DRAWN = [...THE_FOUR, ...THE_HANDS, ...THE_TOOLS].sort();
-const RULED_AT = (name: string): string => (THE_TOOLS.includes(name) ? '11:25 PM MT' : THE_HANDS.includes(name) ? '4:26 PM MT' : '1:33 PM MT');
+const NOT_DRAWN = [...THE_FOUR, ...THE_HANDS].sort();
+const RULED_AT = (name: string): string => (THE_HANDS.includes(name) ? '4:26 PM MT' : '1:33 PM MT');
 const RIBBON = { part: 'section.strip', state: 'iron', row: 'section.strip.iron', tall: 'section.strip.iron.tall' };
 /** The four the owners named as drawn in a ride, which stay of a run (the apps' builder's mail of Dec 7, 2026, 1:38 PM MT). */
 const STAY = ['banner.danger.tall', 'coin.face.not_approved', 'coin.edge.not_approved', 'chest.front.half.not_approved'];
@@ -115,7 +110,7 @@ function code(dir = join(ROOT, 'src')): { path: string; text: string }[] {
 const names = (text: string, name: string): boolean => [`'${name}'`, `"${name}"`, `\`${name}\``].some((q) => text.includes(q));
 
 describe('the pictures a ride\'s screen waits for and no code draws yet are let go', { timeout: READS_MS }, () => {
-  it('the list is two of the lead\'s four and the nine round tools of Level up, and neither the lock\'s cut, the elite\'s arrow, the chest\'s bare ribbon, the plain rule, the card\'s ribbon nor the attack-entry chevrons, each with his ruling, what proves it undrawn and what takes it off the list', () => {
+  it('the list is only two of the lead\'s four, each with his ruling, what proves it undrawn and what takes it off the list', () => {
     expect(NOT_DRAWN_YET, 'pipeline/art/ui_kit.mjs exports NOT_DRAWN_YET').toBeDefined();
     expect(Object.keys(NOT_DRAWN_YET!).sort()).toEqual(NOT_DRAWN);
     expect(Object.keys(NOT_DRAWN_YET!)).not.toContain(THE_LOCK);
@@ -124,10 +119,22 @@ describe('the pictures a ride\'s screen waits for and no code draws yet are let 
     expect(Object.keys(NOT_DRAWN_YET!)).not.toContain(THE_PLAIN);
     expect(Object.keys(NOT_DRAWN_YET!)).not.toContain(THE_RIBBON);
     expect(Object.keys(NOT_DRAWN_YET!)).not.toContain(THE_CHEVRONS);
+    for (const name of THE_TOOLS) expect(Object.keys(NOT_DRAWN_YET!)).not.toContain(name);
     for (const [name, row] of Object.entries(NOT_DRAWN_YET!)) {
       expect(row.by, name).toContain(RULED_AT(name));
       expect(row.proof.length, name).toBeGreaterThan(0);
       expect(row.until.length, name).toBeGreaterThan(0);
+    }
+  });
+
+  it('a run holds all nine round tool files for Level up before the binder joins', () => {
+    expect(RUN).toBe('run');
+    expect(new Set(THE_TOOLS.map((name) => parts[name]!.file)).size).toBe(9);
+    for (const name of THE_TOOLS) {
+      const row = parts[name]!;
+      expect(row.awaited_by, name).toContain('level_up');
+      expect(pack.sheets.filter((s) => s.file === row.file).map((s) => s.hold), row.file).toEqual([RUN]);
+      expect(row.hold, name).toBe(RUN);
     }
   });
 
