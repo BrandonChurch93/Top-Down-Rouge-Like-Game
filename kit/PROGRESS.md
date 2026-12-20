@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 20, 2026, status 491. 7:36 AM MT checkpoint on Astra. Phase 2 active. MEASURED on trial 491, PC at 125 percent: holding the Lance explains Halo and lifting chooses nothing. Reroll help clears all three choices. First lesson credited after close; second tools lesson missing. Trial 492 checked separately. No public change. STATED about 36 percent, planning Jan 13, 2027. No decision needed.
+
 - Dec 20, 2026, status 490. 6:38 AM MT checkpoint on Astra. Phase 2 active. MEASURED at 150 percent on a sideways phone, Reroll help covers 60/100 health. Neither earned hand showed or credited a lesson. Six layout candidates checked separately. No public change. STATED about 36 percent, planning Jan 13, 2027. No decision needed.
 
 - Dec 20, 2026, status 489. 6:09 AM MT checkpoint on Astra. Phase 2 active. MEASURED both first lessons appear together on PC and on successive hands on tablet. Reroll still hides instructions on PC. Trial only. STATED about 36 percent, planning Jan 13, 2027. No decision needed.
@@ -1484,9 +1486,15 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 631 - Landscape Choices at 150 Percent - 852x393.jpg. 121844 B SHA256 8e69215685b3e4523f090c3e6cf9e35bbd640419bcfcb1480a060d6c17722c8e.
 - Dusk Knight - Screenshot 632 - Landscape Reroll and Health at 150 Percent - 852x393.jpg. 122173 B SHA256 dde2686e7168f0aa85f707fbc4c84e6e980a4ef877ee10cf8a25dd34075cc77b.
 
-Next screenshot number: 633.
+- Dusk Knight - Screenshot 633 - PC Lance and Halo at 125 Percent - 960x540.jpg. 118570 B SHA256 b94a77a64373d46d301cc30a3fe10a2ab38241a813529f16b4372b44f10bc83b.
+- Dusk Knight - Screenshot 634 - PC Reroll at 125 Percent - 960x540.jpg. 122113 B SHA256 7c45e80d8eaa7549ae8d467ec5841f2dab53056f540f73f02410ccb6e4bc676b.
+- Dusk Knight - Screenshot 635 - PC Second Level Up at 125 Percent - 960x540.jpg. 114707 B SHA256 8d4fa10ef03d0d2631f1a61ec257f3248a1c29e8b70b6b57980202324872f8d2.
+
+Next screenshot number: 636.
 
 ## Clock
+
+Dec 20, 2026, status 491. MEASURED prior delivery 7:00:32 AM MT. Same clock since 6:46:59 AM. Phase 2 build 286.93 h at 7:35 AM. Game quality 0 h used/18 left; film 0/18. Score and lowest UNKNOWN. Play review 1 nonblocking. No film renders, music, ElevenLabs, new references, overrides or Planner picks.
 
 Dec 20, 2026, status 490. MEASURED prior status 6:18:31 AM MT. Same wake since 5:46:53 AM. Phase 2 build 285.98 h at 6:38 AM. Game quality 0 h used/18 left; film 0/18. Score and lowest UNKNOWN. Play review 1 open, nonblocking. No film renders, music, ElevenLabs, new references, overrides or Planner picks.
 
@@ -1926,6 +1934,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 20, 2026, status 491. Keep the three offers readable while a player checks a benefit. At 125 PC the first instruction and the help are distinct; the second earned hand really lacks its instruction. No credit for invisible text. Portico owns the only application change, scoped to that gap. Preserve charges, current-frame checks and the exact fallback; never move a target under a press. Keep phone/tablet adapters detached until tested. No A-F decision or activation.
 
 - Dec 20, 2026, status 490. Keep both failures visible. No extending the wait or shortening the animation to make a timeout pass. On trial successors keep full choice benefits, gear partners and actual hit areas. Count lessons only on visible current submissions. Keep the old landscape rail under 057. A rejected layout is not permission to hide information or shift controls mid-press. No A-F decision or activation.
 
@@ -3003,6 +3013,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 20, 2026, status 491. O2673: 15 expected failures, still 4/9/2. Need live before and after proof of lessons through focus, hold, release, interruptions and scaling. Sideways 150 timeout and health overlap remain separate; no valid fresh upright observation after the resource stop. O1569: Loadout shows a lance for Greatsword. Combined regressions, follow-on compilation, browser and release gates still required. No game push to main.
 
 Dec 20, 2026, status 490. O2673: retain 15 expected failures, 4/9/2. Check actual foreground and background through focus, press, release and resize. Landscape still needs three readable choices during detail at 150, distinct from isolated tool help. Keep tablet 150 and portrait holds under review, check actual credit. PC 125 stopped at resource guard, no 629/630 delivered. O1569 Loadout shows a lance for Greatsword. Compiler, browser, full regressions and landing gates owed.
 
@@ -5028,6 +5040,11 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 20, 2026, status 491. MEASURED Z on accelerated software Chrome, PC 1920x1080 at 125. Fresh save, 529 then 423 accelerated steps. 32 passes and 8 lesson checks. First instruction at pictures 58/60, not credited then; credited by HUD 156. Next deal 178/180 and HUD 188: no tools instruction or credit. Five captures bracketed. Stills are redraws.
+Lifting a long touch on the card or Reroll acted on nothing. Keyboard repeats chose nothing; release took the originally pressed card. Banish charge 1 after cancel, then down to 0 and prompt gone by +444 ms, at rest by +3247 ms in the fourth wait. 28/164 frames over 500 ms; not device timing. Trace SHA256 1e46c482061c6f80e71caa59829ce9bca46e8031c2dfcf6d16027cc90acce06a.
+MEASURED A: eight merges, 43 files in 245.94 s, 726 ordinary passes plus 15 expected failures. Not release green. Seven further isolated red to green sets: Arch 3/5 to 15/15, Hourglass 0/1 to 13/13, Ford 2/4 to 36/36, Beam 0/1 to 12/12, Ringway 0/1 to 3/3, Grotto 0/1 to 6/6, Ledge 0/2 to 4/4. Overlap, not additive. Next joint target 51 files/788 cases, not a result.
+7:37 AM update. STATED by the isolated A compiler: stock plan-values --check and TypeScript 7.0.2 --noEmit --singleThreaded exit 0, 82.47 s compiler, no output from tsc, selected source and dependency seals unchanged. A only, no bundle or browser claim.
+
 Dec 20, 2026, status 490. MEASURED X, accelerated software Chrome, sideways at 150. 23 passes and 8 lesson checks. Missing both lessons on successive earned hands; both closes still uncredited. Held Reroll kept one charge. 221/257 frames over 500 ms. Not device timing; stills are redraws.
 Banish fourth wait, 558 polls. One timeout, two failure lines. At +1576 ms the charge was 0 and prompt absent (swap picture 144, gate 635). At +30047 ms still settling, 644 of 655. Later rest at picture 177, choice 178. Do not blame double spending or call the wait green. Full trace SHA256 83e947fcb658aed0f7d1da378d7e1ec644b6a14a2254947420004b5410118a5c.
 MEASURED isolated red/green evidence: V Leaf 1/2 to 4/4, Alcove 0/1 to 3/3. Y Span 1/4 to 8/8, Steeple 0/2 to 6/6, Saddle 0/1 to 10/10, Seam 0/1 to 3/3, Vault 0/2 to 7/7, Cove 0/2 then 8/9 then 9/9 after waiting for real resize. Not additive coverage or live pixels. Seam only 100; Span unfocused, Saddle needs focus. Check the Steeple hold and Vault credit scope before use.
@@ -5676,6 +5693,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 20, 2026, status 491. MEASURED 10 active Astra helpers at 7:36 AM MT excluding lead: trial 493 merge and tests cm10159, A compiler, PC Portico 125/Sill 100/Nave replacement 150, upright Cairn/Porch, tablet Cistern/Aisle, sideways Keel. Agents y491_*; drafts on A except Cistern on Grotto. Registrar cm10183 prechecked only. Preserve private trials, independent verification before promotion.
+
 Dec 20, 2026, status 490. MEASURED 1 active Astra helper at 6:38 AM MT excluding lead: joint integrator cm10002/36/41. Below ten because six separate layouts and three independent reviews returned for inspection. Trial tests next: private count corrected before launch, 6+35+7=48 args. Trough found 69 pt vs 76 required, no clearance. Notes cm10027 ready. Leaf worker stopped after push at a tracking assumption, then a memory guard; lead verified both exact branches independently. No launch or release gate credit.
 
 Dec 20, 2026, status 489. MEASURED 7 active Astra helpers at 6:09 AM MT excluding lead. Bridge cm9924 Y, Mica/Sable cm9925-26 browser, Pillar cm9927 evidence, Juniper cm9928/32 portrait, Leaf cm9930 replaces stopped Folio, Alcove PC. Below ten: completed checks and held independent patches under review. Balance, Rim and Pillar detached only. Cedar notes. Leaf stopped for an inter-command gap, Alcove cm9933 at a prelaunch check. Preserve evidence and guards; restart uncompleted work, no change claimed.
@@ -6002,6 +6021,8 @@ none
 none
 
 ## Push log
+
+- Dec 20, 2026, status 491. MEASURED 2919 heads at 7:36 AM MT. Main 40919ba5005996b1f85b0218f126c685e028b74e unchanged. Public 1:43 AM MT main published at 2:18 AM. Notes parent 3ae675fe4d6d12c25b961dd28d845a1d49be3343. Z trial/level-up-491 f1bba6d33f76a214af3128c957c42f50dcec802a, A trial/level-up-492 abb38f54aeb459c37d468ee8a0a4377b2aa7921f. Verified agent/ui-join-ROLE-491 pairs, merged privately in order arch c36ceef6debb, hourglass 49e5e09f3902, ford 466739e84e6a, beam 3eb6563ec6b4, ringway d2f8fdbdb27b, grotto 95e4722d6e7b, ledge fefc3d7e2b94. Last fefc3d7e2b94161229753bba0e856303351ff97b tree 7a75bc9a3ddaa4348853dd2cc98e980d3997a115. Local trial only. No rebase or force.
 
 - Dec 20, 2026, status 490. MEASURED 2904 heads at 6:37 AM MT. Main 40919ba5005996b1f85b0218f126c685e028b74e unchanged, build published at 2:18 AM MT. Notes parent 1f18c4d1d3ac06d97b184e74c9ce4c9cd97f4c71. X c3cc574b793e2a32bccb75e0456e008649b961c5, V d4e1d6078d094aca1e2a297795183a1fceffc092, agent/ui-layout-leaf-488 eae169dc807ff976c4c82c48af39c07df8c34a0a then 17c9254aeb1ce32d6600bf96903064f2ffba1513, agent/ui-layout-alcove-488 4c230b60b6ece40c5aa5bbfcccb6505ea1150659 then 855b4bbc2c59b3cd0d6b094e1c9ddf1d46dfb1df. Fetched and verified. Y bee812279160d40df9a3ac44ff9acdbf1d5852f1 plus balance 41a98c8bc179ad9fe0c9753d138b15f84ce789ac, pillar 18f37c66cc9c25c11a00b153d6b52fa0f6084662, rim f1bba6d33f76a214af3128c957c42f50dcec802a on a private trial, raw merge parents and trees checked; final tree 9b6a581673245a7434a9e130f592e4c2afc51b8b. Not main. No rebase or force.
 
@@ -6383,6 +6404,10 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 20, 2026, status 491. LOOKED AT 633. Z PC 125, 60/100 health. The held Lance says Halo, Stage 1 of 3, Each kill heals you a little, and names Gilded Spurs. Blight Curse and Trolls Heart remain legible.
+- LOOKED AT 634. Redraw unheld choices. Guarantees stay. Below left, clear of the cards and health. Reroll still 1. Choose a weapon or relic remains.
+- LOOKED AT 635. Level 3, 26/100, Lance equipped. Censer, Iron Bulwark and Longbow; Frost Breath named. Banish dim, 0. No tools sentence.
 
 - Dec 20, 2026, status 490. LOOKED AT 631. X phone 852x393 at 150. Knights Lance, Blight Curse and Trolls Heart, Lance details name Halo and Gilded Spurs. Health 60/100 at upper right. No lesson.
 - LOOKED AT 632. Same choices. Redraw unheld choices. Guarantees stay. The caption covers health and the top right of the detail frame, not the Lance text. Reroll still 1.
