@@ -1,7 +1,10 @@
 // O2673 (2), specifically the next hand. Text 125 earns FIRST on the
 // stock page; this is NOT a fix for the first hand at fixed Text 150.
 import { beforeAll, expect, it } from 'vitest';
-import { createCore, type Core } from '../../src/app/core';
+import { createCore, releaseHand, type Core } from '../../src/app/core';
+import { restData } from '../../src/app/hand-moment/data';
+import { TapWatch } from '../../src/app/inputs/tap';
+import { secondFinger } from '../../src/app/inputs/lists';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
 import { capCode, keyIntent, ownKeys } from '../../src/app/inputs/keyboard';
 import { underBanner } from '../../src/app/leave-banner';
@@ -14,11 +17,15 @@ import { iconWidth } from '../../src/ui/beside';
 import { firstHandLesson } from '../../src/ui/binders/first-hand-lesson';
 import { roomUnderBanner } from '../../src/ui/binders/g2/banner-room';
 import { captureHandFaces } from '../../src/ui/binders/g2/hand-face';
+import { guildHand } from '../../src/ui/binders/g2/hand-guild';
 import { handCards } from '../../src/ui/binders/hand-parts';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../../src/ui/binders/teach_captions';
 import { bound } from '../../src/ui/bound';
 import { compose, type Composed, type Item } from '../../src/ui/compose';
 import { formMoment, HAND_STANDARD } from '../../src/ui/flow';
+import { itemOf } from '../../src/ui/item-art';
+import { clearOf, lay } from '../../src/ui/kit-register';
+import { paintedClear, wordInk } from '../../src/ui/strip-words';
 import { COMMITTED, COMMITTED_FAULTS, codeOf, rampBands, rowOf, wellOf } from '../../src/ui/kit-register';
 import inputs from '../../src/ui/lay-hand.inputs.json';
 import { loadLayout, loadedLayout, type LayoutFile } from '../../src/ui/layouts';
@@ -101,7 +108,7 @@ function fresh(c: Core) {
 }
 type Request = ReturnType<typeof fresh>;
 function offer(f: Request): LayoutFile {
-  return f.carried;
+  return guildHand(f) ?? f.carried;
 }
 function picture(c: Core) {
   const f = fresh(c);
@@ -262,4 +269,184 @@ it('Shows the deferred tools instruction on the second earned computer hand whil
   expect(keys.size).toBe(7);
   close(c, events, 2);
   expect(seen(c)).toEqual([FIRST_CARD, CARD_TOOLS]);
+});
+
+function edges(items: Item[], parts: string[]) {
+  return items.flatMap(i => {
+    if (i.kind === 'text' || !i.piece || !parts.includes(i.piece.part) || i.alpha <= 0) return [];
+    const drawn = lay(COMMITTED, i.piece, i.rect);
+    const clear = clearOf(COMMITTED, i.piece, i.rect) ?? (drawn.kind === 'slices'
+      ? { kind: 'plate' as const, left: drawn.cut.left * drawn.scale, right: drawn.cut.right * drawn.scale }
+      : { kind: 'piece' as const });
+    const trim = paintedClear(drawn, i.rect, clear)?.paint;
+    expect(trim, i.piece.part).toBeDefined();
+    return [{ top: i.rect.y + trim!.top, bottom: foot(i.rect) - trim!.foot }];
+  });
+}
+
+it('Balances the actual painted edges and retains all the weapons partners ranks and payments', () => {
+  const { c } = second(), p = picture(c);
+  c.handFocus(p.page.controls.find(t => t.id === 'card:2')!);
+  const { f, page, laid } = picture(c), wordsOn = page.items.filter(ink);
+  const slots = edges(page.items, ['slot.hud', 'slot.hud.final']);
+  const tags = edges(page.controls.filter(t => t.id.startsWith('card:')).flatMap(t => t.over), ['pill.dark.plain']);
+  const caps = edges(page.items, ['key.square', 'key.wide']);
+  const counts = edges(page.items, ['badge.count', 'badge.count.wide']);
+  const [pill] = edges(page.items, ['pill.dark']);
+  const title = wordsOn.find(t => plain(t.text) === words('run.card.title'))!;
+  const upper = title.rect.y + (title.rect.height - wordInk(title.text, title.sizePx, title.weight)!.caps) / 2;
+  const lower = f.layout.heightPx - Math.max(...caps.map(e => e.bottom));
+  const strip = box(laid.elements.find(e => e.name === 'detail strip')!.box!);
+  const tag = Math.min(...tags.map(t => t.top)), tools = Math.min(...counts.map(t => t.top));
+  const unit = unitsPerPt('computer');
+  console.log('GUILD balance', JSON.stringify({ upper, lower, tag, pill, strip, slots, counts, caps, tools,
+    targets: targets(page), ink: wordsOn.map(t => [t.text, t.told, t.rect, t.sizePx, t.fit]) }));
+  expect(tags.length).toBeGreaterThanOrEqual(3);
+  expect(slots).toHaveLength(12);
+  expect(counts).toHaveLength(4);
+  expect(tag - Math.max(...slots.map(e => e.bottom))).toBeGreaterThanOrEqual(unit * inputs.rule.rows_clear_pt);
+  expect(Math.abs(upper - lower)).toBeLessThanOrEqual(unit * inputs.rule.within_pt);
+  expect(Math.abs(tag - pill.bottom - (tools - foot(strip)))).toBeLessThanOrEqual(unit * inputs.rule.within_pt);
+  expect(foot(strip) + unit * inputs.rule.rows_clear_pt).toBeLessThanOrEqual(box(platesOf(f.lesson!.elements)[0].plate.box!).y);
+  const rows = handCards(laid.elements);
+  const faces = captureHandFaces(f.state);
+  expect(faces.some(face => face.mount !== null)).toBe(true);
+  for (const [i, face] of faces.entries()) {
+    const kids = rows[i].children!;
+    expect(kids.flatMap(k => k.picture ? [itemOf(k.picture)] : [])).toEqual([face.card.item, ...face.partners]);
+    expect(kids.flatMap(k => k.children ?? []).filter(k => k.part === 'pips').map(k => k.state))
+      .toEqual(Array.from({ length: f.source.elements.find(e => e.role === 'row')!.children!
+        .find(e => e.name.endsWith(' rank'))!.children!.length }, (_, j) => j ? 'diamond empty' : 'star filled'));
+    const target = page.controls.find(t => t.id === 'card:' + i)!;
+    const rendered = [...target.over.filter(ink), ...wordsOn.filter(t => inside(t.rect, target.drawn))];
+    for (const key of [...face.badges, face.kindKey, 'run.card.partner_evo']) {
+      expect(rendered.map(t => plain(t.text))).toContain(plain(words(key)));
+    }
+    expect(rendered.find(t => plain(t.text) === nameOf(face.card.item!))!.sizePx).toBe(57);
+    expect(rendered.find(t => plain(t.text) === plain(words(face.effect.key, face.effect.vars)))!.sizePx).toBe(39);
+  }
+  expect(shown(page, CARD_TOOLS)[0].sizePx).toBe(45);
+  for (const t of page.controls.filter(t => t.name.startsWith('tool '))) {
+    const original = f.carried.elements.find(e => e.name === t.name)!;
+    const [badge, key] = original.children!.slice(-2);
+    expect(t.hit).toEqual(t.drawn);
+    expect(t.over).toHaveLength(0);
+    const values = wordsOn.filter(w => inside(w.rect, t.hit)).map(w => plain(w.text));
+    expect(values).toContain(key.text);
+    expect(values).toContain(plain(badge.text ?? words(badge.text_key!, badge.vars)));
+    expect(values).toHaveLength(2);
+  }
+});
+
+function contact(c: Core, p: Shot, id: string) {
+  const target = p.page.controls.find(t => t.id === id)!;
+  const centre = (r: Rect) => ({ x: r.x + r.width / 2, y: r.y + r.height / 2 });
+  const start = centre(target.hit), pointer = p.page.controls.indexOf(target);
+  const taps = new TapWatch(), rest = { pointer, id, enabled: target.enabled };
+  expect(c.pressed(start) && c.handRest(target)).toBe(true);
+  taps.begin({ ...start, pointer, id, screen: c.screen().id + '/' + c.screen().moment,
+    along: (start.x - target.drawn.x) / target.drawn.width });
+  function lift(page: Composed, to: string | null, seconds: number) {
+    const end = to ? centre(page.controls.find(t => t.id === to)!.hit) : null;
+    return releaseHand(c, taps, rest, pointer, !!end, seconds, q => page.controls.find(t =>
+      t.enabled && q.x >= t.hit.x && q.x < right(t.hit) && q.y >= t.hit.y && q.y < foot(t.hit)) ?? null, end);
+  }
+  return { lift, taps, rest };
+}
+
+it('Keeps the same mouse and finger targets through rest slide cancellation and a fresh tap', () => {
+  const { c } = second(), first = picture(c);
+  const spend = () => JSON.stringify([hand(c), c.replay()!.inputs, c.state()!.charges, seen(c)]);
+  const old = spend(), long = restData().longPressS;
+  for (const t of first.page.controls.filter(t => t.enabled && t.id !== 'pause')) {
+    c.handFocus(t);
+    const hover = picture(c);
+    expect(targets(hover.page)).toEqual(targets(first.page));
+    c.handFocus(null);
+    const down = contact(c, first, t.id);
+    c.handRested(long);
+    const read = picture(c);
+    const band = box(read.laid.elements.find(e => e.name === 'detail strip')!.box!);
+    const detail = read.page.items.filter(ink).filter(i => inside(i.rect, band));
+    console.log('GUILD read', JSON.stringify({ id: t.id, band, detail: detail.map(i =>
+      [i.text, i.rect, i.sizePx, lineMeasure('small', i.weight, i.tracking)!(i.text, i.sizePx)]) }));
+    expect(detail.length).toBeGreaterThan(0);
+    expect(targets(read.page)).toEqual(targets(first.page));
+    expect(read.laid.elements.find(e => e.name === 'detail strip')?.children?.[0].name).toBe('detail of ' + t.name);
+    expect(shown(read.page, CARD_TOOLS)).toHaveLength(1);
+    expect(down.lift(read.page, t.id, long)).toBeNull();
+    expect(c.ui().handDetail).toBeNull();
+    expect(targets(picture(c).page)).toEqual(targets(first.page));
+    expect(spend()).toBe(old);
+  }
+  const slide = contact(c, first, 'card:0');
+  expect(slide.lift(first.page, 'card:1', 0)).toBeNull();
+  const mixed = contact(c, first, 'card:1');
+  expect(secondFinger(mixed.rest, mixed.taps, mixed.rest.pointer + 1, false)).toBe(true);
+  expect(mixed.lift(first.page, null, 0)).toBeNull();
+  expect(spend()).toBe(old);
+  const p = picture(c);
+  submit(c, p);
+  const freshTap = contact(c, p, 'card:2').lift(p.page, 'card:2', 0)!;
+  expect(freshTap.id).toBe('card:2');
+  expect(c.act(freshTap.id, freshTap.along)).toBe('input');
+  advance(c, () => !hand(c));
+  expect(c.replay()!.inputs.filter(i => i.type === 'pick')).toHaveLength(2);
+  expect(seen(c)).toEqual([FIRST_CARD, CARD_TOOLS]);
+});
+
+it('Declines stale and unmeasured hosts and never credits invisible replaced or resized pictures', () => {
+  const { c, events } = second(), p = picture(c), q = picture(c);
+  const before = JSON.stringify(p.f);
+  expect(guildHand({ ...p.f, lesson: null })).toBeNull();
+  expect(guildHand({ ...p.f, current: () => false })).toBeNull();
+  expect(guildHand({ ...p.f, carried: p.laid })).toBeNull();
+  expect(guildHand({ ...p.f, layout: { ...p.f.layout, family: 'ipad' } })).toBeNull();
+  expect(guildHand({ ...p.f, capCode: () => null })).toBeNull();
+  const quote = structuredClone(p.f.carried);
+  const pay = quote.elements.find(e => e.name === 'tool skip')!.children!.find(e => e.part === 'badge.count.wide')!;
+  pay.vars!.xp = Number(pay.vars!.xp) + 1;
+  expect(guildHand({ ...p.f, carried: quote })).toBeNull();
+  const short = structuredClone(p.f.lesson!);
+  platesOf(short.elements)[0].lines[0].box![2] /= 2;
+  expect(guildHand({ ...p.f, lesson: short })).toBeNull();
+  expect(JSON.stringify(p.f)).toBe(before);
+  expect(p.frame!.current(p.f.source, p.page)).toBe(true);
+  p.frame!.submit(p.page, { visible: () => false, render: page => page });
+  q.frame!.submit(q.page, { visible: () => true, render: () => p.page });
+  c.setWindow(windowOf('wide'));
+  expect(p.frame!.current(p.f.source, p.page)).toBe(false);
+  p.frame!.submit(p.page, { visible: () => true, render: page => page });
+  advance(c, () => !c.state()!.run.frozen && !c.holding() && !p.f.current()
+    && c.state()!.run.gateTick >= hand(c)!.inputFrom && c.ui().handMoment?.name === 'rest');
+  expect(offer(p.f)).toBe(p.f.carried);
+  close(c, events, 2);
+  expect(seen(c)).toEqual([FIRST_CARD]);
+});
+
+it('Rejects an interruption and the Banish prompt without paying or consuming a charge', () => {
+  const { c } = second(), p = picture(c), charges = structuredClone(c.state()!.charges);
+  const held = contact(c, p, 'card:0');
+  c.setControllerLost(true);
+  expect(p.frame!.current(p.f.source, p.page)).toBe(false);
+  expect(offer(p.f)).toBe(p.f.carried);
+  expect(held.lift(p.page, null, 0)).toBeNull();
+  expect(c.act('run.ctrl.lost_resume')).toBe('screen');
+  expect(c.act('pause')).not.toBe('none');
+  c.step();
+  expect(c.screen().id).toBe('pause');
+  expect(c.act('run.pause.resume')).toBe('input');
+  c.step();
+  advance(c, () => c.state()!.run.gateTick >= hand(c)!.inputFrom && c.ui().handMoment?.name === 'rest');
+  const current = picture(c);
+  expect(c.act('run.card.tool_banish')).toBe('screen');
+  expect(offer(current.f)).toBe(current.f.carried);
+  expect(c.act('card:0')).toBe('input');
+  c.step();
+  expect(c.screen().id).toBe('banish_confirm');
+  expect(current.frame!.current(current.f.source, current.page)).toBe(false);
+  expect(c.act('run.card.cancel')).toBe('input');
+  c.step();
+  expect(c.state()!.charges).toEqual(charges);
+  expect(seen(c)).toEqual([FIRST_CARD]);
 });
