@@ -621,12 +621,10 @@ try {
     await page.keyboard.up('KeyD');
     say(again.screen === 'hud' && again.count === underPauseUp.count + 1 && again.last.x > 0 && hidden.count === again.count + 1 && hidden.last.x === 0 && hidden.last.y === 0 && seen.screen === 'hud' && seen.count === hidden.count, `devices: resumed, the key pressed again steers; the page hidden, the held key steers no more: ${JSON.stringify({ again, hidden, seen })}`);
 
-    // The finger: on the stick it steers on the ride; no steer leaves the app while a hand shows; still down when
-    // the ride comes back, the stick is anew where it rests and steers nothing, and slid back to where it first
-    // landed it leans that way (rows O1874, O1929: the lead's pick of Dec 6, 2026, 6:48 PM MT, "it anchors the
-    // stick anew where it rests"; src/app/inputs/touch.ts `anew`; tests/app/stick-anew-check.mjs holds it whole).
-    // Until the cure of those rows this part held the stick's middle kept through the hand (the lean of before the
-    // hand steered again at once); floor reader 10's whole run on 1bfb3ea9 met that reading red, Dec 10, 9:45 AM MT.
+    // O3400 (sa142, Dec 12, 2026) supersedes O1874 for a thumb already anchored before the hand.
+    // The hand stops steering; the moves under it send no steer. Back on the ride the thumb keeps
+    // its anchor, not a new one at LEAN, and steers right again. Only a finger waiting from the
+    // hand starts anew (O1929; src/app/inputs/touch.ts `anew`; tests/app/stick-anew-check.mjs A/B).
     const finger = (type, id, at) => run(({ type, id, at }) => {
       const canvas = document.getElementById('stage');
       const r = canvas.getBoundingClientRect();
@@ -658,9 +656,13 @@ try {
     await finger('pointerup', FIRST, LAND);
     await run(() => window.game.advance(2));
     const lifted = await lastSteer();
-    say(leaning.last.x > 0 && opened.screen === 'level_up' && opened.count === leaning.count + 1 && opened.last.x === 0 && opened.last.y === 0 && moved.count === opened.count
-      && resumed.screen !== 'level_up' && resumed.count === opened.count && slidBack.count === resumed.count + 1 && slidBack.last.x < 0 && lifted.count === slidBack.count + 1 && lifted.last.x === 0 && lifted.last.y === 0,
-      `devices: the finger on the stick through a hand: no steer off the ride; the ride back, the finger at rest steers nothing (the stick anew where it rests, O1874); slid back to its first landing it leans that way; lifted, it stops: ${JSON.stringify({ leaning, opened, moved, resumed, slidBack, lifted })}`);
+    say(leaning.screen === 'hud' && leaning.last?.x > 0 && leaning.last.y === 0
+      && opened.screen === 'level_up' && opened.count === leaning.count + 1 && opened.last?.x === 0 && opened.last.y === 0
+      && moved.screen === 'level_up' && moved.count === opened.count && moved.last?.x === 0 && moved.last.y === 0
+      && resumed.screen === 'hud' && resumed.count === moved.count + 1 && resumed.last?.x === leaning.last.x && resumed.last.y === 0
+      && slidBack.screen === 'hud' && slidBack.count === resumed.count + 1 && slidBack.last?.x < 0 && slidBack.last.y === 0
+      && lifted.screen === 'hud' && lifted.count === slidBack.count + 1 && lifted.last?.x === 0 && lifted.last.y === 0,
+      `devices: the anchored thumb through a hand (O3400): neutral under the hand despite moves; back on the ride one steer right as before; slid back it steers left; lifted, it stops: ${JSON.stringify({ leaning, opened, moved, resumed, slidBack, lifted })}`);
     // A finger that went down on a control never becomes the stick.
     await run(async () => { await window.game.draw(); });
     await finger('pointerdown', SECOND, zone.pause);
@@ -752,7 +754,11 @@ try {
     const page = await context.newPage();
     const faults = [];
     page.on('pageerror', (e) => faults.push(String(e.message)));
-    const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+    const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => {
+      const fault = String(e.message ?? e).slice(0, 300);
+      faults.push(fault); // A move, lift or window probe must not fail silently.
+      return { fault };
+    });
     // The first of the judged windows that has touch.
     let name = null;
     for (const [n] of windows) {
@@ -761,13 +767,17 @@ try {
     }
     const ROWS = ['touch_stick_mode', 'touch_stick_size', 'touch_stick_deadzone', 'touch_stick_sensitivity'];
     const [MODE, SIZE, DEAD, SENS] = ROWS;
-    const sizes = JSON.parse(readFileSync(at('src', 'data', 'views.json'), 'utf8')).touchStickSize.sizes;
+    const { touchStickSize: { sizes }, touchStickPlace: place, prose } = JSON.parse(readFileSync(at('src', 'data', 'views.json'), 'utf8'));
+    const STEER_GRID = 1000; // src/sim/contract/inputs.ts: a file-format constant, not a number of the game.
     // A finger at a point of the canvas, in its px; `tap` is down and up at one point, as a thumb presses a control.
     const finger = (type, at) => run(({ type, at }) => {
       const canvas = document.getElementById('stage');
       const r = canvas.getBoundingClientRect();
       const target = type === 'pointerdown' ? canvas : window;
       target.dispatchEvent(new PointerEvent(type, { pointerId: 1, pointerType: 'touch', clientX: r.left + (at.x / canvas.width) * r.width, clientY: r.top + (at.y / canvas.height) * r.height, bubbles: true, cancelable: true }));
+      // The ride assigns a landing at the next device read (addendum 066, rule 1).
+      // Here there is no live frame loop, and draw() alone does not read the thumbs.
+      if (type === 'pointerdown' && window.game.screen().id === 'hud') window.game.advance(1);
       return window.game.stick();
     }, { type, at });
     const tap = async (at) => { await finger('pointerdown', at); await finger('pointerup', at); await run(async () => { await window.game.draw(); }); };
@@ -829,12 +839,12 @@ try {
       read = { land, down, inDead: inDead.steer, atTilt: atTilt.steer, far };
     }
     const rowsSet = !set.fault && ROWS.every((r) => set.now[r] !== set.was[r]) && set.laid.every((l) => l !== null);
-    say(name !== null && rowsSet && set.now[MODE] === 'fixed', `stick: in the Settings' Controls of ${name} each of the stick's four rows is laid and takes a finger's tap: ${JSON.stringify(set)}`);
+    say(name !== null && rowsSet && set.now[MODE] === 'fixed' && faults.length === 0, `stick: in the Settings' Controls of ${name} each of the stick's four rows is laid and takes a finger's tap: ${JSON.stringify({ ...set, faults })}`);
     say(read !== null && faults.length === 0
-      && read.down.middle !== null && read.down.middle.x !== read.land.x && read.far.middle.x === read.down.middle.x && read.far.middle.y === read.down.middle.y
+      && read.down.middle != null && read.far.middle != null && read.down.middle.x !== read.land.x && read.far.middle.x === read.down.middle.x && read.far.middle.y === read.down.middle.y
       && Math.abs(read.down.reachPx / set.reach - sizes[set.now[SIZE]].radius_pt / sizes[set.was[SIZE]].radius_pt) < 1e-9
-      && read.inDead.x === 0 && read.inDead.y === 0
-      && read.far.steer.x > 0 && read.far.steer.y === 0 && read.atTilt.x === Math.round(set.tilt * read.far.steer.x) && read.atTilt.y === 0,
+      && read.inDead?.x === 0 && read.inDead.y === 0
+      && read.far.steer?.x === STEER_GRID && read.far.steer.y === 0 && read.atTilt?.x === Math.round(set.tilt * read.far.steer.x) && read.atTilt.y === 0,
       `stick: under a finger the stick is the player's: fixed, its middle stands at its place (not where the finger landed) through a far drag; its radius is ${set.now?.[SIZE]}'s (${read?.down.reachPx} px, was ${set.reach}); inside the player's dead zone ${set.now?.[DEAD]} nothing steers; the full tilt at its share of the radius over ${set.now?.[SENS]}: ${JSON.stringify({ read, faults })}`);
     // THE STICK IS DRAWN (the lead's order of Dec 5, 2026, 7:49 PM MT; game-plan/BALANCE-feel.md l.274 and l.275;
     // LEAD-RULINGS.md LR338; tests/app/stick-look.test.ts holds the circles' numbers to the plan's lines). The
@@ -849,7 +859,6 @@ try {
       const rest = await drawn();
       // Where the plan puts the fixed stick (LR338; src/data/views.json `touchStickPlace`), in this window's px.
       const lay = await run(() => { const g = window.game; return { ...g.core.layout(), deviceScale: g.core.window().deviceScale }; });
-      const place = JSON.parse(readFileSync(at('src', 'data', 'views.json'), 'utf8')).touchStickPlace;
       const across = place.across[lay.family] ?? null;
       const k = lay.scale * lay.deviceScale;
       const planned = across === null ? null : { x: across.fromLeft_pt === undefined ? lay.block.x + lay.block.width / 2 : lay.block.x + across.fromLeft_pt * k, y: lay.block.y + lay.block.height - place.fromBottom_pt * k };
@@ -864,39 +873,66 @@ try {
         { row: MODE, other: JSON.parse(readFileSync(at('src', 'data', 'settings.json'), 'utf8'))[MODE].value });
       await finger('pointerdown', land);
       const landed = await drawn();
-      // Dragged far to the right by small moves, as a thumb goes: the chase.
+      // Keep every move to the edge. Halfway through the same chase there is room for the full reach.
       const MOVES = 60;
-      for (let i = 1; i <= MOVES; i++) await finger('pointermove', { x: land.x + ((set.canvas[0] - land.x) * i) / MOVES, y: land.y });
-      const chased = await drawn();
+      const [width, height] = set.canvas;
+      const fingerX = (i) => land.x + ((width - land.x) * i) / MOVES;
+      let chased = null;
+      for (let i = 1; i <= MOVES; i++) {
+        await finger('pointermove', { x: fingerX(i), y: land.y });
+        if (i === MOVES / 2) chased = await drawn();
+      }
+      const edge = await drawn();
       await finger('pointerup', { x: set.canvas[0], y: land.y });
       const lifted = await drawn();
-      seen = { land, rest, held, far, back, paused, floats, landed, chased, lifted, planned };
+      seen = { land, rest, held, far, back, paused, floats, landed, chased, edge, lifted, planned };
       const near = (a, b) => Math.abs(a - b) < 1e-6;
       const PARTS = ['inside', 'line', 'outer', 'disc', 'rim'];
-      const whole = (s) => PARTS.every((p) => of(s, p) !== null) && (s.drawn ?? []).length === PARTS.length;
-      const ringAt = (s, at) => whole(s) && ['inside', 'line', 'outer'].every((p) => near(of(s, p).x, at.x) && near(of(s, p).y, at.y));
+      const whole = (s) => s?.drawn?.length === PARTS.length && PARTS.every((p) => of(s, p) !== null);
+      const ringAt = (s, at) => at != null && whole(s) && ['inside', 'line', 'outer'].every((p) => near(of(s, p).x, at.x) && near(of(s, p).y, at.y));
       const knobAt = (s, at) => whole(s) && ['disc', 'rim'].every((p) => near(of(s, p).x, at.x) && near(of(s, p).y, at.y));
+      // BALANCE-feel.md l.270, 273, 275: the chase leaves the same gap behind the thumb even
+      // when the knob's paint must stop short. The disc includes the outer half of the rim stroke.
+      const reach = sizes[set.now[SIZE]].radius_pt * k;
+      const gap = Math.max(prose.touch_stick_chase_beyond_radii.value, set.tilt / Number(set.now[SENS])) * reach;
+      const radius = reach * prose.touch_knob_of_ring_pct.value / 100;
+      const follows = (s, x) => whole(s) && ringAt(s, s.middle) && s.middle.x > land.x
+        && near(s.middle.x, x - gap) && near(s.middle.y, land.y)
+        && near(s.reachPx, reach) && near(of(s, 'inside').r, reach)
+        && s.steer?.x === STEER_GRID && s.steer.y === 0;
+      const wholeKnob = (s, x) => {
+        if (!knobAt(s, { x, y: land.y })) return false;
+        const disc = of(s, 'disc'), rim = of(s, 'rim');
+        if (!near(disc.r, radius) || !near(rim.line?.width, prose.touch_knob_rim_pt.value * k)) return false;
+        const outside = rim.r + rim.line.width / 2;
+        return near(outside, radius) && rim.x - outside >= 0 && rim.y - outside >= 0
+          && rim.x + outside <= width && rim.y + outside <= height;
+      };
       seen.ok = {
         'fixed, no finger: the ring at rest, the knob in its middle': whole(rest) && rest.middle === null && ringAt(rest, of(rest, 'inside')) && knobAt(rest, of(rest, 'inside')) && near(of(rest, 'inside').r, rest.reachPx),
         'fixed, no finger: the ring stands where the plan puts it (LR338)': planned !== null && ringAt(rest, planned),
-        'fixed, a finger down: the ring where it rested, the stick\'s own middle': whole(held) && ringAt(held, of(rest, 'inside')) && near(held.middle.x, of(rest, 'inside').x) && near(held.middle.y, of(rest, 'inside').y),
-        'fixed, dragged far: the knob stands the reach from the ring\'s middle': whole(far) && ringAt(far, of(rest, 'inside')) && near(Math.hypot(of(far, 'disc').x - far.middle.x, of(far, 'disc').y - far.middle.y), far.reachPx),
+        'fixed, a finger down: the ring where it rested, the stick\'s own middle': held.middle != null && whole(held) && ringAt(held, of(rest, 'inside')) && near(held.middle.x, of(rest, 'inside').x) && near(held.middle.y, of(rest, 'inside').y),
+        'fixed, dragged far: the knob stands the reach from the ring\'s middle': far.middle != null && whole(far) && ringAt(far, of(rest, 'inside')) && near(Math.hypot(of(far, 'disc').x - far.middle.x, of(far, 'disc').y - far.middle.y), far.reachPx),
         'fixed, the finger lifted: at rest again': whole(back) && JSON.stringify(back.drawn) === JSON.stringify(rest.drawn),
         'under Pause nothing is drawn': paused.screen === 'pause' && (paused.drawn ?? [0]).length === 0 && paused.after === 'hud',
         'floating, no finger: nothing is drawn': floats.mode !== set.now[MODE] && (floats.drawn ?? [0]).length === 0,
         'floating, a finger down: the ring and the knob where the thumb landed': whole(landed) && ringAt(landed, land) && knobAt(landed, land),
-        'floating, dragged far: the ring has come after the finger and the knob stands on its line': whole(chased) && of(chased, 'inside').x > land.x && ringAt(chased, chased.middle) && near(of(chased, 'disc').x - chased.middle.x, chased.reachPx),
+        'floating, dragged far: the ring has come after the finger and the knob stands on its line': follows(chased, fingerX(MOVES / 2)) && of(chased, 'inside').x > land.x
+          && near(of(chased, 'disc').x - chased.middle.x, chased.reachPx) && wholeKnob(chased, chased.middle.x + reach),
+        'floating, at the edge: the ring follows, the whole rim just fits, the steer stays full': follows(edge, width)
+          && edge.middle.x > chased?.middle?.x && edge.middle.x < width - radius && edge.middle.x + reach > width - radius
+          && wholeKnob(edge, width - radius) && near(of(edge, 'rim').x + radius, width),
         'floating, the finger lifted: nothing is drawn': (lifted.drawn ?? [0]).length === 0,
       };
     }
     say(seen !== null && faults.length === 0 && Object.values(seen.ok).every((v) => v === true),
-      `stick: the stick is drawn as the page's last picture says (the ring and the knob by code, LR338): ${JSON.stringify(seen === null ? { set } : { ok: seen.ok, planned: seen.planned, rest: seen.rest, chased: seen.chased, faults }).slice(0, 1700)}`);
+      `stick: the stick is drawn as the page's last picture says (the ring and the knob by code, LR338): ${JSON.stringify(seen === null ? { set, faults } : { ok: seen.ok, faults, planned: seen.planned, rest: seen.rest, held: seen.held.middle, far: seen.far.middle, chased: seen.chased, edge: seen.edge })}`);
     // ONE PLACE (the lead's word of Dec 5, 2026, 8:48 PM MT: "the place the fixed stick steers from and the place
     // it is drawn are read from the same row of the data, and a test holds them equal in the three touch
     // windows"). In every judged window that has touch, on a fresh page: the mode fixed, a ride, the ring at rest
     // read; then a finger lands elsewhere in the stick's zone and the stick's own middle is read. Both are the
     // plan's place (LR338; src/data/views.json `touchStickPlace`) in that window's px.
-    const place = JSON.parse(readFileSync(at('src', 'data', 'views.json'), 'utf8')).touchStickPlace;
+    const checked = [];
     for (const [n] of windows) {
       await page.goto(`${site.url}?mode=capture&window=${n}&scene=game`);
       if ((await run(async () => { await window.showcase.ready; return window.game.core.window().touch; })) !== true) continue;
@@ -919,6 +955,7 @@ try {
       let one = null;
       let half = null;
       if (!rode.fault && rode.riding === 'hud') {
+        checked.push(rode.lay.family);
         const across = place.across[rode.lay.family] ?? null;
         const k = rode.lay.scale * rode.lay.deviceScale;
         const planned = across === null ? null : { x: across.fromLeft_pt === undefined ? rode.lay.block.x + rode.lay.block.width / 2 : rode.lay.block.x + across.fromLeft_pt * k, y: rode.lay.block.y + rode.lay.block.height - place.fromBottom_pt * k };
@@ -934,7 +971,7 @@ try {
         // finger is down, the whole stick ... is drawn at half the plans strength; from the step a finger lands
         // it is drawn at the plans strength, and at half again from the step the finger lifts; no easing"). The
         // plan's strengths are read from its two lines (BALANCE-feel.md l.274, l.275); the rim's is the disc's.
-        const strengths = (s) => Object.fromEntries((s.drawn ?? []).map((c) => [c.part, (c.fill ?? c.line).alpha]));
+        const strengths = (s) => Object.fromEntries((s.drawn ?? []).map((c) => [c.part, (c.fill ?? c.line)?.alpha]));
         const plan = readFileSync(at('game-plan', 'BALANCE-feel.md'), 'utf8').split('\n');
         const pct = (starts, re) => { const m = re.exec(plan.find((l) => l.startsWith(starts)) ?? ''); return m === null ? null : Number(m[1]) / 100; };
         const RING = '- Look of the stick, ring', KNOB = '- Look of the stick, knob';
@@ -944,6 +981,7 @@ try {
         const close = (a, b) => typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) < 1e-9;
         half.ok = Object.values(planned5).every((v) => v !== null && v > 0)
           && Object.entries(planned5).every(([p, v]) => close(half.held[p], v) && close(half.rest[p] + half.rest[p], v) && close(half.lifted[p], half.rest[p]))
+          && [rode.rest, held, lifted].every((s) => s.drawn?.length === Object.keys(planned5).length)
           && Object.keys(half.rest).length === Object.keys(planned5).length;
       }
       const same = (a, b) => a !== null && b !== null && Math.abs(a.x - b.x) < 1e-6 && Math.abs(a.y - b.y) < 1e-6;
@@ -952,6 +990,8 @@ try {
       say(half !== null && half.ok === true && faults.length === 0,
         `${n}: stick: fixed, no finger: the whole stick at half the plan's strength; a finger down: the plan's; lifted: half again: ${JSON.stringify(half === null ? { rode } : { ...half, faults }).slice(0, 600)}`);
     }
+    say(faults.length === 0 && checked.length === place.families.length && place.families.every((family) => checked.includes(family)),
+      `stick: checked fixed placement and strength in every touch family: ${JSON.stringify({ checked, expected: place.families, faults })}`);
     await context.close();
   }
   // Defeat acts on a fresh press alone (the lead's ruling of Dec 3, 2026, on BUILD-31; tests/app/defeat-fresh.test.ts
