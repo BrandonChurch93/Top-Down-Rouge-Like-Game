@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 19, 2026, 5:07 PM MT, status 467 follow-up. MEASURED K reports now cover 4249 of 4251 files. Two test files and the plain build still open. Same private pictures 552 to 555, main and public copy unchanged. No decision needed.
+
 - Dec 19, 2026, 5:02 PM MT checkpoint, status 467 on Astra. Phase 2. MEASURED private J, Borderland Keep level 3: riding left while the greatsword swung right; touch silenced a parked mouse until the next move, no click needed. K reports mapped to 4248 of 4251 files. Three checks outstanding, not live. About 36 percent and Jan 13, 2027 estimated. No decision needed.
 
 - Dec 19, 2026, 4:23 PM MT checkpoint, status 466 on Astra. Phase 2. MEASURED in private J, Borderland Keep level 2. Riding right, centering the right thumb kept the greatsword aimed left; lifting it sent the next swing right. With D held, the pointer could leave the canvas and return to aim the next cut up-left without a click. Not live. About 36 percent and Jan 13, 2027 estimated. No decision needed.
@@ -1731,6 +1733,8 @@ none
 
 ## Decisions made by the Builder
 
+- Dec 19, 2026, 5:07 PM MT, status 467 follow-up. Keep RAM floors separate from cumulative disk consumption as in the review check. Plain production must complete independently. No change of tests or thresholds.
+
 - Dec 19, 2026, status 467. Name each known layout fault by its pinned file, suite and title and keep it open. Reject different names, counts, order or skips. No changes to the tests, game or timing. Synthetic negative checks rejected altered marks; not test credit.
 
 - Dec 19, 2026, 4:28 PM MT, status 466 follow-up. Use the cm3382 outer allowance for the one unbroken title rider file. The earlier 1900 s estimate was too short; 92 reported draws out of 116 suggest about 4750 s at that pace, not 92 tests or even 92 verified images. One fresh sandbox after the overrun; a second overrun stays open. Keep the native hook, assertions, process checks and resource limits.
@@ -2756,6 +2760,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 19, 2026, 5:07 PM MT, status 467 follow-up. Check #428 layout, #429 title rider and plain production before merging. Keep the marked Level Up Skip gap C24 open. No public change.
 
 Dec 19, 2026, status 467. 052 before main. Three site files outstanding: #272 and #428 original runners 0 but guard STOP at no marks (47 ordinary, 12 known defects excluded from tally). #429 title rider still running after prior stops. Verify plain and review assets; do not mix J with K. O4492 stays separate after release.
 
@@ -4731,6 +4737,10 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 19, 2026, 5:07 PM MT, status 467 follow-up. STATED #272 Birch 17132 runner and guard 0, 118.1841 s runner, 131.27661 s total. Nine ordinary passes, one predeclared failure (C24: one clear pixel row above Skip on desktop, two required). Proof d723742d09b7180c6f367758247b9b6f30f99c8f229d4f7425b19867dc901b1f. MEASURED 361 distinct reports, excluding both original guard stops. File/ordinary/expected failure/skip/todo/unexpected counts STATED: 4249/68054/78/333/8/0. Digest d80dde51a391702bc1b1c057b2ed16046a2ce775724aeffb9a0943f57ed7f76f.
+MEASURED K 459 public paths and six replay JSONs projected to dist. Git blob ID list SHA256 f3faf23caea18d9ad1e19bb5096fa713c94b34d234c46d4605b5b50d32dcc59d, paths 71e88e0877e95079d2bc2b51d885c47c66a010f2299c89424eb2d6b3bd2099b9. STATED Rowan review build matched both, 104354063 B. This is not the production build.
+STATED Maple plan check passed but plain Vite 8.4.1 stopped at 13.1103 s. It added memory changes to disk, reaching 4238.53515625 MiB including reserve. Effective memory 4814.35. Later PID absent; original drain, exit and process group UNKNOWN. No steps 4 or 5. No credit. Alder independent setup AB 155/310 s C 85/170 s; D held, 100/220 s, all including drains.
+
 Dec 19, 2026, status 467. MEASURED 18 North packets reconciled with other reports: 360 distinct rows cover 4248 files. Index bc4b1413d14b0320c4e7a54bdcd6192272f96a579b2e5206d6b11fdd271a69dd. STATED by testers, files/ordinary/expected failures/skipped/todo/unexpected: rider 1276/21396/7/80/5/0; effects 1263/20391/16/28/0/0; tools 992/15174/27/160/3/0; site 717/11084/27/65/0/0; total 4248/68045/77/333/8/0. No duplicate replacements or nested survey credit.
 STATED K plan and TS 7.0.2 noEmit singleThreaded exit 0 (78.218 s for TS). Review Vite 8.4.1 plus stock steps 4-5: 1137 files, 190046115 B; 465 non-JS/HTML, 104354063 B SHA256 manifest 0fe93ffdb61654a77a358cd29739f8737814e35b22400a6c4b987d86e5df6541. Not a full build pass. Plain STOP at 4090.8 MiB, under 4096. Birch plain verifier stops: asset paths omitted assets/, then a developer directory URL treated as a file. No C or D there.
 Cantle 87273 continues, 5400 s expected, hard 7920 s. Birch gold 17132 and tail 61545, setup STATED 44.34/40.53 s; one D each from 5:02 PM, 1400/1900 s expected, 2800/3800 hard incl drain. Maple plain fresh AB 130/260 s, C 85/170, D held.
@@ -5269,6 +5279,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 19, 2026, 5:07 PM MT, status 467 follow-up. Astra. MEASURED at 5:07:11 PM MT three helpers: Birch cm7149 #428, Cantle cm7101 #429 and Alder cm7160 plain K (85 min incl idle). Three distinct checks, no duplicate jobs. Rowan cm7156/7159 and Maple cm7155/7157/7158 returned; Pearl notes only. Wake active.
+
 Dec 19, 2026, status 467. MEASURED 5:02:22 PM MT five helpers: Cantle #429 cm7101, Birch gold and tail cm7145-46/7148-49, Maple plain cm7150, Pearl notes cm7151. Only three outstanding test files and one production check. North readers and Rowan cm7137-43 returned; Birch plain cm7144/7147 stopped. New testers end 6:25:25 PM, Maple 6:27 PM, Pearl 5:11 PM, Cantle 6:51:26 PM. Wake active.
 
 Dec 19, 2026, 4:28 PM MT, status 466 follow-up. Astra. Aspen returned, North readers idle. Cantle cm7101 on #429 only, 4:26:26 to 6:51:26 PM MT including idle, one 145 min exception. AB and C reported green, combined 44.19163 s, D1 authorized once. Pearl cm7102 notebook only, existing term to 5:11 PM. No second test run. Wake active.
@@ -5545,6 +5557,8 @@ none
 none
 
 ## Push log
+
+- Dec 19, 2026, 5:07 PM MT, status 467 follow-up. MEASURED 2859 upstream heads matched tracking at 5:05:30 PM. Parent e2fbb54f8058e7bfb97d592668c43e92a2f408db verified by Git, PROGRESS only, one trailer. No gameplay push.
 
 - Dec 19, 2026, status 467. MEASURED 2859 heads aligned at 5:01 PM MT; main f1b70b1c713c8b25432fe4e029ab7d51108be3ba current. Notes parent 41e96107a99ece5d742ae8e7c9dbea0fc07f11e9. J 4275560534b96fc5f2332364cc1cdb4fcd31d72f and K f92e29629b5c10529daae1458a109bfd614402ab same src and public; only two test helpers and two tests differ. Main and public gameplay unchanged.
 
