@@ -71,7 +71,7 @@ import { hasLayout } from '../../src/ui/layouts';
 import { FAMILIES, textScales } from '../../src/ui/window-rule';
 import type { Rect } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
-import { SEED, WINDOW_NAMES as NAMED, composed, handLimit, layoutFile, makeCore, windowOf } from './helpers';
+import { SEED, WINDOW_NAMES as NAMED, composed, handLimit, layoutFile, makeCore, presentHand, windowOf } from './helpers';
 import { oweHand } from './next-hand';
 
 /** The windows of the showcase (its list holds a note beside them). */
@@ -165,18 +165,21 @@ interface Told {
   file: NonNullable<ReturnType<Core['replay']>>;
 }
 /** A ride that stands is taken through its first two hands: the first card pressed on each where it is ridden, its stored presses where it is played back. */
-function tell(core: Core, ridden = true): Told {
+function tell(core: Core, ridden = true, present?: typeof presentHand): Told {
   const files = { card: holds(core, HAND_MOMENTS.first, FIRST_CARD), toolsFirst: holds(core, HAND_MOMENTS.first, CARD_TOOLS), toolsSecond: holds(core, HAND_MOMENTS.second, CARD_TOOLS) };
   const first = toHand(core, FIRST - 1);
+  present?.(core);
   const open = look(core);
   for (let n = 0; n < stepHz(); n += 1) core.step();
   expect(handOf(core)?.handNo, 'the hand stands until a card is pressed').toBe(first.handNo);
+  present?.(core);
   const on = look(core);
   close(core, ridden);
   const shut = look(core);
   // The second hand is owed by the test's hand, not waited for from the fight (./next-hand.ts; lb257, row O3780).
   oweHand(core);
   toHand(core, first.handNo);
+  present?.(core);
   const next = look(core);
   close(core, ridden);
   return { files, open, on, shut, next, last: look(core), hash: core.stateHash(), file: core.replay()! };
@@ -193,7 +196,7 @@ function ride(window: string, scale: number): Core {
 const rides = new Map<string, Told>();
 function told(window: string, scale: number): Told {
   const name = `${window} ${scale}`;
-  if (!rides.has(name)) rides.set(name, tell(ride(window, scale)));
+  if (!rides.has(name)) rides.set(name, tell(ride(window, scale), true, presentHand));
   return rides.get(name)!;
 }
 
@@ -266,6 +269,7 @@ describe('the page\'s own way: a core that counts the Level Up moment (src/app/c
       const core = createCore({ window: windowOf(window), seed: SEED, handMoment: true });
       core.act(RIDE);
       const first = toHand(core, FIRST - 1).handNo;
+      presentHand(core);
       const open = look(core);
       close(core, true);
       ways.set(window, { first, open, shut: look(core) });

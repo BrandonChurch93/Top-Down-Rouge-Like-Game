@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import showcase from '../../config/showcase.json';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
+import type { HandFrame } from '../../src/app/hand-submit';
 import { underBanner } from '../../src/app/leave-banner';
 import { buildModules, stepHz, stubBoss, stubDirector, stubEnemies } from '../../src/sim/index';
 import type { Modules, State } from '../../src/sim/index';
@@ -50,8 +51,26 @@ export function composed(core: Core, scroll?: Record<string, number>): Composed 
   return fade === null ? now : crossFade(now, composedAs(core, fade.screen, fade.state, fade.ui, scroll), fade.share, [CHEST_SHOW_DEPTHS.under, CHEST_SHOW_DEPTHS.mid, CHEST_SHOW_DEPTHS.over]);
 }
 
+/** Bind and compose once. Preparing the picture alone does not present it. */
+export function handPicture(core: Core) {
+  const shot: { frame: HandFrame | null } = { frame: null };
+  const page = composedAs(core, core.screen(), core.fixed() ? null : core.state(), core.ui(), undefined,
+    (frame) => { shot.frame = frame; });
+  return { page, frame: shot.frame };
+}
+
+/** A modeled visible surface, not a GPU. Only explicit positive looks use it. */
+export function presentHand(core: Core): Composed {
+  const { page, frame } = handPicture(core);
+  const record: Composed[] = [];
+  const render = (picture: Composed): Composed => { record.push(picture); return record[record.length - 1]!; };
+  if (frame) frame.submit(page, { visible: () => true, render });
+  else render(page);
+  return record[0]!;
+}
+
 /** A screen of the core composed as the page composes it, from the state and the app's word given. */
-function composedAs(core: Core, screen: ScreenNow, state: State | null, ui: RunUi, scroll?: Record<string, number>): Composed {
+function composedAs(core: Core, screen: ScreenNow, state: State | null, ui: RunUi, scroll?: Record<string, number>, capture?: (frame: HandFrame | null) => void): Composed {
   const lay = core.layout();
   // The file of the Text size the store holds, as the page takes it.
   const scale = textScales().find((s) => pctOf(s) === core.store.textSizePct()) ?? textScales()[0]!;
@@ -75,7 +94,10 @@ function composedAs(core: Core, screen: ScreenNow, state: State | null, ui: RunU
   const doored = !core.fixed() && core.review !== null ? core.review.lay(bannered, screen, sibling) : bannered;
   // The save's banner on a screen whose file holds none, as the page lays it (src/app/game.ts; src/ui/save-banner.ts).
   const laid = underSaveBanner(doored, core.banner(), (id, moment) => layoutFile(id, moment, lay.family, scale), core.saveChanged())!;
-  return compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut, ...(scroll === undefined ? {} : { scroll }) });
+  const seal = capture && screen.id === 'level_up' ? core.prepareHand(room.file, laid) : null;
+  const page = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut, ...(scroll === undefined ? {} : { scroll }) });
+  capture?.(seal?.(page) ?? null);
+  return page;
 }
 
 const SECONDS_PER_MINUTE = 60; // a unit of time

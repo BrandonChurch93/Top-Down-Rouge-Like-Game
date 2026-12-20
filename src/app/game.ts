@@ -51,6 +51,7 @@ import type { Family, Rect } from '../ui/window-rule';
 import styles from '../data/ui/styles.json';
 import { parsePaint } from '../ui/compose';
 import { BACK, createCore, releaseHand } from './core';
+import type { HandFrame } from './hand-submit';
 import { formsOf, waitAfter } from './forms';
 import type { Core } from './core';
 import { PAD_AXES, PAD_SOURCES, PadReader, padSource } from './inputs/gamepad';
@@ -355,6 +356,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // What the core counts of the sitting is what the engine hears (HeardSession).
   // The screen as it was composed last; declared here, over the core, since the core asks a pressed control's role of it (roleOf below).
   let composed: Composed | null = null;
+  let handFrame: HandFrame | null = null;
   const soundDoor = createSoundDoor({ makeContext: typeof AudioContext === 'undefined' ? null : () => new AudioContext(), setting: (name) => core.store.setting(name) });
   const soundSession = new HeardSession((moves) => { soundDoor.hear(moves); });
   const core = createCore({
@@ -1498,11 +1500,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     // The save's standing is part of the key: the controls the app refuses by it are drawn dead (core.shut).
     const key = JSON.stringify([screen, plated, lay, pct, scrollAt, core.saveStands(), laid === file ? 0 : laid.elements]);
-    if (key === composedKey) return;
+    // Equal geometry does not identify a deal. A cached picture keeps only
+    // its own bound references, never a new receipt from this binding.
+    const seal = !driven && !plated && !fades && screen.id === HAND_SCREEN
+      ? core.prepareHand(room.file, laid) : null;
+    if (key === composedKey && (seal ? handFrame?.current(room.file, composed) : handFrame === null)) return;
     // THE KIT IN TWO PARTS (`kitHolds`): the pictures this composing lacks are on their way; the picture before stays.
     if (lackingKey === key) { stale = true; return; }
     const next = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: plated ? {} : scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
     if (!kitHolds(next, key)) { stale = true; return; }
+    handFrame = seal?.(next) ?? null;
     composedKey = key;
     composed = next;
     // The calm frame as laid for this window: kept for its fade.
@@ -1617,7 +1624,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let drawnFor: { lay: ReturnType<Core['layout']>; alpha: number } | null = null;
   /** The standing screen was laid at its full strength in the picture painted before this one (src/app/rest-word.ts `restNow`). */
   let wholeBefore = false;
-  function paint(alpha: number): void {
+  function paint(alpha: number, normal = false): void {
     if (!stage) return;
     if (barsOwed) { barsOwed = false; void everyBar(); }
     if (core.halted()) { paintPlate(); return; }
@@ -1653,7 +1660,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (rest !== null) world.tend(state!, rest.atRest);
     if (shown) scene.draw(state, alpha);
     if (shown) drawnFor = { lay: core.layout(), alpha };
-    showScreen();
+    showScreen(normal && shown);
   }
 
   /**
@@ -1748,7 +1755,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
 
   /** The composed screen and the ring of the keys' focus, drawn on the card. */
-  function showScreen(): void {
+  function showScreen(normal = false): void {
     if (!stage) return;
     // The screen that stands is told to the keys' focus whichever device leads (the way back from the view of a land that did not load).
     focus.sees(core.screen());
@@ -1812,7 +1819,27 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       reduceMotion: state !== null ? optionOn(state, core.data, 'reduceMotion') : core.options().reduceMotion,
     }));
     showStick();
-    stage.renderer.render(root);
+    // Only the live loop can submit. Neither preparing the painter (including
+    // handAhead), nor a driven drawing, nor returning from a fault qualifies.
+    if (normal && !driven && handFrame && picture !== null && picture === composed) {
+      const target = stage, frame = handFrame;
+      const losses = target.context.losses();
+      frame.submit(picture, {
+        visible() {
+          const now = core.screen();
+          return target === stage && !dead && !target.context.lost() && !target.gl.isContextLost()
+            && target.context.losses() === losses && root.visible && painter.root.visible && scene.root.visible
+            && !world.entering() && !world.returning() && !world.renewing() && !world.holding()
+            && !stale && !formsOwed && !beneathUndrawn && fade === null && fittedFor === core.layout()
+            && frame === handFrame && picture === composed && laidAs === `${now.id}/${now.moment ?? now.id}`
+            && document.visibilityState === 'visible' && canvas.isConnected && !canvas.hidden
+            && canvas.clientWidth > 0 && canvas.clientHeight > 0
+            && (canvas.checkVisibility ? canvas.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
+              : getComputedStyle(canvas).visibility === 'visible' && Number(getComputedStyle(canvas).opacity) > 0);
+        },
+        render() { target.renderer.render(root); return picture; },
+      });
+    } else stage.renderer.render(root);
     // The screen beneath Controller lost is drawn again: this root render is of the screen that stands, laid under its
     // whole name, not fading, with no prompt and no plate. The bar ends here. No claim that the picture was seen.
     const beneath = core.screen();
@@ -2949,7 +2976,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         step: (frameS) => { clocked = true; const before = ground(); steerAll(); firstLive.head(ground(), core.turnsLaid(), before); tellHandFocus(); tellRest(t); return firstLive.frame(() => core.frame(frameS)); },
         idle: () => { clocked = false; mouseKept = false; turnSeen(); thumbWire.read(); pollPad(); },
         // A picture has passed: where the door's answer to a level brought to its ride has come, its hold ends with this one.
-        paint: (alpha) => { paint(alpha); painted += 1; world.pictured(); },
+        paint: (alpha) => { paint(alpha, true); painted += 1; world.pictured(); },
         wait: () => { if (stage) finish(stage); },
       });
     });
