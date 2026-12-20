@@ -6,7 +6,8 @@ import { expect, it } from 'vitest';
 import { makeCore, stepTo } from '../app/helpers';
 import type { State } from '../../src/sim/contract/types';
 import { handLessonLaid, handLessonsAfter } from '../../src/ui/binders/first-hand-lesson';
-import { bindGeneratedLesson } from '../../src/ui/binders/g2/hand-lesson';
+import { bindGeneratedCredit } from '../../src/ui/binders/g2/hand-credit';
+import type { CreditStamp, CreditSubmission } from '../../src/ui/binders/g2/hand-credit';
 import { handParts } from '../../src/ui/binders/hand-parts';
 import { FIRST_CARD, CARD_TOOLS, FIRST } from '../../src/ui/binders/teach_captions';
 import { compose } from '../../src/ui/compose';
@@ -50,33 +51,34 @@ const frame = (swap: number): NonNullable<RunUiFacts['handMoment']> => ({
     tools: 1, flight: null, slotLit: false, swap },
 });
 
-// RED seam: the existing G4 generated-stage contract (hand-lesson-stage:51–59)
-// passes the binder's returned words to handLessonsAfter. Mark the exact references
-// for independent examination of their final ranges. No guessed text lookup.
-function draw(file = standard(), ui = facts(), state = open, change?: (els: LayoutElement[], refs: LayoutElement[]) => void) {
+// Compose the exact transformed references, then supply a separate submission receipt.
+function draw(file = standard(), ui = facts(), state = open, change?: (els: LayoutElement[], refs: LayoutElement[]) => void,
+  origin: Partial<CreditStamp> = {}) {
   const pristine = structuredClone(file);
   const els = structuredClone(file.elements);
-  const refs = bindGeneratedLesson(els, file, state, ui);
   const h = hand(state);
-  const stamp = { ride: {}, window: {}, handNo: h.handNo, op: h.op, cards: h.cards.slice(),
-    moment: runScreen(state, ui).moment, scale: file.text_scale, swap: ui.handMoment?.parts.swap ?? null };
-  for (const [i, ref] of refs.entries()) {
+  const stamp: CreditStamp = { ride: {}, window: {}, screen: runScreen(state, ui).id, source: file,
+    before: ui.handMoment?.before ?? null, by: ui.handMoment?.by ?? null,
+    chosen: ui.handMoment?.chosen ?? null, steps: ui.handMoment?.steps ?? null,
+    frame: ui.handMoment?.name ?? null, step: ui.handMoment?.step ?? null, handNo: h.handNo, op: h.op, cards: h.cards.slice(),
+    moment: runScreen(state, ui).moment, scale: file.text_scale, swap: ui.handMoment?.parts.swap ?? null, ...origin };
+  const { refs, seal } = bindGeneratedCredit(els, file, state, ui, stamp, lay);
+  for (const ref of refs) {
     expect(els.filter(el => el === ref)).toHaveLength(1);
-    ref.depth = 'credit witness ' + i;
   }
   change?.(els, refs);
   const on = handParts(els, ui.handMoment?.parts, false, ui.handMoment);
   const page = compose({ ...file, elements: on }, lay, { overScene: true, words, nameOf, deviceScale: pxPerPt });
   expect(file).toEqual(pristine);
-  const submitted: Composed | null = page;
-  return { refs, on, page, stamp, state, ui, receipt: {
-    current: { ...stamp }, submitted: submitted as Composed | null, normal: true, persistent: true,
+  const submitted = seal(on, page);
+  return { refs, on, page, stamp, state, ui, submitted, receipt: {
+    current: { ...stamp }, submitted: page as Composed | null, normal: true, persistent: true,
     stale: false, visible: true, pause: false, controllerLost: false, fade: false,
   } };
 }
 type Draw = ReturnType<typeof draw>;
 function credit(d: Draw): string[] {
-  const keys = d.refs.map(ref => ref.text_key!);
+  const keys = d.submitted(d.receipt satisfies CreditSubmission);
   return handLessonsAfter(null, d.state, keys).now!.keys;
 }
 
@@ -208,3 +210,67 @@ for (const field of ['ride', 'window', 'handNo', 'op', 'cards', 'swap', 'moment'
     expect(credit(d)).toEqual([]);
   });
 }
+
+it('requires both captured epochs and an actual matching screen before binding', () => {
+  for (const partial of [{ ride: null }, { window: null }, { screen: null }, { screen: 'pause' }, { moment: null }]) {
+    const d = draw(standard(), facts(), open, undefined, partial);
+    expect(d.refs).toHaveLength(1);
+    expect(credit(d)).toEqual([]);
+  }
+});
+
+it('does not accept a current stamp with a missing epoch, screen or changed frame step', () => {
+  for (const partial of [{ ride: null }, { window: null }, { screen: null }, { step: 2 }, { frame: 'choice' }]) {
+    const d = draw();
+    Object.assign(d.receipt.current, partial);
+    expect(credit(d)).toEqual([]);
+  }
+  const d = draw();
+  expect(d.submitted({ ...d.receipt, current: null })).toEqual([]);
+});
+
+it('captures values, not a mutable alias of the caller stamp', () => {
+  const d = draw();
+  d.stamp.op++;
+  d.receipt.current.op = d.stamp.op;
+  expect(credit(d)).toEqual([]);
+});
+
+it('rejects an incoming swap whose outgoing card identities were substituted', () => {
+  const d = draw(standard(), { ...facts(), handMoment: frame(0.75) });
+  expect(credit(d)).toEqual([FIRST_CARD]);
+  d.receipt.current.before = structuredClone(hand(open).cards);
+  expect(credit(d)).toEqual([]);
+});
+
+it('requires the original composed item, not an equal item in its place', () => {
+  const d = draw();
+  const item = itemOf(d);
+  d.page.items[d.page.items.indexOf(item)] = structuredClone(item);
+  expect(credit(d)).toEqual([]);
+});
+
+it('rejects transparent ink, empty clipping and offscreen text independently', () => {
+  for (const reason of ['ink', 'clip', 'outside']) {
+    const d = draw();
+    const item = itemOf(d);
+    if (reason === 'ink') item.color = { ...item.color, alpha: 0 };
+    if (reason === 'clip') item.clip = { ...item.rect, width: 0 };
+    if (reason === 'outside') item.rect = { ...item.rect, x: lay.widthPx + 1 };
+    expect(credit(d)).toEqual([]);
+  }
+});
+
+it('binds the precise remaining lesson, not a supplied label or a seen key', () => {
+  const d = draw(standard(1.25), facts([FIRST_CARD]));
+  expect(credit(d)).toEqual([CARD_TOOLS]);
+  d.refs[0]!.text_key = FIRST_CARD;
+  expect(credit(d)).toEqual([]);
+});
+
+it('does not retain credit if the original state changes under a queued submission', () => {
+  const state = structuredClone(open);
+  const d = draw(standard(), facts(), state);
+  hand(state).op++;
+  expect(credit(d)).toEqual([]);
+});
