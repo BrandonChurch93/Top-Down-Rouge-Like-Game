@@ -21,6 +21,7 @@ import { sizeAt } from '../../text-size';
 import type { WindowLayout } from '../../window-rule';
 import { hasWords, words } from '../../words';
 import { FIRST_CARD } from '../teach_captions';
+import { settledArchway } from './hand-archway';
 import { bindGeneratedFace } from './hand-face';
 import { bindGeneratedLesson } from './hand-lesson';
 import type { HandToolInput } from './hand-quote';
@@ -95,8 +96,37 @@ function stack(bands: Placed[][], file: LayoutFile, row: Placed, top: number, k:
     ? result : null;
 }
 
-function inside(f: Face, row: Placed, file: LayoutFile, k: number) {
+// On the narrow card keep its title, main effect, pips and EVO intact.
+// The left bank trades the illustration for the partner's full name;
+// Jamb must independently reserve the two numerical lines above it.
+function relic(f: Face, row: Placed, file: LayoutFile, k: number) {
+  const kids = row.children!;
+  const art = kids.find(e => e.name === f.art.name), well = kids.find(e => e.part === 'well.art');
+  const kind = kids.find(e => e.name === f.kind.name);
+  if (!art?.box || !well?.box || !kind?.box || !f.partner || f.partners.length !== 1 ||
+      f.facts.card.kind !== 'relic' || !f.facts.card.isNew || f.facts.body.length !== 3 ||
+      !f.facts.rankWord || !f.tags.some(e => saidBy(e) === words(f.facts.rankWord!.key, f.facts.rankWord!.vars))) return null;
+  const field = { ...f.partner, size: floors.text_pt, scales: true, style: f.effect.style };
+  const width = kind.box[0] - air - pad, size = sizeAt(field, file), pitch = size * p.line_height;
+  const parts = lines(field, file, width);
+  if (!parts.length || parts.length * pitch > well.box[3]) return null;
+  const y = well.box[1] + (well.box[3] - parts.length * pitch) / 2;
+  const bands: Placed[][] = parts.map(part => [{ ...part, align: 'center', lines: 1, line_height: 1,
+    box: [pad, 0, width, size] }]);
+  const clearancePx = Math.ceil(rule.rows_clear_pt * k);
+  const text = stack(bands, file, row, y, k, clearancePx);
+  if (!text || text.some(e => e.box[1] + e.box[3] > well.box![1] + well.box![3])) return null;
+  const children: E[] = [];
+  for (const e of kids) {
+    if (e === well) children.push(...text);
+    else if (e !== art) children.push(e);
+  }
+  return { children, clearancePx };
+}
+
+function inside(f: Face, row: Placed, file: LayoutFile, k: number, settled: boolean) {
   const { mount, title, facts, pips, kind, partners, evo, effect, partner } = f;
+  if (settled && !mount) return relic(f, row, file, k);
   const { card, element, rankWord } = facts;
   if (!mount || !partner || !evo || !element || !rankWord || !card.isNew || card.kind !== 'weapon' ||
       facts.body.length !== 1 || facts.loan || partners.length !== 1 || !pips[card.rank - 1] ||
@@ -180,7 +210,7 @@ function matches(row: E, f: Face, file: LayoutFile) {
 // Keep only the geometry and deal signature. A null is not a partial read:
 // keep the independent fallback, never promote a press already in flight.
 export function planHandMantle(file: LayoutFile | null, state: State, ui: RunUiFacts,
-  layout: WindowLayout, rows: readonly E[], input: HandToolInput | null) {
+  layout: WindowLayout, rows: readonly E[], input: HandToolInput | null, settled = false) {
   const hand = state.run.overlay;
   if (!file || hand?.kind !== 'hand' || hand.handNo !== 1 || ui.handDetail || !Array.isArray(rows) ||
       input?.lastDevice !== 'pointer' || !input.fingerLast || !same(file, standard) ||
@@ -188,7 +218,8 @@ export function planHandMantle(file: LayoutFile | null, state: State, ui: RunUiF
   const route = () => runScreen(state, ui);
   const active = () => state.run.overlay === hand && !state.run.frozen && state.run.pause === null &&
     state.run.end === null && state.run.gateTick >= hand.inputFrom && hand.banishAsk === null &&
-    hand.handNo === state.xp.handsShown && ui.handMode === 'pick' && !ui.handMoment && !ui.handFocus &&
+    hand.handNo === state.xp.handsShown && ui.handMode === 'pick' &&
+    (settled ? settledArchway(file, state, ui) : !ui.handMoment) && !ui.handFocus &&
     !ui.handLessonBefore && !ui.controllerLost && ui.look === undefined && ui.lesson?.device === 'touch' &&
     route().id === HAND_STANDARD.id && route().moment === HAND_STANDARD.moment;
   const cards = hand.cards.slice(), legal = legalPicks(state);
@@ -213,8 +244,8 @@ export function planHandMantle(file: LayoutFile | null, state: State, ui: RunUiF
         (x + w) * k > safe.x + safe.width || (y + h) * k > safe.y + safe.height ||
         (i && x < rows[i - 1].box![0] + rows[i - 1].box![2] + rule.rows_clear_pt)) return null;
   }
-  const clearance = first.map((f, i) => inside(f, rows[i] as Placed, file, k)?.clearancePx ?? null);
-  if (clearance.every(v => v === null)) return null;
+  const clearance = first.map((f, i) => inside(f, rows[i] as Placed, file, k, settled)?.clearancePx ?? null);
+  if (settled ? clearance.some(v => v === null) : clearance.every(v => v === null)) return null;
   const stamp = (r: readonly E[]) => JSON.stringify([r, hand, state.build, state.xp, state.charges,
     state.meta.start.loan, state.meta.level.land, ui.handOpen, ui.handChain, ui.lessonsSeen]);
   const before = stamp(rows);
@@ -228,7 +259,7 @@ export function planHandMantle(file: LayoutFile | null, state: State, ui: RunUiF
         cards.some((c, i) => hand.cards[i] !== c) || stamp(current) !== before) return null;
     const index = detail.card, row = current[index], face = fresh(source)[index];
     if (!face || !placed(row) || !matches(row, face, source)) return null;
-    const stood = inside(face, row, source, k);
+    const stood = inside(face, row, source, k, settled);
     return stood && stood.clearancePx === clearance[index] ?
       { index, row: { ...row, children: stood.children }, clearancePx: stood.clearancePx } : null;
   };
