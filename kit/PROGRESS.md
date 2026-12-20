@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 19, 2026, 10:34 PM MT checkpoint, status 475 on Astra. Phase 2. MEASURED all four touch layouts cleared the first level. Returning by keyboard or controller exposed a test driver fault. The fix passed its focused checks. The title now fits below the seal in the tablet stills. No main or host move. STATED estimate 36 percent, Jan 13, 2027. No decision.
+
 - Dec 19, 2026, 9:53 PM MT checkpoint, status 474 on Astra. Phase 2. MEASURED steering left and aiming right before a right sweep at Level 2. All three new screen tests failed first and now pass. Five separate picture kit checks still fail. Nothing new live. No decision. Estimate 36 percent, Jan 13, 2027.
 
 - Dec 19, 2026, 9:13 PM MT checkpoint, status 473 on Astra. Phase 2. MEASURED the two sticks apart, then steering alone as the Greatsword sweeps left. The wax crossed LEVEL UP in the motion test before the screen fix, not after it. All private. No release or decision. Estimate 36 percent, Jan 13, 2027.
@@ -1385,9 +1387,16 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 578 - Level Up Above the Seal - 1024x768.jpg. 250315 B SHA256 f316a4fc0bdf01077163ccfd4c1c442f6cd369e716225ce29859267c128b8823.
 - Dusk Knight - Screenshot 579 - Lance, Blight Curse and Trolls Heart - 1024x768.jpg. 219000 B SHA256 9653d34febb9ee76b74bc85a96a40230e009a83ccd217067faea5ee852ba66ff. Working stills in order. Private plain F470 simulated tablet, BEFORE the title fix or round buttons. Attached as files. Play address in chat in place of video.
 
-Next screenshot number: 580.
+- Dusk Knight - Screenshot 580 - Level Up Below the Seal - 1024x768.jpg. 202963 B SHA256 c716aa7eb63c43c8e0474322271f279768fe3271b6464d9ed3967dc77fafbcdc.
+- Dusk Knight - Screenshot 581 - The Title at Full Size - 1024x768.jpg. 156815 B SHA256 064389390c51536208a1bba8d97e8ea6fea8d824c4ce231c3fe158a2a4bb825a.
+- Dusk Knight - Screenshot 582 - Gold Flare on the Title - 1024x768.jpg. 139003 B SHA256 05e5b768b6ad6f00f014087602a1144a1811fdec220a19501427ee8e5f37b39e.
+- Dusk Knight - Screenshot 583 - Halo and Blight Veins on the Cards - 1024x768.jpg. 185556 B SHA256 c64c13b764cbfc679c9039a63b8bc9c669a53c55fa544358b51c9b502aea6c22. Plain S, simulated tablet, private working art before round buttons. Attached as files. Game address in chat instead of a preview video.
+
+Next screenshot number: 584.
 
 ## Clock
+
+Dec 19, 2026, status 475. MEASURED 474 marked 10:03 PM MT. Tick 10:34:20 PM MT, Phase 2 build 278.94 h. Quality not started, game 0 h used/18 left; film 0/18. Score and lowest UNKNOWN. No new reference, approval, override, planner pick, music, film render or ElevenLabs. Play review 1 nonblocking.
 
 Dec 19, 2026, status 474. MEASURED 473 marked 9:25 PM MT. Tick 9:53:21 PM MT, Phase 2 build 278.26 h. Quality not running: game 0 used/18 h left, film 0 used/18 h left. Score and lowest UNKNOWN. No new approval, override, reference, planner pick, music, film render or ElevenLabs. Play review 1 nonblocking.
 
@@ -1795,6 +1804,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 19, 2026, status 475. Use one Enter or controller Confirm on the already selected level. Only when screen, focus, picked and enabled visible seal and START agree; require Loadout next. No walk, retries or game edits. Only explicit fake pages can use their synthetic START. A failed return stays a failure even if the first ride passes.
 
 - Dec 19, 2026, status 474. Keep the badges live: charges for Reroll, Hold and Banish, the XP the player will GET for Skip, not a fee. Keep the names of the mount changes and their explanations. Use the existing painted parts, share each icon with its pale version and load them for a ride. Leave the sideways rail until the new layout, then change the HUD (057). No simulation change. Open 065:7 until played: knight faces the aim side, left or right only.
 
@@ -2840,6 +2851,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 19, 2026, status 475. Verify the new driver in production before landing aim. Keep 052 accounting, outstanding exceptions and the gate separate. Check actual performance; the software first second is not judged. 065:7 open until played: knight looks toward aim, left or right only. Check the joined hand, round tools, controller caps, badge values, gap and mutation descriptions on all windows at 100/125/150, especially sideways; measure played picture memory, update ledger before HUD. No physical device claim.
 
 Dec 19, 2026, status 474. Before landing aim: resolve the interrupted page check on the ordinary build, 052 checks and fresh play. A diagnostic is not the whole check. No main or host move. Obtain the AFTER motion view on S; Hawthorn stopped over ambiguous process ownership. On the separate screen work finish the ride kit, measure its memory, join and compare the controls, controller caps, touch, captions, gap and mount text at 150 percent and sideways phone. Physical feel UNKNOWN.
 
@@ -4833,6 +4846,10 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 19, 2026, status 475. MEASURED F470 stock Level 1 of Borderland Keep, seed 0, four independent starts of the proof tool. Touch cleared on computer (return), tablet and both phones (first and return). First PC keyboard cleared too. Eight runs with hashes, results and 932 checkpoints equal to headless replay. Three pair failures: PC keyboard, tablet keyboard and controller returning at Level Select; five other pairs not run. Never combine them into a gate pass. Software frame legs each paused once for a stall and resumed: PC, upright. Receipt e6f69ebf5ceb0cd8c1379d5d95ec7e49b957dd53fdf1579f621ba3c277bddfc3.
+The driver stepped right onto a locked level looking for START. RED 17 failures and eight passes, then 40/40 and 162/162 after the change. Basil verified 11 device and 10 stick browser checks separately on F470. Not the whole page suite. Earlier stops retained.
+Two disjoint heads on S: layout and choice values (188 ordinary and six marked), and nine ride kit assets with four shared icons. Picture budget projection 290008351 to 291436257 B under 300000000; not measured in play. Verified clean private merge metadata from Linden against predicted tree dc04829b65bf6e34eaa7daecf5c1e4663c2d738c. Partial preflights not counted as tests.
+
 Dec 19, 2026, status 474. MEASURED F470: 72 commits, 207 paths beyond main. STATED Quartz rehearsed a clean private fast-forward. Reed reported 11 device checks then common-0.webp aborted before the stick assertions. STOP, not counted. No cause assigned.
 MEASURED synchronized diagnostic cm8262 on F470: exact stick block, waiting for loads before navigating or closing, 10/10 checks, six pages, 2656 responses, 392816743 B verified. The common sheet was still loading at the first wait. On page three its request began 16.58 ms AFTER the wait started. Proof 3aaa8092f1a8d5091252e8728ce495abb219ddf0e465cd5cd4725c328d7a039a.
 MEASURED local proposed screen change on S: tests/app/hand-layout.test.ts:47 and two at hand-tool-values.test.ts:24 failed before, now pass. 18 whole files, 188 ordinary passes and six marked O571 gaps, not 194 ordinary. Separate kit tests 20 passed and five red, let_go:115,136 and tool_round:283,466,483. Evidence e3bd94d63a6e307fd6aa63a879e657aa402a67f93df74b268fd4319ee508deda.
@@ -5410,6 +5427,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 19, 2026, status 475. MEASURED 10:34:20 PM MT seven Astra helpers: Willow, Beech, Locust and Cherry on the four browser layouts at C475; Hemlock on types, Pine on kit, Linden on the join. Below ten: one independent machine for each window or distinct check; the earlier runs are back. Olive handles notes only. No checks waived.
+
 Dec 19, 2026, status 474. MEASURED 9:53:52 PM MT two Astra helpers active: Rill on the screen, Flint on the kit. Below ten: the broad test runs have returned and these two pieces need one writer each on separate machines. Hazel cm8250 for isolated notes only. No checks waived.
 
 Dec 19, 2026, status 473. MEASURED three active Astra helpers 9:13:03 PM MT: Quartz rehearsing the landing, Reed on production inputs and Birch on the seal branch. Below ten because all four test quarters returned and these checks need separate clean machines, not duplicate runs. Pearl cm7990 handles only notes.
@@ -5704,6 +5723,8 @@ none
 none
 
 ## Push log
+
+- Dec 19, 2026, status 475. MEASURED 2865 remote heads 10:34 PM MT. Notes parent 5157e481ab4aded6bc91fc79ac2fac6126b5280d. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba. Public play d323d3f2 unchanged. Verified private agent/capture-land-seal-475 40919ba5005996b1f85b0218f126c685e028b74e via 2b45d55b32dcb5c6d27aa4c7ad7fbefb73735fcc on F470. Separate agent/screens-tools-474 6776a6a2954e61ebe24debd20a868dd900d1d74b and agent/kit-tools-474 b4b698c5478fcc2c45bbe5278eb5ee054f095646 on S. Local trial/hand-475 8f0482e49d9cec2d9df6d57e6deefe0958c857e1 (T then G) not counted as a push.
 
 - Dec 19, 2026, status 474. MEASURED 2862 remote heads 9:52 PM MT. Notes parent 43fdd161c188ce6f280adb702969f84b70558f0e. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba. Play d323d3f2 unchanged. F470 4811ebcceaafb29bec185b2a6a544dd139ba0180 then 0ad0f128 and c0c6917b44e4dee49f5364903554ec852f5e7ee8 on agent/screens-seal-473. Rill local red af280159; predicted screen green tree e96240396a6d99000e13e8647d921b5c483e285b, kit RED tree f9feaa9739f01d82555d9a0662e1e7966dce48b9. No kit or screen tools remote counted here.
 
@@ -6053,6 +6074,9 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 19, 2026, status 475. LOOKED AT 580 to 583, 1024x768. In 578 the title sat above the wax. In 580 to 582 it is on the plaque below the wax through the gold flare. Close fit, no visible collision in those samples. Not all ticks or layouts proved.
+- In 583 Level 2 has nine kills. The Lance gives Halo and Blight Curse gives Blight Veins, with the attack and evolution details on the cards. Trolls Heart gives 10 percent more health and heals 0.1 a second. Tools still rectangular. This is the mended title, not the later hand or the public copy.
 
 - Dec 19, 2026, status 474. LOOKED AT 576 to 579: 1024x768 simulated tablet. At 0:15 the movement knob is left and the aim knob right with eight kills. A right Greatsword sweep, nine kills and Level 2. First the empty plate, then LEVEL UP above its seal, then the hand settled with the old rectangular tools. Not an exact mapping from captured frames to game ticks.
 - The Lance names Halo, Blight Curse names Blight Veins. Both keep their weapon descriptions and evolution partners. Trolls Heart gives health and healing. These are BEFORE pictures, not a visual sign-off of the title fix, new buttons or a real device.
