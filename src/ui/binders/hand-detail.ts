@@ -186,7 +186,8 @@ function thingsUnderPlate(elements: readonly LayoutElement[], tool: LayoutElemen
  * before the table of widths has come. A small picture (a pip, a picture beside a line), whole: one no taller
  * than `tall`, a tool's height.
  */
-function rowsIn(el: LayoutElement, x: number, y: number, file: BindContext['file'], tall: number): Span[] {
+function rowsIn(el: LayoutElement, x: number, y: number, file: BindContext['file'], tall?: number): Span[] {
+  if (tall === undefined && el.opacity === 0) return [];
   const own: Span[] = [];
   const whole = spanOf(el, x, y);
   if (says(el)) {
@@ -199,7 +200,7 @@ function rowsIn(el: LayoutElement, x: number, y: number, file: BindContext['file
       const lead = Math.max(0, high - high / (el.line_height ?? LINE_HEIGHT)) / HALVES;
       for (let n = 0; n < need.lines; n++) own.push({ left: whole.left, right: whole.right, top: first + n * high + lead, foot: first + (n + 1) * high - lead });
     }
-  } else if (kids(el).filter(shown).length === 0 && (el.picture !== undefined || el.part !== undefined) && whole.foot - whole.top <= tall + HAIR) own.push(whole);
+  } else if (tall !== undefined && kids(el).filter(shown).length === 0 && (el.picture !== undefined || el.part !== undefined) && whole.foot - whole.top <= tall + HAIR) own.push(whole);
   return [...own, ...kids(el).filter(shown).flatMap((k) => rowsIn(k, x + el.box![X]!, y + el.box![Y]!, file, tall))];
 }
 
@@ -223,13 +224,13 @@ function rowsIn(el: LayoutElement, x: number, y: number, file: BindContext['file
  * PICK D11 (the same ruling; a plate that would cut a thing by a hair grew over whole rows to clear it): the
  * plate may stand tighter about its words by half the air of a side, never more.
  */
-function restOver(foot: number, need: number, line: number, words: number, air: number, page: Box, things: readonly Span[]): { y: number; tall: number } {
+function restOver(foot: number, need: number, line: number, words: number, air: number, page: Box, things: readonly Span[]): { y: number; tall: number; places: { t: number; f: number }[] } {
   const pageTop = page[Y];
   const cuts = (edge: number): number => things.filter((t) => t.top + HAIR < edge && edge < t.foot - HAIR).length;
   const edges = [pageTop, ...things.flatMap((t) => [t.top, t.foot])];
   const places = [foot, ...edges].filter((f) => f <= foot + HAIR && f >= foot - line - HAIR)
     .flatMap((f) => [f - need, ...edges].filter((t) => t <= f - need + air / HALVES + HAIR && t >= f - need - words - HAIR && t >= pageTop - HAIR).map((t) => ({ t, f, cut: cuts(t) + cuts(f), off: Math.abs(t - (f - need)) })));
-  if (places.length === 0) return { y: Math.max(pageTop, foot - need), tall: need };
+  if (places.length === 0) return { y: Math.max(pageTop, foot - need), tall: need, places };
   const better = (a: typeof places[number], b: typeof places[number]): boolean => {
     if (b.cut !== a.cut) return b.cut < a.cut;
     if (Math.abs(b.f - a.f) > HAIR) return b.f > a.f;
@@ -237,7 +238,7 @@ function restOver(foot: number, need: number, line: number, words: number, air: 
     return b.t < a.t - HAIR;
   };
   const best = places.reduce((a, b) => (better(a, b) ? b : a));
-  return { y: best.t, tall: best.f - best.t };
+  return { y: best.t, tall: best.f - best.t, places };
 }
 
 /** One line of a sheet: a pattern's copy with its own words, laid at the sheet's left. */
@@ -381,6 +382,46 @@ function cardSheet(elements: LayoutElement[], card: LayoutElement, c: HandCard, 
   return sheet;
 }
 
+/**
+ * Dec 20, 2:35 MT (604). The sides of a plate can split two cards' words even when neither horizontal
+ * edge cuts a line. Keep D6–11 unless EVERY allowed rest above would cover card words. Only a complete
+ * bound round row can use its side air. Test the whole group (including the count, payout and key caps)
+ * and the whole plate; the card and the button under the finger never give up any room.
+ */
+function besideRow(elements: LayoutElement[], file: BindContext['file'], tool: LayoutElement, x: number, wide: number, tall: number, above: ReturnType<typeof restOver>): Box | null {
+  if ((file.shape !== 'ipad' && file.shape !== 'computer') || !above.places.length) return null;
+  const visible = (el: LayoutElement): boolean => shown(el) && el.opacity !== 0;
+  const group = elements.filter((el) => isTool(el) && visible(el)).sort((a, b) => a.box![X]! - b.box![X]!);
+  const at = group.indexOf(tool);
+  if (at < 0 || group.length !== 4 || !group.every((el) => kids(el).some((k) => visible(k) && k.part?.startsWith('button.round.')))) return null;
+  const dim = elements.findIndex((el) => el.dim === 'play' && visible(el));
+  const cards = elements.filter((el) => isCard(el) && el.name !== PANE && visible(el));
+  if (dim < 0 || !cards.length) return null;
+  const pieces = (el: LayoutElement, left = 0, top = 0): Span[] => {
+    const b = spanOf(el, left, top);
+    return [b, ...kids(el).filter(visible).flatMap((k) => pieces(k, b.left, b.top))];
+  };
+  const row = group.flatMap((el) => pieces(el));
+  const gap = Math.min(...group.map((el) => el.box![W]!)) / HALVES;
+  const left = at < group.length / HALVES ? Math.min(...row.map((r) => r.left)) - gap - wide : Math.max(...row.map((r) => r.right)) + gap;
+  const bottom = Math.max(...elements.filter((el) => (isCard(el) || el.name === PANE) && visible(el)).flatMap((el) => pieces(el).map((p) => p.foot)));
+  const top = Math.max(Math.min(...row.map((r) => r.top)), bottom + gap / HALVES);
+  const side: Box = [left, top, wide, tall];
+  // The outer edges of the cards are inside the design sides on both shapes. Half a button kept at the
+  // bottom is stricter than either bottom inset. Count the page itself, not a picture bleeding beyond it.
+  const page = elements[dim]!.box as Box;
+  const own = spanOf(tool);
+  if (!holds(page, side) || top + tall >= page[Y] + page[H] - gap || top >= own.foot || top + tall <= own.top
+    || left < Math.min(...cards.map((el) => spanOf(el).left)) || left + wide > Math.max(...cards.map((el) => spanOf(el).right))) return null;
+  const hits = (b: Span): boolean => b.left < left + wide && left < b.right && b.top < top + tall && top < b.foot;
+  if (elements.some((el, i) => (i > dim || (i < dim && el.role !== undefined)) && visible(el) && pieces(el).some(hits))) return null;
+  // Read only visible rows of letters here, not the paper or a small picture. A clean alternative at the
+  // original x vetoes the exception even if a different rest won the old tie-break.
+  const facts = elements.filter((el) => (isCard(el) || el.name === PANE) && visible(el))
+    .flatMap((el) => rowsIn(el, 0, 0, file)).filter((b) => b.left < x + wide - HAIR && x < b.right - HAIR);
+  return above.places.every(({ t, f }) => facts.some((b) => b.top < f - HAIR && t < b.foot - HAIR)) ? side : null;
+}
+
 /** The plate over a tool: what the tool does and, where the rules' door tells a reason, why it stands dim. */
 function toolPlate(elements: LayoutElement[], tool: LayoutElement, file: BindContext['file'], told: ToolTold): LayoutElement | null {
   if (tool.box === undefined) return null;
@@ -418,9 +459,10 @@ function toolPlate(elements: LayoutElement[], tool: LayoutElement, file: BindCon
   // At rest on borders of what lies under it (`restOver`); where it grew for that, its words stand together in its middle.
   const about = thingsUnderPlate(elements, tool, page, file).filter((t) => t.left < x + wide - HAIR && x < t.right - HAIR);
   const first = lines.flat()[0]!;
-  const { y, tall } = restOver(tool.box[Y]! - p.pad / HALVES, laid.height, first.box![H]! / (first.lines ?? 1), laid.height - p.pad * HALVES, p.pad, page, about);
-  for (const el of lines.flat()) el.box![Y] = el.box![Y]! + (tall - laid.height) / HALVES;
-  return { name, box: [x, y, wide, tall], part: CAPTION.part, role: READ, children: lines.flat() };
+  const above = restOver(tool.box[Y]! - p.pad / HALVES, laid.height, first.box![H]! / (first.lines ?? 1), laid.height - p.pad * HALVES, p.pad, page, about);
+  const box: Box = besideRow(elements, file, tool, x, wide, Math.max(laid.height, above.tall), above) ?? [x, above.y, wide, above.tall];
+  for (const el of lines.flat()) el.box![Y] = el.box![Y]! + (box[H] - laid.height) / HALVES;
+  return { name, box, part: CAPTION.part, role: READ, children: lines.flat() };
 }
 
 /**
