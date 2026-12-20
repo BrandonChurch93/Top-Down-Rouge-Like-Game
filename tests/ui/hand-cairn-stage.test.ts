@@ -16,6 +16,20 @@ import { lineMeasure, widths } from '../../src/ui/own-words';
 import { nameOf, words } from '../../src/ui/words';
 import { handLimit, handPicture, layoutFile, SEED, toHand, windowOf } from '../app/helpers';
 import { oweHand } from '../app/next-hand';
+import { cairn } from '../../src/ui/binders/g2/hand-cairn';
+import { handCards } from '../../src/ui/binders/hand-parts';
+import { linesTold } from '../../src/ui/line-break';
+import { type LayoutElement, type loadedLayout } from '../../src/ui/layouts';
+import { LINE_HEIGHT, saidBy } from '../../src/ui/own-words';
+import { sizeAt } from '../../src/ui/text-size';
+import { capsOf } from '../../src/ui/strip-words';
+import inputsOf from '../../src/ui/lay-hand.inputs.json';
+import styles from '../../src/data/ui/styles.json';
+import { referenceSize } from '../../src/ui/window-rule';
+
+const held: typeof loadedLayout = (id, moment, family, pct) => layoutFile(id, moment, family, pct / 100);
+const finger = (c: Core) => ({ by: 'finger' as const, textPct: c.store.textSizePct(),
+  clear: !c.banner() && !c.fixed() && !c.fading() && !c.halted() && !c.holding() && !c.asking() });
 
 beforeAll(async () => { await widths(); });
 const seen = (c: Core) => (c.ui().lessonsSeen ?? []).filter(k => k === FIRST_CARD || k === CARD_TOOLS);
@@ -66,7 +80,7 @@ function draw(c: Core) {
   const hud = layoutFile('hud', 'hud_wave', lay.family, file.text_scale);
   const inputs = { state, ui, lay, file, carrier, lesson, reference, hud };
   const snap = JSON.stringify(inputs);
-  const laid = carrier;
+  const laid = cairn(inputs, finger(c), held) ?? carrier;
   expect(JSON.stringify(inputs) === snap).toBe(true);
   const seal = c.prepareHand(file, laid);
   const page = compose(laid, lay, { overScene: true, words, nameOf, deviceScale: c.window().deviceScale, shut: c.shut,
@@ -160,6 +174,8 @@ it('A resized second deal teaches charges through every read and credits once on
 
 it('A hidden or interrupted second frame grants no charges lesson on close', () => {
   const c = second(), v = draw(c);
+  whole(c, v);
+  expect(v.frame).toBeDefined();
   const lost = (p: Composed) => { c.setControllerLost(true); return p; };
   if (v.frame) {
     v.frame.submit(v.page, { ...surface, visible: () => false });
@@ -171,6 +187,114 @@ it('A hidden or interrupted second frame grants no charges lesson on close', () 
   expect(c.ui().controllerLost).toBe(true);
   expect(c.act('run.ctrl.lost_resume')).toBe('screen');
   ready(c, FIRST + 1);
+  expect(c.act('card:0')).toBe('input');
+  until(c, () => hand(c)?.handNo !== FIRST + 1);
+  expect(seen(c)).toEqual([FIRST_CARD]);
+});
+
+const foot = (e: LayoutElement) => e.box![1]! + e.box![3]!;
+it('The whole lit row balances both margins and each owner has the exact growth and benefit', () => {
+  const c = second(), v = draw(c), offers = captureHandFaces(c.state()!);
+  whole(c, v);
+  const { laid, inputs } = v;
+  const cards = handCards(laid.elements);
+  const pill = laid.elements.find(e => e.name === 'head pill')!;
+  const slots = laid.elements.filter(e => e.part === 'slot.hud');
+  const hud = laid.elements.find(e => e.part === 'bar.xp.track')!;
+  const tools = laid.elements.filter(e => e.kind === 'tool');
+  const reading = laid.elements.find(e => e.name === 'inspection')!;
+  const { plate, lines } = platesOf(laid.elements)[0]!;
+  const line = lines[0]!, size = sizeAt(line, laid);
+  const ink = plate.box![1]! + line.box![1]! + (line.box![3]! - (line.lines! - 1) * size *
+    (line.line_height ?? LINE_HEIGHT) - capsOf(size, styles.styles.small_bold.weight)!) / 2;
+  const up = ink - foot(pill), downGap = Math.min(...tools.map(t => t.box![1]!)) - foot(reading);
+  const outer = referenceSize(laid.shape).height - Math.max(...tools.map(foot));
+  expect(Math.abs(outer - hud.box![1]!)).toBeLessThanOrEqual(inputsOf.rule.within_pt);
+  expect(Math.abs(up - downGap)).toBeLessThanOrEqual(inputsOf.rule.within_pt);
+  expect(cards).toHaveLength(offers.length);
+  const { offset, gold_w, dark_w } = styles.focus_ring;
+  const air = inputsOf.rule.rows_clear_pt;
+  const guard = offset + gold_w + dark_w + air;
+  expect(plate.box![1]! - foot(pill)).toBeGreaterThanOrEqual(air);
+  expect(laid.elements.find(e => e.name === 'head plate')!.box![1]! - Math.max(...slots.map(foot))).toBeGreaterThanOrEqual(air);
+  expect(downGap).toBeGreaterThanOrEqual(guard);
+  expect(tools).toEqual(inputs.carrier.elements.filter(e => e.kind === 'tool' && !e.hidden));
+  const metrics = [];
+  for (const [i, card] of cards.entries()) {
+    const o = offers[i]!, children = card.children!;
+    const [x, y, width, height] = card.box! as [number, number, number, number];
+    expect(y + Math.min(...children.map(e => e.box![1]!)) - foot(plate)).toBeGreaterThanOrEqual(guard);
+    expect(reading.box![1]! - foot(card)).toBeGreaterThanOrEqual(guard);
+    if (i) expect(x - cards[i - 1]!.box![0]! - cards[i - 1]!.box![2]!).toBeGreaterThanOrEqual(guard);
+    expect(children.filter(e => e.part === 'pips')).toHaveLength(settingNumber('rank_cap'));
+    expect(children.map(e => e.text_key)).toEqual(expect.arrayContaining([o.kindKey, ...o.badges, 'run.card.partner_evo']));
+    if (o.mount) expect(shown(v.page, words(o.mount.gains.key, o.mount.gains.vars))).toHaveLength(1);
+    for (const child of children) {
+      expect(child.box![0]! >= 0 && child.box![0]! + child.box![2]! <= width && foot(child) <= height).toBe(true);
+      if (!child.style || child.icon) continue;
+      const said = saidBy(child), font = sizeAt(child, laid);
+      const told = linesTold(child, laid, said) ?? [said];
+      expect(told.every(s => lineMeasure(child.style)!(s, font) <= child.box![2]!)).toBe(true);
+      expect(told.length).toBeLessThanOrEqual(child.lines ?? 1);
+      expect(norm(told.join(' '))).toBe(norm(said));
+      expect(font).toBeGreaterThanOrEqual(sizeAt({ size: inputsOf.floors.text_pt, scales: true }, laid));
+    }
+    const effect = children.find(e => e.text_key === o.effect.key)!;
+    metrics.push([o.card.item, card.box, effect.lines, sizeAt(effect, laid)]);
+    const lift = down(c, draw(c), i), seconds = settingNumber('level_up_long_press_s');
+    c.handRested(seconds);
+    const read = draw(c);
+    whole(c, read);
+    const owner = read.laid.elements.find(e => e.name === 'inspection')!;
+    expect(owner.children![0]!.name_id).toBe(o.card.item);
+    for (const l of [o.rankWord!, o.partner!, o.element!, ...(o.mount ? [o.mount.stageWord, o.mount.name, o.mount.benefit] : [])]) {
+      expect(owner.children!.some(e => e.text_key === l.key && saidBy(e) === words(l.key, l.vars))).toBe(true);
+      expect(shown(read.page, words(l.key, l.vars)).length).toBeGreaterThan(0);
+    }
+    expect(lift(read, seconds)).toBeNull();
+    expect(targets(draw(c))).toEqual(targets(v));
+  }
+  console.info(JSON.stringify({ metrics, outer, up, downGap, pill: pill.box, lesson: plate.box, read: reading.box,
+    tools: tools.map(e => e.box), hud: hud.box, slotsFoot: Math.max(...slots.map(foot)) }));
+});
+
+it('Every actual tool caption fits the same band without moving a card or spending a charge', () => {
+  const c = second(), v = draw(c), before = structuredClone(c.state()!.charges);
+  for (const tool of v.page.controls.filter(k => k.id.startsWith('run.card.tool_'))) {
+    expect(c.handRest(tool)).toBe(true);
+    const seconds = settingNumber('level_up_long_press_s');
+    c.handRested(seconds);
+    const heldPage = draw(c);
+    whole(c, heldPage);
+    expect(targets(heldPage)).toEqual(targets(v));
+    expect(shown(heldPage.page, words(tool.id.replace('tool_', 'help_')))).toHaveLength(1);
+    expect(c.handLift(seconds)).toBe('read');
+    expect(c.state()!.charges).toEqual(before);
+  }
+  expect(v.page.controls.filter(k => k.id.startsWith('run.card.tool_'))).toHaveLength(inputsOf.tools.order.length);
+});
+
+it('A stale resize or a missing or altered original cannot carry the lesson forward', () => {
+  const c = second(), v = draw(c);
+  const f = v.inputs;
+  expect(cairn(f, finger(c), () => null)).toBeNull();
+  expect(cairn(f, { ...finger(c), by: 'keys' }, held)).toBeNull();
+  expect(cairn(f, { ...finger(c), clear: false }, held)).toBeNull();
+  const carrier = structuredClone(f.carrier);
+  carrier.elements.reverse();
+  expect(cairn({ ...f, carrier }, finger(c), held)).toBeNull();
+  const lesson = structuredClone(f.lesson);
+  platesOf(lesson.elements)[0]!.lines[0]!.box![2] = 1;
+  expect(cairn({ ...f, lesson }, finger(c), held)).toBeNull();
+  expect(cairn({ ...f, lesson }, finger(c), (id, m, shape, pct) =>
+    id === 'teach_captions' && m === HAND_MOMENTS.second ? lesson : held(id, m, shape, pct))).toBeNull();
+  expect(cairn({ ...f, ui: { ...f.ui, handDetail: { card: hand(c)!.cards.length } } }, finger(c), held)).toBeNull();
+  c.setTextSize(100);
+  expect(cairn(f, finger(c), held)).toBeNull();
+  v.frame!.submit(v.page, surface);
+  c.setTextSize(150);
+  ready(c, FIRST + 1);
+  whole(c, draw(c));
   expect(c.act('card:0')).toBe('input');
   until(c, () => hand(c)?.handNo !== FIRST + 1);
   expect(seen(c)).toEqual([FIRST_CARD]);
