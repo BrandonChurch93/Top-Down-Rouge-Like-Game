@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 19, 2026, 11:50 PM MT checkpoint, status 478 on Astra. Phase 2. MEASURED the first upright Level Up names both the mount gain and the evolution partner on the Longbow card before the pick. All 4253 test files assigned once. Partial results only. No main or host change. STATED estimate 36 percent, Jan 13, 2027. No decision.
+
 - Dec 19, 2026, 11:26 PM MT checkpoint, status 477 on Astra. Phase 2. MEASURED all eight PC and upright phone runs cleared Level 1. With the tablet and sideways runs that makes 16 of 16, all 1857 replay checks matched. Not a whole gate. No change on main or public play. STATED 36 percent, Jan 13, 2027. No decision.
 
 - Dec 19, 2026, 11:05 PM MT checkpoint, status 476 on Astra. Phase 2. MEASURED all eight tablet and sideways phone runs cleared Level 1. The two tablet returns previously blocked at Level Select worked. All 937 replay checks matched. Separate Level Up merge passed 46 focused checks. No change on main or public play. STATED estimate 36 percent, Jan 13, 2027. No decision.
@@ -1406,9 +1408,14 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 590 - Greatsword and Whetstone - 960x540.jpg. 108405 B SHA256 ea7ac29c7908c41e60552c7b1401a0ab604607885ac8f6bb29de0c82f80b7544.
 - Dusk Knight - Screenshot 591 - Siege-Breaker Ogre Warning at 10m00 - 960x540.jpg. 192498 B SHA256 c8c6afa532fbb8b03b17e79e500ee7f0a10f46ea8a2cbd8cec5383dd4f6ecb2f. C475 keyboard return on simulated PC, half-size stills, unapproved working art. Attached as files. Play address instead of video.
 
-Next screenshot number: 592.
+- Dusk Knight - Screenshot 592 - Longbow and Frost Breath - 393x852.jpg. 163377 B SHA256 ede6134394d41907f2f24a80be4cf08a792fd04ec2572d4eb6b9a1ffd78e3418.
+- Dusk Knight - Screenshot 593 - Giant Boar Raider at 05m00 - 393x852.jpg. 189539 B SHA256 c6d5a7aae10af680cf2ff60b7dc00655771b5f169dff7878e8ebf326870125bb. C475 first ride on simulated upright phone, full frames at one third. Working art, not approved. Play address instead of video.
+
+Next screenshot number: 594.
 
 ## Clock
+
+Dec 19, 2026, status 478. MEASURED 477 marked 11:32:07 PM MT. Tick 11:49:52 PM MT, Phase 2 build 280.07 h. Quality game 0 h used/18 left, film 0/18, neither started. Score and lowest UNKNOWN. No new reference, override, planner pick, music, render or ElevenLabs. Play review 1 nonblocking.
 
 Dec 19, 2026, status 477. MEASURED 476 marked 11:07:57 PM MT. Tick 11:25:42 PM MT, Phase 2 build 279.67 h. Quality not started, game 0 h used/18 left; film 0/18. Score and lowest UNKNOWN. No new reference, approval, override, planner pick, music, film render or ElevenLabs. Play review 1 nonblocking.
 
@@ -1822,6 +1829,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 19, 2026, status 478. Keep the mount and evolution lines readable before a pick. The lance on the Greatsword Loadout figure is a known missing picture, O1569, confirmed in assets-src/rider/plinth/owed.json and tests/world/rider/plinth-owed.test.ts:228. Not evidence of a weapon or aiming change. The marked test remains open.
 
 - Dec 19, 2026, status 477. Accept the individual recorded clears on C475. Do not stitch four partial reports into a green exit, infer hardware speed from a software renderer or count a repeated proof twice. Keep the Level Up buttons and kit on trial/hand-475 apart from the release of aim.
 
@@ -2873,6 +2882,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 19, 2026, status 478. Release aim only after C475 checks. Face by default and second thumb not on host. The left/right-only aim side remains a play question (065:7). Check J at 100/125/150 including sideways, round button gaps and values, two-line Skip C24, mount text and picture memory. First-second hardware behavior UNKNOWN.
 
 Dec 19, 2026, status 477. Aim still private. Finish release tests and assess first-second drawing and automatic pauses. Check the hand in play at 100/125/150, especially sideways, tool values, gaps, descriptions before a mount mutation and actual picture memory before HUD. Two-line Skip clearance C24 remains marked. Check lance on Greatsword plinth. 065:7 still open until played: the knight looks toward aim, left or right only.
 
@@ -4872,6 +4883,11 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 19, 2026, status 478. MEASURED roster bound by path and blob to private C475: 365 disjoint groups in four quarters, 4253 files incl the one title file, 253 named assignments. Against 599 messages in two completed batches, verified 239 distinct standard receipts for 2836 files. STATED 44596 ordinary passes, 78 marked, 262 skipped, 5 todo, zero unexpected on those receipts only. Counted 8517.1 and 8706.1 once each. No credit for nested tasks, missing results or F470. Receipt digest d24b6b1f28b371e4e79ef32e6ec2f90c07bc22f91111b38b3ccd4da9b8066d13.
+126 groups outside that subtotal, including nonstandard and later replies. Not 126 failures. Reconcile stops and full evidence before any suite verdict. Verification checks the 74 commits and 209 paths again. Four partial stock play reports still exit 1 by selection. No whole gate.
+Upright first touch, seed 0: 42530 steps, 117 checkpoints matched, 29 answers. The separate 20 s software drawing test saw 16 stalls over 500 ms. Its 4 pauses followed 666.6, 649.9, 616.6 and 666.6 ms frames at steps 117, 134, 164 and 181. Three resumes; ended paused. No unexplained pause classified. First second NOT JUDGED. Neither result proves simultaneous thumbs.
+J fresh read-only profiles: 16113 hand and 19288 kit paths instead of 19442. Same test roots 45 and 82. Earlier memory stops before tests get no credit. AB 240/480, C 90/180, P 200/400 seconds incl drains. Need explicit D after verified readiness. The six-file, 46-result joint pass stands separately.
+
 Dec 19, 2026, status 477. MEASURED C475, seed 0 PC 757374 ms: keyboard return/first, touch and controller return 115/110/121/118 matched, 110 choices. Upright phone 963895 ms: keyboard return, touch return/first and controller return 113/115/117/111 matched, 106 choices. New 920 matches, 216 choices. Read original reports and stdout again; no play repeated.
 All four simulated windows: 12 returning pairs and four first runs, 680269 steps, 1857 matches, 444 answers, no missing answer, 368 distinct still paths. Evidence digest a6f8ac7ed6eafb02a6c0bb81b084fbe210100f5cf7f95fa70ca073920d0a3f20. Each subset reports three pairs of twelve, exit 1 with nine missing by selection. Not a test of using two thumbs at once.
 Separate 20 s software drawing samples: PC keyboard 77 frames with 2 stalls over 500 ms, no pause. Upright touch 50 frames, 16 such stalls, 4 pauses and 3 resumes, ended paused. Neither first second judged. These are not the victory routes. No claim for physical devices.
@@ -5463,6 +5479,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 19, 2026, status 478. MEASURED 5 active at 11:49:59 PM MT: Flanks, Ward and Cantle on C475; Briar and Fir on J. Under ten as the parallel C475 jobs finish and returns are checked. C475 cm8501-8752 issued, 8712-15 replaced by 8432-35, plus 8412. New J cm8490/91 for 80 min. Cedar cm8489 notes only, replacing 8488. All Astra.
+
 Dec 19, 2026, status 477. MEASURED 42 active Astra helpers at 11:26:34 PM MT including Cantle on the title. C475 checks issued cm8501-8628 and 8706-8715 in stages, 8712-15 replaced by 8432-35. Standard term 85 min, setup 240/480 s then sealed per-row limits including drains. No aggregate claim. Private J audits Lime and Pine 80 min. Olive notes only.
 
 Dec 19, 2026, status 476. MEASURED 31 active Astra helpers at 11:04:30 PM MT: Hazel wide, Oak upright, Maple sideways, Cantle title, Stone kit, Pine hand, tail and 24 other checks including Pikes custody. Private C475 roster cm8501-8526 and 8706-8715 issued in stages (last four replaced by 8432-8435). Kit and hand cm8437/38 80 min; standard checks 85 min, AC 240/480 s and per-row D timers as sealed. All work parallel and independent. Olive handles only notes.
@@ -5763,6 +5781,8 @@ none
 none
 
 ## Push log
+
+- Dec 19, 2026, status 478. MEASURED 2866 remote heads at 11:49 PM MT. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba. Public play d323d3f2 unchanged. Notes parent 26465665ba6b4807cc7fc491ba43bcdc62efa18b. Verified agent/capture-land-seal-475 40919ba5005996b1f85b0218f126c685e028b74e and separate trial/hand-475 8f0482e49d9cec2d9df6d57e6deefe0958c857e1. No rebase or force.
 
 - Dec 19, 2026, status 477. MEASURED 2866 remote heads at 11:26 PM MT. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba. Public play d323d3f2 unchanged. Notes parent 31d716da126f44f772d0a2449692c51896c5572b. Verified agent/capture-land-seal-475 40919ba5005996b1f85b0218f126c685e028b74e 74 ahead, trial/hand-475 8f0482e49d9cec2d9df6d57e6deefe0958c857e1 separate. No rebase or force.
 
@@ -6118,6 +6138,9 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 19, 2026, status 478. LOOKED AT upright first touch, same ride: 592 step 499, Level 2. Longbow shoots the nearest foe, pierces one, chills. Your mount gains Frost Breath. Evolves with Fletching. Other choices Greatsword +33% damage and Fletching. Rectangular controls. Not the round-button J trial.
+- 593 step 18420: Giant Boar Raider at 05:00 coming into frame from the left, one riding stick. Level 13, health 110/110, 46 gold, 884 kills. No inference of two touches or hardware speed.
 
 - Dec 19, 2026, status 477. LOOKED AT 588 to 591, same PC keyboard return on private C475. At 05:01 the chest offers Skip and says the reward is the same. At 07:16 Crimson Oath says Greatsword rank 5 is used, Whetstone stays, every third cut is a full circle. Not Now keeps the choice for a later chest. The two items show by name on the next frame.
 - At 10:00 the Siege-Breaker Ogre name fits one line over BOSS. Level 21, 110/110 health, 568 gold and 2635 kills. No claim on other sizes or approval.
