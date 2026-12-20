@@ -1,0 +1,108 @@
+// Screen 15:899,907. Detached, after the live hand binding, before its
+// content key. The ordinary source, controls, submit and close own the deal.
+import { handRoomPct } from '../ui/binders/first-hand-lesson';
+import type { Roomed } from '../ui/binders/g2/banner-room';
+import { vaultHand } from '../ui/binders/g2/hand-vault';
+import { CARD_TOOLS, HAND_MOMENTS } from '../ui/binders/teach_captions';
+import { compose, type Composed, type ComposeOptions } from '../ui/compose';
+import { HAND_STANDARD, type ScreenNow } from '../ui/flow';
+import inputs from '../ui/lay-hand.inputs.json';
+import { loadedLayout, type LayoutFile } from '../ui/layouts';
+import { needOf } from '../ui/own-words';
+import { kitInset } from '../ui/sheet-inset';
+import { unitsPerPt, type Rect } from '../ui/window-rule';
+import { words } from '../ui/words';
+import type { Core } from './core';
+import type { Tap } from './inputs/tap';
+
+interface Portico {
+  core: Core;
+  screen: ScreenNow;
+  room: Roomed;
+  carried: LayoutFile;
+  state: ReturnType<Core['state']>;
+  ui: ReturnType<Core['ui']>;
+  layout: ReturnType<Core['layout']>;
+  view: unknown;
+  flashing: string;
+  options: ComposeOptions;
+  contact: {
+    rest: { pointer: number; id: string; enabled: boolean };
+    tap: Tap | null;
+    previous: Composed | null;
+  } | null;
+}
+
+// Continue only a lesson which already stood on the landing. Reading help
+// can change its bay; nothing about an outstanding tap may change.
+function continues({ contact, screen }: Portico, page: Composed) {
+  if (!contact) return true;
+  const { previous, rest, tap } = contact;
+  if (!previous || !tap || tap.id !== rest.id || tap.pointer !== rest.pointer
+      || tap.screen !== screen.id + '/' + screen.moment
+      || JSON.stringify(previous.controls) !== JSON.stringify(page.controls)) return false;
+  const landing = page.controls.filter(c => !c.unseen && c.id === tap.id && c.enabled === rest.enabled
+    && tap.x >= c.hit.x && tap.x < c.hit.x + c.hit.width && tap.y >= c.hit.y && tap.y < c.hit.y + c.hit.height);
+  return landing.length === 1 && previous.depths?.some(({ name, from, to }) =>
+    name.startsWith('carried hand lesson/') && name.endsWith('/' + CARD_TOOLS)
+    && previous.items.slice(from, to).some(i => i.kind === 'text' && i.alpha > 0 && i.color.alpha > 0
+      && i.text.replace(/\s+/g, ' ').trim() === words(CARD_TOOLS)));
+}
+
+/** Supply the normal unplated, undriven, non-fading held frame only.
+ * Never ask for forms here, retain a bound host, or issue a receipt. */
+export function handPortico(input: Portico): LayoutFile {
+  const { core, layout, state, ui, room, carried, screen, options } = input;
+  const pct = core.store.textSizePct();
+  if (pct !== 125 || layout.family !== 'computer' || screen.id !== HAND_STANDARD.id || !screen.moment
+      || !state || state !== core.state() || ui !== core.ui() || layout !== core.layout()
+      || input.view !== core.view() || input.flashing !== core.flashing()
+      || core.fixed() || core.holding() || core.halted() || core.asking() || core.banner() || core.fading()
+      || core.refused() !== null || core.formRefused() !== null || ui.handMode !== 'pick'
+      || ui.handMoment?.name !== 'rest' || ui.controllerLost || !options.overScene || !options.scroll
+      || !options.cut || !options.well || !options.iconWidth || options.shut !== core.shut
+      || options.deviceScale !== core.window().deviceScale || !(layout.pxPerUnit > 0)) return carried;
+  const live = core.screen();
+  const { file } = room;
+  if (live.id !== screen.id || live.moment !== screen.moment || file.elements === carried.elements
+      || file !== loadedLayout(screen.id, screen.moment, layout.family, pct)
+      || room.sibling(screen.moment) !== file) return carried;
+  const lesson = (moment: string, size = pct) => loadedLayout('teach_captions', moment, layout.family, size);
+  const trial = vaultHand(file, state, ui, lesson(HAND_MOMENTS.first),
+    lesson(HAND_MOMENTS.second), lesson(HAND_MOMENTS.first, handRoomPct()));
+  // Vault measures from pristine source. Its default sibling/flash may
+  // differ from this page; require identical actual hosts, not just cards.
+  const plate = trial?.elements.at(-1);
+  if (!trial || plate?.part !== 'plate.lesson' || !plate.box
+      || JSON.stringify({ ...trial, elements: trial.elements.slice(0, -1) }) !== JSON.stringify(carried)) return carried;
+
+  // Only Vault's new clone is ours. Its frame includes the kit's two
+  // insets. Reserve them around the full run of lines, not inside its
+  // text box: capsOnPlates shifts the whole box to centre the ink.
+  const line = plate.children?.find(e => e.text_key === CARD_TOOLS);
+  if (!line?.box) return carried;
+  const need = needOf(line, file);
+  if (!need || need.lines !== line.lines || plate.box[3]! < need.height + 2 * kitInset(plate, file)) return carried;
+  line.box[1] = (plate.box[3]! - need.height) / 2;
+  line.box[3] = need.height;
+
+  // Vault clears the complete design-space tree. Check the window's safe
+  // bounds and the actual expanded control hits in composed pixels as well.
+  const next = { ...carried, elements: [...carried.elements, plate] };
+  const page = compose(next, layout, options);
+  const area = page.items.filter(i => i.kind === 'rect' && i.piece?.part === plate.part).at(-1)?.rect;
+  const safe = layout.safe;
+  if (!area || !(area.x >= safe.x && area.y >= safe.y && area.x + area.width <= safe.x + safe.width
+      && area.y + area.height <= safe.y + safe.height) || !continues(input, page)) return carried;
+  const labels = page.items.filter(i => i.kind === 'text' && i.text.replace(/\s+/g, ' ').trim() === words(CARD_TOOLS));
+  const label = labels[0];
+  if (labels.length !== 1 || label?.kind !== 'text' || !(label.alpha > 0 && label.color.alpha > 0)
+      || (label.fit ?? 1) !== 1 || (label.told?.length ?? 1) !== need.lines
+      || !(label.rect.x >= area.x && label.rect.y >= area.y && label.rect.x + label.rect.width <= area.x + area.width
+        && label.rect.y + label.rect.height <= area.y + area.height)) return carried;
+  const gap = inputs.rule.rows_clear_pt * unitsPerPt(layout.family) * layout.pxPerUnit;
+  const clear = (r: Rect) => area.x + area.width + gap <= r.x || r.x + r.width + gap <= area.x
+    || area.y + area.height + gap <= r.y || r.y + r.height + gap <= area.y;
+  if (!page.controls.every(c => clear(c.hit) && clear(c.drawn) && c.over.every(i => clear(i.rect)))) return carried;
+  return next;
+}
