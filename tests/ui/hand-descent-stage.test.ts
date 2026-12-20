@@ -9,6 +9,7 @@ import { settingNumber } from '../../src/data/index';
 import rules from '../../src/data/ui/rules.json';
 import { SKIP_FLOOR_XP } from '../../src/sim/cards/index';
 import { ticksOf } from '../../src/sim/contract/ticks';
+import { boundHandDescent } from '../../src/ui/binders/g2/hand-descent';
 import { bindGeneratedLesson } from '../../src/ui/binders/g2/hand-lesson';
 import { bindGeneratedTools } from '../../src/ui/binders/g2/hand-tools';
 import { handCards, handParts, laysNew } from '../../src/ui/binders/hand-parts';
@@ -93,7 +94,9 @@ function pose(ride: Ride, file: LayoutFile, frame: HandMomentNow, win: WindowSpe
   const rest = placed(file, win);
   const raw = handParts(rest.elements, frame.parts, steady, frame);
   const snapshot = JSON.stringify([rest, raw, ride.before, win, frame]);
-  const elements = raw;
+  const result = boundHandDescent(rest, ride.before, frame, win, 'finger', steady);
+  if (!result.ok) throw new Error('Outgoing vertical seam refused: ' + JSON.stringify(result));
+  const elements = result.elements;
   expect(JSON.stringify([rest, raw, ride.before, win, frame])).toBe(snapshot);
   // Even the original tag and pip boxes, lights, strip, effects, flight,
   // hidden flags and scales must agree exactly. Only falling y may differ.
@@ -169,4 +172,86 @@ it('keeps the outgoing Skip frames above the painted badge row', () => {
 
 it('keeps chained Skip above its old tools until the swap changes hands', () => {
   expect(separation(chain, chain.live, ref), 'Chain clearance in pixels').toBeGreaterThanOrEqual(rules.tolerance_px);
+});
+
+// Static window and text cross-product driven by the real page frames,
+// not extra claims about which lessons or cards this ride dealt.
+function windowAt(width: number, height: number, bottom: number): WindowSpec {
+  return { ...ref, name: null, width: width * ref.deviceScale, height: height * ref.deviceScale,
+    insets: { ...ref.insets, bottom } };
+}
+
+it('keeps the full Skip and chain trajectories clear at all text sizes and narrow safe boxes', () => {
+  const summary: number[][] = [];
+  for (const bottom of [0, ref.insets.bottom, ref.insets.bottom + inputs.lesson.extra_inset_pt]) {
+    for (const win of [windowAt(ref.width / ref.deviceScale, ref.height / ref.deviceScale, bottom), windowAt(800, 370, bottom)]) {
+      for (const [i, host] of single.hosts.entries()) {
+        const gaps = [separation(single, host, win), separation(chain, chain.hosts[i]!, win)];
+        expect(Math.min(...gaps)).toBeGreaterThanOrEqual(rules.tolerance_px);
+        summary.push([bottom, win.width / win.deviceScale, host.text_scale, ...gaps]);
+      }
+    }
+  }
+  console.log('minimum device pixel gaps: bottom, width, text, Skip, chain', JSON.stringify(summary));
+});
+
+it('retains all chosen pulse corners and flight while lowering only the other rows', () => {
+  const ride = play(true, false, true);
+  const frames = ride.frames.filter(f => !laysNew(f.parts));
+  let growth = 0;
+  const tall = windowAt(800, ref.height / ref.deviceScale, ref.insets.bottom + inputs.lesson.extra_inset_pt);
+  for (const [roomy, win] of [[ride.hosts[0]!, ref], [ride.hosts[2]!, tall]] as const) for (const frame of frames) {
+    for (const steady of [false, true]) {
+      const { rest, elements } = pose(ride, roomy, frame, win, steady);
+      const root = handCards(rest.elements)[0]!.box!;
+      const chosen = handCards(elements)[0]!.box!;
+      const out = root[0]! - chosen[0]!;
+      growth = Math.max(out, growth);
+      expect(root[1]! - chosen[1]!).toBeCloseTo(out);
+      expect(chosen[2]! - root[2]!).toBeCloseTo(2 * out);
+      expect(chosen[3]! - root[3]!).toBeCloseTo(2 * out);
+      const lay = layoutWindow(win);
+      const page = compose({ ...rest, elements }, lay, { overScene: true, deviceScale: win.deviceScale, nameOf, words });
+      const faces = page.items.filter(i => partOf(i)?.startsWith('card.frame.'));
+      const caps = page.items.filter(i => partOf(i)?.startsWith('badge.count'));
+      expect(faces.length).toBe(ride.before.length);
+      expect(caps.length).toBe(inputs.tools.order.length);
+      expect(Math.min(...caps.map(c => c.rect.y)) - Math.max(...faces.map(c => foot(c.rect))))
+        .toBeGreaterThanOrEqual(Math.max(1, lay.pxPerUnit) + rules.tolerance_px);
+    }
+  }
+  expect(growth).toBeGreaterThan(0);
+  const pulse = frames.find(f => f.parts.cards[0]!.pulse !== null)!;
+  const blocked = boundHandDescent(ride.hosts[2]!, ride.before, pulse, ref, 'finger', true);
+  expect(blocked).toMatchObject({ ok: false, reason: 'pulse' });
+  console.log('pulse maximum and tight host', growth, JSON.stringify(blocked));
+});
+
+it('declines stale and incoming hands and unmeasured tools rather than borrowing their space', () => {
+  const frame = chain.frames[0]!;
+  const stale = structuredClone(chain.before);
+  stale[0]!.held = !stale[0]!.held;
+  expect(boundHandDescent(chain.live, stale, frame, ref, 'finger')).toEqual({ ok: false, reason: 'before' });
+  const next = chain.frames.find(f => laysNew(f.parts))!;
+  expect(boundHandDescent(chain.live, chain.before, next, ref, 'finger')).toEqual({ ok: false, reason: 'frame' });
+  expect(boundHandDescent(null, chain.before, frame, ref, 'finger').ok).toBe(false);
+  expect(boundHandDescent(chain.live, chain.before, null, ref, 'finger').ok).toBe(false);
+  expect(boundHandDescent(chain.live, chain.before, frame, windowOf('wide'), 'finger').ok).toBe(false);
+  expect(boundHandDescent(large, chain.before, frame, ref, 'finger').ok).toBe(false);
+  for (const by of ['keys', 'pad'] as const) expect(boundHandDescent(chain.live, chain.before, frame, ref, by).ok).toBe(false);
+  const costs = structuredClone(chain.live);
+  costs.elements.find(el => el.kind === 'tool')!.children![2]!.box![1] = Number.NaN;
+  expect(boundHandDescent(costs, chain.before, frame, ref, 'finger').ok).toBe(false);
+});
+
+it('accounts for the real inset debit and rejects a narrow budget with no room to move', () => {
+  const win = windowAt(740, 320, ref.insets.bottom + inputs.lesson.extra_inset_pt);
+  const host = single.hosts[2]!;
+  const frame = single.frames[fall - 1]!;
+  expect(boundHandDescent(host, single.before, frame, win, 'finger')).toMatchObject({ ok: false, reason: 'targets' });
+  const paid = placed(host, win);
+  const result = boundHandDescent(paid, single.before, frame, win, 'finger');
+  expect(result).toMatchObject({ ok: false, reason: 'room' });
+  if (!result.ok && result.reason === 'room') expect(result.deficitPx).toBeGreaterThan(0);
+  console.log('narrow no-fit after margin', JSON.stringify(result));
 });
