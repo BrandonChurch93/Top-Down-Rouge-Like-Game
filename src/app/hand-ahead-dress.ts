@@ -19,7 +19,10 @@ import type { GivenFacts, LessonNow } from '../ui/binders/teach_captions';
 import { takesPress } from '../ui/compose';
 import type { RunUi } from '../ui/flow';
 import { RANK_WORDS } from '../ui/hand-moment';
+import handInputs from '../ui/lay-hand.inputs.json';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
+import type { RunUiFacts } from '../ui/run-moments';
+import { unitsPerPt } from '../ui/window-rule';
 import { aheadFile } from './hand-ahead';
 
 /** The screen whose files carry the lessons' plates (src/ui/binders/teach_captions.ts). */
@@ -62,6 +65,26 @@ function lessonPlates(due: LessonNow, lesson: LayoutFile): LayoutElement[] {
   return laid;
 }
 
+// As in level_up's bindToolKeys and roundTools: a missing row keeps the carried key, an empty row has
+// no cap. A one-line word's cache label needs the figure size, not the live cap's width or position.
+function dressToolCapsAhead(file: LayoutFile, ui: RunUiFacts): void {
+  if (file.shape !== 'computer') return;
+  const size = handInputs.tools.figure_pt * unitsPerPt(file.shape);
+  for (const row of handInputs.tools.order) {
+    const tool = file.elements.find((el) => el.kind === 'tool' && el.name === `tool ${row}`);
+    const cap = tool?.children?.find((kid) => kid.name.startsWith(`${tool.name} cap `));
+    if (!cap) continue;
+    const slots = ui.toolKeys?.[row];
+    if (slots !== undefined) {
+      const key = slots.find((slot) => slot !== null);
+      if (key === undefined) { cap.hidden = true; continue; }
+      cap.text = key;
+    }
+    cap.size = size;
+    cap.scales = false;
+  }
+}
+
 /**
  * The hand's file as it is laid ahead. `ui` is the app's word of the run at the making; `lessons` gives the
  * lessons' file of a moment for this window and Text size, or null where the page does not hold it (then no
@@ -73,6 +96,7 @@ function lessonPlates(due: LessonNow, lesson: LayoutFile): LayoutElement[] {
 export function handAheadFile(file: LayoutFile, ui: RunUi, lessons: (moment: string) => LayoutFile | null, charges: ToolCharges): LayoutFile {
   const ahead = ribbonTags(aheadFile(file, (el) => takesPress(el) || RANK_WORDS.test(el.name)));
   dressRoundToolCountsAhead(ahead, charges);
+  dressToolCapsAhead(ahead, ui);
   const due = lessonAhead(ui);
   const lesson = due === null ? null : lessons(due.moment);
   if (due === null || lesson === null) return ahead;
