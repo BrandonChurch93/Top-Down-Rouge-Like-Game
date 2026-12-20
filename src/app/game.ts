@@ -52,6 +52,7 @@ import styles from '../data/ui/styles.json';
 import { parsePaint } from '../ui/compose';
 import { BACK, createCore, releaseHand } from './core';
 import type { HandFrame } from './hand-submit';
+import { terrace, terraceTouch } from './hand-terrace';
 import { formsOf, waitAfter } from './forms';
 import type { Core } from './core';
 import { PAD_AXES, PAD_SOURCES, PadReader, padSource } from './inputs/gamepad';
@@ -357,6 +358,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // The screen as it was composed last; declared here, over the core, since the core asks a pressed control's role of it (roleOf below).
   let composed: Composed | null = null;
   let handFrame: HandFrame | null = null;
+  let tabletTouch: ReturnType<typeof terraceTouch> = null;
   const soundDoor = createSoundDoor({ makeContext: typeof AudioContext === 'undefined' ? null : () => new AudioContext(), setting: (name) => core.store.setting(name) });
   const soundSession = new HeardSession((moves) => { soundDoor.hear(moves); });
   const core = createCore({
@@ -1499,11 +1501,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       slide = null;
     }
     // The save's standing is part of the key: the controls the app refuses by it are drawn dead (core.shut).
-    const key = JSON.stringify([screen, plated, lay, pct, scrollAt, core.saveStands(), laid === file ? 0 : laid.elements]);
+    const keyOf = (host: LayoutFile) => JSON.stringify([screen, plated, lay, pct, scrollAt, core.saveStands(), host === file ? 0 : host.elements]);
+    const tablet = !driven && !plated && !fades && screen.id === HAND_SCREEN && lay.family === 'ipad'
+      && !formsOwed && !beneathUndrawn && fittedFor === lay && !owedBefore && table === null
+      ? terrace(laid, { core, room, state, facts, view: core.view(), flashing: core.flashing(), page: composed, frame: handFrame,
+        command: () => ({ lastDevice, fingerLast, touch: tabletTouch, rest, taps,
+          mixed: keysThere || padThere || mouse.at !== null || mouse.held || pick !== null || answer !== null
+            || drag !== null || slide !== null || stick.pointer !== null || dismissPointer !== null }) }, keyOf) : null;
+    if (tablet) laid = tablet.laid;
+    const key = tablet?.key ?? keyOf(laid);
     // Equal geometry does not identify a deal. A cached picture keeps only
     // its own bound references, never a new receipt from this binding.
-    const seal = !driven && !plated && !fades && screen.id === HAND_SCREEN
-      ? core.prepareHand(room.file, laid) : null;
+    const seal = tablet?.seal ?? (!driven && !plated && !fades && screen.id === HAND_SCREEN
+      ? core.prepareHand(room.file, laid) : null);
     if (key === composedKey && (seal ? handFrame?.current(room.file, composed) : handFrame === null)) return;
     // THE KIT IN TWO PARTS (`kitHolds`): the pictures this composing lacks are on their way; the picture before stays.
     if (lackingKey === key) { stale = true; return; }
@@ -2547,6 +2557,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // the keys or a controller steered from a finger's landing with nothing done by it. Where a finger turns
     // the device from the keys or a controller the mouse stays as it was behind them, steering nothing, until
     // it is pressed itself. A finger that lands while the mouse is the device takes nothing from it.
+    const priorFinger = lastDevice === 'pointer' && fingerLast;
     if (e.pointerType === 'mouse') fingerLed = false;
     else if (lastDevice !== 'pointer') fingerLed = true;
     lastDevice = 'pointer';
@@ -2557,6 +2568,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (core.window().touch) core.setRideDevice('touch');
     const p = toCanvas(e);
     const byMouse = e.pointerType === 'mouse';
+    if (!driven) tabletTouch = stale || rest !== null || (!priorFinger && core.state()?.run.overlay?.kind === 'hand')
+      ? null : terraceTouch(core, e, composed, handFrame, p);
     fingerLast = !byMouse;
     if (byMouse) pointMouse(p, e);
     // A press of the mouse that steers is the ride's device from the press on (the press of Ride itself, on the route by the mouse alone).
