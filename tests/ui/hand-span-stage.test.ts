@@ -4,6 +4,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { beforeAll, expect, it } from 'vitest';
 import { handLimit, makeCore, stepTo, toHand } from '../app/helpers';
 import { oweHand } from '../app/next-hand';
+import { ownButtons, padCap, padPlace, promptsFamily } from '../../src/app/inputs/gamepad';
+import { capCode, ownKeys } from '../../src/app/inputs/keyboard';
 import type { State } from '../../src/sim/contract/types';
 import { handLessonsAfter } from '../../src/ui/binders/first-hand-lesson';
 import { CARD_TOOLS, FIRST_CARD } from '../../src/ui/binders/teach_captions';
@@ -11,6 +13,7 @@ import { bindGeneratedCredit, type CreditStamp } from '../../src/ui/binders/g2/h
 import { bindGeneratedHud } from '../../src/ui/binders/g2/hand-hud';
 import { bindGeneratedLesson } from '../../src/ui/binders/g2/hand-lesson';
 import { bindQuotedTools, type HandToolInput } from '../../src/ui/binders/g2/hand-quote';
+import { bindHandSpan } from '../../src/ui/binders/g2/hand-span';
 import { bindGeneratedTitle } from '../../src/ui/binders/g2/hand-title';
 import { compose } from '../../src/ui/compose';
 import ink from '../../src/ui/face-ink.json';
@@ -62,8 +65,8 @@ function stampOf(state: State, ui: RunUiFacts, source: File, window: WindowLayou
 }
 
 function place(es: E[], file: File, state: State, ui: RunUiFacts, stamp: CreditStamp, lay: WindowLayout,
-  _input: HandToolInput): ReturnType<typeof bindGeneratedCredit> | null {
-  return bindGeneratedCredit(es, file, state, ui, stamp, lay);
+  input: HandToolInput): ReturnType<typeof bindGeneratedCredit> | null {
+  return bindHandSpan(es, file, state, ui, stamp, lay, input);
 }
 
 function draw(c: Core, ui: RunUiFacts, lesson: boolean) {
@@ -197,4 +200,89 @@ it('leaves the wrong generated moment untouched on an actual standard hand', () 
   const result = place(es, file, state, ui, stampOf(state, ui, file, c.layout()), c.layout(), finger);
   expect(result?.refs.map(e => e.text_key) ?? []).toEqual([]);
   expect(es).toEqual(file.elements);
+});
+
+it('refuses a stale epoch or a prebound or reordered card without touching its children', () => {
+  const c = open(), file = sample(c.screen().moment), state = c.state()!, ui = c.ui(), lay = c.layout();
+  const stamp = stampOf(state, ui, file, lay), original = structuredClone(file);
+  const es = structuredClone(file.elements);
+  for (const stale of [{ ...stamp, cards: stamp.cards.slice().reverse() }, { ...stamp, window: { ...lay } },
+    { ...stamp, source: original }, { ...stamp, op: stamp.op + 1 }]) {
+    expect(place(es, file, state, ui, stale, lay, finger)).toBeNull();
+    expect(es).toEqual(original.elements);
+  }
+  expect(place(file.elements, file, state, ui, stamp, lay, finger)).toBeNull();
+  rows(es)[0]!.children!.reverse();
+  const changed = structuredClone(es);
+  expect(place(es, file, state, ui, stamp, lay, finger)).toBeNull();
+  expect(es).toEqual(changed);
+  const prior = structuredClone(file.elements);
+  expect(bindGeneratedLesson(prior, file, state, ui)).toHaveLength(1);
+  const copy = structuredClone(prior);
+  expect(place(prior, file, state, ui, stamp, lay, finger)).toBeNull();
+  expect(prior).toEqual(copy);
+  expect(file).toEqual(original);
+  const ambiguous = structuredClone(file);
+  ambiguous.lessonLane!.variants.reverse();
+  expect(place(es, ambiguous, state, ui, stampOf(state, ui, ambiguous, lay), lay, finger)).toBeNull();
+  const untouched = structuredClone(file.elements);
+  expect(place(untouched, ambiguous, state, ui, stampOf(state, ui, ambiguous, lay), lay, finger)).toBeNull();
+  expect(bindHandSpan(untouched, null, state, ui, stamp, lay, finger)).toBeNull();
+  expect(untouched).toEqual(file.elements);
+});
+
+it('keeps a full deferred plate due when the reference bay cannot hold it', () => {
+  const c = open(), first = draw(c, c.ui(), true);
+  const held = handLessonsAfter(null, c.state()!, first.keys);
+  expect(c.act('card:0')).toBe('input');
+  oweHand(c);
+  stepTo(c, 'level_up');
+  const state = c.state()!, h = state.run.overlay;
+  if (h?.kind !== 'hand') throw new Error('No second deal');
+  for (let i = 0; i < handLimit() && state.run.gateTick < h.inputFrom; i++) c.step();
+  expect(state.run.gateTick).toBeGreaterThanOrEqual(h.inputFrom);
+  const closed = handLessonsAfter(held.now, state, []);
+  expect(closed.over).toEqual([FIRST_CARD]);
+  const ui = { ...c.ui(), lessonsSeen: [...new Set([...(c.ui().lessonsSeen ?? []), ...closed.over])] };
+  const file = sample(c.screen().moment), lay = c.layout(), es = structuredClone(file.elements);
+  const due = bindGeneratedLesson(structuredClone(es), file, state, ui);
+  expect(due.map(e => e.text_key)).toEqual([CARD_TOOLS]);
+  const edge = (lay.safe.x + lay.safe.width) / lay.pxPerUnit;
+  const room = edge - right(named(es, 'head pill').box!) - inputs.rule.rows_clear_pt;
+  expect(due[0]!.box![2]! - room).toBeCloseTo(121.5, 6);
+  expect(place(es, file, state, ui, stampOf(state, ui, file, lay), lay, finger)).toBeNull();
+  expect(es).toEqual(file.elements);
+  expect(handLessonsAfter(closed.now, state, []).over).toEqual([]);
+});
+
+it('rejects unwitnessed touch and nonfinger legends including the wide keyboard remap', () => {
+  const c = open(), file = sample(c.screen().moment), state = c.state()!, lay = c.layout();
+  const keyboard = { ...c.bindings().keyboard, reroll: ['PageDown'] };
+  const inputsByDevice: (HandToolInput | null)[] = [null, { lastDevice: 'pointer', fingerLast: false },
+    { lastDevice: 'keys', bindings: { ...c.bindings(), keyboard }, capCode, ownKeys },
+    { lastDevice: 'pad', bindings: c.bindings(), ownButtons, padPlace, padCap, promptsFamily }];
+  expect(capCode(keyboard.reroll[0]!)).toBe('PageDown');
+  for (const input of inputsByDevice) {
+    const ui = input?.lastDevice === 'keys' ? { ...c.ui(), toolKeys: keyboard } : c.ui();
+    const es = structuredClone(file.elements);
+    expect(bindHandSpan(es, file, state, ui, stampOf(state, ui, file, lay), lay, input)).toBeNull();
+    expect(es).toEqual(file.elements);
+  }
+});
+
+it('withholds placement on focus or interruption and rejects a receipt after changing mode', () => {
+  const c = open(), file = sample(c.screen().moment), state = c.state()!, lay = c.layout(), ui = c.ui();
+  const stamp = stampOf(state, ui, file, lay);
+  for (const off of [{ ...ui, controllerLost: true }, { ...ui, handFocus: { card: 0 } },
+    { ...ui, handDetail: { tool: 'skip' } }, { ...ui, lesson: undefined }]) {
+    const es = structuredClone(file.elements);
+    expect(place(es, file, state, off, stamp, lay, finger)).toBeNull();
+    expect(es).toEqual(file.elements);
+  }
+  const d = draw(c, ui, true);
+  expect(d.keys).toEqual([FIRST_CARD]);
+  const submit = d.trial!.seal(d.on, d.page);
+  expect(c.act('run.card.tool_hold')).toBe('screen');
+  expect(submit({ current: stampOf(state, c.ui(), file, lay), submitted: d.page, normal: true,
+    persistent: true, visible: true, stale: false, pause: false, controllerLost: false, fade: false })).toEqual([]);
 });
