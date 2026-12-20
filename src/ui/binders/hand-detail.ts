@@ -20,7 +20,7 @@ import type { BindContext, Binder } from '../bind';
 import { bodyLines, partnerLine } from '../card-lines';
 import type { Line } from '../card-lines';
 import type { LayoutElement } from '../layouts';
-import { LINE_HEIGHT, needOf } from '../own-words';
+import { LINE_HEIGHT, needOf, widestPiece, wordWidth } from '../own-words';
 import { inkAir, kitInset } from '../sheet-inset';
 import { hasWords } from '../words';
 
@@ -382,13 +382,54 @@ function cardSheet(elements: LayoutElement[], card: LayoutElement, c: HandCard, 
   return sheet;
 }
 
+// In the larger round hands the old winner can cross whole rows without cutting their edges.
+// Only when neither old rest is clear: one named, read-only caption in the remaining air.
+// Keep the full wording and the card's padding. On tablet the name shares the last line with
+// the reason; on computer they form one column next to the explanation.
+function namedCaption(name: string, file: BindContext['file'], room: Box, tablet: boolean, button: number, pad: number,
+  help: LayoutElement, label: LayoutElement, reason?: LayoutElement): LayoutElement | null {
+  const width = room[W];
+  const inner = width - HALVES * pad;
+  const gap = pad / HALVES;
+  const side = reason ? Math.ceil(wordWidth(reason, file) ?? Infinity) + 1 : HALVES * button;
+  const labelWidth = tablet ? (reason ? inner - side - gap : inner) : side;
+  const helpWidth = tablet ? inner : inner - side - gap;
+  const measure = (el: LayoutElement, w: number, limit: number): number | null => {
+    if (w <= 0 || (widestPiece(el, file) ?? Infinity) > w) return null;
+    el.box = [0, 0, w, 0];
+    const need = needOf(el, file);
+    if (!need || need.lines > limit) return null;
+    el.align = 'center';
+    el.lines = need.lines;
+    el.box[H] = need.height;
+    return need.height;
+  };
+  const body = measure(help, helpWidth, tablet ? 3 : CAPTION.lines);
+  const head = measure(label, labelWidth, 1);
+  const why = reason ? measure(reason, side, 1) : 0;
+  if (body === null || head === null || why === null) return null;
+  const column = head + (reason && !tablet ? gap + why : 0);
+  const height = HALVES * pad + (tablet ? body + gap + head : Math.max(body, column));
+  if (height > room[H]) return null;
+  const spare = room[H] - height;
+  const box: Box = [room[X], room[Y] + (tablet ? spare : spare / HALVES), width, height];
+  const columnX = width - pad - side;
+  const labelY = tablet ? pad + body + gap : (height - column) / HALVES;
+  help.box = [pad, tablet ? pad : (height - body) / HALVES, helpWidth, body];
+  label.box = [tablet ? pad : columnX, labelY, labelWidth, head];
+  if (reason) reason.box = [columnX, tablet ? labelY : labelY + head + gap, side, why];
+  return { name, box, part: CAPTION.part, role: READ,
+    children: reason ? [help, reason, label] : [help, label] };
+}
+
 /**
  * Dec 20, 2:35 MT (604). The sides of a plate can split two cards' words even when neither horizontal
  * edge cuts a line. Keep D6–11 unless EVERY allowed rest above would cover card words. Only a complete
  * bound round row can use its side air. Test the whole group (including the count, payout and key caps)
  * and the whole plate; the card and the button under the finger never give up any room.
  */
-function besideRow(elements: LayoutElement[], file: BindContext['file'], tool: LayoutElement, x: number, wide: number, tall: number, above: ReturnType<typeof restOver>): Box | null {
+function besideRow(elements: LayoutElement[], file: BindContext['file'], tool: LayoutElement, x: number, wide: number, tall: number, above: ReturnType<typeof restOver>,
+  fallback?: (room: Box, tablet: boolean) => LayoutElement | null): Box | LayoutElement | null {
   if ((file.shape !== 'ipad' && file.shape !== 'computer') || !above.places.length) return null;
   const visible = (el: LayoutElement): boolean => shown(el) && el.opacity !== 0;
   const group = elements.filter((el) => isTool(el) && visible(el)).sort((a, b) => a.box![X]! - b.box![X]!);
@@ -411,15 +452,52 @@ function besideRow(elements: LayoutElement[], file: BindContext['file'], tool: L
   // bottom is stricter than either bottom inset. Count the page itself, not a picture bleeding beyond it.
   const page = elements[dim]!.box as Box;
   const own = spanOf(tool);
-  if (!holds(page, side) || top + tall >= page[Y] + page[H] - gap || top >= own.foot || top + tall <= own.top
-    || left < Math.min(...cards.map((el) => spanOf(el).left)) || left + wide > Math.max(...cards.map((el) => spanOf(el).right))) return null;
   const hits = (b: Span): boolean => b.left < left + wide && left < b.right && b.top < top + tall && top < b.foot;
-  if (elements.some((el, i) => (i > dim || (i < dim && el.role !== undefined)) && visible(el) && pieces(el).some(hits))) return null;
-  // Read only visible rows of letters here, not the paper or a small picture. A clean alternative at the
-  // original x vetoes the exception even if a different rest won the old tie-break.
-  const facts = elements.filter((el) => (isCard(el) || el.name === PANE) && visible(el))
-    .flatMap((el) => rowsIn(el, 0, 0, file)).filter((b) => b.left < x + wide - HAIR && x < b.right - HAIR);
-  return above.places.every(({ t, f }) => facts.some((b) => b.top < f - HAIR && t < b.foot - HAIR)) ? side : null;
+  const occupied = () => elements.flatMap((el, i) =>
+    (i > dim || (i < dim && el.role !== undefined)) && visible(el) ? pieces(el) : []);
+  const fits = holds(page, side) && top + tall < page[Y] + page[H] - gap && top < own.foot && top + tall > own.top
+    && left >= Math.min(...cards.map((el) => spanOf(el).left)) && left + wide <= Math.max(...cards.map((el) => spanOf(el).right));
+  if (!fits && !fallback) return null;
+  // Any original above rest clear of card words still vetoes a move.
+  const choices = elements.filter((el) => (isCard(el) || el.name === PANE) && visible(el));
+  const facts = choices.flatMap((el) => rowsIn(el, 0, 0, file)).filter((b) => b.left < x + wide - HAIR && x < b.right - HAIR);
+  if (above.places.some(({ t, f }) => !facts.some((b) => b.top < f - HAIR && t < b.foot - HAIR))) return null;
+  const all = occupied();
+  if (fits && !all.some(hits)) return side;
+  if (!fallback) return null;
+
+  const faces = choices.flatMap((el) => pieces(el));
+  if (!faces.some((b) => b.left < x + wide && b.right > x && b.top < above.y + above.tall && b.foot > above.y)) return null;
+  const tablet = file.shape === 'ipad';
+  // Two points from the content (the computer file is in pixels). Keep half a button
+  // clear around the selected target, including when a neighbouring badge pokes out.
+  const air = tablet ? 2 : 2.8;
+  const half = tool.box![W]! / HALVES;
+  let l = page[X] + air, r = page[X] + page[W] - air;
+  let t = bottom + air, f = page[Y] + page[H] - air;
+  if (tablet) {
+    const pause = elements.find((el) => el.role === 'pause' && visible(el));
+    if (!pause) return null;
+    // Pause is pinned to the safe right edge. Stay below it and above the highest
+    // ribbon; the lesson and the whole title (including its counter) keep their room.
+    const pin = spanOf(pause);
+    t = pin.foot + air;
+    f = Math.min(...faces.map((b) => b.top)) - air;
+    r = pin.right - air;
+    l = page[X] + page[W] / HALVES;
+    for (const b of all) if (b.top < f + air && b.foot > t - air) l = Math.max(l, b.right + air);
+  } else if (at < group.length / HALVES) {
+    r = Math.min(own.left - half, ...row.map((b) => b.left - air));
+  } else {
+    l = Math.max(own.right + half, ...row.map((b) => b.right + air));
+  }
+  if (l >= r || t >= f) return null;
+  const sheet = fallback([l, t, r - l, f - t], tablet);
+  if (!sheet) return null;
+  const panel = spanOf(sheet);
+  const near = (b: Span, space: number) => panel.left < b.right + space - HAIR && panel.right > b.left - space + HAIR
+    && panel.top < b.foot + space - HAIR && panel.foot > b.top - space + HAIR;
+  return near(own, half) || all.some((b) => near(b, air)) ? null : sheet;
 }
 
 /** The plate over a tool: what the tool does and, where the rules' door tells a reason, why it stands dim. */
@@ -460,7 +538,15 @@ function toolPlate(elements: LayoutElement[], tool: LayoutElement, file: BindCon
   const about = thingsUnderPlate(elements, tool, page, file).filter((t) => t.left < x + wide - HAIR && x < t.right - HAIR);
   const first = lines.flat()[0]!;
   const above = restOver(tool.box[Y]! - p.pad / HALVES, laid.height, first.box![H]! / (first.lines ?? 1), laid.height - p.pad * HALVES, p.pad, page, about);
-  const box: Box = besideRow(elements, file, tool, x, wide, Math.max(laid.height, above.tall), above) ?? [x, above.y, wide, above.tall];
+  const label = 'menu.remap.' + word;
+  const large = file.text_scale === 1.25 || file.text_scale === 1.5;
+  const named = large && (why === 'ready' || why === 'used') && hasWords(label) && (!reason || hasWords(reason))
+    ? (room: Box, tablet: boolean) => namedCaption(name, file, room, tablet, tool.box![W]!, p.pad,
+      line('help', helpOf(word)), line('name', label), reason ? line('reason', reason) : undefined)
+    : undefined;
+  const rest = besideRow(elements, file, tool, x, wide, Math.max(laid.height, above.tall), above, named);
+  if (rest && !Array.isArray(rest)) return rest;
+  const box: Box = rest ?? [x, above.y, wide, above.tall];
   for (const el of lines.flat()) el.box![Y] = el.box![Y]! + (box[H] - laid.height) / HALVES;
   return { name, box, part: CAPTION.part, role: READ, children: lines.flat() };
 }
