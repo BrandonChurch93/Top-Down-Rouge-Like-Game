@@ -20,7 +20,8 @@ import type { HandDetail } from '../../../src/ui/binders/hand-detail';
 import { bind } from '../../../src/ui/binders/level_up';
 import { LINES } from '../../../src/ui/binders/stable';
 import type { LayoutElement } from '../../../src/ui/layouts';
-import { LINE_HEIGHT, needOf, widths } from '../../../src/ui/own-words';
+import { sizeAt } from '../../../src/ui/text-size';
+import { lineMeasure, LINE_HEIGHT, needOf, widths } from '../../../src/ui/own-words';
 import { inkAir, kitInset } from '../../../src/ui/sheet-inset';
 import { designBox } from '../../../src/ui/window-rule';
 import { nameOf, words } from '../../../src/ui/words';
@@ -181,8 +182,104 @@ function expectedPlate(h: Laid, tool: LayoutElement, word: ToolWord) {
   return clear ? { ...base, where: left ? 'left' : 'right', box: { x: side, y, width: w, height } } : { ...base, where: 'no room', box: above };
 }
 
-function exactPlate(h: Laid, tool: LayoutElement, word: ToolWord, sheet: LayoutElement) {
+// A second, independent contract for the large-type NO ROOM baseline. Work from the untouched
+// bound hand, never the caption (or its name). The outer right edge on tablet is Pause's safe pin.
+function namedRoom(h: Laid, tool: LayoutElement, word: ToolWord, plan: ReturnType<typeof expectedPlate>) {
+  if (plan.where !== 'no room' || h.of.size === '' || (word !== 'ready' && word !== 'used')) return null;
+  const tablet = h.of.family === 'ipad';
+  const safe = designBox(h.of.file.shape);
+  const gutter = tablet ? 2 : 2.8; // two points
+  const page = h.elements.findIndex((el) => el.name === PAGE);
+  const parts: { root: LayoutElement; span: Span }[] = [];
+  function add(root: LayoutElement, el: LayoutElement, x: number, y: number) {
+    if (el.hidden || el.opacity === NONE || !el.box) return;
+    const span = spanOf(el, x, y);
+    parts.push({ root, span });
+    for (const kid of kids(el)) add(root, kid, span.x, span.top);
+  }
+  h.elements.forEach((el, i) => { if (i > page || (i < page && el.role !== undefined)) add(el, el, NONE, NONE); });
+  const cards = parts.filter(({ root }) => isCard(root) || root.name === PANE).map(({ span }) => span);
+  const tools = parts.filter(({ root }) => isTool(root)).map(({ span }) => span);
+  const meets = (b: Placement, s: Span, space: number) => b.x < s.right + space - DUST && b.x + b.width > s.x - space + DUST
+    && b.y < s.foot + space - DUST && b.y + b.height > s.top - space + DUST;
+  if (!cards.some((s) => meets(plan.box, s, NONE))) return null;
+  const t = rect(tool);
+  const half = t.width / 2;
+  const west = t.x + half < safe.x + safe.width / 2;
+  let left = safe.x + gutter, right = safe.x + safe.width - gutter;
+  let top = Math.max(...cards.map((s) => s.foot)) + gutter;
+  let bottom = safe.y + safe.height - gutter;
+  if (tablet) {
+    const pause = parts.find(({ root }) => root.role === 'pause')!.span;
+    top = pause.foot + gutter;
+    bottom = Math.min(...cards.map((s) => s.top)) - gutter;
+    left = Math.max(safe.x + safe.width / 2, ...parts.filter(({ span }) => span.foot + gutter > top && span.top - gutter < bottom).map(({ span }) => span.right + gutter));
+  } else if (west) right = Math.min(t.x - half, ...tools.map((s) => s.x - gutter));
+  else left = Math.max(t.x + t.width + half, ...tools.map((s) => s.right + gutter));
+  const pad = plan.pad, gap = pad / 2, width = right - left, inner = width - 2 * pad;
+  if (inner <= gap || bottom <= top) return null;
+  const name = 'menu.remap.' + toolOf(tool);
+  const keys = [...plan.keys, name];
+  const measure = (key: string, w: number) => needOf({ name: key, size: plan.sample.size!, scales: plan.sample.scales!, style: 'small', box: [NONE, NONE, w, NONE] }, h.of.file, words(key))!;
+  const reason = plan.keys[ONE];
+  const side = reason ? Math.ceil(lineMeasure('small')!(words(reason), sizeAt(plan.sample, h.of.file))) + ONE : t.width * 2;
+  const helpW = tablet ? inner : inner - side - gap;
+  const nameW = tablet ? (reason ? inner - side - gap : inner) : side;
+  if (Math.min(helpW, nameW) <= NONE) return null;
+  const help = measure(keys[NONE]!, helpW), label = measure(name, nameW);
+  const why = reason ? measure(reason, side) : null;
+  const column = label.height + (why && !tablet ? gap + why.height : NONE);
+  const high = tablet ? help.height + gap + column : Math.max(help.height, column);
+  const height = high + 2 * pad;
+  if (height > bottom - top || help.lines > (tablet ? 3 : 2) || label.lines !== ONE || (why && why.lines !== ONE)) return null;
+  const box = { x: left, y: tablet ? bottom - height : (top + bottom - height) / 2, width, height };
+  if (parts.some(({ span }) => meets(box, span, gutter)) || meets(box, spanOf(tool), half)) return null;
+  const lineY = tablet ? pad + help.height + gap : (height - column) / 2;
+  const boxes = [
+    [pad, tablet ? pad : (height - help.height) / 2, helpW, help.height],
+    ...(why ? [[width - pad - side, tablet ? lineY : lineY + label.height + gap, side, why.height]] : []),
+    [tablet ? pad : width - pad - side, lineY, nameW, label.height],
+  ];
+  return { keys, name, box, boxes, safe };
+}
+
+function checkNamed(h: Laid, sheet: LayoutElement, plan: ReturnType<typeof expectedPlate>, due: NonNullable<ReturnType<typeof namedRoom>>, missing: string[]) {
+  const at = h.at + ' ' + due.name + ' ' + plan.keys.join('/');
+  const text = shownKids(sheet);
+  if (!text.some((el) => el.text_key === due.name)) {
+    missing.push('missing named identity ' + at);
+    return;
+  }
+  const { box, safe } = due;
+  expect([sheet.part, sheet.role, sheet.control, sheet.hidden === true, sheet.opacity === NONE], at).toEqual(['tooltip', 'read', undefined, false, false]);
+  expect(within(sheet, [safe.x, safe.y, safe.width, safe.height]), at).toBe(true);
+  const same = (el: LayoutElement, target: number[]) => expect(el.box!.every((n, i) => Math.abs(n - target[i]!) < DUST), at + ' ' + el.box + ' vs ' + target).toBe(true);
+  same(sheet, [box.x, box.y, box.width, box.height]);
+  expect(kids(sheet).length, at).toBe(due.keys.length);
+  expect(text.map((el) => el.text_key), at).toEqual(due.keys);
+  for (const [i, line] of text.entries()) {
+    same(line, due.boxes[i]!);
+    const need = needOf(line, h.of.file)!;
+    expect([line.style, line.size, line.scales, line.align, line.lines, said(line), line.opacity === NONE, line.control, line.role, kids(line).length], at)
+      .toEqual(['small', plan.sample.size, plan.sample.scales, 'center', need.lines, words(due.keys[i]!), false, undefined, undefined, NONE]);
+    expect(within(line, [NONE, NONE, box.width, box.height]), at).toBe(true);
+    expect(rect(line).height + DUST, at).toBeGreaterThanOrEqual(need.height);
+    for (const part of said(line).split(' ')) expect(lineMeasure(line.style)!(part, sizeAt(line, h.of.file)), at).toBeLessThanOrEqual(rect(line).width + DUST);
+    const a = spanOf(line);
+    for (const prior of text.slice(NONE, i)) {
+      const b = spanOf(prior);
+      expect(a.right <= b.x || b.right <= a.x || a.foot <= b.top || b.foot <= a.top, at).toBe(true);
+    }
+  }
+}
+
+function exactPlate(h: Laid, tool: LayoutElement, word: ToolWord, sheet: LayoutElement, missing: string[]) {
   const plan = expectedPlate(h, tool, word);
+  const named = namedRoom(h, tool, word, plan);
+  if (named) {
+    checkNamed(h, sheet, plan, named, missing);
+    return { ...plan, named };
+  }
   const at = [h.at, tool.name, word, plan.where].join(' ');
   const { x, y, width, height }: Placement = plan.box;
   const same = (el: LayoutElement, box: number[]) => expect(el.box!.map((v, i) => Math.abs(v - box[i]!) < DUST), at + ': got ' + el.box + ', expected ' + box).toEqual(box.map(() => true));
@@ -202,7 +299,7 @@ function exactPlate(h: Laid, tool: LayoutElement, word: ToolWord, sheet: LayoutE
     expect(within(sheet, [safe.x, safe.y, safe.width, safe.height]), at).toBe(true);
     expect([y < rect(tool).y + rect(tool).height, y + height > rect(tool).y, height >= plan.full], at).toEqual([true, true, true]);
   }
-  return plan;
+  return { ...plan, named };
 }
 
 describe('the detail on demand of the hand: the sheet over a card or a tool, from the fact ui.handDetail', () => {
@@ -372,6 +469,7 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
 
   it('A TOOL: one plate more, drawn last, over the top edge of its tool and on the page; it says what the tool does and, for every word the rules\' door can tell of it, the plan\'s line of that reason and no other', () => {
     const counts = new Map<string, number>();
+    const missing: string[] = [];
     for (const h of hands) {
       for (const tool of h.tools) {
         const name = toolOf(tool);
@@ -386,10 +484,10 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
             const at = `${h.at} ${tool.name} ${word} ${off ? 'off' : 'on'}`;
             expect([at, sheet !== null && all[all.length - ONE] === sheet, all.slice(NONE, -ONE)]).toEqual([at, true, dimmed.elements]);
             // Old rests keep the old rule; only the independent proof can call for a side.
-            const plan = exactPlate(h, tool, word, sheet!);
+            const plan = exactPlate(h, tool, word, sheet!, missing);
             counts.set(plan.where, (counts.get(plan.where) ?? NONE) + ONE);
             const [b, t] = [sheet!.box!, tool.box!];
-            if (plan.where !== 'left' && plan.where !== 'right') expect([at, b[Y]! + b[H]! <= t[Y]! + DUST, b[X]! < t[X]! + t[W]! && t[X]! < b[X]! + b[W]!, within(sheet!, h.page)]).toEqual([at, true, true, true]);
+            if (!plan.named && plan.where !== 'left' && plan.where !== 'right') expect([at, b[Y]! + b[H]! <= t[Y]! + DUST, b[X]! < t[X]! + t[W]! && t[X]! < b[X]! + b[W]!, within(sheet!, h.page)]).toEqual([at, true, true, true]);
             const told = [said(sheet!), ...saidIn(sheet!)].filter((line) => line !== '');
             const owed = REASON[word](name);
             expect([at, told.includes(words(helpOf(tool))), DIM_LINES.filter((key) => told.includes(words(key)))]).toEqual([at, true, owed === null ? [] : [owed]]);
@@ -397,13 +495,14 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
             const lines = kids(sheet!).filter((el) => el.hidden !== true);
             expect([at, lines.filter((el) => !within(el, [NONE, NONE, b[W]!, b[H]!])).map((el) => el.name)]).toEqual([at, []]);
             const texts = lines.filter((el) => said(el) !== '').sort((p, q) => p.box![Y]! - q.box![Y]!);
-            expect([at, texts.filter((el, n) => n > NONE && el.box![Y]! < texts[n - ONE]!.box![Y]! + texts[n - ONE]!.box![H]! - DUST).map((el) => el.name)]).toEqual([at, []]);
+            if (!plan.named) expect([at, texts.filter((el, n) => n > NONE && el.box![Y]! < texts[n - ONE]!.box![Y]! + texts[n - ONE]!.box![H]! - DUST).map((el) => el.name)]).toEqual([at, []]);
           }
         }
       }
     }
     expect([...counts.values()].reduce((a, n) => a + n, NONE)).toBe(hands.length * TOOLS.length * TOLD.length * 2);
     console.info('[hand-detail] whole door matrix ' + JSON.stringify(Object.fromEntries(counts)));
+    expect(missing).toEqual([]);
   }, G2_READS_FILES_MS);
 
   it('A TOOL, BY THE RULES\' OWN DOOR: with no door handed in the plate says what toolTold says of this hand: as it stands, with every charge spent, with fallbacks alone, with a reserve going out', () => {
@@ -439,6 +538,7 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
     // The lead's ruling of Dec 6, 2026, 2:16 PM MT on the fault "the tool's caption lies over the last line of
     // the card above it": "it rests as the sheet does, its top on a border of a line of the card above; red first".
     const faults: string[] = [];
+    const missing: string[] = [];
     let moved = NONE;
     let stood = NONE;
     let clear = NONE;
@@ -456,11 +556,11 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
           if (off) mine.off = true; else delete mine.off;
           const { sheet } = sheetOf(dimmed, { tool: tool.name });
           const at = `${h.at} ${tool.name} ${off ? 'off' : 'on'}`;
-          const plan = exactPlate(h, tool, door[toolOf(tool)], sheet!);
+          const plan = exactPlate(h, tool, door[toolOf(tool)], sheet!, missing);
           // Score the old winner at its original x even on a superseded rest. Only real above placements
           // count toward the original coverage thresholds below.
           const side = plan.where === 'left' || plan.where === 'right';
-          const old = side ? plan.above : rect(sheet!);
+          const old = side || plan.named ? plan.above : rect(sheet!);
           const [left, right, top, foot] = [old.x, old.x + old.width, old.y, old.y + old.height];
           const under = things.filter((t) => t.x < right - DUST && left < t.right - DUST);
           const cuts = (edge: number): string[] => under.filter((t) => t.top + DUST < edge && edge < t.foot - DUST).map((t) => t.name);
@@ -470,9 +570,9 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
           if (Math.abs(first - (sheet!.box![H]! - last)) > DUST) faults.push(`${at}: the air over its words is ${first}, under them ${sheet!.box![H]! - last}`);
           // As tall as its lines with the air of its sides about them, it was laid with its foot half that
           // air over its tool: from `laidTop` to `laidFoot`. A line of its own words is `line` high.
-          const air = Math.min(...lines.map((el) => el.box![X]!));
-          const need = last - first + air * (ONE + ONE);
-          const line = lines[NONE]!.box![H]! / (lines[NONE]!.lines ?? ONE);
+          const air = plan.named ? plan.pad : Math.min(...lines.map((el) => el.box![X]!));
+          const need = plan.named ? plan.full : last - first + air * (ONE + ONE);
+          const line = plan.named ? plan.lines[NONE]!.height / plan.lines[NONE]!.lines : lines[NONE]!.box![H]! / (lines[NONE]!.lines ?? ONE);
           const laidFoot = tool.box![Y]! - air / (ONE + ONE);
           const laidTop = laidFoot - need;
           // Every place it may take: its foot up to a line over where it was laid; its top up to the height of
@@ -480,7 +580,7 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
           // tighter about its words); each where it was laid or on a border of a thing under it; on the page.
           const edges = [h.page[Y]!, ...under.flatMap((t) => [t.top, t.foot])];
           const places = [laidFoot, ...edges].filter((f) => f <= laidFoot + DUST && f >= laidFoot - line - DUST)
-            .flatMap((f) => [f - need, ...edges].filter((t) => t <= f - need + air / (ONE + ONE) + DUST && t >= f - need - (last - first) - DUST && t >= h.page[Y]! - DUST).map((t): [number, number] => [t, f]));
+            .flatMap((f) => [f - need, ...edges].filter((t) => t <= f - need + air / (ONE + ONE) + DUST && t >= f - need - (plan.named ? plan.full - 2 * air : last - first) - DUST && t >= h.page[Y]! - DUST).map((t): [number, number] => [t, f]));
           const cutBy = (t: number, f: number): number => cuts(t).length + cuts(f).length;
           const mine2 = cutBy(top, foot);
           if (!places.some(([t, f]) => Math.abs(t - top) < DUST && Math.abs(f - foot) < DUST)) { faults.push(`${at}: it stands from ${top} to ${foot}, which is none of its places (laid from ${laidTop} to ${laidFoot}, a line is ${line}, its words ${last - first})`); continue; }
@@ -504,6 +604,7 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
     expect(stood + moved + beside).toBe(hands.length * TOOLS.length * 2);
     console.info('[hand-detail] original above ' + JSON.stringify({ stood, moved, clear, cutting, beside }));
     expect([stood > NONE, moved > NONE, clear > cutting]).toEqual([true, true, true]);
+    expect(missing).toEqual([]);
   }, G2_READS_FILES_MS);
 
   it('reads the rules by their own door and the plan by its lines: no rule is worked out in the drawing', () => {
@@ -555,6 +656,8 @@ it('604: a tool caption leaves the visible card facts whole where its full plate
   };
   const diagnostics: string[] = [];
   const cuts: string[] = [];
+  const identities: string[] = [];
+  const namedCases: string[] = [];
   const witnesses: string[] = [];
   const files = carried(HAND).filter((of) => of.moment === MOMENT);
   for (const family of FAMILIES) expect(files.filter((of) => of.family === family).map((of) => of.size).sort()).toEqual(['', '_t125', '_t150']);
@@ -626,7 +729,15 @@ it('604: a tool caption leaves the visible card facts whole where its full plate
         expect(held.slice(NONE, -ONE)).toEqual(rest);
         expect(within(plate, page.box!)).toBe(true);
         const reason = REASON[door[key]](key);
-        expect(saidIn(plate)).toEqual([words(helpOf(tool)), ...(reason === null ? [] : [words(reason)])]);
+        const fixture = { at: of.name, of, elements: rest, cards, tools, page: page.box! };
+        const base = expectedPlate(fixture, tool, door[key]);
+        const named = namedRoom(fixture, tool, door[key], base);
+        if (named) {
+          namedCases.push(of.family);
+          checkNamed(fixture, plate, base, named, identities);
+        }
+        const original = named ? { ...plate, children: kids(plate).filter((el) => el.text_key !== named.name) } : plate;
+        expect(saidIn(original)).toEqual([words(helpOf(tool)), ...(reason === null ? [] : [words(reason)])]);
         const b = rect(plate);
         if (picture) {
           const fixed = all.filter(({ root }) => isTool(root) || root.role === 'pause' || root.part === 'plate.lesson'
@@ -641,6 +752,83 @@ it('604: a tool caption leaves the visible card facts whole where its full plate
         const free = sides.filter((r) => r.x >= Math.max(screen.x, Math.min(...cards.map((c) => rect(c).x)))
           && right(r) <= Math.min(right(screen), Math.max(...cards.map((c) => right(rect(c)))))
           && r.y >= screen.y && foot(r) <= foot(screen) - gap && !all.some(({ area }) => meets(r, area)));
+        if ((of.family === 'ipad' || of.family === 'computer') && of.size !== '') {
+          const at = of.family + of.size + ' ' + key + ' ' + door[key];
+          const safe = designBox(of.file.shape);
+          const plan = expectedPlate({ at, of, elements: rest, cards, tools, page: page.box! }, tool, door[key]);
+          const text = shownKids(original);
+          expect(door[key], at).toBe(state === first ? 'ready' : 'used');
+          expect(text.map((line) => line.text_key), at).toEqual(plan.keys);
+          expect(plate.part, at).toBe('tooltip');
+          for (const line of text) {
+            const need = needOf(line, of.file, said(line))!;
+            expect([line.style, line.size, line.scales, line.lines], at).toEqual(['small', plan.sample.size, plan.sample.scales, need.lines]);
+            expect(line.opacity, at).not.toBe(NONE);
+            expect(within(line, [NONE, NONE, b.width, b.height]), at).toBe(true);
+            expect(rect(line).height + DUST, at).toBeGreaterThanOrEqual(need.height);
+          }
+          if (text.length > ONE) expect(meets(rect(text[NONE]!), rect(text[ONE]!)), at).toBe(false);
+          // Independent space witness: subtract every occupied interval in every horizontal band.
+          // Restrict the whole panel to the selected half; reserve half a target around the finger.
+          const t = rect(tool);
+          const mid = safe.x + safe.width / 2;
+          const west = t.x + t.width / 2 < mid;
+          const lo = west ? safe.x : mid;
+          const hi = west ? mid : right(safe);
+          const obstacles = [...all.map(({ area }) => area), { x: t.x - gap, y: t.y - gap, width: t.width + 2 * gap, height: t.height + 2 * gap }];
+          const edges = [...new Set([safe.y, foot(safe), ...obstacles.flatMap((r) => [r.y, foot(r)])])]
+            .filter((y) => y >= safe.y && y <= foot(safe)).sort((a, z) => a - z);
+          const rooms: Area[] = [];
+          for (const y of edges) for (const bottom of edges) {
+            if (bottom - y < Math.min(...text.map((line) => rect(line).height)) + 2 * plan.pad) continue;
+            let cursor = lo;
+            for (const r of obstacles.filter((a) => a.y < bottom && foot(a) > y && right(a) > lo && a.x < hi).sort((a, z) => a.x - z.x)) {
+              if (r.x > cursor) rooms.push({ x: cursor, y, width: r.x - cursor, height: bottom - y });
+              cursor = Math.max(cursor, right(r));
+            }
+            if (cursor < hi) rooms.push({ x: cursor, y, width: hi - cursor, height: bottom - y });
+          }
+          const distance = (r: Area) => Math.hypot(Math.max(NONE, -across(t, r)), Math.max(NONE, -down(t, r)));
+          const order = (a: Area, z: Area) => distance(a) - distance(z) || z.width * z.height - a.width * a.height;
+          rooms.sort(order);
+          const plainRoom = rooms.find((r) => r.width >= b.width && r.height >= b.height);
+          const pad = plan.pad;
+          const minima = text.map((line) => Math.ceil(Math.max(...said(line).split(' ').map((word) =>
+            lineMeasure(line.style)!(word, sizeAt(line, of.file))))));
+          text.forEach((line, i) => expect(rect(line).width + ONE, at).toBeGreaterThanOrEqual(minima[i]!));
+          let fallback = '';
+          for (const r of rooms) {
+            const inside = r.width - 2 * pad;
+            if (inside < Math.max(...minima)) continue;
+            const measure = (i: number, w: number) => {
+              const line = text[i]!;
+              return needOf({ ...line, box: [NONE, NONE, w, NONE] }, of.file, said(line))!;
+            };
+            const stack = text.map((_, i) => measure(i, inside));
+            const high = stack.reduce((sum, m) => sum + m.height, 2 * pad + (stack.length - ONE) * pad / 2);
+            if (high <= r.height) fallback = 'stack ' + stack.map((m) => m.lines) + ' h' + high;
+            else if (text.length > ONE) {
+              for (let w = minima[NONE]!; w <= inside - pad / 2 - minima[ONE]!; w += ONE) {
+                const a = measure(NONE, w);
+                const z = measure(ONE, inside - pad / 2 - w);
+                if (Math.max(a.height, z.height) + 2 * pad <= r.height) {
+                  fallback = 'columns ' + [w, inside - pad / 2 - w, a.lines, z.lines];
+                  break;
+                }
+              }
+            }
+            if (fallback) {
+              fallback += ' in ' + bounds(r) + ' d' + distance(r).toFixed(1);
+              break;
+            }
+          }
+          const collisions = all.filter(({ area }) => meets(b, area)).map(({ el }) => el.name);
+          if (!within(plate, [safe.x, safe.y, safe.width, safe.height])) collisions.push('outside safe');
+          diagnostics.push(at + ' box ' + bounds(b) + ' tool ' + bounds(t) + ' same '
+            + (plainRoom ? bounds(plainRoom) + ' d' + distance(plainRoom).toFixed(1) : 'none') + ' fit ' + (fallback || 'none')
+            + ' hits ' + collisions.join('|'));
+          if (collisions.length) cuts.push(at + ': ' + collisions.join('|'));
+        }
         readings.push(key[0]! + (reason ? '-' : '+') + hits.length + '/' + free.length);
         if (!picture) continue;
         const witness = free[0];
@@ -657,7 +845,8 @@ it('604: a tool caption leaves the visible card facts whole where its full plate
     diagnostics.push(of.family + (of.size || '_t100') + ' ' + readings.join(' '));
   }
   expect(witnesses).toHaveLength(ONE);
-  expect(cuts, ['604 side witness', ...witnesses, 'hits/free sides (+ready -spent)', ...diagnostics, ...cuts].join('\n')).toEqual([]);
+  expect([namedCases.filter((f) => f === 'ipad').length, namedCases.filter((f) => f === 'computer').length]).toEqual([14, 10]);
+  expect(identities.concat(cuts), ['604 side witness', ...witnesses, 'hits/free sides (+ready -spent)', ...diagnostics, ...identities, ...cuts].join('\n')).toEqual([]);
 }, G2_READS_FILES_MS);
 
 // Same 604 deal across actual files. Here even an above/no-room result must be the exact winner. A
@@ -672,6 +861,8 @@ it('the named round tool keeps its nearest clear side or its exact original rest
   hand.cards = ['knight_lance', 'blight_curse', 'relic_trolls_heart'].map((item): HandCard => ({
     kind: item.startsWith('relic_') ? 'relic' : 'weapon', item, rank: ONE, isNew: true, held: false, guaranteed: false,
   }));
+  const missing: string[] = [];
+  let named = NONE;
   const counts = new Map<string, number>();
   const record: string[] = [];
   const files = carried(HAND).filter((of) => of.moment === MOMENT);
@@ -701,7 +892,9 @@ it('the named round tool keeps its nearest clear side or its exact original rest
       expect(hold).toEqual(focused);
       expect(hold.slice(NONE, -ONE)).toEqual(elements);
       const sheet = hold[hold.length - ONE]!;
-      const plan = exactPlate(h, tool, word, sheet);
+      const plan = exactPlate(h, tool, word, sheet, missing);
+      if (plan.named) named += ONE;
+      if (of.family === 'computer' && of.size === '_t125' && ready) expect(plan.named).toBeNull();
       counts.set(plan.where, (counts.get(plan.where) ?? NONE) + ONE);
       results.push(key + (ready ? '+' : '-') + ':' + plan.where);
       if (of.family === 'ipad' && of.size === '') {
@@ -712,7 +905,7 @@ it('the named round tool keeps its nearest clear side or its exact original rest
           children: [{ name: 'lesson edge', box: [NONE, ONE, ONE, ONE], part: 'plate.lesson.stud' }] };
         const obstructed = [...elements, guard];
         const original = handDetail(obstructed, { state, file: of.file }, detail)!;
-        const check = exactPlate({ ...h, elements: [...elements, guard] }, tool, word, original);
+        const check = exactPlate({ ...h, elements: [...elements, guard] }, tool, word, original, missing);
         expect(check.where).toBe('no room');
         expect(rect(original)).toEqual(plan.above);
         blocked += ONE;
@@ -725,4 +918,6 @@ it('the named round tool keeps its nearest clear side or its exact original rest
   expect([...counts.values()].reduce((a, n) => a + n, NONE)).toBe(FAMILIES.length * 3 * both.length);
   for (const kind of ['legacy', 'above', 'left', 'right', 'no room']) expect(counts.get(kind) ?? NONE, kind).toBeGreaterThan(NONE);
   console.info('[hand-detail] +ready -used ' + JSON.stringify(Object.fromEntries(counts)) + ' blocked=' + blocked + '\n' + record.join('\n'));
+  expect(named).toBe(24);
+  expect(missing).toEqual([]);
 }, G2_READS_FILES_MS);
