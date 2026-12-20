@@ -1,6 +1,7 @@
 // The binder of the Level up hand and of its Banish prompt. See src/ui/bind.ts for a binder's shape.
 import { settingNumber } from '../../data/index';
 import rules from '../../data/ui/rules.json';
+import styles from '../../data/ui/styles.json';
 import { views } from '../../data/views';
 import { SKIP_FLOOR_XP } from '../../sim/cards/index';
 import { cardTold, slotReady, toolTold } from '../../sim/cards/told';
@@ -16,6 +17,9 @@ import { COMMITTED, frameIn } from '../kit-register';
 import type { RunUiFacts } from '../run-moments';
 import { needOf, wordWidth } from '../own-words';
 import { sizeAt } from '../text-size';
+import { capsOf } from '../strip-words';
+import { designBox, referenceSize, unitsPerPt } from '../window-rule';
+import handInputs from '../lay-hand.inputs.json';
 import { nameOf, words } from '../words';
 import { layPointedRules } from '../pointed-rule';
 import { bodyLines, partnerItems, partnerLine } from '../card-lines';
@@ -1118,6 +1122,7 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   setVars(elements, 'run.card.tool_skip_xp', { xp: Math.max(SKIP_FLOOR_XP, Math.floor(overlay.cost * settingNumber('skip_xp_share'))) });
   bindBuildStrip(elements, state, sibling);
   bindToolKeys(elements, (ui as RunUiFacts).toolKeys);
+  roundTools(elements, file, c);
   // THE HAND OF THIS FRAME: the cards' rise, the tools' fade, the choice's pulse and fall, drawn by the second
   // screens helper's one function from the shares the app says (the lead's order of Dec 6, 2026, 10:15 AM MT:
   // "you call it in ONE line of level_up.ts when the wiring gives ui.handMoment"). Steady where Flashing is
@@ -1272,14 +1277,16 @@ const TOOL_KEY = 'run.card.tool_';
  * PICK (b) (a row neither of whose slots holds a key): the cap is hidden and the button gives up the room
  * its file kept for it (`pad`), as `bindCaps` does for a button on which no cap stands. UNDO: drop the
  * `else` and the file's letter stands again.
- * OWED, decided nowhere: whether the word of a key of more marks than one (Esc, Enter) fits the square cap;
- * measured by tests/app/hand-cap-key-roads.test.ts.
+ * The round row gives a longer word a wide cap after the binding is known.
  */
 function bindToolKeys(elements: LayoutElement[], keys: RunUiFacts['toolKeys']): void {
   if (keys === undefined) return;
   for (const button of each(elements)) {
     // The row: the tail of the key of words the button bears, itself or on a piece of its own (Skip's word).
-    const row = [button, ...(button.children ?? [])].map((el) => (el.text_key?.startsWith(TOOL_KEY) === true ? el.text_key.slice(TOOL_KEY.length) : null)).find((tail) => tail !== null && keys[tail] !== undefined);
+    // Cancel still plays the tool's row, not a separate "cancel" binding.
+    const row = button.kind === 'tool' && button.text_key === 'run.card.tool_cancel'
+      ? button.name.slice('tool '.length)
+      : [button, ...kids(button)].map((el) => (el.text_key?.startsWith(TOOL_KEY) === true ? el.text_key.slice(TOOL_KEY.length) : null)).find((tail) => tail !== null && keys[tail] !== undefined);
     const slots = row === undefined || row === null ? undefined : keys[row];
     if (slots === undefined) continue;
     const shown = slots.find((key) => key !== null) ?? null;
@@ -1287,6 +1294,85 @@ function bindToolKeys(elements: LayoutElement[], keys: RunUiFacts['toolKeys']): 
       if (shown !== null) cap.text = shown; else { cap.hidden = true; delete button.pad; }
     }
   }
+}
+
+const TOOL_ICONS = {
+  reroll: { dark: 'icon.tool.reroll', light: 'icon.tool.reroll.light' },
+  hold: { dark: 'icon.tool.hold', light: 'icon.tool.hold.light' },
+  banish: { dark: 'icon.tool.banish', light: 'icon.tool.banish.light' },
+  skip: { dark: 'icon.tool.skip', light: 'icon.tool.skip.light' },
+};
+
+/**
+ * 037:5. The carried control owns its action, state and fade. Its hit box includes the cap and
+ * the top of the badge; the round face has its own square. Read the tool by name even on the
+ * Cancel step, and keep the Skip payout already bound from this hand's cost.
+ */
+function roundTools(elements: LayoutElement[], file: BindContext['file'], charges: State['charges']): void {
+  // 057:4: the old sideways rail is not a place to ship the new row.
+  if (file.shape === 'sideways_phone') return;
+  const t = handInputs.tools;
+  const row = t.rows[file.shape];
+  const tools = t.order.flatMap((id) => {
+    const el = elements.find((item) => item.kind === 'tool' && item.name === `tool ${id}`);
+    if (!el?.box || !Object.hasOwn(TOOL_ICONS, id)) return [];
+    const cap = kids(el).find((kid) => kid.name.startsWith(`${el.name} cap `));
+    return [{ el, id: id as keyof typeof TOOL_ICONS, cap }];
+  });
+  if (!tools.length) return;
+  const unit = unitsPerPt(file.shape);
+  const d = row.tool_pt * unit, r = d / HALVES, step = d + row.tool_gap_pt * unit;
+  const badge = t.count_pt * unit, rise = t.count_rise_pt * unit;
+  const overlap = t.cap_overlap_pt * unit, drop = t.cap_drop_pt * unit;
+  const capped = tools.some(({ cap }) => cap !== undefined && !cap.hidden);
+  const tall = rise + d + (capped ? drop : 0);
+  const { width, height } = referenceSize(file.shape);
+  // 038:3: measure to the cap's foot where present, otherwise to the rim. The upright
+  // reference uses the HUD's top. Do not push into a carried card or its lesson to make
+  // the old title's much larger inset fit: its replacement and equal gaps need the full layout.
+  const heading = handHeading(elements)[0];
+  const caps = heading?.size === undefined ? null : capsOf(sizeAt(heading, file), styles.styles.title.weight);
+  const first = Math.min(...tools.map(({ el }) => el.box![Y]!));
+  const margin = file.shape === 'upright_phone' ? designBox(file.shape).y
+    : heading?.box && caps !== null ? heading.box[Y]! + (heading.box[HEIGHT]! - caps) / HALVES : height - first - tall;
+  const top = Math.max(first, height - margin - tall);
+  const left = (width - d - step * (tools.length - 1)) / HALVES;
+  const figure = { size: t.figure_pt * unit, scales: false };
+  // The count's centre lies on the upper right rim. Clear the whole badge (including
+  // Skip's wide one) and the cap with the same icon placement for all four tools.
+  const across = Math.sqrt(r ** 2 - (r + rise - badge / HALVES) ** 2);
+  const side = d * t.icon_share;
+  const iconTop = (badge + rise + d - overlap - side) / HALVES;
+  tools.forEach(({ el, id, cap }, i) => {
+    const lit = el.state === 'selected' || el.state === 'armed';
+    const iron = id === 'skip' || el.off === true || el.state === 'disabled';
+    const part = iron ? 'button.round.iron' : lit ? 'button.round.lit' : 'button.round.gold';
+    const icon = iron ? TOOL_ICONS[id].light : TOOL_ICONS[id].dark;
+    const rim: LayoutElement = { name: `${el.name} rim`, box: [0, rise, d, d], part };
+    // The composer already dims every child of a control switched off by the binder.
+    if (!el.off && el.state === 'disabled') rim.state = el.state;
+    const pieces: LayoutElement[] = [rim, { name: `${el.name} icon`, box: [r - side / HALVES, iconTop, side, side], icon, icon_h: side }];
+    if (id === 'skip') {
+      const payout = kids(el).find((kid) => kid.text_key === 'run.card.tool_skip_xp')!;
+      el.text_key = 'run.card.tool_skip';
+      pieces.push({ ...payout, ...figure, box: [r - step / HALVES, 0, step, badge], part: 'badge.count.wide' });
+    } else {
+      pieces.push({ name: `${el.name} count`, box: [r + across - badge / HALVES, 0, badge, badge], part: 'badge.count', style: 'number', text: String(charges[id]), ...figure });
+    }
+    if (cap) {
+      const h = overlap + drop;
+      const long = (cap.text?.length ?? 0) > 1;
+      const w = long ? Math.min(step, (wordWidth({ ...cap, ...figure }, file) ?? d) + overlap * HALVES) : h;
+      pieces.push({ ...cap, ...figure, part: long ? 'key.wide' : 'key.square', box: [r - w / HALVES, rise + d - overlap, w, h] });
+    }
+    el.box = [left + i * step, top, d, tall];
+    el.children = pieces;
+    delete el.part;
+    delete el.icon;
+    delete el.icon_h;
+    delete el.pad;
+    delete el.size;
+  });
 }
 
 /** The layer a file of the Banish prompt lays between its hand and its panel, by its word in a layout file (src/data/ui/styles.json `dim_layer_panel`). */

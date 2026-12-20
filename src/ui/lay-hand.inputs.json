@@ -62,7 +62,16 @@
     "count_pt": 20,
     "icon_share": 0.5,
     "figure_pt": 11,
-    "count_rise_pt": 4.5
+    "count_rise_pt": 4.5,
+    "cap_source": "kit/addenda/038-level-up-keeps-one-margin.md l.35: the cap overlaps its circle's foot, ending below it",
+    "cap_overlap_pt": 5,
+    "cap_drop_pt": 11,
+    "row_source": "kit/addenda/038-level-up-keeps-one-margin.md ll.35–37; kit/addenda/037-level-up-is-a-moment.md l.87 for the upright gap",
+    "rows": {
+      "computer": { "tool_pt": 48, "tool_gap_pt": 30 },
+      "ipad": { "tool_pt": 56, "tool_gap_pt": 28 },
+      "upright_phone": { "tool_pt": 52, "tool_gap_pt": 16 }
+    }
   },
   "picks": {
     "source": "PICKS of the apps builder, each the reading easiest to undo; no line of 037 or 038 gives them for this window",
