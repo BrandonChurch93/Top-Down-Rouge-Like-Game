@@ -363,8 +363,12 @@ type Touch = NonNullable<Input['touch']>;
 type Landing = { page: Composed; core: Core; targets: string; valid(): boolean };
 const landings = new WeakMap<HandFrame, Landing>();
 const refreshes = new WeakMap<HandFrame, Landing>();
-const latest = new WeakMap<Core, HandFrame>();
-const contacts = new WeakMap<Touch, { core: Core; down: Landing | null; stamp: string }>();
+// begin() gives even a Restart its own UI. Only the first deal can fit,
+// so its last landing must not outlive that ride on a long-lived Core.
+type Ride = Draw['facts'];
+const latest = new WeakMap<Ride, HandFrame>();
+const sealedPages = new WeakSet<Composed>();
+const contacts = new WeakMap<Touch, { core: Core; ride: Ride | null; down: Landing | null; stamp: string }>();
 const geometry = (page: Composed) => JSON.stringify(page.controls.map(c => [
   c.id, c.name, c.enabled, c.unseen, c.hit, c.drawn, c.over.map(i => i.rect),
 ]));
@@ -378,8 +382,10 @@ export const traceryTouch: typeof terraceTouch = (core, e, page, frame, point) =
   if (e.pointerType !== 'touch' || !e.isPrimary || !core.window().touch) return null;
   let down: Landing | null = null;
   const touch: Touch = { pointer: e.pointerId, on: null, targets: null };
-  if (core.state()?.run.overlay?.kind === 'hand') {
-    if (!page || !frame || latest.get(core) !== frame) return null;
+  const state = core.state();
+  const ride = state && state.run.end === null ? core.ui() : null;
+  if (state?.run.overlay?.kind === 'hand') {
+    if (!ride || !page || !frame || latest.get(ride) !== frame) return null;
     down = landings.get(frame) ?? null;
     if (!down || down.core !== core || down.page !== page || !down.valid() || core.ui().handDetail) return null;
     const t = under(page, point);
@@ -387,15 +393,20 @@ export const traceryTouch: typeof terraceTouch = (core, e, page, frame, point) =
     touch.on = { id: t.id, name: t.name, enabled: t.enabled };
     touch.targets = down.targets;
   }
-  contacts.set(touch, { core, down, stamp: JSON.stringify(touch) });
+  contacts.set(touch, { core, ride, down, stamp: JSON.stringify(touch) });
   return touch;
 };
 
 function finger(core: Core, c: Input) {
   const touch = c.touch;
-  if (!touch || c.mixed || !c.fingerLast || c.lastDevice !== 'pointer' || c.taps.other(touch.pointer)) return false;
+  if (!touch || core.state()?.run.overlay?.kind !== 'hand') return false;
   const proof = contacts.get(touch);
   if (proof?.core !== core || proof.stamp !== JSON.stringify(touch)) return false;
+  // A touch on Ride precedes the simulation. Claim it once at the first
+  // hand, even if mixed input prevents that picture from being eligible.
+  const ride = core.ui();
+  proof.ride ??= ride;
+  if (proof.ride !== ride || c.mixed || !c.fingerLast || c.lastDevice !== 'pointer' || c.taps.other(touch.pointer)) return false;
   return c.rest ? !!proof.down && proof.down.valid() && c.rest.pointer === touch.pointer
     && touch.on?.id === c.rest.id && touch.on.enabled === c.rest.enabled : !c.taps.waits(touch.pointer);
 }
@@ -405,11 +416,15 @@ function continuity(d: Draw, input: Input) {
   const demand = facts.handDetail;
   // The last page of the entrance is not a landing. An input witnessed
   // outside the hand may start this first rest, never acquire a held read.
-  if (!input.rest && !demand && input.touch?.on === null && !latest.has(core)) return true;
   const older = frame && (landings.get(frame) ?? refreshes.get(frame));
-  if (frame && landings.has(frame) && latest.get(core) !== frame) return false;
-  if (page && page.controls.some(c => c.id.startsWith('card:')) &&
-      (!older || older.core !== core || page !== older.page || !older.valid())) return false;
+  if (older) {
+    if (older.core !== core || page !== older.page || !older.valid()) return false;
+    if (frame && landings.has(frame) && latest.get(facts) !== frame) return false;
+  } else {
+    if (page && sealedPages.has(page)) return false;
+    if (!input.rest && !demand && input.touch?.on === null && !latest.has(facts)) return true;
+    if (page && page.controls.some(c => c.id.startsWith('card:'))) return false;
+  }
   if (!input.rest) return !demand;
   if (!older || !page || !input.touch?.on || input.touch.targets !== older.targets) return false;
   const { on, pointer } = input.touch;
@@ -470,6 +485,8 @@ export function tracery(ordinary: File, draw: Draw, keyOf: (file: File) => strin
     facts.handMode, facts.handFocus, facts.lessonsSeen, core.flashing(), core.view(), core.saveStands()]);
   const first = stamp(), detail = JSON.stringify(facts.handDetail);
   const stable = () => first === stamp() && !core.review && !facts.controllerLost
+    && core.ui() === facts && core.state() === state && room.file === source
+    && source === loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, core.store.textSizePct())
     && !core.banner() && !core.asking() && !core.halted() && !core.holding();
   const wanted = JSON.stringify(expected), hosts = JSON.stringify(laid);
   const current = () => {
@@ -510,13 +527,14 @@ export function tracery(ordinary: File, draw: Draw, keyOf: (file: File) => strin
         else { visible(); render(p); visible(); }
         shown = before && drawn && after && current() && intact();
         if (shown) {
-          latest.set(core, frame);
+          latest.set(facts, frame);
           landings.set(frame, { core, page, targets, valid: () => shown && intact() });
         }
       },
     };
-    const previous = latest.get(core);
-    refreshes.set(frame, { core, page, targets, valid: () => !attempted && previous === latest.get(core) && intact() });
+    const previous = latest.get(facts);
+    sealedPages.add(page);
+    refreshes.set(frame, { core, page, targets, valid: () => !attempted && previous === latest.get(facts) && intact() });
     return frame;
   } };
 }

@@ -219,3 +219,51 @@ it('refuses a lost or hidden refresh and gives no lesson credit on closing', () 
   until(core, () => core.state()!.run.overlay?.kind !== 'hand');
   expect(seen(core)).toEqual([]);
 });
+
+it('keeps a refresh local to its own ride even without a submitted predecessor', () => {
+  const { core, draw, input, contact } = tablet(100);
+  const initial = draw(), refresh = draw(initial);
+  expect(shown(refresh.page)).toEqual(pair);
+  const { start, seed, capRow } = core.state()!.meta;
+  core.startRun(structuredClone(start), seed, capRow.name);
+  const fresh = contact();
+  until(core, () => core.ui().handMoment?.name === 'rest');
+  const stale = draw();
+  expect(stale.laid === stale.carried).toBe(true);
+  input.touch = fresh;
+  for (const prior of [refresh, { page: refresh.page, frame: null }, { page: null, frame: refresh.frame }]) {
+    const refused = draw(prior);
+    expect(refused.laid === refused.carried).toBe(true);
+  }
+  submit(refresh);
+  const next = draw();
+  expect(shown(next.page)).toEqual(pair);
+  expect(traceryTouch(core, finger, next.page, next.frame, card(next).at)).toBeNull();
+  // A render interrupted by loss cannot count, even after the screen returns.
+  next.frame!.submit(next.page, { visible: () => true, render(page) {
+    core.setControllerLost(true);
+    expect(core.act('run.ctrl.lost_resume')).toBe('screen');
+    return page;
+  } });
+  expect(next.frame!.current(next.file, next.page)).toBe(false);
+  expect(core.act('card:0')).toBe('input');
+  until(core, () => core.state()!.run.overlay?.kind !== 'hand');
+  expect(seen(core)).toEqual([]);
+});
+
+it('does not turn the last landing into a new entrance after resizing or opening Banish', () => {
+  const { core, draw } = tablet(125);
+  const first = draw();
+  landed(core, first);
+  const before = structuredClone(core.state()!.charges);
+  expect(core.act('run.card.tool_banish')).toBe('screen');
+  expect(first.frame!.current(first.file, first.page)).toBe(false);
+  expect(traceryTouch(core, finger, first.page, first.frame, card(first).at)).toBeNull();
+  expect(core.act('run.card.tool_banish')).toBe('screen');
+  expect(core.state()!.charges).toEqual(before);
+  const win = core.window();
+  core.setWindow({ ...win, name: null, width: win.width * 2, height: win.height * 2 });
+  expect(first.frame!.current(first.file, first.page)).toBe(false);
+  expect(traceryTouch(core, finger, first.page, first.frame, card(first).at)).toBeNull();
+  expect(seen(core)).toEqual([]);
+});
