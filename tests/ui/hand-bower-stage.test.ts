@@ -6,6 +6,7 @@ import { TapWatch, type Tap } from '../../src/app/inputs/tap';
 import { playerStick } from '../../src/app/inputs/touch';
 import { iconWidth } from '../../src/ui/beside';
 import { roomUnderBanner } from '../../src/ui/binders/g2/banner-room';
+import { handBower } from '../../src/ui/binders/g2/hand-bower';
 import { FIRST, platesOf } from '../../src/ui/binders/teach_captions';
 import { bound } from '../../src/ui/bound';
 import { compose, type Composed, type ComposeOptions } from '../../src/ui/compose';
@@ -70,7 +71,7 @@ function picture(c: Core, contact: Contact | null) {
   const snapshot = () => JSON.stringify([room.file, carried, layout, ui, state.run.overlay,
     state.charges, state.build, state.xp, contact, options.scroll]);
   const before = snapshot();
-  const laid = carried;
+  const laid = handBower({ ...reading, held: true, contact });
   expect(snapshot() === before).toBe(true);
   expect(laid.elements.filter(e => !isPanel(e))).toEqual(carried.elements.filter(e => !isPanel(e)));
   const key = JSON.stringify([reading.screen, layout, c.store.textSizePct(), options.scroll,
@@ -226,4 +227,101 @@ it('A slide and a cancelled reading spend nothing before the next deliberate tap
   expect(c.act(tap!.id)).toBe('input');
   c.step();
   expect(c.state()!.charges.reroll).toBe(count - 1);
+});
+
+function live() {
+  const c = deal();
+  const press = land(c);
+  c.handRested(restData().longPressS);
+  const input = { ...bind(c), held: true, contact: press.contact };
+  return { c, input, press };
+}
+
+it('Both earned hands keep the complete native line box with ink inside the kit', () => {
+  const c = deal();
+  for (const number of [FIRST, FIRST + 1]) {
+    if (number !== FIRST) {
+      expect(c.act('card:0')).toBe('input');
+      for (let n = 0; n < handLimit(); n++) {
+        const h = hand(c);
+        if (h?.handNo === number && c.ui().handMoment?.name === 'rest'
+          && c.state()!.run.gateTick >= h.inputFrom) break;
+        c.step();
+      }
+    }
+    expect(hand(c)?.handNo).toBe(number);
+    const press = land(c);
+    c.handRested(restData().longPressS);
+    const { page, laid, reading } = picture(c, press.contact);
+    const original = reading.carried.elements.find(isPanel)!;
+    const plate = laid.elements.find(isPanel)!;
+    expect(plate).not.toBe(original);
+    const line = plate.children![0]!, native = original.children![0]!;
+    expect({ ...line, box: native.box }).toEqual(native);
+    expect(line.box!.slice(2)).toEqual(native.box!.slice(2));
+    const [x, y, w, h] = line.box!, inset = kitInset(plate, laid), air = inkAir(line, laid);
+    for (const dist of [x!, y! + air.over, plate.box![2]! - x! - w!, plate.box![3]! - y! - h! + air.under])
+      expect(dist).toBeCloseTo(inset);
+    const shown = page.items.find(t => t.kind === 'text' && t.text === words(help));
+    expect(shown?.kind).toBe('text');
+    if (shown?.kind === 'text') {
+      expect(shown.told!.join(' ')).toBe(words(help));
+      for (const row of shown.told!) expect(wordWidth(line, laid, row)!).toBeLessThanOrEqual(w!);
+    }
+    expect(targets(page)).toEqual(targets(press.previous));
+    expect(press.lift(page, restData().longPressS)).toBeNull();
+  }
+});
+
+it('A missing form or contact and an altered landing leave the carried object alone', () => {
+  const { c, input, press } = live();
+  const { carried, room, contact } = input;
+  const before = facts(c);
+  expect(handBower(input)).not.toBe(carried);
+  expect(handBower({ ...input, held: false })).toBe(carried);
+  expect(handBower({ ...input, room: { ...room, sibling: () => null } })).toBe(carried);
+  expect(handBower({ ...input, contact: null })).toBe(carried);
+  expect(handBower({ ...input, contact: { ...contact, tap: null } })).toBe(carried);
+  const tap = { ...contact.tap!, ...middle(press.previous.controls.find(t => t.id === 'card:0')!.hit) };
+  expect(handBower({ ...input, contact: { ...contact, tap } })).toBe(carried);
+  const ambiguous = { ...carried, elements: [...carried.elements, carried.elements.find(isPanel)!] };
+  expect(handBower({ ...input, carried: ambiguous })).toBe(ambiguous);
+  c.setTextSize(125);
+  expect(handBower(input)).toBe(carried);
+  expect(press.lift(press.previous, restData().longPressS, null)).toBeNull();
+  expect(facts(c)).toEqual(before);
+});
+
+it('Relayout rejects the prior reading without changing the hand or its charges', () => {
+  const { c, input, press } = live(), before = facts(c);
+  c.setWindow(windowOf('phoneSideways'));
+  for (let i = 0; i < handLimit() && c.layout() === input.layout; i++) c.step();
+  expect(c.layout()).not.toBe(input.layout);
+  expect(handBower(input)).toBe(input.carried);
+  expect(press.lift(press.previous, restData().longPressS, null)).toBeNull();
+  expect(facts(c)).toEqual(before);
+});
+
+it('Controller loss and pause block the held offer and cannot confirm it', () => {
+  const { c, input, press } = live(), before = facts(c);
+  c.setControllerLost(true);
+  expect(handBower(input)).toBe(input.carried);
+  expect(press.lift(press.previous, restData().longPressS, null)).toBeNull();
+  expect(c.act('run.ctrl.lost_resume')).toBe('screen');
+  expect(c.act('pause')).not.toBe('none');
+  c.step();
+  expect(c.screen().id).toBe('pause');
+  expect(handBower(input)).toBe(input.carried);
+  expect(facts(c)).toEqual(before);
+});
+
+it('Switching to Banish cannot reuse held Reroll or spend before a choice', () => {
+  const { c, input, press } = live(), before = facts(c);
+  expect(press.lift(press.previous, restData().longPressS, null)).toBeNull();
+  expect(c.act('run.card.tool_banish')).toBe('screen');
+  expect(c.ui().handMode).toBe('banish');
+  expect(handBower(input)).toBe(input.carried);
+  expect(c.act('run.card.tool_banish')).toBe('screen');
+  expect(c.ui().handMode).toBe('pick');
+  expect(facts(c)).toEqual(before);
 });
