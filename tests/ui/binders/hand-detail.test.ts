@@ -389,3 +389,152 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
     expect(importsOf(FILE).filter((from) => !MAY_READ.includes(from))).toEqual([]);
   });
 });
+
+// A horizontal edge can clear every row while the ends of those same rows disappear behind the sides.
+// Bind a first hand, not the sample text in its file. Keep the real doors, lessons, round badges and HUD.
+// The side rectangle below is only a witness of empty space, not a new rule about where the tool must read.
+it('604: a tool caption leaves the visible card facts whole where its full plate has clear side air', async () => {
+  await widths();
+  const core = makeCore('ipad');
+  toHand(core);
+  const first = structuredClone(core.state()!);
+  const hand = first.run.overlay;
+  if (hand?.kind !== 'hand') throw new Error('no first hand');
+  const items = ['knight_lance', 'blight_curse', 'relic_trolls_heart'];
+  hand.cards = items.map((item): HandCard => ({
+    kind: item.startsWith('relic_') ? 'relic' : 'weapon', item, rank: ONE, isNew: true, held: false, guaranteed: false,
+  }));
+  // The numbers and choices in picture 604, on a copy of the ride alone.
+  first.xp.level = 2;
+  first.rider.hp = 45;
+  first.rider.maxHp = 100;
+  first.gold.collected = NONE;
+  first.stats.kills = 18;
+  for (const key of CHARGED) first.charges[key] = ONE;
+  expect(toolTold(first, hand)).toEqual(ALL_READY);
+  const spent = structuredClone(first);
+  for (const key of CHARGED) spent.charges[key] = NONE;
+
+  type Area = ReturnType<typeof rect>;
+  const right = (r: Area): number => r.x + r.width;
+  const foot = (r: Area): number => r.y + r.height;
+  const across = (a: Area, b: Area): number => Math.min(right(a), right(b)) - Math.max(a.x, b.x);
+  const down = (a: Area, b: Area): number => Math.min(foot(a), foot(b)) - Math.max(a.y, b.y);
+  const meets = (a: Area, b: Area): boolean => across(a, b) > DUST && down(a, b) > DUST;
+  const bounds = (r: Area): number[] => [r.x, r.y, right(r), foot(r)];
+  type Part = { root: LayoutElement; el: LayoutElement; area: Area };
+  // Include parts standing outside their parent's box (ribbons and the wide Skip count), but nothing
+  // under a hidden parent. An entire fact box is protected, not just the baselines it might contain.
+  const visible = (root: LayoutElement, el = root, x = NONE, y = NONE): Part[] => {
+    if (el.hidden || el.opacity === NONE || !el.box) return [];
+    const area = rect(el);
+    area.x += x;
+    area.y += y;
+    return [{ root, el, area }, ...kids(el).flatMap((kid) => visible(root, kid, area.x, area.y))];
+  };
+  const diagnostics: string[] = [];
+  const cuts: string[] = [];
+  const witnesses: string[] = [];
+  const files = carried(HAND).filter((of) => of.moment === MOMENT);
+  for (const family of FAMILIES) expect(files.filter((of) => of.family === family).map((of) => of.size).sort()).toEqual(['', '_t125', '_t150']);
+  for (const of of files) {
+    const picture = of.family === 'ipad' && of.size === '';
+    const draw = (state: State, handDetail: HandDetail, handFocus: HandDetail): LayoutElement[] => {
+      const file = structuredClone(of.file);
+      const ui = { ...core.ui(), handMoment: null, handDetail, handFocus };
+      bind(file.elements, { screen: HAND, state, ui, file, carried: of.file });
+      return file.elements;
+    };
+    const readings: string[] = [];
+    for (const state of [first, spent]) {
+      const rest = draw(state, null, null);
+      const page = rest.find((el) => el.name === PAGE)!;
+      const all = rest.filter((el, i) => i > rest.indexOf(page) || (el !== page && el.role !== undefined)).flatMap((el) => visible(el));
+      const cards = rest.filter((el) => isCard(el) && !el.hidden);
+      const tools = rest.filter((el) => isTool(el) && !el.hidden);
+      expect(tools.map(toolOf).sort()).toEqual([...TOOLS].sort());
+      expect(cards.map((card) => card.name)).toEqual(items.map((item) => 'card ' + item));
+      const cardParts = all.filter(({ root }) => isCard(root) || root.name === PANE);
+      const facts = cardParts.filter(({ el }) => el.name_id !== undefined || said(el) !== '');
+      const feet = facts.filter(({ el }) => el.text_key === MOUNT_LINE || el.text_key?.startsWith('run.card.partner_'));
+      expect(facts.length).toBeGreaterThan(NONE);
+      if (picture && state === first) {
+        expect(bounds(rect(page))).toEqual([NONE, NONE, 1024, 768]);
+        const hud = (word: string) => all.find(({ el }) => el.text_key === 'run.hud.' + word)!.el.vars;
+        expect(hud('health')).toMatchObject({ hp: '45', max_hp: '100' });
+        expect(hud('level')).toMatchObject({ run_level: 2 });
+        expect(hud('gold')).toMatchObject({ gold: '0' });
+        expect(hud('kills')).toMatchObject({ kills: '18' });
+        expect(all.filter(({ el }) => el.text_key?.startsWith('run.teach.')).map(({ el }) => el.text_key)).toEqual(['run.teach.first_card']);
+        expect(all.filter(({ el, root }) => el.part === 'badge.count' && isTool(root)).map(({ el }) => said(el))).toEqual(['1', '1', '1']);
+        expect(all.find(({ el }) => el.text_key === 'run.card.tool_skip_xp')!.el.vars).toMatchObject({ xp: ONE });
+        for (const [i, card] of cards.entries()) {
+          const parts = facts.filter(({ root }) => root === card).map(({ el }) => el);
+          expect(parts.map((el) => said(el))).toContain(nameOf(items[i]!));
+          expect(parts.some((el) => el.text_key === 'run.card.badge_new')).toBe(true);
+          expect(parts.some((el) => el.text_key === 'run.card.badge_mutation')).toBe(i < 2);
+          const pips = kids(kids(card).find((el) => el.name.endsWith(' rank'))!);
+          expect([pips.filter((pip) => !pip.hidden).length, pips.filter((pip) => !pip.hidden && pip.state?.includes('filled')).length]).toEqual([5, ONE]);
+          const shown = feet.filter(({ root }) => root === card).map(({ el }) => said(el)).join(' ');
+          for (const clue of [['Halo', 'Gilded Spurs'], ['Blight Veins', 'Bones'], ['Censer']][i]!) expect(shown).toContain(clue);
+        }
+        expect(feet.length).toBe(5);
+        const heart = facts.filter(({ root }) => root === cards[2]).map(({ el }) => said(el)).join(' ');
+        expect(heart).toContain('10%');
+        expect(heart).toContain('0.1');
+      }
+      const row = all.filter(({ root }) => isTool(root)).map(({ area }) => area);
+      const gap = Math.min(...tools.map((t) => rect(t).width)) / 2;
+      const top = Math.min(...row.map((r) => r.y));
+      const left = Math.min(...row.map((r) => r.x)) - gap;
+      const end = Math.max(...row.map(right)) + gap;
+      const floor = Math.max(...cardParts.map(({ area }) => foot(area)));
+      const screen = rect(page);
+      const overlay = state.run.overlay;
+      if (overlay?.kind !== 'hand') throw new Error('no hand');
+      const door = toolTold(state, overlay);
+      for (const tool of tools) {
+        const key = toolOf(tool);
+        if (state === spent && key === 'skip') continue; // Skip never spends a charge.
+        const detail = { tool: tool.name };
+        const held = draw(state, detail, null);
+        const focus = draw(state, null, detail);
+        const plate = held[held.length - ONE]!;
+        expect(plate.name).toBe('detail ' + tool.name);
+        expect(focus).toEqual(held);
+        expect(held.slice(NONE, -ONE)).toEqual(rest);
+        expect(within(plate, page.box!)).toBe(true);
+        const reason = REASON[door[key]](key);
+        expect(saidIn(plate)).toEqual([words(helpOf(tool)), ...(reason === null ? [] : [words(reason)])]);
+        const b = rect(plate);
+        if (picture) {
+          const fixed = all.filter(({ root }) => isTool(root) || root.role === 'pause' || root.part === 'plate.lesson'
+            || root.text_key?.startsWith('run.hud.'));
+          expect(fixed.filter(({ area }) => meets(b, area)).map(({ el }) => el.name)).toEqual([]);
+        }
+        const hits = facts.filter(({ area }) => meets(b, area));
+        // Try the unchanged plate beside the entire group; keep half a button clear even beyond badges.
+        // Stay below the cards and inside their outer margins. Reject any intersection, including HUD,
+        // lesson, strip, other controls and their descendants. No candidate here is not proof of impossibility.
+        const sides = [left - b.width, end].map((x) => ({ ...b, x, y: Math.max(top, floor + gap / 2) }));
+        const free = sides.filter((r) => r.x >= Math.max(screen.x, Math.min(...cards.map((c) => rect(c).x)))
+          && right(r) <= Math.min(right(screen), Math.max(...cards.map((c) => right(rect(c)))))
+          && r.y >= screen.y && foot(r) <= foot(screen) - gap && !all.some(({ area }) => meets(r, area)));
+        readings.push(key[0]! + (reason ? '-' : '+') + hits.length + '/' + free.length);
+        if (!picture) continue;
+        const witness = free[0];
+        if (witness === undefined) continue;
+        if (key === 'reroll' && state === first) witnesses.push('plate ' + bounds(b) + ' clear ' + bounds(witness)
+          + ' group ' + [left + gap, end - gap, top] + ' gap ' + gap + ' card foot ' + floor + ' facts ' + facts.length);
+        for (const { root, el, area } of hits) {
+          const side = across(b, area) < area.width - DUST ? 'partial X' : 'whole X';
+          cuts.push([key, door[key], root.name, said(el), bounds(area), side, across(b, area), down(b, area)].join(' '));
+        }
+      }
+    }
+    expect(readings).toHaveLength(TOOLS.length + CHARGED.length);
+    diagnostics.push(of.family + (of.size || '_t100') + ' ' + readings.join(' '));
+  }
+  expect(witnesses).toHaveLength(ONE);
+  expect(cuts, ['604 side witness', ...witnesses, 'hits/free sides (+ready -spent)', ...diagnostics, ...cuts].join('\n')).toEqual([]);
+}, G2_READS_FILES_MS);
