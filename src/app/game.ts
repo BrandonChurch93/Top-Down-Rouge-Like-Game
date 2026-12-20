@@ -58,6 +58,7 @@ import type { Core } from './core';
 import { PAD_AXES, PAD_SOURCES, PadReader, padSource } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
 import { LiftChoice } from './lift-choice';
+import { handPressKey } from './hand-baton';
 import { listBoxes } from './list-boxes';
 import type { ListBox } from './list-boxes';
 import { frameClock, onePicture } from './frame-clock';
@@ -108,6 +109,7 @@ import { HAND_DEPTHS } from '../ui/hand-moment';
 import { revivePatch } from '../ui/revive-patch';
 import { roomUnderBanner } from '../ui/binders/g2/banner-room';
 import { handQuay } from './hand-quay';
+import { handPortico } from './hand-portico';
 import { underSaveBanner } from '../ui/save-banner';
 import type { RunUiFacts } from '../ui/run-moments';
 import type { StickCircle } from './stick-look';
@@ -598,10 +600,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let pictureAt = 0;
   /**
    * The mouse pressed on a card of the open hand and not yet released (kit/addenda/037-level-up-is-a-moment.md
-   * l.112, rule 10: "A choice needs a press and a release on the same card"): its pointer, the card, the screen
-   * that stood. Null: none is.
+   * l.112, rule 10: "A choice needs a press and a release on the same card"): record both the slot and
+   * the deal. A replacement in the same place must receive its own press.
    */
-  let pick: { pointer: number; id: string; screen: string; along: number | undefined } | null = null;
+  let pick: { pointer: number; id: string; deal: string; along: number | undefined } | null = null;
   // THE KEYS AND THE CONTROLLER'S BUTTON ON A CARD OF THE OPEN HAND choose at their lift, as the mouse does
   // (kit/addenda/037-level-up-is-a-moment.md l.112, rule 10: "A choice needs a press and a release on the same
   // card"; the lead's ruling of Dec 7, 2026, 3:33 AM MT: "A key chooses at its lift, on the card that had the
@@ -1516,6 +1518,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
             scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut } });
       }
     }
+    // At 125% the tools lesson belongs on the hand itself, not just on
+    // focus. Keep the original controls and submit this picture normally.
+    if (screen.id === HAND_SCREEN && lay.family === 'computer' && pct === 125 && !driven && !plated
+      && !fades && !troubled && !formsOwed && !beneathUndrawn && fittedFor === lay && !owedBefore
+      && table === null && answer === null && forms.state(lay.family, pct) === 'held') {
+      laid = handPortico({ core, screen, layout: lay, room, carried: laid, state, ui: facts as RunUiFacts,
+        view: core.view(), flashing: core.flashing(),
+        contact: rest && { rest, tap: taps.waiting(rest.pointer), previous: composed },
+        options: { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale,
+          scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut } });
+    }
     // The save's standing is part of the key: the controls the app refuses by it are drawn dead (core.shut).
     const keyOf = (host: LayoutFile) => JSON.stringify([screen, plated, lay, pct, scrollAt, core.saveStands(), host === file ? 0 : host.elements]);
     const tablet = !driven && !plated && !fades && screen.id === HAND_SCREEN && lay.family === 'ipad'
@@ -1957,10 +1970,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const id = focus.peek(core.screen(), controlsNow());
     return placesFor(composed.controls.find((c) => c.id === id && c.enabled), scrollAt);
   }
-  /** The hand that stands, as one word: a key lifted under another hand, or under none, chooses nothing. */
+  /** Reroll and Banish change the deal without advancing the hand number. */
   function handKey(): string {
-    const overlay = core.state()?.run.overlay ?? null;
-    return `${screenKey()}/${overlay !== null && overlay.kind === 'hand' ? overlay.handNo : ''}`;
+    return handPressKey(core.screen(), core.state()?.run.overlay ?? null);
   }
   /**
    * The card a Confirm or a number key lands on, where it is a card of a hand that takes a press (`onHandCard`,
@@ -2665,7 +2677,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // the press as it did (l.75: "They work as they do today"), and so does a card before the hand takes presses,
     // which the rules refuse (l.110).
     if (byMouse && hit !== null && e.button === MOUSE_LEFT && onHandCard(hit)) {
-      pick = { pointer: e.pointerId, id: hit.id, screen: screenKey(), along };
+      pick = { pointer: e.pointerId, id: hit.id, deal: handKey(), along };
       e.preventDefault();
       return;
     }
@@ -2852,11 +2864,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
     }
     if (pick !== null && pick.pointer === e.pointerId) {
-      // The mouse released: the card pressed is chosen where the release lies on it, on the screen that stood
-      // then; released elsewhere, or taken away by the browser (pointercancel), it chooses nothing.
+      // Only a release over the original card in the original deal can choose it.
       const was = pick;
       pick = null;
-      if (e.type === 'pointerup' && e.button === MOUSE_LEFT && core.pressed() && was.screen === screenKey()) {
+      if (e.type === 'pointerup' && e.button === MOUSE_LEFT && core.pressed() && was.deal === handKey()) {
         const hit = controlAt(toCanvas(e));
         if (hit !== null && hit.id === was.id) { focus.press(core.screen(), hit.id); pressedOn(hit.id); core.act(hit.id, was.along); }
       }
