@@ -98,7 +98,7 @@ const kept = (at: number, size: number, from: number, room: number): number => M
 /** Less than this of a unit is the same place (the files write three decimals at the most). */
 const HAIR = 1e-3;
 /** A thing of the hand a sheet may hide whole and may not cut: across, and from its top to its foot. */
-interface Span { left: number; right: number; top: number; foot: number; line?: boolean }
+interface Span { left: number; right: number; top: number; foot: number; line?: boolean; tool?: boolean }
 const shown = (el: LayoutElement): boolean => el.hidden !== true && el.box !== undefined;
 const says = (el: LayoutElement): boolean => (el.text ?? '') !== '' || el.text_key !== undefined || el.name_id !== undefined;
 const holds = (outer: Box, inner: Box): boolean =>
@@ -115,8 +115,20 @@ const wordsIn = (el: LayoutElement, x: number, y: number): Span[] => [
   ...kids(el).filter(shown).flatMap((k) => wordsIn(k, x + el.box![X]!, y + el.box![Y]!)),
 ];
 
+// Screen 15: the whole lesson stays until the hand closes. A side of the sheet can
+// cut the plate even when its top and foot clear the words. Measure a tool as
+// one piece with its count, payout and key cap, even outside the button box.
+function envelope(el: LayoutElement, x = 0, y = 0): Span {
+  const box = spanOf(el, x, y);
+  const pieces = kids(el).filter(k => shown(k) && k.opacity !== 0).map(k => envelope(k, box.left, box.top));
+  return pieces.reduce((a, b) => ({
+    left: Math.min(a.left, b.left), right: Math.max(a.right, b.right),
+    top: Math.min(a.top, b.top), foot: Math.max(a.foot, b.foot),
+  }), box);
+}
+
 /**
- * What the hand lays where a sheet over `card` may come: every other card with its tags, every tool, every
+ * What the hand lays where a sheet over `card` may come: every other card with its tags, every
  * group that is no ground of the card (the strip of the build), each whole; and every line of words of
  * anything else (`line`: the title, the figures of the ride), which is not of the choice and is never hidden.
  * What lies under the layer that dims the page (the last bare thing as large as the page) is not read: the
@@ -127,7 +139,9 @@ function thingsAbout(elements: readonly LayoutElement[], card: LayoutElement, pa
   elements.forEach((el, n) => { if (shown(el) && kids(el).length === 0 && !says(el) && holds(el.box as Box, page)) from = n + 1; });
   return elements.slice(from).filter((el) => el !== card && shown(el)).flatMap((el) => {
     if (isCard(el)) return [cardSpan(el)];
-    if (isTool(el) || (kids(el).some(shown) && !holds(el.box as Box, card.box as Box))) return [spanOf(el)];
+    if (el.part === 'plate.lesson' || el.name.startsWith('title banner ')) return [{ ...envelope(el), line: true }];
+    if (isTool(el)) return [{ ...envelope(el), tool: true }];
+    if (kids(el).some(shown) && !holds(el.box as Box, card.box as Box)) return [spanOf(el)];
     return wordsIn(el, 0, 0).map((t) => ({ ...t, line: true }));
   });
 }
@@ -142,12 +156,13 @@ function thingsAbout(elements: readonly LayoutElement[], card: LayoutElement, pa
  * which): else of every such rest the SHORTEST stands, so the least is hidden and the least of the sheet is
  * bare; of two as short, the one nearest its card's top.
  */
-function rest(top: number, foot: number, need: number, page: Box, things: readonly Span[]): { y: number; tall: number } {
+function rest(top: number, foot: number, need: number, page: Box, things: readonly Span[]): { y: number; tall: number } | null {
   const [pageTop, pageFoot] = [page[Y], page[Y] + page[H]];
   const cut = (edge: number): boolean => things.some((t) => t.top + HAIR < edge && edge < t.foot - HAIR);
   const hides = (from: number, to: number): boolean => things.some((t) => t.line === true && t.top < to - HAIR && from < t.foot - HAIR);
   const rests = (from: number, to: number): boolean => !cut(from) && !cut(to) && !hides(from, to);
   const tall = Math.max(need, foot - top);
+  if (tall > page[H] + HAIR) return null;
   const first = kept(top, tall, pageTop, page[H]);
   if (rests(first, first + tall)) return { y: first, tall };
   const edges = [pageTop, pageFoot, ...things.flatMap((t) => [t.top, t.foot])];
@@ -158,8 +173,10 @@ function rest(top: number, foot: number, need: number, page: Box, things: readon
     ...feet.map((f): [number, number] => [Math.min(top, f - need), f]),
     ...tops.flatMap((t) => feet.map((f): [number, number] => [t, f])),
   ].filter(([t, f]) => f - t >= need - HAIR && t >= pageTop - HAIR && f <= pageFoot + HAIR && rests(t, f));
-  if (pairs.length === 0) return { y: first, tall };
-  const [y, end] = pairs.reduce((best, pair) => {
+  if (pairs.length === 0) return null;
+  // After the first rest fails, prefer keeping all the controls visible.
+  const clear = pairs.filter(([a, b]) => !things.some(t => t.tool && t.top < b - HAIR && a < t.foot - HAIR));
+  const [y, end] = (clear.length ? clear : pairs).reduce((best, pair) => {
     const less = pair[1] - pair[0] - (best[1] - best[0]);
     return less < -HAIR || (less <= HAIR && pair[0] > best[0]) ? pair : best;
   });
@@ -357,21 +374,42 @@ function cardSheet(elements: LayoutElement[], card: LayoutElement, c: HandCard, 
   // from the left (the phones, the iPad's rows at the largest Text size: the card's words stand right of its
   // picture and begin on one edge) the sheet's lines begin on one edge too: a stat line broken over two lines
   // reads down one edge, and the sheet stands over a card whose words the eye has just read from that edge.
-  const wide = card.box[W]!;
-  const lines = groups();
   const inset = kitInset(card, file);
-  const laid = stack(lines, wide, inset, file, p.pad / HALVES, p.name?.align === 'left' ? 'left' : 'center');
-  // BY INK, as a reader measures: the capitals of the first line and the baseline of the last stand at the inset,
-  // so the air a line's box holds over its capitals and under its baseline is no part of the sheet's height.
-  const flat = lines.flat();
-  const air = flat.length === 0 ? { over: 0, under: 0 } : { over: inkAir(flat[0]!, file).over, under: inkAir(flat[flat.length - 1]!, file).under };
-  const need = Math.ceil((laid.height - air.over - air.under) * HALVES - HAIR) / HALVES;
   const page = pageOf(elements);
-  const x = kept(card.box[X]!, wide, page[X], page[W]);
-  const top = card.box[Y]! + Math.min(0, ...kids(card).filter((el) => el.hidden !== true && el.box !== undefined).map((el) => el.box![Y]!));
-  // Never shorter than its card (no line of the card shows under the sheet), and at rest on borders (`rest`).
-  const about = thingsAbout(elements, card, page).filter((t) => t.left < x + wide - HAIR && x < t.right - HAIR);
-  const { y, tall } = rest(top, card.box[Y]! + card.box[H]!, need, page, about);
+  const own = cardSpan(card);
+  const around = thingsAbout(elements, card, page);
+  const measure = (x: number, wide: number) => {
+    const lines = groups();
+    const laid = stack(lines, wide, inset, file, p.pad / HALVES, p.name?.align === 'left' ? 'left' : 'center');
+    // By ink: air over the first capitals and under the last baseline is not part of the height.
+    const flat = lines.flat();
+    const air = flat.length === 0 ? { over: 0, under: 0 } : { over: inkAir(flat[0]!, file).over, under: inkAir(flat[flat.length - 1]!, file).under };
+    const need = Math.ceil((laid.height - air.over - air.under) * HALVES - HAIR) / HALVES;
+    // A group wider than the covered part of it cannot be hidden whole. Treat
+    // it like a line at this width, including on a remeasured bank of columns.
+    const about = around.filter(t => t.left < x + wide - HAIR && x < t.right - HAIR)
+      .map(t => t.left < x - HAIR || t.right > x + wide + HAIR ? { ...t, line: true } : t);
+    const place = rest(own.top, own.foot, need, page, about);
+    return place && { x, wide, ...place, flat, laid, air };
+  };
+  let fit = measure(own.left, card.box[W]!);
+  if (!fit) {
+    // No legal height in this column. Rewrap the same facts over whole adjacent
+    // columns, narrowest first. Never revert to the rejected, overlapping box.
+    const cards = elements.filter(isCard).map(cardSpan);
+    const lefts = [...new Set(cards.map(c => c.left).filter(x => x <= own.left))];
+    const rights = [...new Set(cards.map(c => c.right).filter(x => x >= own.right))];
+    const banks = lefts.flatMap(x => rights.map(r => ({ x, r })))
+      .filter(({ x, r }) => r - x > card.box![W]! + HAIR && x >= page[X] && r <= page[X] + page[W]
+        && cards.every(c => c.right <= x || c.left >= r || (x <= c.left && r >= c.right)))
+      .sort((a, b) => (a.r - a.x) - (b.r - b.x));
+    for (const { x, r } of banks) {
+      fit = measure(x, r - x);
+      if (fit) break;
+    }
+  }
+  if (!fit) return null;
+  const { x, wide, y, tall, laid, air, flat } = fit;
   // Where the face is fixed taller than its words ask (never shorter than its card; at rest on a border), the
   // block stands in the middle top to bottom: as much face over the first capitals as under the last baseline.
   const down = (tall - laid.height + air.under - air.over) / HALVES;
