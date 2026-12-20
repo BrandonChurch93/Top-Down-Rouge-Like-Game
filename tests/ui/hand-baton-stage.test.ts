@@ -3,6 +3,7 @@
 // reader, latch, focus, hit targets, hand player, reducer and replay are real.
 import { expect, it } from 'vitest';
 import { createCore, releaseHand } from '../../src/app/core';
+import { handPressKey } from '../../src/app/hand-baton';
 import { momentData } from '../../src/app/hand-moment/data';
 import { PAD, PAD_AXES, PAD_SOURCES, PadReader, padSource } from '../../src/app/inputs/gamepad';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
@@ -84,8 +85,8 @@ function ride() {
   const taps = new TapWatch();
   const ring = () => focus.peek(core.screen(), controls());
   const screen = () => core.screen().id + '/' + core.screen().moment;
-  // Mirror game.ts:1951-1987, not an improved key or a synthetic invalidation.
-  const key = () => screen() + '/' + hand().handNo;
+  // Proposed replacement for the page's handKey; the rest of its routing stays modeled.
+  const key = () => handPressKey(core.screen(), core.state()?.run.overlay ?? null);
   const card = (c: { id: string; name: string }) => {
     core.handFocus(c);
     const fact = core.ui().handFocus;
@@ -261,4 +262,34 @@ it('Losing the controller drops a pending choice and consumes the fresh resume p
   expect(r.words()).toEqual([]);
   expect(r.picks()).toEqual([]);
   expect(r.hand().cards).toEqual(r.original.cards);
+});
+
+it('A held through a controller Reroll cannot take the new deal until another press and lift', () => {
+  const r = ride();
+  const charges = structuredClone(r.core.state()!.charges);
+  const spent = { ...charges, reroll: charges.reroll - 1 };
+  r.press();
+  const at = r.tick();
+  expect(r.pad(PAD.a, PAD.x).intents).toContainEqual({ kind: 'reroll' });
+  r.core.step();
+  const deal = structuredClone(r.hand());
+  expect(deal.handNo).toBe(r.original.handNo);
+  expect(deal.op).toBe(r.original.op + 1);
+  expect(deal.inputFrom).toBe(at + ticksOf(momentData().guardS));
+  expect(deal.cards[0]!.item).not.toBe(r.original.cards[0]!.item);
+  expect(deal.cards[0]!.item).not.toBeNull();
+  expect(r.moment()).toMatchObject({ name: 'swap', step: 0, before: r.original.cards });
+  expect(r.core.state()!.charges).toEqual(spent);
+  r.cross();
+  expect(r.lifts.holds(a)).toBe(true);
+  expect(r.lift()).toBe('rest');
+  expect(r.picks()).toEqual([]);
+  expect(r.words()).toEqual([['reroll']]);
+  expect(r.hand()).toEqual(deal);
+  r.press();
+  expect(r.lift()).toBe('choice');
+  expect(r.picks()).toMatchObject([{ type: 'handPicked', position: 0, handNo: deal.handNo, card: deal.cards[0] }]);
+  expect(r.words()).toEqual([['reroll'], ['pick', 0]]);
+  expect(r.tools()).toMatchObject([{ tool: 'reroll', handNo: deal.handNo, position: null }]);
+  expect(r.core.state()!.charges).toEqual(spent);
 });
