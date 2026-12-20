@@ -7,7 +7,9 @@ import type { LayoutElement, LayoutFile } from '../../layouts';
 import type { RunUiFacts } from '../../run-moments';
 import type { WindowLayout } from '../../window-rule';
 import { words } from '../../words';
-import { HAND_SCREEN } from '../first-hand-lesson';
+import { firstHandLesson, HAND_SCREEN } from '../first-hand-lesson';
+import { platesOf } from '../teach_captions';
+import type { LessonPlate } from '../teach_captions';
 import { laysNew } from '../hand-parts';
 import { bindGeneratedLesson } from './hand-lesson';
 
@@ -57,7 +59,7 @@ function matches(a: CreditStamp, b: CreditStamp): boolean {
     && a.by === b.by && a.chosen === b.chosen && sameBefore(a.before, b.before) && sameCards(a.cards, b.cards);
 }
 
-function current(a: CreditStamp, file: LayoutFile, state: State, ui: RunUiFacts): boolean {
+function current(a: CreditStamp, file: LayoutFile, state: State, ui: RunUiFacts, family: LayoutFile['shape']): boolean {
   const h = state.run.overlay;
   if (h?.kind !== 'hand' || state.run.end !== null || state.run.pause !== null || state.run.frozen
       || h.banishAsk !== null || ui.controllerLost || ui.handMode !== 'pick' || !ui.lesson) return false;
@@ -65,7 +67,7 @@ function current(a: CreditStamp, file: LayoutFile, state: State, ui: RunUiFacts)
   const frame = ui.handMoment;
   if (frame?.before != null && !laysNew(frame.parts)) return false;
   if (frame?.name === 'choice' || (frame?.name === 'swap' && !laysNew(frame.parts))) return false;
-  return file === a.source && file.screen_id === HAND_SCREEN && file.shape === 'sideways_phone'
+  return file === a.source && file.screen_id === HAND_SCREEN && file.shape === family
     && a.scale === file.text_scale && screen.id === HAND_SCREEN && screen.moment === a.moment
     && a.screen === screen.id && a.op === h.op && a.handNo === h.handNo && sameCards(a.cards, h.cards)
     && a.frame === (frame?.name ?? null) && a.step === (frame?.step ?? null) && a.steps === (frame?.steps ?? null)
@@ -94,11 +96,43 @@ export function bindGeneratedCredit(
   stamp: CreditStamp, lay: WindowLayout,
 ) {
   const refs = bindGeneratedLesson(elements, file, state, ui);
+  const evidence = track(refs, file, state, ui, stamp, lay, null);
+  function seal(on: readonly LayoutElement[], page: Composed) {
+    const prove = evidence.seal(on, page);
+    return function submitted(receipt: CreditSubmission): string[] {
+      if (!receipt.current || receipt.normal !== true || receipt.persistent !== true
+          || receipt.visible !== true || receipt.stale !== false || receipt.pause !== false
+          || receipt.controllerLost !== false || receipt.fade !== false) return [];
+      return prove(receipt.current, receipt.submitted);
+    };
+  }
+  return { refs, seal };
+}
+
+// The carried binder already appended its own cloned plates after handParts.
+// Take only their direct, due words, never another label or a generated lane.
+export function carriedCredit(
+  elements: LayoutElement[], file: LayoutFile, state: State, ui: RunUiFacts,
+  stamp: CreditStamp, lay: WindowLayout,
+) {
+  const due = firstHandLesson(state, ui);
+  if (!due || 'lessonLane' in file || elements === file.elements) return null;
+  const plates = platesOf(elements).filter(({ plate }) => elements.includes(plate) && !plate.hidden);
+  const refs = plates.flatMap(({ lines }) => lines.filter(line => due.keys.includes(line.text_key!)));
+  if (!refs.length) return null;
+  return track(refs, file, state, ui, stamp, lay, plates);
+}
+
+function track(
+  refs: LayoutElement[], file: LayoutFile, state: State, ui: RunUiFacts,
+  stamp: CreditStamp, lay: WindowLayout, plates: LessonPlate[] | null,
+) {
   const captured = Object.freeze({ ...stamp, cards: Object.freeze([...stamp.cards]),
     before: stamp.before === null ? null : Object.freeze([...stamp.before]) });
   const { widthPx, heightPx } = lay;
   const epoch = JSON.stringify([captured.cards, ui.lessonsSeen, ui.handMoment ?? null]);
-  const fresh = () => current(captured, file, state, ui) && lay.family === 'sideways_phone'
+  const family = plates === null ? 'sideways_phone' : lay.family;
+  const fresh = () => current(captured, file, state, ui, family) && lay.family === family
     && lay.widthPx === widthPx && lay.heightPx === heightPx
     && epoch === JSON.stringify([captured.cards, ui.lessonsSeen, ui.handMoment ?? null]);
   const valid = fresh() && matches(captured, captured) && refs.length > 0
@@ -106,36 +140,46 @@ export function bindGeneratedCredit(
     && refs.every(ref => !!ref.text_key && ref.depth === undefined && ref.text === undefined);
   const candidates = valid ? refs.map((ref, i) => {
     const key = ref.text_key!;
-    const depth = prefix + i + '/' + key;
+    const depth = (plates === null ? prefix : 'carried hand lesson/') + i + '/' + key;
     ref.depth = depth;
-    return { ref, depth, key, text: words(key) };
+    return { ref, depth, key, text: words(key), plate: plates?.find(p => p.lines.includes(ref)) };
   }) : [];
 
   function seal(on: readonly LayoutElement[], page: Composed) {
     // A copied depth alone proves nothing. Demand its exact source word once
     // and exactly one matching range, with a unique, visible text item in it.
     function itemFor(c: typeof candidates[number]): Item | null {
-      const { ref, key, depth, text } = c;
+      const { ref, key, depth, text, plate } = c;
+      const list = plate ? plate.plate.children ?? [] : on;
+      if (plate && (plate.plate.hidden || !((plate.plate.opacity ?? 1) > 0)
+          || on.filter(el => el === plate.plate).length !== 1)) return null;
       if (!text || ref.hidden || !((ref.opacity ?? 1) > 0) || ref.text_key !== key
-          || ref.text !== undefined || ref.depth !== depth || !on.includes(ref)
-          || on.filter(el => el.depth === depth).length !== 1) return null;
+          || ref.text !== undefined || ref.depth !== depth || !list.includes(ref)
+          || list.filter(el => el.depth === depth).length !== 1) return null;
       const ranges = page.depths?.filter(d => d.name === depth);
       if (ranges?.length !== 1) return null;
       const { from, to } = ranges[0]!;
       if (!(from >= 0 && to > from && to <= page.items.length && Number.isInteger(from) && Number.isInteger(to))) return null;
       const items = page.items.slice(from, to).filter(item => item.kind === 'text');
       const item = items[0];
-      if (items.length !== 1 || item?.kind !== 'text' || item.text !== text || !visible(item, widthPx, heightPx)) return null;
+      if (items.length !== 1 || item?.kind !== 'text' || !visible(item, widthPx, heightPx)) return null;
+      if ((plate ? item.text.replace(/\s+/g, ' ').trim() : item.text) !== text) return null;
+      // The carried detail and any banner are laid last. A later piece over
+      // the word disqualifies it, even if the text item itself is still lit.
+      if (plate && page.items.slice(to).some(other => {
+        const a = item.rect, b = other.rect;
+        return other.alpha > 0 && a.x < b.x + b.width && b.x < a.x + a.width
+          && a.y < b.y + b.height && b.y < a.y + a.height;
+      })) return null;
       return item;
     }
     const sealed = fresh() ? candidates.map(c => ({ c, item: itemFor(c) })) : [];
-    return function submitted(receipt: CreditSubmission): string[] {
-      const now = receipt.current;
-      if (!now || receipt.submitted !== page || receipt.normal !== true || receipt.persistent !== true
-          || receipt.visible !== true || receipt.stale !== false || receipt.pause !== false
-          || receipt.controllerLost !== false || receipt.fade !== false || !matches(captured, now) || !fresh()) return [];
-      return sealed.flatMap(({ c, item }) => item !== null && itemFor(c) === item ? [c.key] : []);
+    return function prove(now: CreditStamp, submitted: Composed | null): string[] {
+      if (submitted !== page || !matches(captured, now) || !fresh()) return [];
+      const shown = sealed.filter(({ c, item }) => item !== null && itemFor(c) === item);
+      return shown.filter(({ c }) => !c.plate || sealed.every(s => s.c.plate !== c.plate || shown.includes(s)))
+        .map(({ c }) => c.key);
     };
   }
-  return { refs, seal };
+  return { fits: (now: CreditStamp) => matches(captured, now) && fresh(), seal };
 }

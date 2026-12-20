@@ -69,7 +69,7 @@ import { pctOf } from '../../src/ui/chest-extras';
 import { textScales } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
-import { SEED, WINDOW_NAMES as NAMED, composed, handLimit, windowOf } from './helpers';
+import { SEED, WINDOW_NAMES as NAMED, presentHand, handLimit, windowOf } from './helpers';
 import { oweHand } from './next-hand';
 
 /** The windows of the showcase (its list holds a note beside them). */
@@ -98,7 +98,7 @@ function takesPress(core: Core, hand: HandOverlay): boolean {
   return core.state()!.run.gateTick >= hand.inputFrom && moment !== null && moment.name === 'rest';
 }
 /** The words of the screen showing that a player can read, as the page composes them, each with its spaces made one. */
-const read = (core: Core): string[] => composed(core).items.flatMap((item) => (item.kind === 'text' && item.alpha > 0 ? [item.text.replace(/\s+/g, ' ').trim()] : []));
+const read = (core: Core): string[] => presentHand(core).items.flatMap((item) => (item.kind === 'text' && item.alpha > 0 ? [item.text.replace(/\s+/g, ' ').trim()] : []));
 /** Whether a lesson is the account's. */
 const seen = (core: Core, key: string): boolean => (core.ui().lessonsSeen ?? []).includes(key);
 

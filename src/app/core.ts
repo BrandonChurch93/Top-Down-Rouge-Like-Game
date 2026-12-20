@@ -25,7 +25,8 @@ import { atRest, momentOf as fusionMoment, onward, press as pressReveal } from '
 import { ruleKey, screens as ruleScreens, stayOver as ruleStayOver } from '../ui/binders/land_rules';
 import { CHEST_COLLECT, FIRST as FIRST_OF_A_RIDE, FIRST_CHEST, lessonsOver, screens as lessonScreens } from '../ui/binders/teach_captions';
 import { firstChestLesson, holdsFirstChestLesson } from '../ui/binders/g2/first-chest-lesson';
-import { firstHandLesson, handLessonLaid, handLessonsAfter } from '../ui/binders/first-hand-lesson';
+import { firstHandLesson, handLessonsAfter } from '../ui/binders/first-hand-lesson';
+import { prepareHand } from './hand-submit';
 import { PANE } from '../ui/binders/hand-detail';
 import type { HandLessons } from '../ui/binders/first-hand-lesson';
 import type { LessonNow, RideDevice } from '../ui/binders/teach_captions';
@@ -211,6 +212,8 @@ export type Taken = 'input' | 'screen' | 'none';
 export interface Fading { share: number; screen: ScreenNow; state: State; ui: RunUiFacts }
 
 export interface Core {
+  /** Pair a live, bound hand with its picture; drawing it never advances the rules. */
+  prepareHand(source: LayoutFile, laid: LayoutFile): ReturnType<typeof prepareHand>;
   readonly data: SimData;
   readonly store: Store;
   screen(): ScreenNow;
@@ -1097,8 +1100,9 @@ export function createCore(options: CoreOptions): Core {
     collectLessonLaid = laid;
   }
 
-  /** The lessons whose plates were laid on the hand that stood on the step before (`handLessonStep`). */
+  /** Only submitted words, accumulated until their hand closes. */
   let handLessons: HandLessons | null = null;
+  let handWindow = {};
   /**
    * The first hand's lesson due on the hand that stood after the rules' last step, by the hand's number and its
    * deal (`handLessonStep`); and the one due on the hand as it stood before that hand or that deal came (a
@@ -1111,16 +1115,14 @@ export function createCore(options: CoreOptions): Core {
   let handDueBefore: LessonNow | null = null;
   /**
    * After a step: the first hand's lessons (game-plan/SCREENS-run.md, Screen 15 (2), l.889, l.907; row O1054;
-   * the floor reader's src/ui/binders/first-hand-lesson.ts). The hand's binder lays the plates of the lesson
-   * due where they meet no card and no button of the hand's file (`layFirstHandLesson`); the app reads the same
-   * answer from the same files (`handLessonLaid`: a lesson with no plate laid is not marked as shown, LR497)
-   * and marks them: on the step the hand is gone the lessons laid on it are the account's (keepLessons), not
+   * the floor reader's src/ui/binders/first-hand-lesson.ts). A step never predicts a drawing. On the step
+   * the hand is gone, only the lessons submitted on it are the account's (keepLessons), not
    * while it stands. A ride played back gives no lesson facts and marks none.
    * PICK (as chestLessonStep's): a hand cut short by the ride's end is not marked.
    */
   function handLessonStep(state: State): void {
     if (ui.lesson === undefined) { handLessons = null; handDue = null; handDueBefore = null; return; }
-    const { over, now } = handLessonsAfter(handLessons, state, handLessonLaid(state, ui, runScreen(state, ui), lay.family, store.textSizePct()));
+    const { over, now } = handLessonsAfter(handLessons, state, []);
     if (over.length > 0) {
       keepLessons(over);
       ui.lessonsSeen = lessonsSeen();
@@ -1454,6 +1456,7 @@ export function createCore(options: CoreOptions): Core {
     kills = 0;
     evolved = [];
     fused = [];
+    handWindow = {};
     handLessons = null;
     handDue = null;
     handDueBefore = null;
@@ -1895,6 +1898,7 @@ export function createCore(options: CoreOptions): Core {
    * on no screen; it stays owed, to the next Main a run is left for or to a pack's own page.
    */
   function leaveRun(onMain = true): void {
+    handLessons = null;
     // A result left is no result left open (O2973; l.141, I1): the save lets the ended ride go. A page that reads
     // only is refused there and leaves all the same.
     if (options.resultLeftOpen === true && sim !== null && sim.state.run.end !== null && saves !== null) void saves.leaveResult();
@@ -3945,6 +3949,12 @@ export function createCore(options: CoreOptions): Core {
   }
 
   const core: Core = {
+    prepareHand(source, laid) {
+      const epoch = () => playback || gone || relay !== null ? null : handWindow;
+      return prepareHand(core, source, laid, epoch, keys => {
+        if (sim !== null) handLessons = handLessonsAfter(handLessons, sim.state, keys).now;
+      });
+    },
     data,
     store,
     onStep: null,
@@ -4040,6 +4050,7 @@ export function createCore(options: CoreOptions): Core {
     turnsLaid: () => turnsLaid,
     capRow: () => (sim !== null && last !== null ? last.capRow : capRowOfWindow()),
     setWindow(spec) {
+      handWindow = {};
       // Under the plate of a loop that threw no step comes to end a rest: the window is laid at once, and the rules are told nothing.
       if (halted) { win = spec; lay = layoutWindow(win); return; }
       if (sim === null || sim.state.run.end !== null) { applyWindow(spec); return; }
@@ -4051,6 +4062,7 @@ export function createCore(options: CoreOptions): Core {
       if (family !== lay.family) formsOf(family, true);
     },
     setTextSize(pct) {
+      if (pct !== store.textSizePct()) handWindow = {};
       store.setTextSizePct(pct);
       // The strip's height follows the Text size: a run that stands is told, as at a change of the window.
       if (sim !== null && sim.state.run.end === null && !halted) held.push(viewInput());
@@ -4067,7 +4079,7 @@ export function createCore(options: CoreOptions): Core {
     setPlayback(on) {
       playback = on;
       // A ride played back shows no lesson: its moments were reached when it was ridden (l.889, "the first time").
-      if (on) { delete ui.lesson; lessonBefore = null; }
+      if (on) { delete ui.lesson; lessonBefore = null; handLessons = null; handWindow = {}; }
     },
     press(body) { if (sim !== null && !halted) held.push(body); },
     away,
