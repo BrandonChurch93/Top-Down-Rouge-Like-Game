@@ -7,7 +7,7 @@ import { iconWidth } from '../../src/ui/beside';
 import { xpShare } from '../../src/ui/bind';
 import { handRoomPct } from '../../src/ui/binders/first-hand-lesson';
 import { roomUnderBanner } from '../../src/ui/binders/g2/banner-room';
-import { bindGeneratedHud } from '../../src/ui/binders/g2/hand-hud';
+import { bindCarriedXp, bindGeneratedHud } from '../../src/ui/binders/g2/hand-hud';
 import { reserveTemple } from '../../src/ui/binders/g2/hand-temple';
 import { FIRST, HAND_MOMENTS, screens } from '../../src/ui/binders/teach_captions';
 import { bound } from '../../src/ui/bound';
@@ -101,7 +101,7 @@ function entrance(mode: string, calm = false) {
     const { xpPulse, field } = facts.handMoment!.parts;
     const snapshot = () => JSON.stringify([original, room.file, state, facts, core.replay()!.inputs]);
     const before = snapshot();
-    const laid = original;
+    const laid = bindCarriedXp(original, room.file, state, facts, flashing);
     expect(snapshot() === before).toBe(true);
     const track = laid.elements.find(e => e.part === 'bar.xp.track')!;
     const source = room.file.elements.find(e => e.part === 'bar.xp.track')!;
@@ -153,7 +153,7 @@ it('The settled Temple hand keeps the carried track without a second light', () 
   expect(reserve).not.toBeNull();
   const temple = reserve!(original, draw);
   expect(temple).not.toBe(original);
-  const laid = temple;
+  const laid = bindCarriedXp(temple, draw.room.file, draw.state, draw.facts, draw.flashing);
   expect(laid).toBe(temple);
   const key = JSON.stringify([core.screen(), false, core.layout(), pct, {}, core.saveStands(), laid.elements]);
   const seal = core.prepareHand(draw.room.file, laid);
@@ -179,4 +179,35 @@ it('The generated sideways strip retains its own pulse and steady modes', () => 
     expect(elements.filter(e => /^(weapon|relic) slot \d+$/.test(e.name))).toHaveLength(12);
   }
   expect(JSON.stringify([side, state, facts]) === before).toBe(true);
+});
+
+it('Ambiguous wells and stale or interrupted frames keep their original page', () => {
+  const core = earn(on!);
+  const previous = fresh(core);
+  expect(core.step()).toBe(true);
+  const { original, draw, state } = fresh(core);
+  const { room, facts, flashing } = draw;
+  const light = (file: LayoutFile) => bindCarriedXp(file, room.file, state, facts, flashing);
+  const track = original.elements.find(e => e.part === 'bar.xp.track')!;
+  const replace = (part: typeof track) => ({ ...original, elements: original.elements.map(e => e === track ? part : e) });
+  const lit = light(original);
+  expect(lit).not.toBe(original);
+  for (const file of [lit, room.file, side, previous.original,
+    { ...original, shape: side.shape }, { ...original, text_scale: side.text_scale / 2 },
+    { ...original, elements: original.elements.filter(e => e !== track) },
+    { ...original, elements: [...original.elements, structuredClone(track)] },
+    { ...original, elements: [...original.elements, { name: 'duplicate', children: [track] }] },
+    { ...original, elements: [...original.elements, original.elements.find(e => e.dim === 'play')!] },
+    replace({ ...track, hidden: true }), replace({ ...track, box: [] }), replace({ ...track, children: [] }),
+    replace({ ...track, children: [...track.children!, ...track.children!] }),
+    replace({ ...track, children: [{ ...track.children![0]!, amount: Number.NaN }] })]) {
+    const before = JSON.stringify(file);
+    expect(light(file) === file).toBe(true);
+    expect(JSON.stringify(file) === before).toBe(true);
+  }
+  expect(bindCarriedXp(original, room.file, null, facts, flashing)).toBe(original);
+  expect(bindCarriedXp(original, structuredClone(room.file), state, facts, flashing)).toBe(original);
+  expect(bindCarriedXp(original, room.file, state, { ...facts, controllerLost: true }, flashing)).toBe(original);
+  expect(bindCarriedXp(original, room.file, state, { ...facts, handMoment: null }, flashing)).toBe(original);
+  expect(bindCarriedXp(original, room.file, state, facts, '')).toBe(original);
 });

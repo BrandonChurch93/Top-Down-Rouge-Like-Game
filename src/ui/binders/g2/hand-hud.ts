@@ -1,14 +1,15 @@
-// 037:6–7, 11, 14; 057:2, 5, 7. Only the strip folded into the generated
-// sideways hand. No live screen selection, extra build strip or flight here.
+// 037:6–7, 11, 14; 057:2, 5, 7. The generated sideways strip and the
+// carried tablet's XP well. No live screen selection, extra strip or flight.
 import { settingNumber } from '../../../data/index';
 import { views } from '../../../data/views';
 import type { HandCard, State } from '../../../sim/contract/types';
-import { bindHud, bossStands } from '../../bind';
-import { runScreen } from '../../flow';
+import { bindHud, bossStands, each, xpShare } from '../../bind';
+import { HAND_STANDARD, runScreen } from '../../flow';
 import { topFileOf } from '../../hud-top';
-import type { LayoutElement, LayoutFile } from '../../layouts';
+import { loadedLayout, type LayoutElement, type LayoutFile } from '../../layouts';
 import type { RunUiFacts } from '../../run-moments';
 import { referenceLayout } from '../../status-row-bar';
+import { textScales } from '../../window-rule';
 import { bind as bindBoss } from '../boss_bar';
 import { handParts, handRestStrip } from '../hand-parts';
 
@@ -38,6 +39,58 @@ function lightXp(track: LayoutElement, pulse: number | null, flashing?: string):
   const steady = flashing !== undefined && flashing !== views.hitFlashMostPerS.order[0];
   const opacity = steady ? 1 : Math.sin(Math.PI * pulse);
   if (opacity > 0) track.children.push({ name: 'experience bar pulse', part: 'bar.fill.gold', well: true, opacity });
+}
+
+/**
+ * After bound, before the content key and prepareHand. The carried HUD is
+ * already bound and animated. Its track follows (not precedes) the dim;
+ * leave every other host and the real cyan reading exactly as supplied.
+ * A missing held source or a stale or ambiguous well keeps the ordinary page.
+ */
+export function bindCarriedXp(
+  laid: LayoutFile, source: LayoutFile, state: State | null, ui: RunUiFacts, flashing: string,
+): LayoutFile {
+  const frame = ui.handMoment;
+  if (frame?.name !== 'entrance' || !state || source.shape !== 'ipad' ||
+      source.screen_id !== HAND_STANDARD.id || source.text_scale !== Math.max(...textScales()) ||
+      laid === source || laid.elements === source.elements || laid.shape !== source.shape ||
+      laid.screen_id !== source.screen_id || laid.screen !== source.screen || laid.text_scale !== source.text_scale ||
+      source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, source.shape, Math.round(source.text_scale * PER_CENT))) return laid;
+  const hand = state.run.overlay, pulse = frame.parts?.xpPulse;
+  if (hand?.kind !== 'hand' || hand.banishAsk !== null || state.run.frozen || state.run.pause !== null ||
+      state.run.end !== null || ui.controllerLost || ui.handMode !== 'pick' || frame.before !== null ||
+      frame.by !== null || frame.chosen !== null || frame.step === null || frame.steps === null ||
+      !Number.isInteger(frame.step) || !Number.isInteger(frame.steps) || frame.step < 0 || frame.step >= frame.steps ||
+      pulse == null || !Number.isFinite(pulse) || pulse < 0 || pulse >= 1 || (pulse === 0) !== (frame.step === 0) ||
+      frame.parts.cards?.length !== hand.cards.length || hand.cards.length !== settingNumber('hand_size') ||
+      !views.hitFlashMostPerS.order.some(word => word === flashing) || runScreen(state, ui).moment !== HAND_STANDARD.moment) return laid;
+
+  const original = source.elements.find(e => e.part === 'bar.xp.track');
+  const cyan = original?.children?.[0];
+  if (!original || original.pin !== 'span_top' || !original.box || original.children?.length !== 1 ||
+      cyan?.part !== 'bar.fill.cyan' || !cyan.well) return laid;
+  let track: LayoutElement | undefined, dim: LayoutElement | undefined;
+  for (const e of each(laid.elements)) {
+    if (e.part === original.part || e.name === original.name) {
+      if (track) return laid;
+      track = e;
+    }
+    if (e.dim === 'play') {
+      if (dim) return laid;
+      dim = e;
+    }
+    if (e.name === 'experience bar pulse' || e.part === 'bar.fill.gold') return laid;
+    if ((e.name === cyan.name || e.part === cyan.part) && e !== track?.children?.[0]) return laid;
+  }
+  if (!track || !dim || dim.light !== frame.parts.field || !laid.elements.includes(dim) ||
+      laid.elements.indexOf(track) <= laid.elements.indexOf(dim)) return laid;
+  const amount = state.xp.handQueue.length ? 1 : xpShare(state);
+  const expected = { ...original, children: [{ ...cyan, amount }] };
+  if (!Number.isFinite(amount) || JSON.stringify(track) !== JSON.stringify(expected)) return laid;
+  const lit = { ...track, children: [...track.children!] };
+  lightXp(lit, pulse, flashing);
+  if (lit.children.length === track.children!.length) return laid;
+  return { ...laid, elements: laid.elements.map(e => e === track ? lit : e) };
 }
 
 /**
