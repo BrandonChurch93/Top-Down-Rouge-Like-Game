@@ -1,9 +1,10 @@
 // A bound hand, its picture, and the synchronous submission of that picture.
 // No key, step or "seen" switch is supplied by the drawing code.
 import { HAND_SCREEN } from '../ui/binders/first-hand-lesson';
-import { carriedCredit } from '../ui/binders/g2/hand-credit';
+import { bindGeneratedCredit, carriedCredit } from '../ui/binders/g2/hand-credit';
 import type { CreditStamp } from '../ui/binders/g2/hand-credit';
 import type { Composed } from '../ui/compose';
+import { loadedLaid } from '../ui/laid';
 import type { LayoutFile } from '../ui/layouts';
 import type { Core } from './core';
 
@@ -18,7 +19,25 @@ export interface HandFrame {
   submit(picture: Composed, surface: HandSurface): void;
 }
 
-/** Called on the final bound copy, before compose; seal only a picture the kit accepted. */
+// Sparse lesson deltas index the original children. Equal bytes alone do
+// not exclude a shared child, an aliased box or a frozen destination.
+function freshCopy(source: unknown, copy: unknown, visited = new Set<object>()): boolean {
+  if (source === null || typeof source !== 'object') return Object.is(source, copy);
+  if (!copy || typeof copy !== 'object' || Array.isArray(source) !== Array.isArray(copy)
+      || source === copy || visited.has(source) || visited.has(copy) || !Object.isExtensible(copy)) return false;
+  visited.add(source);
+  visited.add(copy);
+  const keys = Reflect.ownKeys(source);
+  return keys.length === Reflect.ownKeys(copy).length && keys.every(key => {
+    const a = Object.getOwnPropertyDescriptor(source, key);
+    const b = Object.getOwnPropertyDescriptor(copy, key);
+    return !!a && !!b && 'value' in a && b.writable === true && a.enumerable === b.enumerable
+      && freshCopy(a.value, b.value, visited);
+  });
+}
+
+/** Carried: final bound copy. Generated: pristine mutable clone BEFORE
+ * layout. In either case seal only the final picture the kit accepted. */
 export function prepareHand(
   core: Core, source: LayoutFile, laid: LayoutFile, epoch: () => object | null,
   received: (keys: readonly string[]) => void,
@@ -48,7 +67,43 @@ export function prepareHand(
   }
   const first = stamp();
   if (!first) return null;
-  const credit = carriedCredit(laid.elements, source, state, ui, first, lay);
+  function generated(start: CreditStamp) {
+    if (!state || start.screen !== HAND_SCREEN || !start.moment
+        || source !== loadedLaid(HAND_SCREEN, start.moment, lay.family, size)
+        || source.text_scale !== size / 100 || source.screen_id !== HAND_SCREEN
+        || source.screen !== 'Level-up cards, ' + start.moment || !freshCopy(source, laid)) return null;
+    const proof = bindGeneratedCredit(laid.elements, source, state, ui, start, lay);
+    if (!proof.refs.length || proof.refs.some(ref => !ref.depth)) return null;
+    // The generated receipt itself may only be consumed AFTER render. Check
+    // currency separately for cache reuse and again across the surface call.
+    const cards = start.cards.slice(), before = start.before?.slice() ?? null;
+    const facts = () => JSON.stringify([source, lay, cards, ui.lesson, ui.lessonsSeen,
+      ui.handMoment, ui.handFocus, ui.handDetail]);
+    const original = facts();
+    const same = (a: CreditStamp['before'], b: CreditStamp['before']) =>
+      a === null || b === null ? a === b : a.length === b.length && a.every((card, i) => card === b[i]);
+    function fits(now: CreditStamp) {
+      return now.ride === start.ride && now.window === start.window && now.source === source
+        && now.scale === start.scale && now.screen === start.screen && now.moment === start.moment
+        && now.handNo === start.handNo && now.op === start.op && now.swap === start.swap
+        && now.frame === start.frame && now.step === start.step && now.steps === start.steps
+        && now.chosen === start.chosen && now.by === start.by && same(cards, now.cards)
+        && same(before, now.before) && original === facts();
+    }
+    function seal(on: LayoutFile['elements'], picture: Composed) {
+      const submit = proof.seal(on, picture);
+      return (now: CreditStamp, drawn: Composed) => {
+        if (on !== laid.elements || !fits(now)) return [];
+        // Only the shared synchronous submit below can reach this point:
+        // stamp excludes playback, pause, loss, fades and relayout, and the
+        // visible surface returned the very same current picture.
+        return submit({ current: now, submitted: drawn, normal: true, persistent: true, visible: true,
+          stale: false, pause: false, controllerLost: false, fade: false });
+      };
+    }
+    return { fits, seal };
+  }
+  const credit = 'lessonLane' in source ? generated(first) : carriedCredit(laid.elements, source, state, ui, first, lay);
   if (!credit) return null;
   return function seal(page: Composed): HandFrame {
     const submitted = credit!.seal(laid.elements, page);
