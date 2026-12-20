@@ -316,3 +316,53 @@ it('A new deal at the same screen and card position cannot inherit a pending tap
   expect(press.lift()).toBeNull();
   expect(kept(c)).toEqual(before);
 });
+
+it('The final pixel must stay on its card or tool even within the tap dead zone', () => {
+  const c = makeCore('phoneSideways');
+  c.setRideDevice('touch');
+  toHand(c);
+  expect(c.act(reroll)).toBe('input');
+  c.step();
+  settle(c);
+  const before = kept(c);
+  const stick = new TouchStick(c.window().width, name => c.store.setting(name));
+  stick.fit(c.layout().scale * c.window().deviceScale);
+  const hold = 'run.card.tool_hold';
+  type Point = { x: number; y: number };
+  type Hit = { id: string; enabled: boolean };
+  // Full contract: a landing and its release are two points even without a single pointermove.
+  const finish: (core: Core, watch: TapWatch, held: Hit & { pointer: number }, pointer: number, up: boolean,
+    elapsed: number, hitAt: (p: Point) => Hit | null, end: Point) => { id: string } | null = releaseHand;
+  const edge = (id: string, outside: boolean) => {
+    const { controls } = composed(c);
+    // controlAt: later visible controls first, enabled first, then the dim fallback.
+    const hitAt = (p: Point) => {
+      const under = controls.filter(b => !b.unseen && b.hit.x <= p.x && p.x < b.hit.x + b.hit.width
+        && b.hit.y <= p.y && p.y < b.hit.y + b.hit.height).reverse();
+      return under.find(b => b.enabled) ?? under[0] ?? null;
+    };
+    const { hit } = controls.find(b => b.id === id)!;
+    const endX = hit.x + hit.width;
+    const down = { x: endX - 1, y: hit.y + hit.height / 2 };
+    const end = { x: outside ? endX : endX - 0.5, y: down.y };
+    const button = hitAt(down)!;
+    expect([button.id, button.enabled]).toEqual([id, id !== reroll]);
+    expect(hitAt(end)?.id === id).toBe(!outside);
+    const screen = c.screen();
+    const watch = new TapWatch();
+    const pointer = 1;
+    expect(c.handRest(button)).toBe(true);
+    watch.begin({ pointer, id, ...down, screen: screen.id + '/' + screen.moment, along: undefined });
+    // Even the outside sample survives the page's dead-zone check at pointerup.
+    expect(watch.stays(pointer, end.x, end.y, (x, y) => stick.rests(x, y))).toBe(true);
+    const sent = finish(c, watch, { pointer, id, enabled: button.enabled }, pointer, true, seconds / 2, hitAt, end);
+    expect(watch.waits(pointer)).toBe(false);
+    expect(c.handLift()).toBe('none');
+    return [sent?.id ?? null, demand(c)];
+  };
+  const ids = ['card:0', hold, reroll];
+  expect(ids.map(id => edge(id, false))).toEqual([['card:0', []], [hold, []], [null, toolWords()]]);
+  const exits = ids.map(id => edge(id, true));
+  expect(kept(c)).toEqual(before);
+  expect(exits, 'outside releases must leave no dispatch or tooltip').toEqual([[null, []], [null, []], [null, []]]);
+});
