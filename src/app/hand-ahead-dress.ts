@@ -13,7 +13,7 @@
 //  (B) THE FIRST HAND'S LESSONS (src/ui/binders/first-hand-lesson.ts, row O1054): the plates' words were in no
 //      file laid ahead (2 on the wide window, 1 on each phone).
 // Pure: no Pixi, no page, no clock. tests/app/hand-ahead-dress.test.ts rides it against the first hand.
-import { ribbonTags } from '../ui/binders/level_up';
+import { dressRoundToolCountsAhead, ribbonTags, type ToolCharges } from '../ui/binders/level_up';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, factsOf, platesOf, screens as LESSON_SCREENS, show } from '../ui/binders/teach_captions';
 import type { GivenFacts, LessonNow } from '../ui/binders/teach_captions';
 import { takesPress } from '../ui/compose';
@@ -70,8 +70,9 @@ function lessonPlates(due: LessonNow, lesson: LayoutFile): LayoutElement[] {
  * rank words stay though they hang on a number.
  * The file given is not touched: the hand is laid from it as carried.
  */
-export function handAheadFile(file: LayoutFile, ui: RunUi, lessons: (moment: string) => LayoutFile | null): LayoutFile {
+export function handAheadFile(file: LayoutFile, ui: RunUi, lessons: (moment: string) => LayoutFile | null, charges: ToolCharges): LayoutFile {
   const ahead = ribbonTags(aheadFile(file, (el) => takesPress(el) || RANK_WORDS.test(el.name)));
+  dressRoundToolCountsAhead(ahead, charges);
   const due = lessonAhead(ui);
   const lesson = due === null ? null : lessons(due.moment);
   if (due === null || lesson === null) return ahead;

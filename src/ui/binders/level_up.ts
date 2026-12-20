@@ -1303,12 +1303,19 @@ const TOOL_ICONS = {
   skip: { dark: 'icon.tool.skip', light: 'icon.tool.skip.light' },
 };
 
+export type ToolCharges = Readonly<Pick<State['charges'], 'reroll' | 'hold' | 'banish'>>;
+
+/** Dress only the three counts on the ahead copy; no Skip payout is known yet. */
+export function dressRoundToolCountsAhead(file: BindContext['file'], charges: ToolCharges): void {
+  roundTools(file.elements, file, charges, true);
+}
+
 /**
  * 037:5. The carried control owns its action, state and fade. Its hit box includes the cap and
  * the top of the badge; the round face has its own square. Read the tool by name even on the
  * Cancel step, and keep the Skip payout already bound from this hand's cost.
  */
-function roundTools(elements: LayoutElement[], file: BindContext['file'], charges: State['charges']): void {
+function roundTools(elements: LayoutElement[], file: BindContext['file'], charges: ToolCharges, ahead = false): void {
   // 057:4: the old sideways rail is not a place to ship the new row.
   if (file.shape === 'sideways_phone') return;
   const t = handInputs.tools;
@@ -1343,7 +1350,18 @@ function roundTools(elements: LayoutElement[], file: BindContext['file'], charge
   const across = Math.sqrt(r ** 2 - (r + rise - badge / HALVES) ** 2);
   const side = d * t.icon_share;
   const iconTop = (badge + rise + d - overlap - side) / HALVES;
+  const count = (el: LayoutElement, id: keyof ToolCharges): LayoutElement => ({
+    name: `${el.name} count`, box: [r + across - badge / HALVES, 0, badge, badge],
+    part: 'badge.count', style: 'number', text: String(charges[id]), ...figure,
+  });
   tools.forEach(({ el, id, cap }, i) => {
+    if (ahead) {
+      if (id !== 'skip') {
+        delete el.size;
+        el.children = [...kids(el), count(el, id)];
+      }
+      return;
+    }
     const lit = el.state === 'selected' || el.state === 'armed';
     const iron = id === 'skip' || el.off === true || el.state === 'disabled';
     const part = iron ? 'button.round.iron' : lit ? 'button.round.lit' : 'button.round.gold';
@@ -1357,7 +1375,7 @@ function roundTools(elements: LayoutElement[], file: BindContext['file'], charge
       el.text_key = 'run.card.tool_skip';
       pieces.push({ ...payout, ...figure, box: [r - step / HALVES, 0, step, badge], part: 'badge.count.wide' });
     } else {
-      pieces.push({ name: `${el.name} count`, box: [r + across - badge / HALVES, 0, badge, badge], part: 'badge.count', style: 'number', text: String(charges[id]), ...figure });
+      pieces.push(count(el, id));
     }
     if (cap) {
       const h = overlap + drop;

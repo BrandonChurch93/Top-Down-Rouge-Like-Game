@@ -1729,7 +1729,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const told = { ride: state !== null && state.run.end === null && !core.fixed(), lay, pct, face: kit.face(), clocked, hand: core.screen().id === HAND_SCREEN };
     const deed = aheadRule.next(told);
     if (deed === 'drop') { painter.ahead(null); return; }
-    if (deed !== 'make') return;
+    if (deed !== 'make' || state === null) return;
     if (!hasLayout(HAND_STANDARD.id, HAND_STANDARD.moment, lay.family, pct)) return;
     // Asked for where it is not held (src/app/forms.ts): made ahead at the picture after it has come.
     const file = forms.get(HAND_STANDARD.id, HAND_STANDARD.moment, lay.family, pct);
@@ -1739,7 +1739,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // What the hand lays that no sample of its file holds is laid with it (src/app/hand-ahead-dress.ts): the lessons' file of
     // the hand the account still owes, where the page holds it (a ride's own forms, src/app/forms.ts `rideForms`).
     const lessons = (moment: string): LayoutFile | null => (hasLayout(LESSONS, moment, lay.family, pct) ? forms.get(LESSONS, moment, lay.family, pct) : null);
-    const ahead = compose(handAheadFile(file, core.ui(), lessons), lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
+    const ahead = compose(handAheadFile(file, core.ui(), lessons, state.charges), lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, cut, well, iconWidth: iconWide, shut: core.shut });
     // The widths' table was asked for and has not come: the words would be laid as they are not at the hand. Again at the next picture.
     if (widthsOwed() !== null) return;
     aheadRule.made(told);

@@ -66,7 +66,7 @@ function aheadOf(window: string): { core: Core; laid: Composed } {
   core.act('menu.title.ride');
   stepTo(core, 'hud');
   const file = fileOf(core, HAND_STANDARD.id, HAND_STANDARD.moment)!;
-  const ahead = handAheadFile(file, core.ui(), (moment) => fileOf(core, LESSON_SCREENS[0], moment));
+  const ahead = handAheadFile(file, core.ui(), (moment) => fileOf(core, LESSON_SCREENS[0], moment), core.state()!.charges);
   return { core, laid: compose(ahead, core.layout(), { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, shut: core.shut }) };
 }
 
@@ -117,7 +117,7 @@ describe('the lessons of the first hand are laid ahead', () => {
     stepTo(core, 'hud');
     const file = fileOf(core, HAND_STANDARD.id, HAND_STANDARD.moment)!;
     const before = JSON.stringify(file);
-    const ahead = handAheadFile(file, core.ui(), () => null);
+    const ahead = handAheadFile(file, core.ui(), () => null, core.state()!.charges);
     expect(ahead.elements.length).toBe(file.elements.length);
     expect(JSON.stringify(file)).toBe(before);
   });
@@ -164,7 +164,7 @@ function warmTools(core: Core) {
     const button = file.elements.find((el) => el.name === `tool ${tool}`)!;
     return words(toolKey(tool), button.vars);
   });
-  const ahead = handAheadFile(file, core.ui(), (moment) => fileOf(core, LESSON_SCREENS[0], moment));
+  const ahead = handAheadFile(file, core.ui(), (moment) => fileOf(core, LESSON_SCREENS[0], moment), core.state()!.charges);
   const laid = compose(ahead, core.layout(), { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, shut: core.shut });
   expect(JSON.stringify(file)).toBe(before);
   expect(core.state()!.charges).toEqual(charges);
