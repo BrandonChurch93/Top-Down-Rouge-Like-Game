@@ -4,6 +4,7 @@ import { composed, handLimit, layoutFile, makeCore, stepTo } from '../app/helper
 import { legalPicks } from '../../src/sim/cards/hand';
 import { toolTold, type ToolTold } from '../../src/sim/cards/told';
 import { bound } from '../../src/ui/bound';
+import { handAlcove } from '../../src/ui/binders/g2/hand-alcove';
 import { REASON } from '../../src/ui/binders/hand-detail';
 import { CARD_TOOLS, FIRST_CARD, platesOf } from '../../src/ui/binders/teach_captions';
 import { compose, type Item } from '../../src/ui/compose';
@@ -54,11 +55,15 @@ function frame(c: Core) {
   const state = c.state()!;
   const file = bound(id, source, state, ui, true, sibling, c.view());
   const options = { words, nameOf, deviceScale: c.window().deviceScale, overScene: true, shut: c.shut };
-  return { source, file, ui, state, layout, options };
+  return { source, file, ui, state, layout, options, sibling, view: c.view() };
 }
 type Frame = ReturnType<typeof frame>;
 function place(input: Frame): LayoutFile {
-  return input.file;
+  const result = handAlcove({ ...input, sibling: moment =>
+    input.source.screen.endsWith(', ' + moment) ? input.source : input.sibling(moment) });
+  if (!result) throw new Error('No free bay on ' + input.source.screen + ': ' +
+    JSON.stringify([input.ui.handDetail, input.ui.handFocus, input.layout.safe, input.file.elements.filter(detail)]));
+  return result;
 }
 
 function check(c: Core, tool: Tool, by: string, failures: string[]) {
@@ -153,4 +158,44 @@ it('Wide tool help leaves both lessons and every choice clear', () => {
   // Skip has no charge counter. Supplies give its genuine unavailable reason.
   inspect(open(true), ['skip']);
   expect(failures, 'tool detail overlaps a protected surface or misses its free side bay').toEqual([]);
+});
+
+it('Only a current unambiguous computer tool can open an alcove', () => {
+  const c = open();
+  expect(handAlcove(frame(c))).toBeNull();
+  c.handFocus(composed(c).controls.find(t => t.id === 'run.card.tool_reroll')!);
+  const input = frame(c);
+  const { source, layout, ui } = input;
+  expect(handAlcove({ ...input, state: null })).toBeNull();
+  expect(handAlcove({ ...input, sibling: () => null })).toBeNull();
+  expect(handAlcove({ ...input, sibling: () => ({ ...source, text_scale: 1.25 }) })).toBeNull();
+  expect(handAlcove({ ...input, sibling: () => ({ ...source, screen: '' }) })).toBeNull();
+  expect(handAlcove({ ...input, layout: { ...layout, family: 'ipad' } })).toBeNull();
+  expect(handAlcove({ ...input, ui: { ...ui, handDetail: { tool: 'tool skip' } } })).toBeNull();
+  expect(handAlcove({ ...input, ui: { ...ui, handFocus: { card: 0 } } })).toBeNull();
+  expect(handAlcove({ ...input, sibling: () => input.file })).toBeNull();
+});
+
+it('Asymmetric safe edges can reverse the bay but never shrink a line', () => {
+  const c = open();
+  c.handFocus(composed(c).controls.find(t => t.id === 'run.card.tool_reroll')!);
+  const input = frame(c);
+  const { layout, file, options } = input;
+  const row = compose(file, layout, options).controls.filter(t => tools.some(k => t.id === 'run.card.tool_' + k));
+  const start = Math.min(...row.map(t => t.hit.x));
+  const end = Math.max(...row.map(t => right(t.hit)));
+  // Static negative hosts: reserve either one or both side areas, holding the block fixed.
+  const inset = (x: number, edge: number) => ({ ...input, layout: { ...layout,
+    safe: { ...layout.safe, x, width: edge - x } } });
+  const original = file.elements.find(detail)!;
+  const panel = (f: Frame) => place(f).elements.find(detail)!;
+  const left = panel(input);
+  const shifted = inset(start, right(layout.safe));
+  const other = panel(shifted);
+  const at = (p: LayoutElement) => blockRect(layout, { x: p.box![0]!, y: p.box![1]!, width: p.box![2]!, height: p.box![3]! });
+  expect(right(at(left))).toBeLessThan(start);
+  expect(at(other).x).toBeGreaterThan(end);
+  const typography = (p: LayoutElement) => p.children!.map(k => [k.text_key, k.size, k.style, k.scales]);
+  for (const p of [left, other]) expect(typography(p)).toEqual(typography(original));
+  expect(handAlcove(inset(start, end))).toBeNull();
 });
