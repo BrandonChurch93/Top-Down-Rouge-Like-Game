@@ -3607,7 +3607,13 @@ export function createCore(options: CoreOptions): Core {
     const shows = moves && mixed === 'finger';
     if (on !== null && 'card' in on && mixed === 'finger') mixed = shows ? 'shown' : null;
     if (on !== null || (ui.handFocus ?? null) !== null) ui.handFocus = shows ? null : on;
-    if (moves) opens(on.card);
+    if (moves) {
+      // A different open choice ends a pending card tap, even if its row
+      // still covers the landing or focus comes back before the lift.
+      // A completed read still closes at lift; a tool owns its own press.
+      if (resting !== null && 'card' in resting.on && !resting.read) handCancel();
+      opens(on.card);
+    }
   }
   /** The fact of the prompt's caps stands only while the Banish prompt does (`Core.promptCaps`). */
   function promptCaps(caps: RunUiFacts['promptCaps']): void {
