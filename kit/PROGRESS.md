@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 20, 2026, status 482. 2:28 AM MT checkpoint, Astra. Phase 2 in progress. MEASURED default Face on PC and Second thumb aim on touch landed in main and the public play copy. Rode right and hit left without clicking. Level Up layout changes remain on test branches. STATED about 36 percent; Jan 13, 2027 estimate. No decision.
+
 - Dec 20, 2026, 1:30 AM MT checkpoint, status 481 on Astra. Phase 2. MEASURED test correction on its own branch, not a change to the game. The first card tip is missing in four of twelve layouts; the tools tip in nine. One tablet case makes 26 textures against 25 allowed. Main and public play unchanged. STATED about 36 percent, Jan 13, 2027. No decision.
 
 - Dec 20, 2026, 1:03 AM MT checkpoint, status 480 on Astra. Phase 2. MEASURED the opening riding lesson stays clear of the Knight on PC and landscape phone. The two missing seal images are on the Level Up branch; the earlier test selection omitted them. New checks under way. No change on main or public play. STATED about 36 percent, Jan 13, 2027. No decision.
@@ -1427,9 +1429,16 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 599 - Charge Warning on Phone at 08m00 - 393x852.jpg. 195272 B SHA256 49ddf998fcfe804fd6298ddbe428c02be817ac192ca6bed5b066562e83316a18. C475 seed zero, PC at half and simulated upright phone at a third. Working art, not approved.
 - Dusk Knight - Screenshot 600 - Automatic Pause on Tablet at 00m00 - 1024x768.jpg. 331964 B SHA256 b46f1ce75a6d1b020573de82cc387fa0eeecdabb5f8c15fac9ac711c1feaf92d. J simulated tablet, software drawing. Play address instead of video.
 
-Next screenshot number: 601.
+- Dusk Knight - Screenshot 601 - Riding Right With the Mouse Left at 00m07 - 1303x544.jpg. 164457 B SHA256 0140558df12d66a3a0db62d3d4175bfc367582dad388adddae4aaae549d2554b.
+- Dusk Knight - Screenshot 602 - Greatsword Strikes Left at 00m08 - 1303x544.jpg. 163897 B SHA256 c7df0470c9e5c05cd658646612cd8b0952d17bbd90ce7a6d49ed583d573ef065. 601-602 signed out, returning PC, play copy at 78 percent, game only.
+- Dusk Knight - Screenshot 603 - Steering Left and Aiming Down-Right - 390x844.jpg. 84780 B SHA256 5876ee1ab94d23e6c928a0ff6dc2f5bcb38e54111208db4c6ed0a2c353639185. Same main, local simulated phone.
+- Dusk Knight - Screenshot 604 - Reroll Covers Two Card Descriptions - 1024x768.jpg. 200822 B SHA256 5e94cc09790aa37cd9cf486d3462e735a1223b96060cd71324bb5d6a4817f570. Tablet test branch H, fault open. Working pictures not approved. Play address in place of a video.
+
+Next screenshot number: 605.
 
 ## Clock
+
+Dec 20, 2026, status 482. MEASURED 481 marked 1:40:03 AM MT. Start 1:46:34, tick 2:25:01 AM MT: 282.29 h Phase 2. Game and film quality clocks each 0 h used/18 left. Neither started. Score and lowest UNKNOWN. No render, music, ElevenLabs, new reference or Planner pick. Play review 1 nonblocking.
 
 Dec 20, 2026, status 481. MEASURED 480 marked 1:08:20 AM MT. Tick 1:30:54 AM MT, build 281.44 h in Phase 2. Quality game 0 h used/18 left, film 0/18, neither started. Score and lowest UNKNOWN. No new reference, override, planner pick, music, render or ElevenLabs. Play review 1 nonblocking.
 
@@ -1851,6 +1860,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 20, 2026, status 482. Take C475 independently; do not ship either Level Up branch. One override landed, mouse_control_mode in game-plan/BALANCE-feel.md:532 off to face (065:6, Dec 16). Second thumb aim on (064). Keep the knight drawn left or right to match aim, not travel, open pending play (065:7). Keep all card facts visible, limit 25 unchanged. A lesson file with room for the words is not a lesson a player can see.
 
 - Dec 20, 2026, status 481. Measure from the design box, not a moving tool. Keep every expected fault and the full tablet ceiling. Fix the work done on opening rather than losing a label or mount effect. No device speed inferred from the automatic pause on a software run. The hand and controls are separate.
 
@@ -2910,6 +2921,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 20, 2026, status 482. Check saved choices and aim in play. Verify lesson selection on real card and tool states, first-show tracking, pickup after automatic pause, C24 Skip and every text size. Desktop worst and evolve make 26 of 25 textures on H; tablet Reroll crosses both cards. Keep 15 marked O2673 cases until evidence, O1569 plinth open. No full gate from subset reports. Old rides may not resume.
 
 Dec 20, 2026, status 481. Land C475 controls after final memory and release checks. Live lacks default Face and second thumb. Check the 065:7 side in motion. Keep 16 route results distinct from a whole gate; four subset reports exit 1. On J: fix and prove O2673 lesson positions, tablet evolve limit, play after automatic pause, round tool states, C24 Skip and worst hands. Check all text sizes, preserve the first plate. O1569 Greatsword plinth remains.
 
@@ -4917,6 +4930,9 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 20, 2026, status 482. MEASURED main parts check PASS, 2304 active: 326 built, 1965 stand-ins, 13 fallback. Four-window picture-memory PASS (140 rows plus verdict; 229 NEVER MADE are not passes). Tablet LA1.10 twice 61502 steps, peak 242299412 B. Review dist 1137 files, 190046118 B, sum 207d89b1fa5d0a8be20de3172ef91d8d3dd4e40a244e566dbcf535e7bda44cca. Signed-out PC loaded index-DOKpeMtE.js.
+MEASURED lesson room, 21 paths over 56a82543: 30 failures then 72/72 in generator test; 18 layouts, six picks unchanged. Next: actual lesson stage. H on J: six cache-label failures then 17 and 10 passes. Worst/evolve first draw by window: tablet 21/23 (evolve was 26), phone upright 22/22, sideways 22/18, desktop 26/26. Test branches, no device speed claim.
+
 Dec 20, 2026, status 481. MEASURED 56a82543 changes only tests/app/first-hand-lesson-windows.test.ts on J. The first run used a tool for scale and origin and reported 11 unexpected results. The corrected test uses designBox. Rebuilt the blob, tree and commit from the patch. Matched 34 ordinary passes and the same 15 marked cases by rule and name to all twelve rows. No overlaps with controls. No player-facing fix yet.
 MEASURED first missing: PC 150, upright 150, sideways 125/150. Tools present only on PC 100 first, tablet 150 second and sideways 100 second. Room short on PC 125 (21.5 vs 60.5) and tablet 150 (18 vs 43.5). These are layout measurements, not twelve live rides.
 MEASURED J hand-worst-check --window=ipad step 621 opening textures 19/24/19/26/21 dealt/worst/raised/evolve/fusion. FAIL evolve 26 of 25 alone. All three Evolve Ready labels present, 50 of 100 writes and 23 of 42 draws. No more textures, lays or writes next frame. Receipt b3b8afb1dc5d6ab50be0ab1b5075e3481a2a05901f5fb4e1758b45c31cc10bff. STATED upright 20/25/24/24/18. Not a timing result.
@@ -5529,6 +5545,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 20, 2026, status 482. MEASURED four active 2:28:14 AM MT on Astra. Pine cm9183/84/87/93 lessons, Nutmeg cm9186/92 desktop labels, Cress cm9191 tool caption, Hazel cm9118 play checks. One owner for each issue and an independent run; other checks returned. Willow cm9190 notes standby.
+
 Dec 20, 2026, status 481. MEASURED six active at 1:30 AM MT on Astra: Maple cm8933/35/37 C475 memory, Sage cm9014 layout, Daphne cm9019 paint, Chervil cm9029/30 frame, Saffron cm9035 first draw and Juniper cm9036 lessons. These are the distinct live checks and owners, with the sideways checkout stopped on a verifier error. Cedar cm9013/31 notes standby.
 
 Dec 20, 2026, status 480. MEASURED five active at 1:03 AM MT on Astra. Maple cm8933/35/37 C475 memory. Anise cm8938 J title and seal, Basil cm8939 text/motion/replay, Clove cm8940 lesson, Dill cm8941 kit 25 inputs only. These are the independent remaining groups; stock test rows sharing a checkout run in sequence. Linden cm8936 on standby for notes only.
@@ -5837,6 +5855,8 @@ none
 none
 
 ## Push log
+
+- Dec 20, 2026, status 482. MEASURED 2869 heads at 2:28 AM MT. Main 40919ba5005996b1f85b0218f126c685e028b74e fast-forward 1:43:32 AM MT from f1b70b1c713c8b25432fe4e029ab7d51108be3ba (74 commits, 209 paths), pushed and verified, public copy updated 2:18 AM MT. agent/apps-hand-room-482 8a63a84b0b8646894eefae4d1add5c04a74e6446 and agent/app-hand-ahead-481 dc4394efb873313045a623ee0eac981076c007c6 held separately. Notes parent a574244f7a3b3bb85b10b51f61376d2d61abde47. No force or rebase.
 
 - Dec 20, 2026, status 481. MEASURED 2867 remote heads at 1:30 AM MT. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba, public d323d3f2. Notes parent 7ce066e2c913df11cb55423c480da9d751ad71a3. agent/lesson-layout-measure-481 56a825432c5347fe0dad0eba26a870c1e0d3d577 over trial/hand-475 8f0482e49d9cec2d9df6d57e6deefe0958c857e1. agent/capture-land-seal-475 40919ba5005996b1f85b0218f126c685e028b74e. No rebase or force.
 
@@ -6200,6 +6220,10 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 20, 2026, status 482. LOOKED AT 601-602: 00:07 to 00:08 at 100/100. D held with the mouse left, paving scrolls left. Greatsword hits on the left, 8 damage and 12 to 14 kills. This was a retry on a returning browser after an incompatible ride, not a clean first visit.
+- 603 two rings at 00:13. Left stays left, aiming thumb down-right, blade down-right, 95/100. On the simulated phone holding the Lance showed Halo; a fresh tap equipped it.
+- 604 at 45/100. Reroll help hides the ends of the Halo and Gilded Spurs lines on the Lance card and the starts of the Blight Veins and Gambler's Bones lines on Blight Curse. Check left and right edges as well as top and bottom.
 
 - Dec 20, 2026, status 481. LOOKED AT 598 and 599. Both fights at 08:00, level 18, 110/110 inside the red band with chevrons pointing left. PC 305 gold/1738 kills. Phone 252/1834, a crowd on the left, one stick below. Not evidence of second thumb aim or extra clears.
 - 600 tablet. The game stalled and paused itself at 00:00 with a rank 1 Greatsword, zero hits, gold and kills, before Level Up. Software only, not a hardware verdict.
