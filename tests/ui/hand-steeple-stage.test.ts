@@ -1,6 +1,8 @@
 // The first instruction on the carried phone hand. Exercise the real round
 // controls, not the two rows that the unbound sample happens to reserve.
 import { beforeAll, expect, it } from 'vitest';
+import { settingNumber } from '../../src/data/index';
+import { bindSteeple } from '../../src/ui/binders/g2/hand-steeple';
 import { layoutFile, makeCore, toHand } from '../app/helpers';
 import styles from '../../src/data/ui/styles.json';
 import { bound } from '../../src/ui/bound';
@@ -31,7 +33,7 @@ function opening(seed: number) {
 }
 type Frame = ReturnType<typeof opening>;
 const original = (f: Frame) => bound(f.file.screen_id, f.file, f.state, f.ui, true);
-const candidate = (f: Frame): LayoutFile | null => original(f);
+const candidate = (f: Frame): LayoutFile | null => bindSteeple(f);
 const shown = (e: E) => !e.hidden && (e.opacity ?? 1) > 0;
 const rows = (file: LayoutFile) => file.elements.filter(e => shown(e) && e.role === 'row');
 const tools = (file: LayoutFile) => file.elements.filter(e => shown(e) && e.kind === 'tool');
@@ -107,4 +109,115 @@ it('shows the first instruction in full above the opening upright choices on see
 
 it('keeps the first caption clear of the upright cards and real count row on the showcase seed', () => {
   verify(opening(20261202));
+});
+
+it('moves the open card through real focus and protects the plate from drawn controls and hits', () => {
+  for (const seed of [111, 20261202]) {
+    const f = opening(seed);
+    const { core, lay } = f;
+    const { gold_w, offset, dark_w } = styles.focus_ring;
+    const outside = (gold_w + offset + dark_w) * lay.pxPerUnit;
+    for (const i of [1, 2, 0]) {
+      const target = draw(f, candidate(f)!).controls.find(c => c.id === 'card:' + i)!;
+      expect(target.enabled).toBe(true);
+      core.handFocus(target);
+      const current = { ...f, ui: core.ui() };
+      expect(current.ui.handOpen).toBe(i);
+      const page = verify(current);
+      const result = candidate(current)!;
+      const { plate, lines } = platesOf(result.elements)[0]!;
+      const foot = lay.block.y + (bottom(plate) - designBox(lay.family).y) * lay.pxPerUnit;
+      for (const c of page.controls) {
+        expect(c.drawn.y - outside).toBeGreaterThan(foot);
+        expect(c.hit.y).toBeGreaterThan(foot);
+      }
+      const count = tools(result).flatMap(t => t.children!.filter(e => e.part?.startsWith('badge.count')));
+      expect(count).toHaveLength(4);
+      expect(count.filter(c => c.part === 'badge.count.wide')).toHaveLength(1);
+      console.log('STEEPLE', JSON.stringify({ seed, i, screen: core.screen(), plate: plate.box,
+        width: wordWidth(lines[0]!, result), cards: rows(result).map(c => c.box), tools: tools(result).map(t => t.box),
+        targets: page.controls.map(c => [c.id, c.enabled, c.drawn, c.hit]) }));
+    }
+  }
+});
+
+it('keeps the caption during a press and defers to actual help until release or interruption', () => {
+  const duration = settingNumber('level_up_long_press_s');
+  for (const seed of [111, 20261202]) {
+    const f = opening(seed);
+    const { core } = f;
+    const page = verify(f);
+    const before = JSON.stringify(f.state);
+    const current = () => ({ ...f, ui: core.ui() });
+    for (const button of page.controls) {
+      expect(core.handRest(button)).toBe(true);
+      core.handRested(duration / 2);
+      verify(current());
+      core.handCancel();
+      expect(core.handLift()).toBe('none');
+      expect(core.handRest(button)).toBe(true);
+      core.handRested(duration);
+      expect(core.ui().handDetail).toBeTruthy();
+      expect(candidate(current())).toBeNull();
+      expect(core.handLift()).toBe('read');
+      verify(current());
+      if (button.id.startsWith('run.card.tool_')) {
+        core.handFocus(button);
+        expect(core.ui().handFocus).toEqual({ tool: button.name });
+        expect(candidate(current())).toBeNull();
+        core.handFocus(null);
+      }
+    }
+    expect(JSON.stringify(core.state())).toBe(before);
+  }
+});
+
+it('leaves the tools lesson due and refuses a seen lesson or an inactive or stale hand', () => {
+  const f = opening(111);
+  const { ui, state } = f;
+  const seen = [...ui.lessonsSeen!, FIRST_CARD];
+  const second = { ...ui, lessonsSeen: seen };
+  expect(firstHandLesson(state, second)?.keys).toEqual([CARD_TOOLS]);
+  expect(candidate({ ...f, ui: second })).toBeNull();
+  const done = { ...ui, lessonsSeen: [...seen, CARD_TOOLS] };
+  expect(firstHandLesson(state, done)).toBeNull();
+  expect(candidate({ ...f, ui: done })).toBeNull();
+  expect(bindSteeple({ ...f, state: null })).toBeNull();
+  const early = structuredClone(state);
+  early.run.gateTick = early.run.overlay!.inputFrom - 1;
+  expect(candidate({ ...f, state: early })).toBeNull();
+  const absent = { ...ui };
+  delete absent.lesson;
+  expect(candidate({ ...f, ui: absent })).toBeNull();
+  expect(candidate({ ...f, ui: { ...ui, controllerLost: true } })).toBeNull();
+  expect(candidate({ ...f, ui: { ...ui, handFocus: { card: 1 }, handOpen: 0 } })).toBeNull();
+  expect(candidate({ ...f, ui: { ...ui, handMode: 'banish' } })).toBeNull();
+  f.core.setRideDevice('keys');
+  expect(candidate({ ...f, ui: f.core.ui() })).toBeNull();
+});
+
+it('rejects projected strips and unsafe or unmatched forms rather than suppressing anything', () => {
+  const f = opening(20261202);
+  expect(bindSteeple({ ...f, lesson: null })).toBeNull();
+  expect(bindSteeple({ ...f, reference: null })).toBeNull();
+  expect(bindSteeple({ ...f, file: null })).toBeNull();
+  expect(candidate({ ...f, file: original(f) })).toBeNull();
+  expect(candidate({ ...f, lesson: f.reference })).toBeNull();
+  expect(candidate({ ...f, lay: { ...f.lay, family: 'sideways_phone' } })).toBeNull();
+  const lay = structuredClone(f.lay);
+  lay.safe.height /= 2;
+  expect(candidate({ ...f, lay })).toBeNull();
+  const lesson = structuredClone(f.lesson);
+  const { plate, lines } = platesOf(lesson.elements)[0]!;
+  lines[0]!.box![2] = 1;
+  expect(candidate({ ...f, lesson })).toBeNull();
+  for (const name of ['build strip', 'detail strip', 'health', 'gold', 'hint']) {
+    const file = structuredClone(f.file);
+    file.elements.push({ name, role: 'read', box: [...plate.box!] });
+    expect(candidate({ ...f, file })).toBeNull();
+  }
+  const file = structuredClone(f.file);
+  const panel = file.elements.find(e => e.name === 'panel')!;
+  panel.children!.push({ name: 'hint', box: [...plate.box!] });
+  expect(candidate({ ...f, file })).toBeNull();
 });
