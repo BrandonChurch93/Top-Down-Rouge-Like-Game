@@ -8,6 +8,7 @@ import { handPressKey } from '../../src/app/hand-baton';
 import { handPortico } from '../../src/app/hand-portico';
 import { handSconce } from '../../src/app/hand-sconce';
 import type { HandFrame } from '../../src/app/hand-submit';
+import { PAD_SOURCES } from '../../src/app/inputs/gamepad';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
 import { capCode, keyIntent, ownKeys, QUICKS } from '../../src/app/inputs/keyboard';
 import { underBanner } from '../../src/app/leave-banner';
@@ -31,6 +32,7 @@ import { itemOf } from '../../src/ui/item-art';
 import { COMMITTED, lay, wellOf } from '../../src/ui/kit-register';
 import { loadedLayout, loadLayout, type LayoutFile } from '../../src/ui/layouts';
 import { lineMeasure, widths } from '../../src/ui/own-words';
+import { choiceValue, settingRow } from '../../src/ui/settings-rows';
 import type { Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { handLimit, SEED, toHand, windowOf } from '../app/helpers';
@@ -66,8 +68,12 @@ function until(c: Core, ready: () => boolean) {
   expect(ready()).toBe(true);
 }
 
-function earn(pct: Size, remap?: string) {
+function earn(pct: Size, remap?: string, delay?: string) {
   const c = createCore({ seed: SEED, window: windowOf('wide'), handMoment: true });
+  if (delay !== undefined) {
+    c.store.setSetting('card_input_delay_s', choiceValue(delay));
+    expect(c.store.cardInputDelayS()).toBe(Number(choiceValue(delay)));
+  }
   c.setTextSize(pct);
   c.setRideDevice('keys');
   if (remap) {
@@ -88,7 +94,7 @@ function earn(pct: Size, remap?: string) {
   expect(seen(c)).toEqual([]);
   const t = { c, pct, focus: new Focus(), lifts: new LiftChoice(), codes: new Set<string>(),
     page: null as Composed | null, frame: null as HandFrame | null,
-    sconce: handSconce(), mixed: false, stale: false };
+    sconce: handSconce(true), mixed: false, stale: false };
   const f = bind(t);
   t.page = compose(f.ordinary, f.layout, f.options);
   t.focus.on(f.screen, t.page.controls);
@@ -330,4 +336,143 @@ it('At 125 the visible Portal lesson and seven readings stay on the original qui
 
 it('At 150 the visible Tympanum lesson and seven readings stay on the original quick landing', () => {
   exercise(150);
+});
+
+function guards(pct: Size) {
+  const row = settingRow('card_input_delay_s');
+  if (row?.kind !== 'choice') throw new Error('Missing delay choices');
+  for (const [i, delay] of row.choices.entries()) {
+    const t = earn(pct, undefined, delay), { c } = t;
+    const p = draw(t), id = p.on!.id, code = i % 2 ? 'Space' : 'Enter';
+    expect(keyIntent(code, 'hand', false, c.bindings())?.kind).toBe('confirm');
+    show(p);
+    const before = cost(c);
+    press(t, code, id);
+    if (i >= row.choices.length / 2) {
+      expect(move(t)).not.toBe(id);
+      const moved = draw(t);
+      expect(targets(moved.page)).toEqual(targets(p.page));
+      show(moved);
+    }
+    expect(cost(c)).toBe(before);
+    console.log('Gallery delay', pct, delay, code, c.state()!.run.gateTick, c.state()!.run.overlay!.inputFrom);
+    lift(t, code, id, pct === 125 ? both : [FIRST_CARD]);
+  }
+}
+
+it('Portal accepts immediate and moved confirm lifts at each actual input delay', () => {
+  guards(125);
+});
+
+it('Tympanum accepts immediate and moved confirm lifts at each actual input delay', () => {
+  guards(150);
+});
+
+it('A secondary quick can lift before another paint and a plain down cannot authorize another reading', () => {
+  for (const pct of [125, 150] as const) {
+    const cap = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].find(k => !Object.values(ownKeys()).flat().includes(k))!;
+    const t = earn(pct, cap), p = draw(t), code = capCode(cap)!;
+    show(p);
+    expect(p.on!.id).not.toBe('card:1');
+    if (pct === 125) {
+      const f = bind(t);
+      expect(handPortal({ ...f, held: !!(f.first && f.second && f.base),
+        down: { id: 'card:1', previous: p.page } }, loadedLayout)).toBeNull();
+    }
+    press(t, code, 'card:1');
+    lift(t, code, 'card:1', pct === 125 ? both : [FIRST_CARD]);
+  }
+});
+
+function conflicts(pct: Size) {
+  const t = earn(pct), { c, lifts } = t, before = cost(c);
+  const code = 'Enter';
+  lifts.press(PAD_SOURCES[0], 'card:0', opening(c));
+  expect(propose(t).proposal).toBeNull();
+  lifts.clear();
+  for (const why of ['Space', PAD_SOURCES[0], 'mixed', 'stale', 'blur', 'missing', 'altered', 'unshown']) {
+    const p = draw(t);
+    show(p);
+    press(t, code, p.on!.id);
+    if (why === 'stale') t.stale = true;
+    else if (why === 'mixed') t.mixed = true;
+    else if (why === 'blur') t.sconce.clear();
+    else if (why === 'missing') lifts.drop(code);
+    else if (why === 'altered') p.on!.hit.x += 1;
+    else if (why === 'unshown') {
+      const never = draw(t);
+      expect(never.frame?.current(never.source, never.page)).toBe(true);
+    } else lifts.press(why, p.on!.id, opening(c));
+    expect(propose(t).proposal, why).toBeNull();
+    t.mixed = t.stale = false;
+    lifts.drop(why);
+    if (lifts.holds(code)) expect(propose(t).proposal).toBeNull();
+    // The caller owns cancellation. Never ask LiftChoice to choose by inference.
+    lifts.drop(code);
+    t.sconce.clear();
+    expect(lifts.lift(code, opening(c))).toBeNull();
+    expect(cost(c)).toBe(before);
+  }
+}
+
+it('Portal rejects mixed lost altered and unsubmitted contacts without reentry or spend', () => {
+  conflicts(125);
+});
+
+it('Tympanum rejects mixed lost altered and unsubmitted contacts without reentry or spend', () => {
+  conflicts(150);
+});
+
+it('Invisible substituted and interrupted pictures earn nothing on actual close after loss and pause', () => {
+  for (const pct of [125, 150] as const) {
+    const t = earn(pct), { c } = t, charges = structuredClone(c.state()!.charges);
+    for (const how of ['hidden', 'replacement', 'lost']) {
+      const p = draw(t);
+      expect(p.frame?.current(p.source, p.page)).toBe(true);
+      p.frame!.submit(p.page, { visible: () => how !== 'hidden', render(page) {
+        if (how === 'lost') c.setControllerLost(true);
+        return how === 'replacement' ? { ...page } : page;
+      } });
+      expect(p.frame!.current(p.source, p.page)).toBe(false);
+      expect(t.sconce.land('Enter', p.on!.id, t.page, t.frame)).toBeNull();
+    }
+    expect(c.act('run.ctrl.lost_resume')).toBe('screen');
+    expect(c.act('pause')).not.toBe('none');
+    c.step();
+    expect(c.state()!.run.pause).not.toBeNull();
+    expect(c.act('run.pause.resume')).toBe('input');
+    c.step();
+    until(c, () => {
+      const { run } = c.state()!, h = run.overlay;
+      return c.screen().id === 'level_up' && !run.frozen && c.ui().handMoment?.name === 'rest'
+        && h?.kind === 'hand' && run.gateTick >= h.inputFrom;
+    });
+    expect(c.replay()!.inputs.filter(i => i.type === 'pick')).toEqual([]);
+    expect(c.act('card:0')).toBe('input');
+    until(c, () => c.state()!.run.overlay?.kind !== 'hand');
+    expect(seen(c)).toEqual([]);
+    expect(c.state()!.charges).toEqual(charges);
+  }
+});
+
+it('Banish cancellation and pending resize do not revive a visible keyboard owner', () => {
+  for (const pct of [125, 150] as const) {
+    const t = earn(pct), { c } = t, before = cost(c);
+    const p = draw(t);
+    show(p);
+    expect(c.act('run.card.tool_banish')).toBe('screen');
+    expect(c.ui().handMode).toBe('banish');
+    const ordinary = propose(t);
+    expect(ordinary.proposal).toBeNull();
+    expect(ordinary.ordinary).toBe(ordinary.carried);
+    expect(c.act(BACK)).toBe('screen');
+    expect(t.sconce.land('Enter', p.on!.id, p.page, p.frame)).toBeNull();
+    tell(t);
+    const q = draw(t), win = c.window();
+    show(q);
+    c.setWindow({ ...win, name: null, width: win.width - 1 });
+    expect(q.frame!.current(q.source, q.page)).toBe(false);
+    expect(t.sconce.land('Enter', q.on!.id, q.page, q.frame)).toBeNull();
+    expect(cost(c)).toBe(before);
+  }
 });

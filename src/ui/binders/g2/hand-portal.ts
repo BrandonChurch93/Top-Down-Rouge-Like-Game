@@ -25,6 +25,7 @@ import { referenceSize, textScales, unitsPerPt } from '../../window-rule';
 import { firstHandLesson, handRoom, handRoomPct } from '../first-hand-lesson';
 import { handCards, handHeading, handWordsDrop } from '../hand-parts';
 import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../teach_captions';
+import { balconyOwns } from './hand-balcony';
 import { captureHandFaces } from './hand-face';
 
 type Offer = ReturnType<typeof captureHandFaces>[number];
@@ -362,7 +363,9 @@ function solve(f: Reading, held: typeof loadedLayout) {
     requireFit(previous && same(shape(previous.controls), shape(controls)));
     const id = contact?.rest.id ?? down?.id;
     const active = controls.find(c => c.enabled && !c.unseen && c.id === id);
-    requireFit(active && (!(down || ui.handDetail) || active.name === targets[at]?.name));
+    requireFit(active && (!(down || ui.handDetail) || active.name === targets[at]?.name
+      || (down && ui.lesson.device === 'keys' && ui.handFocus && active.id.startsWith('card:')
+        && balconyOwns(down, ui))));
     if (contact) {
       const { tap, rest } = contact, r = active.hit;
       requireFit(tap && rest.enabled && tap.id === id && tap.pointer === rest.pointer && tap.screen === screen.id + '/' + screen.moment
