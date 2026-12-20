@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 20, 2026, status 496. 11:12 AM MT checkpoint on Astra. Phase 2 in progress. MEASURED tablet and PC at 125 percent: holding Lance shows what Halo heals and leaves both alternatives readable. On PC both lessons showed on the first deal, neither came back at the next earned level. Private tests only. STATED about 36 percent; Jan 13, 2027 planning date. No decision needed.
+
 - Dec 20, 2026, status 495. 10:24 AM MT checkpoint on Astra, Phase 2 in progress. MEASURED trial 495: PC 125 shows what Halo heals while the other two choices keep their effects. At 150 the upright phone loses the effects and tablet repeats Lance instead of showing either alternative. Next trial 496 compiled with the tablet 100 and 125 change connected. No public change. STATED about 36 percent, Jan 13, 2027 planning date. No decision needed.
 
 - Dec 20, 2026, status 494. 9:42 AM MT checkpoint on Astra. Phase 2 active. MEASURED trial 495, sideways phone at 150 percent: a held Lance explains Halo but hides both alternatives. Reroll hides health, no instructions or credit in either earned hand. Banish spent once; replacements missed the 30 s check. Not live. STATED about 36 percent, planning Jan 13, 2027. No decision needed.
@@ -1517,9 +1519,16 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 649 - Tablet Lance Shown Twice - 1024x768.jpg. 421495 B SHA256 8915d3ffb4c5e93396bf3d61a0625bdbd9b8f5bdf309491549d6d52ecad980f6.
 - Dusk Knight - Screenshot 650 - Tablet Thunder Bell and Charges Lesson - 1024x768.jpg. 447127 B SHA256 977ec663036eb925e0fe25fe414693afb9282bc13e494e1132824628c7f7c2c7.
 
-Next screenshot number: 651.
+- Dusk Knight - Screenshot 651 - Tablet Halo and Both Alternatives - 1024x768.jpg. 355410 B SHA256 5984a9b6e48332bc25d4341323dc77884ae9c67c7b64ad36af7daff7308a0b53.
+- Dusk Knight - Screenshot 652 - PC Lance and Halo With Both Lessons - 960x540.jpg. 222165 B SHA256 b068d61e1ea1bc00a38f2e0c1540c859d18ab91911164bff9a497744364ebcd1.
+- Dusk Knight - Screenshot 653 - PC Reroll Beside the Charges Lesson - 960x540.jpg. 226467 B SHA256 881f6854efa259a150290a82946da13f7355fae64d6bb96c5e1e8265015f1ea7.
+- Dusk Knight - Screenshot 654 - PC Next Level Without Repeat Lessons - 960x540.jpg. 212572 B SHA256 c3680dafebea622de9b1e16b159769c003dc4d34950a2381d28849f77f48e50d.
+
+Next screenshot number: 655.
 
 ## Clock
+
+Dec 20, 2026, status 496. MEASURED last status 10:47:31 AM MT. Phase 2 build 290.14 h on 11:07 poll. Quality game 0 used, 18 h left; film 0 used, 18 h left. Score and lowest scene UNKNOWN. No new reference, Planner pick, override, music, render or ElevenLabs call. Review 1 nonblocking.
 
 Dec 20, 2026, status 495. MEASURED last status 9:48:14 AM MT. Phase 2 build time 289.33 h at the 10:17 poll. Quality game 0 h used of 18, film 0 of 18. Overall and lowest scores UNKNOWN. No new references, Planner decisions, overrides, music, renders or ElevenLabs calls. Play review 1 nonblocking.
 
@@ -1969,6 +1978,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 20, 2026, status 496. Use the comparison on tablet 125 as a check, not as evidence for 150. Keep movement of any hit target between press and release a fault. No lesson credit just for making a plate. Require actual visible words and a close, and test an earned next deal, not just a queued deal. Reuse the successful compact project check for the next joint trials, without substituting it for release tests. No A-F choice inferred.
 
 - Dec 20, 2026, status 495. Use the PC hold as the comparison test. Keep all three identities and what the choices do in view when explaining the mount. No text shrink, inferred A-F approval or credit for unseen instructions. Begin the next tablet probe with a trusted browser tap on RIDE, not a command that might leave the wrong input device selected. Record scripted actions separately.
 
@@ -3056,6 +3067,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 20, 2026, status 496. Do not close all 15 O2673 marked lesson failures on one PC result. O1569 Greatsword selection still shows Lance on Loadout. Cover 150 percent touch, hold and release, motion, pad remaps, narrow landscape and portrait, text fit, focus, overlap and charge timing in play before enabling. Keep tablet 150 timeout on record. No main promotion yet.
 
 Dec 20, 2026, status 495. O2673: 15 marked failures (4/9/2). First two earned lessons and credit, tablet/phone comparisons, health under landscape help, held release on replacement, remaps and controller focus, tablet and landscape Banish deadline. O1569: Greatsword Loadout still shows Lance. Need joint browser and regression proof, release and phase gate. No game promotion.
 
@@ -5091,6 +5104,11 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 20, 2026, status 496. MEASURED remote 497 verified; eight joins, 76 focused files, 135 suites, 966 passes plus 15 marked failures. Not full suite. Six 498 merges verified from raw bodies to c96f48e76b4bd7ac63c16a04001846b4169ca62a locally on helper. Focused 82 files, 1004 cases including marks planned, not a result.
+MEASURED trial 496 tablet 125: 24 and 8 checks passed, second hand queued. T (497) plus Pair on PC 125: 32 and 8 passed, earned next hand. Both lessons credited only on closing. Banish readiness observed at +18742 and +3661 ms. Software Chrome, accelerated approach; 211/239 and 28/167 frames over 500 ms. Device performance UNKNOWN.
+MEASURED T plus Pair passed plan and TypeScript. PC 125 mouse, key 1 and simulated pad across Reroll: old release did not pick; next fresh press and release took Iron Bulwark once. First key observer stopped at memory floor; separate new observer succeeded. No real gamepad test.
+MEASURED 499 focused proofs reviewed separately. Sconce 150 PC: Enter moved choices before release. Failing case retained, 10/10 green after stabilization. Also Spire portrait space, Chapel reduced-motion tablet comparisons, Vigil Space, Tower tablet taps, Locket input labels, Gatehouse first instruction. Not jointly validated or activated.
+
 Dec 20, 2026, status 495. MEASURED accelerated software Chrome on 1e6cc87be004aba7ae0d77db4e0a5138d12e5b49. PC 125: 32 checks and 8 lesson checks passed, Choose only, no tools lesson. Upright 150: 24 and 8 passed, no teaching or credit. Banish ready at +3709 and +26462 ms respectively. A lesson check compares visibility with credit, not proof both lessons ran.
 MEASURED tablet 150: 30 and 8 passed, 2 failed on one close. Charge 1 to 0 by +1331 ms; +30034 ms step 737 of 747 still locked; seen at rest +42445 ms step 748. 236/265 frames over 500 ms. Not physical device speed. Both instructions seen, second hand queued at prior 2 cost 18, not earned. All three releases chose nothing.
 MEASURED trial 496 joins Terrace (tablet 100 and 125), Tabard, Balcony, Lantern and Transit. Plan and TypeScript exit 0. Focused 68 files, 127 suites, 926 ordinary passes and 15 marked failures, 522.02 s. Not full suite or proof the screens work. Tablet 100 initial browser not found with fresh HOME; use existing stock cache in isolation. 125 preflight directory order confirmed, recheck full contents.
@@ -5764,6 +5782,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 20, 2026, status 496. MEASURED 2 running at 11:12 AM MT excluding lead: 498 joint test and 499 Sconce preservation. Below ten because the other six 499 pieces and the independent PC sessions finished, and the next combined test depends on the new head. Idle helpers omitted.
+
 Dec 20, 2026, status 495. MEASURED 3 at work at 10:24 AM MT excluding lead: one combined trial and two tablet tests. Fewer than ten because the individual pieces returned for audit and the next connections depend on the combined result. Not counting idle machines.
 
 Dec 20, 2026, status 494. MEASURED 9 at work 9:42 AM MT excluding lead. 496 trial joins five, 497 investigates landscape lesson, help and delayed close, tablet first and later holds, home bar, Skip and remap. Fewer than ten: two finished packages under lead review. Registrar prechecked, not counted.
@@ -6100,6 +6120,8 @@ none
 none
 
 ## Push log
+
+- Dec 20, 2026, status 496. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e unchanged, public copy from 2:18 AM MT. Notes parent 00ed0368901b1eb9e771e4a6ed4361721e9601f9. Remote trial/level-up-497 1c8bbb1db5338e98e22ad164220b363d4634376d. 498 members baton d5d7d83a7abf, stride f62d83cb80a6, archway 4449288751cc, jamb 04496664abad, mantle 705bd309f396, bower b05b9869015e. Remote agent/ui-fit-ROLE-499 at checkpoint: chapel cdbf38de75a1, gatehouse b8c666809b87, locket 99413a9bd06f, spire 5a3e82bdc3e2, tower bb3bc3a10233, vigil 5eda09e32daa. Sconce pending. No rebase or force.
 
 - Dec 20, 2026, status 495. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e unchanged; last public build published 2:18 AM MT. Notes parent 700a4f56d1bed41f6f860afabfcbc5222bee7fdb. Remote trial/level-up-496 002c51015400822ed8777ee0f93c93f59a0e9ad8. 71 heads checked for 497. From 495, agent/ui-fit-ROLE-497: signet c99d659bba19, coin 44b5377eb9da, wicket 147932abed94, clasp e7186c9ab69b, portico c33e9086ad6a, merlon dc4817572ccb, temple edf1dbdf7ff1, hall 67f0ed875f02. No main or 497 trial push at checkpoint. Merge only; no force.
 
@@ -6491,6 +6513,11 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 20, 2026, status 496. LOOKED AT 651. Trial 496 tablet 125. Lance jabs ahead and Halo heals per kill. Blight Curse and Troll's Heart still show damage or health effects. These four images are game redraws in private trials, reduced, not compositor captures or the play copy.
+- LOOKED AT 652. Trial T plus Pair PC 125. Gilded Spurs under Halo. Both other choices readable with keyboard numbers, Choose above and the charges lesson bottom left.
+- LOOKED AT 653. Same PC. Reroll explains unheld choices bottom left, charge costs and free Skip on the right. All three cards and 60/100 health visible.
+- LOOKED AT 654. Level 3, 26/100, Lance equipped and Banish spent. Censer, Iron Bulwark and Longbow with Frost Breath. Neither first-use message repeats.
 
 - Dec 20, 2026, status 495. LOOKED AT 647. PC 125. Knight's Lance explains Halo healing per kill and Gilded Spurs. Blight Curse still explains rot and Troll's Heart gives health and healing. Redraws of 495, not public or compositor captures.
 - LOOKED AT 648. Upright 150. Lance with Halo occupies the top, alternatives keep pictures, names, ranks and labels but not their gains. No lesson.
