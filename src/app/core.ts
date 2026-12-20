@@ -4277,6 +4277,8 @@ export function createCore(options: CoreOptions): Core {
     promptCaps,
     setControllerLost(lost) {
       if (sim === null || sim.state.run.end !== null || playback || halted) return;
+      // Resume can restore the same hand before a pending render returns. Keep prior lesson credit.
+      if (lost && !ui.controllerLost) handWindow = {};
       ui.controllerLost = lost;
     },
     step,
