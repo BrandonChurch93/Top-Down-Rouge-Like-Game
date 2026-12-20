@@ -17,7 +17,7 @@ import { bodyLines, partnerLine } from '../../src/ui/card-lines';
 import { compose } from '../../src/ui/compose';
 import type { Control, Item } from '../../src/ui/compose';
 import inputs from '../../src/ui/lay-hand.inputs.json';
-import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
+import type { LayoutFile } from '../../src/ui/layouts';
 import { lineMeasure, widths } from '../../src/ui/own-words';
 import type { RunUiFacts } from '../../src/ui/run-moments';
 import type { Rect } from '../../src/ui/window-rule';
