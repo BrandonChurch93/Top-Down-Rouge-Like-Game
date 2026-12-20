@@ -10,10 +10,9 @@ import { catalogue } from '../../src/data/index';
 import { ticksOf } from '../../src/sim/contract/ticks';
 import type { HandCard, Slot, State } from '../../src/sim/contract/types';
 import { factsOf } from '../../src/sim/weapons/recipes';
-import { bindHud, clockText, coins, count, healthVars, named, rankPlaces, xpShare } from '../../src/ui/bind';
-import { bind as carried } from '../../src/ui/binders/level_up';
+import { clockText, coins, count, healthVars, named, rankPlaces, xpShare } from '../../src/ui/bind';
 import { fightsOf } from '../../src/ui/binders/boss_warning';
-import { handParts, handRestStrip } from '../../src/ui/binders/hand-parts';
+import { bindGeneratedHud, generatedHudTarget } from '../../src/ui/binders/g2/hand-hud';
 import { compose } from '../../src/ui/compose';
 import { freshRunUi, runScreen } from '../../src/ui/flow';
 import { loadLayout } from '../../src/ui/layouts';
@@ -39,28 +38,6 @@ const row = (e: LayoutElement) => /^(weapon|relic) slot /.test(e.name);
 const dimAt = (es: LayoutElement[]) => es.findIndex(e => e.dim === 'play');
 const at = (es: LayoutElement[], name: string) => named(es, name)!;
 const centre = (es: LayoutElement[]) => es.slice(1, dimAt(es)).filter(e => e.pin === 'top' && !e.hidden);
-
-// Temporary G4 seam: actual HUD binding on just the folded HUD (including
-// insertions), the carried play dim in isolation, and G4's two centre roads.
-function bindGeneratedHud(es: LayoutElement[], file: LayoutFile, state: State, ui: RunUiFacts, _flashing?: string) {
-  const dim = dimAt(es);
-  const lane = es.slice(1, dim + 1 + es.filter(row).length);
-  bindHud(lane, state);
-  carried([es[dim]!], { file, ui, state: null, screen: file.screen_id });
-  const frame = ui.handMoment;
-  const on = frame ? handParts(lane, frame.parts, false, frame) : handRestStrip(lane);
-  es.splice(1, dim + es.filter(row).length, ...on);
-}
-
-// Read the G4 destination from its actual last flight and lit slot. No
-// invention of the missing build strip and no insertion in the input.
-function generatedHudTarget(es: LayoutElement[], _state: State, card: HandCard) {
-  const on = handParts(es, { cards: [], tools: 1, swap: null, flight: 1, slotLit: true },
-    false, { chosen: 0, before: [card] });
-  const ring = on.find(e => e.name.endsWith(' slot lit'));
-  const picture = on.find(e => e.name.endsWith(' in flight'));
-  return ring && picture ? { about: ring.box, to: picture.box, pin: ring.pin } : null;
-}
 
 function bind(file: LayoutFile, state: State, ui: RunUiFacts = freshRunUi(), flashing?: string) {
   const es = structuredClone(file.elements);
