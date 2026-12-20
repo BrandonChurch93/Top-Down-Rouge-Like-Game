@@ -22,6 +22,7 @@ import { LINES } from '../../../src/ui/binders/stable';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { LINE_HEIGHT, needOf, widths } from '../../../src/ui/own-words';
 import { inkAir, kitInset } from '../../../src/ui/sheet-inset';
+import { designBox } from '../../../src/ui/window-rule';
 import { nameOf, words } from '../../../src/ui/words';
 import { makeCore, toHand } from '../../app/helpers';
 import { carried, FAMILIES, G2_READS_FILES_MS, importsOf, laps, said } from './g2-kit';
@@ -75,6 +76,134 @@ const saidIn = (sheet: LayoutElement): string[] => [...each(kids(sheet))].filter
 const plain = (): CardTold => ({ mount: null, ready: false });
 
 interface Laid { at: string; of: Carried; elements: LayoutElement[]; cards: LayoutElement[]; tools: LayoutElement[]; page: readonly number[] }
+
+interface Span { name: string; x: number; right: number; top: number; foot: number }
+const spanOf = (el: LayoutElement, x = NONE, y = NONE): Span => ({ name: el.name, x: x + el.box![X]!, right: x + el.box![X]! + el.box![W]!, top: y + el.box![Y]!, foot: y + el.box![Y]! + el.box![H]! });
+const shownKids = (el: LayoutElement): LayoutElement[] => kids(el).filter((k) => k.hidden !== true && k.box !== undefined);
+/**
+ * What a thing shows that an edge may not cut. Its rows of words: as many as its words need in its width, set
+ * in its box as the composer sets them, each as high as its letters (the leading between two rows is air, and
+ * an edge may stand in it). A small picture (a pip, a picture beside a line: no taller than `tall`, a tool), whole.
+ */
+const rowsOf = (el: LayoutElement, x: number, y: number, file: Carried['file'], tall: number, wordsOnly = false): Span[] => {
+  if (wordsOnly && el.opacity === NONE) return [];
+  const own: Span[] = [];
+  const whole = spanOf(el, x, y);
+  if (said(el) !== '' || el.name_id !== undefined) {
+    // Where the rows are not sure (words beside an icon, words that ask more than their box), the whole box stands for them.
+    const need = el.icon === undefined ? needOf(el, file) : null;
+    if (need === null || need.lines < ONE || need.height > whole.foot - whole.top + DUST) own.push(whole);
+    else {
+      const air = whole.foot - whole.top - need.height;
+      const first = whole.top + (el.valign === 'top' ? NONE : el.valign === 'bottom' ? air : air / (ONE + ONE));
+      const high = need.height / need.lines;
+      const lead = Math.max(NONE, high - high / (el.line_height ?? LINE_HEIGHT)) / (ONE + ONE);
+      for (let n = NONE; n < need.lines; n++) own.push({ ...whole, name: `${el.name} row ${n + ONE}`, top: first + n * high + lead, foot: first + (n + ONE) * high - lead });
+    }
+  } else if (!wordsOnly && shownKids(el).length === NONE && (el.picture !== undefined || el.part !== undefined) && whole.foot - whole.top <= tall + DUST) own.push(whole);
+  return [...own, ...shownKids(el).flatMap((k) => rowsOf(k, x + el.box![X]!, y + el.box![Y]!, file, tall, wordsOnly))];
+};
+
+// The reference for BOTH exhaustive tool checks. Ask for lines at the actual face and Text size, then
+// score the original over-tool rests at their own x. No coordinate or branch comes from the result.
+type Placement = { x: number; y: number; width: number; height: number };
+function expectedPlate(h: Laid, tool: LayoutElement, word: ToolWord) {
+  const face = kids(h.cards[NONE]!);
+  const body = face.filter((el) => / (stat \d+|description)$/.test(el.name));
+  const sample = body.find((el) => !el.hidden) ?? body[NONE] ?? face.find((el) => el.name.endsWith(' rank words')) ?? face.find((el) => el.name.endsWith(' name'))!;
+  const pads = face.filter((el) => !el.name.startsWith('badge ') && el.box !== undefined && el.box[X]! > NONE).map((el) => el.box![X]!);
+  const pad = pads.length ? Math.min(...pads) : NONE;
+  const why = REASON[word](toolOf(tool));
+  const keys = why === null ? [helpOf(tool)] : [helpOf(tool), why];
+  const fit = (width: number) => keys.map((key) => {
+    const line: LayoutElement = { name: key, style: 'small', size: sample.size!, box: [NONE, NONE, width - 2 * pad, NONE] };
+    if (sample.scales !== undefined) line.scales = sample.scales;
+    return needOf(line, h.of.file, words(key))!;
+  });
+  const t = rect(tool);
+  const max = h.page[W]!;
+  let w = Math.min(t.width, max);
+  while (w < max && pad > NONE && fit(w).some((m) => m.lines > 2)) w = Math.min(w + pad, max);
+  const lines = fit(w);
+  const ink = lines.reduce<number>((total, m) => total + m.height, NONE) + (lines.length - ONE) * pad / 2;
+  const full = ink + 2 * pad;
+  const x = Math.max(h.page[X]!, Math.min(t.x + (t.width - w) / 2, h.page[X]! + max - w));
+  const pageAt = h.elements.findIndex((el) => el.name === PAGE);
+  const over = h.elements.slice(pageAt + ONE).filter((el) => !el.hidden && el.box !== undefined);
+  const spans = over.filter((el) => el !== tool && el.name !== tool.name)
+    .flatMap((el) => isTool(el) ? [spanOf(el)] : rowsOf(el, NONE, NONE, h.of.file, t.height));
+  const precision = ONE / 1000; // as close as two edges in the carried layouts can be
+  const across = (p: Span): boolean => p.x < x + w - precision && x < p.right - precision;
+  const under = spans.filter(across);
+  const edges = [h.page[Y]!, ...under.flatMap((p) => [p.top, p.foot])];
+  const cut = (edge: number): number => under.filter((p) => p.top + precision < edge && edge < p.foot - precision).length;
+  const foot = t.y - pad / 2;
+  const step = lines[NONE]!.height / lines[NONE]!.lines;
+  const rests: { top: number; end: number; score: number; off: number }[] = [];
+  for (const end of [foot, ...edges]) {
+    if (end > foot + precision || end < foot - step - precision) continue;
+    for (const top of [end - full, ...edges]) {
+      if (top < h.page[Y]! - precision || top < end - full - ink - precision || top > end - full + pad / 2 + precision) continue;
+      rests.push({ top, end, score: cut(top) + cut(end), off: Math.abs(top - (end - full)) });
+    }
+  }
+  const best = rests.sort((a, b) => a.score - b.score || b.end - a.end || a.off - b.off || a.top - b.top)[NONE]!;
+  const above = { x, y: best.top, width: w, height: best.end - best.top };
+  const base = { above, lines, sample, pad, keys, full };
+  const row = [...h.tools].sort((a, b) => rect(a).x - rect(b).x);
+  const round = row.length === TOOLS.length && row.every((el) => shownKids(el).some((kid) => kid.part?.startsWith('button.round.')));
+  if (!round || !['computer', 'ipad'].includes(h.of.family)) return { ...base, where: 'legacy', box: above };
+  const card = (el: LayoutElement) => isCard(el) || el.name === PANE;
+  const facts = over.filter(card).flatMap((el) => rowsOf(el, NONE, NONE, h.of.file, t.height, true)).filter(across);
+  const free = rests.some(({ top, end }) => facts.every((p) => p.top >= end - precision || p.foot <= top + precision));
+  if (free) return { ...base, where: 'above', box: above };
+
+  // Work outwards from all four buttons. Include descendants escaping their parent, not the old rectangular
+  // samples in the layout file. Check the candidate even against controls that precede the dim layer.
+  const pieces: { of: LayoutElement; span: Span }[] = [];
+  const visit = (root: LayoutElement, el: LayoutElement, left: number, top: number): void => {
+    if (el.hidden || el.opacity === NONE || !el.box) return;
+    const span = spanOf(el, left, top);
+    pieces.push({ of: root, span });
+    for (const kid of kids(el)) visit(root, kid, span.x, span.top);
+  };
+  h.elements.forEach((el, i) => { if (i > pageAt || (i < pageAt && el.role !== undefined)) visit(el, el, NONE, NONE); });
+  const group = pieces.filter((p) => isTool(p.of)).map((p) => p.span);
+  const gap = Math.min(...row.map((el) => rect(el).width)) / 2;
+  const bottom = Math.max(...pieces.filter((p) => card(p.of)).map((p) => p.span.foot));
+  const y = Math.max(bottom + gap / 2, Math.min(...group.map((p) => p.top)));
+  const left = row.slice(NONE, row.length / 2).some((el) => el.name === tool.name);
+  const side = left ? Math.min(...group.map((p) => p.x)) - gap - w : Math.max(...group.map((p) => p.right)) + gap;
+  const height = Math.max(full, above.height);
+  const clear = side >= Math.min(...h.cards.map((el) => spanOf(el).x)) && side + w <= Math.max(...h.cards.map((el) => spanOf(el).right))
+    && y < t.y + t.height && y + height > t.y && y + height < h.page[Y]! + h.page[H]! - gap
+    && pieces.every(({ span }) => span.x >= side + w || span.right <= side || span.top >= y + height || span.foot <= y);
+  return clear ? { ...base, where: left ? 'left' : 'right', box: { x: side, y, width: w, height } } : { ...base, where: 'no room', box: above };
+}
+
+function exactPlate(h: Laid, tool: LayoutElement, word: ToolWord, sheet: LayoutElement) {
+  const plan = expectedPlate(h, tool, word);
+  const at = [h.at, tool.name, word, plan.where].join(' ');
+  const { x, y, width, height }: Placement = plan.box;
+  const same = (el: LayoutElement, box: number[]) => expect(el.box!.map((v, i) => Math.abs(v - box[i]!) < DUST), at + ': got ' + el.box + ', expected ' + box).toEqual(box.map(() => true));
+  same(sheet, [x, y, width, height]);
+  expect(within(sheet, h.page), at).toBe(true);
+  const text = shownKids(sheet);
+  expect(text.map((el) => el.text_key), at).toEqual(plan.keys);
+  let top = plan.pad + (height - plan.full) / 2;
+  text.forEach((el, i) => {
+    const need = plan.lines[i]!;
+    expect([el.style, el.size, el.scales, el.align, el.lines], at).toEqual(['small', plan.sample.size, plan.sample.scales, 'center', need.lines]);
+    same(el, [plan.pad, top, width - 2 * plan.pad, need.height]);
+    top += need.height + plan.pad / 2;
+  });
+  if (plan.where === 'left' || plan.where === 'right') {
+    const safe = designBox(h.of.file.shape);
+    expect(within(sheet, [safe.x, safe.y, safe.width, safe.height]), at).toBe(true);
+    expect([y < rect(tool).y + rect(tool).height, y + height > rect(tool).y, height >= plan.full], at).toEqual([true, true, true]);
+  }
+  return plan;
+}
 
 describe('the detail on demand of the hand: the sheet over a card or a tool, from the fact ui.handDetail', () => {
   let state: State;
@@ -242,6 +371,7 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
   }, G2_READS_FILES_MS);
 
   it('A TOOL: one plate more, drawn last, over the top edge of its tool and on the page; it says what the tool does and, for every word the rules\' door can tell of it, the plan\'s line of that reason and no other', () => {
+    const counts = new Map<string, number>();
     for (const h of hands) {
       for (const tool of h.tools) {
         const name = toolOf(tool);
@@ -255,9 +385,11 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
             const { all, sheet } = sheetOf(dimmed, { tool: tool.name }, plain, () => ({ ...ALL_READY, [name]: word }));
             const at = `${h.at} ${tool.name} ${word} ${off ? 'off' : 'on'}`;
             expect([at, sheet !== null && all[all.length - ONE] === sheet, all.slice(NONE, -ONE)]).toEqual([at, true, dimmed.elements]);
-            // Over the tool's top edge, clear of the finger that rests on it, and across its middle.
+            // Old rests keep the old rule; only the independent proof can call for a side.
+            const plan = exactPlate(h, tool, word, sheet!);
+            counts.set(plan.where, (counts.get(plan.where) ?? NONE) + ONE);
             const [b, t] = [sheet!.box!, tool.box!];
-            expect([at, b[Y]! + b[H]! <= t[Y]! + DUST, b[X]! < t[X]! + t[W]! && t[X]! < b[X]! + b[W]!, within(sheet!, h.page)]).toEqual([at, true, true, true]);
+            if (plan.where !== 'left' && plan.where !== 'right') expect([at, b[Y]! + b[H]! <= t[Y]! + DUST, b[X]! < t[X]! + t[W]! && t[X]! < b[X]! + b[W]!, within(sheet!, h.page)]).toEqual([at, true, true, true]);
             const told = [said(sheet!), ...saidIn(sheet!)].filter((line) => line !== '');
             const owed = REASON[word](name);
             expect([at, told.includes(words(helpOf(tool))), DIM_LINES.filter((key) => told.includes(words(key)))]).toEqual([at, true, owed === null ? [] : [owed]]);
@@ -270,6 +402,8 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
         }
       }
     }
+    expect([...counts.values()].reduce((a, n) => a + n, NONE)).toBe(hands.length * TOOLS.length * TOLD.length * 2);
+    console.info('[hand-detail] whole door matrix ' + JSON.stringify(Object.fromEntries(counts)));
   }, G2_READS_FILES_MS);
 
   it('A TOOL, BY THE RULES\' OWN DOOR: with no door handed in the plate says what toolTold says of this hand: as it stands, with every charge spent, with fallbacks alone, with a reserve going out', () => {
@@ -304,36 +438,13 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
   it('A TOOL\'S PLATE RESTS AS THE SHEET DOES, as far as it may give (its foot up by a line of its words, its top up by their height or down by half the air of a side): its top and its foot cut through no row of letters, no small picture and no other tool of the hand under it where such a rest lies within that, and through the fewest where none does; its foot rests as near over its tool as that lets it, then its top as near its lines; its words stand together in its middle', () => {
     // The lead's ruling of Dec 6, 2026, 2:16 PM MT on the fault "the tool's caption lies over the last line of
     // the card above it": "it rests as the sheet does, its top on a border of a line of the card above; red first".
-    interface Span { name: string; x: number; right: number; top: number; foot: number }
-    const spanOf = (el: LayoutElement, x = NONE, y = NONE): Span => ({ name: el.name, x: x + el.box![X]!, right: x + el.box![X]! + el.box![W]!, top: y + el.box![Y]!, foot: y + el.box![Y]! + el.box![H]! });
-    const shownKids = (el: LayoutElement): LayoutElement[] => kids(el).filter((k) => k.hidden !== true && k.box !== undefined);
-    /**
-     * What a thing shows that an edge may not cut. Its rows of words: as many as its words need in its width, set
-     * in its box as the composer sets them, each as high as its letters (the leading between two rows is air, and
-     * an edge may stand in it). A small picture (a pip, a picture beside a line: no taller than `tall`, a tool), whole.
-     */
-    const rowsOf = (el: LayoutElement, x: number, y: number, file: Carried['file'], tall: number): Span[] => {
-      const own: Span[] = [];
-      const whole = spanOf(el, x, y);
-      if (said(el) !== '' || el.name_id !== undefined) {
-        // Where the rows are not sure (words beside an icon, words that ask more than their box), the whole box stands for them.
-        const need = el.icon === undefined ? needOf(el, file) : null;
-        if (need === null || need.lines < ONE || need.height > whole.foot - whole.top + DUST) own.push(whole);
-        else {
-          const air = whole.foot - whole.top - need.height;
-          const first = whole.top + (el.valign === 'top' ? NONE : el.valign === 'bottom' ? air : air / (ONE + ONE));
-          const high = need.height / need.lines;
-          const lead = Math.max(NONE, high - high / (el.line_height ?? LINE_HEIGHT)) / (ONE + ONE);
-          for (let n = NONE; n < need.lines; n++) own.push({ ...whole, name: `${el.name} row ${n + ONE}`, top: first + n * high + lead, foot: first + (n + ONE) * high - lead });
-        }
-      } else if (shownKids(el).length === NONE && (el.picture !== undefined || el.part !== undefined) && whole.foot - whole.top <= tall + DUST) own.push(whole);
-      return [...own, ...shownKids(el).flatMap((k) => rowsOf(k, x + el.box![X]!, y + el.box![Y]!, file, tall))];
-    };
     const faults: string[] = [];
     let moved = NONE;
     let stood = NONE;
     let clear = NONE;
     let cutting = NONE;
+    let beside = NONE;
+    const door = toolTold(state, state.run.overlay as HandOverlay);
     for (const h of hands) {
       const over = h.elements.slice(h.elements.findIndex((el) => el.name === PAGE) + ONE).filter((el) => el.hidden !== true && el.box !== undefined);
       for (const tool of h.tools) {
@@ -345,7 +456,12 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
           if (off) mine.off = true; else delete mine.off;
           const { sheet } = sheetOf(dimmed, { tool: tool.name });
           const at = `${h.at} ${tool.name} ${off ? 'off' : 'on'}`;
-          const [left, right, top, foot] = [sheet!.box![X]!, sheet!.box![X]! + sheet!.box![W]!, sheet!.box![Y]!, sheet!.box![Y]! + sheet!.box![H]!];
+          const plan = exactPlate(h, tool, door[toolOf(tool)], sheet!);
+          // Score the old winner at its original x even on a superseded rest. Only real above placements
+          // count toward the original coverage thresholds below.
+          const side = plan.where === 'left' || plan.where === 'right';
+          const old = side ? plan.above : rect(sheet!);
+          const [left, right, top, foot] = [old.x, old.x + old.width, old.y, old.y + old.height];
           const under = things.filter((t) => t.x < right - DUST && left < t.right - DUST);
           const cuts = (edge: number): string[] => under.filter((t) => t.top + DUST < edge && edge < t.foot - DUST).map((t) => t.name);
           // Its words together in its middle: the air over the first line is the air under the last.
@@ -374,14 +490,19 @@ describe('the detail on demand of the hand: the sheet over a card or a tool, fro
           const off2 = ([t, f]: [number, number]): number => Math.abs(t - (f - need));
           const best = places.filter(([t, f]) => cutBy(t, f) === least).sort((a, b) => b[ONE] - a[ONE] || off2(a) - off2(b) || a[NONE] - b[NONE])[NONE]!;
           if (mine2 === least && (Math.abs(best[NONE] - top) > DUST || Math.abs(best[ONE] - foot) > DUST)) faults.push(`${at}: it stands from ${top} to ${foot}; from ${best[NONE]} to ${best[ONE]} cuts as little and is nearer`);
-          if (Math.abs(top - laidTop) < DUST && Math.abs(foot - laidFoot) < DUST) stood += ONE; else moved += ONE;
-          if (mine2 === NONE) clear += ONE; else cutting += ONE;
+          if (side) beside += ONE;
+          else {
+            if (Math.abs(top - laidTop) < DUST && Math.abs(foot - laidFoot) < DUST) stood += ONE; else moved += ONE;
+            if (mine2 === NONE) clear += ONE; else cutting += ONE;
+          }
         }
       }
     }
     expect(faults).toEqual([]);
     // The test meets both: plates that stand as they were laid, and plates that had to give; and more plates
     // cut nothing than cut something.
+    expect(stood + moved + beside).toBe(hands.length * TOOLS.length * 2);
+    console.info('[hand-detail] original above ' + JSON.stringify({ stood, moved, clear, cutting, beside }));
     expect([stood > NONE, moved > NONE, clear > cutting]).toEqual([true, true, true]);
   }, G2_READS_FILES_MS);
 
@@ -537,4 +658,71 @@ it('604: a tool caption leaves the visible card facts whole where its full plate
   }
   expect(witnesses).toHaveLength(ONE);
   expect(cuts, ['604 side witness', ...witnesses, 'hits/free sides (+ready -spent)', ...diagnostics, ...cuts].join('\n')).toEqual([]);
+}, G2_READS_FILES_MS);
+
+// Same 604 deal across actual files. Here even an above/no-room result must be the exact winner. A
+// blocked near side cannot borrow the other pair's side. These checks supplement the full 2-D RED above.
+it('the named round tool keeps its nearest clear side or its exact original rest, by focus and by touch', async () => {
+  await widths();
+  const core = makeCore('ipad');
+  toHand(core);
+  const state = structuredClone(core.state()!);
+  const hand = state.run.overlay;
+  if (hand?.kind !== 'hand') throw new Error('no hand');
+  hand.cards = ['knight_lance', 'blight_curse', 'relic_trolls_heart'].map((item): HandCard => ({
+    kind: item.startsWith('relic_') ? 'relic' : 'weapon', item, rank: ONE, isNew: true, held: false, guaranteed: false,
+  }));
+  const counts = new Map<string, number>();
+  const record: string[] = [];
+  const files = carried(HAND).filter((of) => of.moment === MOMENT);
+  const both = [...TOOLS, ...CHARGED];
+  let blocked = NONE;
+  for (const of of files) {
+    const draw = (handDetail: HandDetail, handFocus: HandDetail) => {
+      const file = structuredClone(of.file);
+      const ui = { ...core.ui(), handMoment: null, handDetail, handFocus };
+      bind(file.elements, { screen: HAND, state, ui, file, carried: of.file });
+      return file.elements;
+    };
+    const results: string[] = [];
+    for (const [i, key] of both.entries()) {
+      const ready = i < TOOLS.length;
+      for (const charged of CHARGED) state.charges[charged] = ready ? ONE : NONE;
+      const elements = draw(null, null);
+      const tools = elements.filter((el) => isTool(el) && !el.hidden);
+      const tool = tools.find((el) => toolOf(el) === key)!;
+      const cards = elements.filter((el) => isCard(el) && !el.hidden);
+      const h = { at: of.name, of, elements, cards, tools, page: elements.find((el) => el.name === PAGE)!.box! };
+      const word = toolTold(state, hand)[key];
+      expect(word).toBe(ready ? 'ready' : 'used');
+      const detail = { tool: tool.name };
+      const hold = draw(detail, null);
+      const focused = draw(null, detail);
+      expect(hold).toEqual(focused);
+      expect(hold.slice(NONE, -ONE)).toEqual(elements);
+      const sheet = hold[hold.length - ONE]!;
+      const plan = exactPlate(h, tool, word, sheet);
+      counts.set(plan.where, (counts.get(plan.where) ?? NONE) + ONE);
+      results.push(key + (ready ? '+' : '-') + ':' + plan.where);
+      if (of.family === 'ipad' && of.size === '') {
+        expect(plan.where).toBe(['reroll', 'hold'].includes(key) ? 'left' : 'right');
+        // A visible child just inside that rectangle, even under a small parent outside it, vetoes the move.
+        const { x, y } = plan.box;
+        const guard: LayoutElement = { name: 'lesson', part: 'plate.lesson', box: [x, y - ONE, ONE, ONE],
+          children: [{ name: 'lesson edge', box: [NONE, ONE, ONE, ONE], part: 'plate.lesson.stud' }] };
+        const obstructed = [...elements, guard];
+        const original = handDetail(obstructed, { state, file: of.file }, detail)!;
+        const check = exactPlate({ ...h, elements: [...elements, guard] }, tool, word, original);
+        expect(check.where).toBe('no room');
+        expect(rect(original)).toEqual(plan.above);
+        blocked += ONE;
+      }
+    }
+    expect(results.length).toBe(both.length);
+    record.push(of.family + (of.size || '_t100') + ' ' + results.join(' '));
+  }
+  expect(blocked).toBe(both.length);
+  expect([...counts.values()].reduce((a, n) => a + n, NONE)).toBe(FAMILIES.length * 3 * both.length);
+  for (const kind of ['legacy', 'above', 'left', 'right', 'no room']) expect(counts.get(kind) ?? NONE, kind).toBeGreaterThan(NONE);
+  console.info('[hand-detail] +ready -used ' + JSON.stringify(Object.fromEntries(counts)) + ' blocked=' + blocked + '\n' + record.join('\n'));
 }, G2_READS_FILES_MS);
