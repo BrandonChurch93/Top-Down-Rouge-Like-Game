@@ -1,0 +1,154 @@
+// Trial only. Work from the live one-open rest binding, not the generated
+// landscape lane or a held detail sheet. The frame owner still prepares
+// carried credit on the returned copy and submits the composed page.
+import type { State } from '../../../sim/contract/types';
+import { pctOf } from '../../chest-extras';
+import { compose } from '../../compose';
+import { COMMITTED } from '../../kit-register';
+import { loadedLayout, type LayoutElement, type LayoutFile } from '../../layouts';
+import { linesTold } from '../../line-break';
+import { breaks, LINE_HEIGHT, lineMeasure } from '../../own-words';
+import type { RunUiFacts } from '../../run-moments';
+import { kitInset } from '../../sheet-inset';
+import { sizeAt } from '../../text-size';
+import { blockRect, designBox, textScales, type Rect, type WindowLayout } from '../../window-rule';
+import { nameOf, words } from '../../words';
+import { firstHandLesson, handRoom, handRoomPct } from '../first-hand-lesson';
+import { PANE } from '../hand-detail';
+import { handHeading } from '../hand-parts';
+import { FIRST, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../teach_captions';
+import { preparePillarBay } from './hand-pillarbay';
+
+type Box = [number, number, number, number];
+type Placed = LayoutElement & { box: Box };
+const placed = (e: LayoutElement): e is Placed => !e.hidden && (e.opacity ?? 1) > 0 &&
+  e.box?.length === 4 && e.box.every(Number.isFinite) && e.box[2]! > 0 && e.box[3]! > 0;
+const bottom = (r: Rect) => r.y + r.height;
+const right = (r: Rect) => r.x + r.width;
+const valid = (r: Rect) => [r.x, r.y, r.width, r.height].every(Number.isFinite) && r.width > 0 && r.height > 0;
+const plain = (s: string) => s.replace(/\u2060/g, '').replace(/\s+/g, ' ').trim();
+
+// Keep one direct key (the unit of carriedCredit), both studs, the original
+// end margins, face and size. Choose the narrowest balanced two-line width
+// from legal breaks; the composer's actual wrap is the last word.
+function wrap(plate: LayoutElement, rest: LayoutFile, room: Rect) {
+  const made = structuredClone(plate);
+  const parts = made.children ?? [];
+  const [left, end, line] = parts;
+  if (!placed(made) || parts.length !== 3 || !left || !end || !line || !placed(left) || !placed(end) ||
+      !placed(line) || line.text_key !== FIRST_CARD || !line.size || line.depth || line.text !== undefined ||
+      left.part !== end.part || !left.part || made.pin || made.clip || line.clip) return null;
+  const text = words(FIRST_CARD), size = sizeAt(line, rest);
+  const measure = lineMeasure(line.style, undefined, line.tracking_em);
+  if (!measure || !text || !(size > 0)) return null;
+  const spans = breaks(text).map(at => Math.max(measure(text.slice(0, at).trimEnd(), size, true),
+    measure(text.slice(at).trimStart(), size)));
+  // This nine-slice has no explicit inner band. Keep the whole corner
+  // as well as the normal label air above and below both lines.
+  const face = made.part && COMMITTED.parts[made.part];
+  if (!face || face.kind !== 'frame' || !face.slice_pt) return null;
+  const padding = line.box[0], inset = Math.ceil(Math.max(kitInset(made, rest),
+    (made.slice_pt ?? face.slice_pt) + kitInset({}, rest)));
+  const span = Math.ceil(Math.min(...spans)) + kitInset({}, rest);
+  const width = span + padding * 2;
+  const leading = size * Math.max(1, line.line_height ?? LINE_HEIGHT);
+  const height = Math.max(made.box[3] * 2, Math.ceil(leading * 2 + inset * 2));
+  if (!valid(room) || width > room.width || height > room.height || padding < inset ||
+      padding * 2 + line.box[2] !== made.box[2] || left.box[0] + left.box[2] > padding) return null;
+  end.box[0] += width - made.box[2];
+  if (end.box[0] < width - padding || end.box[0] + end.box[2] > width) return null;
+  for (const stud of [left, end]) stud.box[1] = (height - stud.box[3]) / 2;
+  made.box = [room.x + (room.width - width) / 2, room.y + (room.height - height) / 2, width, height];
+  line.box = [padding, inset, span, height - inset * 2];
+  line.lines = 2;
+  const lines = linesTold(line, rest, text);
+  if (lines?.length !== line.lines || plain(lines.join(' ')) !== plain(text) ||
+      lines.some(s => measure(s, size) > span)) return null;
+  return made;
+}
+
+// Prepare once, not once per pointer move. Measure in page pixels so pinned
+// HUD edges and grown tap boxes count. No hit target moves, even at rest.
+function place(rest: LayoutFile, plate: LayoutElement, lay: WindowLayout, deviceScale: number, owed: number) {
+  const { block, pxPerUnit: unit } = lay;
+  const safe = designBox(rest.shape);
+  if (!valid(block) || !valid(lay.safe) || !Number.isFinite(unit) || !(unit > 0) ||
+      !(deviceScale > 0) || !Number.isFinite(deviceScale) || unit !== lay.scale * deviceScale ||
+      block.width !== safe.width * unit || block.height !== safe.height * unit ||
+      lay.safe.x < 0 || lay.safe.y < 0 || !(right(lay.safe) <= lay.widthPx && bottom(lay.safe) <= lay.heightPx)) return null;
+  const banners = rest.elements.filter(e => e.name === 'title banner plate' && placed(e));
+  const banner = banners[0]?.box;
+  if (banners.length !== 1 || !banner || handHeading(rest.elements).length !== 1) return null;
+  const pad = kitInset({}, rest);
+  const x = banner[0]! + banner[2]! + pad;
+  const width = right(safe) - x - pad;
+  const left = block.x + (x - safe.x) * unit;
+  // Measure the other pieces alone; the predecessor must not obstruct its
+  // own replacement. Never return this measuring copy as a drawable frame.
+  const other = { ...rest, elements: rest.elements.filter(e => e !== plate) };
+  const page = compose(other, lay, { overScene: true, words, nameOf, deviceScale });
+  const cards = page.controls.filter(c => c.id.startsWith('card:'));
+  if (cards.filter(c => c.name === PANE).length !== 1 || !page.controls.some(c => c.id === 'pause')) return null;
+  const first = Math.min(...cards.flatMap(c => [c.drawn.y, c.hit.y, ...c.over.map(i => i.rect.y)]));
+  const controls = page.controls.flatMap(c => [c.drawn, c.hit, ...c.over.map(i => i.rect)]);
+  const ink = page.items.filter(i => i.alpha > 0 && !(i.kind === 'rect' && !i.piece &&
+    i.rect.width === lay.widthPx && i.rect.height === lay.heightPx)).map(i => i.rect);
+  const taken = [...controls, ...ink];
+  const heading = block.y + (banner[1]! - safe.y) * unit;
+  const ceiling = Math.max(block.y, ...taken.filter(r => right(r) > left && bottom(r) <= heading).map(bottom));
+  const y = safe.y + (ceiling - block.y) / unit + pad;
+  const height = safe.y + (first - block.y) / unit - owed - y;
+  const made = wrap(plate, rest, { x, y, width, height });
+  if (!made) return null;
+  const [a, b, w, h] = made.box;
+  const box = blockRect(lay, { x: a, y: b, width: w, height: h });
+  if (!valid(box) || box.x < lay.safe.x || box.y < lay.safe.y || right(box) > right(lay.safe) ||
+      bottom(box) > bottom(lay.safe) || first - bottom(box) < owed * unit ||
+      taken.some(r => r.x < right(box) && box.x < right(r) && r.y < bottom(box) && box.y < bottom(r))) return null;
+  return made;
+}
+
+// Re-prepare after an open-row change, new window or new binding. A refusal
+// is not an instruction to draw without the lesson. The caller owns fallback.
+export function prepareGrotto(
+  rest: LayoutFile | null, state: State, ui: RunUiFacts, lay: WindowLayout, deviceScale: number,
+) {
+  const hand = state.run.overlay;
+  if (!rest || rest.shape !== 'ipad' || lay.family !== rest.shape || rest.text_scale !== Math.max(...textScales()) ||
+      hand?.kind !== 'hand' || hand.handNo !== FIRST || state.run.frozen ||
+      firstHandLesson(state, ui)?.keys[0] !== FIRST_CARD) return null;
+  const file = (pct: number) => loadedLayout(screens[0], HAND_MOMENTS.first, rest.shape, pct);
+  const base = file(handRoomPct()), lesson = file(pctOf(rest.text_scale));
+  if (!base || !lesson || base.shape !== rest.shape || lesson.shape !== rest.shape ||
+      base.text_scale !== textScales()[0] || lesson.text_scale !== rest.text_scale) return null;
+  const owed = handRoom(base), plates = platesOf(rest.elements), given = platesOf(lesson.elements);
+  const plate = plates[0]?.plate;
+  if (owed === null || !(owed > 0) || plates.length !== 1 || given.length !== 1 || !plate ||
+      !rest.elements.includes(plate) || JSON.stringify(plate) !== JSON.stringify(given[0]!.plate)) return null;
+  const reader = preparePillarBay(rest, state, ui);
+  if (!reader) return null;
+  const moved = place(rest, plate, lay, deviceScale, owed);
+  if (!moved) return null;
+  const index = rest.elements.indexOf(plate), cards = [...hand.cards];
+  const parts = rest.elements.slice(), lines = [...(plate.children ?? [])];
+  const stamp = () => JSON.stringify([lay, ui.toolKeys, ui.handChain, ui.look, state.run.frozen]);
+  const saved = stamp();
+  return (frame: LayoutFile, now: State, facts: RunUiFacts, window: WindowLayout): LayoutFile | null => {
+    if (frame !== rest || now !== state || facts !== ui || now.run.overlay !== hand || window !== lay ||
+        cards.some((c, i) => hand.cards[i] !== c) || parts.some((p, i) => frame.elements[i] !== p) ||
+        lines.some((e, i) => plate.children?.[i] !== e) ||
+        stamp() !== saved || firstHandLesson(now, facts)?.keys[0] !== FIRST_CARD) return null;
+    const page = reader(frame, now, facts);
+    if (!page || page.elements[index] !== plate) return null;
+    // PillarBay's held interiors stay inside the same pane; its copied tags
+    // may reach above it. Check the actual children, not just the open row.
+    const pane = page.elements.find(e => e.name === PANE);
+    if (!pane || !placed(pane)) return null;
+    const limit = moved.box[1] + moved.box[3] + owed;
+    if (pane.box[1] < limit || pane.children?.some(e => !e.hidden && e.box &&
+        pane.box[1] + e.box[1]! < limit)) return null;
+    const elements = page.elements.slice();
+    elements[index] = structuredClone(moved);
+    return { ...page, elements };
+  };
+}
