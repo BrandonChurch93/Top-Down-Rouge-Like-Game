@@ -12,6 +12,7 @@ import { STEER_GRID } from '../../src/sim/contract/inputs';
 import { iconWidth } from '../../src/ui/beside';
 import { firstHandLesson, handRoomPct } from '../../src/ui/binders/first-hand-lesson';
 import { roomUnderBanner } from '../../src/ui/binders/g2/banner-room';
+import { fitOriel } from '../../src/ui/binders/g2/hand-oriel';
 import { handCards } from '../../src/ui/binders/hand-parts';
 import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../../src/ui/binders/teach_captions';
 import { bound } from '../../src/ui/bound';
@@ -20,7 +21,7 @@ import { HAND_STANDARD } from '../../src/ui/flow';
 import { COMMITTED, COMMITTED_FAULTS, rowOf, wellOf } from '../../src/ui/kit-register';
 import inputs from '../../src/ui/lay-hand.inputs.json';
 import { loadedLayout, loadLayout } from '../../src/ui/layouts';
-import { needOf, widths, wordWidth } from '../../src/ui/own-words';
+import { needOf, saidBy, widths, wordWidth } from '../../src/ui/own-words';
 import { sizeAt } from '../../src/ui/text-size';
 import { blockRect, type Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
@@ -100,7 +101,7 @@ function picture(c: Core) {
   const prior = snapshot();
   const original = bound(screen.id, room.file, state, ui, !c.fixed(), room.sibling, c.view(), c.flashing());
   const untouched = JSON.stringify(original);
-  const offer = original;
+  const offer = fitOriel(original, lesson, state, ui);
   expect(JSON.stringify(original)).toBe(untouched);
   const laid = overRide(underBanner(screen.id, c.saveStands(), offer, held)!);
   const content = JSON.stringify([screen, false, lay, pct, {}, c.saveStands(), laid.elements]);
@@ -212,6 +213,22 @@ it('Keeps all three earned choices stationary and unspent during a long read and
     c.handRested(restData().longPressS);
     const detail = picture(c);
     console.log('ORIEL detail', JSON.stringify([card, detail.laid.elements.at(-1)]));
+    inspect(c, detail);
+    const sheet = detail.laid.elements.at(-1)!;
+    const [x, y, width, height] = sheet.box!;
+    const surface = blockRect(c.layout(), { x, y, width, height });
+    const others = detail.page.controls.filter(t => t.id !== 'card:' + index);
+    expect(others.flatMap(regions).some(r => near(r, surface, inputs.rule.rows_clear_pt * c.layout().pxPerUnit))).toBe(false);
+    expect(sheet.children!.map(saidBy)).toEqual(detail.original.elements.at(-1)!.children!.map(saidBy));
+    for (const k of sheet.children!) {
+      if (!saidBy(k)) continue;
+      const matching = detail.page.items.filter(ink).filter(i => plain(i.text) === plain(saidBy(k))
+        && i.rect.y >= surface.y && foot(i.rect) <= foot(surface) && i.sizePx === sizeAt(k, detail.laid) * c.layout().pxPerUnit);
+      expect(matching.length).toBeGreaterThan(0);
+      const actual = matching.at(-1)!;
+      expect(plain((actual.told ?? [actual.text]).join(' '))).toBe(plain(saidBy(k)));
+      expect(actual.fit ?? 1).toBeGreaterThanOrEqual(1);
+    }
     expect(targets(detail.page)).toEqual(targets(open.page));
     expect(detail.laid.elements.at(-1)!.name).toBe('detail card ' + card.item);
     expect(lift(detail.page, restData().longPressS)).toBeNull();
@@ -219,4 +236,98 @@ it('Keeps all three earned choices stationary and unspent during a long read and
     expect(stock()).toBe(before);
   }
   expect(seen(c)).toEqual([FIRST_CARD]);
+});
+
+it('Preserves each live effect, badge, mount gain, evolution picture, pips, HUD and tool while reserving the plate', () => {
+  const c = second(), p = picture(c);
+  inspect(c, p);
+  const rows = handCards(p.laid.elements);
+  const original = handCards(p.original.elements);
+  const stock = p.original.elements.filter(e => !original.includes(e));
+  expect(p.laid.elements.filter(e => !rows.includes(e) && e.part !== 'plate.lesson')).toEqual(stock);
+  const unit = c.layout().pxPerUnit;
+  for (const [i, row] of rows.entries()) {
+    const [x, y, width, height] = row.box!;
+    const target = p.page.controls.find(t => t.id === 'card:' + i)!;
+    expect(target.hit).toEqual(blockRect(c.layout(), { x, y, width, height }));
+    expect(target.drawn).toEqual(target.hit);
+    expect(row.children).toHaveLength(original[i].children!.length);
+    for (const [at, k] of row.children!.entries()) {
+      const old = original[i].children![at];
+      expect({ ...k, box: old.box }).toEqual(old);
+      if (k.hidden) continue;
+      expect(k.box![2]).toBe(old.box![2]);
+      expect(k.box![1] + k.box![3]).toBeLessThanOrEqual(height);
+      if (i > 0) expect((y + k.box![1]) * unit).toBeGreaterThanOrEqual(foot(p.page.controls.find(t => t.id === 'card:' + (i - 1))!.drawn) + inputs.rule.rows_clear_pt * unit);
+      if (k.picture || k.children || k.part) expect(k.box![3]).toBe(old.box![3]);
+      if (!saidBy(k)) continue;
+      const actual = p.page.items.filter(ink).find(j => plain(j.text) === plain(saidBy(k))
+        && j.sizePx === sizeAt(k, p.laid) * unit && near(j.rect, target.drawn, 0));
+      expect(actual).toBeDefined();
+      expect(plain((actual!.told ?? [actual!.text]).join(' '))).toBe(plain(saidBy(k)));
+      expect(actual!.fit ?? 1).toBeGreaterThanOrEqual(1);
+    }
+  }
+  expect(rows.flatMap(row => row.children!).filter(k => !k.hidden && k.name.endsWith(' mount line'))).toHaveLength(1);
+});
+
+it('Keeps all four long tool captions clear of the lesson without spending or switching modes', () => {
+  const c = second(), open = picture(c);
+  const stock = () => JSON.stringify([hand(c), c.state()!.charges, c.replay()!.inputs, c.ui().handMode, seen(c)]);
+  const before = stock();
+  for (const tool of inputs.tools.order) {
+    const lift = press(c, open.page, 'run.card.tool_' + tool);
+    c.handRested(restData().longPressS);
+    const read = picture(c);
+    inspect(c, read);
+    expect(targets(read.page)).toEqual(targets(open.page));
+    expect(labels(read.page, 'run.card.help_' + tool)).toHaveLength(1);
+    expect(lift(read.page, restData().longPressS)).toBeNull();
+    expect(stock()).toBe(before);
+  }
+  const cancel = press(c, open.page, 'card:1');
+  c.handCancel();
+  expect(cancel(open.page, 0)).toBeNull();
+  expect(stock()).toBe(before);
+});
+
+it('Declines an unavailable, obstructed, duplicate, already prepared or wrong-family offer without changing the input', () => {
+  const c = second(), p = picture(c);
+  inspect(c, p);
+  const before = JSON.stringify(p.original);
+  const bad = structuredClone(p.lesson);
+  platesOf(bad.elements)[0].plate.box![1] = handCards(bad.elements)[0].box![1];
+  const duplicate = structuredClone(p.lesson);
+  duplicate.elements.push(structuredClone(platesOf(duplicate.elements)[0].plate));
+  for (const lesson of [null, bad, duplicate, p.source]) {
+    expect(fitOriel(p.original, lesson, c.state(), c.ui())).toBe(p.original);
+  }
+  const wrong = { ...p.original, shape: 'sideways_phone' as const };
+  expect(fitOriel(wrong, p.lesson, c.state(), c.ui())).toBe(wrong);
+  expect(fitOriel(p.laid, p.lesson, c.state(), c.ui())).toBe(p.laid);
+  expect(fitOriel(p.original, p.lesson, null, c.ui())).toBe(p.original);
+  expect(fitOriel(p.original, p.lesson, c.state(), { ...c.ui(), handMode: 'banish' })).toBe(p.original);
+  expect(JSON.stringify(p.original)).toBe(before);
+});
+
+it('Rejects covered, hidden, replaced and unsubmitted second pictures at close', () => {
+  const c = second(), hidden = picture(c), swapped = picture(c), covered = picture(c);
+  inspect(c, covered);
+  hidden.frame!.submit(hidden.page, { visible: () => false, render: page => page });
+  swapped.frame!.submit(swapped.page, { visible: () => true, render: () => hidden.page });
+  const word = labels(covered.page, CARD_TOOLS)[0];
+  covered.page.items.push({ ...word, text: words(FIRST_CARD) });
+  covered.frame!.submit(covered.page, { visible: () => true, render: page => page });
+  close(c, picture(c), [FIRST_CARD]);
+});
+
+it('Invalidates a prepared second hand as soon as window reconfiguration starts', () => {
+  const c = second(), p = picture(c);
+  inspect(c, p);
+  expect(p.frame!.current(p.source, p.page)).toBe(true);
+  c.setWindow({ ...c.window() });
+  expect(p.frame!.current(p.source, p.page)).toBe(false);
+  p.frame!.submit(p.page, { visible: () => true, render: page => page });
+  expect(seen(c)).toEqual([FIRST_CARD]);
+  expect(c.replay()!.inputs.filter(i => i.type === 'pick')).toHaveLength(1);
 });
