@@ -8,6 +8,7 @@ import { cardTold } from '../../src/sim/cards/told';
 import type { State } from '../../src/sim/contract/types';
 import { bindGeneratedFace } from '../../src/ui/binders/g2/hand-face';
 import { bindGeneratedLesson } from '../../src/ui/binders/g2/hand-lesson';
+import { standingLedge } from '../../src/ui/binders/g2/hand-ledge';
 import { handCards, handParts } from '../../src/ui/binders/hand-parts';
 import { FIRST_CARD } from '../../src/ui/binders/teach_captions';
 import { bodyLines, partnerItems } from '../../src/ui/card-lines';
@@ -56,7 +57,8 @@ function check(c: Core, state: State) {
   const base = draw(source);
   const facts = bindGeneratedFace(source, file, state, ui);
   expect(facts.map(f => f.facts.card)).toEqual(hand(state).cards);
-  const laid = source;
+  const laid = standingLedge(source, file, state, ui)!;
+  expect(laid).not.toBeNull();
   const page = draw(laid);
   const rows = handCards(laid);
   const shown = page.items.filter(visible);
@@ -130,4 +132,32 @@ it('keeps the added third Lance rank and the full wing sweep before a pick', () 
   hand(s).cards[0] = itemCard(s, item, false, false);
   expect(cardTold(s, hand(s).cards[0]).mount?.stage).toBe(2);
   check(c, s);
+});
+
+it('refuses a missing lesson delta or altered host without repairing it in place', () => {
+  const c = open(), s = c.state()!, ui = c.ui();
+  const source = structuredClone(file.elements);
+  expect(standingLedge(source, file, s, ui)).toBeNull();
+  bindGeneratedLesson(source, file, s, ui);
+  expect(standingLedge(source, { ...file, shape: 'upright_phone' }, s, ui)).toBeNull();
+  expect(standingLedge(source, { ...file, text_scale: 1.25 }, s, ui)).toBeNull();
+  handCards(source)[1].box![2] -= inputs.picks.step_min_pt;
+  const changed = structuredClone(source);
+  expect(standingLedge(source, file, s, ui)).toBeNull();
+  expect(source).toEqual(changed);
+});
+
+it('declines stale ranks and inactive hands without changing the grant', () => {
+  const c = open(), s = structuredClone(c.state()!), ui = c.ui();
+  const source = structuredClone(file.elements);
+  bindGeneratedLesson(source, file, s, ui);
+  expect(standingLedge(source, file, s, { ...ui, handMode: 'hold' })).toBeNull();
+  expect(standingLedge(source, file, s, { ...ui, controllerLost: true })).toBeNull();
+  expect(standingLedge(source, file, s, { ...ui, handMoment: null })).toBeNull();
+  hand(s).cards[0].rank++;
+  const changed = structuredClone(s);
+  expect(standingLedge(source, file, s, ui)).toBeNull();
+  expect(s).toEqual(changed);
+  s.run.overlay = null;
+  expect(standingLedge(source, file, s, ui)).toBeNull();
 });
