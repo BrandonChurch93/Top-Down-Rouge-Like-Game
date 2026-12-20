@@ -32,9 +32,9 @@
 //     room the lessons' file of that hand holds in this window at Text 100, in the files' own unit.
 //  5. THE TABLE: one row a window and a Text size is printed, the red's and the cure's alike (the hand-in's
 //     "12-row table before and after").
-// WHERE A PLACE IS READ FROM: the page's unit is read from a tool of the hand (a tool does not move: the room
-// is "taken from the pictures before the air over the tools"), the plate's place from the lessons' file, the
-// room at Text 100 from the lessons' file at the first Text size. No box, no room and no list of windows is
+// WHERE A PLACE IS READ FROM: the core's window gives the scale and the origin of the design box. The round
+// tools move and change size, so no tool measures a plate. Its place comes from the lessons' file, the room
+// at Text 100 from the lessons' file at the first Text size. No box, no room and no list of windows is
 // typed; no number of the game is typed here.
 // WHAT THE SHIFT CANNOT HOLD (the lead's ruling of Dec 10, 2026, 11:08 AM MT: "the shift alone is built now, as
 // far as the air over the tools gives it; the plate neither moves nor shrinks and no picture is made smaller
@@ -55,7 +55,7 @@ import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, holdsLesson, platesOf, scr
 import { pctOf } from '../../src/ui/chest-extras';
 import { hasLayout } from '../../src/ui/layouts';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
-import { FAMILIES, textScales } from '../../src/ui/window-rule';
+import { designBox, FAMILIES, textScales } from '../../src/ui/window-rule';
 import type { Rect } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
@@ -179,7 +179,7 @@ interface Look {
   covers: boolean;
   /** Where the page's cards begin: the highest drawn part of a card, its tags among them. */
   begin: number;
-  /** A box of a file of this window, where the page would draw it: by the page's unit, read from a tool of the hand as carried. */
+  /** A box of a file of this window, where the page would draw it: from the window, not from a drawn control. */
   placed(box: readonly number[]): Rect;
   /** How many of the page's pixels a unit of the files is. */
   unit: number;
@@ -193,12 +193,18 @@ function look(core: Core): Look {
   const plates = rects.map((rect) => ({ rect, keys: [FIRST_CARD, CARD_TOOLS].filter((key) => said.some((line) => line.text === words(key) && within(line.rect, rect))) }));
   const cards = page.controls.filter((control) => control.id.split(':')[0] === PICK.split(':')[0]);
   const begin = Math.min(...cards.map((card) => Math.min(card.drawn.y, ...card.over.map((item) => item.rect.y))));
-  // The page's unit and where the files' own corner lies on it: from a tool of the hand's file as carried, which the binder does not move.
+  const { family, block, pxPerUnit: unit } = core.layout();
   const screen = core.screen();
-  const tool = handTools(layoutFile(screen.id, screen.moment ?? screen.id, core.layout().family, scaleOf(core)).elements).find((el) => page.controls.some((control) => control.name === el.name))!;
-  const drawn = page.controls.find((control) => control.name === tool.name)!.drawn;
-  const unit = drawn.width / tool.box![W]!;
-  const [left, top] = [drawn.x - tool.box![X]! * unit, drawn.y - tool.box![Y]! * unit];
+  const tools = handTools(layoutFile(screen.id, screen.moment ?? screen.id, family, scaleOf(core)).elements);
+  expect(tools.some((el) => el.kind === 'tool' && page.controls.some((control) => control.name === el.name)), 'a carried tool stands on the hand').toBe(true);
+  expect(cards.length, 'the hand shows cards').toBeGreaterThan(0);
+  expect(Number.isFinite(begin), 'the cards have a top').toBe(true);
+
+  // The block begins at the design box, not necessarily at the file's upper left.
+  expect(Number.isFinite(unit) && unit > 0, 'the window has a finite positive scale').toBe(true);
+  const design = designBox(family);
+  const left = block.x - design.x * unit;
+  const top = block.y - design.y * unit;
   const placed = (box: readonly number[]): Rect => ({ x: left + box[X]! * unit, y: top + box[Y]! * unit, width: box[W]! * unit, height: box[H]! * unit });
   // A control is its drawn box and its own parts that stand over its edge (a card's tags).
   const taken = page.controls.flatMap((control) => [control.drawn, ...control.over.map((item) => item.rect)]);
