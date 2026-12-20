@@ -1,7 +1,8 @@
 // Private 037/038 fit, not a layout file or a route. Reserve only BEFORE
 // showing the first resting frame. A game already showing the other layout
 // must keep it. Nothing here opens the gate, owns focus or gives credit.
-import type { CisternDraw } from '../../../app/hand-cistern';
+import type { CisternDraw, CisternPress } from '../../../app/hand-cistern';
+import type { HandFrame } from '../../../app/hand-submit';
 import { settingNumber } from '../../../data/index';
 import styles from '../../../data/ui/styles.json';
 import { toolTold, type ToolTold } from '../../../sim/cards/told';
@@ -9,7 +10,7 @@ import { iconWidth } from '../../beside';
 import { bound } from '../../bound';
 import type { Line } from '../../card-lines';
 import { pctOf } from '../../chest-extras';
-import { compose, iconPart, type Composed } from '../../compose';
+import { compose, iconPart, type Composed, type Item } from '../../compose';
 import { formMoment, HAND_STANDARD } from '../../flow';
 import { HAND_DEPTHS } from '../../hand-moment';
 import { itemOf, showItem } from '../../item-art';
@@ -19,7 +20,7 @@ import { loadedLayout, type LayoutElement as E, type LayoutFile } from '../../la
 import { linesTold } from '../../line-break';
 import { LINE_HEIGHT, lineMeasure, saidBy } from '../../own-words';
 import { kitInset } from '../../sheet-inset';
-import { capsOf } from '../../strip-words';
+import { capsOf, hangOf, lineBase, stemRows, tailRow } from '../../strip-words';
 import { sizeAt } from '../../text-size';
 import { designBox, referenceSize, textScales } from '../../window-rule';
 import { hasWords, nameOf, words } from '../../words';
@@ -174,7 +175,54 @@ function inspection(file: LayoutFile, offers: Offer[], source: E[], toolNames: s
   return { cards, tools };
 }
 
-function allocate(original: LayoutFile, draw: CisternDraw, widths?: number[]) {
+// capsOnPlates centres a multi-line effect by its ink but leaves the
+// horseshoe group at the file's position. Measure after that pass. Reserve
+// BOTH the whole text boxes and the outside rows of their painted ink.
+function readingRoom(page: Composed, file: LayoutFile, cards: E[], offers: Offer[], k: number, adjust: boolean) {
+  for (const [index, card] of cards.entries()) {
+    const { mount, effect } = offers[index]!;
+    if (!mount) continue;
+    const owner = page.controls.find(t => t.name === card.name)?.drawn;
+    if (!owner) return false;
+    const bands = [effect, mount.gains, mount.benefit].map(({ key, vars }) => {
+      const expected = plain(words(key, vars));
+      const matches = page.items.filter((i): i is Extract<Item, { kind: 'text' }> => i.kind === 'text' &&
+        i.alpha > 0 && i.color.alpha > 0 && plain(i.text) === expected);
+      const word = matches[0];
+      if (matches.length !== 1 || !word || word.clip || (word.fit ?? 1) < 1 || word.unit !== k) return null;
+      const { rect, sizePx, weight, icon } = word, rows = word.told ?? [word.text];
+      if (rows.length > word.lines || plain(rows.join(' ')) !== expected ||
+          rect.x < owner.x || rect.x + rect.width > owner.x + owner.width) return null;
+      const pitch = sizePx * Math.max(1, word.lineHeight);
+      const baseline = lineBase({ ...word, rect: { ...rect, height: rect.height - (rows.length - 1) * pitch } }, 1);
+      const caps = capsOf(sizePx, weight), stems = stemRows(sizePx, weight);
+      if (baseline === null || caps === null || stems === null) return null;
+      const middle = rect.y + rect.height / 2;
+      const first = word.caps && rows.length === 1 ? Math.round(middle + caps / 2) - (word.lift ?? 0) : baseline;
+      const last = Math.ceil(first + pitch * (rows.length - 1));
+      // Beside an icon the painter rounds the canvas rather than a point
+      // baseline. Reserve a whole point on both sides of that estimate.
+      const rounding = icon ? k : 0, centre = middle - (word.iconRise ?? 0);
+      const inkFoot = tailRow(last, hangOf(rows[rows.length - 1]!, sizePx, weight) ?? 0) + 1;
+      return { top: Math.min(rect.y, first - stems - rounding, centre - (icon?.h ?? 0) / 2),
+        bottom: Math.max(rect.y + rect.height, inkFoot + rounding, centre + (icon?.h ?? 0) / 2) };
+    });
+    const [body, gain, benefit] = bands;
+    if (!body || !gain || !benefit || benefit.top < gain.bottom + clear * k) return false;
+    const extra = Math.max(0, Math.ceil(body.bottom + clear * k - gain.top));
+    if (benefit.bottom + extra > owner.y + owner.height - Math.ceil(kitInset(card, file)) * k) return false;
+    if (extra === 0) continue;
+    if (!adjust) return false;
+    for (const line of [mount.gains, mount.benefit]) {
+      const el = parts(card).find(e => e.text_key === line.key);
+      if (!el?.box) return false;
+      el.box[1] = el.box[1]! + extra / k;
+    }
+  }
+  return true;
+}
+
+function allocate(original: LayoutFile, draw: CisternDraw, widths?: number[], witnessed?: (press: CisternPress) => boolean) {
   const { core, state, room, facts, view, flashing, contact } = draw;
   const lay = core.layout(), screen = core.screen(), hand = state?.run.overlay, m = facts.handMoment;
   const ask = screen.id === 'banish_confirm', pick = !ask && facts.handMode === 'pick';
@@ -226,6 +274,19 @@ function allocate(original: LayoutFile, draw: CisternDraw, widths?: number[]) {
   const selected = detail && 'tool' in detail ? strips.tools[tools.findIndex(e => e.name === detail.tool)]
     : strips.cards[detail && 'card' in detail ? detail.card : facts.handOpen];
   if (!selected || (detail && !contact)) return null;
+  // Opt-in only. Keep the strip's owner and its control. Identify the
+  // reading with the same held art as its face instead of a second title.
+  if (witnessed && !(detail && 'tool' in detail)) {
+    const index = detail && 'card' in detail ? detail.card : facts.handOpen;
+    const group: E[] = selected;
+    const owner = group[0], art = parts(rows[index]!).find(e => e.name.endsWith(' art'));
+    if (!owner?.box || !art?.picture || itemOf(art.picture) !== owner.name_id ||
+        owner.name_id !== offers[index]?.card.item) return null;
+    const edge = h(owner) - 2 * clear;
+    if (edge <= 0 || edge > w(owner)) return null;
+    group[0] = { name: art.name, picture: art.picture, fit: art.fit,
+      box: [owner.box[0]! + w(owner) - edge, clear, edge, edge] };
+  }
   const owed = handRoom(base);
   const plates = platesOf(roots), given = platesOf(lesson.elements)[0];
   if (!given || given.lines.length !== 1 || given.lines[0]?.text_key !== FIRST_CARD || !owed ||
@@ -300,9 +361,12 @@ function allocate(original: LayoutFile, draw: CisternDraw, widths?: number[]) {
   const over = roots.filter(e => e.depth === HAND_DEPTHS.overWords);
   const pulse = roots.filter(e => e.depth === HAND_DEPTHS.behindPip);
   const file = { ...original, elements: [...header, shade, title, ...over, level, hint, ...cards, pane, ...pulse, ...tools, ...overlay] };
-  const page = compose(file, lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {},
+  const picture = () => compose(file, lay, { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {},
     shut: core.shut, cut: p => COMMITTED.parts[p] !== undefined, well: (p, r) => wellOf(COMMITTED, p, r),
     iconWidth: (p, height) => iconWidth(COMMITTED, p, height) });
+  if (witnessed && !readingRoom(picture(), file, cards, offers, lay.pxPerUnit, true)) return null;
+  const page = picture();
+  if (witnessed && !readingRoom(page, file, cards, offers, lay.pxPerUnit, false)) return null;
   const targets = (p: Composed) => p.controls.map(t => [t.name, t.drawn, t.hit]);
   if (!ask) {
     const boxes = page.controls.map(t => t.hit);
@@ -317,14 +381,14 @@ function allocate(original: LayoutFile, draw: CisternDraw, widths?: number[]) {
   if (contact) {
     const { frame, page: previous, taps, rest } = contact;
     if (!previous || !rest.enabled || taps.other(rest.pointer) || !same(targets(page), targets(previous))
-        || (pick && !frame?.current(source, previous))) return null;
+        || (pick && !(witnessed ? witnessed(contact) : frame?.current(source, previous)))) return null;
     const tap = taps.waiting(rest.pointer);
     const target = previous.controls.find(t => t.id === rest.id && t.enabled && !t.unseen && (!tap ||
       (tap.id === rest.id && tap.screen === screen.id + '/' + screen.moment && tap.x >= t.hit.x && tap.y >= t.hit.y &&
       tap.x < t.hit.x + t.hit.width && tap.y < t.hit.y + t.hit.height)));
     if (!target || (detail && ('card' in detail ? rest.id !== 'card:' + detail.card : target.name !== detail.tool))) return null;
   }
-  return { file, widths: cards.map(w), geometry: targets(page) };
+  return { file, widths: cards.map(w), geometry: targets(page), page };
 }
 
 // The caller owns the standing picture. A previous hand page or an
@@ -347,4 +411,116 @@ export function reserveTemple(original: LayoutFile, draw: CisternDraw, standing:
       } catch { return ordinary; }
     };
   } catch { return null; }
+}
+
+// One local reservation per game. Arm on the last ordinary entrance AFTER
+// kitHolds and seal, before submitting that very frame. Drop on interruption,
+// lost kit or any other route. No mutable host, clock or credit lives here.
+export function watchTemple(draw: CisternDraw, entering: Composed, raw: HandFrame | null) {
+  const { core, state, facts, room: { file: source } } = draw;
+  const hand = state?.run.overlay, moment = facts.handMoment;
+  const lay = core.layout(), win = core.window();
+  if (!state || hand?.kind !== 'hand' || hand.handNo !== FIRST || draw.contact ||
+      facts.handDetail || facts.handFocus || facts.handMode !== 'pick' || core.options().reduceMotion ||
+      moment?.name !== 'entrance' || moment.step == null || moment.steps !== moment.step + 1 ||
+      state.run.gateTick !== hand.inputFrom || lay.family !== family || source.text_scale !== scale ||
+      source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, size) ||
+      draw.view !== core.view() || draw.flashing !== core.flashing() || !raw?.current(source, entering)) return null;
+  const cards = hand.cards.slice(), run = state.run;
+  const forms = () => [handRoomPct(), size].map(p => loadedLayout(screens[0], HAND_MOMENTS.first, family, p));
+  const held = forms();
+  if (held.some(f => !f)) return null;
+  const stamp = () => JSON.stringify([source, lay, win, core.screen(), core.store.textSizePct(),
+    hand, state.charges, facts.look, facts.toolKeys, facts.handChain, facts.lesson, facts.lessonsSeen, held]);
+  const original = stamp();
+  const live = () => state === core.state() && facts === core.ui() && lay === core.layout() &&
+    win === core.window() && run === state.run && hand === run.overlay && !core.options().reduceMotion &&
+    !facts.controllerLost && !facts.handFocus && facts.handMode === 'pick' && !run.pause && !run.frozen &&
+    forms().every((f, i) => f === held[i]) && cards.every((c, i) => c === hand.cards[i]) && stamp() === original;
+  type Receipt = { page: Composed; frame: HandFrame; tick: number; intact: () => boolean; fresh: () => boolean };
+  let last: Receipt | null = null, active = true, pending: HandFrame | null = null;
+  let widths: number[] | undefined, geometry: string | undefined;
+  let finger: ((press: CisternPress) => boolean) | null = null;
+  const interrupt = () => { active = false; pending = last = finger = null; return null; };
+  const paint = (p: Composed) => JSON.stringify([p.items, p.controls, p.scrolls]);
+  // current is NEVER extended. Only the completed normal render can witness
+  // geometry for the next step, even when the rays have turned since.
+  function observe(page: Composed, sealed: HandFrame): HandFrame {
+    const bytes = JSON.stringify(page), tick = run.gateTick;
+    const intact = () => bytes === JSON.stringify(page);
+    const demand = () => JSON.stringify([facts.handOpen, facts.handDetail]);
+    const owner = demand();
+    const frame: HandFrame = {
+      current(file, p) {
+        return active && pending === frame && tick === run.gateTick && owner === demand() &&
+          sealed.current(file, p) && live() && intact();
+      },
+      submit(p, surface) {
+        last = null;
+        let rendered = false, visible = false;
+        sealed.submit(p, {
+          visible() { return visible = frame.current(source, p) && surface.visible(); },
+          render(q) {
+            const result = surface.render(q);
+            rendered = result === page && q === page && visible;
+            return result;
+          },
+        });
+        if (rendered && visible && frame.current(source, p))
+          last = { page, frame, tick, intact, fresh: () => sealed.current(source, page) };
+        else interrupt();
+      },
+    };
+    pending = frame;
+    return frame;
+  }
+  // Call immediately after the real handRest and taps.begin. The pane can
+  // share an id with a row, so remember the hit, not just the action.
+  function land(press: CisternPress) {
+    const { taps, rest, page, frame } = press, { pointer, id } = rest;
+    const tap = taps.waiting(pointer);
+    if (!last || !page || !frame || page === entering || last.page !== page || last.frame !== frame ||
+        !frame.current(source, page) || !rest.enabled || !tap || tap.id !== id ||
+        tap.screen !== core.screen().id + '/' + core.screen().moment) return interrupt();
+    const target = [...page.controls].reverse().find(t => t.enabled && !t.unseen &&
+      tap.x >= t.hit.x && tap.x < t.hit.x + t.hit.width && tap.y >= t.hit.y && tap.y < t.hit.y + t.hit.height);
+    if (!target || target.id !== id) return interrupt();
+    const seen = JSON.stringify(tap), open = facts.handOpen;
+    finger = p => {
+      const now = p.taps.waiting(pointer);
+      return open === facts.handOpen && p.taps === taps && p.rest === rest && rest.pointer === pointer && rest.id === id &&
+        (!now || (now === tap && JSON.stringify(now) === seen)) &&
+        (!facts.handDetail || target.name !== PANE);
+    };
+    return true;
+  }
+  function bind(ordinary: LayoutFile, now: CisternDraw, standing: Composed | null, frame: HandFrame | null) {
+    try {
+      const prior = last;
+      if (!active || !prior || prior.page !== standing || prior.frame !== frame || frame !== pending ||
+          !prior.intact() || !live() || now.core !== core || now.room.file !== source ||
+          facts.handMoment?.name !== 'rest' || now.contact === 'mixed') return interrupt();
+      const elapsed = run.gateTick - prior.tick;
+      if (elapsed < 0 || elapsed > 1 || (!elapsed && !prior.fresh()) ||
+          (standing === entering && (elapsed !== 1 || now.contact))) return interrupt();
+      if (!now.contact) finger = null;
+      const made = allocate(ordinary, now, widths, p =>
+        p.page === standing && p.frame === frame && !!finger?.(p));
+      if (!made || (geometry && geometry !== JSON.stringify(made.geometry))) return interrupt();
+      widths = made.widths;
+      geometry = JSON.stringify(made.geometry);
+      const expected = paint(made.page), tick = run.gateTick;
+      return {
+        laid: made.file,
+        // Key, prepareHand, compose and kitHolds in that order before this.
+        protect(page: Composed, sealed: HandFrame | null) {
+          if (!active || last !== prior || tick !== run.gateTick || !live() || !prior.intact() ||
+              !sealed?.current(source, page) || paint(page) !== expected) return interrupt();
+          last = null;
+          return observe(page, sealed);
+        },
+      };
+    } catch { return interrupt(); }
+  }
+  return live() ? { frame: observe(entering, raw), bind, land, interrupt } : null;
 }
