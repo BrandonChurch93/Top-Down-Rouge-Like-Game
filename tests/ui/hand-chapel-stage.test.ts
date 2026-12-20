@@ -1,10 +1,12 @@
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
+import { createChapel } from '../../src/app/hand-chapel';
 import type { CisternDraw, CisternPress } from '../../src/app/hand-cistern';
 import type { HandFrame } from '../../src/app/hand-submit';
 import { TapWatch } from '../../src/app/inputs/tap';
 import { overRide } from '../../src/app/title-art';
 import { settingNumber } from '../../src/data/index';
+import { STEER_GRID } from '../../src/sim/contract/inputs';
 import { iconWidth } from '../../src/ui/beside';
 import { handRoom, handRoomPct } from '../../src/ui/binders/first-hand-lesson';
 import { roomUnderBanner } from '../../src/ui/binders/g2/banner-room';
@@ -12,7 +14,7 @@ import { captureHandFaces } from '../../src/ui/binders/g2/hand-face';
 import { reserveTemple } from '../../src/ui/binders/g2/hand-temple';
 import { PANE } from '../../src/ui/binders/hand-detail';
 import { handCards } from '../../src/ui/binders/hand-parts';
-import { FIRST, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../../src/ui/binders/teach_captions';
+import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../../src/ui/binders/teach_captions';
 import { bound } from '../../src/ui/bound';
 import type { Line } from '../../src/ui/card-lines';
 import { pctOf } from '../../src/ui/chest-extras';
@@ -48,6 +50,7 @@ const stock = (c: Core) => JSON.stringify([c.state()!.run.overlay, c.state()!.ch
 beforeAll(async () => {
   await widths();
   for (const size of [handRoomPct(), pct]) await loadLayout(screens[0], HAND_MOMENTS.first, 'ipad', size);
+  for (const size of [handRoomPct(), pct]) await loadLayout(screens[0], HAND_MOMENTS.second, 'ipad', size);
   await loadLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'ipad', pct);
 });
 
@@ -103,18 +106,21 @@ function submit(v: Picture, visible = true) {
   expect(calls.length).toBe(1);
   expect(calls[0]).toBe(v.page);
 }
-function display(c: Core) {
+function display(c: Core, chapel = createChapel(), ready = () => true) {
   let standing: Picture | null = null;
   return (press: Pick<CisternPress, 'rest' | 'taps'> | null = null): Picture => {
     const page = standing?.page ?? null, frame = standing?.frame ?? null;
     const { original, draw, keyOf, record } = binding(c, press && { ...press, page, frame });
     const before = record();
-    const laid = original;
-    const key = keyOf(laid);
+    const entering = draw.facts.handMoment?.name === 'entrance';
+    const host = entering ? null : chapel.draw(original, draw, { page, frame }, ready, keyOf);
+    const laid = host?.laid ?? original;
+    const key = host?.key ?? keyOf(laid);
     expect(record()).toBe(before);
-    const seal = c.prepareHand(draw.room.file, laid);
+    const seal = host?.seal ?? c.prepareHand(draw.room.file, laid);
     const next = composeNow(c, laid);
     standing = { page: next, frame: seal?.(next) ?? null, key, laid, source: draw.room.file };
+    if (entering && ready()) chapel.enter(draw, standing);
     return standing;
   };
 }
@@ -173,11 +179,13 @@ function offers(c: Core, v: Picture, m: ReturnType<typeof measure>) {
   expect(platesOf(v.laid.elements)[0]!.lines[0]!.depth).toBeDefined();
 }
 function read(c: Core, id: string) {
-  const paint = display(c);
+  const chapel = createChapel(), paint = display(c, chapel);
   paint();
   settle(c);
   const initial = stock(c), first = paint();
+  expect(chapel.canPress(first)).toBe(false);
   submit(first);
+  expect(chapel.canPress(first)).toBe(true);
   const p = down(c, first, id);
   c.step();
   const short = paint(p);
@@ -187,6 +195,8 @@ function read(c: Core, id: string) {
   submit(held);
   expect(p.up(held.page, long())).toBeNull();
   const lifted = paint();
+  submit(lifted);
+  expect(chapel.canPress(lifted)).toBe(true);
   expect(stock(c)).toBe(initial);
   expect(c.ui().lessonsSeen).not.toContain(FIRST_CARD);
   const views = [first, short, held, lifted], measurements = views.map(v => measure(c, v));
@@ -240,4 +250,127 @@ it('An animated tablet never reuses an earlier picture as a current lesson recei
     carried: result === next.original, targets: boxes(composeNow(c, result)) }));
   expect(press.up(page, long(), null)).toBeNull();
   expect(c.ui().lessonsSeen).not.toContain(FIRST_CARD);
+});
+
+it('A real next level remains on the carried tablet with its own tools lesson', () => {
+  const c = earn(true), chapel = createChapel(), paint = display(c, chapel);
+  paint();
+  settle(c);
+  const first = paint();
+  submit(first);
+  expect(chapel.canPress(first)).toBe(true);
+  const t = down(c, first, 'card:0').up(first.page, long() / 2)!;
+  expect(c.act(t.id, t.along)).toBe('input');
+  const state = c.state()!;
+  until(c, () => {
+    const h = state.run.overlay;
+    if (!h && state.run.pause === null) {
+      const p = state.rider.pos;
+      let best = Infinity, x = 0, y = 0;
+      for (const { pos } of state.field.gems) {
+        const dx = pos.x - p.x, dy = pos.y - p.y, d = Math.hypot(dx, dy);
+        if (d <= 0 || d >= best) continue;
+        best = d;
+        x = Math.round(dx / d * STEER_GRID) + 0;
+        y = Math.round(dy / d * STEER_GRID) + 0;
+      }
+      c.steer(x, y);
+    }
+    return h?.kind === 'hand' && h.handNo === FIRST + 1 && state.run.gateTick >= h.inputFrom
+      && !state.run.frozen && c.ui().handMoment?.name === 'rest';
+  });
+  c.steer(0, 0);
+  expect(c.ui().lessonsSeen).toContain(FIRST_CARD);
+  expect(c.ui().lessonsSeen).not.toContain(CARD_TOOLS);
+  const second = paint(), stockPage = binding(c, null);
+  expect(chapel.owns()).toBe(false);
+  expect(second.key).toBe(stockPage.keyOf(stockPage.original));
+  expect(second.page.items.filter(ink).map(i => plain(i.text))).toContain(plain(words(CARD_TOOLS)));
+  measure(c, second);
+  expect(c.replay()!.inputs.filter(i => i.type === 'pick')).toMatchObject([{ position: 0 }]);
+});
+
+it('An unseen page and a replaced picture cannot authorize a landing or earn credit on close', () => {
+  const c = earn(true), chapel = createChapel(), paint = display(c, chapel);
+  paint();
+  settle(c);
+  const v = paint();
+  expect(chapel.owns()).toBe(true);
+  submit(v, false);
+  v.frame!.submit(v.page, { visible: () => true, render: () => ({ ...v.page }) });
+  expect(chapel.canPress(v)).toBe(false);
+  chapel.reset();
+  submit(v);
+  expect(v.frame!.current(v.source, v.page)).toBe(false);
+  const ordinary = paint();
+  expect(chapel.owns()).toBe(false);
+  expect(c.act(ordinary.page.controls.find(t => t.id === 'card:0')!.id)).toBe('input');
+  until(c, () => c.state()!.run.overlay?.kind !== 'hand');
+  expect(c.ui().lessonsSeen).not.toContain(FIRST_CARD);
+});
+
+it('A stock rest or a finger already down forbids late ownership even after release', () => {
+  const c = earn(true), chapel = createChapel(), paint = display(c, chapel);
+  paint();
+  settle(c);
+  const ordinary = display(c)();
+  submit(ordinary);
+  const f = binding(c, null), before = f.record();
+  expect(chapel.draw(f.original, f.draw, ordinary, () => true, f.keyOf)).toBeNull();
+  expect(f.record()).toBe(before);
+  const press = down(c, ordinary, 'card:1');
+  expect(paint(press).key).toBe(ordinary.key);
+  expect(press.up(ordinary.page, long(), null)).toBeNull();
+  expect(paint().key).toBe(ordinary.key);
+  expect(chapel.owns()).toBe(false);
+});
+
+it('A mixed command cancels the held tool without dispatching it or reusing its receipt', () => {
+  const c = earn(true), chapel = createChapel(), paint = display(c, chapel);
+  paint();
+  settle(c);
+  const first = paint(), before = stock(c);
+  submit(first);
+  const p = down(c, first, 'run.card.tool_banish');
+  const short = paint(p);
+  expect(boxes(short.page)).toEqual(boxes(first.page));
+  const f = binding(c, 'mixed'), saved = f.record();
+  expect(chapel.draw(f.original, f.draw, short, () => true, f.keyOf)).toBeNull();
+  expect(f.record()).toBe(saved);
+  expect(short.frame!.current(short.source, short.page)).toBe(false);
+  expect(p.up(short.page, long() / 2, null)).toBeNull();
+  expect(stock(c)).toBe(before);
+  expect(chapel.owns()).toBe(false);
+});
+
+it('Resize and controller interruptions invalidate the exact first picture', () => {
+  for (const interrupt of [(c: Core) => c.setWindow(windowOf('ipad')), (c: Core) => {
+    c.setControllerLost(true);
+    c.setControllerLost(false);
+  }]) {
+    const c = earn(true), chapel = createChapel(), paint = display(c, chapel);
+    paint();
+    settle(c);
+    const v = paint();
+    expect(chapel.owns()).toBe(true);
+    v.frame!.submit(v.page, { visible: () => true, render(page) { interrupt(c); return page; } });
+    expect(chapel.canPress(v)).toBe(false);
+    expect(v.frame!.current(v.source, v.page)).toBe(false);
+    expect(c.ui().lessonsSeen).not.toContain(FIRST_CARD);
+    expect(c.replay()!.inputs.filter(i => i.type === 'pick')).toEqual([]);
+  }
+});
+
+it('A missing form or a copied source leaves the original binding untouched', () => {
+  for (const copied of [true, false]) {
+    const c = earn(true), chapel = createChapel(), paint = display(c, chapel);
+    const entry = paint();
+    settle(c);
+    const f = binding(c, null), saved = f.record();
+    const draw = copied ? { ...f.draw, room: { ...f.draw.room, file: structuredClone(f.draw.room.file) } } : f.draw;
+    expect(chapel.draw(f.original, draw, entry, () => copied, f.keyOf)).toBeNull();
+    expect(chapel.owns()).toBe(false);
+    expect(f.record()).toBe(saved);
+    expect(chapel.draw(f.original, f.draw, entry, () => true, f.keyOf)).toBeNull();
+  }
 });
