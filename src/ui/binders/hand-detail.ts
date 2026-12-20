@@ -103,12 +103,10 @@ const shown = (el: LayoutElement): boolean => el.hidden !== true && el.box !== u
 const says = (el: LayoutElement): boolean => (el.text ?? '') !== '' || el.text_key !== undefined || el.name_id !== undefined;
 const holds = (outer: Box, inner: Box): boolean =>
   outer[X] <= inner[X] + HAIR && outer[Y] <= inner[Y] + HAIR && outer[X] + outer[W] >= inner[X] + inner[W] - HAIR && outer[Y] + outer[H] >= inner[Y] + inner[H] - HAIR;
-const spanOf = (el: LayoutElement, x = 0, y = 0, up = 0): Span => {
+const spanOf = (el: LayoutElement, x = 0, y = 0): Span => {
   const b = el.box as Box;
-  return { left: x + b[X], right: x + b[X] + b[W], top: y + b[Y] + up, foot: y + b[Y] + b[H] };
+  return { left: x + b[X], right: x + b[X] + b[W], top: y + b[Y], foot: y + b[Y] + b[H] };
 };
-/** A card with its tags: they stand over its top edge. */
-const cardSpan = (card: LayoutElement): Span => spanOf(card, 0, 0, Math.min(0, ...kids(card).filter(shown).map((el) => el.box![Y]!)));
 /** Every line of words a thing holds, where the page shows it. */
 const wordsIn = (el: LayoutElement, x: number, y: number): Span[] => [
   ...(says(el) ? [spanOf(el, x, y)] : []),
@@ -138,10 +136,10 @@ function thingsAbout(elements: readonly LayoutElement[], card: LayoutElement, pa
   let from = 0;
   elements.forEach((el, n) => { if (shown(el) && kids(el).length === 0 && !says(el) && holds(el.box as Box, page)) from = n + 1; });
   return elements.slice(from).filter((el) => el !== card && shown(el)).flatMap((el) => {
-    if (isCard(el)) return [cardSpan(el)];
-    if (el.part === 'plate.lesson' || el.name.startsWith('title banner ')) return [{ ...envelope(el), line: true }];
+    if (isCard(el) || el.name === PANE) return [envelope(el)];
+    if (el.part === 'plate.lesson' || el.name.startsWith('title banner ') || el.text_key === 'run.card.title') return [{ ...envelope(el), line: true }];
     if (isTool(el)) return [{ ...envelope(el), tool: true }];
-    if (kids(el).some(shown) && !holds(el.box as Box, card.box as Box)) return [spanOf(el)];
+    if (kids(el).some(shown) && !holds(el.box as Box, card.box as Box)) return [envelope(el)];
     return wordsIn(el, 0, 0).map((t) => ({ ...t, line: true }));
   });
 }
@@ -376,9 +374,12 @@ function cardSheet(elements: LayoutElement[], card: LayoutElement, c: HandCard, 
   // reads down one edge, and the sheet stands over a card whose words the eye has just read from that edge.
   const inset = kitInset(card, file);
   const page = pageOf(elements);
-  const own = cardSpan(card);
+  // The row of tags can overhang BOTH sides as well as the top of the card.
+  const own = envelope(card);
   const around = thingsAbout(elements, card, page);
   const measure = (x: number, wide: number) => {
+    if (x > own.left + HAIR || x + wide < own.right - HAIR) return null;
+    if (x < page[X] || x + wide > page[X] + page[W] + HAIR || own.top < page[Y] || own.foot > page[Y] + page[H] + HAIR) return null;
     const lines = groups();
     const laid = stack(lines, wide, inset, file, p.pad / HALVES, p.name?.align === 'left' ? 'left' : 'center');
     // By ink: air over the first capitals and under the last baseline is not part of the height.
@@ -392,20 +393,38 @@ function cardSheet(elements: LayoutElement[], card: LayoutElement, c: HandCard, 
     const place = rest(own.top, own.foot, need, page, about);
     return place && { x, wide, ...place, flat, laid, air };
   };
-  let fit = measure(own.left, card.box[W]!);
+  const narrow = own.right - own.left;
+  let fit = measure(own.left, narrow);
   if (!fit) {
-    // No legal height in this column. Rewrap the same facts over whole adjacent
-    // columns, narrowest first. Never revert to the rejected, overlapping box.
-    const cards = elements.filter(isCard).map(cardSpan);
-    const lefts = [...new Set(cards.map(c => c.left).filter(x => x <= own.left))];
-    const rights = [...new Set(cards.map(c => c.right).filter(x => x >= own.right))];
-    const banks = lefts.flatMap(x => rights.map(r => ({ x, r })))
-      .filter(({ x, r }) => r - x > card.box![W]! + HAIR && x >= page[X] && r <= page[X] + page[W]
-        && cards.every(c => c.right <= x || c.left >= r || (x <= c.left && r >= c.right)))
-      .sort((a, b) => (a.r - a.x) - (b.r - b.x));
-    for (const { x, r } of banks) {
-      fit = measure(x, r - x);
-      if (fit) break;
+    // A stack can have only one card column. Its open pane is another whole
+    // column even when its control is secondary, not a row. Give those banks
+    // first refusal. Then try the remaining air up to a tool, line or page
+    // edge. Recheck both axes after wrapping: a shorter stack may clear a
+    // group whose side it could not cross at the previous height.
+    const columns = elements.filter(el => shown(el) && (isCard(el) || el.name === PANE)).map(el => envelope(el));
+    const lefts = new Set(columns.map(c => c.left).filter(x => x <= own.left));
+    const rights = new Set(columns.map(c => c.right).filter(x => x >= own.right));
+    const tried = new Set<string>();
+    const tryBanks = () => {
+      const banks = [...lefts].flatMap(x => [...rights].map(r => ({ x, r })))
+        .filter(({ x, r }) => r - x > narrow + HAIR && !tried.has(`${x}:${r}`))
+        .sort((a, b) => (a.r - a.x) - (b.r - b.x));
+      for (const { x, r } of banks) {
+        tried.add(`${x}:${r}`);
+        const placed = measure(x, r - x);
+        if (placed) return placed;
+      }
+      return null;
+    };
+    fit = tryBanks();
+    if (!fit) {
+      lefts.add(page[X]);
+      rights.add(page[X] + page[W]);
+      for (const t of around) {
+        if (t.right <= own.left) lefts.add(t.right);
+        if (t.left >= own.right) rights.add(t.left);
+      }
+      fit = tryBanks();
     }
   }
   if (!fit) return null;
