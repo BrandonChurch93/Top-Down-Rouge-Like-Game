@@ -30,6 +30,10 @@ import type { LayoutFile } from '../../src/ui/layouts';
 import { textScales } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { composed, layoutFile, makeCore, stepTo, toHand, WINDOW_NAMES } from './helpers';
+import { settingNumber } from '../../src/data/index';
+import { views } from '../../src/data/views';
+import { emptyKept } from '../../src/ui/binders/g2/account';
+import { foot, HALVES, middle, partOf, RIDES_REAL_LOOP_MS } from './hand-head';
 
 type Paint = typeof import('../../src/ui/paint');
 let paint: Paint;
@@ -116,5 +120,86 @@ describe('the lessons of the first hand are laid ahead', () => {
     const ahead = handAheadFile(file, core.ui(), () => null);
     expect(ahead.elements.length).toBe(file.elements.length);
     expect(JSON.stringify(file)).toBe(before);
+  });
+});
+
+// Compare the actual tool counts, not a digit elsewhere on a card. The painter takes one
+// object per label occurrence, even where several objects can share one texture.
+const CHARGED = ['reroll', 'hold', 'banish'] as const;
+const toolKey = (tool: typeof CHARGED[number]) => `run.card.tool_${tool}`;
+
+function counts(screen: Composed) {
+  const seen = screen.items.filter(({ alpha, rect }) => alpha > 0 && rect.width > 0 && rect.height > 0);
+  return CHARGED.map((tool) => {
+    const controls = screen.controls.filter((control) => control.id === toolKey(tool));
+    expect(controls, tool).toHaveLength(1);
+    const box = controls[0]!.drawn;
+    const badges = seen.filter((item) => partOf(item) === 'badge.count' &&
+      middle(item.rect) >= box.x && middle(item.rect) <= box.x + box.width &&
+      foot(item.rect) >= box.y && item.rect.y <= foot(box));
+    const figures = badges.flatMap(({ rect }) => seen.filter((item): item is Word =>
+      item.kind === 'text' && middle(item.rect) >= rect.x && middle(item.rect) <= rect.x + rect.width &&
+      item.rect.y + item.rect.height / HALVES >= rect.y && item.rect.y + item.rect.height / HALVES <= foot(rect)));
+    return { tool, badges: badges.length, values: figures.map((item) => item.text), labels: labels(figures) };
+  });
+}
+
+function toolRide(window: string, scale: number, bought: boolean): Core {
+  const account = emptyKept();
+  const extra = Object.entries(views.unlocks.singles.bySingle).filter(([, row]) => row.chargeSetting === 'extra_reroll_charges');
+  expect(extra).toHaveLength(1);
+  const core = makeCore(window, undefined, undefined, bought ? { ...account, purchases: [extra[0]![0]] } : account);
+  core.setTextSize(pctOf(scale));
+  expect(core.store.textSizePct()).toBe(pctOf(scale));
+  return core;
+}
+
+function warmTools(core: Core) {
+  core.act('menu.title.ride');
+  stepTo(core, 'hud');
+  const file = fileOf(core, HAND_STANDARD.id, HAND_STANDARD.moment)!;
+  const before = JSON.stringify(file);
+  const charges = { ...core.state()!.charges };
+  const originals = CHARGED.map((tool) => {
+    const button = file.elements.find((el) => el.name === `tool ${tool}`)!;
+    return words(toolKey(tool), button.vars);
+  });
+  const ahead = handAheadFile(file, core.ui(), (moment) => fileOf(core, LESSON_SCREENS[0], moment));
+  const laid = compose(ahead, core.layout(), { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, shut: core.shut });
+  expect(JSON.stringify(file)).toBe(before);
+  expect(core.state()!.charges).toEqual(charges);
+  return { laid, charges, originals };
+}
+
+describe('first-hand tool lettering laid ahead', () => {
+  const [normal] = textScales();
+  const cases = [
+    ...textScales().map((scale) => ({ window: 'ipad', scale, bought: false })),
+    { window: 'ipad', scale: normal!, bought: true },
+    { window: 'wide', scale: normal!, bought: false },
+    { window: 'phoneUpright', scale: normal!, bought: false },
+  ];
+  for (const { window, scale, bought } of cases) {
+    it(`${window} ${pctOf(scale)}% ${bought ? 'extra' : 'base'}: warm the exact round-tool labels`, { timeout: RIDES_REAL_LOOP_MS }, () => {
+      const { laid, charges, originals } = warmTools(toolRide(window, scale, bought));
+      const live = toolRide(window, scale, bought);
+      toHand(live);
+      expect(live.state()!.charges).toEqual(charges);
+      expect(charges.reroll).toBe(settingNumber('starting_rerolls') + (bought ? settingNumber('extra_reroll_charges') : 0));
+      const visible = counts(composed(live));
+      for (const row of visible) {
+        expect(row.badges, row.tool).toBe(1);
+        expect(row.values, row.tool).toEqual([String(charges[row.tool])]);
+        expect(row.labels, row.tool).toHaveLength(1);
+      }
+      const obsolete = wordsOf(laid).filter((item) => originals.includes(item.text)).map((item) => item.text);
+      expect({ counts: counts(laid), obsolete }, 'round-tool cache labels').toEqual({ counts: visible, obsolete: [] });
+    });
+  }
+
+  it('sideways keeps its carried tool words and has no round count badges', () => {
+    const { laid, originals } = warmTools(toolRide('phoneSideways', normal!, false));
+    expect(wordsOf(laid).filter((item) => originals.includes(item.text)).map((item) => item.text).sort()).toEqual([...originals].sort());
+    expect(laid.items.filter((item) => partOf(item) === 'badge.count')).toHaveLength(0);
   });
 });
