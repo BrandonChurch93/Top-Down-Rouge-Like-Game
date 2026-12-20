@@ -21,7 +21,7 @@
 //     point 6 does not give (the layout names them);
 //   - BOUND AS THE CUTS ALONE (turned by the cuts, below; before them it read BOUND NOWHERE): the rows of binds.json
 //     that name a take of the sheet are the cuts of that take and no other, each under the cut's own name; no part of
-//     the built kit that is no cut is made from a take; the parts and the binds that bear a new name of the sheet are
+//     the built kit that is no cut names a take except the four light copies; the new buttons and count plates are
 //     the cuts that bear one; a piece the cuts leave out by name is no row (today's four icons stand on their own
 //     pictures).
 //
@@ -48,17 +48,15 @@
 //   - THE ICONS ARE ONE FLAT INK ON ONE CANVAS (kt116 (6): "One flat ink an icon, tinted by the page: your pick,
 //     taken"): every px of each bears the dark ink of the kit's icons (src/data/ui/styles.json), the four are of one
 //     scale and their canvas is the buttons' box;
-//   - BOUND AS WORKING PICTURES NO RIDE HOLDS YET: each cut is a row of binds.json under its name, not approved, and
-//     a part of the built kit of its size, its caps and its bleed, which Level up waits for and no code draws yet
-//     (pipeline/art/ui_kit.mjs LAID_BY_CODE, NOT_DRAWN_YET), so it is held for the menus and no ride holds its px
-//     (the kept bytes of its file stand in the ledger's peak, as those of every picture of the menus do);
+//   - BOUND AS WORKING PICTURES HELD FOR A RUN: each cut is a row of binds.json under its name, not approved, and
+//     a part of the built kit of its size, its caps and its bleed, which Level up waits for. The four light copies
+//     use those same pictures with the light ink of icon.hold.light. The register and pack must agree before the
+//     Level up binder joins; this test needs no binder.
 //   - THE KIT TYPES NO BLEED: the lit button's bind names its maker's record (`bleed_of`), the kit's row says the
 //     record's four sides, and the reading (ui_kit.mjs `bleedSaid`) refuses a record that is of another picture or
 //     another size, that holds no row of the piece, or whose bleed is not four sides of whole px inside the picture.
 // NOT ASKED HERE: the boxes of the count plates and of the icons in a window (the sample mapper's sheet of row O3525
-// gives them and no file of this tree does: the layout names them); the light copies of the icons (bound, a copy by
-// code in the page's ink, in the rev that takes the icons off NOT_DRAWN_YET: a row let go as not drawn yet may be
-// named by no other row, tests/world/kit/ui_kit.let_go.test.ts).
+// gives them and no file of this tree does: the layout names them).
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -96,7 +94,9 @@ type Cut = { file: string; of: string; size: [number, number]; bytes: number; sh
 type Cuts = { status: string; largest: { px: number; side: number; window: string }; not_cut: string[]; cuts: Record<string, Cut> };
 type Bind = { piece?: string; take?: string; status?: string; why?: string };
 type KitRow = { sha256?: string; size?: [number, number]; take_sha256?: string };
-type Part = { from?: string; size: [number, number]; kind: string; status?: string; caps?: [number, number]; bleed?: Sides; awaited_by?: string[]; hold?: string };
+type Part = { from?: string; size: [number, number]; kind: string; status?: string; caps?: [number, number]; bleed?: Sides; awaited_by?: string[]; hold?: string;
+  file: string; frame?: unknown; copy_of?: string; ink?: boolean; ink_colour?: string };
+type Pack = { sheets: { file: string; hold?: string; bytes: number; sha256: string }[] };
 
 /** The folder of the cuts and their record, which its maker writes (assets-src/ui-kit/tool_round/make.py). */
 const FOLDER = `${SRC}/tool_round`;
@@ -113,6 +113,10 @@ const NO_BLEED: Sides = { left: 0, top: 0, right: 0, bottom: 0 };
 /** The names of the round count plates, and of the cuts of the icons, begin so. */
 const COUNT = 'badge.count';
 const ICON = 'icon.tool.';
+const MARKS = ['reroll', 'hold', 'banish', 'skip'].map((word) => ICON + word);
+const LIGHTS = MARKS.map((name) => name + '.light');
+const INK_OF = 'icon.hold.light';
+const [RUN] = HOLDS as [string, string, string];
 /** The two names of the script by which a bind takes its bleed from its maker's record, read loosely so that this file says what is missing where they are. */
 const BLEED_KEY = (kitScript as unknown as { BLEED_KEY?: string }).BLEED_KEY;
 const bleedSaid = (kitScript as unknown as { bleedSaid?: (bound: string, path: string, said: unknown, row: { sha256: string; size: [number, number] }) => Sides }).bleedSaid;
@@ -263,7 +267,7 @@ describe('the round tools of Level up, the sheets: working pictures, not approve
     }
   });
 
-  it('bound as the cuts alone: the rows of the binds that name a take of the sheet are the cuts of that take, no other part is made from one, and the new names of the sheet are borne by the cuts that bear one', () => {
+  it('only cuts bind a take; only those cuts and their four light copies name it in the register', () => {
     const takes = Object.keys(sheet().takes);
     expect(takes.length).toBeGreaterThan(0);
     const names = Object.values(sheet().takes).flatMap((t) => Object.keys(t.pieces));
@@ -275,7 +279,8 @@ describe('the round tools of Level up, the sheets: working pictures, not approve
     expect(fresh.length).toBeGreaterThan(0);
     for (const take of takes) {
       expect(Object.entries(binds).filter(([, b]) => String(b.take ?? '').endsWith(`/${take}`)).map(([n]) => n).sort(), take).toEqual(Object.entries(cut.cuts).filter(([, c]) => c.take.endsWith(`/${take}`)).map(([n]) => n).sort());
-      expect(Object.entries(parts).filter(([n, p]) => !Object.hasOwn(cut.cuts, n) && String(p.from ?? '').endsWith(`/${take}`)).map(([n]) => n), take).toEqual([]);
+      const copies = MARKS.filter((n) => cut.cuts[n]!.take.endsWith(`/${take}`)).map((n) => n + '.light').sort();
+      expect(Object.entries(parts).filter(([n, p]) => !Object.hasOwn(cut.cuts, n) && String(p.from ?? '').endsWith(`/${take}`)).map(([n]) => n).sort(), take).toEqual(copies);
     }
     expect(Object.keys(parts).filter((n) => NEW.some((b) => n.startsWith(b))).sort()).toEqual(fresh);
     expect(Object.keys(binds).filter((n) => NEW.some((b) => n.startsWith(b))).sort()).toEqual(fresh);
@@ -429,14 +434,14 @@ describe('the round tools of Level up, the cuts: working pictures, not approved 
     }
   });
 
-  it('bound as working pictures no ride holds yet: each cut is a row of the binds under its name, not approved, and a part of the built kit of its size, its caps and its bleed, which Level up waits for and no code draws yet, held for the menus', () => {
+  it('all nine working cuts keep their size, caps and bleed and are held for a run for Level up', () => {
     const cut = cuts().cuts;
     const takes = sheet().takes;
     const binds = (JSON.parse(text(`${SRC}/binds.json`)) as { rows: Record<string, Bind> }).rows;
     const kit = (JSON.parse(text(`${SRC}/kit.json`)) as { rows: Record<string, KitRow> }).rows;
     const parts = (build(ROOT) as { register: { parts: Record<string, Part> } }).register.parts;
     const laid = LAID_BY_CODE as Record<string, { screens: string[]; by: string }>;
-    expect(Object.keys(cut).length).toBeGreaterThan(0);
+    expect(Object.keys(cut).sort()).toEqual(['button.round.gold', 'button.round.iron', 'button.round.lit', COUNT, COUNT + '.wide', ...MARKS].sort());
     for (const [name, c] of Object.entries(cut)) {
       const b = binds[name];
       expect(b, `${SRC}/binds.json: ${name}`).toBeDefined();
@@ -458,8 +463,52 @@ describe('the round tools of Level up, the cuts: working pictures, not approved 
       expect(part!.bleed, name).toEqual(c.bleed);
       expect(part!.awaited_by ?? [], name).toContain(WAITS);
       expect(laid[name]?.screens ?? [], `LAID_BY_CODE: ${name}`).toContain(WAITS);
-      expect(Object.hasOwn(NOT_DRAWN_YET as Record<string, unknown>, name), `NOT_DRAWN_YET: ${name}`).toBe(true);
-      expect(part!.hold, name).toBe((HOLDS as string[]).at(-1));
+      expect(Object.hasOwn(NOT_DRAWN_YET as Record<string, unknown>, name), `NOT_DRAWN_YET: ${name}`).toBe(false);
+      expect(part!.hold, name).toBe(RUN);
+    }
+  });
+
+  it('the four light tool marks share the dark pictures in the built and shipped registers, one run file apiece', () => {
+    const made = build(ROOT) as { register: { parts: Record<string, Part> }; files: Map<string, Uint8Array>; faults: string[] };
+    expect(made.faults).toEqual([]);
+    const { parts } = made.register;
+    const pack = JSON.parse(Buffer.from(made.files.get('pack.json')!).toString('utf8')) as Pack;
+    const shipped = (JSON.parse(text('public/assets/ui/kit/register.json')) as { parts: Record<string, Part> }).parts;
+    const onDisk = JSON.parse(text('public/assets/ui/pack.json')) as Pack;
+    const binds = (JSON.parse(text(SRC + '/binds.json')) as { rows: Record<string, Bind & { copy_of?: string; ink_of?: string }> }).rows;
+    const laid = LAID_BY_CODE as Record<string, { screens: string[] }>;
+    const ink = parts[INK_OF]!.ink_colour;
+    expect(ink, INK_OF).toMatch(/^#[0-9a-f]{6}$/);
+    for (const rows of [parts, shipped, binds]) {
+      expect(Object.keys(rows).filter((n) => n.startsWith(ICON)).sort()).toEqual([...MARKS, ...LIGHTS].sort());
+    }
+    for (const name of MARKS) {
+      const light = name + '.light';
+      const dark = parts[name]!, copy = parts[light]!;
+      expect(binds[light], light).toMatchObject({ copy_of: name, ink_of: INK_OF });
+      expect(binds[light]!.piece, light).toBeUndefined();
+      expect(binds[light]!.take, light).toBeUndefined();
+      expect(laid[light]!.screens, light).toEqual([WAITS]);
+      expect(Object.hasOwn(NOT_DRAWN_YET, light), light).toBe(false);
+      expect(dark.ink, name).not.toBe(true);
+      expect(copy, light).toMatchObject({ copy_of: name, ink: true, ink_colour: ink, status: 'not approved',
+        file: dark.file, from: dark.from, size: dark.size, frame: dark.frame, awaited_by: [WAITS], hold: RUN });
+      expect(Object.entries(parts).filter(([, p]) => p.file === dark.file).map(([n]) => n).sort(), dark.file).toEqual([name, light]);
+      expect(shipped[light], light).toEqual(copy);
+    }
+    const cutNames = Object.keys(cuts().cuts);
+    const files = cutNames.map((name) => parts[name]!.file);
+    expect(new Set(files).size).toBe(9);
+    for (const name of cutNames) {
+      const part = parts[name]!;
+      expect(shipped[name], name).toEqual(part);
+      expect(part.hold, name).toBe(RUN);
+      const rows = pack.sheets.filter((s) => s.file === part.file);
+      expect(rows.map((s) => s.hold), part.file).toEqual([RUN]);
+      expect(onDisk.sheets.filter((s) => s.file === part.file), part.file).toEqual(rows);
+    }
+    for (const p of [pack, onDisk]) {
+      expect(p.sheets.filter((s) => s.file.startsWith('kit/' + ICON)).map((s) => s.file).sort()).toEqual(MARKS.map((n) => parts[n]!.file).sort());
     }
   });
 

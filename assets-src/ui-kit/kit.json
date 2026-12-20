@@ -4601,6 +4601,26 @@
       ],
       "sha256": "526bbccc36866cda8b892ce9ed2d0f9e4ad19f086150d1c714b1095c59ba8eb0"
     },
+    "icon.tool.reroll.light": {
+      "copy_of": "icon.tool.reroll",
+      "ink": "#f4ecd8",
+      "by_code": true
+    },
+    "icon.tool.hold.light": {
+      "copy_of": "icon.tool.hold",
+      "ink": "#f4ecd8",
+      "by_code": true
+    },
+    "icon.tool.banish.light": {
+      "copy_of": "icon.tool.banish",
+      "ink": "#f4ecd8",
+      "by_code": true
+    },
+    "icon.tool.skip.light": {
+      "copy_of": "icon.tool.skip",
+      "ink": "#f4ecd8",
+      "by_code": true
+    },
     "icon.arrow": {
       "kind": "glyph",
       "by_code": true,
