@@ -7,6 +7,7 @@ import styles from '../../src/data/ui/styles.json';
 import { iconWidth } from '../../src/ui/beside';
 import { handRoomPct } from '../../src/ui/binders/first-hand-lesson';
 import { roomUnderBanner } from '../../src/ui/binders/g2/banner-room';
+import { captureCarriedFlight } from '../../src/ui/binders/g2/hand-flight';
 import { reserveTemple } from '../../src/ui/binders/g2/hand-temple';
 import { PANE } from '../../src/ui/binders/hand-detail';
 import { handCards } from '../../src/ui/binders/hand-parts';
@@ -103,6 +104,11 @@ function journey(calm: boolean) {
   const address = itemAddress(card.item!);
   const source = page(core, { ...rest, elements: [row] }).items.find(i => i.kind !== 'text' && i.art?.address === address)!.rect;
   const before = structuredClone(hand.cards);
+  const receipt = () => JSON.stringify([rest, first.draw.room.file, state, first.draw.facts, core.layout()]);
+  const untouched = receipt();
+  const carry = captureCarriedFlight(rest, first.draw);
+  expect(receipt() === untouched).toBe(true);
+  expect(carry).not.toBeNull();
   select(core, rest, first.draw.room.file, at);
   let seen = 0;
   for (let n = 0; n < handLimit(); n++) {
@@ -114,7 +120,7 @@ function journey(calm: boolean) {
     const { file, draw } = current(core);
     const snapshot = () => JSON.stringify([first.draw.room.file, rest, file, state, draw.facts, core.layout(), core.replay()!.inputs]);
     const saved = snapshot();
-    const result = file;
+    const result = carry!(file, draw, frame);
     expect(snapshot() === saved).toBe(true);
     const effects = result.elements.filter(e => / (in flight|slot lit)$/.test(e.name));
     const target = result.elements.filter(e => e.name === destination);
@@ -130,6 +136,9 @@ function journey(calm: boolean) {
     const end = pinnedRect(core.layout(), { x, y, width, height }, 'top_left');
     if (seen++ === 0) console.log('carried selection', { calm, at, source, destination, end, step: frame.step });
     expect(effects, 'one scheduled selection at the actual slot').toHaveLength(1);
+    expect(result.elements.length).toBe(file.elements.length + 1);
+    expect(file.elements.every((el, i) => result.elements[i] === el)).toBe(true);
+    expect(carry!(result, draw, frame)).toBe(result);
     expect(result.elements.filter(e => e.part === 'slot.hud')).toEqual(rest.elements.filter(e => e.part === 'slot.hud'));
     const effect = effects[0]!;
     const items = page(core, { ...result, elements: effects }).items;
@@ -162,4 +171,64 @@ it('The selected tablet picture travels once from the reserved card to its own s
 
 it('Reduced motion lights only the selected tablet slot throughout the choice', () => {
   journey(true);
+});
+
+it('A stale offer or chain cannot borrow the empty slot from an ordinary tablet choice', () => {
+  const { core, hand, state } = open(false);
+  const { file: rest, draw: first } = current(core);
+  const at = first.facts.handOpen!, card = hand.cards[at]!;
+  const row = handCards(rest.elements)[at]!;
+  const art = row.children!.find(e => e.name.endsWith(' art'))!;
+  const corrupt = (change: Partial<typeof row>) => ({ ...rest, elements: rest.elements.map(e => e === row ? { ...e, ...change } : e) });
+  for (const bad of [first.room.file, corrupt({ pin: 'centre' }), corrupt({ hidden: true }),
+    corrupt({ children: [...row.children!, art] }), corrupt({ box: [0, 0, NaN, 0] })])
+    expect(captureCarriedFlight(bad, first)).toBeNull();
+  const carry = captureCarriedFlight(rest, first)!;
+  const source = page(core, { ...rest, elements: [row] }).items.find(i => i.kind !== 'text' && i.art?.address === itemAddress(card.item!))!.rect;
+  const slots = card.kind === 'weapon' ? state.build.weapons : state.build.relics;
+  const name = card.kind + ' slot ' + (slots.length + 1);
+  select(core, rest, first.room.file, at);
+  for (let n = 0; n < handLimit(); n++) {
+    core.step();
+    const frame = core.ui().handMoment;
+    if (frame?.name !== 'choice') break;
+    if (frame.parts.flight === null) continue;
+    const { file, draw } = current(core);
+    const slot = file.elements.find(e => e.name === name)!;
+    expect(captureCarriedFlight(file, draw)).toBeNull();
+    const carried = carry(file, draw, frame);
+    const effect = carried.elements.filter(e => e.name.endsWith(' in flight'));
+    expect(effect).toHaveLength(1);
+    expect(frame.parts.flight).toBe(0);
+    expect(page(core, { ...carried, elements: effect }).items.find(i => i.kind !== 'text' && i.art)?.rect).toEqual(source);
+    const without = file.elements.filter(e => e !== slot);
+    const replace = (change: Partial<typeof slot>) => file.elements.map(e => e === slot ? { ...e, ...change } : e);
+    for (const elements of [without, [...file.elements, slot], replace({ hidden: true }), replace({ pin: 'top_right' }),
+      replace({ box: [-1, -1, ...slot.box!.slice(2)] }), replace({ part: undefined }), replace({ children: [art] }),
+      replace({ children: [effect[0]!] })]) {
+      const bad = { ...file, elements };
+      expect(carry(bad, draw, frame)).toBe(bad);
+    }
+    expect(carry(rest, draw, frame)).toBe(rest);
+    expect(carry(file, { ...draw, contact: 'mixed' }, frame)).toBe(file);
+    expect(carry(file, { ...draw, facts: { ...draw.facts } }, frame)).toBe(file);
+    expect(carry(file, { ...draw, room: { ...draw.room, file: rest } }, frame)).toBe(file);
+    // Counterexamples only: never put a synthetic swap or replacement into the live core.
+    expect(carry(file, draw, { ...frame, name: 'swap', parts: { ...frame.parts, swap: 0 } })).toBe(file);
+    expect(carry(file, draw, { ...frame, before: [...frame.before!].reverse() })).toBe(file);
+    core.step();
+    expect(carry(file, draw, frame)).toBe(file);
+    const old = core.layout(), win = core.window();
+    core.setWindow({ ...win, name: null, width: win.width + win.deviceScale });
+    for (let i = 0; i < handLimit() && core.layout() === old; i++) {
+      core.step();
+      const held = core.ui().handMoment;
+      if (held?.name === 'choice' && state.run.frozen) expect(carry(file, draw, held)).toBe(file);
+    }
+    expect(core.layout()).not.toBe(old);
+    expect(core.layout().family).toBe(family);
+    expect(carry(file, draw, frame)).toBe(file);
+    return;
+  }
+  throw new Error('No scheduled flight on the ordinary earned pick');
 });
