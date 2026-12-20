@@ -20,6 +20,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { handAheadFile, lessonAhead } from '../../src/app/hand-ahead-dress';
 import type { Core } from '../../src/app/core';
+import { bound } from '../../src/ui/bound';
 import { FOUND, MUTATION_TAG, READY_TAG } from '../../src/ui/binders/level_up';
 import { CARD_TOOLS, FIRST_CARD, screens as LESSON_SCREENS } from '../../src/ui/binders/teach_captions';
 import { pctOf } from '../../src/ui/chest-extras';
@@ -27,7 +28,9 @@ import { compose } from '../../src/ui/compose';
 import type { Composed, Item } from '../../src/ui/compose';
 import { HAND_STANDARD } from '../../src/ui/flow';
 import type { LayoutFile } from '../../src/ui/layouts';
-import { textScales } from '../../src/ui/window-rule';
+import handInputs from '../../src/ui/lay-hand.inputs.json';
+import type { RunUiFacts } from '../../src/ui/run-moments';
+import { textScales, unitsPerPt } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { composed, layoutFile, makeCore, stepTo, toHand, WINDOW_NAMES } from './helpers';
 import { settingNumber } from '../../src/data/index';
@@ -201,5 +204,66 @@ describe('first-hand tool lettering laid ahead', () => {
     const { laid, originals } = warmTools(toolRide('phoneSideways', normal!, false));
     expect(wordsOf(laid).filter((item) => originals.includes(item.text)).map((item) => item.text).sort()).toEqual([...originals].sort());
     expect(laid.items.filter((item) => partOf(item) === 'badge.count')).toHaveLength(0);
+  });
+});
+
+// A card's quick-pick cap is not a tool's. Keep each occurrence under its own control, even for equal words.
+function toolCaps(screen: Composed) {
+  const inside = (item: Item, box: Item['rect']) => {
+    const y = item.rect.y + item.rect.height / HALVES;
+    return middle(item.rect) >= box.x && middle(item.rect) <= box.x + box.width && y >= box.y && y <= foot(box);
+  };
+  const seen = screen.items.filter(({ alpha, rect }) => alpha > 0 && rect.width > 0 && rect.height > 0);
+  return [...CHARGED, 'skip'].map((tool) => {
+    const controls = screen.controls.filter(({ id }) => id === `run.card.tool_${tool}`);
+    expect(controls, tool).toHaveLength(1);
+    const caps = seen.filter((item) => (partOf(item) === 'key.square' || partOf(item) === 'key.wide') && inside(item, controls[0]!.drawn));
+    const letters = caps.flatMap((cap) => seen.filter((item): item is Word => item.kind === 'text' && inside(item, cap.rect)));
+    return { tool, caps: caps.length, text: letters.map((item) => item.text), sizes: letters.map((item) => item.sizePx), labels: labels(letters) };
+  });
+}
+
+function checkCaps(window: string, scale: number, expected: readonly (string | null)[], keys?: RunUiFacts['toolKeys']) {
+  const warm = toolRide(window, scale, false);
+  warm.act('menu.title.ride');
+  stepTo(warm, 'hud');
+  const file = fileOf(warm, HAND_STANDARD.id, HAND_STANDARD.moment)!;
+  const ui: RunUiFacts = keys === undefined ? warm.ui() : { ...warm.ui(), toolKeys: keys };
+  const charges = warm.state()!.charges;
+  const before = structuredClone({ file, charges, keys: ui.toolKeys });
+  const ahead = handAheadFile(file, ui, (moment) => fileOf(warm, LESSON_SCREENS[0], moment), charges);
+  const draw = (core: Core, layout: LayoutFile) => compose(layout, core.layout(), {
+    overScene: true, words, nameOf, deviceScale: core.window().deviceScale, scroll: {}, shut: core.shut,
+  });
+  const made = toolCaps(draw(warm, ahead));
+  expect({ file, charges, keys: ui.toolKeys }).toEqual(before);
+
+  // Only the oracle opens a hand, on another ride and after the warm labels have been read.
+  const live = toolRide(window, scale, false);
+  toHand(live);
+  const shown = toolCaps(keys === undefined ? composed(live) : draw(live, bound(
+    HAND_STANDARD.id, fileOf(live, HAND_STANDARD.id, HAND_STANDARD.moment)!, live.state(),
+    { ...live.ui(), toolKeys: keys } as RunUiFacts, true, () => null, live.view(),
+  )));
+  const size = handInputs.tools.figure_pt * unitsPerPt(file.shape) * live.layout().pxPerUnit;
+  expect(shown.map((row) => row.text)).toEqual(expected.map((key) => key === null ? [] : [key]));
+  for (const row of shown) {
+    expect(row.caps, row.tool).toBe(row.text.length);
+    expect(row.sizes, row.tool).toEqual(row.text.map(() => size));
+  }
+  expect(made, 'tool caps laid ahead by occurrence').toEqual(shown);
+}
+
+describe('first-hand tool cap lettering laid ahead', () => {
+  for (const window of WINDOWS) for (const scale of textScales()) {
+    it(`${window} ${pctOf(scale)}%: exact tool cap labels`, { timeout: RIDES_REAL_LOOP_MS }, () => {
+      checkCaps(window, scale, window === 'wide' ? ['R', 'H', 'B', 'S'] : [null, null, null, null]);
+    });
+  }
+
+  it('wide: first bound slot, missing row, unbound tool and remapped Skip', { timeout: RIDES_REAL_LOOP_MS }, () => {
+    checkCaps('wide', textScales()[0]!, ['PageUp', 'H', null, 'PageDown'], {
+      reroll: ['PageUp', 'R'], banish: [null, null], skip: [null, 'PageDown'],
+    });
   });
 });
