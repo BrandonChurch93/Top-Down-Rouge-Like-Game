@@ -1540,5 +1540,43 @@
    },
    "pin": "bottom"
   }
- ]
+ ],
+ "lessonLane": {
+  "y": 135.5,
+  "h": 171,
+  "children": [
+   {},
+   {}
+  ],
+  "variants": [
+   {
+    "shade": [
+     239,
+     89,
+     524.1,
+     21.4
+    ],
+    "lines": [
+     {
+      "text_key": "run.teach.first_card",
+      "box": [
+       239,
+       92.8,
+       184.3,
+       13.8
+      ]
+     },
+     {
+      "text_key": "run.teach.first_card_tools",
+      "box": [
+       423.3,
+       92.8,
+       339.8,
+       13.8
+      ]
+     }
+    ]
+   }
+  ]
+ }
 }

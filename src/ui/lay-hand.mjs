@@ -113,6 +113,31 @@ function cardSays(card) {
   };
 }
 
+// The two hand lessons travel separately or on one plate. Read both slots even
+// when the second is empty. A misplaced or unmeasurable line is not a hint.
+function handLessons(family, scale) {
+  const groups = ['teach_first_hand', 'teach_second_hand'].map((moment) => {
+    const file = read(join('layouts', 'teach_captions', nameOfFile(family, moment, scale)));
+    const plates = file.elements.filter((el) => el.part === 'plate.lesson');
+    if (file.screen_id !== 'teach_captions' || file.shape !== family || file.text_scale !== scale || plates.length > 1)
+      throw new Error(`lay-hand: unexpected teaching slot ${moment} at ${family} ${scale}`);
+    if (!plates.length) return [];
+    const lines = kids(plates[0]).filter((el) => el.part !== 'plate.lesson.stud');
+    if (!lines.length || plates[0].role !== 'read') throw new Error(`lay-hand: empty or unreadable ${moment}`);
+    return lines.map((el) => {
+      const text = strings[el.text_key];
+      if (el.style !== 'small_bold' || !el.scales || el.text !== undefined || el.vars !== undefined ||
+          !text || [...text].some((ch) => !Number.isFinite(ADV.adv[ch])))
+        throw new Error(`lay-hand: cannot measure ${moment} line ${el.name}`);
+      return el.text_key;
+    });
+  });
+  const keys = groups.flat();
+  if (!groups[0].length || keys.length !== 2 || keys[0] === keys[1])
+    throw new Error(`lay-hand: incomplete hand teaching at ${family} ${scale}`);
+  return groups.filter((group) => group.length);
+}
+
 /**
  * One hand laid: the file, and the measure of how it fits. `fits` is false where the cards cannot be as high as
  * what they say needs while the rule of 038 holds and the picture well stands at its least (THE WELL GIVES); the
@@ -160,7 +185,7 @@ export function layHand(family, moment, scale) {
   const lineH = r1(f.line_lines * linePitch) < f.line_lines * linePitch ? r1(f.line_lines * linePitch) + GRAIN : r1(f.line_lines * linePitch);
   // The picture well of a card at its plan's side (`icon_pt`); see THE WELL GIVES below for where it stands smaller.
   let wellH = f.icon_pt;
-  const stack = (says) => [kindH, wellH, nameH, ...(says.rank ? [p.pip_pt] : []), lineH];
+  const stack = (says, side = wellH) => [kindH, side, nameH, ...(says.rank ? [p.pip_pt] : []), lineH];
   // THE FOOT OF A CARD (found on the first still, Dec 13, 2026: a statement of two lines ran under the frame's
   // foot): the frame's own band lies inside the card's box, so the last line's ink ends over it. The band as the
   // kit's register tells it at the card's corner (src/ui/kit-register.ts `frameIn`: the widest of the row's
@@ -264,7 +289,8 @@ export function layHand(family, moment, scale) {
   // LEVEL UP (037 and 038 draw the hand at rest alone and give the pick steps no line of their own). To undo:
   // `hint` is the hint's key in every moment.
   const step = named(hand.elements, 'head word');
-  const hint = step && step.text_key !== title.text_key ? copy(step, WORDS) : { text_key: 'run.card.hint_read_all' };
+  const prompt = step && step.text_key !== title.text_key;
+  const hint = prompt ? copy(step, WORDS) : { text_key: 'run.card.hint_read_all' };
   const hintSize = (f.hint_pt[1] - f.hint_pt[0]);
   const hintW = wide(said(hint), hintSize * scale);
   const shade = [p.shade_pad_pt[0] * scale, p.shade_pad_pt[1] * scale];
@@ -282,8 +308,8 @@ export function layHand(family, moment, scale) {
   // THE CARDS in one row, centred; two cards close the gap.
   const [cw] = f.card_pt;
   const rowW = cards.length * cw + (cards.length - 1) * f.card_gap_pt;
-  cards.forEach(({ el, says }, i) => {
-    const parts = stack(says);
+  function childrenOf(says, cardH, wellH) {
+    const parts = stack(says, wellH);
     const stepH = (cardH - rise - parts.reduce((a, b) => a + b, 0) - foot) / parts.length;
     const inner = cw - 2 * p.card_pad_pt;
     const children = [];
@@ -314,8 +340,86 @@ export function layHand(family, moment, scale) {
       children.push({ name: tag.name, box: box(tx, -rise, tagWs[n], tagH), part: tag.part, style: tag.style, size: tagSize, scales: true, ...(tag.icon ? { icon: tag.icon, icon_h: r1(tagSize * scale), gap: p.tag_gap_pt } : {}), ...copy(tag, WORDS) });
       tx += tagWs[n] + p.tag_gap_pt;
     });
-    out.push({ ...copy(el, ['role', 'part', 'slice_pt', 'state', 'picked']), name: el.name, box: box((W - rowW) / 2 + i * (cw + f.card_gap_pt), cardsTop, cw, cardH), pin: 'centre', children });
+    return children;
+  }
+  const ordinary = cards.map(({ says }) => childrenOf(says, cardH, wellH));
+  cards.forEach(({ el }, i) => {
+    out.push({ ...copy(el, ['role', 'part', 'slice_pt', 'state', 'picked']), name: el.name, box: box((W - rowW) / 2 + i * (cw + f.card_gap_pt), cardsTop, cw, cardH), pin: 'centre', children: ordinary[i] });
   });
+
+  // G2 only (037 rule 15). One alternate stack, not another copy of the hand.
+  // A consumer replaces the hint and its shade with the matching variant, keeps
+  // their style and fill, sets each card's y and h, and replaces only the listed
+  // child boxes by index. No lesson is painted or counted by the layout file.
+  function lessonLane() {
+    const q = INPUTS.lesson;
+    const fail = (why) => { throw new Error(`lay-hand: ${moment} ${family} ${scale} lesson does not fit: ${why}`); };
+    const up = (n) => Math.ceil(n / GRAIN) * GRAIN;
+    const height = r1(hintH), pill = r1(pillTop) + r1(pillH);
+    const extra = Math.max(0, inset + rule.inset_plus_pt + q.extra_inset_pt - M);
+    const tight = scale === Math.max(...TEXT_SCALES);
+    const [above, below] = tight ? q.tight_pad_pt : [r1(shade[1]), r1(shade[1])];
+    const riseLaid = -r1(-rise); // The actual tag's negative offset rounds towards zero at a tie.
+    let h = Math.max(f.card_pt[1], r1(up(full)));
+    let y, line;
+    if (!tight) {
+      // At equality the two gaps consume the free height together. Leave a
+      // grain for the independently rounded tag, text box and shade.
+      y = r1(up((countsTop - h + pill - inkUnder + height + below + q.clear_pt + GRAIN + r1(rise)) / 2));
+      line = r1(pill + countsTop - y - h - inkUnder);
+    } else {
+      // The pill sets the first safe line; the equal lower gap then sets the
+      // cards' foot. A full well takes precedence over the reduced-well guard.
+      line = r1(pill + extra + q.pill_clear_pt + above);
+      const bottom = countsTop - (line + inkUnder - pill);
+      y = r1(bottom - h);
+      if (y - riseLaid < guard) {
+        y = r1(guard + rule.within_pt - q.guard_reserve_grains * GRAIN + riseLaid);
+        h = r1(bottom - y);
+      }
+    }
+    const side = f.icon_pt - Math.max(0, full - h);
+    const top = r1(line - above), end = r1(line + height + below), tag = r1(y - riseLaid);
+    const mid = line + height / 2, lower = countsTop - y - h;
+    const caps = (Math.round(CAPS * hintH * shape.px_per_pt) + 1) / shape.px_per_pt;
+    if (!(side >= INPUTS.well.min_pt && tag >= guard && (side >= f.icon_pt || tag <= guard + rule.within_pt)))
+      fail(`well ${side}, tag ${tag}, guard ${guard}`);
+    if (!(r1(top - pill - extra) >= q.pill_clear_pt && r1(tag - end) >= (tight ? q.tight_clear_pt : q.clear_pt) &&
+          mid - caps / 2 - 1 / 2 > top && mid + caps / 2 + 1 / 2 + TAIL * hintH < end))
+      fail(`shade ${top} to ${end}, pill ${pill + extra}, tag ${tag}`);
+    if (!(lower > extra && Math.abs(mid - CAPS * hintH / 2 - pill - lower) <= rule.within_pt &&
+          Math.abs(mid - caps / 2 - pill - lower) + 1 / 2 <= rule.within_pt)) fail('unequal gaps');
+
+    const children = cards.map(({ says }, i) => {
+      const delta = {};
+      childrenOf(says, h, side).forEach((child, j) => {
+        const old = ordinary[i][j];
+        if (child.name !== old.name) fail('changed card order');
+        if (child.box.some((value, n) => value !== old.box[n])) delta[j] = child.box;
+      });
+      return delta;
+    });
+    const across = rows.filter(({ box: b }) => b[1] < end && b[1] + b[3] > top);
+    const left = Math.max(shape.design_box[0], ...across.map(({ box: b }) => b[0] + b[2] + rule.rows_clear_pt));
+    const variants = handLessons(family, scale).map((group) => {
+      const widths = group.map((key) => r1(up(wide(strings[key], hintH) + 2 * shade[0])));
+      const width = r1(widths.reduce((sum, n) => sum + n, 0));
+      const start = Math.max(left, r1((W - width) / 2));
+      if (start + width > shape.design_box[2]) fail(`right edge ${start + width}`);
+      for (const el of hudEls) {
+        const [x, y, w, h] = el.box;
+        if (x < start + width && x + w > start && y < end && y + h > top) fail(el.name);
+      }
+      let pen = start;
+      const lines = group.map((text_key, i) => {
+        const rect = box(pen, line, widths[i], height);
+        pen += widths[i];
+        return { text_key, box: rect };
+      });
+      return { shade: box(start, top, width, end - top), lines };
+    });
+    return { y, h, children, variants };
+  }
 
   // THE FOUR TOOLS: no caption (037 rule 5); a count plate on the rim, up and to the right; Skip's plate on the
   // plates' line. STAND-IN: the kit's small button and its count badge.
@@ -345,6 +449,7 @@ export function layHand(family, moment, scale) {
       'STAND-INS: the four tools are the kit\'s small button at its true box with its count badge, not the round tool; the plate behind LEVEL UP and the shade behind the hint are plain fills; a partner\'s small icon carries no mark EVO.',
     ],
     text_scale: scale, elements: out,
+    ...(!prompt && family === 'sideways_phone' ? { lessonLane: lessonLane() } : {}),
   };
   return { file, fit: { family, moment, scale, M: r1(M), gap: r1(gap), tagTop: r1(tagTop), guard: r1(guard), cardH: r1(cardH), need: r1(need), fits, short: r1(short), foot: r1(foot), full: r1(full), well: r1(wellH), wellPlan: f.icon_pt } };
 }
@@ -375,7 +480,13 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     process.exit(off.length + more.length > 0 ? 1 : 0);
   } else {
     mkdirSync(OUT, { recursive: true });
-    for (const [name, text] of all) writeFileSync(join(OUT, name), text);
-    console.log(`${all.length} files written to ${OUT}`);
+    let written = 0;
+    for (const [name, text] of all) {
+      const path = join(OUT, name);
+      if (existsSync(path) && readFileSync(path, 'utf8') === text) continue;
+      writeFileSync(path, text);
+      written++;
+    }
+    console.log(`${written} files written to ${OUT}`);
   }
 }
