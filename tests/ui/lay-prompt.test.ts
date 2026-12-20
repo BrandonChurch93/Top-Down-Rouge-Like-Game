@@ -1,8 +1,12 @@
 // Sideways Banish is the whole pick step with the original confirmation above it.
-// 037 rule 3; SCREENS-run 1038–1053. This checks files, not a live deal or a hit test.
+// 037 rule 3; SCREENS-run 1038–1053. Check files and composed controls, not a live deal.
 import { readFileSync, readdirSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { expect, it } from 'vitest';
+import { compose } from '../../src/ui/compose';
+import { laid, layPrompt } from '../../src/ui/lay-prompt.mjs';
+import { layoutWindowAs, referenceSize, referenceWindow } from '../../src/ui/window-rule';
+import { nameOf as itemName, words } from '../../src/ui/words';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 
 type Form = LayoutFile & { proposals: string[] };
@@ -21,8 +25,8 @@ const names = (dir: string) => readdirSync(dir).filter(n => /_sideways_phone(?:_
 const hands = names(originals).filter(n => n.endsWith(`_${family}.json`)).map(n => n.slice(0, -`_${family}.json`.length));
 const read = (dir: string, name: string): Form => JSON.parse(readFileSync(`${dir}/${name}`, 'utf8'));
 
-// Private RED seam only: G4 shows the carried prompt. Replace this reader at GREEN.
-const candidate = (name: string) => read(source, name);
+const prompts = 'src/ui/laid/banish_confirm';
+const candidate = (name: string) => read(prompts, name);
 
 function split(elements: LayoutElement[]) {
   const cuts = elements.flatMap((el, i) => el.dim === 'panel' ? [i] : []);
@@ -100,5 +104,78 @@ for (const { warning, name, scale } of cases) {
     // Exact deep equality, without printing the entire nested hand on every failed comparison.
     expect(isDeepStrictEqual(hand, expected.elements),
       `Banish backing: got ${hand.length} elements before the panel, expected the ${expected.elements.length} generated elements of ${nameOf(pick, scale)}`).toBe(true);
+  });
+}
+
+it('lays only the complete sideways set, with identical bytes on a second pass', () => {
+  const expected = cases.map(c => c.name);
+  expect(readdirSync(prompts).sort()).toEqual([...expected].sort());
+  const first = laid();
+  expect(first.map(([name]) => name)).toEqual(expected);
+  expect(laid()).toStrictEqual(first);
+  for (const [name, text, hand] of first) {
+    expect(hand).toBe(pick);
+    expect(readFileSync(`${prompts}/${name}`).equals(Buffer.from(text))).toBe(true);
+  }
+});
+
+it('refuses other families, unknown moments and unsupported scales', () => {
+  for (const shape of ['upright_phone', 'ipad', 'computer']) {
+    expect(() => layPrompt(shape, warnings[0], scales[0])).toThrow('unsupported hand family');
+  }
+  expect(() => layPrompt(family, pick, scales[0])).toThrow('unknown prompt');
+  expect(() => layPrompt(family, 'banish_new_not_approved_not_approved', scales[0])).toThrow('unknown prompt');
+  expect(() => layPrompt(family, warnings[0], -1)).toThrow('unknown prompt');
+});
+
+for (const { name, scale, warning } of cases) {
+  it(`${name}: matches an independent reconstruction byte for byte`, () => {
+    const original = read(source, name);
+    const backing = read(generated, nameOf(pick, scale));
+    const expected = {
+      ...original,
+      proposals: [
+        ...original.proposals,
+        'LAID BY src/ui/lay-prompt.mjs: confirmation from src/ui/layouts/banish_confirm above the following hand.',
+        ...backing.proposals,
+      ],
+      elements: [...backing.elements, ...split(original.elements).panel],
+    };
+    const bytes = Buffer.from(JSON.stringify(expected, null, 1) + '\n');
+    expect(readFileSync(`${prompts}/${name}`).equals(bytes)).toBe(true);
+    const actual = candidate(name);
+    expect(all(actual.elements).filter(e => e.dim).map(e => e.dim)).toEqual(['play', 'panel']);
+    const { hand, panel } = split(actual.elements);
+    expect(panel).toHaveLength(6);
+    expect(panel[0]!.box).toEqual(hand[0]!.box);
+    const item = panel[3]!.vars!.item;
+    const card = hand.filter(e => e.role === 'row' && e.name === `card ${item}`);
+    expect(card).toHaveLength(1);
+    const face = card[0]!.children!;
+    expect(face.some(e => e.name === 'badge New')).toBe(warning === 'banish_new');
+    expect(face.find(e => e.name === `${item} art`)!.picture).toBe(panel[2]!.children![0]!.picture);
+  });
+
+  it(`${name}: only Cancel and Banish accept presses over the pick step`, () => {
+    const ref = referenceSize(family);
+    const win = referenceWindow(family, { width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt });
+    const window = layoutWindowAs(win, family);
+    // No app-level shut callback: the modal layer itself must block the hand.
+    const controls = (file: Form) => compose(file, window, {
+      overScene: true, words, nameOf: itemName, deviceScale: win.deviceScale,
+    }).controls;
+    const before = controls(read(generated, nameOf(pick, scale)));
+    expect(before.filter(c => c.enabled && c.role === 'row')).toHaveLength(3);
+    expect(before.some(c => c.enabled && c.id === 'run.card.tool_banish')).toBe(true);
+    const shown = controls(candidate(name));
+    expect(shown.slice(0, before.length).map(c => c.id)).toEqual(before.map(c => c.id));
+    expect(shown.slice(0, before.length).every(c => !c.enabled)).toBe(true);
+    expect(shown.slice(before.length).map(c => [c.id, c.role, c.enabled, c.unseen])).toEqual([
+      ['run.card.cancel', 'secondary', true, false],
+      ['run.card.banish_confirm', 'primary', true, false],
+    ]);
+    const [cancel, confirm] = shown.slice(before.length).map(c => c.hit);
+    expect(cancel!.x + cancel!.width).toBeLessThanOrEqual(confirm!.x);
+    expect(cancel!.y).toBe(confirm!.y);
   });
 }
