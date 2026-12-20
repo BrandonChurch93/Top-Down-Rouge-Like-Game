@@ -1,7 +1,12 @@
 // Screen 15: the lesson and the button refer to the same earned hand.
 // These are real carried files; the surface models a synchronous submission, not a browser.
 import { beforeAll, expect, it } from 'vitest';
-import { createCore, SETTINGS, type Core } from '../../src/app/core';
+import { createCore, releaseHand, SETTINGS, type Core } from '../../src/app/core';
+import { handHerald } from '../../src/app/hand-herald';
+import { restData } from '../../src/app/hand-moment/data';
+import type { HandFrame } from '../../src/app/hand-submit';
+import { TapWatch } from '../../src/app/inputs/tap';
+import { playerStick } from '../../src/app/inputs/touch';
 import { formsOf } from '../../src/app/forms';
 import { handPortico } from '../../src/app/hand-portico';
 import { handSignet, type SignetInput } from '../../src/app/hand-signet';
@@ -108,14 +113,14 @@ function bind(core: Core, lastDevice: Device, contact: Contact = null) {
   const template = get('remap_keys', 'controller_caps' + suffix);
   return { reading, input: { bindings, template, lastDevice, fingerLast: lastDevice === 'pointer' } };
 }
-function draw(c: Core, by: Device, contact: Contact = null) {
+function draw(c: Core, by: Device, contact: Contact = null, previous: HandFrame | null = null) {
   const { reading, input } = bind(c, by, contact);
   const { room, state, ui, layout, screen, carried, options } = reading;
   const snapshot = () => JSON.stringify([room.file, state, ui, layout, input, contact, options.scroll]);
   const before = snapshot(), original = JSON.stringify(carried);
   const signed = handSignet(reading, input);
   const taught = handPortico(reading);
-  const laid = handPortico({ ...reading, carried: signed });
+  const laid = handHerald(reading, input, previous);
   expect(JSON.stringify(carried) === original && before === snapshot()).toBe(true);
   const key = JSON.stringify([screen, false, layout, pct, options.scroll, c.saveStands(), laid.elements]);
   expect(key).not.toContain('carried hand lesson/');
@@ -226,4 +231,124 @@ it('The opening deal keeps both instructions while a swapped shoulder and face e
   expect(c.act('card:0')).toBe('input');
   until(c, () => hand(c)?.handNo !== FIRST);
   expect(seen(c)).toEqual(due);
+});
+
+it('Neither serial order authenticates both and the current legend cannot be borrowed across families', () => {
+  const { c } = open();
+  const { reading, input } = bind(c, 'pad');
+  const original = JSON.stringify([reading.carried, reading.room.file, input]);
+  const signed = handSignet(reading, input), taught = handPortico(reading);
+  expect(signed).not.toBe(reading.carried);
+  expect(taught).not.toBe(reading.carried);
+  expect(handPortico({ ...reading, carried: signed })).toBe(signed);
+  expect(handSignet({ ...reading, carried: taught }, input)).toBe(taught);
+  for (const carried of [signed, taught]) expect(handHerald({ ...reading, carried }, input, null)).toBe(carried);
+  expect(handHerald({ ...reading, held: false }, input, null)).toBe(reading.carried);
+  expect(handHerald(reading, null, null)).toBe(reading.carried);
+  expect(handHerald(reading, { ...input, template: null }, null)).toBe(reading.carried);
+  expect(JSON.stringify([reading.carried, reading.room.file, input])).toBe(original);
+  c.setAttached({ controller: true, pad: 'DualSense' });
+  const fresh = bind(c, 'pad');
+  expect(handHerald(fresh.reading, input, null)).toBe(fresh.reading.carried);
+  expect(handHerald(fresh.reading, { ...fresh.input, template: input.template }, null)).toBe(fresh.reading.carried);
+  inspect(draw(c, 'pad'));
+});
+
+it('A settled bare landing continues through a long read but no cold or mixed tap acquires the fit', () => {
+  const { c } = open();
+  const keep = () => structuredClone([hand(c), c.state()!.charges, c.state()!.xp, c.state()!.build, seen(c)]);
+  const before = keep();
+  const taps = new TapWatch();
+  function land(previous: Composed, name = id('reroll')) {
+    const tool = previous.controls.find(t => t.id === name)!;
+    const rest = { pointer: 1, id: name, enabled: tool.enabled };
+    const p = centre(tool.hit);
+    expect(c.pressed(p)).toBe(true);
+    expect(c.handRest(tool)).toBe(true);
+    taps.begin({ ...p, pointer: rest.pointer, id: name, screen: c.screen().id + '/' + c.screen().moment,
+      along: (p.x - tool.drawn.x) / tool.drawn.width });
+    c.handFocus(null);
+    const contact = { previous, rest, tap: taps.waiting(rest.pointer) };
+    function lift(page: Composed, seconds: number, end: typeof p | null = p) {
+      const stick = playerStick(k => c.store.setting(k));
+      stick.fit(c.layout().scale * c.window().deviceScale);
+      if (end) taps.stays(rest.pointer, end.x, end.y, (x, y) => stick.rests(x, y));
+      return releaseHand(c, taps, rest, rest.pointer, end !== null, seconds,
+        point => [...page.controls].reverse().find(t => !t.unseen && inside(t.hit, point)) ?? null, end);
+    }
+    return { contact, lift };
+  }
+  const { reading, input } = bind(c, 'pointer');
+  const bare = handSignet(reading, input);
+  const seal = c.prepareHand(reading.room.file, bare);
+  const ordinary = compose(bare, reading.layout, reading.options);
+  const old = seal!(ordinary);
+  const cold = land(ordinary);
+  const late = bind(c, 'pointer', cold.contact);
+  expect(handHerald(late.reading, late.input, old)).toBe(late.reading.carried);
+  expect(cold.lift(ordinary, 0, null)).toBeNull();
+  const warm = draw(c, 'pointer');
+  inspect(warm);
+  const { contact, lift } = land(warm.page);
+  const mixed = bind(c, 'pad', contact);
+  expect(handHerald(mixed.reading, mixed.input, warm.frame!)).toBe(mixed.reading.carried);
+  const lost = bind(c, 'pointer', { ...contact, tap: null });
+  expect(handHerald(lost.reading, lost.input, warm.frame!)).toBe(lost.reading.carried);
+  const held = draw(c, 'pointer', contact, warm.frame!);
+  inspect(held);
+  const { longPressS } = restData();
+  c.handRested(longPressS);
+  const detail = draw(c, 'pointer', { ...contact, previous: held.page }, held.frame!);
+  inspect(detail, 'reroll');
+  expect(targets(detail.page)).toEqual(targets(warm.page));
+  expect(lift(detail.page, longPressS)).toBeNull();
+  const cleared = draw(c, 'pointer');
+  const card = cleared.page.controls.find(t => t.id === 'card:0')!;
+  expect(land(cleared.page).lift(cleared.page, 0, centre(card.hit))).toBeNull();
+  expect(keep()).toEqual(before);
+  const tap = land(cleared.page, card.id).lift(cleared.page, 0);
+  expect(tap?.id).toBe(card.id);
+  expect(c.act(tap!.id, tap!.along)).toBe('input');
+  until(c, () => hand(c)?.handNo !== FIRST);
+  expect(seen(c)).toEqual([]);
+});
+
+it('A resized interrupted paused or armed hand neither teaches from a stale picture nor spends on a read', () => {
+  const { c } = open();
+  const charges = { ...c.state()!.charges };
+  const stale = draw(c, 'pad');
+  stale.frame!.submit(stale.page, { ...surface, visible: () => false });
+  stale.frame!.submit(stale.page, { ...surface, render: p => structuredClone(p) });
+  c.setWindow(windowOf('wide'));
+  stale.frame!.submit(stale.page, surface);
+  until(c, () => c.layout() !== stale.reading.layout && !c.state()!.run.frozen);
+  ready(c);
+  expect(handHerald(stale.reading, stale.input, null)).toBe(stale.reading.carried);
+  const interrupted = draw(c, 'pad');
+  interrupted.frame!.submit(interrupted.page, { ...surface, render(p) { c.setControllerLost(true); return p; } });
+  expect(handHerald(interrupted.reading, interrupted.input, null)).toBe(interrupted.reading.carried);
+  expect(c.act('run.ctrl.lost_resume')).toBe('screen');
+  c.steer(0, 0);
+  ready(c);
+  const paused = draw(c, 'keys');
+  expect(c.act('pause')).toBe('input');
+  c.step();
+  paused.frame!.submit(paused.page, surface);
+  expect(c.act('run.pause.resume')).toBe('input');
+  c.step();
+  const guard = () => {
+    const { reading, input } = bind(c, 'pad');
+    expect(handHerald(reading, input, null)).toBe(reading.carried);
+  };
+  guard();
+  ready(c);
+  const armed = draw(c, 'pad');
+  expect(c.act(id('banish'))).toBe('screen');
+  guard();
+  armed.frame!.submit(armed.page, surface);
+  expect(c.act(id('banish'))).toBe('screen');
+  expect(c.state()!.charges).toEqual(charges);
+  expect(c.act('card:0')).toBe('input');
+  until(c, () => hand(c)?.handNo !== FIRST);
+  expect(seen(c)).toEqual([]);
 });
