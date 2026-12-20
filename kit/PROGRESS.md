@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 19, 2026, 5:24 PM MT, status 467. Phase 2 on Astra. MEASURED 4250 of 4251 test files accounted for on K. Title rider, 23 recorded rides and production still open. Screenshots 552 to 555 are private J. Main and play copy unchanged. No decision needed.
+
 - Dec 19, 2026, 5:07 PM MT, status 467 follow-up. MEASURED K reports now cover 4249 of 4251 files. Two test files and the plain build still open. Same private pictures 552 to 555, main and public copy unchanged. No decision needed.
 
 - Dec 19, 2026, 5:02 PM MT checkpoint, status 467 on Astra. Phase 2. MEASURED private J, Borderland Keep level 3: riding left while the greatsword swung right; touch silenced a parked mouse until the next move, no click needed. K reports mapped to 4248 of 4251 files. Three checks outstanding, not live. About 36 percent and Jan 13, 2027 estimated. No decision needed.
@@ -1342,6 +1344,8 @@ Next screenshot number: 556.
 
 ## Clock
 
+Dec 19, 2026, 5:24 PM MT, status 467. MEASURED 5:21:20 PM MT Phase 2 build 274.00 h. Quality not running. Game 0 used / 18 h left, film 0 / 18. Score and lowest unit UNKNOWN. No new reference, override, music, film render or ElevenLabs. Play review 1 nonblocking.
+
 Dec 19, 2026, status 467. MEASURED 466 marked 4:31:58 PM MT; start 4:46:46. Tick 5:02:23 PM MT Phase 2 build 273.68 h. Game 0 used/18 h left, film 0 used/18 h left; quality not started. Score and lowest UNKNOWN. No music, film renders, ElevenLabs, new approvals or override. Review 1 nonblocking.
 
 Dec 19, 2026, status 466. MEASURED 465 marked 3:55:11 PM MT. Same wake started 3:16:30. Tick 4:20:41 PM MT Phase 2 build 273.23 h. Quality not begun: game 0 used/18 h left, film 0 used/18 h left. Score and lowest UNKNOWN. No music, film renders, ElevenLabs calls or credits.
@@ -1732,6 +1736,9 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 19, 2026, 5:24 PM MT, status 467. Correction to the earlier O4492 notes. MEASURED 7aa8ee615abb8881abc8db6684fa8205cc0d44b9 already joined both J and K through bfa74851219124052b811bd128f71edb54604059. Rider and all three test blobs identical. Do not merge this a second time. Separate evidence, not a change owed after release. The earlier 23 rides have no face inputs; they check compatibility, not how aiming feels.
+- Keep the production check stopped until ownership and drain cover the complete job, without signalling off-session or unknown processes. Do not assume a helper outside the initial session is unrelated or that a known parent proves all descendants have exited.
 
 - Dec 19, 2026, 5:07 PM MT, status 467 follow-up. Keep RAM floors separate from cumulative disk consumption as in the review check. Plain production must complete independently. No change of tests or thresholds.
 
@@ -2760,6 +2767,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 19, 2026, 5:24 PM MT, status 467. K #429 title rider outstanding. Verify all six playback parts and actual plain production. Keep 89 named failures, skips and todo visible. Do not combine different heads. C24 is a one-row shortfall on the two-line Skip in the measured layout; distinguish the carried files from the newer hand with an icon and XP plate before any fix. No art or test changes. Hardware feel UNKNOWN.
 
 Dec 19, 2026, 5:07 PM MT, status 467 follow-up. Check #428 layout, #429 title rider and plain production before merging. Keep the marked Level Up Skip gap C24 open. No public change.
 
@@ -4737,6 +4746,11 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 19, 2026, 5:24 PM MT, status 467. STATED Birch cm7149 #428 61545 runner/guard 0/0, 595.1532 s runner, 608.07779 s with checks and drain. 38 ordinary, 11 marked b,d,f,t,p,q,n,u,v,w,g. Seven receipts. Proof 49fda59f9c678833cefca0bbb730654ad85f601fdec72d0bf0006eadf7338e41.
+MEASURED recount at 5:22:34 MT, 362 distinct reports for 4250 files, no double counting either earlier stop. STATED ordinary 68092, expected failures 89, skipped 333, todo 8, unexpected 0. Digest efeb5b0f8a56b705c7a01834cc9519041ee5b76683ef082f6433c259e9d102d0. Not a full pass. Cantle 87273 unchanged.
+STATED Alder cm7163 and Cypress cm7167 production leaders -15 on a descendant entering another session; Rowan cm7172 separate config probe -9. Neither plain Vite run reached steps 4/5. Source of changes UNKNOWN. Birch observed 201 of 342 #428 identities outside the original session at some time. Polling alone cannot exclude missed short-lived ancestors.
+Trail cm7181-86. Six disjoint K replay parts, 23 files, 709927 steps, 2131 checkpoints expected. 30/60/120 fps plus double play. AB 155/310 s, install 85/170 s, playback 1200/2400 s per helper incl drain. STATED all six AB exact. cm7187-89 type key/string false positives in three preflights: only the inspectors corrected before installation, no replay repeated. Do not infer outcomes from older inputs.
+
 Dec 19, 2026, 5:07 PM MT, status 467 follow-up. STATED #272 Birch 17132 runner and guard 0, 118.1841 s runner, 131.27661 s total. Nine ordinary passes, one predeclared failure (C24: one clear pixel row above Skip on desktop, two required). Proof d723742d09b7180c6f367758247b9b6f30f99c8f229d4f7425b19867dc901b1f. MEASURED 361 distinct reports, excluding both original guard stops. File/ordinary/expected failure/skip/todo/unexpected counts STATED: 4249/68054/78/333/8/0. Digest d80dde51a391702bc1b1c057b2ed16046a2ce775724aeffb9a0943f57ed7f76f.
 MEASURED K 459 public paths and six replay JSONs projected to dist. Git blob ID list SHA256 f3faf23caea18d9ad1e19bb5096fa713c94b34d234c46d4605b5b50d32dcc59d, paths 71e88e0877e95079d2bc2b51d885c47c66a010f2299c89424eb2d6b3bd2099b9. STATED Rowan review build matched both, 104354063 B. This is not the production build.
 STATED Maple plan check passed but plain Vite 8.4.1 stopped at 13.1103 s. It added memory changes to disk, reaching 4238.53515625 MiB including reserve. Effective memory 4814.35. Later PID absent; original drain, exit and process group UNKNOWN. No steps 4 or 5. No credit. Alder independent setup AB 155/310 s C 85/170 s; D held, 100/220 s, all including drains.
@@ -5279,6 +5293,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 19, 2026, 5:24 PM MT, status 467. MEASURED 5:23:53 PM MT seven Astra helpers: Cantle cm7101 title rider through 6:51:26 and Trail Pine, Creek, Ridge, Spur, Ford, Lake cm7181-86 through 6:46:40 PM. One unreported test file and six playback parts. No duplicates. Other specialists returned. Pearl notes only. Wake active.
+
 Dec 19, 2026, 5:07 PM MT, status 467 follow-up. Astra. MEASURED at 5:07:11 PM MT three helpers: Birch cm7149 #428, Cantle cm7101 #429 and Alder cm7160 plain K (85 min incl idle). Three distinct checks, no duplicate jobs. Rowan cm7156/7159 and Maple cm7155/7157/7158 returned; Pearl notes only. Wake active.
 
 Dec 19, 2026, status 467. MEASURED 5:02:22 PM MT five helpers: Cantle #429 cm7101, Birch gold and tail cm7145-46/7148-49, Maple plain cm7150, Pearl notes cm7151. Only three outstanding test files and one production check. North readers and Rowan cm7137-43 returned; Birch plain cm7144/7147 stopped. New testers end 6:25:25 PM, Maple 6:27 PM, Pearl 5:11 PM, Cantle 6:51:26 PM. Wake active.
@@ -5557,6 +5573,8 @@ none
 none
 
 ## Push log
+
+- Dec 19, 2026, 5:24 PM MT, status 467. MEASURED 099cce15f023551fd19ff0fab0b5bc96dcf2e17c verified notes only. No gameplay push. Main still f1b70b1c, play copy d323d3f2. No new deployment.
 
 - Dec 19, 2026, 5:07 PM MT, status 467 follow-up. MEASURED 2859 upstream heads matched tracking at 5:05:30 PM. Parent e2fbb54f8058e7bfb97d592668c43e92a2f408db verified by Git, PROGRESS only, one trailer. No gameplay push.
 
