@@ -10,6 +10,7 @@ import type { HandCard, State } from '../../src/sim/contract/types';
 import { factsOf } from '../../src/sim/weapons/recipes';
 import { bound } from '../../src/ui/bound';
 import { handRoom } from '../../src/ui/binders/first-hand-lesson';
+import { preparePillarBay } from '../../src/ui/binders/g2/hand-pillarbay';
 import { PANE } from '../../src/ui/binders/hand-detail';
 import { handCards } from '../../src/ui/binders/hand-parts';
 import { FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../../src/ui/binders/teach_captions';
@@ -61,7 +62,9 @@ function deal() {
 
 type Draw = (frame: LayoutFile, state: State, ui: RunUiFacts) => LayoutFile | null;
 function prepare(d: ReturnType<typeof deal>): Draw {
-  return (_frame, _state, ui) => d.bind(ui);
+  const prepared = preparePillarBay(d.rest, d.state, d.c.ui());
+  expect(prepared).toBeTypeOf('function');
+  return prepared!;
 }
 
 function picture(c: Core, file: LayoutFile) {
@@ -202,4 +205,127 @@ it('reads each held iPad offer once in the existing right bay without covering e
     hit, { x: other.x + other.width / 2, y: other.y + other.height / 2 })).toBeNull();
   expect(record()).toEqual(initial);
   expect(composed(c).items).toEqual(baseline.items);
+});
+
+it('declines a stale hand or competing sheet and returns the original frame on cancel', () => {
+  const d = deal(), { c, state, rest, file } = d;
+  const draw = prepare(d);
+  const prepareAt = (f: LayoutFile | null) => preparePillarBay(f, state, c.ui());
+  expect(prepareAt(null)).toBeNull();
+  expect(prepareAt(file)).toBeNull();
+  expect(prepareAt({ ...rest, shape: 'computer' })).toBeNull();
+  expect(prepareAt({ ...rest, text_scale: textScales()[0]! })).toBeNull();
+  expect(prepareAt({ ...rest, elements: [...rest.elements, structuredClone(pane(rest))] })).toBeNull();
+  const short = structuredClone(rest);
+  pane(short).box![3] = inputs.floors.finger_pt;
+  expect(prepareAt(short)).toBeNull();
+  const overlap = structuredClone(rest);
+  pane(overlap).box![0] = handCards(overlap.elements)[0]!.box![0]!;
+  expect(prepareAt(overlap)).toBeNull();
+  const noIcon = structuredClone(rest);
+  delete kids(handCards(noIcon.elements)[1]!).find(k => k.picture)!.picture;
+  expect(prepareAt(noIcon)).toBeNull();
+  const wrong = structuredClone(rest);
+  pane(wrong).control = selectors(composed(c).controls)[1]!.id;
+  expect(prepareAt(wrong)).toBeNull();
+  expect(draw(rest, state, c.ui())).toBe(rest);
+  const target = selectors(composed(c).controls)[1]!;
+  expect(c.handRest(target)).toBe(true);
+  c.handRested(long() / 2);
+  expect(draw(rest, state, c.ui())).toBe(rest);
+  c.handRested(long());
+  const ui = c.ui();
+  expect(prepareAt(rest)).toBeNull();
+  const old = d.bind(ui);
+  expect(draw(old, state, ui)).toBeNull();
+  expect(preparePillarBay(old, state, { ...ui, handDetail: null })).toBeNull();
+  expect(draw(wrong, state, ui)).toBeNull();
+  expect(draw(rest, state, { ...ui, handOpen: 1 })).toBeNull();
+  expect(draw(rest, state, { ...ui, controllerLost: true })).toBeNull();
+  expect(draw(rest, state, { ...ui, handMode: 'hold' })).toBeNull();
+  expect(draw(rest, state, { ...ui, handMode: 'banish' })).toBeNull();
+  expect(draw(rest, state, { ...ui, handFocus: { card: 1 } })).toBeNull();
+  expect(draw(rest, state, { ...ui, handDetail: { tool: inputs.tools.order[0]! } })).toBeNull();
+  expect(draw(rest, state, { ...ui, handDetail: { card: hands(state).cards.length } })).toBeNull();
+  expect(draw(rest, state, { ...ui, handMoment: null })).toBeNull();
+  const hand = hands(state);
+  for (const overlay of [null, { ...hand, op: hand.op + 1 }, { ...hand, banishAsk: 0 },
+    { ...hand, cards: [...hand.cards].reverse() }, { ...hand, inputFrom: state.run.gateTick + 1 }]) {
+    expect(draw(rest, { ...state, run: { ...state.run, overlay } }, ui)).toBeNull();
+  }
+  const shown = draw(rest, state, ui)!;
+  expect(shown).not.toBe(rest);
+  pane(shown).children = [];
+  expect(kids(pane(draw(rest, state, ui)!)).length).toBeGreaterThan(0);
+  c.handCancel();
+  expect(draw(rest, state, c.ui())).toBe(rest);
+  expect(c.handLift()).toBe('none');
+  console.log('declines and cancel', target.name, pane(rest).control);
+});
+
+it('keeps badges and every interior part clear and marks the gained pip only inside the bay', () => {
+  const d = deal(), { c, state, rest } = d;
+  const draw = prepare(d);
+  const base = picture(c, rest);
+  const controls = selectors(base.controls);
+  const bounds = (part: LayoutElement): Rect => {
+    const b = part.box!;
+    return { x: b[0]!, y: b[1]!, width: b[2]!, height: b[3]! };
+  };
+  for (const [i, target] of controls.entries()) {
+    expect(c.handRest(target)).toBe(true);
+    c.handRested(long());
+    const frame = draw(rest, state, c.ui())!;
+    const picked = hands(state).cards[i]!;
+    const panel = pane(frame);
+    const all = kids(panel);
+    const badges = all.filter(k => k.name.startsWith('badge '));
+    const body = all.filter(k => !badges.includes(k));
+    const well = all.find(k => k.name.endsWith(' well'))!;
+    const art = all.find(k => k.name.endsWith(' art'))!;
+    expect(bounds(well).x).toBeLessThanOrEqual(bounds(art).x);
+    expect(bounds(well).y).toBeLessThanOrEqual(bounds(art).y);
+    expect(right(bounds(well))).toBeGreaterThanOrEqual(right(bounds(art)));
+    expect(bottom(bounds(well))).toBeGreaterThanOrEqual(bottom(bounds(art)));
+    const separate = all.filter(k => k !== art);
+    for (const [j, item] of separate.entries()) {
+      expect(separate.slice(j + 1).filter(k => overlap(bounds(k), bounds(item))), item.name).toEqual([]);
+    }
+    const high = Math.min(...body.map(p => bounds(p).y)), low = Math.max(...body.map(p => bottom(bounds(p))));
+    expect(high).toBeGreaterThan(Math.max(...badges.map(b => bottom(bounds(b)))));
+    expect(low).toBeLessThan(bounds(panel).height);
+    const marks = body.flatMap(kids).filter(k => k.part === 'pips');
+    expect(marks.filter(k => k.state === 'star filled')).toEqual([marks[picked.rank - 1]]);
+    expect(marks.some(k => k.depth || k.at_depth)).toBe(false);
+    const mount = cardTold(state, picked).mount;
+    if (mount) {
+      const prefix = 'card.mutation.' + mount.id;
+      const word = body.find(k => k.text_key === 'card.mutation.stage')!;
+      const name = body.find(k => k.text_key === prefix + '.name')!;
+      const gain = body.find(k => k.text_key === prefix + '.line')!;
+      expect(word.icon).toBeTruthy();
+      expect(bottom(bounds(word))).toBeLessThan(bounds(name).y);
+      expect(bottom(bounds(name))).toBeLessThan(bounds(gain).y);
+    }
+    const page = picture(c, frame);
+    const box = page.controls.find(k => k.name === PANE)!.drawn;
+    for (const other of controls) {
+      const onSelector = (item: Item) => item.alpha > 0 && overlap(item.rect, other.drawn);
+      expect(page.items.filter(onSelector)).toEqual(base.items.filter(onSelector));
+    }
+    const rightWords = page.items.filter(ink).filter(w => overlap(w.rect, box));
+    const texts = all.map(k => plain(saidBy(k))).filter(Boolean);
+    expect(rightWords.map(w => plain(w.text)).sort()).toEqual(texts.sort());
+    for (const word of rightWords) {
+      expect(word.fit ?? 1, word.text).toBeGreaterThanOrEqual(1);
+      expect(word.clip).toBeUndefined();
+      const after = page.items.slice(page.items.indexOf(word) + 1);
+      expect(after.some(k => k.alpha > 0 && overlap(k.rect, word.rect)), word.text).toBe(false);
+      expect(controls.some(k => overlap(k.drawn, word.rect))).toBe(false);
+    }
+    console.log('interior', JSON.stringify({ offer: picked.item, high, low, tags: badges.length,
+      words: rightWords.map(w => [w.text, w.told?.length ?? 1, w.sizePx / c.layout().pxPerUnit, w.rect]) }));
+    expect(c.handLift()).toBe('read');
+    expect(draw(rest, state, c.ui())).toBe(rest);
+  }
 });
