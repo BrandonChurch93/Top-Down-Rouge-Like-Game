@@ -2,6 +2,10 @@
 // offers, focus facts or taught words into the simulation or the account.
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, SETTINGS, type Core } from '../../src/app/core';
+import { createSpire } from '../../src/app/hand-spire';
+import { restData } from '../../src/app/hand-moment/data';
+import { Thumbs } from '../../src/app/inputs/touch';
+import { secondFinger } from '../../src/app/inputs/lists';
 import { TapWatch } from '../../src/app/inputs/tap';
 import { overRide } from '../../src/app/title-art';
 import { underBanner } from '../../src/app/leave-banner';
@@ -67,8 +71,12 @@ function advance(c: Core, done: () => boolean, steer = false) {
   expect(done()).toBe(true);
 }
 
+type Input = ReturnType<Parameters<typeof createSpire>[1]>;
+const games = new WeakMap<Core, { input: Input; owner: ReturnType<typeof createSpire> }>();
 function start() {
   const c = createCore({ seed: SEED, window: windowOf('phoneUpright'), handMoment: true });
+  const input: Input = { ready: true, contact: null };
+  games.set(c, { input, owner: createSpire(c, () => input) });
   c.act(SETTINGS);
   c.act('menu.settings.group_display');
   c.act('setting:text_size_pct:more');
@@ -102,7 +110,7 @@ const paint = (c: Core, laid: LayoutFile) => compose(laid, c.layout(), {
   iconWidth: (p, h) => iconWidth(COMMITTED, p, h),
 });
 
-function picture(c: Core) {
+function prepare(c: Core) {
   const screen = c.screen(), state = c.state()!, facts = c.ui(), layout = c.layout();
   const get = (id: string, moment: string) => loadedLayout(id, moment, layout.family, pct);
   const sibling = (m: string) => get(screen.id, m);
@@ -117,15 +125,26 @@ function picture(c: Core) {
   const original = overRide(underBanner(screen.id, c.saveStands(), fresh, get)!);
   const carried = paint(c, original);
   const keyOf = (f: LayoutFile) => JSON.stringify([screen, false, layout, pct, {}, c.saveStands(), f.elements]);
-  const laid = original;
-  const key = keyOf(laid);
-  const seal = c.prepareHand(source, laid);
+  const stock = JSON.stringify(original);
+  const attempt = games.get(c)!.owner.prepare(original, room, keyOf);
+  expect(JSON.stringify(original)).toBe(stock);
+  expect(snapshot()).toBe(before);
+  return { attempt, original, keyOf, source, snapshot, before, carried, lesson, reference };
+}
+
+function picture(c: Core) {
+  const { attempt, original, keyOf, source, snapshot, before, carried, lesson, reference } = prepare(c);
+  if (attempt?.defer) throw new Error('A deferred hand cannot be published');
+  const laid = attempt?.laid ?? original;
+  const key = attempt?.key ?? keyOf(laid);
+  const seal = attempt?.seal ?? c.prepareHand(source, laid);
   const page = paint(c, laid);
   expect(COMMITTED_FAULTS).toEqual([]);
   for (const item of page.items) {
     if (item.kind !== 'text' && item.piece?.part.startsWith('plate.lesson')) expect(rowOf(COMMITTED, item.piece)).not.toBeNull();
   }
   const frame = seal?.(page) ?? null;
+  if (attempt) expect(frame).not.toBeNull();
   expect(snapshot()).toBe(before);
   return { page, frame, source, key, carried, lesson, reference, laid };
 }
@@ -219,4 +238,202 @@ it('Shows both earned instructions on the first settled pictures after the entra
     expect(seen(c)).toEqual(instructions.slice(0, i));
     close(c, settled, instructions.slice(0, i + 1));
   }
+});
+
+function first() {
+  const c = start();
+  earn(c, FIRST);
+  ready(c);
+  return { c, ...games.get(c)! };
+}
+
+it('Keeps a submitted stock hand in place when the eligible forms arrive late', () => {
+  const { c, owner, input } = first();
+  input.ready = false;
+  const stock = picture(c);
+  expect(teaches(stock.page)).toEqual([]);
+  expect(owner.allows(stock.page)).toBe(false);
+  display(stock);
+  input.ready = true;
+  const held = down(c, stock, 'card:0');
+  input.contact = held;
+  const during = picture(c);
+  display(during);
+  expect(targets(during.page)).toEqual(targets(stock.page));
+  expect(held.lift(during, null, 0)).toBeNull();
+  input.contact = null;
+  const next = picture(c);
+  expect(teaches(next.page)).toEqual([]);
+  expect(targets(next.page)).toEqual(targets(stock.page));
+  display(next);
+  close(c, next, []);
+});
+
+it('Reserves no position from a control refresh and rejects a late seal across submission', () => {
+  const { c, owner, input } = first();
+  input.ready = false;
+  const controlsOnly = picture(c);
+  input.ready = true;
+  expect(owner.allows(controlsOnly.page)).toBe(false);
+  const actual = picture(c);
+  expect(teaches(actual.page)).toEqual([FIRST_CARD]);
+  expect(owner.allows(actual.page)).toBe(false);
+  const late = prepare(c).attempt;
+  display(actual);
+  expect(owner.allows(controlsOnly.page)).toBe(false);
+  expect(owner.allows(actual.page)).toBe(true);
+  expect(late && !late.defer && late.seal(paint(c, late.laid))).toBeNull();
+  display(actual);
+  expect(owner.allows(actual.page)).toBe(true);
+  close(c, actual, [FIRST_CARD]);
+});
+
+it('Denies credit to withheld covered failed replaced and stale pictures before a clean stock close', () => {
+  const { c, owner, input } = first();
+  const missed = picture(c), covered = picture(c);
+  expect(missed.frame!.current(missed.source, missed.page)).toBe(false);
+  let open = true;
+  covered.frame!.submit(covered.page, { visible: () => open, render(page) { open = false; return page; } });
+  expect(owner.allows(covered.page)).toBe(false);
+  display(covered);
+  const wrong = picture(c);
+  wrong.frame!.submit(wrong.page, { visible: () => true, render: () => missed.page });
+  const failed = picture(c);
+  expect(() => failed.frame!.submit(failed.page, { visible: () => true,
+    render() { throw new Error('Surface lost'); } })).toThrow('Surface lost');
+  expect(failed.frame!.current(failed.source, failed.page)).toBe(false);
+  const stale = picture(c);
+  c.step();
+  expect(stale.frame!.current(stale.source, stale.page)).toBe(false);
+  display(stale);
+  const driven = picture(c);
+  owner.interrupt();
+  expect(driven.frame!.current(driven.source, driven.page)).toBe(false);
+  input.ready = false;
+  const stock = picture(c);
+  display(stock);
+  close(c, stock, []);
+});
+
+it('Keeps the submitted geometry through reading sliding and cancellation before a fresh tap', () => {
+  const { c, input, owner } = first();
+  let p = picture(c);
+  display(p);
+  const positions = targets(p.page);
+  const keep = () => JSON.stringify([hand(c)?.cards, c.state()!.charges, c.replay()!.inputs]);
+  const before = keep();
+  function again() {
+    p = picture(c);
+    expect(targets(p.page)).toEqual(positions);
+    expect(teaches(p.page)).toEqual([FIRST_CARD]);
+    display(p);
+    expect(owner.allows(p.page)).toBe(true);
+  }
+  for (const id of ['card:0', 'card:1', 'card:2', 'run.card.tool_reroll']) {
+    const hold = down(c, p, id);
+    input.contact = hold;
+    c.step();
+    again();
+    c.handRested(restData().longPressS);
+    again();
+    expect(p.laid.elements.at(-1)).toMatchObject({ role: 'read', name: 'detail ' + hold.row.name });
+    expect(hold.lift(p, hold.start, restData().longPressS)).toBeNull();
+    input.contact = null;
+    expect(c.ui().handDetail).toBeNull();
+    again();
+  }
+  const slide = down(c, p, 'card:0');
+  input.contact = slide;
+  const other = point(p.page.controls.find(t => t.id === 'card:1')!.hit);
+  const { stick } = new Thumbs(c.layout().pxPerUnit, name => c.store.setting(name));
+  stick.fit(c.layout().scale * c.window().deviceScale);
+  expect(slide.taps.stays(slide.rest.pointer, other.x, other.y, (x, y) => stick.rests(x, y))).toBe(false);
+  again();
+  expect(slide.lift(p, other, 0)).toBeNull();
+  input.contact = null;
+  again();
+  const cancel = down(c, p, 'card:0');
+  const second = p.page.controls.findIndex(t => t.id === 'card:1');
+  expect(secondFinger(cancel.rest, cancel.taps, second, false)).toBe(true);
+  input.contact = 'mixed';
+  expect(prepare(c).attempt?.defer).toBe(true);
+  expect(owner.allows(p.page)).toBe(false);
+  expect(cancel.lift(p, null, 0)).toBeNull();
+  input.contact = null;
+  again();
+  expect(keep()).toBe(before);
+  close(c, p, [FIRST_CARD]);
+});
+
+it('Defers a moving target without clearing the real focus or acting at lift', () => {
+  const { c, input, owner } = first();
+  const page = picture(c);
+  display(page);
+  const hold = down(c, page, 'card:0');
+  input.contact = hold;
+  c.handFocus(page.page.controls.find(t => t.id === 'card:1')!);
+  expect(c.ui().handOpen).toBe(1);
+  const focus = structuredClone(c.ui().handFocus);
+  expect(prepare(c).attempt?.defer).toBe(true);
+  expect(owner.allows(page.page)).toBe(false);
+  expect(c.ui().handFocus).toEqual(focus);
+  expect(hold.lift(page, null, 0)).toBeNull();
+  input.contact = null;
+  c.handFocus(hold.row);
+  const fresh = picture(c);
+  display(fresh);
+  expect(teaches(fresh.page)).toEqual([FIRST_CARD]);
+  expect(c.replay()!.inputs.filter(i => i.type === 'pick')).toEqual([]);
+  close(c, fresh, [FIRST_CARD]);
+});
+
+it('Invalidates a stale receipt across a turn and a lost controller without touching charges', () => {
+  const { c, owner } = first();
+  const charges = structuredClone(c.state()!.charges);
+  const lost = picture(c);
+  c.setControllerLost(true);
+  expect(lost.frame!.current(lost.source, lost.page)).toBe(false);
+  display(lost);
+  expect(owner.allows(lost.page)).toBe(false);
+  expect(c.act('run.ctrl.lost_resume')).toBe('screen');
+  expect(c.act('pause')).not.toBe('none');
+  c.step();
+  expect(c.screen().id).toBe('pause');
+  expect(c.act('run.pause.resume')).toBe('input');
+  c.step();
+  expect(c.state()!.run.gateTick).toBeLessThan(hand(c)!.inputFrom);
+  ready(c);
+  const rotating = picture(c);
+  c.setWindow(windowOf('phoneSideways'));
+  expect(rotating.frame!.current(rotating.source, rotating.page)).toBe(false);
+  display(rotating);
+  expect(owner.allows(rotating.page)).toBe(false);
+  expect(c.state()!.charges).toEqual(charges);
+  expect(seen(c)).toEqual([]);
+});
+
+it('Uses the new deal after a real reroll and rebinds the second instruction', () => {
+  const { c, owner } = first();
+  const initial = picture(c);
+  display(initial);
+  close(c, initial, [FIRST_CARD]);
+  earn(c, FIRST + 1);
+  ready(c);
+  const second = picture(c), op = hand(c)!.op;
+  const count = c.state()!.charges.reroll;
+  display(second);
+  expect(teaches(second.page)).toEqual([CARD_TOOLS]);
+  tap(c, second, 'run.card.tool_reroll');
+  advance(c, () => hand(c)?.op === op + 1);
+  expect(owner.allows(second.page)).toBe(false);
+  expect(second.frame!.current(second.source, second.page)).toBe(false);
+  expect(c.state()!.charges.reroll).toBe(count - 1);
+  ready(c);
+  const replacement = picture(c);
+  expect(replacement.key).not.toBe(second.key);
+  expect(teaches(replacement.page)).toEqual([CARD_TOOLS]);
+  expect(owner.allows(replacement.page)).toBe(false);
+  display(replacement);
+  expect(c.replay()!.inputs.filter(i => i.type === 'reroll')).toHaveLength(1);
+  close(c, replacement, instructions);
 });
