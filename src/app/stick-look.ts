@@ -117,6 +117,8 @@ export const FIXED = 'fixed';
  */
 export const REST_STRENGTH = settingNumber('touch_stick_rest_strength');
 
+type Viewport = { width: number; height: number };
+
 /**
  * The stick as drawn now, or nothing (LR338). Floating: nothing until a finger is on it, then the ring where
  * the thumb landed (and where the chase has drawn it since). Fixed: the ring at rest at its place, the knob in
@@ -125,9 +127,9 @@ export const REST_STRENGTH = settingNumber('touch_stick_rest_strength');
  * PICK (LR338 says when the ring appears and not when it goes): nothing is drawn while the ride takes no
  * steering (a hand, a pause, a menu), nor at rest in a window that is not a touch one. To undo: the first line.
  */
-export function stickDrawn(now: StickNow): StickCircle[] {
+export function stickDrawn(now: StickNow, viewport?: Viewport): StickCircle[] {
   if (!now.riding) return [];
-  if (now.middle !== null) return stickCircles(now.middle, now.finger, now.reachPx, now.pxPerPt);
+  if (now.middle !== null) return activeCircles(now, viewport);
   if (now.mode !== FIXED || !now.touch) return [];
   return stickCircles(now.rest, null, now.reachPx, now.pxPerPt).map((c) => ({
     ...c,
@@ -168,8 +170,15 @@ export interface AimNow {
  * A WORKING LOOK (rule 7: "Brandon's to refuse"); the mark that tells the two controls apart is the marks
  * painter's to offer, and none is drawn here.
  */
-export function aimDrawn(now: AimNow, viewport?: { width: number; height: number }): StickCircle[] {
-  if (!now.riding || now.middle === null) return [];
+export function aimDrawn(now: AimNow, viewport?: Viewport): StickCircle[] {
+  if (!now.riding) return [];
+  return activeCircles(now, viewport);
+}
+
+// PICK: both thumbs need the whole rim visible without changing the bearing. Fit only the
+// painted knob along its reach; the ring, the finger reading and the fixed rest stay put.
+function activeCircles(now: AimNow, viewport?: Viewport): StickCircle[] {
+  if (now.middle === null) return [];
   const circles = stickCircles(now.middle, now.finger, now.reachPx, now.pxPerPt);
   if (!viewport || !now.finger) return circles;
   const disc = circles.find(c => c.part === 'disc');
@@ -183,7 +192,7 @@ export function aimDrawn(now: AimNow, viewport?: { width: number; height: number
     x >= r - eps && x <= width - r + eps && y >= r - eps && y <= height - r + eps;
   if (fits(disc.x, disc.y)) return circles;
 
-  // Last possible point on the already reach-limited segment, not separate clamps that turn the aim.
+  // Last possible point on the already reach-limited segment, not separate clamps that turn the bearing.
   const { x, y } = now.middle;
   const dx = disc.x - x, dy = disc.y - y;
   const tx = dx === 0 ? 1 : ((dx < 0 ? r : width - r) - x) / dx;

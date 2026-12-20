@@ -1834,7 +1834,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       ...stickDrawn({
         riding, touch: win.touch, mode: String(core.store.setting(STICK_MODE)),
         middle: stick.middle(), finger: stick.finger(), rest: stickRest(core.window(), core.layout()), reachPx: stick.reach(), pxPerPt,
-      }),
+      }, win),
       // The ring and the knob under the aim thumb, in the stick's look and size, drawn over it (src/app/stick-look.ts `aimDrawn`).
       ...aimDrawn({ riding, middle: aimRingAt, finger: thumbs.aimFinger(), reachPx: stick.reach(), pxPerPt }, win),
     ];
