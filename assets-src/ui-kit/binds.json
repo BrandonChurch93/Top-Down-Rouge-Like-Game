@@ -803,6 +803,26 @@
       "take": "original/takes/tool_icons_sheet_t1.png",
       "status": "not approved",
       "why": "The icon of Skip on its round tool button. ONE FLAT INK (PICK, taken by the lead, kt116 (6): \"One flat ink an icon, tinted by the page: your pick, taken\"): the take's own shape in the one dark ink of the kit's icons (src/data/ui/styles.json, icon_colors), on the one square canvas of the four so that one box lays all four at the sizes they were painted to each other. A row of its own beside the kit's icon of today, which stays. Its light copy, the same picture inked by the page, is bound in the rev that takes this row off NOT_DRAWN_YET. A WORKING PICTURE, NOT APPROVED: Brandon has not seen it, and nothing of it is called finished before he has and the look sample of its round stands (KIT 192; the keeper's row O3525; the lead's kt116 of Dec 12, 2026, 11:25 PM MT, (2): \"after the red test you cut the pieces into the kit as WORKING pictures, one head, one finished piece\"). Cut by code alone (tool_round/make.py; its record cut.json holds the size, the sha256, the take's cell and the scale) from the picture tool's untouched take, which tool_round/sheet.json names with its model; made smaller once and never enlarged, to the side of a tool's circle in the largest window the game is shown or recorded in, so the page draws it smaller than its px in every window. No carried layout names it and no code lays it yet: Level up waits for it (pipeline/art/ui_kit.mjs LAID_BY_CODE) and it is let go at a land's load until the layout of the round tools lays it (NOT_DRAWN_YET), so no ride holds its px; the kept bytes of its file stand in the ledger's peak, as those of every picture of the menus do. It is swapped in by name on the box the layout names and moves no box (the lead's sa145 (3))."
+    },
+    "icon.tool.reroll.light": {
+      "copy_of": "icon.tool.reroll",
+      "ink_of": "icon.hold.light",
+      "why": "Level up: draw the round reroll mark on a dark button in the light ink of icon.hold.light. Share the working picture of icon.tool.reroll; no new cut or take (KIT 192)."
+    },
+    "icon.tool.hold.light": {
+      "copy_of": "icon.tool.hold",
+      "ink_of": "icon.hold.light",
+      "why": "Level up: draw the round hold mark on a dark button in the light ink of icon.hold.light. Share the working picture of icon.tool.hold; no new cut or take (KIT 192)."
+    },
+    "icon.tool.banish.light": {
+      "copy_of": "icon.tool.banish",
+      "ink_of": "icon.hold.light",
+      "why": "Level up: draw the round banish mark on a dark button in the light ink of icon.hold.light. Share the working picture of icon.tool.banish; no new cut or take (KIT 192)."
+    },
+    "icon.tool.skip.light": {
+      "copy_of": "icon.tool.skip",
+      "ink_of": "icon.hold.light",
+      "why": "Level up: draw the round skip mark on a dark button in the light ink of icon.hold.light. Share the working picture of icon.tool.skip; no new cut or take (KIT 192)."
     }
   }
 }
