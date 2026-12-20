@@ -1,12 +1,14 @@
 // 037:4,8; 038:3; 059. Test face CONTENT. A part that needs room is not a
 // layout: compose only the existing name, picture and effect hosts in isolation.
-// No assertion about fit, painting, runtime selection or detail on demand here.
+// Check unmet text demand, not painting, runtime selection or detail layout.
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { itemCard, place, withFallbacks } from '../../src/sim/cards/hand';
 import { REVEAL_SCHEDULE, RELIC_IDS, WEAPON_IDS } from '../../src/sim/cards/pool';
 import { cardTold } from '../../src/sim/cards/told';
 import type { HandCard, State } from '../../src/sim/contract/types';
+import { bindGeneratedFace, captureHandFaces } from '../../src/ui/binders/g2/hand-face';
+import { widths } from '../../src/ui/own-words';
 import { bindGeneratedLesson } from '../../src/ui/binders/g2/hand-lesson';
 import { handCards, handParts } from '../../src/ui/binders/hand-parts';
 import { bodyLines, partnerItems, relicTags } from '../../src/ui/card-lines';
@@ -57,25 +59,6 @@ const sword = 'greatsword';
 const loan = REVEAL_SCHEDULE[0]!.weapon;
 const rankUp = () => deal(build([sword, 2], [whet, 1]), [whet, sword, 'frost_horn']);
 const ready = () => deal(build([sword, 5]), [whet, 'knight_lance', 'frost_horn'], 0);
-
-// BEGIN private RED seam: observe what G4 actually hands the composer.
-// No product substitute. Replace this block with the two imports for GREEN.
-function captureHandFaces(state: State) { return structuredClone(hand(state).cards); }
-function bindGeneratedFace(elements: LayoutElement[], _file: LayoutFile, _state: State, _ui: RunUiFacts, _before?: HandCard[]) {
-  return handCards(elements).map(row => {
-    const kids = row.children!;
-    const by = (end: string) => kids.find(k => k.name.endsWith(' ' + end))!;
-    return {
-      row, kind: by('kind word'), art: by('art'), title: by('name'), effect: by('line'),
-      pips: by('rank')?.children ?? [], tags: kids.filter(k => k.name.startsWith('badge ')),
-      partners: kids.filter(k => / evo \d+$/.test(k.name)),
-      evo: kids.find(k => k.text_key === 'run.card.partner_evo') ?? null,
-      mount: by('mount name') ? { name: by('mount name'), benefit: by('mount benefit'),
-        stage: Number(by('mount stage')?.vars?.stage), gains: by('mount gains') } : null,
-    };
-  });
-}
-// END private RED seam.
 
 type Before = ReturnType<typeof captureHandFaces>;
 function read(s: State, file = standard, ui: RunUiFacts = freshRunUi(), before?: Before) {
@@ -219,6 +202,7 @@ it('keeps pre-pick facts after the build changes and switches at the exact swap 
   const previous = structuredClone(hand(s).cards);
   const expected = expectedMount(s, previous[1]);
   const prior = captureHandFaces(s);
+  expect(Object.isFrozen(prior[1].mount?.benefit.vars)).toBe(true);
   place(s, sword);
   expect(cardTold(s, previous[1]).mount).toBeNull();
   deal(s, ['frost_horn', whet, sword]);
@@ -230,8 +214,58 @@ it('keeps pre-pick facts after the build changes and switches at the exact swap 
         field: 1, ring: null, xpPulse: null, sparks: null, rays: null, roll: 1,
         tools: 1, flight: null, slotLit: false, swap },
     } };
+    if (swap === null) {
+      expect(bindGeneratedFace(structuredClone(standard.elements), standard, s, ui)).toEqual([]);
+      expect(bindGeneratedFace(structuredClone(standard.elements), standard, s, ui, captureHandFaces(s))).toEqual([]);
+    }
     const f = read(s, standard, ui, prior)[1];
     return [picture(f.art), mount(f)];
   });
   expect(actual, 'before and after').toEqual([[sword, expected], [sword, expected], [whet, null], [whet, null]]);
+});
+
+it('reports unmet face room separately from complete inspect and partner facts', async () => {
+  await widths();
+  const variants = files.filter(f => f.n.startsWith('hand_standard_sideways_phone'));
+  expect(variants).toHaveLength(3);
+  for (const { file } of variants) {
+    const s = rankUp();
+    const [relic, weapon] = read(s, file);
+    expect(relic.facts.partners).toEqual([sword, 'spiked_flail']);
+    expect(relic.partner?.text_key).toBe('run.card.partner_evolves_two');
+    expect(relic.facts.body).toEqual(bodyLines('relic', whet, 2, s.meta.level.land));
+    expect(weapon.facts.rankWord?.vars).toEqual({ from: 2, to: 3 });
+    expect(weapon.facts.element?.key).toMatch(/^card\.element\./);
+    expect(weapon.mount?.stageWord).toMatchObject({ text_key: 'card.mutation.stage', vars: { n: 2 } });
+    expect(weapon.mount?.gains.box).toBeUndefined();
+    expect(weapon.demand.status).toBe('overflow');
+    expect(weapon.demand.deficit).toBeGreaterThan(0);
+    expect(weapon.demand.required).toBeCloseTo(weapon.demand.original!.height +
+      weapon.demand.gains!.height + weapon.demand.benefit!.height);
+    expect(weapon.demand.deficit).toBeCloseTo(weapon.demand.required! - weapon.demand.available);
+    expect(weapon.effect.size).toBe(13);
+    expect(weapon.effect.box).not.toBe(weapon.row.children!.find(k => k.name.endsWith(' line'))!.box);
+    const originals: number[] = [], withMount: number[] = [];
+    for (const id of [...WEAPON_IDS, ...RELIC_IDS]) {
+      const [first] = read(deal(build(), [id]), file);
+      originals.push(first.demand.original!.height);
+      if (first.mount) withMount.push(first.demand.deficit!);
+    }
+    for (const id of WEAPON_IDS) {
+      const [third] = read(deal(build([id, 2]), [id]), file);
+      expect(third.mount?.stage).toBe(2);
+      withMount.push(third.demand.deficit!);
+    }
+    expect(originals).toHaveLength(30);
+    expect(withMount).toHaveLength(36);
+    expect(withMount.every(n => n > 0)).toBe(true);
+    const index = [1, 1.25, 1.5].indexOf(file.text_scale);
+    expect(originals.filter(n => n > weapon.demand.available)).toHaveLength([3, 18, 23][index]);
+    expect(Math.max(...originals)).toBe([44.9, 56.1, 89.7][index]);
+    // The keyed gain and benefit are separate blocks; rounding each up to
+    // the generator's grain costs at most one extra tenth over shared rounding.
+    const least = [65.6, 97.8, 139.7][index];
+    expect(Math.max(...withMount)).toBeGreaterThanOrEqual(least);
+    expect(Math.max(...withMount)).toBeLessThanOrEqual((least * 10 + 1) / 10);
+  }
 });
