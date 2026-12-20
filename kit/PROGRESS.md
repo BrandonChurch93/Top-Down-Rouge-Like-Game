@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 19, 2026, 11:26 PM MT checkpoint, status 477 on Astra. Phase 2. MEASURED all eight PC and upright phone runs cleared Level 1. With the tablet and sideways runs that makes 16 of 16, all 1857 replay checks matched. Not a whole gate. No change on main or public play. STATED 36 percent, Jan 13, 2027. No decision.
+
 - Dec 19, 2026, 11:05 PM MT checkpoint, status 476 on Astra. Phase 2. MEASURED all eight tablet and sideways phone runs cleared Level 1. The two tablet returns previously blocked at Level Select worked. All 937 replay checks matched. Separate Level Up merge passed 46 focused checks. No change on main or public play. STATED estimate 36 percent, Jan 13, 2027. No decision.
 
 - Dec 19, 2026, 10:34 PM MT checkpoint, status 475 on Astra. Phase 2. MEASURED all four touch layouts cleared the first level. Returning by keyboard or controller exposed a test driver fault. The fix passed its focused checks. The title now fits below the seal in the tablet stills. No main or host move. STATED estimate 36 percent, Jan 13, 2027. No decision.
@@ -1399,9 +1401,16 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 586 - The Ring at 09m00 - 1024x768.jpg. 340406 B SHA256 fd6dd338e0fbc37ab08441d1c3f9f1bf0efa590b3d76a93be617c291a2bd6b75.
 - Dusk Knight - Screenshot 587 - Victory at 11m46 - 1024x768.jpg. 222608 B SHA256 ae61d89bfb9ba6a1bd38d343e124803fad5282b685f331be3dad7cf444d1e365. C475 keyboard return on a simulated tablet, half-size stills, unapproved working art. Attached as files. Game address instead of preview video.
 
-Next screenshot number: 588.
+- Dusk Knight - Screenshot 588 - Treasure at 05m01 - 960x540.jpg. 77583 B SHA256 d11a0b195f7502b82e0c0ba668106c187d466604361ce5adc9176b27088dce95.
+- Dusk Knight - Screenshot 589 - What Crimson Oath Changes - 960x540.jpg. 103093 B SHA256 2f281a284d96fe1cf38c1a341daad647f0be90001fff5e20b3e7da85eb5302ed.
+- Dusk Knight - Screenshot 590 - Greatsword and Whetstone - 960x540.jpg. 108405 B SHA256 ea7ac29c7908c41e60552c7b1401a0ab604607885ac8f6bb29de0c82f80b7544.
+- Dusk Knight - Screenshot 591 - Siege-Breaker Ogre Warning at 10m00 - 960x540.jpg. 192498 B SHA256 c8c6afa532fbb8b03b17e79e500ee7f0a10f46ea8a2cbd8cec5383dd4f6ecb2f. C475 keyboard return on simulated PC, half-size stills, unapproved working art. Attached as files. Play address instead of video.
+
+Next screenshot number: 592.
 
 ## Clock
+
+Dec 19, 2026, status 477. MEASURED 476 marked 11:07:57 PM MT. Tick 11:25:42 PM MT, Phase 2 build 279.67 h. Quality not started, game 0 h used/18 left; film 0/18. Score and lowest UNKNOWN. No new reference, approval, override, planner pick, music, film render or ElevenLabs. Play review 1 nonblocking.
 
 Dec 19, 2026, status 476. MEASURED 475 marked 10:38:58 PM MT. Tick 11:02:50 PM MT, Phase 2 build 279.29 h. Quality not started, game 0 h used/18 left; film 0/18. Score and lowest UNKNOWN. No new reference, approval, override, planner pick, music, film render or ElevenLabs. Play review 1 nonblocking.
 
@@ -1813,6 +1822,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 19, 2026, status 477. Accept the individual recorded clears on C475. Do not stitch four partial reports into a green exit, infer hardware speed from a software renderer or count a repeated proof twice. Keep the Level Up buttons and kit on trial/hand-475 apart from the release of aim.
 
 - Dec 19, 2026, status 476. Keep the corrected test driver on the aim candidate C475; do not merge the later Level Up work into that release. Recheck the private joined buttons on their own layout and kit tests before the in-game comparison. A partial success is no substitute for a whole gate.
 
@@ -2862,6 +2873,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 19, 2026, status 477. Aim still private. Finish release tests and assess first-second drawing and automatic pauses. Check the hand in play at 100/125/150, especially sideways, tool values, gaps, descriptions before a mount mutation and actual picture memory before HUD. Two-line Skip clearance C24 remains marked. Check lance on Greatsword plinth. 065:7 still open until played: the knight looks toward aim, left or right only.
 
 Dec 19, 2026, status 476. Land aim only after release checks. PC and upright phone runs, whole-suite accounting and first-second frame review remain open. C24 two-line Skip clearance is still marked, not an ordinary pass. 065:7 remains open until played: the knight looks toward aim, left or right only. Measure hand text at 100/125/150 especially sideways, values, gaps, mount descriptions and actual played picture memory before HUD. No hardware or art approval.
 
@@ -4859,6 +4872,11 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 19, 2026, status 477. MEASURED C475, seed 0 PC 757374 ms: keyboard return/first, touch and controller return 115/110/121/118 matched, 110 choices. Upright phone 963895 ms: keyboard return, touch return/first and controller return 113/115/117/111 matched, 106 choices. New 920 matches, 216 choices. Read original reports and stdout again; no play repeated.
+All four simulated windows: 12 returning pairs and four first runs, 680269 steps, 1857 matches, 444 answers, no missing answer, 368 distinct still paths. Evidence digest a6f8ac7ed6eafb02a6c0bb81b084fbe210100f5cf7f95fa70ca073920d0a3f20. Each subset reports three pairs of twelve, exit 1 with nine missing by selection. Not a test of using two thumbs at once.
+Separate 20 s software drawing samples: PC keyboard 77 frames with 2 stalls over 500 ms, no pause. Upright touch 50 frames, 16 such stalls, 4 pauses and 3 resumes, ended paused. Neither first second judged. These are not the victory routes. No claim for physical devices.
+Private J: hand 45 and kit 82 roots audited separately. STATED Lime stopped before D1 at 5887 MiB below entry, zero tests. Pine stopped on archive directory spelling; offline check and P then closed, no test. Need the omitted makers, approved hand and ICONS for exceptional kit rows. The earlier 46 focused results stand alone.
+
 Dec 19, 2026, status 476. MEASURED plain production C475 on simulated tablet, 959975 ms, 4 seed 0 clears: returning keyboard 118 replay checkpoints, touch 119, first touch 115, returning controller 116. All matched, 109 choices answered, no lost answer. Three pairs passed of twelve, nine absent by selection, stock phase exit 1. First and returning are separate routes, not separate devices. Phase output SHA256 3f53d8acdbb706649b5fc3959446e8ff2e860456875920efba1d518070f86111.
 Simulated sideways phone 952405 ms: all four seed 0 routes clear, 116/115/120/118 checkpoints matched, 119 answers. Same subset limit: not a gate pass. Phase SHA256 46d208b9d66c10497223f360b00e4d56b2ebb74b8d02633bebf8d4d4f6974018. Pikes extra check rejected its own TSV formatting; independent passive custody verified 44/44 retained D2 entries without another test.
 Verified independent private main to C475 fast-forward rehearsal paths becf612be76a687f08ee220a77aa2c0865f8dfd0cd256d608de9d197db0bc029: 67 added, 142 changed. Cross-checked all 209 old and new Git identities. The full suite plan has 365 non-overlapping rows over 4253 files including the dedicated title row. Pre-fetch pins for four rows stopped on older counts; recalculated at C475, new independent jobs. These four reported 61 ordinary checks across seven files; no whole-suite claim. Earlier stops stay recorded.
@@ -5445,6 +5463,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 19, 2026, status 477. MEASURED 42 active Astra helpers at 11:26:34 PM MT including Cantle on the title. C475 checks issued cm8501-8628 and 8706-8715 in stages, 8712-15 replaced by 8432-35. Standard term 85 min, setup 240/480 s then sealed per-row limits including drains. No aggregate claim. Private J audits Lime and Pine 80 min. Olive notes only.
+
 Dec 19, 2026, status 476. MEASURED 31 active Astra helpers at 11:04:30 PM MT: Hazel wide, Oak upright, Maple sideways, Cantle title, Stone kit, Pine hand, tail and 24 other checks including Pikes custody. Private C475 roster cm8501-8526 and 8706-8715 issued in stages (last four replaced by 8432-8435). Kit and hand cm8437/38 80 min; standard checks 85 min, AC 240/480 s and per-row D timers as sealed. All work parallel and independent. Olive handles only notes.
 
 Dec 19, 2026, status 475. MEASURED 10:34:20 PM MT seven Astra helpers: Willow, Beech, Locust and Cherry on the four browser layouts at C475; Hemlock on types, Pine on kit, Linden on the join. Below ten: one independent machine for each window or distinct check; the earlier runs are back. Olive handles notes only. No checks waived.
@@ -5743,6 +5763,8 @@ none
 none
 
 ## Push log
+
+- Dec 19, 2026, status 477. MEASURED 2866 remote heads at 11:26 PM MT. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba. Public play d323d3f2 unchanged. Notes parent 31d716da126f44f772d0a2449692c51896c5572b. Verified agent/capture-land-seal-475 40919ba5005996b1f85b0218f126c685e028b74e 74 ahead, trial/hand-475 8f0482e49d9cec2d9df6d57e6deefe0958c857e1 separate. No rebase or force.
 
 - Dec 19, 2026, status 476. MEASURED 2866 remote heads at 11:01 PM MT. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba. Public play d323d3f2 unchanged. Notes parent c796f69056046214c7ebe37a2bc7d89af41f6496. Verified agent/capture-land-seal-475 40919ba5005996b1f85b0218f126c685e028b74e is 74 commits ahead. New trial/hand-475 8f0482e49d9cec2d9df6d57e6deefe0958c857e1 tree dc04829b65bf6e34eaa7daecf5c1e4663c2d738c, parents 6776a6a2954e61ebe24debd20a868dd900d1d74b then b4b698c5478fcc2c45bbe5278eb5ee054f095646. No rebase or force.
 
@@ -6096,6 +6118,9 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 19, 2026, status 477. LOOKED AT 588 to 591, same PC keyboard return on private C475. At 05:01 the chest offers Skip and says the reward is the same. At 07:16 Crimson Oath says Greatsword rank 5 is used, Whetstone stays, every third cut is a full circle. Not Now keeps the choice for a later chest. The two items show by name on the next frame.
+- At 10:00 the Siege-Breaker Ogre name fits one line over BOSS. Level 21, 110/110 health, 568 gold and 2635 kills. No claim on other sizes or approval.
 
 - Dec 19, 2026, status 476. LOOKED AT 584 to 587, same returning keyboard ride, simulated tablet. Seal 1 has the gold focus frame and the panel shows two bosses and +200. Confirm opened Loadout with Destrier and Greatsword equipped, Ride Out in focus. The plinth still shows a lance; check whether intentional before changing.
 - At 09:00 the ring has an upper-right opening, health 110/110, 2359 kills. Victory at 11:46 shows 2859 kills, Level 23 and +1038 gold: 613 collected, 75 survival, 150 clear, 200 first clear. No credit for real-device or two-thumb play from these keyboard pictures.
