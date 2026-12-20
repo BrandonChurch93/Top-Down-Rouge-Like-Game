@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 19, 2026, 7:30 PM MT checkpoint, status 470 on Astra. Phase 2. MEASURED private E: the steering knob stays fully on the upright screen at either edge with full speed and stops on lift. Desktop Level Up still uses the old Skip. Earlier paired K runs checked. No decision or release. Estimate 36 percent, Jan 13, 2027.
+
 - Dec 19, 2026, 6:32 PM MT checkpoint, status 469 on Astra. Phase 2. MEASURED private K: lifting both thumbs on Level Up chose nothing. A fresh tap equipped the lance. Mouse Off survived a page reopen. Paired aim runs in progress. No release or decision needed. Estimate 36 percent, Jan 13, 2027.
 
 - Dec 19, 2026, 6:02 PM MT checkpoint, status 468 on Astra. Phase 2, not a release. MEASURED on private J: ride right and aim up-left; lift just steering and swing down-left at rest. Mouse redirected the next swing with no click. On K all 4251 test files accounted for; not all passing. About 36 percent, Jan 13, 2027 estimated. No decision needed.
@@ -1354,9 +1356,15 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 562 - Next Swing Left After the Lance Pick - 852x393.jpg. 89384 B SHA256 fdfad759ab139154283a1b40d25f9f59e9672175aab19a49c6b97baa2be54ec7.
 - Dusk Knight - Screenshot 563 - Swing Right With Mouse Control Off - 1024x576.jpg. 134516 B SHA256 693d30202894e1bc5fb7827cc9197578647af7c31374bf9e1f3f367d231f40c1. Private K LA1.1, simulated touch and PC. Inspected and attached unchanged. No physical-device or hit claim. Play address instead of video.
 
-Next screenshot number: 564.
+- Dusk Knight - Screenshot 564 - Full Steering at the Left Edge - 393x852.jpg. 85737 B SHA256 91c5d316875dd8df452c48ddbb906c23e21929f94b81f7d03722907ebda59b26.
+- Dusk Knight - Screenshot 565 - Full Steering at the Right Edge - 393x852.jpg. 85867 B SHA256 843e795bb6cddc94549ecf6ca175c57fca668f6af14a94318f4e6972b9f85240.
+- Dusk Knight - Screenshot 566 - First Level Up After Resume - 1920x1080.jpg. 338072 B SHA256 665534e1df936e846e5f635146eb2efd5158228e43a2256f8d713d66e9e459e5. Private E LA1.1; simulated single touches and desktop, not hardware. Attached unchanged. Play address instead of video.
+
+Next screenshot number: 567.
 
 ## Clock
+
+Dec 19, 2026, status 470. MEASURED 469 marked 6:41:35 PM MT. Tick 7:29 PM MT Phase 2 build 276.03 h. Quality not started. Game 0 used/18 h left; film 0 used/18 h left. Score and lowest UNKNOWN. No new approval, override, reference, music, film render or ElevenLabs. Play review 1 nonblocking.
 
 Dec 19, 2026, status 469. MEASURED 468 marked 6:07:43 PM MT. Tick 6:31:27 PM MT Phase 2 build 275.07 h. Quality not started. Game 0 used/18 h left, film 0 used/18 h left. Score and lowest UNKNOWN. No new approval, override, music, film render or ElevenLabs. Play review 1 nonblocking.
 
@@ -1754,6 +1762,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 19, 2026, status 470. Keep O3400, not the old O1874 test for a thumb anchored before Level Up. No steering during the choice. If held, steer from the kept anchor on return. Only a finger first landed under the hand starts anew (O1929). Change the two browser checks, not inputs, app or timing. touch.ts:109-112,161-171; stick-anew-check.mjs:25-44.
 
 - Dec 19, 2026, status 469. MEASURED upright phone 393x852 steering disc: x22.6 radius 28.96, 6.36 CSS px cut off at the left. Test first. Fit only the moving knob along its ray as with aim. Keep steering, stick base, reach, size and all inputs. No separate clamps. Two-sided picture turns toward aim provisionally, 065 rule 7.
 
@@ -2789,6 +2799,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 19, 2026, status 470. Before main, 052 still requires a settled candidate, complete quarter runs, replay comparison and production checks on it. Verify revised devices and stick together. No hardware proof. C24: the 1 and 4 clear rows vs minimum 2 each are a static result, not measured from this live still. Rule 037:5 round tools and XP badge, 038 margins, 057 sideways layout before HUD. Fit first. No hand edit or reward change.
 
 Dec 19, 2026, status 469. Hold main for 052. Account for the named failures, skips and todo, review paired results and finish integration checks. Measure C24 on the live standard computer hand at Text 100 before changing anything. Old two-line Skip has 1 row above, 4 below against 2 each. Do not change generated layouts. Hardware feel UNKNOWN.
 
@@ -4772,6 +4784,11 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 19, 2026, status 470. MEASURED 27 earlier K reports, 80 bot rides, 40 pairs, seed 0 counted once, C3 excluded. Raw lines SHA256 95995f1dd7a15a7fea955bab187d0a4a996c17ac2baf6a6c026fccc8bb51cc8e. No upgrades: 19 of 20 clears each, 18 common. All upgrades: 20 of 20 each. Median paired forward damage share changes +5.8 and +10.7 points. First card 5.41 and 2.31 s earlier. Not player difficulty; no tuning. STATED 1b post-run home check stopped; preserved.
+MEASURED K exceptions: 430 named, 89 marked failures, 333 skips, 8 todo. Eight reads matched all, 413 to one declaration, 17 to more than one. Owner recorded for each; conditions to lift 165 UNKNOWN. Map 132703cd2996503061e2fc6f172e530cea99614c00e7a28d364d82a1ef9f11c5. Not a pass.
+STATED E Hazel plan values and TS 7.0.2 passed. Harbor cm7617: devices 10 pass, one fail (line 662), stick draft 10 pass. Returned row matches 1bd8effb7616fd2709d7651f604e875d9785f9edb0ec48f51c822f01424ae72b. HUD 5 right; hand 6 zero unchanged on moves; return at 4064 count 7 right not 6, slide 8 left, lift 9 zero. Only 3640 of 3649 bodies checked; nine unfinished or unavailable across navigation, guard quiet check failed. No clean suite claim.
+MEASURED Spruce combined +68 -28 page-check.mjs only over E, blob 718f89709f1ce556ac36711b370d913c9ed1900b, tree f630584f3c91c4f1703ef979d881c370706178c4. No integration until independent check. Hand-layout draft 5ae1ed2f6bca3836ec3eb8ecc79bc128be10ce99 not run. Falcon and Dove TS preflights below 6800 MiB. Mist template reader and Gull preflight stopped. Layout-only projection 176 files 5886219 B verified.
+
 Dec 19, 2026, status 469. MEASURED Pine 36922 and Ford 70501 replace two stopped checks for comparison only: 8 rides, 233406 steps, 661 checkpoints match. Total 23 unique, 709927 steps, 2131 checkpoints equal twice and at 30/60/120. Digest 9cd1d7a15cb991bf2a0c47e0749fadf9f8885cc52d339281df38f5ff9548444f. No aim in those rides.
 MEASURED Hawthorn plain K production inventory 11055b233a1fc2ff596abff67fc1133f7a217e20622558726332245e6bec0ad1: 1130 files 190025423 B, 664 JS, 465 static match Git incl 6 replays, first 10745154 B. STATED zero loadable outside URLs. Vite, not full npm build. Juniper and Fir monitoring stops stand. STATED Rye 99/99 equal and 501 pipeline tests passed, command 41595. Not added to 4251 test files.
 STATED Rowan overlay typecheck exit 0. Spruce 19 controls, 40562 first aim-OFF none-expected seed 0 counted once, 99370 different policy excluded. D1 from 6:29 PM MT: 79 more simulations, 1300/2600 s incl guards. Goal 40 matched pairs across 20 seeds and two starts, not a player score. No result claimed.
@@ -5328,6 +5345,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 19, 2026, status 470. MEASURED 7:30:34 PM MT five Astra helpers: Elm cm7632 PREP to 7:52, Hazel cm7634 overlay to 8:09, Shore cm7635 seal to 8:51, Rill cm7636 courier only to 8:03, Den cm7637 fit inputs to 8:25. Other readers and runs returned. Sequential control checks, isolated fit and one compiler; no duplicate edits. Pearl cm7562 notes only to 8:25.
+
 Dec 19, 2026, status 469. MEASURED 6:32 PM MT nine Astra helpers: eight disjoint runs and one steering builder. Spruce and Sycamore 1a/b through 7:45, Beech and Birch 2a/b, Cedar and Cherry 3a/b, Dogwood and Dove 4a/b through 7:36 PM MT. Maple local only through 7:55. Alder, Ash, Oak, Rowan, Fir, Hawthorn, Juniper, Rye and both browser groups returned. K browsers Edge, Still, One, Both, Tablet, Cursor, PCSave and PadSave on separate assignments. No blanket pass. Pearl notes only to 6:44. Wake active.
 
 Dec 19, 2026, status 468. MEASURED 6:02:44 PM MT two Astra helpers, Pine cm7225 and Juniper cm7288/7295. Only one outstanding replay part and one plain build active; test quarters returned. Trail six through 6:46:40 PM MT incl Ford cm7226 now idle. Juniper through 7:24, Pearl notes cm7209 through 6:44. Ash and Elm verifier returned, Willow layout held for space, Cedar repeat cm7256 counted once. Elm Point, Cross, Tall, Wide, Tablet, Choice cm7264-69/7276-87 through 7:17, all returned. Rowan cm7275 done. Wake active.
@@ -5612,6 +5631,8 @@ none
 none
 
 ## Push log
+
+- Dec 19, 2026, status 470. MEASURED 2860 heads aligned at 7:30 PM MT. Notes parent c3ee9197eb20bdd2046176111da08b223c9d58de. E agent/app-steering-rim-469 1b3ec88864551880d8f25a51920cbb409ed877c3 after red 7d10a8dd on K f92e29629b5c10529daae1458a109bfd614402ab. Same sim and data. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba, play d323d3f2 unchanged.
 
 - Dec 19, 2026, status 469. MEASURED 2859 heads aligned at 6:32 PM MT. Notes parent a9b809f1f40d441274d4fc50af82d97d1fefebdf. K f92e29629b5c10529daae1458a109bfd614402ab 69 commits/206 files over main f1b70b1c713c8b25432fe4e029ab7d51108be3ba. Play d323d3f2 unchanged.
 
@@ -5951,6 +5972,9 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 19, 2026, status 470. MEASURED private E LA1.1 at 393x852. Full horizontal steering both ways at 1000, speed 4, then 0 on lift. Knob radius 28.96 CSS px, centres 28.96 and 364.04, formerly clipped 6.36. Separate desktop 1920x1080 first earned hand after Resume at tick 425. Gates 485 and 499 past 468; enabled rectangular Skip with +1 XP.
+- Next: prove held-thumb regression and page loads independently. Verify layout and the four tool targets before changing the hand. Keep trial, main and delivered copy distinct.
 
 - Dec 19, 2026, status 469. MEASURED private K LA1.1. Both pointers lifted on the hand at 803, new pointer for the lance. Stopped by 807, rightward sword already in progress. Lance live left at 812; next new sword live left at 869. PC mouse Off saved across page reopen in the same context: D down, cursor left, rightward cuts at 340, 358, 405.
 - Next: reconcile the matched pairs without pooling prior samples. Inspect the steering fix and prove the live Skip gap. Keep main and the play copy separate from trial evidence.
