@@ -81,7 +81,7 @@ import type { SaveStands } from '../ui/binders/g2/save-forms';
 import type { RoadScreen, Where } from './roads';
 import type { ReviewDoor } from './review-door';
 import { momentData, partsData, restData, stageData } from './hand-moment/data';
-import { asked as handAsked, shown as handShownOf, start as handStart, turned as handTurned } from './hand-moment/index';
+import { asked as handAsked, atRest as handAtRest, shown as handShownOf, start as handStart, turned as handTurned } from './hand-moment/index';
 import type { Player as HandPlayer } from './hand-moment/index';
 import { partsOf } from './hand-moment/parts';
 import { oneOpenAt } from './hand-open';
@@ -1493,7 +1493,7 @@ export function createCore(options: CoreOptions): Core {
     ours = false;
     last = { start: structuredClone(start), capRow };
     ui = runUi();
-    handPlayer = handStart();
+    handPlayer = moments && taken?.state.run.overlay?.kind === 'hand' ? handAtRest(seenOf(taken.state, sameCard)) : handStart();
     resting = null;
     ruleStood = false;
     lessonBefore = lessonShown(sim.state);
