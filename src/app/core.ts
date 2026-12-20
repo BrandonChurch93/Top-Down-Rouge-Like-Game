@@ -84,6 +84,7 @@ import { asked as handAsked, shown as handShownOf, start as handStart, turned as
 import type { Player as HandPlayer } from './hand-moment/index';
 import { partsOf } from './hand-moment/parts';
 import { oneOpenAt } from './hand-open';
+import type { Tap, TapWatch } from './inputs/tap';
 import { laysNew } from '../ui/binders/hand-parts';
 import { seenOf } from './hand-moment/seen';
 import { stageOf } from './hand-moment/stage';
@@ -463,7 +464,7 @@ export interface Core {
    * press is HELD BACK, nothing is chosen at the landing, and the rest is counted in the steps of the page's
    * loop; from the step it is whole `RunFacts.handDetail` says what the finger rests on. False for every other
    * control and while the hand's gate is shut: the press acts as it always did. A finger that leaves its landing
-   * is told by `handLift` too, and what it says is then dropped.
+   * keeps reading until lift but cannot tap (`handCancel`).
    */
   handRest(control: { id: string; name: string }): boolean;
   /**
@@ -479,12 +480,14 @@ export interface Core {
   /**
    * The finger of `handRest` lifted. `tap`: it lifted before the rest was whole, and the press is the caller's
    * to act now. `read`: the detail stood; nothing is chosen. `none`: no finger rested (the hand closed under it).
-   * The detail is gone in every case.
+   * A dim tool tap may leave its reason. Only a short live tap calls `acceptTap`, before either tap effect.
    * `seconds`: the time the finger rested by the page's clock, where the page knows it: a finger lifted at or
    * after `level_up_long_press_s` says `read`, whether or not a picture came to show the sheet ("A long press
    * never chooses").
    */
-  handLift(seconds?: number): 'tap' | 'read' | 'none';
+  handLift(seconds?: number, acceptTap?: () => boolean): 'tap' | 'read' | 'none';
+  /** Withdraw the contact without opening a tool reason or marking the next act as a finger's tap. */
+  handCancel(): void;
   /**
    * WHAT HAS THE FOCUS ON THE OPEN HAND (kit/addenda/037, rule 4: "the detail strip, wherever a card or a tool
    * has the focus of a mouse, keys or a controller, on every shape"): the page tells the control its mouse is
@@ -652,6 +655,28 @@ export interface Core {
   onRelaunch: (() => void) | null;
   /** Called with the account's export code where a banner's Export code is pressed: the page hands it to the player. */
   onExport: ((code: string) => void) | null;
+}
+
+/** Finish only the held finger. A valid dim tool tap can open its reason but returns no action to dispatch. */
+export function releaseHand(core: Core, taps: TapWatch, held: { pointer: number; id: string; enabled: boolean } | null, pointer: number, up: boolean,
+  seconds: number | undefined, hitAt: (p: Pick<Tap, 'x' | 'y'>) => { id: string; enabled: boolean } | null,
+  end: Pick<Tap, 'x' | 'y'> | null): Tap | null {
+  if (held?.pointer !== pointer) return null;
+  const tap = taps.lift(pointer);
+  if (!up || end === null || tap === null || tap.id !== held.id) { core.handCancel(); return null; }
+  const how = core.handLift(seconds, () => {
+    const screen = core.screen();
+    if (tap.screen !== screen.id + '/' + screen.moment) return false;
+    if (!held.enabled && !held.id.startsWith(HAND_TOOL)) return false;
+    // Even a movement inside the dead zone can cross the edge (037 §10, 038 §5).
+    // Recheck the landing as well: a control can have moved under a stationary finger.
+    for (const point of [tap, end]) {
+      const hit = hitAt(point);
+      if (!hit || hit.id !== held.id || hit.enabled !== held.enabled) return false;
+    }
+    return core.pressed();
+  });
+  return how === 'tap' && held.enabled ? tap : null;
 }
 
 const at = (id: string, moment: string | null = id): ScreenNow => ({ id, moment });
@@ -3379,7 +3404,8 @@ export function createCore(options: CoreOptions): Core {
    * THE FINGER'S REST ON THE OPEN HAND (`Core.handRest`; kit/addenda/037, rule 4): what the finger landed on
    * and the page steps it has rested since. Null: no finger rests.
    */
-  let resting: { on: { card: number } | { tool: string }; steps: number; read: boolean; bare: boolean; word: string | null; again: boolean } | null = null;
+  let resting: { on: { card: number } | { tool: string }; steps: number; read: boolean; bare: boolean; word: string | null; again: boolean;
+    hand: number; op: number; mode: RunUiFacts['handMode'] } | null = null;
   /**
    * A TAP ON A DIMMED TOOL OPENS ITS REASON (the lead's pr248 (3) of Dec 13, 2026, 12:37 AM MT: "a tap on a
    * DIMMED tool opens its reason too, since a dimmed tool takes no other input (SCREENS-run.md l.1049, LR493: on
@@ -3601,7 +3627,7 @@ export function createCore(options: CoreOptions): Core {
       if (overlay === null || overlay.kind !== 'hand' || overlay.handNo !== tipped.hand) { tipped = null; if (resting === null) ui.handDetail = null; }
     }
     if (resting === null) return;
-    if (!open) { resting = null; ui.handDetail = null; return; }
+    if (!sameRest()) { handCancel(); return; }
     resting.steps += 1;
     if (resting.steps >= ticksOf(restData().longPressS)) rested();
   }
@@ -3613,8 +3639,10 @@ export function createCore(options: CoreOptions): Core {
   function handRest(control: { id: string; name: string }): boolean {
     // A finger that lands anew ends the rest of the one before it, and the reason a tap had opened (`tipped`).
     const was = tipped;
-    if (resting !== null || tipped !== null) { resting = null; tipped = null; ui.handDetail = null; }
-    if (!restable(sim === null ? null : sim.state)) return false;
+    handCancel();
+    if (tipped !== null) { tipped = null; ui.handDetail = null; }
+    const state = sim === null ? null : sim.state;
+    if (!restable(state) || state.run.overlay?.kind !== 'hand') return false;
     const on = handOn(control);
     if (on === null) return false;
     // THE WHOLE CHOICE BESIDE THE LIST (rows O2768 and O2804; src/ui/binders/hand-detail.ts `PANE`) is pressed as
@@ -3622,8 +3650,20 @@ export function createCore(options: CoreOptions): Core {
     // long press chooses nothing. PICK (addendum 037 rule 4 names "the sheet over the card"; the look's RULES.md
     // l.23 calls this one a pane, and it says the whole card already): no sheet is laid for a rest on it. To
     // undo: `bare` out, and the sheet is laid over the pane's row.
-    resting = { on, steps: 0, read: false, bare: control.name === PANE, word: 'tool' in on ? control.id.slice(HAND_TOOL.length) : null, again: was !== null && 'tool' in on && on.tool === was.tool };
+    resting = { on, steps: 0, read: false, bare: control.name === PANE, word: 'tool' in on ? control.id.slice(HAND_TOOL.length) : null, again: was !== null && 'tool' in on && on.tool === was.tool,
+      hand: state.run.overlay.handNo, op: state.run.overlay.op, mode: ui.handMode };
     return true;
+  }
+  function handCancel(): void {
+    tapped = false;
+    if (resting !== null) { resting = null; ui.handDetail = null; }
+  }
+  /** A redraw can replace the card without changing either the screen key or its position. */
+  function sameRest(): boolean {
+    const state = sim === null ? null : sim.state;
+    if (!resting || !restable(state)) return false;
+    const hand = state.run.overlay;
+    return hand?.kind === 'hand' && hand.handNo === resting.hand && hand.op === resting.op && ui.handMode === resting.mode;
   }
   /**
    * The rest by the page's clock (`Core.handRested`): whole at the setting's seconds, whatever the steps say.
@@ -3631,13 +3671,21 @@ export function createCore(options: CoreOptions): Core {
    * clock by more than the picture the finger landed in, since a picture steps at most its own time.
    */
   function handRested(seconds: number): void {
-    if (resting === null || !restable(sim === null ? null : sim.state)) return;
+    if (!sameRest()) return;
     if (seconds >= restData().longPressS) rested();
   }
-  function handLift(seconds?: number): 'tap' | 'read' | 'none' {
+  function handLift(seconds?: number, acceptTap?: () => boolean): 'tap' | 'read' | 'none' {
     if (resting === null) return 'none';
+    if (!sameRest()) { handCancel(); return 'none'; }
     if (seconds !== undefined) handRested(seconds);
     const read = resting.read;
+    // Check the live landing before committing either tap effect. Reads never spend a press.
+    if (!read && acceptTap) {
+      const contact = resting;
+      const accepted = acceptTap();
+      if (resting !== contact) return 'none';
+      if (!accepted || !sameRest()) { handCancel(); return 'none'; }
+    }
     // The lift of a tap on a card: the act that follows is the finger's (`tapped`).
     tapped = !read && 'card' in resting.on;
     const { on, word, again } = resting;
@@ -4210,6 +4258,7 @@ export function createCore(options: CoreOptions): Core {
     handRest,
     handRested,
     handLift,
+    handCancel,
     handFocus,
     restOn,
     restForms,
