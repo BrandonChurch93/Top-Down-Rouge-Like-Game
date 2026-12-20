@@ -446,10 +446,18 @@ interface Contact {
   page: Composed;
   frame: HandFrame | null;
 }
-const targets = (p: Composed) => JSON.stringify(p.controls.map(({ id, name, hit, drawn, enabled, unseen }) =>
-  [id, name, hit, drawn, enabled, unseen]));
+type Down = { previous: Composed; id: string };
+// Not a caller-supplied grant. The exact immutable contact can speak for
+// the current deal only during this rail's synchronous Portal measurement.
+const measuring = new WeakMap<Down, Frame>();
+export function balconyOwns(down: Down, ui: RunUiFacts) {
+  const f = measuring.get(down);
+  return !!f && f.ui === ui && f.current(f);
+}
+const targets = (p: Composed) => JSON.stringify(p.controls.map(({ id, name, hit, drawn, enabled, unseen, over }) =>
+  [id, name, hit, drawn, enabled, unseen, over.map(o => o.rect)]));
 const lessons = (file: LayoutFile) => JSON.stringify(platesOf(file.elements).map(p => p.plate.box));
-const deal = (f: Frame) => JSON.stringify([f.state?.run.overlay, f.state?.charges, f.state?.xp,
+const deal = (f: Frame) => JSON.stringify([f.state?.run.overlay, f.state?.build, f.state?.charges, f.state?.xp,
   f.ui.lessonsSeen, f.ui.lesson, f.bindings, f.layout, f.flashing]);
 function owners(f: Frame, lifts: LiftChoice) {
   const h = f.state?.run.overlay;
@@ -459,7 +467,7 @@ function owners(f: Frame, lifts: LiftChoice) {
 
 /** One instance per game. The seal is installed after kit acceptance. A
  * press must start on the very picture returned from a visible submit. */
-export function balconyRail() {
+export function balconyRail(finish?: (f: Frame, file: LayoutFile) => LayoutFile | null) {
   let epoch = {};
   let shown = new WeakMap<HandFrame, (code: string, id: string, page: Composed) => Landing | null>();
   let active: Landing | null = null;
@@ -479,19 +487,33 @@ export function balconyRail() {
     active = token;
     return token.id;
   }
-  function offer(f: Frame, input: Contact, options: ComposeOptions) {
+  function offer(f: Frame, input: Contact, options: ComposeOptions,
+    portal?: (down: Down | null) => LayoutFile | null) {
     const { lifts, pending, page, frame } = input;
     const held = active;
+    if (portal && (!finish || f.source?.text_scale !== textScales()[1] || !f.clear
+      || f.owner !== 'keys' || !f.current(f))) return clear();
     if (held ? !f.pressed || pending.length !== 1 || pending[0] !== held.code || !lifts.holds(held.code)
         || !frame || !previous.get(frame)?.(page) || held.targets !== targets(page) || held.deal !== deal(f)
         || owners(f, lifts).some((o, i) => !o || !held.owners[i]?.has(o))
       : f.pressed || pending.length) return clear();
     const turn = epoch;
+    const down = portal && held ? Object.freeze({ previous: page, id: held.id }) : null;
     let laid: LayoutFile;
-    try { laid = plan(f, held ?? undefined); }
-    catch (error) {
+    try {
+      // The reading may move; its owner is not the key's original target.
+      // Only a landing witnessed by this rail can separate those two.
+      if (down) measuring.set(down, f);
+      const next = portal ? portal(down) : plan(f, held ?? undefined);
+      if (!next) return clear();
+      const fitted = !portal && finish ? finish(f, next) : next;
+      if (!fitted) return clear();
+      laid = fitted;
+    } catch (error) {
       if (error === unavailable) return clear();
       throw error;
+    } finally {
+      if (down) measuring.delete(down);
     }
     const plates = lessons(laid);
     const expected = targets(compose(laid, f.layout, options));
@@ -510,6 +532,7 @@ export function balconyRail() {
       if (turn !== epoch || held !== active || geometry !== expected || !raw.current(source, picture)
         || (held && geometry !== held.targets)) return clear();
       const controls = picture.controls.slice(), items = picture.items.slice();
+      let submitted = false;
       const unchanged = (p: Composed) => p === picture && saved === JSON.stringify(p)
         && controls.every((c, i) => p.controls[i] === c) && items.every((item, i) => p.items[i] === item);
       const result: HandFrame = {
@@ -517,6 +540,7 @@ export function balconyRail() {
           && raw.current(file, p) && live(p, result) && unchanged(p),
         submit(p, surface) {
           shown.delete(result);
+          submitted = false;
           let before = false, rendered = false, after = false;
           raw.submit(p, {
             visible() {
@@ -531,6 +555,7 @@ export function balconyRail() {
             },
           });
           if (!before || !rendered || !after || !result.current(source, p)) { clear(); return; }
+          submitted = true;
           if (!held) shown.set(result, (code, id, presented) => {
             const row = controls.filter(c => c.id === id && c.enabled && !c.unseen);
             return row.length === 1 && id.startsWith('card:') && choice(code) === id
@@ -540,7 +565,7 @@ export function balconyRail() {
         },
       };
       shown = new WeakMap();
-      previous = new WeakMap([[result, unchanged]]);
+      previous = new WeakMap([[result, (p: Composed) => (!finish || submitted) && unchanged(p)]]);
       return result;
     };
   }

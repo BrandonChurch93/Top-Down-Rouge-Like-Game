@@ -13,7 +13,7 @@ import { unitsPerPt } from '../../window-rule';
 import { handRoom } from '../first-hand-lesson';
 import { handCards } from '../hand-parts';
 import { FIRST_CARD, platesOf } from '../teach_captions';
-import { handBalcony } from './hand-balcony';
+import { balconyRail, handBalcony } from './hand-balcony';
 import { captureHandFaces } from './hand-face';
 
 type Frame = Parameters<typeof handBalcony>[0];
@@ -71,7 +71,16 @@ function band(strip: El) {
  * is outstanding. Null is not a new geometry or a lesson receipt. */
 export function handTympanum(f: Frame): LayoutFile | null {
   const file = handBalcony(f);
-  if (!file || !f.first || !f.base || !f.state) return null;
+  return file && finish(f, file);
+}
+
+/** Finish an already validated Balcony rebind, including a held landing. */
+export function tympanumRail() {
+  return balconyRail(finish);
+}
+
+function finish(f: Frame, file: LayoutFile): LayoutFile | null {
+  if (!f.first || !f.base || !f.state) return null;
   const held = platesOf(structuredClone(f.first.elements));
   const borrowed = platesOf(file.elements);
   if (held.length !== 1 || borrowed.length !== 2) return null;

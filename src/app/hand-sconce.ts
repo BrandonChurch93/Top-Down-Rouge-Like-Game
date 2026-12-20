@@ -4,7 +4,9 @@ import type { State } from '../sim/contract/types';
 import { handRoomPct } from '../ui/binders/first-hand-lesson';
 import type { Roomed } from '../ui/binders/g2/banner-room';
 import { balconyRail, type handBalcony } from '../ui/binders/g2/hand-balcony';
-import { HAND_MOMENTS, platesOf } from '../ui/binders/teach_captions';
+import { handPortal } from '../ui/binders/g2/hand-portal';
+import { tympanumRail } from '../ui/binders/g2/hand-tympanum';
+import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, platesOf } from '../ui/binders/teach_captions';
 import type { Composed, ComposeOptions } from '../ui/compose';
 import { HAND_STANDARD } from '../ui/flow';
 import { loadedLayout, type LayoutFile } from '../ui/layouts';
@@ -21,6 +23,8 @@ interface Command {
   lastDevice: 'keys' | 'pad' | 'pointer';
   focus: Focus;
   lifts: LiftChoice;
+  // Actual sources given to lifts.press, including a key since remapped.
+  codes?: ReadonlySet<string>;
   page: Composed | null;
   frame: HandFrame | null;
   controls: Composed['controls'];
@@ -38,8 +42,8 @@ interface Draw {
   command(): Command;
 }
 
-function waiting(core: Core, lifts: LiftChoice) {
-  const codes = new Set(['Enter', 'NumpadEnter', 'Space', ...PAD_SOURCES]);
+function waiting(core: Core, lifts: LiftChoice, actual?: ReadonlySet<string>) {
+  const codes = new Set(['Enter', 'NumpadEnter', 'Space', ...PAD_SOURCES, ...(actual ?? [])]);
   const keys = core.bindings().keyboard, defaults = ownKeys();
   for (const row of QUICKS) for (const cap of [...defaults[row], ...keys?.[row] ?? []]) {
     const code = cap && capCode(cap);
@@ -56,7 +60,7 @@ function observe({ core, state, facts: ui, command, view, flashing, options }: D
   const screen = core.screen(), layout = core.layout(), pct = core.store.textSizePct();
   const get = (id: string, m: string, size = pct) => loadedLayout(id, m, layout.family, size);
   const stamp = () => JSON.stringify([core.screen(), core.bindings(), core.saveStands(), state?.run.overlay,
-    state?.run.gateTick, state?.charges, state?.xp, ui.handMoment, ui.handFocus, ui.handDetail,
+    state?.run.gateTick, state?.build, state?.charges, state?.xp, ui.handMoment, ui.handFocus, ui.handDetail,
     ui.handMode, ui.handOpen, ui.handChain, ui.lesson, ui.lessonsSeen, layout, options.scroll]);
   const before = stamp();
   function fresh(now: Command) {
@@ -69,7 +73,8 @@ function observe({ core, state, facts: ui, command, view, flashing, options }: D
       && core.view() === view && core.flashing() === flashing && before === stamp()
       && source === get(screen.id, HAND_STANDARD.moment) && first === get(LESSONS, HAND_MOMENTS.first)
       && second === get(LESSONS, HAND_MOMENTS.second) && base === get(LESSONS, HAND_MOMENTS.first, handRoomPct())
-      && JSON.stringify(waiting(core, lifts)) === JSON.stringify(pending);
+      && (!pending.length || !now.codes || now.codes.has(pending[0]))
+      && JSON.stringify(waiting(core, lifts, now.codes)) === JSON.stringify(pending);
   }
   function choice(code: string) {
     const i = keyIntent(code, 'hand', false, core.bindings());
@@ -82,23 +87,24 @@ function observe({ core, state, facts: ui, command, view, flashing, options }: D
   return { fresh, live, choice };
 }
 
-/** Call land on the current submitted frame just before lifts.press, with
+/** Opt in to Portal / Tympanum only with actual press-code history.
+ * Call land on the current submitted frame just before lifts.press, with
  * the actual key code and liftCard result. Clear on loss, interrupted or
  * bypassed route, release and cancellation. A refusal never consumes input. */
-export function handSconce() {
-  const rail = balconyRail();
+export function handSconce(gallery = false) {
+  const rail = gallery ? tympanumRail() : balconyRail();
   function propose(carried: LayoutFile, draw: Draw, keyOf: (file: LayoutFile) => string) {
     const { core, room, state, facts: ui, command, view, flashing, options } = draw;
     const { file: source } = room;
     const screen = core.screen(), layout = core.layout(), pct = core.store.textSizePct();
     const input = command(), { focus, lifts, page } = input;
     if (!state || !page || screen.id !== HAND_STANDARD.id || screen.moment !== HAND_STANDARD.moment
-      || layout.family !== 'computer' || pct !== 150 || !options.overScene
+      || layout.family !== 'computer' || (pct !== 150 && !(gallery && pct === 125)) || !options.overScene
       || options.deviceScale !== core.window().deviceScale || options.shut !== core.shut) return rail.clear();
     const get = (id: string, m: string, size = pct) => loadedLayout(id, m, layout.family, size);
     const first = get(LESSONS, HAND_MOMENTS.first), second = get(LESSONS, HAND_MOMENTS.second);
     const base = get(LESSONS, HAND_MOMENTS.first, handRoomPct());
-    const bindings = core.bindings(), pending = waiting(core, lifts), ring = focus.peek(screen, input.controls);
+    const bindings = core.bindings(), pending = waiting(core, lifts, input.codes), ring = focus.peek(screen, input.controls);
     if (!first || !second || !base || pending.length > 1 || !ring
       || !input.controls.some(c => c.id === ring && c.enabled && !c.unseen)) return rail.clear();
     const { fresh, live, choice } = observe(draw, source, first, second, base, focus, lifts, ring, pending);
@@ -114,7 +120,15 @@ export function handSconce() {
           && saved === JSON.stringify(now.controls) && controls.every((c, i) => c === now.controls[i]);
       },
     };
-    const offer = rail.offer(request, { page, frame: input.frame, lifts, pending }, options);
+    const demand = ui.handFocus;
+    if (gallery && (!input.codes || !demand || ui.lesson?.device !== 'keys' || ui.handDetail
+      || !input.controls.some(c => c.id === ring && ('card' in demand
+        ? ring === 'card:' + demand.card : c.name === demand.tool)))) return rail.clear();
+    const offer = rail.offer(request, { page, frame: input.frame, lifts, pending }, options,
+      pct !== 125 ? undefined : down => handPortal({
+        core, state, screen, ui, layout, room, options, carried, view, flashing, ownKeys, capCode,
+        held: input.clear, contact: null, down,
+      }, loadedLayout));
     if (!offer) return null;
     const { laid } = offer, key = keyOf(laid);
     if (!request.current(request)) return rail.clear();
@@ -125,7 +139,9 @@ export function handSconce() {
       if (sealed || !request.current(request)) return rail.clear();
       sealed = true;
       const lines = platesOf(laid.elements).flatMap(p => p.lines);
-      if (lines.length !== 2 || !lines.every(line => {
+      const expected = gallery && pct === 150 ? [FIRST_CARD] : [FIRST_CARD, CARD_TOOLS];
+      if (lines.length !== expected.length || !lines.every((line, i) => {
+        if (line.text_key !== expected[i]) return false;
         const ranges = picture.depths?.filter(d => d.name === line.depth);
         if (!line.depth || ranges?.length !== 1) return false;
         const { from, to } = ranges[0];
