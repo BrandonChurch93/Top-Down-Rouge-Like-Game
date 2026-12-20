@@ -3,7 +3,7 @@
 // 7–9). Like playproof-map-keys, use the proof's drivers on the app's own parts, not a browser.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import './not-judged.setup';
-import { driver, SEAM, WINDOWS } from '../../tools/playproof.mjs';
+import { driver, pressRouteLead, SEAM, WINDOWS } from '../../tools/playproof.mjs';
 import { Focus, oneEach, takeIntent } from '../../src/app/inputs/intents';
 import { PadReader } from '../../src/app/inputs/gamepad';
 import { keyIntent } from '../../src/app/inputs/keyboard';
@@ -14,7 +14,8 @@ import { screens as main } from '../../src/ui/binders/main_menu';
 import { LANDS, screens as map } from '../../src/ui/binders/world_map';
 import { isOpenLevel, sealControl, screens as land, START, type LandView } from '../../src/ui/binders/land_view';
 import { screens as loadout, RIDE_OUT } from '../../src/ui/binders/loadout';
-import { composed, makeCore } from '../app/helpers';
+import { composed, makeCore, windowOf } from '../app/helpers';
+import { createFakeGame } from './fake/game';
 
 // The file's own limit in milliseconds, as in playproof-map-keys (time-limits.test.ts).
 const FILE_LIMIT_MS = 60_000;
@@ -34,17 +35,28 @@ afterEach(() => { vi.unstubAllGlobals(); });
 
 // The page only connects keys and button polls to the app and reports what it composed. In
 // particular it neither sets focus nor implements a press of START. Record every down edge.
-async function returning(window: string, input: Input, cleared: number[] = []) {
+function atTitle(window: string, input: Input, opening: typeof route, cleared: number[] = []) {
   const core = makeCore(window, undefined, undefined, { ...emptyKept(), clears: { [first.code]: cleared } });
-  core.openScreen(route.screen, route.moment);
+  core.openScreen(opening.screen, opening.moment);
   const focus = new Focus();
   const reader = new PadReader();
   const pad = { connected: true, axes: [0, 0, 0, 0], buttons: Array.from({ length: SEAM.pad.buttons }, () => ({ pressed: false })) };
   const downs: (string | number)[] = [];
   const laid = () => composed(core).controls;
+  let accept = true;
+  // Game.placed reports the binder's selected mark, which showcase.controls does not carry.
+  const game = {
+    placed(id: string) {
+      const c = laid().find((box) => box.id === id);
+      return c ? { picked: c.picked === true, unseen: c.unseen } : null;
+    },
+  };
   const showcase = {
+    screen: () => core.screen(),
+    controls: () => oneEach(laid()).map((c) => ({ id: c.id, enabled: c.enabled && !c.unseen })),
     focus: () => downs.length ? focus.peek(core.screen(), laid()) : null,
     advance() {
+      if (!accept) return;
       const read = reader.read(pad, false, false, core.bindings());
       for (const intent of read.intents) takeIntent(core, focus, laid(), intent);
     },
@@ -59,12 +71,13 @@ async function returning(window: string, input: Input, cleared: number[] = []) {
     keyboard: {
       async press(code: string) {
         downs.push(code);
+        if (!accept) return;
         const intent = keyIntent(code, 'page', false, core.bindings());
         if (intent !== null) takeIntent(core, focus, laid(), intent);
       },
     },
     async evaluate(fn: (arg: unknown) => unknown, arg: unknown) {
-      vi.stubGlobal('window', { showcase, __proofPad: proofPad });
+      vi.stubGlobal('window', { showcase, game, __proofPad: proofPad });
       return fn(arg);
     },
   };
@@ -85,11 +98,6 @@ async function returning(window: string, input: Input, cleared: number[] = []) {
     if (!box) throw new Error(`${screen.id}: no enabled ${id} among ${controls.map((c) => c.id).join(', ')}`);
     return box;
   };
-  expect(core.screen().id).toBe(route.screen);
-  for (const next of [main[0], map[0], land[0]]) {
-    expect(await press(await lead())).toBe(true);
-    expect((await look()).screen.id).toBe(next);
-  }
   // A player's single step before asking the proof to start a different open level.
   const nextSeal = async () => {
     if (input === 'keyboard') await page.keyboard.press(SEAM.keys.next);
@@ -97,7 +105,18 @@ async function returning(window: string, input: Input, cleared: number[] = []) {
     await look();
   };
   const confirm = input === 'keyboard' ? SEAM.keys.confirm : SEAM.pad.confirm;
-  return { core, downs, confirm, look, lead, press, nextSeal, focused: showcase.focus };
+  return { core, downs, confirm, look, lead, press, nextSeal, focused: showcase.focus, game, showcase, device, ignoreInput() { accept = false; } };
+}
+
+async function returning(window: string, input: Input, cleared: number[] = []) {
+  const page = atTitle(window, input, route, cleared);
+  const { core, press, lead, look } = page;
+  expect(core.screen().id).toBe(route.screen);
+  for (const next of [main[0], map[0], land[0]]) {
+    expect(await press(await lead())).toBe(true);
+    expect((await look()).screen.id).toBe(next);
+  }
+  return page;
 }
 
 async function startsChosen(page: Awaited<ReturnType<typeof returning>>, level: number) {
@@ -166,4 +185,96 @@ describe('the returning proof through the Land view', () => {
       expect(SEAM.confirmedFrom({ id: map[0], moment: null }, START, seal)).toBe(false);
     }
   });
+});
+
+describe('a Land start must be proved before and after Confirm', () => {
+  it('allows the synthetic START alone only for the explicitly requested fake page', async () => {
+    const game = createFakeGame({ window: windowOf(WINDOWS[0]!), windows: {} });
+    game.openScreen(land[0]);
+    vi.stubGlobal('window', { showcase: game });
+    const downs: string[] = [];
+    const page = {
+      async evaluate(fn: (arg: unknown) => unknown, arg: unknown) { return fn(arg); },
+      keyboard: {
+        async press(code: string) {
+          downs.push(code);
+          if (code === SEAM.keys.confirm) game.press(START);
+        },
+      },
+    };
+    const look: Look = async () => ({ screen: game.screen(), controls: [...game.controls()] });
+    const { controls, screen } = await look();
+    expect(controls.map((box) => box.id)).toEqual([START]);
+    const real = driver('keyboard', { page, cdp: null }, STEER_GRID, null) as unknown as Device;
+    expect(await real.press(controls[0]!, controls, screen, look)).toBe(false);
+    expect(downs).toEqual([]);
+    const fake = driver('keyboard', { page, cdp: null }, STEER_GRID, null, null, { fake: true }) as unknown as Device;
+    expect(await fake.press(controls[0]!, controls, screen, look)).toBe(true);
+    expect(downs).toEqual([SEAM.keys.confirm]);
+    expect(game.screen().id).toBe(loadout[0]);
+  });
+
+  it.each(pairs)('still launches directly on the first ride in %s by %s', async (window, input) => {
+    const page = atTitle(window, input, SEAM.routes.first);
+    expect(await page.press(await page.lead())).toBe(true);
+    expect(page.core.state()?.meta.start.level).toBe(firstRide().level);
+  });
+
+  for (const input of ['keyboard', 'controller'] as const) {
+    it(`refuses missing focus, missing selection and unseen seals without input by ${input}`, async () => {
+      const page = await returning(WINDOWS[0]!, input);
+      const start = await page.lead();
+      const before = page.downs.length;
+      const seal = page.focused()!;
+      const actual = page.game.placed(seal)!;
+      expect(actual.picked).toBe(true);
+      const focus = vi.spyOn(page.showcase, 'focus').mockReturnValue(null);
+      expect(await page.press(start)).toBe(false);
+      focus.mockRestore();
+      const placed = vi.spyOn(page.game, 'placed').mockReturnValue(null);
+      expect(await page.press(start)).toBe(false);
+      placed.mockReturnValue({ ...actual, picked: false });
+      expect(await page.press(start)).toBe(false);
+      placed.mockReturnValue({ ...actual, unseen: true });
+      expect(await page.press(start)).toBe(false);
+      placed.mockRestore();
+      // The driver was handed the old list; one of its controls no longer takes a press.
+      const current = page.showcase.controls();
+      const controls = vi.spyOn(page.showcase, 'controls');
+      for (const gone of [seal, START]) {
+        controls.mockReturnValue(current.filter((c) => c.id !== gone));
+        expect(await page.press(start)).toBe(false);
+        controls.mockReturnValue(current.map((c) => c.id === gone ? { ...c, enabled: false } : c));
+        expect(await page.press(start)).toBe(false);
+      }
+      controls.mockRestore();
+      expect(page.downs.length).toBe(before);
+      expect(page.focused()).toBe(seal);
+    });
+
+    it(`does not change the choice when focus and selection differ by ${input}`, async () => {
+      const page = await returning(WINDOWS[0]!, input, [levels[0]!]);
+      const seal = page.focused();
+      const other = levels.slice(0, 2).find((level) => sealControl(level) !== seal)!;
+      // As a tap does, pick an open seal without moving the player's key focus (055 rule 4).
+      page.core.act(sealControl(other));
+      const start = await page.lead();
+      expect(page.focused()).toBe(seal);
+      expect(page.game.placed(sealControl(other))?.picked).toBe(true);
+      const before = page.downs.length;
+      expect(await page.press(start)).toBe(false);
+      expect(page.downs.length).toBe(before);
+      expect(page.core.view()).toMatchObject({ level: other });
+    });
+
+    it(`stops the route rather than retrying a Confirm that opened nothing by ${input}`, async () => {
+      const page = await returning(WINDOWS[0]!, input);
+      const { screen, controls } = await page.look();
+      const before = page.downs.length;
+      page.ignoreInput();
+      await expect(pressRouteLead(page.device, screen, controls, SEAM.lead(screen), page.look)).rejects.toThrow(/Loadout/);
+      expect(page.downs.slice(before)).toEqual([page.confirm]);
+      expect(page.core.screen()).toEqual(screen);
+    });
+  }
 });
