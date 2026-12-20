@@ -106,6 +106,7 @@ import type { ChestShowLayers } from './chest-show-paint';
 import { HAND_DEPTHS } from '../ui/hand-moment';
 import { revivePatch } from '../ui/revive-patch';
 import { roomUnderBanner } from '../ui/binders/g2/banner-room';
+import { handQuay } from './hand-quay';
 import { underSaveBanner } from '../ui/save-banner';
 import type { RunUiFacts } from '../ui/run-moments';
 import type { StickCircle } from './stick-look';
@@ -1497,6 +1498,21 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       placesUnder = kept.under;
       drag = null;
       slide = null;
+    }
+    // Only an already held, live computer tool reading. The ordinary page,
+    // key and submit route stand unchanged when there is no measured bay.
+    if (screen.id === HAND_SCREEN && lay.family === 'computer' && pct === 100 && !driven && !plated
+      && !fades && !troubled && !formsOwed && !beneathUndrawn && fittedFor === lay
+      && table === null && pick === null && answer === null) {
+      const ui = facts as RunUiFacts;
+      const demand = ui.handDetail ?? ui.handFocus;
+      if (demand && 'tool' in demand && ui.handMoment?.name === 'rest') {
+        laid = handQuay({ core, screen, layout: lay, room, carried: laid, state, ui, view: core.view(),
+          flashing: core.flashing(), held: forms.state(lay.family, pct) === 'held',
+          contact: rest && { rest, tap: taps.waiting(rest.pointer), previous: composed },
+          options: { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale,
+            scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut } });
+      }
     }
     // The save's standing is part of the key: the controls the app refuses by it are drawn dead (core.shut).
     const key = JSON.stringify([screen, plated, lay, pct, scrollAt, core.saveStands(), laid === file ? 0 : laid.elements]);
