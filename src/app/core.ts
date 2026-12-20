@@ -659,15 +659,21 @@ export interface Core {
 
 /** Finish only the held finger. A valid dim tool tap can open its reason but returns no action to dispatch. */
 export function releaseHand(core: Core, taps: TapWatch, held: { pointer: number; id: string; enabled: boolean } | null, pointer: number, up: boolean,
-  seconds: number | undefined, hitAt: (tap: Tap) => { id: string; enabled: boolean } | null): Tap | null {
+  seconds: number | undefined, hitAt: (p: Pick<Tap, 'x' | 'y'>) => { id: string; enabled: boolean } | null,
+  end: Pick<Tap, 'x' | 'y'> | null): Tap | null {
   if (held?.pointer !== pointer) return null;
   const tap = taps.lift(pointer);
-  if (!up || tap === null || tap.id !== held.id) { core.handCancel(); return null; }
+  if (!up || end === null || tap === null || tap.id !== held.id) { core.handCancel(); return null; }
   const how = core.handLift(seconds, () => {
     const screen = core.screen();
     if (tap.screen !== screen.id + '/' + screen.moment) return false;
-    const hit = hitAt(tap);
-    if (!hit || hit.id !== tap.id || hit.enabled !== held.enabled || (!hit.enabled && !hit.id.startsWith(HAND_TOOL))) return false;
+    if (!held.enabled && !held.id.startsWith(HAND_TOOL)) return false;
+    // Even a movement inside the dead zone can cross the edge (037 §10, 038 §5).
+    // Recheck the landing as well: a control can have moved under a stationary finger.
+    for (const point of [tap, end]) {
+      const hit = hitAt(point);
+      if (!hit || hit.id !== held.id || hit.enabled !== held.enabled) return false;
+    }
     return core.pressed();
   });
   return how === 'tap' && held.enabled ? tap : null;

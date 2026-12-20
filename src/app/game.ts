@@ -2812,13 +2812,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // The finger of the open hand lifted: a tap acts now, on the control under the landing if it is still the
       // one pressed on the screen that stood then; a rest that showed the detail chooses nothing, and neither
       // does a finger that left its landing or a touch the browser took away (pointercancel).
-      const up = e.type === 'pointerup';
-      if (up) {
-        // A release can be the first event outside the landing.
-        const p = toCanvas(e);
-        taps.stays(e.pointerId, p.x, p.y, (dx, dy) => stick.rests(dx, dy));
-      }
-      const tap = releaseHand(core, taps, held, e.pointerId, up, restedS(e.timeStamp), p => controlAt(p) ?? controlAt(p, true));
+      // A release can be the first event outside the landing, even without a pointermove.
+      const end = e.type === 'pointerup' ? toCanvas(e) : null;
+      if (end !== null) taps.stays(e.pointerId, end.x, end.y, (dx, dy) => stick.rests(dx, dy));
+      const tap = releaseHand(core, taps, held, e.pointerId, end !== null, restedS(e.timeStamp), p => {
+        const hit = controlAt(p) ?? controlAt(p, true);
+        return barStands() || composed?.scrolls.some(sc => onBar(sc, p)) ? null : hit;
+      }, end);
       if (tap !== null) { focus.press(core.screen(), tap.id); pressedOn(tap.id); core.act(tap.id, tap.along); }
       return;
     }

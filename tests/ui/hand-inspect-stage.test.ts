@@ -102,7 +102,7 @@ it('Cancelling a spent reroll leaves the next tap free to show its reason', () =
   };
   // The actual page boundary must withdraw this contact before either tap effect.
   land(1);
-  expect(releaseHand(c, watch, { pointer: 1, ...button }, 1, false, seconds / 2, () => button)).toBeNull();
+  expect(releaseHand(c, watch, { pointer: 1, ...button }, 1, false, seconds / 2, () => button, null)).toBeNull();
   expect(watch.waits(1)).toBe(false);
   const cancelled = demand(c);
   land(2);
@@ -201,7 +201,7 @@ function contact(c: Core, id: string) {
       const hits = composed(c).controls.filter(b => !b.unseen && p.x >= b.hit.x && p.x < b.hit.x + b.hit.width
         && p.y >= b.hit.y && p.y < b.hit.y + b.hit.height).reverse();
       return hits.find(b => b.enabled) ?? hits[0] ?? null;
-    });
+    }, up ? tap : null);
   return { held, tap, watch, lift };
 }
 
@@ -221,7 +221,7 @@ it('Only the held finger can release the enabled control, and only once', () => 
   const card = contact(c, 'card:0');
   expect(releaseHand(c, card.watch, card.held, 1, true, seconds, () => {
     throw new Error('A read must not even try to press');
-  })).toBeNull();
+  }, card.tap)).toBeNull();
   expect(kept(c)).toEqual(before);
 });
 
@@ -255,7 +255,7 @@ it('Only valid dim taps toggle the reason and no dim lift dispatches', () => {
     if (problem === 'screen') watch.begin({ ...tap, screen: 'pause/pause' });
     if (problem === 'missing' || problem === 'replaced') {
       expect(releaseHand(c, watch, held, 1, true, seconds / 2,
-        () => problem === 'missing' ? null : control(c, 'card:0'))).toBeNull();
+        () => problem === 'missing' ? null : control(c, 'card:0'), tap)).toBeNull();
     } else expect(lift(problem !== 'cancel', problem === 'long' ? seconds : seconds / 2)).toBeNull();
     expect(c.handLift()).toBe('none');
     expect(demand(c)).toEqual([]);
