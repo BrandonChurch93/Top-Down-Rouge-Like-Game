@@ -2,8 +2,12 @@
 import { readFileSync } from 'node:fs';
 import { beforeAll, expect, it } from 'vitest';
 import { makeCore, toHand } from '../app/helpers';
+import { releaseHand } from '../../src/app/core';
+import { TapWatch } from '../../src/app/inputs/tap';
+import { TouchStick } from '../../src/app/inputs/touch';
 import { settingNumber } from '../../src/data/index';
 import { iconWidth } from '../../src/ui/beside';
+import { measureHandArchway } from '../../src/ui/binders/g2/hand-archway';
 import { bindGeneratedFace } from '../../src/ui/binders/g2/hand-face';
 import { bindGeneratedHud } from '../../src/ui/binders/g2/hand-hud';
 import { bindGeneratedLesson } from '../../src/ui/binders/g2/hand-lesson';
@@ -50,12 +54,17 @@ it('keeps every earned offer readable on the same three controls', () => {
     deviceScale: c.window().deviceScale, cut: part => COMMITTED.parts[part] !== undefined,
     well: (piece, box) => wellOf(COMMITTED, piece, box), iconWidth: (piece, h) => iconWidth(COMMITTED, piece, h) };
   const draw = (elements: LayoutElement[]) => compose({ ...file, elements: handParts(elements, null) }, c.layout(), opts);
+  const fresh = structuredClone(file.elements);
+  bindGeneratedLesson(fresh, file, state, c.ui());
+  const bind = measureHandArchway(fresh, file, state, c.ui(), c.layout(), area, finger);
   function frame(first = false) {
     const ui = c.ui(), original = structuredClone(file.elements), facts = JSON.stringify(ui);
     const lesson = bindGeneratedLesson(original, file, state, ui);
     const before = structuredClone(original);
     const faces = bindGeneratedFace(original, file, state, ui);
-    const on = structuredClone(original);
+    const bound = bind?.(original, file, state, ui, c.layout(), area, finger);
+    if (first) console.info('Allocation', bound?.minimum, bound?.heights, JSON.stringify(bound?.rows));
+    const on = bound?.elements ?? structuredClone(original);
     const rows = handCards(on);
     const pageOf = (list: LayoutElement[]) => {
       const next = structuredClone(list);
@@ -157,4 +166,66 @@ it('keeps every earned offer readable on the same three controls', () => {
     stable();
   }
   expect({ state, file, replay: c.replay() }).toEqual(saved);
+});
+
+it('declines stale or obstructed offers without binding a sample', () => {
+  const c = open(), file = source(), state = c.state()!, ui = c.ui(), lay = c.layout();
+  const original = structuredClone(file.elements);
+  bindGeneratedLesson(original, file, state, ui);
+  const saved = structuredClone({ file, original, state });
+  const bind = measureHandArchway(original, file, state, ui, lay, area, finger)!;
+  const redraw = () => bind(structuredClone(original), file, state, c.ui(), c.layout(), area, finger);
+  const first = redraw()!;
+  const short = { ...area, height: 177.4 };
+  const slim = measureHandArchway(original, file, state, ui, lay, short, finger);
+  const small = slim?.(structuredClone(original), file, state, ui, lay, short, finger);
+  console.info('Shorter allocation', short, small?.rows.map(r => r.box), first.minimum, first.heights);
+  expect(first.minimum).toBeLessThanOrEqual(area.width);
+  expect(first.heights.every(h => h <= area.height)).toBe(true);
+  expect(first.offers.map(f => f.card)).toEqual(bindGeneratedFace(original, file, state, ui).map(f => f.facts.card));
+  expect(redraw()!.rows[0]).not.toBe(first.rows[0]);
+  for (const room of [{ ...area, height: Math.max(...first.heights) - 1 }, { ...area, width: first.minimum - 1 },
+    { ...area, x: safe.x }, { ...area, y: area.y - 3 }, { ...area, y: area.y + 5 }, { ...area, x: NaN }]) {
+    expect(measureHandArchway(original, file, state, ui, lay, room, finger)).toBeNull();
+    expect(bind(original, file, state, ui, lay, room, finger)).toBeNull();
+  }
+  const bad = structuredClone(original);
+  handCards(bad)[0].off = true;
+  const reordered = source();
+  handCards(reordered.elements)[0].children!.reverse();
+  for (const other of [{ ...ui, controllerLost: true }, { ...ui, handMode: 'banish' as const },
+    { ...ui, handFocus: { card: 0 } }, { ...ui, handDetail: { card: 0 } }, { ...ui, lesson: undefined }]) {
+    expect(measureHandArchway(original, file, state, other, lay, area, finger)).toBeNull();
+  }
+  expect(measureHandArchway(bad, file, state, ui, lay, area, finger)).toBeNull();
+  expect(measureHandArchway(original, reordered, state, ui, lay, area, finger)).toBeNull();
+  expect(measureHandArchway(original, { ...file, text_scale: 1 }, state, ui, lay, area, finger)).toBeNull();
+  const stale = structuredClone(state);
+  if (stale.run.overlay?.kind !== 'hand') throw new Error('Expected hand');
+  stale.run.overlay.cards[0].rank++;
+  expect(measureHandArchway(original, file, stale, ui, lay, area, finger)).toBeNull();
+  expect(bind(original, file, state, ui, structuredClone(lay), area, finger)).toBeNull();
+  expect(bind(original, file, state, ui, lay, area, { ...finger, fingerLast: false })).toBeNull();
+  expect(bind(original, source(), state, ui, lay, area, finger)).toBeNull();
+  const page = compose({ ...file, elements: first.elements }, lay,
+    { words, nameOf, overScene: true, deviceScale: c.window().deviceScale, shut: c.shut });
+  const b = page.controls.find(k => k.id === 'card:0')!;
+  const { id, hit, enabled } = b, x = hit.x + hit.width / 2, y = hit.y + hit.height / 2;
+  const watch = new TapWatch(), stick = new TouchStick(c.window().width);
+  stick.fit(lay.scale * c.window().deviceScale);
+  const begin = (pointer: number) => {
+    expect(c.handRest(b)).toBe(true);
+    watch.begin({ pointer, id, screen: c.screen().id + '/' + c.screen().moment, x, y, along: undefined });
+    return { pointer, id, enabled };
+  };
+  const held = begin(1), end = { x: x + stick.reach(), y };
+  expect(watch.stays(1, end.x, end.y, (u, v) => stick.rests(u, v))).toBe(false);
+  const wait = settingNumber('level_up_long_press_s');
+  c.handRested(wait);
+  expect(redraw()!.rows).toEqual(first.rows);
+  expect(releaseHand(c, watch, held, 1, true, wait, () => null, end)).toBeNull();
+  const at = (p: { x: number; y: number }) => page.controls.find(({ hit: h }) =>
+    p.x >= h.x && p.x < h.x + h.width && p.y >= h.y && p.y < h.y + h.height) ?? null;
+  expect(releaseHand(c, watch, begin(2), 2, true, wait / 2, at, { x, y })?.id).toBe(id);
+  expect({ file, original, state }).toEqual(saved);
 });
