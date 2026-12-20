@@ -3,9 +3,10 @@
 // of the generated file is under test; no sample face or price is playable.
 import { readFileSync } from 'node:fs';
 import { beforeAll, expect, it } from 'vitest';
-import { createCore, type Core } from '../../src/app/core';
+import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { Focus } from '../../src/app/inputs/intents';
 import { TapWatch } from '../../src/app/inputs/tap';
+import { TouchStick } from '../../src/app/inputs/touch';
 import { settingNumber } from '../../src/data/index';
 import { cardTold, toolTold } from '../../src/sim/cards/told';
 import { factsOf } from '../../src/sim/weapons/recipes';
@@ -99,11 +100,9 @@ it('Cancelling a spent reroll leaves the next tap free to show its reason', () =
       x: hit.x + hit.width / 2, y: hit.y + hit.height / 2, along: undefined });
     expect(watch.waits(pointer)).toBe(true);
   };
-  // game.ts pointercancel sends the elapsed time to handLift first, then
-  // drops the page tap. Neither this nor a disabled control dispatches act.
+  // The actual page boundary must withdraw this contact before either tap effect.
   land(1);
-  c.handLift(seconds / 2);
-  watch.drop();
+  expect(releaseHand(c, watch, { pointer: 1, ...button }, 1, false, seconds / 2, () => button)).toBeNull();
   expect(watch.waits(1)).toBe(false);
   const cancelled = demand(c);
   land(2);
@@ -185,4 +184,135 @@ it('A counted redraw and a turn retire the old contact before another release', 
   expect(c.ui().handDetail ?? null).toBeNull();
   expect(c.handLift(seconds)).toBe('none');
   expect(c.replay()!.inputs.filter(input => input.type === 'pick')).toEqual([]);
+});
+
+function contact(c: Core, id: string) {
+  const button = control(c, id);
+  const { hit, enabled } = button;
+  const held = { pointer: 1, id, enabled };
+  const screen = c.screen();
+  const tap = { pointer: held.pointer, id, x: hit.x + hit.width / 2, y: hit.y + hit.height / 2,
+    screen: screen.id + '/' + screen.moment, along: undefined };
+  const watch = new TapWatch();
+  expect(c.handRest(button)).toBe(true);
+  watch.begin(tap);
+  const lift = (up = true, elapsed = seconds / 2, pointer = held.pointer) =>
+    releaseHand(c, watch, held, pointer, up, elapsed, p => {
+      const hits = composed(c).controls.filter(b => !b.unseen && p.x >= b.hit.x && p.x < b.hit.x + b.hit.width
+        && p.y >= b.hit.y && p.y < b.hit.y + b.hit.height).reverse();
+      return hits.find(b => b.enabled) ?? hits[0] ?? null;
+    });
+  return { held, tap, watch, lift };
+}
+
+it('Only the held finger can release the enabled control, and only once', () => {
+  const c = makeCore('phoneSideways');
+  toHand(c);
+  const press = contact(c, 'run.card.tool_hold');
+  expect(press.lift(false, seconds / 2, 2)).toBeNull();
+  expect(press.lift(true, seconds / 2, 2)).toBeNull();
+  expect(press.watch.waits(1)).toBe(true);
+  const live = press.lift();
+  expect(live).toEqual(press.tap);
+  expect(c.act(live!.id, live!.along)).toBe('screen');
+  expect(press.lift()).toBeNull();
+  expect(c.ui().handMode).toBe('hold');
+  const before = kept(c);
+  const card = contact(c, 'card:0');
+  expect(releaseHand(c, card.watch, card.held, 1, true, seconds, () => {
+    throw new Error('A read must not even try to press');
+  })).toBeNull();
+  expect(kept(c)).toEqual(before);
+});
+
+it('A slide leaves the read until lift but cannot spend a tap or cover focus afterwards', () => {
+  const c = makeCore('phoneSideways');
+  toHand(c);
+  c.handFocus(control(c, 'card:0'));
+  const before = kept(c);
+  const { watch, tap, lift } = contact(c, 'card:1');
+  const stick = new TouchStick(c.window().width);
+  stick.fit(c.layout().scale * c.window().deviceScale);
+  expect(watch.stays(1, tap.x + stick.reach(), tap.y, (x, y) => stick.rests(x, y))).toBe(false);
+  c.handRested(seconds);
+  expect(demand(c)).toEqual(owed(c, 1));
+  expect(lift()).toBeNull();
+  expect(demand(c)).toEqual(owed(c, 0));
+  expect(kept(c)).toEqual(before);
+});
+
+it('Only valid dim taps toggle the reason and no dim lift dispatches', () => {
+  const c = makeCore('phoneSideways');
+  toHand(c);
+  expect(c.act(reroll)).not.toBe('none');
+  c.step();
+  settle(c);
+  const before = kept(c);
+  for (const problem of ['cancel', 'lost', 'screen', 'missing', 'replaced', 'long']) {
+    const { held, tap, watch, lift } = contact(c, reroll);
+    expect(held.enabled).toBe(false);
+    if (problem === 'lost') watch.drop();
+    if (problem === 'screen') watch.begin({ ...tap, screen: 'pause/pause' });
+    if (problem === 'missing' || problem === 'replaced') {
+      expect(releaseHand(c, watch, held, 1, true, seconds / 2,
+        () => problem === 'missing' ? null : control(c, 'card:0'))).toBeNull();
+    } else expect(lift(problem !== 'cancel', problem === 'long' ? seconds : seconds / 2)).toBeNull();
+    expect(c.handLift()).toBe('none');
+    expect(demand(c)).toEqual([]);
+  }
+  expect(contact(c, reroll).lift()).toBeNull();
+  expect(demand(c)).toEqual(toolWords());
+  expect(contact(c, reroll).lift()).toBeNull();
+  expect(demand(c)).toEqual([]);
+  expect(kept(c)).toEqual(before);
+});
+
+it('A changed pick mode, cleared input or unsupported landing retires the old card', () => {
+  const c = makeCore('phoneSideways');
+  toHand(c);
+  const first = contact(c, 'card:0');
+  expect(c.act('run.card.tool_banish')).toBe('screen');
+  expect(first.lift()).toBeNull();
+  expect(c.ui().handMode).toBe('banish');
+  const before = kept(c);
+  const second = contact(c, 'card:0');
+  c.handRested(seconds);
+  expect(c.ui().handDetail).toEqual({ card: 0 });
+  c.handCancel();
+  expect(c.ui().handDetail ?? null).toBeNull();
+  expect(second.lift()).toBeNull();
+  const third = contact(c, 'card:0');
+  expect(c.handRest({ id: 'pause', name: 'pause' })).toBe(false);
+  expect(third.lift()).toBeNull();
+  expect(kept(c)).toEqual(before);
+});
+
+it('A cancelled closed choice cannot turn a later bare pick into a finger opening it', () => {
+  const c = makeCore('phoneUpright');
+  c.setTextSize(150);
+  toHand(c);
+  expect(c.ui().handOpen).toBe(0);
+  const closed = contact(c, 'card:1');
+  expect(closed.lift(false)).toBeNull();
+  expect(c.ui().handOpen).toBe(0);
+  expect(c.act(closed.tap.id)).toBe('input');
+  c.step();
+  expect(c.replay()!.inputs.filter(i => i.type === 'pick')).toMatchObject([{ position: 1 }]);
+});
+
+it('A new deal at the same screen and card position cannot inherit a pending tap', () => {
+  const c = makeCore('phoneSideways');
+  toHand(c);
+  const prior = hand(c).op;
+  const press = contact(c, 'card:0');
+  expect(c.act(reroll)).toBe('input');
+  c.step();
+  settle(c);
+  expect(hand(c).op).not.toBe(prior);
+  const screen = c.screen();
+  expect(screen.id + '/' + screen.moment).toBe(press.tap.screen);
+  expect(control(c, press.tap.id).enabled).toBe(true);
+  const before = kept(c);
+  expect(press.lift()).toBeNull();
+  expect(kept(c)).toEqual(before);
 });

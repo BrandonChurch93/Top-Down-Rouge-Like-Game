@@ -50,7 +50,7 @@ import { referenceWindow } from '../ui/window-rule';
 import type { Family, Rect } from '../ui/window-rule';
 import styles from '../data/ui/styles.json';
 import { parsePaint } from '../ui/compose';
-import { BACK, createCore } from './core';
+import { BACK, createCore, releaseHand } from './core';
 import { formsOf, waitAfter } from './forms';
 import type { Core } from './core';
 import { PAD_AXES, PAD_SOURCES, PadReader, padSource } from './inputs/gamepad';
@@ -580,9 +580,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let slide: { pointer: number; id: string; screen: string; caught: number } | null = null;
   /**
    * The finger held back on a card or a tool of the open hand (`Core.handRest`; kit/addenda/037, rule 4): its
-   * pointer. Null: none is.
+   * pointer and control at landing. Null: none is.
    */
-  let rest: number | null = null;
+  let rest: { pointer: number; id: string; enabled: boolean } | null = null;
   /**
    * When that finger landed, by the page's clock (the lead's order of Dec 7, 2026, 3:22 AM MT: "the hold is
    * counted by the clock of the page"), in the milliseconds the browser stamps its events and its pictures
@@ -643,7 +643,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     taps.drop();
     pick = null;
     answer = null;
-    if (rest !== null) { rest = null; core.handLift(); }
+    if (rest !== null) { rest = null; core.handCancel(); }
   };
   /**
    * THE PLINTH TURNED BY A HELD KEY, A DRAG AND THE RIGHT STICK (row O2723; src/app/inputs/plinth-turn.ts, which
@@ -2574,7 +2574,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const under = byMouse || bar ? null : hit ?? controlAt(p, true);
     if (under !== null && !barStands() && core.handRest({ id: under.id, name: under.name })) {
       taps.begin({ pointer: e.pointerId, id: under.id, screen: screenKey(), x: p.x, y: p.y, along });
-      rest = e.pointerId;
+      rest = { pointer: e.pointerId, id: under.id, enabled: under.enabled };
       restAt = restLanded(e.timeStamp);
       e.preventDefault();
       return;
@@ -2720,7 +2720,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const onPointerMove = caught((e: PointerEvent): void => {
     turnSeen();
     if (e.pointerType === 'mouse') { pointMouse(toCanvas(e), e); fingerLast = false; tellMouseRest(); }
-    if (rest === e.pointerId) {
+    if (rest?.pointer === e.pointerId) {
       // PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, names the rest and the lift, and no finger
       // that slides): a finger that leaves its landing, by the stick's dead zone as a tap in a list is told,
       // chooses nothing at its lift; the rest is still counted and the sheet stands until the lift, which alone
@@ -2806,18 +2806,20 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
       return;
     }
-    if (rest === e.pointerId) {
+    if (rest?.pointer === e.pointerId) {
+      const held = rest;
       rest = null;
       // The finger of the open hand lifted: a tap acts now, on the control under the landing if it is still the
       // one pressed on the screen that stood then; a rest that showed the detail chooses nothing, and neither
       // does a finger that left its landing or a touch the browser took away (pointercancel).
-      const how = core.handLift(restedS(e.timeStamp));
-      const tap = e.type === 'pointerup' ? taps.lift(e.pointerId) : null;
-      taps.drop();
-      if (how === 'tap' && tap !== null && core.pressed() && tap.screen === screenKey()) {
-        const hit = controlAt(tap);
-        if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); pressedOn(hit.id); core.act(hit.id, tap.along); }
+      const up = e.type === 'pointerup';
+      if (up) {
+        // A release can be the first event outside the landing.
+        const p = toCanvas(e);
+        taps.stays(e.pointerId, p.x, p.y, (dx, dy) => stick.rests(dx, dy));
       }
+      const tap = releaseHand(core, taps, held, e.pointerId, up, restedS(e.timeStamp), p => controlAt(p) ?? controlAt(p, true));
+      if (tap !== null) { focus.press(core.screen(), tap.id); pressedOn(tap.id); core.act(tap.id, tap.along); }
       return;
     }
     if (answer === e.pointerId) {
@@ -2860,7 +2862,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     pick = null;
     lifts.clear();
     answer = null;
-    if (rest !== null) { rest = null; core.handLift(); }
+    if (rest !== null) { rest = null; core.handCancel(); }
     mouse.held = false;
     mouseKept = false;
     plinth.letGo();
