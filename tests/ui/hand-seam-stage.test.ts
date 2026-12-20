@@ -6,12 +6,13 @@ import { ticksOf } from '../../src/sim/contract/index';
 import { bindGeneratedFace } from '../../src/ui/binders/g2/hand-face';
 import { bindGeneratedLesson } from '../../src/ui/binders/g2/hand-lesson';
 import { bindGeneratedRead } from '../../src/ui/binders/g2/hand-read';
+import { planHandSeam } from '../../src/ui/binders/g2/hand-seam';
 import { handCards, handParts } from '../../src/ui/binders/hand-parts';
-import { FIRST_CARD } from '../../src/ui/binders/teach_captions';
+import { CARD_TOOLS, FIRST_CARD } from '../../src/ui/binders/teach_captions';
 import { compose } from '../../src/ui/compose';
 import { itemAddress } from '../../src/ui/item-art';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
-import { saidBy, widths } from '../../src/ui/own-words';
+import { saidBy, widths, wordWidth } from '../../src/ui/own-words';
 import { nameOf, words } from '../../src/ui/words';
 
 const fileOf = (tail = ''): LayoutFile => JSON.parse(readFileSync(
@@ -33,7 +34,10 @@ it('the first sideways hand shows all three dealt faces with gains before the lo
   expect(bindGeneratedLesson(elements, file, state, ui).map(k => k.text_key)).toContain(FIRST_CARD);
   const original = structuredClone(elements);
   const faces = bindGeneratedFace(elements, file, state, ui);
-  const rows = faces.map(f => f.row);
+  const fresh = structuredClone(file.elements);
+  const plan = planHandSeam(fresh, file, state, ui);
+  expect(plan).not.toBeNull();
+  const rows = plan!.rows;
   const draw = (list: LayoutElement[]) => compose({ ...file, elements: handParts(list, null) },
     c.layout(), { words, nameOf, deviceScale: c.window().deviceScale, overScene: true });
   const ink = (list: LayoutElement[]) => draw(list).items.flatMap(i =>
@@ -42,6 +46,8 @@ it('the first sideways hand shows all three dealt faces with gains before the lo
   expect(rows).toHaveLength(3);
   const anchors = handCards(elements);
   const page = elements.map(el => rows[anchors.indexOf(el)] ?? el);
+  expect(plan!.elements).toEqual(page);
+  expect(fresh).toEqual(file.elements);
   expect(ink(page)).toContain(words(FIRST_CARD));
   expect(draw(page).controls.map(k => [k.id, k.hit, k.enabled])).toEqual(
     draw(elements).controls.map(k => [k.id, k.hit, k.enabled]));
@@ -53,6 +59,14 @@ it('the first sideways hand shows all three dealt faces with gains before the lo
       ...f.mount ? [f.mount.gains] : []].map(el => saidBy(el));
     expect(ink([row]).sort()).toEqual(expected.sort());
     const items = draw([row]).items;
+    for (const el of parts.filter(k => k.text_key || k.name_id)) {
+      const text = items.find(i => i.kind === 'text' && i.text === saidBy(el))!;
+      if (text.kind !== 'text') throw new Error('Expected composed text');
+      const lines = text.told ?? [text.text];
+      expect(lines.length).toBeLessThanOrEqual(text.lines);
+      const room = el.box![2] - (el.icon ? el.icon_h! + el.gap! : 0);
+      for (const line of lines) expect(wordWidth(el, file, line)).toBeLessThanOrEqual(room);
+    }
     expect(items.flatMap(i => i.kind !== 'text' && i.art ? [i.art.address] : []).sort()).toEqual(
       [f.facts.card.item!, ...f.facts.partners].map(itemAddress).sort());
     expect(parts.filter(k => k.part === 'pips').map(k => k.state)).toEqual(f.pips.map(k => k.state));
@@ -95,4 +109,49 @@ it('the first sideways hand shows all three dealt faces with gains before the lo
     expect(hand.cards).toEqual((before.state.run.overlay as typeof hand)!.cards);
     expect(state.charges).toEqual(before.state.charges);
   }
+});
+
+it('the plain generated lane keeps the same real choices without a due plate', () => {
+  const c = open(), file = fileOf();
+  const ui = { ...c.ui(), lessonsSeen: [FIRST_CARD, CARD_TOOLS] };
+  const plan = planHandSeam(structuredClone(file.elements), file, c.state()!, ui)!;
+  expect(plan.rows.map(r => r.box)).toEqual(handCards(file.elements).map(r => r.box));
+  expect(plan.elements.filter(e => e.name === 'hint')).toHaveLength(1);
+  expect(plan.rows.flatMap(r => r.children!.filter(k => k.name_id).map(k => k.name_id)))
+    .toEqual(['knight_lance', 'blight_curse', 'relic_trolls_heart']);
+});
+
+it('the rest planner declines stale offers and unsupported frames without patching any input', () => {
+  const c = open(), file = fileOf(), ui = c.ui(), state = structuredClone(c.state()!);
+  const hand = state.run.overlay;
+  if (hand?.kind !== 'hand') throw new Error('Expected a dealt hand');
+  const fresh = structuredClone(file.elements);
+  const before = structuredClone(file);
+  expect(planHandSeam(fresh, null, state, ui)).toBeNull();
+  expect(planHandSeam(file.elements, file, state, ui)).toBeNull();
+  for (const other of [{ ...ui, controllerLost: true }, { ...ui, handDetail: { card: 0 } },
+    { ...ui, handFocus: { card: 1 } }, { ...ui, handMode: 'hold' as const }, { ...ui, lesson: undefined }]) {
+    expect(planHandSeam(fresh, file, state, other)).toBeNull();
+  }
+  for (const bad of [fileOf('_t125'), fileOf('_t150'), { ...file, shape: 'ipad' as const }]) {
+    expect(planHandSeam(structuredClone(bad.elements), bad, state, ui)).toBeNull();
+  }
+  const patched = structuredClone(fresh);
+  bindGeneratedLesson(patched, file, state, ui);
+  expect(planHandSeam(patched, file, state, ui)).toBeNull();
+  const reordered = structuredClone(file);
+  handCards(reordered.elements)[0]!.children!.reverse();
+  expect(planHandSeam(structuredClone(reordered.elements), reordered, state, ui)).toBeNull();
+  const broken = { ...file, lessonLane: { variants: [] } };
+  expect(planHandSeam(fresh, broken, state, ui)).toBeNull();
+  const gate = state.run.gateTick;
+  state.run.gateTick = hand.inputFrom - 1;
+  expect(planHandSeam(fresh, file, state, ui)).toBeNull();
+  state.run.gateTick = gate;
+  hand.cards[0]!.rank++;
+  expect(planHandSeam(fresh, file, state, ui)).toBeNull();
+  hand.cards[0] = { ...hand.cards[1]! };
+  expect(planHandSeam(fresh, file, state, ui)).toBeNull();
+  expect(file).toEqual(before);
+  expect(fresh).toEqual(file.elements);
 });
