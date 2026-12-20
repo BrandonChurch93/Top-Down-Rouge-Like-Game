@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 20, 2026, status 487. 4:58 AM MT checkpoint on Astra. Phase 2 underway. MEASURED held Lance details now fit all three rank 3 placements on the landscape phone at 150 percent in the layout tests. Joined in trial U, not main. Tablet Banish still failed its timing check on G. STATED about 36 percent; planning Jan 13, 2027. No decision needed.
+
 - Dec 20, 2026, status 486. 4:31 AM MT checkpoint on Astra. Phase 2 underway. MEASURED the first tablet lesson and both other choices stay visible when holding the Lance for Halo at 125 percent on G. Trial T includes G and four other merges. Public game unchanged. STATED about 36 percent, planning Jan 13, 2027. No decision needed.
 
 - Dec 20, 2026, status 485. 3:59 AM MT checkpoint on Astra. Phase 2 underway. MEASURED at 150 percent Reroll no longer covers cards on PC or tablet in the trial. Holding the Lance still covers part of the first tablet lesson. No public change. STATED about 36 percent, planning Jan 13, 2027. No decision needed.
@@ -1460,9 +1462,14 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 617 - Tablet Choices at 125 Percent - 1024x768.jpg. 359928 B SHA256 881de2f15bf305a73de20061336f8e8d893278af7c6abf8b8bd7d08f68a09ff1.
 - Dusk Knight - Screenshot 618 - Tablet Halo Detail at 125 Percent - 1024x768.jpg. 355723 B SHA256 3e3f64a09b1db3bc33b1ef8f37e582809ff43c1a1b0aa61ef9b6e56c97d06fad.
 
-Next screenshot number: 619.
+- Dusk Knight - Screenshot 619 - Tablet Halo Detail at 150 Percent - 1024x768.jpg. 347392 B SHA256 da1cffe939e31f47eaf286071bcc357bed8efd4985515b178f2c563760787493.
+- Dusk Knight - Screenshot 620 - Tablet Reroll Help at 150 Percent - 1024x768.jpg. 363863 B SHA256 720171be9ddd2c61754d7fdc1ecc9457f8b4d8ca5c97945026616a00ce436731.
+
+Next screenshot number: 621.
 
 ## Clock
+
+Dec 20, 2026, status 487. MEASURED 486 marked 4:35:03 AM MT. Same task since 4:17:01 AM MT. Phase 2 284.57 h at 4:55 AM MT, not a budget. Quality game 0 h used/18 left, film 0/18. Score and lowest UNKNOWN. Review 1 still open, not blocking. No film renders, music, ElevenLabs use, new references, override or Planner decisions.
 
 Dec 20, 2026, status 486. MEASURED 485 marked 4:03:40 AM MT. Task start 4:17:01 AM MT, Phase 2 then 283.92 h (not a budget). Quality not started: game 0 h used/18 left, film 0/18. Score and lowest UNKNOWN. Review 1 nonblocking. No film renders, music, ElevenLabs, new references, override or Planner picks.
 
@@ -1894,6 +1901,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 20, 2026, status 487. Retain the late tablet result even though a later tap succeeded. No timeout extension. Do not assume an A-F choice, switch on a new layout, credit a lesson before its frame, or treat an isolated build as a release. Keep memory floors; reduce irrelevant inputs before another type run.
 
 - Dec 20, 2026, status 486. Keep full text, both other choices and tool access. No A-F pick assumed. Keep the inspection and flight fixes separate from activating the landscape redesign. Observe the actual Banish gate without changing the condition, wait, input or timeout. No claim about hardware from accelerated software.
 
@@ -2963,6 +2972,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 20, 2026, status 487. U still needs TypeScript, the PC build, page checks, broader regressions and landing checks. Review the J lesson fix against both changed U files, then prove visible submissions in the actual renderer. Still open: 15 O2673, O1569 plinth, landscape focus, caps and pulse room. Keep G2 inactive. Recheck the two covered alternatives and repeated Lance on the tablet at 150 percent.
 
 Dec 20, 2026, status 486. Full T type check then combined runtime and landing checks. Measure why Confirm on tablet 150 was late. Check rank 3 Lance in all three landscape slots at 150. Still open: 15 O2673, O1569 plinth, landscape focus, cap and pulse room and independent proof of visible-only lesson credit. Do not enable the new landscape layout yet.
 
@@ -4980,6 +4991,10 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 20, 2026, status 487. MEASURED Pine reproduced three missing held details on G when upgrading the Lance from rank 2 to 3. Red first; B widens only those sheets. Willow joined T and B in U. Lead verified both parents, tree, exact assertion names, raw report and cache. 503/503 in 26 files with no skips or marks. 8064 layout cases, including 672 at landscape 150, no detail lost. Not a hardware or full gate result.
+Yew software tablet 150 on G: prompt shut and one Banish spent by 1535 ms at tick 711/731. At 30038 ms only 721/731; the next card was not ready. Later 732/731 and card:0 chosen. 23 checks passed, readiness FAILED. 138/161 frame gaps over 500 ms. No cause inferred from this accelerated test alone.
+Three U builds match: 1130 files / 190184107 B, 664 reachable JS. Portrait and tablet post-checks separately traced empty cache dirs to Vite, retaining original stops. Ash, Rowan and Pine assigned one browser diagnostic each. Wide stopped at 4051.617 MiB below the 4096 floor. Cedar verified 4273 test names; compiler NOT run at 6713.723 MiB vs entry over 6800. Smaller selection proposed, not proof.
+
 Dec 20, 2026, status 486. MEASURED trial/level-up-486 T: Willow made five two-parent merges over J, joining pause/flight, Skip and tool values, Banish confirmation, hold and release, and instruction clearance. Lead matched raw commits, both parent diffs and all 12 paths, exact test identities, cache and reporter after fetch. 443/443 across 25 files, no skips or marks. Focused suite only.
 G software browser diagnostic with accelerated inputs, not full gate. PC 150 and tablet 125 passed 24 checks each. Tablet 150 passed 23 but missed prompt closed and first card ready within 30 s; then prompt absent, Banish 1 to 0, next tap chose. 135/158 frames over 500 ms, longest 4083 ms. Cause UNKNOWN.
 Aspen is checking all-project types on T; Pine is checking the corrected landscape test routes on G. Yew is tracing the tablet gate on G, private setup only so far. No repeat browser run approved. Retain first negative results. Linden reported a missed lesson being counted before submission on J and proposed a fix; inspect against the joined core and game before any transfer into Git.
@@ -5612,6 +5627,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 20, 2026, status 487. MEASURED 4 helpers running at 4:58 AM MT excluding lead: Ash landscape, Rowan tablet, Pine portrait, Cedar compiler inputs. Fewer than 10: integration and prior measurements returned, PC build stopped for memory, and further joins depend on the combined trial and lesson evidence. Fir notes only, not counted.
+
 Dec 20, 2026, status 486. MEASURED 3 working at 4:31 AM MT excluding lead: Aspen cm9697 (types), Pine cm9699 (landscape), Yew cm9700 (Banish). Fewer than 10: merge, pictures and isolated checks returned; the next code join depends on these results and the lesson review. Fir cm9684 notes only, not counted.
 
 Dec 20, 2026, status 485. MEASURED 3 working at 3:59 AM MT excluding lead: Spruce cm9570 (tablet), Locust cm9569/72 (lesson), Cedar cm9571 (project types). Fewer than 10 because the join, PC, tablet 150 and component workers returned; next integration needs the outstanding checks. Larch483 cm9561 notes only.
@@ -5930,6 +5947,8 @@ none
 none
 
 ## Push log
+
+- Dec 20, 2026, status 487. MEASURED 2894 heads 4:57 AM MT. Main 40919ba5005996b1f85b0218f126c685e028b74e unchanged, public 1:43 AM MT build published 2:18 AM. Notes parent ff1503eaadbaf8b1a9d8804d7bb42f5c93d7da55. G agent/ui-hand-plate-485 6ceeaf9b64c07e9490af03c545bccbacdf522548, T trial/level-up-486 ee8f29f166e516f2d90192c96ac8400079ada01e, B agent/ui-hand-banks-486 a4d1aebe6d4aeadaa68ea5aea3141848a95ef93f, U trial/level-up-487 f3d895d3e72b4581e1c493f35e4d1ad5a15b1ab9. No rebase or force.
 
 - Dec 20, 2026, status 486. MEASURED 2892 heads 4:30 AM MT. Main 40919ba5005996b1f85b0218f126c685e028b74e unchanged. Public still 1:43 AM MT main published 2:18 AM. Notes parent da6afb657d3987ad0f5c20dbbc19a40ae0b854ba. trial/level-up-485 5e0763278a8fb6202346419f6fae82f85b44e47d, agent/ui-g2-pause-485 ffce04ffd9ac4bed99fbfb3020aeb02324a252d9, agent/ui-g2-inspect-485 bd456f3d63ea4b642590ed964ac8e90ea9008e4b, agent/ui-hand-plate-485 6ceeaf9b64c07e9490af03c545bccbacdf522548, trial/level-up-486 ee8f29f166e516f2d90192c96ac8400079ada01e. No force or rebase.
 
@@ -6303,6 +6322,9 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 20, 2026, status 487. LOOKED AT 619. Tablet 150 percent on G, not public. Holding the Lance keeps the first instruction above Halo, stage 1 of 3, the healing effect and Gilded Spurs. The panel obscures two choices for the hold and the Lance appears again at right.
+- LOOKED AT 620. On the same hand all three choices are visible again. Reroll help sits above the cards at the upper right, clear of the instruction. Not a Banish still or a picture of U.
 
 - Dec 20, 2026, status 486. LOOKED AT 617. G tablet 125 percent. The first instruction is whole above the three cards. The Lance says the mount gains Halo, Blight Curse gives Blight Veins, and Trolls Heart shows the health figures. All four tools visible. Not public.
 - LOOKED AT 618. Holding the Lance replaces its own face. Stage 1 of 3, Halo, Each kill heals you a little, and Evolves with Gilded Spurs now fit below Choose a weapon or relic. Other choices unobscured. Different size from 615; not a same-size comparison.
