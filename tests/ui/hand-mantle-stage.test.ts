@@ -3,21 +3,23 @@
 // lesson receipt, verified kit frame or route through the carried screen.
 import { readFileSync } from 'node:fs';
 import { beforeAll, expect, it } from 'vitest';
-import { makeCore, toHand } from '../app/helpers';
+import { handLimit, makeCore, toHand, windowOf } from '../app/helpers';
 import { settingNumber } from '../../src/data/index';
 import { iconWidth } from '../../src/ui/beside';
 import { bindGeneratedFace } from '../../src/ui/binders/g2/hand-face';
 import { bindGeneratedHud } from '../../src/ui/binders/g2/hand-hud';
 import { bindGeneratedLesson } from '../../src/ui/binders/g2/hand-lesson';
+import { planHandMantle } from '../../src/ui/binders/g2/hand-mantle';
 import { bindQuotedTools } from '../../src/ui/binders/g2/hand-quote';
 import { bindGeneratedRead } from '../../src/ui/binders/g2/hand-read';
 import { FIRST_CARD } from '../../src/ui/binders/teach_captions';
 import { compose, iconPart, type Item } from '../../src/ui/compose';
 import { HAND_DEPTHS } from '../../src/ui/hand-moment';
-import { COMMITTED, wellOf } from '../../src/ui/kit-register';
+import { COMMITTED, frameIn, wellOf } from '../../src/ui/kit-register';
 import inputs from '../../src/ui/lay-hand.inputs.json';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { saidBy, widths, wordWidth } from '../../src/ui/own-words';
+import { ascentOf, capsOf, hangOf, inkRow, lineBase, TAIL_CLEAR_PX } from '../../src/ui/strip-words';
 import { sizeAt } from '../../src/ui/text-size';
 import { nameOf, words } from '../../src/ui/words';
 
@@ -55,17 +57,47 @@ function slots(c: Core, faces: Face[], file: LayoutFile, height: number) {
 
 // Place real detached fields on these static test hosts. Only the held
 // interior is under test; no inference of neighbor fit from these anchors.
-function host(f: Face, file: LayoutFile, box: number[]) {
+function host(f: Face, file: LayoutFile, box: number[], reserved = false) {
   const { row, tags, kind, title, evo, art, partners, pips, effect, mount } = f;
   const children: LayoutElement[] = [];
   const put = (el: LayoutElement, ...b: number[]) => children.push({ ...el, box: b });
   const [, , w] = box, pad = p.card_pad_pt, room = w - 2 * pad, air = p.step_min_pt;
   const tag = row.children!.find(e => e.name.startsWith('badge '))!.box!;
-  const spans = tags.map(t => wordWidth(t, file)! + 2 * p.tag_pad_pt +
-    (t.icon ? iconWidth(COMMITTED, { part: iconPart(t.icon), pt: 1 }, t.icon_h!) + t.gap! : 0));
+  const up = (n: number) => reserved ? Math.ceil(n * 10 - 1e-6) / 10 : n;
+  const spans = tags.map(t => up(wordWidth(t, file)! + 2 * p.tag_pad_pt * (reserved ? file.text_scale : 1) +
+    (t.icon ? iconWidth(COMMITTED, { part: iconPart(t.icon), pt: 1 }, t.icon_h!) + t.gap! : 0)));
   let tx = (w - spans.reduce((a, b) => a + b, 0) - (tags.length - 1) * p.tag_gap_pt) / 2;
   tags.forEach((t, i) => { put(t, tx, tag[1], spans[i], tag[3]); tx += spans[i] + p.tag_gap_pt; });
   const y = tag[1] + tag[3] + air;
+  // Measured variable-column witness only. Its unpatched well and art come
+  // from the same pristine file; no second application of the lesson delta.
+  if (reserved) {
+    const sample = file.elements.find(e => e.name === row.name)!.children!;
+    const well = sample[1], side = well.box![2], edge = p.partner_pt, gap = p.partner_gap_pt;
+    const step = p.pip_pt + p.pip_gap_pt, bank = step * pips.length - p.pip_gap_pt;
+    const wx = mount ? pad : pad + (bank - side) / 2;
+    const left = mount ? pad + side + gap : pad + bank + air, right = w - pad - left;
+    const h = sizeAt(kind, file), label = up(wordWidth(evo!, file)!);
+    const ky = mount ? y : up(frameIn(COMMITTED, row.part!, row.slice_pt)!.band + inputs.rule.rows_clear_pt);
+    const strip = label + gap + edge;
+    const ex = mount ? w - pad - strip : left + (right - strip) / 2;
+    const ey = mount ? ky : ky + h + air;
+    put(kind, left, ky, mount ? ex - gap - left : right, h);
+    put({ name: f.facts.card.item + ' well', part: well.part }, wx, y, side, side);
+    put(art, wx + air, y + air, ...sample[2].box!.slice(2));
+    put(evo!, ex, ey, label, h);
+    put(partners[0], ex + label + gap, ey, edge, edge);
+    const ty = ey + h + (mount ? gap : air), count = mount ? 1 : 2, th = count * sizeAt(title, file);
+    put({ ...title, lines: count }, left, ty, right, th);
+    const px = mount ? left + (right - bank) / 2 : pad, py = mount ? ty + th + gap : y + side + air;
+    pips.forEach((pip, i) => put(pip, px + step * i, py, p.pip_pt, p.pip_pt));
+    const start = Math.max(y + side, ty + th, py + p.pip_pt) + gap;
+    const lines = phone.line_lines + Number(!mount), block = up(lines * sizeAt(effect, file) * effect.line_height!);
+    put({ ...effect, lines }, pad, start, room, block);
+    if (mount) put({ ...mount.gains, lines: 1 }, pad, start + block + p.tag_pad_pt, room, up(h * p.line_height));
+    return { name: 'card ' + f.facts.card.item, role: row.role, part: row.part, slice_pt: row.slice_pt,
+      pin: row.pin, box, children };
+  }
   const well = row.children![1], side = well.box![2], edge = p.partner_pt;
   const left = pad + side + air, right = room - side - air, h = sizeAt(kind, file);
   put(well, pad, y, side, side);
@@ -90,7 +122,7 @@ function host(f: Face, file: LayoutFile, box: number[]) {
     pin: row.pin, box, children };
 }
 
-function open(height = 178) {
+function open(height = 178, tagTop?: number) {
   const c = makeCore('phoneSideways');
   const file: LayoutFile = JSON.parse(readFileSync('src/ui/laid/level_up/hand_standard_sideways_phone_t150.json', 'utf8'));
   c.setRideDevice('touch');
@@ -104,18 +136,28 @@ function open(height = 178) {
   };
   const first = fresh();
   const seats = slots(c, first.faces, file, height);
+  if (tagTop !== undefined) for (const box of seats) box[1] = tagTop + height - box[3];
+  const ready = first.faces.map((f, i) => host(f, file, seats[i], tagTop !== undefined));
+  const plan = planHandMantle(file, state, ui, c.layout(), ready, finger);
   const before = structuredClone({ file, state, seats });
   const picks = () => JSON.stringify(c.replay()!.inputs.filter(e => e.type === 'pick'));
   const prior = picks();
   function draw() {
     const { elements, faces } = fresh();
     const facts = JSON.stringify(ui);
-    const rows = faces.map((face, i) => host(face, file, seats[i]));
+    const rows: (LayoutElement & { children: LayoutElement[] })[] =
+      faces.map((face, i) => host(face, file, seats[i], tagTop !== undefined));
     faces.forEach((f, i) => { elements[elements.indexOf(f.row)] = rows[i]; });
     bindGeneratedHud(elements, file, state, ui);
     expect(bindQuotedTools(elements, file, state, ui, finger).status).toBe('bound');
     elements.splice(elements.indexOf(rows.at(-1)!) + 1, 0, { name: HAND_DEPTHS.behindPip, depth: HAND_DEPTHS.behindPip });
-    bindGeneratedRead(elements, file, state, ui);
+    const saved = structuredClone(rows);
+    const held = plan?.(file, state, ui, c.layout(), rows, finger);
+    expect(rows).toEqual(saved);
+    if (held) {
+      elements[elements.indexOf(rows[held.index])] = held.row;
+      rows[held.index] = held.row;
+    } else bindGeneratedRead(elements, file, state, ui);
     const laid = { ...file, elements };
     const key = JSON.stringify([c.screen(), c.layout(), c.store.textSizePct(), elements]);
     expect(c.prepareHand(file, laid)).toBeNull();
@@ -132,9 +174,9 @@ function open(height = 178) {
       return page.items.filter(visible).filter(({ rect: r }) => r.x >= b.x && r.x + r.width <= b.x + b.width &&
         r.y >= b.y && r.y + r.height <= b.y + b.height);
     };
-    return { rows, faces, page, key, targets, card, inside };
+    return { rows, faces, page, key, targets, card, inside, held };
   }
-  return { c, draw, file, seats };
+  return { c, draw, file, seats, plan, ready };
 }
 
 it('Holding the earned Lance explains the Halo heal inside its own card without repeating the jab or moving a target', () => {
@@ -169,4 +211,86 @@ it('Holding the earned Lance explains the Halo heal inside its own card without 
   c.handCancel();
   expect(c.handLift()).toBe('none');
   expect(draw().key).toBe(base.key);
+});
+
+it('Both reserved weapon interiors keep every line of the held offer and clear adjacent stems and tails', () => {
+  const { c, draw, seats, file } = open(178, 121);
+  const k = c.layout().pxPerUnit;
+  const base = draw();
+  expect(seats.map(b => b[2].toFixed(1))).toEqual(['269.2', '272.5', '144.3']);
+  for (const i of [0, 1]) {
+    expect(c.handRest(base.card(i))).toBe(true);
+    c.handRested(delay);
+    const read = draw(), f = read.faces[i], m = f.mount!;
+    expect(read.held?.index).toBe(i);
+    expect(read.held!.clearancePx).toBeGreaterThanOrEqual(TAIL_CLEAR_PX);
+    expect(read.targets).toEqual(base.targets);
+    const text = read.inside(i), shown = plain(text.map(e => e.text).join(' '));
+    expect(text.filter(t => plain(t.text) === plain(saidBy(f.title)))).toHaveLength(1);
+    expect(text.filter(t => plain(t.text) === plain(words(f.facts.element!.key)))).toHaveLength(1);
+    for (const e of [f.effect, m.gains, m.stageWord, m.benefit, f.partner!]) {
+      expect(shown.split(plain(saidBy(e)))).toHaveLength(2);
+    }
+    expect(shown).toContain(words(f.facts.element!.key));
+    const ink = text.map(t => {
+      expect(t.fit ?? 1).toBe(1);
+      const rise = ascentOf(t.sizePx, t.weight)!;
+      const bottom = hangOf(t.text, t.sizePx, t.weight) ?? 0;
+      const baseline = t.caps || t.ink ? inkRow(t.rect, capsOf(t.sizePx, t.weight)!, 0, 1) : lineBase(t, 1)!;
+      const y = baseline - (t.lift ?? 0);
+      return { left: t.rect.x, right: t.rect.x + t.rect.width, top: y - rise, foot: y + bottom };
+    });
+    for (const a of ink) for (const b of ink) {
+      if (a === b || a.right <= b.left || b.right <= a.left) continue;
+      expect(Math.max(b.top - a.foot, a.top - b.foot)).toBeGreaterThanOrEqual(TAIL_CLEAR_PX);
+    }
+    const own = read.card(i).drawn;
+    const all = read.rows[i].children;
+    const badgeFoot = Math.max(...all.filter(e => e.name.startsWith('badge ')).map(e => e.box![1] + e.box![3]));
+    for (const part of all.filter(e => !e.name.startsWith('badge '))) {
+      const [x, y, w, h] = part.box!;
+      expect(y - badgeFoot).toBeGreaterThanOrEqual(inputs.rule.rows_clear_pt);
+      expect(Math.min(x, own.width / k - x - w, own.height / k - y - h)).toBeGreaterThanOrEqual(p.card_pad_pt - 1e-6);
+      if (saidBy(part)) expect(wordWidth(part, file)!).toBeLessThanOrEqual(w);
+    }
+    for (const j of [0, 1, 2]) if (j !== i) expect(read.rows[j]).toEqual(base.rows[j]);
+    expect(c.handLift()).toBe('read');
+    expect(draw().key).toBe(base.key);
+  }
+});
+
+it('A changed allocation or owner, interrupted finger and resized frame cannot inherit a read', () => {
+  const { c, file, ready, plan, draw } = open();
+  const state = c.state()!, ui = c.ui(), layout = c.layout();
+  const before = structuredClone(ready);
+  const start = (rows: LayoutElement[]) => planHandMantle(file, state, ui, layout, rows, finger);
+  const wrong = structuredClone(ready);
+  wrong[0].children.find(e => e.name.endsWith(' name'))!.name_id = wrong[1].children.find(e => e.name.endsWith(' name'))!.name_id;
+  expect(start(wrong)).toBeNull();
+  const short = structuredClone(ready);
+  short.forEach(r => { r.box[3] = inputs.floors.finger_pt; });
+  expect(start(short)).toBeNull();
+  expect(planHandMantle(null, state, ui, layout, ready, finger)).toBeNull();
+  expect(planHandMantle({ ...file, text_scale: 1 }, state, ui, layout, ready, finger)).toBeNull();
+  expect(planHandMantle({ ...file, shape: 'computer' }, state, ui, layout, ready, finger)).toBeNull();
+  const base = draw();
+  expect(c.handRest(base.card(0))).toBe(true);
+  c.handRested(delay);
+  const apply = () => plan!(file, state, ui, c.layout(), ready, finger);
+  expect(apply()?.index).toBe(0);
+  expect(start(ready)).toBeNull();
+  expect(plan!(file, state, ui, layout, ready, { ...finger, fingerLast: false })).toBeNull();
+  const shifted = structuredClone(ready);
+  shifted[1].box[0] += p.step_min_pt;
+  expect(plan!(file, state, ui, layout, shifted, finger)).toBeNull();
+  c.handCancel();
+  expect(apply()).toBeNull();
+  expect(c.handLift()).toBe('none');
+  expect(c.handRest(base.card(1))).toBe(true);
+  c.handRested(delay);
+  c.setWindow(windowOf('phoneSideways'));
+  for (let i = 0; i < handLimit() && c.layout() === layout; i++) c.step();
+  expect(c.layout()).not.toBe(layout);
+  expect(apply()).toBeNull();
+  expect(ready).toEqual(before);
 });
