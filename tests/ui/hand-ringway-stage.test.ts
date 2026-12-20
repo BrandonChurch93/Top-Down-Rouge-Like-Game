@@ -9,6 +9,7 @@ import rules from '../../src/data/ui/rules.json';
 import styles from '../../src/data/ui/styles.json';
 import { bindGeneratedHud } from '../../src/ui/binders/g2/hand-hud';
 import { bindGeneratedLesson } from '../../src/ui/binders/g2/hand-lesson';
+import { reserveHandRingway } from '../../src/ui/binders/g2/hand-ringway';
 import { spaceHandTools } from '../../src/ui/binders/g2/hand-spacing';
 import { bindGeneratedTitle } from '../../src/ui/binders/g2/hand-title';
 import { FIRST_CARD } from '../../src/ui/binders/teach_captions';
@@ -49,7 +50,10 @@ it('the first keyboard lesson keeps every hard cap and its outer focus inside th
   bindGeneratedHud(fresh, file, state, ui);
   const spaced = spaceHandTools(fresh, file, state, ui, input, layout);
   if (spaced.status !== 'bound') throw new Error(spaced.reason);
-  const elements = spaced.elements;
+  const reserved = reserveHandRingway(file, state, ui, input, core.window(), core.store.textSizePct() / 100);
+  if (reserved.status !== 'reserved') throw new Error(reserved.reason);
+  expect(reserved.faces).toBe('pending');
+  const elements = reserved.hosts;
   const title = bindGeneratedTitle(elements, file, state, ui);
   if (!title.ok) throw new Error(title.reason);
   const page = compose({ ...file, elements: title.elements }, layout,
@@ -101,4 +105,55 @@ it('the first keyboard lesson keeps every hard cap and its outer focus inside th
     expect((tag - shade.y - shade.height) / k).toBeGreaterThanOrEqual(inputs.lesson.clear_pt);
     expect(card.children).toEqual(fresh.find(e => e.name === card.name)!.children);
   }
+  // Only the y origin may differ. In particular the real charge, payout,
+  // nested key text, widths, pin, role and disabled state stay attached.
+  expect(elements.map(e => e.name)).toEqual(spaced.elements.map(e => e.name));
+  const hudEnd = elements.findIndex(e => e.name === 'head plate');
+  expect(hudEnd).toBeGreaterThan(0);
+  expect(elements.slice(0, hudEnd)).toEqual(spaced.elements.slice(0, hudEnd));
+  for (const [i, e] of elements.entries()) {
+    const original = spaced.elements[i];
+    const box = [...e.box!];
+    box[1] = original.box![1];
+    expect({ ...e, box }).toEqual(original);
+  }
+});
+
+it('declines the reference opening and splits each extra point equally across the clear gaps', () => {
+  const { core, facts } = opening(0);
+  const { file, ui, state, bindings } = facts;
+  const before = structuredClone(facts);
+  const input = { lastDevice: 'keys', bindings, ownKeys, capCode } as const;
+  const win = core.window();
+  // Independent candidate windows for a static layout, not a mid-hand resize.
+  const plan = (more: number) => reserveHandRingway(file, state, ui, input,
+    { ...win, name: null, height: win.height + more }, file.text_scale);
+  const base = plan(0);
+  if (base.status !== 'unresolved' || base.reason !== 'height') throw new Error('expected a height boundary');
+  expect(base.missing).toBeCloseTo(25.2725, 5);
+  const edge = Math.ceil(base.missing * win.deviceScale);
+  expect(plan(edge - 1)).toMatchObject({ status: 'unresolved', reason: 'height' });
+  const fit = plan(edge), taller = plan(edge + win.deviceScale);
+  if (fit.status !== 'reserved' || taller.status !== 'reserved') throw new Error('expected room at the boundary');
+  expect(taller.clear - fit.clear).toBeCloseTo(0.5);
+  expect(taller.margin).toBe(fit.margin);
+  expect(facts).toEqual(before);
+});
+
+it('never treats a different device or a changed opening host as the reserved keyboard lesson', () => {
+  const { core, facts } = opening(36);
+  const { file, ui, state, bindings } = facts;
+  const before = structuredClone(facts);
+  const input = { lastDevice: 'keys', bindings, ownKeys, capCode } as const;
+  const win = core.window();
+  const plan = (source: LayoutFile | null) => reserveHandRingway(source, state, ui, input, win, file.text_scale);
+  expect(plan(null).status).toBe('unresolved');
+  const changed = structuredClone(file);
+  changed.elements.find(e => e.name === 'tool skip xp')!.box![1] += 1;
+  expect(plan(changed).status).toBe('unresolved');
+  expect(reserveHandRingway(file, state, ui, null, win, file.text_scale).status).toBe('unresolved');
+  expect(reserveHandRingway(file, state, ui, input, win, rules.text_scales[1]).status).toBe('unresolved');
+  core.setRideDevice('touch');
+  expect(reserveHandRingway(file, state, core.ui(), input, win, file.text_scale).status).toBe('unresolved');
+  expect(facts).toEqual(before);
 });
