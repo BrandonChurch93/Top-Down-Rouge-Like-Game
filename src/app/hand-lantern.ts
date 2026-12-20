@@ -27,7 +27,7 @@ interface Input {
 }
 
 function waiting(lifts: LiftChoice, core: Core) {
-  if (lifts.holds('Enter') || lifts.holds('NumpadEnter') || PAD_SOURCES.some(s => lifts.holds(s))) return true;
+  if (lifts.holds('Enter') || lifts.holds('NumpadEnter') || lifts.holds('Space') || PAD_SOURCES.some(s => lifts.holds(s))) return true;
   const keys = core.bindings().keyboard ?? ownKeys();
   return QUICKS.some(row => (keys[row] ?? ownKeys()[row] ?? []).some(cap => {
     const code = cap && capCode(cap);
