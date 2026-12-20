@@ -184,6 +184,7 @@ export const SEAM = {
   },
   /** The controls a key or a controller's focus does not stand on. */
   noFocus: ['pause'],
+  landStart: (screen, wanted) => screen.id === 'land_view' && wanted === 'menu.land.start',
   /**
    * A CONTROL THAT THE KEYS AND THE CONTROLLER PRESS BY A CONFIRM WHERE THEIR FOCUS STANDS, and not by going to
    * it (the lead's ruling fr7za of Dec 11, 2026, 6:20 AM MT, (a): "With keys or a controller the focus moves
@@ -192,9 +193,12 @@ export const SEAM = {
    * `takeIntent`). The World Map's ENTER is no stop of the focus: the Confirm on the plaque of the land in
    * focus is the press of it. True where `wanted` is such a control of the screen and `focus` a control the
    * Confirm is made on for it. tests/capture/playproof-map-keys.test.ts holds the names to the app's own and
-   * rides the proof's keys over the app's own map.
+   * rides the proof's keys over the app's own map. On the Land view Confirm on the selected seal
+   * starts its level (kit/addenda/055, rules 1, 2 and 7). This checks the name only: the device
+   * must also see the seal picked and START available (playproof-land-keys.test.ts).
    */
   confirmedFrom(screen, wanted, focus) {
+    if (SEAM.landStart(screen, wanted)) return typeof focus === 'string' && /^seal_[1-9]\d*$/.test(focus);
     return screen.id === 'world_map' && wanted === 'menu.map.enter' && typeof focus === 'string' && focus.startsWith('menu.map.land.');
   },
   keys: {
@@ -1116,7 +1120,7 @@ export function fingerDevice(opened, grid, stick) {
   return driver('touch', opened, grid, stick);
 }
 
-export function driver(input, { page, cdp }, grid, stick, settle = null) {
+export function driver(input, { page, cdp }, grid, stick, settle = null, { fake = false } = {}) {
   const sent = { events: 0 };
   // The focus of the keys and the controller is read from the page (window.showcase.focus(), a thin call onto
   // Game.focus(); the lead's ruling of Dec 2, 11:06 PM MT, point 2). The follower above reckons it beside the
@@ -1159,6 +1163,25 @@ export function driver(input, { page, cdp }, grid, stick, settle = null) {
       if (read !== null && !reckoned.includes(read)) sent.focusApart = (sent.focusApart ?? 0) + 1;
       // Each follower is brought to the page's word; where the page gives none, the rule of main stands in.
       if (read !== null) focus.set(now.screen, now.controls, read);
+      // Never walk to START: even one step can pick a different level and replace START with its
+      // lock line. The focus alone is not a selection (a pointer may have picked another seal).
+      // Check the actual page again, together, before the one allowed Confirm. No map-style retry.
+      // Only an explicit --fake run has a synthetic Land view with START as its sole stop.
+      if (!fake && SEAM.landStart(screen, control.id)) {
+        if (!look || !control.enabled || !SEAM.confirmedFrom(screen, control.id, read)
+          || !controls.some((c) => c.id === read && c.enabled)) return false;
+        const selected = await page.evaluate(([seal, start, from]) => {
+          const api = window.showcase;
+          if (api.screen().id !== from || api.focus() !== seal) return false;
+          const current = api.controls();
+          const placed = window.game?.placed?.(seal);
+          return placed?.picked === true && !placed.unseen
+            && [seal, start].every((id) => current.some((c) => c.id === id && c.enabled));
+        }, [read, control.id, screen.id]);
+        if (!selected) return false;
+        await confirm();
+        return (await look()).screen.id === 'loadout';
+      }
       if ((read ?? reckoned[0]) === control.id) { await confirm(); return true; }
       // A control pressed by a Confirm where the focus stands (SEAM.confirmedFrom: the World Map's ENTER, from
       // the plaque of the land in focus): the Confirm is made in place, once. Where the screen still stands
@@ -1345,6 +1368,12 @@ export function steersTaken(asked, inputs) {
 /** PICK: how many times running the rider may give one answer on one screen before the proof says the page does not take it. */
 const LIVE_STALL = 600;
 
+/** The route must not try START again after the device refused it or Confirm left the Land view standing. */
+export async function pressRouteLead(device, screen, controls, id, look) {
+  const pressed = await device.press(needControl(controls, id, `the way on from ${screen.id}`), controls, screen, look);
+  if (pressed === false && SEAM.landStart(screen, id)) throw new Error('The selected level did not open Loadout from the Land view.');
+}
+
 export async function playRoute(opened, device, tape, routeName, dir, live = null) {
   const { page } = opened;
   const route = SEAM.routes[routeName];
@@ -1393,7 +1422,7 @@ export async function playRoute(opened, device, tape, routeName, dir, live = nul
     const id = SEAM.lead(screen);
     if (id === null || guard > 12) throw new Error(`The route ${routeName} stands on the screen ${screen.id}${screen.moment ? `/${screen.moment}` : ''} and the proof knows no control that leads on.`);
     const controls = await controlsNow(screen);
-    await device.press(needControl(controls, id, `the way on from ${screen.id}`), controls, screen, look);
+    await pressRouteLead(device, screen, controls, id, look);
     // A press that the page takes only when asked for a step: one step, when nothing moved by itself.
     const stands = async () => { const now = await call(page, 'screen'); return now.id === screen.id && now.moment === screen.moment && (await call(page, 'clock')) === null; };
     if (await stands()) await call(page, 'advance', 1);
@@ -2395,7 +2424,7 @@ export async function main(a = args()) {
             // A fresh page for each route: a run on hand does not end when a screen is opened from outside.
             if (opened) await closePage(opened, result);
             opened = await openPage(browser, server.url, window, input);
-            let device = driver(input, opened, rules.sim.STEER_GRID, await stickRules(rules));
+            let device = driver(input, opened, rules.sim.STEER_GRID, await stickRules(rules), null, { fake });
             if (device.connect) await device.connect();
             // What the page itself names as a stand-in (Game.standIns()): said once, kept with each result.
             result.standIns = await opened.page.evaluate(() => Object.values(window.showcase.info().game?.standIns ?? {}).flat().map((s) => String(s.id ?? s)));
@@ -2414,7 +2443,7 @@ export async function main(a = args()) {
                 for (const file of played.stills) rmSync(at(file), { force: true });
                 await closePage(opened, result);
                 opened = await openPage(browser, server.url, window, input);
-                device = driver(input, opened, rules.sim.STEER_GRID, await stickRules(rules));
+                device = driver(input, opened, rules.sim.STEER_GRID, await stickRules(rules), null, { fake });
                 if (device.connect) await device.connect();
               }
               // Under --gate a ride has its time (GATE_TIME): past it its page is closed and the pair is NOT GREEN.
