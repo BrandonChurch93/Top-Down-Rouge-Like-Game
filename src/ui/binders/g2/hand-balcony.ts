@@ -1,6 +1,8 @@
 // 037, 038, H6. A stationary keyboard hand, not a route or a credit receipt.
 // The held PC forms lend their typography, semantic bindings and cut pieces,
 // not a set of Y coordinates to translate. Nothing here opens or loads a form.
+import type { HandFrame } from '../../../app/hand-submit';
+import type { LiftChoice } from '../../../app/lift-choice';
 import { settingNumber } from '../../../data/index';
 import styles from '../../../data/ui/styles.json';
 import { SKIP_FLOOR_XP } from '../../../sim/cards/index';
@@ -8,6 +10,7 @@ import { toolTold, type ToolTold } from '../../../sim/cards/told';
 import type { State } from '../../../sim/contract/types';
 import { bound } from '../../bound';
 import type { Line } from '../../card-lines';
+import { compose, type Composed, type ComposeOptions } from '../../compose';
 import { HAND_STANDARD, runScreen } from '../../flow';
 import { HAND_DEPTHS } from '../../hand-moment';
 import { itemOf } from '../../item-art';
@@ -311,10 +314,10 @@ function caption(held: LayoutFile, key: string, moment: string, scale: number, r
   return placed({ ...original, children }, 0, 0, w, h);
 }
 
-function plan(f: Frame): LayoutFile {
+function plan(f: Frame, landing?: Landing): LayoutFile {
   const { source, carried, state, ui, layout, first, second, base } = f;
   const hand = state?.run.overlay, focus = ui.handFocus, moment = ui.handMoment;
-  check(f.clear === true && f.owner === 'keys' && f.pressed === false && f.current(f)
+  check(f.clear === true && f.owner === 'keys' && (landing ? f.pressed === true : f.pressed === false) && f.current(f)
     && state && hand?.kind === 'hand' && hand.handNo === 1 && hand.op === 1 && hand.cards.length === 3
     && hand.banishAsk === null && !state.run.pause && !state.run.end && !state.run.frozen && state.run.gateTick >= hand.inputFrom
     && !state.xp.handQueue.length && state.xp.handsShown === hand.handNo && state.xp.level === hand.level
@@ -425,4 +428,121 @@ export function handBalcony(f: Frame): LayoutFile | null {
     if (error === unavailable) return null;
     throw error;
   }
+}
+
+// A prior visible submission can authorize continuation, never entry. Only
+// weak identities and values survive a step; no host is copied forward.
+interface Landing {
+  code: string;
+  id: string;
+  deal: string;
+  owners: WeakSet<object>[];
+  targets: string;
+  lessons: string;
+}
+interface Contact {
+  lifts: LiftChoice;
+  pending: string[];
+  page: Composed;
+  frame: HandFrame | null;
+}
+const targets = (p: Composed) => JSON.stringify(p.controls.map(({ id, name, hit, drawn, enabled, unseen }) =>
+  [id, name, hit, drawn, enabled, unseen]));
+const lessons = (file: LayoutFile) => JSON.stringify(platesOf(file.elements).map(p => p.plate.box));
+const deal = (f: Frame) => JSON.stringify([f.state?.run.overlay, f.state?.charges, f.state?.xp,
+  f.ui.lessonsSeen, f.ui.lesson, f.bindings, f.layout, f.flashing]);
+function owners(f: Frame, lifts: LiftChoice) {
+  const h = f.state?.run.overlay;
+  return [lifts, f.source, f.first, f.second, f.base, f.state, f.ui, f.layout, h,
+    ...(h?.kind === 'hand' ? h.cards : [])];
+}
+
+/** One instance per game. The seal is installed after kit acceptance. A
+ * press must start on the very picture returned from a visible submit. */
+export function balconyRail() {
+  let epoch = {};
+  let shown = new WeakMap<HandFrame, (code: string, id: string, page: Composed) => Landing | null>();
+  let active: Landing | null = null;
+  let previous = new WeakMap<HandFrame, (page: Composed) => boolean>();
+  function clear() {
+    epoch = {};
+    shown = new WeakMap();
+    previous = new WeakMap();
+    active = null;
+    return null;
+  }
+  function land(code: string, id: string, page: Composed | null, frame: HandFrame | null) {
+    if (active || !page || !frame || !previous.get(frame)?.(page)) return clear();
+    const token = shown.get(frame)?.(code, id, page);
+    if (!token) return clear();
+    shown.delete(frame);
+    active = token;
+    return token.id;
+  }
+  function offer(f: Frame, input: Contact, options: ComposeOptions) {
+    const { lifts, pending, page, frame } = input;
+    const held = active;
+    if (held ? !f.pressed || pending.length !== 1 || pending[0] !== held.code || !lifts.holds(held.code)
+        || !frame || !previous.get(frame)?.(page) || held.targets !== targets(page) || held.deal !== deal(f)
+        || owners(f, lifts).some((o, i) => !o || !held.owners[i]?.has(o))
+      : f.pressed || pending.length) return clear();
+    const turn = epoch;
+    let laid: LayoutFile;
+    try { laid = plan(f, held ?? undefined); }
+    catch (error) {
+      if (error === unavailable) return clear();
+      throw error;
+    }
+    const plates = lessons(laid);
+    const expected = targets(compose(laid, f.layout, options));
+    if (held && (plates !== held.lessons || expected !== held.targets)) return clear();
+    const source = f.source!, at = deal(f), ids = owners(f, lifts).map(o => new WeakSet<object>([o!]));
+    if (epoch !== turn || held !== active || !f.current(f)) return clear();
+    return { laid, protect: guard(turn, held, source, at, ids, plates, expected) };
+  }
+  // Kept separate from offer: a receipt must not close over the previous
+  // picture, the bound hosts or the frame it replaced.
+  function guard(turn: object, held: Landing | null, source: LayoutFile, at: string,
+    ids: WeakSet<object>[], plates: string, expected: string) {
+    return (picture: Composed, raw: HandFrame, live: (p: Composed, frame: HandFrame) => boolean,
+      choice: (code: string) => string | null): HandFrame | null => {
+      const geometry = targets(picture), saved = JSON.stringify(picture);
+      if (turn !== epoch || held !== active || geometry !== expected || !raw.current(source, picture)
+        || (held && geometry !== held.targets)) return clear();
+      const controls = picture.controls.slice(), items = picture.items.slice();
+      const unchanged = (p: Composed) => p === picture && saved === JSON.stringify(p)
+        && controls.every((c, i) => p.controls[i] === c) && items.every((item, i) => p.items[i] === item);
+      const result: HandFrame = {
+        current: (file, p) => turn === epoch && previous.has(result) && held === active && file === source && p === picture
+          && raw.current(file, p) && live(p, result) && unchanged(p),
+        submit(p, surface) {
+          shown.delete(result);
+          let before = false, rendered = false, after = false;
+          raw.submit(p, {
+            visible() {
+              const ok = surface.visible() && result.current(source, p);
+              if (rendered) after = ok; else before = ok;
+              return ok;
+            },
+            render(q) {
+              const actual = surface.render(q);
+              rendered = q === picture && actual === picture;
+              return actual;
+            },
+          });
+          if (!before || !rendered || !after || !result.current(source, p)) { clear(); return; }
+          if (!held) shown.set(result, (code, id, presented) => {
+            const row = controls.filter(c => c.id === id && c.enabled && !c.unseen);
+            return row.length === 1 && id.startsWith('card:') && choice(code) === id
+              && result.current(source, presented)
+              ? { code, id, deal: at, owners: ids, targets: geometry, lessons: plates } : null;
+          });
+        },
+      };
+      shown = new WeakMap();
+      previous = new WeakMap([[result, unchanged]]);
+      return result;
+    };
+  }
+  return { offer, land, clear };
 }
