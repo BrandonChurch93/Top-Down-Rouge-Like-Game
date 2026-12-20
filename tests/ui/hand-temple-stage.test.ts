@@ -2,13 +2,16 @@
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import type { CisternDraw } from '../../src/app/hand-cistern';
+import { secondFinger } from '../../src/app/inputs/lists';
 import { TapWatch } from '../../src/app/inputs/tap';
+import { Thumbs } from '../../src/app/inputs/touch';
 import { settingNumber } from '../../src/data/index';
 import { cardTold } from '../../src/sim/cards/told';
 import { factsOf } from '../../src/sim/weapons/recipes';
 import { iconWidth } from '../../src/ui/beside';
 import { handRoom, handRoomPct } from '../../src/ui/binders/first-hand-lesson';
 import { roomUnderBanner } from '../../src/ui/binders/g2/banner-room';
+import { reserveTemple } from '../../src/ui/binders/g2/hand-temple';
 import { PANE } from '../../src/ui/binders/hand-detail';
 import { handCards } from '../../src/ui/binders/hand-parts';
 import { FIRST, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../../src/ui/binders/teach_captions';
@@ -18,9 +21,11 @@ import { pctOf } from '../../src/ui/chest-extras';
 import { compose, type Composed, type Control, type Item } from '../../src/ui/compose';
 import { formMoment, HAND_STANDARD } from '../../src/ui/flow';
 import { itemOf } from '../../src/ui/item-art';
-import { COMMITTED, wellOf } from '../../src/ui/kit-register';
+import { COMMITTED, COMMITTED_FAULTS, rowOf, wellOf } from '../../src/ui/kit-register';
+import inputs from '../../src/ui/lay-hand.inputs.json';
 import { loadedLayout, loadLayout, type LayoutFile } from '../../src/ui/layouts';
 import { widths } from '../../src/ui/own-words';
+import { capsOf } from '../../src/ui/strip-words';
 import { textScales, type Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { handLimit, SEED, stepTo, windowOf } from '../app/helpers';
@@ -46,6 +51,7 @@ beforeAll(async () => {
   await widths();
   for (const p of [handRoomPct(), pct]) await loadLayout(screens[0], HAND_MOMENTS.first, 'ipad', p);
   for (const m of [HAND_STANDARD.moment, 'hand_pick_banish', 'hand_pick_hold']) await loadLayout(HAND_STANDARD.id, m, 'ipad', pct);
+  await loadLayout('banish_confirm', formMoment('banish_confirm', 'banish_new', 'ipad', pct), 'ipad', pct);
 });
 
 function hand(c: Core) {
@@ -80,10 +86,15 @@ function actual(c: Core, contact: Contact = null) {
   return { original, draw };
 }
 type Draw = (original: LayoutFile, draw: CisternDraw) => LayoutFile;
-function route(_c: Core): Draw {
-  return original => original;
+function route(c: Core): Draw {
+  const { original, draw } = actual(c);
+  const saved = () => JSON.stringify([original, draw.room.file, draw.state, draw.facts, c.replay()!.inputs]);
+  const before = saved();
+  const reserved = reserveTemple(original, draw, null);
+  expect(saved()).toBe(before);
+  return reserved ?? (original => original);
 }
-function picture(c: Core, render: Draw, contact: Contact = null) {
+function picture(c: Core, render: Draw, contact: Contact = null, kitReady = true) {
   const { original, draw } = actual(c, contact);
   const source = draw.room.file;
   const snapshot = () => JSON.stringify([source, lesson(pct), lesson(handRoomPct()), original,
@@ -97,7 +108,12 @@ function picture(c: Core, render: Draw, contact: Contact = null) {
     scroll: {}, shut: c.shut, cut: p => COMMITTED.parts[p] !== undefined,
     well: (p, r) => wellOf(COMMITTED, p, r), iconWidth: (p, h) => iconWidth(COMMITTED, p, h) });
   // Committed kit, not a claim about a browser's resident textures.
-  const frame = seal?.(page) ?? null;
+  expect(COMMITTED_FAULTS).toEqual([]);
+  const pieces = page.items.flatMap(i => i.kind !== 'text' && i.piece ? [i.piece] : []);
+  for (const piece of pieces.filter(p => ['plate.lesson', 'card.frame.default', 'badge.count', 'badge.count.wide'].includes(p.part))) {
+    expect(rowOf(COMMITTED, piece)).not.toBeNull();
+  }
+  const frame = kitReady ? seal?.(page) ?? null : null;
   return { frame, page, key, source, laid, original };
 }
 type Picture = ReturnType<typeof picture>;
@@ -183,5 +199,187 @@ it('The first tablet hand keeps each primary statement and mount benefit readabl
     expect(page.controls.flatMap(regions).some(r => meets(r, observed.lesson!))).toBe(false);
     expect(tools(page)).toHaveLength(4);
     if (n % 3 === 0) expect(sample.key).toBe(open.key);
+    const cells = page.controls.filter(t => t.id.startsWith('card:'));
+    const k = c.layout().pxPerUnit;
+    const title = page.items.filter(ink).find(i => i.text === words('run.card.title'))!;
+    const levels = page.items.filter(ink).filter(i => i.text === words('run.hud.level', { run_level: c.state()!.xp.level })
+      && i.rect.x > c.layout().widthPx / 2 - i.rect.width);
+    expect(levels).toHaveLength(1);
+    const pill = levels[0]!;
+    expect(page.items.filter(i => i.kind === 'rect' && i.alpha > 0 && i.piece?.part === 'pill.dark'
+      && meets(i.rect, pill.rect))).toHaveLength(1);
+    const hint = page.items.filter(ink).find(i => plain(i.text) === words(FIRST_CARD))!;
+    const top = (i: typeof title) => i.rect.y + (i.rect.height - capsOf(i.sizePx, i.weight)!) / 2;
+    const outer = (c.layout().heightPx - Math.max(...tools(page).flatMap(regions).map(foot))) / k;
+    const upper = (top(hint) - foot(pill.rect)) / k;
+    expect(Math.abs(outer - top(title) / k)).toBeLessThanOrEqual(inputs.rule.within_pt);
+    expect(Math.abs(upper - observed.lower)).toBeLessThanOrEqual(inputs.rule.within_pt);
+    const slots = page.items.filter(i => i.kind === 'rect' && i.piece?.part === 'slot.hud');
+    expect(slots.length).toBeGreaterThan(0);
+    expect(Math.min(...cells.flatMap(regions).map(r => r.y)) - Math.max(...slots.map(i => foot(i.rect))))
+      .toBeGreaterThanOrEqual(k * inputs.rule.rows_clear_pt);
+    for (const cell of cells) {
+      expect(Math.min(cell.hit.width, cell.hit.height)).toBeGreaterThanOrEqual(k * inputs.floors.finger_pt);
+      const items = page.items.filter(ink).filter(i => meets(i.rect, cell.drawn));
+      for (const item of items) {
+        expect(item.fit ?? 1, item.text).toBeGreaterThanOrEqual(1);
+        expect(item.clip).toBeUndefined();
+        expect(plain((item.told ?? [item.text]).join(' '))).toBe(plain(item.text));
+        expect(item.sizePx).toBeGreaterThanOrEqual(k * inputs.floors.text_pt);
+        expect(item.rect.x).toBeGreaterThanOrEqual(cell.drawn.x);
+        expect(right(item.rect)).toBeLessThanOrEqual(right(cell.drawn));
+      }
+    }
+    for (const [i, card] of hand(c).cards.entries()) {
+      const m = cardTold(c.state()!, card).mount;
+      if (m) {
+        expect(observed.rows[i]!).toContain(words('run.card.badge_mutation'));
+        expect(observed.rows[i]!).toContain(words('run.card.mutation_line', { stage: words('card.mutation.' + m.id + '.name') }));
+      }
+      expect(observed.rows[i]!).toContain(words('run.card.badge_new'));
+      if (n === 2 + i * 3) expect(labels(page, cells.find(t => t.name === PANE)!.drawn)).toContain(nameOf(card.item!));
+    }
+    if (!n) console.log('temple measures', JSON.stringify({ outer, upper, slots: slots.map(i => i.rect),
+      items: page.items.filter(ink).map(i => [i.text, i.rect, i.sizePx, i.told]), targets: page.controls.map(t => [t.id, t.enabled]) }));
   }
+});
+
+const stock = (c: Core) => JSON.stringify([hand(c).cards, c.state()!.charges]);
+function submit(v: Picture, visible = true) {
+  const calls: Composed[] = [];
+  v.frame!.submit(v.page, { visible: () => visible, render(p) { calls.push(p); return p; } });
+  expect(calls).toHaveLength(1);
+  expect(calls[0]).toBe(v.page);
+}
+function close(c: Core, render: Draw, credited: boolean) {
+  const p = picture(c, render), place = c.ui().handOpen!, row = choices(p.page)[place]!;
+  const t = down(c, p, row).up(p.page, row, long() / 2)!;
+  expect(t.id).toBe(row.id);
+  expect(c.act(t.id, t.along)).toBe('input');
+  expect(c.ui().lessonsSeen).not.toContain(FIRST_CARD);
+  until(c, () => {
+    const h = c.state()!.run.overlay;
+    return h?.kind !== 'hand' || h.handNo !== FIRST;
+  });
+  expect(c.replay()!.inputs.filter(i => i.type === 'pick')).toMatchObject([{ position: place }]);
+  expect(c.ui().lessonsSeen?.filter(k => k === FIRST_CARD)).toEqual(credited ? [FIRST_CARD] : []);
+}
+
+it('The tablet keeps a single landing through slide and read and credits only visible submission on close', () => {
+  const c = earned(), render = route(c), v = picture(c, render), before = structuredClone(c.replay()!.inputs);
+  const { draw, original } = actual(c);
+  expect(reserveTemple(original, draw, v.page)).toBeNull();
+  expect(render(original, { ...draw, facts: { ...draw.facts } })).toBe(original);
+  expect(render(original, { ...draw, room: { ...draw.room, file: structuredClone(draw.room.file) } })).toBe(original);
+  const [a, b] = choices(v.page);
+  const press = down(c, v, a!);
+  c.handRested(long());
+  const held = picture(c, render, press.contact);
+  const { stick } = new Thumbs(c.layout().pxPerUnit, name => c.store.setting(name));
+  stick.fit(c.layout().scale * c.window().deviceScale);
+  const end = centre(b!.hit);
+  expect(press.taps.stays(press.rest.pointer, end.x, end.y, (x, y) => stick.rests(x, y))).toBe(false);
+  const moved = picture(c, render, { ...press.contact, page: held.page, frame: held.frame });
+  expect(geometry(moved.page)).toEqual(geometry(v.page));
+  expect(press.up(moved.page, b!, long())).toBeNull();
+  const next = picture(c, render), read = down(c, next, choices(next.page)[1]!);
+  c.handRested(long());
+  const visible = picture(c, render, read.contact);
+  expect(visible.frame!.current(visible.source, visible.page)).toBe(true);
+  submit(visible); submit(visible);
+  expect(read.up(visible.page, b!, long())).toBeNull();
+  expect(c.replay()!.inputs).toEqual(before);
+  close(c, render, true);
+  console.log('temple receipt', c.ui().lessonsSeen);
+});
+
+it('A held Banish tool and cancelled question preserve the same tablet targets and inventory', () => {
+  const c = earned(), render = route(c), open = picture(c, render), initial = stock(c), start = c.replay()!.inputs.length;
+  const tool = tools(open.page).find(t => t.id === 'run.card.tool_banish')!;
+  const press = down(c, open, tool);
+  c.handRested(long());
+  const read = picture(c, render, press.contact);
+  expect(geometry(read.page)).toEqual(geometry(open.page));
+  expect(labels(read.page, read.page.controls.find(t => t.name === PANE)!.drawn)).toContain(words('run.card.help_banish'));
+  expect(press.up(read.page, tool, long())).toBeNull();
+  const next = picture(c, render), target = tools(next.page).find(t => t.id === tool.id)!;
+  const tap = down(c, next, target).up(next.page, target, long() / 2)!;
+  expect(c.act(tap.id, tap.along)).toBe('screen');
+  const step = picture(c, render);
+  expect(geometry(step.page)).toEqual(geometry(open.page));
+  expect(step.page.items.filter(ink).map(i => plain(i.text))).toContain(words('run.card.pick_banish'));
+  expect(platesOf(step.laid.elements)).toEqual([]);
+  const at = c.ui().handOpen!;
+  expect(c.act(choices(step.page)[at]!.id)).toBe('input');
+  c.step();
+  expect(hand(c).banishAsk).toBe(at);
+  const prompt = picture(c, render);
+  expect(geometry(prompt.page).slice(0, open.page.controls.length)).toEqual(geometry(open.page));
+  expect(prompt.page.controls.map(t => t.id)).toContain('run.card.banish_confirm');
+  expect(prompt.page.items.filter(ink).map(i => plain(i.text))).toContain(plain(words('run.card.banish_new',
+    { item: nameOf(hand(c).cards[at]!.item!) })));
+  submit(open);
+  expect(c.act('run.card.cancel')).toBe('input');
+  c.step();
+  until(c, () => c.ui().handMoment?.name === 'rest' && c.state()!.run.gateTick >= hand(c).inputFrom);
+  expect(stock(c)).toBe(initial);
+  expect(geometry(picture(c, render).page)).toEqual(geometry(open.page));
+  const events = c.replay()!.inputs.slice(start).map(i => i.type).filter(t =>
+    ['banish', 'cancel', 'confirm', 'pick', 'skip', 'hold', 'reroll'].includes(t));
+  expect(events).toEqual(['banish', 'cancel']);
+  close(c, render, false);
+  console.log('temple prompt', events);
+});
+
+it('Mixed input and interruptions cannot turn a tablet read into a purchase or a lesson receipt', () => {
+  const c = earned(), render = route(c), open = picture(c, render), initial = stock(c);
+  const [a, b] = choices(open.page);
+  const hold = down(c, open, a!);
+  c.handRested(long());
+  const other = open.page.controls.indexOf(b!);
+  expect(secondFinger(hold.rest, hold.taps, other, false)).toBe(true);
+  const { draw, original } = actual(c, 'mixed');
+  expect(render(original, draw)).toBe(original);
+  expect(releaseHand(c, hold.taps, hold.rest, other, true, long(), p => hit(open.page, p), centre(b!.hit))).toBeNull();
+  expect(hold.up(open.page, null, long())).toBeNull();
+  const current = picture(c, render), press = down(c, current, choices(current.page)[1]!);
+  c.handRested(long());
+  const held = picture(c, render, press.contact);
+  c.setControllerLost(true);
+  expect(held.frame!.current(held.source, held.page)).toBe(false);
+  submit(held);
+  expect(press.up(held.page, b!, long())).toBeNull();
+  expect(c.act('run.ctrl.lost_resume')).toBe('screen');
+  expect(c.act('pause')).not.toBe('none');
+  c.step();
+  expect(c.screen().id).toBe('pause');
+  submit(open);
+  expect(c.act('run.pause.resume')).toBe('input');
+  c.step();
+  expect(c.handRest(a!)).toBe(false);
+  until(c, () => c.ui().handMoment?.name === 'rest' && c.state()!.run.gateTick >= hand(c).inputFrom);
+  expect(stock(c)).toBe(initial);
+  expect(picture(c, render, null, false).frame).toBeNull();
+  const hidden = picture(c, render);
+  submit(hidden, false);
+  const cover = picture(c, render), line = cover.page.items.filter(ink).find(i => plain(i.text) === words(FIRST_CARD))!;
+  cover.page.items.push({ kind: 'rect', rect: { ...line.rect }, fill: { ...line.color, alpha: 1 },
+    stroke: null, strokeW: 0, radius: 0, alpha: 1 });
+  submit(cover);
+  close(c, render, false);
+  console.log('temple interference', c.ui().lessonsSeen);
+});
+
+it('Changing the window invalidates the sealed tablet hand before thaw', () => {
+  const c = earned(), render = route(c), open = picture(c, render), initial = stock(c);
+  c.setWindow(windowOf('wide'));
+  expect(open.frame!.current(open.source, open.page)).toBe(false);
+  submit(open);
+  c.step();
+  expect(c.state()!.run.frozen).toBe(true);
+  until(c, () => c.layout().family !== 'ipad' && !c.state()!.run.frozen && c.state()!.run.pause?.stage === 'menu');
+  expect(open.frame!.current(open.source, open.page)).toBe(false);
+  expect(stock(c)).toBe(initial);
+  expect(c.ui().lessonsSeen).not.toContain(FIRST_CARD);
+  console.log('temple resized', c.layout().family, c.screen());
 });
