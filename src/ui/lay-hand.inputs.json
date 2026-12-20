@@ -101,6 +101,16 @@
     ],
     "plate_radius_pt": 8
   },
+  "lesson": {
+    "source": "037 rule 15, 038 rules 2–5, 057; lead cm9119 and cm9121, Dec 20 2026. G2 sideways only. A due lesson takes the hint's one line and shade, never the pick prompt. Keep the ordinary shade pads and generous clear where possible. At the largest Text size keep the ink, including tails, inside the shade before spending the decorative clear.",
+    "clear_pt": 15.5,
+    "tight_clear_pt": 9,
+    "tight_pad_pt": [2, 2.8],
+    "reserve_source": "PICK: budget a further point of bottom inset beyond the reference, keep half a point between pill and shade there. With a reduced well leave two grains of the guard tolerance for rounding. Undo by removing this block and the optional lessonLane branch and laying again.",
+    "extra_inset_pt": 1,
+    "pill_clear_pt": 0.5,
+    "guard_reserve_grains": 2
+  },
   "heading": {
     "source": "the lead's sm108 of Dec 12, 2026, F4 (c) (row O3522): the heading's plate inside the room, at least 2 pt clear of the health bar and the gold plate, at most 276 wide",
     "plate_max_pt": 276,
