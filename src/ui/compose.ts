@@ -19,7 +19,7 @@ import { seatOf } from './seat';
 import { lookOf } from './state-look';
 import { LINE_HEIGHT, lineMeasure } from './own-words';
 import { sizeAt } from './text-size';
-import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
+import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, textScales, unitsPerPt } from './window-rule';
 import { capRoomLines } from './cap-lines';
 import { clearOf, COMMITTED, lay as layPart, plateRooms, rowOf } from './kit-register';
 import type { Piece, PlateRooms } from './kit-register';
@@ -1520,6 +1520,15 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
   // A picture is drawn where its file is told below (an item's own file, whole): every other is the stand-in plate alone and no ink of a group.
   const file = plateGroups(lined, linesIn, (el) => el.fit === FIT_WHOLE && artAddress(el) !== null);
   const items: Item[] = [];
+  // The carried title's single figure rolls inside its leading. Identify the
+  // actual child, not a matching HUD string or a generated sideways pill.
+  const pills = carried.screen_id === 'level_up' && carried.screen?.endsWith(', hand_standard') &&
+    carried.shape === 'ipad' && lay.family === carried.shape && carried.text_scale === Math.max(...textScales())
+    ? file.elements.filter(e => e.name === 'head pill') : [];
+  const pill = pills.length === 1 ? pills[0] : undefined;
+  const figure = pill?.part === 'pill.dark' && pill.role === 'read' && pill.children?.length === 1
+    ? pill.children[0] : undefined;
+  let rollingLevel: Item | undefined;
   /** The depths a binder named (`LayoutElement.depth`), and what waits to be laid at one (`at_depth`), in the file's order. */
   const depths: Depth[] = [];
   const putOff: { to: string; lay: () => void }[] = [];
@@ -1919,6 +1928,13 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
           ...((el.tracking_em ?? paint.tracking) !== null ? { tracking: (el.tracking_em ?? paint.tracking)! } : {}),
           ...((ink !== null ? inkOf : paint.treatment) !== null ? { treatment: (ink !== null ? inkOf : paint.treatment)! } : {}),
         });
+        if (el === figure && el.name === 'head level' && el.text_key === 'run.hud.level' && el.text === undefined &&
+            el.style === 'number' && el.valign === 'top' && el.line_height === 1 && lines === 1 && mark === null &&
+            above.piece?.part === 'pill.dark' && within && room.y >= within.y &&
+            room.y + room.height <= within.y + within.height && Math.abs(room.y + room.height / 2 - within.y - within.height / 2) > HAIR) {
+          const level = el.vars?.run_level;
+          if (typeof level === 'number' && Number.isSafeInteger(level) && level > 0) rollingLevel = items[items.length - 1];
+        }
         const wideOf = mark !== null ? null : lineMeasure(el.style, (el as { weight?: number }).weight, el.tracking_em);
         if (wideOf !== null) wides.set(items[items.length - 1]!, wideOf(words, sizeAt(el, file)) * scale + (beside === null || beside.side === 'top' ? 0 : iconWidth(COMMITTED, beside.piece, beside.h) + beside.gap));
       }
@@ -2242,6 +2258,7 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
     const middleY = (d: Depth): number => d.rect.y + d.rect.height / 2;
     const lift = middleY(rest) - middleY(heading);
     if (word && lift > 0) plateWords.motion = { word, lift };
+    if (word && rollingLevel && depths.some(d => d.name === HAND_DEPTHS.strike)) plateWords.rollingLevel = rollingLevel;
   }
   const byCapitals = capsOnPlates(items, plateWords);
   // A key cap on the plate ends the word's room: the word stands in the middle between the inner rim of the plate's lit

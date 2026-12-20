@@ -1471,6 +1471,8 @@ export function faceEnds(drawn: Drawn, box: Rect): { left: number; right: number
 export interface PlateWords {
   /** A falling word's height above its rest in the window, before centring it on its plate. */
   motion?: { word: Item; lift: number };
+  /** A single moving hand level owns its vertical centre, not the pill's. */
+  rollingLevel?: Item;
   /** The screen the words are of (the carried file's own `screen_id`). */
   screen: string;
   /** The window the items are laid in, in their own px: a thing that holds all of it is a backdrop, no container of a word. */
@@ -2069,6 +2071,7 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
   // The word's box is moved so that the middle of its capitals stands on the middle of that room. Left as laid: a word whose capitals do not reach over the middle of
   // the room as the file lays it (a title at the head of a panel is meant for no middle), a block of lines with no picture, a room lower than the capitals.
   for (const word of [...back, ...blocks.keys()]) {
+    if (word === kit.rollingLevel) continue;
     const on = stands[items.indexOf(word)]!;
     const plate = on >= 0 ? items[on]! : null;
     // A block's ink: the first line's capitals' top to the last line's baseline (the pass of the blocks above set its middle on the box's).
