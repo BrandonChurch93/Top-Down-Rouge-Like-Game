@@ -1,14 +1,20 @@
-// 037:6,12–14 and 057: the generated sideways hand. No screen selection,
+// 037:6,12–14 and 057: the generated sideways hand and a carried tablet pick. No screen selection,
 // clock, or extra strip. This is a motion stage, NOT a face-fit decision.
+import type { CisternDraw } from '../../../app/hand-cistern';
+import { settingNumber } from '../../../data/index';
 import styles from '../../../data/ui/styles.json';
 import { views } from '../../../data/views';
 import type { HandCard, HandOverlay, State } from '../../../sim/contract/types';
-import { runScreen } from '../../flow';
+import { each } from '../../bind';
+import { pctOf } from '../../chest-extras';
+import { HAND_STANDARD, runScreen } from '../../flow';
 import { itemOf, supplyOf } from '../../item-art';
-import type { LayoutElement, LayoutFile } from '../../layouts';
+import { loadedLayout, type LayoutElement, type LayoutFile } from '../../layouts';
 import type { RunUiFacts } from '../../run-moments';
-import { pinnedRect, textScales, type Rect, type WindowLayout } from '../../window-rule';
+import { SLOT_PART } from '../../strip-words';
+import { blockRect, pinnedRect, textScales, type Rect, type WindowLayout } from '../../window-rule';
 import { handCards, laysNew } from '../hand-parts';
+import { FIRST } from '../teach_captions';
 import { bindGeneratedHud, generatedHudTarget, type GeneratedHudTarget } from './hand-hud';
 import { bindGeneratedTitle } from './hand-title';
 
@@ -41,12 +47,14 @@ const same = (a: readonly HandCard[], b: readonly HandCard[]) =>
   a.length === b.length && a.every((card, i) => card.kind === b[i]?.kind && card.item === b[i].item &&
     card.rank === b[i].rank && card.isNew === b[i].isNew && card.held === b[i].held && card.guaranteed === b[i].guaranteed);
 
-function picture(row: LayoutElement, card: HandCard) {
+type Origin = 'centre' | 'block';
+function picture(row: LayoutElement, card: HandCard, origin: Origin) {
   const id = card.kind === 'heal' || card.kind === 'gold' ? supplyOf(card.kind) : card.item;
   const art = row.children?.filter(e => e.name.endsWith(' art'));
-  if (!id || row.role !== 'row' || !row.name.startsWith('card ') || row.pin !== 'centre' ||
+  if (!id || row.role !== 'row' || !row.name.startsWith('card ') || row.pin !== (origin === 'block' ? undefined : 'centre') ||
       !shown(row) || !box(row.box) || art?.length !== 1) return null;
   const [el] = art;
+  if (origin === 'block' && (row.bleed || el.bleed || el.well || el.crop || el.part)) return null;
   if (!shown(el) || el.fit !== 'contain' || !el.picture || itemOf(el.picture) !== id ||
       !box(el.box) || el.pin !== undefined || el.children !== undefined) return null;
   const [x, y, w, h] = el.box;
@@ -56,9 +64,9 @@ function picture(row: LayoutElement, card: HandCard) {
 
 // The composer pins a child through its parent; the HUD and the card have
 // DIFFERENT anchors. Work in device pixels, then express the result back
-// under the card's centre pin. Even a rounded block origin need not match it.
-function moving(layout: WindowLayout, from: Rect, target: GeneratedHudTarget, t: number) {
-  const a = pinnedRect(layout, from, 'centre');
+// in the card's coordinates. A rounded block origin need not match a centre pin.
+function moving(layout: WindowLayout, from: Rect, target: GeneratedHudTarget, t: number, origin: Origin) {
+  const a = origin === 'block' ? blockRect(layout, from) : pinnedRect(layout, from, origin);
   const b = pinnedRect(layout, rect(target.to), target.pin);
   // Same smoothstep as hand-parts (F2–3); no inferred duration, no last
   // synthetic frame when the schedule cuts a flight at the chain boundary.
@@ -67,13 +75,13 @@ function moving(layout: WindowLayout, from: Rect, target: GeneratedHudTarget, t:
     from.width + (b.width - a.width) * k, from.height + (b.height - a.height) * k];
 }
 
-function departure(v: FlightFrame, hand: HandOverlay) {
+function departure(v: FlightFrame, hand: HandOverlay, origin: Origin = 'centre') {
   const { start, state, file, ui } = v;
   const f = ui.handMoment;
   if (!start || !f?.before || f.by !== 'pick' || f.chosen === null || !Number.isInteger(f.chosen) ||
       !f.before[f.chosen] || start.seed !== state.meta.seed || start.scale !== file.text_scale ||
       start.hand.banishAsk !== null || !same(start.hand.cards, f.before) || start.rows.length !== f.before.length ||
-      !start.rows.every((row, i) => picture(row, f.before![i]))) return null;
+      !start.rows.every((row, i) => picture(row, f.before![i], origin))) return null;
   const chain = f.name === 'swap';
   if (chain ? hand.handNo !== start.hand.handNo + 1 || f.parts.swap === null :
       f.name !== 'choice' || hand.handNo !== start.hand.handNo || f.parts.swap !== null ||
@@ -86,8 +94,111 @@ function departure(v: FlightFrame, hand: HandOverlay) {
     if (held.length > 1 || (held[0]?.rank ?? 0) !== card.rank - (chain ? 0 : 1) ||
         card.isNew !== (card.rank === 1)) return null;
   }
-  const art = picture(start.rows[f.chosen], card);
+  const art = picture(start.rows[f.chosen], card, origin);
   return art && { ...art, card };
+}
+
+function cue(layout: WindowLayout, start: NonNullable<ReturnType<typeof departure>>,
+  target: GeneratedHudTarget, t: number | null, origin: Origin): LayoutElement {
+  if (t === null) return {
+    name: start.el.name + ' slot lit', box: target.about, pin: target.pin,
+    stroke: styles.focus_ring.gold, stroke_w: styles.focus_ring.gold_w,
+  };
+  return {
+    name: start.el.name + ' in flight', picture: start.el.picture, fit: start.el.fit,
+    ...(origin === 'centre' ? { pin: origin } : {}), box: moving(layout, start.from, target, t, origin),
+  };
+}
+
+type Moment = NonNullable<RunUiFacts['handMoment']>;
+type Carry = (current: LayoutFile, draw: CisternDraw, moment: Moment) => LayoutFile;
+
+// Only the carried standard tablet, with the same held form. No lookup can
+// load a form. The layout object also changes on a same-family resize.
+function tablet(file: LayoutFile, draw: CisternDraw) {
+  const { core, state, room, facts } = draw, layout = core.layout();
+  const hand = state?.run.overlay, source = room.file, screen = core.screen();
+  if (!state || state !== core.state() || facts !== core.ui() || draw.contact !== null || facts.controllerLost ||
+      draw.view !== core.view() || draw.flashing !== core.flashing() || core.review !== null ||
+      facts.handFocus != null || (facts.handChain?.to ?? FIRST) !== FIRST ||
+      facts.handMode !== 'pick' || facts.handDetail || core.fixed() || core.halted() || core.holding() ||
+      core.asking() || core.banner() || core.fading() || core.refused() || core.formRefused() ||
+      state.run.frozen || state.run.pause || state.run.end || hand?.kind !== 'hand' || hand.banishAsk !== null ||
+      screen.id !== HAND_STANDARD.id || screen.moment !== HAND_STANDARD.moment ||
+      layout.family !== 'ipad' || source.shape !== layout.family || source.text_scale !== Math.max(...textScales()) ||
+      source !== loadedLayout(screen.id, screen.moment, layout.family, core.store.textSizePct()) ||
+      core.store.textSizePct() !== pctOf(source.text_scale) || file === source || file.elements === source.elements ||
+      file.screen !== source.screen || file.screen_id !== screen.id ||
+      file.shape !== source.shape || file.text_scale !== source.text_scale ||
+      !Number.isFinite(layout.pxPerUnit) || layout.pxPerUnit <= 0) return null;
+  const { safe } = layout;
+  if (!safe || !box([safe.x, safe.y, safe.width, safe.height]) || safe.x < 0 || safe.y < 0 ||
+      !(safe.x + safe.width <= layout.widthPx && safe.y + safe.height <= layout.heightPx)) return null;
+  const all = [...each(file.elements)];
+  if (all.some(e => e.name === 'build strip' || / (in flight|slot lit)$/.test(e.name))) return null;
+  const slot = (e: LayoutElement) => /^(weapon|relic) slot \d+$/.test(e.name);
+  const base = source.elements.filter(slot), slots = all.filter(slot);
+  if (!base.length || base.length !== slots.length || new Set(slots.map(e => e.name)).size !== slots.length ||
+      all.filter(e => e.part === SLOT_PART).length !== slots.length ||
+      !slots.every((e, i) => e.part === SLOT_PART && file.elements.includes(e) && e.name === base[i].name && shown(e) &&
+        e.pin === 'top_left' && e.pin === base[i].pin && matching(e.box, base[i].box))) return null;
+  return { hand, state, layout, source, slots };
+}
+
+/** At a current resting presentation, before a short tap, remember only the
+ * dealt pictures and their actual card boxes (ordinary or reserved). Discard
+ * on cancellation or interruption. Supply a fresh bound page and the very
+ * moment used to bind it. handParts already ran; never animate the rows again.
+ * This first-hand proof does not adopt a queued hand or its replacement. */
+export function captureCarriedFlight(rest: LayoutFile, draw: CisternDraw): Carry | null {
+  const initial = tablet(rest, draw);
+  if (!initial) return null;
+  const { hand, state, layout, source } = initial, { core, facts } = draw;
+  const m = facts.handMoment, cards = hand.cards.slice(), rows = handCards(rest.elements);
+  if (m?.name !== 'rest' || m.before || m.chosen !== null || m.parts.swap !== null ||
+      m.parts.cards.length !== cards.length || m.parts.tools !== 1 ||
+      m.parts.cards.some(c => c.light !== 1 || c.rise !== 1 || c.fall !== 0 || c.pulse !== null) ||
+      hand.handNo !== FIRST || state.run.gateTick < hand.inputFrom || state.xp.handQueue.length ||
+      cards.length !== settingNumber('hand_size') || rows.length !== cards.length ||
+      new Set(cards.map(c => c.item)).size !== cards.length ||
+      !cards.every((c, i) => c.item && (c.kind === 'weapon' || c.kind === 'relic') && c.isNew && c.rank === 1 && !c.held &&
+        rest.elements.includes(rows[i]) && rows[i].name === 'card ' + c.item && picture(rows[i], c, 'block'))) return null;
+  const start: FlightStart = {
+    seed: state.meta.seed, scale: rest.text_scale, hand: structuredClone(hand),
+    rows: rows.map(({ name, role, box, children }) => structuredClone({
+      name, role, box, children: children!.filter(e => e.name.endsWith(' art')),
+    })),
+  };
+  const geometry = JSON.stringify(layout);
+  const strip = JSON.stringify(initial.slots);
+  const resting = new WeakSet<object>([rest, rest.elements]);
+  return (current, now, moment) => {
+    const f = now.facts.handMoment;
+    if (!f || f !== moment || f.name !== 'choice' || f.by !== 'pick' ||
+        !f.before || f.before.some((card, i) => card !== cards[i]) || f.parts.cards.length !== cards.length ||
+        f.step === null || f.steps === null || !Number.isInteger(f.step) || !Number.isInteger(f.steps) ||
+        f.step < 0 || f.step >= f.steps || now.core !== core || now.state !== state || now.facts !== facts ||
+        now.room.file !== source || core.layout() !== layout || geometry !== JSON.stringify(layout) ||
+        state.xp.handQueue.length || resting.has(current) || resting.has(current.elements)) return current;
+    const { flight: t, slotLit } = f.parts;
+    if (slotLit !== core.options().reduceMotion || (slotLit ? t !== null : t === null || !Number.isFinite(t) || t < 0 || t >= 1)) return current;
+    const live = tablet(current, now);
+    if (live?.hand !== hand || strip !== JSON.stringify(live.slots)) return current;
+    const elements = current.elements;
+    // Fallen cards can be hidden, but the bound hand still names each old
+    // offer. Do not take a new launch point from a pulsing or falling row.
+    if (!start.rows.every(r => elements.filter(e => e.role === r.role && e.name === r.name).length === 1)) return current;
+    const old = departure({ file: current, elements, ui: facts, state, layout, flashing: now.flashing, start }, hand, 'block');
+    if (!old) return current;
+    const target = generatedHudTarget(elements, state, old.card);
+    if (!target || target.pin !== 'top_left' || !matching(target.about, target.to)) return current;
+    const empty = live.slots.filter(e => matching(e.box, target.about));
+    if (empty.length !== 1 || empty[0].children || empty[0].picture) return current;
+    const inside = ({ x, y, width, height }: Rect) => x >= layout.safe.x && y >= layout.safe.y &&
+      x + width <= layout.safe.x + layout.safe.width && y + height <= layout.safe.y + layout.safe.height;
+    if (!inside(blockRect(layout, old.from)) || !inside(pinnedRect(layout, rect(target.about), target.pin))) return current;
+    return { ...current, elements: [...elements, cue(layout, old, target, t, 'block')] };
+  };
 }
 
 /** On the fresh generated hosts after lesson, face and tool layout. Never
@@ -109,7 +220,7 @@ export function bindGeneratedFlight(v: FlightFrame) {
   const cards = frame?.before && !laysNew(frame.parts) ? frame.before : hand.cards;
   const rows = handCards(elements);
   if ((frame && frame.parts.cards.length !== (frame.before ?? hand.cards).length) ||
-      rows.length !== cards.length || !rows.length || !rows.every((r, i) => picture(r, cards[i])) ||
+      rows.length !== cards.length || !rows.length || !rows.every((r, i) => picture(r, cards[i], 'centre')) ||
       handCards(file.elements).length !== rows.length ||
       elements.some(e => e.name === 'build strip' || / (in flight|slot lit)$/.test(e.name))) return fail;
   const pick = frame?.by === 'pick';
@@ -163,15 +274,6 @@ export function bindGeneratedFlight(v: FlightFrame) {
     flashing !== views.hitFlashMostPerS.order[0]);
   if (!title.ok) return title;
   const result = [...prefix, ...title.elements.slice(sides.length)];
-  if (start && target) {
-    if (lit) result.push({
-      name: start.el.name + ' slot lit', box: target.about, pin: target.pin,
-      stroke: styles.focus_ring.gold, stroke_w: styles.focus_ring.gold_w,
-    });
-    if (t !== null) result.push({
-      name: start.el.name + ' in flight', picture: start.el.picture, fit: start.el.fit,
-      pin: 'centre', box: moving(layout, start.from, target, t),
-    });
-  }
+  if (start && target && (lit || t !== null)) result.push(cue(layout, start, target, t, 'centre'));
   return { ok: true, elements: result } as const;
 }
