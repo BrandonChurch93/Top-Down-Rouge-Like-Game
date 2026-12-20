@@ -2,6 +2,7 @@
 // display callbacks; no DOM, renderer, saved account or second level fixture.
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
+import { armMerlon } from '../../src/app/hand-merlon';
 import { restData } from '../../src/app/hand-moment/data';
 import { TapWatch } from '../../src/app/inputs/tap';
 import { playerStick } from '../../src/app/inputs/touch';
@@ -51,6 +52,7 @@ beforeAll(async () => {
   for (const m of Object.values(HAND_MOMENTS)) for (const s of [textScales()[0]!, scale])
     await loadLayout(screens[0], m, family, pctOf(s));
   await loadLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, pct);
+  await loadLayout(HAND_STANDARD.id, 'hand_pick_banish', family, pct);
 });
 
 function bind(core: Core) {
@@ -140,8 +142,9 @@ function land(c: Core, at: number, choose: (page: Composed) => Control = p => ro
   return { initial, previous, contact, slide, lift, target };
 }
 type Landing = ReturnType<typeof land>;
-function start(_landing: Landing) {
-  return (f: Frame) => f.carried;
+function start(landing: Landing) {
+  const reader = armMerlon({ ...landing.initial, contact: landing.contact() });
+  return (f: Frame, previous = landing.previous) => reader({ ...f, contact: { ...landing.contact(), previous } });
 }
 function dwell(c: Core) {
   for (let i = 0; i < ticksOf(restData().longPressS); i++) expect(c.step()).toBe(true);
@@ -253,7 +256,8 @@ it('reads the held second offer once beside all three choices for the full touch
     const xp = Math.max(SKIP_FLOOR_XP, Math.floor(hand.cost * settingNumber('skip_xp_share')));
     for (const id of ['reroll', 'hold', 'banish', 'skip'] as const) {
       const tool = page.controls.find(t => t.name === 'tool ' + id)!;
-      expect(inside(page, tool.drawn)).toContain(id === 'skip' ? words('run.card.tool_skip_xp', { xp }) : String(f.state.charges[id]));
+      if (id === 'skip') expect(page.items.filter(ink).filter(i => meets(i.rect, tool.drawn)).map(i => i.text)).toEqual([words('run.card.tool_skip_xp', { xp })]);
+      else expect(inside(page, tool.drawn)).toContain(String(f.state.charges[id]));
     }
     expect(receipt!.current(f.room.file, page)).toBe(true);
     receipt!.submit(page, visible);
@@ -262,4 +266,238 @@ it('reads the held second offer once beside all three choices for the full touch
     expect(economics()).toBe(before);
   }
   expect(finish(c)).toEqual([FIRST_CARD, CARD_TOOLS]);
+});
+
+it('keeps each opening and its exact targets through a changed badge count and a moving rest', () => {
+  const { c, hand } = second();
+  const account = () => JSON.stringify([hand, c.state()!.charges, picks(c), seen(c)]);
+  const before = account();
+  for (const [opened] of hand.cards.entries()) {
+    if (opened) {
+      const tap = land(c, opened);
+      expect(tap.lift(tap.previous, 0)?.id).toBe(tap.target.id);
+      c.act(tap.target.id);
+      expect(c.step()).toBe(true);
+    }
+    expect(c.ui().handOpen).toBe(opened);
+    for (const [at, card] of hand.cards.entries()) {
+      const landing = land(c, at), read = start(landing);
+      const pre = bind(c);
+      expect(read(pre)).toBe(pre.carried);
+      dwell(c);
+      let last = landing.previous;
+      for (const frame of [0, 1]) {
+        if (frame) expect(c.step()).toBe(true);
+        const f = bind(c), file = read(f, last);
+        expect(file).not.toBe(f.carried);
+        expect(file.elements.filter(e => e.name !== PANE)).toEqual(f.carried.elements.slice(0, -1).filter(e => e.name !== PANE));
+        const page = compose(file, f.layout, f.options);
+        expect(pane(page).id).toBe('card:' + opened);
+        expect(targets(page)).toEqual(targets(landing.previous));
+        expect(rows(page)).toEqual(rows(stock(f)));
+        checkBadges(f, file, page, at);
+        checkOffer(f, file, page, card, at);
+        expect(c.ui().handOpen).toBe(opened);
+        expect(c.ui().handFocus ?? null).toBeNull();
+        if (!frame) console.log('Merlon contact', JSON.stringify({ opened, at, tags: pane(page).over.filter(ink).map(i => [i.text, i.rect]),
+          words: page.items.filter(ink).filter(i => meets(i.rect, pane(page).drawn)).map(i => [i.text, i.sizePx, i.rect]),
+          charges: f.state.charges, unit: f.layout.pxPerUnit, slots: file.elements.filter(e => !e.hidden).map(e => [e.name, e.box]) }));
+        last = page;
+      }
+      expect(landing.lift(last, restData().longPressS, null)).toBeNull();
+      const released = bind(c);
+      expect(read(released)).toBe(released.carried);
+      expect(targets(stock(released))).toEqual(targets(landing.previous));
+      expect(c.ui().handOpen).toBe(opened);
+      expect(account()).toBe(before);
+    }
+  }
+  expect(finish(c)).toEqual([FIRST_CARD]);
+});
+
+it('rejects slides before and after a read without spending or accepting a return to the same target', () => {
+  const { c, hand } = second();
+  const record = () => JSON.stringify([hand, picks(c), c.ui().handOpen, c.state()!.charges, seen(c)]);
+  const before = record();
+  for (const long of [false, true]) {
+    const landing = land(c, 2), read = start(landing);
+    const time = restData().longPressS * (long ? 1 : 0.5);
+    c.handRested(time);
+    const f = bind(c), file = read(f), page = compose(file, f.layout, f.options);
+    expect(file === f.carried).toBe(!long);
+    expect(landing.slide(centre(rows(page)[0]!.hit))).toBe(false);
+    expect(read(f, page)).toBe(f.carried);
+    expect(landing.slide(centre(landing.target.hit))).toBe(false);
+    expect(landing.lift(page, time)).toBeNull();
+    expect(c.ui().handDetail ?? null).toBeNull();
+    expect(record()).toBe(before);
+  }
+  expect(finish(c)).toEqual([FIRST_CARD]);
+});
+
+it('requires a valid landing and a pristine held binding throughout without midpress promotion', () => {
+  const { c } = second(), l = land(c, 2);
+  const down = { ...l.initial, contact: l.contact() };
+  const missing = armMerlon({ ...down, held: false });
+  const invalid = armMerlon({ ...down, contact: { ...down.contact, previous: null } });
+  const moved = structuredClone(l.previous);
+  rows(moved)[2]!.hit.x += 1;
+  const bad = armMerlon({ ...down, contact: { ...down.contact, previous: moved } });
+  const readers = Array.from({ length: 12 }, () => armMerlon(down));
+  c.handRested(restData().longPressS);
+  const f = bind(c), current = { ...f, contact: l.contact() };
+  for (const reader of [missing, invalid, bad, armMerlon(current)]) expect(reader(current)).toBe(f.carried);
+  const used = structuredClone(f.carried), forged = structuredClone(f.carried), wrong = structuredClone(f.carried);
+  platesOf(used.elements)[0]!.lines[0]!.depth = CARD_TOOLS;
+  forged.elements.find(e => e.name === 'tool hold')!.children!.find(e => e.part === 'badge.count')!.text = '';
+  wrong.elements.at(-1)!.hidden = true;
+  const changes: Partial<Parameters<typeof armMerlon>[0]>[] = [
+    { held: false }, { room: { ...f.room, sibling: () => null } }, { carried: used }, { carried: forged }, { carried: wrong },
+    { state: structuredClone(f.state) }, { ui: { ...f.ui } }, { options: { ...f.options, iconWidth: undefined } },
+    { contact: { ...current.contact, previous: moved } }, { contact: { ...current.contact, tap: null } },
+    { contact: { ...current.contact, tap: { ...current.contact.tap! } } }, { layout: { ...f.layout } },
+  ];
+  expect(changes).toHaveLength(readers.length);
+  for (const [i, change] of changes.entries()) {
+    const now = { ...current, ...change }, before = JSON.stringify([now.carried, now.contact, now.state, now.ui]);
+    expect(readers[i]!(now)).toBe(now.carried);
+    expect(JSON.stringify([now.carried, now.contact, now.state, now.ui])).toBe(before);
+    expect(readers[i]!(current)).toBe(f.carried);
+  }
+  expect(l.lift(l.previous, restData().longPressS)).toBeNull();
+  expect(finish(c)).toEqual([FIRST_CARD]);
+});
+
+it('respects changed focus without borrowing it to make a fit', () => {
+  const { c } = second(), landing = land(c, 1), read = start(landing);
+  c.handRested(restData().longPressS);
+  const f = bind(c), file = read(f);
+  expect(file).not.toBe(f.carried);
+  const page = compose(file, f.layout, f.options);
+  c.handFocus(rows(page)[2]!);
+  const moved = bind(c), focus = structuredClone(c.ui().handFocus);
+  expect(c.ui().handOpen).toBe(2);
+  expect(read(moved, page)).toBe(moved.carried);
+  expect(c.ui().handFocus).toEqual(focus);
+  expect(landing.lift(page, restData().longPressS)).toBeNull();
+  expect(picks(c)).toHaveLength(1);
+  expect(seen(c)).toEqual([FIRST_CARD]);
+});
+
+it('leaves the pane and tools alone and preserves Banish confirmation and cancellation', () => {
+  const { c, hand } = second();
+  const record = () => JSON.stringify([hand.cards, c.state()!.charges, picks(c), seen(c)]);
+  const before = record();
+  for (const name of [PANE, 'tool hold', 'tool reroll', 'tool banish', 'tool skip']) {
+    const landing = land(c, 0, page => page.controls.find(t => t.name === name)!), read = start(landing);
+    c.handRested(restData().longPressS);
+    const f = bind(c);
+    expect(read(f)).toBe(f.carried);
+    expect(landing.lift(stock(f), restData().longPressS)).toBeNull();
+    expect(record()).toBe(before);
+  }
+  const landing = land(c, 2), read = start(landing);
+  c.handRested(restData().longPressS);
+  const f = bind(c), file = read(f);
+  expect(file).not.toBe(f.carried);
+  expect(landing.lift(compose(file, f.layout, f.options), restData().longPressS)).toBeNull();
+  c.act('run.card.tool_banish');
+  expect(c.ui().handMode).toBe('banish');
+  const banish = bind(c);
+  expect(read(banish)).toBe(banish.carried);
+  c.act('card:0');
+  c.step();
+  expect(c.screen().id).toBe('banish_confirm');
+  expect(c.prepareHand(f.room.file, file)).toBeNull();
+  expect(record()).toBe(before);
+  c.act('run.card.cancel');
+  c.step();
+  expect(c.ui().handMode).toBe('pick');
+  expect(record()).toBe(before);
+});
+
+function waiting(c: Core, available = true) {
+  const landing = land(c, 2), read = start(landing);
+  c.handRested(restData().longPressS);
+  const f = bind(c), file = read(f);
+  expect(file).not.toBe(f.carried);
+  const { page, receipt } = picture(f, file, available);
+  return { f, page, receipt, landing, read };
+}
+
+it('never credits invisible covered copied or unavailable submissions', () => {
+  const { c } = second();
+  const unavailable = waiting(c, false);
+  expect(unavailable.receipt).toBeNull();
+  expect(unavailable.landing.lift(unavailable.page, restData().longPressS)).toBeNull();
+  const { page, receipt, landing } = waiting(c);
+  receipt!.submit(page, { visible: () => false, render: p => p });
+  receipt!.submit(page, { visible: () => true, render: p => structuredClone(p) });
+  const line = page.items.filter(ink).find(i => clean(i.text) === words(CARD_TOOLS))!;
+  page.items.push({ kind: 'rect', rect: { ...line.rect }, fill: { ...line.color, alpha: 1 },
+    stroke: null, strokeW: 0, radius: 0, alpha: 1 });
+  receipt!.submit(page, visible);
+  expect(landing.lift(page, restData().longPressS)).toBeNull();
+  expect(finish(c)).toEqual([FIRST_CARD]);
+});
+
+it('denies credit across controller loss and pause even during a synchronous return', () => {
+  const { c } = second(), { page, receipt, read, f, landing } = waiting(c);
+  let interrupted = false;
+  receipt!.submit(page, { visible: () => true, render(p) {
+    interrupted = true;
+    c.setControllerLost(true);
+    expect(read(f, page)).toBe(f.carried);
+    return p;
+  } });
+  expect(interrupted).toBe(true);
+  expect(landing.lift(page, restData().longPressS, null)).toBeNull();
+  expect(c.act('run.ctrl.lost_resume')).toBe('screen');
+  expect(c.act('pause')).not.toBe('none');
+  c.step();
+  expect(c.state()!.run.pause).not.toBeNull();
+  receipt!.submit(page, visible);
+  expect(c.act('run.pause.resume')).toBe('input');
+  c.step();
+  ready(c, FIRST + 1);
+  expect(finish(c)).toEqual([FIRST_CARD]);
+});
+
+it('invalidates a reader and receipt on a same size tablet resize', () => {
+  const { c } = second(), { page, receipt, read, f, landing } = waiting(c);
+  expect(landing.lift(page, restData().longPressS, null)).toBeNull();
+  c.setWindow(windowOf(family));
+  expect(receipt!.current(f.room.file, page)).toBe(false);
+  receipt!.submit(page, visible);
+  for (let n = 0; n < handLimit() && c.layout() === f.layout; n++) if (!c.step()) break;
+  expect(c.layout()).not.toBe(f.layout);
+  ready(c, FIRST + 1);
+  const next = land(c, 2);
+  c.handRested(restData().longPressS);
+  const now = bind(c);
+  expect(read(now)).toBe(now.carried);
+  receipt!.submit(page, visible);
+  expect(next.lift(next.previous, restData().longPressS)).toBeNull();
+  expect(finish(c)).toEqual([FIRST_CARD]);
+});
+
+it('rejects the previous press and its receipt after a real reroll on the same hand', () => {
+  const { c, hand } = second(), { page, receipt, read, f, landing } = waiting(c);
+  const { op, handNo } = hand, charges = structuredClone(f.state.charges);
+  expect(landing.lift(page, restData().longPressS)).toBeNull();
+  expect(c.act('run.card.tool_reroll')).toBe('input');
+  for (let n = 0; n < handLimit() && hand.op === op; n++) if (!c.step()) break;
+  expect(hand.op).not.toBe(op);
+  expect(ready(c, handNo)).toBe(hand);
+  expect(f.state.charges).toEqual({ ...charges, reroll: charges.reroll - 1 });
+  const next = land(c, 2);
+  const tool = next.previous.controls.find(t => t.name === 'tool reroll')!;
+  expect(inside(next.previous, tool.drawn)).toContain(String(charges.reroll - 1));
+  c.handRested(restData().longPressS);
+  const fresh = bind(c);
+  expect(read(fresh, next.previous)).toBe(fresh.carried);
+  expect(receipt!.current(f.room.file, page)).toBe(false);
+  receipt!.submit(page, visible);
+  expect(next.lift(next.previous, restData().longPressS)).toBeNull();
+  expect(finish(c)).toEqual([FIRST_CARD]);
 });
