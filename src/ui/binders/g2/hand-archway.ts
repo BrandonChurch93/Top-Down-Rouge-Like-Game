@@ -11,6 +11,7 @@ import ink from '../../face-ink.json';
 import { HAND_STANDARD, runScreen } from '../../flow';
 import { HAND_DEPTHS } from '../../hand-moment';
 import { COMMITTED, frameIn } from '../../kit-register';
+import { loadedLaid } from '../../laid';
 import standard from '../../laid/level_up/hand_standard_sideways_phone_t150.json';
 import inputs from '../../lay-hand.inputs.json';
 import type { LayoutElement, LayoutFile } from '../../layouts';
@@ -34,6 +35,24 @@ const ring = styles.focus_ring, focus = ring.offset + ring.gold_w + ring.dark_w;
 const gap = rules.shapes[family].gap_min;
 const pad = p.card_pad_pt, air = p.step_min_pt, space = p.partner_gap_pt;
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+const originalForm = JSON.stringify(standard);
+
+// Opt in only for the settled, held touch form. The ray turn and breathing
+// pip may advance between pictures; neither changes a seat or a touch box.
+export function settledArchway(file: LayoutFile, state: State, ui: RunUiFacts) {
+  const h = state.run.overlay, f = ui.handMoment;
+  if (!f || f.name !== 'rest' || f.step !== null || f.steps !== null || f.before !== null ||
+      f.chosen !== null || f.by !== null || h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 1 ||
+      ui.handFocus != null || ui.handOpen == null || !Number.isInteger(ui.handOpen) || !h.cards[ui.handOpen] ||
+      ui.handLessonBefore != null || ui.lesson?.device !== 'touch' || ui.controllerLost ||
+      loadedLaid(HAND_STANDARD.id, HAND_STANDARD.moment, family, file.text_scale * 100) !== file ||
+      JSON.stringify(file) !== originalForm) return false;
+  const { parts, stage } = f;
+  return stage.centre === 0 && stage.words?.light === 1 && stage.words.scale === 1 && stage.words.fall === 1 &&
+    parts.roll === 1 && parts.tools === 1 && parts.flight === null && !parts.slotLit && parts.swap === null &&
+    parts.ring === null && parts.sparks === null && parts.xpPulse === null && parts.cards.length === h.cards.length &&
+    parts.cards.every(c => c.light === 1 && c.rise === 1 && c.fall === 0 && c.pulse === null);
+}
 // Same tenth-point grain as lay-hand. Round requirements UP, not the room.
 const up = (n: number) => Math.ceil(n * 10 - 1e-6) / 10;
 const wide = (e: LayoutElement, file: LayoutFile, text = saidBy(e)) =>
@@ -151,11 +170,12 @@ function measure(f: Face, source: LayoutElement, file: LayoutFile) {
 // includes the tags and both inter-card gaps. Caller intersects the
 // remaining space of its final header and tools before offering it.
 function fit(original: LayoutElement[], file: LayoutFile, state: State, ui: RunUiFacts,
-  window: WindowLayout, area: Rect, input: HandToolInput | null) {
+  window: WindowLayout, area: Rect, input: HandToolInput | null, settled: boolean) {
   const h = state.run.overlay, safe = designBox(family), { x, y, width, height } = area;
   if (h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 1 || h.handNo !== state.xp.handsShown ||
       h.banishAsk !== null || !(state.run.gateTick >= h.inputFrom) || state.run.end !== null ||
-      state.run.pause !== null || state.run.frozen || ui.handMode !== 'pick' || ui.handMoment ||
+      state.run.pause !== null || state.run.frozen || ui.handMode !== 'pick' ||
+      (settled ? !settledArchway(file, state, ui) : ui.handMoment) ||
       ui.handLessonBefore || ui.controllerLost || ui.look !== undefined || ui.lesson?.device !== 'touch' ||
       input?.lastDevice !== 'pointer' || !input.fingerLast || !same(window, referenceLayout(family)) ||
       original === file.elements || !same(file, standard) || ![x, y, width, height].every(Number.isFinite) ||
@@ -170,6 +190,8 @@ function fit(original: LayoutElement[], file: LayoutFile, state: State, ui: RunU
     return current.kind !== c.kind || current.rank !== c.rank || current.isNew !== c.isNew;
   })) return null;
   for (const what of [ui.handFocus, ui.handDetail]) {
+    if (settled && what && 'tool' in what && !('card' in what) &&
+        inputs.tools.order.some(tool => what.tool === 'tool ' + tool)) continue;
     if (what && (!('card' in what) || 'tool' in what || !Number.isInteger(what.card) || !h.cards[what.card])) return null;
   }
   // Core.handFocus can legitimately move the carried hand's open index.
@@ -213,10 +235,10 @@ function fit(original: LayoutElement[], file: LayoutFile, state: State, ui: RunU
 // never painted hosts. No partial result or promotion on a stale press.
 // The caller still owns the inspect sheet (benefit, stage and evolution).
 export function measureHandArchway(original: LayoutElement[], file: LayoutFile, state: State, ui: RunUiFacts,
-  window: WindowLayout, area: Rect, input: HandToolInput | null) {
+  window: WindowLayout, area: Rect, input: HandToolInput | null, settled = false) {
   try {
     if (ui.handFocus || ui.handDetail) return null;
-    const initial = fit(original, file, state, ui, window, area, input);
+    const initial = fit(original, file, state, ui, window, area, input, settled);
     const h = state.run.overlay;
     if (!initial || h?.kind !== 'hand') return null;
     const cards = h.cards.slice();
@@ -228,7 +250,7 @@ export function measureHandArchway(original: LayoutElement[], file: LayoutFile, 
       try {
         if (source !== file || live !== state || facts !== ui || layout !== window || live.run.overlay !== h ||
             cards.some((card, i) => card !== h.cards[i]) || seal(room) !== before) return null;
-        const next = fit(on, source, live, facts, layout, room, device);
+        const next = fit(on, source, live, facts, layout, room, device, settled);
         return next && JSON.stringify(next.rows) === slots ? next : null;
       } catch { return null; }
     };

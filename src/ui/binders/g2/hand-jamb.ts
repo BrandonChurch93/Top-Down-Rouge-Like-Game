@@ -14,10 +14,12 @@ import { sizeAt } from '../../text-size';
 import { designBox, textScales, touchMin, type Rect, type WindowLayout } from '../../window-rule';
 import { hasWords, words } from '../../words';
 import { FIRST_CARD } from '../teach_captions';
+import { settledArchway } from './hand-archway';
 import { bindGeneratedCredit, type CreditStamp } from './hand-credit';
 import { planHandDial } from './hand-dial';
 import { bindGeneratedFace } from './hand-face';
 import { bindGeneratedHud } from './hand-hud';
+import { bindGeneratedLesson } from './hand-lesson';
 import type { HandToolInput } from './hand-quote';
 import { bindGeneratedTitle } from './hand-title';
 
@@ -42,8 +44,8 @@ function fresh(list: LayoutElement[], parent?: LayoutElement): boolean {
 
 // Reserve the ready Reroll explanation even BEFORE the press. Two independent
 // lines; keep the label whole, breaking the actual helper only at a space.
-function explanation(file: LayoutFile, room: Rect): LayoutElement | null {
-  const title = 'menu.remap.reroll', body = 'run.card.help_reroll';
+function explanation(file: LayoutFile, room: Rect, tool: string): LayoutElement | null {
+  const title = 'menu.remap.' + tool, body = 'run.card.help_' + tool;
   const gold = lineMeasure('small_gold'), plain = lineMeasure('small');
   if (!gold || !plain || !hasWords(title) || !hasWords(body)) return null;
   const size = sizeAt({ size: floors.text_pt, scales: true }, file);
@@ -70,7 +72,25 @@ function explanation(file: LayoutFile, room: Rect): LayoutElement | null {
         box: [(room.width - last) / 2, y + line, last, line] },
     ];
   }
-  return !children.length ? null : { name: 'read tool reroll', role: 'read', pin: 'centre',
+  return !children.length ? null : { name: 'read tool ' + tool, role: 'read', pin: 'centre',
+    fill: styles.icon_colors.dark, box: [room.x, room.y, room.width, room.height], children };
+}
+
+// The new relic's description stays in its card. Its two additional
+// figures use the same clear bay as a tool (the reads are exclusive).
+function figures(file: LayoutFile, room: Rect, face: ReturnType<typeof bindGeneratedFace>[number]) {
+  const { body, card } = face.facts;
+  if (!card.isNew || body.length !== 3 || card.kind !== 'relic' || body[0].key !== face.facts.effect.key) return null;
+  const [px, py] = picks.shade_pad_pt;
+  const size = sizeAt({ size: floors.text_pt, scales: true }, file);
+  const line = (room.height - 2 * py) / 2;
+  const children = body.slice(1).map(({ key, vars }, i) => ({
+    name: key, text_key: key, vars: { ...vars }, style: 'small', size, scales: false, lines: 1, line_height: 1,
+    box: [px, py + i * line, room.width - 2 * px, line],
+  }));
+  if (line < size || children.some(e => !hasWords(e.text_key) ||
+      (wordWidth(e, file) ?? Infinity) > e.box[2])) return null;
+  return { name: 'read ' + card.item, role: 'read', pin: 'centre',
     fill: styles.icon_colors.dark, box: [room.x, room.y, room.width, room.height], children };
 }
 
@@ -114,25 +134,28 @@ function dock(columns: LayoutElement[], top: number, focus: number) {
  * No submission, credit, fallback selection or input ownership here.
  */
 export function reserveHandJamb(file: LayoutFile | null, state: State, ui: RunUiFacts,
-  input: HandToolInput | null, layout: WindowLayout, stamp: CreditStamp) {
+  input: HandToolInput | null, layout: WindowLayout, stamp: CreditStamp | { settled: true; flashing: string }) {
   const hand = state.run.overlay;
+  const preview = 'settled' in stamp;
   if (!file || file.shape !== family || file.text_scale !== textScales().at(-1)
       || file.screen_id !== HAND_STANDARD.id || !fresh(file.elements)
       || JSON.stringify(layout) !== JSON.stringify(referenceLayout(family))
-      || stamp.ride !== state || stamp.window !== layout || stamp.source !== file
-      || stamp.scale !== file.text_scale || stamp.moment !== HAND_STANDARD.moment
-      || hand?.kind !== 'hand' || hand.cards.length !== 3 || stamp.cards.length !== hand.cards.length
-      || hand.cards.some((c, i) => c !== stamp.cards[i]) || !(state.run.gateTick >= hand.inputFrom)
-      || ui.handMode !== 'pick' || ui.handMoment || ui.handLessonBefore
+      || hand?.kind !== 'hand' || hand.cards.length !== 3 || !(state.run.gateTick >= hand.inputFrom)
+      || (preview ? stamp.settled !== true || !settledArchway(file, state, ui) || input?.lastDevice !== 'pointer'
+        : stamp.ride !== state || stamp.window !== layout || stamp.source !== file || ui.handMoment
+          || stamp.scale !== file.text_scale || stamp.moment !== HAND_STANDARD.moment
+          || stamp.cards.length !== hand.cards.length || hand.cards.some((c, i) => c !== stamp.cards[i]))
+      || ui.handMode !== 'pick' || ui.handLessonBefore
       || (ui.handOpen != null && (!Number.isInteger(ui.handOpen) || !hand.cards[ui.handOpen]))
       || ui.look !== undefined || !ui.lesson || !ui.lessonsSeen || !input || input.lastDevice === 'pad') return null;
   const read = ui.handDetail ?? ui.handFocus;
-  if ((ui.handDetail && ui.handFocus) || (read && (!('tool' in read) || 'card' in read || read.tool !== 'tool reroll'))
+  if ((ui.handDetail && ui.handFocus) || (!preview && read && (!('tool' in read) || 'card' in read || read.tool !== 'tool reroll'))
       || (ui.handDetail && input.lastDevice !== 'pointer') || (ui.handFocus && input.lastDevice !== 'keys')) return null;
   const hosts = structuredClone(file.elements);
-  const lessons = bindGeneratedCredit(hosts, file, state, ui, stamp, layout).refs;
+  const lessons = preview ? bindGeneratedLesson(hosts, file, state, ui)
+    : bindGeneratedCredit(hosts, file, state, ui, stamp, layout).refs;
   const line = lessons[0];
-  if (lessons.length !== 1 || line.text_key !== FIRST_CARD || !line.depth || line.style !== 'small_bold'
+  if (lessons.length !== 1 || line.text_key !== FIRST_CARD || (!preview && !line.depth) || line.style !== 'small_bold'
       || line.pin !== 'centre' || !box(line.box) || (wordWidth(line, file) ?? Infinity) > line.box[2]) return null;
   const rows = hosts.filter(e => e.role === 'row');
   if (rows.length !== hand.cards.length || rows.some((r, i) => !r.name.startsWith('card ') || r.hidden
@@ -147,7 +170,7 @@ export function reserveHandJamb(file: LayoutFile | null, state: State, ui: RunUi
   if (!dial.band || dial.result.status !== 'bound' || dial.result.told.reroll !== 'ready'
       || dial.columns.length !== tools.order.length || rise < dial.band.focus
       || tags.some(e => !e || !box(e.box) || e.box[1] !== -rise)) return null;
-  bindGeneratedHud(hosts, file, state, ui);
+  bindGeneratedHud(hosts, file, state, ui, preview ? stamp.flashing : undefined);
   const one = (name: string) => single(hosts, name);
   const plate = one('head plate'), word = one('head word'), pill = one('head pill'), shade = one('hint shade');
   const hp = one('health bar'), gold = one('gold plate'), kills = one('kills plate'), pause = one('Pause');
@@ -191,8 +214,23 @@ export function reserveHandJamb(file: LayoutFile | null, state: State, ui: RunUi
   const offer: Rect = { x: safe.x + focus, y: tag, width: safe.width - 2 * focus, height: top - air - tag };
   if (offer.height - rise < touchMin(family).height || row.card_gap_pt < air) return null;
   const start = Math.max(foot(pill.box!) + clear, foot(pause.box!) + focus + clear);
-  const caption = explanation(file, { x: bay, y: start, width: safe.x + safe.width - bay, height: tag - clear - start });
-  if (!caption) return null;
+  const room = { x: bay, y: start, width: safe.x + safe.width - bay, height: tag - clear - start };
+  const captions = new Map<string, LayoutElement>();
+  if (preview && Object.values(dial.result.told).some(status => status !== 'ready')) return null;
+  for (const tool of preview ? tools.order : ['reroll']) {
+    const caption = explanation(file, room, tool);
+    if (!caption) return null;
+    captions.set('tool ' + tool, caption);
+  }
+  if (preview) for (const [i, face] of faces.entries()) {
+    if (face.mount) continue;
+    const panel = figures(file, room, face);
+    if (!panel) return null;
+    captions.set('card:' + i, panel);
+  }
+  if (read && ('tool' in read ? 'card' in read || !captions.has(read.tool)
+    : !Number.isInteger(read.card) || !faces[read.card])) return null;
+  const caption = read ? captions.get('tool' in read ? read.tool : 'card:' + read.card) ?? null : null;
   const frame = bindGeneratedTitle(hosts, file, state, ui);
   if (!frame.ok) return null;
   const level = single(frame.elements, 'head pill');
@@ -202,5 +240,5 @@ export function reserveHandJamb(file: LayoutFile | null, state: State, ui: RunUi
   if (cut < 0 || rows.some((r, i) => frame.elements[cut + i] !== r)
       || frame.elements.slice(cut + rows.length).some(e => !e.name.startsWith('tool '))) return null;
   return { status: 'reservation' as const, offer, rise, cardGap: row.card_gap_pt, open: ui.handOpen,
-    head: frame.elements.slice(0, cut), faces, tools: dial.columns, read: read ? caption : null, lessons };
+    head: frame.elements.slice(0, cut), faces, tools: dial.columns, read: caption, lessons };
 }
