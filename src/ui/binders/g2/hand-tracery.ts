@@ -1,0 +1,522 @@
+// Private tablet trial, first deal only. Feed the ordinary bound page and the
+// same facts used to make it. Nothing here promotes a standing stock picture.
+// The two entry points belong together: observe down BEFORE refreshing hits;
+// after choosing a layout, compose normally and seal only once the kit holds.
+import type { HandFrame } from '../../../app/hand-submit';
+import type { terrace, terraceTouch } from '../../../app/hand-terrace';
+import { settingNumber, settingNumbers } from '../../../data/index';
+import styles from '../../../data/ui/styles.json';
+import { toolTold, type ToolTold } from '../../../sim/cards/told';
+import { iconWidth } from '../../beside';
+import { bound } from '../../bound';
+import type { Line } from '../../card-lines';
+import { pctOf } from '../../chest-extras';
+import { compose, iconPart, type Composed } from '../../compose';
+import { HAND_STANDARD } from '../../flow';
+import { HAND_DEPTHS } from '../../hand-moment';
+import { itemOf, showItem } from '../../item-art';
+import { COMMITTED, wellOf } from '../../kit-register';
+import inputs from '../../lay-hand.inputs.json';
+import { loadedLayout, type LayoutElement as E, type LayoutFile as File } from '../../layouts';
+import { linesTold } from '../../line-break';
+import { LINE_HEIGHT, lineMeasure, needOf, saidBy } from '../../own-words';
+import { inkAir, kitInset } from '../../sheet-inset';
+import { capsOf } from '../../strip-words';
+import { sizeAt } from '../../text-size';
+import { blockRect, designBox, referenceSize, textScales, type Rect } from '../../window-rule';
+import { hasWords, nameOf, words } from '../../words';
+import { firstHandLesson, handRoom, handRoomPct, underLesson } from '../first-hand-lesson';
+import { handDetail, REASON, type HandDetail } from '../hand-detail';
+import { handCards, handHeading } from '../hand-parts';
+import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../teach_captions';
+import { captureHandFaces } from './hand-face';
+
+type Draw = Parameters<typeof terrace>[1];
+type Input = ReturnType<Draw['command']>;
+type Offer = ReturnType<typeof captureHandFaces>[number];
+type Core = Draw['core'];
+const { rule, picks, floors } = inputs;
+const { offset, gold_w, dark_w } = styles.focus_ring;
+const clear = rule.rows_clear_pt, space = clear + offset + gold_w + dark_w;
+const gap = picks.tag_gap_pt;
+const family = 'ipad', safe = designBox(family), ref = referenceSize(family);
+const right = safe.x + safe.width, middle = safe.x + safe.width / 2;
+const x = (e: E) => e.box![0]!, y = (e: E) => e.box![1]!;
+const w = (e: E) => e.box![2]!, h = (e: E) => e.box![3]!;
+const end = (e: E) => x(e) + w(e), foot = (e: E) => y(e) + h(e);
+const visible = (e: E) => !e.hidden && (e.opacity ?? 1) > 0;
+const children = (e: E) => (e.children ?? []).filter(visible);
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+const plain = (s: string) => s.replace(/[\s\u2060]+/gu, ' ').trim();
+const meets = (a: Rect, b: Rect, air = 0) => a.x < b.x + b.width + air && b.x < a.x + a.width + air
+  && a.y < b.y + b.height + air && b.y < a.y + a.height + air;
+const inside = (a: Rect, b: Rect) => a.width > 0 && a.height > 0 && a.x >= b.x && a.y >= b.y
+  && a.x + a.width <= b.x + b.width && a.y + a.height <= b.y + b.height;
+const rect = (e: E): Rect => ({ x: x(e), y: y(e), width: w(e), height: h(e) });
+const label = (v: Line): E => ({ name: v.key, text_key: v.key, vars: { ...v.vars } });
+function span(e: E, f: File, s = saidBy(e)) {
+  const m = lineMeasure(e.style, undefined, e.tracking_em);
+  if (!s || !m || !e.size || sizeAt(e, f) < floors.text_pt || (e.text_key && !hasWords(e.text_key))) return Infinity;
+  return m(s, sizeAt(e, f));
+}
+function one(e: E, f: File) {
+  const extra = e.icon && e.icon_h ? iconWidth(COMMITTED, { part: iconPart(e.icon), pt: 1 }, e.icon_h) + (e.gap ?? 0) : 0;
+  return span(e, f) + extra <= w(e);
+}
+
+// Change neither the wording nor the font to get a break. The composer's
+// result at the final height must agree with the trial, including every word.
+function block(f: File, src: E, type: E, room: number) {
+  const { style, size, scales, line_height } = type;
+  const e: E = { ...src, style, size, scales, line_height, align: 'center', lines: 1 };
+  if (!(room > 0 && Number.isFinite(span(e, f)))) return null;
+  const pitch = sizeAt(e, f) * (line_height ?? LINE_HEIGHT);
+  const text = saidBy(e);
+  e.box = [0, 0, room, pitch];
+  if (span(e, f) <= room) return e;
+  e.lines = 2;
+  e.box[3] = 2 * pitch;
+  const lines = linesTold(e, f, text);
+  if (!lines?.length || plain(lines.join(' ')) !== plain(text) || lines.some(s => span(e, f, s) > room)) return null;
+  e.box[3] = lines.length * pitch;
+  e.lines = lines.length;
+  return same(linesTold(e, f, text), lines) ? e : null;
+}
+
+// The left well keeps both of its original dimensions. The adjacent column
+// reads kind / marked partner, name, rank; the body has the full inner width.
+// On a demanded comparison only, extend the body below its fixed first line.
+function face(f: File, row: E, offer: Offer, title: E, body: E, partner: E) {
+  const { card, partners } = offer;
+  const all = children(row);
+  const [kind, ...tags] = all.filter(e => e.name.startsWith('badge '));
+  const art = all.find(e => e.name.endsWith(' art')), well = all.find(e => e.part === 'well.art');
+  const rank = all.find(e => e.name.endsWith(' rank'));
+  const mate = all.find(e => e.picture && / picture \d+$/.test(e.name));
+  if (!card.item || !card.isNew || !offer.partner || partners.length !== 1 || !art?.picture || !well || !rank
+      || !mate?.picture || itemOf(art.picture) !== card.item || !kind || kind.text_key !== offer.kindKey
+      || !tags.length || !same(tags.map(t => t.text_key), offer.badges)
+      || ![kind, ...tags].every(e => one(e, f)) || !offer.body.length) return null;
+  const pad = Math.ceil(kitInset(row, f)), inner = w(row) - pad * 2;
+  const rise = h(tags[0]!) / 2, start = Math.max(pad, rise + clear);
+  const across = tags.reduce((s, tag) => s + w(tag) + gap, -gap);
+  if (across > inner || tags.some(t => h(t) !== rise * 2)) return null;
+  let left = (w(row) - across) / 2;
+  for (const tag of tags) { tag.box = [left, -rise, w(tag), h(tag)]; left = end(tag) + gap; }
+  const rightStart = pad + w(well) + gap, room = w(row) - pad - rightStart;
+  const evo: E = { name: row.name + ' evo', text_key: 'run.card.partner_evo', style: 'ink_tag',
+    size: partner.size, scales: partner.scales, line_height: 1 };
+  const mark = Math.ceil(span(evo, f));
+  const band = Math.max(h(kind), h(mate), sizeAt(evo, f));
+  const length = w(kind) + gap + w(mate) + gap + mark;
+  const pips = children(rank);
+  if (length > room || w(rank) > room || pips.length !== settingNumber('rank_cap')
+      || pips.some((p, i) => p.part !== 'pips' || !p.state?.includes(i < card.rank ? 'filled' : 'empty'))) return null;
+  pips[card.rank - 1]!.state = 'star filled';
+  left = rightStart + (room - length) / 2;
+  kind.box = [left, start + (band - h(kind)) / 2, w(kind), h(kind)];
+  mate.box = [end(kind) + gap, start + (band - h(mate)) / 2, w(mate), h(mate)];
+  showItem(mate, partners[0]!);
+  if (itemOf(mate.picture) !== partners[0]) return null;
+  evo.box = [end(mate) + gap, start, mark, band];
+  const name = block(f, { name: row.name + ' name', name_id: card.item }, title, room);
+  if (!name || name.lines! > 2) return null;
+  name.box![0] = rightStart; name.box![1] = start + band + clear;
+  rank.box = [rightStart + (room - w(rank)) / 2, foot(name) + clear, w(rank), h(rank)];
+  const bottom = Math.max(foot(rank), start + h(well));
+  const top = start + (bottom - start - h(well)) / 2;
+  art.box = [pad + x(art) - x(well), top + y(art) - y(well), w(art), h(art)];
+  well.box = [pad, top, w(well), h(well)];
+  const base = [...tags, kind, well, art, mate, evo, name, rank];
+  let next = bottom + clear;
+  const rows: E[] = [];
+  for (const line of [...offer.body, offer.partner]) {
+    const e = block(f, label(line), line === offer.partner ? partner : body, inner);
+    if (!e || e.lines! > 2) return null;
+    e.box![0] = pad; e.box![1] = next;
+    rows.push(e); next = foot(e) + clear;
+  }
+  if (next - clear + pad > h(row)) return null;
+  return { tags, normal: [...base, rows[0]!], compare: [...base, ...rows] };
+}
+
+// Reflow the real carried sheet. The element pill can stand beside New.
+// Never put the stage word beside or below its name (text plan, line 981).
+function sheet(f: File, source: E, box: Rect, title: E, body: E, tool: boolean) {
+  const pad = kitInset(source, f), room = box.width - 2 * pad;
+  const cells = children(structuredClone(source));
+  if (tool) {
+    const key = 'menu.remap.' + source.name.slice('detail tool '.length);
+    if (!hasWords(key) || !cells[0]?.text_key?.startsWith('run.card.help_')) return null;
+    if (cells.length === 1) cells.push({ ...cells[0], name: source.name + ' name', text_key: key });
+    if (cells.length !== 2 || cells[1]!.text_key !== key) return null;
+  }
+  const placed: E[] = [];
+  let cursor = 0;
+  for (const [i, c] of cells.entries()) {
+    if (!c.box) return null;
+    if (c.text_key?.startsWith('card.element.')) {
+      const rank = placed.at(-1);
+      if (!rank || rank.text_key !== 'run.card.rank_new' || !one(c, f)) return null;
+      const wide = Math.ceil(span(rank, f)), together = wide + gap + w(c);
+      if (together > room || h(c) < h(rank)) return null;
+      const left = (box.width - together) / 2;
+      c.box = [left + wide + gap, y(rank), w(c), h(c)];
+      rank.box = [left, y(c) + (h(c) - h(rank)) / 2, wide, h(rank)];
+      cursor = foot(c) + clear; placed.push(c);
+    } else if (!saidBy(c)) {
+      if (!c.fill || !c.name.endsWith(' stage rule')) return null;
+      c.box = [pad, cursor, room, h(c)];
+      placed.push(c); cursor = foot(c) + clear;
+    } else {
+      const type = tool ? { ...c, line_height: body.line_height } : i === 0 ? title : c;
+      const e = block(f, c, type, room);
+      if (!e) return null;
+      e.box![0] = pad; e.box![1] = cursor;
+      placed.push(e); cursor = foot(e) + clear;
+    }
+  }
+  if (!placed.length) return null;
+  const over = inkAir(placed[0]!, f).over, under = inkAir(placed.at(-1)!, f).under;
+  const required = cursor - clear - over - under + 2 * pad;
+  if (!(required > 0 && required <= box.height)) return null;
+  const tall = tool ? required : box.height;
+  for (const e of placed) e.box![1] = y(e) + (tall - required) / 2 + pad - over;
+  return { ...source, box: [box.x, box.y + box.height - tall, box.width, tall], children: placed };
+}
+
+// O2750: at base Text the binder hides the whole build panel under
+// lesson one. Verify that exact decision, not merely the absence of slots.
+function coveredStrip(source: File, roots: E[], upper: E) {
+  const panels = (list: E[]) => list.filter(e => e.name === 'build strip panel');
+  const original = panels(source.elements), boundPanels = panels(roots);
+  const panel = original[0], hidden = boundPanels[0];
+  if (original.length !== 1 || boundPanels.length !== 1 || !panel?.box || !hidden?.hidden
+      || !visible(panel) || panel.part !== 'panel.frame' || hidden.part !== panel.part
+      || !same(panel.box, hidden.box) || !meets(rect(panel), rect(upper))) return false;
+  const strip = panel.children?.[0], boundStrip = hidden.children?.[0];
+  if (panel.children?.length !== 1 || hidden.children?.length !== 1 || !strip?.box || !boundStrip
+      || strip.name !== 'build strip' || boundStrip.name !== strip.name || !visible(strip)
+      || !same(strip.box, boundStrip.box) || underLesson(source.elements, [upper], strip) !== panel) return false;
+  const places = (row: E) => children(row).filter(e => /^build strip slot \d+,/.test(e.name));
+  const before = places(strip), after = places(boundStrip);
+  return before.length === settingNumbers('slot_counts').reduce((n, v) => n + v, 0)
+    && after.length === before.length && before.every((e, i) => {
+      const prefix = 'build strip slot ' + (i + 1) + ',';
+      return e.part === 'slot' && e.name.startsWith(prefix) && !!e.box && w(e) > 0 && h(e) > 0
+        && after[i]!.name.startsWith(prefix) && same(e.box, after[i]!.box);
+    });
+}
+
+function fit(ordinary: File, draw: Draw) {
+  const { core, room, facts, view, flashing, state } = draw;
+  const hand = state?.run.overlay, source = room.file, lay = core.layout(), m = facts.handMoment;
+  const screen = core.screen(), pct = core.store.textSizePct();
+  const due = state && firstHandLesson(state, facts);
+  if (!state || state !== core.state() || facts !== core.ui() || hand?.kind !== 'hand'
+      || hand.handNo !== FIRST || hand.op !== FIRST || hand.cards.length !== 3 || hand.banishAsk !== null
+      || state.run.gateTick < hand.inputFrom || state.run.frozen || state.run.pause !== null || state.run.end !== null
+      || core.view() !== view || core.flashing() !== flashing || !core.window().touch || core.fixed()
+      || core.halted() || core.holding() || core.asking() || core.refused() !== null || core.formRefused() !== null
+      || core.review !== null || core.fading() !== null || core.banner() !== null || facts.controllerLost
+      || facts.handMode !== 'pick' || facts.handFocus != null || facts.handOpen != null || facts.lesson?.device !== 'touch'
+      || (facts.handChain != null && (facts.handChain.to !== FIRST || facts.handChain.from !== FIRST))
+      || m?.name !== 'rest' || m.before !== null || m.chosen !== null || m.by !== null || m.parts.swap !== null
+      || m.step !== null || m.steps !== null || m.parts.cards.length !== hand.cards.length
+      || m.parts.tools !== 1 || m.parts.cards.some(c => c.light !== 1 || c.rise !== 1 || c.fall !== 0 || c.pulse !== null)
+      || due?.moment !== HAND_MOMENTS.first || !same(due.keys, [FIRST_CARD, CARD_TOOLS])
+      || screen.id !== HAND_STANDARD.id || screen.moment !== HAND_STANDARD.moment || lay.family !== family
+      || lay.scale !== 1 || lay.pxPerUnit !== core.window().deviceScale || lay.widthPx !== ref.width * lay.pxPerUnit
+      || lay.heightPx !== ref.height * lay.pxPerUnit || !same(blockRect(lay, safe), lay.safe)
+      || !textScales().slice(0, 2).includes(source.text_scale) || pctOf(source.text_scale) !== pct
+      || source !== loadedLayout(screen.id, screen.moment, family, pct) || ordinary === source
+      || ordinary.elements === source.elements || 'lessonLane' in source) return null;
+  const teacher = loadedLayout(screens[0], due.moment, family, pct);
+  const base = loadedLayout(screens[0], due.moment, family, handRoomPct());
+  if (!teacher || !base || teacher.text_scale !== source.text_scale || pctOf(base.text_scale) !== handRoomPct()
+      || [teacher, base].some(f => f.shape !== family || f.screen_id !== screens[0])) return null;
+  let missing = false;
+  const sibling = (name: string) => {
+    const file = loadedLayout(screen.id, name, family, pct);
+    if (file && file === room.sibling(name)) return file;
+    missing = true; return null;
+  };
+  if (sibling(screen.moment) !== source) return null;
+  const rest = bound(screen.id, source, state, { ...facts, handDetail: null }, true, sibling, view, flashing);
+  const pair = platesOf(structuredClone(teacher.elements)), old = platesOf(rest.elements);
+  const owed = handRoom(base);
+  if (missing || !owed || pair.length !== 2 || old.length !== 1 || !same(old[0]!.plate, pair[0]!.plate)
+      || pair.some(({ plate, lines }, i) => !visible(plate) || plate.pin || !inside(rect(plate), safe)
+        || lines.length !== 1 || lines[0]!.text_key !== due.keys[i] || lines[0]!.depth !== undefined
+        || !visible(lines[0]!) || needOf(lines[0]!, source)?.lines !== 1 || !one(lines[0]!, source))) return null;
+  const upper = pair[0]!.plate, lower = pair[1]!.plate, hint = pair[0]!.lines[0]!;
+  const roots = structuredClone(rest.elements), cards = handCards(roots);
+  const tools = roots.filter(e => visible(e) && e.kind === 'tool');
+  const offers = captureHandFaces(state);
+  const powers = toolTold(state, hand);
+  if (cards.length !== offers.length || tools.length !== inputs.tools.order.length || tools.some((tool, i) => {
+    const id = inputs.tools.order[i]! as keyof ToolTold;
+    const count = children(tool).find(e => e.part?.startsWith('badge.count'));
+    return tool.name !== 'tool ' + id || REASON[powers[id]](id) !== null || !count || !one(count, source)
+      || children(tool).some(e => e.part?.startsWith('key.')) || h(tool) !== h(tools[0]!);
+  })) return null;
+  const heading = handHeading(roots)[0], xp = roots.find(e => e.part === 'bar.xp.track');
+  const pause = roots.find(e => e.role === 'pause'), health = roots.find(e => e.name === 'health bar');
+  const gold = roots.find(e => e.name === 'gold plate');
+  const slots = roots.filter(e => visible(e) && /^(weapon|relic) slot /.test(e.name));
+  if (!heading || !xp || !pause || !health || !gold || !one(heading, source)) return null;
+  if (pct === handRoomPct() ? slots.length !== 0 || !coveredStrip(source, roots, upper) : !slots.length) return null;
+  const caps = capsOf(sizeAt(heading, source), styles.styles.title.weight);
+  const ink = capsOf(sizeAt(hint, source), styles.styles.small_bold.weight);
+  if (!caps || !ink) return null;
+  const titleTop = foot(xp) + inputs.heading.clear_pt;
+  const margin = titleTop + (h(heading) - caps) / 2;
+  const count = ref.height - margin - h(tools[0]!);
+  if (margin < lay.insetsPx.bottom / lay.pxPerUnit + rule.inset_plus_pt || ref.height - margin + space > safe.y + safe.height) return null;
+  const top = foot(upper) + owed, bottom = y(lower) - space;
+  const air = count - bottom, pillFoot = y(upper) + y(hint) + (h(hint) - ink) / 2 - air;
+  if (air < space || top < Math.max(foot(xp), ...slots.map(foot)) + clear) return null;
+  const pill: E = { name: 'head pill', part: 'pill.dark', style: 'number', size: picks.pill_letters_pt,
+    scales: true, text_key: 'run.hud.level', vars: { run_level: state.xp.level } };
+  const width = Math.ceil(span(pill, source)) + 2 * picks.pill_pad_pt * source.text_scale;
+  const tall = sizeAt(pill, source) + 2 * picks.shade_pad_pt[1]!;
+  pill.box = [middle - width / 2, pillFoot - tall, width, tall];
+  const originalY = y(heading);
+  heading.box = [middle - w(heading) / 2, titleTop, w(heading), h(heading)];
+  const shadeWidth = Math.min(inputs.heading.plate_max_pt, w(heading) + 2 * picks.plate_pad_pt[0]!);
+  const shade: E = { name: 'head plate', fill: picks.plate_fill, radius: picks.plate_radius_pt,
+    box: [middle - shadeWidth / 2, titleTop, shadeWidth, h(heading)] };
+  if (!(width <= shadeWidth && y(pill) >= foot(heading) + clear && foot(pill) + clear <= y(upper)
+      && x(shade) >= end(health) + clear && end(shade) + clear <= x(gold))) return null;
+  for (const e of roots) if (e.depth === HAND_DEPTHS.rest || e.depth === HAND_DEPTHS.strike) {
+    e.box = [x(heading), titleTop + y(e) - originalY, w(e), h(e)];
+  }
+
+  // Keep the ordinary spacing within each pair. When the second caption
+  // reaches this row, put the pairs in the two actual side bays. Include
+  // the payout's overhang, not just the four drawn circles.
+  const split = count < foot(lower) + space;
+  for (const [i, t] of tools.entries()) {
+    const step = w(t) + inputs.tools.rows.ipad.tool_gap_pt;
+    const left = i < tools.length / 2;
+    const at = !split ? x(t) : left ? x(lower) - space - w(t) - (1 - i) * step
+      : end(lower) + space + (i - 2) * step;
+    t.box = [at, count, w(t), h(t)];
+    const edge = Math.min(at, ...children(t).map(c => at + x(c)));
+    const limit = Math.max(end(t), ...children(t).map(c => at + end(c)));
+    if (edge < safe.x + space || limit > right - space || count < bottom + space) return null;
+  }
+  const sample = children(handCards(base.elements)[0]!);
+  const title = sample.find(e => e.name_id), body = sample.find(e => e.name.endsWith(' description'));
+  const partner = children(handCards(source.elements)[0]!).find(e => e.text_key?.startsWith('run.card.partner_'));
+  if (!title || !body || !partner || !body.box) return null;
+  // Same pitch at both Text sizes: restore the two primary columns' full
+  // stat width inside the measured band; assign the residual to the relic.
+  const gutter = Math.max(space, x(cards[1]!) - end(cards[0]!));
+  const full = Math.ceil(w(body) + 2 * kitInset(cards[0]!, source));
+  const widths = [full, full, safe.width - 2 * (space + full + gutter)];
+  let left = safe.x + space;
+  const asks: NonNullable<HandDetail>[] = [...cards.map((_, card) => ({ card })), ...tools.map(t => ({ tool: t.name }))];
+  const active = facts.handDetail;
+  const pressed = asks.findIndex(ask => same(ask, active));
+  if (active && pressed < 0) return null;
+  const toolsTop = foot(pause) + clear, toolsLeft = Math.max(end(shade), end(pill)) + clear;
+  const bay = { x: toolsLeft, y: toolsTop, width: right - clear - toolsLeft, height: y(upper) - clear - toolsTop };
+  let activeSheet: E | undefined, carriedSheet: E | undefined;
+  for (const [i, ask] of asks.entries()) {
+    const raw = handDetail([...rest.elements], { file: rest, state }, ask);
+    if (!raw || raw.role !== 'read') return null;
+    const card = cards[i];
+    let box = bay;
+    if (card) {
+      const tag = children(card).find(e => e.name.startsWith('badge '));
+      if (!tag || widths[i]! < floors.finger_pt) return null;
+      const rise = h(tag) / 2;
+      box = { x: left, y: top, width: widths[i]!, height: bottom - top };
+      card.box = [left, top + rise, box.width, box.height - rise];
+      const made = face(source, card, offers[i]!, title, body, partner);
+      if (!made) return null;
+      card.children = i === pressed ? made.tags : active ? made.compare : made.normal;
+      left += box.width + gutter;
+    }
+    const made = sheet(source, raw, box, title, body, !card);
+    if (!made) return null;
+    if (i === pressed) { activeSheet = made; carriedSheet = raw; }
+  }
+  if (!same(ordinary, carriedSheet ? { ...rest, elements: [...rest.elements, carriedSheet] } : rest)) return null;
+  const firstPlate = platesOf(roots)[0]!.plate;
+  const elements = roots.flatMap(e => {
+    if (e === firstPlate) return [upper, lower];
+    if (e.depth === HAND_DEPTHS.rest) return [shade, e];
+    if (e.depth === HAND_DEPTHS.overWords) return [e, pill];
+    if (e.name.startsWith('title banner ') && e !== heading) return [];
+    return [e];
+  });
+  if (!elements.includes(shade) || !elements.includes(pill)) return null;
+  if (activeSheet) elements.push(activeSheet);
+  return { ...ordinary, elements };
+}
+
+// These are provenance records for actual pictures, not a cache of pages
+// to compose from, nor guesses based on matching text or matching targets.
+type Touch = NonNullable<Input['touch']>;
+type Landing = { page: Composed; core: Core; targets: string; valid(): boolean };
+const landings = new WeakMap<HandFrame, Landing>();
+const refreshes = new WeakMap<HandFrame, Landing>();
+const latest = new WeakMap<Core, HandFrame>();
+const contacts = new WeakMap<Touch, { core: Core; down: Landing | null; stamp: string }>();
+const geometry = (page: Composed) => JSON.stringify(page.controls.map(c => [
+  c.id, c.name, c.enabled, c.unseen, c.hit, c.drawn, c.over.map(i => i.rect),
+]));
+function under(page: Composed, point: { x: number; y: number }) {
+  const found = page.controls.filter(({ hit, unseen }) => !unseen && point.x >= hit.x && point.x < hit.x + hit.width
+    && point.y >= hit.y && point.y < hit.y + hit.height);
+  return found.length === 1 ? found[0] : null;
+}
+
+export const traceryTouch: typeof terraceTouch = (core, e, page, frame, point) => {
+  if (e.pointerType !== 'touch' || !e.isPrimary || !core.window().touch) return null;
+  let down: Landing | null = null;
+  const touch: Touch = { pointer: e.pointerId, on: null, targets: null };
+  if (core.state()?.run.overlay?.kind === 'hand') {
+    if (!page || !frame || latest.get(core) !== frame) return null;
+    down = landings.get(frame) ?? null;
+    if (!down || down.core !== core || down.page !== page || !down.valid() || core.ui().handDetail) return null;
+    const t = under(page, point);
+    if (!t || !t.enabled) return null;
+    touch.on = { id: t.id, name: t.name, enabled: t.enabled };
+    touch.targets = down.targets;
+  }
+  contacts.set(touch, { core, down, stamp: JSON.stringify(touch) });
+  return touch;
+};
+
+function finger(core: Core, c: Input) {
+  const touch = c.touch;
+  if (!touch || c.mixed || !c.fingerLast || c.lastDevice !== 'pointer' || c.taps.other(touch.pointer)) return false;
+  const proof = contacts.get(touch);
+  if (proof?.core !== core || proof.stamp !== JSON.stringify(touch)) return false;
+  return c.rest ? !!proof.down && proof.down.valid() && c.rest.pointer === touch.pointer
+    && touch.on?.id === c.rest.id && touch.on.enabled === c.rest.enabled : !c.taps.waits(touch.pointer);
+}
+function continuity(d: Draw, input: Input) {
+  const { core, page, frame, facts } = d;
+  if (!finger(core, input)) return false;
+  const demand = facts.handDetail;
+  // The last page of the entrance is not a landing. An input witnessed
+  // outside the hand may start this first rest, never acquire a held read.
+  if (!input.rest && !demand && input.touch?.on === null && !latest.has(core)) return true;
+  const older = frame && (landings.get(frame) ?? refreshes.get(frame));
+  if (frame && landings.has(frame) && latest.get(core) !== frame) return false;
+  if (page && page.controls.some(c => c.id.startsWith('card:')) &&
+      (!older || older.core !== core || page !== older.page || !older.valid())) return false;
+  if (!input.rest) return !demand;
+  if (!older || !page || !input.touch?.on || input.touch.targets !== older.targets) return false;
+  const { on, pointer } = input.touch;
+  if (demand && ('card' in demand ? on.id !== 'card:' + demand.card : on.name !== demand.tool)) return false;
+  const tap = input.taps.waiting(pointer);
+  return !tap || (tap.id === on.id && tap.screen === HAND_STANDARD.id + '/' + HAND_STANDARD.moment
+    && under(page, tap)?.id === on.id);
+}
+
+function picture(d: Draw, f: File) {
+  return compose(f, d.core.layout(), {
+    overScene: true, nameOf, words, scroll: {}, shut: d.core.shut, deviceScale: d.core.window().deviceScale,
+    cut: id => !!COMMITTED.parts[id], iconWidth: (id, height) => iconWidth(COMMITTED, id, height),
+    well: (id, r) => wellOf(COMMITTED, id, r),
+  });
+}
+function clearTargets(d: Draw, f: File, p: Composed) {
+  const lay = d.core.layout(), k = lay.pxPerUnit;
+  const pair = platesOf(f.elements).map(v => blockRect(lay, rect(v.plate)));
+  const controls = p.controls.filter(c => c.id.startsWith('card:') || c.id.startsWith('run.card.tool_'));
+  return controls.length === handCards(f.elements).length + inputs.tools.order.length &&
+    controls.every((c, i) => c.enabled && !c.unseen && c.hit.width >= floors.finger_pt * k && c.hit.height >= floors.finger_pt * k
+      && [c.hit, c.drawn, ...c.over.map(item => item.rect)].every(a => inside(a, lay.safe)
+        && !pair.some(b => meets(a, b, space * k)))
+      && !controls.slice(i + 1).some(t => meets(c.hit, t.hit, space * k)));
+}
+function pairShown(f: File, page: Composed, d: Draw) {
+  return platesOf(f.elements).every(({ lines }) => lines.every(line => {
+    const ranges = page.depths?.filter(v => v.name === line.depth);
+    if (!line.depth || ranges?.length !== 1) return false;
+    const { from, to } = ranges[0]!;
+    const text = page.items.slice(from, to).filter(v => v.kind === 'text'), i = text[0];
+    return text.length === 1 && i?.kind === 'text' && i.sizePx > 0 && i.alpha * i.color.alpha > 0
+      && Number.isFinite(i.sizePx * i.alpha * i.color.alpha) && plain(i.text) === plain(saidBy(line))
+      && inside(i.rect, d.core.layout().safe) && (!i.clip || inside(i.rect, i.clip))
+      && !page.items.slice(to).some(item => item.alpha > 0 && meets(item.rect, i.rect));
+  }));
+}
+
+// No activation. The caller keeps its independent original if there is no
+// complete fit. A refresh before the kit gate is never proof of a landing.
+export function tracery(ordinary: File, draw: Draw, keyOf: (file: File) => string) {
+  const { core, room, command, state, facts } = draw;
+  const input = command();
+  const capturedRest = input.rest, capturedTouch = input.touch;
+  if (!continuity(draw, input)) return null;
+  const laid = fit(ordinary, draw);
+  if (!laid) return null;
+  const source = room.file;
+  const key = keyOf(laid);
+  const prepare = core.prepareHand(source, laid);
+  if (!prepare) return null;
+  const expected = picture(draw, laid);
+  const targets = geometry(expected);
+  if (!clearTargets(draw, laid, expected) || !pairShown(laid, expected, draw)
+      || (draw.page && draw.frame && refreshes.has(draw.frame) && targets !== geometry(draw.page))) return null;
+  const stamp = () => JSON.stringify([source, core.layout(), state?.charges, state?.run.overlay, facts.lesson,
+    facts.handMode, facts.handFocus, facts.lessonsSeen, core.flashing(), core.view(), core.saveStands()]);
+  const first = stamp(), detail = JSON.stringify(facts.handDetail);
+  const stable = () => first === stamp() && !core.review && !facts.controllerLost
+    && !core.banner() && !core.asking() && !core.halted() && !core.holding();
+  const wanted = JSON.stringify(expected), hosts = JSON.stringify(laid);
+  const current = () => {
+    const now = command();
+    return stable() && detail === JSON.stringify(facts.handDetail) && now.rest === capturedRest
+      && now.touch === capturedTouch && finger(core, now);
+  };
+  let sealed = false;
+  return { laid, key, seal(page: Composed): HandFrame | null {
+    if (sealed || !current() || wanted !== JSON.stringify(page) || hosts !== JSON.stringify(laid)) return null;
+    sealed = true;
+    const raw = prepare(page);
+    const items = page.items.slice();
+    let attempted = false, shown = false;
+    const intact = () => raw.current(source, page) && stable() && hosts === JSON.stringify(laid)
+      && wanted === JSON.stringify(page) && items.every((v, i) => page.items[i] === v);
+    const frame: HandFrame = {
+      current(file, p) {
+        return file === source && p === page && current() && intact() && (!attempted || shown);
+      },
+      submit(p, surface) {
+        const fresh = !attempted;
+        const eligible = frame.current(source, p);
+        attempted = true;
+        let drawn = false, before = false, after = false;
+        const visible = () => {
+          const ok = eligible && surface.visible() && current() && intact();
+          if (drawn) after = ok; else before = ok;
+          return ok;
+        };
+        const render = (requested: Composed) => {
+          const result = surface.render(requested);
+          drawn = requested === page && result === page;
+          return result;
+        };
+        shown = false;
+        if (fresh) raw.submit(p, { render, visible });
+        else { visible(); render(p); visible(); }
+        shown = before && drawn && after && current() && intact();
+        if (shown) {
+          latest.set(core, frame);
+          landings.set(frame, { core, page, targets, valid: () => shown && intact() });
+        }
+      },
+    };
+    const previous = latest.get(core);
+    refreshes.set(frame, { core, page, targets, valid: () => !attempted && previous === latest.get(core) && intact() });
+    return frame;
+  } };
+}
