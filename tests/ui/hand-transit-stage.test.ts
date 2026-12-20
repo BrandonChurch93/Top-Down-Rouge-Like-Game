@@ -3,7 +3,10 @@
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, SETTINGS, type Core } from '../../src/app/core';
 import { drawCistern } from '../../src/app/hand-cistern';
+import { restData } from '../../src/app/hand-moment/data';
+import { secondFinger } from '../../src/app/inputs/lists';
 import { TapWatch } from '../../src/app/inputs/tap';
+import { Thumbs } from '../../src/app/inputs/touch';
 import { underBanner } from '../../src/app/leave-banner';
 import { overRide } from '../../src/app/title-art';
 import { xpNeed } from '../../src/sim/cards/xp';
@@ -13,6 +16,7 @@ import { iconWidth } from '../../src/ui/beside';
 import { firstHandLesson, handLessonPlan, handRoom, handRoomPct } from '../../src/ui/binders/first-hand-lesson';
 import { roomUnderBanner } from '../../src/ui/binders/g2/banner-room';
 import { bindSteeple } from '../../src/ui/binders/g2/hand-steeple';
+import { drawTransit, type TransitPage, type TransitDraw } from '../../src/ui/binders/g2/hand-transit';
 import { PANE } from '../../src/ui/binders/hand-detail';
 import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../../src/ui/binders/teach_captions';
 import { bound } from '../../src/ui/bound';
@@ -22,6 +26,7 @@ import { COMMITTED, COMMITTED_FAULTS, rowOf, wellOf } from '../../src/ui/kit-reg
 import * as generated from '../../src/ui/laid';
 import { loadedLayout, loadLayout, type LayoutFile } from '../../src/ui/layouts';
 import { needOf, widths, wordWidth } from '../../src/ui/own-words';
+import { sizeAt } from '../../src/ui/text-size';
 import { blockRect, type Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { handLimit, SEED, windowOf } from '../app/helpers';
@@ -150,7 +155,7 @@ function geometry(c: Core, page: Composed) {
     above: boxes.map(b => (top - bottom(b)) / unit), below: boxes.map(b => (b.y - foot) / unit) };
 }
 
-function picture(c: Core) {
+function picture(c: Core, previous: TransitPage | null = null, contact: TransitDraw['contact'] = null) {
   const state = c.state()!, ui = c.ui(), lay = c.layout(), screen = c.screen();
   const due = firstHandLesson(state, ui), moment = screen.moment!;
   const held = (id: string, m: string) => loadedLayout(id, m, lay.family, pct);
@@ -166,9 +171,12 @@ function picture(c: Core) {
   const before = JSON.stringify(original);
   // Check only a held generated form. Never load a sideways sample into a touch family it does not fit.
   const made = generated.loadedLaid(screen.id, moment, lay.family, pct);
+  const draw = { core: c, room, state, facts: ui, view, flashing, contact, previous };
+  const native = lay.family === 'upright_phone' && (ui.handMoment !== undefined || due?.moment !== HAND_MOMENTS.first)
+    ? drawTransit(original, draw) : null;
   const offer = lay.family === 'ipad'
     ? drawCistern(original, { core: c, room, state, facts: ui, view, flashing, contact: null })
-    : bindSteeple({ state, ui, lay, file: room.file, lesson, reference }) ?? original;
+    : native?.laid ?? bindSteeple({ state, ui, lay, file: room.file, lesson, reference }) ?? original;
   expect(JSON.stringify(original)).toBe(before);
   expect(inputs()).toBe(pristine);
   const carried = paint(c, original);
@@ -217,7 +225,40 @@ function picture(c: Core) {
     if (k === CARD_TOOLS) expect(actual.below[index]).toBeGreaterThanOrEqual(0);
     expect(units[index]!.lines[0]!.depth).toBeDefined();
   }
-  return { source: room.file, frame, page, due, actual, key };
+  if (native && offer !== original) {
+    expect(native.defer).toBe(false);
+    expect(native.standing).not.toBeNull();
+    const [face] = actual.boxes;
+    const unit = platesOf(lesson!.elements)[0]!;
+    const panel = original.elements.find(e => e.part === 'panel.frame')!;
+    const [x, y, width, height] = panel.box!;
+    const shade = blockRect(lay, { x, y, width, height });
+    const without = paint(c, { ...laid, elements: laid.elements.filter(e => e !== units[0]!.plate) });
+    const backing = without.items.filter(i => i.alpha > 0 && !(i.kind === 'rect' &&
+      ((!i.piece && i.rect.width === lay.widthPx && i.rect.height === lay.heightPx) ||
+      (i.piece?.part === panel.part && JSON.stringify(i.rect) === JSON.stringify(shade)))));
+    expect(backing.filter(i => meets(i.rect, face!))).toEqual([]);
+    const header = Math.max(...backing.filter(i => bottom(i.rect) <= face!.y).map(i => bottom(i.rect)));
+    const plate = units[0]!.plate;
+    expect(plate.box!.slice(2)).toEqual(unit.plate.box!.slice(2));
+    const line = labels(page, actual.keys[0]!)[0]!;
+    expect(line.sizePx).toBe(sizeAt(unit.lines[0]!, lesson!) * lay.pxPerUnit);
+    expect(line.told).toHaveLength(unit.lines[0]!.lines ?? 1);
+    const by = actual.top - old.top;
+    for (const [i, t] of page.controls.entries()) {
+      const before = carried.controls[i]!;
+      const delta = t.id.startsWith('card:') ? by : 0;
+      expect(regions(t)).toEqual(regions(before).map(r => ({ ...r, y: r.y + delta })));
+    }
+    if (actual.keys.includes(CARD_TOOLS)) {
+      expect(by).toBe(0);
+      expect(actual.below[0]).toBeGreaterThan(0);
+      expect(actual.below[0]).toBe((actual.toolTop - bottom(face!)) / lay.pxPerUnit);
+    }
+    note(c, { by: by / lay.pxPerUnit, backingFoot: header / lay.pxPerUnit,
+      ink: line.told, sheet: laid.elements.filter(e => e.name.startsWith('detail ')).map(e => [e.name, e.box]) });
+  }
+  return { source: room.file, frame, page, due, actual, key, draw, original, carried, native, laid };
 }
 type Picture = ReturnType<typeof picture>;
 
@@ -323,3 +364,191 @@ it('Shows the remaining tools instruction on the earned upright phone hand witho
 it('Carries the upright phone lessons from the first clear instruction through earned hands with counted motion', () => {
   transit(start('phoneUpright', true));
 });
+
+it('Keeps the unsubmitted upright tools lesson due across the actual swap and third deal', () => {
+  transit(start('phoneUpright', true), true);
+});
+
+const long = () => restData().longPressS;
+const centre = (r: Rect) => ({ x: r.x + r.width / 2, y: r.y + r.height / 2 });
+const targets = (p: Composed) => p.controls.map(({ over: _items, ...target }) => target);
+const stock = (c: Core) => JSON.stringify([hand(c)?.cards, c.state()!.charges, c.replay()!.inputs]);
+const on = (p: Composed, id: string) => p.controls.find(t => t.id === id && t.enabled && !t.unseen)!;
+const at = (p: Composed, q: { x: number; y: number }) => [...p.controls].reverse().find(t =>
+  t.enabled && !t.unseen && q.x >= t.hit.x && q.x < right(t.hit) && q.y >= t.hit.y && q.y < bottom(t.hit)) ?? null;
+function show(c: Core, p: Picture, key: string) {
+  submit(c, p, key);
+  const held = p.native!.standing!(p.page, p.frame!);
+  expect(held?.page).toBe(p.page);
+  return held!;
+}
+function refuses(original: LayoutFile, draw: TransitDraw, defer = false) {
+  const prior = JSON.stringify([original, draw.state, draw.facts, draw.room.file, draw.previous?.page]);
+  const got = drawTransit(original, draw);
+  expect(got.laid).toBe(original);
+  expect(got.defer).toBe(defer);
+  expect(got.standing).toBeNull();
+  expect(JSON.stringify([original, draw.state, draw.facts, draw.room.file, draw.previous?.page])).toBe(prior);
+}
+function press(c: Core, held: TransitPage, id: string) {
+  const target = on(held.page, id), pointer = held.page.controls.indexOf(target);
+  const point = centre(target.hit), rest = { pointer, id, enabled: target.enabled };
+  expect(at(held.page, point)).toBe(target);
+  expect(c.pressed(point) && c.handRest(target)).toBe(true);
+  const taps = new TapWatch();
+  taps.begin({ ...point, pointer, id, screen: c.screen().id + '/' + c.screen().moment,
+    along: (point.x - target.drawn.x) / target.drawn.width });
+  const contact = (p: TransitPage) => ({ taps, rest, page: p.page, frame: p.frame });
+  const lift = (p: TransitPage, end: Control | null, seconds: number) => releaseHand(c, taps, rest, pointer,
+    !!end, seconds, q => at(p.page, q), end && centre(end.hit));
+  return { target, taps, rest, contact, lift };
+}
+
+function reads(c: Core, open: Picture, key: string) {
+  const before = stock(c), positions = targets(open.page);
+  let held = show(c, open, key);
+  const redraw = (contact: TransitDraw['contact']) => {
+    const p = picture(c, held, contact);
+    expect(targets(p.page)).toEqual(positions);
+    expect(p.actual.boxes).toEqual(open.actual.boxes);
+    held = show(c, p, key);
+    return p;
+  };
+  for (const id of ['card:0', 'card:1', 'card:2', reroll]) {
+    const down = press(c, held, id);
+    redraw(down.contact(held));
+    c.handRested(long());
+    const read = redraw(down.contact(held));
+    const sheet = read.laid.elements.at(-1)!;
+    expect(sheet.name).toBe('detail ' + down.target.name);
+    expect(sheet.role).toBe('read');
+    const wanted = id === reroll ? words('run.card.help_reroll') : nameOf(hand(c)!.cards[Number(id.slice(5))]!.item!);
+    expect(read.page.items.filter(ink).map(i => plain(i.text)).filter(s => s === plain(wanted)).length)
+      .toBeGreaterThan(id === reroll ? 0 : 1);
+    expect(down.lift(held, down.target, long())).toBeNull();
+    expect(c.ui().handDetail).toBeNull();
+    redraw(null);
+    expect(stock(c)).toBe(before);
+  }
+  const slide = press(c, held, 'card:0'), next = on(held.page, 'card:1');
+  const a = centre(slide.target.hit), b = centre(next.hit);
+  const { stick } = new Thumbs(c.layout().pxPerUnit, name => c.store.setting(name));
+  stick.fit(c.layout().scale * c.window().deviceScale);
+  expect(slide.taps.stays(slide.rest.pointer, b.x, b.y, (dx, dy) => stick.rests(dx, dy))).toBe(false);
+  redraw(slide.contact(held));
+  expect(slide.lift(held, next, 0)).toBeNull();
+  const cancel = press(c, held, 'card:0'), other = held.page.controls.indexOf(on(held.page, next.id));
+  expect(secondFinger(cancel.rest, cancel.taps, other, false)).toBe(true);
+  refuses(open.original, { ...open.draw, previous: held, contact: 'mixed' }, true);
+  expect(releaseHand(c, cancel.taps, cancel.rest, other, true, 0, q => at(held.page, q), a)).toBeNull();
+  expect(cancel.taps.waits(cancel.rest.pointer)).toBe(true);
+  expect(cancel.lift(held, null, 0)).toBeNull();
+  const conflict = press(c, held, 'card:0');
+  c.handFocus(on(held.page, 'card:1'));
+  expect(c.ui().handOpen).toBe(1);
+  const draw = { ...open.draw, previous: held, contact: conflict.contact(held), view: c.view(), flashing: c.flashing() };
+  const current = bound(c.screen().id, draw.room.file, c.state(), c.ui(), !c.fixed(), draw.room.sibling, draw.view, draw.flashing);
+  expect(targets(paint(c, current))).not.toEqual(targets(open.carried));
+  refuses(current, draw, true);
+  expect(conflict.lift(held, null, 0)).toBeNull();
+  c.handFocus(on(held.page, 'card:0'));
+  redraw(null);
+  c.handFocus(on(held.page, reroll));
+  const focus = redraw(null);
+  expect(focus.laid.elements.at(-1)!.name).toBe('detail ' + on(held.page, reroll).name);
+  c.handFocus(null);
+  const result = redraw(null);
+  expect(stock(c)).toBe(before);
+  return result;
+}
+
+it('Holds the same actual targets through card and tool reads, focus, slide and cancellation on both earned phone hands', () => {
+  const ride = start('phoneUpright', true), { c } = ride;
+  earn(ride, FIRST);
+  const first = reads(c, picture(c), FIRST_CARD);
+  close(ride, first, [FIRST_CARD]);
+  earn(ride, FIRST + 1);
+  const second = reads(c, picture(c), CARD_TOOLS);
+  close(ride, second, captions);
+});
+
+it('Rejects late adoption and a carried press and never pays invisible, substituted or stale phone frames', () => {
+  const ride = start('phoneUpright', true), { c } = ride;
+  advance(c, () => !!hand(c));
+  expect(c.state()!.run.gateTick).toBeLessThan(hand(c)!.inputFrom);
+  const early = picture(c);
+  expect(early.native!.laid).toBe(early.original);
+  expect(early.frame).toBeNull();
+  ready(ride);
+  const p = picture(c), q = picture(c), before = stock(c);
+  const carried = { page: p.carried, frame: null };
+  refuses(p.original, { ...p.draw, previous: carried });
+  const down = press(c, carried, 'card:0');
+  refuses(p.original, { ...p.draw, previous: carried, contact: down.contact(carried) });
+  refuses(p.original, { ...p.draw, contact: down.contact(carried) });
+  expect(down.lift(carried, null, 0)).toBeNull();
+  refuses(p.original, { ...p.draw, room: { ...p.draw.room, file: structuredClone(p.source) } });
+  refuses(p.laid, p.draw);
+  expect(stock(c)).toBe(before);
+  expect(p.frame!.current(p.source, q.page)).toBe(false);
+  p.frame!.submit(p.page, { visible: () => false, render: page => page });
+  q.frame!.submit(q.page, { visible: () => true, render: () => p.page });
+  c.step();
+  expect(p.frame!.current(p.source, p.page)).toBe(false);
+  p.frame!.submit(p.page, { visible: () => true, render: page => page });
+  close(ride, picture(c), []);
+});
+
+it('Disarms an interrupted read and the Banish question without spending or granting a stale lesson', () => {
+  const ride = start('phoneUpright', true), { c } = ride;
+  earn(ride, FIRST);
+  const p = picture(c), charges = structuredClone(c.state()!.charges);
+  const current = p.native!.standing!(p.page, p.frame!)!;
+  expect(current.page).toBe(p.page);
+  const copy = picture(c);
+  refuses(copy.original, { ...copy.draw, previous: { ...current, page: copy.page } });
+  const held = press(c, current, 'card:0');
+  c.step();
+  expect(p.frame!.current(p.source, p.page)).toBe(false);
+  c.handRested(long());
+  const reading = picture(c, current, held.contact(current));
+  expect(footprint(reading)).toEqual(footprint(p));
+  c.setControllerLost(true);
+  expect(c.screen().id).toBe('controller_lost');
+  refuses(reading.original, reading.draw, true);
+  expect(reading.frame!.current(reading.source, reading.page)).toBe(false);
+  reading.frame!.submit(reading.page, { visible: () => true, render: page => page });
+  expect(held.lift(current, held.target, long())).toBeNull();
+  expect(c.act('run.ctrl.lost_resume')).toBe('screen');
+  expect(c.act('pause')).not.toBe('none');
+  c.step();
+  expect(c.screen().id).toBe('pause');
+  refuses(p.original, p.draw);
+  expect(c.act('run.pause.resume')).toBe('input');
+  c.step();
+  expect(c.state()!.run.gateTick).toBeLessThan(hand(c)!.inputFrom);
+  expect(c.handRest(held.target)).toBe(false);
+  ready(ride);
+  const resume = picture(c), fresh = resume.native!.standing!(resume.page, resume.frame!)!;
+  const ban = press(c, fresh, 'run.card.tool_banish');
+  const up = ban.lift(fresh, ban.target, 0)!;
+  expect(c.act(up.id, up.along)).toBe('screen');
+  expect(c.ui().handMode).toBe('banish');
+  refuses(resume.original, resume.draw);
+  expect(c.act('card:0')).toBe('input');
+  c.step();
+  expect(c.screen().id).toBe('banish_confirm');
+  expect(resume.frame!.current(resume.source, resume.page)).toBe(false);
+  resume.frame!.submit(resume.page, { visible: () => true, render: page => page });
+  expect(c.act('run.card.cancel')).toBe('input');
+  c.step();
+  ready(ride);
+  expect(c.state()!.charges).toEqual(charges);
+  expect(c.replay()!.inputs.filter(i => ['pick', 'skip', 'reroll', 'hold', 'banish', 'cancel', 'confirm'].includes(i.type))
+    .map(i => i.type)).toEqual(['banish', 'cancel']);
+  close(ride, picture(c), []);
+});
+
+function footprint(p: Picture) {
+  return [p.actual.keys, p.actual.boxes, targets(p.page)];
+}
