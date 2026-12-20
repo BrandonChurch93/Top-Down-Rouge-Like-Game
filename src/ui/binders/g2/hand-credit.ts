@@ -85,6 +85,28 @@ function visible(item: Item, width: number, height: number): boolean {
     && (!clip || (x >= clip.x && y >= clip.y && x + w <= clip.x + clip.width && y + h <= clip.y + clip.height));
 }
 
+// Painter.lay visits items in order. Test only ink above the word, never
+// its backing shade. For pictures use their bounds, not a guess at the art.
+function covered(page: Composed, word: Item, from: number): boolean {
+  const a = word.rect;
+  for (let i = page.items.indexOf(word, from) + 1; i < page.items.length; i++) {
+    const other = page.items[i]!;
+    if (!(other.alpha > 0)) continue;
+    if (other.kind === 'text') {
+      if (!(other.color.alpha > 0 && other.sizePx > 0 && other.text.trim()) && !other.icon) continue;
+    } else if (!other.piece && !other.art && !other.glow && !other.wash &&
+        !((other.fill?.alpha ?? 0) > 0 || (other.stroke?.alpha ?? 0) > 0)) continue;
+    const b = other.rect, clip = other.clip ?? b;
+    const left = Math.max(a.x, b.x, clip.x), top = Math.max(a.y, b.y, clip.y);
+    const right = Math.min(a.x + a.width, b.x + b.width, clip.x + clip.width);
+    const bottom = Math.min(a.y + a.height, b.y + b.height, clip.y + clip.height);
+    // The two adjacent words of a joint plate scale their common edge
+    // independently. Rounding at that edge is not a painted overlap.
+    if (right - left > Number.EPSILON * right && bottom - top > Number.EPSILON * bottom) return true;
+  }
+  return false;
+}
+
 /**
  * On the fresh mutable sample, before card binding or handParts. The supplier is
  * exclusively bindGeneratedLesson. Never infer a key from a label elsewhere.
@@ -164,6 +186,7 @@ function track(
       const item = items[0];
       if (items.length !== 1 || item?.kind !== 'text' || !visible(item, widthPx, heightPx)) return null;
       if ((plate ? item.text.replace(/\s+/g, ' ').trim() : item.text) !== text) return null;
+      if (!plate && covered(page, item, from)) return null;
       // The carried detail and any banner are laid last. A later piece over
       // the word disqualifies it, even if the text item itself is still lit.
       if (plate && page.items.slice(to).some(other => {
