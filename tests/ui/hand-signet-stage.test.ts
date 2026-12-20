@@ -3,7 +3,8 @@
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, SETTINGS, type Core } from '../../src/app/core';
 import { restData } from '../../src/app/hand-moment/data';
-import { handQuay } from '../../src/app/hand-quay';
+import type { handQuay } from '../../src/app/hand-quay';
+import { handSignet, type SignetInput } from '../../src/app/hand-signet';
 import { ownButtons, PAD, PadReader, padPlace } from '../../src/app/inputs/gamepad';
 import { Focus, tabbed, takeIntent } from '../../src/app/inputs/intents';
 import { capCode, keyIntent, ownKeys } from '../../src/app/inputs/keyboard';
@@ -11,7 +12,7 @@ import { TapWatch } from '../../src/app/inputs/tap';
 import { SETTINGS_OPENS } from '../../src/app/roads';
 import { iconWidth } from '../../src/ui/beside';
 import { roomUnderBanner } from '../../src/ui/binders/g2/banner-room';
-import { CONTROL, slotControl, type Keys, type RemapView } from '../../src/ui/binders/remap_keys';
+import { CONTROL, promptsOn, rowsOn, slotControl, type Keys, type RemapView } from '../../src/ui/binders/remap_keys';
 import { bound } from '../../src/ui/bound';
 import { KEY_CAPS } from '../../src/ui/cap-lines';
 import { compose, type Composed, type ComposeOptions } from '../../src/ui/compose';
@@ -23,7 +24,16 @@ import type { Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { composed, handLimit, layoutFile, SEED, windowOf } from '../app/helpers';
 
-beforeAll(async () => { await widths(); });
+const lists = new Map<string, LayoutFile>();
+beforeAll(async () => {
+  await widths();
+  for (const pct of [100, 125, 150]) {
+    for (const moment of ['controller_caps', 'controller_caps_playstation', 'controller_caps_nintendo']) {
+      const file = layoutFile('remap_keys', moment, 'computer', pct / 100);
+      lists.set(pct + '/' + promptsOn(file.elements), file);
+    }
+  }
+});
 
 const tools = ['reroll', 'hold', 'banish', 'skip'] as const;
 const id = (row: string) => 'run.card.tool_' + row;
@@ -104,7 +114,10 @@ function open(size: number) {
 
 // game.ts: fresh carried binding each frame, including the Text 100 help
 // bay. A register check is not evidence that a texture reached the GPU.
-function picture(core: Core, contact: Parameters<typeof handQuay>[0]['contact'] = null) {
+type Device = SignetInput['lastDevice'];
+const targets = (page: Composed) => page.controls.map(c =>
+  [c.id, c.name, c.enabled, c.unseen, c.hit, c.drawn, c.over.map(o => o.rect)]);
+function picture(core: Core, by: Device, contact: Parameters<typeof handQuay>[0]['contact'] = null) {
   const screen = core.screen(), layout = core.layout(), state = core.state()!, ui = core.ui();
   const pct = core.store.textSizePct(), held = new Map<string, LayoutFile>();
   const sibling = (name: string) => {
@@ -120,10 +133,13 @@ function picture(core: Core, contact: Parameters<typeof handQuay>[0]['contact'] 
   const options: ComposeOptions = { overScene: true, words, nameOf, scroll: {}, shut: core.shut,
     deviceScale: core.window().deviceScale, cut: p => COMMITTED.parts[p] !== undefined,
     well: (p, r) => wellOf(COMMITTED, p, r), iconWidth: (p, h) => iconWidth(COMMITTED, p, h) };
-  const demand = ui.handDetail ?? ui.handFocus;
-  const laid = pct === 100 && demand && 'tool' in demand
-    ? handQuay({ core, screen, layout, room, carried, state, ui, view, flashing, held: true, contact, options })
-    : carried;
+  const reading = { core, screen, layout, room, carried, state, ui, view, flashing, held: true, contact, options };
+  const bindings = core.bindings();
+  const template = lists.get(pct + '/' + bindings.prompts)!;
+  const input = { lastDevice: by, fingerLast: by === 'pointer', bindings, template };
+  const untouched = JSON.stringify([template, carried]);
+  const laid = handSignet(reading, input);
+  expect(JSON.stringify([template, carried])).toBe(untouched);
   const key = JSON.stringify([screen, false, layout, pct, options.scroll, core.saveStands(),
     laid === room.file ? 0 : laid.elements]);
   const seal = core.prepareHand(room.file, laid);
@@ -140,16 +156,26 @@ function picture(core: Core, contact: Parameters<typeof handQuay>[0]['contact'] 
     for (const piece of pieces) {
       if (piece.kind !== 'text') expect(COMMITTED.parts[piece.piece!.part]).toBeDefined();
       expect(hit(page, middle(piece.rect))?.id).toBe(control.id);
+      const b = piece.rect;
+      for (const x of [b.x + .01, b.x + b.width - .01]) for (const y of [b.y + .01, b.y + b.height - .01]) {
+        expect(hit(page, { x, y })?.id).toBe(control.id);
+      }
+      for (const word of page.items) if (word.kind === 'text' && word.alpha * word.color.alpha > 0
+        && inside(b, middle(word.rect))) {
+        expect(word.fit ?? 1).toBe(1);
+        expect(word.lines).toBe(1);
+      }
     }
     const printed = pieces.flatMap(p => page.items.flatMap(i => i.kind === 'text'
       && i.alpha * i.color.alpha > 0 && inside(p.rect, middle(i.rect)) ? [i.text] : []));
-    return { row, icon, hit: control.hit, caps: pieces.map(p => p.rect), printed };
+    const parts = pieces.map(p => p.kind === 'text' ? null : p.piece!.part);
+    return { row, icon, hit: control.hit, caps: pieces.map(p => p.rect), printed, parts };
   });
   expect(snapshot()).toBe(before);
   expect(key.length).toBeGreaterThan(0);
   const frame = seal?.(page);
   if (frame) expect(frame.current(room.file, page)).toBe(true);
-  return { page, onTools };
+  return { page, onTools, reading, input, laid };
 }
 
 function check(size: number, by: 'keyboard' | 'controller' | 'finger') {
@@ -158,7 +184,7 @@ function check(size: number, by: 'keyboard' | 'controller' | 'finger') {
   focus.sees(core.screen());
   const state = core.state()!;
   const before = structuredClone([state.run.overlay, state.charges, state.xp, state.build]);
-  const page = picture(core).page;
+  const page = picture(core, 'pad').page;
   function move(device: 'keys' | 'controller', row: string, current: Composed) {
     const at = () => focus.peek(core.screen(), current.controls);
     for (let i = 0; i < current.controls.length && at() !== id(row); i++) {
@@ -173,7 +199,7 @@ function check(size: number, by: 'keyboard' | 'controller' | 'finger') {
     }
     expect(at()).toBe(id(row));
     expect(core.ui().handFocus).toEqual({ tool: 'tool ' + row });
-    return picture(core);
+    return picture(core, device === 'keys' ? 'keys' : 'pad');
   }
   const keys = move('keys', 'reroll', page);
   const pad = move('controller', 'hold', keys.page);
@@ -183,6 +209,10 @@ function check(size: number, by: 'keyboard' | 'controller' | 'finger') {
     const p = middle(control.hit);
     expect(hit(previous, p)).toBe(control);
     expect(core.pressed(p)).toBe(true);
+    // game.ts switches device before controlAt refreshes on pointerdown.
+    const landing = picture(core, 'pointer');
+    expect(targets(landing.page)).toEqual(targets(previous));
+    expect(hit(landing.page, p)?.id).toBe(control.id);
     // A finger has no ring. On a computer it does not change window family
     // or force the ride's touch setting (onPointerDown and tellHandFocus).
     if (core.window().touch) core.setRideDevice('touch');
@@ -191,21 +221,27 @@ function check(size: number, by: 'keyboard' | 'controller' | 'finger') {
     taps.begin({ ...p, pointer: rest.pointer, id: rest.id, screen: core.screen().id + '/' + core.screen().moment,
       along: (p.x - control.drawn.x) / control.drawn.width });
     core.handFocus(null);
-    const contact = { previous, rest, tap: taps.waiting(rest.pointer) };
+    const contact = { previous: landing.page, rest, tap: taps.waiting(rest.pointer) };
     const lift = (now: Composed, seconds: number) =>
       releaseHand(core, taps, rest, rest.pointer, true, seconds, q => hit(now, q), p);
     return { contact, lift };
   }
   const long = land(pad.page);
   core.handRested(restData().longPressS);
-  const finger = picture(core, long.contact);
+  const finger = picture(core, 'pointer', long.contact);
+  expect(targets(keys.page)).toEqual(targets(pad.page));
+  expect(targets(pad.page)).toEqual(targets(finger.page));
+  const displaced = structuredClone(long.contact.previous);
+  displaced.controls.find(c => c.id === long.contact.rest.id)!.hit.x += 1;
+  const stale = { ...finger.reading, contact: { ...long.contact, previous: displaced } };
+  expect(handSignet(stale, finger.input)).toBe(stale.carried);
   expect(long.lift(finger.page, restData().longPressS)).toBeNull();
   expect([state.run.overlay, state.charges, state.xp, state.build]).toEqual(before);
-  const fresh = picture(core).page;
+  const fresh = picture(core, 'pointer').page;
   const charges = { ...state.charges };
   if (by === 'finger') {
     const press = land(fresh);
-    const tap = press.lift(picture(core, press.contact).page, 0)!;
+    const tap = press.lift(picture(core, 'pointer', press.contact).page, 0)!;
     expect(tap.id).toBe(id('reroll'));
     expect(core.act(tap.id, tap.along)).toBe('input');
     expect(taps.waits(tap.pointer)).toBe(false);
@@ -233,6 +269,8 @@ function check(size: number, by: 'keyboard' | 'controller' | 'finger') {
     'Carried tool legends at Text ' + size + ' (hit and cap bounds in px) '
       + JSON.stringify({ keyboard, controller, measured }))
     .toEqual({ keys: wanted(keyboard), pad: wanted(controller), finger: wanted([]) });
+  expect(pad.onTools.flatMap(t => t.parts)).toEqual(['cap.round', 'cap.bumper', 'cap.round', 'cap.bumper']);
+  expect(keys.onTools[0]!.parts).toEqual([size === 150 ? 'key.wide' : 'key.square']);
 }
 
 it('Text 100 follows the last input on the earned hand and the new key rerolls once', () => {
@@ -245,4 +283,57 @@ it('Text 125 follows the last input on the earned hand and the swapped pad butto
 
 it('Text 150 retires the wide key on pad and touch and only a fresh tap rerolls', () => {
   check(150, 'finger');
+});
+
+it('A changed pad family keeps both swapped physical faces and paints the matching slot pieces', () => {
+  const { core, read, place } = open(125);
+  const charges = { ...core.state()!.charges };
+  const first = picture(core, 'pad');
+  for (const [maker, family, labels] of [
+    ['DualSense', 'playstation', ['△', 'L1', '□', 'R1']],
+    ['Nintendo', 'nintendo', ['X', 'L', 'Y', 'R']],
+  ] as const) {
+    core.setAttached({ controller: true, pad: maker });
+    expect(core.bindings().prompts).toBe(family);
+    expect(read([PAD.down]).intents[0]?.kind).toBe('focus');
+    expect(read([]).lifted).toEqual([PAD.down]);
+    const shot = picture(core, 'pad');
+    expect(shot.onTools.flatMap(t => t.printed)).toEqual(labels);
+    expect(targets(shot.page)).toEqual(targets(first.page));
+    for (const tool of shot.onTools) {
+      const slot = rowsOn(shot.input.template.elements).flatMap(r => r.slots)
+        .find(s => s.children?.[0]?.text === tool.printed[0]);
+      expect(tool.parts).toEqual([slot!.children![0]!.part]);
+    }
+    expect(padPlace(shot.onTools[0]!.printed[0]!, family)).toBe(place);
+    expect(handSignet(shot.reading, first.input)).toBe(shot.reading.carried);
+  }
+  const fresh = picture(core, 'pad');
+  const press = read([place]);
+  expect(press.intents.map(i => i.kind)).toEqual(['reroll']);
+  expect(takeIntent(core, new Focus(), fresh.page.controls, press.intents[0]!)).toBe('input');
+  expect(read([place]).intents).toEqual([]);
+  core.step();
+  expect(core.state()!.charges).toEqual({ ...charges, reroll: charges.reroll - 1 });
+});
+
+it('An unknown pointer or missing, disputed or stale evidence leaves the entire carried binding intact', () => {
+  const { core } = open(100);
+  const { input, reading, laid } = picture(core, 'pad');
+  const before = JSON.stringify([reading.carried, input, core.state()!.charges, core.state()!.run.overlay]);
+  expect(laid).not.toBe(reading.carried);
+  const bad = structuredClone(input.template);
+  const slot = rowsOn(bad.elements).find(r => r.action === 'hold')!.slots[0]!;
+  slot.children![0]!.part = 'cap.round';
+  for (const attempt of [null, { ...input, lastDevice: 'pointer' as const, fingerLast: false },
+    { ...input, template: null }, { ...input, template: lists.get('100/playstation')! },
+    { ...input, template: lists.get('150/xbox')! }, { ...input, template: bad }]) {
+    expect(handSignet(reading, attempt)).toBe(reading.carried);
+  }
+  expect(handSignet({ ...reading, held: false }, input)).toBe(reading.carried);
+  const noCut = { ...reading.options, cut: (p: string) => p !== 'cap.bumper' && reading.options.cut!(p) };
+  expect(handSignet({ ...reading, options: noCut }, input)).toBe(reading.carried);
+  expect(JSON.stringify([reading.carried, input, core.state()!.charges, core.state()!.run.overlay])).toBe(before);
+  core.setTextSize(150);
+  expect(handSignet(reading, input)).toBe(reading.carried);
 });
