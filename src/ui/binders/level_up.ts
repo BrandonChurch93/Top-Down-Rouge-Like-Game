@@ -216,7 +216,7 @@ interface Lower { lines: LayoutElement[]; rule: number | undefined; foot: { box:
  * empty: never higher than the body's own end and the file's own room between a body and its rule. With none
  * the rule stands where the sample's stands, or under a body that ends lower.
  */
-function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: Line[], partner: Line | null, mount: Line | null, form: CardForm, share: number, rise = 0): Lower {
+function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: Line[], partner: Line | null, mount: Line | null, form: CardForm, share: number, rise = 0, rowGap = 0): Lower {
   const slots = [...p.body].sort((a, b) => (a.box?.[Y] ?? 0) - (b.box?.[Y] ?? 0));
   const first = boxOf(slots[0]);
   const made: LayoutElement[] = [];
@@ -228,6 +228,7 @@ function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: L
     const sampleEnd = Math.max(...slots.map(endOf));
     let y = top;
     lines.forEach((line, i) => {
+      if (i > 0) y += rowGap;
       const isDesc = !line.key.startsWith('card.stat.') && Object.keys(line.vars).length === 0 || line.key.startsWith('run.card.fallback_');
       const pattern = slots.find((s) => isDesc === / description$/.test(s.name)) ?? slots[0]!;
       const copy = structuredClone(pattern);
@@ -703,7 +704,7 @@ function layPill(card: LayoutElement, p: ReturnType<typeof cardParts>, key: stri
   return { pill, under };
 }
 
-function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm, found: boolean, told: CardTold, seen?: CardFit[]): void {
+function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm, found: boolean, told: CardTold, seen?: CardFit[], largeComputer = false): void {
   const p = cardParts(card);
   card.name = `card ${c.item ?? c.kind}`;
   const lines = bodyLines(c.kind, c.item, c.rank, land);
@@ -725,6 +726,17 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm
   const asFiled = seen === undefined ? undefined : structuredClone(card);
   let share = 1;
   let lower = layLower(card, p, lines, partner, mount, form, share);
+  // At the largest computer setting the composed multi-line description settles lower than its
+  // slot. Give each stat the file's rule-to-foot spacing, but only out of spare room at full size.
+  const description = lower.lines[0];
+  if (largeComputer && c.kind === 'relic' && lower.lines.length > 1 && description && (form.need(description)?.lines ?? 0) > 1 &&
+      lower.foot && !mount && footsUnderBody(p) && card.box) {
+    const gap = Math.min(...p.feet.map(el => el.box?.[Y] ?? Infinity)) - p['footRule']!.box![Y]!;
+    if (gap > 0 && Number.isFinite(gap)) {
+      const spaced = layLower(card, p, lines, partner, mount, form, share, 0, gap);
+      if (spaced.end <= card.box[HEIGHT]! - Math.max(form.pad, form.clear)) lower = spaced;
+    }
+  }
   // PICK (the lead's YES of Dec 5, 2026, 7:07 PM MT; game-plan/GAME-PLAN-text.md l.34, never smaller type;
   // research/round7/compose/look/level_up/RULES.md l.70, l.86, a hand gives way before a line is set smaller):
   // before any line is set smaller the foot rule RISES into the room the body leaves empty, only as far as the
@@ -1073,7 +1085,8 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   layOneOpen(elements, cards, (ui as RunUiFacts).handOpen);
   // The form of a card on this shape, from the cards of the file as it stands.
   const form = formOf(cards, file);
-  cards.forEach((el, i) => { const c = laid[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form, isLoan(state, c), tell(state, c), seen); });
+  const largeComputer = file.shape === 'computer' && file.text_scale === Math.max(...rules.text_scales);
+  cards.forEach((el, i) => { const c = laid[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form, isLoan(state, c), tell(state, c), seen, largeComputer); });
   // THE PANE BESIDE THE ROWS SAYS THE PLAYER'S OWN CARD (row O2755; the sideways phone at Text 125 and 150;
   // the second screens helper's src/ui/binders/hand-detail.ts `handPane`, built by the sound's builder on his
   // lend): the pane is bound as a card of the row that wears the pane's own state, with the pane's own air.
