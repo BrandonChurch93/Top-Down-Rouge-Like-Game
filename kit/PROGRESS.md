@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 20, 2026, 12:32 AM MT checkpoint, status 479 on Astra. Phase 2. MEASURED 23 stored rides matched at 30/60/120 and 2131 checkpoints. Reports now cover 4253 of 4253 test files. No whole gate. Crimson Oath states the cost and the effect before the choice. No main or play copy change. STATED about 36 percent, Jan 13, 2027. No decision.
+
 - Dec 19, 2026, 11:50 PM MT checkpoint, status 478 on Astra. Phase 2. MEASURED the first upright Level Up names both the mount gain and the evolution partner on the Longbow card before the pick. All 4253 test files assigned once. Partial results only. No main or host change. STATED estimate 36 percent, Jan 13, 2027. No decision.
 
 - Dec 19, 2026, 11:26 PM MT checkpoint, status 477 on Astra. Phase 2. MEASURED all eight PC and upright phone runs cleared Level 1. With the tablet and sideways runs that makes 16 of 16, all 1857 replay checks matched. Not a whole gate. No change on main or public play. STATED 36 percent, Jan 13, 2027. No decision.
@@ -1411,9 +1413,14 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 592 - Longbow and Frost Breath - 393x852.jpg. 163377 B SHA256 ede6134394d41907f2f24a80be4cf08a792fd04ec2572d4eb6b9a1ffd78e3418.
 - Dusk Knight - Screenshot 593 - Giant Boar Raider at 05m00 - 393x852.jpg. 189539 B SHA256 c6d5a7aae10af680cf2ff60b7dc00655771b5f169dff7878e8ebf326870125bb. C475 first ride on simulated upright phone, full frames at one third. Working art, not approved. Play address instead of video.
 
-Next screenshot number: 594.
+- Dusk Knight - Screenshot 594 - Crimson Oath or Not Now - 852x393.jpg. 63318 B SHA256 fa51df73aa3dd792db4938d492a68dd2bb66fbb02e660d8fcdae487620ef2f4a.
+- Dusk Knight - Screenshot 595 - Greatsword and Whetstone Reveal - 852x393.jpg. 71882 B SHA256 762d1b35ec7a5f3c2828e216d16b95bf51ed0bf8541d76953a448511b63a14ee. C475 first ride on simulated landscape phone, full frames at one third. Working art, not approved. Play address instead of video.
+
+Next screenshot number: 596.
 
 ## Clock
+
+Dec 20, 2026, status 479. MEASURED 478 marked Dec 19 11:57:40 PM MT. Start 12:16:43 AM, no time added. Tick 12:32:05 AM, Phase 2 build 280.46 h. Quality game 0 h used/18 left, film 0/18, neither started. Score and lowest UNKNOWN. No new reference, override, planner pick, music, render or ElevenLabs. Play review 1 nonblocking.
 
 Dec 19, 2026, status 478. MEASURED 477 marked 11:32:07 PM MT. Tick 11:49:52 PM MT, Phase 2 build 280.07 h. Quality game 0 h used/18 left, film 0/18, neither started. Score and lowest UNKNOWN. No new reference, override, planner pick, music, render or ElevenLabs. Play review 1 nonblocking.
 
@@ -1829,6 +1836,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 20, 2026, status 479. Do not call the old recorded inputs a two-thumb or pointer test. The replay check proves the old rides still play the same. Separate ordinary first hands at 100/125/150 from stressed hands: verify the named mount effect before choosing, visible word gaps and button values on each. Do not credit a stopped verifier as a test of the game.
 
 - Dec 19, 2026, status 478. Keep the mount and evolution lines readable before a pick. The lance on the Greatsword Loadout figure is a known missing picture, O1569, confirmed in assets-src/rider/plinth/owed.json and tests/world/rider/plinth-owed.test.ts:228. Not evidence of a weapon or aiming change. The marked test remains open.
 
@@ -2882,6 +2891,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 20, 2026, status 479. Host still lacks second thumb and default Face. Review release evidence, preserve rollback room on the lead disk before landing C475. Four Level 1 reports exit 1 by selection. First second on hardware UNKNOWN; four automatic pauses in 20 s under upright software drawing. Left/right-only facing 065:7 awaits play. Separate J: two-line Skip C24, round tools and badges, mount text, picture memory. Greatsword plinth art O1569 owed.
 
 Dec 19, 2026, status 478. Release aim only after C475 checks. Face by default and second thumb not on host. The left/right-only aim side remains a play question (065:7). Check J at 100/125/150 including sideways, round button gaps and values, two-line Skip C24, mount text and picture memory. First-second hardware behavior UNKNOWN.
 
@@ -4883,6 +4894,12 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 20, 2026, status 479. MEASURED checked six original C475 runner reports and stdout against ordered stored rides, twice and by rate. 23 rides, 709927 steps, 2131 checkpoints, 13 clears and 10 deaths agree. Not a hardware frame rate claim. Private Level 1 play is separate: 16 clears, 1857 checks, 444 answers.
+MEASURED 253 distinct boot records, 365 distinct receipts for 4253 files once on C475 including the title replacement. No F470 credit. STATED 68142 ordinary passes, 89 marked, 333 skips incl seven whole files, 8 todo, no unexpected failures. No double credit for repeated reports. Receipt digest 69ccc182e48b7c679790c454f5af19228d54fdb0ea68d9a9c2359fef53ea3d5a.
+MEASURED inspected the original exception evidence for all 56 groups from 44 holders. 430 cases in 73 files match 90 declared sites: 413 single, 17 nested. None unmatched. For 165 lacking a specific condition, read the declarations in source: 27 measurement, 90 scope, 30 prerequisite, 2 todo, 1 boundary, 2 sharpness, 2 controls, 11 layout. This classifies, does not waive or pass, any exception. Case digest 268a0c4db1689b12fe908e8045a01f0a2d08a4548cb7ea9f06f0da910c021a72.
+STATED C475 checks: data 99 files equal, 501 pipeline checks passed; noEmit exit 0. Plain 1130 files, 190025428 B. Review 1137 files, 190046118 B, 671 JS like F470. Split checks, not a single monolithic build. No proof of release by these alone.
+Separate J STATED hand 37 files/568 and kit 39/249; six more kit files 6,12,14,15,32,41 report 25 ordinary results. Do not total with the six joint files/46. Kit 25 still needs inputs missing on that selection only. Hand 6,8,9,16,26,28,39,40 remain separate. Real play not yet checked on J.
+
 Dec 19, 2026, status 478. MEASURED roster bound by path and blob to private C475: 365 disjoint groups in four quarters, 4253 files incl the one title file, 253 named assignments. Against 599 messages in two completed batches, verified 239 distinct standard receipts for 2836 files. STATED 44596 ordinary passes, 78 marked, 262 skipped, 5 todo, zero unexpected on those receipts only. Counted 8517.1 and 8706.1 once each. No credit for nested tasks, missing results or F470. Receipt digest d24b6b1f28b371e4e79ef32e6ec2f90c07bc22f91111b38b3ccd4da9b8066d13.
 126 groups outside that subtotal, including nonstandard and later replies. Not 126 failures. Reconcile stops and full evidence before any suite verdict. Verification checks the 74 commits and 209 paths again. Four partial stock play reports still exit 1 by selection. No whole gate.
 Upright first touch, seed 0: 42530 steps, 117 checkpoints matched, 29 answers. The separate 20 s software drawing test saw 16 stalls over 500 ms. Its 4 pauses followed 666.6, 649.9, 616.6 and 666.6 ms frames at steps 117, 134, 164 and 181. Three resumes; ended paused. No unexplained pause classified. First second NOT JUDGED. Neither result proves simultaneous thumbs.
@@ -5479,6 +5496,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 20, 2026, status 479. MEASURED 8 at 12:32:05 AM MT on Astra: four windows with layout and paint checked separately, not duplicating the completed controls sweep. cm8868-75, supplements cm8876-81 for overly broad helper import checks. Elm and Pier cm8882-83 replace the uncertain iPad exit and portrait guard gap. Preserve stops. No browser until separately cleared.
+
 Dec 19, 2026, status 478. MEASURED 5 active at 11:49:59 PM MT: Flanks, Ward and Cantle on C475; Briar and Fir on J. Under ten as the parallel C475 jobs finish and returns are checked. C475 cm8501-8752 issued, 8712-15 replaced by 8432-35, plus 8412. New J cm8490/91 for 80 min. Cedar cm8489 notes only, replacing 8488. All Astra.
 
 Dec 19, 2026, status 477. MEASURED 42 active Astra helpers at 11:26:34 PM MT including Cantle on the title. C475 checks issued cm8501-8628 and 8706-8715 in stages, 8712-15 replaced by 8432-35. Standard term 85 min, setup 240/480 s then sealed per-row limits including drains. No aggregate claim. Private J audits Lime and Pine 80 min. Olive notes only.
@@ -5781,6 +5800,8 @@ none
 none
 
 ## Push log
+
+- Dec 20, 2026, status 479. MEASURED 2866 remote heads at 12:32 AM MT. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba. Public play d323d3f2 unchanged. Notes parent c2e52ced60ebe1a0e8841109e0d93ba1840ae833. Verified agent/capture-land-seal-475 40919ba5005996b1f85b0218f126c685e028b74e and separate trial/hand-475 8f0482e49d9cec2d9df6d57e6deefe0958c857e1. No rebase or force.
 
 - Dec 19, 2026, status 478. MEASURED 2866 remote heads at 11:49 PM MT. Main f1b70b1c713c8b25432fe4e029ab7d51108be3ba. Public play d323d3f2 unchanged. Notes parent 26465665ba6b4807cc7fc491ba43bcdc62efa18b. Verified agent/capture-land-seal-475 40919ba5005996b1f85b0218f126c685e028b74e and separate trial/hand-475 8f0482e49d9cec2d9df6d57e6deefe0958c857e1. No rebase or force.
 
@@ -6138,6 +6159,9 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 20, 2026, status 479. LOOKED AT phoneSideways-touch seed 0 first ride: 594 step 26068 at 105/110 health. Crimson Oath uses Greatsword at rank 5, Whetstone stays, every third cut is a full circle. Not Now offers ranks and keeps the change ready for a later chest.
+- 595 step 26089, same ride: the Crimson Oath reveal with Greatsword and Whetstone and Skip. The reveal Skip is not the Level Up gold control and does not close C24. Not a real handset or a test of the joined screen branch.
 
 - Dec 19, 2026, status 478. LOOKED AT upright first touch, same ride: 592 step 499, Level 2. Longbow shoots the nearest foe, pierces one, chills. Your mount gains Frost Breath. Evolves with Fletching. Other choices Greatsword +33% damage and Fletching. Rectangular controls. Not the round-button J trial.
 - 593 step 18420: Giant Boar Raider at 05:00 coming into frame from the left, one riding stick. Level 13, health 110/110, 46 gold, 884 kills. No inference of two touches or hardware speed.
