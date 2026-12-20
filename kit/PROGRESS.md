@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 20, 2026, status 485. 3:59 AM MT checkpoint on Astra. Phase 2 underway. MEASURED at 150 percent Reroll no longer covers cards on PC or tablet in the trial. Holding the Lance still covers part of the first tablet lesson. No public change. STATED about 36 percent, planning Jan 13, 2027. No decision needed.
+
 - Dec 20, 2026, status 484. 3:32 AM MT checkpoint, Astra. Phase 2 in progress. MEASURED Reroll help below the tablet cards on trial M. Compared with 606, the Lance and Blight Curse bonuses and partners stay readable. Public game unchanged. STATED about 36 percent; Jan 13, 2027 estimate. No decision.
 
 - Dec 20, 2026, status 483. 3:05 AM MT checkpoint on Astra. Phase 2 in progress. MEASURED first draw now under 25 textures on Q in all four windows. Reroll still covers two cards in the tablet picture. Separate fix in trial, not a public change. STATED about 36 percent; Jan 13, 2027 estimate. No decision.
@@ -1448,9 +1450,16 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 611 - Tablet Cards Before Reroll - 1024x768.jpg. 471356 B SHA256 8f86541f97214657212db940cd47727c96464c88e5701e45ef198b568828f103.
 - Dusk Knight - Screenshot 612 - Tablet Reroll Help - 1024x768.jpg. 471978 B SHA256 e2a4c8269beb995b51fbb0f5f50c09513fe50cf24c5ea9dbca9287d2f64b01e6. All four on trial/hand-483 at ordinary size, not public. Art provisional. Play address instead of video.
 
-Next screenshot number: 613.
+- Dusk Knight - Screenshot 613 - PC Halo Detail at 150 Percent - 1280x720.jpg. 455757 B SHA256 249e0a62269a40e234255ebe527c3cc35008249e9676146866db96d722812ddd.
+- Dusk Knight - Screenshot 614 - PC Reroll Help at 150 Percent - 1280x720.jpg. 459290 B SHA256 e4969073a1abd03614cae5651448e921d774fac20feec3c04964a0d42d923710.
+- Dusk Knight - Screenshot 615 - Tablet Halo Detail at 150 Percent - 1024x768.jpg. 181724 B SHA256 962e03f7e6f1c5ef637800fe6291463e77b7d836c152b3f2cb61feaa0f2d454a.
+- Dusk Knight - Screenshot 616 - Tablet Reroll Help at 150 Percent - 1024x768.jpg. 186528 B SHA256 68fb46baa967346d4b8c2e089cfac817523db6b6866006dc8a153f1d0355134d.
+
+Next screenshot number: 617.
 
 ## Clock
+
+Dec 20, 2026, status 485. MEASURED 484 marked 3:37:47 AM MT, task start 3:16:41, tick 3:59 AM 283.85 h Phase 2, not a budget. Quality not started, stand-ins remain: game 0 h used/18 left, film 0/18. Score and lowest UNKNOWN. Review 1 nonblocking. No film renders, music, ElevenLabs, reference, override or Planner changes.
 
 Dec 20, 2026, status 484. MEASURED 483 marked 3:10:06 AM MT, task start 3:16:41, tick 3:30:30 AM MT 283.37 h Phase 2. Quality game 0 h used/18 left, film 0/18. Score and lowest UNKNOWN. Review 1 waiting, nonblocking. No renders, music, ElevenLabs, new references, overrides or Planner choices.
 
@@ -1878,6 +1887,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 20, 2026, status 485. Require the whole instruction, including its backing, to stay clear of the held detail. Do not count words hidden by the panel as read. Preserve mount effect, partner, controls and all three choices, no shrinking or truncating to fit. No A-F selection assumed. Do not mark a late Banish response as passing.
 
 - Dec 20, 2026, status 484. Leave the full first line and the mount effect available before a pick. Do not shrink the type or cut a fact to fit. A visible lesson, not its preparation, earns credit. No switch to the new landscape hand until the pieces work as a whole.
 
@@ -2943,6 +2954,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 20, 2026, status 485. Isolate the tablet timeout and inspect 125 percent. Correct the lesson conflict and prove in pixels. Run full project types on combined trial. Inactive landscape: measure more room, then caps, remaps, Skip, flight, confirmation, gestures and pause together. All 15 O2673 and O1569 plinth still open. Full landing gate owed.
 
 Dec 20, 2026, status 484. Get new pictures with 125/150 percent type on tablet and PC. Check landscape fit, caps and remaps, C24 Skip, XP pulse, motion and pause, help after input, and visible lesson credit. All 15 O2673 marks and O1569 plinth remain. Keep existing aim and test saves. Require full gate before landing.
 
@@ -4956,6 +4969,11 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 20, 2026, status 485. MEASURED Willow merged trial/hand-484 R and trial/cards-484 U into J. Exact 372/372 in 16 files on combined head. R 232, U 228, same 88 lessons counted once; verified all test identities, reporter and cache. No activation, not a full gate.
+R software browser, accelerated inputs. PC 125 and 150 percent passed 24 assertions each. Tablet 150 failed after 23 passed: no dismissal seen in 30 s; later no prompt and Banish charge 1 to 0. 133/157 frames over 0.5 s, worst 4250 ms. Cause and hardware performance UNKNOWN. Spruce running distinct 125 diagnostic.
+Of 30 new descriptions, 3/18/23 exceed two lines in the proposed landscape slot at 100/125/150. Rime Glaive needs 266.375 at 150 at base 13. Base 11 and 227 usable width is only a proposal to measure against the plan, not a pick. Existing design unaffected.
+Flight double fade, Skip quote and Banish row fixes isolated. Elm off-edge gesture and Pine pause changes await review of originals; no ship authorization. Locust first AB stopped before index: fresh disk threshold reapplied after checkout. Correct admission stage only, no repeated jobs.
+
 Dec 20, 2026, status 484. MEASURED M 232/232 in eight whole files. Six inactive Level Up parts on C 187/187 in seven files; same 88 lesson checks as M, not additive. Exact five merge bodies and 25 additions verified. FACE and CREDIT now joining C on trial/cards-484; not enabled.
 Clear: four red, 12/12 after. At 125/150 percent 24 overlap cases (14 tablet, 10 PC) down to zero in layout checks, not screenshot proof. FACE 7 failures of 8 then 9/9; CREDIT 21 of 24 then 32/32. New fit probe still a draft. Independent read of all six original red and green receipts.
 M automated accelerated software browser: 24 input assertions each on portrait and tablet. 131/156 and 124/150 frames over 0.5 s; no automatic pauses. Physical device speed UNKNOWN. Landscape memory and PC temporary folder stops excluded. Tablet conversion moved to a separate guard, PNG identities checked.
@@ -5579,6 +5597,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 20, 2026, status 485. MEASURED 3 working at 3:59 AM MT excluding lead: Spruce cm9570 (tablet), Locust cm9569/72 (lesson), Cedar cm9571 (project types). Fewer than 10 because the join, PC, tablet 150 and component workers returned; next integration needs the outstanding checks. Larch483 cm9561 notes only.
+
 Dec 20, 2026, status 484. MEASURED three active excluding lead, 3:32 AM MT: Larch cm9475 readable merge, Hazel cm9476 cards integration, Sage cm9473 tablet stills. Fewer than ten: the test and component teams returned, remaining work needs these two exact joins. Maple cm9467/72/74 tablet E1 and PNG handoff. Larch483 cm9468 separate notes only.
 
 Dec 20, 2026, status 483. MEASURED five active at 3:05 AM MT, excluding lead. Sorrel cm9331 lesson credit, Clover cm9330/34 caps, Ivy cm9329/36 large captions, Lime cm9319/33/38 face, Fir cm9337 tool postcheck. One per independent job; other pieces returned. Ash and Rowan cm9318/26 private join verified, Rowan cm9340 trial push only next. Larch cm9279/9328 notes. No other lane may push that trial. Failed checks not counted.
@@ -5893,6 +5913,8 @@ none
 none
 
 ## Push log
+
+- Dec 20, 2026, status 485. MEASURED 2888 heads 3:58 AM MT. Main 40919ba5005996b1f85b0218f126c685e028b74e unchanged, public still 1:43 AM MT main published 2:18. Notes parent 804911e16b4d68e7aff3b82721086a2236a63d66. trial/hand-484 b17e87155759fd4ebcf474d31efdde4c44812612, trial/cards-484 9500c8fd29ac6e6089f0cd85a16d117a382ac11e, trial/level-up-485 5e0763278a8fb6202346419f6fae82f85b44e47d. agent/ui-g2-flight-485 1ea7c6da1708f9b92afe056042519e4dece03aae, agent/ui-g2-quote-485 310fbd107ae3ee84b898a2f28373ba123ba7eec1, agent/ui-g2-confirm-485 fbde65f2a2e16a36624ed066a8bb178de4671577. No force or rebase.
 
 - Dec 20, 2026, status 484. MEASURED 2882 heads 3:32 AM MT. Main 40919ba5005996b1f85b0218f126c685e028b74e unchanged. Public copy still 1:43 AM MT main, published 2:18 AM MT. Notes parent 10ebdc6cb422ea6c5ead4fadb5188133e0b2a78c. M trial/hand-483 1a466cb5749c00eeebef39582a27b4add88f8685, C trial/components-484 40949c8df2259a240da1dfbcb0587e27dcaffec2. agent/ui-hand-clear-483 82699ba0185a4f8707466608285b10f95331faa1, agent/ui-g2-face-483 2a221518e330efaa835f259a7fe2cb7c10905e10, agent/ui-g2-credit-483 ebd4bb9743c66c46a8aa200bd402954893c7a9be. Local trial/hand-484 b17e87155759fd4ebcf474d31efdde4c44812612 with parents M and Clear; do not assume pushed. No force or rebase.
 
@@ -6262,6 +6284,9 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 20, 2026, status 485. LOOKED AT 613 and 614. Level Up trial R, PC 150 percent. Holding the Lance reveals Halo: Each kill heals you a little. Gilded Spurs stays on the card. Reroll explains the redraw and guarantees under the three cards without covering their descriptions.
+- LOOKED AT 615 and 616. Same hand in tablet layout, R, 150 percent. Reroll now top right instead of over two cards as in 606. While reading Halo the left sheet hides the start of Choose a weapon or relic; only apon or relic remains. Failed run, valid earlier stills, not a public build.
 
 - Dec 20, 2026, status 484. LOOKED AT 609/610: the upright phone shows Halo and Blight Veins before choosing. Reroll says Redraw unheld choices. Guarantees stay. It touches the foot of the lowest card, with the words still clear. Lifting does not spend the charge.
 - LOOKED AT 611/612 against 606. Same hand, tablet. The explanation stands left of the tools, clear of all three cards. Halo and Gilded Spurs, Blight Veins and Gambler's Bones are visible together. No proof here of enlarged type or new card faces.
