@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 20, 2026, status 514. 10:30 PM MT checkpoint on Astra. Phase 2 active, Play review 1 delivered. MEASURED at Level 3 on the private upright phone build: at 100 percent the Charges tip appears and reading Frost Breath keeps the other two choices and four tools in view. At 125 the tip is missing and reading covers the tools. No game merge or release. STATED about 36 percent, tentative Jan 13, 2027. Nothing needed.
+
 - Dec 20, 2026, status 513. 9:33 PM MT checkpoint on Astra. Phase 2 active, Play review 1 delivered. MEASURED the new-save change passed focused tests but not the page. Holding Longbow covered Iron Bulwark at 100 percent and tools at 125. Neither size showed the Charges tip. No game merge or release. STATED about 36 percent, tentative Jan 13, 2027. Nothing needed.
 
 - Dec 20, 2026, status 512. 8:55 PM MT checkpoint on Astra. Phase 2 active, Play review 1 delivered. MEASURED on private tablet builds: both tips and all 12 equipment slots stayed through Banish at 100 and 125 percent before another control check. Portrait trial saved separately. A fresh-save fix passed eight focused tests, not yet browser-proven. Neither change on main or the play copy. STATED about 36 percent, tentative Jan 13, 2027. Nothing needed.
@@ -1637,9 +1639,16 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 715 - Frost Breath Covers the Tools at 125 Percent - 393x852.jpg. 154513 B SHA256 4a1c51663e89134a8ba90431b27997dfd3e0d101cf4c0327f6d1a824bac912b3.
 - Dusk Knight - Screenshot 716 - Longbow Open Before the Second Tap - 393x852.jpg. 149526 B SHA256 1f2176883e48af8dd09bd82a5bba0c4152abe04c5d4f7b0d6aab5d2a2396f11f.
 
-Next screenshot number: 717.
+- Dusk Knight - Screenshot 717 - Reading Frost Breath at 125 Percent - 393x852.jpg. 137223 B SHA256 9f1c570fba5c337cd86a54c1caa4b8f0de861b48b89a8f188fde85c776f2ddb1.
+- Dusk Knight - Screenshot 718 - Longbow and the Four Tools at 125 Percent - 393x852.jpg. 132327 B SHA256 93797fd66e7030ce3c8cdeb4cff637f445ba0b10dd4ab50daf591caa0e4e3a68.
+- Dusk Knight - Screenshot 719 - Charges and Three Choices at 100 Percent - 393x852.jpg. 130924 B SHA256 025c1870db909bcacd0d505ecfcb1d4b0eccae73ac0b1151804077754803e96a.
+- Dusk Knight - Screenshot 720 - Reading Frost Breath at 100 Percent - 393x852.jpg. 130890 B SHA256 358ceed867e1e01d990930894021f21e5dcf1199578cfdfae2b0b209cc80db0b.
+
+Next screenshot number: 721.
 
 ## Clock
+
+Dec 20, 2026, status 514. MEASURED last status 9:38:02 PM MT. Phase 2 build 300.27 h at 10:30 PM MT. Quality not started: game 0 used, 18 h left; film 0 used, 18 h left. Scores UNKNOWN. No film render or ElevenLabs call.
 
 Dec 20, 2026, status 513. MEASURED prior status 9:03:43 PM MT. Phase 2 build 299.32 h at 9:33 PM MT. Quality not started: game 0 used, 18 h left; film 0 used, 18 h left. Scores UNKNOWN. No film render or ElevenLabs call.
 
@@ -2125,6 +2134,9 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 20, 2026, status 514. The browser results on private build 692 are evidence for this specific portrait second hand only. Do not accept 100 as finished: the generic hold hint and the Charges lesson both appear. Keep one instruction with balanced space under the level and above the tools (037, 038).
+- Keep the initial alternatives, gear and tools visible while reading a mutation effect. Check movement and release on the same target. Keep 125 failure as the comparison. No new reference, override or open Planner choice.
 
 - Dec 20, 2026, status 513. Keep both failures. Do not ship the new-save change or count passing tests as proof of what a player sees. Keep the other choices and mount effect legible without moving tap targets. No new reference, override or open Planner choice.
 - Instrument a private copy to catch the first reason the new layout is not used. Check whether the zero-inset screen and the named test size place the same block at different heights. The 141 vs 180 pixel lead is a hypothesis. Check margins against actual HUD and tool edges.
@@ -3257,6 +3269,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 20, 2026, status 514. Check 718 as a whole, then reconcile the separate 125 layout, 100 caption and pointer work. Test both sizes on a new save in the browser again. Prove the first hand in both orientations, large text and inset variants. Check the remaining screens and replay gates before release.
 
 Dec 20, 2026, status 513. Compare two independent builds with temporary logging. Trace one upright 100 run, prove the offending layout with a small test before editing, then check on the page again. Finish large text, both phone orientations and type checking.
 
@@ -5328,6 +5342,11 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 20, 2026, status 514. MEASURED 692, private upright phone software browser at 393 by 852, trusted RIDE then scripted controls. 71 samples per size. Seven holds per run spent no charges and made no selection. A separate action took Longbow.
+MEASURED 100: 50 of 50 lesson checks passed, both lessons recorded. One automatic pause resumed. At 125: 39 of 56 passed, only first_card recorded; New repeats. Software slow frames 170 of 218 and 195 of 229 respectively. Not hardware or speed proof. GPU gain UNKNOWN.
+MEASURED private integrated 718: fixes for released contacts after interruptions, copying live lesson state and compiler diagnostics combined. Focused release 6 pass/4 fail then 10 pass; live copy 4 pass/1 fail then 17 pass. Compiler on the type fixes alone went from 36 errors to zero. Previous 692 suite caught a separate copy exception. Do not call 718 green.
+STATED separate caption and 125 helpers report passing focused tests. Not joined or seen on a page. New broad checks and independent compiler ordered, no combined result yet.
+
 Dec 20, 2026, status 513. MEASURED 672 over 661, verified 144 files, 203 suites, 1366 ordinary passes plus 15 exact expected O2673 failures (4/9/2). Includes the empty stock appearance case. Eight focused tests passed. The change only targets upright 100. The 125 page is the fallback comparison.
 MEASURED 672 on two private browser pages, trusted touch for RIDE then scripted input, not hardware tests. 71 samples each. Seven holds spent no charge and made no pick, then a separate tap took Longbow. At 125 it first opened for another tap. Only first_card earned credit, not the tools lesson.
 MEASURED 100: 36 lesson checks passed and 14 failed. At 125: 39 passed and 17 failed. Both failed, no automatic pauses. Software slow frames 189 of 223 and 189 of 226. No speed pass. GPU advantage UNKNOWN.
@@ -6090,6 +6109,9 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 20, 2026, status 514. MEASURED four working helpers at 10:31 PM MT: 716 caption evidence, 718 full suite, 720 sideways phone, 722 compiler. Fewer than ten: phone captures and focused checks finished, 719 stopped before compiling, 721 stopped before checkout and was given a supervisor correction. Shared layout edits need one integrator.
+This round included inset and trace checks 692 to 696, broad and compiler checks 697/698, both 699 phone roles, 700 to 708 review, geometry, input and evidence, 709 to 713 compiler, browser and copy work, 714/715 layout and pointer, 717 independent verification. Notes 695 only. No changes of model or effort.
+
 Dec 20, 2026, status 513. MEASURED three working helpers at 9:33 PM MT: 689 and 693 independent builds with tracing, 692 checking the inset test. Below ten: the suite and two phone runs finished, the compiler and one verifier stopped on resource or sampling limits. One shared layout path; no competing edits to it.
 
 Dec 20, 2026, status 512. MEASURED three working helpers at 8:55 PM MT: 663 portrait sizing, 676 compiler and 678 portrait 100 rebuild. Below ten: tablet reruns, original broad suite, focus and branch check finished. One shared Level Up path. The first 100 build hit its memory guard before browser launch. Replacement in fresh isolation; 125 ready for the separate comparison.
@@ -6462,6 +6484,8 @@ none
 none
 
 ## Push log
+
+- Dec 20, 2026, status 514. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e unchanged. Private trial/level-up-661 2da640bccd52f6faae998f5fc3a881f6eb4f3d42 unchanged. Local 718 target tree b26ded17ed46275f265e6d2426e7a45e3bfe8bf8 not pushed. Previous notes 2f3a64b4a189aeb806c3dba3fb9983e1b2d6acfd. Play copy Dec 20 1:43 AM main hosted 2:18 AM MT.
 
 - Dec 20, 2026, status 513. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e unchanged. Private trial/level-up-661 2da640bccd52f6faae998f5fc3a881f6eb4f3d42 unchanged. Local 672 target tree 20d288ea9b9b43b18ca11aafc7a33dfadebc4c56, not a release. Previous notes a225e2096c7151e42015aaebb728ab0999196d6d. Play copy Dec 20 1:43 AM main hosted 2:18 AM MT.
 
@@ -6891,6 +6915,12 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 20, 2026, status 514. LOOKED AT and shared 717 to 720. Private 692 upright phone app redraws, not the public copy.
+- 717: at 125 the Frost Breath effect is readable but all the tool controls are hidden.
+- 718: at 125 Longbow open, four controls back, no Charges tip. New repeats.
+- 719: at 100 the three choices and Charges explanation are present. Extra hold instruction still visible.
+- 720: at 100 Frost Breath spells out the cold cone and Chill, with Censer and Iron Bulwark unobstructed.
 
 - Dec 20, 2026, status 513. LOOKED AT 713 to 716. Upright phone, private browser diagnostics, app redraws at 393 by 852. These are findings, not pictures of a fix or the public copy.
 - 713: Level 3 at 100 without the Charges tip. New repeats on the cards.
