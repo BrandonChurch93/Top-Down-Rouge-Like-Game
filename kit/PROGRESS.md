@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 21, 2026, status 532. Phase 2 on Astra. MEASURED on trial 1216: both instructions stayed in place through all six sampled pictures of the PC choice. Blight Curse equipped once, no charge spent. One New ribbon per card at Levels 2 and 3. Not on main or the play copy. Play review 1 open; work continues.
+
 - Dec 21, 2026, status 531. Phase 2 on Astra. MEASURED PC 125 percent: opening now shows one New per card and stationary instructions through focus. The two tips then vanished during selection. Later isolated tests fixed that and the second offer labels. Joined for broader checks, not released. Trial 1163 recorded. Main and play copy unchanged. Play review 1 open; work continues.
 
 - Dec 21, 2026, status 530. Phase 2 on Astra. MEASURED on the private candidate: two clear pixel rows under the g of Longbow at 150 percent on PC. Keyboard 2 and a virtual Xbox A each took exactly one Blight Curse. The next hand shows it equipped. No change to main or hosted play at this checkpoint. Play review 1 open; work continues.
@@ -1777,9 +1779,17 @@ Dec 21, 2026, status 531. LOOKED AT and shared. PC at 125 percent text, software
 - Dusk Knight - Screenshot 788 - Three Choices Before Focus - 960x540.jpg
 - Dusk Knight - Screenshot 789 - Both Tips Disappear on Selection - 960x1080.jpg
 
-Next screenshot number: 790.
+Dec 21, 2026, status 532. LOOKED AT and shared. Private PC run at Text 125 in software Chromium, 1920 by 1080 reduced to half. First offer, Lance detail, Blight Curse choice and earned next offer. The healing line can still look like part of the wrong card. Not hardware or hosted play. Working art, not approved.
+- Dusk Knight - Screenshot 790 - Level 2 Before Focus - 960x540.jpg
+- Dusk Knight - Screenshot 791 - Lance and Halo at 125 Percent - 960x540.jpg
+- Dusk Knight - Screenshot 792 - Both Tips During the Blight Curse Pick - 960x540.jpg
+- Dusk Knight - Screenshot 793 - Blight Curse Equipped at Level 3 - 960x540.jpg
+
+Next screenshot number: 794.
 
 ## Clock
+
+Dec 21, 2026, status 532. MEASURED 2:17 PM MT: previous status 1:48 PM. Phase 2 build 314.74 h. Game quality 0 used, 18 h left. Film quality 0 used, 18 h left. Project score and lowest unit UNKNOWN, no comparison sets. Film renders and ElevenLabs credits 0.
 
 Dec 21, 2026, status 531. MEASURED 1:36 PM MT: previous status 12:51 PM. Phase 2 build 314.05 h. Game 0 quality hours used, 18 left. Film 0 used, 18 left. Project score and lowest unit UNKNOWN; no comparison sets. Film renders and ElevenLabs credits 0.
 
@@ -2301,6 +2311,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 21, 2026, status 532. Keep the two tips separate from the credit for seeing them. Test a continuous edge tying the Halo line to the Lance before changing the layout. Separate the three tablet routes; do not extend the timeout. Compare each card row and its detail pane, not one card alone. No new reference, override, approval or Planner pick.
 
 - Dec 21, 2026, status 531. Separate opening, passive focus and release. Keep the two existing instructions stationary through the choice without granting new credit. Require proof that departing cards do not meet either caption. On the second hand keep the ribbon, not a duplicate rank word. Retain the unsteered tablet loss as a control and try ordinary thumb steering, never free XP. No new reference, override, approval or Planner pick.
 
@@ -3470,6 +3482,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 21, 2026, status 532. O2673: 15 first-hand layout exceptions, not passes. O1569: Greatsword still pictured as Lance on Loadout. Check the new focus edge in motion. Verify an earned tablet Level 3 and release without spending. Full types, release gate and hardware timing UNKNOWN. Lead disk below reserve: no local builds, cleanup or notes sync; use isolated machines. Keep notes packet until sync.
 
 Dec 21, 2026, status 531. Recheck both fixes together on PC at 125 percent. The Halo detail reads like three unrelated columns; try one outline keyed to the highlighted card. Verify the tablet stick release, earned second hand and slide off without spending. O2673 remains: four first, nine tool and two spacing cases marked, not passes. O1569: the Greatsword Loadout figure still carries the Lance. Full compiler, whole gate and hardware timing UNKNOWN. Do not repeat full types on the small hosts.
 
@@ -5579,6 +5593,9 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 21, 2026, status 532. MEASURED on 1216: seven disjoint native groups, 168 files, 227 suites, 1501 ordinary passes and 15 known O2673 marks (4 first tip, 9 tools, 2 spacing). Startup 13 separate. Reduced types only. No promotion.
+Separate checks: PC focus outline 20/21 before and 21/21 after. First tablet comparison timed out at 11/12. Earlier geometry probe 20/21 expected a single card. Keep both failures. Replacements are test-only. PC audit SHA256 b4ef4949f82c3f4d75771e1df9e367761ccbf72e9d0456ac245944031b9f0868.
+
 Dec 21, 2026, status 531. MEASURED: verified the direct 1163 child and all 18 file changes from 1082. Rechecked five native groups (1151 groups 1, 3, 4; 1163 groups 2, 5). 168 files, 227 suites, 296 + 303 + 425 + 439 + 34 = 1497 ordinary passes and 15 marked, startup 13 separate. Seal f547a621087aacae5fed972c8bdb208c9d0c19f6437bc5e7057ab5ed030e6547. Not a full release gate.
 MEASURED isolated checks, not added to totals. Opening geometry 18/19 then 19/19. W1202 to W1212 from 19/20 to 20/20: just one New on Thunder Bell, Iron Bulwark and Longbow before and after focus. W1206 to W1214 from 3/4 to 4/4: both tips previously missing, now visible at all 24 selection steps each for 2 and Enter. W1199 10/11: two unsteered tablet 150 runs died on tick 1246, 46 kills, 14 of 18 XP. W1213 11/11: in simulation one thumb steered toward gems, 30 steering inputs, Level 3 on tick 869, gate 890, no tool spent. Not page or device evidence.
 W1216 private join: four source changes and three test files with additions only over W1163. Projected root 5427ef6daa6ee2807818a453e733bb8fe3fe120c. Plan, not passes: 168 files, 227 suites, 1501 ordinary, 15 marked; 13 startup separate. Browser checks require matching page builds.
@@ -6417,6 +6434,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 21, 2026, status 532. MEASURED 2:18 PM MT: three Astra checks active. Y1252 tablet, Y1253 card and pane geometry, Y1254 independent focus build after Y1247 stopped. Y1248 holds its build for matching. Fewer than ten: broad checks complete; only these independent checks ready amid the disk stop. No browser until two clean builds match.
+
 Dec 21, 2026, status 531. MEASURED 1:36 PM MT: eleven active Astra helpers. Y1221 to Y1225 five disjoint test sets, Y1226 reduced types, Y1227 startup, Y1228 and Y1229 matched PC and tablet builds. 80 min including six to drain, AB 265/530 s, C 90/180, W 200/400, P 320/640, broad S 480/960, boot S 240/480, D 100/220. Two static reviews: Y1230 tablet release observer, Y1231 grouping one detail with its card. Y951 notes only on request.
 
 Dec 21, 2026, status 530. MEASURED 12:40 PM MT: four active Astra helpers. Y1164 reduced types, Y1165 three-file group 5, Y1166 replacement group 2, Y1168 tablet proof. 80 min per dispatch including six to drain. AB 265/530 s, C 90/180, W 200/400, P 320/640, S 480/960, TYPE 180/360, D 100/220, E if authorized 420/840. Less than ten because only these independent checks remained before joining; do not duplicate a completed run. Y951 for notes only when asked.
@@ -6832,6 +6851,8 @@ none
 none
 
 ## Push log
+
+- Dec 21, 2026, status 532. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e unchanged. trial/level-up-1216 7a5f91e899e4ef99a88eb968e3eca85960fc39f6 directly over ee8179838643f59345007da5f167e349c6710176. Four source and three test changes. Notes only over 97e98899ed9dea9e20bff45785b6be00d31a3893. STATED about 36 percent, Jan 13, 2027 tentative.
 
 - Dec 21, 2026, status 531. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e, trial/level-up-1163 ee8179838643f59345007da5f167e349c6710176 over trial/level-up-1082 0316330c04630e90e91b2b9d0cb9eec8a45ca388, root 71a36a3709f1caec3698e82df25733682a814405. No game promotion. Notes only over 39f9e1cf0104198fd3cfc7a56a081db221da5770. STATED estimate about 36 percent, Jan 13, 2027 tentative.
 
@@ -7298,6 +7319,8 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 21, 2026, status 532. MEASURED and LOOKED AT. Y1228: at rest 144 then focus 145. Separate New in detail, not another ribbon. Pictures 152 to 157 show both tips at 266 and 799.5 on the choice at gate 612, not a claim for all 24 steps. Both credited at close 158, one Blight Curse. Earned Level 3 at 55 kills. Three assisted resumes after stalls. Not a performance pass.
 
 - Dec 21, 2026, status 531. MEASURED and LOOKED AT. Y1187: picture 142 shows six New labels, tools tip y933, then the Lance detail at 143, tools y799.5. Y1194 on W1191: 142 shows three labels, tips at 266 and 799.5 through 149, separate detail after focus. Release enters 150 with both. Six sampled choice pictures from step 5 to 20 of 24 have neither. One Blight Curse at gate 614, both credited on close 156, no tool spent. Two field stall resumes. Second offer 302 and 303: six labels. Observer exit 2, result UNKNOWN. Do not infer compositor performance or a clean release from this assisted run.
 
