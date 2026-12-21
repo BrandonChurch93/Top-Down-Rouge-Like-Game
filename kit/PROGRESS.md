@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 20, 2026, status 509. 7:10 PM MT checkpoint on Astra. Phase 2 active, Play review 1 delivered. MEASURED private tablet: one New per card in the touch stills. At 100 percent with mouse history a further repair keeps 12 gear slots through cancel, Banish and a pick in tests. No deployment. STATED roughly 36 percent; Jan 13, 2027 tentative. No decision needed.
+
 - Dec 20, 2026, status 508. 6:26 PM MT checkpoint on Astra. Phase 2 active; Play review 1 delivered. MEASURED private tests at tablet text sizes 100 and 125: one New per card instead of two after Banish and on the next Level Up. Separate 150 test with Iron Bulwark first: all three choices can now be inspected. Not live. STATED about 36 percent; Jan 13, 2027 planning estimate. No decision needed.
 
 - Dec 20, 2026, status 507. 6:00 PM MT checkpoint, Astra. Phase 2 active. Play review 1 delivered. MEASURED private tablet checks at 125 after Banish: all seven mixed-input histories lost the charges line, then all kept it. No game change on main or public play. STATED about 36 percent, Jan 13, 2027 for planning. No user decision needed.
@@ -1602,9 +1604,16 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 695 - Both Tips After Banish at 125 Percent - 1024x768.jpg. 91582 B SHA256 9e455756374951d166532660620bc30cbcc61f66120f9e349d2cd337d6706480.
 - Dusk Knight - Screenshot 696 - Level 3 With the Lance Equipped at 125 Percent - 1024x768.jpg. 95248 B SHA256 383cc8bc89806f51781950a6cd557767d1b64f273dd39d62ea8d2785a2de9ffe.
 
-Next screenshot number: 697.
+- Dusk Knight - Screenshot 697 - What Halo Does at 100 Percent - 1024x768.jpg. 257242 B SHA256 f651eed43ef2199c580d9d14fa963f55953f9b54e9f93e5ad387126595435e8f.
+- Dusk Knight - Screenshot 698 - Censer Replaces Blight Curse - 1024x768.jpg. 254139 B SHA256 f9d244e0b48e0b148f5275847177f5217b6f419c75bf8f43e756e5251f7da1df.
+- Dusk Knight - Screenshot 699 - Reroll With the Gear Row at 125 Percent - 1024x768.jpg. 273911 B SHA256 e4742c745367e407cb361c371e1681a502255be7a3961c8f0d86f51415eb8938.
+- Dusk Knight - Screenshot 700 - Level 3 With One New Label per Card - 1024x768.jpg. 255890 B SHA256 d83b047e64d85ee41deadbc13e8ee3a605d24867a2071051d1f821d1d1cc1d06.
+
+Next screenshot number: 701.
 
 ## Clock
+
+Dec 20, 2026, status 509. MEASURED prior status 6:35:53 PM MT; Phase 2 build 297.21 h at 7:10:22 PM MT. Quality not started: game 0 used, 18 h left; film 0 used, 18 h left. Project and lowest unit score UNKNOWN. No film render or ElevenLabs call.
 
 Dec 20, 2026, status 508. MEASURED last delivery 6:04:48 PM MT, Phase 2 build 296.48 h at 6:24:28 PM MT. Game quality 0 of 18 h, film quality 0 of 18 h, neither started. Project score and lowest unit UNKNOWN. No renders or ElevenLabs use.
 
@@ -2080,6 +2089,9 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 20, 2026, status 509. Correction to the 6:31 PM Partner reply, sent at 6:33: the older 393 by 852 second deal fails at 100 percent, NOT 125. STATED frame estimate 368.65 pt needed in 343; not proof against another frame. No Planner to wait for. Keep the three-column variant off, all words, type floors, three lines and fallback. Measure a different frame and the separate mount benefit. No change of rules or approved look.
+- Keep pure touch distinct from mixed input. Keep stock layout and all tests intact. Check a separate mixed caller for one New, never discard real rank, Held, Found or detail. On sideways first deal trust the authentic new account at ride start only; reject later changes. No invented save. No activation without caller tests.
 
 - Dec 20, 2026, status 508. Keep the label repair restricted to rested touch at the confirmed replacement and the following hand. Require fresh tests on the combined files before activation. Do not shrink portrait words, change text or adopt a fourth line to claim a pass. Keep rejected browser logs for diagnosis only; do not repeat a setup that stops at the memory floor.
 
@@ -3195,6 +3207,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 20, 2026, status 509. Portrait mount line, sideways fresh save, mixed New, clean 125 mixed browser, type check on a machine above the memory floor, wider acceptance and hardware speed open. T4 gain UNKNOWN. Expected O2673 and unapproved O1569 plinth remain. No new override, reference or Planner choice.
 
 Dec 20, 2026, status 508. Large text and second hands on both phone layouts, joined checks, clean mixed tablet browser proof at 125, stock type check with sufficient memory and remaining acceptance gates. O2673 remains expected, O1569 plinth not approved. GPU gain UNKNOWN. No new override, reference or Planner choice.
 
@@ -5256,6 +5270,11 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 20, 2026, status 509. MEASURED 632 private join 35 new, 9 modified: 36 focused files 255/255; 133 broad, 192 suites, 1321 ordinary passes and exactly 15 expected O2673 (4/9/2). Counts overlap. Diagnostic 1024 by 768 software draws, Ride then simulated touch: both tips through Banish, next level without repetition. 100 and 125 both failed runtime metadata checks. Slow samples 242/281 and 242/282, seven pauses and none. Neither is a browser pass.
+MEASURED landscape 125 second deal failed then 15/15, seven holds on each deal, no repeat lessons. Extra interruption test 1/1: stale input rejected, fresh Censer once. First offer on a new saved ride still under study; first Fit supervisor stopped before tests on watcher name collision. No pass.
+MEASURED separate tablet repairs: 100 mixed missing rack on hold 8/9 then 57/57. At 150 Iron Bulwark first, gap 18 to 49.75 for 43.5 needed, 57/58 to 58/58 and 4/4 boundary checks. Private combined 639 projection 2c8166fc2345d57bc43c1666da04d1f7eb4fe973 includes those two. Focused 39 files 275/275; broad 135 due by 8:14 PM MT. Separate 150 continuity 4/4.
+MEASURED outside 639: both Banish dialog buttons land over a disabled middle card. Correct mixed 100 ownership restored the 12 slots after cancel, next tool press, refill, pick press and queued pick. Modal 9/10 then 82/82 with other checks, eight invalid states rejected. Cancel spent zero; confirm spent one; one pick and both lessons credited. STATED helper finds paired New texts in 54 mixed card observations; two red tests, not browser proof. Portrait earlier 7/8; new earned variant reported red on mutation_line, measuring rail.
+
 Dec 20, 2026, status 508. MEASURED native reports verified in full by the lead: broad 607 had 1262 ordinary passes and 15 expected O2673, 123 files. Combined 622 with controller and mixed input repairs: 232/232 focused and 1298 ordinary plus exactly 15 expected (4/9/2), 125 files, 184 suites. Board 625 added the private tablet and landscape work, not portrait. 9 modified plus 30 new paths, 32 focused files 249/249 with no skips or marks. Not additive. Its own broad run pending.
 MEASURED separate tablet 150 variant: Iron Bulwark first, one failing check then all 15 passed including the original 14. Seed 20261204 now tells the benefit of Iron Bulwark, Longbow with Frost Breath and Scholars Crown while the first card remains open. The earlier 57 holds match exactly. 60 of 60 admitted in six seeds over two hands, 54 submitted; the six intentionally withheld stay distinct. A fresh pick still selected the first item. This is not the 625 combined result.
 MEASURED separate label repair at 100 and 125: both new tests failed before and after extracting the selection code. 14/14 after repair, including 12 controls. Matched all six observations: one New per card initially, then two per card after Banish and on the next hand became one each. Same offers, charges lesson, seen keys, tick and one pick. Application mirror, not a browser pass or a mixed-input claim.
@@ -5993,6 +6012,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 20, 2026, status 509. MEASURED four helpers at 7:08 PM MT: combined broad, equipment, sideways and upright phone. Below ten: branches share the final caller, next browser needs a clean host, compilation needs more memory. Keep writes separate. Both 633 studies stop by 7:52; portrait by 8:22 MT.
+
 Dec 20, 2026, status 508. MEASURED five helpers at 6:25 PM MT: two broad suites, labels, landscape and type diagnostics. Below ten because the next joint run depends on fixes, portrait reached its fit limit and three mixed 125 hosts stopped at the memory guard. No duplicate edits.
 
 Dec 20, 2026, status 507. MEASURED seven helpers at 6:00 PM MT: four independent tablet builds for touch and mixed at 100 and 125, one broad suite, portrait and controller. Fewer than ten: the next browser runs depend on these builds and the next joint checks need the binder fixes. No duplicate edits.
@@ -6355,6 +6376,8 @@ none
 none
 
 ## Push log
+
+- Dec 20, 2026, status 509. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e unchanged. Private trial/level-up-632 ba0be79499f6a9d3c8cc0186b4d15e9b32a14fa8 via 6d9a9b5e0fed4c7b5415b39f247fef09f58a03d7 from 565. Tree c4c177f41490719f9a02fb7f48d3bb02ae859dd0. Prior notes 58e3c409507dcfa96c00c1104fd9d8e352147b9f. Public copy remains Dec 20 1:43 AM main hosted 2:18 AM MT.
 
 - Dec 20, 2026, status 508. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e unchanged. Private trial/level-up-565 e00da05595fc96ef1be90760ce2ccaf0d82c6b47. Prior notes 07d6207a84e6a84dae3d0a20b3a67fba6f3938b5. No game push or deployment. Public copy remains Dec 20 1:43 AM main hosted 2:18 AM MT.
 
@@ -6774,6 +6797,12 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 20, 2026, status 509. LOOKED AT 697 to 700. Diagnostic touch stills of private 632, not live. One New per card.
+- 697: Lance explains how Halo heals. First deal, no gear grid at 100.
+- 698: Censer replaces Blight Curse; two lessons, Banish at zero. Still no gear grid. Both predate the gear repair.
+- 699: at 125 the gear slots remain and Reroll help is above the choices.
+- 700: Lance beside the sword at Level 3. Longbow offers Frost Breath, no repeat lessons.
 
 - Dec 20, 2026, status 508. LOOKED AT 694 to 696. Private diagnostic tablet pictures, not the public build. No approval requested.
 - 694: mixed 100 before spending. The Banish description is above all three readable choices; one charge remains. The equipment grid is not shown.
