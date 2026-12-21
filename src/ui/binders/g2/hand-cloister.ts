@@ -12,7 +12,7 @@ import { compose, type Composed } from '../../compose';
 import { HAND_STANDARD } from '../../flow';
 import { topFileOf } from '../../hud-top';
 import { itemOf } from '../../item-art';
-import { COMMITTED, wellOf } from '../../kit-register';
+import { COMMITTED, lay as resolvePiece, wellOf } from '../../kit-register';
 import inputs from '../../lay-hand.inputs.json';
 import { loadedLayout, type LayoutElement as E, type LayoutFile as File } from '../../layouts';
 import { SLOT_PART } from '../../strip-words';
@@ -107,6 +107,50 @@ function place(selected: File, d: Draw, hud: File | null,
       || !equal(roots.filter(e => e.pin), current.elements.filter(e => e.pin))
       || [...each(roots)].some(e => /^(weapon|relic) slot /.test(e.name) || (strip(e) && e !== panel))) return selected;
 
+  return install(selected, d, hud, panel, dim[0]!, opening ? pair : [], join);
+}
+
+// Visual only. The ordinary hand has one plate, not the fitted pair.
+// Keep that exact bind and all its controls; never tag the fallback.
+export function openingRows(original: File, d: Draw, make: (file: File) => Composed) {
+  const { core, state, facts, room, view, flashing } = d;
+  const lay = core.layout(), pct = core.store.textSizePct(), h = state?.run.overlay, m = facts.handMoment;
+  const source = room.file, ref = referenceSize(lay.family), k = lay.pxPerUnit;
+  if (!state || core.state() !== state || facts !== core.ui() || core.view() !== view || core.flashing() !== flashing
+      || h?.kind !== 'hand' || h.handNo !== FIRST || h.op !== FIRST || h.cards.length !== 3 || h.banishAsk !== null
+      || state.run.gateTick < h.inputFrom || state.build.banished.length || state.xp.handQueue.length || bossStands(state)
+      || lay.family !== 'ipad' || pct !== handRoomPct() || lay.scale !== 1 || k !== core.window().deviceScale
+      || lay.widthPx !== ref.width * k || lay.heightPx !== ref.height * k
+      || !equal(lay.safe, blockRect(lay, designBox(lay.family))) || !d.command().mixed || !core.handSubmittedPair()
+      || m?.name !== 'rest' || m.step !== null || m.steps !== null || m.chosen !== null || m.by !== null
+      || m.before !== null || m.parts.swap !== null || m.parts.tools !== 1 || m.parts.cards.length !== h.cards.length
+      || m.parts.cards.some(c => c.rise !== 1 || c.fall !== 0 || c.light !== 1 || c.pulse !== null)
+      || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, lay.family, pct)
+      || source !== room.sibling(HAND_STANDARD.moment) || original === source || 'lessonLane' in source
+      || !equal(firstHandLesson(state, facts)?.keys, [FIRST_CARD, CARD_TOOLS])) return null;
+  const hud = topFileOf(lay, pct);
+  if (!hud || hud.shape !== lay.family || hud.text_scale !== source.text_scale) return null;
+  const fresh = bound(HAND_STANDARD.id, source, state, facts, true, room.sibling, view, flashing);
+  if (!equal(fresh, original) || fresh === source || fresh.elements === original.elements) return null;
+  const roots = fresh.elements, panels = roots.filter(strip), panel = panels[0];
+  const dims = roots.filter(e => e.dim === 'play'), plates = platesOf(roots);
+  if (plates.length !== 1 || plates[0]!.plate.hidden || plates[0]!.lines.length !== 1
+      || plates[0]!.lines[0]!.text_key !== FIRST_CARD || plates[0]!.lines[0]!.depth !== undefined
+      || !roots[0]?.bleed || dims.length !== 1 || dims[0]!.light !== m.parts.field
+      || panels.length !== 1 || !panel?.hidden || panel.part !== 'panel.frame'
+      || roots.indexOf(panel) <= roots.indexOf(dims[0]!)
+      || [...each(roots)].some(e => /^(weapon|relic) slot /.test(e.name) || (strip(e) && e !== panel))) return null;
+  const placed = install(fresh, d, hud, panel, dims[0]!, [FIRST_CARD], undefined, make);
+  return placed === fresh ? null : placed;
+}
+
+// Shared measured ink only. The two callers establish their own distinct
+// source, lesson and contact requirements above.
+function install(selected: File, d: Draw, hud: File, panel: E, shade: E, required: string[],
+  join?: Join, make?: (file: File) => Composed): File {
+  const { core, state } = d, h = state?.run.overlay, lay = core.layout(), input = d.command();
+  if (!state || h?.kind !== 'hand') return selected;
+  const k = lay.pxPerUnit, roots = selected.elements;
   const wave = structuredClone(hud.elements);
   bindHud(wave, state);
   const rows = wave.filter(e => slot.test(e.name));
@@ -136,7 +180,7 @@ function place(selected: File, d: Draw, hud: File | null,
 
   // Measure the actual foreground with all overhangs, including the
   // read, counts and pill. Only the field itself and its dim are behind.
-  const front = roots.filter((e, i) => i !== 0 && e !== dim[0] && e !== panel);
+  const front = roots.filter((e, i) => i !== 0 && e !== shade && e !== panel);
   if ([...each(front)].some(e => e.part === SLOT_PART)) return selected;
   const picture = (elements: E[]) => compose({ ...selected, elements }, lay, {
     overScene: true, nameOf, words, scroll: {}, shut: core.shut, deviceScale: core.window().deviceScale,
@@ -145,7 +189,7 @@ function place(selected: File, d: Draw, hud: File | null,
   });
   const foreground = picture(front), ring = styles.focus_ring;
   const plain = (s: string) => s.replace(/[\s\u2060]+/gu, ' ').trim();
-  if (opening && pair.some(key => foreground.items.filter(v => v.kind === 'text' && v.alpha * v.color.alpha > 0
+  if (required.some(key => foreground.items.filter(v => v.kind === 'text' && v.alpha * v.color.alpha > 0
       && v.sizePx > 0 && plain(v.text) === plain(words(key)) && inside(v.rect, lay.safe)
       && (!v.clip || inside(v.rect, v.clip))).length !== 1)) return selected;
   const focus = air + (ring.offset + ring.gold_w + ring.dark_w) * k;
@@ -153,6 +197,9 @@ function place(selected: File, d: Draw, hud: File | null,
       || foreground.controls.some(t => [t.hit, t.drawn, ...t.over.map(v => v.rect)].some(b => !apart(r, b, focus))))) return selected;
   const elements = roots.flatMap(e => e === panel ? rows : [e]);
   const native = picture(rows);
+  if (make && (native.controls.length || native.items.some(v =>
+    v.kind === 'text' || !(v.alpha > 0) || !inside(v.rect, lay.safe) || (v.clip && !inside(v.rect, v.clip))
+    || (v.art ? !v.art.address : resolvePiece(COMMITTED, v.piece, v.rect).kind === 'stand_in')))) return selected;
   if (join) {
     // The removed host is hidden. The rest of the foreground, including
     // every target, must still match on the actual sealed path. Check the
@@ -169,6 +216,7 @@ function place(selected: File, d: Draw, hud: File | null,
     return { ...selected, elements };
   }
   const page = picture(elements);
+  if (make && !equal(make({ ...selected, elements }).items, page.items)) return selected;
   const pieces = page.items.filter(v => v.kind !== 'text' && v.piece?.part === SLOT_PART);
   if (pieces.length !== rows.length || pieces.some((v, i) => v.alpha !== 1 || !equal(v.rect, boxes[i]))
       || !equal(page.controls, picture(roots).controls)) return selected;

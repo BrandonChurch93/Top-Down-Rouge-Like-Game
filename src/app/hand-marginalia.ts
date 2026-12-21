@@ -1,4 +1,5 @@
 import { aisle } from '../ui/binders/g2/hand-aisle';
+import { openingRows } from '../ui/binders/g2/hand-cloister';
 import { platesOf } from '../ui/binders/teach_captions';
 import type { Composed } from '../ui/compose';
 import { HAND_STANDARD } from '../ui/flow';
@@ -36,8 +37,16 @@ export function marginalia(core: Core, read: () => Live) {
   let shown: { frame: HandFrame; page: Composed; visible(): boolean } | null = null;
   let contact: { pointer: number; matches(now: Live): boolean; geometry: string } | null = null;
   let generation = {};
+  // A separate presentation witness. Never feed this to the refill, the
+  // pointer gate, the pick observer, or the account's lesson receipt.
+  let rackAt: Point | null = null;
+  let rack: { frame: HandFrame; page: Composed; file: LayoutFile; visible(): boolean } | null = null;
+  let hold: { pointer: number; at: Point; name: string; geometry: string; tap: ReturnType<Input['taps']['waiting']>;
+    rest: Input['rest'] } | null = null;
+  function retireRack() { rackAt = rack = hold = null; }
   const supported = (pct: number) => pct === 100 || pct === 125;
   function interrupt() {
+    retireRack();
     generation = {};
     heldPick = null;
     shown = contact = null;
@@ -108,6 +117,8 @@ export function marginalia(core: Core, read: () => Live) {
       else if (!held.free && rows.length === 1 && rows[0]?.enabled && rows[0].id === held.pick.id) heldPick = held;
     } else if (!needsRelease && !pointers.size && !now.pick && e.buttons === 0) {
       mouse = { at, point: { ...at }, owns: owner(now) };
+      if (!now.keysThere && !keys.size && core.store.textSizePct() === 100 && core.handSubmittedPair()
+          && !now.input.rest && !now.input.taps.other(Number.NaN)) rackAt = at;
     }
   }
   function down(e: Pointer, point: Point | null) {
@@ -159,10 +170,22 @@ export function marginalia(core: Core, read: () => Live) {
     const file = front && loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'ipad', core.store.textSizePct());
     const fresh = primary && front && file && now.page === front.page && now.frame === front.frame
       && front.visible() && front.frame.current(file, front.page);
+    // A real off-mouse submission must precede the tool DOWN. The normal
+    // observer below still retires its own evidence exactly as before.
+    const before = rack, off = rackAt;
+    const rowsAt = primary && point && off && before && !front && now.frame === before.frame
+      && now.page === before.page && before.visible() && before.frame.current(before.file, before.page)
+      ? under(before.page, point) : [];
     pointers.add(id);
     if (!primary || !fresh || !front || !point) {
       interrupt();
       if (primary) accepted = id;
+      const row = rowsAt[0];
+      if (before && point && rowsAt.length === 1 && row?.enabled && row.id === 'run.card.tool_banish') {
+        rackAt = off;
+        hold = { pointer: id, at: { ...point }, name: row.name, geometry: JSON.stringify(before.page.controls),
+          tap: null, rest: null };
+      }
       return;
     }
     accepted = id;
@@ -217,6 +240,10 @@ export function marginalia(core: Core, read: () => Live) {
     const overlay = core.state()?.run.overlay;
     const refill = overlay?.kind === 'hand' && overlay.op === 2;
     const continued = contact?.pointer === e.pointerId && contact.matches(read());
+    if (hold) {
+      if (!clean || !hold.rest || !heldOn(read())) retireRack();
+      else hold = null;
+    }
     pointers.delete(e.pointerId);
     accepted = null;
     contact = null;
@@ -311,5 +338,80 @@ export function marginalia(core: Core, read: () => Live) {
       return frame;
     } };
   }
-  return { keyDown, keyUp, down, up, move, interrupt, reset, plan };
+  function heldOn(now: Live) {
+    const { rest, taps } = now.input, detail = core.ui().handDetail;
+    if (!hold) return !pointers.size && !rest && !detail && !taps.other(Number.NaN);
+    const { pointer, at, name } = hold;
+    if (pointers.size !== 1 || !pointers.has(pointer) || accepted !== pointer || !now.input.fingerLast
+        || now.input.touch || !now.page || JSON.stringify(now.page.controls) !== hold.geometry) return false;
+    if (!rest) return !hold.rest && !detail && !taps.other(Number.NaN);
+    const tap = taps.waiting(pointer);
+    if (!tap || rest.pointer !== pointer || !rest.enabled || rest.id !== 'run.card.tool_banish'
+        || tap.id !== rest.id || !same(at, tap) || tap.screen !== HAND_STANDARD.id + '/' + HAND_STANDARD.moment
+        || (detail && (!('tool' in detail) || detail.tool !== name))
+        || (hold.rest && (hold.rest !== rest || hold.tap !== tap))) return false;
+    hold.rest = rest;
+    hold.tap = tap;
+    return true;
+  }
+
+  function livePlan(...args: Parameters<typeof plan>) {
+    const [original, draw, keyOf, compose] = args;
+    const state = core.state(), hand = state?.run.overlay;
+    if (!state || hand?.kind !== 'hand' || hand.op !== 1 || hand.handNo !== 1 || core.store.textSizePct() !== 100)
+      return plan(...args);
+    const start = read(), at = rackAt, turn = generation, held = hold, { file } = draw.room;
+    if (!at || draw.core !== core || draw.page !== start.page || draw.frame !== start.frame
+        || draw.state !== state || draw.facts !== core.ui() || draw.field || draw.caption) return null;
+    const ui = draw.facts, layout = core.layout(), deal = handPressKey(core.screen(), hand);
+    const stamp = () => JSON.stringify([state.charges, state.build, hand, ui.handDetail, ui.lesson, ui.lessonsSeen]);
+    const initial = stamp();
+    function current() {
+      const now = read(), screen = core.screen();
+      return rackAt === at && turn === generation && held === hold && mouse?.at === at
+        && now.mouseAt === at && same(at, mouse.point) && mouse.owns(now) && !keys.size && !now.keysThere
+        && !needsRelease && !beforeTouch && !heldPick && !now.pick && !now.blocked && !now.stale && !!now.surface
+        && now.input.mixed && now.input.lastDevice === 'pointer' && now.input.taps === start.input.taps
+        && core.state() === state && state!.run.overlay === hand && core.ui() === ui && core.layout() === layout
+        && screen.id === HAND_STANDARD.id && screen.moment === HAND_STANDARD.moment
+        && handPressKey(screen, hand!) === deal && initial === stamp() && core.handSubmittedPair()
+        && core.window().touch && !core.review && !core.fixed() && !core.halted() && !core.holding()
+        && !core.asking() && !core.banner() && !core.fading() && !core.refused() && !core.formRefused()
+        && !ui.controllerLost && !ui.handFocus && ui.handOpen == null && ui.lesson?.device === 'touch'
+        && ui.handMode === 'pick' && ui.handMoment?.name === 'rest' && heldOn(now);
+    }
+    if (!current() || !(at.x >= 0 && at.y >= 0 && at.x < layout.widthPx && at.y < layout.heightPx)) return null;
+    const stock = compose(original);
+    if (!stock.controls.length || under(stock, at).length
+        || (held && JSON.stringify(stock.controls) !== held.geometry)) return null;
+    const laid = openingRows(original, draw, compose);
+    if (!laid) return null;
+    const key = 'opening:' + keyOf(laid);
+    const prepare = core.prepareHand(file, laid);
+    if (!prepare || !current()) return null;
+    const expected = compose(laid), snapshot = JSON.stringify(expected);
+    if (JSON.stringify(expected.controls) !== JSON.stringify(stock.controls)) return null;
+    return { laid, key, seal(page: Composed): HandFrame | null {
+      if (!current() || JSON.stringify(page) !== snapshot) return null;
+      const raw = prepare(page), items = page.items.slice(), controls = page.controls.slice();
+      const frame: HandFrame = {
+        current(source, picture) {
+          return source === file && picture === page && current() && raw.current(file, page)
+            && items.every((v, i) => page.items[i] === v) && controls.every((v, i) => page.controls[i] === v)
+            && snapshot === JSON.stringify(page);
+        },
+        submit(picture, surface) {
+          const visible = () => read().frame === frame && read().page === picture && surface.visible()
+            && frame.current(file, picture);
+          if (!visible() || surface.render(picture) !== page || !visible()) {
+            if (turn === generation && rackAt === at) retireRack();
+            return;
+          }
+          rack = { frame, page, file, visible: surface.visible };
+        },
+      };
+      return frame;
+    } };
+  }
+  return { keyDown, keyUp, down, up, move, interrupt, reset, plan, livePlan };
 }

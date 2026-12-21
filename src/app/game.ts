@@ -1575,7 +1575,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const fitted = choice?.fitted ?? null;
     // A failed fitted seal always goes straight back to ordinary.
     const tablet = fitted ?? (supported && (pct === 100 || pct === 125) && tabletCommand().mixed
-      ? margin.plan(laid, supported, keyOf, composePage) : null);
+      ? margin.livePlan(laid, supported, keyOf, composePage) : null);
     const beforeTablet = laid;
     if (tablet) laid = tablet.laid;
     else if (choice) laid = choice.ordinary;

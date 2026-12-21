@@ -40,9 +40,13 @@ const bindings = (p: Composed) => JSON.stringify(p.controls.map(({ over: _ink, .
 // The pane repeats the open row's id. Resolve a landing by its actual target,
 // not just the id. After a slide the tap is gone but the app keeps the rest
 // until release. Never promote a press that started on the ordinary layout.
-function continuous(contact: CisternPress, source: LayoutFile, next: Composed, part: string) {
+function continuous(contact: CisternPress, source: LayoutFile, next: Composed, part: string,
+  grip?: (frame: HandFrame, page: Composed) => boolean) {
   const { rest, taps, page, frame } = contact;
-  if (!page || !frame?.current(source, page) || !rest.enabled || taps.other(rest.pointer) ||
+  // A stepping ray or pip invalidates credit. Only the event owner may
+  // carry geometry from its already accepted grip across that boundary.
+  if (!page || !frame || !(frame.current(source, page) ||
+      (grip?.(frame, page) && frame.pointer?.(source, page))) || !rest.enabled || taps.other(rest.pointer) ||
       bindings(page) !== bindings(next)) return false;
   const boxes = (p: Composed) => p.items.filter(i => i.kind === 'rect' && i.alpha > 0 && i.piece?.part === part);
   const old = boxes(page), made = boxes(next);
@@ -62,7 +66,8 @@ function continuous(contact: CisternPress, source: LayoutFile, next: Composed, p
  * all readiness, visibility and submit checks. Nothing here takes input,
  * retains a host, asks for a missing form or acknowledges a caption.
  */
-export function drawCistern(original: LayoutFile, draw: CisternDraw): LayoutFile {
+export function drawCistern(original: LayoutFile, draw: CisternDraw,
+  grip?: (frame: HandFrame, page: Composed) => boolean): LayoutFile {
   const { core, room, state, facts, view, flashing, contact } = draw;
   const screen = core.screen(), lay = core.layout(), size = core.store.textSizePct();
   if (!state || state !== core.state() || screen.id !== HAND_STANDARD.id || screen.moment !== HAND_STANDARD.moment ||
@@ -107,7 +112,7 @@ export function drawCistern(original: LayoutFile, draw: CisternDraw): LayoutFile
     const page = compose(laid, lay, { overScene: true, words, nameOf, deviceScale, scroll: {}, shut: core.shut,
       cut: p => COMMITTED.parts[p] !== undefined, well: (p, r) => wellOf(COMMITTED, p, r),
       iconWidth: (p, h) => iconWidth(COMMITTED, p, h) });
-    if (!part || !continuous(contact, source, page, part)) return original;
+    if (!part || !continuous(contact, source, page, part, grip)) return original;
   }
   // A later prepareHand writes depth. No child of this frame may feed back
   // into the carried source, a previous frame or the unmodified fallback.

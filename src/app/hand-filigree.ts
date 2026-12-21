@@ -1,4 +1,5 @@
 import { bindHandCaption } from '../ui/binders/g2/hand-caption';
+import { cloisterField } from '../ui/binders/g2/hand-cloister';
 import { CARD_TOOLS, FIRST_CARD, platesOf } from '../ui/binders/teach_captions';
 import type { ComposeOptions } from '../ui/compose';
 import { HAND_STANDARD } from '../ui/flow';
@@ -10,6 +11,18 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
   const unchanged = () => ({ fitted: tablet(ordinary, draw, keyOf), ordinary });
   const { core, room, state, facts, view, flashing } = draw;
   const h = state?.run.overlay, pct = core.store.textSizePct();
+  // Only the opening touch fit can trade its covered strip for the live
+  // HUD rows. Tracery proves the contact and fits the lessons first; the
+  // field must survive its key, prepare and seal. Keep ordinary independent.
+  if (state && h?.kind === 'hand' && h.handNo === 1 && h.op === 1 && h.cards.length === 3
+    && !state.build.banished.length && h.banishAsk === null && !draw.field && !draw.caption
+    && pct === 100 && core.layout().family === 'ipad' && core.window().touch
+    && core.screen().moment === HAND_STANDARD.moment && facts.lesson?.device === 'touch'
+    && facts.handMode === 'pick' && facts.handMoment?.name === 'rest') {
+    const input = draw.command();
+    if (!input.mixed && input.lastDevice === 'pointer' && input.fingerLast && input.touch)
+      return { fitted: tablet(ordinary, { ...draw, field: cloisterField }, keyOf), ordinary };
+  }
   if (!state || h?.kind !== 'hand' || state.build.banished.length !== 1 || h.banishAsk !== null
     || state.run.gateTick < h.inputFrom || draw.caption || draw.field || (pct !== 100 && pct !== 125)
     || core.layout().family !== 'ipad' || !core.window().touch || core.screen().moment !== HAND_STANDARD.moment

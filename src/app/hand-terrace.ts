@@ -17,6 +17,7 @@ import type { Core } from './core';
 import type { HandFrame, HandSurface } from './hand-submit';
 import type { Thumbs } from './inputs/touch';
 import type { TapWatch } from './inputs/tap';
+import { bayRoute, tabletBay } from './hand-bay-route';
 
 type Rest = { pointer: number; id: string; enabled: boolean };
 type Target = Pick<Composed['controls'][number], 'name' | 'id' | 'enabled'>;
@@ -440,6 +441,8 @@ export const tabletTouch: typeof terraceTouch = (core, event, page, frame, point
 };
 
 export const tablet: typeof terrace = (ordinary, draw, keyOf) => {
+  if (draw.core.store.textSizePct() === 150 && draw.core.layout().family === 'ipad')
+    return tabletBay(ordinary, draw, keyOf);
   const pick = tracery(ordinary, draw, keyOf);
   if (!pick) {
     // Do not reinterpret an unproved contact on a different set of targets.
@@ -472,6 +475,7 @@ export function tabletThumbs(thumbs: Pick<Thumbs, 'rides' | 'aims'>) {
 // The hit list can refresh between presentations. Its newest seal is not
 // necessarily what the finger saw. Only the live renderer advances this pair.
 export function tabletRoute(core: Core, read: () => LivePage) {
+  const bay = bayRoute(core, read);
   let shown: Presented | null = null;
   let prior: Presented | null = null;
   let sheet: Sheet | undefined;
@@ -481,6 +485,7 @@ export function tabletRoute(core: Core, read: () => LivePage) {
     if (shown) { shown = null; sequence = {}; }
   }
   function leave() {
+    bay.leave();
     visit = {};
     sheet = undefined;
     prior = null;
@@ -499,7 +504,7 @@ export function tabletRoute(core: Core, read: () => LivePage) {
       const now = read();
       return now.frame === frame && now.page === page && !now.stale && surface.visible();
     };
-    frame.submit(page, { visible: current, render: p => surface.render(p) });
+    if (!bay.present(frame, page, surface)) frame.submit(page, { visible: current, render: p => surface.render(p) });
     const submitted = latestRefill.get(core);
     const renewed = display && display === reads.get(core)?.key && painted.has(frame);
     if ((submitted?.frame === frame || renewed) && visit === turn) {
@@ -536,6 +541,8 @@ export function tabletRoute(core: Core, read: () => LivePage) {
     const screen = core.screen();
     if (screen.id !== HAND_STANDARD.id || screen.moment !== HAND_STANDARD.moment) return undefined;
     const before = read();
+    if (core.store.textSizePct() === 150 && core.layout().family === 'ipad')
+      return bay.down(event, point);
     const file = before.frame && fitted.get(before.frame);
     if (!file && !shown) {
       const picture = prior;
