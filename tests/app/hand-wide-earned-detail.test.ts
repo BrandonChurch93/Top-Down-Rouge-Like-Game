@@ -3197,3 +3197,80 @@ it('H1 upright 150 inset: all seven touch reads leave FIRST pending until a tap 
 it('H1 upright 150 unnamed inset: all seven touch reads leave FIRST pending until a tap closes', () => insetFirst(true, true), RIDES_LOOP_MS);
 it('H1 sideways 125 inset: all seven touch reads keep both lessons until a tap closes', () => insetFirst(false, false), RIDES_LOOP_MS);
 it('H1 sideways 125 unnamed inset: all seven touch reads keep both lessons until a tap closes', () => insetFirst(false, true), RIDES_LOOP_MS);
+
+it('H1 upright 150 inset: a held mutation keeps a measured word space between neighbouring facts before any pick', async () => {
+  await widths();
+  const f = 'upright_phone', forms = formsOf(), win = { ...windowOf('phoneUpright'), name: null };
+  expect(win.insets).toMatchObject({ top: 59, bottom: 34 });
+  await forms.hold(f, pct, true);
+  const c = createCore({ seed: SEED, window: win, forms: forms.state, handMoment: true });
+  c.setTextSize(pct);
+  const ride = target(composed(c), 'menu.title.ride');
+  expect(c.pressed(centre(ride))).toBe(true);
+  c.setRideDevice('touch');
+  c.act(ride.id);
+  advance(c, () => !!hand(c));
+  const app = insetGlass(c, () => forms.state(f, pct) === 'held' && !widthsOwed());
+  app.draw();
+  settled(c);
+  app.draw();
+  const faces = captureHandFaces(c.state()!), index = faces.findIndex(o => !!o.mount);
+  expect(index).toBeGreaterThanOrEqual(0);
+  const face = faces[index]!, mount = face.mount!, before = unchanged(c);
+  const point = app.down('card:' + index), delay = settingNumber('level_up_long_press_s');
+  c.handRested(delay);
+  const { page, laid } = app.draw(), layout = c.layout();
+  expect(c.ui().handDetail).toEqual({ card: index });
+  expect(unchanged(c)).toBe(before);
+  const reads = laid.elements.flatMap(e => {
+    if (e.hidden || e.pin || e.role !== 'read' || !e.box || !e.children?.length || e.part === 'plate.lesson') return [];
+    const [x, y, width, height] = e.box;
+    const area = padBlock1079(layout, { x, y, width, height });
+    return [page.items.filter(ink).filter(t => inside(t.rect, area))];
+  });
+  const say = (l: typeof face.effect) => clean(words(l.key, l.vars));
+  function checkRead(expected: string[]) {
+    const groups = reads.filter(group => expected.every(s => group.some(t => clean(t.text) === s)));
+    expect(groups, expected.join(' / ')).toHaveLength(1);
+    const fields = expected.map(s => {
+      const matches = groups[0]!.filter(t => clean(t.text) === s);
+      expect(matches, s).toHaveLength(1);
+      return matches[0]!;
+    });
+    // Measure the returned lines, not the full width of a centred column.
+    // A wrapped title and effect need not have the same line count or pitch.
+    const spans = fields.flatMap(t => {
+      const { rect, sizePx, weight } = t, rows = t.told ?? [t.text];
+      expect([clean(rows.join(' ')), !!t.clip, !!t.fade, !!t.ends, t.fit ?? 1, !!t.icon], t.text)
+        .toEqual([clean(t.text), false, false, false, 1, false]);
+      expect(inside(rect, layout.safe) && rows.length <= t.lines, t.text).toBe(true);
+      const measure = lineMeasure('small', weight, t.tracking)!, space = measure(' ', sizePx);
+      expect(space, t.text).toBeGreaterThan(0);
+      const pitch = sizePx * Math.max(1, t.lineHeight);
+      const y = rect.y + (rect.height - rows.length * pitch) * (t.valign === 'top' ? 0 : t.valign === 'bottom' ? 1 : .5);
+      return rows.map((text, j) => {
+        const width = measure(text, sizePx);
+        expect(Math.max(width, measure(text, sizePx, j + 1 < rows.length)), text).toBeLessThanOrEqual(rect.width + .001);
+        const x = rect.x + (rect.width - width) * (t.align === 'center' ? .5 : t.align === 'right' ? 1 : 0);
+        const base = rows.length === 1 && (t.ink || t.caps) ? inkRow(rect, capsOf(sizePx, weight)!, 0, 1)
+          : lineBase({ ...t, rect: { ...rect, y: y + j * pitch, height: pitch } }, 1);
+        const stems = stemRows(sizePx, weight);
+        if (base === null || !stems || !(width > 0)) throw Error('Unmeasured read: ' + text);
+        const baseline = base - (t.lift ?? 0);
+        return { t, text, space, x, end: x + width, top: baseline - stems,
+          bottom: tailRow(baseline, hangOf(text, sizePx, weight) ?? 0) + 1 };
+      });
+    }).sort((a, b) => a.x - b.x);
+    for (const [i, a] of spans.entries()) for (const b of spans.slice(i + 1)) {
+      if (a.t === b.t || a.bottom <= b.top || b.bottom <= a.top) continue;
+      expect.soft(b.x - a.end, a.text + ' / ' + b.text).toBeGreaterThanOrEqual(Math.max(a.space, b.space));
+    }
+  }
+  for (const o of faces) checkRead([clean(nameOf(o.card.item!)), say(o.effect), ...(o.mount ? [say(o.mount.gains)] : [])]);
+  checkRead([clean(nameOf(face.card.item!)), say(face.rankWord!), say(mount.stageWord), say(mount.name),
+    ...(face.element ? [say(face.element)] : []), ...face.body.slice(1).map(say), say(face.partner!), say(mount.benefit)]);
+  expect(app.up(point, delay)).toBeNull();
+  app.draw();
+  expect(c.ui().handDetail ?? null).toBeNull();
+  expect(unchanged(c)).toBe(before);
+}, RIDES_LOOP_MS);

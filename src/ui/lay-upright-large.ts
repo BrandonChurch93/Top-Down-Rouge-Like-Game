@@ -58,6 +58,13 @@ function width(e: E, style: string, size: number) {
   requireFit(measure && saidBy(e) && (!e.text_key || hasWords(e.text_key)), 'unmeasured ' + e.name);
   return Math.ceil(measure(saidBy(e), size));
 }
+// A box gutter isn't necessarily a word space at grown type. Use the
+// face itself, with the same fractional grid as the widths below.
+function wordGap(style: string, size: number) {
+  const measure = lineMeasure(style)!;
+  const advance = Math.max(measure(' ', size), measure('A A', size) - measure('AA', size));
+  return Math.max(clear, Math.ceil(advance * 16) / 16);
+}
 
 // Neither the compositor nor a browser is allowed to shrink a line.
 // Ask both wrappers, including the pair before a hanging space.
@@ -250,9 +257,24 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
   plate.box![1] = foot(pill) + clear;
   plate.box![3] = Math.max(plate.box![3], note.box![3] + 2 * (air + clear + inputs.foot.clear_pt));
   for (const child of plate.children!) child.box![1] = (plate.box![3] - child.box![3]) / 2;
-  const room = safe.width - 2 * inset;
+  // No sheet frame surrounds the inspection. Keep the normal wrap for
+  // prose; contiguous labels can borrow the plain side gutters up to
+  // one edge stroke plus its ink clearance on each side.
+  const prose = safe.width - 2 * inset, stroke = inputs.foot.clear_pt;
+  const edgePad = Math.max(clear, 2 * stroke), lineRoom = safe.width - 2 * edgePad;
   // Keep fractional advances here: rounding every cell to a whole point
   // can add a spurious line to the contiguous heading.
+  function readLine(group: E[], n: number) {
+    const style = anchored ? (n ? 'ink_text' : 'ink_name') : n ? 'small' : 'small_gold';
+    const measure = lineMeasure(style)!;
+    // Nonbreaking source spaces and the breaker's spaces can kern differently.
+    const spans = group.map(e => {
+      const s = saidBy(e);
+      return Math.ceil(Math.max(measure(s, small), measure(norm(s), small)) * 16) / 16;
+    });
+    const gap = wordGap(style, small), joins = group.length - 1;
+    return { style, measure, spans, gap, width: spans.reduce((a, b) => a + b) + joins * gap };
+  }
   function inspector(groups: E[][]) {
     const children: E[] = [];
     // The reference read is part of the comparison parchment, not a
@@ -260,35 +282,36 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
     const edge = anchored ? 0 : inset;
     let y = edge;
     for (const [n, group] of groups.entries()) {
-      const style = anchored ? (n ? 'ink_text' : 'ink_name') : n ? 'small' : 'small_gold';
-      // A growing one-line label still passes through the breaker. Its
-      // drawn spaces can kern differently from the nonbreaking spaces
-      // in the source. Reserve both runs before centring the entire row.
-      const measure = lineMeasure(style)!;
-      const spans = group.map(e => {
-        const s = saidBy(e);
-        return Math.ceil(Math.max(measure(s, small), measure(norm(s), small)) * 16) / 16;
-      });
+      const { style, measure, spans, gap, width } = readLine(group, n);
       const full = group.length === 1;
-      let x = full ? inset : (safe.width - spans.reduce((a, b) => a + b) - clear * (group.length - 1)) / 2;
-      requireFit(x >= inset, 'inspector width');
+      let x = full ? inset : (safe.width - width) / 2;
+      requireFit(x >= edgePad, 'inspector width ' + group[0].name + ' ' + width + '/' + lineRoom);
       let lines = 1;
       for (const [i, entry] of group.entries()) {
-        if (full && spans[i] > room) lines = 2;
-        const w = full ? room : spans[i];
+        if (full && spans[i] > prose) lines = 2;
+        const w = full ? prose : spans[i];
         const label = cell(entry, style, fresh, [x, y, w, small * lines], lines);
         const s = saidBy(label), drawn = linesTold(label, file, s) ?? [s];
         requireFit(drawn.length <= lines && norm(drawn.join(' ')) === norm(s)
           && drawn.every((line, j) => Math.max(measure(line, small),
             measure(line, small, j + 1 < drawn.length)) <= w), 'grown inspection width');
         children.push(label);
-        x += w + clear;
+        x += w + gap;
       }
       y += small * lines + clear;
     }
     return { children, height: y - clear + edge };
   }
-  const reads = faces.map(o => inspector(detail(o)));
+  const reads = faces.map(o => {
+    const groups = detail(o);
+    // On a long mutation heading, keep stage + name intact. The rank
+    // can lead the existing element / evolution row at the same size.
+    if (o.mount && readLine(groups[0], 0).width > lineRoom) {
+      const [owner, rank, ...stage] = groups[0];
+      return inspector([[owner, ...stage], [rank, ...groups[1]], groups[2]]);
+    }
+    return inspector(groups);
+  });
   const help = inputs.tools.order.map((id, i) => {
     const groups = [[key('run.card.help_' + id)]];
     if (id === 'reroll' && tools[i].off) groups.push([key(REASON.used(id)!)]);
@@ -400,10 +423,15 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
   // The full descriptions and mount gains stay readable even on a
   // long press. Only empty leading between complete entries yields to
   // the inspector. Measure the worst read before admitting any page.
+  // Fund the larger of the two faces' word spaces equally from the
+  // margins. The effect retains exactly its original wrapping width.
+  const ownerGap = Math.max(2 * clear, wordGap('ink_name', small), wordGap('ink_text', text));
+  const margin = inset - (ownerGap - 2 * clear) / 2, room = safe.width - 2 * margin;
+  requireFit(margin >= edgePad, 'owner gutter');
   const entries = faces.map((o): E => {
     const owner = named(o.card.item!), effect = word(o.effect), children: E[] = [];
     const a = Math.max(...saidBy(owner).split(' ').map(s => Math.ceil(lineMeasure('ink_name')!(s, small))));
-    const span = a + 2 * clear;
+    const span = a + ownerGap;
     const lines = needOf({ ...effect, style: 'ink_text', size: text, scales: false,
       box: [0, 0, room - span, 0] }, file)?.lines;
     requireFit(lines && lines <= q.lines, 'description lines');
@@ -413,7 +441,7 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
       cell(effect, 'ink_text', stat, [span, 0, room - span, h], lines));
     if (o.mount) children.push(cell(word(o.mount.gains), 'ink_text', fresh, [0, h + clear, room, small]));
     const size = h + (o.mount ? clear + small : 0);
-    return { name: 'entry ' + o.card.item, role: 'read', box: [safe.x + inset, 0, room, size], children };
+    return { name: 'entry ' + o.card.item, role: 'read', box: [safe.x + margin, 0, room, size], children };
   });
   const rail: E = { name: 'reading rail', part: 'floor.parchment', box: [safe.x, bottom, safe.width, counts - bottom] };
   const elements = [...head, rail, ...cards, ...tools];
@@ -445,15 +473,16 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
   // takes the whole next line. Measure the join once for ALL contacts.
   let join: { after: E; next: E; axis: number } | null = null;
   if (anchored && worst > free) {
-    for (const [i, face] of faces.entries()) {
-      if (!face.mount || join) continue;
-      const gain = word(face.mount.gains), leftWidth = width(gain, 'ink_text', small) + clear;
-      for (const [j, other] of faces.entries()) {
-        if (other.mount) continue;
+    // Prefer an intact deal-order rail; only consider a non-neighbour
+    // if no adjacent pair can carry the worst read.
+    const pairs = faces.flatMap((face, i) => faces.map((other, j) => ({ face, i, other, j })));
+    for (const adjacent of [true, false]) {
+      for (const { face, i, other, j } of pairs) {
+        if (!face.mount || other.mount || (j === i + 1) !== adjacent) continue;
+        const gain = word(face.mount.gains), leftWidth = width(gain, 'ink_text', small) + clear;
         const owner = named(other.card.item!), effect = word(other.effect);
         const start = room - width(owner, 'ink_name', small) - clear;
         if (start - leftWidth < 2 * inset + clear || width(effect, 'ink_text', text) > room) continue;
-        const stroke = inputs.foot.clear_pt;
         const after = entries[i], next = entries[j], tall = small + clear + stroke + text;
         if (free + next.box![3] + clear + small - tall - stroke < worst) continue;
         after.box![3] += stroke;
@@ -467,30 +496,47 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
         entries.splice(entries.indexOf(after) + 1, 0, next);
         break;
       }
+      if (join) break;
     }
   }
   requireFit(gap >= guard && worst <= free, 'continuation deficit');
   const space = (free - cost(selected)) / (entries.length + 1);
   let y = (above ? top : bottom + halo) + space;
-  for (const entry of entries) {
+  function boundary(at: number, air: number) {
+    if (anchored && air >= 3 * stroke) elements.push({
+      name: 'rule between ' + at, fill: p.shade_fill,
+      box: [safe.x + margin, at - (air + stroke) / 2, room, stroke],
+    });
+  }
+  for (const [i, entry] of entries.entries()) {
     entry.box![1] = y;
+    if (i && entry !== join?.next) boundary(y, clear + space);
+    // Split the two-column entries in their existing gutter. The owner
+    // is a label, not the first two words of the adjacent sentence.
+    if (anchored && entry !== join?.next) {
+      const owner = rect(entry.children![0]), effect = rect(entry.children![1]);
+      const gutter = effect.x - right(owner);
+      if (gutter >= 3 * stroke) elements.push({ name: 'rule after ' + entry.name, fill: p.shade_fill,
+        box: [entry.box![0] + right(owner) + (gutter - stroke) / 2, y + owner.y, stroke, owner.height] });
+    }
     y += entry.box![3] + (entry === join?.after ? -small : clear + space);
     elements.push(entry);
   }
   if (join) {
-    const [x, at] = join.next.box!, cut = join.axis, stroke = inputs.foot.clear_pt;
+    const [x, at] = join.next.box!, cut = join.axis;
     const over = at - clear / 2, under = at + small + clear / 2;
     elements.push(
-      { name: 'legend divider', fill: p.shade_fill, box: [x + cut - stroke / 2, over, stroke, under - over] },
+      { name: 'legend divider', fill: p.shade_fill, box: [x + cut - clear / 2, over - stroke, clear, under - over + 2 * stroke] },
       { name: 'rule above heading', fill: p.shade_fill, box: [x + cut, over - stroke, room - cut, stroke] },
       { name: 'rule below gain', fill: p.shade_fill, box: [x, under, cut, stroke] });
   }
   if (selected) {
     const start = foot(rail) - tail - cost(selected) + clear;
+    boundary(start, start - foot(entries[entries.length - 1]));
     // Bracket the open read in the existing side gutters. No separate
     // dark plate, and no overpainting the lettering or adjacent entries.
-    if (anchored) for (const x of [safe.x + clear, safe.x + safe.width - 2 * clear])
-      elements.push({ name: 'read marker ' + x, fill: p.shade_fill, box: [x, start, clear, selected.height] });
+    if (anchored) for (const x of [safe.x, safe.x + safe.width - stroke])
+      elements.push({ name: 'read marker ' + x, fill: p.shade_fill, box: [x, start, stroke, selected.height] });
     elements.push({ name: 'inspection', role: 'read', ...(anchored ? {} : { fill: p.shade_fill }),
       box: [safe.x, start, safe.width, selected.height], children: selected.children });
   }
@@ -550,6 +596,7 @@ function preflight(file: LayoutFile, draw: TransitDraw, redraw: boolean) {
       || right(r) + clear * k <= s.x || right(s) + clear * k <= r.x), 'crowded read');
     wordsOnRail.push(r);
   }
+  let preceding: Rect | undefined;
   for (const e of sheet?.children ?? []) {
     const [x, y, width, height] = sheet!.box!;
     const r = blockRect(layout, { x, y, width, height });
@@ -557,6 +604,11 @@ function preflight(file: LayoutFile, draw: TransitDraw, redraw: boolean) {
     requireFit(found.length === 1 && !found[0].clip && (found[0].fit ?? 1) === 1
       && found[0].sizePx === k * sizeAt(e, file)
       && found[0].lines === e.lines && norm((found[0].told ?? [found[0].text]).join(' ')) === norm(saidBy(e)), 'held ink ' + e.name);
+    const placed = found[0].rect;
+    if (preceding && preceding.y === placed.y) {
+      requireFit(right(preceding) + wordGap(e.style!, sizeAt(e, file)) * k <= placed.x, 'held word space');
+    }
+    preceding = placed;
     if (anchored) {
       requireFit(!found[0].ends && !found[0].fade, 'short read');
       separate(found[0].rect);
