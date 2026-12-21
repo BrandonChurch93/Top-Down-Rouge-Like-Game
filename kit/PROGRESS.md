@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 21, 2026, status 522. Phase 2 on Astra. MEASURED in the private 875 build: pressing 1 after touch keeps the three Level Up cards in one row, one New badge on each, and keeps the experience bar and equipment in view. The Lance is awarded once. Both browser checks stopped on cache metadata after play. No public change. STATED about 36 percent; Jan 13, 2027 tentative. No decision needed.
+
 - Dec 21, 2026, status 521. Phase 2 on Astra. MEASURED: in the Level Up trial the lit border follows the card being read. Banish help leaves all three unlit. Pressing 1 exposed another fault: a return to stacked cards with two New labels per choice. Play copy unchanged. STATED about 36 percent, Jan 13, 2027 tentative. No decision needed.
 
 - Dec 21, 2026, status 520. 3:33 AM MT checkpoint on Astra. Phase 2 in progress, play review 1 delivered. MEASURED: the private Level Up test at 125 percent showed both tips once and seven holds spent no charges. A gold border still marked Censer while reading Longbow. Testing a fix; no public change. STATED about 36 percent; Jan 13, 2027 tentative. No decision needed.
@@ -1692,9 +1694,16 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 746 - Banish With No Card Highlighted - 852x393.jpg. 128191 B SHA256 2309d83a363cbab97175302f1669ec5fbb89c8a08da3dd656dee91bce2143a12.
 - Dusk Knight - Screenshot 747 - Two New Labels After Pressing 1 - 852x393.jpg. 149141 B SHA256 73015738f96126e1c592c4437d3d246cbf2107dbd34f7a7d4b94b261443da717.
 
-Next screenshot number: 748.
+- Dusk Knight - Screenshot 748 - Landscape Choices Before the Key - 852x393.jpg. 132587 B SHA256 294a28a8c2639a0f188db37281c2535e64025cac3595e8d7cb532d0ff4758760.
+- Dusk Knight - Screenshot 749 - First Choices Before Pressing 1 - 852x393.jpg. 140152 B SHA256 00755c74c5233ac04a193e9eaf5c0b0480edc1a423d992a032f180272c63768c.
+- Dusk Knight - Screenshot 750 - First Frame After Pressing 1 - 852x393.jpg. 153872 B SHA256 ea6c902e53de22c9f979d15294ebb8bcac949834ab92e93b87ac369adae79a29.
+- Dusk Knight - Screenshot 751 - Lance Choice in Motion - 852x393.jpg. 124077 B SHA256 b2e6a470aa75fb56a5a1a9dba513aa26fdaf25f81abf99539f91db156e4a17fe.
+
+Next screenshot number: 752.
 
 ## Clock
+
+Dec 21, 2026, status 522. MEASURED: previous status 4:28:21 AM MT. Phase 2 build 306.33 h at 5:34 AM MT. Game quality 0 h used, 18 left; film 0 and 18. Score and lowest unit UNKNOWN. No film renders or ElevenLabs calls.
 
 Dec 21, 2026, status 521. MEASURED: prior status Dec 21 at 3:44:34 AM MT. Phase 2 build 305.53 h at 4:15 AM MT. Game quality 0 h used and 18 h left; film 0 and 18. Score and lowest unit UNKNOWN. No film renders or ElevenLabs calls.
 
@@ -2196,6 +2205,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 21, 2026, status 522. Keep the fitted row when switching from touch to a number key on the first sideways hand at Text 100. An ignored pen tap must not change the next key. Keep the ordinary route for other states. Preserve the outer margins and the space for mount effects. No new reference, override or open Planner pick.
 
 - Dec 21, 2026, status 521. Keep this batch on the trial. Preserve one selection on the number key but keep the cards in one row. Keep outside margins equal when making room for larger text. No new visual reference, override or open Planner pick.
 
@@ -3345,6 +3356,9 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 21, 2026, status 522. Do not count the assisted software runs as clean release or real phone proof. Keep both refusals. Check cache behavior separately from process shutdown on a fresh test. Prove lesson spacing for keyboard on computer at 125 and iPad at 150 without moving Pause off the gold and kills line. O2673 lesson spacing, O1569 Lance in place of Greatsword at Loadout, release checks and hardware timing open. GPU benefit here UNKNOWN.
+The earlier first-hand test included a bad Pause expectation. The corrected check respects that row. The first lesson still has only 21.5 vs 60.5 layout units on computer and 18 vs 43.5 on iPad. Keep both original failures and the marked cases. No softened requirement.
 
 Dec 21, 2026, status 521. Reproduce the keyboard transition with an earned choice before changing the code. First key switches to mixed input. The old layout then draws both a New badge and a New rank on each card. Keep all three choices, their effects and mount gains, the XP bar and all 12 slots. Test the controls shown for remapped keys. Preserve one pick and no extra lesson credit.
 On computer and iPad check the intended centering of Pause on the gold and kills row separately from the lesson spacing failures. O2673, O1569 Lance instead of Greatsword at Loadout, release checks and real phone speed remain open. GPU benefit UNKNOWN.
@@ -5433,6 +5447,11 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 21, 2026, status 522. MEASURED: the regression after two pen taps before repaint reported 220 layout differences across four states, including missing gear and six New strings. The correction passed all 3 focused tests. Separately, 13 startup checks and 161 files with 220 suites, 1439 ordinary passes plus 15 known O2673 expected failures (4/9/2). No new marks. Native seal 2f5fafb10a85fde046095a41d3de08ecb58fe78a412504b87701bcd27c2c7232.
+MEASURED: plan values and TypeScript --noEmit --singleThreaded passed. Two software browsers, 852 by 393 at Text 100. Each used a touch on RIDE, assisted field time to a first hand, simulated 1 directly, after two pen taps before repaint, then after a repaint in separate rides. One replay pick each at 580/576/587 and 574/575/594. No charge spent. First card lesson recorded only after close.
+A and B paired 6/0/0 and 0/0/6 automatic pauses to Resume before the deal. 170 of 244 and 201 of 272 software frames over half a second. Only B supplied post-key canvas pictures. The first choice frame in each of the six traces had three New strings and all choice frames kept the bar and 12 slots. Diagnostic seal d90f27ed8bf58c5808c6d842cee0cf0295fc56a8f71cd3cabf49daae91fc7f83.
+Both native programs exited 0 but both enclosing checks failed. A lacked the expected font cache tag; the sealed list differed only by that name, with no terminal paired sample after the assertion. B did not descend into a 0755 font cache or two unlisted runtime directories. No inference about their contents. No release pass.
+
 Dec 21, 2026, status 521. MEASURED: 830 landscape phone window 852 by 393 Text 125, software browser, 56/56. Seven long reads spent no charge. 196/231 frames over half a second; not a physical phone test. Both border failures on 819 now pass, six focused checks green.
 MEASURED: four native test batches, 161 files, 220 suites, 1439 ordinary passes plus 15 known O2673 failures (4/9/2), not fixes. Separately 13 startup checks, plan values and TypeScript noEmit singleThreaded passed. Receipt seal 5dbe38577871265d96c8089ea26d74856ef8ca617ec69c6b35e4c8c783a30167.
 MEASURED: simulated 1 directly, after pen taps between frames and after a pen repaint, chose the Lance once at ticks 573, 592, 597 respectively. All three recorded 3 New strings then 6. Separate diagnostic screenshot 747 confirms six drawn in the direct case. The later pen run stalled before a deal and that job exited 1; no pen picture pass.
@@ -6232,6 +6251,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 21, 2026, status 522. MEASURED 5:35 AM MT: two active Astra helpers checking the computer and iPad first choice. Under ten as the compiler and browser work had returned and both next edits need the specific failing tests. Notes helper ready. No model or effort change.
+
 Dec 21, 2026, status 521. MEASURED 4:15 AM MT four active Astra helpers: trial assembly, key regression design, input trace and layout trace. Under ten because the remaining work depends on those results and storage permits small reports only. No model or effort change. Earlier picture guard flagged an unexpected settings cache; retained diagnostic only, no browser rerun.
 
 Dec 21, 2026, status 520. At 3:33 AM MT six active Astra helpers: suite, compiler, focused border checks, startup and two separate page builds for pen and landscape lessons. Below ten because only these tests are independent before a joint decision and the lead workspace has space for small reports only. No model or effort changes.
@@ -6627,6 +6648,8 @@ none
 none
 
 ## Push log
+
+- Dec 21, 2026, status 522. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e, trial/level-up-830 5d7f226e961ba01d11a4fc15ac48f65f7a1688a1, prior notes 4de27731ef8cbaf755b258d18bab7586bf7ea081. Private candidate 875 differs from 830 in four source files and one test. No change to aim, combat rules or saves. Not on main. Play copy remains Dec 20 1:43 AM main hosted at 2:18 AM MT.
 
 - Dec 21, 2026, status 521. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e, trial/level-up-830 5d7f226e961ba01d11a4fc15ac48f65f7a1688a1 after 786 3003e591e0e0f81154e3e8876346fdb211135528, prior notes 66c276a6dad0eeabff65a22cfb29348c6e661354. Six source and two test paths, no simulation or save format change. Play copy still Dec 20 1:43 AM main hosted at 2:18 AM MT.
 - 4:16 AM MT trial push stopped on an excluded old main blob. No new branch then. Helper verified all 15 outgoing objects, fetched and merged main again, ordinary nonforce push with --no-thin succeeded. At 4:18 AM MT lead fetched 830, checked exact parent, commit, trees and all 195 code and test paths in scope. Main unchanged.
@@ -7073,6 +7096,11 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 21, 2026, status 522. LOOKED AT and shared 748 to 751. Private landscape Level Up stills, reduced to 852 by 393. Not a continuous recording and not the published copy.
+- 748 and 749: two pre-key views, each with a prompt to choose a weapon or relic and three cards. The earlier run supplying 749 stalled before its next deal. Neither is proof of a key press.
+- 750: first canvas frame after 1, not a device capture. From left: Knights Lance, Blight Curse and Trolls Heart. One New each. 1/2/3 and R/H/B/S labels visible. No tools lesson in this moment.
+- 751: eighth canvas frame after 1 in the same direct test. The moving Lance passes across the Weapon label while the selected card remains. One award in the log, not two. Duration on hardware UNKNOWN.
 
 - Dec 21, 2026, status 521. LOOKED AT and shared 744 to 747. Trial 830 phone held sideways, whole frames at one third of canvas size. Not pictures of the public game.
 - 744: Longbow lit, not Censer. The attack, Frost Breath and its effect can be read together.
