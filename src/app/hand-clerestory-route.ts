@@ -38,7 +38,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
   let previous: TransitPage | null = null, opening: Composed | null = null;
   let second: ReturnType<typeof spentTranseptEntrance> = null;
   let ordinary = false;
-  let visible: (() => boolean) | null = null;
+  let visible: { current: () => boolean; key: string; source: LayoutFile; inkOnly?: true } | null = null;
   let grant: { allow: TabletLift; pointer: number; id: string; retired?: boolean } | null = null;
   function transeptDeal() {
     const h = core.state()?.run.overlay;
@@ -54,9 +54,10 @@ export function clerestoryRoute(core: Core, read: () => Live) {
   function matches(now: Live) {
     return !!previous && now.page === previous.page && now.frame === previous.frame;
   }
-  function live() {
+  function live() { return !visible?.inkOnly && displayed(); }
+  function displayed() {
     const s = read();
-    return !s.stale && single(s) && matches(s) && !!visible?.();
+    return !s.stale && single(s) && matches(s) && !!visible?.current();
   }
   // Called on the actual landing, before handRest. No reconstructions from
   // detail. A later release must still see that deal and the same hit map.
@@ -90,6 +91,48 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     };
     grant = { allow, pointer, id: hit.id };
     return allow;
+  }
+  // Require a new visible submission. No rebind, permit or saved hit.
+  function retireCardPaint(event: Parameters<typeof down>[0] & Partial<Pick<PointerEvent, 'type' | 'button' | 'buttons'>>,
+    point: Parameters<typeof down>[1], repeat = false): boolean {
+    if (event.pointerType !== 'pen' || event.type !== 'pointerdown' || event.isPrimary !== true
+        || event.button !== 0 || event.buttons !== 1 || !Number.isSafeInteger(event.pointerId)
+        || event.pointerId <= 0 || ordinary || grant || !previous || !visible
+        || repeat !== !!visible.inkOnly || !transeptDeal() || core.store.textSizePct() !== 100) return false;
+    const s = read(), lay = core.layout(), hand = core.state()?.run.overlay, ui = core.ui();
+    if (layout !== lay || hand !== owner || hand?.kind !== 'hand' || hand.handNo !== 1
+        || !((core.state()?.run.gateTick ?? -1) >= hand.inputFrom)
+        || ui.handMoment?.name !== 'rest' || ui.handDetail || ui.handFocus || ui.handMode !== 'pick'
+        || s.fingerLast !== true || s.mixed !== false || s.lastDevice !== 'pointer'
+        || !s.onHand || !s.page || !s.frame || !fitted.has(s.page) || !matches(s) || s.rest
+        || s.taps.other(event.pointerId) || s.taps.waits(event.pointerId) || !displayed()
+        || typeof s.key !== 'string' || !s.key.length || s.key !== visible.key
+        || !previous.owns?.(previous, core, visible.source, lay.widthPx)
+        || !(point.x >= 0 && point.y >= 0 && point.x < lay.widthPx && point.y < lay.heightPx)) return false;
+    // This check neither dispatches a hit nor saves one for the lift.
+    // Count even disabled/obscured controls when ruling out ambiguity.
+    const inside = (b: Hit['hit']) => point.x >= b.x && point.y >= b.y
+      && point.x < b.x + b.width && point.y < b.y + b.height;
+    const hits = s.page.controls.filter(t => inside(t.hit) || inside(t.drawn));
+    const row = hits[0];
+    if (hits.length !== 1 || !row || !row.enabled || row.unseen || !inside(row.hit)
+        || JSON.stringify(row.hit) !== JSON.stringify(row.drawn)
+        || s.page.controls.filter(t => t.id === row.id).length !== 1
+        || !hand.cards.some((card, i) => card.item && row.id === 'card:' + i && row.name === 'card ' + card.item))
+      return false;
+    // Idempotent until submission. A touch cannot use this proof.
+    visible.inkOnly = true;
+    return true;
+  }
+  // A rejected pen on this fitted deal is not a request for ordinary
+  // geometry. Only a fresh submission can restore visibility.
+  function discardPenPaint() {
+    const s = read();
+    if (!transeptDeal() || core.store.textSizePct() !== 100 || ordinary
+        || core.state()?.run.overlay !== owner || core.layout() !== layout
+        || !s.onHand || s.stale || s.rest || !single(s) || !matches(s)) return false;
+    visible = null; grant = null;
+    return true;
   }
   function plan(r: Request): Offer | null {
     const s = read(), lay = core.layout(), hand = r.state?.run.overlay;
@@ -130,9 +173,13 @@ export function clerestoryRoute(core: Core, read: () => Live) {
       previous = null; visible = null; grant = null;
       return null;
     }
-    // Require our own entrance for either sideways deal, never a cold interactive bind.
+    // A saved H1 starts at rest. Its first renewed boundary can lack an
+    // entrance picture. Admit only a clean first bind, never an old hand page.
+    const recovered = first && landscape && pct === 125 && settled && !previous && !opening
+      && !s.onHand && !s.frame && !s.stale && !held && !grant && !s.taps.other(Number.NaN)
+      && r.facts === core.ui() && core.restoredFirstGate?.() === true;
     if (!settled || !r.ready || !single(s) || ordinary || (previous && !matches(s))
-        || ((first || large || landscape) && !previous && (!opening || !s.onHand || s.page !== opening || s.stale))
+        || ((first || large || landscape) && !previous && !recovered && (!opening || !s.onHand || s.page !== opening || s.stale))
         || (s.rest && (!grant || s.rest.allow !== grant.allow || s.rest.pointer !== grant.pointer
           || s.rest.id !== grant.id))) return fallback();
     // game clears rest just before releaseHand's live hit refresh. Keep
@@ -183,7 +230,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
             },
           });
           if (confirmed && current() && grant === entering) {
-            visible = current;
+            visible = { current, key, source };
             accepted = true;
           }
         } finally {
@@ -211,5 +258,5 @@ export function clerestoryRoute(core: Core, read: () => Live) {
         && core.screen().id === HAND_STANDARD.id
         && !fitted.has(page)) opening = page;
   }
-  return { plan, installed, down, transeptDeal, largeDeal };
+  return { plan, installed, down, transeptDeal, largeDeal, retireCardPaint, discardPenPaint };
 }

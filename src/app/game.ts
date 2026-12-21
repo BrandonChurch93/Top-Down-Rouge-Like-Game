@@ -2580,6 +2580,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // no word): it is held as any other, as the keys' half has it (src/app/inputs/keyboard.ts: "a hand that rests
     // on Ctrl or Alt does not stop the mount"), and its default is left to the browser. To undo: `browsers` out
     // of the line of `keys.press`.
+    handInput.forgetPen();
     margin.keyDown(e.code);
     const browsers = withBrowsersKey(e);
     if (e.repeat) { if (!browsers) e.preventDefault(); return; }
@@ -2646,8 +2647,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const overlay = core.state()?.run.overlay ?? null;
     return overlay !== null && overlay.kind === 'hand' && overlay.banishAsk !== null;
   };
-  const outside = caught((e: PointerEvent): void => { if (e.target !== canvas) margin.down(e, null); });
+  const outside = caught((e: PointerEvent): void => { if (e.target !== canvas) { handInput.forgetPen(); margin.down(e, null); } });
   const onPointerDown = caught((e: PointerEvent): void => {
+    // An overlapping or incomplete contact cannot extend inert ink.
+    if (e.pointerType !== 'pen' || !margin.noOtherPointer()) handInput.forgetPen();
     const observed = margin.down(e, toCanvas(e));
     turnSeen();
     soundDoor.tap();
@@ -2656,7 +2659,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // tell it beside `fingerLast`. A touch is whatever the browser does not call a mouse (a pen with it).
     if (e.pointerType !== 'mouse') touchLanded = true;
     // A finger says where it landed: a landing in the stick's zone is dropped for a short time after a Pause the player did not ask for has opened (src/app/deaf-moment.ts, O1365).
-    if (!core.pressed(e.pointerType === 'mouse' ? undefined : toCanvas(e))) { margin.interrupt(); return; }
+    if (!core.pressed(e.pointerType === 'mouse' ? undefined : toCanvas(e))) { handInput.forgetPen(); margin.interrupt(); return; }
     // A FINGER'S PRESS IS NO PRESS OF THE MOUSE (row O4513; game-plan/SCREENS-run.md l.889: "a mouse press turns
     // it back"). The device turns to the pointer at any press, and a mouse left pointing, or held down, behind
     // the keys or a controller steered from a finger's landing with nothing done by it. Where a finger turns
@@ -2664,7 +2667,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // it is pressed itself. A finger that lands while the mouse is the device takes nothing from it.
     const p = toCanvas(e);
     const gate = driven ? undefined : tabletInput.down(e, p);
-    if (gate === null) { e.preventDefault(); return; }
+    if (gate === null) { handInput.forgetPen(); e.preventDefault(); return; }
     const phoneGate = phoneDown(e, p);
     if (phoneGate === null) { e.preventDefault(); return; }
     const priorFinger = lastDevice === 'pointer' && fingerLast;
@@ -2951,6 +2954,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     e.preventDefault();
   });
   const onPointerUp = caught((e: PointerEvent): void => {
+    if (e.type !== 'pointerup' || e.pointerType !== 'pen' || e.isPrimary !== true || e.button !== 0
+        || e.buttons !== 0 || !Number.isSafeInteger(e.pointerId) || e.pointerId <= 0
+        || !margin.noOtherPointer(e.pointerId)) handInput.forgetPen();
     const retired = margin.up(e, e.type === 'pointerup');
     turnSeen();
     if (e.pointerType === 'mouse' && (e.type === 'pointercancel' || e.button === MOUSE_LEFT)) mouse.held = false;

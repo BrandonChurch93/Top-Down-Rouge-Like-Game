@@ -215,6 +215,8 @@ export interface Fading { share: number; screen: ScreenNow; state: State; ui: Ru
 export interface Core {
   /** Pair a live, bound hand with its picture; drawing it never advances the rules. */
   handSubmittedPair(): boolean;
+  /** First renewed input boundary of the exact saved hand, not a submission or a permit. */
+  restoredFirstGate?(): boolean;
   prepareHand(source: LayoutFile, laid: LayoutFile): ReturnType<typeof prepareHand>;
   readonly data: SimData;
   readonly store: Store;
@@ -1131,6 +1133,8 @@ export function createCore(options: CoreOptions): Core {
   /** Only submitted words, accumulated until their hand closes. */
   let handLessons: HandLessons | null = null;
   let handWindow = {};
+  type ResumeBatch = { finished: boolean };
+  let savedFirst: { hand: object; epoch: object; gate: number | null; zeroBatch?: ResumeBatch } | null = null;
   /**
    * The first hand's lesson due on the hand that stood after the rules' last step, by the hand's number and its
    * deal (`handLessonStep`); and the one due on the hand as it stood before that hand or that deal came (a
@@ -1492,6 +1496,9 @@ export function createCore(options: CoreOptions): Core {
     ui.handChain = null;
     sim = taken ?? createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
     takenUp = taken !== undefined;
+    const restored = taken?.state.run.overlay;
+    savedFirst = restored?.kind === 'hand' && restored.handNo === 1 && restored.op === 1
+      ? { hand: restored, epoch: handWindow, gate: null } : null;
     parting = null;
     ours = false;
     last = { start: structuredClone(start), capRow };
@@ -3189,14 +3196,18 @@ export function createCore(options: CoreOptions): Core {
   }
 
   function step(): boolean {
-    const took = stepRules();
+    if (savedFirst?.zeroBatch) savedFirst = null;
+    return stepInBatch(null);
+  }
+  function stepInBatch(batch: ResumeBatch | null): boolean {
+    const took = stepRules(batch);
     // The finger's rest on the open hand is counted on every step of the page, whatever the rules took, and
     // after the moment's own count, so it ends on the very step the hand stops taking presses.
     restStep();
     watch.look();
     return took;
   }
-  function stepRules(): boolean {
+  function stepRules(batch: ResumeBatch | null): boolean {
     // The loop threw in a ride: the rules take no more steps on this page.
     if (halted) return false;
     if (sim === null) return false;
@@ -3316,6 +3327,23 @@ export function createCore(options: CoreOptions): Core {
     // it while the run is not over; a ride played back is handed its own, which are not this page's.
     const takes = state.run.end === null;
     const report = sim.step(sent);
+    // Observe the rules' first Resume only. Neither predict nor change inputFrom.
+    if (savedFirst) {
+      const h = state.run.overlay;
+      if (h?.kind !== 'hand' || h !== savedFirst.hand || h.op !== 1 || savedFirst.epoch !== handWindow
+          || (savedFirst.gate !== null && (state.run.pause !== null || h.inputFrom !== savedFirst.gate
+            || (savedFirst.zeroBatch ? savedFirst.zeroBatch !== batch : state.run.gateTick > savedFirst.gate)))) savedFirst = null;
+      else if (stood && state.run.pause === null) {
+        if (savedFirst.gate !== null || !sent.some(i => i.type === 'resume')) savedFirst = null;
+        else if (state.run.gateTick < h.inputFrom) savedFirst.gate = h.inputFrom;
+        // With no delay, Resume itself steps over the boundary. Only its
+        // own frame can offer the first picture; no extra ticks of grace.
+        else if (batch && h.inputFrom === tick && state.run.gateTick === tick + 1) {
+          savedFirst.gate = h.inputFrom;
+          savedFirst.zeroBatch = batch;
+        } else savedFirst = null;
+      }
+    }
     if (playback) faceLaid = undefined;
     else if (takes) for (const body of sent) if (body.type === 'face') faceLaid = body.side === undefined ? undefined : body.x === undefined || body.y === undefined ? { side: body.side } : { side: body.side, x: body.x, y: body.y };
     // The deaf moment begins where this step opened a Pause the page laid, and is gone with its Pause (src/app/deaf-moment.ts).
@@ -4006,6 +4034,14 @@ export function createCore(options: CoreOptions): Core {
   }
 
   const core: Core = {
+    restoredFirstGate() {
+      const state = sim?.state, h = state?.run.overlay;
+      return !!savedFirst && !!state && takenUp && ours && !playback && !gone && relay === null
+        && savedFirst.epoch === handWindow && h?.kind === 'hand' && h === savedFirst.hand
+        && h.handNo === 1 && h.op === 1 && savedFirst.gate === h.inputFrom
+        && (savedFirst.zeroBatch ? savedFirst.zeroBatch.finished : state.run.gateTick === h.inputFrom)
+        && restable(state) && !resting && !tapped;
+    },
     handSubmittedPair() {
       const h = sim?.state.run.overlay;
       return h?.kind === 'hand' && handLessons?.handNo === h.handNo
@@ -4297,6 +4333,7 @@ export function createCore(options: CoreOptions): Core {
     },
     step,
     frame(frameS) {
+      if (savedFirst?.zeroBatch) savedFirst = null;
       if (sim === null || halted) return 0;
       // A lost drawing context: nothing steps by the clock until a press after it is back, and nothing is carried over.
       if (waits) { carry = 0; stoodUnder = false; return 0; }
@@ -4342,7 +4379,9 @@ export function createCore(options: CoreOptions): Core {
       const told = f.stalled && !spared && focusLost();
       // A stalled frame runs no tick; its Pause is taken by one step so that the screen shows it.
       const ticks = f.stalled ? 1 : f.ticks;
-      for (let i = 0; i < ticks && sim !== null; i++) step();
+      const batch = savedFirst?.gate === null ? { finished: false } : null;
+      for (let i = 0; i < ticks && sim !== null; i++) stepInBatch(batch);
+      if (batch) batch.finished = true;
       if (told && noPause && sim !== null && sim.state.run.pause !== null && sim.state.run.end === null) ui.selfPause = { seconds: frameS, tick: stalledAt };
       return carry;
     },

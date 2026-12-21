@@ -565,8 +565,14 @@ it('Sideways stock 125: the first earned hand submits the due pair together and 
       - (1179 - Math.max(...rims.map(foot))))).toBeLessThanOrEqual(k);
     const upper = Math.min(...tags.map(r => r.y)) - foot(pill);
     expect(upper).toBeGreaterThanOrEqual(9 * k);
-    expect(pieces('card.frame.gold')).toEqual([hits[c.ui().handOpen!]!.drawn]);
-    expect(pieces('card.frame.default')).toHaveLength(2);
+    if (reading < 0) {
+      expect(pieces('card.frame.gold')).toEqual([hits[c.ui().handOpen!]!.drawn]);
+      expect(pieces('card.frame.default')).toHaveLength(2);
+    } else {
+      const boxes = hits.slice(0, 3).map(t => t.drawn);
+      expect(pieces('card.frame.gold')).toEqual(boxes.filter((_, i) => i === reading));
+      expect(pieces('card.frame.default')).toEqual(boxes.filter((_, i) => i !== reading));
+    }
     for (const [j, t] of hits.entries()) {
       const b = t.drawn;
       expect(t.hit).toEqual(b);
@@ -648,6 +654,11 @@ it('Sideways stock 125: the first earned hand submits the due pair together and 
     expect(JSON.stringify([file, teach, base, later])).toBe(pristine);
   }
   audit(second);
+  const priorFocus = focus.peek(c.screen(), second.page.controls);
+  function unchangedFocus(v: Picture) {
+    expect([c.ui().handOpen, c.ui().handFocus ?? null, focus.peek(c.screen(), v.page.controls)])
+      .toEqual([0, null, priorFocus]);
+  }
   function repaint(reading = -1) {
     const v = app.refresh();
     expect(app.draw(v)).toEqual({ submits: 1, during: [false], after: false });
@@ -660,13 +671,15 @@ it('Sideways stock 125: the first earned hand submits the due pair together and 
       expect(app.down(p)).toBe('rest:' + id);
       c.handRested(delay / 2);
       expect(c.ui().handDetail == null).toBe(true);
-      repaint();
+      unchangedFocus(repaint());
       c.handRested(delay);
       expect(c.ui().handDetail).toEqual(j < 3 ? { card: j } : { tool: target(second, id).name });
-      repaint(j);
+      expect(app.owner()).toMatchObject({ id, enabled: true, pointer: 2 });
+      unchangedFocus(repaint(j));
       expect(app.up(end, 2, delay)).toBeNull();
       expect(c.ui().handDetail).toBeNull();
-      repaint();
+      expect([app.owner(), app.taps.waits(2)]).toEqual([null, false]);
+      unchangedFocus(repaint());
     }
   }
   const bow = centre(target(second, 'card:2').hit);

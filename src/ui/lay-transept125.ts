@@ -217,7 +217,7 @@ function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: numbe
   need(low + band + plan.foot.clear_pt <= h, 'card foot ' + id + ': ' + low + '/' + h);
   children.push(...tags);
   for (const e of children) if (e.style) rows(e, file);
-  // Gold identifies the open choice; its stock iron ground is not for dark ink.
+  // Gold identifies the open choice unless inspecting; its stock iron ground is not for dark ink.
   const floor = COMMITTED.parts[host.part]?.floor;
   need(floor === 'floor.parchment' && COMMITTED.parts[floor], 'card ground');
   return { name: 'card ' + id, role: 'row', part: open ? 'card.frame.gold' : host.part,
@@ -304,20 +304,22 @@ export function buildTransept125(original: LayoutFile, draw: CisternDraw, retain
         if (i) b[0] = w - studs[0].box![0] - b[2];
         need(studs[0].box![0] + b[2] + clear <= inset, 'stud guard');
       }
-      let next = inset;
+      const spare = inset - studs[0].box![0] - Math.max(...studs.map(s => s.box![2])) - clear;
+      const shift = Math.min(spare, Math.max(0, (half(hint) - p.tag_gap_pt) / 2));
+      let next = inset - shift;
       for (const [i, line] of lines.entries()) {
         line.size = hint;
         line.scales = false;
         line.line_height = 1;
         line.box = [next, (ph - hint) / 2, widths[i], hint];
-        next += widths[i] + p.tag_gap_pt;
+        next += widths[i] + p.tag_gap_pt + 2 * shift;
       }
       for (const e of [title, pill, ...lines]) rows(e, file);
       const upper = y + (ph - capsOf(hint, styles.styles.small_bold.weight)!) / 2 - foot(pill);
       return { upper, tag: Math.max(foot(plate) + gap, gearFoot + clear), rail: foot(plate) };
     };
   }
-  const { elements, cards, tools, sheets } = table125(file, state, ui, lay, wave, lane);
+  const { elements, cards, tools, sheets, hosts } = table125(file, state, ui, lay, wave, lane);
   const detail = ui.handDetail;
   need(contact !== 'mixed' && (!detail || contact), 'mixed contact');
   let sheet: E | undefined;
@@ -342,7 +344,11 @@ export function buildTransept125(original: LayoutFile, draw: CisternDraw, retain
     }
     const at = owners.findIndex(e => e.name === target.name);
     need(at >= 0 && sheets[at], 'missing detail');
-    if (detail) sheet = sheets[at];
+    if (detail) {
+      sheet = sheets[at];
+      // Only the validated sheet owner gets gold. Tools follow all cards.
+      for (const [i, row] of cards.entries()) row.part = i === at ? 'card.frame.gold' : hosts[i].part;
+    }
   }
   if (sheet) elements.push(sheet);
   if (lessonPlate) {
@@ -437,5 +443,5 @@ function table125(file: LayoutFile, state: State, ui: RunUiFacts, lay: WindowLay
     { name: 'head plate', fill: p.plate_fill, radius: p.plate_radius_pt,
       box: [(W - tw) / 2, margin - titlePad, tw, ink + 2 * titlePad] }, title, pill,
     ...cards, ...tools];
-  return { elements, cards, tools, sheets };
+  return { elements, cards, tools, sheets, hosts };
 }

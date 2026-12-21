@@ -22,7 +22,11 @@ export function handPointer(core: Core, driven: boolean, HAND_SCREEN: string, up
   let visible: (() => boolean) | null = null, epoch = {}, rendering = false;
   let shown: Composed | null = null, requesting = false;
   const presses = new WeakMap<object, { turn: object; type: string }>();
-  function interrupt() { epoch = {}; visible = null; shown = null; }
+  // Only the old surface check, never a press, point or hit. A new
+  // install, submit attempt or interruption ends even this evidence.
+  let penGlass: (() => boolean) | null = null;
+  function forgetPen() { penGlass = null; }
+  function interrupt() { forgetPen(); epoch = {}; visible = null; shown = null; }
   function ordinaryRequested(): boolean { return requesting && active(); }
   function reusableOrdinary(): boolean {
     return !owner || core.screen().id !== HAND_SCREEN || (!fitted && current());
@@ -37,6 +41,7 @@ export function handPointer(core: Core, driven: boolean, HAND_SCREEN: string, up
       p.controls.map(t => [t.id, t.name, t.enabled, t.unseen, t.hit, t.drawn])]);
   }
   function installed(next: Composed, portrait: boolean) {
+    forgetPen();
     const hand = core.state()?.run.overlay;
     if (owner && hand !== owner) {
       visit?.retire(); visit = null; opening = null;
@@ -65,6 +70,7 @@ export function handPointer(core: Core, driven: boolean, HAND_SCREEN: string, up
       && core.layout() === layout && targets(page) === map;
   }
   function present(p: Composed, surface: HandSurface, submit: (s: HandSurface) => void) {
+    forgetPen();
     if (!owner) { submit(surface); return; }
     if (rendering) { interrupt(); submit(surface); return; }
     const previous = visible;
@@ -138,9 +144,13 @@ export function handPointer(core: Core, driven: boolean, HAND_SCREEN: string, up
   const onHandCard = (control: { id: string; name: string }): boolean => {
     core.handFocus(control);
     const on = core.ui().handFocus ?? null;
-    return on !== null && 'card' in on;
+    // Focus may move during the guard. A press cannot wait across it.
+    const run = core.state()?.run, hand = run?.overlay;
+    return on !== null && 'card' in on && !!run && hand?.kind === 'hand' && run.gateTick >= hand.inputFrom;
   };
-  function phoneDown(e: Parameters<Route['down']>[0], p: Parameters<Route['down']>[1]) {
+  function phoneDown(e: Parameters<Route['retireCardPaint']>[0], p: Parameters<Route['down']>[1]) {
+    const repeat = penGlass;
+    forgetPen();
     const guarded = active();
     if (guarded && live.busy(e.pointerId)) return null;
     if (guarded && visit) {
@@ -165,9 +175,21 @@ export function handPointer(core: Core, driven: boolean, HAND_SCREEN: string, up
       };
     }
     if (guarded && fitted && e.pointerType !== 'touch' && e.pointerType !== 'mouse') {
-      // Unsupported contact on this deal only. Ask the existing selector for
-      // ordinary, without manufacturing a mouse or transferring the contact.
+      // Still consume the pen, invalidate the old paint and mint no press.
+      // A primary pen over exactly one proved card may preserve only the
+      // picture. Check both paint witnesses before retiring this epoch.
+      if (!driven && e.pointerType === 'pen'
+          && (repeat ? !rendering && current() && repeat() : painted())
+          && upright.retireCardPaint(e, p, !!repeat)) {
+        const surface = repeat ?? visible;
+        interrupt();
+        penGlass = surface;
+        return null;
+      }
       interrupt();
+      // No point classification or retained proof, even after cancellation.
+      if (!driven && e.pointerType === 'pen' && !rendering && current() && upright.discardPenPaint()) return null;
+      // Other unsupported contacts still request ordinary on this deal.
       requesting = true;
       try { refresh(); } finally { requesting = false; }
       return null;
@@ -193,5 +215,5 @@ export function handPointer(core: Core, driven: boolean, HAND_SCREEN: string, up
     return undefined;
   }
   return { controlAt, waitBackAt, onHandCard, phoneDown, landing, active, installed, present, interrupt, hold, release,
-    ordinaryRequested, reusableOrdinary };
+    ordinaryRequested, reusableOrdinary, forgetPen };
 }

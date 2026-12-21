@@ -255,6 +255,20 @@ it('fresh sideways 125 keeps both first lessons and all seven stationary touch r
   const offeredCost = h.cost;
   const readings: { id: string; wing: Rect; pauseGap: number; targetGap: number;
     fields: { text: string; lines: number; rect: Rect; head: number; foot: number }[] }[] = [];
+  const priorFocus = focus.peek(c.screen(), rest.page.controls);
+  function rims125(page: Composed, active = -1) {
+    const all = picks(page);
+    expect([c.ui().handOpen, c.ui().handFocus ?? null, focus.peek(c.screen(), page.controls)])
+      .toEqual([0, null, priorFocus]);
+    if (active < 0) {
+      expect(pieces(page, 'card.frame.gold')).toEqual([all.find(a => a.id === 'card:' + c.ui().handOpen)!.drawn]);
+      expect(pieces(page, 'card.frame.default')).toHaveLength(2);
+    } else {
+      const boxes = targets.slice(0, 3).map(id => all.find(a => a.id === id)!.drawn);
+      expect(pieces(page, 'card.frame.gold')).toEqual(boxes.filter((_, i) => i === active));
+      expect(pieces(page, 'card.frame.default')).toEqual(boxes.filter((_, i) => i !== active));
+    }
+  }
   function verify(d: ReturnType<typeof draw>, active = -1) {
     const { page, laid, frame } = d;
     expect(d.missing).toEqual([]);
@@ -275,7 +289,8 @@ it('fresh sideways 125 keeps both first lessons and all seven stationary touch r
     };
     const caption = one(words(FIRST_CARD), 13.75), titleWord = one(words('run.card.title'), 44);
     const toolsWord = one(words(CARD_TOOLS), 13.75);
-    expect(space(caption.rect, toolsWord.rect)).toBeGreaterThanOrEqual(2 * k);
+    expect(toolsWord.rect.x - right(caption.rect)).toBeCloseTo(14 * k, 5);
+    expect(plate.lines.map(l => l.size)).toEqual([13.75, 13.75]);
     for (const [i, word] of [caption, toolsWord].entries()) {
       const stamp = plate.lines[i]!.depth;
       expect(stamp).toBe('carried hand lesson/' + i + '/' + pair[i]);
@@ -302,6 +317,10 @@ it('fresh sideways 125 keeps both first lessons and all seven stationary touch r
     expect(inside(caption.rect, plateRect) && inside(plateRect, safe)).toBe(true);
     const studs = pieces(page, 'plate.lesson.stud');
     expect(studs).toHaveLength(2);
+    expect(caption.rect.x - plateRect.x).toBeCloseTo(18 * k, 5);
+    expect(right(plateRect) - right(toolsWord.rect)).toBeCloseTo(18 * k, 5);
+    expect(caption.rect.x - Math.min(...studs.map(right))).toBeCloseTo(6 * k, 5);
+    expect(Math.max(...studs.map(s => s.x)) - right(toolsWord.rect)).toBeCloseTo(6 * k, 5);
     for (const word of [caption, toolsWord]) {
       expect(inside(word.rect, plateRect)).toBe(true);
       for (const stud of studs) expect(inside(stud, plateRect) && space(stud, word.rect) >= 2 * k).toBe(true);
@@ -376,8 +395,7 @@ it('fresh sideways 125 keeps both first lessons and all seven stationary touch r
     const cards = handCards(laid.elements);
     expect(cards).toHaveLength(3);
     const gap = handRoom(firstSize)!;
-    expect(pieces(page, 'card.frame.gold')).toEqual([all.find(a => a.id === 'card:' + c.ui().handOpen)!.drawn]);
-    expect(pieces(page, 'card.frame.default')).toHaveLength(2);
+    rims125(page, active);
     const levels = labels(page, words('run.hud.level', { run_level: state.xp.level }));
     expect(levels).toHaveLength(2);
     for (const owner of [pill, pieces(page, 'plate.level')[0]!]) {
@@ -525,12 +543,14 @@ it('fresh sideways 125 keeps both first lessons and all seven stationary touch r
         expect(geometry(waiting.page)).toEqual(expected);
         expect(waiting.frame?.current(carried, waiting.page)).toBe(true);
         install(waiting);
+        rims125(waiting.page);
       }
       if (mode !== 'early-off') {
         c.handRested(seconds);
         expect(c.ui().handDetail).toEqual(i < 3 ? { card: i } : { tool: t.name });
         const open = draw(true, { rest: held, taps, page: live.page, frame: live.frame });
         install(open);
+        expect(taps.waiting(pointer)?.id).toBe(id);
         verify(open, i);
       }
       const at = mode === 'cancel' ? null : mode === 'off' ? { x: 0, y: 0 } :
@@ -544,6 +564,7 @@ it('fresh sideways 125 keeps both first lessons and all seven stationary touch r
       expect(taps.waits(pointer)).toBe(false);
       const closed = draw(true);
       install(closed);
+      rims125(closed.page);
       expect(closed.key).toBe(rest.key);
       expect(geometry(closed.page)).toEqual(expected);
       untouched();

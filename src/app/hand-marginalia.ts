@@ -608,5 +608,7 @@ export function marginalia(core: Core, read: () => Live) {
       && (h.handNo === 2 || h.handNo === 1 && core.store.textSizePct() === 125);
     return { plan: result, ordinary: direct ? oneNew(original,original,draw,make) : original };
   }
-  return { keyDown, keyUp, down, up, move, interrupt, reset, plan, livePlan, liveChoice };
+  // Query BEFORE observing a new down or removing the lifting pointer.
+  const noOtherPointer = (id?: number) => id === undefined ? !pointers.size : pointers.size === 1 && pointers.has(id);
+  return { keyDown, keyUp, down, up, move, interrupt, reset, plan, livePlan, liveChoice, noOtherPointer };
 }
