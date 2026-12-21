@@ -5231,6 +5231,9 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 20, 2026, 5:37 PM MT. Status 506 follow-up. MEASURED in the private reports: the badge test failed with New twice on each of three cards before repair (3 passed, 1 failed), then 4 passed. The equipment test failed during the second press and read before repair (1 passed, 1 failed), then 2 passed. Not the same contact history. Combined comparison sent to y589: retain both current pre-rest hit refreshes and the lift hit, check all 12 slots, both instructions and one New per uncovered row at seven submitted points. No combined pass claimed.
+STATED by y597: in the harness each of hover plus ArrowRight, drag off, and both together reproduced the lost instruction while all eight controls passed. Each history had 21 checks showing only the choice line. Narrow correction ordered. STATED by y598: the 24 sideways layout paths have a possible value import path in 594; the earlier 498 reachability count does not apply. Not a claim of runtime loading.
+
 Dec 20, 2026, status 506. MEASURED checked the 588 integration report: 115 files, 1212 ordinary passes plus 15 known expected failures. The newer 594 adds the earlier private lesson fix and caption work. Verified all 162 assertions from 20 focused files on 594, zero marked or skipped. These are different sets, not additive. A monitor fault blocked the earlier transfer to the broad run. Reassigned. First compile route stopped at 6763 MiB vs 6800 required, no invocation. Independent receiver assigned.
 MEASURED controller proposal 595: seven existing checks passed and four new ones failed before the fix. After it, 11/11 passed, including withdrawn and replaced cards, rejected draws and an interrupted draw tried twice. No browser or physical controller claim.
 MEASURED assisted software tablet after the 587 change: seven holds without choosing, one Banish spent, two instructions at refill and through a fresh choice at 125, no repeat at the next hand. 234 of 273 intervals longer than half a second. At 100 the mixed route lost the lower line before and after capture and at all four tap samples, yet credited both at close. Three failed checks. Both 100 runs rejected by supervision: diagnosis only.
@@ -6312,6 +6315,8 @@ none
 none
 
 ## Push log
+
+- Dec 20, 2026, 5:37 PM MT. Status 506 follow-up. STATED by y593: notes e7453e61faec2c6be6b7ae6dd22ad71d44fa3516 preserved locally. First ordinary push failed by 5:34:37 PM MT on the noninteractive username step. After a fresh fetch and an unchanged merge the retry failed at 5:35 PM MT trying to get a missing object with lazy fetch off. MEASURED remote notes still 2d3056c1eb6e4e0240fbdd3abc180d9c7e61ee52. Keep both failures, record the new comparison, use a self-contained ordinary pack on the next commit. No change to main.
 
 - Dec 20, 2026, status 506. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e unchanged. Private trial/level-up-565 at e00da05595fc96ef1be90760ce2ccaf0d82c6b47. Previous notes 2d3056c1eb6e4e0240fbdd3abc180d9c7e61ee52. No game push or deployment here. Public play stays on Dec 20 1:43 AM MT main, hosted 2:18 AM MT.
 
