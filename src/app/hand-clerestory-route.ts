@@ -1,7 +1,7 @@
-// Private upright caller. The app owns keying, pictures, submission and input.
+// Private phone caller. The app owns keying, pictures, submission and input.
 // null continues its unchanged ordinary path; wait leaves the old picture stale.
 import type { Core } from './core';
-import type { HandFrame } from './hand-submit';
+import { spentTranseptEntrance, type HandFrame } from './hand-submit';
 import type { CisternPress } from './hand-cistern';
 import type { TabletLift } from './hand-terrace';
 import type { TransitDraw, TransitPage } from '../ui/binders/g2/hand-transit';
@@ -9,6 +9,10 @@ import type { Composed } from '../ui/compose';
 import type { LayoutFile } from '../ui/layouts';
 import { HAND_STANDARD } from '../ui/flow';
 import { clerestory } from '../ui/lay-clerestory';
+import { fittedTransept, transeptWindow } from '../ui/lay-transept';
+import { nave } from '../ui/lay-nave';
+import { nave125 } from '../ui/lay-nave125';
+import { uprightLarge, uprightLargeWindow } from '../ui/lay-upright-large';
 
 type Hit = Composed['controls'][number];
 type Live = {
@@ -32,9 +36,20 @@ const single = (s: Live) => s.lastDevice === 'pointer' && s.fingerLast && !s.mix
 export function clerestoryRoute(core: Core, read: () => Live) {
   let owner: object | null = null, layout: object | null = null;
   let previous: TransitPage | null = null, opening: Composed | null = null;
+  let second: ReturnType<typeof spentTranseptEntrance> = null;
   let ordinary = false;
   let visible: (() => boolean) | null = null;
-  let grant: { allow: TabletLift; pointer: number; id: string } | null = null;
+  let grant: { allow: TabletLift; pointer: number; id: string; retired?: boolean } | null = null;
+  function transeptDeal() {
+    const h = core.state()?.run.overlay;
+    if (h?.kind !== 'hand' || h.op !== 1 || !transeptWindow(core)) return false;
+    // The 100% second deal already has its own bound carrier.
+    return h.handNo === 1 || (h.handNo === 2 && core.store.textSizePct() !== 100);
+  }
+  function largeDeal() {
+    const h = core.state()?.run.overlay;
+    return h?.kind === 'hand' && (h.handNo === 1 || h.handNo === 2) && h.op === 1 && uprightLargeWindow(core);
+  }
   const fitted = new WeakSet<Composed>();
   function matches(now: Live) {
     return !!previous && now.page === previous.page && now.frame === previous.frame;
@@ -69,7 +84,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     const hand = owner, lay = layout, map = targets(page);
     const allow: TabletLift = (e, t) => {
       const now = read();
-      return grant?.allow === allow && hand === owner && lay === layout && core.layout() === lay
+      return grant?.allow === allow && !grant.retired && hand === owner && lay === layout && core.layout() === lay
         && e.pointerId === pointer && e.pointerType === 'touch' && e.isPrimary && live()
         && !!now.page && now.page.controls.includes(t) && targets(now.page) === map && t.id === hit.id;
     };
@@ -79,17 +94,31 @@ export function clerestoryRoute(core: Core, read: () => Live) {
   function plan(r: Request): Offer | null {
     const s = read(), lay = core.layout(), hand = r.state?.run.overlay;
     const source = r.room.file;
-    if (hand?.kind !== 'hand' || hand.handNo !== 2 || hand.op !== 1 ||
-        lay.family !== 'upright_phone' || ![100, 125].includes(core.store.textSizePct())) return null;
+    if (hand?.kind !== 'hand' || hand.op !== 1) return null;
+    const first = hand.handNo === 1, pct = core.store.textSizePct();
+    const landscape = r.state === core.state() && transeptDeal();
+    const large = r.state === core.state() && largeDeal();
+    if (!landscape && !large && (lay.family !== 'upright_phone' || (!first && hand.handNo !== 2)
+        || ![100, 125].includes(pct))) return null;
     if (owner !== hand || layout !== lay) {
       owner = hand; layout = lay; previous = null; visible = null; grant = null;
-      opening = null; ordinary = false;
+      opening = null; second = null; ordinary = false;
     }
     // An entrance is not an interactive deal. Remember the exact picture
     // it replaced; never treat a pre-existing, unknown hand as an entrance.
     const known = !s.onHand || !s.page || matches(s) || opening === s.page;
     if (!known) ordinary = true;
     const settled = r.facts.handMoment?.name === 'rest' && !!r.state && r.state.run.gateTick >= hand.inputFrom;
+    const spent = landscape && !first && pct === 125;
+    if (spent && !settled && r.facts.handMoment?.name === 'entrance') {
+      const clean = r.ready && single(s) && !s.stale && !s.rest && !ordinary && r.facts === core.ui()
+        && !s.taps.other(Number.NaN);
+      // At equality an installed opening may keep its original offer, never
+      // start one. Only the fitted rest can still grant the next press.
+      if (!clean) second = null;
+      else if (r.state && r.state.run.gateTick < hand.inputFrom) second = spentTranseptEntrance(core, source);
+      else if (!opening || !s.onHand || s.page !== opening || previous || !second?.atGate(source)) second = null;
+    }
     function wait(): Offer {
       grant = null; visible = null;
       return { kind: 'wait' };
@@ -101,19 +130,22 @@ export function clerestoryRoute(core: Core, read: () => Live) {
       previous = null; visible = null; grant = null;
       return null;
     }
+    // Require our own entrance for either sideways deal, never a cold interactive bind.
     if (!settled || !r.ready || !single(s) || ordinary || (previous && !matches(s))
+        || ((first || large || landscape) && !previous && (!opening || !s.onHand || s.page !== opening || s.stale))
         || (s.rest && (!grant || s.rest.allow !== grant.allow || s.rest.pointer !== grant.pointer
           || s.rest.id !== grant.id))) return fallback();
     // game clears rest just before releaseHand's live hit refresh. Keep
     // the permit bound to that landing, never mint one during a refresh.
     const contact = s.rest ? { rest: s.rest, taps: s.taps, page: s.page, frame: s.frame } : null;
-    const offer = clerestory(r.original, { core, state: r.state, room: r.room, facts: r.facts,
+    const fit = large ? uprightLarge : landscape ? fittedTransept : !first ? clerestory : pct === 125 ? nave125 : nave;
+    const offer = fit(r.original, { core, state: r.state, room: r.room, facts: r.facts,
       view: r.view, flashing: r.flashing, previous, contact });
     if (!offer.standing || offer.laid === r.original || offer.laid === r.ordinary) return fallback();
     const laid = r.dress(offer.laid);
     if (!laid || laid === r.ordinary || laid === r.original) return fallback();
     const key = r.keyOf(laid);
-    const seal = core.prepareHand(source, laid);
+    const seal = spent ? second?.(source, laid) : core.prepareHand(source, laid);
     if (!seal) return fallback();
     if (matches(s) && key === s.key && s.frame?.current(source, s.page)) return { kind: 'reuse' };
     if (r.lackingKey === key) return wait();
@@ -122,8 +154,11 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     const raw = seal(next);
     if (!raw) return fallback();
     const saved = JSON.stringify(next);
+    let recorded = false;
     const receipt: HandFrame = {
-      current: (file, page) => raw.current(file, page) && saved === JSON.stringify(page),
+      current: (file, page) => raw.current(file, page) && saved === JSON.stringify(page)
+        && (!spent || ((!recorded || previous?.frame === receipt) && !ordinary && transeptDeal()
+          && single(read()) && !read().stale)),
       submit(page, surface) {
         const current = () => {
           const now = read();
@@ -153,13 +188,18 @@ export function clerestoryRoute(core: Core, read: () => Live) {
           }
         } finally {
           // A later good picture may admit a new down, never revive this one.
-          if (active && !accepted && grant === entering) grant = null;
+          if (active && !accepted && grant === entering) {
+            // Keep only the captured geometry until lift, never the tap.
+            if ((landscape || large) && grant && read().rest?.allow === grant.allow) grant.retired = true;
+            else grant = null;
+          }
         }
       },
     };
     const standing = offer.standing(next, receipt);
     if (!standing) return fallback();
     previous = standing; visible = null; fitted.add(next);
+    recorded = true;
     return { kind: 'install', key, laid, next, receipt };
   }
   // Only installed, unpressable entrance pictures qualify. Cached pictures
@@ -171,5 +211,5 @@ export function clerestoryRoute(core: Core, read: () => Live) {
         && core.screen().id === HAND_STANDARD.id
         && !fitted.has(page)) opening = page;
   }
-  return { plan, installed, down };
+  return { plan, installed, down, transeptDeal, largeDeal };
 }

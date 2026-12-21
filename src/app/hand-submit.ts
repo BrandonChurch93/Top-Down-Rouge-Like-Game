@@ -1,13 +1,13 @@
 // A bound hand, its picture, and the synchronous submission of that picture.
 // No key, step or "seen" switch is supplied by the drawing code.
 import { firstHandLesson, HAND_SCREEN } from '../ui/binders/first-hand-lesson';
-import { CARD_TOOLS, FIRST_CARD } from '../ui/binders/teach_captions';
+import { CARD_TOOLS, FIRST_CARD, platesOf } from '../ui/binders/teach_captions';
 import { HAND_STANDARD } from '../ui/flow';
 import { bindGeneratedCredit, carriedCredit } from '../ui/binders/g2/hand-credit';
 import type { CreditStamp } from '../ui/binders/g2/hand-credit';
 import type { Composed } from '../ui/compose';
 import { loadedLaid } from '../ui/laid';
-import type { LayoutFile } from '../ui/layouts';
+import { loadedLayout, type LayoutFile } from '../ui/layouts';
 import type { Core } from './core';
 
 export interface HandSurface {
@@ -33,6 +33,46 @@ export function prepareArcletReturn(core: Core, source: LayoutFile, laid: Layout
   returning.set(laid, { core, source, accepts });
   try { return core.prepareHand(source, laid); }
   finally { returning.delete(laid); }
+}
+
+// The carried second deal has no words left to submit. Keep the entrance
+// bound to this deal; lend only a fitted copy to the core's epoch check.
+type Spent = { core: Core; source: LayoutFile; fits: () => boolean };
+const presenting = new WeakMap<LayoutFile, Spent>();
+export function spentTranseptEntrance(core: Core, source: LayoutFile) {
+  const state = core.state(), h = state?.run.overlay, ui = core.ui(), lesson = ui.lesson;
+  const lay = core.layout(), win = core.window();
+  if (!state || h?.kind !== 'hand' || !lesson || ui.handMoment?.name !== 'entrance'
+      || state.run.gateTick >= h.inputFrom || ui.handDetail || 'lessonLane' in source) return null;
+  const cards = h.cards.slice(), initial = JSON.stringify(cards);
+  const eligible = () => state === core.state() && h === state.run.overlay && ui === core.ui()
+    && h.handNo === 2 && h.op === 1 && h.level === 3 && state.xp.level === 3 && state.xp.handsShown === 2
+    && !state.xp.handQueue.length && state.meta.capRow.name === 'phone' && !core.handSubmittedPair()
+    && cards.length === 3 && initial === JSON.stringify(h.cards) && cards.every((card, i) => h.cards[i] === card)
+    && lay === core.layout() && win === core.window() && lay.family === 'sideways_phone' && win.touch
+    && core.store.textSizePct() === 125 && source.text_scale === 1.25
+    && source === loadedLayout(HAND_SCREEN, HAND_STANDARD.moment, lay.family, 125)
+    && (['top', 'right', 'bottom', 'left'] as const).every(k => win.insets[k] === 0 && lay.insetsPx[k] === 0)
+    && ui.lesson === lesson && lesson.device === 'touch' && !ui.handLessonBefore && !ui.handFocus
+    && ui.handMode === 'pick' && !ui.controllerLost && !state.run.pause && !state.run.frozen && !state.run.end
+    && ui.lessonsSeen?.includes(FIRST_CARD) && ui.lessonsSeen.includes(CARD_TOOLS)
+    && firstHandLesson(state, ui) === null;
+  if (!eligible()) return null;
+  const prepare = (file: LayoutFile, laid: LayoutFile): ReturnType<Core['prepareHand']> => {
+    if (file !== source || laid === source || laid.elements === source.elements || 'lessonLane' in laid
+        || presenting.has(laid) || returning.has(laid) || platesOf(laid.elements).length) return null;
+    const facts = () => JSON.stringify([source, lay, ui.lessonsSeen, lesson, ui.handMoment, ui.handOpen, ui.handDetail]);
+    const saved = facts();
+    const fits = () => !!eligible() && state.run.gateTick >= h.inputFrom && ui.handMoment?.name === 'rest'
+      && core.screen().moment === HAND_STANDARD.moment && saved === facts();
+    presenting.set(laid, { core, source, fits });
+    try { return core.prepareHand(source, laid); }
+    finally { presenting.delete(laid); }
+  };
+  const gate = h.inputFrom;
+  const atGate = (file: LayoutFile) => file === source && !!eligible() && !ui.handDetail && !h.banishAsk
+    && ui.handMoment?.name === 'entrance' && h.inputFrom === gate && state.run.gateTick === gate;
+  return Object.assign(prepare, { atGate });
 }
 
 // Sparse lesson deltas index the original children. Equal bytes alone do
@@ -139,8 +179,11 @@ export function prepareHand(
     }
     return { fits, seal };
   }
-  const carried = 'lessonLane' in source ? null : carriedCredit(laid.elements, source, state, ui, first, lay);
-  const credit = 'lessonLane' in source ? generated(first) : carried;
+  const spent = presenting.get(laid);
+  if (spent && (spent.core !== core || spent.source !== source || offer || !spent.fits())) return null;
+  const carried = spent || 'lessonLane' in source ? null : carriedCredit(laid.elements, source, state, ui, first, lay);
+  const credit = spent ? { fits: spent.fits, seal: () => () => [] }
+    : 'lessonLane' in source ? generated(first) : carried;
   if (!credit) return null;
   return function seal(page: Composed): HandFrame {
     const submitted = credit!.seal(laid.elements, page);

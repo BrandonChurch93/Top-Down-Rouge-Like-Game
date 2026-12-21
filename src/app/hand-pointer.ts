@@ -4,6 +4,7 @@ import type { Core } from './core';
 import type { clerestoryRoute } from './hand-clerestory-route';
 import type { Composed } from '../ui/compose';
 import type { HandSurface } from './hand-submit';
+import { secondEntrance } from '../ui/second-window';
 
 type Route = ReturnType<typeof clerestoryRoute>;
 type Hit = Composed['controls'][number];
@@ -12,8 +13,10 @@ export function handPointer(core: Core, driven: boolean, HAND_SCREEN: string, up
   refresh: () => void, controlsNow: () => Composed['controls'], barStands: () => boolean,
   BACK: string, live: { readonly taken: object | null; readonly composed: Composed | null;
     readonly stale: boolean; busy(pointer: number): boolean }) {
-  // Only a real portrait install starts this obligation. The ordinary
-  // replacement often has NO HandFrame. Its targets need a paint too.
+  // A fitted install or the ordinary second phone entrance starts this
+  // obligation. Even a replacement without a HandFrame needs a paint.
+  let visit: ReturnType<typeof secondEntrance> = null;
+  let opening: Composed | null = null;
   let owner: object | null = null, fitted = false;
   let page: Composed | null = null, layout: object | null = null, map = '';
   let visible: (() => boolean) | null = null, epoch = {}, rendering = false;
@@ -35,7 +38,20 @@ export function handPointer(core: Core, driven: boolean, HAND_SCREEN: string, up
   }
   function installed(next: Composed, portrait: boolean) {
     const hand = core.state()?.run.overlay;
-    if (owner && hand !== owner) { interrupt(); owner = null; page = null; }
+    if (owner && hand !== owner) {
+      visit?.retire(); visit = null; opening = null;
+      interrupt(); owner = null; page = null;
+    }
+    if (!owner && !driven && !portrait && hand?.kind === 'hand' && hand.handNo === 2) {
+      visit = secondEntrance(core);
+      if (visit) owner = hand;
+    }
+    opening = visit?.opening() ? next : null;
+    if (visit && !opening && core.ui().handMoment?.name === 'rest' && hand?.kind === 'hand'
+        && (core.state()?.run.gateTick ?? -1) >= hand.inputFrom && !visit.accepts(next)) {
+      visit.retire(); visit = null;
+      interrupt();
+    }
     if (portrait && hand?.kind === 'hand') owner = hand;
     if (!owner) return;
     const key = targets(next);
@@ -66,7 +82,11 @@ export function handPointer(core: Core, driven: boolean, HAND_SCREEN: string, up
         correct = q === p && drawn === p;
         return drawn;
       } });
-      if (began && correct && renders === 1 && valid() && epoch === turn) { shown = p; visible = () => surface.visible(); }
+      if (began && correct && renders === 1 && valid() && epoch === turn) {
+        shown = p; visible = () => surface.visible();
+        if (p === opening) visit?.painted(() => epoch === turn && shown === p && p === page &&
+          live.composed === p && !live.stale && !!visible?.());
+      }
     } finally {
       rendering = false;
       if (!visible) interrupt();
@@ -123,6 +143,27 @@ export function handPointer(core: Core, driven: boolean, HAND_SCREEN: string, up
   function phoneDown(e: Parameters<Route['down']>[0], p: Parameters<Route['down']>[1]) {
     const guarded = active();
     if (guarded && live.busy(e.pointerId)) return null;
+    if (guarded && visit) {
+      if (!e.isPrimary || e.pointerType !== 'touch' || !painted() || opening || !shown || !visit.accepts(shown)) {
+        if (e.pointerType !== 'touch' || !visit.current()) { visit.retire(); interrupt(); refresh(); }
+        return null;
+      }
+      const landed = shown, turn = epoch, deal = visit;
+      const target = landed.controls.find(t => !t.unseen && t.enabled &&
+        p.x >= t.hit.x && p.x < t.hit.x + t.hit.width && p.y >= t.hit.y && p.y < t.hit.y + t.hit.height);
+      if (!target) return null;
+      // A lookup can itself rebind. Require the same painted press owner on
+      // both sides. A read can repaint but never convert to an activation.
+      const valid = () => visit === deal && epoch === turn && painted() && !!shown && deal.accepts(shown);
+      let checked = false;
+      return (hit: Hit | null) => {
+        if (checked || hit !== target || landed !== page || !valid()) return null;
+        checked = true;
+        deal.grant(hit.id, hit.name);
+        return (up: typeof e, end: Hit) => valid() && !!shown?.controls.includes(end) && up.pointerId === e.pointerId &&
+          up.pointerType === e.pointerType && up.isPrimary && end.id === target.id && end.name === target.name;
+      };
+    }
     if (guarded && fitted && e.pointerType !== 'touch' && e.pointerType !== 'mouse') {
       // Unsupported contact on this deal only. Ask the existing selector for
       // ordinary, without manufacturing a mouse or transferring the contact.
@@ -132,7 +173,8 @@ export function handPointer(core: Core, driven: boolean, HAND_SCREEN: string, up
       return null;
     }
     const gate = !driven && e.pointerType === 'touch' && core.screen().id === HAND_SCREEN
-      && core.layout().family === 'upright_phone' && [100, 125].includes(core.store.textSizePct()) ? upright.down(e, p) : undefined;
+      && ((core.layout().family === 'upright_phone' && [100, 125].includes(core.store.textSizePct()))
+        || upright.transeptDeal() || upright.largeDeal()) ? upright.down(e, p) : undefined;
     if (gate === null) return null;
     // Mouse must still refresh (and may install ordinary). That is not a
     // paint. Reject even a null finger hit or a previously blank landing.

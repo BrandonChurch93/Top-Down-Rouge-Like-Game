@@ -1585,7 +1585,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const pageOptions = () => ({ overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: plated ? {} : scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
     const composePage = (host: LayoutFile) => compose(host, lay, pageOptions());
     const portrait = !driven && !plated && !fades && screen.id === HAND_SCREEN
-      && lay.family === 'upright_phone' && (pct === 100 || pct === 125) && state !== null
+      && ((lay.family === 'upright_phone' && (pct === 100 || pct === 125)) || upright.transeptDeal() || upright.largeDeal()) && state !== null
       ? upright.plan({ original: uprightBound, ordinary: laid, room, state, facts: facts as RunUiFacts,
         view: core.view(), flashing: core.flashing(), keyOf, composePage, lackingKey, kitHolds,
         ready: !troubled && !formsOwed && !beneathUndrawn && fittedFor === lay && !owedBefore

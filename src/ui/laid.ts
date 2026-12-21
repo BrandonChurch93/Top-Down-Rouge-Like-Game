@@ -97,6 +97,19 @@ export function createLaidReader(ask: () => Promise<Table>) {
   return { load, loaded };
 }
 
-export const { load: loadLaid, loaded: loadedLaid } = createLaidReader(
-  () => import('./laid-map').then(module => module.default),
-);
+// The carried hand only asks what is held. Keep the generated table behind the
+// writer alone so that a reader-only build has no reason to ship those forms.
+type Reader = ReturnType<typeof createLaidReader>;
+let shared: Reader | undefined;
+
+export const loadLaid: Reader['load'] = (id, moment, family, pct) => {
+  shared ??= createLaidReader(() => import('./laid-map').then(module => module.default));
+  return shared.load(id, moment, family, pct);
+};
+
+export const loadedLaid: Reader['loaded'] = (id, moment, family, pct) => {
+  if (shared) return shared.loaded(id, moment, family, pct);
+  // Validate the key even on the first lookup, just as the reader does.
+  pathOf(id, moment, family, pct);
+  return null;
+};

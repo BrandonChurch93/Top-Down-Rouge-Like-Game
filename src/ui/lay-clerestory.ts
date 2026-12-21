@@ -465,11 +465,13 @@ function lancet(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[], 
     const h = 2 * step;
     if (o.mount) {
       const gain = word(o.mount.gains), a = width(owner, 'ink_name', text), b = width(gain, 'ink_text', text);
-      const x = (room - a - clear - b) / 2;
-      requireFit(x >= 0, 'mount continuation');
-      children.push(cell(effect, 'ink_text', stat, [0, 0, room, h], 2, lead),
-        cell(owner, 'ink_name', stat, [x, h + clear, a, step], 1, lead),
-        cell(gain, 'ink_text', stat, [x + a + clear, h + clear, b, step], 1, lead));
+      // Lead with the name beside its attack, as on every other row.
+      // Only the mount gain continues below, in the same effect column.
+      const span = a + inset, column = room - span;
+      requireFit(column >= b, 'mount continuation');
+      children.push(cell(owner, 'ink_name', stat, [0, 0, a, h], 2, lead),
+        cell(effect, 'ink_text', stat, [span, 0, column, h], 2, lead),
+        cell(gain, 'ink_text', stat, [span, h + clear, column, step], 1, lead));
     } else {
       const a = Math.max(...saidBy(owner).split(' ').map(s => Math.ceil(lineMeasure('ink_name')!(s, text))));
       const span = a + inset;

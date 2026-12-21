@@ -1,0 +1,465 @@
+// Large sideways, settled earned deals. The route owns the entrance,
+// standing frame and all contact permits, as for the smaller carriers.
+import type { CisternDraw } from '../app/hand-cistern';
+import { oneOpen } from './binders/hand-detail';
+import { sizeAt } from './text-size';
+import { settingNumber } from '../data/index';
+import styles from '../data/ui/styles.json';
+import { SKIP_FLOOR_XP } from '../sim/cards/index';
+import { toolTold, type ToolTold } from '../sim/cards/told';
+import { iconWidth } from './beside';
+import { bindHud } from './bind';
+import { firstHandLesson, handLessonPlates, handRoom, handRoomPct } from './binders/first-hand-lesson';
+import { captureHandFaces } from './binders/g2/hand-face';
+import { handCards, handRestStrip } from './binders/hand-parts';
+import { clerestoryCards, clerestoryLook, MUTATION_TAG } from './binders/level_up';
+import { FIRST_CARD, CARD_TOOLS, HAND_MOMENTS, platesOf, screens } from './binders/teach_captions';
+import type { Line } from './card-lines';
+import { HAND_STANDARD } from './flow';
+import { itemOf, showItem } from './item-art';
+import { COMMITTED, frameIn } from './kit-register';
+import plan from './lay-hand.inputs.json';
+import { loadedLayout, type LayoutElement as E, type LayoutFile } from './layouts';
+import { linesFallen, linesTold } from './line-break';
+import { lineMeasure, saidBy } from './own-words';
+import { kitInset } from './sheet-inset';
+import { capsOf, deepTail, lineBase, stemRows } from './strip-words';
+import { blockRect, pinnedRect, type Pin, type WindowLayout } from './window-rule';
+import { hasWords, words } from './words';
+
+const family = 'sideways_phone', f = plan.families[family];
+const { picks: p, tools: t, floors, rule } = plan;
+const [W, H] = f.window_pt, scale = 1.5;
+const clear = rule.rows_clear_pt, rise = p.tag_rise_pt * scale;
+const focus = styles.focus_ring, guard = focus.offset + focus.gold_w + focus.dark_w + clear;
+// Use the full safe width, less one complete focus envelope at
+// each end and between choices. Leave the rounding spare in the gutters.
+const order = t.order as (keyof ToolTold)[];
+const half = (n: number) => Math.ceil(n * 2) / 2;
+const key = (text_key: string): E => ({ name: text_key, text_key });
+const named = (name_id: string): E => ({ name: name_id + ' name', name_id });
+const fact = (l: Line): E => ({ ...key(l.key), vars: { ...l.vars } });
+const normal = (s: string) => s.replace(/\u2060/g, '').replace(/\s+/g, ' ').trim();
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+const foot = (e: E) => e.box![1] + e.box![3];
+type Face = ReturnType<typeof captureHandFaces>[number];
+
+function need(ok: unknown, reason: string): asserts ok {
+  if (!ok) throw new Error(reason);
+}
+function pinned(e: E, lay: WindowLayout) {
+  const [x, y, width, height] = e.box!;
+  const r = pinnedRect(lay, { x, y, width, height }, e.pin as Pin);
+  return { l: r.x / lay.pxPerUnit, r: (r.x + r.width) / lay.pxPerUnit, b: (r.y + r.height) / lay.pxPerUnit };
+}
+function text(e: E, style: string, size: number, box: number[], lines = 1, line_height = 1): E {
+  return { ...e, box, size, style, lines, line_height, scales: false, align: 'center' };
+}
+function wide(e: E, style: string, size: number) {
+  const measure = lineMeasure(style);
+  need(measure && saidBy(e), 'unknown word ' + e.name);
+  return half(measure(saidBy(e), size));
+}
+function rows(e: E, file: LayoutFile) {
+  const s = saidBy(e), measure = lineMeasure(e.style), size = sizeAt(e, file);
+  const beside = e.icon ? iconWidth(COMMITTED, { part: e.icon, pt: 1 }, e.icon_h!) + e.gap! : 0;
+  const lines = linesTold(e, file, s, beside || undefined) ?? [s];
+  need(measure && s && size >= floors.text_pt && (!e.text_key || hasWords(e.text_key)), 'unknown ' + e.name);
+  const fallen = linesFallen(e, file, s) ?? [s];
+  for (const wrap of [lines, fallen]) {
+    need(normal(wrap.join(' ')) === normal(s) && wrap.length <= (e.lines ?? 1)
+      && wrap.every((v, i) => Math.max(measure(v, size), measure(v, size, i + 1 < wrap.length))
+        + beside <= e.box![2]), 'unfitted ' + e.name + ': ' + wrap.join(' / '));
+  }
+  return Math.max(lines.length, fallen.length);
+}
+
+// Noninteractive pockets. The full first line, tags, icon and rank stay
+// on the face even during an inspection. Never cover a neighbour or move
+// a control. Check every possible read before accepting the first frame.
+function pocket(file: LayoutFile, groups: E[][], box: number[], single?: number): E {
+  const [x, y, w, h] = box, pad = kitInset({}, file), room = w - 2 * pad;
+  const size = floors.text_pt * scale, step = half(size * p.line_height);
+  const gap = p.tag_gap_pt, children: E[] = [];
+  let at = pad;
+  for (const group of groups) {
+    const widths = group.map(e => wide(e, 'small', size) + clear);
+    const sum = widths.reduce((a, b) => a + b, 0) + (group.length - 1) * gap;
+    const lines = sum <= room ? 1 : 2;
+    need(group.length === 1 || lines === 1, 'unfitted group');
+    const one = lines === 1 && single !== undefined;
+    const tall = one ? single : lines * step;
+    let left = group.length === 1 ? pad : (w - sum) / 2;
+    group.forEach((e, i) => {
+      const width = group.length === 1 ? room : widths[i];
+      const cell = text(e, i ? 'small' : 'small_gold', size, [left, at, width, tall], lines, one ? 1 : p.line_height);
+      rows(cell, file);
+      children.push(cell);
+      left += width + gap;
+    });
+    at += tall + gap;
+  }
+  const height = at - gap + pad;
+  need(height <= h && children.length, 'pocket overflow ' + height + '/' + h);
+  return { name: 'inspection', role: 'read', fill: p.shade_fill, radius: p.plate_radius_pt,
+    box: [x, y + (h - height) / 2, w, height], children };
+}
+
+function card(file: LayoutFile, o: Face, host: E, x: number, y: number, cw: number, h: number, open: boolean,
+    second = false): E {
+  const id = o.card.item, pad = p.card_pad_pt;
+  need(id && o.card.isNew && !o.card.held && o.card.rank === 1 && !o.told.ready && o.partner
+    && !o.loan && o.partners.length === 1 && o.body.length && same(o.badges, ['run.card.badge_new', ...(o.mount ? [MUTATION_TAG] : [])]),
+  'outside new offer');
+  const band = Math.max(...['card.frame.default', 'card.frame.gold'].map(part =>
+    frameIn(COMMITTED, part, host.slice_pt)?.band ?? Infinity));
+  need(host.part === 'card.frame.default' && pad >= band + clear, 'card band');
+  const pattern = host.children!.find(e => e.name.endsWith(' art'))!;
+  function picture(item: string, box: number[]): E {
+    const e = { name: item + ' art', picture: pattern.picture, fit: pattern.fit, box };
+    showItem(e, item);
+    need(e.picture && itemOf(e.picture) === item, 'missing art ' + item);
+    return e;
+  }
+  const size = floors.text_pt * scale;
+  const tags = o.badges.map(k => {
+    const icon = k === MUTATION_TAG ? 'icon.horseshoe' : undefined;
+    const extra = icon ? iconWidth(COMMITTED, { part: icon, pt: 1 }, size) + p.tag_gap_pt : 0;
+    const w = half(wide(key(k), 'badge_gold', size) + extra + 2 * p.tag_pad_pt * scale);
+    return text({ ...key(k), name: 'badge ' + words(k), part: 'pill.dark.plain',
+      ...(icon ? { icon, icon_h: size, gap: p.tag_gap_pt } : {}) }, 'badge_gold', size, [0, -rise, w, 2 * rise]);
+  });
+  let left = (cw + p.tag_gap_pt - tags.reduce((a, e) => a + e.box![2] + p.tag_gap_pt, 0)) / 2;
+  need(left >= pad, 'badges over rim');
+  for (const tag of tags) { tag.box![0] = left; left += tag.box![2] + p.tag_gap_pt; }
+  if (second) {
+    // The art and the three header rows share the same vertical span.
+    // The complete text width below belongs to the attack, then the gain.
+    const k = 3, step = p.step_min_pt, inner = cw - 2 * pad;
+    const well = plan.well.min_pt, art = well - 2 * clear, top = Math.max(band, rise) + step;
+    const bank = pad + well + p.partner_gap_pt, span = cw - pad - bank;
+    const evo = key('run.card.partner_evo'), ew = wide(evo, 'badge_gold', size) + 2 * clear;
+    const ex = cw - pad - p.partner_pt - p.partner_gap_pt - ew;
+    const head = Math.max(size, p.partner_pt), partnerY = top + (head - p.partner_pt) / 2;
+    const ny = top + head + step;
+    const name = text(named(id), 'ink_name', f.name_pt, [bank, ny, span, f.name_pt]);
+    const children: E[] = [
+      text(key(o.kindKey), 'ink_tag', size, [bank, top, ex - bank - clear, head]),
+      { name: 'well', part: 'well.art', box: [pad, top, well, well] },
+      picture(id, [pad + clear, top + clear, art, art]),
+      { name: 'evolution', fill: p.shade_fill, box: [ex, top, ew, head] },
+      text(evo, 'badge_gold', size, [ex, top, ew, head]),
+      picture(o.partners[0], [cw - pad - p.partner_pt, partnerY, p.partner_pt, p.partner_pt]), name,
+    ];
+    const n = settingNumber('rank_cap'), stride = p.pip_pt + p.pip_gap_pt;
+    const grade = o.element && fact(o.element), gw = grade ? wide(grade, 'ink_text', size) : 0;
+    const track = n * stride - p.pip_gap_pt, used = track + (grade ? p.partner_gap_pt + gw : 0);
+    need(used <= span && art > 0 && same(o.body[0], o.effect), 'rank, art or attack');
+    const px = bank + (span - used) / 2, py = foot(name) + step + plan.foot.clear_pt;
+    for (let i = 0; i < n; i++) children.push({ name: 'pip ' + (i + 1), part: 'pips',
+      state: i === 0 ? 'star filled' : 'diamond empty',
+      box: [px + i * stride, py, p.pip_pt, p.pip_pt] });
+    if (grade) children.push(text(grade, 'ink_text', size, [px + track + p.partner_gap_pt, py, gw, size]));
+    let bottom = Math.max(...children.map(foot));
+    function paragraph(l: Line, z: number, limit: number) {
+      const lead = p.line_height, pitch = z * lead, weight = styles.styles.ink_text.weight;
+      const e = text(fact(l), 'ink_text', z, [pad, 0, inner, limit * pitch], limit, lead);
+      const count = rows(e, file), b = e.box!;
+      e.lines = count;
+      b[3] = count * pitch;
+      need(rows(e, file) === count, 'unstable paragraph');
+      const sizePx = z * k, line = pitch * k, depth = (count - 1) * line;
+      const under = lineBase({ rect: { x: 0, y: 0, width: inner * k, height: line },
+        sizePx, lineHeight: lead, unit: k }, 1);
+      const caps = capsOf(sizePx, weight), stem = stemRows(sizePx, weight), tail = deepTail(sizePx, weight);
+      need(under !== null && caps !== null && stem !== null && tail !== null, 'paragraph metrics');
+      const cap = count === 1 ? caps : Math.round(caps) + 1;
+      const shift = count === 1 ? 0 : (line + cap) / 2 - under;
+      const base = (line + cap) / 2, snap = k / 2;
+      const high = Math.min(0, shift, base - snap - stem);
+      const low = Math.max(b[3] * k, base + snap + Math.ceil(depth) + Math.ceil(tail)) + Math.max(0, shift);
+      b[1] = bottom + Math.max(step, clear) - high / k;
+      bottom = b[1] + low / k;
+      children.push(e);
+    }
+    paragraph(o.effect, f.line_pt * scale, f.line_lines + 1);
+    if (o.mount) paragraph(o.mount.gains, size, f.line_lines);
+    need(bottom + band + plan.foot.clear_pt <= h, 'card foot ' + id + ': ' + bottom + '/' + h);
+    children.push(...tags);
+    for (const e of children) if (e.style) rows(e, file);
+    const floor = COMMITTED.parts[host.part]?.floor;
+    need(floor === 'floor.parchment' && COMMITTED.parts[floor], 'card ground');
+    return { name: 'card ' + id, role: 'row', part: open ? 'card.frame.gold' : host.part, floor,
+      slice_pt: host.slice_pt, box: [x, y, cw, h], children };
+  }
+  // Read down the art column (kind, well, EVO and portrait), then
+  // down the adjacent type column (name, new rank, literal effect).
+  const well = f.icon_pt, art = well - 2 * clear, column = well + plan.foot.clear_pt;
+  const kindY = rise + clear, wellY = kindY + size + p.partner_gap_pt;
+  const ix = pad + (column - well) / 2, ey = wellY + well + p.partner_gap_pt;
+  const evo = key('run.card.partner_evo'), ew = wide(evo, 'badge_gold', size) + 2 * clear;
+  const ex = pad + (column - ew - p.partner_gap_pt - p.partner_pt) / 2;
+  need(ex >= pad && ey + size + pad <= h, 'art column');
+  const tx = pad + column + clear, width = cw - tx - pad;
+  const nameY = half(kindY + size), pipY = nameY + f.name_pt + clear + plan.foot.clear_pt;
+  const bodyY = pipY + p.pip_pt + clear + .5;
+  const n = settingNumber('rank_cap'), stride = p.pip_pt + p.pip_gap_pt;
+  const lines = f.line_lines + 1, bodySize = f.line_pt * scale;
+  const body = text(fact(o.effect), open ? 'small' : 'ink_text', bodySize,
+    [tx, bodyY, width, half(lines * bodySize * p.line_height)], lines, p.line_height);
+  const px = bodySize * 3, caps = capsOf(px, styles.styles.ink_text.weight);
+  const tail = deepTail(px, styles.styles.ink_text.weight);
+  need(caps && tail, 'body metrics');
+  const low = bodyY + body.box![3] / 2 + ((lines - 1) * px * p.line_height
+    + Math.round(caps) + 1 + 3 + 2 * Math.ceil(tail)) / 6;
+  // capsOnPlates also translates the multiline box to centre its ink.
+  // Reserve a full leading beyond the deeper of the box and tail.
+  const leading = half(bodySize * (p.line_height - 1));
+  need(Math.max(foot(body), low) + leading + band + plan.foot.clear_pt <= h, 'body foot');
+  const children: E[] = [
+    text(key(o.kindKey), open ? 'small_gold' : 'ink_tag', size, [pad, kindY, column, size]),
+    { name: 'well', part: 'well.art', box: [ix, wellY, well, well] },
+    picture(id, [ix + clear, wellY + clear, art, art]),
+    { name: 'evolution', fill: p.shade_fill, box: [ex, ey, ew, size] },
+    text(evo, 'badge_gold', size, [ex, ey, ew, size]),
+    picture(o.partners[0], [ex + ew + p.partner_gap_pt, ey, p.partner_pt, p.partner_pt]),
+    text(named(id), open ? 'small_gold' : 'ink_name', f.name_pt, [tx, nameY, width, f.name_pt]),
+    ...Array.from({ length: n }, (_, i) => ({ name: 'pip ' + (i + 1), part: 'pips',
+      state: i === 0 ? 'star filled' : 'diamond empty',
+      box: [tx + (width - n * stride + p.pip_gap_pt) / 2 + i * stride, pipY, p.pip_pt, p.pip_pt] })),
+    body, ...tags,
+  ];
+  for (const e of children) if (e.style) rows(e, file);
+  return { name: 'card ' + id, role: 'row', part: open ? 'card.frame.gold' : host.part,
+    slice_pt: host.slice_pt, box: [x, y, cw, h], children };
+}
+
+export function largeSideways(c: CisternDraw['core']) {
+  const win = c.window(), lay = c.layout();
+  return c.store.textSizePct() === 150 && win.name === null && win.touch && lay.family === family
+    && win.deviceScale === 3 && lay.pxPerUnit === 3 && win.width === W * 3 && win.height === H * 3
+    && [win.insets, lay.insetsPx].every(a => a.top === 0 && a.left === 0 && a.right === 0 && a.bottom === 0);
+}
+
+export function buildLargeSideways(original: LayoutFile, draw: CisternDraw, retained = false): LayoutFile {
+  const { core: c, facts: ui, state, room, contact } = draw;
+  const file = room.file, lay = c.layout(), screen = c.screen();
+  const hand = state?.run.overlay, m = ui.handMoment, pct = c.store.textSizePct(), k = lay.pxPerUnit;
+  need(state && state === c.state() && ui === c.ui() && draw.view === c.view() && draw.flashing === c.flashing()
+    && hand?.kind === 'hand' && (hand.handNo === 1 || hand.handNo === 2)
+    && hand.op === 1 && state.run.gateTick >= hand.inputFrom && !hand.banishAsk && !state.run.pause
+    && !state.run.frozen && !state.run.end && !state.xp.handQueue.length && !ui.handFocus && !ui.handLessonBefore
+    && !c.fixed() && !c.holding() && !c.halted() && !c.asking() && !c.refused() && !c.formRefused()
+    && !c.banner() && !c.fading() && !ui.controllerLost && ui.handMode === 'pick' && ui.lesson?.device === 'touch'
+    && m?.name === 'rest' && !m.before && !m.parts.swap && m.chosen == null && m.parts.tools === 1
+    && m.parts.cards.length === hand.cards.length && m.parts.cards.every(a => a.light === 1 && a.rise === 1 && !a.fall)
+    && screen.id === HAND_STANDARD.id && screen.moment === HAND_STANDARD.moment, 'outside rest');
+  need(largeSideways(c) && clerestoryLook(ui) && oneOpen(file.elements)
+    && ui.handOpen != null && !!hand.cards[ui.handOpen]
+    && file === loadedLayout(screen.id, screen.moment, family, pct) && file === room.sibling(screen.moment)
+    && file.shape === family && file.text_scale === scale && original !== file && original.screen_id === screen.id
+    && !('lessonLane' in file), 'outside carrier');
+  const second = hand.handNo === 2, teaching = second ? CARD_TOOLS : FIRST_CARD;
+  if (second) need(hand.level === 3 && state.xp.level === 3 && state.xp.handsShown === 2
+    && state.meta.capRow.name === 'phone' && state.meta.start.firstRun && !state.meta.start.modelWay
+    && ui.handChain?.from === 1 && ui.handChain.to === 1 && !c.review && ui.toolKeys === undefined
+    && clerestoryCards(hand.cards), 'outside second earn');
+  const due = firstHandLesson(state, ui);
+  need(due && due.moment === (second ? HAND_MOMENTS.second : HAND_MOMENTS.first)
+    && same(due.keys, second ? [CARD_TOOLS] : [FIRST_CARD, CARD_TOOLS]), 'outside earned lesson');
+  const lesson = loadedLayout(screens[0], due.moment, family, pct), wave = loadedLayout('hud', 'hud_wave', family, pct);
+  const base = loadedLayout(screens[0], due.moment, family, handRoomPct());
+  need(lesson && wave && base, 'missing held form');
+  const units = structuredClone(platesOf(lesson.elements)), gap = handRoom(base);
+  const { plate, lines } = units[0], caption = lines[0], studs = plate.children!.filter(e => e.part === 'plate.lesson.stud');
+  need(units.length === 1 && !plate.hidden && lines.length === 1 && caption.text_key === teaching
+    && !caption.hidden && !caption.depth && plate.children!.includes(caption) && studs.length === 2
+    && gap !== null && gap >= plan.lesson.clear_pt && !!ui.lessonsSeen?.includes(FIRST_CARD) === second
+    && !ui.lessonsSeen?.includes(CARD_TOOLS) && platesOf(original.elements).every(u => u.plate.hidden),
+  'owner mismatch');
+  const strip = structuredClone(wave.elements.filter(e => !!e.pin));
+  bindHud(strip, state);
+  const on = handRestStrip(strip), slots = on.filter(e => /^(weapon|relic) slot /.test(e.name));
+  const pause = on.find(e => e.role === 'pause')!, xp = on.find(e => e.part === 'bar.xp.track')!;
+  const [field, dim] = structuredClone(file.elements.slice(0, 2));
+  need(field.bleed && dim.dim === 'play' && pause && xp && slots.filter(e => !e.hidden && e.part === 'slot.hud').length === 12,
+    'strip unavailable');
+  pause.state = 'dimmed';
+  dim.light = m.parts.field;
+  const gear = slots.filter(e => !e.hidden).map(e => pinned(e, lay));
+  const gearEnd = Math.max(...gear.map(r => r.r)), gearFoot = Math.max(...gear.map(r => r.b));
+  const floor = (lay.safe.y + lay.safe.height) / k, margin = H - floor;
+  const edge = lay.safe.x / k, far = edge + lay.safe.width / k;
+  const L = f.letters_pt, head = key('run.card.title'), ink = capsOf(L, styles.styles.title.weight)!;
+  const tw = wide(head, 'title', L) + 2 * p.plate_pad_pt[0];
+  need(ink && margin >= pinned(xp, lay).b + clear && tw <= plan.heading.plate_max_pt
+    && (W - tw) / 2 >= pinned(on.find(e => e.name === 'health bar')!, lay).r + clear
+    && (W + tw) / 2 <= pinned(on.find(e => e.name === 'gold plate')!, lay).l - clear, 'heading guard');
+  const title = text(head, 'title', L, [(W - tw) / 2, margin - (L - ink) / 2, tw, L]);
+  const level = { ...key('run.hud.level'), vars: { run_level: state.xp.level } };
+  const pw = wide(level, 'number', p.pill_letters_pt * scale) + 2 * p.pill_pad_pt * scale;
+  // The soft plate is already trimmed against XP. Follow its actual
+  // lower edge with two clears rather than reserving the unused pad
+  // again. Keep the lesson gap intact and let the card grow upwards.
+  const titlePad = Math.min(p.plate_pad_pt[1], margin - pinned(xp, lay).b - clear);
+  const pillTop = half(margin + ink + titlePad + 2 * clear);
+  const pill = text({ ...level, part: 'pill.dark', name: 'head pill' }, 'number', p.pill_letters_pt * scale,
+    [(W - pw) / 2, pillTop, pw, (f.pill_pt[1] - f.pill_pt[0]) * scale]);
+  // The second form centres two sentences in a narrow column. Its
+  // column offset is not a rim: keep both studs and use the full line.
+  const note = sizeAt(caption, lesson), ch = half(note * p.line_height);
+  const ph = second ? ch + 2 * clear : plate.box![3], oldW = plate.box![2];
+  const inset = second ? studs[0].box![0] + studs[0].box![2] + clear : caption.box![0];
+  const w = wide(caption, 'small_bold', note) + 2 * (inset + clear);
+  const plateLeft = second ? Math.max(gearEnd + guard, (W - w) / 2) : (W - w) / 2;
+  need(note === 24 && (second ? plateLeft + w <= far : w <= Math.min(oldW, W - 2 * (gearEnd + guard))), 'plate width');
+  // Reserve the full held-name row between the title and lesson even at
+  // rest. Use exact points here: rounding up each lane spends the last
+  // fraction needed by the three-line attack and the two lower reads.
+  const readTop = margin + ink + titlePad + clear;
+  // A single line needs no interline leading. Keep one extra
+  // clear in the box, plus both kit insets and the full group gap.
+  // Multiline reads retain their full pitch. The gold frame needs the
+  // recovered height even while a different weapon is open.
+  const step = floors.text_pt * scale + clear;
+  const readFoot = second ? readTop + 2 * kitInset({}, file) + step : 0;
+  const y = second ? Math.max(foot(pill), readFoot) + clear : half(foot(pill) + clear);
+  plate.box = [plateLeft, y, w, ph];
+  studs[1].box![0] -= oldW - w;
+  if (second) {
+    for (const stud of studs) stud.box![1] = (ph - stud.box![3]) / 2;
+    need(ch <= ph && studs[0].box![0] + studs[0].box![2] + clear <= inset
+      && studs[1].box![0] >= w - inset + clear, 'lesson studs');
+    delete caption.break;
+    caption.lines = 1;
+  }
+  caption.box = [inset, (ph - ch) / 2, w - 2 * inset, ch];
+  caption.line_height = p.line_height;
+  for (const e of [title, pill, caption]) rows(e, file);
+  const upper = y + (ph - capsOf(note, styles.styles.small_bold.weight)!) / 2 - foot(pill);
+  const countTop = floor - f.tool_pt - t.count_rise_pt;
+  const top = Math.max(foot(plate) + gap, gearFoot + clear) + rise;
+  const height = second
+    ? Math.min(countTop - upper, floor - guard - 2 * (step + kitInset({}, file)) - p.tag_gap_pt) - top
+    : Math.floor((countTop - upper - top) * 2) / 2;
+  if (second) need(countTop - top - height <= upper + 1, 'unbalanced card lane');
+  const faces = captureHandFaces(state), hosts = handCards(file.elements);
+  need(faces.length === settingNumber('hand_size') && hosts.length === faces.length
+    && upper >= guard && height <= f.card_pt[1], 'card lane');
+  const cw = Math.floor((far - edge - guard * (faces.length + 1)) / faces.length);
+  const x = edge + guard, dx = (far - guard - x - cw) / (faces.length - 1);
+  need(dx - cw >= guard && height >= floors.finger_pt, 'focus room');
+  const gain = second && faces[2].mount;
+  if (second) need(gain && !faces[0].mount && !faces[1].mount
+    && saidBy(fact(gain.gains)).includes(saidBy(fact(gain.name))), 'not the earned mount');
+  const extra = gain ? Math.max(0, Math.ceil(wide(fact(gain.gains), 'ink_text', floors.text_pt * scale)
+    + 2 * p.card_pad_pt + clear - cw)) : 0;
+  const cards = faces.map((o, i) => {
+    const width = cw + (i === 2 ? extra : -extra / 2);
+    if (second) need(width >= floors.finger_pt, 'choice width');
+    return card(file, o, hosts[i], x + (dx - extra / 2) * i, top, width, height, i === ui.handOpen, second);
+  });
+
+  // Keep all four tools centred. On the second deal, fit the full XP
+  // payout inside its own hit to leave two lines for the mount benefit.
+  const d = f.tool_pt, r = d / 2, badge = t.count_pt, side = d * t.icon_share;
+  const xpWidth = second ? d : d + f.tool_gap_pt, riseOfCount = t.count_rise_pt;
+  const offset = Math.round((r + Math.sqrt(r ** 2 - (r + riseOfCount - badge / 2) ** 2) - badge / 2) * 10) / 10;
+  const stride = second ? half(Math.max(d, offset + badge) + guard)
+    : Math.ceil(Math.max(xpWidth, offset + badge + guard + xpWidth / 2 - r));
+  const told = toolTold(state, hand), amount = Math.max(SKIP_FLOOR_XP, Math.floor(hand.cost * settingNumber('skip_xp_share')));
+  const tools = order.map((id, i): E => {
+    const name = 'tool ' + id, skip = id === 'skip';
+    need(told[id] === 'ready' && file.elements.some(e => e.name === name && e.kind === 'tool'), 'tool not ready');
+    const mark = text(skip ? { ...key('run.card.tool_skip_xp'), vars: { xp: amount }, part: 'badge.count.wide' }
+      : { name: name + ' count', text: String(state.charges[id]), part: 'badge.count' },
+    skip ? 'number_gold' : 'number', t.figure_pt, [skip ? r - xpWidth / 2 : offset, 0, skip ? xpWidth : badge, badge]);
+    if (second && skip) need(wide(mark, 'number_gold', t.figure_pt) + 2 * kitInset({}, file) <= xpWidth,
+      'skip payout inset');
+    rows(mark, file);
+    return { name, kind: 'tool', role: 'secondary', box: [(W - (order.length - 1) * stride - d) / 2 + i * stride,
+      countTop, d, riseOfCount + d], children: [
+      { name: name + ' rim', part: 'button.round.' + (skip ? 'iron' : 'gold'), box: [0, riseOfCount, d, d] },
+      { name: name + ' icon', icon: 'icon.tool.' + id + (skip ? '.light' : ''), icon_h: side,
+        box: [r - side / 2, badge + clear, side, side] },
+      mark,
+    ] };
+  });
+  // Allow for stripWords centring the boxed control on the held top-right plates.
+  const plates = on.filter(e => e.name === 'gold plate' || e.name === 'kills plate');
+  need(plates.length === 2 && plates.every(e => e.pin === pause.pin && e.box && !e.hidden), 'pause row');
+  const pauseFoot = Math.max(pinned(pause, lay).b,
+    ...plates.map(e => pinned(e, lay).b - e.box![3] / 2 + pause.box![3] / 2));
+  // The upper pocket is above all grips. Spend the spare space to
+  // either side of the tool row for the two longer fields. The gold
+  // rim names the open card; a held card names itself independently.
+  const right = (W + w) / 2 + guard, above = pauseFoot + guard, below = top + height + guard;
+  if (second) need(y >= pauseFoot + clear && readTop >= pinned(on.find(e => e.name === 'health bar')!, lay).b + clear,
+    'lesson and read below HUD');
+  const headRoom = second ? [plateLeft, readTop, pill.box![0] - guard - plateLeft, y - clear - readTop]
+    : [right, above, far - right, top - rise - guard - above];
+  const leftRoom = [edge, below, tools[0].box![0] - guard - edge, floor - below];
+  const after = tools.at(-1)!.box![0] + r + xpWidth / 2 + guard;
+  const rightRoom = [after, below, far - after, floor - below];
+  const openReads = faces.map(o => [
+    ...(!second && o.mount ? [pocket(file, [[fact(o.mount.gains)]], leftRoom)] : []),
+    pocket(file, [[fact(o.partner!)]], rightRoom),
+  ]);
+  const sheets = faces.map(o => {
+    // Charges spans the right wing. Put the held name beside the level
+    // pill and keep the mount stage with its name above the partner.
+    if (second) {
+      const title = [[named(o.card.item!)]], partner = [[fact(o.partner!)]];
+      const extra = o.body.slice(1).map(l => [fact(l)]);
+      if (o.mount) {
+        partner.unshift([fact(o.mount.stageWord), fact(o.mount.name)]);
+        extra.push([fact(o.mount.benefit)]);
+      }
+      return [pocket(file, title, headRoom, step), pocket(file, partner, rightRoom, step),
+        ...(extra.length ? [pocket(file, extra, leftRoom)] : [])];
+    }
+    const first = [named(o.card.item!), ...(o.element ? [fact(o.element)] : [])];
+    const heading = [first], extra = o.body.slice(1).map(l => [fact(l)]);
+    if (o.mount) {
+      heading.push([fact(o.mount.stageWord), fact(o.mount.name)]);
+      extra.push([fact(o.mount.benefit)]);
+    }
+    return [pocket(file, heading, headRoom), pocket(file, [[fact(o.partner!)]], rightRoom),
+      ...(extra.length ? [pocket(file, extra, leftRoom)] : [])];
+  }).concat(order.map((id, i) => [pocket(file, [[key('run.card.help_' + id)]],
+    second ? (i < order.length / 2 ? rightRoom : leftRoom) : headRoom)]));
+  const detail = ui.handDetail;
+  need(contact !== 'mixed' && (!detail || contact), 'mixed contact');
+  let sheet = openReads[ui.handOpen];
+  if (contact) {
+    const { rest, frame, page, taps } = contact, tap = taps.waiting(rest.pointer);
+    const target = page?.controls.find(e => e.id === rest.id);
+    // Only the owning route can carry a rest across a dropped tap or a
+    // cosmetic tick. Geometry never reinstates a tap or proves submission.
+    need(frame && page && (frame.current(file, page) || retained) && !taps.other(rest.pointer) && target?.enabled
+      && rest.enabled && !target.unseen
+      && (!detail || ('card' in detail ? target.id === 'card:' + detail.card : target.name === detail.tool))
+      && (tap ? tap.id === rest.id && tap.screen === screen.id + '/' + screen.moment
+        && tap.x >= target.hit.x && tap.x < target.hit.x + target.hit.width
+        && tap.y >= target.hit.y && tap.y < target.hit.y + target.hit.height : retained), 'foreign contact');
+    const owners = [...cards, ...tools];
+    for (const [i, owner] of owners.entries()) {
+      const id = i < cards.length ? 'card:' + i : 'run.card.tool_' + order[i - cards.length];
+      const [x, y, width, height] = owner.box!, rect = blockRect(lay, { x, y, width, height });
+      const matches = page.controls.filter(a => a.id === id), a = matches[0];
+      need(matches.length === 1 && a.enabled && !a.unseen && a.name === owner.name
+        && same(a.drawn, rect) && same(a.hit, rect), 'changed target ' + id);
+    }
+    const at = owners.findIndex(e => e.name === target.name);
+    need(at >= 0 && sheets[at], 'missing detail');
+    if (detail) sheet = sheets[at];
+  }
+  // A one-line title takes the centre of its backing in capsOnPlates.
+  // Trim both pads equally at the XP boundary, not just the top one.
+  const elements: E[] = [field, ...on.filter(e => !slots.includes(e)), dim, ...slots,
+    { name: 'head plate', fill: p.plate_fill, radius: p.plate_radius_pt,
+      box: [(W - tw) / 2, margin - titlePad, tw, ink + 2 * titlePad] }, title, pill,
+    ...cards, ...tools, ...sheet];
+  need(handLessonPlates(due, { elements }, { elements: [plate] }).length === 1, 'plate collision');
+  return { ...file, elements: [...elements, plate] };
+}

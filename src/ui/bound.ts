@@ -14,6 +14,7 @@ import { KEPT_SCREEN, bindKept, keptMoment } from './kept-notice';
 import { loadedLayout } from './layouts';
 import type { LayoutFile } from './layouts';
 import type { RunUiFacts } from './run-moments';
+import { secondTransept } from './lay-second-transept';
 
 const found = import.meta.glob<BinderModule>('./binders/*.ts', { eager: true });
 
@@ -56,7 +57,11 @@ export function bound(screen: string, file: LayoutFile, state: State | null, ui:
       return { ...file, elements };
     }
   }
-  return bindOne(screen, file, state, ui, live, sibling, view, flashing);
+  const ordinary = bindOne(screen, file, state, ui, live, sibling, view, flashing);
+  if (live && state && file.shape === 'sideways_phone' && file.text_scale === 1 &&
+      state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 2 && screen === file.screen_id)
+    return secondTransept(file, ordinary, state, ui as RunUiFacts, sibling, view, flashing);
+  return ordinary;
 }
 
 const LOST = 'controller_lost';

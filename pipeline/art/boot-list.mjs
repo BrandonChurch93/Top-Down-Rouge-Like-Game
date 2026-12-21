@@ -112,6 +112,16 @@ export function layoutScript(id) {
   return `layouts-${m[3]}${m[4] ?? ''}-${m[1]}${device === undefined ? '' : `-${device}`}`;
 }
 
+/** The screens, the fusion helper and the relic table binding. Leave the layout loader and the lazy tables on their own seams.
+ * @param {string} id
+ * @returns {string | null}
+ */
+function screenScript(id) {
+  if (/[\\/]src[\\/]ui[\\/](?:layouts|window-rule|face-table|laid-map)\.ts$/.test(id)) return null;
+  return /[\\/]src[\\/](?:ui[\\/](?:[^\\/]+|binders[\\/].+)|sim[\\/]chests[\\/]after|data[\\/]relics)\.ts$/.test(id)
+    ? 'screens' : null;
+}
+
 /**
  * THE BUILD'S SCRIPTS, CUT BY THE FOLDERS' SEAMS: what vite.config.ts gives the bundler as
  * `build.rollupOptions.output` (the lend of that word, the lead's mail of Dec 6, 2026, 8:28 AM MT). Without it
@@ -128,11 +138,15 @@ export function layoutScript(id) {
  *             script reads a few files of them, and a script's first line waits for every script its first
  *             lines ask for. MEASURED with the world in one script: the page's script waited for 41 scripts of
  *             6,899,272 B and the mark's fill stood 6.9 s at 1,000,000 bytes a second before it was watched;
+ *   screens   the screens and binders, not the app. Fusion alone asks for sim/chests/after.ts: leaving it
+ *             with the app would send the screens back to the game. The cards read relics.items at
+ *             import time, so the screens need the binding in data/relics.ts here too. Leave the JSON in
+ *             the lists group and the late tables late;
  *   contract  the words the rules, the world and the screens share (src/sim/contract), one script whoever reads
  *             them. MEASURED without it on the head of T54 (e962ba75): a file of the contract that no rule reads
  *             (pieces.ts) was laid inside the game's script, and the world's script asked the game's for it;
  *   data      every other list (.json), kept apart as the library is, in pieces near `PIECE`.
- * What is in no group lies where the bundler lays it: the game's script (the screens and the app), the rules'.
+ * What is in no group lies where the bundler lays it: the game's script (the app), the rules'.
  * WHY BY SEAMS: a script runs after the scripts its first lines ask for, so a cut is safe where the files of one
  * side never ask for the other's: a list asks for nothing, the library for the library alone, the world for
  * nothing of the screens or the app. MEASURED: a cut by size alone, across the folders, stopped the page at its
@@ -147,6 +161,7 @@ export function scripts() {
         { name: 'library', test: /[\\/]node_modules[\\/]/, priority: 4, entriesAware: true },
         { name: 'layouts', test: /[\\/]src[\\/]ui[\\/](?:layouts|window-rule)\.ts$/, priority: 3, includeDependenciesRecursively: false },
         { name: 'world', test: /[\\/]src[\\/](?:world|scenes)[\\/].*\.ts$/, priority: 3, entriesAware: true, includeDependenciesRecursively: false },
+        { name: screenScript, priority: 3, entriesAware: true, includeDependenciesRecursively: false },
         { name: 'contract', test: /[\\/]src[\\/]sim[\\/]contract[\\/].*\.ts$/, priority: 2, includeDependenciesRecursively: false },
         { name: 'data', test: /\.json$/, priority: 1, entriesAware: true, maxSize: PIECE },
       ],

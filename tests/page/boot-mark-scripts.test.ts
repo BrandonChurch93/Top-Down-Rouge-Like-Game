@@ -292,4 +292,34 @@ describe('the game\'s own build', () => {
     expect(map).toHaveLength(1);
     expect(asks(map[0]!).filter((a) => data.includes(a)).length, 'scripts of lists the layouts\' map asks for').toBeGreaterThan(0);
   });
+
+  it('7. the game reaches the screens but no screen reaches the game through static imports or re-exports', async () => {
+    const { parseAst } = await import('rolldown/parseAst');
+    const named = (name: string) => files.filter(f => bare(f) === name || bare(f).startsWith(name + '~'));
+    const game = named('game'), screens = named('screens');
+    expect(game).toHaveLength(1);
+    expect(screens.length).toBeGreaterThan(0);
+    const edges = new Map<string, string[]>();
+    function reach(roots: string[]) {
+      const seen = new Set(roots);
+      for (const f of seen) {
+        if (!edges.has(f)) {
+          const next: string[] = [];
+          for (const node of parseAst(code.get(f)!).body) {
+            if (node.type !== 'ImportDeclaration' && node.type !== 'ExportNamedDeclaration' && node.type !== 'ExportAllDeclaration') continue;
+            if (!node.source) continue;
+            const path = node.source.value;
+            if (!path.startsWith('./') || !code.has(path.slice(2))) throw new Error(f + ' asks for ' + path);
+            next.push(path.slice(2));
+          }
+          edges.set(f, next);
+        }
+        for (const dep of edges.get(f)!) seen.add(dep);
+      }
+      return seen;
+    }
+    const forward = reach(game);
+    expect(screens.some(f => forward.has(f))).toBe(true);
+    expect(reach(screens).has(game[0]!)).toBe(false);
+  });
 });
