@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 21, 2026, status 519. 2:44 AM MT checkpoint on Astra. Phase 2 in progress. Play review 1 delivered. MEASURED: private 799 keeps gear through two clean pen taps, and long reads do not choose a card. Held back after two pen edge cases and early presses on a restored PC hand failed. No public change. STATED about 36 percent; Jan 13, 2027 tentative. No decision needed.
+
 - Dec 21, 2026, status 518. 1:59 AM MT checkpoint on Astra. Phase 2 in progress. Play review 1 delivered. MEASURED: trial 786 keeps the equipment, three distinct Level Up choices and the Charges lesson visible on a sideways phone at 150 percent. Banish help no longer hides the other tools. No change to public play. STATED about 36 percent; Jan 13, 2027 tentative. No decision needed.
 
 - Dec 21, 2026, status 517. 12:53 AM MT checkpoint on Astra. Phase 2 in progress. Play review 1 delivered. MEASURED: private upright Level 3 at 150 percent shows the Longbow attack before Frost Breath without losing the other choices or four tools. Sideways at 100 percent, New repeats and equipment disappears at Level 3. No public game change. STATED about 36 percent; Jan 13, 2027 tentative. No decision needed.
@@ -1672,9 +1674,15 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 735 - Banish Covers Censer and Two Tools - 852x393.jpg. 164533 B SHA256 af846c4b8bb1a56e2102476f7bcb800f0741bc9c7b18e995fead23ec8d979b79.
 - Dusk Knight - Screenshot 736 - Banish Beside All Four Tools - 852x393.jpg. 178345 B SHA256 85297f109592bbac30fff1e9e7ebe8d3fcdf120943949330878b481b072245ce.
 
-Next screenshot number: 737.
+- Dusk Knight - Screenshot 737 - First Choices After Two Pen Taps - 852x393.jpg. 122488 B SHA256 4cac4eda81a38c99b5faec68e53838c33916e3464e15fa467baeac5b4226be89.
+- Dusk Knight - Screenshot 738 - Both Tips at 125 Percent - 852x393.jpg. 134504 B SHA256 efa198629277914e2e2e3475fdf524bd0495d32a8789ddb70a75597293703502.
+- Dusk Knight - Screenshot 739 - Frost Breath Beside the Choices - 852x393.jpg. 135479 B SHA256 7e17b2167da08c42f53afaf33f069a21330abcc56de5bde4f571f12d3b0438d8.
+
+Next screenshot number: 740.
 
 ## Clock
+
+Dec 21, 2026, status 519. MEASURED: prior status Dec 21 at 2:08:02 AM MT. Phase 2 build 304.08 h at 2:42 AM MT. Game quality 0 h used, 18 left; film 0 used, 18 left. Score and lowest unit UNKNOWN. Zero film renders and no ElevenLabs calls.
 
 Dec 21, 2026, status 518. MEASURED: prior status Dec 21 at 1:01:47 AM MT. Phase 2 build 303.46 h at 1:56 AM MT. Game quality 0 h used, 18 left; film 0 used, 18 left. Score and lowest unit UNKNOWN. Zero film renders and no ElevenLabs calls.
 
@@ -2170,6 +2178,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 21, 2026, status 519. Keep focus available while refusing to arm before the renewed guard (B5 and 037 rule 10). Test both sides of the opening. Reject pen events without carrying a permission to the next picture. Give the two tips room without shrinking the words. No new reference, override or open Planner pick.
 
 - Dec 21, 2026, status 518. Keep the landscape fix on the trial pending broader acceptance. A harmless pen contact may keep the picture, never the right to choose from an old picture. Keep both frame timings in regression tests. Do not count an unseen lesson or invent a replay after restoring a partial ride. No new reference, override or open Planner pick.
 
@@ -3313,6 +3323,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 21, 2026, status 519. The missed pen and canceled sequence need regression proof. Enter, 1 and mouse across Resume need a fresh press. Check actual first frame timing, not just an isolated late bind; no teaching credit for an unseen message. At 125 the gold outline can stay on a different card from the one being read. O1569 Lance on the Greatsword plinth, O2673 geometry, release checks and real device speed open. GPU gain UNKNOWN.
 
 Dec 21, 2026, status 518. Mixed input: test a second pen contact before redraw, then switching to keyboard. Test a saved first choice before and at the new input gate, rotation, insets, larger screens and fresh-run replays. The 15 expected O2673 geometry cases are not a count of observed player failures. O1569 loadout Lance on Greatsword remains. Hardware speed and GPU gain UNKNOWN. Full release checks still due.
 
@@ -5394,6 +5406,11 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 21, 2026, status 519. MEASURED: 799 private browser, sideways phone 852 by 393, Text 100. Two synthetic pen down/up pairs on the first fitted choice with and without an intervening paint. On the redraw 12 slots, XP and three New labels. The 1 key gave one Lance on each path and on the direct control. No physical pen claim.
+MEASURED: 125 percent, same private trial, real RIDE then scripted touches, 56/56 checks. First choice showed both tips. Neither repeated after 240 assisted steps (40 aimed). Seven holds including a slide spent nothing and chose nothing. Separate taps equipped Lance then Longbow. Software frames over half a second 195/231; zero automatic pauses. This is not phone speed.
+MEASURED: 799 passed 1439 ordinary checks in 161 files, 220 suites plus the same 15 expected O2673 cases (4/9/2). Focus 39/39, boot 13/13. Separate later and rotation diagnostics 16/16. First saved hand at 125 earned the tips at tick 607. A first bind delayed until 608 or a full delay later, with no earlier binds, remained ordinary and earned neither. No real missed frame inferred.
+MEASURED: extra boundary checks 12/14, playback 10/10. Bare edge or cancel then repeat followed by the next card pen lost all 12 slots and the XP bar. Separate wide adapter checks 9/12. After restoring an earned hand, Enter, Digit1 and mouse down one tick early, up at equality, each armed and sent input. Fresh controls worked. These are component tests, not browser events. Do not promote.
+
 Dec 21, 2026, status 518. MEASURED: 786 private browser at 852 by 393, Text 100/125/150: 50/50, 56/56, 56/56 lesson checks. At 150, 772 passed only 39/56. At 100 and 150, Choose on the first hand and Charges on the next. At 125 both on the first, neither repeated. Real RIDE then scripted touches. Seven holds per run, one with a slide, no spend or pick. Separate taps earned Lance then Longbow; 240 assisted steps, 40 aimed, between choices. Slow software frames over half a second: 167/206, 200/236, 197/231. No automatic pauses. Not handset speed.
 MEASURED: private build 786, four matching output sets of 1131 files. 161 files, 220 suites, 1439 ordinary tests passed plus 15 expected O2673 cases (4/9/2). Focus 22/22 includes the first Level 3 picture with and without drawing tick 910. Boot 13/13. Compiler and plan checks clean. Verified trial commit against the two independent tree projections and all suite blobs, 202 distinct paths in the combined check. Not the full release suite.
 MEASURED: on 786, repainting after a pen contact at 100 percent could show six New labels and lose the equipment and XP rows without equipping anything. Number 1 equipped Lance only once on all three routes. Private 793: 9/9 focused cases including a fresh paint before accepting a new touch. Separate private 794: 6/6 including resuming a saved second hand at 125 percent during a Censer press. Old lift inert, new tap one Censer. Core tests, not a browser or replay pass.
@@ -6178,6 +6195,9 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 21, 2026, status 519. At 2:43 AM MT three active helpers on Astra: first submitted frame, tip spacing and pen regression. Below ten because the browser and suite runs finished, the next joint build needs their fixes and the lead machine has room only for small receipts. No model or effort changes.
+Prior guards retained. Page size job below memory admission. Compiler parser syntax fault before typecheck, no result. Pen verifier replaced before checkout. Spacing checker treated a root browser path as relative: independent offline completion required before install. Stopped jobs are not passes.
+
 Dec 21, 2026, status 518. At 1:58 AM MT five helpers running on Astra: double pen, first hand restore, compiler closure and two independent private page checks. Below ten because the landscape and startup teams finished their trials; the next browser tests need matching builds. No model or effort switch.
 One page worker stopped at 6641 MiB before launch, under its 6650 MiB admission floor. Replacement separate. TypeScript graph check paused on two test-only literal imports with type assertions; check them separately. Preserve all stopped runs, no lowered gates.
 
@@ -6565,6 +6585,8 @@ none
 none
 
 ## Push log
+
+- Dec 21, 2026, status 519. MEASURED: main 40919ba5005996b1f85b0218f126c685e028b74e, trial/level-up-786 3003e591e0e0f81154e3e8876346fdb211135528, prior notes 39ce8669614835b8a1ce65e7b1dba51ff4066db6. No game branch promoted. Working copy: Dec 20 1:43 AM main hosted at 2:18 AM MT.
 
 - Dec 21, 2026, status 518. MEASURED trial/level-up-786 3003e591e0e0f81154e3e8876346fdb211135528, one child of trial/level-up-723 c81013ea86d61f81646fa039cf0b7284f0e20895. 30 files, 9 changed, 21 added, no force. Main 40919ba5005996b1f85b0218f126c685e028b74e unchanged. Prior notes c43a5e12039100e7473ff54de7490aef8dbb7e2d. Working copy: Dec 20 1:43 AM main hosted at 2:18 AM MT.
 
@@ -7004,6 +7026,11 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 21, 2026, status 519. LOOKED AT and shared 737 to 739. Full sideways phone frames reduced to a third of the canvas. These are software views of the private trial.
+- 737: Lance, Blight Curse and Trolls Heart after two pen contacts. Equipment, XP, four tools and one New label per card still visible.
+- 738: both instructions at 125 percent; the end of relic nearly meets Reroll. The Lance gives Halo and Blight Curse gives Blight Veins.
+- 739: holding Longbow shows Stage 1 of 3 and the cold cone. Censer and Iron Bulwark still readable. The gold rim on Censer can draw the eye away from the Longbow detail.
 
 - Dec 21, 2026, status 518. LOOKED AT and shared 733 to 736, same landscape Level 3 at 150 percent, 772 before and 786 after. Whole software frames at a third of the drawing size. Not public changes.
 - 733: Charges missing. New twice per card. Only Censer explained in full.
