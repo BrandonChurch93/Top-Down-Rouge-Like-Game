@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 21, 2026, status 528. Phase 2 on Astra. MEASURED: one Blight Curse pick each on PC and tablet. On tablet the right pane explains the held card but the left highlight stays on the Lance. Private tests of a display-only fix under way. The PC first instruction survived all five sampled choice pictures. No game change to main or hosted play. Play review 1 open, no stop.
+
 - Dec 21, 2026, status 527. Phase 2 on Astra. MEASURED: the first tip stayed in all seven sampled PC choice frames at 150 percent text. The tablet keyboard no longer moves the cards on focus and the controller hints switch back to touch in focused checks. The two patches are together in a private test build. No change to main or the hosted copy. Play review 1 stays open without stopping work.
 
 - Dec 21, 2026, status 526. Phase 2 on Astra. MEASURED: Level 3 on the test tablet now shows one New per card at 125 percent. Holding Longbow still explains Frost Breath. On PC at 150 percent the first instruction went missing. The PC correction passed 12 focused checks; a browser retest is still due. Play review 1 open, no decision needed. Main and the hosted copy unchanged.
@@ -1745,9 +1747,17 @@ Dec 21, 2026, status 527. LOOKED AT and shared. Reduced software browser capture
 - Dusk Knight - Screenshot 772 - Missing Tip as Blight Curse Is Chosen (800x978 jpg)
 - Dusk Knight - Screenshot 773 - Thunder Bell and Static Charge at Level 3 (800x450 jpg)
 
-Next screenshot number: 774.
+Dec 21, 2026, status 528. LOOKED AT and shared. Private W1010 software browser captures, 150 percent text, assisted input. Not hardware, not approval. Before the PC owner label and tablet highlight changes.
+- Dusk Knight - Screenshot 774 - Blight Curse on PC (960x540 jpg)
+- Dusk Knight - Screenshot 775 - Thunder Bell at Level 3 (960x540 jpg)
+- Dusk Knight - Screenshot 776 - Lance Highlighted on Tablet (1024x768 jpg)
+- Dusk Knight - Screenshot 777 - Holding Blight Curse on Tablet (1024x768 jpg)
+
+Next screenshot number: 778.
 
 ## Clock
+
+Dec 21, 2026, status 528. MEASURED 11:04 AM MT: prior status 10:37 AM. Phase 2 build 311.56 h. Quality not started. Game quality 0 h used, 18 h left. Film quality 0 h used, 18 h left. Project score and lowest unit UNKNOWN; no comparison sets. No film render or ElevenLabs use.
 
 Dec 21, 2026, status 527. MEASURED at 10:26 AM MT: previous status 9:31 AM MT. Phase 2 build 310.93 h. Game quality 0 used, 18 h left; film 0 used, 18 h left. Quality not started. Project score and lowest unit UNKNOWN. Zero film renders, zero ElevenLabs calls.
 
@@ -2261,6 +2271,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 21, 2026, status 528. Separate the read highlight from selection. While a finger rests on a different row, show that row with its detail, preserve the open card for a cancelled gesture and keep tools unchanged. Test all reachable open and read pairs. Name the PC weapon on the shared strip without removing the other choices. No approval, new reference, override or open Planner pick.
 
 - Dec 21, 2026, status 527. Keep the tip through the choice until the first hand closes. Test controller button labels separately from the stationary card layout. Keep the charges tip on Level 3 where both tips cannot fit. The wide detail strip in 773 can read as if all three choices grant Static Charge; make its owner clearer without dropping the other two descriptions. No override, new reference or open Planner pick.
 
@@ -3422,6 +3434,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 21, 2026, status 528. O2673: 15 marked checks still open, four first tips, nine tool tips, two spacing. Separate red checks: the staged Frost Breath line, Xbox first tip, the tablet rim and O1569 (both Loadout weapons use knight.webp; a proper Greatsword picture needs look work). Two full type runs stopped at memory guards, not passes. The 168-test-file check isolated two diagnostics at hand-clerestory-route.ts:227. Checked a local alias in reduced scope: both diagnostics gone. Full types, device performance and actual controller play UNKNOWN.
 
 Dec 21, 2026, status 527. Check the combined code across all five test groups, startup, full types and both independent production builds, then in the browser. O2673: keep the 15 marked lesson failures visible, four first tips, nine tools tips and two spacing checks across ten window and size pairs. Compare all twelve pairs against both the native layouts and the on-screen routes. Do not call the older marks fixed. O1569 Loadout Lance on Greatsword open. Physical devices and speed UNKNOWN.
 
@@ -5523,6 +5537,9 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 21, 2026, status 528. MEASURED: verified raw results for five W1010 test groups. 1486 ordinary passes and one unexpected failure (staged Frost Breath), plus the 15 known marks. Separate startup 13 passed. Focused stage 18/18; expanded reproduction 4/6 then 6/6 with the change. Strip owner 13/14 then 14/14. Controller binder 13/14. Tablet rim 8/9 with the old card lit on hold and over Reroll. Loadout 5/6.
+Y1067 both Longbow changes together 20/20. Y1068 reduced strict types passed, not full. Y1076 nine tablet checks in progress. Independent private work; no full promotion on focused results. Checks AB 265/530 s, C 90/180, W 200/400, P 320/640, S 480/960 or types 180/360. Keep preflight scanner refusals distinct from game results. Y1080 virtual Xbox browser test (420/840) stopped on a worker at title before confirmed 150 percent or Ride. Exit 1; terminal check also lacked expected certificate profile files. No controller verdict from that attempt.
+
 Dec 21, 2026, status 527. MEASURED before combining: PC 12/13 to 13/13 on identical focused checks. At 150 percent tablet the 8-case suite went 6 to 7 passes. Expanded to ten it went 8 to 9; Iron Bulwark text recovered, ArrowRight still changed the target rectangles. On the same 13 tests, 10 passed at first, 11 after the layout fix and 13 after adding the controller change. Includes Xbox, PlayStation and Nintendo prompts and switching to touch. Not hardware.
 Combined targets, NOT results: 168 test files, ordinary 288 + 311 + 425 + 439 + 24, plus 15 marked in group 3; startup separately 13. AB 265/530 s, C 90/180, projection 200/400, static scan 320/640, groups 480/960 each, startup 240/480, types 180/360, builds 100/220 each. Separate private machines. Retain stops and partial logs. One earlier layout tester stopped before checkout. Static checks distinguish 5241 tracked test paths from 5174 selected, and 68 source glob calls from 12 more in tests. The boot test calls Vite directly.
 
@@ -6348,6 +6365,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 21, 2026, status 528. MEASURED 11:04 AM MT: six helpers. Y1067 combined text checks, Y1068 reduced compiler, Y1076 tablet test; Y1012, Y1058, Y1043 on observer, read review and controller geometry respectively. First three through 12:20-23 PM incl final six min drain. Later Y1017 browser trace, then static follow-up, and Y1058 expanded checks. Not ten independent runs: review and join the fixes before fresh builds and device views. Y951 notes only when asked.
+
 Dec 21, 2026, status 527. MEASURED at 10:26 AM MT: nine on the private build. Y1010, Y1011, Y1012, Y1020 and Y1014 groups 1 to 5; Y1015 startup; Y1016 tablet and Y1017 PC builds; Y1018 whole-project types. Y1019 layout assessment returned. No tenth test group: the next browser runs need both matching builds first. Each has 80 min including setup, last six to drain, ending about 11:42-43 AM MT. Y951 notes only on request. No authority to push game code.
 
 Dec 21, 2026, status 526. MEASURED at 9:23 AM MT: Y997 PC browser retest and Y999 tablet keyboard and touch test. Fewer than ten: both changes must clear their own checks before testing the combined build. Y997 drains by 10:25 hard 10:32, Y999 by 10:36 hard 10:42 MT. Y951 notes only when called. Other returns and stopped jobs preserved. No game push authority.
@@ -6755,6 +6774,8 @@ none
 none
 
 ## Push log
+
+- Dec 21, 2026, status 528. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e, trial/level-up-875 5793922d7e29d2467a681faa866e73b7a79606b4, notes parent 34a0849311e455e92975784c052841d3fe333783. This push is progress only. W1010 tree 68a6bc8f262c6e15dcb4410767ab4ada81225e0d remains private. STATED overall about 36 percent; Jan 13, 2027 tentative, not a commitment.
 
 - Dec 21, 2026, status 527. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e, trial/level-up-875 5793922d7e29d2467a681faa866e73b7a79606b4, notes parent 39a5bcddb4df2766a80c2113ea09c6fa5bd0c51a. Only this log update. Joined tree 68a6bc8f262c6e15dcb4410767ab4ada81225e0d (22 changed, 10 new relative to 875) projected, not promoted. STATED estimate about 36 percent complete; Jan 13, 2027 tentative.
 
@@ -7213,6 +7234,8 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 21, 2026, status 528. MEASURED, LOOKED AT. 774: PC frames 153 to 157, choice steps 5, 6, 11, 12 and 18 kept Choose a weapon or relic, uncredited until close 158. Two focus losses and resumes before one pick at 607. 775: Level 3, Thunder Bell focused, Static Charge reads like a shared benefit. 776 and 777: first card open. The pane changes to Blight Veins, the gold rim does not. The slide over Reroll and lift spent nothing. A new tap opened Blight Curse; a separate confirmation at 694 equipped it. One Reroll, Hold and Banish each left. Slow software test, 105 of 128 pictures over half a second, not a device speed measure.
 
 - Dec 21, 2026, status 527. MEASURED, LOOKED AT. 770: first rest, tip present. 771: the Lance retains its attack and Halo text when focused. In 772 above, the PC observer exited 2 UNKNOWN. Tip missing from six sampled choice frames 159-164; one Blight Curse pick at gate 617. Below, with the change it is present on release. Different runs, choice steps 5 and 0 of 24. Only step 0 has a choice image on the new run.
 - Corrected run: tip composed on 142-158 including choice steps 0, 1, 2, 3, 9, 15 and 21. One key 2 pick at gate 621, no tool charge spent. First tip credited on close at 159. 773: Level 3, Thunder Bell in focus, Static Charge and the charges lesson; the first tip did not repeat. No second choice or close observed. Untested frames, compositor timing and second lesson credit UNKNOWN.
