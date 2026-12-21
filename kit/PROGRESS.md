@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 21, 2026, status 530. Phase 2 on Astra. MEASURED on the private candidate: two clear pixel rows under the g of Longbow at 150 percent on PC. Keyboard 2 and a virtual Xbox A each took exactly one Blight Curse. The next hand shows it equipped. No change to main or hosted play at this checkpoint. Play review 1 open; work continues.
+
 - Dec 21, 2026, status 529. Phase 2 on Astra. MEASURED: the PC detail names Thunder Bell before explaining Static Charge. On tablet the gold border follows Blight Curse during a long press. Sliding over Reroll and lifting spent nothing. Found the g of Longbow touching the middle diamond. Trial only; main and hosted play unchanged. Play review 1 open, work continues.
 
 - Dec 21, 2026, status 528. Phase 2 on Astra. MEASURED: one Blight Curse pick each on PC and tablet. On tablet the right pane explains the held card but the left highlight stays on the Lance. Private tests of a display-only fix under way. The PC first instruction survived all five sampled choice pictures. No game change to main or hosted play. Play review 1 open, no stop.
@@ -1761,9 +1763,17 @@ Dec 21, 2026, status 529. LOOKED AT and shared. Assisted software browser views 
 - Dusk Knight - Screenshot 780 - Longbow and Its Rank Diamonds - 1020x285.png
 - Dusk Knight - Screenshot 781 - Holding Blight Curse Over Reroll on Tablet - 1024x768.jpg
 
-Next screenshot number: 782.
+Dec 21, 2026, status 530. LOOKED AT and shared. Assisted software Chromium, private 1151 client, 1920 by 1080 with 150 percent text, not physical hardware. 782 and 784 reduced, 783 enlarged three times, 785 both deals reduced and stacked. No approved look or public update.
+- Dusk Knight - Screenshot 782 - Longbow and Thunder Bell at Level 3 - 1120x630.jpg
+- Dusk Knight - Screenshot 783 - Two Clear Rows Under Longbow - 1020x285.png
+- Dusk Knight - Screenshot 784 - Blight Curse on Release - 960x540.jpg
+- Dusk Knight - Screenshot 785 - Xbox Buttons on Both Level Ups - 1120x1260.jpg
+
+Next screenshot number: 786.
 
 ## Clock
+
+Dec 21, 2026, status 530. MEASURED 12:40 PM MT: previous status 12:18 PM. Phase 2 build 313.14 h. No quality time started: game 0 h used, 18 h left; film 0 h used, 18 h left. Project score and lowest unit UNKNOWN, no comparison sets. Film renders and ElevenLabs credits 0.
 
 Dec 21, 2026, status 529. MEASURED 11:54 AM MT: last status 11:16 AM. Phase 2 build 312.37 h. Quality not started: game 0 h used, 18 h left; film 0 h used, 18 h left. Project score and lowest unit UNKNOWN, no comparison sets. No film renders or ElevenLabs use.
 
@@ -2281,6 +2291,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 21, 2026, status 530. Keep the common name and rank spacing, not a Longbow-only type change. Preserve the keyboard numbers but show the real tool buttons without card numbers on controller. Do not count a stalled tablet run or a test with a monitoring gap. For a fresh tablet pass, allow Resume only for a documented field stall. No input to advance the next Level Up, and no interruption during a hand. No new reference, override, approval or open Planner pick.
 
 - Dec 21, 2026, status 529. Keep the earned second deal on the same surface for the spacing test. A fresh redraw of the first deal cannot prove the gap. Test one shared shift of all three titles and rank rows rather than making one name smaller. Separate the tablet held look from the saved selection. Test the controller change through the actual presentation and input refresh before accepting a headless fix. No new approval, reference, override or open Planner pick.
 
@@ -3446,6 +3458,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 21, 2026, status 530. O2673 remains: four first instruction, nine tool instruction and two spacing expectations still marked. These are not passes and the actual PC gap does not settle them. Tablet earned second deal and slide off the card need a page result. O1569: Loadout uses the Lance picture for Greatsword. Full type check, whole gate, physical controller and real device timing not proved. Keep full compiler away from the small machines.
 
 Dec 21, 2026, status 529. O2673: 15 marked checks remain, four first tips, nine tool tips, two spacing. Staged Frost Breath and tablet reading now pass on 1082. New PC 150 Longbow regression and controller navigation are separate. O1569 still open: Greatsword and Lance use the same Loadout picture. Full types UNKNOWN after memory stops; do not repeat on small hosts. Device performance, physical controller and second tablet deal under touch not proved.
 
@@ -5551,6 +5565,9 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 21, 2026, status 530. MEASURED 12:42 PM MT: rechecked 1151 groups 1/3/4 and 1163 group 5 from native pairs, 125 files in 183 suites: 296 + 425 + 439 + 34 = 1194 ordinary passes plus 15 explicit expected failures. Seal e879e715f74b393107ff25ab06bfd9eb1a6dc5e7db8d0c51ef9a1476ab71b060. Startup 13/13 separate. No old group 5 double-count or interrupted group 2. Not one run of the full gate.
+Private 1163 differs from 1151 only by binding the checked values in tests/ui/hand-bay-continuity-stage.test.ts before closures. Reduced TS 7.0.2 diagnostic after the three test errors: direct exit zero in 16.42 s, both streams empty. Includes all src, config, non-test inputs and 168 named test roots, not every test. Receipt 96b4ecd871252fb7588e5f2c2f1694b6834c5834a67e7f47925beea02b124273. Client unchanged. Initial tablet attempt picked Lance then stopped before next offer; do not infer success.
+
 Dec 21, 2026, status 529. MEASURED on the exact 1082 trial: five disjoint groups, 168 files, 227 suites. Ordinary passes 294 + 303 + 425 + 439 + 30 = 1491. The 15 marked cases are not passes. Boot scripts 13/13 separate. Native report checks against titles and exact coverage, evidence 30fd7b99c5ec2a3f42b52112c24fe5580252efa3b22532a7071627e86674ed3e. No promotion.
 Y1076 tablet 9/9 then in combined 30. PC controller W1093 14/16; W1101 duplicate buttons declaration, zero tests. W1131 local rename then 16/16 without browser, not in trial. PC W1123 14/15, one failing test with ten assertions, five rank boxes before and after focus, -4 clear rows vs at least 2. Not ten failed tests. Two independent next tests on fresh hosts. AB 265/530 s, C 90/180, W 200/400, P 320/640, S 480/960. Y1140 corrected a preflight count of 425 ordinary plus 15 marks; not a game run.
 
@@ -6382,6 +6399,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 21, 2026, status 530. MEASURED 12:40 PM MT: four active Astra helpers. Y1164 reduced types, Y1165 three-file group 5, Y1166 replacement group 2, Y1168 tablet proof. 80 min per dispatch including six to drain. AB 265/530 s, C 90/180, W 200/400, P 320/640, S 480/960, TYPE 180/360, D 100/220, E if authorized 420/840. Less than ten because only these independent checks remained before joining; do not duplicate a completed run. Y951 for notes only when asked.
+
 Dec 21, 2026, status 529. MEASURED 11:55 AM MT: two test helpers on Astra, Y1139 applying only the spacing fix to the failing PC case, Y1140 checking the earned second set of tablet choices and tools. Limit 80 min from 11:54 including final six for drain. Less than ten: two distinct new regressions ready; do not duplicate runs or rebuild before combining verified work. Y951 for notes only when asked.
 
 Dec 21, 2026, status 528. MEASURED 11:04 AM MT: six helpers. Y1067 combined text checks, Y1068 reduced compiler, Y1076 tablet test; Y1012, Y1058, Y1043 on observer, read review and controller geometry respectively. First three through 12:20-23 PM incl final six min drain. Later Y1017 browser trace, then static follow-up, and Y1058 expanded checks. Not ten independent runs: review and join the fixes before fresh builds and device views. Y951 notes only when asked.
@@ -6793,6 +6812,8 @@ none
 none
 
 ## Push log
+
+- Dec 21, 2026, status 530. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e, trial/level-up-1082 0316330c04630e90e91b2b9d0cb9eec8a45ca388 over trial/level-up-875 5793922d7e29d2467a681faa866e73b7a79606b4. Private projection 1163 over 875: 26 modified, 10 added; root 71a36a3709f1caec3698e82df25733682a814405, src ef7892f3d7c9b80b31d6713953a09a402e5373be. Notes parent 7fb7c139ba012a328896e5bf8b96ac43402a729e. This push progress only. STATED about 36 percent overall, Jan 13, 2027 tentative.
 
 - Dec 21, 2026, status 529. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e unchanged. trial/level-up-1082 0316330c04630e90e91b2b9d0cb9eec8a45ca388 over trial/level-up-875 5793922d7e29d2467a681faa866e73b7a79606b4, 24 modified and 10 added files, tree f5ff231f2adfc716926b2c51b79aa06cd8904fd1. No data or stored ride changes. Notes parent 23cddef22049bb6096204dbb4f8c829f7a72f893. This push progress only. STATED overall about 36 percent and Jan 13, 2027 tentative.
 
@@ -7255,6 +7276,8 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 21, 2026, status 530. MEASURED and LOOKED AT. 782-783: the last ink of Longbow sits on row 486, the diamond starts at 489. Rows 487 and 488 stay free on pictures 309 and 310 before and after automatic focus, and in virtual Xbox 305 and 306. 784: 2 down 153, up 158, one pick at 629, first instruction credited on close 165. Four field resumes. 785: Right moves the border at 139. A down 146, up 150, one pick at 627, close 155. Three field resumes. Both hands show X, LB, Y and RB with no number shortcuts. Charges intact. The first lesson gives way to the tools lesson; the next hand explains Thunder Bell and Static Charge. No physical controller or speed claim.
 
 - Dec 21, 2026, status 529. MEASURED and LOOKED AT. 778: PC pictures 155 to 160 kept Choose a weapon or relic; first credited on close 161. Two focus losses and resumes before one pick at 614. 779: at 306 the next Level Up includes the tools lesson, three weapon attacks and the name Thunder Bell on both card and effect strip. 780: the third diamond touches the g. 781: the underlying selector stayed on the Lance while the painted rim and reading pane showed Blight Curse. Touch moved onto Reroll and lifted. No pick, no charge, Lance restored. Fresh tap opened Blight Curse; separate confirmation equipped it once at 703. One Reroll, Banish and Hold left each. Assisted software steps, not device timings.
 
