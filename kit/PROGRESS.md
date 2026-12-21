@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 20, 2026, status 508. 6:26 PM MT checkpoint on Astra. Phase 2 active; Play review 1 delivered. MEASURED private tests at tablet text sizes 100 and 125: one New per card instead of two after Banish and on the next Level Up. Separate 150 test with Iron Bulwark first: all three choices can now be inspected. Not live. STATED about 36 percent; Jan 13, 2027 planning estimate. No decision needed.
+
 - Dec 20, 2026, status 507. 6:00 PM MT checkpoint, Astra. Phase 2 active. Play review 1 delivered. MEASURED private tablet checks at 125 after Banish: all seven mixed-input histories lost the charges line, then all kept it. No game change on main or public play. STATED about 36 percent, Jan 13, 2027 for planning. No user decision needed.
 
 - Dec 20, 2026, status 506. 5:31 PM MT checkpoint on Astra. Phase 2 active, Play review 1 delivered. MEASURED the touch-only tablet check at 125 kept both tips. A mixed-input trace at 100 still lost the charges tip. Private work, not in public play. STATED about 36 percent, Jan 13, 2027 for planning. No user decision needed.
@@ -1596,9 +1598,15 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 692 - Missing Charges Tip at 125 Percent - 1024x768.jpg. 99950 B SHA256 b5eaa18119722d1be6a04e80c59c8270c59b2f967ce988a27017ab99e329ac7a.
 - Dusk Knight - Screenshot 693 - Lance Equipped and Frost Breath Offered - 1024x768.jpg. 99845 B SHA256 91316ae4508e24140e96e24acbb3ef339b57fa0b4eb9832ed82a27be1a4d2831.
 
-Next screenshot number: 694.
+- Dusk Knight - Screenshot 694 - What Banish Does at 100 Percent - 1024x768.jpg. 89120 B SHA256 0c55a5af036ae0f213b6dbad120774d4abf6af58438b4de91769774948bde8c3.
+- Dusk Knight - Screenshot 695 - Both Tips After Banish at 125 Percent - 1024x768.jpg. 91582 B SHA256 9e455756374951d166532660620bc30cbcc61f66120f9e349d2cd337d6706480.
+- Dusk Knight - Screenshot 696 - Level 3 With the Lance Equipped at 125 Percent - 1024x768.jpg. 95248 B SHA256 383cc8bc89806f51781950a6cd557767d1b64f273dd39d62ea8d2785a2de9ffe.
+
+Next screenshot number: 697.
 
 ## Clock
+
+Dec 20, 2026, status 508. MEASURED last delivery 6:04:48 PM MT, Phase 2 build 296.48 h at 6:24:28 PM MT. Game quality 0 of 18 h, film quality 0 of 18 h, neither started. Project score and lowest unit UNKNOWN. No renders or ElevenLabs use.
 
 Dec 20, 2026, status 507. MEASURED previous status 5:39:56 PM MT. Phase 2 build 296.08 h at 6:00:08 PM MT. Game quality 0 of 18 h, film quality 0 of 18 h, neither started. Score and lowest unit UNKNOWN. No film render or ElevenLabs use.
 
@@ -2072,6 +2080,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 20, 2026, status 508. Keep the label repair restricted to rested touch at the confirmed replacement and the following hand. Require fresh tests on the combined files before activation. Do not shrink portrait words, change text or adopt a fourth line to claim a pass. Keep rejected browser logs for diagnosis only; do not repeat a setup that stops at the memory floor.
 
 - Dec 20, 2026, status 507. Keep tablet support narrow: 100 and 125 only, retire the old display on a size change even if the change is reversed before repaint. Demand paired browser checks. Never count the two rejected browser runs as passes. Preserve wording on the upright phone; a fourth line is a private measurement, not a new rule.
 
@@ -3185,6 +3195,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 20, 2026, status 508. Large text and second hands on both phone layouts, joined checks, clean mixed tablet browser proof at 125, stock type check with sufficient memory and remaining acceptance gates. O2673 remains expected, O1569 plinth not approved. GPU gain UNKNOWN. No new override, reference or Planner choice.
 
 Dec 20, 2026, status 507. Mixed input on the built page still needs proof after the fix. Board 607 does not contain the glide or 125 repair. Pending: full 607, controller remap and late presentation, portrait row, 150, type check with more memory and remaining acceptance gates. O2673 stays explicit; O1569 plinth not approved. No proof of hardware speed.
 
@@ -5244,6 +5256,12 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 20, 2026, status 508. MEASURED native reports verified in full by the lead: broad 607 had 1262 ordinary passes and 15 expected O2673, 123 files. Combined 622 with controller and mixed input repairs: 232/232 focused and 1298 ordinary plus exactly 15 expected (4/9/2), 125 files, 184 suites. Board 625 added the private tablet and landscape work, not portrait. 9 modified plus 30 new paths, 32 focused files 249/249 with no skips or marks. Not additive. Its own broad run pending.
+MEASURED separate tablet 150 variant: Iron Bulwark first, one failing check then all 15 passed including the original 14. Seed 20261204 now tells the benefit of Iron Bulwark, Longbow with Frost Breath and Scholars Crown while the first card remains open. The earlier 57 holds match exactly. 60 of 60 admitted in six seeds over two hands, 54 submitted; the six intentionally withheld stay distinct. A fresh pick still selected the first item. This is not the 625 combined result.
+MEASURED separate label repair at 100 and 125: both new tests failed before and after extracting the selection code. 14/14 after repair, including 12 controls. Matched all six observations: one New per card initially, then two per card after Banish and on the next hand became one each. Same offers, charges lesson, seen keys, tick and one pick. Application mirror, not a browser pass or a mixed-input claim.
+MEASURED private Lens618 browser diagnostics: matching 100 touch and mixed replacement image hash and visible text. Both tips through one Banish and a pick there and at touch 125, no repeated tips at the next level. Six New labels instead of three. Software stalls: touch 100 238/278, mixed 100 231/272 and touch 125 228/268. Final metadata checks rejected these runs. Mixed 125 still unproved. No hardware timing claim.
+STATED portrait second deal needs 368.65 pt in 343 for three descriptions at 12 pt with the current frames. Test failed, no activation. The initial postcheck rejected a Vitest cache tag; a later read matched stock. Separate landscape second-hand test failed before its correction; verify the new report. Type diagnostic not launched below its entry floor.
+
 Dec 20, 2026, status 507. MEASURED in reports verified by the lead: broad 594, 117 files, 1228 ordinary passes plus 15 expected O2673 cases (4/9/2); Board 607 focused, 26 files, 196 passed, no skips or expected failures. The paired caption and equipment check had 13 duplicate New readings before and none after, same 12 slots and price. Separate 613 corrected the stock 125 test assumption of zero slots: the baseline has 12. Strict comparison of all 12 at seven boundaries, 7/8 to 8/8. Test repair only.
 MEASURED 603 slow mouse drag off a card and lift, then touch, 100: 26 passed and one failed, then 27 passed; 0 to 21 of 21 charges lines. Separate 611 to 614 at 125: touch alone kept both lines 21/21 before and after. Seven mixed histories went from 0 to 147 of 147, five passive plus eight pairs per history. Single paid Banish removed Blight Curse, Censer in middle, one Lance pick, both tips credited on close. 36/36 including the 27 controls and the 125 to 100 to 125 invalidation. Core and host mirror, not browser proof. No 150 claim.
 MEASURED 610 first lesson alone then tools on the next hand: 0/1 to 4/4, but three 323-wide cards stacked. No activation. STATED y589 is testing equal widths privately. STATED y612: 12/14, two new failures on Space handoff and swapped controller icons, targeted corrections ordered. No changes to ride rules.
@@ -5975,6 +5993,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 20, 2026, status 508. MEASURED five helpers at 6:25 PM MT: two broad suites, labels, landscape and type diagnostics. Below ten because the next joint run depends on fixes, portrait reached its fit limit and three mixed 125 hosts stopped at the memory guard. No duplicate edits.
+
 Dec 20, 2026, status 507. MEASURED seven helpers at 6:00 PM MT: four independent tablet builds for touch and mixed at 100 and 125, one broad suite, portrait and controller. Fewer than ten: the next browser runs depend on these builds and the next joint checks need the binder fixes. No duplicate edits.
 
 Dec 20, 2026, status 506. MEASURED five helpers active besides Builder at 5:31 PM MT: y589 equipment guards and caption evidence, y594 expanded checks, y597 mixed input, y598 compiler. Fewer than ten: browser and controller passes ended, the next browser runs depend on the mixed-input fix, and two edits share one layout file. No parallel writes to that file on a shared branch.
@@ -6335,6 +6355,8 @@ none
 none
 
 ## Push log
+
+- Dec 20, 2026, status 508. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e unchanged. Private trial/level-up-565 e00da05595fc96ef1be90760ce2ccaf0d82c6b47. Prior notes 07d6207a84e6a84dae3d0a20b3a67fba6f3938b5. No game push or deployment. Public copy remains Dec 20 1:43 AM main hosted 2:18 AM MT.
 
 - Dec 20, 2026, status 507. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e unchanged. Private trial/level-up-565 e00da05595fc96ef1be90760ce2ccaf0d82c6b47. Prior notes 54d447936de44f38b173ea895d9c0fc003f5b4d9. No game push or deployment. Play copy remains Dec 20 1:43 AM main hosted 2:18 AM MT.
 
@@ -6752,6 +6774,11 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 20, 2026, status 508. LOOKED AT 694 to 696. Private diagnostic tablet pictures, not the public build. No approval requested.
+- 694: mixed 100 before spending. The Banish description is above all three readable choices; one charge remains. The equipment grid is not shown.
+- 695: touch 125 after spending. Both tips are readable. Censer replaces Blight Curse, Banish is dim at zero. Each card says New twice.
+- 696: touch 125 at Level 3. The Lance sits by the sword, no repeated tutorial and Longbow names Frost Breath. The extra New is still visible. Both pictures predate the separate fix.
 
 - Dec 20, 2026, status 507. LOOKED AT 690 to 693. All are private tablet diagnostic pictures from rejected runs before the latest fixes. 690: Trolls Heart shows max health +10 percent, 0.1 health per second and the Censer evolution while the Lance and Blight Curse are still readable.
 - 691: touch 100 after Banish. Censer fills the middle place, Banish shows zero and the two instructions remain. New repeats and the equipment grid is absent.
