@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 20, 2026, status 505. 5:05 PM MT checkpoint on Astra. Phase 2 active. MEASURED both touch-only tablet browser runs kept the two instructions through Banish. The private mixed-input fix passed eight app tests. Not on main or in public play. STATED about 36 percent, Jan 13, 2027 planning estimate. No user decision needed.
+
 - Dec 20, 2026, status 504. 4:37 PM MT checkpoint on Astra. Phase 2 active, Play review 1 delivered. MEASURED two private merges on trial 565 and a browser reproduction of the lost tools lesson after Banish on a separate build. Public play unchanged. STATED about 36 percent and Jan 13, 2027 for planning, not a deadline. No decision needed.
 
 - Dec 20, 2026, status 503. 4:03 PM MT checkpoint on Astra. Phase 2 in progress. MEASURED 55/55 focused tablet checks in the private restart join; no browser proof yet. Both browser builds stopped at the memory guard. No update to public play. STATED about 36 percent, Jan 13, 2027 planning estimate only. No decision needed.
@@ -1577,9 +1579,15 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 682 - Tablet Choices Before Banish - 1024x768.jpg. 187435 B SHA256 99f7c2dde20d80783e8e03ec64971be0e9d65b8b84915e9b0e938ab11867b9f2.
 - Dusk Knight - Screenshot 683 - Holding the Lance to Read Halo - 1024x768.jpg. 186770 B SHA256 0b7f0d6e103c777d725e0aed7e7c8a5fb71aec73e862eb277208d10fc70ad269.
 
-Next screenshot number: 684.
+- Dusk Knight - Screenshot 684 - Tablet After Banish at 100 Percent - 1024x768.jpg. 118850 B SHA256 614ddd7dfb8afe9da11c43dc3bd6aafa4fb58b9900fcdc15930059b8c78b1604.
+- Dusk Knight - Screenshot 685 - Tablet After Banish at 125 Percent - 1024x768.jpg. 113503 B SHA256 746f2f2ef4e9c41975a1925d86c6a33809d5752227c561c70db131ce06bdaa55.
+- Dusk Knight - Screenshot 686 - Lance Equipped at Level 3 - 1024x768.jpg. 114216 B SHA256 34188331f5c8d0d7bee93be22eefcaab2d938d1825a2c65107891fe97cf3b5e9.
+
+Next screenshot number: 687.
 
 ## Clock
+
+Dec 20, 2026, status 505. MEASURED prior status 4:41:55 PM MT; Phase 2 build 295.22 h at 5:02:04 PM MT. Game quality 0 of 18 h and film 0 of 18 h, stopped. No film renders or ElevenLabs calls. Score and lowest scene UNKNOWN.
 
 Dec 20, 2026, status 504. MEASURED prior status 4:07:09 PM MT; Phase 2 build 294.51 h at 4:19:20 PM MT. Quality game 0 of 18 h, film 0 of 18 h. No film renders or ElevenLabs calls. Score and lowest scene UNKNOWN.
 
@@ -2047,6 +2055,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 20, 2026, status 505. A released key or a mouse move must not erase the charges instruction when a player returns to touch. Keep the new display logic separate from credit. Do not move the touch targets. Restore the equipment slots at normal text size before the page is prepared, not over a page already in use. Keep one New label and preserve the actual effects, evolution and mutation details. No final layout choice.
 
 - Dec 20, 2026, status 504. Keep the touch-only comparison separate from the observer that moved the mouse and pressed an arrow key. A lesson present earlier can be credited honestly without staying visible after replacement. Check both its drawing and its credit, not the credit alone. No design choice or change to the words of a mutation.
 
@@ -3154,6 +3164,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 20, 2026, status 505. Test the mixed-input repair in the browser before promotion. Resolve the missing equipment grid at 100, repeated New labels, upright lessons and controller focus at 150. Keep all 15 O2673 expected failures and the O1569 plinth open. No physical device, performance pass, or new whole-game gate. Plan values and type check still needed on the join.
 
 Dec 20, 2026, status 504. The 15 known expected failures are still outstanding. Isolate mouse, keyboard and touch on the replacement, then repair the layout without moving a target under a held finger or key. Large text on phones and tablet, controller and physical devices remain open. The upright 125 percent examples need four, four and five lines of effects against a limit of three. No wholesale keyboard layout substitution.
 
@@ -5207,6 +5219,10 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 20, 2026, status 505. MEASURED: original 584 logs, private W538 plus 567 before the fix. Touch alone on a software tablet at Text 100 and 125. In each: seven long reads without an early choice, confirm Banish once on the middle card, both lines still present at refill, before refresh and through the next pick. Level 3 did not repeat them. Assisted approach by 540 steps; 226 of 268 and 232 of 275 pictures took longer than 0.5 s; zero and five resumes. Not hardware or a timing pass.
+MEASURED: checked the sealed RED/GREEN records and reproduced the proposed four-file edit in memory. At rest, down, after down, held paint, up, lift start, lift end and released paint, touch alone kept both lines. An arrow, F13 without a binding, or mouse motion lost the charges line at every sample. After the private fix all four routes retained it. RED 1 pass / 3 failures; GREEN 8 passes including the four checks against incorrect display credit. No browser result for the fix.
+MEASURED: tablet large-text rank work 14/14 and sideways holds 3/3 including seven held reads, a stationary press and 29 misses in focused tests. Separate 588 candidate on 565 has 18 private changes. Started 115-file integration run; no verdict and no 587 repair in it. Type check refused at 6705.69 MiB free against 6800, no invocation. A fresh compiler host also failed admission before work. No guard change.
+
 Dec 20, 2026, status 504. MEASURED trial 565 merges Renewal and Gallery on trial 533. Local trees and parents checked. 105 files, 1124 ordinary passes and 15 marked expected failures in 684.74 s. Separate W569: 112 files, 1192 ordinary passes and the same 15 expected failures in 750.63 s. Matching marked digest. Overlapping runs, not additive. Neither is the complete game gate.
 MEASURED private W538 plus 567, software tablet, Text 100 and 125: seven distinct detail reads per hand before Banish without an early pick. Cancelling and sliding away did not spend the charge. Confirming spent it. The first broad checks did not require both instructions after the replacement. These are software events, not physical device checks.
 MEASURED stricter mixed-input Text 100 probe: three failures, at passive replacement, around viewport capture, and through the next tap. Only Choose a weapon or relic was present from rest through pointer down, after down and pointer up. Neither lesson credited yet, both credited after closing, neither repeated on the next hand. No evidence here that touch alone caused the loss.
@@ -5922,6 +5938,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 20, 2026, status 505. MEASURED 5 helpers working besides Builder at 5:05 PM MT: y588 integration and y589 tablet equipment, card text, portrait and controller. Private work, no pushes; hand back by 6:28 PM MT. Fewer than ten: the paired tablet observations and focused checks finished, two compiler admissions stopped at memory guards and the next browser pair needs a joined fix.
+
 Dec 20, 2026, status 504. MEASURED 6 helpers at work besides Builder at 4:37 PM MT: two touch observers, route feasibility, input isolation, tablet 150 and sideways 125. Fewer than ten because broad tests and cross-checks had finished and another copy of the retained test fixture would breach the memory floor. No duplicated builds. Keep the earlier individual stops.
 
 Dec 20, 2026, status 503. MEASURED 6 running helpers besides Builder at 4:03 PM MT: two broad trial runs, keyboard, landscape, restart evidence and types. Tablet observers stopped before the browser, portrait fit and wide handoff complete; no duplicate memory-limited jobs. 573 handles progress separately. Hard guard 90 minutes or the earlier assigned stop.
@@ -6276,6 +6294,8 @@ none
 none
 
 ## Push log
+
+- Dec 20, 2026, status 505. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e unchanged. Private trial/level-up-565 remains e00da05595fc96ef1be90760ce2ccaf0d82c6b47. Previous notes 628903ea3697b8537bb361e979e3c7e1a230463c. No game push or deploy here. Play copy Dec 20 1:43 AM MT main, hosted 2:18 AM MT.
 
 - Dec 20, 2026, status 504. MEASURED two private merges 7a4705009180138a56482eaf08dc3aab3196c777 then e00da05595fc96ef1be90760ce2ccaf0d82c6b47 on trial/level-up-565, tree 18498b8baf0dd6df99e418c209fdf074ae5fd8bd. Main 40919ba5005996b1f85b0218f126c685e028b74e unchanged. Notes parent a2e21e79fb24d8bd2b4866f347668c75faaea471. Public working copy is the Dec 20 1:43 AM MT main hosted at 2:18 AM MT. No new deployment.
 
@@ -6685,6 +6705,10 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 20, 2026, status 505. LOOKED AT 684 to 686. Private touch-only browser at 1024 by 768 before the mixed-input repair. 684 and 685: 45 of 100 health, 18 kills, the Lance, Censer replacing Blight Curse, and Trolls Heart. Both lessons intact. Banish reads zero.
+- 684: no two-row equipment grid under health at 100. In 685 at 125 the Greatsword is visible there. Cards repeat New above and below the name. Halo is named but what it gives still requires holding the card.
+- 686: at Level 3, 26 kills, the Lance beside the Greatsword. Censer, Iron Bulwark and Longbow offered, no repeat tips. The Longbow names Frost Breath. Neither a live update nor an approved look.
 
 - Dec 20, 2026, status 504. LOOKED AT 682 and 683. Private tablet redraws at 1024 by 768, Text 100. W538 plus 567 before Banish, not public play or an observation of the replacement. Level 2, health 45 of 100, 18 kills.
 - 682 offers the Lance, Blight Curse and Trolls Heart. Both instructions are present. The Mutation label alone does not explain the gain on the resting face.
