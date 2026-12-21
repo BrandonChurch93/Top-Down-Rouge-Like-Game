@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 21, 2026, status 535. Phase 2 on Astra. MEASURED on trial 1300: Gilded Spurs clears the gold line on PC. Both phone layouts show what Halo does before a choice. In assisted runs, lifting after holding the Lance or Banish spent nothing. A fresh tap equipped the Lance once. Upright words still crowded. Trial pushed, not released. Main and play copy unchanged. Play review 1 open; work continues.
+
 - Dec 21, 2026, status 534. Phase 2 on Astra. MEASURED on a trial PC build at 125 percent: Halo now sits under the Lance. Holding 2 keeps the border. Releasing it equips Blight Curse once without spending a charge. Gilded Spurs still touches the gold line. Trial 1262 pushed, not released. Phone changes under test. Main and play copy unchanged. Play review 1 open; work continues.
 
 - Dec 21, 2026, status 533. Phase 2 on Astra. MEASURED: the Lance healing text sat under the wrong card and lost its border while 2 was held. The grouped reading now keeps its edge in focused tests, 19/21 before and 21/21 after. Wider checks in progress. Missing tips reproduced in both phone orientations with safe areas. Main and play copy unchanged. Play review 1 open; work continues.
@@ -1801,9 +1803,17 @@ Dec 21, 2026, status 534. LOOKED AT and shared. Trial 1262 on software Chromium 
 - Dusk Knight - Screenshot 800 - Blight Curse on Release - 960x540.jpg
 - Dusk Knight - Screenshot 801 - Gilded Spurs Touches the Gold Line.png
 
-Next screenshot number: 802.
+Dec 21, 2026, status 535. LOOKED AT and shared. Trial 1300, software Chromium. 802 PC at 125 percent and 803 its crop, now three clear dark rows where 801 touched. 805 upright 150 percent and 806 sideways 125 percent are assisted touch runs, not device or public play. 804 Thunder Bell at Level 3 retained separately, not attached. Working art, not approved.
+- Dusk Knight - Screenshot 802 - Lance and Halo on PC - 960x540.jpg
+- Dusk Knight - Screenshot 803 - Gilded Spurs Above the Gold Line.png
+- Dusk Knight - Screenshot 805 - Portrait Choices, Halo and Banish - 1179x852.jpg
+- Dusk Knight - Screenshot 806 - Landscape Halo and Banish - 852x786.jpg
+
+Next screenshot number: 807.
 
 ## Clock
+
+Dec 21, 2026, status 535. MEASURED 3:40 PM MT: previous status 3:18 PM. Phase 2 build 316.12 h. Game quality 0 used, 18 h left. Film quality 0 used, 18 h left. Project score and lowest unit UNKNOWN, no comparison sets. Film renders and ElevenLabs credits 0.
 
 Dec 21, 2026, status 534. MEASURED 3:16 PM MT: previous status 2:48 PM. Phase 2 build 315.71 h. Game quality 0 used, 18 h left. Film quality 0 used, 18 h left. Project score and lowest unit UNKNOWN, no comparison sets. Film renders and ElevenLabs credits 0.
 
@@ -2331,6 +2341,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 21, 2026, status 535. Use the actual first and second offers returned to the player for lesson checks. Check reference spacing against the Text 100 file of that same hand only, not the first hand in place of the second. Where there is no such plate, still check coverage, readable instructions and credit only for visible help. Keep 038 spacing checks separate. No new reference, override, approval or Planner pick.
 
 - Dec 21, 2026, status 534. Allow for both the original spaces and the painted spaces when sizing the upright inspector. No smaller type. Sideways, test the New badge against its own card and rim, not just the card body. Check for other owners, occlusion, collisions and visible ink. Keep the held number from spending or selecting early. No new reference, override, approval or Planner pick.
 
@@ -3506,6 +3518,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 21, 2026, status 535. Upright 150: spread the lines without shrinking type. Y1320 checks the failing case before testing the proposed change. Unassisted phone tests and tablet second hand not clear. O2673: four first, nine tools and two gap cases marked, not fixed. O1569: Greatsword Loadout still shows a Lance. Full compiler, release gate, hardware speed and GPU gain UNKNOWN. Devbox lacked pinned runtime and shared memory. Lead below disk reserve. No local builds, cleanup or local notes sync.
 
 Dec 21, 2026, status 534. Check clear space below Gilded Spurs on a new page. Verify both phone layouts with insets, then the tablet lift and next earned hand. O2673: 15 marked layout exceptions, not fixed. O1569: Lance shown on Greatsword Loadout. Full compiler, whole release gate and hardware timing UNKNOWN. Lead disk below reserve. No local builds, cleanup or local notes sync.
 
@@ -5621,6 +5635,9 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 21, 2026, status 535. MEASURED trial 1300: rechecked seven native pairs, 168 files, 227 suites, 297 + 303 + 425 + 439 + 17 + 27 = 1508 ordinary passes, 15 marked separately. Startup 13 separate. Seal ab004478c162a10cdfdb7c0fdd9bc3c9630befcd8617dae0a555a17fca8f097b. Reduced type check exit 0, inferred 1769 of 6010 only. Three matching private page builds, 1131 files, 190580151 bytes each. Not release acceptance.
+MEASURED on software PC 125: 153 held 2, no pick. Release 157 chose Blight Curse at gate 610, both tips credited on close 163. No repeat at Level 3 and no second pick attempted. Five Escape resumes. Both unassisted phone runs stopped on the ninth pause before any offer. Separate neutral steps to tick 540 then natural first offer at 619 upright and 542 sideways. Six synthetic touch edges each. Halo and Banish help on hold, no spend on lift, one Lance at gate 713 or 616. One tip credited upright, two sideways.
+
 Dec 21, 2026, status 534. MEASURED: rechecked all six trial 1262 groups by ordered names and native results, 168 files, 227 suites. 297 + 303 + 425 + 439 + 17 + 21 = 1502 ordinary passes plus 15 marked (4/9/2); 13 startup separately. Verified the two modified files against the tested projection. No release claim.
 The separate 27-case set went from 20 passing on W1284 to 23 on W1286. Two upright Stage 1 of 3 width checks and two sideways New checks still red. W1300 changes lay-upright-large.ts and hand-wide-earned-detail.test.ts from W1286. Root 9aa2937b35d09943b2547a4c572edcfbb8e0c0cf, client 3d52239b0bfe694e14328268c988b65b0e5ab382. No carryover passes. Y1292 W1286 startup stopped on memory; UNKNOWN.
 
@@ -6469,6 +6486,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 21, 2026, status 535. MEASURED 3:40 PM MT: five active Astra helpers. Y1320 red first on upright spacing and Y1322 to Y1325 disjoint lesson checks for upright, sideways, tablet and computer. Trial tests and page runs finished. Further checks depend on the new tests. Y1260 notes only on request.
+
 Dec 21, 2026, status 534. MEASURED 3:16 PM MT: ten active Astra helpers. Y1301, Y1305 to Y1308 and Y1311 six disjoint W1300 tests; Y1302 reduced type diagnostic; Y1303 and Y1304 independent page builds; Y1310 startup. 80 min including six to drain. Y1309 stopped at a scanner filename error before install. No result. Browser work only after matching build proofs. Y1260 notes only.
 
 Dec 21, 2026, status 533. MEASURED 2:45 PM MT: ten active Astra helpers. Y1263 and Y1264 paired page builds, Y1265 startup, Y1266 reduced types, Y1267 to Y1270 and Y1274 five disjoint cuts, Y1258 landscape layout. Browser only after both builds match. Test team 80 min including six to drain. Y1271 stopped before testing on a monitoring gap during install; no result. Y1260 notes only.
@@ -6890,6 +6909,8 @@ none
 none
 
 ## Push log
+
+- Dec 21, 2026, status 535. MEASURED trial/level-up-1300 cdfb381939d79ba84a344fd94c2ebfd057f26ef3 over trial/level-up-1262 d2f63b2957b0fd3657bbb45653a4f372fbef5437. Tree 9aa2937b35d09943b2547a4c572edcfbb8e0c0cf. Four modified files. Main stays 40919ba5005996b1f85b0218f126c685e028b74e. Notes only over 1a940251ebdc69718e16c31b7ea32596599c871c. STATED about 36 percent, Jan 13, 2027 tentative.
 
 - Dec 21, 2026, status 534. MEASURED trial/level-up-1262 d2f63b2957b0fd3657bbb45653a4f372fbef5437 sole parent trial/level-up-1216 7a5f91e899e4ef99a88eb968e3eca85960fc39f6. Tree 0ed26de1f53c9bab4c05d3f8dc055acf2cbe59de. Main stays 40919ba5005996b1f85b0218f126c685e028b74e. Notes only over 5c7fa514579e9d45d04109a2fdb03abb552a2475. STATED about 36 percent, Jan 13, 2027 tentative.
 
@@ -7362,6 +7383,8 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 21, 2026, status 535. MEASURED and LOOKED AT. Assisted tablet 150, Y1319 exit 1. Lance equipped, first tip only on close 119. Synthetic steering down, move and lift at pictures 120 to 122, back to zero and no stick by 123. One early and seven field resumes; ninth stall stops the run at tick 738, Level 2. No second offer, no screenshots, no waiver. Keep the failure. Next check the visible lessons on both earned offers before retrying that route.
 
 - Dec 21, 2026, status 534. MEASURED and LOOKED AT. SwiftShader PC 125: 153 Lance, 156 held 2, 160 release at gate 615. Both tips in all six choice samples 160 to 165. One credit each at close 166. No tip repeat at 309 with Thunder Bell in focus. Greatsword and Blight Curse equipped; no second choice attempted. 492 local requests, three assisted resumes from field stalls. Not a clean timing test. Keep this evidence distinct from phone work and the play copy.
 
