@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 21, 2026, status 518. 1:59 AM MT checkpoint on Astra. Phase 2 in progress. Play review 1 delivered. MEASURED: trial 786 keeps the equipment, three distinct Level Up choices and the Charges lesson visible on a sideways phone at 150 percent. Banish help no longer hides the other tools. No change to public play. STATED about 36 percent; Jan 13, 2027 tentative. No decision needed.
+
 - Dec 21, 2026, status 517. 12:53 AM MT checkpoint on Astra. Phase 2 in progress. Play review 1 delivered. MEASURED: private upright Level 3 at 150 percent shows the Longbow attack before Frost Breath without losing the other choices or four tools. Sideways at 100 percent, New repeats and equipment disappears at Level 3. No public game change. STATED about 36 percent; Jan 13, 2027 tentative. No decision needed.
 
 - Dec 20, 2026, status 516. 11:53 PM MT checkpoint on Astra. Phase 2 active, Play review 1 delivered. MEASURED: joined phone trial 735 restores equipment and one New per first choice on the upright phone at 100 and 125 percent. Longbow describes its own attack before Frost Breath. No main merge or release. STATED about 36 percent, tentative Jan 13, 2027. No decision needed.
@@ -1665,9 +1667,16 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 731 - Missing Gear and Repeated New Labels - 852x393.jpg. 131802 B SHA256 b0ee456f9bdfa12d36d5ae397d0a6e2e7cfa423fbbfe6c9a033986c091a626a0.
 - Dusk Knight - Screenshot 732 - Longbow and Frost Breath at 150 Percent - 393x852.jpg. 116114 B SHA256 47fbd31b5019feb08ec9b4d527bb95f757c0439ed9231e195bb7b113ed661dbc.
 
-Next screenshot number: 733.
+- Dusk Knight - Screenshot 733 - Missing Charges at 150 Percent - 852x393.jpg. 171212 B SHA256 4d282fb3fa542df3990070c20b65c3319f30bbb7d02a1c4ee1f907bdb7e5ba45.
+- Dusk Knight - Screenshot 734 - Three Choices and Charges at 150 Percent - 852x393.jpg. 177122 B SHA256 e54ddb35e5a5e34d1f832d347dfe54e05a54e4c94d102945ed9417215133c2b0.
+- Dusk Knight - Screenshot 735 - Banish Covers Censer and Two Tools - 852x393.jpg. 164533 B SHA256 af846c4b8bb1a56e2102476f7bcb800f0741bc9c7b18e995fead23ec8d979b79.
+- Dusk Knight - Screenshot 736 - Banish Beside All Four Tools - 852x393.jpg. 178345 B SHA256 85297f109592bbac30fff1e9e7ebe8d3fcdf120943949330878b481b072245ce.
+
+Next screenshot number: 737.
 
 ## Clock
+
+Dec 21, 2026, status 518. MEASURED: prior status Dec 21 at 1:01:47 AM MT. Phase 2 build 303.46 h at 1:56 AM MT. Game quality 0 h used, 18 left; film 0 used, 18 left. Score and lowest unit UNKNOWN. Zero film renders and no ElevenLabs calls.
 
 Dec 21, 2026, status 517. MEASURED: previous status Dec 21 at 12:07:35 AM MT. Phase 2 build 302.45 h at 12:51 AM MT. Game quality 0 h used, 18 left; film 0 used, 18 left. Score and lowest unit UNKNOWN. Zero film renders and no ElevenLabs calls.
 
@@ -2161,6 +2170,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 21, 2026, status 518. Keep the landscape fix on the trial pending broader acceptance. A harmless pen contact may keep the picture, never the right to choose from an old picture. Keep both frame timings in regression tests. Do not count an unseen lesson or invent a replay after restoring a partial ride. No new reference, override or open Planner pick.
 
 - Dec 21, 2026, status 517. Require the equipment and counters in the actual picture, not just in the game state. Keep one New per resting offer. The fourth New on an upright held card belongs to the detail; check if needed there. Keep the new startup regression: the screens must not import the game back. No new reference, override or open Planner pick.
 
@@ -3302,6 +3313,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 21, 2026, status 518. Mixed input: test a second pen contact before redraw, then switching to keyboard. Test a saved first choice before and at the new input gate, rotation, insets, larger screens and fresh-run replays. The 15 expected O2673 geometry cases are not a count of observed player failures. O1569 loadout Lance on Greatsword remains. Hardware speed and GPU gain UNKNOWN. Full release checks still due.
 
 Dec 21, 2026, status 517. Check the sideways second entrance and the first visible frame with and without assisted play. Validate the larger text changes, mixed pen to number key before a redraw, rotation, insets, wider screens, saves and replay. O1569 loadout Lance on Greatsword and O2673 expected failures remain. Hardware speed and GPU gain UNKNOWN. No release from private branches.
 
@@ -5381,6 +5394,10 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 21, 2026, status 518. MEASURED: 786 private browser at 852 by 393, Text 100/125/150: 50/50, 56/56, 56/56 lesson checks. At 150, 772 passed only 39/56. At 100 and 150, Choose on the first hand and Charges on the next. At 125 both on the first, neither repeated. Real RIDE then scripted touches. Seven holds per run, one with a slide, no spend or pick. Separate taps earned Lance then Longbow; 240 assisted steps, 40 aimed, between choices. Slow software frames over half a second: 167/206, 200/236, 197/231. No automatic pauses. Not handset speed.
+MEASURED: private build 786, four matching output sets of 1131 files. 161 files, 220 suites, 1439 ordinary tests passed plus 15 expected O2673 cases (4/9/2). Focus 22/22 includes the first Level 3 picture with and without drawing tick 910. Boot 13/13. Compiler and plan checks clean. Verified trial commit against the two independent tree projections and all suite blobs, 202 distinct paths in the combined check. Not the full release suite.
+MEASURED: on 786, repainting after a pen contact at 100 percent could show six New labels and lose the equipment and XP rows without equipping anything. Number 1 equipped Lance only once on all three routes. Private 793: 9/9 focused cases including a fresh paint before accepting a new touch. Separate private 794: 6/6 including resuming a saved second hand at 125 percent during a Censer press. Old lift inert, new tap one Censer. Core tests, not a browser or replay pass.
+
 Dec 21, 2026, status 517. MEASURED: private 735 sideways 852 by 393, 100 percent. 50/50 lesson checks, but three New on the first hand become six on the next, and the equipment and counters are not drawn. The Greatsword and Lance remain equipped. Of 240 assisted steps between hands, 40 aimed. 136/179 software frames beyond half a second; zero automatic pauses.
 MEASURED: private 767 upright 393 by 852, 150 percent. 56/56 lesson checks. 126 assisted steps including 21 aimed. 189/228 software frames beyond half a second; zero automatic pauses. Both runs used a real RIDE input then scripted touches. Seven holds each spent nothing and picked nothing. Separate taps equipped Lance then Longbow, and both lesson credits were present after closing.
 MEASURED: actual boot scripts regression on the earlier split failed only the new reverse-import check, 12/13. Grouping the relic code with the screens passed 13/13 on 767. The earlier sideways 125 and 150 edit still passed only four of six targeted checks, missing the first pair and the later Charges lesson. Joined a further change as private 772; not a pass until tested.
@@ -6161,6 +6178,9 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 21, 2026, status 518. At 1:58 AM MT five helpers running on Astra: double pen, first hand restore, compiler closure and two independent private page checks. Below ten because the landscape and startup teams finished their trials; the next browser tests need matching builds. No model or effort switch.
+One page worker stopped at 6641 MiB before launch, under its 6650 MiB admission floor. Replacement separate. TypeScript graph check paused on two test-only literal imports with type assertions; check them separately. Preserve all stopped runs, no lowered gates.
+
 Dec 21, 2026, status 517. At 12:53 AM MT nine helpers on Astra: 767 broad suite, 772 compiler, startup and broad tests, 773 focused tests and three independent page checks for 100/125/150 sideways, 775 entrance review. Below ten while notes wait for the four picture receipts. No switch of model or effort.
 One BOOT list was mislabeled in the test order: the two test paths are LF-terminated, all 8802 files NUL-terminated. Both seals now independently verified. Preserve unsuccessful runs; no waived checks.
 
@@ -6545,6 +6565,8 @@ none
 none
 
 ## Push log
+
+- Dec 21, 2026, status 518. MEASURED trial/level-up-786 3003e591e0e0f81154e3e8876346fdb211135528, one child of trial/level-up-723 c81013ea86d61f81646fa039cf0b7284f0e20895. 30 files, 9 changed, 21 added, no force. Main 40919ba5005996b1f85b0218f126c685e028b74e unchanged. Prior notes c43a5e12039100e7473ff54de7490aef8dbb7e2d. Working copy: Dec 20 1:43 AM main hosted at 2:18 AM MT.
 
 - Dec 21, 2026, status 517. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e and trial/level-up-723 c81013ea86d61f81646fa039cf0b7284f0e20895 unchanged. Previous notes 45c2395d18419361e0b03c909c22377ea6c13135. Private 772 combines the script fix and sideways changes, 93 texts relative to the test base. Not on main. Working copy: Dec 20 1:43 AM main hosted at 2:18 AM MT.
 
@@ -6982,6 +7004,12 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 21, 2026, status 518. LOOKED AT and shared 733 to 736, same landscape Level 3 at 150 percent, 772 before and 786 after. Whole software frames at a third of the drawing size. Not public changes.
+- 733: Charges missing. New twice per card. Only Censer explained in full.
+- 734: three attacks, one New per choice, Frost Breath under the Longbow attack, Charges and four tools. The cards are dense at this size.
+- 735: holding Banish covers the end of the Censer description and hides Reroll and Hold.
+- 736: Banish help left of the four tools. The full descriptions and the Charges lesson remain visible.
 
 - Dec 21, 2026, status 517. LOOKED AT and shared 729 to 732. Actual private runs, not public play or a device performance test.
 - 729: the first landscape choices, the Greatsword equipped and the four tool amounts.
