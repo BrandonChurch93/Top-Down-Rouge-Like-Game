@@ -1,9 +1,11 @@
-// 037, 038, 057. Allocation trial for the two simultaneous first lessons.
+// 037, 038, 057. Allocation trial for the two simultaneous first lessons
+// and the following earned standard hand after both have closed.
 // Detached. Never selects, presses, loads or submits. Without ownership
 // there is only a measurement. Null declines the whole projection; do not
 // redirect a waiting finger to a different page or start again mid-press.
 import type { Core } from '../../../app/core';
 import type { HandFrame } from '../../../app/hand-submit';
+import { prepareArcletReturn } from '../../../app/hand-submit';
 import type { Tap, TapWatch } from '../../../app/inputs/tap';
 import styles from '../../../data/ui/styles.json';
 import { iconWidth } from '../../beside';
@@ -22,6 +24,7 @@ import { sizeAt } from '../../text-size';
 import { designBox, type Rect } from '../../window-rule';
 import { hasWords, nameOf, words } from '../../words';
 import { CARD_TOOLS, FIRST_CARD } from '../teach_captions';
+import { firstHandLesson } from '../first-hand-lesson';
 import { planHandDial } from './hand-dial';
 import { bindGeneratedFace } from './hand-face';
 import { bindGeneratedHud } from './hand-hud';
@@ -52,7 +55,7 @@ function pristine(list: E[]): boolean {
 
 // Balance at actual spaces only. Keep all nonbreaking groups and every
 // punctuation mark. Each resulting line owns a whole independent text box.
-function lines(e: E, file: LayoutFile, room: number): E[] {
+function lines(e: E, file: LayoutFile, room: number, third = false): E[] {
   const value = saidBy(e);
   if (!value || (e.text_key && !hasWords(e.text_key))) return [];
   const width = (s: string) => wordWidth(e, file, s) ?? Infinity;
@@ -62,15 +65,25 @@ function lines(e: E, file: LayoutFile, room: number): E[] {
     const w = Math.max(width(value.slice(0, i)), width(value.slice(i + 1)));
     if (w < best) { best = w; at = i; }
   }
+  let parts = [value.slice(0, at), value.slice(at + 1)];
+  if (best > room && third) {
+    for (let i = 1; i < value.length - 1; i++) if (value[i] === ' ') {
+      for (let j = i + 2; j < value.length - 1; j++) if (value[j] === ' ') {
+        const row = [value.slice(0, i), value.slice(i + 1, j), value.slice(j + 1)];
+        const need = Math.max(...row.map(width));
+        if (need < best) { best = need; parts = row; }
+      }
+    }
+  }
   if (best > room) return [];
-  return [value.slice(0, at), value.slice(at + 1)].map((part, i) => ({
+  return parts.map((part, i) => ({
     name: e.name + ' ' + i, text: part, size: e.size, scales: e.scales, style: e.style,
   }));
 }
 
 // Put the kind, EVO, name and pips beside the untouched well. The grade
 // shares the rank row. No tag, slot, rank or fact comes from the sample.
-function seat(f: Face, file: LayoutFile, x: number, y: number, w: number, h: number) {
+function seat(f: Face, file: LayoutFile, x: number, y: number, w: number, h: number, next: boolean) {
   const { row, facts, tags, art, kind, evo, partners, title, pips, effect, mount } = f;
   const well = row.children!.find(e => e.part === 'well.art')!;
   const tag = row.children!.find(e => e.name.startsWith('badge '))!.box!;
@@ -108,8 +121,11 @@ function seat(f: Face, file: LayoutFile, x: number, y: number, w: number, h: num
   if (grade) children.push(put(grade, px + track + gap, py, wide(grade), sizeAt(grade, file)));
   let pen = Math.max(top + side, py + Math.max(p.pip_pt, grade ? sizeAt(grade, file) : 0)) + gap;
   for (const e of mount ? [effect, mount.gains] : [effect]) {
-    const rows = lines(e, file, room);
-    if (!rows.length || rows.length > (e === effect ? phone.line_lines : 1)) return null;
+    // A weapon without a gain may spend its vacant third line on its
+    // effect; the bottom padding and painted-word checks still apply.
+    const third = next && !mount && facts.card.kind === 'weapon';
+    const rows = lines(e, file, room, third);
+    if (!rows.length || rows.length > (e === effect ? phone.line_lines + Number(third) : 1)) return null;
     if (e !== effect) pen += p.tag_pad_pt;
     const height = up(sizeAt(e, file) * p.line_height);
     for (const line of rows) {
@@ -125,7 +141,7 @@ function seat(f: Face, file: LayoutFile, x: number, y: number, w: number, h: num
 // The middle weapon can use both. The outside owners only use the far
 // side, so neither an edge press nor a count badge can hide a reading.
 function panels(file: LayoutFile, faces: Face[], owners: Placed[], left: number, right: number,
-  top: number, focus: number) {
+  top: number, focus: number, upper: number[] | null) {
   const bottom = safe.y + safe.height, width = Math.min(left - safe.x, safe.x + safe.width - right);
   const room = width - 2 * p.tag_pad_pt, height = bottom - top, inset = p.shade_pad_pt[1];
   const result = new Map<string, Placed[]>();
@@ -141,7 +157,11 @@ function panels(file: LayoutFile, faces: Face[], owners: Placed[], left: number,
         (after ? x - end(owner.box) : owner.box[0] - x - width) < finger ||
         owners.some(o => !(foot(o.box) + focus + clear <= top || end(o.box) + focus + clear <= x ||
           o.box[0] >= x + width + focus + clear))) return false;
-    const pitch = (height - 2 * inset) / bands.length;
+    return fill(owner, after ? ' right' : ' left', [x, top, width, height], bands);
+  }
+  function fill(owner: Placed, side: string, box: number[], bands: E[][]) {
+    const width = box[2], room = width - 2 * p.tag_pad_pt;
+    const pitch = (box[3] - 2 * inset) / bands.length;
     const children: Placed[] = [];
     for (const [i, band] of bands.entries()) {
       const ws = band.map(e => up(wordWidth(e, file) ?? Infinity));
@@ -155,8 +175,8 @@ function panels(file: LayoutFile, faces: Face[], owners: Placed[], left: number,
         start += ws[j] + gap;
       }
     }
-    const panel = { name: 'read ' + owner.name + (after ? ' right' : ' left'), role: 'read',
-      pin: 'centre' as const, fill: styles.icon_colors.dark, box: [x, top, width, height], children };
+    const panel = { name: 'read ' + owner.name + side, role: 'read',
+      pin: 'centre' as const, fill: styles.icon_colors.dark, box, children };
     result.set(owner.name, [...(result.get(owner.name) ?? []), panel]);
     return true;
   }
@@ -164,7 +184,17 @@ function panels(file: LayoutFile, faces: Face[], owners: Placed[], left: number,
     const owner = owners[i], title = note(f.title, true), m = f.mount;
     const evo = note(text('evolution', f.facts.partner!), true);
     if (!parts(evo).length) return null;
-    if (m) {
+    if (upper) {
+      // The one upper bay is beside the hint, under the HUD and clear
+      // of a finger on the right card. Its benefit reads on the far side.
+      if (f.facts.card.kind !== 'weapon' || f.facts.body.length !== 1) return null;
+      if (m) {
+        const benefit = lines(note(m.benefit), file, room, true);
+        if (i !== faces.length - 1 || !saidBy(m.gains).includes(saidBy(m.name)) ||
+            !fill(owner, ' above', upper, [[title, note(m.stageWord)], [evo]]) ||
+            !bay(owner, false, benefit.map(e => [e]))) return null;
+      } else if (!bay(owner, i === 0, [[title], ...rows(evo)])) return null;
+    } else if (m) {
       const benefit = rows(note(m.benefit)), stage = note(m.stageWord);
       if (f.facts.body.length !== 1 || !benefit.length || !saidBy(m.gains).includes(saidBy(m.name))) return null;
       const main = [[title, stage], ...benefit];
@@ -213,7 +243,8 @@ function visible(page: Composed, e: Placed, outer: number[], k: number, inset: n
 function allocate(core: Core, file: LayoutFile, input: HandToolInput, opt: ComposeOptions, prepared?: LayoutFile) {
   const s = core.state(), ui = core.ui(), lay = core.layout(), k = lay.pxPerUnit;
   const hand = s?.run.overlay, moment = ui.handMoment;
-  if (!s || hand?.kind !== 'hand' || hand.cards.length !== 3 || hand.handNo !== 1 || hand.op !== 1 ||
+  const next = hand?.kind === 'hand' && hand.handNo === 2;
+  if (!s || hand?.kind !== 'hand' || hand.cards.length !== 3 || (!next && hand.handNo !== 1) || hand.op !== 1 ||
       s.run.frozen || s.run.end !== null || s.run.pause !== null || hand.banishAsk !== null ||
       !(s.run.gateTick >= hand.inputFrom) || ui.handMode !== 'pick' || ui.handFocus || ui.controllerLost ||
       ui.lesson?.device !== 'touch' || ui.handLessonBefore || ui.look !== undefined || moment?.name !== 'rest' ||
@@ -228,7 +259,10 @@ function allocate(core: Core, file: LayoutFile, input: HandToolInput, opt: Compo
   // resulting children, copy the depth or substitute measurement words.
   const refs = prepared ? hosts.filter(e => e.text_key === FIRST_CARD || e.text_key === CARD_TOOLS)
     : bindGeneratedLesson(hosts, file, s, ui);
-  if (refs.length !== 2 || refs[0].text_key !== FIRST_CARD || refs[1].text_key !== CARD_TOOLS) return null;
+  if (next) {
+    if (refs.length || !ui.lessonsSeen?.includes(FIRST_CARD) || !ui.lessonsSeen.includes(CARD_TOOLS) ||
+        firstHandLesson(s, ui) || core.handSubmittedPair()) return null;
+  } else if (refs.length !== 2 || refs[0].text_key !== FIRST_CARD || refs[1].text_key !== CARD_TOOLS) return null;
   const faces = bindGeneratedFace(hosts, file, s, ui);
   const dial = planHandDial(hosts, file, s, ui, input, lay);
   if (faces.length !== hand.cards.length || !dial.band || dial.result.status !== 'bound' ||
@@ -245,7 +279,10 @@ function allocate(core: Core, file: LayoutFile, input: HandToolInput, opt: Compo
   const tools = dial.columns.map(e => put(e, e.box![0], edge - height, e.box![2], height));
   const plate = box('head plate'), pill = box('head pill'), shade = box('hint shade');
   const letters = capsOf(phone.letters_pt, styles.styles.title.weight)!;
-  const caps = capsOf(sizeAt(refs[0], file), styles.styles.small_bold.weight)!;
+  const hint = next ? head.find(e => e.name === 'hint' && e.text_key === 'run.card.hint_read_all'
+    && !e.hidden && !e.text && !e.depth && e.box) : undefined;
+  if (next && !hint) return null;
+  const caps = capsOf(sizeAt(hint ?? refs[0], file), styles.styles.small_bold.weight)!;
   plate[1] = round(margin - (plate[3] - letters) / 2);
   const heading = box('head word');
   const shift = plate[1] + (plate[3] - heading[3]) / 2 - heading[1];
@@ -255,11 +292,14 @@ function allocate(core: Core, file: LayoutFile, input: HandToolInput, opt: Compo
   const inner = focus + p.shade_pad_pt[1];
   const delta = round(foot(pill) + inner - (shade[3] - caps) / 2) - shade[1];
   const anchors = faces.map(f => f.row.children!.find(e => e.name.startsWith('badge '))!.box!);
-  const rise = -anchors[0][1], top = round(faces[0].row.box![1] + delta);
+  const rise = -anchors[0][1];
   shade[1] += delta;
+  const top = next ? up(foot(shade) + inputs.lesson.clear_pt + rise + inputs.lesson.guard_reserve_grains / 10)
+    : round(faces[0].row.box![1] + delta);
   const lessons = head.filter(e => refs.some(r => r.text_key === e.text_key));
   if (lessons.length !== refs.length) return null;
-  for (const e of lessons) e.box![1] += delta;
+  const captions = hint ? [hint] : lessons;
+  for (const e of captions) e.box![1] += delta;
   const slots = head.filter(e => /^(weapon|relic) slot /.test(e.name));
   const reserved = hosts.filter(e => /^(weapon|relic) slot \d+$/.test(e.name));
   const health = head.find(e => e.text_key === 'run.hud.health' && !e.hidden);
@@ -279,14 +319,22 @@ function allocate(core: Core, file: LayoutFile, input: HandToolInput, opt: Compo
   const rows: Placed[] = [];
   for (const [i, f] of faces.entries()) {
     const w = side + (i === 1 ? gap : 0);
-    const row = seat(f, file, x, top, w, h);
+    const row = seat(f, file, x, top, w, h, next);
     if (!row) return null;
     rows.push(row);
     x += w + phone.card_gap_pt;
   }
   const owners = [...rows, ...tools];
+  let upper: number[] | null = null;
+  if (next) {
+    const left = end(shade) + clear, right = safe.x + safe.width;
+    const start = Math.max(foot(box('Pause')) + focus, foot(box('gold plate')), foot(box('kills plate'))) + clear;
+    const stop = top - Math.max(floors.finger_pt / 2, rise + focus) - clear;
+    if (left <= Math.max(end(plate), end(pill)) + clear || stop <= start || left >= right) return null;
+    upper = [left, start, right - left, stop - start];
+  }
   const bays = panels(file, faces, owners, outer.left - clear, outer.right + clear,
-    bottom - height - inputs.tools.count_rise_pt, focus);
+    bottom - height - inputs.tools.count_rise_pt, focus, upper);
   if (!bays || bays.size !== owners.length) return null;
   const d = ui.handDetail, active = d && ('card' in d ? rows[d.card]?.name : d.tool);
   if (d && (!active || !bays.has(active) || ('card' in d && 'tool' in d))) return null;
@@ -308,7 +356,7 @@ function allocate(core: Core, file: LayoutFile, input: HandToolInput, opt: Compo
   const headingInk = visible(page, head.find(e => e.name === 'head word')! as Placed, plate, k, 0);
   if (!headingInk || Math.abs(headingInk.top - margin) > rule.within_pt ||
       !visible(page, health as Placed, box('health bar'), k, 0)) return null;
-  for (const e of lessons) {
+  for (const e of captions) {
     const ink = visible(page, e as Placed, shade, k, 0);
     if (!ink || Math.abs(ink.top - foot(pill) - inner) > rule.within_pt ||
         (wordWidth(e, file) ?? Infinity) > e.box![2]) return null;
@@ -372,19 +420,25 @@ export function measureHandArclet(core: Core, file: LayoutFile | null, small: Re
   const initial = stamp();
   let targets: string | undefined, declined = false;
   let prior: WeakSet<Composed> | undefined, active: Tap | null = null;
+  let latest: object | null = null, previousInk: string | undefined, watch: TapWatch | undefined;
   const held = () => loadedLaid(HAND_STANDARD.id, HAND_STANDARD.moment, family, core.store.textSizePct());
   return (input: HandToolInput & { ownership?: Ownership }, options: ComposeOptions): Composed | null => {
     if (declined) return null;
     declined = true;
+    const turn = latest = {};
     if (core.state() !== state || state.run.overlay !== hand || core.layout() !== window || core.ui() !== ui ||
         cards.some((c, i) => hand.cards[i] !== c) || stamp() !== initial || (!targets && ui.handDetail)) return null;
     const owner = input.ownership;
-    if (!owner && (prior || file === held())) return null;
+    const next = hand.handNo === 2;
+    if (!owner && (next || prior || file === held())) return null;
+    if (next && owner && (owner.previous && JSON.stringify(owner.previous) !== previousInk ||
+        active && (owner.rest ? owner.taps !== watch : watch?.waits(active.pointer) || watch?.other(active.pointer)))) return null;
     if (owner && (file !== held() || (prior
       ? !owner.previous || !prior.has(owner.previous) || signature(owner.previous) !== targets
       : targets || owner.previous !== null || owner.rest !== null))) return null;
     const tap = owner ? contact(core, owner, active) : null;
     if (tap === false) return null;
+    const landing = next && tap ? JSON.stringify(tap) : undefined;
     try {
       const plan = allocate(core, file, input, options);
       if (!plan) return null;
@@ -400,7 +454,12 @@ export function measureHandArclet(core: Core, file: LayoutFile | null, small: Re
           options.scroll, core.saveStands(), elements]);
         const content = key(plan.elements);
         const laid = structuredClone(file);
-        const seal = core.prepareHand(file, laid);
+        let accepted: Composed | null = null, snapshot: string | undefined;
+        const seal = next ? prepareArcletReturn(core, file, laid, picture => latest === turn && picture === accepted &&
+          snapshot === JSON.stringify(picture) && valid(picture) && held() === file &&
+          input.ownership === owner && input.lastDevice === 'pointer' && input.fingerLast &&
+          (!tap || landing === JSON.stringify(tap)) && contact(core, owner, tap) === tap)
+          : core.prepareHand(file, laid);
         if (!seal) return null;
         const actual = allocate(core, file, input, options, laid);
         if (!actual) return null;
@@ -410,14 +469,17 @@ export function measureHandArclet(core: Core, file: LayoutFile | null, small: Re
         const keyed = laid.elements.map(e => actual.lessons.includes(e) ? { ...e, depth: undefined } : e);
         if (key(keyed) !== content) return null;
         page = actual.check(compose(laid, window, options));
+        if (next && page) snapshot = JSON.stringify(page);
         if (!page || !valid(page) || !owner.accepts(page, content) || !valid(page) ||
             held() !== file || contact(core, owner, active) !== tap) return null;
+        if (next) accepted = page;
         const frame = seal(page);
         if (!frame.current(file, page)) return null;
         owner.receive(page, content, frame);
         if (!frame.current(file, page) || !valid(page) || contact(core, owner, active) !== tap) return null;
         prior = new WeakSet([page]);
         active = tap;
+        if (next) { previousInk = snapshot; watch = tap ? owner.taps : undefined; }
       }
       targets = signature(page);
       declined = false;

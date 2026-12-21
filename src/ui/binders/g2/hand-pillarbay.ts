@@ -48,14 +48,16 @@ function one(parts: Part[], tail: string) {
   return matches.length === 1 ? matches[0] : undefined;
 }
 
-// A relic's pane hides the stage foot. A long read of a different row
-// can still need its horseshoe. Only borrow the three style fields from
-// the matching held form; never show the hidden line or its example stage.
+// A relic or a weapon with no mount gain hides the stage foot. Another
+// row may still need its horseshoe. Borrow only the three style fields
+// from the matching held form, never the hidden line or its example stage.
 const stageFoot = (e: LayoutElement) => e.text_key === 'run.card.mutation_line';
 function heldMark(file: LayoutFile, pane: Part, rows: LayoutElement[], state: State, ui: RunUiFacts) {
   const hand = state.run.overlay, due = firstHandLesson(state, ui);
-  if (hand?.kind !== 'hand' || hand.handNo !== FIRST || hand.cards[ui.handOpen!]?.kind !== 'relic' ||
-      due?.keys[0] !== FIRST_CARD || state.run.frozen) return null;
+  if (hand?.kind !== 'hand' || hand.handNo !== FIRST || due?.keys[0] !== FIRST_CARD || state.run.frozen) return null;
+  const open = hand.cards[ui.handOpen!];
+  if (!open?.item?.trim() || (open.kind !== 'relic' &&
+      (open.kind !== 'weapon' || cardTold(state, open).mount !== null))) return null;
   const pct = pctOf(file.text_scale);
   const source = loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, file.shape, pct);
   const lesson = loadedLayout(screens[0], due.moment, file.shape, pct);

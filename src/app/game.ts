@@ -53,7 +53,8 @@ import { parsePaint } from '../ui/compose';
 import { BACK, createCore, releaseHand } from './core';
 import type { HandFrame } from './hand-submit';
 import { marginalia } from './hand-marginalia';
-import { tablet as tabletHand, tabletTouch as tabletDown, tabletRoute, tabletThumbs, type TabletLift } from './hand-terrace';
+import { tabletTouch as tabletDown, tabletRoute, tabletThumbs, type TabletLift } from './hand-terrace';
+import { filigree } from './hand-filigree';
 import { formsOf, waitAfter } from './forms';
 import type { Core } from './core';
 import { PAD_AXES, PAD_SOURCES, PadReader, padSource } from './inputs/gamepad';
@@ -1564,17 +1565,20 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     // The save's standing is part of the key: the controls the app refuses by it are drawn dead (core.shut).
     const keyOf = (host: LayoutFile) => JSON.stringify([screen, plated, lay, pct, scrollAt, core.saveStands(), host === file ? 0 : host.elements]);
-    const composePage = (host: LayoutFile) => compose(host, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: plated ? {} : scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+    const pageOptions = () => ({ overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: plated ? {} : scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+    const composePage = (host: LayoutFile) => compose(host, lay, pageOptions());
     const supported = !driven && !plated && !fades && screen.id === HAND_SCREEN && lay.family === 'ipad'
       && !formsOwed && !beneathUndrawn && fittedFor === lay && !owedBefore && table === null
       ? { core, room, state, facts, view: core.view(), flashing: core.flashing(), page: composed, frame: handFrame,
         command: tabletCommand } : null;
-    const fitted = supported && tabletHand(laid, supported, keyOf);
+    const choice = supported && filigree(laid, supported, keyOf, pageOptions());
+    const fitted = choice?.fitted ?? null;
     // A failed fitted seal always goes straight back to ordinary.
     const tablet = fitted ?? (supported && (pct === 100 || pct === 125) && tabletCommand().mixed
       ? margin.plan(laid, supported, keyOf, composePage) : null);
     const beforeTablet = laid;
     if (tablet) laid = tablet.laid;
+    else if (choice) laid = choice.ordinary;
     let key = tablet?.key ?? keyOf(laid);
     // Equal geometry does not identify a deal. A cached picture keeps only
     // its own bound references, never a new receipt from this binding.
