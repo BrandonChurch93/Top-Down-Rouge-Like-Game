@@ -8,11 +8,13 @@ import type { HandCard, State } from '../../../sim/contract/types';
 import { factsOf } from '../../../sim/weapons/recipes';
 import { iconWidth } from '../../beside';
 import { bodyLines, partnerItems, partnerLine, type Line } from '../../card-lines';
+import { pctOf } from '../../chest-extras';
 import { iconPart } from '../../compose';
+import { HAND_STANDARD } from '../../flow';
 import { itemOf, showItem } from '../../item-art';
 import { COMMITTED } from '../../kit-register';
 import inputs from '../../lay-hand.inputs.json';
-import type { LayoutElement, LayoutFile } from '../../layouts';
+import { loadedLayout, type LayoutElement, type LayoutFile } from '../../layouts';
 import { linesTold } from '../../line-break';
 import { LINE_HEIGHT, lineMeasure, saidBy } from '../../own-words';
 import type { RunUiFacts } from '../../run-moments';
@@ -20,10 +22,11 @@ import { kitInset } from '../../sheet-inset';
 import { sizeAt } from '../../text-size';
 import { designBox, textScales } from '../../window-rule';
 import { hasWords, nameOf, words } from '../../words';
-import { HAND_SCREEN } from '../first-hand-lesson';
+import { firstHandLesson, handLessonPlan, handRoomPct, HAND_SCREEN } from '../first-hand-lesson';
 import { PANE } from '../hand-detail';
 import { handCards, handWhole } from '../hand-parts';
 import { FOUND, tagsOf } from '../level_up';
+import { FIRST, FIRST_CARD, screens } from '../teach_captions';
 
 type Part = LayoutElement & { box: [number, number, number, number] };
 type Draw = (frame: LayoutFile, state: State, ui: RunUiFacts) => LayoutFile | null;
@@ -43,6 +46,40 @@ const halfUp = (n: number) => Math.ceil(n * 2) / 2;
 function one(parts: Part[], tail: string) {
   const matches = parts.filter(p => p.name.endsWith(tail));
   return matches.length === 1 ? matches[0] : undefined;
+}
+
+// A relic's pane hides the stage foot. A long read of a different row
+// can still need its horseshoe. Only borrow the three style fields from
+// the matching held form; never show the hidden line or its example stage.
+const stageFoot = (e: LayoutElement) => e.text_key === 'run.card.mutation_line';
+function heldMark(file: LayoutFile, pane: Part, rows: LayoutElement[], state: State, ui: RunUiFacts) {
+  const hand = state.run.overlay, due = firstHandLesson(state, ui);
+  if (hand?.kind !== 'hand' || hand.handNo !== FIRST || hand.cards[ui.handOpen!]?.kind !== 'relic' ||
+      due?.keys[0] !== FIRST_CARD || state.run.frozen) return null;
+  const pct = pctOf(file.text_scale);
+  const source = loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, file.shape, pct);
+  const lesson = loadedLayout(screens[0], due.moment, file.shape, pct);
+  const base = loadedLayout(screens[0], due.moment, file.shape, handRoomPct());
+  if (!source || !lesson || !base || source === file || source.screen !== file.screen ||
+      source.screen_id !== file.screen_id || source.shape !== file.shape || source.text_scale !== file.text_scale) return null;
+  const template = handWhole(source.elements)?.whole, originals = handCards(source.elements);
+  const { by } = handLessonPlan(due, source, lesson, base);
+  const matches = (a: LayoutElement, b: LayoutElement) => placed(a) && placed(b) && !a.pin && !b.pin &&
+    a.role === b.role && a.box[0] === b.box[0] && a.box[1] + by === b.box[1] &&
+    width(a) === width(b) && height(a) === height(b);
+  if (!template || !source.elements.includes(template) || !matches(template, pane) || template.state !== pane.state ||
+      originals.length !== rows.length || !originals.every((row, i) => matches(row, rows[i]!))) return null;
+  const styles = template.children?.filter(stageFoot), hidden = pane.children?.filter(stageFoot);
+  if (styles?.length !== 1 || hidden?.length !== 1) return null;
+  const mark = styles[0]!, old = hidden[0]!;
+  if (!placed(mark) || mark.role || mark.control || mark.pin || mark.clip || mark.children || mark.depth ||
+      mark.box[0] < 0 || mark.box[1] < 0 || edge(mark) > width(pane) || foot(mark) > height(pane) ||
+      !mark.icon || !COMMITTED.parts[iconPart(mark.icon)] || !mark.icon_h || !(mark.icon_h > 0 && mark.icon_h <= height(mark)) ||
+      mark.gap === undefined || !(mark.gap >= 0 && mark.gap < width(mark)) ||
+      old.hidden !== true || old.name !== mark.name || old.control || old.role || old.children || old.clip || old.pin ||
+      old.icon !== mark.icon || old.icon_h !== mark.icon_h || old.gap !== mark.gap ||
+      old.box?.length !== mark.box.length || !mark.box.every((n, i) => old.box![i] === n)) return null;
+  return { icon: mark.icon, icon_h: mark.icon_h, gap: mark.gap };
 }
 
 // Do not inherit a previous offer's fitted share, words, picture or variables.
@@ -73,7 +110,8 @@ function label(file: LayoutFile, pattern: Part, name: string, line: Line, room: 
 // The head retains the dealt badges, well and icon. Name above a single
 // centred line of element, rank change and pips. The pulse still belongs to
 // the left selector, not to a second depth mark in the preview.
-function interior(file: LayoutFile, state: State, card: HandCard, row: Part, pane: Part, patterns: Part[]) {
+function interior(file: LayoutFile, state: State, card: HandCard, row: Part, pane: Part, patterns: Part[],
+  fallback: () => ReturnType<typeof heldMark>) {
   const { kind, item, isNew, rank } = card;
   if (item === null || (kind !== 'weapon' && kind !== 'relic') || row.name !== 'card ' + item) return null;
   const source = structuredClone(row.children ?? []).filter(placed);
@@ -118,28 +156,33 @@ function interior(file: LayoutFile, state: State, card: HandCard, row: Part, pan
   const lineWidth = info.reduce((w, p) => w + width(p), 0) + (info.length - 1) * air;
   const lineHeight = Math.max(...info.map(height));
   const titleSize = sizeAt(title, file), titleWidth = lineMeasure(title.style);
-  if (lineWidth > beside || !titleWidth || titleWidth(saidBy(title), titleSize) > beside) return null;
+  // A carried weapon's rise can be wider than the space beside its art.
+  // Keep the whole line together below the well and charge its full height.
+  const under = kind === 'weapon' && !isNew && lineWidth > beside;
+  if (lineWidth > (under ? inner : beside) || !titleWidth || titleWidth(saidBy(title), titleSize) > beside) return null;
   title.align = 'center';
   title.size = titleSize;
   title.scales = false;
   title.lines = 1;
   title.box[2] = beside;
   title.box[3] = Math.max(height(title), halfUp(titleSize * (title.line_height ?? LINE_HEIGHT)));
-  const head = Math.max(height(well), height(title) + air + lineHeight);
+  const stack = height(title) + (under ? 0 : air + lineHeight);
+  const head = Math.max(height(well), stack);
   art.box[0] += pad - well.box[0];
   art.box[1] += (head - height(well)) / 2 - well.box[1];
   well.box[0] = pad;
   well.box[1] = (head - height(well)) / 2;
   title.box[0] = edge(well) + air;
-  title.box[1] = (head - height(title) - air - lineHeight) / 2;
-  let x = title.box[0] + (beside - lineWidth) / 2;
+  title.box[1] = (head - stack) / 2;
+  const lineTop = (under ? head : foot(title)) + air;
+  let x = under ? pad + (inner - lineWidth) / 2 : title.box[0] + (beside - lineWidth) / 2;
   for (const p of info) {
     p.box[0] = x;
-    p.box[1] = foot(title) + air + (lineHeight - height(p)) / 2;
+    p.box[1] = lineTop + (lineHeight - height(p)) / 2;
     x = edge(p) + air;
   }
   const parts: Part[] = [well, art, title, ...info];
-  let y = head;
+  let y = under ? lineTop + lineHeight : head;
   function divide(name: string) {
     const stroke = structuredClone(rule!);
     stroke.name = name;
@@ -167,7 +210,7 @@ function interior(file: LayoutFile, state: State, card: HandCard, row: Part, pan
   if (told.mount) {
     const { id, stage } = told.mount;
     const prefix = 'card.mutation.' + id;
-    const mount = patterns.find(e => e.text_key === 'run.card.mutation_line');
+    const mount = patterns.find(stageFoot) ?? fallback();
     if (!mount?.icon || !mount.icon_h || mount.gap === undefined) return null;
     divide('bay stage rule');
     for (const line of [key('card.mutation.stage', { n: stage }), key(prefix + '.name'), key(prefix + '.line')]) {
@@ -267,13 +310,14 @@ export function preparePillarBay(file: LayoutFile | null, state: State, ui: RunU
   if (!current || !selected || saidBy(current) !== nameOf(selected) || !art?.picture ||
       itemOf(art.picture) !== selected || patterns.some(p => p.role || p.control || p.clip)) return null;
   const offers: Part[][] = [];
+  const fallback = () => heldMark(file, pane, rows, state, ui);
   for (const [i, row] of rows.entries()) {
     if (!placed(row) || !file.elements.includes(row) || row.off || row.clip || row.box[0] < safe.x ||
         (row.control !== undefined && row.control !== 'card:' + i) ||
         width(row) !== width(pane) || height(row) < floors.finger_pt ||
         edge(row) + floors.finger_pt / 2 > pane.box[0] + kitInset(pane, file) ||
         row.box[1] < pane.box[1] || foot(row) > foot(pane) || (i && row.box[1] < foot(rows[i - 1] as Part))) return null;
-    const made = interior(file, state, hand.cards[i]!, row, pane, patterns);
+    const made = interior(file, state, hand.cards[i]!, row, pane, patterns, fallback);
     if (!made || made.some(e => e.name.startsWith('badge ') &&
         (e.box[1] + pane.box[1] < safe.y || e.box[0] + pane.box[0] < edge(row) + floors.finger_pt / 2))) return null;
     offers.push(made);

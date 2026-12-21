@@ -66,7 +66,9 @@ function bind(c: Core, contact: Request['contact'] = null, down: Request['down']
   keep(screen.id, screen.moment!, scale);
   for (const m of Object.values(HAND_MOMENTS)) for (const s of [scale, textScales()[0]!]) keep(screens[0], m, s);
   const sibling = (m: string) => read(screen.id, m, layout.family, pct);
-  const room = roomUnderBanner(screen.id, sibling(screen.moment!), screen.moment, c.banner(), sibling);
+  const currentFile = sibling(screen.moment!);
+  if (currentFile === null) throw new Error('Missing required portal layout');
+  const room = roomUnderBanner(screen.id, currentFile, screen.moment, c.banner(), sibling);
   const snapshot = () => JSON.stringify([room.file, state.run.overlay, state.build, state.charges, state.xp,
     ui.handMoment, ui.handFocus, ui.lesson, ui.lessonsSeen, c.bindings(), layout, c.replay()?.inputs]);
   const before = snapshot();

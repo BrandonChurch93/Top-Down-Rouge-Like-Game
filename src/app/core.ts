@@ -23,7 +23,7 @@ import type { Cue as ShowCue } from './chest-show/index';
 import { madeChange, momentOf as evolutionMoment } from '../ui/binders/evolution';
 import { atRest, momentOf as fusionMoment, onward, press as pressReveal } from '../ui/binders/fusion';
 import { ruleKey, screens as ruleScreens, stayOver as ruleStayOver } from '../ui/binders/land_rules';
-import { CHEST_COLLECT, FIRST as FIRST_OF_A_RIDE, FIRST_CHEST, lessonsOver, screens as lessonScreens } from '../ui/binders/teach_captions';
+import { CARD_TOOLS, FIRST_CARD, CHEST_COLLECT, FIRST as FIRST_OF_A_RIDE, FIRST_CHEST, lessonsOver, screens as lessonScreens } from '../ui/binders/teach_captions';
 import { firstChestLesson, holdsFirstChestLesson } from '../ui/binders/g2/first-chest-lesson';
 import { firstHandLesson, handLessonsAfter } from '../ui/binders/first-hand-lesson';
 import { prepareHand } from './hand-submit';
@@ -214,6 +214,7 @@ export interface Fading { share: number; screen: ScreenNow; state: State; ui: Ru
 
 export interface Core {
   /** Pair a live, bound hand with its picture; drawing it never advances the rules. */
+  handSubmittedPair(): boolean;
   prepareHand(source: LayoutFile, laid: LayoutFile): ReturnType<typeof prepareHand>;
   readonly data: SimData;
   readonly store: Store;
@@ -4003,6 +4004,11 @@ export function createCore(options: CoreOptions): Core {
   }
 
   const core: Core = {
+    handSubmittedPair() {
+      const h = sim?.state.run.overlay;
+      return h?.kind === 'hand' && handLessons?.handNo === h.handNo
+        && handLessons.keys.includes(FIRST_CARD) && handLessons.keys.includes(CARD_TOOLS);
+    },
     prepareHand(source, laid) {
       const epoch = () => playback || gone || relay !== null ? null : handWindow;
       return prepareHand(core, source, laid, epoch, keys => {

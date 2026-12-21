@@ -16,6 +16,8 @@ export interface HandSurface {
 
 export interface HandFrame {
   current(source: LayoutFile, page: Composed | null): boolean;
+  /** Previous geometry only. Never use for a new down, reuse or submission. */
+  pointer?(source: LayoutFile, page: Composed): boolean;
   submit(picture: Composed, surface: HandSurface): void;
 }
 
@@ -103,7 +105,8 @@ export function prepareHand(
     }
     return { fits, seal };
   }
-  const credit = 'lessonLane' in source ? generated(first) : carriedCredit(laid.elements, source, state, ui, first, lay);
+  const carried = 'lessonLane' in source ? null : carriedCredit(laid.elements, source, state, ui, first, lay);
+  const credit = 'lessonLane' in source ? generated(first) : carried;
   if (!credit) return null;
   return function seal(page: Composed): HandFrame {
     const submitted = credit!.seal(laid.elements, page);
@@ -113,6 +116,10 @@ export function prepareHand(
     }
     return {
       current,
+      pointer: carried ? (file, picture) => {
+        const now = stamp();
+        return file === source && page === picture && now !== null && carried.pointer(now);
+      } : undefined,
       submit(picture, surface) {
         const live = current(source, picture) && surface.visible();
         const drawn = surface.render(picture);

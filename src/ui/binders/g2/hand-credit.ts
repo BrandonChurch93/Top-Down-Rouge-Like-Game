@@ -145,6 +145,27 @@ export function carriedCredit(
   return track(refs, file, state, ui, stamp, lay, plates);
 }
 
+// 044: only these two shares run in circles while the hand stands still.
+// This is not a credit epoch. It can only carry a pointer to a NEW binding.
+function restingPointer(ui: RunUiFacts, cards: readonly HandCard[]) {
+  const m = ui.handMoment;
+  if (m?.name !== 'rest' || m.before !== null || m.by !== null || m.chosen !== null
+      || m.step !== null || m.steps !== null) return null;
+  const p = m.parts, title = m.stage.words;
+  if (!title || title.light !== 1 || title.fall !== 1 || !Number.isFinite(title.scale) || title.scale <= 0
+      || m.stage.centre !== 0 || !Number.isFinite(p.field) || p.field < 0 || p.field > 1
+      || p.ring !== null || p.xpPulse !== null || p.sparks !== null || p.roll !== 1 || p.tools !== 1
+      || p.flight !== null || p.slotLit !== false || p.swap !== null || p.cards.length !== cards.length
+      || !cards.every((_, i) => {
+        const c = p.cards[i];
+        return c?.light === 1 && c.rise === 1 && c.pulse === null && c.fall === 0;
+      })) return null;
+  const phase = (v: unknown) => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v < 1;
+  if (p.rays === 'turning' ? !phase(p.raysTurn) || !phase(p.pipBreath)
+      : p.rays !== 'still' || p.raysTurn !== null || p.pipBreath !== null) return null;
+  return JSON.stringify([cards, ui.lessonsSeen, { ...m, parts: { ...p, raysTurn: null, pipBreath: null } }]);
+}
+
 function track(
   refs: LayoutElement[], file: LayoutFile, state: State, ui: RunUiFacts,
   stamp: CreditStamp, lay: WindowLayout, plates: LessonPlate[] | null,
@@ -204,5 +225,9 @@ function track(
         .map(({ c }) => c.key);
     };
   }
-  return { fits: (now: CreditStamp) => matches(captured, now) && fresh(), seal };
+  const resting = valid && plates && family === 'ipad' ? restingPointer(ui, captured.cards) : null;
+  const pointer = (now: CreditStamp) => resting !== null && matches(captured, now)
+    && current(captured, file, state, ui, family) && lay.family === family
+    && lay.widthPx === widthPx && lay.heightPx === heightPx && resting === restingPointer(ui, captured.cards);
+  return { fits: (now: CreditStamp) => matches(captured, now) && fresh(), seal, pointer };
 }

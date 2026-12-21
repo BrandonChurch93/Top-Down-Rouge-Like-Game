@@ -60,7 +60,19 @@ function until(c: Core, ready: () => boolean) {
   expect(ready()).toBe(true);
 }
 
-function earn(remap?: string) {
+type Table = {
+  c: Core;
+  focus: Focus;
+  lifts: LiftChoice;
+  page: Composed | null;
+  frame: HandFrame | null;
+  content: string;
+  sconce: ReturnType<typeof handSconce>;
+  mixed: boolean;
+  stale: boolean;
+};
+
+function earn(remap?: string): Table {
   const c = createCore({ seed: SEED, window: windowOf('wide'), handMoment: true });
   c.setTextSize(150);
   c.setRideDevice('keys');
@@ -79,14 +91,13 @@ function earn(remap?: string) {
   toHand(c);
   until(c, () => c.ui().handMoment?.name === 'rest');
   expect(firstHandLesson(c.state()!, c.ui())?.keys).toEqual(pair);
-  const t = { c, focus: new Focus(), lifts: new LiftChoice(), page: null as Composed | null,
-    frame: null as HandFrame | null, content: '', sconce: handSconce(), mixed: false, stale: false };
+  const t: Table = { c, focus: new Focus(), lifts: new LiftChoice(), page: null,
+    frame: null, content: '', sconce: handSconce(), mixed: false, stale: false };
   // First bind without any previous page. Let the actual live controls establish focus.
   draw(t);
   tell(t);
   return t;
 }
-type Table = ReturnType<typeof earn>;
 
 function tell(t: Table) {
   const list = t.page!.controls, id = t.focus.peek(t.c.screen(), list);

@@ -31,7 +31,7 @@ import { thinUnder } from '../ui/slots-thin';
 import { markerBodies, smallBarParts } from '../ui/small-bar-part';
 import type { BarKind } from '../ui/hud-top';
 import type { Composed, Depth, Scroll } from '../ui/compose';
-import { hasLayout, layoutMoments } from '../ui/layouts';
+import { hasLayout, layoutMoments, loadedLayout } from '../ui/layouts';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
 import { faultView } from '../ui/fault-plate';
 import { NO_RIDE_MOMENT, noRideView } from './fault-no-ride';
@@ -52,7 +52,8 @@ import styles from '../data/ui/styles.json';
 import { parsePaint } from '../ui/compose';
 import { BACK, createCore, releaseHand } from './core';
 import type { HandFrame } from './hand-submit';
-import { terrace, terraceTouch } from './hand-terrace';
+import { marginalia } from './hand-marginalia';
+import { tablet as tabletHand, tabletTouch as tabletDown, tabletRoute, tabletThumbs, type TabletLift } from './hand-terrace';
 import { formsOf, waitAfter } from './forms';
 import type { Core } from './core';
 import { PAD_AXES, PAD_SOURCES, PadReader, padSource } from './inputs/gamepad';
@@ -361,7 +362,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // The screen as it was composed last; declared here, over the core, since the core asks a pressed control's role of it (roleOf below).
   let composed: Composed | null = null;
   let handFrame: HandFrame | null = null;
-  let tabletTouch: ReturnType<typeof terraceTouch> = null;
+  let tabletTouch: ReturnType<typeof tabletDown> = null;
   const soundDoor = createSoundDoor({ makeContext: typeof AudioContext === 'undefined' ? null : () => new AudioContext(), setting: (name) => core.store.setting(name) });
   const soundSession = new HeardSession((moves) => { soundDoor.hear(moves); });
   const core = createCore({
@@ -589,7 +590,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * The finger held back on a card or a tool of the open hand (`Core.handRest`; kit/addenda/037, rule 4): its
    * pointer and control at landing. Null: none is.
    */
-  let rest: { pointer: number; id: string; enabled: boolean } | null = null;
+  let rest: { pointer: number; id: string; enabled: boolean; allow?: TabletLift } | null = null;
   /**
    * When that finger landed, by the page's clock (the lead's order of Dec 7, 2026, 3:22 AM MT: "the hold is
    * counted by the clock of the page"), in the milliseconds the browser stamps its events and its pictures
@@ -615,7 +616,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * The finger pressed on a button of the Banish prompt and not yet lifted (the lead's ruling of Dec 6, 2026,
    * 9:25 PM MT: CANCEL and BANISH answer at the lift, not at the finger down): its pointer. Null: none is.
    */
-  let answer: number | null = null;
+  let answer: { pointer: number; prompt?: () => boolean } | null = null;
+  // Cancel can close and reopen the very same position without changing the deal.
+  // Retire the old press at the intervening step, not just when its finger lifts.
+  function retireAnswer(): void {
+    if (answer?.prompt && !answer.prompt()) {
+      taps.lift(answer.pointer);
+      answer = null;
+    }
+  }
   /** The pointer heard last was a finger's, not the mouse's: the mouse's place, if it ever had one, is stale and has no focus. */
   let fingerLast = false;
   /**
@@ -644,6 +653,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * head of every event of a pointer and of the window, and of every reading of the devices.
    */
   const turnSeen = (): void => {
+    retireAnswer();
     if (!thumbWire.turned(core.turnsLaid())) return;
     drag = null;
     slide = null;
@@ -951,7 +961,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // devices held at the picture's head and not by the telling made under the hand (`steerAll`, the second telling).
   // Not under a stop and not behind a laying of the window that asks the Pause (`FirstLiveStep`, the bounds).
   // Ahead of it the telling this step used is remembered (rows O4502, O4495; `tellingUsed`).
-  core.onStep = (state, events) => { tellCalm(); scene.tick(state, events); if (fetches.stepped()) world.stepped(); rumble(events, String(core.store.setting(RUMBLE_SETTING)) === flagWords()[0], typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : []); tellingUsed(); if (firstLive.owed(ground(), core.turnsLaid(), stopStands())) steerAll(false); };
+  core.onStep = (state, events) => {
+    retireAnswer();
+    tellCalm(); scene.tick(state, events); if (fetches.stepped()) world.stepped(); rumble(events, String(core.store.setting(RUMBLE_SETTING)) === flagWords()[0], typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : []); tellingUsed(); if (firstLive.owed(ground(), core.turnsLaid(), stopStands())) steerAll(false);
+  };
   // R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): the press that starts a level asks the door for the
   // level's packs; the ride begins when they stand, and the plate of src/ui/land-refused.ts stands where they
   // do not. Not asked on a page that rides on stand-ins on purpose (the one dev switch).
@@ -1124,7 +1137,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // which lays it after its rest as any change of the window (LR515 (h)).
     const own = layoutWindow(core.window()).family;
     if (own === lay.family || keptFor === lay || core.halted()) return;
-    if (forms.state(own, core.store.textSizePct()) === 'held') { keptFor = lay; core.setWindow(core.window()); } else void forms.hold(own, core.store.textSizePct());
+    if (forms.state(own, core.store.textSizePct()) === 'held') { keptFor = lay; margin.reset(); core.setWindow(core.window()); } else void forms.hold(own, core.store.textSizePct());
   }
 
   /**
@@ -1226,6 +1239,26 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     composedKey = key;
     composed = next;
   }
+
+  const margin = marginalia(core, () => ({
+    input: tabletCommand(), page: composed, frame: handFrame, stale, keysThere, mouseAt: mouse.at,
+    surface: stage, losses: stage?.context.losses() ?? -1, pick,
+    blocked: driven || padThere || mouse.held || answer !== null || drag !== null
+      || slide !== null || tabletThumbs(thumbs) || stick.pointer !== null || dismissPointer !== null
+      || dead || !stage || stage.context.lost() || stage.gl.isContextLost() || !root.visible
+      || !painter.root.visible || !scene.root.visible || world.entering() || world.returning()
+      || world.renewing() || world.holding() || formsOwed || beneathUndrawn || fittedFor !== core.layout()
+      || document.visibilityState !== 'visible' || !canvas.isConnected || canvas.hidden
+      || canvas.clientWidth <= 0 || canvas.clientHeight <= 0
+      || !(canvas.checkVisibility ? canvas.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
+        : getComputedStyle(canvas).visibility === 'visible' && Number(getComputedStyle(canvas).opacity) > 0),
+  }));
+
+  // Landings and rebindings must agree on the current owner and on both thumbs.
+  const tabletCommand = () => ({ lastDevice, fingerLast, touch: tabletTouch, rest, taps,
+    mixed: keysThere || padThere || mouse.at !== null || mouse.held || pick !== null || answer !== null
+      || drag !== null || slide !== null || tabletThumbs(thumbs) || dismissPointer !== null });
+  const tabletInput = tabletRoute(core, () => ({ page: composed, frame: handFrame, stale, input: tabletCommand() }));
 
   /** The screen that stands is laid (`layScreen`); where the page waits under a results screen that was rising, that screen is laid at rest, once (`risen`). */
   function refresh(): void {
@@ -1531,14 +1564,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     // The save's standing is part of the key: the controls the app refuses by it are drawn dead (core.shut).
     const keyOf = (host: LayoutFile) => JSON.stringify([screen, plated, lay, pct, scrollAt, core.saveStands(), host === file ? 0 : host.elements]);
-    const tablet = !driven && !plated && !fades && screen.id === HAND_SCREEN && lay.family === 'ipad'
+    const composePage = (host: LayoutFile) => compose(host, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: plated ? {} : scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+    const supported = !driven && !plated && !fades && screen.id === HAND_SCREEN && lay.family === 'ipad'
       && !formsOwed && !beneathUndrawn && fittedFor === lay && !owedBefore && table === null
-      ? terrace(laid, { core, room, state, facts, view: core.view(), flashing: core.flashing(), page: composed, frame: handFrame,
-        command: () => ({ lastDevice, fingerLast, touch: tabletTouch, rest, taps,
-          mixed: keysThere || padThere || mouse.at !== null || mouse.held || pick !== null || answer !== null
-            || drag !== null || slide !== null || stick.pointer !== null || dismissPointer !== null }) }, keyOf) : null;
+      ? { core, room, state, facts, view: core.view(), flashing: core.flashing(), page: composed, frame: handFrame,
+        command: tabletCommand } : null;
+    const fitted = supported && tabletHand(laid, supported, keyOf);
+    // A failed fitted seal always goes straight back to ordinary.
+    const tablet = fitted ?? (supported && (pct === 100 || pct === 125) && tabletCommand().mixed
+      ? margin.plan(laid, supported, keyOf, composePage) : null);
+    const beforeTablet = laid;
     if (tablet) laid = tablet.laid;
-    const key = tablet?.key ?? keyOf(laid);
+    let key = tablet?.key ?? keyOf(laid);
     // Equal geometry does not identify a deal. A cached picture keeps only
     // its own bound references, never a new receipt from this binding.
     const seal = tablet?.seal ?? (!driven && !plated && !fades && screen.id === HAND_SCREEN
@@ -1546,9 +1583,20 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (key === composedKey && (seal ? handFrame?.current(room.file, composed) : handFrame === null)) return;
     // THE KIT IN TWO PARTS (`kitHolds`): the pictures this composing lacks are on their way; the picture before stays.
     if (lackingKey === key) { stale = true; return; }
-    const next = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: plated ? {} : scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+    let next = composePage(laid);
     if (!kitHolds(next, key)) { stale = true; return; }
-    handFrame = seal?.(next) ?? null;
+    let receipt = seal?.(next) ?? null;
+    // Never install a fitted picture without its input provenance.
+    if (tablet && !receipt) {
+      laid = beforeTablet;
+      key = keyOf(laid);
+      if (lackingKey === key) { stale = true; return; }
+      const ordinary = core.prepareHand(room.file, laid);
+      next = composePage(laid);
+      if (!kitHolds(next, key)) { stale = true; return; }
+      receipt = ordinary?.(next) ?? null;
+    }
+    handFrame = receipt;
     composedKey = key;
     composed = next;
     // The calm frame as laid for this window: kept for its fade.
@@ -1796,6 +1844,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** The composed screen and the ring of the keys' focus, drawn on the card. */
   function showScreen(normal = false): void {
     if (!stage) return;
+    if (!stale && composedKey.startsWith('margin:')) {
+      const file = loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'ipad', core.store.textSizePct());
+      if (!file || !handFrame?.current(file, composed)) refresh();
+    }
     // The screen that stands is told to the keys' focus whichever device leads (the way back from the view of a land that did not load).
     focus.sees(core.screen());
     if (wheelRest !== null && core.screen().id !== wheelOn) { wheelOn = core.screen().id; wheelRest.opened(pictureAt); }
@@ -1863,14 +1915,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (normal && !driven && handFrame && picture !== null && picture === composed) {
       const target = stage, frame = handFrame;
       const losses = target.context.losses();
-      frame.submit(picture, {
+      tabletInput.submit(frame, picture, {
         visible() {
           const now = core.screen();
           return target === stage && !dead && !target.context.lost() && !target.gl.isContextLost()
             && target.context.losses() === losses && root.visible && painter.root.visible && scene.root.visible
             && !world.entering() && !world.returning() && !world.renewing() && !world.holding()
             && !stale && !formsOwed && !beneathUndrawn && fade === null && fittedFor === core.layout()
-            && frame === handFrame && picture === composed && laidAs === `${now.id}/${now.moment ?? now.id}`
+            && laidAs === `${now.id}/${now.moment ?? now.id}`
             && document.visibilityState === 'visible' && canvas.isConnected && !canvas.hidden
             && canvas.clientWidth > 0 && canvas.clientHeight > 0
             && (canvas.checkVisibility ? canvas.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
@@ -1878,7 +1930,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         },
         render() { target.renderer.render(root); return picture; },
       });
-    } else stage.renderer.render(root);
+    } else {
+      stage.renderer.render(root);
+      if (normal && !driven && !stale) tabletInput.leave();
+    }
     // The screen beneath Controller lost is drawn again: this root render is of the screen that stands, laid under its
     // whole name, not fading, with no prompt and no plate. The bar ends here. No claim that the picture was seen.
     const beneath = core.screen();
@@ -2068,7 +2123,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         padSteered = false;
         const stood = core.ui().controllerLost === true;
         core.setControllerLost(true);
-        if (!stood && core.ui().controllerLost === true) { lifts.clear(); pick = null; taps.drop(); beneathUndrawn = true; roamedUnderLoss = false; }
+        if (!stood && core.ui().controllerLost === true) { margin.reset(); lifts.clear(); pick = null; taps.drop(); retireAnswer(); beneathUndrawn = true; roamedUnderLoss = false; }
         if (lastDevice === 'pad') steerTo(0, 0);
       }
       return;
@@ -2479,6 +2534,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // no word): it is held as any other, as the keys' half has it (src/app/inputs/keyboard.ts: "a hand that rests
     // on Ctrl or Alt does not stop the mount"), and its default is left to the browser. To undo: `browsers` out
     // of the line of `keys.press`.
+    margin.keyDown(e.code);
     const browsers = withBrowsersKey(e);
     if (e.repeat) { if (!browsers) e.preventDefault(); return; }
     // A press while the drawing context is gone is dropped: nothing is seen (core.pressed).
@@ -2502,7 +2558,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!browsers && (steers || i !== null)) e.preventDefault();
     steerFromKeys();
   });
-  const onKeyUp = caught((e: KeyboardEvent): void => { keys.release(e.code); restAtLift(); steerFromKeys(); liftOf(e.code); });
+  const onKeyUp = caught((e: KeyboardEvent): void => { keys.release(e.code); margin.keyUp(e.code); restAtLift(); steerFromKeys(); liftOf(e.code); });
   /** The browser's paste on the page: its words go to the box of Import Save while it takes them (src/app/code-hand.ts; GAME-PLAN-settings.md l.69, "Opens paste box"). */
   const onPaste = caught((e: ClipboardEvent): void => {
     if (!core.pressed()) return;
@@ -2571,7 +2627,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const overlay = core.state()?.run.overlay ?? null;
     return overlay !== null && overlay.kind === 'hand' && overlay.banishAsk !== null;
   };
+  const outside = caught((e: PointerEvent): void => { if (e.target !== canvas) margin.down(e, null); });
   const onPointerDown = caught((e: PointerEvent): void => {
+    const observed = margin.down(e, toCanvas(e));
     turnSeen();
     soundDoor.tap();
     // A touch that lands silences the pointer (kit/addenda/065, rule 4). PICK (the rule says "Where a touch
@@ -2579,12 +2637,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // tell it beside `fingerLast`. A touch is whatever the browser does not call a mouse (a pen with it).
     if (e.pointerType !== 'mouse') touchLanded = true;
     // A finger says where it landed: a landing in the stick's zone is dropped for a short time after a Pause the player did not ask for has opened (src/app/deaf-moment.ts, O1365).
-    if (!core.pressed(e.pointerType === 'mouse' ? undefined : toCanvas(e))) return;
+    if (!core.pressed(e.pointerType === 'mouse' ? undefined : toCanvas(e))) { margin.interrupt(); return; }
     // A FINGER'S PRESS IS NO PRESS OF THE MOUSE (row O4513; game-plan/SCREENS-run.md l.889: "a mouse press turns
     // it back"). The device turns to the pointer at any press, and a mouse left pointing, or held down, behind
     // the keys or a controller steered from a finger's landing with nothing done by it. Where a finger turns
     // the device from the keys or a controller the mouse stays as it was behind them, steering nothing, until
     // it is pressed itself. A finger that lands while the mouse is the device takes nothing from it.
+    const p = toCanvas(e);
+    const gate = driven ? undefined : tabletInput.down(e, p);
+    if (gate === null) { e.preventDefault(); return; }
     const priorFinger = lastDevice === 'pointer' && fingerLast;
     if (e.pointerType === 'mouse') fingerLed = false;
     else if (lastDevice !== 'pointer') fingerLed = true;
@@ -2594,10 +2655,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // with none it is a mouse, which is the ride's device only while Mouse control is Steer (steerFromMouse tells
     // it at the next step); with Mouse control off it steers nothing, and the device stays.
     if (core.window().touch) core.setRideDevice('touch');
-    const p = toCanvas(e);
     const byMouse = e.pointerType === 'mouse';
-    if (!driven) tabletTouch = stale || rest !== null || (!priorFinger && core.state()?.run.overlay?.kind === 'hand')
-      ? null : terraceTouch(core, e, composed, handFrame, p);
+    if (!driven && !gate) tabletTouch = stale || rest !== null || (!priorFinger && core.state()?.run.overlay?.kind === 'hand')
+      ? null : tabletDown(core, e, composed, handFrame, p);
     fingerLast = !byMouse;
     if (byMouse) pointMouse(p, e);
     // A press of the mouse that steers is the ride's device from the press on (the press of Ride itself, on the route by the mouse alone).
@@ -2640,13 +2700,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // and the controller press as they did: their detail is the focus's (rule 4: "Computer: when a card has focus").
     // A dimmed tool takes the rest too, for its reason (rule 5); its tap acts on nothing, as it did.
     const under = byMouse || bar ? null : hit ?? controlAt(p, true);
+    const contact = gate?.(e, p, under);
+    if (gate && !contact) { e.preventDefault(); return; }
     if (under !== null && !barStands() && core.handRest({ id: under.id, name: under.name })) {
+      if (contact) tabletTouch = contact.touch;
       taps.begin({ pointer: e.pointerId, id: under.id, screen: screenKey(), x: p.x, y: p.y, along });
-      rest = { pointer: e.pointerId, id: under.id, enabled: under.enabled };
+      rest = { pointer: e.pointerId, id: under.id, enabled: under.enabled, allow: contact?.allow };
       restAt = restLanded(e.timeStamp);
       e.preventDefault();
       return;
     }
+    if (gate) { e.preventDefault(); return; }
     // A FINGER ON A BUTTON OF THE BANISH PROMPT answers at its lift, as a card is chosen (reader 6's table 27:
     // "CANCEL and BANISH both answer at the finger down", ruled a fault by the lead, Dec 6, 2026, 9:25 PM MT;
     // kit/addenda/037-level-up-is-a-moment.md l.112 says it of a card: "a press and a release on the same card").
@@ -2655,8 +2719,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // as they did (game-plan/SCREENS-run.md l.1050: "Mouse click, touch tap, keyboard ... or controller `A`").
     // A finger on the box of Import Save answers at its lift too: the browser gives the clipboard to a lift, not to a landing (src/app/code-hand.ts `asksAtLift`, a PICK with its undo there).
     if (!byMouse && hit !== null && core.screen().id !== 'controller_lost' && (prompted() || asksAtLift(core, hit.id))) {
+      // The first button owns the gesture, even after a drag has lost its tap.
+      // A riding thumb is not an answer: the answering finger need not be primary.
+      if (answer?.prompt) { e.preventDefault(); return; }
+      const hand = core.state()?.run.overlay;
+      answer = { pointer: e.pointerId };
+      if (hand?.kind === 'hand' && hand.banishAsk !== null && core.screen().id === 'banish_confirm') {
+        const ask = hand.banishAsk, deal = handKey(), layout = core.layout();
+        answer.prompt = () => core.state()?.run.overlay === hand && hand.banishAsk === ask
+          && core.layout() === layout && handKey() === deal;
+      }
       taps.begin({ pointer: e.pointerId, id: hit.id, screen: screenKey(), x: p.x, y: p.y, along });
-      answer = e.pointerId;
       e.preventDefault();
       return;
     }
@@ -2678,6 +2751,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // which the rules refuse (l.110).
     if (byMouse && hit !== null && e.button === MOUSE_LEFT && onHandCard(hit)) {
       pick = { pointer: e.pointerId, id: hit.id, deal: handKey(), along };
+      observed?.(pick);
       e.preventDefault();
       return;
     }
@@ -2788,6 +2862,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const onPointerMove = caught((e: PointerEvent): void => {
     turnSeen();
     if (e.pointerType === 'mouse') { pointMouse(toCanvas(e), e); fingerLast = false; tellMouseRest(); }
+    margin.move(e, mouse.at);
     if (rest?.pointer === e.pointerId) {
       // PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, names the rest and the lift, and no finger
       // that slides): a finger that leaves its landing, by the stick's dead zone as a tap in a list is told,
@@ -2797,10 +2872,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       taps.stays(e.pointerId, p.x, p.y, (dx, dy) => stick.rests(dx, dy));
       return;
     }
-    if (answer === e.pointerId) {
-      // A finger that leaves its landing on a button of the prompt answers nothing at its lift (as on a card).
+    if (answer?.pointer === e.pointerId) {
+      // Leaving the button also ends the tap when the landing was near its edge.
       const p = toCanvas(e);
-      taps.stays(e.pointerId, p.x, p.y, (dx, dy) => stick.rests(dx, dy));
+      if (taps.stays(e.pointerId, p.x, p.y, (dx, dy) => stick.rests(dx, dy)) && answer.prompt
+        && controlAt(p)?.id !== taps.waiting(e.pointerId)?.id) taps.lift(e.pointerId);
       return;
     }
     // The slider a finger carries follows it (row O1523): set where the finger stands along its groove, each move.
@@ -2837,7 +2913,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     steerFromTouch();
   });
   /** The mouse's pointer left the window: it tells no facing side until it is back (R101: "the pointer gone"). */
-  const onPointerLeave = caught((e: PointerEvent): void => { if (e.pointerType === 'mouse') { mouse.out = true; tellMouseRest(); } });
+  const onPointerLeave = caught((e: PointerEvent): void => { if (e.pointerType === 'mouse') { margin.reset(); mouse.out = true; tellMouseRest(); } });
   const onWheel = caught((e: WheelEvent): void => {
     // The wheel's rest (`wheelRest`): every turn is told, over a list or not; a turn refused moves nothing.
     const rested = wheelRest === null || wheelRest.turned(e.timeStamp);
@@ -2849,6 +2925,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     e.preventDefault();
   });
   const onPointerUp = caught((e: PointerEvent): void => {
+    const retired = margin.up(e, e.type === 'pointerup');
     turnSeen();
     if (e.pointerType === 'mouse' && (e.type === 'pointercancel' || e.button === MOUSE_LEFT)) mouse.held = false;
     if (e.pointerType === 'mouse' && e.pointerId === dismissPointer) {
@@ -2868,8 +2945,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const was = pick;
       pick = null;
       if (e.type === 'pointerup' && e.button === MOUSE_LEFT && core.pressed() && was.deal === handKey()) {
-        const hit = controlAt(toCanvas(e));
+        const at = toCanvas(e), hit = controlAt(at);
         if (hit !== null && hit.id === was.id) { focus.press(core.screen(), hit.id); pressedOn(hit.id); core.act(hit.id, was.along); }
+        if (hit === null) retired?.(was, at);
       }
       return;
     }
@@ -2884,17 +2962,25 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (end !== null) taps.stays(e.pointerId, end.x, end.y, (dx, dy) => stick.rests(dx, dy));
       const tap = releaseHand(core, taps, held, e.pointerId, end !== null, restedS(e.timeStamp), p => {
         const hit = controlAt(p) ?? controlAt(p, true);
+        if (hit && held.allow && !held.allow(e, hit)) return null;
         return barStands() || composed?.scrolls.some(sc => onBar(sc, p)) ? null : hit;
       }, end);
       if (tap !== null) { focus.press(core.screen(), tap.id); pressedOn(tap.id); core.act(tap.id, tap.along); }
       return;
     }
-    if (answer === e.pointerId) {
+    if (answer?.pointer === e.pointerId) {
+      const prompt = answer.prompt;
       answer = null;
+      // UP may be the first event away from the landing. Import Save keeps its
+      // original landing check and synchronous clipboard gesture.
+      if (prompt && !taps.waits(e.pointerId)) return;
+      const end = prompt && e.type === 'pointerup' ? toCanvas(e) : null;
+      if (end) taps.stays(e.pointerId, end.x, end.y, (dx, dy) => stick.rests(dx, dy));
       const tap = e.type === 'pointerup' ? taps.lift(e.pointerId) : null;
       taps.drop();
       if (tap !== null && core.pressed() && tap.screen === screenKey()) {
-        const hit = controlAt(tap);
+        const hit = controlAt(end ?? tap);
+        if (prompt && (!prompt() || barStands())) return;
         if (hit !== null && hit.id === tap.id) { focus.press(core.screen(), hit.id); pressedOn(hit.id); core.act(hit.id, tap.along); }
       }
       return;
@@ -2920,6 +3006,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
   const letGo = (): void => {
+    margin.reset();
     keys.clear();
     thumbWire.letGo();
     stick.lifted();
@@ -2962,7 +3049,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const onHide = caught((): void => { soundDoor.hidden(document.hidden); if (document.hidden) letGo(); });
   let stopWatch: (() => void) | null = null;
   let stopDoors: (() => void) | null = null;
-  const onResize = caught((): void => { turnSeen(); if (followsPage) { core.setWindow(realWindow()); fit(); } });
+  const onResize = caught((): void => { turnSeen(); if (followsPage) { margin.reset(); core.setWindow(realWindow()); fit(); } });
   /**
    * THE BROWSER TELLS THAT A CONTROLLER WENT (row O4515; row O4510; exact-rules l.193, I5). Where it is the one
    * read last (a controller is read; the event's is connected no more, at the same place of the list, under the
@@ -3101,6 +3188,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     window.addEventListener('keyup', onKeyUp);
     window.addEventListener('blur', onBlur);
     window.addEventListener('paste', onPaste);
+    window.addEventListener('pointerdown', outside, true);
     canvas.addEventListener('pointerdown', onPointerDown);
     canvas.addEventListener('wheel', onWheel, { passive: false });
     window.addEventListener('pointermove', onPointerMove);
@@ -3182,8 +3270,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       painter.root.visible = true;
       if (stage) finish(stage);
     },
-    setWindow(ask) { turnSeen(); followsPage = false; core.setWindow(askedWindow(ask)); fit(); },
-    setTextSize(pct) { core.setTextSize(pct); },
+    setWindow(ask) { turnSeen(); followsPage = false; margin.reset(); core.setWindow(askedWindow(ask)); fit(); },
+    setTextSize(pct) {
+      if (pct !== core.store.textSizePct()) margin.reset();
+      core.setTextSize(pct);
+    },
     graphicsQualities: () => choicesOf('graphics_quality'),
     setGraphicsQuality(word) { core.store.setGraphicsQuality(word); },
     flashings: () => choicesOf('flashing'),
@@ -3317,6 +3408,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', onBlur);
       window.removeEventListener('paste', onPaste);
+      window.removeEventListener('pointerdown', outside, true);
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('wheel', onWheel);
       window.removeEventListener('pointermove', onPointerMove);

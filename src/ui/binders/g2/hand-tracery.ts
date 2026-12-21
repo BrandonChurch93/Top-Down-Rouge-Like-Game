@@ -242,7 +242,8 @@ function fit(ordinary: File, draw: Draw) {
     missing = true; return null;
   };
   if (sibling(screen.moment) !== source) return null;
-  const rest = bound(screen.id, source, state, { ...facts, handDetail: null }, true, sibling, view, flashing);
+  const restFacts = { ...facts, handDetail: null };
+  const rest = bound(screen.id, source, state, restFacts, true, sibling, view, flashing);
   const pair = platesOf(structuredClone(teacher.elements)), old = platesOf(rest.elements);
   const owed = handRoom(base);
   if (missing || !owed || pair.length !== 2 || old.length !== 1 || !same(old[0]!.plate, pair[0]!.plate)
@@ -360,11 +361,11 @@ function fit(ordinary: File, draw: Draw) {
 // These are provenance records for actual pictures, not a cache of pages
 // to compose from, nor guesses based on matching text or matching targets.
 type Touch = NonNullable<Input['touch']>;
-type Landing = { page: Composed; core: Core; targets: string; valid(): boolean };
+type Landing = { page: Composed; core: Core; targets: string; valid(): boolean; continuous(): boolean };
 const landings = new WeakMap<HandFrame, Landing>();
 const refreshes = new WeakMap<HandFrame, Landing>();
-// begin() gives even a Restart its own UI. Only the first deal can fit,
-// so its last landing must not outlive that ride on a long-lived Core.
+// begin() replaces the UI even on a same-seed restart. A rebind within
+// that ride must still answer to its own most recent displayed hand.
 type Ride = Draw['facts'];
 const latest = new WeakMap<Ride, HandFrame>();
 const sealedPages = new WeakSet<Composed>();
@@ -402,12 +403,12 @@ function finger(core: Core, c: Input) {
   if (!touch || core.state()?.run.overlay?.kind !== 'hand') return false;
   const proof = contacts.get(touch);
   if (proof?.core !== core || proof.stamp !== JSON.stringify(touch)) return false;
-  // A touch on Ride precedes the simulation. Claim it once at the first
-  // hand, even if mixed input prevents that picture from being eligible.
+  // A Ride press can precede the simulation. Bind it once on reaching
+  // the hand, even when mixed input prevents the fit.
   const ride = core.ui();
   proof.ride ??= ride;
   if (proof.ride !== ride || c.mixed || !c.fingerLast || c.lastDevice !== 'pointer' || c.taps.other(touch.pointer)) return false;
-  return c.rest ? !!proof.down && proof.down.valid() && c.rest.pointer === touch.pointer
+  return c.rest ? !!proof.down && proof.down.continuous() && c.rest.pointer === touch.pointer
     && touch.on?.id === c.rest.id && touch.on.enabled === c.rest.enabled : !c.taps.waits(touch.pointer);
 }
 function continuity(d: Draw, input: Input) {
@@ -418,7 +419,7 @@ function continuity(d: Draw, input: Input) {
   // outside the hand may start this first rest, never acquire a held read.
   const older = frame && (landings.get(frame) ?? refreshes.get(frame));
   if (older) {
-    if (older.core !== core || page !== older.page || !older.valid()) return false;
+    if (older.core !== core || page !== older.page || !older.continuous()) return false;
     if (frame && landings.has(frame) && latest.get(facts) !== frame) return false;
   } else {
     if (page && sealedPages.has(page)) return false;
@@ -471,13 +472,16 @@ export function tracery(ordinary: File, draw: Draw, keyOf: (file: File) => strin
   const input = command();
   const capturedRest = input.rest, capturedTouch = input.touch;
   if (!continuity(draw, input)) return null;
-  const laid = fit(ordinary, draw);
-  if (!laid) return null;
+  const selected = fit(ordinary, draw);
+  if (!selected) return null;
+  const field = draw.field && core.store.textSizePct() === handRoomPct() ? draw.field(selected, draw, ordinary) : null;
+  const laid = field ? { ...selected, elements: field.elements } : selected;
   const source = room.file;
   const key = keyOf(laid);
   const prepare = core.prepareHand(source, laid);
   if (!prepare) return null;
   const expected = picture(draw, laid);
+  if (field && !field.accepts(expected)) return null;
   const targets = geometry(expected);
   if (!clearTargets(draw, laid, expected) || !pairShown(laid, expected, draw)
       || (draw.page && draw.frame && refreshes.has(draw.frame) && targets !== geometry(draw.page))) return null;
@@ -501,8 +505,16 @@ export function tracery(ordinary: File, draw: Draw, keyOf: (file: File) => strin
     const raw = prepare(page);
     const items = page.items.slice();
     let attempted = false, shown = false;
-    const intact = () => raw.current(source, page) && stable() && hosts === JSON.stringify(laid)
+    const unchanged = () => stable() && hosts === JSON.stringify(laid)
       && wanted === JSON.stringify(page) && items.every((v, i) => page.items[i] === v);
+    const intact = () => raw.current(source, page) && unchanged();
+    const continuous = () => {
+      const now = command();
+      // A release can clear rest. A different hold cannot take its place.
+      return (!capturedRest || !now.rest || (now.rest === capturedRest
+        && now.touch === capturedTouch && now.taps === input.taps))
+        && raw.pointer?.(source, page) === true && unchanged();
+    };
     const frame: HandFrame = {
       current(file, p) {
         return file === source && p === page && current() && intact() && (!attempted || shown);
@@ -528,13 +540,16 @@ export function tracery(ordinary: File, draw: Draw, keyOf: (file: File) => strin
         shown = before && drawn && after && current() && intact();
         if (shown) {
           latest.set(facts, frame);
-          landings.set(frame, { core, page, targets, valid: () => shown && intact() });
+          landings.set(frame, { core, page, targets, valid: () => shown && intact(),
+            continuous: () => shown && continuous() });
         }
       },
     };
     const previous = latest.get(facts);
     sealedPages.add(page);
-    refreshes.set(frame, { core, page, targets, valid: () => !attempted && previous === latest.get(facts) && intact() });
+    const pending = () => !attempted && previous === latest.get(facts);
+    refreshes.set(frame, { core, page, targets, valid: () => pending() && intact(),
+      continuous: () => pending() && continuous() });
     return frame;
   } };
 }
