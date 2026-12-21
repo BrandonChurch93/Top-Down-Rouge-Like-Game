@@ -6,6 +6,7 @@ import { handPortal } from '../ui/binders/g2/hand-portal';
 import { handCards, handParts } from '../ui/binders/hand-parts';
 import { FIRST_CARD, platesOf } from '../ui/binders/teach_captions';
 import { loadedLayout, type LayoutFile } from '../ui/layouts';
+import { LiveLesson } from '../ui/run-moments';
 import { capCode, ownKeys } from './inputs/keyboard';
 
 type Request = Parameters<typeof handPortal>[0];
@@ -26,6 +27,18 @@ export function handPorch(input: Reading, landing?: Landing): LayoutFile | null 
 }
 
 type Owner = Reading['core'];
+
+// Read only the live core's physical button table. A prompt family alone
+// does not prove attachment, and an equal-looking lesson is not the owner.
+export function pcButtons(core: Owner) {
+  const state = core.state(), ui = core.ui(), layout = core.layout(), lesson = ui.lesson;
+  if (!state || lesson?.device !== 'controller' || ui.controllerLost || layout.family !== 'computer'
+    || core.store.textSizePct() !== 150 || core.bindings().prompts !== 'xbox') return null;
+  const live = LiveLesson.geometry(lesson, state, ui);
+  return live?.bayButtons && live.textPct === 150 && live.layout === layout && live.window === core.window()
+    ? JSON.stringify(live.bayButtons) : null;
+}
+
 const departures = new WeakMap<Owner, (input: Reading) => LayoutFile | null>();
 
 export function cancelDeparture(core: Owner) {
@@ -46,6 +59,9 @@ export function releasePorch(core: Owner, source: LayoutFile, shape: LayoutFile,
   const tail = shape.elements.slice(head).filter(k => k.part !== 'plate.lesson' && k.name !== 'detail strip');
   const single = source.text_scale === 1.5 && shape.text_scale === source.text_scale
     && core.store.textSizePct() === 150 && tail.at(-1)?.kind === 'tool';
+  const lesson = ui.lesson, pad = lesson?.device === 'controller';
+  const buttons = pad && pcButtons(core);
+  if (pad && (!single || !buttons)) return;
   if (head <= 0 || handCards(tail).length !== cards.length || (!single && tail.at(-1)?.name !== 'choice captions')) return;
   const caption: LayoutFile['elements'] = [];
   if (single) {
@@ -62,7 +78,8 @@ export function releasePorch(core: Owner, source: LayoutFile, shape: LayoutFile,
   departures.set(core, input => {
     const { contact, room, carried, screen } = input, m = ui.handMoment;
     if (contact || !clear() || core.review !== null || state !== input.state || ui !== input.ui
-        || ui.handDetail || ui.handOpen != null || ui.lesson?.device !== 'keys' || state.run.frozen
+        || ui.handDetail || ui.handOpen != null || state.run.frozen
+        || (pad ? ui.lesson !== lesson || pcButtons(core) !== buttons : ui.lesson?.device !== 'keys')
         || state.run.end || state.run.pause || state.run.overlay !== hand || room.file !== source
         || layout !== input.layout || win !== core.window() || generation !== core.turnsLaid()
         || view !== input.view || flashing !== input.flashing || original !== stamp()
@@ -72,7 +89,7 @@ export function releasePorch(core: Owner, source: LayoutFile, shape: LayoutFile,
         || cards.some((c, i) => c !== hand.cards[i] || c !== m.before![i])) return null;
     const cut = carried.elements.findIndex(k => k.name === 'title banner plate');
     if (cut !== head || JSON.stringify(carried) !== JSON.stringify(
-      bound(screen.id, source, state, ui, true, room.sibling, view, flashing))) return null;
+      bound(screen.id, source, state, ui, true, room.sibling, view, flashing, pad ? 'presenter' : undefined))) return null;
     const body = structuredClone(tail);
     const rows = handCards(body).map(k => body.indexOf(k));
     const moved = handParts(body, m.parts, flashing !== views.hitFlashMostPerS.order[0], m);

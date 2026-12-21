@@ -1056,8 +1056,16 @@ export function createCore(options: CoreOptions): Core {
       get device(): RideDevice { return deviceNow(); },
       get paletteDefault(): boolean { return store.setting(MARK_PALETTE) === settingRow(MARK_PALETTE)?.default; },
       holds: (moment: string) => hasLayout(LESSONS, moment, lay.family, store.textSizePct()),
-    }, (owner: State) => !playback && ui.lesson === lesson && sim?.state === owner && owner.run.overlay?.kind === 'hand'
+    }, (owner: State, ownerUi?: RunUiFacts) => !playback && ui.lesson === lesson && sim?.state === owner && owner.run.overlay?.kind === 'hand'
       ? { window: win, layout: lay, textPct: store.textSizePct(),
+        // Only the actual active UI may borrow the physical controller row.
+        ...(ownerUi === ui && lay.family === 'computer' && attached.controller
+          && deviceNow() === 'controller' && store.textSizePct() === pctOf(Math.max(...textScales()))
+          ? { bayButtons: bayButtons(),
+            ...(owner.run.overlay.handNo === 2 && attached.pad && /\bxbox(?:\b|360\b)/i.test(attached.pad)
+              && promptsFamily('auto', attached.pad) === 'xbox' && capsFamily() === 'xbox'
+              && options.forms?.(lay.family, store.textSizePct(), false) === 'held'
+              ? { heldXbox: true as const } : {}) } : {}),
         ...(lay.family === 'ipad' && hasBayPresenter(core) ? { bayPresenter: true as const,
           ...(deviceNow() === 'keys' && store.textSizePct() === pctOf(Math.max(...textScales()))
             ? { bayKeyDefaults: ownKeys() } : {}),

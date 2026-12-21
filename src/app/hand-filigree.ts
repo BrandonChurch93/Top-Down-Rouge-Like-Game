@@ -1,12 +1,20 @@
 import { settingNumber } from '../data/index';
 import { bindHandCaption } from '../ui/binders/g2/hand-caption';
 import { cloisterField } from '../ui/binders/g2/hand-cloister';
-import { CARD_TOOLS, FIRST_CARD, platesOf } from '../ui/binders/teach_captions';
+import { xpNeed } from '../sim/cards/xp';
+import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../ui/binders/teach_captions';
 import { compose, type ComposeOptions } from '../ui/compose';
 import { HAND_STANDARD } from '../ui/flow';
-import type { LayoutFile } from '../ui/layouts';
+import { loadedLayout, type LayoutFile } from '../ui/layouts';
+import { readingRims } from './hand-cistern';
+import { earnedPress } from './hand-marginalia';
+import { armMerlon } from './hand-merlon';
 import { lectern } from './hand-lectern';
 import { tablet } from './hand-terrace';
+
+// A rest is unique to one accepted down. Never arm from an open sheet,
+// or let a declined reader start over on the same contact.
+const readers = new WeakMap<object, ReturnType<typeof armMerlon> | null>();
 
 export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1],
   keyOf: Parameters<typeof tablet>[2], options: ComposeOptions) {
@@ -15,6 +23,38 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
     // Mixed input has another selector. Its decline owns its ordinary copy.
     if (fitted || h?.kind !== 'hand' || h.handNo !== 2 || h.op !== 1) return { fitted, ordinary };
     const input = draw.command();
+    if (pct === 150 && input.rest) {
+      const { rest, taps } = input, { frame, page } = draw;
+      const owner = earnedPress(draw, input);
+      if (!owner) return { fitted, ordinary };
+      const tap = taps.waiting(rest.pointer), prior = readers.get(owner);
+      readers.set(owner, null);
+      const layout = core.layout(), screen = core.screen();
+      if (!state || !page || !frame || prior === null || input.mixed ||
+          input.lastDevice !== 'pointer' || !input.fingerLast || !core.window().touch ||
+          layout.family !== 'ipad' || facts.lesson?.device !== 'touch' || core.review !== null ||
+          draw.field || draw.caption || !rest.enabled || (!tap && !prior) || (tap && tap.id !== rest.id) ||
+          !h.cards.some((_, i) => rest.id === 'card:' + i) || facts.handOpen == null ||
+          h.level !== 3 || h.level !== state.xp.level || h.cost !== xpNeed(h.level - 1) ||
+          state.xp.handsShown !== h.handNo || state.xp.handQueue.length || state.build.banished.length ||
+          facts.handChain?.from !== 1 || facts.handChain.to !== 1 || h.cards.some(c => c.held) ||
+          state.charges.reroll !== settingNumber('starting_rerolls')
+            + (state.meta.start.purchases.extraReroll ? settingNumber('extra_reroll_charges') : 0) ||
+          (!frame.current(room.file, page) && !frame.pointer?.(room.file, page))) return { fitted, ordinary };
+      // The previous frame proves geometry only. Merlon checks the actual
+      // selector, fresh binding, lesson, sheet and all control targets.
+      const held = room.file === loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, layout.family, pct)
+        && !!loadedLayout(screens[0], HAND_MOMENTS.second, layout.family, pct);
+      const now = { core, room, state, screen, layout, ui: facts, view, flashing, options, held,
+        carried: ordinary, contact: { rest, tap, previous: page } };
+      const read = prior ?? armMerlon(now);
+      const result = read(now);
+      if (result === ordinary && facts.handDetail) return { fitted, ordinary };
+      const laid = result === ordinary ? ordinary : readingRims(result, facts);
+      if (!laid) return { fitted, ordinary };
+      readers.set(owner, read);
+      return { fitted, ordinary: laid };
+    }
     if (input.mixed
         || !options.overScene || options.deviceScale !== core.window().deviceScale) return { fitted, ordinary };
 

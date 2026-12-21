@@ -15,6 +15,7 @@ import { loadedLayout, type LayoutFile } from '../ui/layouts';
 import { textScales, type Rect } from '../ui/window-rule';
 import type { Core } from './core';
 import type { Tap } from './inputs/tap';
+import { earnedSlide } from './hand-marginalia';
 import { overRide } from './title-art';
 
 interface Contact {
@@ -122,7 +123,8 @@ export function armMerlon(first: Frame): Reader {
     const stop = () => { dropped = true; return stock; };
     if (dropped || now.core !== core || now.state !== state || now.ui !== ui || now.layout !== layout ||
         now.room.file !== source || state.run.overlay !== hand || cards.some((c, i) => hand.cards[i] !== c) ||
-        now.contact?.rest !== rest || now.contact.tap !== tap || !now.contact.previous ||
+        now.contact?.rest !== rest || !now.contact.previous ||
+        (now.contact.tap !== tap && (now.contact.tap !== null || !earnedSlide(core, rest, tap, now.contact.previous))) ||
         now.options.words !== options.words || now.options.nameOf !== options.nameOf ||
         stable(now) !== before || !live(now) || geometry(now.contact.previous) !== targets ||
         !selector(now.contact.previous, tap)) return stop();

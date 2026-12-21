@@ -1,4 +1,4 @@
-// 037, 038, H6. A stationary keyboard hand, not a route or a credit receipt.
+// 037, 038, H6. A stationary keyboard or paired controller hand, not a route or a credit receipt.
 // The held PC forms lend their typography, semantic bindings and cut pieces,
 // not a set of Y coordinates to translate. Nothing here opens or loads a form.
 import type { HandFrame } from '../../../app/hand-submit';
@@ -16,15 +16,15 @@ import { HAND_DEPTHS } from '../../hand-moment';
 import { itemOf } from '../../item-art';
 import { COMMITTED, clearOf, frameIn, lay } from '../../kit-register';
 import inputs from '../../lay-hand.inputs.json';
-import type { LayoutElement as El, LayoutFile } from '../../layouts';
+import { loadedLayout, type LayoutElement as El, type LayoutFile } from '../../layouts';
 import { linesTold } from '../../line-break';
 import { LINE_HEIGHT, saidBy, wordWidth } from '../../own-words';
-import type { RunUiFacts } from '../../run-moments';
+import { LiveLesson, type BayButtons, type RunUiFacts } from '../../run-moments';
 import { inkAir, kitInset } from '../../sheet-inset';
 import { capsOf, paintedClear, wordInk } from '../../strip-words';
 import { sizeAt } from '../../text-size';
 import { referenceSize, textScales, unitsPerPt, type WindowLayout } from '../../window-rule';
-import { firstHandLesson, handRoom } from '../first-hand-lesson';
+import { firstHandLesson, handRoom, handRoomPct } from '../first-hand-lesson';
 import { handCards, handHeading, handWordsDrop } from '../hand-parts';
 import type { Bindings, Keys } from '../remap_keys';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, platesOf } from '../teach_captions';
@@ -57,6 +57,14 @@ interface Frame {
   // interruptions, deal and held forms. Never supply a previous answer.
   current: (request: Frame) => boolean;
 }
+
+// The ordinary opening has neither input authority nor a selected card.
+// Its caller supplies the binder's own fresh body, never a prior page.
+const ordinary = Symbol();
+type Opening = Pick<Frame, 'screen' | 'source' | 'carried' | 'first' | 'second' | 'base' | 'sibling'
+  | 'state' | 'ui' | 'layout'>;
+type Cut = Frame | (Opening & { [ordinary]: true; owner: 'pad'; ring: null });
+type Finish = (f: Frame, file: LayoutFile) => LayoutFile | null;
 
 const pt = unitsPerPt('computer');
 const { width: across, height: high } = referenceSize('computer');
@@ -134,10 +142,51 @@ function label(f: Frame, action: string, el: Boxed) {
   return first;
 }
 
+// A null quick slot means no visible mark. The core resolves defaults,
+// remaps, aliases and physical places before lending the four kit pieces.
+function buttonsOf(f: Cut, state: State) {
+  const { ui, layout, source, first, second, base } = f;
+  check(ui.lesson?.device === 'controller' && layout.family === 'computer');
+  const room = LiveLesson.geometry(ui.lesson, state, ui);
+  check(room?.layout === layout && room.textPct === 150 && room.bayButtons
+    && source === loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, layout.family, room.textPct)
+    && f.sibling(HAND_STANDARD.moment) === source
+    && first === loadedLayout('teach_captions', HAND_MOMENTS.first, layout.family, room.textPct)
+    && second === loadedLayout('teach_captions', HAND_MOMENTS.second, layout.family, room.textPct)
+    && base === loadedLayout('teach_captions', HAND_MOMENTS.first, layout.family, handRoomPct()));
+  const buttons = room.bayButtons;
+  const hand = state.run.overlay;
+  check(hand?.kind === 'hand' && hand.cards.every((_, i) => buttons['quick_pick_' + (i + 1)] === null));
+  const parts = tools.order.map(id => buttons[id]?.part);
+  check(parts.filter(p => p === 'cap.round').length === 2 && parts.filter(p => p === 'cap.bumper').length === 2);
+  if (!(ordinary in f)) {
+    check(f.bindings.prompts && Object.entries(buttons).every(([id, cap]) => {
+      const slots = f.bindings.controller?.[id];
+      return slots === undefined || same(slots, [cap?.text ?? null]);
+    }));
+  }
+  return buttons;
+}
+
+function padLegend(file: LayoutFile, id: Tool, buttons: BayButtons, rim: Boxed, icon: Boxed) {
+  const button = buttons[id];
+  check(button && (button.part === 'cap.round' || button.part === 'cap.bumper') && COMMITTED.parts[button.part]);
+  const { text, part } = button;
+  const el: El = { name: 'tool ' + id + ' cap ' + text, text, part, style: 'small_bold',
+    size: tools.figure_pt * pt, scales: false };
+  const advance = measure(file, el), ink = wordInk(text, sizeAt(el, file), styles.styles.small_bold.weight);
+  const h = (tools.cap_overlap_pt + tools.cap_drop_pt) * pt;
+  const w = part === 'cap.round' ? h : Math.max(h, Math.ceil(advance + 2 * tools.cap_overlap_pt * pt));
+  const top = foot(rim) - tools.cap_overlap_pt * pt;
+  check(ink && ink.caps <= h && advance + 2 * Math.max(0, -ink.left, -ink.right) <= w
+    && w <= width(rim) && foot(icon) <= top);
+  return placed(el, (width(rim) - w) / 2, top, w, h);
+}
+
 // Enclose every off-axis count, icon, cap and XP plate in its target.
 // Preserve rim centres on the normal pitch; charge a longer key to pitch
 // before asking for the remaining width beside the entire group.
-function dial(f: Frame, file: LayoutFile, state: State, margin: number) {
+function dial(f: Cut, file: LayoutFile, state: State, margin: number, padButtons: BayButtons | null) {
   const hand = state.run.overlay;
   check(hand?.kind === 'hand');
   const facts = toolTold(state, hand);
@@ -150,17 +199,24 @@ function dial(f: Frame, file: LayoutFile, state: State, margin: number) {
       && show(host) && !host.off && host.children?.length === 4);
     const [rim, icon, badge, cap] = host.children.map(boxed);
     check(width(rim) === diameter && height(rim) === diameter && rim.part?.startsWith('button.round.')
-      && icon.icon && host.children.every(show) && !host.children.some(k => k.children));
-    const legend = label(f, id, cap);
+      && icon.icon && host.children.every(k => show(k) || (!!padButtons && k === cap))
+      && !host.children.some(k => k.children));
     if (id === 'skip') {
       check(badge.part === 'badge.count.wide' && badge.text_key === 'run.card.tool_skip_xp'
         && badge.vars?.xp === Math.max(SKIP_FLOOR_XP, Math.floor(hand.cost * settingNumber('skip_xp_share'))));
     } else check(badge.part === 'badge.count' && badge.text === String(state.charges[id]));
     check(measure(file, badge) + gap * 2 <= width(badge));
-    const w = measure(file, cap);
-    const keyWidth = legend.length > 1 ? Math.ceil(w + 2 * tools.cap_overlap_pt * pt) : height(cap);
-    check(keyWidth >= w);
-    const placedKey = placed(cap, (diameter - keyWidth) / 2, cap.box[1], keyWidth, height(cap));
+    let placedKey: Boxed;
+    if (f.owner === 'pad') {
+      check(padButtons && cap.part?.startsWith('key.') && cap.name.startsWith(host.name + ' cap '));
+      placedKey = padLegend(file, id, padButtons, rim, icon);
+    } else {
+      const legend = label(f, id, cap);
+      const w = measure(file, cap);
+      const keyWidth = legend.length > 1 ? Math.ceil(w + 2 * tools.cap_overlap_pt * pt) : height(cap);
+      check(keyWidth >= w);
+      placedKey = placed(cap, (diameter - keyWidth) / 2, cap.box[1], keyWidth, height(cap));
+    }
     const pieces = [rim, icon, badge, placedKey];
     const radius = Math.ceil(Math.max(...pieces.map(p => Math.max(diameter / 2 - p.box[0], end(p) - diameter / 2))));
     const kids = pieces.map(p => move(p, p.box[0] + radius - diameter / 2, p.box[1]));
@@ -182,7 +238,7 @@ function dial(f: Frame, file: LayoutFile, state: State, margin: number) {
 // One horizontal header: large art in its own well, kind then EVO and
 // quick key, full name, then rank. All three printed sizes come from the
 // undressed form, never the carried binder's emergency smaller type.
-function face(f: Frame, file: LayoutFile, row: Boxed, face: Offer, index: number, body: El) {
+function face(f: Cut, file: LayoutFile, row: Boxed, face: Offer, index: number, body: El) {
   const item = face.card.item;
   check(item && face.card.isNew && !face.card.held && face.card.rank === 1 && face.partners.length === 1
     && row.name === 'card ' + item && !row.off && show(row) && row.part && !row.children?.some(k => k.clip));
@@ -191,9 +247,11 @@ function face(f: Frame, file: LayoutFile, row: Boxed, face: Offer, index: number
   const well = child(row, k => k.part === 'well.art');
   const art = child(row, k => !!k.picture && itemOf(k.picture) === item);
   const partner = child(row, k => !!k.picture && itemOf(k.picture) === face.partners[0]);
-  const number = child(row, k => k.name.startsWith('key cap '));
-  label(f, 'quick_pick_' + (index + 1), number);
-  check(measure(file, number) <= width(number));
+  const number = f.owner === 'pad' ? null : child(row, k => k.name.startsWith('key cap '));
+  if (number && f.owner === 'keys') {
+    label(f, 'quick_pick_' + (index + 1), number);
+    check(measure(file, number) <= width(number));
+  }
   const rank = child(row, k => k.name.endsWith(' rank'));
   check(rank.children?.length === settingNumber('rank_cap') && rank.children.every(k => k.part === 'pips' && show(k)));
   const pips = rank.children.map((p, j) => ({ ...p, state: j ? 'diamond empty' : 'star filled' }));
@@ -218,13 +276,13 @@ function face(f: Frame, file: LayoutFile, row: Boxed, face: Offer, index: number
   });
   const first = rise + gap;
   const left = inset + width(well) + air, room = w - inset - left;
-  const h = Math.max(height(number), height(partner), height(kind));
-  const need = width(kind) + width(number) + labelWidth + width(partner) + 3 * gap;
+  const h = Math.max(number ? height(number) : 0, height(partner), height(kind));
+  const need = width(kind) + (number ? width(number) + gap : 0) + labelWidth + width(partner) + 2 * gap;
   check(room >= need && room >= measure(file, title) && room >= width(rank));
   const header = h + gap + height(name) + gap + height(rank);
   const top = first + (header - height(well)) / 2;
   check(top >= first);
-  const capLeft = w - inset - width(number);
+  const capLeft = w - inset - (number ? width(number) : 0);
   const iconLeft = left + width(kind) + (room - need) / 2 + gap;
   const kids: El[] = [...badges,
     move(kind, left, first + (h - height(kind)) / 2),
@@ -232,7 +290,7 @@ function face(f: Frame, file: LayoutFile, row: Boxed, face: Offer, index: number
     move(art, inset + art.box[0] - well.box[0], top + art.box[1] - well.box[1]),
     move(partner, iconLeft, first + (h - height(partner)) / 2),
     placed(evo, iconLeft + width(partner) + gap, first, labelWidth, h),
-    move(number, capLeft, first + (h - height(number)) / 2),
+    ...(number ? [move(number, capLeft, first + (h - height(number)) / 2)] : []),
     placed(title, left, first + h + gap, room, height(name)),
     move({ ...rank, children: pips }, left + (room - width(rank)) / 2, first + header - height(rank)),
   ];
@@ -314,16 +372,20 @@ function caption(held: LayoutFile, key: string, moment: string, scale: number, r
   return placed({ ...original, children }, 0, 0, w, h);
 }
 
-function plan(f: Frame, landing?: Landing, opening = false): LayoutFile {
+function plan(f: Cut, landing?: Landing, finish?: Finish): LayoutFile {
+  const cold = ordinary in f;
   const { source, carried, state, ui, layout, first, second, base } = f;
   const hand = state?.run.overlay, focus = ui.handFocus, moment = ui.handMoment;
-  check(f.clear === true && f.owner === 'keys' && (landing ? f.pressed === true : f.pressed === false) && f.current(f)
-    && state && hand?.kind === 'hand' && hand.handNo === 1 && hand.op === 1 && hand.cards.length === 3
+  if (cold) check(!focus && !landing);
+  else check(f.clear === true && (f.owner === 'keys' || (f.owner === 'pad' && finish))
+    && (landing ? f.pressed === true : f.pressed === false) && f.current(f));
+  check(state && hand?.kind === 'hand' && hand.handNo === 1 && hand.op === 1 && hand.cards.length === 3
     && hand.banishAsk === null && !state.run.pause && !state.run.end && !state.run.frozen && state.run.gateTick >= hand.inputFrom
     && !state.xp.handQueue.length && state.xp.handsShown === hand.handNo && state.xp.level === hand.level
-    && !ui.controllerLost && ui.handMode === 'pick' && !ui.handDetail && ui.handOpen == null && (focus || opening)
+    && !ui.controllerLost && ui.handMode === 'pick' && !ui.handDetail && ui.handOpen == null && (focus || cold || finish)
     && (!ui.handChain || (ui.handChain.from === 1 && ui.handChain.to === 1))
-    && ui.lesson?.device === 'keys' && same(ui.toolKeys, f.bindings.keyboard)
+    && (f.owner === 'pad' ? ui.lesson?.device === 'controller'
+      : ui.lesson?.device === 'keys' && same(ui.toolKeys, f.bindings.keyboard))
     && moment?.name === 'rest' && moment.before === null && moment.chosen === null && moment.parts.swap === null
     && moment.parts.cards.length === hand.cards.length && moment.parts.tools === 1 && moment.stage.centre === 0
     && moment.stage.words?.light === 1 && moment.parts.roll === 1
@@ -342,9 +404,14 @@ function plan(f: Frame, landing?: Landing, opening = false): LayoutFile {
     && base.shape === source.shape && base.screen_id === first.screen_id && base.screen === first.screen
     && base.text_scale === textScales()[0] && !('lessonLane' in base));
   const clearance = handRoom(base);
-  check(clearance && clearance > 0 && same(bound(screen.id, source, state, ui, true, f.sibling, f.view, f.flashing), carried));
-  // Work only on this call's descendants, including the live HUD and icons.
-  const file = structuredClone(carried);
+  check(clearance && clearance > 0);
+  const buttons = f.owner === 'pad' ? buttonsOf(f, state) : null;
+  // Rebuild the raw live body, not a copy of a finished ordinary layout.
+  // A projected cold input is checked in full against the finished cut below.
+  const raw = cold ? carried : bound(screen.id, source, state, ui, true, f.sibling, f.view, f.flashing, 'presenter');
+  const projected = !cold && !same(raw, carried);
+  if (projected) check(buttons && finish && !focus && !landing);
+  const file = structuredClone(raw);
   const rows = handCards(file.elements).map(boxed), templates = handCards(source.elements).map(boxed);
   const faces = captureHandFaces(state);
   check(rows.length === hand.cards.length && templates.length === rows.length && faces.length === rows.length);
@@ -371,7 +438,7 @@ function plan(f: Frame, landing?: Landing, opening = false): LayoutFile {
   const x = (across - width(title)) / 2;
   const heading = move({ ...title, depth: HAND_DEPTHS.words }, x, foot(xp) + gap + pad);
   const margin = heading.box[1] + (height(title) - ink.caps) / 2;
-  const row = dial(f, file, state, margin);
+  const row = dial(f, file, state, margin, buttons);
   const gutter = xp.box[0], bay = row.buttons[0].box[0] - ring - gap - gutter;
   const firstPlate = caption(first, FIRST_CARD, HAND_MOMENTS.first, scale, bay);
   const secondPlate = caption(second, CARD_TOOLS, HAND_MOMENTS.second, scale, bay);
@@ -405,10 +472,14 @@ function plan(f: Frame, landing?: Landing, opening = false): LayoutFile {
   // actual enabled ring. This is measurement only: no focus is assigned.
   const at = choices.findIndex((_, i) => f.ring === 'card:' + i);
   const tool = row.buttons.findIndex((_, i) => f.ring === 'run.card.tool_' + tools.order[i]);
-  check(at >= 0 || tool >= 0);
+  check(cold || at >= 0 || tool >= 0);
   if (focus) check('card' in focus ? at >= 0 && at === focus.card : tool >= 0 && row.buttons[tool].name === focus.tool);
   const index = at >= 0 ? at : choices.length + tool;
-  const detail = read.detail(foot(choices[0]) + ring + gap, index, [...choices, ...row.buttons][index]);
+  const rail = [...choices, ...row.buttons], detailY = foot(choices[0]) + ring + gap;
+  // No ring on the ordinary draw: measure every owner, retaining only
+  // the deepest sample for the common spacing pass. It is never shown.
+  const detail = cold ? rail.map((target, i) => read.detail(detailY, i, target))
+    .reduce((a, b) => height(a) >= height(b) ? a : b) : read.detail(detailY, index, rail[index]);
   const above = move(firstPlate, across - gutter - width(firstPlate), tag - clearance - height(firstPlate) - gap);
   const below = move(secondPlate, gutter, Math.max(foot(detail) + gap, high - margin - height(secondPlate)));
   check(above.box[0] > Math.max(end(pill), end(backdrop)) + gap && above.box[1] >= foot(pause) + ring + gap
@@ -418,8 +489,19 @@ function plan(f: Frame, landing?: Landing, opening = false): LayoutFile {
     mark(HAND_DEPTHS.strike, move(heading, x, heading.box[1] - drop).box), mark(HAND_DEPTHS.behindWords),
     heading, mark(HAND_DEPTHS.overWords), pill, ...choices, mark(HAND_DEPTHS.behindPip),
     ...row.buttons, detail, above, below];
-  check((handRoom(file) ?? 0) >= clearance && f.current(f));
+  if (projected) check(!cold && finish && same(finish(f, structuredClone(file)), carried));
+  check((handRoom(file) ?? 0) >= clearance && (cold || f.current(f))
+    && (!buttons || same(buttons, buttonsOf(f, state))));
   return structuredClone(file);
+}
+
+/** Detached measurement only; the caller must finish the fixed plate. */
+export function openingBalcony(f: Opening): LayoutFile | null {
+  try { return plan({ ...f, owner: 'pad', ring: null, [ordinary]: true }); }
+  catch (error) {
+    if (error === unavailable) return null;
+    throw error;
+  }
 }
 
 /** Use as a new rest proposal before the content key. On null keep the
@@ -459,11 +541,12 @@ export function balconyOwns(down: Down, ui: RunUiFacts) {
 const targets = (p: Composed) => JSON.stringify(p.controls.map(({ id, name, hit, drawn, enabled, unseen, over }) =>
   [id, name, hit, drawn, enabled, unseen, over.map(o => o.rect)]));
 const lessons = (file: LayoutFile) => JSON.stringify(platesOf(file.elements).map(p => p.plate.box));
-const deal = (f: Frame) => JSON.stringify([f.state?.run.overlay, f.state?.build, f.state?.charges, f.state?.xp,
+const deal = (f: Frame) => JSON.stringify([f.owner, f.state?.run.overlay, f.state?.build, f.state?.charges, f.state?.xp,
   f.ui.lessonsSeen, f.ui.lesson, f.bindings, f.layout, f.flashing]);
 function owners(f: Frame, lifts: LiftChoice) {
   const h = f.state?.run.overlay;
   return [lifts, f.source, f.first, f.second, f.base, f.state, f.ui, f.layout, h,
+    ...(f.owner === 'pad' ? [f.ui.lesson] : []),
     ...(h?.kind === 'hand' ? h.cards : [])];
 }
 
@@ -507,7 +590,7 @@ export function balconyRail(finish?: (f: Frame, file: LayoutFile) => LayoutFile 
       // The reading may move; its owner is not the key's original target.
       // Only a landing witnessed by this rail can separate those two.
       if (down) measuring.set(down, f);
-      const next = portal ? portal(down) : plan(f, held ?? undefined, !!finish);
+      const next = portal ? portal(down) : plan(f, held ?? undefined, finish);
       if (!next) return clear();
       const fitted = !portal && finish ? finish(f, next) : next;
       if (!fitted) return clear();
@@ -572,5 +655,10 @@ export function balconyRail(finish?: (f: Frame, file: LayoutFile) => LayoutFile 
       return result;
     };
   }
-  return { offer, land, clear };
+  // Current is necessary but not sufficient for a departing controller
+  // press. Only a visibly returned, unchanged gallery frame qualifies.
+  function returned(page: Composed, frame: HandFrame) {
+    return !!finish && previous.get(frame)?.(page) === true;
+  }
+  return { offer, land, clear, returned };
 }

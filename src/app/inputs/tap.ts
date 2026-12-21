@@ -10,11 +10,15 @@
 /** A press held back: the finger, the control it landed on, the screen it stood on, where it landed and how far along the control. */
 export interface Tap { pointer: number; id: string; screen: string; x: number; y: number; along: number | undefined }
 
+// Observation only. A slip never returns to waiting or authorizes a lift.
+const slips = new WeakMap<TapWatch, Tap>();
+export const slidFrom = (watch: TapWatch, tap: Tap) => slips.get(watch) === tap;
+
 /** One finger's press on a control of a list, held until the finger lifts (a tap) or leaves its landing (a drag). */
 export class TapWatch {
   private held: Tap | null = null;
   /** The press waits: nothing has been picked. */
-  begin(tap: Tap): void { this.held = tap; }
+  begin(tap: Tap): void { slips.delete(this); this.held = tap; }
   /** A press is waiting on this finger. */
   waits(pointer: number): boolean { return this.held !== null && this.held.pointer === pointer; }
   /** A press is waiting on another finger than this one (row O1523: the second finger; src/app/inputs/lists.ts `secondFinger`). */
@@ -29,16 +33,18 @@ export class TapWatch {
   stays(pointer: number, x: number, y: number, rests: (dx: number, dy: number) => boolean): boolean {
     if (this.held === null || this.held.pointer !== pointer) return false;
     if (rests(x - this.held.x, y - this.held.y)) return true;
+    slips.set(this, this.held);
     this.held = null;
     return false;
   }
   /** The finger lifted: the press that waited on it, to act now; null where none did. */
   lift(pointer: number): Tap | null {
+    if (slips.get(this)?.pointer === pointer) slips.delete(this);
     if (this.held === null || this.held.pointer !== pointer) return null;
     const tap = this.held;
     this.held = null;
     return tap;
   }
   /** The press is dropped: the touch was taken away, or the held input was cleared. */
-  drop(): void { this.held = null; }
+  drop(): void { slips.delete(this); this.held = null; }
 }

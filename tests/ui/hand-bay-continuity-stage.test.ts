@@ -725,8 +725,9 @@ import { lay as layRim } from '../../src/ui/kit-register';
 it('038 lights only the submitted row being read across Reroll without opening or spending it', () => {
   const r = ride(SEED), { core, state, hand, input } = r;
   expect(hand.cards.map(c => c.item)).toEqual(['knight_lance', 'blight_curse', 'relic_trolls_heart']);
-  const mount = cardTold(state, hand.cards[1]!).mount;
-  if (mount?.id !== 'mutation_blight_blight_veins') throw new Error('Missing Blight Veins');
+  const maybeMount = cardTold(state, hand.cards[1]!).mount;
+  if (maybeMount?.id !== 'mutation_blight_blight_veins') throw new Error('Missing Blight Veins');
+  const mount = maybeMount;
   const prefix = 'card.mutation.' + mount.id;
   const blight = [words('card.mutation.stage', { n: mount.stage }), words(prefix + '.name'), words(prefix + '.line')];
   const start = r.refresh(), before = r.stable(), replay = structuredClone(core.replay()!.inputs);
@@ -843,8 +844,9 @@ it('038 lights only the submitted row being read across Reroll without opening o
 import { handCards, handWhole } from '../../src/ui/binders/hand-parts';
 
 it('038 submitted tablet pane follows each read while every open selector keeps its own fresh confirmation', () => {
-  const source = loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, pct);
-  if (!source) throw new Error('No carried tablet source');
+  const maybeSource = loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, pct);
+  if (!maybeSource) throw new Error('No carried tablet source');
+  const source = maybeSource;
   const saved = JSON.stringify(source);
   const unchanged = () => {
     expect(loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, pct)).toBe(source);

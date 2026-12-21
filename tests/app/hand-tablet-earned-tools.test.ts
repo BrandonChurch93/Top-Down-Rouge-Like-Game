@@ -653,3 +653,302 @@ it('iPad 125: H2 hit refresh and a full key choice without display earn no TOOLS
 
 it('iPad 125 touch: one New per exposed earned H2 face through Longbow rest and release',
   () => timedExercise(125, 'touch', 'faces'));
+
+import { PANE } from '../../src/ui/binders/hand-detail';
+import { widths } from '../../src/ui/own-words';
+
+async function tablet150(display: boolean) {
+  const pct = 150, device = 'touch', keys = false;
+  await widths();
+  await loadLayout('title', 'first_ride', family, pct);
+  await forms.hold(family, pct);
+  expect(forms.state(family, pct)).toBe('held');
+  for (const size of [pct, handRoomPct()]) for (const m of Object.values(HAND_MOMENTS)) {
+   const f = loadedLayout('teach_captions', m, family, size);
+   expect(f).not.toBeNull();
+   expect(forms.get('teach_captions', m, family, size)).toBe(f);
+  }
+  const core = createCore({ seed: SEED, window: windowOf(family), handMoment: true, resultsRise: true,
+   forms(f, n, now) { if (now) void forms.hold(f, n, true); return forms.state(f, n); } });
+  core.setTextSize(pct);
+  const lay = core.layout(), focus = new Focus(), taps = new TapWatch();
+  const stick = playerStick(k => core.store.setting(k));
+  stick.fit(lay.scale * core.window().deviceScale);
+  let current: Shot | undefined, shown: Shot | undefined;
+  let keysThere = false, fingerLast = false, pointer = 0;
+  let rest: Input['rest'] = null, touch: Input['touch'] = null;
+  const finger = () => ({ pointerId: ++pointer, pointerType: 'touch', isPrimary: true });
+  const command = (): Input => ({ lastDevice: 'pointer', fingerLast, touch, rest, taps, mixed: keysThere });
+  const live = () => ({ input: command(), page: current?.page ?? null, frame: current?.frame ?? null, stale: false });
+  const route = tabletRoute(core, live), surface = {};
+  const margin = marginalia(core, () => ({ ...live(), keysThere, surface, losses: 0, mouseAt: null,
+   blocked: stick.pointer !== null, pick: null }));
+  const cut = (id: string) => !!COMMITTED.parts[id];
+  const options: Omit<ComposeOptions, 'overScene'> = { words, nameOf, scroll: {}, cut, shut: core.shut,
+   deviceScale: core.window().deviceScale, well: (id, r) => wellOf(COMMITTED, id, r),
+   iconWidth: (id, h) => iconWidth(COMMITTED, id, h) };
+  const seen = () => (core.ui().lessonsSeen ?? []).filter(k => pair.includes(k));
+  const picks = () => core.replay()!.inputs.flatMap(i => i.type === 'pick' ? [i.position] : []);
+  const hand = () => {
+   const h = core.state()?.run.overlay;
+   return h?.kind === 'hand' ? h : null;
+  };
+
+  function refresh(): Shot {
+   const screen = core.screen(), state = core.state(), facts = core.ui(), view = core.view(), flashing = core.flashing();
+   expect(core.layout()).toBe(lay);
+   expect(forms.state(family, pct)).toBe('held');
+   expect([core.fixed(), core.banner(), core.asking(), core.review, core.fading()]).toEqual([false, null, false, null, null]);
+   const get = (id: string, m: string) => forms.get(id, m, family, pct);
+   const sibling = (m: string) => get(screen.id, m);
+   const file = sibling(screen.moment!);
+   if (!file || file !== loadedLayout(screen.id, screen.moment!, family, pct)) throw new Error('No held ' + screen.id);
+   const room = roomUnderBanner(screen.id, file, screen.moment, core.banner(), sibling);
+   const normal = bound(screen.id, room.file, state, facts, !core.fixed(), room.sibling, view, flashing);
+   const dressed = underBanner(screen.id, core.saveStands(), normal, get)!;
+   const ordinary = state ? overRide(dressed) : withPaintings(dressed, cut);
+   const keyOf = (host: LayoutFile) => JSON.stringify([screen, false, lay, pct, options.scroll, core.saveStands(),
+    host === file ? 0 : host.elements]);
+   const opts = { ...options, overScene: state !== null };
+   const make = (f: LayoutFile) => compose(f, lay, opts);
+   const draw = { core, room, state, facts, view, flashing, command, page: current?.page ?? null, frame: current?.frame ?? null };
+   const onHand = screen.id === HAND_STANDARD.id;
+   const choice = onHand ? filigree(ordinary, draw, keyOf, opts) : null;
+   const mixed = !choice?.fitted && onHand && command().mixed ? margin.liveChoice(ordinary, draw, keyOf, make) : null;
+   const plan = choice?.fitted ?? mixed?.plan ?? null;
+   let host = choice?.fitted ? 'tablet' : plan ? 'margin' : 'ordinary';
+   let laid = plan?.laid ?? mixed?.ordinary ?? choice?.ordinary ?? ordinary;
+   let key = plan?.key ?? keyOf(laid);
+   const seal = plan?.seal ?? (onHand ? core.prepareHand(room.file, laid) : null);
+   if (current && current.key === key && (seal ? current.frame?.current(room.file, current.page) : !current.frame))
+    return current;
+   let page = make(laid), frame = seal?.(page) ?? null;
+   if (plan && !frame) {
+    laid = ordinary; key = keyOf(laid); host = 'seal fallback';
+    const fallback = core.prepareHand(room.file, laid);
+    page = make(laid); frame = fallback?.(page) ?? null;
+   }
+   current = { source: room.file, laid, key, frame, page, host };
+   return current;
+  }
+  function present() {
+   const s = refresh(), rendered: Composed[] = [];
+   focus.sees(core.screen());
+   let before = false, after = false;
+   const moment = core.screen().moment;
+   const available = () => (after ? shown === s && rendered[0] === s.page : current === s)
+    && core.screen().moment === moment && core.layout() === lay && forms.state(family, pct) === 'held'
+    && !core.halted() && !core.holding() && !core.asking() && !core.fading() && !core.fixed()
+    && !core.banner() && !core.ui().controllerLost && core.screen().id === s.source.screen_id;
+   const display = {
+    visible() {
+     const ok = available() && (!rendered.length || shown === s);
+     if (rendered.length) after = ok; else before = ok;
+     return ok;
+    },
+    render(page: Composed) { rendered.push(page); shown = s; return page; },
+   };
+   if (s.frame) {
+    expect(s.frame.current(s.source, s.page)).toBe(true);
+    route.submit(s.frame, s.page, display);
+    expect([before, after]).toEqual([true, true]);
+   } else {
+    expect(available()).toBe(true);
+    display.render(s.page);
+    route.leave();
+   }
+   expect(available()).toBe(true);
+   expect(rendered).toHaveLength(1);
+   expect(rendered[0]).toBe(s.page);
+   expect(shown).toBe(s);
+   return s;
+  }
+  const title = present(), ride = 'menu.title.ride';
+  {
+   const at = centre(title.page, ride), e = finger();
+   margin.down(e, at);
+   expect(core.pressed(at)).toBe(true);
+   expect(route.down(e, at)).toBeUndefined();
+   core.setRideDevice('touch');
+   fingerLast = true;
+   touch = tabletTouch(core, e, title.page, title.frame, at);
+   expect(touch).not.toBeNull();
+   expect(hit(refresh().page, at)?.id).toBe(ride);
+   focus.press(core.screen(), ride);
+   core.act(ride);
+   margin.up(e, true);
+  }
+  const state = core.state()!;
+  const limit = handLimit();
+  function advance(done: () => boolean, collect = false) {
+   for (let n = 0; n < limit && !done() && !state.run.end; n++) {
+    if (collect && !state.run.overlay && !state.run.pause) {
+     let best = Infinity, x = 0, y = 0;
+     for (const gem of state.field.gems) {
+      const dx = gem.pos.x - state.rider.pos.x, dy = gem.pos.y - state.rider.pos.y, d = Math.hypot(dx, dy);
+      if (d && d < best) { best = d; x = dx / d; y = dy / d; }
+     }
+     core.steer(Math.round(x * STEER_GRID) + 0, Math.round(y * STEER_GRID) + 0);
+    }
+    if (!core.step()) break;
+   }
+   if (collect) core.steer(0, 0);
+   expect(done(), 'bounded normal play from ' + device + ' at ' + pct + ', tick ' + state.clock.tick).toBe(true);
+  }
+  function settle(no: number) {
+   advance(() => hand()?.handNo === no && !state.run.frozen && state.run.gateTick >= hand()!.inputFrom
+    && core.ui().handMoment?.name === 'rest');
+   expect(core.screen()).toMatchObject(HAND_STANDARD);
+   expect([lay.family, core.store.textSizePct(), core.ui().lesson?.device, command().mixed, core.ui().handMode,
+    hand()!.op, hand()!.cards.length, state.xp.handsShown, state.xp.level, state.xp.handQueue.length])
+    .toEqual([family, pct, device, keys, 'pick', 1, 3, no, no + 1, 0]);
+  }
+
+  function down(s: Shot, id: string) {
+   const before = picks();
+    const target = s.page.controls.find(t => t.id === id && t.name !== PANE && !t.unseen && t.enabled)!;
+    const at = { x: target.hit.x + target.hit.width / 2, y: target.hit.y + target.hit.height / 2 }, e = finger(), p = e.pointerId;
+    margin.down(e, at);
+    expect(core.pressed(at)).toBe(true);
+    expect(hit(s.page, at)).toBe(target);
+    const gate = route.down(e, at);
+    if (gate === null) throw new Error('Rejected touch on card');
+    core.setRideDevice('touch');
+    if (!gate) touch = tabletTouch(core, e, s.page, s.frame, at);
+    const row = hit(refresh().page, at)!;
+    expect([row.id, row.name]).toEqual([id, target.name]);
+    const landing = gate?.(e, at, row);
+    if (gate) expect(landing).toBeTruthy();
+    expect(core.handRest(row)).toBe(true);
+    if (landing) touch = landing.touch;
+    const screen = core.screen();
+    taps.begin({ pointer: p, id, screen: screen.id + '/' + screen.moment, ...at,
+     along: (at.x - row.drawn.x) / row.drawn.width });
+    const held = { pointer: p, id, enabled: row.enabled };
+    rest = held;
+    expect(picks()).toEqual(before);
+
+   const move = (q: Point) => taps.stays(p, q.x, q.y, (x, y) => stick.rests(x, y));
+   return { at, move, lift(seconds: number, end = at) {
+    margin.up(e, true);
+    rest = null;
+    move(end);
+    const tap = releaseHand(core, taps, held, p, true, seconds, q => {
+     const on = hit(refresh().page, q);
+     return on && landing && !landing.allow(e, on) ? null : on;
+    }, end);
+    expect(taps.waits(p)).toBe(false);
+    return tap;
+   } };
+  }
+  function choose(s: Shot) {
+   const prior = seen(), id = 'card:0', tap = down(s, id).lift(0);
+   expect(tap?.id, 'lift of original open row').toBe(id);
+   focus.press(core.screen(), id);
+   expect(core.act(id, tap!.along)).toBe('input');
+   expect(seen()).toEqual(prior);
+   advance(() => {
+    if (!hand()) return true;
+    expect(seen()).toEqual(prior);
+    return false;
+   });
+  }
+  settle(1);
+  const original = { ...state.charges }, first = [FIRST_CARD];
+  expect([seen(), picks(), core.ui().handOpen, hand()!.cards[0]!.item]).toEqual([[], [], 0, 'knight_lance']);
+  const a = present(), one = inspect(a, lay.safe);
+  expect([one.named, one.visible, one.printed, one.collisions, !!a.frame, seen(), core.handSubmittedPair()],
+   'setup: sole submitted FIRST').toEqual([first, first, first, [], true, [], false]);
+  choose(a);
+  expect([seen(), picks(), state.charges, state.xp.handQueue, state.xp.level]).toEqual([first, [0], original, [], 2]);
+  expect(state.build.weapons.map(w => w.item)).toContain('knight_lance');
+  route.leave();
+  current = shown = undefined;
+  const tick = state.clock.tick, need = xpNeed(state.xp.level);
+  expect(state.xp.current).toBeLessThan(need);
+  advance(() => !!hand(), true);
+  settle(2);
+  expect(state.clock.tick).toBeGreaterThan(tick);
+  expect(core.replay()!.inputs.some(i => i.type === 'steer' && (i.x || i.y))).toBe(true);
+  const h = hand()!, faces = captureHandFaces(state);
+  expect(faces.map(o => o.card.item)).toEqual(['censer', 'iron_bulwark', 'longbow']);
+  expect([h.cost, h.level, core.ui().handOpen, seen(), picks()]).toEqual([need, 3, 0, first, [0]]);
+  expect(firstHandLesson(state, core.ui())).toEqual({ moment: HAND_MOMENTS.second, keys: [CARD_TOOLS] });
+  const snapshot = () => JSON.stringify([hand(), state.build, state.xp, state.charges, core.replay()!.inputs, seen(), core.ui().handOpen]);
+  const frozen = snapshot();
+  const prepared = refresh();
+  expect(shown).toBeUndefined();
+  expect(snapshot()).toBe(frozen);
+  let last = prepared;
+  if (display) {
+   const targets = (s: Shot) => s.page.controls.map(t => [t.id, t.name, t.hit, t.drawn, t.enabled, t.unseen]);
+   const fixed = structuredClone(targets(prepared));
+   const check = (phase: string, read = false) => {
+    const s = present(), { items, controls } = s.page;
+    const report = inspect(s, lay.safe), tools = [CARD_TOOLS];
+    const why = phase + ' ' + s.host + ' frame=' + !!s.frame;
+    expect.soft(report.visible, why + ' unobscured charge lesson').toEqual(tools);
+    expect.soft([report.printed, report.named, report.collisions, !!s.frame], why).toEqual([tools, tools, [], true]);
+    const has = (value: string, area = lay.safe) => items.filter((i, n) => i.kind === 'text' && i.alpha > 0
+     && i.color.alpha > 0 && i.sizePx > 0 && clean(i.text) === clean(value)
+     && clean((i.told ?? [i.text]).join(' ')) === clean(value) && (i.told?.length ?? 1) <= i.lines
+     && inside(i.rect, area) && inside(i.rect, lay.safe) && (!i.clip || inside(i.rect, i.clip))
+     && !i.fade && !i.ends && !items.slice(n + 1).some(v => covers(v, i.rect)));
+    expect.soft(has(words(CARD_TOOLS)), why + ' complete wording').toHaveLength(1);
+    expect.soft(report.plates.some(b => controls.some(t => overlaps(t.hit, b))), why + ' hit').toBe(false);
+    expect(targets(s), phase).toEqual(fixed);
+    expect(snapshot(), phase).toBe(frozen);
+    expect(core.ui().handDetail ?? null).toEqual(read ? { card: 2 } : null);
+    const panes = controls.filter(t => t.name === PANE && !t.unseen);
+    expect(panes.map(t => t.id)).toEqual(['card:0']);
+    const b = panes[0]!.drawn, o = faces[read ? 2 : 0]!;
+    expect.soft(has(nameOf(o.card.item!), b), why + ' right pane').toHaveLength(1);
+    const art = items.flatMap(i => i.kind !== 'text' && i.art && i.alpha > 0 && inside(i.rect, b)
+     && (!i.clip || inside(i.rect, i.clip)) ? [i.art.address] : []);
+    expect.soft(art.sort(), why + ' pane art').toEqual([o.card.item!, ...o.partners].map(itemAddress).sort());
+    if (read) {
+     const m = o.mount!;
+     expect.soft(has(nameOf(h.cards[0]!.item!), b), why + ' stale name').toHaveLength(0);
+     for (const l of [...o.body, o.partner!, m.stageWord, m.name, m.benefit])
+      expect.soft(has(words(l.key, l.vars), b), why + ' ' + l.key).toHaveLength(1);
+    }
+    for (const k of ['reroll','hold','banish','skip'] as const) {
+     const r = controls.find(t => t.id === 'run.card.tool_' + k)!.drawn;
+     const v = k === 'skip' ? words('run.card.tool_skip_xp', { xp: Math.max(SKIP_FLOOR_XP,
+      Math.floor(h.cost * settingNumber('skip_xp_share'))) }) : String(state.charges[k]);
+     const mark = items.filter(i => i.kind !== 'text' && i.alpha > 0 && overlaps(r, i.rect)
+      && i.piece?.part === (k === 'skip' ? 'badge.count.wide' : 'badge.count'));
+     expect.soft(mark.flatMap(i => has(v, i.rect)), why + k).toHaveLength(1);
+    }
+    return s;
+   };
+   last = check('rest');
+   const delay = settingNumber('level_up_long_press_s');
+   for (const slide of [false, true]) {
+    const press = down(last, 'card:2');
+    core.handRested(delay / 2);
+    check('before threshold');
+    core.handRested(delay);
+    const held = check('held', true);
+    const end = slide ? centre(held.page, 'run.card.tool_reroll') : press.at;
+    if (slide) {
+     const contact = command().rest;
+     expect(contact?.id).toBe('card:2');
+     expect(press.move(end)).toBe(false);
+     check('moved', true);
+     expect(command().rest).toBe(contact);
+     expect(taps.waits(contact!.pointer)).toBe(false);
+    }
+    expect(press.lift(delay, end)).toBeNull();
+    expect(snapshot()).toBe(frozen);
+    last = check('lift');
+   }
+  }
+  expect(snapshot()).toBe(frozen);
+  choose(last);
+  expect([picks(), state.charges]).toEqual([[0, 0], original]);
+  expect(state.build.weapons.map(w => w.item)).toContain(h.cards[0]!.item);
+  expect(seen(), 'credit only on close after submission').toEqual(display ? pair : first);
+}
+it('iPad 150 touch: earned H2 Tools, Longbow read across Reroll and restored open on lift', () => tablet150(true));
+it('iPad 150 touch: an earned H2 hit refresh alone cannot credit Tools on close', () => tablet150(false));

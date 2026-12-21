@@ -59,7 +59,7 @@ import { handPointer } from './hand-pointer';
 import { filigree } from './hand-filigree';
 import { formsOf, waitAfter } from './forms';
 import type { Core } from './core';
-import { PAD_AXES, PAD_SOURCES, PadReader, padSource } from './inputs/gamepad';
+import { PAD, PAD_AXES, PAD_SOURCES, PadReader, fixedPlaces, padSource, promptsFamily } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
 import { LiftChoice } from './lift-choice';
 import { handPressKey } from './hand-baton';
@@ -826,6 +826,25 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * the next reading is one with no controller, whatever stands at its place by then, and spends this (`pollPad`).
    */
   let padGoneHeard = false;
+  // Only pollPad's selected device may speak for a controller lesson.
+  // Neither xbox prompts (also the fallback) nor a connected pad is use.
+  type GalleryPad = { slot: number; id: string; sample: Gamepad };
+  let galleryPad: GalleryPad | null = null;
+  const galleryKeys = new Set<string>(); // keysThere remembers even released keys
+  function retireGalleryPad() {
+    if (!galleryPad) return;
+    galleryPad = null;
+    if (lastDevice === 'pad') clearPorch();
+  }
+  function xboxSample(p: Gamepad, slot: number) {
+    if (!p.connected || !p.id || (p.index !== undefined && p.index !== slot)
+      || (p.mapping !== undefined && p.mapping !== 'standard')
+      || !Object.values(PAD).every(n => typeof p.buttons[n]?.pressed === 'boolean')
+      || !Object.values(PAD_AXES).every(n => Number.isFinite(p.axes[n]))) return false;
+    // Use positive evidence, not an unknown maker's fallback or a
+    // preference overriding the connected controller's own family.
+    return /\bxbox(?:\b|360\b)/i.test(p.id) && promptsFamily('auto', p.id) === 'xbox';
+  }
   // THE SCREEN BENEATH CONTROLLER LOST NOT YET DRAWN AGAIN (exact-rules I5; kit/addenda/037 rule 10): true from each
   // real opening of the prompt until the first root render of the screen that stands, whole, after the prompt was put
   // away. While it stands a pointer's landing on a control presses nothing and stores nothing for its lift. The unit
@@ -1259,7 +1278,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     composed = next;
   }
 
-  const handBlocked = () => driven || padThere || mouse.held || answer !== null || drag !== null
+  function ownsGalleryPad(owner: GalleryPad) {
+    return galleryPad === owner && padThere && !padGoneHeard && padSlot === owner.slot && padId === owner.id
+      && owner.sample.id === owner.id && xboxSample(owner.sample, owner.slot) && lastDevice === 'pad'
+      && !galleryKeys.size && (!mouse.at || mouse.out) && !core.ui().controllerLost
+      && core.screen().id === HAND_SCREEN && core.layout().family === 'computer' && core.store.textSizePct() === 150
+      && core.ui().lesson?.device === 'controller' && core.bindings().prompts === 'xbox';
+  }
+  const handBlocked = (owner: GalleryPad | null = null) => driven || (owner ? !ownsGalleryPad(owner) : padThere)
+      || mouse.held || answer !== null || drag !== null
       || slide !== null || tabletThumbs(thumbs) || stick.pointer !== null || dismissPointer !== null
       || dead || !stage || stage.context.lost() || stage.gl.isContextLost() || !root.visible
       || !painter.root.visible || !scene.root.visible || world.entering() || world.returning()
@@ -1448,7 +1475,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // (`Core.banner`: none over live play).
     const troubled = plated ? null : core.banner();
     const room = roomUnderBanner(screen.id, whole, screen.moment, troubled, sibling);
-    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, room.file, state, facts, !core.fixed(), room.sibling, core.view(), core.flashing());
+    // A live lesson knows the attached device but not competing page contacts.
+    const secondPad = !plated && !fades && !troubled && !owedBefore && !driven && !stale
+      && screen.id === HAND_SCREEN && lay.family === 'computer' && pct === 150
+      && state?.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 2
+      && !!galleryPad && !handBlocked(galleryPad) && !leavingPage && !porchOwner
+      && !pick && !rest && !taps.other(Number.NaN) && margin.noOtherPointer() && !ordinaryContact()
+      && [...lifts.sources()].every(code => PAD_SOURCES.includes(code)) && forms.state(lay.family, pct) === 'held';
+    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, room.file, state, facts, !core.fixed(), room.sibling, core.view(), core.flashing(), 'presenter', secondPad);
     const uprightBound = laid;
     // UNDER THE FALLEN PROMPT THE CLEAR PATCH STANDS ON THE RIDER (row O1381; src/ui/revive-patch.ts, floor reader
     // 7's; SCREENS-run.md l.1129): the carried ground's clear patch is written with its middle on the rider's ground
@@ -1592,8 +1626,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The ordinary 125% lesson stays available even when the keyboard
     // reading or its landing proof cannot be adopted.
     const pc: { plan: ReturnType<typeof porch.propose>; ordinary: LayoutFile } = { plan: null, ordinary: laid };
+    const owner = pct === 150 && lastDevice === 'pad' ? galleryPad : null;
     if (screen.id === HAND_SCREEN && lay.family === 'computer'
-      && (pct === 125 || (pct === 150 && lastDevice === 'keys')) && !driven && !plated
+      && (pct === 125 || (pct === 150 && (lastDevice === 'keys' || (owner && ownsGalleryPad(owner))))) && !driven && !plated
       && !fades && !troubled && !formsOwed && !beneathUndrawn && fittedFor === lay && !owedBefore
       && table === null && answer === null && forms.state(lay.family, pct) === 'held') {
       laid = handPortico({ core, screen, layout: lay, room, carried: laid, state, ui: facts as RunUiFacts,
@@ -1601,11 +1636,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         contact: rest && { rest, tap: taps.waiting(rest.pointer), previous: composed },
         options: pageOptions() }, (reading, ordinary) => {
         pc.ordinary = ordinary;
+        const turns = core.turnsLaid(), surface = stage, losses = surface?.context.losses();
         pc.plan = porch.propose(reading.carried, { ...reading, facts: reading.ui,
           command: () => ({ lastDevice, focus, lifts, codes: lifts.sources(), page: composed, frame: handFrame,
             priorScreen: composed === null ? null : priorScreens.get(composed) ?? '',
-            openingClear: keysThere && !porchOwner && !leavingPage && widthsOwed() === null,
-            controls: controlsNow(), clear: !stale && !handBlocked() && forms.state(lay.family, pct) === 'held',
+            openingClear: (owner ? ownsGalleryPad(owner) : keysThere) && !porchOwner && !leavingPage && widthsOwed() === null,
+            controls: controlsNow(), clear: !stale && !handBlocked(owner) && forms.state(lay.family, pct) === 'held'
+              && (!owner || (turns === core.turnsLaid() && surface === stage && losses === stage?.context.losses()
+                && widthsOwed() === null)),
             mixed: !!(pick || rest || taps.other(Number.NaN) || !margin.noOtherPointer() || ordinaryContact()) }),
         }, keyOf);
         return pc.plan?.laid ?? null;
@@ -2083,6 +2121,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (page !== 0) { pageBy(page); return; }
     paged = null;
     const taken = takeIntent(core, focus, controlsNow(), i);
+    // An idle picture can poll without a simulation step. Tell the moved
+    // ring before the next proposal, not after it has read the old strip.
+    if (i.kind === 'focus' && taken === 'screen' && !stale && porchOwner && galleryPad
+      && porchOwner.page === composed && porchOwner.frame === handFrame && !handBlocked(galleryPad)) tellHandFocus();
     // THE PAGE (row O3238; ./inputs/lists.ts `pagedAt`): the plan's Page up and Page down, where the screen that
     // stands took the press as no turn of a plinth, move its list a page. Not asked while the screen waits or
     // fades: what is composed then takes no press (`controlsNow`).
@@ -2168,6 +2210,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const stays = prior !== null && prior.connected && prior.id === padId;
     const displaced = padThere && first !== undefined && (!stays || goneHeard);
     const found = displaced ? undefined : first;
+    // One reading, including loss notified between two identical samples.
+    // Do not let a lower slot or a second controller inherit a landing.
+    const sample = !driven && found && !core.halted() && core.layout().family === 'computer'
+      && core.store.textSizePct() === 150 ? pads[slot] : null;
+    const solo = sample && xboxSample(sample, slot) && !pads.some((p, n) => n !== slot && p?.connected)
+      ? sample : null;
+    if (galleryPad && (!solo || galleryPad.slot !== slot || galleryPad.id !== solo.id)) retireGalleryPad();
     // ANOTHER CONTROLLER IS READ WHILE THE ONE READ LAST STILL STANDS (row O4510): which one is read is as it
     // was, the first that is connected; no going, and nothing is told. Nothing of the first goes over to the
     // other: what it held is forgotten, so what the other holds is no press until it was let go; no press of it
@@ -2234,6 +2283,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     aimLeaned = read.aim.x !== 0 || read.aim.y !== 0;
     if (lean !== 0 && core.pressed() && pageStep(core.screen().id, controlsNow(), { kind: 'scroll', step: lean }) !== 0) { lastDevice = 'pad'; intent({ kind: 'focus', step: lean }); }
     if (read.active) { lastDevice = 'pad'; core.setRideDevice('controller'); }
+    if (solo) {
+      if (galleryPad) galleryPad.sample = solo;
+      else if (read.active && !lostAt && !galleryKeys.size && margin.noOtherPointer() && (!mouse.at || mouse.out))
+        galleryPad = { slot, id: solo.id, sample: solo };
+    }
     // ANY USE OF THE CONTROLLER IS TOLD WHEN IT GOES (row O4507; exact-rules l.193, I5): the right stick alone
     // too. It makes the controller no steering device: the device used last stands as it was.
     if (padUsed) padSteered = true;
@@ -2242,9 +2296,25 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!putAway() && read.intents.length > 0 && core.pressed()) for (const [n, i] of read.intents.entries()) {
       // A button's press on a card of the open hand (Confirm; a quick pick set on a button) waits for the lift
       // of THAT button, under its own word (row O2642; floor reader 9's `PadRead.by`, `padSource`).
-      const card = liftCard(i);
       const by = read.by[n] ?? null;
-      if (card !== null && by !== null) lifts.press(padSource(by), card.id, handKey()); else intent(i);
+      const landing = i.kind === 'confirm' && read.intents.length === 1 && galleryPad && porchOwner
+        && by === fixedPlaces(core.bindings().prompts).confirm && !stale && !handBlocked(galleryPad)
+        ? porchOwner : null;
+      const cold = landing && !core.ui().handFocus;
+      const card = liftCard(i);
+      if (card !== null && by !== null) {
+        const code = padSource(by);
+        // liftCard probes the card. Restore an empty opening only for
+        // land on that exact submitted picture, then follow the ring.
+        if (landing && landing === porchOwner && landing.page === composed && landing.frame === handFrame
+          && !stale && galleryPad && !handBlocked(galleryPad)) {
+          if (cold) core.handFocus(null);
+          porch.land(code, card.id, composed, handFrame);
+          if (cold) tellHandFocus();
+        }
+        // Refused presentation never vetoes a native press or its lift.
+        lifts.press(code, card.id, handKey());
+      } else intent(i);
       if (putAway()) break;
     }
     if (putAway()) { for (const place of read.lifted) lifts.drop(padSource(place)); return; }
@@ -2619,6 +2689,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // of the line of `keys.press`.
     if (margin.noOtherPointer()) handInput.forgetPen();
     else breakPen();
+    galleryKeys.add(e.code);
+    retireGalleryPad();
     margin.keyDown(e.code);
     const browsers = withBrowsersKey(e);
     if (e.repeat) { if (!browsers) e.preventDefault(); return; }
@@ -2656,7 +2728,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!browsers && (steers || i !== null)) e.preventDefault();
     steerFromKeys();
   });
-  const onKeyUp = caught((e: KeyboardEvent): void => { keys.release(e.code); margin.keyUp(e.code); restAtLift(); steerFromKeys(); liftOf(e.code); });
+  const onKeyUp = caught((e: KeyboardEvent): void => { galleryKeys.delete(e.code); keys.release(e.code); margin.keyUp(e.code); restAtLift(); steerFromKeys(); liftOf(e.code); });
   /** The browser's paste on the page: its words go to the box of Import Save while it takes them (src/app/code-hand.ts; GAME-PLAN-settings.md l.69, "Opens paste box"). */
   const onPaste = caught((e: ClipboardEvent): void => {
     if (!core.pressed()) return;
@@ -2701,7 +2773,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // A clean key press drops only the repeat witness. Broken contact
   // also ends the display handoff, even if another paint intervened.
   function breakPen() { handInput.forgetPen(); upright.interruptKeys(); }
-  const outside = caught((e: PointerEvent): void => { if (e.target !== canvas) { breakPen(); margin.down(e, null); } });
+  const outside = caught((e: PointerEvent): void => { retireGalleryPad(); if (e.target !== canvas) { breakPen(); margin.down(e, null); } });
   const onPointerDown = caught((e: PointerEvent): void => {
     // An overlapping or incomplete contact cannot extend inert ink.
     if (e.pointerType !== 'pen' || !margin.noOtherPointer()) breakPen();
@@ -2944,7 +3016,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   const onPointerMove = caught((e: PointerEvent): void => {
     turnSeen();
-    if (e.pointerType === 'mouse') { pointMouse(toCanvas(e), e); fingerLast = false; tellMouseRest(); }
+    if (e.pointerType === 'mouse') { retireGalleryPad(); pointMouse(toCanvas(e), e); fingerLast = false; tellMouseRest(); }
     margin.move(e, mouse.at);
     if (rest?.pointer === e.pointerId) {
       // PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, names the rest and the lift, and no finger
@@ -2998,6 +3070,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** The mouse's pointer left the window: it tells no facing side until it is back (R101: "the pointer gone"). */
   const onPointerLeave = caught((e: PointerEvent): void => { if (e.pointerType === 'mouse') { margin.reset(); mouse.out = true; tellMouseRest(); } });
   const onWheel = caught((e: WheelEvent): void => {
+    retireGalleryPad();
     // The wheel's rest (`wheelRest`): every turn is told, over a list or not; a turn refused moves nothing.
     const rested = wheelRest === null || wheelRest.turned(e.timeStamp);
     const list = scrollUnder(toCanvas(e));
@@ -3094,6 +3167,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
   const letGo = (): void => {
+    galleryKeys.clear();
+    galleryPad = null;
     clearPorch();
     handInput.interrupt();
     margin.reset();
@@ -3158,7 +3233,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const onPadGone = caught((e: Event): void => {
     const gone = (e as Partial<GamepadEvent>).gamepad;
     if (gone == null) return;
-    if (gone.connected === false && padThere && padId !== undefined && gone.index === padSlot && gone.id === padId) padGoneHeard = true;
+    if (gone.connected === false && padThere && padId !== undefined && gone.index === padSlot && gone.id === padId) {
+      padGoneHeard = true;
+      retireGalleryPad();
+    }
   });
 
   function loop(t: number): void {

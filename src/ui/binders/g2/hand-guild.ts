@@ -15,9 +15,9 @@ import inputs from '../../lay-hand.inputs.json';
 import { loadedLayout, type LayoutElement as El, type LayoutFile } from '../../layouts';
 import { linesTold } from '../../line-break';
 import { LINE_HEIGHT, saidBy, wordWidth } from '../../own-words';
-import { LiveLesson, type RunUiFacts } from '../../run-moments';
+import { LiveLesson, type BayButtons, type RunUiFacts } from '../../run-moments';
 import { kitInset } from '../../sheet-inset';
-import { paintedClear, wordInk } from '../../strip-words';
+import { capsOf, paintedClear, tailOf, tailRow, wordInk } from '../../strip-words';
 import { sizeAt } from '../../text-size';
 import { referenceSize, textScales, unitsPerPt, type WindowLayout } from '../../window-rule';
 import { nameOf } from '../../words';
@@ -158,12 +158,13 @@ function choice(f: Table, row: Part, face: Offer, index: number, body: Part) {
   const y = top + high + lead, pipY = y + name.box[3] + lead;
   const end = pipY + rank.box[3], wellY = (top + end - well.box[3]) / 2;
   need(wellY >= top);
+  const title = place({ ...name, lines: 1 }, left, y, room, name.box[3]);
+  const marks = move({ ...rank, children: pips }, left + (room - rank.box[2]) / 2, pipY);
   kids.push(place(grade, start, top, label, high), move(well, inset, wellY),
     move(icon, inset + icon.box[0] - well.box[0], wellY + icon.box[1] - well.box[1]),
     move(partner, start + label + air, top + (high - partner.box[3]) / 2),
     place(evo, start + label + air * 2 + partner.box[2], top, marker, high),
-    place({ ...name, lines: 1 }, left, y, room, name.box[3]),
-    move({ ...rank, children: pips }, left + (room - rank.box[2]) / 2, pipY));
+    title, marks);
   let foot = end;
   for (const line of [face.effect, ...(!(ordinary in f) && face.mount ? [face.mount.gains, face.mount.benefit] : [])]) {
     const text = place(word(body, line), inset, foot + lead, inner, lineHeight(body, file));
@@ -176,7 +177,7 @@ function choice(f: Table, row: Part, face: Offer, index: number, body: Part) {
     kids.push(text);
     foot = bottom(text);
   }
-  return { row: { ...row, children: kids }, rise, tag: paint(kids[0]).top, need: Math.ceil(foot + edge.band + lead) };
+  return { row: { ...row, children: kids }, title, marks, high, rise, tag: paint(kids[0]).top, need: Math.ceil(foot + edge.band + lead) };
 }
 
 // One baseline in two bays, the original tool order. Include every pixel
@@ -311,7 +312,7 @@ function matches(expected: unknown, actual: unknown): boolean {
 
 // TOOLS is owed independently of FIRST, whether or not the first hand
 // earned its own word. The due key and actual submission remain decisive.
-export function ordinaryGuild(source: LayoutFile, carried: LayoutFile, state: State, ui: RunUiFacts): LayoutFile | null {
+export function ordinaryGuild(source: LayoutFile, carried: LayoutFile, state: State, ui: RunUiFacts, secondPad = false): LayoutFile | null {
   const hand = state.run.overlay;
   if (source.shape !== 'computer' || source.text_scale !== 1.5 || source.screen_id !== HAND_STANDARD.id
       || hand?.kind !== 'hand' || hand.handNo !== FIRST + 1 || hand.op !== 1 || ui.handMoment?.name !== 'rest'
@@ -322,6 +323,12 @@ export function ordinaryGuild(source: LayoutFile, carried: LayoutFile, state: St
   const lesson = loadedLayout('teach_captions', HAND_MOMENTS.second, source.shape, room.textPct);
   try {
     const file = fit({ [ordinary]: true, source, carried, state, ui, lesson, layout: room.layout });
+    if (secondPad && hand.level === 3 && !ui.handDetail && ui.lesson.device === 'controller'
+        && ui.lessonsSeen.includes(FIRST_CARD)) {
+      const live = LiveLesson.geometry(ui.lesson, state, ui);
+      if (live?.heldXbox && live.layout === room.layout && live.textPct === 150 && live.bayButtons)
+        heldLegends(file, live.bayButtons);
+    }
     if (lesson && ui.lesson.device === 'keys' && ui.lessonsSeen.includes(FIRST_CARD)) {
       const owners = new WeakSet<object>([source, state, ui, ui.lesson, ui.handMoment, hand, hand.cards, room.layout, lesson]);
       origins.set(file, { raw: structuredClone(carried), owners, cards: hand.cards.map(c => new WeakSet<object>([c])),
@@ -332,6 +339,46 @@ export function ordinaryGuild(source: LayoutFile, carried: LayoutFile, state: St
   catch (e) {
     if (e === miss) return null;
     throw e;
+  }
+}
+
+// Only the detached, successfully fitted file. Keep the existing targets,
+// detail marks and lesson plate even when a legend cannot be proved.
+function heldLegends(file: LayoutFile, buttons: BayButtons) {
+  try {
+    const cards = handCards(file.elements);
+    need(cards.length === 3);
+    const digits = cards.map((card, i) => {
+      need(buttons['quick_pick_' + (i + 1)] === null);
+      return child(card, k => k.name.startsWith('key cap '));
+    });
+    const hosts = file.elements.filter(e => e.kind === 'tool').map(part);
+    need(hosts.length === tools.order.length);
+    const caps = hosts.map((host, i) => {
+      const id = tools.order[i], button = buttons[id];
+      need(host.name === 'tool ' + id && host.children?.length === 4 && button
+        && (button.part === 'cap.round' || button.part === 'cap.bumper') && COMMITTED.parts[button.part]);
+      const [rim, icon, , key] = host.children.map(part);
+      need(key.part?.startsWith('key.') && key.name.startsWith(host.name + ' cap '));
+      // Balcony's cap metrics, centred on the already translated rim.
+      const { text, part: art } = button;
+      const el: El = { name: host.name + ' cap ' + text, text, part: art, style: 'small_bold',
+        size: tools.figure_pt * pt, scales: false };
+      const advance = measure(file, el), ink = wordInk(text, sizeAt(el, file), styles.styles.small_bold.weight);
+      const h = (tools.cap_overlap_pt + tools.cap_drop_pt) * pt;
+      const w = art === 'cap.round' ? h : Math.max(h, Math.ceil(advance + 2 * tools.cap_overlap_pt * pt));
+      const top = bottom(rim) - tools.cap_overlap_pt * pt;
+      need(ink && ink.caps <= h && advance + 2 * Math.max(0, -ink.left, -ink.right) <= w
+        && w <= rim.box[2] && bottom(icon) <= top);
+      const cap = place(el, rim.box[0] + (rim.box[2] - w) / 2, top, w, h);
+      need(cap.box[0] >= 0 && top >= 0 && right(cap) <= host.box[2] && bottom(cap) <= host.box[3]);
+      return cap;
+    });
+    need(caps.filter(c => c.part === 'cap.round').length === 2);
+    cards.forEach((card, i) => { card.children = card.children!.filter(k => k !== digits[i]); });
+    hosts.forEach((host, i) => { host.children![3] = caps[i]; });
+  } catch (e) {
+    if (e !== miss) throw e;
   }
 }
 
@@ -412,6 +459,26 @@ function fit(f: Table, carried = f.carried) {
     (bottom(shade) + gap + pillEdge + bar.top - stack) / 2);
   const space = bar.top - tag - stack;
   const pill = move(base, base.box[0], tag - space - pillEdge);
+  // At the measured PC150 pitch the deepest letter can reach four rows
+  // into the diamonds. Use the same two baselines across the whole deal.
+  // Move only detached children, never the anchors that priced this stack.
+  if (ordinary in f && choices.every(({ title, marks, high }) =>
+    high === 43 && sizeAt(title, file) === 57 && title.box[3] === 57 && marks.box[3] === 30
+    && marks.children?.every(k => k.box?.[1] === 0 && k.box[3] === 30))) {
+    const weight = styles.styles.ink_name.weight;
+    const caps = capsOf(57, weight);
+    if (caps !== null && choices.some(({ title, marks }) => {
+      const tail = tailOf(saidBy(title), 57, weight);
+      const base = Math.round(tag + rise + title.box[1] + (title.box[3] + caps) / 2);
+      const first = Math.floor(tag + rise + marks.box[1]);
+      return tail !== null && first - tailRow(base, tail) - 1 < 2;
+    })) {
+      for (const { title, marks } of choices) {
+        title.box[1] -= 4;
+        marks.box[1] += 2;
+      }
+    }
+  }
   const cards = choices.map(({ row }) => place(row, row.box[0], tag + rise, row.box[2], tall));
   const stripY = bottom(cards[0]) + ring + gap;
   need(space >= ring + gap && stripY + read.tall + gap <= plate.box[1]

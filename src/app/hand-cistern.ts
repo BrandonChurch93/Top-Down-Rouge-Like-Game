@@ -108,6 +108,21 @@ export function drawCistern(original: LayoutFile, draw: CisternDraw,
   local.handDetail = detail;
   const pageFile = prepared(rest, state, local, lay);
   if (!pageFile) return original;
+  const laid = readingRims(pageFile, facts);
+  if (!laid) return original;
+  if (contact) {
+    const part = platesOf(laid.elements)[0]?.plate.part;
+    const page = compose(laid, lay, { overScene: true, words, nameOf, deviceScale, scroll: {}, shut: core.shut,
+      cut: p => COMMITTED.parts[p] !== undefined, well: (p, r) => wellOf(COMMITTED, p, r),
+      iconWidth: (p, h) => iconWidth(COMMITTED, p, h) });
+    if (!part || !continuous(contact, source, page, part, grip)) return original;
+  }
+  return laid;
+}
+
+// Shared only after the respective lesson has proved its pane contents.
+export function readingRims(pageFile: LayoutFile, facts: RunUiFacts): LayoutFile | null {
+  const detail = facts.handDetail;
   // Isolate the visible rims and the depth written later by prepareHand.
   const laid = structuredClone(pageFile);
   if (detail && 'card' in detail && detail.card !== facts.handOpen) {
@@ -116,7 +131,7 @@ export function drawCistern(original: LayoutFile, draw: CisternDraw,
     if (!pair || facts.handOpen == null || pair.row !== rows[facts.handOpen] ||
         pair.whole.name !== PANE || pair.whole.control !== 'card:' + facts.handOpen ||
         pair.whole.state !== 'selected' || !reading || reading.state !== undefined ||
-        [pair.whole, ...rows].some(e => e.off || e.part !== 'card.frame.default')) return original;
+        [pair.whole, ...rows].some(e => e.off || e.part !== 'card.frame.default')) return null;
     // The open row and pane keep their picks. Only the pane and the row
     // it describes share the held glow, even after the tap slides away.
     delete pair.row.state;
@@ -124,13 +139,6 @@ export function drawCistern(original: LayoutFile, draw: CisternDraw,
     pair.whole.picked = true;
     pair.whole.state = 'held';
     reading.state = 'held';
-  }
-  if (contact) {
-    const part = platesOf(laid.elements)[0]?.plate.part;
-    const page = compose(laid, lay, { overScene: true, words, nameOf, deviceScale, scroll: {}, shut: core.shut,
-      cut: p => COMMITTED.parts[p] !== undefined, well: (p, r) => wellOf(COMMITTED, p, r),
-      iconWidth: (p, h) => iconWidth(COMMITTED, p, h) });
-    if (!part || !continuous(contact, source, page, part, grip)) return original;
   }
   return laid;
 }

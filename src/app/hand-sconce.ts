@@ -1,4 +1,4 @@
-// PC keyboard, first settled carried hand only. No loads, focus writes,
+// PC keyboard or PC150 Xbox, first settled carried hand only. No loads, focus writes,
 // gesture synthesis or second submission path. One rail per game instance.
 import type { State } from '../sim/contract/types';
 import { handRoomPct } from '../ui/binders/first-hand-lesson';
@@ -13,9 +13,9 @@ import type { RunUiFacts } from '../ui/run-moments';
 import type { Core } from './core';
 import { LESSONS } from './hand-ahead-dress';
 import { handPressKey } from './hand-baton';
-import { handPorch, releasePorch } from './hand-porch';
+import { handPorch, pcButtons, releasePorch } from './hand-porch';
 import type { HandFrame } from './hand-submit';
-import { PAD_SOURCES } from './inputs/gamepad';
+import { fixedPlaces, PAD_SOURCES, padSource } from './inputs/gamepad';
 import type { Focus } from './inputs/intents';
 import { capCode, keyIntent, ownKeys, QUICKS } from './inputs/keyboard';
 import { observeLift, type LiftChoice } from './lift-choice';
@@ -58,9 +58,10 @@ function waiting(core: Core, lifts: LiftChoice, actual?: ReadonlySet<string>) {
 
 // Only a missing page or an identified live ride can lack a hand
 // predecessor. An empty, disabled or stale hand is not a cold opening.
-function beforeHand(now: Command) {
+function beforeHand(now: Command, pad: boolean) {
   if (now.frame !== null || now.openingClear === false || now.codes?.size !== 0
-    || now.lifts.sources().size !== 0 || !now.clear || now.mixed || now.lastDevice !== 'keys') return false;
+    || now.lifts.sources().size !== 0 || !now.clear || now.mixed
+    || (pad ? now.lastDevice !== 'pad' || now.openingClear !== true : now.lastDevice !== 'keys')) return false;
   if (now.page === null) return now.priorScreen == null && now.controls.length === 0;
   return !!now.priorScreen && LIVE_SCREENS.includes(now.priorScreen) && now.controls === now.page.controls
     && !now.controls.some(c => c.id.startsWith('card:') || c.id.startsWith('run.card.tool_'));
@@ -75,8 +76,11 @@ function singleCard(controls: Composed['controls'], ring: string) {
 // the request containing the bound, depth-tagged elements.
 function observe({ core, state, facts: ui, command, view, flashing, options }: Draw, source: LayoutFile,
   first: LayoutFile, second: LayoutFile, base: LayoutFile, focus: Focus, lifts: LiftChoice, ring: string,
-  pending: string[]) {
+  pending: string[], pad: boolean) {
   const screen = core.screen(), layout = core.layout(), pct = core.store.textSizePct();
+  const lesson = ui.lesson, win = core.window();
+  const buttons = pad && pcButtons(core);
+  const confirm = pad ? padSource(fixedPlaces(core.bindings().prompts).confirm) : null;
   const get = (id: string, m: string, size = pct) => loadedLayout(id, m, layout.family, size);
   const stamp = () => JSON.stringify([core.screen(), core.bindings(), core.saveStands(), state?.run.overlay,
     state?.run.gateTick, state?.build, state?.charges, state?.xp, ui.handMoment, ui.handFocus, ui.handDetail,
@@ -84,8 +88,12 @@ function observe({ core, state, facts: ui, command, view, flashing, options }: D
   const before = stamp();
   function fresh(now: Command, measurement?: Composed['controls']) {
     const controls = measurement ?? now.controls;
-    return now.clear === true && now.mixed === false && now.lastDevice === 'keys' && now.focus === focus
-      && now.lifts === lifts && (measurement ? beforeHand(now) : !!now.page && now.controls === now.page.controls)
+    if (pad && (!buttons || now.lastDevice !== 'pad' || !now.codes || now.codes.size !== pending.length
+      || lifts.sources().size !== pending.length || (pending.length && pending[0] !== confirm)
+      || (!measurement && now.priorScreen !== screen.id) || ui.lesson !== lesson || core.window() !== win
+      || pcButtons(core) !== buttons)) return false;
+    return now.clear === true && now.mixed === false && now.lastDevice === (pad ? 'pad' : 'keys') && now.focus === focus
+      && now.lifts === lifts && (measurement ? beforeHand(now, pad) : !!now.page && now.controls === now.page.controls)
       && focus.peek(screen, controls) === ring && !core.fixed() && !core.halted() && !core.holding()
       && !core.asking() && core.review === null && core.fading() === null && core.banner() === null
       && core.refused() === null && core.formRefused() === null && core.layout() === layout
@@ -97,6 +105,7 @@ function observe({ core, state, facts: ui, command, view, flashing, options }: D
       && JSON.stringify(waiting(core, lifts, now.codes)) === JSON.stringify(pending);
   }
   function choice(code: string) {
+    if (pad) return code === confirm ? ring : null;
     const i = keyIntent(code, 'hand', false, core.bindings());
     return i?.kind === 'quick' ? 'card:' + i.position : i?.kind === 'confirm' ? ring : null;
   }
@@ -108,20 +117,23 @@ function observe({ core, state, facts: ui, command, view, flashing, options }: D
 }
 
 // Do not retain a seal, page or frame in the outgoing body.
-function ownsKeys(command: Draw['command'], lifts: LiftChoice, focus: Focus) {
+function ownsInput(command: Draw['command'], lifts: LiftChoice, focus: Focus, pad: boolean) {
   return () => {
     const now = command();
     return now.lifts === lifts && now.focus === focus && now.clear && !now.mixed
-      && now.lastDevice === 'keys' && now.codes?.size === 0;
+      && now.lastDevice === (pad ? 'pad' : 'keys') && now.codes?.size === 0
+      && (!pad || (now.priorScreen === HAND_STANDARD.id && lifts.sources().size === 0
+        && !!now.page && now.controls === now.page.controls));
   };
 }
 
 function watch(core: Core, source: LayoutFile, shape: LayoutFile, picture: Composed, frame: HandFrame,
-  command: Draw['command'], lifts: LiftChoice, focus: Focus, code: string, target: string) {
+  command: Draw['command'], lifts: LiftChoice, focus: Focus, code: string, target: string,
+  returned: ((page: Composed, frame: HandFrame) => boolean) | null) {
   const opening = handPressKey(core.screen(), core.state()?.run.overlay ?? null);
   observeLift(lifts, code, (card, hand) => {
-    if (card === target && hand === opening && frame.current(source, picture))
-      releasePorch(core, source, shape, card, ownsKeys(command, lifts, focus));
+    if (card === target && hand === opening && frame.current(source, picture) && (!returned || returned(picture, frame)))
+      releasePorch(core, source, shape, card, ownsInput(command, lifts, focus, !!returned));
   });
 }
 
@@ -136,6 +148,8 @@ export function handSconce(gallery = false) {
     const { file: source } = room;
     const screen = core.screen(), layout = core.layout(), pct = core.store.textSizePct();
     const input = command(), { focus, lifts, page } = input;
+    const pad = gallery && pct === 150 && input.lastDevice === 'pad';
+    const device = pad ? 'controller' : 'keys';
     const cold = gallery && pct === 150 && (page === null
       || (input.priorScreen !== undefined && input.priorScreen !== HAND_STANDARD.id));
     if (!state || (!page && !cold) || screen.id !== HAND_STANDARD.id || screen.moment !== HAND_STANDARD.moment
@@ -147,8 +161,8 @@ export function handSconce(gallery = false) {
     const bindings = core.bindings(), pending = waiting(core, lifts, input.codes);
     if (!first || !second || !base || pending.length > 1) return rail.clear();
     const hand = state.run.overlay;
-    if (cold && (!beforeHand(input) || pending.length || ui.handFocus || ui.handDetail || ui.handOpen != null
-      || ui.lesson?.device !== 'keys' || ui.handMode !== 'pick' || ui.handMoment?.name !== 'rest'
+    if (cold && (!beforeHand(input, pad) || pending.length || ui.handFocus || ui.handDetail || ui.handOpen != null
+      || ui.lesson?.device !== device || ui.handMode !== 'pick' || ui.handMoment?.name !== 'rest'
       || ui.controllerLost || state !== core.state() || ui !== core.ui() || state.run.pause
       || state.run.end || state.run.frozen || hand?.kind !== 'hand' || hand.handNo !== 1 || hand.op !== 1
       || hand.banishAsk !== null || state.run.gateTick < hand.inputFrom)) return rail.clear();
@@ -159,7 +173,10 @@ export function handSconce(gallery = false) {
     const ring = focus.peek(screen, reading);
     if (!ring || (cold ? !singleCard(reading, ring)
       : !reading.some(c => c.id === ring && c.enabled && !c.unseen))) return rail.clear();
-    const { fresh, live, choice } = observe(draw, source, first, second, base, focus, lifts, ring, pending);
+    // An ordinary hand can lend its enabled ring, never a press or a receipt.
+    if (pad && (reading.filter(c => c.id === ring).length !== 1
+      || (!ui.handFocus && !singleCard(reading, ring)) || (pending.length && !input.frame))) return rail.clear();
+    const { fresh, live, choice } = observe(draw, source, first, second, base, focus, lifts, ring, pending, pad);
     const controls = input.controls.slice(), saved = JSON.stringify(controls);
     if (!fresh(input, measurement)) return rail.clear();
     const request: Parameters<typeof handBalcony>[0] = {
@@ -174,7 +191,7 @@ export function handSconce(gallery = false) {
       },
     };
     const demand = ui.handFocus;
-    if (gallery && (!input.codes || ui.lesson?.device !== 'keys' || ui.handDetail
+    if (gallery && (!input.codes || ui.lesson?.device !== device || ui.handDetail
       || (demand ? !input.controls.some(c => c.id === ring && ('card' in demand
         ? ring === 'card:' + demand.card : c.name === demand.tool)) : pct !== 150))) return rail.clear();
     const offer = rail.offer(request, { page, frame: input.frame, lifts, pending }, options,
@@ -192,7 +209,9 @@ export function handSconce(gallery = false) {
     return { laid, key, seal(picture: Composed) {
       if (sealed || !request.current(request)) return rail.clear();
       sealed = true;
-      if (cold && (!singleCard(picture.controls, ring) || focus.peek(screen, picture.controls) !== ring))
+      if ((cold || pad) && (focus.peek(screen, picture.controls) !== ring
+        || (cold ? !singleCard(picture.controls, ring)
+          : picture.controls.filter(c => c.id === ring && c.enabled && !c.unseen).length !== 1)))
         return rail.clear();
       const lines = platesOf(laid.elements).flatMap(p => p.lines);
       const expected = gallery && pct === 150 ? [FIRST_CARD] : [FIRST_CARD, CARD_TOOLS];
@@ -209,7 +228,8 @@ export function handSconce(gallery = false) {
       // and rechecked against this deal, owners, geometry and key.
       const target = gallery && offer.target;
       if (frame && target && pending.length === 1)
-        watch(core, source, structuredClone(laid), picture, frame, command, lifts, focus, pending[0]!, target);
+        watch(core, source, structuredClone(laid), picture, frame, command, lifts, focus, pending[0]!, target,
+          pad ? rail.returned : null);
       return frame;
     } };
   }

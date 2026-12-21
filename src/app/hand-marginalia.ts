@@ -10,6 +10,8 @@ import { HAND_STANDARD } from '../ui/flow';
 import { loadedLayout, type LayoutFile } from '../ui/layouts';
 import type { Core } from './core';
 import { handPressKey } from './hand-baton';
+import { slidFrom, type Tap } from './inputs/tap';
+import { PANE } from '../ui/binders/hand-detail';
 import { lectern } from './hand-lectern';
 import type { HandFrame } from './hand-submit';
 import type { tablet } from './hand-terrace';
@@ -27,6 +29,21 @@ type Live = Pick<Draw, 'frame' | 'page'> & {
 const same = (a: Point | null, b: Point) => !!a && a.x === b.x && a.y === b.y;
 const under = (page: Composed, p: Point) => page.controls.filter(t => !t.unseen
   && p.x >= t.hit.x && p.y >= t.hit.y && p.x < t.hit.x + t.hit.width && p.y < t.hit.y + t.hit.height);
+
+// Presentation only. Claim once with a real waiting tap, not with a
+// detail, pointer number or old slide. A new down has a new witness.
+type Earned = { matches(page: Composed, input: Input, frame: Draw['frame']): boolean;
+  slid(rest: Input['rest'], tap: Tap, page: Composed): boolean };
+const earned = new WeakMap<Core, Earned>();
+export function earnedPress(draw: Draw, input: Input): object | null {
+  const proof = earned.get(draw.core);
+  if (proof && draw.page && proof.matches(draw.page, input, draw.frame)) return proof;
+  earned.delete(draw.core);
+  return null;
+}
+export function earnedSlide(core: Core, rest: Input['rest'], tap: Tap, page: Composed) {
+  return earned.get(core)?.slid(rest, tap, page) === true;
+}
 
 // An observer, never the owner of a tap. Neither keysThere nor fingerLast
 // distinguishes a released key from a hold, or a pen from a finger.
@@ -66,6 +83,7 @@ export function marginalia(core: Core, read: () => Live) {
   }
   const supported = (pct: number) => pct === 100 || pct === 125;
   function interrupt() {
+    earned.delete(core);
     retireRack();
     generation = {};
     heldPick = null;
@@ -180,6 +198,47 @@ export function marginalia(core: Core, read: () => Live) {
     return { lift: (next: Live) => tapOn(next, face.id) && hand.banishAsk === ask && match(row)
       && !next.input.rest && JSON.stringify(next.page?.controls) === geometry, target: null };
   }
+  function observeEarned(now: Live, point: Point, id: number) {
+    const { page, frame, surface, losses, input } = now, taps = input.taps;
+    const state = core.state(), hand = state?.run.overlay, lay = core.layout();
+    if (hand?.kind !== 'hand' || hand.handNo !== 2 || hand.op !== 1 || lay.family !== 'ipad' ||
+        core.store.textSizePct() !== 150 || !surface || !page || !frame || now.stale || now.blocked ||
+        now.pick || keys.size || input.mixed || input.rest || taps.other(Number.NaN) || core.ui().handDetail) return;
+    const source = loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, lay.family, 150);
+    const hits = under(page, point), row = hits[0];
+    if (!source || !frame.current(source, page) || hits.length !== 1 || !row?.enabled ||
+        row.name === PANE || !row.id.startsWith('card:')) return;
+    const geometry = (p: Composed) => JSON.stringify(p.controls.map(({ over: _art, ...t }) => t));
+    const targets = JSON.stringify(page.controls.map(({ id, name, enabled, hit, drawn, unseen }) =>
+      ({ id, name, enabled, hit, drawn, unseen })));
+    const before = geometry(page), at = { ...point }, turn = generation, turns = core.turnsLaid();
+    let held: Input['rest'] = null, landed: Tap | null = null, token: Input['touch'] = null;
+    const matches: Earned['matches'] = (previous, c, receipt) => {
+      const live = read(), { rest, touch } = c;
+      if (!rest || rest.pointer !== id || rest.id !== row.id || !rest.enabled || !receipt ||
+          turn !== generation || accepted !== id || pointers.size !== 1 || !pointers.has(id) ||
+          live.stale || live.blocked || live.keysThere || live.mouseAt || keys.size || live.pick ||
+          live.page !== previous || live.frame !== receipt || live.surface !== surface || live.losses !== losses ||
+          live.input.rest !== rest || live.input.touch !== touch || live.input.taps !== taps || live.input.mixed ||
+          c.mixed || c.taps !== taps || taps.other(id) || state !== core.state() || state?.run.overlay !== hand ||
+          lay !== core.layout() || turns !== core.turnsLaid() || geometry(previous) !== before ||
+          (touch && (touch.pointer !== id || touch.on?.name !== row.name || touch.on.id !== row.id ||
+            !touch.on.enabled || touch.targets !== targets))) return false;
+      const tap = taps.waiting(id);
+      if (!held) {
+        if (!tap || !same(at, tap) || tap.id !== row.id || tap.pointer !== id ||
+            tap.screen !== HAND_STANDARD.id + '/' + HAND_STANDARD.moment || core.ui().handDetail) return false;
+        held = rest; landed = tap; token = touch;
+      }
+      return rest === held && token === touch && !!landed &&
+        (tap === landed || (!tap && slidFrom(taps, landed)));
+    };
+    earned.set(core, { matches, slid(rest, tap, previous) {
+      const live = read();
+      return held === rest && tap === landed && slidFrom(taps, tap) && matches(previous, live.input, live.frame);
+    } });
+  }
+
   function down(e: Pointer, point: Point | null) {
     cancelledMouse = null;
     const id = e.pointerId, now = read(), front = shown;
@@ -246,7 +305,10 @@ export function marginalia(core: Core, read: () => Live) {
     pointers.add(id);
     if (!primary || !fresh || !front || !point) {
       interrupt();
-      if (primary) accepted = id;
+      if (primary) {
+        accepted = id;
+        observeEarned(now, point, id);
+      }
       const row = rowsAt[0];
       if (before && point && rowsAt.length === 1 && row?.enabled && row.id === 'run.card.tool_banish') {
         rackAt = off;
@@ -283,6 +345,7 @@ export function marginalia(core: Core, read: () => Live) {
     } };
   }
   function up(e: Pointer, released: boolean) {
+    earned.delete(core);
     cancelledMouse = null;
     if (e.pointerType === 'mouse') {
       const held = heldPick, only = solo(e);

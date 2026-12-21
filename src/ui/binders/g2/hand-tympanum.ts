@@ -1,19 +1,21 @@
-// O2673 (1), H1/H6, 037:4, 038:2–5. A first, stationary keyboard
+// O2673 (1), H1/H6, 037:4, 038:2–5. A first, stationary keyboard or controller
 // hand only. Borrow Balcony's validated, freshly bound faces, dial and
 // focus reading. Keep every card width. The lesson, not a free corner
 // of the screen, determines where this stack can start.
 import styles from '../../../data/ui/styles.json';
 import inputs from '../../lay-hand.inputs.json';
-import type { LayoutElement as El, LayoutFile } from '../../layouts';
+import { HAND_STANDARD } from '../../flow';
+import { loadedLayout, type LayoutElement as El, type LayoutFile } from '../../layouts';
+import { LiveLesson } from '../../run-moments';
 import { linesTold } from '../../line-break';
 import { LINE_HEIGHT, saidBy, wordWidth } from '../../own-words';
 import { inkAir, kitInset } from '../../sheet-inset';
 import { sizeAt } from '../../text-size';
 import { unitsPerPt } from '../../window-rule';
-import { handRoom } from '../first-hand-lesson';
+import { handRoom, handRoomPct } from '../first-hand-lesson';
 import { handCards } from '../hand-parts';
-import { FIRST_CARD, platesOf } from '../teach_captions';
-import { balconyRail, handBalcony } from './hand-balcony';
+import { FIRST_CARD, HAND_MOMENTS, platesOf } from '../teach_captions';
+import { balconyRail, handBalcony, openingBalcony } from './hand-balcony';
 import { captureHandFaces } from './hand-face';
 
 type Frame = Parameters<typeof handBalcony>[0];
@@ -79,7 +81,29 @@ export function tympanumRail() {
   return balconyRail(finish);
 }
 
+// Only the ordinary, untouched opening. The presenter uses its own rail
+// and must never inherit this projection after a failed seal.
+export function ordinaryTympanum(source: LayoutFile, carried: LayoutFile, state: NonNullable<Frame['state']>,
+  ui: Frame['ui'], sibling: Frame['sibling']): LayoutFile | null {
+  const hand = state.run.overlay;
+  if (source.screen_id !== HAND_STANDARD.id || source.shape !== 'computer' || source.text_scale !== 1.5
+    || hand?.kind !== 'hand' || hand.handNo !== 1 || hand.op !== 1 || ui.handFocus || ui.handDetail
+    || ui.handMoment?.name !== 'rest' || ui.lesson?.device !== 'controller') return null;
+  const room = LiveLesson.geometry(ui.lesson, state, ui);
+  if (!room?.bayButtons || room.textPct !== 150) return null;
+  const get = (m: string, pct = room.textPct) => loadedLayout('teach_captions', m, source.shape, pct);
+  const f = { source, carried, state, ui, sibling, screen: HAND_STANDARD, layout: room.layout,
+    first: get(HAND_MOMENTS.first), second: get(HAND_MOMENTS.second), base: get(HAND_MOMENTS.first, handRoomPct()) };
+  const file = openingBalcony(f);
+  return file && arrange(f, file);
+}
+
 function finish(f: Frame, file: LayoutFile): LayoutFile | null {
+  const fitted = arrange(f, file);
+  return fitted && f.current(f) ? fitted : null;
+}
+
+function arrange(f: Pick<Frame, 'first' | 'base' | 'state' | 'ui'>, file: LayoutFile): LayoutFile | null {
   if (!f.first || !f.base || !f.state) return null;
   const held = platesOf(structuredClone(f.first.elements));
   const borrowed = platesOf(file.elements);
@@ -140,5 +164,5 @@ function finish(f: Frame, file: LayoutFile): LayoutFile | null {
   strip.box[1] = tag + rise + tall + rim + gap;
   file.elements = file.elements.filter(e => (f.ui.handFocus || e !== strip) && !borrowed.some(p => p.plate === e));
   file.elements.push(plate);
-  return (handRoom(file) ?? 0) >= room && f.current(f) ? file : null;
+  return (handRoom(file) ?? 0) >= room ? file : null;
 }

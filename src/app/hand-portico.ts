@@ -13,7 +13,7 @@ import { kitInset } from '../ui/sheet-inset';
 import { unitsPerPt, type Rect } from '../ui/window-rule';
 import { words } from '../ui/words';
 import type { Core } from './core';
-import { handPorch, leavingPorch } from './hand-porch';
+import { handPorch, leavingPorch, pcButtons } from './hand-porch';
 import type { Tap } from './inputs/tap';
 
 interface Portico {
@@ -56,8 +56,9 @@ export function handPortico(input: Portico,
   project?: (reading: Portico, ordinary: LayoutFile) => LayoutFile | null): LayoutFile {
   const { core, layout, state, ui, room, carried, screen, options } = input;
   const pct = core.store.textSizePct();
-  const gallery = pct === 150 && project && !input.contact && ui.lesson?.device === 'keys'
-    && state?.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 1 && state.run.overlay.op === 1;
+  const gallery = pct === 150 && project && !input.contact
+    && state?.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 1 && state.run.overlay.op === 1
+    && (ui.lesson?.device === 'keys' || (screen.moment === HAND_STANDARD.moment && !!pcButtons(core)));
   if ((pct !== 125 && !gallery) || layout.family !== 'computer' || screen.id !== HAND_STANDARD.id || !screen.moment
       || !state || state !== core.state() || ui !== core.ui() || layout !== core.layout()
       || input.view !== core.view() || input.flashing !== core.flashing()

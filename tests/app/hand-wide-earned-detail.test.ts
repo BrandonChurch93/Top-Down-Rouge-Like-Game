@@ -1263,3 +1263,766 @@ it('PC150: the earned strip names only its focused or held weapon beside the ran
   c.handFocus(null);
   check(draw(), null, 'clear');
 });
+
+import * as pc150PadInput from '../../src/app/inputs/gamepad';
+
+it('PC150: controller Confirm starts the ride and the first earned landing teaches FIRST before any card input', async () => {
+  const forms = formsOf();
+  await forms.hold(family, pct);
+  expect(forms.state(family, pct)).toBe('held');
+  for (const [id, m] of HAND_ROOM_FORMS) {
+    for (const size of [handRoomPct(), pct]) expect(loadedLayout(id, m, family, size)).not.toBeNull();
+  }
+  const c = createCore({ window: windowOf('wide'), seed: SEED, handMoment: true, forms: forms.state });
+  c.setTextSize(pct);
+  const focus = new Focus(), reader = new pc150PadInput.PadReader();
+  const device = { connected: true, axes: [0, 0, 0, 0], id: 'Xbox Wireless Controller' };
+  c.setAttached({ controller: device.connected, pad: device.id });
+  const { confirm } = pc150PadInput.fixedPlaces(c.bindings().prompts);
+  function read(down: boolean, riding: boolean) {
+    const buttons = Array.from({ length: 17 }, (_, i) => ({ pressed: down && i === confirm }));
+    const event = reader.read({ ...device, buttons }, riding, false, c.bindings());
+    if (event.active) c.setRideDevice('controller');
+    return event;
+  }
+  // Use the actual Title controls and the controller's fresh Confirm, not a direct start.
+  const title = c.screen();
+  expect(title.id).toBe('title');
+  const menu = layoutFile(title.id, title.moment!, family, pct / 100);
+  const controls = compose(bound(title.id, menu, c.state(), c.ui(), !c.fixed(), undefined, c.view()),
+    c.layout(), { overScene: false, words, nameOf, deviceScale: c.window().deviceScale, shut: c.shut }).controls;
+  focus.sees(title);
+  expect(focus.on(title, controls)).toBe('menu.title.ride');
+  expect(read(false, false).active).toBe(false);
+  const start = read(true, false);
+  expect(start.active).toBe(true);
+  expect(start.intents.map(i => i.kind)).toEqual(['confirm']);
+  expect(start.by).toEqual([confirm]);
+  expect(c.pressed()).toBe(true);
+  expect(takeIntent(c, focus, controls, start.intents[0]!)).not.toBe('none');
+  expect(c.state()).not.toBeNull();
+  expect(read(false, true).lifted).toEqual([confirm]);
+  earn(c, 1);
+  const screen = c.screen(), state = c.state()!, layout = c.layout(), ui = c.ui();
+  expect([layout.family, c.store.textSizePct(), c.fixed(), c.banner(), c.fading(), ui.lesson?.device])
+    .toEqual([family, pct, false, null, null, 'controller']);
+  expect(seen(c)).toEqual([]);
+  expect(firstHandLesson(state, ui)).toEqual({ moment: HAND_MOMENTS.first, keys: lessons });
+  expect(ui.handFocus ?? null).toBeNull();
+  const get = (id: string, m: string) => loadedLayout(id, m, family, pct);
+  const sibling = (m: string) => get(screen.id, m);
+  const source = sibling(formMoment(screen.id, screen.moment!, family, pct))!;
+  const room = roomUnderBanner(screen.id, source, screen.moment, c.banner(), sibling);
+  expect(room.file).toBe(source);
+  const before = unchanged(c), original = JSON.stringify(source);
+  // game.refresh: the controller at 150 takes the ordinary held page, not the keys-only rail.
+  const file = bound(screen.id, room.file, state, ui, !c.fixed(), room.sibling, c.view(), c.flashing());
+  const laid = overRide(underBanner(screen.id, c.saveStands(), file, get)!);
+  const seal = c.prepareHand(source, laid);
+  const page = compose(laid, layout, { overScene: true, words, nameOf, deviceScale: c.window().deviceScale,
+    scroll: {}, shut: c.shut, cut: p => COMMITTED.parts[p] !== undefined,
+    well: (p, r) => wellOf(COMMITTED, p, r), iconWidth: (p, h) => iconWidth(COMMITTED, p, h) });
+  const frame = seal?.(page) ?? null;
+  expect(COMMITTED_FAULTS).toEqual([]);
+  focus.sees(screen);
+  expect(focus.on(screen, page.controls)).toBe('card:0');
+  const rendered: Composed[] = [];
+  const visible = () => c.screen().id === screen.id && c.screen().moment === screen.moment
+    && c.layout() === layout && c.state() === state && c.ui() === ui && !c.halted() && !c.holding()
+    && !c.fading() && !ui.controllerLost && !state.run.pause && !state.run.frozen && !state.run.end
+    && forms.state(family, pct) === 'held' && sibling(screen.moment!) === source;
+  const render = (p: Composed) => { rendered.push(p); return p; };
+  expect(visible()).toBe(true);
+  if (frame) frame.submit(page, { visible, render });
+  else render(page);
+  expect(rendered).toHaveLength(1);
+  const shown = rendered[0]!;
+  expect(shown).toBe(page);
+  expect(visible()).toBe(true);
+  expect(JSON.stringify(source)).toBe(original);
+  expect(unchanged(c)).toBe(before);
+  expect(shown.controls.filter(t => !t.unseen && t.enabled && t.id.startsWith('card:')).map(t => t.id))
+    .toEqual(['card:0', 'card:1', 'card:2']);
+  const first = lines(shown, words(FIRST_CARD));
+  expect(first, 'Controller-led first earned PC150 picture must show FIRST exactly once').toHaveLength(1);
+  expect(lines(shown, words(CARD_TOOLS))).toHaveLength(0);
+  const text = first[0]!;
+  expect(inside(text.rect, layout.safe)).toBe(true);
+  expect(text.fit ?? 1).toBe(1);
+  expect(shown.items.filter(i => i.kind !== 'text' && i.alpha > 0 && i.piece?.part === 'plate.lesson'
+    && rowOf(COMMITTED, i.piece) && inside(text.rect, i.rect))).toHaveLength(1);
+  expect(shown.items.slice(shown.items.indexOf(text) + 1).some(i => i.alpha > 0 && meets(text.rect, i.rect))).toBe(false);
+  expect(frame?.current(source, shown)).toBe(true);
+  expect(seen(c)).toEqual([]);
+});
+
+import * as pad1079 from '../../src/app/inputs/gamepad';
+import { blockRect as padBlock1079 } from '../../src/ui/window-rule';
+import { handRoom as padRoom1079 } from '../../src/ui/binders/first-hand-lesson';
+
+// Headless candidate for the PC150 projector, not proof game.refresh routes
+// to it. One connected Xbox, no other inputs. Never use the keyboard harness
+// or count an ordinary fallback as a protected controller presentation.
+it('PC150 pad: fixed FIRST and physical legends survive a D-pad circuit; only returned pictures earn on close', async () => {
+  const forms = formsOf();
+  await forms.hold(family, pct);
+  expect(forms.state(family, pct)).toBe('held');
+  const first = loadedLayout('teach_captions', HAND_MOMENTS.first, family, pct)!;
+  const base = loadedLayout('teach_captions', HAND_MOMENTS.first, family, handRoomPct())!;
+  const [x, y, width, height] = platesOf(first.elements)[0]!.plate.box!;
+  const clearance = padRoom1079(base);
+  expect(clearance).toBeGreaterThan(0);
+  const { PAD, PadReader, fixedPlaces, ownButtons, padCap, padPlace, padSource } = pad1079;
+  for (const returned of [true, false]) {
+    const c = createCore({ window: windowOf('wide'), seed: SEED, handMoment: true, forms: forms.state });
+    c.setTextSize(pct);
+    const device = { connected: true, axes: [0, 0, 0, 0], id: 'Xbox Wireless Controller' };
+    c.setAttached({ controller: device.connected, pad: device.id });
+    const focus = new Focus(), reader = new PadReader(), lifts = new LiftChoice();
+    const sample = (at: number | null) => ({ ...device,
+      buttons: Array.from({ length: 17 }, (_, n) => ({ pressed: at === n })) });
+    let lastDevice: 'pointer' | 'pad' = 'pointer';
+    function poll(at: number | null, ride = false) {
+      const event = reader.read(sample(at), ride, false, c.bindings());
+      if (event.active) { lastDevice = 'pad'; c.setRideDevice('controller'); }
+      return event;
+    }
+    const title = c.screen(), prompts = c.bindings().prompts;
+    expect([title.id, prompts, poll(null).active]).toEqual(['title', 'xbox', false]);
+    const menu = layoutFile(title.id, title.moment!, family, pct / 100);
+    const buttons = compose(bound(title.id, menu, c.state(), c.ui(), !c.fixed(), undefined, c.view()),
+      c.layout(), { overScene: false, words, nameOf, deviceScale: c.window().deviceScale, shut: c.shut }).controls;
+    focus.sees(title);
+    expect(focus.on(title, buttons)).toBe('menu.title.ride');
+    const { confirm } = fixedPlaces(prompts);
+    const boot = poll(confirm);
+    expect([boot.active, boot.intents.map(i => i.kind), boot.by, c.pressed()]).toEqual([true, ['confirm'], [confirm], true]);
+    expect(takeIntent(c, focus, buttons, boot.intents[0]!)).not.toBe('none');
+    expect(poll(null, true).lifted).toEqual([confirm]);
+    earn(c, 1);
+    const layout = c.layout(), state = c.state()!, ui = c.ui(), screen = c.screen();
+    expect([lastDevice, ui.lesson?.device, ui.handFocus ?? null, seen(c)]).toEqual(['pad', 'controller', null, []]);
+    expect(firstHandLesson(state, ui)?.keys).toEqual(lessons);
+    const wanted = padBlock1079(layout, { x, y, width, height });
+    const ids = ['card:0', 'card:1', 'card:2', ...inputs.tools.order.map(a => 'run.card.tool_' + a)];
+    const bindings = c.bindings(), defaults = ownButtons(prompts);
+    const slots = (a: string) => bindings.controller?.[a] ?? defaults[a];
+    for (const i of [1, 2, 3]) expect(slots('quick_pick_' + i)).toEqual([null]);
+    const legends = inputs.tools.order.map(action => {
+      const label = slots(action)![0]!;
+      const at = padPlace(label, prompts)!;
+      expect(padCap(at, prompts)).toBe(label);
+      const probe = new PadReader().read(sample(at), false, false, bindings);
+      expect(probe.intents.map(i => i.kind)).toContain(action);
+      expect([PAD.x, PAD.y, PAD.lb, PAD.rb] as number[]).toContain(at);
+      return { action, label, part: at === PAD.x || at === PAD.y ? 'cap.round' : 'cap.bumper' };
+    });
+    const get = (id: string, m: string) => loadedLayout(id, m, family, pct);
+    const sibling = (m: string) => get(screen.id, m);
+    const source = sibling(formMoment(screen.id, screen.moment!, family, pct))!;
+    const original = JSON.stringify([source, first, base]);
+    const rail = handSconce(true);
+    const installed: { page: Composed | null; frame: HandFrame | null } = { page: null, frame: null };
+    const clear = () => c.layout() === layout && c.state() === state && c.ui() === ui && device.connected
+      && c.screen().id === screen.id && c.screen().moment === screen.moment && c.store.textSizePct() === pct
+      && forms.state(family, pct) === 'held' && !c.fixed() && !c.holding() && !c.halted() && !c.asking()
+      && !c.refused() && !c.formRefused() && !c.banner() && !c.fading() && !ui.controllerLost
+      && !state.run.pause && !state.run.end && !state.run.frozen && ui.lesson?.device === 'controller';
+    const command = () => ({ lastDevice, focus, lifts, codes: lifts.sources(), page: installed.page,
+      frame: installed.frame, priorScreen: installed.page ? screen.id : null, controls: installed.page?.controls ?? [],
+      clear: clear(), openingClear: device.connected && lastDevice === 'pad' && !installed.page, mixed: false });
+    function present() {
+      expect(clear()).toBe(true);
+      const before = unchanged(c);
+      const room = roomUnderBanner(screen.id, source, screen.moment, c.banner(), sibling);
+      expect(room.file).toBe(source);
+      const view = c.view(), flashing = c.flashing();
+      const raw = bound(screen.id, source, state, ui, !c.fixed(), room.sibling, view, flashing);
+      const carried = overRide(underBanner(screen.id, c.saveStands(), raw, get)!);
+      const options: ComposeOptions = { overScene: true, words, nameOf, deviceScale: c.window().deviceScale,
+        scroll: {}, shut: c.shut, cut: p => COMMITTED.parts[p] !== undefined,
+        well: (p, r) => wellOf(COMMITTED, p, r), iconWidth: (p, h) => iconWidth(COMMITTED, p, h) };
+      const keyOf = (f: LayoutFile) => JSON.stringify([screen, false, layout, pct, options.scroll, c.saveStands(), f.elements]);
+      const offers: ReturnType<typeof rail.propose>[] = [];
+      const laid = handPortico({ core: c, screen, layout, room, carried, state, ui, view, flashing, options,
+        contact: null }, r => {
+        const plan = rail.propose(r.carried, { ...r, facts: r.ui, command }, keyOf);
+        offers.push(plan);
+        return plan?.laid ?? null;
+      });
+      expect(offers, 'PC150 controller projection callback').toHaveLength(1);
+      const plan = offers[0];
+      if (!plan) throw new Error('No controller plan for ' + JSON.stringify(ui.handFocus));
+      expect(laid).toBe(plan.laid);
+      const page = compose(laid, layout, options);
+      expect(COMMITTED_FAULTS).toEqual([]);
+      const frame = plan.seal(page);
+      if (!frame) throw new Error('Controller proposal lost its seal');
+      installed.page = page;
+      installed.frame = frame;
+      focus.sees(screen);
+      const ring = focus.on(screen, page.controls);
+      expect(frame.current(source, page)).toBe(true);
+      const events: string[] = [];
+      frame.submit(page, {
+        visible() {
+          events.push('visible');
+          return clear() && installed.page === page && installed.frame === frame;
+        },
+        render(p) { events.push('render'); expect(p).toBe(page); return returned ? p : null; },
+      });
+      expect(events).toEqual(returned ? ['visible', 'render', 'visible'] : ['visible', 'render']);
+      expect([unchanged(c), seen(c), JSON.stringify([source, first, base])]).toEqual([before, [], original]);
+      const parts = (pattern: RegExp) => page.items.flatMap(i => i.kind !== 'text' && i.alpha > 0 && i.piece
+        && pattern.test(i.piece.part) ? [i] : []);
+      expect(parts(/^plate\.lesson$/).map(i => i.rect)).toEqual([wanted]);
+      expect(inside(wanted, layout.safe)).toBe(true);
+      const text = lines(page, words(FIRST_CARD));
+      expect(text).toHaveLength(1);
+      const t = text[0]!;
+      expect(inside(t.rect, wanted) && (!t.clip || inside(t.rect, t.clip)) && (t.fit ?? 1) === 1).toBe(true);
+      expect(page.items.slice(page.items.indexOf(t) + 1).some(i => i.alpha > 0 && meets(i.rect, t.rect))).toBe(false);
+      expect(lines(page, words(CARD_TOOLS))).toHaveLength(0);
+      const live = ids.map(id => target(page, id));
+      expect(live.every(k => k.enabled)).toBe(true);
+      const boxes = (k: Control) => [k.drawn, ...k.over.map(o => o.rect)];
+      expect(page.controls.flatMap(boxes).some(r => meets(r, wanted))).toBe(false);
+      expect(Math.min(...live.slice(0, 3).flatMap(boxes).map(r => r.y)) - foot(wanted))
+        .toBeGreaterThanOrEqual(clearance! * layout.pxPerUnit);
+      const caps = parts(/^(key\.|cap\.)/).filter(i => live.some(k => meets(k.drawn, i.rect)));
+      expect(caps).toHaveLength(4);
+      for (const { action, label, part } of legends) {
+        const tool = target(page, 'run.card.tool_' + action);
+        const hits = caps.filter(i => inside(i.rect, tool.hit) && inside(i.rect, tool.drawn));
+        expect(hits.map(i => i.piece!.part), action).toEqual([part]);
+        const cap = hits[0]!;
+        expect(rowOf(COMMITTED, cap.piece!)).not.toBeNull();
+        expect(inside(cap.rect, layout.safe) && (!cap.clip || inside(cap.rect, cap.clip))).toBe(true);
+        const marks = page.items.filter(ink).filter(i => inside(i.rect, cap.rect));
+        expect(marks.map(i => clean(i.text))).toEqual([label]);
+        const mark = marks[0]!;
+        expect(page.items.indexOf(mark)).toBeGreaterThan(page.items.indexOf(cap));
+        expect((mark.fit ?? 1) === 1 && (!mark.clip || inside(mark.rect, mark.clip))).toBe(true);
+      }
+      const strips = laid.elements.filter(e => e.name === 'detail strip' && !e.hidden);
+      expect(strips).toHaveLength(ui.handFocus ? 1 : 0);
+      if (ui.handFocus && 'tool' in ui.handFocus) {
+        const action = ring!.slice('run.card.tool_'.length);
+        expect(lines(page, words('run.card.help_' + action))).toHaveLength(1);
+      }
+      return { page, frame, ring };
+    }
+    let shot = present();
+    expect(shot.ring).toBe(ids[0]);
+    const stable = structuredClone(shapes(shot.page));
+    if (returned) {
+      for (const [i, id] of [...ids, ids[0]!].entries()) {
+        if (i > 0) {
+          const move = poll(PAD.right);
+          expect(move.intents.map(k => k.kind)).toEqual(['focus']);
+          expect(c.pressed()).toBe(true);
+          expect(takeIntent(c, focus, shot.page.controls, move.intents[0]!)).toBe('screen');
+          expect(poll(null).lifted).toEqual([PAD.right]);
+        }
+        expect(focus.peek(screen, shot.page.controls)).toBe(id);
+        c.handFocus(target(shot.page, id));
+        c.step();
+        shot = present();
+        expect([shot.ring, shapes(shot.page)]).toEqual([id, stable]);
+      }
+    }
+    const down = poll(confirm);
+    expect([down.intents.map(k => k.kind), down.by, c.pressed()]).toEqual([['confirm'], [confirm], true]);
+    const code = padSource(down.by[0]!);
+    const on = target(shot.page, focus.peek(screen, shot.page.controls)!);
+    expect(on.id).toBe('card:0');
+    const deal = () => handPressKey(c.screen(), c.state()!.run.overlay);
+    const cold = !ui.handFocus;
+    c.handFocus(on);
+    if (cold) c.handFocus(null);
+    expect(rail.land(code, on.id, shot.page, shot.frame)).toBe(returned ? on.id : null);
+    c.handFocus(on);
+    lifts.press(code, on.id, deal());
+    if (returned) {
+      shot = present();
+      expect(shapes(shot.page)).toEqual(stable);
+    }
+    const up = poll(null);
+    expect(up.lifted).toEqual([confirm]);
+    const chosen = lifts.lift(padSource(up.lifted[0]!), deal());
+    expect(chosen).toBe(on.id);
+    rail.clear();
+    expect(c.pressed()).toBe(true);
+    const pick = target(shot.page, chosen!);
+    expect(pick.enabled).toBe(true);
+    c.handFocus(pick);
+    lifts.clear();
+    focus.press(screen, pick.id);
+    expect(c.act(pick.id)).toBe('input');
+    expect(seen(c)).toEqual([]);
+    advance(c, () => hand(c) === null);
+    expect(c.replay()!.inputs.flatMap(i => i.type === 'pick' ? [i.position] : [])).toEqual([0]);
+    expect(seen(c)).toEqual(returned ? [FIRST_CARD] : []);
+  }
+});
+
+// One ride, one reader. Public input and held-page seams, not game.pollPad,
+// game.refresh, browser attachment or a GPU. Only the opening of H2 is submitted.
+it('PC150 Xbox: after the first Confirm pick, the earned Level 3 opening teaches TOOLS with its actual pad bindings', async () => {
+  const forms = formsOf();
+  await forms.hold(family, pct);
+  expect(forms.state(family, pct)).toBe('held');
+  const c = createCore({ window: windowOf('wide'), seed: SEED, handMoment: true, forms: forms.state });
+  c.setTextSize(pct);
+  const { PadReader, fixedPlaces, padSource, ownButtons, padPlace } = pad1079;
+  const focus = new Focus(), reader = new PadReader(), lifts = new LiftChoice(), rail = handSconce(true);
+  const device = { connected: true, id: 'Xbox Wireless Controller' };
+  c.setAttached({ controller: true, pad: device.id });
+  const sample = (at: number | null, x = 0, y = 0) => ({ ...device, axes: [x, y, 0, 0],
+    buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: i === at })) });
+  let lastDevice: 'pointer' | 'pad' = 'pointer';
+  function poll(at: number | null, ride = false, x = 0, y = 0) {
+    const r = reader.read(sample(at, x, y), ride, false, c.bindings());
+    if (r.active) { lastDevice = 'pad'; c.setRideDevice('controller'); }
+    return r;
+  }
+  const title = c.screen(), prompts = c.bindings().prompts;
+  expect([title.id, prompts, poll(null).active]).toEqual(['title', 'xbox', false]);
+  const { confirm } = fixedPlaces(prompts);
+  function down() {
+    const r = poll(confirm);
+    expect([r.intents.map(i => i.kind), r.by, c.pressed()]).toEqual([['confirm'], [confirm], true]);
+    return r;
+  }
+  const menu = layoutFile(title.id, title.moment!, family, pct / 100);
+  const controls = compose(bound(title.id, menu, c.state(), c.ui(), !c.fixed(), undefined, c.view()),
+    c.layout(), { overScene: false, words, nameOf, deviceScale: c.window().deviceScale, shut: c.shut }).controls;
+  focus.sees(title);
+  expect(focus.on(title, controls)).toBe('menu.title.ride');
+  expect(takeIntent(c, focus, controls, down().intents[0]!)).not.toBe('none');
+  expect(poll(null, true).lifted).toEqual([confirm]);
+  earn(c, 1);
+
+  const picks = () => c.replay()!.inputs.flatMap(i => i.type === 'pick' ? [i.position] : []);
+  const deal = () => handPressKey(c.screen(), c.state()!.run.overlay);
+  const installed: { page: Composed | null; frame: HandFrame | null } = { page: null, frame: null };
+  function present(first: boolean, send = true) {
+    const state = c.state()!, ui = c.ui(), layout = c.layout(), screen = c.screen();
+    const before = unchanged(c), view = c.view(), flashing = c.flashing();
+    const get = (id: string, m: string) => loadedLayout(id, m, family, pct);
+    const sibling = (m: string) => get(screen.id, m);
+    const source = sibling(formMoment(screen.id, screen.moment!, family, pct))!;
+    const room = roomUnderBanner(screen.id, source, screen.moment, c.banner(), sibling);
+    expect(room.file).toBe(source);
+    const clear = () => c.state() === state && c.ui() === ui && c.layout() === layout && layout.family === family
+      && c.screen().id === screen.id && c.screen().moment === screen.moment && c.store.textSizePct() === pct
+      && forms.state(family, pct) === 'held' && !c.halted() && !c.holding() && !c.fixed() && !c.asking()
+      && !c.refused() && !c.formRefused() && !c.banner() && !c.fading() && !state.run.pause && !state.run.end
+      && !state.run.frozen && !ui.controllerLost && ui.lesson?.device === 'controller' && lastDevice === 'pad';
+    expect(clear()).toBe(true);
+    const raw = bound(screen.id, source, state, ui, !c.fixed(), room.sibling, view, flashing, 'presenter');
+    const carried = overRide(underBanner(screen.id, c.saveStands(), raw, get)!);
+    const options: ComposeOptions = { overScene: true, words, nameOf, deviceScale: c.window().deviceScale,
+      scroll: {}, shut: c.shut, cut: p => COMMITTED.parts[p] !== undefined,
+      well: (p, r) => wellOf(COMMITTED, p, r), iconWidth: (p, h) => iconWidth(COMMITTED, p, h) };
+    const command = () => ({ lastDevice, focus, lifts, codes: lifts.sources(), page: installed.page,
+      frame: installed.frame, priorScreen: installed.page ? screen.id : null, controls: installed.page?.controls ?? [],
+      clear: clear(), openingClear: !installed.page && device.connected && lastDevice === 'pad', mixed: false });
+    const offers: ReturnType<typeof rail.propose>[] = [];
+    const laid = handPortico({ core: c, screen, layout, room, carried, state, ui, view, flashing, options,
+      contact: null }, r => {
+      const plan = rail.propose(r.carried, { ...r, facts: r.ui, command },
+        f => JSON.stringify([screen, false, layout, pct, options.scroll, c.saveStands(), f.elements]));
+      offers.push(plan);
+      return plan?.laid ?? null;
+    });
+    expect(offers).toHaveLength(first ? 1 : 0);
+    if (first) expect(laid).toBe(offers[0]?.laid);
+    else expect(laid).toBe(carried);
+    const seal = first ? offers[0]?.seal : c.prepareHand(source, laid);
+    const page = compose(laid, layout, options), frame = seal?.(page);
+    if (!frame) throw new Error('Missing submitted hand frame at Level ' + state.xp.level);
+    installed.page = page;
+    installed.frame = frame;
+    focus.sees(screen);
+    expect(focus.on(screen, page.controls)).toBe('card:0');
+    expect(frame.current(source, page)).toBe(true);
+    if (!send) return { screen, page, frame, source };
+    const calls: string[] = [];
+    frame.submit(page, {
+      visible() { calls.push('visible'); return clear() && installed.page === page && installed.frame === frame; },
+      render(p) { calls.push('render'); expect(p).toBe(page); return p; },
+    });
+    expect(calls).toEqual(['visible', 'render', 'visible']);
+    expect(unchanged(c)).toBe(before);
+    expect(lines(page, words(FIRST_CARD))).toHaveLength(first ? 1 : 0);
+    expect(lines(page, words(CARD_TOOLS))).toHaveLength(first ? 0 : 1);
+    return { screen, page, frame, source };
+  }
+  function choose(shot: ReturnType<typeof present>, first: boolean) {
+    const prior = seen(c), code = padSource(down().by[0]!);
+    const on = target(shot.page, focus.peek(shot.screen, shot.page.controls)!);
+    expect([on.id, on.enabled]).toEqual(['card:0', true]);
+    c.handFocus(on);
+    expect(c.ui().handFocus).toMatchObject({ card: 0 });
+    if (first) {
+      c.handFocus(null);
+      expect(rail.land(code, on.id, shot.page, shot.frame)).toBe(on.id);
+      c.handFocus(on);
+    }
+    lifts.press(code, on.id, deal());
+    // Rebind the focused reading before lift. No second H2 submission
+    // can rescue an opening which did not record the tools instruction.
+    const held = present(first, first);
+    expect(held.source).toBe(shot.source);
+    expect(picks()).toHaveLength(first ? 0 : 1);
+    const up = poll(null);
+    expect(up.lifted).toEqual([confirm]);
+    const id = lifts.lift(padSource(up.lifted[0]!), deal());
+    expect(id).toBe(on.id);
+    rail.clear();
+    expect(c.pressed()).toBe(true);
+    const pick = target(held.page, id!);
+    expect(pick.enabled).toBe(true);
+    c.handFocus(pick);
+    lifts.clear();
+    focus.press(held.screen, pick.id);
+    expect(c.act(pick.id)).toBe('input');
+    expect(seen(c)).toEqual(prior);
+    advance(c, () => hand(c) === null);
+    installed.page = installed.frame = null;
+  }
+  expect([seen(c), picks(), c.ui().handFocus ?? null]).toEqual([[], [], null]);
+  choose(present(true), true);
+  expect([seen(c), picks()]).toEqual([[FIRST_CARD], [0]]);
+  const ride = c.state()!;
+  expect(ride.xp).toMatchObject({ level: 2, handQueue: [] });
+  focus.sees(c.screen());
+  // Same nearest-gem policy as advance, through this Xbox's left stick.
+  const limit = handLimit();
+  for (let n = 0; n < limit && !hand(c) && !ride.run.end; n++) {
+    let x = 0, y = 0, nearest = Infinity;
+    for (const gem of ride.field.gems) {
+      const dx = gem.pos.x - ride.rider.pos.x, dy = gem.pos.y - ride.rider.pos.y;
+      const d = Math.hypot(dx, dy);
+      if (d > 0 && d < nearest) { nearest = d; x = dx / d; y = dy / d; }
+    }
+    const { steer } = poll(null, true, x, y);
+    c.steer(steer.x, steer.y);
+    c.step();
+  }
+  expect(hand(c)).not.toBeNull();
+  const neutral = poll(null);
+  expect(neutral.intents).toEqual([]);
+  c.steer(neutral.steer.x, neutral.steer.y);
+  settled(c);
+  expect(c.state()).toBe(ride);
+  expect(ride.xp).toMatchObject({ level: 3, handsShown: 2 });
+  const h = hand(c)!;
+  expect(h).toMatchObject({ handNo: 2, op: 1, level: 3, cost: xpNeed(2) });
+  expect([seen(c), picks(), c.ui().handFocus ?? null]).toEqual([[FIRST_CARD], [0], null]);
+  expect(firstHandLesson(ride, c.ui())).toEqual({ moment: HAND_MOMENTS.second, keys: [CARD_TOOLS] });
+  const offers = h.cards.slice();
+  expect(offers).toHaveLength(3);
+  const opening = present(false);
+  expect(seen(c)).toEqual([FIRST_CARD]);
+  badges(c, opening.page);
+  const bindings = c.bindings(), defaults = ownButtons(prompts);
+  const slots = (id: string) => bindings.controller?.[id] ?? defaults[id];
+  const caps = opening.page.items.filter(i => i.kind !== 'text' && i.alpha > 0 && i.piece
+    && /^(key\.|cap\.)/.test(i.piece.part));
+  const legends = (host: Control) => caps.filter(i => meets(i.rect, host.drawn))
+    .flatMap(i => opening.page.items.filter(ink).filter(t => inside(t.rect, i.rect)).map(t => clean(t.text)));
+  const actual: Record<string, string[]> = {}, wanted: Record<string, string[]> = {};
+  for (const [i, card] of offers.entries()) {
+    expect(hand(c)!.cards[i]).toBe(card);
+    const control = target(opening.page, 'card:' + i);
+    expect([control.enabled, control.name]).toEqual([true, 'card ' + card.item]);
+    expect(lines(opening.page, nameOf(card.item!)).some(t => inside(t.rect, control.drawn))).toBe(true);
+    expect(slots('quick_pick_' + (i + 1))).toEqual([null]);
+    actual[control.id] = legends(control);
+    wanted[control.id] = [];
+  }
+  for (const action of inputs.tools.order) {
+    const tool = target(opening.page, 'run.card.tool_' + action);
+    expect(tool.enabled).toBe(true);
+    const label = slots(action)![0]!, place = padPlace(label, prompts)!;
+    expect(new PadReader().read(sample(place), false, false, bindings).intents.map(i => i.kind)).toContain(action);
+    actual[action] = legends(tool);
+    wanted[action] = [label];
+  }
+  choose(opening, false);
+  expect(picks()).toEqual([0, 0]);
+  expect([...seen(c)].sort()).toEqual([...lessons].sort());
+  expect(actual, 'Level 3 must teach the buttons that work, not keyboard shortcuts').toEqual(wanted);
+});
+
+import { captureHandFaces } from '../../src/ui/binders/g2/hand-face';
+import { itemAddress } from '../../src/ui/item-art';
+import { capsOf, hangOf, inkRow, lineBase, stemRows, tailOf, tailRow, TAIL_CLEAR_PX } from '../../src/ui/strip-words';
+
+it('PC150: after Blight Curse the earned Longbow tail clears the third rank diamond at rest and in focus', async () => {
+  const forms = formsOf();
+  await forms.hold(family, pct);
+  const c = createCore({ window: windowOf('wide'), seed: SEED, handMoment: true, forms: forms.state });
+  c.setTextSize(pct);
+  c.setAttached({ keyboard: true, controller: false });
+  c.setRideDevice('keys');
+  c.act('menu.title.ride');
+  const focus = new Focus(), lifts = new LiftChoice();
+  const live = pcSurface(c, forms, focus, lifts);
+  const { install, installed, rail } = live;
+  earn(c, 1);
+  expect(c.layout()).toMatchObject({ widthPx: 1920, heightPx: 1080 });
+  expect(hand(c)!.cards.map(o => o.item)).toEqual(['knight_lance', 'blight_curse', 'relic_trolls_heart']);
+  const slot = hand(c)!.cards.findIndex(o => o.item === 'blight_curse');
+  expect(slot).toBe(1);
+  const charges = structuredClone(c.state()!.charges);
+  const picks = () => c.replay()!.inputs.flatMap(i => i.type === 'pick' ? [i.position] : []);
+  const deal = () => handPressKey(c.screen(), c.state()!.run.overlay);
+  function show(leaving: boolean) {
+    const before = unchanged(c);
+    const { screen, source, page, frame, laid, clear } = install();
+    focus.sees(screen);
+    focus.on(screen, page.controls);
+    const drawn: Composed[] = [];
+    const render = (p: Composed) => { drawn.push(p); return p; };
+    if (frame) frame.submit(page, { visible: clear, render });
+    else render(page);
+    expect(drawn).toHaveLength(1);
+    expect(drawn[0]).toBe(page);
+    expect(frame?.current(source, page) ?? false).toBe(!leaving);
+    expect(unchanged(c)).toBe(before);
+    expect([seen(c), picks(), c.state()!.charges]).toEqual([[], [], charges]);
+    const plates = platesOf(laid.elements);
+    expect(plates.flatMap(p => p.lines.map(l => l.text_key))).toEqual([FIRST_CARD]);
+    expect(plates[0]!.plate.role).toBe('read');
+    expect(lines(page, words(CARD_TOOLS))).toHaveLength(0);
+    const labels = lines(page, words(FIRST_CARD));
+    const faces = page.items.filter(i => i.kind !== 'text' && i.alpha > 0 && i.piece?.part === 'plate.lesson');
+    expect(labels).toHaveLength(1);
+    expect(faces).toHaveLength(1);
+    const label = labels[0]!, plate = faces[0]!, box = plate.rect;
+    expect(inside(label.rect, box) && inside(box, c.layout().safe) && (label.fit ?? 1) === 1).toBe(true);
+    expect(page.items.slice(page.items.indexOf(label) + 1).some(i => i.alpha > 0 && meets(i.rect, label.rect))).toBe(false);
+    expect(page.controls.flatMap(t => [t.drawn, ...t.over.map(i => i.rect)]).some(r => meets(r, box))).toBe(false);
+    if (leaving) {
+      expect(plates[0]!.lines[0]!.depth).toBeUndefined();
+      expect(laid.elements.some(k => k.name === 'detail strip')).toBe(false);
+      const lit = c.ui().handMoment!.parts.cards.filter(k => k.light > 0);
+      expect(lines(page, words('run.card.badge_new'))).toHaveLength(lit.length);
+    }
+    return { page, frame, geometry: structuredClone([box, plate.alpha, label.rect, label.alpha, label.sizePx]) };
+  }
+  const rest = show(false);
+  const ring = focus.peek(c.screen(), rest.page.controls);
+  expect(ring).toBe('card:0');
+  c.handFocus(target(rest.page, ring!));
+  c.step();
+  const focused = show(false);
+  expect(focused.geometry).toEqual(rest.geometry);
+  const code = 'Digit2';
+  expect(c.pressed()).toBe(true);
+  c.setRideDevice('keys');
+  const intent = keyIntent(code, 'hand', false, c.bindings());
+  if (intent?.kind !== 'quick') throw new Error('Missing quick pick');
+  expect(intent.position).toBe(1);
+  const down = install();
+  expect(down.page).toBe(focused.page);
+  expect(down.frame).toBe(focused.frame);
+  const card = target(down.page, 'card:' + intent.position);
+  expect(card.enabled).toBe(true);
+  c.handFocus(card);
+  c.handFocus(target(down.page, ring!));
+  expect(rail.land(code, card.id, down.page, down.frame)).toBe(card.id);
+  lifts.press(code, card.id, deal());
+  const held = show(false);
+  expect(held.geometry).toEqual(rest.geometry);
+  const up = install();
+  expect(up.page).toBe(held.page);
+  expect(up.frame).toBe(held.frame);
+  expect(lifts.lift(code, deal())).toBe(card.id);
+  rail.clear();
+  installed.owner = false;
+  expect(c.pressed()).toBe(true);
+  const on = target(up.page, card.id);
+  expect(on.enabled).toBe(true);
+  c.handFocus(on);
+  lifts.clear();
+  focus.press(c.screen(), on.id);
+  expect(c.act(on.id)).toBe('input');
+  c.step();
+  const steps = c.ui().handMoment!.steps!;
+  expect(steps).toBeGreaterThan(0);
+  expect(steps).toBeLessThanOrEqual(handLimit());
+  for (let step = 0; step < steps; step++) {
+    expect(c.ui().handMoment).toMatchObject({ name: 'choice', step, steps, by: 'pick', chosen: 1 });
+    expect(show(true).geometry, 'choice ' + step).toEqual(rest.geometry);
+    c.step();
+  }
+  expect(hand(c)).toBeNull();
+  expect([seen(c), picks(), c.state()!.charges]).toEqual([[FIRST_CARD], [1], charges]);
+  focus.sees(c.screen());
+  earn(c, 2);
+  expect(firstHandLesson(c.state()!, c.ui())).toEqual({ moment: HAND_MOMENTS.second, keys: [CARD_TOOLS] });
+
+  // The same live surface, after the real quick-pick release and earned second deal.
+  const credited = new Set<string>();
+  function draw() {
+    const screen = c.screen(), layout = c.layout(), state = c.state()!, ui = c.ui();
+    expect(screen).toMatchObject(HAND_STANDARD);
+    expect([layout.family, c.store.textSizePct(), forms.state(family, pct), c.fixed(), c.banner(), c.fading()])
+      .toEqual([family, pct, 'held', false, null, null]);
+    const get = (id: string, m: string) => loadedLayout(id, m, family, pct);
+    const sibling = (m: string) => get(screen.id, m);
+    const source = sibling(formMoment(screen.id, screen.moment!, family, pct))!;
+    const room = roomUnderBanner(screen.id, source, screen.moment, c.banner(), sibling);
+    expect(room.file).toBe(source);
+    expect(source.text_scale).toBe(pct / 100);
+    expect('lessonLane' in source).toBe(false);
+    const original = JSON.stringify(source), before = unchanged(c);
+    const installed = live.install();
+    const { key, page, frame, laid } = installed;
+    expect(installed.source).toBe(room.file);
+    expect(COMMITTED_FAULTS).toEqual([]);
+    if (hand(c)!.handNo === 1) {
+      expect(installed.offered).toHaveLength(1);
+      expect(installed.plan?.laid).toBe(laid);
+      expect(live.installed.owner).toBe(true);
+      focus.sees(screen);
+      expect(focus.on(screen, page.controls)).toBe('card:0');
+    }
+    // Count only actual ink in a plate of this picture. A due lesson by itself
+    // is not a receipt. Do not require the known O2673 omission to persist.
+    const shown = lessons.filter(k => lines(page, words(k)).length > 0);
+    const due = firstHandLesson(state, ui)?.keys ?? [];
+    const plates = platesOf(laid.elements).filter(p => !p.plate.hidden);
+    expect(plates.flatMap(p => p.lines.filter(l => !l.hidden).map(l => l.text_key)).sort()).toEqual([...shown].sort());
+    for (const k of shown) {
+      expect(due).toContain(k);
+      const hits = lines(page, words(k));
+      expect(hits).toHaveLength(1);
+      const t = hits[0]!;
+      expect(inside(t.rect, layout.safe)).toBe(true);
+      expect(t.fit ?? 1).toBe(1);
+      expect(page.items.filter(i => i.kind !== 'text' && i.alpha > 0 && i.piece?.part === 'plate.lesson'
+        && rowOf(COMMITTED, i.piece) && inside(t.rect, i.rect))).toHaveLength(1);
+      expect(page.items.slice(page.items.indexOf(t) + 1).some(i => i.alpha > 0 && meets(t.rect, i.rect))).toBe(false);
+    }
+    expect(frame !== null).toBe(shown.length > 0);
+    const visible = () => c.screen().id === screen.id && !c.halted() && !c.holding() && !c.fading()
+      && c.layout() === layout && state === c.state() && !state.run.pause && !ui.controllerLost;
+    expect(live.installed.page).toBe(page);
+    expect(live.installed.frame).toBe(frame);
+    expect(visible()).toBe(true);
+    const calls: Composed[] = [];
+    const render = (picture: Composed) => { calls.push(picture); return picture; };
+    if (frame) {
+      expect(frame.current(room.file, page)).toBe(true);
+      frame.submit(page, { visible, render });
+      expect(frame.current(room.file, page)).toBe(true);
+      for (const k of shown) credited.add(k);
+    } else render(page);
+    expect(calls).toHaveLength(1);
+    expect(calls[0]).toBe(page);
+    expect(JSON.stringify(source)).toBe(original);
+    expect(unchanged(c)).toBe(before);
+    focus.sees(screen);
+    return { key, page, frame, source, shown };
+  }
+  type Picture = ReturnType<typeof draw>;
+  function tell(p: Picture) {
+    const id = focus.peek(c.screen(), p.page.controls)!;
+    const on = target(p.page, id);
+    expect(on.enabled).toBe(true);
+    c.handFocus({ id: on.id, name: on.name });
+    return id;
+  }
+  function read(p: Picture, slot: number) {
+    const before = unchanged(c);
+    focus.on(c.screen(), p.page.controls);
+    // Use the previous picture's actual enabled controls to move the ring.
+    let id = tell(p);
+    for (let n = 0; n < p.page.controls.length && id !== 'card:' + slot; n++) {
+      expect(c.pressed()).toBe(true);
+      const move = keyIntent('ArrowRight', 'hand', false, c.bindings())!;
+      expect(move.kind).toBe('focus');
+      expect(takeIntent(c, focus, p.page.controls, move)).toBe('screen');
+      id = tell(p);
+      p = draw();
+    }
+    expect(id).toBe('card:' + slot);
+    expect(c.ui().handFocus).toEqual({ card: slot });
+    const next = draw();
+    expect(focus.peek(c.screen(), next.page.controls)).toBe(id);
+    expect(shapes(next.page)).toEqual(shapes(p.page));
+    expect(unchanged(c)).toBe(before);
+    return next;
+  }
+  expect(seen(c)).toEqual([FIRST_CARD]);
+  expect(c.ui().handMoment?.name).toBe('rest');
+  const opening = draw(), before = unchanged(c), faces = captureHandFaces(c.state()!);
+  expect(c.ui().handFocus ?? null).toBeNull();
+  expect(faces.map(f => f.card.item)).toEqual(['thunder_bell', 'iron_bulwark', 'longbow']);
+  expect(nameOf('longbow')).toBe('Longbow');
+  for (const { page, frame, shown } of [opening, read(opening, 2)]) {
+    expect(frame).not.toBeNull();
+    expect(shown).toEqual([CARD_TOOLS]);
+    expect(shapes(page)).toEqual(shapes(opening.page));
+    badges(c, page);
+    for (const [i, { card, effect, partners, kindKey }] of faces.entries()) {
+      const box = target(page, 'card:' + i).drawn;
+      expect(inside(box, c.layout().safe)).toBe(true);
+      const local = (v: Item) => v.alpha > 0 && inside(v.rect, box) && (!v.clip || inside(v.rect, v.clip));
+      const word = (value: string) => {
+        const found = lines(page, value).filter(local);
+        expect(found, value).toHaveLength(1);
+        const t = found[0]!, { rect, sizePx, weight } = t;
+        const n = t.told?.length ?? 1, pitch = sizePx * Math.max(1, t.lineHeight);
+        const caps = capsOf(sizePx, weight), stems = stemRows(sizePx, weight);
+        if (!caps || !stems || !n || n > t.lines || (t.fit ?? 1) !== 1) throw new Error(value);
+        const y = rect.y + (rect.height - n * pitch) * (t.valign === 'top' ? 0 : t.valign === 'bottom' ? 1 : 0.5);
+        const row = n === 1 && (t.ink || t.caps) ? inkRow(rect, caps, 0, 1)
+          : lineBase({ ...t, rect: { ...rect, y, height: pitch } }, 1);
+        if (row === null) throw new Error(value);
+        const base = row - (t.lift ?? 0);
+        return { t, n, top: base - stems, last: tailRow(base, hangOf(value, sizePx, weight) ?? 0) };
+      };
+      const art = (id: string) => {
+        const found = page.items.filter(v => v.kind !== 'text' && local(v) && v.art?.address === itemAddress(id));
+        expect(found, id).toHaveLength(1);
+        return found[0]!.rect;
+      };
+      const title = word(nameOf(card.item!)), grade = word(words(kindKey)), evo = word(words('run.card.partner_evo'));
+      const body = word(words(effect.key, effect.vars));
+      expect([title.n, title.t.sizePx, title.t.weight, grade.n, evo.n, partners.length]).toEqual([1, 57, 700, 1, 1, 1]);
+      const icon = art(card.item!), partner = art(partners[0]!);
+      expect(right(icon)).toBeLessThan(title.t.rect.x);
+      expect(title.top).toBeGreaterThan(Math.max(grade.last + 1, evo.last + 1, foot(partner)));
+      const pips = page.items.flatMap(v => v.kind !== 'text' && local(v) && v.piece?.part === 'pips'
+        ? [{ piece: v.piece, rect: v.rect }] : []).sort((a, b) => a.rect.x - b.rect.x);
+      expect(pips).toHaveLength(settingNumber('rank_cap'));
+      const laid = pips.map(({ piece, rect }, j) => {
+        const state = j + 1 === card.rank ? 'star filled' : j + 1 < card.rank ? 'diamond filled' : 'diamond empty';
+        expect(piece.state).toBe(state);
+        const pic = lay(COMMITTED, piece, rect);
+        if (pic.kind !== 'whole') throw new Error('Missing rank picture: ' + state);
+        expect(pic.part).toBe(rowOf(COMMITTED, piece)!.name);
+        expect(pic.width > 0 && pic.height > 0 && inside(pic, box)).toBe(true);
+        expect(body.top).toBeGreaterThan(foot(pic));
+        return pic;
+      });
+      if (i === 2) {
+        expect(tailOf(title.t.text, title.t.sizePx, title.t.weight)).toBeGreaterThan(0);
+        expect(laid[2]!.part).toMatch(/^pips\.diamond\./);
+        expect(laid[2]!.x + laid[2]!.width / 2).toBeCloseTo(title.t.rect.x + title.t.rect.width / 2);
+      }
+      // Count whole empty rows between the last ink row and each trimmed picture, not its layout cell.
+      for (const [j, pic] of laid.entries()) {
+        expect.soft(Math.floor(pic.y) - title.last - 1, card.item + ' rank ' + (j + 1)).toBeGreaterThanOrEqual(TAIL_CLEAR_PX);
+      }
+    }
+  }
+  expect(unchanged(c)).toBe(before);
+  expect(picks()).toEqual([slot]);
+});

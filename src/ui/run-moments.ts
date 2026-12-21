@@ -49,7 +49,7 @@ export interface RunFacts {
   lesson?: Omit<LessonFacts, 'seen' | 'firstHandHoldsTools'> & {
     firstHandHoldsTools?: boolean;
     /** Physical window of the current hand only. No geometry is carried in a save or a replay. */
-    readonly handGeometry?: (owner: State) => Readonly<{
+    readonly handGeometry?: (owner: State, ownerUi?: RunUiFacts) => Readonly<{
       window: Readonly<WindowSpec>; layout: Readonly<WindowLayout>; textPct: number;
       /** The one-open presenter is installed, not a claim that any frame is visible. */
       bayPresenter?: true;
@@ -57,6 +57,8 @@ export interface RunFacts {
       bayKeyDefaults?: Keys;
       /** Live controller only. A null slot is clear; a null map rejects the plan. */
       bayButtons?: BayButtons | null;
+      /** Held PC second hand only; the page still vetoes mixed input. */
+      heldXbox?: true;
     }> | null;
   };
   /**
@@ -219,8 +221,8 @@ export class LiveLesson {
   get handGeometry(): ReadHand { return this.#read; }
 
   /** Never call a replacement callback or one carried over from another lesson. */
-  static geometry(lesson: Lesson, owner: State): ReturnType<ReadHand> {
-    return lesson !== null && typeof lesson === 'object' && #read in lesson ? lesson.#read(owner) : null;
+  static geometry(lesson: Lesson, owner: State, ownerUi?: RunUiFacts): ReturnType<ReadHand> {
+    return lesson !== null && typeof lesson === 'object' && #read in lesson ? lesson.#read(owner, ownerUi) : null;
   }
 }
 

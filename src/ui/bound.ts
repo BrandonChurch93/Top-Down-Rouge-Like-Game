@@ -5,6 +5,7 @@
 import type { BinderModule } from './bind';
 import { ordinaryGuild } from './binders/g2/hand-guild';
 import { secondNave } from './binders/g2/hand-nave';
+import { ordinaryTympanum } from './binders/g2/hand-tympanum';
 import { handRestStrip } from './binders/hand-parts';
 import { screens as HAND_SCREENS } from './binders/level_up';
 import type { State } from '../sim/contract/index';
@@ -46,7 +47,7 @@ for (const [path, mod] of Object.entries(found)) {
  * carried. That test is not turned (the lead's cap98). To undo the PICK: `state !== null &&` in the last line.
  * To undo: `hand`, `handAtRest`, their two uses below and the three imports they read.
  */
-export function bound(screen: string, file: LayoutFile, state: State | null, ui: RunUi, live: boolean, sibling: (moment: string) => LayoutFile | null = () => null, view?: unknown, flashing?: string): LayoutFile {
+export function bound(screen: string, file: LayoutFile, state: State | null, ui: RunUi, live: boolean, sibling: (moment: string) => LayoutFile | null = () => null, view?: unknown, flashing?: string, route?: 'presenter', secondPad = true): LayoutFile {
   // SCREENS-run, 24; LR498 (6). The Pause before the last shade is the planning's example, not
   // part of the prompt. Over live play the dim is local (no such shade): bind the HUD as usual.
   if (live && state !== null && screen === LOST) {
@@ -61,7 +62,10 @@ export function bound(screen: string, file: LayoutFile, state: State | null, ui:
   }
   const ordinary = bindOne(screen, file, state, ui, live, sibling, view, flashing);
   if (live && state && file.shape === 'computer' && screen === file.screen_id && state.run.overlay?.kind === 'hand')
-    return ordinaryGuild(file, ordinary, state, ui as RunUiFacts)
+    // The live presenter must start with stock. A refused projection
+    // must never inherit an ordinary first-card receipt.
+    return (route === 'presenter' ? null : ordinaryTympanum(file, ordinary, state, ui as RunUiFacts, sibling))
+      ?? ordinaryGuild(file, ordinary, state, ui as RunUiFacts, route === 'presenter' && secondPad)
       ?? secondNave(file, ordinary, state, ui as RunUiFacts) ?? ordinary;
   if (live && state && file.shape === 'sideways_phone' && file.text_scale === 1 &&
       state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 2 && screen === file.screen_id)
