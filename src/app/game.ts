@@ -54,6 +54,7 @@ import { BACK, createCore, releaseHand } from './core';
 import type { HandFrame } from './hand-submit';
 import { marginalia } from './hand-marginalia';
 import { tabletTouch as tabletDown, tabletRoute, tabletThumbs, type TabletLift } from './hand-terrace';
+import { clerestoryRoute } from './hand-clerestory-route';
 import { filigree } from './hand-filigree';
 import { formsOf, waitAfter } from './forms';
 import type { Core } from './core';
@@ -1260,6 +1261,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     mixed: keysThere || padThere || mouse.at !== null || mouse.held || pick !== null || answer !== null
       || drag !== null || slide !== null || tabletThumbs(thumbs) || dismissPointer !== null });
   const tabletInput = tabletRoute(core, () => ({ page: composed, frame: handFrame, stale, input: tabletCommand() }));
+  const upright = clerestoryRoute(core, () => {
+    const input = tabletCommand();
+    return { ...input, rest, page: composed, frame: handFrame, key: composedKey, stale,
+      onHand: laidAs.startsWith(HAND_SCREEN + '/'), mixed: input.mixed || stick.pointer !== null };
+  });
 
   /** The screen that stands is laid (`layScreen`); where the page waits under a results screen that was rising, that screen is laid at rest, once (`risen`). */
   function refresh(): void {
@@ -1416,6 +1422,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const troubled = plated ? null : core.banner();
     const room = roomUnderBanner(screen.id, whole, screen.moment, troubled, sibling);
     let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, room.file, state, facts, !core.fixed(), room.sibling, core.view(), core.flashing());
+    const uprightBound = laid;
     // UNDER THE FALLEN PROMPT THE CLEAR PATCH STANDS ON THE RIDER (row O1381; src/ui/revive-patch.ts, floor reader
     // 7's; SCREENS-run.md l.1129): the carried ground's clear patch is written with its middle on the rider's ground
     // pivot as the view shows it, after the binder's work. The ride stands still under the prompt, so the place
@@ -1567,6 +1574,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const keyOf = (host: LayoutFile) => JSON.stringify([screen, plated, lay, pct, scrollAt, core.saveStands(), host === file ? 0 : host.elements]);
     const pageOptions = () => ({ overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: plated ? {} : scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
     const composePage = (host: LayoutFile) => compose(host, lay, pageOptions());
+    const portrait = !driven && !plated && !fades && screen.id === HAND_SCREEN
+      && lay.family === 'upright_phone' && pct === 100 && state !== null
+      ? upright.plan({ original: uprightBound, ordinary: laid, room, state, facts: facts as RunUiFacts,
+        view: core.view(), flashing: core.flashing(), keyOf, composePage, lackingKey, kitHolds,
+        ready: !troubled && !formsOwed && !beneathUndrawn && fittedFor === lay && !owedBefore
+          && table === null && forms.state(lay.family, pct) === 'held' && !core.fixed() && core.review === null,
+        dress: candidate => {
+          const dressed = underBanner(screen.id, core.saveStands(), candidate, (id, from) => borrow(id, from, pct));
+          return dressed && overRide(dressed);
+        } }) : null;
+    if (portrait?.kind === 'wait') { stale = true; return; }
+    if (portrait?.kind === 'reuse') return;
     const supported = !driven && !plated && !fades && screen.id === HAND_SCREEN && lay.family === 'ipad'
       && !formsOwed && !beneathUndrawn && fittedFor === lay && !owedBefore && table === null
       ? { core, room, state, facts, view: core.view(), flashing: core.flashing(), page: composed, frame: handFrame,
@@ -1580,30 +1599,36 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const beforeTablet = laid;
     if (tablet) laid = tablet.laid;
     else if (choice) laid = mixed?.ordinary ?? choice.ordinary;
-    let key = tablet?.key ?? keyOf(laid);
-    // Equal geometry does not identify a deal. A cached picture keeps only
-    // its own bound references, never a new receipt from this binding.
-    const seal = tablet?.seal ?? (!driven && !plated && !fades && screen.id === HAND_SCREEN
-      ? core.prepareHand(room.file, laid) : null);
-    if (key === composedKey && (seal ? handFrame?.current(room.file, composed) : handFrame === null)) return;
-    // THE KIT IN TWO PARTS (`kitHolds`): the pictures this composing lacks are on their way; the picture before stays.
-    if (lackingKey === key) { stale = true; return; }
-    let next = composePage(laid);
-    if (!kitHolds(next, key)) { stale = true; return; }
-    let receipt = seal?.(next) ?? null;
-    // Never install a fitted picture without its input provenance.
-    if (tablet && !receipt) {
-      laid = beforeTablet;
-      key = keyOf(laid);
+    let key: string, next: Composed, receipt: HandFrame | null;
+    if (portrait?.kind === 'install') {
+      ({ laid, key, next, receipt } = portrait);
+    } else {
+      key = tablet?.key ?? keyOf(laid);
+      // Equal geometry does not identify a deal. A cached picture keeps only
+      // its own bound references, never a new receipt from this binding.
+      const seal = tablet?.seal ?? (!driven && !plated && !fades && screen.id === HAND_SCREEN
+        ? core.prepareHand(room.file, laid) : null);
+      if (key === composedKey && (seal ? handFrame?.current(room.file, composed) : handFrame === null)) return;
+      // THE KIT IN TWO PARTS (`kitHolds`): the pictures this composing lacks are on their way; the picture before stays.
       if (lackingKey === key) { stale = true; return; }
-      const ordinary = core.prepareHand(room.file, laid);
       next = composePage(laid);
       if (!kitHolds(next, key)) { stale = true; return; }
-      receipt = ordinary?.(next) ?? null;
+      receipt = seal?.(next) ?? null;
+      // Never install a fitted picture without its input provenance.
+      if (tablet && !receipt) {
+        laid = beforeTablet;
+        key = keyOf(laid);
+        if (lackingKey === key) { stale = true; return; }
+        const ordinary = core.prepareHand(room.file, laid);
+        next = composePage(laid);
+        if (!kitHolds(next, key)) { stale = true; return; }
+        receipt = ordinary?.(next) ?? null;
+      }
     }
     handFrame = receipt;
     composedKey = key;
     composed = next;
+    upright.installed(next);
     // The calm frame as laid for this window: kept for its fade.
     if (framed && !fades) calmFrame = { key: calmKey, composed: next };
     laidAs = interrupted ? stands : scrollOf;
@@ -2651,6 +2676,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const p = toCanvas(e);
     const gate = driven ? undefined : tabletInput.down(e, p);
     if (gate === null) { e.preventDefault(); return; }
+    const phoneGate = !driven && e.pointerType === 'touch' && core.screen().id === HAND_SCREEN
+      && core.layout().family === 'upright_phone' && core.store.textSizePct() === 100 ? upright.down(e, p) : undefined;
+    if (phoneGate === null) { e.preventDefault(); return; }
     const priorFinger = lastDevice === 'pointer' && fingerLast;
     if (e.pointerType === 'mouse') fingerLed = false;
     else if (lastDevice !== 'pointer') fingerLed = true;
@@ -2707,10 +2735,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const under = byMouse || bar ? null : hit ?? controlAt(p, true);
     const contact = gate?.(e, p, under);
     if (gate && !contact) { e.preventDefault(); return; }
+    const phoneAllow = phoneGate?.(under);
+    if (phoneAllow === null) { e.preventDefault(); return; }
     if (under !== null && !barStands() && core.handRest({ id: under.id, name: under.name })) {
       if (contact) tabletTouch = contact.touch;
       taps.begin({ pointer: e.pointerId, id: under.id, screen: screenKey(), x: p.x, y: p.y, along });
-      rest = { pointer: e.pointerId, id: under.id, enabled: under.enabled, allow: contact?.allow };
+      rest = { pointer: e.pointerId, id: under.id, enabled: under.enabled, allow: phoneAllow ?? contact?.allow };
       restAt = restLanded(e.timeStamp);
       e.preventDefault();
       return;
