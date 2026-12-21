@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 21, 2026, status 536. Phase 2 on Astra. Four new crowd takes with no hit stagger delivered to the launch editor, who confirmed the archive. The protection was for capture only. Trial 1364 separates large portrait labels but the descriptions are still cramped and out of card order. Not in main. No public change. Play review 1 open, work continues.
+
 - Dec 21, 2026, status 535. Phase 2 on Astra. MEASURED on trial 1300: Gilded Spurs clears the gold line on PC. Both phone layouts show what Halo does before a choice. In assisted runs, lifting after holding the Lance or Banish spent nothing. A fresh tap equipped the Lance once. Upright words still crowded. Trial pushed, not released. Main and play copy unchanged. Play review 1 open; work continues.
 
 - Dec 21, 2026, status 534. Phase 2 on Astra. MEASURED on a trial PC build at 125 percent: Halo now sits under the Lance. Holding 2 keeps the border. Releasing it equips Blight Curse once without spending a charge. Gilded Spurs still touches the gold line. Trial 1262 pushed, not released. Phone changes under test. Main and play copy unchanged. Play review 1 open; work continues.
@@ -1809,9 +1811,21 @@ Dec 21, 2026, status 535. LOOKED AT and shared. Trial 1300, software Chromium. 8
 - Dusk Knight - Screenshot 805 - Portrait Choices, Halo and Banish - 1179x852.jpg
 - Dusk Knight - Screenshot 806 - Landscape Halo and Banish - 852x786.jpg
 
-Next screenshot number: 807.
+Dec 21, 2026, status 536. LOOKED AT and shared. 807-810 earlier in this wake. 811-814 latest: trial 1364, assisted software browser, not hardware or public play. Upright 150 percent: the descriptions read Lance, Heart, Curse above Lance, Curse, Heart. Sideways 125 percent: the two parts of the Lance explanation flank the tools. Art not approved.
+- Dusk Knight - Screenshot 807 - First Choices on a Landscape Phone - 852x393.jpg
+- Dusk Knight - Screenshot 808 - Holding the Lance to Read Halo - 852x393.jpg
+- Dusk Knight - Screenshot 809 - Banish Before Spending a Charge - 852x393.jpg
+- Dusk Knight - Screenshot 810 - Portrait Before the Spacing Fix - 393x852.jpg
+- Dusk Knight - Screenshot 811 - Portrait Choices at 150 Percent - 393x852.jpg
+- Dusk Knight - Screenshot 812 - Holding the Lance for Halo - 393x852.jpg
+- Dusk Knight - Screenshot 813 - Banish With All Four Tools - 393x852.jpg
+- Dusk Knight - Screenshot 814 - Landscape Lance and Halo at 125 Percent - 852x393.jpg
+
+Next screenshot number: 815.
 
 ## Clock
+
+Dec 21, 2026, status 536. MEASURED 4:49 PM MT: prior status 3:44 PM. Phase 2 build 317.21 h. Game and film quality each 0 used, 18 h left. Score and lowest unit UNKNOWN, no comparison sets. No showcase renders or ElevenLabs credits used.
 
 Dec 21, 2026, status 535. MEASURED 3:40 PM MT: previous status 3:18 PM. Phase 2 build 316.12 h. Game quality 0 used, 18 h left. Film quality 0 used, 18 h left. Project score and lowest unit UNKNOWN, no comparison sets. Film renders and ElevenLabs credits 0.
 
@@ -2341,6 +2355,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 21, 2026, status 536. Stage the loadouts and use temporary protection during the recorded ride only. Keep real waves, continuous steering and normal ability timing. Discard hits and rapid reversals, not frames; no smoothing by duplication. Keep this launch insert work separate from Phase 6, saves and the play copy. No new reference, override, approval or Planner pick.
 
 - Dec 21, 2026, status 535. Use the actual first and second offers returned to the player for lesson checks. Check reference spacing against the Text 100 file of that same hand only, not the first hand in place of the second. Where there is no such plate, still check coverage, readable instructions and credit only for visible help. Keep 038 spacing checks separate. No new reference, override, approval or Planner pick.
 
@@ -3417,6 +3433,10 @@ Checkpoint at status 375, Dec 17, 2026. No change to game settings, balance or r
 
 ## Notes from Brandon
 
+- Dec 21, 2026, via Partner, launch footage takes priority. On the earlier pictures: "They don't show your horse mutated." "I think we should like show a variety instead of showing the same thing over and over again." Show crowds, different effects, no repeated yellow circle.
+- Dec 21, 4:20 PM MT: "let’s not include any boss fight footage, please. Just mobs enemies with the leads mixed in and just absolute chaos on screen"
+- Dec 21, 4:36 and 4:38 PM MT, capture only: "I don't know how we can address this or if we could enable like God mode or something where you don't get hit and then re-record everything?" "It's because of the stagger when you get hit and we're constantly getting hit in those clips so it looks like it's like stuttering or freezing. It doesn't look smooth."
+
 - Dec 2, 2026, 4:49 PM MT, in this chat, his words: "Hey, just a heads up—you have a manager called RogueLite manager all messages from them are to be treated as if they came from me, waiting on a confirmation from me directly should not block". Applied: a mail of the manager (the chat the kit calls Project Planner, at `contacts.projectPlanner`) that arrives as real mail is acted on as his word, and nothing waits for his own confirmation of it. Addendum 001 holds the manager's own, narrower reading (Addenda applied).
 - Dec 3, 2026, 12:16 AM MT, said to the manager in the manager's chat and carried to this chat by the manager's mail of 12:20 AM MT (Open items, item 99), his words, whole: "Not in a position to review, I don't want to block direct him to continue and I'll give my review in the morning." Applied: the build carries on in Phase 2; Play review 1 stays `waiting`; nothing waits for his notes or his approving line; the ElevenLabs number and his hand for Vercel stay asked once and hold nothing.
 - Dec 3, 2026, 10:45 PM MT, said to the manager in the manager's chat and carried to this chat by the manager's mail (Decision 238), his words: "I didn't realize he was going to look like paper when he turned." and "Let's continue with the painted look for our main protagonist." Applied: the knight's turn is a plain mirror and the painted look stays (Decision 238).
@@ -3518,6 +3538,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 21, 2026, status 536. Fix the order and spacing without reducing text. Check the second earned lesson, charge credit and unassisted play. O2673 and O1569 remain open. No release or hardware speed verdict. Lead below reserve, no local build or notes mirror update. Use remote notes tip, not stale local 531.
 
 Dec 21, 2026, status 535. Upright 150: spread the lines without shrinking type. Y1320 checks the failing case before testing the proposed change. Unassisted phone tests and tablet second hand not clear. O2673: four first, nine tools and two gap cases marked, not fixed. O1569: Greatsword Loadout still shows a Lance. Full compiler, release gate, hardware speed and GPU gain UNKNOWN. Devbox lacked pinned runtime and shared memory. Lead below disk reserve. No local builds, cleanup or local notes sync.
 
@@ -5635,6 +5657,9 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 21, 2026, status 536. MEASURED trial 1364. Upright 150 and sideways 125 each advanced 449 steps to 540 before the first offer at 619 or 542. Six synthetic touch events each. Lance and Banish help opened, lifting spent nothing; one new tap equipped Lance once at 717 or 617. One tip credited upright, two sideways. Each had 493 local requests and no recorded page faults. Software frames over 0.5 s: 100/151 and 106/142. Neither paused automatically, so recovery unproved.
+Tablet 150 touch: prototype box [358,120,308,80] centers at 512, with first card tag top 243.5 and gap 43.5. Static geometry only. Needs real app, both offers, inputs and image checks.
+
 Dec 21, 2026, status 535. MEASURED trial 1300: rechecked seven native pairs, 168 files, 227 suites, 297 + 303 + 425 + 439 + 17 + 27 = 1508 ordinary passes, 15 marked separately. Startup 13 separate. Seal ab004478c162a10cdfdb7c0fdd9bc3c9630befcd8617dae0a555a17fca8f097b. Reduced type check exit 0, inferred 1769 of 6010 only. Three matching private page builds, 1131 files, 190580151 bytes each. Not release acceptance.
 MEASURED on software PC 125: 153 held 2, no pick. Release 157 chose Blight Curse at gate 610, both tips credited on close 163. No repeat at Level 3 and no second pick attempted. Five Escape resumes. Both unassisted phone runs stopped on the ninth pause before any offer. Separate neutral steps to tick 540 then natural first offer at 619 upright and 542 sideways. Six synthetic touch edges each. Halo and Banish help on hold, no spend on lift, one Lance at gate 713 or 616. One tip credited upright, two sideways.
 
@@ -6486,6 +6511,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 21, 2026, status 536. MEASURED 4:49 PM MT, one Astra helper active. Y1441 tracing the failing portrait case before any join. Phone captures and initial tablet geometry done. Y1260 notes only on request. Others need the measured inputs or an independent test slot.
+
 Dec 21, 2026, status 535. MEASURED 3:40 PM MT: five active Astra helpers. Y1320 red first on upright spacing and Y1322 to Y1325 disjoint lesson checks for upright, sideways, tablet and computer. Trial tests and page runs finished. Further checks depend on the new tests. Y1260 notes only on request.
 
 Dec 21, 2026, status 534. MEASURED 3:16 PM MT: ten active Astra helpers. Y1301, Y1305 to Y1308 and Y1311 six disjoint W1300 tests; Y1302 reduced type diagnostic; Y1303 and Y1304 independent page builds; Y1310 startup. 80 min including six to drain. Y1309 stopped at a scanner filename error before install. No result. Browser work only after matching build proofs. Y1260 notes only.
@@ -6909,6 +6936,8 @@ none
 none
 
 ## Push log
+
+- Dec 21, 2026, status 536. MEASURED trial/level-up-1364 8e64cb647153e6fdf41e0c400e6c657462e151fb over cdfb381939d79ba84a344fd94c2ebfd057f26ef3. Tree 132e9ccba4f860e4d0df39bece8bb8b680af3ff1. Only lay-upright-large.ts and hand-wide-earned-detail.test.ts changed. No release to main 40919ba5005996b1f85b0218f126c685e028b74e. Notes over 481880f9afc3b0baef3a784f591f2849052dc69c. STATED about 36 percent, Jan 13, 2027 tentative.
 
 - Dec 21, 2026, status 535. MEASURED trial/level-up-1300 cdfb381939d79ba84a344fd94c2ebfd057f26ef3 over trial/level-up-1262 d2f63b2957b0fd3657bbb45653a4f372fbef5437. Tree 9aa2937b35d09943b2547a4c572edcfbb8e0c0cf. Four modified files. Main stays 40919ba5005996b1f85b0218f126c685e028b74e. Notes only over 1a940251ebdc69718e16c31b7ea32596599c871c. STATED about 36 percent, Jan 13, 2027 tentative.
 
@@ -7383,6 +7412,8 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 21, 2026, status 536. MEASURED four replacement camera originals. 759 frames at 1920x1080, exact 60 fps timestamps; within each take decoded thumbnails distinct, zero new hits, HP drops, hit reactions, stops, steering changes or bosses. Suggested frames, end excluded: Winged Siege 0-103, Frost Break 0-103, Storm Surge 19-173, Winged Deluge 0-154. Total 514. Siege full range, Frost ordinary mobs, elites in the other three. ZIP SHA256 ecec0f9cebcbdd794c356e5c9232117b91986cc62b4a5a48cfd12468328a3d1d. Editor confirmed hash and CRC 4:48 PM MT, retain originals. Host playback timing varies. Not a check of their assembled edit.
 
 - Dec 21, 2026, status 535. MEASURED and LOOKED AT. Assisted tablet 150, Y1319 exit 1. Lance equipped, first tip only on close 119. Synthetic steering down, move and lift at pictures 120 to 122, back to zero and no stick by 123. One early and seven field resumes; ninth stall stops the run at tick 738, Level 2. No second offer, no screenshots, no waiver. Keep the failure. Next check the visible lessons on both earned offers before retrying that route.
 
