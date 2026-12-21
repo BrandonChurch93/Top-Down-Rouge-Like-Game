@@ -1704,7 +1704,16 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 752 - Before Two Pen Taps - 852x393.jpg. 100505 B SHA256 11fb37109c419507928ad7f6db96a67e9073a80e761ef99cb5b3aa080d638ea1.
 - Dusk Knight - Screenshot 753 - After Two Pen Taps - 852x393.jpg. 100537 B SHA256 42d840b85dd4d6d44d2cafd11565de0ae7574928a7d4e72b6c1e12f09d3bf208.
 
-Next screenshot number: 754.
+- Dusk Knight - Screenshot 754 - Tablet Choices and Tools at 150 Percent - 896x672.jpg. 120612 B SHA256 be1ec2c656ce67c3f2374cf4f0509946d0336a4ffa4f748684da6c0312b0f42d.
+- Dusk Knight - Screenshot 755 - Holding Blight Curse on Tablet - 896x672.jpg. 125458 B SHA256 999fc2c01e019d9bf2fecfc4a4e61aa6cfd8db1d493b9209f005a9faf3ff2f2e.
+Dec 21, 2026, status 523 continued. LOOKED AT and shared. Both tablet pictures are reduced copies of a private software run at Text 150, before the next fix. Not a public update or an approved look.
+- 754: the three choices and four round tools, with the Lance and Halo on the right. The last card touches Reroll and Hold by their tap areas. MEASURED: 0 instead of at least 16 native pixels in each of nine stable comparisons. That is not a claim about the painted edges.
+- 755: holding Blight Curse shows Stage 1 of 3, Blight Veins, and what it does. Foes that touch your mount get Rot. All three choices stay. Each row and the open panel say New twice. The browser run did not confirm closure in 30 seconds. Software stalls: 98 of 120. Not proof of a hang.
+MEASURED: the computer at Text 125 kept the held 2 key through a move to Reroll. Exactly one Blight Curse pick at 913. On release the first canvas and next observed frame both had six New labels, two per card. Both browser checks failed.
+MEASURED: the two new tablet checks failed with the gap and count above. The private correction passed all eight tablet cases, including a slide off, fresh open and single pick. Reading the computer pips left to right instead of in drawing order left one computer case failing. These are focused tests, not new screenshots or a release.
+MEASURED: four W922 reports match 164 files, 223 suites, 1449 ordinary passes and 15 expected failures for O2673 (4, 9, 2). NOT a clean run. STATED by operators: 26 nonzero child exits per group, and startup check stopped during shutdown. Cause UNKNOWN. Evidence d03d6e72cc8b121fae75dcd5c4565ed47d96401e09c805c9aef44b1ada0b0854.
+
+Next screenshot number: 756.
 
 ## Clock
 
