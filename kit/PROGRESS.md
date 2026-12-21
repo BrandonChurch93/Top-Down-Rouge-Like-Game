@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 21, 2026, status 523. Phase 2 on Astra. MEASURED: the sideways phone correction is on trial/level-up-875. Two simulated pen taps left all three Level Up choices intact. A number key then chose the Lance once. A separate computer and tablet revision passed 47 focused checks. Neither is in the play copy. STATED about 36 percent; Jan 13, 2027 tentative. No decision needed.
+
 - Dec 21, 2026, status 522. Phase 2 on Astra. MEASURED in the private 875 build: pressing 1 after touch keeps the three Level Up cards in one row, one New badge on each, and keeps the experience bar and equipment in view. The Lance is awarded once. Both browser checks stopped on cache metadata after play. No public change. STATED about 36 percent; Jan 13, 2027 tentative. No decision needed.
 
 - Dec 21, 2026, status 521. Phase 2 on Astra. MEASURED: in the Level Up trial the lit border follows the card being read. Banish help leaves all three unlit. Pressing 1 exposed another fault: a return to stacked cards with two New labels per choice. Play copy unchanged. STATED about 36 percent, Jan 13, 2027 tentative. No decision needed.
@@ -1699,9 +1701,14 @@ Dec 19, 2026, status 442. Two new comparisons from retained private Chrome phone
 - Dusk Knight - Screenshot 750 - First Frame After Pressing 1 - 852x393.jpg. 153872 B SHA256 ea6c902e53de22c9f979d15294ebb8bcac949834ab92e93b87ac369adae79a29.
 - Dusk Knight - Screenshot 751 - Lance Choice in Motion - 852x393.jpg. 124077 B SHA256 b2e6a470aa75fb56a5a1a9dba513aa26fdaf25f81abf99539f91db156e4a17fe.
 
-Next screenshot number: 752.
+- Dusk Knight - Screenshot 752 - Before Two Pen Taps - 852x393.jpg. 100505 B SHA256 11fb37109c419507928ad7f6db96a67e9073a80e761ef99cb5b3aa080d638ea1.
+- Dusk Knight - Screenshot 753 - After Two Pen Taps - 852x393.jpg. 100537 B SHA256 42d840b85dd4d6d44d2cafd11565de0ae7574928a7d4e72b6c1e12f09d3bf208.
+
+Next screenshot number: 754.
 
 ## Clock
+
+Dec 21, 2026, status 523. MEASURED: prior status 5:45:57 AM MT. Phase 2 build time 307.33 h at 6:34 AM MT. Game quality 0 h used and 18 left, film 0 and 18. Score and lowest unit UNKNOWN. No film renders or ElevenLabs calls.
 
 Dec 21, 2026, status 522. MEASURED: previous status 4:28:21 AM MT. Phase 2 build 306.33 h at 5:34 AM MT. Game quality 0 h used, 18 left; film 0 and 18. Score and lowest unit UNKNOWN. No film renders or ElevenLabs calls.
 
@@ -2205,6 +2212,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 21, 2026, status 523. On tablet keep the short instruction on one line for ordinary input. Allow two lines only when the game can keep that layout through the press. Keep the four round tools and the title balanced. A held number key belongs to the card actually shown when pressed, not a later reading. No new reference, override or open Planner pick.
 
 - Dec 21, 2026, status 522. Keep the fitted row when switching from touch to a number key on the first sideways hand at Text 100. An ignored pen tap must not change the next key. Keep the ordinary route for other states. Preserve the outer margins and the space for mount effects. No new reference, override or open Planner pick.
 
@@ -3356,6 +3365,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 21, 2026, status 523. Keep the interrupted independent run on record. Software drawing was slow. Physical device speed and GPU benefit here UNKNOWN. Do not count core input tests as browser evidence. Check the held 2 key through tool help at computer Text 125 and the long press, slide off and fresh tap at tablet Text 150. Broader checks, O2673 lesson spacing, O1569 Lance shown on Greatsword Loadout and the release checks remain open.
 
 Dec 21, 2026, status 522. Do not count the assisted software runs as clean release or real phone proof. Keep both refusals. Check cache behavior separately from process shutdown on a fresh test. Prove lesson spacing for keyboard on computer at 125 and iPad at 150 without moving Pause off the gold and kills line. O2673 lesson spacing, O1569 Lance in place of Greatsword at Loadout, release checks and hardware timing open. GPU benefit here UNKNOWN.
 The earlier first-hand test included a bad Pause expectation. The corrected check respects that row. The first lesson still has only 21.5 vs 60.5 layout units on computer and 18 vs 43.5 on iPad. Keep both original failures and the marked cases. No softened requirement.
@@ -5447,6 +5458,12 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 21, 2026, status 523. MEASURED: verified the sole child of trial 830 with 196 paths, native receipts, plan and compiler. In the 852 by 393 browser test a touch started each ride. Simulated 1 alone, or after two simulated pen taps before or after redraw, each gave exactly one Lance at tick 580, 575 or 587. First choice frames kept three New labels. XP and all 12 equipment positions stayed visible. No charge spent. Assisted timing: 168 of 241 software frames over half a second.
+MEASURED: independent run recorded one pick at 575, returned to the field on picture 104 and reached Pause on 106. It failed for interruption. It did not test the two pen routes. Trial and diagnostic seal 08772c4bec919f18aaa656717a1bb12b175a0988b5baf9334c8ceaa94cd6c49d.
+MEASURED: base computer Text 125 had 21.5 instead of at least 60.5 layout units between the first lesson and the nearest visible tag. Four tablet card and tool pairs touched instead of leaving 8 points. Private combined attempt: 43 passed, one failed when a pointer change wrapped the ordinary tablet lesson. Compiler preflight stopped at 2293 MiB available. No compiler verdict then.
+MEASURED: after narrowing wrapping and adding three held-key cases, 9 files and 47 focused passes including pointer change and stale input. No marked failures in these files. Plan check passed. STATED by operator: TypeScript --noEmit --singleThreaded exited 0, log hash supplied rather than the full log. Joined seal 9f813f12879af7885d1ee1143c377667fc92186fe98ecc89f19fdd2ff3915279.
+STATED by two independent operators: identical bundles, 1131 files and 190508094 B. Private checks initially stopped on a shared file name and on comparing HTML before and after the boot list was added. Both report the remaining static checks completed on unchanged output. Not a release build or device test.
+
 Dec 21, 2026, status 522. MEASURED: the regression after two pen taps before repaint reported 220 layout differences across four states, including missing gear and six New strings. The correction passed all 3 focused tests. Separately, 13 startup checks and 161 files with 220 suites, 1439 ordinary passes plus 15 known O2673 expected failures (4/9/2). No new marks. Native seal 2f5fafb10a85fde046095a41d3de08ecb58fe78a412504b87701bcd27c2c7232.
 MEASURED: plan values and TypeScript --noEmit --singleThreaded passed. Two software browsers, 852 by 393 at Text 100. Each used a touch on RIDE, assisted field time to a first hand, simulated 1 directly, after two pen taps before repaint, then after a repaint in separate rides. One replay pick each at 580/576/587 and 574/575/594. No charge spent. First card lesson recorded only after close.
 A and B paired 6/0/0 and 0/0/6 automatic pauses to Resume before the deal. 170 of 244 and 201 of 272 software frames over half a second. Only B supplied post-key canvas pictures. The first choice frame in each of the six traces had three New strings and all choice frames kept the bar and 12 slots. Diagnostic seal d90f27ed8bf58c5808c6d842cee0cf0295fc56a8f71cd3cabf49daae91fc7f83.
@@ -6251,6 +6268,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 21, 2026, status 523. MEASURED 6:34 AM MT: nine active Astra helpers. Y923 to Y926 cover four test groups, Y927 startup, Y928 and Y929 build the browser copies and Y930 and Y931 prepare their input tests. Below ten because the two layout fixes have returned and further tests need the combined results. Y910 and Y911 returned trial evidence. Y912 to Y915 isolated spacing. Y916 recorded 875. Y917 ready for notes. Y918 to Y921 covered layout, focused tests and compiler. No model or effort change.
+
 Dec 21, 2026, status 522. MEASURED 5:35 AM MT: two active Astra helpers checking the computer and iPad first choice. Under ten as the compiler and browser work had returned and both next edits need the specific failing tests. Notes helper ready. No model or effort change.
 
 Dec 21, 2026, status 521. MEASURED 4:15 AM MT four active Astra helpers: trial assembly, key regression design, input trace and layout trace. Under ten because the remaining work depends on those results and storage permits small reports only. No model or effort change. Earlier picture guard flagged an unexpected settings cache; retained diagnostic only, no browser rerun.
@@ -6648,6 +6667,8 @@ none
 none
 
 ## Push log
+
+- Dec 21, 2026, status 523. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e, trial/level-up-875 5793922d7e29d2467a681faa866e73b7a79606b4 over 5d7f226e961ba01d11a4fc15ac48f65f7a1688a1, prior notes 06e4865ae7892becae83ed8fbf298f6c1fa34577. The trial changed four sources and added a test. The next 8 modified and 4 new files are private. No public update. Play copy still Dec 20 1:43 AM main hosted at 2:18 AM MT.
 
 - Dec 21, 2026, status 522. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e, trial/level-up-830 5d7f226e961ba01d11a4fc15ac48f65f7a1688a1, prior notes 4de27731ef8cbaf755b258d18bab7586bf7ea081. Private candidate 875 differs from 830 in four source files and one test. No change to aim, combat rules or saves. Not on main. Play copy remains Dec 20 1:43 AM main hosted at 2:18 AM MT.
 
@@ -7096,6 +7117,10 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 21, 2026, status 523. LOOKED AT and shared 752 and 753, private phone landscape at Text 100, reduced to 852 by 393. These show a held moment at tick 542, not a physical pen or an animation timing test.
+- 752 before the simulated taps, picture 86: Knights Lance, Blight Curse and Trolls Heart with one New label each. The XP strip and equipment are present.
+- 753 after the two taps and redraw, picture 100: the same three offers and the same prompt. No selected card, no open detail and no tool spent in the trace. The number key came later.
 
 - Dec 21, 2026, status 522. LOOKED AT and shared 748 to 751. Private landscape Level Up stills, reduced to 852 by 393. Not a continuous recording and not the published copy.
 - 748 and 749: two pre-key views, each with a prompt to choose a weapon or relic and three cards. The earlier run supplying 749 stalled before its next deal. Neither is proof of a key press.
