@@ -150,7 +150,10 @@ export function handSconce(gallery = false) {
     const input = command(), { focus, lifts, page } = input;
     const pad = gallery && pct === 150 && input.lastDevice === 'pad';
     const device = pad ? 'controller' : 'keys';
-    const cold = gallery && pct === 150 && (page === null
+    // Portal can price its whole keyboard hand before the first focus report.
+    // Borrow only an enabled card ring, never a pending key or a reading.
+    const opening = gallery && pct === 125 && !ui.handFocus && input.lastDevice === 'keys';
+    const cold = gallery && (pct === 150 || opening) && (page === null
       || (input.priorScreen !== undefined && input.priorScreen !== HAND_STANDARD.id));
     if (!state || (!page && !cold) || screen.id !== HAND_STANDARD.id || screen.moment !== HAND_STANDARD.moment
       || layout.family !== 'computer' || (pct !== 150 && !(gallery && pct === 125)) || !options.overScene
@@ -171,7 +174,9 @@ export function handSconce(gallery = false) {
     const measurement = cold ? compose(carried, layout, options).controls : undefined;
     const reading = measurement ?? input.controls;
     const ring = focus.peek(screen, reading);
-    if (!ring || (cold ? !singleCard(reading, ring)
+    if (opening && (input.codes?.size !== 0 || lifts.sources().size !== 0
+      || (!cold && input.priorScreen !== screen.id))) return rail.clear();
+    if (!ring || (cold || opening ? !singleCard(reading, ring)
       : !reading.some(c => c.id === ring && c.enabled && !c.unseen))) return rail.clear();
     // An ordinary hand can lend its enabled ring, never a press or a receipt.
     if (pad && (reading.filter(c => c.id === ring).length !== 1
@@ -193,7 +198,7 @@ export function handSconce(gallery = false) {
     const demand = ui.handFocus;
     if (gallery && (!input.codes || ui.lesson?.device !== device || ui.handDetail
       || (demand ? !input.controls.some(c => c.id === ring && ('card' in demand
-        ? ring === 'card:' + demand.card : c.name === demand.tool)) : pct !== 150))) return rail.clear();
+        ? ring === 'card:' + demand.card : c.name === demand.tool)) : pct !== 150 && !opening))) return rail.clear();
     const offer = rail.offer(request, { page, frame: input.frame, lifts, pending }, options,
       pct !== 125 ? undefined : down => {
         return handPorch({
@@ -209,8 +214,8 @@ export function handSconce(gallery = false) {
     return { laid, key, seal(picture: Composed) {
       if (sealed || !request.current(request)) return rail.clear();
       sealed = true;
-      if ((cold || pad) && (focus.peek(screen, picture.controls) !== ring
-        || (cold ? !singleCard(picture.controls, ring)
+      if ((cold || opening || pad) && (focus.peek(screen, picture.controls) !== ring
+        || (cold || opening ? !singleCard(picture.controls, ring)
           : picture.controls.filter(c => c.id === ring && c.enabled && !c.unseen).length !== 1)))
         return rail.clear();
       const lines = platesOf(laid.elements).flatMap(p => p.lines);

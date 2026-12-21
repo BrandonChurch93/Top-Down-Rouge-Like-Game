@@ -302,3 +302,98 @@ it('PC125: a real reroll replaces the opening and a stale Digit2 release cannot 
   expect(picks(c)).toEqual([]);
   expect(c.replay()!.inputs.filter(i => i.type === 'reroll')).toHaveLength(1);
 });
+
+import { layoutFile } from './helpers';
+import { HAND_MOMENTS, platesOf } from '../../src/ui/binders/teach_captions';
+import { blockRect } from '../../src/ui/window-rule';
+import { RIDES_LOOP_MS } from '../ui/fit/patience';
+
+// SCREENS-run 899,907: both lessons stay on the returned picture until close, not on a departing card.
+it('PC125: Digit2 and Enter keep both authored lessons visible and still on every first Choice frame until close', () => {
+  const keys = [FIRST_CARD, CARD_TOOLS];
+  const native = platesOf(layoutFile('teach_captions', HAND_MOMENTS.first, 'computer', 1.25).elements);
+  expect(native.map(p => p.lines.map(l => l.text_key))).toEqual(keys.map(k => [k]));
+  const inside = (a: Rect, b: Rect) => a.x >= b.x && a.y >= b.y
+    && a.x + a.width <= b.x + b.width && a.y + a.height <= b.y + b.height;
+  const meets = (a: Rect, b: Rect) => a.x < b.x + b.width && b.x < a.x + a.width
+    && a.y < b.y + b.height && b.y < a.y + a.height;
+  const faults: string[] = [];
+  for (const [key, chosen] of [[code, 1], ['Enter', 0]] as const) {
+    const t = earned(), { c, lifts, rail } = t;
+    expect(deal(c)).toMatchObject({ handNo: 1, op: 1 });
+    const id = 'card:' + chosen, card = deal(c).cards[chosen]!, charges = structuredClone(c.state()!.charges);
+    const seen = () => (c.ui().lessonsSeen ?? []).filter(k => k === FIRST_CARD || k === CARD_TOOLS);
+    const baseline = new Map<string, string>();
+    function check(page: Composed, stage: string) {
+      expect([c.handSubmittedPair(), seen(), picks(c), c.state()!.charges]).toEqual([true, [], [], charges]);
+      const at = key + ' ' + card.item + ' ' + stage;
+      const plates = page.items.filter(i => i.kind === 'rect' && i.alpha > 0 && i.piece?.part === 'plate.lesson');
+      const cards = parts(page.items, 'card.frame.default', 'card.frame.gold');
+      if (plates.length !== 2) faults.push(at + ' plates=' + plates.length);
+      for (const [i, k] of keys.entries()) {
+        const [x, y, width, height] = native[i]!.plate.box!;
+        const want = blockRect(c.layout(), { x: x!, y: y!, width: width!, height: height! });
+        const near = plates.filter(p => Math.max(...(['x', 'y', 'width', 'height'] as const)
+          .map(n => Math.abs(p.rect[n] - want[n]))) < 0.5 * c.layout().pxPerUnit);
+        const hits = ink(page.items).filter(l => clean(l.text) === clean(words(k)));
+        const tag = at + ' ' + k;
+        if (near.length !== 1 || hits.length !== 1) {
+          faults.push(tag + ' native plates=' + near.length + ' words=' + hits.length);
+          continue;
+        }
+        const p = near[0]!, l = hits[0]!, box = p.rect;
+        const geometry = JSON.stringify([box, p.alpha, l.rect, l.alpha, l.color, l.sizePx]);
+        if (stage === 'focus') baseline.set(k, geometry);
+        if (geometry !== baseline.get(k)) faults.push(tag + ' moved or faded: ' + geometry);
+        if (!inside(box, c.layout().safe) || !inside(l.rect, box) || (l.fit ?? 1) !== 1
+          || l.rect.width <= 0 || l.rect.height <= 0 || (l.clip && !inside(l.rect, l.clip))
+          || (p.clip && !inside(box, p.clip)) || cards.some(a => meets(a.rect, box))
+          || page.items.slice(page.items.indexOf(l) + 1).some(a => a.alpha > 0 && meets(a.rect, l.rect)))
+          faults.push(tag + ' clipped, covered or crossing a card');
+      }
+    }
+    const first = t.show();
+    check(first.page, 'focus');
+    if (key === code) t.down();
+    else {
+      expect(keyIntent(key, 'hand', false, c.bindings())?.kind).toBe('confirm');
+      expect(c.ui().handFocus).toEqual({ card: chosen });
+      expect(c.pressed()).toBe(true);
+      expect(rail.land(key, id, first.page, first.frame)).toBe(id);
+      lifts.press(key, id, t.opening());
+    }
+    const held = t.show(), token = t.opening();
+    check(held.page, 'held');
+    const target = held.page.controls.find(k => k.id === id && k.enabled && !k.unseen)!;
+    expect(target.name).toBe('card ' + card.item);
+    expect(lifts.lift(key, token)).toBe(id);
+    rail.clear();
+    expect(c.pressed()).toBe(true);
+    c.handFocus(target);
+    expect(c.act(target.id)).toBe('input');
+    c.step();
+    const steps = c.ui().handMoment!.steps!;
+    expect(steps).toBeGreaterThan(0);
+    expect(steps).toBeLessThanOrEqual(handLimit());
+    for (let step = 0; step < steps; step++) {
+      expect(c.ui().handMoment).toMatchObject({ name: 'choice', step, steps, by: 'pick', chosen });
+      const { f, laid, plan } = t.picture();
+      expect(plan ?? null).toBeNull();
+      const seal = c.prepareHand(f.room.file, laid);
+      const page = compose(laid, f.layout, f.options), frame = seal?.(page);
+      expect(frame?.current(f.room.file, page) ?? false).toBe(false);
+      expect(platesOf(laid.elements).some(p => p.lines.some(l => l.depth !== undefined))).toBe(false);
+      const returned: Composed[] = [];
+      const render = (p: Composed) => { returned.push(p); return p; };
+      if (frame) frame.submit(page, { visible: () => true, render });
+      else render(page);
+      expect(returned).toHaveLength(1);
+      expect(returned[0]).toBe(page);
+      check(returned[0]!, 'choice ' + step + '/' + steps);
+      c.step();
+    }
+    expect(c.state()!.run.overlay?.kind).not.toBe('hand');
+    expect([seen(), picks(c), c.state()!.charges]).toEqual([keys, [chosen], charges]);
+  }
+  expect(faults).toEqual([]);
+}, RIDES_LOOP_MS);

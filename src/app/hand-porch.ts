@@ -4,7 +4,7 @@ import { views } from '../data/views';
 import { bound } from '../ui/bound';
 import { handPortal } from '../ui/binders/g2/hand-portal';
 import { handCards, handParts } from '../ui/binders/hand-parts';
-import { FIRST_CARD, platesOf } from '../ui/binders/teach_captions';
+import { CARD_TOOLS, FIRST_CARD, platesOf } from '../ui/binders/teach_captions';
 import { loadedLayout, type LayoutFile } from '../ui/layouts';
 import { LiveLesson } from '../ui/run-moments';
 import { capCode, ownKeys } from './inputs/keyboard';
@@ -15,14 +15,15 @@ type Landing = Pick<Request, 'held' | 'down'>;
 
 export function handPorch(input: Reading, landing?: Landing): LayoutFile | null {
   const { ui, core, room, screen, layout } = input;
-  if (input.contact || ui.handDetail || ui.lesson?.device !== 'keys' || !ui.handFocus
+  if (input.contact || ui.handDetail || ui.lesson?.device !== 'keys'
       || core.review !== null || !screen.moment || layout.family !== 'computer') return null;
   const pct = core.store.textSizePct();
   const held = pct === 125 && room.file === loadedLayout(screen.id, screen.moment, layout.family, pct);
   if (!held || landing?.held === false) return null;
   // A detached reading can show card detail. Tool help without a ring
   // keeps the ordinary host. Never infer a key press from a focus.
-  if (!landing && !('card' in ui.handFocus)) return null;
+  if (!ui.handFocus && landing?.down !== null) return null;
+  if (!landing && (!ui.handFocus || !('card' in ui.handFocus))) return null;
   return handPortal({ ...input, ownKeys, capCode, held, down: landing?.down ?? null }, loadedLayout);
 }
 
@@ -73,6 +74,21 @@ export function releasePorch(core: Owner, source: LayoutFile, shape: LayoutFile,
     const { plate, lines } = structuredClone(first);
     delete lines[0]!.depth;
     caption.push(plate);
+  } else if (source.shape === 'computer' && source.text_scale === 1.25 && shape.text_scale === source.text_scale
+      && core.store.textSizePct() === 125 && lesson?.device === 'keys' && hand.handNo === 1 && hand.op === 1) {
+    // Screen 15:907. Only Portal's sealed pair immediately before the
+    // shared band and detail. Carry their paint, never the old proof.
+    const pair = platesOf(shape.elements), keys = [FIRST_CARD, CARD_TOOLS];
+    if (pair.length === keys.length && shape.elements.at(-2)?.name === 'choice captions'
+        && shape.elements.at(-1)?.name === 'detail strip' && pair.every(({ plate, lines }, i) =>
+          plate === shape.elements.at(i - 4) && !plate.hidden && plate.role === 'read'
+          && lines.length === 1 && !lines[0].hidden && lines[0].text_key === keys[i]
+          && lines[0].depth === 'carried hand lesson/' + i + '/' + keys[i])) {
+      for (const { plate, lines } of structuredClone(pair)) {
+        delete lines[0]!.depth;
+        caption.push(plate);
+      }
+    }
   }
   let before: readonly (typeof cards)[number][] | null = null, last = -1;
   departures.set(core, input => {
@@ -119,7 +135,7 @@ export function releasePorch(core: Owner, source: LayoutFile, shape: LayoutFile,
     // Falling cards pass in front of the caption band, never under its fill.
     moved.splice(body.length - 1, 1);
     moved.splice(rows[0]!, 0, band);
-    return { ...carried, elements: [...carried.elements.slice(0, cut), ...moved] };
+    return { ...carried, elements: [...carried.elements.slice(0, cut), ...moved, ...structuredClone(caption)] };
   });
 }
 

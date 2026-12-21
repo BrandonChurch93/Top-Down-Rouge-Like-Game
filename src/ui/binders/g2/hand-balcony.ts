@@ -576,7 +576,8 @@ export function balconyRail(finish?: (f: Frame, file: LayoutFile) => LayoutFile 
     portal?: (down: Down | null) => LayoutFile | null) {
     const { lifts, pending, page, frame } = input;
     const held = active;
-    if (!page && (!finish || portal || held || frame || f.pressed || pending.length)) return clear();
+    if (!page && (!finish || held || frame || f.pressed || pending.length
+      || (portal && (f.ui.handFocus || !f.ring?.startsWith('card:'))))) return clear();
     if (portal && (!finish || f.source?.text_scale !== textScales()[1] || !f.clear
       || f.owner !== 'keys' || !f.current(f))) return clear();
     if (held ? !f.pressed || pending.length !== 1 || pending[0] !== held.code || !lifts.holds(held.code)

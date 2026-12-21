@@ -2026,3 +2026,345 @@ it('PC150: after Blight Curse the earned Longbow tail clears the third rank diam
   expect(unchanged(c)).toBe(before);
   expect(picks()).toEqual([slot]);
 });
+
+import { designBox } from '../../src/ui/window-rule';
+import { RIDES_LOOP_MS } from '../ui/fit/patience';
+
+// Compare the visible return with the separate authored file, never the proposed
+// layout, the list of lessons due, or the set credited on close. No DOM/GPU claim.
+it('PC keyboard: both earned hands keep each instruction in its own native plate before and during Confirm at all three sizes', async () => {
+  for (const size of [100, 125, 150]) {
+    const forms = formsOf();
+    await forms.hold(family, size);
+    expect(forms.state(family, size)).toBe('held');
+    const c = createCore({ window: windowOf('wide'), seed: SEED, handMoment: true, forms: forms.state });
+    c.setTextSize(size);
+    c.setAttached({ keyboard: true, controller: false });
+    c.setRideDevice('keys');
+    c.act('menu.title.ride');
+    const picks = () => c.replay()!.inputs.flatMap(i => i.type === 'pick' ? [i.position] : []);
+    const focus = new Focus(), lifts = new LiftChoice(), rail = handSconce(true);
+    for (const n of [1, 2] as const) {
+      earn(c, n);
+      const old = n === 1 ? [] : size === 150 ? [FIRST_CARD] : lessons;
+      const keys = size === 150 ? [n === 1 ? FIRST_CARD : CARD_TOOLS] : n === 1 ? lessons : [];
+      const file = layoutFile('teach_captions', n === 1 ? HAND_MOMENTS.first : HAND_MOMENTS.second, family, size / 100);
+      const native = platesOf(file.elements);
+      expect(native.flatMap(p => p.lines.map(l => l.text_key))).toEqual(keys);
+      expect([c.layout().family, c.store.textSizePct(), c.ui().lesson?.device, c.ui().handFocus ?? null, seen(c)])
+        .toEqual([family, size, 'keys', null, old]);
+      const card = structuredClone(hand(c)!.cards[0]!), charges = structuredClone(c.state()!.charges);
+      const token = () => handPressKey(c.screen(), c.state()!.run.overlay);
+      const host: { page: Composed | null; frame: HandFrame | null } = { page: null, frame: null };
+      function show(stage: 'cold' | 'focus' | 'held') {
+        const label = 'PC' + size + ' H' + n + ' ' + stage, before = unchanged(c);
+        const screen = c.screen(), state = c.state()!, layout = c.layout(), ui = c.ui(), view = c.view(), flashing = c.flashing();
+        const get = (id: string, m: string) => loadedLayout(id, m, family, size);
+        const sibling = (m: string) => get(screen.id, m);
+        const source = sibling(formMoment(screen.id, screen.moment!, family, size))!;
+        const room = roomUnderBanner(screen.id, source, screen.moment, c.banner(), sibling);
+        expect(room.file).toBe(source);
+        const bare = bound(screen.id, room.file, state, ui, !c.fixed(), room.sibling, view, flashing);
+        const carried = overRide(underBanner(screen.id, c.saveStands(), bare, get)!);
+        const options: ComposeOptions = { overScene: true, words, nameOf, scroll: {}, shut: c.shut,
+          deviceScale: c.window().deviceScale, cut: p => COMMITTED.parts[p] !== undefined,
+          well: (p, r) => wellOf(COMMITTED, p, r), iconWidth: (p, h) => iconWidth(COMMITTED, p, h) };
+        const visible = () => c.state() === state && c.layout() === layout && !c.fixed() && !c.halted() && !c.holding()
+          && !c.asking() && !c.fading() && !c.banner() && !ui.controllerLost && !state.run.pause && !state.run.frozen
+          && c.ui() === ui && !state.run.end && c.screen().id === screen.id && forms.state(family, size) === 'held';
+        expect(visible()).toBe(true);
+        const command = () => ({ ...host, focus, lifts, lastDevice: 'keys' as const, codes: lifts.sources(),
+          controls: host.page?.controls ?? [], priorScreen: host.page ? screen.id : null, clear: visible(), mixed: false });
+        const keyOf = (f: LayoutFile) => JSON.stringify([screen, false, layout, size, options.scroll, c.saveStands(), f.elements]);
+        const plans: ReturnType<typeof rail.propose>[] = [];
+        const laid = size === 100 ? carried : handPortico({ core: c, screen, state, layout, room, carried, ui, view, flashing,
+          options, contact: null }, r => {
+          const plan = rail.propose(r.carried, { ...r, facts: r.ui, command }, keyOf);
+          plans.push(plan);
+          return plan?.laid ?? null;
+        });
+        const plan = plans[0];
+        if (n === 1 && (size === 150 || (size === 125 && stage !== 'cold'))) expect(plan, label).toBeTruthy();
+        const seal = plan?.seal ?? c.prepareHand(room.file, laid);
+        const page = compose(laid, layout, options), frame = seal?.(page) ?? null;
+        host.page = page; host.frame = frame;
+        focus.sees(screen);
+        expect(focus.on(screen, page.controls)).toBe('card:0');
+        expect(!!frame, label).toBe(keys.length > 0);
+        const returned: Composed[] = [];
+        const render = (p: Composed) => { returned.push(p); return p; };
+        if (frame) {
+          expect(frame.current(room.file, page) && visible()).toBe(true);
+          frame.submit(page, { visible, render });
+        } else render(page);
+        expect(returned).toHaveLength(1);
+        expect(returned[0]).toBe(page);
+        expect([unchanged(c), seen(c)]).toEqual([before, old]);
+        const plates = page.items.filter(i => i.kind === 'rect' && i.alpha > 0 && i.piece?.part === 'plate.lesson');
+        expect(plates, label).toHaveLength(keys.length);
+        const scale = layout.pxPerUnit, design = designBox(family);
+        for (const k of lessons) {
+          const hits = lines(page, words(k));
+          expect(hits, label + ' ' + k).toHaveLength(keys.includes(k) ? 1 : 0);
+          if (!hits.length) continue;
+          const t = hits[0]!, matches = plates.filter(p => inside(t.rect, p.rect));
+          expect(matches, label).toHaveLength(1);
+          const b = matches[0]!.rect;
+          expect(inside(b, layout.safe) && (!t.clip || inside(t.rect, t.clip)) && (t.fit ?? 1) === 1).toBe(true);
+          expect(page.items.slice(page.items.indexOf(t) + 1).some(i => i.alpha > 0 && meets(t.rect, i.rect))).toBe(false);
+          const want = native.find(p => p.lines.some(l => l.text_key === k))!.plate.box!;
+          const got = [(b.x - layout.block.x) / scale + design.x, (b.y - layout.block.y) / scale + design.y,
+            b.width / scale, b.height / scale];
+          expect.soft(Math.max(...got.map((v, i) => Math.abs(v - want[i]!))),
+            label + ' ' + k + ' ' + JSON.stringify({ want, got })).toBeLessThan(0.5);
+        }
+        const on = target(page, 'card:0');
+        expect([on.enabled, on.name]).toEqual([true, 'card ' + card.item]);
+        return on;
+      }
+      c.handFocus(show('cold'));
+      const on = show('focus');
+      expect(c.pressed()).toBe(true);
+      expect(keyIntent('Enter', 'hand', false, c.bindings())?.kind).toBe('confirm');
+      if (n === 1 && size !== 100) expect(rail.land('Enter', on.id, host.page, host.frame)).toBe(on.id);
+      lifts.press('Enter', on.id, token());
+      const up = show('held');
+      expect([up.id, up.hit, up.drawn, picks().length]).toEqual([on.id, on.hit, on.drawn, n - 1]);
+      expect(lifts.lift('Enter', token())).toBe(on.id);
+      rail.clear(); lifts.clear();
+      expect(c.pressed()).toBe(true);
+      c.handFocus(up);
+      focus.press(c.screen(), up.id);
+      expect(c.act(up.id)).toBe('input');
+      advance(c, () => !hand(c));
+      const { build } = c.state()!;
+      expect([...build.weapons, ...build.relics].filter(v => v.item === card.item).map(v => v.rank)).toEqual([card.rank]);
+      expect([picks(), c.state()!.charges, seen(c)]).toEqual([Array(n).fill(0), charges, [...old, ...keys]]);
+      focus.sees(c.screen());
+    }
+  }
+}, RIDES_LOOP_MS);
+
+import { widthsOwed } from '../../src/ui/own-words';
+
+// The ordinary ribbon straddles the card rim. Count returned words once by
+// their owner, not by text key, page total, or the separate on-demand read.
+it('PC125 keys: one visible New per earned choice at rest and passive focus, before and after Digit2 Blight Curse', async () => {
+  const size = 125, code = 'Digit2', forms = formsOf();
+  await forms.hold(family, size);
+  const c = createCore({ window: windowOf('wide'), seed: SEED, handMoment: true, forms: forms.state });
+  c.setTextSize(size);
+  c.setAttached({ keyboard: true, controller: false });
+  c.setRideDevice('keys');
+  c.act('menu.title.ride');
+  const focus = new Focus(), lifts = new LiftChoice(), rail = handSconce(true);
+  const picks = () => c.replay()!.inputs.flatMap(i => i.type === 'pick' ? [i.position] : []);
+  const deal = () => handPressKey(c.screen(), c.state()!.run.overlay);
+  const fresh = words('run.card.badge_new');
+  expect([fresh, words('run.card.rank_new')]).toEqual(['New', 'New']);
+  earn(c, 1);
+  const charges = structuredClone(c.state()!.charges);
+
+  for (const n of [1, 2] as const) {
+    if (n === 2) earn(c, 2);
+    const h = hand(c)!, faces = captureHandFaces(c.state()!), old = n === 1 ? [] : lessons;
+    expect(faces.map(f => f.card.item)).toEqual(n === 1 ? ['knight_lance', 'blight_curse', 'relic_trolls_heart']
+      : ['thunder_bell', 'iron_bulwark', 'longbow']);
+    expect([seen(c), picks(), c.state()!.charges, c.handSubmittedPair(), c.ui().handFocus ?? null])
+      .toEqual([old, n === 1 ? [] : [1], charges, false, null]);
+    const host: { page: Composed | null; frame: HandFrame | null; key: string; owner: boolean } =
+      { page: null, frame: null, key: '', owner: false };
+
+    // As in layScreen, a prepared proposal is NOT the installed page. On
+    // seal failure compose the ordinary result of this same Portico call.
+    function install() {
+      const screen = c.screen(), layout = c.layout(), state = c.state()!, ui = c.ui(), view = c.view(), flashing = c.flashing();
+      expect(screen).toMatchObject(HAND_STANDARD);
+      expect(layout).toMatchObject({ family, widthPx: 1920, heightPx: 1080 });
+      const get = (id: string, m: string) => loadedLayout(id, m, family, size);
+      const sibling = (m: string) => get(screen.id, m);
+      const source = sibling(formMoment(screen.id, screen.moment!, family, size))!;
+      const room = roomUnderBanner(screen.id, source, screen.moment, c.banner(), sibling);
+      expect(room.file).toBe(source);
+      const bare = bound(screen.id, source, state, ui, !c.fixed(), room.sibling, view, flashing);
+      const carried = overRide(underBanner(screen.id, c.saveStands(), bare, get)!);
+      const options: ComposeOptions = { overScene: c.state() !== null, words, nameOf, deviceScale: c.window().deviceScale,
+        scroll: {}, shut: c.shut, cut: p => COMMITTED.parts[p] !== undefined,
+        well: (p, r) => wellOf(COMMITTED, p, r), iconWidth: (p, a) => iconWidth(COMMITTED, p, a) };
+      const visible = () => c.state() === state && c.ui() === ui && c.layout() === layout && hand(c) === h
+        && c.screen().id === screen.id && c.screen().moment === screen.moment && !c.fixed() && !c.halted()
+        && !c.holding() && !c.asking() && !c.banner() && !c.fading() && !state.run.pause && !state.run.frozen
+        && !state.run.end && !ui.controllerLost && c.store.textSizePct() === size && forms.state(family, size) === 'held'
+        && ui.handMoment?.name === 'rest' && ui.handMode === 'pick' && state.run.gateTick >= h.inputFrom;
+      expect(visible() && ui.lesson?.device === 'keys').toBe(true);
+      const command = () => ({ page: host.page, frame: host.frame, focus, lifts, codes: lifts.sources(),
+        controls: host.page?.controls ?? [], priorScreen: host.page ? screen.id : null,
+        openingClear: !host.owner && widthsOwed() === null, clear: visible(), mixed: false, lastDevice: 'keys' as const });
+      const keyOf = (f: LayoutFile) => JSON.stringify([screen, false, layout, size, options.scroll, c.saveStands(), f.elements]);
+      const proposals: ReturnType<typeof rail.propose>[] = [];
+      let ordinary = carried;
+      const laid = handPortico({ core: c, screen, layout, room, carried, state, ui, view, flashing,
+        options, contact: null }, (r, fallback) => {
+        ordinary = fallback;
+        const plan = rail.propose(r.carried, { ...r, facts: r.ui, command }, keyOf);
+        proposals.push(plan);
+        return plan?.laid ?? null;
+      });
+      const plan = proposals[0];
+      if (!plan) { rail.clear(); host.owner = false; }
+      const key = plan?.key ?? keyOf(laid), seal = plan?.seal ?? c.prepareHand(source, laid);
+      let route = 'reuse';
+      if (!host.page || host.key !== key || !(seal ? host.frame?.current(source, host.page) : !host.frame)) {
+        const page = compose(laid, layout, options), frame = seal?.(page) ?? null;
+        if (plan && !frame) {
+          rail.clear();
+          const fallback = c.prepareHand(source, ordinary), next = compose(ordinary, layout, options);
+          Object.assign(host, { page: next, frame: fallback?.(next) ?? null, key: keyOf(ordinary), owner: false });
+          route = 'seal refused: ordinary';
+        } else {
+          Object.assign(host, { page, frame, key, owner: !!plan && !!frame });
+          route = plan ? 'protected' : proposals.length ? 'Vault' : laid === carried ? 'carried' : 'ordinary projection';
+        }
+      }
+      return { page: host.page!, frame: host.frame, source, visible, layout, state, route };
+    }
+
+    function show(stage: 'cold' | 'passive' | 'held') {
+      const before = unchanged(c);
+      const { page, frame, source, visible, layout, state, route } = install();
+      const at = 'PC125 H' + n + ' ' + stage + ' ' + route + ' focus=' + JSON.stringify(c.ui().handFocus ?? null);
+      focus.sees(c.screen());
+      expect(focus.on(c.screen(), page.controls), at).toBe('card:0');
+      const returned: Composed[] = [];
+      const render = (p: Composed) => {
+        if (stage === 'cold') expect.soft(c.handSubmittedPair(), at + ' before return').toBe(false);
+        returned.push(p);
+        return p;
+      };
+      expect(visible(), at).toBe(true);
+      if (frame) {
+        expect(frame.current(source, page), at).toBe(true);
+        frame.submit(page, { visible, render });
+        expect.soft(frame.current(source, page), at + ' after return').toBe(true);
+      } else render(page);
+      expect(returned, at).toHaveLength(1);
+      expect(returned[0], at).toBe(page);
+      expect.soft([!!frame, c.handSubmittedPair(), seen(c), unchanged(c)], at).toEqual([n === 1, n === 1, old, before]);
+      const items = returned[0]!.items;
+      const whole = (i: Item) => i.alpha > 0 && i.rect.width > 0 && i.rect.height > 0
+        && inside(i.rect, layout.safe) && (!i.clip || inside(i.rect, i.clip));
+      for (const key of lessons) {
+        const labels = lines(page, words(key));
+        expect.soft(labels.filter(whole).length, at + ' ' + key).toBe(n === 1 ? 1 : 0);
+      }
+      if (stage === 'held') return page;
+      const cards = page.controls.filter(t => !t.unseen && t.id.startsWith('card:'));
+      expect.soft(cards.length, at).toBe(3);
+      expect.soft(cards.every((k, i) => inside(k.drawn, layout.safe)
+        && cards.slice(i + 1).every(other => !meets(other.drawn, k.drawn))), at + ' separate cards').toBe(true);
+      const pictures = items.filter((i): i is Exclude<Item, { kind: 'text' }> => i.kind !== 'text' && whole(i));
+      const local = (box: Rect) => pictures.filter(i => inside(i.rect, box));
+      const arts = (box: Rect) => local(box).flatMap(i => i.art ? [i.art.address] : []);
+      const pips = (box: Rect) => local(box).filter(i => i.piece?.part === 'pips').sort((a, b) => a.rect.x - b.rect.x);
+      const candidates = lines(page, fresh).map(t => {
+        const owners = cards.filter(k => inside(t.rect, k.drawn) || k.over.includes(t) || k.over.some(i =>
+          i.kind !== 'text' && i.piece?.part === 'ribbon.card' && inside(t.rect, i.rect)));
+        const blocked = items.slice(items.indexOf(t) + 1).some(i => i.alpha > 0 && meets(i.rect, t.rect)
+          && (!i.clip || meets(i.clip, t.rect)) && (i.kind === 'text' ? ink(i) && !!i.text.trim()
+            : !!(i.piece || i.art || i.wash || i.glow || i.fill?.alpha || i.stroke?.alpha)));
+        const fit = t.fit ?? 1, told = clean(t.told?.join(' ') ?? t.text);
+        const hidden = !!t.clip && (t.clip.width <= 0 || t.clip.height <= 0 || !meets(t.rect, t.clip));
+        return { owners: owners.map(k => k.id), rect: t.rect, clip: t.clip, hidden, blocked, fit, told,
+          visible: whole(t) && !blocked && !t.fade && !t.ends && fit === 1 && told === fresh };
+      });
+      for (const [i, f] of faces.entries()) {
+        const id = 'card:' + i, owner = cards.find(t => t.id === id);
+        const eligible = f.card.isNew && !!f.card.item && !f.card.held && !f.loan && f.badges.includes('run.card.badge_new');
+        const hits = candidates.filter(v => v.owners.includes(id));
+        const why = at + ' ' + id + ' ' + f.card.item + ' ' + JSON.stringify({ eligible, isNew: f.card.isNew,
+          held: f.card.held, loan: f.loan, badges: f.badges, hits });
+        expect.soft([eligible, f.card.rank, owner?.enabled, owner?.name], why).toEqual([true, 1, true, 'card ' + f.card.item]);
+        expect.soft(hits.filter(v => v.visible && v.owners.length === 1).length, why).toBe(1);
+        expect.soft(hits.every(v => v.hidden || (v.visible && v.owners.length === 1)),
+          why + ' partly clipped, covered or shared').toBe(true);
+        if (!owner) continue;
+        const box = owner.drawn, marks = pips(box);
+        expect.soft(lines(page, nameOf(f.card.item!)).filter(t => whole(t) && inside(t.rect, box)).length, why).toBe(1);
+        expect.soft(arts(box).filter(a => a === itemAddress(f.card.item!)).length, why).toBe(1);
+        expect.soft(marks.map(m => m.piece?.state?.includes('filled')), why)
+          .toEqual(Array.from({ length: settingNumber('rank_cap') }, (_, j) => j < f.card.rank));
+      }
+      const slots = source.elements.filter(e => /^(weapon|relic) slot \d+$/.test(e.name));
+      expect.soft(slots.length, at).toBe(12);
+      for (const slot of slots) {
+        const [x, y, width, height] = slot.box! as [number, number, number, number];
+        const box = pinnedRect(layout, { x, y, width, height }, 'top_left');
+        const gear = (slot.name.startsWith('weapon') ? state.build.weapons : state.build.relics)[Number(slot.name.split(' ').pop()) - 1];
+        expect.soft([local(box).filter(i => i.piece?.part === 'slot.hud').length, arts(box),
+          pips(box).filter(i => i.piece?.state?.includes('filled')).length], at + ' ' + slot.name)
+          .toEqual([1, gear ? [itemAddress(gear.item)] : [], gear?.rank ?? 0]);
+      }
+      const ready = toolTold(state, h);
+      for (const id of ['reroll', 'hold', 'banish', 'skip'] as const) {
+        const tool = page.controls.find(k => !k.unseen && k.id === 'run.card.tool_' + id);
+        const value = id === 'skip' ? words('run.card.tool_skip_xp',
+          { xp: Math.max(SKIP_FLOOR_XP, Math.floor(h.cost * settingNumber('skip_xp_share'))) }) : String(charges[id]);
+        const boxes = pictures.filter(i => i.piece?.part === (id === 'skip' ? 'badge.count.wide' : 'badge.count')
+          && tool && meets(i.rect, tool.drawn));
+        expect.soft([tool?.enabled, boxes.length, lines(page, value).filter(t => whole(t)
+          && boxes.some(b => inside(t.rect, b.rect))).length], at + ' ' + id + ' ' + value).toEqual([ready[id] === 'ready', 1, 1]);
+      }
+      return page;
+    }
+
+    function tell(page: Composed) {
+      const id = focus.peek(c.screen(), page.controls);
+      const on = page.controls.find(k => k.id === id && k.enabled && !k.unseen);
+      if (!on) throw new Error('No live keyboard ring H' + n);
+      c.handFocus({ id: on.id, name: on.name });
+    }
+    const cold = show('cold');
+    expect(c.ui().handFocus ?? null).toBeNull();
+    tell(cold);
+    c.step();
+    expect(c.ui().handFocus).toEqual({ card: 0 });
+    const focused = show('passive');
+    expect([picks(), seen(c), c.state()!.charges]).toEqual([n === 1 ? [] : [1], old, charges]);
+    if (n === 2) break;
+
+    expect(c.pressed()).toBe(true);
+    c.setRideDevice('keys');
+    const intent = keyIntent(code, 'hand', false, c.bindings());
+    if (intent?.kind !== 'quick' || intent.position !== 1) throw new Error('Missing Digit2 quick pick');
+    const down = install();
+    expect(down.page).toBe(focused);
+    expect.soft(host.owner, 'H1 Digit2 after passive focus: ' + down.route).toBe(true);
+    const card = target(down.page, 'card:' + intent.position);
+    expect([card.enabled, card.name]).toEqual([true, 'card blight_curse']);
+    c.handFocus(card);
+    expect(c.ui().handFocus).toEqual({ card: 1 });
+    if (host.owner) {
+      tell(down.page);
+      expect.soft(rail.land(code, card.id, down.page, down.frame), 'Digit2 landing').toBe(card.id);
+    }
+    lifts.press(code, card.id, deal());
+    const held = show('held'), up = install();
+    expect(up.page).toBe(held);
+    expect(lifts.lift(code, deal())).toBe(card.id);
+    rail.clear();
+    expect(c.pressed()).toBe(true);
+    const on = target(up.page, card.id);
+    expect(on.enabled).toBe(true);
+    c.handFocus(on);
+    lifts.clear();
+    focus.press(c.screen(), on.id);
+    expect(c.act(on.id)).toBe('input');
+    c.step();
+    expect(c.ui().handMoment).toMatchObject({ name: 'choice', step: 0, by: 'pick', chosen: 1 });
+    expect([picks(), seen(c), c.state()!.charges]).toEqual([[], [], charges]);
+    advance(c, () => !hand(c));
+    expect([picks(), seen(c), c.state()!.charges]).toEqual([[1], lessons, charges]);
+    expect(c.state()!.build.weapons.filter(w => w.item === faces[1]!.card.item).map(w => w.rank)).toEqual([faces[1]!.card.rank]);
+    focus.sees(c.screen());
+  }
+}, RIDES_LOOP_MS);

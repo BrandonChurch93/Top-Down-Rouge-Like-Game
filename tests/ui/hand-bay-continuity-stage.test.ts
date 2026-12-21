@@ -965,3 +965,148 @@ it('038 submitted tablet pane follows each read while every open selector keeps 
     unchanged();
   }
 });
+
+import { Thumbs, stickZoneTop } from '../../src/app/inputs/touch';
+import { ThumbWire } from '../../src/app/thumb-wire';
+import { stickRest } from '../../src/app/stick-look';
+import { STEER_GRID } from '../../src/sim/contract/inputs';
+import { xpNeed } from '../../src/sim/cards/xp';
+import { firstHandLesson } from '../../src/ui/binders/first-hand-lesson';
+
+// Headless, one reading per HUD step. Nearest live gem, first in field order on ties.
+// The replay records what got through the stick, not pointer events or page timing.
+it('Y1211: a single riding thumb after the first Lance earns the iPad 150 charge lesson without spending a tool', async () => {
+  const r = ride(SEED), { core, state, hand, charges } = r;
+  const win = core.window(), lay = core.layout(), limit = handLimit();
+  const xp = () => [state.clock.tick, state.run.gateTick, state.xp.level, state.xp.current, xpNeed(state.xp.level)];
+  const overlay = () => state.run.overlay;
+  const gear = () => state.build.weapons.map(w => [w.item, w.rank]);
+  expect([state.meta.seed, state.meta.start.firstRun, win.width, win.height, win.deviceScale, win.touch,
+    state.meta.capRow.name, lay.family, core.store.textSizePct(), r.input.mixed])
+    .toEqual([20261202, true, 2048, 1536, 2, true, 'ipad', 'ipad', 150, false]);
+  expect(charges).toEqual({ reroll: 1, hold: 1, banish: 1, redraw: 0 });
+  expect(xp()).toEqual([621, 642, 2, 0, 18]);
+  expect(hand.cards.map(c => c.item)).toEqual(['knight_lance', 'blight_curse', 'relic_trolls_heart']);
+  const first = r.refresh();
+  expect(first.path).toBe('sealed');
+  expect(r.submit(first, true).checks).toEqual([true, true]);
+  expect(rows(first.page)[0]?.id).toBe('card:0');
+  const press = r.press(0);
+  expect(press.owned).toBe(true);
+  expect(press.lift(r.long / 2)).toBe('input');
+  for (let i = 0; i < limit && overlay() === hand; i++) if (!core.step()) break;
+  expect(xp()).toEqual([622, 643, 2, 0, 18]);
+  expect([overlay(), state.stats.firstSteerTick, r.seen(), r.picks(), state.charges])
+    .toEqual([null, -1, [FIRST_CARD], [0], charges]);
+  expect(core.replay()!.inputs.filter(i => i.type !== 'view' && i.type !== 'options')
+    .map(i => [i.type, i.tick])).toEqual([['pick', 642]]);
+  expect(gear()).toEqual([['greatsword', 1], ['knight_lance', 1]]);
+  const equipped = () => [gear(), state.build.relics.map(v => [v.item, v.rank])];
+  const initialGear = equipped();
+  for (const size of [handRoomPct(), pct]) await loadLayout(screens[0], HAND_MOMENTS.second, family, size);
+
+  expect(core.screen()).toMatchObject({ id: 'hud', moment: 'hud_wave' });
+  const hud = composed(core), origin = stickRest(win, lay), pointer = 8;
+  const thumbs = new Thumbs(1, k => core.store.setting(k)), stick = thumbs.stick;
+  const scale = () => lay.scale * win.deviceScale;
+  const wire = new ThumbWire(thumbs, { pxPerPt: scale, restAt: () => origin, rest: () => core.steer(0, 0) });
+  expect(origin.y).toBeGreaterThanOrEqual(stickZoneTop(win.height));
+  expect(hit(hud, origin)).toBeNull();
+  expect(hud.scrolls.some(({ rect }) => origin.x >= rect.x && origin.x < right(rect)
+    && origin.y >= rect.y && origin.y < foot(rect))).toBe(false);
+  expect(core.pressed(origin)).toBe(true);
+  core.setRideDevice('touch');
+  r.input.touch = tabletTouch(core, finger(pointer), hud, null, origin);
+  wire.landed(pointer, origin.x, origin.y, win.height);
+  const radius = stick.reach();
+  expect(radius).toBeGreaterThan(0);
+  expect(radius).toBeLessThan(Math.min(origin.x, origin.y, win.width - origin.x, win.height - origin.y));
+  let steps = 0;
+  while (steps < limit && !overlay() && !state.run.end) {
+    const screen = core.screen();
+    if (screen.id !== 'hud' || screen.moment !== 'hud_wave' || state.run.pause || state.run.frozen
+      || state.run.phase !== 'live' || core.steerWaits() || core.state() !== state) break;
+    let best = Infinity, x = 0, y = 0;
+    for (const gem of state.field.gems) {
+      const dx = gem.pos.x - state.rider.pos.x, dy = gem.pos.y - state.rider.pos.y;
+      const d = Math.hypot(dx, dy);
+      if (d && d < best) { best = d; x = dx / d; y = dy / d; }
+    }
+    wire.moved(pointer, origin.x + radius * x, origin.y + radius * y);
+    wire.read();
+    if (stick.turns(true)) { stick.fit(scale()); stick.anew(origin); }
+    if (thumbs.rides() !== pointer || thumbs.aim() !== null) throw new Error('Lost single riding thumb');
+    const lean = thumbs.steer();
+    core.steer(lean.x, lean.y);
+    if (!core.step()) break;
+    steps++;
+  }
+  wire.lifted(pointer);
+  expect(thumbs.rides()).toBeNull();
+  const h = overlay(), opened = xp();
+  const steer = core.replay()!.inputs.flatMap(i => i.type === 'steer' ? [[i.tick, i.x, i.y]] : []);
+  console.log(JSON.stringify({ Y1211: 'HUD exit', origin, radius, grid: STEER_GRID, steps, opened,
+    phase: state.run.phase, end: state.run.end?.route, overlay: h?.kind, first: state.stats.firstSteerTick,
+    count: steer.length, truncated: steer.length > 128, steer: steer.slice(0, 128) }));
+  expect(state.stats.firstSteerTick).toBeGreaterThan(622);
+  expect(steer.some(([, x, y]) => x || y)).toBe(true);
+  if (h?.kind !== 'hand') throw new Error('No earned second hand at HUD exit');
+  expect(h).toMatchObject({ handNo: 2, op: 1, level: 3, cost: xpNeed(2) });
+  expect(h.cards).toHaveLength(3);
+  for (let i = 0; i < limit && (state.run.frozen || state.run.gateTick < h.inputFrom ||
+    core.ui().handMoment?.name !== 'rest'); i++) if (!core.step()) break;
+  expect(core.state()).toBe(state);
+  expect(overlay()).toBe(h);
+  expect(core.screen()).toMatchObject(HAND_STANDARD);
+  expect([state.clock.tick, state.xp.level, state.xp.current, state.run.end, state.run.pause, state.run.frozen,
+    state.run.gateTick >= h.inputFrom, core.ui().handMoment?.name, core.ui().handOpen, core.ui().lesson?.device])
+    .toEqual([opened[0], 3, opened[3], null, null, false, true, 'rest', 0, 'touch']);
+  expect(firstHandLesson(state, core.ui())).toEqual({ moment: HAND_MOMENTS.second, keys: [CARD_TOOLS] });
+  expect(r.seen()).toEqual([FIRST_CARD]);
+  const snapshot = () => JSON.stringify([core.state(), core.replay()!.inputs,
+    core.ui().handOpen, r.seen()]);
+  const before = snapshot(), shot = r.refresh(), { page, frame } = shot;
+  const route = tabletRoute(core, () => ({ page, frame, stale: false, input: { ...r.input } }));
+  const painted: Composed[] = [];
+  const surface = { visible: () => true, render(p: Composed) { painted.push(p); return p; } };
+  if (frame) route.submit(frame, page, surface);
+  else { surface.render(page); route.leave(); }
+  expect(one(painted, 'H2 submitted page')).toBe(page);
+  expect(snapshot()).toBe(before);
+  expect([state.charges, equipped(), r.picks(), r.seen()]).toEqual([charges, initialGear, [0], [FIRST_CARD]]);
+
+  const { items, controls } = page;
+  function covers(i: Item, r: Rect) {
+    if (!(i.alpha > 0)) return false;
+    if (i.kind === 'text') {
+      if (!i.icon && !(i.color.alpha > 0 && i.sizePx > 0 && i.text.trim())) return false;
+    } else if (!i.piece && !i.art && !i.wash && !i.glow && !(i.fill?.alpha || i.stroke?.alpha)) return false;
+    const b = i.rect, c = i.clip ?? b;
+    const x = Math.min(right(r), right(b), right(c)), y = Math.min(foot(r), foot(b), foot(c));
+    return x - Math.max(r.x, b.x, c.x) > Number.EPSILON * x && y - Math.max(r.y, b.y, c.y) > Number.EPSILON * y;
+  }
+  const fits = (i: Item) => i.rect.width > 0 && i.rect.height > 0 && inside(i.rect, lay.safe)
+    && (!i.clip || inside(i.rect, i.clip));
+  const has = (value: string, area: Rect) => items.filter((i, n) => ink(i) && i.sizePx > 0
+    && clean(i.text) === clean(value) && clean((i.told ?? [i.text]).join(' ')) === clean(value)
+    && (i.told?.length ?? 1) <= i.lines && !i.fade && !i.ends && fits(i) && inside(i.rect, area)
+    && !items.slice(n + 1).some(v => covers(v, i.rect)));
+  const plates = items.filter(i => i.kind === 'rect' && i.piece?.part === 'plate.lesson' && i.alpha > 0 && fits(i));
+  const pair = [FIRST_CARD, CARD_TOOLS];
+  expect.soft(!!frame, 'H2 submission frame').toBe(true);
+  expect.soft(platesOf(shot.file.elements).flatMap(p => p.lines.flatMap(l =>
+    l.text_key && pair.includes(l.text_key) ? [l.text_key] : [])), 'H2 plan').toEqual([CARD_TOOLS]);
+  expect.soft(pair.flatMap(k => items.flatMap(i => ink(i) && clean(i.text) === clean(words(k)) ? [k] : [])),
+    'H2 print').toEqual([CARD_TOOLS]);
+  expect.soft(plates.flatMap(p => has(words(CARD_TOOLS), p.rect)), 'complete unobscured charge lesson').toHaveLength(1);
+  expect.soft(plates.some(p => controls.some(c => [c.hit, c.drawn, ...c.over.map(i => i.rect)]
+    .some(b => meets(p.rect, b)))), 'lesson clear of controls').toBe(false);
+  for (const k of ['reroll', 'hold', 'banish', 'skip'] as const) {
+    const tool = one(controls.filter(c => c.id === 'run.card.tool_' + k && !c.unseen), k);
+    const value = k === 'skip' ? words('run.card.tool_skip_xp', { xp: Math.max(SKIP_FLOOR_XP,
+      Math.floor(h.cost * settingNumber('skip_xp_share'))) }) : String(charges[k]);
+    const marks = items.filter(i => i.kind !== 'text' && i.alpha > 0 && fits(i) && meets(tool.drawn, i.rect)
+      && i.piece?.part === (k === 'skip' ? 'badge.count.wide' : 'badge.count'));
+    expect.soft(marks.flatMap(i => has(value, i.rect)), k + ' visible value').toHaveLength(1);
+  }
+});

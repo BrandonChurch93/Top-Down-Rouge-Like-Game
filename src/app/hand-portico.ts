@@ -1,14 +1,17 @@
 // Screen 15:899,907. Detached, after the live hand binding, before its
 // content key. The ordinary source, controls, submit and close own the deal.
-import { handRoomPct } from '../ui/binders/first-hand-lesson';
+import { firstHandLesson, handRoomPct } from '../ui/binders/first-hand-lesson';
 import type { Roomed } from '../ui/binders/g2/banner-room';
 import { vaultHand } from '../ui/binders/g2/hand-vault';
-import { CARD_TOOLS, HAND_MOMENTS } from '../ui/binders/teach_captions';
+import { handCards } from '../ui/binders/hand-parts';
+import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS } from '../ui/binders/teach_captions';
 import { compose, type Composed, type ComposeOptions } from '../ui/compose';
 import { HAND_STANDARD, type ScreenNow } from '../ui/flow';
 import inputs from '../ui/lay-hand.inputs.json';
+import { RANK_WORDS } from '../ui/hand-moment';
 import { loadedLayout, type LayoutFile } from '../ui/layouts';
 import { needOf } from '../ui/own-words';
+import { LiveLesson } from '../ui/run-moments';
 import { kitInset } from '../ui/sheet-inset';
 import { unitsPerPt, type Rect } from '../ui/window-rule';
 import { words } from '../ui/words';
@@ -50,6 +53,45 @@ function continues({ contact, screen }: Portico, page: Composed) {
       && i.text.replace(/\s+/g, ' ').trim() === words(CARD_TOOLS)));
 }
 
+// 037:2(c),4. The standard second deal has no pending plate here. Keep the
+// New rim tag and five pips; never infer a badge from another card or a read.
+function secondCaption({ core, state, ui, screen, carried, layout, options, contact }: Portico): LayoutFile {
+  const h = state?.run.overlay, m = ui.handMoment;
+  if (!state || h?.kind !== 'hand' || h.handNo !== 2 || h.op !== 1 || h.cards.length !== 3
+      || h.banishAsk !== null || h.level !== state.xp.level || state.xp.handsShown !== h.handNo
+      || state.run.end || state.run.pause || state.run.frozen || state.run.gateTick < h.inputFrom
+      || screen.moment !== HAND_STANDARD.moment || core.review !== null || contact || ui.handDetail
+      || ui.lesson?.device !== 'keys' || !ui.lessonsSeen?.includes(FIRST_CARD) || !ui.lessonsSeen.includes(CARD_TOOLS)
+      || m?.name !== 'rest' || m.before || m.parts.swap || firstHandLesson(state, ui) !== null) return carried;
+  const live = LiveLesson.geometry(ui.lesson, state, ui);
+  if (!live || live.layout !== layout || live.window !== core.window() || live.textPct !== 125) return carried;
+  const rows = handCards(carried.elements), text = words('run.card.badge_new');
+  if (rows.length !== h.cards.length || !text.trim() || text !== words('run.card.rank_new')) return carried;
+  const elements = carried.elements.slice();
+  let page: Composed | undefined;
+  for (const [i, row] of rows.entries()) {
+    const card = h.cards[i], at = elements.indexOf(row), kids = row.children ?? [];
+    if (at < 0 || row.name !== 'card ' + (card.item ?? card.kind)) return carried;
+    if (!card.isNew || !card.item || card.held || card.item === state.meta.start.loan) continue;
+    const tags = kids.filter(k => k.text_key === 'run.card.badge_new' && !k.hidden && k.part);
+    const ranks = kids.filter(k => k.text_key === 'run.card.rank_new' && !k.hidden && RANK_WORDS.test(k.name));
+    const rank = ranks[0];
+    if (tags.length !== 1 || ranks.length !== 1 || rank.text !== undefined || rank.children || rank.icon
+        || rank.part || rank.control) continue;
+    // Compose owns the overhangs: only this row's children crossing its
+    // edge are in over. The focus ring goes underneath those items.
+    page ??= compose(carried, layout, options);
+    const own = page.controls.find(c => c.id === 'card:' + i && c.name === row.name && !c.unseen);
+    const ink = own?.over.filter(k => k.kind === 'text' && k.text === text && k.alpha > 0
+      && k.color.alpha > 0 && k.sizePx > 0 && !k.clip && !k.fade && !k.ends);
+    if (ink?.length !== 1) continue;
+    const r = ink[0].rect, safe = layout.safe;
+    if (r.x < safe.x || r.y < safe.y || r.x + r.width > safe.x + safe.width || r.y + r.height > safe.y + safe.height) continue;
+    elements[at] = { ...row, children: kids.map(k => k === rank ? { ...k, hidden: true } : k) };
+  }
+  return elements.some((e, i) => e !== carried.elements[i]) ? { ...carried, elements } : carried;
+}
+
 /** Supply the normal unplated, undriven, non-fading held frame only.
  * Never ask for forms here, retain a bound host, or issue a receipt. */
 export function handPortico(input: Portico,
@@ -79,6 +121,7 @@ export function handPortico(input: Portico,
   const lesson = (moment: string, size = pct) => loadedLayout('teach_captions', moment, layout.family, size);
   const trial = vaultHand(file, state, ui, lesson(HAND_MOMENTS.first),
     lesson(HAND_MOMENTS.second), lesson(HAND_MOMENTS.first, handRoomPct()));
+  if (project && !trial) return secondCaption(input);
   // Vault measures from pristine source. Its default sibling/flash may
   // differ from this page; require identical actual hosts, not just cards.
   const plate = trial?.elements.at(-1);
