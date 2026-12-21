@@ -19,7 +19,7 @@ import inputs from '../../lay-hand.inputs.json';
 import type { LayoutElement as El, LayoutFile, loadedLayout } from '../../layouts';
 import { linesTold } from '../../line-break';
 import { saidBy, wordWidth } from '../../own-words';
-import { paintedClear, wordInk } from '../../strip-words';
+import { capsOf, deepTail, hangOf, paintedClear, stemRows, TAIL_CLEAR_PX, tailRow, wordInk } from '../../strip-words';
 import { sizeAt } from '../../text-size';
 import { referenceSize, textScales, unitsPerPt } from '../../window-rule';
 import { firstHandLesson, handRoom, handRoomPct } from '../first-hand-lesson';
@@ -207,44 +207,75 @@ function choice(f: Reading, file: LayoutFile, row: Box, offer: Offer, body: El, 
 // Three permanent captions on a single common band. The gains and full
 // evolution requirements never depend on focus. Price *all* readings first;
 // changing the owner changes only the last line and its gold edge.
-function captions(file: LayoutFile, faces: Offer[], body: El, x: number, span: number) {
-  const pitch = span / faces.length, line = sizeAt(body, file) * body.line_height!;
+function captions(file: LayoutFile, faces: Offer[], body: El, x: number, span: number, bottom: number) {
+  const pitch = span / faces.length, em = sizeAt(body, file), line = em * body.line_height!;
+  const tall = line + 2 * gap + gold_w, stripY = bottom - tall;
+  // The painter centres capitals, not the full ink. Keep the pitch and
+  // lift each one-em positioning box by half a deep tail. The band
+  // can borrow the existing air below the ring, never the ring itself.
+  const weight = styles.styles.small.weight;
+  const caps = capsOf(em, weight), stem = stemRows(em, weight), tail = deepTail(em, weight);
+  requireFit(caps && stem && tail);
+  const inset = (line - em - tail) / 2;
+  requireFit(inset >= -gap && em <= line);
+  // Count whole clear rows at the actual snapped baseline. Check every
+  // owner before focus, including punctuation deeper than a letter.
+  const check = (k: Box, y: number, top: number, limit: number) => {
+    const base = Math.round(y + k.box[1] + (em + caps) / 2);
+    const last = tailRow(base, Math.max(tail, hangOf(saidBy(k), em, weight) ?? 0));
+    requireFit(base - stem >= Math.ceil(top) + TAIL_CLEAR_PX && last + TAIL_CLEAR_PX < Math.floor(limit));
+    return last + 1;
+  };
   const ink = (l: Line) => label(body, l, 'small');
   const lanes = faces.map(o => [o.mount?.gains, o.partner].flatMap(l => l ? [ink(l)] : []));
   const rows = Math.max(...lanes.map(a => a.length));
-  const children = lanes.flatMap((lane, i) => lane.map((k, j) => {
-    requireFit(width(file, k) <= pitch - 2 * gap);
-    return put(k, i * pitch + gap, ((rows - lane.length) / 2 + j) * line, pitch - 2 * gap, line);
-  }));
+  const bandY = stripY - rows * line;
+  const children = lanes.flatMap((lane, i) => {
+    let top = bandY - gap;
+    return lane.map((k, j) => {
+      requireFit(width(file, k) <= pitch - 2 * gap);
+      const row = put(k, i * pitch + gap, ((rows - lane.length) / 2 + j) * line + inset, pitch - 2 * gap, em);
+      top = check(row, bandY, top, stripY);
+      return row;
+    });
+  });
   const band = put({ name: 'choice captions', role: 'read', fill: picks.plate_fill, children },
-    x, 0, span, line * rows);
+    x, bandY, span, line * rows);
   const reads = faces.map(o => [o.rankWord, o.element, ...o.body.slice(1), o.mount?.stageWord, o.mount?.benefit]
     .flatMap(l => l ? [ink(l)] : []));
   for (const id of tools.order) reads.push([ink({ key: 'run.card.help_' + id, vars: {} })]);
-  const panels = reads.map(words => {
+  const panels = reads.map((words, at) => {
+    const card = at < faces.length;
+    const top = card ? gold_w : 0, limit = tall - (card ? 1 : gold_w);
     const widths = words.map(k => Math.ceil(width(file, k)) + 2 * gap);
     const space = (span - widths.reduce((a, b) => a + b, 0)) / (words.length + 1);
     requireFit(words.length && space >= gap);
-    let start = space;
+    // Balcony packs these boxes with one gap. Spend spare width on
+    // readable field separation only when the whole group still fits.
+    const extra = 2 * (picks.tag_gap_pt * pt - gap);
+    const pad = words.length > 1 && extra > 0 && space >= gap + extra ? extra : 0;
+    const between = space - pad * words.length / (words.length + 1);
+    let start = between;
     return words.map((k, i) => {
-      const out = put(k, start, 0, widths[i]!, line);
-      start = end(out) + space;
+      const out = put(k, start, top + gap + inset, widths[i]! + pad, em);
+      requireFit(out.box[1] >= top && foot(out) <= limit);
+      check(out, stripY, stripY + top, stripY + limit);
+      start = end(out) + between;
       return out;
     });
   });
-  const tall = line + 2 * gap + gold_w;
-  function detail(y: number, at: number, targets: Box[]) {
+  function detail(at: number, targets: Box[]) {
     const target = targets[at], card = at < faces.length;
     const kids: El[] = [];
     if (target) {
       const bar = put({ name: 'detail of ' + target.name, fill: gold }, target.box[0] - x,
         card ? 0 : tall - gold_w, w(target), gold_w);
       requireFit(bar.box[0] >= 0 && end(bar) <= span);
-      kids.push(bar, ...panels[at]!.map(k => move(k, k.box[0], gap + (card ? gold_w : 0))));
+      kids.push(bar, ...panels[at]!);
     }
-    return put({ name: 'detail strip', role: 'read', fill: picks.shade_fill, children: kids }, x, y, span, tall);
+    return put({ name: 'detail strip', role: 'read', fill: picks.shade_fill, children: kids }, x, stripY, span, tall);
   }
-  return { band, tall, detail };
+  return { band, detail };
 }
 
 function solve(f: Reading, held: typeof loadedLayout) {
@@ -321,14 +352,13 @@ function solve(f: Reading, held: typeof loadedLayout) {
   const body = only(handCards(source.elements)[0]?.children ?? [], k => k.name.endsWith(' stat 1'));
   const fixed = cards.map((k, i) => choice(f, file, k, faces[i]!, body, cardW, i));
   const span = W - 2 * xp.box[0], pitch = span / cards.length;
-  const rail = captions(file, faces, body, xp.box[0], span);
+  const rail = captions(file, faces, body, xp.box[0], span, below.box[1] - gap);
   const rise = fixed[0]!.rise;
   requireFit(fixed.every(k => k.rise === rise) && pitch >= cardW + 2 * ring + gap);
   const tag = Math.max(foot(above) + clearance, ...slots.map(k => paint(k).bottom + gap));
   // Budget bottom-up from the fixed charge instruction. Explicitly protect
   // the focus stroke; the upper and lower gaps INCLUDE their instruction.
-  const stripY = below.box[1] - gap - rail.tall;
-  const band = move(rail.band, xp.box[0], stripY - h(rail.band));
+  const band = rail.band;
   const tall = band.box[1] - gap - ring - tag - rise;
   requireFit(fixed.every(k => k.need <= tall));
   const choices = fixed.map(({ row: k }, i) =>
@@ -337,7 +367,7 @@ function solve(f: Reading, held: typeof loadedLayout) {
   const demand = ui.handDetail ?? ui.handFocus;
   const at = !demand ? -1 : 'card' in demand ? demand.card : targets.findIndex(k => k.name === demand.tool);
   requireFit(!demand || Number.isInteger(at) && targets[at] && ('card' in demand ? at < choices.length : at >= choices.length));
-  const detail = rail.detail(stripY, at, targets);
+  const detail = rail.detail(at, targets);
   const lower = row.top - foot(detail);
   const counter = only(source.elements, k => k.name === 'title banner counter');
   requireFit(counter.part === 'pill.dark' && level.text_key === 'run.hud.level');

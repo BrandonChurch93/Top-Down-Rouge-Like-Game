@@ -91,7 +91,12 @@ function detail(o: Face) {
 }
 
 export function uprightLargeWindow(c: TransitDraw['core']) {
-  return c.store.textSizePct() === 150 && uprightCarrier(c.window(), c.layout()) === 'zero';
+  if (c.store.textSizePct() !== 150) return false;
+  const win = c.window(), carrier = uprightCarrier(win, c.layout());
+  if (carrier === 'zero') return true;
+  const hand = c.state()?.run.overlay;
+  return carrier === 'reference' && (win.name === null || win.name === 'phoneUpright')
+    && hand?.kind === 'hand' && hand.handNo === 1 && hand.op === 1;
 }
 
 function rect(e: E): Rect {
@@ -169,6 +174,7 @@ function build(original: LayoutFile, draw: TransitDraw, redraw: boolean): Layout
     && tools.every((t, i) => t.name === 'tool ' + order[i]
       && t.children?.some(a => a.part?.startsWith('badge.count') && a.box?.[1] === 0)), 'carrier parts');
   const k = lay.pxPerUnit, origin = blockRect(lay, { x: 0, y: 0, width: 0, height: 0 }).y;
+  const anchored = uprightCarrier(c.window(), lay) === 'reference';
   const hudTop = pinnedRect(lay, rect(bar), 'span_top').y;
   const floor = lay.insetsPx.bottom + rule.inset_plus_pt * k;
   const ready = toolTold(state, h);
@@ -180,7 +186,7 @@ function build(original: LayoutFile, draw: TransitDraw, redraw: boolean): Layout
       && spent.children.some(e => e.part === 'badge.count' && e.text === '0'), 'spent reroll');
   }
   requireFit(order.every(id => ready[id] === (redraw && id === 'reroll' ? 'used' : 'ready'))
-    && tools.every(e => !e.pin) && shift > 0, 'unavailable tool row');
+    && tools.every(e => !e.pin) && (anchored ? first && !redraw && shift === 0 : shift > 0), 'unavailable tool row');
   for (const t of tools) t.box![1] += shift;
   const counts = Math.min(...tools.map(t => t.box![1]));
   const outer = lay.heightPx - Math.max(...tools.map(e => end(blockRect(lay, rect(e)))));
@@ -206,7 +212,7 @@ function build(original: LayoutFile, draw: TransitDraw, redraw: boolean): Layout
   return compare(draw, file, faces, hosts, tools, [
     field, pause, ...on.filter(e => !slots.includes(e)), dim, ...slots,
     { name: 'head plate', fill: p.plate_fill, radius: p.plate_radius_pt, box: [...title.box!] }, title, pill,
-  ], pill, plate, lessonWord, fresh, mutation, counts, redraw);
+  ], pill, plate, lessonWord, fresh, mutation, counts, redraw, anchored);
 }
 
 const geometry = (page: Composed) => page.controls.map(t => [t.id, t.enabled, t.unseen, t.hit, t.drawn]);
@@ -219,7 +225,7 @@ const visible = (e: Item): e is Extract<Item, {kind: 'text'}> => e.kind === 'tex
 // A separate fit for one-open portrait type. The card still owns the
 // entire tap. The named reading rows have no action and never take focus.
 function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[], tools: E[],
-  head: E[], pill: E, plate: E, note: E, fresh: E, mutation: E, counts: number, redraw: boolean) {
+  head: E[], pill: E, plate: E, note: E, fresh: E, mutation: E, counts: number, redraw: boolean, anchored: boolean) {
   const { core, facts } = draw, layout = core.layout(), k = layout.pxPerUnit;
   const source = hosts[0].children!, inset = kitInset({}, file), halo = floors.finger_pt / 2 + clear;
   const name = source.find(e => e.style === 'ink_name')!;
@@ -249,10 +255,20 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
   // can add a spurious line to the contiguous heading.
   function inspector(groups: E[][]) {
     const children: E[] = [];
-    let y = inset;
+    // The reference read is part of the comparison parchment, not a
+    // second framed sheet. Its neighbours supply the vertical clearance.
+    const edge = anchored ? 0 : inset;
+    let y = edge;
     for (const [n, group] of groups.entries()) {
-      const style = n ? 'small' : 'small_gold';
-      const spans = group.map(e => Math.ceil(lineMeasure(style)!(saidBy(e), small) * 16) / 16);
+      const style = anchored ? (n ? 'ink_text' : 'ink_name') : n ? 'small' : 'small_gold';
+      // A growing one-line label still passes through the breaker. Its
+      // drawn spaces can kern differently from the nonbreaking spaces
+      // in the source. Reserve both runs before centring the entire row.
+      const measure = lineMeasure(style)!;
+      const spans = group.map(e => {
+        const s = saidBy(e);
+        return Math.ceil(Math.max(measure(s, small), measure(norm(s), small)) * 16) / 16;
+      });
       const full = group.length === 1;
       let x = full ? inset : (safe.width - spans.reduce((a, b) => a + b) - clear * (group.length - 1)) / 2;
       requireFit(x >= inset, 'inspector width');
@@ -260,12 +276,17 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
       for (const [i, entry] of group.entries()) {
         if (full && spans[i] > room) lines = 2;
         const w = full ? room : spans[i];
-        children.push(cell(entry, style, fresh, [x, y, w, small * lines], lines));
+        const label = cell(entry, style, fresh, [x, y, w, small * lines], lines);
+        const s = saidBy(label), drawn = linesTold(label, file, s) ?? [s];
+        requireFit(drawn.length <= lines && norm(drawn.join(' ')) === norm(s)
+          && drawn.every((line, j) => Math.max(measure(line, small),
+            measure(line, small, j + 1 < drawn.length)) <= w), 'grown inspection width');
+        children.push(label);
         x += w + clear;
       }
       y += small * lines + clear;
     }
-    return { children, height: y - clear + inset };
+    return { children, height: y - clear + edge };
   }
   const reads = faces.map(o => inspector(detail(o)));
   const help = inputs.tools.order.map((id, i) => {
@@ -277,15 +298,16 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
   const selected = !read ? null : 'card' in read ? reads[read.card] : help[tools.findIndex(t => t.name === read.tool)];
   requireFit(!read || selected, 'unknown inspector');
   const top = foot(plate) + guard, badge = mutation.box![3];
-  const well = q.icon_pt + 2 * clear, rank = settingNumber('rank_cap');
+  const well = anchored ? inputs.well.min_pt : q.icon_pt + 2 * clear, rank = settingNumber('rank_cap');
   const stride = p.pip_pt + p.pip_gap_pt, band = well + clear + p.pip_pt;
   const run = rank * stride - p.pip_gap_pt;
-  requireFit(run <= well, 'rank height');
+  const spine = anchored ? Math.max(run, well) : well;
+  requireFit(run <= spine, 'rank height');
   // Keep a full well. If the rank would make its column too wide,
   // turn that whole rank under the art instead. Neither it nor the tag
   // is permitted to project into another target. The name has its own
   // unframed parchment, independent of the inset of the lower frame.
-  const widths = faces.map(o => Math.max(well + 2 * pad, o.mount ? mutation.box![2] : 0,
+  const widths = faces.map(o => Math.max(q.icon_pt + 2 * clear + 2 * pad, o.mount ? mutation.box![2] : 0,
     ...nameOf(o.card.item!).split(' ').map(t => Math.ceil(lineMeasure('ink_name')!(t, headSize)) + inputs.foot.clear_pt)));
   let spare = safe.width - guard * (faces.length - 1) - widths.reduce((a, b) => a + b);
   requireFit(spare >= 0, 'name width deficit ' + -spare);
@@ -295,24 +317,33 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
     spare -= Math.min(spare, 1);
   }
   const tagW = width(key('run.card.badge_new'), 'badge_gold', small);
+  const evo = key('run.card.partner_evo'), ew = width(evo, 'badge_gold', small);
+  // In a wide enough frame the two upper pips flank the partner.
+  // The remaining row reads left to right immediately below it.
+  const bank = Math.max(ew, p.partner_pt + 2 * (clear + p.pip_pt), (rank - 2) * stride - p.pip_gap_pt);
+  const bankHeight = small + p.partner_gap_pt + p.partner_pt + p.pip_gap_pt + p.pip_pt;
   const boxes = faces.map((o, i) => {
     const w = widths[i], side = w >= band + 2 * pad;
+    const beside = anchored && w >= 2 * pad + well + clear + bank
+      && rank > 2 && bankHeight <= well && p.partner_pt >= p.pip_pt;
+    requireFit(!anchored || side, 'narrow rank');
     const kind = key(o.kindKey), kindW = width(kind, 'small_bold', small);
     const stack = o.card.isNew && kindW + clear + tagW > w;
     const n = width(named(o.card.item!), 'ink_name', headSize) > w - inputs.foot.clear_pt ? 2 : 1;
     const tags = (stack ? 2 : 1) * (small + clear) + (o.mount ? badge + clear : 0);
-    const frameH = 2 * pad + well + clear + small + (side ? 0 : p.pip_pt + clear);
-    return { w, side, kind, stack, n, tags, frameH };
+    const frameH = 2 * pad + (beside ? well : spine + clear + small + (side ? 0 : p.pip_pt + clear));
+    return { w, side, kind, stack, n, tags, frameH, beside };
   });
   const height = Math.max(...boxes.map(b => b.tags + b.n * headSize + clear + b.frameH));
   const bottom = top + height;
   let left = safe.x;
   const cards = faces.map((o, i): E => {
-    const host = hosts[i], id = o.card.item!, { w, side, kind, stack, n, tags, frameH } = boxes[i];
+    const host = hosts[i], id = o.card.item!, { w, side, kind, stack, n, tags, frameH, beside } = boxes[i];
     const part = i === facts.handOpen ? 'card.frame.gold' : host.part!;
     const frame = frameIn(COMMITTED, part, host.slice_pt);
     requireFit(frame && frame.band + clear <= pad && w >= floors.finger_pt, 'frame width');
-    const frameY = height - frameH, artY = frameY + pad, evoY = height - pad - small;
+    const frameY = height - frameH, artY = frameY + pad + (beside ? 0 : (spine - well) / 2);
+    const evoY = beside ? artY + (well - bankHeight) / 2 : height - pad - small;
     const tag = stack ? w : tagW + (w - tagW - clear - width(kind, 'small_bold', small)) / 2;
     const parts: E[] = [
       { name: 'name ground', part: 'floor.parchment', box: [0, 0, w, frameY] },
@@ -339,20 +370,29 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
       requireFit(e.picture && itemOf(e.picture) === item, 'art ' + item);
       return e;
     }
-    const evo = key('run.card.partner_evo'), ew = width(evo, 'badge_gold', small);
-    const start = (w - ew - p.partner_gap_pt - p.partner_pt) / 2;
+    const wellX = (w - (beside ? well + clear + bank : side ? band : well)) / 2;
+    const axis = wellX + well + clear + bank / 2;
+    const start = beside ? axis - ew / 2 : (w - ew - p.partner_gap_pt - p.partner_pt) / 2;
     requireFit(start >= pad, 'evolution width');
     const plateBox = [start, evoY, ew, small];
-    const wellX = (w - (side ? band : well)) / 2;
+    const partnerX = beside ? axis - p.partner_pt / 2 : start + ew + p.partner_gap_pt;
+    const partnerY = beside ? evoY + small + p.partner_gap_pt : evoY + (small - p.partner_pt) / 2;
+    const icon = well - 2 * clear;
     parts.push({ name: 'well', part: 'well.art', box: [wellX, artY, well, well] },
-      picture(id, [wellX + clear, artY + clear, q.icon_pt, q.icon_pt]),
+      picture(id, [wellX + clear, artY + clear, icon, icon]),
       { name: 'evolution', fill: p.shade_fill, box: [...plateBox] },
       cell(evo, 'badge_gold', fresh, plateBox),
-      picture(o.partners[0], [start + ew + p.partner_gap_pt, evoY + (small - p.partner_pt) / 2, p.partner_pt, p.partner_pt]));
+      picture(o.partners[0], [partnerX, partnerY, p.partner_pt, p.partner_pt]));
+    const pipsAt = (j: number) => {
+      if (!beside) return [side ? wellX + well + clear : (w - run) / 2 + j * stride,
+        side ? artY + (well - run) / 2 + j * stride : artY + well + clear];
+      if (j < 2) return [j ? partnerX + p.partner_pt + clear : partnerX - clear - p.pip_pt,
+        partnerY + (p.partner_pt - p.pip_pt) / 2];
+      return [axis - (run - 2 * stride) / 2 + (j - 2) * stride, partnerY + p.partner_pt + p.pip_gap_pt];
+    };
     for (let j = 0; j < rank; j++) parts.push({ name: 'pip ' + (j + 1), part: 'pips',
       state: j + 1 < o.card.rank ? 'diamond filled' : j + 1 === o.card.rank ? 'star filled' : 'diamond empty',
-      box: [side ? wellX + well + clear : (w - run) / 2 + j * stride,
-        side ? artY + (well - run) / 2 + j * stride : artY + well + clear, p.pip_pt, p.pip_pt] });
+      box: [...pipsAt(j), p.pip_pt, p.pip_pt] });
     const row = { name: 'card ' + id, role: 'row', box: [left, top, w, height], children: parts };
     left += w + guard;
     return row;
@@ -386,27 +426,74 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
   const gap = Math.round(2 * (crownOf(shown) - end(blockRect(layout, rect(pill)))) / k) / 2;
   rail.box![3] -= gap;
   const total = entries.reduce((a, e) => a + e.box![3], 0) + (entries.length - 1) * clear;
-  const free = foot(rail) - bottom - halo - total;
-  // 038: the replacement cards, not their reading rail, face the badges.
+  let free = foot(rail) - bottom - halo - total;
+  const above = redraw || anchored;
+  // 038: the reference and replacement cards themselves face the badges.
   // Exchange the two intact bands. Keep the finger clearance on the card
   // side of the rail, independent of which inspector (if any) is open.
-  if (redraw) {
+  if (above) {
     rail.box![1] = top;
     for (const card of cards) card.box![1] += rail.box![3];
     requireFit(handLessonPlates(due, { elements }, { elements: [plate] }).length === 1, 'redraw caption');
   }
-  const tail = redraw ? halo : 0;
-  const cost = (r: typeof selected) => r ? clear + r.height + (help.includes(r) ? Math.max(0, halo - gap) : 0) : inset;
-  requireFit(gap >= guard && [null, ...reads, ...help].every(r => cost(r) <= free), 'continuation deficit');
+  const tail = above ? halo : 0;
+  const cost = (r: typeof selected) => r ? clear + r.height
+    + (!anchored && help.includes(r) ? Math.max(0, halo - gap) : 0) : inset;
+  const worst = Math.max(...[null, ...reads, ...help].map(cost));
+  // A short gain and a neighbouring heading can share one baseline.
+  // A stepped rule separates their owners; the short description then
+  // takes the whole next line. Measure the join once for ALL contacts.
+  let join: { after: E; next: E; axis: number } | null = null;
+  if (anchored && worst > free) {
+    for (const [i, face] of faces.entries()) {
+      if (!face.mount || join) continue;
+      const gain = word(face.mount.gains), leftWidth = width(gain, 'ink_text', small) + clear;
+      for (const [j, other] of faces.entries()) {
+        if (other.mount) continue;
+        const owner = named(other.card.item!), effect = word(other.effect);
+        const start = room - width(owner, 'ink_name', small) - clear;
+        if (start - leftWidth < 2 * inset + clear || width(effect, 'ink_text', text) > room) continue;
+        const stroke = inputs.foot.clear_pt;
+        const after = entries[i], next = entries[j], tall = small + clear + stroke + text;
+        if (free + next.box![3] + clear + small - tall - stroke < worst) continue;
+        after.box![3] += stroke;
+        after.children![2] = cell(gain, 'ink_text', fresh, [0, after.box![3] - small, leftWidth, small]);
+        next.children = [cell(owner, 'ink_name', fresh, [start, 0, room - start, small]),
+          cell(effect, 'ink_text', stat, [0, small + clear + stroke, room, text])];
+        free += next.box![3] + clear + small - tall - stroke;
+        next.box![3] = tall;
+        join = { after, next, axis: (leftWidth + start) / 2 };
+        entries.splice(j, 1);
+        entries.splice(entries.indexOf(after) + 1, 0, next);
+        break;
+      }
+    }
+  }
+  requireFit(gap >= guard && worst <= free, 'continuation deficit');
   const space = (free - cost(selected)) / (entries.length + 1);
-  let y = (redraw ? top : bottom + halo) + space;
+  let y = (above ? top : bottom + halo) + space;
   for (const entry of entries) {
     entry.box![1] = y;
-    y += entry.box![3] + clear + space;
+    y += entry.box![3] + (entry === join?.after ? -small : clear + space);
     elements.push(entry);
   }
-  if (selected) elements.push({ name: 'inspection', role: 'read', fill: p.shade_fill,
-    box: [safe.x, foot(rail) - tail - cost(selected) + clear, safe.width, selected.height], children: selected.children });
+  if (join) {
+    const [x, at] = join.next.box!, cut = join.axis, stroke = inputs.foot.clear_pt;
+    const over = at - clear / 2, under = at + small + clear / 2;
+    elements.push(
+      { name: 'legend divider', fill: p.shade_fill, box: [x + cut - stroke / 2, over, stroke, under - over] },
+      { name: 'rule above heading', fill: p.shade_fill, box: [x + cut, over - stroke, room - cut, stroke] },
+      { name: 'rule below gain', fill: p.shade_fill, box: [x, under, cut, stroke] });
+  }
+  if (selected) {
+    const start = foot(rail) - tail - cost(selected) + clear;
+    // Bracket the open read in the existing side gutters. No separate
+    // dark plate, and no overpainting the lettering or adjacent entries.
+    if (anchored) for (const x of [safe.x + clear, safe.x + safe.width - 2 * clear])
+      elements.push({ name: 'read marker ' + x, fill: p.shade_fill, box: [x, start, clear, selected.height] });
+    elements.push({ name: 'inspection', role: 'read', ...(anchored ? {} : { fill: p.shade_fill }),
+      box: [safe.x, start, safe.width, selected.height], children: selected.children });
+  }
   return { ...file, elements: [...elements, plate] };
 }
 function crownOf(t: Extract<Item, { kind: 'text' }>) {
@@ -423,6 +510,8 @@ function composeProof(file: LayoutFile, draw: TransitDraw) {
 }
 function preflight(file: LayoutFile, draw: TransitDraw, redraw: boolean) {
   const c = draw.core, layout = c.layout(), k = layout.pxPerUnit;
+  const anchored = uprightCarrier(c.window(), layout) === 'reference';
+  const above = redraw || anchored;
   const page = composeProof(file, draw);
   const rows = handCards(file.elements), ink = page.items.filter(visible);
   const targets = page.controls.filter(t => t.id.startsWith('card:') || t.id.startsWith('run.card.tool_'));
@@ -455,6 +544,12 @@ function preflight(file: LayoutFile, draw: TransitDraw, redraw: boolean) {
   requireFit(!ink.some(i => norm(i.text) === norm(words('run.card.hint_read_all')))
     && !file.elements.some(e => e.name === 'hint shade'), 'duplicate teaching');
   const sheet = file.elements.find(e => e.name === 'inspection');
+  const wordsOnRail: Rect[] = [];
+  function separate(r: Rect) {
+    requireFit(wordsOnRail.every(s => end(r) + clear * k <= s.y || end(s) + clear * k <= r.y
+      || right(r) + clear * k <= s.x || right(s) + clear * k <= r.x), 'crowded read');
+    wordsOnRail.push(r);
+  }
   for (const e of sheet?.children ?? []) {
     const [x, y, width, height] = sheet!.box!;
     const r = blockRect(layout, { x, y, width, height });
@@ -462,6 +557,10 @@ function preflight(file: LayoutFile, draw: TransitDraw, redraw: boolean) {
     requireFit(found.length === 1 && !found[0].clip && (found[0].fit ?? 1) === 1
       && found[0].sizePx === k * sizeAt(e, file)
       && found[0].lines === e.lines && norm((found[0].told ?? [found[0].text]).join(' ')) === norm(saidBy(e)), 'held ink ' + e.name);
+    if (anchored) {
+      requireFit(!found[0].ends && !found[0].fade, 'short read');
+      separate(found[0].rect);
+    }
   }
   const teaching = a[0], cap = capsOf(teaching.sizePx, teaching.weight);
   requireFit(cap && !teaching.ends && !teaching.fade, 'teaching ink');
@@ -477,28 +576,47 @@ function preflight(file: LayoutFile, draw: TransitDraw, redraw: boolean) {
   requireFit(entries.length === rows.length && within(railBounds, layout.safe), 'legend owner');
   const room = (floors.finger_pt / 2 + clear) * k;
   const cards = targets.filter(t => t.id.startsWith('card:'));
-  const clearOfCards = (r: Rect) => cards.every(t => redraw
+  const clearOfCards = (r: Rect) => cards.every(t => above
     ? end(r) + room <= t.hit.y : end(t.hit) + room <= r.y);
-  if (redraw) requireFit(railBounds.y >= end(lessonBounds) + guard * k
+  if (above) requireFit(railBounds.y >= end(lessonBounds) + guard * k
     && (!sheet || within(bounds(sheet), railBounds)), 'redraw rail');
   if (sheet) requireFit(within(bounds(sheet), layout.safe) && bounds(sheet).y >= end(lessonBounds) + clear * k
     && clearOfCards(bounds(sheet))
     && targets.filter(t => !cards.includes(t)).every(t => end(bounds(sheet)) +
       (draw.facts.handDetail && 'tool' in draw.facts.handDetail ? room : guard * k) <= t.hit.y), 'finger over sheet');
+  const divider = file.elements.find(e => e.name === 'legend divider');
   for (const [i, entry] of entries.entries()) {
     const area = bounds(entry);
     requireFit(within(area, railBounds) && clearOfCards(area)
-      && (!sheet || end(area) + clear * k <= bounds(sheet).y)
-      && (!i || end(bounds(entries[i - 1])) + clear * k <= area.y), 'legend bounds');
+      && (!sheet || end(area) + clear * k <= bounds(sheet).y), 'legend bounds');
+    if (i && end(bounds(entries[i - 1])) + clear * k > area.y) {
+      const before = entries[i - 1], gain = before.children?.[2], title = entry.children?.[0];
+      requireFit(anchored && divider && gain?.text_key === 'run.card.mutation_line' && title?.name_id
+        && end(bounds(before)) === area.y + gain.box![3] * k && title.box![3] === gain.box![3]
+        && right(bounds(before)) === right(area) && within(bounds(divider), railBounds)
+        && area.x + (gain.box![2] + clear) * k <= bounds(divider).x
+        && right(bounds(divider)) + clear * k <= area.x + title.box![0] * k, 'unseparated owners');
+    }
     for (const word of entry.children!) {
       const cells = ink.filter(t => within(t.rect, area) && norm(t.text) === norm(saidBy(word)));
       const cell = cells[0];
       requireFit(cells.length === 1 && (cell.fit ?? 1) === 1 && !cell.clip && !cell.ends && !cell.fade
         && cell.sizePx === sizeAt(word, file) * k
         && norm((cell.told ?? [cell.text]).join(' ')) === norm(saidBy(word)), 'legend ink ' + word.name);
+      if (anchored) separate(cell.rect);
     }
   }
   const lit = page.items.filter(i => i.alpha > 0);
+  if (anchored) {
+    const rules = file.elements.filter(e => e === divider || e.name.startsWith('rule ') || e.name.startsWith('read marker '));
+    for (const rule of rules) {
+      const r = bounds(rule), air = inputs.foot.clear_pt * k;
+      requireFit(within(r, railBounds) && clearOfCards(r)
+        && lit.some(t => t.kind === 'rect' && !t.clip && equal(t.rect, r))
+        && wordsOnRail.every(s => end(r) + air <= s.y || end(s) + air <= r.y
+          || right(r) + air <= s.x || right(s) + air <= r.x), 'read edging');
+    }
+  }
   const parts = (part: string) => lit.filter(i => i.kind === 'rect' && i.piece?.part === part);
   const xp = parts('bar.xp.track'), slots = parts('slot.hud');
   const title = ink.find(i => norm(i.text) === norm(words('run.card.title')))!;
@@ -539,9 +657,9 @@ function preflight(file: LayoutFile, draw: TransitDraw, redraw: boolean) {
   requireFit(top > 0 && margin > 0 && margin >= inset
     && Math.abs(margin - Math.max(top, inset)) <= rule.within_pt * k, 'composed margins');
   const frames = [...parts('card.frame.gold'), ...parts('card.frame.default')];
-  const lower = redraw ? Math.max(...frames.map(i => end(i.rect))) : end(railBounds);
+  const lower = above ? Math.max(...frames.map(i => end(i.rect))) : end(railBounds);
   const gap = Math.min(...counts.map(i => i.rect.y)) - lower;
-  if (redraw) requireFit(tools.every(t => lower + guard * k <= t.hit.y), 'redraw tool gap');
+  if (above) requireFit(tools.every(t => lower + guard * k <= t.hit.y), 'redraw tool gap');
   requireFit(cap && !teaching.clip && (teaching.fit ?? 1) === 1 && upper > 0 && gap > 0
     && Math.abs(upper - gap) <= rule.within_pt * k, 'ink balance ' + upper / k + '/' + gap / k);
 
@@ -550,7 +668,7 @@ function preflight(file: LayoutFile, draw: TransitDraw, redraw: boolean) {
     const b = target.hit;
     requireFit(target.enabled === !(redraw && target.id === 'run.card.tool_reroll') && (target.id.startsWith('card:')
       ? frames.some(f => !f.clip && f.rect.x === b.x && f.rect.width === b.width && end(f.rect) === end(b)
-        && within(f.rect, b)) && (redraw ? end(railBounds) <= b.y : end(b) <= railBounds.y)
+        && within(f.rect, b)) && (above ? end(railBounds) <= b.y : end(b) <= railBounds.y)
       : rims.some(f => f.rect.x === b.x && f.rect.width === b.width && f.rect.height === b.width && end(f.rect) === end(b))
         && counts.some(f => f.rect.y === b.y && f.rect.x + f.rect.width / 2 >= b.x && f.rect.x + f.rect.width / 2 < right(b))),
     'paint mismatch ' + target.id);

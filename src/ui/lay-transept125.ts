@@ -26,7 +26,7 @@ import { linesTold } from './line-break';
 import { lineMeasure, saidBy } from './own-words';
 import { kitInset } from './sheet-inset';
 import { capsOf, deepTail, lineBase, stemRows } from './strip-words';
-import { blockRect, pinnedRect, type Pin, type WindowLayout } from './window-rule';
+import { blockRect, designBox, pinnedRect, referenceInsets, type Pin, type WindowLayout } from './window-rule';
 import { hasWords, words } from './words';
 
 const family = 'sideways_phone', f = plan.families[family];
@@ -72,10 +72,10 @@ function rows(e: E, file: LayoutFile) {
   return lines.length;
 }
 
-// The two unused ends of the safe box are NOT the block margins. A read
-// opens opposite its finger, outside every target even with focus. Budget
-// every field from its real breaks before offering even the resting picture.
-function inspection(file: LayoutFile, fields: E[], x: number, y: number, w: number, bottom: number, k: number): E {
+// Measure the actual breaks before committing any grip. A lower pocket may
+// share its first row with a heading or continue another pocket in plain ink.
+function inspection(file: LayoutFile, fields: E[], x: number, y: number, w: number, bottom: number, k: number,
+    join?: { heading?: E }): E {
   const pad = kitInset({}, file), inside = w - 2 * pad;
   const size = floors.text_pt * scale, room = bottom - y;
   const sizePx = size * k, line = sizePx * p.line_height;
@@ -83,10 +83,14 @@ function inspection(file: LayoutFile, fields: E[], x: number, y: number, w: numb
   const under = lineBase({ rect: { x: 0, y: 0, width: inside * k, height: line },
     sizePx, lineHeight: p.line_height, unit: k }, 1);
   need(under !== null, 'inspection baseline');
+  const heading = join?.heading;
+  const prefix = heading ? wide(heading, 'small_gold', size) + clear : 0;
   let at = pad, last = 0;
   const children = fields.map((field, i) => {
-    const style = i ? 'small' : 'small_gold';
-    const e = text(field, style, size, [pad, at, inside, room],
+    const style = i || join ? 'small' : 'small_gold';
+    const indent = !i && heading ? prefix + p.tag_gap_pt : 0;
+    need(indent < inside, 'inspection span');
+    const e = text(field, style, size, [pad + indent, at, inside - indent, room],
       Math.floor(room / (size * p.line_height)), p.line_height);
     const n = rows(e, file);
     e.lines = n;
@@ -113,6 +117,15 @@ function inspection(file: LayoutFile, fields: E[], x: number, y: number, w: numb
     at = foot(e) + p.tag_gap_pt;
     return e;
   });
+  if (heading) {
+    const first = children[0].box!, pitch = half(line / k);
+    const gold = styles.styles.small_gold, plain = styles.styles.small;
+    need(gold.font === plain.font && gold.weight === plain.weight && pitch <= first[3], 'heading face');
+    const label = text(heading, 'small_gold', size,
+      [pad, first[1] + (first[3] - pitch) / 2, prefix, pitch], 1, p.line_height);
+    rows(label, file);
+    children.unshift(label);
+  }
   const h = half(last / k) + pad;
   need(h <= room && inside > 0, 'inspection height ' + h + '/' + room);
   return { name: 'inspection', role: 'read', fill: p.shade_fill, radius: p.plate_radius_pt,
@@ -224,13 +237,30 @@ function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: numbe
     floor, slice_pt: host.slice_pt, box: [x, y, cw, h], children };
 }
 
+// Real and explicitly sized windows have no name. The showcase reference
+// is the only named counterpart. Check physical insets as well as the box:
+// own margins can hide a different bottom inset. Entry still belongs to
+// the route; checking rest here would prevent it from observing entrance.
+function firstInset(c: CisternDraw['core']) {
+  const state = c.state(), h = state?.run.overlay, win = c.window(), lay = c.layout();
+  if (!state || h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 1 || h.level !== 2
+      || state.xp.level !== h.level || state.xp.handsShown !== 1 || state.meta.capRow.name !== 'phone'
+      || c.ui().lesson?.device !== 'touch' || (win.name !== null && win.name !== 'phoneSideways')) return false;
+  const sides = referenceInsets(family), box = designBox(family), k = lay.pxPerUnit;
+  return lay.widthPx === win.width && lay.heightPx === win.height && lay.scale === 1
+    && (['top', 'bottom', 'left', 'right'] as const).every(s =>
+      win.insets[s] === sides[s] && lay.insetsPx[s] === k * sides[s])
+    && (['x', 'y', 'width', 'height'] as const).every(a =>
+      lay.safe[a] === k * box[a] && lay.block[a] === lay.safe[a]);
+}
+
 export function transept125Window(c: CisternDraw['core']) {
   const lay = c.layout(), win = c.window();
-  return lay.family === family && c.store.textSizePct() === 125 && win.name === null
+  return lay.family === family && c.store.textSizePct() === 125
     && !c.fixed() && !c.review && c.state()?.meta.start.firstRun === true && !c.state()?.meta.start.modelWay
     && same(c.ui().look, {}) && c.ui().toolKeys === undefined && win.touch && lay.pxPerUnit === 3
     && win.deviceScale === 3 && win.width === W * 3 && win.height === H * 3
-    && Object.values(lay.insetsPx).every(v => v === 0);
+    && ((win.name === null && Object.values(lay.insetsPx).every(v => v === 0)) || firstInset(c));
 }
 
 export function buildTransept125(original: LayoutFile, draw: CisternDraw, retained = false): LayoutFile {
@@ -246,8 +276,9 @@ export function buildTransept125(original: LayoutFile, draw: CisternDraw, retain
     && m?.name === 'rest' && !m.before && !m.parts.swap && m.chosen == null && m.parts.tools === 1
     && m.parts.cards.length === hand.cards.length && m.parts.cards.every(a => a.light === 1 && a.rise === 1 && !a.fall)
     && screen.id === HAND_STANDARD.id && screen.moment === HAND_STANDARD.moment, 'outside rest');
+  const inset = firstInset(c);
   need(transept125Window(c) && win.touch && k === 3 && win.deviceScale === k && W * k === win.width && H * k === win.height
-    && Object.values(lay.insetsPx).every(v => v === 0) && lay.family === family && pct === 125
+    && (inset || Object.values(lay.insetsPx).every(v => v === 0)) && lay.family === family && pct === 125
     && file === loadedLayout(screen.id, screen.moment, family, pct) && file === room.sibling(screen.moment)
     && file.shape === family && file.text_scale === scale && original !== file && original.screen_id === screen.id
     && oneOpen(file.elements) && ui.handOpen != null && !!hand.cards[ui.handOpen]
@@ -319,10 +350,10 @@ export function buildTransept125(original: LayoutFile, draw: CisternDraw, retain
       return { upper, tag: Math.max(foot(plate) + gap, gearFoot + clear), rail: foot(plate) };
     };
   }
-  const { elements, cards, tools, sheets, hosts } = table125(file, state, ui, lay, wave, lane);
+  const { elements, cards, tools, sheets, hosts } = table125(file, state, ui, lay, wave, lane, inset);
   const detail = ui.handDetail;
   need(contact !== 'mixed' && (!detail || contact), 'mixed contact');
-  let sheet: E | undefined;
+  let sheet: E[] | undefined;
   if (contact) {
     const { rest, frame, page, taps } = contact, tap = taps.waiting(rest.pointer);
     const target = page?.controls.find(e => e.id === rest.id);
@@ -350,7 +381,7 @@ export function buildTransept125(original: LayoutFile, draw: CisternDraw, retain
       for (const [i, row] of cards.entries()) row.part = i === at ? 'card.frame.gold' : hosts[i].part;
     }
   }
-  if (sheet) elements.push(sheet);
+  if (sheet) elements.push(...sheet);
   if (lessonPlate) {
     need(due && handLessonPlates(due, { elements }, { elements: [lessonPlate] }).length === 1, 'plate collision');
     elements.push(lessonPlate);
@@ -361,8 +392,66 @@ export function buildTransept125(original: LayoutFile, draw: CisternDraw, retain
 type Lane125 = (title: E, pill: E, gearEnd: number, gearFoot: number, far: number) =>
   { upper: number; tag: number; rail: number };
 
+// The inset block leaves no useful column beside a card. Use the ends of
+// the count row, not the system insets; include overhanging paint in the
+// exclusion and test words against the entire owner's hit, not its centre.
+function pockets(file: LayoutFile, lay: WindowLayout, faces: Face[], cards: E[], tools: E[]): E[][] {
+  const k = lay.pxPerUnit, start = lay.safe.x / k, end = start + lay.safe.width / k;
+  const top = Math.max(...cards.map(foot)) + guard, bottom = (lay.safe.y + lay.safe.height) / k;
+  let lo = end, hi = start;
+  for (const tool of tools) {
+    const [x, , w] = tool.box!;
+    lo = Math.min(lo, x);
+    hi = Math.max(hi, x + w);
+    for (const child of tool.children!) {
+      const [dx, , width] = child.box!;
+      lo = Math.min(lo, x + dx);
+      hi = Math.max(hi, x + dx + width);
+    }
+  }
+  const west = { x: start, w: lo - guard - start }, east = { x: hi + guard, w: end - hi - guard };
+  need(top < bottom && Math.min(west.w, east.w) > 2 * kitInset({}, file), 'no lower pockets');
+  function forHit(owner: E) {
+    const [x, y, width, height] = owner.box!;
+    const near = x + width / 2 < (start + end) / 2 ? west : east;
+    const far = near === west ? east : west;
+    function put(side: typeof west, body: E[], join?: { heading?: E }) {
+      need(body.length, 'empty pocket');
+      const plate = inspection(file, body, side.x, top, side.w, bottom, k, join);
+      for (const line of plate.children!) {
+        const [dx, dy, w] = line.box!, left = side.x + dx;
+        const separation = Math.max(left - (x + width), x - (left + w), plate.box![1] + dy - (y + height));
+        need(separation >= floors.finger_pt / 2, 'obscured detail');
+      }
+      return plate;
+    }
+    return { near, far, put };
+  }
+  const readings = faces.map((o, i) => {
+    const { near, far, put } = forHit(cards[i]);
+    const name = named(o.card.item!), partner = fact(o.partner!), extra = o.body.slice(1).map(fact);
+    if (!o.mount) {
+      const result = [put(near, [partner], { heading: name })];
+      if (extra.length) result.push(put(far, extra, {}));
+      return result;
+    }
+    // Keep stage and benefit together. When the benefit needs two lines,
+    // give it a side label instead of spending a third line on the stage.
+    const stage = fact(o.mount.stageWord), effect = fact(o.mount.benefit);
+    if (wide(effect, 'small', floors.text_pt * scale) > far.w - 2 * kitInset({}, file)) {
+      return [put(far, [name, ...extra, partner]), put(near, [effect], { heading: stage })];
+    }
+    return [put(far, [stage, effect], { heading: name }), put(near, [...extra, partner], {})];
+  });
+  for (const [i, id] of order.entries()) {
+    const { far, put } = forHit(tools[i]);
+    readings.push([put(far, [key('run.card.help_' + id)], { heading: key('menu.remap.' + id) })]);
+  }
+  return readings;
+}
+
 function table125(file: LayoutFile, state: State, ui: RunUiFacts, lay: WindowLayout, wave: LayoutFile,
-    lane: Lane125) {
+    lane: Lane125, inset: boolean) {
   const hand = state.run.overlay, m = ui.handMoment, k = lay.pxPerUnit;
   need(hand?.kind === 'hand' && m?.name === 'rest', 'not a resting hand');
   const strip = structuredClone(wave.elements.filter(e => !!e.pin));
@@ -428,14 +517,16 @@ function table125(file: LayoutFile, state: State, ui: RunUiFacts, lay: WindowLay
   const pauseFoot = Math.max(pinned(pause, lay).b,
     ...plates.map(e => pinned(e, lay).b - e.box![3] / 2 + pause.box![3] / 2));
   const rightWing = (fields: E[]) => inspection(file, fields, right, Math.max(pauseFoot, rail) + guard, far - right, floor, k);
-  const sheets = faces.map((o, i) => {
+  for (const o of faces) {
     need(same(o.body[0], o.effect) && (!o.mount || saidBy(fact(o.mount.gains)).includes(saidBy(fact(o.mount.name)))),
       'unidentified gain');
+  }
+  const sheets = inset ? pockets(file, lay, faces, cards, tools) : faces.map((o, i) => {
     const fields = [named(o.card.item!), ...o.body.slice(1).map(fact),
       ...(o.mount ? [fact(o.mount.stageWord), fact(o.mount.benefit)] : []), fact(o.partner!)];
-    return i === faces.length - 1 ? inspection(file, fields, edge, gearFoot + guard, x - guard - edge, floor, k)
-      : rightWing(fields);
-  }).concat(order.map(id => rightWing([key('menu.remap.' + id), key('run.card.help_' + id)])));
+    return [i === faces.length - 1 ? inspection(file, fields, edge, gearFoot + guard, x - guard - edge, floor, k)
+      : rightWing(fields)];
+  }).concat(order.map(id => [rightWing([key('menu.remap.' + id), key('run.card.help_' + id)])]));
   // A one-line title takes the centre of its backing in capsOnPlates.
   // Trim both pads equally at the XP boundary, not just the top one.
   const titlePad = Math.min(p.plate_pad_pt[1], margin - pinned(xp, lay).b - clear);
