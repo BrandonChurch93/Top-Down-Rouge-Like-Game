@@ -550,6 +550,45 @@ function owners(f: Frame, lifts: LiftChoice) {
     ...(h?.kind === 'hand' ? h.cards : [])];
 }
 
+// Only after Portal or Tympanum has finished sizing the reading. The
+// original owner keeps its entire top segment, including either corner.
+function frameReading(f: Frame, file: LayoutFile): LayoutFile {
+  const focus = f.ui.handFocus, hand = f.state?.run.overlay;
+  if (hand?.kind !== 'hand' || hand.handNo !== 1 || hand.op !== 1 || f.ui.handMoment?.name !== 'rest'
+    || f.ui.handDetail || !focus || !('card' in focus) || f.ring !== 'card:' + focus.card) return file;
+  const strip = file.elements.find(e => e.name === 'detail strip' && show(e));
+  const card = handCards(file.elements)[focus.card]?.box;
+  if (!strip?.box || !strip.children || !card) return file;
+  const [left, , w, h] = strip.box;
+  const gold = styles.focus_ring.gold;
+  const bar = strip.children.find(e => e.fill === gold && show(e) && e.box?.[1] === 0)?.box;
+  if (!bar || bar[0] !== card[0] - left || bar[2] !== card[2] || bar[3] !== gold_w) return file;
+  const x = bar[0], right = x + bar[2];
+  const leftTop = x === 0 ? gold_w : 1, rightTop = right === w ? gold_w : 1;
+  if (!((x === 0 || x >= 1) && (right === w || right <= w - 1) && h > gold_w + 1 && w > 2)) return file;
+  // Portal and Tympanum already priced each word at its natural width
+  // plus padding. Spend the spare room at the ends of the reading, not
+  // between its fields. Keep the whole group under its owner's gold bar
+  // as far as the inset allows, even when the quick key is for a neighbour.
+  const fields = strip.children.filter(e => e.text_key && show(e)).map(boxed);
+  const span = fields.reduce((sum, e) => sum + width(e), 0) + (fields.length - 1) * gap;
+  let cursor = Math.max(gap, Math.min((x + right - span) / 2, w - gap - span));
+  const children = strip.children.map(e => {
+    if (!e.text_key || !show(e) || span + 2 * gap > w) return e;
+    const field = boxed(e), next = move(field, cursor, field.box[1]);
+    cursor = end(next) + gap;
+    return next;
+  });
+  const edge = (side: string, box: number[]) =>
+    children.push({ name: 'reading rim ' + side, fill: gold, opacity: 0.5, box });
+  if (x > 0) edge('before', [0, 0, x, 1]);
+  if (right < w) edge('after', [right, 0, w - right, 1]);
+  edge('left', [0, leftTop, 1, h - leftTop - 1]);
+  edge('right', [w - 1, rightTop, 1, h - rightTop - 1]);
+  edge('bottom', [0, h - 1, w, 1]);
+  return { ...file, elements: file.elements.map(e => e === strip ? { ...strip, children } : e) };
+}
+
 /** One instance per game. The seal is installed after kit acceptance. A
  * press must start on the very picture returned from a visible submit. */
 export function balconyRail(finish?: (f: Frame, file: LayoutFile) => LayoutFile | null) {
@@ -595,7 +634,7 @@ export function balconyRail(finish?: (f: Frame, file: LayoutFile) => LayoutFile 
       if (!next) return clear();
       const fitted = !portal && finish ? finish(f, next) : next;
       if (!fitted) return clear();
-      laid = fitted;
+      laid = finish && (portal || f.owner === 'pad') ? frameReading(f, fitted) : fitted;
     } catch (error) {
       if (error === unavailable) return clear();
       throw error;

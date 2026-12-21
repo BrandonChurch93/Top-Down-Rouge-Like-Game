@@ -2147,6 +2147,29 @@ it('PC keyboard: both earned hands keep each instruction in its own native plate
 
 import { widthsOwed } from '../../src/ui/own-words';
 
+// The line belongs to one choice. Measure the advances on the returned
+// page, not the padded cells. Leave real air between fields, but no more
+// than an em; centre the group on the owner as far as the strip permits.
+function joinedReading(page: Composed, strip: Rect, owner: Rect, at: string) {
+  const text = page.items.filter(ink).filter(t => inside(t.rect, strip));
+  const spans = text.map(t => {
+    const width = lineMeasure('small', t.weight, t.tracking)!(t.text, t.sizePx);
+    const left = t.rect.x + (t.rect.width - width) / 2;
+    return { left, end: left + width, em: t.sizePx, value: clean(t.text) };
+  });
+  const gaps = spans.slice(1).map((s, i) => s.left - spans[i].end);
+  const first = spans[0], last = spans[spans.length - 1];
+  const half = (last.end - first.left) / 2, mid = owner.x + owner.width / 2;
+  const ideal = Math.max(strip.x + half, Math.min(mid, right(strip) - half));
+  const drift = Math.abs(first.left + half - ideal);
+  const why = at + ' advances ' + JSON.stringify({ spans, gaps, drift });
+  expect.soft(text.every((t, i) => t.align === 'center' && spans[i].left >= t.rect.x
+    && spans[i].end <= right(t.rect)) && gaps.length > 0 && gaps.every((g, i) =>
+    g >= inputs.rule.rows_clear_pt * unitsPerPt(family) && g <= Math.min(spans[i].em, spans[i + 1].em))
+    && drift <= first.em, why).toBe(true);
+  return spans;
+}
+
 // The ordinary ribbon straddles the card rim. Count returned words once by
 // their owner, not by text key, page total, or the separate on-demand read.
 it('PC125 keys: one visible New per earned choice at rest and passive focus, before and after Digit2 Blight Curse', async () => {
@@ -2226,12 +2249,13 @@ it('PC125 keys: one visible New per earned choice at rest and passive focus, bef
           route = plan ? 'protected' : proposals.length ? 'Vault' : laid === carried ? 'carried' : 'ordinary projection';
         }
       }
-      return { page: host.page!, frame: host.frame, source, visible, layout, state, route };
+      return { page: host.page!, frame: host.frame, source, visible, layout, state, route, laid };
     }
 
+    let passive: unknown;
     function show(stage: 'cold' | 'passive' | 'held') {
       const before = unchanged(c);
-      const { page, frame, source, visible, layout, state, route } = install();
+      const { page, frame, source, visible, layout, state, route, laid } = install();
       const at = 'PC125 H' + n + ' ' + stage + ' ' + route + ' focus=' + JSON.stringify(c.ui().handFocus ?? null);
       focus.sees(c.screen());
       expect(focus.on(c.screen(), page.controls), at).toBe('card:0');
@@ -2256,6 +2280,20 @@ it('PC125 keys: one visible New per earned choice at rest and passive focus, bef
       for (const key of lessons) {
         const labels = lines(page, words(key));
         expect.soft(labels.filter(whole).length, at + ' ' + key).toBe(n === 1 ? 1 : 0);
+      }
+      if (n === 1 && stage !== 'cold') {
+        const [x, y, width, height] = laid.elements.find(e => e.name === 'detail strip')!.box!;
+        const strip = { x, y, width, height }, owner = target(page, 'card:0').drawn;
+        const spans = joinedReading(returned[0]!, strip, owner, at);
+        const edges = items.flatMap(i => i.kind === 'rect' && i.fill && whole(i) && i.fill.alpha > 0
+          && inside(i.rect, strip) && !inside(strip, i.rect)
+          ? [[i.rect.x, i.rect.y, i.rect.width, i.rect.height, i.fill.color, i.alpha * i.fill.alpha]] : []);
+        const { gold, gold_w } = detailStyles.focus_ring;
+        expect.soft([c.ui().handFocus, picks(), state.charges, seen(c)], at).toEqual([{ card: 0 }, [], charges, []]);
+        expect.soft(edges, at + ' reading owner').toContainEqual([owner.x, y, owner.width, gold_w, parseInt(gold.slice(1), 16), 1]);
+        const view = { strip, spans, edges, controls: shapes(page) };
+        if (stage === 'passive') passive = view;
+        else expect.soft(view, at + ' stable reading and complete perimeter').toEqual(passive);
       }
       if (stage === 'held') return page;
       const cards = page.controls.filter(t => !t.unseen && t.id.startsWith('card:'));
@@ -2366,5 +2404,119 @@ it('PC125 keys: one visible New per earned choice at rest and passive focus, bef
     expect([picks(), seen(c), c.state()!.charges]).toEqual([[1], lessons, charges]);
     expect(c.state()!.build.weapons.filter(w => w.item === faces[1]!.card.item).map(w => w.rank)).toEqual([faces[1]!.card.rank]);
     focus.sees(c.screen());
+  }
+}, RIDES_LOOP_MS);
+
+import { sizeAt as stripSize } from '../../src/ui/text-size';
+
+// The broad, bright segment still belongs to one card. The thin returns
+// enclose ONE reading, not three columns. Inspect the returned frame.
+it('earned H1: a continuous inset edge joins the entire reading to just its owner (125 keys / 150 pad)', async () => {
+  for (const size of [125, 150]) {
+    const pad = size === 150, forms = formsOf(), device = pad ? 'controller' : 'keys';
+    await forms.hold(family, size);
+    const c = createCore({ window: windowOf('wide'), seed: SEED, handMoment: true, forms: forms.state });
+    const focus = new Focus(), lifts = new LiftChoice(), rail = handSconce(true);
+    const reader = new pad1079.PadReader(), id = 'Xbox Wireless Controller';
+    const poll = (n = -1) => reader.read({ connected: true, axes: [0, 0, 0, 0], id,
+      buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: i === n })) }, false, false, c.bindings());
+    c.setTextSize(size);
+    c.setAttached(pad ? { controller: true, pad: id } : { keyboard: true, controller: false });
+    if (pad) poll();
+    c.setRideDevice(device);
+    c.act('menu.title.ride');
+    earn(c, 1);
+    const state = c.state()!, screen = c.screen(), layout = c.layout(), faces = captureHandFaces(state);
+    expect(faces[0]!.card.item).toBe('knight_lance');
+    const get = (s: string, m: string) => loadedLayout(s, m, family, size);
+    const sibling = (m: string) => get(screen.id, m);
+    const source = sibling(formMoment(screen.id, screen.moment!, family, size))!;
+    const body = source.elements.flatMap(e => e.children ?? []).find(k => k.name.endsWith(' stat 1'))!;
+    const host: { page: Composed | null; frame: HandFrame | null } = { page: null, frame: null };
+    function draw() {
+      const ui = c.ui(), view = c.view(), flashing = c.flashing(), before = unchanged(c);
+      const clear = () => c.state() === state && c.ui() === ui && c.layout() === layout && !c.fixed()
+        && c.screen().moment === screen.moment && c.screen().id === screen.id && !c.asking() && !c.halted()
+        && !c.fading() && !c.banner() && !c.holding() && !state.run.frozen && !state.run.pause && !state.run.end
+        && !ui.controllerLost && ui.lesson?.device === device && ui.handMoment?.name === 'rest'
+        && forms.state(family, size) === 'held' && c.store.textSizePct() === size;
+      const room = roomUnderBanner(screen.id, source, screen.moment, c.banner(), sibling);
+      const file = bound(screen.id, source, state, ui, !c.fixed(), room.sibling, view, flashing);
+      const carried = overRide(underBanner(screen.id, c.saveStands(), file, get)!);
+      const options: ComposeOptions = { overScene: true, words, nameOf, deviceScale: c.window().deviceScale,
+        scroll: {}, shut: c.shut, cut: p => !!COMMITTED.parts[p], well: (p, r) => wellOf(COMMITTED, p, r),
+        iconWidth: (p, h) => iconWidth(COMMITTED, p, h) };
+      const lastDevice = pad ? 'pad' as const : 'keys' as const;
+      const command = () => ({ ...host, focus, lifts, lastDevice, codes: lifts.sources(), mixed: false,
+        controls: host.page?.controls ?? [], priorScreen: host.page ? screen.id : null,
+        clear: clear(), openingClear: !host.page && widthsOwed() === null });
+      const plans: ReturnType<typeof rail.propose>[] = [];
+      const laid = handPortico({ core: c, screen, layout, room, carried, state, ui, view, flashing,
+        contact: null, options }, r => {
+        const p = rail.propose(r.carried, { ...r, facts: r.ui, command }, f =>
+          JSON.stringify([screen, false, layout, size, options.scroll, c.saveStands(), f.elements]));
+        plans.push(p);
+        return p?.laid ?? null;
+      });
+      expect(laid).toBe(plans[0]?.laid);
+      const page = compose(laid, layout, options), frame = plans[0]!.seal(page)!;
+      host.page = page;
+      host.frame = frame;
+      focus.sees(screen);
+      const ring = focus.on(screen, page.controls), shown: Composed[] = [];
+      expect(frame.current(source, page)).toBe(true);
+      frame.submit(page, { visible: clear, render(p) { shown.push(p); return p; } });
+      expect(shown).toHaveLength(1);
+      expect(shown[0]).toBe(page);
+      expect([unchanged(c), seen(c)]).toEqual([before, []]);
+      return { page: shown[0]!, laid, ring };
+    }
+    let shot = draw();
+    const stable = shapes(shot.page);
+    for (const [n, f] of faces.entries()) {
+      if (n) {
+        const move = pad ? poll(pad1079.PAD.right).intents[0]! : keyIntent('ArrowRight', 'hand', false, c.bindings())!;
+        expect(c.pressed()).toBe(true);
+        expect(takeIntent(c, focus, shot.page.controls, move)).toBe('screen');
+        if (pad) poll();
+      }
+      const key = 'card:' + n;
+      expect(focus.peek(screen, shot.page.controls)).toBe(key);
+      c.handFocus(target(shot.page, key));
+      c.step();
+      shot = draw();
+      const { page, laid, ring } = shot;
+      expect([ring, shapes(page)]).toEqual([key, stable]);
+      const a = target(page, key).drawn;
+      const [x, y, w, h] = laid.elements.find(e => e.name === 'detail strip')!.box! as [number, number, number, number];
+      const b = { x, y, width: w, height: h };
+      expect(inside(b, layout.safe)).toBe(true);
+      expect(page.items.filter(i => i.kind === 'rect' && i.alpha > 0 && i.fill?.alpha
+        && inside(i.rect, b) && inside(b, i.rect))).toHaveLength(1);
+      expect(page.controls.some(t => !t.unseen && meets(t.drawn, b))).toBe(false);
+      const text = page.items.filter(ink).filter(t => inside(t.rect, b));
+      const read = [f.rankWord, f.element, ...f.body.slice(1), f.mount?.stageWord, pad ? f.partner : f.mount?.benefit];
+      expect(text.map(t => clean(t.text))).toEqual(read.flatMap(l => l ? [clean(words(l.key, l.vars))] : []));
+      joinedReading(page, b, a, size + ' ' + key);
+      expect(text.every(t => (t.fit ?? 1) === 1 && t.sizePx === stripSize({ ...body, style: 'small' }, source)
+        && !t.ends && !t.fade && (!t.clip || inside(t.rect, t.clip)))).toBe(true);
+      const { gold, gold_w } = detailStyles.focus_ring;
+      const edges = page.items.flatMap(i => i.kind === 'rect' && i.fill && i.alpha * i.fill.alpha > 0
+        && inside(i.rect, b) && !inside(b, i.rect) && (!i.clip || inside(i.rect, i.clip))
+        ? [[i.rect.x, i.rect.y, i.rect.width, i.rect.height, i.fill.color, i.alpha * i.fill.alpha]] : []);
+      const color = parseInt(gold.slice(1), 16);
+      expect(edges).toContainEqual([a.x, y, a.width, gold_w, color, 1]);
+      const start = x === a.x ? gold_w : 1, end = right(a) === right(b) ? gold_w : 1;
+      const rim = [[x, y, a.x - x, 1], [right(a), y, right(b) - right(a), 1],
+        [x, y + start, 1, h - start - 1], [right(b) - 1, y + end, 1, h - end - 1],
+        [x, foot(b) - 1, w, 1]]
+        .filter(r => r[2]! > 0);
+      expect.soft(edges.length, size + ' ' + key + ' one owner and one perimeter, no dividers')
+        .toBe(1 + rim.length);
+      expect.soft(edges.filter(e => e[5]! < 1 && e[5]! >= .35 && e[4] === color).map(e => e.slice(0, 4)),
+        size + ' ' + key + ' continuous returns').toEqual(expect.arrayContaining(rim));
+      expect(edges.every(([x, y, width, height]) => text.every(t =>
+        !meets(t.rect, { x: x!, y: y!, width: width!, height: height! })))).toBe(true);
+    }
   }
 }, RIDES_LOOP_MS);
