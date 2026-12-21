@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 21, 2026, status 533. Phase 2 on Astra. MEASURED: the Lance healing text sat under the wrong card and lost its border while 2 was held. The grouped reading now keeps its edge in focused tests, 19/21 before and 21/21 after. Wider checks in progress. Missing tips reproduced in both phone orientations with safe areas. Main and play copy unchanged. Play review 1 open; work continues.
+
 - Dec 21, 2026, status 532. Phase 2 on Astra. MEASURED on trial 1216: both instructions stayed in place through all six sampled pictures of the PC choice. Blight Curse equipped once, no charge spent. One New ribbon per card at Levels 2 and 3. Not on main or the play copy. Play review 1 open; work continues.
 
 - Dec 21, 2026, status 531. Phase 2 on Astra. MEASURED PC 125 percent: opening now shows one New per card and stationary instructions through focus. The two tips then vanished during selection. Later isolated tests fixed that and the second offer labels. Joined for broader checks, not released. Trial 1163 recorded. Main and play copy unchanged. Play review 1 open; work continues.
@@ -1785,9 +1787,17 @@ Dec 21, 2026, status 532. LOOKED AT and shared. Private PC run at Text 125 in so
 - Dusk Knight - Screenshot 792 - Both Tips During the Blight Curse Pick - 960x540.jpg
 - Dusk Knight - Screenshot 793 - Blight Curse Equipped at Level 3 - 960x540.jpg
 
-Next screenshot number: 794.
+Dec 21, 2026, status 533. LOOKED AT and shared. Y1254 PC at 125 percent text in software Chromium, 1920 by 1080 reduced to half. Before the grouped reading fix, not main, hosted play or device proof. Halo appears to heal under Trolls Heart. Thunder Bell is offered, not chosen. Working art, not approved.
+- Dusk Knight - Screenshot 794 - Lance and Halo in Focus - 960x540.jpg
+- Dusk Knight - Screenshot 795 - Holding 2 Before the Pick - 960x540.jpg
+- Dusk Knight - Screenshot 796 - Blight Curse on Release - 960x540.jpg
+- Dusk Knight - Screenshot 797 - Thunder Bell at Level 3 - 960x540.jpg
+
+Next screenshot number: 798.
 
 ## Clock
+
+Dec 21, 2026, status 533. MEASURED 2:45 PM MT: previous status 2:24 PM. Phase 2 build 315.19 h. Game quality 0 used, 18 h left. Film quality 0 used, 18 h left. Project score and lowest unit UNKNOWN, no comparison sets. Film renders and ElevenLabs credits 0.
 
 Dec 21, 2026, status 532. MEASURED 2:17 PM MT: previous status 1:48 PM. Phase 2 build 314.74 h. Game quality 0 used, 18 h left. Film quality 0 used, 18 h left. Project score and lowest unit UNKNOWN, no comparison sets. Film renders and ElevenLabs credits 0.
 
@@ -2311,6 +2321,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 21, 2026, status 533. Keep the Lance explanation together at its natural width, under its owner where room allows. Retain the border until release, no earlier pick. Test inset layouts separately from zero insets. No smaller words, covered choices or credit for an unseen tip. Keep equal margins, centered heading and level plate. No new reference, override, approval or Planner pick.
 
 - Dec 21, 2026, status 532. Keep the two tips separate from the credit for seeing them. Test a continuous edge tying the Halo line to the Lance before changing the layout. Separate the three tablet routes; do not extend the timeout. Compare each card row and its detail pane, not one card alone. No new reference, override, approval or Planner pick.
 
@@ -3482,6 +3494,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 21, 2026, status 533. Verify the grouped reading on the built page. At 150 percent upright, the current long press panel does not fit alongside the protected rows. At 125 percent sideways, check room beside the tools without splitting title from meaning. Both are static findings. O2673 remains 15 marked exceptions, not passes. O1569 Greatsword pictured as Lance on Loadout. Tablet release and next offer, full types, release and hardware timing UNKNOWN. Lead disk below reserve. No local builds, cleanup or local notes sync.
 
 Dec 21, 2026, status 532. O2673: 15 first-hand layout exceptions, not passes. O1569: Greatsword still pictured as Lance on Loadout. Check the new focus edge in motion. Verify an earned tablet Level 3 and release without spending. Full types, release gate and hardware timing UNKNOWN. Lead disk below reserve: no local builds, cleanup or notes sync; use isolated machines. Keep notes packet until sync.
 
@@ -5593,6 +5607,10 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 21, 2026, status 533. MEASURED W1262: only hand-balcony.ts and hand-wide-earned-detail.test.ts changed from W1242. Source and test join root 0ed26de1f53c9bab4c05d3f8dc055acf2cbe59de. Q6 same 21 names before and after, two failing cases then all pass. Plan across six cuts 168 files, 227 suites, 1502 ordinary, 15 marked; startup 13 separate. No new total claimed.
+Separate tests on W1216, not in the join. Y1257 upright 150 with top 59 bottom 34: 20/21, missing first tip. Y1258 sideways 125 with sides 59 bottom 20: 20/21, neither tip shown or credited, both on control. Reconcile additions to the same test file before changing layouts.
+Y1259 tablet 150 assisted observer stopped after one Lance pick at gate 646. XP 3, two moves delivered, second consumption unknown. No lift, post-pick Resume, second offer or stills established. Do not infer the cause or repeat unchanged.
+
 Dec 21, 2026, status 532. MEASURED on 1216: seven disjoint native groups, 168 files, 227 suites, 1501 ordinary passes and 15 known O2673 marks (4 first tip, 9 tools, 2 spacing). Startup 13 separate. Reduced types only. No promotion.
 Separate checks: PC focus outline 20/21 before and 21/21 after. First tablet comparison timed out at 11/12. Earlier geometry probe 20/21 expected a single card. Keep both failures. Replacements are test-only. PC audit SHA256 b4ef4949f82c3f4d75771e1df9e367761ccbf72e9d0456ac245944031b9f0868.
 
@@ -6434,6 +6452,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 21, 2026, status 533. MEASURED 2:45 PM MT: ten active Astra helpers. Y1263 and Y1264 paired page builds, Y1265 startup, Y1266 reduced types, Y1267 to Y1270 and Y1274 five disjoint cuts, Y1258 landscape layout. Browser only after both builds match. Test team 80 min including six to drain. Y1271 stopped before testing on a monitoring gap during install; no result. Y1260 notes only.
+
 Dec 21, 2026, status 532. MEASURED 2:18 PM MT: three Astra checks active. Y1252 tablet, Y1253 card and pane geometry, Y1254 independent focus build after Y1247 stopped. Y1248 holds its build for matching. Fewer than ten: broad checks complete; only these independent checks ready amid the disk stop. No browser until two clean builds match.
 
 Dec 21, 2026, status 531. MEASURED 1:36 PM MT: eleven active Astra helpers. Y1221 to Y1225 five disjoint test sets, Y1226 reduced types, Y1227 startup, Y1228 and Y1229 matched PC and tablet builds. 80 min including six to drain, AB 265/530 s, C 90/180, W 200/400, P 320/640, broad S 480/960, boot S 240/480, D 100/220. Two static reviews: Y1230 tablet release observer, Y1231 grouping one detail with its card. Y951 notes only on request.
@@ -6851,6 +6871,8 @@ none
 none
 
 ## Push log
+
+- Dec 21, 2026, status 533. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e and trial/level-up-1216 7a5f91e899e4ef99a88eb968e3eca85960fc39f6 unchanged. No game promotion. Notes only over ca8937c2a4fe145b0889e9cdb3fbfc65e3a93012. STATED about 36 percent, Jan 13, 2027 tentative.
 
 - Dec 21, 2026, status 532. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e unchanged. trial/level-up-1216 7a5f91e899e4ef99a88eb968e3eca85960fc39f6 directly over ee8179838643f59345007da5f167e349c6710176. Four source and three test changes. Notes only over 97e98899ed9dea9e20bff45785b6be00d31a3893. STATED about 36 percent, Jan 13, 2027 tentative.
 
@@ -7319,6 +7341,8 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 21, 2026, status 533. MEASURED and LOOKED AT. Y1254 picture 150: Halo detail stretched across all three columns. At 153 a gold line remains under the Lance, full rim gone. At 157 both instructions visible, step 5 of 24 on release. One Blight Curse pick at gate 614. Both tips credited at close 163. No tool charge spent, no repeated tips at Level 3. Picture 309 shows Thunder Bell, Iron Bulwark and Longbow. Three assisted resumes, not a performance pass.
 
 - Dec 21, 2026, status 532. MEASURED and LOOKED AT. Y1228: at rest 144 then focus 145. Separate New in detail, not another ribbon. Pictures 152 to 157 show both tips at 266 and 799.5 on the choice at gate 612, not a claim for all 24 steps. Both credited at close 158, one Blight Curse. Earned Level 3 at 55 kills. Three assisted resumes after stalls. Not a performance pass.
 
