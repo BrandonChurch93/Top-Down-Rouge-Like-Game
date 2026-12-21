@@ -3,6 +3,8 @@
 // it exports `screens` (the screen ids it binds) and `bind` (src/ui/bind.ts, Binder). A file is found by
 // being there: nothing is listed by hand, so two people add binders without touching one file.
 import type { BinderModule } from './bind';
+import { ordinaryGuild } from './binders/g2/hand-guild';
+import { secondNave } from './binders/g2/hand-nave';
 import { handRestStrip } from './binders/hand-parts';
 import { screens as HAND_SCREENS } from './binders/level_up';
 import type { State } from '../sim/contract/index';
@@ -58,6 +60,9 @@ export function bound(screen: string, file: LayoutFile, state: State | null, ui:
     }
   }
   const ordinary = bindOne(screen, file, state, ui, live, sibling, view, flashing);
+  if (live && state && file.shape === 'computer' && screen === file.screen_id && state.run.overlay?.kind === 'hand')
+    return ordinaryGuild(file, ordinary, state, ui as RunUiFacts)
+      ?? secondNave(file, ordinary, state, ui as RunUiFacts) ?? ordinary;
   if (live && state && file.shape === 'sideways_phone' && file.text_scale === 1 &&
       state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 2 && screen === file.screen_id)
     return secondTransept(file, ordinary, state, ui as RunUiFacts, sibling, view, flashing);

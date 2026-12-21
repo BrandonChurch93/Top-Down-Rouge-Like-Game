@@ -19,6 +19,7 @@ interface Draw {
   core: Core; state: ReturnType<Core['state']>; facts: RunUiFacts;
   room: Roomed; layout: WindowLayout; moment: RunUiFacts['handMoment'];
   view: unknown; flashing: string; options: ComposeOptions;
+  earned?: true;
 }
 
 const tag = 'run.card.badge_new', label = 'run.card.rank_new';
@@ -67,7 +68,8 @@ export function bindHandCaption(original: LayoutFile, draw: Draw): LayoutFile {
     if (form !== HAND_STANDARD.moment && form !== 'hand_held_card') return original;
     if (!state || h?.kind !== 'hand' || h.banishAsk !== null || (h.handNo === 1 && h.op < 2) ||
         state.run.gateTick < h.inputFrom || state.run.end || state.run.pause || state.run.frozen ||
-        !facts.lesson || facts.handMode !== 'pick' || facts.controllerLost || facts.handDetail || facts.handFocus ||
+        !facts.lesson || facts.handMode !== 'pick' || facts.controllerLost || facts.handFocus ||
+        (facts.handDetail && (!draw.earned || !('card' in facts.handDetail))) ||
         moment?.name !== 'rest' || moment !== facts.handMoment || state !== core.state() ||
         facts !== core.ui() || layout !== core.layout() || view !== core.view() || flashing !== core.flashing() ||
         core.fixed() || core.halted() || core.holding() || core.asking() || core.review !== null ||
@@ -87,9 +89,20 @@ export function bindHandCaption(original: LayoutFile, draw: Draw): LayoutFile {
     if (JSON.stringify(current) !== JSON.stringify(original)) return original;
     const rows = handCards(current.elements);
     if (rows.length !== h.cards.length || rows.some(row => !current.elements.includes(row))) return original;
-    const page = compose(current, layout, options);
+    // Only the ordinary earn may carry a finger read. The entire covered
+    // row stays native, including its concealed rank. The sheet's own New
+    // is never evidence for a badge on this or any other card.
+    const detail = facts.handDetail;
+    const covered = detail && 'card' in detail ? detail.card : null;
+    if (covered !== null) {
+      const row = rows[covered];
+      const sheets = current.elements.filter(e => e.role === 'read' && e.name.startsWith('detail card '));
+      if (!row || sheets.length !== 1 || sheets[0].hidden || sheets[0].name !== 'detail ' + row.name) return original;
+    }
+    let page: Composed | undefined;
     const hide: LayoutElement[] = [];
     for (const [i, row] of rows.entries()) {
+      if (i === covered) continue;
       const card = h.cards[i];
       if (!card.isNew || !card.item || card.held || card.item === state.meta.start.loan) continue;
       const children = row.children ?? [];
@@ -99,7 +112,9 @@ export function bindHandCaption(original: LayoutFile, draw: Draw): LayoutFile {
       const rank = ranks[0];
       if (ranks.length !== 1 || tags.length !== 1 || !tags[0].name.startsWith('badge ') ||
           rank.hidden || rank.text_key !== label || rank.text !== undefined || rank.icon || rank.part ||
-          rank.children || rank.control || !printed(row, tags[0], current, page, layout)) return original;
+          rank.children || rank.control) return original;
+      page ??= compose(current, layout, options);
+      if (!printed(row, tags[0], current, page, layout)) return original;
       hide.push(rank);
     }
     if (!hide.length) return original;

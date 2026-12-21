@@ -3,6 +3,7 @@ import { iconWidth } from '../ui/beside';
 import type { Roomed } from '../ui/binders/g2/banner-room';
 import { prepareGrotto } from '../ui/binders/g2/hand-grotto';
 import { PANE } from '../ui/binders/hand-detail';
+import { handCards, handWhole } from '../ui/binders/hand-parts';
 import { platesOf } from '../ui/binders/teach_captions';
 import { bound } from '../ui/bound';
 import { pctOf } from '../ui/chest-extras';
@@ -105,8 +106,25 @@ export function drawCistern(original: LayoutFile, draw: CisternDraw,
   const prepared = prepareGrotto(rest, state, local, lay, deviceScale);
   if (!prepared) return original;
   local.handDetail = detail;
-  const laid = prepared(rest, state, local, lay);
-  if (!laid) return original;
+  const pageFile = prepared(rest, state, local, lay);
+  if (!pageFile) return original;
+  // Isolate the visible rims and the depth written later by prepareHand.
+  const laid = structuredClone(pageFile);
+  if (detail && 'card' in detail && detail.card !== facts.handOpen) {
+    const pair = handWhole(laid.elements), rows = handCards(laid.elements);
+    const reading = rows[detail.card];
+    if (!pair || facts.handOpen == null || pair.row !== rows[facts.handOpen] ||
+        pair.whole.name !== PANE || pair.whole.control !== 'card:' + facts.handOpen ||
+        pair.whole.state !== 'selected' || !reading || reading.state !== undefined ||
+        [pair.whole, ...rows].some(e => e.off || e.part !== 'card.frame.default')) return original;
+    // The open row and pane keep their picks. Only the pane and the row
+    // it describes share the held glow, even after the tap slides away.
+    delete pair.row.state;
+    pair.row.picked = true;
+    pair.whole.picked = true;
+    pair.whole.state = 'held';
+    reading.state = 'held';
+  }
   if (contact) {
     const part = platesOf(laid.elements)[0]?.plate.part;
     const page = compose(laid, lay, { overScene: true, words, nameOf, deviceScale, scroll: {}, shut: core.shut,
@@ -114,7 +132,5 @@ export function drawCistern(original: LayoutFile, draw: CisternDraw,
       iconWidth: (p, h) => iconWidth(COMMITTED, p, h) });
     if (!part || !continuous(contact, source, page, part, grip)) return original;
   }
-  // A later prepareHand writes depth. No child of this frame may feed back
-  // into the carried source, a previous frame or the unmodified fallback.
-  return structuredClone(laid);
+  return laid;
 }

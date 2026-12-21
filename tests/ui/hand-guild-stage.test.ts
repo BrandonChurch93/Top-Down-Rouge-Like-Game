@@ -450,3 +450,77 @@ it('Rejects an interruption and the Banish prompt without paying or consuming a 
   expect(c.state()!.charges).toEqual(charges);
   expect(seen(c)).toEqual([FIRST_CARD]);
 });
+
+import { bind as bindRawHand } from '../../src/ui/binders/level_up';
+
+it('Stages both current ordinary hands from one deal but rejects altered or borrowed pictures', () => {
+  const { c } = second(), p = fresh(c), q = fresh(c);
+  expect(p.state).toBe(q.state);
+  expect(p.ui).toBe(q.ui);
+  expect(p.carried).not.toBe(q.carried);
+  for (const f of [p, q]) {
+    expect(f.current()).toBe(true);
+    expect(platesOf(f.carried.elements)).toHaveLength(1);
+  }
+  const stamp = () => JSON.stringify([p, q, c.replay()]);
+  const before = stamp();
+
+  // Positive control: the actual level-up binder before bound's ordinary projection.
+  const raw = { ...p.source, elements: structuredClone(p.source.elements) };
+  bindRawHand(raw.elements, { file: raw, carried: p.source, screen: p.screen.id, state: p.state, ui: p.ui,
+    sibling: m => p.held(p.screen.id, m), view: p.view, flashing: p.flashing });
+  expect(platesOf(raw.elements)).toHaveLength(0);
+  const untouched = structuredClone(raw);
+  type Pull = Parameters<typeof guildHand>[0];
+  function stage(f: Request, carried: LayoutFile) {
+    let checks = 0;
+    const request: Pull = { ...f, carried, current(actual) {
+      expect(actual).toBe(request);
+      checks++;
+      return f.current();
+    } };
+    const result = guildHand(request);
+    expect(result, 'A current hand must stage, not fall back to its carried page').not.toBeNull();
+    expect(checks).toBeGreaterThanOrEqual(2);
+    expect(result).not.toBe(carried);
+    return result!;
+  }
+  const reference = stage(p, raw);
+  expect(platesOf(reference.elements)).toHaveLength(1);
+  const first = stage(p, p.carried);
+  expect(first).toStrictEqual(reference);
+  expect(stage(q, q.carried)).toStrictEqual(reference);
+  expect(stamp()).toBe(before);
+  expect(raw).toStrictEqual(untouched);
+
+  let calls = 0;
+  const veto: Pull = { ...p, current(actual) {
+    expect(actual).toBe(veto);
+    return ++calls === 1;
+  } };
+  expect(guildHand(veto)).toBeNull();
+  expect(calls).toBe(2);
+
+  // Deliberately permissive owner: rejection must not rely on fresh's stamp.
+  const open = { ...p, current: () => true };
+  expect(guildHand({ ...open, carried: first })).toBeNull();
+  expect(guildHand({ ...open, carried: structuredClone(p.carried) })).toBeNull();
+  expect(guildHand({ ...open, layout: { ...p.layout } })).toBeNull();
+  expect(guildHand({ ...open, ui: { ...p.ui } })).toBeNull();
+  const line = platesOf(p.carried.elements)[0].lines[0];
+  expect(line.text_key).toBe(CARD_TOOLS);
+  line.text_key = FIRST_CARD;
+  try { expect(guildHand(open)).toBeNull(); }
+  finally { line.text_key = CARD_TOOLS; }
+  const pay = p.carried.elements.find(e => e.name === 'tool skip')!.children!.find(e => e.part === 'badge.count.wide')!;
+  const xp = pay.vars!.xp;
+  expect(Number.isFinite(Number(xp))).toBe(true);
+  pay.vars!.xp = Number(xp) + 1;
+  try { expect(guildHand(open)).toBeNull(); }
+  finally { pay.vars!.xp = xp; }
+  expect(stamp()).toBe(before);
+  expect(stage(p, p.carried)).toStrictEqual(reference);
+  expect(raw).toStrictEqual(untouched);
+  expect(stamp()).toBe(before);
+  expect(seen(c)).toEqual([FIRST_CARD]);
+});

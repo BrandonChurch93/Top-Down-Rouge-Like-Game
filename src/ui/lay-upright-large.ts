@@ -11,7 +11,7 @@ import { bound } from './bound';
 import { firstHandLesson, handLessonPlates } from './binders/first-hand-lesson';
 import { captureHandFaces } from './binders/g2/hand-face';
 import type { TransitDraw, TransitPage } from './binders/g2/hand-transit';
-import { oneOpen } from './binders/hand-detail';
+import { oneOpen, REASON } from './binders/hand-detail';
 import { handCards, handRestStrip } from './binders/hand-parts';
 import { clerestoryLook, MUTATION_TAG, uprightCarrier } from './binders/level_up';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from './binders/teach_captions';
@@ -99,12 +99,13 @@ function rect(e: E): Rect {
   return { x, y, width, height };
 }
 
-function build(original: LayoutFile, draw: TransitDraw): LayoutFile {
+function build(original: LayoutFile, draw: TransitDraw, redraw: boolean): LayoutFile {
   const { core: c, state, facts: ui, room, view, flashing } = draw;
   const file = room.file, screen = c.screen(), lay = c.layout(), pct = c.store.textSizePct();
   const h = state?.run.overlay, m = ui.handMoment;
   requireFit(state && state === c.state() && ui === c.ui() && view === c.view() && flashing === c.flashing()
-    && h?.kind === 'hand' && (h.handNo === 1 || h.handNo === 2) && h.op === 1 && h.level === h.handNo + 1 && state.xp.level === h.level && state.xp.handsShown === h.handNo
+    && h?.kind === 'hand' && (h.handNo === 1 || h.handNo === 2) && (redraw ? h.handNo === 2 && h.op === 2 : h.op === 1)
+    && h.level === h.handNo + 1 && state.xp.level === h.level && state.xp.handsShown === h.handNo
     && uprightLargeWindow(c) && oneOpen(file.elements) && ui.handOpen != null && !!h.cards[ui.handOpen]
     && ui.handChain?.from === 1 && ui.handChain.to === 1
     && !state.xp.handQueue.length && !state.run.pause && !state.run.frozen && !state.run.end && !h.banishAsk
@@ -136,11 +137,23 @@ function build(original: LayoutFile, draw: TransitDraw): LayoutFile {
     && (linesTold(lessonWord, lesson, saidBy(lessonWord)) ?? [saidBy(lessonWord)])
       .every(t => (wordWidth(lessonWord, lesson, t) ?? Infinity) <= lessonWord.box![2]), 'lesson text');
   const faces = captureHandFaces(state), hosts = handCards(file.elements);
+  // Only the earned replacement may mix a first upgrade with fresh offers.
+  // Verify the rank against the live build, not the card's position or art.
+  const upgrades = faces.filter(o => !o.card.isNew);
+  if (upgrades.length) {
+    const { card, mount } = upgrades[0];
+    const { weapons, relics } = state.build;
+    const owned = [...weapons, ...relics];
+    requireFit(redraw && upgrades.length === 1 && card.isNew === false && card.kind === 'weapon'
+      && card.rank === 2 && !mount && weapons.some(s => s.item === card.item && s.form === 'base' && s.rank === card.rank - 1)
+      && new Set(faces.map(o => o.card.item)).size === faces.length
+      && faces.every(o => owned.filter(s => s.item === o.card.item).length === (o.card.isNew ? 0 : 1)), 'outside upgrade');
+  }
   requireFit(faces.length === settingNumber('hand_size') && hosts.length === faces.length
     && faces.every(o => !!o.card.item && (o.card.kind === 'weapon' || o.card.kind === 'relic')
-      && o.card.isNew && o.card.rank === 1 && !o.card.held && !o.loan && !o.told.ready
+      && (!o.card.isNew || o.card.rank === 1) && !o.card.held && !o.loan && !o.told.ready
       && o.partners.length === 1 && !!o.partner && !!o.rankWord && o.body.length > 0
-      && same(o.badges, ['run.card.badge_new', ...(o.mount ? [MUTATION_TAG] : [])])), 'outside offer');
+      && same(o.badges, [...(o.card.isNew ? ['run.card.badge_new'] : []), ...(o.mount ? [MUTATION_TAG] : [])])), 'outside offer');
   const strip = structuredClone(hud.elements.filter(e => e.role !== 'pause' && (e.pin || e.role || e.style)));
   bindHud(strip, state);
   const on = handRestStrip(strip), slots = on.filter(e => /^(weapon|relic) slot /.test(e.name));
@@ -160,7 +173,14 @@ function build(original: LayoutFile, draw: TransitDraw): LayoutFile {
   const floor = lay.insetsPx.bottom + rule.inset_plus_pt * k;
   const ready = toolTold(state, h);
   const shift = (lay.heightPx - Math.max(hudTop, floor) - Math.max(...tools.map(e => end(blockRect(lay, rect(e)))))) / k;
-  requireFit(order.every(id => ready[id] === 'ready') && tools.every(e => !e.pin) && shift > 0, 'unavailable tool row');
+  if (redraw) {
+    const spent = tools[order.indexOf('reroll')];
+    requireFit(state.charges.reroll === 0 && spent.off
+      && spent.children?.some(e => e.part === 'button.round.iron')
+      && spent.children.some(e => e.part === 'badge.count' && e.text === '0'), 'spent reroll');
+  }
+  requireFit(order.every(id => ready[id] === (redraw && id === 'reroll' ? 'used' : 'ready'))
+    && tools.every(e => !e.pin) && shift > 0, 'unavailable tool row');
   for (const t of tools) t.box![1] += shift;
   const counts = Math.min(...tools.map(t => t.box![1]));
   const outer = lay.heightPx - Math.max(...tools.map(e => end(blockRect(lay, rect(e)))));
@@ -186,7 +206,7 @@ function build(original: LayoutFile, draw: TransitDraw): LayoutFile {
   return compare(draw, file, faces, hosts, tools, [
     field, pause, ...on.filter(e => !slots.includes(e)), dim, ...slots,
     { name: 'head plate', fill: p.plate_fill, radius: p.plate_radius_pt, box: [...title.box!] }, title, pill,
-  ], pill, plate, lessonWord, fresh, mutation, counts);
+  ], pill, plate, lessonWord, fresh, mutation, counts, redraw);
 }
 
 const geometry = (page: Composed) => page.controls.map(t => [t.id, t.enabled, t.unseen, t.hit, t.drawn]);
@@ -199,7 +219,7 @@ const visible = (e: Item): e is Extract<Item, {kind: 'text'}> => e.kind === 'tex
 // A separate fit for one-open portrait type. The card still owns the
 // entire tap. The named reading rows have no action and never take focus.
 function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[], tools: E[],
-  head: E[], pill: E, plate: E, note: E, fresh: E, mutation: E, counts: number) {
+  head: E[], pill: E, plate: E, note: E, fresh: E, mutation: E, counts: number, redraw: boolean) {
   const { core, facts } = draw, layout = core.layout(), k = layout.pxPerUnit;
   const source = hosts[0].children!, inset = kitInset({}, file), halo = floors.finger_pt / 2 + clear;
   const name = source.find(e => e.style === 'ink_name')!;
@@ -248,7 +268,11 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
     return { children, height: y - clear + inset };
   }
   const reads = faces.map(o => inspector(detail(o)));
-  const help = inputs.tools.order.map(id => inspector([[key('run.card.help_' + id)]]));
+  const help = inputs.tools.order.map((id, i) => {
+    const groups = [[key('run.card.help_' + id)]];
+    if (id === 'reroll' && tools[i].off) groups.push([key(REASON.used(id)!)]);
+    return inspector(groups);
+  });
   const read = facts.handDetail;
   const selected = !read ? null : 'card' in read ? reads[read.card] : help[tools.findIndex(t => t.name === read.tool)];
   requireFit(!read || selected, 'unknown inspector');
@@ -274,7 +298,7 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
   const boxes = faces.map((o, i) => {
     const w = widths[i], side = w >= band + 2 * pad;
     const kind = key(o.kindKey), kindW = width(kind, 'small_bold', small);
-    const stack = kindW + clear + tagW > w;
+    const stack = o.card.isNew && kindW + clear + tagW > w;
     const n = width(named(o.card.item!), 'ink_name', headSize) > w - inputs.foot.clear_pt ? 2 : 1;
     const tags = (stack ? 2 : 1) * (small + clear) + (o.mount ? badge + clear : 0);
     const frameH = 2 * pad + well + clear + small + (side ? 0 : p.pip_pt + clear);
@@ -294,9 +318,11 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
       { name: 'name ground', part: 'floor.parchment', box: [0, 0, w, frameY] },
       { name: 'face', part, slice_pt: host.slice_pt, box: [0, frameY, w, frameH] },
       { name: 'badge ground', fill: p.shade_fill, box: [0, 0, w, stack ? 2 * small + clear : small] },
-      cell(key('run.card.badge_new'), 'badge_gold', fresh, [0, 0, tag, small]),
-      cell(kind, 'small_bold', fresh, [stack ? 0 : tag + clear, stack ? small + clear : 0,
-        stack ? w : w - tag - clear, small]),
+      ...(o.card.isNew ? [
+        cell(key('run.card.badge_new'), 'badge_gold', fresh, [0, 0, tag, small]),
+        cell(kind, 'small_bold', fresh, [stack ? 0 : tag + clear, stack ? small + clear : 0,
+          stack ? w : w - tag - clear, small]),
+      ] : [cell(kind, 'small_bold', fresh, [0, 0, w, small])]),
     ];
     if (o.mount) {
       const cap = structuredClone(mutation);
@@ -324,7 +350,7 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
       cell(evo, 'badge_gold', fresh, plateBox),
       picture(o.partners[0], [start + ew + p.partner_gap_pt, evoY + (small - p.partner_pt) / 2, p.partner_pt, p.partner_pt]));
     for (let j = 0; j < rank; j++) parts.push({ name: 'pip ' + (j + 1), part: 'pips',
-      state: j < o.card.rank ? 'star filled' : 'diamond empty',
+      state: j + 1 < o.card.rank ? 'diamond filled' : j + 1 === o.card.rank ? 'star filled' : 'diamond empty',
       box: [side ? wellX + well + clear : (w - run) / 2 + j * stride,
         side ? artY + (well - run) / 2 + j * stride : artY + well + clear, p.pip_pt, p.pip_pt] });
     const row = { name: 'card ' + id, role: 'row', box: [left, top, w, height], children: parts };
@@ -361,17 +387,26 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
   rail.box![3] -= gap;
   const total = entries.reduce((a, e) => a + e.box![3], 0) + (entries.length - 1) * clear;
   const free = foot(rail) - bottom - halo - total;
+  // 038: the replacement cards, not their reading rail, face the badges.
+  // Exchange the two intact bands. Keep the finger clearance on the card
+  // side of the rail, independent of which inspector (if any) is open.
+  if (redraw) {
+    rail.box![1] = top;
+    for (const card of cards) card.box![1] += rail.box![3];
+    requireFit(handLessonPlates(due, { elements }, { elements: [plate] }).length === 1, 'redraw caption');
+  }
+  const tail = redraw ? halo : 0;
   const cost = (r: typeof selected) => r ? clear + r.height + (help.includes(r) ? Math.max(0, halo - gap) : 0) : inset;
   requireFit(gap >= guard && [null, ...reads, ...help].every(r => cost(r) <= free), 'continuation deficit');
   const space = (free - cost(selected)) / (entries.length + 1);
-  let y = bottom + halo + space;
+  let y = (redraw ? top : bottom + halo) + space;
   for (const entry of entries) {
     entry.box![1] = y;
     y += entry.box![3] + clear + space;
     elements.push(entry);
   }
   if (selected) elements.push({ name: 'inspection', role: 'read', fill: p.shade_fill,
-    box: [safe.x, foot(rail) - cost(selected) + clear, safe.width, selected.height], children: selected.children });
+    box: [safe.x, foot(rail) - tail - cost(selected) + clear, safe.width, selected.height], children: selected.children });
   return { ...file, elements: [...elements, plate] };
 }
 function crownOf(t: Extract<Item, { kind: 'text' }>) {
@@ -386,7 +421,7 @@ function composeProof(file: LayoutFile, draw: TransitDraw) {
     deviceScale: c.window().deviceScale, shut: c.shut, cut: part => COMMITTED.parts[part] !== undefined,
     well: (part, r) => wellOf(COMMITTED, part, r), iconWidth: (part, h) => iconWidth(COMMITTED, part, h) });
 }
-function preflight(file: LayoutFile, draw: TransitDraw) {
+function preflight(file: LayoutFile, draw: TransitDraw, redraw: boolean) {
   const c = draw.core, layout = c.layout(), k = layout.pxPerUnit;
   const page = composeProof(file, draw);
   const rows = handCards(file.elements), ink = page.items.filter(visible);
@@ -442,13 +477,17 @@ function preflight(file: LayoutFile, draw: TransitDraw) {
   requireFit(entries.length === rows.length && within(railBounds, layout.safe), 'legend owner');
   const room = (floors.finger_pt / 2 + clear) * k;
   const cards = targets.filter(t => t.id.startsWith('card:'));
+  const clearOfCards = (r: Rect) => cards.every(t => redraw
+    ? end(r) + room <= t.hit.y : end(t.hit) + room <= r.y);
+  if (redraw) requireFit(railBounds.y >= end(lessonBounds) + guard * k
+    && (!sheet || within(bounds(sheet), railBounds)), 'redraw rail');
   if (sheet) requireFit(within(bounds(sheet), layout.safe) && bounds(sheet).y >= end(lessonBounds) + clear * k
-    && cards.every(t => end(t.hit) + room <= bounds(sheet).y)
+    && clearOfCards(bounds(sheet))
     && targets.filter(t => !cards.includes(t)).every(t => end(bounds(sheet)) +
       (draw.facts.handDetail && 'tool' in draw.facts.handDetail ? room : guard * k) <= t.hit.y), 'finger over sheet');
   for (const [i, entry] of entries.entries()) {
     const area = bounds(entry);
-    requireFit(within(area, railBounds) && cards.every(t => end(t.hit) + room <= area.y)
+    requireFit(within(area, railBounds) && clearOfCards(area)
       && (!sheet || end(area) + clear * k <= bounds(sheet).y)
       && (!i || end(bounds(entries[i - 1])) + clear * k <= area.y), 'legend bounds');
     for (const word of entry.children!) {
@@ -499,17 +538,19 @@ function preflight(file: LayoutFile, draw: TransitDraw) {
   const inset = layout.insetsPx.bottom + rule.inset_plus_pt * k;
   requireFit(top > 0 && margin > 0 && margin >= inset
     && Math.abs(margin - Math.max(top, inset)) <= rule.within_pt * k, 'composed margins');
-  const gap = Math.min(...counts.map(i => i.rect.y)) - end(railBounds);
+  const frames = [...parts('card.frame.gold'), ...parts('card.frame.default')];
+  const lower = redraw ? Math.max(...frames.map(i => end(i.rect))) : end(railBounds);
+  const gap = Math.min(...counts.map(i => i.rect.y)) - lower;
+  if (redraw) requireFit(tools.every(t => lower + guard * k <= t.hit.y), 'redraw tool gap');
   requireFit(cap && !teaching.clip && (teaching.fit ?? 1) === 1 && upper > 0 && gap > 0
     && Math.abs(upper - gap) <= rule.within_pt * k, 'ink balance ' + upper / k + '/' + gap / k);
 
-  const frames = [...parts('card.frame.gold'), ...parts('card.frame.default')];
   requireFit(frames.length === rows.length && parts('card.frame.gold').length === 1, 'open frame');
   for (const target of targets) {
     const b = target.hit;
-    requireFit(target.enabled && (target.id.startsWith('card:')
+    requireFit(target.enabled === !(redraw && target.id === 'run.card.tool_reroll') && (target.id.startsWith('card:')
       ? frames.some(f => !f.clip && f.rect.x === b.x && f.rect.width === b.width && end(f.rect) === end(b)
-        && within(f.rect, b)) && end(b) <= railBounds.y
+        && within(f.rect, b)) && (redraw ? end(railBounds) <= b.y : end(b) <= railBounds.y)
       : rims.some(f => f.rect.x === b.x && f.rect.width === b.width && f.rect.height === b.width && end(f.rect) === end(b))
         && counts.some(f => f.rect.y === b.y && f.rect.x + f.rect.width / 2 >= b.x && f.rect.x + f.rect.width / 2 < right(b))),
     'paint mismatch ' + target.id);
@@ -528,12 +569,12 @@ function preflight(file: LayoutFile, draw: TransitDraw) {
   }
   return page;
 }
-export function uprightLarge(original: LayoutFile, draw: TransitDraw): Fit {
+export function uprightLarge(original: LayoutFile, draw: TransitDraw, redraw = false, tipped = false): Fit {
   const { core, previous, contact, state, room, facts } = draw;
   try {
-    const laid = build(original, draw), hand = state?.run.overlay;
+    const laid = build(original, draw, redraw), hand = state?.run.overlay;
     requireFit(state && hand?.kind === 'hand', 'hand gone');
-    const proof = preflight(laid, draw);
+    const proof = preflight(laid, draw, redraw);
     const rows = handCards(laid.elements), edge = foot(rows[0]), source = room.file, lay = core.layout();
     const cards = hand.cards.slice();
     requireFit(!previous || previous.owns?.(previous, core, source, edge), 'unowned page');
@@ -545,9 +586,11 @@ export function uprightLarge(original: LayoutFile, draw: TransitDraw): Fit {
       requireFit(t && !t.unseen && t.enabled === contact.rest.enabled && (!d || ('card' in d ? t.id === 'card:' + d.card : d.tool === t.name))
         && (!tap || (tap.id === t.id && tap.screen === HAND_STANDARD.id + '/' + HAND_STANDARD.moment
           && tap.x >= t.hit.x && tap.x < t.hit.x + t.hit.width && tap.y >= t.hit.y && tap.y < t.hit.y + t.hit.height)), 'changed target');
-    } else requireFit(!facts.handDetail, 'unowned detail');
+    } else requireFit(!facts.handDetail || (redraw && previous && tipped && 'tool' in facts.handDetail
+      && facts.handDetail.tool === 'tool reroll'), 'unowned detail');
+    const op = hand.op;
     const fresh = () => core.layout() === lay && core.state() === state && state.run.overlay === hand
-      && hand.op === 1 && cards.length === hand.cards.length && cards.every((card, i) => card === hand.cards[i]);
+      && hand.op === op && cards.length === hand.cards.length && cards.every((card, i) => card === hand.cards[i]);
     return { laid, defer: false, standing(page, frame) {
       if (!fresh() || !frame.current(source, page) || !same(geometry(proof), geometry(page)) || !same(page.items, proof.items)
         || (previous && !same(geometry(previous.page), geometry(page)))) return null;

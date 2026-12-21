@@ -22,6 +22,7 @@ import { capsOf } from '../strip-words';
 import { blockRect, designBox, layoutWindow, pinnedRect, referenceInsets, referenceSize, textScales,
   unitsPerPt, type Rect, type WindowLayout } from '../window-rule';
 import handInputs from '../lay-hand.inputs.json';
+import { layTabletBay } from '../lay-tablet-bay';
 import { nameOf, words } from '../words';
 import { layPointedRules } from '../pointed-rule';
 import { bodyLines, partnerItems, partnerLine } from '../card-lines';
@@ -1138,7 +1139,14 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   setVars(elements, 'run.card.tool_skip_xp', { xp: Math.max(SKIP_FLOOR_XP, Math.floor(overlay.cost * settingNumber('skip_xp_share'))) });
   bindBuildStrip(elements, state, sibling);
   bindToolKeys(elements, (ui as RunUiFacts).toolKeys);
-  roundTools(elements, file, c);
+  const facts = ui as RunUiFacts;
+  const tabletLegends = carried?.shape === 'ipad' &&
+    (facts.lesson?.device === 'keys' || facts.lesson?.device === 'controller');
+  if (!tabletLegends) roundTools(elements, file, c);
+  const layout = carried?.shape === 'ipad'
+    ? layTabletBay(elements, carried, state, facts, row => roundTools(row, file, c)) : null;
+  if (tabletLegends && !layout) roundTools(elements, file, c);
+  const bay = layout?.lesson;
   if (file.shape === 'upright_phone' && overlay.handNo === 2 && overlay.op === 1)
     anchorRoundTools(elements, carried, state, ui as RunUiFacts);
   // THE HAND OF THIS FRAME: the cards' rise, the tools' fade, the choice's pulse and fall, drawn by the second
@@ -1163,6 +1171,14 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // an entrance on a hand that does not hold it at rest and that the app, which asks the carried file
   // (`handLessonLaid`), never marks. To undo: `file` in the place of `carried ?? file`.
   const plates = laid === overlay.cards ? layFirstHandLesson(elements, carried ?? file, state, ui) : [];
+  if (bay?.box && plates.length === 1 && plates[0]?.box) {
+    if (tabletLegends) {
+      // Keep the due plate and its place in the draw list. The solved
+      // copy has the same direct lesson key, native type and both studs.
+      plates[0].box = bay.box;
+      plates[0].children = bay.children;
+    } else plates[0].box[1] = bay.box[1]!;
+  }
   // THE BUILD STRIP UNDER A LESSON'S PLATE IS NOT DRAWN (row O2750; PICK H10 of first-hand-lesson.ts, the screens
   // and app builder's of Dec 10, 2026, 12:00 PM MT: "THE PLATE DOES NOT MOVE ...; on a hand where a lesson's
   // plate is laid and would meet the build strip, THE STRIP IS NOT DRAWN on that hand, as the lessons' own files
@@ -1179,7 +1195,8 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // call line in level_up.ts is yours"): the room a file names for it, drawn from the fact of the focus. A
   // file that names no room draws no strip.
   const focus = (ui as RunUiFacts).handFocus;
-  const strip = handStrip(elements, { state, file }, focus);
+  const strip = layout?.detail ?? handStrip(elements, { state, file }, focus);
+  if (layout?.detail) elements.push(layout.detail);
   // A TOOL'S CAPTION BY THE FOCUS, ON A FILE THAT NAMES NO ROOM FOR THE STRIP (row O3507; rule 4: "wherever a
   // card or a tool has the focus of a mouse, keys or a controller, on every shape"; rule 2 (e): "a tool's
   // caption opens on demand"): the plate over the tool, as a finger at rest lays it and as `handStrip` lays it

@@ -114,6 +114,8 @@ import { revivePatch } from '../ui/revive-patch';
 import { roomUnderBanner } from '../ui/binders/g2/banner-room';
 import { handQuay } from './hand-quay';
 import { handPortico } from './hand-portico';
+import { cancelDeparture } from './hand-porch';
+import { handSconce } from './hand-sconce';
 import { underSaveBanner } from '../ui/save-banner';
 import type { RunUiFacts } from '../ui/run-moments';
 import type { StickCircle } from './stick-look';
@@ -615,6 +617,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // has lifted and is pressed anew ... The same for a controller button"). The presses that wait: `liftCard`,
   // `liftOf`, under.
   const lifts = new LiftChoice();
+  const porch = handSconce(true);
+  // A live HUD can precede the first hand. A fault, cover or old hand
+  // must never stand in for it, even if some control names happen to match.
+  const priorScreens = new WeakMap<Composed, string>();
+  let leavingPage: Composed | null = null;
+  let porchOwner: { frame: HandFrame; page: Composed } | null = null;
+  function clearPorch(keepDeparture = false) {
+    if (!keepDeparture) { cancelDeparture(core); leavingPage = null; }
+    if (porchOwner) porch.clear();
+    porchOwner = null;
+  }
   /**
    * The finger pressed on a button of the Banish prompt and not yet lifted (the lead's ruling of Dec 6, 2026,
    * 9:25 PM MT: CANCEL and BANISH answer at the lift, not at the finger down): its pointer. Null: none is.
@@ -658,6 +671,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const turnSeen = (): void => {
     retireAnswer();
     if (!thumbWire.turned(core.turnsLaid())) return;
+    clearPorch();
     handInput.interrupt();
     drag = null;
     slide = null;
@@ -1283,7 +1297,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   function refresh(): void {
     if (wholeFor !== null && core.state() !== wholeFor) wholeFor = null;
     layScreen();
-    if (stale) handInput.interrupt();
+    if (stale) { clearPorch(); handInput.interrupt(); }
     if (stale && risen !== null && !core.halted()) { const rest = risen; risen = null; rest(); }
   }
 
@@ -1572,20 +1586,33 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
             scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut } });
       }
     }
-    // At 125% the tools lesson belongs on the hand itself, not just on
-    // focus. Keep the original controls and submit this picture normally.
-    if (screen.id === HAND_SCREEN && lay.family === 'computer' && pct === 125 && !driven && !plated
+    // The save's standing is part of the key: the controls the app refuses by it are drawn dead (core.shut).
+    const keyOf = (host: LayoutFile) => JSON.stringify([screen, plated, lay, pct, scrollAt, core.saveStands(), host === file ? 0 : host.elements]);
+    const pageOptions = () => ({ overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: plated ? {} : scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+    // The ordinary 125% lesson stays available even when the keyboard
+    // reading or its landing proof cannot be adopted.
+    const pc: { plan: ReturnType<typeof porch.propose>; ordinary: LayoutFile } = { plan: null, ordinary: laid };
+    if (screen.id === HAND_SCREEN && lay.family === 'computer'
+      && (pct === 125 || (pct === 150 && lastDevice === 'keys')) && !driven && !plated
       && !fades && !troubled && !formsOwed && !beneathUndrawn && fittedFor === lay && !owedBefore
       && table === null && answer === null && forms.state(lay.family, pct) === 'held') {
       laid = handPortico({ core, screen, layout: lay, room, carried: laid, state, ui: facts as RunUiFacts,
         view: core.view(), flashing: core.flashing(),
         contact: rest && { rest, tap: taps.waiting(rest.pointer), previous: composed },
-        options: { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale,
-          scroll: scrollAt, cut, well, iconWidth: iconWide, shut: core.shut } });
+        options: pageOptions() }, (reading, ordinary) => {
+        pc.ordinary = ordinary;
+        pc.plan = porch.propose(reading.carried, { ...reading, facts: reading.ui,
+          command: () => ({ lastDevice, focus, lifts, codes: lifts.sources(), page: composed, frame: handFrame,
+            priorScreen: composed === null ? null : priorScreens.get(composed) ?? '',
+            openingClear: keysThere && !porchOwner && !leavingPage && widthsOwed() === null,
+            controls: controlsNow(), clear: !stale && !handBlocked() && forms.state(lay.family, pct) === 'held',
+            mixed: !!(pick || rest || taps.other(Number.NaN) || !margin.noOtherPointer() || ordinaryContact()) }),
+        }, keyOf);
+        return pc.plan?.laid ?? null;
+      });
     }
-    // The save's standing is part of the key: the controls the app refuses by it are drawn dead (core.shut).
-    const keyOf = (host: LayoutFile) => JSON.stringify([screen, plated, lay, pct, scrollAt, core.saveStands(), host === file ? 0 : host.elements]);
-    const pageOptions = () => ({ overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: plated ? {} : scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+    const departing = !pc.plan && laid !== pc.ordinary && core.ui().handMoment?.name === 'choice';
+    if (!pc.plan) clearPorch(departing);
     const composePage = (host: LayoutFile) => compose(host, lay, pageOptions());
     const portrait = !driven && !plated && !fades && screen.id === HAND_SCREEN
       && ((lay.family === 'upright_phone' && (pct === 100 || pct === 125)) || upright.transeptDeal() || upright.largeDeal()) && state !== null
@@ -1609,17 +1636,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const mixed = !fitted && supported && (pct === 100 || pct === 125) && tabletCommand().mixed
       ? margin.liveChoice(laid, supported, keyOf, composePage) : null;
     const tablet = fitted ?? mixed?.plan ?? null;
-    const beforeTablet = laid;
-    if (tablet) laid = tablet.laid;
+    const fittedPlan = pc.plan ?? tablet;
+    const beforeFit = pc.plan ? pc.ordinary : laid;
+    if (fittedPlan) laid = fittedPlan.laid;
     else if (choice) laid = mixed?.ordinary ?? choice.ordinary;
     let key: string, next: Composed, receipt: HandFrame | null;
     if (portrait?.kind === 'install') {
       ({ laid, key, next, receipt } = portrait);
     } else {
-      key = tablet?.key ?? keyOf(laid);
+      key = fittedPlan?.key ?? keyOf(laid);
       // Equal geometry does not identify a deal. A cached picture keeps only
       // its own bound references, never a new receipt from this binding.
-      const seal = tablet?.seal ?? (!driven && !plated && !fades && screen.id === HAND_SCREEN
+      const seal = fittedPlan?.seal ?? (!driven && !plated && !fades && screen.id === HAND_SCREEN
         ? core.prepareHand(room.file, laid) : null);
       if (key === composedKey && handInput.reusableOrdinary()
         && (seal ? handFrame?.current(room.file, composed) : handFrame === null)) return;
@@ -1629,8 +1657,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (!kitHolds(next, key)) { stale = true; return; }
       receipt = seal?.(next) ?? null;
       // Never install a fitted picture without its input provenance.
-      if (tablet && !receipt) {
-        laid = beforeTablet;
+      if (fittedPlan && !receipt) {
+        clearPorch();
+        laid = beforeFit;
         key = keyOf(laid);
         if (lackingKey === key) { stale = true; return; }
         const ordinary = core.prepareHand(room.file, laid);
@@ -1640,8 +1669,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
     }
     handFrame = receipt;
+    porchOwner = receipt && laid === pc.plan?.laid ? { frame: receipt, page: next } : null;
+    leavingPage = departing ? next : null;
     composedKey = key;
     composed = next;
+    if (!driven && !plated && !fades && !troubled) priorScreens.set(next, screen.id);
     upright.installed(next);
     handInput.installed(next, portrait?.kind === 'install');
     // The calm frame as laid for this window: kept for its fade.
@@ -1933,6 +1965,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
     }
     // The ring stands the style's offset off the control's edge, in the window's units (src/app/focus-ring.ts).
+    if (!stale && leavingPage && composed === leavingPage && core.ui().handMoment?.name === 'choice') on = undefined;
     const ring = ringOn(on, core.layout().pxPerUnit);
     ringShown = ring?.rect ?? null;
     // The chest's show of this picture (src/app/chest-show-paint.ts): the look's lights and coins into the three
@@ -2103,6 +2136,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!lifts.holds(source)) return;
     refresh();
     const id = lifts.lift(source, handKey());
+    clearPorch(id !== null);
     if (id === null || !core.pressed()) return;
     const on = controlsNow().find((c) => c.id === id && c.enabled && !c.unseen);
     if (on === undefined || !onHandCard(on)) return;
@@ -2172,7 +2206,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         padSteered = false;
         const stood = core.ui().controllerLost === true;
         core.setControllerLost(true);
-        if (!stood && core.ui().controllerLost === true) { handInput.interrupt(); margin.reset(); lifts.clear(); pick = null; taps.drop(); retireAnswer(); beneathUndrawn = true; roamedUnderLoss = false; }
+        if (!stood && core.ui().controllerLost === true) { clearPorch(); handInput.interrupt(); margin.reset(); lifts.clear(); pick = null; taps.drop(); retireAnswer(); beneathUndrawn = true; roamedUnderLoss = false; }
         if (lastDevice === 'pad') steerTo(0, 0);
       }
       return;
@@ -2603,8 +2637,21 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const steers = g === 'ride' && held;
     const i = keyIntent(e.code, g, e.shiftKey, core.bindings(), browsers);
     // Enter, Space or a number key on a card of the open hand waits for its lift (`lifts`, above).
+    // liftCard probes its own slot via core.handFocus. Restore an empty
+    // reading for the exact submitted opening before following the ring.
+    const opening = porchOwner && core.store.textSizePct() === 150 && !core.ui().handFocus;
     const card = i === null ? null : liftCard(i);
-    if (card !== null) lifts.press(e.code, card.id, handKey());
+    if (card !== null) {
+      if (!stale && porchOwner && porchOwner.frame === handFrame && porchOwner.page === composed) {
+        // liftCard asked about the quick's own slot. Its reading is still
+        // the actual ring, not necessarily the card that will be chosen.
+        if (opening) core.handFocus(null);
+        else tellHandFocus();
+        porch.land(e.code, card.id, composed, handFrame);
+        if (opening) tellHandFocus();
+      }
+      lifts.press(e.code, card.id, handKey());
+    }
     else if (i !== null) intent(i);
     if (!browsers && (steers || i !== null)) e.preventDefault();
     steerFromKeys();
@@ -3047,6 +3094,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
   const letGo = (): void => {
+    clearPorch();
     handInput.interrupt();
     margin.reset();
     keys.clear();

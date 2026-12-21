@@ -9,10 +9,10 @@ import { HAND_STANDARD, runScreen } from '../../flow';
 import { itemOf } from '../../item-art';
 import { COMMITTED, frameIn } from '../../kit-register';
 import inputs from '../../lay-hand.inputs.json';
-import type { LayoutElement, LayoutFile } from '../../layouts';
+import { loadedLayout, type LayoutElement, type LayoutFile } from '../../layouts';
 import { linesTold } from '../../line-break';
 import { over, saidBy, wordWidth } from '../../own-words';
-import type { RunUiFacts } from '../../run-moments';
+import { LiveLesson, type RunUiFacts } from '../../run-moments';
 import { sizeAt } from '../../text-size';
 import { blockRect, textScales, unitsPerPt, type WindowLayout } from '../../window-rule';
 import { nameOf, words } from '../../words';
@@ -130,15 +130,37 @@ function expand(file: LayoutFile, row: Placed, offer: Offer, gap: number) {
 
 /** A null result leaves the original bound picture in charge, including on
  * contact, tool targeting, a missing measurement or a change of ring owner. */
-export function handNave({ source, file, layout, page, state, ui, owner, ring, pressed }: Reading): LayoutFile | null {
+export function handNave(reading: Reading): LayoutFile | null {
+  const { source, file, layout, state, ui, owner, ring, pressed, page } = reading;
+  if (!page || pressed !== false || (owner !== 'keys' && owner !== 'pad')) return null;
+  return focused(source, file, layout, state, ui, { page, ring });
+}
+
+// Ordinary 037:4 focus is already resolved by tellHandFocus (including mouse).
+// Only read the core's current hand; never infer a press, ring or lesson receipt.
+export function secondNave(source: LayoutFile, file: LayoutFile, state: State, ui: RunUiFacts): LayoutFile | null {
+  const hand = state.run.overlay;
+  if (source.shape !== 'computer' || source.text_scale !== 1.5 || source.screen_id !== HAND_STANDARD.id
+      || hand?.kind !== 'hand' || hand.handNo !== 2 || hand.op !== 1 || hand.level !== state.xp.level
+      || state.xp.handsShown !== hand.handNo || state.xp.handQueue.length || !ui.lesson || ui.handOpen !== null
+      || !ui.handFocus || !('card' in ui.handFocus) || ui.handMoment?.name !== 'rest'
+      || ui.handMoment.parts.cards.some(c => c.light !== 1 || c.rise !== 1 || c.fall !== 0 || c.pulse !== null)) return null;
+  const room = LiveLesson.geometry(ui.lesson, state);
+  if (!room || room.textPct !== 150 ||
+      loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, source.shape, room.textPct) !== source) return null;
+  return focused(source, file, room.layout, state, ui, null);
+}
+
+function focused(source: LayoutFile, file: LayoutFile, layout: WindowLayout, state: State | null, ui: RunUiFacts,
+    staged: { page: NonNullable<Reading['page']>; ring: Reading['ring'] } | null): LayoutFile | null {
   const hand = state?.run.overlay, focus = ui.handFocus, moment = ui.handMoment;
-  if (!state || !page || hand?.kind !== 'hand' || hand.cards.length !== 3 || hand.banishAsk !== null
+  if (!state || hand?.kind !== 'hand' || hand.cards.length !== 3 || hand.banishAsk !== null
       || state.run.pause || state.run.end || state.run.frozen || state.run.gateTick < hand.inputFrom
       || ui.controllerLost || ui.handMode !== 'pick' || ui.handDetail || !ui.lesson
       || moment?.name !== 'rest' || moment.before !== null || moment.chosen !== null || moment.parts.swap !== null
-      || moment.parts.cards.length !== hand.cards.length || pressed !== false
-      || (owner !== 'keys' && owner !== 'pad') || !focus || !('card' in focus)
-      || !Number.isInteger(focus.card) || ring !== 'card:' + focus.card) return null;
+      || moment.parts.cards.length !== hand.cards.length
+      || !focus || !('card' in focus)
+      || !Number.isInteger(focus.card) || (staged && staged.ring !== 'card:' + focus.card)) return null;
   const screen = runScreen(state, ui);
   if (screen.id !== HAND_STANDARD.id || screen.moment !== HAND_STANDARD.moment
       || !file || !source || file.elements === source.elements || layout?.family !== 'computer'
@@ -160,14 +182,17 @@ export function handNave({ source, file, layout, page, state, ui, owner, ring, p
         return !(r.x >= s.x && r.y >= s.y && r.x + r.width <= s.x + s.width && r.y + r.height <= s.y + s.height
           && (!prev || (y === prev[1] && x >= prev[0]! + prev[2]! + gap)));
       })) return null;
-  // A ring from the previous deal or a differently sized window cannot
-  // vouch for this row. The host already has this list for Focus.peek.
-  const held = one(page.controls, c => c.id === ring);
-  const [x, y, width, height] = card.box;
-  const target = blockRect(layout, { x, y, width, height });
-  if (!held?.enabled || held.unseen || held.name !== card.name
-      || held.drawn.x !== target.x || held.drawn.y !== target.y
-      || held.drawn.width !== target.width || held.drawn.height !== target.height) return null;
+  if (staged) {
+    const { page, ring } = staged;
+    // A ring from the previous deal or a differently sized window cannot
+    // vouch for this row. The host already has this list for Focus.peek.
+    const held = one(page.controls, c => c.id === ring);
+    const [x, y, width, height] = card.box;
+    const target = blockRect(layout, { x, y, width, height });
+    if (!held?.enabled || held.unseen || held.name !== card.name
+        || held.drawn.x !== target.x || held.drawn.y !== target.y
+        || held.drawn.width !== target.width || held.drawn.height !== target.height) return null;
+  }
   const offer = captureHandFaces(state)[at];
   if (!offer?.mount || [...each(file.elements)].some(k => visible(k) &&
     (k.name === 'detail strip' || k.text_key === offer.mount!.stageWord.key || k.text_key === offer.mount!.benefit.key))) return null;

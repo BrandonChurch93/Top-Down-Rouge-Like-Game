@@ -9,6 +9,8 @@ import type { RunUi } from './flow';
 import type { WindowSpec } from '../core/window';
 import type { WindowLayout } from './window-rule';
 
+export type BayButtons = Record<string, { text: string; part: string } | null>;
+
 /**
  * What a run screen needs beside the state and RunUi. Every field is optional: a call with a plain RunUi
  * compiles, and a screen whose fact is not given does not show (its momentOf answers null). None is invented
@@ -49,6 +51,12 @@ export interface RunFacts {
     /** Physical window of the current hand only. No geometry is carried in a save or a replay. */
     readonly handGeometry?: (owner: State) => Readonly<{
       window: Readonly<WindowSpec>; layout: Readonly<WindowLayout>; textPct: number;
+      /** The one-open presenter is installed, not a claim that any frame is visible. */
+      bayPresenter?: true;
+      /** Keyboard rows for this live tablet only. A remap, even an empty row, takes precedence. */
+      bayKeyDefaults?: Keys;
+      /** Live controller only. A null slot is clear; a null map rejects the plan. */
+      bayButtons?: BayButtons | null;
     }> | null;
   };
   /**

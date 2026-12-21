@@ -138,7 +138,7 @@ function finish(f: Frame, file: LayoutFile): LayoutFile | null {
     c.box![3] = tall;
   }
   strip.box[1] = tag + rise + tall + rim + gap;
-  file.elements = file.elements.filter(e => !borrowed.some(p => p.plate === e));
+  file.elements = file.elements.filter(e => (f.ui.handFocus || e !== strip) && !borrowed.some(p => p.plate === e));
   file.elements.push(plate);
   return (handRoom(file) ?? 0) >= room && f.current(f) ? file : null;
 }

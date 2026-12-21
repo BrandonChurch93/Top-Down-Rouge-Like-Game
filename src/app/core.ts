@@ -26,6 +26,7 @@ import { ruleKey, screens as ruleScreens, stayOver as ruleStayOver } from '../ui
 import { CARD_TOOLS, FIRST_CARD, CHEST_COLLECT, FIRST as FIRST_OF_A_RIDE, FIRST_CHEST, lessonsOver, screens as lessonScreens } from '../ui/binders/teach_captions';
 import { firstChestLesson, holdsFirstChestLesson } from '../ui/binders/g2/first-chest-lesson';
 import { firstHandLesson, handLessonsAfter } from '../ui/binders/first-hand-lesson';
+import { hasBayPresenter } from './hand-bay-owner';
 import { prepareHand } from './hand-submit';
 import { PANE } from '../ui/binders/hand-detail';
 import type { HandLessons } from '../ui/binders/first-hand-lesson';
@@ -36,7 +37,7 @@ import type { LayoutFile } from '../ui/layouts';
 import type { ScreenNow } from '../ui/flow';
 import { keptEndsAt, keptWorthSaying } from '../ui/kept-notice';
 import { gotAwayOf, LiveLesson, ruleMetAt } from '../ui/run-moments';
-import type { RunUiFacts } from '../ui/run-moments';
+import type { BayButtons, RunUiFacts } from '../ui/run-moments';
 import { keptOf, settledBetween } from '../ui/binders/g2/settled';
 import type { SettledUi } from '../ui/binders/g2/settled';
 import { barKindAhead, barMemoAtStart, barOwedNow, layView, viewInputOf, windowView } from '../ui/hud-top';
@@ -68,8 +69,8 @@ import { STARTERS } from '../ui/binders/loadout';
 import { TURN } from '../ui/binders/g2/turn';
 import { BIND as BIND_KEY, BUILT, DEVICES as KEY_DEVICES, RESET as RESET_KEYS, heard as keyHeard, screens as REMAP_SCREENS } from '../ui/binders/remap_keys';
 import type { Bindings, RemapView } from '../ui/binders/remap_keys';
-import { GAMEPAD_PROMPTS, boundButton, heldIn, promptsFamily } from './inputs/gamepad';
-import { bound, ownKeys } from './inputs/keyboard';
+import { GAMEPAD_PROMPTS, PAD, boundButton, heldIn, ownButtons, padCap, padPlace, promptsFamily } from './inputs/gamepad';
+import { bound, ownKeys, QUICKS, ROW } from './inputs/keyboard';
 import { MOUSE_MODE, MOUSE_STEER } from './inputs/mouse';
 import { turnedBy } from './inputs/plinth-turn';
 import type { Deed, Step } from '../ui/road';
@@ -868,6 +869,34 @@ export function createCore(options: CoreOptions): Core {
   const capsFamily = (): string => promptsFamily(String(store.setting(GAMEPAD_PROMPTS)), attached.controller ? attached.pad : undefined);
   /** The bindings as the app hands them: the controller's list in the family of caps that stands (`heldIn`). */
   const handed = (): Bindings => heldIn(bindings, capsFamily());
+
+  // Read the same single slots as PadReader on hand ground. Tab, turn and
+  // Open Settings may share a button; Pause and quick picks may not.
+  function bayButtons(): BayButtons | null {
+    const { prompts, controller } = handed();
+    if (!prompts || promptsFamily(prompts) !== prompts) return null;
+    const defaults = ownButtons(prompts), seen = new Set<number>();
+    const result: BayButtons = {};
+    for (const id of [ROW.pause, ...QUICKS, ROW.reroll, ROW.hold, ROW.banish, ROW.skip]) {
+      const slots = controller?.[id] ?? defaults[id];
+      if (!Array.isArray(slots) || slots.length !== 1) return null;
+      const text = slots[0];
+      if (text === null) { result[id] = null; continue; }
+      if (typeof text !== 'string') return null;
+      const at = padPlace(text, prompts);
+      if (at === null || seen.has(at) || padCap(at, prompts) !== text) return null;
+      seen.add(at);
+      // The iPad Remap slot art by physical place, independent of which
+      // lists have loaded. Nintendo L/R are bumpers, not face buttons.
+      const part = at === PAD.x || at === PAD.y ? 'cap.round'
+        : at === PAD.lb || at === PAD.rb ? 'cap.bumper'
+        : at === PAD.lt || at === PAD.rt ? 'cap.trigger.wide'
+        : at === PAD.menu ? (prompts === 'nintendo' ? 'cap.small' : 'key.wide') : null;
+      if (!part) return null;
+      result[id] = { text, part };
+    }
+    return result;
+  }
   let held: InputBody[] = [];
   let queued: InputEvent[] = [];
   let playback = false;
@@ -1028,7 +1057,12 @@ export function createCore(options: CoreOptions): Core {
       get paletteDefault(): boolean { return store.setting(MARK_PALETTE) === settingRow(MARK_PALETTE)?.default; },
       holds: (moment: string) => hasLayout(LESSONS, moment, lay.family, store.textSizePct()),
     }, (owner: State) => !playback && ui.lesson === lesson && sim?.state === owner && owner.run.overlay?.kind === 'hand'
-      ? { window: win, layout: lay, textPct: store.textSizePct() } : null);
+      ? { window: win, layout: lay, textPct: store.textSizePct(),
+        ...(lay.family === 'ipad' && hasBayPresenter(core) ? { bayPresenter: true as const,
+          ...(deviceNow() === 'keys' && store.textSizePct() === pctOf(Math.max(...textScales()))
+            ? { bayKeyDefaults: ownKeys() } : {}),
+          ...(deviceNow() === 'controller' && attached.controller && store.textSizePct() === pctOf(Math.max(...textScales()))
+            ? { bayButtons: bayButtons() } : {}) } : {}) } : null);
     return lesson;
   }
   /** A fresh run's own facts: the lessons' where the ride is ridden, none where it is played back. */

@@ -1,14 +1,51 @@
+import { settingNumber } from '../data/index';
 import { bindHandCaption } from '../ui/binders/g2/hand-caption';
 import { cloisterField } from '../ui/binders/g2/hand-cloister';
 import { CARD_TOOLS, FIRST_CARD, platesOf } from '../ui/binders/teach_captions';
-import type { ComposeOptions } from '../ui/compose';
+import { compose, type ComposeOptions } from '../ui/compose';
 import { HAND_STANDARD } from '../ui/flow';
 import type { LayoutFile } from '../ui/layouts';
+import { lectern } from './hand-lectern';
 import { tablet } from './hand-terrace';
 
 export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1],
   keyOf: Parameters<typeof tablet>[2], options: ComposeOptions) {
-  const unchanged = () => ({ fitted: tablet(ordinary, draw, keyOf), ordinary });
+  const unchanged = () => {
+    const fitted = tablet(ordinary, draw, keyOf);
+    // Mixed input has another selector. Its decline owns its ordinary copy.
+    if (fitted || h?.kind !== 'hand' || h.handNo !== 2 || h.op !== 1) return { fitted, ordinary };
+    const input = draw.command();
+    if (input.mixed
+        || !options.overScene || options.deviceScale !== core.window().deviceScale) return { fitted, ordinary };
+
+    // An ordinary second earn after the opening pair. Op resets on a
+    // new hand, so also exclude a redraw spent on the first one.
+    const moment = facts.handMoment;
+    if (state && !draw.field && !draw.caption && !state.build.banished.length && h.banishAsk === null
+      && state.xp.handsShown === h.handNo && h.level === state.xp.level && !state.xp.handQueue.length
+      && facts.handChain?.from === 1 && facts.handChain.to === 1 && h.cards.length === 3
+      && !h.cards.some(c => c.held) && h.cards.some(c => c.isNew && c.item && c.item !== state.meta.start.loan)
+      && (pct === 100 || pct === 125) && core.layout().family === 'ipad' && core.window().touch
+      && core.screen().moment === HAND_STANDARD.moment && input.lastDevice === 'pointer' && input.fingerLast
+      && facts.lesson?.device === 'touch' && facts.handMode === 'pick' && facts.handOpen == null && !facts.handFocus
+      && moment?.name === 'rest' && moment.before === null && moment.parts.swap === null
+      && facts.lessonsSeen?.includes(FIRST_CARD) && facts.lessonsSeen.includes(CARD_TOOLS)
+      && !platesOf(ordinary.elements).length && state.charges.reroll === settingNumber('starting_rerolls')
+        + (state.meta.start.purchases.extraReroll ? settingNumber('extra_reroll_charges') : 0)) {
+      // Ordinary presses need no fitted touch token. The same waiting tap
+      // spans the press before the read and the sheet itself.
+      const { rest, taps } = input, detail = facts.handDetail;
+      const tap = rest && taps.waiting(rest.pointer);
+      const active = rest ? rest.enabled && tap?.id === rest.id && h.cards.some((_, i) => rest.id === 'card:' + i)
+        && tap.screen === HAND_STANDARD.id + '/' + HAND_STANDARD.moment
+        && (!detail || ('card' in detail && rest.id === 'card:' + detail.card))
+        : !detail && !taps.other(Number.NaN);
+      if (active) return { fitted, ordinary: bindHandCaption(ordinary, {
+        core, state, facts, room, layout: core.layout(), moment, view, flashing, options, earned: true,
+      }) };
+    }
+    return { fitted, ordinary: lectern(ordinary, draw, host => compose(host, core.layout(), options)) };
+  };
   const { core, room, state, facts, view, flashing } = draw;
   const h = state?.run.overlay, pct = core.store.textSizePct();
   // Only the opening touch fit can trade its covered strip for the live
@@ -45,6 +82,8 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
     && facts.lessonsSeen.includes(CARD_TOOLS) && !platesOf(ordinary.elements).length) {
     ordinary = bindHandCaption(ordinary, { core, state, facts, room, layout: core.layout(),
       moment: facts.handMoment, view, flashing, options });
+  } else if (!fitted && h.handNo === 2 && h.op === 1 && options.overScene && options.deviceScale === core.window().deviceScale) {
+    ordinary = lectern(ordinary, draw, host => compose(host, core.layout(), options));
   }
   return { fitted, ordinary };
 }

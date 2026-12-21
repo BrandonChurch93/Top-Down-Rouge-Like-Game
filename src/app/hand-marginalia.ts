@@ -10,6 +10,7 @@ import { HAND_STANDARD } from '../ui/flow';
 import { loadedLayout, type LayoutFile } from '../ui/layouts';
 import type { Core } from './core';
 import { handPressKey } from './hand-baton';
+import { lectern } from './hand-lectern';
 import type { HandFrame } from './hand-submit';
 import type { tablet } from './hand-terrace';
 
@@ -37,6 +38,9 @@ export function marginalia(core: Core, read: () => Live) {
   let mouse: { at: Point; point: Point; owns: Owner } | null = null;
   let heldPick: { pick: PickOwner; owns: Owner; free: Point | null; end: Point | null } | null = null;
   let needsRelease = false, beforeTouch: Owner | null = null;
+  // Presentation only. A cancelled mouse never proves a release for touch.
+  // Remember its interruption, not a page, position, pick or lesson receipt.
+  let cancelledMouse: Owner | null = null;
   let accepted: number | null = null;
   let shown: { frame: HandFrame; page: Composed; visible(): boolean; nextInk?: Owner } | null = null;
   let contact: { pointer: number; matches(now: Live): boolean; geometry: string } | null = null;
@@ -70,6 +74,7 @@ export function marginalia(core: Core, read: () => Live) {
     touch = false;
   }
   function reset() {
+    cancelledMouse = null;
     interrupt();
     for (const code of keys.keys()) keys.set(code, null);
     if (beforeTouch) needsRelease = true;
@@ -116,6 +121,7 @@ export function marginalia(core: Core, read: () => Live) {
     return e.pointerType === 'mouse' && e.isPrimary && pointers.size === 1 && pointers.has(e.pointerId);
   }
   function move(e: Pointer & { buttons: number }, at: Point | null) {
+    cancelledMouse = null;
     if (e.pointerType === 'touch' && e.isPrimary && pointers.has(e.pointerId) && !heldPick) return;
     const held = heldPick;
     interrupt();
@@ -175,6 +181,7 @@ export function marginalia(core: Core, read: () => Live) {
       && !next.input.rest && JSON.stringify(next.page?.controls) === geometry, target: null };
   }
   function down(e: Pointer, point: Point | null) {
+    cancelledMouse = null;
     const id = e.pointerId, now = read(), front = shown;
     const primary = point && e.isPrimary && e.pointerType === 'touch' && !pointers.size;
     if (beforeTouch) {
@@ -276,8 +283,10 @@ export function marginalia(core: Core, read: () => Live) {
     } };
   }
   function up(e: Pointer, released: boolean) {
+    cancelledMouse = null;
     if (e.pointerType === 'mouse') {
       const held = heldPick, only = solo(e);
+      if (only && !released && e.type === 'pointercancel' && e.buttons === 0 && !keys.size) cancelledMouse = owner(read());
       pointers.delete(e.pointerId);
       interrupt();
       mouse = beforeTouch = null;
@@ -606,7 +615,26 @@ export function marginalia(core: Core, read: () => Live) {
     const h = draw.state?.run.overlay;
     const direct = !result && h?.kind === 'hand' && h.op === 1
       && (h.handNo === 2 || h.handNo === 1 && core.store.textSizePct() === 125);
-    return { plan: result, ordinary: direct ? oneNew(original,original,draw,make) : original };
+    const ordinary = direct ? oneNew(original,original,draw,make) : original;
+    if (direct && h.handNo === 2 && ordinary === original && draw.core === core) {
+      const now = read();
+      // The host retains the last coordinate on cancel. Only a fresh key
+      // cycle on this hand may disregard it for ordinary H2 ink.
+      const command = draw.command();
+      const keyboardView = now.keysThere && now.input.lastDevice === 'keys' && command.lastDevice === 'keys'
+        && draw.facts.lesson?.device === 'keys' && !now.input.touch && !command.touch && !mouse;
+      const backToKeys = keyboardView && !keys.size && needsRelease
+        && cancelledMouse?.(now) === true && keyboard?.(now) === true;
+      // Ordinary ink needs no key-up. One live keyboard owner can keep
+      // the lesson visible, never grant a pick, release or receipt.
+      const holdingKey = keyboardView && keys.size === 1 && keys.values().next().value?.(now) === true;
+      if (now.input.mixed && draw.command().mixed && now.frame === draw.frame && now.page === draw.page
+          && !now.stale && now.surface && !now.blocked && !now.pick
+          && !pointers.size && !heldPick && !beforeTouch
+          && ((!now.mouseAt && !needsRelease && (!keys.size || holdingKey)) || backToKeys))
+        return { plan: result, ordinary: lectern(original, draw, make) };
+    }
+    return { plan: result, ordinary };
   }
   // Query BEFORE observing a new down or removing the lifting pointer.
   const noOtherPointer = (id?: number) => id === undefined ? !pointers.size : pointers.size === 1 && pointers.has(id);

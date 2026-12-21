@@ -12,10 +12,10 @@ import { HAND_DEPTHS } from '../../hand-moment';
 import { itemOf } from '../../item-art';
 import { COMMITTED, clearOf, frameIn, lay } from '../../kit-register';
 import inputs from '../../lay-hand.inputs.json';
-import type { LayoutElement as El, LayoutFile } from '../../layouts';
+import { loadedLayout, type LayoutElement as El, type LayoutFile } from '../../layouts';
 import { linesTold } from '../../line-break';
 import { LINE_HEIGHT, saidBy, wordWidth } from '../../own-words';
-import type { RunUiFacts } from '../../run-moments';
+import { LiveLesson, type RunUiFacts } from '../../run-moments';
 import { kitInset } from '../../sheet-inset';
 import { paintedClear, wordInk } from '../../strip-words';
 import { sizeAt } from '../../text-size';
@@ -42,6 +42,8 @@ interface Request {
   // never promote a stock landing or adopt on a mixed/stale frame.
   current: (request: Request) => boolean;
 }
+const ordinary = Symbol();
+type Table = Request | (Pick<Request, 'source' | 'carried' | 'state' | 'ui' | 'lesson' | 'layout'> & { [ordinary]: true });
 type Offer = ReturnType<typeof captureHandFaces>[number];
 type Part = El & { box: number[] };
 const pt = unitsPerPt('computer');
@@ -88,7 +90,14 @@ function paint(e: Part) {
   need(trim);
   return { top: y + trim.top, foot: bottom(e) - trim.foot };
 }
-function keyOf(f: Request, action: string, cap: Part) {
+function keyOf(f: Table, action: string, cap: Part) {
+  // Keep the ordinary binder's actual caps, never a guessed binding.
+  if (ordinary in f) {
+    const slots = f.ui.toolKeys?.[action];
+    need(cap.text && cap.style === 'small_bold' && (!slots || slots.find(k => k !== null) === cap.text)
+      && cap.part === (cap.text.length === 1 ? 'key.square' : 'key.wide'));
+    return cap.text;
+  }
   const key = (f.bindings.keyboard?.[action] ?? f.ownKeys()[action])?.find(k => k !== null);
   need(key && key === cap.text && f.capCode(key) && cap.style === 'small_bold'
     && cap.part === (key.length === 1 ? 'key.square' : 'key.wide'));
@@ -102,7 +111,7 @@ const lineHeight = (e: El, file: LayoutFile) => sizeAt(e, file) * (e.line_height
 
 // The quick key shares the top edge with the state tags. This recovers the
 // full width below the well for the new effect and the complete mount gain.
-function choice(f: Request, row: Part, face: Offer, index: number, body: Part) {
+function choice(f: Table, row: Part, face: Offer, index: number, body: Part) {
   const file = f.carried, id = face.card.item;
   need(id && face.card.kind === 'weapon' && face.card.isNew && face.card.rank === 1 && !face.card.held
     && face.body.length === 1 && face.partners.length === 1 && face.partner && face.element
@@ -156,10 +165,11 @@ function choice(f: Request, row: Part, face: Offer, index: number, body: Part) {
     place({ ...name, lines: 1 }, left, y, room, name.box[3]),
     move({ ...rank, children: pips }, left + (room - rank.box[2]) / 2, pipY));
   let foot = end;
-  for (const line of [face.effect, ...(face.mount ? [face.mount.gains, face.mount.benefit] : [])]) {
+  for (const line of [face.effect, ...(!(ordinary in f) && face.mount ? [face.mount.gains, face.mount.benefit] : [])]) {
     const text = place(word(body, line), inset, foot + lead, inner, lineHeight(body, file));
     const value = saidBy(text), lines = linesTold(text, file, value);
     need(lines?.length && lines.every(s => measure(file, text, s) <= inner));
+    if (ordinary in f) need(lines.length <= 2);
     text.lines = lines.length;
     text.box[3] = Math.ceil(lineHeight(text, file) * lines.length);
     need(same(linesTold(text, file, value), lines));
@@ -171,7 +181,7 @@ function choice(f: Request, row: Part, face: Offer, index: number, body: Part) {
 
 // One baseline in two bays, the original tool order. Include every pixel
 // of the count/XP and key in the target, even when it overhangs the rim.
-function controls(f: Request, file: LayoutFile, plate: Part, margin: number, left: number) {
+function controls(f: Table, file: LayoutFile, plate: Part, margin: number, left: number) {
   const h = f.state.run.overlay;
   need(h?.kind === 'hand');
   const facts = toolTold(f.state, h), spec = tools.rows.computer;
@@ -231,16 +241,111 @@ function readings(file: LayoutFile, body: Part, faces: Offer[], span: number) {
   return { panels, tall: Math.ceil(h + 2 * pad) };
 }
 
-function fit(f: Request) {
-  const { state, ui, source, lesson, layout, carried } = f;
+// Reserve every choice and tool before consulting focus. The carried
+// badges and partner art stay on the card; the full mount lives here once.
+function ordinaryReadings(file: LayoutFile, body: Part, faces: Offer[], span: number) {
+  const h = Math.ceil(lineHeight(body, file)), pad = gold_w + picks.shade_pad_pt[1] * pt;
+  const groups = faces.map(o => {
+    need(o.rankWord && o.element && o.partner);
+    const rows = [[o.rankWord, o.element, o.partner]];
+    if (o.mount) rows.push([o.mount.stageWord, o.mount.gains], [o.mount.benefit]);
+    return rows;
+  });
+  for (const id of tools.order) groups.push([[
+    { key: 'menu.remap.' + id, vars: {} }, { key: 'run.card.help_' + id, vars: {} },
+  ]]);
+  const pitch = h + gap, tall = Math.ceil(Math.max(...groups.map(g => g.length)) * pitch - gap + 2 * pad);
+  const panels = groups.map((rows, panel) => rows.flatMap((lines, j) => {
+    const y = (tall - rows.length * pitch + gap) / 2 + j * pitch;
+    function arrange(labels: El[]) {
+      const widths = labels.map(e => Math.ceil(measure(file, e)) + 2 * air);
+      const space = (span - widths.reduce((a, b) => a + b, 0)) / (labels.length + 1);
+      need(space >= air);
+      let x = space;
+      return labels.map((e, i) => {
+        const label = place(e, x, y, widths[i], h);
+        need(linesTold(label, file, saidBy(label))?.length === 1);
+        x = right(label) + space;
+        return label;
+      });
+    }
+    const labels = lines.map(l => word(body, l, 'small'));
+    // Name the card on its first row only. Never trade a reading for the name.
+    const item = faces[panel]?.card.item;
+    if (j === 0 && item) {
+      const { size, scales, line_height } = body;
+      const owner = { name: 'detail owner', name_id: item, style: 'small', size, scales, line_height };
+      try { return arrange([owner, ...labels]); }
+      catch (e) { if (e !== miss) throw e; }
+    }
+    return arrange(labels);
+  }));
+  return { panels, tall };
+}
+
+// Only an explicit staged request can go back from an ordinary projection
+// to its input. Each exact file owns its own detached layout, not the ride,
+// a rendered page or a callback. Two current pictures may coexist.
+type Origin = {
+  raw: LayoutFile;
+  owners: WeakSet<object>;
+  cards: WeakSet<object>[];
+  inputFrom: number;
+  cost: number;
+  xp: number;
+};
+const origins = new WeakMap<LayoutFile, Origin>();
+
+// Compare the actual whole plain layout to a fresh ordinary fit. Only
+// the explicit staged request pays for this; never read a replacement getter.
+function matches(expected: unknown, actual: unknown): boolean {
+  if (Object.is(expected, actual)) return true;
+  if (!expected || !actual || typeof expected !== 'object' || typeof actual !== 'object'
+      || Object.getPrototypeOf(expected) !== Object.getPrototypeOf(actual)) return false;
+  const keys = Reflect.ownKeys(expected);
+  return keys.length === Reflect.ownKeys(actual).length && keys.every(k => {
+    const a = Object.getOwnPropertyDescriptor(expected, k), b = Object.getOwnPropertyDescriptor(actual, k);
+    return !!a && !!b && 'value' in a && 'value' in b && matches(a.value, b.value);
+  });
+}
+
+// TOOLS is owed independently of FIRST, whether or not the first hand
+// earned its own word. The due key and actual submission remain decisive.
+export function ordinaryGuild(source: LayoutFile, carried: LayoutFile, state: State, ui: RunUiFacts): LayoutFile | null {
+  const hand = state.run.overlay;
+  if (source.shape !== 'computer' || source.text_scale !== 1.5 || source.screen_id !== HAND_STANDARD.id
+      || hand?.kind !== 'hand' || hand.handNo !== FIRST + 1 || hand.op !== 1 || ui.handMoment?.name !== 'rest'
+      || !ui.lesson || !ui.lessonsSeen || ui.lessonsSeen.includes(CARD_TOOLS)) return null;
+  const room = LiveLesson.geometry(ui.lesson, state);
+  if (!room || room.textPct !== 150 ||
+      source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, source.shape, room.textPct)) return null;
+  const lesson = loadedLayout('teach_captions', HAND_MOMENTS.second, source.shape, room.textPct);
+  try {
+    const file = fit({ [ordinary]: true, source, carried, state, ui, lesson, layout: room.layout });
+    if (lesson && ui.lesson.device === 'keys' && ui.lessonsSeen.includes(FIRST_CARD)) {
+      const owners = new WeakSet<object>([source, state, ui, ui.lesson, ui.handMoment, hand, hand.cards, room.layout, lesson]);
+      origins.set(file, { raw: structuredClone(carried), owners, cards: hand.cards.map(c => new WeakSet<object>([c])),
+        inputFrom: hand.inputFrom, cost: hand.cost, xp: state.xp.current });
+    }
+    return file;
+  }
+  catch (e) {
+    if (e === miss) return null;
+    throw e;
+  }
+}
+
+function fit(f: Table, carried = f.carried) {
+  const { state, ui, source, lesson, layout } = f;
   const h = state.run.overlay, frame = ui.handMoment, due = firstHandLesson(state, ui);
   const screen = runScreen(state, ui);
-  need(f.current(f) && h?.kind === 'hand' && h.handNo === FIRST + 1 && h.op === 1 && h.cards.length === 3
+  need((ordinary in f || f.current(f)) && h?.kind === 'hand' && h.handNo === FIRST + 1 && h.op === 1 && h.cards.length === 3
     && h.banishAsk === null && state.run.gateTick >= h.inputFrom && !state.run.end && !state.run.pause && !state.run.frozen
     && state.xp.handsShown === h.handNo && state.xp.level === h.level && !state.xp.handQueue.length
-    && ui.handMode === 'pick' && !ui.controllerLost && ui.handOpen == null && ui.lesson?.device === 'keys'
-    && (!ui.handChain || (ui.handChain.from === 1 && ui.handChain.to === 1)) && same(ui.toolKeys, f.bindings.keyboard)
-    && ui.lessonsSeen?.includes(FIRST_CARD) && due?.moment === HAND_MOMENTS.second && same(due.keys, [CARD_TOOLS])
+    && ui.handMode === 'pick' && !ui.controllerLost && ui.handOpen == null && (ordinary in f || ui.lesson?.device === 'keys')
+    && (!ui.handChain || (ui.handChain.from === 1 && ui.handChain.to === 1))
+    && (ordinary in f || (same(ui.toolKeys, f.bindings.keyboard) && ui.lessonsSeen?.includes(FIRST_CARD)))
+    && due?.moment === HAND_MOMENTS.second && same(due.keys, [CARD_TOOLS])
     && frame?.name === 'rest' && frame.before === null && frame.chosen === null && frame.parts.swap === null
     && frame.parts.roll === 1 && frame.parts.tools === 1 && frame.stage.centre === 0 && frame.stage.words?.light === 1
     && frame.parts.cards.length === h.cards.length && frame.parts.cards.every(c => c.rise === 1 && c.light === 1 && !c.fall && c.pulse === null)
@@ -288,7 +393,7 @@ function fit(f: Request) {
   need(left >= ring && left + span + ring <= width);
   const body = child(templates[0], k => k.name.endsWith(' stat 1'));
   const choices = rows.map((r, i) => choice(f, r, faces[i], i, body));
-  const read = readings(file, body, faces, span);
+  const read = (ordinary in f ? ordinaryReadings : readings)(file, body, faces, span);
   const bar = controls(f, file, plate, margin, left);
   const level = part(single(hud.filter(e => e.name === 'level')));
   const counter = part(single(list.filter(e => e.name === 'title banner counter')));
@@ -329,7 +434,7 @@ function fit(f: Request) {
     depth(HAND_DEPTHS.strike, move(heading, heading.box[0], heading.box[1] - drop).box),
     depth(HAND_DEPTHS.behindWords), heading, depth(HAND_DEPTHS.overWords), pill, ...cards,
     depth(HAND_DEPTHS.behindPip), ...bar.buttons, ...details];
-  need(single(handLessonPlates(due, file, lesson)).plate === plate && f.current(f));
+  need(single(handLessonPlates(due, file, lesson)).plate === plate && (ordinary in f || f.current(f)));
   file.elements.push(structuredClone(plate));
   return file;
 }
@@ -337,7 +442,32 @@ function fit(f: Request) {
 /** Before key/prepareHand. Null means keep the independent original;
  * the page owner alone can decide to defer an interrupted re-layout. */
 export function guildHand(f: Request): LayoutFile | null {
-  try { return fit(f); }
+  try {
+    const { state, ui, source, layout, lesson, carried } = f;
+    const origin = origins.get(carried);
+    if (!origin) return fit(f);
+    const hand = state.run.overlay;
+    need(f.current(f) && hand?.kind === 'hand' && ui.lesson && ui.handMoment && lesson);
+    const held = () => {
+      if (f.carried !== carried || f.state !== state || f.ui !== ui || f.source !== source || f.layout !== layout
+          || f.lesson !== lesson || state.run.overlay !== hand || !ui.lesson || !ui.handMoment) return false;
+      const room = LiveLesson.geometry(ui.lesson, state);
+      return room?.layout === layout && room.textPct === 150
+        && [source, state, ui, ui.lesson, ui.handMoment, hand, hand.cards, layout, lesson].every(k => origin.owners.has(k))
+        && hand.inputFrom === origin.inputFrom && hand.cost === origin.cost && state.xp.current === origin.xp
+        && hand.cards.length === origin.cards.length && hand.cards.every((card, i) => origin.cards[i].has(card))
+        && loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, source.shape, room.textPct) === source
+        && loadedLayout('teach_captions', HAND_MOMENTS.second, source.shape, room.textPct) === lesson;
+    };
+    need(held());
+    const fresh = fit({ [ordinary]: true, source, carried: origin.raw, state, ui, lesson, layout });
+    need(matches(fresh, carried));
+    // Keep the original request for both current checks and use the
+    // unprojected carrier for all staged guards. Never register the result.
+    const staged = fit(f, origin.raw);
+    need(held() && matches(fresh, carried));
+    return staged;
+  }
   catch (e) {
     if (e === miss) return null;
     throw e;

@@ -13,6 +13,7 @@ import { kitInset } from '../ui/sheet-inset';
 import { unitsPerPt, type Rect } from '../ui/window-rule';
 import { words } from '../ui/words';
 import type { Core } from './core';
+import { handPorch, leavingPorch } from './hand-porch';
 import type { Tap } from './inputs/tap';
 
 interface Portico {
@@ -51,15 +52,18 @@ function continues({ contact, screen }: Portico, page: Composed) {
 
 /** Supply the normal unplated, undriven, non-fading held frame only.
  * Never ask for forms here, retain a bound host, or issue a receipt. */
-export function handPortico(input: Portico): LayoutFile {
+export function handPortico(input: Portico,
+  project?: (reading: Portico, ordinary: LayoutFile) => LayoutFile | null): LayoutFile {
   const { core, layout, state, ui, room, carried, screen, options } = input;
   const pct = core.store.textSizePct();
-  if (pct !== 125 || layout.family !== 'computer' || screen.id !== HAND_STANDARD.id || !screen.moment
+  const gallery = pct === 150 && project && !input.contact && ui.lesson?.device === 'keys'
+    && state?.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 1 && state.run.overlay.op === 1;
+  if ((pct !== 125 && !gallery) || layout.family !== 'computer' || screen.id !== HAND_STANDARD.id || !screen.moment
       || !state || state !== core.state() || ui !== core.ui() || layout !== core.layout()
       || input.view !== core.view() || input.flashing !== core.flashing()
       || core.fixed() || core.holding() || core.halted() || core.asking() || core.banner() || core.fading()
       || core.refused() !== null || core.formRefused() !== null || ui.handMode !== 'pick'
-      || ui.handMoment?.name !== 'rest' || ui.controllerLost || !options.overScene || !options.scroll
+      || ui.controllerLost || !options.overScene || !options.scroll
       || !options.cut || !options.well || !options.iconWidth || options.shut !== core.shut
       || options.deviceScale !== core.window().deviceScale || !(layout.pxPerUnit > 0)) return carried;
   const live = core.screen();
@@ -67,6 +71,10 @@ export function handPortico(input: Portico): LayoutFile {
   if (live.id !== screen.id || live.moment !== screen.moment || file.elements === carried.elements
       || file !== loadedLayout(screen.id, screen.moment, layout.family, pct)
       || room.sibling(screen.moment) !== file) return carried;
+  if (ui.handMoment?.name !== 'rest') return leavingPorch(input);
+  // Never borrow Vault's 125 pair for 150. Only the guarded live rail
+  // may replace this ordinary body, and only before its content key.
+  if (pct === 150) return project?.(input, carried) ?? carried;
   const lesson = (moment: string, size = pct) => loadedLayout('teach_captions', moment, layout.family, size);
   const trial = vaultHand(file, state, ui, lesson(HAND_MOMENTS.first),
     lesson(HAND_MOMENTS.second), lesson(HAND_MOMENTS.first, handRoomPct()));
@@ -104,5 +112,5 @@ export function handPortico(input: Portico): LayoutFile {
   const clear = (r: Rect) => area.x + area.width + gap <= r.x || r.x + r.width + gap <= area.x
     || area.y + area.height + gap <= r.y || r.y + r.height + gap <= area.y;
   if (!page.controls.every(c => clear(c.hit) && clear(c.drawn) && c.over.every(i => clear(i.rect)))) return carried;
-  return next;
+  return (project ? project(input, next) : handPorch(input)) ?? next;
 }

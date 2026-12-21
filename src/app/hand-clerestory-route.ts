@@ -49,9 +49,15 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     // The 100% second deal already has its own bound carrier.
     return h.handNo === 1 || (h.handNo === 2 && core.store.textSizePct() !== 100);
   }
+  const reroll = 'run.card.tool_reroll';
+  // Only an untaught, already installed ordinary H2 can supply the old deal.
+  let missed: { source: LayoutFile; before: readonly object[]; page: Composed | null } | null = null;
+  let replacement: readonly object[] | null = null;
   function largeDeal() {
     const h = core.state()?.run.overlay;
-    return h?.kind === 'hand' && (h.handNo === 1 || h.handNo === 2) && h.op === 1 && uprightLargeWindow(core);
+    return h?.kind === 'hand' && (h.handNo === 1 || h.handNo === 2)
+      && (h.op === 1 || (h.handNo === 2 && h.op === 2 && h === owner && layout === core.layout() && !!missed?.page))
+      && uprightLargeWindow(core);
   }
   const fitted = new WeakSet<Composed>();
   // A submitted touch picture may supply geometry, never its grant or credit.
@@ -91,7 +97,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     const target = hits.find(t => t.id.startsWith('card:') || t.id.startsWith('run.card.tool_'));
     const clear = () => !read().rest && live() && !s.taps.other(event.pointerId) && !s.taps.waits(event.pointerId);
     if (target && (hits.length !== 1 || !event.isPrimary || event.pointerType !== 'touch'
-        || !target.enabled || !clear())) return null;
+        || (!target.enabled && !(replacement && target.id === reroll && largeDeal())) || !clear())) return null;
     let checked = false;
     return (hit: Hit | null): TabletLift | null | undefined => {
       if (checked) return null;
@@ -159,7 +165,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
   function plan(r: Request): Offer | null {
     const s = read(), lay = core.layout(), hand = r.state?.run.overlay;
     const source = r.room.file;
-    if (hand?.kind !== 'hand' || hand.op !== 1) { interruptKeys(); return null; }
+    if (hand?.kind !== 'hand' || (hand.op !== 1 && !(r.state === core.state() && largeDeal()))) { interruptKeys(); return null; }
     const first = hand.handNo === 1, pct = core.store.textSizePct();
     const landscape = r.state === core.state() && transeptDeal();
     const large = r.state === core.state() && largeDeal();
@@ -168,7 +174,30 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     if (owner !== hand || layout !== lay) {
       interruptKeys();
       owner = hand; layout = lay; previous = null; visible = null; grant = null;
-      opening = null; second = null; ordinary = false;
+      opening = null; second = null; ordinary = false; missed = null; replacement = null;
+    }
+    const redraw = hand.op === 2;
+    if (redraw) {
+      const m = r.facts.handMoment;
+      const clean = missed && source === missed.source && r.facts === core.ui() && r.ready && single(s)
+        && s.onHand && !s.stale && r.state?.charges.reroll === 0 && !r.state.build.banished.length;
+      if (!replacement) {
+        const before = missed?.before;
+        if (!clean || !ordinary || previous || opening || grant || s.rest || s.frame || s.taps.other(Number.NaN)
+            || !r.state || r.state.run.gateTick >= hand.inputFrom
+            || !s.page || s.page !== missed?.page || m?.name !== 'swap' || m.by !== 'reroll'
+            || !before || before.length !== m.before?.length || !before.every((v, i) => v === m.before![i])
+            || !hand.cards.some((v, i) => v !== before[i])) {
+          missed = null;
+          return null;
+        }
+        replacement = hand.cards.slice();
+        ordinary = false;
+        return null; // Only installed() can establish the gated swap picture.
+      }
+      if (!clean || replacement.length !== hand.cards.length || !replacement.every((v, i) => v === hand.cards[i])
+          || (!previous && (!opening || s.page !== opening || (m?.name !== 'rest' && !(m?.name === 'swap' && m.by === 'reroll')))))
+        ordinary = true;
     }
     // An entrance is not an interactive deal. Remember the exact picture
     // it replaced; never treat a pre-existing, unknown hand as an entrance.
@@ -190,8 +219,13 @@ export function clerestoryRoute(core: Core, read: () => Live) {
       return { kind: 'wait' };
     }
     const held = !!s.rest || !!r.facts.handDetail;
+    const fallbackHand = hand;
     function fallback() {
       if (held && previous && matches(s)) return wait();
+      if (large && !first && !redraw && settled && !ordinary && !previous && !opening && !s.onHand
+          && !s.frame && !s.stale && !held && !grant && r.ready && single(s) && !s.taps.other(Number.NaN)
+          && r.facts === core.ui() && r.state?.charges.reroll === 1)
+        missed = { source, before: fallbackHand.cards.slice(), page: null };
       if (settled) ordinary = true;
       previous = null; visible = null; grant = null;
       return null;
@@ -273,7 +307,9 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     // game clears rest just before releaseHand's live hit refresh. Keep
     // the permit bound to that landing, never mint one during a refresh.
     const contact = s.rest ? { rest: s.rest, taps: s.taps, page: s.page, frame: s.frame } : null;
-    const fit = large ? uprightLarge : landscape ? fittedTransept : !first ? clerestory : pct === 125 ? nave125 : nave;
+    const fit = large ? (file: LayoutFile, d: TransitDraw) =>
+      uprightLarge(file, d, redraw, redraw && grant?.id === reroll && !grant.retired)
+      : landscape ? fittedTransept : !first ? clerestory : pct === 125 ? nave125 : nave;
     const offer = fit(r.original, { core, state: r.state, room: r.room, facts: r.facts,
       view: r.view, flashing: r.flashing, previous, contact });
     if (!offer.standing || offer.laid === r.original || offer.laid === r.ordinary) return fallback();
@@ -352,6 +388,13 @@ export function clerestoryRoute(core: Core, read: () => Live) {
   function installed(page: Composed) {
     if (previous?.page !== page) interruptKeys();
     const state = core.state(), hand = state?.run.overlay;
+    if (missed && hand === owner && hand?.kind === 'hand' && hand.op === 1 && ordinary) {
+      const now = read();
+      if (now.page === page && !now.frame && core.layout() === layout && core.ui().handMoment?.name === 'rest'
+          && !fitted.has(page) && page.controls.some(t => t.id === reroll && t.enabled && !t.unseen))
+        missed.page = page;
+      else missed = null;
+    }
     if (state && hand?.kind === 'hand' && hand === owner && core.layout() === layout && !ordinary
         && (core.ui().handMoment?.name !== 'rest' || state.run.gateTick < hand.inputFrom)
         && core.screen().id === HAND_STANDARD.id

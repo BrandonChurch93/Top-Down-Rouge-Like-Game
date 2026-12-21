@@ -4,7 +4,9 @@
 import type { State } from '../../../sim/contract/types';
 import { pctOf } from '../../chest-extras';
 import { compose } from '../../compose';
+import { HAND_STANDARD } from '../../flow';
 import { COMMITTED } from '../../kit-register';
+import { bayPlan } from '../../lay-tablet-bay';
 import { loadedLayout, type LayoutElement, type LayoutFile } from '../../layouts';
 import { linesTold } from '../../line-break';
 import { breaks, LINE_HEIGHT, lineMeasure } from '../../own-words';
@@ -15,7 +17,7 @@ import { blockRect, designBox, textScales, type Rect, type WindowLayout } from '
 import { nameOf, words } from '../../words';
 import { firstHandLesson, handRoom, handRoomPct } from '../first-hand-lesson';
 import { PANE } from '../hand-detail';
-import { handHeading } from '../hand-parts';
+import { handCards, handHeading } from '../hand-parts';
 import { FIRST, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../teach_captions';
 import { preparePillarBay } from './hand-pillarbay';
 
@@ -69,14 +71,14 @@ function wrap(plate: LayoutElement, rest: LayoutFile, room: Rect) {
 
 // Prepare once, not once per pointer move. Measure in page pixels so pinned
 // HUD edges and grown tap boxes count. No hit target moves, even at rest.
-function place(rest: LayoutFile, plate: LayoutElement, lay: WindowLayout, deviceScale: number, owed: number) {
+function place(rest: LayoutFile, plate: LayoutElement, lay: WindowLayout, deviceScale: number, owed: number, centred?: LayoutElement) {
   const { block, pxPerUnit: unit } = lay;
   const safe = designBox(rest.shape);
   if (!valid(block) || !valid(lay.safe) || !Number.isFinite(unit) || !(unit > 0) ||
       !(deviceScale > 0) || !Number.isFinite(deviceScale) || unit !== lay.scale * deviceScale ||
       block.width !== safe.width * unit || block.height !== safe.height * unit ||
       lay.safe.x < 0 || lay.safe.y < 0 || !(right(lay.safe) <= lay.widthPx && bottom(lay.safe) <= lay.heightPx)) return null;
-  const banners = rest.elements.filter(e => e.name === 'title banner plate' && placed(e));
+  const banners = rest.elements.filter(e => e.name === (centred ? 'head plate' : 'title banner plate') && placed(e));
   const banner = banners[0]?.box;
   if (banners.length !== 1 || !banner || handHeading(rest.elements).length !== 1) return null;
   const pad = kitInset({}, rest);
@@ -98,13 +100,16 @@ function place(rest: LayoutFile, plate: LayoutElement, lay: WindowLayout, device
   const ceiling = Math.max(block.y, ...taken.filter(r => right(r) > left && bottom(r) <= heading).map(bottom));
   const y = safe.y + (ceiling - block.y) / unit + pad;
   const height = safe.y + (first - block.y) / unit - owed - y;
-  const made = wrap(plate, rest, { x, y, width, height });
-  if (!made) return null;
-  const [a, b, w, h] = made.box;
-  const box = blockRect(lay, { x: a, y: b, width: w, height: h });
-  if (!valid(box) || box.x < lay.safe.x || box.y < lay.safe.y || right(box) > right(lay.safe) ||
-      bottom(box) > bottom(lay.safe) || first - bottom(box) < owed * unit ||
-      taken.some(r => r.x < right(box) && box.x < right(r) && r.y < bottom(box) && box.y < bottom(r))) return null;
+  const made = centred ?? wrap(plate, rest, { x, y, width, height });
+  if (!made || !placed(made)) return null;
+  for (const candidate of centred ? [plate, made] : [made]) {
+    if (!placed(candidate)) return null;
+    const [a, b, w, h] = candidate.box;
+    const box = blockRect(lay, { x: a, y: b, width: w, height: h });
+    if (!valid(box) || box.x < lay.safe.x || box.y < lay.safe.y || right(box) > right(lay.safe) ||
+        bottom(box) > bottom(lay.safe) || first - bottom(box) < owed * unit ||
+        taken.some(r => r.x < right(box) && box.x < right(r) && r.y < bottom(box) && box.y < bottom(r))) return null;
+  }
   return made;
 }
 
@@ -123,11 +128,13 @@ export function prepareGrotto(
       base.text_scale !== textScales()[0] || lesson.text_scale !== rest.text_scale) return null;
   const owed = handRoom(base), plates = platesOf(rest.elements), given = platesOf(lesson.elements);
   const plate = plates[0]?.plate;
+  const source = loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, rest.shape, pctOf(rest.text_scale));
+  const bay = source && rest.elements.some(e => e.name === 'head pill') ? bayPlan(source, state, ui) : null;
   if (owed === null || !(owed > 0) || plates.length !== 1 || given.length !== 1 || !plate ||
-      !rest.elements.includes(plate) || JSON.stringify(plate) !== JSON.stringify(given[0]!.plate)) return null;
+      !rest.elements.includes(plate) || JSON.stringify(plate) !== JSON.stringify(bay?.ordinary ?? given[0]!.plate)) return null;
   const reader = preparePillarBay(rest, state, ui);
   if (!reader) return null;
-  const moved = place(rest, plate, lay, deviceScale, owed);
+  const moved = place(rest, plate, lay, deviceScale, owed, bay?.plate);
   if (!moved) return null;
   const index = rest.elements.indexOf(plate), cards = [...hand.cards];
   const parts = rest.elements.slice(), lines = [...(plate.children ?? [])];
@@ -149,6 +156,15 @@ export function prepareGrotto(
         pane.box[1] + e.box[1]! < limit)) return null;
     const elements = page.elements.slice();
     elements[index] = structuredClone(moved);
+    // Keep the reader's complete rank and tag templates through validation.
+    // On the displayed copy only, a visible New badge already says New.
+    if (bay?.presenter) for (const face of [...handCards(page.elements), pane]) {
+      const children = face.children;
+      if (!children?.some(e => placed(e) && e.part && e.text_key === 'run.card.badge_new')) continue;
+      const at = elements.indexOf(face);
+      if (at < 0) return null;
+      elements[at] = { ...face, children: children.filter(e => e.text_key !== 'run.card.rank_new') };
+    }
     return { ...page, elements };
   };
 }

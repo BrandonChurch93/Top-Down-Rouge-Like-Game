@@ -10,6 +10,7 @@ import { COMMITTED, wellOf } from '../ui/kit-register';
 import { loadedLayout, type LayoutFile } from '../ui/layouts';
 import { words, nameOf } from '../ui/words';
 import type { Core } from './core';
+import { bayOwner, installBay } from './hand-bay-owner';
 import { drawCistern } from './hand-cistern';
 import type { HandFrame, HandSurface } from './hand-submit';
 import type { terrace, terraceTouch, TabletLift } from './hand-terrace';
@@ -24,7 +25,6 @@ type Point = Parameters<typeof terraceTouch>[4];
 type Grip = { touch: Touch; taps: Input['taps']; rest?: Rest; same(): boolean; landed(p: Point): boolean };
 type Proof = { page: Composed; source: LayoutFile; targets: string; rest: Rest | null; intact(): boolean;
   present(surface: HandSurface): boolean };
-const owners = new WeakMap<Core, typeof terrace>();
 const snapshot = JSON.stringify;
 const byFinger = (c: Input) => !c.mixed && c.lastDevice === 'pointer' && c.fingerLast;
 const bindings = (page: Composed) => snapshot(page.controls.map(({ over: _art, ...row }) => row));
@@ -56,7 +56,7 @@ function shownWord(core: Core, file: LayoutFile, page: Composed) {
 }
 
 export const tabletBay: typeof terrace = (ordinary, draw, keyOf) =>
-  owners.get(draw.core)?.(ordinary, draw, keyOf) ?? null;
+  bayOwner(draw.core)?.(ordinary, draw, keyOf) ?? null;
 
 export function bayRoute(core: Core, read: () => Live) {
   const proofs = new WeakMap<HandFrame, Proof>();
@@ -184,7 +184,7 @@ export function bayRoute(core: Core, read: () => Live) {
       state.build, state.charges, facts.handChain, facts.toolKeys,
       facts.lesson, facts.look, facts.lessonsSeen, core.saveStands()]);
     const initial = body();
-    const live = () => owners.get(core) === plan && turn === epoch && core.state() === state
+    const live = () => bayOwner(core) === plan && turn === epoch && core.state() === state
       && state.run.overlay === h && state.run.gateTick >= h.inputFrom && core.ui() === facts
       && core.layout() === layout && facts.handOpen === opened && facts.handFocus == null && facts.handMode === 'pick'
       && facts.handMoment?.name === 'rest' && !facts.controllerLost && core.view() === view && core.flashing() === flashing
@@ -238,6 +238,6 @@ export function bayRoute(core: Core, read: () => Live) {
       return frame;
     } };
   };
-  owners.set(core, plan);
+  installBay(core, plan);
   return { present, down, leave };
 }

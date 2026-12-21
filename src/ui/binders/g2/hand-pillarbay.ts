@@ -14,6 +14,7 @@ import { HAND_STANDARD } from '../../flow';
 import { itemOf, showItem } from '../../item-art';
 import { COMMITTED } from '../../kit-register';
 import inputs from '../../lay-hand.inputs.json';
+import { bayPlan } from '../../lay-tablet-bay';
 import { loadedLayout, type LayoutElement, type LayoutFile } from '../../layouts';
 import { linesTold } from '../../line-break';
 import { LINE_HEIGHT, lineMeasure, saidBy } from '../../own-words';
@@ -65,7 +66,8 @@ function heldMark(file: LayoutFile, pane: Part, rows: LayoutElement[], state: St
   if (!source || !lesson || !base || source === file || source.screen !== file.screen ||
       source.screen_id !== file.screen_id || source.shape !== file.shape || source.text_scale !== file.text_scale) return null;
   const template = handWhole(source.elements)?.whole, originals = handCards(source.elements);
-  const { by } = handLessonPlan(due, source, lesson, base);
+  const bay = file.elements.some(e => e.name === 'head pill') && bayPlan(source, state, ui);
+  const { by } = bay || handLessonPlan(due, source, lesson, base);
   const matches = (a: LayoutElement, b: LayoutElement) => placed(a) && placed(b) && !a.pin && !b.pin &&
     a.role === b.role && a.box[0] === b.box[0] && a.box[1] + by === b.box[1] &&
     width(a) === width(b) && height(a) === height(b);

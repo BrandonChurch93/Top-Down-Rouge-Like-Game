@@ -314,14 +314,14 @@ function caption(held: LayoutFile, key: string, moment: string, scale: number, r
   return placed({ ...original, children }, 0, 0, w, h);
 }
 
-function plan(f: Frame, landing?: Landing): LayoutFile {
+function plan(f: Frame, landing?: Landing, opening = false): LayoutFile {
   const { source, carried, state, ui, layout, first, second, base } = f;
   const hand = state?.run.overlay, focus = ui.handFocus, moment = ui.handMoment;
   check(f.clear === true && f.owner === 'keys' && (landing ? f.pressed === true : f.pressed === false) && f.current(f)
     && state && hand?.kind === 'hand' && hand.handNo === 1 && hand.op === 1 && hand.cards.length === 3
     && hand.banishAsk === null && !state.run.pause && !state.run.end && !state.run.frozen && state.run.gateTick >= hand.inputFrom
     && !state.xp.handQueue.length && state.xp.handsShown === hand.handNo && state.xp.level === hand.level
-    && !ui.controllerLost && ui.handMode === 'pick' && !ui.handDetail && ui.handOpen == null && focus
+    && !ui.controllerLost && ui.handMode === 'pick' && !ui.handDetail && ui.handOpen == null && (focus || opening)
     && (!ui.handChain || (ui.handChain.from === 1 && ui.handChain.to === 1))
     && ui.lesson?.device === 'keys' && same(ui.toolKeys, f.bindings.keyboard)
     && moment?.name === 'rest' && moment.before === null && moment.chosen === null && moment.parts.swap === null
@@ -401,11 +401,13 @@ function plan(f: Frame, landing?: Landing): LayoutFile {
   check(space > ring + gap && edge + space >= minimum - gap);
   const tag = edge + space;
   const choices = cards.map(({ row }, i) => placed(row, left + i * pitch, tag + rise, cardWidth, tall));
-  const tool = 'tool' in focus ? row.buttons.findIndex(e => e.name === focus.tool) : -1;
-  const index = 'card' in focus ? focus.card : choices.length + tool;
-  check('card' in focus
-    ? Number.isInteger(index) && !!choices[index] && f.ring === 'card:' + index
-    : tool >= 0 && f.ring === 'run.card.tool_' + tools.order[tool]);
+  // Before the core reports a reading, size its reserved space using the
+  // actual enabled ring. This is measurement only: no focus is assigned.
+  const at = choices.findIndex((_, i) => f.ring === 'card:' + i);
+  const tool = row.buttons.findIndex((_, i) => f.ring === 'run.card.tool_' + tools.order[i]);
+  check(at >= 0 || tool >= 0);
+  if (focus) check('card' in focus ? at >= 0 && at === focus.card : tool >= 0 && row.buttons[tool].name === focus.tool);
+  const index = at >= 0 ? at : choices.length + tool;
   const detail = read.detail(foot(choices[0]) + ring + gap, index, [...choices, ...row.buttons][index]);
   const above = move(firstPlate, across - gutter - width(firstPlate), tag - clearance - height(firstPlate) - gap);
   const below = move(secondPlate, gutter, Math.max(foot(detail) + gap, high - margin - height(secondPlate)));
@@ -443,7 +445,7 @@ interface Landing {
 interface Contact {
   lifts: LiftChoice;
   pending: string[];
-  page: Composed;
+  page: Composed | null;
   frame: HandFrame | null;
 }
 type Down = { previous: Composed; id: string };
@@ -491,20 +493,21 @@ export function balconyRail(finish?: (f: Frame, file: LayoutFile) => LayoutFile 
     portal?: (down: Down | null) => LayoutFile | null) {
     const { lifts, pending, page, frame } = input;
     const held = active;
+    if (!page && (!finish || portal || held || frame || f.pressed || pending.length)) return clear();
     if (portal && (!finish || f.source?.text_scale !== textScales()[1] || !f.clear
       || f.owner !== 'keys' || !f.current(f))) return clear();
     if (held ? !f.pressed || pending.length !== 1 || pending[0] !== held.code || !lifts.holds(held.code)
-        || !frame || !previous.get(frame)?.(page) || held.targets !== targets(page) || held.deal !== deal(f)
+        || !page || !frame || !previous.get(frame)?.(page) || held.targets !== targets(page) || held.deal !== deal(f)
         || owners(f, lifts).some((o, i) => !o || !held.owners[i]?.has(o))
       : f.pressed || pending.length) return clear();
     const turn = epoch;
-    const down = portal && held ? Object.freeze({ previous: page, id: held.id }) : null;
+    const down = portal && held && page ? Object.freeze({ previous: page, id: held.id }) : null;
     let laid: LayoutFile;
     try {
       // The reading may move; its owner is not the key's original target.
       // Only a landing witnessed by this rail can separate those two.
       if (down) measuring.set(down, f);
-      const next = portal ? portal(down) : plan(f, held ?? undefined);
+      const next = portal ? portal(down) : plan(f, held ?? undefined, !!finish);
       if (!next) return clear();
       const fitted = !portal && finish ? finish(f, next) : next;
       if (!fitted) return clear();
@@ -520,7 +523,7 @@ export function balconyRail(finish?: (f: Frame, file: LayoutFile) => LayoutFile 
     if (held && (plates !== held.lessons || expected !== held.targets)) return clear();
     const source = f.source!, at = deal(f), ids = owners(f, lifts).map(o => new WeakSet<object>([o!]));
     if (epoch !== turn || held !== active || !f.current(f)) return clear();
-    return { laid, protect: guard(turn, held, source, at, ids, plates, expected) };
+    return { laid, target: held?.id, protect: guard(turn, held, source, at, ids, plates, expected) };
   }
   // Kept separate from offer: a receipt must not close over the previous
   // picture, the bound hosts or the frame it replaced.

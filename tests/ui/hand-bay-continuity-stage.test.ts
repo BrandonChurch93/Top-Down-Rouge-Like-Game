@@ -12,7 +12,15 @@ import { underBanner } from '../../src/app/leave-banner';
 import { overRide } from '../../src/app/title-art';
 import { settingNumber } from '../../src/data/index';
 import { iconWidth } from '../../src/ui/beside';
-import { handRoomPct } from '../../src/ui/binders/first-hand-lesson';
+import rules from '../../src/data/ui/rules.json';
+import { SKIP_FLOOR_XP } from '../../src/sim/cards/index';
+import { cardTold, toolTold } from '../../src/sim/cards/told';
+import { coins, count, healthVars, rankPlaces, xpShare } from '../../src/ui/bind';
+import { itemOf, shownItem } from '../../src/ui/item-art';
+import { handRoom, handRoomPct } from '../../src/ui/binders/first-hand-lesson';
+import inputs from '../../src/ui/lay-hand.inputs.json';
+import { capsOf, inkRow, lineBase } from '../../src/ui/strip-words';
+import { pinnedRect } from '../../src/ui/window-rule';
 import { roomUnderBanner } from '../../src/ui/binders/g2/banner-room';
 import { PANE } from '../../src/ui/binders/hand-detail';
 import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../../src/ui/binders/teach_captions';
@@ -37,7 +45,8 @@ const hit = (p: Composed, q: Pick<Rect, 'x' | 'y'>) => [...p.controls].reverse()
   c.enabled && !c.unseen && q.x >= c.hit.x && q.y >= c.hit.y &&
   q.x < c.hit.x + c.hit.width && q.y < c.hit.y + c.hit.height) ?? null;
 type Input = ReturnType<Parameters<typeof filigree>[1]['command']>;
-type Shot = { page: Composed; frame: HandFrame | null; file: LayoutFile; key: string; fitted: boolean };
+type Shot = { page: Composed; frame: HandFrame | null; file: LayoutFile; key: string; fitted: boolean;
+  source: LayoutFile; path: 'sealed' | 'declined' | 'seal refused' };
 beforeAll(async () => {
   await widths();
   for (const size of [handRoomPct(), pct]) await loadLayout(screens[0], HAND_MOMENTS.first, family, size);
@@ -124,17 +133,23 @@ function ride(seed: number, calm = false) {
     }
     expect(geometry(page)).toEqual(geometry(compose(ordinary, lay, options)));
     if (frame) expect(frame.current(source, page)).toBe(true);
-    current = { file, key, frame, page, fitted: !!plan && plan.laid === file };
+    current = { file, key, frame, page, fitted: !!plan && plan.laid === file, source,
+      path: !plan ? 'declined' : plan.laid === file && frame ? 'sealed' : 'seal refused' };
     return current;
   }
-  function submit(s: Shot, visible: boolean) {
-    const log: Composed[] = [];
-    const surface = { visible: () => visible, render(page: Composed) { log.push(page); return page; } };
+  function submit(s: Shot, visible: boolean, staysVisible = visible) {
+    const log: Composed[] = [], checks: boolean[] = [];
+    const surface = { visible() {
+      const value = log.length ? staysVisible : visible;
+      checks.push(value);
+      return value;
+    }, render(page: Composed) { log.push(page); return page; } };
     if (s.frame) route.submit(s.frame, s.page, surface);
     else { surface.render(s.page); route.leave(); }
     expect(log).toHaveLength(1);
     expect(log[0]).toBe(s.page);
     expect(seen()).toEqual([]);
+    return { page: log[0]!, checks };
   }
   const long = settingNumber('level_up_long_press_s');
   const stick = playerStick(k => core.store.setting(k));
@@ -342,4 +357,609 @@ it('A real Reroll leaves the tablet replacement on its ordinary file and one cha
 
 it('A real Banish confirmation refills on the ordinary tablet route without inheriting a selector', () => {
   replace('banish');
+});
+
+// 038: measure only the visible page accepted by the tablet owner. This is
+// composed kit geometry and snapped face metrics, not a pixel or DOM test.
+const foot = (r: Rect) => r.y + r.height;
+const right = (r: Rect) => r.x + r.width;
+const meets = (a: Rect, b: Rect) => a.x < right(b) && b.x < right(a) && a.y < foot(b) && b.y < foot(a);
+const inside = (a: Rect, b: Rect) => a.x >= b.x && a.y >= b.y && right(a) <= right(b) && foot(a) <= foot(b);
+function one<T>(items: T[], label: string): T {
+  expect(items, label).toHaveLength(1);
+  return items[0]!;
+}
+function crown(t: Extract<Item, { kind: 'text' }>) {
+  const lines = t.told ?? [t.text], pitch = t.sizePx * Math.max(1, t.lineHeight);
+  expect(clean(lines.join(' '))).toBe(clean(t.text));
+  expect(t.fit ?? 1).toBe(1);
+  expect(t.clip).toBeUndefined();
+  const caps = capsOf(t.sizePx, t.weight);
+  if (!caps || !lines.length || lines.length > t.lines) throw new Error('Incomplete ink: ' + t.text);
+  const { rect } = t, air = rect.height - lines.length * pitch;
+  const y = rect.y + air * (t.valign === 'top' ? 0 : t.valign === 'bottom' ? 1 : 0.5);
+  const base = lines.length === 1 && (t.ink || t.caps) ? inkRow(rect, caps, 0, 1)
+    : lineBase({ ...t, rect: { ...rect, y, height: pitch } }, 1);
+  if (base === null) throw new Error('Missing baseline: ' + t.text);
+  return base - caps - (t.lift ?? 0);
+}
+
+function measured(r: ReturnType<typeof ride>, s: Shot) {
+  const { core, state, hand } = r, lay = core.layout(), k = lay.pxPerUnit, d = core.window().deviceScale;
+  const { rule, floors } = inputs, clearance = rules.shapes.ipad.gap_min * d;
+  const { page, checks } = r.submit(s, true);
+  expect(s.path, 'unsupported: ordinary page (' + s.path + ') cannot establish Bay spacing').toBe('sealed');
+  expect(checks).toEqual([true, true]);
+  expect(s.frame?.current(s.source, page)).toBe(true);
+  expect(s.frame?.pointer?.(s.source, page), 'rendered but no current presentation').toBe(true);
+  const text = page.items.filter(ink);
+  const pieces = (prefix: string) => page.items.flatMap(i =>
+    i.kind === 'rect' && i.alpha > 0 && i.piece?.part.startsWith(prefix) ? [i] : []);
+  const parts = (id: string) => pieces(id).filter(i => i.piece?.part === id).map(i => i.rect);
+  const says = (s: string) => text.filter(t => clean(t.text) === clean(s));
+  const title = one(says(words('run.card.title')), 'title');
+  const hint = one(says(words(FIRST_CARD)), 'first word');
+  const plate = one(parts('plate.lesson'), 'lesson');
+  const line = one(platesOf(s.file.elements).flatMap(p => p.lines), 'bound lesson');
+  expect(line.text_key).toBe(FIRST_CARD);
+  expect(line.depth).toBeTruthy();
+  const range = one(page.depths?.filter(p => p.name === line.depth) ?? [], 'sealed lesson');
+  expect(one(page.items.slice(range.from, range.to).filter(ink), 'lesson ink')).toBe(hint);
+  expect(inside(hint.rect, plate) && inside(plate, lay.safe)).toBe(true);
+  expect(page.items.slice(range.to).some(i => i.alpha > 0 && meets(i.rect, hint.rect))).toBe(false);
+  for (const key of [CARD_TOOLS, 'run.card.hint_read_all']) expect(says(words(key))).toHaveLength(0);
+
+  const cards = page.controls.filter(c => c.id.startsWith('card:'));
+  expect(rows(page).map(c => c.id)).toEqual(hand.cards.map((_, n) => 'card:' + n));
+  const pane = one(cards.filter(c => c.name === PANE), 'open pane');
+  expect(pane.id).toBe('card:' + core.ui().handOpen);
+  expect(s.file.elements.filter(e => !e.hidden && e.name === 'detail strip')).toHaveLength(0);
+  const demand = core.ui().handDetail;
+  const showing = demand && 'card' in demand ? demand.card : core.ui().handOpen!;
+  one(says(nameOf(hand.cards[showing]!.item!)).filter(t => inside(t.rect, pane.drawn)), 'pane reading');
+  const regions = (c: typeof cards[number]) => [c.hit, c.drawn, ...c.over.filter(i => i.alpha > 0).map(i => i.rect)];
+  expect(page.controls.flatMap(regions).some(a => meets(a, plate))).toBe(false);
+  const tags = cards.flatMap(c => {
+    const over = c.over.filter(i => i.alpha > 0 && i.rect.y < c.drawn.y);
+    expect(over.some(i => i.kind !== 'text' && i.piece && page.items.includes(i)), c.name).toBe(true);
+    expect(over.some(ink), c.name).toBe(true);
+    return over.map(i => i.rect);
+  });
+  const native = loadedLayout(screens[0], HAND_MOMENTS.first, family, handRoomPct());
+  const owed = native && handRoom(native);
+  if (!owed) throw new Error('No native lesson clearance');
+  const room = (Math.min(...cards.flatMap(regions).map(a => a.y)) - foot(plate)) / k;
+  expect(room, 'submitted lesson to first hit, frame or tag').toBeGreaterThanOrEqual(owed);
+
+  const slots = parts('slot.hud'), sourceSlots = s.source.elements.filter(e => /^(weapon|relic) slot \d+$/.test(e.name));
+  expect(sourceSlots).toHaveLength(12);
+  expect(slots).toHaveLength(sourceSlots.length);
+  for (const e of sourceSlots) {
+    const [x, y, width, height] = e.box!;
+    expect(slots).toContainEqual(pinnedRect(lay, { x, y, width, height }, 'top_left'));
+  }
+  expect(Math.min(...tags.map(a => a.y)) - Math.max(...slots.map(foot))).toBeGreaterThanOrEqual(rule.rows_clear_pt * d);
+  const track = one(parts('bar.xp.track'), 'XP');
+  expect(track.y).toBe(lay.safe.y);
+  expect(s.file.elements.find(e => e.part === 'bar.xp.track')?.children?.find(e => e.part === 'bar.fill.cyan')?.amount)
+    .toBe(state.xp.handQueue.length ? 1 : xpShare(state));
+  const level = words('run.hud.level', { run_level: state.xp.level });
+  const source = (name: string) => one(s.source.elements.filter(e => e.name === name), name);
+  const seal = source('level seal');
+  expect(seal).toMatchObject({ part: 'seal', pin: 'top_left' });
+  const [x, y, width, height] = seal.box! as [number, number, number, number];
+  const pinned = pinnedRect(lay, { x, y, width, height }, 'top_left');
+  const seals = parts('seal');
+  const badge = one(seals.filter(a => inside(a, pinned) && inside(pinned, a)), 'HUD level seal');
+  const hud = [track, ...slots, one(parts('button.iconbox.pause'), 'pause'), badge];
+  const crest = one(source('title banner crest').children!.filter(e => e.part === 'seal'), 'source crest');
+  expect(one(crest.children!, 'source star').part).toBe('seal.star.wax');
+  const others = seals.filter(a => a !== badge), stars = parts('seal.star.wax');
+  const visible = (name: string) => s.file.elements.filter(e => !e.hidden && e.name === name);
+  if (visible('title banner crest').length) {
+    one(visible('title banner crest'), 'bound crest');
+    const other = one(others, 'banner seal');
+    expect(inside(one(stars, 'crest star'), other) && !meets(other, badge)).toBe(true);
+  } else {
+    one(visible('head pill'), 'replacement heading');
+    expect([...others, ...stars]).toHaveLength(0);
+  }
+  expect(source('title banner counter')).toMatchObject({ part: 'pill.dark', text_key: 'run.card.queue' });
+  expect(state.xp.handQueue).toHaveLength(0);
+  expect(visible('title banner counter')).toHaveLength(0);
+  expect(says(words('run.card.queue', { from: 1, to: 1 }))).toHaveLength(0);
+  const read = (part: string, label: string) => {
+    const box = one(parts(part).filter(a => says(label).some(t => meets(t.rect, a))), label);
+    hud.push(box);
+    return box;
+  };
+  read('bar.health.track', words('run.hud.health', healthVars(state.rider)));
+  const hudLevel = read('plate.level', level);
+  read('pill.dark.plain', words('run.hud.gold', { gold: coins(state.gold.collected) }));
+  read('pill.dark.plain', words('run.hud.kills', { kills: count(state.stats.kills) }));
+  expect(hud.some(a => !inside(a, lay.safe) || meets(a, plate) || meets(a, title.rect))).toBe(false);
+
+  const ids: ('reroll' | 'hold' | 'banish' | 'skip')[] = ['reroll', 'hold', 'banish', 'skip'];
+  const tools = page.controls.filter(c => c.id.startsWith('run.card.tool_'));
+  expect(tools.map(c => c.id)).toEqual(ids.map(id => 'run.card.tool_' + id));
+  const rims = pieces('button.round.').map(i => i.rect).sort((a, b) => a.x - b.x);
+  const marks = [...parts('badge.count'), one(parts('badge.count.wide'), 'payout')].sort((a, b) => a.x - b.x);
+  expect([rims.length, marks.length, pieces('key.').length]).toEqual([ids.length, ids.length, 0]);
+  const ready = toolTold(state, hand);
+  for (const [n, id] of ids.entries()) {
+    const mark = marks[n]!, rim = rims[n]!, tool = tools[n]!;
+    expect(tool.enabled).toBe(ready[id] === 'ready');
+    expect(inside(rim, tool.drawn) && meets(mark, rim) && inside(mark, lay.safe)).toBe(true);
+    const label = id === 'skip' ? words('run.card.tool_skip_xp',
+      { xp: Math.max(SKIP_FLOOR_XP, Math.floor(hand.cost * settingNumber('skip_xp_share'))) }) : String(state.charges[id]);
+    const printed = one(text.filter(t => meets(t.rect, mark)), id).text;
+    expect(printed.replace(/\u00a0/g, ' ')).toBe(label.replace(/\u00a0/g, ' '));
+    if (n) expect(mark.x - right(marks[n - 1]!)).toBeGreaterThanOrEqual(clearance);
+  }
+  for (const [n, c] of [...cards, ...tools].entries()) {
+    expect(c.unseen || !inside(c.hit, lay.safe)).toBe(false);
+    expect(Math.min(c.hit.width, c.hit.height)).toBeGreaterThanOrEqual(floors.finger_pt * d);
+    for (const b of [...cards, ...tools].slice(0, n)) {
+      const a = c.hit, q = b.hit;
+      expect(Math.max(a.x - right(q), q.x - right(a), a.y - foot(q), q.y - foot(a))).toBeGreaterThanOrEqual(clearance);
+    }
+  }
+  const pill = one(parts('pill.dark').filter(a => says(level).some(t => meets(a, t.rect))), 'earned level pill, not HUD');
+  expect(meets(pill, hudLevel)).toBe(false);
+  const head = one(visible('head pill'), 'bound earned pill');
+  expect(head.part).toBe('pill.dark');
+  expect(one(head.children!, 'unaccompanied level')).toMatchObject({
+    name: 'head level', text_key: 'run.hud.level', vars: { run_level: state.xp.level },
+  });
+  expect(says(level)).toHaveLength(2);
+  one(says(level).filter(t => inside(t.rect, pill)), 'earned level ink');
+  const top = crown(title) / d, bottom = (lay.heightPx - Math.max(...rims.map(foot))) / d;
+  const upper = (crown(hint) - foot(pill)) / d;
+  const lower = (Math.min(...marks.map(a => a.y)) - Math.max(...cards.map(c => foot(c.drawn)))) / d;
+  expect(foot(pill)).toBeLessThanOrEqual(plate.y);
+  expect(Math.min(top, bottom)).toBeGreaterThanOrEqual(lay.insetsPx.bottom / d + rule.inset_plus_pt);
+  expect(Math.min(upper, lower)).toBeGreaterThanOrEqual(clearance / d);
+  expect(Math.abs(top - bottom), JSON.stringify({ top, bottom })).toBeLessThanOrEqual(rule.within_pt);
+  expect(Math.abs(upper - lower), JSON.stringify({ upper, lower })).toBeLessThanOrEqual(rule.within_pt);
+  return { top, bottom, upper, lower, room, owed, plate };
+}
+
+it('038 measures the owned earned tablet first word and its held reading on visible submissions', () => {
+  for (const calm of [false, true]) {
+    const r = ride(SEED + 2, calm), start = r.refresh(), saved = r.stable();
+    const initial = measured(r, start), press = r.press(1);
+    expect(press.owned).toBe(true);
+    const ticks = Math.ceil(r.long * r.core.data.stepHz) + 1;
+    for (let n = 1; n <= ticks; n++) {
+      r.core.step();
+      const shot = r.refresh();
+      if (n === ticks) {
+        expect(r.core.ui().handDetail).toEqual({ card: 1 });
+        expect(measured(r, shot)).toEqual(initial);
+        expect(geometry(shot.page)).toEqual(geometry(start.page));
+      } else r.submit(shot, true);
+    }
+    expect(press.lift(ticks / r.core.data.stepHz, 'cancel')).toBeNull();
+    expect(measured(r, r.refresh())).toEqual(initial);
+    expect(r.stable()).toBe(saved);
+    expect(r.picks()).toEqual([]);
+    expect(r.input.taps.waits(press.pointer)).toBe(false);
+    expect(r.core.ui().handDetail ?? null).toBeNull();
+  }
+});
+
+it('038 excludes a lost presentation and a missing touch witness, even if a page rendered', () => {
+  for (const absent of [false, true]) {
+    const r = ride(SEED + 2), saved = r.stable();
+    if (absent) r.input.touch = null;
+    const s = r.refresh(), { page, checks } = r.submit(s, true, absent);
+    const at = centre(rows(page)[0]!.hit);
+    if (absent) {
+      expect(s.path).toBe('declined');
+      expect(s.file).toBe(r.ordinary().file);
+      expect(page).toEqual(r.ordinary().page);
+      expect(r.down(finger(7), at)).toBeUndefined();
+    } else {
+      expect(s.path).toBe('sealed');
+      expect(checks).toEqual([true, false]);
+      expect(s.frame?.pointer?.(s.source, page)).toBe(false);
+      expect(r.down(finger(7), at)).toBeNull();
+    }
+    expect(r.stable()).toBe(saved);
+    expect(r.input.rest).toBeNull();
+    expect(r.picks()).toEqual([]);
+  }
+});
+
+it('038 keeps the mounted first tablet deal clear through a slide, a fresh open and one confirmed pick', () => {
+  const r = ride(SEED), { core, hand, state } = r;
+  // Establish the real deal before testing a page. Never substitute an offer.
+  expect(hand.cards.map(c => [c.item, c.isNew, cardTold(state, c).mount?.id ?? null])).toEqual([
+    ['knight_lance', true, 'mutation_holy_halo'],
+    ['blight_curse', true, 'mutation_blight_blight_veins'],
+    ['relic_trolls_heart', true, null],
+  ]);
+  const start = r.refresh(), before = r.stable(), gear = structuredClone(state.build);
+  const boxes = (page: Composed) => page.controls.map(({ hit, drawn }) => ({ hit, drawn }));
+  const initial = structuredClone(boxes(start.page));
+  function check(s: Shot) {
+    // Includes the submitted page's hit floors and gaps, first lesson, earned
+    // pill, both balances, XP and all twelve pinned slot locations.
+    const reading = measured(r, s);
+    expect(s.source).toBe(start.source);
+    expect(state.run.overlay).toBe(hand);
+    expect(state.build).toEqual(gear);
+    expect(hand.cards).toEqual(r.cards);
+    expect(state.charges).toEqual(r.charges);
+    expect(r.picks()).toEqual([]);
+    expect(r.seen()).toEqual([]);
+    // The pane changes its alias when a row opens, not its landing.
+    expect(boxes(s.page)).toEqual(initial);
+    for (const [i, row] of rows(s.page).entries()) {
+      const title = nameOf(hand.cards[i]!.item!);
+      one(s.page.items.filter(ink).filter(t => inside(t.rect, row.drawn) && clean(t.text) === clean(title)), title);
+    }
+    for (const [kind, items] of [['weapon', gear.weapons], ['relic', gear.relics]] as const) {
+      for (const [i, worn] of items.entries()) {
+        const name = kind + ' slot ' + (i + 1);
+        const slot = one(s.file.elements.filter(e => !e.hidden && e.name === name), name);
+        const [x, y, width, height] = slot.box!;
+        const rect = pinnedRect(core.layout(), { x, y, width, height }, 'top_left');
+        const icons = slot.children?.flatMap(e => !e.hidden && e.picture ? [itemOf(e.picture)] : []) ?? [];
+        expect(icons).toEqual([shownItem(worn)]);
+        const pips = rankPlaces(slot);
+        expect(pips.filter(p => p.state?.includes('filled'))).toHaveLength(worn.rank);
+        const visible = s.page.items.flatMap(i => i.kind !== 'text' && i.alpha > 0 && i.piece?.part === 'pips' &&
+          meets(i.rect, rect) ? [i.piece.state] : []);
+        expect(visible).toEqual(pips.map(p => p.state));
+      }
+    }
+    return reading;
+  }
+  const first = check(start), hold = r.press(1);
+  expect(hold.owned).toBe(true);
+  const hz = core.data.stepHz, threshold = Math.ceil(hz * r.long);
+  for (let n = 1; n <= threshold + 1; n++) {
+    if (n > threshold) hold.moveOff();
+    core.step();
+    const shot = r.refresh();
+    if (n < threshold) r.submit(shot, true);
+    else {
+      expect(core.ui().handDetail).toEqual({ card: 1 });
+      expect(check(shot)).toEqual(first);
+    }
+    expect(r.stable()).toBe(before);
+  }
+  expect(hold.lift((threshold + 1) / hz, 'slide')).toBeNull();
+  expect(core.ui().handDetail ?? null).toBeNull();
+  expect(r.input.taps.waits(hold.pointer)).toBe(false);
+  expect(r.down(finger(hold.pointer), hold.at)).toBeNull();
+  expect(r.stable()).toBe(before);
+  const fresh = r.refresh();
+  expect(fresh.key).toBe(start.key);
+  expect(check(fresh)).toEqual(first);
+  const open = r.press(1);
+  expect(open.owned).toBe(true);
+  expect(open.lift(r.long / 2)).toBe('screen');
+  expect(core.ui().handOpen).toBe(1);
+  expect(check(r.refresh())).toEqual(first);
+  const confirm = r.press(1);
+  expect(confirm.owned).toBe(true);
+  expect(confirm.lift(r.long / 2)).toBe('input');
+  core.step();
+  expect(core.ui().handMoment?.name).toBe('choice');
+  for (let n = 0; n < handLimit() && state.run.overlay === hand; n++) core.step();
+  expect(state.run.overlay).not.toBe(hand);
+  expect(r.picks()).toEqual([1]);
+  expect(state.charges).toEqual(r.charges);
+  expect(r.seen()).toEqual([FIRST_CARD]);
+});
+
+it('038 shows New once per tablet face and reads the held Blight stage and effect', () => {
+  const r = ride(SEED), { hand, core, state } = r;
+  expect(hand.cards.map(c => c.item)).toEqual(['knight_lance', 'blight_curse', 'relic_trolls_heart']);
+  expect(hand.cards.every(c => c.isNew)).toBe(true);
+  const card = hand.cards[1]!, mount = cardTold(state, card).mount;
+  expect(mount?.id).toBe('mutation_blight_blight_veins');
+  if (!mount) throw new Error('No stage on the held weapon');
+  function visible() {
+    const s = r.refresh();
+    expect(s.path).toBe('sealed');
+    const { page, checks } = r.submit(s, true);
+    expect(checks).toEqual([true, true]);
+    expect(s.frame?.pointer?.(s.source, page)).toBe(true);
+    return s;
+  }
+  const start = visible(), saved = r.stable(), grip = r.press(1);
+  expect(grip.owned).toBe(true);
+  const hz = core.data.stepHz, ticks = Math.ceil(r.long * hz);
+  for (let n = 1; n <= ticks; n++) {
+    core.step();
+    if (n < ticks) r.submit(r.refresh(), true);
+  }
+  expect(core.ui().handDetail).toEqual({ card: 1 });
+  const held = visible(), pane = one(held.page.controls.filter(c => c.name === PANE), 'held pane');
+  expect(geometry(held.page)).toEqual(geometry(start.page));
+  const prefix = 'card.mutation.' + mount.id;
+  for (const label of [nameOf(card.item!), words('card.mutation.stage', { n: mount.stage }),
+    words(prefix + '.name'), words(prefix + '.line')]) {
+    const item = one(held.page.items.filter(ink).filter(t =>
+      inside(t.rect, pane.drawn) && clean(t.text) === clean(label)), label);
+    expect(clean((item.told ?? [item.text]).join(' '))).toBe(clean(label));
+    expect(item.fit ?? 1).toBeGreaterThanOrEqual(1);
+    expect(item.clip).toBeUndefined();
+  }
+  expect(grip.lift(ticks / hz, 'cancel')).toBeNull();
+  expect(r.stable()).toBe(saved);
+  const rested = visible(), tap = r.press(1);
+  expect(tap.owned).toBe(true);
+  expect(tap.lift(r.long / 2)).toBe('screen');
+  expect(core.ui().handOpen).toBe(1);
+  const opened = visible();
+  expect(r.picks()).toEqual([]);
+  expect(r.seen()).toEqual([]);
+  expect(state.charges).toEqual(r.charges);
+
+  const key = 'run.card.badge_new', fresh = clean(words(key));
+  for (const [phase, s] of [['rest', start], ['held', held], ['released', rested], ['opened', opened]] as const) {
+    const faces = [...rows(s.page), one(s.page.controls.filter(c => c.name === PANE), phase)];
+    expect(faces).toHaveLength(hand.cards.length + 1);
+    const labels = s.page.items.filter(ink).filter(t => clean(t.text) === fresh);
+    expect(labels, phase + ': one New per selector plus one in the pane').toHaveLength(faces.length);
+    for (const face of faces) {
+      const host = one(s.file.elements.filter(e => !e.hidden && e.name === face.name), face.name);
+      const shown = host.children?.filter(e => !e.hidden && (e.opacity ?? 1) > 0) ?? [];
+      one(shown.filter(e => e.text_key === key && e.part), face.name + ' New badge');
+      expect(shown.some(e => e.text_key === 'run.card.rank_new')).toBe(false);
+      const mark = one(labels.filter(t => face.over.includes(t)), face.name + ' New ink');
+      expect(mark.rect.y).toBeLessThan(face.drawn.y);
+      expect(clean((mark.told ?? [mark.text]).join(' '))).toBe(fresh);
+    }
+  }
+});
+
+import { stateLook } from '../../src/ui/state-look';
+import { PAINTED_DEAD } from '../../src/ui/compose';
+import { lay as layRim } from '../../src/ui/kit-register';
+
+it('038 lights only the submitted row being read across Reroll without opening or spending it', () => {
+  const r = ride(SEED), { core, state, hand, input } = r;
+  expect(hand.cards.map(c => c.item)).toEqual(['knight_lance', 'blight_curse', 'relic_trolls_heart']);
+  const mount = cardTold(state, hand.cards[1]!).mount;
+  if (mount?.id !== 'mutation_blight_blight_veins') throw new Error('Missing Blight Veins');
+  const prefix = 'card.mutation.' + mount.id;
+  const blight = [words('card.mutation.stage', { n: mount.stage }), words(prefix + '.name'), words(prefix + '.line')];
+  const start = r.refresh(), before = r.stable(), replay = structuredClone(core.replay()!.inputs);
+  const targets = (p: Composed) => p.controls.filter(c => c.name !== PANE)
+    .map(({ id, hit, drawn, enabled, unseen }) => ({ id, hit, drawn, enabled, unseen }));
+  const landings = structuredClone(targets(start.page));
+  // Follow paint.ts look() on the committed frame. Both states really brighten
+  // neutral RGB, not merely the gold shadow behind the picture.
+  const soft = stateLook('selected');
+  if (!soft?.matrix) throw new Error('Missing selected filter');
+  const m = soft.matrix;
+  for (const i of [0, 5, 10]) expect(m[i]! + m[i + 1]! + m[i + 2]!).toBeCloseTo(1.08, 6);
+  expect(soft.glows).toHaveLength(3);
+  expect(soft.glows.every(g => g.alpha > 0)).toBe(true);
+  expect(stateLook('held')).toEqual(soft);
+  expect(stateLook(undefined)).toBeNull();
+  expect(stateLook('hover')).toBeNull();
+  const rims: Record<string, string[]> = {};
+  function check(s: Shot, phase: string, open: 0 | 1, reading: boolean) {
+    measured(r, s); // Submits this very page and checks owner, exact first lesson, pane alias, tools and amounts.
+    const p = s.page, choices = rows(p), pane = one(p.controls.filter(c => c.name === PANE), phase);
+    expect(targets(p)).toEqual(landings);
+    expect(core.ui().handOpen).toBe(open);
+    expect(core.ui().handDetail ?? null).toEqual(reading ? { card: 1 } : null);
+    expect(choices.filter(c => c.picked).map(c => c.id)).toEqual(['card:' + open]);
+    expect(state.run.overlay).toBe(hand);
+    expect(hand.cards).toEqual(r.cards);
+    expect(state.charges).toEqual(r.charges);
+    expect(core.replay()!.inputs).toEqual(replay);
+    expect(r.seen()).toEqual([]);
+    if (open === 0) {
+      expect(geometry(p)).toEqual(geometry(start.page));
+      expect(r.stable()).toBe(before);
+    }
+    const shown = reading ? 1 : open;
+    // A tap opens the short mount line. Only a hold shows stage, name and benefit separately.
+    const facts = reading ? blight : shown === 1
+      ? [words('run.card.mutation_line', { stage: nameOf(mount.id) })] : [];
+    for (const label of [nameOf(hand.cards[shown]!.item!), ...facts]) {
+      const line = one(p.items.filter(ink).filter(t => inside(t.rect, pane.drawn) && clean(t.text) === clean(label)), label);
+      expect(clean((line.told ?? [line.text]).join(' '))).toBe(clean(label));
+    }
+    // Match the rendered frame at each actual row, not the pane with a duplicate id.
+    rims[phase] = choices.flatMap((c, i) => {
+      expect(hit(p, centre(c.hit))).toBe(c);
+      const title = nameOf(hand.cards[i]!.item!);
+      one(p.items.filter(ink).filter(t => inside(t.rect, c.drawn) && clean(t.text) === clean(title)), title);
+      const frame = one(p.items.flatMap(a => a.kind === 'rect' && a.alpha > 0 &&
+        a.piece?.part.startsWith('card.frame.') && a.rect.x === c.drawn.x && a.rect.y === c.drawn.y &&
+        a.rect.width === c.drawn.width && a.rect.height === c.drawn.height ? [a.piece] : []), phase + ' ' + c.id);
+      const row = rowOf(COMMITTED, frame), laid = layRim(COMMITTED, frame, c.drawn);
+      // Never accept a stand-in (including an unregistered hover), an alternate
+      // picture, tiles, or a pre-painted state as evidence of a style filter.
+      if (!row || row.name !== frame.part || laid.kind !== 'slices' || laid.part !== frame.part ||
+          PAINTED_DEAD.includes(frame.part)) throw new Error('No live frame: ' + c.id + '/' + frame.state);
+      const look = stateLook(frame.state);
+      if (frame.state === undefined) {
+        expect(look).toBeNull();
+        return [];
+      }
+      expect(row.row.painted_as).not.toBe(frame.state);
+      expect(look, phase + ' ' + c.id + '/' + frame.state).toEqual(soft);
+      return [c.id];
+    });
+  }
+  check(start, 'rest', 0, false);
+  const grip = r.press(1), hz = core.data.stepHz, ticks = Math.ceil(r.long * hz);
+  expect(grip.owned).toBe(true);
+  for (let n = 1; n < ticks; n++) {
+    core.step();
+    r.submit(r.refresh(), true);
+    expect(r.stable()).toBe(before);
+  }
+  core.step();
+  const held = r.refresh();
+  check(held, 'held', 0, true);
+  const reroll = one(held.page.controls.filter(c => c.id === 'run.card.tool_reroll'), 'Reroll');
+  const end = centre(reroll.hit), stick = playerStick(k => core.store.setting(k));
+  expect(hit(held.page, end)).toBe(reroll);
+  stick.fit(core.layout().scale * core.window().deviceScale);
+  const { pointer } = grip, { taps, rest } = input;
+  expect(rest).toMatchObject({ pointer, id: 'card:1', enabled: true });
+  expect(taps.waiting(pointer)?.id).toBe('card:1');
+  expect(taps.stays(pointer, end.x, end.y, (x, y) => stick.rests(x, y))).toBe(false);
+  core.step();
+  const moved = r.refresh();
+  check(moved, 'overReroll', 0, true);
+  expect(hit(moved.page, end)?.id).toBe(reroll.id);
+  expect(input.rest).toBe(rest);
+  expect(taps.waits(pointer)).toBe(false);
+  input.rest = null;
+  expect(releaseHand(core, taps, rest, pointer, true, (ticks + 1) / hz, q => hit(moved.page, q), end)).toBeNull();
+  expect(r.down(finger(pointer), grip.at)).toBeNull();
+  check(r.refresh(), 'released', 0, false);
+  const open = r.press(1);
+  expect(open.owned).toBe(true);
+  expect(open.lift(r.long / 2)).toBe('screen');
+  check(r.refresh(), 'opened', 1, false);
+  const confirm = r.press(1);
+  expect(confirm.owned).toBe(true);
+  expect(confirm.lift(r.long / 2)).toBe('input');
+  core.step();
+  expect(core.ui().handMoment?.name).toBe('choice');
+  for (let n = 0; n < handLimit() && state.run.overlay === hand; n++) core.step();
+  expect(state.run.overlay).not.toBe(hand);
+  expect(r.picks()).toEqual([1]);
+  expect(state.charges).toEqual(r.charges);
+  expect(r.seen()).toEqual([FIRST_CARD]);
+  expect(rims, 'only the row shown in the pane wears the visible rim').toEqual({
+    rest: ['card:0'], held: ['card:1'], overReroll: ['card:1'], released: ['card:0'], opened: ['card:1'],
+  });
+});
+
+import { handCards, handWhole } from '../../src/ui/binders/hand-parts';
+
+it('038 submitted tablet pane follows each read while every open selector keeps its own fresh confirmation', () => {
+  const source = loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, pct);
+  if (!source) throw new Error('No carried tablet source');
+  const saved = JSON.stringify(source);
+  const unchanged = () => {
+    expect(loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, pct)).toBe(source);
+    expect(JSON.stringify(source) === saved, 'carried source changed').toBe(true);
+  };
+  const boxes = (p: Composed) => p.controls.map(({ hit, drawn, enabled, unseen }) => ({ hit, drawn, enabled, unseen }));
+  const freezeShot = (s: Shot) => {
+    const stamp = () => JSON.stringify([s.file, s.page]);
+    const before = stamp();
+    return () => expect(stamp() === before, 'previous layout or page changed').toBe(true);
+  };
+  const soft = stateLook('selected');
+  if (!soft?.matrix || !soft.glows.length) throw new Error('No selected filter');
+  expect(stateLook('held')).toEqual(soft);
+  for (const open of [0, 1, 2]) {
+    const r = ride(SEED), { core, hand, state } = r;
+    const start = r.refresh(), landings = structuredClone(boxes(start.page)), first = freezeShot(start);
+    const replay = structuredClone(core.replay()!.inputs);
+    expect(start.path).toBe('sealed');
+    expect(r.submit(start, true).checks).toEqual([true, true]);
+    if (open !== 0) {
+      const tap = r.press(open);
+      expect(tap.owned).toBe(true);
+      expect(tap.lift(r.long / 2)).toBe('screen');
+    }
+    const rest = r.refresh(), baseline = structuredClone(geometry(rest.page)), original = freezeShot(rest);
+    const stable = r.stable(), id = 'card:' + open;
+    function check(read: number | null, phase: string) {
+      const shown = read ?? open, rim = shown === open ? 'selected' : 'held';
+      const tag = phase + ' open=' + open + ' read=' + read;
+      const s = r.refresh();
+      expect(s.source).toBe(source);
+      expect(s.path, tag).toBe('sealed');
+      const { page, checks } = r.submit(s, true);
+      expect(checks, tag).toEqual([true, true]);
+      expect(s.frame?.current(source, page)).toBe(true);
+      expect(s.frame?.pointer?.(source, page)).toBe(true);
+      expect(core.ui().handOpen).toBe(open);
+      expect(core.ui().handDetail ?? null).toEqual(read === null ? null : { card: read });
+      expect(core.ui().handFocus ?? null).toBeNull();
+      expect(state.run.overlay).toBe(hand);
+      expect(hand.cards).toEqual(r.cards);
+      expect(state.charges).toEqual(r.charges);
+      expect(core.replay()!.inputs).toEqual(replay);
+      expect(r.stable()).toBe(stable);
+      expect(r.seen()).toEqual([]);
+      expect(r.picks()).toEqual([]);
+      expect(boxes(page), tag).toEqual(landings);
+      expect(geometry(page), tag).toEqual(baseline);
+      const choices = rows(page), pane = one(page.controls.filter(c => c.name === PANE), tag);
+      expect(choices.map(c => c.id)).toEqual(['card:0', 'card:1', 'card:2']);
+      expect(choices.filter(c => c.picked).map(c => c.id)).toEqual([id]);
+      expect([pane.id, pane.picked]).toEqual([id, true]);
+      const pair = handWhole(s.file.elements), cards = handCards(s.file.elements);
+      if (!pair) throw new Error('Unpaired pane: ' + tag);
+      expect(cards).toHaveLength(3);
+      expect(pair.row, tag).toBe(cards[shown]);
+      expect([pair.whole.name, pair.whole.control, pair.whole.state]).toEqual([PANE, id, rim]);
+      expect(cards.map(c => c.state), tag).toEqual(cards.map((_, i) => i === shown ? rim : undefined));
+      // Match by drawn rectangle even for the two controls carrying the open id.
+      for (const [i, c] of [...choices, pane].entries()) {
+        const at = c === pane ? shown : i, expected = at === shown ? rim : undefined;
+        expect(hit(page, centre(c.hit)), tag).toBe(c);
+        const title = nameOf(hand.cards[at]!.item!);
+        const line = one(page.items.filter(ink).filter(t =>
+          inside(t.rect, c.drawn) && clean(t.text) === clean(title)), tag + ' ' + title);
+        expect(clean((line.told ?? [line.text]).join(' '))).toBe(clean(title));
+        const frame = one(page.items.flatMap(a => a.kind === 'rect' && a.alpha > 0 &&
+          a.piece?.part.startsWith('card.frame.') && a.rect.x === c.drawn.x && a.rect.y === c.drawn.y &&
+          a.rect.width === c.drawn.width && a.rect.height === c.drawn.height ? [a.piece] : []), tag + ' ' + c.name);
+        const row = rowOf(COMMITTED, frame), laid = layRim(COMMITTED, frame, c.drawn);
+        if (!row || row.name !== frame.part || laid.kind !== 'slices' || laid.part !== frame.part ||
+            PAINTED_DEAD.includes(frame.part)) throw new Error('No live frame: ' + tag + ' ' + c.name);
+        expect(frame.state, tag + ' ' + c.name).toBe(expected);
+        if (expected) expect(row.row.painted_as).not.toBe(expected);
+        expect(stateLook(frame.state)).toEqual(expected ? soft : null);
+      }
+      first();
+      original();
+      unchanged();
+      return s;
+    }
+    check(null, 'open');
+    for (const offset of [0, 1, 2]) {
+      const read = (open + offset) % 3, grip = r.press(read);
+      expect(grip.owned).toBe(true);
+      core.step();
+      core.handRested(r.long); // Page-clock path after the real selector landing.
+      const held = freezeShot(check(read, 'held'));
+      if (offset === 2) {
+        grip.moveOff();
+        core.step();
+        check(read, 'moved');
+        held();
+      }
+      expect(grip.lift(r.long, offset === 2 ? 'slide' : offset === 1 ? 'cancel' : 'up')).toBeNull();
+      expect(core.ui().handDetail ?? null).toBeNull();
+      expect(r.input.taps.waits(grip.pointer)).toBe(false);
+      expect(core.pressed(grip.at)).toBe(true);
+      expect(r.down(finger(grip.pointer), grip.at)).toBeNull();
+      check(null, 'released');
+      held();
+    }
+    const confirm = r.press(open);
+    expect(confirm.owned).toBe(true);
+    expect(confirm.lift(r.long / 2)).toBe('input');
+    core.step();
+    expect(core.ui().handMoment?.name).toBe('choice');
+    for (let n = 0; n < handLimit() && state.run.overlay === hand; n++) core.step();
+    expect(state.run.overlay).not.toBe(hand);
+    expect(r.picks()).toEqual([open]);
+    expect(state.charges).toEqual(r.charges);
+    expect(r.seen()).toEqual([FIRST_CARD]);
+    first();
+    original();
+    unchanged();
+  }
 });
