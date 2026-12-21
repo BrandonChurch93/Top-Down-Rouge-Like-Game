@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 21, 2026, status 524. Phase 2 on Astra. MEASURED: on the private tablet build at Text 150, the third card and the round tools no longer touch. Holding Blight Curse explains Blight Veins. The computer chose once but its animation check failed. No change to main or the play copy. Play review 1 stays open. No decision needed.
+
 - Dec 21, 2026, status 523. Phase 2 on Astra. MEASURED: the sideways phone correction is on trial/level-up-875. Two simulated pen taps left all three Level Up choices intact. A number key then chose the Lance once. A separate computer and tablet revision passed 47 focused checks. Neither is in the play copy. STATED about 36 percent; Jan 13, 2027 tentative. No decision needed.
 
 - Dec 21, 2026, status 522. Phase 2 on Astra. MEASURED in the private 875 build: pressing 1 after touch keeps the three Level Up cards in one row, one New badge on each, and keeps the experience bar and equipment in view. The Lance is awarded once. Both browser checks stopped on cache metadata after play. No public change. STATED about 36 percent; Jan 13, 2027 tentative. No decision needed.
@@ -1713,9 +1715,17 @@ MEASURED: the computer at Text 125 kept the held 2 key through a move to Reroll.
 MEASURED: the two new tablet checks failed with the gap and count above. The private correction passed all eight tablet cases, including a slide off, fresh open and single pick. Reading the computer pips left to right instead of in drawing order left one computer case failing. These are focused tests, not new screenshots or a release.
 MEASURED: four W922 reports match 164 files, 223 suites, 1449 ordinary passes and 15 expected failures for O2673 (4, 9, 2). NOT a clean run. STATED by operators: 26 nonzero child exits per group, and startup check stopped during shutdown. Cause UNKNOWN. Evidence d03d6e72cc8b121fae75dcd5c4565ed47d96401e09c805c9aef44b1ada0b0854.
 
-Next screenshot number: 756.
+Dec 21, 2026, status 524. LOOKED AT: 756 and 757 showed the earlier doubled New on PC. Retired, not sent. Shared 758 to 761 from the newer private browser tests. Software drawing, simulated devices, working artwork, no approval.
+- Dusk Knight - Screenshot 758 - Tablet Third Card and Tool Clearance - 800x600.jpg
+- Dusk Knight - Screenshot 759 - Tablet Blight Curse Held Detail - 800x600.jpg
+- Dusk Knight - Screenshot 760 - PC 125 Holding Key 2 on Reroll - 896x504.jpg
+- Dusk Knight - Screenshot 761 - PC 125 First Submitted Choice Canvas - 896x504.jpg
+
+Next screenshot number: 762.
 
 ## Clock
+
+Dec 21, 2026, status 524. MEASURED: previous status 7:02:40 AM MT. At 7:55 AM MT 308.60 h of Phase 2 build time. Game quality 0 used and 18 h left. Film 0 used and 18 h left. Score and lowest unit UNKNOWN. No film renders or ElevenLabs calls.
 
 Dec 21, 2026, status 523. MEASURED: prior status 5:45:57 AM MT. Phase 2 build time 307.33 h at 6:34 AM MT. Game quality 0 h used and 18 left, film 0 and 18. Score and lowest unit UNKNOWN. No film renders or ElevenLabs calls.
 
@@ -2221,6 +2231,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 21, 2026, status 524. Keep all three choices and their mount context on screen during the read. One live key can keep the charges instruction visible, but that grants no press, release or credit. A cancelled mouse press cannot carry over to a changed hand or surface. Judge PC margins by painted edges, not just button boxes. No new reference, override or open Planner pick.
 
 - Dec 21, 2026, status 523. On tablet keep the short instruction on one line for ordinary input. Allow two lines only when the game can keep that layout through the press. Keep the four round tools and the title balanced. A held number key belongs to the card actually shown when pressed, not a later reading. No new reference, override or open Planner pick.
 
@@ -3374,6 +3386,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 21, 2026, status 524. PC Text 125: check the words by card and the moving outside rows against their proper animation positions, not against the settled hand. Keep the failed result. No step zero or continuous motion proved. Recheck all four outstanding cases and the broad suite on the new candidate. O2673 spacing and O1569 Lance on the Greatsword Loadout remain. Real devices and GPU speedup UNKNOWN.
 
 Dec 21, 2026, status 523. Keep the interrupted independent run on record. Software drawing was slow. Physical device speed and GPU benefit here UNKNOWN. Do not count core input tests as browser evidence. Check the held 2 key through tool help at computer Text 125 and the long press, slide off and fresh tap at tablet Text 150. Broader checks, O2673 lesson spacing, O1569 Lance shown on Greatsword Loadout and the release checks remain open.
 
@@ -5467,6 +5481,10 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 21, 2026, status 524. MEASURED W932: 11 of 11 focused passes after 8 then 10. Separate broader receipts: 165 files, 224 suites, 1454 ordinary passes and 15 marked expected failures (4, 9, 2). Startup 13 passed separately. Compiler no emit exit 0 in 54.81 s. Not a clean game gate. Evidence 290f2aa2fc42904e54ead63ab61e560954005e61840a3c15658ac252fcda81f3.
+MEASURED: in 14 new checks the earlier attempt passed 8. The next one passed 10 including both upright phone cases at Text 150 with a paid redraw. It still lost the charges lesson on tablet with Enter down at 125 and after two mouse cancellation paths at 100. PC at 150 failed focused detail and spacing. W967 adds three source edits to address these without replacing any check. Its projected tree is d17ff46731ed223392ae901f79ed7597b53a7a1c. Not a commit.
+Checks in isolated copies. Setup 265/530 s then install 90/180, projection 200/400 and preflight 320/640. Separate focused run 240/480 or compiler 180/360. The failed close timing check before the redraw run remains on record. No change to the prior marked tests.
+
 Dec 21, 2026, status 523. MEASURED: verified the sole child of trial 830 with 196 paths, native receipts, plan and compiler. In the 852 by 393 browser test a touch started each ride. Simulated 1 alone, or after two simulated pen taps before or after redraw, each gave exactly one Lance at tick 580, 575 or 587. First choice frames kept three New labels. XP and all 12 equipment positions stayed visible. No charge spent. Assisted timing: 168 of 241 software frames over half a second.
 MEASURED: independent run recorded one pick at 575, returned to the field on picture 104 and reached Pause on 106. It failed for interruption. It did not test the two pen routes. Trial and diagnostic seal 08772c4bec919f18aaa656717a1bb12b175a0988b5baf9334c8ceaa94cd6c49d.
 MEASURED: base computer Text 125 had 21.5 instead of at least 60.5 layout units between the first lesson and the nearest visible tag. Four tablet card and tool pairs touched instead of leaving 8 points. Private combined attempt: 43 passed, one failed when a pointer change wrapped the ordinary tablet lesson. Compiler preflight stopped at 2293 MiB available. No compiler verdict then.
@@ -6277,6 +6295,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 21, 2026, status 524. At 7:55 AM MT MEASURED three active Astra helpers. Y965 redraw, Y967 focused tests, Y968 compiler. Below ten as the two new checks depend on the same layout and need separate machines, with no overlapping edits. Y965 subsequently stopped on the four failures. Y951 notes only on request. Earlier Y930 to Y964 and Y966 checks, drafts, stopped probes and reports retained. Y967 and Y968 drain 9:03 AM MT, hard stop 9:09. No game push authority.
+
 Dec 21, 2026, status 523. MEASURED 6:34 AM MT: nine active Astra helpers. Y923 to Y926 cover four test groups, Y927 startup, Y928 and Y929 build the browser copies and Y930 and Y931 prepare their input tests. Below ten because the two layout fixes have returned and further tests need the combined results. Y910 and Y911 returned trial evidence. Y912 to Y915 isolated spacing. Y916 recorded 875. Y917 ready for notes. Y918 to Y921 covered layout, focused tests and compiler. No model or effort change.
 
 Dec 21, 2026, status 522. MEASURED 5:35 AM MT: two active Astra helpers checking the computer and iPad first choice. Under ten as the compiler and browser work had returned and both next edits need the specific failing tests. Notes helper ready. No model or effort change.
@@ -6676,6 +6696,8 @@ none
 none
 
 ## Push log
+
+- Dec 21, 2026, status 524. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e, trial/level-up-875 5793922d7e29d2467a681faa866e73b7a79606b4, notes parent 4668f4dda8d7c8c3dd746aab8af4e9ca3039c95a. Notes only here. Private W967 cumulative 18 modified and 10 new against that trial. No deployment, game merge, or build of the film.
 
 - Dec 21, 2026, status 523. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e, trial/level-up-875 5793922d7e29d2467a681faa866e73b7a79606b4 over 5d7f226e961ba01d11a4fc15ac48f65f7a1688a1, prior notes 06e4865ae7892becae83ed8fbf298f6c1fa34577. The trial changed four sources and added a test. The next 8 modified and 4 new files are private. No public update. Play copy still Dec 20 1:43 AM main hosted at 2:18 AM MT.
 
@@ -7126,6 +7148,10 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 21, 2026, status 524. MEASURED, LOOKED AT. 758: at tablet Text 150 the gap was zero before the correction. Now the least spacing is 31.752 native pixels (15.876 points) in nine samples of 21 pairs each. Minimum required 16 native pixels. The card and tool hit areas and their drawn boxes all passed.
+- 759: Blight Curse held, Blight Veins detail. Sliding off kept the hand. A fresh choice took it exactly once. The hand closed on picture 158 at tick 622. Tick 623 had Greatsword and Blight Curse. This took more than 30 seconds in slow software drawing, with 105 of 127 frames over half a second. Not evidence of normal device speed.
+- 760: Text 125 on PC. Key 2 held as the mouse moved to Reroll. 761: first choice canvas. One Blight Curse pick at gate 907; no reroll. Three New labels instead of six, then one. The checker expected fixed rows and consecutive word groups. Pictures 121 and 122 already showed step 5 of 24. The outer cards had moved about 11.15 pixels. Browser result still failed. No new public build.
 
 - Dec 21, 2026, status 523. LOOKED AT and shared 752 and 753, private phone landscape at Text 100, reduced to 852 by 393. These show a held moment at tick 542, not a physical pen or an animation timing test.
 - 752 before the simulated taps, picture 86: Knights Lance, Blight Curse and Trolls Heart with one New label each. The XP strip and equipment are present.
