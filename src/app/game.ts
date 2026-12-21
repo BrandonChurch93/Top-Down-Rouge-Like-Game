@@ -1574,11 +1574,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const choice = supported && filigree(laid, supported, keyOf, pageOptions());
     const fitted = choice?.fitted ?? null;
     // A failed fitted seal always goes straight back to ordinary.
-    const tablet = fitted ?? (supported && (pct === 100 || pct === 125) && tabletCommand().mixed
-      ? margin.livePlan(laid, supported, keyOf, composePage) : null);
+    const mixed = !fitted && supported && (pct === 100 || pct === 125) && tabletCommand().mixed
+      ? margin.liveChoice(laid, supported, keyOf, composePage) : null;
+    const tablet = fitted ?? mixed?.plan ?? null;
     const beforeTablet = laid;
     if (tablet) laid = tablet.laid;
-    else if (choice) laid = choice.ordinary;
+    else if (choice) laid = mixed?.ordinary ?? choice.ordinary;
     let key = tablet?.key ?? keyOf(laid);
     // Equal geometry does not identify a deal. A cached picture keeps only
     // its own bound references, never a new receipt from this binding.

@@ -110,15 +110,17 @@ function place(selected: File, d: Draw, hud: File | null,
   return install(selected, d, hud, panel, dim[0]!, opening ? pair : [], join);
 }
 
-// Visual only. The ordinary hand has one plate, not the fitted pair.
-// Keep that exact bind and all its controls; never tag the fallback.
-export function openingRows(original: File, d: Draw, make: (file: File) => Composed) {
+// Visual only, before keying. The actual caller supplies either ordinary
+// or its fresh Aisle pair. Only the lesson plates may differ between them.
+export function openingRows(original: File, d: Draw, make: (file: File) => Composed, paired?: File) {
   const { core, state, facts, room, view, flashing } = d;
   const lay = core.layout(), pct = core.store.textSizePct(), h = state?.run.overlay, m = facts.handMoment;
   const source = room.file, ref = referenceSize(lay.family), k = lay.pxPerUnit;
   if (!state || core.state() !== state || facts !== core.ui() || core.view() !== view || core.flashing() !== flashing
-      || h?.kind !== 'hand' || h.handNo !== FIRST || h.op !== FIRST || h.cards.length !== 3 || h.banishAsk !== null
-      || state.run.gateTick < h.inputFrom || state.build.banished.length || state.xp.handQueue.length || bossStands(state)
+      || h?.kind !== 'hand' || h.handNo !== FIRST || h.op !== (paired ? FIRST + 1 : FIRST)
+      || h.cards.length !== 3 || h.banishAsk !== null || state.build.banished.length !== (paired ? 1 : 0)
+      || state.run.gateTick < h.inputFrom || state.xp.handQueue.length || bossStands(state)
+      || state.run.frozen || state.run.pause !== null || state.run.end !== null || facts.handMode !== 'pick'
       || lay.family !== 'ipad' || pct !== handRoomPct() || lay.scale !== 1 || k !== core.window().deviceScale
       || lay.widthPx !== ref.width * k || lay.heightPx !== ref.height * k
       || !equal(lay.safe, blockRect(lay, designBox(lay.family))) || !d.command().mixed || !core.handSubmittedPair()
@@ -132,16 +134,22 @@ export function openingRows(original: File, d: Draw, make: (file: File) => Compo
   if (!hud || hud.shape !== lay.family || hud.text_scale !== source.text_scale) return null;
   const fresh = bound(HAND_STANDARD.id, source, state, facts, true, room.sibling, view, flashing);
   if (!equal(fresh, original) || fresh === source || fresh.elements === original.elements) return null;
-  const roots = fresh.elements, panels = roots.filter(strip), panel = panels[0];
+  const host = paired ?? fresh, roots = host.elements, panels = roots.filter(strip), panel = panels[0];
+  const plain = (file: File) => {
+    const lessons = platesOf(file.elements).map(p => p.plate);
+    return { ...file, elements: file.elements.filter(e => !lessons.includes(e)) };
+  };
+  if (paired && (paired === original || paired === source || !equal(plain(host), plain(fresh)))) return null;
   const dims = roots.filter(e => e.dim === 'play'), plates = platesOf(roots);
-  if (plates.length !== 1 || plates[0]!.plate.hidden || plates[0]!.lines.length !== 1
-      || plates[0]!.lines[0]!.text_key !== FIRST_CARD || plates[0]!.lines[0]!.depth !== undefined
+  const required = paired ? [FIRST_CARD, CARD_TOOLS] : [FIRST_CARD];
+  if (plates.length !== required.length || plates.some((p, i) => !roots.includes(p.plate) || p.plate.hidden
+      || p.lines.length !== 1 || p.lines[0]!.text_key !== required[i] || p.lines[0]!.depth !== undefined)
       || !roots[0]?.bleed || dims.length !== 1 || dims[0]!.light !== m.parts.field
       || panels.length !== 1 || !panel?.hidden || panel.part !== 'panel.frame'
       || roots.indexOf(panel) <= roots.indexOf(dims[0]!)
       || [...each(roots)].some(e => /^(weapon|relic) slot /.test(e.name) || (strip(e) && e !== panel))) return null;
-  const placed = install(fresh, d, hud, panel, dims[0]!, [FIRST_CARD], undefined, make);
-  return placed === fresh ? null : placed;
+  const placed = install(host, d, hud, panel, dims[0]!, required, undefined, make);
+  return placed === host ? null : placed;
 }
 
 // Shared measured ink only. The two callers establish their own distinct
