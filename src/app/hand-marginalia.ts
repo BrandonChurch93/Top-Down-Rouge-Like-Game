@@ -38,7 +38,7 @@ export function marginalia(core: Core, read: () => Live) {
   let heldPick: { pick: PickOwner; owns: Owner; free: Point | null; end: Point | null } | null = null;
   let needsRelease = false, beforeTouch: Owner | null = null;
   let accepted: number | null = null;
-  let shown: { frame: HandFrame; page: Composed; visible(): boolean } | null = null;
+  let shown: { frame: HandFrame; page: Composed; visible(): boolean; nextInk?: Owner } | null = null;
   let contact: { pointer: number; matches(now: Live): boolean; geometry: string } | null = null;
   let generation = {};
   // A separate presentation witness. Never feed this to the refill, the
@@ -380,12 +380,24 @@ export function marginalia(core: Core, read: () => Live) {
     if (!ordinary.controls.length || (contact && geometry !== contact.geometry)) return null;
     // Keep Aisle's fresh object and protect closure together. Key and seal
     // the exact decorated elements, never the original or a cached page.
-    const rows = live && textPct === 100 && anchored(start)
+    // On the live touch refill, eligible already verifies both the released
+    // key and the idle mouse on this deal. Only their presentation may pass
+    // to the next hand, never a contact, a receipt or an input owner.
+    const attached = soloInk && start.keysThere && !!at && !facts.controllerLost && !draw.field && !draw.caption;
+    const rowsCurrent = (now: Live) => attached
+      ? now.keysThere && now.mouseAt === at && !facts.controllerLost && eligible(now) : anchored(now);
+    const rows = live && textPct === 100 && rowsCurrent(start)
       ? openingRows(original, draw, compose, laid) : null;
     if (rows) laid.elements = rows.elements;
     // Keep the exact Aisle host and protect closure, even when a word yields.
     if (soloInk && (rows || textPct === 125))
       laid.elements = oneNew(original, laid, draw, compose).elements;
+    const turns = core.turnsLaid();
+    const nextInk = (now: Live) => attached && generation === turn && core.state() === state
+      && core.layout() === lay && core.turnsLaid() === turns && core.store.textSizePct() === textPct
+      && start.surface === now.surface && start.losses === now.losses && start.input.taps === now.input.taps
+      && !!at && mouse?.at === at && now.mouseAt === at && same(at, mouse.point)
+      && now.keysThere && !keys.size && !pointers.size && touch && now.input.fingerLast && !now.input.touch;
     const key = 'margin:' + keyOf(laid);
     const prepare = core.prepareHand(room.file, laid);
     if (!prepare || !current()) return null;
@@ -394,7 +406,7 @@ export function marginalia(core: Core, read: () => Live) {
       // A held margin may only reuse the exact authenticated page.
       if (contact) return null;
       if (!current() || geometry !== JSON.stringify(page.controls)
-          || (exact && (!anchored(read()) || exact !== JSON.stringify(page)))) return null;
+          || (exact && (!rowsCurrent(read()) || exact !== JSON.stringify(page)))) return null;
       for (const plate of platesOf(laid.elements)) for (const line of plate.lines) {
         const depth = page.depths?.find(d => d.name === line.depth);
         if (!depth || !page.items.slice(depth.from, depth.to).some(i => i.kind === 'text'
@@ -407,14 +419,15 @@ export function marginalia(core: Core, read: () => Live) {
       const frame: HandFrame = {
         current(file, picture) {
           return picture === page && file === room.file && current() && once.current(file, picture)
-            && (!rows || anchored(read()))
+            && (!rows || rowsCurrent(read()))
             && page.controls.every((c, i) => c === controls[i]) && geometry === JSON.stringify(page.controls);
         },
         submit(picture, surface) {
           const visible = () => surface.visible() && frame.current(room.file, picture);
           shown = null;
           if (!visible()) { interrupt(); return; }
-          if (surface.render(picture) === page && visible()) shown = { frame, page, visible: surface.visible };
+          if (surface.render(picture) === page && visible()) shown = { frame, page, visible: surface.visible,
+            ...(attached && (rows || textPct === 125) ? { nextInk } : {}) };
           else interrupt();
         },
       };
@@ -516,7 +529,7 @@ export function marginalia(core: Core, read: () => Live) {
         || view !== core.view() || flashing !== core.flashing() || draw.field || draw.caption
         || now.page !== draw.page || now.frame !== draw.frame || !now.surface || now.stale || now.blocked
         || !now.input.mixed || !draw.command().mixed || now.input.lastDevice !== 'pointer'
-        || keys.size || now.keysThere || !now.mouseAt || now.pick || heldPick || beforeTouch || needsRelease
+        || keys.size || !now.mouseAt || now.pick || heldPick || beforeTouch || needsRelease
         || hand?.kind !== 'hand' || hand.banishAsk !== null || hand.cards.length !== 3
         || state.run.gateTick < hand.inputFrom || state.run.end || state.run.pause || state.run.frozen
         || core.fixed() || core.halted() || core.holding() || core.asking() || core.review || core.fading()
@@ -534,6 +547,9 @@ export function marginalia(core: Core, read: () => Live) {
         && facts.lessonsSeen?.includes(FIRST_CARD) && facts.lessonsSeen.includes(CARD_TOOLS)
         && !facts.handFocus && !now.input.rest && !now.input.taps.other(Number.NaN)
         && !platesOf(selected.elements).length;
+      const passive = (live: Live) => first && hand.op === 2 ? eligible(live)
+        : next && shown?.nextInk?.(live) === true;
+      if (now.keysThere && !passive(now)) return selected;
       if (state.build.banished.length !== (first && hand.op === 1 ? 0 : 1)
         || !(first && (hand.op === 1 || hand.op === 2) || next)) return selected;
       const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -581,7 +597,7 @@ export function marginalia(core: Core, read: () => Live) {
         label.hidden = true;
       }
       const after = make(copy);
-      return drop.size === rows.length && equal(after.controls,page.controls)
+      return (!now.keysThere || passive(read())) && drop.size === rows.length && equal(after.controls,page.controls)
         && equal(after.items,page.items.filter((_,i) => !drop.has(i))) ? copy : selected;
     } catch { return selected; }
   }
