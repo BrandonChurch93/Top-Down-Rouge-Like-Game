@@ -9,7 +9,8 @@ import type { Composed } from '../ui/compose';
 import type { LayoutFile } from '../ui/layouts';
 import { HAND_STANDARD } from '../ui/flow';
 import { clerestory } from '../ui/lay-clerestory';
-import { fittedTransept, transeptWindow } from '../ui/lay-transept';
+import { captureTranseptKeys, fittedTransept, transeptWindow } from '../ui/lay-transept';
+import { capCode, ownKeys } from './inputs/keyboard';
 import { nave } from '../ui/lay-nave';
 import { nave125 } from '../ui/lay-nave125';
 import { uprightLarge, uprightLargeWindow } from '../ui/lay-upright-large';
@@ -18,6 +19,8 @@ type Hit = Composed['controls'][number];
 type Live = {
   page: Composed | null; frame: HandFrame | null; stale: boolean; onHand: boolean;
   key: string; mixed: boolean; fingerLast: boolean; lastDevice: string;
+  // The live loop knows about other hardware and interruptions beyond the touch gate.
+  keyboard?: { surface: object | null; losses: number; blocked(): boolean; retire(): void };
   rest: (CisternPress['rest'] & { allow?: TabletLift }) | null; taps: CisternPress['taps'];
 };
 type Request = Pick<TransitDraw, 'room' | 'state' | 'facts' | 'view' | 'flashing'> & {
@@ -51,6 +54,25 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     return h?.kind === 'hand' && (h.handNo === 1 || h.handNo === 2) && h.op === 1 && uprightLargeWindow(core);
   }
   const fitted = new WeakSet<Composed>();
+  // A submitted touch picture may supply geometry, never its grant or credit.
+  // After the first lookup, even an unpainted install replaces the old page.
+  const keyPages = new WeakSet<Composed>();
+  let bridge: {
+    draw: NonNullable<ReturnType<typeof captureTranseptKeys>>;
+    source: LayoutFile; key: string; intact(): boolean;
+    origin: Live['keyboard']; taps: Live['taps']; step: number | null; chosen: number | null;
+    active: boolean;
+  } | null = null;
+  function interruptKeys() {
+    const prior = bridge;
+    bridge = null;
+    if (prior?.active) prior.origin?.retire();
+  }
+  function keyPicture(p: Composed) { return keyPages.has(p); }
+  function keyboard(s: Live) {
+    return s.lastDevice === 'keys' && s.mixed && s.fingerLast && s.onHand && !s.stale && !s.rest
+      && !s.taps.other(Number.NaN) && !s.keyboard?.blocked() && core.ui().lesson?.device === 'keys';
+  }
   function matches(now: Live) {
     return !!previous && now.page === previous.page && now.frame === previous.frame;
   }
@@ -137,13 +159,14 @@ export function clerestoryRoute(core: Core, read: () => Live) {
   function plan(r: Request): Offer | null {
     const s = read(), lay = core.layout(), hand = r.state?.run.overlay;
     const source = r.room.file;
-    if (hand?.kind !== 'hand' || hand.op !== 1) return null;
+    if (hand?.kind !== 'hand' || hand.op !== 1) { interruptKeys(); return null; }
     const first = hand.handNo === 1, pct = core.store.textSizePct();
     const landscape = r.state === core.state() && transeptDeal();
     const large = r.state === core.state() && largeDeal();
     if (!landscape && !large && (lay.family !== 'upright_phone' || (!first && hand.handNo !== 2)
-        || ![100, 125].includes(pct))) return null;
+        || ![100, 125].includes(pct))) { interruptKeys(); return null; }
     if (owner !== hand || layout !== lay) {
+      interruptKeys();
       owner = hand; layout = lay; previous = null; visible = null; grant = null;
       opening = null; second = null; ordinary = false;
     }
@@ -172,6 +195,71 @@ export function clerestoryRoute(core: Core, read: () => Live) {
       if (settled) ordinary = true;
       previous = null; visible = null; grant = null;
       return null;
+    }
+    const draw = { core, state: r.state, room: r.room, facts: r.facts,
+      view: r.view, flashing: r.flashing, contact: null };
+    const pass = bridge;
+    if (pass && (pass.active || s.lastDevice === 'keys')) {
+      function depart() { interruptKeys(); return fallback(); }
+      const m = r.facts.handMoment;
+      if (!first || !landscape || pct !== 100 || !r.ready || ordinary || !keyboard(s) || held || grant
+          || !matches(s) || !s.page || s.key !== pass.key || source !== pass.source || !pass.intact()
+          || s.taps !== pass.taps || s.keyboard?.surface !== pass.origin?.surface
+          || s.keyboard?.losses !== pass.origin?.losses || r.facts !== core.ui() || !m) return depart();
+      if (m.name === 'choice') {
+        if (!pass.active || m.by !== 'pick' || m.chosen == null || !m.before || m.step == null
+            || m.steps == null || m.step < 0 || m.step >= m.steps || (pass.step !== null
+              && (m.step < pass.step || m.chosen !== pass.chosen))) return depart();
+      } else if (!settled || pass.step !== null) return depart();
+      const file = pass.draw(r.original, draw);
+      if (!file || file === r.original || file === r.ordinary) return depart();
+      const laid = r.dress(file);
+      if (!laid || laid === r.original || laid === r.ordinary) return depart();
+      const key = r.keyOf(laid);
+      if (pass.active && key === s.key && s.frame?.current(source, s.page)) return { kind: 'reuse' };
+      if (r.lackingKey === key) { interruptKeys(); return wait(); }
+      const next = r.composePage(laid);
+      if (!r.kitHolds(next, key)) { interruptKeys(); return wait(); }
+      const active = next.controls.filter(t => t.enabled && !t.unseen);
+      if (settled ? active.length !== 7 || s.page.controls.filter(t => t.enabled && !t.unseen).length !== 7
+        || !active.every(t => JSON.stringify(t.hit) === JSON.stringify(t.drawn)
+          && s.page!.controls.some(u => u.id === t.id && u.name === t.name && u.enabled && !u.unseen))
+        || new Set(active.map(t => t.id)).size !== active.length : active.length !== 0) return depart();
+      const saved = JSON.stringify(next);
+      const stamp = () => JSON.stringify([source, hand.cards, r.facts.handMoment, r.facts.handFocus,
+        r.facts.handDetail, r.facts.lessonsSeen, core.bindings(), core.screen(), core.saveStands()]);
+      const epoch = stamp();
+      // No prepareHand, lesson seal, pointer proof or saved lift on this frame.
+      const receipt: HandFrame = {
+        current(file, page) {
+          const now = read();
+          return bridge === pass && file === source && page === next && now.page === next
+            && now.frame === receipt && now.key === key && keyboard(now) && now.taps === pass.taps
+            && now.keyboard?.surface === pass.origin?.surface && now.keyboard?.losses === pass.origin?.losses
+            && core.layout() === lay && core.state() === r.state && r.state?.run.overlay === hand
+            && core.ui() === r.facts && epoch === stamp() && saved === JSON.stringify(next);
+        },
+        submit(page, surface) {
+          const valid = () => receipt.current(source, page) && surface.visible();
+          let ok = false;
+          try {
+            const began = valid();
+            const drawn = surface.render(page);
+            ok = began && drawn === next && valid();
+          } finally {
+            if (!ok && bridge === pass && read().frame === receipt) interruptKeys();
+          }
+        },
+      };
+      pass.active = true;
+      pass.key = key;
+      pass.intact = () => saved === JSON.stringify(next);
+      pass.step = m.step;
+      pass.chosen = m.chosen;
+      visible = null; grant = null;
+      previous = { page: next, frame: receipt };
+      fitted.add(next); keyPages.add(next);
+      return { kind: 'install', key, laid, next, receipt };
     }
     // A saved H1 starts at rest. Its first renewed boundary can lack an
     // entrance picture. Admit only a clean first bind, never an old hand page.
@@ -213,7 +301,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
             && receipt.current(source, page) && surface.visible();
         };
         const active = read().frame === receipt, entering = grant;
-        if (active) visible = null;
+        if (active) { visible = null; interruptKeys(); }
         let accepted = false;
         try {
           let valid = active && current(), drawn = false, confirmed = false;
@@ -232,6 +320,15 @@ export function clerestoryRoute(core: Core, read: () => Live) {
           if (confirmed && current() && grant === entering) {
             visible = { current, key, source };
             accepted = true;
+            const now = read();
+            if (first && landscape && pct === 100 && !entering && !held && single(now) && !now.rest
+                && !now.taps.other(Number.NaN) && previous && matches(now) && now.key === key
+                && previous.owns?.(previous, core, source, lay.widthPx)) {
+              const bind = captureTranseptKeys(draw, previous, { ownKeys, capCode });
+              if (bind) bridge = { draw: bind, source, key, origin: now.keyboard, taps: now.taps,
+                active: false, step: null, chosen: null,
+                intact: () => surface.visible() && saved === JSON.stringify(next) };
+            }
           }
         } finally {
           // A later good picture may admit a new down, never revive this one.
@@ -245,6 +342,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     };
     const standing = offer.standing(next, receipt);
     if (!standing) return fallback();
+    interruptKeys();
     previous = standing; visible = null; fitted.add(next);
     recorded = true;
     return { kind: 'install', key, laid, next, receipt };
@@ -252,11 +350,12 @@ export function clerestoryRoute(core: Core, read: () => Live) {
   // Only installed, unpressable entrance pictures qualify. Cached pictures
   // keep the provenance of the original install, never that of a rebind.
   function installed(page: Composed) {
+    if (previous?.page !== page) interruptKeys();
     const state = core.state(), hand = state?.run.overlay;
     if (state && hand?.kind === 'hand' && hand === owner && core.layout() === layout && !ordinary
         && (core.ui().handMoment?.name !== 'rest' || state.run.gateTick < hand.inputFrom)
         && core.screen().id === HAND_STANDARD.id
         && !fitted.has(page)) opening = page;
   }
-  return { plan, installed, down, transeptDeal, largeDeal, retireCardPaint, discardPenPaint };
+  return { plan, installed, down, transeptDeal, largeDeal, retireCardPaint, discardPenPaint, interruptKeys, keyPicture };
 }

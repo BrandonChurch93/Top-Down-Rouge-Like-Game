@@ -26,7 +26,8 @@ export function handPointer(core: Core, driven: boolean, HAND_SCREEN: string, up
   // install, submit attempt or interruption ends even this evidence.
   let penGlass: (() => boolean) | null = null;
   function forgetPen() { penGlass = null; }
-  function interrupt() { forgetPen(); epoch = {}; visible = null; shown = null; }
+  function retirePoint() { forgetPen(); epoch = {}; visible = null; shown = null; }
+  function interrupt() { retirePoint(); upright.interruptKeys(); }
   function ordinaryRequested(): boolean { return requesting && active(); }
   function reusableOrdinary(): boolean {
     return !owner || core.screen().id !== HAND_SCREEN || (!fitted && current());
@@ -62,7 +63,7 @@ export function handPointer(core: Core, driven: boolean, HAND_SCREEN: string, up
     const key = targets(next);
     // A hover, decoration or another frame of identical interactive geometry
     // is not an interruption. A switch of mode always is, even over a tool.
-    if (!active() || fitted !== portrait || layout !== core.layout() || key !== map) interrupt();
+    if (!active() || fitted !== portrait || layout !== core.layout() || key !== map) retirePoint();
     page = next; layout = core.layout(); map = key; fitted = portrait;
   }
   function current() {
@@ -152,7 +153,17 @@ export function handPointer(core: Core, driven: boolean, HAND_SCREEN: string, up
     const repeat = penGlass;
     forgetPen();
     const guarded = active();
-    if (guarded && live.busy(e.pointerId)) return null;
+    const busy = guarded && live.busy(e.pointerId);
+    if (repeat && (!guarded || !fitted || busy || e.pointerType !== 'pen')) upright.interruptKeys();
+    if (busy) return null;
+    // No point inherits a keyboard lookup. Consume the switch itself and
+    // require a fresh ordinary paint before any subsequent landing.
+    if (guarded && fitted && page && upright.keyPicture(page)) {
+      interrupt();
+      requesting = true;
+      try { refresh(); } finally { requesting = false; }
+      return null;
+    }
     if (guarded && visit) {
       if (!e.isPrimary || e.pointerType !== 'touch' || !painted() || opening || !shown || !visit.accepts(shown)) {
         if (e.pointerType !== 'touch' || !visit.current()) { visit.retire(); interrupt(); refresh(); }
@@ -182,7 +193,9 @@ export function handPointer(core: Core, driven: boolean, HAND_SCREEN: string, up
           && (repeat ? !rendering && current() && repeat() : painted())
           && upright.retireCardPaint(e, p, !!repeat)) {
         const surface = repeat ?? visible;
-        interrupt();
+        // The key page was excluded above. Keep only the original inactive
+        // display handoff; no point, press or painted authority survives.
+        retirePoint();
         penGlass = surface;
         return null;
       }

@@ -3,6 +3,7 @@
 import type { CisternDraw } from '../app/hand-cistern';
 import type { TransitDraw, TransitPage } from './binders/g2/hand-transit';
 import { settingNumber } from '../data/index';
+import { views } from '../data/views';
 import styles from '../data/ui/styles.json';
 import { SKIP_FLOOR_XP } from '../sim/cards/index';
 import { toolTold, type ToolTold } from '../sim/cards/told';
@@ -10,7 +11,10 @@ import { iconWidth } from './beside';
 import { bindHud } from './bind';
 import { firstHandLesson, handLessonPlates, handRoom } from './binders/first-hand-lesson';
 import { captureHandFaces } from './binders/g2/hand-face';
-import { handCards, handRestStrip } from './binders/hand-parts';
+import { handCards, handRestStrip, handParts, handWordsDrop } from './binders/hand-parts';
+import { generatedHudTarget } from './binders/g2/hand-hud';
+import type { HandToolInput } from './binders/g2/hand-quote';
+import { HAND_DEPTHS } from './hand-moment';
 import { MUTATION_TAG } from './binders/level_up';
 import { FIRST_CARD, CARD_TOOLS, HAND_MOMENTS, platesOf, screens } from './binders/teach_captions';
 import type { Line } from './card-lines';
@@ -117,7 +121,8 @@ function inspection(file: LayoutFile, fields: E[], x: number, y: number, w: numb
     box: [x, y + (room - h) / 2, w, h], children };
 }
 
-function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: number): E {
+function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: number,
+  keyed?: { cap?: E }): E {
   const id = o.card.item, pad = p.card_pad_pt, inner = cw - 2 * pad;
   need(id && o.card.isNew && !o.card.held && o.card.rank === 1 && !o.told.ready && o.partner
     && o.partners.length && same(o.badges, ['run.card.badge_new', ...(o.mount ? [MUTATION_TAG] : [])]),
@@ -144,11 +149,18 @@ function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: numbe
   need(left >= pad, 'badges over rim');
   for (const tag of tags) { tag.box![0] = left; left += tag.box![2] + p.tag_gap_pt; }
   const kindY = Math.max(rise, band) + step, wellY = kindY + p.kind_pt + step;
-  const well = f.icon_pt, ix = (cw - well) / 2, art = well - 2 * clear;
+  // The picture well alone may give back height (lay-hand.inputs: well, foot).
+  const bodyH = half(f.line_lines * f.line_pt * p.line_height);
+  const under = step * 3 + f.name_pt + p.pip_pt + bodyH + band + plan.foot.clear_pt + clear;
+  const well = keyed ? Math.min(f.icon_pt, Math.floor((h - wellY - under) * 2) / 2) : f.icon_pt;
+  need(well >= plan.well.min_pt, 'keyed well');
+  const ix = (cw - well) / 2, art = well - 2 * clear;
   const nameY = wellY + well + step, pipY = nameY + f.name_pt + step, bodyY = pipY + p.pip_pt + step;
   const n = settingNumber('rank_cap'), stride = p.pip_pt + p.pip_gap_pt;
   const evo = key('run.card.partner_evo'), ew = wide(evo, 'badge_gold', size) + 2 * clear;
-  const ex = ix + well + p.partner_gap_pt, ey = wellY + p.partner_pt + p.partner_gap_pt;
+  const cap = keyed?.cap;
+  const start = cap ? Math.max(ix, pad + cap.box![2] + clear) : ix;
+  const ex = start + well + p.partner_gap_pt, ey = wellY + p.partner_pt + p.partner_gap_pt;
   const partners = o.partners.map((item, i) =>
     picture(item, [ex + (ew - p.partner_pt) / 2, ey + i * (p.partner_pt + p.partner_gap_pt), p.partner_pt, p.partner_pt]));
   need(ex + ew <= cw - pad && foot(partners.at(-1)!) <= wellY + well, 'partner rail');
@@ -157,8 +169,8 @@ function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: numbe
   need(foot(body) + band + plan.foot.clear_pt + clear <= h, 'insufficient descender room');
   const children: E[] = [
     text(key(o.kindKey), 'ink_tag', p.kind_pt, [pad, kindY, inner, p.kind_pt]),
-    { name: 'well', part: 'well.art', box: [ix, wellY, well, well] },
-    picture(id, [ix + clear, wellY + clear, art, art]),
+    { name: 'well', part: 'well.art', box: [start, wellY, well, well] },
+    picture(id, [start + clear, wellY + clear, art, art]),
     { name: 'evolution', fill: p.shade_fill, box: [ex, wellY, ew, p.partner_pt] },
     text(evo, 'badge_gold', size, [ex, wellY, ew, p.partner_pt]), ...partners,
     text(named(id), 'ink_name', f.name_pt, [pad, nameY, inner, f.name_pt]),
@@ -167,6 +179,7 @@ function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: numbe
       box: [(cw - n * stride + p.pip_gap_pt) / 2 + i * stride, pipY, p.pip_pt, p.pip_pt] })),
     body, ...tags,
   ];
+  if (cap) children.push({ ...cap, box: [start - clear - cap.box![2], wellY, cap.box![2], cap.box![3]] });
   for (const e of children) if (e.style) rows(e, file);
   return { name: 'card ' + id, role: 'row', part: host.part, slice_pt: host.slice_pt, box: [x, y, cw, h], children };
 }
@@ -179,19 +192,21 @@ export function transeptWindow(c: CisternDraw['core']) {
     && Object.values(lay.insetsPx).every(v => v === 0);
 }
 
-function build(original: LayoutFile, draw: CisternDraw, retained = false): LayoutFile {
+function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?: Legends): LayoutFile {
   const { core: c, facts: ui, state, room, contact } = draw;
   const file = room.file, lay = c.layout(), win = c.window(), screen = c.screen();
   const hand = state?.run.overlay, m = ui.handMoment, pct = c.store.textSizePct(), k = lay.pxPerUnit;
   need(state && state === c.state() && ui === c.ui() && draw.view === c.view() && draw.flashing === c.flashing()
     && hand?.kind === 'hand' && hand.handNo === 1
     && hand.op === 1 && state.run.gateTick >= hand.inputFrom && !hand.banishAsk && !state.run.pause
-    && !state.run.frozen && !state.run.end && !state.xp.handQueue.length && !ui.handFocus && !ui.handLessonBefore
+    && !state.run.frozen && !state.run.end && !state.xp.handQueue.length
     && !c.fixed() && !c.holding() && !c.halted() && !c.asking() && !c.refused() && !c.formRefused()
-    && !c.banner() && !c.fading() && !ui.controllerLost && ui.handMode === 'pick' && ui.lesson?.device === 'touch'
-    && m?.name === 'rest' && !m.before && !m.parts.swap && m.chosen == null && m.parts.tools === 1
-    && m.parts.cards.length === hand.cards.length && m.parts.cards.every(a => a.light === 1 && a.rise === 1 && !a.fall)
+    && !c.banner() && !c.fading() && !ui.controllerLost && ui.handMode === 'pick'
+    && m && m.parts.cards.length === hand.cards.length
     && screen.id === HAND_STANDARD.id && screen.moment === HAND_STANDARD.moment, 'outside rest');
+  if (!keyed) need(!ui.handFocus && !ui.handLessonBefore && ui.lesson?.device === 'touch'
+    && m.name === 'rest' && !m.before && !m.parts.swap && m.chosen == null && m.parts.tools === 1
+    && m.parts.cards.every(a => a.light === 1 && a.rise === 1 && !a.fall), 'outside touch rest');
   need(win.touch && k === 3 && win.deviceScale === k && W * k === win.width && H * k === win.height
     && Object.values(lay.insetsPx).every(v => v === 0) && lay.family === family && pct === 100
     && file === loadedLayout(screen.id, screen.moment, family, pct) && file === room.sibling(screen.moment)
@@ -206,10 +221,10 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false): Layou
   need(units.length === 1 && !plate.hidden && lines.length === 1 && caption.text_key === FIRST_CARD
     && !caption.hidden && !caption.depth && plate.children!.includes(caption) && studs.length === 2
     && gap !== null && gap >= plan.lesson.clear_pt && same(platesOf(original.elements).map(u =>
-      u.lines.map(e => e.text_key)), [[FIRST_CARD]]), 'owner mismatch');
+      u.lines.map(e => e.text_key)), m.name === 'choice' ? [] : [[FIRST_CARD]]), 'owner mismatch');
   const strip = structuredClone(wave.elements.filter(e => !!e.pin));
   bindHud(strip, state);
-  const on = handRestStrip(strip), slots = on.filter(e => /^(weapon|relic) slot /.test(e.name));
+  const on = keyed ? strip : handRestStrip(strip), slots = on.filter(e => /^(weapon|relic) slot /.test(e.name));
   const pause = on.find(e => e.role === 'pause')!, xp = on.find(e => e.part === 'bar.xp.track')!;
   const [field, dim] = structuredClone(file.elements.slice(0, 2));
   need(field.bleed && dim.dim === 'play' && pause && xp && slots.filter(e => !e.hidden && e.part === 'slot.hud').length === 12,
@@ -240,14 +255,15 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false): Layou
   caption.line_height = p.line_height;
   for (const e of [title, pill, caption]) rows(e, file);
   const upper = y + (ph - capsOf(caption.size!, styles.styles.small_bold.weight)!) / 2 - foot(pill);
-  const countTop = floor - f.tool_pt - t.count_rise_pt;
+  const countTop = floor - f.tool_pt - t.count_rise_pt - (keyed?.drop ?? 0);
   const top = Math.max(foot(plate) + gap, gearFoot + clear) + rise;
   const height = Math.floor((countTop - upper - top) * 2) / 2;
   const faces = captureHandFaces(state), hosts = handCards(file.elements);
   need(faces.length === settingNumber('hand_size') && hosts.length === faces.length
     && upper >= guard && height <= f.card_pt[1], 'card lane');
   const dx = cw + f.card_gap_pt, x = (W - faces.length * dx + f.card_gap_pt) / 2;
-  const cards = faces.map((o, i) => card(file, o, hosts[i], x + dx * i, top, height));
+  const cards = faces.map((o, i) => card(file, o, hosts[i], x + dx * i, top, height,
+    keyed && { cap: keyed.quick[i] }));
 
   // Preserve the circular count anchor. The XP plate extends past its
   // owner's hit; space the last pair for that paint plus a full focus ring.
@@ -271,6 +287,7 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false): Layou
       mark,
     ] };
   });
+  if (keyed) bank(tools, keyed, floor, edge, far);
   const right = W - x + guard;
   // Allow for stripWords centring the boxed control on the held top-right plates.
   const plates = on.filter(e => e.name === 'gold plate' || e.name === 'kills plate');
@@ -318,12 +335,224 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false): Layou
       box: [(W - tw) / 2, margin - titlePad, tw, ink + 2 * titlePad] }, title, pill,
     ...cards, ...tools, ...(sheet ? [sheet] : [])];
   need(handLessonPlates(due, { elements }, { elements: [plate] }).length === 1, 'plate collision');
+  if (keyed) {
+    const at = ui.handFocus;
+    if (at) {
+      const target = 'card' in at ? at.card : tools.findIndex(tool => tool.name === at.tool) + faces.length;
+      need('card' in at ? faces[at.card] : target >= faces.length, 'unknown focus');
+      elements.push(reading(file, faces, target, w, y, foot(pill) + upper, top - rise - guard));
+    } else if (m.name === 'rest') elements.push(plate);
+    return { ...file, elements: posed(draw, elements, title, pill, cards, countTop) };
+  }
   return { ...file, elements: [...elements, plate] };
 }
 
 export function transept(original: LayoutFile, draw: CisternDraw) {
   try { return { laid: build(original, draw), reason: null }; }
   catch (e) { return { laid: original, reason: e instanceof Error ? e.message : 'unknown geometry' }; }
+}
+
+type Readers = Pick<Extract<HandToolInput, { lastDevice: 'keys' }>, 'ownKeys' | 'capCode'>;
+type Legends = { quick: (E | undefined)[]; bank: (E | undefined)[]; drop: number };
+
+// Read all seven rows from THIS keyboard, including the optional second slot.
+// The app owns mapping a display glyph back to a physical key (hand-quote).
+function legends(draw: CisternDraw, readers: Readers, n: number): Legends {
+  const current = draw.core.bindings().keyboard, defaults = readers.ownKeys();
+  need(current === draw.facts.toolKeys, 'stale keyboard');
+  const taken = new Set<string>();
+  function label(row: string, name: string) {
+    const slots = current?.[row] === undefined ? defaults[row] : current[row];
+    need(Array.isArray(slots) && slots.length, 'missing binding');
+    for (const glyph of slots) {
+      if (glyph === null) continue;
+      const code = typeof glyph === 'string' && readers.capCode(glyph);
+      need(typeof code === 'string' && code && !taken.has(code), 'bad binding');
+      taken.add(code);
+    }
+    const value = slots.find(v => v !== null);
+    if (value === undefined) return;
+    const long = value.length > 1, height = t.cap_drop_pt + t.cap_overlap_pt;
+    const e = { name: name + value, part: long ? 'key.wide' : 'key.square', text: value, free: true };
+    const measure = wide(e, 'small_bold', t.figure_pt);
+    const width = long ? Math.max(height, measure + 2 * t.cap_overlap_pt) : height;
+    need(measure > 0 && measure <= width, 'unmeasured key');
+    const cap = text(e, 'small_bold', t.figure_pt, [0, 0, width, height]);
+    rows(cap, draw.room.file);
+    return cap;
+  }
+  const quick = Array.from({ length: n }, (_, i) => label('quick_pick_' + (i + 1), 'key cap '));
+  const bank = order.map(id => label(id, 'tool ' + id + ' cap '));
+  return { quick, bank, drop: bank.some(Boolean) ? t.cap_drop_pt : 0 };
+}
+
+// Fit the whole painted bank, not just four circles. A wide remap or
+// Skip quote widens its host and the common pitch, never its text.
+function bank(tools: E[], labels: Legends, floor: number, edge: number, far: number) {
+  const d = f.tool_pt, rim = t.count_rise_pt + d;
+  const radii = tools.map((tool, i) => {
+    const cap = labels.bank[i], children = tool.children!;
+    if (cap) {
+      cap.box![0] = (d - cap.box![2]) / 2;
+      cap.box![1] = rim - t.cap_overlap_pt;
+      children.push(cap);
+    }
+    const icon = children[1].box!;
+    icon[1] = (t.count_pt + rim - t.cap_overlap_pt - icon[3]) / 2;
+    need(icon[1] > t.count_pt && icon[1] + icon[3] < rim - t.cap_overlap_pt, 'icon collision');
+    const radius = half(Math.max(...children.map(e => Math.max(d / 2 - e.box![0], e.box![0] + e.box![2] - d / 2))));
+    for (const e of children) e.box![0] += radius - d / 2;
+    return radius;
+  });
+  const pitch = Math.max(d + f.tool_gap_pt, ...radii.slice(1).map((r, i) => r + radii[i] + guard * 2));
+  tools.forEach((tool, i) => {
+    const r = radii[i], x = W / 2 + (i - (tools.length - 1) / 2) * pitch - r;
+    const h = rim + (labels.bank[i] ? labels.drop : 0);
+    tool.box = [x, tool.box![1], 2 * r, h];
+    need(x >= edge + guard && x + 2 * r <= far - guard && foot(tool) <= floor, 'bank width');
+  });
+  need(Math.max(...tools.map(foot)) === floor, 'outer margin');
+}
+
+// The first visible ink takes the hint's ordinate. Read all fields, not
+// a clipped excerpt. One extra line is available above the untouched tags.
+function reading(file: LayoutFile, faces: Face[], target: number, w: number, y: number, ink: number, limit: number): E {
+  const o = faces[target], pad = p.shade_pad_pt[0], size = floors.text_pt;
+  const fields = o ? [fact(o.rankWord!), ...(o.element ? [fact(o.element)] : []),
+    ...o.body.map(fact), ...(o.mount ? [fact(o.mount.stageWord), fact(o.mount.name), fact(o.mount.benefit)] : []),
+    fact(o.partner!)] : [key('run.card.help_' + order[target - faces.length])];
+  const h = half(size * p.line_height), gap = p.tag_gap_pt, style = 'small';
+  const cap = capsOf(size, styles.styles[style].weight);
+  need(cap, 'detail font');
+  const first = ink - y - (h - cap) / 2;
+  const lanes: E[][] = [[]];
+  let used = 0;
+  for (const field of fields) {
+    const width = wide(field, style, size) + 2 * clear;
+    need(width <= w - 2 * pad, 'detail width');
+    if (used + width > w - 2 * pad) { lanes.push([]); used = 0; }
+    const child = text(field, style, size, [used, first + (lanes.length - 1) * (h + step), width, h], 1, p.line_height);
+    rows(child, file);
+    lanes.at(-1)!.push(child);
+    used += width + gap;
+  }
+  for (const lane of lanes) {
+    const last = lane.at(-1)!.box!, shift = (w - last[0] - last[2]) / 2;
+    for (const field of lane) field.box![0] += shift;
+  }
+  const children = lanes.flat(), height = foot(children.at(-1)!) + clear;
+  need(first >= clear && y + height <= limit, 'detail height');
+  return { name: 'detail strip', role: 'read', box: [(W - w) / 2, y, w, height],
+    fill: p.shade_fill, radius: p.plate_radius_pt, children };
+}
+
+// The strip is the actual bound HUD, including the initially hidden centre.
+// Never send a posed tree back through handParts or rely on its legacy
+// thirteen-slot target. A flight goes from the unpulsed primary art (not
+// the EVO partner, which also has an " art" name) to a pinned HUD slot.
+function posed(draw: CisternDraw, base: E[], title: E, pill: E, cards: E[], ceiling: number): E[] {
+  const frame = draw.facts.handMoment!, parts = frame.parts, lay = draw.core.layout();
+  const named = (name: string) => base.find(e => e.name === name)!;
+  const mark = (depth: string, box?: number[]): E => ({ name: depth, depth, box });
+  const rest = title.box!, drop = handWordsDrop(base, title);
+  const light = frame.stage.words?.light ?? 0;
+  for (const e of [named('head plate'), pill]) {
+    if (!light) e.hidden = true;
+    else if (light < 1) e.opacity = light;
+  }
+  title.depth = HAND_DEPTHS.words;
+  base.splice(base.indexOf(title), 1, mark(HAND_DEPTHS.rest, [...rest]),
+    mark(HAND_DEPTHS.strike, rest.map((v, i) => i === 1 ? v - drop : v)),
+    mark(HAND_DEPTHS.behindWords), title, mark(HAND_DEPTHS.overWords));
+  base.splice(base.findIndex(e => e.dim === 'play') + 1, 0, mark(HAND_DEPTHS.ring));
+  for (const card of cards) {
+    const pip = card.children!.find(e => e.part === 'pips' && e.state === 'star filled')!;
+    pip.depth = HAND_DEPTHS.pip;
+    pip.at_depth = HAND_DEPTHS.behindPip;
+  }
+  base.splice(base.indexOf(cards.at(-1)!) + 1, 0, mark(HAND_DEPTHS.behindPip));
+  const out = handParts(base, { ...parts, flight: null, slotLit: false },
+    draw.flashing !== views.hitFlashMostPerS.order[0], frame);
+  if (frame.name === 'rest') return out;
+  // H2: limit the amplitude, not the travel time. Bound the entire cubic
+  // below the first badge even on frames where it is fading out.
+  for (const [i, card] of cards.entries()) {
+    const index = base.indexOf(card), moved = out[index], share = parts.cards[i];
+    if (moved.hidden) continue;
+    const room = ceiling - clear - foot(card);
+    need(room > clear, 'no fall room');
+    if (share.fall) {
+      const y = card.box![1] + room * share.fall ** 3;
+      out[index] = { ...moved, box: moved.box!.map((n, j) => j === 1 ? Math.min(y, n) : n) };
+    }
+    need(foot(out[index]) <= ceiling - clear + Number.EPSILON * H, 'pulse clearance');
+  }
+  // Preserve the kit, names, opacity and children's ink. No active card
+  // or tool survives: "off" instead would change the paint as well.
+  const result: E[] = out.map(e => e.role === 'row' || e.kind === 'tool' ? { ...e, role: 'read' } : e);
+  const amount = parts.flight;
+  if (amount === null && !parts.slotLit) return result;
+  const chosen = frame.chosen!, source = cards[chosen], offer = frame.before![chosen];
+  const pictures = source.children!.filter(e => e.picture && itemOf(e.picture) === offer.item);
+  const target = generatedHudTarget(base, draw.state!, offer);
+  need(pictures.length === 1 && target?.pin === 'top_left' && same(target.about, target.to), 'flight anchor');
+  const picture = pictures[0], [x, y, width, height] = picture.box!;
+  const start = { x: source.box![0] + x, y: source.box![1] + y, width, height };
+  const [tx, ty, tw, th] = target.to;
+  const a = blockRect(lay, start);
+  const b = pinnedRect(lay, { x: tx, y: ty, width: tw, height: th }, target.pin);
+  for (const r of [a, b]) need(r.x >= lay.safe.x && r.y >= lay.safe.y && r.x + r.width <= lay.safe.x + lay.safe.width
+    && r.y + r.height <= lay.safe.y + lay.safe.height, 'flight outside safe');
+  if (parts.slotLit) result.push({ name: picture.name + ' slot lit', pin: target.pin,
+    box: target.about, stroke: focus.gold, stroke_w: focus.gold_w });
+  else {
+    need(amount !== null && amount >= 0 && amount < 1, 'flight share');
+    const scale = amount * amount * (3 - 2 * amount) / lay.pxPerUnit;
+    result.push({ ...picture, name: picture.name + ' in flight', box: [start.x + (b.x - a.x) * scale,
+      start.y + (b.y - a.y) * scale, width + (b.width - a.width) * scale, height + (b.height - a.height) * scale] });
+  }
+  return result;
+}
+
+// Called by the submitting owner only, AFTER visible fitted touch rest.
+// Return geometry, never submission, credit, a tap, or a replacement deal.
+export function captureTranseptKeys(draw: CisternDraw, shown: TransitPage, readers: Readers) {
+  const { core, state, facts, room } = draw, hand = state?.run.overlay;
+  const source = room.file, layout = core.layout(), moment = facts.handMoment;
+  if (!state || !hand || hand.kind !== 'hand' || hand.handNo !== 1 || hand.op !== 1 ||
+    !transeptWindow(core) || core.store.textSizePct() !== 100 || core.review !== null ||
+    draw.contact !== null || facts.lesson?.device !== 'touch' || facts.handDetail || facts.handFocus ||
+    facts.handMode !== 'pick' || moment?.name !== 'rest' || moment.before || moment.chosen !== null ||
+    state !== core.state() || facts !== core.ui() || !shown.owns?.(shown, core, source, layout.widthPx) ||
+    !shown.frame?.current(source, shown.page)) return null;
+  const cards = hand.cards.slice(), k = core.bindings().keyboard;
+  const stamp = () => JSON.stringify([layout, hand, state.build.weapons, state.build.relics, state.charges,
+    state.meta.seed, state.xp.level, facts.lessonsSeen, facts.handChain, facts.look, core.bindings().keyboard]);
+  const initial = stamp();
+  return (original: LayoutFile, now: CisternDraw): LayoutFile | null => {
+    try {
+      const m = facts.handMoment;
+      need(now.core === core && now.state === state && now.facts === facts && now.room.file === source
+        && now.contact === null && now.flashing === draw.flashing && core.layout() === layout && !core.review
+        && state.run.overlay === hand && initial === stamp() && core.bindings().keyboard === k
+        && cards.every((card, i) => hand.cards[i] === card) && !facts.handDetail && facts.lesson?.device === 'keys'
+        && original.elements !== source.elements && original.screen === source.screen
+        && original.shape === source.shape && original.text_scale === source.text_scale
+        && m && m.parts.swap === null && m.parts.cards.length === cards.length, 'stale deal');
+      if (m.name === 'rest') need(!m.before && !facts.handLessonBefore && m.chosen === null && m.by === null
+        && m.parts.tools === 1 && m.parts.flight === null && !m.parts.slotLit &&
+        m.parts.cards.every(a => a.light === 1 && a.rise === 1 && a.pulse === null && a.fall === 0), 'stale rest');
+      else need(m.name === 'choice' && m.by === 'pick' && m.before?.length === cards.length
+        && m.before.every((c, i) => c === cards[i]) && m.chosen !== null && Number.isInteger(m.chosen)
+        && cards[m.chosen] && !facts.handFocus && m.step !== null && m.steps !== null
+        && Number.isInteger(m.step) && Number.isInteger(m.steps) && m.step >= 0 && m.step < m.steps
+        && m.parts.slotLit === core.options().reduceMotion && (!m.parts.slotLit || m.parts.flight === null)
+        && m.parts.cards.every((a, i) => a.rise === 1 && (i === m.chosen ? !a.fall : a.pulse === null)), 'foreign choice');
+      const laid = build(original, now, false, legends(now, readers, cards.length));
+      need(m === facts.handMoment && initial === stamp(), 'changed during binding');
+      return laid;
+    } catch { return null; }
+  };
 }
 
 // Called after the route has matched the exact primary-down permit, id,

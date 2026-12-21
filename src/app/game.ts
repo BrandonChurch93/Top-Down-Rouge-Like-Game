@@ -1245,10 +1245,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     composed = next;
   }
 
-  const margin = marginalia(core, () => ({
-    input: tabletCommand(), page: composed, frame: handFrame, stale, keysThere, mouseAt: mouse.at,
-    surface: stage, losses: stage?.context.losses() ?? -1, pick,
-    blocked: driven || padThere || mouse.held || answer !== null || drag !== null
+  const handBlocked = () => driven || padThere || mouse.held || answer !== null || drag !== null
       || slide !== null || tabletThumbs(thumbs) || stick.pointer !== null || dismissPointer !== null
       || dead || !stage || stage.context.lost() || stage.gl.isContextLost() || !root.visible
       || !painter.root.visible || !scene.root.visible || world.entering() || world.returning()
@@ -1256,7 +1253,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       || document.visibilityState !== 'visible' || !canvas.isConnected || !!canvas.hidden
       || canvas.clientWidth <= 0 || canvas.clientHeight <= 0
       || !(canvas.checkVisibility ? canvas.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
-        : getComputedStyle(canvas).visibility === 'visible' && Number(getComputedStyle(canvas).opacity) > 0),
+        : getComputedStyle(canvas).visibility === 'visible' && Number(getComputedStyle(canvas).opacity) > 0);
+  const margin = marginalia(core, () => ({
+    input: tabletCommand(), page: composed, frame: handFrame, stale, keysThere, mouseAt: mouse.at,
+    surface: stage, losses: stage?.context.losses() ?? -1, pick, blocked: handBlocked(),
   }));
 
   // Landings and rebindings must agree on the current owner and on both thumbs.
@@ -1268,6 +1268,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const upright = clerestoryRoute(core, () => {
     const input = tabletCommand();
     return { ...input, rest, page: composed, frame: handFrame, key: composedKey, stale,
+      keyboard: { surface: stage, losses: stage?.context.losses() ?? -1, retire: () => lifts.clear(),
+        blocked: () => !keysThere || handBlocked() || mouse.at !== null || pick !== null
+          || !margin.noOtherPointer() || ordinaryContact() },
       onHand: laidAs.startsWith(HAND_SCREEN + '/'), mixed: input.mixed || stick.pointer !== null || ordinaryContact() };
   });
   const handInput = handPointer(
@@ -2580,7 +2583,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // no word): it is held as any other, as the keys' half has it (src/app/inputs/keyboard.ts: "a hand that rests
     // on Ctrl or Alt does not stop the mount"), and its default is left to the browser. To undo: `browsers` out
     // of the line of `keys.press`.
-    handInput.forgetPen();
+    if (margin.noOtherPointer()) handInput.forgetPen();
+    else breakPen();
     margin.keyDown(e.code);
     const browsers = withBrowsersKey(e);
     if (e.repeat) { if (!browsers) e.preventDefault(); return; }
@@ -2647,10 +2651,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const overlay = core.state()?.run.overlay ?? null;
     return overlay !== null && overlay.kind === 'hand' && overlay.banishAsk !== null;
   };
-  const outside = caught((e: PointerEvent): void => { if (e.target !== canvas) { handInput.forgetPen(); margin.down(e, null); } });
+  // A clean key press drops only the repeat witness. Broken contact
+  // also ends the display handoff, even if another paint intervened.
+  function breakPen() { handInput.forgetPen(); upright.interruptKeys(); }
+  const outside = caught((e: PointerEvent): void => { if (e.target !== canvas) { breakPen(); margin.down(e, null); } });
   const onPointerDown = caught((e: PointerEvent): void => {
     // An overlapping or incomplete contact cannot extend inert ink.
-    if (e.pointerType !== 'pen' || !margin.noOtherPointer()) handInput.forgetPen();
+    if (e.pointerType !== 'pen' || !margin.noOtherPointer()) breakPen();
     const observed = margin.down(e, toCanvas(e));
     turnSeen();
     soundDoor.tap();
@@ -2659,7 +2666,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // tell it beside `fingerLast`. A touch is whatever the browser does not call a mouse (a pen with it).
     if (e.pointerType !== 'mouse') touchLanded = true;
     // A finger says where it landed: a landing in the stick's zone is dropped for a short time after a Pause the player did not ask for has opened (src/app/deaf-moment.ts, O1365).
-    if (!core.pressed(e.pointerType === 'mouse' ? undefined : toCanvas(e))) { handInput.forgetPen(); margin.interrupt(); return; }
+    if (!core.pressed(e.pointerType === 'mouse' ? undefined : toCanvas(e))) { breakPen(); margin.interrupt(); return; }
     // A FINGER'S PRESS IS NO PRESS OF THE MOUSE (row O4513; game-plan/SCREENS-run.md l.889: "a mouse press turns
     // it back"). The device turns to the pointer at any press, and a mouse left pointing, or held down, behind
     // the keys or a controller steered from a finger's landing with nothing done by it. Where a finger turns
@@ -2667,7 +2674,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // it is pressed itself. A finger that lands while the mouse is the device takes nothing from it.
     const p = toCanvas(e);
     const gate = driven ? undefined : tabletInput.down(e, p);
-    if (gate === null) { handInput.forgetPen(); e.preventDefault(); return; }
+    if (gate === null) { breakPen(); e.preventDefault(); return; }
     const phoneGate = phoneDown(e, p);
     if (phoneGate === null) { e.preventDefault(); return; }
     const priorFinger = lastDevice === 'pointer' && fingerLast;
@@ -2956,7 +2963,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const onPointerUp = caught((e: PointerEvent): void => {
     if (e.type !== 'pointerup' || e.pointerType !== 'pen' || e.isPrimary !== true || e.button !== 0
         || e.buttons !== 0 || !Number.isSafeInteger(e.pointerId) || e.pointerId <= 0
-        || !margin.noOtherPointer(e.pointerId)) handInput.forgetPen();
+        || !margin.noOtherPointer(e.pointerId) || stale || tabletCommand().mixed || handBlocked()
+        || rest || taps.other(Number.NaN) || lastDevice !== 'pointer' || !fingerLast) breakPen();
     const retired = margin.up(e, e.type === 'pointerup');
     turnSeen();
     if (e.pointerType === 'mouse' && (e.type === 'pointercancel' || e.button === MOUSE_LEFT)) mouse.held = false;
