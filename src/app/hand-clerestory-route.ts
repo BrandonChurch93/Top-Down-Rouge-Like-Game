@@ -80,7 +80,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     const s = read(), lay = core.layout(), hand = r.state?.run.overlay;
     const source = r.room.file;
     if (hand?.kind !== 'hand' || hand.handNo !== 2 || hand.op !== 1 ||
-        lay.family !== 'upright_phone' || core.store.textSizePct() !== 100) return null;
+        lay.family !== 'upright_phone' || ![100, 125].includes(core.store.textSizePct())) return null;
     if (owner !== hand || layout !== lay) {
       owner = hand; layout = lay; previous = null; visible = null; grant = null;
       opening = null; ordinary = false;
@@ -130,11 +130,31 @@ export function clerestoryRoute(core: Core, read: () => Live) {
           return now.frame === receipt && now.page === next && !now.stale && page === next
             && receipt.current(source, page) && surface.visible();
         };
-        let drawn: Composed | null = null;
-        if (read().frame === receipt) visible = null;
-        const began = current();
-        raw.submit(page, { visible: () => began && current(), render: p => (drawn = surface.render(p)) });
-        if (began && drawn === next && current()) visible = current;
+        const active = read().frame === receipt, entering = grant;
+        if (active) visible = null;
+        let accepted = false;
+        try {
+          let valid = active && current(), drawn = false, confirmed = false;
+          raw.submit(page, {
+            visible() {
+              valid = valid && current();
+              confirmed = drawn && valid;
+              return valid;
+            },
+            render(p) {
+              const picture = surface.render(p);
+              drawn = p === next && picture === next;
+              return picture;
+            },
+          });
+          if (confirmed && current() && grant === entering) {
+            visible = current;
+            accepted = true;
+          }
+        } finally {
+          // A later good picture may admit a new down, never revive this one.
+          if (active && !accepted && grant === entering) grant = null;
+        }
       },
     };
     const standing = offer.standing(next, receipt);

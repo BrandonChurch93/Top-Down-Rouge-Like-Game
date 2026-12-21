@@ -62,8 +62,9 @@ function ride(seed: number, calm = false) {
   expect(input.touch).not.toBeNull();
   core.act(ride.id);
   stepTo(core, HAND_STANDARD.id);
-  const state = core.state()!, hand = state.run.overlay;
-  if (hand?.kind !== 'hand') throw new Error('No earned hand');
+  const state = core.state()!, overlay = state.run.overlay;
+  if (overlay?.kind !== 'hand') throw new Error('No earned hand');
+  const hand = overlay;
   for (let i = 0; i < handLimit() && (state.run.frozen || state.run.gateTick < hand.inputFrom ||
     core.ui().handMoment?.name !== 'rest'); i++) core.step();
   expect(core.screen()).toMatchObject(HAND_STANDARD);

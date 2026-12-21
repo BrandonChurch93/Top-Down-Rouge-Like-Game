@@ -66,7 +66,7 @@ function follow(pct: number) {
   const route = tabletRoute(core, () => ({ page: current?.page ?? null, frame: current?.frame ?? null,
     stale: false, input: command() }));
   const cut = (part: string) => COMMITTED.parts[part] !== undefined;
-  const options: ComposeOptions = { words, nameOf, scroll: {}, cut, shut: core.shut, deviceScale: core.window().deviceScale,
+  const options: Omit<ComposeOptions, 'overScene'> = { words, nameOf, scroll: {}, cut, shut: core.shut, deviceScale: core.window().deviceScale,
     well: (p, r) => wellOf(COMMITTED, p, r), iconWidth: (p, h) => iconWidth(COMMITTED, p, h) };
   const seen = () => core.ui().lessonsSeen?.filter(k => due.includes(k));
   const picks = () => core.replay()!.inputs.flatMap(i => i.type === 'pick' ? [i.position] : []);

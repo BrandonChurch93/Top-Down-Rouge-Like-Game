@@ -6,6 +6,8 @@ import type { LessonFacts, LessonNow } from './binders/teach_captions';
 import type { Keys } from './binders/remap_keys';
 import type { HandMomentNow } from './hand-moment';
 import type { RunUi } from './flow';
+import type { WindowSpec } from '../core/window';
+import type { WindowLayout } from './window-rule';
 
 /**
  * What a run screen needs beside the state and RunUi. Every field is optional: a call with a plain RunUi
@@ -42,7 +44,13 @@ export interface RunFacts {
    * The app's alone (src/app/core.ts). Absent, no lesson's screen stands: a ride played back, a state bound by hand.
    * Whether the first hand holds the tools' plate is the file's own (the binder reads it) and may be left out.
    */
-  lesson?: Omit<LessonFacts, 'seen' | 'firstHandHoldsTools'> & { firstHandHoldsTools?: boolean };
+  lesson?: Omit<LessonFacts, 'seen' | 'firstHandHoldsTools'> & {
+    firstHandHoldsTools?: boolean;
+    /** Physical window of the current hand only. No geometry is carried in a save or a replay. */
+    readonly handGeometry?: (owner: State) => Readonly<{
+      window: Readonly<WindowSpec>; layout: Readonly<WindowLayout>; textPct: number;
+    }> | null;
+  };
   /**
    * THE PAUSE THAT SAYS WHY (the lead's ruling of Dec 6, 2026, 7:39 AM MT: "the loop hands the cause and the
    * figure to the screen"): the Pause that stands was laid by the game itself for a frame longer than the
@@ -184,6 +192,30 @@ export interface RunFacts {
 }
 export type RunUiFacts = RunUi & RunFacts;
 
+type Lesson = NonNullable<RunFacts['lesson']>;
+type ReadHand = NonNullable<Lesson['handGeometry']>;
+
+/** Only the core issues live lessons. Keep its own getters and layout predicate, but not
+ * the authority to read the current hand, in the facts a spread passes on to a caption. */
+export class LiveLesson {
+  declare readonly device: Lesson['device'];
+  declare readonly paletteDefault: boolean;
+  declare readonly holds: NonNullable<Lesson['holds']>;
+  readonly #read: ReadHand;
+
+  constructor(facts: Required<Pick<Lesson, 'device' | 'paletteDefault' | 'holds'>>, read: ReadHand) {
+    Object.defineProperties(this, Object.getOwnPropertyDescriptors(facts));
+    this.#read = read;
+  }
+
+  get handGeometry(): ReadHand { return this.#read; }
+
+  /** Never call a replacement callback or one carried over from another lesson. */
+  static geometry(lesson: Lesson, owner: State): ReturnType<ReadHand> {
+    return lesson !== null && typeof lesson === 'object' && #read in lesson ? lesson.#read(owner) : null;
+  }
+}
+
 /** Whether nothing stands over live play but the HUD: no end, no Pause, no overlay, no lost controller. */
 export function plainHud(state: State, ui: RunUi): boolean {
   const { run } = state;
@@ -226,4 +258,3 @@ export function fadeShare(tick: Tick, end: Tick, fade: number): number {
 export function fadeTo(el: { opacity?: number }, share: number): void {
   if (share < 1) el.opacity = (el.opacity ?? 1) * share;
 }
-

@@ -61,8 +61,9 @@ function earn(pct: number) {
   c.setTextSize(pct);
   c.setRideDevice('touch');
   toHand(c);
-  const state = c.state()!, h = state.run.overlay;
-  if (h?.kind !== 'hand') throw new Error('Expected a level up');
+  const state = c.state()!, overlay = state.run.overlay;
+  if (overlay?.kind !== 'hand') throw new Error('Expected a level up');
+  const h = overlay;
   const settled = () => c.ui().handMoment?.name === 'rest' && state.run.gateTick >= h.inputFrom;
   until(c, settled);
   const initial = structuredClone(h), cost = { ...state.charges };

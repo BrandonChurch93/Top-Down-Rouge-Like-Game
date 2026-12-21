@@ -10,15 +10,17 @@ import { factsOf } from '../../sim/weapons/recipes';
 import type { HandCard, State } from '../../sim/contract/index';
 import { bindHud, byKey, each, isFinalForm, kids, laySlot, rankPlaces, setPips, setText, setVars } from '../bind';
 import type { BindContext, Binder } from '../bind';
-import type { LayoutElement } from '../layouts';
+import { loadedLayout, type LayoutElement } from '../layouts';
+import type { WindowSpec } from '../../core/window';
 import { iconWidth } from '../beside';
 import { iconPart } from '../compose';
 import { COMMITTED, frameIn } from '../kit-register';
-import type { RunUiFacts } from '../run-moments';
+import { LiveLesson, type RunUiFacts } from '../run-moments';
 import { needOf, wordWidth } from '../own-words';
 import { sizeAt } from '../text-size';
 import { capsOf } from '../strip-words';
-import { designBox, referenceSize, unitsPerPt } from '../window-rule';
+import { blockRect, designBox, layoutWindow, pinnedRect, referenceInsets, referenceSize, textScales,
+  unitsPerPt, type Rect, type WindowLayout } from '../window-rule';
 import handInputs from '../lay-hand.inputs.json';
 import { nameOf, words } from '../words';
 import { layPointedRules } from '../pointed-rule';
@@ -29,7 +31,8 @@ import { LINES } from './stable';
 import { ITEMS, itemOf, kindOf } from './store';
 import { handDetail, handPane, handStrip } from './hand-detail';
 import { handNames } from './g2/hand-names';
-import { layFirstHandLesson, lowerHandForLesson, underLesson } from './first-hand-lesson';
+import { firstHandLesson, layFirstHandLesson, lowerHandForLesson, underLesson } from './first-hand-lesson';
+import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS } from './teach_captions';
 import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
 import { HAND_DEPTHS, RANK_WORDS } from '../hand-moment';
 import { HAND_STANDARD } from '../flow';
@@ -1136,6 +1139,8 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   bindBuildStrip(elements, state, sibling);
   bindToolKeys(elements, (ui as RunUiFacts).toolKeys);
   roundTools(elements, file, c);
+  if (file.shape === 'upright_phone' && overlay.handNo === 2 && overlay.op === 1)
+    anchorRoundTools(elements, carried, state, ui as RunUiFacts);
   // THE HAND OF THIS FRAME: the cards' rise, the tools' fade, the choice's pulse and fall, drawn by the second
   // screens helper's one function from the shares the app says (the lead's order of Dec 6, 2026, 10:15 AM MT:
   // "you call it in ONE line of level_up.ts when the wiring gives ui.handMoment"). Steady where Flashing is
@@ -1404,6 +1409,82 @@ function roundTools(elements: LayoutElement[], file: BindContext['file'], charge
     delete el.pad;
     delete el.size;
   });
+}
+
+// The no-save core omits look. A fresh profile supplies a plain, empty data
+// record instead. Inspect the shape only: no cosmetic or accessor is read.
+export function clerestoryLook(ui: { readonly look?: unknown }): boolean {
+  try {
+    const slot = Object.getOwnPropertyDescriptor(ui, 'look');
+    if (!slot) return !('look' in ui);
+    if (!Object.hasOwn(slot, 'value') || !slot.enumerable) return false;
+    const look: unknown = slot.value;
+    return look === undefined || (look !== null && typeof look === 'object' && !Array.isArray(look)
+      && Object.getPrototypeOf(look) === Object.prototype && Reflect.ownKeys(look).length === 0);
+  } catch {
+    return false;
+  }
+}
+
+// Share the existing clerestory offer boundary with its carried tools. This
+// only qualifies their placement; which picture can stand belongs to the route.
+export function clerestoryCards(cards: readonly HandCard[]): boolean {
+  const items = ['censer', 'iron_bulwark', 'longbow'];
+  return cards.length === items.length && cards.every((card, i) => card.item === items[i]
+    && card.kind === 'weapon' && card.isNew && !card.held && card.rank === 1);
+}
+
+/** Accept only the reference or the same native phone with no reported insets.
+ * Compare the whole result of the window rule, including its two distinct origins. */
+export function uprightCarrier(win: WindowSpec, lay: WindowLayout) {
+  const family = 'upright_phone', ref = referenceSize(family);
+  if (!win.touch || win.deviceScale !== ref.pxPerPt || win.width !== ref.width * ref.pxPerPt
+      || win.height !== ref.height * ref.pxPerPt || lay.family !== family || lay.scale !== 1
+      || lay.pxPerUnit !== ref.pxPerPt || lay.widthPx !== win.width || lay.heightPx !== win.height) return null;
+  const edges = ['top', 'right', 'bottom', 'left'] as const;
+  const inset = referenceInsets(family);
+  const zero = win.name === null && edges.every(side => win.insets[side] === 0);
+  if (!zero && !edges.every(side => win.insets[side] === inset[side])) return null;
+  const rule = layoutWindow(win);
+  const equal = (a: Rect, b: Rect) => a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
+  if (rule.family !== family || rule.scale !== lay.scale || rule.pxPerUnit !== lay.pxPerUnit
+      || !equal(rule.block, lay.block) || !equal(rule.safe, lay.safe)
+      || !edges.every(side => rule.insetsPx[side] === lay.insetsPx[side])) return null;
+  return zero ? 'zero' : 'reference';
+}
+
+// 038:3,5. The XP span is pinned to the safe box, not the block. Move the
+// complete row once on each fresh binding, before animation and tool detail.
+// A held read and a fallback use this same placement, never a fitted-page
+// correction. No change to the reference row, ahead counts or prompt.
+function anchorRoundTools(elements: LayoutElement[], source: BindContext['carried'], state: State, ui: RunUiFacts) {
+  const hand = state.run.overlay, family = 'upright_phone';
+  if (hand?.kind !== 'hand' || hand.level !== 3 || state.xp.handsShown !== hand.handNo
+      || !source || source.screen_id !== HAND_STANDARD.id || source.shape !== family
+      || source.text_scale !== textScales()[0] || !ui.handMoment || ui.handOpen !== null
+      || ui.handChain?.from !== 1 || ui.handChain.to !== 1 || state.xp.handQueue.length
+      || state.run.end || state.run.pause || state.run.frozen || hand.banishAsk !== null
+      || ui.controllerLost || ui.handMode !== 'pick' || ui.lesson?.device !== 'touch'
+      || !ui.lessonsSeen?.includes(FIRST_CARD) || ui.lessonsSeen.includes(CARD_TOOLS)
+      || !clerestoryLook(ui) || !clerestoryCards(hand.cards)) return;
+  const room = LiveLesson.geometry(ui.lesson, state);
+  if (!room || room.textPct !== 100 || uprightCarrier(room.window, room.layout) !== 'zero'
+      || loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, room.textPct) !== source
+      || firstHandLesson(state, ui)?.moment !== HAND_MOMENTS.second) return;
+  const lay = room.layout, k = lay.pxPerUnit;
+  const xp = elements.find(e => e.part === 'bar.xp.track' && !e.hidden && e.pin === 'span_top');
+  const tools = elements.filter(e => e.kind === 'tool' && !e.hidden);
+  if (!xp?.box || tools.length !== handInputs.tools.order.length
+      || !tools.every((e, i) => e.name === 'tool ' + handInputs.tools.order[i] && e.box && !e.pin
+        && e.children?.some(p => p.part?.startsWith('button.round.')))) return;
+  const [x, y, width, height] = xp.box;
+  const top = pinnedRect(lay, { x, y, width, height }, 'span_top').y;
+  const margin = Math.max(top, lay.insetsPx.bottom + handInputs.rule.inset_plus_pt * k);
+  const bottom = Math.max(...tools.map(endOf));
+  if (top !== lay.safe.y || Math.abs(referenceSize(family).height - bottom - y) > handInputs.rule.within_pt) return;
+  const foot = blockRect(lay, { x, y: bottom, width, height: 0 }).y;
+  const shift = (lay.heightPx - margin - foot) / k;
+  if (shift > 0) for (const tool of tools) tool.box![Y] += shift;
 }
 
 /** The layer a file of the Banish prompt lays between its hand and its panel, by its word in a layout file (src/data/ui/styles.json `dim_layer_panel`). */

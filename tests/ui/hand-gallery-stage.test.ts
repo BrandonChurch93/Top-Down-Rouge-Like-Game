@@ -68,7 +68,7 @@ function until(c: Core, ready: () => boolean) {
   expect(ready()).toBe(true);
 }
 
-function earn(pct: Size, remap?: string, delay?: string) {
+function earn(pct: Size, remap?: string, delay?: string): Table {
   const c = createCore({ seed: SEED, window: windowOf('wide'), handMoment: true });
   if (delay !== undefined) {
     c.store.setSetting('card_input_delay_s', choiceValue(delay));
@@ -92,8 +92,8 @@ function earn(pct: Size, remap?: string, delay?: string) {
   until(c, () => c.ui().handMoment?.name === 'rest');
   expect(firstHandLesson(c.state()!, c.ui())?.keys).toEqual(both);
   expect(seen(c)).toEqual([]);
-  const t = { c, pct, focus: new Focus(), lifts: new LiftChoice(), codes: new Set<string>(),
-    page: null as Composed | null, frame: null as HandFrame | null,
+  const t: Table = { c, pct, focus: new Focus(), lifts: new LiftChoice(), codes: new Set<string>(),
+    page: null, frame: null,
     sconce: handSconce(true), mixed: false, stale: false };
   const f = bind(t);
   t.page = compose(f.ordinary, f.layout, f.options);
@@ -101,7 +101,11 @@ function earn(pct: Size, remap?: string, delay?: string) {
   tell(t);
   return t;
 }
-type Table = ReturnType<typeof earn>;
+type Table = {
+  c: Core; pct: Size; focus: Focus; lifts: LiftChoice; codes: Set<string>;
+  page: Composed | null; frame: HandFrame | null;
+  sconce: ReturnType<typeof handSconce>; mixed: boolean; stale: boolean;
+};
 
 function tell(t: Table) {
   const all = t.page!.controls, id = t.focus.peek(t.c.screen(), all);

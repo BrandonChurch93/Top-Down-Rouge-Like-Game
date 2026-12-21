@@ -84,7 +84,7 @@ function flow(pct: number) {
   const margin = marginalia(c, () => ({ ...live(), surface, losses, pick: null,
     blocked: answering || tabletThumbs(thumbs) || stick.pointer !== null, keysThere, mouseAt }));
   const cut = (part: string) => !!COMMITTED.parts[part];
-  const options: ComposeOptions = { words, nameOf, scroll: {}, cut, shut: c.shut, deviceScale: c.window().deviceScale,
+  const options: Omit<ComposeOptions, 'overScene'> = { words, nameOf, scroll: {}, cut, shut: c.shut, deviceScale: c.window().deviceScale,
     well: (id, r) => wellOf(COMMITTED, id, r), iconWidth: (id, height) => iconWidth(COMMITTED, id, height) };
   function refresh() {
     const screen = c.screen(), state = c.state(), facts = c.ui(), view = c.view(), flashing = c.flashing();

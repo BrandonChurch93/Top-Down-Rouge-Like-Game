@@ -93,6 +93,7 @@ function flow(pct: number) {
   thumbs.fit(lay.scale * c.window().deviceScale);
   let current: Shot | undefined, shown: Shot | undefined, serial = 0, pointer = 1;
   let lastDevice: Input['lastDevice'] = 'pointer', fingerLast = false, touch: Input['touch'] = null;
+  const currentDevice = (): Input['lastDevice'] => lastDevice;
   let rest: (NonNullable<Input['rest']> & { allow?: TabletLift }) | null = null;
   let keysThere = false, mouseAt: Point | null = null, answering = false;
   let pick: { pointer: number; id: string; deal: string; along: number } | null = null;
@@ -111,7 +112,7 @@ function flow(pct: number) {
   const cold = marginalia(c, live);
   let compareCold = false;
   const cut = (part: string) => !!COMMITTED.parts[part];
-  const options: ComposeOptions = { words, nameOf, scroll: {}, cut, shut: c.shut, deviceScale: c.window().deviceScale,
+  const options: Omit<ComposeOptions, 'overScene'> = { words, nameOf, scroll: {}, cut, shut: c.shut, deviceScale: c.window().deviceScale,
     well: (id, r) => wellOf(COMMITTED, id, r), iconWidth: (id, height) => iconWidth(COMMITTED, id, height) };
   function refresh() {
     const screen = c.screen(), state = c.state(), facts = c.ui(), view = c.view(), flashing = c.flashing();
@@ -600,7 +601,7 @@ function flow(pct: number) {
       expect(c.turnsLaid()).toBe(turns);
       expect(c.pressed()).toBe(true);
       expect(route.down(down, on)).toBeUndefined();
-      const priorFinger = lastDevice === 'pointer' && fingerLast;
+      const priorFinger = currentDevice() === 'pointer' && fingerLast;
       lastDevice = 'pointer';
       c.setRideDevice('touch');
       touch = !priorFinger || rest ? null : tabletTouch(c, down, current!.page, current!.frame, on);

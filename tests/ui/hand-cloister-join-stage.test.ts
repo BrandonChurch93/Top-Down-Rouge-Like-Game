@@ -53,8 +53,9 @@ function session(refill = false, pct = 100) {
   const input: ReturnType<Draw['command']> = { lastDevice: 'pointer', fingerLast: true, rest: null,
     mixed: false, taps: new TapWatch(), touch: tabletTouch(core, finger(1), null, null, core.layout().safe) };
   toHand(core);
-  const state = core.state()!, hand = state.run.overlay!;
-  if (hand.kind !== 'hand') throw new Error('Missing earned hand');
+  const state = core.state()!, overlay = state.run.overlay;
+  if (overlay?.kind !== 'hand') throw new Error('Missing earned hand');
+  const hand = overlay;
   const ready = () => core.ui().handMoment?.name === 'rest' && state.run.gateTick >= hand.inputFrom;
   advance(core, ready);
   expect([hand.handNo, hand.op, hand.cards[0]!.item]).toEqual([1, 1, 'knight_lance']);

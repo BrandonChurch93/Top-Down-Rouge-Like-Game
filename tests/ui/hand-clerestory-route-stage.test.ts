@@ -305,13 +305,28 @@ function inspect(c: Core, p: Picture, opening?: Picture) {
   expect(title.rect.width).toBeLessThanOrEqual(inputs.heading.plate_max_pt * k);
   expect(title.rect.y).toBeGreaterThanOrEqual(ceiling + 2 * k);
   expect(title.fit ?? 1).toBe(1);
-  const hint = ink(words('run.card.hint_read_all'))[0];
-  const caps = capsOf(hint.sizePx, hint.weight)!;
-  const base = hint.caps || hint.ink ? Math.round(hint.rect.y + (hint.rect.height + caps) / 2) : lineBase(hint, 1)!;
+  expect(ink(words('run.card.hint_read_all'))).toHaveLength(0);
+  expect(file.elements.some(e => e.name === 'hint shade')).toBe(false);
+  expect(ink(words(CARD_TOOLS))).toHaveLength(1);
+  const teaching = label[0], caps = capsOf(teaching.sizePx, teaching.weight)!;
+  expect(teaching.valign).toBe('middle');
+  const pitch = teaching.sizePx * Math.max(1, teaching.lineHeight);
+  const first = { ...teaching.rect, y: teaching.rect.y + (teaching.rect.height - teaching.told!.length * pitch) / 2,
+    height: pitch };
+  const base = lineBase({ ...teaching, rect: first }, 1)!;
+  expect(base).not.toBeNull();
+  expect(caps).toBeGreaterThan(0);
+  expect(foot(lessonBox) + focus * k).toBeLessThanOrEqual(Math.min(...groups.map(t => t.drawn.y)));
   const outer = (lay.heightPx - Math.max(...tools.map(t => foot(t.drawn)))) / k;
-  const upper = (base - caps - (hint.lift ?? 0) - foot(box(root('head pill').box!))) / k;
+  const upper = (base - caps - (teaching.lift ?? 0) - foot(box(root('head pill').box!))) / k;
   const rail = box(root('reading rail').box!);
-  const lower = (Math.min(...tools.map(t => t.drawn.y)) - foot(rail)) / k;
+  const badges = (part: string) => p.page.items.filter(i => i.kind === 'rect' && i.alpha > 0 && i.piece?.part === part);
+  const counts = [...badges('badge.count'), ...badges('badge.count.wide')];
+  expect(badges('badge.count')).toHaveLength(3);
+  expect(badges('badge.count.wide')).toHaveLength(1);
+  const lower = (Math.min(...counts.map(i => i.rect.y)) - foot(rail)) / k;
+  expect(lower).toBe((Math.min(...tools.map(t => t.drawn.y)) - foot(rail)) / k);
+  expect(Math.min(upper, lower)).toBeGreaterThan(0);
   expect(Math.abs(upper - lower)).toBeLessThanOrEqual(1);
   expect(Math.abs(hudTop - outer)).toBeLessThanOrEqual(1);
   expect(root('reading rail').part).toBe('floor.parchment');
@@ -531,4 +546,122 @@ it('Renews an animated binding but never inherits a press across a genuine turn'
   expect(c.replay()!.inputs.filter(i => i.type === 'pick')).toHaveLength(1);
   expect(seen(c)).toEqual([FIRST_CARD]);
   console.info('TURN', JSON.stringify({ screen: c.screen().id, family: c.layout().family, seen: seen(c) }));
+});
+
+// A recovered picture permits a new landing, never the lift of a lost one.
+function zeroInsetRide() {
+  const c = createCore({ seed: SEED, handMoment: true, window: {
+    name: null, width: 1179, height: 2556, deviceScale: 3, touch: true,
+    insets: { top: 0, right: 0, bottom: 0, left: 0 },
+  } });
+  c.setRideDevice('touch');
+  c.act('menu.title.ride');
+  earn(c, 1);
+  const first = host(c), page = first.refresh()!;
+  expect(page.shown).toEqual([FIRST_CARD]);
+  first.submit(page);
+  firstPick(c, page);
+  const app = host(c);
+  earn(c, 2, () => { expect(app.refresh()!.fitted).toBe(false); });
+  return { c, app };
+}
+
+function interrupted(mode: 'hidden' | 'lost' | 'different' | 'throw') {
+  const { c, app } = mode === 'hidden' || mode === 'lost' ? zeroInsetRide() : ride();
+  const page = app.refresh()!;
+  expect(page.fitted).toBe(true);
+  expect(page.shown).toEqual([CARD_TOOLS]);
+  expect(hand(c)!.cards.map(card => card.item)).toEqual(['censer', 'iron_bulwark', 'longbow']);
+  expect(seen(c)).toEqual([FIRST_CARD]);
+  const id = mode === 'lost' ? 'run.card.tool_banish' : 'card:2';
+  const snapshot = () => JSON.stringify([c.screen(), hand(c), c.ui().handMode, c.state()!.charges,
+    c.state()!.build, c.replay()!.inputs, seen(c)]);
+  app.submit(page);
+  const before = snapshot();
+  const lift = app.press(page, id);
+  expect(app.refresh()).toBe(page);
+  if (mode === 'hidden' || mode === 'lost') {
+    app.submit(page, mode);
+  } else {
+    const r = bind(c), other = r.composePage(r.ordinary);
+    expect(other).not.toBe(page.page);
+    const failure = new Error('upright render interrupted');
+    let renders = 0;
+    const submit = () => page.frame!.submit(page.page, {
+      visible: () => page.frame!.current(page.source, page.page),
+      render(p) {
+        renders++;
+        expect(p).toBe(page.page);
+        if (mode === 'throw') throw failure;
+        return other;
+      },
+    });
+    if (mode === 'throw') {
+      let caught: unknown;
+      try { submit(); } catch (error) { caught = error; }
+      expect(caught).toBe(failure);
+    } else submit();
+    expect(renders).toBe(1);
+  }
+  expect(page.frame!.current(page.source, page.page)).toBe(true);
+  app.submit(page);
+  expect(snapshot()).toBe(before);
+  const stale = lift(0);
+  const action = stale && c.act(stale.id, stale.along);
+  console.info('UPRIGHT LIFT', JSON.stringify({ mode, id, stale: stale?.id ?? null, action,
+    handMode: c.ui().handMode, seen: seen(c), picks: c.replay()!.inputs.filter(e => e.type === 'pick') }));
+  expect(stale).toBeNull();
+  expect(snapshot()).toBe(before);
+  expect(hand(c)!.banishAsk).toBeNull();
+  expect(c.ui().handMode).toBe('pick');
+  expect(seen(c)).toEqual([FIRST_CARD]);
+
+  const fresh = app.refresh()!;
+  expect(fresh.fitted).toBe(true);
+  app.submit(fresh);
+  const tap = app.press(fresh, id)(0)!;
+  expect(tap.id).toBe(id);
+  if (mode === 'lost') {
+    const untouched = JSON.stringify([c.state()!.charges, c.state()!.build.banished, c.replay()!.inputs]);
+    expect(c.act(tap.id, tap.along)).toBe('screen');
+    expect(c.ui().handMode).toBe('banish');
+    expect(hand(c)!.banishAsk).toBeNull();
+    expect(JSON.stringify([c.state()!.charges, c.state()!.build.banished, c.replay()!.inputs])).toBe(untouched);
+    expect(seen(c)).toEqual([FIRST_CARD]);
+  } else {
+    expect(c.act(tap.id, tap.along)).toBe('input');
+    advance(c, () => !hand(c));
+    expect(c.replay()!.inputs.filter(i => i.type === 'pick').map(i => i.position)).toEqual([0, 2]);
+    expect(c.state()!.build.weapons.map(w => w.item)).toContain('longbow');
+    expect(seen(c)).toEqual(lessons);
+  }
+}
+
+it('Requires a fresh card press after a hidden upright submit', () => interrupted('hidden'));
+it('Requires a fresh Banish press after losing visibility during upright render', () => interrupted('lost'));
+it('Requires a fresh card press after a different upright picture is returned', () => interrupted('different'));
+it('Requires a fresh card press after upright render throws', () => interrupted('throw'));
+
+it('Keeps the same press through uninterrupted visible upright redraws', () => {
+  const { c, app } = zeroInsetRide();
+  const initial = app.refresh()!;
+  expect(initial.fitted).toBe(true);
+  app.submit(initial);
+  const lift = app.press(initial, 'card:2');
+  expect(app.refresh()).toBe(initial);
+  app.submit(initial);
+  c.step();
+  const next = app.refresh()!;
+  expect(next.fitted).toBe(true);
+  expect(geometry(next)).toEqual(geometry(initial));
+  expect(next.frame!.current(next.source, next.page)).toBe(true);
+  if (!initial.frame!.current(initial.source, initial.page)) expect(next).not.toBe(initial);
+  app.submit(next);
+  const tap = lift(0)!;
+  expect(tap.id).toBe('card:2');
+  expect(c.act(tap.id, tap.along)).toBe('input');
+  advance(c, () => !hand(c));
+  expect(c.replay()!.inputs.filter(i => i.type === 'pick').map(i => i.position)).toEqual([0, 2]);
+  expect(seen(c)).toEqual(lessons);
+  console.info('UPRIGHT REDRAW', JSON.stringify({ rebound: next !== initial, id: tap.id, seen: seen(c) }));
 });

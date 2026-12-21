@@ -94,7 +94,7 @@ function exercise(source: Source, trial?: Interruption) {
     input: command(), stale: false, keysThere, mouseAt, surface, losses, pick,
     blocked: answering || tabletThumbs(thumbs) || stick.pointer !== null }));
   const cut = (part: string) => !!COMMITTED.parts[part];
-  const options: ComposeOptions = { nameOf, words, shut: c.shut, scroll: {}, cut,
+  const options: Omit<ComposeOptions, 'overScene'> = { nameOf, words, shut: c.shut, scroll: {}, cut,
     deviceScale: c.window().deviceScale, well: (p, r) => wellOf(COMMITTED, p, r), iconWidth: (p, n) => iconWidth(COMMITTED, p, n) };
   let baseline: Composed | null = null;
   let offered = false, reused = false;

@@ -35,7 +35,7 @@ import { hasLayout, layoutMoments, loadedLayout } from '../ui/layouts';
 import type { LayoutFile } from '../ui/layouts';
 import type { ScreenNow } from '../ui/flow';
 import { keptEndsAt, keptWorthSaying } from '../ui/kept-notice';
-import { gotAwayOf, ruleMetAt } from '../ui/run-moments';
+import { gotAwayOf, LiveLesson, ruleMetAt } from '../ui/run-moments';
 import type { RunUiFacts } from '../ui/run-moments';
 import { keptOf, settledBetween } from '../ui/binders/g2/settled';
 import type { SettledUi } from '../ui/binders/g2/settled';
@@ -1021,11 +1021,13 @@ export function createCore(options: CoreOptions): Core {
    * hand's binder lays their plates and `handLessonStep` marks them.
    */
   function lessonFacts(): NonNullable<RunUiFacts['lesson']> {
-    return {
+    const lesson: LiveLesson = new LiveLesson({
       get device(): RideDevice { return deviceNow(); },
       get paletteDefault(): boolean { return store.setting(MARK_PALETTE) === settingRow(MARK_PALETTE)?.default; },
-      holds: (moment) => hasLayout(LESSONS, moment, lay.family, store.textSizePct()),
-    };
+      holds: (moment: string) => hasLayout(LESSONS, moment, lay.family, store.textSizePct()),
+    }, (owner: State) => !playback && ui.lesson === lesson && sim?.state === owner && owner.run.overlay?.kind === 'hand'
+      ? { window: win, layout: lay, textPct: store.textSizePct() } : null);
+    return lesson;
   }
   /** A fresh run's own facts: the lessons' where the ride is ridden, none where it is played back. */
   function runUi(): RunUiFacts {

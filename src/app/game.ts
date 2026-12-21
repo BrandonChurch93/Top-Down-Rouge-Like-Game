@@ -55,6 +55,7 @@ import type { HandFrame } from './hand-submit';
 import { marginalia } from './hand-marginalia';
 import { tabletTouch as tabletDown, tabletRoute, tabletThumbs, type TabletLift } from './hand-terrace';
 import { clerestoryRoute } from './hand-clerestory-route';
+import { handPointer } from './hand-pointer';
 import { filigree } from './hand-filigree';
 import { formsOf, waitAfter } from './forms';
 import type { Core } from './core';
@@ -657,6 +658,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const turnSeen = (): void => {
     retireAnswer();
     if (!thumbWire.turned(core.turnsLaid())) return;
+    handInput.interrupt();
     drag = null;
     slide = null;
     taps.drop();
@@ -1150,6 +1152,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    */
   let fittedFor: ReturnType<Core['layout']> | null = null;
   function fit(): void {
+    handInput.interrupt();
     const win = core.window();
     if (stage) stage.renderer.resize(win.width, win.height);
     // A named window is shown whole in the page; the page's own window is shown point for point.
@@ -1250,7 +1253,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       || dead || !stage || stage.context.lost() || stage.gl.isContextLost() || !root.visible
       || !painter.root.visible || !scene.root.visible || world.entering() || world.returning()
       || world.renewing() || world.holding() || formsOwed || beneathUndrawn || fittedFor !== core.layout()
-      || document.visibilityState !== 'visible' || !canvas.isConnected || canvas.hidden
+      || document.visibilityState !== 'visible' || !canvas.isConnected || !!canvas.hidden
       || canvas.clientWidth <= 0 || canvas.clientHeight <= 0
       || !(canvas.checkVisibility ? canvas.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
         : getComputedStyle(canvas).visibility === 'visible' && Number(getComputedStyle(canvas).opacity) > 0),
@@ -1261,16 +1264,23 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     mixed: keysThere || padThere || mouse.at !== null || mouse.held || pick !== null || answer !== null
       || drag !== null || slide !== null || tabletThumbs(thumbs) || dismissPointer !== null });
   const tabletInput = tabletRoute(core, () => ({ page: composed, frame: handFrame, stale, input: tabletCommand() }));
+  function ordinaryContact(): boolean { return handInput.ordinaryRequested(); }
   const upright = clerestoryRoute(core, () => {
     const input = tabletCommand();
     return { ...input, rest, page: composed, frame: handFrame, key: composedKey, stale,
-      onHand: laidAs.startsWith(HAND_SCREEN + '/'), mixed: input.mixed || stick.pointer !== null };
+      onHand: laidAs.startsWith(HAND_SCREEN + '/'), mixed: input.mixed || stick.pointer !== null || ordinaryContact() };
   });
+  const handInput = handPointer(
+    core, driven, HAND_SCREEN, upright, refresh, controlsNow, barStands, BACK,
+    { get taken() { return taken; }, get composed() { return composed; }, get stale() { return stale; },
+      busy: id => rest !== null || pick !== null || taps.waits(id) || taps.other(id) });
+  const { controlAt, waitBackAt, onHandCard, phoneDown, landing } = handInput;
 
   /** The screen that stands is laid (`layScreen`); where the page waits under a results screen that was rising, that screen is laid at rest, once (`risen`). */
   function refresh(): void {
     if (wholeFor !== null && core.state() !== wholeFor) wholeFor = null;
     layScreen();
+    if (stale) handInput.interrupt();
     if (stale && risen !== null && !core.halted()) { const rest = risen; risen = null; rest(); }
   }
 
@@ -1575,7 +1585,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const pageOptions = () => ({ overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: plated ? {} : scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
     const composePage = (host: LayoutFile) => compose(host, lay, pageOptions());
     const portrait = !driven && !plated && !fades && screen.id === HAND_SCREEN
-      && lay.family === 'upright_phone' && pct === 100 && state !== null
+      && lay.family === 'upright_phone' && (pct === 100 || pct === 125) && state !== null
       ? upright.plan({ original: uprightBound, ordinary: laid, room, state, facts: facts as RunUiFacts,
         view: core.view(), flashing: core.flashing(), keyOf, composePage, lackingKey, kitHolds,
         ready: !troubled && !formsOwed && !beneathUndrawn && fittedFor === lay && !owedBefore
@@ -1608,7 +1618,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // its own bound references, never a new receipt from this binding.
       const seal = tablet?.seal ?? (!driven && !plated && !fades && screen.id === HAND_SCREEN
         ? core.prepareHand(room.file, laid) : null);
-      if (key === composedKey && (seal ? handFrame?.current(room.file, composed) : handFrame === null)) return;
+      if (key === composedKey && handInput.reusableOrdinary()
+        && (seal ? handFrame?.current(room.file, composed) : handFrame === null)) return;
       // THE KIT IN TWO PARTS (`kitHolds`): the pictures this composing lacks are on their way; the picture before stays.
       if (lackingKey === key) { stale = true; return; }
       next = composePage(laid);
@@ -1629,6 +1640,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     composedKey = key;
     composed = next;
     upright.installed(next);
+    handInput.installed(next, portrait?.kind === 'install');
     // The calm frame as laid for this window: kept for its fade.
     if (framed && !fades) calmFrame = { key: calmKey, composed: next };
     laidAs = interrupted ? stands : scrollOf;
@@ -1873,7 +1885,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   /** The composed screen and the ring of the keys' focus, drawn on the card. */
   function showScreen(normal = false): void {
-    if (!stage) return;
+    if (!stage) { handInput.interrupt(); return; }
     if (!stale && composedKey.startsWith('margin:')) {
       const file = loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'ipad', core.store.textSizePct());
       if (!file || !handFrame?.current(file, composed)) refresh();
@@ -1942,10 +1954,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     showStick();
     // Only the live loop can submit. Neither preparing the painter (including
     // handAhead), nor a driven drawing, nor returning from a fault qualifies.
-    if (normal && !driven && handFrame && picture !== null && picture === composed) {
+    if (normal && !driven && (handFrame || handInput.active()) && picture !== null && picture === composed) {
       const target = stage, frame = handFrame;
       const losses = target.context.losses();
-      tabletInput.submit(frame, picture, {
+      handInput.present(picture, {
         visible() {
           const now = core.screen();
           return target === stage && !dead && !target.context.lost() && !target.gl.isContextLost()
@@ -1959,8 +1971,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
               : getComputedStyle(canvas).visibility === 'visible' && Number(getComputedStyle(canvas).opacity) > 0);
         },
         render() { target.renderer.render(root); return picture; },
+      }, surface => {
+        if (frame) tabletInput.submit(frame, picture, surface);
+        else { surface.render(picture); if (!stale) tabletInput.leave(); }
       });
     } else {
+      handInput.interrupt();
       stage.renderer.render(root);
       if (normal && !driven && !stale) tabletInput.leave();
     }
@@ -2153,7 +2169,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         padSteered = false;
         const stood = core.ui().controllerLost === true;
         core.setControllerLost(true);
-        if (!stood && core.ui().controllerLost === true) { margin.reset(); lifts.clear(); pick = null; taps.drop(); retireAnswer(); beneathUndrawn = true; roamedUnderLoss = false; }
+        if (!stood && core.ui().controllerLost === true) { handInput.interrupt(); margin.reset(); lifts.clear(); pick = null; taps.drop(); retireAnswer(); beneathUndrawn = true; roamedUnderLoss = false; }
         if (lastDevice === 'pad') steerTo(0, 0);
       }
       return;
@@ -2601,21 +2617,6 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** The screen that stands, as one word: a press held back acts only on the screen it was made on. */
   const screenKey = (): string => { const on = core.screen(); return `${on.id}/${on.moment}`; };
   /**
-   * The control under a point. `dimmed`: one that takes no press counts too, for the finger that rests on a
-   * dimmed tool of the open hand (kit/addenda/037, rule 5: "A tool with no charge left and a tool that cannot
-   * act keep today's dimmed states, their reason on demand").
-   */
-  function controlAt(p: { x: number; y: number }, dimmed = false): Composed['controls'][number] | null {
-    refresh();
-    const list = controlsNow();
-    // The inner control wins where two lie over each other: the later in the layout.
-    for (let i = list.length - 1; i >= 0; i--) {
-      const c = list[i]!;
-      if ((c.enabled || dimmed) && !c.unseen && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height) return c;
-    }
-    return null;
-  }
-  /**
    * A DIMMED ROW WHOSE PRESS SHOWS ITS REASON (the keeper's row O2852; game-plan/rulings/LR508.md l.23 (h): "On
    * the sideways phone it is not drawn: a tap on a dead button, or the focus on it, shows it"): the control under
    * a point where no live one is, if it is one the plan gives a reason on a press (src/app/paused-reason.ts
@@ -2640,18 +2641,6 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   function skipAnywhere(): Composed['controls'][number] | null {
     return controlsNow().find((c) => c.id === REVEAL_SKIP && c.enabled && !c.unseen) ?? null;
   }
-  /** True where the point lies on the way back the marked screen shows while its land is asked for (`layTaken`). */
-  function waitBackAt(p: { x: number; y: number }): boolean {
-    refresh();
-    if (taken === null || !core.asking() || composed === null) return false;
-    return composed.controls.some((c) => c.id === BACK && c.enabled && !c.unseen && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height);
-  }
-  /** True where the control is a card of a hand that takes a press, by the core's own fact of the focus (`Core.handFocus`). */
-  const onHandCard = (control: { id: string; name: string }): boolean => {
-    core.handFocus(control);
-    const on = core.ui().handFocus ?? null;
-    return on !== null && 'card' in on;
-  };
   /** True while the Banish prompt stands over the open hand (the rules' own word, `banishAsk`). */
   const prompted = (): boolean => {
     const overlay = core.state()?.run.overlay ?? null;
@@ -2676,8 +2665,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const p = toCanvas(e);
     const gate = driven ? undefined : tabletInput.down(e, p);
     if (gate === null) { e.preventDefault(); return; }
-    const phoneGate = !driven && e.pointerType === 'touch' && core.screen().id === HAND_SCREEN
-      && core.layout().family === 'upright_phone' && core.store.textSizePct() === 100 ? upright.down(e, p) : undefined;
+    const phoneGate = phoneDown(e, p);
     if (phoneGate === null) { e.preventDefault(); return; }
     const priorFinger = lastDevice === 'pointer' && fingerLast;
     if (e.pointerType === 'mouse') fingerLed = false;
@@ -2735,12 +2723,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const under = byMouse || bar ? null : hit ?? controlAt(p, true);
     const contact = gate?.(e, p, under);
     if (gate && !contact) { e.preventDefault(); return; }
-    const phoneAllow = phoneGate?.(under);
-    if (phoneAllow === null) { e.preventDefault(); return; }
-    if (under !== null && !barStands() && core.handRest({ id: under.id, name: under.name })) {
+    const landed = landing(phoneGate, under);
+    if (landed === null) { e.preventDefault(); return; }
+    if (landed) {
+      const { under, phoneAllow } = landed;
       if (contact) tabletTouch = contact.touch;
       taps.begin({ pointer: e.pointerId, id: under.id, screen: screenKey(), x: p.x, y: p.y, along });
       rest = { pointer: e.pointerId, id: under.id, enabled: under.enabled, allow: phoneAllow ?? contact?.allow };
+      handInput.hold(rest, e);
       restAt = restLanded(e.timeStamp);
       e.preventDefault();
       return;
@@ -2786,6 +2776,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // which the rules refuse (l.110).
     if (byMouse && hit !== null && e.button === MOUSE_LEFT && onHandCard(hit)) {
       pick = { pointer: e.pointerId, id: hit.id, deal: handKey(), along };
+      handInput.hold(pick, e);
       observed?.(pick);
       e.preventDefault();
       return;
@@ -2981,7 +2972,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       pick = null;
       if (e.type === 'pointerup' && e.button === MOUSE_LEFT && core.pressed() && was.deal === handKey()) {
         const at = toCanvas(e), hit = controlAt(at);
-        if (hit !== null && hit.id === was.id) { focus.press(core.screen(), hit.id); pressedOn(hit.id); core.act(hit.id, was.along); }
+        if (hit !== null && hit.id === was.id && handInput.release(was, e, at, hit)) { focus.press(core.screen(), hit.id); pressedOn(hit.id); core.act(hit.id, was.along); }
         if (hit === null) retired?.(was, at);
       }
       return;
@@ -2997,6 +2988,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (end !== null) taps.stays(e.pointerId, end.x, end.y, (dx, dy) => stick.rests(dx, dy));
       const tap = releaseHand(core, taps, held, e.pointerId, end !== null, restedS(e.timeStamp), p => {
         const hit = controlAt(p) ?? controlAt(p, true);
+        if (!handInput.release(held, e, p, hit)) return null;
         if (hit && held.allow && !held.allow(e, hit)) return null;
         return barStands() || composed?.scrolls.some(sc => onBar(sc, p)) ? null : hit;
       }, end);
@@ -3041,6 +3033,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
   const letGo = (): void => {
+    handInput.interrupt();
     margin.reset();
     keys.clear();
     thumbWire.letGo();
