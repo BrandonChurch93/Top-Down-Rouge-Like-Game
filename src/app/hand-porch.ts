@@ -1,14 +1,13 @@
 // O2673. One PC125 projection, no new controls, press state or receipt.
 // Only the live rail may carry a landing through a change of reading.
 import { views } from '../data/views';
-import { bound } from '../ui/bound';
+import { bound, boundHandFrame } from '../ui/bound';
 import { portalCue } from '../ui/binders/g2/hand-flight';
 import { handPortal } from '../ui/binders/g2/hand-portal';
-import { handCards, handParts } from '../ui/binders/hand-parts';
+import { handCards } from '../ui/binders/hand-parts';
 import { CARD_TOOLS, FIRST_CARD, platesOf } from '../ui/binders/teach_captions';
 import { loadedLayout, type LayoutFile } from '../ui/layouts';
 import { LiveLesson } from '../ui/run-moments';
-import { capsOf } from '../ui/strip-words';
 import { capCode, ownKeys } from './inputs/keyboard';
 
 type Request = Parameters<typeof handPortal>[0];
@@ -116,8 +115,9 @@ export function releasePorch(core: Owner, source: LayoutFile, shape: LayoutFile,
       bound(screen.id, source, state, ui, true, room.sibling, view, flashing, pad ? 'presenter' : undefined))) return null;
     const body = structuredClone(tail);
     const rows = handCards(body).map(k => body.indexOf(k));
-    const parts = launch ? { ...m.parts, flight: null, slotLit: false } : m.parts;
-    const moved = handParts(body, parts, flashing !== views.hitFlashMostPerS.order[0], m, capsOf);
+    const moved = boundHandFrame(body, m, {
+      steady: flashing !== views.hitFlashMostPerS.order[0], separateFlight: launch !== null,
+    });
     // At 150 all three descriptions travel on their cards: no shared
     // caption band. Keep FIRST still, outside the moving body.
     if (single) {

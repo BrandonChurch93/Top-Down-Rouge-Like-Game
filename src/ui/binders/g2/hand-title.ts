@@ -3,6 +3,7 @@
 import type { CisternDraw } from '../../../app/hand-cistern';
 import type { State } from '../../../sim/contract/types';
 import { each } from '../../bind';
+import { boundHandFrame } from '../../bound';
 import { pctOf } from '../../chest-extras';
 import { HAND_STANDARD } from '../../flow';
 import { HAND_DEPTHS } from '../../hand-moment';
@@ -13,7 +14,7 @@ import type { RunUiFacts } from '../../run-moments';
 import { capsOf } from '../../strip-words';
 import { sizeAt } from '../../text-size';
 import { designBox, referenceSize, textScales, type WindowLayout } from '../../window-rule';
-import { handHeading, handParts, handRestStrip, handWordsDrop, wordsEased } from '../hand-parts';
+import { handHeading, handRestStrip, handWordsDrop, wordsEased } from '../hand-parts';
 
 type Frame =
   | { ok: true; elements: LayoutElement[] }
@@ -134,7 +135,7 @@ export function bindGeneratedTitle(
 
   const rest = word.box;
   const drop = handWordsDrop(elements, word, capsOf);
-  const laid = frame == null ? handRestStrip(work) : handParts(work, frame.parts, steady, frame, capsOf);
+  const laid = frame == null ? handRestStrip(work) : boundHandFrame(work, frame, { steady });
   const result = laid.slice();
   for (const part of [plate, word, pill]) {
     const i = elements.indexOf(part);
