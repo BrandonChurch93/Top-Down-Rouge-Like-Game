@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 21, 2026, status 537. Phase 2 on Astra. Portrait 150 descriptions now follow the three cards. Two holds opened help without selecting or spending. One fresh tap equipped the Lance. Private work, not in main or the play copy. Play review 1 open; work continues.
+
 - Dec 21, 2026, status 536. Phase 2 on Astra. Four new crowd takes with no hit stagger delivered to the launch editor, who confirmed the archive. The protection was for capture only. Trial 1364 separates large portrait labels but the descriptions are still cramped and out of card order. Not in main. No public change. Play review 1 open, work continues.
 
 - Dec 21, 2026, status 535. Phase 2 on Astra. MEASURED on trial 1300: Gilded Spurs clears the gold line on PC. Both phone layouts show what Halo does before a choice. In assisted runs, lifting after holding the Lance or Banish spent nothing. A fresh tap equipped the Lance once. Upright words still crowded. Trial pushed, not released. Main and play copy unchanged. Play review 1 open; work continues.
@@ -1821,11 +1823,18 @@ Dec 21, 2026, status 536. LOOKED AT and shared. 807-810 earlier in this wake. 81
 - Dusk Knight - Screenshot 813 - Banish With All Four Tools - 393x852.jpg
 - Dusk Knight - Screenshot 814 - Landscape Lance and Halo at 125 Percent - 852x393.jpg
 
-Next screenshot number: 815.
+Dec 21, 2026, status 537. LOOKED AT and shared. Upright 150 percent W1463, assisted local software browser on the W1461 spacing change. Lance, Blight Curse, Troll’s Heart in card order. Rules between descriptions are clear of the type. The right-hand labels still crowd the text, especially while holding the Lance. Provisional art. No hardware or hosted verdict.
+- Dusk Knight - Screenshot 815 - Portrait Choices in Card Order - 393x852.jpg
+- Dusk Knight - Screenshot 816 - Holding the Lance for Halo - 393x852.jpg
+- Dusk Knight - Screenshot 817 - Banish Without Spending a Charge - 393x852.jpg
+
+Next screenshot number: 818.
 
 ## Clock
 
 Dec 21, 2026, status 536. MEASURED 4:49 PM MT: prior status 3:44 PM. Phase 2 build 317.21 h. Game and film quality each 0 used, 18 h left. Score and lowest unit UNKNOWN, no comparison sets. No showcase renders or ElevenLabs credits used.
+
+Dec 21, 2026, status 537. MEASURED 5:36 PM MT, previous status 5:06 PM. Phase 2 build 317.99 h. Game and film quality clocks each 0 used, 18 h left. No comparison sets: score and lowest unit UNKNOWN. No showcase render or ElevenLabs use.
 
 Dec 21, 2026, status 535. MEASURED 3:40 PM MT: previous status 3:18 PM. Phase 2 build 316.12 h. Game quality 0 used, 18 h left. Film quality 0 used, 18 h left. Project score and lowest unit UNKNOWN, no comparison sets. Film renders and ElevenLabs credits 0.
 
@@ -2357,6 +2366,8 @@ none
 ## Decisions made by the Builder
 
 - Dec 21, 2026, status 536. Stage the loadouts and use temporary protection during the recorded ride only. Keep real waves, continuous steering and normal ability timing. Discard hits and rapid reversals, not frames; no smoothing by duplication. Keep this launch insert work separate from Phase 6, saves and the play copy. No new reference, override, approval or Planner pick.
+
+- Dec 21, 2026, status 537. Join the tested portrait order with the two PC focus corrections in private. Keep landscape, tablet and mixed pointer work independent until proved. Check live player outcomes on an earned second offer, not just an internal touch flag. Distinguish the dimmed level on the field from the level number above the cards. Retain all earlier negative evidence. No new reference, override, approval or Planner pick.
 
 - Dec 21, 2026, status 535. Use the actual first and second offers returned to the player for lesson checks. Check reference spacing against the Text 100 file of that same hand only, not the first hand in place of the second. Where there is no such plate, still check coverage, readable instructions and credit only for visible help. Keep 038 spacing checks separate. No new reference, override, approval or Planner pick.
 
@@ -3540,6 +3551,8 @@ none
 ## Open items
 
 Dec 21, 2026, status 536. Fix the order and spacing without reducing text. Check the second earned lesson, charge credit and unassisted play. O2673 and O1569 remain open. No release or hardware speed verdict. Lead below reserve, no local build or notes mirror update. Use remote notes tip, not stale local 531.
+
+Dec 21, 2026, status 537. O2673: check a pointer held outside the controls during key focus, 100/125 percent. Check H2 Reroll return and charge credit on tablet 150. Landscape #32-34 native tip positions versus occupied rows, #45 second 125 hint and two level labels need direct checks. Do not certify W1486 from a subset. O1569 and device, save, unassisted and public play proofs still open. No review of assembled launch edit. Low lead disk margin: no local build, notes mirror update or cleanup; use remote notes, not local 531.
 
 Dec 21, 2026, status 535. Upright 150: spread the lines without shrinking type. Y1320 checks the failing case before testing the proposed change. Unassisted phone tests and tablet second hand not clear. O2673: four first, nine tools and two gap cases marked, not fixed. O1569: Greatsword Loadout still shows a Lance. Full compiler, release gate, hardware speed and GPU gain UNKNOWN. Devbox lacked pinned runtime and shared memory. Lead below disk reserve. No local builds, cleanup or local notes sync.
 
@@ -5660,6 +5673,9 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 Dec 21, 2026, status 536. MEASURED trial 1364. Upright 150 and sideways 125 each advanced 449 steps to 540 before the first offer at 619 or 542. Six synthetic touch events each. Lance and Banish help opened, lifting spent nothing; one new tap equipped Lance once at 717 or 617. One tip credited upright, two sideways. Each had 493 local requests and no recorded page faults. Software frames over 0.5 s: 100/151 and 106/142. Neither paused automatically, so recovery unproved.
 Tablet 150 touch: prototype box [358,120,308,80] centers at 512, with first card tag top 243.5 and gap 43.5. Static geometry only. Needs real app, both offers, inputs and image checks.
 
+Dec 21, 2026, status 537. MEASURED W1461 28/28, after #24 and #25 failed on the previous comparison. W1449 #29 and #30 PC focus failed; those pass on W1450, with #32-34 landscape still red. W1479 41/44 including four 150 inset cases that had duplicate card targets; #32-34 still fail. W1481 #45 lacks the hint at 38 returns. W1483 finds the first hint but counts two level texts. W1482 tablet 17/18: #14 second tool lift. Different probes, not additive or a gate.
+W1486 joint trial: projected tree 997427cfc95ce406ec0e58eee9ccd43c7f0eb22c from trial 1364 plus portrait spacing, keyboard focus and three tests. Broad 168 files, 1512 ordinary plus 15 marked expected, not results. Separate boot, reduced type check and paired production page builds. Board1486 SHA256 aead0d8b8bdd78d4ed137ea38a8017ceb4a2acb9a724772251172cff78e673b4. No promotion. W1480 and W1484/5 check separate landscape projections.
+
 Dec 21, 2026, status 535. MEASURED trial 1300: rechecked seven native pairs, 168 files, 227 suites, 297 + 303 + 425 + 439 + 17 + 27 = 1508 ordinary passes, 15 marked separately. Startup 13 separate. Seal ab004478c162a10cdfdb7c0fdd9bc3c9630befcd8617dae0a555a17fca8f097b. Reduced type check exit 0, inferred 1769 of 6010 only. Three matching private page builds, 1131 files, 190580151 bytes each. Not release acceptance.
 MEASURED on software PC 125: 153 held 2, no pick. Release 157 chose Blight Curse at gate 610, both tips credited on close 163. No repeat at Level 3 and no second pick attempted. Five Escape resumes. Both unassisted phone runs stopped on the ninth pause before any offer. Separate neutral steps to tick 540 then natural first offer at 619 upright and 542 sideways. Six synthetic touch edges each. Halo and Banish help on hold, no spend on lift, one Lance at gate 713 or 616. One tip credited upright, two sideways.
 
@@ -6513,6 +6529,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 Dec 21, 2026, status 536. MEASURED 4:49 PM MT, one Astra helper active. Y1441 tracing the failing portrait case before any join. Phone captures and initial tablet geometry done. Y1260 notes only on request. Others need the measured inputs or an independent test slot.
 
+Dec 21, 2026, status 537. MEASURED 5:36 PM MT, 15 active Astra helpers: Y1480, Y1484-85 landscape, Y1486-95 joint tests/builds, Y1496-97 tablet and landscape reviews. Since then: Y1495 stopped before dependencies on an unverified reader, new Y1498 for the independent second page build. Y1486 stopped before applying its projection on mixed input ambiguity; investigate before approving the focus change. Y1496-97 supplied inert test candidates. Y1260 notes only by request.
+
 Dec 21, 2026, status 535. MEASURED 3:40 PM MT: five active Astra helpers. Y1320 red first on upright spacing and Y1322 to Y1325 disjoint lesson checks for upright, sideways, tablet and computer. Trial tests and page runs finished. Further checks depend on the new tests. Y1260 notes only on request.
 
 Dec 21, 2026, status 534. MEASURED 3:16 PM MT: ten active Astra helpers. Y1301, Y1305 to Y1308 and Y1311 six disjoint W1300 tests; Y1302 reduced type diagnostic; Y1303 and Y1304 independent page builds; Y1310 startup. 80 min including six to drain. Y1309 stopped at a scanner filename error before install. No result. Browser work only after matching build proofs. Y1260 notes only.
@@ -6938,6 +6956,8 @@ none
 ## Push log
 
 - Dec 21, 2026, status 536. MEASURED trial/level-up-1364 8e64cb647153e6fdf41e0c400e6c657462e151fb over cdfb381939d79ba84a344fd94c2ebfd057f26ef3. Tree 132e9ccba4f860e4d0df39bece8bb8b680af3ff1. Only lay-upright-large.ts and hand-wide-earned-detail.test.ts changed. No release to main 40919ba5005996b1f85b0218f126c685e028b74e. Notes over 481880f9afc3b0baef3a784f591f2849052dc69c. STATED about 36 percent, Jan 13, 2027 tentative.
+
+- Dec 21, 2026, status 537. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e, trial/level-up-1364 8e64cb647153e6fdf41e0c400e6c657462e151fb, prior notes 10d8be9905d5c4914f92a8131be9a570e185256b. New work private, no host change. STATED about 36 percent; Jan 13, 2027 tentative.
 
 - Dec 21, 2026, status 535. MEASURED trial/level-up-1300 cdfb381939d79ba84a344fd94c2ebfd057f26ef3 over trial/level-up-1262 d2f63b2957b0fd3657bbb45653a4f372fbef5437. Tree 9aa2937b35d09943b2547a4c572edcfbb8e0c0cf. Four modified files. Main stays 40919ba5005996b1f85b0218f126c685e028b74e. Notes only over 1a940251ebdc69718e16c31b7ea32596599c871c. STATED about 36 percent, Jan 13, 2027 tentative.
 
@@ -7414,6 +7434,8 @@ none
 ## Session log
 
 - Dec 21, 2026, status 536. MEASURED four replacement camera originals. 759 frames at 1920x1080, exact 60 fps timestamps; within each take decoded thumbnails distinct, zero new hits, HP drops, hit reactions, stops, steering changes or bosses. Suggested frames, end excluded: Winged Siege 0-103, Frost Break 0-103, Storm Surge 19-173, Winged Deluge 0-154. Total 514. Siege full range, Frost ordinary mobs, elites in the other three. ZIP SHA256 ecec0f9cebcbdd794c356e5c9232117b91986cc62b4a5a48cfd12468328a3d1d. Editor confirmed hash and CRC 4:48 PM MT, retain originals. Host playback timing varies. Not a check of their assembled edit.
+
+- Dec 21, 2026, status 537. MEASURED W1463 observer 5472c832145fe0ea980eaf21f11298ab5c1ea44f1875ced97a858280f02ee89c. Assisted 449 steps to 540. First offer at 619. Six synthetic pointer events; Lance and Banish lift returned without spending. A fresh tap recorded one pick at 719, equipped Knight’s Lance beside Greatsword and credited FIRST alone. 493 requests, zero blocked and no reported faults. 94/146 software frames over half a second, no automatic pause. Not evidence of hardware pacing or save durability. Launch inserts and editor handoff stand as logged at 536, separate from game rules and Phase 6.
 
 - Dec 21, 2026, status 535. MEASURED and LOOKED AT. Assisted tablet 150, Y1319 exit 1. Lance equipped, first tip only on close 119. Synthetic steering down, move and lift at pictures 120 to 122, back to zero and no stick by 123. One early and seven field resumes; ninth stall stops the run at tick 738, Level 2. No second offer, no screenshots, no waiver. Keep the failure. Next check the visible lessons on both earned offers before retrying that route.
 
