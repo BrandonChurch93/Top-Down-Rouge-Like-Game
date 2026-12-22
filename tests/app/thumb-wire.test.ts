@@ -46,7 +46,7 @@ import type { KeyGround } from '../../src/app/inputs/keyboard';
 import { SECOND_THUMB, Thumbs, stickZoneTop } from '../../src/app/inputs/touch';
 import type { ReadSetting } from '../../src/app/inputs/touch';
 import { stickRest } from '../../src/app/stick-look';
-import { SteerRest } from '../../src/app/steer-rest';
+import { FirstLiveStep, SteerRest } from '../../src/app/steer-rest';
 import type { Held } from '../../src/app/steer-rest';
 import { RIDE } from '../../src/ui/binders/title';
 import { LIVE_SCREENS } from '../../src/ui/flow';
@@ -611,11 +611,43 @@ describe('the page calls the wire (src/app/game.ts, by its text; the built page 
     expect(all.indexOf(READ), 'before the stick\'s steer is told').toBeLessThan(all.indexOf('steerFromTouch();'));
     expect(all.indexOf(READ), 'before a thumb on the stick is asked').toBeLessThan(all.indexOf('const held = {'));
     // The first live step tells the same picture over: no second settling of the thumbs or poll of the pad.
-    const steps = code.filter((line) => line.startsWith('  core.onStep = '));
+    const steps = code.filter((line) => /^\s*core\.onStep\s*=/.test(line));
     expect(steps).toHaveLength(1);
-    const step = steps[0] ?? '';
+    const head = steps[0]!;
+    const body = code.slice(code.indexOf(head) + 1);
+    const end = body.findIndex(line => line.trim() !== '' && !line.startsWith('    '));
+    expect(body[end], 'the callback ends before its next sibling').toBe('  };');
+    const step = [head, ...body.slice(0, end + 1)].join('\n');
     expect(step).toContain('if (firstLive.owed(ground(), core.turnsLaid(), stopStands())) steerAll(false);');
     expect(calls(step)).toEqual(['steerAll(']);
+    // Execute the whole callback, not a copy of its guard. Only the first
+    // unobstructed return from hand to ride may reuse the picture's input.
+    const firstLive = new FirstLiveStep();
+    const tells: boolean[] = [];
+    let stopped = false;
+    const quiet = () => {};
+    const host = {
+      firstLive, ground: () => 'ride', stopStands: () => stopped, steerAll: (fresh: boolean) => tells.push(fresh),
+      core: { turnsLaid: () => 0, store: { setting: quiet } }, retireAnswer: quiet, tellCalm: quiet,
+      scene: { tick: quiet }, fetches: { stepped: () => false }, rumble: quiet, RUMBLE_SETTING: '',
+      flagWords, navigator: {}, tellingUsed: quiet,
+    };
+    const tick = new Function(...Object.keys(host), `"use strict";\n${step}\nreturn core.onStep;`)(...Object.values(host));
+    firstLive.head('hand');
+    firstLive.frame(() => {
+      stopped = true;
+      tick();
+      stopped = false;
+      tick();
+      expect(tells).toEqual([]);
+    });
+    firstLive.head('hand');
+    firstLive.frame(() => {
+      tick();
+      expect(tells).toEqual([false]);
+      tick();
+      expect(tells).toEqual([false]);
+    });
     expect(calls(all)).toEqual(['turnSeen(', 'thumbWire.read(', 'pollPad(', 'tellFace(']);
     expect(all).toMatch(/^    if \(fresh\) \{\s+turnSeen\(\);\s+thumbWire\.read\(\);\s+\}/);
     expect(all).toMatch(/^    if \(fresh\) pollPad\(\);$/m);

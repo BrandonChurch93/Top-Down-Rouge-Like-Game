@@ -7,6 +7,13 @@ import { transformSync } from 'rolldown/utils';
 import { describe, expect, it } from 'vitest';
 import { BACK } from '../../src/app/core';
 import { boxPressed, pasteKeys } from '../../src/app/code-hand';
+import { handPressKey } from '../../src/app/hand-baton';
+import { clerestoryRoute } from '../../src/app/hand-clerestory-route';
+import { marginalia } from '../../src/app/hand-marginalia';
+import { handPointer } from '../../src/app/hand-pointer';
+import { cancelDeparture } from '../../src/app/hand-porch';
+import { handSconce } from '../../src/app/hand-sconce';
+import { tabletTouch as tabletDown, tabletRoute, tabletThumbs } from '../../src/app/hand-terrace';
 import * as face from '../../src/app/inputs/face';
 import * as gamepad from '../../src/app/inputs/gamepad';
 import * as intents from '../../src/app/inputs/intents';
@@ -45,9 +52,13 @@ function through(start: string, last: string, end = '\n'): string {
 const blocks = [
   through('const LIVE =', 'const LIVE ='),
   through('const HAND =', 'const cardOf ='),
-  through('  const focus =', '  const thumbWire =', '\n  });'),
+  through('  let composed:', '  let tabletTouch:'),
+  through('  const HAND_SCREEN =', '  const thumbWire =', '\n  });'),
   through('  const controlsNow =', '  const pressedOn =', '\n  };'),
   through('  let drag:', '  let keysThere ='),
+  // The page now delegates hit testing to handPointer. Keep the live ownership
+  // and interruption paths too, even when the only control in play is Resume.
+  through('  function ownsGalleryPad(', '  const { controlAt,'),
   through('  function scrollUnder(', '  function keptUnder(', '\n  }'),
   through('  function ground()', '  function steerAll(', '\n  }'),
   through('  const caught = <', '  const onPointerUp =', '\n  });'),
@@ -57,6 +68,8 @@ if (compiled.errors.length) throw compiled.errors[0];
 const imports = {
   ...face, ...gamepad, ...intents, ...keyboard, ...lists, ...mouse, ...steering,
   BACK, LIVE_SCREENS, REVEAL_SKIP, boxPressed, pasteKeys, plinthTurn, withBrowsersKey,
+  handPressKey, clerestoryRoute, marginalia, handPointer, cancelDeparture, handSconce,
+  tabletDown, tabletRoute, tabletThumbs,
   reachTold, PointerVoice, TapWatch, Thumbs, LiftChoice, reasonPress, stickRest, ThumbWire, flagWords, onBar,
 };
 type Point = { x: number; y: number };
@@ -76,8 +89,13 @@ interface Input {
 // forms instead of paint, no audio and no error plate (throw straight through to the test).
 const input = new Function(...Object.keys(imports), 'core', 'canvas', 'navigator', 'lay', `
   "use strict";
-  let composed = null;
-  const stale = false, taken = null, refresh = () => { composed = lay(core); };
+  const driven = false, dead = false, stage = null;
+  let laidAs = '';
+  const stale = false, taken = null, refresh = () => {
+    composed = lay(core);
+    laidAs = core.screen().id + '/' + (core.screen().moment ?? core.screen().id);
+    handInput.installed(composed, false);
+  };
   const soundDoor = { tap() {} }, guarded = run => run();
   ${compiled.code}
   return { steerAll, tellingUsed, controlAt, onPointerMove, onPointerDown, onPointerUp, onKeyDown, onKeyUp, toCanvas };
