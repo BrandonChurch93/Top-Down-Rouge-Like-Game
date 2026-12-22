@@ -9,10 +9,10 @@ builder's and stands until the lead says no.
 ## What was counted (MEASURED by the script on this tree)
 
 - The mapper's list `parts/ICONS.json`: 78 icons, 32 of them with no row of the register.
-- The register as shipped, `public/assets/ui/kit/register.json`: 282 parts, 7 drawn by code, 0 lacking.
+- The register as shipped, `public/assets/ui/kit/register.json`: 286 parts, 7 drawn by code, 0 lacking.
 - The carried layouts, `src/ui/layouts`: 5604 files, 561103 elements, 177 names asked as a part or an icon, 0 of them with no row of the register (held at none: so whatever its name, no carried layout asks a picture the kit does not draw).
 - The layouts of the packs, `src/packs/layouts`: 384 files, 17164 elements, 63 names asked.
-- The code under `src`: 17 words in quotes that begin `icon.`.
+- The code under `src`: 27 words in quotes that begin `icon.`.
 
 ## The 32 icons
 
@@ -77,3 +77,4 @@ of its names, which may be asked and named: the kit has the row and the list doe
 | `icon.settings_tile.letter` | the packs layouts (`src/packs/layouts`) | 81 elements |
 | `icon.element.` | the code | `src/ui/binders/results.ts` |
 | `icon.packs` | the code | `src/packs/pages.ts` |
+| `icon.tool.` | the code | `src/ui/binders/g2/hand-dial.ts`, `src/ui/binders/g2/hand-spacing.ts`, `src/ui/binders/g2/hand-tools.ts`, `src/ui/lay-second-transept.ts`, `src/ui/lay-transept.ts`, `src/ui/lay-transept125.ts`, `src/ui/lay-transept150.ts` |
