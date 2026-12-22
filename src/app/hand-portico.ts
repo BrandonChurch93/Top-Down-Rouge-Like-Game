@@ -3,6 +3,7 @@
 import { firstHandLesson, handRoomPct } from '../ui/binders/first-hand-lesson';
 import type { Roomed } from '../ui/binders/g2/banner-room';
 import { wideArcade } from '../ui/binders/g2/hand-arcade-wide';
+import { mouseTympanum } from '../ui/binders/g2/hand-tympanum';
 import { vaultHand } from '../ui/binders/g2/hand-vault';
 import { handCards } from '../ui/binders/hand-parts';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS } from '../ui/binders/teach_captions';
@@ -18,6 +19,7 @@ import { unitsPerPt, type Rect } from '../ui/window-rule';
 import { words } from '../ui/words';
 import type { Core } from './core';
 import { handPorch, leavingPorch, pcButtons } from './hand-porch';
+import { capCode, ownKeys } from './inputs/keyboard';
 import type { Tap } from './inputs/tap';
 
 interface Portico {
@@ -32,6 +34,10 @@ interface Portico {
   flashing: string;
   options: ComposeOptions;
   keyboard?: () => { lastDevice: 'keys' | 'pad' | 'pointer'; mixed: boolean };
+  mouse?: () => {
+    lastDevice: 'keys' | 'pad' | 'pointer'; fingerLast: boolean; clear: boolean;
+    held: { id: string; page: Composed | null } | null;
+  };
   contact: {
     rest: { pointer: number; id: string; enabled: boolean };
     tap: Tap | null;
@@ -94,13 +100,50 @@ function secondCaption({ core, state, ui, screen, carried, layout, options, cont
   return elements.some((e, i) => e !== carried.elements[i]) ? { ...carried, elements } : carried;
 }
 
+// Face leaves the lesson's device at keys on a non-touch PC. The actual
+// pointer chooses the reading, never the key ring or a synthetic landing.
+function mouseReading(input: Portico): LayoutFile {
+  const { core, layout, state, ui, room, carried, screen, view, flashing, mouse } = input;
+  if (!mouse || !state || !ui.lesson || ui.lesson.device !== 'keys' || core.window().touch
+      || core.review !== null || screen.moment !== HAND_STANDARD.moment || ui.handDetail) return carried;
+  const live = LiveLesson.geometry(ui.lesson, state, ui);
+  if (!live || live.layout !== layout || live.window !== core.window() || live.textPct !== 150) return carried;
+  const held = mouse().held, hand = state.run.overlay, focus = ui.handFocus;
+  const lesson = (m: string, size = live.textPct) => loadedLayout('teach_captions', m, layout.family, size);
+  const first = lesson(HAND_MOMENTS.first), second = lesson(HAND_MOMENTS.second);
+  const base = lesson(HAND_MOMENTS.first, handRoomPct());
+  const current = () => {
+    const now = mouse();
+    return now.lastDevice === 'pointer' && now.fingerLast === false && now.clear === true
+      && now.held?.id === held?.id && now.held?.page === held?.page
+      && core.state() === state && core.ui() === ui && core.layout() === layout && core.window() === live.window
+      && state.run.overlay === hand && ui.handFocus === focus && core.store.textSizePct() === 150;
+  };
+  if (!current()) return carried;
+  const next = mouseTympanum({ screen, source: room.file, sibling: room.sibling, carried, state, ui,
+    layout, first, second, base, view, flashing, bindings: core.bindings(), capCode, ownKeys,
+    owner: 'pointer', ring: null, clear: true, pressed: !!held, current });
+  if (!next) return carried;
+  if (held) {
+    // No switch from stock under a down. A moving hover can change the
+    // reading, not one of the original targets or a badge above an edge.
+    const previous = held.page;
+    if (!previous || !held.id.startsWith('card:') || previous.controls.filter(c =>
+      c.id === held.id && c.enabled && !c.unseen).length !== 1) return carried;
+    const targets = (p: Composed) => JSON.stringify(p.controls.map(c =>
+      [c.id, c.name, c.hit, c.drawn, c.enabled, c.unseen, c.over.map(k => k.rect)]));
+    if (targets(previous) !== targets(compose(next, layout, input.options))) return carried;
+  }
+  return current() ? next : carried;
+}
+
 /** Supply the normal unplated, undriven, non-fading held frame only.
  * Never ask for forms here, retain a bound host, or issue a receipt. */
 export function handPortico(input: Portico,
   project?: (reading: Portico, ordinary: LayoutFile) => LayoutFile | null): LayoutFile {
   const { core, layout, state, ui, room, carried, screen, options } = input;
   const pct = core.store.textSizePct();
-  const gallery = pct === 150 && project && !input.contact
+  const gallery = pct === 150 && (project || input.mouse) && !input.contact
     && state?.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 1 && state.run.overlay.op === 1
     && (ui.lesson?.device === 'keys' || (screen.moment === HAND_STANDARD.moment && !!pcButtons(core)));
   const reading = (pct === 100 || pct === 125) && project && state?.run.overlay?.kind === 'hand'
@@ -132,8 +175,9 @@ export function handPortico(input: Portico,
   };
   if (pct === 100) return decorate(carried);
   if (ui.handMoment?.name !== 'rest') return leavingPorch(input);
-  // Never borrow Vault's 125 pair for 150. Only the guarded live rail
-  // may replace this ordinary body, and only before its content key.
+  // Keep the native first plate. Mouse uses ordinary preparation and
+  // submission, never the keyboard/controller rail or Vault's 125 pair.
+  if (pct === 150 && input.mouse) return mouseReading(input);
   if (pct === 150) return project?.(input, carried) ?? carried;
   const lesson = (moment: string, size = pct) => loadedLayout('teach_captions', moment, layout.family, size);
   const trial = vaultHand(file, state, ui, lesson(HAND_MOMENTS.first),

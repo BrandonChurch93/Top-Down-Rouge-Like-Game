@@ -248,7 +248,7 @@ function face(f: Cut, file: LayoutFile, row: Boxed, face: Offer, index: number, 
   const art = child(row, k => !!k.picture && itemOf(k.picture) === item);
   const partner = child(row, k => !!k.picture && itemOf(k.picture) === face.partners[0]);
   const number = f.owner === 'pad' ? null : child(row, k => k.name.startsWith('key cap '));
-  if (number && f.owner === 'keys') {
+  if (number && f.owner !== 'pad') {
     label(f, 'quick_pick_' + (index + 1), number);
     check(measure(file, number) <= width(number));
   }
@@ -372,17 +372,19 @@ function caption(held: LayoutFile, key: string, moment: string, scale: number, r
   return placed({ ...original, children }, 0, 0, w, h);
 }
 
-function plan(f: Cut, landing?: Landing, finish?: Finish): LayoutFile {
+function plan(f: Cut, landing?: Landing, finish?: Finish, mouse = false): LayoutFile {
   const cold = ordinary in f;
   const { source, carried, state, ui, layout, first, second, base } = f;
   const hand = state?.run.overlay, focus = ui.handFocus, moment = ui.handMoment;
   if (cold) check(!focus && !landing);
+  else if (mouse) check(f.clear === true && f.owner === 'pointer' && f.ring === null
+    && !landing && !finish && f.current(f));
   else check(f.clear === true && (f.owner === 'keys' || (f.owner === 'pad' && finish))
     && (landing ? f.pressed === true : f.pressed === false) && f.current(f));
   check(state && hand?.kind === 'hand' && hand.handNo === 1 && hand.op === 1 && hand.cards.length === 3
     && hand.banishAsk === null && !state.run.pause && !state.run.end && !state.run.frozen && state.run.gateTick >= hand.inputFrom
     && !state.xp.handQueue.length && state.xp.handsShown === hand.handNo && state.xp.level === hand.level
-    && !ui.controllerLost && ui.handMode === 'pick' && !ui.handDetail && ui.handOpen == null && (focus || cold || finish)
+    && !ui.controllerLost && ui.handMode === 'pick' && !ui.handDetail && ui.handOpen == null && (focus || cold || finish || mouse)
     && (!ui.handChain || (ui.handChain.from === 1 && ui.handChain.to === 1))
     && (f.owner === 'pad' ? ui.lesson?.device === 'controller'
       : ui.lesson?.device === 'keys' && same(ui.toolKeys, f.bindings.keyboard))
@@ -470,15 +472,19 @@ function plan(f: Cut, landing?: Landing, finish?: Finish): LayoutFile {
   const choices = cards.map(({ row }, i) => placed(row, left + i * pitch, tag + rise, cardWidth, tall));
   // Before the core reports a reading, size its reserved space using the
   // actual enabled ring. This is measurement only: no focus is assigned.
-  const at = choices.findIndex((_, i) => f.ring === 'card:' + i);
-  const tool = row.buttons.findIndex((_, i) => f.ring === 'run.card.tool_' + tools.order[i]);
-  check(cold || at >= 0 || tool >= 0);
+  // A mouse has no ring. Read the actual hover, including a tool, or
+  // reserve the entire band without showing a detail when off the hand.
+  const at = choices.findIndex((_, i) => mouse ? focus && 'card' in focus && focus.card === i : f.ring === 'card:' + i);
+  const tool = row.buttons.findIndex((b, i) => mouse ? focus && 'tool' in focus && focus.tool === b.name
+    : f.ring === 'run.card.tool_' + tools.order[i]);
+  const neutral = cold || (mouse && !focus);
+  check(neutral || at >= 0 || tool >= 0);
   if (focus) check('card' in focus ? at >= 0 && at === focus.card : tool >= 0 && row.buttons[tool].name === focus.tool);
   const index = at >= 0 ? at : choices.length + tool;
   const rail = [...choices, ...row.buttons], detailY = foot(choices[0]) + ring + gap;
   // No ring on the ordinary draw: measure every owner, retaining only
   // the deepest sample for the common spacing pass. It is never shown.
-  const detail = cold ? rail.map((target, i) => read.detail(detailY, i, target))
+  const detail = neutral ? rail.map((target, i) => read.detail(detailY, i, target))
     .reduce((a, b) => height(a) >= height(b) ? a : b) : read.detail(detailY, index, rail[index]);
   const above = move(firstPlate, across - gutter - width(firstPlate), tag - clearance - height(firstPlate) - gap);
   const below = move(secondPlate, gutter, Math.max(foot(detail) + gap, high - margin - height(secondPlate)));
@@ -506,8 +512,8 @@ export function openingBalcony(f: Opening): LayoutFile | null {
 
 /** Use as a new rest proposal before the content key. On null keep the
  * untouched independent carried draw; never promote it during a gesture. */
-export function handBalcony(f: Frame): LayoutFile | null {
-  try { return plan(f); }
+export function handBalcony(f: Frame, mouse = false): LayoutFile | null {
+  try { return plan(f, undefined, undefined, mouse); }
   catch (error) {
     if (error === unavailable) return null;
     throw error;

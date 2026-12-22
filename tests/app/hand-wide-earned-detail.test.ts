@@ -5017,3 +5017,316 @@ it('PC125 rapid Digit2: Blight Curse flies from the submitted passive page witho
   () => pc125QuickDeparture(false, 'rapid'), RIDES_LOOP_MS);
 it('PC125 Digit3: Troll’s Heart flies to relic slot 1 and commits one pick at close',
   () => pc125QuickDeparture(false, 'relic'), RIDES_LOOP_MS);
+
+// Mouse Face does not set a RideDevice: 'keys' is the lesson vocabulary,
+// NOT the last input. Use the presenter binding, not the reference page or
+// pcSurface.install (which supplies keyboard ownership). This synchronous
+// test exercises the PC projection boundary, not game.ts's outer dispatch,
+// DOM event delivery, texture readiness or a GPU.
+async function y1788Mouse() {
+  await widths();
+  const win = { name: null, width: 1920, height: 1080, deviceScale: 1, touch: false,
+    insets: { top: 0, right: 0, bottom: 0, left: 0 } };
+  const saves = createSaves({ door: memoryDoor(new Map<string, string>()) }), forms = formsOf();
+  expect(await saves.open()).toMatchObject({ status: 'saved', local: 'new' });
+  const saved = () => saves.account().first_ride.filter(k => lessons.includes(k));
+  const c = createCore({ window: win, seed: SEED, saves, forms: forms.state, handMoment: true });
+  c.setTextSize(pct);
+  expect(c.store.setting('mouse_control_mode')).toBe('face');
+  const focus = new Focus(), lifts = new LiftChoice(), rail = handSconce(true), taps = new TapWatch();
+  const mouse = { pointerId: 1, pointerType: 'mouse', isPrimary: true, button: 0 };
+  const down = { ...mouse, type: 'pointerdown', buttons: 1 }, up = { ...mouse, type: 'pointerup', buttons: 0 };
+  const title = composed(c), ride = target(title, 'menu.title.ride'), start = centre(ride);
+  expect([c.screen().id, ride.enabled, under(title, start)]).toEqual(['title', true, ride]);
+  let asked = 0;
+  c.onLandAsk = () => { asked++; };
+  expect(c.pressed()).toBe(true);
+  focus.press(c.screen(), ride.id);
+  c.act(ride.id, (start.x - ride.drawn.x) / ride.drawn.width);
+  expect([asked, c.asking(), c.state(), saved()]).toEqual([1, true, null, []]);
+  await forms.hold(family, pct, true);
+  c.landAnswer(true);
+  const state = c.state()!, layout = c.layout();
+  expect(c.window()).toEqual(win);
+  expect(layout).toMatchObject({ family, widthPx: 1920, heightPx: 1080, insetsPx: win.insets,
+    safe: { x: 0, y: 0, width: 1920, height: 1080 } });
+  expect([state.meta.start.firstRun, state.xp.level, hand(c), c.store.textSizePct()]).toEqual([true, 1, null, pct]);
+  advance(c, () => !!hand(c));
+  const h = hand(c)!;
+  expect(h).toMatchObject({ handNo: 1, op: 1, level: 2, cost: xpNeed(1) });
+  expect(state.xp).toMatchObject({ handsShown: 1, level: 2, handQueue: [] });
+  expect(state.build.weapons.map(w => [w.item, w.rank])).toEqual([['greatsword', 1]]);
+  expect(state.build.relics).toEqual([]);
+  expect(c.replay()!.inputs).toEqual([]);
+  const faces = captureHandFaces(state);
+  expect(faces.map(f => f.card.item)).toEqual(['knight_lance', 'blight_curse', 'relic_trolls_heart']);
+  const live: { page: Composed | null; frame: HandFrame | null; key: string; owner: boolean; stale: boolean } =
+    { page: null, frame: null, key: '', owner: false, stale: false };
+  let at = start, pick: { pointer: number; id: string; deal: string; along: number } | null = null;
+  const visible = () => c.state() === state && hand(c) === h && c.layout() === layout
+    && c.screen().id === HAND_STANDARD.id && c.screen().moment === HAND_STANDARD.moment
+    && forms.state(family, pct) === 'held' && !widthsOwed() && !c.banner() && !c.fixed()
+    && !c.holding() && !c.halted() && !c.asking() && !c.fading() && !c.ui().controllerLost
+    && !state.run.pause && !state.run.frozen && !state.run.end;
+  const input = () => ({ lastDevice: 'pointer' as const, fingerLast: false, taps, touch: null,
+    rest: null, mixed: at !== null || !!pick });
+  const margin = marginalia(c, () => ({ ...live, input: input(), keysThere: false, mouseAt: at, pick,
+    surface: live, losses: 0, blocked: !visible() }));
+  const tablet = tabletRoute(c, () => ({ ...live, input: input() }));
+  const route = clerestoryRoute(c, () => ({ ...live, ...input(), onHand: !!live.page }));
+  const pointer = handPointer(c, false, HAND_STANDARD.id, route, refresh, () => live.page?.controls ?? [],
+    () => false, BACK, { taken: null, stale: false, get composed() { return live.page; },
+      busy: n => !!pick || taps.waits(n) || taps.other(n) });
+  const get = (id: string, m: string) => loadedLayout(id, m, family, pct);
+  const source = get(HAND_STANDARD.id, HAND_STANDARD.moment)!;
+  const options: ComposeOptions = { overScene: true, words, nameOf, scroll: {}, deviceScale: win.deviceScale,
+    shut: c.shut, cut: p => COMMITTED.parts[p] !== undefined, well: (p, r) => wellOf(COMMITTED, p, r),
+    iconWidth: (p, height) => iconWidth(COMMITTED, p, height) };
+
+  // Lookups may rebind but cannot submit. Inspect only the installation,
+  // including a failed proposal's ordinary fallback and same-key reuse.
+  function refresh() {
+    expect(visible()).toBe(true);
+    const screen = c.screen(), ui = c.ui(), view = c.view(), flashing = c.flashing();
+    const room = roomUnderBanner(screen.id, source, screen.moment, c.banner(), m => get(screen.id, m));
+    const file = bound(screen.id, room.file, state, ui, !c.fixed(), room.sibling, view, flashing, 'presenter', false);
+    const carried = overRide(underBanner(screen.id, c.saveStands(), file, get)!);
+    const keyOf = (f: LayoutFile) => JSON.stringify([screen, false, layout, pct, options.scroll, c.saveStands(), f.elements]);
+    const command = () => ({ lastDevice: input().lastDevice, focus, lifts, codes: lifts.sources(),
+      page: live.page, frame: live.frame, priorScreen: live.page ? screen.id : null,
+      openingClear: false, controls: live.page?.controls ?? [], clear: visible(),
+      mixed: !!pick || taps.other(Number.NaN) || !margin.noOtherPointer() || pointer.ordinaryRequested() });
+    const proposals: ReturnType<typeof rail.propose>[] = [];
+    let ordinary = carried;
+    const request = { core: c, screen, room, carried, state, ui, layout, view, flashing, options,
+      contact: null, keyboard: command, mouse: () => ({
+        lastDevice: input().lastDevice, fingerLast: input().fingerLast,
+        clear: visible() && !lifts.sources().size && !taps.other(Number.NaN) && !pointer.ordinaryRequested()
+          && (margin.noOtherPointer() || margin.noOtherPointer(mouse.pointerId)),
+        held: pick && { id: pick.id, page: live.page },
+      }) };
+    const laid = handPortico(request, (r, fallback) => {
+      ordinary = fallback;
+      const plan = rail.propose(r.carried, { ...r, facts: r.ui, command }, keyOf);
+      proposals.push(plan);
+      return plan?.laid ?? null;
+    });
+    const plan = proposals[0];
+    if (!plan && live.owner) { rail.clear(); live.owner = false; }
+    const seal = plan?.seal ?? c.prepareHand(source, laid), key = plan?.key ?? keyOf(laid);
+    if (live.page && key === live.key && pointer.reusableOrdinary()
+      && (seal ? live.frame?.current(source, live.page) : !live.frame)) return;
+    let page = compose(laid, layout, options), frame = seal?.(page) ?? null;
+    if (plan && !frame) {
+      rail.clear();
+      const fallback = c.prepareHand(source, ordinary);
+      page = compose(ordinary, layout, options);
+      frame = fallback?.(page) ?? null;
+      live.key = keyOf(ordinary);
+      live.owner = false;
+    } else {
+      live.key = key;
+      live.owner = !!plan && !!frame;
+    }
+    live.page = page;
+    live.frame = frame;
+    pointer.installed(page, false);
+  }
+
+  function draw(label: string) {
+    const before = unchanged(c);
+    refresh();
+    const page = live.page!, frame = live.frame, returned: Composed[] = [];
+    const render = (picture: Composed) => {
+      expect(visible() && picture === live.page && frame === live.frame, label).toBe(true);
+      returned.push(picture);
+      return picture;
+    };
+    if (frame || pointer.active()) {
+      if (frame) expect(frame.current(source, page), label).toBe(true);
+      pointer.present(page, { visible, render }, surface => {
+        if (frame) tablet.submit(frame, page, surface);
+        else { surface.render(page); tablet.leave(); }
+      });
+    } else { pointer.interrupt(); render(page); tablet.leave(); }
+    expect(returned, label).toHaveLength(1);
+    expect(returned[0], label).toBe(live.page);
+    expect([unchanged(c), seen(c), saved(), c.handSubmittedPair(), lifts.sources().size], label)
+      .toEqual([before, [], [], false, 0]);
+    return { page: returned[0]!, frame, label };
+  }
+  expect(c.ui().handMoment?.name).toBe('entrance');
+  draw('entrance');
+  settled(c);
+  expect([c.ui().lesson?.device, c.ui().handFocus ?? null, c.ui().handDetail ?? null]).toEqual(['keys', null, null]);
+  const still = () => JSON.stringify([unchanged(c), state.clock.tick, state.rider.pos, c.ui().handMode,
+    c.ui().handOpen, c.ui().handDetail, c.ui().handMoment?.chosen]);
+  const before = still(), opening = draw('first rest'), geometry = structuredClone(shapes(opening.page));
+  function hover(point: typeof start, slot: number | null, label: string) {
+    at = point;
+    margin.move({ ...mouse, type: 'pointermove', button: -1, buttons: 0 }, at);
+    c.handFocus(under(live.page!, at));
+    c.step();
+    expect([c.ui().handFocus ?? null, c.ui().handMoment?.name, still()], label)
+      .toEqual([slot === null ? null : { card: slot }, 'rest', before]);
+    return draw(label);
+  }
+  // The same parked mouse is above the fitted card. The rim tag is
+  // paint, not a hit extension: computer hitRects uses the drawn row.
+  expect([ride.hit, start]).toEqual([{ x: 48, y: 339, width: 796, height: 162 }, { x: 446, y: 420 }]);
+  const lance = target(opening.page, 'card:0'), box = lance.drawn;
+  expect([lance.enabled, lance.hit, box.x, box.width]).toEqual([true, box, 48, 594.5]);
+  const stock = box.y === 306.5;
+  if (stock) expect(box.height).toBe(624.5);
+  else {
+    // Native FIRST ends at 337. The carried gap is to the TAG, not to
+    // the row: 337 + 60.5 + 27 = 424.5, below the RIDE centre.
+    const plates = opening.page.items.filter(i => i.kind === 'rect' && i.alpha > 0 && i.piece?.part === 'plate.lesson');
+    expect(plates.map(i => i.rect)).toEqual([{ x: 655, y: 266, width: 610, height: 71 }]);
+    expect(y1325NativeRoom(1)).toBe(60.5);
+    const tags = lance.over.filter(i => i.kind === 'rect' && i.alpha > 0 && i.piece?.part === 'pill.dark.plain');
+    expect(Math.min(...tags.map(i => i.rect.y))).toBe(box.y - 27);
+    expect(box.y).toBeGreaterThanOrEqual(337 + y1325NativeRoom(1)! + 27);
+  }
+  const hits = (page: Composed, p: typeof start) => page.controls.filter(t => !t.unseen
+    && t.hit.x <= p.x && p.x < right(t.hit) && t.hit.y <= p.y && p.y < foot(t.hit)).map(t => t.id);
+  expect(hits(opening.page, start)).toEqual(stock ? ['card:0'] : []);
+  const origin = hover(start, stock ? 0 : null, 'still at RIDE');
+  expect(shapes(origin.page)).toEqual(geometry);
+  const middle = centre(target(origin.page, 'card:0'));
+  expect(hits(origin.page, middle)).toEqual(['card:0']);
+  const hovered = hover(middle, 0, 'Lance centre');
+  expect(shapes(hovered.page)).toEqual(geometry);
+  expect(hits(hovered.page, { x: 12, y: 12 })).toEqual([]);
+  const neutral = hover({ x: 12, y: 12 }, null, 'neutral after RIDE');
+  expect(shapes(neutral.page)).toEqual(geometry);
+
+  // 038: price the reserved space from the actual visible centre read.
+  // Neither a lingering panel nor its rank word is a neutral reading.
+  if (!stock) {
+    const toolsY = Math.min(...inputs.tools.order.map(id => target(hovered.page, 'run.card.tool_' + id).drawn.y));
+    const lane = (i: Item) => i.alpha > 0 && i.rect.y >= foot(box) && foot(i.rect) <= toolsY;
+    const panels = (page: Composed) => page.items.filter(i => lane(i) && i.kind === 'rect' && i.fill?.alpha
+      && i.rect.width >= box.width && i.rect.height > detailStyles.focus_ring.gold_w);
+    for (const shot of [opening, origin, neutral]) {
+      expect(panels(shot.page), shot.label).toHaveLength(0);
+      expect(shot.page.items.filter(ink).filter(lane), shot.label).toHaveLength(0);
+    }
+    const strips = panels(hovered.page);
+    expect(strips).toHaveLength(1);
+    const strip = strips[0]!.rect, face = faces[0]!;
+    const facts = [face.rankWord, face.element, ...face.body.slice(1), face.mount?.stageWord, face.partner];
+    expect(hovered.page.items.filter(ink).filter(i => inside(i.rect, strip)).map(i => clean(i.text)))
+      .toEqual(facts.flatMap(l => l ? [clean(words(l.key, l.vars))] : []));
+    const { offset, dark_w, gold_w } = detailStyles.focus_ring;
+    const gap = inputs.rule.rows_clear_pt * unitsPerPt(family), rim = offset + dark_w + gold_w;
+    const pillFoot = 337 + gap + 59, stack = 27 + box.height + rim + gap + strip.height;
+    expect(box.y).toBeCloseTo(pillFoot + (toolsY - pillFoot - stack) / 2 + 27, 6);
+  }
+
+  function inspect({ page, frame, label }: typeof opening) {
+    expect.soft(shapes(page), label + ' stable Hit/Draw').toEqual(geometry);
+    expect.soft(!!frame, label + ' installed receipt').toBe(true);
+    const first = lines(page, words(FIRST_CARD));
+    expect.soft(first, label + ' FIRST').toHaveLength(1);
+    expect.soft(page.items.filter(i => i.kind === 'rect' && i.alpha > 0 && i.piece?.part === 'plate.lesson'
+      && rowOf(COMMITTED, i.piece) && first.some(t => !t.ends && !t.fade && inside(t.rect, i.rect))),
+      label + ' installed lesson plate').toHaveLength(1);
+    expect.soft(lines(page, words(CARD_TOOLS)), label + ' TOOLS belongs to H2').toHaveLength(0);
+    const whole = (i: Item) => i.alpha > 0 && i.rect.width > 0 && i.rect.height > 0
+      && inside(i.rect, layout.safe) && (!i.clip || inside(i.rect, i.clip));
+    const cards = faces.map((_, i) => target(page, 'card:' + i));
+    const tools = inputs.tools.order.map(id => target(page, 'run.card.tool_' + id));
+    expect(tools).toHaveLength(4);
+    const row = [...cards, ...tools];
+    for (const t of row) {
+      const mid = { x: t.drawn.x + t.drawn.width / 2, y: t.drawn.y + t.drawn.height / 2 };
+      expect(t.enabled && inside(t.hit, layout.safe) && inside(t.drawn, layout.safe)
+        && under(page, mid) === t && under(page, centre(t)) === t
+        && row.every(u => u === t || (!meets(t.hit, u.hit) && !meets(t.drawn, u.drawn))), label + ' ' + t.id).toBe(true);
+    }
+    badges(c, page);
+    const pictures = page.items.filter((i): i is Exclude<Item, { kind: 'text' }> => i.kind !== 'text' && whole(i));
+    // The focused detail can name the rank separately. Count only each
+    // card's own face and its overhanging rim, including any body repeat.
+    const fresh = lines(page, words('run.card.badge_new'));
+    for (const [i, f] of faces.entries()) {
+      const t = cards[i]!, box = t.drawn, item = f.card.item!, why = label + ' ' + item;
+      expect(f.card.isNew && !f.card.held && !f.loan && f.badges.includes('run.card.badge_new'), why).toBe(true);
+      expect(t.name).toBe('card ' + item);
+      const tags = t.over.filter(k => k.kind !== 'text' && whole(k)
+        && (k.piece?.part === 'pill.dark.plain' || k.piece?.part === 'ribbon.card'));
+      const own = fresh.filter(k => meets(k.rect, box) || t.over.includes(k) || tags.some(b => inside(k.rect, b.rect)));
+      expect.soft(own, why + ' one New, not tag plus rank').toHaveLength(1);
+      expect.soft(own.filter(k => whole(k) && !k.ends && !k.fade && (k.fit ?? 1) === 1
+        && tags.some(b => inside(k.rect, b.rect)) && !page.items.slice(page.items.indexOf(k) + 1)
+          .some(b => b.alpha > 0 && meets(b.rect, k.rect) && (!b.clip || meets(b.clip, k.rect)))), why + ' visible tag').toHaveLength(1);
+      expect(lines(page, nameOf(item)).filter(k => whole(k) && inside(k.rect, box)), why).toHaveLength(1);
+      const local = pictures.filter(k => inside(k.rect, box));
+      expect(local.filter(k => k.art?.address === itemAddress(item)), why).toHaveLength(1);
+      expect(local.filter(k => k.piece?.part === 'pips').sort((a, b) => a.rect.x - b.rect.x)
+        .map(k => k.piece?.state?.includes('filled')), why)
+        .toEqual(Array.from({ length: settingNumber('rank_cap') }, (_, j) => j < f.card.rank));
+    }
+    const slots = source.elements.filter(e => /^(weapon|relic) slot \d+$/.test(e.name));
+    expect(slots).toHaveLength(12);
+    for (const slot of slots) {
+      const [x, y, width, height] = slot.box! as [number, number, number, number];
+      const box = pinnedRect(layout, { x, y, width, height }, 'top_left');
+      const gear = (slot.name.startsWith('weapon') ? state.build.weapons : state.build.relics)[Number(slot.name.split(' ').pop()) - 1];
+      const local = pictures.filter(k => inside(k.rect, box));
+      expect([local.filter(k => k.piece?.part === 'slot.hud').length, local.flatMap(k => k.art ? [k.art.address] : []),
+        local.filter(k => k.piece?.part === 'pips' && k.piece.state?.includes('filled')).length], label + ' ' + slot.name)
+        .toEqual([1, gear ? [itemAddress(gear.item)] : [], gear?.rank ?? 0]);
+    }
+    y1325Clearance(page, layout, [FIRST_CARD], y1325NativeRoom(1), label);
+  }
+
+  function clickSecond() {
+    const point = centre(target(neutral.page, 'card:1'));
+    const focused = hover(point, 1, 'Blight Curse hover');
+    const observed = margin.down(down, point);
+    expect(c.pressed()).toBe(true);
+    expect(tablet.down(down, point)).toBeUndefined();
+    const gate = pointer.phoneDown(down, point);
+    if (gate === null) throw Error('Mouse landing refused');
+    const hit = pointer.controlAt(point);
+    expect(pointer.landing(gate, null)).toBeUndefined();
+    if (!hit || hit.id !== 'card:1' || !pointer.onHandCard(hit)) throw Error('Mouse missed Blight Curse');
+    const deal = () => handPressKey(c.screen(), c.state()!.run.overlay);
+    pick = { pointer: down.pointerId, id: hit.id, deal: deal(), along: (point.x - hit.drawn.x) / hit.drawn.width };
+    pointer.hold(pick, down);
+    observed?.(pick);
+    const held = draw('mouse down');
+    expect([shapes(focused.page), shapes(held.page), still()]).toEqual([geometry, geometry, before]);
+    margin.up(up, true);
+    const was = pick;
+    pick = null;
+    expect([was.pointer, was.deal, c.pressed()]).toEqual([up.pointerId, deal(), true]);
+    const end = pointer.controlAt(point);
+    if (!end || end.id !== was.id || !pointer.release(was, up, point, end)) throw Error('Mouse release missed its own card');
+    expect(still()).toBe(before);
+    const charges = { ...state.charges };
+    focus.press(c.screen(), end.id);
+    expect(c.act(end.id, was.along)).toBe('input');
+    c.step();
+    expect(c.ui().handMoment).toMatchObject({ name: 'choice', by: 'pick', chosen: 1 });
+    expect([seen(c), saved(), c.replay()!.inputs]).toEqual([[], [], []]);
+    advance(c, () => !hand(c));
+    expect(c.replay()!.inputs.flatMap(i => i.type === 'pick' ? [i.position] : [])).toEqual([1]);
+    expect(state.build.weapons.map(w => [w.item, w.rank])).toEqual([['greatsword', 1], ['blight_curse', 1]]);
+    expect([state.charges, seen(c), saved()]).toEqual([charges, [FIRST_CARD], [FIRST_CARD]]);
+  }
+  return { c, opening, origin, hovered, neutral, inspect, clickSecond };
+}
+
+it('PC150 unnamed Face mouse: FIRST and one New per earned card survive RIDE hover and neutral', async () => {
+  const { c, opening, origin, hovered, neutral, inspect } = await y1788Mouse();
+  for (const shot of [neutral, hovered, origin, opening]) inspect(shot);
+  y1325Gaps(c, neutral.page, hovered.page, 'PC150 Face mouse');
+}, RIDES_LOOP_MS);
+
+it('PC150 unnamed Face mouse: only same-deal release picks Blight Curse and close credits FIRST', async () => {
+  const { clickSecond } = await y1788Mouse();
+  clickSecond();
+}, RIDES_LOOP_MS);

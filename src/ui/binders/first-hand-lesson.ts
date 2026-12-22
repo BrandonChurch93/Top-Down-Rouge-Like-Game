@@ -126,17 +126,17 @@ import { bodyLines, partnerLine } from '../card-lines';
 import { pctOf } from '../chest-extras';
 import { takesPress } from '../compose';
 import { HAND_STANDARD, type RunUi } from '../flow';
-import type { RunUiFacts } from '../run-moments';
+import { LiveLesson, type RunUiFacts } from '../run-moments';
 import { heldLayout, layoutPath } from '../layouts';
 import type { LayoutElement, LayoutFile } from '../layouts';
 import { linesTold } from '../line-break';
 import { LINE_HEIGHT, lineMeasure, needOf, saidBy, widestPiece, wordWidth } from '../own-words';
 import { sizeAt } from '../text-size';
-import { textScales } from '../window-rule';
+import { blockRect, designBox, referenceSize, textScales } from '../window-rule';
 import type { Family } from '../window-rule';
 import { nameOf } from '../words';
 import { handCards, handTools, laysNew } from './hand-parts';
-import { CARD_TOOLS, FIRST, HAND_MOMENTS, factsOf, lessonNow, platesOf, screens as LESSON_SCREENS, show } from './teach_captions';
+import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, factsOf, lessonNow, platesOf, screens as LESSON_SCREENS, show } from './teach_captions';
 import type { GivenFacts, LessonNow, LessonPlate } from './teach_captions';
 
 /**
@@ -408,7 +408,7 @@ function uprightRows(hand: LayoutFile, lesson: LayoutFile): LayoutElement[] | nu
 // filed last foot. Count actual words at full size. The shared line steps,
 // the rule's least gap and the spaces beside pictures are the file's, as
 // in level_up.formOf. No guess from character count while widths are cold.
-function holdsOffers(rows: LayoutElement[], file: LayoutFile, state: State): boolean {
+function holdsOffers(rows: LayoutElement[], file: LayoutFile, state: State, tablet?: { end: number; step: number }): boolean {
   const deal = state.run.overlay;
   if (deal?.kind !== 'hand' || rows.length !== deal.cards.length) return false;
   const parts = rows.flatMap(row => row.children!);
@@ -448,14 +448,16 @@ function holdsOffers(rows: LayoutElement[], file: LayoutFile, state: State): boo
     if (!lines.length || !last) return false;
     const mount = cardTold(state, offer).mount;
     const first = kids.includes(stage) ? stage : foot;
-    const room = footOf(foot.box) - body.box[Y]! - ruleGap - (first.box![Y]! - rule.box[Y]!);
+    // Same-height columns share the smallest bottom pad. Their pictures
+    // are centred in the sample; only two adjacent pictures tell the step.
+    const room = (tablet?.end ?? footOf(foot.box)) - body.box[Y]! - ruleGap - (first.box![Y]! - rule.box[Y]!);
     let used = 0;
     for (const line of lines) used += height({ ...body, text_key: line.key, vars: line.vars }, body.box[W]!, stat.box![H]!);
     if (mount) {
       const width = rule.box[W]! - (stage.icon_h ?? 0) - (stage.gap ?? 0);
       used += height({ ...stage, vars: { stage: nameOf(mount.id) } }, width, footStep) + stageGap;
     }
-    const step = foot.box[X]! - pictures[pictures.length - 1]!.box![X]!;
+    const step = tablet?.step ?? foot.box[X]! - pictures[pictures.length - 1]!.box![X]!;
     const width = rule.box[W]! - step * Object.keys(last.vars).length;
     const text = { ...foot, text_key: last.key, vars: last.vars };
     const wide = wordWidth(text, file);
@@ -465,11 +467,126 @@ function holdsOffers(rows: LayoutElement[], file: LayoutFile, state: State): boo
   });
 }
 
+// H15. A plain first deal, not a frame of the tablet presenters (even
+// their rest has a moment). The two native plates stay fixed. Give the
+// lower one the same clearance above as it has below, out of spare card
+// height only. The hand's wells, badges and tools stay put.
+function tabletFirst(due: LessonNow, hand: LayoutFile, lesson: LayoutFile, state: State, ui: RunUiFacts) {
+  const deal = state.run.overlay, chain = ui.handChain;
+  if (due.moment !== HAND_MOMENTS.first || due.keys.length !== 2 || due.keys[0] !== FIRST_CARD || due.keys[1] !== CARD_TOOLS
+      || deal?.kind !== 'hand' || deal.handNo !== FIRST || deal.op !== 1 || deal.banishAsk !== null
+      || deal.cards.length !== 3 || deal.cards.some(c => c.held || !c.item) || state.xp.handQueue.length
+      || state.run.pause !== null || state.run.end !== null || state.run.frozen || state.run.gateTick < deal.inputFrom
+      || ui.handMode !== 'pick' || ui.controllerLost || ui.handMoment != null || ui.handOpen != null
+      || ui.handLessonBefore || ui.handDetail != null || ui.handFocus != null || ui.lesson?.device !== 'touch'
+      || (chain && (chain.from !== FIRST || chain.to !== FIRST))
+      || hand.screen_id !== HAND_SCREEN || !hand.screen.endsWith(', ' + HAND_STANDARD.moment)
+      || lesson.screen_id !== LESSONS || !lesson.screen.endsWith(', ' + due.moment)
+      || [hand, lesson].some(f => 'lessonLane' in f || f.shape !== 'ipad' || f.text_scale !== textScales()[0])) return null;
+  const live = LiveLesson.geometry(ui.lesson, state, ui), ref = referenceSize('ipad');
+  if (!live?.window.touch || live.textPct !== firstPct() || live.layout.family !== 'ipad'
+      || live.layout.scale !== 1 || live.layout.pxPerUnit !== ref.pxPerPt || live.window.deviceScale !== ref.pxPerPt
+      || live.window.width !== ref.width * ref.pxPerPt || live.window.height !== ref.height * ref.pxPerPt) return null;
+  const safe = blockRect(live.layout, designBox('ipad')), actual = live.layout.safe;
+  if (safe.x !== actual.x || safe.y !== actual.y || safe.width !== actual.width || safe.height !== actual.height) return null;
+
+  const stock = fileOf(HAND_SCREEN, HAND_STANDARD.moment, 'ipad', firstPct());
+  if (!stock || stock.screen !== hand.screen) return null;
+  // lowerHandForLesson sees a working copy after HUD binding. Compare
+  // the actual slots rather than demanding the carried object's identity.
+  const slots = (file: LayoutFile) => [...handCards(file.elements), ...handTools(file.elements)]
+    .map(el => [el.name, el.role, ...boxesOf(el)]);
+  if (stock !== hand && JSON.stringify(slots(stock)) !== JSON.stringify(slots(hand))) return null;
+  const span = spanOf(hand.elements), cards = handCards(hand.elements), room = handRoom(lesson);
+  const [upper, lower] = namedPlates(due, lesson);
+  if (!span || room === null || !upper?.plate.box || !lower?.plate.box || span.begin - footOf(upper.plate.box) < room
+      || cards.length !== deal.cards.length || span.moved.length !== cards.length || !span.moved.every((el, i) => el === cards[i])
+      || handTools(hand.elements).filter(el => el.kind === 'tool').length !== 4) return null;
+  const air = span.floor - footOf(lower.plate.box), bottom = lower.plate.box[Y]! - air;
+  const cut = span.end - bottom;
+  if (!(air > 0 && cut > 0 && Number.isFinite(cut))) return null;
+  for (const [i, plate] of [upper, lower].entries()) {
+    const [line] = plate.lines, frame = plate.plate.box!;
+    if (plate.lines.length !== 1 || !line?.box || line.text_key !== due.keys[i] || !plate.plate.children?.includes(line)
+        || !frame.every(Number.isFinite) || !line.box.every(Number.isFinite) || line.box[X]! < 0 || line.box[Y]! < 0
+        || plate.plate.children.filter(k => !k.hidden && k.part === 'plate.lesson.stud').length !== 2
+        || line.pad !== undefined || line.valign === 'top' || line.valign === 'bottom'
+        || frame[X]! * 2 + frame[W]! !== ref.width || line.box[X]! * 2 + line.box[W]! !== frame[W]!
+        || line.box[Y]! * 2 + line.box[H]! !== frame[H]!) return null;
+    const width = wordWidth(line, lesson), need = needOf(line, lesson);
+    if (!width || width > line.box[W]! || need?.lines !== 1 || need.height > line.box[H]!) return null;
+  }
+
+  const rows = structuredClone(cards);
+  // A relic in the pill-free column can use the lesson's higher divider
+  // if needed, but only if the fully wrapped head still clears it.
+  let spare: { divider: number[]; top: number; lines: LayoutElement[] } | undefined;
+  let step = 0, end = 0;
+  for (const [i, row] of rows.entries()) {
+    const offer = deal.cards[i]!, kids = row.children;
+    if (!row.box || !kids || footOf(row.box) !== span.end || row.box[Y] !== rows[0]!.box![Y]
+        || kids.some(k => !k.box || k.hidden || !k.box.every(Number.isFinite))) return null;
+    const name = kids.find(k => k.name.endsWith(' name'));
+    const body = kids.filter(bodySlot), rule = kids.find(k => k.name.endsWith(' foot rule'));
+    if (!name?.box || !rule?.box || !body.length) return null;
+    const title = nameOf(offer.item!), need = needOf(name, hand, title), wide = widestPiece(name, hand, title);
+    if (!title || !need || need.lines > (name.lines ?? 1) || wide === null || wide > name.box[W]!) return null;
+    // capsOnPlates lowers a wrapped name by its ink (five pixels here).
+    // Open the same extra gap in every sample so layPill still adds or
+    // removes the same spread. Keep a rule's thickness for the badge rim;
+    // take the rest of the rule-to-body air between name and next line.
+    const divider = (k: LayoutElement) => k.name.endsWith(' rule') && !k.name.endsWith(' foot rule');
+    const head = kids.find(divider)?.box, pill = kids.find(k => k.name.endsWith(' kind'))?.box;
+    const rank = kids.find(k => k.name.endsWith(' rank words'))?.box, pips = kids.find(k => k.name.endsWith(' rank'))?.box;
+    if (!head || !rank || !pips) return null;
+    const drop = body[0]!.box![Y]! - footOf(head), rim = head[H]!;
+    if (!(drop > rim && rim > 0)) return null;
+    if (offer.kind === 'relic' && !pill) {
+      // Take that gap above the name instead, preserving the higher divider.
+      name.box[Y] = name.box[Y]! - (drop - rim);
+      const well = kids.find(k => k.name.endsWith(' well'))?.box;
+      const model = handCards(lesson.elements)[i], guide = model?.children?.find(divider)?.box;
+      if (well && guide && model?.box?.[W] === row.box[W] && guide[Y]! < head[Y]!
+          && Math.max(footOf(well), footOf(pips) + (need.height - name.box[H]!) / 2) < guide[Y]!)
+        spare = { divider: head, top: guide[Y]!, lines: body };
+    } else {
+      name.box[Y] = name.box[Y]! + rim;
+      for (const box of [pill, rank, pips]) if (box) box[Y] = box[Y]! + drop;
+    }
+    row.box[H] = row.box[H]! - cut;
+    // Preserve the sample's rule gap. bindCard replaces the body samples
+    // with the measured offer; spare samples may share the final origin.
+    const last = Math.max(footOf(body[0]!.box!), Math.max(...body.map(k => footOf(k.box!))) - cut);
+    for (const sample of body.slice(1)) sample.box![Y] = Math.min(sample.box![Y]!, last - sample.box![H]!);
+    for (const part of kids.filter(k => / foot (rule|\d+)/.test(k.name))) {
+      part.box![Y] = part.box![Y]! - cut;
+      end = Math.max(end, footOf(part.box!));
+    }
+    const pictures = kids.filter(k => / foot \d+ picture \d+$/.test(k.name));
+    if (pictures.length === 2) step = pictures[1]!.box![X]! - pictures[0]!.box![X]!;
+    if ([...boxesOf(row)].some(b => !b.every(Number.isFinite) || b[Y]! < span.begin || footOf(b) > bottom)) return null;
+  }
+  if (!(step > 0 && end < rows[0]!.box![H]!)) return null;
+  if (!holdsOffers(rows, hand, state, { end, step })) {
+    if (!spare) return null;
+    const rise = spare.divider[Y]! - spare.top;
+    spare.divider[Y] = spare.top;
+    for (const line of spare.lines) line.box![Y] = line.box![Y]! - rise;
+    if (!holdsOffers(rows, hand, state, { end, step })) return null;
+  }
+  if (meetsAnew(hand, span, 0, rows)) return null;
+  const elements = hand.elements.map(el => rows[cards.indexOf(el)] ?? el);
+  const plates = handLessonPlates(due, { elements }, lesson);
+  return plates.length === 2 ? { by: 0, rows, plates } : null;
+}
+
 /** PICK H14: only after the shift fails, try the native second hand at rest without a moment.
  * Undo by returning the shift alone. The same trial serves the app, the rows and the plate. */
 function planOn(due: LessonNow, hand: LayoutFile | null, family: Family, textPct: number, state: State, ui: RunUi): HandLessonPlan & { rows?: LayoutElement[] } {
   const lesson = fileOf(LESSONS, due.moment, family, textPct);
   const shift = handLessonPlan(due, hand, lesson, fileOf(LESSONS, due.moment, family, firstPct()));
+  if (family === 'ipad' && textPct === firstPct() && hand && lesson && shift.by === 0 && shift.plates.length === 1)
+    return tabletFirst(due, hand, lesson, state, ui) ?? shift;
   if (shift.plates.length || family !== 'upright_phone' || textPct !== firstPct() || due.moment !== HAND_MOMENTS.second
       || due.keys.length !== 1 || due.keys[0] !== CARD_TOOLS
       || !hand || !lesson || hand.screen_id !== HAND_SCREEN || !hand.screen.endsWith(', ' + HAND_STANDARD.moment)
@@ -528,7 +645,7 @@ function lessonOfCardsDrawn(state: State, ui: RunUi): LessonNow | null {
 
 /**
  * Move the hand as it is bound by what the lesson due on it asks (`handLessonPlan`): the cards of the list and
- * what stands as high as they do (PICK H9), each as one piece, its size kept except for H14's native rows. Called by the hand's binder on
+ * what stands as high as they do (PICK H9), each as one piece, its size kept except for H14's rows and H15's columns. Called by the hand's binder on
  * every frame of a hand, BEFORE a card is bound: `elements` is the list as the file lays it, `file` the hand's
  * file as carried, or the Banish prompt's, whose hand is `elements`. Returns how far the hand was moved (down:
  * more than nothing): nothing where no lesson is due, or where the plan moves nothing.

@@ -34,6 +34,10 @@ import { handPointer } from '../../src/app/hand-pointer';
 import { handPressKey } from '../../src/app/hand-baton';
 import { nameOf, words } from '../../src/ui/words';
 import { handLimit, SEED, windowOf } from '../app/helpers';
+import { frameStallPauseS } from '../../src/data/index';
+import { captureHandFaces } from '../../src/ui/binders/g2/hand-face';
+import { itemAddress } from '../../src/ui/item-art';
+import { pinnedRect } from '../../src/ui/window-rule';
 
 const family = 'upright_phone', pct = 100, lessons = [FIRST_CARD, CARD_TOOLS];
 const seen = (c: Core) => (c.ui().lessonsSeen ?? []).filter(k => lessons.includes(k));
@@ -539,4 +543,229 @@ it('A turn while holding the first grant invalidates its frame and release', asy
   expect(app.owner()).toBeNull();
   expect(app.taps.waits(2)).toBe(false);
   expect([picks(), saved(), seen(c)]).toEqual([[], [], []]);
+});
+
+// The native portrait reports raw point insets, not the counted safe rectangle.
+// Ride through the stock stall and Resume. The pause advances the gate without
+// running the world: never substitute the unpaused fixture's inputFrom or tick.
+async function portrait(mode: 'warm' | 'cold' | 'mixed' | 'hidden' | 'named' | 'near') {
+  const store = new Map<string, string>(), saves = createSaves({ door: memoryDoor(store) });
+  expect(await saves.open()).toMatchObject({ status: 'saved', local: 'new' });
+  expect(saves.account().first_ride).toEqual([]);
+  expect(SEED).toBe(20261202);
+  const ref = windowOf('phoneUpright');
+  expect(ref).toMatchObject({ name: 'phoneUpright', width: 1179, height: 2556, deviceScale: 3,
+    touch: true, insets: { top: 59, right: 0, bottom: 34, left: 0 } });
+  const win = { ...ref, name: mode === 'named' ? ref.name : null,
+    insets: { ...ref.insets, top: mode === 'near' ? 58 : 59 } };
+  const c = createCore({ seed: SEED, window: win, handMoment: true, saves });
+  const focus = new Focus();
+  title(c, focus);
+  const app = surface(c, focus), state = c.state()!;
+  advance(c, () => state.clock.tick === 139);
+  expect([hand(c), state.run.pause]).toEqual([null, null]);
+  c.frame(2 * frameStallPauseS());
+  expect(c.screen().id).toBe('pause');
+  expect(c.ui().selfPause?.tick).toBe(139);
+  expect(c.act('run.pause.resume')).toBe('input');
+  advance(c, () => !state.run.pause);
+  expect(c.ui().selfPause ?? null).toBeNull();
+  // Stop at an earlier overlay rather than stepping through its entrance.
+  advance(c, () => state.clock.tick === 619 || !!hand(c));
+  advance(c, () => !!hand(c));
+  const h = hand(c)!, arrival = state.clock.tick;
+  console.info('PORTRAIT H1', mode, arrival, state.run.gateTick, h.inputFrom);
+  expect(c.window()).toEqual(win);
+  expect([c.store.textSizePct(), c.layout().family, c.layout().pxPerUnit]).toEqual([100, family, 3]);
+  expect(c.screen()).toMatchObject(HAND_STANDARD);
+  expect([state.xp.level, state.xp.handsShown, h.handNo, h.op, c.ui().lesson?.device]).toEqual([2, 1, 1, 1, 'touch']);
+  expect(h.cards.map(card => card.item)).toEqual(['knight_lance', 'blight_curse', 'relic_trolls_heart']);
+  expect(c.ui().handMoment?.name).toBe('entrance');
+  expect(state.run.gateTick).toBeLessThan(h.inputFrom);
+  if (mode !== 'cold') {
+    const entry = app.refresh();
+    expect(entry.fitted).toBe(false);
+    if (mode !== 'hidden' && mode !== 'mixed') {
+      app.draw(entry);
+      expect(app.glass()).toBe(entry);
+    }
+  }
+  advance(c, () => c.ui().handMoment?.name === 'rest' && state.run.gateTick >= h.inputFrom);
+  expect(hand(c)).toBe(h);
+  expect(state.clock.tick).toBe(arrival);
+  expect(firstHandLesson(state, c.ui())?.keys).toEqual(lessons);
+  if (mode === 'mixed') app.move({ x: 180, y: 840 });
+  const first = app.refresh();
+  const saved = () => saves.account().first_ride.filter(k => lessons.includes(k));
+  const picks = () => c.replay()!.inputs.filter(i => i.type === 'pick');
+  const snapshot = () => JSON.stringify([hand(c), state.charges, c.replay()!.inputs, seen(c), saved()]);
+  const persist = async (keys: string[]) => {
+    expect((await saves.retry()).saved).toBe(true);
+    expect([seen(c), saved()]).toEqual([keys, keys]);
+    const reopened = createSaves({ door: memoryDoor(new Map(store)) });
+    expect(await reopened.open()).toMatchObject({ status: 'saved', local: 'loaded' });
+    expect(reopened.account().first_ride.filter(k => lessons.includes(k))).toEqual(keys);
+  };
+  expect([seen(c), saved(), picks()]).toEqual([[], [], []]);
+  return { c, app, first, snapshot, persist, picks, arrival };
+}
+
+// Inspect the actual installed picture, not a second call to a fitter or a
+// proposed layout. Keep the standing gear, captions and owners during a read.
+function portraitInk(c: Core, p: Picture, first: Picture, held = -1) {
+  const lay = c.layout(), k = lay.pxPerUnit, safe = lay.safe;
+  const inside = (a: Rect, b: Rect) => a.x >= b.x && a.y >= b.y && right(a) <= right(b) && foot(a) <= foot(b);
+  const apart = (a: Rect, b: Rect, gap = 2 * k) => right(a) + gap <= b.x || right(b) + gap <= a.x
+    || foot(a) + gap <= b.y || foot(b) + gap <= a.y;
+  const ink = p.page.items.filter(text);
+  const label = (i: typeof ink[number]) => clean((i.told ?? [i.text]).join(' '));
+  const parts = (part: string) => p.page.items.filter(i => i.kind === 'rect' && i.alpha > 0 && i.piece?.part === part);
+  const xp = parts('bar.xp.track'), slots = parts('slot.hud'), plate = parts('plate.lesson');
+  const badges = [...parts('badge.count'), ...parts('badge.count.wide')];
+  const targets = p.page.controls.filter(t => /^(card:|run\.card\.tool_)/.test(t.id));
+  expect([p.fitted, p.frame?.current(p.source, p.page), p.shown]).toEqual([true, true, [FIRST_CARD]]);
+  expect(shape(p)).toEqual(shape(first));
+  expect(targets.map(t => t.id).sort()).toEqual([...ids].sort());
+  expect(metrics(c, p)).toEqual({ owners: [1, 1, 1], tags: held >= 0 && held < 3 ? 4 : 3,
+    slots: 12, hints: 0, margins: [60, 60] });
+  expect([xp.length, plate.length, badges.length, parts('badge.count.wide').length]).toEqual([1, 1, 4, 1]);
+  expect(ink.filter(t => label(t) === clean(words(FIRST_CARD)) && inside(t.rect, plate[0].rect))).toHaveLength(1);
+  const hud = loadedLayout('hud', 'hud_wave', family, pct)!;
+  const pinned = (e: LayoutFile['elements'][number], pin: 'top_left' | 'span_top') => {
+    const [x, y, width, height] = e.box!;
+    return pinnedRect(lay, { x, y, width, height }, pin);
+  };
+  expect(xp[0].rect).toEqual(pinned(hud.elements.find(e => e.part === 'bar.xp.track')!, 'span_top'));
+  const gear = hud.elements.filter(e => e.part === 'slot.hud');
+  expect(gear).toHaveLength(12);
+  for (const e of gear) {
+    const box = pinned(e, 'top_left'), [kind, , number] = e.name.split(' '), build = c.state()!.build;
+    const item = (kind === 'weapon' ? build.weapons : build.relics)[Number(number) - 1];
+    expect(slots.map(s => s.rect)).toContainEqual(box);
+    const art = p.page.items.flatMap(i => i.kind === 'rect' && i.alpha > 0 && i.art && inside(i.rect, box) ? [i.art.address] : []);
+    expect(art).toEqual(item ? [itemAddress(item.item)] : []);
+    expect(parts('pips').filter(i => inside(i.rect, box) && i.kind === 'rect'
+      && i.piece?.state?.includes('filled'))).toHaveLength(item?.rank ?? 0);
+  }
+  const fixed = [...xp, ...slots, ...plate, ...badges];
+  for (const item of fixed) expect(!item.clip && inside(item.rect, safe)).toBe(true);
+  for (const t of targets) {
+    expect(t.enabled && !t.unseen && inside(t.hit, safe) && Math.min(t.hit.width, t.hit.height) >= 48 * k, t.id).toBe(true);
+    expect(t.drawn).toEqual(t.hit);
+    expect(at(p.page, centre(t.hit))).toBe(t);
+    expect(targets.every(u => u === t || apart(t.hit, u.hit)), t.id).toBe(true);
+    expect(apart(t.hit, plate[0].rect, 9 * k), t.id).toBe(true);
+  }
+  for (const t of ink) {
+    expect(!t.clip && !t.ends && !t.fade && (t.fit ?? 1) === 1 && inside(t.rect, safe), label(t)).toBe(true);
+    expect(ink.every(u => t === u || apart(t.rect, u.rect)), label(t)).toBe(true);
+    expect(slots.every(s => apart(t.rect, s.rect)), label(t)).toBe(true);
+  }
+  if (held < 0) return;
+  const standing = first.page.items.filter(text);
+  const same = (a: typeof ink[number], b: typeof ink[number]) => label(a) === label(b)
+    && JSON.stringify(a.rect) === JSON.stringify(b.rect) && a.sizePx === b.sizePx;
+  for (const v of standing) expect(ink.some(i => same(i, v)), label(v)).toBe(true);
+  const added = ink.filter(i => !standing.some(v => same(i, v)));
+  const face = captureHandFaces(c.state()!)[held], mount = face?.mount;
+  const expected = face ? [nameOf(face.card.item!), ...[face.rankWord!, face.element, ...face.body.slice(1), face.partner,
+    ...(mount ? [mount.stageWord, mount.name, mount.benefit] : [])].flatMap(e => e ? [words(e.key, e.vars)] : [])]
+    : [words(ids[held].replace('tool_', 'help_'))];
+  expect(added.map(label).sort(), ids[held]).toEqual(expected.map(clean).sort());
+  const obstacles = [...fixed, ...targets.flatMap(t => t.over.filter(i => i.alpha > 0))];
+  for (const v of added) {
+    expect(v.sizePx).toBeGreaterThanOrEqual(11 * k);
+    expect(targets.every(t => apart(v.rect, t.hit, 9 * k)), label(v)).toBe(true);
+    expect(obstacles.every(i => apart(v.rect, i.rect)), label(v)).toBe(true);
+  }
+}
+
+it('Native portrait 100: a resumed first Ride installs gear and keeps all seven reads on their owners', async () => {
+  const { c, app, first, snapshot, persist, picks, arrival } = await portrait('warm');
+  const safe = { x: 48, y: 180, width: 1083, height: 2274 };
+  expect(c.layout()).toMatchObject({ safe, block: safe, insetsPx: { top: 177, right: 0, bottom: 102, left: 0 } });
+  const before = snapshot(), delay = restData().longPressS;
+  app.draw(first);
+  expect(app.glass()).toBe(first);
+  expect(c.state()!.clock.tick).toBe(arrival);
+  console.info('PORTRAIT SUBMIT', arrival, c.state()!.run.gateTick, first.fitted, first.shown);
+  const count = (part: string) => first.page.items.filter(i => i.kind === 'rect' && i.alpha > 0 && i.piece?.part === part).length;
+  const tags = first.page.items.filter(text).filter(t =>
+    clean((t.told ?? [t.text]).join(' ')) === clean(words('run.card.badge_new')));
+  expect({ fitted: first.fitted, xp: count('bar.xp.track'), slots: count('slot.hud'), tags: tags.length })
+    .toEqual({ fitted: true, xp: 1, slots: 12, tags: 3 });
+  portraitInk(c, first, first);
+  for (const [i, id] of ids.entries()) {
+    const q = point(first, id);
+    for (const cancel of [false, true]) {
+      expect(app.down('touch', q)).toBe('rest:' + id);
+      const owner = app.owner();
+      expect(owner?.allow).toBeTypeOf('function');
+      c.handRested(delay / 2);
+      expect(c.ui().handDetail ?? null).toBeNull();
+      c.handRested(delay);
+      expect(c.ui().handDetail).toEqual(i < 3 ? { card: i } : { tool: control(first, id).name });
+      const read = app.refresh();
+      expect(app.stale()).toBe(false);
+      app.draw(read);
+      expect(app.glass()).toBe(read);
+      expect(app.owner()).toBe(owner);
+      portraitInk(c, read, first, i);
+      expect(app.up('touch', cancel ? null : q, 2, delay)).toBeNull();
+      expect([app.owner(), app.taps.waits(2), c.ui().handDetail ?? null]).toEqual([null, false, null]);
+      // Flush the ordinary input queue before testing whether the hand survived.
+      c.step();
+      expect(c.ui().handMoment?.name).toBe('rest');
+      expect(snapshot()).toBe(before);
+      const back = app.refresh();
+      app.draw(back);
+      expect(back.fitted).toBe(true);
+      expect(shape(back)).toEqual(shape(first));
+      expect(back.page.items.filter(text)).toEqual(first.page.items.filter(text));
+      expect(snapshot()).toBe(before);
+    }
+  }
+  // Only a subsequent short, matching lift is a pick.
+  const gate = c.state()!.run.gateTick, q = point(first);
+  expect(app.down('touch', q)).toBe('rest:card:0');
+  expect(app.up('touch', q)).toBe('card:0');
+  advance(c, () => !hand(c));
+  expect(picks()).toEqual([{ type: 'pick', position: 0, tick: gate }]);
+  expect(c.state()!.build.weapons.map(w => w.item)).toContain('knight_lance');
+  await persist([FIRST_CARD]);
+});
+
+it('Native portrait 100: a named reference or a different raw inset cannot take the new first route', async () => {
+  for (const mode of ['named', 'near'] as const) {
+    const { app, first } = await portrait(mode);
+    expect(first.fitted, mode).toBe(false);
+    app.draw(first);
+    expect(app.refresh().fitted, mode).toBe(false);
+  }
+});
+
+// A prepared or invisible page is not evidence. Do not predict ordinary ink
+// or use a missing mark on an open hand as proof: only close banks lessons.
+// The independent core action here tests settlement, not a pointer grant.
+async function noPortraitCredit(mode: 'cold' | 'mixed' | 'hidden') {
+  const { c, app, first, persist, picks } = await portrait(mode);
+  if (mode !== 'hidden') expect(first.fitted).toBe(false);
+  if (mode !== 'cold') app.draw(first, true);
+  expect(app.glass()).toBeNull();
+  expect(c.act('card:0')).toBe('input');
+  advance(c, () => !hand(c));
+  expect(picks()).toHaveLength(1);
+  await persist([]);
+}
+
+it('Native portrait 100: cold preparation alone earns no lesson at close', async () => {
+  await noPortraitCredit('cold');
+});
+
+it('Native portrait 100: mixed input cannot promote the entrance or bank a hidden lesson', async () => {
+  await noPortraitCredit('mixed');
+});
+
+it('Native portrait 100: an installed entrance and invisible rest earn no lesson at close', async () => {
+  await noPortraitCredit('hidden');
 });

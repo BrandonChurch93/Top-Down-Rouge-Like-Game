@@ -114,7 +114,7 @@ import { revivePatch } from '../ui/revive-patch';
 import { roomUnderBanner } from '../ui/binders/g2/banner-room';
 import { handQuay } from './hand-quay';
 import { handPortico } from './hand-portico';
-import { cancelDeparture } from './hand-porch';
+import { cancelDeparture, releasePorch } from './hand-porch';
 import { handSconce } from './hand-sconce';
 import { underSaveBanner } from '../ui/save-banner';
 import type { RunUiFacts } from '../ui/run-moments';
@@ -621,10 +621,29 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // A live HUD can precede the first hand. A fault, cover or old hand
   // must never stand in for it, even if some control names happen to match.
   const priorScreens = new WeakMap<Composed, string>();
+  // Geometry only, across input changes. Never use this set to own a
+  // mouse landing or a receipt. Only a normal returned draw records hits.
+  const fittedFirstHands = new WeakSet<Composed>();
+  const mouseHands = new WeakMap<Composed, {
+    source: LayoutFile; layout: ReturnType<Core['layout']>; win: ReturnType<Core['window']>;
+  }>();
+  let releasedMouseRest: RunUiFacts['handMoment'] = null;
+  let lookingUpMouseRelease = false;
+  // A fit may run before the window actually turns. Even equal-sized
+  // fits retire the previous landing; hover alone need not stay fixed.
+  function retireMouseFit() {
+    if (composed) mouseHands.delete(composed);
+    if (releasedMouseRest) clearPorch();
+  }
+  function fittedMouseSource() {
+    const fit = !stale && composed && mouseHands.get(composed);
+    return fit && fit.layout === fittedFor && fit.layout === core.layout() && fit.win === core.window()
+      ? fit.source : null;
+  }
   let leavingPage: Composed | null = null;
   let porchOwner: { frame: HandFrame; page: Composed } | null = null;
   function clearPorch(keepDeparture = false) {
-    if (!keepDeparture) { cancelDeparture(core); leavingPage = null; }
+    if (!keepDeparture) { cancelDeparture(core); leavingPage = null; releasedMouseRest = null; }
     if (porchOwner) porch.clear();
     porchOwner = null;
   }
@@ -702,6 +721,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const mouse: { at: { x: number; y: number } | null; held: boolean; out: boolean } = { at: null, held: false, out: false };
   // Like mouse.at, the last place heard belongs to the page; the guard below belongs to one ride.
   let mouseClient: Pick<MouseEvent, 'clientX' | 'clientY'> | null = null;
+  let mousePointer: number | undefined;
   /** The controller's right stick after its dead zone at the last read (null: no controller), and the facing side told last (R101). */
   let padAim: { x: number; y: number } | null = null;
   /** The right stick was out of its rest at the read before: it steps no list until it has been at rest (src/app/inputs/intents.ts, `stickStep`). */
@@ -780,6 +800,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (moved) aimBeforeLoss = undefined;
     }
     mouseClient = { clientX, clientY };
+    mousePointer = e.isPrimary ? e.pointerId : undefined;
     mouse.at = at; mouse.out = false;
   }
   function combatPoint(at: typeof mouse.at): typeof mouse.at {
@@ -1174,7 +1195,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // which lays it after its rest as any change of the window (LR515 (h)).
     const own = layoutWindow(core.window()).family;
     if (own === lay.family || keptFor === lay || core.halted()) return;
-    if (forms.state(own, core.store.textSizePct()) === 'held') { keptFor = lay; margin.reset(); core.setWindow(core.window()); } else void forms.hold(own, core.store.textSizePct());
+    if (forms.state(own, core.store.textSizePct()) === 'held') { keptFor = lay; retireMouseFit(); margin.reset(); core.setWindow(core.window()); } else void forms.hold(own, core.store.textSizePct());
   }
 
   /**
@@ -1185,6 +1206,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    */
   let fittedFor: ReturnType<Core['layout']> | null = null;
   function fit(): void {
+    retireMouseFit();
     handInput.interrupt();
     const win = core.window();
     if (stage) stage.renderer.resize(win.width, win.height);
@@ -1285,8 +1307,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       && core.screen().id === HAND_SCREEN && core.layout().family === 'computer' && core.store.textSizePct() === 150
       && core.ui().lesson?.device === 'controller' && core.bindings().prompts === 'xbox';
   }
-  const handBlocked = (owner: GalleryPad | null = null) => driven || (owner ? !ownsGalleryPad(owner) : padThere)
-      || mouse.held || answer !== null || drag !== null
+  const handBlocked = (owner: GalleryPad | null = null, keepBare = false) => driven || (owner ? !ownsGalleryPad(owner) : padThere)
+      || (mouse.held && !keepBare) || answer !== null || drag !== null
       || slide !== null || tabletThumbs(thumbs) || stick.pointer !== null || dismissPointer !== null
       || dead || !stage || stage.context.lost() || stage.gl.isContextLost() || !root.visible
       || !painter.root.visible || !scene.root.visible || world.entering() || world.returning()
@@ -1306,6 +1328,20 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       || drag !== null || slide !== null || tabletThumbs(thumbs) || dismissPointer !== null });
   const tabletInput = tabletRoute(core, () => ({ page: composed, frame: handFrame, stale, input: tabletCommand() }));
   function ordinaryContact(): boolean { return handInput.ordinaryRequested(); }
+  // waitBackAt and controlAt refresh synchronously after margin.down,
+  // before pick exists. Only the mouse already on this fitted hand may
+  // keep it through that lookup. Never enter it underneath a press.
+  const soleFittedMouse = () => mousePointer !== undefined && margin.noOtherPointer(mousePointer)
+    && !!fittedMouseSource() && (!pick || pick.pointer === mousePointer);
+  // A bare left down also sets the steering latch in Face mode. Keep
+  // this mouse's existing rest without changing that latch or any hit.
+  const keepBare = () => mouse.held && !pick && soleFittedMouse() && core.ui().handMoment?.name === 'rest'
+    && core.store.setting(MOUSE_MODE) === 'face';
+  const mouseClear = () => lastDevice === 'pointer' && !fingerLast && mouse.at !== null
+    && !stale && !handBlocked(null, keepBare()) && !galleryKeys.size && !lifts.sources().size
+    && !rest && !taps.other(Number.NaN) && !ordinaryContact()
+    && (!composed || priorScreens.get(composed) === HAND_SCREEN || LIVE.includes(priorScreens.get(composed) ?? ''))
+    && (margin.noOtherPointer() ? ((!pick && !lookingUpMouseRelease) || !!fittedMouseSource()) : soleFittedMouse());
   const upright = clerestoryRoute(core, () => {
     const input = tabletCommand();
     return { ...input, rest, page: composed, frame: handFrame, key: composedKey, stale,
@@ -1324,7 +1360,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   function refresh(): void {
     if (wholeFor !== null && core.state() !== wholeFor) wholeFor = null;
     layScreen();
-    if (stale) { clearPorch(); handInput.interrupt(); }
+    if (stale) { retireMouseFit(); clearPorch(); handInput.interrupt(); }
     if (stale && risen !== null && !core.halted()) { const rest = risen; risen = null; rest(); }
   }
 
@@ -1627,9 +1663,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // reading or its landing proof cannot be adopted.
     const pc: { plan: ReturnType<typeof porch.propose>; ordinary: LayoutFile } = { plan: null, ordinary: laid };
     const owner = pct === 150 && lastDevice === 'pad' ? galleryPad : null;
+    const byMouse = pct === 150 && lay.family === 'computer' && screen.id === HAND_SCREEN
+      && screen.moment === HAND_STANDARD.moment && lastDevice === 'pointer' && !fingerLast
+      && mouse.at !== null && !core.window().touch && state?.run.overlay?.kind === 'hand'
+      && state.run.overlay.handNo === 1 && state.run.overlay.op === 1;
     if (screen.id === HAND_SCREEN && lay.family === 'computer'
       && ((pct === 100 && lastDevice === 'keys' && pick === null && !rest)
-        || pct === 125 || (pct === 150 && (lastDevice === 'keys' || (owner && ownsGalleryPad(owner))))) && !driven && !plated
+        || pct === 125 || byMouse || (pct === 150 && (lastDevice === 'keys' || (owner && ownsGalleryPad(owner))))) && !driven && !plated
       && !fades && !troubled && !formsOwed && !beneathUndrawn && fittedFor === lay && !owedBefore
       && table === null && answer === null && forms.state(lay.family, pct) === 'held') {
       const mixedContact = () => !!(pick || rest || taps.other(Number.NaN) || !margin.noOtherPointer() || ordinaryContact());
@@ -1637,6 +1677,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         view: core.view(), flashing: core.flashing(),
         contact: rest && { rest, tap: taps.waiting(rest.pointer), previous: composed },
         keyboard: () => ({ lastDevice, mixed: mixedContact() }),
+        mouse: byMouse ? () => ({ lastDevice, fingerLast, clear: mouseClear(),
+          held: pick && { id: pick.id, page: composed } }) : undefined,
         options: pageOptions() }, (reading, ordinary) => {
         pc.ordinary = ordinary;
         const turns = core.turnsLaid(), surface = stage, losses = surface?.context.losses();
@@ -1653,7 +1695,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       });
     }
     const departing = !pc.plan && laid !== pc.ordinary && core.ui().handMoment?.name === 'choice';
-    if (!pc.plan) clearPorch(departing);
+    // act queues the pick. A lookup before the step still sees the
+    // very same rest; it must not discard the accepted departure.
+    const awaitingStep = byMouse && laid !== pc.ordinary && releasedMouseRest?.name === 'rest'
+      && releasedMouseRest === core.ui().handMoment && !pick && margin.noOtherPointer()
+      && fittedMouseSource() === room.file && handFrame?.current(room.file, composed) === true;
+    if (!pc.plan) clearPorch(departing || awaitingStep);
     const composePage = (host: LayoutFile) => compose(host, lay, pageOptions());
     const portrait = !driven && !plated && !fades && screen.id === HAND_SCREEN
       && ((lay.family === 'upright_phone' && (pct === 100 || pct === 125)) || upright.transeptDeal() || upright.largeDeal()) && state !== null
@@ -1691,6 +1738,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const seal = fittedPlan?.seal ?? (!driven && !plated && !fades && screen.id === HAND_SCREEN
         ? core.prepareHand(room.file, laid) : null);
       if (key === composedKey && handInput.reusableOrdinary()
+        && (!byMouse || departing || laid === pc.ordinary || fittedMouseSource() === room.file)
         && (seal ? handFrame?.current(room.file, composed) : handFrame === null)) return;
       // THE KIT IN TWO PARTS (`kitHolds`): the pictures this composing lacks are on their way; the picture before stays.
       if (lackingKey === key) { stale = true; return; }
@@ -1710,7 +1758,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
     }
     handFrame = receipt;
+    if (byMouse && receipt && !departing && laid !== pc.ordinary)
+      mouseHands.set(next, { source: room.file, layout: lay, win: core.window() });
     porchOwner = receipt && laid === pc.plan?.laid ? { frame: receipt, page: next } : null;
+    if (pct === 150 && lay.family === 'computer' && (porchOwner || mouseHands.has(next))
+        && state?.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 1) fittedFirstHands.add(next);
     leavingPage = departing ? next : null;
     composedKey = key;
     composed = next;
@@ -2031,23 +2083,28 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     showStick();
     // Only the live loop can submit. Neither preparing the painter (including
     // handAhead), nor a driven drawing, nor returning from a fault qualifies.
-    if (normal && !driven && (handFrame || handInput.active()) && picture !== null && picture === composed) {
-      const target = stage, frame = handFrame;
-      const losses = target.context.losses();
+    const submit = normal && !driven && (handFrame || handInput.active()) && picture !== null && picture === composed;
+    const watch = normal && !driven && picture !== null && picture === composed
+      && (mouseGlass !== null || fittedFirstHands.has(picture) || (!!pick && glassPicks.has(pick)));
+    const target = stage, frame = handFrame;
+    const losses = submit || watch ? target.context.losses() : -1;
+    const visible = () => {
+      const now = core.screen();
+      return target === stage && !dead && !target.context.lost() && !target.gl.isContextLost()
+        && target.context.losses() === losses && root.visible && painter.root.visible && scene.root.visible
+        && !world.entering() && !world.returning() && !world.renewing() && !world.holding()
+        && !stale && !formsOwed && !beneathUndrawn && fade === null && fittedFor === core.layout()
+        && laidAs === `${now.id}/${now.moment ?? now.id}`
+        && document.visibilityState === 'visible' && canvas.isConnected && !canvas.hidden
+        && canvas.clientWidth > 0 && canvas.clientHeight > 0
+        && (canvas.checkVisibility ? canvas.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
+          : getComputedStyle(canvas).visibility === 'visible' && Number(getComputedStyle(canvas).opacity) > 0);
+    };
+    let rendered = false;
+    if (submit && picture !== null) {
       handInput.present(picture, {
-        visible() {
-          const now = core.screen();
-          return target === stage && !dead && !target.context.lost() && !target.gl.isContextLost()
-            && target.context.losses() === losses && root.visible && painter.root.visible && scene.root.visible
-            && !world.entering() && !world.returning() && !world.renewing() && !world.holding()
-            && !stale && !formsOwed && !beneathUndrawn && fade === null && fittedFor === core.layout()
-            && laidAs === `${now.id}/${now.moment ?? now.id}`
-            && document.visibilityState === 'visible' && canvas.isConnected && !canvas.hidden
-            && canvas.clientWidth > 0 && canvas.clientHeight > 0
-            && (canvas.checkVisibility ? canvas.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
-              : getComputedStyle(canvas).visibility === 'visible' && Number(getComputedStyle(canvas).opacity) > 0);
-        },
-        render() { target.renderer.render(root); return picture; },
+        visible,
+        render() { target.renderer.render(root); rendered = true; return picture; },
       }, surface => {
         if (frame) tabletInput.submit(frame, picture, surface);
         else { surface.render(picture); if (!stale) tabletInput.leave(); }
@@ -2055,8 +2112,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     } else {
       handInput.interrupt();
       stage.renderer.render(root);
+      rendered = true;
       if (normal && !driven && !stale) tabletInput.leave();
     }
+    if (watch && rendered && picture && picture === composed && visible()) rememberMouseGlass(picture);
     // The screen beneath Controller lost is drawn again: this root render is of the screen that stands, laid under its
     // whole name, not fading, with no prompt and no plate. The bar ends here. No claim that the picture was seen.
     const beneath = core.screen();
@@ -2155,6 +2214,35 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** Reroll and Banish change the deal without advancing the hand number. */
   function handKey(): string {
     return handPressKey(core.screen(), core.state()?.run.overlay ?? null);
+  }
+  // A lookup can install a different page before a single pixel changes.
+  // Veto only: never a landing, frame or lesson receipt. A small resize
+  // replaces the hits only after the new hand actually drew.
+  const glassPicks = new WeakSet<object>();
+  let mouseGlass: { hand: object; deal: string; fitted: boolean; width: number; height: number;
+    page: WeakSet<Composed>; hits: Pick<Composed['controls'][number], 'hit' | 'id' | 'enabled' | 'unseen'>[] } | null = null;
+  function rememberMouseGlass(page: Composed) {
+    const hand = core.state()?.run.overlay;
+    const fitted = fittedFirstHands.has(page);
+    if (hand?.kind !== 'hand' || core.screen().id !== HAND_SCREEN || (!fitted && !(pick && glassPicks.has(pick)))) {
+      mouseGlass = null;
+      return;
+    }
+    if (mouseGlass?.hand === hand && mouseGlass.fitted === fitted && mouseGlass.page.has(page)
+      && mouseGlass.width === canvas.width && mouseGlass.height === canvas.height) return;
+    mouseGlass = { hand, deal: handKey(), fitted, width: canvas.width, height: canvas.height,
+      page: new WeakSet([page]),
+      hits: page.controls.map(({ id, enabled, unseen, hit }) => ({ id, enabled, unseen, hit: { ...hit } })).reverse() };
+  }
+  function onMouseGlass(e: PointerEvent, id: string) {
+    const glass = mouseGlass, rect = canvas.getBoundingClientRect();
+    if (!glass || glass.hand !== core.state()?.run.overlay || glass.deal !== handKey()
+        || !(rect.width > 0 && rect.height > 0)) return false;
+    const x = (e.clientX - rect.left) / rect.width * glass.width;
+    const y = (e.clientY - rect.top) / rect.height * glass.height;
+    const top = glass.hits.find(({ hit, unseen }) => !unseen && x >= hit.x && y >= hit.y
+      && x < hit.x + hit.width && y < hit.y + hit.height);
+    return top?.id === id && top.enabled;
   }
   /**
    * The card a Confirm or a number key lands on, where it is a card of a hand that takes a press (`onHandCard`,
@@ -2906,8 +2994,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // (`Core.handFocus`: a card of a hand that takes a press, and nothing else). A tool under the mouse acts at
     // the press as it did (l.75: "They work as they do today"), and so does a card before the hand takes presses,
     // which the rules refuse (l.110).
+    const checkGlass = byMouse && e.button === MOUSE_LEFT && hit?.id.startsWith('card:')
+      && core.screen().id === HAND_SCREEN && (!!fittedMouseSource() || (mouseGlass?.fitted
+        && mouseGlass.hand === core.state()?.run.overlay && mouseGlass.deal === handKey()));
+    if (checkGlass && hit && !onMouseGlass(e, hit.id)) { e.preventDefault(); return; }
     if (byMouse && hit !== null && e.button === MOUSE_LEFT && onHandCard(hit)) {
       pick = { pointer: e.pointerId, id: hit.id, deal: handKey(), along };
+      if (checkGlass) glassPicks.add(pick);
       handInput.hold(pick, e);
       observed?.(pick);
       e.preventDefault();
@@ -3108,8 +3201,21 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       const was = pick;
       pick = null;
       if (e.type === 'pointerup' && e.button === MOUSE_LEFT && core.pressed() && was.deal === handKey()) {
-        const at = toCanvas(e), hit = controlAt(at);
-        if (hit !== null && hit.id === was.id && handInput.release(was, e, at, hit)) { focus.press(core.screen(), hit.id); pressedOn(hit.id); core.act(hit.id, was.along); }
+        // margin.up and pick retirement precede this synchronous refresh.
+        // A stock or retired landing must not switch into the fit on up.
+        const at = toCanvas(e);
+        let hit: ReturnType<typeof controlAt>;
+        lookingUpMouseRelease = true;
+        try { hit = controlAt(at); } finally { lookingUpMouseRelease = false; }
+        if (hit !== null && hit.id === was.id && handInput.release(was, e, at, hit)
+            && (!glassPicks.has(was) || onMouseGlass(e, was.id))) {
+          const source = fittedMouseSource();
+          if (source && laidNow && handFrame?.current(source, composed) && mouseClear()) {
+            releasePorch(core, source, laidNow.laid, hit.id, mouseClear);
+            releasedMouseRest = core.ui().handMoment;
+          }
+          focus.press(core.screen(), hit.id); pressedOn(hit.id); core.act(hit.id, was.along);
+        }
         if (hit === null) retired?.(was, at);
       }
       return;
@@ -3443,7 +3549,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     },
     setWindow(ask) { turnSeen(); followsPage = false; margin.reset(); core.setWindow(askedWindow(ask)); fit(); },
     setTextSize(pct) {
-      if (pct !== core.store.textSizePct()) margin.reset();
+      if (pct !== core.store.textSizePct()) { retireMouseFit(); margin.reset(); }
       core.setTextSize(pct);
     },
     graphicsQualities: () => choicesOf('graphics_quality'),

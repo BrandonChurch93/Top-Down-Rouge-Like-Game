@@ -45,6 +45,7 @@ const key = (text_key: string): E => ({ name: text_key, text_key });
 const word = (l: Line): E => ({ ...key(l.key), vars: { ...l.vars } });
 const named = (name_id: string): E => ({ name: name_id + ' name', name_id });
 const half = (v: number) => Math.ceil(v * 2) / 2;
+const readLine = half(floors.text_pt * pitch);
 const middle = safe.x + safe.width / 2;
 type Face = ReturnType<typeof captureHandFaces>[number];
 type Fit = { laid: LayoutFile; reason?: string; defer: boolean;
@@ -94,12 +95,11 @@ function inspection(file: LayoutFile, rows: E[][], top: number, height: number):
     const spans = row.map(e => width(e, style, size));
     let x = (safe.width - spans.reduce((s, v) => s + v, 0) - (spans.length - 1) * inset) / 2;
     requireFit(row.length && x >= inset, 'read width ' + row[0]?.name);
-    const h = half(size * pitch);
     for (const [j, e] of row.entries()) {
-      children.push(label(file, e, style, size, [x, y, spans[j], h]));
+      children.push(label(file, e, style, size, [x, y, spans[j], readLine]));
       x += spans[j] + inset;
     }
-    y += h + p.tag_gap_pt;
+    y += readLine + p.tag_gap_pt;
   }
   const air = (height - y + p.tag_gap_pt) / 2;
   requireFit(air >= inset, 'read height');
@@ -128,7 +128,8 @@ function build(original: LayoutFile, draw: TransitDraw): LayoutFile {
     && state.run.gateTick >= h.inputFrom && m?.name === 'rest' && !m.before && m.chosen == null && !m.parts.swap
     && m.parts.tools === 1 && m.parts.cards.length === h.cards.length
     && m.parts.cards.every(a => a.light === 1 && a.rise === 1 && !a.fall && a.pulse == null), 'not settled');
-  requireFit(uprightCarrier(c.window(), lay) === 'zero' && pct === 100 && within(lay.block, lay.safe)
+  const win = c.window(), carrier = uprightCarrier(win, lay);
+  requireFit(win.name === null && (carrier === 'zero' || carrier === 'reference') && pct === 100 && within(lay.block, lay.safe)
     && file.shape === family && file.text_scale === textScales()[0] && pctOf(file.text_scale) === pct
     && file === loadedLayout(screen.id, screen.moment, family, pct) && file === room.sibling(screen.moment)
     && same(original, bound(screen.id, file, state, ui, true, room.sibling, view, flashing)), 'wrong carrier');
@@ -211,18 +212,25 @@ function build(original: LayoutFile, draw: TransitDraw): LayoutFile {
   const capHeight = capsOf(letter * k, style.weight);
   requireFit(capHeight && lessonWord.style === 'small_bold', 'lesson cap metric');
   const air = lessonWord.box![1] + (lessonWord.box![3] - capHeight / k) / 2;
-  const between = q.hint_to_tag_pt;
+  // On the inset phone the balanced lower gap cannot hold the longest
+  // read. Reserve it above the fingers, inside the centred group, even
+  // at rest so opening and closing a read never moves an owner.
+  const above = carrier === 'reference', details = faces.map(detail);
+  const told = toolTold(state, h);
+  const captions = order.map(id => {
+    const reason = REASON[told[id]](id);
+    return [[key('run.card.help_' + id)], ...(reason ? [[key(reason)]] : [])];
+  });
+  const lines = Math.max(...details.concat(captions).map(rows => rows.length));
+  const high = 2 * inset + lines * readLine + (lines - 1) * p.tag_gap_pt;
+  const between = above ? high + 2 * guard : q.hint_to_tag_pt;
   const gap = Math.round(counts - foot(pill) - total - between - plate.box![3] + air) / 2;
   const top = counts - gap - total, bottom = top + total;
   plate.box![1] = top - between - plate.box![3];
   requireFit(plate.box![1] - foot(pill) >= clear && top - foot(plate) >= guard, 'lesson gutters');
-  const y = bottom + guard, height = counts - guard - y;
-  const reads = faces.map(o => inspection(file, detail(o), y, height));
-  const told = toolTold(state, h);
-  const help = order.map(id => {
-    const reason = REASON[told[id]](id);
-    return inspection(file, [[key('run.card.help_' + id)], ...(reason ? [[key(reason)]] : [])], y, height);
-  });
+  const y = (above ? foot(plate) : bottom) + guard, height = above ? high : counts - guard - y;
+  const reads = details.map(rows => inspection(file, rows, y, height));
+  const help = captions.map(rows => inspection(file, rows, y, height));
   const read = ui.handDetail;
   const sheet = !read ? null : 'card' in read ? reads[read.card] : help[tools.findIndex(t => t.name === read.tool)];
   requireFit(!read || sheet, 'detail owner');
@@ -398,8 +406,11 @@ function preflight(file: LayoutFile, draw: TransitDraw) {
     && Math.abs(upper - gap) <= rule.within_pt * k, 'ink balance ' + upper / k + '/' + gap / k);
   if (sheet) {
     const read = bounds(sheet);
-    requireFit(within(read, layout.safe) && read.y >= end(railBounds) + guard * k
-      && end(read) + guard * k <= Math.min(...counts.map(v => v.rect.y)), 'read clearance');
+    const above = uprightCarrier(c.window(), layout) === 'reference';
+    const ceiling = above ? end(lessonBounds) : end(railBounds);
+    const floor = above ? Math.min(...targets.map(t => t.hit.y)) : Math.min(...counts.map(v => v.rect.y));
+    requireFit(within(read, layout.safe) && read.y >= ceiling + guard * k
+      && end(read) + guard * k <= floor, 'read clearance');
   }
   const clearPair = (a: Rect, b: Rect) => right(a) + clear*k <= b.x || right(b) + clear*k <= a.x
     || end(a) + clear*k <= b.y || end(b) + clear*k <= a.y;

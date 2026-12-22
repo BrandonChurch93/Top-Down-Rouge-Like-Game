@@ -419,3 +419,193 @@ describe('upright 100: the tools lesson belongs only to the submitted second han
     }, RIDES_LOOP_MS);
   }
 });
+
+// Ordinary carried touch hand. The core seals the composed page and receives
+// the surface's synchronous return. Neither preparing nor closing is a draw.
+describe('iPad 100: both lessons on the first offered hand', () => {
+  for (const mode of ['visible', 'prepared only', 'other picture', 'covered during draw', 'stale'] as const) {
+    it(mode + ': only the exact visible return earns both at close', async () => {
+      await widths();
+      const core = makeCore('ipad');
+      core.setTextSize(100);
+      core.act(RIDE);
+      const hand = toHand(core, FIRST - 1);
+      expect([core.layout().family, core.window().touch, core.ui().lesson?.device,
+        core.store.textSizePct(), core.ui().handMoment ?? null, hand.handNo, hand.op,
+        hand.cards.length, hand.cards.some(c => c.held)]).toEqual(['ipad', true, 'touch', 100, null, FIRST, 1, 3, false]);
+      const pair = [FIRST_CARD, CARD_TOOLS];
+      const earned = () => (core.ui().lessonsSeen ?? []).filter(key => pair.includes(key));
+      expect(earned()).toEqual([]);
+      const { page, frame } = handPicture(core);
+      expect(frame).not.toBeNull();
+      const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
+      for (const [index, key] of pair.entries()) {
+        const labels = page.items.flatMap(i => i.kind === 'text' && i.alpha > 0
+          && clean(i.text) === words(key) ? [i] : []);
+        expect(labels, key).toHaveLength(1);
+        const label = labels[0]!;
+        expect(label.color.alpha > 0 && label.sizePx > 0 && !label.ends && !label.fade).toBe(true);
+        expect(clean((label.told ?? [label.text]).join(' '))).toBe(words(key));
+        const ranges = page.depths?.filter(d => d.name === 'carried hand lesson/' + index + '/' + key) ?? [];
+        expect(ranges).toHaveLength(1);
+        const { from, to } = ranges[0]!;
+        expect(page.items.slice(from, to).filter(i => i.kind === 'text')).toEqual([label]);
+        expect(page.items.slice(to).some(i => i.alpha > 0 && laps(i.rect, label.rect))).toBe(false);
+      }
+      expect(core.handSubmittedPair()).toBe(false);
+      if (mode === 'stale') {
+        core.setTextSize(125);
+        expect(core.store.textSizePct()).toBe(125);
+        core.setTextSize(100);
+        expect(core.store.textSizePct()).toBe(100);
+      }
+      if (mode !== 'prepared only') {
+        const other = mode === 'other picture' ? composed(core) : null;
+        if (other) expect(other).not.toBe(page);
+        let visible = true, draws = 0;
+        frame!.submit(page, {
+          visible: () => visible,
+          render(picture) {
+            expect(picture).toBe(page);
+            draws++;
+            if (mode === 'covered during draw') visible = false;
+            return other ?? picture;
+          },
+        });
+        expect(draws).toBe(1);
+      }
+      expect(handOf(core)).toBe(hand);
+      expect(core.handSubmittedPair()).toBe(mode === 'visible');
+      expect(earned()).toEqual([]);
+      close(core, true);
+      expect(earned()).toEqual(mode === 'visible' ? pair : []);
+      if (mode === 'visible') {
+        expect(oweHand(core)).toBe(true);
+        expect(toHand(core, FIRST).handNo).toBe(FIRST + 1);
+        expect(core.handSubmittedPair()).toBe(false);
+        expect([stands(core, FIRST_CARD), stands(core, CARD_TOOLS)]).toEqual([false, false]);
+        expect(earned()).toEqual(pair);
+      }
+    }, RIDES_LOOP_MS);
+  }
+});
+
+// The stock carried path, not the animated page. Inspect the sealed picture
+// itself before asking the surface to return it; no keys go into submission.
+describe('iPad 100: first-hand submission boundaries', () => {
+  const pair = [FIRST_CARD, CARD_TOOLS];
+  const earned = (core: Core) => (core.ui().lessonsSeen ?? []).filter(k => pair.includes(k));
+  function first() {
+    const core = makeCore('ipad');
+    core.setTextSize(100);
+    core.act(RIDE);
+    until(core, () => handOf(core) !== null, 'first offer');
+    expect([handOf(core)!.handNo, core.ui().lesson?.device, core.ui().handMoment ?? null,
+      core.store.textSizePct(), core.layout().family]).toEqual([FIRST, 'touch', null, 100, 'ipad']);
+    expect(earned(core)).toEqual([]);
+    return core;
+  }
+  function picture(core: Core, expected: string[]) {
+    const { page, frame } = handPicture(core);
+    expect(frame).not.toBeNull();
+    const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
+    for (const key of pair) {
+      const labels = page.items.flatMap(i => i.kind === 'text' && i.alpha > 0
+        && clean(i.text) === words(key) ? [i] : []);
+      expect(labels, key).toHaveLength(expected.includes(key) ? 1 : 0);
+      for (const t of labels) {
+        expect(t.color.alpha > 0 && t.sizePx > 0 && !t.ends && !t.fade).toBe(true);
+        expect(clean((t.told ?? [t.text]).join(' '))).toBe(words(key));
+        expect(page.items.slice(page.items.indexOf(t) + 1).some(i => i.alpha > 0 && laps(i.rect, t.rect))).toBe(false);
+      }
+    }
+    expect(laidOn(core)).toEqual(expected);
+    return { page, frame: frame! };
+  }
+  function show({ page, frame }: ReturnType<typeof picture>) {
+    let draws = 0;
+    frame.submit(page, { visible: () => true, render(p) {
+      expect(p).toBe(page);
+      draws++;
+      return p;
+    } });
+    expect(draws).toBe(1);
+  }
+  function finish(core: Core, expected: string[]) {
+    expect(earned(core)).toEqual([]);
+    expect(core.handSubmittedPair()).toBe(expected.length === 2);
+    close(core, true);
+    expect(earned(core)).toEqual(expected);
+  }
+
+  it('before the gate only the visible first advice earns; preparing both at the gate earns nothing more', async () => {
+    await widths();
+    const core = first(), hand = handOf(core)!;
+    expect(core.state()!.run.gateTick).toBeLessThan(hand.inputFrom);
+    show(picture(core, [FIRST_CARD]));
+    expect(earned(core)).toEqual([]);
+    expect(toHand(core, FIRST - 1)).toBe(hand);
+    picture(core, pair);
+    finish(core, [FIRST_CARD]);
+  }, RIDES_LOOP_MS);
+
+  for (const back of [false, true]) {
+    it(back ? 'touch again: a fresh visible pair earns both' : 'keys: visible first advice alone earns', async () => {
+      await widths();
+      const core = first(), hand = toHand(core, FIRST - 1);
+      const touch = picture(core, pair);
+      core.setRideDevice('keys');
+      expect(core.ui().lesson?.device).toBe('keys');
+      show(picture(core, [FIRST_CARD]));
+      expect(core.handSubmittedPair()).toBe(false);
+      expect(earned(core)).toEqual([]);
+      if (back) {
+        core.handFocus(touch.page.controls.find(c => c.id === PICK)!);
+        expect(core.ui().handFocus).toEqual({ card: 0 });
+        expect(laidOn(core)).toEqual([FIRST_CARD]);
+        core.handFocus(null);
+        core.setRideDevice('touch');
+        expect(core.ui().lesson?.device).toBe('touch');
+        show(picture(core, pair));
+      }
+      expect(handOf(core)).toBe(hand);
+      finish(core, back ? pair : [FIRST_CARD]);
+    }, RIDES_LOOP_MS);
+  }
+
+  // Defensive surface probes, not claims about what the live renderer returns.
+  for (const mode of ['hidden before draw', 'null return', 'wrong request'] as const) {
+    it(mode + ': no first-hand credit', async () => {
+      await widths();
+      const core = first(), hand = toHand(core, FIRST - 1);
+      const { page, frame } = picture(core, pair);
+      const request = mode === 'wrong request' ? picture(core, pair).page : page;
+      if (mode === 'wrong request') expect(request).not.toBe(page);
+      let draws = 0, visible = mode !== 'hidden before draw';
+      frame.submit(request, {
+        visible: () => visible,
+        render(p) {
+          expect(p).toBe(request);
+          draws++;
+          visible = true;
+          return mode === 'null return' ? null : page;
+        },
+      });
+      expect(draws).toBe(1);
+      expect(handOf(core)).toBe(hand);
+      finish(core, []);
+    }, RIDES_LOOP_MS);
+  }
+
+  it('the unsubmitted first offer returned on the next hand cannot earn either lesson', async () => {
+    await widths();
+    const core = first();
+    toHand(core, FIRST - 1);
+    const old = picture(core, pair);
+    finish(core, []);
+    expect(oweHand(core)).toBe(true);
+    expect(toHand(core, FIRST).handNo).toBe(FIRST + 1);
+    show(old);
+    finish(core, []);
+  }, RIDES_LOOP_MS);
+});

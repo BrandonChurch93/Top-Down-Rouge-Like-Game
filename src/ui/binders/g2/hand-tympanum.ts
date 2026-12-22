@@ -76,6 +76,13 @@ export function handTympanum(f: Frame): LayoutFile | null {
   return file && finish(f, file);
 }
 
+// Portico owns the physical mouse and checks a held page's targets.
+// Do not pass a pointer through the keyboard/controller landing rail.
+export function mouseTympanum(f: Frame): LayoutFile | null {
+  const file = handBalcony(f, true);
+  return file && finish(f, file);
+}
+
 /** Finish an already validated Balcony rebind, including a held landing. */
 export function tympanumRail() {
   return balconyRail(finish);
