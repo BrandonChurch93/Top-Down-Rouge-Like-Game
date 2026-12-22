@@ -13,7 +13,8 @@
 // Where the words stand on the lines the file gave them nothing moves.
 // The names are the carried files' own; the numbers here are the layout tool's own.
 import type { LayoutElement, LayoutFile } from '../../layouts';
-import { needOf } from '../../own-words';
+import { needOf, widestPiece } from '../../own-words';
+import { BANNER_PART } from '../../save-banner';
 import { designBox } from '../../window-rule';
 
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
@@ -38,6 +39,46 @@ function reach(el: LayoutElement, y = 0): [number, number] {
 }
 const move = (el: LayoutElement, by: number): void => { el.box = el.box!.map((n, i) => (i === Y ? n + by : n)); };
 
+// LR365: the save warning stands OUTSIDE Leave. In the two-column form the panel can already
+// stand on the design box's foot. If another line would force its crest into the warning, take
+// room at the sides instead. Keep both buttons and the gutter fixed; extend the descriptions
+// outwards equally, taking the frame with them. The head keeps its absolute position.
+function widenLeave(prompt: LayoutElement, things: LayoutElement[], word: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, growth: number, banner: LayoutElement): boolean {
+  const panel = prompt.box!;
+  const design = designBox(file.shape);
+  const rise = footOf(panel) + growth - (design.y + design.height);
+  if (rise <= HAIR || reach(prompt)[0] - rise >= footOf(banner.box!) - HAIR) return false;
+  const left = things.find((el) => el.text_key === 'run.pause.leave_save_desc' && el.hidden !== true);
+  const a = left?.box;
+  const b = word.box!;
+  if (!a || a[Y] !== b[Y] || a[W] !== b[W] || right(a) > b[X]!) return false;
+  const room = Math.min(panel[X]! - design.x, design.x + design.width - right(panel));
+  const piece = widestPiece(word, file);
+  if (room <= HAIR || piece === null) return false;
+  // Find the least extension on the composer's half-unit grid that pays for the whole line.
+  const fits = (extra: number): boolean => {
+    const width = b[W]! + extra;
+    const need = needOf({ ...word, box: [b[X]!, b[Y]!, width, b[H]!] }, file);
+    return piece <= width && need !== null && need.height <= b[H]! + HAIR;
+  };
+  let lo = 0;
+  let hi = Math.floor(room * HALF);
+  if (!fits(hi / HALF)) return false;
+  while (hi - lo > 1) {
+    const mid = Math.floor((hi + lo) / HALF);
+    if (fits(mid / HALF)) hi = mid;
+    else lo = mid;
+  }
+  const by = hi / HALF;
+  panel[X]! -= by;
+  panel[W]! += by * HALF;
+  for (const child of prompt.children ?? []) if (child.box) child.box[X]! += by;
+  a[X]! -= by;
+  a[W]! += by;
+  b[W]! += by;
+  return true;
+}
+
 /**
  * THE LINES OF A PROMPT'S WORDS: in a file that holds a dim, the prompt is the first thing over its LAST dim that
  * holds a seal, and its things are all the file lays over that dim inside the prompt's box. Every word of them
@@ -61,6 +102,10 @@ export function layPromptLines(elements: LayoutElement[], file: Pick<LayoutFile,
     const need = needOf(word, file);
     if (need === null || need.height <= word.box![H]! + HAIR) continue;
     const [by, foot] = [need.height - word.box![H]!, footOf(word.box!)];
+    if (word.text_key === 'run.pause.leave_end_desc') {
+      const banner = over.find((el) => el.part === BANNER_PART && el.box && el.hidden !== true);
+      if (banner && widenLeave(prompt, things, word, file, by, banner)) continue;
+    }
     for (const el of things) if (el !== prompt && el !== word && el.box![Y]! >= foot - HAIR) move(el, by);
     for (const kid of prompt.children ?? []) if (kid.box !== undefined && prompt.box![Y]! + kid.box[Y]! >= foot - HAIR) move(kid, by);
     word.box = word.box!.map((n, i) => (i === H ? n + by : n));

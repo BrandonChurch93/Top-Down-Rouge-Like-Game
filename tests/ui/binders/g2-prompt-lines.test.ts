@@ -4,7 +4,8 @@
 // the Pause, bound with a figure as long as the most a wallet keeps and with a figure of one digit:
 //  (1) with the long figure a prompt grows in some files, and where it grew: its panel is higher by what its words
 //      grew, what stood under the words stands as far under them as the file laid it, the panel's foot as far under
-//      its lowest thing, nothing is moved sideways, and all of it stands in the design box of its family;
+//      its lowest thing, nothing is moved sideways, and all of it stands in the design box of its family.
+//      If growth would force Leave through a warning, only its frame and two descriptions extend outwards;
 //  (2) with the short figure no prompt grows: every thing is as high and as wide as the file laid it.
 // No word and no number of the game is typed: the figures are the test's own digits, the boxes the files'.
 import '../fit/limit-files';
@@ -15,7 +16,8 @@ import * as abandon from '../../../src/ui/binders/abandon_confirm';
 import * as pause from '../../../src/ui/binders/pause';
 import type { RunUi } from '../../../src/ui/flow';
 import type { LayoutElement } from '../../../src/ui/layouts';
-import { widths } from '../../../src/ui/own-words';
+import { needOf, widestPiece, widths } from '../../../src/ui/own-words';
+import { BANNER_PART } from '../../../src/ui/save-banner';
 import { designBox } from '../../../src/ui/window-rule';
 import { makeCore } from '../../app/helpers';
 import { G2_READS_FILES_MS, boundOf, carried } from './g2-kit';
@@ -62,6 +64,8 @@ function paused() {
 let ride: ReturnType<typeof paused> | null = null;
 interface Prompt { screen: string; lay: (of: Carried, gold: number) => LayoutElement[] }
 const OVER_PAUSE = pause.screens.slice(ONE);
+const SAVE = 'run.pause.leave_save_desc';
+const END = 'run.pause.leave_end_desc';
 const PROMPTS: Prompt[] = [
   {
     screen: abandon.screens[NONE],
@@ -88,6 +92,33 @@ describe('a prompt that grows by a line of its words (O2284)', () => {
     expect(OVER_PAUSE.length).toBeGreaterThan(NONE);
   });
 
+  it('every Pause prompt holds the full-size amount and clears the banner in its own room', () => {
+    const faults: string[] = [];
+    for (const prompt of PROMPTS.slice(ONE)) for (const of of carried(prompt.screen)) {
+      const banner = of.file.elements.find((el) => el.part === BANNER_PART);
+      const design = designBox(of.file.shape);
+      const base = promptOf(prompt.lay(of, SHORT))!;
+      for (const gold of [SHORT, 999999, 1000000, LONG]) {
+        const at = `${of.name} with ${gold}`;
+        const elements = prompt.lay(of, gold);
+        const { prompt: panel, things } = promptOf(elements)!;
+        expect(elements.find((el) => el.part === BANNER_PART)?.box, at).toEqual(banner?.box);
+        const [top, low] = reach(panel);
+        if (top < (banner ? foot(banner.box!) : design.y) - HAIR || low > design.y + design.height + HAIR) faults.push(at);
+        expect(inside(panel.box!, [design.x, design.y, design.width, design.height]), at).toBe(true);
+        expect(things.map((el) => el.name), at).toEqual(base.things.map((el) => el.name));
+        for (const el of things.filter((e) => [SAVE, END, 'run.pause.restart_desc'].includes(e.text_key ?? ''))) {
+          expect(el.hidden, at).not.toBe(true);
+          expect(needOf(el, of.file)!.height, at).toBeLessThanOrEqual(el.box![H]! + HAIR);
+          expect(widestPiece(el, of.file)!, at).toBeLessThanOrEqual(el.box![W]! + HAIR);
+        }
+        // Negative control: a six-digit figure in the same room does not even move the panel.
+        if (gold === 999999) expect(things.map((el) => el.box), at).toEqual(base.things.map((el) => el.box));
+      }
+    }
+    expect(faults).toEqual([]);
+  });
+
   it.each(PROMPTS.map((prompt) => [prompt.screen, prompt] as const))('%s: with the longest figure the prompt grows whole and stays in the design box; with a short one nothing grows', (_screen, prompt) => {
     let [files, grew] = [NONE, NONE];
     let passed = NONE;
@@ -102,9 +133,36 @@ describe('a prompt that grows by a line of its words (O2284)', () => {
         const at = `${prompt.screen}/${of.name} with ${gold}`;
         expect(now.things.map((el) => el.name), at).toEqual(names);
         const by = now.prompt.box![H]! - was.prompt.box![H]!;
-        // Nothing is moved sideways or made wider; nothing is lower than it was laid.
+        // The original width, measured with the actual words, must prove the collision independently.
+        const banner = of.file.elements.find((el) => el.part === BANNER_PART);
+        const end = now.things.find((el) => el.text_key === END);
+        const oldEnd = was.things.find((el) => el.text_key === END);
+        const design = designBox(of.file.shape);
+        const expected = was.things.map((el) => [...el.box!]);
+        if (banner && end && oldEnd && prompt.screen === OVER_PAUSE[NONE]) {
+          const old = oldEnd.box!;
+          const growth = needOf({ ...end, box: old }, of.file)!.height - old[H]!;
+          const rise = foot(was.prompt.box!) + growth - design.y - design.height;
+          if (growth > HAIR && reach(was.prompt)[NONE] - rise < foot(banner.box!) - HAIR) {
+            const extra = end.box![W]! - old[W]!;
+            expect(extra, at).toBeGreaterThan(NONE);
+            const narrower = [...end.box!];
+            narrower[W]! -= 0.5;
+            expect(needOf({ ...end, box: narrower }, of.file)!.height, at).toBeGreaterThan(old[H]!);
+            for (const [i, el] of was.things.entries()) {
+              const box = expected[i]!;
+              if (el === was.prompt || el.text_key === SAVE) { box[X]! -= extra; box[W]! += extra; }
+              if (el === was.prompt || el.text_key === END) box[W]! += extra;
+            }
+            expect(now.things.map((el) => el.box), at).toEqual(expected);
+            expect(now.prompt.children!.map((el) => el.box![X]! + now.prompt.box![X]!), at)
+              .toEqual(was.prompt.children!.map((el) => el.box![X]! + was.prompt.box![X]!));
+            console.info(at, 'column extension', extra, 'old lap', foot(banner.box!) - reach(was.prompt)[NONE] + rise);
+          }
+        }
+        // Exact x and width at every size; nothing is shorter than it was laid.
         now.things.forEach((el, i) => {
-          expect([el.box![X], el.box![W]], `${at}: ${el.name}`).toEqual([was.things[i]!.box![X], was.things[i]!.box![W]]);
+          expect([el.box![X], el.box![W]], `${at}: ${el.name}`).toEqual([expected[i]![X], expected[i]![W]]);
           expect(el.box![H]!, `${at}: ${el.name}`).toBeGreaterThanOrEqual(was.things[i]!.box![H]! - HAIR);
         });
         if (gold === SHORT) {
@@ -130,7 +188,6 @@ describe('a prompt that grows by a line of its words (O2284)', () => {
         });
         expect(foot(now.prompt.box!) - Math.max(...rows.map((el) => foot(el.box!))), at).toBeCloseTo(foot(was.prompt.box!) - Math.max(...rowsWas.map((el) => foot(el.box!))));
         // All of it stands in the design box of its family.
-        const design = designBox(of.file.shape);
         const [top, low] = now.things.map((el) => reach(el)).reduce((ends, [a, b]) => [Math.min(ends[NONE], a), Math.max(ends[ONE], b)], [Infinity, -Infinity]);
         expect(top, `${at}: its top in the design box`).toBeGreaterThanOrEqual(design.y - HAIR);
         expect(low, `${at}: its foot in the design box`).toBeLessThanOrEqual(design.y + design.height + HAIR);
