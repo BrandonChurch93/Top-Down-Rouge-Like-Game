@@ -4,7 +4,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
-- Dec 22, 2026, status 551. Astra. Phase 2, Play review 1 open. In the private PC build, one spent Reroll and the same three choices survived closing the page and using Resume under a controlled clock. A separate normal-clock run paused twice before Level 2. The duplicate New and missing equipment row are under test. Nothing promoted.
+- Dec 22, 2026, status 551. Astra. Phase 2, Play review 1 open. A paid Reroll survived closing and reopening under a controlled clock. Normal-time run paused twice before Level 2. Two mouse gear regressions now pass in isolation. W2157 joint checks started privately; whole-suite result still open. Nothing promoted.
 
 - Dec 22, 2026, status 550. Astra. Phase 2, Play review 1 open. Tablet Level Up help now clears the cards at Text 125. Cancel in Store and Upgrades restores the tile, row or Buy button that opened the prompt. Joined and checked on trial/level-up-2080 only. No change to main or the public game. Found wrong Loadout pictures; a temporary correction is under test.
 
@@ -2498,6 +2498,8 @@ none
 
 ## Decisions made by the Builder
 
+- Dec 22, 2026, status 551, later. Combine the independent Loadout, upright spent counter and PC mouse Level Up fixes with the save interruption regression. Keep these private for tests. No launch or promotion on a partial verdict. The old full-suite group 8753 is not retroactively accepted.
+
 - Dec 22, 2026, status 551. Keep the pause rule unchanged. Prepare one isolated T4 measurement on the same production files with no altered clock. Preserve the first lesson, keyboard focus and tool behavior when fixing the mouse layout. Keep the spent Reroll count backing solid on the upright phone. No new reference, override or Planner pick.
 
 - Dec 22, 2026, status 550. O1569: mounted art remains owed. The existing front shows a Lance on the Destrier. Keep it only for that equipped pair. Otherwise try the equipped starter picture, not the hovered one. No change to the turned view. Check against the unchanged failing test. No new reference, override or Planner pick.
@@ -3712,6 +3714,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 22, 2026, status 551, later. W2080-D 8753: native 342 ordinary, 41 files, 42 suites, direct 0. Driver 1: post-run Git could not attribute a numeric dead-process sighting, an adopted helper exited -15 on abort, no final proof. Zero credit; rest of that queue held. Y2155 single T4 submission stopped after rate limit, no GPU or game outcome. Need an ordinary clock ride reaching Level 2. Do not weaken pause or exit checks.
 
 Dec 22, 2026, status 551. Normal-clock Resume not proved. Y2136 under software paused on a stall at tick 164, resumed once, then paused again before a hand at 29.374 s elapsed. Second cause UNKNOWN. No replay of that session. PC and phone fixes need integration, types, pictures and broader tests. Whole W2080 test pending. Reject any run with failed child exits even when assertions pass. Lead disk/shm floors 40/64 MiB; no builds here, big returns, cleanup, GC, lazy fetch or local notes advance.
 
@@ -5861,6 +5865,10 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 22, 2026, status 551, later. MEASURED Y2154: lead matched the exact native test list, 67/67 passed including the two failing Y2138 cases unchanged, no marked. Native 9072346f05d19d398fa3de9e097fc76416c80ccec8f0c154d15aca618c7ea749. Tested one New and lit gear across dealing, paying and reopening under default PC mouse and driven input. Previous pictures 862-864 show the defect; fresh pictures not proved.
+MEASURED private W2157 integrates eight paths over W2080; staged root c95664d14b22b87ef8416fc4aaaf3a5611222cef, src b708dd51dfad830113eab244235b807e3dbf6704, tests fe11218c5ae8942b6ed435df33b0746d8289452f. Client root e6069f30cfcdd9b8d778a38cf902a84e4f2e4009. Order hash 1a2ae30d2bcc36cdc779a26ac82e0a3ddf820a6fd4dc5dd3a549f95a96daad1a. Planned only: nine cuts, 194 files/299 suites/1999 tests plus separate 13 boot cases and two clean builds. Build for viewing only after both agree and clear readback. Types and entire 4415-file run not cleared.
+MEASURED proposed runner-only change Y2160 with Y2161 fake table: 61 distinct inert cases passed on a class extract. Only one previously unseen, unreferenced exact dead trace per command, immediately confirmed absent, no credit for that sample. Exit, ownership and fresh final checks still required. Not a real process result, no past proof changed.
+
 Dec 22, 2026, status 551. MEASURED W2080 Y2107 replay: 23/23, 2131 checkpoints, equal ends at simulated 30, 60, 120. Report f33a62b2c270c5df118d8c1a55bf0008a92991c14fccc191dfec43f995040a59. Y2110 two documents, one closed. Paid and restored tick 555, 60 HP, Iron Bulwark, Longbow, Spiked Flail; one pick, Bulwark in slot two on tick 556. Log c83cc64f7e92277de04b75ec24553978a7722c9a2f5927081222c631975bf920. Y2129 simulated interrupted write and Retry save, 2/2 including prior test. Not a real power loss.
 MEASURED private Loadout fallback: 48 wrong pictures to zero on unchanged test, plus 182/182 in 44 suites over 14 files. Mounted art still owed. Y2141 upright 150 previously half-strength backing at zero; both tests now pass. Y2138 PC100: 65 passed, two new regressions failed with 27 assertions across first hand, paid and resumed. New shown twice and 0/12 equipment slots on driven and live mouse routes. Y2154 repeats all 67 unchanged on temporary tree c9c824dcdc54c5feaa098ec9e2cb88dd8cca7fb3.
 W2080-D full inventory 4414 files, 369 cuts, 257 assignments, 22 drivers. Jobs SHA256 4d1eca2594648a865d213788e3341ef540083cc1c62d238bc287f78dde9d56a4. Fresh 8753 first, then 8754 8755 8756 8501 8573 8750 8502 only after a clean result. Eleven reserves require separate clearance. Not the whole test or a gate pass.
@@ -6764,6 +6772,8 @@ Dec 18, 2026, 4:34 PM MT, status 426. Read latest mail before acting. Trial cda3
 S76b stopped before compile. Preserve the 943 MB partial, both unfinished alternate-store transfers and the Warhorn warning separately. S76c planning only, D16 only, not the later controls. No stamp, retries or new writes. No overlap. Keep W1 parked, effects held at 30 and both changes for O3495 pending joined suite. Apps J proposal and touch tracing by mail; no writes or run there. Preserve stray .keep. No lead browser or full suite, cleanup, GC, repack, prune, lazy fetch, reset, rebase, force, shared inode edits, lead index write or CLOCK staging. Isolated start 850/580/2080 MiB disk/shared/available RAM, stop below 850/580/1730; ledger 855/585/1790. Check room before each task.
 
 ## Running agents
+
+Dec 22, 2026, status 551. MEASURED 3:31 AM MT: 12 independent W2157 testers on Astra, dispatched 3:28 to 3:30. Q1-9 BROAD, BOOT, PAGE A and B. Per helper 80 min including checks, proof and standby. Estimates for serial steps: AB 265s, C 90s, W 200s, P 320s, then S 480s (BOOT 240s) or D 100s. No published changes. Y2160-2162 runner draft, inert test design and review finished. Registrar Y1260 on records only.
 
 Dec 22, 2026, status 551. MEASURED 3:21 AM MT: four helpers. Y2154 PC checks, 8753 on the first full-suite group, Y2155 and Y2156 preparing the GPU test without a launch. Fewer than ten while checking the new runner avoids repeating a child-process error across the remaining groups. Notes registrar separate.
 
