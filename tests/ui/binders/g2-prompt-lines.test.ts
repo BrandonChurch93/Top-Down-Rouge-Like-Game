@@ -5,7 +5,7 @@
 //  (1) with the long figure a prompt grows in some files, and where it grew: its panel is higher by what its words
 //      grew, what stood under the words stands as far under them as the file laid it, the panel's foot as far under
 //      its lowest thing, nothing is moved sideways, and all of it stands in the design box of its family.
-//      If growth would force Leave through a warning, only its frame and two descriptions extend outwards;
+//      If growth would hit a warning or a dimmed head, only the frame and descriptions extend outwards;
 //  (2) with the short figure no prompt grows: every thing is as high and as wide as the file laid it.
 // No word and no number of the game is typed: the figures are the test's own digits, the boxes the files'.
 import '../fit/limit-files';
@@ -66,6 +66,7 @@ interface Prompt { screen: string; lay: (of: Carried, gold: number) => LayoutEle
 const OVER_PAUSE = pause.screens.slice(ONE);
 const SAVE = 'run.pause.leave_save_desc';
 const END = 'run.pause.leave_end_desc';
+const RESTART = 'run.pause.restart_desc';
 const PROMPTS: Prompt[] = [
   {
     screen: abandon.screens[NONE],
@@ -107,7 +108,7 @@ describe('a prompt that grows by a line of its words (O2284)', () => {
         if (top < (banner ? foot(banner.box!) : design.y) - HAIR || low > design.y + design.height + HAIR) faults.push(at);
         expect(inside(panel.box!, [design.x, design.y, design.width, design.height]), at).toBe(true);
         expect(things.map((el) => el.name), at).toEqual(base.things.map((el) => el.name));
-        for (const el of things.filter((e) => [SAVE, END, 'run.pause.restart_desc'].includes(e.text_key ?? ''))) {
+        for (const el of things.filter((e) => [SAVE, END, RESTART].includes(e.text_key ?? ''))) {
           expect(el.hidden, at).not.toBe(true);
           expect(needOf(el, of.file)!.height, at).toBeLessThanOrEqual(el.box![H]! + HAIR);
           expect(widestPiece(el, of.file)!, at).toBeLessThanOrEqual(el.box![W]! + HAIR);
@@ -135,30 +136,50 @@ describe('a prompt that grows by a line of its words (O2284)', () => {
         const by = now.prompt.box![H]! - was.prompt.box![H]!;
         // The original width, measured with the actual words, must prove the collision independently.
         const banner = of.file.elements.find((el) => el.part === BANNER_PART);
-        const end = now.things.find((el) => el.text_key === END);
-        const oldEnd = was.things.find((el) => el.text_key === END);
+        const end = now.things.find((el) => el.text_key === END || el.text_key === RESTART);
         const design = designBox(of.file.shape);
         const expected = was.things.map((el) => [...el.box!]);
-        if (banner && end && oldEnd && prompt.screen === OVER_PAUSE[NONE]) {
-          const old = oldEnd.box!;
+        if (now.prompt.box![W]! !== was.prompt.box![W]!) {
+          expect(gold, at).toBe(LONG);
+          expect(OVER_PAUSE, at).toContain(prompt.screen);
+          if (!end) throw new Error(at);
+          const base = promptOf(prompt.lay(of, SHORT))!;
+          const old = was.things.find((el) => el.text_key === end.text_key)!.box!;
           const growth = needOf({ ...end, box: old }, of.file)!.height - old[H]!;
-          const rise = foot(was.prompt.box!) + growth - design.y - design.height;
-          if (growth > HAIR && reach(was.prompt)[NONE] - rise < foot(banner.box!) - HAIR) {
-            const extra = end.box![W]! - old[W]!;
-            expect(extra, at).toBeGreaterThan(NONE);
-            const narrower = [...end.box!];
-            narrower[W]! -= 0.5;
-            expect(needOf({ ...end, box: narrower }, of.file)!.height, at).toBeGreaterThan(old[H]!);
-            for (const [i, el] of was.things.entries()) {
-              const box = expected[i]!;
-              if (el === was.prompt || el.text_key === SAVE) { box[X]! -= extra; box[W]! += extra; }
-              if (el === was.prompt || el.text_key === END) box[W]! += extra;
+          expect(growth, at).toBeGreaterThan(NONE);
+          // With the frame all the way down, what would the original-width seal actually touch?
+          const crest = was.prompt.children!.find(holdsSeal)!;
+          const seal = crest.children!.find((el) => el.part === SEAL)!.box!;
+          const sealTop = design.y + design.height - was.prompt.box![H]! - growth + crest.box![Y]! + seal[Y]!;
+          const sealLeft = was.prompt.box![X]! + crest.box![X]! + seal[X]!;
+          const head = of.file.elements.slice(NONE, of.file.elements.indexOf(was.prompt)).flatMap((panel) =>
+            (panel.children ?? []).filter((el) => el.hidden !== true && / head (word|rule)$/.test(el.name))
+              .filter((el) => {
+                const x = panel.box![X]! + el.box![X]!;
+                return x < sealLeft + seal[W]! && x + el.box![W]! > sealLeft
+                  && panel.box![Y]! + el.box![Y]! < sealTop + seal[H]!;
+              })
+              .map((el) => panel.box![Y]! + foot(el.box!)));
+          const lap = Math.max(banner ? foot(banner.box!) : design.y, ...head) - sealTop;
+          expect(lap, at).toBeGreaterThan(HAIR);
+          const columns = was.things.some((el) => el.text_key === SAVE && el.box![Y] === old[Y]);
+          const extra = (now.prompt.box![W]! - was.prompt.box![W]!) / 2;
+          expect(extra, at).toBeGreaterThan(NONE);
+          const narrower = [...end.box!];
+          narrower[W]! -= columns ? 0.5 : 1;
+          expect(needOf({ ...end, box: narrower }, of.file)!.height, at).toBeGreaterThan(old[H]!);
+          for (const [i, el] of base.things.entries()) {
+            const box = [...el.box!];
+            expected[i] = box;
+            if (el === base.prompt || el.text_key === SAVE || el.text_key === end.text_key) {
+              if (!columns || el.text_key !== end.text_key) box[X]! -= extra;
+              box[W]! += columns && el !== base.prompt ? extra : extra * 2;
             }
-            expect(now.things.map((el) => el.box), at).toEqual(expected);
-            expect(now.prompt.children!.map((el) => el.box![X]! + now.prompt.box![X]!), at)
-              .toEqual(was.prompt.children!.map((el) => el.box![X]! + was.prompt.box![X]!));
-            console.info(at, 'column extension', extra, 'old lap', foot(banner.box!) - reach(was.prompt)[NONE] + rise);
           }
+          expect(now.things.map((el) => el.box), at).toEqual(expected);
+          expect(now.prompt.children!.map((el) => el.box![X]! + now.prompt.box![X]!), at)
+            .toEqual(base.prompt.children!.map((el) => el.box![X]! + base.prompt.box![X]!));
+          console.info(at, 'extension per side', extra, 'vertical deficit', lap);
         }
         // Exact x and width at every size; nothing is shorter than it was laid.
         now.things.forEach((el, i) => {

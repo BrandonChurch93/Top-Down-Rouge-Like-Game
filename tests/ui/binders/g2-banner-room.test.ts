@@ -348,7 +348,7 @@ describe('the bound Leave crest stays below a save warning', () => {
       const elements = structuredClone(c.file.elements);
       const ui = { ...core.ui(), endKeeps };
       bindPause(elements, { screen: c.screen, state: core.state(), ui, file: { ...c.file, elements } });
-      const dim = elements.findLastIndex((el) => el.dim !== undefined && el.dim !== false);
+      const dim = elements.reduce((last, el, i) => el.dim !== undefined && el.dim !== false ? i : last, -ONE);
       const head = placed(elements.slice(NONE, dim)).filter(({ el }) => el.style === 'title' || / head (word|rule)$/.test(el.name));
       const seals = placed(elements.slice(dim + ONE)).filter(({ el }) => el.part === 'seal');
       expect(seals, at(c)).toHaveLength(ONE);
@@ -396,13 +396,23 @@ describe('the bound Leave crest stays below a save warning', () => {
         core.setTextSize(pctOf(scale));
         expect(core.store.textSizePct()).toBe(pctOf(scale));
         const normal = composed(core);
-        for (const gold of [kept, ONE, 999999, 1000000, max]) {
-          const view = composed(gold === kept ? core : { ...core, ui: () => ({ ...core.ui(), endKeeps: gold }) });
-          const key = prompt === restart ? 'run.pause.restart_desc' : 'run.pause.leave_end_desc';
+        const key = prompt === restart ? 'run.pause.restart_desc' : 'run.pause.leave_end_desc';
+        const sentence = (page: Composed, gold: number) => {
           const text = words(key, { amount: coins(gold) });
           expect(text).toContain(coins(gold) + '\u00a0');
-          const said = view.items.filter((item) => item.kind === 'text' && item.text === text);
-          expect(said).toHaveLength(ONE);
+          const matches = page.items.filter((item) => item.kind === 'text' && item.text === text);
+          expect(matches).toHaveLength(ONE);
+          const item = matches[NONE]!;
+          if (item.kind !== 'text') throw new Error(key);
+          return item;
+        };
+        const ordinary = sentence(normal, kept);
+        for (const gold of [kept, ONE, 999999, 1000000, max]) {
+          const view = composed(gold === kept ? core : { ...core, ui: () => ({ ...core.ui(), endKeeps: gold }) });
+          const said = sentence(view, gold);
+          expect(said.sizePx).toBe(ordinary.sizePx);
+          expect(said.fit ?? ONE).toBe(ONE);
+          expect(said.clip).toEqual(ordinary.clip);
           const plates = view.items.filter((item) => partOf(item) === BANNER_PART);
           expect(plates).toHaveLength(trouble === null ? NONE : ONE);
           expect(plates).toEqual(normal.items.filter((item) => partOf(item) === BANNER_PART));
@@ -412,14 +422,15 @@ describe('the bound Leave crest stays below a save warning', () => {
           if (seal.y < safe.y - HAIR || footOf(panel) > footOf(safe) + HAIR || panel.x < safe.x - HAIR || panel.x + panel.width > safe.x + safe.width + HAIR) {
             faults.push([prompt, trouble, scale, gold, 'outside block'].join(' '));
           }
-          if (plates.length && Math.min(seal.y, panel.y, said[NONE]!.rect.y) < footOf(plates[NONE]!.rect) - HAIR) {
+          if (plates.length && Math.min(seal.y, panel.y, said.rect.y) < footOf(plates[NONE]!.rect) - HAIR) {
             faults.push([prompt, trouble, scale, gold, seal.y, footOf(plates[NONE]!.rect)].join(' '));
           }
-          if (prompt === leave && trouble && core.layout().family === 'sideways_phone') {
+          const widened = panel.width > normal.items.filter((item) => partOf(item) === 'panel.frame').at(-ONE)!.rect.width;
+          if (widened || (prompt === leave && trouble && core.layout().family === 'sideways_phone')) {
             const targets = (page: Composed) => page.controls.map(({ id, hit, drawn, enabled }) => ({ id, hit, drawn, enabled }));
             expect(targets(view)).toEqual(targets(normal));
             expect(seal).toEqual(normal.items.filter((item) => partOf(item) === 'seal').at(-ONE)!.rect);
-            if (gold === max) console.info(trouble, scale, 'max: crest / frame / warning foot', seal.y, panel, footOf(plates[NONE]!.rect));
+            if (gold === max) console.info(prompt, window, trouble, scale, 'max: crest / frame / warning foot', seal.y, panel, plates.length ? footOf(plates[NONE]!.rect) : null);
           }
         }
       }
