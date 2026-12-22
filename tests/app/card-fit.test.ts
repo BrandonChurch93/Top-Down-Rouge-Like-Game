@@ -8,13 +8,16 @@ import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { rankCards, relics, settingNumber, weapons } from '../../src/data/index';
 import { fallbackCard } from '../../src/sim/cards/hand';
+import { SKIP_FLOOR_XP } from '../../src/sim/cards/index';
 import type { HandCard, State } from '../../src/sim/contract/index';
 import { PANE } from '../../src/ui/binders/hand-detail';
 import { bound } from '../../src/ui/bound';
+import type { Item } from '../../src/ui/compose';
 import type { LayoutElement } from '../../src/ui/layouts';
 import type { RunUi } from '../../src/ui/flow';
 import { FAMILIES, textScales } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
+import { foot, middle, partOf, type Rect } from './hand-head';
 import { WINDOW_NAMES, composed, layoutFile, makeCore, toHand } from './helpers';
 
 /** The moments a live hand is shown at (src/ui/flow.ts), and what kind of hand each takes. */
@@ -164,13 +167,23 @@ describe('the tags over a card of a live hand', () => {
 });
 
 describe('the ring of the focus and the tags of a card', () => {
+  const names = ['reroll', 'hold', 'banish', 'skip'] as const;
+  const inside = ({ rect }: Item, box: Rect): boolean => {
+    const x = middle(rect), y = rect.y + rect.height / 2;
+    return x > box.x && x < box.x + box.width && y > box.y && y < foot(box);
+  };
+  // Only after locating a visible part by its centre (strict overlap). The composer counts
+  // a full device pixel outside drawn, not the hit box or the ring's own offset.
+  const crosses = (r: Rect, box: Rect): boolean =>
+    Math.max(box.x - r.x, box.y - r.y, r.x + r.width - (box.x + box.width), foot(r) - foot(box)) >= 1;
+
   // The windows of the showcase: the rows that hold a size (the file also holds a note).
   const sized = showcase.windows as unknown as Record<string, { width?: number } | string>;
   for (const window of WINDOW_NAMES.filter((name) => typeof sized[name] === 'object')) {
-    it(`${window}: a card's tags are told as standing over its edge, a button has none`, () => {
+    it(`${window}: the ring goes under card tags and exactly the tool badges that cross their control`, () => {
       const core = makeCore(window);
       toHand(core);
-      const { controls } = composed(core);
+      const { controls, items } = composed(core);
       const cards = controls.filter((c) => c.id.startsWith('card:'));
       expect(cards.length).toBeGreaterThan(0);
       const overlay = core.state()!.run.overlay;
@@ -191,7 +204,54 @@ describe('the ring of the focus and the tags of a card', () => {
       });
       const tools = controls.filter((c) => c.id.startsWith('run.card.tool_'));
       expect(tools.length).toBeGreaterThan(0);
-      for (const tool of tools) expect(tool.over).toEqual([]);
+      expect(tools.map(t => t.id)).toEqual(names.map(name => `run.card.tool_${name}`));
+      const visible = items.filter(i => i.alpha > 0 && i.rect.width > 0 && i.rect.height > 0);
+      const charges = core.state()!.charges;
+      // Exact rules C5; GAME-PLAN-text.md:162 supplies the no-break space and the unit.
+      const xp = Math.max(SKIP_FLOOR_XP, Math.floor(overlay.cost * settingNumber('skip_xp_share')));
+      const payout = words('run.card.tool_skip_xp', { xp });
+      for (const [i, name] of names.entries()) {
+        const { id, drawn, over } = tools[i]!;
+        const here = visible.filter(item => inside(item, drawn));
+        const badges = here.filter(item => partOf(item)?.startsWith('badge.count'));
+        // This first-hand fixture still uses the carried sideways rail, not G2's generated
+        // successor (057:4). Check its live labels too: empty over must not mean missing tools.
+        if (window === 'phoneSideways') {
+          expect(badges, id).toEqual([]);
+          const labels = here.filter(item => item.kind === 'text');
+          expect(labels.map(label => label.text), id).toEqual(name === 'skip'
+            ? [words(id), payout] : [words(id, { charges: charges[name] })]);
+          for (const label of labels) expect(crosses(label.rect, drawn), id).toBe(false);
+          expect(over, id).toEqual([]);
+          continue;
+        }
+
+        // 037:5, 038:3 and lay-hand.inputs.json: the three counts sit on the upper
+        // right rim. Only the computer's smaller rim lets them cross. Skip spans a
+        // whole tool pitch on all three rows. Find both parts without consulting over.
+        expect(badges.map(partOf), id).toEqual([name === 'skip' ? 'badge.count.wide' : 'badge.count']);
+        const plate = badges[0]!;
+        expect(plate.kind, id).toBe('rect');
+        expect(plate.rect.y, id).toBeCloseTo(drawn.y);
+        const values = visible.filter(item => item.kind === 'text' && inside(item, plate.rect));
+        expect(values, id).toHaveLength(1);
+        const value = values[0]!;
+        expect(value, id).toMatchObject({ kind: 'text', text: name === 'skip' ? payout : String(charges[name]) });
+        expect(items.indexOf(plate), id).toBeLessThan(items.indexOf(value));
+        const outside = window === 'wide' || name === 'skip';
+        const pair = [plate, value];
+        for (const part of pair) {
+          expect(inside(part, drawn), id).toBe(true);
+          expect(crosses(part.rect, drawn), id).toBe(outside);
+          const r = part.rect;
+          expect(r.x + r.width - (drawn.x + drawn.width) >= 1, id).toBe(outside);
+          expect(drawn.x - r.x >= 1, id).toBe(name === 'skip');
+        }
+        // Painter.show lays these same items again, backing first, after the ring.
+        const expected = outside ? pair : [];
+        expect(over, id).toHaveLength(expected.length);
+        expected.forEach((part, at) => expect(over[at], id).toBe(part));
+      }
     });
   }
 });
