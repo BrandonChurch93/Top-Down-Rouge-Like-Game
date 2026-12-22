@@ -59,7 +59,7 @@ import { capsOf } from '../../../src/ui/strip-words';
 import { composed, makeCore, quietField, SEED, toDefeat, WINDOW_NAMES, windowOf } from '../../app/helpers';
 import { faultyDoor, lastingStore } from '../../app/save/kit';
 import { browser, openPage, within } from '../../app/save/web';
-import { settingNumber } from '../../../src/data/index';
+import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { coins } from '../../../src/ui/bind';
 import { pctOf } from '../../../src/ui/chest-extras';
 import { widths } from '../../../src/ui/own-words';
@@ -323,14 +323,46 @@ describe('7. nothing hops on the page when a prompt opens over the Pause under t
 
 const footOf = (r: Rect): number => r.y + r.height;
 
-// A page that loses the claim opens NO prompt. Open Leave first, then let the second page take over.
+// As in kept-prompt-drawn: credit a chest once through the field so kept is not collected.
+function withGold(): ReturnType<typeof quietField> {
+  const quiet = quietField();
+  const [, gold] = settingNumbers('chest_gold');
+  return { ...quiet, field: { ...quiet.field, collect(state, ctx) {
+    if (state.gold.collected === NONE) ctx.modules.field.addGold(state, ctx, gold!, 'coin');
+    quiet.field.collect(state, ctx);
+  } } };
+}
+
+// A page that loses the claim opens NO prompt. Open the prompt first, then let the second page take over.
 // The long figures replace only the retained-gold fact, not the wallet or the ride's income.
 describe('the bound Leave crest stays below a save warning', () => {
+  it('the seal also clears the actual dimmed Pause head, including its rule where present', async () => {
+    await widths();
+    const core = makeCore();
+    core.act(RIDE); core.step(); core.act(PAUSE); core.step();
+    expect(core.screen().id).toBe(PAUSE);
+    const faults: string[] = [];
+    const files = ALL.filter((c) => ofThePause(c.screen) && c.screen !== PAUSE);
+    expect(files.length).toBe(PROMPTS.length * WINDOWS.length * textScales().length * (ONE + BANNERS.length));
+    for (const c of files) for (const endKeeps of [ONE, 999999, 1000000, settingNumber('wallet_gold_max')]) {
+      const elements = structuredClone(c.file.elements);
+      const ui = { ...core.ui(), endKeeps };
+      bindPause(elements, { screen: c.screen, state: core.state(), ui, file: { ...c.file, elements } });
+      const dim = elements.findLastIndex((el) => el.dim !== undefined && el.dim !== false);
+      const head = placed(elements.slice(NONE, dim)).filter(({ el }) => el.style === 'title' || / head (word|rule)$/.test(el.name));
+      const seals = placed(elements.slice(dim + ONE)).filter(({ el }) => el.part === 'seal');
+      expect(seals, at(c)).toHaveLength(ONE);
+      for (const { el, box } of head) if (meets(seals[NONE]!.box, box)) faults.push(`${at(c)} ${endKeeps}: ${el.name} ${box} vs ${seals[NONE]!.box}`);
+    }
+    expect(faults).toEqual([]);
+  });
+
   for (const window of WINDOWS) it(window, async () => {
     await widths();
     const faults: string[] = [];
     const max = settingNumber('wallet_gold_max');
-    for (const trouble of [null, ...BANNERS]) {
+    const [leave, end, restart] = PROMPTS;
+    for (const prompt of PROMPTS) for (const trouble of [null, ...BANNERS]) {
       const store = lastingStore();
       const web = browser();
       const door = faultyDoor(store.door());
@@ -339,35 +371,55 @@ describe('the bound Leave crest stays below a save warning', () => {
         door.failWrites = true;
         expect((await page.saves.changeAccount((draft) => { draft.gold += ONE; })).saved).toBe(false);
       }
-      const core = createCore({ window: windowOf(window), seed: SEED, saves: page.saves, modules: quietField });
+      const core = createCore({ window: windowOf(window), seed: SEED, saves: page.saves, modules: withGold });
       expect(core.act(RIDE)).not.toBe('none');
       for (let steps = NONE; core.screen().id !== HUD && steps < core.data.stepHz * core.data.stepHz; steps += ONE) core.step();
       expect(core.screen().id).toBe(HUD);
       core.act(PAUSE);
       core.step();
       expect(core.screen().id).toBe(PAUSE);
-      core.act(LEAVE!);
+      core.act(prompt === restart ? RESTART! : LEAVE!);
       core.step();
+      if (prompt === end) { core.act(END!); core.step(); }
+      expect(core.screen().id).toBe(prompt);
       if (trouble === 'other_tab') {
         const next = await openPage(store.door(), web.tab());
         expect((await within(next.saves.takeOver())).status).toBe('saved');
         core.step();
       }
-      expect([core.screen().id, core.banner()]).toEqual([PROMPTS[NONE], trouble]);
+      expect([core.screen().id, core.banner()]).toEqual([prompt, trouble]);
       const kept = Math.floor(core.state()!.gold.collected * settingNumber('gold_kept_on_death'));
+      expect(kept).toBeGreaterThan(NONE);
+      expect(kept).toBeLessThan(core.state()!.gold.collected);
       expect(core.ui().endKeeps).toBe(kept);
       for (const scale of textScales()) {
         core.setTextSize(pctOf(scale));
         expect(core.store.textSizePct()).toBe(pctOf(scale));
+        const normal = composed(core);
         for (const gold of [kept, ONE, 999999, 1000000, max]) {
           const view = composed(gold === kept ? core : { ...core, ui: () => ({ ...core.ui(), endKeeps: gold }) });
-          const text = words('run.pause.leave_end_desc', { amount: coins(gold) });
-          expect(view.items.some((item) => item.kind === 'text' && item.text === text)).toBe(true);
+          const key = prompt === restart ? 'run.pause.restart_desc' : 'run.pause.leave_end_desc';
+          const text = words(key, { amount: coins(gold) });
+          expect(text).toContain(coins(gold) + '\u00a0');
+          const said = view.items.filter((item) => item.kind === 'text' && item.text === text);
+          expect(said).toHaveLength(ONE);
           const plates = view.items.filter((item) => partOf(item) === BANNER_PART);
           expect(plates).toHaveLength(trouble === null ? NONE : ONE);
+          expect(plates).toEqual(normal.items.filter((item) => partOf(item) === BANNER_PART));
           const seal = view.items.filter((item) => partOf(item) === 'seal').at(-ONE)!.rect;
-          if (plates.length && seal.y < footOf(plates[NONE]!.rect) - HAIR) {
-            faults.push([trouble, scale, gold, seal.y, footOf(plates[NONE]!.rect)].join(' '));
+          const panel = view.items.filter((item) => partOf(item) === 'panel.frame').at(-ONE)!.rect;
+          const safe = core.layout().block;
+          if (seal.y < safe.y - HAIR || footOf(panel) > footOf(safe) + HAIR || panel.x < safe.x - HAIR || panel.x + panel.width > safe.x + safe.width + HAIR) {
+            faults.push([prompt, trouble, scale, gold, 'outside block'].join(' '));
+          }
+          if (plates.length && Math.min(seal.y, panel.y, said[NONE]!.rect.y) < footOf(plates[NONE]!.rect) - HAIR) {
+            faults.push([prompt, trouble, scale, gold, seal.y, footOf(plates[NONE]!.rect)].join(' '));
+          }
+          if (prompt === leave && trouble && core.layout().family === 'sideways_phone') {
+            const targets = (page: Composed) => page.controls.map(({ id, hit, drawn, enabled }) => ({ id, hit, drawn, enabled }));
+            expect(targets(view)).toEqual(targets(normal));
+            expect(seal).toEqual(normal.items.filter((item) => partOf(item) === 'seal').at(-ONE)!.rect);
+            if (gold === max) console.info(trouble, scale, 'max: crest / frame / warning foot', seal.y, panel, footOf(plates[NONE]!.rect));
           }
         }
       }
