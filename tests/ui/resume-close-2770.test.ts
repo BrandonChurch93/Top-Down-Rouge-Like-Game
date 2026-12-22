@@ -8,6 +8,8 @@ import { show, shownView, UNREADABLE } from '../../src/ui/binders/resume_panel';
 import { freshRunUi } from '../../src/ui/flow';
 import type { LayoutElement } from '../../src/ui/layouts';
 import { widths } from '../../src/ui/own-words';
+import { spokenKey, spokenName } from '../../src/ui/spoken';
+import { words } from '../../src/ui/words';
 import { everyFile } from './binders/screens3_helpers';
 
 await widths();
@@ -35,9 +37,15 @@ describe('Resume Close on the dark icon box (KIT 85, Y2770)', () => {
         else {
           expect(expected.filter(el => el.icon === LIGHT), at).toHaveLength(1);
           seen++;
-          if (!actual.some(el => el.icon === LIGHT)) missed.push(at);
+          const close = actual.find(el => el.icon === LIGHT);
+          if (!close) {
+            missed.push(at);
+            continue;
+          }
+          expect(spokenKey(close), at).toBe('menu.common.close');
+          expect(spokenName(close), at).toBe(words('menu.common.close'));
         }
-        if (!missed.includes(at)) expect(actual, at).toEqual(expected);
+        expect(actual, at).toEqual(expected);
       }
       expect(seen).toBeGreaterThan(0);
       expect(missed).toEqual([]);
@@ -51,5 +59,9 @@ describe('Resume Close on the dark icon box (KIT 85, Y2770)', () => {
     const copy = structuredClone(gold);
     show(copy, { ...shownView(), run: UNREADABLE });
     expect(copy).toEqual(gold);
+    // LR242 (5) names the icon box, not a worded tool that happens to wear the same mark.
+    const tool = { ...copy[0]!, icon: LIGHT };
+    expect(spokenKey(tool)).toBeNull();
+    expect(spokenName(tool)).toBeNull();
   });
 });

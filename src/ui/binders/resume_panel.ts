@@ -359,6 +359,9 @@ function nameTile(elements: LayoutElement[], named: string | undefined, room: Ro
  * phone's `tile_name`) takes the width of the name it shows.
  */
 export function show(elements: LayoutElement[], view: ResumeView, room?: Room): void {
+  // KIT 85: the dark box needs the light X even on an unreadable run or behind Abandon.
+  const close = named(elements, 'Close');
+  if (close?.part === 'button.iconbox' && close.icon === 'icon.close') close.icon = 'icon.close.light';
   setText(named(elements, 'wallet'), count(view.wallet));
   setVars(elements, 'menu.main.land_line', { land: landOf(view.open.land), level: view.open.level });
   // LINES LENT BY G3, 4:37 AM Dec 12, 2026, row O3065 (V1's red 49bf7623404a558164968082070a3a0161a85059): the menu
