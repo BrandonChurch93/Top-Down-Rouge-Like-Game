@@ -12,7 +12,11 @@ import { words } from './words';
 /** The part of the kit both controls are (LR242: "the icon box"). */
 export const ICON_BOX = 'button.iconbox';
 /** The icon of each of the two, with the key of its name. */
-export const SPOKEN_KEYS: Readonly<Record<string, string>> = { 'icon.back': 'menu.common.back', 'icon.close': 'menu.common.close' };
+export const SPOKEN_KEYS: Readonly<Record<string, string>> = {
+  'icon.back': 'menu.common.back',
+  'icon.close': 'menu.common.close',
+  'icon.close.light': 'menu.common.close',
+};
 
 /** The key of the name of a control drawn with no word; null for every other element (a worded button says its own words). */
 export function spokenKey(el: LayoutElement): string | null {
