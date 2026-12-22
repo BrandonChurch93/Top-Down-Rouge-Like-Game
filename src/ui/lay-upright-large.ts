@@ -472,7 +472,26 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
   // A stepped rule separates their owners; the short description then
   // takes the whole next line. Measure the join once for ALL contacts.
   let join: { after: E; next: E; axis: number } | null = null;
-  if (anchored && worst > free) {
+  // Keep both mount gains in deal order. The last heading can straddle
+  // the previous gain and effect, but never their ink. Reserve the same
+  // three measured lines of clearance even on the longest held read.
+  const stepped = anchored && note.text_key === FIRST_CARD && worst > free;
+  const lip = edgePad + stroke, span = safe.width - 2 * lip;
+  const channel = Math.max(clear + stroke, 3 * stroke);
+  if (stepped) {
+    const [a, b, c] = entries;
+    requireFit(entries.length === 3 && a.children?.length === 3 && b.children?.length === 3
+      && c.children?.length === 2 && a.children[2].text_key === 'run.card.mutation_line'
+      && b.children[2].text_key === 'run.card.mutation_line', 'ordered gains');
+    const first = a.children[1], second = b.children[1];
+    const [lastName, lastEffect] = c.children;
+    requireFit(first.box![1] === 0 && second.box![1] === 0 && lastName.lines === 2
+      && width(lastEffect, 'ink_text', text) <= span, 'ordered continuation');
+    // Two headings share the preceding gain bands. The final effect
+    // wraps independently over the full width, at the original size.
+    const used = first.box![3] + small + second.box![3] + clear + small + text + 3 * channel;
+    free += total - used;
+  } else if (anchored && worst > free) {
     // Prefer an intact deal-order rail; only consider a non-neighbour
     // if no adjacent pair can carry the worst read.
     const pairs = faces.flatMap((face, i) => faces.map((other, j) => ({ face, i, other, j })));
@@ -505,10 +524,54 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
   function boundary(at: number, air: number) {
     if (anchored && air >= 3 * stroke) elements.push({
       name: 'rule between ' + at, fill: p.shade_fill,
-      box: [safe.x + margin, at - (air + stroke) / 2, room, stroke],
+      box: [safe.x + (stepped ? lip : margin), at - (air + stroke) / 2, stepped ? span : room, stroke],
     });
   }
-  for (const [i, entry] of entries.entries()) {
+  if (stepped) {
+    const [a, b, c] = entries, left = safe.x + lip;
+    const [owner, first, gain] = a.children!, [title, second, more] = b.children!;
+    const [lastName, lastEffect] = c.children!;
+    const firstWidth = first.box![2], secondWidth = second.box![2];
+    const firstHeight = first.box![3], secondHeight = second.box![3];
+    const leftEnd = width(gain, 'ink_text', small), rightStart = span - width(title, 'ink_name', small);
+    const lastStart = span - lastName.box![2], head = lastName.box![3];
+    const gutter = 2 * ownerGap + stroke;
+    requireFit(span - firstWidth - owner.box![2] >= gutter && rightStart - leftEnd >= gutter
+      && lastStart - secondWidth >= gutter && width(more, 'ink_text', small) <= secondWidth
+      && head > small && head <= secondHeight + clear + small - channel, 'ordered word space');
+    // Spend only spare leading. The card hits, halo and inspector are fixed.
+    const lead = channel + space / 2;
+    const next = y + firstHeight + lead;
+    const lower = next + small + lead + secondHeight + clear + space / 2;
+    const last = lower + small - head;
+    a.box = [left, y, span, next + small - y];
+    first.box![0] = span - firstWidth;
+    a.children![2] = cell(gain, 'ink_text', fresh, [0, next - y, leftEnd, small]);
+    b.box = [left, next, span, lower + small - next];
+    b.children = [cell(title, 'ink_name', fresh, [rightStart, 0, span - rightStart, small]),
+      cell(second, 'ink_text', stat, [0, small + lead, secondWidth, secondHeight], second.lines),
+      cell(more, 'ink_text', fresh, [0, lower - next, secondWidth, small])];
+    c.box = [left, last, span, head + lead + text];
+    lastName.box![0] = lastStart;
+    lastName.box![1] = 0;
+    c.children![1] = cell(lastEffect, 'ink_text', stat, [0, head + lead, span, text]);
+    requireFit(foot(c) + space === foot(rail) - tail - cost(selected), 'ordered reserve');
+    const ruleAt = (name: string, x: number, at: number, w: number, h: number) =>
+      elements.push({ name: 'rule ' + name, fill: p.shade_fill, box: [left + x, at, w, h] });
+    function step(i: number, cut: number, at: number, height: number) {
+      const start = at - (lead + stroke) / 2, finish = at + height + (lead - stroke) / 2;
+      // Butt the two returns against the upright. No overpaint at either joint.
+      const west = cut - stroke / 2, east = cut + stroke / 2;
+      ruleAt('above ' + i, east, start, span - east, stroke);
+      ruleAt('below ' + i, 0, finish, west, stroke);
+      ruleAt('step ' + i, west, start, stroke, finish + stroke - start);
+    }
+    // The adjacent effect can be taller than the name, including its ink.
+    ruleAt('owner', (owner.box![2] + first.box![0] - stroke) / 2, y, stroke, firstHeight);
+    step(1, (leftEnd + rightStart) / 2, next, small);
+    step(2, (secondWidth + lastStart) / 2, last, head);
+    elements.push(...entries);
+  } else for (const [i, entry] of entries.entries()) {
     entry.box![1] = y;
     if (i && entry !== join?.next) boundary(y, clear + space);
     // Split the two-column entries in their existing gutter. The owner
@@ -637,11 +700,27 @@ function preflight(file: LayoutFile, draw: TransitDraw, redraw: boolean) {
     && targets.filter(t => !cards.includes(t)).every(t => end(bounds(sheet)) +
       (draw.facts.handDetail && 'tool' in draw.facts.handDetail ? room : guard * k) <= t.hit.y), 'finger over sheet');
   const divider = file.elements.find(e => e.name === 'legend divider');
+  const steps = file.elements.filter(e => e.name.startsWith('rule step '));
+  if (steps.length) requireFit(anchored && expected === FIRST_CARD && !divider && steps.length === entries.length - 1
+    && entries.every((e, i) => e.name === 'entry ' + e.children?.[0].name_id
+      && rows[i].name === 'card ' + e.children?.[0].name_id), 'ordered owners');
   for (const [i, entry] of entries.entries()) {
     const area = bounds(entry);
     requireFit(within(area, railBounds) && clearOfCards(area)
       && (!sheet || end(area) + clear * k <= bounds(sheet).y), 'legend bounds');
-    if (i && end(bounds(entries[i - 1])) + clear * k > area.y) {
+    if (i && steps.length) {
+      const before = entries[i - 1], gain = before.children?.[2], title = entry.children?.[0];
+      const bar = bounds(steps[i - 1]), previous = bounds(before);
+      requireFit(gain?.text_key === 'run.card.mutation_line' && title?.name_id && title.box![1] === 0
+        && previous.x === area.x && right(previous) === right(area)
+        && end(previous) === area.y + title.box![3] * k && foot(gain) === before.box![3]
+        && bar.y < area.y && end(bar) > end(previous) && within(bar, railBounds)
+        && right(bar) + clear * k <= area.x + title.box![0] * k
+        && before.children!.every(w => previous.y + foot(w) * k + clear * k <= area.y
+          || previous.x + right(rect(w)) * k + clear * k <= bar.x)
+        && entry.children!.slice(1).every(w => area.y + w.box![1] * k >= end(previous) + clear * k),
+      'unseparated stepped owners');
+    } else if (i && end(bounds(entries[i - 1])) + clear * k > area.y) {
       const before = entries[i - 1], gain = before.children?.[2], title = entry.children?.[0];
       requireFit(anchored && divider && gain?.text_key === 'run.card.mutation_line' && title?.name_id
         && end(bounds(before)) === area.y + gain.box![3] * k && title.box![3] === gain.box![3]
@@ -655,6 +734,11 @@ function preflight(file: LayoutFile, draw: TransitDraw, redraw: boolean) {
       requireFit(cells.length === 1 && (cell.fit ?? 1) === 1 && !cell.clip && !cell.ends && !cell.fade
         && cell.sizePx === sizeAt(word, file) * k
         && norm((cell.told ?? [cell.text]).join(' ')) === norm(saidBy(word)), 'legend ink ' + word.name);
+      if (steps.length) {
+        const b = rect(word);
+        requireFit(within(cell.rect, { x: area.x + b.x * k, y: area.y + b.y * k,
+          width: b.width * k, height: b.height * k }), 'ordered cell');
+      }
       if (anchored) separate(cell.rect);
     }
   }

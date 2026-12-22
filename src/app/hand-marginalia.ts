@@ -45,6 +45,14 @@ export function earnedSlide(core: Core, rest: Input['rest'], tap: Tap, page: Com
   return earned.get(core)?.slid(rest, tap, page) === true;
 }
 
+// A tabletTouch may still name the previous hand after lift. Ask the live
+// observer instead: a down is already active before a tap or rest exists.
+// No contact or page is retained here, and this never owns an input.
+const quiet = new WeakMap<Core, (draw: Draw, input: Input) => boolean>();
+export function idleFinger(draw: Draw, input: Input) {
+  try { return quiet.get(draw.core)?.(draw, input) === true; } catch { return false; }
+}
+
 // An observer, never the owner of a tap. Neither keysThere nor fingerLast
 // distinguishes a released key from a hold, or a pen from a finger.
 export function marginalia(core: Core, read: () => Live) {
@@ -701,5 +709,12 @@ export function marginalia(core: Core, read: () => Live) {
   }
   // Query BEFORE observing a new down or removing the lifting pointer.
   const noOtherPointer = (id?: number) => id === undefined ? !pointers.size : pointers.size === 1 && pointers.has(id);
+  quiet.set(core, (draw, input) => {
+    const now = read(), c = now.input;
+    return touch && noOtherPointer() && !keys.size && !needsRelease && !beforeTouch && !heldPick && !contact
+      && !now.keysThere && !now.mouseAt && !now.pick && !now.stale && !now.blocked && !!now.surface
+      && now.frame === draw.frame && now.page === draw.page && !c.mixed && c.lastDevice === 'pointer'
+      && c.fingerLast && !c.rest && c.touch === input.touch && c.taps === input.taps && !c.taps.other(Number.NaN);
+  });
   return { keyDown, keyUp, down, up, move, interrupt, reset, plan, livePlan, liveChoice, noOtherPointer };
 }

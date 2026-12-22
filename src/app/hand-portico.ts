@@ -2,6 +2,7 @@
 // content key. The ordinary source, controls, submit and close own the deal.
 import { firstHandLesson, handRoomPct } from '../ui/binders/first-hand-lesson';
 import type { Roomed } from '../ui/binders/g2/banner-room';
+import { wideArcade } from '../ui/binders/g2/hand-arcade-wide';
 import { vaultHand } from '../ui/binders/g2/hand-vault';
 import { handCards } from '../ui/binders/hand-parts';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS } from '../ui/binders/teach_captions';
@@ -30,6 +31,7 @@ interface Portico {
   view: unknown;
   flashing: string;
   options: ComposeOptions;
+  keyboard?: () => { lastDevice: 'keys' | 'pad' | 'pointer'; mixed: boolean };
   contact: {
     rest: { pointer: number; id: string; enabled: boolean };
     tap: Tap | null;
@@ -101,7 +103,11 @@ export function handPortico(input: Portico,
   const gallery = pct === 150 && project && !input.contact
     && state?.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 1 && state.run.overlay.op === 1
     && (ui.lesson?.device === 'keys' || (screen.moment === HAND_STANDARD.moment && !!pcButtons(core)));
-  if ((pct !== 125 && !gallery) || layout.family !== 'computer' || screen.id !== HAND_STANDARD.id || !screen.moment
+  const reading = (pct === 100 || pct === 125) && project && state?.run.overlay?.kind === 'hand'
+    && (state.run.overlay.handNo === 2 || (pct === 100 && state.run.overlay.handNo === 1))
+    && !input.contact && !ui.handDetail && ui.lesson?.device === 'keys'
+    && (!ui.handFocus || 'card' in ui.handFocus) && screen.moment === HAND_STANDARD.moment && core.review === null;
+  if ((pct !== 125 && !gallery && !(pct === 100 && reading)) || layout.family !== 'computer' || screen.id !== HAND_STANDARD.id || !screen.moment
       || !state || state !== core.state() || ui !== core.ui() || layout !== core.layout()
       || input.view !== core.view() || input.flashing !== core.flashing()
       || core.fixed() || core.holding() || core.halted() || core.asking() || core.banner() || core.fading()
@@ -114,6 +120,17 @@ export function handPortico(input: Portico,
   if (live.id !== screen.id || live.moment !== screen.moment || file.elements === carried.elements
       || file !== loadedLayout(screen.id, screen.moment, layout.family, pct)
       || room.sibling(screen.moment) !== file) return carried;
+  // No new rail, contact or receipt owner. This is only a decoration of
+  // the ordinary, already bound and stationary hand before its key.
+  const decorate = (ordinary: LayoutFile) => {
+    if (!reading || !ui.lesson || ui.handMoment?.name !== 'rest') return ordinary;
+    const keys = input.keyboard?.();
+    if (keys?.lastDevice !== 'keys' || keys.mixed !== false) return ordinary;
+    const live = LiveLesson.geometry(ui.lesson, state, ui);
+    if (live?.layout !== layout || live.window !== core.window() || live.textPct !== pct) return ordinary;
+    return wideArcade(file, ordinary, layout, state, ui) ?? ordinary;
+  };
+  if (pct === 100) return decorate(carried);
   if (ui.handMoment?.name !== 'rest') return leavingPorch(input);
   // Never borrow Vault's 125 pair for 150. Only the guarded live rail
   // may replace this ordinary body, and only before its content key.
@@ -121,7 +138,7 @@ export function handPortico(input: Portico,
   const lesson = (moment: string, size = pct) => loadedLayout('teach_captions', moment, layout.family, size);
   const trial = vaultHand(file, state, ui, lesson(HAND_MOMENTS.first),
     lesson(HAND_MOMENTS.second), lesson(HAND_MOMENTS.first, handRoomPct()));
-  if (project && !trial) return secondCaption(input);
+  if (project && !trial) return decorate(secondCaption(input));
   // Vault measures from pristine source. Its default sibling/flash may
   // differ from this page; require identical actual hosts, not just cards.
   const plate = trial?.elements.at(-1);

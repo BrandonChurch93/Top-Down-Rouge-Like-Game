@@ -11,6 +11,7 @@ import { loadedLayout, type LayoutFile } from './layouts';
 import { LiveLesson, type RunUiFacts } from './run-moments';
 import { blockRect, referenceSize, type WindowLayout } from './window-rule';
 import type { Composed } from './compose';
+import { referenceEarn } from './transept-reference';
 
 type Visit = {
   retire(): void;
@@ -37,7 +38,7 @@ export function secondEntrance(c: Core): Visit | null {
   const ref = referenceSize(layout.family);
   if (!lesson || !win.touch || win.deviceScale !== ref.pxPerPt || layout.pxPerUnit !== ref.pxPerPt ||
       win.width !== ref.width * ref.pxPerPt || win.height !== ref.height * ref.pxPerPt ||
-      !Object.values(layout.insetsPx).every(value => value === 0) ||
+      !(Object.values(layout.insetsPx).every(value => value === 0) || referenceEarn(c)) ||
       ui.handMoment?.name !== 'entrance' || state.run.gateTick >= deal.inputFrom ||
       !clerestoryCards(deal.cards) || !clerestoryLook(ui) || !ui.look) return null;
   const base = loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, layout.family, 100);

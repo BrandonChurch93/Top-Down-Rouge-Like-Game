@@ -1,0 +1,81 @@
+{
+ "screen": "First-run teaching captions, teach_first_hand",
+ "screen_id": "teach_captions",
+ "shape": "sideways_phone",
+ "text_scale": 1.25,
+ "device": "touch",
+ "moment": "teach_first_hand",
+ "handNo": 1,
+ "op": 1,
+ "keys": [
+  "run.teach.first_card",
+  "run.teach.first_card_tools"
+ ],
+ "elements": [
+  {
+   "name": "the first hand's lessons",
+   "box": [
+    246,
+    89,
+    508,
+    50
+   ],
+   "part": "plate.lesson",
+   "role": "read",
+   "children": [
+    {
+     "name": "the first hand's lessons stud 1",
+     "box": [
+      6,
+      22,
+      6,
+      6
+     ],
+     "part": "plate.lesson.stud"
+    },
+    {
+     "name": "the first hand's lessons stud 2",
+     "box": [
+      496,
+      22,
+      6,
+      6
+     ],
+     "part": "plate.lesson.stud"
+    },
+    {
+     "name": "the first hand's lessons words 1",
+     "box": [
+      23,
+      2,
+      462,
+      23
+     ],
+     "style": "small_bold",
+     "size": 20,
+     "scales": false,
+     "text_key": "run.teach.first_card",
+     "lines": 1,
+     "line_height": 1.15,
+     "align": "center"
+    },
+    {
+     "name": "the first hand's lessons words 2",
+     "box": [
+      23,
+      25,
+      462,
+      23
+     ],
+     "style": "small_bold",
+     "size": 20,
+     "scales": false,
+     "text_key": "run.teach.first_card_tools",
+     "lines": 1,
+     "line_height": 1.15,
+     "align": "center"
+    }
+   ]
+  }
+ ]
+}

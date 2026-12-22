@@ -1628,12 +1628,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const pc: { plan: ReturnType<typeof porch.propose>; ordinary: LayoutFile } = { plan: null, ordinary: laid };
     const owner = pct === 150 && lastDevice === 'pad' ? galleryPad : null;
     if (screen.id === HAND_SCREEN && lay.family === 'computer'
-      && (pct === 125 || (pct === 150 && (lastDevice === 'keys' || (owner && ownsGalleryPad(owner))))) && !driven && !plated
+      && ((pct === 100 && lastDevice === 'keys' && pick === null && !rest)
+        || pct === 125 || (pct === 150 && (lastDevice === 'keys' || (owner && ownsGalleryPad(owner))))) && !driven && !plated
       && !fades && !troubled && !formsOwed && !beneathUndrawn && fittedFor === lay && !owedBefore
       && table === null && answer === null && forms.state(lay.family, pct) === 'held') {
+      const mixedContact = () => !!(pick || rest || taps.other(Number.NaN) || !margin.noOtherPointer() || ordinaryContact());
       laid = handPortico({ core, screen, layout: lay, room, carried: laid, state, ui: facts as RunUiFacts,
         view: core.view(), flashing: core.flashing(),
         contact: rest && { rest, tap: taps.waiting(rest.pointer), previous: composed },
+        keyboard: () => ({ lastDevice, mixed: mixedContact() }),
         options: pageOptions() }, (reading, ordinary) => {
         pc.ordinary = ordinary;
         const turns = core.turnsLaid(), surface = stage, losses = surface?.context.losses();
@@ -1644,7 +1647,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
             controls: controlsNow(), clear: !stale && !handBlocked(owner) && forms.state(lay.family, pct) === 'held'
               && (!owner || (turns === core.turnsLaid() && surface === stage && losses === stage?.context.losses()
                 && widthsOwed() === null)),
-            mixed: !!(pick || rest || taps.other(Number.NaN) || !margin.noOtherPointer() || ordinaryContact()) }),
+            mixed: mixedContact() }),
         }, keyOf);
         return pc.plan?.laid ?? null;
       });

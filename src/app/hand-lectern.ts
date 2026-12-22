@@ -15,8 +15,8 @@ import { topFileOf } from '../ui/hud-top';
 import { itemOf } from '../ui/item-art';
 import inputs from '../ui/lay-hand.inputs.json';
 import { loadedLayout, type LayoutElement as E, type LayoutFile as File } from '../ui/layouts';
-import { needOf, saidBy, wordWidth } from '../ui/own-words';
-import { capsOf, inkRow, SLOT_PART } from '../ui/strip-words';
+import { lineMeasure, needOf, saidBy, wordWidth } from '../ui/own-words';
+import { capsOf, deepTail, inkRow, SLOT_PART, stemRows, tailRow, wordInk } from '../ui/strip-words';
 import { sizeAt } from '../ui/text-size';
 import { blockRect, designBox, referenceSize, type Rect } from '../ui/window-rule';
 import { words } from '../ui/words';
@@ -49,11 +49,56 @@ function top(t: Text) {
   return inkRow(t.rect, caps, 0, 1) - caps - (t.lift ?? 0);
 }
 
-export function lectern(original: File, d: Draw, make: Make): File {
-  try { return place(original, d, make) ?? original; } catch { return original; }
+const readAll = 'run.card.hint_read_all';
+
+// The same one-line type and shade as lay-hand, at the tablet's own size.
+// No lesson role, depth or studs are copied onto this noninteractive line.
+function reading(source: File) {
+  const scale = source.text_scale, [pad, air] = picks.shade_pad_pt;
+  const line: E = { name: 'hint', style: 'small_bold', size: inputs.tablet_hint.letters_pt,
+    scales: true, lines: 1, line_height: 1, text_key: readAll };
+  const em = sizeAt(line, source), span = wordWidth(line, source);
+  const face = wordInk(words(readAll), em, styles.styles.small_bold.weight);
+  if (!face || !span || !Number.isFinite(span) || em < inputs.floors.text_pt * scale) return null;
+  const width = Math.ceil(span + 2 * Math.max(0, -face.left, -face.right)) + 2 * pad! * scale;
+  const height = em + 2 * air! * scale;
+  line.box = [0, air! * scale, width, em];
+  const hint: E = { name: 'hint shade', fill: picks.shade_fill, radius: height / 2,
+    box: [0, 0, width, height], children: [line] };
+  return { line, hint };
 }
 
-function place(original: File, d: Draw, make: Make) {
+function clearReading(page: Composed, word: Text, shade: Rect, size: number, middle: number) {
+  const { rect: r, sizePx, weight, text } = word;
+  const face = wordInk(text, sizePx, weight), stems = stemRows(sizePx, weight), tail = deepTail(sizePx, weight);
+  const measure = lineMeasure('small_bold', weight, word.tracking);
+  if (!face || !stems || !tail || !measure || !text.trim() || text !== words(readAll)
+      || word.alpha !== 1 || word.icon || word.clip || word.align !== 'center' || word.valign !== 'middle'
+      || !(word.caps || word.ink) || sizePx !== size || weight !== styles.styles.small_bold.weight
+      || !same(word.told ?? [text], [text]) || r.x + r.width / 2 !== middle
+      || shade.x + shade.width / 2 !== middle) return false;
+  const base = inkRow(r, face.caps, 0, 1) - (word.lift ?? 0);
+  const advance = measure(text, sizePx) - (word.tracking ?? 0) * sizePx;
+  if (!(advance > 0 && advance + 2 * Math.max(0, -face.left, -face.right) <= r.width
+      && base - stems >= Math.ceil(shade.y) && tailRow(base, tail) < Math.floor(bottom(shade)))) return false;
+  // Only the full-field dim may extend under the shade. Check earlier
+  // paint too: appending the line last must not hide gear or another HUD.
+  const under = page.items.slice(0, page.items.indexOf(word)).filter(i => i.alpha > 0 && near(i.rect, shade)
+    && (i.kind === 'text' ? i.icon || i.color.alpha > 0 && i.text.trim()
+      : i.piece || i.art || i.glow || i.wash || i.fill?.alpha || i.stroke?.alpha));
+  const back = under.pop();
+  return back?.kind === 'rect' && back.alpha === 1 && !!back.fill?.alpha && !back.clip && same(back.rect, shade)
+    && !page.items.slice(page.items.indexOf(word) + 1).some(i => i.alpha > 0 && near(i.rect, shade))
+    && under.every(i => i.kind === 'rect' && !i.piece && !i.art && i.rect.width > shade.width
+      && i.rect.height > shade.height && inside(shade, i.rect));
+}
+
+export function lectern(original: File, d: Draw, make: Make, caption?: File): File {
+  const fallback = caption ?? original;
+  try { return place(original, d, make, caption) ?? fallback; } catch { return fallback; }
+}
+
+function place(original: File, d: Draw, make: Make, caption?: File) {
   const { core, room, state, facts, view, flashing } = d, source = room.file;
   const hand = state?.run.overlay, m = facts.handMoment;
   if (!state || hand?.kind !== 'hand' || hand.handNo !== FIRST + 1 || hand.op !== FIRST
@@ -71,10 +116,18 @@ function place(original: File, d: Draw, make: Make) {
       || core.fading() || core.refused() !== null || core.formRefused() !== null || !core.window().touch
       || d.caption || d.field || bossStands(state)) return null;
   const due = firstHandLesson(state, facts), input = d.command();
-  if (due?.moment !== HAND_MOMENTS.second || !same(due.keys, [CARD_TOOLS])
+  if (caption) {
+    if (due !== null || facts.handFocus || facts.lesson.device !== 'touch' || input.mixed
+        || input.rest || input.taps.other(Number.NaN)
+        || !input.fingerLast || input.lastDevice !== 'pointer' || !facts.lessonsSeen.includes(FIRST_CARD)
+        || !facts.lessonsSeen.includes(CARD_TOOLS) || caption === original || 'lessonLane' in caption
+        || [...each(caption.elements)].some(e => e.text_key === readAll || e.name === 'hint shade'
+          || e.part === 'plate.lesson' || e.text_key === FIRST_CARD || e.text_key === CARD_TOOLS)) return null;
+  } else if (due?.moment !== HAND_MOMENTS.second || !same(due.keys, [CARD_TOOLS])
       || input.rest || input.taps.other(Number.NaN) || input.touch?.on) return null;
   const lay = core.layout(), pct = core.store.textSizePct(), screen = core.screen();
   const family = 'ipad', safe = designBox(family), ref = referenceSize(family), k = lay.pxPerUnit;
+  if (caption && k !== ref.pxPerPt) return null;
   if (lay.family !== family || (pct !== 100 && pct !== 125) || lay.scale !== 1
       || k !== core.window().deviceScale || lay.widthPx !== k * ref.width || lay.heightPx !== k * ref.height
       || !same(lay.safe, blockRect(lay, safe)) || screen.id !== HAND_STANDARD.id
@@ -96,15 +149,19 @@ function place(original: File, d: Draw, make: Make) {
   if (pair.length !== 2 || pair.some(({ plate, lines }, i) => !first.elements.includes(plate) || !lit(plate)
       || !plate.box || plate.pin || plate.clip || plate.depth || plate.control || lines.length !== 1
       || !plate.children?.includes(lines[0]!) || lines[0]!.text_key !== [FIRST_CARD, CARD_TOOLS][i])) return null;
-  const hint = structuredClone(pair[1]!.plate), [line] = platesOf([hint])[0]!.lines;
+  const readingLine = caption && reading(source);
+  if (caption && !readingLine) return null;
+  const hint = readingLine?.hint ?? structuredClone(pair[1]!.plate);
+  const line = readingLine?.line ?? platesOf([hint])[0]!.lines[0];
   if (!line?.box || !lit(line) || line.style !== 'small_bold' || line.text !== undefined || line.depth
       || line.clip || line.pin || line.control || line.children || needOf(line, source)?.lines !== 1
       || !(wordWidth(line, source)! > 0 && wordWidth(line, source)! <= w(line))
-      || hint.children?.length !== 3 || hint.children.some(e => !lit(e) || !e.box || e.pin
+      || !hint.children || hint.children.length !== (caption ? 1 : 3) || hint.children.some(e => !lit(e) || !e.box || e.pin
         || e !== line && e.part !== 'plate.lesson.stud' || x(e) < 0 || y(e) < 0 || end(e) > w(hint) || foot(e) > h(hint))) return null;
   const fresh = bound(screen.id, source, state, facts, true, room.sibling, view, flashing);
   if (!same(fresh, original)) return null;
-  const laid = structuredClone(original), roots = laid.elements, cards = handCards(roots);
+  const stockFile = caption ?? original;
+  const laid = structuredClone(stockFile), roots = laid.elements, cards = handCards(roots);
   const tools = roots.filter(e => e.kind === 'tool' && lit(e));
   const title = handHeading(roots)[0], xp = roots.find(e => e.part === 'bar.xp.track');
   const level = roots.find(e => e.text_key === 'run.hud.level' && lit(e));
@@ -121,7 +178,8 @@ function place(original: File, d: Draw, make: Make) {
   // Only a proven identical, visible New on the same card can replace a
   // second New. Keep Found, Held, changes, the pips and all other words.
   const removed: E[] = [];
-  for (const [i, card] of cards.entries()) {
+  // The ordinary caption has already validated and dressed its own faces.
+  for (const [i, card] of (caption ? [] : cards).entries()) {
     const kids = (card.children ?? []).filter(lit);
     const tags = kids.filter(c => c.text_key === badge);
     if (!tags.length) continue;
@@ -187,7 +245,7 @@ function place(original: File, d: Draw, make: Make) {
   const hintY = crown - owed - h(hint);
   const left = Math.max(safe.x, ...rows.filter(r => foot(r) + clear > hintY).map(r => end(r) + clear));
   if (right(safe) - left < w(hint)) return null;
-  hint.box = [(left + right(safe) - w(hint)) / 2, hintY, w(hint), h(hint)];
+  hint.box = [caption ? mid - w(hint) / 2 : (left + right(safe) - w(hint)) / 2, hintY, w(hint), h(hint)];
   const hintInk = hintY + y(line) + (h(line) - letters) / 2;
   const pill: E = { name: 'head pill', role: 'read', part: 'pill.dark', style: 'number',
     size: picks.pill_letters_pt, scales: true, text_key: level.text_key, vars: level.vars };
@@ -208,10 +266,12 @@ function place(original: File, d: Draw, make: Make) {
 
   // Measure the actual composed words, not file coordinates alone. This
   // picture is not submitted. The caller prepares its own pristine copy.
-  const stock = make(original), page = make(laid);
+  const stock = make(stockFile), page = make(laid);
   const box = (e: E) => blockRect(lay, rect(e));
-  const [head] = label(page, saidBy(title)!), [word] = label(page, words(CARD_TOOLS));
-  if (!head || !word || label(page, words(CARD_TOOLS)).length !== 1 || label(stock, words(CARD_TOOLS)).length
+  const sentence = words(caption ? readAll : CARD_TOOLS);
+  const [head] = label(page, saidBy(title)!), [word] = label(page, sentence);
+  if (!head || !word || label(page, sentence).length !== 1 || label(stock, sentence).length
+      || caption && !clearReading(page, word, box(hint), sizeAt(line, source) * k, lay.widthPx / 2)
       || !same(stock.controls, page.controls) || !inside(word.rect, box(hint)) || !inside(head.rect, lay.safe)
       || word.clip && !inside(word.rect, word.clip) || head.clip && !inside(head.rect, head.clip)
       || !(Math.abs(top(head) / k - margin) <= rule.within_pt)
@@ -226,9 +286,20 @@ function place(original: File, d: Draw, make: Make) {
     if (at < 0 || label(page, words(badge)).filter(t => same(t.rect, b) && !t.clip).length !== 1) return null;
     expected.splice(at, 1);
   }
-  expected.push(plain(words(CARD_TOOLS)));
+  expected.push(plain(sentence));
   if (!same(expected.sort(), page.items.filter(ink).map(t => plain(t.text)).sort())) return null;
   const pieces = page.items.filter(i => i.kind !== 'text' && i.piece?.part === SLOT_PART);
+  if (caption) {
+    const parts = (prefix: string) => page.items.filter(i => i.kind === 'rect' && i.alpha > 0
+      && i.piece?.part.startsWith(prefix)).map(i => i.rect);
+    const rims = parts('button.round.'), marks = parts('badge.count');
+    const faces = page.controls.filter(c => !c.unseen && c.id.startsWith('card:'));
+    const lower = Math.min(...marks.map(r => r.y)) - Math.max(...faces.map(c => bottom(c.drawn)));
+    if (faces.length !== cards.length || rims.length !== tools.length || marks.length !== tools.length
+        || !parts('pill.dark').some(r => same(r, box(pill)))
+        || !(Math.abs(top(word) - bottom(box(pill)) - lower) <= rule.within_pt * k)
+        || !(Math.abs(top(head) + Math.max(...rims.map(bottom)) - lay.heightPx) <= rule.within_pt * k)) return null;
+  }
   if (pieces.length !== rows.length || pieces.some((v, i) => v.alpha !== 1 || !same(v.rect, box(rows[i]!)))) return null;
   if (!page.items.some(i => i.kind !== 'text' && i.piece?.part === xp.part && i.alpha > 0 && same(i.rect, box(xp)))) return null;
   return laid;

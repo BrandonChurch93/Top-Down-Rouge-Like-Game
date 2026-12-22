@@ -664,6 +664,13 @@ export interface Core {
   onExport: ((code: string) => void) | null;
 }
 
+// An observer can recognize the precise completed read, never a dropped tap.
+const toolReads = new WeakMap<Tap, { core: Core; held: object }>();
+export function tookToolRead(core: Core, held: object, tap: Tap) {
+  const read = toolReads.get(tap);
+  return read?.core === core && read.held === held && toolReads.delete(tap);
+}
+
 /** Finish only the held finger. A valid dim tool tap can open its reason but returns no action to dispatch. */
 export function releaseHand(core: Core, taps: TapWatch, held: { pointer: number; id: string; enabled: boolean } | null, pointer: number, up: boolean,
   seconds: number | undefined, hitAt: (p: Pick<Tap, 'x' | 'y'>) => { id: string; enabled: boolean } | null,
@@ -683,6 +690,7 @@ export function releaseHand(core: Core, taps: TapWatch, held: { pointer: number;
     }
     return core.pressed();
   });
+  if (how === 'read' && held.id.startsWith(HAND_TOOL)) toolReads.set(tap, { core, held });
   return how === 'tap' && held.enabled ? tap : null;
 }
 

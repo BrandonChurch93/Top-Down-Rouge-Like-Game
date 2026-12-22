@@ -1,0 +1,60 @@
+{
+ "screen": "First-run teaching captions, teach_first_hand",
+ "screen_id": "teach_captions",
+ "shape": "ipad",
+ "text_scale": 1.5,
+ "device": "touch",
+ "moment": "teach_first_hand",
+ "handNo": 1,
+ "op": 1,
+ "elements": [
+  {
+   "name": "the first hand's lesson 1",
+   "box": [
+    358,
+    120,
+    308,
+    80
+   ],
+   "part": "plate.lesson",
+   "role": "read",
+   "children": [
+    {
+     "name": "the first hand's lesson 1 stud 1",
+     "box": [
+      6,
+      37,
+      6,
+      6
+     ],
+     "part": "plate.lesson.stud"
+    },
+    {
+     "name": "the first hand's lesson 1 stud 2",
+     "box": [
+      296,
+      37,
+      6,
+      6
+     ],
+     "part": "plate.lesson.stud"
+    },
+    {
+     "name": "the first hand's lesson 1 words",
+     "box": [
+      30,
+      10,
+      248,
+      60
+     ],
+     "style": "small_bold",
+     "size": 20,
+     "scales": true,
+     "text_key": "run.teach.first_card",
+     "lines": 2,
+     "line_height": 1
+    }
+   ]
+  }
+ ]
+}

@@ -9,7 +9,9 @@ import { HAND_STANDARD } from '../ui/flow';
 import { COMMITTED, wellOf } from '../ui/kit-register';
 import { loadedLayout, type LayoutFile } from '../ui/layouts';
 import { words, nameOf } from '../ui/words';
-import type { Core } from './core';
+import { tookToolRead, type Core } from './core';
+import { idleFinger } from './hand-marginalia';
+import type { Tap } from './inputs/tap';
 import { bayOwner, installBay } from './hand-bay-owner';
 import { drawCistern } from './hand-cistern';
 import type { HandFrame, HandSurface } from './hand-submit';
@@ -24,7 +26,7 @@ type Pointer = Parameters<typeof terraceTouch>[1];
 type Point = Parameters<typeof terraceTouch>[4];
 type Grip = { touch: Touch; taps: Input['taps']; rest?: Rest; same(): boolean; landed(p: Point): boolean };
 type Proof = { page: Composed; source: LayoutFile; targets: string; rest: Rest | null; intact(): boolean;
-  present(surface: HandSurface): boolean };
+  deal(): boolean; present(surface: HandSurface): boolean };
 const snapshot = JSON.stringify;
 const byFinger = (c: Input) => !c.mixed && c.lastDevice === 'pointer' && c.fingerLast;
 const bindings = (page: Composed) => snapshot(page.controls.map(({ over: _art, ...row }) => row));
@@ -64,7 +66,16 @@ export function bayRoute(core: Core, read: () => Live) {
   let grip: Grip | null = null;
   let epoch = {};
   let visit = {};
+  // Observe a tool on a submitted Bay, never take its down or lend it a grip.
+  const seats = (p: Composed) => snapshot(p.controls.map(c => [c.id, c.name, c.hit, c.drawn, c.enabled, c.unseen]));
+  type Tool = { source: LayoutFile; targets: string; seats: string; held(): boolean; same(): boolean;
+    lifted(): boolean; sheet?: () => boolean };
+  let tool: Tool | null = null;
+  const returned = new WeakSet<HandFrame>();
+  let checking: object | null = null;
   function leave() {
+    tool = null;
+    checking = null;
     display = null;
     grip = null;
     epoch = {};
@@ -73,9 +84,43 @@ export function bayRoute(core: Core, read: () => Live) {
   function present(frame: HandFrame, page: Composed, surface: HandSurface) {
     const proof = proofs.get(frame);
     if (!proof || proof.page !== page) {
+      const note = !proof && tool;
+      tool = null;
       if (display || grip || proof) leave();
+      if (note && note.held() && note.seats === seats(page) && frame.current(note.source, page)) {
+        // Ordinary credit and visibility stay with the ordinary submitter.
+        // Only the exact sheet rendered between both checks can witness a lift.
+        const turn = visit = {}, stamp = snapshot(page);
+        const items = page.items.slice(), controls = page.controls.slice();
+        const mounted = () => {
+          const now = read();
+          return !now.stale && now.frame === frame && now.page === page;
+        };
+        const same = () => visit === turn && mounted() && stamp === snapshot(page)
+          && items.every((i, n) => page.items[n] === i) && controls.every((c, n) => page.controls[n] === c);
+        let before = false, drawn = false, after = false;
+        frame.submit(page, {
+          visible() {
+            const visible = mounted() && surface.visible();
+            const ok = visible && same() && note.held() && frame.current(note.source, page);
+            if (drawn) after = ok; else before = ok;
+            return visible;
+          },
+          render(p) {
+            const result = surface.render(p);
+            drawn = p === page && result === page;
+            return result;
+          },
+        });
+        if (before && drawn && after && same() && note.held()) {
+          if (core.ui().handDetail) note.sheet = () => same() && surface.visible();
+          tool = note;
+        }
+        return true;
+      }
       return false;
     }
+    tool = null;
     const turn = visit = {};
     let accepted = false;
     try {
@@ -96,6 +141,8 @@ export function bayRoute(core: Core, read: () => Live) {
   }
 
   function down(event: Pointer, point: Point) {
+    tool = null;
+    checking = null;
     const attempt = visit = {};
     const before = read(), { frame, page, input } = before;
     const proof = frame && proofs.get(frame);
@@ -104,10 +151,12 @@ export function bayRoute(core: Core, read: () => Live) {
     grip = null;
     if (!page) return null;
     const hits = under(page, point), row = hits[0];
-    if (!row || !row.id.startsWith('card:') || row.name === PANE) return undefined;
+    const reading = row?.id.startsWith('run.card.tool_');
+    if (!row || (!reading && !row.id.startsWith('card:')) || row.name === PANE) return undefined;
     const landing = display;
     if (!landing || !frame || !proof || proof.page !== page || frame !== landing.frame ||
-        hits.length !== 1 || !row.enabled || event.pointerType !== 'touch' || !event.isPrimary) return null;
+        hits.length !== 1 || !row.enabled || event.pointerType !== 'touch' || !event.isPrimary)
+      return reading ? undefined : null;
     const { pointerId: pointer } = event, { x, y } = point, { source, targets } = proof;
     const { taps } = input;
     const ready = () => {
@@ -116,11 +165,32 @@ export function bayRoute(core: Core, read: () => Live) {
         && byFinger(c) && c.touch === input.touch && !c.rest && c.taps === taps && !taps.other(Number.NaN)
         && !core.ui().handDetail && frame.current(source, page);
     };
+    if (reading) {
+      if (ready()) {
+        const { id, name } = row;
+        let held: Rest | null = null, tap: Tap | null = null, mark = '';
+        const same = () => proof.deal() && read().input.taps === taps
+          && (!held || mark === snapshot([held, tap]));
+        tool = { source, targets, seats: seats(page), same, held() {
+          const { input: c, stale } = read(), r = c.rest, t = taps.waiting(pointer);
+          const detail = core.ui().handDetail;
+          if (stale || !same() || !byFinger(c) || c.touch !== null || !r || r.pointer !== pointer || !r.enabled
+              || r.id !== id || !t || t.pointer !== pointer || t.id !== id || t.x !== x || t.y !== y
+              || t.screen !== HAND_STANDARD.id + '/' + HAND_STANDARD.moment || taps.other(pointer)
+              || (detail ? !('tool' in detail) || detail.tool !== name : this.sheet)) return false;
+          if (!held) { held = r; tap = t; mark = snapshot([r, t]); }
+          return held === r && tap === t;
+        }, lifted: () => !!held && !!tap && tookToolRead(core, held, tap) };
+      }
+      return undefined;
+    }
     if (!ready()) return null;
+    if (returned.has(frame)) checking = attempt;
     let spent = false;
     return (e: Pointer, p: Point, hit: Control | null) => {
       if (spent) return null;
       spent = true;
+      if (checking === attempt) checking = null;
       if (e !== event || e.pointerId !== pointer || p.x !== x || p.y !== y || hit !== row || !ready()) return null;
       const { id, name, enabled } = row;
       const touch: Touch = { pointer, on: { id, name, enabled }, targets };
@@ -153,12 +223,30 @@ export function bayRoute(core: Core, read: () => Live) {
     if (!state || h?.kind !== 'hand' || h.handNo !== FIRST || h.op !== FIRST || facts.handOpen == null
         || facts.lesson?.device !== 'touch' || !core.window().touch || !byFinger(input) || draw.caption || draw.field
         || draw.core !== core || installed.stale || installed.frame !== draw.frame || installed.page !== draw.page
-        || !touch || (rest ? taps.other(rest.pointer) : taps.other(Number.NaN)))
+        || (rest ? taps.other(rest.pointer) : taps.other(Number.NaN))) {
+      tool = null;
       return decline();
+    }
+    const note = tool;
+    const cached = !touch && draw.frame && returned.has(draw.frame) && display?.frame === draw.frame;
+    if (!touch) {
+      if (rest) {
+        if (!note?.held()) tool = null;
+        return decline();
+      }
+      // Before handRest even a real tool down has no Tap. Never fit there.
+      if (note && !note.sheet && display?.frame === draw.frame) return decline();
+      tool = null;
+      if (cached) {
+        if (!draw.frame?.current(source, draw.page) || !display?.visible()
+            || (checking !== visit && !idleFinger(draw, input))) return decline();
+      } else if (!note || note.source !== source || !note.same() || !note.sheet?.()
+          || !idleFinger(draw, input) || !note.lifted()) return decline();
+    } else tool = null;
     if (rest) {
       const tap = taps.waiting(rest.pointer);
       const active = draw.frame && proofs.get(draw.frame);
-      if (!owner || !owner.same() || touch !== owner.touch || taps !== owner.taps || touch.pointer !== rest.pointer
+      if (!touch || !owner || !owner.same() || touch !== owner.touch || taps !== owner.taps || touch.pointer !== rest.pointer
           || touch.on?.id !== rest.id || !rest.enabled || !prior || !prior.visible() || !prior.proof.intact()
           || prior.proof.targets !== touch.targets || prior.proof.source !== source ||
           !active || active.page !== draw.page || active.targets !== touch.targets || !active.intact() ||
@@ -177,20 +265,24 @@ export function bayRoute(core: Core, read: () => Live) {
     if (!prepare) return decline();
     const expected = picture(core, laid);
     if (bindings(expected) !== bindings(picture(core, ordinary)) || !shownWord(core, laid, expected)
-        || (rest && geometry(expected) !== touch.targets)) return decline();
+        || (rest && geometry(expected) !== touch?.targets)
+        || (!touch && geometry(expected) !== (cached ? display?.proof.targets : note?.targets))) return decline();
     const turn = epoch, layout = core.layout(), opened = facts.handOpen;
     const details = snapshot(facts.handDetail), host = snapshot(laid), wanted = snapshot(expected);
     const body = () => snapshot([source, layout, h, state.meta.level.land, state.meta.start.loan,
       state.build, state.charges, facts.handChain, facts.toolKeys,
       facts.lesson, facts.look, facts.lessonsSeen, core.saveStands()]);
     const initial = body();
-    const live = () => bayOwner(core) === plan && turn === epoch && core.state() === state
+    const cards = h.cards.slice();
+    const deal = () => bayOwner(core) === plan && core.state() === state
+      && cards.length === h.cards.length && cards.every((card, i) => h.cards[i] === card)
       && state.run.overlay === h && state.run.gateTick >= h.inputFrom && core.ui() === facts
       && core.layout() === layout && facts.handOpen === opened && facts.handFocus == null && facts.handMode === 'pick'
       && facts.handMoment?.name === 'rest' && !facts.controllerLost && core.view() === view && core.flashing() === flashing
       && core.review === null && core.store.textSizePct() === 150 && core.window().touch
       && source === loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'ipad', 150)
       && initial === body() && host === snapshot(laid);
+    const live = () => turn === epoch && deal();
     const fresh = () => {
       const c = command();
       return live() && byFinger(c) && c.touch === touch && c.rest === rest && c.taps === taps
@@ -199,6 +291,8 @@ export function bayRoute(core: Core, read: () => Live) {
     };
     let sealed = false;
     return { laid, key, seal(page) {
+      // A card's hit refresh may reuse its displayed frame, never seal another.
+      if (!touch && (cached || !note?.same() || !note.sheet?.() || !idleFinger(draw, command()))) return decline();
       if (sealed || !fresh() || wanted !== snapshot(page) || (rest && !held())) return decline();
       sealed = true;
       prior = null;
@@ -215,8 +309,10 @@ export function bayRoute(core: Core, read: () => Live) {
         // Outside the owning route a render cannot become a presentation.
         submit(p, surface) { surface.render(p); },
       };
-      proofs.set(frame, { source, page, rest, targets: geometry(page), intact, present(surface) {
-        const first = !spent, eligible = frame.current(source, page);
+      if (!touch) returned.add(frame);
+      proofs.set(frame, { source, page, rest, targets: geometry(page), intact, deal, present(surface) {
+        const first = !spent, eligible = frame.current(source, page)
+          && (!!touch || idleFinger({ ...draw, frame, page }, command()));
         spent = true;
         shown = false;
         let before = false, drawn = false, after = false;
@@ -230,7 +326,7 @@ export function bayRoute(core: Core, read: () => Live) {
           drawn = p === page && result === page;
           return result;
         };
-        if (first) raw.submit(page, { visible, render });
+        if (first && touch) raw.submit(page, { visible, render });
         else { visible(); render(page); visible(); }
         shown = before && drawn && after && current();
         return shown;

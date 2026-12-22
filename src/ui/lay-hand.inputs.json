@@ -111,6 +111,10 @@
     "pill_clear_pt": 0.5,
     "guard_reserve_grains": 2
   },
+  "tablet_hint": {
+    "source": "kit/addenda/038-level-up-keeps-one-margin.md l.37, point 4: iPad hint letters at Text size 100%",
+    "letters_pt": 13.5
+  },
   "heading": {
     "source": "the lead's sm108 of Dec 12, 2026, F4 (c) (row O3522): the heading's plate inside the room, at least 2 pt clear of the health bar and the gold plate, at most 276 wide",
     "plate_max_pt": 276,

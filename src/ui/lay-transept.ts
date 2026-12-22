@@ -15,7 +15,7 @@ import { handCards, handRestStrip, handParts, handWordsDrop } from './binders/ha
 import { generatedHudTarget } from './binders/g2/hand-hud';
 import type { HandToolInput } from './binders/g2/hand-quote';
 import { HAND_DEPTHS } from './hand-moment';
-import { MUTATION_TAG } from './binders/level_up';
+import { clerestoryLook, MUTATION_TAG } from './binders/level_up';
 import { FIRST_CARD, CARD_TOOLS, HAND_MOMENTS, platesOf, screens } from './binders/teach_captions';
 import type { Line } from './card-lines';
 import { HAND_STANDARD } from './flow';
@@ -29,7 +29,9 @@ import { kitInset } from './sheet-inset';
 import { capsOf, deepTail, lineBase, stemRows } from './strip-words';
 import { blockRect, pinnedRect, type Pin, type WindowLayout } from './window-rule';
 import { hasWords, words } from './words';
-import { buildTransept125, transept125Window } from './lay-transept125';
+import { buildTransept125, pockets, transept125Window } from './lay-transept125';
+import { referenceEarn, referenceGrid } from './transept-reference';
+import { touchLesson } from './lay-transept-lesson';
 import { buildLargeSideways, largeSideways } from './lay-transept150';
 
 const family = 'sideways_phone', f = plan.families[family];
@@ -189,7 +191,8 @@ export function transeptWindow(c: CisternDraw['core']) {
   const lay = c.layout(), win = c.window();
   return lay.family === family && c.store.textSizePct() === 100 && win.touch && lay.pxPerUnit === 3
     && win.deviceScale === 3 && win.width === W * 3 && win.height === H * 3
-    && Object.values(lay.insetsPx).every(v => v === 0);
+    && (Object.values(lay.insetsPx).every(v => v === 0)
+      || (c.state()?.xp.handsShown === 1 && referenceEarn(c) && clerestoryLook(c.ui())));
 }
 
 function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?: Legends): LayoutFile {
@@ -207,8 +210,9 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
   if (!keyed) need(!ui.handFocus && !ui.handLessonBefore && ui.lesson?.device === 'touch'
     && m.name === 'rest' && !m.before && !m.parts.swap && m.chosen == null && m.parts.tools === 1
     && m.parts.cards.every(a => a.light === 1 && a.rise === 1 && !a.fall), 'outside touch rest');
+  const inset = !keyed && referenceEarn(c) && clerestoryLook(ui);
   need(win.touch && k === 3 && win.deviceScale === k && W * k === win.width && H * k === win.height
-    && Object.values(lay.insetsPx).every(v => v === 0) && lay.family === family && pct === 100
+    && (inset || Object.values(lay.insetsPx).every(v => v === 0)) && lay.family === family && pct === 100
     && file === loadedLayout(screen.id, screen.moment, family, pct) && file === room.sibling(screen.moment)
     && file.shape === family && file.text_scale === 1 && original !== file && original.screen_id === screen.id
     && !('lessonLane' in file), 'outside carrier');
@@ -245,16 +249,21 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
   const pw = wide(level, 'number', p.pill_letters_pt) + 2 * p.pill_pad_pt;
   const pill = text({ ...level, part: 'pill.dark', name: 'head pill' }, 'number', p.pill_letters_pt,
     [(W - pw) / 2, margin + f.pill_pt[0] - f.margin_pt, pw, f.pill_pt[1] - f.pill_pt[0]]);
-  const ph = plate.box![3], inset = caption.box![0], oldW = plate.box![2];
-  const w = Math.min(oldW, W - 2 * (gearEnd + guard));
-  const y = half(foot(pill) + clear);
-  plate.box = [(W - w) / 2, y, w, ph];
-  studs[1].box![0] -= oldW - w;
-  const ch = half(caption.size! * p.line_height);
-  caption.box = [inset, (ph - ch) / 2, w - 2 * inset, ch];
-  caption.line_height = p.line_height;
+  const lane = inset ? touchLesson(lesson, lay, plate, lines, pill, gearEnd, gearFoot, gap) : null;
+  let upper: number;
+  if (lane) upper = lane.upper;
+  else {
+    const ph = plate.box![3], pad = caption.box![0], oldW = plate.box![2];
+    const w = Math.min(oldW, W - 2 * (gearEnd + guard));
+    const y = half(foot(pill) + clear);
+    plate.box = [(W - w) / 2, y, w, ph];
+    studs[1].box![0] -= oldW - w;
+    const ch = half(caption.size! * p.line_height);
+    caption.box = [pad, (ph - ch) / 2, w - 2 * pad, ch];
+    caption.line_height = p.line_height;
+    upper = y + (ph - capsOf(caption.size!, styles.styles.small_bold.weight)!) / 2 - foot(pill);
+  }
   for (const e of [title, pill, caption]) rows(e, file);
-  const upper = y + (ph - capsOf(caption.size!, styles.styles.small_bold.weight)!) / 2 - foot(pill);
   const countTop = floor - f.tool_pt - t.count_rise_pt - (keyed?.drop ?? 0);
   const top = Math.max(foot(plate) + gap, gearFoot + clear) + rise;
   const height = Math.floor((countTop - upper - top) * 2) / 2;
@@ -295,15 +304,25 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
   const pauseFoot = Math.max(pinned(pause, lay).b,
     ...plates.map(e => pinned(e, lay).b - e.box![3] / 2 + pause.box![3] / 2));
   const rightWing = (fields: E[]) => inspection(file, fields, right, pauseFoot + guard, far - right, floor, k);
-  const sheets = faces.map((o, i) => {
+  // 037:4 keeps the gain off the resting face. Give the upper pocket's
+  // name row the complete sentence before measuring the held sheet.
+  function pocketCopy(o: Face): Face {
+    if (!o.mount) return o;
+    const { gains, name } = o.mount;
+    need(saidBy(fact(gains)).includes(saidBy(fact(name))), 'missing mutation name');
+    return { ...o, mount: { ...o.mount, name: gains } };
+  }
+  const sheets = lane ? pockets(file, lay, faces.map(pocketCopy), cards, tools, {
+    left: plate.box![0] + plate.box![2] + guard, above: pauseFoot + guard, below: lane.tag - guard,
+  }) : faces.map((o, i) => {
     const fields = [named(o.card.item!), ...(o.element ? [fact(o.element)] : []), ...o.body.map(fact),
       ...(o.mount ? [fact(o.mount.stageWord), fact(o.mount.name), fact(o.mount.benefit)] : []), fact(o.partner!)];
     return i === faces.length - 1 ? inspection(file, fields, edge, gearFoot + guard, x - guard - edge, floor, k)
       : rightWing(fields);
-  }).concat(order.map(id => rightWing([key('run.card.help_' + id)])));
+  }).concat(order.map(id => rightWing([key('run.card.help_' + id)]))).map(e => [e]);
   const detail = ui.handDetail;
   need(contact !== 'mixed' && (!detail || contact), 'mixed contact');
-  let sheet: E | undefined;
+  let sheet: E[] | undefined;
   if (contact) {
     const { rest, frame, page, taps } = contact, tap = taps.waiting(rest.pointer);
     const target = page?.controls.find(e => e.id === rest.id);
@@ -333,14 +352,14 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
   const elements: E[] = [field, ...on.filter(e => !slots.includes(e)), dim, ...slots,
     { name: 'head plate', fill: p.plate_fill, radius: p.plate_radius_pt,
       box: [(W - tw) / 2, margin - titlePad, tw, ink + 2 * titlePad] }, title, pill,
-    ...cards, ...tools, ...(sheet ? [sheet] : [])];
+    ...cards, ...tools, ...(sheet ?? [])];
   need(handLessonPlates(due, { elements }, { elements: [plate] }).length === 1, 'plate collision');
   if (keyed) {
     const at = ui.handFocus;
     if (at) {
       const target = 'card' in at ? at.card : tools.findIndex(tool => tool.name === at.tool) + faces.length;
       need('card' in at ? faces[at.card] : target >= faces.length, 'unknown focus');
-      elements.push(reading(file, faces, target, w, y, foot(pill) + upper, top - rise - guard));
+      elements.push(reading(file, faces, target, plate.box![2], plate.box![1], foot(pill) + upper, top - rise - guard));
     } else if (m.name === 'rest') elements.push(plate);
     return { ...file, elements: posed(draw, elements, title, pill, cards, countTop) };
   }
@@ -520,7 +539,7 @@ export function captureTranseptKeys(draw: CisternDraw, shown: TransitPage, reade
   const { core, state, facts, room } = draw, hand = state?.run.overlay;
   const source = room.file, layout = core.layout(), moment = facts.handMoment;
   if (!state || !hand || hand.kind !== 'hand' || hand.handNo !== 1 || hand.op !== 1 ||
-    !transeptWindow(core) || core.store.textSizePct() !== 100 || core.review !== null ||
+    !transeptWindow(core) || referenceGrid(layout) || core.store.textSizePct() !== 100 || core.review !== null ||
     draw.contact !== null || facts.lesson?.device !== 'touch' || facts.handDetail || facts.handFocus ||
     facts.handMode !== 'pick' || moment?.name !== 'rest' || moment.before || moment.chosen !== null ||
     state !== core.state() || facts !== core.ui() || !shown.owns?.(shown, core, source, layout.widthPx) ||

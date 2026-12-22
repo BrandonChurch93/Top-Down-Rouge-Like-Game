@@ -85,6 +85,9 @@ export const TWIN_END = '_not_approved';
  * remap_keys key_caps and controller_caps, and others) and stay with the files of no device.
  */
 const TWIN = new RegExp(`^.+_(${TWIN_DEVICES.join('|')})(?:${TWIN_END})?$`);
+// Only these seven touch plates travel with the carried caption of the same hand,
+// family and Text size. They are not device twins or a screen of their own.
+const HAND_CAPTION = /[\\/]src[\\/]ui[\\/]laid[\\/]teach_captions[\\/]teach_(?:(?:first|second)_hand_touch_sideways_phone(?:_t125|_t150)?|first_hand_touch_ipad_t150)\.json$/;
 
 /**
  * The script a layout lies in: one for each family, Text size and screen (the lead's ruling of Dec 6, 2026,
@@ -106,7 +109,8 @@ const TWIN = new RegExp(`^.+_(${TWIN_DEVICES.join('|')})(?:${TWIN_END})?$`);
  * @returns {string | null}
  */
 export function layoutScript(id) {
-  const m = LAYOUT.exec(id);
+  const carried = id.replace(HAND_CAPTION, tail => tail.replace('laid', 'layouts').replace('_touch_', '_'));
+  const m = LAYOUT.exec(carried);
   if (m === null) return null;
   const device = TWIN.exec(m[2])?.[1];
   return `layouts-${m[3]}${m[4] ?? ''}-${m[1]}${device === undefined ? '' : `-${device}`}`;

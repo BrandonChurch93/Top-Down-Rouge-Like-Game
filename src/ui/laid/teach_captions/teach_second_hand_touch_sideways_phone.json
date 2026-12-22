@@ -1,0 +1,64 @@
+{
+ "screen": "First-run teaching captions, teach_second_hand",
+ "screen_id": "teach_captions",
+ "shape": "sideways_phone",
+ "text_scale": 1,
+ "device": "touch",
+ "moment": "teach_second_hand",
+ "handNo": 2,
+ "op": 1,
+ "keys": [
+  "run.teach.first_card_tools"
+ ],
+ "elements": [
+  {
+   "name": "the second hand's lesson 1",
+   "box": [
+    246,
+    82.5,
+    411.5,
+    31.5
+   ],
+   "part": "plate.lesson",
+   "role": "read",
+   "children": [
+    {
+     "name": "the second hand's lesson 1 stud 1",
+     "box": [
+      6,
+      12.75,
+      6,
+      6
+     ],
+     "part": "plate.lesson.stud"
+    },
+    {
+     "name": "the second hand's lesson 1 stud 2",
+     "box": [
+      399.5,
+      12.75,
+      6,
+      6
+     ],
+     "part": "plate.lesson.stud"
+    },
+    {
+     "name": "the second hand's lesson 1 words",
+     "box": [
+      20.5,
+      6.5,
+      370.5,
+      18.5
+     ],
+     "style": "small_bold",
+     "size": 16,
+     "scales": false,
+     "text_key": "run.teach.first_card_tools",
+     "lines": 1,
+     "line_height": 1.15,
+     "align": "center"
+    }
+   ]
+  }
+ ]
+}

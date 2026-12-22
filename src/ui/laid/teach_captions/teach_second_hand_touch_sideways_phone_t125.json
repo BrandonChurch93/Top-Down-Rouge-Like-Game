@@ -1,0 +1,12 @@
+{
+ "screen": "First-run teaching captions, teach_second_hand",
+ "screen_id": "teach_captions",
+ "shape": "sideways_phone",
+ "text_scale": 1.25,
+ "device": "touch",
+ "moment": "teach_second_hand",
+ "handNo": 2,
+ "op": 1,
+ "keys": [],
+ "elements": []
+}

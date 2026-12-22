@@ -62,9 +62,24 @@ export function namesText(names) {
   return `{\n "tails": ${JSON.stringify(names.tails)},\n "screens": {\n${blocks.join(',\n')}\n }\n}\n`;
 }
 
+// A finite pairing, not a second layout tree. No new file joins this list by being on disk.
+const TEACHING = [
+  'teach_first_hand_touch_ipad_t150',
+  'teach_first_hand_touch_sideways_phone',
+  'teach_first_hand_touch_sideways_phone_t125',
+  'teach_first_hand_touch_sideways_phone_t150',
+  'teach_second_hand_touch_sideways_phone',
+  'teach_second_hand_touch_sideways_phone_t125',
+  'teach_second_hand_touch_sideways_phone_t150',
+];
+
 /** A screen's map as it is written. */
 export function mapText(id) {
-  return `// MADE BY src/ui/layout-names.mjs, never by hand: the table of the carried files of the screen ${id}, asked for\n// when a file of it is first asked for (src/ui/layouts.ts \`loadLayoutPath\`).\nexport default import.meta.glob('../layouts/${id}/*.json', { import: 'default' });\n`;
+  const native = `// MADE BY src/ui/layout-names.mjs, never by hand: the table of the carried files of the screen ${id}, asked for\n// when a file of it is first asked for (src/ui/layouts.ts \`loadLayoutPath\`).\nexport default import.meta.glob('../layouts/${id}/*.json', { import: 'default' });\n`;
+  if (id !== 'teach_captions') return native;
+  const companions = TEACHING.map((name) =>
+    `  '../layouts/${id}/${name.replace('_touch', '')}.json': () => import('../laid/${id}/${name}.json').then(m => m.default),`);
+  return native + `\nexport const teaching = {\n${companions.join('\n')}\n};\n`;
 }
 
 /** What should stand: each file's path with its text. */

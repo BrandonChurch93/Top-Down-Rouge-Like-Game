@@ -1,0 +1,245 @@
+// Settled computer hand, native targets and native lessons. The central
+// lesson divides the first reading in two. Reserve both sides for every
+// choice before showing any; focus changes neither the stack nor its hits.
+import styles from '../../../data/ui/styles.json';
+import type { State } from '../../../sim/contract/types';
+import type { Line } from '../../card-lines';
+import { HAND_DEPTHS } from '../../hand-moment';
+import { COMMITTED, clearOf, lay } from '../../kit-register';
+import inputs from '../../lay-hand.inputs.json';
+import type { LayoutElement as El, LayoutFile } from '../../layouts';
+import { linesTold } from '../../line-break';
+import { LINE_HEIGHT, saidBy, wordWidth } from '../../own-words';
+import type { RunUiFacts } from '../../run-moments';
+import { capsOf, deepTail, hangOf, paintedClear, stemRows, tailRow, wordInk } from '../../strip-words';
+import { sizeAt } from '../../text-size';
+import { referenceSize, unitsPerPt, type WindowLayout } from '../../window-rule';
+import { firstHandLesson } from '../first-hand-lesson';
+import { handCards, handHeading, handWordsDrop } from '../hand-parts';
+import { CARD_TOOLS, FIRST_CARD, platesOf } from '../teach_captions';
+import { captureHandFaces } from './hand-face';
+
+const { width, height } = referenceSize('computer'), pt = unitsPerPt('computer');
+const { picks, rule, tools } = inputs;
+const { gold_w, dark_w, offset, gold } = styles.focus_ring;
+const ring = gold_w + dark_w + offset, gap = rule.rows_clear_pt * pt;
+const pad = picks.plate_pad_pt[1] * pt, side = picks.plate_pad_pt[0] * pt;
+const ground = { fill: picks.plate_fill, radius: picks.plate_radius_pt * pt };
+const miss = Symbol();
+function need(ok: unknown): asserts ok {
+  if (!ok) throw miss;
+}
+type Box = El & { box: number[] };
+function box(e?: El) {
+  need(e?.box && e.box.length === 4 && e.box.every(Number.isFinite) && e.box[2] > 0 && e.box[3] > 0);
+  return e as Box;
+}
+function one(list: El[]) {
+  need(list.length === 1);
+  return box(list[0]);
+}
+const lit = (e: El) => !e.hidden && (e.opacity ?? 1) > 0;
+const right = (e: Box) => e.box[0] + e.box[2];
+const foot = (e: Box) => e.box[1] + e.box[3];
+const at = (e: El, x: number, y: number, w: number, h: number) => box({ ...e, box: [x, y, w, h] });
+const move = (e: Box, x: number, y: number) => at(e, x, y, e.box[2], e.box[3]);
+const slots = (e: El) => lit(e) && (e.part === 'slot.hud' || e.part === 'slot.hud.final');
+function paint(e: Box) {
+  need(e.part);
+  const [x, y, width, height] = e.box;
+  const rect = { x, y, width, height }, piece = { part: e.part, state: e.state, pt };
+  const art = lay(COMMITTED, piece, rect);
+  need(art.kind === 'whole' || art.kind === 'slices');
+  const clear = clearOf(COMMITTED, piece, rect) ?? (art.kind === 'slices'
+    ? { kind: 'plate' as const, left: art.cut.left * art.scale, right: art.cut.right * art.scale }
+    : { kind: 'piece' as const });
+  const trim = paintedClear(art, rect, clear)?.paint;
+  need(trim);
+  return { top: y + trim.top, end: foot(e) - trim.foot };
+}
+function measure(file: LayoutFile, e: El) {
+  const w = wordWidth(e, file);
+  need(w && Number.isFinite(w) && w > 0 && sizeAt(e, file) >= inputs.floors.text_pt * pt);
+  return Math.ceil(w);
+}
+
+// Repeat identifying words, not a second New badge. Give the first hand's
+// two wings the item and its partner/effect; the unbroken second rail has
+// room for the earned advance. Never shorten the type or edit a face.
+function readings(file: LayoutFile, state: State, rows: Box[], model: Box,
+  from: number, to: number, split?: Box) {
+  const { size, scales, line_height } = model;
+  const font = { size, scales, line_height, style: 'small' };
+  const line = (l: Line): El => ({ ...font, name: l.key, text_key: l.key, vars: { ...l.vars } });
+  const high = sizeAt(model, file) * (line_height ?? LINE_HEIGHT);
+  const left = one(file.elements.filter(e => e.name === 'experience bar')).box[0], end = width - left;
+  const faces = captureHandFaces(state);
+  need(faces.length === rows.length && high > 0 && to - from >= high);
+  function panel(name: string, x: number, stop: number, labels: El[], owner?: Box) {
+    const span = stop - x, tall = to - from;
+    const widths = labels.map(e => measure(file, e) + 2 * gap);
+    const space = (span - widths.reduce((a, b) => a + b, 0)) / (labels.length + 1);
+    need(space >= ring && x >= 0 && stop <= width);
+    let pen = space;
+    const words = labels.map((e, i) => {
+      const label = at(e, pen, (tall - high) / 2, widths[i], high);
+      pen = right(label) + space;
+      return label;
+    });
+    const edge = at({ name: 'reading edge', fill: gold }, 0, 0, gold_w, tall);
+    // The second keyboard deal has no lesson in the middle. Keep its
+    // existing gold tick beside the name, and put spare space outside
+    // the reading, clamping the whole group under the chosen card.
+    if (owner && file.text_scale === 1.25 && words[0]?.name_id) {
+      const run = widths.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
+      const start = Math.max(gold_w + 2 * gap, Math.min(span - gap - run,
+        owner.box[0] - x + (owner.box[2] - run) / 2));
+      const em = sizeAt(model, file), weight = styles.styles.small.weight;
+      const caps = capsOf(em, weight), stem = stemRows(em, weight), tail = deepTail(em, weight);
+      if (caps && stem && tail && start + run + gap <= span && tall >= em) {
+        // As in Portal, centre the capitals in a one-em box, allowing
+        // for descenders without resizing the letters or the strip.
+        const y = Math.max(0, (tall - em - tail) / 2);
+        const base = Math.round(from + y + (em + caps) / 2);
+        let next = start;
+        const group = words.map(k => {
+          const field = at(k, next, y, k.box[2], em);
+          next = right(field) + gap;
+          return field;
+        });
+        if (base - stem >= Math.ceil(from) && group.every(k => {
+          const text = saidBy(k);
+          return text && !text.startsWith('[') && linesTold(k, file, text)?.length === 1
+            && tailRow(base, hangOf(text, em, weight) ?? 0) < Math.floor(to);
+        })) return at({ ...ground, role: 'read', name,
+          children: [move(edge, start - gap - gold_w, 0), ...group] }, x, from, span, tall);
+      }
+    }
+    return at({ ...ground, role: 'read', name, children: [edge, ...words] }, x, from, span, tall);
+  }
+  return faces.map((face, i) => {
+    const { item } = face.card;
+    need(item && rows[i].name === 'card ' + item);
+    const name = { ...font, name: 'reading ' + item, name_id: item };
+    const detail = line(face.partner ?? face.effect);
+    if (split) return [panel('detail owner', left, split.box[0] - side, [name]),
+      panel('detail strip', right(split) + side, end, [detail])];
+    const m = face.mount;
+    const words = m ? [line(m.stageWord), line(m.gains), line(m.benefit)]
+      : [...(face.element ? [line(face.element)] : []), detail];
+    return [panel('detail strip', left, end, [name, ...words], rows[i])];
+  });
+}
+
+function fit(source: LayoutFile, file: LayoutFile, layout: WindowLayout, state: State, ui: RunUiFacts) {
+  const hand = state.run.overlay, frame = ui.handMoment;
+  need(hand?.kind === 'hand' && hand.op === 1 && hand.cards.length === 3 && !hand.banishAsk
+    && state.xp.handsShown === hand.handNo && state.xp.level === hand.level && !state.xp.handQueue.length
+    && state.run.gateTick >= hand.inputFrom && !state.run.end && !state.run.pause && !state.run.frozen
+    && ui.handOpen == null && (!ui.handChain || (ui.handChain.from === 1 && ui.handChain.to === 1))
+    && frame?.name === 'rest' && !frame.before && frame.chosen === null && frame.parts.swap === null
+    && frame.stage.centre === 0 && frame.stage.words?.light === 1 && frame.parts.tools === 1 && frame.parts.roll === 1
+    && frame.parts.cards.length === hand.cards.length && frame.parts.cards.every(c => c.light === 1 && c.rise === 1 && !c.fall && c.pulse === null)
+    && layout.family === 'computer' && layout.pxPerUnit === 1 && layout.scale === 1
+    && layout.widthPx === width && layout.heightPx === height && Object.values(layout.insetsPx).every(v => !v)
+    && [layout.block, layout.safe].every(b => !b.x && !b.y && b.width === width && b.height === height)
+    && source.text_scale === file.text_scale && [source, file].every(f => f.shape === 'computer' && !('lessonLane' in f)));
+  const first = hand.handNo === 1, base = file.text_scale === 1;
+  const list = file.elements, due = firstHandLesson(state, ui), teachers = platesOf(list);
+  const keys = [FIRST_CARD, CARD_TOOLS];
+  if (first) {
+    need(base && due && due.keys.length === keys.length && teachers.length === keys.length
+      && keys.every((key, i) => due.keys[i] === key && teachers[i].lines.length === 1
+        && teachers[i].lines[0].text_key === key && list.includes(teachers[i].plate) && lit(teachers[i].plate)));
+  } else {
+    need(hand.handNo === 2 && (base || file.text_scale === 1.25) && !due && !teachers.length
+      && keys.every(key => ui.lessonsSeen?.includes(key)));
+  }
+  const above = first ? box(teachers[0].plate) : undefined, below = first ? box(teachers[1].plate) : undefined;
+  const rows = handCards(list).map(box);
+  need(rows.length === hand.cards.length && rows.every(e => list.includes(e) && lit(e)));
+  const tag = Math.min(...rows.map(row => {
+    const tags = (row.children ?? []).filter(k => lit(k) && (k.part === 'pill.dark.plain' || k.part === 'ribbon.card')
+      && box(k).box[1] < 0);
+    need(tags.length);
+    return row.box[1] + Math.min(...tags.map(k => paint(box(k)).top));
+  }));
+  const named = (name: string) => one(list.filter(e => e.name === name));
+  const bank = tools.order.map(id => {
+    const host = named('tool ' + id);
+    need(lit(host) && host.kind === 'tool' && host.children);
+    const cap = one(host.children.filter(k => lit(k) && (k.part === 'key.square' || k.part === 'key.wide')));
+    const count = one(host.children.filter(k => lit(k) && (k.part === 'badge.count' || k.part === 'badge.count.wide')));
+    return { base: host.box[1] + paint(cap).end, top: host.box[1] + paint(count).top, y: host.box[1] };
+  });
+  const margin = height - Math.max(...bank.map(t => t.base));
+  const title = one(handHeading(list)), ink = wordInk(saidBy(title), sizeAt(title, file), styles.styles.title.weight);
+  need(ink && title.depth === HAND_DEPTHS.words && measure(file, title) <= title.box[2]);
+  const heading = move(title, (width - title.box[2]) / 2, margin - (title.box[3] - ink.caps) / 2);
+  const shade = at({ ...ground, name: 'head plate' }, heading.box[0] - side, heading.box[1] - pad,
+    heading.box[2] + 2 * side, heading.box[3] + 2 * pad);
+  need(shade.box[1] >= foot(named('experience bar')) + gap && right(named('health bar')) + gap <= shade.box[0]
+    && right(shade) + gap <= named('gold plate').box[0]);
+
+  const floor = Math.max(...rows.map(foot)), start = floor + ring;
+  const stop = Math.min(...bank.map(t => t.y)) - (below ? 2 * gap : gap);
+  const lower = Math.min(...bank.map(t => t.top)) - stop;
+  need(lower > 0 && (!below || (below.box[1] >= floor && foot(below) <= stop)));
+  const body = one((box(handCards(source.elements)[0]).children ?? []).filter(e => e.name.endsWith(' stat 1')));
+  const panels = readings(file, state, rows, body, start, stop, below);
+  const focus = ui.handFocus;
+  need(!focus || ('card' in focus && Number.isInteger(focus.card) && panels[focus.card]));
+  const detail = focus && 'card' in focus ? panels[focus.card] : [];
+
+  const counter = named('title banner counter'), level = named('level');
+  need(counter.hidden && counter.part === 'pill.dark' && level.text_key === 'run.hud.level'
+    && level.vars?.run_level === state.xp.level);
+  const value = { name: 'head level', text_key: level.text_key, vars: { run_level: state.xp.level },
+    size: level.size, scales: level.scales, style: level.style };
+  const h = counter.box[3], w = Math.max(counter.box[2], measure(file, value) + 2 * h);
+  const model = at({ name: 'head pill', part: counter.part, children: [at(value, h / 2, 0, w - h, h)] },
+    (width - w) / 2, 0, w, h);
+  const pill = move(model, model.box[0], tag - lower - paint(model).end);
+  need(pill.box[1] >= foot(above ?? shade) + gap && foot(pill) < tag);
+
+  // The first lesson hid the build's frame, not its bound gear. Lift the
+  // whole live row into the free bay; keep the divider, rank and ready art.
+  const build: El[] = [];
+  if (base) {
+    const frame = named('build strip panel');
+    need(frame.children?.length === 1 && frame.children[0].name === 'build strip');
+    const strip = box(frame.children[0]);
+    need(lit(strip) && strip.children?.filter(slots).length === 12);
+    const ceiling = foot(shade) + gap, limit = (above ?? pill).box[1] - gap;
+    const tall = strip.box[3] + 2 * pad, span = strip.box[2] + 2 * side;
+    need(tall <= limit - ceiling && span <= width);
+    build.push(at({ ...ground, name: frame.name, children: [move(strip, side, pad)] },
+      (width - span) / 2, (ceiling + limit - tall) / 2, span, tall));
+  } else {
+    const gear = list.filter(slots).map(box);
+    need(gear.length === 12 && gear.every(e => paint(e).end + gap <= tag && right(e) + gap <= pill.box[0]));
+  }
+  const drop = handWordsDrop(list.map(e => e === title ? heading : e), heading);
+  // Keep the draw order and object identities of controls, lesson plates,
+  // and every other depth. Append nothing over the native teacher.
+  const elements = list.flatMap((e): El[] => {
+    if (e === title) return [heading];
+    if (e.name === 'title banner plate') return [shade];
+    if (e.name === 'title banner crest') return [];
+    if (e === counter) return [pill];
+    if (e.name === 'build strip panel') return build;
+    if (e.depth === HAND_DEPTHS.rest) return [{ ...e, box: [...heading.box] }];
+    if (e.depth === HAND_DEPTHS.strike) return [{ ...e, box: move(heading, heading.box[0], heading.box[1] - drop).box }];
+    if (e === above || (!above && e === rows[0])) return [...detail, e];
+    return [e];
+  });
+  return { ...file, elements };
+}
+
+export function wideArcade(source: LayoutFile, file: LayoutFile, layout: WindowLayout, state: State, ui: RunUiFacts) {
+  try { return fit(source, file, layout, state, ui); }
+  catch (error) {
+    if (error !== miss) throw error;
+    return null;
+  }
+}

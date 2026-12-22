@@ -1,6 +1,7 @@
 // A bound hand, its picture, and the synchronous submission of that picture.
 // No key, step or "seen" switch is supplied by the drawing code.
 import { firstHandLesson, HAND_SCREEN } from '../ui/binders/first-hand-lesson';
+import { referenceEarn } from '../ui/transept-reference';
 import { CARD_TOOLS, FIRST_CARD, platesOf } from '../ui/binders/teach_captions';
 import { HAND_STANDARD } from '../ui/flow';
 import { bindGeneratedCredit, carriedCredit } from '../ui/binders/g2/hand-credit';
@@ -52,7 +53,8 @@ export function spentTranseptEntrance(core: Core, source: LayoutFile) {
     && lay === core.layout() && win === core.window() && lay.family === 'sideways_phone' && win.touch
     && core.store.textSizePct() === 125 && source.text_scale === 1.25
     && source === loadedLayout(HAND_SCREEN, HAND_STANDARD.moment, lay.family, 125)
-    && (['top', 'right', 'bottom', 'left'] as const).every(k => win.insets[k] === 0 && lay.insetsPx[k] === 0)
+    && ((['top', 'right', 'bottom', 'left'] as const).every(k => win.insets[k] === 0 && lay.insetsPx[k] === 0)
+      || referenceEarn(core))
     && ui.lesson === lesson && lesson.device === 'touch' && !ui.handLessonBefore && !ui.handFocus
     && ui.handMode === 'pick' && !ui.controllerLost && !state.run.pause && !state.run.frozen && !state.run.end
     && ui.lessonsSeen?.includes(FIRST_CARD) && ui.lessonsSeen.includes(CARD_TOOLS)

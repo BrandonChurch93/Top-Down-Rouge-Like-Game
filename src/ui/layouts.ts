@@ -184,6 +184,10 @@ const HEAD = './layouts/';
 const NAME_THERE = 'x';
 /** A table of carried files, each by its path with what asks the site for it. */
 type FileTable = Record<string, () => Promise<LayoutFile>>;
+interface ScreenMap {
+  default: FileTable;
+  teaching?: Partial<Record<string, () => Promise<unknown>>>;
+}
 
 // THE NAMES ARE HERE, THE TABLES COME WITH THE SCREENS (the lead's order sa105, Dec 11, 2026: "THE MAP MAY NO
 // LONGER GROW BY THE FILE"). One table of every carried file, a line a file with its script in it, lay in the
@@ -200,12 +204,14 @@ for (const [id, moments] of Object.entries(NAMES.screens as Record<string, Recor
     NAMES.tails.forEach((tail, at) => { if (marks[at] === NAME_THERE) files[`${HEAD}${id}/${moment}_${tail}.json`] = true; });
   }
 }
-const maps = import.meta.glob<FileTable>('./layout-maps/*.ts', { import: 'default' });
+const maps = import.meta.glob<ScreenMap>('./layout-maps/*.ts');
 /** The tables asked for, by screen: a table is asked of the site once. One that did not come is asked for anew. */
-const tables = new Map<string, Promise<FileTable>>();
+const tables = new Map<string, Promise<ScreenMap>>();
+const cache = new Map<string, { file: LayoutFile; teaching: unknown }>();
+const pending = new Map<string, Promise<LayoutFile>>();
 
 /** What asks the site for the file of a path that `files` names: its screen's table first, where it is not held. */
-async function fileOf(path: string): Promise<LayoutFile> {
+async function requestFile(path: string): Promise<LayoutFile> {
   const id = path.slice(HEAD.length, path.indexOf('/', HEAD.length));
   let table = tables.get(id);
   if (table === undefined) {
@@ -216,12 +222,32 @@ async function fileOf(path: string): Promise<LayoutFile> {
     table.catch(() => { if (tables.get(id) === table) tables.delete(id); });
   }
   // the table names its files from its own folder: one step up from this file's
-  const load = (await table)[`.${path}`];
+  const map = await table;
+  const key = `.${path}`;
+  const load = map.default[key];
   if (!load) throw new Error(`The map of the screen "${id}" does not name "${path}". Run node src/ui/layout-names.mjs.`);
-  return load();
+  // Only a matching caption asks for a companion. Publish the two live
+  // defaults together, never a half-held pair (even for an empty plate).
+  const companion = map.teaching?.[key];
+  const [file, teaching] = await Promise.all([load(), companion ? companion() : null]);
+  if (!file || (companion && (!teaching || typeof teaching !== 'object' || Array.isArray(teaching)))) {
+    throw new Error(`Incomplete layout at "${path}".`);
+  }
+  cache.set(path, { file, teaching });
+  return file;
+}
+
+/** Both entry points share the same request. A rejection leaves the path cold and retryable. */
+function fileOf(path: string): Promise<LayoutFile> {
+  const held = cache.get(path);
+  if (held) return Promise.resolve(held.file);
+  const waiting = pending.get(path);
+  if (waiting) return waiting;
+  const request = requestFile(path).finally(() => { pending.delete(path); });
+  pending.set(path, request);
+  return request;
 }
 const PCT = 100; // per cent: a unit, not a number of the game
-const cache = new Map<string, LayoutFile>();
 
 export function layoutPath(id: string, moment: string, family: Family, textPct: number): string {
   const base = textScales()[0]! * PCT;
@@ -288,28 +314,25 @@ export function layoutPathsOf(id: string, head: string): readonly string[] {
 }
 
 /** The file of a path where it is held (`loadLayoutPath`), or null. */
-export const heldLayout = (path: string): LayoutFile | null => cache.get(path) ?? null;
+export const heldLayout = (path: string): LayoutFile | null => cache.get(path)?.file ?? null;
+
+/** The matching touch publication, only while its native caption is held. Never starts a request. */
+export function heldTeaching(moment: string, family: Family, textPct: number): unknown {
+  return cache.get(layoutPath('teach_captions', moment, family, textPct))?.teaching ?? null;
+}
 
 /** The file of a path (`layoutPath`, `layoutPathsOf`), asked of the site once and held. */
 export async function loadLayoutPath(path: string): Promise<LayoutFile> {
-  const held = cache.get(path);
-  if (held) return held;
   if (!(path in files)) throw new Error(`There is no layout at "${path}".`);
-  const file = await fileOf(path);
-  cache.set(path, file);
-  return file;
+  return fileOf(path);
 }
 
 export function loadedLayout(id: string, moment: string, family: Family, textPct: number): LayoutFile | null {
-  return cache.get(layoutPath(id, moment, family, textPct)) ?? null;
+  return heldLayout(layoutPath(id, moment, family, textPct));
 }
 
 export async function loadLayout(id: string, moment: string, family: Family, textPct: number): Promise<LayoutFile> {
   const path = layoutPath(id, moment, family, textPct);
-  const held = cache.get(path);
-  if (held) return held;
   if (!(path in files)) throw new Error(`There is no layout "${id}/${moment}" for ${family} at text size ${textPct}%. Add it to src/ui/layouts/CARRY.json and run node src/ui/carry-layouts.mjs, then node src/ui/layout-names.mjs.`);
-  const file = await fileOf(path);
-  cache.set(path, file);
-  return file;
+  return fileOf(path);
 }

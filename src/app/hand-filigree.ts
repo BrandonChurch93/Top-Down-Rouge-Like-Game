@@ -7,7 +7,7 @@ import { compose, type ComposeOptions } from '../ui/compose';
 import { HAND_STANDARD } from '../ui/flow';
 import { loadedLayout, type LayoutFile } from '../ui/layouts';
 import { readingRims } from './hand-cistern';
-import { earnedPress } from './hand-marginalia';
+import { earnedPress, idleFinger } from './hand-marginalia';
 import { armMerlon } from './hand-merlon';
 import { lectern } from './hand-lectern';
 import { tablet } from './hand-terrace';
@@ -15,6 +15,9 @@ import { tablet } from './hand-terrace';
 // A rest is unique to one accepted down. Never arm from an open sheet,
 // or let a declined reader start over on the same contact.
 const readers = new WeakMap<object, ReturnType<typeof armMerlon> | null>();
+
+// Presentation only: account flags alone cannot prove this ride showed both.
+const openingPair = new WeakSet<object>();
 
 export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1],
   keyOf: Parameters<typeof tablet>[2], options: ComposeOptions) {
@@ -80,14 +83,26 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
         && tap.screen === HAND_STANDARD.id + '/' + HAND_STANDARD.moment
         && (!detail || ('card' in detail && rest.id === 'card:' + detail.card))
         : !detail && !taps.other(Number.NaN);
-      if (active) return { fitted, ordinary: bindHandCaption(ordinary, {
-        core, state, facts, room, layout: core.layout(), moment, view, flashing, options, earned: true,
-      }) };
+      if (active) {
+        const caption = bindHandCaption(ordinary, {
+          core, state, facts, room, layout: core.layout(), moment, view, flashing, options, earned: true,
+        });
+        // Keep the successful ordinary caption as the fallback, including
+        // during a press. The caller still keys and prepares only once.
+        return { fitted, ordinary: caption !== ordinary && !rest && !detail
+          && h.level === h.handNo + 1 && h.cost === xpNeed(h.level - 1)
+          && openingPair.has(state) && idleFinger(draw, input)
+          ? lectern(ordinary, draw, host => compose(host, core.layout(), options), caption) : caption };
+      }
     }
     return { fitted, ordinary: lectern(ordinary, draw, host => compose(host, core.layout(), options)) };
   };
   const { core, room, state, facts, view, flashing } = draw;
   const h = state?.run.overlay, pct = core.store.textSizePct();
+  if (state && h?.kind === 'hand' && h.handNo === 1 && h.op === 1 && (pct === 100 || pct === 125)
+      && core.layout().family === 'ipad' && facts.lesson?.device === 'touch' && facts.lessonsSeen
+      && !facts.lessonsSeen.includes(FIRST_CARD) && !facts.lessonsSeen.includes(CARD_TOOLS)
+      && state === core.state() && facts === core.ui() && core.handSubmittedPair()) openingPair.add(state);
   // Only the opening touch fit can trade its covered strip for the live
   // HUD rows. Tracery proves the contact and fits the lessons first; the
   // field must survive its key, prepare and seal. Keep ordinary independent.

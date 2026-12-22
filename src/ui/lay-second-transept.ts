@@ -28,6 +28,9 @@ import { kitInset } from './sheet-inset';
 import { capsOf, deepTail, lineBase, stemRows } from './strip-words';
 import { pinnedRect, type Pin, type WindowLayout } from './window-rule';
 import { hasWords, words } from './words';
+import { referenceGrid } from './transept-reference';
+import { touchLesson } from './lay-transept-lesson';
+import { pockets } from './lay-transept125';
 
 const family = 'sideways_phone', f = plan.families[family];
 const { picks: p, tools: t, floors, rule } = plan;
@@ -214,16 +217,21 @@ function settle(file: LayoutFile, original: LayoutFile, state: State, ui: RunUiF
   const pw = wide(level, 'number', p.pill_letters_pt) + 2 * p.pill_pad_pt;
   const pill = text({ ...level, part: 'pill.dark', name: 'head pill' }, 'number', p.pill_letters_pt,
     [(W - pw) / 2, margin + f.pill_pt[0] - f.margin_pt, pw, f.pill_pt[1] - f.pill_pt[0]]);
-  const ph = plate.box![3], inset = caption.box![0], oldW = plate.box![2];
-  const w = Math.min(oldW, W - 2 * (gearEnd + guard));
-  const y = half(foot(pill) + clear);
-  plate.box = [(W - w) / 2, y, w, ph];
-  studs[1].box![0] -= oldW - w;
-  const ch = half(caption.size! * p.line_height);
-  caption.box = [inset, (ph - ch) / 2, w - 2 * inset, ch];
-  caption.line_height = p.line_height;
+  const lane = referenceGrid(lay) ? touchLesson(lesson, lay, plate, lines, pill, gearEnd, gearFoot, gap) : null;
+  let upper: number;
+  if (lane) upper = lane.upper;
+  else {
+    const ph = plate.box![3], pad = caption.box![0], oldW = plate.box![2];
+    const w = Math.min(oldW, W - 2 * (gearEnd + guard));
+    const y = half(foot(pill) + clear);
+    plate.box = [(W - w) / 2, y, w, ph];
+    studs[1].box![0] -= oldW - w;
+    const ch = half(caption.size! * p.line_height);
+    caption.box = [pad, (ph - ch) / 2, w - 2 * pad, ch];
+    caption.line_height = p.line_height;
+    upper = y + (ph - capsOf(caption.size!, styles.styles.small_bold.weight)!) / 2 - foot(pill);
+  }
   for (const e of [title, pill, caption]) rows(e, file);
-  const upper = y + (ph - capsOf(caption.size!, styles.styles.small_bold.weight)!) / 2 - foot(pill);
   const countTop = floor - f.tool_pt - t.count_rise_pt;
   const top = Math.max(foot(plate) + gap, gearFoot + clear) + rise;
   const height = Math.floor((countTop - upper - top) * 2) / 2;
@@ -262,7 +270,9 @@ function settle(file: LayoutFile, original: LayoutFile, state: State, ui: RunUiF
   const pauseFoot = Math.max(pinned(pause, lay).b,
     ...plates.map(e => pinned(e, lay).b - e.box![3] / 2 + pause.box![3] / 2));
   const rightWing = (fields: E[]) => inspection(file, fields, right, pauseFoot + guard, far - right, floor, k);
-  const cardsRead = faces.map((o, i) => {
+  const sheets = lane ? pockets(file, lay, faces, cards, tools, {
+    left: plate.box![0] + plate.box![2] + guard, above: pauseFoot + guard, below: lane.tag - guard,
+  }) : faces.map((o, i) => {
     const fields = [named(o.card.item!), ...(o.element ? [fact(o.element)] : []), ...o.body.map(fact),
       ...(o.mount ? [fact(o.mount.stageWord), fact(o.mount.name), fact(o.mount.benefit)] : []), fact(o.partner!)];
     if (i === faces.length - 1) {
@@ -272,10 +282,9 @@ function settle(file: LayoutFile, original: LayoutFile, state: State, ui: RunUiF
       catch { return rightWing(fields); }
     }
     return rightWing(fields);
-  });
-  const toolsRead = order.map(id => rightWing([key('run.card.help_' + id)]));
+  }).concat(order.map(id => rightWing([key('run.card.help_' + id)]))).map(e => [e]);
   const detail = ui.handDetail;
-  const sheet = detail && ('card' in detail ? cardsRead[detail.card] : toolsRead[tools.findIndex(e => e.name === detail.tool)]);
+  const sheet = detail && ('card' in detail ? sheets[detail.card] : sheets.slice(cards.length)[tools.findIndex(e => e.name === detail.tool)]);
   need(!detail || sheet, 'unknown inspection');
   // A one-line title takes the centre of its backing in capsOnPlates.
   // Trim both pads equally at the XP boundary, not just the top one.
@@ -283,7 +292,7 @@ function settle(file: LayoutFile, original: LayoutFile, state: State, ui: RunUiF
   const elements: E[] = [field, ...on.filter(e => !slots.includes(e)), dim, ...slots,
     { name: 'head plate', fill: p.plate_fill, radius: p.plate_radius_pt,
       box: [(W - tw) / 2, margin - titlePad, tw, ink + 2 * titlePad] }, title, pill,
-    ...cards, ...tools, ...(sheet ? [sheet] : [])];
+    ...cards, ...tools, ...(sheet || [])];
   need(handLessonPlates(due, { elements }, { elements: [plate] }).length === 1, 'plate collision');
   need(secondOffer(ui, [...cards, ...tools]), 'changed geometry');
   return { ...file, elements: [...elements, plate] };

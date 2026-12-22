@@ -7,7 +7,7 @@ import { compose } from '../../compose';
 import { HAND_STANDARD } from '../../flow';
 import { COMMITTED } from '../../kit-register';
 import { bayPlan } from '../../lay-tablet-bay';
-import { loadedLayout, type LayoutElement, type LayoutFile } from '../../layouts';
+import { heldTeaching, loadedLayout, type LayoutElement, type LayoutFile } from '../../layouts';
 import { linesTold } from '../../line-break';
 import { breaks, LINE_HEIGHT, lineMeasure } from '../../own-words';
 import type { RunUiFacts } from '../../run-moments';
@@ -113,6 +113,17 @@ function place(rest: LayoutFile, plate: LayoutElement, lay: WindowLayout, device
   return made;
 }
 
+// The tablet publication has no keys member, not even an empty one.
+const tabletFields = ['screen', 'screen_id', 'shape', 'text_scale', 'device', 'moment', 'handNo', 'op', 'elements'];
+function tabletForm(value: unknown): value is Record<string, unknown> {
+  return !!value && typeof value === 'object' && !Array.isArray(value) && Reflect.ownKeys(value).length === tabletFields.length
+    && tabletFields.every(key => Object.prototype.propertyIsEnumerable.call(value, key));
+}
+
+function samePlate(value: unknown, expected: LayoutElement): value is LayoutElement {
+  return !!value && typeof value === 'object' && !Array.isArray(value) && JSON.stringify(value) === JSON.stringify(expected);
+}
+
 // Re-prepare after an open-row change, new window or new binding. A refusal
 // is not an instruction to draw without the lesson. The caller owns fallback.
 export function prepareGrotto(
@@ -134,7 +145,23 @@ export function prepareGrotto(
       !rest.elements.includes(plate) || JSON.stringify(plate) !== JSON.stringify(bay?.ordinary ?? given[0]!.plate)) return null;
   const reader = preparePillarBay(rest, state, ui);
   if (!reader) return null;
-  const moved = place(rest, plate, lay, deviceScale, owed, bay?.plate);
+  // Separate origin for the installed, centred touch reader only. Keep
+  // the held one-line predecessor for ordinary, guided and declined pages.
+  // The independent live solve still has to agree, including both studs,
+  // the direct lesson key and all type metrics, before place checks hits.
+  let centred = bay?.plate;
+  if (bay?.presenter) {
+    const form = heldTeaching(HAND_MOMENTS.first, rest.shape, pctOf(rest.text_scale));
+    if (!tabletForm(form) || form.device !== 'touch' || ui.lesson?.device !== form.device ||
+        form.screen_id !== lesson.screen_id || form.screen !== lesson.screen ||
+        form.shape !== rest.shape || form.text_scale !== rest.text_scale ||
+        form.moment !== HAND_MOMENTS.first || form.handNo !== hand.handNo || form.op !== hand.op ||
+        !Array.isArray(form.elements) || form.elements.length !== 1) return null;
+    const origin: unknown = form.elements[0];
+    if (!samePlate(origin, bay.plate)) return null;
+    centred = structuredClone(origin);
+  }
+  const moved = place(rest, plate, lay, deviceScale, owed, centred);
   if (!moved) return null;
   const index = rest.elements.indexOf(plate), cards = [...hand.cards];
   const parts = rest.elements.slice(), lines = [...(plate.children ?? [])];

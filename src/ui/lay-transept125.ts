@@ -25,9 +25,12 @@ import { loadedLayout, type LayoutElement as E, type LayoutFile } from './layout
 import { linesTold } from './line-break';
 import { lineMeasure, saidBy } from './own-words';
 import { kitInset } from './sheet-inset';
-import { capsOf, deepTail, lineBase, stemRows } from './strip-words';
+import { capsOf, deepTail, inkRow, lineBase, stemRows } from './strip-words';
 import { blockRect, designBox, pinnedRect, referenceInsets, type Pin, type WindowLayout } from './window-rule';
 import { hasWords, words } from './words';
+import { referenceEarn } from './transept-reference';
+import { spentPublication } from './transept-publication';
+import { touchLesson } from './lay-transept-lesson';
 
 const family = 'sideways_phone', f = plan.families[family];
 const { picks: p, tools: t, floors, rule } = plan;
@@ -77,7 +80,7 @@ function rows(e: E, file: LayoutFile) {
 function inspection(file: LayoutFile, fields: E[], x: number, y: number, w: number, bottom: number, k: number,
     join?: { heading?: E }): E {
   const pad = kitInset({}, file), inside = w - 2 * pad;
-  const size = floors.text_pt * scale, room = bottom - y;
+  const size = floors.text_pt * file.text_scale, room = bottom - y;
   const sizePx = size * k, line = sizePx * p.line_height;
   // A one-line room at zero yields the painter's whole-point baseline under its top.
   const under = lineBase({ rect: { x: 0, y: 0, width: inside * k, height: line },
@@ -132,7 +135,8 @@ function inspection(file: LayoutFile, fields: E[], x: number, y: number, w: numb
     box: [x, y + (room - h) / 2, w, h], children };
 }
 
-function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: number, open: boolean, k: number): E {
+function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: number, open: boolean, k: number,
+    cw: number): E {
   const id = o.card.item, pad = p.card_pad_pt, inner = cw - 2 * pad;
   need(id && o.card.isNew && !o.card.held && o.card.rank === 1 && !o.told.ready && o.partner
     && o.partners.length && same(o.badges, ['run.card.badge_new', ...(o.mount ? [MUTATION_TAG] : [])]),
@@ -260,7 +264,8 @@ export function transept125Window(c: CisternDraw['core']) {
     && !c.fixed() && !c.review && c.state()?.meta.start.firstRun === true && !c.state()?.meta.start.modelWay
     && same(c.ui().look, {}) && c.ui().toolKeys === undefined && win.touch && lay.pxPerUnit === 3
     && win.deviceScale === 3 && win.width === W * 3 && win.height === H * 3
-    && ((win.name === null && Object.values(lay.insetsPx).every(v => v === 0)) || firstInset(c));
+    && ((win.name === null && Object.values(lay.insetsPx).every(v => v === 0)) || firstInset(c)
+      || (c.state()?.xp.handsShown === 2 && referenceEarn(c)));
 }
 
 export function buildTransept125(original: LayoutFile, draw: CisternDraw, retained = false): LayoutFile {
@@ -276,7 +281,7 @@ export function buildTransept125(original: LayoutFile, draw: CisternDraw, retain
     && m?.name === 'rest' && !m.before && !m.parts.swap && m.chosen == null && m.parts.tools === 1
     && m.parts.cards.length === hand.cards.length && m.parts.cards.every(a => a.light === 1 && a.rise === 1 && !a.fall)
     && screen.id === HAND_STANDARD.id && screen.moment === HAND_STANDARD.moment, 'outside rest');
-  const inset = firstInset(c);
+  const inset = firstInset(c) || (hand.handNo === 2 && referenceEarn(c));
   need(transept125Window(c) && win.touch && k === 3 && win.deviceScale === k && W * k === win.width && H * k === win.height
     && (inset || Object.values(lay.insetsPx).every(v => v === 0)) && lay.family === family && pct === 125
     && file === loadedLayout(screen.id, screen.moment, family, pct) && file === room.sibling(screen.moment)
@@ -296,9 +301,13 @@ export function buildTransept125(original: LayoutFile, draw: CisternDraw, retain
       && clerestoryCards(hand.cards) && Number.isInteger(ui.handOpen)
       && ui.lessonsSeen?.includes(FIRST_CARD) && ui.lessonsSeen.includes(CARD_TOOLS)
       && due === null && !platesOf(original.elements).length, 'outside second earn');
+    if (inset) spentPublication(lay);
     lane = (title, pill, gearEnd, gearFoot) => {
       // No caption or phantom lesson lane. Balance pill-to-tag against
       // frame-to-count without lifting a single tag into the carried gear.
+      // On the reference inset the returned touch hint, not the tag,
+      // supplies the upper edge even when an inspection borrows its room.
+      if (inset) return spentHint(file, lay, title, pill, gearEnd, gearFoot);
       const tag = half(Math.max(gearFoot + clear, foot(pill) + guard));
       pill.box![1] += tag - guard - foot(pill);
       need(pill.box![0] >= gearEnd + clear, 'level over gear');
@@ -318,13 +327,18 @@ export function buildTransept125(original: LayoutFile, draw: CisternDraw, retain
       && gap !== null && gap >= plan.lesson.clear_pt && !platesOf(original.elements).length, 'owner mismatch');
     lessonPlate = plate;
     lane = (title, pill, gearEnd, gearFoot, far) => {
+      if (inset) {
+        const result = touchLesson(lesson, lay, plate, lines, pill, gearEnd, gearFoot, gap);
+        for (const e of [title, pill, ...lines]) rows(e, file);
+        return result;
+      }
       // Use the generated joint-lane hint typography, not a second caption
       // host or a generated form load. Both children remain direct references
       // of the same clone. Keep the studs and spend the excess at the join.
       const hint = (f.hint_pt[1] - f.hint_pt[0]) * scale;
-      const ph = half(hint + 2 * p.shade_pad_pt[1] * scale), inset = caption.box![0];
+      const ph = half(hint + 2 * p.shade_pad_pt[1] * scale), captionPad = caption.box![0];
       const widths = lines.map(l => wide(l, l.style!, hint));
-      const w = widths[0] + widths[1] + 2 * inset + p.tag_gap_pt;
+      const w = widths[0] + widths[1] + 2 * captionPad + p.tag_gap_pt;
       const left = Math.max((W - w) / 2, gearEnd + guard);
       const y = half(foot(pill) + clear + plan.foot.clear_pt);
       need(left + w <= far && hint >= floors.text_pt * scale, 'caption width');
@@ -333,11 +347,11 @@ export function buildTransept125(original: LayoutFile, draw: CisternDraw, retain
         const b = stud.box!;
         b[1] = (ph - b[3]) / 2;
         if (i) b[0] = w - studs[0].box![0] - b[2];
-        need(studs[0].box![0] + b[2] + clear <= inset, 'stud guard');
+        need(studs[0].box![0] + b[2] + clear <= captionPad, 'stud guard');
       }
-      const spare = inset - studs[0].box![0] - Math.max(...studs.map(s => s.box![2])) - clear;
+      const spare = captionPad - studs[0].box![0] - Math.max(...studs.map(s => s.box![2])) - clear;
       const shift = Math.min(spare, Math.max(0, (half(hint) - p.tag_gap_pt) / 2));
-      let next = inset - shift;
+      let next = captionPad - shift;
       for (const [i, line] of lines.entries()) {
         line.size = hint;
         line.scales = false;
@@ -390,12 +404,39 @@ export function buildTransept125(original: LayoutFile, draw: CisternDraw, retain
 }
 
 type Lane125 = (title: E, pill: E, gearEnd: number, gearFoot: number, far: number) =>
-  { upper: number; tag: number; rail: number };
+  { upper: number; tag: number; rail: number; hint?: E[] };
+
+function spentHint(file: LayoutFile, lay: WindowLayout, title: E, pill: E, gearEnd: number, gearFoot: number) {
+  const k = lay.pxPerUnit, size = (f.hint_pt[1] - f.hint_pt[0]) * scale;
+  const word = key('run.card.hint_read_all'), weight = styles.styles.small_bold.weight;
+  const caps = capsOf(size * k, weight), stems = stemRows(size * k, weight), tail = deepTail(size * k, weight);
+  need(caps && stems && tail && size >= floors.text_pt * scale, 'hint face');
+  // Snap the pill foot before adding the guard. The single centred line
+  // on a plain fill has no kit face to lift it for a tail.
+  const floor = Math.ceil(foot(pill) * k) / k;
+  pill.box![1] = floor - pill.box![3];
+  const mid = floor + guard + (stems - caps / 2) / k;
+  const w = wide(word, 'small_bold', size) + 2 * p.shade_pad_pt[0] * scale;
+  const h = size + 2 * p.shade_pad_pt[1] * scale, y = mid - h / 2;
+  // Both rows end on the same column; the lower one runs beside the shade.
+  const x = Math.max((W - w) / 2, gearEnd + clear);
+  const shade: E = { name: 'hint shade', box: [x, y, w, h], fill: p.shade_fill, radius: h / 2 };
+  const line = text({ ...word, name: 'hint' }, 'small_bold', size, [x, mid - size / 2, w, size]);
+  for (const e of [title, pill, line]) rows(e, file);
+  const base = inkRow({ x: x * k, y: line.box![1] * k, width: w * k, height: size * k }, caps, 0, 1);
+  const upper = (base - stems) / k - floor;
+  const tag = half(Math.max(gearFoot + clear, foot(shade) + clear));
+  need(pill.box![0] >= gearEnd + clear && foot(title) < pill.box![1]
+    && x + w <= (lay.safe.x + lay.safe.width) / k && y > floor
+    && base - stems >= y * k && base + Math.ceil(tail) <= foot(shade) * k, 'hint room');
+  return { upper, tag, rail: foot(shade), hint: [shade, line] };
+}
 
 // The inset block leaves no useful column beside a card. Use the ends of
 // the count row, not the system insets; include overhanging paint in the
 // exclusion and test words against the entire owner's hit, not its centre.
-function pockets(file: LayoutFile, lay: WindowLayout, faces: Face[], cards: E[], tools: E[]): E[][] {
+export function pockets(file: LayoutFile, lay: WindowLayout, faces: Face[], cards: E[], tools: E[],
+    wing?: { left: number; above: number; below: number }): E[][] {
   const k = lay.pxPerUnit, start = lay.safe.x / k, end = start + lay.safe.width / k;
   const top = Math.max(...cards.map(foot)) + guard, bottom = (lay.safe.y + lay.safe.height) / k;
   let lo = end, hi = start;
@@ -430,6 +471,22 @@ function pockets(file: LayoutFile, lay: WindowLayout, faces: Face[], cards: E[],
   const readings = faces.map((o, i) => {
     const { near, far, put } = forHit(cards[i]);
     const name = named(o.card.item!), partner = fact(o.partner!), extra = o.body.slice(1).map(fact);
+    if (wing) {
+      // The short lesson and the spent deal leave a third room beside
+      // the pill. Keep the benefit opposite the finger, at full width.
+      const upper = (fields: E[], heading?: E) => inspection(file, fields, wing.left, wing.above,
+        end - wing.left, wing.below, k, heading ? { heading } : undefined);
+      need(same(o.body[0], o.effect), 'unidentified attack');
+      if (file.text_scale === 1 && o.element) extra.unshift(fact(o.element));
+      if (!o.mount) return [upper([name]), put(near, [partner]), ...(extra.length ? [put(far, extra)] : [])];
+      if (file.text_scale === 1) {
+        const heading = o.element ? extra.shift() : undefined;
+        return [upper([fact(o.mount.stageWord), fact(o.mount.name), ...extra], heading), put(near, [partner], { heading: name }),
+          put(far, [fact(o.mount.benefit)], {})];
+      }
+      return [upper([fact(o.mount.stageWord), ...extra], name), put(near, [partner]),
+        put(far, [fact(o.mount.benefit)], {})];
+    }
     if (!o.mount) {
       const result = [put(near, [partner], { heading: name })];
       if (extra.length) result.push(put(far, extra, {}));
@@ -478,22 +535,27 @@ function table125(file: LayoutFile, state: State, ui: RunUiFacts, lay: WindowLay
   const pw = wide(level, 'number', ps) + 2 * p.pill_pad_pt * scale;
   const pill = text({ ...level, part: 'pill.dark', name: 'head pill' }, 'number', ps,
     [(W - pw) / 2, margin + f.pill_pt[0] - f.margin_pt, pw, (f.pill_pt[1] - f.pill_pt[0]) * scale]);
-  const { upper, tag, rail } = lane(title, pill, gearEnd, gearFoot, far);
+  const { upper, tag, rail, hint = [] } = lane(title, pill, gearEnd, gearFoot, far);
   const countTop = floor - f.tool_pt - t.count_rise_pt;
   const top = tag + rise;
   const height = Math.floor((countTop - upper - top) * 2) / 2;
   const faces = captureHandFaces(state), hosts = handCards(file.elements);
   need(faces.length === settingNumber('hand_size') && hosts.length === faces.length
     && upper >= guard && height > 0, 'card lane');
-  const dx = cw + f.card_gap_pt, x = (W - faces.length * dx + f.card_gap_pt) / 2;
-  const cards = faces.map((o, i) => card(file, o, hosts[i], x + dx * i, top, height, i === ui.handOpen, k));
+  // The two full-size lesson lines take the former top strip of the
+  // card. Spend the otherwise empty wings, preserving all focus gutters.
+  const width = inset ? Math.floor((far - edge - guard * (faces.length + 1)) / faces.length) : cw;
+  const dx = width + (inset ? guard : f.card_gap_pt), x = (W - (faces.length - 1) * dx - width) / 2;
+  const cards = faces.map((o, i) => card(file, o, hosts[i], x + dx * i, top, height, i === ui.handOpen, k, width));
 
   // Preserve the circular count anchor. The XP plate extends past its
   // owner's hit; space the last pair for that paint plus a full focus ring.
   const d = f.tool_pt, r = d / 2, badge = t.count_pt, side = d * t.icon_share;
-  const xpWidth = d + f.tool_gap_pt, riseOfCount = t.count_rise_pt;
+  const spentInset = inset && hand.handNo === 2;
+  const xpWidth = spentInset ? d : d + f.tool_gap_pt, riseOfCount = t.count_rise_pt;
   const offset = Math.round((r + Math.sqrt(r ** 2 - (r + riseOfCount - badge / 2) ** 2) - badge / 2) * 10) / 10;
-  const stride = Math.ceil(Math.max(xpWidth, offset + badge + guard + xpWidth / 2 - r));
+  const stride = spentInset ? half(Math.max(d, offset + badge) + guard)
+    : Math.ceil(Math.max(xpWidth, offset + badge + guard + xpWidth / 2 - r));
   const told = toolTold(state, hand), amount = Math.max(SKIP_FLOOR_XP, Math.floor(hand.cost * settingNumber('skip_xp_share')));
   const tools = order.map((id, i): E => {
     const name = 'tool ' + id, skip = id === 'skip';
@@ -501,6 +563,8 @@ function table125(file: LayoutFile, state: State, ui: RunUiFacts, lay: WindowLay
     const mark = text(skip ? { ...key('run.card.tool_skip_xp'), vars: { xp: amount }, part: 'badge.count.wide' }
       : { name: name + ' count', text: String(state.charges[id]), part: 'badge.count' },
     skip ? 'number_gold' : 'number', t.figure_pt, [skip ? r - xpWidth / 2 : offset, 0, skip ? xpWidth : badge, badge]);
+    if (spentInset && skip) need(wide(mark, 'number_gold', t.figure_pt) + 2 * kitInset({}, file) <= xpWidth,
+      'skip payout inset');
     rows(mark, file);
     return { name, kind: 'tool', role: 'secondary', box: [(W - (order.length - 1) * stride - d) / 2 + i * stride,
       countTop, d, riseOfCount + d], children: [
@@ -521,7 +585,9 @@ function table125(file: LayoutFile, state: State, ui: RunUiFacts, lay: WindowLay
     need(same(o.body[0], o.effect) && (!o.mount || saidBy(fact(o.mount.gains)).includes(saidBy(fact(o.mount.name)))),
       'unidentified gain');
   }
-  const sheets = inset ? pockets(file, lay, faces, cards, tools) : faces.map((o, i) => {
+  const wing = spentInset ? { left: pill.box![0] + pill.box![2] + guard,
+    above: pauseFoot + guard, below: tag - guard } : undefined;
+  const sheets = inset ? pockets(file, lay, faces, cards, tools, wing) : faces.map((o, i) => {
     const fields = [named(o.card.item!), ...o.body.slice(1).map(fact),
       ...(o.mount ? [fact(o.mount.stageWord), fact(o.mount.benefit)] : []), fact(o.partner!)];
     return [i === faces.length - 1 ? inspection(file, fields, edge, gearFoot + guard, x - guard - edge, floor, k)
@@ -533,6 +599,6 @@ function table125(file: LayoutFile, state: State, ui: RunUiFacts, lay: WindowLay
   const elements: E[] = [field, ...on.filter(e => !slots.includes(e)), dim, ...slots,
     { name: 'head plate', fill: p.plate_fill, radius: p.plate_radius_pt,
       box: [(W - tw) / 2, margin - titlePad, tw, ink + 2 * titlePad] }, title, pill,
-    ...cards, ...tools];
+    ...(ui.handDetail ? [] : hint), ...cards, ...tools];
   return { elements, cards, tools, sheets, hosts };
 }

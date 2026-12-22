@@ -287,6 +287,16 @@ function exercise(pct: Size) {
     const expected = f ? [f.rankWord, f.element, ...f.body.slice(1), f.mount?.stageWord,
       pct === 125 ? f.mount?.benefit : f.partner].flatMap(l => l ? [clean(words(l.key, l.vars))] : [])
       : [clean(words('run.card.help_' + stop.name.slice('tool '.length)))];
+    // A 125% keyboard detail starts with the name of the face in focus,
+    // even while a quick key for a different card is held. Tools have no item.
+    const owners = detail.children!.filter(e => !e.hidden && e.name === 'detail owner');
+    if (f && pct === 125) {
+      const item = f.card.item!, name = clean(nameOf(item));
+      expect(stop.id).toBe('card:' + i);
+      expect(owners.map(e => e.name_id)).toEqual([item]);
+      expect(reading.filter(w => clean(w.text) === name)).toHaveLength(1);
+      expected.unshift(name);
+    } else expect(owners).toHaveLength(0);
     expect(reading.map(w => clean(w.text))).toEqual(expected);
     for (const w of reading) {
       expect(w.fit ?? 1).toBe(1);

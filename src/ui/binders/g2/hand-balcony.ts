@@ -21,7 +21,7 @@ import { linesTold } from '../../line-break';
 import { LINE_HEIGHT, saidBy, wordWidth } from '../../own-words';
 import { LiveLesson, type BayButtons, type RunUiFacts } from '../../run-moments';
 import { inkAir, kitInset } from '../../sheet-inset';
-import { capsOf, paintedClear, wordInk } from '../../strip-words';
+import { capsOf, hangOf, paintedClear, stemRows, TAIL_CLEAR_PX, tailRow, wordInk } from '../../strip-words';
 import { sizeAt } from '../../text-size';
 import { referenceSize, textScales, unitsPerPt, type WindowLayout } from '../../window-rule';
 import { firstHandLesson, handRoom, handRoomPct } from '../first-hand-lesson';
@@ -571,10 +571,37 @@ function frameReading(f: Frame, file: LayoutFile): LayoutFile {
   // between its fields. Keep the whole group under its owner's gold bar
   // as far as the inset allows, even when the quick key is for a neighbour.
   const fields = strip.children.filter(e => e.text_key && show(e)).map(boxed);
-  const span = fields.reduce((sum, e) => sum + width(e), 0) + (fields.length - 1) * gap;
+  let span = fields.reduce((sum, e) => sum + width(e), 0) + (fields.length - 1) * gap;
+  // Only the proved keyboard Portal. Repeat the focused face's name at
+  // reading size, never the quick key's target. Keep the unlabelled run
+  // intact if the additional word cannot clear both returns and the rim.
+  const first = fields[0], item = hand.cards[focus.card]?.item;
+  const face = handCards(file.elements)[focus.card];
+  let owner: Boxed | undefined;
+  if (f.owner === 'keys' && f.ui.lesson?.device === 'keys' && file.text_scale === 1.25
+    && first?.style === 'small' && item && face?.name === 'card ' + item
+    && face.children?.some(k => show(k) && k.name_id === item)) {
+    const name = { ...type(first), name: 'detail owner', name_id: item };
+    const text = saidBy(name), advance = wordWidth(name, file, text);
+    const em = sizeAt(name, file), weight = styles.styles.small.weight;
+    const ink = wordInk(text, em, weight), stem = stemRows(em, weight);
+    if (advance && advance > 0 && Number.isFinite(advance) && ink && stem && !text.startsWith('[')
+      && height(first) === em && em >= inputs.floors.text_pt * pt) {
+      const label = placed(name, 0, first.box[1], Math.ceil(advance) + 2 * gap, em);
+      const top = strip.box[1], base = Math.round(top + label.box[1] + (em + ink.caps) / 2);
+      const last = tailRow(base, hangOf(text, em, weight) ?? 0);
+      if (span + width(label) + 3 * gap <= w && linesTold(label, file, text)?.length === 1
+        && base - stem >= Math.ceil(top + gold_w) + TAIL_CLEAR_PX
+        && last + TAIL_CLEAR_PX < Math.floor(top + h - 1)) {
+        owner = label;
+        span += width(label) + gap;
+      }
+    }
+  }
   let cursor = Math.max(gap, Math.min((x + right - span) / 2, w - gap - span));
-  const children = strip.children.map(e => {
-    if (!e.text_key || !show(e) || span + 2 * gap > w) return e;
+  const parts = owner ? strip.children.flatMap(e => e === first ? [owner!, e] : [e]) : strip.children;
+  const children = parts.map(e => {
+    if ((!e.text_key && e !== owner) || !show(e) || span + 2 * gap > w) return e;
     const field = boxed(e), next = move(field, cursor, field.box[1]);
     cursor = end(next) + gap;
     return next;
