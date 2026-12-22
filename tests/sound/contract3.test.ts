@@ -5,8 +5,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { dataTable, musicList, settingNumbers } from '../../src/data/index';
-import { firstRideStart } from '../../src/sim/index';
+import { dataTable, musicList, proseNumber, settingNumber, settingNumbers } from '../../src/data/index';
+import { buildData, firstRideStart, ticksOf } from '../../src/sim/index';
 import type { SimEvent } from '../../src/sim/index';
 import { mutationId } from '../../src/sim/weapons/frame';
 import { ANY, CUE_IDS, KEY_JOIN, OWN_TRACKS, SoundCounter, TRACKS_SUPPLIED, cueCounts, cuesFitting, cuesOf, isLoop, landOf, newMemory, oneTrack, pairing, signalsOf } from '../../src/sound/index';
@@ -150,6 +150,51 @@ describe('the sound on the events CONTRACT 3 added', () => {
     { type: 'bossKilled', fight: ONE, card, last: false, tick: TICK },
     { type: 'ringFell', fight: ONE, tick: TICK },
   ];
+
+  // SOUND.md l.1291, l.1547, l.1704–1706. Keep the event beside each firing: a count alone cannot
+  // tell the sweep at the last kill from one at the end of settlement. Order within one event is immaterial.
+  const clearTrace = (level: typeof start.level, slot: 'first' | 'last') => {
+    const { land, fights } = buildData().level(level);
+    const fight = slot === 'first' ? 0 : fights.length - ONE;
+    const { row, last, atS, card: boss } = fights[fight]!;
+    const lord = row.lord === true;
+    const role = lord ? 'lord' : 'boss';
+    const card = lord ? 'Castellan Vane' : boss;
+    const warning = ticksOf(atS);
+    const field = warning + ticksOf(lord ? settingNumber('lord_field_clearing_at_s') : proseNumber('boss_warning_field_clears_at_s'));
+    const lock = warning + ticksOf(settingNumber(lord ? 'lord_entry_warning_s' : 'boss_warning_s'));
+    const hit = lock + ONE; // Only the order of lock and last hit matters here, not the length of a fight.
+    const payout = lord ? hit + ticksOf(settingNumber('lord_death_s')) : hit;
+    const events: SimEvent[] = [
+      { type: 'bossWarning', fight, card, role, tick: warning },
+      { type: 'fieldCleared', left: ONE, removed: ONE, tick: field },
+      { type: 'ringLocked', fight, role, tick: lock },
+    ];
+    // boss/lords/frame.ts: finish sends ringFell before bossKilled; boss/index.ts sends them in reverse.
+    const fell: SimEvent = { type: 'ringFell', fight, tick: payout };
+    if (lord) events.push({ type: 'lordKilled', fight, card, land, mount: null, opensLand: null, tick: hit }, fell);
+    events.push({ type: 'bossKilled', fight, card, last, tick: payout });
+    if (!lord) events.push(fell);
+    if (last) events.push({ type: 'runEnded', route: 'clear', bankedGold: ONE, tick: payout + ticksOf(settingNumber('victory_settle_s')) });
+
+    const counter = new SoundCounter({ ...start, level });
+    counter.begin();
+    const cues = ['D007', 'R029', 'S019', 'S022', 'S023'];
+    return events.flatMap((event) => counter.eventMoves(event).fire
+      .filter((cue) => cues.includes(cue)).sort().map((cue) => `${event.type}: ${cue}`));
+  };
+
+  it('the middle Ogre opens the ring without a level clear', () => {
+    expect(clearTrace('LA1.3', 'first')).toEqual(['bossKilled: S019']);
+  });
+
+  it('the last Ogre opens the ring and starts the sweep and victory stinger at the kill, not at run end', () => {
+    expect(clearTrace('LA1.1', 'last')).toEqual(['bossKilled: R029', 'bossKilled: S019', 'bossKilled: S023']);
+  });
+
+  it('the lord sounds the final blow and land clear at victory lock, then only the sweep at payout', () => {
+    expect(clearTrace('LA1.10', 'last')).toEqual(['lordKilled: D007', 'lordKilled: S022', 'bossKilled: R029']);
+  });
 
   it('a lord\'s ring plays the lords\' music and not the bosses\' too; a boss\'s ring the bosses\' alone; each ends with its fight', () => {
     const lord = Object.keys(cueCounts(lordFight('Castellan Vane'), start));

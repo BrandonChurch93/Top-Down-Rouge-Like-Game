@@ -139,10 +139,14 @@ interface Moment { what: string; stinger: string; land: string | null; start: Ru
 /** The events of the rules that a line of the pairing is told from, in a land. A line this file can make none for is thrown. */
 function eventsAt(line: Pair, land: Land): { what: string; event: SimEvent }[] {
   switch (factsAt(line).event) {
-    case 'bossKilled':
-      return (line.key === ANY ? land.bosses : land.bosses.filter((card) => card === line.key)).flatMap((card) => [true, false].map((last) => (
+    case 'bossKilled': {
+      // The clear line is keyed by the kind of payout, not by card. The ring stinger still covers both kills.
+      const clear = line.trigger === 'bossKilled.last' && line.key === 'ordinary';
+      const bosses = clear || line.key === ANY ? land.bosses : land.bosses.filter((card) => card === line.key);
+      return bosses.flatMap((card) => (clear ? [true] : [true, false]).map((last) => (
         { what: `${card} killed, ${last ? 'the level\'s last' : 'the level goes on'}`, event: { type: 'bossKilled', fight: FIGHT, card, last, tick: TICK } satisfies SimEvent }
       )));
+    }
     case 'lordKilled':
       return (line.key === ANY || line.key === land.lord ? [land.lord] : []).map((card) => (
         { what: `${card} killed`, event: { type: 'lordKilled', fight: FIGHT, card, land: land.number, mount: null, opensLand: null, tick: TICK } satisfies SimEvent }

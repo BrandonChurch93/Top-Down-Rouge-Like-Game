@@ -338,7 +338,9 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       // A lord's death sounds at lordKilled (the pick at ringLocked above): the ring's end keeps the land's part.
       if (!memory.lords[event.fight]) out.push(signal('bossKilled', event.card));
       out.push(signal('bossKilled.land', memory.land));
-      if (!event.last) out.push(signal('levelGoesOn.land', memory.land));
+      // Settlement starts here. A lord's own stinger already fired at victory lock, before the payout.
+      if (event.last) out.push(signal('bossKilled.last', memory.lords[event.fight] ? LORD : 'ordinary'));
+      else out.push(signal('levelGoesOn.land', memory.land));
       break;
     case 'revivePrompt':
       out.push(signal('revivePrompt'));
@@ -379,6 +381,8 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       out.push(signal('lordPhase', event.card, String(event.phase)));
       break;
     case 'lordKilled':
+      // The kill identifies the fight even if the earlier warning and ring carried no role (contract B7).
+      memory.lords[event.fight] = true;
       out.push(signal('lordKilled', event.card));
       break;
     case 'bossEscaped':

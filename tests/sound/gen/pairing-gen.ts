@@ -460,16 +460,17 @@ const BY_HAND: Record<string, Pair[]> = {
   R013: [pair('chestOpened')], R014: [pair('app.chestShow', 'lid')], R015: [pair('app.chestShow', 'rise')], R016: [pair('app.chestShow', 'lock')],
   R017: [pair('app.goldCount', 'run')], R018: [pair('app.goldCount', 'end')], R019: [pair('app.chestShow', 'peakThree')], R020: [pair('app.chestShow', 'peakFive')],
   R021: [pair('app.chestShow', 'summary')], R022: [pair('chestCollected')], R023: [pair('evolved', ANY), pair('fused', ANY)], R024: [pair('app.evolveShow', 'beam')],
-  R025: [pair('app.evolveShow', 'card')], R026: [pair('fused', ANY)], R027: [pair('revived')], R028: [pair('auraEnded')], R029: [pair('runEnded', 'clear')],
+  R025: [pair('app.evolveShow', 'card')], R026: [pair('fused', ANY)], R027: [pair('revived')], R028: [pair('auraEnded')],
+  // SOUND.md l.1547: both kinds of last fight pay out at bossKilled, before the run ends.
+  R029: [pair('bossKilled.last', ANY)],
   R030: [pair('app.resultsLine', 'won')], R031: [pair('app.resultsLine', 'stat')], R032: [pair('app.resultsLine', 'goldLost')],
   // Ambience of the menus (6.11)
   A063: [pair('app.screen', 'title'), pair('app.screen', 'main')], A064: [pair('app.screen', 'upgrades')], A065: [pair('app.screen', 'stable')],
   // The warning, the fight, the ends, the menus (6.12)
   S017: [pair('bossWarning', ANY)], S018: [pair('ringLocked', ANY)], S019: [pair('bossKilled', ANY)], S020: [pair('ringLocked.lord', ANY)],
   S022: [pair('lordKilled', ANY)],
-  // PICK (game-plan/SOUND.md l.1706: "At the last kill of levels 1 to 9, as the gems sweep in before Victory"): the run's end by
-  // a clear. Phase 1 (src/sound/cues.ts) paired it with fieldCleared, the field's clearing at a boss warning.
-  S023: [pair('runEnded', 'clear')],
+  // SOUND.md l.1705–1706: only the ordinary clear pairs a victory stinger with the sweep.
+  S023: [pair('bossKilled.last', 'ordinary')],
   // PICK (game-plan/SOUND.md l.1694, S027: "from the Title on, through Main and every menu that has no track of its own"; l.2319
   // names those menus under S027: Upgrades, the Codex, the Stable, the Outfitter, the Loadout, the Settings; work/OWED.md O2602,
   // the lead's wh13 of Dec 10, 2026, 5:43 AM MT: "a rule of the pairing and a test"): it starts at the Title, at Main and at each

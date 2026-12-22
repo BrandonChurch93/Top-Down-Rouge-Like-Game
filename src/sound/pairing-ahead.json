@@ -1,1 +1,4 @@
-{}
+{
+  "R029": [{"trigger":"bossKilled.last","key":"*"}],
+  "S023": [{"trigger":"bossKilled.last","key":"ordinary"}]
+}

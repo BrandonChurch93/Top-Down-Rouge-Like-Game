@@ -1,7 +1,7 @@
 // Made events of the rules for the sound's tests: for a trigger of today and a key, the events that carry it.
 // The ids, the amounts and the ticks here are the test's own; no number of the game is among them.
-import { dataTable, settingNumbers } from '../../src/data/index';
-import { BARRIER_ENDS } from '../../src/sim/index';
+import { dataTable, settingNumber, settingNumbers } from '../../src/data/index';
+import { BARRIER_ENDS, ticksOf } from '../../src/sim/index';
 import type { DamageClass, EndRoute, EnemyForm, RunStart, SimEvent } from '../../src/sim/index';
 import { mutationId } from '../../src/sim/weapons/frame';
 import { ANY, KEY_JOIN, landOf } from '../../src/sound/index';
@@ -119,6 +119,17 @@ export function madeFor(trigger: TriggerName, key: string, start: RunStart): Mad
     case 'bossOpen': return made(warning(k), { type: 'bossOpen', fight: FIGHT_NO, open: true, tick: TICK });
     case 'bossKilled': return made({ type: 'bossKilled', fight: FIGHT_NO, card: k, last: false, tick: TICK });
     case 'bossKilled.land': return { start: on(k), events: [{ type: 'bossKilled', fight: FIGHT_NO, card: ANY_WORD, last: false, tick: TICK }] };
+    case 'bossKilled.last': {
+      const fight = FIGHT_NO;
+      if (k !== LORD) return made({ type: 'bossKilled', fight, card: ANY_WORD, last: true, tick: TICK });
+      const card = 'Castellan Vane';
+      const tick = TICK + ticksOf(settingNumber('lord_death_s'));
+      return made(
+        { type: 'lordKilled', fight, card, land: AMOUNT, mount: null, opensLand: null, tick: TICK },
+        { type: 'ringFell', fight, tick },
+        { type: 'bossKilled', fight, card, last: true, tick },
+      );
+    }
     case 'levelGoesOn.land': return { start: on(k), events: [{ type: 'bossKilled', fight: FIGHT_NO, card: ANY_WORD, last: false, tick: TICK }] };
     case 'revivePrompt': return made({ type: 'revivePrompt', tick: TICK });
     case 'revived': return made({ type: 'revived', tick: TICK });
