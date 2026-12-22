@@ -18,7 +18,7 @@ import { capsOf, deepTail, hangOf, paintedClear, stemRows, tailRow, wordInk } fr
 import { sizeAt } from '../../text-size';
 import { referenceSize, unitsPerPt, type WindowLayout } from '../../window-rule';
 import { firstHandLesson, underLesson } from '../first-hand-lesson';
-import { handCards, handHeading, handWordsDrop } from '../hand-parts';
+import { handCards, handHeading, handWordsDrop, laysNew } from '../hand-parts';
 import { CARD_TOOLS, FIRST_CARD, platesOf } from '../teach_captions';
 import { captureHandFaces } from './hand-face';
 
@@ -159,15 +159,33 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
       || source.elements === file.elements || 'lessonLane' in source || 'lessonLane' in file
       || h?.kind !== 'hand' || h.handNo !== 1 || h.level !== state.xp.level || h.banishAsk !== null
       || state.xp.handsShown !== h.handNo || state.xp.handQueue.length || state.stats.cards !== 0
-      || state.run.pause || state.run.frozen || state.run.end || state.run.gateTick < h.inputFrom
+      || state.run.pause || state.run.frozen || state.run.end
       || (ui.handChain && (ui.handChain.from !== 1 || ui.handChain.to !== 1))
       || h.cards.length !== 3 || !h.cards.every(c => c.item && c.isNew && !c.held)
       || (h.op !== 1 && !(h.op === 2 && toolTold(state, h).reroll === 'used'))
       || state.build.relics.length || state.build.weapons.length !== 1 || state.build.weapons[0]?.rank !== 1) return null;
-  if (m && (m.name !== 'rest' || m.before || m.chosen !== null || m.parts.swap !== null
-      || m.parts.flight !== null || m.parts.slotLit || m.parts.roll !== 1 || m.parts.tools !== 1
-      || m.stage.centre !== 0 || m.stage.words?.light !== 1 || m.parts.cards.length !== h.cards.length
-      || !m.parts.cards.every(c => c.light === 1 && c.rise === 1 && !c.fall && c.pulse === null))) return null;
+  // The live HUD is already present when the first deal arrives. The
+  // input gate and the stagger govern choices, not these pinned homes.
+  const entering = m?.name === 'entrance';
+  // Outgoing cards have no plates. Retire their native panel only in
+  // the candidate that passes the same clearance checks as the new deal.
+  const paid = presenter && !focus && h.op === 2;
+  const exchange = paid && m?.name === 'swap' && m.by === 'reroll' && m.before?.length === h.cards.length;
+  const outgoing = exchange && m.parts.swap !== null && m.parts.swap >= 0 && !laysNew(m.parts)
+    && m.before?.every(c => c.item && c.isNew && !c.held) === true;
+  const swapping = outgoing || (exchange && laysNew(m.parts));
+  const returning = swapping || (paid && m?.name === 'settle' && m.by === null && !ui.handLessonBefore);
+  // Without a moment the mouse may still be reading the now disabled Reroll.
+  const spentFocus = !m && h.op === 2 && focus && 'tool' in focus && focus.tool === 'tool reroll'
+    && file.elements.some(e => lit(e) && e.kind === 'tool' && e.name === focus.tool && e.off === true);
+  if (!returning && (entering || state.run.gateTick < h.inputFrom)
+      && (!presenter || (focus && !spentFocus) || ui.handLessonBefore || (m && h.op !== 1))) return null;
+  if (m && ((!swapping && (m.before || m.parts.swap !== null)) || m.chosen !== null || m.parts.flight !== null
+      || m.parts.slotLit || m.parts.cards.length !== h.cards.length
+      || !m.parts.cards.every(c => !c.fall && c.pulse === null))) return null;
+  if (m && !entering && ((!returning && m.name !== 'rest') || m.parts.roll !== 1 || m.parts.tools !== 1
+      || m.stage.centre !== 0 || m.stage.words?.light !== 1
+      || !m.parts.cards.every(c => c.light === 1 && c.rise === 1))) return null;
   const live = LiveLesson.geometry(ui.lesson, state, ui), screen = runScreen(state, ui);
   if (!live || live.window.touch || live.textPct !== 100 || screen.id !== HAND_STANDARD.id
       || screen.moment !== HAND_STANDARD.moment || source !== loadedLayout(screen.id, screen.moment, 'computer', live.textPct)) return null;
@@ -175,14 +193,25 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
   if (layout.family !== 'computer' || layout.scale !== 1 || layout.pxPerUnit !== 1
       || layout.widthPx !== width || layout.heightPx !== height || Object.values(layout.insetsPx).some(n => n !== 0)
       || ![layout.block, layout.safe].every(b => !b.x && !b.y && b.width === width && b.height === height)) return null;
-  const list = file.elements, due = firstHandLesson(state, ui), teachers = platesOf(list);
+  const due = firstHandLesson(state, ui), teachers = platesOf(file.elements);
+  let list = file.elements;
   const keys = [FIRST_CARD, CARD_TOOLS];
-  if (due?.keys.length !== keys.length || teachers.length !== keys.length
-      || !keys.every((key, i) => due.keys[i] === key && teachers[i].lines.length === 1
-        && teachers[i].lines[0].text_key === key && list.includes(teachers[i].plate) && lit(teachers[i].plate))) return null;
+  if (due?.keys.length !== keys.length || !keys.every((key, i) => due.keys[i] === key)) return null;
+  if (outgoing) {
+    const prior = ui.handLessonBefore;
+    if (teachers.length || !prior || prior.moment !== due.moment || prior.keys.length !== keys.length
+        || !keys.every((key, i) => prior.keys[i] === key)) return null;
+  } else if (teachers.length !== keys.length || !keys.every((key, i) => teachers[i].lines.length === 1
+      && teachers[i].lines[0].text_key === key && list.includes(teachers[i].plate) && lit(teachers[i].plate))) return null;
   const dim = list.findIndex(e => lit(e) && e.dim === 'play');
   const rack = list.findIndex(e => e.name === 'build strip panel');
-  const strip = list[rack]?.children?.[0];
+  const panel = list[rack], strip = panel?.children?.[0];
+  if (outgoing) {
+    if (!panel || !lit(panel) || panel.part !== 'panel.frame' || panel.children?.length !== 1
+        || !strip || !lit(strip) || list.filter(e => e.name === panel.name).length !== 1) return null;
+    list = list.slice();
+    list[rack] = { ...panel, hidden: true };
+  }
   if (dim < 0 || rack <= dim || !list[rack].hidden || list.some(slots)
       || strip?.name !== 'build strip' || strip.children?.filter(slots).length !== 12) return null;
   const gear = waveGear(state);

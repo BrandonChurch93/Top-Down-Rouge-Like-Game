@@ -5435,13 +5435,15 @@ it('PC100 driven H1: one New tag and lit HUD gear through Reroll and Resume', as
     const h = hand(app);
     return !!h && h.op === op && app.state()!.run.gateTick >= h.inputFrom;
   });
-  ready(c, 1);
+  advance(c, () => !!hand(c));
+  const gate = hand(c)!.inputFrom, now = () => c.state()!.run.gateTick;
+  expect(gate - now()).toBe(20);
   const tick = c.state()!.clock.tick;
   const get = (id: string, m: string) => loadedLayout(id, m, family, size);
   const homes = get('hud', 'hud_wave')!.elements.filter(e => !e.hidden && e.part === 'slot.hud');
   expect(homes).toHaveLength(12);
 
-  function check(app: Core, stage: 'earned' | 'paid' | 'resumed') {
+  function check(app: Core, stage: 'earned' | 'paid' | 'resumed', hovered = false) {
     const fresh = stage === 'earned', screen = app.screen(), state = app.state()!, ui = app.ui();
     const layout = app.layout(), h = hand(app)!;
     expect(screen).toMatchObject(HAND_STANDARD);
@@ -5471,9 +5473,22 @@ it('PC100 driven H1: one New tag and lit HUD gear through Reroll and Resume', as
     for (const key of lessons) expect(lines(page, words(key)), stage + ' ' + key).toHaveLength(1);
     badges(app, page);
     for (const id of inputs.tools.order) expect(target(page, 'run.card.tool_' + id).enabled).toBe(id !== 'reroll' || fresh);
+    const tool = target(page, reroll);
+    expect(ui.handFocus ?? null).toEqual(hovered ? { tool: tool.name } : null);
+    for (const key of ['run.card.help_reroll', 'run.card.tool_dim_used']) {
+      const shown = lines(page, words(key)), why = stage + ' gateTick ' + state.run.gateTick + ' ' + key;
+      expect.soft(shown.length, why).toBe(hovered ? 1 : 0);
+      for (const t of shown) {
+        expect.soft(inside(t.rect, layout.safe) && (!t.clip || inside(t.rect, t.clip))
+          && !t.ends && !t.fade && (t.fit ?? 1) === 1, why).toBe(true);
+        expect.soft(page.items.some(i => i.kind !== 'text' && i.alpha > 0 && i.piece?.part.startsWith('badge.count')
+          && meets(i.rect, t.rect)), why + ' clears counts').toBe(false);
+      }
+    }
 
     // Count only this face and its rim. A separate detail may say the rank.
     const news = lines(page, words('run.card.badge_new'));
+    expect.soft(news, stage + ' gateTick ' + state.run.gateTick).toHaveLength(3);
     for (const [i, card] of h.cards.entries()) {
       const t = target(page, 'card:' + i), why = stage + ' ' + card.item;
       expect([card.isNew, card.held, t.name, t.enabled]).toEqual([true, false, 'card ' + card.item, true]);
@@ -5509,15 +5524,56 @@ it('PC100 driven H1: one New tag and lit HUD gear through Reroll and Resume', as
     expect.soft([local.flatMap(k => k.art ? [k.art.address] : []),
       local.filter(k => k.piece?.part === 'pips' && k.piece.state?.includes('filled')).length],
     stage + ' starter art and rank').toEqual([[itemAddress('greatsword')], 1]);
-    return target(page, reroll);
+    const seats = ['card:0', 'card:1', 'card:2', ...inputs.tools.order.map(k => 'run.card.tool_' + k)].map(id => {
+      const t = target(page, id);
+      expect(under(page, centre(t)), id).toBe(t);
+      return { id, hit: t.hit, drawn: t.drawn };
+    });
+    expect(seats).toHaveLength(7);
+    return { tool, seats };
   }
 
-  const offer = check(c, 'earned');
+  check(c, 'earned');
+  advance(c, () => now() >= gate - 1);
+  expect(now()).toBe(gate - 1);
+  check(c, 'earned');
+  ready(c, 1);
+  expect(now()).toBe(gate);
+  const { tool: offer, seats } = check(c, 'earned');
   const prior = handPressKey(c.screen(), c.state()!.run.overlay);
   expect(press(c, offer.id)).toBe('input');
+  // Driven stepOnce reports the last composed mouse target before consuming the queued press.
+  c.handFocus(offer);
+  expect(c.step()).toBe(true);
+  expect(hand(c)?.op).toBe(2);
+  advance(c, () => hand(c)?.op === 2);
+  const paidGate = hand(c)!.inputFrom;
+  expect(paidGate - now()).toBe(20);
+  function paid(left: number) {
+    expect(hand(c)!.inputFrom - now()).toBe(left);
+    const before = unchanged(c);
+    const focused = check(c, 'paid', true);
+    expect(focused.seats).toEqual(seats);
+    expect(focused.tool.enabled).toBe(false);
+    expect(c.act(focused.tool.id)).toBe('none');
+    if (left > 0) expect(c.act('card:0')).toBe('none');
+    // Compare the same guarded deal with the mouse off, then leave it over the dim tool.
+    c.handFocus(null);
+    const neutral = check(c, 'paid');
+    expect(neutral.seats).toEqual(seats);
+    c.handFocus(neutral.tool);
+    expect(hand(c)!.inputFrom - now()).toBe(left);
+    expect(unchanged(c)).toBe(before);
+    expect(c.replay()!.inputs.filter(i => i.type === 'reroll')).toHaveLength(1);
+  }
+  paid(20);
+  advance(c, () => now() >= paidGate - 1);
+  expect(now()).toBe(paidGate - 1);
+  paid(1);
   ready(c, 2);
+  expect(now()).toBe(paidGate);
   expect(handPressKey(c.screen(), c.state()!.run.overlay)).not.toBe(prior);
-  check(c, 'paid');
+  paid(0);
   expect(c.replay()!.inputs.filter(i => i.type === 'reroll')).toHaveLength(1);
   const { status, run } = await saves.takeOver();
   expect(status).toBe('saved');
@@ -5535,6 +5591,7 @@ it('PC100 driven H1: one New tag and lit HUD gear through Reroll and Resume', as
 }, RIDES_LOOP_MS);
 
 import { handQuay } from '../../src/app/hand-quay';
+import { optionNumber, ticksOf } from '../../src/sim/contract/index';
 
 // Face mouse on an unnamed PC. The device vocabulary is keys, not the
 // last input. PC100 pointer rest bypasses the keys-only Portico route.
@@ -5583,10 +5640,11 @@ it('PC100 live Face mouse H1: one New tag and lit HUD gear across Reroll and col
     const options: ComposeOptions = { overScene: true, words, nameOf, scroll: {}, deviceScale: win.deviceScale,
       shut: c.shut, cut: p => COMMITTED.parts[p] !== undefined, well: (p, r) => wellOf(COMMITTED, p, r),
       iconWidth: (p, h) => iconWidth(COMMITTED, p, h) };
-    function refresh() {
+    type Phase = 'swap' | 'settle' | 'rest';
+    function refresh(entering = false, phase: Phase = 'rest') {
       expect(visible()).toBe(true);
       const screen = c.screen(), state = c.state()!, layout = c.layout(), ui = c.ui();
-      expect([ui.handMoment?.name, ui.handDetail ?? null]).toEqual(['rest', null]);
+      expect([ui.handMoment?.name, ui.handDetail ?? null]).toEqual([entering ? 'entrance' : phase, null]);
       const room = roomUnderBanner(screen.id, source, screen.moment, c.banner(), m => get(screen.id, m));
       expect(room.file).toBe(source);
       const file = bound(screen.id, room.file, state, ui, !c.fixed(), room.sibling, c.view(), c.flashing(), 'presenter', false);
@@ -5608,12 +5666,12 @@ it('PC100 live Face mouse H1: one New tag and lit HUD gear across Reroll and col
       at = point;
       margin.move({ ...mouse, type: 'pointermove', button: -1, buttons: 0 }, point);
     }
-    function show(label: string) {
+    function show(label: string, entering = false, phase: Phase = 'rest', outgoing = false) {
       const state = c.state()!, h = hand(c)!;
       const snapshot = () => JSON.stringify([hand(c), state.xp, state.build, state.charges, state.draws,
         state.clock.tick, seen(c), saved(), c.replay()?.inputs]);
       const before = snapshot(), credited = c.handSubmittedPair();
-      refresh();
+      refresh(entering, phase);
       const page = live.page!, frame = live.frame, returned: Composed[] = [];
       const render = (picture: Composed) => {
         expect(visible() && picture === live.page && frame === live.frame && hand(c) === h, label).toBe(true);
@@ -5630,7 +5688,12 @@ it('PC100 live Face mouse H1: one New tag and lit HUD gear across Reroll and col
       expect(returned, label).toHaveLength(1);
       expect(returned[0]).toBe(page);
       expect(snapshot()).toBe(before);
-      expect.soft([!!frame, c.handSubmittedPair()], label + ' live lesson submission').toEqual([true, true]);
+      // The old cards go without lesson plates. Their earned pair survives;
+      // the returning cards and every ordinary shot need a current receipt.
+      if (outgoing) {
+        expect(frame, label).toBeNull();
+        expect([credited, c.handSubmittedPair()], label).toEqual([true, true]);
+      } else expect.soft([!!frame, c.handSubmittedPair()], label + ' live lesson submission').toEqual([true, true]);
       expect([seen(c), saved()]).toEqual([[], []]);
       return { page: returned[0]!, frame, source };
     }
@@ -5731,11 +5794,25 @@ it('PC100 live Face mouse H1: one New tag and lit HUD gear across Reroll and col
       expect(lines(page, words(key)), label + ' no tool tip at rest').toHaveLength(0);
     badges(core, page);
     for (const id of ids) expect(target(page, id).enabled, id).toBe(fresh || id !== reroll);
+    picture(core, page, label);
+    return app.readTool(page, label);
+  }
+  function picture(core: Core, page: Composed, label: string,
+    exchange?: { faces: ReturnType<typeof captureHandFaces>; light: number }) {
+    const layout = core.layout(), faces = exchange?.faces ?? captureHandFaces(core.state()!), m = core.ui().handMoment!;
+    const entering = m.name === 'entrance';
+    expect(faces).toHaveLength(3);
+    expect(m.parts.cards).toHaveLength(3);
     const whole = (k: Item) => k.alpha > 0 && k.rect.width > 0 && k.rect.height > 0
       && inside(k.rect, layout.safe) && (!k.clip || inside(k.rect, k.clip));
     const pictures = page.items.filter((k): k is Exclude<Item, { kind: 'text' }> => k.kind !== 'text' && k.alpha > 0);
     const news = lines(page, words('run.card.badge_new'));
+    let count = 0;
     for (const [i, f] of faces.entries()) {
+      const part = m.parts.cards[i]!;
+      if (entering && !(part.light > 0 && part.rise > 0)) continue;
+      if (exchange?.light === 0) continue;
+      count++;
       const t = target(page, 'card:' + i), item = f.card.item!, why = label + ' ' + item;
       expect(f.card.isNew && !f.card.held && !f.loan && f.badges.includes('run.card.badge_new'), why).toBe(true);
       expect(t.name).toBe('card ' + item);
@@ -5743,6 +5820,11 @@ it('PC100 live Face mouse H1: one New tag and lit HUD gear across Reroll and col
         && (k.piece?.part === 'pill.dark.plain' || k.piece?.part === 'ribbon.card'));
       const own = news.filter(k => meets(k.rect, t.drawn) || t.over.includes(k) || tags.some(b => inside(k.rect, b.rect)));
       expect.soft(own.length, why + ' one New, not tag plus rank').toBe(1);
+      if (exchange) {
+        for (const k of own) expect.soft(k.alpha, why + ' tag light').toBeCloseTo(exchange.light, 8);
+        for (const k of lines(page, nameOf(item)).filter(k => inside(k.rect, t.drawn)))
+          expect(k.alpha, why + ' name light').toBeCloseTo(exchange.light, 8);
+      }
       expect.soft(own.filter(k => whole(k) && !k.ends && !k.fade && (k.fit ?? 1) === 1
         && tags.some(b => inside(k.rect, b.rect)) && !page.items.slice(page.items.indexOf(k) + 1)
           .some(b => b.alpha > 0 && meets(b.rect, k.rect) && (!b.clip || meets(b.clip, k.rect)))).length,
@@ -5750,9 +5832,14 @@ it('PC100 live Face mouse H1: one New tag and lit HUD gear across Reroll and col
       expect(lines(page, nameOf(item)).filter(k => whole(k) && inside(k.rect, t.drawn)), why).toHaveLength(1);
       expect(pictures.filter(k => whole(k) && inside(k.rect, t.drawn) && k.art?.address === itemAddress(item)), why).toHaveLength(1);
     }
-    const shade = page.items.findIndex(k => k.kind === 'rect' && k.fill?.alpha === 1 - settingNumber('level_up_field_light')
+    expect.soft(news.length, label + ' New total').toBe(count);
+    expect(page.controls.filter(t => !t.unseen && t.id.startsWith('card:')), label).toHaveLength(count);
+    const field = entering ? m.parts.field : settingNumber('level_up_field_light');
+    const shade = page.items.findIndex(k => k.kind === 'rect' && k.fill?.alpha === 1 - field
       && k.rect.width === win.width && k.rect.height === win.height);
-    expect(shade).toBeGreaterThanOrEqual(0);
+    if (field < 1 || !entering) expect(shade).toBeGreaterThanOrEqual(0);
+    else expect(page.items.some(k => k.kind === 'rect' && k.alpha > 0 && (k.fill?.alpha ?? 0) > 0
+      && k.rect.width === win.width && k.rect.height === win.height)).toBe(false);
     const slots = pictures.filter(k => k.piece?.part === 'slot.hud' || k.piece?.part === 'slot.hud.final' || k.piece?.part === 'slot');
     const lit = pictures.filter(k => whole(k) && page.items.indexOf(k) > shade);
     const correct = homes.filter(home => {
@@ -5766,7 +5853,104 @@ it('PC100 live Face mouse H1: one New tag and lit HUD gear across Reroll and col
         && (equipped ? art.length === 1 && art[0] === itemAddress('greatsword') && rank === 1 : !art.length && !rank);
     });
     expect.soft([slots.length, correct.length], label + ' total / lit normal homes with starter').toEqual([12, 12]);
-    return app.readTool(page, label);
+  }
+
+  // Submit every entrance frame on its own fresh ride: keep the original
+  // cold first receipt at rest independent of any earlier lesson credit.
+  {
+    const memory = createSaves({ door: memoryDoor(new Map<string, string>()) });
+    expect(await memory.open()).toMatchObject({ status: 'saved', local: 'new' });
+    const trace = await game(memory, SEED), app = trace.c;
+    const ride = target(composed(app), 'menu.title.ride');
+    expect(app.pressed()).toBe(true);
+    trace.focus.press(app.screen(), ride.id);
+    expect(app.act(ride.id, (centre(ride).x - ride.drawn.x) / ride.drawn.width)).toBe('screen');
+    advance(app, () => !!hand(app));
+    expect(app.handSubmittedPair()).toBe(false);
+    const h = hand(app)!, state = app.state()!;
+    expect(h.inputFrom - state.run.gateTick).toBe(20);
+    for (let step = 0; step <= 48; step++) {
+      const entering = step < 48, label = 'opening ' + step;
+      expect(app.ui().handMoment, label).toMatchObject(entering
+        ? { name: 'entrance', step, steps: 48 } : { name: 'rest', step: null, steps: null });
+      expect(hand(app)).toBe(h);
+      expect([state.clock.tick, state.charges, state.stats.cards]).toEqual([tick, initial, 0]);
+      const { page } = trace.show(label, entering);
+      picture(app, page, label);
+      if (entering) {
+        // Even a lit control waits for the app, including entrance at gate equality.
+        expect(app.act('card:0'), label).toBe('none');
+        expect(app.step()).toBe(true);
+      }
+    }
+    expect(state.run.gateTick).toBeGreaterThanOrEqual(h.inputFrom);
+
+    // Follow the real mouse press on this separate ride. Keep the cold receipt
+    // and save/Resume path below independent of submissions during the swap.
+    trace.move(neutral);
+    const opening = inspect(trace, 'earned'), offered = structuredClone(captureHandFaces(state));
+    const oldCards = structuredClone(hand(app)!.cards), beforeDown = unchanged(app);
+    const rolls = () => app.replay()!.inputs.filter(i => i.type === 'reroll');
+    expect(rolls()).toHaveLength(0);
+    trace.spend(opening.page);
+    expect(unchanged(app)).toBe(beforeDown);
+    expect(app.step()).toBe(true);
+    const paidHand = hand(app)!, gate = paidHand.inputFrom, start = state.run.gateTick;
+    expect(paidHand).toMatchObject({ handNo: 1, level: 2, op: 2, banishAsk: null });
+    expect(gate - start).toBe(20);
+    expect(rolls()).toHaveLength(1);
+    expect(opening.frame?.current(opening.source, opening.page)).toBe(false);
+    const bought = captureHandFaces(state), keep = unchanged(app), draws = structuredClone(state.draws.levelUp);
+    expect(offered.map(f => f.card.item)).toEqual(['knight_lance', 'blight_curse', 'relic_trolls_heart']);
+    expect(bought.map(f => f.card.item)).toEqual(['iron_bulwark', 'longbow', 'spiked_flail']);
+    const swap = ticksOf(settingNumber('level_up_chain_swap_s'));
+    const settle = ticksOf(settingNumber('level_up_chain_input_opens_s'));
+    // The guard's full duration sets the hold. Only the ticks still owed
+    // AFTER the spend determine when the rules (not the animation) open.
+    const span = swap + settle, delay = ticksOf(optionNumber(state, app.data, 'cardInputDelayS'));
+    const held = Math.max(0, span - delay), unlock = Math.max(span, held + gate - start);
+    expect(swap).toBeGreaterThan(2);
+    expect(settle).toBeGreaterThan(0);
+    for (let n = 0; n <= unlock; n++) {
+      const phase = n < swap ? 'swap' : n < span ? 'settle' : 'rest';
+      const label = 'paid ' + phase + ' ' + n, moment = app.ui().handMoment!;
+      const old = 2 * n < swap, light = n < swap ? Math.abs(1 - 2 * n / swap) : 1;
+      expect([moment.name, moment.step, moment.steps, moment.by, moment.chosen, moment.parts.swap], label)
+        .toEqual(n < swap ? ['swap', n, swap, 'reroll', null, n / swap]
+          : n < span ? ['settle', n - swap, settle, null, null, null] : ['rest', null, null, null, null, null]);
+      expect(moment.before, label).toEqual(n < swap ? oldCards : null);
+      expect(state.run.gateTick, label).toBe(start + Math.max(0, n - held));
+      expect(hand(app)!.inputFrom).toBe(gate);
+      expect([state.clock.tick, state.stats.cards, state.charges, state.draws.levelUp], label)
+        .toEqual([tick, 0, { ...initial, reroll: 0 }, draws]);
+      expect([app.ui().handMode, app.ui().handFocus ?? null, toolTold(state, hand(app)!).reroll])
+        .toEqual(['pick', null, 'used']);
+      expect(unchanged(app), label).toBe(keep);
+      const { page } = trace.show(label, false, phase, old);
+      for (const key of lessons) expect(lines(page, words(key)), label + ' ' + key).toHaveLength(old ? 0 : 1);
+      for (const key of ['run.card.help_reroll', 'run.card.tool_dim_used'])
+        expect(lines(page, words(key)), label + ' no tooltip').toHaveLength(0);
+      badges(app, page);
+      expect(target(page, reroll).enabled, label).toBe(false);
+      const faces = old ? offered : bought;
+      for (const f of [...offered, ...bought]) {
+        const item = f.card.item!;
+        expect(lines(page, nameOf(item)), label + ' ' + item).toHaveLength(light > 0 && faces.includes(f) ? 1 : 0);
+      }
+      picture(app, page, label, { faces, light });
+      expect(phase === 'rest' && state.run.gateTick >= gate, label).toBe(n === unlock);
+      if (n < unlock) {
+        for (const id of ids) expect(app.act(id), label + ' locked ' + id).toBe('none');
+        expect(unchanged(app), label).toBe(keep);
+        expect(app.step()).toBe(true);
+      } else {
+        expect(state.run.gateTick).toBeGreaterThanOrEqual(gate);
+        expect(seats(page)).toEqual(seats(opening.page));
+        expect(target(page, 'card:0').enabled).toBe(true);
+        expect(app.act('card:0'), label + ' first unlocked press').toBe('input');
+        expect(rolls()).toHaveLength(1);
+      }
+    }
   }
 
   expect(c.handSubmittedPair()).toBe(false);

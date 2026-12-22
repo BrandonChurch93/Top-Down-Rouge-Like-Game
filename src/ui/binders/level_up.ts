@@ -1203,22 +1203,35 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // where a room is named. One caption at a time: none beside what a finger's rest has laid.
   if (strip === null && rested === null && focus !== null && focus !== undefined && 'tool' in focus) handDetail(elements, { state, file }, focus);
   if (carried?.shape === 'computer' && carried.text_scale === textScales()[0])
-    firstComputerCaption(elements, carried, state, facts, tools.reroll);
+    firstComputerCaption(elements, carried, state, facts, tools.reroll, laid);
 }
 
 // 037:4. Bind the rank normally (including pip placement and any separate
 // reading). On the stock first deal only, let a matching, fitted rim tag
 // speak for the face. No inference from the sample or a neighbouring card.
 function firstComputerCaption(elements: LayoutElement[], source: NonNullable<BindContext['carried']>,
-  state: State, ui: RunUiFacts, reroll: ToolWord): void {
+  state: State, ui: RunUiFacts, reroll: ToolWord, laid: readonly HandCard[]): void {
   const h = state.run.overlay, frame = ui.handMoment;
+  const entering = h?.kind === 'hand' && h.op === 1 && frame?.name === 'entrance' && !ui.handFocus && !ui.handDetail;
   if (h?.kind !== 'hand' || h.handNo !== 1 || h.banishAsk !== null || h.cards.length !== 3
       || !(h.op === 1 || (h.op === 2 && reroll === 'used'))
       || state.xp.handsShown !== h.handNo || state.xp.level !== h.level || state.xp.handQueue.length
-      || state.run.gateTick < h.inputFrom || state.run.end || state.run.pause || state.run.frozen
+      || state.run.end || state.run.pause || state.run.frozen
       || ui.controllerLost || ui.handMode !== 'pick' || ui.handOpen != null || ui.lesson?.device !== 'keys'
-      || (ui.handChain && (ui.handChain.from !== 1 || ui.handChain.to !== 1))
-      || (frame && (frame.name !== 'rest' || frame.before || frame.parts.swap || frame.chosen !== null))) return;
+      || (ui.handChain && (ui.handChain.from !== 1 || ui.handChain.to !== 1))) return;
+  // A paid redraw fades one whole deal at a time. Use the very cards bound
+  // above, including the outgoing ones; the input gate does not own their ink.
+  if (frame && h.op === 2 && (frame.name !== 'rest' || state.run.gateTick < h.inputFrom)) {
+    const { before, parts } = frame;
+    if (ui.handDetail || frame.chosen !== null || parts.flight !== null || parts.slotLit
+        || parts.cards.length !== h.cards.length || h.cards.some(c => c.held)
+        || !parts.cards.every(c => c.light === 1 && c.rise === 1 && c.fall === 0 && c.pulse === null)) return;
+    if (frame.name === 'swap') {
+      if (frame.by !== 'reroll' || before?.length !== h.cards.length || before.some(c => c.held)
+          || parts.swap === null || !(parts.swap >= 0 && parts.swap < 1)) return;
+    } else if ((frame.name !== 'settle' && frame.name !== 'rest') || frame.by !== null
+        || before !== null || parts.swap !== null) return;
+  } else if (frame && ((!entering && frame.name !== 'rest') || frame.before || frame.parts.swap !== null || frame.chosen !== null)) return;
   const room = LiveLesson.geometry(ui.lesson, state, ui);
   if (!room || room.textPct !== 100 || room.window.touch || room.window.deviceScale !== 1
       || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'computer', room.textPct)) return;
@@ -1226,10 +1239,13 @@ function firstComputerCaption(elements: LayoutElement[], source: NonNullable<Bin
   if (lay.family !== 'computer' || lay.scale !== 1 || lay.pxPerUnit !== 1
       || lay.widthPx !== width || lay.heightPx !== height || Object.values(lay.insetsPx).some(v => v !== 0)
       || [lay.block, lay.safe].some(b => b.x !== 0 || b.y !== 0 || b.width !== width || b.height !== height)) return;
-  const label = 'run.card.rank_new', rows = handCards(elements);
+  // handCards omits unlit siblings. Keep their places during the stagger;
+  // handParts has already applied the rise to each row's box and opacity.
+  const label = 'run.card.rank_new', rows = entering ? elements.filter(isCard) : handCards(elements);
   if (rows.length !== h.cards.length || !words(NEW_TAG).trim() || words(NEW_TAG) !== words(label)) return;
   for (const [i, row] of rows.entries()) {
-    const card = h.cards[i], at = elements.indexOf(row), face = boxOf(row);
+    const card = laid[i], at = elements.indexOf(row), face = boxOf(row);
+    if (!((row.opacity ?? 1) > 0)) continue;
     if (!card?.item || !card.isNew || card.held || isLoan(state, card) || row.name !== 'card ' + card.item
         || at < 0 || !face || row.hidden || row.pin || row.clip || !row.children) continue;
     const badges = row.children.filter(k => k.text_key === NEW_TAG && !k.hidden);
