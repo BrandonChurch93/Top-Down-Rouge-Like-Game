@@ -488,6 +488,28 @@ it('Earned upright 150 H2: only the fresh Reroll replacement can teach charges a
   app.draw(next);
   expect(app.glass()).toBe(next);
   expect(snapshot()).toBe(before);
+  // C1 and 037:5: the charge is still readable at zero; only the action is spent.
+  const hold = control(next, 'run.card.tool_hold');
+  expect(hold.enabled).toBe(true);
+  const liveBadge = next.page.items.filter(i => i.kind === 'rect' && i.alpha > 0 &&
+    i.piece?.part === 'badge.count' && near(hold.drawn, i.rect));
+  expect(liveBadge).toHaveLength(1);
+  const liveCount = next.visible.filter(t => label(t) === String(state.charges.hold) && inside(t.rect, liveBadge[0].rect));
+  expect(liveCount).toHaveLength(1);
+  const zero = next.visible.find(t => label(t) === '0' && inside(t.rect, badge[0].rect))!;
+  expect(badge[0].alpha, 'Spent Reroll: keep the count backing as solid as Hold').toBe(liveBadge[0].alpha);
+  expect(zero.alpha).toBe(liveCount[0].alpha);
+  expect(zero.color.alpha).toBe(liveCount[0].color.alpha);
+  expect(zero.treatment).toBe('disabled');
+  expect(zero.color.color).not.toBe(liveCount[0].color.color);
+  expect(legible(zero, c.layout().safe)).toBe(true);
+  for (const part of ['button.round.iron', 'icon.tool.reroll.light']) {
+    const dim = next.page.items.filter(i => i.kind === 'rect' && i.alpha > 0 &&
+      i.piece?.part === part && near(spent.drawn, i.rect));
+    expect(dim, part).toHaveLength(1);
+    expect(dim[0].alpha, part).toBeLessThan(badge[0].alpha);
+  }
+  expect(at(next.page, centre(spent.hit))).toBeNull();
   uncredited();
   expect(c.ui().handOpen).toBe(0);
   tap(next, 'card:0');

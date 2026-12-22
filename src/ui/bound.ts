@@ -3,6 +3,8 @@
 // it exports `screens` (the screen ids it binds) and `bind` (src/ui/bind.ts, Binder). A file is found by
 // being there: nothing is listed by hand, so two people add binders without touching one file.
 import type { BinderModule } from './bind';
+import { underTrouble } from './binders/g2/banner-room';
+import { ordinaryFirstGear } from './binders/g2/hand-arcade-wide';
 import { ordinaryGuild } from './binders/g2/hand-guild';
 import { secondNave } from './binders/g2/hand-nave';
 import { ordinaryTympanum } from './binders/g2/hand-tympanum';
@@ -66,7 +68,11 @@ export function bound(screen: string, file: LayoutFile, state: State | null, ui:
     // must never inherit an ordinary first-card receipt.
     return (route === 'presenter' ? null : ordinaryTympanum(file, ordinary, state, ui as RunUiFacts, sibling))
       ?? ordinaryGuild(file, ordinary, state, ui as RunUiFacts, route === 'presenter' && secondPad)
-      ?? secondNave(file, ordinary, state, ui as RunUiFacts) ?? ordinary;
+      ?? secondNave(file, ordinary, state, ui as RunUiFacts)
+      // Only the ordinary presenter and its identical tool-help rebind.
+      ?? (file.text_scale === 1 && !underTrouble(sibling)
+        ? ordinaryFirstGear(file, ordinary, state, ui as RunUiFacts, route === 'presenter') : null)
+      ?? ordinary;
   if (live && state && file.shape === 'sideways_phone' && file.text_scale === 1 &&
       state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 2 && screen === file.screen_id)
     return secondTransept(file, ordinary, state, ui as RunUiFacts, sibling, view, flashing);

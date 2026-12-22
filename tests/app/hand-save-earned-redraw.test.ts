@@ -1,7 +1,7 @@
 // H1–H4: leave at the tool checkpoint itself, without Pause, Save and leave or a background write.
 import { expect, it } from 'vitest';
 import { createCore, type Core } from '../../src/app/core';
-import { createSaves, memoryDoor, type Saves } from '../../src/app/save/index';
+import { createSaves, keysOf, memoryDoor, type Saves } from '../../src/app/save/index';
 import { legalPicks, slotOf } from '../../src/sim/cards/hand';
 import { kindOf } from '../../src/sim/cards/pool';
 import { toolTold } from '../../src/sim/cards/told';
@@ -11,6 +11,7 @@ import { RESUME_CARD } from '../../src/ui/binders/main_menu';
 import { RESUME } from '../../src/ui/binders/resume_panel';
 import { MAIN_MENU, RIDE } from '../../src/ui/binders/title';
 import { handLimit, SEED, windowOf } from './helpers';
+import { faultyDoor } from './save/kit';
 
 const reroll = 'run.card.tool_reroll';
 const page = (saves: Saves, seed: number = SEED) => createCore({ saves, window: windowOf('wide'), seed, handMoment: true });
@@ -191,4 +192,94 @@ it('keeps the earned first Reroll and its single spend through a new page, Resum
     expect(state.charges).toEqual(paid.charges);
     expect(state.draws.levelUp).toEqual(paid.draws.levelUp);
   }
+});
+
+it('keeps the dealt hand across a torn Reroll write and resumes the paid hand after Retry save', async () => {
+  const store = new Map<string, string>();
+  const memory = memoryDoor(store);
+  const fault = faultyDoor(memory);
+  const rideKeys = keysOf('run');
+  const attempts: { key: string; text: string }[] = [];
+  let armed = false;
+  const saves = createSaves({ door: {
+    ...memory,
+    write(key, text) {
+      if (armed && rideKeys.includes(key) && text.includes('"why":"afterTool"')) {
+        attempts.push({ key, text });
+        if (attempts.length === 1) return fault.write(key, text);
+      }
+      return memory.write(key, text);
+    },
+  } });
+  expect(await saves.open()).toMatchObject({ status: 'saved', local: 'new' });
+  const c = page(saves);
+  expect(c.act(RIDE)).toBe('screen');
+  ready(c);
+  const live = c.state()!;
+  const first = decision(live);
+  const dealt = await committed(saves, 'beforeHand');
+  expect(decision(dealt.state)).toEqual(first);
+  expect(first).toMatchObject({ handNo: 1, op: 1, charges: { reroll: 1 }, picks: 0 });
+  expect(first.draws.levelUp).toHaveLength(1);
+  const before = new Map(store);
+
+  // Only the first afterTool write reaches the cutting door. No Pause or later step can rescue it.
+  fault.cutWrites = true;
+  armed = true;
+  expect(c.act(reroll)).toBe('input');
+  expect(c.step()).toBe(true);
+  const paid = decision(live);
+  const pick = 'card:' + replacement(dealt.state, first, paid);
+  const guard = remaining(live);
+  expect(guard).toBeGreaterThan(0);
+  expect(paid).toEqual({
+    ...first, op: 2, cards: paid.cards, charges: { ...first.charges, reroll: 0 },
+    draws: { ...first.draws, levelUp: [...first.draws.levelUp, { object: 1, op: 1, outcome: offers(paid) }] },
+  });
+  // Drain the queue without retrying. This answer alone could be the writer's cached record.
+  const interrupted = await saves.takeOver();
+  expect(interrupted.status).toBe('cannotSave');
+  expect(c.saveStands()).toBe('cannotSave');
+  expect(interrupted.run).toEqual(dealt);
+  expect(decision(live)).toEqual(paid);
+  expect(attempts).toHaveLength(1);
+  const { key, text } = attempts[0]!;
+  const half = text.slice(0, Math.floor(text.length / 2));
+  expect(before.get(key)).not.toBe(half);
+  expect(store).toEqual(new Map(before).set(key, half));
+
+  // A separate page with only the damaged bytes must get the whole unspent decision.
+  const cold = createSaves({ door: memoryDoor(new Map(store)) });
+  expect(await cold.open()).toMatchObject({ status: 'saved', local: 'loaded' });
+  expect(cold.run()).toEqual(dealt);
+
+  fault.cutWrites = false;
+  expect(await saves.retry()).toEqual({ saved: true });
+  expect(c.saveStands()).toBe('saved');
+  expect(attempts).toEqual([{ key, text }, { key, text }]);
+  expect(store.get(key)).toBe(text);
+  const saved = await committed(saves, 'afterTool');
+  expect(saved.runId).toBe(dealt.runId);
+  expect(decision(saved.state)).toEqual(paid);
+  expect(remaining(saved.state)).toBe(guard);
+
+  const reopened = createSaves({ door: memoryDoor(new Map(store)) });
+  expect(await reopened.open()).toMatchObject({ status: 'saved', local: 'loaded' });
+  expect(reopened.run()).toEqual(saved);
+  const next = page(reopened, SEED + 1);
+  expect(next.act(MAIN_MENU)).toBe('screen');
+  expect(next.act(RESUME_CARD)).toBe('screen');
+  expect(next.screen().id).toBe('resume_panel');
+  expect(next.act(RESUME)).toBe('screen');
+  expect(reopened.rides()).toBe(1);
+  const resumed = next.state()!;
+  expect(resumed.run.pause).toBeNull();
+  expect(decision(resumed)).toEqual(paid);
+  expect(remaining(resumed)).toBe(guard);
+  expect(next.act(pick)).toBe('none');
+  ready(next);
+  expect(toolTold(resumed, hand(resumed)).reroll).toBe('used');
+  expect(next.act(reroll)).toBe('none');
+  expect(next.step()).toBe(true);
+  expect(decision(resumed)).toEqual(paid);
 });

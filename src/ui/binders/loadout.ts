@@ -228,6 +228,17 @@ function mountState(view: LoadoutView, id: string): { key: string; vars?: Record
 }
 
 /**
+ * Phase 2 stand-in only (O1569; SCREENS-menus.md l.318, l.501, l.582). The one mounted picture
+ * shows the Lance on the Destrier. Until the other poses are painted, show the equipped starter's
+ * own picture in the same box rather than a different loadout. The turned stand-in has no such box name.
+ */
+function showFront(elements: LayoutElement[], view: Pick<LoadoutView, 'starter' | 'mount'>): void {
+  if (view.starter === 'knight_lance' && view.mount === 'mount_destrier') return;
+  const preview = named(elements, 'preview rider, mount and weapon');
+  if (preview !== null && STARTERS.includes(view.starter)) showItem(preview, view.starter);
+}
+
+/**
  * Lay a view over a copy of a file of the Loadout: the wallet, the land and level, the mount ridden under
  * the tick, a mount won and not ridden open (no padlock; the well the two other wells' names share, as the
  * Stable's), the focus line, the starter equipped, and a starter owned and not equipped as `Owned`.
@@ -236,14 +247,15 @@ function mountState(view: LoadoutView, id: string): { key: string; vars?: Record
  * `Equipped`, the longer word of the same room (game-plan/GAME-PLAN-text.md l.550, l.551).
  * THE TURN (floor reader 1's red (d) of rev 278; game-plan/GAME-PLAN-settings.md l.249, l.295: the Loadout's
  * figure turns as the Store's): a figure turned from its front shows the build's composed stand-in (the moment
- * `ride_turned_not_approved`, not approved: no rider is painted turned) in its own box; at the front, its
- * picture. `sibling` hands a moment's file of the same window; with none at hand (the Loadout under a prompt,
- * ./buy_confirm.ts) the figure stays as its file lays it.
+ * `ride_turned_not_approved`, not approved: no rider is painted turned) in its own box. With no sibling
+ * at hand (the Loadout under a prompt, ./buy_confirm.ts) the angle stays as the file lays it.
+ * Wherever the front remains or is restored, `showFront` binds the equipment that rides out.
  * THE FOUND WEAPONS for sale stand on the file's own tiles (`showFound`); `first` is the weapon a prompt over
  * the screen is buying.
  */
 export function show(elements: LayoutElement[], view: LoadoutView, sibling: (moment: string) => LayoutFile | null = () => null, first?: string): void {
   standTurned(elements, turnOf(view), sibling, STANDS.loadout);
+  showFront(elements, view);
   showFound(elements, foundOf(view), first);
   setText(named(elements, 'wallet'), count(view.gold));
   const land = levels.find((l) => l.code === landOfLevel(view.level));
@@ -282,6 +294,7 @@ const laid: Binder = (elements, ctx) => {
   if (view !== undefined) { show(elements, view, (moment) => ctx.sibling?.(moment) ?? null); return; }
   // No view of the road: the first ride's start, with no wallet kept (the layouts' mark of no value).
   const start = shownStart();
+  showFront(elements, start.loadout);
   const level = buildData().level(start.level);
   const land = levels.find((l) => l.number === level.land);
   setText(named(elements, 'wallet'), NO_VALUE);

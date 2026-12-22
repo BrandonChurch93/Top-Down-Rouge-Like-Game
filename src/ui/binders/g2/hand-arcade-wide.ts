@@ -2,19 +2,22 @@
 // lesson divides the first reading in two. Reserve both sides for every
 // choice before showing any; focus changes neither the stack nor its hits.
 import styles from '../../../data/ui/styles.json';
+import { toolTold } from '../../../sim/cards/told';
 import type { State } from '../../../sim/contract/types';
+import { bindHud } from '../../bind';
 import type { Line } from '../../card-lines';
+import { HAND_STANDARD, runScreen } from '../../flow';
 import { HAND_DEPTHS } from '../../hand-moment';
 import { COMMITTED, clearOf, lay } from '../../kit-register';
 import inputs from '../../lay-hand.inputs.json';
-import type { LayoutElement as El, LayoutFile } from '../../layouts';
+import { loadedLayout, type LayoutElement as El, type LayoutFile } from '../../layouts';
 import { linesTold } from '../../line-break';
 import { LINE_HEIGHT, saidBy, wordWidth } from '../../own-words';
-import type { RunUiFacts } from '../../run-moments';
+import { LiveLesson, type RunUiFacts } from '../../run-moments';
 import { capsOf, deepTail, hangOf, paintedClear, stemRows, tailRow, wordInk } from '../../strip-words';
 import { sizeAt } from '../../text-size';
 import { referenceSize, unitsPerPt, type WindowLayout } from '../../window-rule';
-import { firstHandLesson } from '../first-hand-lesson';
+import { firstHandLesson, underLesson } from '../first-hand-lesson';
 import { handCards, handHeading, handWordsDrop } from '../hand-parts';
 import { CARD_TOOLS, FIRST_CARD, platesOf } from '../teach_captions';
 import { captureHandFaces } from './hand-face';
@@ -131,6 +134,74 @@ function readings(file: LayoutFile, state: State, rows: Box[], model: Box,
   });
 }
 
+// Use the held wave itself. Keep the ready pair in the input to bindHud;
+// a visible ready cue is outside the unadvanced starter case, not disposable.
+function waveGear(state: State) {
+  const hud = loadedLayout('hud', 'hud_wave', 'computer', 100);
+  if (!hud || hud.shape !== 'computer' || hud.text_scale !== 1) return null;
+  const parts = structuredClone(hud.elements.filter(e => /^(weapon|relic) slot /.test(e.name)));
+  bindHud(parts, state);
+  const gear = parts.filter(lit);
+  return gear.length === 12 && new Set(gear.map(e => e.name)).size === gear.length
+    && gear.every(e => e.pin === 'top_left' && e.part === 'slot.hud' && !e.clip && !e.role && !e.control)
+    ? gear : null;
+}
+
+// H10 still retires the colliding strip. At the reference window the HUD
+// and the block share a coordinate system; test the whole bay before lending
+// any gear. Never bind a second set of bars, depths, choices or lessons.
+export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: State, ui: RunUiFacts, presenter: boolean) {
+  const h = state.run.overlay, m = ui.handMoment, focus = ui.handFocus;
+  // Alcove rebinds without a presenter to verify every non-tooltip element.
+  if ((!presenter && !(m && focus && 'tool' in focus)) || ui.handDetail || ui.handOpen != null
+      || ui.controllerLost || ui.handMode !== 'pick' || ui.lesson?.device !== 'keys'
+      || source.screen_id !== HAND_STANDARD.id || source.shape !== 'computer' || source.text_scale !== 1
+      || source.elements === file.elements || 'lessonLane' in source || 'lessonLane' in file
+      || h?.kind !== 'hand' || h.handNo !== 1 || h.level !== state.xp.level || h.banishAsk !== null
+      || state.xp.handsShown !== h.handNo || state.xp.handQueue.length || state.stats.cards !== 0
+      || state.run.pause || state.run.frozen || state.run.end || state.run.gateTick < h.inputFrom
+      || (ui.handChain && (ui.handChain.from !== 1 || ui.handChain.to !== 1))
+      || h.cards.length !== 3 || !h.cards.every(c => c.item && c.isNew && !c.held)
+      || (h.op !== 1 && !(h.op === 2 && toolTold(state, h).reroll === 'used'))
+      || state.build.relics.length || state.build.weapons.length !== 1 || state.build.weapons[0]?.rank !== 1) return null;
+  if (m && (m.name !== 'rest' || m.before || m.chosen !== null || m.parts.swap !== null
+      || m.parts.flight !== null || m.parts.slotLit || m.parts.roll !== 1 || m.parts.tools !== 1
+      || m.stage.centre !== 0 || m.stage.words?.light !== 1 || m.parts.cards.length !== h.cards.length
+      || !m.parts.cards.every(c => c.light === 1 && c.rise === 1 && !c.fall && c.pulse === null))) return null;
+  const live = LiveLesson.geometry(ui.lesson, state, ui), screen = runScreen(state, ui);
+  if (!live || live.window.touch || live.textPct !== 100 || screen.id !== HAND_STANDARD.id
+      || screen.moment !== HAND_STANDARD.moment || source !== loadedLayout(screen.id, screen.moment, 'computer', live.textPct)) return null;
+  const { layout } = live;
+  if (layout.family !== 'computer' || layout.scale !== 1 || layout.pxPerUnit !== 1
+      || layout.widthPx !== width || layout.heightPx !== height || Object.values(layout.insetsPx).some(n => n !== 0)
+      || ![layout.block, layout.safe].every(b => !b.x && !b.y && b.width === width && b.height === height)) return null;
+  const list = file.elements, due = firstHandLesson(state, ui), teachers = platesOf(list);
+  const keys = [FIRST_CARD, CARD_TOOLS];
+  if (due?.keys.length !== keys.length || teachers.length !== keys.length
+      || !keys.every((key, i) => due.keys[i] === key && teachers[i].lines.length === 1
+        && teachers[i].lines[0].text_key === key && list.includes(teachers[i].plate) && lit(teachers[i].plate))) return null;
+  const dim = list.findIndex(e => lit(e) && e.dim === 'play');
+  const rack = list.findIndex(e => e.name === 'build strip panel');
+  const strip = list[rack]?.children?.[0];
+  if (dim < 0 || rack <= dim || !list[rack].hidden || list.some(slots)
+      || strip?.name !== 'build strip' || strip.children?.filter(slots).length !== 12) return null;
+  const gear = waveGear(state);
+  if (!gear) return null;
+  try {
+    const clear = gear.map(e => {
+      const b = box(e);
+      need(b.box[0] >= 0 && b.box[1] >= 0 && right(b) <= width && foot(b) <= height);
+      return at(e, b.box[0] - gap, b.box[1] - gap, b.box[2] + 2 * gap, b.box[3] + 2 * gap);
+    });
+    if (gear.some((e, i) => underLesson([e], gear.slice(i + 1), e))
+        || list.slice(dim + 1).some(e => lit(e) && underLesson([e], clear, e))) return null;
+    return { ...file, elements: [...list.slice(0, rack), ...gear, ...list.slice(rack)] };
+  } catch (error) {
+    if (error !== miss) throw error;
+    return null;
+  }
+}
+
 function fit(source: LayoutFile, file: LayoutFile, layout: WindowLayout, state: State, ui: RunUiFacts) {
   const hand = state.run.overlay, frame = ui.handMoment;
   need(hand?.kind === 'hand' && hand.op === 1 && hand.cards.length === 3 && !hand.banishAsk
@@ -204,6 +275,11 @@ function fit(source: LayoutFile, file: LayoutFile, layout: WindowLayout, state: 
 
   // The first lesson hid the build's frame, not its bound gear. Lift the
   // whole live row into the free bay; keep the divider, rank and ready art.
+  // A successful keyboard decoration already lifts its own complete build.
+  // Replace only an exact presenter projection. On any miss the ordinary
+  // page keeps its homes, unchanged.
+  const homes = first && base ? list.filter(slots) : [];
+  if (homes.length) need(JSON.stringify(homes) === JSON.stringify(waveGear(state)));
   const build: El[] = [];
   if (base) {
     const frame = named('build strip panel');
@@ -227,6 +303,7 @@ function fit(source: LayoutFile, file: LayoutFile, layout: WindowLayout, state: 
     if (e.name === 'title banner plate') return [shade];
     if (e.name === 'title banner crest') return [];
     if (e === counter) return [pill];
+    if (homes.includes(e)) return [];
     if (e.name === 'build strip panel') return build;
     if (e.depth === HAND_DEPTHS.rest) return [{ ...e, box: [...heading.box] }];
     if (e.depth === HAND_DEPTHS.strike) return [{ ...e, box: move(heading, heading.box[0], heading.box[1] - drop).box }];

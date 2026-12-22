@@ -1202,6 +1202,49 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // caption opens on demand"): the plate over the tool, as a finger at rest lays it and as `handStrip` lays it
   // where a room is named. One caption at a time: none beside what a finger's rest has laid.
   if (strip === null && rested === null && focus !== null && focus !== undefined && 'tool' in focus) handDetail(elements, { state, file }, focus);
+  if (carried?.shape === 'computer' && carried.text_scale === textScales()[0])
+    firstComputerCaption(elements, carried, state, facts, tools.reroll);
+}
+
+// 037:4. Bind the rank normally (including pip placement and any separate
+// reading). On the stock first deal only, let a matching, fitted rim tag
+// speak for the face. No inference from the sample or a neighbouring card.
+function firstComputerCaption(elements: LayoutElement[], source: NonNullable<BindContext['carried']>,
+  state: State, ui: RunUiFacts, reroll: ToolWord): void {
+  const h = state.run.overlay, frame = ui.handMoment;
+  if (h?.kind !== 'hand' || h.handNo !== 1 || h.banishAsk !== null || h.cards.length !== 3
+      || !(h.op === 1 || (h.op === 2 && reroll === 'used'))
+      || state.xp.handsShown !== h.handNo || state.xp.level !== h.level || state.xp.handQueue.length
+      || state.run.gateTick < h.inputFrom || state.run.end || state.run.pause || state.run.frozen
+      || ui.controllerLost || ui.handMode !== 'pick' || ui.handOpen != null || ui.lesson?.device !== 'keys'
+      || (ui.handChain && (ui.handChain.from !== 1 || ui.handChain.to !== 1))
+      || (frame && (frame.name !== 'rest' || frame.before || frame.parts.swap || frame.chosen !== null))) return;
+  const room = LiveLesson.geometry(ui.lesson, state, ui);
+  if (!room || room.textPct !== 100 || room.window.touch || room.window.deviceScale !== 1
+      || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'computer', room.textPct)) return;
+  const { width, height } = referenceSize('computer'), lay = room.layout;
+  if (lay.family !== 'computer' || lay.scale !== 1 || lay.pxPerUnit !== 1
+      || lay.widthPx !== width || lay.heightPx !== height || Object.values(lay.insetsPx).some(v => v !== 0)
+      || [lay.block, lay.safe].some(b => b.x !== 0 || b.y !== 0 || b.width !== width || b.height !== height)) return;
+  const label = 'run.card.rank_new', rows = handCards(elements);
+  if (rows.length !== h.cards.length || !words(NEW_TAG).trim() || words(NEW_TAG) !== words(label)) return;
+  for (const [i, row] of rows.entries()) {
+    const card = h.cards[i], at = elements.indexOf(row), face = boxOf(row);
+    if (!card?.item || !card.isNew || card.held || isLoan(state, card) || row.name !== 'card ' + card.item
+        || at < 0 || !face || row.hidden || row.pin || row.clip || !row.children) continue;
+    const badges = row.children.filter(k => k.text_key === NEW_TAG && !k.hidden);
+    const ranks = row.children.filter(k => k.text_key === label && !k.hidden && RANK_WORDS.test(k.name));
+    const tag = badges[0], rank = ranks[0], box = boxOf(tag);
+    if (badges.length !== 1 || !tag || !box || (tag.part !== 'pill.dark.plain' && tag.part !== RIBBON_PART)
+        || tag.text !== undefined || tag.clip || tag.pin || (tag.opacity ?? 1) <= 0
+        || ranks.length !== 1 || !rank || rank.text !== undefined || rank.children || rank.icon
+        || rank.part || rank.control) continue;
+    const [x, y, w, tall] = box, span = wordWidth(tag, source);
+    if (!(y < 0 && tall > 0 && face[X] + x >= 0 && face[Y] + y >= 0
+        && face[X] + x + w <= width && face[Y] + y + tall <= height
+        && span !== null && span > 0 && span + besideWord(tag) <= w)) continue;
+    elements[at] = { ...row, children: row.children.map(k => k === rank ? { ...k, hidden: true } : k) };
+  }
 }
 
 /** The list an element lies in: the file's own, or the children of the element that holds it; null where it is in none. */
@@ -1410,7 +1453,11 @@ function roundTools(elements: LayoutElement[], file: BindContext['file'], charge
       el.text_key = 'run.card.tool_skip';
       pieces.push({ ...payout, ...figure, box: [r - step / HALVES, 0, step, badge], part: 'badge.count.wide' });
     } else {
-      pieces.push(count(el, id));
+      // The numeral and its backing form one label. Keep the disabled ink,
+      // but do not halve the badge against the field along with the rim and icon.
+      const label = count(el, id);
+      if (el.off === true) label.as_label = true;
+      pieces.push(label);
     }
     if (cap) {
       const h = overlap + drop;
