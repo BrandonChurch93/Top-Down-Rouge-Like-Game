@@ -8,8 +8,8 @@
 //      If growth would hit a warning or a dimmed head, only the frame and descriptions extend outwards;
 //  (2) with the short figure no prompt grows: every thing is as high and as wide as the file laid it.
 // No word and no number of the game is typed: the figures are the test's own digits, the boxes the files'.
-import '../fit/limit-files';
-import { beforeAll, describe, expect, it, vi } from 'vitest';
+import '../fit/limit-loop';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import type { BindContext } from '../../../src/ui/bind';
 import * as abandon from '../../../src/ui/binders/abandon_confirm';
@@ -20,10 +20,8 @@ import { needOf, widestPiece, widths } from '../../../src/ui/own-words';
 import { BANNER_PART } from '../../../src/ui/save-banner';
 import { designBox } from '../../../src/ui/window-rule';
 import { makeCore } from '../../app/helpers';
-import { G2_READS_FILES_MS, boundOf, carried } from './g2-kit';
+import { boundOf, carried } from './g2-kit';
 import type { Carried } from './g2-kit';
-
-vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 const NONE = [].length;
 const ONE = [abandon].length;
