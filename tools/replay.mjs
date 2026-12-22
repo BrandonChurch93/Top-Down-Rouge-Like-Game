@@ -4,7 +4,7 @@
 //   --fps N[,N...]   also play it as a page drawing N pictures a second would (through the accumulator);
 //                    a list plays it at each rate, and every rate must end as the plain play does
 //   --all-rates      the same at every picture rate game-plan/STORES.md, section 4, names
-//   --twice          play each file twice and compare the two plays (what `determinism` does)
+//   --twice          play each file twice and compare the two plays at every gate step (what `determinism` does)
 //   --json <file>    another place for the record (default out/work/replay/replay.json)
 //   --part k/n       play the k-th of n parts of the list and no other ride (tools/lib/replay-run.mjs, partsOf):
 //                    for a machine that plays a part; its record lies beside the whole's, named by its part
@@ -60,15 +60,16 @@ export function proveFile(rules, replay, options = {}) {
   const twice = options.twice ?? false;
   const modules = options.modules ?? null;
   const lines = [];
-  const base = checkFile(rules, replay, { modules });
+  const base = checkFile(rules, replay, { modules, traceSteps: twice });
   let pass = base.equal;
   lines.push({ proof: 'checkpoints', pass: base.equal, words: base.equal ? `${base.matched} of ${base.checkpoints} checkpoints equal, the end equal` : differenceWords(base) });
   if (twice) {
     const again = playFile(rules, replay, { modules });
     const same = comparePlay(again, base.play);
-    const equal = same.equal && again.hash === base.play.hash;
+    if (!same.stepCheck) throw new Error('No paired step hashes for the second play.');
+    const equal = same.equal && again.hash === base.play.hash && again.steps === base.play.steps;
     pass &&= equal;
-    lines.push({ proof: 'twice', pass: equal, words: equal ? `two plays give ${again.checkpoints.length} equal checkpoints and the end hash ${again.hash}` : `two plays differ: ${differenceWords({ ...same, play: again }) || `end hash ${again.hash} against ${base.play.hash}`}` });
+    lines.push({ proof: 'twice', pass: equal, words: equal ? `two plays match at all ${same.stepCheck.matched} steps and give ${again.checkpoints.length} equal checkpoints and the end hash ${again.hash}` : `two plays differ: ${differenceWords({ ...same, play: again }) || `end hash ${again.hash} against ${base.play.hash}`}` });
   }
   const byRate = [];
   for (const fps of rates) {

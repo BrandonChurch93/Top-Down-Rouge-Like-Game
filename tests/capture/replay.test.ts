@@ -11,6 +11,7 @@ import {
 import { proveFile } from '../../tools/replay.mjs';
 import { REPLAY_FORMAT, buildData, firstRideStart, optionOn, stubModules } from '../../src/sim/contract/index';
 import type { InputBody, ReplayFile, RunStart } from '../../src/sim/contract/index';
+import type { createSim } from '../../src/sim/index';
 
 /**
  * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
@@ -86,6 +87,130 @@ describe('a replay played again headless', () => {
     expect(two.hash).toBe(one.hash);
     const other = playFile(rules, handMade(8, null), stubs);
     expect(other.hash).not.toBe(one.hash);
+  });
+
+  it('two plays differ when the state differs for just one gate tick between checkpoints', () => {
+    const inputs = structuredClone(short.inputs);
+    const a = playFile(rules, short, stubs);
+    const gateTick = rules.data.stepHz;
+    expect(short.checkpoints.some((c) => c.gateTick === gateTick)).toBe(false);
+    const injected: number[] = [];
+    const restored: number[] = [];
+    const logged: ReplayFile['inputs'][] = [];
+    const create: typeof createSim = rules.sim.createSim;
+    const withDrift: typeof createSim = (...args) => {
+      const run = create(...args);
+      const step = run.step.bind(run);
+      let restore: (() => void) | undefined;
+      run.step = (bodies) => {
+        // Only the caller sees the changed state, never the next step of the loop.
+        if (restore) {
+          restore();
+          restore = undefined;
+        }
+        const report = step(bodies);
+        if (run.state.run.gateTick === gateTick) {
+          expect(report.checkpoints).toHaveLength(0);
+          const before = run.hash();
+          const options = run.state.options;
+          run.state.options = { ...options, quickChests: !optionOn(run.state, run.data, 'quickChests') };
+          expect(run.hash()).not.toBe(before);
+          injected.push(run.state.run.gateTick);
+          restore = () => {
+            run.state.options = options;
+            expect(run.hash()).toBe(before);
+            restored.push(run.state.run.gateTick);
+          };
+        }
+        if (run.state.run.gateTick === short.steps) logged.push(run.replay().inputs);
+        return report;
+      };
+      return run;
+    };
+    const b = playFile({ ...rules, sim: { ...rules.sim, createSim: withDrift } }, short, stubs);
+    expect(injected).toEqual([gateTick]);
+    expect(restored).toEqual([gateTick]);
+    expect(short.inputs).toEqual(inputs);
+    expect(logged).toEqual([inputs]);
+    expect(a.checkpoints).toEqual(short.checkpoints);
+    expect(b.checkpoints).toEqual(a.checkpoints);
+    expect(b.end).toEqual(a.end);
+    expect(b.steps).toBe(a.steps);
+    expect(b.hash).toBe(a.hash);
+    expect(comparePlay(b, a).equal).toBe(false);
+  });
+
+  it('hashes every gate of both plays, even in Pause, without adding hashes to the stored file or report', () => {
+    const create: typeof createSim = rules.sim.createSim;
+    const gates: number[][] = [];
+    let hashMs = 0;
+    const watched: typeof createSim = (...args) => {
+      const run = create(...args);
+      const hash = run.hash.bind(run);
+      const seen: number[] = [];
+      gates.push(seen);
+      run.hash = () => {
+        seen.push(run.state.run.gateTick);
+        const start = performance.now();
+        const value = hash();
+        hashMs += performance.now() - start;
+        return value;
+      };
+      return run;
+    };
+    const file = structuredClone(short);
+    const proof = proveFile({ ...rules, sim: { ...rules.sim, createSim: watched } }, file, { twice: true, ...stubs });
+    expect(proof.pass).toBe(true);
+    expect(gates).toHaveLength(2);
+    const expected = Array.from({ length: short.steps }, (_, i) => i + 1);
+    for (const seen of gates) expect([...new Set(seen)]).toEqual(expected);
+    const calls = gates[0]!.length + gates[1]!.length;
+    console.info(`M4 short stubs: ${calls} state hashes in ${hashMs.toFixed(2)} ms, including final hashes`);
+    expect(file).toEqual(short);
+    const traced = playFile(rules, short, stubs);
+    const single = checkFile(rules, short, stubs);
+    expect(single.stepCheck).toBeNull();
+    expect(comparePlay(traced, short).stepCheck).toBeNull();
+    expect(() => comparePlay(traced, single.play)).toThrow(/traceSteps/);
+    expect(JSON.stringify(traced)).toBe(JSON.stringify(single.play));
+  });
+
+  it('the twice proof names the first changed gate near the end, even when both plays finish alike', () => {
+    const create: typeof createSim = rules.sim.createSim;
+    let plays = 0;
+    const gateTick = short.steps - 1;
+    const changeSecond: typeof createSim = (...args) => {
+      const run = create(...args);
+      if (++plays !== 2) return run;
+      const step = run.step.bind(run);
+      const options = run.state.options;
+      run.step = (bodies) => {
+        if (run.state.run.gateTick === gateTick) run.state.options = options;
+        const report = step(bodies);
+        if (run.state.run.gateTick === gateTick) {
+          expect(report.checkpoints).toHaveLength(0);
+          run.state.options = { ...options, quickChests: !optionOn(run.state, run.data, 'quickChests') };
+        }
+        return report;
+      };
+      return run;
+    };
+    const proof = proveFile({ ...rules, sim: { ...rules.sim, createSim: changeSecond } }, short, { twice: true, ...stubs });
+    expect(plays).toBe(2);
+    expect(proof.pass).toBe(false);
+    expect(proof.lines[0]).toMatchObject({ proof: 'checkpoints', pass: true });
+    expect(proof.lines[1]).toMatchObject({ proof: 'twice', pass: false });
+    expect(proof.lines[1]!.words).toContain(`gate tick ${gateTick}:`);
+  });
+
+  it('does not mistake a matching prefix for two equal plays', () => {
+    const prefix = playFile(rules, { ...short, steps: short.steps - 1 }, stubs);
+    const full = playFile(rules, short, stubs);
+    expect(prefix.checkpoints).toEqual(full.checkpoints);
+    const check = comparePlay(prefix, full);
+    expect(check.equal).toBe(false);
+    expect(check.stepCheck?.matched).toBe(prefix.steps);
+    expect(differenceWords(check)).toContain(`played ${prefix.steps} steps against ${full.steps}`);
   });
 
   it('a run recorded before its end is played to its last step and no further', () => {
