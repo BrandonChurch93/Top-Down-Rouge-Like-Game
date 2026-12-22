@@ -6,14 +6,16 @@ import { isDeepStrictEqual } from 'node:util';
 import { describe, expect, it } from 'vitest';
 import { createCore, type Core } from '../../src/app/core';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
+import { settingNumber } from '../../src/data/index';
 import { clockText, coins, count, named } from '../../src/ui/bind';
 import { bound } from '../../src/ui/bound';
 import { pctOf } from '../../src/ui/chest-extras';
 import { compose, type Item } from '../../src/ui/compose';
 import { formMoment } from '../../src/ui/flow';
+import { itemAddress } from '../../src/ui/item-art';
 import { loadedLayout, loadLayout } from '../../src/ui/layouts';
 import { widths, wordWidth } from '../../src/ui/own-words';
-import { textScales } from '../../src/ui/window-rule';
+import { pinnedRect, textScales } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { composed, handLimit, layoutFile, makeCore, SEED, stepTo, toHand, windowOf } from '../app/helpers';
 import { WINDOWS } from '../app/pause-page';
@@ -82,7 +84,34 @@ async function interrupt(core: Core, move = false, route?: 'presenter', device?:
   const picture = () => screen.id === 'level_up' ? compose(handFile(), layout, options) : composed(core);
   const focus = new Focus();
   let before = picture();
+  const targets = (page: typeof before) => page.controls.map(({ id, name, enabled, hit, drawn }) => ({ id, name, enabled, hit, drawn }));
   const fresh = (i: Item) => i.kind === 'text' && i.text === words('run.card.badge_new') && i.alpha > 0 && i.color.alpha > 0;
+  // 037:6. The twelve homes must stay lit above the hand's dim, in the wave's
+  // own places, even when the prompt owns focus and the hand has none.
+  function checkGear(page: typeof before) {
+    const wave = loadedLayout('hud', 'hud_wave', layout.family, pct)!;
+    const homes = wave.elements.filter(e => !e.hidden && e.part === 'slot.hud');
+    expect(homes).toHaveLength(12);
+    expect(homes.filter(e => e.name === 'weapon slot 1')).toHaveLength(1);
+    const shade = page.items.findIndex(i => i.kind === 'rect' && i.fill?.alpha === 1 - settingNumber('level_up_field_light')
+      && i.rect.width === layout.widthPx && i.rect.height === layout.heightPx);
+    expect(shade).toBeGreaterThanOrEqual(0);
+    const lit = page.items.slice(shade + 1).filter((i): i is Exclude<Item, { kind: 'text' }> =>
+      i.kind === 'rect' && i.alpha > 0 && !i.clip);
+    const slots = lit.filter(i => i.piece?.part === 'slot.hud').map(i => i.rect);
+    expect(slots).toHaveLength(12);
+    for (const home of homes) {
+      const [x, y, width, height] = home.box!;
+      const r = pinnedRect(layout, { x, y, width, height }, 'top_left');
+      expect(slots).toContainEqual(r);
+      if (home.name !== 'weapon slot 1') continue;
+      const local = lit.filter(({ rect: b }) => b.x >= r.x && b.y >= r.y
+        && b.x + b.width <= r.x + r.width && b.y + b.height <= r.y + r.height);
+      expect(local.flatMap(i => i.art ? [i.art.address] : [])).toEqual([itemAddress('greatsword')]);
+      expect(local.filter(i => i.piece?.part === 'pips' && i.piece.state?.includes('filled'))).toHaveLength(1);
+    }
+    expect(page.items.filter(fresh)).toHaveLength(3);
+  }
   if (screen.id === 'level_up') {
     const hand = core.state()!.run.overlay;
     if (hand?.kind !== 'hand') throw new Error('Expected a live hand');
@@ -102,22 +131,28 @@ async function interrupt(core: Core, move = false, route?: 'presenter', device?:
   expect(place).not.toBeNull();
   if (move) expect(place).not.toBe(first);
   const state = core.state()!;
-  const frozen = () => JSON.stringify([state.clock, state.run.gateTick, state.run.pause, state.run.overlay, state.gold, state.build, state.stats.cards]);
+  const frozen = () => JSON.stringify([state.clock, state.run.gateTick, state.run.pause, state.run.overlay, state.gold, state.build, state.charges, state.stats.cards]);
   const previous = frozen();
   if (device) {
+    expect(state.build.weapons).toMatchObject([{ item: 'greatsword', rank: 1 }]);
+    expect(state.build.relics).toEqual([]);
+    checkGear(before);
+    const initial = targets(before);
     expect(core.ui().lesson?.device).toBe('keys');
     expect(core.ui().handFocus ?? null).toBeNull();
     expect(place).toBe('card:1');
+    expect(before.controls.find(c => c.id === place)?.name).toBe('card blight_curse');
     core.setRideDevice(device);
     core.handFocus(before.controls.find(c => c.id === place)!);
     expect(core.ui().lesson?.device).toBe(device);
     expect(core.ui().handFocus).toEqual({ card: 1 });
     const file = handFile();
     before = compose(file, layout, options);
+    expect(targets(before)).toEqual(initial);
+    checkGear(before);
     const cards = before.controls.filter(c => c.enabled && c.id.startsWith('card:'));
     expect(cards).toHaveLength(3);
     expect(cards.map(c => c.over.filter(fresh).length)).toEqual([1, 1, 1]);
-    expect(before.items.filter(fresh)).toHaveLength(3);
     for (const card of cards) {
       const face = named(file.elements, card.name)!.children!;
       const tags = face.filter(k => k.text_key === 'run.card.badge_new' && !k.hidden);
@@ -134,24 +169,33 @@ async function interrupt(core: Core, move = false, route?: 'presenter', device?:
   core.setControllerLost(true);
   expect(core.screen()).toEqual({ id: LOST, moment: OVER });
   const during = picture();
+  if (device) checkGear(during);
   expect(focus.on(core.screen(), during.controls)).toBe(RESUME);
   expect(during.controls.filter((c) => c.enabled).map((c) => c.id)).toEqual([RESUME]);
   expect(core.act(place!)).toBe('none');
   core.step();
   expect(core.screen().id).toBe(LOST);
-  if (device) expect(picture().items.filter(fresh)).toHaveLength(3);
+  if (device) {
+    expect(core.ui().handFocus).toBeNull();
+    const waiting = picture();
+    expect(waiting.controls.filter(c => c.enabled).map(c => c.id)).toEqual([RESUME]);
+    checkGear(waiting);
+  }
   expect(frozen()).toBe(previous);
   takeIntent(core, focus, during.controls, { kind: 'confirm' });
   expect(core.screen()).toEqual(screen);
   if (device) {
     // As on the page, tell the core the returned focus after the prompt's step cleared it.
-    const controls = picture().controls;
+    const resumed = picture();
+    checkGear(resumed);
+    const controls = resumed.controls;
     const returned = focus.on(screen, controls);
     expect(returned).toBe(place);
     core.handFocus(controls.find(c => c.id === returned)!);
     expect(core.ui().handFocus).toEqual({ card: 1 });
   }
   const restored = picture();
+  if (device) checkGear(restored);
   if (screen.id === 'level_up') expect(restored.controls).toEqual(before.controls);
   expect(focus.on(core.screen(), restored.controls)).toBe(place);
   expect(frozen()).toBe(previous);
@@ -203,7 +247,7 @@ describe('Controller lost over a ride', () => {
   });
 
   for (const device of ['keys', 'controller'] as const) for (const handMoment of [true, false]) {
-    it(`one New per first card across ${device} focus, loss and resume (${handMoment ? 'rest' : 'no frame'})`, async () => {
+    it(`wave gear and one New per first card across ${device} focus, loss and resume (${handMoment ? 'rest' : 'no frame'})`, async () => {
       await widths();
       const core = createCore({ window: windowOf('wide'), seed: SEED, handMoment });
       core.setAttached({ controller: true });

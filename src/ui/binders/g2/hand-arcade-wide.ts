@@ -154,15 +154,20 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
   const h = state.run.overlay, m = ui.handMoment, focus = ui.handFocus;
   // Alcove rebinds without a presenter to verify every non-tooltip element.
   if ((!presenter && !(m && focus && 'tool' in focus)) || ui.handDetail || ui.handOpen != null
-      || ui.controllerLost || ui.handMode !== 'pick' || ui.lesson?.device !== 'keys'
+      || ui.controllerLost || ui.handMode !== 'pick'
       || source.screen_id !== HAND_STANDARD.id || source.shape !== 'computer' || source.text_scale !== 1
       || source.elements === file.elements || 'lessonLane' in source || 'lessonLane' in file
       || h?.kind !== 'hand' || h.handNo !== 1 || h.level !== state.xp.level || h.banishAsk !== null
       || state.xp.handsShown !== h.handNo || state.xp.handQueue.length || state.stats.cards !== 0
       || state.run.pause || state.run.frozen || state.run.end
       || (ui.handChain && (ui.handChain.from !== 1 || ui.handChain.to !== 1))
-      || h.cards.length !== 3 || !h.cards.every(c => c.item && c.isNew && !c.held)
-      || (h.op !== 1 && !(h.op === 2 && toolTold(state, h).reroll === 'used'))
+      || h.cards.length !== 3 || !h.cards.every(c => c.item && c.isNew && !c.held)) return null;
+  // Pad navigation changes the lesson device, not the gear. The prompt's
+  // underlay keeps the same resting deal even after it clears card focus.
+  if (ui.lesson?.device !== 'keys' && (ui.lesson?.device !== 'controller' || !presenter
+      || h.op !== 1 || state.run.gateTick < h.inputFrom || ui.handLessonBefore || (m && m.name !== 'rest')
+      || (focus && (!('card' in focus) || !Number.isInteger(focus.card) || !h.cards[focus.card])))) return null;
+  if ((h.op !== 1 && !(h.op === 2 && toolTold(state, h).reroll === 'used'))
       || state.build.relics.length || state.build.weapons.length !== 1 || state.build.weapons[0]?.rank !== 1) return null;
   // The live HUD is already present when the first deal arrives. The
   // input gate and the stagger govern choices, not these pinned homes.
