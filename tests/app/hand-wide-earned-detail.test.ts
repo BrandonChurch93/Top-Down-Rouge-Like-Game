@@ -4696,3 +4696,229 @@ it('phoneSideways 125 inset H2: after both lessons the shaded touch hint returns
   });
   expect(rested.size).toBe(2);
 }, RIDES_LOOP_MS);
+
+// 037 §§6,12. A quick pick takes its art from the submitted card, not the
+// passive ring. Follow Portico through release; never call a flight binder.
+async function pc125QuickDeparture(calm: boolean) {
+  const size = 125, code = 'Digit2', forms = formsOf();
+  await forms.hold(family, size);
+  const c = createCore({ window: windowOf('wide'), seed: SEED, handMoment: true, forms: forms.state });
+  c.setTextSize(size);
+  if (calm) c.setReduceMotion('on');
+  c.setAttached({ keyboard: true, controller: false });
+  c.setRideDevice('keys');
+  c.act('menu.title.ride');
+  const focus = new Focus(), lifts = new LiftChoice(), rail = handSconce(true);
+  const picks = () => c.replay()!.inputs.flatMap(i => i.type === 'pick' ? [i.position] : []);
+  const deal = () => handPressKey(c.screen(), c.state()!.run.overlay);
+  earn(c, 1);
+  const state = c.state()!, h = hand(c)!, layout = c.layout(), tick = state.clock.tick;
+  const charges = structuredClone(state.charges), original = unchanged(c);
+  expect(h.cards.map(k => k.item)).toEqual(['knight_lance', 'blight_curse', 'relic_trolls_heart']);
+  expect(h.cards[1]).toMatchObject({ kind: 'weapon', isNew: true, rank: 1 });
+  expect(state.build.weapons.map(w => w.item)).toEqual(['greatsword']);
+  expect([picks(), seen(c), c.handSubmittedPair(), c.ui().handFocus ?? null]).toEqual([[], [], false, null]);
+  expect(layout).toMatchObject({ family, widthPx: 1920, heightPx: 1080, pxPerUnit: 1 });
+  const host: { page: Composed | null; frame: HandFrame | null; key: string; owner: boolean } =
+    { page: null, frame: null, key: '', owner: false };
+
+  function install() {
+    const screen = c.screen(), ui = c.ui(), view = c.view(), flashing = c.flashing();
+    expect(screen).toMatchObject(HAND_STANDARD);
+    const get = (id: string, m: string) => loadedLayout(id, m, family, size);
+    const sibling = (m: string) => get(screen.id, m);
+    const source = sibling(formMoment(screen.id, screen.moment!, family, size))!;
+    const room = roomUnderBanner(screen.id, source, screen.moment, c.banner(), sibling);
+    expect(room.file).toBe(source);
+    const file = bound(screen.id, source, state, ui, !c.fixed(), room.sibling, view, flashing);
+    const carried = overRide(underBanner(screen.id, c.saveStands(), file, get)!);
+    const options: ComposeOptions = { overScene: true, words, nameOf, deviceScale: c.window().deviceScale,
+      scroll: {}, shut: c.shut, cut: p => COMMITTED.parts[p] !== undefined,
+      well: (p, r) => wellOf(COMMITTED, p, r), iconWidth: (p, a) => iconWidth(COMMITTED, p, a) };
+    // Like game.ts, clear tests live ownership, not whether the hand is at rest.
+    const clear = () => c.state() === state && c.ui() === ui && c.layout() === layout && hand(c) === h
+      && c.screen().id === screen.id && c.screen().moment === screen.moment && !c.fixed() && !c.halted()
+      && !c.holding() && !c.asking() && !c.banner() && !c.fading() && !state.run.pause && !state.run.frozen
+      && !state.run.end && !ui.controllerLost && c.store.textSizePct() === size && forms.state(family, size) === 'held';
+    expect(clear() && ui.lesson?.device === 'keys').toBe(true);
+    const command = () => ({ page: host.page, frame: host.frame, focus, lifts, codes: lifts.sources(),
+      controls: host.page?.controls ?? [], priorScreen: host.page ? screen.id : null,
+      openingClear: !host.owner && widthsOwed() === null, clear: clear(), mixed: false, lastDevice: 'keys' as const });
+    const keyOf = (f: LayoutFile) => JSON.stringify([screen, false, layout, size, options.scroll, c.saveStands(), f.elements]);
+    const offers: ReturnType<typeof rail.propose>[] = [];
+    const laid = handPortico({ core: c, screen, layout, room, carried, state, ui, view, flashing,
+      options, contact: null, keyboard: () => ({ lastDevice: 'keys', mixed: false }) }, r => {
+      const plan = rail.propose(r.carried, { ...r, facts: r.ui, command }, keyOf);
+      offers.push(plan);
+      return plan?.laid ?? null;
+    });
+    const leaving = ui.handMoment?.name === 'choice', plan = offers[0];
+    expect(offers).toHaveLength(leaving ? 0 : 1);
+    expect(!!plan).toBe(!leaving);
+    expect(laid).not.toBe(carried);
+    if (!plan) { rail.clear(); host.owner = false; }
+    const key = plan?.key ?? keyOf(laid), seal = plan?.seal ?? c.prepareHand(source, laid);
+    if (!host.page || host.key !== key || !(seal ? host.frame?.current(source, host.page) : !host.frame)) {
+      const page = compose(laid, layout, options), frame = seal?.(page) ?? null;
+      Object.assign(host, { page, frame, key, owner: !!plan && !!frame });
+    }
+    expect(host.owner).toBe(!leaving);
+    return { page: host.page!, frame: host.frame, source, laid, clear, leaving };
+  }
+
+  function show() {
+    const { page, frame, source, laid, clear, leaving } = install();
+    focus.sees(c.screen());
+    const ring = focus.on(c.screen(), page.controls);
+    const drawn: Composed[] = [];
+    const render = (p: Composed) => { drawn.push(p); return p; };
+    if (!leaving) expect(ring).toBe('card:0');
+    expect(frame?.current(source, page) ?? false).toBe(!leaving);
+    if (frame) frame.submit(page, { visible: clear, render });
+    else render(page);
+    expect(frame?.current(source, page) ?? false).toBe(!leaving);
+    if (!leaving) expect(c.handSubmittedPair()).toBe(true);
+    expect(drawn).toHaveLength(1);
+    expect(drawn[0]).toBe(page);
+    expect(unchanged(c)).toBe(original);
+    expect(state.clock.tick).toBe(tick);
+    const plates = platesOf(laid.elements);
+    expect(plates.flatMap(p => p.lines.map(l => l.text_key))).toEqual(lessons);
+    if (leaving) {
+      expect(plates.every(p => p.lines.every(l => l.depth === undefined))).toBe(true);
+      expect(laid.elements.some(k => k.name === 'detail strip')).toBe(false);
+      expect(laid.elements.some(k => k.name === 'head plate')).toBe(true);
+    }
+    const labels = lessons.map(k => {
+      const visible = lines(page, words(k));
+      expect(visible).toHaveLength(1);
+      return visible[0]!.rect;
+    });
+    const pictures = page.items.filter((i): i is Exclude<Item, { kind: 'text' }> => i.kind !== 'text');
+    const hud = pictures.filter(i => i.piece && ['slot.hud', 'slot.hud.final', 'bar.xp.track'].includes(i.piece.part));
+    const gear = laid.elements.filter(k => /^(weapon|relic) slot \d+$/.test(k.name));
+    const rows = laid.elements.filter(k => k.role === 'row' && k.name.startsWith('card '));
+    const cues = laid.elements.filter(k => / (in flight|slot lit)$/.test(k.name));
+    if (!leaving) {
+      expect(cues).toHaveLength(0);
+      expect(pictures.filter(i => i.art && i.fill?.alpha === 0)).toHaveLength(0);
+    }
+    return { page, frame, source, labels, pictures, hud, gear, rows, cues };
+  }
+
+  const cold = show();
+  c.handFocus(target(cold.page, 'card:0'));
+  c.step();
+  expect(c.ui().handFocus).toEqual({ card: 0 });
+  const passive = show();
+  expect(c.pressed()).toBe(true);
+  c.setRideDevice('keys');
+  const intent = keyIntent(code, 'hand', false, c.bindings());
+  if (intent?.kind !== 'quick' || intent.position !== 1) throw new Error('Missing Digit2 quick pick');
+  const down = install();
+  expect(down.page).toBe(passive.page);
+  expect(down.frame).toBe(passive.frame);
+  const card = target(down.page, 'card:' + intent.position);
+  expect([card.enabled, card.name]).toEqual([true, 'card blight_curse']);
+  c.handFocus(card);
+  c.handFocus(target(down.page, 'card:0'));
+  expect(rail.land(code, card.id, down.page, down.frame)).toBe(card.id);
+  lifts.press(code, card.id, deal());
+  const held = show(), up = install();
+  expect(up.page).toBe(held.page);
+  expect(up.frame).toBe(held.frame);
+  expect(c.ui().handFocus).toEqual({ card: 0 });
+  const address = itemAddress('blight_curse');
+  const primary = h.cards.map(k => itemAddress(k.item!));
+  expect(held.gear).toHaveLength(12);
+  expect(held.rows.map(r => r.name)).toEqual(h.cards.map(k => 'card ' + k.item));
+  const art = held.pictures.filter(i => i.art?.address === address);
+  expect(art).toHaveLength(1);
+  const start = art[0]!.rect;
+  expect(art[0]!.alpha > 0 && inside(start, target(held.page, card.id).drawn)).toBe(true);
+  const slots = held.source.elements.filter(e => e.name === 'weapon slot 2');
+  expect(slots).toHaveLength(1);
+  const [x, y, width, height] = slots[0]!.box! as [number, number, number, number];
+  const end = pinnedRect(layout, { x, y, width, height }, 'top_left');
+  expect(held.hud.filter(i => i.piece?.part === 'slot.hud')).toHaveLength(12);
+  expect(held.hud.filter(i => i.piece?.part === 'bar.xp.track')).toHaveLength(1);
+  expect(held.hud.filter(i => i.piece?.part === 'slot.hud' && i.alpha > 0).map(i => i.rect)).toContainEqual(end);
+  expect(held.pictures.some(i => i.art && inside(i.rect, end))).toBe(false);
+  expect(lifts.lift(code, deal())).toBe(card.id);
+  rail.clear();
+  host.owner = false;
+  expect(c.pressed()).toBe(true);
+  const on = target(up.page, card.id);
+  expect(on.enabled).toBe(true);
+  c.handFocus(on);
+  lifts.clear();
+  focus.press(c.screen(), on.id);
+  expect(c.act(on.id)).toBe('input');
+  c.step();
+
+  // P18: round the combined endpoint, not a separate duration.
+  const hz = settingNumber('sim_step_hz'), ticks = (s: number) => Math.ceil(Math.round(s * 1000) * hz / 1000);
+  const steps = ticks(settingNumber('level_up_choice_s')), pulse = ticks(settingNumber('level_up_choice_pulse_s'));
+  const wait = settingNumber('level_up_choice_fly_from_s'), first = ticks(wait);
+  const stop = ticks(wait + settingNumber('level_up_choice_fly_s'));
+  expect(0 < first && first < stop && stop < steps && steps <= handLimit()).toBe(true);
+  const gold = detailStyles.focus_ring, frames: number[] = [], rings: number[] = [];
+  const expected: number[] = [], actual: unknown[] = [], wanted: unknown[] = [];
+  const round = (r: Rect) => [r.x, r.y, r.width, r.height].map(v => Math.round(v * 10000));
+  for (let step = 0; step < steps; step++) {
+    const m = c.ui().handMoment!, at = 'PC125 Digit2 choice ' + step;
+    expect(m, at).toMatchObject({ name: 'choice', step, steps, by: 'pick', chosen: 1 });
+    const t = !calm && step >= first && step < stop ? (step - first) / (stop - first) : null;
+    const beat = !calm && step < pulse ? step / pulse : null;
+    expect([m.parts.flight, m.parts.slotLit, m.parts.cards.map(k => k.pulse)], at).toEqual([t, calm, [null, beat, null]]);
+    const f = show();
+    expect(f.source).toBe(held.source);
+    expect(f.labels, at).toEqual(held.labels);
+    expect(f.hud, at).toEqual(held.hud);
+    expect(f.gear, at).toEqual(held.gear);
+    expect(f.rows.map(r => r.name), at).toEqual(held.rows.map(r => r.name));
+    const w = f.rows[1]!.box![2]!, base = held.rows[1]!.box![2]!;
+    if (beat !== null && beat > 0) expect(w, at).toBeGreaterThan(base);
+    else if (beat === null) expect(w, at).toBe(base);
+
+    // A child picture has a backing plate; a free picture does not. Count
+    // both, including the coincident first flight and any extra wrong art.
+    const free = f.pictures.filter(i => i.art && i.fill?.alpha === 0);
+    const stroke = f.pictures.filter(i => !i.piece && i.stroke?.color === parseInt(gold.gold.slice(1), 16)
+      && i.strokeW === gold.gold_w && held.hud.some(k => inside(i.rect, k.rect)));
+    const whole = (i: Item) => i.alpha === 1 && inside(i.rect, layout.safe) && (!i.clip || inside(i.rect, i.clip));
+    frames.push(...free.map(() => step));
+    rings.push(...stroke.map(() => step));
+    const cues = f.cues.map(k => k.name.endsWith(' in flight') ? 'flight' : 'lit');
+    const onCards = f.pictures.filter(i => i.art && i.alpha > 0 && !free.includes(i));
+    expect(onCards.filter(i => i.art?.address === address).map(i => round(i.rect)), at)
+      .toEqual(m.parts.cards[1]!.light > 0 ? [round(start)] : []);
+    const copies = m.parts.cards.map((p, i) => Number(p.light > 0) + Number(i === 1 && t !== null));
+    actual.push({ step, cues,
+      copies: primary.map(a => f.pictures.filter(i => i.art?.address === a && i.alpha > 0).length),
+      fly: free.map(i => [i.art!.address, whole(i), round(i.rect)]),
+      lit: stroke.map(i => [i.stroke!.alpha, whole(i), i.rect]) });
+    const k = t === null ? 0 : t * t * (3 - 2 * t);
+    const mix = (a: number, b: number) => a + k * (b - a);
+    const box = { x: mix(start.x, end.x), y: mix(start.y, end.y),
+      width: mix(start.width, end.width), height: mix(start.height, end.height) };
+    if (t !== null) expected.push(step);
+    wanted.push({ step, cues: calm ? ['lit'] : t === null ? [] : ['flight'], copies,
+      fly: t === null ? [] : [[address, true, round(box)]], lit: calm ? [[1, true, end]] : [] });
+    c.step();
+  }
+  expect(hand(c)).toBeNull();
+  const spent = () => [picks(), seen(c), state.charges, state.build.weapons.map(w => [w.item, w.rank])];
+  const once = [[1], lessons, charges, [['greatsword', 1], ['blight_curse', 1]]];
+  expect(spent()).toEqual(once);
+  c.step();
+  expect(spent()).toEqual(once);
+  expect(frames, 'one composed flight per scheduled choice step').toEqual(expected);
+  expect(rings, 'only Reduce Motion lights the slot').toEqual(calm ? Array.from({ length: steps }, (_, i) => i) : []);
+  expect(actual).toEqual(wanted);
+}
+
+it('PC125 Digit2: Blight Curse pulses then flies once to weapon slot 2, not the passive Lance',
+  () => pc125QuickDeparture(false), RIDES_LOOP_MS);
+it('PC125 Digit2 Reduce Motion: only the second weapon slot lights throughout choice',
+  () => pc125QuickDeparture(true), RIDES_LOOP_MS);

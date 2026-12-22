@@ -110,6 +110,42 @@ function cue(layout: WindowLayout, start: NonNullable<ReturnType<typeof departur
   };
 }
 
+// 037:6,12,14. Only the sealed first PC Portal pick. The carried HUD
+// stays in place; its bound, still vacant slot is the destination.
+export function portalCue(v: FlightFrame, held: LayoutElement[], body: LayoutElement[], calm: boolean) {
+  const { state, ui, layout, file, elements, start } = v;
+  const hand = state.run.overlay, m = ui.handMoment;
+  if (!start || hand?.kind !== 'hand' || hand.handNo !== FIRST || hand.op !== FIRST || state.xp.handQueue.length ||
+      file.shape !== 'computer' || file.text_scale !== 1.25 || layout.family !== file.shape ||
+      !Number.isFinite(layout.pxPerUnit) || layout.pxPerUnit <= 0 || m?.name !== 'choice' ||
+      m.step === null || m.steps === null || !Number.isInteger(m.step) || !Number.isInteger(m.steps) ||
+      m.step < 0 || m.step >= m.steps || m.parts.slotLit !== calm) return null;
+  const t = m.parts.flight;
+  if (calm ? t !== null : t === null || !Number.isFinite(t) || t < 0 || t >= 1) return null;
+  const old = departure(v, hand, 'block');
+  if (!old || !start.rows.every((row, i) => row.name === 'card ' + hand.cards[i].item)) return null;
+  const { card } = old;
+  if (!card.item || !card.isNew || card.held || card.rank !== FIRST ||
+      (card.kind !== 'weapon' && card.kind !== 'relic')) return null;
+  const slots = card.kind === 'weapon' ? state.build.weapons : state.build.relics;
+  if (slots.some(s => s.item === card.item)) return null;
+  const name = card.kind + ' slot ' + (slots.length + 1);
+  const target = generatedHudTarget(elements, state, card);
+  if (!target || target.pin !== 'top_left' || !matching(target.about, target.to)) return null;
+  const vacant = (roots: LayoutElement[]) => {
+    const found = [...each(roots)].filter(k => k.name === name || (k.part === SLOT_PART && matching(k.box, target.about)));
+    const slot = found[0];
+    return found.length === 1 && roots.includes(slot) && slot.name === name && slot.part === SLOT_PART &&
+      shown(slot) && slot.pin === target.pin && matching(slot.box, target.about) && !slot.picture && !slot.children;
+  };
+  if (!vacant(held) || !vacant(elements) || [...each([...elements, ...body])].some(k =>
+      k.name === 'build strip' || / (in flight|slot lit)$/.test(k.name))) return null;
+  const inside = ({ x, y, width, height }: Rect) => x >= layout.safe.x && y >= layout.safe.y &&
+    x + width <= layout.safe.x + layout.safe.width && y + height <= layout.safe.y + layout.safe.height;
+  if (!inside(blockRect(layout, old.from)) || !inside(pinnedRect(layout, rect(target.about), target.pin))) return null;
+  return cue(layout, old, target, t, 'block');
+}
+
 type Moment = NonNullable<RunUiFacts['handMoment']>;
 type Carry = (current: LayoutFile, draw: CisternDraw, moment: Moment) => LayoutFile;
 

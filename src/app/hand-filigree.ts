@@ -3,6 +3,7 @@ import { bindHandCaption } from '../ui/binders/g2/hand-caption';
 import { cloisterField } from '../ui/binders/g2/hand-cloister';
 import { xpNeed } from '../sim/cards/xp';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../ui/binders/teach_captions';
+import { traceryChoice } from '../ui/binders/g2/hand-tracery';
 import { compose, type ComposeOptions } from '../ui/compose';
 import { HAND_STANDARD } from '../ui/flow';
 import { loadedLayout, type LayoutFile } from '../ui/layouts';
@@ -23,6 +24,9 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
   keyOf: Parameters<typeof tablet>[2], options: ComposeOptions) {
   const unchanged = () => {
     const fitted = tablet(ordinary, draw, keyOf);
+    if (!fitted && pct === 125 && core.layout().family === 'ipad' && h?.kind === 'hand'
+        && h.handNo === 1 && h.op === 1 && facts.handMoment?.name === 'choice')
+      return { fitted, ordinary: traceryChoice(ordinary, draw) };
     // Mixed input has another selector. Its decline owns its ordinary copy.
     if (fitted || h?.kind !== 'hand' || h.handNo !== 2 || h.op !== 1) return { fitted, ordinary };
     const input = draw.command();

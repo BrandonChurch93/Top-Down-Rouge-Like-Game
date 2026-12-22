@@ -14,7 +14,7 @@ import { pctOf } from '../../chest-extras';
 import { compose, iconPart, type Composed } from '../../compose';
 import { HAND_STANDARD } from '../../flow';
 import { HAND_DEPTHS } from '../../hand-moment';
-import { itemOf, showItem } from '../../item-art';
+import { itemAddress, itemOf, showItem } from '../../item-art';
 import { COMMITTED, wellOf } from '../../kit-register';
 import inputs from '../../lay-hand.inputs.json';
 import { loadedLayout, type LayoutElement as E, type LayoutFile as File } from '../../layouts';
@@ -29,6 +29,7 @@ import { firstHandLesson, handRoom, handRoomPct, underLesson } from '../first-ha
 import { handDetail, REASON, type HandDetail } from '../hand-detail';
 import { handCards, handHeading } from '../hand-parts';
 import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../teach_captions';
+import { generatedHudTarget } from './hand-hud';
 import { captureHandFaces } from './hand-face';
 
 type Draw = Parameters<typeof terrace>[1];
@@ -358,10 +359,102 @@ function fit(ordinary: File, draw: Draw) {
   return { ...ordinary, elements };
 }
 
+// A sealed refresh alone owns no departure. Keep only the settled weapon
+// pictures and anchors from a visible submission, never its page or draw.
+function weaponRest(laid: File, d: Draw, page: Composed) {
+  const { core, state, facts, room } = d, hand = state?.run.overlay, layout = core.layout();
+  if (!state || hand?.kind !== 'hand' || hand.handNo !== FIRST || hand.op !== FIRST || hand.banishAsk !== null
+      || core.store.textSizePct() !== 125 || !core.handSubmittedPair() || state.xp.handQueue.length
+      || facts.handMoment?.name !== 'rest' || facts.handDetail || facts.handFocus || facts.handOpen != null
+      || facts.lesson?.device !== 'touch' || d.command().rest || d.field || d.caption) return;
+  const cards = hand.cards.slice(), rows = handCards(laid.elements);
+  const pictures = cards.map((card, i) => {
+    const row = rows[i];
+    if (!row?.box || row.pin || row.name !== 'card ' + card.item || card.kind !== 'weapon' || !card.item
+        || !card.isNew || card.rank !== 1 || card.held || state.build.weapons.some(s => s.item === card.item)) return;
+    const art = children(row).find(e => e.name.endsWith(' art'));
+    if (!art?.picture || !art.box || art.pin || itemOf(art.picture) !== card.item || art.fit !== 'contain') return;
+    const address = itemAddress(card.item), unit = layout.pxPerUnit;
+    const on = page.controls.find(c => c.id === 'card:' + i && c.name === row.name && c.enabled && !c.unseen);
+    const drawn = page.items.filter(k => k.kind !== 'text' && k.art?.address === address && k.art.fit === 'contain'
+      && k.alpha === 1 && (!k.clip || inside(k.rect, k.clip)));
+    if (!on || drawn.length !== 1) return;
+    const box = drawn[0]!.rect;
+    if (!inside(box, layout.safe) || !inside(box, on.drawn)) return;
+    const from = [safe.x + (box.x - layout.safe.x) / unit, safe.y + (box.y - layout.safe.y) / unit,
+      box.width / unit, box.height / unit];
+    return { name: art.name, picture: art.picture, from };
+  });
+  if (!pictures.some(Boolean)) return;
+  const slots = weaponSlots(laid);
+  return { state, hand, cards, pictures, layout, source: room.file, turns: core.turnsLaid(),
+    win: core.window(), ride: facts, stamp: weaponStamp(core), slots: slotStamp(slots) };
+}
+const weaponSlots = (file: File) => file.elements.filter(e => /^weapon slot \d+$/.test(e.name));
+const slotStamp = (slots: E[]) => JSON.stringify(slots.map(s => [s.name, s.part, s.pin, s.box, visible(s)]));
+function weaponStamp(core: Core) {
+  const state = core.state(), ui = core.ui();
+  return JSON.stringify([state?.run.overlay, state?.build, state?.charges, state?.xp,
+    core.layout(), ui.handChain, ui.lessonsSeen, core.flashing()]);
+}
+
+type WeaponRest = NonNullable<ReturnType<typeof weaponRest>>;
+// The player retains one before array through Choice. A discarded new
+// pointer may clear touch, but cannot retarget that already-proven pick.
+const flights = new WeakMap<object, { start: WeaponRest; chosen: number; gate: number; last: number }>();
+export function traceryChoice(file: File, d: Draw): File {
+  const { core, facts, state } = d, m = facts.handMoment, hand = state?.run.overlay, input = d.command();
+  if (!state || state !== core.state() || facts !== core.ui() || hand?.kind !== 'hand' || hand.banishAsk !== null
+      || hand.handNo !== FIRST || hand.op !== FIRST || state.run.pause || state.run.frozen || state.run.end
+      || core.review || core.halted() || core.holding() || core.asking() || core.fixed() || core.banner()
+      || core.fading() || core.refused() || core.formRefused() || !core.handSubmittedPair() || facts.controllerLost
+      || input.rest || input.mixed || !input.fingerLast || input.lastDevice !== 'pointer' || input.taps.other(NaN)
+      || facts.lesson?.device !== 'touch' || facts.handMode !== 'pick' || facts.handDetail || facts.handFocus
+      || facts.handOpen != null || m?.name !== 'choice' || m.by !== 'pick' || m.chosen === null || !m.before
+      || m.parts.swap !== null || m.step === null || m.steps === null || m.step < 0 || m.step >= m.steps
+      || core.screen().id !== HAND_STANDARD.id || core.screen().moment !== HAND_STANDARD.moment) return file;
+  const { chosen, before, step } = m, card = before[chosen], flight = flights.get(before);
+  const touch = input.touch, contact = touch && contacts.get(touch);
+  const start = flight?.start ?? contact?.down?.weapon;
+  if (!start || !card || start.state !== state || start.hand !== hand || start.layout !== core.layout()
+      || start.ride !== facts || start.win !== core.window() || !start.win.touch || d.field || d.caption
+      || start.source !== d.room.file || start.turns !== core.turnsLaid() || start.stamp !== weaponStamp(core)
+      || start.source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, 125)
+      || file === start.source || file.shape !== family || file.text_scale !== start.source.text_scale
+      || file.screen_id !== HAND_STANDARD.id || start.cards.length !== before.length
+      || start.cards.some((c, i) => c !== before[i] || c !== hand.cards[i])) return file;
+  if (flight ? flight.chosen !== chosen || step < flight.last || state.run.gateTick !== flight.gate
+      : !touch || !finger(core, input) || contact?.ride !== facts || touch.on?.id !== 'card:' + chosen
+        || touch.on.name !== 'card ' + card.item || !touch.on.enabled) return file;
+  const art = start.pictures[chosen], slots = weaponSlots(file);
+  if (!art || start.slots !== slotStamp(slots)
+      || file.elements.some(e => e.name === 'build strip' || / (in flight|slot lit)$/.test(e.name))) return file;
+  const target = generatedHudTarget(slots, state, card);
+  if (!target || target.pin !== 'top_left' || !same(target.about, target.to)
+      || slots.filter(e => e.part === 'slot.hud' && !e.children && !e.picture && same(e.box, target.about)
+        && inside(rect(e), safe)).length !== 1) return file;
+  const { slotLit, flight: t } = m.parts;
+  if (slotLit !== core.options().reduceMotion || (slotLit && t !== null)) return file;
+  if (flight) flight.last = step;
+  else flights.set(before, { start, chosen, gate: state.run.gateTick, last: step });
+  if (!slotLit && t === null) return file;
+  // fit proves blockRect(layout, safe) equals layout.safe. With the same
+  // layout, the top-left slot and unpinned row use identical coordinates.
+  const cue: E = slotLit ? { name: art.name + ' slot lit', pin: target.pin, box: target.about,
+    stroke: styles.focus_ring.gold, stroke_w: gold_w }
+    : { name: art.name + ' in flight', picture: art.picture, fit: 'contain' };
+  if (t !== null) {
+    if (!(t >= 0 && t < 1)) return file;
+    const s = t * t * (3 - 2 * t);
+    cue.box = art.from.map((a, i) => a + (target.to[i] - a) * s);
+  }
+  return { ...file, elements: [...file.elements, cue] };
+}
+
 // These are provenance records for actual pictures, not a cache of pages
 // to compose from, nor guesses based on matching text or matching targets.
 type Touch = NonNullable<Input['touch']>;
-type Landing = { page: Composed; core: Core; targets: string; valid(): boolean; continuous(): boolean };
+type Landing = { weapon?: WeaponRest; page: Composed; core: Core; targets: string; valid(): boolean; continuous(): boolean };
 const landings = new WeakMap<HandFrame, Landing>();
 const refreshes = new WeakMap<HandFrame, Landing>();
 // begin() replaces the UI even on a same-seed restart. A rebind within
@@ -540,7 +633,8 @@ export function tracery(ordinary: File, draw: Draw, keyOf: (file: File) => strin
         shown = before && drawn && after && current() && intact();
         if (shown) {
           latest.set(facts, frame);
-          landings.set(frame, { core, page, targets, valid: () => shown && intact(),
+          landings.set(frame, { core, page, targets, weapon: weaponRest(laid, draw, page),
+            valid: () => shown && intact(),
             continuous: () => shown && continuous() });
         }
       },

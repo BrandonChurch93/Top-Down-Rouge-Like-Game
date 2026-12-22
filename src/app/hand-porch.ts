@@ -2,6 +2,7 @@
 // Only the live rail may carry a landing through a change of reading.
 import { views } from '../data/views';
 import { bound } from '../ui/bound';
+import { portalCue } from '../ui/binders/g2/hand-flight';
 import { handPortal } from '../ui/binders/g2/hand-portal';
 import { handCards, handParts } from '../ui/binders/hand-parts';
 import { CARD_TOOLS, FIRST_CARD, platesOf } from '../ui/binders/teach_captions';
@@ -90,6 +91,12 @@ export function releasePorch(core: Owner, source: LayoutFile, shape: LayoutFile,
       }
     }
   }
+  // Only Portal's sealed pair. Freeze the submitted rows before any pulse
+  // or fall, not a focus, a sample face or a later ordinary binding.
+  const launch = caption.length === 2 ? {
+    start: structuredClone({ hand, rows: handCards(tail), seed: state.meta.seed, scale: shape.text_scale }),
+    hud: structuredClone(shape.elements.slice(0, head)), calm: core.options().reduceMotion,
+  } : null;
   let before: readonly (typeof cards)[number][] | null = null, last = -1;
   departures.set(core, input => {
     const { contact, room, carried, screen } = input, m = ui.handMoment;
@@ -108,7 +115,8 @@ export function releasePorch(core: Owner, source: LayoutFile, shape: LayoutFile,
       bound(screen.id, source, state, ui, true, room.sibling, view, flashing, pad ? 'presenter' : undefined))) return null;
     const body = structuredClone(tail);
     const rows = handCards(body).map(k => body.indexOf(k));
-    const moved = handParts(body, m.parts, flashing !== views.hitFlashMostPerS.order[0], m);
+    const parts = launch ? { ...m.parts, flight: null, slotLit: false } : m.parts;
+    const moved = handParts(body, parts, flashing !== views.hitFlashMostPerS.order[0], m);
     // At 150 all three descriptions travel on their cards: no shared
     // caption band. Keep FIRST still, outside the moving body.
     if (single) {
@@ -135,7 +143,13 @@ export function releasePorch(core: Owner, source: LayoutFile, shape: LayoutFile,
     // Falling cards pass in front of the caption band, never under its fill.
     moved.splice(body.length - 1, 1);
     moved.splice(rows[0]!, 0, band);
-    return { ...carried, elements: [...carried.elements.slice(0, cut), ...moved, ...structuredClone(caption)] };
+    const hud = carried.elements.slice(0, cut);
+    if (launch && launch.calm === core.options().reduceMotion && (m.parts.slotLit || m.parts.flight !== null)) {
+      const extra = portalCue({ file: source, elements: hud, state, ui, layout, flashing, start: launch.start },
+        launch.hud, moved, launch.calm);
+      if (extra) moved.push(extra);
+    }
+    return { ...carried, elements: [...hud, ...moved, ...structuredClone(caption)] };
   });
 }
 
