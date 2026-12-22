@@ -28,7 +28,7 @@ import { widths, wordWidth } from '../../src/ui/own-words';
 import { SLOT_PART } from '../../src/ui/strip-words';
 import { blockRect, type Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
-import { handLimit, SEED, windowOf } from '../app/helpers';
+import { handLimit, layoutFile, SEED, windowOf } from '../app/helpers';
 
 type Input = ReturnType<Parameters<typeof filigree>[1]['command']>;
 type Point = { x: number; y: number };
@@ -66,6 +66,7 @@ function flow(pct: number) {
   const issues: string[] = [];
   const tracked: string[] = [];
   let stock: Composed | null = null, stockLayout: LayoutFile | null = null;
+  const carried = layoutFile('level_up', 'hand_standard', 'ipad', pct / 100);
   const c = createCore({ seed: SEED, window: windowOf('ipad'), handMoment: true });
   c.setTextSize(pct);
   const lay = c.layout(), taps = new TapWatch(), focus = new Focus();
@@ -110,8 +111,8 @@ function flow(pct: number) {
       ? margin.liveChoice(ordinary, draw, keyOf, make) : null;
     const plan = choice?.fitted ?? mixed?.plan ?? null;
     expect(JSON.stringify([ordinary,room.file]) === before).toBe(true);
-    stockLayout = mixed ? structuredClone(ordinary) : null;
-    stock = hand && command().mixed ? make(ordinary) : null;
+    stockLayout = hand ? structuredClone(ordinary) : null;
+    stock = hand ? make(ordinary) : null;
     let host = choice?.fitted ? 'tablet' : plan ? 'margin' : 'ordinary';
     let laid = plan?.laid ?? mixed?.ordinary ?? choice?.ordinary ?? ordinary;
     let key = plan?.key ?? keyOf(laid);
@@ -202,6 +203,13 @@ function flow(pct: number) {
       ? [norm(t.text)] : []);
     const stable = overlay?.kind === 'hand' && overlay.handNo === 1 && c.ui().handMode === 'pick'
       && c.ui().handMoment?.name === 'rest' && c.screen().moment === 'hand_standard';
+    // firstTabletCaption already retires the interior word on the held
+    // 100% opening deal. Bind the identical disk file separately: it has
+    // no held identity and must still print BOTH labels. Neither this
+    // reference nor a reconstruction of it goes to the selector or seal.
+    const reference = (stable || phase === 'next') ? overRide(bound('level_up', carried, state, c.ui(), true,
+      m => loadedLayout('level_up', m, 'ipad', pct), c.view(), c.flashing())) : null;
+    const dual = reference && compose(reference, lay, { ...options, overScene: true });
     // Direct selection, prompt, transition and second hand are independent observations, not receipts.
     if (stable) {
       tracked.push(phase);
@@ -219,7 +227,7 @@ function flow(pct: number) {
         const ranks = s.laid.elements.flatMap(r => r.role === 'row' && r.name.startsWith('card ')
           ? (r.children ?? []).filter(k => k.hidden && k.text_key === 'run.card.rank_new') : []);
         for (const _ of ranks) remaining.push(norm(words('run.card.rank_new')));
-        for (const label of text(stock!)) {
+        for (const label of text(dual!)) {
           const pos = remaining.indexOf(label);
           if (pos >= 0) remaining.splice(pos, 1);
           else expect.soft(label, 'Dropped ' + phase).toBeUndefined();
@@ -238,6 +246,50 @@ function flow(pct: number) {
       const caption = words(tag);
       expect.soft(caption).toBe(words(line));
       expect.soft(laidRows).toHaveLength(overlay.cards.length);
+      expect(s.file).toBe(loadedLayout('level_up', 'hand_standard', 'ipad', pct));
+      expect(s.file).not.toBe(carried);
+      expect(s.file).toEqual(carried);
+      expect(s.laid).not.toBe(s.file);
+      const early = pct === 100 && overlay.handNo === 1 && overlay.op === 1;
+      const host = phase === 'initial' ? 'tablet' : phase === 'next' || (pct === 125 && overlay.op === 1)
+        ? 'ordinary' : 'margin';
+      expect([s.host, presented, !!s.frame]).toEqual([host, phase !== 'next', phase !== 'next']);
+      const baseline = structuredClone(reference!);
+      const originals = baseline.elements.filter(e => !e.hidden && e.role === 'row' && e.name.startsWith('card '));
+      expect(originals).toHaveLength(overlay.cards.length);
+      const drop = new Set<Item>();
+      for (const [i, row] of originals.entries()) {
+        const card = overlay.cards[i]!;
+        expect([row.name, card.isNew, !!card.held, card.item === state.meta.start.loan])
+          .toEqual(['card ' + card.item, true, false, false]);
+        const [x,y,w,h] = row.box!;
+        const outer = blockRect(lay, { x, y, width: w, height: h });
+        const boxes: Rect[] = [];
+        for (const key of [line, tag]) {
+          const cells = row.children!.filter(e => e.text_key === key);
+          expect(cells).toHaveLength(1);
+          const cell = cells[0]!;
+          expect(cell.hidden).not.toBe(true);
+          const [dx,dy,width,height] = cell.box!;
+          const box = blockRect(lay, { x: x + dx, y: y + dy, width, height });
+          expect(inside(box, lay.safe) && !boxes.some(b => overlap(box, b))).toBe(true);
+          boxes.push(box);
+          const print = dual!.items.filter(v => v.kind === 'text' && matches(v.rect, box) && v.text === caption
+            && visible(v) && v.alpha === 1 && v.color.alpha > 0 && v.sizePx > 0 && !v.clip && !v.fade && !v.ends);
+          expect(print).toHaveLength(1);
+          if (key === line) {
+            expect(inside(box, outer)).toBe(true);
+            if (early) { cell.hidden = true; drop.add(print[0]!); }
+          } else {
+            expect(box.y).toBeLessThan(outer.y);
+            expect(overlap(box, outer)).toBe(true);
+          }
+        }
+      }
+      expect(drop.size).toBe(early ? overlay.cards.length : 0);
+      expect(stockLayout).toEqual(baseline);
+      expect(stock!.controls).toEqual(dual!.controls);
+      expect(stock!.items).toEqual(dual!.items.filter(v => !drop.has(v)));
       const all = items.flatMap((t,i) => t.kind === 'text' && t.text === caption && t.alpha*t.color.alpha > 0 ? [i] : []);
       const taken: number[] = [];
       const counts = laidRows.map((row, i) => {
@@ -247,18 +299,20 @@ function flow(pct: number) {
         const outer = blockRect(lay, { x: x!, y: y!, width: w!, height: h! });
         const exact = owner.length === 1 && matches(owner[0]!.drawn, outer) && owner[0]!.name === row.name;
         if (phase !== 'initial') {
-          const source = stockLayout!.elements.filter(e => !e.hidden && e.role === 'row' && e.name.startsWith('card '))[i]!;
+          const source = reference!.elements.filter(e => !e.hidden && e.role === 'row' && e.name.startsWith('card '))[i]!;
           const expected = structuredClone(source);
           const ranks = expected.children!.filter(e => !e.hidden && e.text_key === line);
           const badges = expected.children!.filter(e => !e.hidden && e.text_key === tag);
           expect.soft([ranks.length,badges.length]).toEqual([1,1]);
           const removed = row.children!.filter(e => e.text_key === line && e.hidden);
+          expect.soft(removed).toHaveLength(1);
           if (removed.length === 1 && ranks.length === 1 && badges.length === 1 && card.isNew
               && !!card.item && !card.held && card.item !== state.meta.start.loan) {
             const [dx,dy,dw,dh] = ranks[0]!.box!;
             const box = blockRect(lay, { x:x!+dx!, y:y!+dy!, width:dw!, height:dh! });
-            const printed = stock!.items.filter(v => v.kind === 'text' && matches(v.rect,box) && v.text === caption);
+            const printed = dual!.items.filter(v => v.kind === 'text' && matches(v.rect,box) && v.text === caption);
             expect.soft(printed).toHaveLength(1);
+            expect.soft(stock!.items.filter(v => v.kind === 'text' && matches(v.rect,box))).toHaveLength(early ? 0 : 1);
             expect.soft(items.filter(v => v.kind === 'text' && matches(v.rect,box))).toHaveLength(0);
             ranks[0]!.hidden = true;
           }
