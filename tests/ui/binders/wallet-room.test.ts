@@ -10,7 +10,7 @@
 //   the words at the item's own size are not wider than the room the painter fits them in (the pill less its
 //   padding, its coin and the gap: src/ui/beside.ts `wordsRoom`), so the painter's scale is 1;
 //   the pill's right edge stands where the file has it;
-//   the pill meets no word and no control it did not meet as composed, but for the two places named below.
+//   the pill meets no word and no control it did not meet as composed.
 // The file's own sample is held by the same sum first, so the sum is the page's. No number of the game is
 // typed: the amounts are the test's own digits, the widest of the face, and the wallet's most is read by name.
 // The same of the size and the edge is held on every binder of the second helper's that lays a wallet, with
@@ -21,9 +21,8 @@
 // the left met the header's title there, where the title is wider than what is left between Back and the pill
 // (Upgrades from four digits of gold: the Store's and the Stable's titles are shorter). It is held with the
 // rest now: on the upright phone the grown pill meets nothing it did not meet as composed.
-// OWED, and held as an expected fail so the day it is cured is seen: a pill grown to the left meets
-//   Main's lettering on the sideways phone, in the moments where a banner stands over a ride saved (the
-//   lettering is the stand-in of a painting owed; the row waits on Main's painting with the look sample).
+// LR500 (3): on the sideways phone Main's lettering gives way when the wallet needs the space.
+import rules from '../../../src/data/ui/rules.json';
 import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { levels, settingNumber } from '../../../src/data/index';
@@ -121,11 +120,7 @@ const walletsOf = (elements: LayoutElement[]): LayoutElement[] => [...each(eleme
 const wordsOf = (file: LayoutFile, elements: LayoutElement[], said: string): Word[] =>
   composedOf(file, elements, hook).items.filter((item): item is Word => item.kind === 'text' && item.text === said && item.icon !== undefined);
 
-/** The one place where a grown pill meets what stands beside it (OWED: the head of this file): Main's lettering on the sideways phone. */
-const OWED: readonly { family: (typeof FAMILIES)[number]; on: string }[] = [
-  { family: FAMILIES.find((family) => family.startsWith('sideways'))!, on: 'lettering word' },
-];
-interface Walk { files: number; held: number; narrow: string[]; tally: Record<string, number>; moved: string[]; meets: { at: string; family: string; on: string; digits: number }[] }
+interface Walk { files: number; held: number; narrow: string[]; tally: Record<string, number>; moved: string[]; meets: string[] }
 let walked: Walk | null = null;
 /** Every carried file of the three screens, bound with a wallet of each count of digits: read once, held by the three tests below. */
 function walk(): Walk {
@@ -163,13 +158,12 @@ function walk(): Walk {
         const { room, need } = fitOf(item, sample[0]!.style);
         if (over(need, room)) { out.narrow.push(`${at}: ${need.toFixed(1)} px of words in ${room.toFixed(1)} px (${(room / need).toFixed(2)} of its size)`); out.tally[`${screen} ${digits}`] = (out.tally[`${screen} ${digits}`] ?? 0) + 1; }
       }
-      for (const pair of met(elements)) if (!before.some((b) => b.pill === pair.pill && b.on === pair.on)) out.meets.push({ at: `${at}: ${pair.pill} on ${pair.on}`, family: of.family, on: pair.on, digits });
+      for (const pair of met(elements)) if (!before.some((b) => b.pill === pair.pill && b.on === pair.on)) out.meets.push(`${at}: ${pair.pill} on ${pair.on}`);
     }
   }
   walked = out;
   return out;
 }
-const owed = (meet: Walk['meets'][number]): boolean => OWED.some((o) => o.family === meet.family && o.on === meet.on);
 
 /** Each binder of the second helper's that lays a wallet, and the view its road makes of an account for a file. */
 const account = { ...emptyKept(), gold: MOST };
@@ -197,18 +191,46 @@ describe('the wallet: the gold in its pill', () => {
     expect(moved).toEqual([]);
     expect(narrow).toEqual([]);
   });
-  it('the grown pill meets no word and no control it did not meet as composed, but for Main\'s lettering on the sideways phone', () => {
-    const { meets } = walk();
-    const [known, other] = [meets.filter(owed), meets.filter((meet) => !owed(meet))];
-    const least: Record<string, number> = {};
-    for (const meet of known) { const k = `${meet.at.split('/')[0]} ${meet.family} ${meet.on}`; least[k] = Math.min(least[k] ?? meet.digits, meet.digits); }
-    console.log(`wallets: ${meets.length} meet a word or a control: ${known.length} in the one place owed (the fewest digits: ${Object.entries(least).map(([k, n]) => `${k}: ${n}`).join(', ')}), ${other.length} elsewhere${other.length > 0 ? `; the first: ${other.slice(0, 4).map((meet) => meet.at).join(' | ')}` : ''}`);
-    if (other.length > 0) { const first: Record<string, number> = {}; for (const meet of other) { const k = `${meet.at.split('/')[0]} ${meet.family} ${meet.on}`; first[k] = Math.min(first[k] ?? meet.digits, meet.digits); } console.log(`wallets: met elsewhere from the fewest digits: ${Object.entries(first).map(([k, n]) => `${k}: ${n}`).join(', ')}`); }
-    expect(other.map((meet) => meet.at)).toEqual([]);
+  it('the grown pill meets no word and no control it did not meet as composed', () => {
+    expect(walk().meets).toEqual([]);
   });
-  // OWED (the head of this file): the day the place is cured this turns, and the test above takes its place.
-  it.fails('OWED: the grown pill meets no word and no control at all', () => {
-    expect(walk().meets.map((meet) => meet.at)).toEqual([]);
+  it('Main fits only the same-row landscape logo to a wide wallet, without drift or enlargement (LR500)', () => {
+    const screen = main.screens[0];
+    let fitted = 0, unchanged = 0;
+    for (const of of carried(screen)) {
+      const source = of.file.elements;
+      const word = source.find((el) => el.text_key === 'menu.title.logo');
+      if (word?.box === undefined) continue;
+      const [x, y, w, h] = word.box as [number, number, number, number];
+      for (const gold of [0, MOST]) {
+        const elements = structuredClone(source);
+        const ctx = contextOf(screen, of, elements, { ...mainOn(source), gold });
+        main.bind(elements, ctx);
+        const pill = named(elements, PILL)!.box!;
+        const logo = named(elements, word.name)!;
+        const box = logo.box!;
+        const row = y < pill[Y]! + pill[H]! && pill[Y]! < y + h;
+        const room = pill[X]! - x - rules.label_inset_pt;
+        if (of.family !== 'sideways_phone' || !row || room >= w || gold === 0) {
+          expect(box, of.name).toEqual(word.box);
+          unchanged++;
+          continue;
+        }
+        expect(box[W], of.name).toBeGreaterThan(0);
+        expect(box[X]).toBe(x);
+        expect(box[W]).toBeCloseTo(room);
+        expect(box[Y]! + box[H]! / 2).toBeCloseTo(y + h / 2);
+        expect(box[H]! / h).toBeCloseTo(box[W]! / w);
+        expect(logo.size).toBe(word.size);
+        const once = [...box];
+        main.bind(elements, ctx);
+        expect(named(elements, word.name)!.box, of.name).toEqual(once);
+        fitted++;
+      }
+    }
+    console.log(`Main wordmarks: ${fitted} fitted and rebound, ${unchanged} unchanged`);
+    expect(fitted).toBeGreaterThan(0);
+    expect(unchanged).toBeGreaterThan(0);
   });
   it('each binder of the second helper\'s that lays a wallet draws the most a wallet keeps at the size of its row, the right edge where the file has it, in every carried file of its screen', () => {
     const tally: Record<string, number> = {};

@@ -10,6 +10,7 @@
 // 0, of 461, of 1,997 and of 13,885 differ by their words alone).
 // PICK (the carried files of every screen with a wallet: the pill's right edge is one place whatever its sample,
 // beside the gear on Main and at the header's end elsewhere): the pill keeps its right edge and grows to the left.
+import rules from '../../../data/ui/rules.json';
 import type { Binder } from '../../bind';
 import type { LayoutElement, LayoutFile } from '../../layouts';
 import { fitPills, pillPads } from '../../own-words';
@@ -253,9 +254,27 @@ export function walletRoom(elements: LayoutElement[], file: Room, line = false):
   });
 }
 
+/** LR500 (3): on Main, including the view behind Resume and Abandon, the wordmark gives
+ * way before the wallet. Keep its left edge and centre height; only its box scales. */
+function fitLettering(elements: LayoutElement[], wallet: number[]): void {
+  const word = elements.find((el) => el.text_key === 'menu.title.logo' && el.hidden !== true);
+  if (word?.box === undefined || !lapsDown(word.box, wallet)) return;
+  const [x, y, width, height] = word.box as [number, number, number, number];
+  const room = wallet[X]! - rules.label_inset_pt - x;
+  if (room <= 0 || room >= width) return;
+  const tall = height * room / width;
+  word.box = [x, y + (height - tall) / HALF, room, tall];
+}
+
 /** A binder with the wallet's room about it: what the binder lays, then each wallet's pill as wide as its gold (`walletRoom`); under a trouble of the save the pill takes no line of its own. */
 export const walleted = (bind: Binder): Binder => (elements, ctx) => {
   const fit = walletRoom(elements, ctx.file, !underTrouble(ctx.sibling));
+  const main = ctx.screen === 'main_menu' || ctx.screen === 'resume_panel' || ctx.screen === 'abandon_confirm';
+  const pill = main && ctx.file.shape === 'sideways_phone' ? elements.find((el) => el.name === 'wallet') : undefined;
+  const left = pill?.box?.[X];
   bind(elements, ctx);
-  fit();
+  const changed = fit();
+  if (left !== undefined && pill?.box !== undefined && changed.includes(pill) && pill.box[X]! < left) {
+    fitLettering(elements, pill.box);
+  }
 };
