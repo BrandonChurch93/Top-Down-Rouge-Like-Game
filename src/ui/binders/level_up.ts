@@ -1227,8 +1227,12 @@ function firstComputerCaption(elements: LayoutElement[], source: NonNullable<Bin
       || !(h.op === 1 || (h.op === 2 && reroll === 'used'))
       || state.xp.handsShown !== h.handNo || state.xp.level !== h.level || state.xp.handQueue.length
       || state.run.end || state.run.pause || state.run.frozen
-      || ui.controllerLost || ui.handMode !== 'pick' || ui.handOpen != null || ui.lesson?.device !== 'keys'
+      || ui.controllerLost || ui.handMode !== 'pick' || ui.handOpen != null
       || (ui.handChain && (ui.handChain.from !== 1 || ui.handChain.to !== 1))) return;
+  // Moving pad focus changes the lesson device, not the resting first deal.
+  // As in bindOne, an absent moment is rest. Keep transitions and redraws keys-only.
+  if (ui.lesson?.device !== 'keys' && (ui.lesson?.device !== 'controller' || h.op !== 1
+      || ui.handDetail || (frame && frame.name !== 'rest'))) return;
   // A paid redraw fades one whole deal at a time. Use the very cards bound
   // above, including the outgoing ones; the input gate does not own their ink.
   if (frame && h.op === 2 && (frame.name !== 'rest' || state.run.gateTick < h.inputFrom)) {
