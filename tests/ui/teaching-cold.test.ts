@@ -1,3 +1,4 @@
+import './fit/limit-files';
 import { resolve } from 'node:path';
 import { expect, it } from 'vitest';
 import { heldLayout, heldTeaching, layoutPath, loadedLayout, loadLayout, loadLayoutPath } from '../../src/ui/layouts';

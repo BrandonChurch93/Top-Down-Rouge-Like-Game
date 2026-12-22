@@ -1,5 +1,6 @@
 // O2673 (2), specifically the next hand. Text 125 earns FIRST on the
 // stock page; this is NOT a fix for the first hand at fixed Text 150.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { restData } from '../../src/app/hand-moment/data';

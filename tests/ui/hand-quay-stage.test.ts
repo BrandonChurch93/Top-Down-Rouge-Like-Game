@@ -1,5 +1,6 @@
 // Earn the deal on the actual loop. Model only the held files and the display;
 // binding or composing a control for a test never submits a picture.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, type Core } from '../../src/app/core';
 import { releaseHand } from '../../src/app/core';

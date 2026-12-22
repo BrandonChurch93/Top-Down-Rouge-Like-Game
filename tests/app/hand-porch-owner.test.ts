@@ -1,6 +1,7 @@
 // PC125 production ownership seam, not createAppGame or its DOM listeners.
 // The surface is synchronous and in memory. The caller owns key cancellation;
 // a refused drawing must not infer a landing or choose anything on its own.
+import '../ui/fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, type Core } from '../../src/app/core';
 import { formsOf } from '../../src/app/forms';

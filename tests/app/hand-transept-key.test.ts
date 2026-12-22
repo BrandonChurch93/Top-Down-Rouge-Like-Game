@@ -1,5 +1,6 @@
 // 037/038/057. Synchronous app pictures, not DOM events, textures or a GPU.
 // Same held forms and submission path as hand-transept-second; no substitute deal or layout.
+import '../ui/fit/limit-loop';
 import { it, expect } from 'vitest';
 import { SEED, handLimit } from './helpers';
 import { BACK, createCore, type Core } from '../../src/app/core';

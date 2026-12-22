@@ -1,5 +1,6 @@
 // PC125: first frame out of a submitted keyboard hand. This exercises the
 // production projection and moment player in memory, not DOM event dispatch.
+import '../ui/fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, type Core } from '../../src/app/core';
 import { formsOf } from '../../src/app/forms';

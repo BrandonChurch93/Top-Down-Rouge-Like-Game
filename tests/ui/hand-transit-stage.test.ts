@@ -1,5 +1,6 @@
 // Two levels paid for on the field. The test is a headless consumer of the
 // normal hand receipt, not a browser, a texture check or an application route.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, SETTINGS, type Core } from '../../src/app/core';
 import { drawCistern } from '../../src/app/hand-cistern';

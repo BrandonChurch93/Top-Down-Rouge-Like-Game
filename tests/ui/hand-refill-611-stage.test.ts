@@ -1,5 +1,6 @@
 // Marginalia: visible lessons and input ownership are different contracts.
 // Exercise real reader APIs with page-equivalent input facts; never manufacture a passive attachment.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand } from '../../src/app/core';
 import { handPressKey } from '../../src/app/hand-baton';

@@ -1,5 +1,6 @@
 // Geometry only. No prepared frame or submission: live press, render,
 // credit and reload are proved separately in hand-sideways-large.test.
+import '../ui/fit/limit-loop';
 import { buildLargeSideways } from '../../src/ui/lay-transept150';
 import { capsOf, deepTail, inkRow } from '../../src/ui/strip-words';
 import { frameIn } from '../../src/ui/kit-register';

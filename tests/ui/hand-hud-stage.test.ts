@@ -1,5 +1,6 @@
 // 037, 057: the actual HUD behind a generated hand. No live selector; the
 // generated header, cards and tools remain their own stages' samples here.
+import './fit/limit-loop';
 import { readFileSync, readdirSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { makeCore, stepTo } from '../app/helpers';

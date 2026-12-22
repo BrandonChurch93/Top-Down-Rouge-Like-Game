@@ -1,5 +1,6 @@
 // 037:5, 038:3, 057: direct generated hand, never the carried rail or its binder.
 // Only this ride's hand is the source of the charges, pick modes and paid XP.
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { handLimit, makeCore, stepTo } from '../app/helpers';

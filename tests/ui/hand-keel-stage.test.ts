@@ -1,5 +1,6 @@
 // One detached generated frame, NOT the carried rail. Only the actual finger
 // and the open deal supply the read. A compose isn't a kit or a submission.
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { beforeAll, expect, it } from 'vitest';
 import { handLimit, makeCore, toHand, windowOf } from '../app/helpers';

@@ -1,5 +1,6 @@
 // The same portrait source comes back after a turn; its old picture and its old
 // contact must not. Model only the delivery of local forms and the display.
+import './fit/limit-loop';
 import { expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { formsOf, type Forms } from '../../src/app/forms';

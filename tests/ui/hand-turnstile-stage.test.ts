@@ -1,5 +1,6 @@
 // Tablet trial only. Exercise the actual submitted hand, refreshed hit list,
 // core rest and lift, and replay. This is not a browser event or a GPU test.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import type { HandFrame } from '../../src/app/hand-submit';

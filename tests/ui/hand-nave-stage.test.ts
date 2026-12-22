@@ -1,3 +1,4 @@
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, type Core } from '../../src/app/core';
 import { PAD, PadReader } from '../../src/app/inputs/gamepad';

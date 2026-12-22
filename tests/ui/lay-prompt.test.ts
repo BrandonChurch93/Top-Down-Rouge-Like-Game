@@ -1,5 +1,6 @@
 // Sideways Banish is the whole pick step with the original confirmation above it.
 // 037 rule 3; SCREENS-run 1038–1053. Check files and composed controls, not a live deal.
+import './fit/limit-files';
 import { readFileSync, readdirSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { expect, it } from 'vitest';

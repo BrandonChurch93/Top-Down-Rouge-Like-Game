@@ -2,6 +2,7 @@
 // Headless consumer of the ordinary game.ts binding / compose / submission seam.
 // The synchronous surface below witnesses page identity, not a browser, GPU,
 // texture residency, or installation by game.refresh. No alternate fitter.
+import '../ui/fit/limit-loop';
 import { expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { formsOf } from '../../src/app/forms';

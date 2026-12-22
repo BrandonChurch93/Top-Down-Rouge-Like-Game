@@ -1,5 +1,6 @@
 // The carried upright phone at its first Text size, not the generated rail.
 // Use the real hand receipt with a synchronous model surface, not a browser.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { restData } from '../../src/app/hand-moment/data';

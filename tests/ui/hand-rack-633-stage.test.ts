@@ -1,5 +1,6 @@
 // 037:6, 056. The normal live selector on an earned first hand, not an
 // opt-in field. Model the synchronous full-kit submit, not a GPU readback.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand } from '../../src/app/core';
 import { filigree } from '../../src/app/hand-filigree';

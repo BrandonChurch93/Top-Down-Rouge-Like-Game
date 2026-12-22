@@ -2,6 +2,7 @@
 // 037 rule 15, 038 rules 2–5, 057; the lead's cm9119 and cm9121 (Dec 20 2026).
 // A due lesson takes the hint's place, face and translucent shade. A pick prompt wins.
 // Check what the script actually lays AND what is checked in, independently of a future binder.
+import './fit/limit-files';
 import { readFileSync, readdirSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { layHand } from '../../src/ui/lay-hand.mjs';

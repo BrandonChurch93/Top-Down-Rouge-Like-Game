@@ -1,5 +1,6 @@
 // Detached outer composition. Test only the three measured frame rectangles;
 // never draw the file's sample contents in place of a dealt card.
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { beforeAll, expect, it } from 'vitest';
 import { makeCore, toHand } from '../app/helpers';

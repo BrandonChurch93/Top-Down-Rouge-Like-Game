@@ -1,5 +1,6 @@
 // Intended site: tests/ui. The only simulated boundary is the synchronous
 // surface return. Registry and layout evidence, not GPU or app activation.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { drawCistern, type CisternDraw } from '../../src/app/hand-cistern';

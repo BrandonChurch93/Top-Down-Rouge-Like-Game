@@ -1,5 +1,6 @@
 // Screen 15: the app selects, submits and admits a press through one tablet route.
 // The kit-ready boundary is synchronous here. No browser, renderer or save is asserted.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { tablet, tabletRoute, tabletTouch } from '../../src/app/hand-terrace';

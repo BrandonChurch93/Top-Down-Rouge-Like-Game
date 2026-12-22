@@ -1,5 +1,6 @@
 // The deal is earned by stepping the real core. Only the generated stage and
 // its synchronous submission are exercised, not the live carried route or GPU.
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';

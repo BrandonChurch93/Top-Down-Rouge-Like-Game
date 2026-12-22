@@ -1,5 +1,6 @@
 // Screen 15, 899 and 907: the first instruction lasts until the hand closes,
 // including while the detail of a choice (037, rule 4) is held over its row.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { layoutFile, makeCore, toHand } from '../app/helpers';
 import { cardTold } from '../../src/sim/cards/told';

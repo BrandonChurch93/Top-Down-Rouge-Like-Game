@@ -1,5 +1,6 @@
 // Earn the refill. Model synchronous, kit-ready surfaces and pointer events;
 // no DOM, texture loading, or substitute lesson state.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import type { HandFrame } from '../../src/app/hand-submit';

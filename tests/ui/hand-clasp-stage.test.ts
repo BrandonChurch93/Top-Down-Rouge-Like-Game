@@ -1,6 +1,7 @@
 // The sideways phone has one open choice. Replacing its second row returns the
 // open pane to the first row before the first row will take a finger again.
 // Frame lengths below are inputs to Core, not measurements of a display.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { momentData } from '../../src/app/hand-moment/data';

@@ -1,5 +1,6 @@
 // A carried, earned second deal. Model the page's pointer and synchronous
 // display callbacks; no DOM, renderer, saved account or second level fixture.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { armMerlon } from '../../src/app/hand-merlon';

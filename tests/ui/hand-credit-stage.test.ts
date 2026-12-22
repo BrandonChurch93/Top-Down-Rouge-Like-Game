@@ -1,6 +1,7 @@
 // 037:15, 038, 057. A bound word is a candidate, not evidence of a submitted frame.
 // These are real generated hand samples and the actual composer; submission is an
 // input to the stage. No browser, account, save, clock or live routing here.
+import './fit/limit-loop';
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { makeCore, stepTo } from '../app/helpers';

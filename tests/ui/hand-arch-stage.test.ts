@@ -1,4 +1,5 @@
 // Only the surface records instead of drawing. The deal, page and credit are real.
+import './fit/limit-loop';
 import { expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';

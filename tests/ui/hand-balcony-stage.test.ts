@@ -1,4 +1,5 @@
 // 037, 038, H6. One real opening, no test deal, fake lesson history or focus reset.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, type Core } from '../../src/app/core';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';

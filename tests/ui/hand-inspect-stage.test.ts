@@ -1,6 +1,7 @@
 // 037:4,5,10. The actual rest and the generated reader, not a second clock.
 // The carried page still supplies the live controls. Only the demand layer
 // of the generated file is under test; no sample face or price is playable.
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';

@@ -1,5 +1,6 @@
 // Screen 15, on earned hands only. The display's readiness and return value
 // are inputs here, not evidence of a browser paint or GPU texture residency.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { restData } from '../../src/app/hand-moment/data';

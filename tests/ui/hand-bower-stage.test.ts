@@ -1,4 +1,5 @@
 // Real hands only. The surface below is a synchronous receipt, not WebGL.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { restData } from '../../src/app/hand-moment/data';

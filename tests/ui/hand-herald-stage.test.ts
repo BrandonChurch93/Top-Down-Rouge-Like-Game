@@ -1,5 +1,6 @@
 // Screen 15: the lesson and the button refer to the same earned hand.
 // These are real carried files; the surface models a synchronous submission, not a browser.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, SETTINGS, type Core } from '../../src/app/core';
 import { handHerald } from '../../src/app/hand-herald';

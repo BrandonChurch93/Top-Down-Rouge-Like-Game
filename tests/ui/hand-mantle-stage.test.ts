@@ -1,6 +1,7 @@
 // Detached interior study. Real deal, real long press. The three static
 // allocations below are a width/height experiment, NOT a standing layout,
 // lesson receipt, verified kit frame or route through the carried screen.
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { beforeAll, expect, it } from 'vitest';
 import { handLimit, makeCore, toHand, windowOf } from '../app/helpers';

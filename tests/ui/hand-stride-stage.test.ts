@@ -1,5 +1,6 @@
 // Count pictures, page steps, gate ticks and world ticks separately. These are
 // supplied frame times, not a measurement of a renderer or of a device.
+import './fit/limit-loop';
 import { expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { frameClock, onePicture } from '../../src/app/frame-clock';

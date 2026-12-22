@@ -1,3 +1,4 @@
+import './fit/limit-loop';
 import { expect, it } from 'vitest';
 import { LiveLesson, type RunUiFacts } from '../../src/ui/run-moments';
 import { makeCore, stepTo, toHand, windowOf } from '../app/helpers';

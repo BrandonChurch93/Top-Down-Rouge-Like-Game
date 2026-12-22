@@ -1,4 +1,5 @@
 // 037:5, 038:3, 057. Successor row geometry, not a vertical layout or route.
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { makeCore, toHand } from '../app/helpers';

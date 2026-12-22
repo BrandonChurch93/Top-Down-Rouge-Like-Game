@@ -1,6 +1,7 @@
 // O2673: the room belongs to the lesson file, not to the CSS viewport.
 // The ride, controls, binder, kit metrics and frame seal are real. The
 // synchronous display models a fully held kit; there is no browser here.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, SETTINGS, type Core } from '../../src/app/core';
 import { restData } from '../../src/app/hand-moment/data';

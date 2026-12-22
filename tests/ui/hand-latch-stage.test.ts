@@ -1,5 +1,6 @@
 // The hand, hit boxes, press tracker and actions are real. Drive the input branches of
 // game.ts without a DOM: no scrolling bars, no pointer travel in the mixed presses.
+import './fit/limit-loop';
 import { expect, it } from 'vitest';
 import { createCore, releaseHand } from '../../src/app/core';
 import type { Core } from '../../src/app/core';

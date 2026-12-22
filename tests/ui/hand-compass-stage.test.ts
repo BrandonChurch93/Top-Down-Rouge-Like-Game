@@ -1,5 +1,6 @@
 // Real Core and tablet route. Supply primary pointer facts and a synchronous
 // identity surface, not DOM events or a browser. Never seed a lesson or a hit.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import type { HandFrame } from '../../src/app/hand-submit';

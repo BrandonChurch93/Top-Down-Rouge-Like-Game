@@ -1,3 +1,4 @@
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { makeCore, stepTo } from '../app/helpers';

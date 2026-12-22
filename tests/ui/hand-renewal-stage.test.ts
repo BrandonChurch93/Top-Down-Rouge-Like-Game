@@ -1,5 +1,6 @@
 // A first hand can end with its ride, before the two visible lessons are kept.
 // Exercise the private binder directly, not the tablet route in game.ts.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { TapWatch } from '../../src/app/inputs/tap';

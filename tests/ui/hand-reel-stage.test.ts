@@ -1,5 +1,6 @@
 // 037:7,11–14. The HUD keeps saying the current level. Look for the
 // separate, single figure under LEVEL UP in the actual composed picture.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import type { CisternDraw } from '../../src/app/hand-cistern';

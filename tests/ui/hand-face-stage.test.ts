@@ -1,6 +1,7 @@
 // 037:4,8; 038:3; 059. Test face CONTENT. A part that needs room is not a
 // layout: compose only the existing name, picture and effect hosts in isolation.
 // Check unmet text demand, not painting, runtime selection or detail layout.
+import './fit/limit-loop';
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { itemCard, place, withFallbacks } from '../../src/sim/cards/hand';

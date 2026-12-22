@@ -1,4 +1,5 @@
 // Held PC 150. From a live first deal; neither the hand nor the seen list is supplied.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, type Core } from '../../src/app/core';
 import { ridePictures } from '../../src/app/ride-list';

@@ -1,5 +1,6 @@
 // Headless handoff at the real compose/submit seam. Nothing writes XP,
 // offers, focus facts or taught words into the simulation or the account.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, SETTINGS, type Core } from '../../src/app/core';
 import { createSpire } from '../../src/app/hand-spire';

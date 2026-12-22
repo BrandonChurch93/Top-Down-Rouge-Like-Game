@@ -1,6 +1,7 @@
 // Composition is not submission. No game, renderer, account or save is mounted.
 // The legacy page-style check in tests/app/first-hand-lesson.test.ts treats a
 // composed word as shown. This witness separates those two boundaries.
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';

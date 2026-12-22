@@ -1,6 +1,7 @@
 // O2673: compare two real owners on the same earned iPad deals. Model the
 // ready kit and synchronous display, not DOM events, pixels or GPU residency.
 // The first hand is earned idle; the second by steering to actual gems.
+import '../ui/fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand } from '../../src/app/core';
 import { formsOf } from '../../src/app/forms';

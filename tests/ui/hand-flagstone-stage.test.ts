@@ -1,6 +1,7 @@
 // A carried tablet hand and its first closed frame, not a generated strip.
 // The synchronous surface below checks the composed picture and register;
 // it cannot say that a browser has fetched a texture or put it on glass.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { drawCistern, type CisternDraw } from '../../src/app/hand-cistern';

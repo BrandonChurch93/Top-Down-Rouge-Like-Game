@@ -1,3 +1,4 @@
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { drawCistern, type CisternDraw } from '../../src/app/hand-cistern';

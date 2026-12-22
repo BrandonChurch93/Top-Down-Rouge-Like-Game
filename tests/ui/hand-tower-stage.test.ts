@@ -1,5 +1,6 @@
 // Tablet, second earned hand. In particular, the press arrives AFTER
 // controlAt has composed and sealed a picture. That is not an unbound host.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { formsOf } from '../../src/app/forms';

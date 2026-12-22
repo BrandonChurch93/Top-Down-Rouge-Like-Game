@@ -1,3 +1,4 @@
+import './fit/limit-loop';
 import { takeIntent } from '../../src/app/inputs/intents';
 import { keyIntent } from '../../src/app/inputs/keyboard';
 import { settingNumber } from '../../src/data/index';

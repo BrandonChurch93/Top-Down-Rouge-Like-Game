@@ -1,5 +1,6 @@
 // O2673, 037, 038, 057. Measure the earned picture, not an approval or
 // a display. The separate generated specimen never enters the page cache.
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';

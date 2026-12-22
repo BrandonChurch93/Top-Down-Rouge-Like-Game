@@ -1,5 +1,6 @@
 // Static reservation only. Card children are generated geometry samples, NOT
 // the earned offers; no content proof, submission, lesson credit or flight.
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { makeCore, toHand } from '../app/helpers';

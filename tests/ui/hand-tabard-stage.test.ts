@@ -1,5 +1,6 @@
 // 037:4,8; 038:2–4. The upright trial width, NOT a claim that the carried
 // stacked rows have this width. Only the tag is composed in isolation.
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { beforeAll, expect, it } from 'vitest';
 import { composed, layoutFile, makeCore, stepTo, toHand } from '../app/helpers';

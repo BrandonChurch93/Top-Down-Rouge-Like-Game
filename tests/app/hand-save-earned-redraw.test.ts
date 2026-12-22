@@ -1,4 +1,5 @@
 // H1–H4: leave at the tool checkpoint itself, without Pause, Save and leave or a background write.
+import '../ui/fit/limit-loop';
 import { expect, it } from 'vitest';
 import { createCore, type Core } from '../../src/app/core';
 import { createSaves, keysOf, memoryDoor, type Saves } from '../../src/app/save/index';

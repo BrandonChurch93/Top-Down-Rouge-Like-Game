@@ -1,4 +1,5 @@
 // Test surface: synchronous app receipt only, not a claim about a GPU.
+import './fit/limit-loop';
 import { clerestoryRoute } from '../../src/app/hand-clerestory-route';
 import { tabletRoute, type TabletLift } from '../../src/app/hand-terrace';
 import type { HandFrame } from '../../src/app/hand-submit';

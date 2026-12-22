@@ -1,6 +1,7 @@
 // 037:4,5,8,15. Direct stage, never the carried selector. The sample faces are
 // not live: only the new read surface can discharge the expected offer words.
 // Controls and requests are the composer's and core's, not simulated pointer IDs.
+import './fit/limit-loop';
 import { readFileSync, readdirSync } from 'node:fs';
 import { beforeAll, expect, it } from 'vitest';
 import { handLimit, makeCore, stepTo } from '../app/helpers';

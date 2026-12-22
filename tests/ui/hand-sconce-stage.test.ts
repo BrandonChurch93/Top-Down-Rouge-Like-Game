@@ -1,4 +1,5 @@
 // One carried PC hand. The surface below is synchronous, not a browser or a texture loader.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { BACK, createCore, SETTINGS, type Core } from '../../src/app/core';
 import { ringOn } from '../../src/app/focus-ring';

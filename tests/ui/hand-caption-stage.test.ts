@@ -1,4 +1,5 @@
 // 037:2(c),4. Measure the carried tablet, not a synthetic card or a new layout.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { TapWatch } from '../../src/app/inputs/tap';

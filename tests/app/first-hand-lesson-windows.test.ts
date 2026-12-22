@@ -2434,7 +2434,7 @@ it('O2673 iPad 100: other first-deal relics keep their words and partners clear 
     expect(handOf(core), why).toEqual(before);
   }
   expect(paired, 'at least one different relic must actually stand between two plates').toBeGreaterThan(0);
-}, 15_000);
+}, RIDES_LOOP_MS);
 
 import { healthVars } from '../../src/ui/bind';
 import { sizeAt } from '../../src/ui/text-size';

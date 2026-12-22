@@ -1,5 +1,6 @@
 // 037 rules 7, 11: the HUD clock yields to LEVEL UP. Exercise the generated
 // hand on the real opening schedule, not the carried screen's binder.
+import './fit/limit-loop';
 import { readFileSync, readdirSync } from 'node:fs';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';

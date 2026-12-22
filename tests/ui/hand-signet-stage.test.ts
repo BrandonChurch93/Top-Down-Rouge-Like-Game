@@ -1,5 +1,6 @@
 // 037:5, GAME-PLAN-settings:303–309. A single earned deal, not a detached
 // legend. Model the page's inputs and held forms; no browser or GPU submit.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, SETTINGS, type Core } from '../../src/app/core';
 import { restData } from '../../src/app/hand-moment/data';

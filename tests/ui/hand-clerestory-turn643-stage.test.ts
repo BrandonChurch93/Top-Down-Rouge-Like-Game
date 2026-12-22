@@ -1,6 +1,7 @@
 // Private 037/038 generation through the real bound, compose, submit and lift seams.
 // The red sibling stays verbatim. Never seed an award, a hand, or lesson credit.
 // The synchronous submission observes Core's receipt, not GPU or texture readiness.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { TapWatch } from '../../src/app/inputs/tap';

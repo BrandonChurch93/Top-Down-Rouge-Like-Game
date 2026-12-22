@@ -1,6 +1,7 @@
 // 037:5. The first hand is earned. The next two levels are queued as in
 // tests/app/next-hand: the curve supplies the costs, the core deals and pays.
 // No claim that the test rode the field long enough to earn those levels.
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { handLimit, makeCore, stepTo, toHand } from '../app/helpers';

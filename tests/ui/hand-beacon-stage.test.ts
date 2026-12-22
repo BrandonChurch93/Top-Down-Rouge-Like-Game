@@ -1,4 +1,5 @@
 // Earn the hand, then compare the page's own XP well with its entrance share.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, type Core } from '../../src/app/core';
 import type { CisternDraw } from '../../src/app/hand-cistern';

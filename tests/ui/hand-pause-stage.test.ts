@@ -1,6 +1,7 @@
 // 037:7,9–14; 044; 057:5. The real page core supplies the deal, the clock
 // and both drawers' shares. Only the HUD and title are on trial here: the
 // generated sample's card pictures are NOT evidence of a live hand route.
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { beforeAll, expect, it } from 'vitest';

@@ -1,5 +1,6 @@
 // 037:5. The game's ride already holds the Remap lists. Exercise the drawing
 // seam, not a second list of button parts or a new request during the hand.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, SETTINGS, type Core } from '../../src/app/core';
 import { formsOf, rideForms } from '../../src/app/forms';

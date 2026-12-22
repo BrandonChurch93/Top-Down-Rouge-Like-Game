@@ -1,6 +1,7 @@
 // Banish at tablet Text 150: the replacement in the rules, its first
 // appearance in the carried hand and the first press it takes are distinct.
 // The display times below are driven. No GPU, wall clock or save is involved.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { frameClock, onePicture } from '../../src/app/frame-clock';

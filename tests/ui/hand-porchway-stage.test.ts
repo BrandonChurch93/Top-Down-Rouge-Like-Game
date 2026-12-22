@@ -1,5 +1,6 @@
 // An earned generated hand and its actual display list. The synchronous
 // surface models an ordinary visible submission, not a browser or GPU.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
 import { iconWidth } from '../../src/ui/beside';

@@ -1,5 +1,6 @@
 // 037, 038, 057. Geometry only: actual offered picture, name and effect
 // anchors as in hand-flight-stage. Not a face fit or a playable screen.
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';

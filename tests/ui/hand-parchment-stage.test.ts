@@ -1,6 +1,7 @@
 // Parchment: the 545 order on the actual earned deal. The 611 host event
 // order and Solo's item/owner measurements meet at the production selector.
 // Synchronous ready surface only; not a browser or raster result.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { filigree } from '../../src/app/hand-filigree';

@@ -1,5 +1,6 @@
 // Screen 15, lines 899 and 907. The first picture is deliberately the
 // carried one: a player may already have seen only the first instruction.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, type Core } from '../../src/app/core';
 import { firstHandLesson, handRoom } from '../../src/ui/binders/first-hand-lesson';

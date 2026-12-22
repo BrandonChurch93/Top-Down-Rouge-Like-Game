@@ -1,6 +1,7 @@
 // Computer Text 125. Follow the page's outstanding press across pictures:
 // taps.stays can drop the tap while the long read still stands until lift.
 // Surface visibility is an input, not a claim of GPU residency or a paint.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { restData } from '../../src/app/hand-moment/data';

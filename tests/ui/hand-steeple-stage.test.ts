@@ -1,5 +1,6 @@
 // The first instruction on the carried phone hand. Exercise the real round
 // controls, not the two rows that the unbound sample happens to reserve.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { settingNumber } from '../../src/data/index';
 import { bindSteeple } from '../../src/ui/binders/g2/hand-steeple';

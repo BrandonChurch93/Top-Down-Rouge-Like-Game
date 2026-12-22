@@ -1,5 +1,6 @@
 // A fresh opened save, stock title binding, touch ownership and visible app receipts.
 // This exercises the register and synchronous surface, not a DOM, textures or GPU.
+import './fit/limit-loop';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
 import { Focus } from '../../src/app/inputs/intents';
 import { playerStick, Thumbs } from '../../src/app/inputs/touch';

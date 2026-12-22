@@ -1,5 +1,6 @@
 // Exercise the tablet choice at the two app boundaries: down before refreshing
 // hits, then a fresh bind on each paint. Synchronous submission, not WebGL.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import type { HandFrame } from '../../src/app/hand-submit';

@@ -1,5 +1,6 @@
 // Screen 15 (2): where the player saw each line, not just its key in a
 // lesson plan. Synchronous surface and kit-ready boundary, not browser paint.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { tracery, traceryTouch } from '../../src/ui/binders/g2/hand-tracery';

@@ -1,6 +1,7 @@
 // 037:6 / 038:5. Measure the final selection BEFORE its key and credit
 // depths. The existing route owns its own independent submission and every
 // contact; no changed picture is ever handed to a stock sample's seal.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import type { HandFrame } from '../../src/app/hand-submit';

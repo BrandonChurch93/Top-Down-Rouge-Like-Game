@@ -1,6 +1,7 @@
 // 037:15, 038, 057. These are the script's card, HUD and tool samples, NOT a live
 // content binding or a selector. Only the lesson reads the ride. Check the result
 // through the real hand animation and composer, independently of the lane generator.
+import './fit/limit-loop';
 import { readFileSync, readdirSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { makeCore, stepTo } from '../app/helpers';

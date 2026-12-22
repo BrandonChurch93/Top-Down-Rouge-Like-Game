@@ -1,5 +1,6 @@
 // The carried binder, composer, core and synchronous completion are real.
 // Only the display is modeled: it records which page actually reached it.
+import './fit/limit-loop';
 import { expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';

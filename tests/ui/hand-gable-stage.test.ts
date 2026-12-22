@@ -1,4 +1,5 @@
 // Counted game steps and submitted composed pictures. No browser, movie or texture load.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, SETTINGS, type Core } from '../../src/app/core';
 import { restData } from '../../src/app/hand-moment/data';

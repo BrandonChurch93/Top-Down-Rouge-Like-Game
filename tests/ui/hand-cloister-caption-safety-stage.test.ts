@@ -1,5 +1,6 @@
 // Earned 100% tablet. Drive primary Touch and a synchronous visible surface;
 // neither a browser, a kit readiness claim, nor a render of the GPU.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand } from '../../src/app/core';
 import { handPressKey } from '../../src/app/hand-baton';

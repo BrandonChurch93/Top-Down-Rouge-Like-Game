@@ -1,5 +1,6 @@
 // Retain a PC hand from the held form through the same picture's receipt, not just a box.
 // This is a headless consumer at game.ts's bound seam, not an activation or a GPU test.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { PAD, PadReader } from '../../src/app/inputs/gamepad';

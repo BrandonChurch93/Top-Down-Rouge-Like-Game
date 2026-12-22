@@ -1,5 +1,6 @@
 // Earn the first deal and use the held PC125 owner called by game.refresh.
 // The display is synchronous. No DOM, renderer or texture-residency claim.
+import '../ui/fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, type Core } from '../../src/app/core';
 import { formsOf } from '../../src/app/forms';

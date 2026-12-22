@@ -1,4 +1,5 @@
 // Trial generated row only. No carried route, renderer, kit submission or lesson credit.
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { beforeAll, expect, it } from 'vitest';
 import { makeCore, toHand } from '../app/helpers';

@@ -1,6 +1,7 @@
 // 037:4. The live pointer-only choice with the whole kit present, NOT an
 // opt-in study binder. Synchronous page identity is the observation boundary;
 // these are composition and input assertions, not a browser visibility claim.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand } from '../../src/app/core';
 import { type tablet, tabletRoute, tabletTouch } from '../../src/app/hand-terrace';

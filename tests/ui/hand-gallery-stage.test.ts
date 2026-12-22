@@ -1,5 +1,6 @@
 // The live renderer is not involved here. The held forms, binding, controls,
 // kit measurements, focus, key mapping and synchronous Core receipts are real.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { BACK, createCore, SETTINGS, type Core } from '../../src/app/core';
 import { ringOn } from '../../src/app/focus-ring';

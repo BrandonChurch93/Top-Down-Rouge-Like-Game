@@ -1,5 +1,6 @@
 // A fresh opened save, stock title binding, touch ownership and visible app receipts.
 // This exercises the register and synchronous surface, not a DOM, textures or GPU.
+import '../ui/fit/limit-loop';
 import { settingNumber } from '../../src/data/index';
 import { SKIP_FLOOR_XP } from '../../src/sim/cards/index';
 import { createSaves, memoryDoor } from '../../src/app/save/index';

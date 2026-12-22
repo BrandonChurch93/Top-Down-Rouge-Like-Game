@@ -1,4 +1,5 @@
 // One real opening, its three contacts, and the carried submission seam.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import type { CisternDraw } from '../../src/app/hand-cistern';

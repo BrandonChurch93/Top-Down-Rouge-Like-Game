@@ -1,6 +1,7 @@
 // 037 §10 and game.ts:603-608: the offer at button DOWN, not the focus at lift.
 // Exact rules B5, C4 and I5. The page's local routing is modeled below; the
 // reader, latch, focus, hit targets, hand player, reducer and replay are real.
+import './fit/limit-loop';
 import { expect, it } from 'vitest';
 import { createCore, releaseHand } from '../../src/app/core';
 import { handPressKey } from '../../src/app/hand-baton';

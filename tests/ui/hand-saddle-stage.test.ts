@@ -1,5 +1,6 @@
 // A generated hand, never the carried sideways rail. The gesture and cost
 // belong to this core. The generated offers are geometry, not a second deal.
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { beforeAll, expect, it } from 'vitest';
 import { handLimit, layoutFile, makeCore, stepTo, toHand } from '../app/helpers';

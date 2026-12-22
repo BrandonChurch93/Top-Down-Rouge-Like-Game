@@ -1,5 +1,6 @@
 // 037:4, 038:3, 057 and SCREENS-run:907. Headless public-input composition,
 // not texture readiness, a submitted frame, a saved lesson or an activation.
+import '../ui/fit/limit-loop';
 import { expect, it } from 'vitest';
 import { createCore, releaseHand } from '../../src/app/core';
 import { createSaves, memoryDoor } from '../../src/app/save/index';

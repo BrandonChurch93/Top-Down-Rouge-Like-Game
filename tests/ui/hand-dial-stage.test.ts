@@ -1,5 +1,6 @@
 // Detached tool strip only. Compose the real children, never a second playable
 // hand: the vertical bands must still be laid as a group (038, 057).
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { beforeAll, expect, it } from 'vitest';
 import { layoutFile, makeCore, toHand } from '../app/helpers';

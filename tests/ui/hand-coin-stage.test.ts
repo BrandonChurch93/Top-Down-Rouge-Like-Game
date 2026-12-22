@@ -1,6 +1,7 @@
 // 037:5,10–12 and C5–6. Follow one earned hand through the carried page,
 // not a generated layout or an injected queue. Model the page's touch
 // dispatch, not a browser or a measurement of the old painted C24 rim.
+import './fit/limit-loop';
 import { expect, it } from 'vitest';
 import { createCore, releaseHand } from '../../src/app/core';
 import { restData } from '../../src/app/hand-moment/data';

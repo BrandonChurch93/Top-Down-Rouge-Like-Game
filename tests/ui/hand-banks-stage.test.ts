@@ -1,5 +1,6 @@
 // Diagnostic only, on the shipped carried route. Live presses, stock seeded
 // deals on an opening state, and constructed legal-pick builds are separate.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { layoutFile, makeCore, SEED, toHand } from '../app/helpers';
 import { Stream } from '../../src/core/rng';

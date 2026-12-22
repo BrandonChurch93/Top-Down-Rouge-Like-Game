@@ -1,3 +1,4 @@
+import './fit/limit-files';
 import { expect, it, vi } from 'vitest';
 import { heldLayout, heldTeaching, layoutPath, loadedLayout, loadLayout, loadLayoutPath } from '../../src/ui/layouts';
 import type { Family } from '../../src/ui/window-rule';

@@ -1,4 +1,5 @@
 // 037 / 038 / 057. Headless current-page submissions; no display or GPU claim.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { TapWatch } from '../../src/app/inputs/tap';

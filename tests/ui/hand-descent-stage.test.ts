@@ -1,5 +1,6 @@
 // Successor geometry, not a route. Actual page counts and a pre-press
 // capture; these generated frame hosts are NOT a claim of fitted live text.
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';

@@ -1,5 +1,6 @@
 // Live core and carried forms. Model pointer landings and a synchronous surface;
 // no DOM, painter, texture fetch or substitute lesson state.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import type { HandFrame } from '../../src/app/hand-submit';

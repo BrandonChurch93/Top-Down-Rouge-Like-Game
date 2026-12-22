@@ -1,4 +1,5 @@
 // 037:4–5. The right words alone don't keep a caption off the lesson or a card.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { composed, handLimit, layoutFile, makeCore, stepTo } from '../app/helpers';
 import { legalPicks } from '../../src/sim/cards/hand';

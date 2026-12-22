@@ -1,3 +1,4 @@
+import './fit/limit-loop';
 import { toolTold } from '../../src/sim/cards/told';
 // A fresh opened save, stock title binding, touch ownership and visible app receipts.
 // This exercises the register and synchronous surface, not a DOM, textures or GPU.

@@ -1,5 +1,6 @@
 // 037:3. A generated Banish pick must not jump to the carried rail when its
 // modal opens. This is a source-pair check, not approval to show a sample.
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { expect, it } from 'vitest';

@@ -1,6 +1,7 @@
 // Headless, ready forms and committed kit. The event facts are supplied at
 // actual composed hits, not browser events; the synchronous surface records
 // pages, not GPU pixels. No synthetic hand, lesson receipt or route result.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { BACK, createCore, releaseHand } from '../../src/app/core';
 import { handPressKey } from '../../src/app/hand-baton';

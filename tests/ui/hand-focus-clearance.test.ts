@@ -1,3 +1,4 @@
+import './fit/limit-loop';
 import { expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
 import { ringOn } from '../../src/app/focus-ring';

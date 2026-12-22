@@ -1,5 +1,6 @@
 // 037:6,12–14; 057. Geometry witnesses, not a playable hand. The picture
 // hosts below deliberately say nothing about fit of the other face content.
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';

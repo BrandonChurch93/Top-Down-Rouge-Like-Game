@@ -1,5 +1,6 @@
 // Generated samples only. A real deal supplies the moment, charges and dues;
 // the sample faces are not an offer, and no picture here goes to a live page.
+import './fit/limit-loop';
 import { readFileSync, readdirSync } from 'node:fs';
 import { beforeAll, expect, it } from 'vitest';
 import { handLimit, makeCore, stepTo, toHand } from '../app/helpers';

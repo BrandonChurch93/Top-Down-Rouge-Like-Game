@@ -1,5 +1,6 @@
 // Screen 15:899,907. Portico is detached on this trial. Kit availability
 // and the visible surface are boundary inputs, not claims of a browser draw.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, type Core } from '../../src/app/core';
 import { handPortico } from '../../src/app/hand-portico';

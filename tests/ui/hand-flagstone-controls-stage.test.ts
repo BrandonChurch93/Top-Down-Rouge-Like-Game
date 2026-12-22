@@ -1,5 +1,6 @@
 // Only the unaltered earned frames go to the synchronous surface. Malformed
 // bound copies below are refusal probes, never installed as held layouts.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { drawCistern, type CisternDraw } from '../../src/app/hand-cistern';

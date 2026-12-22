@@ -1,5 +1,6 @@
 // Screen 15: first earned deal, not a sample of the teaching file's cards.
 // Only the pointer and the synchronous display are modeled, not a renderer.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, type Core } from '../../src/app/core';
 import { bound } from '../../src/ui/bound';

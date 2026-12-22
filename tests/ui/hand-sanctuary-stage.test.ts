@@ -1,5 +1,6 @@
 // The first playable tablet picture is not the last picture of its entrance.
 // Positive submissions below model the page surface, not GPU residency.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { drawCistern, type CisternDraw, type CisternPress } from '../../src/app/hand-cistern';

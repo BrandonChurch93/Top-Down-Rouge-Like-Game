@@ -1,6 +1,7 @@
 // Real earned tablet selection and tabletRoute submission. Synchronous
 // surface model only; kit inventory is the piece/address demand, not a
 // texture load, GPU paint, browser or kit readiness assertion.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { tablet, tabletRoute, tabletTouch } from '../../src/app/hand-terrace';

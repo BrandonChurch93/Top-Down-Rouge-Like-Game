@@ -1,5 +1,6 @@
 // The second, earned hand. No injected XP, queued level, account flags or
 // lesson facts. Only the return from the visible surface is modelled here.
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore, releaseHand, type Core } from '../../src/app/core';
 import { TapWatch } from '../../src/app/inputs/tap';

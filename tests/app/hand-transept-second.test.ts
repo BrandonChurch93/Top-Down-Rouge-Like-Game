@@ -1,4 +1,5 @@
 // A single journey. Synchronous presentation of composed pages, not a claim about GPU readiness.
+import '../ui/fit/limit-loop';
 import { it, expect } from 'vitest';
 import { SEED, handLimit } from './helpers';
 import { BACK, createCore, releaseHand, type Core } from '../../src/app/core';

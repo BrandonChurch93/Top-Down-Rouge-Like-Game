@@ -1,5 +1,6 @@
 // 037:4, 038:3. Generated standing hand only. The first deal comes from
 // the core. The second is an explicit adversarial build, not another draw.
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
