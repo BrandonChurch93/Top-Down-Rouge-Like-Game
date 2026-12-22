@@ -1214,6 +1214,36 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   if (strip === null && rested === null && focus !== null && focus !== undefined && 'tool' in focus) handDetail(elements, { state, file }, focus);
   if (carried?.shape === 'computer' && carried.text_scale === textScales()[0])
     firstComputerCaption(elements, carried, state, facts, tools.reroll, laid);
+  else if (carried?.shape === 'ipad' && carried.text_scale === textScales()[0])
+    firstTabletCaption(elements, carried, state, facts);
+}
+
+// Keep the ordinary tablet deal consistent through the stagger, a long
+// read and lift, and Back from Hold on an attached keyboard. The input
+// gate does not own the caption; the detail has already read its rank.
+function firstTabletCaption(elements: LayoutElement[], source: NonNullable<BindContext['carried']>,
+  state: State, ui: RunUiFacts): void {
+  const h = state.run.overlay, frame = ui.handMoment, chain = ui.handChain;
+  if (h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 1 || h.banishAsk !== null
+      || h.cards.length !== 3 || h.cards.some(c => c.held || !c.item)
+      || state.xp.handsShown !== h.handNo || state.xp.level !== h.level || state.xp.handQueue.length
+      || state.run.end || state.run.pause || state.run.frozen || ui.controllerLost
+      || ui.handMode !== 'pick' || ui.handOpen != null || ui.handLessonBefore
+      || (chain && (chain.from !== 1 || chain.to !== 1))) return;
+  const entering = frame?.name === 'entrance';
+  if (ui.lesson?.device !== 'touch' && (ui.lesson?.device !== 'keys' || entering || ui.handDetail)) return;
+  if (frame && ((!entering && frame.name !== 'rest') || (entering && (ui.handFocus || ui.handDetail))
+      || frame.before !== null || frame.by !== null || frame.chosen !== null || frame.parts.swap !== null
+      || frame.parts.flight != null || frame.parts.slotLit || frame.parts.cards.length !== h.cards.length)) return;
+  const live = LiveLesson.geometry(ui.lesson, state, ui);
+  const { width, height, pxPerPt } = referenceSize('ipad');
+  if (!live || live.textPct !== 100 || !live.window.touch || live.window.deviceScale !== pxPerPt
+      || live.window.width !== width * pxPerPt || live.window.height !== height * pxPerPt
+      || live.layout.family !== 'ipad' || live.layout.scale !== 1 || live.layout.pxPerUnit !== pxPerPt
+      || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'ipad', 100)) return;
+  const safe = blockRect(live.layout, designBox('ipad')), actual = live.layout.safe;
+  if (safe.x !== actual.x || safe.y !== actual.y || safe.width !== actual.width || safe.height !== actual.height) return;
+  fittedNewCaptions(elements, source, state, h.cards, entering, width, height);
 }
 
 // 037:4. Bind the rank normally (including pip placement and any separate
@@ -1253,10 +1283,15 @@ function firstComputerCaption(elements: LayoutElement[], source: NonNullable<Bin
   if (lay.family !== 'computer' || lay.scale !== 1 || lay.pxPerUnit !== 1
       || lay.widthPx !== width || lay.heightPx !== height || Object.values(lay.insetsPx).some(v => v !== 0)
       || [lay.block, lay.safe].some(b => b.x !== 0 || b.y !== 0 || b.width !== width || b.height !== height)) return;
+  fittedNewCaptions(elements, source, state, laid, entering, width, height);
+}
+
+function fittedNewCaptions(elements: LayoutElement[], source: NonNullable<BindContext['carried']>,
+  state: State, laid: readonly HandCard[], entering: boolean, width: number, height: number): void {
   // handCards omits unlit siblings. Keep their places during the stagger;
   // handParts has already applied the rise to each row's box and opacity.
   const label = 'run.card.rank_new', rows = entering ? elements.filter(isCard) : handCards(elements);
-  if (rows.length !== h.cards.length || !words(NEW_TAG).trim() || words(NEW_TAG) !== words(label)) return;
+  if (rows.length !== laid.length || !words(NEW_TAG).trim() || words(NEW_TAG) !== words(label)) return;
   for (const [i, row] of rows.entries()) {
     const card = laid[i], at = elements.indexOf(row), face = boxOf(row);
     if (!((row.opacity ?? 1) > 0)) continue;
