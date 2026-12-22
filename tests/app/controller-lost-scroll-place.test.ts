@@ -5,7 +5,11 @@ import '../ui/fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { transformSync } from 'rolldown/utils';
 import { describe, expect, it } from 'vitest';
-import type { Core } from '../../src/app/core';
+import { BACK, type Core } from '../../src/app/core';
+import { clerestoryRoute } from '../../src/app/hand-clerestory-route';
+import { handPointer } from '../../src/app/hand-pointer';
+import { cancelDeparture } from '../../src/app/hand-porch';
+import { handSconce } from '../../src/app/hand-sconce';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
 import { openedAt, placesFor, pressedAt } from '../../src/app/inputs/lists';
 import { tipOverPage } from '../../src/app/paused-reason';
@@ -32,7 +36,7 @@ function between(begin: string, end: string): string {
 }
 const host = {
   placesAs, pressedPlaces, BUY_SCREENS, openedAt, placesFor, pressedAt, tipOverPage,
-  runScreen, compose, words, nameOf,
+  runScreen, compose, words, nameOf, BACK, clerestoryRoute, handPointer, cancelDeparture, handSconce,
 };
 type Device = 'pointer' | 'keys' | 'pad';
 interface Frame { view: Composed; id: string | null; laidAs: string; stale: boolean }
@@ -42,9 +46,19 @@ interface Page {
 }
 const program = transformSync(path, `
   function page() {
-    let composed = null, laidNow = null, stale = false, calmFrame = null;
+    ${between('  let composed:', '  const soundDoor =')}
+    let laidNow = null, stale = false, calmFrame = null;
     const driven = true, lackingKey = null, soundSession = { app() {} };
-    ${between('  const controlsNow =', '  let rest:')}
+    ${between('  const HAND_SCREEN =', '  const focus =')}
+    ${between('  const controlsNow =', '  const lifts =')}
+    ${between('  const porch =', '  let answer:')}
+    // Keep the real installation and reuse state across paints. This driven
+    // reader never dispatches pointer events or requests a fitted hand.
+    const galleryPad = null;
+    const noContact = () => { throw new Error('Unexpected live input in driven paint'); };
+    const upright = clerestoryRoute(core, noContact);
+    const handInput = handPointer(core, driven, HAND_SCREEN, upright, noContact, controlsNow,
+      noContact, BACK, { taken: null, get composed() { return composed; }, get stale() { return stale; }, busy: noContact });
     ${between('  function keptUnder(', '  function scrollBy(')}
     ${between('  function scrollBy(', '  }')}
     }
