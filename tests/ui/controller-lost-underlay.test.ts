@@ -9,9 +9,10 @@ import { Focus, takeIntent } from '../../src/app/inputs/intents';
 import { clockText, coins, count, named } from '../../src/ui/bind';
 import { bound } from '../../src/ui/bound';
 import { pctOf } from '../../src/ui/chest-extras';
-import { compose } from '../../src/ui/compose';
+import { compose, type Item } from '../../src/ui/compose';
 import { formMoment } from '../../src/ui/flow';
-import { loadLayout } from '../../src/ui/layouts';
+import { loadedLayout, loadLayout } from '../../src/ui/layouts';
+import { widths } from '../../src/ui/own-words';
 import { textScales } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { composed, layoutFile, makeCore, stepTo, toHand } from '../app/helpers';
@@ -59,7 +60,7 @@ function checkBuild(core: Core): void {
 
 /** Return compact picture faults only after the dismissal has also been checked. Never snapshot a sample
  * as the expected underlay. The prompt itself is the last full dim and everything after it in its own file. */
-async function interrupt(core: Core, move = false): Promise<string[]> {
+async function interrupt(core: Core, move = false, route?: 'presenter'): Promise<string[]> {
   const screen = core.screen();
   const layout = core.layout(), pct = core.store.textSizePct();
   const moment = screen.moment ?? screen.id;
@@ -68,11 +69,33 @@ async function interrupt(core: Core, move = false): Promise<string[]> {
   const original = JSON.stringify([own, prompt]);
   const dim = prompt.elements.map((el) => el.dim === 'play').lastIndexOf(true);
   expect(dim).toBeGreaterThan(0);
-  const top = compose({ ...prompt, elements: prompt.elements.slice(dim) }, layout, {
-    overScene: true, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut,
-  });
+  const options = { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut };
+  const top = compose({ ...prompt, elements: prompt.elements.slice(dim) }, layout, options);
+  // The page binds the held hand, not a fresh JSON parse. Only the held form earns the
+  // single New caption (firstComputerCaption) and the presenter's wave slots (037:6).
+  const picture = () => {
+    if (screen.id !== 'level_up') return composed(core);
+    const { id } = core.screen();
+    const sibling = (from: string) => loadedLayout(id, from, layout.family, pct);
+    return compose(bound(id, id === LOST ? prompt : own, core.state(), core.ui(), true,
+      sibling, core.view(), core.flashing(), route, false), layout, options);
+  };
   const focus = new Focus();
-  const before = composed(core);
+  const before = picture();
+  if (screen.id === 'level_up') {
+    const hand = core.state()!.run.overlay;
+    if (hand?.kind !== 'hand') throw new Error('Expected a live hand');
+    const cards = before.controls.filter(c => c.enabled && c.id.startsWith('card:'));
+    expect(cards.map(c => c.name)).toEqual(hand.cards.map(c => `card ${c.item}`));
+    const fresh = (i: Item) => i.kind === 'text' && i.text === words('run.card.badge_new') && i.alpha > 0 && i.color.alpha > 0;
+    expect(before.items.filter(fresh)).toHaveLength(cards.length);
+    for (const card of cards) expect(card.over.filter(fresh)).toHaveLength(1);
+    if (route === 'presenter') {
+      const slots = loadedLayout('hud', 'hud_wave', layout.family, pct)!.elements.filter(el => el.part === 'slot.hud');
+      expect(slots.length).toBeGreaterThan(0);
+      expect(before.items.filter(i => i.kind === 'rect' && i.piece?.part === 'slot.hud' && i.alpha > 0)).toHaveLength(slots.length);
+    }
+  }
   const first = focus.on(screen, before.controls);
   if (move) focus.move(screen, before.controls, 1);
   const place = focus.on(screen, before.controls);
@@ -83,7 +106,7 @@ async function interrupt(core: Core, move = false): Promise<string[]> {
   const previous = frozen();
   core.setControllerLost(true);
   expect(core.screen()).toEqual({ id: LOST, moment: OVER });
-  const during = composed(core);
+  const during = picture();
   expect(focus.on(core.screen(), during.controls)).toBe(RESUME);
   expect(during.controls.filter((c) => c.enabled).map((c) => c.id)).toEqual([RESUME]);
   expect(core.act(place!)).toBe('none');
@@ -92,7 +115,8 @@ async function interrupt(core: Core, move = false): Promise<string[]> {
   expect(frozen()).toBe(previous);
   takeIntent(core, focus, during.controls, { kind: 'confirm' });
   expect(core.screen()).toEqual(screen);
-  const restored = composed(core);
+  const restored = picture();
+  if (screen.id === 'level_up') expect(restored.controls).toEqual(before.controls);
   expect(focus.on(core.screen(), restored.controls)).toBe(place);
   expect(frozen()).toBe(previous);
   expect(isDeepStrictEqual(restored.items, before.items), 'dismissal restores the same view').toBe(true);
@@ -132,11 +156,14 @@ describe('Controller lost over a ride', () => {
     expect([...earlyFaults, ...await interrupt(later), ...await interrupt(first)]).toEqual([]);
   });
 
-  it('retains the offered Level Up choices and a moved focus; Confirm does not pick', async () => {
+  const title = 'retains the offered Level Up choices and a moved focus; Confirm does not pick';
+  for (const route of [undefined, 'presenter'] as const) it(route ? title + ' (presenter with wave slots)' : title, async () => {
+    await widths();
     const core = makeCore();
+    await loadLayout('hud', 'hud_wave', core.layout().family, core.store.textSizePct());
     toHand(core);
     expect(core.screen().id).toBe('level_up');
-    expect(await interrupt(core, true)).toEqual([]);
+    expect(await interrupt(core, true, route)).toEqual([]);
   });
 
   it('keeps the Restart confirmation over Pause and consumes Confirm', async () => {

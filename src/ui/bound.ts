@@ -13,7 +13,7 @@ import { projectHandFrame, screens as HAND_SCREENS, type HandProjection } from '
 import type { State } from '../sim/contract/index';
 import { chestFile, pctOf } from './chest-extras';
 import type { InterruptedDim } from './compose';
-import { formMoment, runScreen } from './flow';
+import { formMoment, HAND_STANDARD, runScreen } from './flow';
 import type { RunUi } from './flow';
 import { KEPT_SCREEN, bindKept, keptMoment } from './kept-notice';
 import { loadedLayout } from './layouts';
@@ -66,7 +66,7 @@ export function bound(screen: string, file: LayoutFile, state: State | null, ui:
     if (at >= 0) {
       const elements = structuredClone(file.elements.slice(at));
       const ground: InterruptedDim = elements[0]!;
-      const under = interrupted(file, state, ui, view, flashing);
+      const under = interrupted(file, state, ui, view, flashing, route);
       if (under !== null) ground.interrupted = under;
       return { ...file, elements };
     }
@@ -94,7 +94,7 @@ const LOST = 'controller_lost';
  * forms of its family and Text size (src/app/forms.ts, rideForms). Without one, draw just the shade
  * and prompt: never borrow a previous ride's picture or the example. The chest summary can borrow
  * another Text size, and any sibling must be the interrupted screen's own, not Controller lost's. */
-function interrupted(prompt: LayoutFile, state: State, facts: RunUi, view?: unknown, flashing?: string): LayoutFile | null {
+function interrupted(prompt: LayoutFile, state: State, facts: RunUi, view?: unknown, flashing?: string, route?: 'presenter'): LayoutFile | null {
   if (state.run.pause === null && state.run.overlay === null) return null;
   const ui = { ...facts, controllerLost: false };
   const { id, moment } = runScreen(state, ui);
@@ -102,6 +102,11 @@ function interrupted(prompt: LayoutFile, state: State, facts: RunUi, view?: unkn
   const sibling = (from: string): LayoutFile | null => loadedLayout(id, from, prompt.shape, pct);
   const file = sibling(formMoment(id, moment ?? id, prompt.shape, pct));
   if (file === null) return null;
+  // LR370, 037:6. bindOne alone drops the first hand's wave slots. Reapply the
+  // same ordinary layout on the held hand only; the prompt owns all input.
+  if (route === 'presenter' && id === HAND_STANDARD.id && moment === HAND_STANDARD.moment && file.screen_id === id &&
+      file.shape === 'computer' && file.text_scale === 1 && state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 1)
+    return bound(id, file, state, ui, true, sibling, view, flashing, route, false);
   const whole = id === 'chest' ? chestFile(file, state, (from, scale) => loadedLayout(id, from, prompt.shape, pctOf(scale))) : file;
   return whole === null ? null : bindOne(id, whole, state, ui, true, sibling, view, flashing);
 }
