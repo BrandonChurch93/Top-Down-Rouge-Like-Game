@@ -4699,8 +4699,10 @@ it('phoneSideways 125 inset H2: after both lessons the shaded touch hint returns
 
 // 037 §§6,12. A quick pick takes its art from the submitted card, not the
 // passive ring. Follow Portico through release; never call a flight binder.
-async function pc125QuickDeparture(calm: boolean) {
-  const size = 125, code = 'Digit2', forms = formsOf();
+async function pc125QuickDeparture(calm: boolean, probe?: 'rapid' | 'relic') {
+  const relic = probe === 'relic', chosen = relic ? 2 : 1;
+  const size = 125, code = relic ? 'Digit3' : 'Digit2', forms = formsOf();
+  const item = relic ? 'relic_trolls_heart' : 'blight_curse';
   await forms.hold(family, size);
   const c = createCore({ window: windowOf('wide'), seed: SEED, handMoment: true, forms: forms.state });
   c.setTextSize(size);
@@ -4715,7 +4717,9 @@ async function pc125QuickDeparture(calm: boolean) {
   const state = c.state()!, h = hand(c)!, layout = c.layout(), tick = state.clock.tick;
   const charges = structuredClone(state.charges), original = unchanged(c);
   expect(h.cards.map(k => k.item)).toEqual(['knight_lance', 'blight_curse', 'relic_trolls_heart']);
-  expect(h.cards[1]).toMatchObject({ kind: 'weapon', isNew: true, rank: 1 });
+  const prior = structuredClone(c.replay()!.inputs);
+  expect(h.cards[chosen]).toMatchObject({ kind: relic ? 'relic' : 'weapon', item, isNew: true, rank: 1 });
+  expect(state.build.relics).toHaveLength(0);
   expect(state.build.weapons.map(w => w.item)).toEqual(['greatsword']);
   expect([picks(), seen(c), c.handSubmittedPair(), c.ui().handFocus ?? null]).toEqual([[], [], false, null]);
   expect(layout).toMatchObject({ family, widthPx: 1920, heightPx: 1080, pxPerUnit: 1 });
@@ -4784,6 +4788,9 @@ async function pc125QuickDeparture(calm: boolean) {
     expect(state.clock.tick).toBe(tick);
     const plates = platesOf(laid.elements);
     expect(plates.flatMap(p => p.lines.map(l => l.text_key))).toEqual(lessons);
+    expect(c.handSubmittedPair()).toBe(true);
+    const capsules = page.items.filter(i => i.kind === 'rect' && i.alpha > 0 && i.piece?.part === 'plate.lesson');
+    expect(capsules).toHaveLength(2);
     if (leaving) {
       expect(plates.every(p => p.lines.every(l => l.depth === undefined))).toBe(true);
       expect(laid.elements.some(k => k.name === 'detail strip')).toBe(false);
@@ -4803,7 +4810,7 @@ async function pc125QuickDeparture(calm: boolean) {
       expect(cues).toHaveLength(0);
       expect(pictures.filter(i => i.art && i.fill?.alpha === 0)).toHaveLength(0);
     }
-    return { page, frame, source, labels, pictures, hud, gear, rows, cues };
+    return { page, frame, source, labels, pictures, hud, gear, rows, cues, capsules };
   }
 
   const cold = show();
@@ -4814,21 +4821,30 @@ async function pc125QuickDeparture(calm: boolean) {
   expect(c.pressed()).toBe(true);
   c.setRideDevice('keys');
   const intent = keyIntent(code, 'hand', false, c.bindings());
-  if (intent?.kind !== 'quick' || intent.position !== 1) throw new Error('Missing Digit2 quick pick');
+  if (intent?.kind !== 'quick' || intent.position !== chosen) throw new Error('Missing quick pick ' + code);
   const down = install();
   expect(down.page).toBe(passive.page);
   expect(down.frame).toBe(passive.frame);
   const card = target(down.page, 'card:' + intent.position);
-  expect([card.enabled, card.name]).toEqual([true, 'card blight_curse']);
+  expect([card.enabled, card.name]).toEqual([true, 'card ' + item]);
   c.handFocus(card);
   c.handFocus(target(down.page, 'card:0'));
   expect(rail.land(code, card.id, down.page, down.frame)).toBe(card.id);
   lifts.press(code, card.id, deal());
-  const held = show(), up = install();
-  expect(up.page).toBe(held.page);
-  expect(up.frame).toBe(held.frame);
+  // liftOf refreshes before lift. No show/submit between rapid down and up:
+  // take the oracle from the last visibly returned page, not the new seal.
+  const held = probe === 'rapid' ? passive : show(), up = install();
+  if (probe === 'rapid') {
+    expect(up.frame).not.toBe(passive.frame);
+    expect(up.frame?.current(up.source, up.page)).toBe(true);
+    expect(shapes(up.page)).toEqual(shapes(passive.page));
+    expect(unchanged(c)).toBe(original);
+  } else {
+    expect(up.page).toBe(held.page);
+    expect(up.frame).toBe(held.frame);
+  }
   expect(c.ui().handFocus).toEqual({ card: 0 });
-  const address = itemAddress('blight_curse');
+  const address = itemAddress(item);
   const primary = h.cards.map(k => itemAddress(k.item!));
   expect(held.gear).toHaveLength(12);
   expect(held.rows.map(r => r.name)).toEqual(h.cards.map(k => 'card ' + k.item));
@@ -4836,7 +4852,7 @@ async function pc125QuickDeparture(calm: boolean) {
   expect(art).toHaveLength(1);
   const start = art[0]!.rect;
   expect(art[0]!.alpha > 0 && inside(start, target(held.page, card.id).drawn)).toBe(true);
-  const slots = held.source.elements.filter(e => e.name === 'weapon slot 2');
+  const slots = held.source.elements.filter(e => e.name === (relic ? 'relic slot 1' : 'weapon slot 2'));
   expect(slots).toHaveLength(1);
   const [x, y, width, height] = slots[0]!.box! as [number, number, number, number];
   const end = pinnedRect(layout, { x, y, width, height }, 'top_left');
@@ -4866,18 +4882,20 @@ async function pc125QuickDeparture(calm: boolean) {
   const expected: number[] = [], actual: unknown[] = [], wanted: unknown[] = [];
   const round = (r: Rect) => [r.x, r.y, r.width, r.height].map(v => Math.round(v * 10000));
   for (let step = 0; step < steps; step++) {
-    const m = c.ui().handMoment!, at = 'PC125 Digit2 choice ' + step;
-    expect(m, at).toMatchObject({ name: 'choice', step, steps, by: 'pick', chosen: 1 });
+    const m = c.ui().handMoment!, at = 'PC125 ' + code + ' choice ' + step;
+    expect(m, at).toMatchObject({ name: 'choice', step, steps, by: 'pick', chosen });
     const t = !calm && step >= first && step < stop ? (step - first) / (stop - first) : null;
     const beat = !calm && step < pulse ? step / pulse : null;
-    expect([m.parts.flight, m.parts.slotLit, m.parts.cards.map(k => k.pulse)], at).toEqual([t, calm, [null, beat, null]]);
+    expect([m.parts.flight, m.parts.slotLit, m.parts.cards.map(k => k.pulse)], at)
+      .toEqual([t, calm, relic ? [null, null, beat] : [null, beat, null]]);
     const f = show();
     expect(f.source).toBe(held.source);
     expect(f.labels, at).toEqual(held.labels);
+    expect(f.capsules, at).toEqual(held.capsules);
     expect(f.hud, at).toEqual(held.hud);
     expect(f.gear, at).toEqual(held.gear);
     expect(f.rows.map(r => r.name), at).toEqual(held.rows.map(r => r.name));
-    const w = f.rows[1]!.box![2]!, base = held.rows[1]!.box![2]!;
+    const w = f.rows[chosen]!.box![2]!, base = held.rows[chosen]!.box![2]!;
     if (beat !== null && beat > 0) expect(w, at).toBeGreaterThan(base);
     else if (beat === null) expect(w, at).toBe(base);
 
@@ -4892,8 +4910,8 @@ async function pc125QuickDeparture(calm: boolean) {
     const cues = f.cues.map(k => k.name.endsWith(' in flight') ? 'flight' : 'lit');
     const onCards = f.pictures.filter(i => i.art && i.alpha > 0 && !free.includes(i));
     expect(onCards.filter(i => i.art?.address === address).map(i => round(i.rect)), at)
-      .toEqual(m.parts.cards[1]!.light > 0 ? [round(start)] : []);
-    const copies = m.parts.cards.map((p, i) => Number(p.light > 0) + Number(i === 1 && t !== null));
+      .toEqual(m.parts.cards[chosen]!.light > 0 ? [round(start)] : []);
+    const copies = m.parts.cards.map((p, i) => Number(p.light > 0) + Number(i === chosen && t !== null));
     actual.push({ step, cues,
       copies: primary.map(a => f.pictures.filter(i => i.art?.address === a && i.alpha > 0).length),
       fly: free.map(i => [i.art!.address, whole(i), round(i.rect)]),
@@ -4908,8 +4926,10 @@ async function pc125QuickDeparture(calm: boolean) {
     c.step();
   }
   expect(hand(c)).toBeNull();
-  const spent = () => [picks(), seen(c), state.charges, state.build.weapons.map(w => [w.item, w.rank])];
-  const once = [[1], lessons, charges, [['greatsword', 1], ['blight_curse', 1]]];
+  const spent = () => [picks(), seen(c), state.charges, state.build.weapons.map(w => [w.item, w.rank]),
+    state.build.relics.map(r => [r.item, r.rank]), c.replay()!.inputs.filter(i => i.type !== 'pick')];
+  const once = [[chosen], lessons, charges, relic ? [['greatsword', 1]] : [['greatsword', 1], [item, 1]],
+    relic ? [[item, 1]] : [], prior];
   expect(spent()).toEqual(once);
   c.step();
   expect(spent()).toEqual(once);
@@ -4922,3 +4942,8 @@ it('PC125 Digit2: Blight Curse pulses then flies once to weapon slot 2, not the 
   () => pc125QuickDeparture(false), RIDES_LOOP_MS);
 it('PC125 Digit2 Reduce Motion: only the second weapon slot lights throughout choice',
   () => pc125QuickDeparture(true), RIDES_LOOP_MS);
+
+it('PC125 rapid Digit2: Blight Curse flies from the submitted passive page without a held paint',
+  () => pc125QuickDeparture(false, 'rapid'), RIDES_LOOP_MS);
+it('PC125 Digit3: Troll’s Heart flies to relic slot 1 and commits one pick at close',
+  () => pc125QuickDeparture(false, 'relic'), RIDES_LOOP_MS);

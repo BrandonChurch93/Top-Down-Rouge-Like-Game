@@ -2024,7 +2024,7 @@ import { ticksOf } from '../../src/sim/contract/index';
 
 // The launch rectangle belongs to the submitted Tracery page, not to a
 // fresh ordinary rebind. No test-only invocation of a flight decorator.
-function tabletWeaponTap(calm: boolean) {
+function tabletWeaponTap(calm: boolean, interrupt?: 'cancel' | 'cross') {
   const pct = 125;
   const core = createCore({ seed: SEED, window: windowOf(family), handMoment: true, resultsRise: true, deviceReduceMotion: calm,
    forms(f, n, now) { if (now) void forms.hold(f, n, true); return forms.state(f, n); } });
@@ -2185,24 +2185,62 @@ function tabletWeaponTap(calm: boolean) {
   expect(rings(opening.page)).toEqual([]);
   unchanged();
 
-  const at = centre(opening.page, id), e = finger(), pointerId = e.pointerId;
-  margin.down(e, at);
-  expect(core.pressed(at)).toBe(true);
-  const gate = route.down(e, at);
-  if (!gate) throw new Error('No fitted tablet press');
-  core.setRideDevice('touch');
-  const down = hit(refresh().page, at)!;
-  expect(down).toBe(row);
-  const landing = gate(e, at, down);
-  if (!landing) throw new Error('No live landing');
-  expect(core.handRest(down)).toBe(true);
-  touch = landing.touch;
-  const screen = core.screen();
-  taps.begin({ pointer: pointerId, id, screen: screen.id + '/' + screen.moment, ...at,
-    along: (at.x - down.drawn.x) / down.drawn.width });
-  const held = { pointer: pointerId, id, enabled: down.enabled };
-  rest = held;
-  unchanged();
+  function press(base: Shot, target: string) {
+    const at = centre(base.page, target), e = finger(), pointerId = e.pointerId;
+    margin.down(e, at);
+    expect(core.pressed(at)).toBe(true);
+    const gate = route.down(e, at);
+    if (!gate) throw new Error('No fitted tablet press');
+    core.setRideDevice('touch');
+    const down = hit(refresh().page, at)!;
+    expect(down).toBe(base.page.controls.find(c => c.id === target));
+    const landing = gate(e, at, down);
+    if (!landing) throw new Error('No live landing');
+    expect(core.handRest(down)).toBe(true);
+    touch = landing.touch;
+    const screen = core.screen();
+    taps.begin({ pointer: pointerId, id: target, screen: screen.id + '/' + screen.moment, ...at,
+      along: (at.x - down.drawn.x) / down.drawn.width });
+    const held = { pointer: pointerId, id: target, enabled: down.enabled };
+    rest = held;
+    unchanged();
+    return { at, e, pointerId, landing, held };
+  }
+  let base = opening;
+  if (interrupt) {
+    const checkRest = (s: Shot) => {
+      unchanged();
+      expect(hand()).toBe(h);
+      expect([h.op, h.cards, core.ui().handMoment?.name, core.handSubmittedPair()]).toEqual([1, cards, 'rest', true]);
+      expect([s.host, inspect(s, lay.safe).visible, slots(s.page)]).toEqual(['tablet', pair, gear]);
+      expect(s.laid.elements.filter(k => / (in flight|slot lit)$/.test(k.name))).toEqual([]);
+      expect(rings(s.page)).toEqual([]);
+      expect(portraits(s.page).map(i => i.rect)).toEqual([from]);
+    };
+    const crossed = interrupt === 'cross';
+    const first = press(opening, crossed ? 'card:0' : id);
+    expect(core.step()).toBe(true);
+    const redraw = present();
+    expect(redraw.page).not.toBe(opening.page);
+    checkRest(redraw);
+    expect(taps.waits(first.pointerId)).toBe(true);
+    // UP can be the first event away from the landing. CANCEL has no endpoint.
+    const end = crossed ? centre(redraw.page, id) : null;
+    margin.up(first.e, crossed);
+    rest = null;
+    if (end) expect(taps.stays(first.pointerId, end.x, end.y, (a, b) => stick.rests(a, b))).toBe(false);
+    const rejected = releaseHand(core, taps, first.held, first.pointerId, crossed, 0, point => {
+      const on = hit(refresh().page, point);
+      return on && first.landing.allow(first.e, on) ? on : null;
+    }, end);
+    expect(rejected).toBeNull();
+    expect(taps.other(Number.NaN)).toBe(false);
+    unchanged();
+    expect(core.step()).toBe(true);
+    base = present();
+    checkRest(base);
+  }
+  const { at, e, pointerId, landing, held } = press(base, id);
   margin.up(e, true);
   rest = null;
   expect(taps.stays(pointerId, at.x, at.y, (a, b) => stick.rests(a, b))).toBe(true);
@@ -2257,4 +2295,12 @@ it('iPad 125 touch: earned H1 Blight tap flies to its weapon slot or lights only
   await widths();
   tabletWeaponTap(false);
   tabletWeaponTap(true);
+});
+it('iPad 125 touch: cancelling held Blight leaves both tips and no cue until a fresh tap flies once', async () => {
+  await widths();
+  tabletWeaponTap(false, 'cancel');
+});
+it('iPad 125 touch: lifting Lance over Blight spends nothing and only a fresh Blight tap lights the slot', async () => {
+  await widths();
+  tabletWeaponTap(true, 'cross');
 });

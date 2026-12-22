@@ -172,6 +172,9 @@ function roomIn(file: LayoutFile | null): number | null {
 interface Stood { rect: Rect; keys: string[] }
 /** One look at a hand of the page. */
 interface Look {
+  page: ReturnType<typeof composed>;
+  source: LayoutFile;
+  names: string[];
   hand: number;
   /** The lesson plates the page shows. */
   plates: Stood[];
@@ -195,7 +198,8 @@ function look(core: Core): Look {
   const begin = Math.min(...cards.map((card) => Math.min(card.drawn.y, ...card.over.map((item) => item.rect.y))));
   const { family, block, pxPerUnit: unit } = core.layout();
   const screen = core.screen();
-  const tools = handTools(layoutFile(screen.id, screen.moment ?? screen.id, family, scaleOf(core)).elements);
+  const source = layoutFile(screen.id, screen.moment ?? screen.id, family, scaleOf(core));
+  const tools = handTools(source.elements);
   expect(tools.some((el) => el.kind === 'tool' && page.controls.some((control) => control.name === el.name)), 'a carried tool stands on the hand').toBe(true);
   expect(cards.length, 'the hand shows cards').toBeGreaterThan(0);
   expect(Number.isFinite(begin), 'the cards have a top').toBe(true);
@@ -208,7 +212,9 @@ function look(core: Core): Look {
   const placed = (box: readonly number[]): Rect => ({ x: left + box[X]! * unit, y: top + box[Y]! * unit, width: box[W]! * unit, height: box[H]! * unit });
   // A control is its drawn box and its own parts that stand over its edge (a card's tags).
   const taken = page.controls.flatMap((control) => [control.drawn, ...control.over.map((item) => item.rect)]);
-  return { hand: handOf(core)!.handNo, plates, covers: plates.some((plate) => taken.some((rect) => laps(plate.rect, rect))), begin, placed, unit };
+  const names = handOf(core)!.cards.map(c => 'card ' + (c.item ?? c.kind));
+  return { page, source, names, hand: handOf(core)!.handNo, plates,
+    covers: plates.some((plate) => taken.some((rect) => laps(plate.rect, rect))), begin, placed, unit };
 }
 /** The plate of the page that holds a lesson's words, or null. */
 const stood = (at: Look, key: string): Stood | null => at.plates.find((plate) => plate.keys.includes(key)) ?? null;
@@ -315,3 +321,161 @@ describe('the first hand\'s lessons stand in every window at every Text size, th
     expect(rides.size, 'a ride for each window at each Text size').toBe(WINDOW_NAMES.length * textScales().length);
   }, RIDES_LOOP_MS);
 });
+
+// Ordinary composition only. Never infer a receipt from a plate. Observe before
+// consulting OWED. This checks draw commands, not raster ink or legibility.
+it('O2673 ordinary draws: only the recorded physical shortfalls remain', () => {
+  type Reasons = Record<string, [string, ...number[]]>;
+  const found: Reasons = {};
+  const foot = (b: readonly number[]) => b[Y]! + b[H]!;
+  const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
+  const inside = (a: Rect, b: Rect) => a.x >= b.x && a.y >= b.y
+    && a.x + a.width <= b.x + b.width && a.y + a.height <= b.y + b.height;
+  for (const window of WINDOW_NAMES) for (const scale of textScales()) {
+    const cell = window + ' ' + scale;
+    const { first, second, files } = told(window, scale);
+    expect([first.hand, second.hand], cell).toEqual([FIRST, FIRST + 1]);
+    const pair = [FIRST_CARD, CARD_TOOLS];
+    const authored = (f: LayoutFile) => platesOf(f.elements).flatMap(p => p.lines.map(l => l.text_key));
+    expect([...authored(files.first!), ...authored(files.second!)], cell).toEqual(pair);
+    expect(holds(files.first, FIRST_CARD), cell).toBe(true);
+    expect(stood(first, CARD_TOOLS) && !stood(first, FIRST_CARD), cell).not.toBe(true);
+    for (const [at, file, base] of [[first, files.first!, files.firstAtFirst!],
+      [second, files.second!, files.secondAtFirst!]] as const) {
+      const { source, page, plates } = at, why = cell + ' H' + at.hand;
+      expect([source.shape, source.text_scale, base.shape, base.text_scale], why)
+        .toEqual([file.shape, scale, file.shape, textScales()[0]]);
+      const rows = handCards(source.elements), tools = handTools(source.elements).filter(e => e.kind === 'tool');
+      // handPane: one extra hit repeats the open first choice on these three carriers.
+      const pane = (source.shape === 'ipad' && pctOf(scale) === 150)
+        || (source.shape === 'sideways_phone' && [125, 150].includes(pctOf(scale)));
+      const cards = page.controls.filter(c => c.id.startsWith('card:'));
+      const expected = at.names.map((name, i) => ['card:' + i, name]);
+      expect(expected, why).toHaveLength(rows.length);
+      if (pane) expected.push([PICK, 'card pane']);
+      expect(cards.map(c => [c.id, c.name, c.unseen]), why).toEqual(expected.map(e => [...e, false]));
+      expect(page.controls.filter(c => c.id.startsWith('run.card.tool_')).map(c => [c.id, c.name, c.unseen]), why)
+        .toEqual(tools.map(e => ['run.card.tool_' + e.name.slice('tool '.length), e.name, false]));
+      expect(at.covers, why).toBe(false);
+      const pieces = (...ids: string[]) => page.items.flatMap(i => i.kind === 'rect' && i.alpha > 0
+        && i.piece && ids.includes(i.piece.part) ? [i.rect] : []);
+      const bars = ['bar.health.track', 'bar.xp.track', 'plate.level', 'button.iconbox.pause'];
+      for (const id of bars) expect(pieces(id), why + ' ' + id)
+        .toHaveLength(source.elements.filter(e => !e.hidden && e.part === id).length);
+      // A nested build strip retires under a lesson. Pinned HUD slots are not that strip.
+      const rack = source.elements.find(e => e.name === 'build strip' || e.name === 'build strip panel');
+      const strip = rack?.name === 'build strip' ? rack : rack?.children?.find(e => e.name === 'build strip');
+      const buried = rack?.box && plates.some(p => laps(p.rect, at.placed(rack.box!)));
+      const slots = pieces('slot.hud', 'slot.hud.final');
+      expect(slots, why + ' equipment').toHaveLength(source.elements.filter(e => !e.hidden && e.part === 'slot.hud').length
+        + (buried ? 0 : strip?.children?.filter(e => e.part === 'slot').length ?? 0));
+      const hud = [...slots, ...pieces(...bars)];
+      for (const r of hud) expect(Number.isFinite(r.x + r.y + r.width + r.height)
+        && r.width > 0 && r.height > 0, why + ' HUD').toBe(true);
+      const texts = (key: string) => page.items.flatMap(i => i.kind === 'text' && i.alpha > 0
+        && clean(i.text) === clean(words(key)) ? [i] : []);
+      expect(texts('run.card.title').filter(t => t.color.alpha > 0 && t.sizePx > 0), why).toHaveLength(1);
+      const shown = plates.flatMap(p => p.keys);
+      expect(plates.length, why).toBe(platesOf(file.elements).filter(p => p.lines.some(l => shown.includes(l.text_key!))).length);
+      for (const p of plates) {
+        expect(p.keys.length, why).toBeGreaterThan(0);
+        expect(hud.filter(r => laps(p.rect, r)), why).toEqual([]);
+      }
+      for (const key of pair) {
+        const host = stood(at, key), labels = texts(key);
+        expect(labels, why + ' ' + key).toHaveLength(host ? 1 : 0);
+        if (!host) continue;
+        const t = labels[0]!;
+        expect(shown.filter(k => k === key), why).toHaveLength(1);
+        expect(off(at, host.rect, plateBox(file, key)!), why).toBeLessThan(HAIR);
+        expect(t.color.alpha > 0 && t.sizePx > 0 && t.rect.width > 0 && t.rect.height > 0
+          && !t.fade && !t.ends && inside(t.rect, host.rect)
+          && (!t.clip || inside(t.rect, t.clip)) && (t.told?.length ?? 1) <= t.lines, why).toBe(true);
+        expect(clean((t.told ?? [t.text]).join(' ')), why).toBe(clean(words(key)));
+      }
+      // Infer the required translation from the hosts present on this draw.
+      // No host: no shift. Only the carried tool row sets the available air.
+      const top = cardsBegin(source), end = Math.max(...rows.map(e => foot(e.box!)));
+      const below = tools.map(e => e.box![Y]!).filter(y => y >= end);
+      const air = below.length ? Math.min(...below) - end : 0;
+      const mark = cardsBegin(file), upper = plateBox(file, FIRST_CARD), tool = plateBox(file, CARD_TOOLS);
+      const least = roomIn(base), room = roomOn(at);
+      const above = upper ?? (tool && tool[Y]! < mark ? tool : null);
+      if (above && (least === null || !Number.isFinite(least))) throw new Error(why + ' missing Text 100 room');
+      const ask = above && least !== null ? foot(above) + least - top : null;
+      const high = above && stood(at, upper ? FIRST_CARD : CARD_TOOLS);
+      const low = tool && tool !== above && stood(at, CARD_TOOLS) ? tool : null;
+      const limit = low ? Math.min(air, low[Y]! - end) : air;
+      const shift = Math.min(limit, high && ask !== null ? Math.max(0, ask) : 0);
+      const origin = at.placed([0, 0, 0, 0]).y;
+      const units = (y: number) => (y - origin) / at.unit;
+      // Only roundoff of pixel conversion and sums, never a new layout allowance.
+      const epsilon = 8 * Number.EPSILON * Math.max(1, end, Math.abs(origin / at.unit));
+      const near = (a: number, b: number) => expect(Math.abs(a - b), why + ': ' + a + ' vs ' + b)
+        .toBeLessThanOrEqual(epsilon);
+      const primary = cards.slice(0, rows.length);
+      const badges = primary.flatMap(c => c.over.flatMap(i => i.kind === 'rect' && i.alpha > 0
+        && (i.piece?.part === 'pill.dark.plain' || i.piece?.part === 'ribbon.card')
+        && i.rect.y < c.drawn.y && laps(i.rect, c.drawn) && page.items.includes(i) ? [i.rect] : []));
+      const crest = Math.min(...badges.map(b => b.y));
+      const bottom = Math.max(...primary.map(c => c.drawn.y + c.drawn.height));
+      for (const [i, c] of primary.entries()) expect(pieces(rows[i]!.part!), why).toContainEqual(c.drawn);
+      near(units(crest), top + shift);
+      near(units(at.begin), units(crest));
+      near(units(bottom), end + shift);
+      if (high && above && least !== null) {
+        if (room === null) throw new Error(why + ' missing drawn gap');
+        const gap = top + shift - foot(above);
+        near(room, gap);
+        if (room < least - HAIR) {
+          expect(at, why).toBe(first);
+          found['4 ' + cell] = ['H1 room', gap, least, least - gap];
+        }
+      } else expect(room, why).toBeNull();
+      // An upper plate can cut the card below its badge (upright 150).
+      // Measure its foot from the lit badge; require a real collision too.
+      if (above && !high && ask !== null) {
+        const b = at.placed(above), lap = foot(above) - top;
+        near((b.y + b.height - crest) / at.unit, lap);
+        expect([...badges, ...primary.map(c => c.drawn)].some(r => laps(b, r)), why).toBe(true);
+        expect(lap, why).toBeGreaterThan(air);
+        if (upper) found['1 ' + cell] = ['H1 tag', ask - air, lap, air];
+      }
+      if (tool && !stood(at, CARD_TOOLS)) {
+        const shared = upper === tool;
+        let short: number;
+        if (tool === above) {
+          if (ask === null) throw new Error(why + ' unpriced upper tool');
+          short = ask - air;
+        } else {
+          const b = at.placed(tool);
+          expect(primary.some(c => laps(c.drawn, b) && c.drawn.y + c.drawn.height === bottom), why).toBe(true);
+          near((bottom - b.y) / at.unit, end + shift - tool[Y]!);
+          // Only existing headroom can be reclaimed (upright 150 has none).
+          short = (ask ?? Math.min(0, mark - top)) - Math.min(air, tool[Y]! - end);
+        }
+        expect(short, why).toBeGreaterThan(0);
+        found['2 ' + cell] = [at === second ? 'H2' : shared ? 'H1 shared' : 'H1 separate', short];
+      }
+    }
+  }
+  // Read the one existing debt register; no second per-window answer table.
+  const named: Reasons = {};
+  for (const [clause, cells] of Object.entries(OWED)) for (const [cell, reason] of Object.entries(cells)) {
+    const id = clause + ' ' + cell;
+    const values = (reason.replace('Text 100', 'baseline').replace('no air', 'air 0')
+      .match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+    expect(values, id).toHaveLength(clause === '2' ? 1 : 3);
+    expect(values.every(Number.isFinite), id).toBe(true);
+    if (clause === '1') named[id] = ['H1 tag', ...values];
+    else if (clause === '4') named[id] = ['H1 room', ...values];
+    else {
+      expect(clause).toBe('2');
+      const place = reason.startsWith('on the second hand,') ? 'H2'
+        : reason.startsWith("no plate in the second hand's file; beside") ? 'H1 separate'
+        : reason.includes('one plate with') ? 'H1 shared' : 'unclassified';
+      named[id] = [place, ...values];
+    }
+  }
+  expect(found).toEqual(named);
+}, RIDES_LOOP_MS);
