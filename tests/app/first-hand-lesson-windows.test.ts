@@ -879,6 +879,27 @@ it('O2673 ordinary draws: only the recorded physical shortfalls remain', async (
       const limit = low ? Math.min(air, low[Y]! - rowEnd) : air;
       const shift = Math.min(limit, high && ask !== null ? Math.max(0, ask) : 0);
       let head = top + shift, floor = rowEnd + shift;
+      if (at === first && cell === 'wide 1') {
+        // The old shift alone put the frame flush with the lower lesson.
+        // Keep the native hosts and all three full-size choices. The row
+        // now reserves both focus strokes and air; tags use part of the lift.
+        const lower = stood(at, CARD_TOOLS);
+        if (!upper || !high || !low || !lower) throw new Error(why + ' missing lesson pair');
+        expect([head, floor, least], why).toEqual([385, 824, 60.5]);
+        expect([high.rect, lower.rect], why).toEqual([at.placed(upper), at.placed(low)]);
+        head -= 5;
+        floor -= 9;
+        expect([head, floor, head - foot(upper), low[Y]! - floor], why).toEqual([380, 815, 61, 9]);
+        expect(primary, why).toHaveLength(3);
+        for (const [i, c] of primary.entries()) {
+          const [x, y, w, h] = rows[i]!.box!;
+          const want = at.placed([x, y + shift - 9, w, h]);
+          expect([c.drawn, c.hit], why).toEqual([want, want]);
+          const worn = badges.filter(b => laps(b, c.drawn));
+          expect(worn.length, why).toBeGreaterThan(0);
+          for (const b of worn) near(units(b.y), head);
+        }
+      }
       // One candidate can be measured without the other. A drawn lower plate
       // at 125 or either plate at 150 requires the entire corresponding fit;
       // stock still faces the exact old endpoint and debt checks below.

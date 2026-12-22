@@ -1095,7 +1095,7 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // src/ui/binders/first-hand-lesson.ts `handLessonPlan`): the cards are moved as one, their size kept, before
   // one is bound, on every frame of a hand whose lesson is due; the plate neither moves nor shrinks.
   const ordinaryTablet = tabletPresenter && (overlay.op === 1 || (overlay.op === 2 && toolTold(state, overlay).reroll === 'used'));
-  lowerHandForLesson(elements, file, state, ui, ordinaryTablet);
+  const lessonShift = lowerHandForLesson(elements, file, state, ui, ordinaryTablet);
   const cards = [...each(elements)].filter(isCard);
   layOneOpen(elements, cards, (ui as RunUiFacts).handOpen);
   // The form of a card on this shape, from the cards of the file as it stands.
@@ -1118,6 +1118,20 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // holds (row O2754 (d); the second screens helper's src/ui/binders/g2/hand-names.ts; the call lent by the app's builder).
   handNames(elements, file);
   settleTags(form);
+  // O2673: an upward shift puts the frame flush against the tools lesson.
+  // Reserve the entire ring and a clear foot before the stagger, even on
+  // an unfocused hand. Seat the tags one stroke deeper on the rim so the
+  // upper lesson keeps its room. Neither the faces nor their hits shrink.
+  if (lessonShift < 0 && file.shape === 'computer' && file.text_scale === textScales()[0]) {
+    const { offset, gold_w, dark_w } = styles.focus_ring;
+    const stroke = gold_w + dark_w;
+    const lift = offset + stroke + Math.ceil(handInputs.foot.clear_pt * unitsPerPt(file.shape));
+    for (const card of cards) {
+      if (!card.box) continue;
+      card.box[Y] -= lift;
+      for (const tag of cardParts(card).badges) if (tag.box) tag.box[Y] += stroke;
+    }
+  }
   // THE HAND'S COUNTER, "{from} of {to}" (row O3228; the lead's ruling sa107 of Dec 11, 2026; game-plan/
   // GAME-PLAN-text.md l.138, "Hand number in a chain and chain length."): the hand's number in its chain and
   // the chain's length, the app's fact (`RunFacts.handChain`): 1 of 3, 2 of 3, 3 of 3. The pick that stood here
