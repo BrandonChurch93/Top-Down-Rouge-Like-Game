@@ -609,3 +609,126 @@ describe('iPad 100: first-hand submission boundaries', () => {
     finish(core, []);
   }, RIDES_LOOP_MS);
 });
+
+import { settingNumber } from '../../src/data/index';
+
+// H16: inspect the ordinary carried picture that the surface will actually return.
+const sidewaysPair = [FIRST_CARD, CARD_TOOLS];
+const sidewaysSeen = (core: Core) => (core.ui().lessonsSeen ?? []).filter(k => sidewaysPair.includes(k));
+
+async function sidewaysOffer() {
+  await widths();
+  const core = makeCore('phoneSideways', showcase.seed);
+  core.setTextSize(125);
+  core.act(RIDE);
+  const hand = toHand(core, FIRST - 1), ui = core.ui();
+  expect([core.layout().family, core.window().touch, core.store.textSizePct(), ui.lesson?.device,
+    ui.handMoment ?? null, ui.handMode, ui.handOpen, hand.handNo, hand.op, hand.cards.length, hand.cards.some(c => c.held)])
+    .toEqual(['sideways_phone', true, 125, 'touch', null, 'pick', 0, FIRST, 1, 3, false]);
+  const { page, frame } = handPicture(core);
+  expect(frame).not.toBeNull();
+  expect(laidOn(core)).toEqual(sidewaysPair);
+  const hosts = page.items.filter(i => i.kind === 'rect' && i.piece?.part === PLATE && i.alpha > 0);
+  expect(hosts).toHaveLength(1);
+  const plate = hosts[0]!.rect, unit = core.layout().pxPerUnit;
+  expect([plate.width, plate.height]).toEqual([566 * unit, 64 * unit]);
+  expect(page.controls.some(c => laps(c.drawn, plate) || laps(c.hit, plate))).toBe(false);
+  const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
+  for (const [index, key] of sidewaysPair.entries()) {
+    const labels = page.items.flatMap(i => i.kind === 'text' && i.alpha > 0 && clean(i.text) === words(key) ? [i] : []);
+    expect(labels, key).toHaveLength(1);
+    const t = labels[0]!, r = t.rect;
+    expect(t.color.alpha > 0 && t.sizePx > 0 && !t.ends && !t.fade && !t.clip && (t.fit ?? 1) === 1).toBe(true);
+    expect(clean((t.told ?? [t.text]).join(' '))).toBe(words(key));
+    expect(r.width > 0 && r.height > 0 && r.x >= plate.x && r.y >= plate.y
+      && r.x + r.width <= plate.x + plate.width && r.y + r.height <= plate.y + plate.height).toBe(true);
+    const ranges = page.depths?.filter(d => d.name === 'carried hand lesson/' + index + '/' + key) ?? [];
+    expect(ranges).toHaveLength(1);
+    const { from, to } = ranges[0]!;
+    expect(page.items.slice(from, to).filter(i => i.kind === 'text')).toEqual([t]);
+    expect(page.items.slice(to).some(i => i.alpha > 0 && laps(i.rect, r))).toBe(false);
+  }
+  expect(core.handSubmittedPair()).toBe(false);
+  expect(sidewaysSeen(core)).toEqual([]);
+  function submit(render = (p: typeof page) => p, visible = () => true) {
+    let draws = 0;
+    frame!.submit(page, { visible, render(p) {
+      expect(p).toBe(page);
+      draws++;
+      return render(p);
+    } });
+    expect(draws).toBe(1);
+  }
+  function finish(expected: string[]) {
+    expect(handOf(core)).toBe(hand);
+    expect(core.handSubmittedPair()).toBe(expected.length === 2);
+    expect(sidewaysSeen(core)).toEqual([]);
+    close(core, true);
+    expect(sidewaysSeen(core)).toEqual(expected);
+  }
+  return { core, page, submit, finish };
+}
+
+it('H16 sideways 125: visible returns earn both once at close and neither repeats on the next hand', async () => {
+  const { core, submit, finish } = await sidewaysOffer();
+  submit();
+  expect(core.handSubmittedPair()).toBe(true);
+  expect(sidewaysSeen(core)).toEqual([]);
+  presentHand(core);
+  finish(sidewaysPair);
+  expect(oweHand(core)).toBe(true);
+  expect(toHand(core, FIRST).handNo).toBe(FIRST + 1);
+  expect(core.handSubmittedPair()).toBe(false);
+  expect(look(core)).toMatchObject({ card: false, tools: false, plates: 0, laid: [] });
+  expect(sidewaysSeen(core)).toEqual(sidewaysPair);
+}, RIDES_LOOP_MS);
+
+it('H16 sideways 125: preparing the shared plate earns neither lesson', async () => {
+  const { finish } = await sidewaysOffer();
+  finish([]);
+}, RIDES_LOOP_MS);
+
+it('H16 sideways 125: a plate hidden during the draw earns neither lesson', async () => {
+  const { submit, finish } = await sidewaysOffer();
+  let visible = true;
+  submit(p => { visible = false; return p; }, () => visible);
+  finish([]);
+}, RIDES_LOOP_MS);
+
+it('H16 sideways 125: returning another composition of the same hand earns neither lesson', async () => {
+  const { core, page, submit, finish } = await sidewaysOffer();
+  const other = composed(core);
+  expect(other).not.toBe(page);
+  submit(() => other);
+  finish([]);
+}, RIDES_LOOP_MS);
+
+it('H16 sideways 125: restoring the Text size cannot revive a stale return', async () => {
+  const { core, submit, finish } = await sidewaysOffer();
+  core.setTextSize(100);
+  expect(core.store.textSizePct()).toBe(100);
+  core.setTextSize(125);
+  expect(core.store.textSizePct()).toBe(125);
+  submit();
+  finish([]);
+}, RIDES_LOOP_MS);
+
+it('H16 sideways 125: holding a row to read neither picks a card nor earns a lesson', async () => {
+  const { core, page, finish } = await sidewaysOffer();
+  const row = page.controls.find(c => c.id === 'card:1')!;
+  const inputs = JSON.stringify(core.replay()!.inputs);
+  expect(core.handRest(row)).toBe(true);
+  core.handRested(settingNumber('level_up_long_press_s'));
+  expect(core.ui().handDetail).toEqual({ card: 1 });
+  expect(look(core)).toMatchObject({ card: false, tools: false, plates: 0, laid: [] });
+  const held = presentHand(core);
+  expect(held.controls.find(c => c.id === row.id)?.hit).toEqual(row.hit);
+  expect(core.handSubmittedPair()).toBe(false);
+  expect(sidewaysSeen(core)).toEqual([]);
+  expect(core.handLift()).toBe('read');
+  expect(core.ui().handDetail).toBeNull();
+  expect(core.ui().handOpen).toBe(0);
+  expect(JSON.stringify(core.replay()!.inputs)).toBe(inputs);
+  expect(laidOn(core)).toEqual(sidewaysPair);
+  finish([]);
+}, RIDES_LOOP_MS);

@@ -3152,6 +3152,14 @@ async function insetFirst(upright: boolean, anonymous: boolean) {
             last: Math.max(...spans.map(s => s.bottom)), x: spans[0]!.x };
         });
       });
+      if (!held) {
+        const hitsTop = Math.min(...cards.map(card => card.hit.y));
+        for (const [j, group] of groups.entries()) {
+          const bottom = Math.max(...group.map(t => t.last)), next = groups[j + 1];
+          expect.soft(bottom, at + ' above hits: ' + deal[j]).toBeLessThan(hitsTop);
+          if (next) expect.soft(bottom, at + ' before ' + deal[j + 1]).toBeLessThan(Math.min(...next.map(t => t.first)));
+        }
+      }
       // Independently recover both sequences. A two-line next owner may
       // start beside the preceding effect and finish beside its gain.
       for (const column of [0, 1]) {
@@ -5329,4 +5337,76 @@ it('PC150 unnamed Face mouse: FIRST and one New per earned card survive RIDE hov
 it('PC150 unnamed Face mouse: only same-deal release picks Blight Curse and close credits FIRST', async () => {
   const { clickSecond } = await y1788Mouse();
   clickSecond();
+}, RIDES_LOOP_MS);
+
+it('phoneSideways 150 H1: cancelling Hold restores the fitted first lesson and the same seven targets', async () => {
+  await widths();
+  const f = 'sideways_phone', forms = formsOf(), saves = createSaves({ door: memoryDoor(new Map<string, string>()) });
+  expect(await saves.open()).toMatchObject({ status: 'saved', local: 'new' });
+  const c = createCore({ seed: SEED, window: windowOf('phoneSideways'), saves, forms: forms.state, handMoment: true });
+  c.setTextSize(150);
+  await forms.hold(f, 150, true);
+  const title = composed(c), ride = target(title, 'menu.title.ride'), start = centre(ride);
+  expect(under(title, start)).toBe(ride);
+  expect(c.pressed(start)).toBe(true);
+  c.setRideDevice('touch');
+  c.act(ride.id, (start.x - ride.drawn.x) / ride.drawn.width);
+  advance(c, () => !!hand(c));
+  const h = hand(c)!, state = c.state()!, charges = { ...state.charges };
+  expect(h).toMatchObject({ handNo: 1, op: 1, level: 2 });
+  const app = insetGlass(c, () => forms.state(f, 150) === 'held' && !widthsOwed() && hand(c) === h);
+  expect(c.ui().handMoment?.name).toBe('entrance');
+  expect(state.run.gateTick).toBeLessThan(h.inputFrom);
+  app.draw();
+  settled(c);
+  const saved = () => saves.account().first_ride.filter(k => lessons.includes(k));
+  const picks = () => c.replay()!.inputs.flatMap(i => i.type === 'pick' ? [i.position] : []);
+  const before = unchanged(c), reference = y1468Native(c.layout(), 150, 1);
+  const opening = app.draw(), geometry = structuredClone(shapes(opening.page));
+  const hold = 'run.card.tool_hold';
+  function pending(mode: 'pick' | 'hold') {
+    expect(hand(c)).toBe(h);
+    expect(unchanged(c)).toBe(before);
+    expect([app.owner(), c.ui().handMode, c.ui().handMoment?.name, c.ui().handDetail ?? null])
+      .toEqual([null, mode, 'rest', null]);
+    expect([state.charges, picks(), seen(c), saved(), c.handSubmittedPair()]).toEqual([charges, [], [], [], false]);
+  }
+  function fitted({ page, laid, frame }: typeof opening, at: string) {
+    pending('pick');
+    expect(c.screen()).toMatchObject(HAND_STANDARD);
+    expect(c.ui().handOpen).toBe(0);
+    y1468Ink(reference, page, laid, at);
+    expect(frame, at).not.toBeNull();
+    expect(lines(page, words(CARD_TOOLS)), at).toHaveLength(0);
+    expect(shapes(page), at).toEqual(geometry);
+    expect(page.controls.filter(t => !t.unseen && t.enabled), at).toHaveLength(7);
+    for (const id of ['card:0', 'card:1', 'card:2', ...inputs.tools.order.map(t => 'run.card.tool_' + t)]) {
+      const hit = target(page, id);
+      expect(hit.enabled, id).toBe(true);
+      expect(hit.hit, id).toEqual(hit.drawn);
+      expect(under(page, centre(hit)), id).toBe(hit);
+    }
+  }
+  function tap(id: string) {
+    const p = app.down(id);
+    expect(app.owner()).toMatchObject({ id, enabled: true });
+    const press = app.up(p, 0);
+    expect(press?.id).toBe(id);
+    expect(app.owner()).toBeNull();
+    return c.act(press!.id, press!.along);
+  }
+  fitted(opening, 'before Hold');
+  expect(tap(hold)).toBe('screen');
+  const targeting = app.draw();
+  expect(targeting.page).not.toBe(opening.page);
+  pending('hold');
+  const cancel = target(targeting.page, hold);
+  expect(under(targeting.page, centre(cancel))).toBe(cancel);
+  expect(tap(hold)).toBe('screen');
+  fitted(app.draw(), 'after Hold cancel');
+  c.step();
+  fitted(app.draw(), 'idle after cancel');
+  expect(tap('card:0')).toBe('input');
+  advance(c, () => !hand(c));
+  expect([picks(), state.charges, seen(c), saved()]).toEqual([[0], charges, [FIRST_CARD], [FIRST_CARD]]);
 }, RIDES_LOOP_MS);

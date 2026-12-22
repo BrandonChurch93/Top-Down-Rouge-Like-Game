@@ -670,6 +670,13 @@ function preflight(file: LayoutFile, draw: TransitDraw) {
   }
   return page;
 }
+
+// At a size change the old receipt is dead. Only its own standing page
+// can attest to the same deal, using the OLD source and edge. This grants
+// neither a contact nor a submission on the replacement.
+const from100 = Symbol('upright second hand at 100');
+type Standing = TransitPage & { [from100]?: (shown: TransitPage, now: TransitDraw['core']) => boolean };
+
 export function clerestory(original: LayoutFile, draw: TransitDraw): Fit {
   const { core, previous, contact, state, room, facts } = draw;
   try {
@@ -678,7 +685,9 @@ export function clerestory(original: LayoutFile, draw: TransitDraw): Fit {
     const proof = preflight(laid, draw);
     const rows = handCards(laid.elements), edge = foot(rows[0]), source = room.file, lay = core.layout();
     const cards = hand.cards.slice();
-    requireFit(!previous || previous.owns?.(previous, core, source, edge), 'unowned page');
+    const replacing = () => previous && !contact && !facts.handDetail && facts.handOpen === 0
+      && source.text_scale === textScales()[1] && (previous as Standing)[from100]?.(previous, core);
+    requireFit(!previous || previous.owns?.(previous, core, source, edge) || replacing(), 'unowned page');
     if (contact) {
       requireFit(previous && contact !== 'mixed' && contact.page === previous.page && contact.frame === previous.frame
         && !contact.taps.other(contact.rest.pointer), 'foreign contact');
@@ -692,15 +701,22 @@ export function clerestory(original: LayoutFile, draw: TransitDraw): Fit {
       && hand.op === 1 && cards.length === hand.cards.length && cards.every((card, i) => card === hand.cards[i]);
     return { laid, defer: false, standing(page, frame) {
       if (!fresh() || !frame.current(source, page) || !same(geometry(proof), geometry(page)) || !same(page.items, proof.items)
-        || (previous && !same(geometry(previous.page), geometry(page)))) return null;
+        || (previous && !same(geometry(previous.page), geometry(page)) && !replacing())) return null;
       for (const [i, row] of rows.entries()) {
         const [x, y, width, height] = row.box!;
         const t = page.controls.find(a => a.id === 'card:' + i);
         if (!t?.enabled || t.unseen || !equal(t.hit, t.drawn) || !equal(t.drawn, blockRect(lay, { x, y, width, height }))) return null;
       }
       const saved = JSON.stringify(page);
-      return { page, frame, owns: (shown, now, file, y) => fresh() && shown.page === page && shown.frame === frame
-        && now === core && file === source && edge === y && saved === JSON.stringify(page) };
+      const owns: NonNullable<TransitPage['owns']> = (shown, now, file, y) => fresh() && shown.page === page && shown.frame === frame
+        && now === core && file === source && edge === y && saved === JSON.stringify(page);
+      const installed: Standing = { page, frame, owns };
+      if (source.text_scale === textScales()[0] && !contact && !facts.handDetail) {
+        installed[from100] = (shown, now) => shown === installed
+          && source === loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, 100)
+          && owns(shown, now, source, edge) === true;
+      }
+      return installed;
     } };
   } catch (e) {
     return { laid: original, reason: e instanceof Error ? e.message : 'unknown drawing',

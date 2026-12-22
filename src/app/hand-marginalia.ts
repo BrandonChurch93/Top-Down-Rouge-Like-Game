@@ -33,6 +33,7 @@ const under = (page: Composed, p: Point) => page.controls.filter(t => !t.unseen
 // Presentation only. Claim once with a real waiting tap, not with a
 // detail, pointer number or old slide. A new down has a new witness.
 type Earned = { matches(page: Composed, input: Input, frame: Draw['frame']): boolean;
+  reroll?: true;
   slid(rest: Input['rest'], tap: Tap, page: Composed): boolean };
 const earned = new WeakMap<Core, Earned>();
 export function earnedPress(draw: Draw, input: Input): object | null {
@@ -148,7 +149,16 @@ export function marginalia(core: Core, read: () => Live) {
   }
   function move(e: Pointer & { buttons: number }, at: Point | null) {
     cancelledMouse = null;
-    if (e.pointerType === 'touch' && e.isPrimary && pointers.has(e.pointerId) && !heldPick) return;
+    if (e.pointerType === 'touch' && e.isPrimary && pointers.has(e.pointerId) && !heldPick) {
+      // The first move can precede the first draw after begin. Witness
+      // the actual waiting tap before stays can retire it for good.
+      const proof = earned.get(core);
+      if (proof?.reroll) {
+        const live = read();
+        if (!live.page || !live.input.rest || !proof.matches(live.page, live.input, live.frame)) earned.delete(core);
+      }
+      return;
+    }
     const held = heldPick;
     interrupt();
     if (beforeTouch) needsRelease = true;
@@ -206,6 +216,52 @@ export function marginalia(core: Core, read: () => Live) {
     return { lift: (next: Live) => tapOn(next, face.id) && hand.banishAsk === ask && match(row)
       && !next.input.rest && JSON.stringify(next.page?.controls) === geometry, target: null };
   }
+  // Ordinary H2 can have no lesson frame. Observe only the live enabled
+  // Reroll under the primary finger. A slide can continue, never start, a read.
+  function observeReroll(now: Live, point: Point, id: number) {
+    const { page, frame, input } = now, ui = core.ui(), hand = core.state()?.run.overlay;
+    if (!page || now.stale || now.blocked || now.pick || now.keysThere || now.mouseAt || keys.size
+        || needsRelease || input.mixed || input.rest || input.taps.other(Number.NaN)
+        || input.lastDevice !== 'pointer' || !input.fingerLast || core.layout().family !== 'ipad'
+        || hand?.kind !== 'hand' || hand.handNo !== 2 || hand.op !== 1 || ui.handDetail || ui.handFocus
+        || ui.handOpen != null || ui.handMode !== 'pick' || ui.handMoment?.name !== 'rest') return;
+    const hits = under(page, point), row = hits[0];
+    if (hits.length !== 1 || !row?.enabled || row.id !== 'run.card.tool_reroll' || row.name !== 'tool reroll') return;
+    const file = loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'ipad', 125);
+    if (!file || (frame && !frame.current(file, page))) return;
+    const owns = owner(now), at = { ...point }, cards = hand.cards.slice(), taps = input.taps;
+    const deal = handPressKey(core.screen(), hand);
+    const targets = (p: Composed) => JSON.stringify(p.controls.map(({ id, name, enabled, hit, drawn, unseen }) =>
+      ({ id, name, enabled, hit, drawn, unseen })));
+    const before = targets(page);
+    let held: Input['rest'] = null, landed: Tap | null = null, token: Input['touch'] = null;
+    let slipped = false;
+    earned.set(core, { reroll: true, slid: () => false, matches(previous, c, receipt) {
+      const live = read(), { rest, touch } = c;
+      if (!owns(live) || live.stale || live.blocked || live.pick || live.mouseAt || live.keysThere || keys.size
+          || accepted !== id || pointers.size !== 1 || !pointers.has(id) || live.page !== previous
+          || live.frame !== receipt || live.input.rest !== rest || live.input.touch !== touch || live.input.mixed
+          || !live.input.fingerLast || live.input.lastDevice !== 'pointer' || !c.fingerLast || c.lastDevice !== 'pointer'
+          || c.mixed || c.taps !== taps || taps.other(id) || targets(previous) !== before
+          || file !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'ipad', 125)
+          || core.ui() !== ui || deal !== handPressKey(core.screen(), hand) || cards.length !== hand.cards.length
+          || cards.some((card, i) => card !== hand.cards[i])
+          || (touch && (touch.pointer !== id || touch.on?.name !== row.name || touch.on.id !== row.id
+            || !touch.on.enabled || touch.targets !== before))) return false;
+      // Hit testing refreshes once before handRest and TapWatch.begin.
+      const waiting = taps.waiting(id);
+      if (!rest) return !held && !waiting && !ui.handDetail;
+      if (!waiting) {
+        if (!landed || !slidFrom(taps, landed)) return false;
+        slipped = true;
+      } else if (slipped) return false;
+      const tap = waiting ?? landed;
+      if (!rest.enabled || rest.pointer !== id || rest.id !== row.id || !tap || tap.id !== row.id
+          || tap.pointer !== id || !same(at, tap) || tap.screen !== HAND_STANDARD.id + '/' + HAND_STANDARD.moment) return false;
+      if (!held) { held = rest; landed = tap; token = touch; }
+      return rest === held && tap === landed && touch === token;
+    } });
+  }
   function observeEarned(now: Live, point: Point, id: number) {
     const { page, frame, surface, losses, input } = now, taps = input.taps;
     const state = core.state(), hand = state?.run.overlay, lay = core.layout();
@@ -251,6 +307,7 @@ export function marginalia(core: Core, read: () => Live) {
     cancelledMouse = null;
     const id = e.pointerId, now = read(), front = shown;
     const primary = point && e.isPrimary && e.pointerType === 'touch' && !pointers.size;
+    const fromFinger = touch && !heldPick && !contact && !beforeTouch;
     if (beforeTouch) {
       if (!primary || !beforeTouch(now) || now.pick !== null || !mouse || mouse.at !== now.mouseAt
         || !same(mouse.at, mouse.point) || !resting(now, mouse.at) || under(now.page!, mouse.at).length) {
@@ -315,7 +372,8 @@ export function marginalia(core: Core, read: () => Live) {
       interrupt();
       if (primary) {
         accepted = id;
-        observeEarned(now, point, id);
+        if (fromFinger && core.store.textSizePct() === 125) observeReroll(now, point, id);
+        else observeEarned(now, point, id);
       }
       const row = rowsAt[0];
       if (before && point && rowsAt.length === 1 && row?.enabled && row.id === 'run.card.tool_banish') {

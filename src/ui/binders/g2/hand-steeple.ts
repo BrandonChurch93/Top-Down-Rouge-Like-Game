@@ -6,7 +6,7 @@ import { bound } from '../../bound';
 import { takesPress } from '../../compose';
 import { HAND_STANDARD, runScreen } from '../../flow';
 import type { LayoutElement as E, LayoutFile } from '../../layouts';
-import { needOf, wordWidth } from '../../own-words';
+import { LINE_HEIGHT, needOf, wordWidth } from '../../own-words';
 import type { RunUiFacts } from '../../run-moments';
 import { capsOf } from '../../strip-words';
 import { sizeAt } from '../../text-size';
@@ -117,9 +117,30 @@ export function bindSteeple({ state, ui, lay, file, lesson, reference }: HandFra
   const elements = result.elements.filter(visible);
   const panel = elements.find(e => e.name === 'panel');
   const cards = elements.filter(row), controls = elements.filter(tool);
-  if (!panel?.children || platesOf(elements).length || cards.length !== hand.cards.length || controls.length !== 4
+  if (!panel?.children || cards.length !== hand.cards.length || controls.length !== 4
     || cards.some(e => e.box![0] !== plate.box![0] || e.box![2] !== plate.box![2])
     || controls.some(e => !e.children?.some(k => visible(k) && k.part?.startsWith('badge.count')))) return null;
+
+  // portraitCaptions centres one native line inside the carried frame.
+  // Recognise only that exact copy, including its studs and draw position.
+  const live = platesOf(result.elements);
+  const seated = live[0]?.plate;
+  const extra = (e: E): boolean => (e.part === 'plate.lesson' && e !== seated)
+    || (!!e.text_key?.startsWith('run.teach.') && e !== live[0]?.lines[0])
+    || !!e.children?.some(extra);
+  if (live.length > 1 || result.elements.some(extra)) return null;
+  if (seated) {
+    const tall = sizeAt(word, lesson) * (word.line_height ?? LINE_HEIGHT);
+    if (!result.elements.includes(seated) || (word.lines ?? 1) !== 1 || word.pad !== undefined
+      || word.valign === 'top' || word.valign === 'bottom' || !(tall > 0 && tall <= word.box![3]!)
+      || top(word) * 2 + word.box![3]! !== plate.box![3]!
+      || word.box![0]! * 2 + word.box![2]! !== plate.box![2]!
+      || plate.children.filter(e => e.part === 'plate.lesson.stud').length !== 2) return null;
+    const expected = structuredClone({ plate, word });
+    expected.word.box![1] = (plate.box![3]! - tall) / 2;
+    expected.word.box![3] = tall;
+    if (JSON.stringify(seated) !== JSON.stringify(expected.plate)) return null;
+  }
   const ceiling = extent(panel.children, top(panel)).last;
   const floor = extent(controls).first;
   const stack = extent(cards);
@@ -138,6 +159,7 @@ export function bindSteeple({ state, ui, lay, file, lesson, reference }: HandFra
   for (const card of cards) card.box![1] = top(card) + shift;
   const copy = structuredClone(plate);
   copy.box![1] = y;
-  result.elements.push(copy);
+  if (seated) result.elements[result.elements.indexOf(seated)] = copy;
+  else result.elements.push(copy);
   return result;
 }

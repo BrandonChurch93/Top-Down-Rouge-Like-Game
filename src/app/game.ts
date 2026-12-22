@@ -629,9 +629,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }>();
   let releasedMouseRest: RunUiFacts['handMoment'] = null;
   let lookingUpMouseRelease = false;
+  let retiredHover: { at: NonNullable<typeof mouse.at>; deal: string } | null = null;
   // A fit may run before the window actually turns. Even equal-sized
   // fits retire the previous landing; hover alone need not stay fixed.
   function retireMouseFit() {
+    // Do not read a retired press's last point against the fallback hits.
+    // A fresh move or down gets a new point even at the same coordinates.
+    if (pick && glassPicks.has(pick) && mouse.at)
+      retiredHover = { at: mouse.at, deal: pick.deal };
     if (composed) mouseHands.delete(composed);
     if (releasedMouseRest) clearPorch();
   }
@@ -2714,7 +2719,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (lastDevice !== 'pointer') {
       const id = focus.peek(core.screen(), list);
       on = id === null ? undefined : list.find((c) => c.id === id);
-    } else if (!fingerLast && mouse.at !== null && !mouse.out) {
+    } else if (!fingerLast && mouse.at !== null && !mouse.out
+        && !(retiredHover?.at === mouse.at && retiredHover.deal === handKey())) {
       const p = mouse.at;
       // The inner control wins where two lie over each other, as under a press (`controlAt`).
       for (let i = list.length - 1; i >= 0 && on === undefined; i--) {

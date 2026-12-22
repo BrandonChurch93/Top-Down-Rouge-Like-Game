@@ -93,19 +93,22 @@ function clearReading(page: Composed, word: Text, shade: Rect, size: number, mid
       && i.rect.height > shade.height && inside(shade, i.rect));
 }
 
-export function lectern(original: File, d: Draw, make: Make, caption?: File): File {
+export function lectern(original: File, d: Draw, make: Make, caption?: File, reroll = false): File {
   const fallback = caption ?? original;
-  try { return place(original, d, make, caption) ?? fallback; } catch { return fallback; }
+  try { return place(original, d, make, caption, reroll) ?? fallback; } catch { return fallback; }
 }
 
-function place(original: File, d: Draw, make: Make, caption?: File) {
+function place(original: File, d: Draw, make: Make, caption: File | undefined, reroll: boolean) {
   const { core, room, state, facts, view, flashing } = d, source = room.file;
   const hand = state?.run.overlay, m = facts.handMoment;
+  const detail = facts.handDetail;
+  if (reroll && (!caption || core.store.textSizePct() !== 125)) return null;
+  if (detail && (!reroll || !('tool' in detail) || detail.tool !== 'tool reroll')) return null;
   if (!state || hand?.kind !== 'hand' || hand.handNo !== FIRST + 1 || hand.op !== FIRST
       || hand.level !== state.xp.level || state.xp.handsShown !== hand.handNo || state.xp.handQueue.length
       || hand.cards.length !== 3 || hand.cards.some(c => c.held) || hand.banishAsk !== null
       || state.run.gateTick < hand.inputFrom || state.run.end || state.run.frozen || state.run.pause
-      || facts.handMode !== 'pick' || facts.handDetail || facts.handOpen != null || facts.controllerLost
+      || facts.handMode !== 'pick' || facts.handOpen != null || facts.controllerLost
       || (facts.handFocus && !('card' in facts.handFocus)) || !facts.lesson || !facts.lessonsSeen
       || m?.name !== 'rest' || m.before !== null || m.parts.swap !== null || m.parts.tools !== 1
       || m.stage.centre !== 0 || m.stage.words?.light !== 1 || m.stage.words.fall !== 1
@@ -118,7 +121,7 @@ function place(original: File, d: Draw, make: Make, caption?: File) {
   const due = firstHandLesson(state, facts), input = d.command();
   if (caption) {
     if (due !== null || facts.handFocus || facts.lesson.device !== 'touch' || input.mixed
-        || input.rest || input.taps.other(Number.NaN)
+        || (!reroll && (input.rest || input.taps.other(Number.NaN)))
         || !input.fingerLast || input.lastDevice !== 'pointer' || !facts.lessonsSeen.includes(FIRST_CARD)
         || !facts.lessonsSeen.includes(CARD_TOOLS) || caption === original || 'lessonLane' in caption
         || [...each(caption.elements)].some(e => e.text_key === readAll || e.name === 'hint shade'
@@ -302,5 +305,11 @@ function place(original: File, d: Draw, make: Make, caption?: File) {
   }
   if (pieces.length !== rows.length || pieces.some((v, i) => v.alpha !== 1 || !same(v.rect, box(rows[i]!)))) return null;
   if (!page.items.some(i => i.kind !== 'text' && i.piece?.part === xp.part && i.alpha > 0 && same(i.rect, box(xp)))) return null;
+  if (reroll) {
+    // Reserve and prove the exact idle spacing. Omit only the final,
+    // noninteractive hint subtree before the caller keys the live page.
+    const help = words('run.card.help_reroll');
+    if (label(page, help).length !== (detail ? 1 : 0) || laid.elements.pop() !== hint) return null;
+  }
   return laid;
 }

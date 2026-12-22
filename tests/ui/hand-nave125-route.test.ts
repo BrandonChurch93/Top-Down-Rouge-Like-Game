@@ -87,7 +87,7 @@ function advance(c: Core, done: () => boolean, pursue = false) {
   expect(done()).toBe(true);
 }
 
-function earn(c: Core, n: number, opened?: () => void) {
+function earn(c: Core, n: number, opened?: () => void, expectedPct: number = pct) {
   const state = c.state()!, { current, level } = state.xp;
   expect([hand(c), state.xp.handsShown, state.xp.handQueue]).toEqual([null, n - 1, []]);
   // Read the live XP progression without replacing any callback or submitting sim inputs.
@@ -105,12 +105,13 @@ function earn(c: Core, n: number, opened?: () => void) {
   expect([state.xp.level, h.handNo, h.op, h.cards.length]).toEqual([n + 1, n, 1, 3]);
   expect(c.screen()).toMatchObject(HAND_STANDARD);
   expect([c.window().width, c.window().height, c.window().deviceScale, c.layout().family,
-    c.layout().pxPerUnit, c.store.textSizePct()]).toEqual([1179, 2556, 3, family, 3, pct]);
+    c.layout().pxPerUnit, c.store.textSizePct()]).toEqual([1179, 2556, 3, family, 3, expectedPct]);
 }
 
 
 function bind(c: Core) {
   const state = c.state()!, facts = c.ui(), screen = c.screen(), lay = c.layout();
+  const pct = c.store.textSizePct();
   const held = (id: string, moment: string) => loadedLayout(id, moment, family, pct);
   const sibling = (m: string) => held(screen.id, m);
   const file = sibling(formMoment(screen.id, screen.moment!, family, pct))!;
@@ -842,3 +843,139 @@ it('125% first: A turn while holding the first grant invalidates its frame and r
   expect(app.taps.waits(2)).toBe(false);
   expect([picks(), saved(), seen(c)]).toEqual([[], [], []]);
 });
+
+// Keep the same surface and route through the H2 size change. The 100%
+// picture must really be installed, not just bound in a side calculation.
+async function earnedSecondAt100() {
+  await loadLayout('hud', 'hud_wave', family, 100);
+  await loadLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, 100);
+  for (const m of Object.values(HAND_MOMENTS)) await loadLayout(screens[0], m, family, 100);
+  const ride = await fresh();
+  const { c, app, opened, picks, saved, persist } = ride;
+  earn(c, 1, opened);
+  const first = app.refresh(), q = point(first);
+  expect([first.fitted, first.shown]).toEqual([true, [FIRST_CARD]]);
+  app.draw(first);
+  expect(app.down('touch', q)).toBe('rest:card:0');
+  expect(app.up('touch', q)).toBe('card:0');
+  advance(c, () => !hand(c));
+  expect(picks()).toEqual([{ type: 'pick', position: 0, tick: 640 }]);
+  await persist([FIRST_CARD]);
+  app.leave();
+  c.setTextSize(100);
+  earn(c, 2, opened, 100);
+  const deal = hand(c)!;
+  expect(deal.cards.map(card => card.item)).toEqual(['censer', 'iron_bulwark', 'longbow']);
+  const old = app.refresh();
+  expect(old.source).toBe(loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, 100));
+  expect([old.fitted, old.shown, c.ui().handOpen]).toEqual([true, [CARD_TOOLS], null]);
+  expect(old.frame!.current(old.source, old.page)).toBe(true);
+  expect(app.glass()).not.toBe(old);
+  const ledger = () => JSON.stringify([deal, c.state()!.charges, picks(), seen(c), saved()]);
+  const before = ledger();
+  function unchanged() {
+    expect(hand(c)).toBe(deal);
+    expect(ledger()).toBe(before);
+    expect(firstHandLesson(c.state()!, c.ui())).toEqual({ moment: HAND_MOMENTS.second, keys: [CARD_TOOLS] });
+    expect([seen(c), saved()]).toEqual([[FIRST_CARD], [FIRST_CARD]]);
+  }
+  function switchSize() {
+    c.setTextSize(pct);
+    expect(old.frame!.current(old.source, old.page)).toBe(false);
+    c.step(); // handOpens follows the live text size on the rules step.
+    expect([c.store.textSizePct(), c.ui().handMoment?.name, c.ui().handOpen]).toEqual([125, 'rest', 0]);
+    unchanged();
+  }
+  return { ...ride, old, unchanged, switchSize };
+}
+
+it('125% earned H2: replace an undrawn 100% tools receipt before granting a new touch', async () => {
+  const { c, app, old, unchanged, switchSize, picks, persist } = await earnedSecondAt100();
+  switchSize();
+  const second = app.refresh();
+  expect(second.source).toBe(loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, pct));
+  expect(second.page).not.toBe(old.page);
+  expect([second.fitted, second.shown], 'clean H2 rebind must not drop the still-due tools lesson')
+    .toEqual([true, [CARD_TOOLS]]);
+  const stable = geometry(second);
+  function check(p: Picture) {
+    expect(p.fitted).toBe(true);
+    expect(p.frame!.current(p.source, p.page)).toBe(true);
+    expect(p.shown).toEqual([CARD_TOOLS]);
+    expect(geometry(p)).toBe(stable);
+    expect(p.page.controls.filter(t => t.enabled && !t.unseen).map(t => t.id).sort()).toEqual([...ids].sort());
+    for (const id of ids) {
+      const t = control(p, id);
+      expect(t.hit).toEqual(t.drawn);
+      expect(at(p.page, point(p, id))).toBe(t);
+    }
+    const ink = p.visible.filter(i => clean((i.told ?? [i.text]).join(' ')) === clean(words(CARD_TOOLS)));
+    expect(ink).toHaveLength(1);
+    const label = ink[0]!;
+    expect(!label.clip && !label.ends && !label.fade && (label.fit ?? 1) === 1 && inside(label.rect, c.layout().safe)).toBe(true);
+    expect(p.page.controls.some(t => !t.unseen && (near(t.hit, label.rect) || near(t.drawn, label.rect)))).toBe(false);
+    unchanged();
+  }
+  check(second);
+  const q = point(second);
+  expect(app.down('touch', q)).toBeNull();
+  expect(app.up('touch', q)).toBeNull();
+  app.draw(second);
+  for (const index of [1, 2, 0]) {
+    const id = ids[index]!, where = point(second, id);
+    expect(app.down('touch', where)).toBe('rest:' + id);
+    expect(app.owner()?.allow).toBeTypeOf('function');
+    expect(app.up('touch', where)).toBe(id);
+    expect(c.ui().handOpen).toBe(index);
+    const next = app.refresh();
+    check(next);
+    expect(app.down('touch', where)).toBeNull();
+    expect(app.up('touch', where)).toBeNull();
+    app.draw(next);
+    unchanged();
+  }
+  const tick = c.state()!.run.gateTick;
+  expect(app.down('touch', q)).toBe('rest:card:0');
+  expect(app.up('touch', q)).toBe('card:0');
+  expect(seen(c)).toEqual([FIRST_CARD]);
+  advance(c, () => !hand(c));
+  expect(picks()).toEqual([{ type: 'pick', position: 0, tick: 640 }, { type: 'pick', position: 0, tick }]);
+  await persist(lessons);
+});
+
+// Close by a direct core action, not a fake release on unseen glass. These
+// controls isolate the old receipt: neither submits a visible 125% page.
+for (const held of [false, true]) {
+  it(held ? '125% earned H2: retire the held 100% lift but keep its visible lesson'
+    : '125% earned H2: hidden and stale 100% submissions earn nothing on switch', async () => {
+    const { c, app, old, unchanged, switchSize, picks, persist } = await earnedSecondAt100();
+    const q = point(old);
+    if (held) {
+      app.draw(old);
+      expect(app.down('touch', q)).toBe('rest:card:0');
+      expect(app.owner()?.allow).toBeTypeOf('function');
+    } else {
+      app.draw(old, true);
+      expect(app.glass()).not.toBe(old);
+    }
+    switchSize();
+    if (held) {
+      app.refresh();
+      expect(app.up('touch', q)).toBeNull();
+      expect(app.owner()).toBeNull();
+      expect(app.taps.waits(2)).toBe(false);
+      c.step();
+    } else {
+      old.frame!.submit(old.page, { visible: () => true, render: page => page });
+      const next = app.refresh();
+      expect(next.source).toBe(loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, pct));
+      app.draw(next, true);
+    }
+    unchanged();
+    const tick = c.state()!.run.gateTick;
+    expect(c.act('card:0')).toBe('input');
+    advance(c, () => !hand(c));
+    expect(picks()).toEqual([{ type: 'pick', position: 0, tick: 640 }, { type: 'pick', position: 0, tick }]);
+    await persist(held ? lessons : [FIRST_CARD]);
+  });
+}

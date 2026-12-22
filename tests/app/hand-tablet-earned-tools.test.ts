@@ -957,7 +957,7 @@ it('iPad 150 touch: an earned H2 hit refresh alone cannot credit Tools on close'
 
 // O2673: measure both returned pages, not the selector's plan. Same touch
 // path as tablet150, but neither spend nor redraw before either measurement.
-async function y1324Tablet(pct: 100 | 125 | 150, probe?: 'again' | 100 | 125) {
+async function y1324Tablet(pct: 100 | 125 | 150, probe?: 'again' | 'reroll' | 100 | 125) {
   const device = 'touch', keys = false;
   await widths();
   await loadLayout('title', 'first_ride', family, pct);
@@ -1136,7 +1136,9 @@ async function y1324Tablet(pct: 100 | 125 | 150, probe?: 'again' | 100 | 125) {
   const replay150 = pct === 150 && probe === undefined;
   // Ride supplies H1 arrival. Only the subsequent card:0 landing carries into H2.
   let arrival: Input['touch'] = touch;
-  function press(s: Shot, id: string, seconds = 0, during?: (name: string, contact: () => void) => void) {
+  function press(s: Shot, id: string, seconds = 0,
+    during?: (name: string, contact: () => void, slip: () => void) => void) {
+    let slipped = false;
     const prior = seen(), before = picks();
     const target = s.page.controls.find(t => t.id === id && t.name !== PANE && !t.unseen && t.enabled)!;
     const at = { x: target.hit.x + target.hit.width / 2, y: target.hit.y + target.hit.height / 2 }, e = finger(), p = e.pointerId;
@@ -1173,8 +1175,8 @@ async function y1324Tablet(pct: 100 | 125 | 150, probe?: 'again' | 100 | 125) {
     expect(picks()).toEqual(before);
     expect(seen()).toEqual(prior);
     if (pct === 150 && hand()!.handNo === 1 && id.startsWith('card:')) expect(landing).toBeTruthy();
-    // Only long reads supply during. A live rest is not the
-    // route's touch witness: the latter is assigned on down, not on up.
+    // A live rest is not the route's touch witness: the latter is
+    // assigned on down, not on up.
     const witness = touch;
     if (replay150) {
       expect(command().rest).toBe(held);
@@ -1200,17 +1202,33 @@ async function y1324Tablet(pct: 100 | 125 | 150, probe?: 'again' | 100 | 125) {
       const contact = () => {
         const c = command();
         expect(c.rest).toBe(held);
-        expect(c.taps.waiting(p)).toBe(pending);
+        expect(c.taps.waiting(p)).toBe(slipped ? null : pending);
         expect(c.touch).toBe(witness);
         expect([c.fingerLast, c.mixed, core.ui().lesson?.device]).toEqual([true, false, device]);
       };
+      // game.onPointerMove: touch leaves mouse.at null. The same finger
+      // returns to the exact landing without a new rest or a new tap.
+      const slip = () => {
+        contact();
+        expect(taps.waits(p)).toBe(true);
+        const away = centre(s.page, 'card:2');
+        expect(stick.rests(away.x - at.x, away.y - at.y)).toBe(false);
+        for (const point of [away, at]) {
+          margin.move({ ...e, buttons: 1 }, null);
+          expect(rest?.pointer).toBe(e.pointerId);
+          expect(taps.stays(e.pointerId, point.x, point.y, (dx, dy) => stick.rests(dx, dy))).toBe(false);
+          slipped = true;
+          expect(taps.waits(p)).toBe(false);
+          contact();
+        }
+      };
       contact();
-      during(row.name, contact);
+      during(row.name, contact, slip);
       contact();
     }
     margin.up(e, true);
     rest = null;
-    expect(taps.stays(p, at.x, at.y, (x, y) => stick.rests(x, y))).toBe(true);
+    expect(taps.stays(p, at.x, at.y, (x, y) => stick.rests(x, y))).toBe(!slipped);
     const tap = releaseHand(core, taps, held, p, true, seconds, q => {
      const on = hit(refresh().page, q);
      if (replay150 && !during) expect(on).toMatchObject({ id, name: target.name, enabled: true });
@@ -1457,6 +1475,154 @@ async function y1324Tablet(pct: 100 | 125 | 150, probe?: 'again' | 100 | 125) {
     expect([seen(), picks(), state.charges]).toEqual([pair, [0, 0], charges]);
     return;
   }
+  if (probe === 'reroll') {
+    // A tool caption does not replace a card face. Follow the same three
+    // offers and their own overhanging tags on every submitted picture.
+    const id = 'run.card.tool_reroll', delay = settingNumber('level_up_long_press_s');
+    const cards = structuredClone(hand()!.cards), before = structuredClone(core.replay()!.inputs);
+    expect(cards).toHaveLength(3);
+    expect(cards.map(c => c.item)).toEqual(['censer', 'iron_bulwark', 'longbow']);
+    expect(cards.every(c => c.item && c.isNew && !c.held && c.item !== state.meta.start.loan)).toBe(true);
+    expect(toolTold(state, hand()!).reroll).toBe('ready');
+    const start = present();
+    const ids = ['card:0', 'card:1', 'card:2', id, 'run.card.tool_hold', 'run.card.tool_banish', 'run.card.tool_skip'];
+    const controlsOf = (s: Shot) => ids.map(key => {
+      const matches = s.page.controls.filter(c => c.id === key && !c.unseen);
+      expect(matches, key).toHaveLength(1);
+      const { name, enabled, drawn, hit } = matches[0]!;
+      return { key, name, enabled, drawn, hit };
+    });
+    const fixed = structuredClone(controlsOf(start));
+    const at = centre(start.page, id);
+    const fresh = clean(words('run.card.badge_new'));
+    expect(fresh).toBe(clean(words('run.card.rank_new')));
+
+    // Freeze only the standing paint above the first tag. Not the help,
+    // the idle hint and its shade, or transient effects and press feedback.
+    const crown = Math.min(...start.page.controls.filter(c => c.id.startsWith('card:') && !c.unseen)
+      .flatMap(c => [c.drawn.y, ...c.over.filter(i => i.alpha > 0).map(i => i.rect.y)]));
+    const middle = (r: Rect) => r.x + r.width / 2;
+    const foot = (r: Rect) => r.y + r.height;
+    const heading = clean(words('run.card.title'));
+    const level = clean(words('run.hud.level', { run_level: state.xp.level }));
+    const hint = clean(words('run.card.hint_read_all'));
+    function standing(page: Composed) {
+      const top = page.items.filter(i => i.alpha > 0 && foot(i.rect) <= crown
+        && inside(i.rect, lay.safe) && (!i.clip || inside(i.rect, i.clip)));
+      const pieces = top.filter((i): i is Exclude<Item, { kind: 'text' }> => i.kind === 'rect');
+      const boxes = (part: string) => pieces.flatMap(i => i.piece?.part === part ? [i.rect] : []);
+      const text = top.flatMap(i => i.kind === 'text' && i.color.alpha > 0 && i.sizePx > 0
+        && clean(i.text) && clean(i.text) !== hint ? [{ copy: clean(i.text), rect: i.rect, size: i.sizePx }] : []);
+      const title = text.filter(t => t.copy === heading).map(t => t.rect);
+      const levels = text.filter(t => t.copy === level).map(t => t.rect);
+      const shade = pieces.flatMap(i => i.fill?.alpha && !i.piece && title.some(r => overlaps(r, i.rect))
+        ? [i.rect] : []);
+      const pill = boxes('pill.dark').filter(r => levels.some(t => inside(t, r)));
+      const hud = pieces.flatMap(i => i.piece || i.art ? [[i.piece?.part, i.art?.address, i.rect]] : []);
+      return { title, shade, xp: boxes('bar.xp.track'), levels, pill, seals: boxes('seal'),
+        slots: boxes('slot.hud'), health: boxes('bar.health.track'), pause: boxes('button.iconbox.pause'), hud, text };
+    }
+    // Equality alone would accept the old banner on all four submissions.
+    const idle = structuredClone(standing(start.page));
+    for (const group of [idle.title, idle.shade, idle.xp, idle.levels, idle.pill, idle.seals, idle.health, idle.pause])
+      expect(group, 'idle header singleton').toHaveLength(1);
+    const [head, back, track, pill] = [idle.title[0]!, idle.shade[0]!, idle.xp[0]!, idle.pill[0]!];
+    for (const box of [head, back, track, pill, idle.levels[0]!]) expect(middle(box)).toBe(lay.widthPx / 2);
+    expect(track.width).toBe(back.width);
+    expect(foot(back)).toBeLessThan(track.y);
+    expect(foot(track)).toBeLessThan(pill.y);
+    expect(idle.slots).toHaveLength(12);
+    expect(middle(idle.seals[0]!)).toBeLessThan(idle.health[0]!.x);
+    expect(idle.health[0]!.x + idle.health[0]!.width).toBeLessThan(back.x);
+    expect(back.x + back.width).toBeLessThan(idle.pause[0]!.x);
+
+    function check(s: Shot, phase: 'idle' | 'down' | 'help' | 'lift') {
+      const { items, controls } = s.page, help = phase === 'help';
+      expect(shown).toBe(s);
+      expect(controlsOf(s), phase).toEqual(fixed);
+      const tool = hit(s.page, at)!;
+      expect(tool.id).toBe(id);
+      expect(core.ui().handDetail ?? null, phase).toEqual(help ? { tool: tool.name } : null);
+      expect([hand()!.handNo, hand()!.op, hand()!.cards, core.ui().handMode, core.ui().handMoment?.name],
+        phase).toEqual([2, 1, cards, 'pick', 'rest']);
+      expect([state.charges, picks(), core.replay()!.inputs], phase).toEqual([charges, [0], before]);
+      expect([seen(), firstHandLesson(state, core.ui()), core.handSubmittedPair()], phase).toEqual([pair, null, false]);
+      expect(inspect(s, lay.safe), phase).toEqual({ named: [], printed: [], visible: [], plates: [], collisions: [] });
+
+      const ink = items.filter((t): t is Extract<Item, { kind: 'text' }> =>
+        t.kind === 'text' && t.alpha > 0 && t.color.alpha > 0 && t.sizePx > 0);
+      const said = (t: typeof ink[number]) => clean((t.told ?? [t.text]).join(' '));
+      const visible = (t: typeof ink[number]) => !t.fade && !t.ends && said(t) === clean(t.text)
+        && inside(t.rect, lay.safe) && (!t.clip || inside(t.rect, t.clip))
+        && !items.slice(items.indexOf(t) + 1).some(v => covers(v, t.rect));
+      function caption(key: string, expected: boolean) {
+        const copy = clean(words(key)), labels = ink.filter(t => clean(t.text) === copy || said(t) === copy);
+        expect.soft(labels.length, phase + ' ' + key).toBe(expected ? 1 : 0);
+        if (expected) expect.soft(labels.every(visible), phase + ' readable ' + key).toBe(true);
+      }
+      caption('run.card.help_reroll', help);
+      caption('run.card.hint_read_all', phase === 'idle' || phase === 'lift');
+      caption('run.card.title', true);
+      expect.soft(ink.filter(t => clean(t.text) === level || said(t) === level).filter(visible).map(t => t.rect),
+        phase + ' readable level').toEqual(idle.levels);
+      expect.soft(standing(s.page), phase + ' centered heading, XP, level, seal and HUD').toEqual(idle);
+      const counts = items.filter(t => t.kind !== 'text' && t.alpha > 0 && t.piece?.part === 'badge.count'
+        && overlaps(t.rect, tool.drawn));
+      expect(counts).toHaveLength(1);
+      expect.soft(ink.filter(t => inside(t.rect, counts[0]!.rect) && visible(t)).map(said),
+        phase + ' Reroll charge').toEqual([String(charges.reroll)]);
+
+      const labels = ink.filter(t => clean(t.text) === fresh || said(t) === fresh);
+      for (const [i, card] of cards.entries()) {
+        const row = controls.find(c => c.id === 'card:' + i && !c.unseen)!;
+        expect(row.name).toBe('card ' + card.item);
+        const face = labels.filter(t => inside(t.rect, row.drawn) || row.over.includes(t));
+        const where = phase + ' ' + card.item;
+        expect.soft(face.length, where + ' New copies').toBe(1);
+        const badge = face.filter(t => row.over.includes(t) && visible(t) && row.over.some(b =>
+          b.kind !== 'text' && b.alpha > 0 && (b.piece?.part === 'ribbon.card' || b.piece?.part === 'pill.dark.plain')
+          && items.indexOf(b) < items.indexOf(t) && inside(t.rect, b.rect)));
+        expect.soft(badge.length, where + ' New badge').toBe(1);
+      }
+      expect.soft(labels.length, phase + ' New across the page').toBe(cards.length);
+    }
+
+    check(start, 'idle');
+    const lift = press(start, id, delay, (_, contact) => {
+      core.handRested(delay / 2);
+      check(present(), 'down');
+      contact();
+      core.handRested(delay);
+      check(present(), 'help');
+    });
+    expect(lift).toBeNull();
+    check(present(), 'lift');
+
+    // Fresh fingers on the same unspent offer. A move can beat the
+    // first post-begin draw or follow a submitted, still-waiting press.
+    for (const timing of ['early', 'late', 'short'] as const) {
+      const page = present(), seconds = timing === 'short' ? delay / 2 : delay * 1.25;
+      check(page, 'idle');
+      const released = press(page, id, seconds, (_, contact, slip) => {
+        if (timing === 'late') {
+          core.handRested(delay / 4);
+          check(present(), 'down');
+          contact();
+        }
+        slip();
+        core.handRested(delay / 2);
+        check(present(), 'down');
+        contact();
+        if (timing !== 'short') {
+          core.handRested(seconds);
+          check(present(), 'help');
+        }
+      });
+      expect(released, timing + ' slip must not tap').toBeNull();
+      check(present(), 'lift');
+    }
+    return;
+  }
   const deal = probe === 'again' ? structuredClone(hand()!.cards) : null;
   if (probe === 'again') {
     const frozen = stamp(), delay = settingNumber('level_up_long_press_s');
@@ -1528,6 +1694,8 @@ it('iPad 100: idle hint, not during a read or on the next ride', () => y1324Tabl
 it('iPad 125: idle hint, not during a read or on the next ride', () => y1324Tablet(125, 'again'));
 it('iPad 150 to 100: still owes Tools, never a hint', () => y1324Tablet(150, 100));
 it('iPad 150 to 125: still owes Tools, never a hint', () => y1324Tablet(150, 125));
+it('iPad 125 touch: earned H2 keeps one New per face through Reroll help and lift without spending',
+  () => y1324Tablet(125, 'reroll'));
 
 // Independent 150 replay. In particular, do not reuse an arrival token as
 // evidence of the next contact. Check the submitted page and the next pick.

@@ -10,6 +10,7 @@ import type { LayoutFile } from '../ui/layouts';
 import { HAND_STANDARD } from '../ui/flow';
 import { clerestory } from '../ui/lay-clerestory';
 import { captureTranseptKeys, fittedTransept, transeptWindow } from '../ui/lay-transept';
+import { referenceEarn } from '../ui/transept-reference';
 import { capCode, ownKeys } from './inputs/keyboard';
 import { nave } from '../ui/lay-nave';
 import { nave125 } from '../ui/lay-nave125';
@@ -43,6 +44,8 @@ export function clerestoryRoute(core: Core, read: () => Live) {
   let ordinary = false;
   let visible: { current: () => boolean; key: string; source: LayoutFile; inkOnly?: true } | null = null;
   let grant: { allow: TabletLift; pointer: number; id: string; retired?: boolean } | null = null;
+  const hold = 'run.card.tool_hold';
+  let holdLift: TransitPage | null = null, holdStep: Composed | null = null;
   function transeptDeal() {
     const h = core.state()?.run.overlay;
     if (h?.kind !== 'hand' || h.op !== 1 || !transeptWindow(core)) return false;
@@ -113,9 +116,13 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     const hand = owner, lay = layout, map = targets(page);
     const allow: TabletLift = (e, t) => {
       const now = read();
-      return grant?.allow === allow && !grant.retired && hand === owner && lay === layout && core.layout() === lay
+      const valid = grant?.allow === allow && !grant.retired && hand === owner && lay === layout && core.layout() === lay
         && e.pointerId === pointer && e.pointerType === 'touch' && e.isPrimary && live()
         && !!now.page && now.page.controls.includes(t) && targets(now.page) === map && t.id === hit.id;
+      // Only an accepted lift on the submitted touch deal can start this detour.
+      holdLift = valid && hit.id === hold && !now.rest && core.store.textSizePct() === 150
+        && referenceEarn(core) ? previous : null;
+      return valid;
     };
     grant = { allow, pointer, id: hit.id };
     return allow;
@@ -175,6 +182,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
       interruptKeys();
       owner = hand; layout = lay; previous = null; visible = null; grant = null;
       opening = null; second = null; ordinary = false; missed = null; replacement = null;
+      holdLift = null; holdStep = null;
     }
     const redraw = hand.op === 2;
     if (redraw) {
@@ -201,7 +209,12 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     }
     // An entrance is not an interactive deal. Remember the exact picture
     // it replaced; never treat a pre-existing, unknown hand as an entrance.
-    const known = !s.onHand || !s.page || matches(s) || opening === s.page;
+    // The targeting page is not an entrance or a source of credit. Retain
+    // previous for fittedTransept's ownership and exact hit-map checks only.
+    const cancelled = first && landscape && pct === 150 && previous && holdStep && s.page === holdStep
+      && s.onHand && !s.stale && !s.frame && !s.rest && !grant && !s.taps.other(Number.NaN)
+      && !r.facts.handDetail && r.facts === core.ui() && referenceEarn(core);
+    const known = !s.onHand || !s.page || matches(s) || opening === s.page || cancelled;
     if (!known) ordinary = true;
     const settled = r.facts.handMoment?.name === 'rest' && !!r.state && r.state.run.gateTick >= hand.inputFrom;
     const spent = landscape && !first && pct === 125;
@@ -300,7 +313,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     const recovered = first && landscape && pct === 125 && settled && !previous && !opening
       && !s.onHand && !s.frame && !s.stale && !held && !grant && !s.taps.other(Number.NaN)
       && r.facts === core.ui() && core.restoredFirstGate?.() === true;
-    if (!settled || !r.ready || !single(s) || ordinary || (previous && !matches(s))
+    if (!settled || !r.ready || !single(s) || ordinary || (previous && !matches(s) && !cancelled)
         || ((first || large || landscape) && !previous && !recovered && (!opening || !s.onHand || s.page !== opening || s.stale))
         || (s.rest && (!grant || s.rest.allow !== grant.allow || s.rest.pointer !== grant.pointer
           || s.rest.id !== grant.id))) return fallback();
@@ -388,6 +401,18 @@ export function clerestoryRoute(core: Core, read: () => Live) {
   function installed(page: Composed) {
     if (previous?.page !== page) interruptKeys();
     const state = core.state(), hand = state?.run.overlay;
+    if (holdLift || holdStep) {
+      const s = read(), ui = core.ui();
+      const targeting = previous && (holdLift === previous || holdStep) && !ordinary
+        && hand?.kind === 'hand' && hand === owner && hand.handNo === 1 && hand.op === 1
+        && layout === core.layout() && core.store.textSizePct() === 150 && core.screen().id === HAND_STANDARD.id
+        && ui.handMode === 'hold' && ui.handMoment?.name === 'rest' && !ui.controllerLost
+        && s.page === page && !s.frame && !s.stale && single(s) && !fitted.has(page)
+        && page.controls.some(t => t.id === hold && t.enabled && !t.unseen);
+      holdLift = null;
+      holdStep = targeting ? page : null;
+      if (targeting) { visible = null; grant = null; }
+    }
     if (missed && hand === owner && hand?.kind === 'hand' && hand.op === 1 && ordinary) {
       const now = read();
       if (now.page === page && !now.frame && core.layout() === layout && core.ui().handMoment?.name === 'rest'

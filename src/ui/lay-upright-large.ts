@@ -111,7 +111,7 @@ function rect(e: E): Rect {
   return { x, y, width, height };
 }
 
-function build(original: LayoutFile, draw: TransitDraw, redraw: boolean): LayoutFile {
+function build(original: LayoutFile, draw: TransitDraw, redraw: boolean) {
   const { core: c, state, facts: ui, room, view, flashing } = draw;
   const file = room.file, screen = c.screen(), lay = c.layout(), pct = c.store.textSizePct();
   const h = state?.run.overlay, m = ui.handMoment;
@@ -527,6 +527,7 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
       box: [safe.x + (stepped ? lip : margin), at - (air + stroke) / 2, stepped ? span : room, stroke],
     });
   }
+  let straight: (() => LayoutFile) | undefined;
   if (stepped) {
     const [a, b, c] = entries, left = safe.x + lip;
     const [owner, first, gain] = a.children!, [title, second, more] = b.children!;
@@ -539,6 +540,49 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
     requireFit(span - firstWidth - owner.box![2] >= gutter && rightStart - leftEnd >= gutter
       && lastStart - secondWidth >= gutter && width(more, 'ink_text', small) <= secondWidth
       && head > small && head <= secondHeight + clear + small - channel, 'ordered word space');
+    // Admit the original worst-case page first. Where this inspection leaves
+    // room, keep the three intact owner/effect rows instead of interleaving
+    // the next owner with a gain. Pay for a full rule channel at every break.
+    const limit = foot(rail) - tail - cost(selected);
+    const slack = limit - top - total - (entries.length - 1) * (channel - clear);
+    if (slack >= 0) {
+      const rows = structuredClone(entries), base = elements.slice();
+      straight = () => {
+        const axis = Math.max(...rows.map(row => row.children![0].box![2])) + gutter;
+        const air = slack / (rows.length + 1);
+        let at = top + air;
+        const bar = (id: string, box: number[]) => base.push({ name: 'rule ' + id, fill: p.shade_fill, box });
+        for (const [i, row] of rows.entries()) {
+          const [name, effect, benefit] = row.children!;
+          const h = effect.box![3], n = effect.lines!;
+          // Give back only this row's spare name width if a common column
+          // would cost a line. Both wrappers still have to clear cell().
+          const need = needOf({ ...effect, box: [0, 0, span - axis, h] }, file);
+          const x = need && need.lines <= n && (!benefit || width(benefit, 'ink_text', small) <= span - axis)
+            ? axis : span - effect.box![2];
+          const w = span - x;
+          requireFit(x >= name.box![2] + gutter && (!benefit || width(benefit, 'ink_text', small) <= w),
+            'straight column');
+          row.box = [left, at, span, row.box![3]];
+          row.children = [
+            cell(name, 'ink_name', fresh, [0, 0, x - gutter, name.box![3]], name.lines),
+            { ...cell(effect, 'ink_text', stat, [x, 0, w, h], n), align: 'left' },
+          ];
+          if (benefit) row.children.push({
+            ...cell(benefit, 'ink_text', fresh, [x, h + clear, w, small]), align: 'left',
+          });
+          if (i) bar('between ' + at, [left, at - (channel + air + stroke) / 2, span, stroke]);
+          bar('column ' + i, [left + x - (gutter + stroke) / 2, at, stroke, h]);
+          at = foot(row) + channel + air;
+        }
+        const end = foot(rows[rows.length - 1]);
+        requireFit(end + air === limit, 'straight reserve');
+        if (selected && air + clear >= channel)
+          bar('between ' + end, [left, end + (air + clear - stroke) / 2, span, stroke]);
+        const held = elements.filter(e => e.name === 'inspection' || e.name.startsWith('read marker '));
+        return { ...file, elements: [...base, ...rows, ...held, plate] };
+      };
+    }
     // Spend only spare leading. The card hits, halo and inspector are fixed.
     const lead = channel + space / 2;
     const next = y + firstHeight + lead;
@@ -603,7 +647,7 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
     elements.push({ name: 'inspection', role: 'read', ...(anchored ? {} : { fill: p.shade_fill }),
       box: [safe.x, start, safe.width, selected.height], children: selected.children });
   }
-  return { ...file, elements: [...elements, plate] };
+  return { laid: { ...file, elements: [...elements, plate] }, straight };
 }
 function crownOf(t: Extract<Item, { kind: 'text' }>) {
   const first = lineBase({ ...t, rect: { ...t.rect, height: t.sizePx * t.lineHeight } }, 1)!;
@@ -701,7 +745,9 @@ function preflight(file: LayoutFile, draw: TransitDraw, redraw: boolean) {
       (draw.facts.handDetail && 'tool' in draw.facts.handDetail ? room : guard * k) <= t.hit.y), 'finger over sheet');
   const divider = file.elements.find(e => e.name === 'legend divider');
   const steps = file.elements.filter(e => e.name.startsWith('rule step '));
-  if (steps.length) requireFit(anchored && expected === FIRST_CARD && !divider && steps.length === entries.length - 1
+  const columns = file.elements.filter(e => e.name.startsWith('rule column '));
+  if (steps.length || columns.length) requireFit(anchored && expected === FIRST_CARD && !divider
+    && (steps.length ? !columns.length && steps.length === entries.length - 1 : columns.length === entries.length)
     && entries.every((e, i) => e.name === 'entry ' + e.children?.[0].name_id
       && rows[i].name === 'card ' + e.children?.[0].name_id), 'ordered owners');
   for (const [i, entry] of entries.entries()) {
@@ -734,7 +780,7 @@ function preflight(file: LayoutFile, draw: TransitDraw, redraw: boolean) {
       requireFit(cells.length === 1 && (cell.fit ?? 1) === 1 && !cell.clip && !cell.ends && !cell.fade
         && cell.sizePx === sizeAt(word, file) * k
         && norm((cell.told ?? [cell.text]).join(' ')) === norm(saidBy(word)), 'legend ink ' + word.name);
-      if (steps.length) {
+      if (steps.length || columns.length) {
         const b = rect(word);
         requireFit(within(cell.rect, { x: area.x + b.x * k, y: area.y + b.y * k,
           width: b.width * k, height: b.height * k }), 'ordered cell');
@@ -826,9 +872,20 @@ function preflight(file: LayoutFile, draw: TransitDraw, redraw: boolean) {
 export function uprightLarge(original: LayoutFile, draw: TransitDraw, redraw = false, tipped = false): Fit {
   const { core, previous, contact, state, room, facts } = draw;
   try {
-    const laid = build(original, draw, redraw), hand = state?.run.overlay;
+    const plan = build(original, draw, redraw), hand = state?.run.overlay;
+    let laid = plan.laid;
     requireFit(state && hand?.kind === 'hand', 'hand gone');
-    const proof = preflight(laid, draw, redraw);
+    let proof = preflight(laid, draw, redraw);
+    if (plan.straight) {
+      try {
+        const candidate = plan.straight(), checked = preflight(candidate, draw, redraw);
+        requireFit(same(geometry(proof), geometry(checked)), 'straight targets');
+        laid = candidate;
+        proof = checked;
+      } catch {
+        // Retain the already-proved continuation on any wrap or ink failure.
+      }
+    }
     const rows = handCards(laid.elements), edge = foot(rows[0]), source = room.file, lay = core.layout();
     const cards = hand.cards.slice();
     requireFit(!previous || previous.owns?.(previous, core, source, edge), 'unowned page');
