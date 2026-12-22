@@ -6,7 +6,7 @@
 //   node tools/packs.mjs --no-build  the tests on the proof build as it lies
 //
 // Output: `packs: PASS`, `packs: FAIL` or `packs: NOT BUILT` last on the console, and the record
-// out/work/packs/packs.json: { made, commit, built, why, dist: { files, bytes, sha256 }, command, code,
+// out/work/packs/packs.json: { made, commit, built, why, dist: { path, files, bytes, sha256 } or null, command, code,
 // tests: [{ file, titles, status }] }. Exit code 0 only on PASS. The gate (M13) reads the record's tests by
 // the names game-plan/PACKS.md, section 12, gives.
 //
@@ -31,13 +31,13 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { args, at, mt } from './lib.mjs';
 import { distSum } from './lib/dist-sum.mjs';
-import { testsOf } from './lib/gate2.mjs';
+import { PACKS_PROOF_DIST, testsOf } from './lib/gate2.mjs';
 
 export const PACKS = {
   env: 'DK_PACKS',
   on: 'on',
   distEnv: 'DK_PACKS_DIST',
-  dist: 'out/work/packs/dist',
+  dist: PACKS_PROOF_DIST,
   record: 'out/work/packs/packs.json',
   report: 'out/work/packs/vitest.json',
   tests: 'tests/packs',
