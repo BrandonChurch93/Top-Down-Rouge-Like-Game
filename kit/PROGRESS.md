@@ -431,6 +431,9 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Latest pictures
 
+Dec 22, 2026, status 556, fourth picture. LOOKED AT and shared. Private Y2300, stepped PC test after closing the first page and reopening the ride. Three New ribbons, all twelve slots, Greatsword in the first. The Reroll count stayed at zero. Not the public copy.
+- Dusk Knight - Screenshot 885 - PC Choices After Reopening.jpg
+
 Dec 22, 2026, status 556. LOOKED AT and shared. Earlier private tests only, not proof of Y2300. 882/883: browser-clock tablet emulation, two automatic pauses in one ride. 884: separate stepped tablet hand with six New labels on three cards and no gear row.
 - Dusk Knight - Screenshot 882 - Tablet Pause at 00m07.jpg
 - Dusk Knight - Screenshot 883 - Second Pause After Resume.jpg
@@ -1972,7 +1975,7 @@ Dec 21, 2026, status 537. LOOKED AT and shared. Upright 150 percent W1463, assis
 - Dusk Knight - Screenshot 816 - Holding the Lance for Halo - 393x852.jpg
 - Dusk Knight - Screenshot 817 - Banish Without Spending a Charge - 393x852.jpg
 
-Next screenshot number: 885.
+Next screenshot number: 886.
 
 ## Clock
 
@@ -3773,6 +3776,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 22, 2026, status 556 supplement. Y2300 software tablet browser, not physical hardware. Two pauses before Level Up. MEASURED rAF gaps of 733.3 and 716.7 ms at those transitions, longer than the plan's 0.50 s safety limit. Visible and focused at all 58 retained samples. Cause of the gaps UNKNOWN. No change to the rule. Preserve both this test and Y2248; do not combine their ticks or pictures. Tablet hand on Y2300 still needs its own check.
 
 Dec 22, 2026, status 556. MEASURED Y2248 tablet ddcfa8333b3242f78e39315a1090376c stopped at world ticks 469 and 525 with one Resume. Cause UNKNOWN. Check for repeated New, missing equipment and missing tips on Y2300. Whole suite and gate still open. BOOT Y2318 native result does not settle its missing drain and monitor schema fault; Y2327 replaces it. PAGE B Y2320 memory floor; Y2326 replaces it. Y8537 D3 did not launch: recover only files 283-327, not D1 or D2. Keep crest, wallet, gate evidence, replay and sound timing separate. Lead floors disk/shm 40/64 MiB: no large transfers, local builds, cleanup, GC, lazy fetch or local notes advance.
 
@@ -5933,6 +5938,8 @@ After the landing of T54 (Dec 6, 2026, 8:06 PM MT; this paragraph stands before 
 After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before the one above where they differ). THE WORDS TO BRANDON OF THE STATUSES 93 TO 97 are laid now, each status whole, under `work/lead/statuses-dec6/` (`status-93.md`, `status-94.md`, `status-95.md`, `status-96.md`, `status-97.md`). WHAT WAITS ON HIM is read whole in the newest of them, the ninety-seventh (its Status line 12:55 AM MT of Dec 7), in the lines under its words "Decision needed:" and in its lines of working rules that are his to refuse; the scribe draws no list of its own beside it. Word for word from that text: "Nothing stops the build." And of the play copy: "The play copy, Dusk Knight - Working Copy (Play), stands as it was at 8:10 PM; tonight's second round is on the repo's main and the copy is renewed from it next." THE LATER WORD STANDS: by the lead's mail to the scribe of 1:06 AM MT of Dec 7 the copy is renewed from `main` 82bb6099 (sent to the host 1:01 to 1:02 AM MT, the hosted check passed 1:02 to 1:03 AM MT); whether Brandon has been told so is UNKNOWN to the scribe (the ninety-seventh says "the next status says what is new in it"). And: "Every line below but the last two stands as it was in the last status. The new lines are the last two." THE TWO NEW LINES, word for word: "The shake of the picture: in the copy a boss's heavy strike shakes the whole picture whether it hits you or not. I have ruled that the picture shakes only when the knight is hit, which is how I read the plan's two lines on the shake together. The cost: the Ogre's stomp and smash shake nothing when they miss. Say no and a miss shakes again." And: "The camera while a boss's warning runs: in the copy it jerks toward the spot where the ring will close. I have ruled that it stays with the knight through the warning and goes once to the ring's middle when the ring closes. This changes a rule the manager wrote on Dec 3; say no and his rule stays." What it names as his alone: "Two things only you can give, whenever you like: the names for the credits and the words of the ending." Of his point on the turn: "the let-go rule and the Greatsword's rule above, both yours to refuse". THE ONE RULING OF THE MANAGER CHANGED is the second of the two new lines, the camera: his to refuse, and written as addendum 048, which is not on `main` (Addenda applied). The faults the lead names to him in these five statuses stand word for word at the head of Decision 302.
 
 ## Running jobs
+
+Dec 22, 2026, status 556. Y2324 8287531d30364ccc969045f76c6f8b05/observer.out 34542 B 18f6dbeb8a3253daf5759c4ea0f5b0239fa126f0c54bfe8825c6db72badf2ff0 MEASURED stepped PC, after Reroll before and after reopening: Iron Bulwark, Longbow, Spiked Flail in order, charges [0,1,1,0]. Chose Iron Bulwark once, joined Greatsword at rank 1. Y2328 4b519f5c63984e0eb17ce84a34795b37/Y2328-live.out 29292 B bec27b2b0c040a6cd7bfd48c65398e0cc8a96f0c99b7d4a0b0c5b718bedf9c12, first ride, one Resume only, ticks 68 and 95 at pauses; STOP, no H1. Y2327 stopped before BOOT S, Y2329 new machine. Y8537, Y8557, Y8562 stopped before Vitest D3, D1-2 receipts held separately, only unstarted tail rows eligible on fresh hosts.
 
 Dec 22, 2026, status 556. MEASURED Y2300 573 distinct focused passes in 37 files after 13 overlaps, focus2306/focus.pass.json 3dc0ed837d7178280eaef4f883bdf5e95454588e37646acbd6795cdee1588b5e. type2311.cjs verified plan and compiler. Y2316 and Y2323 matched 1131 files / 190682275 bytes, 139376 B manifest b5f5315eb8af34b70970ce63779a2966087710704f22e9d40f4e8f605e8f2902. pair2324.json 5582d812f3d58dddbee5573e93f351a21a90f0331554b36bb9ade46cc64dc95f. PC Reopen2324 and tablet Live2328 authorized on their respective builds only. Rebind a fresh PC Live observer to Y2326 only after checking D and L.
 MEASURED Y2300-D pilot 8753: 344 ordinary passes in 41 files, 42 suites. Receipt da73fd2b7ac5bb98bd152e7b9a9afc647eb26bebbde56598913e05566f4fe2e9. Never add this to the focused count. trial2312/jobs.json ba2092b8f8e8c37d02bc5cbe7be719c2ea8a4d972bcb63cc81d6be9a1f3b2bc7 covers 4416 files in 258 assignments and 370 slices.
