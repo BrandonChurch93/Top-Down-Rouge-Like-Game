@@ -40,8 +40,28 @@
       "state": "not shown",
       "from": "game-plan/STORES.md l.934"
     },
+    "menu.settings.mouse_control_mode.label": {
+      "showcase": "Mouse control",
+      "names": [
+        "a mouse"
+      ],
+      "app": null,
+      "state": "with its device",
+      "device": "a pointer",
+      "from": "game-plan/GAME-PLAN-settings.md l.49"
+    },
     "menu.settings.mouse_steer_hold_required.label": {
       "showcase": "Hold click to steer",
+      "names": [
+        "a mouse"
+      ],
+      "app": null,
+      "state": "with its device",
+      "device": "a pointer",
+      "from": "game-plan/GAME-PLAN-settings.md l.49"
+    },
+    "menu.settings.needs_steer": {
+      "showcase": "Needs Mouse control set to Steer",
       "names": [
         "a mouse"
       ],
