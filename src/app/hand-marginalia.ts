@@ -33,8 +33,11 @@ const under = (page: Composed, p: Point) => page.controls.filter(t => !t.unseen
 // Presentation only. Claim once with a real waiting tap, not with a
 // detail, pointer number or old slide. A new down has a new witness.
 type Earned = { matches(page: Composed, input: Input, frame: Draw['frame']): boolean;
-  reroll?: true;
+  tool?: true;
   slid(rest: Input['rest'], tap: Tap, page: Composed): boolean };
+export function pressedTool(id: string) {
+  return (['reroll', 'hold', 'banish', 'skip'] as const).find(tool => id === 'run.card.tool_' + tool);
+}
 const earned = new WeakMap<Core, Earned>();
 export function earnedPress(draw: Draw, input: Input): object | null {
   const proof = earned.get(draw.core);
@@ -153,7 +156,7 @@ export function marginalia(core: Core, read: () => Live) {
       // The first move can precede the first draw after begin. Witness
       // the actual waiting tap before stays can retire it for good.
       const proof = earned.get(core);
-      if (proof?.reroll) {
+      if (proof?.tool) {
         const live = read();
         if (!live.page || !live.input.rest || !proof.matches(live.page, live.input, live.frame)) earned.delete(core);
       }
@@ -217,8 +220,8 @@ export function marginalia(core: Core, read: () => Live) {
       && !next.input.rest && JSON.stringify(next.page?.controls) === geometry, target: null };
   }
   // Ordinary H2 can have no lesson frame. Observe only the live enabled
-  // Reroll under the primary finger. A slide can continue, never start, a read.
-  function observeReroll(now: Live, point: Point, id: number) {
+  // tool under the primary finger. A slide can continue, never start, a read.
+  function observeTool(now: Live, point: Point, id: number) {
     const { page, frame, input } = now, ui = core.ui(), hand = core.state()?.run.overlay;
     if (!page || now.stale || now.blocked || now.pick || now.keysThere || now.mouseAt || keys.size
         || needsRelease || input.mixed || input.rest || input.taps.other(Number.NaN)
@@ -226,7 +229,8 @@ export function marginalia(core: Core, read: () => Live) {
         || hand?.kind !== 'hand' || hand.handNo !== 2 || hand.op !== 1 || ui.handDetail || ui.handFocus
         || ui.handOpen != null || ui.handMode !== 'pick' || ui.handMoment?.name !== 'rest') return;
     const hits = under(page, point), row = hits[0];
-    if (hits.length !== 1 || !row?.enabled || row.id !== 'run.card.tool_reroll' || row.name !== 'tool reroll') return;
+    const tool = row && pressedTool(row.id);
+    if (hits.length !== 1 || !row?.enabled || !tool || row.name !== 'tool ' + tool) return;
     const file = loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'ipad', 125);
     if (!file || (frame && !frame.current(file, page))) return;
     const owns = owner(now), at = { ...point }, cards = hand.cards.slice(), taps = input.taps;
@@ -236,7 +240,7 @@ export function marginalia(core: Core, read: () => Live) {
     const before = targets(page);
     let held: Input['rest'] = null, landed: Tap | null = null, token: Input['touch'] = null;
     let slipped = false;
-    earned.set(core, { reroll: true, slid: () => false, matches(previous, c, receipt) {
+    earned.set(core, { tool: true, slid: () => false, matches(previous, c, receipt) {
       const live = read(), { rest, touch } = c;
       if (!owns(live) || live.stale || live.blocked || live.pick || live.mouseAt || live.keysThere || keys.size
           || accepted !== id || pointers.size !== 1 || !pointers.has(id) || live.page !== previous
@@ -372,7 +376,7 @@ export function marginalia(core: Core, read: () => Live) {
       interrupt();
       if (primary) {
         accepted = id;
-        if (fromFinger && core.store.textSizePct() === 125) observeReroll(now, point, id);
+        if (fromFinger && core.store.textSizePct() === 125) observeTool(now, point, id);
         else observeEarned(now, point, id);
       }
       const row = rowsAt[0];

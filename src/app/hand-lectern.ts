@@ -93,17 +93,62 @@ function clearReading(page: Composed, word: Text, shade: Rect, size: number, mid
       && i.rect.height > shade.height && inside(shade, i.rect));
 }
 
-export function lectern(original: File, d: Draw, make: Make, caption?: File, reroll = false): File {
-  const fallback = caption ?? original;
-  try { return place(original, d, make, caption, reroll) ?? fallback; } catch { return fallback; }
+// The same side as hand-detail's besideRow, but protect the whole face,
+// including the lower rim. Keep half a button clear of the entire rail.
+// Only the detached read moves; rewrap its own type if the bay is narrower.
+function dock(file: File, stock: Composed, id: string, safe: Rect, k: number) {
+  const panels = file.elements.filter(e => lit(e) && e.part === 'tooltip');
+  const panel = panels[0], kids = panel?.children, key = 'run.card.help_' + id;
+  if (panels.length !== 1 || !panel?.box || panel.pin || panel.control || panel.role !== 'read'
+      || panel.name !== 'detail tool ' + id || !kids?.[0]?.box || kids[0].text_key !== key
+      || (kids.length !== 1 && (kids.length !== 2 || kids[1]!.text_key !== 'menu.remap.' + id))) return false;
+  const live = stock.controls.filter(c => !c.unseen);
+  const row = live.filter(c => c.id.startsWith('run.card.tool_'));
+  const faces = live.filter(c => c.id.startsWith('card:'));
+  const on = row.find(c => c.id === 'run.card.tool_' + id);
+  if (!on?.enabled || on.name !== 'tool ' + id || row.length !== inputs.tools.order.length
+      || faces.length !== 3) return false;
+  const hull = (c: typeof row[number]) => [c.hit, c.drawn, ...c.over.map(i => i.rect)];
+  const rail = row.flatMap(hull), clear = rule.rows_clear_pt * k, half = on.drawn.width / 2;
+  const left = inputs.tools.order.indexOf(id) < row.length / 2;
+  const a = left ? Math.max(safe.x + clear, Math.min(...faces.map(c => c.drawn.x)))
+    : Math.max(...rail.map(right)) + half;
+  const b = left ? Math.min(...rail.map(r => r.x)) - half
+    : Math.min(right(safe) - clear, Math.max(...faces.map(c => right(c.drawn))));
+  const pad = x(kids[0]), width = Math.min(w(panel), (b - a) / k);
+  if (!(pad > 0 && width > 2 * pad)) return false;
+  let height = pad;
+  for (const child of kids) {
+    if (!child.box || !lit(child) || child.control || child.pin || child.clip || !child.text_key
+        || saidBy(child) !== words(child.text_key)) return false;
+    child.box = [pad, height, width - 2 * pad, 0];
+    const need = needOf(child, file);
+    if (!need || need.lines > (child === kids[0] ? 3 : 1) || !(need.height > 0)) return false;
+    child.lines = need.lines;
+    child.box[3] = need.height;
+    height += need.height + pad / 2;
+  }
+  height += pad / 2;
+  const first = Math.max(...faces.flatMap(hull).map(bottom)) + clear;
+  const last = bottom(safe) - clear - height * k;
+  if (last < first) return false;
+  const top = Math.max(first, Math.min(last, on.drawn.y + (on.drawn.height - height * k) / 2));
+  panel.box = [left ? b / k - width : a / k, top / k, width, height];
+  return true;
 }
 
-function place(original: File, d: Draw, make: Make, caption: File | undefined, reroll: boolean) {
+export function lectern(original: File, d: Draw, make: Make, caption?: File, pressing = false): File {
+  const fallback = caption ?? original;
+  try { return place(original, d, make, caption, pressing) ?? fallback; } catch { return fallback; }
+}
+
+function place(original: File, d: Draw, make: Make, caption: File | undefined, pressing: boolean) {
   const { core, room, state, facts, view, flashing } = d, source = room.file;
   const hand = state?.run.overlay, m = facts.handMoment;
   const detail = facts.handDetail;
-  if (reroll && (!caption || core.store.textSizePct() !== 125)) return null;
-  if (detail && (!reroll || !('tool' in detail) || detail.tool !== 'tool reroll')) return null;
+  const tool = detail && 'tool' in detail ? inputs.tools.order.find(id => detail.tool === 'tool ' + id) : undefined;
+  if (pressing && (!caption || core.store.textSizePct() !== 125)) return null;
+  if (detail && (!pressing || !tool)) return null;
   if (!state || hand?.kind !== 'hand' || hand.handNo !== FIRST + 1 || hand.op !== FIRST
       || hand.level !== state.xp.level || state.xp.handsShown !== hand.handNo || state.xp.handQueue.length
       || hand.cards.length !== 3 || hand.cards.some(c => c.held) || hand.banishAsk !== null
@@ -121,7 +166,8 @@ function place(original: File, d: Draw, make: Make, caption: File | undefined, r
   const due = firstHandLesson(state, facts), input = d.command();
   if (caption) {
     if (due !== null || facts.handFocus || facts.lesson.device !== 'touch' || input.mixed
-        || (!reroll && (input.rest || input.taps.other(Number.NaN)))
+        || (!pressing && (input.rest || input.taps.other(Number.NaN)))
+        || (tool && input.rest?.id !== 'run.card.tool_' + tool)
         || !input.fingerLast || input.lastDevice !== 'pointer' || !facts.lessonsSeen.includes(FIRST_CARD)
         || !facts.lessonsSeen.includes(CARD_TOOLS) || caption === original || 'lessonLane' in caption
         || [...each(caption.elements)].some(e => e.text_key === readAll || e.name === 'hint shade'
@@ -269,7 +315,9 @@ function place(original: File, d: Draw, make: Make, caption: File | undefined, r
 
   // Measure the actual composed words, not file coordinates alone. This
   // picture is not submitted. The caller prepares its own pristine copy.
-  const stock = make(stockFile), page = make(laid);
+  const stock = make(stockFile);
+  if (tool && !dock(laid, stock, tool, lay.safe, k)) return null;
+  const page = make(laid);
   const box = (e: E) => blockRect(lay, rect(e));
   const sentence = words(caption ? readAll : CARD_TOOLS);
   const [head] = label(page, saidBy(title)!), [word] = label(page, sentence);
@@ -305,11 +353,23 @@ function place(original: File, d: Draw, make: Make, caption: File | undefined, r
   }
   if (pieces.length !== rows.length || pieces.some((v, i) => v.alpha !== 1 || !same(v.rect, box(rows[i]!)))) return null;
   if (!page.items.some(i => i.kind !== 'text' && i.piece?.part === xp.part && i.alpha > 0 && same(i.rect, box(xp)))) return null;
-  if (reroll) {
+  if (pressing) {
     // Reserve and prove the exact idle spacing. Omit only the final,
     // noninteractive hint subtree before the caller keys the live page.
-    const help = words('run.card.help_reroll');
-    if (label(page, help).length !== (detail ? 1 : 0) || laid.elements.pop() !== hint) return null;
+    if (inputs.tools.order.some(id => label(page, words('run.card.help_' + id)).length !== (tool === id ? 1 : 0))
+        || laid.elements.pop() !== hint) return null;
+    if (tool) {
+      const panel = laid.elements.find(e => lit(e) && e.part === 'tooltip')!;
+      const plate = box(panel);
+      if (!inside(plate, lay.safe) || page.controls.some(c => !c.unseen
+          && [c.hit, c.drawn, ...c.over.map(i => i.rect)].some(r => near(r, plate, clear * k)))) return null;
+      for (const child of panel.children!) {
+        const [t] = label(page, saidBy(child));
+        if (!t || t.fade || t.ends || (t.fit ?? 1) !== 1 || !inside(t.rect, plate)
+            || t.sizePx !== sizeAt(child, source) * k || (t.clip && !inside(t.rect, t.clip))
+            || plain((t.told ?? [t.text]).join(' ')) !== plain(t.text)) return null;
+      }
+    }
   }
   return laid;
 }

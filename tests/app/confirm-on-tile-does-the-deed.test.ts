@@ -26,8 +26,8 @@
 //
 // WHICH CONTROL IS THE TILE OF WHICH THING is asked of the binders' own names. No number of the game is typed.
 //
-// NOT HELD HERE: where the focus stands after the prompt closes (tests/app/buy-prompt-returns-focus.test.ts
-// holds it on BUY, through the same road, by tests/app/forge-page.ts); the Armoury (its entries have no deed);
+// NOT HELD HERE: where the focus stands after the prompt closes (tests/app/confirm-on-tile-returns-focus.test.ts
+// holds Back and CANCEL on the row or tile); the Armoury (its entries have no deed);
 // the Stable and the Loadout (rows of their own: O3239, O3235); a pointer or a finger; the built page.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';

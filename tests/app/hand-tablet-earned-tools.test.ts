@@ -957,7 +957,8 @@ it('iPad 150 touch: an earned H2 hit refresh alone cannot credit Tools on close'
 
 // O2673: measure both returned pages, not the selector's plan. Same touch
 // path as tablet150, but neither spend nor redraw before either measurement.
-async function y1324Tablet(pct: 100 | 125 | 150, probe?: 'again' | 'reroll' | 100 | 125) {
+type TabletRead = { read: 'reroll' | 'hold' | 'banish' | 'skip' };
+async function y1324Tablet(pct: 100 | 125 | 150, probe?: 'again' | 'reroll' | 100 | 125 | TabletRead) {
   const device = 'touch', keys = false;
   await widths();
   await loadLayout('title', 'first_ride', family, pct);
@@ -1475,17 +1476,22 @@ async function y1324Tablet(pct: 100 | 125 | 150, probe?: 'again' | 'reroll' | 10
     expect([seen(), picks(), state.charges]).toEqual([pair, [0, 0], charges]);
     return;
   }
-  if (probe === 'reroll') {
+  if (probe === 'reroll' || typeof probe === 'object') {
     // A tool caption does not replace a card face. Follow the same three
     // offers and their own overhanging tags on every submitted picture.
-    const id = 'run.card.tool_reroll', delay = settingNumber('level_up_long_press_s');
+    const action = probe === 'reroll' ? probe : probe.read;
+    const id = 'run.card.tool_' + action, delay = settingNumber('level_up_long_press_s');
+    const offers = captureHandFaces(state), xp = structuredClone(state.xp), gear = structuredClone(state.build);
+    const say = (l: Line) => words(l.key, l.vars);
     const cards = structuredClone(hand()!.cards), before = structuredClone(core.replay()!.inputs);
     expect(cards).toHaveLength(3);
     expect(cards.map(c => c.item)).toEqual(['censer', 'iron_bulwark', 'longbow']);
     expect(cards.every(c => c.item && c.isNew && !c.held && c.item !== state.meta.start.loan)).toBe(true);
-    expect(toolTold(state, hand()!).reroll).toBe('ready');
+    expect(toolTold(state, hand()!)[action]).toBe('ready');
+    expect(offers.map(o => o.card)).toEqual(cards);
     const start = present();
-    const ids = ['card:0', 'card:1', 'card:2', id, 'run.card.tool_hold', 'run.card.tool_banish', 'run.card.tool_skip'];
+    const tools = ['reroll', 'hold', 'banish', 'skip'] as const;
+    const ids = ['card:0', 'card:1', 'card:2', ...tools.map(k => 'run.card.tool_' + k)];
     const controlsOf = (s: Shot) => ids.map(key => {
       const matches = s.page.controls.filter(c => c.id === key && !c.unseen);
       expect(matches, key).toHaveLength(1);
@@ -1540,6 +1546,9 @@ async function y1324Tablet(pct: 100 | 125 | 150, probe?: 'again' | 'reroll' | 10
       const { items, controls } = s.page, help = phase === 'help';
       expect(shown).toBe(s);
       expect(controlsOf(s), phase).toEqual(fixed);
+      expect([state.xp, state.build, hand()!.cost, hand()!.banishAsk], phase).toEqual([xp, gear, need, null]);
+      expect(controls.filter(c => !c.unseen && /^(card:|run\.card\.tool_)/.test(c.id))).toHaveLength(7);
+      for (const key of ids) centre(s.page, key);
       const tool = hit(s.page, at)!;
       expect(tool.id).toBe(id);
       expect(core.ui().handDetail ?? null, phase).toEqual(help ? { tool: tool.name } : null);
@@ -1560,17 +1569,25 @@ async function y1324Tablet(pct: 100 | 125 | 150, probe?: 'again' | 'reroll' | 10
         expect.soft(labels.length, phase + ' ' + key).toBe(expected ? 1 : 0);
         if (expected) expect.soft(labels.every(visible), phase + ' readable ' + key).toBe(true);
       }
-      caption('run.card.help_reroll', help);
+      expect(tool.name).toBe('tool ' + action);
+      for (const k of tools) {
+        caption('run.card.help_' + k, help && k === action);
+        caption('run.card.tool_dim_' + k, false);
+      }
+      caption('run.card.tool_dim_used', false);
       caption('run.card.hint_read_all', phase === 'idle' || phase === 'lift');
       caption('run.card.title', true);
       expect.soft(ink.filter(t => clean(t.text) === level || said(t) === level).filter(visible).map(t => t.rect),
         phase + ' readable level').toEqual(idle.levels);
       expect.soft(standing(s.page), phase + ' centered heading, XP, level, seal and HUD').toEqual(idle);
-      const counts = items.filter(t => t.kind !== 'text' && t.alpha > 0 && t.piece?.part === 'badge.count'
+      const countPart = action === 'skip' ? 'badge.count.wide' : 'badge.count';
+      const counts = items.filter(t => t.kind !== 'text' && t.alpha > 0 && t.piece?.part === countPart
         && overlaps(t.rect, tool.drawn));
       expect(counts).toHaveLength(1);
+      const count = action === 'skip' ? clean(words('run.card.tool_skip_xp',
+        { xp: Math.max(SKIP_FLOOR_XP, Math.floor(need * settingNumber('skip_xp_share'))) })) : String(charges[action]);
       expect.soft(ink.filter(t => inside(t.rect, counts[0]!.rect) && visible(t)).map(said),
-        phase + ' Reroll charge').toEqual([String(charges.reroll)]);
+        phase + ' ' + action + ' charge or XP').toEqual([count]);
 
       const labels = ink.filter(t => clean(t.text) === fresh || said(t) === fresh);
       for (const [i, card] of cards.entries()) {
@@ -1583,8 +1600,47 @@ async function y1324Tablet(pct: 100 | 125 | 150, probe?: 'again' | 'reroll' | 10
           b.kind !== 'text' && b.alpha > 0 && (b.piece?.part === 'ribbon.card' || b.piece?.part === 'pill.dark.plain')
           && items.indexOf(b) < items.indexOf(t) && inside(t.rect, b.rect)));
         expect.soft(badge.length, where + ' New badge').toBe(1);
+        if (probe !== 'reroll') {
+          const o = offers[i]!, required = [nameOf(card.item!), words(o.kindKey), say(o.element!),
+            ...o.body.map(say), say(o.partner!), ...o.badges.filter(k => k !== 'run.card.badge_new').map(k => words(k)),
+            ...(o.mount ? [say(o.mount.gains)] : [])].map(clean).sort();
+          const copy = ink.filter(t => clean(t.text) && clean(t.text) !== fresh
+            && (inside(t.rect, row.drawn) || row.over.includes(t)));
+          expect.soft(copy.map(said).sort(), where + ' face copy').toEqual(required);
+          expect.soft(copy.filter(t => !visible(t) || (t.told?.length ?? 1) > t.lines).map(said),
+            where + ' obscured face lines').toEqual([]);
+        }
       }
       expect.soft(labels.length, phase + ' New across the page').toBe(cards.length);
+      if (probe !== 'reroll') {
+        // The panel can straddle a frame without clipping a single word.
+        // Check its paint even when the help text itself is wrong or missing.
+        const tips = items.filter(i => i.kind === 'rect' && i.alpha > 0 && i.piece?.part === 'tooltip');
+        expect.soft(tips, phase + ' help panels').toHaveLength(help ? 1 : 0);
+        const frames = items.filter(i => i.kind === 'rect' && i.alpha > 0
+          && (i.piece?.part === 'card.frame.default' || i.piece?.part === 'card.frame.gold'));
+        expect.soft(frames, phase + ' painted card frames').toHaveLength(3);
+        for (const c of fixed.slice(0, 3)) expect.soft(frames.map(i => i.rect), c.key).toContainEqual(c.drawn);
+        const helpText = clean(words('run.card.help_' + action)), title = clean(words('menu.remap.' + action));
+        for (const t of ink.filter(i => clean(i.text) === helpText || said(i) === helpText)) {
+          expect.soft(frames.filter(f => overlaps(t.rect, f.rect)), action + ' help text across frame').toHaveLength(0);
+          expect.soft(tips.some(b => items.indexOf(b) < items.indexOf(t) && inside(t.rect, b.rect)),
+            action + ' help on its own backing').toBe(true);
+        }
+        for (const b of tips) {
+          expect.soft(b.alpha === 1 && inside(b.rect, lay.safe) && (!b.clip || inside(b.rect, b.clip)),
+            action + ' complete help backing').toBe(true);
+          expect.soft(frames.filter(f => overlaps(b.rect, f.rect)).map(f => f.rect),
+            action + ' backing across frame').toEqual([]);
+          expect.soft(fixed.filter(c => overlaps(b.rect, c.drawn) || overlaps(b.rect, c.hit)).map(c => c.key),
+            action + ' backing across targets').toEqual([]);
+          const lines = ink.filter(t => items.indexOf(t) > items.indexOf(b) && inside(t.rect, b.rect) && clean(t.text));
+          const copy = lines.map(said).sort();
+          expect.soft(copy, action + ' popup copy').toEqual(copy.includes(title) ? [helpText, title].sort() : [helpText]);
+          expect.soft(lines.every(t => visible(t) && (t.told?.length ?? 1) <= t.lines && (t.fit ?? 1) === 1),
+            action + ' full popup ink').toBe(true);
+        }
+      }
     }
 
     check(start, 'idle');
@@ -1597,6 +1653,7 @@ async function y1324Tablet(pct: 100 | 125 | 150, probe?: 'again' | 'reroll' | 10
     });
     expect(lift).toBeNull();
     check(present(), 'lift');
+    if (probe !== 'reroll') return;
 
     // Fresh fingers on the same unspent offer. A move can beat the
     // first post-begin draw or follow a submitted, still-waiting press.
@@ -1696,6 +1753,14 @@ it('iPad 150 to 100: still owes Tools, never a hint', () => y1324Tablet(150, 100
 it('iPad 150 to 125: still owes Tools, never a hint', () => y1324Tablet(150, 125));
 it('iPad 125 touch: earned H2 keeps one New per face through Reroll help and lift without spending',
   () => y1324Tablet(125, 'reroll'));
+it('iPad 125 touch: earned H2 stationary Hold help clears all faces and lifts without spending',
+  () => y1324Tablet(125, { read: 'hold' }));
+it('iPad 125 touch: earned H2 stationary Banish help clears all faces and lifts without spending',
+  () => y1324Tablet(125, { read: 'banish' }));
+it('iPad 125 touch: earned H2 stationary Skip help clears all faces and lifts without spending',
+  () => y1324Tablet(125, { read: 'skip' }));
+it('iPad 125 touch: earned H2 stationary Reroll help backing clears all three painted card frames',
+  () => y1324Tablet(125, { read: 'reroll' }));
 
 // Independent 150 replay. In particular, do not reuse an arrival token as
 // evidence of the next contact. Check the submitted page and the next pick.

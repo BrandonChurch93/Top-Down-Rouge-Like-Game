@@ -136,7 +136,7 @@ export class Focus {
    * The last press on a control, and the screen it stood on. `stood`: no press on it, the control the focus
    * stood on when a key or a button that is no control's opened a screen (`opens`).
    */
-  private pressed: { screen: string; id: string; stood?: boolean } | null = null;
+  private pressed: { screen: string; id: string; stood?: boolean; buy?: string } | null = null;
   /** While the view of a land that did not load stands: the press that led to it. */
   private back: { screen: string; id: string } | null = null;
   /**
@@ -151,7 +151,7 @@ export class Focus {
    * `fresh`: the last press has had no picture since, so the screen that stands next is the one it led to.
    * `stood`: the screen of the last picture.
    */
-  private opened: readonly { screen: string; id: string; into: string }[] = [];
+  private opened: readonly { screen: string; id: string; into: string; buy?: string }[] = [];
   /**
    * The controls pressed on a screen of deeds (`DEED_SCREENS`), by any device, each once and the last one last:
    * the tile or row picked, then the button of the deed. Kept while that screen stands, and while it lies under
@@ -467,9 +467,13 @@ export class Focus {
    * A press on a control of the screen showing, by any device: the last one is kept, for the way back from the
    * view of a land that did not load. A press on that view is not the press that led to it.
    */
-  press(screen: ScreenNow, id: string): void {
+  press(screen: ScreenNow, id: string, buyFrom?: string): void {
     if (screen.id === LAND_REFUSED) return;
-    this.pressed = { screen: screen.id, id };
+    // A row or tile can open Buy without a press on BUY. Only the prompt's purchase, not Back
+    // or CANCEL, gives the focus to that button if still live (else `thing` keeps the row or tile).
+    const opened = this.opened[this.opened.length - 1];
+    if (id === PROMPT_BUY && opened?.into === screen.id && opened.buy !== undefined) opened.id = opened.buy;
+    this.pressed = buyFrom === undefined ? { screen: screen.id, id } : { screen: screen.id, id: buyFrom, buy: id };
     this.fresh = true;
     if (id !== BACK) this.tile = null;
     this.tabTo = null;
@@ -571,7 +575,7 @@ export class Focus {
       this.opened = opened.slice(0, at);
     } else if ((fresh || BY_STEP.includes(screen.id)) && pressed !== null && pressed.screen === from && (pressed.id !== BACK || pressed.stood === true)
       && (RETURNS_TO_ROW.includes(from) || RETURNS_TO_OPENER.includes(screen.id))) {
-      this.opened = [...opened, { screen: pressed.screen, id: pressed.id, into: screen.id }];
+      this.opened = [...opened, { ...pressed, into: screen.id }];
     } else if (screen.id === PAUSE && HAND.includes(from) && this.screen === from && this.id !== null) {
       // THE FOCUS ON AN OPEN HAND STANDS THROUGH THE PAUSE OF A TURN OF THE WINDOW (game-plan/rulings/LR515.md
       // (h), l.21: "the game's own Pause shows in the new layout and the player resumes ... nothing lost on an
@@ -1038,16 +1042,13 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       // could be bought or worn by the keys alone. Confirm on the tile of the thing picked is the press on the
       // screen's button of the deed (`tileIn`, `deed`) where that button takes one; where it takes none (a
       // thing owned, locked, or past the wallet) Confirm is the press of the tile, as before, which opens
-      // nothing and changes nothing. The focus is told of both presses, the tile and then
-      // the button, as of a tap on each (`Focus.press`), so what is held of the focus after a prompt closes and
-      // after a deed stands as it stood.
+      // nothing and changes nothing. Keep both presses for the deed, but the row or tile is the
+      // opener for Back and CANCEL (l.316; tests/app/confirm-on-tile-returns-focus.test.ts).
       // PICK (the ruling says nothing of a tile in focus that is NOT the thing picked: the first landing, a
-      // thing picked by a pointer while the focus stood elsewhere): Confirm picks it, as before. PICK: after
-      // the Buy prompt closes the focus stands on BUY, as after a press on BUY today; l.316 also names "the grid
-      // tile that opened it", not built. To undo: this block out.
+      // thing picked by a pointer while the focus stood elsewhere): Confirm picks it, as before.
       const tile = tileIn(core, screen, id);
       if (tile !== null && tile.deed !== null && tile.of === tile.picked && has(tile.deed)) {
-        focus.press(screen, tile.deed);
+        focus.press(screen, tile.deed, tile.deed === STORE_BUY || tile.deed === FORGE_BUY ? id : undefined);
         return core.act(tile.deed);
       }
       return core.act(id);

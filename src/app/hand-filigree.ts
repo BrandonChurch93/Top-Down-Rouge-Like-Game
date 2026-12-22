@@ -8,7 +8,7 @@ import { compose, type ComposeOptions } from '../ui/compose';
 import { HAND_STANDARD } from '../ui/flow';
 import { loadedLayout, type LayoutFile } from '../ui/layouts';
 import { readingRims } from './hand-cistern';
-import { earnedPress, idleFinger } from './hand-marginalia';
+import { earnedPress, idleFinger, pressedTool } from './hand-marginalia';
 import { armMerlon } from './hand-merlon';
 import { lectern } from './hand-lectern';
 import { tablet } from './hand-terrace';
@@ -79,27 +79,28 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
       && facts.lessonsSeen?.includes(FIRST_CARD) && facts.lessonsSeen.includes(CARD_TOOLS)
       && !platesOf(ordinary.elements).length && state.charges.reroll === settingNumber('starting_rerolls')
         + (state.meta.start.purchases.extraReroll ? settingNumber('extra_reroll_charges') : 0)) {
-      // Only the observed Reroll rest can outlive its cancelled tap.
+      // Only an observed tool rest can outlive its cancelled tap.
       // Card reads still require a waiting tap throughout.
       const { rest, taps } = input, detail = facts.handDetail;
       const tap = rest && taps.waiting(rest.pointer);
-      const reroll = pct === 125 && rest?.id === 'run.card.tool_reroll' && openingPair.has(state);
-      const slipped = reroll && tap === null && !!earnedPress(draw, input);
+      const tool = pct === 125 && rest && openingPair.has(state) ? pressedTool(rest.id) : undefined;
+      const witnessed = !!tool && !!earnedPress(draw, input);
+      const slipped = witnessed && tap === null;
       const active = slipped || (rest ? rest.enabled && tap?.id === rest.id
         && tap.screen === HAND_STANDARD.id + '/' + HAND_STANDARD.moment
-        && (reroll || (h.cards.some((_, i) => rest.id === 'card:' + i)
+        && (witnessed || tool === 'reroll' || (h.cards.some((_, i) => rest.id === 'card:' + i)
           && (!detail || ('card' in detail && rest.id === 'card:' + detail.card))))
         : !detail && !taps.other(Number.NaN));
       if (active) {
         const caption = bindHandCaption(ordinary, {
           core, state, facts, room, layout: core.layout(), moment, view, flashing, options,
-          earned: reroll ? 'reroll' : true,
+          earned: tool ?? true,
         });
         // Keep the successful ordinary caption as the fallback, including
         // during a press. The caller still keys and prepares only once.
         if (caption === ordinary || h.level !== h.handNo + 1 || h.cost !== xpNeed(h.level - 1)
             || !openingPair.has(state)) return { fitted, ordinary: caption };
-        const pressing = pct === 125 && (!rest || reroll) && !!earnedPress(draw, input);
+        const pressing = witnessed || (pct === 125 && !rest && !!earnedPress(draw, input));
         return { fitted, ordinary: pressing || (!rest && !detail && idleFinger(draw, input))
           ? lectern(ordinary, draw, host => compose(host, core.layout(), options), caption, pressing) : caption };
       }

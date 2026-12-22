@@ -36,8 +36,10 @@ import { describe, expect, it } from 'vitest';
 import { CANCEL, CONFIRM, screens as PROMPT_SCREENS } from '../../src/ui/binders/buy_confirm';
 import { STORE, UPGRADES } from '../../src/ui/binders/main_menu';
 import { screens as REFUND_SCREENS } from '../../src/ui/binders/refund_confirm';
-import { BUY as STORE_BUY, ITEMS, screens as STORE_SCREENS, tileControl } from '../../src/ui/binders/store';
+import { BUY as STORE_BUY, ITEMS, pickedOf, screens as STORE_SCREENS, tileControl } from '../../src/ui/binders/store';
+import type { StoreView } from '../../src/ui/binders/store';
 import { BUY, KINDS, REFUND, rowControl, screens as UPGRADES_SCREENS } from '../../src/ui/binders/upgrades';
+import type { ForgeView } from '../../src/ui/binders/upgrades';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { forgePage } from './forge-page';
 import { CELLS } from './pause-page';
@@ -72,11 +74,16 @@ describe('Closing the Buy or the Refund prompt gives the focus back to the butto
     for (const way of WAYS) {
       it(`${at}: the Upgrades, BUY, the prompt closed by ${way}: the focus is on BUY`, () => {
         const p = forge(window, device, at);
+        // press(BUY) on a picked row confirms the row, not the button.
+        p.to(BUY);
+        expect(p.picture()).toBe(BUY);
+        const selected = (p.core.view() as ForgeView).selected;
         const from = stands(p);
-        p.press(BUY);
+        p.confirm();
         expect(p.screen(), `${at}: the prompt stands`).toBe(PROMPT);
         close(p, way);
         expect(stands(p), `${at}: the Upgrades stand as they stood`).toBe(from);
+        expect((p.core.view() as ForgeView).selected).toBe(selected);
         expect(p.picture(), `${at}: the focus after ${way}`).toBe(BUY);
       }, TEST_MS);
 
@@ -131,10 +138,24 @@ describe('Closing the Buy or the Refund prompt gives the focus back to the butto
           const p = open(name);
           p.press(thing);
           const from = stands(p);
-          p.press(STORE_BUY);
+          expect(p.picture()).toBe(thing);
+          p.confirm();
+          expect(p.screen(), `${name}: the tile opened the prompt`).toBe(PROMPT);
+          close(p, way);
+          expect(stands(p)).toBe(from);
+          expect(p.picture()).toBe(thing);
+          // A walk through the grid can pick a locked thing and lose BUY. Pick the same thing
+          // as a tap does with focus on the rail, then walk backwards to BUY without crossing stock.
+          p.to(tab);
+          expect(p.core.act(thing)).toBe('screen');
+          for (let i = p.live().length; i > 0 && p.picture() !== STORE_BUY; i -= 1) p.step('up');
+          expect(p.picture()).toBe(STORE_BUY);
+          expect(tileControl(pickedOf(p.core.view() as StoreView)!.id)).toBe(thing);
+          p.confirm();
           expect(p.screen(), `${name}: the prompt stands`).toBe(PROMPT);
           close(p, way);
           expect(stands(p), `${name}: the Store stands as it stood`).toBe(from);
+          expect(tileControl(pickedOf(p.core.view() as StoreView)!.id)).toBe(thing);
           expect(p.picture(), `${name}: the focus after ${way}`).toBe(STORE_BUY);
         }
       }

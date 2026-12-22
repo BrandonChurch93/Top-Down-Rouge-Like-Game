@@ -19,7 +19,7 @@ interface Draw {
   core: Core; state: ReturnType<Core['state']>; facts: RunUiFacts;
   room: Roomed; layout: WindowLayout; moment: RunUiFacts['handMoment'];
   view: unknown; flashing: string; options: ComposeOptions;
-  earned?: true | 'reroll';
+  earned?: true | 'reroll' | 'hold' | 'banish' | 'skip';
 }
 
 const tag = 'run.card.badge_new', label = 'run.card.rank_new';
@@ -70,7 +70,7 @@ export function bindHandCaption(original: LayoutFile, draw: Draw): LayoutFile {
         state.run.gateTick < h.inputFrom || state.run.end || state.run.pause || state.run.frozen ||
         !facts.lesson || facts.handMode !== 'pick' || facts.controllerLost || facts.handFocus ||
         (facts.handDetail && ('card' in facts.handDetail ? draw.earned !== true :
-          draw.earned !== 'reroll' || facts.handDetail.tool !== 'tool reroll')) ||
+          typeof draw.earned !== 'string' || facts.handDetail.tool !== 'tool ' + draw.earned)) ||
         moment?.name !== 'rest' || moment !== facts.handMoment || state !== core.state() ||
         facts !== core.ui() || layout !== core.layout() || view !== core.view() || flashing !== core.flashing() ||
         core.fixed() || core.halted() || core.holding() || core.asking() || core.review !== null ||
