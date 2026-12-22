@@ -4,6 +4,8 @@ The Builder's memory. Read it at the start of every task and after every compact
 
 ## Status
 
+- Dec 21, 2026, status 539. Astra, Phase 2. On PC at 125 percent the detail now names the highlighted weapon. A different quick choice equips the correct weapon but is hard to recognise on the first frame. Two independent builds of the next client agree, including the lazy teaching layouts. Private only, no promotion. Play review 1 open, work continues.
+
 - Dec 21, 2026, status 538. Phase 2 on Astra. In a private 125 percent PC run, holding 2 left Knight’s Lance highlighted. Releasing it chose Blight Curse. Both tips stayed through selection and neither repeated at Level 3. The detail still needs a clearer link to its card. Play review 1 open, work continues.
 
 - Dec 21, 2026, status 537. Phase 2 on Astra. Portrait 150 descriptions now follow the three cards. Two holds opened help without selecting or spending. One fresh tap equipped the Lance. Private work, not in main or the play copy. Play review 1 open; work continues.
@@ -1825,6 +1827,11 @@ Dec 21, 2026, status 536. LOOKED AT and shared. 807-810 earlier in this wake. 81
 - Dusk Knight - Screenshot 813 - Banish With All Four Tools - 393x852.jpg
 - Dusk Knight - Screenshot 814 - Landscape Lance and Halo at 125 Percent - 852x393.jpg
 
+Dec 21, 2026, status 539. LOOKED AT and shared. W1521, assisted PC software browser, 125 percent text. The first detail names Knight’s Lance and explains the healing from Halo. First frame of the choice: both tips still present, no clear winning card yet. Next level: Greatsword and Blight Curse equipped, Thunder Bell with Static Charge offered, no repeated instructions. Provisional art. Not the host or a device performance test.
+- Dusk Knight - Screenshot 822 - Knight’s Lance and Halo at 125 Percent - 960x540.jpg
+- Dusk Knight - Screenshot 823 - First Frame After Releasing 2 - 960x540.jpg
+- Dusk Knight - Screenshot 824 - Blight Curse Equipped at Level 3 - 960x540.jpg
+
 Dec 21, 2026, status 538. LOOKED AT and shared. W1503, assisted PC software browser, 125 percent text. Halo healing sits in a row spanning all three offers. Its detail does not itself name the Lance. The next offer shows Thunder Bell and the equipped Greatsword and Blight Curse. Provisional art. Not the hosted copy or device timing.
 - Dusk Knight - Screenshot 818 - Level 2 - Passive Focus on Knight’s Lance - 960x540.jpg
 - Dusk Knight - Screenshot 819 - Level 2 - Holding 2 - 960x540.jpg
@@ -1836,9 +1843,11 @@ Dec 21, 2026, status 537. LOOKED AT and shared. Upright 150 percent W1463, assis
 - Dusk Knight - Screenshot 816 - Holding the Lance for Halo - 393x852.jpg
 - Dusk Knight - Screenshot 817 - Banish Without Spending a Charge - 393x852.jpg
 
-Next screenshot number: 822.
+Next screenshot number: 825.
 
 ## Clock
+
+Dec 21, 2026, status 539. MEASURED 6:52 PM MT, prior status 6:12 PM. Phase 2 build 319.23 h. Game and film quality clocks each 0 used, 18 h left. Score and lowest unit UNKNOWN; no comparison sets. No showcase render or ElevenLabs use.
 
 Dec 21, 2026, status 538. MEASURED 6:06 PM MT, prior status 5:40 PM. Phase 2 build 318.50 h. Game and film quality clocks each 0 used, 18 h left. Score and lowest unit UNKNOWN; no comparison sets. No showcase render or ElevenLabs use.
 
@@ -2374,6 +2383,8 @@ ADDED WITH UPDATE 36, Dec 6, 2026, by the mapper as the lead's scribe: the two v
 none
 
 ## Decisions made by the Builder
+
+- Dec 21, 2026, status 539. Load the seven touch lesson companions with their four existing layouts, not on page entry. Publish each pair together, retry after a failed part. Keep the first frame of the PC release, add only real samples from steps 1-10, 11-21 and 22-23. Require the 125 percent detail owner to match the focused card exactly once, not a different quick key. Preserve all other readings, tool negatives and the original red control. No new references, overrides or Planner picks.
 
 - Dec 21, 2026, status 538. Require current keyboard input and no pointer contact before showing keyboard detail. Keep passive reading separate from choice. Sideways 125: preserve the empty second teaching layout and reject stale content before showing ordinary help. Never credit a lesson for ordinary help. Test with and without the change; preserve all earlier counterexamples. No new reference, override, approval or Planner pick.
 
@@ -3561,6 +3572,8 @@ MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
 none
 
 ## Open items
+
+Dec 21, 2026, status 539. O2673: 15 marked expected failures in the old window checks remain visible; not 15 fixes. Grade the actual early, middle and late PC pick, no inference from frame zero or the following equipment. Check cold loading, broader tests and the gallery change before any promotion. O1569 Loadout still shows a lance for Greatsword. Save persistence and unassisted device pacing open. Use remote notes tip rather than local 531. Lead root space remains tight: no build, cleanup, lazy fetch, GC or notes mirror advance here.
 
 Dec 21, 2026, status 538. O2673 open: PC detail ownership, tablet H2 lift and landscape ordinary hint after both lessons. W1504 tablet #14 stops after holding and releasing Reroll at 150; #19 passes independently. Check new action-based evidence without editing the client to meet a stale flag. Recheck joined client, actual pixels and device behaviour before promotion. O1569, persistence and unassisted play still open. No assembled launch edit reviewed. Root low on storage: no builds, GC, cleanup or notes mirror advance here. Use remote notes not local 531.
 
@@ -5684,6 +5697,9 @@ After the landing of T55 (Dec 7, 2026, 12:50 AM MT; this paragraph stands before
 
 ## Running jobs
 
+Dec 21, 2026, status 539. MEASURED PC 125 keyboard detail control W1515 29/31 versus W1516 31/31. W1517 tablet lift 19/19. W1524 raw assignments rechecked: 168 files, 227 suites, 1546/1547 ordinary and 15 marked O2673 (4/9/2). Only hand-gallery-stage #1 failed: it did not expect the focused name. Result seal f668a69e6c9ffb06cca781fc8152ca79ea38de9038724a24b432f907944cc356. Separate BOOT 12/13, #8 failed. Counts overlap across versions.
+W1550 Board 25c1454d08025aaef42b45b2be28b3d8b437a4cc879c96e3c6ec6d4c5c33fa8e. Y1552 and Y1553 independent D match 1131 files 190612679 B, lines 085219e35dd8a275898383eb00bb3aae916612d6f1c2012427b51f581aa28eb2 compact bef01d922dc7fa523d3c30c2b11483777ead68a2efe2a0c80e7d411c34e72405. Stock layout mapping 4/4; seven companions in four ordinary chunks outside initial loads. Sparse, no release claim. W1550 raw Q5 17/17, Q6 58/58, Q7 28/28 independently checked. BOOT Y1551 resource stop, controls Y1556 sampling gap, both unknown; fresh Y1564 and Y1563. W1562 root 6916f22ac80d702b198b17fbe50799f5af6ae865 differs from W1550 only in the gallery test. Do not combine old and new as one pass.
+
 Dec 21, 2026, status 538. MEASURED W1486 raw results matched the full assigned inventory: 168 files, 227 suites, 1512 ordinary passes and 15 marked expected failures (not fixes). Result stamp 29b359f741b24b012c687327a86dfaa743d97689b15001cebbcff7aac540f940. W1501 outside-pointer check failed #29 at 100 H1 and #30 at 125 H2. Guarded W1502 31/31. W1503 uses that client. W1504 tablet 18/19, a different test set.
 Sideways W1484 57/57 versus W1485 51/57. W1510 37/45: #32-34 native lessons, #41-44 duplicate targets, #45 38 absent reading hints at second return. Earlier client without the 150 hold fix. New W1518 preserves W1484 client and all 57 tests plus the W1510 inspection as #58, dry reconstruction and seals checked. Board1518 SHA256 dadf135bda1b8897de0f348052cc66a5d81940846ffb1df2dffd1052bc4a969d. W1519 awaits W1509 evidence. Y1514 layout writer arithmetic reviewed statically, never executed. No combined release claim.
 
@@ -6544,6 +6560,8 @@ S76b stopped before compile. Preserve the 943 MB partial, both unfinished altern
 
 ## Running agents
 
+Dec 21, 2026, status 539. MEASURED 6:52 PM MT, eight Astra helpers at that check. Y1552 PC observer, Y1555 tablet, Y1557 original gallery and lessons, Y1558 layouts, Y1560 detail, Y1562 revised gallery, Y1563 controls, Y1564 startup. Fewer than ten: the independent page replica and other slices had finished; integration needs these results. Y1560 since finished. Y1260 notes only by explicit order.
+
 Dec 21, 2026, status 538. MEASURED 6:07 PM MT: five active Astra helpers. Y1509 landscape candidate preflight drain, Y1515 and Y1516 PC ownership comparison, Y1517 tablet lift, Y1518 combined landscape control. Fewer than ten: broader checks finished; combined builds depend on these independent checks. Y1503-04 PC page pair done. Y1510 control and Y1511-14 static inputs received. Y1260 notes only on request.
 
 Dec 21, 2026, status 536. MEASURED 4:49 PM MT, one Astra helper active. Y1441 tracing the failing portrait case before any join. Phone captures and initial tablet geometry done. Y1260 notes only on request. Others need the measured inputs or an independent test slot.
@@ -6973,6 +6991,8 @@ none
 none
 
 ## Push log
+
+- Dec 21, 2026, status 539. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e, trial/level-up-1364 8e64cb647153e6fdf41e0c400e6c657462e151fb, trial/level-up-875 5793922d7e29d2467a681faa866e73b7a79606b4, prior notes 68069ef330f6761775a0fc121d421cf92b629885. No public build refresh. STATED about 36 percent; Jan 13, 2027 tentative.
 
 - Dec 21, 2026, status 538. MEASURED main 40919ba5005996b1f85b0218f126c685e028b74e, trial/level-up-1364 8e64cb647153e6fdf41e0c400e6c657462e151fb, prior notes 843395929daf38d2fa83f056aef4ceebc82b43d0. Private checks only; no host change. STATED about 36 percent, Jan 13, 2027 tentative.
 
@@ -7453,6 +7473,8 @@ none
 - The commit that holds update 37 (`kit/PROGRESS.md`: Decision 302, three places of the Status lines, a paragraph of Latest pictures, four lines of Addenda applied, Open items 189, a paragraph of For Brandon to decide, four lines at the head of Running jobs, this line and a line of the Session log; `work/lead/ledger-dec5-e.txt` carried on by 58 blocks to 393; `work/lead/statuses-dec6/`: the texts of the statuses 93 to 97; `work/readers/`: the floor reader 6's twenty-seventh table and the README's lines): one child of `main` `82bb60995024b81c7349015be89c2c66b506280a`, pushed by the scribe to `agent/lead-u37` for the lead to take; its own sha is in the lead's ledger and in the scribe's report, not here (a commit cannot name itself).
 
 ## Session log
+
+- Dec 21, 2026, status 539. W1521 mixed focus and release evidence from an assisted software ride, not a hardware speed result. The new W1550 observer pulse1565 changes only sampling, not game time, choices or hit rules. E granted to Y1552 only after matching D and L. No showcase work, no new assembled launch edit assessed.
 
 - Dec 21, 2026, status 538. W1503 PC page assisted in software. Blight Curse selected once on key release, no tool charge spent. Both teaching messages absent at next level. Not evidence of native hardware pacing. Four separate 1080p60 crowd originals delivered earlier: checked 759 total source frames, zero new hits, active reactions, stops or bosses. Capture-only protection. Game damage and stagger rules unchanged. These are not Phase 6 renders.
 
