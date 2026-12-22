@@ -9,9 +9,10 @@ import { SKIP_FLOOR_XP } from '../sim/cards/index';
 import { toolTold, type ToolTold } from '../sim/cards/told';
 import { iconWidth } from './beside';
 import { bindHud } from './bind';
+import { boundHandFrame } from './bound';
 import { firstHandLesson, handLessonPlates, handRoom } from './binders/first-hand-lesson';
 import { captureHandFaces } from './binders/g2/hand-face';
-import { handCards, handRestStrip, handParts, handWordsDrop } from './binders/hand-parts';
+import { handCards, handRestStrip, handWordsDrop } from './binders/hand-parts';
 import { generatedHudTarget } from './binders/g2/hand-hud';
 import type { HandToolInput } from './binders/g2/hand-quote';
 import { HAND_DEPTHS } from './hand-moment';
@@ -490,8 +491,9 @@ function posed(draw: CisternDraw, base: E[], title: E, pill: E, cards: E[], ceil
     pip.at_depth = HAND_DEPTHS.behindPip;
   }
   base.splice(base.indexOf(cards.at(-1)!) + 1, 0, mark(HAND_DEPTHS.behindPip));
-  const out = handParts(base, { ...parts, flight: null, slotLit: false },
-    draw.flashing !== views.hitFlashMostPerS.order[0], frame, capsOf);
+  const out = boundHandFrame(base, frame, {
+    steady: draw.flashing !== views.hitFlashMostPerS.order[0], separateFlight: true,
+  });
   if (frame.name === 'rest') return out;
   // H2: limit the amplitude, not the travel time. Bound the entire cubic
   // below the first badge even on frames where it is fading out.

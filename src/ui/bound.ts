@@ -9,7 +9,7 @@ import { ordinaryGuild } from './binders/g2/hand-guild';
 import { secondNave } from './binders/g2/hand-nave';
 import { ordinaryTympanum } from './binders/g2/hand-tympanum';
 import { handRestStrip } from './binders/hand-parts';
-import { screens as HAND_SCREENS } from './binders/level_up';
+import { projectHandFrame, screens as HAND_SCREENS, type HandProjection } from './binders/level_up';
 import type { State } from '../sim/contract/index';
 import { chestFile, pctOf } from './chest-extras';
 import type { InterruptedDim } from './compose';
@@ -17,7 +17,7 @@ import { formMoment, runScreen } from './flow';
 import type { RunUi } from './flow';
 import { KEPT_SCREEN, bindKept, keptMoment } from './kept-notice';
 import { loadedLayout } from './layouts';
-import type { LayoutFile } from './layouts';
+import type { LayoutElement, LayoutFile } from './layouts';
 import type { RunUiFacts } from './run-moments';
 import { secondTransept } from './lay-second-transept';
 
@@ -30,6 +30,15 @@ for (const [path, mod] of Object.entries(found)) {
     if (id in BINDERS) throw new Error(`Two binders name the screen "${id}" (the second is ${path}).`);
     BINDERS[id] = mod.bind;
   }
+}
+
+/**
+ * A fragment already laid by its owner, not a screen to bind again. No frame
+ * means identity here: only the owner knows whether this is a resting strip,
+ * a title with temporary pins, or a body with no strip at all.
+ */
+export function boundHandFrame(elements: LayoutElement[], frame: RunUiFacts['handMoment'], projection: HandProjection): LayoutElement[] {
+  return frame == null ? elements : projectHandFrame(elements, frame, projection);
 }
 
 /**

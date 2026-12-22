@@ -35,10 +35,20 @@ import { handNames } from './g2/hand-names';
 import { firstHandLesson, layFirstHandLesson, lowerHandForLesson, underLesson } from './first-hand-lesson';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS } from './teach_captions';
 import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
-import { HAND_DEPTHS, RANK_WORDS } from '../hand-moment';
+import { HAND_DEPTHS, RANK_WORDS, type HandMomentNow } from '../hand-moment';
 import { HAND_STANDARD } from '../flow';
 
 export const screens = ['level_up', 'banish_confirm'] as const;
+
+/** A HUD lane has no heading to measure. A laid hand can own a separate
+ * flight to a pinned target, in place of both the stock flight and ring. */
+export type HandProjection = 'hud' | { steady: boolean; separateFlight?: boolean };
+
+export function projectHandFrame(elements: LayoutElement[], frame: HandMomentNow, projection: HandProjection): LayoutElement[] {
+  if (projection === 'hud') return handParts(elements, frame.parts, false, frame);
+  const shares = projection.separateFlight ? { ...frame.parts, flight: null, slotLit: false } : frame.parts;
+  return handParts(elements, shares, projection.steady, frame, capsOf);
+}
 
 /** The elements of a card of the hand by what they are, whatever the sample item was called. */
 function cardParts(card: LayoutElement): Record<string, LayoutElement | undefined> & { body: LayoutElement[]; feet: LayoutElement[]; pictures: LayoutElement[]; badges: LayoutElement[]; pips: LayoutElement[] } {

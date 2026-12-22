@@ -4,6 +4,7 @@ import { settingNumber } from '../../../data/index';
 import { views } from '../../../data/views';
 import type { HandCard, State } from '../../../sim/contract/types';
 import { bindHud, bossStands, each, xpShare } from '../../bind';
+import { boundHandFrame } from '../../bound';
 import { HAND_STANDARD, runScreen } from '../../flow';
 import { topFileOf } from '../../hud-top';
 import { loadedLayout, type LayoutElement, type LayoutFile } from '../../layouts';
@@ -11,7 +12,7 @@ import type { RunUiFacts } from '../../run-moments';
 import { referenceLayout } from '../../status-row-bar';
 import { textScales } from '../../window-rule';
 import { bind as bindBoss } from '../boss_bar';
-import { handParts, handRestStrip } from '../hand-parts';
+import { handRestStrip } from '../hand-parts';
 
 const ROW = /^(weapon|relic) slot \d+(?: ready .+)?$/;
 const centre = (el: LayoutElement) => el.pin === 'top';
@@ -116,7 +117,7 @@ export function bindGeneratedHud(
   elements[dim]!.light = frame?.parts.field ?? settingNumber('level_up_field_light');
   lightXp(elements[start]!, frame?.parts.xpPulse ?? null, flashing);
   const bound = bossCentre(lane, file, state, ui);
-  const on = frame ? handParts(bound, frame.parts, false, frame) : handRestStrip(bound);
+  const on = frame ? boundHandFrame(bound, frame, 'hud') : handRestStrip(bound);
   elements.splice(start, end - start, ...on);
 }
 

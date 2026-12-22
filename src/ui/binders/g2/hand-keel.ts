@@ -9,7 +9,6 @@ import type { LayoutElement, LayoutFile } from '../../layouts';
 import type { RunUiFacts } from '../../run-moments';
 import { referenceLayout } from '../../status-row-bar';
 import type { Rect, WindowLayout } from '../../window-rule';
-import { handParts } from '../hand-parts';
 import { FIRST_CARD } from '../teach_captions';
 import { bindGeneratedCredit, type CreditStamp } from './hand-credit';
 import { bindGeneratedFace } from './hand-face';
@@ -157,7 +156,7 @@ export function measureHandKeel(elements: LayoutElement[], file: LayoutFile | nu
     const title = bindGeneratedTitle(onFile, originalFile, state, facts);
     if (!title.ok) return null;
     // No scheduled frame on this route. Title owns the resting strip.
-    const on = pair(handParts(title.elements, null, false, facts.handMoment), rows, faces);
+    const on = pair(title.elements, rows, faces);
     if (!on) return null;
     const health = on.filter(e => e.text_key === 'run.hud.health' && !e.hidden);
     if (health.length !== 1 || !same(health[0].vars, healthVars(state.rider)) || !on.includes(credit.refs[0])) return null;
