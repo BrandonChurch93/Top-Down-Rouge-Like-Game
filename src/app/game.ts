@@ -3286,7 +3286,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     galleryPad = null;
     clearPorch();
     handInput.interrupt();
-    margin.reset();
+    margin.letGo();
     keys.clear();
     thumbWire.letGo();
     stick.lifted();

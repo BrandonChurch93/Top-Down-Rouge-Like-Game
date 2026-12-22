@@ -110,6 +110,14 @@ export function marginalia(core: Core, read: () => Live) {
     if (beforeTouch) needsRelease = true;
     keyboard = mouse = beforeTouch = null;
   }
+  // I6: only the host's full let-go abandons contacts whose lifts may never
+  // arrive. A refit or pointerleave still tracks holds. This is not a mouse
+  // release and cannot satisfy needsRelease or grant a touch handoff.
+  function letGo() {
+    reset();
+    keys.clear();
+    pointers.clear();
+  }
   // The same hand can advance to its replacement. Never carry an attachment
   // across a new hand, layout, surface or loss.
   function owner(now: Live): Owner {
@@ -778,5 +786,5 @@ export function marginalia(core: Core, read: () => Live) {
       && now.frame === draw.frame && now.page === draw.page && !c.mixed && c.lastDevice === 'pointer'
       && c.fingerLast && !c.rest && c.touch === input.touch && c.taps === input.taps && !c.taps.other(Number.NaN);
   });
-  return { keyDown, keyUp, down, up, move, interrupt, reset, plan, livePlan, liveChoice, noOtherPointer };
+  return { keyDown, keyUp, down, up, move, interrupt, reset, letGo, plan, livePlan, liveChoice, noOtherPointer };
 }
