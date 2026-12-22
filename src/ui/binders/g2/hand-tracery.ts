@@ -29,6 +29,7 @@ import { firstHandLesson, handRoom, handRoomPct, underLesson } from '../first-ha
 import { handDetail, REASON, type HandDetail } from '../hand-detail';
 import { handCards, handHeading } from '../hand-parts';
 import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../teach_captions';
+import { settledPicture } from './hand-flight';
 import { generatedHudTarget } from './hand-hud';
 import { captureHandFaces } from './hand-face';
 
@@ -437,7 +438,10 @@ export function traceryChoice(file: File, d: Draw): File {
   if (slotLit !== core.options().reduceMotion || (slotLit && t !== null)) return file;
   if (flight) flight.last = step;
   else flights.set(before, { start, chosen, gate: state.run.gateTick, last: step });
-  if (!slotLit && t === null) return file;
+  if (!slotLit && t === null) {
+    const settled = settledPicture(m, state, file.elements, start.source, art, target);
+    return settled ? { ...file, elements: [...file.elements, settled] } : file;
+  }
   // fit proves blockRect(layout, safe) equals layout.safe. With the same
   // layout, the top-left slot and unpinned row use identical coordinates.
   const cue: E = slotLit ? { name: art.name + ' slot lit', pin: target.pin, box: target.about,

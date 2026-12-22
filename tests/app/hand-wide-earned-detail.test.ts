@@ -4860,6 +4860,30 @@ async function pc125QuickDeparture(calm: boolean, probe?: 'rapid' | 'relic') {
   expect(held.hud.filter(i => i.piece?.part === 'bar.xp.track')).toHaveLength(1);
   expect(held.hud.filter(i => i.piece?.part === 'slot.hud' && i.alpha > 0).map(i => i.rect)).toContainEqual(end);
   expect(held.pictures.some(i => i.art && inside(i.rect, end))).toBe(false);
+  // The two files supply boxes, never the sample item's identity.
+  const field = layoutFile('hud', 'hud_wave', family, size / 100);
+  expect(field).toMatchObject({ shape: family, text_scale: 1.25 });
+  const slot = slots[0]!, home = field.elements.filter(e => e.name === slot.name);
+  expect(home).toHaveLength(1);
+  for (const base of [slot, home[0]!]) {
+    expect(base).toMatchObject({ part: 'slot.hud', pin: 'top_left', box: relic ? [20, 207, 72, 72] : [98, 126, 72, 72] });
+    const inset = base.children!.filter(e => e.name === slot.name + ' art');
+    expect(inset.map(e => [e.fit, e.box])).toEqual([['contain', [6, 6, 60, 60]]]);
+  }
+  const native = pinnedRect(layout, { x: x + 6, y: y + 6, width: 60, height: 60 }, 'top_left');
+  const whole = (i: Item) => i.alpha === 1 && inside(i.rect, layout.safe) && (!i.clip || inside(i.rect, i.clip));
+  const inSlot = (pictures: typeof held.pictures) => pictures.filter(i => i.art && meets(i.rect, end));
+  function arrived(pictures: typeof held.pictures, at: string) {
+    const plates = pictures.filter(i => i.piece?.part === 'slot.hud' && meets(i.rect, end));
+    expect(plates.map(i => [i.rect, whole(i)]), at).toEqual([[end, true]]);
+    // Inspect every overlapping picture, not just matches for the chosen address.
+    const all = inSlot(pictures);
+    expect(all, at).toHaveLength(1);
+    const icon = all[0]!;
+    expect(pictures.indexOf(icon), at).toBeGreaterThan(pictures.indexOf(plates[0]!));
+    expect([icon.art, icon.rect, whole(icon)], at).toEqual([{ address, fit: 'contain', darken: 0 }, native, true]);
+    return icon;
+  }
   expect(lifts.lift(code, deal())).toBe(card.id);
   rail.clear();
   host.owner = false;
@@ -4878,6 +4902,7 @@ async function pc125QuickDeparture(calm: boolean, probe?: 'rapid' | 'relic') {
   const wait = settingNumber('level_up_choice_fly_from_s'), first = ticks(wait);
   const stop = ticks(wait + settingNumber('level_up_choice_fly_s'));
   expect(0 < first && first < stop && stop < steps && steps <= handLimit()).toBe(true);
+  expect([first, stop, steps]).toEqual([8, 23, 24]);
   const gold = detailStyles.focus_ring, frames: number[] = [], rings: number[] = [];
   const expected: number[] = [], actual: unknown[] = [], wanted: unknown[] = [];
   const round = (r: Rect) => [r.x, r.y, r.width, r.height].map(v => Math.round(v * 10000));
@@ -4901,17 +4926,24 @@ async function pc125QuickDeparture(calm: boolean, probe?: 'rapid' | 'relic') {
 
     // A child picture has a backing plate; a free picture does not. Count
     // both, including the coincident first flight and any extra wrong art.
-    const free = f.pictures.filter(i => i.art && i.fill?.alpha === 0);
+    // Only the final normal interval may carry an independent still. Validate
+    // it before separating that one object from flight and card inventories.
+    const settled = !calm && step === stop ? arrived(f.pictures, at) : null;
+    expect(f.pictures.filter(i => i.piece?.part.startsWith('pips') && meets(i.rect, end)), at).toEqual([]);
+    const free = f.pictures.filter(i => i !== settled && i.art && i.fill?.alpha === 0);
+    if (!settled) expect(inSlot(f.pictures), at).toEqual(t === null ? [] : inSlot(free));
     const stroke = f.pictures.filter(i => !i.piece && i.stroke?.color === parseInt(gold.gold.slice(1), 16)
       && i.strokeW === gold.gold_w && held.hud.some(k => inside(i.rect, k.rect)));
-    const whole = (i: Item) => i.alpha === 1 && inside(i.rect, layout.safe) && (!i.clip || inside(i.rect, i.clip));
     frames.push(...free.map(() => step));
     rings.push(...stroke.map(() => step));
     const cues = f.cues.map(k => k.name.endsWith(' in flight') ? 'flight' : 'lit');
-    const onCards = f.pictures.filter(i => i.art && i.alpha > 0 && !free.includes(i));
+    const onCards = f.pictures.filter(i => i !== settled && i.art && i.alpha > 0 && !free.includes(i));
+    const light = 1 - (calm ? Math.min(step / 9, 1) : Math.max(0, step - 12) / 12);
+    expect(m.parts.cards[chosen]!.light, at).toBe(light);
+    expect(onCards.filter(i => i.art?.address === address).map(i => i.alpha), at).toEqual(light > 0 ? [light] : []);
     expect(onCards.filter(i => i.art?.address === address).map(i => round(i.rect)), at)
       .toEqual(m.parts.cards[chosen]!.light > 0 ? [round(start)] : []);
-    const copies = m.parts.cards.map((p, i) => Number(p.light > 0) + Number(i === chosen && t !== null));
+    const copies = m.parts.cards.map((p, i) => Number(p.light > 0) + Number(i === chosen && (t !== null || (!calm && step === stop))));
     actual.push({ step, cues,
       copies: primary.map(a => f.pictures.filter(i => i.art?.address === a && i.alpha > 0).length),
       fly: free.map(i => [i.art!.address, whole(i), round(i.rect)]),
@@ -4931,6 +4963,19 @@ async function pc125QuickDeparture(calm: boolean, probe?: 'rapid' | 'relic') {
   const once = [[chosen], lessons, charges, relic ? [['greatsword', 1]] : [['greatsword', 1], [item, 1]],
     relic ? [[item, 1]] : [], prior];
   expect(spent()).toEqual(once);
+  // First committed field page, before even one more tick, including calm.
+  const screen = c.screen();
+  expect(screen).toMatchObject({ id: 'hud', moment: 'hud_wave' });
+  expect(c.state()).toBe(state);
+  expect(c.layout()).toEqual(layout);
+  expect(c.store.textSizePct()).toBe(size);
+  const boundField = bound(screen.id, field, state, c.ui(), !c.fixed(), undefined, c.view(), c.flashing());
+  const page = compose(boundField, c.layout(), { overScene: true, words, nameOf, deviceScale: c.window().deviceScale,
+    scroll: {}, shut: c.shut, cut: p => COMMITTED.parts[p] !== undefined,
+    well: (p, r) => wellOf(COMMITTED, p, r), iconWidth: (p, a) => iconWidth(COMMITTED, p, a) });
+  const pictures = page.items.filter((i): i is Exclude<Item, { kind: 'text' }> => i.kind !== 'text');
+  const equipped = arrived(pictures, 'PC125 ' + code + ' first field HUD');
+  expect(pictures.filter(i => i.art?.address === address)).toEqual([equipped]);
   c.step();
   expect(spent()).toEqual(once);
   expect(frames, 'one composed flight per scheduled choice step').toEqual(expected);

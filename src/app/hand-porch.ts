@@ -144,7 +144,7 @@ export function releasePorch(core: Owner, source: LayoutFile, shape: LayoutFile,
     moved.splice(body.length - 1, 1);
     moved.splice(rows[0]!, 0, band);
     const hud = carried.elements.slice(0, cut);
-    if (launch && launch.calm === core.options().reduceMotion && (m.parts.slotLit || m.parts.flight !== null)) {
+    if (launch && launch.calm === core.options().reduceMotion) {
       const extra = portalCue({ file: source, elements: hud, state, ui, layout, flashing, start: launch.start },
         launch.hud, moved, launch.calm);
       if (extra) moved.push(extra);

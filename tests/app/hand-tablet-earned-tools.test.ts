@@ -2093,11 +2093,14 @@ function tabletWeaponTap(calm: boolean, interrupt?: 'cancel' | 'cross') {
    const prior = seen(), s = refresh(), rendered: Composed[] = [];
    focus.sees(core.screen());
    let before = false, after = false;
-   const moment = core.screen().moment;
+   const { id: routeId, moment } = core.screen();
+   // The held wave file calls itself UI56; the live router calls it hud.
+   const sourceId = routeId === 'hud' && moment === 'hud_wave'
+    && s.source === loadedLayout(routeId, moment, family, pct) ? 'UI56' : routeId;
    const available = () => (after ? shown === s && rendered[0] === s.page : current === s)
     && core.screen().moment === moment && core.layout() === lay && forms.state(family, pct) === 'held'
     && !core.halted() && !core.holding() && !core.asking() && !core.fading() && !core.fixed()
-    && !core.banner() && !core.ui().controllerLost && core.screen().id === s.source.screen_id;
+    && !core.banner() && !core.ui().controllerLost && core.screen().id === routeId && sourceId === s.source.screen_id;
    const display = {
     visible() {
      const ok = available() && (!rendered.length || shown === s);
@@ -2148,6 +2151,7 @@ function tabletWeaponTap(calm: boolean, interrupt?: 'cancel' | 'cross') {
   const h = hand()!, chosen = 1, id = 'card:' + chosen, item = 'blight_curse';
   const cards = structuredClone(h.cards), charges = structuredClone(state.charges);
   const weapons = structuredClone(state.build.weapons), place = weapons.length;
+  const dealt = h.cards.slice(), relics = structuredClone(state.build.relics), spent = state.stats.cards;
   expect([h.op, state.xp.handQueue, core.ui().lesson?.device, core.ui().handMode, core.handSubmittedPair()])
     .toEqual([1, [], 'touch', 'pick', false]);
   expect(cards.map(c => c.item)).toEqual(['knight_lance', item, 'relic_trolls_heart']);
@@ -2155,6 +2159,8 @@ function tabletWeaponTap(calm: boolean, interrupt?: 'cancel' | 'cross') {
   expect(weapons.some(w => w.item === item)).toBe(false);
   function unchanged() {
     expect([seen(), picks(), state.charges, state.build.weapons]).toEqual([[], [], charges, weapons]);
+    expect(hand()).toBe(h);
+    expect([state.stats.cards, state.build.relics, h.cards]).toEqual([spent, relics, cards]);
     expect(core.ui().handDetail ?? null).toBeNull();
   }
   unchanged();
@@ -2178,6 +2184,23 @@ function tabletWeaponTap(calm: boolean, interrupt?: 'cancel' | 'cross') {
   const gear = structuredClone(slots(opening.page));
   expect(gear).toHaveLength(12);
   expect(gear).toContainEqual(to);
+  expect([place, slot.name, gear[place], slot.box]).toEqual([1, 'weapon slot 2', to, [58, 104, 44, 44]]);
+  // The empty plate is the motion target. Its committed picture is inset on all four sides.
+  const inset = pinnedRect(lay, { x: x + 4, y: y + 4, width: 36, height: 36 }, 'top_left');
+  const visible = (i: Item) => i.alpha === 1 && inside(i.rect, lay.safe) && (!i.clip || inside(i.rect, i.clip));
+  function native(page: Composed) {
+    const plate = page.items.findIndex(i => i.kind !== 'text' && i.piece?.part === 'slot.hud'
+      && visible(i) && JSON.stringify(i.rect) === JSON.stringify(to));
+    return portraits(page).filter(i => plate >= 0 && page.items.indexOf(i) > plate && visible(i)
+      && i.art?.fit === 'contain' && i.art.darken === 0 && inside(i.rect, to) && JSON.stringify(i.rect) === JSON.stringify(inset));
+  }
+  const gearInk = (page: Composed, extra?: Item) => gear.map(r => page.items.flatMap(i =>
+    i.kind !== 'text' && i !== extra && i.alpha > 0 && inside(i.rect, r) && (i.art || i.piece?.part === 'pips')
+      ? [[i.rect, i.art, i.piece?.state, i.alpha, visible(i)]] : []));
+  const originalInk = structuredClone(gearInk(opening.page));
+  expect(originalInk[place]).toEqual([]);
+  const cues = (s: Shot) => s.laid.elements.filter(k => / (in flight|slot lit)$/.test(k.name))
+    .map(k => k.name.endsWith(' in flight') ? 'flight' : 'lit');
   const gold = parsePaint(styles.focus_ring.gold)!.color;
   const rings = (page: Composed) => page.items.flatMap(i =>
     i.kind !== 'text' && !i.piece && !i.fill && i.stroke?.color === gold && i.stroke.alpha > 0
@@ -2213,6 +2236,7 @@ function tabletWeaponTap(calm: boolean, interrupt?: 'cancel' | 'cross') {
       expect(hand()).toBe(h);
       expect([h.op, h.cards, core.ui().handMoment?.name, core.handSubmittedPair()]).toEqual([1, cards, 'rest', true]);
       expect([s.host, inspect(s, lay.safe).visible, slots(s.page)]).toEqual(['tablet', pair, gear]);
+      expect(gearInk(s.page)).toEqual(originalInk);
       expect(s.laid.elements.filter(k => / (in flight|slot lit)$/.test(k.name))).toEqual([]);
       expect(rings(s.page)).toEqual([]);
       expect(portraits(s.page).map(i => i.rect)).toEqual([from]);
@@ -2257,6 +2281,8 @@ function tabletWeaponTap(calm: boolean, interrupt?: 'cancel' | 'cross') {
   const start = ticksOf(wait), end = ticksOf(wait + settingNumber('level_up_choice_fly_s'));
   const steps = ticksOf(settingNumber('level_up_choice_s'));
   expect(start > 0 && start + 1 < end && end < steps && steps < limit).toBe(true);
+  expect([start, end, steps]).toEqual([8, 23, 24]);
+  const arrivals: Rect[] = [];
   const faults: string[] = [];
   for (let step = 0; step < steps; step++) {
     expect(core.step()).toBe(true);
@@ -2265,23 +2291,41 @@ function tabletWeaponTap(calm: boolean, interrupt?: 'cancel' | 'cross') {
     const fly = !calm && step >= start && step < end;
     const t = fly ? (step - start) / (end - start) : null;
     expect([m.parts.flight, m.parts.slotLit]).toEqual([t, calm]);
-    const { page } = present();
+    expect(m.before!.every((card, i) => card === dealt[i])).toBe(true);
+    const shot = present(), { page } = shot;
+    expect([shot.host, shot.source === opening.source]).toEqual(['ordinary', true]);
     unchanged();
     const why = (calm ? 'reduced ' : 'normal ') + step + '/' + steps;
     const art = portraits(page), lights = rings(page);
-    const visible = (i: Item) => i.alpha === 1 && inside(i.rect, lay.safe) && (!i.clip || inside(i.rect, i.clip));
+    const arrive = !calm && step === end;
+    expect(cues(shot), why).toEqual(calm ? ['lit'] : fly ? ['flight'] : []);
+    const free = page.items.flatMap(i => i.kind !== 'text' && i.art && i.fill?.alpha === 0 && i.alpha > 0 ? [i] : []);
+    const restArt = native(page);
+    if (restArt.length !== Number(arrive)) faults.push(why + ' native arrivals=' + restArt.length);
+    if (arrive) arrivals.push(...restArt.map(i => structuredClone(i.rect)));
+    const extra = fly ? free[0] : arrive ? restArt[0] : undefined;
+    if (free.length > 1 || free.some(i => i !== extra)) faults.push(why + ' unexpected free art');
+    expect(gearInk(page, extra), why).toEqual(originalInk);
     if (JSON.stringify(slots(page)) !== JSON.stringify(gear)) faults.push(why + ' HUD moved');
     if (lights.length !== Number(calm) || lights.some(i => !visible(i) || JSON.stringify(i.rect) !== JSON.stringify(to)))
       faults.push(why + ' wrong slot light');
     // The original stays on the fading face. A matching row, even when
     // it is the only one left on the screen, is not a second picture.
     const face = Number(m.parts.cards[chosen]!.light > 0);
-    if (art.length !== face + Number(fly)) faults.push(why + ' Blight copies=' + art.length);
+    if (art.length !== face + Number(fly) + Number(arrive)) faults.push(why + ' Blight copies=' + art.length);
+    const light = 1 - (calm ? Math.min(step / 9, 1) : Math.max(0, step - 12) / 12);
+    expect(m.parts.cards[chosen]!.light, why).toBeCloseTo(light, 10);
+    const rowArt = art.filter(i => i !== extra);
+    // A hidden preceding card no longer takes a control number. Follow the named face.
+    if (rowArt.length !== face || rowArt.some(i => Math.abs(i.alpha - light) > 1e-5
+      || !page.controls.some(c => c.name === row.name && inside(i.rect, c.drawn)))) faults.push(why + ' wrong fading face');
     if (t !== null) {
       const s = t * t * (3 - 2 * t);
       const match = art.filter(i => visible(i) && (['x', 'y', 'width', 'height'] as const).every(k =>
         Math.abs(i.rect[k] - (from[k] * (1 - s) + to[k] * s)) < 1e-5));
       if (!match.length || (t > 0 && match.length !== 1)) faults.push(why + ' missing or duplicate flight');
+      if (free.length !== 1 || !match.includes(free[0]!) || free[0]!.art?.fit !== 'contain')
+        faults.push(why + ' flight not distinct from face');
     }
   }
   expect(core.step()).toBe(true);
@@ -2289,6 +2333,27 @@ function tabletWeaponTap(calm: boolean, interrupt?: 'cancel' | 'cross') {
   expect([picks(), seen(), state.charges]).toEqual([[chosen], pair, charges]);
   expect(state.build.weapons).toHaveLength(place + 1);
   expect(state.build.weapons[place]).toMatchObject({ item, rank: 1 });
+  // No intervening step or hand-made bind: this must be the very first live field picture.
+  expect(core.screen()).toMatchObject({ id: 'hud', moment: 'hud_wave' });
+  const field = present(), hud = field.page;
+  expect(field.source).toBe(loadedLayout('hud', 'hud_wave', family, pct));
+  expect([field.host, field.frame, core.ui().handMoment, state.run.overlay]).toEqual(['ordinary', null, null, null]);
+  expect(hud.controls.some(c => /^(card:|run\.card\.tool_)/.test(c.id))).toBe(false);
+  expect([slots(hud), cues(field), rings(hud)]).toEqual([gear, [], []]);
+  const boundArt = native(hud);
+  expect([portraits(hud).length, boundArt.length]).toEqual([1, 1]);
+  if (!calm && JSON.stringify(arrivals) !== JSON.stringify(boundArt.map(i => i.rect)))
+    faults.push('normal 23: arrival differs from first field art');
+  const ink = gearInk(hud);
+  expect(ink.filter((_, i) => i !== place)).toEqual(originalInk.filter((_, i) => i !== place));
+  const pips = hud.items.flatMap(i => i.kind !== 'text' && i.piece?.part === 'pips' && i.alpha > 0
+    && inside(i.rect, to) ? [i] : []);
+  expect(ink[place]).toHaveLength(6);
+  expect(pips.map(i => visible(i) && i.piece?.state)).toEqual(['diamond filled', ...Array(4).fill('diamond empty')]);
+  const worn = (row: typeof weapons) => row.map(w => [w.item, w.rank, w.form, w.since]);
+  expect(worn(state.build.weapons.slice(0, place))).toEqual(worn(weapons));
+  expect(worn(state.build.relics)).toEqual(worn(relics));
+  expect([picks(), seen(), state.charges, state.stats.cards]).toEqual([[chosen], pair, charges, spent + 1]);
   expect.soft(faults, calm ? 'reduced' : 'normal').toEqual([]);
 }
 it('iPad 125 touch: earned H1 Blight tap flies to its weapon slot or lights only that slot through close', async () => {

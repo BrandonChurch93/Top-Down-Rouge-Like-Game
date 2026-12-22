@@ -4,6 +4,7 @@ import type { CisternDraw } from '../../../app/hand-cistern';
 import { settingNumber } from '../../../data/index';
 import styles from '../../../data/ui/styles.json';
 import { views } from '../../../data/views';
+import { ticksOf } from '../../../sim/contract/ticks';
 import type { HandCard, HandOverlay, State } from '../../../sim/contract/types';
 import { each } from '../../bind';
 import { pctOf } from '../../chest-extras';
@@ -110,6 +111,47 @@ function cue(layout: WindowLayout, start: NonNullable<ReturnType<typeof departur
   };
 }
 
+// Only the interval after flight and before the rules take this pick.
+// Borrow the bound slot's inset, never its picture, pips or ownership.
+export function settledPicture(m: Moment, state: State, roots: LayoutElement[], source: LayoutFile,
+  art: Pick<LayoutElement, 'name' | 'picture'>, target: GeneratedHudTarget): LayoutElement | null {
+  if (m.name !== 'choice' || m.by !== 'pick' || m.chosen === null || m.parts.swap !== null
+      || m.parts.flight !== null || m.parts.slotLit || m.step === null || !Number.isInteger(m.step)
+      || m.steps !== ticksOf(settingNumber('level_up_choice_s')) || m.step >= m.steps
+      || m.step < ticksOf(settingNumber('level_up_choice_fly_from_s') + settingNumber('level_up_choice_fly_s'))) return null;
+  const card = m.before?.[m.chosen];
+  if (!card?.item || !art.picture || itemOf(art.picture) !== card.item || state.xp.handQueue.length
+      || !card.isNew || card.held || card.rank !== FIRST || (card.kind !== 'weapon' && card.kind !== 'relic')
+      || target.pin !== 'top_left' || !matching(target.about, target.to)) return null;
+  const all = [...each(roots)], name = 'weapon slot ' + FIRST;
+  if (all.some(e => / (settled|in flight|slot lit)$/.test(e.name))
+      || roots.some(e => e.picture && itemOf(e.picture) === card.item)) return null;
+  const row = card.kind === 'weapon' ? state.build.weapons : state.build.relics;
+  const to = card.kind + ' slot ' + (row.length + FIRST);
+  const vacant = all.filter(e => e.name === to || (e.part === SLOT_PART && matching(e.box, target.about)));
+  const slot = vacant[0];
+  if (vacant.length !== 1 || !roots.includes(slot) || slot.name !== to || !shown(slot)
+      || slot.part !== SLOT_PART || slot.pin !== target.pin || slot.children || slot.picture
+      || !matching(slot.box, target.about) || !matching(slot.box, source.elements.find(e => e.name === to)?.box)) return null;
+  const forms = all.filter(e => e.name === name), form = forms[0];
+  const native = source.elements.find(e => e.name === name);
+  const [x, y, w, h] = target.about;
+  if (forms.length !== 1 || !roots.includes(form) || !shown(form) || form.part !== SLOT_PART
+      || form.pin !== target.pin || !native || native.pin !== form.pin || !box(form.box) || !matching(native.box, form.box)
+      || form.box[2] !== w || form.box[3] !== h) return null;
+  const pictures = form.children?.filter(e => e.picture);
+  if (pictures?.length !== 1) return null;
+  const child = pictures[0];
+  if (!shown(child) || child.name !== name + ' art' || !child.picture || child.pin || child.fit !== 'contain'
+      || child.bleed || child.crop || child.well || child.part || child.children
+      || itemOf(child.picture) !== state.build.weapons[0]?.item || !box(child.box)
+      || !matching(child.box, native.children?.find(e => e.name === child.name)?.box)) return null;
+  const [dx, dy, width, height] = child.box;
+  if (dx < 0 || dy < 0 || dx + width > w || dy + height > h) return null;
+  return { name: art.name + ' settled', picture: art.picture, fit: 'contain', pin: target.pin,
+    box: [x + dx, y + dy, width, height] };
+}
+
 // 037:6,12,14. Only the sealed first PC Portal pick. The carried HUD
 // stays in place; its bound, still vacant slot is the destination.
 export function portalCue(v: FlightFrame, held: LayoutElement[], body: LayoutElement[], calm: boolean) {
@@ -121,7 +163,7 @@ export function portalCue(v: FlightFrame, held: LayoutElement[], body: LayoutEle
       m.step === null || m.steps === null || !Number.isInteger(m.step) || !Number.isInteger(m.steps) ||
       m.step < 0 || m.step >= m.steps || m.parts.slotLit !== calm) return null;
   const t = m.parts.flight;
-  if (calm ? t !== null : t === null || !Number.isFinite(t) || t < 0 || t >= 1) return null;
+  if (t !== null && (calm || !Number.isFinite(t) || t < 0 || t >= 1)) return null;
   const old = departure(v, hand, 'block');
   if (!old || !start.rows.every((row, i) => row.name === 'card ' + hand.cards[i].item)) return null;
   const { card } = old;
@@ -143,6 +185,7 @@ export function portalCue(v: FlightFrame, held: LayoutElement[], body: LayoutEle
   const inside = ({ x, y, width, height }: Rect) => x >= layout.safe.x && y >= layout.safe.y &&
     x + width <= layout.safe.x + layout.safe.width && y + height <= layout.safe.y + layout.safe.height;
   if (!inside(blockRect(layout, old.from)) || !inside(pinnedRect(layout, rect(target.about), target.pin))) return null;
+  if (!calm && t === null) return settledPicture(m, state, [...elements, ...body], file, old.el, target);
   return cue(layout, old, target, t, 'block');
 }
 
