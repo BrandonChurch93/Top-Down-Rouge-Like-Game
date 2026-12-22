@@ -730,19 +730,22 @@ function tabletSplit(hand: LayoutFile, lesson: LayoutFile, due: LessonNow, state
 // Keep the native plates and tools fixed. Only the large tablet has
 // an open pane; on two-plate hands balance the air around the lower one.
 function columnFirst(due: LessonNow, hand: LayoutFile, lesson: LayoutFile, state: State, ui: RunUiFacts,
-    shift?: { by: number; base: LayoutFile; mode: 'tabletMiddle' | 'computerMiddle' | 'tabletSplit' }) {
+    shift?: { by: number; base: LayoutFile; mode: 'tabletMiddle' | 'computerMiddle' | 'tabletSplit' }, tabletPresenter = false) {
   const computer = shift?.mode === 'computerMiddle', split = shift?.mode === 'tabletSplit';
   const family = computer ? 'computer' : 'ipad';
   const scale = textScales()[split ? 2 : shift ? 1 : 0]!;
   const deal = state.run.overlay, chain = ui.handChain;
   if (due.moment !== HAND_MOMENTS.first || due.keys.length !== 2 || due.keys[0] !== FIRST_CARD || due.keys[1] !== CARD_TOOLS
-      || deal?.kind !== 'hand' || deal.handNo !== FIRST || deal.op !== 1 || deal.banishAsk !== null
+      || deal?.kind !== 'hand' || deal.handNo !== FIRST || (!tabletPresenter && deal.op !== 1) || deal.banishAsk !== null
       || deal.cards.length !== 3 || deal.cards.some(c => c.held || !c.item) || state.xp.handQueue.length
       || state.run.pause !== null || state.run.end !== null || state.run.frozen || state.run.gateTick < deal.inputFrom
       || ui.handMode !== 'pick' || ui.controllerLost || ui.handMoment != null
       || (split ? ui.handOpen == null || !Number.isInteger(ui.handOpen) || !deal.cards[ui.handOpen] : ui.handOpen != null)
-      || ui.handLessonBefore || ui.handDetail != null || ui.handFocus != null || !ui.lesson
-      || ui.lesson.device !== (computer ? 'keys' : 'touch')
+      || ui.handLessonBefore || !ui.lesson
+      // Reading or switching to keys does not change the space a fitted
+      // first deal needs. Only the ordinary tablet presenter has this path:
+      // keep the stock lesson/seal and animated selector guards intact.
+      || (!tabletPresenter && (ui.handDetail != null || ui.handFocus != null || ui.lesson.device !== (computer ? 'keys' : 'touch')))
       || (computer && (state.xp.handsShown !== FIRST || state.xp.level !== deal.level
         || deal.cards.some(c => c.rank !== FIRST || c.item === state.meta.start.loan)))
       || (chain && (chain.from !== FIRST || chain.to !== FIRST))
@@ -1462,7 +1465,7 @@ function fitWideLarge(due: LessonNow, hand: LayoutFile, lesson: LayoutFile, base
 
 /** PICK H14: only after the shift fails, try the native second hand at rest without a moment.
  * Undo by returning the shift alone. The same trial serves the app, the rows and the plate. */
-function planOn(due: LessonNow, hand: LayoutFile | null, family: Family, textPct: number, state: State, ui: RunUi): HandLessonPlan & { rows?: LayoutElement[] } {
+function planOn(due: LessonNow, hand: LayoutFile | null, family: Family, textPct: number, state: State, ui: RunUi, tabletPresenter = false): HandLessonPlan & { rows?: LayoutElement[] } {
   const lesson = fileOf(LESSONS, due.moment, family, textPct);
   const base = fileOf(LESSONS, due.moment, family, firstPct());
   const shift = handLessonPlan(due, hand, lesson, base);
@@ -1484,7 +1487,7 @@ function planOn(due: LessonNow, hand: LayoutFile | null, family: Family, textPct
       && shift.plates.length === 1 && due.moment === HAND_MOMENTS.first)
     return portraitPair(due, hand, lesson, state, ui) ?? shift;
   if (family === 'ipad' && textPct === firstPct() && hand && lesson && shift.by === 0 && shift.plates.length === 1)
-    return columnFirst(due, hand, lesson, state, ui) ?? shift;
+    return columnFirst(due, hand, lesson, state, ui, undefined, tabletPresenter) ?? shift;
   if (shift.plates.length || family !== 'upright_phone' || textPct !== firstPct() || due.moment !== HAND_MOMENTS.second
       || due.keys.length !== 1 || due.keys[0] !== CARD_TOOLS
       || !hand || !lesson || hand.screen_id !== HAND_SCREEN || !hand.screen.endsWith(', ' + HAND_STANDARD.moment)
@@ -1554,11 +1557,11 @@ function lessonOfCardsDrawn(state: State, ui: RunUi): LessonNow | null {
  * file as carried, or the Banish prompt's, whose hand is `elements`. Returns how far the hand was moved (down:
  * more than nothing): nothing where no lesson is due, or where the plan moves nothing.
  */
-export function lowerHandForLesson(elements: LayoutElement[], file: LayoutFile, state: State, ui: RunUi): number {
+export function lowerHandForLesson(elements: LayoutElement[], file: LayoutFile, state: State, ui: RunUi, tabletPresenter = false): number {
   const due = lessonOfCardsDrawn(state, ui);
   if (due === null) return 0;
   // On a file of another screen (the Banish prompt's) the hand is the list handed in, as that file lays it.
-  const { by, rows } = planOn(due, file.screen_id === HAND_SCREEN ? file : { ...file, elements }, file.shape, pctOf(file.text_scale), state, ui);
+  const { by, rows } = planOn(due, file.screen_id === HAND_SCREEN ? file : { ...file, elements }, file.shape, pctOf(file.text_scale), state, ui, tabletPresenter);
   // Copy the pane too on split hands, so the second press uses its adjusted box.
   const split = file.shape === 'sideways_phone' || (file.shape === 'ipad' && file.text_scale === textScales()[2]);
   if (rows) for (const [i, card] of (split ? spanOf(elements)!.moved : handCards(elements)).entries()) {
@@ -1615,11 +1618,11 @@ function mountBands(elements: LayoutElement[], file: LayoutFile): void {
  * THE PLAN'S TWO HALVES GO TOGETHER: the plates of a plan that moves the hand stand clear only over a hand that
  * `lowerHandForLesson` has moved; a binder that calls this calls that first, on the same list.
  */
-export function layFirstHandLesson(elements: LayoutElement[], file: LayoutFile, state: State, ui: RunUi): LayoutElement[] {
+export function layFirstHandLesson(elements: LayoutElement[], file: LayoutFile, state: State, ui: RunUi, tabletPresenter = false): LayoutElement[] {
   if (file.screen_id !== HAND_SCREEN) return [];
   const due = firstHandLesson(state, ui);
   if (due === null) return [];
-  const pct = pctOf(file.text_scale), plan = planOn(due, file, file.shape, pct, state, ui);
+  const pct = pctOf(file.text_scale), plan = planOn(due, file, file.shape, pct, state, ui, tabletPresenter);
   if (plan.rows && (file.shape === 'ipad' || file.shape === 'computer')
       && ((pct === pctOf(textScales()[1]!) && plan.plates.length === 2)
         || (pct === pctOf(textScales()[2]!) && plan.plates.length === 1)))

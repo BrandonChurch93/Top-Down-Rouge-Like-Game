@@ -1081,7 +1081,7 @@ function layOneOpen(elements: LayoutElement[], cards: LayoutElement[], open: num
   });
   cards.splice(0, cards.length, ...rows);
 }
-function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashing, sibling }: BindContext & { state: NonNullable<BindContext['state']> }, tell: (state: State, card: HandCard) => CardTold = cardTold, seen?: CardFit[]): void {
+function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashing, sibling, tabletPresenter }: BindContext & { state: NonNullable<BindContext['state']> }, tell: (state: State, card: HandCard) => CardTold = cardTold, seen?: CardFit[]): void {
   bindHud(elements, state);
   const overlay = state.run.overlay;
   if (overlay === null || overlay.kind !== 'hand') return;
@@ -1094,7 +1094,8 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // THE HAND UNDER A LESSON STARTS LOWER (row O2673; KNOWN-ITEMS l.89; the floor reader's
   // src/ui/binders/first-hand-lesson.ts `handLessonPlan`): the cards are moved as one, their size kept, before
   // one is bound, on every frame of a hand whose lesson is due; the plate neither moves nor shrinks.
-  lowerHandForLesson(elements, file, state, ui);
+  const ordinaryTablet = tabletPresenter && (overlay.op === 1 || (overlay.op === 2 && toolTold(state, overlay).reroll === 'used'));
+  lowerHandForLesson(elements, file, state, ui, ordinaryTablet);
   const cards = [...each(elements)].filter(isCard);
   layOneOpen(elements, cards, (ui as RunUiFacts).handOpen);
   // The form of a card on this shape, from the cards of the file as it stands.
@@ -1180,7 +1181,7 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // has not lit takes no press, a card that rises stands elsewhere), so asked of it a plate came for a part of
   // an entrance on a hand that does not hold it at rest and that the app, which asks the carried file
   // (`handLessonLaid`), never marks. To undo: `file` in the place of `carried ?? file`.
-  const plates = laid === overlay.cards ? layFirstHandLesson(elements, carried ?? file, state, ui) : [];
+  const plates = laid === overlay.cards ? layFirstHandLesson(elements, carried ?? file, state, ui, ordinaryTablet) : [];
   if (bay?.box && plates.length === 1 && plates[0]?.box) {
     if (tabletLegends) {
       // Keep the due plate and its place in the draw list. The solved
@@ -1215,16 +1216,16 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   if (carried?.shape === 'computer' && carried.text_scale === textScales()[0])
     firstComputerCaption(elements, carried, state, facts, tools.reroll, laid);
   else if (carried?.shape === 'ipad' && carried.text_scale === textScales()[0])
-    firstTabletCaption(elements, carried, state, facts);
+    firstTabletCaption(elements, carried, state, facts, ordinaryTablet);
 }
 
 // Keep the ordinary tablet deal consistent through the stagger, a long
 // read and lift, and Back from Hold on an attached keyboard. The input
 // gate does not own the caption; the detail has already read its rank.
 function firstTabletCaption(elements: LayoutElement[], source: NonNullable<BindContext['carried']>,
-  state: State, ui: RunUiFacts): void {
+  state: State, ui: RunUiFacts, ordinaryTablet = false): void {
   const h = state.run.overlay, frame = ui.handMoment, chain = ui.handChain;
-  if (h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 1 || h.banishAsk !== null
+  if (h?.kind !== 'hand' || h.handNo !== 1 || (!ordinaryTablet && h.op !== 1) || h.banishAsk !== null
       || h.cards.length !== 3 || h.cards.some(c => c.held || !c.item)
       || state.xp.handsShown !== h.handNo || state.xp.level !== h.level || state.xp.handQueue.length
       || state.run.end || state.run.pause || state.run.frozen || ui.controllerLost

@@ -35,6 +35,8 @@ export interface BindContext {
    * none: `file` is then read as the carried one.
    */
   carried?: LayoutFile;
+  /** Ordinary presenter only; stock files and framed selectors plan their own lessons. */
+  tabletPresenter?: boolean;
 }
 /** A binder changes the elements it is given (a copy of the file's) in place and returns nothing. */
 export type Binder = (elements: LayoutElement[], ctx: BindContext) => void;

@@ -5,6 +5,7 @@
 import type { BinderModule } from './bind';
 import { underTrouble } from './binders/g2/banner-room';
 import { ordinaryFirstGear } from './binders/g2/hand-arcade-wide';
+import { ordinaryTabletRows } from './binders/g2/hand-cloister';
 import { ordinaryGuild } from './binders/g2/hand-guild';
 import { secondNave } from './binders/g2/hand-nave';
 import { ordinaryTympanum } from './binders/g2/hand-tympanum';
@@ -71,7 +72,15 @@ export function bound(screen: string, file: LayoutFile, state: State | null, ui:
       return { ...file, elements };
     }
   }
-  const ordinary = bindOne(screen, file, state, ui, live, sibling, view, flashing);
+  // Accept the held ordinary form or an identical carried copy. Never
+  // request a sibling here: that can put a different hand on hold.
+  const native = route === 'presenter' && live && state !== null && screen === HAND_STANDARD.id &&
+    file.shape === 'ipad' && file.text_scale === 1 && (ui as RunUiFacts).handMoment == null &&
+    state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 1 && !underTrouble(sibling)
+    ? loadedLayout(screen, HAND_STANDARD.moment, file.shape, 100) : null;
+  const tablet = native !== null && (file === native || JSON.stringify(file) === JSON.stringify(native));
+  const ordinary = bindOne(screen, file, state, ui, live, sibling, view, flashing, tablet);
+  if (tablet && state) return ordinaryTabletRows(ordinary, state, ui as RunUiFacts);
   if (live && state && file.shape === 'computer' && screen === file.screen_id && state.run.overlay?.kind === 'hand')
     // The live presenter must start with stock. A refused projection
     // must never inherit an ordinary first-card receipt.
@@ -105,13 +114,14 @@ function interrupted(prompt: LayoutFile, state: State, facts: RunUi, view?: unkn
   // LR370, 037:6. bindOne alone drops the first hand's wave slots. Reapply the
   // same ordinary layout on the held hand only; the prompt owns all input.
   if (route === 'presenter' && id === HAND_STANDARD.id && moment === HAND_STANDARD.moment && file.screen_id === id &&
-      file.shape === 'computer' && file.text_scale === 1 && state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 1)
+      (file.shape === 'computer' || (file.shape === 'ipad' && (ui as RunUiFacts).handMoment == null)) && file.text_scale === 1 &&
+      state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 1)
     return bound(id, file, state, ui, true, sibling, view, flashing, route, false);
   const whole = id === 'chest' ? chestFile(file, state, (from, scale) => loadedLayout(id, from, prompt.shape, pctOf(scale))) : file;
   return whole === null ? null : bindOne(id, whole, state, ui, true, sibling, view, flashing);
 }
 
-function bindOne(screen: string, file: LayoutFile, state: State | null, ui: RunUi, live: boolean, sibling: (moment: string) => LayoutFile | null, view?: unknown, flashing?: string): LayoutFile {
+function bindOne(screen: string, file: LayoutFile, state: State | null, ui: RunUi, live: boolean, sibling: (moment: string) => LayoutFile | null, view?: unknown, flashing?: string, tabletPresenter = false): LayoutFile {
   // The line of what a Restart kept stands in the Found banner's file and place, by its own binder
   // (src/ui/kept-notice.ts): a screen has one binder by its file, and this notice has no file of its own.
   const binder = screen === KEPT_SCREEN && state !== null && keptMoment(state, ui) !== null ? bindKept : BINDERS[screen];
@@ -123,6 +133,7 @@ function bindOne(screen: string, file: LayoutFile, state: State | null, ui: RunU
   };
   if (!live || binder === undefined) return hand ? handAtRest(file) : file;
   const copy: LayoutFile = { ...file, elements: structuredClone(file.elements) };
-  binder(copy.elements, { screen, state, ui, file: copy, carried: file, sibling, ...(view === undefined ? {} : { view }), ...(flashing === undefined ? {} : { flashing }) });
+  binder(copy.elements, { screen, state, ui, file: copy, carried: file, sibling, ...(tabletPresenter ? { tabletPresenter } : {}),
+    ...(view === undefined ? {} : { view }), ...(flashing === undefined ? {} : { flashing }) });
   return hand && state !== null && ((ui as RunUiFacts).handMoment ?? null) === null ? handAtRest(copy) : copy;
 }
