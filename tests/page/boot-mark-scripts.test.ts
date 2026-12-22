@@ -141,8 +141,8 @@ describe('the names of the layouts\' scripts', () => {
 });
 
 describe('the game\'s own build', () => {
-  /** In the machine's memory folder where it has one (a build is 100 MB of files and more), else the system's own. */
-  const BUILT = mkdtempSync(join(existsSync('/dev/shm') ? '/dev/shm' : tmpdir(), 'dusk-knight-scripts-'));
+  /** Use the system's temporary directory: shared memory may be too small for the build. */
+  const BUILT = mkdtempSync(join(tmpdir(), 'dusk-knight-scripts-'));
   let files: string[] = [];
   const code = new Map<string, string>();
   /** The scripts a script's own first lines ask for (`import ... from "./x.js"` and `import "./x.js"`), by file name. */
