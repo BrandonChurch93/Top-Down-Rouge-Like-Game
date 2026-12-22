@@ -2,7 +2,7 @@
 //   --a 37 --b 120     the two frames       --window <name>   one window (default: all four)
 // Each window: load, draw A, draw B and keep its PNG; load again in a new page, draw B alone; compare.
 // Then (machine check M4): every committed replay (replays/*.json) is played twice headless, each time on
-// rules loaded afresh, and the two plays must give equal hashes at every checkpoint and at the end.
+// rules loaded afresh, and the two plays must give equal hashes after every step, at every checkpoint and at the end.
 //   --replays-only    the replays alone, with no browser      --frames-only    the frames alone
 //   --part k/n        with --replays-only: the k-th of n parts of the committed replays and no other ride
 //   --jobs n          with --replays-only: n processes of this command at once, each a part, gathered into
@@ -95,6 +95,7 @@ async function replaysTwice(files = committedReplays(), of = null) {
       results.push({ file: name, equal: false, refused: isRefusal(error) ? error.name : null, error: error.message });
     } else {
       const same = comparePlay(second.play, first.play);
+      if (!same.stepCheck) throw new Error(`No paired step hashes for ${name}.`);
       const equal = same.equal && first.play.hash === second.play.hash && first.play.steps === second.play.steps;
       if (!equal) failed++;
       // `differ`, on a ride that failed alone: the words of what differs, so a run in parts says them as its part would.
@@ -111,7 +112,7 @@ async function replaysTwice(files = committedReplays(), of = null) {
  */
 function twiceLine(r) {
   if (r.error !== undefined) return `determinism: FAIL  ${r.file}: ${r.refused ? `REFUSED (${r.refused})` : 'not played'}: ${r.error}`;
-  return `determinism: ${r.equal ? 'PASS' : 'FAIL'}  ${r.file}: two plays of ${r.steps} steps ${r.equal ? `give ${r.matched} equal checkpoint hashes and the end hash ${r.hashFirst}` : `DIFFER: ${r.differ}`}`;
+  return `determinism: ${r.equal ? 'PASS' : 'FAIL'}  ${r.file}: two plays of ${r.steps} steps ${r.equal ? `match at every step and give ${r.matched} equal checkpoint hashes and the end hash ${r.hashFirst}` : `DIFFER: ${r.differ}`}`;
 }
 
 /**

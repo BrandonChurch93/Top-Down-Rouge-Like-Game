@@ -355,6 +355,42 @@ describe('M12, one line a seam', () => {
   });
 });
 
+describe('M12.17, the saved flag and the rise from either source', () => {
+  // STORES.md l.184 and store-seams.tsv row 17: both owners supply tests, not a file or command.
+  const opens = 'The run save carries `extra_try_used` from day one, false when the Ride starts';
+  const provedBy = 'a test that calls the routine with each source and gets the same rise.';
+  const seams = [{ n: 17, line: 184, opens, provedBy }];
+  const ledger = [{ n: '17', opens, due: '', how: 'none', proof: 'none', owner: 'the rider and the saves', note: '' }];
+  const line = (...tests: ReturnType<typeof t>[]) => g.readM12({
+    file: 'game-plan/STORES.md', seams, ledger, tests, exists: () => false, commands: {}, lines: {}, phase: 2,
+  })[0];
+  const saves = 'tests/app/save/saves.test.ts';
+  const rider = 'tests/sim/rider/rise.test.ts';
+  const saved = 'M12.17: the run save carries extra_try_used from day one, false when the Ride starts (game-plan/STORES.md l.184)';
+  const rise = 'M12.17: the rise, one routine that takes its source (STORES.md l.184, l.621; exact-rules G2)';
+  const fresh = t(saves, [saved, 'M12.17: a Ride just started is saved with the flag there and false, and the page opened again reads it false']);
+  const later = t(saves, [saved, 'M12.17: the flag stays false through a ridden stretch, and a try once used is still used after the page ended and opened again']);
+  const equal = t(rider, [rise, 'the two sources give the same rise: the whole state is equal but for the charge and extraTryUsed, and the events but for their source']);
+  const charge = t(rider, [rise, 'the Revive\'s rise spends one charge and leaves extraTryUsed false']);
+
+  it('needs both proofs and keeps every named failure, even if the other proof is missing', () => {
+    expect(line()).toMatchObject({ id: 'M12.17', state: 'NOT BUILT' });
+    expect(line(fresh, equal)).toMatchObject({ state: 'PASS', reads: { tests: true } });
+    expect(line({ ...fresh, status: 'failed' }, equal).state).toBe('FAIL');
+    expect(line(fresh, { ...equal, status: 'failed' }).state).toBe('FAIL');
+    expect(line(fresh, equal, { ...charge, status: 'failed' }).state).toBe('FAIL');
+    expect(line({ ...charge, status: 'failed' }).state).toBe('FAIL');
+  });
+  it.each([
+    { what: 'the fresh save alone', tests: [fresh] },
+    { what: 'the equal rise alone', tests: [equal] },
+    { what: 'the fresh save and only a charge check', tests: [fresh, charge] },
+    { what: 'the equal rise and only a later save', tests: [equal, later] },
+  ])('is not built with $what', ({ tests }) => {
+    expect(line(...tests).state).toBe('NOT BUILT');
+  });
+});
+
 describe('M12.14, the icon read as a picture (the lead, Dec 3, 2026, 9:17 PM MT, (5))', () => {
   // A small PNG made here chunk by chunk: its colour kind, its colour space's chunk and a clear colour are the
   // test's to choose. Sizes are the test's own, no value of the game.
@@ -637,7 +673,9 @@ describe('M13, the packs\' tests by name', () => {
   const names = g.packTests(plan);
   const showcaseName = g.showcasePackTest(plan);
   const showcase = [t('tests/packs/off.test.ts', ['off_build_clean: no purchase code'])];
-  const proof = { built: true, shown: 'npm run packs', code: 0, recordPath: 'packs.json', record: { tests: [t('tests/packs/buy.test.ts', ['packs', 'buy_then_owned']), t('tests/packs/buy.test.ts', ['restore_twice (renamed: restore again)'])] } };
+  const dist = { path: PACKS.dist, files: 2, bytes: 1200, sha256: 'ab12'.repeat(16) };
+  const tests = [t('tests/packs/buy.test.ts', ['packs', 'buy_then_owned']), t('tests/packs/buy.test.ts', ['restore_twice (renamed: restore again)'])];
+  const proof = { built: true, shown: 'npm run packs', code: 0, recordPath: PACKS.record, record: { dist, tests } };
 
   it('reads the names of section 12 and the showcase build\'s test from section 2', () => {
     expect(names).toEqual(['off_build_clean', 'buy_then_owned', 'restore_twice']);
@@ -649,13 +687,29 @@ describe('M13, the packs\' tests by name', () => {
   it('is not built with no test and no proof build, passes with every name green, fails on a part', () => {
     expect(g.readM13({ names, showcaseName, showcase: [], packs: { ...proof, built: false, code: null, record: null } }).state).toBe('NOT BUILT');
     expect(g.readM13({ names, showcaseName, showcase, packs: proof }).state).toBe('PASS');
-    const part = g.readM13({ names, showcaseName, showcase, packs: { ...proof, record: { tests: proof.record.tests.slice(0, 1) } } });
+    const part = g.readM13({ names, showcaseName, showcase, packs: { ...proof, record: { dist, tests: tests.slice(0, 1) } } });
     expect(part.state).toBe('FAIL');
     expect(part.text).toContain('1 name with no test: restore_twice');
     expect(g.readM13({ names, showcaseName, showcase, packs: { ...proof, code: 1 } }).state).toBe('FAIL');
     expect(g.readM13({ names, showcaseName, showcase: [], packs: proof }).text).toContain('off_build_clean');
     // The showcase build's test in the proof build's record alone does not count for the showcase build.
-    expect(g.readM13({ names, showcaseName, showcase: [], packs: { ...proof, record: { tests: [...proof.record.tests, ...showcase] } } }).state).toBe('FAIL');
+    expect(g.readM13({ names, showcaseName, showcase: [], packs: { ...proof, record: { dist, tests: [...tests, ...showcase] } } }).state).toBe('FAIL');
+    expect(g.readM13({ names, showcaseName, showcase, packs: { ...proof, record: { dist, tests, fault: 'unreadable' } } }).state).toBe('FAIL');
+  });
+  // tools/packs.mjs can still run the tests when it cannot read the proof build's output.
+  it.each([
+    { what: 'no dist field', record: { tests } },
+    { what: 'a null dist', record: { tests, dist: null } },
+    { what: 'the showcase path', record: { tests, dist: { ...dist, path: 'dist' } } },
+    { what: 'zero files', record: { tests, dist: { ...dist, files: 0 } } },
+    { what: 'zero bytes', record: { tests, dist: { ...dist, bytes: 0 } } },
+    { what: 'a fractional file count', record: { tests, dist: { ...dist, files: 1.5 } } },
+    { what: 'an unsafe byte count', record: { tests, dist: { ...dist, bytes: Number.MAX_SAFE_INTEGER + 1 } } },
+    { what: 'a short digest', record: { tests, dist: { ...dist, sha256: dist.sha256.slice(1) } } },
+    { what: 'a non-hex digest', record: { tests, dist: { ...dist, sha256: 'z'.repeat(64) } } },
+    { what: 'an uppercase digest', record: { tests, dist: { ...dist, sha256: dist.sha256.toUpperCase() } } },
+  ])('rejects green names and exit zero with $what', ({ record }) => {
+    expect(g.readM13({ names, showcaseName, showcase, packs: { ...proof, record } }).state).toBe('FAIL');
   });
 });
 

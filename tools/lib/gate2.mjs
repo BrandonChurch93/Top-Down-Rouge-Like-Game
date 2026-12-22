@@ -602,6 +602,13 @@ export function readPicture(m) {
   return { state: faults.length ? 'FAIL' : 'PASS', words };
 }
 
+// STORES.md l.184, l.621 and store-seams.tsv row 17: both owners tag other tests too.
+// Match the outcome at the start of the leaf, not just the file or the enclosing suite.
+const EXTRA_TRY_PROOFS = [
+  { file: 'tests/app/save/saves.test.ts', leaf: 'M12.17: a Ride just started is saved with the flag there and false' },
+  { file: 'tests/sim/rider/rise.test.ts', leaf: 'the two sources give the same rise:' },
+];
+
 /**
  * M12: one line a seam, with its proof's path or `none`.
  * PICKS (kit/07-QUALITY-BAR.md l.44, row M12: "one line for each line of the list, with its proof's path";
@@ -648,6 +655,13 @@ export function readM12(m) {
       const files = [...new Set(own.map((t) => t.file))].sort();
       const bad = own.filter((t) => t.status !== 'passed');
       proofs.push({ state: bad.length ? 'FAIL' : 'PASS', words: `${files.join(', ')} (${plural(own.length, 'test')} of npm test, ${own.length - bad.length} passed${bad.length ? `; not passed: ${list(bad.map((t) => `${t.titles.join(' > ')} (${t.status})`), 3)}` : ''})` });
+      if (id === 'M12.17') {
+        for (const { file, leaf } of EXTRA_TRY_PROOFS) {
+          if (!own.some((t) => t.file === file && t.titles.at(-1)?.startsWith(leaf))) {
+            proofs.push({ state: 'NOT BUILT', words: `missing test in ${file} beginning "${leaf}"` });
+          }
+        }
+      }
     }
     for (const r of rows) {
       const proof = r.proof && r.proof !== 'none' ? r.proof : null;
@@ -682,6 +696,16 @@ export function readM12(m) {
 // M13: the packs' tests by name, on the showcase build and on the proof build.
 // ===================================================================================================
 
+export const PACKS_PROOF_DIST = 'out/work/packs/dist';
+
+/** Check the output summary recorded by tools/packs.mjs, not the files on disk. @param {any} dist */
+function hasProofDist(dist) {
+  return dist?.path === PACKS_PROOF_DIST &&
+    Number.isSafeInteger(dist.files) && dist.files > 0 &&
+    Number.isSafeInteger(dist.bytes) && dist.bytes > 0 &&
+    typeof dist.sha256 === 'string' && /^[0-9a-f]{64}$/.test(dist.sha256);
+}
+
 /** The names of the tests game-plan/PACKS.md, section 12, names: the first cell of each row of its table. */
 export function packTests(text, section = 12) {
   const names = [];
@@ -701,7 +725,7 @@ export function showcasePackTest(text) {
 /**
  * M13. PASS only if every test the plan names stands green by its name: the one of the showcase build among
  * the tests of npm test, the others among the tests `npm run packs` ran on the proof build, and that command
- * exits 0.
+ * exits 0 with a nonempty proof build recorded.
  * PICKS (kit/07-QUALITY-BAR.md l.45, row M13: "the tests by name, green, on the showcase build and on the proof
  * build"; game-plan/PACKS.md l.324: "a builder may rename a test and must keep what it proves"): a test is a
  * name's when a title of it holds the plan's name as a whole word, so a renamed test keeps the plan's name
@@ -737,6 +761,7 @@ export function readM13(m) {
   if (m.packs.code !== 0) faults.push(`${m.packs.shown} exit code ${m.packs.code ?? 'none'}`);
   if (m.packs.record === null || m.packs.record === undefined) faults.push(`there is no record ${m.packs.recordPath} of the proof build`);
   else if (m.packs.record.fault) faults.push(`${m.packs.recordPath} cannot be read (${m.packs.record.fault})`);
+  else if (!hasProofDist(m.packs.record.dist)) faults.push(`${m.packs.recordPath} lacks a valid output summary for ${PACKS_PROOF_DIST}`);
   if (lacking.length) faults.push(`not built: ${plural(lacking.length, 'name')} with no test: ${list(lacking, 4)}`);
   const text = `${m.names.length} tests named by game-plan/PACKS.md, section 12: on the showcase build (npm test) ${onShowcase} green${m.showcaseName ? ` (${m.showcaseName})` : ''}` +
     `; on the proof build (${m.packs.shown}, exit code ${m.packs.code ?? 'none'}) ${onProof} green of ${m.names.length - (m.showcaseName ? 1 : 0)}` +

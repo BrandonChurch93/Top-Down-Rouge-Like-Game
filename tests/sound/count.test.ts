@@ -118,11 +118,20 @@ describe('the cues and their triggers', () => {
     expect(cuesOfSignals([signal, signal])).toEqual(once);
   });
 
-  it('reads the clear\'s fanfare at the run\'s end, not at the field\'s clearing', () => {
-    // S023 plays "at the last kill of levels 1 to 9, as the gems sweep in before Victory" (game-plan/SOUND.md,
-    // section 6.12): the run's clear. Phase 1's table (src/sound/cues.ts, gone with SOUND 3) paired it with
-    // fieldCleared, which is the field's clearing at a boss warning (src/sim/boss/index.ts). PICK, in the report.
-    expect(pairing.S023!.map((p) => p.trigger)).toEqual(['runEnded']);
+  it('pairs the clear with the last payout, not the warning field clear or the end of settlement', () => {
+    // SOUND.md l.1547, l.1705–1706: the sweep accompanies S023, but a lord has his own stinger at the hit.
+    expect(pairing.R029).toEqual([{ trigger: 'bossKilled.last', key: ANY }]);
+    expect(pairing.S023).toEqual([{ trigger: 'bossKilled.last', key: 'ordinary' }]);
+    expect(cuesOf({ trigger: 'bossKilled.last', key: 'ordinary' })).toEqual(['R029', 'S023']);
+    expect(cuesOf({ trigger: 'bossKilled.last', key: 'lord' })).toEqual(['R029']);
+  });
+
+  it('the final blow alone identifies a lord through the ring break when no earlier role was told', () => {
+    const counter = new SoundCounter(start);
+    counter.begin();
+    const { events } = madeFor('bossKilled.last', 'lord', start)!;
+    const heard = events.map((event) => counter.event(event).filter((cue) => ['D007', 'R029', 'S019', 'S022', 'S023'].includes(cue)));
+    expect(heard).toEqual([['D007', 'S022'], [], ['R029']]);
   });
 
   it('names no source that no trigger comes from (the map\'s row O217: a dead word of the sound\'s files)', () => {
