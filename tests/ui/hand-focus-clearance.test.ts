@@ -1,14 +1,22 @@
 import { expect, it } from 'vitest';
+import { createCore } from '../../src/app/core';
 import { ringOn } from '../../src/app/focus-ring';
+import { formsOf } from '../../src/app/forms';
+import { handPortico } from '../../src/app/hand-portico';
+import { underBanner } from '../../src/app/leave-banner';
+import { overRide } from '../../src/app/title-art';
 import styles from '../../src/data/ui/styles.json';
+import { iconWidth } from '../../src/ui/beside';
+import { roomUnderBanner } from '../../src/ui/binders/g2/banner-room';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS } from '../../src/ui/binders/teach_captions';
 import { bound } from '../../src/ui/bound';
-import { compose, type Composed } from '../../src/ui/compose';
+import { compose, type Composed, type ComposeOptions } from '../../src/ui/compose';
+import { COMMITTED, lay, wellOf } from '../../src/ui/kit-register';
 import { loadLayout, loadedLayout } from '../../src/ui/layouts';
 import { widths } from '../../src/ui/own-words';
 import { wholeBox } from '../../src/ui/whole-px';
 import { nameOf, words } from '../../src/ui/words';
-import { makeCore, toHand } from '../app/helpers';
+import { handLimit, makeCore, SEED, toHand, windowOf } from '../app/helpers';
 
 const cards = (p: Composed) => p.controls.filter(c => c.id.startsWith('card:'));
 const plates = (p: Composed) => p.items.flatMap(i =>
@@ -75,6 +83,87 @@ it('leaves air between the full focus stroke of every computer choice and the ch
       expect(plates(page)).toEqual(lessons);
     }
     core.handFocus(null);
+  }
+});
+
+it('fits the earned keyboard reading around both lessons without touching the focus outline', async () => {
+  const forms = formsOf();
+  await forms.hold('computer', 100);
+  const core = createCore({ window: windowOf('wide'), seed: SEED, forms: forms.state, handMoment: true });
+  core.setAttached({ keyboard: true, controller: false });
+  core.setRideDevice('keys');
+  core.act('menu.title.ride');
+  const limit = handLimit();
+  for (let i = 0; i < limit; i++) {
+    const { run } = core.state()!;
+    if (run.overlay?.kind === 'hand' && run.gateTick >= run.overlay.inputFrom && core.ui().handMoment?.name === 'rest') break;
+    core.step();
+  }
+  const { id, moment } = core.screen(), layout = core.layout(), state = core.state()!;
+  expect([id, core.ui().handMoment?.name, state.xp.handsShown]).toEqual(['level_up', 'rest', 1]);
+  const get = (key: string, m: string) => loadedLayout(key, m, layout.family, 100);
+  const sibling = (m: string) => get(id, m);
+  const source = sibling(moment!)!;
+  const options: ComposeOptions = { overScene: true, words, nameOf, deviceScale: core.window().deviceScale,
+    shut: core.shut, scroll: {}, cut: p => COMMITTED.parts[p] !== undefined,
+    well: (p, r) => wellOf(COMMITTED, p, r), iconWidth: (p, h) => iconWidth(COMMITTED, p, h) };
+  const draw = () => {
+    const ui = core.ui(), screen = core.screen(), view = core.view(), flashing = core.flashing();
+    const room = roomUnderBanner(id, source, moment, core.banner(), sibling);
+    const file = bound(id, room.file, state, ui, true, room.sibling, view, flashing, 'presenter', false);
+    const carried = overRide(underBanner(id, core.saveStands(), file, get)!);
+    expect(carried.elements.filter(e => !e.hidden && (e.part === 'slot.hud' || e.part === 'slot.hud.final'))).toHaveLength(12);
+    const present = (mixed: boolean) => handPortico({ core, screen, layout, state, ui, view, flashing,
+      room, carried, options, contact: null, keyboard: () => ({ lastDevice: 'keys', mixed }) },
+      () => { throw new Error('Ordinary PC100 must not request a rail'); });
+    const wide = present(false);
+    expect(wide).not.toBe(carried);
+    expect(present(true)).toBe(carried);
+    expect(present(false)).toEqual(wide);
+    const page = compose(wide, layout, options);
+    expect(targets(page)).toEqual(targets(compose(carried, layout, options)));
+    expect(page.items.filter(v => v.kind === 'rect' && v.alpha > 0
+      && (v.piece?.part === 'slot.hud' || v.piece?.part === 'slot.hud.final'))).toHaveLength(12);
+    expect(plates(page).map(p => [p.y, p.height])).toEqual([[266, 53], [824, 53]]);
+    for (const key of [FIRST_CARD, CARD_TOOLS])
+      expect(page.items.filter(t => t.kind === 'text' && t.alpha > 0 && t.text === words(key))).toHaveLength(1);
+    const level = words('run.hud.level', { run_level: state.xp.level });
+    const pills = page.items.filter(v => v.kind === 'rect' && v.alpha > 0 && v.piece?.part === 'pill.dark'
+      && page.items.some(t => t.kind === 'text' && t.alpha > 0 && t.text === level
+        && t.rect.y >= v.rect.y && t.rect.y + t.rect.height <= v.rect.y + v.rect.height));
+    expect(pills).toHaveLength(1);
+    const pill = pills[0]!.rect;
+    expect(pill).toEqual({ x: 855, y: 322.4, width: 210, height: 52 });
+    const face = pills[0]!;
+    if (face.kind !== 'rect') throw new Error('Missing level plate');
+    const art = lay(COMMITTED, face.piece, pill);
+    if (art.kind !== 'slices') throw new Error('Expected the sliced level plate');
+    expect(art.scale).toBe(52 / 90);
+    expect((art.cut.left + art.cut.right) * art.scale).toBeLessThan(pill.width);
+    expect(page.items.filter(t => t.kind === 'text' && t.alpha > 0 && t.text === level
+      && t.sizePx === 30 && t.rect.y === pill.y && t.rect.height === pill.height)).toHaveLength(1);
+    return page;
+  };
+  const cold = draw();
+  expect(cards(cold)).toHaveLength(3);
+  for (const card of cards(cold)) {
+    expect(card.drawn).toEqual(card.hit);
+    expect(card.enabled).toBe(true);
+    core.handFocus(card);
+    const page = draw();
+    expect(targets(page)).toEqual(targets(cold));
+    const ring = ringOn(card, layout.pxPerUnit)!;
+    const edge = ring.rect.y + ring.rect.height + 1.5 * ring.width + styles.focus_ring.dark_w * layout.pxPerUnit;
+    const wings = page.items.filter(v => v.kind === 'rect' && v.alpha > 0 && v.fill?.alpha
+      && v.rect.y >= card.drawn.y + card.drawn.height && v.rect.y < 888
+      && page.items.some(t => t.kind === 'text' && t.alpha > 0 && !cold.items.some(k => k.kind === 'text'
+        && k.text === t.text && k.rect.y === t.rect.y) && t.rect.x >= v.rect.x && t.rect.y >= v.rect.y
+        && t.rect.x + t.rect.width <= v.rect.x + v.rect.width && t.rect.y + t.rect.height <= v.rect.y + v.rect.height));
+    expect(wings).toHaveLength(2);
+    for (const wing of wings) {
+      expect(wing.rect.y - edge).toBe(2);
+      expect([wing.rect.y, wing.rect.y + wing.rect.height]).toEqual([824, 882.4]);
+    }
   }
 });
 

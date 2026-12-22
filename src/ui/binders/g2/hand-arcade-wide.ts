@@ -286,10 +286,12 @@ function fit(source: LayoutFile, file: LayoutFile, layout: WindowLayout, state: 
   need(shade.box[1] >= foot(named('experience bar')) + gap && right(named('health bar')) + gap <= shade.box[0]
     && right(shade) + gap <= named('gold plate').box[0]);
 
-  const floor = Math.max(...rows.map(foot)), start = floor + ring;
+  // Leave the same clear foot beyond the focus stroke under both wings
+  // as under the charges lesson. The unbroken second rail has no lesson.
+  const floor = Math.max(...rows.map(foot)), start = floor + ring + (below ? Math.ceil(inputs.foot.clear_pt * pt) : 0);
   const stop = Math.min(...bank.map(t => t.y)) - (below ? 2 * gap : gap);
   const lower = Math.min(...bank.map(t => t.top)) - stop;
-  need(lower > 0 && (!below || (below.box[1] >= floor && foot(below) <= stop)));
+  need(lower > 0 && (!below || (below.box[1] >= start && foot(below) <= stop)));
   const body = one((box(handCards(source.elements)[0]).children ?? []).filter(e => e.name.endsWith(' stat 1')));
   const panels = readings(file, state, rows, body, start, stop, below);
   const focus = ui.handFocus;
@@ -302,10 +304,21 @@ function fit(source: LayoutFile, file: LayoutFile, layout: WindowLayout, state: 
   const value = { name: 'head level', text_key: level.text_key, vars: { run_level: state.xp.level },
     size: level.size, scales: level.scales, style: level.style };
   const h = counter.box[3], w = Math.max(counter.box[2], measure(file, value) + 2 * h);
-  const model = at({ name: 'head pill', part: counter.part, children: [at(value, h / 2, 0, w - h, h)] },
-    (width - w) / 2, 0, w, h);
-  const pill = move(model, model.box[0], tag - lower - paint(model).end);
-  need(pill.box[1] >= foot(above ?? shade) + gap && foot(pill) < tag);
+  const minimum = foot(above ?? shade) + gap;
+  const seat = (height: number) => {
+    const model = at({ name: 'head pill', part: counter.part, children: [at(value, h / 2, 0, w - h, height)] },
+      (width - w) / 2, 0, w, height);
+    return move(model, model.box[0], tag - lower - paint(model).end);
+  };
+  // If the raised tags leave too little room for the queue's backing,
+  // use the level's own height, retaining its type and the full width.
+  let pill = seat(h);
+  if (above && pill.box[1] < minimum && level.box[3] < h) {
+    need(level.box[3] >= sizeAt(value, file) * LINE_HEIGHT);
+    pill = seat(level.box[3]);
+  }
+  const upper = tag - paint(pill).end;
+  need(pill.box[1] >= minimum && foot(pill) < tag && upper > 0 && Math.abs(upper - lower) <= rule.within_pt * pt);
 
   // The first lesson hid the build's frame, not its bound gear. Lift the
   // whole live row into the free bay; keep the divider, rank and ready art.
