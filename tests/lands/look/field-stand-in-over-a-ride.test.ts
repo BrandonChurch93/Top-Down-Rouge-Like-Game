@@ -32,6 +32,7 @@
 // No number of the game is typed: files, windows and screens are read by name. No file of src is touched by
 // this file.
 import { readFileSync } from 'node:fs';
+import { parseSync, type ESTree } from 'vite';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { compose } from '../../../src/ui/compose';
@@ -62,8 +63,7 @@ const NONE = 0;
 /** The page's file and the helper's the road reads, by path from the top of the tree; read as words, never turned. */
 const PAGE = 'src/app/game.ts';
 const HELPER = 'tests/app/helpers.ts';
-/** How the composing of the laid file begins in both, and the flag as both say it while a run is held. */
-const LAID = 'compose(laid, lay, {';
+/** The flag as both say it while a run is held. */
 const HELD = 'core.state() !== null';
 const here = (path: string): URL => new URL(`../../../${path}`, import.meta.url);
 /** The windows of the showcase (its `note` is a line of words, no window). */
@@ -135,6 +135,74 @@ function road(): Stop[] {
   return out;
 }
 
+// Read statements in their own blocks, not comments, other screens' flags or unused nested functions.
+// As in tools/lib/import-rings.mjs, Vite supplies the syntax and the file itself supplies the words.
+function laidFlag(path: string, source: string): string | undefined {
+  const parsed = parseSync(path, source, { preserveParens: false, showSemanticErrors: true });
+  expect(parsed.errors, path).toEqual([]);
+  const wordsOf = (node: ESTree.Span) => source.slice(node.start, node.end);
+  type Body = ESTree.FunctionBody['body'];
+  function bodyOf(body: Body, name: string): Body {
+    return body.flatMap((statement) => {
+      const fn = statement.type === 'ExportNamedDeclaration' ? statement.declaration : statement;
+      return fn?.type === 'FunctionDeclaration' && fn.id?.name === name ? fn.body?.body ?? [] : [];
+    });
+  }
+  function constant(body: Body, name: string) {
+    const found = body.flatMap((s) => s.type === 'VariableDeclaration' && s.kind === 'const' ? s.declarations : [])
+      .filter((d) => d.id.type === 'Identifier' && d.id.name === name);
+    return found.length === 1 ? found[0].init : null;
+  }
+  function flag(options: ESTree.Node) {
+    if (options.type !== 'ObjectExpression') return;
+    const flags: string[] = [];
+    for (const p of options.properties) {
+      // The helper's optional scroll is the only spread; nothing may replace the flag.
+      if (path === HELPER && p.type === 'SpreadElement' && wordsOf(p.argument) === 'scroll === undefined ? {} : { scroll }') continue;
+      if (p.type !== 'Property' || p.computed || p.key.type !== 'Identifier') return;
+      if (p.key.name === 'overScene') flags.push(wordsOf(p.value));
+    }
+    return flags.length === 1 ? flags[0] : undefined;
+  }
+  const top = parsed.program.body;
+  const shadows = (body: Body, names: RegExp) => body.some((s) =>
+    s.type === 'VariableDeclaration' ? s.declarations.some((d) => d.id.type === 'Identifier' && names.test(d.id.name))
+      : s.type === 'FunctionDeclaration' && s.id && names.test(s.id.name));
+  if (path === HELPER) {
+    const now = constant(bodyOf(top, 'composed'), 'now');
+    if (now?.type !== 'CallExpression' || wordsOf(now.callee) !== 'composedAs') return;
+    const body = bodyOf(top, 'composedAs');
+    const page = constant(body, 'page');
+    if (shadows(body, /^compose$/) || page?.type !== 'CallExpression' || page.optional || wordsOf(page.callee) !== 'compose'
+      || page.arguments.length !== 3 || wordsOf(page.arguments[0]) !== 'laid' || wordsOf(page.arguments[1]) !== 'lay'
+      || wordsOf(body[body.length - 1]) !== 'return page;') return;
+    return flag(page.arguments[2]);
+  }
+  const app = bodyOf(top, 'createAppGame');
+  const refresh = bodyOf(app, 'refresh');
+  if (shadows(refresh, /^layScreen$/) || !refresh.some((s) => wordsOf(s) === 'layScreen();')) return;
+  const screen = bodyOf(app, 'layScreen');
+  if (shadows(app, /^compose$/) || shadows(screen, /^(compose|core)$/)) return;
+  const options = constant(screen, 'pageOptions');
+  const composer = constant(screen, 'composePage');
+  if (options?.type !== 'ArrowFunctionExpression' || options.async || options.params.length
+    || composer?.type !== 'ArrowFunctionExpression' || composer.async || composer.params.length !== 1
+    || composer.params[0].type !== 'Identifier' || composer.params[0].name !== 'host'
+    || wordsOf(composer.body) !== 'compose(host, lay, pageOptions())') return;
+  // The ordinary page and the retry after a failed fit must both hand the laid file to that composer.
+  const ordinary = screen.flatMap((s) => s.type === 'IfStatement' && wordsOf(s.test) === "portrait?.kind === 'install'"
+    && s.alternate?.type === 'BlockStatement' ? s.alternate.body : []);
+  const retry = ordinary.flatMap((s) => s.type === 'IfStatement' && wordsOf(s.test) === 'fittedPlan && !receipt'
+    && s.consequent.type === 'BlockStatement' ? s.consequent.body : []);
+  const writes = (block: Body, name: string) => block.filter((s) => s.type === 'ExpressionStatement'
+    && s.expression.type === 'AssignmentExpression' && wordsOf(s.expression.left) === name).map(wordsOf);
+  for (const block of [ordinary, retry]) {
+    if (shadows(block, /^(composePage|laid|next)$/) || writes(block, 'next').join() !== 'next = composePage(laid);') return;
+  }
+  if (writes(screen, 'next').length || writes(screen, 'composed').join() !== 'composed = next;') return;
+  return flag(options.body);
+}
+
 describe(`the composing tool's field over a ride (the look sample's lines ${LINES})`, () => {
   it('the carried files: every file whose top holds the field draws over a ride exactly what it draws with the field taken out, and the field does draw where no ride is under it', () => {
     const read = walked();
@@ -166,13 +234,17 @@ describe(`the composing tool's field over a ride (the look sample's lines ${LINE
     expect(stops.filter((s) => s.field === NONE || s.control < s.field).map((s) => `${where(s)}: ${s.control} of ${s.field}`), 'stops whose file holds no field, or whose field the count cannot see').toEqual([]);
     for (const window of WINDOWS) expect(stops.filter((s) => s.window === window).reduce((n, s) => n + s.field, NONE), `${window}: the field held by the files of the road's stops`).toBeGreaterThan(NONE);
   }, WALK_MS);
-  // THE PAGE'S OWN LINE (row O3957). The road above reads the composing of tests/app/helpers.ts, which types the
-  // flag itself; the page types it at its own composing of the laid file (src/app/game.ts), a file no test under
-  // Node rides. So the page's words are read here, not its drawing: the one line where it composes the laid file
-  // hands the flag the helper's line hands, a run held. This holds the words of that one line and no more.
+  // THE PAGE'S OWN ROAD (row O3957). Node rides the helper, not the page. Hold the words of the page's
+  // composing through its options factory and the helper's inline options; this does not judge the drawing.
   it('the page\'s own composing of the laid file says the flag as the helper the road reads says it: over a scene while a run is held', () => {
-    const flags = (path: string): string[] => readFileSync(here(path), 'utf8').split('\n').filter((line) => line.includes(LAID)).map((line) => /overScene: ([^,}]*)/.exec(line)?.[1]?.trim() ?? 'no flag');
-    expect(flags(HELPER), `${HELPER}: its one composing of the laid file, the flag it hands`).toEqual([HELD]);
-    expect(flags(PAGE), `${PAGE}: its one composing of the laid file, the flag it hands`).toEqual([HELD]);
+    const helper = readFileSync(here(HELPER), 'utf8');
+    const page = readFileSync(here(PAGE), 'utf8');
+    expect(laidFlag(HELPER, helper), HELPER).toBe(HELD);
+    expect(laidFlag(PAGE, page), PAGE).toBe(HELD);
+    // Controls on copies only: other valid flags must not mask a broken call or an unused factory.
+    expect(laidFlag(HELPER, helper.replace('compose(laid, lay, { overScene:', 'compose(laid, lay, { other:'))).not.toBe(HELD);
+    expect(laidFlag(PAGE, page.replace(`pageOptions = () => ({ overScene: ${HELD}`, 'pageOptions = () => ({ overScene: core.state() === null'))).not.toBe(HELD);
+    expect(laidFlag(PAGE, page.replace('compose(host, lay, pageOptions())', 'compose(host, lay, {})'))).not.toBe(HELD);
+    expect(laidFlag(PAGE, page.replace('next = composePage(laid);', 'next = composePage(file);'))).not.toBe(HELD);
   });
 });
