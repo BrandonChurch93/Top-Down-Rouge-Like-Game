@@ -48,19 +48,22 @@
 import '../ui/fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
-import type { Core } from '../../src/app/core';
+import { createCore, type Core } from '../../src/app/core';
 import type { HandOverlay } from '../../src/sim/contract/index';
 import { handCards, handTools } from '../../src/ui/binders/hand-parts';
 import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, holdsLesson, platesOf, screens } from '../../src/ui/binders/teach_captions';
 import { pctOf } from '../../src/ui/chest-extras';
-import { hasLayout } from '../../src/ui/layouts';
+import { bound } from '../../src/ui/bound';
+import { compose } from '../../src/ui/compose';
+import { HAND_STANDARD } from '../../src/ui/flow';
+import { hasLayout, loadedLayout, loadLayout } from '../../src/ui/layouts';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { designBox, FAMILIES, textScales, unitsPerPt } from '../../src/ui/window-rule';
 import handInputs from '../../src/ui/lay-hand.inputs.json';
 import type { Rect } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
-import { WINDOW_NAMES as NAMED, composed, handLimit, layoutFile, makeCore, presentHand } from './helpers';
+import { WINDOW_NAMES as NAMED, composed, handLimit, layoutFile, makeCore, presentHand, windowOf } from './helpers';
 import { oweHand } from './next-hand';
 
 /** The windows of the showcase (its list holds a note beside them). */
@@ -1855,6 +1858,143 @@ it('O2673 upright 100: the second hand keeps its three live offers above the nat
 }, RIDES_LOOP_MS);
 
 import { LINES } from '../../src/ui/binders/stable';
+
+// The ordinary presenter carries the held object. The disk copy in look()
+// deliberately has no such authority and supplies the unchanged layout here.
+for (const handMoment of [false, true]) for (const offset of [0, -1]) {
+  it(`iPad first deal: one New per offer (moment ${handMoment}, seed offset ${offset})`, async () => {
+    await widths();
+    const { id, moment } = HAND_STANDARD;
+    const file = await loadLayout(id, moment, 'ipad', 100);
+    await loadLayout(LESSONS, HAND_MOMENTS.first, 'ipad', 100);
+    expect(COMMITTED.parts['ribbon.card']).toBeDefined();
+    const sibling = (m: string) => loadedLayout(id, m, 'ipad', 100);
+    expect(sibling(moment)).toBe(file);
+    const disk = layoutFile(id, moment, 'ipad');
+    expect(file).not.toBe(disk);
+    const core = createCore({ seed: showcase.seed + offset, window: windowOf('ipad'), handMoment });
+    core.setTextSize(100);
+    core.act(RIDE);
+    until(core, () => !!handOf(core), 'first deal arrives');
+    const hand = handOf(core)!, state = core.state()!, ui = core.ui();
+    expect([hand.handNo, hand.op, hand.cards.length, ui.lesson?.device, takesPress(core, hand)])
+      .toEqual([FIRST, 1, 3, 'touch', false]);
+    const fresh = words('run.card.badge_new');
+    expect(fresh).toBe(words('run.card.rank_new'));
+    const counts: Record<string, number[]> = {}, expected: Record<string, number[]> = {};
+    const snapshot = () => JSON.stringify([state, ui, core.replay()!.inputs, core.handSubmittedPair()]);
+    function read(phase: string) {
+      expect(core.screen()).toMatchObject({ id, moment });
+      const before = snapshot();
+      const bind = (source: LayoutFile, facts = ui) =>
+        bound(id, source, state, facts, true, sibling, core.view(), core.flashing(), 'presenter', false);
+      const laid = bind(file), stock = bind(disk);
+      const page = compose(laid, core.layout(), { words, nameOf, overScene: true, shut: core.shut,
+        deviceScale: core.window().deviceScale, cut: part => !!COMMITTED.parts[part] });
+      const cards = page.controls.filter(c => c.id.startsWith('card:') && !c.unseen);
+      const rows = handCards(stock.elements);
+      const ink = page.items.flatMap(t => t.kind === 'text' && t.alpha > 0 && t.color.alpha > 0 ? [t] : []);
+      const clean = (s: string) => s.replace(/\u2060/g, '').replace(/\s+/g, ' ').trim();
+      const copies: number[] = [], want: number[] = [];
+      for (const c of cards) {
+        const i = Number(c.id.slice('card:'.length)), offer = hand.cards[i]!;
+        const row = rows.find(r => r.name === 'card ' + offer.item)!;
+        expect(c.name).toBe(row.name);
+        const kids = row.children!.filter(k => !k.hidden);
+        const badge = kids.find(k => k.text_key === 'run.card.badge_new');
+        const rank = kids.find(k => k.text_key === 'run.card.rank_new');
+        const face = ink.filter(t => t.rect.x >= c.drawn.x && t.rect.x + t.rect.width <= c.drawn.x + c.drawn.width
+          && t.rect.y >= c.drawn.y && t.rect.y + t.rect.height <= c.drawn.y + c.drawn.height);
+        expect(face.some(t => clean(t.text) === clean(nameOf(offer.item!))), phase).toBe(true);
+        // over holds only the pieces crossing the rim. Locate the interior
+        // caption at its own position, never count the sheet above it.
+        const tags = ink.filter(t => c.over.includes(t) && t.text === fresh);
+        const unit = core.layout().pxPerUnit;
+        const ranks = rank ? face.filter(t => t.text === fresh && t.rect.x === c.drawn.x + rank.box![X]! * unit
+          && t.rect.y === c.drawn.y + rank.box![Y]! * unit) : [];
+        if (badge) {
+          expect([offer.isNew, !!rank], phase).toEqual([true, true]);
+          expect(badge.part).toBe('ribbon.card');
+          expect(tags.filter(t => t.rect.y < c.drawn.y && !t.clip && !t.fade && !t.ends
+            && (t.fit ?? 1) === 1 && (t.told ?? [t.text]).join(' ') === fresh), phase).toHaveLength(1);
+          rank!.hidden = true;
+        }
+        copies.push(tags.length + ranks.length);
+        want.push(offer.isNew ? 1 : 0);
+      }
+      counts[phase] = copies;
+      expected[phase] = want;
+      // Include the detail sheet's own rank, pips, slots, targets, lessons
+      // and all other words in the comparison, not the count for a card.
+      expect.soft(JSON.stringify(laid) === JSON.stringify(stock), phase + ': only duplicate face labels').toBe(true);
+      if (phase === 'ready') {
+        expect(cards.map(c => [c.id, c.enabled])).toEqual(hand.cards.map((_, i) => ['card:' + i, true]));
+        expect(want).toContain(1);
+        expect(ink.filter(t => clean(t.text) === clean(words('run.card.title')))).toHaveLength(1);
+        expect(platesOf(laid.elements).flatMap(p => p.lines.map(l => l.text_key))).toContain(FIRST_CARD);
+        for (const other of [{ ...ui, controllerLost: true }, { ...ui, handChain: { from: 1, to: 2 } }]) {
+          expect(bind(file, other)).toEqual(bind(disk, other));
+        }
+      }
+      if (phase === 'detail') {
+        const rest = bind(file, { ...ui, handDetail: null });
+        // Unframed lessons lower the cards only without a detail. Tracery
+        // uses the animated rest, where the entire underlying row is stable.
+        const captions = (f: LayoutFile) => handCards(f.elements).map(row =>
+          row.children!.filter(k => k.text_key === 'run.card.rank_new').map(k => k.hidden));
+        expect(captions(laid)).toEqual(captions(rest));
+        if (handMoment) expect(handCards(laid.elements)).toEqual(handCards(rest.elements));
+        expect(laid.elements.some(e => e.name.startsWith('detail card'))).toBe(true);
+      }
+      expect(snapshot() === before).toBe(true);
+      expect(file).toEqual(disk);
+      return cards;
+    }
+    read('arrival');
+    if (handMoment) {
+      until(core, () => !!ui.handMoment?.parts.cards.some(c => c.light > 0 && c.rise > 0), 'first rising card');
+      expect(ui.handMoment?.name).toBe('entrance');
+      expect(read('stagger').length).toBeGreaterThan(0);
+    }
+    toHand(core, FIRST - 1);
+    const cards = read('ready');
+    const index = hand.cards.findIndex(c => c.isNew);
+    expect(core.handRest(cards[index]!)).toBe(true);
+    core.handRested(settingNumber('level_up_long_press_s'));
+    expect(ui.handDetail).toEqual({ card: index });
+    read('detail');
+    expect(core.handLift()).toBe('read');
+    expect(ui.handDetail).toBeNull();
+    read('lift');
+    expect(core.act('run.card.tool_hold')).toBe('screen');
+    expect(ui.handMode).toBe('hold');
+    core.setAttached({ keyboard: true });
+    core.setRideDevice('keys');
+    expect(core.act('back')).toBe('screen');
+    expect([ui.handMode, ui.lesson?.device, handOf(core)]).toEqual(['pick', 'keys', hand]);
+    read('back');
+    expect(counts).toEqual(expected);
+  }, RIDES_LOOP_MS);
+}
+
+it('iPad first deal: larger native Text keeps its own card captions', async () => {
+  await widths();
+  const { id, moment } = HAND_STANDARD;
+  for (const pct of [125, 150]) {
+    const file = await loadLayout(id, moment, 'ipad', pct);
+    await loadLayout(LESSONS, HAND_MOMENTS.first, 'ipad', pct);
+    const core = makeCore('ipad');
+    core.setTextSize(pct);
+    core.act(RIDE);
+    toHand(core, FIRST - 1);
+    const sibling = (m: string) => loadedLayout(id, m, 'ipad', pct);
+    const rows = (source: LayoutFile) => handCards(bound(id, source, core.state(), core.ui(), true,
+      sibling, core.view(), core.flashing(), 'presenter', false).elements);
+    expect(sibling(moment)).toBe(file);
+    expect(rows(file)).toHaveLength(3);
+    expect(rows(file)).toEqual(rows(layoutFile(id, moment, 'ipad', scaleOf(core))));
+  }
+}, RIDES_LOOP_MS);
 
 it('O2673 iPad 100: both first-hand lessons stand clear of the three real offers and four tools', async () => {
   await widths();
