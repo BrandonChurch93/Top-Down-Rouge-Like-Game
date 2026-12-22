@@ -29,6 +29,20 @@ await widths();
 
 const SCREEN = 'resume_panel';
 const files = everyFile(SCREEN);
+
+/** KIT 85: expect the carried panel in full, with only its dark box's Close mark in light ink. */
+function withLightClose(file: LayoutFile): LayoutElement[] {
+  const copy = structuredClone(file.elements);
+  const panels = copy.filter(el => el.name === 'panel');
+  expect(panels).toHaveLength(1);
+  const closes = panels[0]!.children!.filter(el => el.name === 'Close');
+  expect(closes).toHaveLength(1);
+  expect(closes[0]!.part).toBe('button.iconbox');
+  expect(closes[0]!.icon).toBe('icon.close');
+  closes[0]!.icon = 'icon.close.light';
+  return copy;
+}
+
 /** The files that show a run's values, and those of a run this build cannot read. */
 const readable = files.filter((c) => keysOf(c.file.elements).has('menu.resume.land'));
 const unreadable = files.filter((c) => !keysOf(c.file.elements).has('menu.resume.land'));
@@ -134,12 +148,12 @@ describe('the binder of the Resume Run panel', () => {
     expect(momentsOf(SCREEN).length * files.length).toBeGreaterThan(0);
   });
 
-  it('Save A shown over a file of Save A is the file as carried: every moment but the boss note\'s, every family and text size', () => {
+  it('Save A keeps the carried file apart from the pointed rules and light Close: every moment but the boss note\'s, every family and text size', () => {
     for (const { moment, file } of readable) {
       const elements = boundBy(bind, SCREEN, file);
       expectShown(elements, file, shownView());
       // The boss note's file is a layout fixture with a clock of its own (its `notes`); every other is Save A.
-      if (moment !== 'boss_note') expect(elements).toEqual(ruled(file.elements));
+      if (moment !== 'boss_note') expect(elements).toEqual(ruled(withLightClose(file)));
     }
   });
 
@@ -223,7 +237,7 @@ describe('the binder of the Resume Run panel', () => {
       expect(['incompatible', 'discard_prompt']).toContain(moment);
       const elements = structuredClone(file.elements);
       show(elements, view);
-      expect(elements).toEqual(file.elements);
+      expect(elements).toEqual(withLightClose(file));
       expect(keysOf(elements).has('menu.resume.incompatible')).toBe(true);
     }
     expect(resumeMoment(view)).toBe('incompatible');
@@ -352,10 +366,10 @@ describe('the name plate of a tile (the sideways phone: game-plan/SCREENS-menus.
     for (const { file } of tips) {
       const elements = structuredClone(file.elements);
       show(elements, saved, file);
-      expect(elements).toEqual(file.elements);
+      expect(elements).toEqual(withLightClose(file));
       const named = structuredClone(file.elements);
       show(named, { ...saved, named: tipOf(file.elements).plate.name_id! }, file);
-      expect(named).toEqual(file.elements);
+      expect(named).toEqual(withLightClose(file));
     }
   });
 
