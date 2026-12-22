@@ -691,7 +691,7 @@ export function handStrip(elements: LayoutElement[], ctx: Pick<BindContext, 'sta
   const laid = room.box === undefined ? undefined : [...room.box] as Box;
   if (card === undefined || c === undefined || laid === undefined || !cardStrip(room, card, c, tell(state, c), state.meta.level.land, file)) return null;
   delete room.hidden;
-  for (const el of elements) if (el !== room && shown(el) && says(el) && el.part === undefined && el.control === undefined && holds(laid, el.box as Box)) el.hidden = true;
+  for (const el of elements) if (el !== room && shown(el) && !isTool(el) && says(el) && el.part === undefined && el.control === undefined && holds(laid, el.box as Box)) el.hidden = true;
   return room;
 }
 
