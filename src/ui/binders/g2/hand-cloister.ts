@@ -3,18 +3,20 @@
 // key, prepareHand, kit readiness, seal, visibility and independent fallback.
 import type { tablet } from '../../../app/hand-terrace';
 import { settingNumbers } from '../../../data/index';
+import type { State } from '../../../sim/contract/index';
 import styles from '../../../data/ui/styles.json';
 import { iconWidth } from '../../beside';
 import { bindHud, bossStands, each, rankPlaces } from '../../bind';
 import { bound } from '../../bound';
 import { pctOf } from '../../chest-extras';
 import { compose, type Composed } from '../../compose';
-import { HAND_STANDARD } from '../../flow';
+import { HAND_STANDARD, runScreen } from '../../flow';
 import { topFileOf } from '../../hud-top';
 import { itemOf } from '../../item-art';
 import { COMMITTED, lay as resolvePiece, wellOf } from '../../kit-register';
 import inputs from '../../lay-hand.inputs.json';
 import { loadedLayout, type LayoutElement as E, type LayoutFile as File } from '../../layouts';
+import { LiveLesson, type RunUiFacts } from '../../run-moments';
 import { SLOT_PART } from '../../strip-words';
 import { blockRect, designBox, pinnedRect, referenceSize, type Rect } from '../../window-rule';
 import { nameOf, words } from '../../words';
@@ -152,11 +154,37 @@ export function openingRows(original: File, d: Draw, make: (file: File) => Compo
   return placed === host ? null : placed;
 }
 
-// Shared measured ink only. The two callers establish their own distinct
+// Driven hands have neither a presenter frame nor a touch receipt. They
+// can still use the same wave and measured foreground as the live rest.
+// Replace only the buried panel; no selection, input or lesson authority.
+export function ordinaryTabletRows(selected: File, state: State, ui: RunUiFacts): File {
+  const h = state.run.overlay, screen = runScreen(state, ui), chain = ui.handChain;
+  if (h?.kind !== 'hand' || h.handNo !== FIRST || h.banishAsk !== null || h.cards.length !== 3
+      || state.run.pause || state.run.end || state.run.frozen || state.xp.handQueue.length || bossStands(state)
+      || state.xp.handsShown !== FIRST || state.xp.level !== h.level || (chain && (chain.from !== FIRST || chain.to !== FIRST))
+      || ui.handMoment || ui.handLessonBefore || !ui.lesson || ui.controllerLost || ui.handMode !== 'pick' || ui.handOpen != null
+      || screen.id !== HAND_STANDARD.id || screen.moment !== HAND_STANDARD.moment) return selected;
+  const live = LiveLesson.geometry(ui.lesson, state, ui), ref = referenceSize('ipad');
+  if (!live || !live.window.touch || live.textPct !== handRoomPct() || live.layout.family !== 'ipad'
+      || live.layout.scale !== 1 || live.layout.pxPerUnit !== ref.pxPerPt || live.window.deviceScale !== ref.pxPerPt
+      || live.window.width !== ref.width * ref.pxPerPt || live.window.height !== ref.height * ref.pxPerPt
+      || !equal(live.layout.safe, blockRect(live.layout, designBox('ipad')))) return selected;
+  const hud = topFileOf(live.layout, live.textPct), roots = selected.elements;
+  const panels = roots.filter(strip), panel = panels[0], dims = roots.filter(e => e.dim === 'play');
+  if (!hud || hud.shape !== selected.shape || hud.text_scale !== selected.text_scale
+      || !roots[0]?.bleed || dims.length !== 1 || panels.length !== 1 || !panel?.hidden || panel.part !== 'panel.frame'
+      || roots.indexOf(panel) <= roots.indexOf(dims[0]!)
+      || [...each(roots)].some(e => /^(weapon|relic) slot /.test(e.name) || (strip(e) && e !== panel))) return selected;
+  return install(selected, { state, ...live }, hud, panel, dims[0]!, []);
+}
+
+// Shared measured ink only. The callers establish their own distinct
 // source, lesson and contact requirements above.
-function install(selected: File, d: Draw, hud: File, panel: E, shade: E, required: string[],
+type Ordinary = { state: State } & NonNullable<ReturnType<typeof LiveLesson.geometry>>;
+function install(selected: File, d: Draw | Ordinary, hud: File, panel: E, shade: E, required: string[],
   join?: Join, make?: (file: File) => Composed): File {
-  const { core, state } = d, h = state?.run.overlay, lay = core.layout(), input = d.command();
+  const { state } = d, h = state?.run.overlay;
+  const lay = 'core' in d ? d.core.layout() : d.layout, input = 'core' in d ? d.command() : null;
   if (!state || h?.kind !== 'hand') return selected;
   const k = lay.pxPerUnit, roots = selected.elements;
   const wave = structuredClone(hud.elements);
@@ -191,7 +219,8 @@ function install(selected: File, d: Draw, hud: File, panel: E, shade: E, require
   const front = roots.filter((e, i) => i !== 0 && e !== shade && e !== panel);
   if ([...each(front)].some(e => e.part === SLOT_PART)) return selected;
   const picture = (elements: E[]) => compose({ ...selected, elements }, lay, {
-    overScene: true, nameOf, words, scroll: {}, shut: core.shut, deviceScale: core.window().deviceScale,
+    overScene: true, nameOf, words, scroll: {},
+    ...('core' in d ? { shut: d.core.shut, deviceScale: d.core.window().deviceScale } : { deviceScale: d.window.deviceScale }),
     cut: id => !!COMMITTED.parts[id], iconWidth: (id, h) => iconWidth(COMMITTED, id, h),
     well: (id, r) => wellOf(COMMITTED, id, r),
   });
@@ -201,14 +230,22 @@ function install(selected: File, d: Draw, hud: File, panel: E, shade: E, require
       && v.sizePx > 0 && plain(v.text) === plain(words(key)) && inside(v.rect, lay.safe)
       && (!v.clip || inside(v.rect, v.clip))).length !== 1)) return selected;
   const focus = air + (ring.offset + ring.gold_w + ring.dark_w) * k;
+  if (!('core' in d)) {
+    // 038:5 is a vertical margin across the entire row, including the
+    // badges of cards that do not share a column with a HUD slot.
+    const top = Math.max(...boxes.map(r => r.y + r.height)) + air;
+    if (foreground.controls.some(c => c.id.startsWith('card:') &&
+        [c.drawn, c.hit, ...c.over.map(v => v.rect)].some(r => r.y < top))) return selected;
+  }
   if (boxes.some(r => foreground.items.some(v => v.alpha > 0 && !apart(r, v.rect, air))
       || foreground.controls.some(t => [t.hit, t.drawn, ...t.over.map(v => v.rect)].some(b => !apart(r, b, focus))))) return selected;
   const elements = roots.flatMap(e => e === panel ? rows : [e]);
   const native = picture(rows);
-  if (make && (native.controls.length || native.items.some(v =>
+  if ((make || !('core' in d)) && (native.controls.length || native.items.some(v =>
     v.kind === 'text' || !(v.alpha > 0) || !inside(v.rect, lay.safe) || (v.clip && !inside(v.rect, v.clip))
     || (v.art ? !v.art.address : resolvePiece(COMMITTED, v.piece, v.rect).kind === 'stand_in')))) return selected;
   if (join) {
+    if (!('core' in d) || !input) return selected;
     // The removed host is hidden. The rest of the foreground, including
     // every target, must still match on the actual sealed path. Check the
     // slot-only compose against that page, not a second candidate compose.

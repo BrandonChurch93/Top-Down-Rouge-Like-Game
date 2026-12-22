@@ -515,9 +515,17 @@ function besideRow(elements: LayoutElement[], file: BindContext['file'], tool: L
   const fits = holds(page, side) && top + tall < page[Y] + page[H] - gap && top < own.foot && top + tall > own.top
     && left >= Math.min(...cards.map((el) => spanOf(el).left)) && left + wide <= Math.max(...cards.map((el) => spanOf(el).right));
   if (!fits && !fallback) return null;
-  // Any original above rest clear of card words still vetoes a move.
+  // On the two-lesson tablet a rest can clear every card word yet hide
+  // the charges advice. Protect the whole plate, not just its baseline.
   const choices = elements.filter((el) => (isCard(el) || el.name === PANE) && visible(el));
   const facts = choices.flatMap((el) => rowsIn(el, 0, 0, file)).filter((b) => b.left < x + wide - HAIR && x < b.right - HAIR);
+  if (file.shape === 'ipad' && file.text_scale === 1) {
+    const plates = elements.filter(el => el.part === 'plate.lesson' && visible(el));
+    if (plates.length === 2) for (const plate of plates) {
+      const b = envelope(plate);
+      if (b.left < x + wide && x < b.right) facts.push(b);
+    }
+  }
   if (above.places.some(({ t, f }) => !facts.some((b) => b.top < f - HAIR && t < b.foot - HAIR))) return null;
   const all = occupied();
   if (fits && !all.some(hits)) return side;

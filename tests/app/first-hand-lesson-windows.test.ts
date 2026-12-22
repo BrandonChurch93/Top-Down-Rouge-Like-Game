@@ -1858,6 +1858,147 @@ it('O2673 upright 100: the second hand keeps its three live offers above the nat
 }, RIDES_LOOP_MS);
 
 import { LINES } from '../../src/ui/binders/stable';
+import { bindHud, rankPlaces } from '../../src/ui/bind';
+import { topFileOf } from '../../src/ui/hud-top';
+import { SLOT_PART } from '../../src/ui/strip-words';
+import { wellOf } from '../../src/ui/kit-register';
+
+// Driven Game uses the ordinary presenter, not the live tablet selector or
+// the stock lesson helper. Compare the actual painted wave, not just inventory.
+for (const offset of [0, -1]) {
+  it(`iPad earned presenter: pinned equipment and both lessons through read, lift and Back (${offset})`, async () => {
+    await widths();
+    const { id, moment } = HAND_STANDARD;
+    const file = await loadLayout(id, moment, 'ipad', 100);
+    await loadLayout(LESSONS, HAND_MOMENTS.first, 'ipad', 100);
+    const sibling = (m: string) => loadedLayout(id, m, 'ipad', 100);
+    const core = createCore({ seed: showcase.seed + offset, window: windowOf('ipad'), handMoment: false });
+    core.act(RIDE);
+    until(core, () => !!handOf(core), 'earned hand');
+    const state = core.state()!, ui = core.ui();
+    for (let i = 0; i < 20; i++) core.step();
+    const h = handOf(core)!;
+    expect(takesPress(core, h)).toBe(true);
+    if (offset < 0) expect(h.cards.some(c => !c.isNew && c.rank > 1)).toBe(true);
+    const lay = core.layout(), unit = lay.pxPerUnit, hud = topFileOf(lay, 100)!;
+    const draw = (source: LayoutFile) => compose(source, lay, { words, nameOf, overScene: true, shut: core.shut,
+      deviceScale: core.window().deviceScale, cut: part => !!COMMITTED.parts[part],
+      iconWidth: (id, height) => iconWidth(COMMITTED, id, height), well: (id, rect) => wellOf(COMMITTED, id, rect) });
+    const wave = structuredClone(hud.elements);
+    bindHud(wave, state);
+    const homes = wave.filter(e => /^(weapon|relic) slot \d+$/.test(e.name));
+    const native = draw({ ...hud, elements: homes });
+    const slots = (page: typeof native) => page.items.filter(i => i.kind !== 'text' && i.piece?.part === SLOT_PART);
+    const bottom = Math.max(...slots(native).map(p => p.rect.y + p.rect.height));
+    const weapon = state.build.weapons[0]!;
+    expect([lay.widthPx, lay.heightPx, unit, bottom / unit, homes.length, weapon.item])
+      .toEqual([2048, 1536, 2, 198, 12, 'greatsword']);
+    expect(rankPlaces(homes[0]!).filter(p => p.state?.includes('filled'))).toHaveLength(weapon.rank);
+    expect(native.items.filter(i => i.kind !== 'text' && i.art?.address === itemAddress(weapon.item))).toHaveLength(1);
+    const pair = [FIRST_CARD, CARD_TOOLS];
+    let before = structuredClone([h, state.charges, state.stats.cards]);
+    let targets: unknown;
+    function read(phase: string) {
+      const laid = bound(id, file, state, ui, true, sibling, core.view(), core.flashing(), 'presenter', false);
+      const page = draw(laid), gear = slots(page);
+      expect(gear.length, phase + ' lit homes').toBe(homes.length);
+      const start = page.items.indexOf(gear[0]!), end = start + native.items.length;
+      expect(page.items.slice(start, end), phase).toEqual(native.items);
+      for (const p of gear) {
+        expect(p.alpha).toBe(1);
+        expect(page.items.slice(end).some(i => i.alpha > 0 && laps(i.rect, p.rect)), phase).toBe(false);
+      }
+      const controls = page.controls.filter(c => !c.unseen && /^(card:|run\.card\.tool_)/.test(c.id));
+      expect(controls).toHaveLength(7);
+      const positions = controls.map(c => [c.id, c.hit, c.drawn, c.enabled]);
+      targets ??= positions;
+      expect(positions, phase).toEqual(targets);
+      for (const c of controls) for (const r of [c.hit, c.drawn, ...c.over.map(o => o.rect)])
+        expect((r.y - bottom) / unit, phase).toBeGreaterThanOrEqual(handInputs.rule.rows_clear_pt);
+      const labels = page.items.flatMap(i => i.kind === 'text' && i.alpha * i.color.alpha > 0
+        && pair.some(key => words(key) === i.text) ? [i] : []);
+      expect(labels.map(i => i.text), phase).toEqual(pair.map(key => words(key)));
+      for (const t of labels) {
+        expect(!t.clip && !t.fade && !t.ends && (t.fit ?? 1) === 1).toBe(true);
+        expect(page.items.slice(page.items.indexOf(t) + 1).some(i => i.alpha > 0 && laps(t.rect, i.rect)), phase).toBe(false);
+      }
+      const sheet = laid.elements.filter(e => e.name.startsWith('detail card') && !e.hidden);
+      if (ui.handDetail && 'card' in ui.handDetail) {
+        const index = ui.handDetail.card;
+        expect(sheet.map(e => e.name)).toEqual(['detail card ' + handOf(core)!.cards[index]!.item]);
+        const [x, y, w, height] = sheet[0]!.box!;
+        const face = { x: x * unit, y: y * unit, width: w * unit, height: height * unit };
+        expect(controls.filter(c => laps(c.drawn, face)).map(c => c.id)).toEqual(['card:' + index]);
+      } else expect(sheet).toHaveLength(0);
+      if (ui.handDetail && 'tool' in ui.handDetail)
+        expect(laid.elements.filter(e => !e.hidden && e.name.startsWith('detail tool')).map(e => e.name))
+          .toEqual(['detail ' + ui.handDetail.tool]);
+      // A covered face and its sheet each carry a rank. Count only the
+      // exposed words, not the matching face still composed underneath.
+      const ranks = handOf(core)!.cards.map(c => c.isNew ? words('run.card.rank_new')
+        : words('run.card.rank_change', { from: c.rank - 1, to: c.rank }));
+      const visible = page.items.flatMap((t, i) => t.kind === 'text' && t.alpha * t.color.alpha > 0
+        && ranks.includes(t.text) && !page.items.slice(i + 1).some(v => v.kind !== 'text' &&
+          v.piece?.part.startsWith('card.frame.') && v.alpha === 1 && laps(v.rect, t.rect)) ? [t.text] : []);
+      expect(visible.sort(), phase).toEqual(ranks.sort());
+      expect([handOf(core), state.charges, state.stats.cards]).toEqual(before);
+      expect(core.handSubmittedPair()).toBe(false);
+      expect(ui.lessonsSeen?.filter(k => pair.includes(k))).toEqual([]);
+      return controls;
+    }
+    const stock = bound(id, file, state, ui, true, sibling, core.view(), core.flashing());
+    expect(slots(draw(stock))).toHaveLength(0);
+    const foreign = structuredClone(file);
+    foreign.screen += ' unknown';
+    expect(slots(draw(bound(id, foreign, state, ui, true, sibling, core.view(), core.flashing(), 'presenter')))).toHaveLength(0);
+    const controls = read('earned');
+    for (const card of controls.filter(c => c.id.startsWith('card:'))) {
+      expect(core.handRest(card)).toBe(true);
+      if (card.id === PICK) for (let step = 0; step < 25; step++) core.step();
+      else core.handRested(settingNumber('level_up_long_press_s'));
+      expect(ui.handDetail).toEqual({ card: Number(card.id.slice(5)) });
+      read('held ' + card.id);
+      expect(core.handLift()).toBe('read');
+      read('lifted ' + card.id);
+    }
+    for (const tool of controls.filter(c => c.id.startsWith('run.card.tool_'))) {
+      expect(core.handRest(tool)).toBe(true);
+      core.handRested(settingNumber('level_up_long_press_s'));
+      expect(ui.handDetail).toEqual({ tool: tool.name });
+      read('held ' + tool.id);
+      expect(core.handLift()).toBe('read');
+      read('lifted ' + tool.id);
+    }
+    core.setAttached({ keyboard: true });
+    core.setRideDevice('keys');
+    core.act('back');
+    expect([ui.handMode, ui.lesson?.device, core.screen().moment]).toEqual(['pick', 'keys', moment]);
+    read('Back');
+    core.handFocus(controls.find(c => c.id === PICK)!);
+    expect(ui.handFocus).toEqual({ card: 0 });
+    read('keyboard focus');
+    core.handFocus(null);
+    const lost = await loadLayout('controller_lost', 'ctrl_lost_over_overlay', 'ipad', 100);
+    const prompt = draw(bound('controller_lost', lost, state, { ...ui, controllerLost: true },
+      true, undefined, core.view(), core.flashing(), 'presenter'));
+    expect(slots(prompt)).toEqual(slots(native));
+    expect(prompt.controls.some(c => controls.some(under => under.id === c.id))).toBe(false);
+    core.setRideDevice('touch');
+    const paid = state.charges.reroll;
+    expect(core.act('run.card.tool_reroll')).toBe('input');
+    core.step();
+    const next = toHand(core, FIRST - 1);
+    expect([next.handNo, next.op, state.charges.reroll, state.stats.cards]).toEqual([FIRST, 2, paid - 1, 0]);
+    before = structuredClone([next, state.charges, state.stats.cards]);
+    targets = undefined;
+    const again = read('rerolled').find(c => c.id === PICK)!;
+    expect(core.handRest(again)).toBe(true);
+    core.handRested(settingNumber('level_up_long_press_s'));
+    read('rerolled held');
+    expect(core.handLift()).toBe('read');
+    read('rerolled lifted');
+  }, RIDES_LOOP_MS);
+}
 
 // The ordinary presenter carries the held object. The disk copy in look()
 // deliberately has no such authority and supplies the unchanged layout here.
