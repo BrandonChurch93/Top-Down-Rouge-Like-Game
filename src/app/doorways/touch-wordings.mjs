@@ -35,7 +35,10 @@ export function touchWordings(text = JSON.parse(readFileSync(join(ROOT, 'src', '
   const keys = new Set(flat.map(([k]) => k));
   const out = [];
   for (const [key, words] of flat) {
-    const names = Object.entries(WORDS).filter(([, list]) => list.some((w) => new RegExp(`(^|[^A-Za-z])${w}([^A-Za-z]|$)`).test(words))).map(([what]) => what);
+    // Mouse also starts a setting's name. Keep the case of key names and of wheel (Brazen Eye-Wheel).
+    const names = Object.entries(WORDS).filter(([, list]) => list.some((w) =>
+      new RegExp(`(^|[^A-Za-z])${w}([^A-Za-z]|$)`, w === 'mouse' ? 'i' : '').test(words),
+    )).map(([what]) => what);
     if (names.length === 0) continue;
     // A wording kept beside it: a key of the same name with a tail that says touch or app.
     const beside = [...keys].filter((k) => k !== key && k.startsWith(`${key}.`) || [`${key}_touch`, `${key}_app`].includes(k));
@@ -60,7 +63,8 @@ const plain = (words) => words.replace(/\u00a0/g, ' ');
  */
 const SHOWN_ONLY_WITH = [
   { keys: /^menu\.remap\./, file: 'SCREENS-menus.md', sentence: 'shown only with a keyboard', device: 'a keyboard' },
-  { keys: /^menu\.settings\.mouse_/, file: 'GAME-PLAN-settings.md', sentence: 'Shown while a pointer is attached', device: 'a pointer' },
+  // The reason under Hold click to steer belongs to the same pointer-only rows (GAME-PLAN-settings.md l.49–50).
+  { keys: /^menu\.settings\.(?:mouse_|needs_steer$)/, file: 'GAME-PLAN-settings.md', sentence: 'Shown while a pointer is attached', device: 'a pointer' },
 ];
 
 /** The rows of the table of STORES.md section 16 ("What stage 2 adds to each other plan file"), each with its line. */

@@ -26,6 +26,31 @@ const strings = (text as unknown as { strings: Record<string, string> }).strings
 const kept = (): AppWordings => JSON.parse(readFileSync(join(ROOT, BESIDE), 'utf8')) as AppWordings;
 
 describe('the words of the store build (game-plan/STORES.md section 4, "Words")', () => {
+  const pointerKeys = ['menu.settings.mouse_control_mode.label', 'menu.settings.needs_steer'];
+  it('finds Mouse control and the reason under Hold click to steer in the showcase text', () => {
+    const found = touchWordings().listed;
+    expect(found.filter((s) => pointerKeys.includes(s.key))).toEqual(expect.arrayContaining(
+      pointerKeys.map((key) => expect.objectContaining({ key, words: strings[key], names: ['a mouse'] })),
+    ));
+  });
+  it('keeps both Mouse control strings with a pointer, without replacement words', () => {
+    const made = kept().strings;
+    expect(pointerKeys.map((key) => made[key])).toEqual(pointerKeys.map((key) => ({
+      showcase: strings[key], names: ['a mouse'], app: null, state: 'with its device',
+      device: 'a pointer', from: 'game-plan/GAME-PLAN-settings.md l.49',
+    })));
+  });
+  it('reads mouse as a whole word in any case, without folding key names or Wheel in the bestiary', () => {
+    const lore = 'bestiary.enemy_la8_giant_brazen_eye_wheel.lore';
+    expect(strings[lore]).toContain('Brazen Eye-Wheel');
+    const found = touchWordings({ strings: {
+      lower: 'mouse', upper: 'MOUSE!', mixed: '(mOuSe)', embedded: 'dormouse Mousepad',
+      [lore]: strings[lore], ordinary: 'enter the space', keys: 'Enter or Space',
+    } });
+    expect(found.listed.map(({ key, names }) => [key, names])).toEqual([
+      ['lower', ['a mouse']], ['upper', ['a mouse']], ['mixed', ['a mouse']], ['keys', ['a key']],
+    ]);
+  });
   it('M12.16: the strings that name keys, a mouse, a tab or a browser have wordings for touch and for an app, kept beside them', () => {
     expect(existsSync(join(ROOT, BESIDE)), BESIDE).toBe(true);
     // The file is the one the plan and the text file give today.
