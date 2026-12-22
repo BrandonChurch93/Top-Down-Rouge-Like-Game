@@ -327,3 +327,95 @@ describe('CONTROLS: no lesson where none is due, and the rules are not told of o
     });
   }
 });
+
+import { widths } from '../../src/ui/own-words';
+import { handPicture } from './helpers';
+import { RIDES_LOOP_MS } from '../ui/fit/patience';
+
+// O2673 / H14: ordinary carried hand, no animation clock. The hand is
+// owed by the same fixture as above. The surface models the synchronous
+// return from a draw, not a GPU; preparation and credit are the core's.
+describe('upright 100: the tools lesson belongs only to the submitted second hand', () => {
+  for (const mode of ['visible', 'prepared only', 'covered during draw', 'stale'] as const) {
+    it(mode + ': the account changes only when the hand closes', async () => {
+      await widths();
+      const store = new Map<string, string>();
+      const saves = createSaves({ door: memoryDoor(store) });
+      expect(await saves.open()).toMatchObject({ status: 'saved', local: 'new' });
+      const core = createCore({ window: windowOf('phoneUpright'), seed: SEED, saves });
+      const keys = (list: readonly string[]) => list.filter(k => k === FIRST_CARD || k === CARD_TOOLS);
+      const account = (expected: string[]) => {
+        expect(keys(core.ui().lessonsSeen ?? [])).toEqual(expected);
+        expect(keys(saves.account().first_ride)).toEqual(expected);
+      };
+      core.setTextSize(100);
+      core.act(RIDE);
+      expect(toHand(core, FIRST - 1).handNo).toBe(FIRST);
+      expect(laidOn(core)).toEqual([FIRST_CARD]);
+      presentHand(core);
+      account([]);
+      close(core, true);
+      account([FIRST_CARD]);
+
+      expect(oweHand(core)).toBe(true);
+      const hand = toHand(core, FIRST);
+      expect([core.layout().family, core.store.textSizePct(), core.ui().handMoment ?? null,
+        hand.handNo, hand.op, hand.cards.length, hand.cards.some(c => c.held)])
+        .toEqual(['upright_phone', 100, null, FIRST + 1, 1, 3, false]);
+      expect(laidOn(core)).toEqual([CARD_TOOLS]);
+      const { page, frame } = handPicture(core);
+      expect(frame).not.toBeNull();
+      const host = page.items.filter(i => i.kind === 'rect' && i.piece?.part === PLATE && i.alpha > 0);
+      expect(host).toHaveLength(1);
+      const inside = (a: Rect, b: Rect) => a.width > 0 && a.height > 0 && a.x >= b.x && a.y >= b.y
+        && a.x + a.width <= b.x + b.width && a.y + a.height <= b.y + b.height;
+      const plate = host[0]!.rect;
+      expect(inside(plate, core.layout().safe)).toBe(true);
+      expect(page.controls.some(c => laps(c.drawn, plate) || laps(c.hit, plate))).toBe(false);
+      const clean = (v: string) => v.replace(/\s+/g, ' ').trim();
+      const labels = page.items.flatMap(i => i.kind === 'text' && i.alpha > 0
+        && clean(i.text) === words(CARD_TOOLS) ? [i] : []);
+      expect(labels).toHaveLength(1);
+      const label = labels[0]!;
+      expect(label.color.alpha > 0 && label.sizePx > 0 && !label.ends && !label.fade
+        && !label.clip && (label.fit ?? 1) === 1 && inside(label.rect, plate)).toBe(true);
+      expect(clean((label.told ?? [label.text]).join(' '))).toBe(words(CARD_TOOLS));
+      const ranges = page.depths?.filter(d => d.name === 'carried hand lesson/0/' + CARD_TOOLS) ?? [];
+      expect(ranges).toHaveLength(1);
+      const { from, to } = ranges[0]!;
+      expect(page.items.slice(from, to).filter(i => i.kind === 'text')).toEqual([label]);
+      expect(page.items.slice(to).some(i => i.alpha > 0 && laps(i.rect, label.rect))).toBe(false);
+      account([FIRST_CARD]);
+
+      // Return to the identical Text size, but never to this receipt's epoch.
+      if (mode === 'stale') {
+        core.setTextSize(125);
+        expect(core.store.textSizePct()).toBe(125);
+        core.setTextSize(100);
+        expect(core.store.textSizePct()).toBe(100);
+      }
+      if (mode !== 'prepared only') {
+        let visible = true, draws = 0;
+        frame!.submit(page, {
+          visible: () => visible,
+          render(picture) {
+            expect(picture).toBe(page);
+            draws++;
+            if (mode === 'covered during draw') visible = false;
+            return picture;
+          },
+        });
+        expect(draws).toBe(1);
+      }
+      expect(handOf(core)).toBe(hand);
+      account([FIRST_CARD]);
+      close(core, true);
+      const expected = mode === 'visible' ? [FIRST_CARD, CARD_TOOLS] : [FIRST_CARD];
+      account(expected);
+      expect((await saves.retry()).saved).toBe(true);
+      const reopened = createSaves({ door: memoryDoor(new Map(store)) });
+      expect(await reopened.open()).toMatchObject({ status: 'saved', local: 'loaded' });
+      expect(keys(reopened.account().first_ride)).toEqual(expected);
+    }, RIDES_LOOP_MS);
+  }
+});

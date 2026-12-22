@@ -46,7 +46,7 @@
 // NOT HELD HERE: what the account has seen (tests/app/first-hand-lesson.test.ts; it waits on the app's lines of
 // src/app/core.ts, the scaffold builder's). Nothing in this file reads `lessonsSeen`.
 import '../ui/fit/limit-loop';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import type { Core } from '../../src/app/core';
 import type { HandOverlay } from '../../src/sim/contract/index';
@@ -91,7 +91,6 @@ const OWED: Record<number, Record<string, string>> = {
     'wide 1.5': 'on the second hand, short by 44',
     'ipad 1': 'no plate in the second hand\'s file; beside the first card\'s short by 12',
     'ipad 1.25': 'no plate in the second hand\'s file; beside the first card\'s short by 49.5',
-    'phoneUpright 1': 'on the second hand, short by 46',
     'phoneUpright 1.25': 'no plate in the second hand\'s file; beside the first card\'s short by 59',
     'phoneUpright 1.5': 'on the second hand, short by 34.5',
     'phoneSideways 1.25': 'no plate in the second hand\'s file; on the first, one plate with the first card\'s, short by 22',
@@ -250,6 +249,116 @@ function tell(window: string, scale: number): Told {
   toHand(core, opened.handNo);
   return { files, first, second: look(core) };
 }
+// The assisted second hand of tell(), not an earned level or a submission.
+import { firstHandLesson, handLessonLaid } from '../../src/ui/binders/first-hand-lesson';
+
+function portraitDeal(seed: number) {
+  const core = makeCore('phoneUpright', seed);
+  core.setTextSize(100);
+  core.act(RIDE);
+  expect(toHand(core, FIRST - 1).handNo).toBe(FIRST);
+  close(core);
+  oweHand(core);
+  const hand = toHand(core, FIRST);
+  expect([hand.handNo, hand.op, hand.cards.length, core.ui().handMoment ?? null]).toEqual([2, 1, 3, null]);
+  expect(firstHandLesson(core.state()!, core.ui())).toMatchObject({ moment: HAND_MOMENTS.second, keys: [CARD_TOOLS] });
+  return { core, hand };
+}
+
+function portraitDraw(core: Core, warmFit: boolean) {
+  const at = look(core), { page, placed } = at;
+  const standard = layoutFile('level_up', 'hand_standard', 'upright_phone', 1);
+  const native = layoutFile(LESSONS, HAND_MOMENTS.second, 'upright_phone', 1);
+  expect(at.source).toEqual(standard);
+  const rows = handCards((warmFit ? native : standard).elements);
+  const cards = page.controls.filter(c => c.id.startsWith('card:'));
+  const rects = (part: string) => page.items.flatMap(i => i.kind === 'rect' && i.alpha > 0
+    && !i.clip && i.piece?.part === part ? [i.rect] : []);
+  expect(cards.map(c => [c.id, c.name, c.drawn, c.hit, c.unseen])).toEqual(rows.map((e, i) => {
+    const r = placed(e.box!);
+    return ['card:' + i, at.names[i], r, r, false];
+  }));
+  expect(rects('card.frame.default')).toEqual(rows.map(e => placed(e.box!)));
+  expect(rects('well.art')).toEqual(rows.map(e => {
+    const b = e.children!.find(k => k.part === 'well.art')!.box!;
+    return placed([e.box![X]! + b[X]!, e.box![Y]! + b[Y]!, b[W]!, b[H]!]);
+  }));
+  const keys = warmFit ? [CARD_TOOLS] : [];
+  expect(at.plates).toEqual(warmFit ? [{ rect: placed(plateBox(native, CARD_TOOLS)!), keys }] : []);
+  expect(page.items.filter(i => i.kind === 'text' && i.alpha > 0 && i.text === words(CARD_TOOLS))).toHaveLength(keys.length);
+  expect(handLessonLaid(core.state()!, core.ui(), core.screen(), core.layout().family, core.store.textSizePct())).toEqual(keys);
+  return at;
+}
+
+// First in this module. No await, import or reset between the cold check and draw.
+it('O2673 upright 100: the same due hand keeps the standard rows until its widths arrive', async () => {
+  const { core, hand } = portraitDeal(showcase.seed);
+  const before = structuredClone(hand);
+  expect(lineMeasure('ink_text')).toBeNull();
+  portraitDraw(core, false);
+  await widths();
+  expect(lineMeasure('ink_text')).not.toBeNull();
+  portraitDraw(core, true);
+  expect(handOf(core)).toEqual(before);
+}, RIDES_LOOP_MS);
+
+it('O2673 upright 100: a dealt body and partner too tall at full size keep all three standard rows', async () => {
+  await widths();
+  const native = handCards(layoutFile(LESSONS, HAND_MOMENTS.second, 'upright_phone', 1).elements);
+  // Select by the real words alone, never by the decision under test.
+  // Body + partner: 4 + 1 needs 75.5 pt; 3 + 2 needs 73.5 pt.
+  const measure = lineMeasure('ink_text')!;
+  const samples = native.flatMap(e => e.children!);
+  const stat = samples.find(e => e.name.endsWith(' stat 1'))!;
+  const feet = samples.filter(e => e.text_key?.startsWith('run.card.partner_'));
+  const step = Math.min(...feet.map(e => e.box![H]!));
+  const footOf = (e: LayoutElement) => e.box![Y]! + e.box![H]!;
+  const gaps = native.map(e => {
+    const parts = e.children!;
+    const bodyEnd = Math.max(...parts.filter(k => / (stat \d+|description)$/.test(k.name)).map(footOf));
+    return parts.find(k => k.name.endsWith(' foot rule'))!.box![Y]! - bodyEnd;
+  });
+  for (let offset = 0; offset < 32; offset++) {
+    const { core, hand } = portraitDeal(showcase.seed + offset);
+    for (const [i, card] of hand.cards.entries()) {
+      if (card.kind !== 'relic' || !card.item || !card.isNew) continue;
+      const partner = partnerLine(card.kind, card.item);
+      if (!partner) continue;
+      const body = bodyLines(card.kind, card.item, card.rank, core.state()!.meta.level.land).map(l => words(l.key, l.vars));
+      const last = words(partner.key, partner.vars);
+      const sample = feet.find(e => Object.keys(e.vars!).length === Object.keys(partner.vars).length)!;
+      const minimum = (s: string, e: LayoutElement) => measure(s, e.size!) > e.box![W]! ? 2 : 1;
+      const need = body.reduce((n, s) => n + minimum(s, stat) * stat.box![H]!, 0) + minimum(last, sample) * step;
+      const kids = native[i]!.children!;
+      const top = kids.find(e => / (stat \d+|description)$/.test(e.name))!.box![Y]!;
+      const rule = kids.find(e => e.name.endsWith(' foot rule'))!.box![Y]!;
+      const first = kids.find(e => / foot \d+$/.test(e.name))!.box![Y]!;
+      const room = footOf(feet[i]!) - top - Math.min(...gaps) - (first - rule);
+      if (need <= room) continue;
+      expect(room).toBe([73, 68, 75][i]);
+      expect(need, card.item).toBeGreaterThan(room);
+      // The stock binder can already reduce text (even 75.5 exceeds the
+      // third stock row's 75). Require its intact fallback and no lesson
+      // candidate, not a new size rule or a claim about submission credit.
+      const at = portraitDraw(core, false);
+      const r = at.page.controls.find(c => c.id === 'card:' + i)!.drawn;
+      const ink = at.page.items.flatMap(t => t.kind === 'text' && t.alpha > 0 && t.color.alpha > 0 && t.sizePx > 0
+        && !t.clip && !t.fade && !t.ends && t.rect.x >= r.x && t.rect.y >= r.y
+        && t.rect.x + t.rect.width <= r.x + r.width && t.rect.y + t.rect.height <= r.y + r.height ? [t] : []);
+      const clean = (s: string) => s.replace(/\u2060/g, '').replace(/\s+/g, ' ').trim();
+      for (const s of [...body, last]) {
+        const matches = ink.filter(t => t.text === s);
+        expect(matches, card.item + ' ' + s).toHaveLength(1);
+        const t = matches[0]!, rows = t.told ?? [t.text];
+        expect(rows.length).toBeLessThanOrEqual(t.lines);
+        expect(clean(rows.join(' '))).toBe(clean(s));
+      }
+      return;
+    }
+  }
+  throw new Error('No genuine over-budget second hand in the bounded seed sample');
+}, RIDES_LOOP_MS);
+
 /** Each ride is ridden once and read by every test of its window and Text size. */
 const rides = new Map<string, Told>();
 function told(window: string, scale: number): Told {
@@ -266,6 +375,8 @@ describe('the first hand\'s lessons stand in every window at every Text size, th
   for (const window of WINDOW_NAMES) for (const scale of textScales()) {
     describe(`${window} at ${scale}`, () => {
       const cell = `${window} ${scale}`;
+      // The upright H2 row needs measured words. Keep cold reads out of this one cached ride.
+      if (cell === 'phoneUpright 1') beforeAll(() => widths());
       clause(1, cell, '1. the first card\'s plate stands on the first hand, with its words, at its file\'s own place', () => {
         const { files, first } = told(window, scale);
         const box = plateBox(files.first, FIRST_CARD);
@@ -304,8 +415,9 @@ describe('the first hand\'s lessons stand in every window at every Text size, th
     });
   }
 
-  it('5. the table: one row a window and a Text size', () => {
+  it('5. the table: one row a window and a Text size', async () => {
     for (const window of WINDOW_NAMES) for (const scale of textScales()) {
+      if (window === 'phoneUpright' && scale === 1) await widths();
       const { files, first, second } = told(window, scale);
       const onFirst = stood(first, CARD_TOOLS) !== null;
       const tools = onFirst ? first : second;
@@ -324,7 +436,7 @@ describe('the first hand\'s lessons stand in every window at every Text size, th
 
 // Ordinary composition only. Never infer a receipt from a plate. Observe before
 // consulting OWED. This checks draw commands, not raster ink or legibility.
-it('O2673 ordinary draws: only the recorded physical shortfalls remain', () => {
+it('O2673 ordinary draws: only the recorded physical shortfalls remain', async () => {
   type Reasons = Record<string, [string, ...number[]]>;
   const found: Reasons = {};
   const foot = (b: readonly number[]) => b[Y]! + b[H]!;
@@ -333,6 +445,7 @@ it('O2673 ordinary draws: only the recorded physical shortfalls remain', () => {
     && a.x + a.width <= b.x + b.width && a.y + a.height <= b.y + b.height;
   for (const window of WINDOW_NAMES) for (const scale of textScales()) {
     const cell = window + ' ' + scale;
+    if (cell === 'phoneUpright 1') await widths();
     const { first, second, files } = told(window, scale);
     expect([first.hand, second.hand], cell).toEqual([FIRST, FIRST + 1]);
     const pair = [FIRST_CARD, CARD_TOOLS];
@@ -405,7 +518,18 @@ it('O2673 ordinary draws: only the recorded physical shortfalls remain', () => {
       const ask = above && least !== null ? foot(above) + least - top : null;
       const high = above && stood(at, upper ? FIRST_CARD : CARD_TOOLS);
       const low = tool && tool !== above && stood(at, CARD_TOOLS) ? tool : null;
-      const limit = low ? Math.min(air, low[Y]! - end) : air;
+      // Only this lower plate uses the lesson's own three rows. Keep the
+      // shift-only counterfactual against the standard hand, not the cure.
+      const native = at === second && cell === 'phoneUpright 1';
+      let rowEnd = end;
+      if (native) {
+        if (!low || above) throw new Error(why + ' missing lower tools lesson');
+        expect(mark, why).toBe(top);
+        expect(end - low[Y]!, why + ' short by shift alone').toBe(46);
+        rowEnd = Math.max(...handCards(file.elements).map(e => foot(e.box!)));
+        expect(rowEnd, why).toBeLessThan(low[Y]!);
+      }
+      const limit = low ? Math.min(air, low[Y]! - rowEnd) : air;
       const shift = Math.min(limit, high && ask !== null ? Math.max(0, ask) : 0);
       const origin = at.placed([0, 0, 0, 0]).y;
       const units = (y: number) => (y - origin) / at.unit;
@@ -422,7 +546,7 @@ it('O2673 ordinary draws: only the recorded physical shortfalls remain', () => {
       for (const [i, c] of primary.entries()) expect(pieces(rows[i]!.part!), why).toContainEqual(c.drawn);
       near(units(crest), top + shift);
       near(units(at.begin), units(crest));
-      near(units(bottom), end + shift);
+      near(units(bottom), rowEnd + shift);
       if (high && above && least !== null) {
         if (room === null) throw new Error(why + ' missing drawn gap');
         const gap = top + shift - foot(above);
@@ -478,4 +602,216 @@ it('O2673 ordinary draws: only the recorded physical shortfalls remain', () => {
     }
   }
   expect(found).toEqual(named);
+}, RIDES_LOOP_MS);
+
+// Read a fresh ordinary ride with the type table present. Nothing submitted;
+// plate identity is a draw assertion, not evidence of account credit.
+import { widths, lineMeasure } from '../../src/ui/own-words';
+import { nameOf } from '../../src/ui/words';
+import { itemAddress } from '../../src/ui/item-art';
+import { bodyLines, partnerItems, partnerLine } from '../../src/ui/card-lines';
+import { cardTold, toolTold } from '../../src/sim/cards/told';
+import { factsOf } from '../../src/sim/weapons/recipes';
+import { SKIP_FLOOR_XP } from '../../src/sim/cards/index';
+import { settingNumber } from '../../src/data/index';
+import { iconWidth } from '../../src/ui/beside';
+import { COMMITTED } from '../../src/ui/kit-register';
+import faceInk from '../../src/ui/face-ink.json';
+import { baseUnder, capsOf, stemRows, tailOf, tailRow } from '../../src/ui/strip-words';
+
+it('O2673 upright 100: the second hand keeps its three live offers above the native tools lesson', async () => {
+  await widths();
+  const core = makeCore('phoneUpright');
+  core.setTextSize(100);
+  core.act(RIDE);
+  expect(toHand(core, FIRST - 1).handNo).toBe(FIRST);
+  const first = look(core);
+  expect(first.plates.map(p => p.keys)).toEqual([[FIRST_CARD]]);
+  expect(roomOn(first)).toBe(6);
+  close(core);
+  oweHand(core);
+  const h = toHand(core, FIRST), state = core.state()!;
+  expect([h.handNo, h.op, core.layout().family, core.store.textSizePct()]).toEqual([2, 1, 'upright_phone', 100]);
+  const at = look(core), { page, placed, unit } = at, { safe } = core.layout();
+  const file = layoutFile(LESSONS, 'teach_second_hand', 'upright_phone', 1);
+  expect(at.source).toEqual(layoutFile('level_up', 'hand_standard', 'upright_phone', 1));
+  const lesson = platesOf(file.elements)[0]!, line = lesson.lines[0]!;
+  expect(lesson.lines.map(l => l.text_key)).toEqual([CARD_TOOLS]);
+  expect([unit, lesson.plate.box]).toEqual([3, [35, 628.5, 323, 50.5]]);
+  expect(line).toMatchObject({ box: [24, 0, 275, 50.5], style: 'small_bold', size: 16,
+    scales: true, lines: 2, break: 'sentence', text_key: 'run.teach.first_card_tools' });
+  const studs = lesson.plate.children!.filter(e => e.part === 'plate.lesson.stud');
+  expect(studs.map(e => e.box)).toEqual([[6, 22.5, 6, 6], [311, 22.5, 6, 6]]);
+  expect(lesson.plate.children!).toHaveLength(3);
+  expect(lesson.plate.children!).toContainEqual(line);
+  const plate = placed(lesson.plate.box!);
+  const child = (parent: Rect, el: LayoutElement): Rect => ({
+    x: parent.x + el.box![X]! * unit, y: parent.y + el.box![Y]! * unit,
+    width: el.box![W]! * unit, height: el.box![H]! * unit,
+  });
+  const inside = (a: Rect, b: Rect) => a.x >= b.x && a.y >= b.y
+    && a.x + a.width <= b.x + b.width && a.y + a.height <= b.y + b.height;
+  const clear = (i: typeof page.items[number]) => i.alpha > 0 && !i.clip && !i.ends && !i.fade
+    && i.rect.width > 0 && i.rect.height > 0 && inside(i.rect, safe);
+  const clean = (s: string) => s.replace(/\u2060/g, '').replace(/\s+/g, ' ').trim();
+  const labels = page.items.flatMap(t => t.kind === 'text' && clear(t) && t.color.alpha > 0 && t.sizePx > 0 ? [t] : []);
+  const said = (t: typeof labels[number]) => clean((t.told ?? [t.text]).join(' '));
+  const parts = (...ids: string[]) => page.items.flatMap(i => i.kind === 'rect' && clear(i)
+    && i.piece && ids.includes(i.piece.part) ? [i] : []);
+  const boxes = (...ids: string[]) => parts(...ids).map(i => i.rect);
+  // Find the copy before testing its bounds: a protruding child must fail as such.
+  const rowsDue = ['Reroll, Banish and Hold use charges.', 'Skip is free.'];
+  const expectedCopy = words(CARD_TOOLS);
+  expect(expectedCopy).toBe(rowsDue.join(' '));
+  const copy = page.items.flatMap(i => i.kind === 'text' && (i.text === expectedCopy || said(i) === expectedCopy) ? [i] : []);
+  expect(copy, 'the tools lesson is due exactly once on H2').toHaveLength(1);
+  const t = copy[0]!;
+  expect([t.text, t.told?.map(clean), t.sizePx, t.fit ?? 1, t.lines, t.lineHeight])
+    .toEqual([expectedCopy, rowsDue, line.size! * unit, 1, line.lines, 1.2]);
+  expect([t.weight, t.valign, t.align, t.unit]).toEqual([700, 'middle', 'center', unit]);
+  expect(labels).toContain(t);
+  expect(at.plates).toEqual([{ rect: plate, keys: [CARD_TOOLS] }]);
+  expect(boxes(lesson.plate.part!)).toEqual([plate]);
+  expect(boxes('plate.lesson.stud')).toEqual(studs.map(e => child(plate, e)));
+  expect(inside(t.rect, plate), 'the full tools child must stay inside its native plate').toBe(true);
+  expect(labels.filter(l => laps(l.rect, plate)).map(said)).toEqual([expectedCopy]);
+  // The authored child defines the middle, not a full-height box to shift off the plate.
+  const authored = child(plate, line), middle = authored.y + authored.height / 2;
+  const pitch = t.sizePx * 1.2, high = pitch * rowsDue.length;
+  const under = baseUnder(pitch, { rise: Math.round(faceInk.rise * t.sizePx / unit),
+    fall: Math.round(faceInk.fall * t.sizePx / unit), unit });
+  const cap = capsOf(t.sizePx, t.weight);
+  expect(cap).not.toBeNull();
+  const capRows = Math.round(cap!) + 1;
+  const shift = (pitch + capRows) / 2 - under;
+  const epsilon = 8 * Number.EPSILON * middle;
+  expect([t.rect.x, t.rect.width]).toEqual([authored.x, authored.width]);
+  expect(Math.abs(t.rect.height - high)).toBeLessThanOrEqual(epsilon);
+  expect(Math.abs(t.rect.y - (middle - high / 2 + shift))).toBeLessThanOrEqual(epsilon);
+
+  // The painter snaps the first baseline to the nearest unit. Enclose either
+  // raster phase of the next row, not an assumed direction of pixel rounding.
+  const base = Math.round((t.rect.y + (t.rect.height - high) / 2 + under) / unit) * unit;
+  const last = base + pitch;
+  const stems = stemRows(t.sizePx, t.weight);
+  expect(stems).not.toBeNull();
+  let previous = t.rect.y;
+  for (const [i, row] of rowsDue.entries()) {
+    const tail = tailOf(row, t.sizePx, t.weight);
+    expect(tail).not.toBeNull();
+    const top = Math.floor(base + i * pitch) - Math.max(stems!, capRows);
+    const bottom = tailRow(Math.ceil(base + i * pitch), tail!) + 1;
+    expect(top, row).toBeGreaterThan(previous);
+    expect(bottom, row).toBeLessThan(t.rect.y + t.rect.height);
+    previous = bottom;
+  }
+  for (const end of [Math.floor(last), Math.ceil(last)]) {
+    const optical = (base - capRows + end) / 2;
+    expect(Math.abs(optical - middle)).toBeLessThanOrEqual(unit / 2 + Math.abs(end - last) / 2 + epsilon);
+  }
+  function whole(l: typeof t, size: number) {
+    const lines = l.told ?? [l.text], measure = lineMeasure('small', l.weight, l.tracking)!;
+    const icon = l.icon ? iconWidth(COMMITTED, l.icon.piece, l.icon.h) + l.icon.gap : 0;
+    expect([l.sizePx, l.fit ?? 1, said(l)], l.text).toEqual([size * unit, 1, clean(l.text)]);
+    expect(lines.length, l.text).toBeLessThanOrEqual(l.lines);
+    for (const row of lines) expect(measure(row, l.sizePx) + icon, row).toBeLessThanOrEqual(l.rect.width);
+    expect(lines.length * l.sizePx * l.lineHeight, l.text).toBeLessThanOrEqual(l.rect.height);
+    expect(labels.filter(o => o !== l && laps(o.rect, l.rect)), l.text).toEqual([]);
+    expect(page.items.slice(page.items.indexOf(l) + 1).some(i => i.kind !== 'text' && i.alpha > 0
+      && (i.piece || i.art || i.fill?.alpha || i.stroke?.alpha) && laps(i.rect, l.rect)), l.text + ' covered').toBe(false);
+  }
+  whole(t, line.size!);
+
+  const rows = handCards(file.elements);
+  const cards = page.controls.filter(c => c.id.startsWith('card:'));
+  const tools = page.controls.filter(c => c.id.startsWith('run.card.tool_'));
+  expect([rows.length, cards.length, tools.length, new Set(h.cards.map(c => c.item)).size]).toEqual([3, 3, 4, 3]);
+  expect(labels.filter(l => said(l) === clean(words('run.card.title')))).toHaveLength(1);
+  expect(boxes('card.frame.default')).toEqual(rows.map(e => placed(e.box!)));
+  const art = (r: Rect) => page.items.flatMap(i => i.kind !== 'text' && i.art && clear(i) && inside(i.rect, r)
+    ? [i.art.address] : []).sort();
+  const pips = (r: Rect) => parts('pips').filter(i => inside(i.rect, r));
+  const filled = (r: Rect) => pips(r).filter(i => i.piece!.state?.includes('filled')).length;
+  const rack = at.source.elements.find(e => e.name === 'build strip')!;
+  const slots = boxes('slot.hud', 'slot.hud.final');
+  expect(slots).toHaveLength(12);
+  expect(slots).toEqual(rack.children!.filter(e => e.part === 'slot').map(e => child(placed(rack.box!), e)));
+  for (const [i, r] of slots.entries()) {
+    const worn = i < slots.length / 2 ? state.build.weapons[i] : state.build.relics[i - slots.length / 2];
+    expect([art(r), filled(r)]).toEqual([worn ? [itemAddress(worn.item)] : [], worn?.rank ?? 0]);
+  }
+  const hud = ['bar.health.track', 'bar.xp.track', 'plate.level', 'button.iconbox.pause'].map(id => {
+    const before = first.page.items.flatMap(i => i.kind === 'rect' && i.piece?.part === id && clear(i) ? [i.rect] : []);
+    expect(before).toHaveLength(1);
+    expect(boxes(id)).toEqual(before);
+    return before[0]!;
+  });
+  const other = page.controls.filter(c => !cards.includes(c) && !tools.includes(c));
+  const groups: Rect[][] = [[plate], [...slots, ...hud, ...other.flatMap(c => [c.drawn, c.hit])]];
+  for (const [i, c] of cards.entries()) {
+    const row = rows[i]!, r = placed(row.box!), card = h.cards[i]!, id = card.item!;
+    expect(['weapon', 'relic']).toContain(card.kind);
+    expect(card.held).toBe(false);
+    expect(id).toBeTruthy();
+    expect(c).toMatchObject({ id: 'card:' + i, name: 'card ' + id, enabled: true, unseen: false, drawn: r, hit: r });
+    const pic = child(r, row.children!.find(e => e.name.endsWith(' art'))!);
+    expect(boxes('well.art')).toContainEqual(child(r, row.children!.find(e => e.part === 'well.art')!));
+    expect(page.items.flatMap(i => i.kind === 'rect' && clear(i) && i.art?.address === itemAddress(id)
+      && inside(i.rect, r) ? [i.rect] : [])).toEqual([pic]);
+    expect(art(r)).toEqual([id, ...partnerItems(card.kind, id)].map(itemAddress).sort());
+    expect([pips(r).length, filled(r)]).toEqual([5, card.rank]);
+    const { mount, ready } = cardTold(state, card);
+    const badges = parts('pill.dark.plain', 'ribbon.card').filter(i => c.over.includes(i));
+    const tags = [card.kind, ...(card.isNew ? [id === state.meta.start.loan ? 'found' : 'new'] : []),
+      ...(mount ? ['mutation'] : []), ...(ready ? ['evolve_ready'] : [])];
+    if (tags.length > 3) tags.splice(1, 1);
+    expect(badges.map(b => labels.filter(l => c.over.includes(l) && inside(l.rect, b.rect)).map(said)))
+      .toEqual(tags.map(k => [words('run.card.badge_' + k)]));
+    const sample = row.children!.find(e => e.name.startsWith('badge '))!;
+    for (const b of badges) {
+      expect([b.rect.y, b.rect.height, laps(b.rect, r)]).toEqual([child(r, sample).y, child(r, sample).height, true]);
+      whole(labels.find(l => c.over.includes(l) && inside(l.rect, b.rect))!, sample.size!);
+    }
+    const partner = partnerLine(card.kind, id)!;
+    const face = labels.filter(l => inside(l.rect, r));
+    const rank = card.isNew ? words('run.card.rank_new') : words('run.card.rank_change', { from: card.rank - 1, to: card.rank });
+    const body = bodyLines(card.kind, id, card.rank, state.meta.level.land).map(l => words(l.key, l.vars));
+    const expected = [nameOf(id), ...(card.kind === 'weapon' ? [words('card.element.' + factsOf(id)!.element.toLowerCase())] : []),
+      rank, ...body,
+      ...(mount ? [words('run.card.mutation_line', { stage: words('card.mutation.' + mount.id + '.name') })] : []),
+      words(partner.key, partner.vars)];
+    expect(face.map(said).sort(), id).toEqual(expected.map(clean).sort());
+    for (const l of face) {
+      const slot = said(l) === clean(nameOf(id)) ? / name$/ : [rank, ...body].map(clean).includes(said(l))
+        ? / rank words$/ : / foot \d+$/;
+      whole(l, row.children!.find(e => slot.test(e.name))!.size!);
+    }
+    groups.push([c.drawn, c.hit, ...c.over.map(i => i.rect)]);
+  }
+  expect((plate.y - Math.max(...cards.map(c => c.drawn.y + c.drawn.height))) / unit).toBe(10.5);
+  const ready = toolTold(state, h);
+  const old = first.page.controls.filter(c => c.id.startsWith('run.card.tool_'));
+  expect(old).toHaveLength(4);
+  for (const [i, key] of (['reroll', 'hold', 'banish', 'skip'] as const).entries()) {
+    const c = tools[i]!, r = old[i]!.drawn;
+    expect(c).toMatchObject({ id: 'run.card.tool_' + key, name: 'tool ' + key, drawn: r, hit: r,
+      unseen: false, enabled: ready[key] === 'ready' });
+    expect(c.hit).toEqual(old[i]!.hit);
+    expect(boxes('icon.tool.' + key, 'icon.tool.' + key + '.light').filter(b => inside(b, r))).toHaveLength(1);
+    const rim = boxes('button.round.iron', 'button.round.lit', 'button.round.gold').filter(b => inside(b, r));
+    const count = boxes(key === 'skip' ? 'badge.count.wide' : 'badge.count').filter(b => laps(b, r));
+    expect([rim.length, count.length, rim[0]?.width, rim[0]?.height]).toEqual([1, 1, r.width, r.width]);
+    const prior = first.page.items.flatMap(v => v.kind === 'rect' && clear(v) && laps(v.rect, r)
+      && (v.piece?.part.startsWith('button.round.') || v.piece?.part.startsWith('badge.count')) ? [v.rect] : []);
+    expect([...rim, ...count]).toEqual(prior);
+    const xp = Math.max(SKIP_FLOOR_XP, Math.floor(h.cost * settingNumber('skip_xp_share')));
+    const ink = labels.filter(l => inside(l.rect, count[0]!));
+    expect(ink.map(said)).toEqual([key === 'skip' ? clean(words('run.card.tool_skip_xp', { xp })) : String(state.charges[key])]);
+    whole(ink[0]!, 11);
+    groups.push([r, c.hit, ...rim, ...count, ...c.over.map(i => i.rect)]);
+  }
+  for (const [i, group] of groups.entries()) for (const r of group) {
+    expect(inside(r, safe)).toBe(true);
+    expect(groups.slice(i + 1).flat().filter(b => laps(r, b))).toEqual([]);
+  }
 }, RIDES_LOOP_MS);
