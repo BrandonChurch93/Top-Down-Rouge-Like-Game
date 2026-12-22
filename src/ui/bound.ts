@@ -5,7 +5,7 @@
 import type { BinderModule } from './bind';
 import { underTrouble } from './binders/g2/banner-room';
 import { ordinaryFirstGear } from './binders/g2/hand-arcade-wide';
-import { ordinaryTabletRows } from './binders/g2/hand-cloister';
+import { ordinaryTabletRows } from './binders/g2/hand-cloister-rows';
 import { ordinaryGuild } from './binders/g2/hand-guild';
 import { secondNave } from './binders/g2/hand-nave';
 import { ordinaryTympanum } from './binders/g2/hand-tympanum';
