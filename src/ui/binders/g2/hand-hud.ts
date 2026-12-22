@@ -2,7 +2,7 @@
 // carried tablet's XP well. No live screen selection, extra strip or flight.
 import { settingNumber } from '../../../data/index';
 import { views } from '../../../data/views';
-import type { HandCard, State } from '../../../sim/contract/types';
+import type { State } from '../../../sim/contract/types';
 import { bindHud, bossStands, each, xpShare } from '../../bind';
 import { boundHandFrame } from '../../bound';
 import { HAND_STANDARD, runScreen } from '../../flow';
@@ -121,40 +121,4 @@ export function bindGeneratedHud(
   elements.splice(start, end - start, ...on);
 }
 
-export interface GeneratedHudTarget {
-  /** Ring around the whole slot or readout, and destination of the picture. */
-  about: number[];
-  to: number[];
-  pin: 'top_left' | 'top_right';
-}
-
-const visible = (e: LayoutElement) => !e.hidden && (e.opacity ?? 1) > 0;
-
-/**
- * A non-drawing lookup for the chosen card (frame.before in a chain). The
- * caller maps both boxes by their pin before interpolating from the card.
- * A chain may already hold the item; prefer its real place to a new hole.
- */
-export function generatedHudTarget(
-  elements: readonly LayoutElement[], state: State, card: HandCard,
-): GeneratedHudTarget | null {
-  const supply = card.kind === 'heal' || card.kind === 'gold';
-  let target: LayoutElement | undefined;
-  if (supply) {
-    target = elements.find(e => visible(e) && (card.kind === 'heal' ? e.part === 'bar.health.track' : e.text_key === 'run.hud.gold'));
-  } else {
-    if (card.item === null) return null;
-    const slots = card.kind === 'weapon' ? state.build.weapons : state.build.relics;
-    const held = slots.findIndex(s => s.item === card.item);
-    if (held < 0 && !card.isNew) return null;
-    const place = (held < 0 ? slots.length : held) + 1;
-    target = elements.find(e => visible(e) && e.name === card.kind + ' slot ' + place);
-  }
-  if (!target?.box || (target.pin !== 'top_left' && target.pin !== 'top_right')) return null;
-  const about = [...target.box];
-  const [x, y, width, height] = about;
-  if (supply) return { about, to: [x + (width - height) / 2, y, height, height], pin: target.pin };
-  const art = target.children?.find(e => visible(e) && e.picture !== undefined)?.box;
-  const to = art ? [x + art[0]!, y + art[1]!, art[2]!, art[3]!] : [...about];
-  return { about, to, pin: target.pin };
-}
+export { generatedHudTarget, type GeneratedHudTarget } from './hand-cloister-rows';
