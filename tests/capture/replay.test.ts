@@ -11,6 +11,7 @@ import {
 import { proveFile } from '../../tools/replay.mjs';
 import { REPLAY_FORMAT, buildData, firstRideStart, optionOn, stubModules } from '../../src/sim/contract/index';
 import type { InputBody, ReplayFile, RunStart } from '../../src/sim/contract/index';
+import type { createSim } from '../../src/sim/index';
 
 /**
  * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
@@ -86,6 +87,57 @@ describe('a replay played again headless', () => {
     expect(two.hash).toBe(one.hash);
     const other = playFile(rules, handMade(8, null), stubs);
     expect(other.hash).not.toBe(one.hash);
+  });
+
+  it('two plays differ when the state differs for just one gate tick between checkpoints', () => {
+    const inputs = structuredClone(short.inputs);
+    const a = playFile(rules, short, stubs);
+    const gateTick = rules.data.stepHz;
+    expect(short.checkpoints.some((c) => c.gateTick === gateTick)).toBe(false);
+    const injected: number[] = [];
+    const restored: number[] = [];
+    const logged: ReplayFile['inputs'][] = [];
+    const create: typeof createSim = rules.sim.createSim;
+    const withDrift: typeof createSim = (...args) => {
+      const run = create(...args);
+      const step = run.step.bind(run);
+      let restore: (() => void) | undefined;
+      run.step = (bodies) => {
+        // Only the caller sees the changed state, never the next step of the loop.
+        if (restore) {
+          restore();
+          restore = undefined;
+        }
+        const report = step(bodies);
+        if (run.state.run.gateTick === gateTick) {
+          expect(report.checkpoints).toHaveLength(0);
+          const before = run.hash();
+          const options = run.state.options;
+          run.state.options = { ...options, quickChests: !optionOn(run.state, run.data, 'quickChests') };
+          expect(run.hash()).not.toBe(before);
+          injected.push(run.state.run.gateTick);
+          restore = () => {
+            run.state.options = options;
+            expect(run.hash()).toBe(before);
+            restored.push(run.state.run.gateTick);
+          };
+        }
+        if (run.state.run.gateTick === short.steps) logged.push(run.replay().inputs);
+        return report;
+      };
+      return run;
+    };
+    const b = playFile({ ...rules, sim: { ...rules.sim, createSim: withDrift } }, short, stubs);
+    expect(injected).toEqual([gateTick]);
+    expect(restored).toEqual([gateTick]);
+    expect(short.inputs).toEqual(inputs);
+    expect(logged).toEqual([inputs]);
+    expect(a.checkpoints).toEqual(short.checkpoints);
+    expect(b.checkpoints).toEqual(a.checkpoints);
+    expect(b.end).toEqual(a.end);
+    expect(b.steps).toBe(a.steps);
+    expect(b.hash).toBe(a.hash);
+    expect(comparePlay(b, a).equal).toBe(false);
   });
 
   it('a run recorded before its end is played to its last step and no further', () => {
