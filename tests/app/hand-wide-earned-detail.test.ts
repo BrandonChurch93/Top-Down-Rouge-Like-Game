@@ -4870,7 +4870,10 @@ async function pc125QuickDeparture(calm: boolean, probe?: 'rapid' | 'relic') {
     const inset = base.children!.filter(e => e.name === slot.name + ' art');
     expect(inset.map(e => [e.fit, e.box])).toEqual([['contain', [6, 6, 60, 60]]]);
   }
-  const native = pinnedRect(layout, { x: x + 6, y: y + 6, width: 60, height: 60 }, 'top_left');
+  // The plate owns the rim and light. Only its field art child receives the flight.
+  const child = home[0]!.children!.find(e => e.name === slot.name + ' art')!;
+  const [dx, dy, artW, artH] = child.box! as [number, number, number, number];
+  const native = pinnedRect(layout, { x: x + dx, y: y + dy, width: artW, height: artH }, 'top_left');
   const whole = (i: Item) => i.alpha === 1 && inside(i.rect, layout.safe) && (!i.clip || inside(i.rect, i.clip));
   const inSlot = (pictures: typeof held.pictures) => pictures.filter(i => i.art && meets(i.rect, end));
   function arrived(pictures: typeof held.pictures, at: string) {
@@ -4905,6 +4908,7 @@ async function pc125QuickDeparture(calm: boolean, probe?: 'rapid' | 'relic') {
   expect([first, stop, steps]).toEqual([8, 23, 24]);
   const gold = detailStyles.focus_ring, frames: number[] = [], rings: number[] = [];
   const expected: number[] = [], actual: unknown[] = [], wanted: unknown[] = [];
+  const tail: Rect[] = [];
   const round = (r: Rect) => [r.x, r.y, r.width, r.height].map(v => Math.round(v * 10000));
   for (let step = 0; step < steps; step++) {
     const m = c.ui().handMoment!, at = 'PC125 ' + code + ' choice ' + step;
@@ -4950,9 +4954,20 @@ async function pc125QuickDeparture(calm: boolean, probe?: 'rapid' | 'relic') {
       lit: stroke.map(i => [i.stroke!.alpha, whole(i), i.rect]) });
     const k = t === null ? 0 : t * t * (3 - 2 * t);
     const mix = (a: number, b: number) => a + k * (b - a);
-    const box = { x: mix(start.x, end.x), y: mix(start.y, end.y),
-      width: mix(start.width, end.width), height: mix(start.height, end.height) };
-    if (t !== null) expected.push(step);
+    const box = { x: mix(start.x, native.x), y: mix(start.y, native.y),
+      width: mix(start.width, native.width), height: mix(start.height, native.height) };
+    if (t !== null) {
+      expected.push(step);
+      expect(free, at).toHaveLength(1);
+      const moving = free[0]!.rect;
+      expect(free[0]!.art?.fit, at).toBe('contain');
+      if (step === first) expect(moving, at).toEqual(start);
+      // Shrink the picture, not the path: its centre still targets the plate centre.
+      expect(moving.x + moving.width / 2, at).toBeCloseTo(mix(start.x + start.width / 2, end.x + end.width / 2), 4);
+      expect(moving.y + moving.height / 2, at).toBeCloseTo(mix(start.y + start.height / 2, end.y + end.height / 2), 4);
+      if (step >= stop - 2) tail.push({ ...moving });
+    }
+    if (settled) tail.push({ ...settled.rect });
     wanted.push({ step, cues: calm ? ['lit'] : t === null ? [] : ['flight'], copies,
       fly: t === null ? [] : [[address, true, round(box)]], lit: calm ? [[1, true, end]] : [] });
     c.step();
@@ -4980,6 +4995,16 @@ async function pc125QuickDeparture(calm: boolean, probe?: 'rapid' | 'relic') {
   expect(spent()).toEqual(once);
   expect(frames, 'one composed flight per scheduled choice step').toEqual(expected);
   expect(rings, 'only Reduce Motion lights the slot').toEqual(calm ? Array.from({ length: steps }, (_, i) => i) : []);
+  if (!calm) {
+    // Independent of the interpolation oracle: the final size change must
+    // decelerate into the still, never jump as the moving layer disappears.
+    expect(tail).toHaveLength(3);
+    expect(tail[2]).toEqual(equipped.rect);
+    for (const axis of ['width', 'height'] as const) {
+      const delta = Math.abs(tail[2]![axis] - tail[1]![axis]);
+      expect(delta, code + ' final flight → still ' + axis).toBeLessThanOrEqual(Math.abs(tail[1]![axis] - tail[0]![axis]));
+    }
+  }
   expect(actual).toEqual(wanted);
 }
 

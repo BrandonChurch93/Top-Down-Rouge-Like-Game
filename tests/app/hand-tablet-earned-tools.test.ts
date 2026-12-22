@@ -2185,7 +2185,7 @@ function tabletWeaponTap(calm: boolean, interrupt?: 'cancel' | 'cross') {
   expect(gear).toHaveLength(12);
   expect(gear).toContainEqual(to);
   expect([place, slot.name, gear[place], slot.box]).toEqual([1, 'weapon slot 2', to, [58, 104, 44, 44]]);
-  // The empty plate is the motion target. Its committed picture is inset on all four sides.
+  // Light the full plate, but fly to the inset confirmed by the first live field below.
   const inset = pinnedRect(lay, { x: x + 4, y: y + 4, width: 36, height: 36 }, 'top_left');
   const visible = (i: Item) => i.alpha === 1 && inside(i.rect, lay.safe) && (!i.clip || inside(i.rect, i.clip));
   function native(page: Composed) {
@@ -2283,6 +2283,7 @@ function tabletWeaponTap(calm: boolean, interrupt?: 'cancel' | 'cross') {
   expect(start > 0 && start + 1 < end && end < steps && steps < limit).toBe(true);
   expect([start, end, steps]).toEqual([8, 23, 24]);
   const arrivals: Rect[] = [];
+  let lastFlight: Rect | undefined;
   const faults: string[] = [];
   for (let step = 0; step < steps; step++) {
     expect(core.step()).toBe(true);
@@ -2322,10 +2323,19 @@ function tabletWeaponTap(calm: boolean, interrupt?: 'cancel' | 'cross') {
     if (t !== null) {
       const s = t * t * (3 - 2 * t);
       const match = art.filter(i => visible(i) && (['x', 'y', 'width', 'height'] as const).every(k =>
-        Math.abs(i.rect[k] - (from[k] * (1 - s) + to[k] * s)) < 1e-5));
+        Math.abs(i.rect[k] - (from[k] * (1 - s) + inset[k] * s)) < 1e-5));
       if (!match.length || (t > 0 && match.length !== 1)) faults.push(why + ' missing or duplicate flight');
       if (free.length !== 1 || !match.includes(free[0]!) || free[0]!.art?.fit !== 'contain')
         faults.push(why + ' flight not distinct from face');
+      if (free.length === 1) {
+        const r = free[0]!.rect;
+        if (step === end - 1) lastFlight = structuredClone(r);
+        for (const [axis, size] of [['x', 'width'], ['y', 'height']] as const) {
+          const centre = (box: Rect) => box[axis] + box[size] / 2;
+          if (Math.abs(centre(r) - (centre(from) * (1 - s) + centre(to) * s)) > 1e-5)
+            faults.push(why + ' wrong flight centre ' + axis);
+        }
+      }
     }
   }
   expect(core.step()).toBe(true);
@@ -2344,6 +2354,16 @@ function tabletWeaponTap(calm: boolean, interrupt?: 'cancel' | 'cross') {
   expect([portraits(hud).length, boundArt.length]).toEqual([1, 1]);
   if (!calm && JSON.stringify(arrivals) !== JSON.stringify(boundArt.map(i => i.rect)))
     faults.push('normal 23: arrival differs from first field art');
+  if (!calm) {
+    // One of 15 intervals remains: 1 - smoothstep(14/15) = 43/3375.
+    const intervals = end - start;
+    const remaining = (3 * intervals - 2) / (intervals ** 3);
+    for (const size of ['width', 'height'] as const) {
+      const bound = Math.abs(from[size] - boundArt[0]!.rect[size]) * remaining + 1e-5;
+      if (!lastFlight || arrivals.length !== 1 || !(Math.abs(lastFlight[size] - arrivals[0]![size]) <= bound))
+        faults.push('normal 22→23: missing handoff or excessive change in ' + size);
+    }
+  }
   const ink = gearInk(hud);
   expect(ink.filter((_, i) => i !== place)).toEqual(originalInk.filter((_, i) => i !== place));
   const pips = hud.items.flatMap(i => i.kind !== 'text' && i.piece?.part === 'pips' && i.alpha > 0

@@ -29,7 +29,7 @@ import { firstHandLesson, handRoom, handRoomPct, underLesson } from '../first-ha
 import { handDetail, REASON, type HandDetail } from '../hand-detail';
 import { handCards, handHeading } from '../hand-parts';
 import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../teach_captions';
-import { settledPicture } from './hand-flight';
+import { flightArtBox, settledPicture } from './hand-flight';
 import { generatedHudTarget } from './hand-hud';
 import { captureHandFaces } from './hand-face';
 
@@ -449,8 +449,10 @@ export function traceryChoice(file: File, d: Draw): File {
     : { name: art.name + ' in flight', picture: art.picture, fit: 'contain' };
   if (t !== null) {
     if (!(t >= 0 && t < 1)) return file;
+    const to = flightArtBox(m, state, file.elements, start.source, art, target);
+    if (!to) return file;
     const s = t * t * (3 - 2 * t);
-    cue.box = art.from.map((a, i) => a + (target.to[i] - a) * s);
+    cue.box = art.from.map((a, i) => a + (to[i] - a) * s);
   }
   return { ...file, elements: [...file.elements, cue] };
 }

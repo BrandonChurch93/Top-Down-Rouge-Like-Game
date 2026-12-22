@@ -111,14 +111,16 @@ function cue(layout: WindowLayout, start: NonNullable<ReturnType<typeof departur
   };
 }
 
-// Only the interval after flight and before the rules take this pick.
-// Borrow the bound slot's inset, never its picture, pips or ownership.
-export function settledPicture(m: Moment, state: State, roots: LayoutElement[], source: LayoutFile,
-  art: Pick<LayoutElement, 'name' | 'picture'>, target: GeneratedHudTarget): LayoutElement | null {
+type ChoiceArt = Pick<LayoutElement, 'name' | 'picture'>;
+const flyEnd = () => ticksOf(settingNumber('level_up_choice_fly_from_s') + settingNumber('level_up_choice_fly_s'));
+
+// The same vacant plate and native inset must own the moving and still
+// pictures. Borrow geometry only, never the bound picture, pips or rank.
+function nativeArtBox(m: Moment, state: State, roots: LayoutElement[], source: LayoutFile,
+  art: ChoiceArt, target: GeneratedHudTarget): [number, number, number, number] | null {
   if (m.name !== 'choice' || m.by !== 'pick' || m.chosen === null || m.parts.swap !== null
-      || m.parts.flight !== null || m.parts.slotLit || m.step === null || !Number.isInteger(m.step)
-      || m.steps !== ticksOf(settingNumber('level_up_choice_s')) || m.step >= m.steps
-      || m.step < ticksOf(settingNumber('level_up_choice_fly_from_s') + settingNumber('level_up_choice_fly_s'))) return null;
+      || m.parts.slotLit || m.step === null || !Number.isInteger(m.step)
+      || m.steps !== ticksOf(settingNumber('level_up_choice_s')) || m.step >= m.steps) return null;
   const card = m.before?.[m.chosen];
   if (!card?.item || !art.picture || itemOf(art.picture) !== card.item || state.xp.handQueue.length
       || !card.isNew || card.held || card.rank !== FIRST || (card.kind !== 'weapon' && card.kind !== 'relic')
@@ -127,6 +129,7 @@ export function settledPicture(m: Moment, state: State, roots: LayoutElement[], 
   if (all.some(e => / (settled|in flight|slot lit)$/.test(e.name))
       || roots.some(e => e.picture && itemOf(e.picture) === card.item)) return null;
   const row = card.kind === 'weapon' ? state.build.weapons : state.build.relics;
+  if (row.some(s => s.item === card.item)) return null;
   const to = card.kind + ' slot ' + (row.length + FIRST);
   const vacant = all.filter(e => e.name === to || (e.part === SLOT_PART && matching(e.box, target.about)));
   const slot = vacant[0];
@@ -148,8 +151,23 @@ export function settledPicture(m: Moment, state: State, roots: LayoutElement[], 
       || !matching(child.box, native.children?.find(e => e.name === child.name)?.box)) return null;
   const [dx, dy, width, height] = child.box;
   if (dx < 0 || dy < 0 || dx + width > w || dy + height > h) return null;
-  return { name: art.name + ' settled', picture: art.picture, fit: 'contain', pin: target.pin,
-    box: [x + dx, y + dy, width, height] };
+  return [x + dx, y + dy, width, height];
+}
+
+// Only the sealed Portal and Tracery picks. Keep the caller's flight share.
+export function flightArtBox(m: Moment, state: State, roots: LayoutElement[], source: LayoutFile,
+  art: ChoiceArt, target: GeneratedHudTarget) {
+  const first = ticksOf(settingNumber('level_up_choice_fly_from_s')), end = flyEnd();
+  if (m.step === null || m.step < first || m.step >= end || m.parts.flight !== (m.step - first) / (end - first)) return null;
+  return nativeArtBox(m, state, roots, source, art, target);
+}
+
+// Only the interval after flight and before the rules take this pick.
+export function settledPicture(m: Moment, state: State, roots: LayoutElement[], source: LayoutFile,
+  art: ChoiceArt, target: GeneratedHudTarget): LayoutElement | null {
+  if (m.parts.flight !== null || m.step === null || m.step < flyEnd()) return null;
+  const box = nativeArtBox(m, state, roots, source, art, target);
+  return box && { name: art.name + ' settled', picture: art.picture, fit: 'contain', pin: target.pin, box };
 }
 
 // 037:6,12,14. Only the sealed first PC Portal pick. The carried HUD
@@ -185,8 +203,11 @@ export function portalCue(v: FlightFrame, held: LayoutElement[], body: LayoutEle
   const inside = ({ x, y, width, height }: Rect) => x >= layout.safe.x && y >= layout.safe.y &&
     x + width <= layout.safe.x + layout.safe.width && y + height <= layout.safe.y + layout.safe.height;
   if (!inside(blockRect(layout, old.from)) || !inside(pinnedRect(layout, rect(target.about), target.pin))) return null;
-  if (!calm && t === null) return settledPicture(m, state, [...elements, ...body], file, old.el, target);
-  return cue(layout, old, target, t, 'block');
+  if (calm) return cue(layout, old, target, t, 'block');
+  const roots = [...elements, ...body];
+  if (t === null) return settledPicture(m, state, roots, file, old.el, target);
+  const to = flightArtBox(m, state, roots, file, old.el, target);
+  return to && cue(layout, old, { ...target, to }, t, 'block');
 }
 
 type Moment = NonNullable<RunUiFacts['handMoment']>;
