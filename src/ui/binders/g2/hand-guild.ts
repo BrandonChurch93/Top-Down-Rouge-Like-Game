@@ -495,7 +495,7 @@ function fit(f: Table, carried = f.carried) {
     details.push(place({ name: 'detail strip', role: 'read', fill: picks.plate_fill,
       children: [mark, ...read.panels['card' in demand ? i : i + cards.length]] }, left, stripY, span, read.tall));
   }
-  const drop = handWordsDrop([...hud, heading], heading);
+  const drop = handWordsDrop([...hud, heading], heading, capsOf);
   const depth = (name: string, box?: number[]): El => ({ name, depth: name, box });
   file.elements = [...hud, shade, depth(HAND_DEPTHS.rest, [...heading.box]),
     depth(HAND_DEPTHS.strike, move(heading, heading.box[0], heading.box[1] - drop).box),

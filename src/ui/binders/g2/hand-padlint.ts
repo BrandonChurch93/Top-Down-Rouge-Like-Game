@@ -443,7 +443,7 @@ function plan(f: Frame): LayoutFile {
   check(above.box[0] > Math.max(end(pill), end(backdrop)) + gap && above.box[1] >= foot(pause) + ring + gap
     && foot(below) <= high - gap && row.y >= foot(detail) + ring + gap
     && end(below) + ring + gap <= row.buttons[0].box[0] + .001);
-  const drop = handWordsDrop([...hud, heading], heading);
+  const drop = handWordsDrop([...hud, heading], heading, capsOf);
   file.elements = [...hud, backdrop, mark(HAND_DEPTHS.rest, [...heading.box]),
     mark(HAND_DEPTHS.strike, move(heading, x, heading.box[1] - drop).box), mark(HAND_DEPTHS.behindWords),
     heading, mark(HAND_DEPTHS.overWords), pill, ...choices, mark(HAND_DEPTHS.behindPip),

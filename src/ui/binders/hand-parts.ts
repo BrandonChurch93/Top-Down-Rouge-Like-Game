@@ -98,7 +98,6 @@ import styles from '../../data/ui/styles.json';
 import type { Binder } from '../bind';
 import { supplyOf } from '../item-art';
 import type { LayoutElement } from '../layouts';
-import { capsOf } from '../strip-words';
 
 /**
  * This file binds no screen. Every file of src/ui/binders/ is taken as a binder by being there (src/ui/bound.ts),
@@ -304,8 +303,12 @@ function headingRow(elements: readonly LayoutElement[], word: LayoutElement): re
   }
 }
 
+// Title owners supply the same face measure for the strike mark and the moving word.
+// Strip-only projections need no font metrics.
+type MeasureCaps = (sizePx: number, weight: number) => number | null;
+
 /** PICK W2: the strip clears the whole line; the seal need only clear the centred capitals. */
-function roomOver(elements: readonly LayoutElement[], word: LayoutElement): number {
+function roomOver(elements: readonly LayoutElement[], word: LayoutElement, measureCaps?: MeasureCaps): number {
   const rest = placeOf(elements, word);
   if (rest === null) return NONE;
   const most = Math.max(...wordSizes());
@@ -321,7 +324,7 @@ function roomOver(elements: readonly LayoutElement[], word: LayoutElement): numb
     if (box[X]! < right && left < box[X]! + box[WIDTH]! && bottom <= top && bottom > ceiling) ceiling = bottom;
   }
   let room = top - ceiling;
-  const caps = typeof word.size === 'number' ? capsOf(word.size * most, styles.styles.title.weight) : null;
+  const caps = measureCaps && typeof word.size === 'number' ? measureCaps(word.size * most, styles.styles.title.weight) : null;
   if (caps !== null) {
     const capTop = rest[Y]! + (rest[HEIGHT]! - caps) / HALVES;
     for (const group of headingRow(elements, word) ?? []) {
@@ -341,8 +344,8 @@ function roomOver(elements: readonly LayoutElement[], word: LayoutElement): numb
  * are struck from where the words stood at the strike). The very measure the drop uses (PICK W2, `roomOver`);
  * it reads the elements and changes none.
  */
-export function handWordsDrop(elements: readonly LayoutElement[], word: LayoutElement): number {
-  return roomOver(elements, word);
+export function handWordsDrop(elements: readonly LayoutElement[], word: LayoutElement, measureCaps?: MeasureCaps): number {
+  return roomOver(elements, word, measureCaps);
 }
 
 /** The words on a frame: their light as said, their size and their box grown about their middle, lifted by the fall still to go. */
@@ -463,7 +466,7 @@ export function handRestStrip(elements: LayoutElement[]): LayoutElement[] {
  * by (`HandFrame`: the words and the light of the strip's centre, who was chosen; null or absent: the words
  * and the centre stand as laid). Gives the list to draw: the list given where every share is whole.
  */
-export function handParts(elements: LayoutElement[], shares: HandShares | null | undefined, steady = false, frame?: HandFrame | null): LayoutElement[] {
+export function handParts(elements: LayoutElement[], shares: HandShares | null | undefined, steady = false, frame?: HandFrame | null, measureCaps?: MeasureCaps): LayoutElement[] {
   // No frame: no moment is counted (a still's page, a core of a test), and an open hand is drawn at rest as laid.
   if (shares === null || shares === undefined) return elements;
   shares.cards.forEach((card, at) => {
@@ -498,7 +501,7 @@ export function handParts(elements: LayoutElement[], shares: HandShares | null |
     }
     held('centre', stage.centre, 'number');
     // PICK W3: the words alone drop. No words: they are not there.
-    for (const word of handHeading(elements)) made.set(word, words === null ? lit(word, NONE) : dropped(word, words, roomOver(elements, word)));
+    for (const word of handHeading(elements)) made.set(word, words === null ? lit(word, NONE) : dropped(word, words, roomOver(elements, word, measureCaps)));
     // PICK W4: the strip's centre, by its light.
     for (const el of elements) if (el.pin === CENTRE_PIN && shown(el)) made.set(el, lit(el, stage.centre));
   }

@@ -10,6 +10,7 @@ import inputs from '../../lay-hand.inputs.json';
 import { loadedLayout, type LayoutElement, type LayoutFile } from '../../layouts';
 import { wordWidth } from '../../own-words';
 import type { RunUiFacts } from '../../run-moments';
+import { capsOf } from '../../strip-words';
 import { sizeAt } from '../../text-size';
 import { designBox, referenceSize, textScales, type WindowLayout } from '../../window-rule';
 import { handHeading, handParts, handRestStrip, handWordsDrop, wordsEased } from '../hand-parts';
@@ -132,8 +133,8 @@ export function bindGeneratedTitle(
   }, light);
 
   const rest = word.box;
-  const drop = handWordsDrop(elements, word);
-  const laid = frame == null ? handRestStrip(work) : handParts(work, frame.parts, steady, frame);
+  const drop = handWordsDrop(elements, word, capsOf);
+  const laid = frame == null ? handRestStrip(work) : handParts(work, frame.parts, steady, frame, capsOf);
   const result = laid.slice();
   for (const part of [plate, word, pill]) {
     const i = elements.indexOf(part);
@@ -219,7 +220,7 @@ function carried(original: LayoutFile, draw: Tablet): LayoutFile | null {
       !!word.hidden !== !said || (said && (word.opacity ?? 1) !== light)) return null;
 
   const [x, y, width, height] = anchor.box;
-  const drop = handWordsDrop(source.elements, sample);
+  const drop = handWordsDrop(source.elements, sample, capsOf);
   const eased = said && wordsEased(said), zoom = eased?.scale ?? 1;
   const dx = x + width * half, dy = y + height * half;
   if (drop < 0 || !same(start.box, [x, y - drop, width, height]) ||

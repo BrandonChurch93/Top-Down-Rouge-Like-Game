@@ -490,7 +490,7 @@ function plan(f: Cut, landing?: Landing, finish?: Finish, mouse = false): Layout
   const below = move(secondPlate, gutter, Math.max(foot(detail) + gap, high - margin - height(secondPlate)));
   check(above.box[0] > Math.max(end(pill), end(backdrop)) + gap && above.box[1] >= foot(pause) + ring + gap
     && foot(below) <= high - gap && row.y >= foot(detail) + ring + gap);
-  const drop = handWordsDrop([...hud, heading], heading);
+  const drop = handWordsDrop([...hud, heading], heading, capsOf);
   file.elements = [...hud, backdrop, mark(HAND_DEPTHS.rest, [...heading.box]),
     mark(HAND_DEPTHS.strike, move(heading, x, heading.box[1] - drop).box), mark(HAND_DEPTHS.behindWords),
     heading, mark(HAND_DEPTHS.overWords), pill, ...choices, mark(HAND_DEPTHS.behindPip),

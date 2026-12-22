@@ -8,6 +8,7 @@ import { handCards, handParts } from '../ui/binders/hand-parts';
 import { CARD_TOOLS, FIRST_CARD, platesOf } from '../ui/binders/teach_captions';
 import { loadedLayout, type LayoutFile } from '../ui/layouts';
 import { LiveLesson } from '../ui/run-moments';
+import { capsOf } from '../ui/strip-words';
 import { capCode, ownKeys } from './inputs/keyboard';
 
 type Request = Parameters<typeof handPortal>[0];
@@ -116,7 +117,7 @@ export function releasePorch(core: Owner, source: LayoutFile, shape: LayoutFile,
     const body = structuredClone(tail);
     const rows = handCards(body).map(k => body.indexOf(k));
     const parts = launch ? { ...m.parts, flight: null, slotLit: false } : m.parts;
-    const moved = handParts(body, parts, flashing !== views.hitFlashMostPerS.order[0], m);
+    const moved = handParts(body, parts, flashing !== views.hitFlashMostPerS.order[0], m, capsOf);
     // At 150 all three descriptions travel on their cards: no shared
     // caption band. Keep FIRST still, outside the moving body.
     if (single) {

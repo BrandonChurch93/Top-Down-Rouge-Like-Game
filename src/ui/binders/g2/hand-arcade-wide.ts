@@ -324,7 +324,7 @@ function fit(source: LayoutFile, file: LayoutFile, layout: WindowLayout, state: 
     const gear = list.filter(slots).map(box);
     need(gear.length === 12 && gear.every(e => paint(e).end + gap <= tag && right(e) + gap <= pill.box[0]));
   }
-  const drop = handWordsDrop(list.map(e => e === title ? heading : e), heading);
+  const drop = handWordsDrop(list.map(e => e === title ? heading : e), heading, capsOf);
   // Keep the draw order and object identities of controls, lesson plates,
   // and every other depth. Append nothing over the native teacher.
   const elements = list.flatMap((e): El[] => {

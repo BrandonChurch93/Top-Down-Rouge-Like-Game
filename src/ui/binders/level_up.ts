@@ -1158,7 +1158,7 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // Reduce Motion's lit slot by who was `chosen` of the cards `before`).
   // THE DEPTHS OF THE MOMENT'S PAINT, named on the hand as laid, before the frame moves it (`layPaint`).
   layPaint(elements);
-  elements.splice(0, elements.length, ...handParts(elements, moment?.parts, flashing !== undefined && flashing !== views.hitFlashMostPerS.order[0], moment));
+  elements.splice(0, elements.length, ...handParts(elements, moment?.parts, flashing !== undefined && flashing !== views.hitFlashMostPerS.order[0], moment, capsOf));
   // THE FIRST HAND'S LESSONS (game-plan/SCREENS-run.md, Screen 15 (2), l.889, l.907; row O1054; the floor
   // reader's src/ui/binders/first-hand-lesson.ts): the plates of the lesson due on this hand, each a copy of
   // the lessons' own element at its file's own place, laid where it meets no card and no button of this file
@@ -1298,7 +1298,7 @@ function layPaint(elements: LayoutElement[]): void {
   if (heading !== undefined && list !== null) {
     const rest = heading.box;
     // The drop is measured on the hand as laid, before a mark stands in it.
-    const drop = handWordsDrop(elements, heading);
+    const drop = handWordsDrop(elements, heading, capsOf);
     heading.depth = HAND_DEPTHS.words;
     const at = list.indexOf(heading);
     list.splice(at + 1, 0, mark(HAND_DEPTHS.overWords));

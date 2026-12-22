@@ -473,7 +473,7 @@ function posed(draw: CisternDraw, base: E[], title: E, pill: E, cards: E[], ceil
   const frame = draw.facts.handMoment!, parts = frame.parts, lay = draw.core.layout();
   const named = (name: string) => base.find(e => e.name === name)!;
   const mark = (depth: string, box?: number[]): E => ({ name: depth, depth, box });
-  const rest = title.box!, drop = handWordsDrop(base, title);
+  const rest = title.box!, drop = handWordsDrop(base, title, capsOf);
   const light = frame.stage.words?.light ?? 0;
   for (const e of [named('head plate'), pill]) {
     if (!light) e.hidden = true;
@@ -491,7 +491,7 @@ function posed(draw: CisternDraw, base: E[], title: E, pill: E, cards: E[], ceil
   }
   base.splice(base.indexOf(cards.at(-1)!) + 1, 0, mark(HAND_DEPTHS.behindPip));
   const out = handParts(base, { ...parts, flight: null, slotLit: false },
-    draw.flashing !== views.hitFlashMostPerS.order[0], frame);
+    draw.flashing !== views.hitFlashMostPerS.order[0], frame, capsOf);
   if (frame.name === 'rest') return out;
   // H2: limit the amplitude, not the travel time. Bound the entire cubic
   // below the first badge even on frames where it is fading out.

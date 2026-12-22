@@ -379,7 +379,7 @@ function solve(f: Reading, held: typeof loadedLayout) {
   requireFit(pill.box[1] >= foot(backdrop) + gap && foot(pill) + gap <= above.box[1]
     && Math.abs(tag - paint(pill).bottom - lower) <= rule.within_pt * pt);
   const mark = (depth: string, box?: number[]): El => ({ name: depth, depth, box });
-  const drop = handWordsDrop([...hud, heading], heading);
+  const drop = handWordsDrop([...hud, heading], heading, capsOf);
   file.elements = [...hud, backdrop, mark(HAND_DEPTHS.rest, [...heading.box]),
     mark(HAND_DEPTHS.strike, move(heading, heading.box[0], heading.box[1] - drop).box),
     mark(HAND_DEPTHS.behindWords), heading, mark(HAND_DEPTHS.overWords), pill, ...choices,

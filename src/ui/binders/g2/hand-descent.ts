@@ -11,6 +11,7 @@ import type { HandCard } from '../../../sim/contract/types';
 import type { HandMomentNow } from '../../hand-moment';
 import inputs from '../../lay-hand.inputs.json';
 import type { LayoutElement, LayoutFile } from '../../layouts';
+import { capsOf } from '../../strip-words';
 import { hitRects, layoutWindow, pinnedRect, textScales, touchMin } from '../../window-rule';
 import type { Rect } from '../../window-rule';
 import { handCards, handParts, handTools, laysNew } from '../hand-parts';
@@ -124,7 +125,7 @@ export function boundHandDescent(
     ceiling = Math.min(ceiling, hit.y);
   }
   const limit = Math.floor(ceiling) - rules.tolerance_px;
-  const elements = handParts(rest, parts, steady, frame);
+  const elements = handParts(rest, parts, steady, frame, capsOf);
   let roomPx = Infinity;
   const moving = new Map<LayoutElement, number>();
   for (const [i, row] of rows.entries()) {
