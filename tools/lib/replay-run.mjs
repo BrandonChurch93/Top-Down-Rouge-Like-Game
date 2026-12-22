@@ -125,6 +125,49 @@ function inputsByTick(file) {
   return byTick;
 }
 
+// M4 compares the states AFTER each gate call, including calls made while the world is paused.
+// Keep the contract's 16 hex digits (src/sim/contract/hash.ts) as eight bytes, not a state copy.
+// Grow by blocks as steps are played, never by a length supplied by a file. The traces belong
+// only to the live play objects: neither the replay format nor a JSON report carries them.
+const traces = new WeakMap();
+const BLOCK = 256;
+const HASH_BYTES = 8;
+
+function keepHash(blocks, index, hash) {
+  if (index % BLOCK === 0) blocks.push(Buffer.alloc(BLOCK * HASH_BYTES));
+  const offset = (index % BLOCK) * HASH_BYTES;
+  if (hash.length !== 2 * HASH_BYTES || blocks.at(-1).write(hash, offset, HASH_BYTES, 'hex') !== HASH_BYTES) {
+    throw new Error(`Invalid state hash at gate tick ${index + 1}.`);
+  }
+}
+
+function compareSteps(played, recorded) {
+  const got = traces.get(played);
+  const want = traces.get(recorded);
+  // A file has checkpoints, not a trace. Never report a step proof against one.
+  if (!traces.has(played) || !traces.has(recorded)) return null;
+  if (!got || !want) throw new Error('Comparing two plays needs playFile or checkFile with traceSteps on both.');
+  const shared = Math.min(played.steps, recorded.steps);
+  const counts = played.steps === recorded.steps ? null : { played: played.steps, recorded: recorded.steps };
+  let matched = 0;
+  while (matched < shared) {
+    const block = Math.floor(matched / BLOCK);
+    const until = Math.min(matched + BLOCK, shared);
+    if (got[block].equals(want[block])) {
+      matched = until;
+      continue;
+    }
+    while (matched < until) {
+      const offset = (matched % BLOCK) * HASH_BYTES;
+      const a = got[block].toString('hex', offset, offset + HASH_BYTES);
+      const b = want[block].toString('hex', offset, offset + HASH_BYTES);
+      if (a !== b) return { matched, counts, difference: { gateTick: matched + 1, played: a, recorded: b } };
+      matched++;
+    }
+  }
+  return { matched, counts, difference: null };
+}
+
 /**
  * Plays a replay file from its start to its last step. Without `fps`: one step after another. With `fps`:
  * as a page drawing that many pictures a second would, each picture's length given to the loop's accumulator,
@@ -140,6 +183,10 @@ function inputsByTick(file) {
  * @param {{ fps?: number | null, modules?: (() => object) | null }} [options]
  */
 export function playFile(rules, file, options = {}) {
+  return play(rules, file, options, true);
+}
+
+function play(rules, file, options, trace) {
   const fps = options.fps ?? null;
   const modules = options.modules ?? null;
   const { sim, data } = rules;
@@ -154,8 +201,10 @@ export function playFile(rules, file, options = {}) {
   let played = 0;
   let frames = 0;
   let mostStepsInAFrame = 0;
+  const blocks = trace ? [] : null;
   const one = () => {
     run.step(inputs.get(played) ?? []);
+    if (blocks) keepHash(blocks, played, run.hash());
     played += 1;
   };
   if (fps === null) {
@@ -173,7 +222,7 @@ export function playFile(rules, file, options = {}) {
     }
   }
   const state = run.state;
-  return {
+  const result = {
     fps,
     frames,
     mostStepsInAFrame,
@@ -183,6 +232,8 @@ export function playFile(rules, file, options = {}) {
     checkpoints: state.log.checkpoints.map((c) => ({ ...c })),
     end: state.run.end === null ? null : { ...state.run.end },
   };
+  traces.set(result, blocks);
+  return result;
 }
 
 const sameCheckpoint = (a, b) => a.gateTick === b.gateTick && a.tick === b.tick && a.why === b.why && a.hash === b.hash;
@@ -192,7 +243,7 @@ export function sameEnd(a, b) {
   return END_FIELDS.every((k) => a[k] === b[k]);
 }
 
-/** Compares a play with what a file (or another play) recorded: every checkpoint in order, their count, and the end. */
+/** Every checkpoint in order, their count and the end; between two live plays also every gate hash. */
 export function comparePlay(played, recorded) {
   let matched = 0;
   const want = recorded.checkpoints;
@@ -200,8 +251,10 @@ export function comparePlay(played, recorded) {
   while (matched < want.length && matched < got.length && sameCheckpoint(want[matched], got[matched])) matched += 1;
   const whole = matched === want.length && matched === got.length;
   const endEqual = sameEnd(played.end, recorded.end);
+  const stepCheck = compareSteps(played, recorded);
   return {
-    equal: whole && endEqual,
+    equal: whole && endEqual && (stepCheck === null || (!stepCheck.difference && !stepCheck.counts)),
+    stepCheck,
     checkpoints: want.length,
     matched,
     difference: whole ? null : { index: matched, recorded: want[matched] ?? null, played: got[matched] ?? null },
@@ -211,19 +264,24 @@ export function comparePlay(played, recorded) {
 
 /**
  * Plays a file and compares the play with the file. `{ equal, checkpoints, matched, difference, endEqual, play }`.
+ * Only the base of a paired proof needs a trace. A file check alone (including picture rates) does not.
  * @param {object} rules
  * @param {object} file
- * @param {{ fps?: number | null, modules?: (() => object) | null }} [options]
+ * @param {{ fps?: number | null, modules?: (() => object) | null, traceSteps?: boolean }} [options]
  */
 export function checkFile(rules, file, options = {}) {
-  const play = playFile(rules, file, options);
-  return { ...comparePlay(play, file), play };
+  const result = play(rules, file, options, options.traceSteps ?? false);
+  return { ...comparePlay(result, file), play: result };
 }
 
 /** One line of words for a difference. */
 export function differenceWords(check) {
   if (check.equal) return '';
   const parts = [];
+  const step = check.stepCheck?.difference;
+  if (step) parts.push(`gate tick ${step.gateTick}: recorded hash ${step.recorded}, played hash ${step.played}`);
+  const counts = check.stepCheck?.counts;
+  if (counts) parts.push(`played ${counts.played} steps against ${counts.recorded}`);
   if (check.difference) {
     const { index, recorded, played } = check.difference;
     const say = (c) => (c ? `${c.why} at step ${c.gateTick} (world tick ${c.tick}) hash ${c.hash}` : 'none');
