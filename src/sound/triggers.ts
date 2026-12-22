@@ -69,6 +69,8 @@ export const TRIGGERS = {
   bossOpen: rules('bossOpen', 'card'),
   bossKilled: rules('bossKilled', 'card'),
   'bossKilled.land': rules('bossKilled', 'land'),
+  // The last fight pays out: the sweep starts for both kinds, the victory stinger for an ordinary boss only.
+  'bossKilled.last': rules('bossKilled', 'ordinary or lord'),
   // A boss fell and it was not the level's last (`last` of bossKilled): the level goes on.
   'levelGoesOn.land': rules('bossKilled', 'land'),
   revivePrompt: rules('revivePrompt'),
