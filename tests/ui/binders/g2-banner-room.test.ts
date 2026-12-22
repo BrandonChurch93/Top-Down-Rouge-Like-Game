@@ -58,7 +58,13 @@ import type { Composed, Item } from '../../../src/ui/compose';
 import { capsOf } from '../../../src/ui/strip-words';
 import { composed, makeCore, quietField, SEED, toDefeat, WINDOW_NAMES, windowOf } from '../../app/helpers';
 import { faultyDoor, lastingStore } from '../../app/save/kit';
-import { browser, openPage } from '../../app/save/web';
+import { browser, openPage, within } from '../../app/save/web';
+import { settingNumber } from '../../../src/data/index';
+import { coins } from '../../../src/ui/bind';
+import { pctOf } from '../../../src/ui/chest-extras';
+import { widths } from '../../../src/ui/own-words';
+import { textScales } from '../../../src/ui/window-rule';
+import { words } from '../../../src/ui/words';
 import { RIDES_LOOP_MS } from '../fit/patience';
 import { carried, FAMILIES, TEXT_SIZES } from './g2-kit';
 import type { Carried } from './g2-kit';
@@ -316,6 +322,59 @@ describe('7. nothing hops on the page when a prompt opens over the Pause under t
 });
 
 const footOf = (r: Rect): number => r.y + r.height;
+
+// A page that loses the claim opens NO prompt. Open Leave first, then let the second page take over.
+// The long figures replace only the retained-gold fact, not the wallet or the ride's income.
+describe('the bound Leave crest stays below a save warning', () => {
+  for (const window of WINDOWS) it(window, async () => {
+    await widths();
+    const faults: string[] = [];
+    const max = settingNumber('wallet_gold_max');
+    for (const trouble of [null, ...BANNERS]) {
+      const store = lastingStore();
+      const web = browser();
+      const door = faultyDoor(store.door());
+      const page = await openPage(door, web.tab());
+      if (trouble === 'storage') {
+        door.failWrites = true;
+        expect((await page.saves.changeAccount((draft) => { draft.gold += ONE; })).saved).toBe(false);
+      }
+      const core = createCore({ window: windowOf(window), seed: SEED, saves: page.saves, modules: quietField });
+      expect(core.act(RIDE)).not.toBe('none');
+      for (let steps = NONE; core.screen().id !== HUD && steps < core.data.stepHz * core.data.stepHz; steps += ONE) core.step();
+      expect(core.screen().id).toBe(HUD);
+      core.act(PAUSE);
+      core.step();
+      expect(core.screen().id).toBe(PAUSE);
+      core.act(LEAVE!);
+      core.step();
+      if (trouble === 'other_tab') {
+        const next = await openPage(store.door(), web.tab());
+        expect((await within(next.saves.takeOver())).status).toBe('saved');
+        core.step();
+      }
+      expect([core.screen().id, core.banner()]).toEqual([PROMPTS[NONE], trouble]);
+      const kept = Math.floor(core.state()!.gold.collected * settingNumber('gold_kept_on_death'));
+      expect(core.ui().endKeeps).toBe(kept);
+      for (const scale of textScales()) {
+        core.setTextSize(pctOf(scale));
+        expect(core.store.textSizePct()).toBe(pctOf(scale));
+        for (const gold of [kept, ONE, 999999, 1000000, max]) {
+          const view = composed(gold === kept ? core : { ...core, ui: () => ({ ...core.ui(), endKeeps: gold }) });
+          const text = words('run.pause.leave_end_desc', { amount: coins(gold) });
+          expect(view.items.some((item) => item.kind === 'text' && item.text === text)).toBe(true);
+          const plates = view.items.filter((item) => partOf(item) === BANNER_PART);
+          expect(plates).toHaveLength(trouble === null ? NONE : ONE);
+          const seal = view.items.filter((item) => partOf(item) === 'seal').at(-ONE)!.rect;
+          if (plates.length && seal.y < footOf(plates[NONE]!.rect) - HAIR) {
+            faults.push([trouble, scale, gold, seal.y, footOf(plates[NONE]!.rect)].join(' '));
+          }
+        }
+      }
+    }
+    expect(faults).toEqual([]);
+  }, RIDES_LOOP_MS);
+});
 const lapping = (a: Rect, b: Rect): boolean => a.x < b.x + b.width - ONE_PX && a.x + a.width > b.x + ONE_PX && a.y < footOf(b) - ONE_PX && footOf(a) > b.y + ONE_PX;
 /** The ink of a word, up and down: the band of its capitals where it is set by them on one line, else its box (tests/app/banner-over-head.test.ts, the same measure). */
 function inkOf(item: Item & { kind: 'text' }): Rect {
