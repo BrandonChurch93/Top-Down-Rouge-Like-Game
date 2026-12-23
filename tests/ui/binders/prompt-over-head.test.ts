@@ -35,14 +35,17 @@
 //  (2') the length every thing of the prompt moves is that lesser one;
 //  (3') no thing of the prompt stands under the design box's foot.
 import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { settingNumber } from '../../../src/data/index';
 import type { Binder } from '../../../src/ui/bind';
 import * as buy from '../../../src/ui/binders/buy_confirm';
 import * as pause from '../../../src/ui/binders/pause';
 import * as refund from '../../../src/ui/binders/refund_confirm';
 import * as remap from '../../../src/ui/binders/remap_keys';
 import type { LayoutElement } from '../../../src/ui/layouts';
-import { widths } from '../../../src/ui/own-words';
+import { lineMeasure, saidBy, widths } from '../../../src/ui/own-words';
+import { sizeAt } from '../../../src/ui/text-size';
 import { designBox } from '../../../src/ui/window-rule';
+import type { Carried } from './g2-kit';
 import { G2_READS_FILES_MS, boundOf, carried } from './g2-kit';
 
 // The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
@@ -129,6 +132,36 @@ interface Read {
 }
 const READ: Read[] = [];
 const UNTOLD: string[] = [];
+const WIDER: string[] = [];
+
+// Leave reserves a gutter before the prompt moves down. Work from the untouched file, including
+// Save's assurance even when storage trouble will hide it. Never follow the bound buttons.
+function expectedFrame(screen: string, of: Carried, panel: Box): Box {
+  const { file } = of;
+  if (screen !== 'leave_prompt' || file.shape !== 'sideways_phone' || ![1.25, 1.5].includes(file.text_scale)) return panel;
+  const named = (key: string) => file.elements.find((el) => el.text_key === key)!;
+  const left = named('run.pause.leave_save_btn').box!;
+  const rightButton = named('run.pause.leave_end_btn').box!;
+  const save = named('run.pause.leave_save_desc');
+  const end = named('run.pause.leave_end_desc');
+  const measure = (el: LayoutElement, line: string) => lineMeasure(el.style)!(line, sizeAt(el, file));
+  const halfUp = (length: number) => Math.ceil(length * 2) / 2;
+  const room = (el: LayoutElement, lines: string[]) => halfUp(Math.max(...lines.map((s) => measure(el, s))));
+  // Save breaks between sentences. End keeps the maximum figure with its unit, and the
+  // first word of the second sentence on that same line (five words in all).
+  const saveWidth = room(save, saidBy(save).split(/(?<=\.) +/));
+  const amount = settingNumber('wallet_gold_max').toLocaleString('en-US');
+  const words = saidBy({ ...end, vars: { ...end.vars, amount } }).split(/\s+/);
+  const endWidth = room(end, [words.slice(0, 5).join(' '), words.slice(5).join(' ')]);
+  const centre = (box: Box) => box[X]! + box[W]! / 2;
+  const gap = centre(rightButton) - endWidth / 2 - (centre(left) + saveWidth / 2);
+  // Each pair of outward half-steps buys one unit of clear space. Keep the file's
+  // frame inset outside Save, even where its sentence is wider than its button.
+  const steps = Math.max(NONE, Math.ceil(measure(save, '  ') - gap));
+  const by = steps / 2 + halfUp(Math.max(NONE, saveWidth - left[W]!) / 2);
+  if (by > NONE) WIDER.push(of.name);
+  return [panel[X]! - by, panel[Y]!, panel[W]! + 2 * by, panel[H]!];
+}
 
 describe('a prompt\'s seal does not stand on the head of the panel dimmed under it', () => {
   // The hook binds the carried files, as the tests read them: the named limit of a test that reads them.
@@ -144,6 +177,7 @@ describe('a prompt\'s seal does not stand on the head of the panel dimmed under 
         const where = `${screen}/${of.name}`;
         if (file === null || bound === null || now.length !== was.length || bound.prompt !== file.prompt) { UNTOLD.push(where); continue; }
         const panel = was[file.prompt]!.box!;
+        const frame = expectedFrame(screen, of, panel);
         const over = was.map((el, i) => ({ el, i })).filter(({ el, i }) => i > file.dim && el.box !== undefined);
         const own = over.filter(({ el }) => inside(el.box!, panel));
         const down = ({ el, i }: { el: LayoutElement; i: number }): { name: string; by: number } => ({ name: el.name, by: (now[i]!.box?.[Y] ?? Number.NaN) - el.box![Y]! });
@@ -156,7 +190,7 @@ describe('a prompt\'s seal does not stand on the head of the panel dimmed under 
           where, file: of.name, window: `${of.family}${of.size}`,
           lap: file.lap, word: file.word, left: bound.lap,
           moved: own.map(down), others: over.filter(({ el }) => !inside(el.box!, panel)).map(down),
-          reshaped: [X, W, H].some((at) => Math.abs(now[file.prompt]!.box![at]! - panel[at]!) > HAIR),
+          reshaped: [X, W, H].some((at) => !(Math.abs(now[file.prompt]!.box![at]! - frame[at]!) <= HAIR)),
           strays: over.filter(({ el }) => BUTTONS.includes(el.role ?? '') && !inside(el.box!, panel)).map(({ el }) => el.name),
           outside: things.filter((p) => !inside(p.box, bound.window)).map((p) => `${p.el.name} [${p.box.map((n) => n.toFixed(ONE)).join(', ')}]`),
           footAt: Math.max(...things.map((p) => foot(p.box))), windowFoot: foot(bound.window),
@@ -170,6 +204,8 @@ describe('a prompt\'s seal does not stand on the head of the panel dimmed under 
     const lapped = READ.filter((r) => r.lap > HAIR);
     console.log(`prompt-over-head: ${READ.length} files read of ${PROMPTS.map((p) => p.screen).join(' and ')} in ${windows.length} windows and sizes (${windows.join(', ')}); as carried, ${lapped.length} lay a prompt's seal on a dimmed head, ${READ.filter((r) => r.word > HAIR).length} of them on its word:${lapped.map((r) => `\n  ${r.where}: ${r.lap.toFixed(ONE)} units on the head, ${r.word.toFixed(ONE)} on its word`).join('')}`);
     expect(UNTOLD).toEqual([]);
+    expect(WIDER.slice().sort()).toEqual(['leave_prompt', 'cannot_save_leave_prompt_not_approved', 'other_tab_leave_prompt_not_approved']
+      .flatMap((moment) => ['125', '150'].map((pct) => `${moment}_sideways_phone_t${pct}.json`)).sort());
     for (const { screen } of PROMPTS) expect(READ.filter((r) => r.where.startsWith(`${screen}/`)).length, screen).toBeGreaterThan(NONE);
     expect(windows.length).toBe(new Set(READ.map((r) => r.window.replace(/_t\d+$/, ''))).size * new Set(READ.map((r) => /_t\d+$/.exec(r.window)?.[NONE] ?? '')).size);
     expect(READ.filter((r) => r.moved.length < PLACES || r.strays.length > NONE).map((r) => r.where)).toEqual([]);
