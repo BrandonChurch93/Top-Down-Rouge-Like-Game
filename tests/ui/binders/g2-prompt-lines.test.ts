@@ -5,7 +5,7 @@
 //  (1) with the long figure a prompt grows in some files, and where it grew: its panel is higher by what its words
 //      grew, what stood under the words stands as far under them as the file laid it, the panel's foot as far under
 //      its lowest thing, nothing is moved sideways, and all of it stands in the design box of its family.
-//      If growth would hit a warning or a dimmed head, only the frame and descriptions extend outwards;
+//      If growth would hit a warning or a dimmed head, the frame widens; each description keeps its button's centre;
 //  (2) with the short figure no prompt grows: every thing is as high and as wide as the file laid it.
 // No word and no number of the game is typed: the figures are the test's own digits, the boxes the files'.
 import '../fit/limit-loop';
@@ -16,8 +16,10 @@ import * as abandon from '../../../src/ui/binders/abandon_confirm';
 import * as pause from '../../../src/ui/binders/pause';
 import type { RunUi } from '../../../src/ui/flow';
 import type { LayoutElement } from '../../../src/ui/layouts';
-import { needOf, widestPiece, widths } from '../../../src/ui/own-words';
+import { linesTold } from '../../../src/ui/line-break';
+import { lineMeasure, needOf, saidBy, widestPiece, widths } from '../../../src/ui/own-words';
 import { BANNER_PART } from '../../../src/ui/save-banner';
+import { sizeAt } from '../../../src/ui/text-size';
 import { designBox } from '../../../src/ui/window-rule';
 import { makeCore } from '../../app/helpers';
 import { boundOf, carried } from './g2-kit';
@@ -65,6 +67,19 @@ const OVER_PAUSE = pause.screens.slice(ONE);
 const SAVE = 'run.pause.leave_save_desc';
 const END = 'run.pause.leave_end_desc';
 const RESTART = 'run.pause.restart_desc';
+const middle = (box: number[]): number => box[X]! + box[W]! / 2;
+const amounts = [SHORT, 99999, 100000, 999998, 999999, 1000000, 1000001, LONG - ONE, LONG];
+
+// In the blocked columns each first line takes one word of the second sentence.
+// Measure that split independently of both the binder's search and the line breaker.
+function pairOf(el: LayoutElement): string[] {
+  const words = saidBy(el).split(/\s+/);
+  return [words.slice(0, 5).join(' '), words.slice(5).join(' ')];
+}
+function lineRoom(el: LayoutElement, file: Carried['file']): number {
+  const measure = lineMeasure(el.style)!;
+  return Math.max(...pairOf(el).map((line) => measure(line, sizeAt(el, file))));
+}
 const PROMPTS: Prompt[] = [
   {
     screen: abandon.screens[NONE],
@@ -97,7 +112,7 @@ describe('a prompt that grows by a line of its words (O2284)', () => {
       const banner = of.file.elements.find((el) => el.part === BANNER_PART);
       const design = designBox(of.file.shape);
       const base = promptOf(prompt.lay(of, SHORT))!;
-      for (const gold of [SHORT, 999999, 1000000, LONG]) {
+      for (const gold of amounts) {
         const at = `${of.name} with ${gold}`;
         const elements = prompt.lay(of, gold);
         const { prompt: panel, things } = promptOf(elements)!;
@@ -116,6 +131,58 @@ describe('a prompt that grows by a line of its words (O2284)', () => {
       }
     }
     expect(faults).toEqual([]);
+  });
+
+  it('both Leave descriptions stay centred on the bound actions without borrowing a line or touching each other', () => {
+    const leave = PROMPTS[ONE]!;
+    const faults: string[] = [];
+    const splits: { at: string; actual: string[] | null; expected: string[] }[] = [];
+    for (const of of carried(leave.screen)) {
+      const base = promptOf(leave.lay(of, SHORT))!;
+      const find = (things: LayoutElement[], key: string) => things.find((el) => el.text_key === key)!;
+      const original = find(base.things, SAVE);
+      for (const gold of amounts) {
+        const at = of.name + ' with ' + gold;
+        const { things, prompt } = promptOf(leave.lay(of, gold))!;
+        const save = find(things, SAVE), end = find(things, END);
+        const columns = save.box![Y] === end.box![Y];
+        const widened = prompt.box![W]! > base.prompt.box![W]!;
+        for (const desc of [save, end]) {
+          const key = desc.text_key!.replace('_desc', '_btn');
+          const action = find(things, key);
+          const old = find(base.things, desc.text_key!);
+          expect(inside(desc.box!, prompt.box!), at).toBe(true);
+          expect([desc.style, desc.size, desc.scales, desc.align], at).toEqual([old.style, old.size, old.scales, old.align]);
+          expect(needOf(desc, of.file)!.lines, at).toBeLessThanOrEqual(desc.lines ?? ONE);
+          const before = find(base.things, key).box!;
+          expect([action.box![X], action.box![W], action.box![H]], at).toEqual([before[X], before[W], before[H]]);
+          if (widened || prompt.box![H] === base.prompt.box![H]) expect(action.box, at).toEqual(before);
+          if (Math.abs(middle(desc.box!) - middle(action.box!)) > HAIR) {
+            faults.push(at + ': ' + key + ' centre ' + middle(action.box!) + ', description ' + middle(desc.box!));
+          }
+        }
+        if (!columns) continue;
+        const gap = end.box![X]! - save.box![X]! - save.box![W]!;
+        expect(gap, at).toBeGreaterThan(NONE);
+        if (!widened) continue;
+        const lineGap = middle(end.box!) - middle(save.box!) - (lineRoom(save, of.file) + lineRoom(end, of.file)) / 2;
+        expect(lineGap, at).toBeGreaterThan(NONE);
+        expect(lineRoom(save, of.file), at).toBeLessThanOrEqual(save.box![W]! + HAIR);
+        expect(lineRoom(end, of.file), at).toBeLessThanOrEqual(end.box![W]! + HAIR);
+        for (const desc of [save, end]) {
+          const actual = linesTold(desc, of.file, saidBy(desc));
+          splits.push({ at, actual: actual && actual.map((line) => line.replace(/\s/g, ' ')), expected: pairOf(desc) });
+        }
+        expect([save.lines, end.lines], at).toEqual([original.lines, find(base.things, END).lines]);
+        if (of.file.shape === 'sideways_phone') {
+          if (of.file.text_scale === 1.5) expect(gap, at).toBeGreaterThanOrEqual(3);
+          if (of.file.text_scale === 1.25) expect(gap, at).toBeGreaterThanOrEqual(4);
+        }
+      }
+    }
+    expect(faults, 'Leave description centres').toEqual([]);
+    expect(splits.length).toBeGreaterThan(NONE);
+    for (const { at, actual, expected } of splits) expect(actual, at).toEqual(expected);
   });
 
   it.each(PROMPTS.map((prompt) => [prompt.screen, prompt] as const))('%s: with the longest figure the prompt grows whole and stays in the design box; with a short one nothing grows', (_screen, prompt) => {
@@ -170,11 +237,18 @@ describe('a prompt that grows by a line of its words (O2284)', () => {
             const box = [...el.box!];
             expected[i] = box;
             if (el === base.prompt || el.text_key === SAVE || el.text_key === end.text_key) {
-              if (!columns || el.text_key !== end.text_key) box[X]! -= extra;
-              box[W]! += columns && el !== base.prompt ? extra : extra * 2;
+              if (columns && el !== base.prompt) {
+                const action = base.things.find((part) => part.text_key === el.text_key!.replace('_desc', '_btn'))!;
+                const width = el.text_key === SAVE ? Math.max(box[W]! - extra, Math.ceil(lineRoom(el, of.file) * 2) / 2) : box[W]! + extra;
+                box[X] = middle(action.box!) - width / 2;
+                box[W] = width;
+              } else {
+                box[X]! -= extra;
+                box[W]! += extra * 2;
+              }
             }
           }
-          expect(now.things.map((el) => el.box), at).toEqual(expected);
+          expect(now.things.map((el) => el.box), at + ': exact centred boxes').toEqual(expected);
           expect(now.prompt.children!.map((el) => el.box![X]! + now.prompt.box![X]!), at)
             .toEqual(base.prompt.children!.map((el) => el.box![X]! + base.prompt.box![X]!));
           console.info(at, 'extension per side', extra, 'vertical deficit', lap);
