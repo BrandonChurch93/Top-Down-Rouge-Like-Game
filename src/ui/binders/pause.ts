@@ -325,8 +325,15 @@ export const bind: Binder = (elements, ctx) => {
   // A prompt over the Pause stands clear of the head of the Pause dimmed under it (./g2/prompt-clear.ts; row O1750 (a)).
   layClear(elements, ctx.file);
   layPointedRules(elements);
-  // G6, LR365: keep the button and its room, but do not promise resumption while storage refuses.
-  if (ctx.screen === 'leave_prompt' && troubleOf(ctx.sibling) === 'storage') {
+  // G6, H6: keep the button and its room, but do not promise resumption while storage
+  // refuses or another tab owns the save. The old tab can be ahead of the last checkpoint.
+  const trouble = troubleOf(ctx.sibling);
+  if (ctx.screen === 'leave_prompt' && trouble !== null) {
     for (const line of byKey(elements, 'run.pause.leave_save_desc')) line.hidden = true;
+  }
+  // H5–H7: a failed write still lets the owner bank gold in memory. A former owner
+  // cannot bank it at all, even if Take over came after the confirmation opened.
+  if (trouble === 'other_tab' && (ctx.screen === 'leave_prompt' || ctx.screen === 'end_run_confirm')) {
+    for (const line of byKey(elements, 'run.pause.leave_end_desc')) line.hidden = true;
   }
 };

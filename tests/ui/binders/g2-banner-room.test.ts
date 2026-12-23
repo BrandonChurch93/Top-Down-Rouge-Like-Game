@@ -54,17 +54,19 @@ import { ROWS_FORM, SETTLED_FORMS, bind as bindResults, screens as RESULTS } fro
 import { CHANGED_SAYS, OFFERS, SAYS } from '../../../src/ui/binders/save_notices';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { BANNER_PART, inChangedState, standBanner, underSaveBanner } from '../../../src/ui/save-banner';
-import type { Composed, Item } from '../../../src/ui/compose';
+import { compose, type Composed, type Item } from '../../../src/ui/compose';
 import { capsOf } from '../../../src/ui/strip-words';
 import { composed, makeCore, quietField, SEED, toDefeat, WINDOW_NAMES, windowOf } from '../../app/helpers';
-import { faultyDoor, lastingStore } from '../../app/save/kit';
-import { browser, openPage, within } from '../../app/save/web';
+import { faultyDoor, haltingDoor, lastingStore } from '../../app/save/kit';
+import { browser, openPage, turn, within } from '../../app/save/web';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { coins } from '../../../src/ui/bind';
 import { pctOf } from '../../../src/ui/chest-extras';
-import { lineMeasure, needOf, widths } from '../../../src/ui/own-words';
+import { linesTold } from '../../../src/ui/line-break';
+import { lineMeasure, needOf, saidBy, widths } from '../../../src/ui/own-words';
+import { sizeAt } from '../../../src/ui/text-size';
 import { designBox, textScales } from '../../../src/ui/window-rule';
-import { words } from '../../../src/ui/words';
+import { nameOf, words } from '../../../src/ui/words';
 import { RIDES_LOOP_MS } from '../fit/patience';
 import { carried, FAMILIES, TEXT_SIZES } from './g2-kit';
 import type { Carried } from './g2-kit';
@@ -336,6 +338,110 @@ function withGold(): ReturnType<typeof quietField> {
 // A page that loses the claim opens NO prompt. Open the prompt first, then let the second page take over.
 // The long figures replace only the retained-gold fact, not the wallet or the ride's income.
 describe('the bound Leave crest stays below a save warning', () => {
+  for (const opened of ['leave_prompt', 'end_run_confirm']) it(`${opened}: Take over removes the retained-gold promise and confirming pays neither tab`, async () => {
+    await widths();
+    const store = lastingStore();
+    const door = haltingDoor(store.door());
+    const web = browser();
+    const old = await openPage(door, web.tab());
+    const core = createCore({ window: windowOf('phoneSideways'), seed: SEED, saves: old.saves, modules: withGold });
+    const press = (id: string) => { expect(core.act(id), id).not.toBe('none'); core.step(); };
+    expect(core.act(RIDE)).not.toBe('none');
+    for (let steps = NONE; core.screen().id !== HUD && steps < core.data.stepHz * core.data.stepHz; steps += ONE) core.step();
+    expect(core.screen().id).toBe(HUD);
+    press(PAUSE);
+    const collected = core.state()!.gold.collected;
+    const kept = Math.floor(collected * settingNumber('gold_kept_on_death'));
+    expect(kept).toBeGreaterThan(NONE);
+    expect(kept).toBeLessThan(collected);
+    expect(core.ui().endKeeps).toBe(kept);
+    const promise = words('run.pause.leave_end_desc', { amount: coins(kept) });
+    const count = (view: Composed) => view.items.filter((item) => item.kind === 'text' && item.text === promise).length;
+    press(LEAVE!);
+    expect(count(composed(core))).toBe(ONE);
+    if (opened === 'end_run_confirm') press(END!);
+    expect([core.screen().id, core.banner(), count(composed(core))]).toEqual([opened, null, ONE]);
+
+    const next = await openPage(store.door(), web.tab());
+    expect(next.saves.status()).toBe('elsewhere');
+    const taken = await within(next.saves.takeOver());
+    expect(taken).toMatchObject({ status: 'saved', local: 'loaded', run: { kind: 'ready' } });
+    core.step();
+    expect(old.saves.status()).toBe('elsewhere');
+    const wallet = () => [old, next].map(({ saves }) => ({ gold: saves.account().gold, receipts: Object.keys(saves.account().receipts) }));
+    const before = wallet();
+    expect(before).toEqual([{ gold: NONE, receipts: [] }, { gold: NONE, receipts: [] }]);
+    const disk = [...store.kept], changes = door.changes();
+    const see = (screen: string) => {
+      const view = composed(core);
+      expect([core.screen().id, core.banner()]).toEqual([screen, 'other_tab']);
+      expect(view.items.some((item) => item.kind === 'text' && item.text === words(SAYS.other_tab!))).toBe(true);
+      for (const id of [END, CANCEL]) expect(view.controls.find((c) => c.id === id)).toMatchObject({ enabled: true, unseen: false });
+      return count(view);
+    };
+    const shown = [see(opened)];
+    if (opened === 'leave_prompt') { press(END!); shown.push(see('end_run_confirm')); }
+    press(END!);
+    await turn();
+    expect(core.screen().id).toBe('main_menu');
+    expect(wallet()).toEqual(before);
+    expect(door.changes()).toBe(changes);
+    expect([...store.kept]).toEqual(disk);
+    expect(next.saves.run()).toEqual(taken.run);
+    expect(next.saves.canResume()).toBe(true);
+    console.info(opened, 'collected / retained / wallets after Confirm', collected, kept, wallet());
+    expect(shown, 'other_tab retained gold: ' + opened).toEqual(shown.map(() => NONE));
+  }, RIDES_LOOP_MS);
+
+  it('Take over while Leave is open: the old tab cannot save, promises no resumption and cancels back to Pause', async () => {
+    await widths();
+    const store = lastingStore();
+    const door = haltingDoor(store.door());
+    const web = browser();
+    const old = await openPage(door, web.tab());
+    const core = createCore({ window: windowOf('phoneSideways'), seed: SEED, saves: old.saves, modules: quietField });
+    expect(core.act(RIDE)).not.toBe('none');
+    for (let steps = NONE; core.screen().id !== HUD && steps < core.data.stepHz * core.data.stepHz; steps += ONE) core.step();
+    expect(core.screen().id).toBe(HUD);
+    core.act(PAUSE); core.step();
+    expect(core.screen().id).toBe(PAUSE);
+    core.act(LEAVE!); core.step();
+    const save = 'run.pause.leave_save_btn';
+    const count = (view: Composed, key: string) => view.items.filter((item) => item.kind === 'text' && item.text === words(key)).length;
+    const calm = composed(core);
+    expect([core.screen().id, core.banner()]).toEqual(['leave_prompt', null]);
+    expect(calm.controls.find((c) => c.id === save)?.enabled).toBe(true);
+    expect(count(calm, 'run.pause.leave_save_desc')).toBe(ONE);
+
+    const next = await openPage(store.door(), web.tab());
+    expect(next.saves.status()).toBe('elsewhere');
+    const taken = await within(next.saves.takeOver());
+    expect(taken).toMatchObject({ status: 'saved', local: 'loaded', run: { kind: 'ready' } });
+    expect(old.saves.status()).toBe('elsewhere');
+    core.step();
+    const kept = [...store.kept];
+    const changes = door.changes();
+    const tick = core.state()!.clock.tick;
+    const blocked = composed(core);
+    expect([core.screen().id, core.banner()]).toEqual(['leave_prompt', 'other_tab']);
+    expect(count(blocked, SAYS.other_tab!)).toBe(ONE);
+    expect(blocked.controls.find((c) => c.id === save)).toMatchObject({ enabled: false, unseen: false });
+    expect(blocked.controls.find((c) => c.id === CANCEL)?.enabled).toBe(true);
+    expect(core.act(save)).toBe('none');
+    core.step();
+    expect([core.screen().id, core.banner()]).toEqual(['leave_prompt', 'other_tab']);
+    const ignored = composed(core);
+    expect(core.act(CANCEL!)).not.toBe('none');
+    core.step();
+    await turn();
+    expect([core.screen().id, core.banner()]).toEqual([PAUSE, 'other_tab']);
+    expect(core.state()!.clock.tick).toBe(tick);
+    expect(door.changes()).toBe(changes);
+    expect([...store.kept]).toEqual(kept);
+    expect(next.saves.run()).toEqual(taken.run);
+    expect([blocked, ignored].map((view) => count(view, 'run.pause.leave_save_desc')), 'old tab resumption').toEqual([NONE, NONE]);
+  }, RIDES_LOOP_MS);
+
   it('the seal also clears the actual dimmed Pause head, including its rule where present', async () => {
     await widths();
     const core = makeCore();
@@ -403,7 +509,27 @@ describe('the bound Leave crest stays below a save warning', () => {
         const sentence = (page: Composed, gold: number) => {
           const text = words(key, { amount: coins(gold) });
           expect(text).toContain(coins(gold) + '\u00a0');
-          const matches = page.items.filter((item) => item.kind === 'text' && item.text === text);
+            const visible = page.items.filter((item) => item.kind === 'text' && item.text === text);
+            const lost = trouble === 'other_tab' && (prompt === leave || prompt === end);
+            expect(visible, 'other_tab retained gold: ' + prompt).toHaveLength(lost ? NONE : ONE);
+            if (!lost) {
+              const item = visible[NONE]!;
+              if (item.kind !== 'text') throw new Error(key);
+              return item;
+            }
+            // Check the reserved geometry, not a second visible promise. Bind the actual
+            // warning file, then expose only its hidden End line on a separate measurement copy.
+            const { file } = UNDER.find((c) => c.screen === prompt && c.trouble === trouble
+              && c.file.shape === core.layout().family && c.file.text_scale === scale)!;
+            const elements = structuredClone(file.elements);
+            const { sibling } = roomUnderBanner(prompt, file, null, trouble, () => null);
+            const ui = { ...core.ui(), endKeeps: gold };
+            bindPause(elements, { screen: prompt, state: core.state(), ui, file: { ...file, elements }, sibling });
+            const line = elements.find((el) => el.text_key === key)!;
+            expect(line.hidden).toBe(true);
+            const raw = compose({ ...file, elements: elements.map((el) => el === line ? { ...el, hidden: false } : el) },
+              core.layout(), { overScene: true, words, nameOf, deviceScale: core.window().deviceScale, shut: core.shut });
+            const matches = raw.items.filter((item) => item.kind === 'text' && item.text === text);
           expect(matches).toHaveLength(ONE);
           const item = matches[NONE]!;
           if (item.kind !== 'text') throw new Error(key);
@@ -434,7 +560,7 @@ describe('the bound Leave crest stays below a save warning', () => {
             const assurance = (page: Composed) => page.items.filter((item): item is Item & { kind: 'text' } =>
               item.kind === 'text' && item.text === words('run.pause.leave_save_desc'));
             const saved = assurance(view);
-            expect(saved).toHaveLength(trouble === 'storage' ? NONE : ONE);
+            expect(saved, 'Leave resumption: ' + trouble).toHaveLength(trouble === null ? ONE : NONE);
             const centre = (r: Rect) => r.x + r.width / 2;
             const sideways = core.layout().family === 'sideways_phone';
             if (sideways) {
@@ -445,6 +571,27 @@ describe('the bound Leave crest stays below a save warning', () => {
               const before = placed(file.elements.slice(NONE, dim));
               const after = placed(file.elements.slice(dim + ONE));
               const raw = after.find(({ el }) => el.text_key === key)!;
+              // Even where no Save caption is painted, its reserved box and lines must still
+              // clear End. Read the bound elements directly: placed() omits hidden pieces.
+              if (trouble !== null) {
+                const elements = structuredClone(file.elements);
+                const { sibling } = roomUnderBanner(prompt, file, null, trouble, () => null);
+                const ui = { ...core.ui(), endKeeps: gold };
+                bindPause(elements, { screen: prompt, state: core.state(), ui, file: { ...file, elements }, sibling });
+                const save = elements.find((el) => el.text_key === 'run.pause.leave_save_desc')!;
+                const endWord = elements.find((el) => el.text_key === key)!;
+                expect(save.hidden).toBe(true);
+                const middle = (el: LayoutElement) => el.box![X]! + el.box![W]! / 2;
+                const measure = (el: LayoutElement, line: string) => lineMeasure(el.style)!(line, sizeAt(el, file));
+                const minimum = 2 * Math.max(measure(save, ' '), measure(endWord, ' '));
+                const boxGap = endWord.box![X]! - save.box![X]! - save.box![W]!;
+                const reserve = linesTold(save, file, saidBy(save))!;
+                const rows = linesTold(endWord, file, saidBy(endWord))!;
+                expect(reserve).toHaveLength(2);
+                const gaps = reserve.map((line, i) => middle(endWord) - middle(save)
+                  - (measure(save, line) + measure(endWord, rows[i]!)) / 2);
+                expect(Math.min(boxGap, ...gaps) + HAIR, 'reserved Leave spacing').toBeGreaterThanOrEqual(minimum);
+              }
               const frame = after.find(({ el }) => el.part === 'panel.frame')!.box;
               const crest = after.find(({ el }) => el.part === 'seal')!.box;
               const design = designBox(file.shape);
@@ -536,6 +683,14 @@ describe('the bound Leave crest stays below a save warning', () => {
             if (gold === max) console.info(prompt, window, trouble, scale, 'max: crest / frame / warning foot', seal.y, panel, plates.length ? footOf(plates[NONE]!.rect) : null);
           }
         }
+      }
+      if (trouble === 'other_tab' && (prompt === leave || prompt === end)) {
+        const before = [...store.kept];
+        expect(core.act(CANCEL!)).not.toBe('none');
+        core.step();
+        await turn();
+        expect([core.screen().id, core.banner()]).toEqual([PAUSE, trouble]);
+        expect([...store.kept]).toEqual(before);
       }
     }
     expect(faults).toEqual([]);
