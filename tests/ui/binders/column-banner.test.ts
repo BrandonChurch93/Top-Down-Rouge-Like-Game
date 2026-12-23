@@ -25,14 +25,14 @@
 //   4  THE CONTROLS: every control live with no trouble is live; the banner's offers are live; no offer lies
 //      on a control in sight;
 //   5  THE LAW AFTER IT leaves the file as it is and gives the storage's banner its changed state in it;
-//   6  WHERE IT IS NOT LAID the view is the one bound with no trouble, and the file is named NOT DONE below: a
-//      file more, or one less, is told;
+//   6  Every column takes its banner. Check the formerly missed files positively, and check a full stock
+//      with every thing picked in turn, including a scroll to each choice.
 //   7  WHERE NO PIECE STANDS BESIDE THE LIST (the upright phone) and where a file holds no list (the Upgrades
 //      of the computer at the first Text size, row O3467) this hand lays nothing: the view as bound holds no
 //      banner, and the law has its own way with it after.
 // ON THE PAGE: a profile whose storage refuses opens the Store and the Upgrades from Main in each window: the
-// banner stands with its offers live (on the upright phone the law's own), but on the two views named NOT DONE
-// there, which hold none; every control of the view is as with no trouble, and no offer lies on one in sight.
+// banner stands with its offers live (on the upright phone the law's own), except for O3467 (no list);
+// every control of the view is as with no trouble, and no offer lies on one in sight.
 // No word and no number of the game is typed here: the files' own names of their pieces and moments.
 import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -46,13 +46,15 @@ import { BANNERS } from '../../../src/ui/binders/g2/trouble';
 import type { Banner } from '../../../src/ui/binders/g2/trouble';
 import { STORE, UPGRADES } from '../../../src/ui/binders/main_menu';
 import { CHANGED_SAYS, OFFERS, SAYS } from '../../../src/ui/binders/save_notices';
-import { bind as bindStore } from '../../../src/ui/binders/store';
+import { bind as bindStore, idOn, isPicked, ITEMS, momentOf, newSaveView, press, STOCK, stockOf, tileControl, tilesOf } from '../../../src/ui/binders/store';
+import type { StoreView } from '../../../src/ui/binders/store';
 import { bind as bindUpgrades } from '../../../src/ui/binders/upgrades';
 import type { Item } from '../../../src/ui/compose';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { LINE_HEIGHT, lineCount, saidBy, widths, wordWidth } from '../../../src/ui/own-words';
 import { BANNER_PART, bannerForm, bannerIn, underSaveBanner } from '../../../src/ui/save-banner';
 import { sizeAt } from '../../../src/ui/text-size';
+import { referenceSize, touchMin } from '../../../src/ui/window-rule';
 import { composed, quietField, SEED, toDefeat, WINDOW_NAMES, windowOf } from '../../app/helpers';
 import { faultyDoor, lastingStore } from '../../app/save/kit';
 import { browser, openPage } from '../../app/save/web';
@@ -72,14 +74,8 @@ const SCREENS: readonly { id: string; bind: Binder; list: string; opens: string 
 const [STORAGE, OTHER_TAB] = BANNERS;
 const SIDEWAYS = FAMILIES.find((family) => family.startsWith('sideways'))!;
 const [T100, , T150] = TEXT_SIZES;
-/**
- * NOT DONE (PICK O3466-3 of src/ui/binders/g2/column-banner.ts): the files of the Store on the sideways phone
- * on which the banner is not laid, the list being left lower than its tallest row (at the first Text size the
- * stock is a grid of cards, and a card is taller than what the storage's banner leaves of the window): by Text
- * size and trouble, the moments, or `true` for every moment. Left as bound with no trouble. A file more, or one
- * less, is told.
- */
-const NOT_LAID: Readonly<Record<string, Readonly<Record<string, readonly string[] | true>>>> = {
+/** Original O3466-3 cases. Each must actually be seen, with its banner, not just absent from a fault list. */
+const REQUIRED: Readonly<Record<string, Readonly<Record<string, readonly string[] | true>>>> = {
   [T100]: {
     [STORAGE]: true,
     [OTHER_TAB]: ['focus_tab_stock_buy', 'new_badge', 'new_badge_item_owned_not_approved', 'new_badge_item_short_gold_not_approved', 'preview_turned'],
@@ -124,11 +120,11 @@ function formOf(file: LayoutFile, trouble: Banner): LayoutFile | null {
   return from === null ? null : filesOf(from.id).find((of) => of.moment === from.moment && of.family === file.shape && of.file.text_scale === file.text_scale)?.file ?? null;
 }
 /** A carried file bound as the page binds it under a trouble (null: with none): the room's file and siblings, then the binder. */
-function boundUnder(screen: (typeof SCREENS)[number], of: Carried, trouble: Banner | null): LayoutElement[] {
+function boundUnder(screen: (typeof SCREENS)[number], of: Carried, trouble: Banner | null, view?: StoreView): LayoutElement[] {
   const sibling = (moment: string): LayoutFile | null => filesOf(screen.id).find((other) => other.moment === moment && other.family === of.family && other.size === of.size)?.file ?? null;
   const room = roomUnderBanner(screen.id, of.file, of.moment, trouble, sibling);
   const elements = structuredClone(room.file.elements);
-  screen.bind(elements, { ...contextOf(screen.id, of, elements), sibling: room.sibling });
+  screen.bind(elements, { ...contextOf(screen.id, of, elements, view), sibling: room.sibling });
   return elements;
 }
 /** The list of a view, where it stands in sight with a piece beside it: in the height of its window, wholly to its left or its right, no ground and no frame around it. */
@@ -140,11 +136,46 @@ function listBeside(elements: readonly LayoutElement[], name: string): LayoutEle
   return beside ? list : null;
 }
 
-interface Walked { asked: number; laid: number; left: string[]; apart: number; faults: string[]; steps: Map<string, Set<number>>; by: Map<string, number> }
+// On a tight sideways shelf only the wells and the surrounding geometry can give space.
+// Check every field except the positions and sizes explicitly accounted for below.
+function stockFits(old: LayoutElement, now: LayoutElement, fault: (why: string) => void): void {
+  const before = old.children!, after = now.children!;
+  const fixed = (el: LayoutElement) => ({ ...el, box: null, children: null });
+  const sameFacts = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+  const list = (el: LayoutElement) => ({ ...fixed(el), content_h: null, scroll: null });
+  if (!sameFacts(list(old), list(now)) || before.length !== after.length) { fault('stock or its count changed'); return; }
+  const tiles = after.filter((r) => r.role === 'row');
+  if (Math.min(...tiles.map((r) => r.box![Y]!)) < 0 || !tiles.some((r) => foot(r.box!) <= now.box![H]! + NEAR)) fault('no whole first row');
+  const bottom = Math.max(...after.map((r) => foot(r.box!)));
+  if (Math.abs(now.content_h! - bottom - (old.content_h! - Math.max(...before.map((r) => foot(r.box!))))) > NEAR) fault('stock lost its trailing space');
+  if (now.scroll !== undefined && !(now.scroll >= 0 && now.scroll <= now.content_h! - now.box![H]! + NEAR)) fault('stock scroll outside its extent');
+  for (const [i, row] of after.entries()) {
+    const was = before[i]!, a = was.box!, b = row.box!;
+    const art = row.name === 'PLACEHOLDER ART';
+    if (!sameFacts(fixed(was), fixed(row)) || a[X] !== b[X] || a[W] !== b[W] || b[H]! <= 0 || b[H]! > a[H]!) fault(`changed row ${row.name}`);
+    if (row.role === 'row') {
+      if (tiles.some((other) => other !== row && meets(b, other.box!))) fault(`overlapping ${row.name}`);
+    } else if (!art && !same([a[X]!, b[Y]!, a[W]!, a[H]!], b)) fault(`changed heading ${row.name}`);
+    if (art && !tiles.some((t) => holds(t.box!, b))) fault('orphan stock art');
+    if ((was.children?.length ?? 0) !== (row.children?.length ?? 0)) { fault('changed tile contents'); continue; }
+    for (const [j, part] of (row.children ?? []).entries()) {
+      const prior = was.children![j]!, p = prior.box!, q = part.box!;
+      if (!sameFacts({ ...prior, box: null }, { ...part, box: null }) || p[X] !== q[X] || p[W] !== q[W]) fault(`changed ${part.name}`);
+      if (!holds([0, 0, b[W]!, b[H]!], q) || q[H]! <= 0) fault(`outside tile: ${part.name}`);
+      if (part.name.endsWith(' gold rim')) {
+        if (!same(q, [0, 0, b[W]!, b[H]!])) fault('rim no longer follows selection');
+      } else if (part.picture !== undefined || art) {
+        if (p[Y] !== q[Y] || p[H]! - q[H]! !== a[H]! - b[H]! || (part.picture !== undefined && part.fit !== 'contain')) fault(`bad picture well: ${part.name}`);
+      } else if (p[H] !== q[H] || (part.name.endsWith(' tag') ? p[Y] !== q[Y] : a[H]! - p[Y]! !== b[H]! - q[Y]!)) fault(`changed text or mark: ${part.name}`);
+    }
+  }
+}
+
+interface Walked { asked: number; laid: number; left: string[]; seen: Set<string>; apart: number; faults: string[]; steps: Map<string, Set<number>>; by: Map<string, number> }
 let walked: Walked | null = null;
 function walk(): Walked {
   if (walked !== null) return walked;
-  const out: Walked = { asked: 0, laid: 0, left: [], apart: 0, faults: [], steps: new Map(), by: new Map() };
+  const out: Walked = { asked: 0, laid: 0, left: [], seen: new Set(), apart: 0, faults: [], steps: new Map(), by: new Map() };
   for (const screen of SCREENS) for (const of of filesOf(screen.id)) for (const trouble of BANNERS) {
     const file = of.file;
     const at = `${screen.id} ${of.name} under ${trouble}`;
@@ -171,6 +202,7 @@ function walk(): Walked {
       continue;
     }
     out.laid += 1;
+    out.seen.add(`${screen.id} ${of.family} ${of.moment}${of.size} under ${trouble}`);
     const tally = `${screen.id} ${of.family}`;
     out.by.set(tally, (out.by.get(tally) ?? 0) + 1);
 
@@ -187,7 +219,9 @@ function walk(): Walked {
       const el = now[i]!;
       if (old !== list) { if (JSON.stringify(el) !== JSON.stringify(old)) fault(`"${old.name}" is not the piece it was`); return; }
       if (!same(el.box, [was[X]!, was[Y]! + step, was[W]!, was[H]! - step])) fault(`the list at ${el.box!.join(' ')}, with no trouble ${was.join(' ')}, the step ${step}`);
-      if (JSON.stringify({ ...el, box: null }) !== JSON.stringify({ ...old, box: null })) fault('the list changed beside its box');
+      const needed = REQUIRED[of.size]?.[trouble];
+      if (screen.id === OPENS.store && of.family === SIDEWAYS && (needed === true || needed?.includes(of.moment))) stockFits(old, el, fault);
+      else if (JSON.stringify({ ...el, box: null }) !== JSON.stringify({ ...old, box: null })) fault('the list changed beside its box');
       const rows = (el.children ?? []).filter(inSight).map((row) => row.box![H]!);
       if (el.box![H]! <= 0 || Math.max(0, ...rows) > el.box![H]! + NEAR) fault(`the list is ${el.box![H]} high and its tallest row ${Math.max(0, ...rows)}`);
     });
@@ -248,14 +282,61 @@ describe('the Store and the Upgrades under the save\'s banner (row O3466): the b
     expect(faults).toEqual([]);
   }, G2_READS_FILES_MS);
 
-  it('the banner is laid on every such file of the computer and the iPad, and of the sideways phone but those of the Store named NOT DONE, which are left as bound with no trouble', () => {
-    const { left } = walk();
+  it('every column takes its banner, including all formerly missing sideways Store files under each affected trouble', () => {
+    const { left, seen, laid, asked } = walk();
     const [store] = SCREENS;
     const sideways = filesOf(store!.id).filter((of) => of.family === SIDEWAYS);
-    const named = Object.entries(NOT_LAID).flatMap(([size, under]) => Object.entries(under).flatMap(([trouble, which]) =>
+    const named = Object.entries(REQUIRED).flatMap(([size, under]) => Object.entries(under).flatMap(([trouble, which]) =>
       (which === true ? sideways.filter((of) => of.size === size).map((of) => of.moment) : which).map((moment) => `${store!.id} ${SIDEWAYS} ${moment}${size} under ${trouble}`)));
     console.log(`the Store and the Upgrades under the save's banner, not laid: ${left.length === 0 ? 'none' : left.join('; ')}`);
-    expect([...left].sort()).toEqual([...named].sort());
+    expect(named.filter((key) => !seen.has(key))).toEqual([]);
+    expect(left).toEqual([]);
+    expect(laid).toBe(asked);
+  }, G2_READS_FILES_MS);
+
+  it('sideways Store with full stock: both warnings leave every chosen tile whole at its scroll reach, live and with its picture and name', () => {
+    const store = SCREENS.find((s) => s.id === OPENS.store)!;
+    const sideways = filesOf(store.id).filter((of) => of.family === SIDEWAYS);
+    const revealed = ITEMS.filter((item) => item.lock.kind === 'reveal').map((item) => item.id);
+    const missing: string[] = [];
+    let choices = 0;
+    for (const size of TEXT_SIZES) for (const item of ITEMS) {
+      const view = { ...newSaveView(item.tab), picked: item.id, revealed, fresh: revealed };
+      const forms = sideways.filter((of) => of.size === size);
+      const moment = momentOf(view, forms.map((of) => of.moment));
+      const of = forms.find((f) => f.moment === moment)!;
+      const calm = boundUnder(store, of, null, view);
+      const was = tilesOf(calm);
+      expect(was.map(idOn)).toEqual(stockOf(view).map((i) => i.id));
+      const id = tileControl(item.id);
+      for (const trouble of BANNERS) {
+        const now = boundUnder(store, of, trouble, view);
+        const at = `${of.name}: ${item.id} under ${trouble}`;
+        if (!now.some((el) => el.part === BANNER_PART)) { missing.push(at); continue; }
+        const tiles = tilesOf(now);
+        const facts = (tile: LayoutElement) => [idOn(tile), tile.control, isPicked(tile), tile.children?.map((k) => [k.picture, k.text_key, k.name_id, k.style, k.size, k.vars])];
+        expect(tiles.map(facts), at).toEqual(was.map(facts));
+        expect(tiles.filter(isPicked).map(idOn), at).toEqual([item.id]);
+        const first = composedOf(of.file, now);
+        const reach = first.controls.find((c) => c.id === id)!.reach ?? 0;
+        const there = composedOf(of.file, now, { scroll: { [STOCK]: reach } });
+        const chosen = there.controls.find((c) => c.id === id)!;
+        expect(chosen, at).toMatchObject({ enabled: true, unseen: false, list: STOCK });
+        const frame = there.scrolls.find((s) => s.name === STOCK)!.rect;
+        const px = referenceSize(of.file.shape).pxPerPt;
+        const min = touchMin(of.file.shape);
+        expect(chosen.drawn.y, at).toBeGreaterThanOrEqual(frame.y - NEAR);
+        expect(chosen.drawn.y + chosen.drawn.height, at).toBeLessThanOrEqual(frame.y + frame.height + NEAR);
+        expect(chosen.hit.height, at).toBeGreaterThanOrEqual(min.height * px - NEAR);
+        expect(chosen.hit.width, at).toBeGreaterThanOrEqual(min.width * px - NEAR);
+        expect(press({ ...view, picked: null }, chosen.id)?.view.picked, at).toBe(item.id);
+        expect(there.controls.filter((c) => c.enabled && !c.unseen && OFFERS[trouble].includes(c.id)).map((c) => c.id), at).toEqual(OFFERS[trouble]);
+        choices++;
+      }
+    }
+    console.log(`sideways full stock: ${choices} choices checked; ${missing.length} missing banners`);
+    expect(missing.length, missing[0]).toBe(0);
+    expect(choices).toBe(ITEMS.length * TEXT_SIZES.length * BANNERS.length);
   }, G2_READS_FILES_MS);
 });
 
@@ -266,13 +347,7 @@ const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record
 const RIDE = 'menu.title.ride';
 const TO_MAIN = 'run.result.main_menu';
 const HUD = 'hud';
-const [WIDE, , , PHONE_SIDEWAYS] = WINDOWS;
-/**
- * NOT DONE on the page, by window and screen: the view a profile that has ridden once opens from Main holds no
- * banner under a storage that refuses. The computer's Upgrades hold no list at the first Text size (the keeper's
- * row O3467: a composed form); the Store of the sideways phone is of the files named NOT DONE above.
- */
-const PAGE_NOT_LAID: readonly (readonly [string | undefined, string])[] = [[WIDE, OPENS.upgrades], [PHONE_SIDEWAYS, OPENS.store]];
+const [WIDE] = WINDOWS;
 
 /** A profile that has ridden once and stands on Main, on a page that saves (tests/app/banner-laid.test.ts, the same making); `refuses`: its storage refuses from then on. */
 async function onMain(window: string, refuses: boolean): Promise<Core> {
@@ -295,7 +370,7 @@ async function onMain(window: string, refuses: boolean): Promise<Core> {
 
 describe('the Store and the Upgrades under the save\'s banner, on the page', () => {
   for (const window of WINDOWS) for (const screen of SCREENS) {
-    it(`${window}, ${screen.id}: a profile whose storage refuses opens it from Main: the banner stands there with its offers live but where it is named NOT DONE, every control of the view is as with no trouble, and no offer lies on one in sight`, async () => {
+    it(`${window}, ${screen.id}: refused storage from Main gives a banner with live offers except on Wide Upgrades without a list; existing controls stay clear and live`, async () => {
       const [calm, under] = [await onMain(window, false), await onMain(window, true)];
       for (const core of [calm, under]) {
         expect(core.act(screen.opens)).toBe('screen');
@@ -308,7 +383,7 @@ describe('the Store and the Upgrades under the save\'s banner, on the page', () 
       const offered = now.controls.filter((c) => offers.includes(c.id) && c.enabled);
       const laid = now.items.filter((item) => partOf(item) === BANNER_PART).length;
       console.log(`the page, ${window}, ${screen.id}: ${laid} banner, ${offered.length} offers live`);
-      const stands = !PAGE_NOT_LAID.some(([w, id]) => w === window && id === screen.id);
+      const stands = !(window === WIDE && screen.id === OPENS.upgrades); // O3467
       expect(laid).toBe(stands ? 1 : 0);
       expect(offered.map((c) => c.id)).toEqual(stands ? [...offers] : []);
       const own = now.controls.filter((c) => !offers.includes(c.id));
