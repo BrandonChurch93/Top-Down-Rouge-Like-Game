@@ -62,8 +62,8 @@ import { browser, openPage, within } from '../../app/save/web';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { coins } from '../../../src/ui/bind';
 import { pctOf } from '../../../src/ui/chest-extras';
-import { lineMeasure, widths } from '../../../src/ui/own-words';
-import { textScales } from '../../../src/ui/window-rule';
+import { lineMeasure, needOf, widths } from '../../../src/ui/own-words';
+import { designBox, textScales } from '../../../src/ui/window-rule';
 import { words } from '../../../src/ui/words';
 import { RIDES_LOOP_MS } from '../fit/patience';
 import { carried, FAMILIES, TEXT_SIZES } from './g2-kit';
@@ -360,6 +360,8 @@ describe('the bound Leave crest stays below a save warning', () => {
   for (const window of WINDOWS) it(window, async () => {
     await widths();
     const faults: string[] = [];
+    const spacing: string[] = [];
+    const centres = new Map<number, number[]>();
     const pairs: (Item & { kind: 'text' })[] = [];
     const max = settingNumber('wallet_gold_max');
     const [leave, end, restart] = PROMPTS;
@@ -427,12 +429,56 @@ describe('the bound Leave crest stays below a save warning', () => {
             faults.push([prompt, trouble, scale, gold, seal.y, footOf(plates[NONE]!.rect)].join(' '));
           }
           const widened = panel.width > normal.items.filter((item) => partOf(item) === 'panel.frame').at(-ONE)!.rect.width;
+          let rise = NONE, growth = NONE;
           if (prompt === leave) {
             const assurance = (page: Composed) => page.items.filter((item): item is Item & { kind: 'text' } =>
               item.kind === 'text' && item.text === words('run.pause.leave_save_desc'));
             const saved = assurance(view);
             expect(saved).toHaveLength(trouble === 'storage' ? NONE : ONE);
             const centre = (r: Rect) => r.x + r.width / 2;
+            const sideways = core.layout().family === 'sideways_phone';
+            if (sideways) {
+              // Use the original boxes, not the bound width, to distinguish a free third line from a blocked one.
+              const { file } = ALL.find((c) => c.screen === prompt && c.file.shape === 'sideways_phone'
+                && c.file.text_scale === scale && (under(c.moment)?.trouble ?? null) === trouble)!;
+              const dim = file.elements.reduce((last, el, i) => el.dim !== undefined && el.dim !== false ? i : last, -ONE);
+              const before = placed(file.elements.slice(NONE, dim));
+              const after = placed(file.elements.slice(dim + ONE));
+              const raw = after.find(({ el }) => el.text_key === key)!;
+              const frame = after.find(({ el }) => el.part === 'panel.frame')!.box;
+              const crest = after.find(({ el }) => el.part === 'seal')!.box;
+              const design = designBox(file.shape);
+              const heads = before.filter(({ el }) => el.style === 'title' || / head (word|rule)$/.test(el.name));
+              const stop = Math.max(design.y, ...heads.map(({ box }) => foot(box)), ...banners(file.elements).map((e) => foot(e.box!)));
+              const extra = Math.max(NONE, needOf(raw.el, file, said.text)!.height - raw.box[H]!);
+              const underFoot = footOf(design) - foot(frame);
+              const up = Math.max(Math.round(extra) / 2, extra - underFoot);
+              if (extra > NONE && crest[Y]! - up >= stop - HAIR) {
+                const unit = ordinary.rect.width / raw.box[W]!;
+                growth = extra * unit;
+                rise = up * unit;
+                const old = normal.items.filter((item) => partOf(item) === 'panel.frame').at(-ONE)!.rect;
+                expect(panel).toEqual({ ...old, y: old.y - rise, height: old.height + growth });
+                expect(footOf(panel)).toBeCloseTo(footOf(safe), 6);
+                expect(said.rect).toEqual({ ...ordinary.rect, y: ordinary.rect.y - rise, height: ordinary.rect.height + growth });
+              }
+              const actions = ['run.pause.leave_save_btn', END!, CANCEL!].map((id) => view.controls.find((c) => c.id === id)!);
+              const [left, right, cancel] = actions;
+              expect(left!.enabled).toBe((core.ui() as { leaveSaves?: boolean }).leaveSaves === true);
+              expect([right!.enabled, cancel!.enabled]).toEqual([true, true]);
+              expect(centre(cancel!.drawn)).toBeCloseTo(centre(panel), 6);
+              for (const action of actions) {
+                expect(action.unseen).toBe(false);
+                expect(action.hit).toEqual(action.drawn);
+                expect(view.items.some((item) => partOf(item)?.startsWith('button.') && same(item.rect, action.drawn))).toBe(true);
+                expect(view.items.some((item) => item.kind === 'text' && item.text === words(action.id) && same(item.rect, action.drawn))).toBe(true);
+              }
+              const xy = [centre(left!.drawn), centre(right!.drawn)];
+              if (!centres.has(scale)) centres.set(scale, xy);
+              if (xy.some((x, i) => Math.abs(x - centres.get(scale)![i]!) > HAIR)) spacing.push([trouble, scale, gold, 'centres moved', ...xy].join(' '));
+              expect(left!.drawn.x - panel.x).toBeCloseTo(panel.x + panel.width - right!.drawn.x - right!.drawn.width, 6);
+              expect(left!.hit.x + left!.hit.width).toBeLessThan(right!.hit.x);
+            }
             const caption = (item: Item & { kind: 'text' }, id: string) => {
               const button = view.controls.find((control) => control.id === id)!;
               const shift = centre(item.rect) - centre(button.drawn);
@@ -443,10 +489,11 @@ describe('the bound Leave crest stays below a save warning', () => {
               expect(item.rect.x + item.rect.width).toBeLessThanOrEqual(panel.x + panel.width + HAIR);
               expect(item.rect.y).toBeGreaterThanOrEqual(panel.y - HAIR);
               expect(footOf(item.rect)).toBeLessThanOrEqual(footOf(panel) + HAIR);
-              if (widened && core.layout().family === 'sideways_phone') {
-                pairs.push(item);
+              if (sideways) {
+                if (widened) pairs.push(item);
                 const lines = item.told!;
-                expect(lines).toHaveLength(2);
+                expect(lines).toHaveLength(item === said && growth > NONE ? 3 : 2);
+                expect(lines.join(' ').replace(/\s/g, ' ')).toBe(item.text.replace(/\s/g, ' '));
                 expect(lines.length).toBeLessThanOrEqual(item.lines);
                 expect(lines.length * item.sizePx * item.lineHeight).toBeLessThanOrEqual(item.rect.height + HAIR);
                 const measure = lineMeasure('small_bold', item.weight)!;
@@ -457,27 +504,46 @@ describe('the bound Leave crest stays below a save warning', () => {
             for (const save of saved) {
               caption(save, 'run.pause.leave_save_btn');
               const original = assurance(normal)[NONE]!;
+              if (growth > NONE) expect(save.rect).toEqual({ ...original.rect, y: original.rect.y - rise });
               expect([save.sizePx, save.weight, save.clip]).toEqual([original.sizePx, original.weight, original.clip]);
               if (Math.abs(save.rect.y - said.rect.y) < HAIR) {
                 expect(save.rect.x + save.rect.width + ONE_PX).toBeLessThan(said.rect.x);
+                if (!sideways) continue;
+                const measure = (item: Item & { kind: 'text' }, line: string) =>
+                  lineMeasure('small_bold', item.weight, item.tracking)!(line, item.sizePx);
+                const minimum = 2 * Math.max(measure(save, ' '), measure(said, ' '));
+                const boxGap = said.rect.x - save.rect.x - save.rect.width;
+                const gaps = save.told!.map((line, i) => centre(said.rect) - centre(save.rect)
+                  - (measure(save, line) + measure(said, said.told![i]!)) / 2);
+                if (Math.min(boxGap, ...gaps) + HAIR < minimum) spacing.push([trouble, scale, gold, 'box / rows / two spaces', boxGap, ...gaps, minimum].join(' '));
+                if (gold === max) console.info(window, trouble, scale, 'Leave box / rows / two spaces', boxGap, gaps, minimum);
               }
             }
           }
-          if (widened || (prompt === leave && trouble && core.layout().family === 'sideways_phone')) {
+          if (widened || (prompt === leave && core.layout().family === 'sideways_phone')) {
             const targets = (page: Composed) => page.controls.map(({ id, hit, drawn, enabled }) => ({ id, hit, drawn, enabled }));
-            expect(targets(view)).toEqual(targets(normal));
+            const expected = targets(normal).map((action) => {
+              if (growth === NONE || !['run.pause.leave_save_btn', END!, CANCEL!].includes(action.id)) return action;
+              const dy = (action.id === CANCEL ? growth : NONE) - rise;
+              const moved = (r: Rect) => ({ ...r, y: r.y + dy });
+              return { ...action, hit: moved(action.hit), drawn: moved(action.drawn) };
+            });
+            expect(targets(view)).toEqual(expected);
             const focus = (page: Composed) => page.controls.map(({ id, aside, picked, unseen, over }) => ({ id, aside, picked, unseen, labels: over.filter((item) => item.kind === 'text') }));
             expect(focus(view)).toEqual(focus(normal));
-            expect(seal).toEqual(normal.items.filter((item) => partOf(item) === 'seal').at(-ONE)!.rect);
+            const original = normal.items.filter((item) => partOf(item) === 'seal').at(-ONE)!.rect;
+            expect(seal).toEqual({ ...original, y: original.y - rise });
             if (gold === max) console.info(prompt, window, trouble, scale, 'max: crest / frame / warning foot', seal.y, panel, plates.length ? footOf(plates[NONE]!.rect) : null);
           }
         }
       }
     }
     expect(faults).toEqual([]);
+    expect(spacing, 'Leave spacing: two spaces and stable action centres').toEqual([]);
     for (const item of pairs) {
       const tokens = item.text.split(/\s+/);
-      expect(item.told!.map((line) => line.replace(/\s/g, ' '))).toEqual([tokens.slice(0, 5).join(' '), tokens.slice(5).join(' ')]);
+      const cut = item.text === words('run.pause.leave_save_desc') ? tokens.findIndex((s) => s.endsWith('.')) + ONE : 5;
+      expect(item.told!.map((line) => line.replace(/\s/g, ' '))).toEqual([tokens.slice(0, cut).join(' '), tokens.slice(cut).join(' ')]);
     }
   }, RIDES_LOOP_MS);
 });
