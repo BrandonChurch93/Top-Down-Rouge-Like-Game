@@ -10,11 +10,14 @@
 // so that it stands about the middle it was composed on.
 // THE PROMPT STAYS IN THE DESIGN BOX (the pick of ./prompt-clear.ts; LR302 (1); src/data/ui/rules.json
 // `shapes.design_box`): it goes up further where its foot would pass the box's foot, and never over the box's top.
-// Where the words stand on the lines the file gave them nothing moves.
+// Large Leave columns reserve their gutter before the figure is laid, even when it is short.
 // The names are the carried files' own; the numbers here are the layout tool's own.
+import { settingNumber } from '../../../data/index';
+import { coins } from '../../bind';
 import type { LayoutElement, LayoutFile } from '../../layouts';
-import { needOf, widestPiece } from '../../own-words';
+import { lineMeasure, needOf, saidBy, widestPiece } from '../../own-words';
 import { BANNER_PART } from '../../save-banner';
+import { sizeAt } from '../../text-size';
 import { designBox } from '../../window-rule';
 import { layClear } from './prompt-clear';
 
@@ -43,11 +46,74 @@ const move = (el: LayoutElement, by: number): void => { el.box = el.box!.map((n,
 const riseOf = (growth: number, top: number, foot: number, design: ReturnType<typeof designBox>): number =>
   Math.min(Math.max(Math.round(growth) / HALF, foot - design.y - design.height), Math.max(0, top - design.y));
 
+type PromptFile = Pick<LayoutFile, 'shape' | 'text_scale'>;
+const halfUp = (n: number): number => Math.ceil(n * HALF) / HALF;
+const centre = (box: Box): number => box[X]! + box[W]! / HALF;
+function widenFrame(prompt: LayoutElement, by: number): void {
+  prompt.box![X]! -= by;
+  prompt.box![W]! += by * HALF;
+  for (const child of prompt.children ?? []) if (child.box) child.box[X]! += by;
+}
+
+// The least extension per side on the composer's half-unit grid that pays for the whole line.
+function extension(word: LayoutElement, file: PromptFile, room: number, sides: number): number | null {
+  const b = word.box!;
+  const piece = widestPiece(word, file);
+  if (room <= HAIR || piece === null) return null;
+  const fits = (extra: number): boolean => {
+    const width = b[W]! + extra * sides;
+    const need = needOf({ ...word, box: [b[X]!, b[Y]!, width, b[H]!] }, file);
+    return piece <= width && need !== null && need.height <= b[H]! + HAIR;
+  };
+  let lo = 0;
+  let hi = Math.floor(room * HALF);
+  if (!fits(hi / HALF)) return null;
+  if (fits(0)) return 0;
+  while (hi - lo > 1) {
+    const mid = Math.floor((hi + lo) / HALF);
+    if (fits(mid / HALF)) hi = mid;
+    else lo = mid;
+  }
+  return hi / HALF;
+}
+
+// Use the same centres before and after a warning. Reserve the widest blocked End, not the current
+// figure, and let Save break at the sentence. Only the actual blocked figure spends the extra width.
+function spaceLeave(prompt: LayoutElement, things: LayoutElement[], end: LayoutElement, file: PromptFile): boolean {
+  if (file.shape !== 'sideways_phone' || file.text_scale <= 1) return false;
+  const save = things.find((el) => el.text_key === 'run.pause.leave_save_desc');
+  const left = things.find((el) => el.text_key === 'run.pause.leave_save_btn')?.box;
+  const rightButton = things.find((el) => el.text_key === 'run.pause.leave_end_btn')?.box;
+  const a = save?.box, b = end.box!;
+  if (!save || !a || !left || !rightButton || a[Y] !== b[Y] || right(a) > b[X]!) return false;
+  const measure = lineMeasure(save.style);
+  if (!measure) return false;
+  const size = sizeAt(save, file);
+  const width = halfUp(Math.max(...saidBy(save).split(/(?<=\.) +/).map((line) => measure(line, size))));
+  const design = designBox(file.shape);
+  const panel = prompt.box!;
+  const room = Math.min(panel[X]! - design.x, design.x + design.width - right(panel));
+  const amount = coins(settingNumber('wallet_gold_max'));
+  const extra = extension({ ...end, vars: { ...end.vars, amount } }, file, room, 1);
+  if (extra === null) return false;
+  const required = (width + b[W]! + extra) / HALF + 2 * measure(' ', size);
+  const shift = halfUp(Math.max(0, required - (centre(rightButton) - centre(left))) / HALF);
+  const by = shift + halfUp(Math.max(0, width - left[W]!) / HALF);
+  if (by + extra > room) return false;
+  left[X]! -= shift;
+  rightButton[X]! += shift;
+  a[W] = width;
+  a[X] = centre(left) - width / HALF;
+  b[X]! += shift;
+  widenFrame(prompt, by);
+  return true;
+}
+
 // A Pause prompt has one retained amount. Its frame and crest are its vertical limits.
 // Probe the normal growth on a detached frame. With no design cap layClear moves that
 // frame by the full lap of the actual dimmed head (word AND rule). If its foot then
 // fits and the crest clears the save warning (LR365), keep the normal layout.
-function widenIfBlocked(elements: LayoutElement[], dim: number, prompt: LayoutElement, things: LayoutElement[], word: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, growth: number): boolean {
+function widenIfBlocked(elements: LayoutElement[], dim: number, prompt: LayoutElement, things: LayoutElement[], word: LayoutElement, file: PromptFile, growth: number, spaced: boolean): boolean {
   const panel = prompt.box!;
   const design = designBox(file.shape);
   const [top, foot] = reach(prompt);
@@ -62,39 +128,26 @@ function widenIfBlocked(elements: LayoutElement[], dim: number, prompt: LayoutEl
   const a = save?.box;
   const b = word.box!;
   const columns = a !== undefined && a[Y] === b[Y];
-  if (a && (a[W] !== b[W] || (columns ? right(a) > b[X]! : a[X] !== b[X]))) return false;
+  if (a && ((!spaced && a[W] !== b[W]) || (columns ? right(a) > b[X]! : a[X] !== b[X]))) return false;
   const sides = columns ? 1 : HALF;
   const room = Math.min(panel[X]! - design.x, design.x + design.width - right(panel));
-  const piece = widestPiece(word, file);
-  if (room <= HAIR || piece === null) return false;
-  // Find the least extension on the composer's half-unit grid that pays for the whole line.
-  const fits = (extra: number): boolean => {
-    const width = b[W]! + extra * sides;
-    const need = needOf({ ...word, box: [b[X]!, b[Y]!, width, b[H]!] }, file);
-    return piece <= width && need !== null && need.height <= b[H]! + HAIR;
-  };
-  let lo = 0;
-  let hi = Math.floor(room * HALF);
-  if (!fits(hi / HALF)) return false;
-  while (hi - lo > 1) {
-    const mid = Math.floor((hi + lo) / HALF);
-    if (fits(mid / HALF)) hi = mid;
-    else lo = mid;
-  }
-  const by = hi / HALF;
-  if (columns && save) {
+  const by = extension(word, file, room, sides);
+  if (by === null) return false;
+  if (spaced) {
+    b[X]! -= by / HALF;
+    b[W]! += by;
+  } else if (columns && save) {
     // The buttons stay put. Widen End equally about its button; reclaim as much
     // of the original gutter as Save can spare without taking another line.
     const left = things.find((el) => el.text_key === 'run.pause.leave_save_btn')?.box;
     const rightButton = things.find((el) => el.text_key === 'run.pause.leave_end_btn')?.box;
     const unbroken = widestPiece(save, file);
     if (!left || !rightButton || unbroken === null) return false;
-    const centre = (box: Box): number => box[X]! + box[W]! / HALF;
     const endWidth = b[W]! + by;
     const endX = centre(rightButton) - endWidth / HALF;
     // Search half-units of contraction, capped by End's extension.
     let keep = 0;
-    let limit = hi + 1;
+    let limit = by * HALF + 1;
     while (limit - keep > 1) {
       const mid = Math.floor((keep + limit) / HALF);
       const width = a[W]! - mid / HALF;
@@ -114,9 +167,7 @@ function widenIfBlocked(elements: LayoutElement[], dim: number, prompt: LayoutEl
     b[X]! -= by;
     b[W]! += by * HALF;
   }
-  panel[X]! -= by;
-  panel[W]! += by * HALF;
-  for (const child of prompt.children ?? []) if (child.box) child.box[X]! += by;
+  widenFrame(prompt, by);
   return true;
 }
 
@@ -140,11 +191,12 @@ export function layPromptLines(elements: LayoutElement[], file: Pick<LayoutFile,
   const grown: LayoutElement[] = [];
   let all = 0;
   for (const word of words) {
+    const spaced = word.text_key === 'run.pause.leave_end_desc' && spaceLeave(prompt, things, word, file);
     const need = needOf(word, file);
     if (need === null || need.height <= word.box![H]! + HAIR) continue;
     const [by, foot] = [need.height - word.box![H]!, footOf(word.box!)];
     if ((word.text_key === 'run.pause.leave_end_desc' || word.text_key === 'run.pause.restart_desc')
-        && widenIfBlocked(elements, dim, prompt, things, word, file, by)) continue;
+        && widenIfBlocked(elements, dim, prompt, things, word, file, by, spaced)) continue;
     for (const el of things) if (el !== prompt && el !== word && el.box![Y]! >= foot - HAIR) move(el, by);
     for (const kid of prompt.children ?? []) if (kid.box !== undefined && prompt.box![Y]! + kid.box[Y]! >= foot - HAIR) move(kid, by);
     word.box = word.box!.map((n, i) => (i === H ? n + by : n));

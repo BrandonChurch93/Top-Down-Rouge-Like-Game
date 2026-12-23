@@ -6,7 +6,7 @@
 //      grew, what stood under the words stands as far under them as the file laid it, the panel's foot as far under
 //      its lowest thing, nothing is moved sideways, and all of it stands in the design box of its family.
 //      If growth would hit a warning or a dimmed head, the frame widens; each description keeps its button's centre;
-//  (2) with the short figure no prompt grows: every thing is as high and as wide as the file laid it.
+//  (2) the short figure never grows a prompt. Large Leave columns reserve their gutter even at one digit.
 // No word and no number of the game is typed: the figures are the test's own digits, the boxes the files'.
 import '../fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -22,7 +22,7 @@ import { BANNER_PART } from '../../../src/ui/save-banner';
 import { sizeAt } from '../../../src/ui/text-size';
 import { designBox } from '../../../src/ui/window-rule';
 import { makeCore } from '../../app/helpers';
-import { boundOf, carried } from './g2-kit';
+import { boundOf, carried, ruled } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 const NONE = [].length;
@@ -70,15 +70,40 @@ const RESTART = 'run.pause.restart_desc';
 const middle = (box: number[]): number => box[X]! + box[W]! / 2;
 const amounts = [SHORT, 99999, 100000, 999998, 999999, 1000000, 1000001, LONG - ONE, LONG];
 
-// In the blocked columns each first line takes one word of the second sentence.
-// Measure that split independently of both the binder's search and the line breaker.
+// Save ends its first line at the sentence. End takes one more word, keeping the figure and its unit together.
+// Independent of the binder's width search and the line breaker.
 function pairOf(el: LayoutElement): string[] {
   const words = saidBy(el).split(/\s+/);
-  return [words.slice(0, 5).join(' '), words.slice(5).join(' ')];
+  const cut = el.text_key === SAVE ? words.findIndex((s) => s.endsWith('.')) + ONE : 5;
+  return [words.slice(0, cut).join(' '), words.slice(cut).join(' ')];
 }
 function lineRoom(el: LayoutElement, file: Carried['file']): number {
   const measure = lineMeasure(el.style)!;
   return Math.max(...pairOf(el).map((line) => measure(line, sizeAt(el, file))));
+}
+// Independent oracle: start from the untouched file, measure these two specific splits at the wallet limit,
+// then take the first pair of half-steps whose two rectangles leave two spaces. Never follow the bound buttons.
+function leaveBase(of: Carried, raw: NonNullable<ReturnType<typeof promptOf>>, longest: LayoutElement) {
+  const boxes = raw.things.map((el) => [...el.box!]);
+  const box = (key: string) => boxes[raw.things.findIndex((el) => el.text_key === key)]!;
+  const left = box('run.pause.leave_save_btn'), right = box('run.pause.leave_end_btn');
+  const save = raw.things.find((el) => el.text_key === SAVE)!;
+  const halfUp = (n: number) => Math.ceil(n * 2) / 2;
+  const width = halfUp(lineRoom(save, of.file));
+  const limit = halfUp(lineRoom(longest, of.file));
+  const room = lineMeasure(save.style)!('  ', sizeAt(save, of.file));
+  let move = NONE;
+  while (middle(right) + move - (middle(left) - move) < (width + limit) / 2 + room) move += 0.5;
+  const frame = boxes[raw.things.indexOf(raw.prompt)]!;
+  const by = move + halfUp(Math.max(NONE, width - left[W]!) / 2);
+  left[X]! -= move;
+  right[X]! += move;
+  box(SAVE)[W] = width;
+  box(SAVE)[X] = middle(left) - width / 2;
+  box(END)[X]! += move;
+  frame[X]! -= by;
+  frame[W]! += by * 2;
+  return boxes;
 }
 const PROMPTS: Prompt[] = [
   {
@@ -164,6 +189,28 @@ describe('a prompt that grows by a line of its words (O2284)', () => {
         if (!columns) continue;
         const gap = end.box![X]! - save.box![X]! - save.box![W]!;
         expect(gap, at).toBeGreaterThan(NONE);
+        if (of.file.shape === 'sideways_phone' && of.file.text_scale > ONE) {
+          const space = lineMeasure(save.style)!(' ', sizeAt(save, of.file));
+          const raw = find(of.file.elements, END);
+          const need = needOf(raw, of.file, saidBy(end))!;
+          const vertical = !widened && need.height > raw.box![H]!;
+          if (vertical) {
+            expect(end.box![H], at).toBe(need.height);
+            expect(prompt.box![H]! - base.prompt.box![H]!, at).toBe(need.height - raw.box![H]!);
+          }
+          const rows = [save, end].map((desc) => {
+            const lines = linesTold(desc, of.file, saidBy(desc))!;
+            expect(lines, at).toHaveLength(desc === end && vertical ? 3 : 2);
+            expect(lines.join(' ').replace(/\s/g, ' '), at).toBe(saidBy(desc).replace(/\s/g, ' '));
+            return lines.map((line) => lineMeasure(desc.style)!(line, sizeAt(desc, of.file)));
+          });
+          for (const [i, width] of rows[NONE]!.entries()) {
+            const clear = middle(end.box!) - middle(save.box!) - (width + rows[ONE]![i]!) / 2;
+            expect(clear + HAIR, 'Leave spacing: row ' + i + ' ' + at).toBeGreaterThanOrEqual(2 * space);
+          }
+          expect(gap + HAIR, 'Leave spacing: rectangles ' + at).toBeGreaterThanOrEqual(2 * space);
+          expect(linesTold(save, of.file, saidBy(save))!.map((s) => s.replace(/\s/g, ' ')), 'Leave spacing: sentences ' + at).toEqual(pairOf(save));
+        }
         if (!widened) continue;
         const lineGap = middle(end.box!) - middle(save.box!) - (lineRoom(save, of.file) + lineRoom(end, of.file)) / 2;
         expect(lineGap, at).toBeGreaterThan(NONE);
@@ -203,12 +250,26 @@ describe('a prompt that grows by a line of its words (O2284)', () => {
         const banner = of.file.elements.find((el) => el.part === BANNER_PART);
         const end = now.things.find((el) => el.text_key === END || el.text_key === RESTART);
         const design = designBox(of.file.shape);
-        const expected = was.things.map((el) => [...el.box!]);
-        if (now.prompt.box![W]! !== was.prompt.box![W]!) {
+        const base = promptOf(prompt.lay(of, SHORT))!;
+        const spaced = prompt.screen === OVER_PAUSE[NONE] && of.file.shape === 'sideways_phone' && of.file.text_scale > ONE;
+        const expected = spaced
+          ? leaveBase(of, was, promptOf(prompt.lay(of, LONG))!.things.find((el) => el.text_key === END)!)
+          : was.things.map((el) => [...el.box!]);
+        if (spaced) {
+          const shift = base.prompt.box![Y]! - was.prompt.box![Y]!;
+          expect(base.things.map((el) => el.box), 'Leave spacing: exact base ' + at).toEqual(
+            expected.map(([x, y, w, h]) => [x, y! + shift, w, h]));
+          const relative = (el: LayoutElement, x: number, y: number): number[][] => (el.children ?? []).flatMap((kid) => {
+            const [a, b, w, h] = kid.box ?? [NONE, NONE, NONE, NONE];
+            return [[x + a!, y + b!, w!, h!], ...relative(kid, x + a!, y + b!)];
+          });
+          const original = promptOf(ruled(of.file.elements))!.prompt;
+          expect(relative(now.prompt, now.prompt.box![X]!, NONE), at).toEqual(relative(original, original.box![X]!, NONE));
+        }
+        if (now.prompt.box![W]! !== base.prompt.box![W]!) {
           expect(gold, at).toBe(LONG);
           expect(OVER_PAUSE, at).toContain(prompt.screen);
           if (!end) throw new Error(at);
-          const base = promptOf(prompt.lay(of, SHORT))!;
           const old = was.things.find((el) => el.text_key === end.text_key)!.box!;
           const growth = needOf({ ...end, box: old }, of.file)!.height - old[H]!;
           expect(growth, at).toBeGreaterThan(NONE);
@@ -228,7 +289,7 @@ describe('a prompt that grows by a line of its words (O2284)', () => {
           const lap = Math.max(banner ? foot(banner.box!) : design.y, ...head) - sealTop;
           expect(lap, at).toBeGreaterThan(HAIR);
           const columns = was.things.some((el) => el.text_key === SAVE && el.box![Y] === old[Y]);
-          const extra = (now.prompt.box![W]! - was.prompt.box![W]!) / 2;
+          const extra = (now.prompt.box![W]! - base.prompt.box![W]!) / 2;
           expect(extra, at).toBeGreaterThan(NONE);
           const narrower = [...end.box!];
           narrower[W]! -= columns ? 0.5 : 1;
