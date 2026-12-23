@@ -35,6 +35,7 @@ import type { Rect } from '../../src/ui/window-rule';
 import { handPointer } from '../../src/app/hand-pointer';
 import { handPressKey } from '../../src/app/hand-baton';
 import { nameOf, words } from '../../src/ui/words';
+import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { handLimit, SEED } from './helpers';
 
 const family = 'upright_phone', pct = 150, lessons = [FIRST_CARD, CARD_TOOLS];
@@ -524,7 +525,7 @@ it('Earned upright 150 H2: only the fresh Reroll replacement can teach charges a
   expect({ shown: next.shown, readable: wordsOnPlate.length, receipt: !!receipt, credited: observed },
     'Earned H2 op2 after one Reroll: replacement lesson, visible receipt and credit on close' + ' ' + JSON.stringify(redrawCards))
     .toEqual({ shown: [CARD_TOOLS], readable: 1, receipt: true, credited: lessons });
-}, 60_000);
+}, RIDES_LOOP_MS);
 
 it('Earned upright 150 H2 op2: 038 literal frame gap, reading rail diagnostic, outer margins and gear', async () => {
   const { c, app, opened, persist, snapshot } = await fresh();
@@ -628,4 +629,4 @@ it('Earned upright 150 H2 op2: 038 literal frame gap, reading rail diagnostic, o
   expect(upperPt, detail).toBeGreaterThan(0);
   expect(literalFramePt, detail).toBeGreaterThan(0);
   expect(Math.abs(literalFramePt - upperPt), detail).toBeLessThanOrEqual(1);
-}, 60_000);
+}, RIDES_LOOP_MS);
