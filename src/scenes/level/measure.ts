@@ -1,7 +1,8 @@
 // Measuring what a painter of src/world/ lays, where the scene must stand a mark of its own clear of it
 // (kit/REQUESTS.md R39: a damage number clear of the painted health mark). The painter is asked to lay the
 // thing at the place (0, 0) into a sink that keeps no part and only reads how high the parts reach.
-import type { WorldPainter, WorldShape, WorldSink } from '../../contracts/world';
+import type { PictureBend, WorldPainter, WorldShape, WorldSink } from '../../contracts/world';
+import { bendBounds } from './bend';
 import { asWorldItem } from './kinds';
 import type { DrawItem } from './kinds';
 import { layItem } from './table';
@@ -30,7 +31,12 @@ class Top implements WorldSink {
     this.reach(y + Math.abs(sy) * over(shape));
   }
 
-  picture(_frame: string, _x: number, y: number, _sx: number, sy: number, _rot: number, _tint: number, _alpha: number, _ax?: number, ay?: number): void {
+  picture(_frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax?: number, ay?: number, _add?: boolean, _cut?: number, bend?: PictureBend): void {
+    if (bend && (bend.dx !== 0 || bend.dy !== 0)) {
+      const b = bendBounds(bend, x, y, sx, sy, rot, ax, ay);
+      this.reach(b.y0); this.reach(b.y1);
+      return;
+    }
     // The frame's top lies its anchor's share of its height over the anchor; mirrored top to bottom (a
     // negative height), the rest of it does. With no anchor handed the middle is taken.
     const share = ay ?? 0.5;
@@ -100,7 +106,13 @@ class Laid implements PictureSink {
     this.reach(x - rx, y - ry, x + rx, y + ry);
   }
 
-  picture(_frame: string, x: number, y: number, sx: number, sy: number, _rot: number, _tint: number, alpha: number, ax?: number, ay?: number): void {
+  picture(_frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, alpha: number, ax?: number, ay?: number, _add?: boolean, _cut?: number, bend?: PictureBend): void {
+    if (bend && (bend.dx !== 0 || bend.dy !== 0)) {
+      const b = bendBounds(bend, x, y, sx, sy, rot, ax, ay);
+      if (alpha > this.strongest) this.strongest = alpha;
+      this.reach(b.x0, b.y0, b.x1, b.y1);
+      return;
+    }
     if (alpha > this.strongest) this.strongest = alpha;
     const shareX = ax ?? 0.5;
     const shareY = ay ?? 0.5;
@@ -164,7 +176,8 @@ export function laidStrongest(): number {
 /**
  * How far over the item's place the highest part reaches that `painter` lays for it, in L; 0 where it lays
  * nothing, or nothing over the place. The item is laid at (0, 0) and is the caller's to fill (kind, look,
- * form, size, value). A turned part is measured as if it were not turned.
+ * form, size, value). A turned part is measured as if it were not turned, except when bent:
+ * the world-space offset requires the actual rotated edges.
  */
 export function topOver(painter: WorldPainter, it: DrawItem): number {
   it.x = 0;
@@ -177,7 +190,7 @@ export function topOver(painter: WorldPainter, it: DrawItem): number {
 /**
  * How far UNDER the item's place the lowest part reaches that `painter` lays for it, in L; 0 where it lays
  * nothing, or nothing under the place. As topOver: the item is laid at (0, 0) and is the caller's to fill; a
- * turned part is measured as if it were not turned. For a health mark's lower edge (model.ts).
+ * turned part is measured as if it were not turned unless bent. For a health mark's lower edge (model.ts).
  */
 export function lowUnder(painter: WorldPainter, it: DrawItem): number {
   it.x = 0;
@@ -204,7 +217,12 @@ class Drawn implements WorldSink {
     this.reach(y - Math.abs(sy) * over(shape));
   }
 
-  picture(_frame: string, _x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax?: number, ay?: number): void {
+  picture(_frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax?: number, ay?: number, _add?: boolean, _cut?: number, bend?: PictureBend): void {
+    if (bend && (bend.dx !== 0 || bend.dy !== 0)) {
+      const b = bendBounds(bend, x, y, sx, sy, rot, ax, ay);
+      this.reach(b.y0);
+      return;
+    }
     const shareX = ax ?? 0.5;
     const shareY = ay ?? 0.5;
     const left = -Math.abs(sx) * (sx < 0 ? 1 - shareX : shareX);
@@ -272,7 +290,12 @@ class Pictures implements WorldSink {
     // A shape is no picture: a painter's coded shadow lies flat on the ground and is not what stands.
   }
 
-  picture(_frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax?: number, ay?: number): void {
+  picture(_frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax?: number, ay?: number, _add?: boolean, _cut?: number, bend?: PictureBend): void {
+    if (bend && (bend.dx !== 0 || bend.dy !== 0)) {
+      const b = bendBounds(bend, x, y, sx, sy, rot, ax, ay);
+      this.corner(b.x0, b.y0); this.corner(b.x1, b.y1);
+      return;
+    }
     // The frame about its anchor, before it is turned: a negative size mirrors it about the anchor.
     const shareX = ax ?? 0.5;
     const shareY = ay ?? 0.5;
@@ -331,7 +354,12 @@ class Paint implements WorldSink {
     this.turned(x, y, Math.abs(sx) * over(shape), Math.abs(sy) * over(shape), rot);
   }
 
-  picture(_frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax?: number, ay?: number): void {
+  picture(_frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax?: number, ay?: number, _add?: boolean, _cut?: number, bend?: PictureBend): void {
+    if (bend && (bend.dx !== 0 || bend.dy !== 0)) {
+      const b = bendBounds(bend, x, y, sx, sy, rot, ax, ay);
+      this.turned(b.x0, b.y0, 0, 0, 0); this.turned(b.x1, b.y1, 0, 0, 0);
+      return;
+    }
     // The frame about its anchor, before it is turned (Pictures, above), then about its own middle.
     const shareX = ax ?? 0.5;
     const shareY = ay ?? 0.5;
@@ -424,7 +452,7 @@ class Turned implements WorldSink {
     // A shape is no picture.
   }
 
-  picture(frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax?: number, ay?: number): void {
+  picture(frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, _alpha: number, ax?: number, ay?: number, _add?: boolean, _cut?: number, bend?: PictureBend): void {
     this.box.pictures++;
     // The frame's own word (FrameStand.lies): a picture that lies flat is never the solid; one that stands
     // is; one that says nothing is read by the pick (turnedBoxOf).
@@ -456,6 +484,11 @@ class Turned implements WorldSink {
         const cy = j === 0 ? top : top + Math.abs(sy);
         // The corner on the ground, about the item's place.
         into.push(x + cx * c - cy * s - this.px, y + cx * s + cy * c - this.py);
+        // Original and translated corners enclose every intermediate weight in any
+        // turned basis. No single strip top applies to this combined box.
+        if (bend && (bend.dx !== 0 || bend.dy !== 0)) {
+          into.push(x + cx * c - cy * s + bend.dx - this.px, y + cx * s + cy * c + bend.dy - this.py);
+        }
       }
     }
   }

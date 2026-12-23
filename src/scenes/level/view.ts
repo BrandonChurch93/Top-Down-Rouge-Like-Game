@@ -18,6 +18,7 @@ import { makeDynamicShape, makeStaticShapes } from './shapes';
 import { STAND_INS } from './standins';
 import { STAND_IN_FLAG_COLOUR } from './standin-style';
 import { layItem, standInIdsLeft } from './table';
+import { bendWeight } from './bend';
 import type { DynamicShape, PictureSink, ShapeName, StaticShape } from './table';
 import { frame as worldFrame, frameInfo, lookFor } from '../../world/index';
 import { endGateTick, isKnight, shotLiftL, groundAlphaMax, groundShownAt, groundUnderSmokeAt, isGroundShape, isSmokeLook, listedInMarkShare, markWashCap, smokeAlphaMax, smokeInMarkShare, smokeShownAt, MARK_OVERLAP_PAINT } from './kinds';
@@ -34,7 +35,7 @@ import { GrownBoxes, LaidBoxes } from './laid-box';
 import { StoodPictures, standsWhole } from './stood-cut';
 import { OwnMarks } from './own-marks';
 import type { OwnMark } from './own-marks';
-import type { LaidBox } from '../../contracts/world';
+import type { PictureBend, LaidBox } from '../../contracts/world';
 
 /** The name of the scene's one picture that no pixel shows (LevelView, `warm`; R134): the scene's child, after the field and before the frame. */
 export const WARM_PICTURE = 'warm';
@@ -223,6 +224,7 @@ interface Kept {
   x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number;
   p0: number; p1: number;
   ax: number | undefined; ay: number | undefined; add: boolean; flat: boolean;
+  bend?: PictureBend;
   x0: number; y0: number; x1: number; y1: number;
   /** Whether a painter laid it (onPainter): its second laying wears the flag of the `standins` view as its first did. */
   painted: boolean;
@@ -463,17 +465,17 @@ export class LevelView implements LevelScene {
     wash: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, this.washMark()),
     // The twelfth number, `cutFoot` (cutFootOf below; src/contracts/world.ts, WorldSink.picture): a call with
     // eleven numbers is as it was.
-    picture: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add = false, cutFoot?: number) => {
-      if (cutFoot !== undefined && cutFoot > 0) this.cutFootOf(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot);
-      else this.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, false);
+    picture: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add = false, cutFoot?: number, bend?: PictureBend) => {
+      if (cutFoot !== undefined && cutFoot > 0) this.cutFootOf(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot, bend);
+      else this.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, false, bend);
     },
     // A frame's shape in one colour, made at the draw (table.ts, PictureSink.shapeOf; flat-picture.ts).
-    shapeOf: (frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add = false) => this.picture(frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add, true),
+    shapeOf: (frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add = false, bend) => this.picture(frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add, true, bend),
     // A piece of a picture that is cut at its foot (table.ts, layCut hands the picture's `cutFoot` on): of the
     // box only what lies over the cut.
-    part: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, cutFoot) => {
-      if (cutFoot !== undefined && cutFoot > 0) this.cutFootOf(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot, x0, y0, x1, y1);
-      else this.piece(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1);
+    part: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, cutFoot, bend) => {
+      if (cutFoot !== undefined && cutFoot > 0) this.cutFootOf(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot, bend, x0, y0, x1, y1);
+      else this.piece(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, bend);
     },
     // Of the list that is being laid (kit/REQUESTS.md R50; in-mark.ts).
     inMark: (x, y) => inMark(this.laying, x, y, this.shotClear),
@@ -556,25 +558,25 @@ export class LevelView implements LevelScene {
     const sink = Object.create(s) as LevelView['sink'];
     sink.add = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => s.add(shape, x, y, sx, sy, rot, of(colour), alpha, p0, p1);
     sink.wash = (shape, x, y, sx, sy, rot, colour, alpha, p0, p1) => s.wash(shape, x, y, sx, sy, rot, of(colour), alpha, p0, p1);
-    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot) => {
-      s.picture(frame, x, y, sx, sy, rot, of(tint), alpha, ax, ay, add, cutFoot);
+    sink.picture = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, cutFoot, bend) => {
+      s.picture(frame, x, y, sx, sy, rot, of(tint), alpha, ax, ay, add, cutFoot, bend);
       if (!again(add)) return;
       const held = this.hush();
-      s.picture(frame, x, y, sx, sy, rot, litColour(tint, this.litMore), alpha, ax, ay, true, cutFoot);
+      s.picture(frame, x, y, sx, sy, rot, litColour(tint, this.litMore), alpha, ax, ay, true, cutFoot, bend);
       this.unhush(held);
     };
-    sink.shapeOf = (frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add) => {
-      s.shapeOf(frame, x, y, sx, sy, rot, of(rgb), alpha, ax, ay, add);
+    sink.shapeOf = (frame, x, y, sx, sy, rot, rgb, alpha, ax, ay, add, bend) => {
+      s.shapeOf(frame, x, y, sx, sy, rot, of(rgb), alpha, ax, ay, add, bend);
       if (!again(add)) return;
       const held = this.hush();
-      s.shapeOf(frame, x, y, sx, sy, rot, litColour(rgb, this.litMore), alpha, ax, ay, true);
+      s.shapeOf(frame, x, y, sx, sy, rot, litColour(rgb, this.litMore), alpha, ax, ay, true, bend);
       this.unhush(held);
     };
-    sink.part = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, cutFoot) => {
-      s.part(frame, x, y, sx, sy, rot, of(tint), alpha, ax, ay, add, x0, y0, x1, y1, cutFoot);
+    sink.part = (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, y0, x1, y1, cutFoot, bend) => {
+      s.part(frame, x, y, sx, sy, rot, of(tint), alpha, ax, ay, add, x0, y0, x1, y1, cutFoot, bend);
       if (!again(add)) return;
       const held = this.hush();
-      s.part(frame, x, y, sx, sy, rot, litColour(tint, this.litMore), alpha, ax, ay, true, x0, y0, x1, y1, cutFoot);
+      s.part(frame, x, y, sx, sy, rot, litColour(tint, this.litMore), alpha, ax, ay, true, x0, y0, x1, y1, cutFoot, bend);
       this.unhush(held);
     };
     this.litSinkMade = sink;
@@ -1778,7 +1780,7 @@ export class LevelView implements LevelScene {
     return sink;
   }
 
-  private keep(how: Kept['how'], name: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0: number, p1: number, ax: number | undefined, ay: number | undefined, add: boolean, flat: boolean, x0: number, y0: number, x1: number, y1: number): void {
+  private keep(how: Kept['how'], name: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0: number, p1: number, ax: number | undefined, ay: number | undefined, add: boolean, flat: boolean, x0: number, y0: number, x1: number, y1: number, bend?: PictureBend): void {
     let k = this.keptPool[this.keptUsed];
     if (!k) {
       k = { how, name, x, y, sx, sy, rot, colour, alpha, p0, p1, ax, ay, add, flat, x0, y0, x1, y1, painted: this.painting };
@@ -1788,6 +1790,8 @@ export class LevelView implements LevelScene {
       k.p0 = p0; k.p1 = p1; k.ax = ax; k.ay = ay; k.add = add; k.flat = flat; k.x0 = x0; k.y0 = y0; k.x1 = x1; k.y1 = y1;
       k.painted = this.painting;
     }
+    // Painters may reuse their argument before this run is replayed.
+    k.bend = bend ? { from: bend.from, to: bend.to, dx: bend.dx, dy: bend.dy } : undefined;
     this.keptUsed++;
     this.run!.push(k);
   }
@@ -1911,8 +1915,8 @@ export class LevelView implements LevelScene {
       const alpha = Math.min(k.alpha, most) * share;
       this.painting = k.painted;
       if (k.how === 0) this.part(k.name as ShapeName, k.x, k.y, k.sx, k.sy, k.rot, k.colour, alpha, k.p0, k.p1, 0);
-      else if (k.how === 1) this.picture(k.name, k.x, k.y, k.sx, k.sy, k.rot, k.colour, alpha, k.ax, k.ay, k.add, k.flat);
-      else this.piece(k.name, k.x, k.y, k.sx, k.sy, k.rot, k.colour, alpha, k.ax, k.ay, k.add, k.x0, k.y0, k.x1, k.y1);
+      else if (k.how === 1) this.picture(k.name, k.x, k.y, k.sx, k.sy, k.rot, k.colour, alpha, k.ax, k.ay, k.add, k.flat, k.bend);
+      else this.piece(k.name, k.x, k.y, k.sx, k.sy, k.rot, k.colour, alpha, k.ax, k.ay, k.add, k.x0, k.y0, k.x1, k.y1, k.bend, k.flat);
     }
     this.painting = painting;
     dimFacts.relaid += run.length;
@@ -1984,8 +1988,13 @@ export class LevelView implements LevelScene {
    * the children is the order the parts were laid in, whatever was a shape and whatever a picture the picture
    * before, and nothing is moved among the children from one picture to the next.
    */
-  private picture(name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, flat: boolean): void {
+  private picture(name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, flat: boolean, bend?: PictureBend): void {
     if (sx === 0 || sy === 0 || alpha <= 0) return;
+    // Use the same source window for a whole bent picture, its white shape and a clipped piece.
+    if (bend && (bend.dx !== 0 || bend.dy !== 0) && bend.from !== bend.to) {
+      this.piece(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add, -Infinity, -Infinity, Infinity, Infinity, bend, flat);
+      return;
+    }
     const texture = frameOf(name);
     // A frame the register does not hold is not drawn (a painter is registered only once its frames stand).
     if (!texture || !(texture.width > 0) || !(texture.height > 0)) return;
@@ -2070,6 +2079,7 @@ export class LevelView implements LevelScene {
     }
     layer.used++;
     layer.pictures++;
+    if (pic.skew.x !== 0 || pic.skew.y !== 0) pic.skew.set(0, 0);
     pic.alpha = alpha;
     pic.blendMode = add ? 'add' : 'normal';
     pic.visible = true;
@@ -2088,7 +2098,7 @@ export class LevelView implements LevelScene {
    * thins) hands the number on with it; a solid that gives way with each of its pieces, whose box (x0, y0) to
    * (x1, y1), of the picture's own frame, is then held to the rows that stay. No box: the whole frame.
    */
-  private cutFootOf(name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, cutFoot: number, x0 = -Infinity, y0 = -Infinity, x1 = Infinity, y1 = Infinity): void {
+  private cutFootOf(name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, cutFoot: number, bend?: PictureBend, x0 = -Infinity, y0 = -Infinity, x1 = Infinity, y1 = Infinity): void {
     if (cutFoot >= 1 || sx === 0 || sy === 0) return;
     const texture = frameOf(name);
     if (!texture || !(texture.height > 0)) return;
@@ -2101,7 +2111,7 @@ export class LevelView implements LevelScene {
     const from = Math.max(Math.min(top, cut), Math.min(y0, y1));
     const to = Math.min(Math.max(top, cut), Math.max(y0, y1));
     if (!(to > from)) return;
-    this.piece(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, from, x1, to);
+    this.piece(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add, x0, from, x1, to, bend);
   }
 
   /**
@@ -2114,15 +2124,15 @@ export class LevelView implements LevelScene {
    * sheet, with its edge at the same place of the ground.
    * A frame that lies turned in its sheet is laid whole (no pack of the game turns one today).
    */
-  private piece(name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, x0: number, y0: number, x1: number, y1: number): void {
+  private piece(name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, x0: number, y0: number, x1: number, y1: number, bend?: PictureBend, flat = false): void {
     if (sx === 0 || sy === 0 || alpha <= 0) return;
     const texture = frameOf(name);
     if (!texture || !(texture.width > 0) || !(texture.height > 0)) return;
     if (texture.rotate !== 0) {
-      this.picture(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add, false);
+      this.picture(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add, flat);
       return;
     }
-    if (this.run && this.keeping) this.keep(2, name, x, y, sx, sy, rot, tint, alpha, 0, 0, ax, ay, add, false, x0, y0, x1, y1);
+    if (this.run && this.keeping) this.keep(2, name, x, y, sx, sy, rot, tint, alpha, 0, 0, ax, ay, add, flat, x0, y0, x1, y1, bend);
     const anchor = texture.defaultAnchor;
     const w = texture.orig.width;
     const h = texture.orig.height;
@@ -2149,19 +2159,56 @@ export class LevelView implements LevelScene {
     if (v0 < ty) v0 = ty;
     if (v1 > ty + th) v1 = ty + th;
     if (!(u1 > u0) || !(v1 > v0)) return;
-    const pic = this.sprite(texture, alpha, add, true);
-    // A piece is of the picture itself: the place's own Sprite may have worn the word of a shape the picture before.
-    pic.flat = false;
-    const cut = pic.texture;
-    if (cut.source !== texture.source) cut.source = texture.source;
-    cut.frame.x = texture.frame.x + (u0 - tx);
-    cut.frame.y = texture.frame.y + (v0 - ty);
-    cut.frame.width = u1 - u0;
-    cut.frame.height = v1 - v0;
-    cut.orig.width = u1 - u0;
-    cut.orig.height = v1 - v0;
-    cut.update();
-    pic.anchor.set(0, 0);
+    if (bend && (bend.dx !== 0 || bend.dy !== 0) && bend.from !== bend.to) {
+      // Hinge rows in the ORIGINAL frame. Never round or renormalise at a trim, foot or part.
+      // A negative sy reverses their order. Clip before splitting; no zero-width bands.
+      const a = py + bend.from / ky;
+      const b = py + bend.to / ky;
+      const first = Math.min(a, b);
+      const last = Math.max(a, b);
+      const cos = Math.cos(rot), sin = Math.sin(rot);
+      const ox = (u0 - px) * kx;
+      const right = (u1 - px) * kx;
+      for (let start = v0; start < v1;) {
+        const end = Math.min(v1, start < first ? first : start < last ? last : v1);
+        const top = (start - py) * ky;
+        const bottom = (end - py) * ky;
+        const t0 = bendWeight(bend, top);
+        const t1 = bendWeight(bend, bottom);
+        const pic = this.windowOf(texture, alpha, add, flat, u0 - tx, start - ty, u1 - u0, end - start);
+        pic.position.set(x + ox * cos - top * sin + t0 * bend.dx, y + ox * sin + top * cos + t0 * bend.dy);
+        pic.rotation = rot;
+        pic.tint = tint;
+        // Pixi's second column is scale.y * (-sin(rot-skew.x), cos(rot-skew.x)).
+        // The x column stays unchanged; add the displacement slope in WORLD axes to y.
+        const slope = (t1 - t0) / (end - start);
+        const vx = -sin * ky + slope * bend.dx;
+        const vy = cos * ky + slope * bend.dy;
+        if (slope === 0) pic.scale.set(kx, ky);
+        else {
+          pic.skew.x = rot - Math.atan2(-vx, vy);
+          pic.scale.set(kx, Math.hypot(vx, vy));
+        }
+        // The parallel ends bound the entire affine strip. Record them at their displaced
+        // anchors so mark clearance includes the helm but never moves the actual foot.
+        for (let edge = 0; edge < 2; edge++) {
+          const t = edge ? t1 : t0, v = edge ? bottom : top;
+          const ex = x + t * bend.dx, ey = y + t * bend.dy;
+          if (this.coverLaying) this.cover.note(this.coverId, this.item, ex, ey, ox, v, right, v, rot);
+          if (this.bodyLaying) this.laid.note(this.bodyId, this.item, ex, ey, ox, v, right, v, rot);
+          else if (this.riderLaying) this.riderLaid.note(RIDER_ROW, this.item, ex, ey, ox, v, right, v, rot);
+        }
+        if (this.solidLaying && !add) {
+          // A sheared strip has no rectangular top profile. Enclose its displaced corners.
+          const dx = bend.dx * cos + bend.dy * sin, dy = bend.dy * cos - bend.dx * sin;
+          this.stood.picture(x, y, Math.min(ox, right) + Math.min(t0 * dx, t1 * dx), top + t0 * dy,
+            Math.max(ox, right) + Math.max(t0 * dx, t1 * dx), bottom + t1 * dy, rot, alpha);
+        }
+        start = end;
+      }
+      return;
+    }
+    const pic = this.windowOf(texture, alpha, add, flat, u0 - tx, v0 - ty, u1 - u0, v1 - v0);
     // The piece's own corner about the picture's place, turned with the picture.
     const ox = (u0 - px) * kx;
     const oy = (v0 - py) * ky;
@@ -2182,6 +2229,23 @@ export class LevelView implements LevelScene {
     pic.scale.set(kx, ky);
     pic.rotation = rot;
     pic.tint = tint;
+  }
+
+  /** A slot's own reusable window on the source sheet. The shared texture is never edited. */
+  private windowOf(texture: Texture, alpha: number, add: boolean, flat: boolean, u: number, v: number, w: number, h: number): FlatPicture {
+    const pic = this.sprite(texture, alpha, add, true);
+    pic.flat = flat;
+    const cut = pic.texture;
+    // The rider tree reader names a leaf by its frame, not its sheet or pool slot.
+    cut.label = texture.label;
+    if (cut.source !== texture.source) cut.source = texture.source;
+    cut.frame.x = texture.frame.x + u;
+    cut.frame.y = texture.frame.y + v;
+    cut.frame.width = cut.orig.width = w;
+    cut.frame.height = cut.orig.height = h;
+    cut.update();
+    pic.anchor.set(0, 0);
+    return pic;
   }
 
   /**

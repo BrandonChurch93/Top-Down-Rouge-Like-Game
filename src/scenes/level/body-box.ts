@@ -30,7 +30,8 @@
 //    counted, as in measure.ts. To undo: a word of the contract for a picture that lies on the ground.
 //  - HIS STATUS MARKS other than the ice, his health mark, an elite's rim and ring, a hit's line are not his
 //    body and are not in the box.
-import type { WorldPainter, WorldShape, WorldSink } from '../../contracts/world';
+import type { PictureBend, WorldPainter, WorldShape, WorldSink } from '../../contracts/world';
+import { bendBounds } from './bend';
 import { gateClosed } from '../../sim/contract/index';
 import type { Enemy, State } from '../../sim/contract/index';
 import { SHADOW_FRAME } from '../../world/bodies/regular';
@@ -57,10 +58,16 @@ class Laid implements WorldSink {
     // A shape is no picture: a coded shadow or a line lies flat and is not the body.
   }
 
-  picture(frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, alpha: number, ax?: number, ay?: number, _add?: boolean, cutFoot?: number): void {
+  picture(frame: string, x: number, y: number, sx: number, sy: number, rot: number, _tint: number, alpha: number, ax?: number, ay?: number, _add?: boolean, cutFoot?: number, bend?: PictureBend): void {
     if (frame === SHADOW_FRAME || sx === 0 || sy === 0 || !(alpha > 0)) return;
     const cut = cutFoot !== undefined && cutFoot > 0 ? cutFoot : 0;
     if (cut >= 1) return;
+    if (bend && (bend.dx !== 0 || bend.dy !== 0)) {
+      const b = bendBounds(bend, x, y, sx, sy, rot, ax, ay, cut);
+      this.corner(b.x0, b.y0);
+      this.corner(b.x1, b.y1);
+      return;
+    }
     const shareX = ax ?? 0.5;
     const shareY = ay ?? 0.5;
     // The frame about its anchor, before it is turned: a negative size mirrors it about the anchor, and the
