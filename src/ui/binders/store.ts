@@ -505,7 +505,7 @@ const inner: Binder = pointed(headed(walleted(laid)));
 export const bind: Binder = (elements, ctx) => {
   const view = viewIn<StoreView>(ctx);
   const tab = view?.tab ?? tabOn(elements);
-  const mounted = tab === 'dyes' || tab === 'horse_cloth';
+  const mounted = tab === 'armour' || tab === 'dyes' || tab === 'horse_cloth';
   // Keep this card's own place, not the armour sibling's placeholder dimensions.
   const front = mounted ? elements.find(el => el.name.startsWith(TURNED.art)) : undefined;
   // On the 100% sideways phone the storage banner shortens the picture wells.
@@ -521,6 +521,8 @@ export const bind: Binder = (elements, ctx) => {
   // a child of the row; its clipped contents sit below the picked rim and any tag.
   const shown = view ?? newSaveView(tab);
   const dressWell = (well: LayoutElement, id: string, turn: number, tag?: number[], cap?: number) => {
+    // Original Colours shows the set on offer, not the armour or dye being worn.
+    if (tab === 'armour') return standDye(well, 'dye_default', id, turn, tag, cap);
     const cloth = tab === 'horse_cloth' ? { id, mount: shown.wornMount ?? 'mount_destrier' } : undefined;
     standDye(well, cloth ? shown.wornDye ?? 'dye_default' : id, shown.wornArmour, turn, tag, cap, cloth);
   };
@@ -533,7 +535,10 @@ export const bind: Binder = (elements, ctx) => {
   const picked = pickedOf(shown);
   if (!picked) return;
   const turned = elements.findIndex(el => el.name === TURNED.name);
-  if (turned >= 0 && front?.box) elements[turned] = { name: TURNED.name, box: front.box };
+  if (turned >= 0) {
+    const box = front?.box ?? (tab === 'armour' ? elements[turned].box : undefined);
+    if (box) elements[turned] = { name: TURNED.name, box };
+  }
   const well = elements.find(el => el.name.startsWith(TURNED.art) || el.name === TURNED.name);
   // Some locked cards deliberately have no such place.
   if (well) dressWell(well, picked.id, turnOf(shown));
