@@ -37,6 +37,7 @@
 // No number of the game is typed here: windows, Text sizes, keys, sizes and the lists' reaches come from the data
 // and the composed page.
 import '../ui/fit/limit-loop';
+import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { createCore, SETTINGS_TAB } from '../../src/app/core';
@@ -54,8 +55,6 @@ import { everyElement } from '../ui/fit/walk';
 import { unknownChars, wrap } from '../ui/fit/measure';
 import { composed, layoutFile, makeCore, quietField, SEED, WINDOW_NAMES, windowOf } from './helpers';
 
-/** Each test reads carried layouts and the table of widths, and composes the screen once a pixel of a list's reach: two minutes, named. */
-const WALKS_A_LIST_MS = 120_000;
 /** The step of a list's walk: a pixel of the screen, the least a finger moves it by. A unit of the screen, not of the game. */
 const ONE_PX = 1;
 /** A middle lies half way: geometry, not a number of the game. */
@@ -228,19 +227,19 @@ describe('O3106: the notice of EXPORT SAVE CODE while its list is moved, on the 
         expect(r.onOwnWords, `${told(kept)}, Text ${pctOf(scale)}: plate ${said(r.plate!)}`).toEqual([]);
         expect(r.onOthers, `${told(kept)}, Text ${pctOf(scale)}: plate ${said(r.plate!)}`).toEqual([]);
       }
-    }, WALKS_A_LIST_MS);
+    }, RIDES_LOOP_MS);
 
     it(`KEPT (LR511 (m), its first clause): in the window ${window}, wherever a list is moved to, the plate lies on no control but EXPORT SAVE CODE, at every Text size`, async () => {
       const found = await faults(window, (r) => r.onOthers);
       expect(found.faults.slice(0, TOLD), `${found.faults.length} faults at ${found.places} places`).toEqual([]);
-    }, WALKS_A_LIST_MS);
+    }, RIDES_LOOP_MS);
   }
 
   for (const window of HOLD) {
     it(`KEPT (LR511 (m), its second clause): in the window ${window}, wherever a list is moved to, the plate lies on no ink of EXPORT SAVE CODE's own words, at every Text size`, async () => {
       const found = await faults(window, (r) => r.onOwnWords);
       expect(found.faults.slice(0, TOLD), `${found.faults.length} faults at ${found.places} places`).toEqual([]);
-    }, WALKS_A_LIST_MS);
+    }, RIDES_LOOP_MS);
   }
 
   for (const window of RED) {
@@ -257,7 +256,7 @@ describe('O3106: the notice of EXPORT SAVE CODE while its list is moved, on the 
         }
       }
       expect(walked).toBeGreaterThan(0);
-    }, WALKS_A_LIST_MS);
+    }, RIDES_LOOP_MS);
 
     // WAS RED ON MAIN 567ee9a4 (MEASURED Dec 11, 2026): at Text 150 the list "save rows" moved and the plate lay on
     // the ink of EXPORT SAVE CODE from a place part way down to the list's foot. On the joined line it holds, both
@@ -265,6 +264,6 @@ describe('O3106: the notice of EXPORT SAVE CODE while its list is moved, on the 
     it(`HELD SINCE THE JOIN (O3106; LR511 (m), its second clause): in the window ${window}, wherever a list is moved to, the plate lies on no ink of EXPORT SAVE CODE's own words, at every Text size`, async () => {
       const found = await faults(window, (r) => r.onOwnWords);
       expect(found.faults.slice(0, TOLD), `${found.faults.length} faults at ${found.places} places`).toEqual([]);
-    }, WALKS_A_LIST_MS);
+    }, RIDES_LOOP_MS);
   }
 });

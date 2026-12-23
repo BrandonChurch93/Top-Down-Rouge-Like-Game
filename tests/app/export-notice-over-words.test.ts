@@ -24,6 +24,7 @@
 //
 // No number of the game is typed here: windows, Text sizes, keys and sizes come from the data and the composed page.
 import '../ui/fit/limit-loop';
+import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { createCore, SETTINGS_TAB } from '../../src/app/core';
@@ -41,8 +42,6 @@ import { everyElement } from '../ui/fit/walk';
 import { unknownChars, wrap } from '../ui/fit/measure';
 import { composed, layoutFile, quietField, SEED, WINDOW_NAMES, windowOf } from './helpers';
 
-/** Each test reads carried layouts and the table of widths: a minute, named. */
-const READS_CARRIED_FILES_MS = 60_000;
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const EXPORT = 'menu.settings.export';
@@ -166,7 +165,7 @@ describe('O2999: the notice of EXPORT SAVE CODE, on the driven core', () => {
           expect(own, `${told(kept)}, Text ${pctOf(scale)}: the notice's words are drawn over its plate`).toBeGreaterThan(plate!.at);
           expect(meet(plate!.rect, after.items[own]!.rect), `${told(kept)}, Text ${pctOf(scale)}: the notice's words are on its plate`).not.toBeNull();
         }
-      }, READS_CARRIED_FILES_MS);
+      }, RIDES_LOOP_MS);
 
       it('CONTROL (LR511 (m), (az)): the plate lies on no control but EXPORT SAVE CODE, and not on that control\'s own words, at every Text size', async () => {
         for (const { scale, kept } of cases()) {
@@ -182,7 +181,7 @@ describe('O2999: the notice of EXPORT SAVE CODE, on the driven core', () => {
           expect(unknownChars(label!.text, style!), `${told(kept)}, Text ${pctOf(scale)}: every letter has a width`).toEqual([]);
           expect(inkOf(label!, style!).filter((ink) => meet(plate.rect, ink) !== null).map(said), `${told(kept)}, Text ${pctOf(scale)}: plate ${said(plate.rect)}`).toEqual([]);
         }
-      }, READS_CARRIED_FILES_MS);
+      }, RIDES_LOOP_MS);
     });
   }
 });
