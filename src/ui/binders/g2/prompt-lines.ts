@@ -13,8 +13,10 @@
 // Where the words stand on the lines the file gave them nothing moves.
 // The names are the carried files' own; the numbers here are the layout tool's own.
 import type { LayoutElement, LayoutFile } from '../../layouts';
-import { needOf } from '../../own-words';
+import { needOf, widestPiece } from '../../own-words';
+import { BANNER_PART } from '../../save-banner';
 import { designBox } from '../../window-rule';
+import { layClear } from './prompt-clear';
 
 const [X, Y, W, H] = [0, 1, 2, 3] as const;
 const HALF = 2;
@@ -37,6 +39,57 @@ function reach(el: LayoutElement, y = 0): [number, number] {
   return (el.children ?? []).reduce<[number, number]>((ends, kid) => { const [a, b] = reach(kid, top); return [Math.min(ends[0], a), Math.max(ends[1], b)]; }, [top, top + el.box[H]!]);
 }
 const move = (el: LayoutElement, by: number): void => { el.box = el.box!.map((n, i) => (i === Y ? n + by : n)); };
+
+const riseOf = (growth: number, top: number, foot: number, design: ReturnType<typeof designBox>): number =>
+  Math.min(Math.max(Math.round(growth) / HALF, foot - design.y - design.height), Math.max(0, top - design.y));
+
+// A Pause prompt has one retained amount. Its frame and crest are its vertical limits.
+// Probe the normal growth on a detached frame. With no design cap layClear moves that
+// frame by the full lap of the actual dimmed head (word AND rule). If its foot then
+// fits and the crest clears the save warning (LR365), keep the normal layout.
+function widenIfBlocked(elements: LayoutElement[], dim: number, prompt: LayoutElement, things: LayoutElement[], word: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, growth: number): boolean {
+  const panel = prompt.box!;
+  const design = designBox(file.shape);
+  const [top, foot] = reach(prompt);
+  const rise = riseOf(growth, top, foot + growth, design);
+  const trial = { ...prompt, box: [panel[X]!, panel[Y]! - rise, panel[W]!, panel[H]! + growth] };
+  layClear([...elements.slice(0, dim + 1), trial]);
+  const banner = elements.find((el) => el.part === BANNER_PART && el.hidden !== true)?.box;
+  if (footOf(trial.box) <= design.y + design.height + HAIR && (!banner || reach(trial)[0] >= footOf(banner) - HAIR)) return false;
+
+  // Leave may have two side-by-side columns or two stacked descriptions. Keep the
+  // gutter fixed in the former; centre the wider descriptions in every stacked form.
+  const a = things.find((el) => el.text_key === 'run.pause.leave_save_desc' && el.hidden !== true)?.box;
+  const b = word.box!;
+  const columns = a !== undefined && a[Y] === b[Y];
+  if (a && (a[W] !== b[W] || (columns ? right(a) > b[X]! : a[X] !== b[X]))) return false;
+  const sides = columns ? 1 : HALF;
+  const room = Math.min(panel[X]! - design.x, design.x + design.width - right(panel));
+  const piece = widestPiece(word, file);
+  if (room <= HAIR || piece === null) return false;
+  // Find the least extension on the composer's half-unit grid that pays for the whole line.
+  const fits = (extra: number): boolean => {
+    const width = b[W]! + extra * sides;
+    const need = needOf({ ...word, box: [b[X]!, b[Y]!, width, b[H]!] }, file);
+    return piece <= width && need !== null && need.height <= b[H]! + HAIR;
+  };
+  let lo = 0;
+  let hi = Math.floor(room * HALF);
+  if (!fits(hi / HALF)) return false;
+  while (hi - lo > 1) {
+    const mid = Math.floor((hi + lo) / HALF);
+    if (fits(mid / HALF)) hi = mid;
+    else lo = mid;
+  }
+  const by = hi / HALF;
+  panel[X]! -= by;
+  panel[W]! += by * HALF;
+  for (const child of prompt.children ?? []) if (child.box) child.box[X]! += by;
+  if (a) { a[X]! -= by; a[W]! += by * sides; }
+  if (!columns) b[X]! -= by;
+  b[W]! += by * sides;
+  return true;
+}
 
 /**
  * THE LINES OF A PROMPT'S WORDS: in a file that holds a dim, the prompt is the first thing over its LAST dim that
@@ -61,6 +114,8 @@ export function layPromptLines(elements: LayoutElement[], file: Pick<LayoutFile,
     const need = needOf(word, file);
     if (need === null || need.height <= word.box![H]! + HAIR) continue;
     const [by, foot] = [need.height - word.box![H]!, footOf(word.box!)];
+    if ((word.text_key === 'run.pause.leave_end_desc' || word.text_key === 'run.pause.restart_desc')
+        && widenIfBlocked(elements, dim, prompt, things, word, file, by)) continue;
     for (const el of things) if (el !== prompt && el !== word && el.box![Y]! >= foot - HAIR) move(el, by);
     for (const kid of prompt.children ?? []) if (kid.box !== undefined && prompt.box![Y]! + kid.box[Y]! >= foot - HAIR) move(kid, by);
     word.box = word.box!.map((n, i) => (i === H ? n + by : n));
@@ -73,7 +128,7 @@ export function layPromptLines(elements: LayoutElement[], file: Pick<LayoutFile,
   // Up by half of what it grew, to the half unit the composed boxes stand on; further where its foot would pass the design box's foot; never over its top.
   const design = designBox(file.shape);
   const [top, foot] = things.map((el) => reach(el)).reduce((ends, [a, b]) => [Math.min(ends[0], a), Math.max(ends[1], b)], [Infinity, -Infinity]);
-  const up = Math.min(Math.max(Math.round(all) / HALF, foot - design.y - design.height), Math.max(0, top - design.y));
+  const up = riseOf(all, top, foot, design);
   if (up > HAIR) for (const el of things) move(el, -up);
   return grown;
 }
