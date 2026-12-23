@@ -2,7 +2,7 @@
 // reserve the ordinary attack place and lock the copy's current ground point. ... The reservation prevents
 // a new same-kind tell until this attempt cancels or the true tell starts and its normal `StartGap` runs."
 //
-// WHAT STANDS (the enemies' builder's record, work/reports/enemies_builder.md, "A QUESTION, MY PICK: NOT
+// BEFORE THE CURE (the enemies' builder's record, work/reports/enemies_builder.md, "A QUESTION, MY PICK: NOT
 // BUILT"): a body in the Glamour's step holds the land's place and stands at 'move', and the count of a
 // card's attacks under way reads the bodies that are not at 'move' (src/sim/enemies/index.ts, `active`;
 // src/sim/enemies/hand.ts, inProgress). So the stepping body is not counted under its own card's cap.
@@ -13,8 +13,8 @@
 //    place before the step is over: the clause is kept, by StartGap and not by a count. Held green below.
 //  - "Freeze pauses a regular or elite's step at its current pose and progress" (l.597). A step so held
 //    outlasts StartGap; then another body of the card begins its tell, and the stepping body, let go,
-//    ends its step, finds its card's cap full, begins nothing and gives its place back. That is the ONE
-//    expected fail of this file, named with O559; its cure is the enemies' builder's when the lead rules.
+//    ends its step, finds its card's cap full, begins nothing and gives its place back. The regression
+//    below keeps its original O559 name. With a spare place we also measure the gap from the true tell.
 //  - THE FIGURE the ruling asks: whole levels of LA7 the test rides itself with every module of the game
 //    (buildModules), the seeds, the levels and the starter named below. It is printed, and held only as far
 //    as it is a count.
@@ -134,6 +134,84 @@ function scene(hold: Hold): Scene {
   return out;
 }
 
+/** Outside a lesson the Cut-in has a spare place. Let the rival approach its assigned half (l.129)
+ * before holding its feet still in reach. No Freeze on the rival, no grace owed when freed. */
+function spare(end: 'control' | 'ordinary' | 'frozen' | 'pop'): void {
+  const bed = makeBed(undefined, VIEW_OF_ONE);
+  const { state, ctx } = bed;
+  state.meta.level = { ...state.meta.level, land: Number(LAND.slice(2)), level: 1 };
+  expect(inLesson(state)).toBe(false);
+  expect(planNumber('cut_in_active_cap')).toBeGreaterThan(1);
+  state.rider.facing = -1;
+  state.rider.dir = { x: -1, y: 0 };
+  const rider = state.rider.pos;
+  const body = bodyId(bed.data, LAND, HOUND);
+  const card = bodyDef(bed.data, body, 'regular').cards[0]!;
+  const a = bed.put(body, 'regular', { x: rider.x + card.rangeL + state.view.w / 6, y: rider.y });
+  const b = bed.put(body, 'regular', { x: rider.x - (card.minL + card.rangeL) / 2, y: rider.y });
+  b.holdAttackUntil = Number.MAX_SAFE_INTEGER;
+  bed.step();
+  b.pausedUntil = Number.MAX_SAFE_INTEGER;
+  const limit = ctx.ticks(bed.data.level(state.meta.start.level).lengthS);
+  const ready = (): boolean => {
+    if (end !== 'control') return glamourStage(a) === 'step';
+    const copy = copyOf(state, a);
+    return glamourStage(a) === 'copy' && copy !== undefined && formed(state, copy);
+  };
+  while (!ready() && state.clock.tick < limit) bed.step();
+  expect(ready()).toBe(true);
+  expect(b.pos.y).not.toBe(rider.y);
+  expect((rider.y - b.pos.y) * keysOf(b).side).toBeGreaterThan(0);
+  const distance = Math.hypot(b.pos.x - rider.x, b.pos.y - rider.y);
+  expect(distance).toBeGreaterThanOrEqual(card.minL);
+  expect(distance).toBeLessThanOrEqual(card.rangeL);
+  expect(b.onScreenTick).toBeGreaterThanOrEqual(0);
+  expect(state.clock.tick - b.onScreenTick).toBeGreaterThanOrEqual(ctx.ticks(bed.data.number('arrival_grace_s')));
+  expect(keysOf(b).st).toBe('move');
+  delete b.holdAttackUntil;
+  const from = state.clock.tick;
+  if (end === 'control') {
+    bed.step();
+    expect(glamourStage(a)).toBe('copy');
+    expect(keysOf(b).st).toBe('tell');
+    enemies.remove(state, ctx, a.id, 'silent');
+    enemies.remove(state, ctx, b.id, 'silent');
+    return;
+  }
+  const gap = ctx.ticks(startGapS());
+  if (end === 'frozen') a.stunUntil = from + ctx.ticks(bed.data.number('status_freeze_s'));
+  if (end === 'pop') {
+    // Sweep through the locked copy. With the plain attack held back, no tell starts and no gap is owed.
+    const copy = copyOf(state, a)!;
+    if (copy.shape.kind !== 'circle') throw new Error('Expected the Hound’s copy');
+    state.rider.prev = { x: copy.shape.x, y: copy.shape.y };
+    a.holdAttackUntil = Number.MAX_SAFE_INTEGER;
+  }
+  let first: number | null = null;
+  do {
+    bed.step();
+    if (first === null && keysOf(b).st === 'tell') first = state.clock.tick;
+  } while (glamourStage(a) === 'step' && state.clock.tick < limit);
+  const to = state.clock.tick;
+  expect(glamourStage(a)).toBe('over');
+  if (end === 'pop') {
+    expect(keysOf(a).st).toBe('move');
+    expect(a.ai['place']).toBeUndefined();
+  } else {
+    expect(keysOf(a).st).toBe('tell');
+    expect(a.ai['place']).toBeDefined();
+    if (end === 'frozen') expect(to - from).toBeGreaterThan(gap);
+    else expect(to - from).toBe(ctx.ticks(glamourMeasures().step));
+    bed.step(gap, () => {
+      if (first === null && keysOf(b).st === 'tell') first = state.clock.tick;
+    });
+  }
+  console.log(`O559 spare ${end}: step ${from}..${to}, gap ${gap}, rival tell ${first}`);
+  expect(first).toBe(end === 'pop' ? to : to + gap);
+  enemies.remove(state, ctx, a.id, 'silent');
+  enemies.remove(state, ctx, b.id, 'silent');
+}
+
 describe('Fae Glamour, the reservation of a step (ENEMIES-behaviours.md l.595; O559)', () => {
   it('the second Hound is ready: with the first held at its whole copy, before any step, it begins its tell', () => {
     const s = scene('copy');
@@ -155,7 +233,7 @@ describe('Fae Glamour, the reservation of a step (ENEMIES-behaviours.md l.595; O
     expect(s.most).toBe(s.cap);
   });
 
-  it.fails('O559 OWED: through a Glamour step that a Freeze holds past StartGap no other body of the card begins a tell, and the true tell starts when the step ends (l.595, l.597)', () => {
+  it('O559 OWED: through a Glamour step that a Freeze holds past StartGap no other body of the card begins a tell, and the true tell starts when the step ends (l.595, l.597)', () => {
     const s = scene('step');
     console.log(`O559 scene, the step held by a Freeze: the step ran from tick ${s.stepFrom} to ${s.stepTo}; the second began a tell inside it at tick ${s.inside.join(', ') || 'none'}; the first stood at '${s.after}' as it ended, its place ${s.placeKept ? 'kept' : 'given back'}; most of the card at once ${s.most}, the cap ${s.cap}`);
     expect(s.stepFrom).not.toBeNull();
@@ -164,6 +242,11 @@ describe('Fae Glamour, the reservation of a step (ENEMIES-behaviours.md l.595; O
     expect(s.after).toBe('tell');
     expect(s.most).toBe(s.cap);
   });
+
+  it('the same rival starts immediately before a step with a spare place', () => spare('control'));
+  it('with a spare place the rival starts exactly StartGap after the true tell', () => spare('ordinary'));
+  it('with a spare place and a frozen step the rival starts exactly StartGap after the true tell', () => spare('frozen'));
+  it('a popped step without a tell releases the rival on the cancellation tick', () => spare('pop'));
 });
 
 /** One ride's counts of the Glamour's steps. */

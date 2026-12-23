@@ -116,7 +116,7 @@ interface Ai {
   /** Its claim on the next free place: the tick it was last refused one, and the first tick of that run. */
   ask?: number;
   since?: number;
-  /** The tick it last took a place: StartGap is measured from it. */
+  /** Its last start for StartGap: for a Glamour reservation, the true tell, not the step. */
   began?: number;
   /**
    * Keep a way out: a start of the body's is held for want of one. `way` is the tick it last asked for its
@@ -342,6 +342,8 @@ interface Book {
   stage: Enemy[];
   claims: Enemy[];
   starts: Map<string, { tick: number; id: number }>;
+  /** A Glamour step holds its behaviour even with a spare place (l.595). */
+  steps?: Map<string, Enemy>;
   /**
    * The lesson's beat: its role while the beat runs ('' else), true once its first tell was seen (the
    * director's note), and the bodies of that role, elites apart, that hold a place.
@@ -422,6 +424,7 @@ function openBook(state: State, ctx: Ctx): Book {
     if (o.owner !== 'enemies' || o.gone) continue;
     const ai = aiOf(o);
     if (ai.place !== undefined) {
+      if (glamourStage(o) === 'step') (b.steps ??= new Map()).set(o.role, o);
       if (ai.off !== 1) b.used += 1;
       if (ofLesson(b, o)) b.held += 1;
     } else if (ai.ask !== undefined && ai.ask >= tick - 1) b.claims.push(o);
@@ -618,6 +621,8 @@ function takePlace(state: State, ctx: Ctx, e: Enemy, unmarked: boolean, laid?: (
     if (tick < ai.wayNext!) return false;
   }
   const b = bookOf(state, ctx);
+  const holder = b.steps?.get(e.role);
+  if (holder && !holder.gone && holder !== e) return false;
   const gap = b.gap;
   const last = b.starts.get(e.role);
   if (last && tick < last.tick + gap) {
@@ -665,11 +670,25 @@ function takePlace(state: State, ctx: Ctx, e: Enemy, unmarked: boolean, laid?: (
   delete ai.ask;
   delete ai.since;
   ai.place = tick;
-  ai.began = tick;
   if (!counted) ai.off = 1;
   if (mine) b.held += 1;
-  b.starts.set(e.role, { tick, id: e.id });
+  // Glamour asks while still at 'copy'. Resolve the grant after this body's thought, before the next.
+  if (glamourStage(e) === 'copy') (b.steps ??= new Map()).set(e.role, e);
+  else noteStart(b, e, tick);
   return true;
+}
+
+function noteStart(b: Book, e: Enemy, tick: number): void {
+  aiOf(e).began = tick;
+  b.starts.set(e.role, { tick, id: e.id });
+}
+
+/** The parent can use its own place without asking again (an elite in particular). Read the result
+ * of its retest, not the asking. Freeze keeps the step; a cancellation without a tell owes no gap. */
+function settleStep(b: Book, e: Enemy, tick: number): void {
+  if (b.steps?.get(e.role) !== e || glamourStage(e) === 'step') return;
+  b.steps.delete(e.role);
+  if (!e.gone && aiOf(e).st === 'tell') noteStart(b, e, tick);
 }
 
 function freePlace(e: Enemy): void {
@@ -2644,7 +2663,8 @@ export const enemies: EnemiesModule = {
 
   move(state: State, ctx: Ctx): void {
     // The count of the land's places stands open for the tick's thought, and for no longer.
-    book = openBook(state, ctx);
+    const places = openBook(state, ctx);
+    book = places;
     try {
       const tick = state.clock.tick;
       // A shot a step that is not this module's spent since the last clean-up, before any of this move's ends.
@@ -2685,6 +2705,7 @@ export const enemies: EnemiesModule = {
         crowd.now = i;
         if (hand) thinkHand(state, ctx, e, def, hand, host);
         else think(state, ctx, e, def, active, host);
+        settleStep(places, e, tick);
         packMoved(crowd, i);
       });
       pack = null;
