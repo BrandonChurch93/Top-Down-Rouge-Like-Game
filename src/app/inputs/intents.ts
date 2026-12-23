@@ -137,6 +137,7 @@ export class Focus {
    * stood on when a key or a button that is no control's opened a screen (`opens`).
    */
   private pressed: { screen: string; id: string; stood?: boolean; buy?: string } | null = null;
+  private landHandoff: string | null = null;
   /** While the view of a land that did not load stands: the press that led to it. */
   private back: { screen: string; id: string } | null = null;
   /**
@@ -220,6 +221,10 @@ export class Focus {
     // this reading has set it by `sees` already).
     const opened = this.opened[this.opened.length - 1];
     if (opened !== undefined && screen.id === opened.screen && shellOf(this.stood) === shellOf(opened.into) && live.some((c) => c.id === opened.id)) return opened.id;
+    // A locked seal opens nothing (addendum 055, rule 9; O3099). Take over from the pointer only
+    // where the Land view actually picked the pressed seal, not on entry or on an open level.
+    if (this.landHandoff !== null && LAND_SCREENS.some((land) => land === screen.id) && screen.moment === 'level_locked'
+      && live.some((c) => c.id === this.landHandoff && c.picked === true)) return this.landHandoff;
     // THE TABS OF THE CODEX ARE ONE SCREEN TO THE FOCUS (game-plan/SCREENS-menus.md l.586: "its tabs are siblings
     // ... Tabs are not a chain of screens to back through"; GAME-PLAN-settings.md l.314; floor reader 7's fault
     // 32, tests/app/codex-tab-keeps-focus.test.ts): its three lists are three screens under one rail (`SHELLS`),
@@ -411,6 +416,8 @@ export class Focus {
     // holds controls and none that takes a press is read as before. To undo: this line out.
     if (controls.length === 0 && shellOf(screen.id) === shellOf(this.screen)) { this.sees(screen); return null; }
     const id = this.peek(screen, controls);
+    // Wait through a stale picture, but never pull a later key or controller step back to the seal.
+    if (controls.length !== 0) this.landHandoff = null;
     // What CONTROLLER LOST took the focus from (`under`): the control in focus as the prompt comes over its
     // screen. Gone once another screen than the prompt stands with a control in focus (a picture that waits
     // tells none and keeps it), or a screen that is neither.
@@ -469,6 +476,7 @@ export class Focus {
    */
   press(screen: ScreenNow, id: string, buyFrom?: string): void {
     if (screen.id === LAND_REFUSED) return;
+    this.landHandoff = LAND_SCREENS.some((land) => land === screen.id) ? id : null;
     // A row or tile can open Buy without a press on BUY. Only the prompt's purchase, not Back
     // or CANCEL, gives the focus to that button if still live (else `thing` keeps the row or tile).
     const opened = this.opened[this.opened.length - 1];
@@ -604,6 +612,7 @@ export class Focus {
    * it is the screen of that press, has its focus on the control pressed; and nothing of it is kept after.
    */
   sees(screen: ScreenNow): void {
+    if (this.landHandoff !== null && screen.id !== this.pressed?.screen) this.landHandoff = null;
     this.leaves(screen);
     if (screen.id === LAND_REFUSED) { this.back = this.pressed; return; }
     if (this.back === null) return;

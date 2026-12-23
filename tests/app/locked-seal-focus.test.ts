@@ -55,7 +55,8 @@
 //
 // CURED, Dec 11, 2026 (the app's builder): THE WAIT. `Focus.on` asked with no control at all leaves the focus as
 // it stands (src/app/inputs/intents.ts): OWED 1 and OWED 2 are plain tests now, green in the four windows, and
-// their two rows are out of tests/tools/skips.list.ts. OWED 3 (THE POINTER) stays an expected fail with its row.
+// their two rows are out of tests/tools/skips.list.ts. OWED 3 (THE POINTER) now checks addendum 055, rule 9,
+// including a press from one locked seal to another while the keys or controller take over through a wait.
 import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
@@ -185,7 +186,7 @@ describe('the Land view: the focus after a press of a locked seal (row O3099)', 
       }, (level) => level)).toEqual([]);
     }, WAY_MS);
 
-    it.fails(`OWED 3 (row O3099), ${window}: a pointer's press of a locked seal, the pointer having led all the way or the keys having led to the Land view: the focus the keys take up stands on that seal`, () => {
+    it(`OWED 3 (row O3099), ${window}: a pointer's press of a locked seal, the pointer having led all the way or the keys having led to the Land view: the focus the keys take up stands on that seal`, () => {
       const pressed = (keysLedFirst: boolean) => (won: number, level: number): string | null => {
         const core = atLand(window, account(won));
         const focus = new Focus();
@@ -195,6 +196,23 @@ describe('the Land view: the focus after a press of a locked seal (row O3099)', 
         return keysTakeUp(core, focus);
       };
       expect([...each(window, pressed(false), sealControl).map((line) => `the pointer led: ${line}`), ...each(window, pressed(true), sealControl).map((line) => `the keys led: ${line}`)]).toEqual([]);
+
+      // Same locked moment, different seal. Confirm is the first key or pad button after a waiting picture.
+      const [first, last] = lockedOf(atLand(window, account(0)));
+      expect(last).toBeDefined();
+      const { core, focus } = keysConfirm(window, 0, first!);
+      pointerPress(core, focus, sealControl(last!));
+      expect(pictureWaits(core, focus)).toBeNull();
+      takeIntent(core, focus, composed(core).controls, CONFIRM);
+      expect(viewOf(core).level).toBe(last);
+      expect(keysTakeUp(core, focus)).toBe(sealControl(last!));
+      // A later step belongs to the player, not to that old press, even through another wait.
+      takeIntent(core, focus, composed(core).controls, ON);
+      const next = keysTakeUp(core, focus);
+      expect(next).not.toBeNull();
+      expect(next).not.toBe(sealControl(last!));
+      pictureWaits(core, focus);
+      expect(keysTakeUp(core, focus)).toBe(next);
     }, WAY_MS);
   }
 });
