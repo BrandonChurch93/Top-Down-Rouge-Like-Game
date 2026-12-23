@@ -63,12 +63,13 @@ const PORTRAITED: readonly string[] = ['buy_confirm'];
 // The Store alone dresses the wells after the pointed rules. Both views here face forward;
 // even without a banner the 100% sideways stock reserves the room a storage warning takes.
 function mountedStore(elements: LayoutElement[], { file }: Carried, view: store.StoreView): void {
-  if (view.tab !== 'dyes' && view.tab !== 'horse_cloth') return;
+  if (view.tab !== 'armour' && view.tab !== 'dyes' && view.tab !== 'horse_cloth') return;
   const stock = file.elements.find(el => el.name === store.STOCK)!.box!;
   const storage = file.shape === 'sideways_phone' && file.text_scale === 1 ? columnForm(file, 'storage', stock[2]) : null;
   const room = storage ? stock[3] - storage.gap - storage.banner.box![3] : undefined;
   function paint(well: LayoutElement, id: string, tag?: number[], cap?: number): void {
-    if (view.tab === 'dyes') standDye(well, id, view.wornArmour, 0, tag, cap);
+    if (view.tab === 'armour') standDye(well, 'dye_default', id, 0, tag, cap);
+    else if (view.tab === 'dyes') standDye(well, id, view.wornArmour, 0, tag, cap);
     else standDye(well, view.wornDye ?? 'dye_default', view.wornArmour, 0, tag, cap, { id, mount: view.wornMount ?? 'mount_destrier' });
   }
   const tiles = store.tilesOf(elements);
@@ -81,6 +82,13 @@ function mountedStore(elements: LayoutElement[], { file }: Carried, view: store.
   // Keep the card's own preview box. One locked card has no preview at all.
   const preview = elements.find(el => el.name.startsWith(TURNED.art));
   if (preview) paint(preview, store.pickedOf(view)!.id);
+  // A turned file with no front sibling still has its own well, not a purple label.
+  const turned = elements.findIndex(el => el.name === TURNED.name);
+  if (view.tab === 'armour' && turned >= 0) {
+    const well = { name: TURNED.name, box: file.elements.find(el => el.name === TURNED.name)!.box! };
+    paint(well, store.pickedOf(view)!.id);
+    elements[turned] = well;
+  }
 }
 
 /**

@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { planTable } from '../../../src/data/index';
 import type { BindContext } from '../../../src/ui/bind';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
+import { standDye } from '../../../src/ui/binders/g2/store-dye-stand';
 import { TURN, TURNED, turnOf, turnStepDeg, turned, turnedOn } from '../../../src/ui/binders/g2/turn';
 import * as outfitter from '../../../src/ui/binders/outfitter';
 import * as stable from '../../../src/ui/binders/stable';
@@ -148,12 +149,28 @@ describe('the turn of the figure on its plinth', () => {
       expect(picture.box, t.name).toEqual(art(same.file.elements)!.box);
       // And from the sibling at the front, one press of an arrow shows the stand-in in the picture's place.
       const sameView = storeOn(same.file.elements);
+      const poses = new Set<string>();
       for (const arrow of [TURN.left, TURN.right]) {
-        const away = shown(same, store.press(sameView, arrow)!.view);
+        const next = store.press(sameView, arrow)!.view;
+        const away = shown(same, next);
         expect(art(away), `${same.name} ${arrow}`).toBeUndefined();
-        expect(away.find((el) => el.name === TURNED.name), `${same.name} ${arrow}`).toEqual(t.file.elements.find((el) => el.name === TURNED.name));
+        const stand = away.find((el) => el.name === TURNED.name);
+        if (sameView.tab === 'armour') {
+          expect(sameView.picked).toBe('armour_tourney_champion');
+          const angle = arrow === TURN.right ? turnStepDeg() : 360 - turnStepDeg();
+          const expected: LayoutElement = { name: TURNED.name, box: art(same.file.elements)!.box! };
+          standDye(expected, 'dye_default', 'armour_tourney_champion', angle);
+          expect(expected.children?.length).toBeGreaterThan(0);
+          expect(stand, `${same.name} ${arrow}`).toEqual(expected);
+          poses.add(JSON.stringify(stand!.children));
+          const undo = arrow === TURN.right ? TURN.left : TURN.right;
+          expect(shown(same, store.press(next, undo)!.view)).toEqual(shown(same, sameView));
+        } else {
+          expect(stand, `${same.name} ${arrow}`).toEqual(t.file.elements.find((el) => el.name === TURNED.name));
+        }
         expect(away.length, same.name).toBe(same.file.elements.length);
       }
+      if (sameView.tab === 'armour') expect(poses.size).toBe(2);
       // With no sibling at hand the file stays as it is.
       const alone = structuredClone(same.file.elements);
       store.show(alone, store.press(sameView, TURN.right)!.view);
