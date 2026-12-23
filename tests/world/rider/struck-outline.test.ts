@@ -5,10 +5,11 @@
 // showed the knight as he rode, with nothing that says he was hit (MEASURED on that sheet: 0 px of white, no line).
 // Each clause of the ruling and of what it leaves as it was is one test here.
 import { describe, expect, it, vi } from 'vitest';
-import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../../../src/contracts/world';
 import { FLAG } from '../../../src/world/index';
 import { lineColour } from '../../../src/world/bodies/plan';
-import { CAPE, FLASH_LINE, hurtWidth, momentOf, poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
+import { CAPE, FLASH_LINE, KNIGHT, hurtWidth, momentOf, poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
+import { collarShare, helmY } from './seated-marks';
 import type { FrameBook } from '../../../src/world/rider/index';
 
 const LIMIT_MS = 60_000;
@@ -22,7 +23,7 @@ const WORDS_LIT = ['on', 'reduced'] as const;
 const LAYERS = 5;
 
 const item = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'rider', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 1, flags: 0, speed: 5, ...over });
-type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; add: boolean; by: string };
+type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; add: boolean; by: string; bend?: PictureBend };
 const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 0.9 });
 /** What the painter lays: `word` is the sink's word of the player's Flashing, `proof` a proof page's own. */
 const paint = (over: Partial<WorldItem>, now: number, sinceEnd?: number, word?: string, proof?: 'off' | 'reduced'): Laid[] => {
@@ -30,8 +31,8 @@ const paint = (over: Partial<WorldItem>, now: number, sinceEnd?: number, word?: 
   const sink: WorldSink = {
     now, ...(sinceEnd === undefined ? {} : { sinceEnd }), ...(word === undefined ? {} : { flashing: word }),
     add: () => { throw new Error('the painted rider lays no stand-in shape'); },
-    picture: (frame, x, y, sx, sy, rot, tint, alpha, _ax, _ay, add) => { laid.push({ frame, x, y, sx, sy, rot, tint, alpha, add: add === true, by: 'picture' }); },
-    shapeOf: (frame, x, y, sx, sy, rot, tint, alpha, _ax, _ay, add) => { laid.push({ frame, x, y, sx, sy, rot, tint, alpha, add: add === true, by: 'shapeOf' }); },
+    picture: (frame, x, y, sx, sy, rot, tint, alpha, _ax, _ay, add, _cut, bend) => { laid.push({ frame, x, y, sx, sy, rot, tint, alpha, add: add === true, by: 'picture', bend }); },
+    shapeOf: (frame, x, y, sx, sy, rot, tint, alpha, _ax, _ay, add, bend) => { laid.push({ frame, x, y, sx, sy, rot, tint, alpha, add: add === true, by: 'shapeOf', bend }); },
   } as WorldSink;
   riderPainter(every, CAPE, true, FLASH_LINE, proof === undefined ? {} : { flashing: proof })(item(over), sink);
   return laid;
@@ -93,12 +94,26 @@ describe('the hurt\'s outline on the struck pose under Flashing off', () => {
     expect(poseAt(item(felled({ hitAt: HIT - flash + 1 })), HIT, plan, undefined, 0, 'off').hurt).toBeGreaterThan(0);
   });
 
-  it('lays, by the sink\'s word off, the struck pose as he was on the tick of that hit while he lived: the dark line under the pale one round every layer, whole, no white shape', () => {
+  it('lays under off the contact keys with the lethal throw: dark under pale round every layer, whole, no white shape', () => {
     const alive = paint(hit, HIT, undefined, 'off');
     expect(rings(alive).length).toBeGreaterThan(0);
     for (let since = 0; since < flash; since++) {
       const laid = paint(felled(), HIT, since, 'off');
-      expect(laid, `${since}`).toEqual(alive);
+      expect(laid).toHaveLength(alive.length);
+      const dx = Math.cos(hit.angle) * plan.recoilL, dy = Math.sin(hit.angle) * plan.recoilL;
+      for (const [i, layer] of laid.entries()) {
+        const { x, y, bend, ...rest } = layer;
+        const { x: x0, y: y0, bend: live, ...original } = alive[i]!;
+        expect(rest).toEqual(original);
+        expect(live).toBeUndefined();
+        const cape = layer.frame.startsWith(KNIGHT + '/') && layer.frame.includes('cape');
+        expect(x - x0).toBeCloseTo(cape ? dx * collarShare : 0, 12);
+        expect(y - y0).toBeCloseTo(cape ? dy * collarShare : 0, 12);
+        if (layer.frame === KNIGHT + '/knight' || layer.frame === KNIGHT + '/edge-knight') {
+          expect(bend).toMatchObject({ dx, dy, from: 0 });
+          expect(bend!.to).toBeCloseTo(helmY, 12);
+        } else expect(bend).toBeUndefined();
+      }
       expect(whites(laid)).toEqual([]);
       const ring = rings(laid);
       expect(ring.length % 2).toBe(0);

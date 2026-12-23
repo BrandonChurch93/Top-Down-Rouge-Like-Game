@@ -74,7 +74,16 @@ describe('the knight\'s fall at his death, eased', () => {
           // the pose: no fall is told, the key of the horse and of every layer as he rode on that tick
           const struck = poseAt(item(fallen(ride)), now, plan, undefined, since), rode = poseAt(item(ride), now, plan);
           expect(struck.fall, `${since}`).toBeNull();
-          expect({ ...struck, hurt: 0, aura: 0 }).toEqual({ ...rode, hurt: 0, aura: 0 });
+          // Keys stay those of the same riding tick. The held throw keeps the pre-existing
+          // decay by world age even though a live rider now starts his stroke at rest.
+          const age = ride.hitAt === undefined ? Infinity : now - ride.hitAt;
+          const held = plan.recoilL * Math.max(0, 1 - age / plan.recoilTicks);
+          const angle = ride.angle ?? 0;
+          expect(struck.dx).toBeCloseTo(held * Math.cos(angle), 12);
+          expect(struck.dy).toBeCloseTo(held * Math.sin(angle), 12);
+          expect({ ...struck, dx: 0, dy: 0, hurt: 0, aura: 0 }).toEqual({ ...rode, dx: 0, dy: 0, hurt: 0, aura: 0 });
+          if (age === 0 || age >= plan.recoilTicks) expect(Math.hypot(rode.dx, rode.dy)).toBe(0);
+          else expect(Math.hypot(rode.dx, rode.dy)).toBeCloseTo(plan.recoilL * (2 * age / plan.recoilTicks - 0.05) / 0.9, 12);
           expect([struck.hurt, struck.aura, struck.turn]).toEqual([0, 0, 0]);
           // the picture: with the hit's bit the white shape lies on each of his five layers, his own keys under it
           const white = paint(fallen({ ...ride, flags: FLAG.down | FLAG.flash }), now, since);

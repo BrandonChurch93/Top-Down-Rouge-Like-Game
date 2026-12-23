@@ -138,12 +138,14 @@ describe('the lance\'s point of the knight', () => {
 
   it('is thrown with his picture by a hit, and is back in its place when the throw is over', () => {
     const hit = { hitAt: 40, angle: 2 };
-    const thrown = lanceAt(item(hit), 40)!, calm = lanceAt(item(), 40)!;
-    const pose = poseAt(item(hit), 40);
-    expect(Math.hypot(pose.dx, pose.dy)).toBeGreaterThan(0);
+    expect(lanceAt(item(hit), 40)).toEqual(lanceAt(item(), 40));
+    const peak = 40 + plan.recoilTicks / 2;
+    const thrown = lanceAt(item(hit), peak)!, calm = lanceAt(item(), peak)!;
+    const pose = poseAt(item(hit), peak);
+    expect(Math.hypot(pose.dx, pose.dy)).toBeCloseTo(plan.recoilL, 10);
     expect(thrown.x - calm.x).toBeCloseTo(pose.dx * tipShare, 10);
     expect(thrown.y - calm.y).toBeCloseTo(pose.dy * tipShare, 10);
-    const actual = onLaid(knight(item(hit), 40)!);
+    const actual = onLaid(knight(item(hit), peak)!);
     expect(thrown.x).toBeCloseTo(actual.x, 10);
     expect(thrown.y).toBeCloseTo(actual.y, 10);
     const later = 40 + plan.recoilTicks;

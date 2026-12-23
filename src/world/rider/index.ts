@@ -327,11 +327,11 @@ export function riderPlan(): RiderPlan {
       // rig's own pair laid once more round him, outside his dark edge: a pale line in `edge_ivory_rgb` and,
       // outside it, a dark line in `edge_dark_rgb` as wide as the ivory companion (`edge_ivory_L`), so that the
       // pale line reads on a pale floor as on a dark one. The pale line is `edge_dark_L` wide at its least and
-      // that and the rig's whole edge pair (`edge_dark_L` and `edge_ivory_L`) wider at the tick of the hit.
-      // To change it for Brandon's eye: these lines, each a name of the plan.
+      // half an ivory line wider at the hit. The smaller crest leaves room above the knight in portrait
+      // while the camera eases under the deeper top strip when the bar changes to the runner.
       fromL: lineNumber('edge_dark_L') - lineNumber('edge_dark_inside_L'),
       leastL: lineNumber('edge_dark_L'),
-      peakL: lineNumber('edge_dark_L') + lineNumber('edge_dark_L') + lineNumber('edge_ivory_L'),
+      peakL: lineNumber('edge_dark_L') + HALF * lineNumber('edge_ivory_L'),
       rimL: lineNumber('edge_ivory_L'),
       pale: lineColour('edge_ivory_rgb'),
       dark: lineColour('edge_dark_rgb'),
@@ -838,6 +838,18 @@ export function aimAt(item: WorldItem, now: number, dir: { readonly x: number; r
   };
 }
 
+// LR69: a live flinch goes out and back in the authored duration. Integrate a trapezoid
+// of speed on each half: accelerate and brake over a tenth each, cruise between. Divide
+// by its area so the peak is exactly one. Zero velocity at contact, reversal and return.
+function liveFlinch(t: number): number {
+  const u = 2 * Math.min(t, 1 - t);
+  const ramp = 1 / 10;
+  const area = 1 - ramp;
+  if (u < ramp) return u * u / (2 * ramp * area);
+  if (u > 1 - ramp) return 1 - (1 - u) ** 2 / (2 * ramp * area);
+  return (u - ramp / 2) / area;
+}
+
 export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(), m: RiderMoment = momentOf(item), sinceEnd?: number, flashing?: string): RiderPose {
   const fall = fallAt(item, sinceEnd, p.deathTicks, p.flashTicks);
   // THE WHITE'S LENGTH OF THE DEATH MOMENT (the lead's ruling of Dec 6, 2026, 9:34 AM MT: `horse and knight stay in
@@ -913,7 +925,9 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(),
   if (!fall && !down && !aura && m.hitAt !== undefined && p.recoilTicks > 0 && now < m.hitAt + p.recoilTicks) {
     const t = (now - m.hitAt) / p.recoilTicks;
     if (t >= 0 && t < 1) {
-      const far = (m.steady ? p.steadyJoltL : p.recoilL) * (1 - t);
+      // The death moment holds the original struck key at the stopped world tick.
+      // Keep its throw and the steady option independent of the live stroke.
+      const far = (m.steady ? p.steadyJoltL : p.recoilL) * (struck || m.steady ? 1 - t : liveFlinch(t));
       dx = Math.cos(item.angle) * far;
       dy = Math.sin(item.angle) * far;
     }

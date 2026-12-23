@@ -325,11 +325,15 @@ describe('the painter of the knight on the Destrier', () => {
     expect(first[0]).toMatchObject({ frame: SHADOW_FRAME, x: 3, y: 4 });
     const knight = (laid: Laid[]): Laid => laid.find(l => l.frame === `${KNIGHT}/knight`)!;
     expect([horse(first).x, horse(first).y]).toEqual([3, 4]);
-    expect(knight(first).bend!.dx).toBeCloseTo(Math.cos(angle) * far, 9);
-    expect(knight(first).bend!.dy).toBeCloseTo(Math.sin(angle) * far, 9);
+    expect(knight(first).bend).toBeUndefined();
     const mid = paint({ hitAt: 300, angle }, 300 + ticks / 2);
     expect([horse(mid).x, horse(mid).y]).toEqual([3, 4]);
-    expect(Math.hypot(knight(mid).bend!.dx, knight(mid).bend!.dy)).toBeCloseTo(far / 2, 9);
+    expect(knight(mid).bend!.dx).toBeCloseTo(Math.cos(angle) * far, 9);
+    expect(knight(mid).bend!.dy).toBeCloseTo(Math.sin(angle) * far, 9);
+    for (const phase of [0.25, 0.75]) {
+      const half = knight(paint({ hitAt: 300, angle }, 300 + ticks * phase)).bend!;
+      expect(Math.hypot(half.dx, half.dy)).toBeCloseTo(far / 2, 9);
+    }
     const after = paint({ hitAt: 300, angle }, 300 + ticks);
     expect([horse(after).x, horse(after).y]).toEqual([3, 4]);
     expect(knight(after).bend).toBeUndefined();
@@ -394,7 +398,7 @@ describe('the painter of the knight on the Destrier', () => {
     expect(hurtWidth(m, 300 - QUARTER, h)).toBe(0);
     // the same width either side of the tick the plan's 0.15 s would end
     expect(hurtWidth(m, 300 + tint - 1, h)).toBe(hurtWidth(m, 300 + tint, h));
-    const thrown = poseAt(item({ hitAt: 300, angle: 2 }), 300), still = poseAt(item({ hitAt: 300, angle: 2 }), 300, plan, m);
+    const thrown = poseAt(item({ hitAt: 300, angle: 2 }), 300 + recoil / 2), still = poseAt(item({ hitAt: 300, angle: 2 }), 300, plan, m);
     expect(Math.hypot(thrown.dx, thrown.dy)).toBeCloseTo(settingNumber('rider_hit_recoil_L'), 9);
     expect(Math.hypot(still.dx, still.dy)).toBe(plan.steadyJoltL);
     expect(still.hurt).toBe(one);

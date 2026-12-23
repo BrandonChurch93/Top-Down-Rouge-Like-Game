@@ -33,7 +33,7 @@ import { MOUNT_BAR_LOOK } from '../../../src/scenes/level/mount-bar';
 import { ANY, unregister } from '../../../src/world/index';
 import { healthTopL } from '../../../src/world/marks/field';
 import { installField } from '../../../src/world/marks/index';
-import { poseAt } from '../../../src/world/rider/index';
+import { poseAt, riderPlan } from '../../../src/world/rider/index';
 import type { PackJson } from '../../../src/world/sheets/pack';
 import { drop, hold } from '../../../src/world/sheets/pack';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
@@ -79,7 +79,7 @@ function step(b: Bed, hit: boolean): void {
 }
 
 describe('the knight\'s own picture never covers the bar under his mount', () => {
-  it('RED CONTROL: a hit dealt from straight over him throws his picture down past the bar\'s top, by his painter\'s own rule; one dealt from under him throws it up', () => {
+  it('RED CONTROL: the peak helm throw exceeds the gap to the bar on a downward hit; an upward hit reverses it', () => {
     for (const name of PHASE_1_WINDOWS) {
       for (const over of [1, -1] as const) {
         const b = bed(name, over);
@@ -88,7 +88,10 @@ describe('the knight\'s own picture never covers the bar under his mount', () =>
         const knight = list.find(isKnight)!;
         const bar = list.find(isBar)!;
         expect(knight.hitAt, name).toBe(b.state.clock.tick);
-        const pose = poseAt(asWorldItem(knight), knight.hitAt!);
+        const first = poseAt(asWorldItem(knight), knight.hitAt!);
+        expect(Math.hypot(first.dx, first.dy)).toBe(0);
+        const pose = poseAt(asWorldItem(knight), knight.hitAt! + riderPlan().recoilTicks / 2);
+        expect(Math.abs(pose.dy)).toBeCloseTo(settingNumber('rider_hit_recoil_L'), 10);
         // How far under his place the bar's top stands, and how far down his painter throws his picture.
         const room = bar.y - healthTopL(bar.size) - knight.y;
         expect(room, name).toBeGreaterThan(0);

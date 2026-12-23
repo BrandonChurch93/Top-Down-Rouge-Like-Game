@@ -18,7 +18,7 @@ const LIMIT_MS = 60_000;
 vi.setConfig({ testTimeout: LIMIT_MS });
 
 const item = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'rider', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 1, flags: 0, speed: 5, ...over });
-const TICKS = [0, 1, 7, 13, 31, 64, 200, 4001];
+const TICKS = [0, 1, riderPlan().recoilTicks / 2, 7, 13, 31, 64, 200, 4001];
 /** Places of this test agree to this many decimals of an L (toBeCloseTo's own word): a sum of a few products. */
 const PLACES = 9;
 /** Directions of length 1 on the state's ground (x to the right, y down the screen): up, down, and the four aslant. */

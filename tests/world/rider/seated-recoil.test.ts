@@ -28,6 +28,14 @@ function calls(rider: WorldItem, now: number, sinceEnd?: number) {
   return { ink, shapes };
 }
 
+// Independent landmarks of the rounded stroke: age / duration, distance / amplitude.
+// The first and last tenth of each half stroke accelerate and brake symmetrically.
+const stroke = [
+  [0, 0], [0.025, 1 / 72], [0.05, 1 / 18], [0.25, 1 / 2], [0.45, 17 / 18],
+  [0.475, 71 / 72], [0.5, 1], [0.525, 71 / 72], [0.55, 17 / 18], [0.75, 1 / 2],
+  [0.95, 1 / 18], [0.975, 1 / 72], [1, 0], [1 + 1 / plan.recoilTicks, 0],
+] as const;
+
 for (const facing of [-1, 1] as const) for (const speed of [0, plan.rideSpeed]) {
   it(`keeps the horse, its wings and its shadow anchored at speed ${speed} facing ${facing}`, () => {
     const clear = item({ facing, speed, look: HOLY + raised.fromStage });
@@ -35,7 +43,8 @@ for (const facing of [-1, 1] as const) for (const speed of [0, plan.rideSpeed]) 
       key === SHADOW_FRAME || key.startsWith(MOUNT + '/'));
     for (const angle of bearings) {
       const hurt = { ...clear, hitAt: HIT, angle };
-      for (const age of [0, plan.recoilTicks / 2, plan.recoilTicks, plan.recoilTicks + 1]) {
+      for (const [phase, share] of stroke) {
+        const age = phase * plan.recoilTicks;
         const now = HIT + age;
         const plain = mount(clear, now), actual = mount(hurt, now);
         const horse = (row: typeof plain) => row.find(([key]) => key.startsWith(MOUNT + '/horse-'))!;
@@ -49,7 +58,7 @@ for (const facing of [-1, 1] as const) for (const speed of [0, plan.rideSpeed]) 
         const neutral = calls(clear, now).ink;
         expect(knight.slice(0, 11)).toEqual(neutral.find(([name]) => name === body));
         const bend = knight[12];
-        const far = plan.recoilL * Math.max(0, 1 - age / plan.recoilTicks);
+        const far = plan.recoilL * share;
         const dx = far * Math.cos(angle), dy = far * Math.sin(angle);
         if (far > 0) {
           expect(bend!.from).toBe(0);
@@ -79,12 +88,27 @@ for (const facing of [-1, 1] as const) for (const speed of [0, plan.rideSpeed]) 
   });
 }
 
+it('joins the live stroke with continuous velocity, including rest at its ends and reversal', () => {
+  const hurt = item({ hitAt: HIT, angle: 0 });
+  const distance = (phase: number): number =>
+    (calls(hurt, HIT + phase * plan.recoilTicks).ink.find(c => c[0] === body)![12]?.dx ?? 0) / plan.recoilL;
+  const step = 1e-5;
+  for (const phase of [0, 0.05, 0.45, 0.5, 0.55, 0.95, 1]) {
+    const left = (distance(phase) - distance(phase - step)) / step;
+    const right = (distance(phase + step) - distance(phase)) / step;
+    const speed = phase === 0 || phase === 0.5 || phase === 1 ? 0 : Math.sign(0.5 - phase) * 20 / 9;
+    expect(left).toBeCloseTo(speed, 3);
+    expect(right).toBeCloseTo(speed, 3);
+  }
+});
+
 it('joins the flash, edges and both rings to the bent ink; the cape translates, never bends', () => {
-  for (const flags of [FLAG.flash, FLAG.hitTint, FLAG.hitTint | FLAG.reduceMotion]) {
-    const { ink, shapes } = calls(item({ hitAt: HIT, angle: Math.PI / 4, flags }), HIT);
+  for (const flags of [FLAG.flash, FLAG.hitTint, FLAG.hitTint | FLAG.reduceMotion]) for (const age of [0, plan.recoilTicks / 4]) {
+    expect(age).toBeLessThan(plan.flashTicks);
+    const { ink, shapes } = calls(item({ hitAt: HIT, angle: Math.PI / 4, flags }), HIT + age);
     const knight = ink.find(([name]) => name === body)!;
     const bend = knight[12];
-    const expected = flags & FLAG.reduceMotion ? plan.steadyJoltL : plan.recoilL;
+    const expected = flags & FLAG.reduceMotion ? plan.steadyJoltL : age === 0 ? 0 : plan.recoilL / 2;
     if (expected === 0) expect(bend).toBeUndefined();
     else expect(Math.hypot(bend!.dx, bend!.dy)).toBeCloseTo(expected, 12);
     expect(ink.find(([name]) => name === edge)![12]).toEqual(bend);
