@@ -1373,6 +1373,21 @@ export type WorldShape =
   | 'annulus' | 'sector' | 'fade' | 'fadeCut' | 'boxCut';
 
 /**
+ * A bend of the paint alone (G1, LR69). For each point let v be its signed local distance in L down
+ * from the drawing anchor, before rotation. For the knight, from = 0 at the seat and to is negative
+ * at the helm. The weight is clamp((v - from) / (to - from), 0, 1): fixed at and below the seat,
+ * linear up to the helm, full above it, continuous at both edges. After mirror and lean, add the
+ * weighted (dx, dy) once in world L: the vector neither mirrors nor turns with the picture.
+ * Without a bend, picture and shapeOf draw as before.
+ */
+export interface PictureBend {
+  readonly dx: number;
+  readonly dy: number;
+  readonly from: number;
+  readonly to: number;
+}
+
+/**
  * Where a painter (and a row of the scene) lays its parts. The parts are drawn in the order they were laid,
  * shapes and pictures among each other: a coded shadow laid first lies under a painted body laid after it.
  */
@@ -1403,7 +1418,7 @@ export interface WorldSink {
    * fault (a measuring sink's box may be larger than the paint, never smaller). To undo: the twelfth number
    * off; every call that does not say it is as it was.
    */
-  picture(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean, cutFoot?: number): void;
+  picture(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean, cutFoot?: number, bend?: PictureBend): void;
   /**
    * A frame's SHAPE in one colour, made at the draw (the scene's builder's ask of Dec 4, 2026, 6:50 PM MT,
    * built on its own sink for the flash of a struck body, the lead's order of 1:21 PM MT; the lead's ruling
@@ -1424,7 +1439,7 @@ export interface WorldSink {
    * stored frame by `picture` on such a sink, as it did before the word. A painter asks `sink.shapeOf`
    * before it calls it and never takes its absence for a fault.
    */
-  shapeOf?(frame: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, ax?: number, ay?: number, add?: boolean): void;
+  shapeOf?(frame: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, ax?: number, ay?: number, add?: boolean, bend?: PictureBend): void;
   /**
    * A part of the wash of a mark that hurts the rider (kit/REQUESTS.md R28; game-plan/GAME-PLAN-settings.md,
    * "Marks that overlap"): the numbers of `add`, laid in the same place of the order, and counted. All the
