@@ -984,9 +984,9 @@ export function createSaves(options: SavesOptions): Saves {
   async function commitAll(): Promise<Saved> {
     wrote = false;
     const saved = (await commitAccount()) && (await commitRun()) && (await commitDevice());
-    // A successful probe suffices on Retry only once nothing is owed. A newer checkpoint
-    // (including a hiding while we could not save) may have arrived during the write.
-    const recovered = retrying ? !accountDirty && runPending === null && !runClearPending && !devicePending : wrote;
+    // Neither a successful Retry probe nor a real write clears the warning while
+    // anything is still owed, including a hiding that arrived during the write.
+    const recovered = (retrying || wrote) && !accountDirty && runPending === null && !runClearPending && !devicePending;
     if (saved && recovered && status === 'cannotSave') status = 'saved';
     // The claim was found gone: this page shows what the store holds (H6: "the last saved menu and
     // settings"), and its ride is paused by whoever hears.
