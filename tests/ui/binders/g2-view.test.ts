@@ -7,9 +7,12 @@ import type { BindContext, Binder } from '../../../src/ui/bind';
 import * as buy_confirm from '../../../src/ui/binders/buy_confirm';
 import { saveA } from '../../../src/ui/binders/fixtures/account';
 import { kept, keptOf } from '../../../src/ui/binders/g2/account';
+import { columnForm } from '../../../src/ui/binders/g2/column-banner';
 import { wearBodies, wearPortraits } from '../../../src/ui/binders/g2/portraits';
 import { layClear } from '../../../src/ui/binders/g2/prompt-clear';
 import { layHead, layPrice } from '../../../src/ui/binders/g2/row-ink';
+import { standDye } from '../../../src/ui/binders/g2/store-dye-stand';
+import { TURNED } from '../../../src/ui/binders/g2/turn';
 import { viewIn } from '../../../src/ui/binders/g2/view';
 import { walletRoom } from '../../../src/ui/binders/g2/wallet';
 import * as main_menu from '../../../src/ui/binders/main_menu';
@@ -56,6 +59,30 @@ const CLEARED: readonly string[] = ['buy_confirm', 'refund_confirm'];
 /** The screen whose binder lays the kit's bodies where its files lay a mount whole, and the one that lays the kit's head portraits (src/ui/binders/g2/portraits.ts; the lead's s2ap of Dec 10, 2026). */
 const BODIED: readonly string[] = ['stable'];
 const PORTRAITED: readonly string[] = ['buy_confirm'];
+
+// The Store alone dresses the wells after the pointed rules. Both views here face forward;
+// even without a banner the 100% sideways stock reserves the room a storage warning takes.
+function mountedStore(elements: LayoutElement[], { file }: Carried, view: store.StoreView): void {
+  if (view.tab !== 'dyes' && view.tab !== 'horse_cloth') return;
+  const stock = file.elements.find(el => el.name === store.STOCK)!.box!;
+  const storage = file.shape === 'sideways_phone' && file.text_scale === 1 ? columnForm(file, 'storage', stock[2]) : null;
+  const room = storage ? stock[3] - storage.gap - storage.banner.box![3] : undefined;
+  function paint(well: LayoutElement, id: string, tag?: number[], cap?: number): void {
+    if (view.tab === 'dyes') standDye(well, id, view.wornArmour, 0, tag, cap);
+    else standDye(well, view.wornDye ?? 'dye_default', view.wornArmour, 0, tag, cap, { id, mount: view.wornMount ?? 'mount_destrier' });
+  }
+  const tiles = store.tilesOf(elements);
+  for (const item of store.stockOf(view)) {
+    const tile = tiles.find(t => store.idOn(t) === item.id)!;
+    const well = tile.children!.find(k => k.picture !== undefined)!;
+    const tag = tile.children!.find(k => k.name.endsWith(' tag'));
+    paint(well, item.id, tag?.box, room === undefined ? undefined : room - tile.box![3] + well.box![3]);
+  }
+  // Keep the card's own preview box. One locked card has no preview at all.
+  const preview = elements.find(el => el.name.startsWith(TURNED.art));
+  if (preview) paint(preview, store.pickedOf(view)!.id);
+}
+
 /**
  * What a binder shows of a view: its own showing, the wallet's pill as wide as the gold shown (src/ui/binders/g2/wallet.ts; a screen with no wallet has none to fit),
  * and, on the screens that lay them, the head's row and the price set by their ink and the prompt set clear of the dimmed head.
@@ -72,6 +99,11 @@ function showing(screen: Screen, of: Carried, lay: Screen['show'] = screen.show)
   if (CLEARED.includes(screen.id)) layClear(elements, of.file);
   // Every binder of these lays the pointed rule from the kit, once, after its other hands (src/ui/binders/g2/pointed.ts; row O2373).
   layPointedRules(elements);
+  if (screen.id === 'store') {
+    const tab = store.tabOn(of.file.elements);
+    const view = lay === screen.show ? store.viewOf(ACCOUNT) : tab === undefined ? undefined : store.newSaveView(tab);
+    if (view) mountedStore(elements, of, view);
+  }
   return elements;
 }
 
