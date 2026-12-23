@@ -12,6 +12,7 @@ import { setLive } from './upgrades';
 import type { Step } from '../road';
 import { TURNED, showTurn, turnOf, turnView } from './g2/turn';
 import { standDye } from './g2/store-dye-stand';
+import { standHeraldry } from './g2/store-heraldry-stand';
 import { headed } from './g2/row-ink';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
@@ -497,6 +498,23 @@ const laid: Binder = (elements, ctx) => {
 // Under a trouble of the save the banner is laid over the stock where the thing picked stands beside it, last of all (./g2/column-banner.ts; row O3466).
 /** The stock's list, by the name the layouts give it. */
 export const STOCK = 'stock';
+
+// These two default tiles alone have a loose purple ART plate beside the
+// row instead of a child. Give that very rectangle to the row before it
+// supplies the Owned sample. The bare id is a well marker, not a file.
+function stockPlate(elements: LayoutElement[]): void {
+  const stock = named(elements, STOCK);
+  if (!stock) return;
+  const plate = kids(stock).find(k => k.name === 'PLACEHOLDER ART');
+  const tile = kids(stock).find(isTile);
+  if (!tile?.box || !plate?.box) return;
+  const id = idOn(tile);
+  if (id !== 'banner_default' && id !== 'card_frame_default') return;
+  const [x, y, w, h] = plate.box;
+  const box = [x - tile.box[0], y - tile.box[1], w, h];
+  tile.children = [{ name: id + ' picture', box, picture: id, fit: 'contain' }, ...kids(tile)];
+  stock.children = kids(stock).filter(k => k !== plate);
+}
 // ROW O3903: the banner's hand is taken WHEN THE BINDER IS CALLED, not as this file loads. ./g2/column-banner.ts stands
 // in a ring of imports with this file (by ../save-banner.ts, ./save_notices.ts, ./resume_panel.ts and ./main_menu.ts), and a
 // file that enters the ring elsewhere reaches this line before that file has run: the name then holds nothing yet. The
@@ -505,22 +523,25 @@ const inner: Binder = pointed(headed(walleted(laid)));
 export const bind: Binder = (elements, ctx) => {
   const view = viewIn<StoreView>(ctx);
   const tab = view?.tab ?? tabOn(elements);
-  const mounted = tab === 'armour' || tab === 'dyes' || tab === 'horse_cloth';
+  const heraldry = tab === 'banners' || tab === 'card_frames';
+  const study = heraldry || tab === 'armour' || tab === 'dyes' || tab === 'horse_cloth';
+  if (heraldry) stockPlate(elements);
   // Keep this card's own place, not the armour sibling's placeholder dimensions.
-  const front = mounted ? elements.find(el => el.name.startsWith(TURNED.art)) : undefined;
+  const front = study ? elements.find(el => el.name.startsWith(TURNED.art)) : undefined;
   // On the 100% sideways phone the storage banner shortens the picture wells.
-  // Paint to the common room in both states so the mounted figure stays still.
-  const list = mounted && ctx.file.shape === 'sideways_phone' && ctx.file.text_scale === 1
+  // Paint to the common room in both states so the study stays still.
+  const list = study && ctx.file.shape === 'sideways_phone' && ctx.file.text_scale === 1
     ? elements.find(el => el.name === STOCK)?.box : undefined;
   const form = list && columnForm(ctx.file, 'storage', list[2]);
   const room = list && form?.banner.box ? list[3] - form.gap - form.banner.box[3] : undefined;
   columnBannered(inner, STOCK)(elements, ctx);
-  if (!mounted) return;
+  if (!study) return;
 
   // One display-only pass AFTER dressing, tags and any banner fit. The picture remains
   // a child of the row; its clipped contents sit below the picked rim and any tag.
   const shown = view ?? newSaveView(tab);
   const dressWell = (well: LayoutElement, id: string, turn: number, tag?: number[], cap?: number) => {
+    if (heraldry) return standHeraldry(well, id, turn, cap);
     // Original Colours shows the set on offer, not the armour or dye being worn.
     if (tab === 'armour') return standDye(well, 'dye_default', id, turn, tag, cap);
     const cloth = tab === 'horse_cloth' ? { id, mount: shown.wornMount ?? 'mount_destrier' } : undefined;
@@ -536,7 +557,7 @@ export const bind: Binder = (elements, ctx) => {
   if (!picked) return;
   const turned = elements.findIndex(el => el.name === TURNED.name);
   if (turned >= 0) {
-    const box = front?.box ?? (tab === 'armour' ? elements[turned].box : undefined);
+    const box = front?.box ?? (tab === 'armour' || heraldry ? elements[turned].box : undefined);
     if (box) elements[turned] = { name: TURNED.name, box };
   }
   const well = elements.find(el => el.name.startsWith(TURNED.art) || el.name === TURNED.name);
