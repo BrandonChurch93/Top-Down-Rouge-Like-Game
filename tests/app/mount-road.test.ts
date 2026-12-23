@@ -11,6 +11,7 @@
 // no lord's level is ridden here. The mount
 // and the land are read from the data, not typed. No number of the game is typed here.
 import '../ui/fit/limit-loop';
+import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { describe, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
@@ -28,8 +29,6 @@ import showcase from '../../config/showcase.json';
 import { WINDOW_NAMES, composed, quietField, SEED, windowOf } from './helpers';
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
-/** The time one ride of a whole level may take, in ms: a test's patience, not a number of the game. */
-const RIDE_MS = 180_000;
 const BACK = 'back';
 const MAIN = 'run.result.main_menu';
 const settled = (saves: Saves): Promise<unknown> => saves.retry();
@@ -99,7 +98,7 @@ describe('the road after a lord\'s Victory', () => {
       expect(core.screen().id).toBe('main_menu');
       expect(live(core)).not.toContain(VIEW_VICTORY);
       console.log(`mount-road: ${window}: ${mount} awarded, ${opens} opened; mount_won/${momentOf({ mount }, held)}; the map on fog_lifting; nothing owed after`);
-    }, RIDE_MS);
+    }, RIDES_LOOP_MS);
   }
 
   it('Main keeps the Victory owed: VIEW VICTORY shows the mount, Back returns to Main with it still owed, CONTINUE opens the map with the fog lifting', async () => {
@@ -122,7 +121,7 @@ describe('the road after a lord\'s Victory', () => {
     expect(core.act(BACK)).toBe('screen');
     expect(core.screen().id).toBe('main_menu');
     expect(live(core)).not.toContain(VIEW_VICTORY);
-  }, RIDE_MS);
+  }, RIDES_LOOP_MS);
 
   it('a lord beaten again awards nothing and owes nothing: the settlement of a level cleared before names no mount', async () => {
     const { saves, core } = await wonPage(WINDOWS[0]!);
@@ -136,5 +135,5 @@ describe('the road after a lord\'s Victory', () => {
     end.also!(draft, Object.values(saves.account().receipts)[0]!);
     expect(draft.pending).toEqual([]);
     expect(draft.unlocks.mounts).toEqual(saves.account().unlocks.mounts);
-  }, RIDE_MS);
+  }, RIDES_LOOP_MS);
 });

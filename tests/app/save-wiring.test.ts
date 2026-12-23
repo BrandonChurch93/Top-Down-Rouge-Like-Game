@@ -5,6 +5,7 @@
 // door of memory: what a second save reads from it is what a page loaded again would read.
 // No number of the game is typed here.
 import '../ui/fit/limit-loop';
+import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
@@ -145,7 +146,7 @@ describe('a ride of the profile', () => {
       const level = core.data.level(firstRideStart().level);
       const limit = level.lengthS * core.data.stepHz * 2;
       for (let n = 0; core.state()!.run.end === null && n < limit; n += 1) if (!core.step()) break;
-    }, 120_000);
+    }, RIDES_LOOP_MS);
     it('is cleared in the account, once, and its gold is in the wallet', () => {
       const state = core.state()!;
       expect(state.run.end?.route).toBe(CLEAR);
