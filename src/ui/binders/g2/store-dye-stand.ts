@@ -2,6 +2,7 @@
 // to request one. Retire this pass when the plinth has its own dressed views.
 import styles from '../../../data/ui/styles.json';
 import type { LayoutElement } from '../../layouts';
+import { drape, features, fitting } from './store-cloth-stand';
 
 // GAME-PLAN-catalogue.md, Armour (KN1-1, CO1, CO9, CO2, CO10) and Dyes
 // (CO3, CO11, CO4, CO12, CO13). Local colour approximations of the Look
@@ -79,8 +80,13 @@ function place(box: number[], tag?: number[], stockCap?: number) {
 
 /** No controls, labels, art addresses, equipment writes or animation clock.
  * The caller supplies the complete angle from the existing plinth input. */
-export function standDye(well: LayoutElement, dye: string, armour = 'armour_default', degrees: number, tag?: number[], stockCap?: number): void {
+export function standDye(
+  well: LayoutElement, dye: string, armour = 'armour_default', degrees: number,
+  tag?: number[], stockCap?: number, cloth?: { id: string; mount: string },
+): void {
   if (!well.box || !Object.hasOwn(original, armour) || (dye !== 'dye_default' && !Object.hasOwn(dyes, dye))) return;
+  const fitted = cloth && fitting(cloth.mount, cloth.id);
+  if (cloth && !fitted) return;
   const { unit, centre, top } = place(well.box, tag, stockCap);
   if (!(unit > 0)) return;
   const [plate, edge, shade] = dye === 'dye_default' ? original[armour] : dyes[dye];
@@ -172,8 +178,9 @@ export function standDye(well: LayoutElement, dye: string, armour = 'armour_defa
     }
   }
 
-  const bay = '#844329', chestnut = '#ae6440', mane = '#301d23';
-  const length = 32 + 31 * profile;
+  const leather = '#301d23';
+  const [bay, chestnut, mane, girth] = fitted?.coat ?? ['#844329', '#ae6440', leather, 0] as const;
+  const length = 32 + 31 * profile + girth;
   mark(0, 94, length + 9, 7, '#00000066');
   for (const end of [-1, 1]) for (const side of [-1, 1]) {
     const forward = end * 20 + side * 3;
@@ -191,11 +198,18 @@ export function standDye(well: LayoutElement, dye: string, armour = 'armour_defa
     mass(across(-40), 76, 12, 22, mane);
   });
   layer(0, () => {
-    mass(0, 62, length, 30, bay);
-    mark(-2, 58, length - 7, 20, chestnut);
-    mass(0, 56, 24 + 16 * profile, 24, fold);
-    mark(0, 54, 21 + 15 * profile, 20, gold);
-    mark(0, 53, 20 + 14 * profile, 18, crimson);
+    mass(0, 62, length, 30 + girth, bay);
+    mark(-2, 58, length - 7, 20 + girth, chestnut);
+    if (cloth && fitted) {
+      drape(mark, cloth.id, fitted.weave, length);
+      if (cloth.mount === 'mount_gryphon') {
+        for (let i = 0; i < 4; i++) mark(across(-16 + 4 * i), 55 - i * 2, 22, 7, i % 2 ? chestnut : bay, true, 1);
+      }
+    } else {
+      mass(0, 56, 24 + 16 * profile, 24, fold);
+      mark(0, 54, 21 + 15 * profile, 20, gold);
+      mark(0, 53, 20 + 14 * profile, 18, crimson);
+    }
   });
   layer(depth(30) + 1, () => {
     const neck = across(26), head = across(34);
@@ -206,6 +220,7 @@ export function standDye(well: LayoutElement, dye: string, armour = 'armour_defa
     mass(across(41), 46, 16, 12, bay);
     mark(across(44), 47, 10, 7, mane);
     bar(across(39), 44, 12, 2, gold);
+    if (cloth && fitted) features(mark, cloth.mount, across, fitted.coat);
     if (front > -0.8) {
       const eye = head + right * 3;
       mark(eye, 37, 4, 4, ink);
@@ -242,7 +257,7 @@ export function standDye(well: LayoutElement, dye: string, armour = 'armour_defa
       const leg = across(4, side * 13);
       mass(leg, 56, 12, 18, shade);
       mark(leg - 1, 54, 10, 11, plate);
-      mass(leg + 2 * right, 65, 12, 7, mane);
+      mass(leg + 2 * right, 65, 12, 7, leather);
       mass(shoulder, 36, 15, 13, edge);
       mark(shoulder, 35, 13, 10, plate);
       if (armour === 'armour_borderland_keep') bar(shoulder, 34, 15, 8, plate);
@@ -280,8 +295,8 @@ export function standDye(well: LayoutElement, dye: string, armour = 'armour_defa
         }
         break;
       case 'armour_gravewarden':
-        mark(across(-19), 26, 3, 36, mane, false, 1);
-        bar(across(-19), 9, 12, 3, mane);
+        mark(across(-19), 26, 3, 36, leather, false, 1);
+        bar(across(-19), 9, 12, 3, leather);
         mark(across(-19) - 5, 16, 7, 10, gold, false, 1.5);
         mass(helm, 20, 28, 30, ink);
         break;

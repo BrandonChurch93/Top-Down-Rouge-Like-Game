@@ -27,6 +27,9 @@ export const screens = ['store'] as const;
 export interface StoreView {
   /** The armour actually worn, not a pick on the Armour tab. Absent on a new save. */
   wornArmour?: string;
+  /** Only the equipped mount and dye dress a Horse Cloth preview. */
+  wornMount?: string;
+  wornDye?: string;
   /** The degrees the figure on the plinth stands turned to the right of its front (./g2/turn); absent: at its front. */
   turn?: number;
   /** The wallet's gold; null while no wallet is kept (the layouts' mark of no value). */
@@ -501,26 +504,31 @@ export const STOCK = 'stock';
 const inner: Binder = pointed(headed(walleted(laid)));
 export const bind: Binder = (elements, ctx) => {
   const view = viewIn<StoreView>(ctx);
-  const dyes = (view?.tab ?? tabOn(elements)) === 'dyes';
-  // Keep the dye card's own place, not the armour sibling's placeholder dimensions.
-  const front = dyes ? elements.find(el => el.name.startsWith(TURNED.art)) : undefined;
+  const tab = view?.tab ?? tabOn(elements);
+  const mounted = tab === 'dyes' || tab === 'horse_cloth';
+  // Keep this card's own place, not the armour sibling's placeholder dimensions.
+  const front = mounted ? elements.find(el => el.name.startsWith(TURNED.art)) : undefined;
   // On the 100% sideways phone the storage banner shortens the picture wells.
   // Paint to the common room in both states so the mounted figure stays still.
-  const list = dyes && ctx.file.shape === 'sideways_phone' && ctx.file.text_scale === 1
+  const list = mounted && ctx.file.shape === 'sideways_phone' && ctx.file.text_scale === 1
     ? elements.find(el => el.name === STOCK)?.box : undefined;
   const form = list && columnForm(ctx.file, 'storage', list[2]);
   const room = list && form?.banner.box ? list[3] - form.gap - form.banner.box[3] : undefined;
   columnBannered(inner, STOCK)(elements, ctx);
-  if (!dyes) return;
+  if (!mounted) return;
 
   // One display-only pass AFTER dressing, tags and any banner fit. The picture remains
   // a child of the row; its clipped contents sit below the picked rim and any tag.
-  const shown = view ?? newSaveView('dyes');
+  const shown = view ?? newSaveView(tab);
+  const dressWell = (well: LayoutElement, id: string, turn: number, tag?: number[], cap?: number) => {
+    const cloth = tab === 'horse_cloth' ? { id, mount: shown.wornMount ?? 'mount_destrier' } : undefined;
+    standDye(well, cloth ? shown.wornDye ?? 'dye_default' : id, shown.wornArmour, turn, tag, cap, cloth);
+  };
   for (const tile of tilesOf(elements)) {
     const id = idOn(tile), picture = kids(tile).find(k => k.picture !== undefined);
     if (!picture || !id) continue;
     const cap = room !== undefined && tile.box && picture.box ? room - (tile.box[3] - picture.box[3]) : undefined;
-    standDye(picture, id, shown.wornArmour, 0, kids(tile).find(k => tail(k, TAG))?.box, cap);
+    dressWell(picture, id, 0, kids(tile).find(k => tail(k, TAG))?.box, cap);
   }
   const picked = pickedOf(shown);
   if (!picked) return;
@@ -528,7 +536,7 @@ export const bind: Binder = (elements, ctx) => {
   if (turned >= 0 && front?.box) elements[turned] = { name: TURNED.name, box: front.box };
   const well = elements.find(el => el.name.startsWith(TURNED.art) || el.name === TURNED.name);
   // Some locked cards deliberately have no such place.
-  if (well) standDye(well, picked.id, shown.wornArmour, turnOf(shown));
+  if (well) dressWell(well, picked.id, turnOf(shown));
 };
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
@@ -546,8 +554,12 @@ export const kindOf = (tab: string): string | undefined => (STORE.groups ?? []).
 export function viewOf(account: Kept, was?: StoreView): StoreView {
   const armour = kindOf('armour');
   const wornArmour = armour === undefined ? undefined : account.look[armour];
+  const dyes = kindOf('dyes');
+  const wornDye = dyes === undefined ? undefined : account.look[dyes];
   return {
     ...(wornArmour === undefined ? {} : { wornArmour }),
+    ...(wornDye === undefined ? {} : { wornDye }),
+    ...(account.loadout ? { wornMount: account.loadout.mount } : {}),
     gold: account.gold,
     tab: was?.tab ?? FOUND_TAB ?? TABS[0] ?? '',
     picked: was?.picked ?? null,
