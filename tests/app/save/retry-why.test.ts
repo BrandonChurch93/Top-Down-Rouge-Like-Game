@@ -112,6 +112,101 @@ describe('O1130: Retry save says why it did not save (exact-rules H7, l.131)', (
     expect([atRejection, atWrite, atReadback]).toEqual(['cannotSave', 'cannotSave', 'cannotSave']);
   });
 
+  // H7: writing a pause is not the same as keeping a later hiding. Exercise both
+  // routes back from cannotSave: a probe, or a real write without a working probe.
+  async function keepPause(attempt: 'retry' | 'failed probe' | 'checkpoint', hide: boolean) {
+    const store = lastingStore();
+    const inner = store.door();
+    const writing = barrier();
+    const writes: string[] = [];
+    let probes = 0;
+    let alternate: string | undefined;
+    const door: SaveDoor = {
+      ...inner,
+      async write(key, text) {
+        if (key === 'probe') {
+          probes++;
+          if (attempt === 'failed probe' && probes === 2) throw new Error('Probe refused');
+        } else if (alternate !== undefined) {
+          writes.push(key);
+          if (key === alternate && writes.length === 1) throw new Error('No room for the pause');
+          if (key === alternate && writes.length === 2) await writing.wait();
+        }
+        await inner.write(key, text);
+      },
+    };
+    const saves = createSaves({ door, rules });
+    expect((await saves.open()).status).toBe('saved');
+    const ride = newRide();
+    const begun = await saves.beginRun(ride.saved());
+    expect(begun.saved).toBe(true);
+    const slots = keysOf('run');
+    const first = slots.find(key => store.kept.has(key));
+    alternate = slots.find(key => !store.kept.has(key));
+    expect(first).toBeDefined();
+    expect(alternate).toBeDefined();
+    const before = whole(store.kept);
+    rideOn(ride, 0, 3);
+    ride.step([{ type: 'pause' }]); // saved() returns the last actual checkpoint, not the live state.
+    const pause = ride.saved();
+    const pauseText = JSON.stringify(pause);
+    expect((await saves.checkpoint(pause, 'pause')).saved).toBe(false);
+    expect(saves.status()).toBe('cannotSave');
+    expect(writes).toEqual([alternate]);
+
+    const saving = attempt === 'checkpoint' ? saves.checkpoint(pause, 'pause') : saves.retry();
+    await writing.untilEntered(saving);
+    const atWrite = saves.status();
+    const tries = probes;
+    // Addendum 015 rule 1: the hidden page pauses but writes nothing while blocked.
+    // Release before awaiting either answer, even if leave unexpectedly queues.
+    if (hide) {
+      ride.step([{ type: 'resume' }]);
+      rideOn(ride, 5, 2);
+      ride.step([{ type: 'background' }]);
+    }
+    const hidden = ride.saved();
+    const hiddenText = JSON.stringify(hidden);
+    const leaving = hide ? saves.leave(hidden, 'background') : null;
+    const atHiding = whole(store.kept);
+    writing.release();
+    const [answer, left] = await Promise.all([saving, leaving]);
+    const status = saves.status();
+    expect(tries).toBe(attempt === 'checkpoint' ? 1 : 2);
+    expect(atWrite).toBe('cannotSave');
+    expect(atHiding).toEqual(before);
+    expect(writes).toEqual([alternate, alternate]);
+
+    async function readBack(why: string, expected: string) {
+      const kept = whole(store.kept);
+      const opened = await createSaves({ door: store.door(), rules }).open();
+      expect(opened.run).toMatchObject({ kind: 'ready', runId: begun.runId, why });
+      if (opened.run.kind !== 'ready') throw new Error('The checkpoint was not readable');
+      expect(JSON.stringify(opened.run.state)).toBe(expected);
+      expect(whole(store.kept)).toEqual(kept);
+    }
+    await readBack('pause', pauseText);
+    if (!hide) {
+      expect(answer).toEqual({ saved: true });
+      expect(status).toBe('saved');
+      return;
+    }
+    expect(hidden.clock.tick).toBeGreaterThan(pause.clock.tick);
+    expect(hiddenText).not.toBe(pauseText);
+    expect(left).toEqual({ saved: false });
+    expect(await saves.retry()).toEqual({ saved: true });
+    expect(writes).toEqual([alternate, alternate, first]);
+    expect(saves.status()).toBe('saved');
+    await readBack('background', hiddenText);
+    const refused = attempt === 'checkpoint' ? { saved: false } : { saved: false, why: 'shut' };
+    expect({ answer, status }).toEqual({ answer: refused, status: 'cannotSave' });
+  }
+
+  it('Retry with a successful probe still owes a hiding received during the pause write', () => keepPause('retry', true));
+  it('Retry with a failed probe still owes a hiding received during the pause write', () => keepPause('failed probe', true));
+  it('an ordinary checkpoint while blocked still owes a hiding received during its write', () => keepPause('checkpoint', true));
+  it('a failed probe does not prevent recovery when the pause write keeps everything', () => keepPause('failed probe', false));
+
   it('a loaded profile with nothing pending recovers on a successful probe, not a failed one', async () => {
     const store = lastingStore();
     const first = createSaves({ door: store.door(), rules });
