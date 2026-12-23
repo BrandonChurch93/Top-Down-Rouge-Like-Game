@@ -83,7 +83,8 @@ describe('the knight\'s fall at his death, eased', () => {
           expect(white.filter((l) => l.by === 'shapeOf').length).toBe(5);
           expect(white.some((l) => l.frame === `${KNIGHT}/knight`)).toBe(true);
           expect(horseOf(white).frame).toBe(`${MOUNT}/horse-${rode.state}`);
-          expect(horseOf(white).x).toBeCloseTo(3 + rode.dx, 12);
+          expect(horseOf(white).x).toBeCloseTo(3, 12);
+          expect(horseOf(white)).toEqual(horseOf(alive));
         }
       }
     }

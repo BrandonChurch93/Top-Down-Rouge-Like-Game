@@ -110,15 +110,15 @@ describe('the muzzle\'s point of the mount', () => {
     expect(after.y).toBe(before.y);
   });
 
-  it('is thrown with his picture by a hit, and is back in its place when the throw is over', () => {
+  it('stays on the horse through the full flinch and after it', () => {
     const hit = { hitAt: 40, angle: 2 };
     const thrown = muzzleAt(item(hit), 40)!, calm = muzzleAt(item(), 40)!;
     const pose = poseAt(item(hit), 40);
     expect(Math.hypot(pose.dx, pose.dy)).toBeGreaterThan(0);
-    expect(thrown.x - calm.x).toBeCloseTo(pose.dx);
-    expect(thrown.y - calm.y).toBeCloseTo(pose.dy);
+    expect(thrown).toEqual(calm);
     const laid = horse(item(hit), 40);
     expect(thrown.x).toBeCloseTo(laid.x + point(laid.key)[0]!);
+    expect(thrown.y).toBeCloseTo(laid.y + point(laid.key)[1]!);
     const later = 40 + plan.recoilTicks;
     expect(muzzleAt(item(hit), later)).toEqual(muzzleAt(item(), later));
   });
