@@ -16,7 +16,7 @@
 //     (Enemy.stunUntil) in which he is drawn higher, by the hold's own length. At the window itself, by name,
 //     and at the data's `field_zoom_start`: the same in L at both, within a device pixel (the rule reads
 //     the picture's pixel only through the painter).
-//  2. On two stored rides of land 1 with the real painters and packs, EACH TO ITS END: a bar leaves its rest
+//  2. On three stored rides of land 1 with the real painters and packs, EACH TO ITS END: a bar leaves its rest
 //     for no spell shorter than the ruling's count; within a spell it never moves more in one step than the
 //     ease allows; and where his pose reaches its rest for the count or more within one state of his card,
 //     not held, the bar stands clear of him as drawn in the middle of it. The rides are made again at the
@@ -24,13 +24,11 @@
 //     A POSE IS READ WITH THE HIT OFF HIS ITEM (found Dec 6, 2026, 6:30 AM MT, on the four stored rides: the
 //     Captain's raised tell stands a hair over the bar's edge, a hit's recoil draws him under it for some
 //     steps, and the rule, asking his painter WITH the hit, saw the pose it had foreseen end unforeseen: the
-//     bar fell 10 to 16 px in ONE step in 22 of 35 raised tells, the twitch the ruling forbids). The first
-//     ride takes no pick (one weapon); the second takes every pick, its weapons strike him through his
-//     tells, and the test says so of itself (it bites only where a hit landed on an elite inside a pose of
-//     the count or more). RED before the cure on both rides (the first at tick 8587, the second at 6181):
-//     this clause used to stop at the first short and long pose of the first ride and never met a hit.
+//     bar fell 10 to 16 px in ONE step in 22 of 35 raised tells, the twitch the ruling forbids).
+//     Both rides of LA1.1 must hold short and long poses. The all-upgrades ride of LA1.5 must hold those
+//     AND a hit inside a long pose: a recoil must not cut the ease short (kit/addenda/039, rule 4).
 //     EVERY BODY WHOSE BAR LIFTS is held by it, not the Captain alone (the lead's word of 6:30 AM MT): every
-//     body of a form with health that the list lays a small bar over, on both rides, whatever its form.
+//     body of a form with health that the list lays a small bar over, on all three rides, whatever its form.
 // No count and no length is typed: the two counts are the scene's own names of the ruling (kinds.ts), every
 // length is read from what the painters lay.
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -58,8 +56,10 @@ const RIDE_MS = 240_000;
 const TEST_MS = 60_000;
 /** The stored ride: land 1's first level, no pick of the rider's. Its elites: the Ironclad Captain, then an elite of the land's roster. */
 const RIDE = 'replays/la1-1-none-seed-0.json';
-/** The stored ride of the same level with every pick taken: its weapons strike the Captain through his raised tells. */
-const RIDE_STRUCK = 'replays/la1-1-all-seed-0.json';
+/** The all-upgrades ride of the first level, retained for every bar check even without a hit in a long pose. */
+const RIDE_ALL = 'replays/la1-1-all-seed-0.json';
+/** The all-upgrades ride of land 1's fifth level: require a hit in a long pose here (O3885). */
+const RIDE_STRUCK = 'replays/la1-5-all-seed-0.json';
 /** The window a ride of each cap row is drawn into (config/showcase.json). */
 const WINDOW_OF: Record<string, string> = { computer: 'wide', ipad: 'ipad', phone: 'phoneUpright' };
 /** Two lengths are one where they part by less than this share of a L: the sums' own rounding, no length of the game. */
@@ -235,8 +235,7 @@ describe('the small health bar\'s lift over a raised pose', () => {
     });
   }, TEST_MS);
 
-  // THE CASE OF A STORED RIDE. Its body stands UNTURNED in a named function, so that the case of one ride can be
-  // flagged below: no expect of it is weakened and none is taken out.
+  // Every ride runs the same checks to its end. Only the requirement for a hit in a long pose varies.
   const barOnStoredRide = (ride: string, struck: boolean): void => {
     // Not about the view: the stored ride is made again at the view it was recorded at, read from the ride itself (stored-ride.ts).
     const { file, sim, inputsAt } = storedRide(ride);
@@ -310,7 +309,7 @@ describe('the small health bar\'s lift over a raised pose', () => {
     count();
     expect(short, 'the ride holds a whole pose shorter than the count that reaches the bar\'s rest').toBeGreaterThan(0);
     expect(long, 'the ride holds a whole pose of the count or more that reaches the bar\'s rest').toBeGreaterThan(0);
-    // The second ride bites: a hit landed on an elite inside a pose of the count or more.
+    // On the ride picked for recoil, require a hit inside a whole long pose, not just somewhere on the ride.
     if (struck) expect(hits, 'the ride holds a hit that landed inside a pose of the count or more').toBeGreaterThan(0);
     const said: string[] = [];
     for (const elite of elites.values()) {
@@ -362,25 +361,11 @@ describe('the small health bar\'s lift over a raised pose', () => {
     }
     if (said.length > 0) console.log(said.join('\n'));
   };
-  it.each([[RIDE, false]] as const)('on the stored ride %s of land 1, to its end: an elite\'s bar leaves its rest for no spell shorter than the ruling\'s count, never moves more in a step than the ease allows, and stands clear of a pose that reaches it for the count or more (a hit lands inside such a pose: %s)', (ride, struck) => barOnStoredRide(ride, struck), RIDE_MS);
-  // THE FLAG (the lead's lb287 of Dec 14, 2026, 4:42 AM MT: FLAGGED, NOT BENT, as the third red of the renewal;
-  // row O3885 of the mappers' list). On the road of the tenth the capture's builder stored replays/ anew once
-  // (648f2ac6), and a ride stored anew under the name it had is another ride: the ride of RIDE_STRUCK made on the
-  // rules and the data of the cut holds no hit on an elite inside a pose of the count or more, so the one expect
-  // "the ride holds a hit that landed inside a pose of the count or more" finds 0. THE GAME DOES NOT LACK THE
-  // THING, by one src and two rides: this same case is green on the ride of the old bytes (sha256 9fb5f06d) at
-  // the tip of the cut 1abebc64, whose src is the src of this head (the control of lb287 (1), on the landing
-  // builder's seat, Dec 14, 2026, 4:43:54 to 4:45:01 AM MT, exit 0, 4 passed and 1 skipped: STATED to this file
-  // by the sandbox prober). The case of the ride RIDE asks no hit by its own word and shows nothing of it.
-  // THE LOSS, named (the lead's lb288 (2) of Dec 14, 2026, 4:47 AM MT): until the cure NO stored ride holds that
-  // ask; what else holds the bar at such a hit is not read and is claimed by no one. And an expected fail is
-  // content with any red and ends at its first: on this ride a red of an expect BEFORE that one (the painters'
-  // look found, the two counts of poses the ride must hold) would pass unseen, and the asks of the bar itself
-  // BEHIND it are not reached; all of them stand on the ride RIDE alone while the flag stands. THE CURE is not
-  // on the road of the tenth: the pick of the ride for that ask made anew on the landed main, by the rule of
-  // its picks, so that the ride holds such a hit, and this flag lifted in that same head. The flag turns red
-  // by itself the day this body passes again.
-  it.fails('EXPECTED FAIL (lb287 of the lead, Dec 14, 2026, 4:42 AM MT, row O3885: at the renewal of the rides on the road of the tenth this ride was stored anew under the name it had, and the ride stored anew holds no hit on an elite inside a pose of the count or more; the pick of the ride for that ask is made anew on the landed main): on the stored ride replays/la1-1-all-seed-0.json of land 1, to its end: an elite\'s bar leaves its rest for no spell shorter than the ruling\'s count, never moves more in a step than the ease allows, and stands clear of a pose that reaches it for the count or more (a hit lands inside such a pose: true)', () => barOnStoredRide(RIDE_STRUCK, true), RIDE_MS);
+  it.each([
+    [RIDE, false],
+    [RIDE_ALL, false],
+    [RIDE_STRUCK, true],
+  ] as const)('on the stored ride %s of land 1, to its end: an elite\'s bar leaves its rest for no spell shorter than the ruling\'s count, never moves more in a step than the ease allows, and stands clear of a pose that reaches it for the count or more (a hit inside such a pose is required: %s)', (ride, struck) => barOnStoredRide(ride, struck), RIDE_MS);
 
   // A MEASURE, with BAR_SAY alone (the lead's order of Dec 6, 2026, 4:58 AM MT: "one strip of the Captain's
   // bar step by step through one long pose and one short pose at true size, and the held body met on a real
