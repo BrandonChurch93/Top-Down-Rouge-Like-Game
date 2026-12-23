@@ -32,6 +32,7 @@ import { BANNER_FORM, BANNER_PART, LEAVE_PROMPT, bannerIn, underBanner } from '.
 import { OFFERS, SAYS } from '../../src/ui/binders/save_notices';
 import type { LayoutElement } from '../../src/ui/layouts';
 import { FAMILIES, textScales } from '../../src/ui/window-rule';
+import { words } from '../../src/ui/words';
 import { READS_FILES_MS } from '../ui/fit/patience';
 import { RIDES_REAL_LOOP_MS, WINDOWS } from './hand-head';
 import { composed, layoutFile, stepTo } from './helpers';
@@ -41,6 +42,7 @@ const NONE = [].length;
 const ONE = [NONE].length;
 const [RETRY, EXPORT] = OFFERS.storage as [string, string];
 const MAIN = 'main_menu';
+const assurance = (): string => words('run.pause.leave_save_desc');
 /** The part of a panel's frame (src/ui/layouts/leave_prompt: the prompt's panel is the last of them). */
 const PANEL = 'panel.frame';
 const [X, Y, W, H] = [...'xywh'].map((_, i) => i) as [number, number, number, number];
@@ -92,6 +94,9 @@ describe('the banner over the Leave prompt takes neither the prompt\'s focus nor
       const plain = await leaveOn(window, false);
       expect(plain.saves.status()).toBe('saved');
       expect(said(plain.core, BANNER()), 'no banner on a store that writes').toBe(NONE);
+      expect(said(plain.core, assurance()), 'the plain prompt explains resumption').toBe(ONE);
+      const tick = core.state()!.clock.tick;
+      const before = said(core, assurance());
       expect(said(core, BANNER()), 'the banner stands before the press').toBe(ONE);
       const under = composed(plain.core).controls;
       const over = composed(core).controls;
@@ -113,6 +118,7 @@ describe('the banner over the Leave prompt takes neither the prompt\'s focus nor
       // and the Pause's pieces and the prompt's buttons take that file's places: they hop once, as the Pause
       // itself does when its banner comes or goes (row O3019).
       const prompts = over.filter((c) => !offers.includes(c));
+      expect(prompts.some((c) => c.id === SAVE_AND_LEAVE && c.enabled && !c.unseen)).toBe(true);
       expect(prompts.map((c) => [c.id, c.enabled])).toEqual(under.map((c) => [c.id, c.enabled]));
       for (const offer of offers) for (const c of prompts.filter((p) => p.enabled)) expect(meet(offer.hit, c.hit), `${offer.id} meets ${c.id}`).toBe(false);
       // The focus is the prompt's.
@@ -126,6 +132,8 @@ describe('the banner over the Leave prompt takes neither the prompt\'s focus nor
       for (const _ of WINDOWS) { core.step(); await settled(saves); }
       expect(core.screen().id).toBe(LEAVE_SCREEN);
       expect(said(core, BANNER()), 'the banner stands after the press').toBe(ONE);
+      expect(core.state()!.clock.tick).toBe(tick);
+      expect([before, said(core, assurance())], 'no promise of resumption before or after a refused Save and leave').toEqual([NONE, NONE]);
       // Back is the prompt's CANCEL, the banner standing: Pause, and then live play with no banner over it.
       takeIntent(core, new Focus(), composed(core).controls, { kind: 'back' });
       stepTo(core, PAUSED);
@@ -145,6 +153,7 @@ describe('the banner over the Leave prompt takes neither the prompt\'s focus nor
       expect(saves.status()).toBe('cannotSave');
       expect(core.screen().id).toBe(LEAVE_SCREEN);
       expect(said(core, BANNER())).toBe(ONE);
+      const refused = said(core, assurance());
       box.shut = false;
       expect(core.act(RETRY)).toBe('screen');
       expect(retries.asked).toHaveLength(ONE + ONE);
@@ -153,6 +162,7 @@ describe('the banner over the Leave prompt takes neither the prompt\'s focus nor
       expect(core.screen().id).toBe(LEAVE_SCREEN);
       expect(core.state()!.clock.tick, 'the ride is frozen').toBe(tick);
       expect(said(core, BANNER()), 'the banner goes when a save succeeds').toBe(NONE);
+      expect([refused, said(core, assurance())], 'only a successful Retry restores the promise of resumption').toEqual([NONE, ONE]);
       expect(composed(core).controls.filter((c) => (OFFERS.storage as readonly string[]).includes(c.id))).toHaveLength(NONE);
       expect(core.act(RETRY), 'no offer where no banner stands').toBe('none');
       // Save and leave now does what G6 says: Main, the ride kept and nothing ended.

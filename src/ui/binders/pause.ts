@@ -12,6 +12,7 @@ import type { Composed } from '../own-words';
 import { layPointedRules } from '../pointed-rule';
 import { sizeAt } from '../text-size';
 import { nameOf, words } from '../words';
+import { troubleOf } from './g2/banner-room';
 import { layClear } from './g2/prompt-clear';
 import { layPromptLines } from './g2/prompt-lines';
 import { layCells, layLines, topIn } from './g2/row-lines';
@@ -324,4 +325,8 @@ export const bind: Binder = (elements, ctx) => {
   // A prompt over the Pause stands clear of the head of the Pause dimmed under it (./g2/prompt-clear.ts; row O1750 (a)).
   layClear(elements, ctx.file);
   layPointedRules(elements);
+  // G6, LR365: keep the button and its room, but do not promise resumption while storage refuses.
+  if (ctx.screen === 'leave_prompt' && troubleOf(ctx.sibling) === 'storage') {
+    for (const line of byKey(elements, 'run.pause.leave_save_desc')) line.hidden = true;
+  }
 };
