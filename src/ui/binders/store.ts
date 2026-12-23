@@ -296,6 +296,46 @@ const say = (el: LayoutElement, key: string, vars?: Record<string, string | numb
 const hide = (el: LayoutElement | null, hidden: boolean): void => { if (el !== null) { if (hidden) el.hidden = true; else delete el.hidden; } };
 const priceText = (item: Item | undefined): string => (item === undefined || item.price === null ? NO_VALUE : count(item.price));
 
+// Only the found-weapons files have examples of NEW. Keep those where they
+// were composed. Elsewhere use the same kit part in the room the file has.
+function badge(name: string, box: number[], size: number, scales: boolean): LayoutElement {
+  return { name, box, part: 'tag.new', text_key: 'menu.main.new', style: 'ink_tag', size, scales };
+}
+
+function markTab(elements: LayoutElement[], tab: LayoutElement, on: boolean): void {
+  const name = `${tab.name} NEW`;
+  const laid = named(elements, name);
+  if (laid !== null) { hide(laid, !on); return; }
+  const strip = named(elements, 'tabs');
+  if (!on || !strip || !tab.box) return;
+  // Local to the strip, even on the phone's second row. Like the tab's
+  // capitals, independent of Text size. Seven units above the edge fit
+  // the eight-unit gutter; seven below leave both lines of a 52-high tab.
+  const [x, y, width, height] = tab.box;
+  const size = height! >= 75 ? 18 : height! >= 64 ? 14 : 12;
+  const wide = 4 * size;
+  const tag = badge(name, [x! + (width! - wide) / 2, y! - 7, wide, size + 2], size, false);
+  strip.children = [...kids(strip), tag];
+}
+
+// An owned look has a status line below its name. Give NEW the right
+// end of that line, not the picture or the name. The whole line travels
+// together when column-banner takes height from the picture well.
+function markOwned(tile: LayoutElement, name: string, on: boolean): void {
+  const line = kids(tile).find(k => k.text_key === OWNED);
+  if (!line?.box || !line.size) return;
+  if (line.children?.some(k => k.name === name)) {
+    line.children = kids(line).filter(k => k.name !== name);
+    delete line.pad;
+  }
+  if (!on) return;
+  const height = line.box[3]!;
+  const wide = 3 * height;
+  line.pad = [0, wide + 4];
+  const tag = badge(name, [line.box[2]! - wide, 0, wide, height], line.size - 2, true);
+  line.children = [...kids(line), tag];
+}
+
 /** Show a view on a file's elements, in place. */
 export function show(elements: LayoutElement[], view: StoreView, sibling: (moment: string) => LayoutFile | null = () => null): void {
   const gold = view.gold === null ? NO_VALUE : count(view.gold);
@@ -313,7 +353,7 @@ export function show(elements: LayoutElement[], view: StoreView, sibling: (momen
   // thing seen on it keeps its tag (`wearsTag`, PICK (2)).
   for (const t of tabs) {
     const tab = t.text_key?.slice(tabControl('').length);
-    hide(named(elements, `${t.name} NEW`), !ITEMS.some((i) => i.tab === tab && (isNew(i, view) || (view.tagged ?? []).includes(i.id))));
+    markTab(elements, t, ITEMS.some((i) => i.tab === tab && (isNew(i, view) || (view.tagged ?? []).includes(i.id))));
   }
 
   // The stock: the found weapons revealed, then every tile in the state of its thing. The looks are the
@@ -346,7 +386,9 @@ export function show(elements: LayoutElement[], view: StoreView, sibling: (momen
     if (isOn && glow !== undefined) (tile as Loose).effect = glow; else delete (tile as Loose).effect;
     const style = isOn ? pickedStyle : plainStyle;
     if (cell !== undefined && style !== undefined) cell.style = style;
-    if (tag !== undefined && wearsTag(view, item.id)) tile.children = [...kids(tile), { ...structuredClone(tag), name: `${shown} ${TAG}` }];
+    const mark = wearsTag(view, item.id), label = `${shown} ${TAG}`;
+    if (tag !== undefined && mark) tile.children = [...kids(tile), { ...structuredClone(tag), name: label }];
+    else markOwned(tile, label, mark);
     tile.control = tileControl(item.id);
   }
 
