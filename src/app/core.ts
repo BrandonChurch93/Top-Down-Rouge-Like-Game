@@ -4220,6 +4220,10 @@ export function createCore(options: CoreOptions): Core {
     promptCaps,
     setControllerLost(lost) {
       if (sim === null || sim.state.run.end !== null || playback || halted) return;
+      // I5: return to Pause, even if Resume was pressed but had not reached the rules.
+      if (lost && !ui.controllerLost && sim.state.run.pause?.stage === 'menu') {
+        held = held.filter((body) => body.type !== 'resume');
+      }
       ui.controllerLost = lost;
     },
     step,
