@@ -1,5 +1,6 @@
 // The buttons of the results: Next, Retry and Upgrades open what the plan names, and Back returns as its table says.
 import '../ui/fit/limit-loop';
+import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
 import { firstRideStart } from '../../src/sim/index';
@@ -52,7 +53,7 @@ describe('the Victory of an ordinary level', () => {
     const level = core.data.level(firstRideStart().level);
     const limit = level.lengthS * core.data.stepHz * 2;
     for (let n = 0; core.state()!.run.end === null && n < limit; n += 1) if (!core.step()) break;
-  }, 120_000);
+  }, RIDES_LOOP_MS);
   it('shows NEXT LEVEL, UPGRADES, RETRY and MAIN MENU live (game-plan/SCREENS-run.md l.823)', () => {
     expect(core.state()!.run.end?.route).toBe('clear');
     expect(core.screen().id).toBe('victory');
@@ -91,7 +92,7 @@ describe('Retry', () => {
     expect((core.view() as LoadoutView).level).toBe(levelName(land, same));
     expect(core.act(RIDE_OUT)).toBe('screen');
     expect(String(core.state()!.meta.start.level)).toBe(levelName(land, same));
-  }, 120_000);
+  }, RIDES_LOOP_MS);
   it('on the Defeat opens the Loadout on the same level (game-plan/GAME-PLAN-exact-rules.md l.110: "Defeat; Retry opens same level Loadout"; GAME-PLAN-systems.md l.566)', () => {
     for (const window of WINDOWS) {
       const core = defeated(window);

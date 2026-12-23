@@ -1,6 +1,7 @@
 // The screens' state machine, driven by the events of the rules on the real registry: a hand opens, a tool
 // is used, a pick closes it; a chest; Pause and its prompts; the results from the run's end.
 import '../ui/fit/limit-loop';
+import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
 import type { Modules, SimEvent, State } from '../../src/sim/index';
@@ -375,7 +376,7 @@ describe('the results', () => {
     for (const name of names) expect(name.startsWith('[')).toBe(false);
     const again = ridden();
     expect(again.stateHash()).toBe(core.stateHash());
-  }, 240_000);
+  }, RIDES_LOOP_MS);
   function boundLines(core: Core, family = 'computer') {
     const screen = core.screen();
     const file = layoutFile(screen.id, screen.moment!, family);
@@ -433,7 +434,7 @@ describe('the results', () => {
     expect(core.act(CONTINUE)).toBe('screen');
     expect(core.state()).toBeNull();
     expect(core.screen().id).toBe('world_map');
-  }, 120_000);
+  }, RIDES_LOOP_MS);
   it('Victory with a chest left unopened: its gold has its own line, Collected is the rest, and the lines add to the total', () => {
     // The chests' module as it stands, with one one-item chest's stored gold left to pay at the Clear (exact-rules D9).
     const left = (): Modules => {
@@ -469,13 +470,13 @@ describe('the results', () => {
       expect(amountOf('run.result.ground_chests'), family).toBe(count(shownChests));
       expect(text('total gold amount'), family).toBe(words('run.chest.gold', { amount: count(r.total) }));
     }
-  }, 120_000);
+  }, RIDES_LOOP_MS);
   it('the same whole run twice ends on the same hash', () => {
     const a = cleared();
     const b = cleared();
     expect(a.stateHash()).toBe(b.stateHash());
     expect(a.stateHash()).toBe(hashState(a.state()!));
-  }, 120_000);
+  }, RIDES_LOOP_MS);
   it('Defeat by a death: kept and lost apart, no bonus; Retry opens the Loadout, Main Menu leaves', () => {
     const core = makeCore();
     core.act('menu.title.ride');
