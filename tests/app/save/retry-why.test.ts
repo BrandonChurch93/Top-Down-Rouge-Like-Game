@@ -10,9 +10,9 @@
 //          (H9, l.135). A Retry save has nothing to do here; the page's other notice speaks.
 // An answer that saved carries no reason.
 import { describe, expect, it, vi } from 'vitest';
-import { createSaves } from '../../../src/app/save/index';
-import type { WriterClaim } from '../../../src/app/save/index';
-import { faultyDoor, lastingStore } from './kit';
+import { createSaves, keysOf } from '../../../src/app/save/index';
+import type { SaveDoor, WriterClaim } from '../../../src/app/save/index';
+import { faultyDoor, lastingStore, newRide, rideOn } from './kit';
 import { LONG, browser, openPage, rules, turn, within } from './web';
 
 // THE TIME LIMIT of every test of this file is LONG, a number of its own (the lead's rule 1 of Dec 4, 2026,
@@ -21,7 +21,116 @@ vi.setConfig({ testTimeout: LONG });
 
 const whole = (kept: Map<string, string>): string[] => [...kept.entries()].map(([k, v]) => `${k}=${v}`).sort();
 
+// Wait for the doorway itself, not a guess at how many turns a save takes.
+function barrier() {
+  let enter!: () => void;
+  let release!: () => void;
+  const entered = new Promise<void>((resolve) => { enter = resolve; });
+  const released = new Promise<void>((resolve) => { release = resolve; });
+  return {
+    wait() { enter(); return released; },
+    untilEntered(retry: Promise<unknown>) {
+      return Promise.race([entered, retry.then(() => { throw new Error('Retry ended before reaching the doorway'); })]);
+    },
+    release,
+  };
+}
+
 describe('O1130: Retry save says why it did not save (exact-rules H7, l.131)', () => {
+  it('a successful probe is not a kept checkpoint: Retry stays cannotSave through write and readback', async () => {
+    const store = lastingStore();
+    const inner = store.door();
+    const rejected = barrier();
+    const writing = barrier();
+    const checking = barrier();
+    let alternate: string | undefined;
+    let attempts = 0;
+    let probes = 0;
+    const door: SaveDoor = {
+      ...inner,
+      async write(key, text) {
+        if (key === alternate) {
+          attempts++;
+          if (attempts === 2) await rejected.wait();
+          if (attempts <= 2) throw new Error('No room for the checkpoint');
+          await writing.wait();
+        }
+        await inner.write(key, text);
+      },
+      async read(key) {
+        if (key === alternate && attempts === 3) await checking.wait();
+        return inner.read(key);
+      },
+      async remove(key) {
+        await inner.remove(key);
+        if (key === 'probe') probes++;
+      },
+    };
+    const saves = createSaves({ door, rules });
+    expect((await saves.open()).status).toBe('saved');
+    const ride = newRide();
+    const begun = await saves.beginRun(ride.saved());
+    expect(begun.saved).toBe(true);
+    const start = saves.run();
+    expect(start).toMatchObject({ kind: 'ready', runId: begun.runId, why: 'rideStart' });
+    const kept = whole(store.kept);
+    alternate = keysOf('run').find((key) => !store.kept.has(key));
+    expect(alternate).toBeDefined();
+    rideOn(ride, 0, 3);
+    const next = ride.saved();
+    expect((await saves.checkpoint(next, 'pause')).saved).toBe(false);
+    expect(saves.status()).toBe('cannotSave');
+    expect(attempts).toBe(1);
+
+    const failed = saves.retry();
+    await rejected.untilEntered(failed);
+    const atRejection = saves.status();
+    rejected.release();
+    expect(await failed).toEqual({ saved: false, why: 'shut' });
+    expect(saves.status()).toBe('cannotSave');
+    expect(whole(store.kept)).toEqual(kept);
+    expect(saves.run()).toEqual(start);
+
+    const retried = saves.retry();
+    await writing.untilEntered(retried);
+    const atWrite = saves.status();
+    writing.release();
+    await checking.untilEntered(retried);
+    const atReadback = saves.status();
+    const beforeVerification = saves.run();
+    checking.release();
+    expect(await retried).toEqual({ saved: true });
+    expect(probes).toBe(3); // launch and both retries
+    expect(attempts).toBe(3);
+    expect(beforeVerification).toEqual(start);
+    expect(saves.status()).toBe('saved');
+    const reopened = await createSaves({ door: store.door(), rules }).open();
+    expect(reopened.run).toMatchObject({ kind: 'ready', runId: begun.runId, why: 'pause' });
+    if (reopened.run.kind !== 'ready') throw new Error('The checkpoint was not readable');
+    expect(JSON.stringify(reopened.run.state)).toBe(JSON.stringify(next));
+    expect(saves.run()).toEqual(reopened.run);
+    expect([atRejection, atWrite, atReadback]).toEqual(['cannotSave', 'cannotSave', 'cannotSave']);
+  });
+
+  it('a loaded profile with nothing pending recovers on a successful probe, not a failed one', async () => {
+    const store = lastingStore();
+    const first = createSaves({ door: store.door(), rules });
+    await first.open();
+    expect((await first.changeAccount((draft) => { draft.gold = 9; })).saved).toBe(true);
+    const kept = whole(store.kept);
+    const door = faultyDoor(store.door());
+    door.failWrites = true;
+    const saves = createSaves({ door, rules });
+    expect(await saves.open()).toMatchObject({ status: 'cannotSave', local: 'loaded' });
+    expect(await saves.retry()).toEqual({ saved: false, why: 'shut' });
+    expect(saves.status()).toBe('cannotSave');
+    door.failWrites = false;
+    expect(await saves.retry()).toEqual({ saved: true });
+    expect(saves.status()).toBe('saved');
+    expect(saves.account().gold).toBe(9);
+    expect(whole(store.kept)).toEqual(kept);
+  });
+
   it('shut: the store still takes no write; and the answer that saved carries no reason', async () => {
     const store = lastingStore();
     const door = faultyDoor(store.door());

@@ -984,7 +984,10 @@ export function createSaves(options: SavesOptions): Saves {
   async function commitAll(): Promise<Saved> {
     wrote = false;
     const saved = (await commitAccount()) && (await commitRun()) && (await commitDevice());
-    if (saved && wrote && status === 'cannotSave') status = 'saved';
+    // A successful probe suffices on Retry only once nothing is owed. A newer checkpoint
+    // (including a hiding while we could not save) may have arrived during the write.
+    const recovered = retrying ? !accountDirty && runPending === null && !runClearPending && !devicePending : wrote;
+    if (saved && recovered && status === 'cannotSave') status = 'saved';
     // The claim was found gone: this page shows what the store holds (H6: "the last saved menu and
     // settings"), and its ride is paused by whoever hears.
     if (rereadDue) await showStore();
@@ -1636,7 +1639,6 @@ export function createSaves(options: SavesOptions): Saves {
               return not('shut');
             }
           }
-          status = 'saved';
           retrying = true;
         }
         try {
