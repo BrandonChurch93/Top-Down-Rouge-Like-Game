@@ -2236,6 +2236,8 @@ export class LevelView implements LevelScene {
     const pic = this.sprite(texture, alpha, add, true);
     pic.flat = flat;
     const cut = pic.texture;
+    // The rider tree reader names a leaf by its frame, not its sheet or pool slot.
+    cut.label = texture.label;
     if (cut.source !== texture.source) cut.source = texture.source;
     cut.frame.x = texture.frame.x + u;
     cut.frame.y = texture.frame.y + v;

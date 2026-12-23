@@ -171,6 +171,55 @@ it('lights the same three bands, with no second displacement or displaced edges'
   }
 }, TEST_MS);
 
+it('refreshes pooled window labels for the rider tree reader without touching atlas frames', () => {
+  const { draw, scene, texture } = bed(5, 6, 0.2, { dx: 0.2, dy: -0.3, from: 0, to: -2 });
+  scene.setLight({
+    node: new pixi.Container(), nodeBefore: new pixi.Container(), begin: () => {}, setShown: () => {},
+    at: () => 0xeeeeee, more: () => 0x333333,
+  });
+  // Different frames of one sheet. A source change alone cannot tell the windows apart.
+  const sibling = (x: number, label?: string) => new pixi.Texture({
+    source: texture.source, frame: new pixi.Rectangle(x, 50, 80, 90),
+    orig: texture.orig, trim: texture.trim, label,
+  });
+  const a = sibling(40, 'rider/knight');
+  const b = sibling(140, 'rider/edge-knight');
+  const shadow = sibling(60, 'test/shadow');
+  const unnamed = sibling(70);
+  const originals = [a, b, shadow, unnamed];
+  const snapshot = () => originals.map(t => [t.label, { ...t.uvs }, t.frame.x, t.frame.y, t.frame.width, t.frame.height]);
+  const before = snapshot();
+  let current = a;
+  view.setFrameSource(name => name === FRAME ? current : null);
+  const first = draw('mask');
+  expect(first).toHaveLength(6);
+  const pool = first.map(p => p.texture);
+  const bands = (sprites: Sprite[], flat: boolean) => {
+    expect(sprites).toHaveLength(6);
+    for (const [i, p] of sprites.entries()) {
+      expect(p).toBe(first[i]);
+      expect(p.texture).toBe(pool[i]);
+      expect(p.texture).not.toBe(current);
+      expect(p.texture.label).toBe(current.label);
+      expect(p.texture.uvs.x0).toBe(current.uvs.x0);
+      expect(p.texture.uvs.x1).toBe(current.uvs.x1);
+      expect((p as Sprite & { flat: boolean }).flat).toBe(flat);
+      expect(p.blendMode).toBe(i < 3 ? 'normal' : 'add');
+    }
+  };
+  bands(first, true);
+  current = b;
+  bands(draw('whole'), false);
+  current = shadow;
+  const plain = draw('plain');
+  expect(plain).toHaveLength(2);
+  expect(plain[0]).toBe(first[0]);
+  for (const p of plain) expect(p.texture).toBe(shadow);
+  current = unnamed;
+  bands(draw('mask'), true);
+  expect(snapshot()).toEqual(before);
+}, TEST_MS);
+
 it('hands the bend through fading, ash, pale, box thinning and a yielding solid', () => {
   const bend = { dx: 0.2, dy: -0.1, from: 0, to: -1 };
   const base: Base = [FRAME, 0, 0, 2, 2, 0, 0xffffff, 1, 0.5, 0.5, false];
