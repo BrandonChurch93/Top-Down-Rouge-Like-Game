@@ -57,9 +57,9 @@ function widenIfBlocked(elements: LayoutElement[], dim: number, prompt: LayoutEl
   const banner = elements.find((el) => el.part === BANNER_PART && el.hidden !== true)?.box;
   if (footOf(trial.box) <= design.y + design.height + HAIR && (!banner || reach(trial)[0] >= footOf(banner) - HAIR)) return false;
 
-  // Leave may have two side-by-side columns or two stacked descriptions. Keep the
-  // gutter fixed in the former; centre the wider descriptions in every stacked form.
-  const a = things.find((el) => el.text_key === 'run.pause.leave_save_desc' && el.hidden !== true)?.box;
+  // Leave may have two side-by-side columns or two stacked descriptions.
+  const save = things.find((el) => el.text_key === 'run.pause.leave_save_desc' && el.hidden !== true);
+  const a = save?.box;
   const b = word.box!;
   const columns = a !== undefined && a[Y] === b[Y];
   if (a && (a[W] !== b[W] || (columns ? right(a) > b[X]! : a[X] !== b[X]))) return false;
@@ -82,12 +82,41 @@ function widenIfBlocked(elements: LayoutElement[], dim: number, prompt: LayoutEl
     else lo = mid;
   }
   const by = hi / HALF;
+  if (columns && save) {
+    // The buttons stay put. Widen End equally about its button; reclaim as much
+    // of the original gutter as Save can spare without taking another line.
+    const left = things.find((el) => el.text_key === 'run.pause.leave_save_btn')?.box;
+    const rightButton = things.find((el) => el.text_key === 'run.pause.leave_end_btn')?.box;
+    const unbroken = widestPiece(save, file);
+    if (!left || !rightButton || unbroken === null) return false;
+    const centre = (box: Box): number => box[X]! + box[W]! / HALF;
+    const endWidth = b[W]! + by;
+    const endX = centre(rightButton) - endWidth / HALF;
+    // Search half-units of contraction, capped by End's extension.
+    let keep = 0;
+    let limit = hi + 1;
+    while (limit - keep > 1) {
+      const mid = Math.floor((keep + limit) / HALF);
+      const width = a[W]! - mid / HALF;
+      const need = needOf({ ...save, box: [a[X]!, a[Y]!, width, a[H]!] }, file);
+      if (width >= unbroken && need !== null && need.height <= a[H]! + HAIR) keep = mid;
+      else limit = mid;
+    }
+    const saveWidth = a[W]! - keep / HALF;
+    const saveX = centre(left) - saveWidth / HALF;
+    if (saveX + saveWidth >= endX || saveX < panel[X]! - by || endX + endWidth > right(panel) + by) return false;
+    a[X] = saveX;
+    a[W] = saveWidth;
+    b[X] = endX;
+    b[W] = endWidth;
+  } else {
+    if (a) { a[X]! -= by; a[W]! += by * HALF; }
+    b[X]! -= by;
+    b[W]! += by * HALF;
+  }
   panel[X]! -= by;
   panel[W]! += by * HALF;
   for (const child of prompt.children ?? []) if (child.box) child.box[X]! += by;
-  if (a) { a[X]! -= by; a[W]! += by * sides; }
-  if (!columns) b[X]! -= by;
-  b[W]! += by * sides;
   return true;
 }
 

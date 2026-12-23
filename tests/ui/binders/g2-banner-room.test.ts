@@ -62,7 +62,7 @@ import { browser, openPage, within } from '../../app/save/web';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { coins } from '../../../src/ui/bind';
 import { pctOf } from '../../../src/ui/chest-extras';
-import { widths } from '../../../src/ui/own-words';
+import { lineMeasure, widths } from '../../../src/ui/own-words';
 import { textScales } from '../../../src/ui/window-rule';
 import { words } from '../../../src/ui/words';
 import { RIDES_LOOP_MS } from '../fit/patience';
@@ -360,6 +360,7 @@ describe('the bound Leave crest stays below a save warning', () => {
   for (const window of WINDOWS) it(window, async () => {
     await widths();
     const faults: string[] = [];
+    const pairs: (Item & { kind: 'text' })[] = [];
     const max = settingNumber('wallet_gold_max');
     const [leave, end, restart] = PROMPTS;
     for (const prompt of PROMPTS) for (const trouble of [null, ...BANNERS]) {
@@ -407,7 +408,7 @@ describe('the bound Leave crest stays below a save warning', () => {
           return item;
         };
         const ordinary = sentence(normal, kept);
-        for (const gold of [kept, ONE, 999999, 1000000, max]) {
+        for (const gold of [kept, ONE, 999999, 1000000, 1000001, max - ONE, max]) {
           const view = composed(gold === kept ? core : { ...core, ui: () => ({ ...core.ui(), endKeeps: gold }) });
           const said = sentence(view, gold);
           expect(said.sizePx).toBe(ordinary.sizePx);
@@ -426,9 +427,47 @@ describe('the bound Leave crest stays below a save warning', () => {
             faults.push([prompt, trouble, scale, gold, seal.y, footOf(plates[NONE]!.rect)].join(' '));
           }
           const widened = panel.width > normal.items.filter((item) => partOf(item) === 'panel.frame').at(-ONE)!.rect.width;
+          if (prompt === leave) {
+            const assurance = (page: Composed) => page.items.filter((item): item is Item & { kind: 'text' } =>
+              item.kind === 'text' && item.text === words('run.pause.leave_save_desc'));
+            const saved = assurance(view);
+            expect(saved).toHaveLength(trouble === 'storage' ? NONE : ONE);
+            const centre = (r: Rect) => r.x + r.width / 2;
+            const caption = (item: Item & { kind: 'text' }, id: string) => {
+              const button = view.controls.find((control) => control.id === id)!;
+              const shift = centre(item.rect) - centre(button.drawn);
+              if (Math.abs(shift) > HAIR) faults.push([prompt, trouble, scale, gold, id, 'description centre offset', shift].join(' '));
+              expect(item.align).toBe('center');
+              expect(item.fit ?? ONE).toBe(ONE);
+              expect(item.rect.x).toBeGreaterThanOrEqual(panel.x - HAIR);
+              expect(item.rect.x + item.rect.width).toBeLessThanOrEqual(panel.x + panel.width + HAIR);
+              expect(item.rect.y).toBeGreaterThanOrEqual(panel.y - HAIR);
+              expect(footOf(item.rect)).toBeLessThanOrEqual(footOf(panel) + HAIR);
+              if (widened && core.layout().family === 'sideways_phone') {
+                pairs.push(item);
+                const lines = item.told!;
+                expect(lines).toHaveLength(2);
+                expect(lines.length).toBeLessThanOrEqual(item.lines);
+                expect(lines.length * item.sizePx * item.lineHeight).toBeLessThanOrEqual(item.rect.height + HAIR);
+                const measure = lineMeasure('small_bold', item.weight)!;
+                for (const line of lines) expect(measure(line, item.sizePx)).toBeLessThanOrEqual(item.rect.width + HAIR);
+              }
+            };
+            caption(said, END!);
+            for (const save of saved) {
+              caption(save, 'run.pause.leave_save_btn');
+              const original = assurance(normal)[NONE]!;
+              expect([save.sizePx, save.weight, save.clip]).toEqual([original.sizePx, original.weight, original.clip]);
+              if (Math.abs(save.rect.y - said.rect.y) < HAIR) {
+                expect(save.rect.x + save.rect.width + ONE_PX).toBeLessThan(said.rect.x);
+              }
+            }
+          }
           if (widened || (prompt === leave && trouble && core.layout().family === 'sideways_phone')) {
             const targets = (page: Composed) => page.controls.map(({ id, hit, drawn, enabled }) => ({ id, hit, drawn, enabled }));
             expect(targets(view)).toEqual(targets(normal));
+            const focus = (page: Composed) => page.controls.map(({ id, aside, picked, unseen, over }) => ({ id, aside, picked, unseen, labels: over.filter((item) => item.kind === 'text') }));
+            expect(focus(view)).toEqual(focus(normal));
             expect(seal).toEqual(normal.items.filter((item) => partOf(item) === 'seal').at(-ONE)!.rect);
             if (gold === max) console.info(prompt, window, trouble, scale, 'max: crest / frame / warning foot', seal.y, panel, plates.length ? footOf(plates[NONE]!.rect) : null);
           }
@@ -436,6 +475,10 @@ describe('the bound Leave crest stays below a save warning', () => {
       }
     }
     expect(faults).toEqual([]);
+    for (const item of pairs) {
+      const tokens = item.text.split(/\s+/);
+      expect(item.told!.map((line) => line.replace(/\s/g, ' '))).toEqual([tokens.slice(0, 5).join(' '), tokens.slice(5).join(' ')]);
+    }
   }, RIDES_LOOP_MS);
 });
 const lapping = (a: Rect, b: Rect): boolean => a.x < b.x + b.width - ONE_PX && a.x + a.width > b.x + ONE_PX && a.y < footOf(b) - ONE_PX && footOf(a) > b.y + ONE_PX;
