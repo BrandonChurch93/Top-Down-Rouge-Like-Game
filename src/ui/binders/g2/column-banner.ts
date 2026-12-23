@@ -34,8 +34,9 @@
 // the banner lies inside that frame at the top of the window, and the frame is not moved or made shorter, so
 // one piece changes and one is added. Undo: as above.
 // PICK O3466-3 (BN: "a scrolling frame gives the room"; the law's own bound, save-banner.ts `underHeader`: "A
-// list keeps its tallest row whole"): WHERE THE LIST WOULD BE LEFT LOWER THAN ITS TALLEST ROW THE BANNER IS NOT
-// LAID and the view is as with no trouble, as the law leaves it. NOT DONE, named by the test.
+// list keeps its tallest row whole"): ON THE SIDEWAYS STORE take the missing height from blank space around
+// stacked banner rows if it suffices, otherwise from the picture wells above the names in the grid. The first
+// shelf starts at the window's top; every shelf can scroll wholly into view. No change to a file that fit.
 // PICK O3466-4 (BN is the law's wherever it has a way): WHERE NO PIECE STANDS BESIDE THE LIST (the upright
 // phone: the panel stands under the list, a dock by the law's own reading) THIS HAND LAYS NOTHING and the law
 // lays the banner directly under the header as before.
@@ -82,6 +83,52 @@ function pieces(list: readonly LayoutElement[], x = 0, y = 0): { el: LayoutEleme
   });
 }
 
+/** Keep the sentence and the offers at their made sizes. Share the remaining air above, between and below. */
+function packBanner(banner: LayoutElement, need: number): boolean {
+  const [words, ...offers] = banner.children ?? [];
+  if (!words?.box || !offers.length || offers.some((o) => !o.box || boxOf(o)[1] < foot(boxOf(words)))) return false;
+  const plate = boxOf(banner);
+  const line = boxOf(words);
+  const air = (plate[3] - need - line[3] - Math.max(...offers.map((o) => boxOf(o)[3]))) / 3;
+  if (air <= 0) return false;
+  plate[3] -= need;
+  line[1] = air;
+  for (const offer of offers) boxOf(offer)[1] = foot(line) + air;
+  return true;
+}
+
+/** Work on a copy. Tiles on one shelf give the height only once, including in the binder's added found stock.
+ * The placeholder well is a sibling inset in its tile, not another shelf. Headings keep their gaps. */
+function fitStock(stock: LayoutElement, cut: number, height: number): boolean {
+  const rows = stock.children ?? [];
+  const tiles = rows.filter((r) => r.role === 'row');
+  if (!tiles.length || stock.content_h === undefined || rows.some((r) => !r.box)) return false;
+  const levels = [...new Set(tiles.map((r) => boxOf(r)[1]))];
+  const top = Math.min(...levels);
+  const bottom = () => Math.max(...rows.map((r) => foot(boxOf(r))));
+  const trailing = stock.content_h - bottom();
+  for (const row of rows) {
+    const b = boxOf(row);
+    const art = row.name === 'PLACEHOLDER ART';
+    const prior = levels.filter((y) => y < b[1]).length - (art ? 1 : 0);
+    b[1] -= top + prior * cut;
+    if (cut > 0 && (row.role === 'row' || art)) {
+      b[3] -= cut;
+      for (const part of row.children ?? []) {
+        if (!part.box) return false;
+        const p = boxOf(part);
+        if (art || part.picture !== undefined || part.name.endsWith(' gold rim')) p[3] -= cut;
+        else if (!part.name.endsWith(' tag')) p[1] -= cut;
+        if (p[3] <= 0 || !holds([0, 0, b[2], b[3]], p)) return false;
+      }
+    }
+    if (b[1] < 0 || b[3] <= 0 || b[3] > height + EDGE) return false;
+  }
+  stock.content_h = bottom() + trailing;
+  if (stock.scroll !== undefined) stock.scroll = Math.max(0, Math.min(stock.scroll, stock.content_h - height));
+  return true;
+}
+
 /**
  * The banner of `trouble` laid over the list named `name` of a view as bound, in place: true where it was laid.
  * Left as it is: a view that holds the banner, one with no such list in sight, one with no piece beside the
@@ -98,14 +145,25 @@ export function underColumnBanner(elements: LayoutElement[], file: Pick<LayoutFi
   if (!rest.some((el) => { const b = boxOf(el); return b[1] < foot(was) - EDGE && foot(b) > was[1] + EDGE && (b[0] >= end(was) - EDGE || end(b) <= was[0] + EDGE); })) return false;
   const form = columnForm(file, trouble, was[2]);
   if (form === null) return false;
-  const high = boxOf(form.banner)[3];
-  const step = high + form.gap;
+  const banner = structuredClone(form.banner);
+  const room = was[3] - form.gap - boxOf(banner)[3];
+  if (room <= 0) return false;
   const rows = (list.children ?? []).filter(inSight).map((row) => boxOf(row)[3]);
-  if (was[3] - step <= 0 || was[3] - step < Math.max(0, ...rows) - EDGE) return false;
+  const need = Math.max(0, ...rows) - room;
+  let stock: LayoutElement | undefined;
+  if (need > EDGE) {
+    if (file.shape !== 'sideways_phone' || name !== 'stock') return false;
+    stock = structuredClone(list);
+    const cut = packBanner(banner, need) ? 0 : need;
+    if (!fitStock(stock, cut, room + need - cut)) return false;
+  }
+  const high = boxOf(banner)[3];
+  const step = high + form.gap;
   const box: Box = [was[0], was[1], was[2], high];
   if (pieces(rest).some((p) => meets(p.box, box))) return false;
+  if (stock) Object.assign(list, stock);
   list.box = [was[0], was[1] + step, was[2], was[3] - step];
-  elements.push({ ...structuredClone(form.banner), box });
+  elements.push({ ...banner, box });
   return true;
 }
 
