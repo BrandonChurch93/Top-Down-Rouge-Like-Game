@@ -12,6 +12,7 @@ import { wearBodies, wearPortraits } from '../../../src/ui/binders/g2/portraits'
 import { layClear } from '../../../src/ui/binders/g2/prompt-clear';
 import { layHead, layPrice } from '../../../src/ui/binders/g2/row-ink';
 import { standDye } from '../../../src/ui/binders/g2/store-dye-stand';
+import { standHeraldry } from '../../../src/ui/binders/g2/store-heraldry-stand';
 import { TURNED } from '../../../src/ui/binders/g2/turn';
 import { viewIn } from '../../../src/ui/binders/g2/view';
 import { walletRoom } from '../../../src/ui/binders/g2/wallet';
@@ -62,17 +63,32 @@ const PORTRAITED: readonly string[] = ['buy_confirm'];
 
 // The Store alone dresses the wells after the pointed rules. Both views here face forward;
 // even without a banner the 100% sideways stock reserves the room a storage warning takes.
-function mountedStore(elements: LayoutElement[], { file }: Carried, view: store.StoreView): void {
-  if (view.tab !== 'armour' && view.tab !== 'dyes' && view.tab !== 'horse_cloth') return;
+function dressedStore(elements: LayoutElement[], { file }: Carried, view: store.StoreView): void {
+  const flat = view.tab === 'banners' || view.tab === 'card_frames';
+  if (!flat && view.tab !== 'armour' && view.tab !== 'dyes' && view.tab !== 'horse_cloth') return;
   const stock = file.elements.find(el => el.name === store.STOCK)!.box!;
   const storage = file.shape === 'sideways_phone' && file.text_scale === 1 ? columnForm(file, 'storage', stock[2]) : null;
   const room = storage ? stock[3] - storage.gap - storage.banner.box![3] : undefined;
   function paint(well: LayoutElement, id: string, tag?: number[], cap?: number): void {
-    if (view.tab === 'armour') standDye(well, 'dye_default', id, 0, tag, cap);
+    if (flat) standHeraldry(well, id, 0, cap);
+    else if (view.tab === 'armour') standDye(well, 'dye_default', id, 0, tag, cap);
     else if (view.tab === 'dyes') standDye(well, id, view.wornArmour, 0, tag, cap);
     else standDye(well, view.wornDye ?? 'dye_default', view.wornArmour, 0, tag, cap, { id, mount: view.wornMount ?? 'mount_destrier' });
   }
   const tiles = store.tilesOf(elements);
+  if (flat) {
+    // Independently recover the missing default well from the composed
+    // inset. Keep every other row, the selection rim and the price lines.
+    const list = elements.find(el => el.name === store.STOCK)!;
+    const plate = list.children!.find(el => el.name === 'PLACEHOLDER ART')!;
+    const first = tiles[0]!;
+    const id = store.idOn(first)!;
+    expect(id).toBe(view.tab === 'banners' ? 'banner_default' : 'card_frame_default');
+    const [x, y, w, h] = plate.box!;
+    const box = [x - first.box![0], y - first.box![1], w, h];
+    first.children!.unshift({ name: id + ' picture', box, picture: id, fit: 'contain' });
+    list.children = list.children!.filter(el => el !== plate);
+  }
   for (const item of store.stockOf(view)) {
     const tile = tiles.find(t => store.idOn(t) === item.id)!;
     const well = tile.children!.find(k => k.picture !== undefined)!;
@@ -110,7 +126,7 @@ function showing(screen: Screen, of: Carried, lay: Screen['show'] = screen.show)
   if (screen.id === 'store') {
     const tab = store.tabOn(of.file.elements);
     const view = lay === screen.show ? store.viewOf(ACCOUNT) : tab === undefined ? undefined : store.newSaveView(tab);
-    if (view) mountedStore(elements, of, view);
+    if (view) dressedStore(elements, of, view);
   }
   return elements;
 }
