@@ -11,11 +11,12 @@ import { nameOf, words } from '../words';
 import { setLive } from './upgrades';
 import type { Step } from '../road';
 import { TURNED, showTurn, turnOf, turnView } from './g2/turn';
+import { standDye } from './g2/store-dye-stand';
 import { headed } from './g2/row-ink';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
 import { clearedOf } from './g2/account';
-import { columnBannered } from './g2/column-banner';
+import { columnBannered, columnForm } from './g2/column-banner';
 import type { Kept } from './g2/account';
 import { OPENS } from './g2/deeds';
 import { pointed } from './g2/pointed';
@@ -24,6 +25,8 @@ export const screens = ['store'] as const;
 
 /** What the Store shows of an account. */
 export interface StoreView {
+  /** The armour actually worn, not a pick on the Armour tab. Absent on a new save. */
+  wornArmour?: string;
   /** The degrees the figure on the plinth stands turned to the right of its front (./g2/turn); absent: at its front. */
   turn?: number;
   /** The wallet's gold; null while no wallet is kept (the layouts' mark of no value). */
@@ -496,7 +499,37 @@ export const STOCK = 'stock';
 // file that enters the ring elsewhere reaches this line before that file has run: the name then holds nothing yet. The
 // binder under it is made once, as before; the hand holds nothing of its own (its l.117). Undo: the one line as it was.
 const inner: Binder = pointed(headed(walleted(laid)));
-export const bind: Binder = (elements, ctx) => columnBannered(inner, STOCK)(elements, ctx);
+export const bind: Binder = (elements, ctx) => {
+  const view = viewIn<StoreView>(ctx);
+  const dyes = (view?.tab ?? tabOn(elements)) === 'dyes';
+  // Keep the dye card's own place, not the armour sibling's placeholder dimensions.
+  const front = dyes ? elements.find(el => el.name.startsWith(TURNED.art)) : undefined;
+  // On the 100% sideways phone the storage banner shortens the picture wells.
+  // Paint to the common room in both states so the mounted figure stays still.
+  const list = dyes && ctx.file.shape === 'sideways_phone' && ctx.file.text_scale === 1
+    ? elements.find(el => el.name === STOCK)?.box : undefined;
+  const form = list && columnForm(ctx.file, 'storage', list[2]);
+  const room = list && form?.banner.box ? list[3] - form.gap - form.banner.box[3] : undefined;
+  columnBannered(inner, STOCK)(elements, ctx);
+  if (!dyes) return;
+
+  // One display-only pass AFTER dressing, tags and any banner fit. The picture remains
+  // a child of the row; its clipped contents sit below the picked rim and any tag.
+  const shown = view ?? newSaveView('dyes');
+  for (const tile of tilesOf(elements)) {
+    const id = idOn(tile), picture = kids(tile).find(k => k.picture !== undefined);
+    if (!picture || !id) continue;
+    const cap = room !== undefined && tile.box && picture.box ? room - (tile.box[3] - picture.box[3]) : undefined;
+    standDye(picture, id, shown.wornArmour, 0, kids(tile).find(k => tail(k, TAG))?.box, cap);
+  }
+  const picked = pickedOf(shown);
+  if (!picked) return;
+  const turned = elements.findIndex(el => el.name === TURNED.name);
+  if (turned >= 0 && front?.box) elements[turned] = { name: TURNED.name, box: front.box };
+  const well = elements.find(el => el.name.startsWith(TURNED.art) || el.name === TURNED.name);
+  // Some locked cards deliberately have no such place.
+  if (well) standDye(well, picked.id, shown.wornArmour, turnOf(shown));
+};
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 
@@ -511,7 +544,10 @@ export const kindOf = (tab: string): string | undefined => (STORE.groups ?? []).
  * view's before, else none.
  */
 export function viewOf(account: Kept, was?: StoreView): StoreView {
+  const armour = kindOf('armour');
+  const wornArmour = armour === undefined ? undefined : account.look[armour];
   return {
+    ...(wornArmour === undefined ? {} : { wornArmour }),
     gold: account.gold,
     tab: was?.tab ?? FOUND_TAB ?? TABS[0] ?? '',
     picked: was?.picked ?? null,
