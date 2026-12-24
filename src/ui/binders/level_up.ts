@@ -1273,16 +1273,17 @@ function firstSidewaysCaption(elements: LayoutElement[], source: NonNullable<Bin
       || (ui.handChain && (ui.handChain.from !== 1 || ui.handChain.to !== 1))) return;
   let laid: readonly HandCard[] = h.cards;
   if (frame?.name === 'choice') {
-    // A pick carries the outgoing hand's lesson. Fit its New badges only
-    // during the shared fade with the lit slot, never a moving card.
+    // A moving pick keeps the outgoing deal's slots even as siblings disappear.
     const { before, chosen, parts } = frame;
     if (frame.by !== 'pick' || !before || before.length !== h.cards.length || chosen === null
         || !Number.isInteger(chosen) || !before[chosen] || ui.handDetail || ui.handFocus
-        || parts.swap !== null || parts.flight !== null || parts.slotLit !== true
-        || parts.cards.length !== before.length) return;
-    const light = parts.cards[0]?.light;
-    if (light === undefined || !(light > 0 && light <= 1) || !parts.cards.every(c =>
-      c.light === light && c.rise === 1 && c.fall === 0 && c.pulse === null)) return;
+        || parts.swap !== null || parts.cards.length !== before.length) return;
+    if (parts.slotLit === true) {
+      const light = parts.cards[0]?.light;
+      if (parts.flight !== null || light === undefined || !(light > 0 && light <= 1) || !parts.cards.every(c =>
+        c.light === light && c.rise === 1 && c.fall === 0 && c.pulse === null)) return;
+    } else if (parts.slotLit !== false || before.some((card, i) => card !== h.cards[i])
+        || !parts.cards.every(c => c.rise === 1)) return;
     laid = before;
   } else if (frame && ((frame.name !== 'entrance' && frame.name !== 'rest') || frame.before || frame.chosen !== null
       || frame.parts.swap !== null || frame.parts.flight != null || frame.parts.slotLit)) return;
@@ -1291,7 +1292,8 @@ function firstSidewaysCaption(elements: LayoutElement[], source: NonNullable<Bin
       || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'sideways_phone', live.textPct)) return;
   if (frame?.name === 'choice' && live.textPct !== 150) return;
   const { width, height } = referenceSize('sideways_phone');
-  fittedNewCaptions(elements, source, state, laid, frame?.name === 'entrance', width, height, live.layout);
+  fittedNewCaptions(elements, source, state, laid, frame?.name === 'entrance' || frame?.name === 'choice',
+    width, height, live.layout);
 }
 
 // Keep the ordinary tablet deal consistent through the stagger, a long

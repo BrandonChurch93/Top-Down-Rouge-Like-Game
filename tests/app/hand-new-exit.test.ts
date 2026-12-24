@@ -26,7 +26,7 @@ function sameBox(actual: Box, expected: Box): void {
   for (const key of ['x', 'y', 'width', 'height'] as const) expect(actual[key]).toBeCloseTo(expected[key], 6);
 }
 
-test('reduced sideways 150 first pick keeps one New on the opened row until it fades', async () => {
+async function firstPick(reduced: boolean) {
   const family = 'sideways_phone', screen = 'level_up', form = 'hand_standard';
   await widths();
   for (const pct of [100, 150]) {
@@ -39,7 +39,7 @@ test('reduced sideways 150 first pick keeps one New on the opened row until it f
     name: null, width: 852, height: 393, deviceScale: 1, touch: true, insets: noInsets(),
   } });
   c.setTextSize(150);
-  c.setReduceMotion('on');
+  c.setReduceMotion(reduced ? 'on' : 'off');
   c.setRideDevice('touch');
   c.startRun(firstRideStart(c.data), config.seed, c.capRow());
   const s = c.state()!;
@@ -67,6 +67,12 @@ test('reduced sideways 150 first pick keeps one New on the opened row until it f
   expect(word).toBe('New');
   expect(words(rank)).toBe(word);
 
+  function paint(file: typeof source) {
+    return compose(file, c.layout(), { overScene: true, words, nameOf, deviceScale: c.window().deviceScale,
+      cut: part => COMMITTED.parts[part] !== undefined, well: (p, r) => wellOf(COMMITTED, p, r),
+      iconWidth: (p, height) => iconWidth(COMMITTED, p, height), shut: c.shut });
+  }
+
   function frame() {
     expect(c.state()).toBe(s);
     expect(s.run.overlay).toBe(h);
@@ -75,7 +81,7 @@ test('reduced sideways 150 first pick keeps one New on the opened row until it f
     expect(s.run.frozen).toBeFalsy();
     expect(s.xp.handQueue).toHaveLength(0);
     expect(c.fixed()).toBe(false);
-    expect(c.options().reduceMotion).toBe(true);
+    expect(c.options().reduceMotion).toBe(reduced);
     expect(c.ui().lesson?.device).toBe('touch');
     expect(c.ui().handMode).toBe('pick');
     expect(c.screen()).toMatchObject({ id: screen, moment: form });
@@ -83,9 +89,7 @@ test('reduced sideways 150 first pick keeps one New on the opened row until it f
     const rows = file.elements.filter(e => e.role === 'row' && e.name === name);
     expect(rows).toHaveLength(1);
     const row = rows[0]!;
-    const page = compose(file, c.layout(), { overScene: true, words, nameOf, deviceScale: c.window().deviceScale,
-      cut: part => COMMITTED.parts[part] !== undefined, well: (p, r) => wellOf(COMMITTED, p, r),
-      iconWidth: (p, height) => iconWidth(COMMITTED, p, height), shut: c.shut });
+    const page = paint(file);
     return { row, page, file };
   }
 
@@ -147,9 +151,38 @@ test('reduced sideways 150 first pick keeps one New on the opened row until it f
   const atRest = visible(rest);
   expect(atRest).toHaveLength(1);
   const label = badgeLabel(atRest, 1);
+  // A falling row can cross the next row's resting zone. Compare actual painted text
+  // with just this row hidden; leave other rows, the detail pane and the flying icon in place.
+  function fromRow(now: ReturnType<typeof frame>, row: typeof now.row, all: Label[]): Label[] {
+    const without = paint({ ...now.file, elements: now.file.elements.map(e => e === row ? { ...e, hidden: true } : e) });
+    const own = all.slice();
+    for (const item of newLabels(without)) {
+      const index = own.findIndex(t => t.alpha === item.alpha && t.sizePx === item.sizePx
+        && t.rect.x === item.rect.x && t.rect.y === item.rect.y
+        && t.rect.width === item.rect.width && t.rect.height === item.rect.height);
+      if (index < 0) throw Error('hiding a card changed a different New');
+      own.splice(index, 1);
+    }
+    return own;
+  }
+
+  function newLabels(page: ReturnType<typeof paint>): Label[] {
+    return page.items.filter((t): t is Label => t.kind === 'text' && t.text === word
+      && t.alpha > 0 && t.color.alpha > 0 && t.sizePx > 0);
+  }
+
+  // This deal supplies three real New cards. Keep the original indices after the two
+  // unpicked rows have gone dark, and count each row's ink independently of its rank key.
+  const rowsOf = (f: ReturnType<typeof frame>) => f.file.elements.filter(e => e.role === 'row' && e.name.startsWith('card '));
+  const rows = rowsOf(rest);
+  if (!reduced) {
+    expect(rows.map(r => r.name)).toEqual(dealt.map(k => 'card ' + k.item));
+    expect(dealt.every(k => k.item && k.isNew && !k.held && k.item !== s.meta.start.loan)).toBe(true);
+    expect(rows.map(r => fromRow(rest, r, newLabels(rest.page)).length)).toEqual([1, 1, 1]);
+  }
   expect(tap()).toBe('input');
   const counts: number[] = [];
-  for (let step = 0; step <= 9; step++) {
+  for (let step = 0; step < (reduced ? 10 : 24); step++) {
     c.step();
     const m = c.ui().handMoment!;
     expect(m).toMatchObject({ name: 'choice', by: 'pick', chosen: pos, step, steps: 24 });
@@ -160,6 +193,47 @@ test('reduced sideways 150 first pick keeps one New on the opened row until it f
       expect(h.cards[i]).toBe(original);
       expect(m.before?.[i]).toBe(original);
     });
+    if (!reduced) {
+      const now = frame(), current = rowsOf(now), all = newLabels(now.page);
+      expect(current.map(r => r.name)).toEqual(rows.map(r => r.name));
+      expect(m.parts.swap).toBeNull();
+      expect(m.parts.slotLit).toBe(false);
+      const flying = step >= 8 && step < 23;
+      expect(m.parts.flight !== null).toBe(flying);
+      const icons = now.file.elements.filter(e => e.name.endsWith(' in flight'));
+      expect(icons).toHaveLength(flying ? 1 : 0);
+      if (flying) expect(icons[0]!.children).toBeUndefined();
+      for (const [i, row] of current.entries()) {
+        const chosen = i === pos, part = m.parts.cards[i]!;
+        const fall = chosen ? 0 : Math.min(1, step / 9);
+        const light = chosen ? 1 - Math.max(0, step - 12) / 12 : Number(step < 9);
+        expect(part.rise).toBe(1);
+        expect(part.fall).toBeCloseTo(fall, 6);
+        expect(part.light).toBeCloseTo(light, 6);
+        expect(part.pulse !== null).toBe(chosen && step < 11);
+        const alpha = light * (1 - fall ** 3);
+        const hits = fromRow(now, row, all);
+        counts.push(hits.length);
+        if (!alpha) {
+          expect(row.hidden).toBe(true);
+          expect(hits).toHaveLength(0);
+          continue;
+        }
+        expect(row.hidden).not.toBe(true);
+        expect(row.opacity ?? 1).toBeCloseTo(alpha, 6);
+        const [x0, y0, , h0] = rows[i]!.box! as [number, number, number, number];
+        const badge = rows[i]!.children!.find(e => e.text_key === tag && !e.hidden)!;
+        const [u, v, bw, bh] = badge.box! as [number, number, number, number];
+        const room = blockRect(lay, { x: x0 + u, y: y0 + v + h0 * fall ** 3 / 4, width: bw, height: bh });
+        expect(inside(room, lay.safe)).toBe(true);
+        const tags = hits.filter(t => inside(t.rect, room));
+        expect(tags).toHaveLength(1);
+        expect(tags[0]!.alpha).toBeCloseTo(alpha, 6);
+        expect(tags[0]!.clip).toBeUndefined();
+        if (chosen) sameBox(badgeLabel(hits, alpha), label);
+      }
+      continue;
+    }
     expect(m.parts.flight).toBeNull();
     expect(m.parts.slotLit).toBe(true);
     const light = m.parts.cards[pos]!.light;
@@ -181,5 +255,9 @@ test('reduced sideways 150 first pick keeps one New on the opened row until it f
       expect(hits).toHaveLength(0);
     }
   }
-  expect(counts).toEqual([1, 1, 1, 1, 1, 1, 1, 1, 1]);
-}, 30000);
+  if (reduced) expect(counts).toEqual([1, 1, 1, 1, 1, 1, 1, 1, 1]);
+  else expect(counts).toEqual(Array.from({ length: 24 }, (_, step) => dealt.map((_, i) => Number(i === pos || step < 9))).flat());
+}
+
+test('reduced sideways 150 first pick keeps one New on the opened row until it fades', () => firstPick(true), 30000);
+test('moving sideways 150 first pick keeps one New per visible row through pulse, fall, flight and lift', () => firstPick(false), 30000);
