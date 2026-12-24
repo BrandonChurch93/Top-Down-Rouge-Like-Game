@@ -3115,7 +3115,14 @@ export function createCore(options: CoreOptions): Core {
     // O4498: AT THE SETTLED LAYING THAT ASKS THE PAUSE, under a Pause that stands already too, what the player
     // held on the layout that is no more is at an end: the press a choice of the hand keeps, here (a stored
     // ride's is not moved); his touches, by the page, which reads the count.
-    if (asks) { turnsLaid += 1; if (!playback) handPlayer = handTurned(handPlayer); }
+    if (asks) {
+      turnsLaid += 1;
+      if (!playback) {
+        handPlayer = handTurned(handPlayer);
+        // LR515(h): a Resume pressed on the old Pause menu cannot close the one just laid.
+        if (sim.state.run.pause?.stage === 'menu') held = held.filter((body) => body.type !== 'resume');
+      }
+    }
     if (asks && sim.state.run.pause === null) { deaf.owed(); held.push({ type: 'pause' }); }
   }
 
