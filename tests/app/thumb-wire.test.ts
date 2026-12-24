@@ -630,7 +630,7 @@ describe('the page calls the wire (src/app/game.ts, by its text; the built page 
       firstLive, ground: () => 'ride', stopStands: () => stopped, steerAll: (fresh: boolean) => tells.push(fresh),
       core: { turnsLaid: () => 0, store: { setting: quiet } }, retireAnswer: quiet, tellCalm: quiet,
       scene: { tick: quiet }, fetches: { stepped: () => false }, rumble: quiet, RUMBLE_SETTING: '',
-      flagWords, navigator: {}, tellingUsed: quiet,
+      flagWords, navigator: {}, tellingUsed: quiet, thumbReturn: null,
     };
     const tick = new Function(...Object.keys(host), `"use strict";\n${step}\nreturn core.onStep;`)(...Object.values(host));
     firstLive.head('hand');

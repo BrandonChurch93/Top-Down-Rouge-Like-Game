@@ -13,7 +13,7 @@
 // To read the same of a further mount or weapon: nothing here names one; the painter's own names are read.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/index';
 import { FLAG } from '../../../src/world/index';
@@ -52,27 +52,49 @@ const isName = (v: unknown): v is string => typeof v === 'string';
 const listed = exported[ABOUT_HIM_LIST];
 export const aboutHim: ReadonlySet<string> = new Set(Array.isArray(listed) ? listed.filter(isName) : ABOUT_HIM_SINGLE.map((name) => exported[name]).filter(isName));
 
-/** What a moment's pictures came to: the highest corner (y, up is less), how many were counted, how many were left out as laid about him. */
+/** Highest painted edge (up is less); counts of included and excluded picture and shape calls. */
 export interface Tally { top: number; laid: number; about: number }
 
-/** A sink that takes every picture as its box, turned and mirrored as laid, and leaves out the frames of `out` (the painter's `aboutHim`, where no other set is given). */
+function rowY(v: number, cos: number, bend: PictureBend): number {
+  const weight = Math.max(0, Math.min(1, (v - bend.from) / (bend.to - bend.from)));
+  return v * cos + weight * bend.dy;
+}
+
+/** Measure whole boxes, including the outline. As allowed for measuring sinks, ignore cutFoot. */
 export function reachSink(now: number, sinceEnd?: number, out: ReadonlySet<string> = aboutHim): { sink: WorldSink; tally: Tally } {
   const tally: Tally = { top: Infinity, laid: 0, about: 0 };
+  const measure: NonNullable<WorldSink['shapeOf']> = (frame, _x, y, sx, sy, rot, _colour, _alpha, ax, ay, _add, bend) => {
+    // Repeated outline calls can read the same pack entry directly, without copying it per lay.
+    const f = pack.frames[frame];
+    if (f === undefined) return;
+    if (out.has(frame)) { tally.about += 1; return; }
+    tally.laid += 1;
+    const px = ax ?? f.ax;
+    const py = ay ?? f.ay;
+    const sin = Math.sin(rot);
+    const cos = Math.cos(rot);
+    // The same horizontal end wins at every row. World dx cannot change y.
+    const base = y + Math.min(-px * sx * sin, (1 - px) * sx * sin);
+    const a = -py * sy;
+    const b = (1 - py) * sy;
+    if (!bend || bend.from === bend.to || bend.dy === 0) {
+      tally.top = Math.min(tally.top, base + a * cos, base + b * cos);
+      return;
+    }
+    // Linear between hinges: check both signed ends and each interior break, in either order.
+    const lo = Math.min(a, b), hi = Math.max(a, b);
+    let top = Math.min(rowY(lo, cos, bend), rowY(hi, cos, bend));
+    if (lo < bend.from && bend.from < hi) top = Math.min(top, bend.from * cos);
+    if (lo < bend.to && bend.to < hi) top = Math.min(top, bend.to * cos + bend.dy);
+    tally.top = Math.min(tally.top, base + top);
+  };
   const sink: WorldSink = {
     now,
     ...(sinceEnd === undefined ? {} : { sinceEnd }),
     add: () => { throw new Error('the painted rider lays no stand-in shape'); },
-    picture: (frame, _x, y, sx, sy, rot, _tint, _alpha, ax, ay) => {
-      const f = packFrames(frame);
-      if (f === null) return;
-      if (out.has(frame)) { tally.about += 1; return; }
-      tally.laid += 1;
-      const px = ax ?? f.ax;
-      const py = ay ?? f.ay;
-      const sin = Math.sin(rot);
-      const cos = Math.cos(rot);
-      for (const u of [-px * sx, (1 - px) * sx]) for (const v of [-py * sy, (1 - py) * sy]) tally.top = Math.min(tally.top, y + u * sin + v * cos);
-    },
+    shapeOf: measure,
+    picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, _cutFoot, bend) =>
+      measure(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add, bend),
   };
   return { sink, tally };
 }
@@ -80,18 +102,18 @@ export function reachSink(now: number, sinceEnd?: number, out: ReadonlySet<strin
 const TWO = 1 + 1;
 const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'rider', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 1, flags: 0, ...over });
 
-/** How far above the item's place the highest corner of any picture laid for it stands, the frames of `aboutHim` left out; how many pictures were counted; how many were left out. */
-export function reachOf(over: Partial<WorldItem>, now: number, sinceEnd?: number, out: ReadonlySet<string> = aboutHim): { up: number; laid: number; about: number } {
+/** Height above the pivot of the highest painted edge, with counts of measured and excluded calls. */
+export function reachOf(over: Partial<WorldItem>, now: number, sinceEnd?: number, out: ReadonlySet<string> = aboutHim, flashing?: 'off'): { up: number; laid: number; about: number } {
   const it = item(over);
   const { sink, tally } = reachSink(now, sinceEnd, out);
-  riderPainter(packFrames)(it, sink);
+  riderPainter(packFrames)(it, flashing ? { ...sink, flashing } : sink);
   return { up: it.y - tally.top, laid: tally.laid, about: tally.about };
 }
 
 export interface KnightReach {
   /** Riding, slowing, starting and standing, with no hit and no aura. */
   plain: number;
-  /** After a hit, through the safety it starts: the hurt's outline and the throw. */
+  /** After a hit, through the safety it starts, including the simultaneous full throw and outline bound. */
   hit: number;
   /** Risen, with the golden aura, through its safety. */
   aura: number;
@@ -110,9 +132,9 @@ export interface KnightReach {
 
 /**
  * The painted knight's reach above his pivot, the greatest over the moments named at the top of this file.
- * A hit and a rise are painted on their own first tick at every tick of the round (STATED, read in the
- * painter: the outline and the aura stand widest and the throw farthest on that tick and only draw in after
- * it, and his keys go by `now` alone), and once through their whole safety from the round's first tick.
+ * Keep contact and rise at every tick of the round and their whole safeties from the first tick.
+ * The live throw peaks at a fractional age. Also keep the stronger simultaneous bound: Flashing off
+ * on a lethal hit really does lay the widest line on the full throw, independent of the live timing.
  * `out`: the frames left out; the painter's `aboutHim` where none is given.
  */
 export function knightReach(out: ReadonlySet<string> = aboutHim): KnightReach {
@@ -125,12 +147,12 @@ export function knightReach(out: ReadonlySet<string> = aboutHim): KnightReach {
   let moments = 0;
   let empty = 0;
   let about = 0;
-  const most = (overs: (now: number) => Partial<WorldItem>[], from: number, to: number, sinceEnd?: (now: number) => number): number => {
+  const most = (overs: (now: number) => Partial<WorldItem>[], from: number, to: number, sinceEnd?: (now: number) => number, age = 0, flashing?: 'off'): number => {
     let up = -Infinity;
     for (let now = from; now <= to; now++) {
       for (const over of overs(now)) {
         for (const facing of facings) {
-          const r = reachOf({ ...over, facing }, now, sinceEnd?.(now), out);
+          const r = reachOf({ ...over, facing }, now + age, sinceEnd?.(now), out, flashing);
           moments += 1;
           about += r.about;
           if (r.laid === 0) empty += 1;
@@ -147,7 +169,17 @@ export function knightReach(out: ReadonlySet<string> = aboutHim): KnightReach {
   const ways = Array.from({ length: EIGHTHS }, (_, i) => (i / EIGHTHS) * TWO * Math.PI);
   const hitAtFrom = (at: number, safety: number): Partial<WorldItem>[] => speeds.flatMap((speed) => ways.map((angle) => ({ speed, hitAt: at, endAt: at + safety, angle })));
   let hit = most((now) => hitAtFrom(now, safeties[0]!), 0, round);
-  for (const safety of safeties) hit = Math.max(hit, most(() => hitAtFrom(0, safety), 0, safety - 1));
+  const peak = plan.recoilTicks / TWO;
+  for (const safety of safeties) {
+    hit = Math.max(hit, most(() => hitAtFrom(0, safety), 0, safety - 1));
+    hit = Math.max(hit, most((at) => hitAtFrom(at, safety), 0, round, undefined, peak));
+  }
+  // At both sets of key phases ask for the safety-independent upper bound. At contact the
+  // two safety lengths give the same peak width. The world tick stands, not the gate tick.
+  const held = (now: number): Partial<WorldItem>[] => hitAtFrom(now, safeties[0]!).map((over) =>
+    ({ ...over, state: 'down', stateSince: now, flags: FLAG.down }));
+  hit = Math.max(hit, most(held, 0, round, () => 0, 0, 'off'),
+    most((at) => held(at + peak), 0, round, () => 0, peak, 'off'));
   const rise = ticksOf(settingNumber('revive_safety_s'));
   const risenFrom = (at: number): Partial<WorldItem>[] => speeds.map((speed) => ({ speed, state: 'risen', stateSince: at, until: at + rise }));
   const aura = Math.max(most((now) => risenFrom(now), 0, round), most(() => risenFrom(0), 0, rise - 1));

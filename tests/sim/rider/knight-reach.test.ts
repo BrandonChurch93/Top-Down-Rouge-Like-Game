@@ -11,7 +11,7 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/index';
 import { FLAG } from '../../../src/world/index';
-import { SHADOW_FRAME, riderPainter, riderPlan } from '../../../src/world/rider/index';
+import { KNIGHT, SHADOW_FRAME, riderPainter, riderPlan } from '../../../src/world/rider/index';
 import { aboutHim, knightReach, packFrames, reachOf, reachSink } from './knight-reach';
 import { TEST_LIMIT_MS } from './ride-limit';
 
@@ -42,6 +42,86 @@ function oneLaid(frame: string, up: number): { top: number; laid: number; about:
   sink.picture(frame, 0, -up, f.wL, f.hL, 0, 0, 1, f.ax, f.ay);
   return tally;
 }
+
+describe('the reach of a bent picture and its outline', () => {
+  it('at halt measures the contact line, live upward peak and held full throw with the widest line', () => {
+    const plan = riderPlan();
+    const h = plan.hurt;
+    for (const facing of [1, -1] as const) for (const phase of ['contact', 'peak', 'held']) {
+      const now = phase === 'peak' ? plan.recoilTicks / 2 : 0;
+      const up = phase === 'contact' ? 0 : plan.recoilL;
+      const width = h.leastL + (h.peakL - h.leastL) * (1 - now / h.safetyTicks) ** 2;
+      const held = phase === 'held';
+      const pictures: Parameters<WorldSink['picture']>[] = [];
+      const shapes: Parameters<NonNullable<WorldSink['shapeOf']>>[] = [];
+      riderPainter(packFrames)({ ...ITEM, facing, hitAt: 0, endAt: h.safetyTicks, angle: -Math.PI / 2,
+        ...(held ? { state: 'down', stateSince: 0, flags: FLAG.down } : {}) }, {
+        now, ...(held ? { sinceEnd: 0, flashing: 'off' as const } : {}),
+        add: () => { throw new Error('unexpected stand-in'); },
+        picture: (...args) => { pictures.push(args); },
+        shapeOf: (...args) => { shapes.push(args); },
+      });
+      const body = pictures.find((p) => p[0] === KNIGHT + '/knight' && shapes.some((s) => s[0] === p[0] && s[6] === h.dark));
+      if (!body) throw new Error('no seated key with a dark outline');
+      const [frame, x, y, sx, sy, rot, tint, alpha] = body;
+      const f = packFrames(frame)!;
+      expect(Math.abs(rot)).toBe(0);
+      if (up === 0) expect(body[12]).toBeUndefined();
+      else {
+        expect(-f.ay * f.hL).toBeLessThan(body[12]!.to);
+        expect(body[12]!.dy).toBeCloseTo(-plan.recoilL, 12);
+      }
+      const top = y - f.ay * f.hL;
+      const plain = reachSink(0);
+      plain.sink.picture(frame, x, y, sx, sy, rot, tint, alpha);
+      expect(plain.tally.top).toBeCloseTo(top, 10);
+      const hit = reachSink(0);
+      hit.sink.picture(...body);
+      expect(hit.tally.top).toBeCloseTo(top - up, 10);
+      const line = reachSink(0);
+      expect(line.sink.shapeOf).toBeDefined();
+      for (const s of shapes) if (s[0] === frame && s[6] === h.dark) {
+        expect(s[11]).toEqual(body[12]);
+        line.sink.shapeOf!(...s);
+      }
+      expect(line.tally.top).toBeCloseTo(top - up - h.fromL - width - h.rimL, 10);
+      if (held) {
+        expect(line.tally.top).toBeCloseTo(top - plan.recoilL - h.fromL - h.peakL - h.rimL, 10);
+        expect(WITH_LIST.hit).toBeGreaterThanOrEqual(-line.tally.top);
+      }
+    }
+  });
+
+  it('takes either interior hinge after a turn and mirror; world dx never contributes to height', () => {
+    const frame = laidNames().find((name) => !aboutHim.has(name))!;
+    // Local rows span [-2, 2]. At 60 degrees their rigid y contribution is v/2.
+    // The two ramps below put the minimum at to=1 and from=1 respectively, not at an endpoint.
+    for (const sx of [4, -4]) for (const sy of [4, -4]) {
+      const side = (sx > 0 ? -1 : -3) * Math.sqrt(3) / 2;
+      for (const [from, to, dy, least] of [[0, 1, -3, -2.5], [1, 0, 3, 0.5]] as const) {
+        const bend = { dx: 9, dy, from, to };
+        const { sink, tally } = reachSink(0);
+        sink.picture(frame, 0, 0, sx, sy, Math.PI / 3, 0, 1, 0.25, 0.5, true, 0, bend);
+        expect(tally.top).toBeCloseTo(side + least, 10);
+        const line = reachSink(0);
+        line.sink.shapeOf!(frame, 0, -1, sx, sy, Math.PI / 3, 0, 1, 0.25, 0.5, true, bend);
+        expect(line.tally.top).toBeCloseTo(side + least - 1, 10);
+      }
+    }
+  });
+
+  it('interpolates a partial row without extending the frame, and excludes the shadow on both paths', () => {
+    const frame = laidNames().find((name) => !aboutHim.has(name))!;
+    const bend = { dx: 0, dy: -2, from: 0, to: -4 };
+    const { sink, tally } = reachSink(0);
+    sink.picture(frame, 0, 0, 1, 4, 0, 0, 1, 0, 0.5, false, undefined, bend);
+    expect(tally.top).toBe(-3);
+    const before = { ...tally };
+    sink.picture(SHADOW_FRAME, 0, -FAR, 1, 4, 0, 0, 1, 0, 0.5, false, undefined, bend);
+    sink.shapeOf!(SHADOW_FRAME, 0, -FAR, 1, 4, 0, 0, 1, 0, 0.5, false, bend);
+    expect(tally).toEqual({ ...before, about: before.about + 2 });
+  });
+});
 
 describe('the helper of the painted knight\'s reach leaves out what his painter names as laid about him', () => {
   it('the names left out are the painter\'s, and the shadow is one of them', () => {

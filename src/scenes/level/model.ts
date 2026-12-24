@@ -236,8 +236,50 @@ export interface Shake {
   amplitudeL: number;
 }
 
-/** A number from -1 to 1 that is a pure function of a tick and a stream: the shake's noise. */
-const noise = (tick: number, stream: number): number => hashUnit(tick, stream) * 2 - 1;
+// Give each stream a separate period so that a lap of one never repeats
+// the whole move. Build once at model construction, not in list: hashUnit
+// takes a rest array. The tables are never written after construction.
+function shakeTable(size: number, stream: number): Float64Array {
+  const values = new Float64Array(size);
+  for (let i = 0; i < size; i++) values[i] = hashUnit(i, stream);
+  return values;
+}
+
+function shakeTables(span: number) {
+  const size = Math.max(2, span * ticksOf(1));
+  return {
+    direction: shakeTable(size - 1, SHAKE.streamX),
+    radius: shakeTable(size, SHAKE.streamY),
+    roll: shakeTable(size + 1, SHAKE.streamRoll),
+  };
+}
+
+type ShakeTables = ReturnType<typeof shakeTables>;
+let sharedShake: ShakeTables | undefined;
+
+function knot(values: Float64Array, i: number): number {
+  const k = i % values.length;
+  return values[k < 0 ? k + values.length : k]!;
+}
+
+// One shorter arc per decay. Smooth both angle and radius, so opposing
+// directions never cancel the kick. Slope vanishes at both ends of an arc.
+function sampleShake(out: Shake, tick: number, span: number, table: ShakeTables): void {
+  const i = Math.floor(tick / span);
+  const u = (tick - i * span) / span;
+  const t = u * u * (3 - 2 * u);
+  const start = knot(table.direction, i);
+  const delta = knot(table.direction, i + 1) - start;
+  const angle = (start + (delta - Math.round(delta)) * t) * (2 * Math.PI);
+  const radius = (1 + lerp(knot(table.radius, i), knot(table.radius, i + 1), t)) / 2;
+  out.x = Math.cos(angle) * radius;
+  out.y = Math.sin(angle) * radius;
+
+  // Roll takes twice as long and at most half its ceiling.
+  const j = Math.floor(tick / (2 * span));
+  const v = (tick - j * 2 * span) / (2 * span);
+  out.roll = lerp(knot(table.roll, j), knot(table.roll, j + 1), v * v * (3 - 2 * v)) - 0.5;
+}
 
 /** Where a living elite stood at the last tick: what the scene keeps of him for his going. */
 interface ElitePlace { tick: number; x: number; y: number; radius: number; body: string; form: Enemy['form']; facing: -1 | 1 }
@@ -878,6 +920,14 @@ export class SceneModel {
    */
   private readonly shakeBy = shakeNumbers();
   private readonly shakeKeeps = 1 - 1 / ticksOf(this.shakeBy.decayS);
+  private readonly shakeSpan = ticksOf(this.shakeBy.decayS);
+  // PICK: use the square root of the decay length for a shorter attack, without a second timer.
+  // Trauma still sets the immediate ceiling and the culling margin. Only the visible move eases in.
+  private readonly kickRise = 1 / Math.sqrt(this.shakeSpan);
+  private kickBefore = 0;
+  private kickNow = 0;
+  private kickTarget = 0;
+  private readonly shakeNoise = sharedShake ??= shakeTables(this.shakeSpan);
   /** The player's Screen shake as a share from 0 to 1 (setScreenShake); the setting's start until it is handed. */
   private shakeShare = this.shakeBy.share;
   private traumaNow = 0;
@@ -1517,6 +1567,9 @@ export class SceneModel {
     this.shapesSeen.clear();
     this.traumaNow = 0;
     this.traumaBefore = 0;
+    this.kickBefore = 0;
+    this.kickNow = 0;
+    this.kickTarget = 0;
     this.ringSeen = null;
     this.ringAt.fight = -1;
     this.ringAt.tick = -1;
@@ -1885,6 +1938,7 @@ export class SceneModel {
     this.traumaBefore = this.traumaNow;
     this.traumaNow *= this.shakeKeeps;
     if (this.traumaNow < SHAKE.endShare) this.traumaNow = 0;
+    this.kickTarget = Math.min(this.traumaNow, this.kickTarget * this.shakeKeeps);
     // The ring of the fight under way, where it locked: remembered for the band's fade after the boss's death.
     const fight = state.boss;
     // The spot the ring is drawn on, of this tick and of the tick before (shownRing).
@@ -1923,6 +1977,11 @@ export class SceneModel {
     this.tickEvents = events;
     for (const e of events) this.onEvent(state, e);
     this.tickEvents = [];
+    // A held step ends the attack at the move reached. Only a fresh jolt may raise
+    // its target again; the original trauma still sets the full culling allowance.
+    this.kickBefore = this.kickNow;
+    if (!worldNew) this.kickTarget = Math.min(this.traumaNow, this.kickBefore * this.shakeKeeps);
+    this.kickNow = Math.min(this.kickTarget, lerp(this.kickBefore, this.kickTarget, this.kickRise));
     this.showChests(state);
     // The Badger's hoof dust (kinds.ts, RING_HOOF_DUST; hoof-dust.ts): one kick where the stride fell, for one
     // stride of the gallop. Its place, its size and its facing are the knight's own of this tick and are
@@ -2367,6 +2426,7 @@ export class SceneModel {
   private jolt(amountL: number): void {
     const trauma = Math.min(this.shakeBy.traumaMax, amountL / this.shakeBy.maxL);
     if (trauma > this.traumaNow) this.traumaNow = trauma;
+    if (trauma > this.kickTarget) this.kickTarget = trauma;
   }
 
   private onEvent(state: State, e: SimEvent): void {
@@ -4116,7 +4176,8 @@ export class SceneModel {
     // and the jolts no roll of their own): the roll takes the same share of its ceiling as the move does. The
     // way it points is a noise of the tick, between two ticks as every body is.
     const shake = this.shake;
-    const trauma = lerp(this.traumaBefore, this.traumaNow, a) * (this.reduceMotion ? this.shakeBy.reduceShare : this.shakeShare);
+    const share = this.reduceMotion ? this.shakeBy.reduceShare : this.shakeShare;
+    const trauma = lerp(this.traumaBefore, this.traumaNow, a) * share;
     // The amounts are in L. Under 1.00 (the field's zoom, kit/addenda/031, rule 8; the lead's YES of Dec 5,
     // 2026, 1:01 PM MT) they are multiplied by the zoom, so that the shake keeps its share of the window in a
     // closer view; at 1.00 and over (a ring) by 1, so that a ring shakes as before the rule and under the plan's
@@ -4124,9 +4185,18 @@ export class SceneModel {
     // PICK (game-plan/BALANCE-feel.md l.177 gives the ceiling in L and no word of a zoom under 1.00): times the
     // smaller of 1 and the zoom.
     shake.amplitudeL = trauma * this.shakeBy.maxL * Math.min(ZOOM_NONE, state.view.zoom);
-    shake.x = shake.amplitudeL * lerp(noise(now - 1, SHAKE.streamX), noise(now, SHAKE.streamX), a);
-    shake.y = shake.amplitudeL * lerp(noise(now - 1, SHAKE.streamY), noise(now, SHAKE.streamY), a);
-    shake.roll = trauma * this.shakeBy.maxRad * lerp(noise(now - 1, SHAKE.streamRoll), noise(now, SHAKE.streamRoll), a);
+    if (trauma === 0) {
+      shake.x = shake.y = shake.roll = 0;
+    } else {
+      sampleShake(shake, now - 1, this.shakeSpan, this.shakeNoise);
+      const x = shake.x, y = shake.y, roll = shake.roll;
+      sampleShake(shake, now, this.shakeSpan, this.shakeNoise);
+      const motion = lerp(this.kickBefore, this.kickNow, a) * share;
+      const moveL = motion * this.shakeBy.maxL * Math.min(ZOOM_NONE, state.view.zoom);
+      shake.x = moveL * lerp(x, shake.x, a);
+      shake.y = moveL * lerp(y, shake.y, a);
+      shake.roll = motion * this.shakeBy.maxRad * lerp(roll, shake.roll, a);
+    }
     const halfW = cam.w / 2;
     const halfH = cam.h / 2;
     // What a shake can bring into the picture past the view's edge: its move, and its roll about the centre

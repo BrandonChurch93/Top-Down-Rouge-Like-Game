@@ -10,6 +10,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { FLAG } from '../../../src/world/index';
 import { SAFETY_RING, aimAt, lanceAt, muzzleAt, poseAt, riderPlan } from '../../../src/world/rider/index';
+import { tipShare } from './seated-marks';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own. This file reads
 // the rig and rides no loop of the rules.
@@ -17,7 +18,7 @@ const LIMIT_MS = 60_000;
 vi.setConfig({ testTimeout: LIMIT_MS });
 
 const item = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'rider', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 1, flags: 0, speed: 5, ...over });
-const TICKS = [0, 1, 7, 13, 31, 64, 200, 4001];
+const TICKS = [0, 1, riderPlan().recoilTicks / 2, 7, 13, 31, 64, 200, 4001];
 /** Places of this test agree to this many decimals of an L (toBeCloseTo's own word): a sum of a few products. */
 const PLACES = 9;
 /** Directions of length 1 on the state's ground (x to the right, y down the screen): up, down, and the four aslant. */
@@ -35,7 +36,8 @@ describe('where a forward weapon\'s paint begins when it is aimed by a direction
         const it0 = item(over);
         const p = painted(it0, now, undefined, plan);
         expect(p, `${from} at ${now}`).not.toBeNull();
-        const mid = it0.x + poseAt(it0, now, plan).dx;         // his place on the ground, thrown with his picture
+        // Rotate the original reach about the ground middle, then apply only the tip's share.
+        const mid = it0.x + (from === 'lance' ? poseAt(it0, now, plan).dx * tipShare : 0);
         const reach = Math.abs(p!.x - mid);
         expect(reach, `${from} at ${now}: the painted point stands ahead of his middle`).toBeGreaterThan(0);
         // level, to the side he faces: the painted point, to the last decimal; so too for no direction at all

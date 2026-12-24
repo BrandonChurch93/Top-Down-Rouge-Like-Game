@@ -29,8 +29,11 @@ const ELITE = PAINTED.find((b) => b.elite && b.id === BOAR.id)!;
 /** How many moments of a body are looked at: enough for every key of a loop and for a head on its way. No number of the game. */
 const MOMENTS = 240;
 const item = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: BOAR.id, form: 'regular', t: 0, value: 1, flags: 0, ...over });
-/** One call of a sink: by `picture` or by `shapeOf`, the frame and the numbers in the contract's own order. */
-type Call = { by: 'picture' | 'shapeOf'; frame: string; numbers: readonly (number | boolean | undefined)[] };
+/** Keep each sink's arguments after the frame in contract order. Only picture has cutFoot before bend. */
+type Tail<K extends 'picture' | 'shapeOf'> = Parameters<NonNullable<WorldSink[K]>> extends [string, ...infer T] ? T : never;
+type Call =
+  | { by: 'picture'; frame: string; numbers: Readonly<Tail<'picture'>> }
+  | { by: 'shapeOf'; frame: string; numbers: Readonly<Tail<'shapeOf'>> };
 function sink(now: number, word: boolean, flashing?: string): { calls: Call[]; sink: WorldSink } {
   const calls: Call[] = [];
   const s: WorldSink = {
@@ -38,7 +41,7 @@ function sink(now: number, word: boolean, flashing?: string): { calls: Call[]; s
     ...(flashing === undefined ? {} : { flashing }),
     add: () => undefined,
     picture: (frame, ...numbers) => { calls.push({ by: 'picture', frame, numbers }); },
-    ...(word ? { shapeOf: (frame: string, ...numbers: (number | boolean | undefined)[]) => { calls.push({ by: 'shapeOf', frame, numbers }); } } : {}),
+    ...(word ? { shapeOf: (frame: string, ...numbers: Tail<'shapeOf'>) => { calls.push({ by: 'shapeOf', frame, numbers }); } } : {}),
   };
   return { calls, sink: s };
 }
@@ -74,6 +77,7 @@ const SHAPE_AT = [2, 3, 4, 7, 8] as const;
 function hold(wordless: Call[], made: Call[]): { made: number; kept: number } {
   expect(wordless.every((c) => c.by === 'picture')).toBe(true);
   expect(made.filter((c) => c.by === 'picture')).toEqual(wordless);
+  expect(made.every((c) => (c.by === 'picture' ? c.numbers[11] : c.numbers[10]) === undefined)).toBe(true);
   let n = 0, kept = 0;
   for (const c of made) {
     if (c.by === 'shapeOf') {

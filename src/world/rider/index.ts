@@ -9,7 +9,7 @@
 //
 // It keeps no memory and reads no clock but `sink.now`: the same run gives the same pictures, live or replayed.
 // Where the layers join is rig.json, made from the pictures by assets-src/rider/build-rig.py.
-import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import type { PictureBend, WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { proseNumber, settingNumber, settings } from '../../data/index';
 import { stepHz } from '../../sim/contract/ticks';
 import * as world from '../index';
@@ -327,11 +327,11 @@ export function riderPlan(): RiderPlan {
       // rig's own pair laid once more round him, outside his dark edge: a pale line in `edge_ivory_rgb` and,
       // outside it, a dark line in `edge_dark_rgb` as wide as the ivory companion (`edge_ivory_L`), so that the
       // pale line reads on a pale floor as on a dark one. The pale line is `edge_dark_L` wide at its least and
-      // that and the rig's whole edge pair (`edge_dark_L` and `edge_ivory_L`) wider at the tick of the hit.
-      // To change it for Brandon's eye: these lines, each a name of the plan.
+      // half an ivory line wider at the hit. The smaller crest leaves room above the knight in portrait
+      // while the camera eases under the deeper top strip when the bar changes to the runner.
       fromL: lineNumber('edge_dark_L') - lineNumber('edge_dark_inside_L'),
       leastL: lineNumber('edge_dark_L'),
-      peakL: lineNumber('edge_dark_L') + lineNumber('edge_dark_L') + lineNumber('edge_ivory_L'),
+      peakL: lineNumber('edge_dark_L') + HALF * lineNumber('edge_ivory_L'),
       rimL: lineNumber('edge_ivory_L'),
       pale: lineColour('edge_ivory_rgb'),
       dark: lineColour('edge_dark_rgb'),
@@ -426,7 +426,7 @@ export interface RiderPose {
   slack: number;
   /** From -1 to 1: the facing times the share of the squash flip. */
   width: number;
-  /** The throw of a hit, in L. */
+  /** The flinch at the helm in world L, not a translation of the mount. */
   dx: number;
   dy: number;
   /** The width of the pale line of the hurt's outline, in L; 0 where none is laid. */
@@ -685,7 +685,7 @@ export interface Muzzle {
  *    the point stands on his other side at the same height on that one tick: a jump of twice its reach ahead.
  *    What has already left the muzzle is the asker's and stays where it is in the world; this answers only where
  *    the muzzle is now. (For a flip of any ticks the point follows the squashed width, as the horse does.)
- *  - A hit throws his picture and the point with it (`rider_hit_recoil_L`); his place on the ground stays.
+ *  - A hit bends the knight only. The muzzle stays on the mount (G1).
  *  - IN THE DEATH MOMENT (`state` 'down'): for the white's length the point as on the tick he was struck in;
  *    then the point of the key the horse is laid on, turned with that key about its hind hoof: high over his
  *    place and little ahead of it while he rears, then the standing key's. The rules fire nothing then.
@@ -702,8 +702,16 @@ export function muzzleAt(item: WorldItem, now: number, sinceEnd?: number, p: Rid
   const own = muzzleOf(pose.state);
   if (!own) return null;
   const at = turnedAbout(own, pose.pivot, pose.turn);
-  return { x: item.x + pose.dx + at[0]! * pose.width, y: item.y + pose.dy + at[1]!, side: pose.width < 0 ? -1 : 1, key: pose.state };
+  return { x: item.x + at[0]! * pose.width, y: item.y + at[1]!, side: pose.width < 0 ? -1 : 1, key: pose.state };
 }
+
+// Art coordinates, not a gameplay distance. assets-src/rider/rig-marks.json, measured as in
+// build-rig.py: approved helm-to-foot / rump-to-muzzle, then the seat-to-helm share of the knight key.
+// Keep the source sheets out of the runtime; seated-recoil.test.ts checks against the marks themselves.
+const HELM_Y = (143 - 575) / (875 - 143) * ((400 - 62) / (632 - 205));
+const flinchShare = (localY: number): number => Math.max(0, Math.min(1, localY / HELM_Y));
+const LANCE_SHARE = flinchShare(RIG.lance[1]!);
+const COLLAR_SHARE = flinchShare(RIG.collar[1]!);
 
 /**
  * The lance's point of the knight on one key of the horse he rides (a name of rig.json's `gallop` or `halt`), for
@@ -744,7 +752,7 @@ export interface Lance {
  *  - ON THE TICK HIS FACING CHANGES he is laid mirrored, whole (the data's `facing_flip_s` is 0, BUILD-38), and
  *    the point stands on his other side at the same height on that one tick: a jump of twice its reach ahead.
  *    (For a flip of any ticks the point follows the squashed width, as his key does.)
- *  - A hit throws his picture and the point with it (`rider_hit_recoil_L`); his place on the ground stays.
+ *  - The full-width seated hit moves the lance as a unit. Its point keeps its unturned height share.
  *  - IN THE DEATH MOMENT (`state` 'down'): for the white's length the point as on the tick he was struck in
  *    (he sits as he sat); then null: he is out of the saddle, his key with the lance is not laid (the lance
  *    falls with him in the fall's own keys). The rules fire nothing then.
@@ -759,6 +767,15 @@ export interface Lance {
 export function lanceAt(item: WorldItem, now: number, sinceEnd?: number, p: RiderPlan = riderPlan()): Lance | null {
   if (item.form === SAFETY_RING) return null;
   const pose = poseAt(item, now, p, undefined, sinceEnd);
+  const tip = levelLance(item, pose);
+  if (!tip) return null;
+  tip.x += pose.dx * LANCE_SHARE;
+  tip.y += pose.dy * LANCE_SHARE;
+  return tip;
+}
+
+/** Lean and mirror only. The flinch is added after aiming, in world axes. */
+function levelLance(item: WorldItem, pose: RiderPose): Lance | null {
   const join = RIG.states[pose.state];
   if (pose.fall !== null || !join || lanceOf(pose.state) === null) return null;
   // as the painter lays his key: on his seat, as wide as the turn's share (mirrored for the left), then turned by the lean on his side
@@ -766,8 +783,8 @@ export function lanceAt(item: WorldItem, now: number, sinceEnd?: number, p: Ride
   const cos = Math.cos(join.lean), sin = Math.sin(join.lean) * side;
   const ahead = RIG.lance[0]! * w, down = RIG.lance[1]!;
   return {
-    x: item.x + pose.dx + join.seat[0]! * w + ahead * cos - down * sin,
-    y: item.y + pose.dy + join.seat[1]! - join.rise + ahead * sin + down * cos,
+    x: item.x + join.seat[0]! * w + ahead * cos - down * sin,
+    y: item.y + join.seat[1]! - join.rise + ahead * sin + down * cos,
     side, key: pose.state,
   };
 }
@@ -793,9 +810,9 @@ export interface AimStart {
  * not start at his side while it flies up or down`). He keeps his two sides and his level lance, so the painted
  * point (`lanceAt`, `muzzleAt`) stands at his side whatever the direction; this turns that point about his
  * middle to the direction asked:
- *  - HIS MIDDLE is his place on the ground, thrown with his picture by a hit, at the height of the painted point;
+ *  - HIS MIDDLE is his place on the ground at the height of the unflinched point;
  *    THE REACH is how far the painted point stands ahead of it. The answer is the middle and the reach along
- *    `dir`: a circle about him on which the painted point itself lies.
+ *    `dir`. Only then add the lance tip's flinch in world axes. The muzzle never flinches.
  *  - `dir` is a direction on the state's ground (x to the right, y down the screen), as `rider.dir` gives it. Its
  *    length is not asked to be one: it is brought to one here. A `dir` of no length answers the painted point.
  *  - AIMED LEVEL TO THE SIDE HE FACES it is the painted point itself, so a level strike begins where it always
@@ -806,13 +823,31 @@ export interface AimStart {
  * root a forward weapon at his place on the ground, and nothing here is part of a hit.
  */
 export function aimAt(item: WorldItem, now: number, dir: { readonly x: number; readonly y: number }, from: AimFrom, sinceEnd?: number, p: RiderPlan = riderPlan()): AimStart | null {
-  const painted = from === 'lance' ? lanceAt(item, now, sinceEnd, p) : muzzleAt(item, now, sinceEnd, p);
+  if (item.form === SAFETY_RING) return null;
+  const pose = from === 'lance' ? poseAt(item, now, p, undefined, sinceEnd) : null;
+  const painted = pose ? levelLance(item, pose) : muzzleAt(item, now, sinceEnd, p);
   if (!painted) return null;
-  const mid = item.x + poseAt(item, now, p, undefined, sinceEnd).dx;
+  const mid = item.x;
   const reach = Math.abs(painted.x - mid);
   const long = Math.hypot(dir.x, dir.y);
   const ux = long > 0 ? dir.x / long : painted.x < mid ? -1 : 1, uy = long > 0 ? dir.y / long : 0;
-  return { x: mid + ux * reach, y: painted.y + uy * reach, from, key: painted.key };
+  return {
+    x: mid + ux * reach + (pose ? pose.dx * LANCE_SHARE : 0),
+    y: painted.y + uy * reach + (pose ? pose.dy * LANCE_SHARE : 0),
+    from, key: painted.key,
+  };
+}
+
+// LR69: a live flinch goes out and back in the authored duration. Integrate a trapezoid
+// of speed on each half: accelerate and brake over a tenth each, cruise between. Divide
+// by its area so the peak is exactly one. Zero velocity at contact, reversal and return.
+function liveFlinch(t: number): number {
+  const u = 2 * Math.min(t, 1 - t);
+  const ramp = 1 / 10;
+  const area = 1 - ramp;
+  if (u < ramp) return u * u / (2 * ramp * area);
+  if (u > 1 - ramp) return 1 - (1 - u) ** 2 / (2 * ramp * area);
+  return (u - ramp / 2) / area;
 }
 
 export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(), m: RiderMoment = momentOf(item), sinceEnd?: number, flashing?: string): RiderPose {
@@ -884,16 +919,20 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(),
   // throw is the plan's own for it, `reduce_motion_rider_hit_jolt_L`, in the recoil's place over the same
   // ticks, and nothing is timed by `reduce_motion_rider_hit_tint_s`. To undo: `far`'s first line.
   let dx = 0, dy = 0;
-  if (m.hitAt !== undefined && p.recoilTicks > 0) {
+  const aura = down || struck || fall ? 0 : auraLight(item, m.steady, now);
+  // The struck pose holds through the lethal flash. The fall has its own keys, and a rise
+  // must not replay the last hit simply because the world's tick stood under the prompt.
+  if (!fall && !down && !aura && m.hitAt !== undefined && p.recoilTicks > 0 && now < m.hitAt + p.recoilTicks) {
     const t = (now - m.hitAt) / p.recoilTicks;
     if (t >= 0 && t < 1) {
-      const far = (m.steady ? p.steadyJoltL : p.recoilL) * (1 - t);
+      // The death moment holds the original struck key at the stopped world tick.
+      // Keep its throw and the steady option independent of the live stroke.
+      const far = (m.steady ? p.steadyJoltL : p.recoilL) * (struck || m.steady ? 1 - t : liveFlinch(t));
       dx = Math.cos(item.angle) * far;
       dy = Math.sin(item.angle) * far;
     }
   }
   // a rider at no health has no safety to show
-  const aura = down || struck || fall ? 0 : auraLight(item, m.steady, now);
   // PICK (rule 7 of kit/addenda/012-sizes-and-lengths.md, l.42: the outline is of `the safety which that hit
   // starts`; the hit that felled him starts none, and through the safety of a rise no hit lands,
   // game-plan/GAME-PLAN-exact-rules.md l.95, G2): while the aura stands it is the safety's picture, and no
@@ -1142,10 +1181,24 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       const k = p.shadowWL / shadow.wL;
       sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * k, shadow.hL * k, 0, p.shadowRgb, p.shadowAlpha, shadow.ax, shadow.ay);
     }
-    const x0 = item.x + pose.dx, y0 = item.y + pose.dy;
+    // All passes of the full-width seated key share one chart. A proof's narrow flip keeps
+    // the row bend. The cape follows the collar separately; the saddle stays fixed.
+    const bend: PictureBend | undefined = pose.dx || pose.dy
+      ? { dx: pose.dx, dy: pose.dy, from: 0, to: HELM_Y, ...(Math.abs(w) === 1 ? { seated: true as const } : {}) } : undefined;
+    const seat = [join.seat[0]!, join.seat[1]! - join.rise];
+    const cos = Math.cos(join.lean), sin = Math.sin(join.lean);
+    const collar = [seat[0]! + RIG.collar[0]! * cos - RIG.collar[1]! * sin, seat[1]! + RIG.collar[0]! * sin + RIG.collar[1]! * cos];
+    // All passes share these exact anchors. Add the world offset after the turn, never through w.
+    const xAt = (at: readonly number[]): number => item.x + at[0]! * w + (at === collar ? pose.dx * COLLAR_SHARE : 0);
+    const yAt = (at: readonly number[]): number => item.y + at[1]! + (at === collar ? pose.dy * COLLAR_SHARE : 0);
     const one = (name: string, at: readonly number[], rot: number, share = 1, tint = WHITE, add = false): void => {
       const f = frames(name);
-      if (f) sink.picture(name, x0 + at[0]! * w, y0 + at[1]!, f.wL * w, f.hL, rot * side, tint, share, f.ax, f.ay, add ? true : undefined);
+      if (!f) return;
+      if (bend && at === seat) {
+        sink.picture(name, xAt(at), yAt(at), f.wL * w, f.hL, rot * side, tint, share, f.ax, f.ay, add ? true : undefined, undefined, bend);
+      } else {
+        sink.picture(name, xAt(at), yAt(at), f.wL * w, f.hL, rot * side, tint, share, f.ax, f.ay, add ? true : undefined);
+      }
     };
     // Part (a), HIS BODY, A LIGHT WITH A SIDE (work/manager/BUILD-48.md, in the lead's mail of Dec 4, 2026, 6:12 AM
     // MT: `The even band goes from his body. His body may keep gold only as a light with a side ... from above and
@@ -1167,11 +1220,6 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
         if (look.auraHigh > 0) one(`${part}/rim-${key}`, at, rot, look.auraHigh * light, p.aura.gold, true);
       }
     };
-    // the knight rides the stride: lifted out of the saddle by the key's `rise`, leaning by its `lean` about
-    // his seat; the cape hangs from his collar, which leans with him
-    const seat = [join.seat[0]!, join.seat[1]! - join.rise];
-    const cos = Math.cos(join.lean), sin = Math.sin(join.lean);
-    const collar = [seat[0]! + RIG.collar[0]! * cos - RIG.collar[1]! * sin, seat[1]! + RIG.collar[0]! * sin + RIG.collar[1]! * cos];
     // THE DEATH MOMENT: the horse's key is turned about its hind hoof (`fallAt`); its place, its poll and its dock
     // go round that hoof with it, the mane turns with the neck, the tail hangs from the turned dock by its own turn.
     const here = turnedAbout([0, 0], pose.pivot, pose.turn);
@@ -1241,7 +1289,13 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const shape = (part: string, key: string, x: number, y: number, rot: number, tint: number, share: number, add: boolean | undefined, whole: boolean): void => {
       if (whole) {
         const made = sink.shapeOf ? frames(`${part}/${key}`) : null;
-        if (made && sink.shapeOf) sink.shapeOf(`${part}/${key}`, x, y, made.wL * w, made.hL, rot * side, tint, share, made.ax, made.ay, add);
+        if (made && sink.shapeOf) {
+          if (bend && part === KNIGHT && key === 'knight') {
+            sink.shapeOf(`${part}/${key}`, x, y, made.wL * w, made.hL, rot * side, tint, share, made.ax, made.ay, add, bend);
+          } else {
+            sink.shapeOf(`${part}/${key}`, x, y, made.wL * w, made.hL, rot * side, tint, share, made.ax, made.ay, add);
+          }
+        }
         return;
       }
       const name = `${part}/flash-${key}`;
@@ -1252,7 +1306,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       const lay = (part: string, key: string, at: readonly number[], rot: number, whole = true): void => {
         for (let i = 0; i < RING_LAYS; i++) {
           const a = (i / RING_LAYS) * TURN;
-          shape(part, key, x0 + at[0]! * w + Math.cos(a) * far, y0 + at[1]! + Math.sin(a) * far, rot, tint, share, add, whole);
+          shape(part, key, xAt(at) + Math.cos(a) * far, yAt(at) + Math.sin(a) * far, rot, tint, share, add, whole);
         }
       };
       if (farWing) lay(MOUNT, farWing[0], farWing[1], farWing[2]);
@@ -1280,14 +1334,14 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       if (share !== undefined) return;
       if (offer) {
         if (body > 0) {
-          shape(part, key, x0 + at[0]! * w, y0 + at[1]!, rot, p.flashRgb, body, undefined, key !== frost && key !== wing);
+          shape(part, key, xAt(at), yAt(at), rot, p.flashRgb, body, undefined, key !== frost && key !== wing);
           if (edged && offer.edge) one(`${part}/edge-${key}`, at, rot);
         }
         if (glow > 0) one(`${part}/rim-${key}`, at, rot, glow, p.flashRgb, true);
         return;
       }
       if (lit > 0) {
-        shape(part, key, x0 + at[0]! * w, y0 + at[1]!, rot, p.flashRgb, lit, undefined, key !== frost && key !== wing);
+        shape(part, key, xAt(at), yAt(at), rot, p.flashRgb, lit, undefined, key !== frost && key !== wing);
         if (edged && line === 'edge' && hurt && pose.hurt > 0) one(`${part}/edge-${key}`, at, rot);
       }
     };
@@ -1338,7 +1392,8 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       const horse = frames(`${MOUNT}/horse-${pose.state}`);
       const riseL = p.aura.riseL ?? (halt && knight ? knight.ay * knight.hL + halt.rise - halt.seat[1]! : 0);
       const helm = knight ? knight.ay * knight.hL * look.fleckHelm : 0;
-      const crown = pose.fall || !knight ? [] : [[seat[0]! + helm * sin, seat[1]! - helm * cos], collar, join.dock].map((at) => [(pose.dx + at[0]! * w), -(pose.dy + at[1]!)]);
+      // A rise has no hit bend. In particular the croup belongs to the mount, not the knight.
+      const crown = pose.fall || !knight ? [] : [[seat[0]! + helm * sin, seat[1]! - helm * cos], collar, join.dock].map((at) => [at[0]! * w, -at[1]!]);
       flecks.push(...flecksAt(item.stateSince, sink.now ?? 0, p.aura.acrossL === undefined ? undefined : p.aura.acrossL * HALF, (horse ? horse.wL : 0) * HALF, riseL, look, crown));
     }
     const rising = (under: boolean): void => {

@@ -6,7 +6,7 @@
 // each held by its own tests. The one length used is the plan's own outset; no number of the game is typed.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import type { WorldSink } from '../../../src/contracts/world';
+import type { PictureBend, WorldSink } from '../../../src/contracts/world';
 import { readLimit } from '../integration/limits';
 
 readLimit();
@@ -65,10 +65,15 @@ describe('WorldSink.shapeOf: a frame\'s own alpha in one colour, laid where and 
 
   it('is `picture`\'s own list of numbers, without the foot\'s cut that came after it, and gives nothing back (held by tsc)', () => {
     type Call = NonNullable<WorldSink['shapeOf']>;
-    // `cutFoot` (Dec 5, 2026) is the last of `picture`'s numbers and none of `shapeOf`'s: a flash is laid whole.
-    type PictureBefore = Required<Parameters<WorldSink['picture']>> extends [...infer Head, number] ? Head : never;
-    const asPicture: Required<Parameters<Call>> extends PictureBefore ? true : false = true;
-    const pictureAs: PictureBefore extends Required<Parameters<Call>> ? true : false = true;
+    // Both calls can bend, but only picture can cut the foot: a flash is laid whole.
+    type Frame = [
+      frame: string, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number,
+      ax?: number, ay?: number, add?: boolean,
+    ];
+    type Actual = [Parameters<WorldSink['picture']>, Parameters<Call>];
+    type Expected = [[...Frame, cutFoot?: number, bend?: PictureBend], [...Frame, bend?: PictureBend]];
+    const asPicture: Actual extends Expected ? true : false = true;
+    const pictureAs: Expected extends Actual ? true : false = true;
     const nothing: ReturnType<Call> extends void ? true : false = true;
     const optional: undefined extends WorldSink['shapeOf'] ? true : false = true;
     expect([asPicture, pictureAs, nothing, optional]).toEqual([true, true, true, true]);

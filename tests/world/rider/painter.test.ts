@@ -1,6 +1,7 @@
 // The painter of the knight on the Destrier: what it lays, in which order, by which clock, and that it keeps no memory.
 import { describe, expect, it, vi } from 'vitest';
-import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
+import type { PictureBend, WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
+import { collarShare } from './seated-marks';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import { stepHz } from '../../../src/sim/contract/ticks';
 import { FLAG } from '../../../src/world/index';
@@ -15,13 +16,21 @@ const LIMIT_MS = 60_000;
 vi.setConfig({ testTimeout: LIMIT_MS });
 
 const item = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'rider', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 1, flags: 0, speed: 5, ...over });
-type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; add: boolean };
+type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; add: boolean; bend?: PictureBend };
 // THE WHITE SHAPE OF A WHOLE KEY IS MADE AT THE DRAW (the sink's `shapeOf`, src/contracts/world.ts; no pack holds its
 // `flash-` frame since the lead's ruling of Dec 4, 2026, 11:03 PM MT): this file's sink has the word and reads a shape
 // under the name `<part>/flash-<key>`, the name its stored frame had, so every expect stands as written.
 function sink(now: number, sinceEnd?: number): { laid: Laid[]; sink: WorldSink } {
   const laid: Laid[] = [];
-  return { laid, sink: { now, ...(sinceEnd === undefined ? {} : { sinceEnd }), add: () => { throw new Error('the painted rider lays no stand-in shape'); }, picture: (frame, x, y, sx, sy, rot, tint, alpha, _ax, _ay, add) => { laid.push({ frame, x, y, sx, sy, rot, tint, alpha, add: add === true }); }, shapeOf: (frame, x, y, sx, sy, rot, tint, alpha, _ax, _ay, add) => { laid.push({ frame: frame.replace('/', '/flash-'), x, y, sx, sy, rot, tint, alpha, add: add === true }); } } };
+  return { laid, sink: { now, ...(sinceEnd === undefined ? {} : { sinceEnd }),
+    add: () => { throw new Error('the painted rider lays no stand-in shape'); },
+    picture: (frame, x, y, sx, sy, rot, tint, alpha, _ax, _ay, add, _cut, bend) => {
+      laid.push({ frame, x, y, sx, sy, rot, tint, alpha, add: add === true, bend });
+    },
+    shapeOf: (frame, x, y, sx, sy, rot, tint, alpha, _ax, _ay, add, bend) => {
+      laid.push({ frame: frame.replace('/', '/flash-'), x, y, sx, sy, rot, tint, alpha, add: add === true, bend });
+    },
+  } };
 }
 const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 0.9 });
 const paint = (over: Partial<WorldItem>, now: number, frames: FrameBook = every, sinceEnd?: number): Laid[] => {
@@ -307,19 +316,27 @@ describe('the painter of the knight on the Destrier', () => {
     for (const k of rig.halt) expect([states[k]!.rise, states[k]!.lean]).toEqual([0, 0]);
   });
 
-  it('is thrown rider_hit_recoil_L away from the hit and is back after rider_hit_recoil_s; the shadow stays', () => {
+  it('flinches rider_hit_recoil_L at the helm and is back after rider_hit_recoil_s; horse and shadow stay', () => {
     const far = settingNumber('rider_hit_recoil_L');
     const ticks = settingNumber('rider_hit_recoil_s') * hz;
     const angle = 2;
     const horse = (laid: Laid[]): Laid => laid.find((l) => l.frame.startsWith(`${MOUNT}/horse-`))!;
     const first = paint({ hitAt: 300, angle }, 300);
     expect(first[0]).toMatchObject({ frame: SHADOW_FRAME, x: 3, y: 4 });
-    expect(horse(first).x - 3).toBeCloseTo(Math.cos(angle) * far, 9);
-    expect(horse(first).y - 4).toBeCloseTo(Math.sin(angle) * far, 9);
+    const knight = (laid: Laid[]): Laid => laid.find(l => l.frame === `${KNIGHT}/knight`)!;
+    expect([horse(first).x, horse(first).y]).toEqual([3, 4]);
+    expect(knight(first).bend).toBeUndefined();
     const mid = paint({ hitAt: 300, angle }, 300 + ticks / 2);
-    expect(Math.hypot(horse(mid).x - 3, horse(mid).y - 4)).toBeCloseTo(far / 2, 9);
+    expect([horse(mid).x, horse(mid).y]).toEqual([3, 4]);
+    expect(knight(mid).bend!.dx).toBeCloseTo(Math.cos(angle) * far, 9);
+    expect(knight(mid).bend!.dy).toBeCloseTo(Math.sin(angle) * far, 9);
+    for (const phase of [0.25, 0.75]) {
+      const half = knight(paint({ hitAt: 300, angle }, 300 + ticks * phase)).bend!;
+      expect(Math.hypot(half.dx, half.dy)).toBeCloseTo(far / 2, 9);
+    }
     const after = paint({ hitAt: 300, angle }, 300 + ticks);
     expect([horse(after).x, horse(after).y]).toEqual([3, 4]);
+    expect(knight(after).bend).toBeUndefined();
     // no hit known: the item's angle is not read
     expect(horse(paint({ angle }, 300))).toMatchObject({ x: 3, y: 4 });
   });
@@ -381,7 +398,7 @@ describe('the painter of the knight on the Destrier', () => {
     expect(hurtWidth(m, 300 - QUARTER, h)).toBe(0);
     // the same width either side of the tick the plan's 0.15 s would end
     expect(hurtWidth(m, 300 + tint - 1, h)).toBe(hurtWidth(m, 300 + tint, h));
-    const thrown = poseAt(item({ hitAt: 300, angle: 2 }), 300), still = poseAt(item({ hitAt: 300, angle: 2 }), 300, plan, m);
+    const thrown = poseAt(item({ hitAt: 300, angle: 2 }), 300 + recoil / 2), still = poseAt(item({ hitAt: 300, angle: 2 }), 300, plan, m);
     expect(Math.hypot(thrown.dx, thrown.dy)).toBeCloseTo(settingNumber('rider_hit_recoil_L'), 9);
     expect(Math.hypot(still.dx, still.dy)).toBe(plan.steadyJoltL);
     expect(still.hurt).toBe(one);
@@ -639,7 +656,7 @@ describe('the painter of the knight on the Destrier', () => {
       for (const l of laid.slice(1)) expect(l.alpha).toBe(1);
       const horse = laid.find((l) => l.frame === `${MOUNT}/horse-${pose.state}`)!;
       const knight = laid.find((l) => l.frame === `${KNIGHT}/${pose.fall!.key}`)!;
-      // the horse is laid turned about its hind hooves (fall-eased.test.ts); the knight from the rider's place, thrown by the hit as the horse is
+      // The horse turns about its hind hooves. The fall is from the saddle, without the seated bend.
       const here = [pose.pivot[0]! - pose.pivot[0]! * Math.cos(pose.turn) + pose.pivot[1]! * Math.sin(pose.turn), pose.pivot[1]! - pose.pivot[0]! * Math.sin(pose.turn) - pose.pivot[1]! * Math.cos(pose.turn)];
       expect(knight.x - horse.x).toBeCloseTo(pose.fall!.at[0]! - here[0]!, 9);
       expect(knight.y - horse.y).toBeCloseTo(pose.fall!.at[1]! - here[1]!, 9);
@@ -682,27 +699,32 @@ describe('the painter of the knight on the Destrier', () => {
 
   // THE MAPPER'S ROW O673, MY PICK OF Dec 9, 2026, 3:28 PM MT: `the fall plays the same under Reduce Motion` (the plan
   // names, of the rider under Reduce Motion, the hit's jolt alone). A pin of the pick as built: green when written.
-  it('plays the fall the same under Reduce Motion: on every tick of the death moment the pictures laid with the bit are those laid without it, and where a hit felled him they differ by the hit\'s own throw alone (the setting\'s jolt in the recoil\'s place), the same for every layer', () => {
+  it('plays the same fall under Reduce Motion; only the seated bend and its collar differ during the held pose', () => {
     const steadied = (over: Partial<WorldItem>): Partial<WorldItem> => ({ ...over, flags: (over.flags ?? 0) | FLAG.reduceMotion });
     // felled by no hit the world's tick still tells (the press of Fall): the same pictures whole
     const lone = fallen({ endAt: 400 });
     for (let since = 0; since <= death; since++) expect(paint(steadied(lone), 300, every, since)).toEqual(paint(lone, 300, every, since));
     expect(paint(steadied(lone), 300, every)).toEqual(paint(lone, 300, every));
-    // felled by a hit of this tick: the shadow the same, every layer the same key, size, turn and colour, and each
-    // at the same place from the knight's own (the throw moves the whole rig and nothing in it)
+    // A held hit at angle zero: normalize only the cape's attachment and the seated bend.
     const hit = fallen({ hitAt: 300, endAt: 400 });
-    // a rounding step of this test, far under a pixel at any view: no number of the game
-    const EPS = 1e-9;
-    const fromKnight = (laid: Laid[]): Laid[] => {
-      const body = laid.filter((l) => l.frame !== SHADOW_FRAME);
-      const k = body[body.length - 1]!;
-      return body.map((l) => ({ ...l, x: Math.round((l.x - k.x) / EPS), y: Math.round((l.y - k.y) / EPS) }));
-    };
-    const ground = (laid: Laid[]): Laid[] => laid.filter((l) => l.frame === SHADOW_FRAME);
     for (let since = 0; since <= death; since++) {
       const a = paint(steadied(hit), 300, every, since), b = paint(hit, 300, every, since);
-      expect(fromKnight(a)).toEqual(fromKnight(b));
-      expect(ground(a)).toEqual(ground(b));
+      if (since >= plan.flashTicks) {
+        expect(a).toEqual(b);
+        expect(b).toEqual(paint(lone, 300, every, since));
+        continue;
+      }
+      expect(a).toHaveLength(b.length);
+      for (const [i, layer] of b.entries()) {
+        const { x, bend, ...rest } = layer;
+        const { x: stillX, bend: stillBend, ...still } = a[i]!;
+        expect(rest).toEqual(still);
+        const cape = layer.frame.startsWith(KNIGHT + '/') && layer.frame.includes('cape');
+        expect(x - stillX).toBeCloseTo(cape ? (plan.recoilL - plan.steadyJoltL) * collarShare : 0, 10);
+        const seated = layer.frame === KNIGHT + '/knight' || layer.frame === KNIGHT + '/edge-knight';
+        expect(bend?.dx ?? 0).toBe(seated ? plan.recoilL : 0);
+        expect(stillBend?.dx ?? 0).toBe(seated ? plan.steadyJoltL : 0);
+      }
     }
   });
 
