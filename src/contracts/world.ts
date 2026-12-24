@@ -1373,11 +1373,18 @@ export type WorldShape =
   | 'annulus' | 'sector' | 'fade' | 'fadeCut' | 'boxCut';
 
 /**
- * A bend of the paint alone (G1, LR69). For each point let v be its signed local distance in L down
- * from the drawing anchor, before rotation. For the knight, from = 0 at the seat and to is negative
- * at the helm. The weight is clamp((v - from) / (to - from), 0, 1): fixed at and below the seat,
- * linear up to the helm, full above it, continuous at both edges. After mirror and lean, add the
- * weighted (dx, dy) once in world L: the vector neither mirrors nor turns with the picture.
+ * A bend of the paint alone (G1, LR69). Let v be the signed local distance in L down from the
+ * drawing anchor before rotation. The row share is clamp((v - from) / (to - from), 0, 1).
+ * With no seated flag every point takes its row's share, including in the narrow proof.
+ * For the knight, from = 0 at the seat and to is negative at the helm.
+ *
+ * With seated: true, the full-width seated knight's nonzero hit uses one chart for all passes
+ * (body, edge, light and silhouettes). The seat stays fixed, the helm takes the full hit, and
+ * the collar and lance tip each keep the row share at their own mark. These shares pin the
+ * marks, not their entire rows: rigid parts move together.
+ *
+ * In either case add the share of (dx, dy) once in world L after mirror and lean. The vector
+ * neither mirrors nor turns with the picture.
  * Without a bend, picture and shapeOf draw as before.
  */
 export interface PictureBend {
@@ -1385,6 +1392,7 @@ export interface PictureBend {
   readonly dy: number;
   readonly from: number;
   readonly to: number;
+  readonly seated?: true;
 }
 
 /**
@@ -1417,6 +1425,7 @@ export interface WorldSink {
    * is drawn or counted WHOLE, as before: more is seen, never less, and a painter never takes that for a
    * fault (a measuring sink's box may be larger than the paint, never smaller). To undo: the twelfth number
    * off; every call that does not say it is as it was.
+   * The optional bend after cutFoot is PictureBend; use the same chart for shapeOf.
    */
   picture(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean, cutFoot?: number, bend?: PictureBend): void;
   /**
@@ -1425,8 +1434,9 @@ export interface WorldSink {
    * of 6:52 PM MT: the scene's own name and form): the frame's own alpha in the colour `colour` (0xRRGGBB,
    * as `add` and `wash` name it) at the strength `alpha`, laid where and as `picture` lays the frame: the
    * same frame by its name in the register, the same place, size, mirror, turn and anchor, and `add` as
-   * there. The numbers are `picture`'s own in `picture`'s order (its first eleven: `cutFoot` is not
-   * among them, a flash is laid whole); where `picture` takes a tint, this takes
+   * there. After the first eleven arguments, bend follows add directly: there is no cutFoot
+   * (a flash is laid whole). It takes the same PictureBend as the picture. Where picture takes
+   * a tint, this takes
    * the one colour every painted px of the frame is laid in, each at its own alpha times `alpha`. Nothing
    * of the frame's own colours is seen. No picture is made of it and none is kept. A frame the register
    * does not hold is not drawn.

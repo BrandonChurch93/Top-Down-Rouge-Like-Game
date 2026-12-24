@@ -6,7 +6,7 @@
 // THE WAY: a shader on the body's own batch, no filter, no picture made or kept. A picture of the scene is a
 // Sprite of the scene's own kind (FlatPicture) with one word, `flat`. The scene's own pipe (FlatPicturePipe)
 // hands it to the ENGINE'S OWN batcher, as the engine's sprite pipe does, with one number more on each of
-// its four corners; a batcher that is handed such a picture draws with the engine's own batch program and
+// its vertices; a batcher that is handed such a picture draws with the engine's own batch program and
 // one line more: where the word stands, the picture's colour is its alpha (a white shape, premultiplied),
 // and the engine's own tint and strength apply after it as to any picture. So a shape lies in the same batch
 // as the pictures and the shapes round it: it ends none, and costs no draw call.
@@ -32,6 +32,7 @@
 // Nothing here reads the machine, and nothing here is a number of the game.
 import { BatchableSprite, ExtensionType, Shader, Sprite, colorBitGl, compileHighShaderGlProgram, extensions, generateTextureBatchBitGl, getBatchSamplersUniformGroup, roundPixelsBitGl } from 'pixi.js';
 import type { InstructionSet, RenderLayer, RenderPipe, Renderer, Texture } from 'pixi.js';
+import type { RecoilChart } from './recoil';
 
 /** The name of the scene's pipe among the engine's. */
 export const FLAT_PIPE = 'duskPicture';
@@ -68,6 +69,51 @@ function flatShader(maxTextures: number): Shader {
   return s;
 }
 
+// DefaultBatchableMeshElement (Pixi 8.23). The view already placed the UVs in the atlas;
+// BatchableMesh would apply a texture matrix again. Like BatchableSprite, own no GPU buffers.
+class ChartElement {
+  readonly batcherName = 'default';
+  readonly topology = 'triangle-list';
+  readonly packAsQuad = false;
+  readonly attributeOffset = 0;
+  readonly indexOffset = 0;
+  readonly indices: Uint32Array;
+  readonly attributeSize: number;
+  readonly indexSize: number;
+  positions: Float32Array;
+  uvs: Float32Array;
+  texture: Texture;
+  roundPixels: 0 | 1 = 0;
+  _attributeStart = 0;
+  _indexStart = 0;
+  _textureId = 0;
+  _batcher!: BatchableSprite['_batcher'];
+  _batch!: BatchableSprite['_batch'];
+
+  constructor(readonly renderable: FlatPicture, chart: RecoilChart) {
+    this.texture = renderable.texture;
+    this.positions = chart.positions;
+    this.uvs = chart.uvs;
+    this.attributeSize = chart.positions.length / 2;
+    // Batcher.updateElement repacks attributes ONLY. Keep the connectivity as added, even
+    // if the view later reuses the very same typed array to clip another piece.
+    this.indices = chart.indices.slice();
+    this.indexSize = this.indices.length;
+  }
+
+  get transform() { return this.renderable.groupTransform; }
+  get blendMode() { return this.renderable.groupBlendMode; }
+  get color() { return this.renderable.groupColorAlpha; }
+
+  fits(chart: RecoilChart): boolean {
+    if (this.attributeSize * 2 !== chart.positions.length || this.indexSize !== chart.indices.length) return false;
+    for (let i = 0; i < this.indexSize; i++) if (this.indices[i] !== chart.indices[i]) return false;
+    return true;
+  }
+}
+
+type PictureElement = BatchableSprite | ChartElement;
+
 /**
  * A picture of the scene: a Sprite drawn by the scene's pipe. `flat`: it is drawn as its shape in one colour
  * (the texture's alpha, the tint's colour) and not as its picture.
@@ -75,7 +121,18 @@ function flatShader(maxTextures: number): Shader {
 export class FlatPicture extends Sprite {
   override readonly renderPipeId: string = FLAT_PIPE;
   /** What the scene's pipe handed the batcher for this picture; made at its first draw. */
-  element: BatchableSprite | null = null;
+  element: PictureElement | null = null;
+  private currentChart: RecoilChart | null = null;
+
+  get chart(): RecoilChart | null { return this.currentChart; }
+
+  /** Null restores the sprite; an empty chart draws nothing. The view can reuse arrays. */
+  setChart(chart: RecoilChart | null): void {
+    if (chart === null && this.currentChart === null) return;
+    this.currentChart = chart;
+    this.onViewUpdate();
+  }
+
   private flatWord = false;
 
   constructor(texture: Texture) {
@@ -99,14 +156,15 @@ export class FlatPicture extends Sprite {
   }
 
   override destroy(options?: Parameters<Sprite['destroy']>[0]): void {
-    this.element?.destroy();
+    if (this.element?.packAsQuad) this.element.destroy();
+    this.currentChart = null;
     this.element = null;
     super.destroy(options);
   }
 }
 
 /** What the pipe handed the batcher for a picture (the tests read it). */
-export function elementOf(pic: FlatPicture): BatchableSprite {
+export function elementOf(pic: FlatPicture): PictureElement {
   if (!pic.element) throw new Error('The picture was never handed to a batch');
   return pic.element;
 }
@@ -151,15 +209,23 @@ export class FlatPicturePipe implements RenderPipe<FlatPicture> {
   }
 
   updateRenderable(pic: FlatPicture): void {
-    const el = this.elementFor(pic);
+    const el = this.currentElement(pic);
+    if (!el) return;
     this.fresh(pic, el);
     if (pic.flat) this.withWord(el);
     el._batcher.updateElement(el);
   }
 
   validateRenderable(pic: FlatPicture): boolean {
-    const el = this.elementFor(pic);
-    return !el._batcher.checkAndUpdateTexture(el, pic.texture);
+    const el = this.currentElement(pic);
+    return !el || !el._batcher.checkAndUpdateTexture(el, pic.texture);
+  }
+
+  private currentElement(pic: FlatPicture): PictureElement | null {
+    const el = pic.element;
+    if (!el?._batcher) return null;
+    if (el.packAsQuad) return pic.chart === null ? el : null;
+    return pic.chart !== null && el.fits(pic.chart) ? el : null;
   }
 
   destroy(): void {
@@ -167,9 +233,13 @@ export class FlatPicturePipe implements RenderPipe<FlatPicture> {
     this.renderer = null;
   }
 
-  private elementFor(pic: FlatPicture): BatchableSprite {
+  private elementFor(pic: FlatPicture): PictureElement {
     let el = pic.element;
-    if (!el) {
+    if (pic.chart !== null) {
+      if (el && !el.packAsQuad && el.fits(pic.chart)) return el;
+      return pic.element = new ChartElement(pic, pic.chart);
+    }
+    if (!el?.packAsQuad) {
       el = new BatchableSprite();
       el.renderable = pic;
       el.transform = pic.groupTransform;
@@ -179,15 +249,19 @@ export class FlatPicturePipe implements RenderPipe<FlatPicture> {
   }
 
   /** What the batcher packs of the picture, as it stands now. */
-  private fresh(pic: FlatPicture, el: BatchableSprite): void {
-    el.bounds = pic.visualBounds;
+  private fresh(pic: FlatPicture, el: PictureElement): void {
+    if (el.packAsQuad) el.bounds = pic.visualBounds;
+    else {
+      el.positions = pic.chart!.positions;
+      el.uvs = pic.chart!.uvs;
+    }
     el.texture = pic.texture;
     // The engine types this number as 0 or 1; it is packed as a whole number of sixteen bits (DefaultBatcher).
     (el as { roundPixels: number }).roundPixels = pic.flat ? FLAT_WORD : 0;
   }
 
   /** The batcher that holds this element draws with the word's line from now on: a picture without the word is drawn by it as by the engine's own. */
-  private withWord(el: BatchableSprite): void {
+  private withWord(el: PictureElement): void {
     const batcher = el._batcher;
     const shader = flatShader(this.renderer!.limits.maxBatchableTextures);
     if (batcher.shader !== shader) batcher.shader = shader;

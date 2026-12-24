@@ -752,7 +752,7 @@ export interface Lance {
  *  - ON THE TICK HIS FACING CHANGES he is laid mirrored, whole (the data's `facing_flip_s` is 0, BUILD-38), and
  *    the point stands on his other side at the same height on that one tick: a jump of twice its reach ahead.
  *    (For a flip of any ticks the point follows the squashed width, as his key does.)
- *  - A hit bends the key above the seat. Its point takes the share at its own unturned height.
+ *  - The full-width seated hit moves the lance as a unit. Its point keeps its unturned height share.
  *  - IN THE DEATH MOMENT (`state` 'down'): for the white's length the point as on the tick he was struck in
  *    (he sits as he sat); then null: he is out of the saddle, his key with the lance is not laid (the lance
  *    falls with him in the fall's own keys). The rules fire nothing then.
@@ -1181,10 +1181,10 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       const k = p.shadowWL / shadow.wL;
       sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * k, shadow.hL * k, 0, p.shadowRgb, p.shadowAlpha, shadow.ax, shadow.ay);
     }
-    // Only the seated key (including its edge, light and silhouettes) bends. Its anchor never
-    // leaves the saddle. The cape is a separate rigid piece attached at the bent collar.
+    // All passes of the full-width seated key share one chart. A proof's narrow flip keeps
+    // the row bend. The cape follows the collar separately; the saddle stays fixed.
     const bend: PictureBend | undefined = pose.dx || pose.dy
-      ? { dx: pose.dx, dy: pose.dy, from: 0, to: HELM_Y } : undefined;
+      ? { dx: pose.dx, dy: pose.dy, from: 0, to: HELM_Y, ...(Math.abs(w) === 1 ? { seated: true as const } : {}) } : undefined;
     const seat = [join.seat[0]!, join.seat[1]! - join.rise];
     const cos = Math.cos(join.lean), sin = Math.sin(join.lean);
     const collar = [seat[0]! + RIG.collar[0]! * cos - RIG.collar[1]! * sin, seat[1]! + RIG.collar[0]! * sin + RIG.collar[1]! * cos];

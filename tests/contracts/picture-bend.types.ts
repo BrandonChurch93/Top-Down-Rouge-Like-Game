@@ -9,7 +9,7 @@ type Frame = [
 ];
 
 export type PictureBendChecks = [
-  Check<Equal<PictureBend, { readonly dx: number; readonly dy: number; readonly from: number; readonly to: number }>>,
+  Check<Equal<PictureBend, { readonly dx: number; readonly dy: number; readonly from: number; readonly to: number; readonly seated?: true }>>,
   Check<Equal<Parameters<WorldSink['picture']>, [...Frame, cutFoot?: number, bend?: PictureBend]>>,
   Check<Equal<Parameters<NonNullable<WorldSink['shapeOf']>>, [...Frame, bend?: PictureBend]>>,
   Check<{} extends Pick<WorldSink, 'shapeOf'> ? true : false>,

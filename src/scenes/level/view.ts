@@ -18,7 +18,8 @@ import { makeDynamicShape, makeStaticShapes } from './shapes';
 import { STAND_INS } from './standins';
 import { STAND_IN_FLAG_COLOUR } from './standin-style';
 import { layItem, standInIdsLeft } from './table';
-import { bendWeight } from './bend';
+import { bendWeight, recoilBounds } from './bend';
+import { recoilChart, type RecoilChart } from './recoil';
 import type { DynamicShape, PictureSink, ShapeName, StaticShape } from './table';
 import { frame as worldFrame, frameInfo, lookFor } from '../../world/index';
 import { endGateTick, isKnight, shotLiftL, groundAlphaMax, groundShownAt, groundUnderSmokeAt, isGroundShape, isSmokeLook, listedInMarkShare, markWashCap, smokeAlphaMax, smokeInMarkShare, smokeShownAt, MARK_OVERLAP_PAINT } from './kinds';
@@ -1791,7 +1792,8 @@ export class LevelView implements LevelScene {
       k.painted = this.painting;
     }
     // Painters may reuse their argument before this run is replayed.
-    k.bend = bend ? { from: bend.from, to: bend.to, dx: bend.dx, dy: bend.dy } : undefined;
+    k.bend = bend ? { from: bend.from, to: bend.to, dx: bend.dx, dy: bend.dy,
+      ...(bend.seated ? { seated: true as const } : {}) } : undefined;
     this.keptUsed++;
     this.run!.push(k);
   }
@@ -1991,7 +1993,7 @@ export class LevelView implements LevelScene {
   private picture(name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, flat: boolean, bend?: PictureBend): void {
     if (sx === 0 || sy === 0 || alpha <= 0) return;
     // Use the same source window for a whole bent picture, its white shape and a clipped piece.
-    if (bend && (bend.dx !== 0 || bend.dy !== 0) && bend.from !== bend.to) {
+    if (bend && (bend.dx !== 0 || bend.dy !== 0) && (bend.seated || bend.from !== bend.to)) {
       this.piece(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add, -Infinity, -Infinity, Infinity, Infinity, bend, flat);
       return;
     }
@@ -2041,7 +2043,7 @@ export class LevelView implements LevelScene {
    * layer's most where that layer is being laid), laid over or added. `own`: it wears the place's own
    * texture (a piece of a picture, `piece`), which the caller sets; else `texture`.
    */
-  private sprite(texture: Texture, alpha: number, add: boolean, own: boolean): FlatPicture {
+  private sprite(texture: Texture, alpha: number, add: boolean, own: boolean, chart: RecoilChart | null = null): FlatPicture {
     const layer = this.into;
     // PICK (game-plan/BALANCE-weapons.md l.1211, "ground effects ... never draw above this opacity anywhere,
     // so a ground danger mark under them reads"; the plan says nothing of a picture that adds light): a
@@ -2079,6 +2081,8 @@ export class LevelView implements LevelScene {
     }
     layer.used++;
     layer.pictures++;
+    // Every use of a pool slot replaces its chart, including ordinary quads and cut windows.
+    pic.setChart(chart);
     if (pic.skew.x !== 0 || pic.skew.y !== 0) pic.skew.set(0, 0);
     pic.alpha = alpha;
     pic.blendMode = add ? 'add' : 'normal';
@@ -2128,7 +2132,8 @@ export class LevelView implements LevelScene {
     if (sx === 0 || sy === 0 || alpha <= 0) return;
     const texture = frameOf(name);
     if (!texture || !(texture.width > 0) || !(texture.height > 0)) return;
-    if (texture.rotate !== 0) {
+    const seated = bend?.seated && (bend.dx !== 0 || bend.dy !== 0);
+    if (texture.rotate !== 0 && !seated) {
       this.picture(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add, flat);
       return;
     }
@@ -2159,6 +2164,37 @@ export class LevelView implements LevelScene {
     if (v0 < ty) v0 = ty;
     if (v1 > ty + th) v1 = ty + th;
     if (!(u1 > u0) || !(v1 > v0)) return;
+    if (seated) {
+      const chart = recoilChart(bend, sx, sy, rot, ax ?? anchor?.x ?? 0.5, ay ?? anchor?.y ?? 0.5,
+        u0 / w, v0 / h, u1 / w, v1 / h);
+      if (!chart.indices.length) return;
+      // Keep the geometry's original UVs intact across body, rim, edge and silhouette passes.
+      // Undo trim, then take the two axes of the actual atlas frame (including a packed turn).
+      const q = texture.uvs, uvs = new Float32Array(chart.uvs.length);
+      for (let i = 0; i < uvs.length; i += 2) {
+        const u = (Math.max(u0, Math.min(u1, chart.uvs[i]! * w)) - tx) / tw;
+        const v = (Math.max(v0, Math.min(v1, chart.uvs[i + 1]! * h)) - ty) / th;
+        uvs[i] = q.x0 + u * (q.x1 - q.x0) + v * (q.x3 - q.x0);
+        uvs[i + 1] = q.y0 + u * (q.y1 - q.y0) + v * (q.y3 - q.y0);
+      }
+      const pic = this.sprite(texture, alpha, add, false, { positions: chart.positions, uvs, indices: chart.indices });
+      pic.flat = flat;
+      pic.anchor.set(0, 0);
+      pic.position.set(x, y);
+      pic.scale.set(1, 1);
+      pic.rotation = 0;
+      pic.tint = tint;
+      // Rotation, scale and displacement already live in the indexed vertices.
+      if (this.coverLaying || this.bodyLaying || this.riderLaying || (this.solidLaying && !add)) {
+        const box = recoilBounds(chart);
+        const { x0: left, y0: top, x1: right, y1: bottom } = box;
+        if (this.coverLaying) this.cover.note(this.coverId, this.item, x, y, left, top, right, bottom, 0);
+        if (this.bodyLaying) this.laid.note(this.bodyId, this.item, x, y, left, top, right, bottom, 0);
+        else if (this.riderLaying) this.riderLaid.note(RIDER_ROW, this.item, x, y, left, top, right, bottom, 0);
+        if (this.solidLaying && !add) this.stood.picture(x, y, left, top, right, bottom, 0, alpha);
+      }
+      return;
+    }
     if (bend && (bend.dx !== 0 || bend.dy !== 0) && bend.from !== bend.to) {
       // Hinge rows in the ORIGINAL frame. Never round or renormalise at a trim, foot or part.
       // A negative sy reverses their order. Clip before splitting; no zero-width bands.

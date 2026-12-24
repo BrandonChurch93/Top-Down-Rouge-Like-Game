@@ -61,6 +61,7 @@ for (const facing of [-1, 1] as const) for (const speed of [0, plan.rideSpeed]) 
         const far = plan.recoilL * share;
         const dx = far * Math.cos(angle), dy = far * Math.sin(angle);
         if (far > 0) {
+          expect(bend?.seated).toBe(true);
           expect(bend!.from).toBe(0);
           expect(bend!.to).toBeCloseTo(helmY, 12);
           expect(bend!.dx).toBeCloseTo(dx, 12);
@@ -102,6 +103,31 @@ it('joins the live stroke with continuous velocity, including rest at its ends a
   }
 });
 
+it('charts the full-width hit including its flash rim but keeps a narrow flip on the row bend', () => {
+  const flash = { body: [1], light: [1], edge: true, own: true, pale: 'plan' as const, reduced: { body: [], light: [] } };
+  const rim = KNIGHT + '/rim-knight';
+  for (const flipTicks of [0, 2]) {
+    const draw = riderPainter(() => ({ wL: 1, hL: 2, ax: 0.5, ay: 0.9 }), undefined, true, undefined, { flash, flipTicks });
+    for (const facing of [-1, 1] as const) for (const age of [0, 0.5]) {
+      const seen = new Set<string>();
+      draw(item({ facing, since: HIT, hitAt: HIT, flags: FLAG.flash }), {
+        now: HIT + age, add() { throw new Error('stand-in'); },
+        picture(...args) {
+          const key = args[0], bend = args[12];
+          if (key === body || key === edge || key === rim) seen.add(key);
+          if (!seen.has(key) || age === 0) expect(bend).toBeUndefined();
+          else if (flipTicks === 0) expect(bend?.seated).toBe(true);
+          else {
+            expect(bend).toBeDefined();
+            expect(bend).not.toHaveProperty('seated');
+          }
+        },
+      });
+      expect(seen).toEqual(new Set([body, edge, rim]));
+    }
+  }
+});
+
 it('joins the flash, edges and both rings to the bent ink; the cape translates, never bends', () => {
   for (const flags of [FLAG.flash, FLAG.hitTint, FLAG.hitTint | FLAG.reduceMotion]) for (const age of [0, plan.recoilTicks / 4]) {
     expect(age).toBeLessThan(plan.flashTicks);
@@ -109,6 +135,7 @@ it('joins the flash, edges and both rings to the bent ink; the cape translates, 
     const knight = ink.find(([name]) => name === body)!;
     const bend = knight[12];
     const expected = flags & FLAG.reduceMotion ? plan.steadyJoltL : age === 0 ? 0 : plan.recoilL / 2;
+    expect(bend?.seated).toBe(expected === 0 ? undefined : true);
     if (expected === 0) expect(bend).toBeUndefined();
     else expect(Math.hypot(bend!.dx, bend!.dy)).toBeCloseTo(expected, 12);
     expect(ink.find(([name]) => name === edge)![12]).toEqual(bend);
