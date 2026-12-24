@@ -319,6 +319,26 @@ describe('the game\'s own build', () => {
       return seen;
     }
     const forward = reach(game);
+    // Strip geometry reads only its own lists. Keep it on the game side
+    // of the loading mark, with no path back to the screen binders.
+    const words = named('strip'), data = new Set(named('data'));
+    expect(words.length, 'the strip geometry has its own script').toBeGreaterThan(0);
+    const html = readFileSync(join(BUILT, 'index.html'), 'utf8');
+    const word = new RegExp(` ${LIST_WORD}='([^']*)'`).exec(html)?.[1];
+    expect(word, 'the built page carries the list').toBeDefined();
+    const list = JSON.parse(word!.replace(/&#39;/g, "'").replace(/&amp;/g, '&')) as { first: Record<string, number> };
+    const entry = /<script type="module"[^>]* src="\.?\/?assets\/([^"]+\.js)"/.exec(html)?.[1];
+    expect(entry, 'the page entry').toBeDefined();
+    const early = reach([entry!]), fromScreens = reach(screens.filter(f => forward.has(f)));
+    for (const file of words) {
+      expect(list.first[`assets/${file}`], file + ' is counted by its bytes').toBe(statSync(join(BUILT, 'assets', file)).size);
+      expect(forward.has(file) && fromScreens.has(file), file + ' is read by the game through the screens').toBe(true);
+      expect(early.has(file), file + ' delays the mark').toBe(false);
+      const needed = [...reach([file])].filter(dep => dep !== file);
+      expect(needed.some(dep => data.has(dep)), file + ' reads its lists').toBe(true);
+      expect(needed.filter(dep => !data.has(dep) && !['rolldown-runtime', 'preload-helper'].includes(bare(dep))),
+        file + ' asks for code outside the bundler runtime').toEqual([]);
+    }
     expect(screens.some(f => forward.has(f))).toBe(true);
     expect(reach(screens).has(game[0]!)).toBe(false);
   });
