@@ -80,7 +80,7 @@ import type { SaveStands } from '../ui/binders/g2/save-forms';
 import type { RoadScreen, Where } from './roads';
 import type { ReviewDoor } from './review-door';
 import { momentData, partsData, restData, stageData } from './hand-moment/data';
-import { asked as handAsked, shown as handShownOf, start as handStart, turned as handTurned } from './hand-moment/index';
+import { asked as handAsked, atRest as handAtRest, shown as handShownOf, start as handStart, turned as handTurned } from './hand-moment/index';
 import type { Player as HandPlayer } from './hand-moment/index';
 import { partsOf } from './hand-moment/parts';
 import { oneOpenAt } from './hand-open';
@@ -1465,7 +1465,8 @@ export function createCore(options: CoreOptions): Core {
     ours = false;
     last = { start: structuredClone(start), capRow };
     ui = runUi();
-    handPlayer = handStart();
+    // A saved hand returns at rest, without replaying its entrance (037, rule 9).
+    handPlayer = moments && taken !== undefined ? handAtRest(seenOf(taken.state, sameCard)) : handStart();
     resting = null;
     ruleStood = false;
     lessonBefore = lessonShown(sim.state);
@@ -1700,6 +1701,9 @@ export function createCore(options: CoreOptions): Core {
     steering = { x: 0, y: 0 };
     facing = undefined;
     held.push(viewInput(), { type: 'steer', x: 0, y: 0 }, { type: 'face' });
+    // A background checkpoint can catch the old page in its window rest (LR515 h).
+    // Its relay is gone. Thaw after this page's view, leaving Pause and any decision in place.
+    if (taken.state.run.frozen) held.push({ type: 'thaw' });
   }
   /**
    * THE RESULT LEFT OPEN (the keeper's row O2973; l.141, I1: "If a result was left open with no active ride,
@@ -3111,7 +3115,14 @@ export function createCore(options: CoreOptions): Core {
     // O4498: AT THE SETTLED LAYING THAT ASKS THE PAUSE, under a Pause that stands already too, what the player
     // held on the layout that is no more is at an end: the press a choice of the hand keeps, here (a stored
     // ride's is not moved); his touches, by the page, which reads the count.
-    if (asks) { turnsLaid += 1; if (!playback) handPlayer = handTurned(handPlayer); }
+    if (asks) {
+      turnsLaid += 1;
+      if (!playback) {
+        handPlayer = handTurned(handPlayer);
+        // LR515(h): a Resume pressed on the old Pause menu cannot close the one just laid.
+        if (sim.state.run.pause?.stage === 'menu') held = held.filter((body) => body.type !== 'resume');
+      }
+    }
     if (asks && sim.state.run.pause === null) { deaf.owed(); held.push({ type: 'pause' }); }
   }
 
@@ -4216,6 +4227,10 @@ export function createCore(options: CoreOptions): Core {
     promptCaps,
     setControllerLost(lost) {
       if (sim === null || sim.state.run.end !== null || playback || halted) return;
+      // I5: return to Pause, even if Resume was pressed but had not reached the rules.
+      if (lost && !ui.controllerLost && sim.state.run.pause?.stage === 'menu') {
+        held = held.filter((body) => body.type !== 'resume');
+      }
       ui.controllerLost = lost;
     },
     step,
