@@ -1,0 +1,91 @@
+// 037:6, 038, 056. H10 can retire the lesson's strip, not the combat
+// rows. Reframe only the fresh ordinary hand, never a held source or
+// the Banish prompt above it.
+import type { State } from '../sim/contract/index';
+import { bindHud, bossStands, each } from './bind';
+import { handCards } from './binders/hand-parts';
+import { uprightCarrier } from './binders/level_up';
+import { takesPress } from './compose';
+import { formMoment, HAND_STANDARD, runScreen } from './flow';
+import inputs from './lay-hand.inputs.json';
+import { loadedLayout, type LayoutElement as E, type LayoutFile } from './layouts';
+import { LiveLesson, type RunUiFacts } from './run-moments';
+
+const top = (e: E) => e.box![1]!;
+const bottom = (e: E) => top(e) + e.box![3]!;
+
+export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, ui: RunUiFacts): LayoutFile {
+  const h = state.run.overlay, m = ui.handMoment, mode = ui.handMode;
+  if (h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 1 || h.cards.length !== 3
+      || state.xp.handsShown !== h.handNo || state.xp.level !== h.level || state.xp.handQueue.length
+      || state.run.pause || state.run.frozen || state.run.end || bossStands(state)
+      || ui.controllerLost || ui.handDetail || ui.handLessonBefore || ui.lesson?.device !== 'touch'
+      || (ui.handChain && (ui.handChain.from !== 1 || ui.handChain.to !== 1))
+      || (m && (m.name !== 'rest' || m.before || m.chosen !== null || m.parts.swap !== null
+        || m.parts.flight != null || m.parts.slotLit || m.parts.tools !== 1 || m.stage.centre !== 0
+        || !m.parts.cards.every(c => c.light === 1 && c.rise === 1 && !c.fall && c.pulse === null)))
+      || (mode !== 'pick' && mode !== 'hold' && mode !== 'banish')
+      || source.elements === page.elements || 'lessonLane' in source) return page;
+
+  const live = LiveLesson.geometry(ui.lesson, state, ui), family = source.shape;
+  if (!live || uprightCarrier(live.window, live.layout) !== 'reference') return page;
+  const pct = live.textPct, question = h.banishAsk !== null, { id, moment } = runScreen(state, ui);
+  if (question && (mode !== 'banish' || !h.cards[h.banishAsk!]?.isNew)) return page;
+  if (!moment || id !== (question ? 'banish_confirm' : HAND_STANDARD.id)
+      || moment !== (question ? 'banish_new' : mode === 'pick' ? HAND_STANDARD.moment : 'hand_pick_' + mode)) return page;
+  const native = loadedLayout(id, formMoment(id, moment, family, pct), family, pct);
+  if (!native || (source !== native && JSON.stringify(source) !== JSON.stringify(native))) return page;
+  const hud = loadedLayout('hud', 'hud_wave', family, pct);
+  if (!hud || hud.shape !== family || hud.text_scale !== source.text_scale) return page;
+  const wave = structuredClone(hud.elements);
+  bindHud(wave, state);
+  const gear = wave.filter(e => !e.hidden && /^(weapon|relic) slot /.test(e.name));
+  if (gear.length !== 12 || gear.some(e => e.part !== 'slot.hud' || e.pin !== 'top_left' || !e.box)
+      || [...each(gear)].some(e => e.clip || e.control || takesPress(e))) return page;
+
+  const all = page.elements, ask = all.findIndex(e => e.dim === 'panel');
+  if (question !== (ask >= 0)) return page;
+  const end = question ? ask : all.length;
+  const hand = all.slice(0, end).filter(e => e.name !== 'build strip');
+  const shade = hand.find(e => e.dim === 'play'), panel = hand.find(e => e.name === 'panel');
+  const head = panel?.children, crest = head?.find(e => e.name === 'panel head crest');
+  const sprig = crest?.children?.find(e => e.part === 'panel.crest');
+  const word = head?.find(e => e.name === 'panel head word');
+  const rule = head?.find(e => e.name === 'panel head rule');
+  const cards = handCards(hand), tools = hand.filter(e => e.kind === 'tool');
+  if (!shade || !panel?.box || !head || !crest?.box || !sprig?.box || !word?.box || !rule?.box
+      || cards.length !== h.cards.length || tools.length !== inputs.tools.order.length) return page;
+
+  // Only the narrow centre seal rises above the frame. Keep both
+  // sprigs on its rim and move the title's depth marks with its rule.
+  const air = inputs.rule.rows_clear_pt, rim = Math.max(...gear.map(bottom)) + air;
+  const lift = -top(sprig), move = lift + crest.box[3]! + air - top(word);
+  const start = rim + bottom(rule) + move, stop = Math.min(...tools.map(top));
+  const body = hand.filter(e => !e.hidden && (cards.includes(e) || e.part === 'plate.lesson' || e.name === 'pick step caption'));
+  let first = Infinity, last = -Infinity;
+  function measure(e: E, y: number): void {
+    if (e.hidden) return;
+    if (e.box) {
+      first = Math.min(first, y + top(e));
+      last = Math.max(last, y + bottom(e));
+      y += top(e);
+    }
+    for (const k of e.children ?? []) measure(k, y);
+  }
+  for (const e of body) measure(e, 0);
+  const gap = (stop - start - (last - first)) / 2;
+  if (!(gap >= air && Number.isFinite(gap))) return page;
+
+  // Share untouched branches; the fitted route still owns the stock binding.
+  const placed = (e: E, y: number): E => ({ ...e, box: e.box!.map((v, i) => i === 1 ? y : v) });
+  const frame = placed(panel, rim);
+  frame.box![3] = bottom(panel) - rim;
+  frame.children = head.map(e => !e.box ? e : placed(e, e === crest ? lift : top(e) + move));
+
+  // Retain the hand's own pinned readouts behind its existing shade.
+  // The native homes stay pinned, so the composer applies the safe origin once.
+  const field = hand.filter(e => e.pin || e === hand[0]);
+  const front = hand.filter(e => !e.pin && e !== hand[0] && e !== shade)
+    .map(e => e === panel ? frame : body.includes(e) ? placed(e, top(e) + (start + gap - first)) : e);
+  return { ...page, elements: [...field, shade, ...gear, ...front, ...all.slice(end)] };
+}

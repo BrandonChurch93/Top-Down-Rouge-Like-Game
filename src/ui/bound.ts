@@ -21,6 +21,7 @@ import { loadedLayout } from './layouts';
 import type { LayoutElement, LayoutFile } from './layouts';
 import type { RunUiFacts } from './run-moments';
 import { secondTransept } from './lay-second-transept';
+import { uprightGear } from './lay-upright-gear';
 
 const found = import.meta.glob<BinderModule>('./binders/*.ts', { eager: true });
 
@@ -59,7 +60,8 @@ export function boundHandFrame(elements: LayoutElement[], frame: RunUiFacts['han
  * carried. That test is not turned (the lead's cap98). To undo the PICK: `state !== null &&` in the last line.
  * To undo: `hand`, `handAtRest`, their two uses below and the three imports they read.
  */
-export function bound(screen: string, file: LayoutFile, state: State | null, ui: RunUi, live: boolean, sibling: (moment: string) => LayoutFile | null = () => null, view?: unknown, flashing?: string, route?: 'presenter', secondPad = true): LayoutFile {
+export function bound(screen: string, file: LayoutFile, state: State | null, ui: RunUi, live: boolean, sibling: (moment: string) => LayoutFile | null = () => null, view?: unknown, flashing?: string, route?: 'presenter', secondPad = true,
+  upright?: false | ((stock: LayoutFile) => void)): LayoutFile {
   // SCREENS-run, 24; LR498 (6). The Pause before the last shade is the planning's example, not
   // part of the prompt. Over live play the dim is local (no such shade): bind the HUD as usual.
   if (live && state !== null && screen === LOST) {
@@ -81,6 +83,11 @@ export function bound(screen: string, file: LayoutFile, state: State | null, ui:
   const tablet = native !== null && (file === native || JSON.stringify(file) === JSON.stringify(native));
   const ordinary = bindOne(screen, file, state, ui, live, sibling, view, flashing, tablet);
   if (tablet && state) return ordinaryTabletRows(ordinary, state, ui as RunUiFacts);
+  if (upright !== false && route === 'presenter' && live && state && file.shape === 'upright_phone'
+      && screen === file.screen_id && (screen === HAND_STANDARD.id || screen === 'banish_confirm') && !underTrouble(sibling)) {
+    upright?.(ordinary);
+    return uprightGear(file, ordinary, state, ui as RunUiFacts);
+  }
   if (live && state && file.shape === 'computer' && screen === file.screen_id && state.run.overlay?.kind === 'hand')
     // The live presenter must start with stock. A refused projection
     // must never inherit an ordinary first-card receipt.

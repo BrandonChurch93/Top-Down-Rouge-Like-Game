@@ -1534,8 +1534,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       && !!galleryPad && !handBlocked(galleryPad) && !leavingPage && !porchOwner
       && !pick && !rest && !taps.other(Number.NaN) && margin.noOtherPointer() && !ordinaryContact()
       && [...lifts.sources()].every(code => PAD_SOURCES.includes(code)) && forms.state(lay.family, pct) === 'held';
-    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, room.file, state, facts, !core.fixed(), room.sibling, core.view(), core.flashing(), 'presenter', secondPad);
-    const uprightBound = laid;
+    // The fitted owner must still decide from its own unmodified binding.
+    let stockHand: LayoutFile | undefined;
+    let laid = plated ? plateView(whole, core.under().id) : bound(screen.id, room.file, state, facts, !core.fixed(), room.sibling, core.view(), core.flashing(), 'presenter', secondPad,
+      !driven && !fades && !troubled && (stock => { stockHand = stock; }));
+    const uprightBound = stockHand ?? laid;
     // UNDER THE FALLEN PROMPT THE CLEAR PATCH STANDS ON THE RIDER (row O1381; src/ui/revive-patch.ts, floor reader
     // 7's; SCREENS-run.md l.1129): the carried ground's clear patch is written with its middle on the rider's ground
     // pivot as the view shows it, after the binder's work. The ride stands still under the prompt, so the place
