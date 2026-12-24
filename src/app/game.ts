@@ -26,7 +26,7 @@ import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/
 import type { MainView } from '../ui/binders/main_menu';
 import { screens as REVIVE_SCREENS } from '../ui/binders/revive_prompt';
 import { STANDS, TURNED } from '../ui/binders/g2/turn';
-import { barKindOf, barMomentsOf, barsHeld, holdAllBars, holdBars, hudRowShare } from '../ui/hud-top';
+import { allBarsHeld, barKindOf, barMomentsOf, barsHeld, holdAllBars, holdBars, hudRowShare } from '../ui/hud-top';
 import { thinUnder } from '../ui/slots-thin';
 import { markerBodies, smallBarParts } from '../ui/small-bar-part';
 import type { BarKind } from '../ui/hud-top';
@@ -1277,6 +1277,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const whole = kit.tally?.() ?? { asked: 0, come: 0 };
     return [
       forms.tally(core.layout().family, core.store.textSizePct()),
+      // RIDE also waits for everyBar(), beyond this window’s forms. Count that wait
+      // once while incomplete, not every layout again or any speculative preload.
+      { asked: allBarsHeld() ? 0 : 1, come: 0 },
       world.landParts(at.level),
       { asked: at.list.length, come: at.list.filter((address) => kit.texture(address) !== undefined || failed.has(address)).length },
       { asked: whole.asked - at.kit, come: whole.come - at.kit },
