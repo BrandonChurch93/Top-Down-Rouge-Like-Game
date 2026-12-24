@@ -87,7 +87,7 @@ function advance(c: Core, done: () => boolean, pursue = false) {
   expect(done()).toBe(true);
 }
 
-function bind(c: Core) {
+function bind(c: Core, pct = 150) {
   const state = c.state()!, facts = c.ui(), screen = c.screen(), lay = c.layout();
   const held = (id: string, moment: string) => loadedLayout(id, moment, family, pct);
   const sibling = (m: string) => held(screen.id, m);
@@ -104,7 +104,7 @@ function bind(c: Core) {
   return { room, state, facts, view: c.view(), flashing: c.flashing(), original, ordinary, keyOf, dress, composePage };
 }
 
-function title(c: Core, focus: Focus) {
+function title(c: Core, focus: Focus, pct = 150) {
   const screen = c.screen(), lay = c.layout();
   expect(screen).toMatchObject({ id: 'title', moment: 'first_ride' });
   expect([c.state(), lay.family, c.store.textSizePct(), c.window().touch]).toEqual([null, family, pct, true]);
@@ -156,7 +156,7 @@ type Rest = { id: string; enabled: boolean; pointer: number; allow?: TabletLift 
 
 // Only the unscrolled, uncovered live hand. No wait, controller loss, prompt,
 // slider or list here. The real app decisions run both before and after refresh.
-function surface(c: Core, focus: Focus) {
+function surface(c: Core, focus: Focus, pct = 150) {
   const taps = new TapWatch(), stick = playerStick(k => c.store.setting(k));
   stick.fit(c.layout().scale * c.window().deviceScale);
   let last: Picture | null = null, glass: Picture | null = null, stale = false;
@@ -183,7 +183,7 @@ function surface(c: Core, focus: Focus) {
   }
   function refresh(): Picture {
     stale = false;
-    const r = bind(c), { room, ordinary } = r;
+    const r = bind(c, pct), { room, ordinary } = r;
     let file: LayoutFile | null = null;
     const composePage = (laid: LayoutFile) => { file = laid; return r.composePage(laid); };
     function kitHolds(page: Composed) {
@@ -405,6 +405,92 @@ function literal(p: Picture, s: string, owner?: Rect) {
       Math.max(width(row, t.sizePx), width(row, t.sizePx, i + 1 < lines.length)) + extra <= t.rect.width + .001);
   });
 }
+
+// Count every visible word on the ordinary rows, not just type large
+// enough for the fitted DPR 3 deal. Focus can return that deal to rows.
+for (const [size, width, height, deviceScale, motion] of [
+  [150, 852, 393, 1, 'on'], [150, 852, 393, 1, 'off'], [100, 852, 393, 1, 'on'],
+  [125, 852, 393, 1, 'on'], [150, 844, 390, 1, 'on'], [150, 852, 393, 2, 'on'], [150, 852, 393, 3, 'on'],
+] as const) it('ordinary sideways: one rim New ' + [size, width, height, deviceScale, motion].join('/'), async () => {
+  await loadLayout('title', 'first_ride', family, size);
+  await forms.hold(family, size, true);
+  const saves = createSaves({ door: memoryDoor(new Map()) });
+  expect(await saves.open()).toMatchObject({ status: 'saved', local: 'new' });
+  const c = createCore({ seed: SEED, window: { name: null, width: width * deviceScale, height: height * deviceScale,
+    deviceScale, touch: true, insets: { top: 0, right: 0, bottom: 0, left: 0 } }, handMoment: true, saves });
+  c.setTextSize(size);
+  c.setReduceMotion(motion);
+  const focus = new Focus();
+  c.onLandAsk = () => {};
+  title(c, focus, size);
+  c.landAnswer(true);
+  const app = surface(c, focus, size);
+  advance(c, () => !!hand(c));
+  app.draw(app.refresh());
+  const state = c.state()!, h = hand(c)!;
+  advance(c, () => c.ui().handMoment?.name === 'rest' && state.run.gateTick >= h.inputFrom);
+  expect(c.screen()).toMatchObject(HAND_STANDARD);
+  expect([h.handNo, h.op, state.xp.level, c.ui().lesson?.device, c.ui().handOpen, c.ui().handFocus ?? null,
+    c.layout().family, c.layout().pxPerUnit, c.store.reduceMotionWord()]).toEqual([
+    1, 1, 2, 'touch', size === 100 ? null : 0, null, family, deviceScale * Math.min(1, height / 393), motion]);
+  expect(h.cards.map(x => x.item)).toEqual(['knight_lance', 'blight_curse', 'relic_trolls_heart']);
+  const fresh = (p: Picture) => ink(p).filter(i => label(i) === words('run.card.badge_new'));
+  if (deviceScale === 3) {
+    const fitted = app.refresh();
+    app.draw(fitted);
+    expect(fitted.fitted).toBe(true);
+    expect(fresh(fitted)).toHaveLength(3);
+    c.handFocus(target(fitted, 'card:0'));
+    const focused = app.refresh();
+    app.draw(focused);
+    expect(focused.fitted).toBe(false);
+    expect.soft(fresh(focused).length).toBe(3);
+    c.handFocus(null);
+  }
+  const rest = app.refresh();
+  app.draw(rest);
+  expect(rest.fitted).toBe(false);
+  const rows = ids.slice(0, 3).map(id => target(rest, id));
+  expect.soft(fresh(rest).length).toBe(3);
+  for (const { drawn, id } of rows) {
+    const own = fresh(rest).filter(i => i.rect.x >= drawn.x && right(i.rect) <= right(drawn)
+      && foot(i.rect) > drawn.y && i.rect.y < foot(drawn));
+    expect.soft(own.map(i => i.rect.y < drawn.y), id).toEqual([true]);
+    expect.soft(parts(rest, 'pips').filter(r => within(r, drawn)), id).toHaveLength(5);
+  }
+  const q = centre(rows[0]!.hit), seconds = restData().longPressS;
+  expect(app.down(q)).toBe('rest:card:0');
+  c.handRested(seconds);
+  expect(c.ui().handDetail).toEqual({ card: 0 });
+  const read = app.refresh();
+  app.draw(read);
+  expect(ink(read).map(label)).toEqual(expect.arrayContaining(ink(rest).map(label)));
+  expect(ink(read).map(label).filter(s => s === words('run.card.rank_new'))).toHaveLength(4);
+  expect(pose(read)).toEqual(pose(rest));
+  expect(app.up(q, 2, seconds)).toBeNull();
+  const back = app.refresh();
+  app.draw(back);
+  expect(pose(back)).toEqual(pose(rest));
+  expect(fresh(back).map(i => i.rect)).toEqual(fresh(rest).map(i => i.rect));
+  const tool = centre(target(back, 'run.card.tool_reroll').hit);
+  expect(app.down(tool)).toBe('rest:run.card.tool_reroll');
+  c.handRested(seconds);
+  const tip = app.refresh();
+  app.draw(tip);
+  expect(ink(tip).map(label)).toContain(words('run.card.help_reroll'));
+  expect(pose(tip)).toEqual(pose(rest));
+  expect(app.up(tool, 2, seconds)).toBeNull();
+  const current = app.refresh();
+  app.draw(current);
+  expect(pose(current)).toEqual(pose(rest));
+  expect(c.replay()!.inputs.filter(i => i.type === 'pick')).toEqual([]);
+  const tap = centre(target(current, 'card:0').hit);
+  expect(app.down(tap)).toBe('rest:card:0');
+  expect(app.up(tap)).toBe('input');
+  advance(c, () => !hand(c));
+  expect(c.replay()!.inputs.filter(i => i.type === 'pick').map(i => i.position)).toEqual([0]);
+  expect(c.state()!.build.weapons.map(w => w.item)).toContain('knight_lance');
+});
 
 it('shows Choose alone, the full build, one New per choice and all four tool amounts at the first touchable deal', async () => {
   const { c, rest, show, saved } = await first();

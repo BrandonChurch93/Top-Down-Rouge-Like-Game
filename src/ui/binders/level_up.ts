@@ -1231,6 +1231,27 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
     firstComputerCaption(elements, carried, state, facts, tools.reroll, laid);
   else if (carried?.shape === 'ipad' && carried.text_scale === textScales()[0])
     firstTabletCaption(elements, carried, state, facts, ordinaryTablet);
+  else if (carried?.shape === 'sideways_phone')
+    firstSidewaysCaption(elements, carried, state, facts);
+}
+
+// 037:4. The ordinary phone rows (not the fitted three-column deal)
+// still need the rank pattern until the long-press sheet has read it.
+function firstSidewaysCaption(elements: LayoutElement[], source: NonNullable<BindContext['carried']>,
+  state: State, ui: RunUiFacts): void {
+  const h = state.run.overlay, frame = ui.handMoment;
+  if (h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 1 || h.banishAsk !== null || h.cards.length !== 3
+      || state.xp.handsShown !== h.handNo || state.xp.level !== h.level || state.xp.handQueue.length
+      || state.run.pause || state.run.frozen || state.run.end || ui.controllerLost
+      || ui.lesson?.device !== 'touch' || ui.handMode !== 'pick' || ui.handLessonBefore
+      || (ui.handChain && (ui.handChain.from !== 1 || ui.handChain.to !== 1))
+      || (frame && ((frame.name !== 'entrance' && frame.name !== 'rest') || frame.before || frame.chosen !== null
+        || frame.parts.swap !== null || frame.parts.flight != null || frame.parts.slotLit))) return;
+  const live = LiveLesson.geometry(ui.lesson, state, ui);
+  if (!live?.window.touch || live.layout.family !== 'sideways_phone'
+      || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'sideways_phone', live.textPct)) return;
+  const { width, height } = referenceSize('sideways_phone');
+  fittedNewCaptions(elements, source, state, h.cards, frame?.name === 'entrance', width, height, live.layout);
 }
 
 // Keep the ordinary tablet deal consistent through the stagger, a long
@@ -1302,7 +1323,7 @@ function firstComputerCaption(elements: LayoutElement[], source: NonNullable<Bin
 }
 
 function fittedNewCaptions(elements: LayoutElement[], source: NonNullable<BindContext['carried']>,
-  state: State, laid: readonly HandCard[], entering: boolean, width: number, height: number): void {
+  state: State, laid: readonly HandCard[], entering: boolean, width: number, height: number, layout?: WindowLayout): void {
   // handCards omits unlit siblings. Keep their places during the stagger;
   // handParts has already applied the rise to each row's box and opacity.
   const label = 'run.card.rank_new', rows = entering ? elements.filter(isCard) : handCards(elements);
@@ -1323,6 +1344,13 @@ function fittedNewCaptions(elements: LayoutElement[], source: NonNullable<BindCo
     if (!(y < 0 && tall > 0 && face[X] + x >= 0 && face[Y] + y >= 0
         && face[X] + x + w <= width && face[Y] + y + tall <= height
         && span !== null && span > 0 && span + besideWord(tag) <= w)) continue;
+    // A phone row follows the centred block. Check the actual rim in
+    // device pixels, even when the window isn't the reference shape.
+    if (layout) {
+      const b = blockRect(layout, { x: face[X] + x, y: face[Y] + y, width: w, height: tall }), safe = layout.safe;
+      if (!(b.width > 0 && b.height > 0 && b.x >= safe.x && b.y >= safe.y
+          && b.x + b.width <= safe.x + safe.width && b.y + b.height <= safe.y + safe.height)) continue;
+    }
     elements[at] = { ...row, children: row.children.map(k => k === rank ? { ...k, hidden: true } : k) };
   }
 }
