@@ -1,6 +1,6 @@
 // node src/ui/carry-layouts.mjs [--check] [--to <folder>]
 // Copies the layouts Phase 1 shows (src/ui/layouts/CARRY.json) from research/round7/compose/layouts/ into
-// src/ui/layouts/<screen>/, byte for byte, and writes src/ui/layouts/MANIFEST.json with the sha256 of each.
+// src/ui/layouts/<screen>/, with only blank fills and the LR487 card correction below, and records each hash.
 // --check copies nothing and exits 1 when a copy differs from its source or is missing.
 // The layouts are not in src/data/ yet; the pipeline takes this over.
 // A second source, pipeline/compose/layouts/, holds the build's own composed files (the lead's BUILD-27; never
@@ -17,7 +17,7 @@
 // The sources are read from the working tree where they are checked out and from the commit on hand where
 // they are not (a sparse clone). --to <folder> lays the copies and MANIFEST.json under <folder>/layouts/ and
 // not under src/ui/. The carry reads its two sources and writes only its own copies and its manifest.
-// A VALUE THE CARRY LAYS (CARRY.json `fills`, by screen and moment). A copy is its source byte for byte but for
+// A VALUE THE CARRY LAYS (CARRY.json `fills`, by screen and moment). Before cardBands the only edits are
 // the fills its moment is named with: a blank of the words of a text key that the source gives no value for,
 // because the data's words gained the blank after the planning composed the moment, takes its value here, so
 // that a view opened from outside at that moment, which is laid as its file stands, shows no open brace
@@ -32,7 +32,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BUILD, BUILT, NOT_APPROVED, PLANNING, SOURCE, fromOf, inPlaceFaults, laidUnder, momentOf, placedOf, sourceOf } from './carry-screen.mjs';
+import { BUILD, BUILT, NOT_APPROVED, PLANNING, SOURCE, fromOf, inPlaceFaults, laidUnder, momentOf, partsOf, placedOf, sourceOf } from './carry-screen.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
@@ -127,6 +127,54 @@ export function filled(name, buf) {
   if (JSON.stringify(ordered(JSON.parse(text))) !== JSON.stringify(ordered(layout))) throw new Error(`carry-layouts: ${name}: the file with its values laid does not read as its source with them; nothing was written.`);
   return Buffer.from(text, 'utf8');
 }
+// LR487 (a), O571: the number ruled is the visible band, not the corner.
+// The carry and the build's Banish composer must give the same hand the same
+// corner. Leave every other byte (including Python's 1.0 and final newline policy).
+function cardBands(name, buf) {
+  if (!name.startsWith('level_up/') && !name.startsWith('banish_confirm/')) return buf;
+  const [screen, file] = name.split('/');
+  const axis = partsOf(file);
+  const fail = () => { throw new Error(`cardBands: unexpected hand or slice in ${name}`); };
+  if (!axis || name !== `${screen}/${file}`) fail();
+  const { moment, family, size } = axis;
+  const prompt = screen === 'banish_confirm';
+  const kind = moment.replace(/_not_approved$/, '');
+  if (prompt ? !['banish_new', 'banish_carried'].includes(kind) : !carry.screens.level_up.includes(moment)) fail();
+  const text = buf.toString('utf8');
+  const doc = JSON.parse(text);
+  const label = prompt ? `Banish confirm, ${kind}` : `Level-up cards, ${moment}`;
+  if (!Buffer.from(text).equals(buf) || doc.screen_id !== screen || doc.screen !== label ||
+      doc.shape !== family || doc.text_scale !== size / 100 || !Array.isArray(doc.elements)) fail();
+  const [target, old] = {
+    computer: [12, 25.588], ipad: [8, 17.059], upright_phone: [6, 12.794], sideways_phone: [6, 12.794],
+  }[family] ?? [];
+  if (!target) fail();
+  // Invert frameIn (kit-register.ts). Round down to the composer's thousandth:
+  // even a fraction rounded up would spend part of the quarter-pad.
+  const slice = Math.floor(target * 11 / 6.23 * 1000) / 1000;
+  if (prompt) {
+    const base = kind.replace('_', ' ');
+    const suffix = ['dim layer', base, `${base} art`, `${base} line 1`, 'CANCEL', 'BANISH'];
+    if (suffix.some((n, i) => doc.elements.at(i - suffix.length)?.name !== n) ||
+        doc.elements.at(-suffix.length)?.dim !== 'panel') fail();
+    const shades = doc.elements.filter((el) => 'dim' in el).map((el) => el.dim);
+    if (shades.length !== 2 || shades[0] !== 'play' || shades[1] !== 'panel') fail();
+  }
+  const hand = prompt ? doc.elements.slice(0, -6) : doc.elements;
+  const cards = hand.filter((el) => el.name?.startsWith('card '));
+  const extra = (family === 'sideways_phone' && size > 100) || (family === 'ipad' && size === 150);
+  const count = (moment === 'hand_fallback_only' ? 2 : 3) + Number(extra);
+  if (cards.length !== count || cards.some((el) => el.part !== 'card.frame.default' || !Array.isArray(el.children))) fail();
+  const lines = text.match(/^   "slice_pt": [0-9.]+,$/gm) ?? [];
+  if (lines.length !== cards.length || cards.some((el, i) => lines[i] !== `   "slice_pt": ${el.slice_pt},`)) fail();
+  if (cards.every((el) => el.slice_pt === slice)) return buf;
+  if (cards.some((el) => el.slice_pt !== old)) fail();
+  for (const card of cards) card.slice_pt = slice;
+  const out = text.replace(/^   "slice_pt": [0-9.]+,$/gm, `   "slice_pt": ${slice},`);
+  if (JSON.stringify(JSON.parse(out)) !== JSON.stringify(doc)) fail();
+  return Buffer.from(out);
+}
+
 /** The moments CARRY.json takes from the build's source, by screen. */
 export const buildMoments = () => carry.build ?? {};
 /** The names CARRY.json gives the build's source. */
@@ -171,8 +219,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const own = from === BUILT || placed !== null;
     if (wanted.has(name) && from === PLANNING && build.names.includes(file)) both.push(name);
     const read = placed !== null ? build.read(placed) : (own ? build : planning).read(file);
-    // A copy of the planning's is its source with the fills of its moment laid; a file of the build's own is never filled.
-    const buf = own ? read : filled(name, read);
+    // Build files already have the corrected hand and must remain byte-identical.
+    const withBlanks = own ? read : filled(name, read);
+    const buf = own ? read : cardBands(name, withBlanks);
     const to = join(under, 'layouts', name);
     if (check) {
       if (!existsSync(to) || sum(readFileSync(to)) !== sum(buf)) differ.push(name);
@@ -182,7 +231,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     }
     bytes += buf.length;
     if (own) built += 1;
-    files[name] = placed !== null ? { sha256: sum(buf), bytes: buf.length, notApproved: true, inPlaceOf: placed } : own ? { sha256: sum(buf), bytes: buf.length, notApproved: true } : buf === read ? { sha256: sum(buf), bytes: buf.length } : { sha256: sum(buf), bytes: buf.length, filled: true };
+    files[name] = {
+      sha256: sum(buf), bytes: buf.length,
+      ...(own ? { notApproved: true } : {}),
+      ...(placed !== null ? { inPlaceOf: placed } : {}),
+      ...(withBlanks !== read ? { filled: true } : {}),
+      ...(buf !== withBlanks ? { cardBand: true } : {}),
+    };
   }
   if (!check) writeFileSync(join(under, 'layouts', 'MANIFEST.json'), `${JSON.stringify({ source: SOURCE, build: BUILD, missing, files }, null, 1)}\n`);
   if (both.length > 0) console.error(`carry-layouts: both sources hold ${both.length} names; the planning's are carried: ${both.join(', ')}`);

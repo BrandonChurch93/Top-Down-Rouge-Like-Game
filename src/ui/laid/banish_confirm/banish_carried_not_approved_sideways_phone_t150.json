@@ -1237,7 +1237,7 @@
   {
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 12.794,
+   "slice_pt": 10.593,
    "name": "card Greatsword",
    "box": [
     116,
@@ -1265,10 +1265,10 @@
      "part": "well.art",
      "name": "Greatsword well",
      "box": [
-      68.6,
+      67.9,
       31.8,
-      58.9,
-      58.9
+      60.1,
+      60.1
      ]
     },
     {
@@ -1276,10 +1276,10 @@
      "fit": "contain",
      "name": "Greatsword art",
      "box": [
-      70.6,
+      69.9,
       33.8,
-      54.9,
-      54.9
+      56.1,
+      56.1
      ]
     },
     {
@@ -1287,7 +1287,7 @@
      "fit": "contain",
      "name": "Greatsword evo 1",
      "box": [
-      131.4,
+      132.1,
       31.8,
       16,
       16
@@ -1297,7 +1297,7 @@
      "name": "Greatsword name",
      "box": [
       10,
-      92.6,
+      93.9,
       176,
       19
      ],
@@ -1311,7 +1311,7 @@
      "name": "Greatsword rank",
      "box": [
       65,
-      113.6,
+      114.9,
       66,
       10
      ],
@@ -1377,7 +1377,7 @@
      "name": "Greatsword line",
      "box": [
       10,
-      125.6,
+      126.9,
       176,
       44.9
      ],
@@ -1414,7 +1414,7 @@
   {
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 12.794,
+   "slice_pt": 10.593,
    "name": "card Knight's Lance",
    "box": [
     328,
@@ -1442,10 +1442,10 @@
      "part": "well.art",
      "name": "Knight's Lance well",
      "box": [
-      68.6,
+      67.9,
       31.8,
-      58.9,
-      58.9
+      60.1,
+      60.1
      ]
     },
     {
@@ -1453,10 +1453,10 @@
      "fit": "contain",
      "name": "Knight's Lance art",
      "box": [
-      70.6,
+      69.9,
       33.8,
-      54.9,
-      54.9
+      56.1,
+      56.1
      ]
     },
     {
@@ -1464,7 +1464,7 @@
      "fit": "contain",
      "name": "Knight's Lance evo 1",
      "box": [
-      131.4,
+      132.1,
       31.8,
       16,
       16
@@ -1474,7 +1474,7 @@
      "name": "Knight's Lance name",
      "box": [
       10,
-      92.6,
+      93.9,
       176,
       19
      ],
@@ -1488,7 +1488,7 @@
      "name": "Knight's Lance rank",
      "box": [
       65,
-      113.6,
+      114.9,
       66,
       10
      ],
@@ -1554,7 +1554,7 @@
      "name": "Knight's Lance line",
      "box": [
       10,
-      125.6,
+      126.9,
       176,
       44.9
      ],
@@ -1588,7 +1588,7 @@
   {
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 12.794,
+   "slice_pt": 10.593,
    "name": "card Whetstone",
    "box": [
     540,
@@ -1616,10 +1616,10 @@
      "part": "well.art",
      "name": "Whetstone well",
      "box": [
-      68.6,
+      67.9,
       31.8,
-      58.9,
-      58.9
+      60.1,
+      60.1
      ]
     },
     {
@@ -1627,10 +1627,10 @@
      "fit": "contain",
      "name": "Whetstone art",
      "box": [
-      70.6,
+      69.9,
       33.8,
-      54.9,
-      54.9
+      56.1,
+      56.1
      ]
     },
     {
@@ -1638,7 +1638,7 @@
      "fit": "contain",
      "name": "Whetstone evo 1",
      "box": [
-      131.4,
+      132.1,
       31.8,
       16,
       16
@@ -1649,7 +1649,7 @@
      "fit": "contain",
      "name": "Whetstone evo 2",
      "box": [
-      131.4,
+      132.1,
       51.8,
       16,
       16
@@ -1659,7 +1659,7 @@
      "name": "Whetstone name",
      "box": [
       10,
-      92.6,
+      93.9,
       176,
       19
      ],
@@ -1673,7 +1673,7 @@
      "name": "Whetstone rank",
      "box": [
       65,
-      113.6,
+      114.9,
       66,
       10
      ],
@@ -1739,7 +1739,7 @@
      "name": "Whetstone line",
      "box": [
       10,
-      125.6,
+      126.9,
       176,
       44.9
      ],

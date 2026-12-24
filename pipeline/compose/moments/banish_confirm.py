@@ -60,9 +60,33 @@ def _find(lay, name):
     raise LookupError(f'no element `{name}`')
 
 
+def _card_bands(lay, S, kind):
+    """LR487: the visible band is 12, 8 or 6; slice_pt names the corner.
+    Only a build prompt and only its hand. Preserve the planning module's objects."""
+    old, corner = {'computer': (25.588, 21.187), 'ipad': (17.059, 14.125),
+                   'upright_phone': (12.794, 10.593), 'sideways_phone': (12.794, 10.593)}[S.name]
+    if kind not in ('banish_new', 'banish_carried'):
+        raise ValueError(f'unexpected Banish moment: {kind}')
+    base = kind.replace('_', ' ')
+    tail = ['dim layer', base, base + ' art', base + ' line 1', 'CANCEL', 'BANISH']
+    els = lay['elements']
+    hand, prompt = els[:-len(tail)], els[-len(tail):]
+    if ([e['name'] for e in prompt] != tail or prompt[0].get('dim') != 'panel'
+            or [e['dim'] for e in els if 'dim' in e] != ['play', 'panel']):
+        raise ValueError(f'unexpected Banish prompt: {kind} {S.name}')
+    cards = [e for e in hand if e.get('name', '').startswith('card ')]  # includes card pane
+    extra = (S.name == 'sideways_phone' and S.text_scale > 1) or (S.name == 'ipad' and S.text_scale == 1.5)
+    if (len(cards) != 3 + int(extra)
+            or any(e.get('part') != 'card.frame.default' or not isinstance(e.get('children'), (list, tuple)) for e in cards)
+            or any(('slice_pt' in e) != e.get('name', '').startswith('card ') for e in els)
+            or not any(all(e['slice_pt'] == v for e in cards) for v in (old, corner))):
+        raise ValueError(f'unexpected Banish hand: {kind} {S.name}')
+    return dict(lay, elements=[dict(e, slice_pt=corner) if 'slice_pt' in e else e for e in hand] + list(prompt))
+
+
 def build(mod, S, m):
     plain = dict(m, id=m['id'][:-len(END)])
-    if S.name not in CAPPED: return mod.build(S, plain)
+    if S.name not in CAPPED: return _card_bands(mod.build(S, plain), S, plain['id'])
     from dk import widgets as w, chrome
     from dk.box import Box
     from dk.el import LayoutError
@@ -135,7 +159,7 @@ def build(mod, S, m):
     if os.environ.get('DK_CAP_FACTS'):
         with open(os.environ['DK_CAP_FACTS'], 'a') as f:
             for row in rows: f.write(json.dumps(row) + '\n')
-    return lay
+    return _card_bands(lay, S, plain['id'])
 
 
 def _panel(lay):

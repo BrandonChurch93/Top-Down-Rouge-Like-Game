@@ -1224,7 +1224,7 @@
    "name": "hint shade",
    "box": [
     239,
-    89.4,
+    90.1,
     406.4,
     25.5
    ],
@@ -1236,7 +1236,7 @@
    "name": "hint",
    "box": [
     239,
-    93.9,
+    94.6,
     406.4,
     16.5
    ],
@@ -1250,13 +1250,13 @@
   {
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 12.794,
+   "slice_pt": 10.593,
    "name": "card Heal",
    "box": [
     222,
-    134.7,
+    135.3,
     196,
-    174.9
+    173.7
    ],
    "pin": "centre",
    "children": [
@@ -1333,13 +1333,13 @@
   {
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 12.794,
+   "slice_pt": 10.593,
    "name": "card Gold",
    "box": [
     434,
-    134.7,
+    135.3,
     196,
-    174.9
+    173.7
    ],
    "pin": "centre",
    "children": [
@@ -1542,8 +1542,8 @@
   }
  ],
  "lessonLane": {
-  "y": 135.4,
-  "h": 175,
+  "y": 136.6,
+  "h": 173.8,
   "children": [
    {},
    {}

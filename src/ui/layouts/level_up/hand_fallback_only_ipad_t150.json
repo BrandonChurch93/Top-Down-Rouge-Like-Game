@@ -1914,7 +1914,7 @@
    "role": "row",
    "part": "card.frame.default",
    "state": "selected",
-   "slice_pt": 17.059,
+   "slice_pt": 14.125,
    "children": [
     {
      "name": "Heal name",
@@ -1979,7 +1979,7 @@
    ],
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 17.059,
+   "slice_pt": 14.125,
    "children": [
     {
      "name": "Gold name",
@@ -2045,7 +2045,7 @@
    "role": "row",
    "part": "card.frame.default",
    "state": "selected",
-   "slice_pt": 17.059,
+   "slice_pt": 14.125,
    "children": [
     {
      "name": "Heal well",

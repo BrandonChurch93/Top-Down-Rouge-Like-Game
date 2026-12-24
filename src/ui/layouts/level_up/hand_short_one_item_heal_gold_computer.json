@@ -1950,7 +1950,7 @@
    "role": "row",
    "part": "card.frame.default",
    "focus": true,
-   "slice_pt": 25.588,
+   "slice_pt": 21.187,
    "children": [
     {
      "name": "Knight's Lance foot rule",
@@ -2263,7 +2263,7 @@
    ],
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 25.588,
+   "slice_pt": 21.187,
    "children": [
     {
      "name": "Heal well",
@@ -2370,7 +2370,7 @@
    ],
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 25.588,
+   "slice_pt": 21.187,
    "children": [
     {
      "name": "Gold well",

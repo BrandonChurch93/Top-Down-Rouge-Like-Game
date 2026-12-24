@@ -1207,7 +1207,7 @@
    "name": "hint shade",
    "box": [
     343.3,
-    90.5,
+    91.1,
     165.5,
     21.3
    ],
@@ -1219,7 +1219,7 @@
    "name": "hint",
    "box": [
     343.3,
-    94.3,
+    94.8,
     165.5,
     13.8
    ],
@@ -1233,13 +1233,13 @@
   {
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 12.794,
+   "slice_pt": 10.593,
    "name": "card Greatsword",
    "box": [
     116,
-    130.4,
+    130.9,
     196,
-    174.6
+    173.5
    ],
    "pin": "centre",
    "children": [
@@ -1261,10 +1261,10 @@
      "part": "well.art",
      "name": "Greatsword well",
      "box": [
-      65.1,
+      65,
       27.1,
-      65.9,
-      65.9
+      66,
+      66
      ]
     },
     {
@@ -1272,10 +1272,10 @@
      "fit": "contain",
      "name": "Greatsword art",
      "box": [
-      67.1,
+      67,
       29.1,
-      61.9,
-      61.9
+      62,
+      62
      ]
     },
     {
@@ -1283,7 +1283,7 @@
      "fit": "contain",
      "name": "Greatsword evo 1",
      "box": [
-      134.9,
+      135,
       27.1,
       16,
       16
@@ -1293,7 +1293,7 @@
      "name": "Greatsword name",
      "box": [
       10,
-      95,
+      95.1,
       176,
       19
      ],
@@ -1307,7 +1307,7 @@
      "name": "Greatsword rank",
      "box": [
       65,
-      116,
+      116.1,
       66,
       10
      ],
@@ -1373,7 +1373,7 @@
      "name": "Greatsword line",
      "box": [
       10,
-      128,
+      128.1,
       176,
       37.4
      ],
@@ -1410,13 +1410,13 @@
   {
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 12.794,
+   "slice_pt": 10.593,
    "name": "card Knight's Lance",
    "box": [
     328,
-    130.4,
+    130.9,
     196,
-    174.6
+    173.5
    ],
    "pin": "centre",
    "children": [
@@ -1438,10 +1438,10 @@
      "part": "well.art",
      "name": "Knight's Lance well",
      "box": [
-      65.1,
+      65,
       27.1,
-      65.9,
-      65.9
+      66,
+      66
      ]
     },
     {
@@ -1449,10 +1449,10 @@
      "fit": "contain",
      "name": "Knight's Lance art",
      "box": [
-      67.1,
+      67,
       29.1,
-      61.9,
-      61.9
+      62,
+      62
      ]
     },
     {
@@ -1460,7 +1460,7 @@
      "fit": "contain",
      "name": "Knight's Lance evo 1",
      "box": [
-      134.9,
+      135,
       27.1,
       16,
       16
@@ -1470,7 +1470,7 @@
      "name": "Knight's Lance name",
      "box": [
       10,
-      95,
+      95.1,
       176,
       19
      ],
@@ -1484,7 +1484,7 @@
      "name": "Knight's Lance rank",
      "box": [
       65,
-      116,
+      116.1,
       66,
       10
      ],
@@ -1550,7 +1550,7 @@
      "name": "Knight's Lance line",
      "box": [
       10,
-      128,
+      128.1,
       176,
       37.4
      ],
@@ -1584,13 +1584,13 @@
   {
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 12.794,
+   "slice_pt": 10.593,
    "name": "card Whetstone",
    "box": [
     540,
-    130.4,
+    130.9,
     196,
-    174.6
+    173.5
    ],
    "pin": "centre",
    "children": [
@@ -1612,10 +1612,10 @@
      "part": "well.art",
      "name": "Whetstone well",
      "box": [
-      65.1,
+      65,
       27.1,
-      65.9,
-      65.9
+      66,
+      66
      ]
     },
     {
@@ -1623,10 +1623,10 @@
      "fit": "contain",
      "name": "Whetstone art",
      "box": [
-      67.1,
+      67,
       29.1,
-      61.9,
-      61.9
+      62,
+      62
      ]
     },
     {
@@ -1634,7 +1634,7 @@
      "fit": "contain",
      "name": "Whetstone evo 1",
      "box": [
-      134.9,
+      135,
       27.1,
       16,
       16
@@ -1645,7 +1645,7 @@
      "fit": "contain",
      "name": "Whetstone evo 2",
      "box": [
-      134.9,
+      135,
       47.1,
       16,
       16
@@ -1655,7 +1655,7 @@
      "name": "Whetstone name",
      "box": [
       10,
-      95,
+      95.1,
       176,
       19
      ],
@@ -1669,7 +1669,7 @@
      "name": "Whetstone rank",
      "box": [
       65,
-      116,
+      116.1,
       66,
       10
      ],
@@ -1735,7 +1735,7 @@
      "name": "Whetstone line",
      "box": [
       10,
-      128,
+      128.1,
       176,
       37.4
      ],

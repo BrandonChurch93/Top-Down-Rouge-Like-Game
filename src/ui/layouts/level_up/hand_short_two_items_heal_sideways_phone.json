@@ -1504,7 +1504,7 @@
    ],
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 12.794,
+   "slice_pt": 10.593,
    "children": [
     {
      "name": "Knight's Lance name",
@@ -1807,7 +1807,7 @@
    ],
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 12.794,
+   "slice_pt": 10.593,
    "children": [
     {
      "name": "Whetstone name",
@@ -2063,7 +2063,7 @@
    ],
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 12.794,
+   "slice_pt": 10.593,
    "children": [
     {
      "name": "Heal name",

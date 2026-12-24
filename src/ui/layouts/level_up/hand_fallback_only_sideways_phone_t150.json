@@ -1672,7 +1672,7 @@
    "role": "row",
    "part": "card.frame.default",
    "state": "selected",
-   "slice_pt": 12.794,
+   "slice_pt": 10.593,
    "children": [
     {
      "name": "Heal name",
@@ -1737,7 +1737,7 @@
    ],
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 12.794,
+   "slice_pt": 10.593,
    "children": [
     {
      "name": "Gold name",
@@ -1802,7 +1802,7 @@
    ],
    "part": "card.frame.default",
    "state": "selected",
-   "slice_pt": 12.794,
+   "slice_pt": 10.593,
    "children": [
     {
      "name": "pane name",

@@ -1196,7 +1196,7 @@
    ],
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 17.059,
+   "slice_pt": 14.125,
    "children": [
     {
      "name": "Greatsword foot rule",
@@ -1531,7 +1531,7 @@
    ],
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 17.059,
+   "slice_pt": 14.125,
    "children": [
     {
      "name": "Knight's Lance foot rule",
@@ -1842,7 +1842,7 @@
    ],
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 17.059,
+   "slice_pt": 14.125,
    "children": [
     {
      "name": "Whetstone foot rule",

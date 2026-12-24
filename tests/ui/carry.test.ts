@@ -1,9 +1,7 @@
-// The carried layouts (src/ui/layouts/) are copies, byte for byte, of the composed layouts of
-// research/round7/compose/layouts/. Where the source is checked out, a copy that differs fails here; where
-// it is not (a sparse clone without research/), the comparison is skipped by name and the copies are still
-// held against their own manifest.
-// One thing a copy may hold that its source does not: a value CARRY.json names under `fills`, laid by the carry
-// where the planning's file leaves a blank of the data's words open (tests/ui/carried-blanks.test.ts).
+// The carried layouts (src/ui/layouts/) match their sources byte for byte except for two planning edits:
+// the blanks named by CARRY.json's fills (tests/ui/carried-blanks.test.ts) and the top-level card slices
+// on Level up and Banish (LR487). With research/round7/compose/layouts/ absent the named planning
+// comparisons are skipped; the ledgers, build copies and drawn bands are still checked.
 // Two lists name the copies: CARRY.json with MANIFEST.json (the screens of Phase 1, src/ui/carry-layouts.mjs)
 // and a file a screen in src/ui/carry/ (src/ui/carry-screen.mjs), so that a new screen joins by its own
 // files alone.
@@ -24,17 +22,110 @@ import { describe, expect, it } from 'vitest';
 import carry from '../../src/ui/layouts/CARRY.json';
 import manifest from '../../src/ui/layouts/MANIFEST.json';
 import { buildMoments, buildNames, carriedNames, filled } from '../../src/ui/carry-layouts.mjs';
+import { COMMITTED, frameIn } from '../../src/ui/kit-register';
 import { BUILD, BUILT, NOT_APPROVED, PLANNING, SOURCE, fromOf, listMoments, partsOf, screenLists, screenNames, screenSums } from '../../src/ui/carry-screen.mjs';
-import { hasLayout, layoutMoments } from '../../src/ui/layouts';
+import { hasLayout, layoutMoments, type LayoutFile } from '../../src/ui/layouts';
 import type { Family } from '../../src/ui/window-rule';
 import { patience } from './fit/patience';
 
 const here = (path: string): URL => new URL(`../../${path}`, import.meta.url);
 const COPIES = 'src/ui/layouts';
 const sha = (path: string): string => createHash('sha256').update(readFileSync(here(path))).digest('hex');
-type Sums = Record<string, { sha256: string; bytes: number; notApproved?: true; filled?: true; inPlaceOf?: string }>;
-/** The sha256 of what the carry lays for a name from the planning's file: the file itself, or with the values CARRY.json's `fills` name laid (tests/ui/carried-blanks.test.ts holds what a fill may change). */
-const laidSha = (name: string): string => createHash('sha256').update((filled as (name: string, bytes: Buffer) => Buffer)(name, readFileSync(here(`${SOURCE}/${name}`)))).digest('hex');
+type Sums = Record<string, { sha256: string; bytes: number; notApproved?: true; filled?: true; cardBand?: true; inPlaceOf?: string }>;
+/** Derive the flag set from the two planning lists, not from the manifest or the carry's filter. */
+const windowsOf = (screen: string, moments: string[]): string[] => moments.flatMap((moment) =>
+  carry.families.flatMap((family) => carry.textSizes.map((size) =>
+    `${screen}/${moment}_${family}${size === 100 ? '' : `_t${size}`}.json`)));
+const planned = new Set([...windowsOf('level_up', carry.screens.level_up), ...windowsOf('banish_confirm', carry.screens.banish_confirm)]);
+const builtPrompts = windowsOf('banish_confirm', carry.build.banish_confirm);
+const handOf = (bytes: Buffer): LayoutFile => JSON.parse(bytes.toString('utf8'));
+const cardsOf = (file: LayoutFile) => file.elements.filter((el) => el.part === 'card.frame.default');
+
+/** The prompt can have different buttons. It must not change a single piece of the hand
+ * behind it. Cut at the panel shade, not the earlier shade over gameplay (O2755). */
+function handUnderPrompt(name: string): string {
+  const { elements } = handOf(readFileSync(here(`${COPIES}/${name}`)));
+  const shades = elements.map((el) => el.dim);
+  expect(shades.filter((dim) => dim !== undefined), name).toEqual(['play', 'panel']);
+  const cut = shades.lastIndexOf('panel');
+  expect(cut, name).toBe(elements.length - 6);
+  expect(elements[cut]!.name, name).toBe('dim layer');
+  return JSON.stringify(elements.slice(0, cut));
+}
+
+/** The issued corners before and after LR487. Check the drawing separately, even without research/. */
+const corners = {
+  computer: [25.588, 21.187, 12], ipad: [17.059, 14.125, 8],
+  upright_phone: [12.794, 10.593, 6], sideways_phone: [12.794, 10.593, 6],
+} as const;
+function checkHand(name: string): void {
+  const file = handOf(readFileSync(here(`${COPIES}/${name}`)));
+  const { family, size, moment } = partsOf(name.split('/')[1]!)! as { family: Family; size: number; moment: string };
+  expect([file.screen_id, file.shape, file.text_scale], name).toEqual([name.split('/')[0], family, size / 100]);
+  const extra = (family === 'sideways_phone' && size > 100) || (family === 'ipad' && size === 150);
+  const cards = cardsOf(file);
+  expect(cards.length, name).toBe((moment === 'hand_fallback_only' ? 2 : 3) + Number(extra));
+  const [, slice, target] = corners[family];
+  for (const card of cards) {
+    expect(card.name, name).toMatch(/^card /);
+    expect(card.slice_pt, name).toBe(slice);
+    const band = frameIn(COMMITTED, card.part!, card.slice_pt)!.band;
+    expect(band, name).toBeLessThanOrEqual(target);
+    expect(band, name).toBeGreaterThan(target - 0.001 * 6.23 / 11);
+  }
+}
+
+/** Independent historical witness, including a sparse checkout without research/. Rebuild
+ * each original, not just its geometry: keep Python number spelling, order, spacing and EOF.
+ * Pin: SHA256(JSON.stringify(sorted [name, bytes, SHA256] rows)), computed before LR487
+ * from the original 120 planning blobs, NOT from the generated manifest under test. */
+const originalHands = 'e3550711e6735c1483d525c832a77af6105f5a780a0b7676d61c95862a19fbd5';
+function originalRow(name: string): [string, number, string] {
+  const raw = readFileSync(here(`${COPIES}/${name}`));
+  const text = raw.toString('utf8');
+  expect(Buffer.from(text).equals(raw), name).toBe(true);
+  const file = handOf(raw);
+  const [old, slice] = corners[file.shape];
+  const line = (n: number) => `\n   "slice_pt": ${n},\n`;
+  const pieces = text.split(line(slice));
+  const cards = cardsOf(file);
+  expect(pieces.length, name).toBe(cards.length + 1);
+  expect(text.includes(line(old)), name).toBe(false);
+  for (const card of cards) {
+    expect(card.slice_pt, name).toBe(slice);
+    card.slice_pt = old;
+  }
+  const before = pieces.join(line(old));
+  expect(JSON.stringify(JSON.parse(before)), name).toBe(JSON.stringify(file));
+  expect(before.split(line(old)).join(line(slice)), name).toBe(text);
+  const bytes = Buffer.from(before);
+  return [name, bytes.length, createHash('sha256').update(bytes).digest('hex')];
+}
+
+/** Preserve even number spelling and line endings. The edited bytes must also decode to the
+ * original with only the top-level card corners changed. Neither hand screen has a blank. */
+const laidSha = (name: string): string => {
+  const raw = readFileSync(here(`${SOURCE}/${name}`));
+  let bytes: Buffer = (filled as (key: string, data: Buffer) => Buffer)(name, raw);
+  if (!name.startsWith('land_view/level_locked_')) expect(bytes.equals(raw), name).toBe(true);
+  if (planned.has(name)) {
+    const file = handOf(raw);
+    const [old, slice] = corners[file.shape];
+    const cards = cardsOf(file);
+    const text = raw.toString('utf8');
+    expect(Buffer.from(text).equals(raw), name).toBe(true);
+    const line = (n: number) => `\n   "slice_pt": ${n},\n`;
+    const pieces = text.split(line(old));
+    expect(pieces.length, name).toBe(cards.length + 1);
+    for (const card of cards) {
+      expect(card.slice_pt, name).toBe(old);
+      card.slice_pt = slice;
+    }
+    bytes = Buffer.from(pieces.join(line(slice)));
+    expect(JSON.stringify(handOf(bytes)), name).toBe(JSON.stringify(file));
+  }
+  return createHash('sha256').update(bytes).digest('hex');
+};
 const lists: { screen: string; moments: string[]; build?: { source: string; moments: string[] }; files: Sums }[] = screenLists();
 const root = fileURLToPath(new URL('../../', import.meta.url));
 /** The folders the carry never writes in (the lead, Dec 3, 7:12 AM MT). */
@@ -61,6 +152,35 @@ describe('the carried layouts', () => {
   }, patience('carryCopiesThere'));
   it('every copy is the bytes its manifest names', () => {
     expect(Object.keys(sums).sort()).toEqual([...names].sort());
+    expect(planned.size).toBe(120);
+    expect(builtPrompts.length).toBe(24);
+    expect(new Set(builtPrompts).size).toBe(24);
+    const ledger = (manifest as unknown as { files: Sums }).files;
+    for (const files of [ledger, sums]) {
+      const flagged = Object.keys(files).filter((name) => 'cardBand' in files[name]!);
+      expect(flagged.sort()).toEqual([...planned].sort());
+      for (const name of flagged) {
+        expect(files[name]!.cardBand, name).toBe(true);
+        expect(files[name]!.filled, name).toBeUndefined();
+        expect(files[name]!.bytes, name).toBe(readFileSync(here(`${COPIES}/${name}`)).length);
+        expect(files[name]!.notApproved, name).toBeUndefined();
+        expect(files[name]!.inPlaceOf, name).toBeUndefined();
+      }
+    }
+    const originals = [...planned].sort().map(originalRow);
+    expect(createHash('sha256').update(JSON.stringify(originals)).digest('hex')).toBe(originalHands);
+    expect(builtPrompts.map((name) => name.replace('_not_approved_', '_')).sort())
+      .toEqual([...planned].filter((name) => name.startsWith('banish_confirm/')).sort());
+    for (const name of builtPrompts) {
+      expect(ledger[name], name).toEqual(sums[name]);
+      expect(ledger[name]!.notApproved, name).toBe(true);
+      expect(ledger[name]!.filled, name).toBeUndefined();
+      expect(ledger[name]!.inPlaceOf, name).toBeUndefined();
+      const base = name.replace('_not_approved_', '_');
+      expect(planned.has(base), name).toBe(true);
+      expect(handUnderPrompt(name), name).toBe(handUnderPrompt(base));
+    }
+    for (const name of [...planned, ...builtPrompts]) checkHand(name);
     for (const name of names) expect(sha(`${COPIES}/${name}`), name).toBe(sums[name]!.sha256);
   }, patience('carryCopyBytes'));
   it('no string of any file under src/ui/layouts/ or src/ui/carry/ is a path from a root: the built site loads everything by a relative path (tools/hostcheck.mjs, "js path from the root")', () => {
@@ -173,6 +293,7 @@ describe('the carried layouts', () => {
     expect(stood.length).toBeGreaterThan(0);
     for (const name of stood) {
       expect(existsSync(here(`${SOURCE}/${name}`)), `${name} is in ${SOURCE}`).toBe(true);
+      expect(sha(`${SOURCE}/${name}`), name).not.toBe(sha(`${COPIES}/${name}`));
       expect(laidSha(name), name).not.toBe(sums[name]!.sha256);
     }
   }, patience('carryBothSources'));
@@ -193,6 +314,15 @@ describe('the carried layouts', () => {
     const laid = readdirSync(`${aside}/layouts`, { withFileTypes: true }).filter((d) => d.isDirectory()).flatMap((d) => readdirSync(`${aside}/layouts/${d.name}`).map((f) => `${d.name}/${f}`));
     expect(laid.sort()).toEqual([...names].sort());
     for (const name of names) expect(createHash('sha256').update(readFileSync(`${aside}/layouts/${name}`)).digest('hex'), name).toBe(sums[name]!.sha256);
+    // Check the replayed ledgers as well as the layouts. Otherwise a correct standing
+    // manifest can conceal a generator which forgot a flag or mislabelled a fill.
+    expect(JSON.parse(readFileSync(`${aside}/layouts/MANIFEST.json`, 'utf8'))).toEqual(manifest);
+    const ledgers = lists.map(({ screen }) => `${screen}.json`).sort();
+    expect(readdirSync(`${aside}/carry`).sort()).toEqual(ledgers);
+    for (const name of ledgers) {
+      const made = JSON.parse(readFileSync(`${aside}/carry/${name}`, 'utf8'));
+      expect(made, name).toEqual(JSON.parse(readFileSync(here(`src/ui/carry/${name}`), 'utf8')));
+    }
     rmSync(aside, { recursive: true, force: true });
   }, CARRY_MS);
   it('every screen and moment of CARRY.json has a layout for each family and each text size; a moment of src/ui/carry/ has one for each text size in every family that holds it at the first', () => {

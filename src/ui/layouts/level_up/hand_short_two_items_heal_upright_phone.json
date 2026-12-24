@@ -1663,7 +1663,7 @@
    ],
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 12.794,
+   "slice_pt": 10.593,
    "children": [
     {
      "name": "Knight's Lance well",
@@ -1966,7 +1966,7 @@
    ],
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 12.794,
+   "slice_pt": 10.593,
    "children": [
     {
      "name": "Whetstone well",
@@ -2222,7 +2222,7 @@
    ],
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 12.794,
+   "slice_pt": 10.593,
    "children": [
     {
      "name": "Heal well",

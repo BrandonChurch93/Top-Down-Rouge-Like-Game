@@ -1163,7 +1163,7 @@
    "role": "row",
    "part": "card.frame.default",
    "state": "selected",
-   "slice_pt": 17.059,
+   "slice_pt": 14.125,
    "children": [
     {
      "name": "Greatsword name",
@@ -1358,7 +1358,7 @@
    ],
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 17.059,
+   "slice_pt": 14.125,
    "children": [
     {
      "name": "Knight's Lance name",
@@ -1550,7 +1550,7 @@
    ],
    "role": "row",
    "part": "card.frame.default",
-   "slice_pt": 17.059,
+   "slice_pt": 14.125,
    "children": [
     {
      "name": "Whetstone name",
@@ -1725,7 +1725,7 @@
    "role": "row",
    "part": "card.frame.default",
    "state": "selected",
-   "slice_pt": 17.059,
+   "slice_pt": 14.125,
    "children": [
     {
      "name": "Greatsword foot rule",
