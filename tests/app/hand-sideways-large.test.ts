@@ -406,6 +406,95 @@ function literal(p: Picture, s: string, owner?: Rect) {
   });
 }
 
+// Rest misses the title's drop and each row's rise. Check submitted boxes, not glyph ink.
+it('keeps the ordinary sideways 150% deal inside the safe design through every full-motion entrance step', async () => {
+  const saves = createSaves({ door: memoryDoor(new Map()) });
+  expect(await saves.open()).toMatchObject({ status: 'saved', local: 'new' });
+  const c = createCore({ seed: SEED, window: { name: null, width: 852, height: 393, deviceScale: 1,
+    touch: true, insets: { top: 0, right: 0, bottom: 0, left: 0 } }, handMoment: true, saves });
+  c.setTextSize(pct);
+  c.setReduceMotion('off');
+  const focus = new Focus();
+  c.onLandAsk = () => {};
+  title(c, focus, pct);
+  c.landAnswer(true);
+  const app = surface(c, focus, pct);
+  advance(c, () => !!hand(c));
+  const items = ['knight_lance', 'blight_curse', 'relic_trolls_heart'];
+  const faces = captureHandFaces(c.state()!);
+  expect(faces.map(o => o.card.item)).toEqual(items);
+  expect([c.layout().family, c.store.textSizePct(), c.store.reduceMotionWord(), c.ui().lesson?.device])
+    .toEqual([family, 150, 'off', 'touch']);
+  const { safe, block } = c.layout();
+  const x = Math.max(safe.x, block.x), y = Math.max(safe.y, block.y);
+  const room = { x, y, width: Math.min(right(safe), right(block)) - x, height: Math.min(foot(safe), foot(block)) - y };
+  const outside: { step: number | null; part: string; box: Rect }[] = [];
+  const counts = new Set<number>(), ticks = new Set<number>();
+  let headings = 0, choices = 0, pips = 0;
+  for (let n = 0; n <= 48; n++) {
+    const m = c.ui().handMoment!, h = hand(c)!;
+    expect([m.name, m.step, m.steps]).toEqual(n === 48 ? ['rest', null, null] : ['entrance', n, 48]);
+    expect([h.handNo, h.op, h.banishAsk, h.cards.map(o => o.item)]).toEqual([1, 1, null, items]);
+    ticks.add(c.state()!.run.gateTick);
+    const p = app.refresh();
+    app.draw(p);
+    expect(app.glass()).toBe(p);
+    expect(p.fitted).toBe(false);
+    function check(part: string, box: Rect) {
+      expect(box.width > 0 && box.height > 0, part).toBe(true);
+      if (!within(box, room)) outside.push({ step: m.step, part, box });
+    }
+    const visible = ink(p);
+    const titleWords = visible.filter(t => label(t) === words('run.card.title'));
+    expect(titleWords).toHaveLength((m.stage.words?.light ?? 0) > 0 ? 1 : 0);
+    for (const t of titleWords) {
+      check('title', t.rect);
+      if (n < 48) headings++;
+    }
+    const rows = p.page.controls.filter(t => !t.unseen && t.name !== 'card pane' && t.id.startsWith('card:'));
+    const lit = m.parts.cards.flatMap((a, i) => a.light > 0 && a.rise > 0 ? [['card:' + i, 'card ' + items[i]]] : []);
+    expect(rows.map(t => [t.id, t.name])).toEqual(lit);
+    if (n < 48) counts.add(rows.length);
+    else expect(rows).toHaveLength(3);
+    const frames = [...parts(p, 'card.frame.default'), ...parts(p, 'card.frame.gold')];
+    for (const { id, drawn } of rows) {
+      const i = ids.indexOf(id), face = faces[i]!;
+      const frame = frames.filter(b => within(b, drawn) && within(drawn, b));
+      expect(frame, id).toHaveLength(1);
+      check(id, frame[0]!);
+      const names = visible.filter(t => within(t.rect, drawn) && label(t) === clean(nameOf(face.card.item!)));
+      expect(names, id).toHaveLength(1);
+      check(id + ' name', names[0]!.rect);
+      const tags = parts(p, 'pill.dark.plain').filter(b =>
+        b.x >= drawn.x && right(b) <= right(drawn) && b.y < drawn.y && foot(b) > drawn.y);
+      const keys = [face.kindKey, ...face.badges];
+      expect(keys).toContain('run.card.badge_new');
+      expect(tags, id).toHaveLength(keys.length);
+      for (const key of keys) {
+        const wordsOnRim = visible.filter(t => label(t) === words(key) && tags.some(b => within(t.rect, b)));
+        expect(wordsOnRim, id + ' ' + key).toHaveLength(1);
+        const tag = tags.filter(b => within(wordsOnRim[0]!.rect, b));
+        expect(tag).toHaveLength(1);
+        check(id + ' ' + key, tag[0]!);
+        check(id + ' ' + key + ' text', wordsOnRim[0]!.rect);
+      }
+      const dots = parts(p, 'pips').filter(b => within(b, drawn));
+      expect(dots, id).toHaveLength(5);
+      dots.forEach((b, j) => check(id + ' pip ' + j, b));
+      if (n < 48) { choices++; pips += dots.length; }
+    }
+    if (n < 48) expect(c.step()).toBe(true);
+  }
+  expect([...counts]).toEqual([0, 1, 2, 3]);
+  expect(headings > 0 && choices > 0 && pips === 5 * choices).toBe(true);
+  expect(ticks.size > 1 && ticks.size < 49).toBe(true);
+  expect(c.state()!.run.gateTick).toBeGreaterThanOrEqual(hand(c)!.inputFrom);
+  expect(c.replay()!.inputs.filter(i => i.type === 'pick')).toEqual([]);
+  const report = JSON.stringify({ safe, block, room, headings, choices, pips, outside });
+  console.info('SIDEWAYS_ENTRANCE', report);
+  expect(outside.length, report).toBe(0);
+});
+
 // Count every visible word on the ordinary rows, not just type large
 // enough for the fitted DPR 3 deal. Focus can return that deal to rows.
 for (const [size, width, height, deviceScale, motion] of [

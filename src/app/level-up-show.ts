@@ -57,7 +57,7 @@ export interface LevelUpShowFrame {
    * the layer and not promised: where they are told, the sparks are struck from the words' box at the strike
    * on every frame alike; where not, from the box as drawn on the first frame the sparks stand.
    */
-  words: { box: Rect; light: number; rest?: Rect; drop?: number } | null;
+  words: { box: Rect; light: number; rest?: Rect; drop?: number; peak?: Rect } | null;
   /** The newest pip's box; null: none drawn. */
   pip: Rect | null;
   /**
@@ -234,7 +234,9 @@ export function levelUpShow(layers: LevelUpShowLayers, frame: LevelUpShowFrame |
     k.struck = null;
     set(k.parts.sparks, null);
   } else {
-    if (words.rest !== undefined && words.drop !== undefined) k.struck = atTheStrike(words.rest, words.drop, settingNumbers('level_up_heading_scales'));
+    // A constrained deal supplies its actual eased peak, even if the strike frame was skipped.
+    if (words.peak !== undefined) k.struck = place(words.peak);
+    else if (words.rest !== undefined && words.drop !== undefined) k.struck = atTheStrike(words.rest, words.drop, settingNumbers('level_up_heading_scales'));
     else if (k.struck === null) k.struck = place(words.box);
     set(k.parts.sparks, levelUpSparks(parts.sparks, k.struck, flashing));
   }

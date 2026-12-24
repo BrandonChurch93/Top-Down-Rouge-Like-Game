@@ -63,6 +63,8 @@ export function handShowFrame(told: HandPaintTold): LevelUpShowFrame | null {
   const words = depths.find((d) => d.name === HAND_DEPTHS.words && d.to > d.at) ?? null;
   const rest = depths.find((d) => d.name === HAND_DEPTHS.rest) ?? null;
   const strike = depths.find((d) => d.name === HAND_DEPTHS.strike) ?? null;
+  const peak = depths.find(d => d.name === HAND_DEPTHS.behindWords && d.from === d.to
+    && d.rect.width > 0 && d.rect.height > 0)?.rect;
   const pips = depths.filter((d) => d.name === HAND_DEPTHS.pip && d.to > d.at).map((d) => d.rect);
   const said = moment.stage.words;
   const drawn = said === null ? null : wordsEased(said);
@@ -70,7 +72,9 @@ export function handShowFrame(told: HandPaintTold): LevelUpShowFrame | null {
     window: { width: told.window.widthPx, height: told.window.heightPx },
     knight: knightBox(state, told.window),
     // The words at rest and how far over it their fall begins (the binder's two marks): the sparks are struck from there.
-    words: words === null || drawn === null ? null : { box: words.rect, light: drawn.light, ...(rest !== null && strike !== null ? { rest: rest.rect, drop: rest.rect.y - strike.rect.y } : {}) },
+    words: words === null || drawn === null ? null : { box: words.rect, light: drawn.light,
+      ...(rest !== null && strike !== null ? { rest: rest.rect, drop: rest.rect.y - strike.rect.y } : {}),
+      ...(peak ? { peak } : {}) },
     pip: pips[0] ?? null,
     pips,
     flashing: told.flashing,

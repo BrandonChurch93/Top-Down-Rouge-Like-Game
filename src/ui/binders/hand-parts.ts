@@ -266,14 +266,14 @@ function lit(el: LayoutElement, light: number): LayoutElement {
 }
 
 /** A card on a frame: its place by its rise and its fall, its size by its pulse, its light by all it is said. */
-function drawn(card: LayoutElement, said: CardShare, over: number, steady: boolean): LayoutElement {
+function drawn(card: LayoutElement, said: CardShare, over: number, steady: boolean, rise = RISE_FROM): LayoutElement {
   const up = settling(said.rise);
   const down = gathering(said.fall);
   const faint = lit(card, said.light * up * (WHOLE - down) * over);
   const rest = card.box;
   if (faint.hidden === true || rest === undefined) return faint;
   const [x, y, width, height] = [rest[X]!, rest[Y]!, rest[WIDTH]!, rest[HEIGHT]!];
-  const lower = ((WHOLE - up) * RISE_FROM + down * FALL_TO) * height;
+  const lower = ((WHOLE - up) * rise + down * FALL_TO) * height;
   const out = said.pulse === null ? NONE : (steady ? WHOLE : outAndBack(said.pulse)) * PULSE_GROWS * Math.min(width, height);
   if (lower === NONE && out === NONE) return faint;
   const moved: LayoutElement = { ...faint, box: [x - out, y + lower - out, width + out + out, height + out + out] };
@@ -349,7 +349,72 @@ export function handWordsDrop(elements: readonly LayoutElement[], word: LayoutEl
 }
 
 /** The words on a frame: their light as said, their size and their box grown about their middle, lifted by the fall still to go. */
-function dropped(word: LayoutElement, said: WordsShare, room: number): LayoutElement {
+export interface HandTravel {
+  drop: number;
+  rises: readonly number[];
+  peak: number[];
+  offset: (scale: number) => readonly [number, number];
+}
+
+// As the title grows past rest, spend only the excess over the margin. For
+// ordinary margins this is r²(2-r). Its shortfall from r is at most (1-r)/4.
+// For a narrower margin the denominator bounds it by (1-r)/bend instead.
+function expansion(growth: number, margin: number, reserve: number) {
+  const shift = Math.max(NONE, growth - margin + reserve);
+  const spare = margin - reserve;
+  const bend = shift > spare * HALVES ? HALVES * shift / spare : NONE;
+  return {
+    shift,
+    slope: bend ? WHOLE + WHOLE / bend : WHOLE + WHOLE / (HALVES * HALVES),
+    move: (r: number) => shift * (r - r * (WHOLE - r) ** HALVES / (WHOLE + bend * r)),
+  };
+}
+
+/** Travel of the ordinary horizontal rows, measured once on the unposed hand, before the depth marks. */
+export function entranceTravel(elements: LayoutElement[], word: LayoutElement, rows: LayoutElement[],
+  top: number, right: number, bottom: number, measureCaps: MeasureCaps): HandTravel | undefined {
+  const sizes = wordSizes(), [start, peak, end] = sizes;
+  if (sizes.length !== 3 || start === undefined || peak === undefined || end !== WHOLE
+      || start >= WHOLE || peak <= WHOLE || !word.box) return;
+  const [x, y, w, h] = word.box as [number, number, number, number];
+  const above = y - top, beside = right - x - w;
+  if (!(above > NONE && beside > NONE)) return;
+  const guard = Math.min(1e-7, above / 8, beside / 8);
+  const grow = peak - WHOLE, height = h * grow / HALVES;
+  const across = expansion(w * grow / HALVES, beside, guard);
+  // Device-pixel centring can put even the *undropped* peak over the safe
+  // edge. In that case make just enough room for a small, real arrival.
+  const down = expansion(height, above, height >= above ? Math.min(0.01, above / 4) : NONE);
+  const offset = (scale: number): [number, number] => {
+    const r = Math.max(NONE, scale - WHOLE) / grow;
+    return [-across.move(r), down.move(r)];
+  };
+  // On the first leg v=1-2t. Remaining lift is D(1+v)³/8; clearance
+  // before lift is at least C+Kv³, accounting for the bias easing out.
+  // Minimise their ratio at v=sqrt(C/K) or the endpoint. After the
+  // peak clearance only grows and lift never exceeds D/8.
+  const c = above - height + down.shift;
+  const k = (height - down.slope * down.shift) * (peak - start) / grow;
+  const v = Math.min(WHOLE, Math.sqrt(c / k));
+  const limit = 8 * (c + k * v ** BEND) / (WHOLE + v) ** BEND;
+  const drop = Math.min(roomOver(elements, word, measureCaps), limit * (WHOLE - guard));
+  const rises = rows.map((row, i) => {
+    const box = row.box!, next = rows[i + WHOLE];
+    // The next badge can only move down from its resting position.
+    let edge = bottom;
+    if (next) {
+      const y = next.box![Y]!;
+      edge = Math.min(edge, y);
+      for (const tag of kidsOf(next)) if (shown(tag) && tag.box && tag.name.startsWith('badge '))
+        edge = Math.min(edge, y + tag.box[Y]!);
+    }
+    return Math.min(RISE_FROM, Math.max(NONE, edge - box[Y]! - box[HEIGHT]! - guard) / box[HEIGHT]!);
+  });
+  const strike = dropped(word, { light: WHOLE, fall: HALF, scale: peak }, drop, offset);
+  return { drop, rises, peak: strike.box!, offset };
+}
+
+function dropped(word: LayoutElement, said: WordsShare, room: number, offset?: HandTravel['offset']): LayoutElement {
   const faint = lit(word, said.light);
   const rest = word.box;
   if (faint.hidden === true || rest === undefined) return faint;
@@ -358,6 +423,11 @@ function dropped(word: LayoutElement, said: WordsShare, room: number): LayoutEle
   if (lift === NONE && eased.scale === WHOLE) return faint;
   const [x, y, width, height] = [rest[X]!, rest[Y]!, rest[WIDTH]!, rest[HEIGHT]!];
   const moved: LayoutElement = { ...faint, box: [x + width / HALVES - (width * eased.scale) / HALVES, y + height / HALVES - (height * eased.scale) / HALVES - lift, width * eased.scale, height * eased.scale] };
+  if (offset) {
+    const [dx, dy] = offset(eased.scale);
+    moved.box![X]! += dx;
+    moved.box![Y]! += dy;
+  }
   if (word.size !== undefined) moved.size = word.size * eased.scale;
   return moved;
 }
@@ -466,7 +536,7 @@ export function handRestStrip(elements: LayoutElement[]): LayoutElement[] {
  * by (`HandFrame`: the words and the light of the strip's centre, who was chosen; null or absent: the words
  * and the centre stand as laid). Gives the list to draw: the list given where every share is whole.
  */
-export function handParts(elements: LayoutElement[], shares: HandShares | null | undefined, steady = false, frame?: HandFrame | null, measureCaps?: MeasureCaps): LayoutElement[] {
+export function handParts(elements: LayoutElement[], shares: HandShares | null | undefined, steady = false, frame?: HandFrame | null, measureCaps?: MeasureCaps, travel?: HandTravel): LayoutElement[] {
   // No frame: no moment is counted (a still's page, a core of a test), and an open hand is drawn at rest as laid.
   if (shares === null || shares === undefined) return elements;
   shares.cards.forEach((card, at) => {
@@ -487,7 +557,7 @@ export function handParts(elements: LayoutElement[], shares: HandShares | null |
   handCards(elements).forEach((card, at) => {
     const said = fresh ? RESTING : shares.cards[at];
     // PICK H5: a card nothing is said of is not there.
-    made.set(card, said === undefined ? lit(card, NONE) : drawn(card, said, over, steady));
+    made.set(card, said === undefined ? lit(card, NONE) : drawn(card, said, over, steady, travel?.rises[at]));
     // The whole choice beside the list takes exactly what is said of the row whose rim it wears (O2768).
     if (again !== null && again.row === card) made.set(again.whole, said === undefined ? lit(again.whole, NONE) : drawn(again.whole, said, over, steady));
   });
@@ -501,7 +571,8 @@ export function handParts(elements: LayoutElement[], shares: HandShares | null |
     }
     held('centre', stage.centre, 'number');
     // PICK W3: the words alone drop. No words: they are not there.
-    for (const word of handHeading(elements)) made.set(word, words === null ? lit(word, NONE) : dropped(word, words, roomOver(elements, word, measureCaps)));
+    for (const word of handHeading(elements)) made.set(word, words === null ? lit(word, NONE)
+      : dropped(word, words, travel?.drop ?? roomOver(elements, word, measureCaps), travel?.offset));
     // PICK W4: the strip's centre, by its light.
     for (const el of elements) if (el.pin === CENTRE_PIN && shown(el)) made.set(el, lit(el, stage.centre));
   }

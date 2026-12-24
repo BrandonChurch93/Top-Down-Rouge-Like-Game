@@ -34,7 +34,7 @@ import { handDetail, handPane, handStrip } from './hand-detail';
 import { handNames } from './g2/hand-names';
 import { firstHandLesson, layFirstHandLesson, lowerHandForLesson, underLesson } from './first-hand-lesson';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS } from './teach_captions';
-import { handCards, handHeading, handParts, handWordsDrop, laysNew } from './hand-parts';
+import { entranceTravel, handCards, handHeading, handParts, handWordsDrop, laysNew, type HandTravel } from './hand-parts';
 import { HAND_DEPTHS, RANK_WORDS, type HandMomentNow } from '../hand-moment';
 import { HAND_STANDARD } from '../flow';
 
@@ -1182,8 +1182,9 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // (his word of 12:53 PM MT: the words' drop and the strip's centre by its `stage`; the flight in a chain and
   // Reduce Motion's lit slot by who was `chosen` of the cards `before`).
   // THE DEPTHS OF THE MOMENT'S PAINT, named on the hand as laid, before the frame moves it (`layPaint`).
-  layPaint(elements);
-  elements.splice(0, elements.length, ...handParts(elements, moment?.parts, flashing !== undefined && flashing !== views.hitFlashMostPerS.order[0], moment, capsOf));
+  const travel = firstSidewaysTravel(elements, carried, state, facts);
+  layPaint(elements, travel);
+  elements.splice(0, elements.length, ...handParts(elements, moment?.parts, flashing !== undefined && flashing !== views.hitFlashMostPerS.order[0], moment, capsOf, travel));
   // THE FIRST HAND'S LESSONS (game-plan/SCREENS-run.md, Screen 15 (2), l.889, l.907; row O1054; the floor
   // reader's src/ui/binders/first-hand-lesson.ts): the plates of the lesson due on this hand, each a copy of
   // the lessons' own element at its file's own place, laid where it meets no card and no button of this file
@@ -1233,6 +1234,30 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
     firstTabletCaption(elements, carried, state, facts, ordinaryTablet);
   else if (carried?.shape === 'sideways_phone')
     firstSidewaysCaption(elements, carried, state, facts);
+}
+
+// The host, not the latest input device or focus, owns this path. A change
+// of input during the deal must not move an already flying spark.
+function firstSidewaysTravel(elements: LayoutElement[], source: BindContext['carried'], state: State, ui: RunUiFacts): HandTravel | undefined {
+  const h = state.run.overlay, frame = ui.handMoment;
+  if (source?.shape !== 'sideways_phone' || !ui.lesson || h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 1
+      || h.cards.length !== 3 || h.banishAsk !== null || state.xp.handsShown !== h.handNo || state.xp.level !== h.level
+      || state.xp.handQueue.length || state.run.end || ui.handLessonBefore
+      || (ui.handChain && (ui.handChain.from !== 1 || ui.handChain.to !== 1))
+      || frame?.name !== 'entrance' || frame.before || frame.chosen !== null || frame.by !== null
+      || frame.parts.rays !== 'turning' || frame.parts.swap !== null || frame.parts.flight !== null || frame.parts.slotLit
+      || frame.parts.cards.length !== h.cards.length) return;
+  const live = LiveLesson.geometry(ui.lesson, state, ui);
+  if (!live?.window.touch || live.textPct !== 150 || live.layout.family !== source.shape
+      || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, source.shape, live.textPct)) return;
+  const headings = handHeading(elements), title = headings[0], rows = handCards(elements);
+  if (headings.length !== 1 || !title?.box || title.pin || !elements.includes(title)
+      || rows.length !== h.cards.length || rows.some(row => !row.box || row.pin || row.name === 'card pane' || !elements.includes(row))) return;
+  const { safe, block, pxPerUnit } = live.layout, design = designBox(live.layout.family);
+  const top = design.y + Math.max(0, safe.y - block.y) / pxPerUnit;
+  const right = design.x + Math.min(block.width, safe.x + safe.width - block.x) / pxPerUnit;
+  const bottom = design.y + Math.min(block.height, safe.y + safe.height - block.y) / pxPerUnit;
+  return entranceTravel(elements, title, rows, top, right, bottom, capsOf);
 }
 
 // 037:4. The ordinary phone rows (not the fitted three-column deal)
@@ -1382,7 +1407,7 @@ const DOWN = 1;
  * A mark lays nothing; a hand with no words, no dim layer or no filled pip has no mark for it. No rule is
  * worked out here: a name is laid on an element the file has, or beside one.
  */
-function layPaint(elements: LayoutElement[]): void {
+function layPaint(elements: LayoutElement[], travel?: HandTravel): void {
   const dim = elements.findIndex((el) => el.dim === PLAY_DIM);
   if (dim >= 0) elements.splice(dim + 1, 0, mark(HAND_DEPTHS.ring));
   const heading = handHeading(elements)[0];
@@ -1390,11 +1415,11 @@ function layPaint(elements: LayoutElement[]): void {
   if (heading !== undefined && list !== null) {
     const rest = heading.box;
     // The drop is measured on the hand as laid, before a mark stands in it.
-    const drop = handWordsDrop(elements, heading, capsOf);
+    const drop = travel?.drop ?? handWordsDrop(elements, heading, capsOf);
     heading.depth = HAND_DEPTHS.words;
     const at = list.indexOf(heading);
     list.splice(at + 1, 0, mark(HAND_DEPTHS.overWords));
-    list.splice(at, 0, ...(rest === undefined ? [] : [mark(HAND_DEPTHS.rest, [...rest]), mark(HAND_DEPTHS.strike, rest.map((n, i) => (i === DOWN ? n - drop : n)))]), mark(HAND_DEPTHS.behindWords));
+    list.splice(at, 0, ...(rest === undefined ? [] : [mark(HAND_DEPTHS.rest, [...rest]), mark(HAND_DEPTHS.strike, rest.map((n, i) => (i === DOWN ? n - drop : n)))]), mark(HAND_DEPTHS.behindWords, travel?.peak));
   }
   const cards = handCards(elements);
   // PICK K3 (kit/addenda/037-level-up-is-a-moment.md l.70, "Five rank pips, the newest one pulsing", and
