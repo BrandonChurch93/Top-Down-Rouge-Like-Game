@@ -4307,6 +4307,8 @@ for (const gearPct of [100, 125, 150] as const) {
 
 // Y6094: a focused tool's on-demand backing is not the teaching plate.
 // Inspect the held presenter's final draw commands, not a recipe or a text-only gap.
+// A second click restores the standard hand under the same pointer. Both the
+// help and the returned charge instructions must be readable without moving it.
 for (const pct of [100, 125, 150] as const) for (const action of ['hold', 'banish'] as const) {
   it('Y6094 PC first deal ' + pct + ': armed ' + action + ' help clears frames and tools', async () => {
     await widths();
@@ -4342,16 +4344,21 @@ for (const pct of [100, 125, 150] as const) for (const action of ['hold', 'banis
       expect(matches.map(c => c.name)).toEqual(['tool ' + action]);
       core.handFocus(matches[0]!);
       expect(core.ui().handFocus).toEqual({ tool: 'tool ' + action });
+      return matches[0]!.drawn;
     }
-    focus(draw('pick'));
+    const pointer = focus(draw('pick'));
     expect(core.act(target)).toBe('screen');
-    focus(draw(action)); // use the new Cancel control, not its stale pre-arm peer
-    const on = draw(action);
     core.handFocus(null);
     expect(core.ui().handFocus ?? null).toBeNull();
-    const off = draw(action); // same mode and cards; only the focus has gone
-    expect(core.act(target)).toBe('screen');
-    draw('pick');
+    const blurred = draw(action);
+    expect(within(pointer, focus(blurred))).toBe(true);
+    const armedOn = draw(action);
+    expect(core.act(target)).toBe('screen'); // do not blur or move away between clicks
+    expect(within(pointer, focus(draw('pick')))).toBe(true);
+    const standardOn = draw('pick');
+    core.handFocus(null);
+    expect(core.ui().handFocus ?? null).toBeNull();
+    const standardOff = draw('pick');
     expect(facts()).toEqual(start);
 
     const inside = (a: Rect, b: Rect) => a.width > 0 && a.height > 0 && a.x >= b.x && a.y >= b.y
@@ -4364,51 +4371,65 @@ for (const pct of [100, 125, 150] as const) for (const action of ['hold', 'banis
       && t.sizePx > 0 ? [t] : []);
     const clean = (s: string) => s.replace(/\u2060/g, '').replace(/\s+/g, ' ').trim();
     const read = (t: ReturnType<typeof labels>[number]) => clean((t.told ?? [t.text]).join(' '));
-    const before = labels(off).map(read), images = paint(on), base = paint(off);
-    const copy = labels(on).filter(t => read(t) && !before.includes(read(t)));
-    expect(copy.length, 'focus must actually add visible help').toBeGreaterThan(0);
-    for (const t of copy) expect([whole(t), read(t)]).toEqual([true, clean(t.text)]);
-    // Match the focus-only background behind the actual caption, even when
-    // a strip replaces the floating plate. Never use the glyphs as its bounds.
-    const panels = images.filter(v => copy.every(t => on.items.indexOf(v) < on.items.indexOf(t) && inside(t.rect, v.rect))
-      && !base.some(b => b.piece?.part === v.piece?.part && inside(b.rect, v.rect) && inside(v.rect, b.rect)));
-    expect(panels.map(v => v.rect), 'one painted caption backing').toHaveLength(1);
-    const panel = panels[0]!;
-    expect(whole(panel), 'help is on-screen and unclipped').toBe(true);
-    const taken: { name: string; rect: Rect }[] = [];
-    const cards = on.controls.filter(c => c.id.startsWith('card:'));
-    expect(cards.map(c => c.id)).toEqual(['card:0', 'card:1', 'card:2']);
-    const frames = images.filter(v => v.piece?.part.startsWith('card.frame.'));
-    expect(frames).toHaveLength(3);
-    for (const c of cards) {
-      const match = frames.filter(v => within(v.rect, c.drawn));
-      expect(match.map(whole), c.name).toEqual([true]);
-      taken.push({ name: c.name, rect: match[0]!.rect });
-      for (const v of c.over) if (v.alpha > 0) taken.push({ name: c.name + ' overhang', rect: v.rect });
+    for (const [phase, on, off] of [['armed', armedOn, blurred], ['disarmed', standardOn, standardOff]] as const) {
+      const before = labels(off).map(read), images = paint(on), base = paint(off);
+      const copy = labels(on).filter(t => read(t) && !before.includes(read(t)));
+      expect(copy.length, 'focus must actually add visible help').toBeGreaterThan(0);
+      for (const t of copy) expect([whole(t), read(t)]).toEqual([true, clean(t.text)]);
+      // Match the focus-only background behind the actual caption, even when
+      // a strip replaces the floating plate. Never use the glyphs as its bounds.
+      const panels = images.filter(v => copy.every(t => on.items.indexOf(v) < on.items.indexOf(t) && inside(t.rect, v.rect))
+        && !base.some(b => b.piece?.part === v.piece?.part && inside(b.rect, v.rect) && inside(v.rect, b.rect)));
+      expect(panels.map(v => v.rect), 'one painted caption backing').toHaveLength(1);
+      const panel = panels[0]!;
+      expect(whole(panel), 'help is on-screen and unclipped').toBe(true);
+      const taken: { name: string; rect: Rect }[] = [];
+      if (phase === 'disarmed') {
+        expect(copy.map(read)).toContain(clean(words('run.card.help_' + action)));
+        const hosts = images.filter(v => v.piece?.part === PLATE).map(v => v.rect);
+        for (const rect of hosts) taken.push({ name: 'lesson', rect });
+        // The standard 100% hand has both lessons. Larger text can defer a
+        // lesson, so protect every backing actually painted at those sizes.
+        if (pct === 100) {
+          expect(hosts).toEqual(base.filter(v => v.piece?.part === PLATE).map(v => v.rect));
+          const advice = labels(on).filter(t => read(t) === clean(words(CARD_TOOLS)));
+          expect(advice.map(t => whole(t) && hosts.some(r => inside(t.rect, r)))).toEqual([true]);
+        }
+      }
+      const cards = on.controls.filter(c => c.id.startsWith('card:'));
+      expect(cards.map(c => c.id)).toEqual(['card:0', 'card:1', 'card:2']);
+      const frames = images.filter(v => v.piece?.part.startsWith('card.frame.'));
+      expect(frames).toHaveLength(3);
+      for (const c of cards) {
+        const match = frames.filter(v => within(v.rect, c.drawn));
+        expect(match.map(whole), c.name).toEqual([true]);
+        taken.push({ name: c.name, rect: match[0]!.rect });
+        for (const v of c.over) if (v.alpha > 0) taken.push({ name: c.name + ' overhang', rect: v.rect });
+      }
+      const tools = (p: Page) => p.controls.filter(c => c.id.startsWith('run.card.tool_'));
+      const rail = (p: Page) => tools(p).map(c => [c.id, c.name, c.enabled, c.unseen, c.hit, c.drawn]);
+      expect(rail(on)).toEqual(rail(off));
+      const keys = ['reroll', 'hold', 'banish', 'skip'] as const;
+      expect(tools(on).map(c => c.id)).toEqual(keys.map(k => 'run.card.tool_' + k));
+      for (const [i, key] of keys.entries()) {
+        const c = tools(on)[i]!, r = c.drawn;
+        expect([c.unseen, c.hit, inside(r, lay.safe)], key).toEqual([false, r, true]);
+        const one = (...parts: string[]) => {
+          const found = images.filter(v => v.piece && parts.includes(v.piece.part) && laps(v.rect, r));
+          expect(found.map(whole), key + ' ' + parts.join('/')).toEqual([true]);
+          return found[0]!.rect;
+        };
+        const rim = one('button.round.iron', 'button.round.gold', 'button.round.lit');
+        const icon = one('icon.tool.' + key, 'icon.tool.' + key + '.light');
+        const cap = one('key.square', 'key.wide'), badge = one(key === 'skip' ? 'badge.count.wide' : 'badge.count');
+        const ink = (b: Rect) => labels(on).filter(t => whole(t) && inside(t.rect, b)).map(read);
+        const xp = Math.max(SKIP_FLOOR_XP, Math.floor(first.cost * settingNumber('skip_xp_share')));
+        expect(ink(badge), key).toEqual([key === 'skip' ? clean(words('run.card.tool_skip_xp', { xp })) : String(core.state()!.charges[key])]);
+        expect(ink(cap), key).toEqual([expect.stringMatching(/\S/)]);
+        for (const rect of [r, rim, icon, cap, badge, ...c.over.filter(v => v.alpha > 0).map(v => v.rect)])
+          taken.push({ name: key, rect });
+      }
+      expect(taken.filter(v => laps(v.rect, panel.rect)), phase + ' help ' + JSON.stringify(panel.rect)).toEqual([]);
     }
-    const tools = (p: Page) => p.controls.filter(c => c.id.startsWith('run.card.tool_'));
-    const rail = (p: Page) => tools(p).map(c => [c.id, c.name, c.enabled, c.unseen, c.hit, c.drawn]);
-    expect(rail(on)).toEqual(rail(off));
-    const keys = ['reroll', 'hold', 'banish', 'skip'] as const;
-    expect(tools(on).map(c => c.id)).toEqual(keys.map(k => 'run.card.tool_' + k));
-    for (const [i, key] of keys.entries()) {
-      const c = tools(on)[i]!, r = c.drawn;
-      expect([c.unseen, c.hit, inside(r, lay.safe)], key).toEqual([false, r, true]);
-      const one = (...parts: string[]) => {
-        const found = images.filter(v => v.piece && parts.includes(v.piece.part) && laps(v.rect, r));
-        expect(found.map(whole), key + ' ' + parts.join('/')).toEqual([true]);
-        return found[0]!.rect;
-      };
-      const rim = one('button.round.iron', 'button.round.gold', 'button.round.lit');
-      const icon = one('icon.tool.' + key, 'icon.tool.' + key + '.light');
-      const cap = one('key.square', 'key.wide'), badge = one(key === 'skip' ? 'badge.count.wide' : 'badge.count');
-      const ink = (b: Rect) => labels(on).filter(t => whole(t) && inside(t.rect, b)).map(read);
-      const xp = Math.max(SKIP_FLOOR_XP, Math.floor(first.cost * settingNumber('skip_xp_share')));
-      expect(ink(badge), key).toEqual([key === 'skip' ? clean(words('run.card.tool_skip_xp', { xp })) : String(core.state()!.charges[key])]);
-      expect(ink(cap), key).toEqual([expect.stringMatching(/\S/)]);
-      for (const rect of [r, rim, icon, cap, badge, ...c.over.filter(v => v.alpha > 0).map(v => v.rect)])
-        taken.push({ name: key, rect });
-    }
-    expect(taken.filter(v => laps(v.rect, panel.rect)), 'painted help ' + JSON.stringify(panel.rect)).toEqual([]);
   }, RIDES_LOOP_MS);
 }

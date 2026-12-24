@@ -485,9 +485,9 @@ function namedCaption(name: string, file: BindContext['file'], room: Box, tablet
  * bound round row can use its side air. Test the whole group (including the count, payout and key caps)
  * and the whole plate; the card and the button under the finger never give up any room.
  */
-function besideRow(elements: LayoutElement[], file: BindContext['file'], tool: LayoutElement, x: number, wide: number, tall: number, above: ReturnType<typeof restOver>,
+export function besideRow(elements: LayoutElement[], file: BindContext['file'], tool: LayoutElement, x: number, wide: number, tall: number, above?: ReturnType<typeof restOver>,
   fallback?: (room: Box, tablet: boolean) => LayoutElement | null): Box | LayoutElement | null {
-  if ((file.shape !== 'ipad' && file.shape !== 'computer') || !above.places.length) return null;
+  if ((file.shape !== 'ipad' && file.shape !== 'computer') || above?.places.length === 0) return null;
   const visible = (el: LayoutElement): boolean => shown(el) && el.opacity !== 0;
   const group = elements.filter((el) => isTool(el) && visible(el)).sort((a, b) => a.box![X]! - b.box![X]!);
   const at = group.indexOf(tool);
@@ -514,6 +514,8 @@ function besideRow(elements: LayoutElement[], file: BindContext['file'], tool: L
     (i > dim || (i < dim && el.role !== undefined)) && visible(el) ? pieces(el) : []);
   const fits = holds(page, side) && top + tall < page[Y] + page[H] - gap && top < own.foot && top + tall > own.top
     && left >= Math.min(...cards.map((el) => spanOf(el).left)) && left + wide <= Math.max(...cards.map((el) => spanOf(el).right));
+  // A lesson laid after the caption has already ruled out the rest above.
+  if (!above) return fits && !occupied().some(hits) ? side : null;
   if (!fits && !fallback) return null;
   // On the two-lesson tablet a rest can clear every card word yet hide
   // the charges advice. Protect the whole plate, not just its baseline.

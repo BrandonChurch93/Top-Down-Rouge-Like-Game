@@ -18,6 +18,7 @@ import { capsOf, deepTail, hangOf, paintedClear, stemRows, tailRow, wordInk } fr
 import { sizeAt } from '../../text-size';
 import { referenceSize, unitsPerPt, type WindowLayout } from '../../window-rule';
 import { firstHandLesson, underLesson } from '../first-hand-lesson';
+import { besideRow } from '../hand-detail';
 import { handCards, handHeading, handWordsDrop, laysNew } from '../hand-parts';
 import { CARD_TOOLS, FIRST_CARD, platesOf } from '../teach_captions';
 import { captureHandFaces } from './hand-face';
@@ -186,8 +187,9 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
   const swapping = outgoing || (exchange && laysNew(m.parts));
   const returning = swapping || (paid && m?.name === 'settle' && m.by === null && !ui.handLessonBefore);
   // Without a moment the mouse may still be reading the now disabled Reroll.
-  const spentFocus = !m && h.op === 2 && focus && 'tool' in focus && focus.tool === 'tool reroll'
-    && file.elements.some(e => lit(e) && e.kind === 'tool' && e.name === focus.tool && e.off === true);
+  const reading = !m && focus && 'tool' in focus ? focus.tool : null;
+  const spentFocus = h.op === 2 && reading === 'tool reroll'
+    && file.elements.some(e => lit(e) && e.kind === 'tool' && e.name === reading && e.off === true);
   if (!returning && (entering || state.run.gateTick < h.inputFrom)
       && (!presenter || (focus && !spentFocus) || ui.handLessonBefore || (m && h.op !== 1))) return null;
   if (m && ((!swapping && (m.before || m.parts.swap !== null)) || m.chosen !== null || m.parts.flight !== null
@@ -238,7 +240,19 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
     });
     if (gear.some((e, i) => underLesson([e], gear.slice(i + 1), e))
         || list.slice(dim + 1).some(e => lit(e) && underLesson([e], clear, e))) return null;
-    return { ...file, elements: [...list.slice(0, rack), ...gear, ...list.slice(rack)] };
+    const elements = [...list.slice(0, rack), ...gear, ...list.slice(rack)];
+    // Toggling the tool off restores the charges lesson under the same pointer.
+    // Use the final occupied row; move only the caption, never the targets.
+    if (!armed && h.op === 1 && (reading === 'tool hold' || reading === 'tool banish')) {
+      const tool = elements.find(e => e.name === reading);
+      const tip = underLesson(elements, [teachers[1]!.plate], elements.find(e => e.name === 'detail ' + reading));
+      if (tool && tip?.box) {
+        const [x, , w, tall] = tip.box;
+        const spot = besideRow(elements.filter(e => e !== tip), file, tool, x!, w!, tall!);
+        if (Array.isArray(spot)) elements[elements.indexOf(tip)] = { ...tip, box: spot };
+      }
+    }
+    return { ...file, elements };
   } catch (error) {
     if (error !== miss) throw error;
     return null;
