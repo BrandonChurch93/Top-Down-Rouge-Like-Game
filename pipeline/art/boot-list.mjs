@@ -121,6 +121,7 @@ export function layoutScript(id) {
  * @returns {string | null}
  */
 function screenScript(id) {
+  if (/[\\/]src[\\/]ui[\\/]strip-words\.ts$/.test(id)) return 'strip';
   if (/[\\/]src[\\/]ui[\\/](?:layouts|window-rule|face-table|laid-map)\.ts$/.test(id)) return null;
   return /[\\/]src[\\/](?:ui[\\/](?:[^\\/]+|binders[\\/].+)|sim[\\/]chests[\\/]after|data[\\/]relics)\.ts$/.test(id)
     ? 'screens' : null;
