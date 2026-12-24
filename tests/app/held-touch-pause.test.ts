@@ -1,0 +1,246 @@
+// Real clock-drive host, listeners, Core, save, forms, composition and submission.
+// Node supplies the event targets, RAF timestamps and a non-GPU paint sink.
+import '../ui/fit/limit-loop';
+import { afterEach, expect, it, vi } from 'vitest';
+import { createSaves, memoryDoor } from '../../src/app/save/index';
+import type { Composed } from '../../src/ui/compose';
+import { LIVE_SCREENS } from '../../src/ui/flow';
+import { COMMITTED_FAULTS } from '../../src/ui/kit-register';
+import { handLimit } from './helpers';
+
+const sink = vi.hoisted(() => ({ shown: null as Composed | null, rendered: null as Composed | null }));
+vi.mock('../../src/core/renderer', () => ({
+  createStage: async () => ({
+    renderer: { resize() {}, render() { sink.rendered = sink.shown; }, destroy() {} },
+    context: { lost: () => false, losses: () => 0, onChange() {} },
+    gl: { isContextLost: () => false },
+  }),
+  finish() {},
+}));
+vi.mock('../../src/app/world', async load => {
+  const real = await load<typeof import('../../src/app/world')>();
+  return { ...real, WorldBoot: class extends real.WorldBoot {
+    constructor() {
+      super(() => ({ ready: Promise.resolve(true), enter: async () => true, leave() {}, faults: () => [] }));
+    }
+  } };
+});
+vi.mock('../../src/app/scene', async () => {
+  const { Container } = await import('pixi.js');
+  return { createLevelScene: () => ({ root: new Container(), setReduceMotion() {}, reset() {}, tick() {},
+    resize() {}, draw() {}, destroy() {} }) };
+});
+vi.mock('../../src/ui/paint', async () => {
+  const { Container } = await import('pixi.js');
+  const { COMMITTED } = await import('../../src/ui/kit-register');
+  return {
+    committedKit: () => ({ register: COMMITTED, ready: Promise.resolve(), stamp: () => 0, face: () => 'Vollkorn',
+      texture: () => undefined, faults: () => [] }),
+    ScreenPainter: class {
+      root = new Container();
+      guest() {}
+      ahead() {}
+      move() {}
+      show(page: Composed | null) { sink.shown = page; }
+      destroy() {}
+    },
+  };
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  sink.shown = sink.rendered = null;
+});
+
+async function ride() {
+  expect(COMMITTED_FAULTS).toEqual([]);
+  let axis: number | null = null;
+  vi.stubGlobal('navigator', { userAgent: '', getGamepads: () => axis === null ? [] : [
+    { connected: true, id: 'standard', index: 0, mapping: 'standard', axes: [axis, 0, 0, 0],
+      buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })) },
+  ] });
+  const { createAppGame } = await import('../../src/app/game');
+  const win = Object.assign(new EventTarget(), { innerWidth: 1920, innerHeight: 1080, devicePixelRatio: 1,
+    matchMedia: () => Object.assign(new EventTarget(), { matches: false }) });
+  const doc = Object.assign(new EventTarget(), { hidden: false, visibilityState: 'visible',
+    documentElement: new EventTarget(), body: { appendChild() {} }, createElement: () => ({ style: {}, remove() {} }) });
+  const canvas = Object.assign(new EventTarget(), { width: 1920, height: 1080, style: {}, clientWidth: 1920,
+    clientHeight: 1080, isConnected: true, hidden: false, checkVisibility: () => true,
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: 1920, height: 1080 }) });
+  let next!: FrameRequestCallback, time = 0;
+  vi.stubGlobal('window', win);
+  vi.stubGlobal('document', doc);
+  vi.stubGlobal('getComputedStyle', () => ({}));
+  vi.stubGlobal('requestAnimationFrame', (f: FrameRequestCallback) => { next = f; return 1; });
+  vi.stubGlobal('cancelAnimationFrame', () => {});
+  const disk = new Map<string, string>();
+  const saves = createSaves({ door: memoryDoor(disk) });
+  await saves.open();
+  const game = createAppGame({ canvas: canvas as unknown as HTMLCanvasElement, drive: 'clock' }, saves);
+  await game.ready;
+  const c = game.core;
+  const frame = () => {
+    next(time += 40);
+    if (c.halted()) throw Error('page halted');
+  };
+  const key = (code: string, type = 'keydown', repeat = false) =>
+    win.dispatchEvent(Object.assign(new Event(type, { cancelable: true }), { code, repeat, shiftKey: false }));
+  const press = (code: string) => { key(code); key(code, 'keyup'); frame(); frame(); };
+  await game.draw();
+  frame();
+  expect(game.screen().id).toBe('title');
+  press('Enter');
+  expect(c.asking() || c.state() !== null).toBe(true);
+  frame();
+  frame();
+  await game.draw();
+  for (let i = 0; i < handLimit() && c.ui().handMoment?.name !== 'rest'; i++) {
+    if (c.asking() || game.world().entering) await game.draw();
+    frame();
+  }
+  frame();
+  await saves.retry();
+  await game.draw();
+  frame();
+  expect(c.window().touch).toBe(true);
+  expect(c.ui().handMoment?.name).toBe('rest');
+  press('Digit1');
+  const live = () => LIVE_SCREENS.includes(game.screen().id) && !c.state()!.run.pause &&
+    !c.state()!.run.overlay && !c.state()!.run.frozen && !c.ui().controllerLost && !c.steerWaits();
+  for (let i = 0; i < handLimit() && !live(); i++) frame();
+  await game.draw();
+  frame();
+  expect(live()).toBe(true);
+  const finger = (id: number, type: string, x: number, y: number) => {
+    const e = Object.assign(new Event(type, { cancelable: true }), { pointerId: id, pointerType: 'touch',
+      isPrimary: id === 1, button: type === 'pointermove' ? -1 : 0, buttons: type === 'pointerup' ? 0 : 1,
+      clientX: x, clientY: y });
+    (type === 'pointerdown' ? canvas : win).dispatchEvent(e);
+    if (c.halted()) throw Error('pointer event halted page');
+  };
+  const tap = async (id: string) => {
+    await game.draw();
+    const b = game.controls().find(k => k.id === id && k.enabled);
+    if (!b) throw Error('no live ' + id);
+    for (const type of ['pointerdown', 'pointerup']) finger(2, type, b.x + b.width / 2, b.y + b.height / 2);
+    frame(); frame();
+  };
+  const log = () => c.replay()!.inputs.flatMap(i => i.type === 'steer' ? [{ x: i.x, y: i.y }] : []);
+  const current = () => ({ ...c.state()!.rider.steer });
+  const zero = { x: 0, y: 0 };
+  expect(c.store.setting('touch_stick_mode')).toBe('floating');
+  finger(1, 'pointerdown', canvas.width / 4, canvas.height * 0.85);
+  frame();
+  const { middle, reachPx } = game.stick();
+  if (!middle) throw Error('missing thumb');
+  const dead = reachPx * Number(c.store.setting('touch_stick_deadzone')) / Number(c.store.setting('touch_stick_sensitivity'));
+  const lean = (dead + reachPx) / 2;
+  expect(dead).toBeGreaterThan(0);
+  expect(lean).toBeGreaterThan(dead);
+  const move = (dx: number) => { finger(1, 'pointermove', middle.x + dx, middle.y); frame(); };
+  const lift = () => { finger(1, 'pointerup', middle.x - lean, middle.y); frame(); };
+  move(lean);
+  expect(current().x).toBeGreaterThan(0);
+  expect(log().at(-1)).toEqual(current());
+  return { game, c, live, frame, key, press, tap, move, lift, log, current, zero, lean, dead,
+    pad: (x: number | null) => { axis = x; frame(); } };
+}
+
+for (const route of ['Escape', 'touch']) {
+  it('same thumb reverses after ordinary Pause and Resume by ' + route, async () => {
+    const { game, c, live, frame, press, tap, move, lift, log, current, zero, lean } = await ride();
+    try {
+      if (route === 'Escape') press('Escape'); else await tap('pause');
+      expect(game.screen().id).toBe('pause');
+      expect(current()).toEqual(zero);
+      expect(game.stick().middle).not.toBeNull();
+      await game.draw();
+      if (route === 'Escape') press('Escape'); else await tap('run.pause.resume');
+      await game.draw();
+      const tick = c.state()!.clock.tick;
+      frame(); frame();
+      expect(live()).toBe(true);
+      expect(c.state()!.clock.tick).toBeGreaterThan(tick);
+      expect(game.stick().middle).not.toBeNull();
+      // No assertion about the stationary thumb's steer before this move.
+      const from = log().length;
+      move(-lean);
+      const wanted = game.stick().steer;
+      expect(wanted.x).toBeLessThan(0);
+      expect(wanted.y).toBe(0);
+      expect(log().slice(from).at(-1)).toEqual(wanted);
+      expect(current()).toEqual(wanted);
+      frame();
+      expect(current()).toEqual(wanted);
+      lift();
+      expect(game.stick().middle).toBeNull();
+      expect(log().at(-1)).toEqual(zero);
+      expect(current()).toEqual(zero);
+    } finally { game.destroy(); }
+  });
+}
+
+for (const owner of ['keys', 'pad']) {
+  it('a held lean and tiny jitter do not steal from ' + owner, async () => {
+    const { game, key, frame, move, log, current, lean, dead, pad } = await ride();
+    try {
+      if (owner === 'keys') { key('KeyA'); frame(); } else { pad(0); pad(-1); }
+      const held = current();
+      expect(held.x).toBeLessThan(0);
+      const n = log().length;
+      frame();
+      move(lean);
+      move(lean - Math.min(dead, lean - dead) / 3);
+      expect(game.stick().steer.x).toBeGreaterThan(0);
+      expect(current()).toEqual(held);
+      expect(log().length).toBe(n);
+    } finally { game.destroy(); }
+  });
+}
+
+it('I5 is not ordinary Resume: no reclaim through controller loss before neutral', async () => {
+  const { game, c, pad, press, frame, move, lift, key, current, zero, lean } = await ride();
+  try {
+    pad(0); pad(-1);
+    expect(current().x).toBeLessThan(0);
+    pad(null);
+    expect(c.ui().controllerLost).toBe(true);
+    await game.draw();
+    press('Escape');
+    expect(c.ui().controllerLost).toBe(false);
+    expect(c.steerWaits()).toBe(true);
+    move(-lean);
+    expect(current()).toEqual(zero);
+    expect(c.steerWaits()).toBe(true);
+    lift(); frame();
+    expect(c.steerWaits()).toBe(false);
+    key('KeyA'); frame();
+    expect(current().x).toBeLessThan(0);
+  } finally { game.destroy(); }
+});
+
+it('jitter before the Resume key lifts does not strand the steering thumb', async () => {
+  const { game, live, key, frame, press, move, log, current, zero, lean, dead } = await ride();
+  try {
+    press('Escape');
+    expect(game.screen().id).toBe('pause');
+    await game.draw();
+    key('Escape');
+    frame(); frame();
+    await game.draw();
+    expect(live()).toBe(true);
+    const jitter = Math.min(dead, lean - dead) / 3;
+    move(lean - jitter);
+    expect(current()).toEqual(zero);
+    key('Escape', 'keyup');
+    frame();
+    move(lean);
+    expect(current()).toEqual(zero);
+    const from = log().length;
+    move(-lean);
+    const wanted = game.stick().steer;
+    expect(wanted.x).toBeLessThan(0);
+    expect(log().slice(from).at(-1)).toEqual(wanted);
+    expect(current()).toEqual(wanted);
+  } finally { game.destroy(); }
+});

@@ -667,6 +667,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   /** The pointer heard last was a finger's, not the mouse's: the mouse's place, if it ever had one, is stale and has no focus. */
   let fingerLast = false;
+  // A keyboard Pause borrows control from a thumb. Only a new drag after a real Resume
+  // can return it; a held lean by itself never changes the device (held-touch-pause.test.ts).
+  type ThumbReturn = { id: number; phase: 'pause' | 'resume' }
+    | { id: number; phase: 'live'; at: { x: number; y: number } };
+  let thumbReturn: ThumbReturn | null = null;
   /**
    * A finger's press turned the device to the pointer from the keys or a controller, and the mouse has not been
    * pressed since (row O4513): the mouse steers nothing then (`steerFromMouse`). Not `fingerLast`, which a move
@@ -695,6 +700,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const turnSeen = (): void => {
     retireAnswer();
     if (!thumbWire.turned(core.turnsLaid())) return;
+    thumbReturn = null;
     clearPorch();
     handInput.interrupt();
     drag = null;
@@ -1026,6 +1032,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // Ahead of it the telling this step used is remembered (rows O4502, O4495; `tellingUsed`).
   core.onStep = (state, events) => {
     retireAnswer();
+    if (thumbReturn) watchThumbReturn(thumbReturn);
     tellCalm(); scene.tick(state, events); if (fetches.stepped()) world.stepped(); rumble(events, String(core.store.setting(RUMBLE_SETTING)) === flagWords()[0], typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : []); tellingUsed(); if (firstLive.owed(ground(), core.turnsLaid(), stopStands())) steerAll(false);
   };
   // R119 (the lead's ruling of Dec 4, 2026, 2:58 PM MT): the press that starts a level asks the door for the
@@ -1131,6 +1138,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     void whole.finally(() => pending.delete(whole));
   };
   core.onRun = () => {
+    thumbReturn = null;
     scene.reset(); calmTold = null; tellCalm();
     // Each ride starts with a silent pointer (kit/addenda/065, rule 3). PICK (the rule says "In each ride"; a
     // ride taken up as the save kept it begins here too): silent at its taking up as well. To undo: begin the
@@ -2172,12 +2180,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     return HAND.includes(id) ? 'hand' : 'page';
   }
   const LOST_RESUME = 'run.ctrl.lost_resume';
-  function intent(i: Intent): void {
+  function intent(i: Intent): boolean {
     refresh();
     // AFTER A PAGE, THE FOCUS OUT OF SIGHT (the lead's term on O3110): an arrow or confirm first turns the list to
     // the focus and changes nothing by that press (./inputs/intents, `shownFirst`).
     const shown = shownFirst(i, paged === core.screen().id, focusPlaces());
-    if (shown !== null) { paged = null; scrollAt = shown; refresh(); return; }
+    if (shown !== null) { paged = null; scrollAt = shown; refresh(); return false; }
     if (i.kind === 'confirm') pressedOn(focus.peek(core.screen(), controlsNow()));
     // A PAGE OF THE LIST (the keeper's row O3110, floor reader 7's fault 40; GAME-PLAN-settings.md l.296: on the
     // Codex's three "Arrows/`PageUp`/`PageDown` scroll" and "D-pad/Right Stick/`LT`/`RT` scroll"): Page Up, Page
@@ -2185,7 +2193,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // screen, which list and how far are src/app/inputs/intents.ts's (`pageStep`, `pageList`, `pagedTo`); the
     // list is stood here as the wheel stands it. The focus stays where it was: the next arrow or confirm turns the list to it and does no more (`shownFirst`).
     const page = pageStep(core.screen().id, controlsNow(), i);
-    if (page !== 0) { pageBy(page); return; }
+    if (page !== 0) { pageBy(page); return false; }
     paged = null;
     const taken = takeIntent(core, focus, controlsNow(), i);
     // An idle picture can poll without a simulation step. Tell the moved
@@ -2202,6 +2210,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // turns the list to the focus and changes nothing by that press"): the screen is marked as paged here as
     // `pageBy` marks it, so the next arrow or confirm is asked of `shownFirst` above. To undo: the mark out.
     if (places !== null) { scrollAt = places; refresh(); paged = core.screen().id; }
+    return taken === 'input';
   }
   /** Stand the list of the screen a page on (`intent`, above); nothing where no list is longer than its box. */
   function pageBy(step: 1 | -1): void {
@@ -2351,6 +2360,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         padSteered = false;
         const stood = core.ui().controllerLost === true;
         core.setControllerLost(true);
+        if (core.ui().controllerLost) thumbReturn = null;
         if (!stood && core.ui().controllerLost === true) { clearPorch(); handInput.interrupt(); margin.reset(); lifts.clear(); pick = null; taps.drop(); retireAnswer(); beneathUndrawn = true; roamedUnderLoss = false; }
         if (lastDevice === 'pad') steerTo(0, 0);
       }
@@ -2373,6 +2383,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // between the head of this function and this line stands one way out, where no controller is found, and it
     // sets the flag false; so no true of a controller that went stands behind it.
     padUsed = read.active || read.aim.x !== 0 || read.aim.y !== 0;
+    if (padUsed) thumbReturn = null;
     // THE RIGHT STICK ON A SCREEN THAT PAGES (O3110; l.296, l.318): one lean up or down after a rest is one step
     // of the focus, as the D-pad's (src/app/inputs/intents.ts, `stickStep`: the pick and its plan lines).
     const lean = stickStep(read.aim, aimLeaned);
@@ -2421,6 +2432,45 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   function steerFromKeys(): void {
     if (lastDevice !== 'keys') return;
     steerBy(keys.steer());
+  }
+
+  function keepsThumb(id: number): boolean {
+    const run = core.state()?.run;
+    return lastDevice === 'keys' && stick.pointer === id && !padUsed && !mouse.held
+      && !core.steerWaits() && !core.ui().controllerLost && !core.ui().selfPause
+      && !core.halted() && run?.overlay === null && !run.frozen && run.end === null;
+  }
+
+  function inPauseMenu(): boolean {
+    return core.state()?.run.pause?.stage === 'menu' && core.screen().id === 'pause';
+  }
+
+  // Inputs queue before the step. Check where they actually took us, not just which
+  // key was pressed. Motion under Pause belongs to the baseline, never to the drag.
+  function watchThumbReturn(held: ThumbReturn): void {
+    if (!keepsThumb(held.id) || !(held.phase === 'pause' ? inPauseMenu() : liveHead())) {
+      thumbReturn = null;
+    } else if (held.phase === 'resume') {
+      const at = stick.finger();
+      thumbReturn = at && { id: held.id, phase: 'live', at };
+    }
+  }
+
+  function dragAfterResume(id: number, x: number, y: number): void {
+    const held = thumbReturn;
+    if (held?.phase !== 'live' || held.id !== id) return;
+    if (!keepsThumb(id) || !liveHead() || galleryKeys.size > 1) { thumbReturn = null; return; }
+    // A fresh key press cancels the return. While Resume itself is still down,
+    // keep tracking the thumb without counting that motion toward a new drag.
+    if (galleryKeys.size) { held.at = { x, y }; return; }
+    const dx = x - held.at.x, dy = y - held.at.y;
+    if ((dx === 0 && dy === 0) || stick.rests(dx, dy)) return;
+    const lean = stick.steer();
+    if (lean.x === 0 && lean.y === 0) return;
+    thumbReturn = null;
+    lastDevice = 'pointer';
+    fingerLed = fingerLast = true;
+    core.setRideDevice('touch');
   }
 
   /** The finger on the stick: its steer on the ride, none off it, as the keys and the controller. */
@@ -2793,6 +2843,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (e.repeat) { if (!browsers) e.preventDefault(); return; }
     // A press while the drawing context is gone is dropped: nothing is seen (core.pressed).
     if (!core.pressed()) return;
+    const prior = thumbReturn;
+    const fromTouch = lastDevice === 'pointer' && fingerLast && stick.pointer !== null && liveHead();
+    thumbReturn = null;
     lastDevice = 'keys';
     core.setRideDevice('keys');
     // PICK (GAME-PLAN-settings.md l.55, "while a keyboard is attached": a page is told of no keyboard but by its
@@ -2821,7 +2874,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
       lifts.press(e.code, card.id, handKey());
     }
-    else if (i !== null) intent(i);
+    else if (i !== null) {
+      const pause = fromTouch && (i.kind === 'pause' || (i.kind === 'back' && i.pauses));
+      const resume = prior?.phase === 'pause' && prior.id === stick.pointer && inPauseMenu()
+        && (i.kind === 'pause' || i.kind === 'back' || i.kind === 'confirm');
+      if (intent(i) && (pause || resume) && galleryKeys.size === 1 && stick.pointer !== null && keepsThumb(stick.pointer))
+        thumbReturn = { id: stick.pointer, phase: pause ? 'pause' : 'resume' };
+    }
     if (!browsers && (steers || i !== null)) e.preventDefault();
     steerFromKeys();
   });
@@ -2872,6 +2931,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   function breakPen() { handInput.forgetPen(); upright.interruptKeys(); }
   const outside = caught((e: PointerEvent): void => { retireGalleryPad(); if (e.target !== canvas) { breakPen(); margin.down(e, null); } });
   const onPointerDown = caught((e: PointerEvent): void => {
+    thumbReturn = null;
     // An overlapping or incomplete contact cannot extend inert ink.
     if (e.pointerType !== 'pen' || !margin.noOtherPointer()) breakPen();
     const observed = margin.down(e, toCanvas(e));
@@ -3167,6 +3227,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // A finger that waits for the ride rests where it slid to (row O1929).
     if (e.pointerType !== 'mouse') thumbWire.moved(e.pointerId, p.x, p.y);
     if (stick.pointer !== e.pointerId) { stick.slid(e.pointerId, p.x, p.y); return; }
+    if (e.pointerType === 'touch') dragAfterResume(e.pointerId, p.x, p.y);
     steerFromTouch();
   });
   /** The mouse's pointer left the window: it tells no facing side until it is back (R101: "the pointer gone"). */
@@ -3183,6 +3244,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     e.preventDefault();
   });
   const onPointerUp = caught((e: PointerEvent): void => {
+    if (thumbReturn?.id === e.pointerId) thumbReturn = null;
     if (e.type !== 'pointerup' || e.pointerType !== 'pen' || e.isPrimary !== true || e.button !== 0
         || e.buttons !== 0 || !Number.isSafeInteger(e.pointerId) || e.pointerId <= 0
         || !margin.noOtherPointer(e.pointerId) || stale || tabletCommand().mixed || handBlocked()
@@ -3282,6 +3344,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
   const letGo = (): void => {
+    thumbReturn = null;
     galleryKeys.clear();
     galleryPad = null;
     clearPorch();
