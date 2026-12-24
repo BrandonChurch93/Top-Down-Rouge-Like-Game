@@ -613,7 +613,7 @@ export function warmPack(pack: string, pick: (json: PackJson) => readonly string
     void asked.then((json) => { if (json === null && lists.get(dir) === asked) lists.delete(dir); });
   }
   void list.then((json) => {
-    if (json === null) return;
+    if (json === null || lists.get(dir) !== list) return;
     const most = deviceSide();
     if (most !== null && overSide(json, most)) return;
     const groups = pick(json);
