@@ -446,6 +446,78 @@ describe('the sweep of the door: whose count a level reads', () => {
     expect(listsAsked()).toBe(entered + 1);
   });
 
+  it('a warm list answered after enter cannot ask for the sheets the enter loaded', async () => {
+    page();
+    const door = install('/late-list/', [SHARED, 'la1']);
+    await door.ready;
+    const before = fetched.length;
+    holdLists = true;
+    door.warm!(FIRST_LEVEL);
+    holdLists = false;
+    holdLoads = true;
+    const run = door.enter(FIRST_LEVEL);
+    await settle();
+    const asked = loads.map((a) => a.url).sort();
+    await decoded('land-0.webp');
+    await decoded('land-1.webp');
+    const stood = await run;
+    await list('la1');
+    const dir = '/late-list/la1/';
+    expect(stood).toBe(true);
+    expect(asked).toEqual([dir + 'land-0.webp', dir + 'land-1.webp']);
+    expect(fetched.slice(before)).toEqual([dir + 'pack.json', dir + 'pack.json']);
+    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 3, come: 3, askedBytes: BASE + GROUP, comeBytes: BASE + GROUP });
+    expect(door.faults()).toEqual([]);
+  });
+
+  it('a discarded list cannot warm even when its folder holds a new list', async () => {
+    page();
+    const door = install('/new-list/', [SHARED, 'la1']);
+    await door.ready;
+    holdLists = true;
+    door.warm!(LATER_LEVEL);
+    holdLists = false;
+    await expect(door.enter(FIRST_LEVEL)).resolves.toBe(true);
+    door.leave(FIRST_LEVEL);
+    holdLists = true;
+    door.warm!(FIRST_LEVEL);
+    const before = fetched.length;
+    await list('la1'); // oldest first: the discarded list
+    const stale = fetched.slice(before);
+    const waiting = door.coming!(FIRST_LEVEL);
+    await list('la1'); // replacement
+    expect(stale).toEqual([]);
+    expect(waiting).toEqual(UNKNOWN);
+    expect(listsAsked()).toBe(3);
+    expect(fetched.slice(before)).toEqual(['/new-list/la1/land-0.webp', '/new-list/la1/land-1.webp']);
+    await push('land-1.webp', GROUP);
+    expect(door.coming!(FIRST_LEVEL)).toEqual({ asked: 0, come: 0, askedBytes: BASE + GROUP, comeBytes: GROUP });
+  });
+
+  for (const lost of [true, false]) {
+    it(`a full chunk followed by ${lost ? 'failure is asked for again' : 'EOF is not asked for again'}`, async () => {
+      page();
+      const base = lost ? '/full-loss/' : '/full-end/';
+      const door = install(base, [SHARED, 'la1']);
+      await door.ready;
+      door.warm!(FIRST_LEVEL);
+      await settle();
+      const file = 'land-1.webp';
+      await push(file, GROUP);
+      expect(door.coming!(FIRST_LEVEL).comeBytes).toBe(GROUP);
+      if (lost) await fall(file); else await end(file);
+      expect(door.coming!(FIRST_LEVEL).comeBytes).toBe(GROUP);
+      const before = fetched.length;
+      door.warm!(FIRST_LEVEL);
+      await settle();
+      expect(fetched.slice(before)).toEqual(lost ? [base + 'la1/' + file] : []);
+      expect(door.coming!(FIRST_LEVEL).comeBytes).toBe(lost ? 0 : GROUP);
+      if (lost) { await push(file, GROUP); await end(file); }
+      expect(door.coming!(FIRST_LEVEL).comeBytes).toBe(GROUP);
+      expect(door.faults()).toEqual([]);
+    });
+  }
+
   it('a list that names the bytes of one sheet and not of another says null of the warming, never a part', async () => {
     page();
     bareOf = 'land-2.webp';
