@@ -1228,9 +1228,9 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // caption opens on demand"): the plate over the tool, as a finger at rest lays it and as `handStrip` lays it
   // where a room is named. One caption at a time: none beside what a finger's rest has laid.
   if (strip === null && rested === null && focus !== null && focus !== undefined && 'tool' in focus) handDetail(elements, { state, file }, focus);
-  if (carried?.shape === 'computer' && carried.text_scale === textScales()[0])
+  if (carried?.shape === 'computer')
     firstComputerCaption(elements, carried, state, facts, tools.reroll, laid);
-  else if (carried?.shape === 'ipad' && carried.text_scale === textScales()[0])
+  else if (carried?.shape === 'ipad')
     firstTabletCaption(elements, carried, state, facts, ordinaryTablet);
   else if (carried?.shape === 'sideways_phone' || carried?.shape === 'upright_phone')
     firstPhoneCaption(elements, carried, state, facts);
@@ -1309,26 +1309,35 @@ function firstPhoneCaption(elements: LayoutElement[], source: NonNullable<BindCo
 function firstTabletCaption(elements: LayoutElement[], source: NonNullable<BindContext['carried']>,
   state: State, ui: RunUiFacts, ordinaryTablet = false): void {
   const h = state.run.overlay, frame = ui.handMoment, chain = ui.handChain;
-  if (h?.kind !== 'hand' || h.handNo !== 1 || (!ordinaryTablet && h.op !== 1) || h.banishAsk !== null
+  const mode = ui.handMode, open = ui.handOpen;
+  if (h?.kind !== 'hand' || h.handNo !== 1 || (!ordinaryTablet && h.op !== 1)
       || h.cards.length !== 3 || h.cards.some(c => c.held || !c.item)
       || state.xp.handsShown !== h.handNo || state.xp.level !== h.level || state.xp.handQueue.length
       || state.run.end || state.run.pause || state.run.frozen || ui.controllerLost
-      || ui.handMode !== 'pick' || ui.handOpen != null || ui.handLessonBefore
+      || (mode !== 'pick' && mode !== 'hold' && mode !== 'banish') || ui.handLessonBefore
       || (chain && (chain.from !== 1 || chain.to !== 1))) return;
+  const ask = h.banishAsk;
+  if (ask !== null && (mode !== 'banish' || !Number.isInteger(ask) || !h.cards[ask]?.isNew)) return;
   const entering = frame?.name === 'entrance';
+  if (entering && mode !== 'pick') return;
   if (ui.lesson?.device !== 'touch' && (ui.lesson?.device !== 'keys' || entering || ui.handDetail)) return;
   if (frame && ((!entering && frame.name !== 'rest') || (entering && (ui.handFocus || ui.handDetail))
       || frame.before !== null || frame.by !== null || frame.chosen !== null || frame.parts.swap !== null
       || frame.parts.flight != null || frame.parts.slotLit || frame.parts.cards.length !== h.cards.length)) return;
   const live = LiveLesson.geometry(ui.lesson, state, ui);
   const { width, height, pxPerPt } = referenceSize('ipad');
-  if (!live || live.textPct !== 100 || !live.window.touch || live.window.deviceScale !== pxPerPt
+  if (!live || !live.window.touch || live.window.deviceScale !== pxPerPt
       || live.window.width !== width * pxPerPt || live.window.height !== height * pxPerPt
-      || live.layout.family !== 'ipad' || live.layout.scale !== 1 || live.layout.pxPerUnit !== pxPerPt
-      || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'ipad', 100)) return;
+      || live.layout.family !== 'ipad' || live.layout.scale !== 1 || live.layout.pxPerUnit !== pxPerPt) return;
+  // Keep attached keys and the paid redraw confined to the ordinary deal.
+  if ((live.textPct !== 100 || mode !== 'pick') && (h.op !== 1 || ui.lesson?.device !== 'touch')) return;
+  if (live.textPct === 150 ? open == null || !Number.isInteger(open) || !h.cards[open] : open != null) return;
+  const id = ask === null ? HAND_STANDARD.id : 'banish_confirm';
+  const moment = ask !== null ? 'banish_new' : mode === 'pick' ? HAND_STANDARD.moment : 'hand_pick_' + mode;
+  if (source !== loadedLayout(id, formMoment(id, moment, 'ipad', live.textPct), 'ipad', live.textPct)) return;
   const safe = blockRect(live.layout, designBox('ipad')), actual = live.layout.safe;
   if (safe.x !== actual.x || safe.y !== actual.y || safe.width !== actual.width || safe.height !== actual.height) return;
-  fittedNewCaptions(elements, source, state, h.cards, entering, width, height);
+  fittedNewCaptions(elements, source, state, h.cards, entering, width, height, live.layout, open);
 }
 
 // 037:4. Bind the rank normally (including pip placement and any separate
@@ -1336,14 +1345,17 @@ function firstTabletCaption(elements: LayoutElement[], source: NonNullable<BindC
 // speak for the face. No inference from the sample or a neighbouring card.
 function firstComputerCaption(elements: LayoutElement[], source: NonNullable<BindContext['carried']>,
   state: State, ui: RunUiFacts, reroll: ToolWord, laid: readonly HandCard[]): void {
-  const h = state.run.overlay, frame = ui.handMoment;
+  const h = state.run.overlay, frame = ui.handMoment, mode = ui.handMode;
   const entering = h?.kind === 'hand' && h.op === 1 && frame?.name === 'entrance' && !ui.handFocus && !ui.handDetail;
-  if (h?.kind !== 'hand' || h.handNo !== 1 || h.banishAsk !== null || h.cards.length !== 3
-      || !(h.op === 1 || (h.op === 2 && reroll === 'used'))
+  if (h?.kind !== 'hand' || h.handNo !== 1 || h.cards.length !== 3
+      || !(h.op === 1 || (h.op === 2 && reroll === 'used' && mode === 'pick' && source.text_scale === textScales()[0]))
       || state.xp.handsShown !== h.handNo || state.xp.level !== h.level || state.xp.handQueue.length
       || state.run.end || state.run.pause || state.run.frozen
-      || ui.controllerLost || ui.handMode !== 'pick' || ui.handOpen != null
+      || ui.controllerLost || ui.handOpen != null || (mode !== 'pick' && mode !== 'hold' && mode !== 'banish')
+      || (mode !== 'pick' && frame && frame.name !== 'rest')
       || (ui.handChain && (ui.handChain.from !== 1 || ui.handChain.to !== 1))) return;
+  const ask = h.banishAsk;
+  if (ask !== null && (mode !== 'banish' || !Number.isInteger(ask) || !h.cards[ask]?.isNew || !h.cards[ask]?.item)) return;
   // Moving pad focus changes the lesson device, not the resting first deal.
   // As in bindOne, an absent moment is rest. Keep transitions and redraws keys-only.
   if (ui.lesson?.device !== 'keys' && (ui.lesson?.device !== 'controller' || h.op !== 1
@@ -1362,8 +1374,11 @@ function firstComputerCaption(elements: LayoutElement[], source: NonNullable<Bin
         || before !== null || parts.swap !== null) return;
   } else if (frame && ((!entering && frame.name !== 'rest') || frame.before || frame.parts.swap !== null || frame.chosen !== null)) return;
   const room = LiveLesson.geometry(ui.lesson, state, ui);
-  if (!room || room.textPct !== 100 || room.window.touch || room.window.deviceScale !== 1
-      || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'computer', room.textPct)) return;
+  if (!room || room.window.touch || room.window.deviceScale !== 1 || source.text_scale !== room.textPct / 100) return;
+  // The prompt binds just the hand below its panel, using the prompt's own form.
+  const id = ask === null ? HAND_STANDARD.id : 'banish_confirm';
+  const moment = ask !== null ? 'banish_new' : mode === 'pick' ? HAND_STANDARD.moment : 'hand_pick_' + mode;
+  if (source !== loadedLayout(id, formMoment(id, moment, 'computer', room.textPct), 'computer', room.textPct)) return;
   const { width, height } = referenceSize('computer'), lay = room.layout;
   if (lay.family !== 'computer' || lay.scale !== 1 || lay.pxPerUnit !== 1
       || lay.widthPx !== width || lay.heightPx !== height || Object.values(lay.insetsPx).some(v => v !== 0)
@@ -1372,15 +1387,20 @@ function firstComputerCaption(elements: LayoutElement[], source: NonNullable<Bin
 }
 
 function fittedNewCaptions(elements: LayoutElement[], source: NonNullable<BindContext['carried']>,
-  state: State, laid: readonly HandCard[], entering: boolean, width: number, height: number, layout?: WindowLayout): void {
+  state: State, laid: readonly HandCard[], entering: boolean, width: number, height: number, layout?: WindowLayout,
+  open?: number | null): void {
   // handCards omits unlit siblings. Keep their places during the stagger;
   // handParts has already applied the rise to each row's box and opacity.
-  const label = 'run.card.rank_new', rows = entering ? elements.filter(isCard) : handCards(elements);
+  const label = 'run.card.rank_new', cards = entering ? elements.filter(isCard) : handCards(elements);
+  // The tablet pane repeats a control, not a face. Check its own ink
+  // against the open offer without shifting the three dealt positions.
+  const rows = open == null ? cards : cards.filter(row => row.name !== 'card pane');
   if (rows.length !== laid.length || !words(NEW_TAG).trim() || words(NEW_TAG) !== words(label)) return;
-  for (const [i, row] of rows.entries()) {
-    const card = laid[i], at = elements.indexOf(row), face = boxOf(row);
+  const pane = open == null ? undefined : elements.find(e => isCard(e) && e.name === 'card pane' && e.control === `card:${open}`);
+  for (const [i, row] of (pane ? [...rows, pane] : rows).entries()) {
+    const card = laid[row === pane && open != null ? open : i], at = elements.indexOf(row), face = boxOf(row);
     if (!((row.opacity ?? 1) > 0)) continue;
-    if (!card?.item || !card.isNew || card.held || isLoan(state, card) || row.name !== 'card ' + card.item
+    if (!card?.item || !card.isNew || card.held || isLoan(state, card) || (row !== pane && row.name !== 'card ' + card.item)
         || at < 0 || !face || row.hidden || row.pin || row.clip || !row.children) continue;
     const badges = row.children.filter(k => k.text_key === NEW_TAG && !k.hidden);
     const ranks = row.children.filter(k => k.text_key === label && !k.hidden && RANK_WORDS.test(k.name));
@@ -1393,7 +1413,12 @@ function fittedNewCaptions(elements: LayoutElement[], source: NonNullable<BindCo
     if (!(y < 0 && tall > 0 && face[X] + x >= 0 && face[Y] + y >= 0
         && face[X] + x + w <= width && face[Y] + y + tall <= height
         && span !== null && span > 0 && span + besideWord(tag) <= w)) continue;
-    // A phone row follows the centred block. Check the actual rim in
+    if (source.shape === 'ipad') {
+      const ends = tag.part === RIBBON_PART ? ribbonEnds() : 0;
+      if (ends === null || span + besideWord(tag) + ends * tall > w + HAIR
+          || y + tall <= 0 || x + w <= 0 || x >= face[WIDTH]) continue;
+    }
+    // A row follows the centred block. Check the actual rim in
     // device pixels, even when the window isn't the reference shape.
     if (layout) {
       const b = blockRect(layout, { x: face[X] + x, y: face[Y] + y, width: w, height: tall }), safe = layout.safe;

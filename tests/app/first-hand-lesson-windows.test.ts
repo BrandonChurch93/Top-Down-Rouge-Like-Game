@@ -2143,24 +2143,150 @@ for (const handMoment of [false, true]) for (const offset of [0, -1]) {
   }, RIDES_LOOP_MS);
 }
 
-it('iPad first deal: larger native Text keeps its own card captions', async () => {
-  await widths();
-  const { id, moment } = HAND_STANDARD;
-  for (const pct of [125, 150]) {
-    const file = await loadLayout(id, moment, 'ipad', pct);
-    await loadLayout(LESSONS, HAND_MOMENTS.first, 'ipad', pct);
-    const core = makeCore('ipad');
+// The old larger-Text equality preserved both copies of New. Keep the
+// entire native layout except the direct rank that repeats a fitted badge.
+// The open pane repeats an id, not a physical face: it needs its own New.
+for (const pct of [100, 125, 150] as const) {
+  it('iPad first deal ' + pct + ': one New per face through Hold, Banish and Cancel', async () => {
+    await widths();
+    const family = 'ipad', core = makeCore(family, showcase.seed);
     core.setTextSize(pct);
+    const standard = await loadLayout('level_up', 'hand_standard', family, pct);
+    for (const m of ['hand_pick_hold', 'hand_pick_banish']) await loadLayout('level_up', m, family, pct);
+    await loadLayout('banish_confirm', formMoment('banish_confirm', 'banish_new', family, pct), family, pct);
+    await loadLayout(LESSONS, HAND_MOMENTS.first, family, pct);
     core.act(RIDE);
-    toHand(core, FIRST - 1);
-    const sibling = (m: string) => loadedLayout(id, m, 'ipad', pct);
-    const rows = (source: LayoutFile) => handCards(bound(id, source, core.state(), core.ui(), true,
-      sibling, core.view(), core.flashing(), 'presenter', false).elements);
-    expect(sibling(moment)).toBe(file);
-    expect(rows(file)).toHaveLength(3);
-    expect(rows(file)).toEqual(rows(layoutFile(id, moment, 'ipad', scaleOf(core))));
-  }
-}, RIDES_LOOP_MS);
+    const first = toHand(core, FIRST - 1), lay = core.layout(), win = core.window();
+    const offers = structuredClone(first.cards), initial = core.state()!;
+    const kept = structuredClone([initial.charges, initial.build.banished, initial.meta.start.loan]);
+    expect([lay.family, win.touch, core.store.textSizePct()]).toEqual([family, true, pct]);
+    expect(offers.map(c => c.item)).toEqual(['knight_lance', 'blight_curse', 'relic_trolls_heart']);
+    for (const c of offers) {
+      expect(c).toMatchObject({ isNew: true, held: false, rank: 1 });
+      expect(c.item).not.toBe(core.state()!.meta.start.loan);
+    }
+    const fresh = words('run.card.badge_new');
+    expect([fresh, words('run.card.rank_new')]).toEqual(['New', 'New']);
+    const held = (id: string, m: string) => loadedLayout(id, m, family, pct);
+    const inside = (a: Rect, b: Rect) => a.width > 0 && a.height > 0 && a.x >= b.x && a.y >= b.y
+      && a.x + a.width <= b.x + b.width && a.y + a.height <= b.y + b.height;
+    const clean = (s: string) => s.replace(/\u2060/g, '').replace(/\s+/g, ' ').trim();
+    const inputs = () => core.replay()!.inputs.map(i => 'position' in i ? [i.type, i.position] : [i.type]);
+    function read(mode: 'pick' | 'hold' | 'banish', phase: string, chosen = 0, asking = false) {
+      const h = handOf(core)!, ui = core.ui(), screen = core.screen(), id = asking ? 'banish_confirm' : 'level_up';
+      const moment = asking ? 'banish_new' : mode === 'pick' ? 'hand_standard' : 'hand_pick_' + mode;
+      const open = pct === 150 ? chosen : null;
+      const state = core.state()!;
+      expect([state.charges, state.build.banished, state.meta.start.loan], phase).toEqual(kept);
+      expect([h.handNo, h.op, h.cards, h.banishAsk, takesPress(core, h)], phase)
+        .toEqual([FIRST, 1, offers, asking ? 1 : null, true]);
+      expect([screen.id, screen.moment, ui.handMode, ui.handOpen, ui.lesson?.device, ui.handMoment ?? null], phase)
+        .toEqual([id, moment, mode, open, 'touch', null]);
+      const from = formMoment(screen.id, screen.moment!, family, pct);
+      const sibling = (m: string) => held(id, m);
+      const file = sibling(from)!, disk = layoutFile(id, from, family, scaleOf(core));
+      if (mode === 'pick') expect(file, phase).toBe(standard);
+      expect(file, phase).not.toBe(disk);
+      expect(file, phase).toEqual(disk);
+      const room = roomUnderBanner(id, file, screen.moment, core.banner(), sibling);
+      expect(room.file, phase).toBe(file);
+      const bind = (source: LayoutFile) =>
+        bound(id, source, core.state(), ui, true, room.sibling, core.view(), core.flashing(), 'presenter', false);
+      const stock = bind(disk), actual = bind(room.file);
+      expect(handCards(actual.elements), phase).toHaveLength(3);
+      const page = compose(overRide(underBanner(id, core.saveStands(), actual, held)!), lay, {
+        overScene: true, words, nameOf, deviceScale: win.deviceScale, shut: core.shut,
+        cut: p => !!COMMITTED.parts[p], well: (p, b) => wellOf(COMMITTED, p, b), iconWidth: (p, size) => iconWidth(COMMITTED, p, size),
+      });
+      const cards = page.controls.filter(c => c.id.startsWith('card:'));
+      const labels = page.items.flatMap(t => t.kind === 'text' && t.alpha > 0 && t.color.alpha > 0 && t.sizePx > 0 ? [t] : []);
+      const rows = handCards(stock.elements), panes = stock.elements.filter(e => !e.hidden && e.name === 'card pane');
+      expect([rows.length, panes.length, cards.length], phase).toEqual([3, open === null ? 0 : 1, open === null ? 3 : 4]);
+      for (const [i, row] of [...rows, ...panes].entries()) {
+        const n = i === 3 ? chosen : i, offer = offers[n]!, c = cards[i]!, box = c.drawn;
+        const why = phase + ' ' + row.name + ' ' + offer.item;
+        expect(row.name, why).toBe(i === 3 ? 'card pane' : 'card ' + offer.item);
+        expect([c.id, c.name, c.enabled, c.unseen], why).toEqual(['card:' + n, row.name, !asking, false]);
+        const face = labels.filter(t => inside(t.rect, box));
+        expect(face.map(t => clean(t.text)), why).toContain(clean(nameOf(offer.item!)));
+        const kids = row.children!.filter(k => !k.hidden);
+        const ranks = kids.filter(k => k.text_key === 'run.card.rank_new' && k.name.endsWith(' rank words'));
+        const badges = kids.filter(k => k.text_key === 'run.card.badge_new');
+        expect(ranks, why).toHaveLength(1);
+        const tags = labels.filter(t => c.over.includes(t) && t.text === fresh);
+        expect(badges, why).toHaveLength(1);
+        expect(tags, why).toHaveLength(1);
+        const tag = tags[0]!;
+        const rim = c.over.filter(v => v.kind === 'rect' && v.alpha > 0 && !v.clip && !v.fade && !v.ends
+          && ['pill.dark.plain', 'ribbon.card'].includes(v.piece?.part ?? '') && inside(tag.rect, v.rect)
+          && v.rect.y < box.y && laps(v.rect, box) && inside(v.rect, lay.safe));
+        const fitted = rim.length === 1 && tag.rect.y < box.y && !tag.clip && !tag.fade && !tag.ends
+          && (tag.fit ?? 1) === 1 && (tag.told ?? [tag.text]).join(' ') === fresh;
+        // Unreadable ink cannot replace the rank. This deal fits every badge.
+        if (fitted) ranks[0]!.hidden = true;
+        expect.soft(fitted, why + ' fitted New badge').toBe(true);
+        expect.soft(Number(fitted) + face.filter(t => t.text === fresh).length, why + ' visible New').toBe(1);
+        const pips = page.items.flatMap(v => v.kind === 'rect' && v.alpha > 0 && v.piece?.part === 'pips'
+          && inside(v.rect, box) ? [v] : []).sort((a, b) => a.rect.x - b.rect.x);
+        expect(pips, why).toHaveLength(5);
+        for (const [j, pip] of pips.entries()) expect(pip.piece!.state, why).toContain(j < offer.rank ? 'filled' : 'empty');
+      }
+      expect.soft(handCards(actual.elements), phase + ': native rows').toEqual(rows);
+      expect.soft(JSON.stringify(actual) === JSON.stringify(stock), phase + ': only direct duplicate ranks').toBe(true);
+      expect(file, phase).toEqual(disk);
+      const said = labels.map(t => clean(t.text));
+      if (asking) {
+        expect(said).toContain(clean(words('run.card.banish_new', { item: nameOf(offers[1]!.item!) })));
+        for (const key of ['run.card.cancel', 'run.card.banish_confirm']) {
+          expect(page.controls.filter(c => c.id === key && c.enabled && !c.unseen)).toHaveLength(1);
+          expect(said).toContain(clean(words(key)));
+        }
+      } else {
+        const tools = page.controls.filter(c => c.id.startsWith('run.card.tool_'));
+        expect(tools, phase).toHaveLength(4);
+        for (const key of mode === 'pick' ? ['hold', 'banish'] : [mode])
+          expect(tools.filter(c => c.id === 'run.card.tool_' + key && c.enabled && !c.unseen), phase).toHaveLength(1);
+        if (mode !== 'pick') {
+          expect(said, phase).toContain(clean(words('run.card.pick_' + mode)));
+          const cancel = handTools(actual.elements).filter(e => e.name === 'tool ' + mode);
+          expect(cancel.map(e => e.text_key), phase).toEqual(['run.card.tool_cancel']);
+        }
+      }
+      return cards;
+    }
+    const start = inputs(), hold = 'run.card.tool_hold', banish = 'run.card.tool_banish';
+    function tool(key: string) {
+      expect(core.act(key)).toBe('screen');
+      expect(core.step()).toBe(true);
+    }
+    read('pick', 'deal');
+    tool(hold);
+    read('hold', 'Hold');
+    tool(hold);
+    read('pick', 'disarm');
+    tool(banish);
+    let cards = read('banish', 'Banish');
+    function second(action: 'screen' | 'input') {
+      const card = cards[1]!;
+      expect(core.handRest(card)).toBe(true);
+      expect(core.handLift()).toBe('tap');
+      expect(core.act(card.id)).toBe(action);
+      expect(core.step()).toBe(true);
+    }
+    if (pct === 150) {
+      second('screen');
+      cards = read('banish', 'open Blight', 1);
+    }
+    expect(inputs()).toEqual(start);
+    second('input');
+    read('banish', 'prompt', 1, true);
+    expect(inputs()).toEqual([...start, ['banish', 1]]);
+    expect(core.act('run.card.cancel')).toBe('input');
+    expect(core.step()).toBe(true);
+    read('pick', 'Cancel', 1);
+    expect(inputs()).toEqual([...start, ['banish', 1], ['cancel']]);
+  }, RIDES_LOOP_MS);
+}
 
 it('O2673 iPad 100: both first-hand lessons stand clear of the three real offers and four tools', async () => {
   await widths();
@@ -3916,3 +4042,120 @@ it('O2673 iPad 150 H1: touch opens Blight and Trolls Heart without buying; the r
     }
   }
 }, RIDES_LOOP_MS);
+
+// The held presenter form and a fresh read have the same deal. Only the
+// direct rank repeating a fitted rim tag may differ, never a detail strip.
+for (const pct of [100, 125, 150] as const) {
+  it('computer first deal ' + pct + ': one New per offer through Hold, Banish and Cancel', async () => {
+    await widths();
+    const family = 'computer', core = makeCore('wide', showcase.seed);
+    core.setTextSize(pct);
+    for (const m of ['hand_standard', 'hand_pick_hold', 'hand_pick_banish'])
+      await loadLayout('level_up', m, family, pct);
+    await loadLayout('banish_confirm', formMoment('banish_confirm', 'banish_new', family, pct), family, pct);
+    await loadLayout(LESSONS, HAND_MOMENTS.first, family, pct);
+    core.act(RIDE);
+    const first = toHand(core, FIRST - 1), lay = core.layout(), win = core.window();
+    expect([lay.family, win.touch, core.store.textSizePct()]).toEqual([family, false, pct]);
+    const offers = structuredClone(first.cards);
+    expect(offers).toHaveLength(3);
+    expect(new Set(offers.map(c => c.item)).size).toBe(3);
+    for (const c of offers) {
+      expect(c).toMatchObject({ isNew: true, held: false, rank: 1 });
+      expect(c.item).toBeTruthy();
+      expect(c.item).not.toBe(core.state()!.meta.start.loan);
+    }
+    const gear = () => [core.state()!.build, core.state()!.charges, core.state()!.meta.start.loan];
+    const kept = structuredClone(gear()), start = structuredClone(core.replay()!.inputs);
+    const fresh = words('run.card.badge_new');
+    expect([fresh, words('run.card.rank_new')]).toEqual(['New', 'New']);
+    const held = (id: string, m: string) => loadedLayout(id, m, family, pct);
+    const inside = (a: Rect, b: Rect) => a.width > 0 && a.height > 0 && a.x >= b.x && a.y >= b.y
+      && a.x + a.width <= b.x + b.width && a.y + a.height <= b.y + b.height;
+    const clean = (s: string) => s.replace(/\u2060/g, '').replace(/\s+/g, ' ').trim();
+
+    function read(mode: 'pick' | 'hold' | 'banish', phase: string, asking = false) {
+      const h = handOf(core)!, ui = core.ui(), screen = core.screen(), id = asking ? 'banish_confirm' : 'level_up';
+      const moment = asking ? 'banish_new' : mode === 'pick' ? 'hand_standard' : 'hand_pick_' + mode;
+      expect([h.handNo, h.op, h.cards, h.banishAsk, takesPress(core, h)], phase)
+        .toEqual([FIRST, 1, offers, asking ? 1 : null, true]);
+      expect([screen.id, screen.moment, ui.handMode, ui.handOpen ?? null, ui.lesson?.device], phase)
+        .toEqual([id, moment, mode, null, 'keys']);
+      const from = formMoment(id, moment, family, pct), sibling = (m: string) => held(id, m);
+      const file = sibling(from)!, disk = layoutFile(id, from, family, scaleOf(core));
+      const room = roomUnderBanner(id, file, screen.moment, core.banner(), sibling);
+      expect(room.file, phase).toBe(loadedLayout(id, from, family, pct));
+      expect(file, phase).not.toBe(disk);
+      const bind = (source: LayoutFile) =>
+        bound(id, source, core.state(), ui, true, room.sibling, core.view(), core.flashing(), 'presenter', false);
+      const stock = bind(disk), actual = bind(room.file);
+      const page = compose(overRide(underBanner(id, core.saveStands(), actual, held)!), lay, {
+        overScene: true, words, nameOf, deviceScale: win.deviceScale, shut: core.shut,
+        cut: p => !!COMMITTED.parts[p], well: (p, b) => wellOf(COMMITTED, p, b), iconWidth: (p, size) => iconWidth(COMMITTED, p, size),
+      });
+      const cards = page.controls.filter(c => c.id.startsWith('card:')), rows = handCards(stock.elements);
+      const labels = page.items.flatMap(t => t.kind === 'text' && t.alpha > 0 && t.color.alpha > 0 && t.sizePx > 0 ? [t] : []);
+      expect([cards.length, rows.length], phase).toEqual([3, 3]);
+      for (const [i, c] of cards.entries()) {
+        const offer = offers[i]!, row = rows[i]!, why = phase + ' ' + offer.item, box = c.drawn;
+        expect([c.id, c.name, c.enabled, c.unseen, row.name], why)
+          .toEqual(['card:' + i, 'card ' + offer.item, !asking, false, c.name]);
+        const face = labels.filter(t => inside(t.rect, box));
+        expect(face.map(t => clean(t.text)), why).toContain(clean(nameOf(offer.item!)));
+        const kids = row.children!.filter(k => !k.hidden);
+        const badges = kids.filter(k => k.text_key === 'run.card.badge_new');
+        const ranks = kids.filter(k => k.text_key === 'run.card.rank_new' && k.name.endsWith(' rank words'));
+        const tags = labels.filter(t => c.over.includes(t) && clean(t.text) === fresh);
+        expect([badges.length, ranks.length, tags.length], why).toEqual([1, 1, 1]);
+        const tag = tags[0]!;
+        const rim = c.over.filter(v => v.kind === 'rect' && v.alpha > 0 && !v.clip && !v.fade && !v.ends
+          && ['pill.dark.plain', 'ribbon.card'].includes(v.piece?.part ?? '') && inside(tag.rect, v.rect)
+          && v.rect.y < box.y && laps(v.rect, box) && inside(v.rect, lay.safe));
+        expect([rim.length, tag.rect.y < box.y, !!tag.clip, !!tag.fade, !!tag.ends, tag.fit ?? 1, tag.told ?? [tag.text]], why)
+          .toEqual([1, true, false, false, false, 1, [fresh]]);
+        const measure = lineMeasure('small', tag.weight, tag.tracking)!;
+        expect(measure(fresh, tag.sizePx), why).toBeLessThanOrEqual(tag.rect.width + 1e-7);
+        expect(tag.sizePx * tag.lineHeight, why).toBeLessThanOrEqual(tag.rect.height + 1e-7);
+        expect.soft(tags.length + face.filter(t => clean(t.text) === fresh).length, why + ' visible New').toBe(1);
+        ranks[0]!.hidden = true;
+      }
+      expect.soft(JSON.stringify(actual) === JSON.stringify(stock), phase + ': only duplicate face ranks').toBe(true);
+      expect(file, phase).toEqual(disk);
+      expect(gear(), phase).toEqual(kept);
+      const said = labels.map(t => clean(t.text));
+      const enabled = (key: string) => page.controls.filter(c => c.id === key && c.enabled && !c.unseen);
+      if (asking) {
+        expect(said).toContain(clean(words('run.card.banish_new', { item: nameOf(offers[1]!.item!) })));
+        for (const key of ['run.card.cancel', 'run.card.banish_confirm']) {
+          expect(enabled(key)).toHaveLength(1);
+          expect(said).toContain(clean(words(key)));
+        }
+      } else {
+        for (const tool of mode === 'pick' ? ['hold', 'banish'] : [mode])
+          expect(enabled('run.card.tool_' + tool), phase).toHaveLength(1);
+        if (mode !== 'pick') {
+          expect(said, phase).toContain(clean(words('run.card.pick_' + mode)));
+          const cancel = handTools(actual.elements).filter(e => e.name === 'tool ' + mode);
+          expect(cancel.map(e => e.text_key), phase).toEqual(['run.card.tool_cancel']);
+        }
+      }
+    }
+    read('pick', 'deal');
+    for (const tool of ['hold', 'banish'] as const) {
+      expect(core.act('run.card.tool_' + tool)).toBe('screen');
+      read(tool, tool);
+      expect(core.act('run.card.tool_' + tool)).toBe('screen');
+      read('pick', 'disarm ' + tool);
+    }
+    expect(core.act('run.card.tool_banish')).toBe('screen');
+    expect(core.replay()!.inputs).toEqual(start);
+    expect(core.act('card:1')).toBe('input');
+    expect(core.step()).toBe(true);
+    read('banish', 'prompt', true);
+    expect(core.act('run.card.cancel')).toBe('input');
+    expect(core.step()).toBe(true);
+    read('pick', 'Cancel');
+    const added = core.replay()!.inputs.slice(start.length);
+    expect(added.map(i => 'position' in i ? [i.type, i.position] : [i.type])).toEqual([['banish', 1], ['cancel']]);
+  }, RIDES_LOOP_MS);
+}
