@@ -152,9 +152,10 @@ function waveGear(state: State) {
 // any gear. Never bind a second set of bars, depths, choices or lessons.
 export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: State, ui: RunUiFacts, presenter: boolean) {
   const h = state.run.overlay, m = ui.handMoment, focus = ui.handFocus;
+  const mode = ui.handMode, armed = mode === 'hold' || mode === 'banish';
   // Alcove rebinds without a presenter to verify every non-tooltip element.
   if ((!presenter && !(m && focus && 'tool' in focus)) || ui.handDetail || ui.handOpen != null
-      || ui.controllerLost || ui.handMode !== 'pick'
+      || ui.controllerLost || (!armed && mode !== 'pick')
       || source.screen_id !== HAND_STANDARD.id || source.shape !== 'computer' || source.text_scale !== 1
       || source.elements === file.elements || 'lessonLane' in source || 'lessonLane' in file
       || h?.kind !== 'hand' || h.handNo !== 1 || h.level !== state.xp.level || h.banishAsk !== null
@@ -162,6 +163,10 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
       || state.run.pause || state.run.frozen || state.run.end
       || (ui.handChain && (ui.handChain.from !== 1 || ui.handChain.to !== 1))
       || h.cards.length !== 3 || !h.cards.every(c => c.item && c.isNew && !c.held)) return null;
+  if (armed && (ui.lesson?.device !== 'keys' || h.op !== 1 || state.run.gateTick < h.inputFrom
+      || ui.handLessonBefore || (m && m.name !== 'rest')
+      || !file.elements.some(e => lit(e) && e.kind === 'tool' && e.name === 'tool ' + mode
+        && e.text_key === 'run.card.tool_cancel' && !e.off && e.state !== 'disabled'))) return null;
   // Pad navigation changes the lesson device, not the gear. The prompt's
   // underlay keeps the same resting deal even after it clears card focus.
   if (ui.lesson?.device !== 'keys' && (ui.lesson?.device !== 'controller' || !presenter
@@ -193,7 +198,8 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
       || !m.parts.cards.every(c => c.light === 1 && c.rise === 1))) return null;
   const live = LiveLesson.geometry(ui.lesson, state, ui), screen = runScreen(state, ui);
   if (!live || live.window.touch || live.textPct !== 100 || screen.id !== HAND_STANDARD.id
-      || screen.moment !== HAND_STANDARD.moment || source !== loadedLayout(screen.id, screen.moment, 'computer', live.textPct)) return null;
+      || screen.moment !== (armed ? 'hand_pick_' + mode : HAND_STANDARD.moment)
+      || source !== loadedLayout(screen.id, screen.moment, 'computer', live.textPct)) return null;
   const { layout } = live;
   if (layout.family !== 'computer' || layout.scale !== 1 || layout.pxPerUnit !== 1
       || layout.widthPx !== width || layout.heightPx !== height || Object.values(layout.insetsPx).some(n => n !== 0)
@@ -202,7 +208,10 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
   let list = file.elements;
   const keys = [FIRST_CARD, CARD_TOOLS];
   if (due?.keys.length !== keys.length || !keys.every((key, i) => due.keys[i] === key)) return null;
-  if (outgoing) {
+  if (armed) {
+    // H13 omits both due plates from the list. H10 still retires the rack below.
+    if (teachers.length) return null;
+  } else if (outgoing) {
     const prior = ui.handLessonBefore;
     if (teachers.length || !prior || prior.moment !== due.moment || prior.keys.length !== keys.length
         || !keys.every((key, i) => prior.keys[i] === key)) return null;

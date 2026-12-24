@@ -519,6 +519,15 @@ function besideRow(elements: LayoutElement[], file: BindContext['file'], tool: L
   // the charges advice. Protect the whole plate, not just its baseline.
   const choices = elements.filter((el) => (isCard(el) || el.name === PANE) && visible(el));
   const facts = choices.flatMap((el) => rowsIn(el, 0, 0, file)).filter((b) => b.left < x + wide - HAIR && x < b.right - HAIR);
+  // An armed caption can clear the last line and still cover the frame.
+  if (file.screen_id === 'level_up' && file.shape === 'computer' && file.text_scale === 1
+      && tool.text_key === 'run.card.tool_cancel' && ((tool.name === 'tool hold' && tool.state === 'selected')
+        || (tool.name === 'tool banish' && tool.state === 'armed'))) {
+    for (const card of cards) {
+      const b = spanOf(card);
+      if (b.left < x + wide - HAIR && x < b.right - HAIR) facts.push(b);
+    }
+  }
   if (file.shape === 'ipad' && file.text_scale === 1) {
     const plates = elements.filter(el => el.part === 'plate.lesson' && visible(el));
     if (plates.length === 2) for (const plate of plates) {

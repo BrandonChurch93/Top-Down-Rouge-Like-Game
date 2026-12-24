@@ -4159,3 +4159,256 @@ for (const pct of [100, 125, 150] as const) {
     expect(added.map(i => 'position' in i ? [i.type, i.position] : [i.type])).toEqual([['banish', 1], ['cancel']]);
   }, RIDES_LOOP_MS);
 }
+
+// 037:6. Compare the first computer hand to the rider's own HUD, not to
+// another hand (both could be missing the rows) or the optional build strip.
+for (const gearPct of [100, 125, 150] as const) {
+  it('computer first deal ' + gearPct + ': lit equipped rows through tool help and back from Banish', async () => {
+    await widths();
+    const family = 'computer', core = makeCore('wide', showcase.seed);
+    core.setTextSize(gearPct);
+    for (const m of ['hand_standard', 'hand_pick_hold', 'hand_pick_banish'])
+      await loadLayout('level_up', m, family, gearPct);
+    await loadLayout('banish_confirm', formMoment('banish_confirm', 'banish_new', family, gearPct), family, gearPct);
+    await loadLayout(LESSONS, HAND_MOMENTS.first, family, gearPct);
+    await loadLayout('hud', 'hud_wave', family, gearPct);
+    core.act(RIDE);
+    const first = toHand(core, FIRST - 1), lay = core.layout(), win = core.window();
+    expect([lay.family, lay.widthPx, lay.heightPx, lay.pxPerUnit, win.deviceScale, win.touch, core.store.textSizePct()])
+      .toEqual([family, 1920, 1080, 1, 1, false, gearPct]);
+    const state = core.state()!, offers = structuredClone(first.cards);
+    const kept = structuredClone([state.build, state.charges, state.meta.start.loan]);
+    const start = structuredClone(core.replay()!.inputs);
+    expect(offers).toHaveLength(3);
+    expect(offers[1]).toMatchObject({ isNew: true, item: 'blight_curse' });
+    expect(state.build.weapons[0]).toMatchObject({ item: 'greatsword', rank: 1 });
+    const draw = (file: LayoutFile) => compose(file, lay, {
+      overScene: true, words, nameOf, deviceScale: win.deviceScale, shut: core.shut,
+      cut: p => !!COMMITTED.parts[p], well: (p, b) => wellOf(COMMITTED, p, b), iconWidth: (p, size) => iconWidth(COMMITTED, p, size),
+    });
+    type Page = ReturnType<typeof draw>;
+    const slots = (page: Page) => page.items.flatMap(v => v.kind === 'rect' && v.alpha > 0
+      && (v.piece?.part === SLOT_PART || v.piece?.part === 'slot.hud.final') ? [v] : [])
+      .sort((a, b) => a.rect.y - b.rect.y || a.rect.x - b.rect.x);
+    // The presenter now has the HUD as in play. Derive the reference
+    // independently, from the file on disk, not from the presenter's cache.
+    const wave = layoutFile('hud', 'hud_wave', family, scaleOf(core));
+    const elements = structuredClone(wave.elements);
+    bindHud(elements, state);
+    const homes = elements.filter(e => /^(weapon|relic) slot \d+$/.test(e.name));
+    const reference = draw({ ...wave, elements: homes });
+    const native = slots(reference);
+    expect(native).toHaveLength(12);
+    const boxes = native.map(v => v.rect);
+    for (const [i, r] of boxes.entries()) {
+      expect([r.x, r.y]).toEqual([boxes[i % 6]!.x, boxes[i < 6 ? 0 : 6]!.y]);
+      expect(r.width > 0 && r.height > 0 && r.x >= 0 && r.y >= 0
+        && r.x + r.width <= lay.widthPx && r.y + r.height <= lay.heightPx).toBe(true);
+      expect(boxes.slice(i + 1).some(b => laps(b, r))).toBe(false);
+    }
+    const inside = (r: Rect, b: Rect) => r.width > 0 && r.height > 0 && r.x >= b.x && r.y >= b.y
+      && r.x + r.width <= b.x + b.width && r.y + r.height <= b.y + b.height;
+    const above = (page: Page, slot: typeof native[number]) =>
+      page.items.slice(page.items.indexOf(slot) + 1).filter(v => v.alpha > 0 && laps(v.rect, slot.rect)
+        && (v.kind === 'text' ? v.color.alpha > 0 : v.piece || v.art || v.fill?.alpha || v.stroke?.alpha));
+    function lit(page: Page, phase: string) {
+      const seen = slots(page);
+      expect.soft(seen.map(v => v.rect), phase + ' native two rows').toEqual(boxes);
+      if (seen.length !== 12) return; // Keep taking the remaining readings after a missing row.
+      for (const [i, slot] of seen.entries()) {
+        const why = phase + ' slot ' + i, r = slot.rect;
+        expect.soft([slot.alpha, !slot.clip || inside(r, slot.clip), !!slot.fade, slot.piece!.part], why)
+          .toEqual([1, true, false, native[i]!.piece!.part]);
+        const ink = above(page, slot);
+        expect.soft(ink, why + ' native contents without later cover').toEqual(above(reference, native[i]!));
+        const marks = ink.flatMap(v => v.kind === 'rect' && inside(v.rect, r)
+          && (!v.clip || inside(v.rect, v.clip)) && !v.fade && (v.art || v.piece?.part === 'pips') ? [v] : []);
+        const worn = i < 6 ? state.build.weapons[i] : state.build.relics[i - 6];
+        const art = marks.flatMap(v => v.art ? [[v.art.address, v.alpha]] : []);
+        const filled = marks.filter(v => v.piece?.part === 'pips' && v.piece.state?.includes('filled'));
+        expect.soft(art, why).toEqual(worn ? [[itemAddress(worn.item), 1]] : []);
+        expect.soft(filled.map(v => v.alpha), why).toEqual(Array(worn?.rank ?? 0).fill(1));
+      }
+    }
+    const held = (id: string, m: string) => loadedLayout(id, m, family, gearPct);
+    const clean = (s: string) => s.replace(/\u2060/g, '').replace(/\s+/g, ' ').trim();
+    function read(mode: 'pick' | 'hold' | 'banish', phase: string, asking = false, help = false) {
+      const h = handOf(core)!, ui = core.ui(), screen = core.screen(), s = core.state()!;
+      const id = asking ? 'banish_confirm' : 'level_up';
+      const moment = asking ? 'banish_new' : mode === 'pick' ? 'hand_standard' : 'hand_pick_' + mode;
+      expect([h.handNo, h.op, h.cards, h.banishAsk, takesPress(core, h)], phase)
+        .toEqual([FIRST, 1, offers, asking ? 1 : null, true]);
+      expect([screen.id, screen.moment, ui.handMode, ui.lesson?.device, ui.handOpen ?? null, ui.handDetail ?? null], phase)
+        .toEqual([id, moment, mode, 'keys', null, null]);
+      expect([s.build, s.charges, s.meta.start.loan], phase).toEqual(kept);
+      const sibling = (m: string) => held(id, m);
+      const file = sibling(formMoment(id, moment, family, gearPct))!;
+      const room = roomUnderBanner(id, file, screen.moment, core.banner(), sibling);
+      expect(room.file, phase).toBe(file);
+      const actual = bound(id, room.file, s, ui, true, room.sibling, core.view(), core.flashing(), 'presenter', false);
+      const page = draw(overRide(underBanner(id, core.saveStands(), actual, held)!));
+      const text = clean(page.items.flatMap(v => v.kind === 'text' && v.alpha * v.color.alpha > 0 && v.sizePx > 0
+        ? [v.text] : []).join(' '));
+      if (asking) {
+        // The prompt has its own panel dim. Test its controls, not full
+        // brightness or unobstructed paint in the deliberately covered hand.
+        expect(text).toContain(clean(words('run.card.banish_new', { item: nameOf(offers[1]!.item!) })));
+        expect(page.controls.filter(c => c.id.startsWith('card:') && c.enabled)).toHaveLength(0);
+        control(page, 'run.card.banish_confirm');
+        control(page, 'run.card.cancel');
+      } else {
+        lit(page, phase);
+        if (mode !== 'pick') expect(text).toContain(clean(words('run.card.pick_' + mode)));
+        if (help) {
+          expect(ui.handFocus, phase).toEqual({ tool: 'tool ' + mode });
+          expect.soft(text, phase + ' focused help').toContain(mode === 'hold'
+            ? 'Save an item for the next hand.' : 'Remove an item for this run. You still choose.');
+        }
+      }
+      return page;
+    }
+    function control(page: Page, id: string) {
+      const at = page.controls.filter(c => c.id === id && c.enabled && !c.unseen);
+      expect(at, id).toHaveLength(1);
+      const c = at[0]!, r = c.drawn, x = r.x + r.width / 2, y = r.y + r.height / 2;
+      expect(page.controls.filter(v => v.enabled && !v.unseen && x >= v.hit.x && y >= v.hit.y
+        && x < v.hit.x + v.hit.width && y < v.hit.y + v.hit.height).map(v => v.id), id).toEqual([id]);
+      return c;
+    }
+    const hold = 'run.card.tool_hold', banish = 'run.card.tool_banish';
+    let page = read('pick', 'deal');
+    for (const tool of [hold, banish]) {
+      expect(core.act(control(page, tool).id)).toBe('screen');
+      const mode = tool === hold ? 'hold' : 'banish';
+      page = read(mode, mode + ' armed');
+      core.handFocus(control(page, tool));
+      page = read(mode, mode + ' help', false, true);
+      control(page, tool);
+      expect(core.replay()!.inputs).toEqual(start);
+      core.handFocus(null);
+      page = read(mode, mode + ' blur');
+      if (tool === hold) {
+        expect(core.act(control(page, hold).id)).toBe('screen');
+        page = read('pick', 'disarm Hold');
+      }
+    }
+    expect(core.act(control(page, 'card:1').id)).toBe('input');
+    expect(core.step()).toBe(true);
+    page = read('banish', 'confirmation', true);
+    expect(core.act(control(page, 'run.card.cancel').id)).toBe('input');
+    expect(core.step()).toBe(true);
+    read('pick', 'Cancel');
+    const inputs = core.replay()!.inputs;
+    expect(inputs.slice(0, start.length)).toEqual(start);
+    expect(inputs.slice(start.length).map(i => 'position' in i ? [i.type, i.position] : [i.type]))
+      .toEqual([['banish', 1], ['cancel']]);
+  }, RIDES_LOOP_MS);
+}
+
+// Y6094: a focused tool's on-demand backing is not the teaching plate.
+// Inspect the held presenter's final draw commands, not a recipe or a text-only gap.
+for (const pct of [100, 125, 150] as const) for (const action of ['hold', 'banish'] as const) {
+  it('Y6094 PC first deal ' + pct + ': armed ' + action + ' help clears frames and tools', async () => {
+    await widths();
+    const core = makeCore('wide', showcase.seed), family = 'computer', id = 'level_up';
+    const target = 'run.card.tool_' + action, armed = 'hand_pick_' + action;
+    core.setTextSize(pct);
+    for (const moment of ['hand_standard', armed]) await loadLayout(id, moment, family, pct);
+    await loadLayout(LESSONS, HAND_MOMENTS.first, family, pct);
+    core.act(RIDE);
+    const first = toHand(core, FIRST - 1), lay = core.layout(), win = core.window();
+    expect([lay.family, lay.widthPx, lay.heightPx, win.deviceScale, win.touch, core.store.textSizePct()])
+      .toEqual([family, 1920, 1080, 1, false, pct]);
+    expect(first.cards.map(c => c.item)).toEqual(['knight_lance', 'blight_curse', 'relic_trolls_heart']);
+    const facts = () => [handOf(core), core.state()!.charges, core.replay()!.inputs];
+    const start = structuredClone(facts());
+    const held = (screen: string, m: string) => loadedLayout(screen, m, family, pct);
+    function draw(mode: 'pick' | 'hold' | 'banish') {
+      const screen = core.screen(), ui = core.ui(), h = handOf(core)!;
+      const m = mode === 'pick' ? 'hand_standard' : armed;
+      expect([screen.id, screen.moment, ui.handMode, ui.lesson?.device, ui.handDetail ?? null,
+        h.handNo, h.op, h.banishAsk, takesPress(core, h)]).toEqual([id, m, mode, 'keys', null, FIRST, 1, null, true]);
+      const sibling = (key: string) => held(id, key);
+      const room = roomUnderBanner(id, sibling(formMoment(id, m, family, pct))!, screen.moment, core.banner(), sibling);
+      const file = bound(id, room.file, core.state(), ui, true, room.sibling, core.view(), core.flashing(), 'presenter', false);
+      return compose(overRide(underBanner(id, core.saveStands(), file, held)!), lay, {
+        overScene: true, words, nameOf, deviceScale: win.deviceScale, shut: core.shut,
+        cut: p => !!COMMITTED.parts[p], well: (p, b) => wellOf(COMMITTED, p, b), iconWidth: (p, s) => iconWidth(COMMITTED, p, s),
+      });
+    }
+    type Page = ReturnType<typeof draw>;
+    function focus(page: Page) {
+      const matches = page.controls.filter(c => c.id === target && !c.unseen && c.enabled);
+      expect(matches.map(c => c.name)).toEqual(['tool ' + action]);
+      core.handFocus(matches[0]!);
+      expect(core.ui().handFocus).toEqual({ tool: 'tool ' + action });
+    }
+    focus(draw('pick'));
+    expect(core.act(target)).toBe('screen');
+    focus(draw(action)); // use the new Cancel control, not its stale pre-arm peer
+    const on = draw(action);
+    core.handFocus(null);
+    expect(core.ui().handFocus ?? null).toBeNull();
+    const off = draw(action); // same mode and cards; only the focus has gone
+    expect(core.act(target)).toBe('screen');
+    draw('pick');
+    expect(facts()).toEqual(start);
+
+    const inside = (a: Rect, b: Rect) => a.width > 0 && a.height > 0 && a.x >= b.x && a.y >= b.y
+      && a.x + a.width <= b.x + b.width && a.y + a.height <= b.y + b.height;
+    const whole = (v: Page['items'][number]) => v.alpha > 0 && !v.ends && !v.fade && inside(v.rect, lay.safe)
+      && (!v.clip || inside(v.rect, v.clip));
+    const paint = (page: Page) => page.items.flatMap(v => v.kind === 'rect' && v.alpha > 0
+      && (v.piece || v.art || v.fill?.alpha || v.wash) ? [v] : []);
+    const labels = (page: Page) => page.items.flatMap(t => t.kind === 'text' && t.alpha > 0 && t.color.alpha > 0
+      && t.sizePx > 0 ? [t] : []);
+    const clean = (s: string) => s.replace(/\u2060/g, '').replace(/\s+/g, ' ').trim();
+    const read = (t: ReturnType<typeof labels>[number]) => clean((t.told ?? [t.text]).join(' '));
+    const before = labels(off).map(read), images = paint(on), base = paint(off);
+    const copy = labels(on).filter(t => read(t) && !before.includes(read(t)));
+    expect(copy.length, 'focus must actually add visible help').toBeGreaterThan(0);
+    for (const t of copy) expect([whole(t), read(t)]).toEqual([true, clean(t.text)]);
+    // Match the focus-only background behind the actual caption, even when
+    // a strip replaces the floating plate. Never use the glyphs as its bounds.
+    const panels = images.filter(v => copy.every(t => on.items.indexOf(v) < on.items.indexOf(t) && inside(t.rect, v.rect))
+      && !base.some(b => b.piece?.part === v.piece?.part && inside(b.rect, v.rect) && inside(v.rect, b.rect)));
+    expect(panels.map(v => v.rect), 'one painted caption backing').toHaveLength(1);
+    const panel = panels[0]!;
+    expect(whole(panel), 'help is on-screen and unclipped').toBe(true);
+    const taken: { name: string; rect: Rect }[] = [];
+    const cards = on.controls.filter(c => c.id.startsWith('card:'));
+    expect(cards.map(c => c.id)).toEqual(['card:0', 'card:1', 'card:2']);
+    const frames = images.filter(v => v.piece?.part.startsWith('card.frame.'));
+    expect(frames).toHaveLength(3);
+    for (const c of cards) {
+      const match = frames.filter(v => within(v.rect, c.drawn));
+      expect(match.map(whole), c.name).toEqual([true]);
+      taken.push({ name: c.name, rect: match[0]!.rect });
+      for (const v of c.over) if (v.alpha > 0) taken.push({ name: c.name + ' overhang', rect: v.rect });
+    }
+    const tools = (p: Page) => p.controls.filter(c => c.id.startsWith('run.card.tool_'));
+    const rail = (p: Page) => tools(p).map(c => [c.id, c.name, c.enabled, c.unseen, c.hit, c.drawn]);
+    expect(rail(on)).toEqual(rail(off));
+    const keys = ['reroll', 'hold', 'banish', 'skip'] as const;
+    expect(tools(on).map(c => c.id)).toEqual(keys.map(k => 'run.card.tool_' + k));
+    for (const [i, key] of keys.entries()) {
+      const c = tools(on)[i]!, r = c.drawn;
+      expect([c.unseen, c.hit, inside(r, lay.safe)], key).toEqual([false, r, true]);
+      const one = (...parts: string[]) => {
+        const found = images.filter(v => v.piece && parts.includes(v.piece.part) && laps(v.rect, r));
+        expect(found.map(whole), key + ' ' + parts.join('/')).toEqual([true]);
+        return found[0]!.rect;
+      };
+      const rim = one('button.round.iron', 'button.round.gold', 'button.round.lit');
+      const icon = one('icon.tool.' + key, 'icon.tool.' + key + '.light');
+      const cap = one('key.square', 'key.wide'), badge = one(key === 'skip' ? 'badge.count.wide' : 'badge.count');
+      const ink = (b: Rect) => labels(on).filter(t => whole(t) && inside(t.rect, b)).map(read);
+      const xp = Math.max(SKIP_FLOOR_XP, Math.floor(first.cost * settingNumber('skip_xp_share')));
+      expect(ink(badge), key).toEqual([key === 'skip' ? clean(words('run.card.tool_skip_xp', { xp })) : String(core.state()!.charges[key])]);
+      expect(ink(cap), key).toEqual([expect.stringMatching(/\S/)]);
+      for (const rect of [r, rim, icon, cap, badge, ...c.over.filter(v => v.alpha > 0).map(v => v.rect)])
+        taken.push({ name: key, rect });
+    }
+    expect(taken.filter(v => laps(v.rect, panel.rect)), 'painted help ' + JSON.stringify(panel.rect)).toEqual([]);
+  }, RIDES_LOOP_MS);
+}
