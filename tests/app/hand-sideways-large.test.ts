@@ -87,13 +87,13 @@ function advance(c: Core, done: () => boolean, pursue = false) {
   expect(done()).toBe(true);
 }
 
-function bind(c: Core, pct = 150) {
+function bind(c: Core, pct = 150, expected = HAND_STANDARD) {
   const state = c.state()!, facts = c.ui(), screen = c.screen(), lay = c.layout();
   const held = (id: string, moment: string) => loadedLayout(id, moment, family, pct);
   const sibling = (m: string) => held(screen.id, m);
   const file = sibling(formMoment(screen.id, screen.moment!, family, pct))!;
   const room = roomUnderBanner(screen.id, file, screen.moment, c.banner(), sibling);
-  expect(room.file).toBe(loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, pct));
+  expect(room.file).toBe(loadedLayout(expected.id, expected.moment, family, pct));
   const original = bound(screen.id, room.file, state, facts, !c.fixed(), room.sibling, c.view(), c.flashing());
   const dress = (host: LayoutFile) => overRide(underBanner(screen.id, c.saveStands(), host, held)!);
   const ordinary = dress(original);
@@ -156,7 +156,7 @@ type Rest = { id: string; enabled: boolean; pointer: number; allow?: TabletLift 
 
 // Only the unscrolled, uncovered live hand. No wait, controller loss, prompt,
 // slider or list here. The real app decisions run both before and after refresh.
-function surface(c: Core, focus: Focus, pct = 150) {
+function surface(c: Core, focus: Focus, pct = 150, expected = HAND_STANDARD) {
   const taps = new TapWatch(), stick = playerStick(k => c.store.setting(k));
   stick.fit(c.layout().scale * c.window().deviceScale);
   let last: Picture | null = null, glass: Picture | null = null, stale = false;
@@ -183,7 +183,7 @@ function surface(c: Core, focus: Focus, pct = 150) {
   }
   function refresh(): Picture {
     stale = false;
-    const r = bind(c, pct), { room, ordinary } = r;
+    const r = bind(c, pct, expected), { room, ordinary } = r;
     let file: LayoutFile | null = null;
     const composePage = (laid: LayoutFile) => { file = laid; return r.composePage(laid); };
     function kitHolds(page: Composed) {
@@ -495,6 +495,101 @@ it('keeps the ordinary sideways 150% deal inside the safe design through every f
   expect(outside.length, report).toBe(0);
 });
 
+// Compare the actual ink and painted pills, not the carried rank and badge keys:
+// both New keys say the same thing, and the pick steps have their own row positions.
+function armedRows(c: Core, focus: Focus, size: number, app: ReturnType<typeof surface>, rest: Picture) {
+  const faces = captureHandFaces(c.state()!);
+  expect(faces.map(f => f.card.isNew)).toEqual([true, true, true]);
+  const kept = () => [hand(c)!.handNo, hand(c)!.op, hand(c)!.cards, c.state()!.charges, c.state()!.build.banished];
+  const before = structuredClone(kept()), inputs = c.replay()!.inputs;
+  const check = (ask: number | null = null) => {
+    expect(kept()).toEqual(before);
+    expect(hand(c)!.banishAsk).toBe(ask);
+    expect(c.replay()!.inputs).toEqual(inputs);
+  };
+  function rows(p: Picture, mode: 'pick' | 'hold' | 'banish', open: number) {
+    check();
+    const moment = mode === 'pick' ? HAND_STANDARD.moment : 'hand_pick_' + mode;
+    expect(c.screen()).toMatchObject({ id: HAND_STANDARD.id, moment });
+    expect([c.ui().handMode, c.ui().handOpen, p.fitted]).toEqual([mode, open, false]);
+    const visible = ink(p), fresh = words('run.card.badge_new');
+    const where = [size, moment, open].join('/');
+    expect.soft(visible.filter(i => label(i) === fresh).length, where + ' visible New').toBe(3);
+    return faces.map((face, i) => {
+      const { id, drawn } = target(p, 'card:' + i);
+      const own = visible.filter(t => t.rect.x >= drawn.x && right(t.rect) <= right(drawn)
+        && foot(t.rect) > drawn.y && t.rect.y < foot(drawn));
+      const pills = parts(p, 'pill.dark.plain').filter(b => b.x >= drawn.x && right(b) <= right(drawn)
+        && b.y < drawn.y && foot(b) > drawn.y);
+      const dots = parts(p, 'pips').filter(b => within(b, drawn));
+      expect.soft(dots, where + id).toHaveLength(5);
+      expect.soft(own.filter(t => label(t) === fresh && t.rect.y >= drawn.y), where + id).toHaveLength(0);
+      const rim = [words(face.kindKey), fresh].map(word => {
+        const tags = own.filter(t => label(t) === word && t.rect.y < drawn.y);
+        expect.soft(tags, where + id + word).toHaveLength(1);
+        const plates = pills.filter(b => tags.some(t => within(t.rect, b)));
+        expect.soft(plates, where + id + word).toHaveLength(1);
+        return { ink: tags.map(t => t.rect), plates };
+      });
+      expect.soft(new Set(rim.flatMap(r => r.plates)).size, where + id).toBe(2);
+      return { drawn, dots, rim };
+    });
+  }
+  function draw(view: typeof app) {
+    const p = view.refresh();
+    view.draw(p);
+    expect(view.glass()).toBe(p);
+    return p;
+  }
+  function tap(view: typeof app, p: Picture, id: string, result: 'screen' | 'input' = 'screen') {
+    expect(view.glass()).toBe(p);
+    const point = centre(target(p, id).hit);
+    expect(view.down(point)).toBe('rest:' + id);
+    expect(view.up(point)).toBe(result);
+    expect(c.step()).toBe(true);
+  }
+  const initial = rows(rest, 'pick', 0);
+  const hold = 'run.card.tool_hold', banish = 'run.card.tool_banish';
+  tap(app, rest, hold);
+  const holding = surface(c, focus, size, { id: HAND_STANDARD.id, moment: 'hand_pick_hold' });
+  const held = draw(holding);
+  rows(held, 'hold', 0);
+  tap(holding, held, hold);
+  app.leave();
+  const back = draw(app);
+  expect(rows(back, 'pick', 0)).toEqual(initial);
+
+  tap(app, back, banish);
+  const banning = surface(c, focus, size, { id: HAND_STANDARD.id, moment: 'hand_pick_banish' });
+  const armed = draw(banning);
+  rows(armed, 'banish', 0);
+  tap(banning, armed, 'card:1');
+  const opened = draw(banning);
+  rows(opened, 'banish', 1);
+  const tick = c.state()!.run.gateTick;
+  tap(banning, opened, 'card:1', 'input');
+  inputs.push({ type: 'banish', position: 1, tick });
+  check(1);
+  expect(c.screen()).toMatchObject({ id: 'banish_confirm', moment: 'banish_new' });
+  const prompt = bind(c, size, { id: 'banish_confirm', moment: 'banish_new_not_approved' });
+  const page = prompt.composePage(prompt.ordinary);
+  expect(page.items.filter(text).map(label)).toContain(clean(words('run.card.banish_new', { item: nameOf(faces[1]!.card.item!) })));
+  const cancel = page.controls.filter(t => t.enabled && !t.unseen && t.id === 'run.card.cancel');
+  expect(cancel).toHaveLength(1);
+  const hit = at(page, centre(cancel[0]!.hit));
+  expect(hit).toBe(cancel[0]);
+  expect(c.act(hit!.id)).toBe('input');
+  inputs.push({ type: 'cancel', tick: c.state()!.run.gateTick });
+  expect(c.step()).toBe(true);
+  app.leave();
+  const returned = draw(app);
+  rows(returned, 'pick', 1);
+  tap(app, returned, 'card:0');
+  const restored = draw(app);
+  expect(rows(restored, 'pick', 0)).toEqual(initial);
+  return restored;
+}
+
 // Count every visible word on the ordinary rows, not just type large
 // enough for the fitted DPR 3 deal. Focus can return that deal to rows.
 for (const [size, width, height, deviceScale, motion] of [
@@ -569,10 +664,12 @@ for (const [size, width, height, deviceScale, motion] of [
   expect(ink(tip).map(label)).toContain(words('run.card.help_reroll'));
   expect(pose(tip)).toEqual(pose(rest));
   expect(app.up(tool, 2, seconds)).toBeNull();
-  const current = app.refresh();
+  let current = app.refresh();
   app.draw(current);
   expect(pose(current)).toEqual(pose(rest));
   expect(c.replay()!.inputs.filter(i => i.type === 'pick')).toEqual([]);
+  if (width === 852 && height === 393 && deviceScale === 1 && motion === 'on' && (size === 125 || size === 150))
+    current = armedRows(c, focus, size, app, current);
   const tap = centre(target(current, 'card:0').hit);
   expect(app.down(tap)).toBe('rest:card:0');
   expect(app.up(tap)).toBe('input');

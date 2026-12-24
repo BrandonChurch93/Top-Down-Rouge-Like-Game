@@ -55,7 +55,10 @@ import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, holdsLesson, platesOf, scr
 import { pctOf } from '../../src/ui/chest-extras';
 import { bound } from '../../src/ui/bound';
 import { compose } from '../../src/ui/compose';
-import { HAND_STANDARD } from '../../src/ui/flow';
+import { formMoment, HAND_STANDARD } from '../../src/ui/flow';
+import { roomUnderBanner } from '../../src/ui/binders/g2/banner-room';
+import { underBanner } from '../../src/app/leave-banner';
+import { overRide } from '../../src/app/title-art';
 import { hasLayout, loadedLayout, loadLayout } from '../../src/ui/layouts';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { designBox, FAMILIES, textScales, unitsPerPt } from '../../src/ui/window-rule';
@@ -1677,7 +1680,8 @@ import { factsOf } from '../../src/sim/weapons/recipes';
 import { SKIP_FLOOR_XP } from '../../src/sim/cards/index';
 import { settingNumber } from '../../src/data/index';
 import { iconWidth } from '../../src/ui/beside';
-import { COMMITTED } from '../../src/ui/kit-register';
+import { COMMITTED, frameIn } from '../../src/ui/kit-register';
+import rules from '../../src/data/ui/rules.json';
 import faceInk from '../../src/ui/face-ink.json';
 import { baseUnder, capsOf, stemRows, tailOf, tailRow } from '../../src/ui/strip-words';
 
@@ -2439,6 +2443,16 @@ it('O2673 iPad 100: other first-deal relics keep their words and partners clear 
 import { healthVars } from '../../src/ui/bind';
 import { sizeAt } from '../../src/ui/text-size';
 
+function checkCardFoot(row: LayoutElement, file: LayoutFile, unit: number, card: Rect, boxes: Rect[]) {
+  const frame = frameIn(COMMITTED, row.part!, row.slice_pt);
+  expect(frame, row.name).not.toBeNull();
+  const floor = frame!.band + rules.label_inset_pt * unitsPerPt(file.shape) / 4;
+  expect(boxes.length, row.name).toBeGreaterThan(0);
+  for (const b of boxes) {
+    expect((card.y + card.height - b.y - b.height) / unit, row.name).toBeGreaterThanOrEqual(floor - 1e-3);
+  }
+}
+
 // Ordinary composition only: no live moment, fitted page, submission, focus or choice.
 it('O2673 sideways 125 H1: one fixed plate teaches both above three offers and the open pane', async () => {
   await widths();
@@ -2567,6 +2581,7 @@ it('O2673 sideways 125 H1: one fixed plate teaches both above three offers and t
     const part = (suffix: string) => row.children!.find(e => e.name.endsWith(suffix))!;
     const well = boxes('well.art').filter(b => inside(b, r)), art = pictures(r);
     expect(well).toHaveLength(1);
+    checkCardFoot(row, source, unit, r, well);
     expect([well[0]!.width, well[0]!.height]).toEqual([58.5 * unit, 56 * unit]);
     expect(art.map(a => [a.address, a.fit, a.rect.width, a.rect.height, inside(a.rect, well[0]!)]))
       .toEqual([[itemAddress(id), 'contain', 54.5 * unit, 52 * unit, true]]);
@@ -2710,12 +2725,32 @@ it('O2673 sideways 150 H1: the first-card lesson clears the offers and open pane
     }
     groups.push(group);
   }
+  const offers = handCards(source.elements);
+  expect(hand.cards.some(card => card.kind === 'weapon')).toBe(true);
   for (const [i, card] of hand.cards.entries()) {
     const c = cards[i]!;
     expect(card.item).toBeTruthy();
     expect(card.held).toBe(false);
     expect(copy(c.drawn)).toContain(clean(nameOf(card.item!)));
     expect(c.over.some(v => v.kind === 'rect' && v.piece?.part === 'pill.dark.plain' && v.alpha > 0)).toBe(true);
+    const pills = page.items.flatMap(v => v.kind === 'rect' && v.piece?.part === 'pill.pale'
+      && v.alpha > 0 && !v.clip && !v.ends && !v.fade && inside(v.rect, c.drawn) ? [v.rect] : []);
+    expect(pills).toHaveLength(card.kind === 'weapon' ? 1 : 0);
+    const face = labels.filter(t => inside(t.rect, c.drawn));
+    expect(face.length).toBeGreaterThanOrEqual(2);
+    checkCardFoot(offers[i]!, source, unit, c.drawn, [...pills, ...face.map(t => t.rect)]);
+    const rank = card.isNew ? words('run.card.rank_new') : words('run.card.rank_change', { from: card.rank - 1, to: card.rank });
+    expect(copy(c.drawn)).toContain(clean(rank));
+    if (card.kind === 'weapon') {
+      expect(copy(pills[0]!)).toEqual([clean(words('card.element.' + factsOf(card.item!)!.element.toLowerCase()))]);
+    }
+    for (const t of face) expect(t.fit ?? 1).toBe(1);
+    const pips = page.items.filter(v => v.kind === 'rect' && v.piece?.part === 'pips'
+      && v.alpha > 0 && !v.clip && inside(v.rect, c.drawn));
+    expect(pips).toHaveLength(5);
+    for (const badge of c.over) {
+      expect([...pills, ...face.map(t => t.rect), ...pips.map(v => v.rect)].some(b => laps(b, badge.rect))).toBe(false);
+    }
     expect(page.items.flatMap(v => v.kind === 'rect' && v.art && v.alpha > 0 && inside(v.rect, c.drawn)
       ? [v.art.address] : [])).toEqual([itemAddress(card.item!)]);
   }
@@ -3134,7 +3169,7 @@ it('O2673 upright 125: both native lessons clear the live open choice, two close
       whole(ink[0]!, badgeSample);
       crests.push(b.y);
     }
-    // Only the first choice opens. New in a badge cannot substitute for New in a rank row.
+    // This disk copy is not the held form. Its rank must survive even beside a New badge.
     const rank = card.isNew ? words('run.card.rank_new') : words('run.card.rank_change', { from: card.rank - 1, to: card.rank });
     const body = open ? bodyLines(card.kind, id, card.rank, state.meta.level.land).map(l => words(l.key, l.vars)) : [];
     if (open) expect(body.length).toBeGreaterThan(0);
@@ -3192,6 +3227,7 @@ it('O2673 upright 125: both native lessons clear the live open choice, two close
   expect(next.page.items.filter(t => t.kind === 'text' && t.alpha > 0 && copy.includes(said(t)))).toEqual([]);
   const geometry = (a: Look) => a.page.controls.filter(c => c.id.startsWith('run.card.tool_')).map(c => [c.id, c.drawn, c.hit]);
   expect(geometry(next)).toEqual(geometry(at));
+  await uprightFirstRims(125);
 }, RIDES_LOOP_MS);
 
 import { referenceSize } from '../../src/ui/window-rule';
@@ -3371,7 +3407,154 @@ it('O2673 upright 150: each ordinary lesson leaves the live choice, ranks, tags 
     }
     expect(handOf(core)).toEqual(before);
   }
+  await uprightFirstRims(150);
 }, RIDES_LOOP_MS);
+
+// The ordinary look above reads fresh JSON. Only the live presenter's exact held
+// form can lose a direct rank; compare the entire result to that unmodified route.
+async function uprightFirstRims(pct: 125 | 150) {
+  const family = 'upright_phone', core = createCore({ window: windowOf('phoneUpright'), seed: showcase.seed, handMoment: false });
+  core.setTextSize(pct);
+  for (const moment of ['hand_standard', 'hand_pick_hold', 'hand_pick_banish'])
+    await loadLayout('level_up', moment, family, pct);
+  await loadLayout('banish_confirm', 'banish_new_not_approved', family, pct);
+  await loadLayout('hud', 'hud_wave', family, pct);
+  for (const moment of Object.values(HAND_MOMENTS)) await loadLayout(LESSONS, moment, family, pct);
+  core.act(RIDE);
+  const first = toHand(core, FIRST - 1), state = core.state()!, lay = core.layout(), win = core.window();
+  expect([win.width / win.deviceScale, win.height / win.deviceScale, win.touch, lay.family, core.store.textSizePct()])
+    .toEqual([393, 852, true, family, pct]);
+  const offers = structuredClone(first.cards), charges = structuredClone(state.charges);
+  expect(offers).toHaveLength(3);
+  expect(new Set(offers.map(c => c.item)).size).toBe(3);
+  for (const c of offers) {
+    expect(c).toMatchObject({ isNew: true, held: false, rank: 1 });
+    expect(c.item).toBeTruthy();
+    expect(c.item).not.toBe(state.meta.start.loan);
+  }
+  const fresh = words('run.card.badge_new');
+  expect([fresh, words('run.card.rank_new')]).toEqual(['New', 'New']);
+  const held = (id: string, m: string) => loadedLayout(id, m, family, pct);
+  const inside = (a: Rect, b: Rect) => a.width > 0 && a.height > 0 && a.x >= b.x && a.y >= b.y
+    && a.x + a.width <= b.x + b.width && a.y + a.height <= b.y + b.height;
+  const clean = (s: string) => s.replace(/\u2060/g, '').replace(/\s+/g, ' ').trim();
+  const inputs = () => core.replay()!.inputs.map(i => 'position' in i ? [i.type, i.position] : [i.type]);
+  const counts: number[][] = [], wanted: number[][] = [];
+  function read(mode: 'pick' | 'hold' | 'banish', open: number, phase: string, asking = false, detail = false) {
+    const h = handOf(core)!, ui = core.ui(), screen = core.screen(), id = asking ? 'banish_confirm' : 'level_up';
+    const moment = asking ? 'banish_new' : mode === 'pick' ? 'hand_standard' : 'hand_pick_' + mode;
+    const why = pct + ' ' + phase;
+    expect([h.handNo, h.op, h.cards, state.charges, h.banishAsk, takesPress(core, h)], why)
+      .toEqual([FIRST, 1, offers, charges, asking ? open : null, true]);
+    expect([screen.id, screen.moment, ui.handMode, ui.handOpen, ui.lesson?.device, ui.handMoment ?? null,
+      ui.handDetail ?? null, core.fixed(), core.banner()], why)
+      .toEqual([id, moment, mode, open, 'touch', null, detail ? { card: open } : null, false, null]);
+    const from = formMoment(screen.id, screen.moment!, family, pct);
+    expect(from, why).toBe(asking ? 'banish_new_not_approved' : moment);
+    const sibling = (m: string) => held(id, m);
+    const file = sibling(from)!, disk = layoutFile(id, from, family, pct / 100);
+    expect(file, why).not.toBe(disk);
+    expect(file, why).toEqual(disk);
+    const room = roomUnderBanner(id, file, screen.moment, core.banner(), sibling);
+    expect(room.file, why).toBe(loadedLayout(id, from, family, pct));
+    const bind = (source: LayoutFile) =>
+      bound(id, source, core.state(), ui, true, room.sibling, core.view(), core.flashing(), 'presenter', false);
+    const stock = bind(disk), actual = bind(room.file);
+    const page = compose(overRide(underBanner(id, core.saveStands(), actual, held)!), lay, {
+      overScene: true, words, nameOf, deviceScale: win.deviceScale, shut: core.shut,
+      cut: p => !!COMMITTED.parts[p], well: (p, b) => wellOf(COMMITTED, p, b), iconWidth: (p, size) => iconWidth(COMMITTED, p, size),
+    });
+    const cards = page.controls.filter(c => c.id.startsWith('card:'));
+    const labels = page.items.flatMap(t => t.kind === 'text' && t.alpha > 0 && t.color.alpha > 0 ? [t] : []);
+    const said = labels.map(t => clean(t.text));
+    const rows = handCards(stock.elements);
+    expect([cards.length, rows.length], why).toEqual([3, 3]);
+    const copies: number[] = [];
+    for (const [i, c] of cards.entries()) {
+      const offer = offers[i]!, row = rows[i]!, box = c.drawn;
+      expect([c.id, c.name, row.name, c.unseen], why).toEqual(['card:' + i, 'card ' + offer.item, c.name, false]);
+      expect(said, why).toContain(clean(nameOf(offer.item!)));
+      const kids = row.children!.filter(k => !k.hidden);
+      const badge = kids.filter(k => k.text_key === 'run.card.badge_new');
+      const rank = kids.filter(k => k.text_key === 'run.card.rank_new' && k.name.endsWith(' rank words'));
+      expect([badge.length, rank.length], why).toEqual([1, 1]);
+      const tags = labels.filter(t => c.over.includes(t) && t.text === fresh);
+      expect(tags, why).toHaveLength(1);
+      const tag = tags[0]!;
+      const rim = c.over.filter(v => v.kind === 'rect' && v.alpha > 0 && !v.clip && !v.fade && !v.ends
+        && ['pill.dark.plain', 'ribbon.card'].includes(v.piece?.part ?? '') && inside(tag.rect, v.rect)
+        && v.rect.y < box.y && laps(v.rect, box) && inside(v.rect, lay.safe));
+      expect(rim, why).toHaveLength(1);
+      expect([tag.rect.y < box.y, !!tag.clip, !!tag.fade, !!tag.ends, tag.fit ?? 1, tag.told ?? [tag.text]], why)
+        .toEqual([true, false, false, false, 1, [fresh]]);
+      const pips = page.items.flatMap(v => v.kind === 'rect' && v.alpha > 0 && v.piece?.part === 'pips'
+        && !v.clip && !v.fade && !v.ends && inside(v.rect, box) ? [v] : []).sort((a, b) => a.rect.x - b.rect.x);
+      expect(pips, why).toHaveLength(5);
+      for (const [j, pip] of pips.entries()) expect(pip.piece!.state, why).toContain(j < offer.rank ? 'filled' : 'empty');
+      // A long read owns a separate rank. Only the direct face slot belongs to this count.
+      const at = rank[0]!.box!;
+      const below = labels.filter(t => t.text === fresh && inside(t.rect, box) && (!detail ||
+        (t.rect.x === box.x + at[X]! * lay.pxPerUnit && t.rect.y === box.y + at[Y]! * lay.pxPerUnit)));
+      copies.push(tags.length + below.length);
+      rank[0]!.hidden = true;
+    }
+    counts.push(copies);
+    wanted.push([1, 1, 1]);
+    expect.soft(JSON.stringify(actual) === JSON.stringify(stock), why + ': only the three direct rank labels').toBe(true);
+    expect(file, why).toEqual(disk);
+    if (detail) expect(actual.elements.some(e => e.name.startsWith('detail card ')), why).toBe(true);
+    if (asking) {
+      expect(said, why).toContain(clean(words('run.card.banish_new', { item: nameOf(offers[open]!.item!) })));
+      for (const key of ['run.card.cancel', 'run.card.banish_confirm']) {
+        expect(page.controls.filter(c => c.id === key && c.enabled && !c.unseen), why).toHaveLength(1);
+        expect(said, why).toContain(clean(words(key)));
+      }
+      expect(cards.some(c => c.enabled), why).toBe(false);
+    } else if (mode !== 'pick') {
+      expect(said, why).toContain(clean(words('run.card.pick_' + mode)));
+      const cancel = handTools(actual.elements).filter(e => e.name === 'tool ' + mode);
+      expect(cancel.map(e => e.text_key), why).toEqual(['run.card.tool_cancel']);
+      expect(page.controls.filter(c => c.id === 'run.card.tool_' + mode && c.enabled && !c.unseen), why).toHaveLength(1);
+    }
+    return cards;
+  }
+  function tap(card: ReturnType<typeof read>[number], action: 'screen' | 'input') {
+    expect(card.enabled).toBe(true);
+    expect(core.handRest(card)).toBe(true);
+    expect(core.handLift()).toBe('tap');
+    expect(core.act(card.id)).toBe(action);
+    expect(core.step()).toBe(true);
+  }
+  const start = inputs();
+  let cards = read('pick', 0, 'first');
+  expect(core.handRest(cards[0]!)).toBe(true);
+  core.handRested(settingNumber('level_up_long_press_s'));
+  read('pick', 0, 'long read', false, true);
+  expect(core.handLift()).toBe('read');
+  cards = read('pick', 0, 'lift');
+  tap(cards[2]!, 'screen');
+  read('pick', 2, 'open third');
+  const hold = 'run.card.tool_hold', banish = 'run.card.tool_banish';
+  expect(core.act(hold)).toBe('screen');
+  cards = read('hold', 2, 'Hold');
+  tap(cards[0]!, 'screen');
+  read('hold', 0, 'Hold first');
+  expect(core.act(hold)).toBe('screen');
+  read('pick', 0, 'cancel Hold');
+  expect(core.act(banish)).toBe('screen');
+  cards = read('banish', 0, 'Banish');
+  tap(cards[1]!, 'screen');
+  cards = read('banish', 1, 'Banish first tap');
+  expect(inputs()).toEqual(start);
+  tap(cards[1]!, 'input');
+  read('banish', 1, 'Banish second tap', true);
+  expect(inputs()).toEqual([...start, ['banish', 1]]);
+  expect(core.act('run.card.cancel')).toBe('input');
+  expect(core.step()).toBe(true);
+  read('pick', 1, 'Cancel returns to second');
+  expect(inputs()).toEqual([...start, ['banish', 1], ['cancel']]);
+  expect(counts, pct + ': one New on each rim through every contact').toEqual(wanted);
+}
 
 import { releaseHand } from '../../src/app/core';
 import { TapWatch } from '../../src/app/inputs/tap';

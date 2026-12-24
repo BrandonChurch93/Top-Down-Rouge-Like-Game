@@ -36,7 +36,7 @@ import { firstHandLesson, layFirstHandLesson, lowerHandForLesson, underLesson } 
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS } from './teach_captions';
 import { entranceTravel, handCards, handHeading, handParts, handWordsDrop, laysNew, type HandTravel } from './hand-parts';
 import { HAND_DEPTHS, RANK_WORDS, type HandMomentNow } from '../hand-moment';
-import { HAND_STANDARD } from '../flow';
+import { formMoment, HAND_STANDARD } from '../flow';
 
 export const screens = ['level_up', 'banish_confirm'] as const;
 
@@ -1232,8 +1232,8 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
     firstComputerCaption(elements, carried, state, facts, tools.reroll, laid);
   else if (carried?.shape === 'ipad' && carried.text_scale === textScales()[0])
     firstTabletCaption(elements, carried, state, facts, ordinaryTablet);
-  else if (carried?.shape === 'sideways_phone')
-    firstSidewaysCaption(elements, carried, state, facts);
+  else if (carried?.shape === 'sideways_phone' || carried?.shape === 'upright_phone')
+    firstPhoneCaption(elements, carried, state, facts);
 }
 
 // The host, not the latest input device or focus, owns this path. A change
@@ -1262,15 +1262,18 @@ function firstSidewaysTravel(elements: LayoutElement[], source: BindContext['car
 
 // 037:4. The ordinary phone rows (not the fitted three-column deal)
 // still need the rank pattern until the long-press sheet has read it.
-function firstSidewaysCaption(elements: LayoutElement[], source: NonNullable<BindContext['carried']>,
+function firstPhoneCaption(elements: LayoutElement[], source: NonNullable<BindContext['carried']>,
   state: State, ui: RunUiFacts): void {
-  const h = state.run.overlay, frame = ui.handMoment;
-  if (h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 1 || h.banishAsk !== null || h.cards.length !== 3
+  const h = state.run.overlay, frame = ui.handMoment, mode = ui.handMode;
+  if (h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 1 || h.cards.length !== 3
       || state.xp.handsShown !== h.handNo || state.xp.level !== h.level || state.xp.handQueue.length
       || state.run.pause || state.run.frozen || state.run.end || ui.controllerLost
-      || ui.lesson?.device !== 'touch' || ui.handMode !== 'pick'
+      || ui.lesson?.device !== 'touch' || (mode !== 'pick' && mode !== 'hold' && mode !== 'banish')
+      || (mode !== 'pick' && frame && frame.name !== 'rest')
       || (ui.handLessonBefore && frame?.name !== 'choice')
       || (ui.handChain && (ui.handChain.from !== 1 || ui.handChain.to !== 1))) return;
+  const ask = h.banishAsk;
+  if (ask !== null && (mode !== 'banish' || !Number.isInteger(ask) || !h.cards[ask]?.isNew || !h.cards[ask]?.item)) return;
   let laid: readonly HandCard[] = h.cards;
   if (frame?.name === 'choice') {
     // A moving pick keeps the outgoing deal's slots even as siblings disappear.
@@ -1287,11 +1290,15 @@ function firstSidewaysCaption(elements: LayoutElement[], source: NonNullable<Bin
     laid = before;
   } else if (frame && ((frame.name !== 'entrance' && frame.name !== 'rest') || frame.before || frame.chosen !== null
       || frame.parts.swap !== null || frame.parts.flight != null || frame.parts.slotLit)) return;
-  const live = LiveLesson.geometry(ui.lesson, state, ui);
-  if (!live?.window.touch || live.layout.family !== 'sideways_phone'
-      || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'sideways_phone', live.textPct)) return;
-  if (frame?.name === 'choice' && live.textPct !== 150) return;
-  const { width, height } = referenceSize('sideways_phone');
+  const live = LiveLesson.geometry(ui.lesson, state, ui), family = source.shape;
+  if (!live?.window.touch || live.layout.family !== family) return;
+  if (frame?.name === 'choice' && (family !== 'sideways_phone' || live.textPct !== 150)) return;
+  // Each pick step carries its own rows. Under the prompt bindBanish
+  // supplies only the hand, but its file is still the prompt's own form.
+  const id = ask === null ? HAND_STANDARD.id : 'banish_confirm';
+  const moment = ask !== null ? 'banish_new' : mode === 'pick' ? HAND_STANDARD.moment : 'hand_pick_' + mode;
+  if (source !== loadedLayout(id, formMoment(id, moment, family, live.textPct), family, live.textPct)) return;
+  const { width, height } = referenceSize(family);
   fittedNewCaptions(elements, source, state, laid, frame?.name === 'entrance' || frame?.name === 'choice',
     width, height, live.layout);
 }

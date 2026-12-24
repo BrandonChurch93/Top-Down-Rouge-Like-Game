@@ -898,7 +898,9 @@ function sidewaysLarge(rows: LayoutElement[], cards: LayoutElement[], pane: Layo
   if (second && (!badge || !rise)) return false;
   const height = second ? Math.floor((pane.box[H]! - (inset - badge![Y]!) * (cards.length - 1)) / cards.length)
     : Math.ceil((cards.reduce((sum, c) => sum + c.box![H]!, 0) - drop) / cards.length);
-  const band = second ? rank[H]! : pill.box[H]!, top = second ? height - inset - band : rank[Y]!;
+  // On both hands the element shares the rank line. Its taller title-line
+  // plate would consume the first hand's clearance under the rank words.
+  const band = rank[H]!, top = second ? height - inset - band : rank[Y]!;
   const step = (pane.box[H]! - height) / (cards.length - 1);
   if (gap <= 0 || top <= footOf(title) || (!second && height < footOf(rank) + gap)) return false;
   for (const [i, offer] of deal.cards.entries()) {
@@ -947,7 +949,7 @@ function sidewaysLarge(rows: LayoutElement[], cards: LayoutElement[], pane: Layo
           pips.box[Y] = inset;
           if (centre + tag[W]! / 2 + gap > pips.box[X]! || footOf(pips.box) >= title[Y]!) return false;
         }
-        if (bound > edge - start || (second && sizeAt(kind, hand) * (kind.line_height ?? LINE_HEIGHT) > band)) return false;
+        if (bound > edge - start || sizeAt(kind, hand) * (kind.line_height ?? LINE_HEIGHT) > band) return false;
         b[X] = (start + edge - b[W]!) / 2;
         b[Y] = top;
         b[H] = band;
@@ -1033,11 +1035,17 @@ function sidewaysFirst(due: LessonNow, hand: LayoutFile, lesson: LayoutFile, bas
     const well = kids.find(k => k.name.endsWith(' well')), art = kids.find(k => k.name.endsWith(' art'));
     const tags = kids.filter(k => k.name.startsWith('badge '));
     if (!name?.box || !well?.box || !art?.box || !tags.length) return null;
-    // A third badge can reach the well. Clear the whole rim, as on
-    // the first row of the lessons file, preserving the art's inset.
-    const align = second ? box[H]! - gap / 2 - footOf(well.box) : single ? sampleName.box[Y]! - well.box[Y]! : 0;
-    const lower = Math.max(align, ...tags.map(k => footOf(k.box!) - well.box![Y]!));
-    for (const b of [well.box, art.box]) b[Y] = b[Y]! + lower;
+    if (single) {
+      const align = second ? box[H]! - gap / 2 - footOf(well.box) : sampleName.box[Y]! - well.box[Y]!;
+      const lower = Math.max(align, ...tags.map(k => footOf(k.box!) - well.box![Y]!));
+      for (const b of [well.box, art.box]) b[Y] = b[Y]! + lower;
+    } else {
+      // Keep the stock well and its foot. Centre the badge samples over
+      // the text column so even a third badge clears the well beside it.
+      const centre = (sampleName.box[X]! + right(pill.box)) / 2;
+      const by = centre - (tags[0]!.box![X]! + right(tags[tags.length - 1]!.box!)) / 2;
+      for (const tag of tags) tag.box![X] = tag.box![X]! + by;
+    }
     const top = i ? footOf(rows[i - 1]!.box!) : footOf(frame) + room;
     if ([...boxesOf(row)].some(b => !b.every(Number.isFinite) || b[Y]! < top || footOf(b) > footOf(box))) return null;
     // Bound the width of the element pill by the first sample's
@@ -1155,6 +1163,7 @@ function portraitPair(due: LessonNow, hand: LayoutFile, lesson: LayoutFile, stat
       const w = Math.max(pill.box[W]!, Math.ceil(pill.box[W]! - was + now));
       pill.text_key = key;
       pill.box = [right(plain) - w, footOf(plain) + (pips[X]! - right(rank.box)) / 2, w, pill.box[H]!];
+      if (i && !closedRankPill(pill, words.box, hand)) return null;
       if (pill.box[X]! <= right(pips) || footOf(pill.box) >= row.box[H]!) return null;
       // Both live weapons wear all three tags. Keep their gap and centre
       // the row clear of the well, including on the closed choice.
@@ -1187,6 +1196,16 @@ function portraitPair(due: LessonNow, hand: LayoutFile, lesson: LayoutFile, stat
   const plates = structuredClone(handLessonPlates(due, { elements }, lesson));
   if (plates.length !== 2) return null;
   return portraitCaptions(due, lesson, rows, plates);
+}
+
+// A closed row has no body to yield space at the foot. Beside the rank,
+// use its full line box, not the taller plate from beside the title.
+// The slot stands even when the live rim already says New.
+function closedRankPill(pill: LayoutElement, rank: number[], hand: LayoutFile) {
+  if (!pill.box || sizeAt(pill, hand) * (pill.line_height ?? LINE_HEIGHT) > rank[H]!) return false;
+  pill.box[Y] = rank[Y]!;
+  pill.box[H] = rank[H]!;
+  return true;
 }
 
 // Portrait 150 carries just one plate per hand. The standard
@@ -1348,6 +1367,7 @@ function portraitFit(due: LessonNow, hand: LayoutFile, lesson: LayoutFile, base:
           if (centre + badges[0]!.box![W]! / 2 + gap > pips.box[X]! || footOf(pips.box) >= title.box[Y]!) return null;
         }
       }
+      if (i && pill.box[Y] === words.box[Y] && !closedRankPill(pill, words.box, hand)) return null;
       if (meets(pill.box, words.box) || meets(pill.box, pips.box) || meets(pill.box, title.box)) return null;
       row.children.push(pill);
     }

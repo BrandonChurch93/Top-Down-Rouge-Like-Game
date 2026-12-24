@@ -30,7 +30,10 @@ import { bind } from '../../src/ui/binders/level_up';
 import { COMMITTED, frameIn } from '../../src/ui/kit-register';
 import type { LayoutElement } from '../../src/ui/layouts';
 import { widths } from '../../src/ui/own-words';
-import { makeCore, toHand } from '../app/helpers';
+import { createCore } from '../../src/app/core';
+import type { Rect } from '../../src/ui/window-rule';
+import { words } from '../../src/ui/words';
+import { composed, makeCore, SEED, toHand, windowOf } from '../app/helpers';
 import { carried, FAMILIES, TEXT_SIZES } from './binders/g2-kit';
 import type { Carried } from './binders/g2-kit';
 import { RIDES_LOOP_MS } from './fit/patience';
@@ -134,3 +137,90 @@ describe('the lowest words of a card of the hand stand inside the band of its fr
     expect(asCarried.length).toBeGreaterThan(0);
   });
 });
+
+// Driven still, not replay or the animated presenter. A bare card action bypasses the closed-row tap.
+// O571 above reads slots; the owned touch lesson can replace their boxes before the page draws them.
+for (const pct of [150, 125] as const) {
+  it(`O571 upright ${pct}: first deal and Cancel retain the card foot below words, pale plates and pips`, () => {
+    const c = createCore({ window: windowOf('phoneUpright'), seed: SEED, handMoment: false });
+    c.setTextSize(pct);
+    c.setRideDevice('touch');
+    toHand(c);
+    const hand = () => {
+      const h = c.state()!.run.overlay;
+      if (h?.kind !== 'hand') throw new Error('First hand missing');
+      return h;
+    };
+    const state = c.state()!, family = c.layout().family;
+    expect([state.meta.start.level, family, c.store.textSizePct(), c.layout().pxPerUnit])
+      .toEqual(['LA1.1', 'upright_phone', pct, 3]);
+    expect.soft(state.clock.tick, 'driven capture tick').toBe(619);
+    const deal = structuredClone(hand().cards), charges = structuredClone(state.charges);
+    expect(deal.map(v => v.item)).toEqual(['knight_lance', 'blight_curse', 'relic_trolls_heart']);
+    const pad = SHAPES.label_inset_pt * SHAPES.shapes[family]!.scale / QUARTER;
+    const bottom = (b: Rect) => b.y + b.height;
+    const faults: string[] = [];
+    function read(open: 0 | 1) {
+      const h = hand(), ui = c.ui(), page = composed(c);
+      expect([c.screen().id, c.screen().moment, ui.handMoment ?? null, ui.lesson?.device, ui.handMode,
+        ui.handOpen, h.handNo, h.op, h.banishAsk, c.state()!.run.gateTick >= h.inputFrom])
+        .toEqual([HAND, 'hand_standard', null, 'touch', 'pick', open, 1, 1, null, true]);
+      expect([h.cards, c.state()!.charges]).toEqual([deal, charges]);
+      const pieces = page.items.flatMap(v => v.kind === 'rect' && v.alpha > 0 && v.piece ? [v] : []);
+      const frames = pieces.filter(v => v.piece!.part.startsWith('card.frame.'));
+      expect(frames).toHaveLength(3);
+      expect(pieces.filter(v => v.piece!.part === 'plate.lesson')).toHaveLength(pct === 125 && !open ? 2 : 1);
+      for (const [i, card] of deal.entries()) {
+        const rows = page.controls.filter(v => v.id === 'card:' + i && v.enabled && !v.unseen);
+        expect(rows).toHaveLength(1);
+        expect(rows[0]!.name).toBe('card ' + card.item);
+        const box = rows[0]!.drawn;
+        // Membership by centre, never prefilter on the clearance under test.
+        const here = ({ rect: b }: { rect: Rect }) => b.x + b.width / 2 >= box.x && b.x + b.width / 2 < box.x + box.width
+          && b.y + b.height / 2 >= box.y && b.y + b.height / 2 < bottom(box);
+        const own = frames.filter(here);
+        expect(own.map(v => v.rect)).toEqual([box]);
+        const p = own[0]!.piece!, unit = p.unit ?? p.pt;
+        const frame = frameIn(COMMITTED, p.part, p.slice_pt);
+        if (!frame || unit !== c.layout().pxPerUnit) throw new Error('Unmeasured frame: ' + card.item);
+        const band = frame.band * unit, need = band + pad * unit;
+        const check = (name: string, b: Rect) => {
+          const room = bottom(box) - bottom(b);
+          if (!(room + HAIR * unit >= need)) faults.push(
+            `open${open} ${card.item} ${name}: ${bottom(b)} vs ${bottom(box)} px; room ${room}, band ${r(band)}, need ${r(need)} px`);
+        };
+        const parts = pieces.filter(here);
+        const pips = parts.filter(v => v.piece!.part === 'pips');
+        expect(pips).toHaveLength(5);
+        pips.forEach((v, n) => check('pip ' + n, v.rect));
+        const pills = parts.filter(v => v.piece!.part === 'pill.pale');
+        expect(pills).toHaveLength(i === 2 ? 0 : 1);
+        const ink = page.items.flatMap(v => v.kind === 'text' && v.alpha > 0 && v.color.alpha > 0 && here(v) ? [v] : []);
+        if (i < 2) {
+          const label = ink.filter(v => v.text === words(i ? 'card.element.blight' : 'card.element.holy'));
+          expect(label).toHaveLength(1);
+          check('pill.pale', pills[0]!.rect);
+        }
+        expect(ink.length).toBeGreaterThan(0);
+        for (const t of ink) check(t.text, t.rect);
+      }
+    }
+    read(0);
+    expect(c.act('run.card.tool_banish')).toBe('screen');
+    for (const open of [0, 1]) {
+      expect([c.ui().handMode, c.ui().handOpen]).toEqual(['banish', open]);
+      const row = composed(c).controls.find(v => v.id === 'card:1' && v.enabled && !v.unseen)!;
+      expect(c.handRest(row)).toBe(true);
+      expect(c.handLift()).toBe('tap');
+      expect(c.act(row.id)).toBe(open ? 'input' : 'screen');
+      expect(c.step()).toBe(true);
+    }
+    expect([c.screen().id, hand().banishAsk]).toEqual(['banish_confirm', 1]);
+    expect(composed(c).controls.some(v => v.id === 'run.card.cancel' && v.enabled && !v.unseen)).toBe(true);
+    expect(c.act('run.card.cancel')).toBe('input');
+    expect(c.step()).toBe(true);
+    expect(c.replay()!.inputs.map(v => v.type)).toEqual(['banish', 'cancel']);
+    read(1);
+    expect(faults).toEqual([]);
+  }, RIDES_LOOP_MS);
+}
