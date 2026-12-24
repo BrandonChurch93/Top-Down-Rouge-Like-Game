@@ -974,6 +974,12 @@ function sidewaysLarge(rows: LayoutElement[], cards: LayoutElement[], pane: Layo
   return true;
 }
 
+function mismatchedLessonFiles(due: LessonNow, hand: LayoutFile, lesson: LayoutFile, base: LayoutFile, family: Family, scale: number): boolean {
+  return hand.screen_id !== HAND_SCREEN || !hand.screen.endsWith(', ' + HAND_STANDARD.moment)
+    || [lesson, base].some(f => f.screen_id !== LESSONS || !f.screen.endsWith(', ' + due.moment))
+    || [hand, lesson, base].some(f => 'lessonLane' in f || f.shape !== family || f.text_scale !== (f === base ? textScales()[0] : scale));
+}
+
 // H16. Ordinary touch only, never a moment or a presenter. The shared plate
 // stays filed. Take the missing headroom evenly from the two inter-row gaps;
 // the pane loses that much empty height, not a line or a point of type.
@@ -990,9 +996,7 @@ function sidewaysFirst(due: LessonNow, hand: LayoutFile, lesson: LayoutFile, bas
       || ui.lesson?.device !== 'touch'
       || ui.handOpen == null || !Number.isInteger(ui.handOpen) || !deal.cards[ui.handOpen]
       || (chain && (chain.from !== FIRST || chain.to !== FIRST))
-      || hand.screen_id !== HAND_SCREEN || !hand.screen.endsWith(', ' + HAND_STANDARD.moment)
-      || [lesson, base].some(f => f.screen_id !== LESSONS || !f.screen.endsWith(', ' + due.moment))
-      || [hand, lesson, base].some(f => 'lessonLane' in f || f.shape !== family || f.text_scale !== (f === base ? textScales()[0] : scale))) return null;
+      || mismatchedLessonFiles(due, hand, lesson, base, family, scale)) return null;
   const live = LiveLesson.geometry(ui.lesson, state, ui);
   if (!live?.window.touch || live.textPct !== pctOf(scale) || !referenceGrid(live.layout)
       || live.window.deviceScale !== live.layout.pxPerUnit) return null;
@@ -1236,9 +1240,7 @@ function portraitFit(due: LessonNow, hand: LayoutFile, lesson: LayoutFile, base:
       || ui.handMode !== 'pick' || ui.handFocus != null || ui.handDetail != null
       || ui.handLessonBefore || ui.handMoment != null || ui.lesson?.device !== 'touch'
       || (chain && (chain.from !== FIRST || chain.to !== FIRST))
-      || hand.screen_id !== HAND_SCREEN || !hand.screen.endsWith(', ' + HAND_STANDARD.moment)
-      || [lesson, base].some(f => f.screen_id !== LESSONS || !f.screen.endsWith(', ' + due.moment))
-      || [hand, lesson, base].some(f => 'lessonLane' in f || f.shape !== family || f.text_scale !== (f === base ? textScales()[0] : scale))) return null;
+      || mismatchedLessonFiles(due, hand, lesson, base, family, scale)) return null;
   const live = LiveLesson.geometry(ui.lesson, state, ui), ref = referenceSize(family);
   if (!live?.window.touch || live.layout.family !== family || live.textPct !== pctOf(scale)
       || live.layout.scale !== 1 || live.layout.pxPerUnit !== ref.pxPerPt || live.window.deviceScale !== ref.pxPerPt
@@ -1437,9 +1439,7 @@ function fitWideLarge(due: LessonNow, hand: LayoutFile, lesson: LayoutFile, base
       || ui.handMode !== 'pick' || ui.controllerLost || ui.handMoment != null || ui.handLessonBefore
       || ui.handOpen != null || ui.handFocus != null || ui.handDetail != null || ui.lesson?.device !== 'keys'
       || (chain && (chain.from !== FIRST || chain.to !== FIRST))
-      || hand.screen_id !== HAND_SCREEN || !hand.screen.endsWith(', ' + HAND_STANDARD.moment)
-      || [lesson, base].some(f => f.screen_id !== LESSONS || !f.screen.endsWith(', ' + due.moment))
-      || [hand, lesson, base].some(f => 'lessonLane' in f || f.shape !== family || f.text_scale !== (f === base ? textScales()[0] : scale))) return null;
+      || mismatchedLessonFiles(due, hand, lesson, base, family, scale)) return null;
   const live = LiveLesson.geometry(ui.lesson, state, ui), ref = referenceSize(family);
   if (!live || live.window.touch || live.textPct !== pctOf(scale) || live.layout.family !== family
       || live.layout.scale !== 1 || live.layout.pxPerUnit !== 1
