@@ -1268,15 +1268,30 @@ function firstSidewaysCaption(elements: LayoutElement[], source: NonNullable<Bin
   if (h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 1 || h.banishAsk !== null || h.cards.length !== 3
       || state.xp.handsShown !== h.handNo || state.xp.level !== h.level || state.xp.handQueue.length
       || state.run.pause || state.run.frozen || state.run.end || ui.controllerLost
-      || ui.lesson?.device !== 'touch' || ui.handMode !== 'pick' || ui.handLessonBefore
-      || (ui.handChain && (ui.handChain.from !== 1 || ui.handChain.to !== 1))
-      || (frame && ((frame.name !== 'entrance' && frame.name !== 'rest') || frame.before || frame.chosen !== null
-        || frame.parts.swap !== null || frame.parts.flight != null || frame.parts.slotLit))) return;
+      || ui.lesson?.device !== 'touch' || ui.handMode !== 'pick'
+      || (ui.handLessonBefore && frame?.name !== 'choice')
+      || (ui.handChain && (ui.handChain.from !== 1 || ui.handChain.to !== 1))) return;
+  let laid: readonly HandCard[] = h.cards;
+  if (frame?.name === 'choice') {
+    // A pick carries the outgoing hand's lesson. Fit its New badges only
+    // during the shared fade with the lit slot, never a moving card.
+    const { before, chosen, parts } = frame;
+    if (frame.by !== 'pick' || !before || before.length !== h.cards.length || chosen === null
+        || !Number.isInteger(chosen) || !before[chosen] || ui.handDetail || ui.handFocus
+        || parts.swap !== null || parts.flight !== null || parts.slotLit !== true
+        || parts.cards.length !== before.length) return;
+    const light = parts.cards[0]?.light;
+    if (light === undefined || !(light > 0 && light <= 1) || !parts.cards.every(c =>
+      c.light === light && c.rise === 1 && c.fall === 0 && c.pulse === null)) return;
+    laid = before;
+  } else if (frame && ((frame.name !== 'entrance' && frame.name !== 'rest') || frame.before || frame.chosen !== null
+      || frame.parts.swap !== null || frame.parts.flight != null || frame.parts.slotLit)) return;
   const live = LiveLesson.geometry(ui.lesson, state, ui);
   if (!live?.window.touch || live.layout.family !== 'sideways_phone'
       || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'sideways_phone', live.textPct)) return;
+  if (frame?.name === 'choice' && live.textPct !== 150) return;
   const { width, height } = referenceSize('sideways_phone');
-  fittedNewCaptions(elements, source, state, h.cards, frame?.name === 'entrance', width, height, live.layout);
+  fittedNewCaptions(elements, source, state, laid, frame?.name === 'entrance', width, height, live.layout);
 }
 
 // Keep the ordinary tablet deal consistent through the stagger, a long
