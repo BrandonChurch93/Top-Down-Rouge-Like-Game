@@ -667,7 +667,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   /** The pointer heard last was a finger's, not the mouse's: the mouse's place, if it ever had one, is stale and has no focus. */
   let fingerLast = false;
-  // A keyboard Pause borrows control from a thumb. Only a new drag after a real Resume
+  // Pause or Resume by key borrows control from a thumb. Only a new drag during play
   // can return it; a held lean by itself never changes the device (held-touch-pause.test.ts).
   type ThumbReturn = { id: number; phase: 'pause' | 'resume' }
     | { id: number; phase: 'live'; at: { x: number; y: number } };
@@ -2434,9 +2434,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     steerBy(keys.steer());
   }
 
-  function keepsThumb(id: number): boolean {
+  function keepsThumb(id: number, pausing = false): boolean {
     const run = core.state()?.run;
-    return lastDevice === 'keys' && stick.pointer === id && !padUsed && !mouse.held
+    return (lastDevice === 'keys' || (pausing && lastDevice === 'pointer' && fingerLast))
+      && stick.pointer === id && !padUsed && !mouse.held
       && !core.steerWaits() && !core.ui().controllerLost && !core.ui().selfPause
       && !core.halted() && run?.overlay === null && !run.frozen && run.end === null;
   }
@@ -2448,7 +2449,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // Inputs queue before the step. Check where they actually took us, not just which
   // key was pressed. Motion under Pause belongs to the baseline, never to the drag.
   function watchThumbReturn(held: ThumbReturn): void {
-    if (!keepsThumb(held.id) || !(held.phase === 'pause' ? inPauseMenu() : liveHead())) {
+    if (!keepsThumb(held.id, held.phase === 'pause') || !(held.phase === 'pause' ? inPauseMenu() : liveHead())) {
       thumbReturn = null;
     } else if (held.phase === 'resume') {
       const at = stick.finger();
@@ -2843,7 +2844,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (e.repeat) { if (!browsers) e.preventDefault(); return; }
     // A press while the drawing context is gone is dropped: nothing is seen (core.pressed).
     if (!core.pressed()) return;
+    // Recheck ownership before this key changes it, even between two frames.
     const prior = thumbReturn;
+    const pausedThumb = prior?.phase === 'pause' && keepsThumb(prior.id, true) ? prior.id : null;
     const fromTouch = lastDevice === 'pointer' && fingerLast && stick.pointer !== null && liveHead();
     thumbReturn = null;
     lastDevice = 'keys';
@@ -2876,7 +2879,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     else if (i !== null) {
       const pause = fromTouch && (i.kind === 'pause' || (i.kind === 'back' && i.pauses));
-      const resume = prior?.phase === 'pause' && prior.id === stick.pointer && inPauseMenu()
+      const resume = pausedThumb !== null && pausedThumb === stick.pointer && inPauseMenu()
         && (i.kind === 'pause' || i.kind === 'back' || i.kind === 'confirm');
       if (intent(i) && (pause || resume) && galleryKeys.size === 1 && stick.pointer !== null && keepsThumb(stick.pointer))
         thumbReturn = { id: stick.pointer, phase: pause ? 'pause' : 'resume' };
@@ -2954,6 +2957,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const phoneGate = phoneDown(e, p);
     if (phoneGate === null) { e.preventDefault(); return; }
     const priorFinger = lastDevice === 'pointer' && fingerLast;
+    // A second finger can pause a ride, but cannot revive a thumb that yielded to another device.
+    const pauseThumb = priorFinger && e.pointerType === 'touch' && !galleryKeys.size
+      && stick.pointer !== null && e.pointerId !== stick.pointer && liveHead() ? stick.pointer : null;
     if (e.pointerType === 'mouse') fingerLed = false;
     else if (lastDevice !== 'pointer') fingerLed = true;
     lastDevice = 'pointer';
@@ -3077,7 +3083,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       pressedOn(hit.id);
       // Where the press caught the slider's knob, read before the press acts (the lead's rule sa99: "a drag moves the value by the knobs travel from where it was caught").
       const caught = grooveAt === null ? 0 : caughtOn(grooveAt, p.x);
-      core.act(hit.id, along);
+      const usedHit = core.act(hit.id, along);
+      if (usedHit === 'input' && hit.enabled && hit.id === 'pause' && pauseThumb !== null && keepsThumb(pauseThumb, true))
+        thumbReturn = { id: pauseThumb, phase: 'pause' };
       // A finger that pressed a slider carries it from here on (row O1523; src/app/inputs/lists.ts `carriedFrom`); a second finger takes none.
       if (carriedFrom(composed?.items ?? [], hit, !byMouse) !== null && !secondFinger(drag ?? slide, taps, e.pointerId, e.isPrimary)) slide = { pointer: e.pointerId, id: hit.id, screen: screenKey(), caught };
       e.preventDefault();

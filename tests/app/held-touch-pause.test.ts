@@ -146,23 +146,27 @@ async function ride() {
     pad: (x: number | null) => { axis = x; frame(); } };
 }
 
-for (const route of ['Escape', 'touch']) {
+for (const [pause, resume] of [
+  ['Escape', 'Escape'], ['touch', 'touch'], ['touch', 'Escape'], ['Escape', 'touch'],
+] as const) {
+  const route = pause === resume ? pause : pause + ' then ' + resume;
   it('same thumb reverses after ordinary Pause and Resume by ' + route, async () => {
     const { game, c, live, frame, press, tap, move, lift, log, current, zero, lean } = await ride();
     try {
-      if (route === 'Escape') press('Escape'); else await tap('pause');
+      if (pause === 'Escape') press('Escape'); else await tap('pause');
       expect(game.screen().id).toBe('pause');
       expect(current()).toEqual(zero);
       expect(game.stick().middle).not.toBeNull();
       await game.draw();
-      if (route === 'Escape') press('Escape'); else await tap('run.pause.resume');
+      if (resume === 'Escape') press('Escape'); else await tap('run.pause.resume');
       await game.draw();
       const tick = c.state()!.clock.tick;
       frame(); frame();
       expect(live()).toBe(true);
       expect(c.state()!.clock.tick).toBeGreaterThan(tick);
       expect(game.stick().middle).not.toBeNull();
-      // No assertion about the stationary thumb's steer before this move.
+      // A keyboard Resume clears the old lean (I4); the new drag below is fresh input.
+      if (resume === 'Escape') expect(current()).toEqual(zero);
       const from = log().length;
       move(-lean);
       const wanted = game.stick().steer;
@@ -179,6 +183,29 @@ for (const route of ['Escape', 'touch']) {
     } finally { game.destroy(); }
   });
 }
+
+it('tapping Pause cannot return a parked thumb that already yielded to the keyboard', async () => {
+  const { game, live, key, frame, press, tap, move, log, current, zero, lean } = await ride();
+  try {
+    key('KeyA'); frame();
+    expect(current().x).toBeLessThan(0);
+    key('KeyA', 'keyup'); frame();
+    expect(current()).toEqual(zero);
+    await tap('pause');
+    expect(game.screen().id).toBe('pause');
+    await game.draw();
+    press('Escape');
+    await game.draw();
+    frame(); frame();
+    expect(live()).toBe(true);
+    expect(current()).toEqual(zero);
+    const from = log().length;
+    move(-lean);
+    expect(game.stick().steer.x).toBeLessThan(0);
+    expect(current()).toEqual(zero);
+    expect(log().length).toBe(from);
+  } finally { game.destroy(); }
+});
 
 for (const owner of ['keys', 'pad']) {
   it('a held lean and tiny jitter do not steal from ' + owner, async () => {
