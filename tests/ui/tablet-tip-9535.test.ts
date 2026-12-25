@@ -10,6 +10,7 @@ import { TapWatch } from '../../src/app/inputs/tap';
 import { overRide } from '../../src/app/title-art';
 import { iconWidth } from '../../src/ui/beside';
 import { roomUnderBanner } from '../../src/ui/binders/g2/banner-room';
+import { PANE } from '../../src/ui/binders/hand-detail';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS } from '../../src/ui/binders/teach_captions';
 import { bound } from '../../src/ui/bound';
 import { compose, type Composed, type ComposeOptions } from '../../src/ui/compose';
@@ -85,6 +86,16 @@ function ride(pct: number, submit: boolean) {
       c.drawn.width, c.drawn.height].map(n => Math.round(n / lay.pxPerUnit))]);
     const text = page.items.flatMap(v => v.kind === 'text' && v.alpha * v.color.alpha > 0 ? [clean(v.text)] : []);
     const faces = controls.filter(c => c.id.startsWith('card:'));
+    if (!submit && stage === 'unsubmitted' && pct === 150) {
+      // A fresh idle Bay can open without a previous landing. It still
+      // has just the first instruction, wrapped beside the open selector.
+      expect(choice.fitted?.laid).toBe(file);
+      expect(frame?.current(source, page)).toBe(true);
+      expect([facts.handOpen, faces.find(c => c.name === PANE)?.id]).toEqual([0, 'card:0']);
+      const first = ink(FIRST_CARD)[0];
+      expect(first?.kind === 'text' && !first.clip && (first.fit ?? 1) >= 1 && first.told?.length === 2).toBe(true);
+      expect([faces.length, ink('run.card.badge_new').length, slots.length, clear]).toEqual([4, 4, 12, true]);
+    }
     return { stage, shape, text, pair: core.handSubmittedPair(), slots: slots.length, clear,
       faces: faces.length, fresh: ink('run.card.badge_new').length,
       tips: [ink(FIRST_CARD).length, ink(CARD_TOOLS).length], ordinary: file === ordinary };
@@ -103,7 +114,7 @@ function ride(pct: number, submit: boolean) {
   resize(1000, 750);
   if (!submit) {
     const declined = show('unsubmitted');
-    expect([declined.ordinary, declined.pair, declined.tips]).toEqual([true, false, [1, 0]]);
+    expect([declined.ordinary, declined.pair, declined.tips]).toEqual([pct !== 150, false, [1, 0]]);
     return;
   }
   if (pair) {
