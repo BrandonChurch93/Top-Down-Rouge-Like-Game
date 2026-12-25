@@ -15,10 +15,10 @@ import inputs from '../../lay-hand.inputs.json';
 import { loadedLayout, type LayoutElement, type LayoutFile as File } from '../../layouts';
 import { LiveLesson, type RunUiFacts } from '../../run-moments';
 import { SLOT_PART } from '../../strip-words';
-import { blockRect, designBox, pinnedRect, referenceInsets, referenceSize, type Rect } from '../../window-rule';
+import { blockRect, designBox, layoutWindow, pinnedRect, referenceInsets, referenceSize, type Rect } from '../../window-rule';
 import { nameOf, words } from '../../words';
 import { handRoomPct } from '../first-hand-lesson';
-import { FIRST } from '../teach_captions';
+import { FIRST, FIRST_CARD, platesOf } from '../teach_captions';
 
 type E = LayoutElement;
 export type Draw = Parameters<typeof tablet>[1];
@@ -85,13 +85,17 @@ export function ordinaryTabletRows(selected: File, state: State, ui: RunUiFacts)
       || live.layout.scale !== 1 || live.layout.pxPerUnit !== ref.pxPerPt || live.window.deviceScale !== ref.pxPerPt
       || live.window.width !== ref.width * ref.pxPerPt || live.window.height !== ref.height * ref.pxPerPt
       || !equal(live.layout.safe, blockRect(live.layout, designBox('ipad')))) return selected;
+  return replaceCovered(selected, { state, ...live }, []);
+}
+
+function replaceCovered(selected: File, live: Ordinary, required: string[]): File {
   const hud = topFileOf(live.layout, live.textPct), roots = selected.elements;
   const panels = roots.filter(strip), panel = panels[0], dims = roots.filter(e => e.dim === 'play');
   if (!hud || hud.shape !== selected.shape || hud.text_scale !== selected.text_scale
       || !roots[0]?.bleed || dims.length !== 1 || panels.length !== 1 || !panel?.hidden || panel.part !== 'panel.frame'
       || roots.indexOf(panel) <= roots.indexOf(dims[0]!)
       || [...each(roots)].some(e => /^(weapon|relic) slot /.test(e.name) || (strip(e) && e !== panel))) return selected;
-  return install(selected, { state, ...live }, hud, panel, dims[0]!, []);
+  return install(selected, live, hud, panel, dims[0]!, required);
 }
 
 // 037:6, 038:5, 056. An armed tool carries a different title and
@@ -100,7 +104,8 @@ export function ordinaryTabletRows(selected: File, state: State, ui: RunUiFacts)
 export function tabletToolRows(source: File, ordinary: File, state: State, ui: RunUiFacts,
   route: 'driven' | 'live'): File {
   const h = state.run.overlay, mode = ui.handMode, m = ui.handMoment;
-  if ((mode !== 'hold' && mode !== 'banish') || h?.kind !== 'hand' || h.handNo !== FIRST || h.op !== 1 || h.level !== FIRST + 1
+  if ((mode !== 'hold' && mode !== 'banish' && !(route === 'live' && mode === 'pick'))
+      || h?.kind !== 'hand' || h.handNo !== FIRST || h.op !== 1 || h.level !== FIRST + 1
       || h.cards.length !== 3 || h.cards.some(c => c.held || !c.item)
       || (h.banishAsk === null && state.run.gateTick < h.inputFrom)
       || state.run.pause || state.run.end || state.run.frozen || state.xp.handQueue.length || bossStands(state)
@@ -114,8 +119,19 @@ export function tabletToolRows(source: File, ordinary: File, state: State, ui: R
       || m.parts.cards.some(c => c.light !== 1 || c.rise !== 1 || c.fall !== 0 || c.pulse !== null)) return ordinary;
 
   const live = LiveLesson.geometry(ui.lesson, state, ui), family = 'ipad', ref = referenceSize(family);
-  if (!live || !live.window.touch || live.textPct !== handRoomPct() || live.layout.family !== family
-      || live.layout.scale !== 1 || live.layout.pxPerUnit !== ref.pxPerPt || live.window.deviceScale !== ref.pxPerPt
+  if (!live || !live.window.touch || live.textPct !== handRoomPct() || live.layout.family !== family) return ordinary;
+  // A resize retires the fitted touch receipt. The ordinary first lesson
+  // still owns its plate; only replace the panel it buried, never the hits.
+  if (mode === 'pick') {
+    const { layout, window } = live;
+    if (h.banishAsk !== null || (layout.scale === 1 && window.width === ref.width * window.deviceScale
+        && window.height === ref.height * window.deviceScale) || !equal(layout, layoutWindow(window))
+        || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, live.textPct)
+        || 'lessonLane' in source || !equal(platesOf(ordinary.elements).flatMap(p => p.lines.map(l => l.text_key)), [FIRST_CARD]))
+      return ordinary;
+    return replaceCovered(ordinary, { state, ...live }, [FIRST_CARD]);
+  }
+  if (live.layout.scale !== 1 || live.layout.pxPerUnit !== ref.pxPerPt || live.window.deviceScale !== ref.pxPerPt
       || live.window.width !== ref.width * ref.pxPerPt || live.window.height !== ref.height * ref.pxPerPt
       || live.layout.widthPx !== live.window.width || live.layout.heightPx !== live.window.height
       || !equal(live.layout.safe, blockRect(live.layout, designBox(family)))) return ordinary;

@@ -1357,9 +1357,12 @@ function firstTabletCaption(elements: LayoutElement[], source: NonNullable<BindC
   if (win.deviceScale === pxPerPt && win.width === width * pxPerPt && win.height === height * pxPerPt) {
     if (layout.scale !== 1 || layout.pxPerUnit !== pxPerPt || !same(blockRect(layout, designBox('ipad')), layout.safe)) return;
   } else {
-    // A live touch pane can sit in a centred, scaled block. Reject a retained
-    // family on rotation; fittedNewCaptions checks each rim in the real safe box.
-    if (open == null || mode !== 'pick') return;
+    // A centred touch deal can have three faces or a fourth open pane.
+    // Keep the reference selector independent and reject a retained family
+    // on rotation; fittedNewCaptions checks each rim in the real safe box.
+    if (mode !== 'pick' || (open == null && (h.op !== 1 || ui.lesson?.device !== 'touch'
+        || frame?.name !== 'rest' || (layout.scale === 1 && win.width === width * win.deviceScale
+          && win.height === height * win.deviceScale)))) return;
     const rule = layoutWindow(win);
     if (rule.family !== 'ipad' || layout.widthPx !== win.width || layout.heightPx !== win.height
         || rule.scale !== layout.scale || rule.pxPerUnit !== layout.pxPerUnit
