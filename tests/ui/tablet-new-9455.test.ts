@@ -34,6 +34,7 @@ function read(window: WindowSpec) {
     hand.handNo, hand.op, core.ui().handOpen]).toEqual(['ipad', 'touch', 'rest', 'pick', 1, 1, 0]);
   expect(hand.cards[0]?.item).toBe('knight_lance');
   expect(hand.cards.every(c => c.isNew && !c.held)).toBe(true);
+  const names = [...hand.cards.map(c => 'card ' + c.item), PANE];
 
   const sibling = (m: string) => loadedLayout(id, m, 'ipad', pct);
   const source = sibling(moment)!;
@@ -42,7 +43,8 @@ function read(window: WindowSpec) {
   const copy = bind(structuredClone(source));
   expect(copy.elements.some(e => e.children?.some(k => !k.hidden && k.text_key === 'run.card.rank_new'))).toBe(true);
   function shot() {
-    const page = compose(bind(), core.layout(), { overScene: true, nameOf, words, deviceScale: window.deviceScale,
+    const file = bind();
+    const page = compose(file, core.layout(), { overScene: true, nameOf, words, deviceScale: window.deviceScale,
       scroll: {}, shut: core.shut, cut: key => !!COMMITTED.parts[key], well: (key, r) => wellOf(COMMITTED, key, r),
       iconWidth: (key, h) => iconWidth(COMMITTED, key, h) });
     const faces = page.controls.filter(c => c.id.startsWith('card:'));
@@ -54,7 +56,28 @@ function read(window: WindowSpec) {
       expect(labels.filter(t => t.kind === 'text' && t.rect.y < face.drawn.y && !t.clip && (t.fit ?? 1) >= 1)).toHaveLength(1);
       return labels.length;
     });
-    return { counts, lance: faces.find(c => c.name !== PANE && c.id === 'card:0')! };
+    // Control.over only describes the ink crossing a rim. Check the rank inside it
+    // independently, without counting a separate long-press sheet as another face.
+    const ranks = names.map(name => {
+      const face = faces.find(c => c.name === name)!;
+      const row = file.elements.find(e => !e.hidden && e.name === name)!;
+      if (name === PANE) expect(row.control).toBe(face.id);
+      const shown = row.children!.filter(k => !k.hidden && (k.opacity ?? 1) > 0);
+      expect(shown.filter(k => k.text_key === 'run.card.badge_new' && k.part)).toHaveLength(1);
+      const pips = (e: typeof row) => e.children!.find(k => k.name.endsWith(' rank'));
+      expect(pips(row)).toBeDefined();
+      expect(pips(row)).toEqual(pips(copy.elements.find(e => e.name === name)!));
+      const rank = row.children!.find(k => k.text_key === 'run.card.rank_new')!;
+      const [x, y, w, h] = rank.box!, scale = core.layout().pxPerUnit;
+      const printed = page.items.filter(t => {
+        if (t.kind !== 'text' || t.alpha <= 0 || t.color.alpha <= 0 || t.text !== words('run.card.rank_new')) return false;
+        const dx = (t.rect.x + t.rect.width / 2 - face.drawn.x) / scale - x!;
+        const dy = (t.rect.y + t.rect.height / 2 - face.drawn.y) / scale - y!;
+        return dx >= 0 && dx <= w! && dy >= 0 && dy <= h!;
+      });
+      return [shown.filter(k => k.text_key === 'run.card.rank_new').length, printed.length];
+    });
+    return { counts, ranks, lance: faces.find(c => c.name !== PANE && c.id === 'card:0')! };
   }
   const rest = shot();
   expect(core.handRest(rest.lance)).toBe(true);
@@ -68,6 +91,8 @@ function read(window: WindowSpec) {
   expect(core.replay()!.inputs.some(i => i.type === 'pick')).toBe(false);
   const once = [1, 1, 1, 1];
   expect([rest.counts, held.counts, lifted.counts]).toEqual([once, once, once]);
+  const noRank = once.map(() => [0, 0]);
+  expect([rest.ranks, held.ranks, lifted.ranks]).toEqual([noRank, noRank, noRank]);
 }
 
 it('keeps one New per selector and open pane at reference density', () => read(windowOf('ipad')));
