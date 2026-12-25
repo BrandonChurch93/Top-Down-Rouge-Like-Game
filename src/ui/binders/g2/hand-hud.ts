@@ -6,6 +6,7 @@ import type { State } from '../../../sim/contract/types';
 import { bindHud, bossStands, each, xpShare } from '../../bind';
 import { boundHandFrame } from '../../bound';
 import { HAND_STANDARD, runScreen } from '../../flow';
+import { lightXp } from '../../hand-xp';
 import { topFileOf } from '../../hud-top';
 import { loadedLayout, type LayoutElement, type LayoutFile } from '../../layouts';
 import type { RunUiFacts } from '../../run-moments';
@@ -31,15 +32,6 @@ function bossCentre(lane: LayoutElement[], file: LayoutFile, state: State, ui: R
   bindBoss(middle, { screen: route.id, file: bar, state, ui });
   const first = lane.findIndex(centre);
   return lane.flatMap((el, i) => i === first ? middle : centre(el) ? [] : [el]);
-}
-
-// 057: the cyan reading survives even a gain that resets it to zero. Gold
-// washes the track's own well, not a second track or a second XP reading.
-function lightXp(track: LayoutElement, pulse: number | null, flashing?: string): void {
-  if (pulse === null || !track.children) return;
-  const steady = flashing !== undefined && flashing !== views.hitFlashMostPerS.order[0];
-  const opacity = steady ? 1 : Math.sin(Math.PI * pulse);
-  if (opacity > 0) track.children.push({ name: 'experience bar pulse', part: 'bar.fill.gold', well: true, opacity });
 }
 
 /**

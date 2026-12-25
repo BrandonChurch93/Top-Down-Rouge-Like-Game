@@ -1,5 +1,5 @@
-// Large sideways, settled earned deals. The route owns the entrance,
-// standing frame and all contact permits, as for the smaller carriers.
+// Large sideways earned deals. The route owns the standing frame
+// and all contact permits, as for the smaller carriers.
 import type { CisternDraw } from '../app/hand-cistern';
 import type { State } from '../sim/contract/index';
 import { LiveLesson, type RunUiFacts } from './run-moments';
@@ -9,6 +9,7 @@ import { applyPublication } from './transept-publication';
 import { referenceEarn, referenceGrid } from './transept-reference';
 import { touchLesson } from './lay-transept-lesson';
 import { settingNumber } from '../data/index';
+import { views } from '../data/views';
 import styles from '../data/ui/styles.json';
 import { SKIP_FLOOR_XP } from '../sim/cards/index';
 import { toolTold, type ToolTold } from '../sim/cards/told';
@@ -16,11 +17,12 @@ import { iconWidth } from './beside';
 import { bindHud } from './bind';
 import { firstHandLesson, handLessonPlates, handRoom, handRoomFile, handRoomPct } from './binders/first-hand-lesson';
 import { captureHandFaces } from './binders/g2/hand-face';
-import { handCards, handRestStrip } from './binders/hand-parts';
-import { clerestoryCards, clerestoryLook, MUTATION_TAG } from './binders/level_up';
+import { entranceTravel, handCards, handParts, handRestStrip } from './binders/hand-parts';
+import { clerestoryCards, clerestoryLook, layPaint, MUTATION_TAG } from './binders/level_up';
 import { FIRST_CARD, CARD_TOOLS, HAND_MOMENTS, platesOf, screens } from './binders/teach_captions';
 import type { Line } from './card-lines';
 import { formMoment, HAND_STANDARD, runScreen } from './flow';
+import { lightXp } from './hand-xp';
 import { itemOf, showItem } from './item-art';
 import { COMMITTED, frameIn } from './kit-register';
 import plan from './lay-hand.inputs.json';
@@ -303,9 +305,9 @@ export function buildLargeSideways(original: LayoutFile, draw: CisternDraw, reta
   return table150(original, file, state, ui, lay, draw, retained);
 }
 
-// The ordinary presenter has no reference-frame permit. Only a settled,
-// first or second earned touch deal at its own live window can replace stock.
-export function ordinaryTransept150(source: LayoutFile, ordinary: LayoutFile, state: State, ui: RunUiFacts): LayoutFile {
+// Only the ordinary presenter may bring in the first deal. The initial
+// open index is a layout choice, not a held card or a contact permit.
+export function ordinaryTransept150(source: LayoutFile, ordinary: LayoutFile, state: State, ui: RunUiFacts, flashing?: string): LayoutFile {
   const h = state.run.overlay, m = ui.handMoment, mode = ui.handMode, i = ui.handOpen;
   if (h?.kind !== 'hand' || (h.handNo !== 1 && h.handNo !== 2) || h.op !== 1
       || h.level !== h.handNo + 1 || state.xp.level !== h.level || state.xp.handsShown !== h.handNo
@@ -313,23 +315,30 @@ export function ordinaryTransept150(source: LayoutFile, ordinary: LayoutFile, st
       || ui.controllerLost || ui.handFocus || ui.handLessonBefore || ui.lesson?.device !== 'touch'
       || ui.handChain?.from !== 1 || ui.handChain.to !== 1 || state.meta.capRow.name !== 'phone'
       || i == null || !Number.isInteger(i) || !h.cards[i] || h.cards.length !== settingNumber('hand_size')
-      || !['pick', 'hold', 'banish'].includes(mode) || m?.name !== 'rest' || m.before || m.chosen != null
-      || m.parts.swap || m.parts.flight != null || m.parts.slotLit || m.parts.tools !== 1
-      || m.parts.cards.length !== h.cards.length
+      || !['pick', 'hold', 'banish'].includes(mode) || !m || m.before || m.chosen != null
+      || m.parts.swap || m.parts.flight != null || m.parts.slotLit || m.parts.cards.length !== h.cards.length) return ordinary;
+  const entering = m.name === 'entrance';
+  if (entering) {
+    if (h.handNo !== 1 || h.banishAsk !== null || mode !== 'pick' || i !== 0 || ui.handDetail
+        || !state.meta.start.firstRun || state.meta.start.modelWay || m.by !== null || m.parts.swap !== null
+        || m.step === null || m.steps === null || !Number.isInteger(m.step) || !Number.isInteger(m.steps)
+        || m.step < 0 || m.step >= m.steps || m.parts.cards.some(c => c.fall !== 0 || c.pulse !== null)
+        || !views.hitFlashMostPerS.order.some(value => value === flashing)) return ordinary;
+  } else if (m.name !== 'rest' || m.parts.tools !== 1
       || !m.parts.cards.every(c => c.light === 1 && c.rise === 1 && !c.fall && c.pulse === null)) return ordinary;
   const geometry = LiveLesson.geometry(ui.lesson, state, ui);
   if (geometry?.textPct !== 150) return ordinary;
   const { window: win, layout: lay } = geometry, ask = h.banishAsk, { id, moment } = runScreen(state, ui);
   if (!win.touch || win.name !== null || win.deviceScale !== 1 || win.width !== W || win.height !== H
       || Object.values(win.insets).some(Boolean) || lay.family !== family || lay.pxPerUnit !== 1 || !same(lay, layoutWindow(win))
-      || (ask === null ? state.run.gateTick < h.inputFrom : mode !== 'banish' || ask !== i)
+      || (ask === null ? !entering && state.run.gateTick < h.inputFrom : mode !== 'banish' || ask !== i)
       || id !== (ask === null ? HAND_STANDARD.id : 'banish_confirm')
       || !moment || moment !== (ask !== null ? 'banish_new' : mode === 'pick' ? HAND_STANDARD.moment : 'hand_pick_' + mode)
       || source !== loadedLayout(id, formMoment(id, moment, family, 150), family, 150)) return ordinary;
   const file = loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, 150);
   if (!file || file.text_scale !== scale || !oneOpen(file.elements)) return ordinary;
   try {
-    return table150(ordinary, file, state, ui, lay);
+    return table150(ordinary, file, state, ui, lay, undefined, false, entering ? flashing : undefined);
   } catch {
     // Unavailable lesson, unfit deal or missing bound question: never mix two layouts.
     return ordinary;
@@ -337,9 +346,10 @@ export function ordinaryTransept150(source: LayoutFile, ordinary: LayoutFile, st
 }
 
 function table150(original: LayoutFile, file: LayoutFile, state: State, ui: RunUiFacts, lay: WindowLayout,
-    draw?: CisternDraw, retained = false): LayoutFile {
+    draw?: CisternDraw, retained = false, entranceFlash?: string): LayoutFile {
   const hand = state.run.overlay, m = ui.handMoment, k = lay.pxPerUnit, pct = 150;
-  need(hand?.kind === 'hand' && m?.name === 'rest' && ui.handOpen != null && hand.cards[ui.handOpen], 'outside rest');
+  need(hand?.kind === 'hand' && m && (m.name === 'rest' || (!draw && entranceFlash !== undefined && m.name === 'entrance'))
+    && ui.handOpen != null && hand.cards[ui.handOpen], 'outside earned deal');
   const second = hand.handNo === 2, teaching = second ? CARD_TOOLS : FIRST_CARD;
   const stacked = !second && referenceGrid(lay);
   const banded = second && referenceGrid(lay);
@@ -363,7 +373,8 @@ function table150(original: LayoutFile, file: LayoutFile, state: State, ui: RunU
   'owner mismatch');
   const strip = structuredClone(wave.elements.filter(e => !!e.pin));
   bindHud(strip, state);
-  const on = handRestStrip(strip), slots = on.filter(e => /^(weapon|relic) slot /.test(e.name));
+  const on = m.name === 'entrance' ? strip : handRestStrip(strip);
+  const slots = on.filter(e => /^(weapon|relic) slot /.test(e.name));
   const pause = on.find(e => e.role === 'pause')!, xp = on.find(e => e.part === 'bar.xp.track')!;
   const [field, dim] = structuredClone(file.elements.slice(0, 2));
   need(field.bleed && dim.dim === 'play' && pause && xp && slots.filter(e => !e.hidden && e.part === 'slot.hud').length === 12,
@@ -629,6 +640,48 @@ function table150(original: LayoutFile, file: LayoutFile, state: State, ui: RunU
     rows(caption, file);
   }
   elements.push(plate);
+  if (m.name === 'entrance') {
+    lightXp(xp, m.parts.xpPulse, entranceFlash);
+    // One horizontal row: each card has the SAME free lane down to the
+    // tool counts. The title's clearance is measured at its capitals.
+    const ceiling = title.box![1] - (margin - pinned(xp, lay).b);
+    const travel = entranceTravel(elements, title, [cards[0]], ceiling, W, countTop - clear, capsOf);
+    need(travel && !stacked, 'missing entrance room');
+    travel.rises = cards.map(() => travel.rises[0]);
+    layPaint(elements, travel, row => row.children!.filter(e => e.part === 'pips'));
+    const posed = handParts(elements, m.parts, entranceFlash !== views.hitFlashMostPerS.order[0], m, capsOf, travel);
+    // Quantise travel, not the resting boxes. A fraction of a pixel
+    // left on the final beat must not move a target on unlock.
+    for (const row of handCards(posed)) row.box![1] = top + Math.round((row.box![1] - top) * k) / k;
+
+    // This table has a flat shade and pill, not children of the title.
+    // Follow the already eased title with its shade; never roll the HUD.
+    const shade = elements.find(e => e.name === 'head plate')!;
+    const light = m.stage.words?.light ?? 0;
+    if (!light) shade.hidden = pill.hidden = true;
+    else {
+      const [x, y, width, height] = posed[elements.indexOf(title)].box!;
+      const h = shade.box![3] * height / L;
+      shade.box = [x, y + (height - h) / 2, width, h];
+      shade.opacity = pill.opacity = light;
+      const roll = m.parts.roll, old = roll < .5;
+      if (old) pill.vars = { run_level: hand.level - 1 };
+      if (roll > 0 && roll < 1) {
+        // Anchor the outgoing line to the top and the incoming line to
+        // the bottom, moving inside the leading of the stationary pill.
+        const [, , width, height] = pill.box!, air = height - pill.size!;
+        const inset = air * Math.abs(.5 - roll);
+        const label = { ...pill, name: 'head level', valign: old ? 'top' : 'bottom',
+          box: [0, old ? inset : 0, width, height - inset] };
+        delete label.part;
+        delete label.opacity;
+        delete pill.text_key;
+        delete pill.vars;
+        pill.children = [label];
+      }
+    }
+    return { ...original, elements: posed };
+  }
   if (hand.banishAsk !== null) {
     const at = original.elements.map(e => e.dim).lastIndexOf('panel');
     need(at >= 0 && original.elements.length - at === 6, 'missing bound question');

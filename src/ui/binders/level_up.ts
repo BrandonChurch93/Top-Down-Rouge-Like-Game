@@ -1496,7 +1496,7 @@ const DOWN = 1;
  * A mark lays nothing; a hand with no words, no dim layer or no filled pip has no mark for it. No rule is
  * worked out here: a name is laid on an element the file has, or beside one.
  */
-function layPaint(elements: LayoutElement[], travel?: HandTravel): void {
+export function layPaint(elements: LayoutElement[], travel?: HandTravel, pipsOf = (card: LayoutElement) => cardParts(card).pips): void {
   const dim = elements.findIndex((el) => el.dim === PLAY_DIM);
   if (dim >= 0) elements.splice(dim + 1, 0, mark(HAND_DEPTHS.ring));
   const heading = handHeading(elements)[0];
@@ -1516,7 +1516,7 @@ function layPaint(elements: LayoutElement[], travel?: HandTravel): void {
   // which pip is the newest): THE NEWEST PIP IS THE LAST FILLED PIP OF EACH CARD SHOWN, as the file's states
   // stand (src/ui/bind.ts `setPips`); a card with no filled pip has none. To undo: this one filter.
   const newest = cards.flatMap((card) => {
-    const pip = cardParts(card).pips.filter((p) => p.hidden !== true && p.state?.includes(FILLED) === true).pop();
+    const pip = pipsOf(card).filter((p) => p.hidden !== true && p.state?.includes(FILLED) === true).pop();
     return pip === undefined ? [] : [pip];
   });
   const last = cards[cards.length - 1];
