@@ -1683,7 +1683,7 @@ import { iconWidth } from '../../src/ui/beside';
 import { COMMITTED, frameIn } from '../../src/ui/kit-register';
 import rules from '../../src/data/ui/rules.json';
 import faceInk from '../../src/ui/face-ink.json';
-import { baseUnder, capsOf, stemRows, tailOf, tailRow } from '../../src/ui/strip-words';
+import { baseUnder, capsOf, inkRow, stemRows, tailOf, tailRow } from '../../src/ui/strip-words';
 
 it('O2673 upright 100: the second hand keeps its three live offers above the native tools lesson', async () => {
   await widths();
@@ -5534,6 +5534,23 @@ for (const [pct, driven, second] of [[125, false, false], [125, true, false], [1
           const labels = ink.slice(field + 1, end).flatMap(v => v.kind === 'text' ? [v] : []);
           const lesson = mode === 'pick' ? CARD_TOOLS : 'run.card.pick_banish';
           const lines = labels.filter(t => plain(t.text) === plain(words(lesson)));
+          const heading = labels.find(t => t.text === words('run.card.title'));
+          const pill = ink.slice(field + 1, end).find(v => v.kind === 'rect' && v.piece?.part === 'pill.dark');
+          expect.soft(!!heading && !!pill, phase + ': title and level').toBe(true);
+          if (heading && pill && lines.length === 1) {
+            const capTop = (t: typeof heading) => {
+              const cap = capsOf(t.sizePx, t.weight)!;
+              return inkRow(t.rect, cap, 0, 1) - cap;
+            };
+            const outer = height - Math.max(...tools.map(t => t.drawn.y + t.drawn.height));
+            const upper = capTop(lines[0]!) - pill.rect.y - pill.rect.height;
+            const lower = Math.min(...tools.map(t => t.drawn.y)) - bottom;
+            expect.soft(Math.abs(capTop(heading) - outer), phase + ': outer balance').toBeLessThanOrEqual(handInputs.rule.within_pt);
+            expect.soft(Math.abs(upper - lower), phase + ': inner balance').toBeLessThanOrEqual(handInputs.rule.within_pt);
+            expect.soft(Math.min(upper, lower), phase + ': clear gaps').toBeGreaterThan(0);
+          }
+          expect.soft(labels.every(t => (t.fit ?? 1) === 1 && !t.ends && !t.fade
+            && (!t.clip || inside(t.rect, t.clip))), phase + ': uncut words').toBe(true);
           expect.soft(lines.map(t => [t.sizePx, t.fit ?? 1, !!t.fade, !!t.ends]), phase + ': full instruction')
             .toEqual([[24, 1, false, false]]);
           expect.soft(labels.some(t => plain(t.text) === plain(words(FIRST_CARD))), phase).toBe(false);

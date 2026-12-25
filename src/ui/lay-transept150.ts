@@ -154,7 +154,7 @@ function card(file: LayoutFile, o: Face, host: E, x: number, y: number, cw: numb
     // The complete text width below belongs to the attack, then the gain.
     const insetDeal = stacked || banded;
     const side = stacked ? clear + plan.foot.clear_pt : banded ? p.tag_gap_pt : pad;
-    const k = 3, step = p.step_min_pt, inner = cw - 2 * side;
+    const step = p.step_min_pt, inner = cw - 2 * side;
     const well = plan.well.min_pt, art = well - 2 * clear, top = Math.max(band, rise) + step;
     const bank = pad + well + p.partner_gap_pt, span = cw - pad - bank;
     const evo = key('run.card.partner_evo'), ew = wide(evo, 'badge_gold', size) + 2 * clear;
@@ -304,11 +304,12 @@ export function buildLargeSideways(original: LayoutFile, draw: CisternDraw, reta
 }
 
 // The ordinary presenter has no reference-frame permit. Only a settled,
-// first touch hand at its own live window can replace the stock binding.
+// first or second earned touch deal at its own live window can replace stock.
 export function ordinaryTransept150(source: LayoutFile, ordinary: LayoutFile, state: State, ui: RunUiFacts): LayoutFile {
   const h = state.run.overlay, m = ui.handMoment, mode = ui.handMode, i = ui.handOpen;
-  if (h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 1 || h.level !== 2 || state.xp.level !== h.level
-      || state.xp.handsShown !== 1 || state.xp.handQueue.length || state.run.pause || state.run.end || state.run.frozen
+  if (h?.kind !== 'hand' || (h.handNo !== 1 && h.handNo !== 2) || h.op !== 1
+      || h.level !== h.handNo + 1 || state.xp.level !== h.level || state.xp.handsShown !== h.handNo
+      || state.xp.handQueue.length || state.run.pause || state.run.end || state.run.frozen
       || ui.controllerLost || ui.handFocus || ui.handLessonBefore || ui.lesson?.device !== 'touch'
       || ui.handChain?.from !== 1 || ui.handChain.to !== 1 || state.meta.capRow.name !== 'phone'
       || i == null || !Number.isInteger(i) || !h.cards[i] || h.cards.length !== settingNumber('hand_size')
@@ -344,7 +345,7 @@ function table150(original: LayoutFile, file: LayoutFile, state: State, ui: RunU
   const banded = second && referenceGrid(lay);
   if (second) need(hand.level === 3 && state.xp.level === 3 && state.xp.handsShown === 2
     && state.meta.capRow.name === 'phone' && state.meta.start.firstRun && !state.meta.start.modelWay
-    && ui.handChain?.from === 1 && ui.handChain.to === 1 && draw && !draw.core.review && ui.toolKeys === undefined
+    && ui.handChain?.from === 1 && ui.handChain.to === 1 && !draw?.core.review && ui.toolKeys === undefined
     && clerestoryCards(hand.cards), 'outside second earn');
   const due = firstHandLesson(state, ui);
   need(due && due.moment === (second ? HAND_MOMENTS.second : HAND_MOMENTS.first)
@@ -614,7 +615,8 @@ function table150(original: LayoutFile, file: LayoutFile, state: State, ui: RunU
   }
   // A one-line title takes the centre of its backing in capsOnPlates.
   // Trim both pads equally at the XP boundary, not just the top one.
-  const elements: E[] = [field, ...on.filter(e => !slots.includes(e)), dim, ...slots,
+  const layoutOnly = second && !draw;
+  const elements: E[] = [field, ...(layoutOnly ? [] : on.filter(e => !slots.includes(e))), dim, ...(layoutOnly ? [] : slots),
     { name: 'head plate', fill: p.plate_fill, radius: p.plate_radius_pt,
       box: [(W - tw) / 2, margin - titlePad, tw, ink + 2 * titlePad] }, title, pill,
     ...cards, ...tools, ...sheet];
