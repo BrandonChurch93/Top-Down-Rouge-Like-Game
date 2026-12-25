@@ -774,8 +774,9 @@ async function boundary(mode: 'cold' | 'install' | 'loss' | 'shown') {
   expect(firstHandLesson(state, c.ui())?.keys).toEqual([CARD_TOOLS]);
 
   function snapshot(p: Composed) {
-    const ink = p.items.filter((i): i is Ink => i.kind === 'text' && i.alpha > 0 && i.color.alpha > 0)
-      .map(i => normalize((i.told ?? [i.text]).join(' ')));
+    const visible = p.items.filter((i): i is Ink => i.kind === 'text' && i.alpha > 0 && i.color.alpha > 0);
+    const text = (i: Ink) => normalize((i.told ?? [i.text]).join(' '));
+    const ink = visible.map(text);
     const parts = (part: string) => p.items.filter(i => i.kind === 'rect' && i.alpha > 0 &&
       i.piece?.part === part && !i.clip).length;
     const count = (s: string) => ink.filter(v => v === normalize(s)).length;
@@ -783,7 +784,17 @@ async function boundary(mode: 'cold' | 'install' | 'loss' | 'shown') {
       count(words(CARD_TOOLS)), count(words(FIRST_CARD)), ...h.cards.map(o => count(nameOf(o.item!)))];
     const hits = p.controls.filter(t => t.enabled && !t.unseen).map(t =>
       ({ id: t.id, name: t.name, hit: { ...t.hit }, drawn: { ...t.drawn } }));
-    return { shape, hits };
+    // The fallback stacks rows. The fitted page uses columns. In both, the tag straddles its own top rim.
+    const pills = p.items.filter(i => i.kind === 'rect' && i.alpha > 0 && !i.clip &&
+      i.piece?.part === 'pill.dark.plain').map(i => i.rect);
+    const tags = visible.filter(i => !i.clip && text(i) === normalize(words('run.card.badge_new')));
+    const perCard = h.cards.map((_, j) => {
+      const b = hits.find(t => t.id === 'card:' + j)?.drawn;
+      if (!b) return 0;
+      return tags.filter(i => pills.some(r => r.x >= b.x && right(r) <= right(b) &&
+        r.y < b.y && bottom(r) > b.y && contains(r, i.rect))).length;
+    });
+    return { shape, hits, perCard };
   }
 
   const picks = () => c.replay()!.inputs.filter(i => i.type === 'pick').map(i => i.position);
@@ -802,7 +813,8 @@ async function boundary(mode: 'cold' | 'install' | 'loss' | 'shown') {
   expect(rest.page).not.toBe(gate.page);
   const read = snapshot(rest.page);
   expect(read.hits.map(t => t.id).sort()).toEqual([...ids].sort());
-  expect(read.shape).toEqual(fitted ? [3, 12, 1, 1, 0, 1, 1, 1] : [6, 0, 0, 1, 0, 1, 1, 1]);
+  expect(read.shape).toEqual(fitted ? [3, 12, 1, 1, 0, 1, 1, 1] : [3, 0, 0, 1, 0, 1, 1, 1]);
+  expect(read.perCard).toEqual([1, 1, 1]);
   c.step();
   expect(snapshot(app.paint().page)).toEqual(read);
   expect(picks()).toEqual([0]);
