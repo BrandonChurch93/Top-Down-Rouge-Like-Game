@@ -1233,7 +1233,7 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   else if (carried?.shape === 'ipad')
     firstTabletCaption(elements, carried, state, facts, ordinaryTablet);
   else if (carried?.shape === 'sideways_phone' || carried?.shape === 'upright_phone')
-    firstPhoneCaption(elements, carried, state, facts);
+    phoneCaption(elements, carried, state, facts);
 }
 
 // The host, not the latest input device or focus, owns this path. A change
@@ -1261,14 +1261,19 @@ function firstSidewaysTravel(elements: LayoutElement[], source: BindContext['car
 }
 
 // The deal is common; which operations and frames may show it is not.
-function firstCaptionHand(state: State, ui: RunUiFacts) {
+function singleCaptionHand(state: State, ui: RunUiFacts) {
   const h = state.run.overlay, mode = ui.handMode, chain = ui.handChain;
-  if (h?.kind !== 'hand' || h.handNo !== 1
+  if (h?.kind !== 'hand' || !(h.handNo >= 1)
       || state.xp.handsShown !== h.handNo || state.xp.level !== h.level || state.xp.handQueue.length
       || state.run.end || state.run.pause || state.run.frozen || ui.controllerLost
       || (mode !== 'pick' && mode !== 'hold' && mode !== 'banish')
       || (chain && (chain.from !== 1 || chain.to !== 1))) return;
   return h;
+}
+
+function firstCaptionHand(state: State, ui: RunUiFacts) {
+  const h = singleCaptionHand(state, ui);
+  return h?.handNo === 1 ? h : undefined;
 }
 
 // Each pick step carries its own rows. Under the prompt bindBanish
@@ -1282,13 +1287,17 @@ function carriesCaptionForm(source: NonNullable<BindContext['carried']>, mode: R
 
 // 037:4. The ordinary phone rows (not the fitted three-column deal)
 // still need the rank pattern until the long-press sheet has read it.
-function firstPhoneCaption(elements: LayoutElement[], source: NonNullable<BindContext['carried']>,
+function phoneCaption(elements: LayoutElement[], source: NonNullable<BindContext['carried']>,
   state: State, ui: RunUiFacts): void {
-  const h = firstCaptionHand(state, ui), frame = ui.handMoment, mode = ui.handMode;
+  const h = singleCaptionHand(state, ui), frame = ui.handMoment, mode = ui.handMode;
   if (!h || h.op !== 1 || h.cards.length !== 3 || ui.lesson?.device !== 'touch'
       || (mode !== 'pick' && frame && frame.name !== 'rest')
       || (ui.handLessonBefore && frame?.name !== 'choice')) return;
   const ask = h.banishAsk;
+  // On later earned deals only the resting pick owns all three faces.
+  // Keep the ordinary rank line during transitions and tool or detail views.
+  if (h.handNo > 1 && (mode !== 'pick' || ask !== null || ui.handDetail || ui.handFocus
+      || frame?.name !== 'rest' || frame.by !== null || state.run.gateTick < h.inputFrom)) return;
   if (ask !== null && (mode !== 'banish' || !Number.isInteger(ask) || !h.cards[ask]?.isNew || !h.cards[ask]?.item)) return;
   let laid: readonly HandCard[] = h.cards;
   if (frame?.name === 'choice') {
