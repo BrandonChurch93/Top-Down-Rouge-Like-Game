@@ -10,7 +10,7 @@ import { bayPlan } from '../../lay-tablet-bay';
 import { heldTeaching, loadedLayout, type LayoutElement, type LayoutFile } from '../../layouts';
 import { linesTold } from '../../line-break';
 import { breaks, LINE_HEIGHT, lineMeasure } from '../../own-words';
-import type { RunUiFacts } from '../../run-moments';
+import { LiveLesson, type RunUiFacts } from '../../run-moments';
 import { kitInset } from '../../sheet-inset';
 import { sizeAt } from '../../text-size';
 import { blockRect, designBox, textScales, type Rect, type WindowLayout } from '../../window-rule';
@@ -124,6 +124,29 @@ function samePlate(value: unknown, expected: LayoutElement): value is LayoutElem
   return !!value && typeof value === 'object' && !Array.isArray(value) && JSON.stringify(value) === JSON.stringify(expected);
 }
 
+// Outside the reference Bay, PillarBay still needs the selector's hidden
+// rank as a type sample. Only its finished copy can drop the repeated word.
+function repeatedNew(rest: LayoutFile, pane: Placed, state: State, facts: RunUiFacts, lay: WindowLayout) {
+  const detail = facts.handDetail, hand = state.run.overlay;
+  if (!detail || !('card' in detail) || hand?.kind !== 'hand' || hand.op !== FIRST ||
+      facts.lesson?.device !== 'touch') return false;
+  const room = LiveLesson.geometry(facts.lesson, state);
+  if (!room?.bayPresenter || !room.window.touch || room.layout !== lay) return false;
+  const row = handCards(rest.elements)[detail.card];
+  const sample = row?.children?.filter(e => e.text_key === 'run.card.rank_new');
+  const rank = pane.children?.filter(e => e.text_key === 'run.card.rank_new');
+  if (sample?.length !== 1 || !sample[0]!.hidden || !sample[0]!.name.endsWith(' rank words') ||
+      rank?.length !== 1 || rank[0]!.name !== 'bay rank change' || !placed(rank[0]!)) return false;
+  const tags = (face: LayoutElement) => face.children?.filter(e => e.text_key === 'run.card.badge_new' && placed(e));
+  const original = tags(row), copied = tags(pane), tag = copied?.[0];
+  if (original?.length !== 1 || copied?.length !== 1 || !tag?.part || !placed(tag) ||
+      JSON.stringify(tag) !== JSON.stringify(original[0]) || words('run.card.badge_new') !== words('run.card.rank_new')) return false;
+  const [x, y, width, height] = tag.box;
+  const box = blockRect(lay, { x: pane.box[0] + x, y: pane.box[1] + y, width, height });
+  return valid(box) && box.x >= lay.safe.x && box.y >= lay.safe.y &&
+    right(box) <= right(lay.safe) && bottom(box) <= bottom(lay.safe);
+}
+
 // Re-prepare after an open-row change, new window or new binding. A refusal
 // is not an instruction to draw without the lesson. The caller owns fallback.
 export function prepareGrotto(
@@ -185,7 +208,9 @@ export function prepareGrotto(
     elements[index] = structuredClone(moved);
     // Keep the reader's complete rank and tag templates through validation.
     // On the displayed copy only, a visible New badge already says New.
-    if (bay?.presenter) for (const face of [...handCards(page.elements), pane]) {
+    const faces = bay?.presenter ? [...handCards(page.elements), pane]
+      : repeatedNew(rest, pane, now, facts, lay) ? [pane] : [];
+    for (const face of faces) {
       const children = face.children;
       if (!children?.some(e => placed(e) && e.part && e.text_key === 'run.card.badge_new')) continue;
       const at = elements.indexOf(face);
