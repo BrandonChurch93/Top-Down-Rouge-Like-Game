@@ -173,6 +173,8 @@ describe("LevelView.ownMarks: the marks of one body in the last picture, as pain
       const still = { ...scene.ownMarks(a.id)[0]! };
 
       // The knight is hit: the picture shakes (the plan's shake, the drawing's own).
+      state.run.gateTick++;
+      state.clock.tick++;
       t.draw([{ type: 'riderHit', tick: state.clock.tick, class: 'Hit', raw: 1, taken: 1, attack: 'a test hit', from: -1 }]);
       expect(scene.shake().amplitudeL, `${name}: the bed shakes`).toBeGreaterThan(0);
       const got = scene.ownMarks(a.id, ...t.boxAbout(a.pos.x, a.pos.y, SMALL))[0]!;
