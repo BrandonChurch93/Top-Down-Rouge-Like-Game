@@ -4845,7 +4845,7 @@ for (const [dpr, pct, driven] of [[1, 150, false], [3, 150, false], [3, 100, tru
       }
       expect(native.every(v => v.alpha === 1 && !v.fade && !v.ends && (!v.clip || inside(v.rect, v.clip))
         && boxes.some(b => laps(b, v.rect)))).toBe(true);
-      if (no !== FIRST || driven || dpr !== 1) return { native, boxes, field: null };
+      if (driven || dpr !== 1) return { native, boxes, field: null };
       const row = elements.filter(e =>
         /^(experience bar|health( bar)?|level( plate| seal( star)?)?|(gold|kills)( plate| icon)?|Pause)$/.test(e.name));
       expect(row).toHaveLength(14);
