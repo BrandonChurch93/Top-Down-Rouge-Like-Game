@@ -4779,8 +4779,9 @@ for (const [family, width, height, pct] of [
 // 037:6 / 056. The ordinary portrait presenter must keep the combat rows
 // on both earned hands. A driven still has no moment. Distinguish it in
 // argument eleven from the false sent while fading or showing trouble.
-for (const [dpr, pct, driven] of [[1, 150, false], [3, 150, false], [3, 100, true]] as const) {
-  it('upright earned gear ' + (driven ? 'driven' : 'ordinary live') + ' ' + dpr + 'x ' + pct + ': H1 and H2 after Lance', async () => {
+for (const [dpr, pct, driven] of [[1, 150, false], [3, 150, false], [3, 100, true], [1, 125, false]] as const) {
+  const scope = pct === 125 ? ': H1 through Lance' : ': H1 and H2 after Lance';
+  it('upright earned gear ' + (driven ? 'driven' : 'ordinary live') + ' ' + dpr + 'x ' + pct + scope, async () => {
     await widths();
     const family = 'upright_phone';
     const win = driven ? windowOf('phoneUpright') : { name: null, width: 393 * dpr, height: 852 * dpr,
@@ -4798,7 +4799,7 @@ for (const [dpr, pct, driven] of [[1, 150, false], [3, 150, false], [3, 100, tru
     const first = toHand(core, FIRST - 1), lay = core.layout();
     expect([lay.family, lay.widthPx, lay.heightPx, lay.pxPerUnit, core.window().deviceScale, core.window().touch,
       core.store.textSizePct()]).toEqual([family, 393 * dpr, 852 * dpr, dpr, dpr, true, pct]);
-    // The named still owns its reference insets. Only the two live
+    // The named still owns its reference insets. Only the live
     // CSS 393 x 852 windows request zero on every side.
     const actualWindow = core.window();
     expect([actualWindow.name, actualWindow.width, actualWindow.height, actualWindow.insets])
@@ -4844,7 +4845,18 @@ for (const [dpr, pct, driven] of [[1, 150, false], [3, 150, false], [3, 100, tru
       }
       expect(native.every(v => v.alpha === 1 && !v.fade && !v.ends && (!v.clip || inside(v.rect, v.clip))
         && boxes.some(b => laps(b, v.rect)))).toBe(true);
-      return { native, boxes };
+      if (no !== FIRST || driven || dpr !== 1) return { native, boxes, field: null };
+      const row = elements.filter(e =>
+        /^(experience bar|health( bar)?|level( plate| seal( star)?)?|(gold|kills)( plate| icon)?|Pause)$/.test(e.name));
+      expect(row).toHaveLength(14);
+      expect(new Set(row.map(e => e.name)).size).toBe(14);
+      const hud = draw({ ...wave, elements: row }), reading = hud.items.filter(painted);
+      const timer = draw({ ...wave, elements: elements.filter(e => e.name === 'clock') });
+      const time = timer.items.flatMap(v => painted(v) && v.kind === 'text' ? [v.text] : []);
+      expect(time).toHaveLength(1);
+      const pause = hud.controls.filter(c => c.id === 'pause');
+      expect(pause).toHaveLength(1);
+      return { native, boxes, field: { reading, time: time[0]!, box: pause[0]!.drawn, tick: state.clock.tick } };
     }
 
     // Keep the entire path observable on a missing strip. A later deal
@@ -4858,6 +4870,42 @@ for (const [dpr, pct, driven] of [[1, 150, false], [3, 150, false], [3, 100, tru
       expect.soft(dim.map(v => v.kind === 'rect' && v.fill?.alpha), phase + ' field/question shades')
         .toEqual(question ? [0.6, 0.45] : [0.6]);
       const start = ink.indexOf(dim[0]!), end = question ? ink.indexOf(dim[1]!) : ink.length;
+      if (ref.field) {
+        const { reading, time, box, tick } = ref.field;
+        expect(core.state()!.clock.tick, phase).toBe(tick);
+        const mark = (v: Ink) => v.kind === 'text' ? v.text : v.piece?.part ?? v.art?.address;
+        const tag = (v: Ink) => {
+          const { x, y, width, height } = v.rect;
+          return JSON.stringify([v.kind, mark(v), x, y, width, height, v.alpha]);
+        };
+        const native = reading.map(tag), keys = new Set(native), marks = ink.map(tag);
+        expect(keys.size).toBe(native.length);
+        const skull = reading.findIndex(v => mark(v) === 'icon.boss_skull');
+        expect(skull).toBeGreaterThan(0);
+        const kills = reading.slice(skull - 1, skull + 2);
+        expect(kills.map(mark)).toEqual(['pill.dark.plain', 'icon.boss_skull', core.state()!.stats.kills.toLocaleString('en-US')]);
+        expect(kills[2]!.kind).toBe('text');
+        expect(kills.slice(1).every(v => inside(v.rect, kills[0]!.rect))).toBe(true);
+        const at = ink.findIndex(v => mark(v) === 'icon.boss_skull');
+        expect.soft(at > 0 && at + 1 < start ? marks.slice(at - 1, at + 2) : [],
+          phase + ' native kills plate, skull and count under shade').toEqual(kills.map(tag));
+        for (const part of ['icon.boss_skull', 'bar.xp.track', 'seal.star.pale'])
+          expect.soft(ink.filter(v => mark(v) === part), phase + ' one ' + part).toHaveLength(1);
+        // The HUD, hand and open Banish question each own one seal. A
+        // second combat seal must fail even when a crest is missing.
+        const seals = ink.flatMap((v, i) => mark(v) !== 'seal' ? []
+          : [i < start ? 'hud' : i < end ? 'hand' : 'question']);
+        expect.soft(seals, phase + ' one seal per layer')
+          .toEqual(question ? ['hud', 'hand', 'question'] : ['hud', 'hand']);
+        const seen = ink.filter(v => keys.has(tag(v)));
+        expect.soft(seen.map(tag), phase + ' native readouts once in combat order').toEqual(native);
+        expect.soft(seen.every(v => ink.indexOf(v) < start && !v.fade && !v.ends && (!v.clip || inside(v.rect, v.clip))),
+          phase + ' intact under shade').toBe(true);
+        expect.soft(ink.some(v => v.kind === 'text' && v.text === time), phase + ' no clock').toBe(false);
+        expect.soft(page.controls.filter(c => c.id === 'pause').map(c => [c.enabled, c.unseen, c.drawn]),
+          phase + ' inert Pause').toEqual([[false, false, box]]);
+        expect.soft(page.controls.filter(c => c.enabled && !c.unseen && laps(c.hit, box)), phase + ' Pause clear').toEqual([]);
+      }
       const used = ink.filter(v => !dim.includes(v) && ref.boxes.some(b => laps(b, v.rect)));
       const wrong = ref.boxes.flatMap((b, i) => {
         const r = actual[i];
@@ -4880,7 +4928,7 @@ for (const [dpr, pct, driven] of [[1, 150, false], [3, 150, false], [3, 100, tru
         }
       }
     }
-    function tap(page: Page, id: string, result: 'screen' | 'input') {
+    function tap(page: Page, id: string, result: 'screen' | 'input', queued?: () => void) {
       const targets = page.controls.filter(t => t.enabled && !t.unseen && t.id === id);
       expect(targets, id).toHaveLength(1);
       const target = targets[0]!, r = target.hit, x = r.x + r.width / 2, y = r.y + r.height / 2;
@@ -4891,6 +4939,7 @@ for (const [dpr, pct, driven] of [[1, 150, false], [3, 150, false], [3, 100, tru
         expect(core.handLift(), id).toBe('tap');
       }
       expect(core.act(id), id).toBe(result);
+      queued?.();
       expect(core.step(), id).toBe(true);
     }
     const charges = structuredClone(core.state()!.charges);
@@ -4930,13 +4979,22 @@ for (const [dpr, pct, driven] of [[1, 150, false], [3, 150, false], [3, 100, tru
         const page = draw(overRide(underBanner(id, core.saveStands(), ordinary, held)!));
         if (ask) expect(page.controls.filter(c => c.enabled && !c.unseen).map(c => c.id).sort(), phase)
           .toEqual(['run.card.banish_confirm', 'run.card.cancel']);
+        if (ref.field) {
+          const active = page.controls.filter(c => c.enabled && !c.unseen);
+          expect.soft(active.filter(c => c.id.startsWith('card:')).map(c => c.id).sort(), phase)
+            .toEqual(ask ? [] : ['card:0', 'card:1', 'card:2']);
+          if (!ask) for (const key of mode === 'pick' ? ['reroll', 'hold', 'banish', 'skip'] : [mode])
+            expect.soft(active.filter(c => c.id === 'run.card.tool_' + key), phase + ' ' + key).toHaveLength(1);
+          if (ask) expect(core.replay()!.inputs.slice(start).map(i => 'position' in i ? [i.type, i.position] : [i.type]), phase)
+            .toEqual([['banish', 1]]);
+        }
         audit(page, ref, phase, ask);
         return page;
       }
       const initial = pct === 100 ? null : 0, last = pct === 100 ? null : 1;
       let page = read('initial', 'pick', initial);
       if (no !== FIRST) return;
-      expect(offers[1]!.isNew).toBe(true);
+      expect(offers[1]).toMatchObject({ isNew: true, item: 'blight_curse' });
       const hold = 'run.card.tool_hold', banish = 'run.card.tool_banish';
       tap(page, hold, 'screen');
       tap(read('Hold', 'hold', initial), hold, 'screen');
@@ -4948,8 +5006,10 @@ for (const [dpr, pct, driven] of [[1, 150, false], [3, 150, false], [3, 100, tru
         tap(page, 'card:1', 'screen');
         page = read('second open', 'banish', last);
       }
+      if (ref.field) expect(core.replay()!.inputs).toHaveLength(start);
       tap(page, 'card:1', 'input');
-      tap(read('question', 'banish', last, true), 'run.card.cancel', 'input');
+      tap(read('question', 'banish', last, true), 'run.card.cancel', 'input',
+        ref.field ? () => { read('Cancel queued', 'pick', last, true); } : undefined);
       toHand(core, no - 1);
       page = read('Cancel', 'pick', last);
       expect(core.replay()!.inputs.slice(start).map(i => 'position' in i ? [i.type, i.position] : [i.type]))
@@ -4966,7 +5026,7 @@ for (const [dpr, pct, driven] of [[1, 150, false], [3, 150, false], [3, 100, tru
     const second = toHand(core, FIRST);
     expect(second.handNo).toBe(FIRST + 1);
     expect(core.replay()!.inputs.filter(i => i.type === 'pick').map(i => i.position)).toEqual([0]);
-    deal(second);
+    if (pct !== 125) deal(second);
     expect(faults).toEqual([]);
   }, RIDES_LOOP_MS);
 }
