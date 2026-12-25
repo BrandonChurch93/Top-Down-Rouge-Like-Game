@@ -1084,8 +1084,8 @@ function sidewaysFirst(due: LessonNow, hand: LayoutFile, lesson: LayoutFile, bas
 
 // Portrait 125 has no second plate. Its first lesson carries BOTH native
 // plates and a one-open hand. Keep that stack's gaps, but keep the live
-// hand's larger pictures, full stat step and row controls. As for H15,
-// even a rest moment belongs to the presenter (nave125's single plate).
+// hand's larger pictures, full stat step and row controls. The native
+// phone's animated deal still belongs to nave125, not this fit.
 function portraitPair(due: LessonNow, hand: LayoutFile, lesson: LayoutFile, state: State, ui: RunUiFacts) {
   const family = 'upright_phone', scale = textScales()[1], deal = state.run.overlay;
   const chain = ui.handChain;
@@ -1099,12 +1099,27 @@ function portraitPair(due: LessonNow, hand: LayoutFile, lesson: LayoutFile, stat
       || state.run.pause !== null || state.run.end !== null || state.run.frozen || ui.controllerLost
       || ui.handMode !== 'pick' || ui.handOpen !== 0 || ui.handFocus != null || ui.handDetail != null
       || ui.handLessonBefore || ui.lesson?.device !== 'touch' || (chain && (chain.from !== FIRST || chain.to !== FIRST))
-      || ui.handMoment != null
       || deal.cards.length !== 3 || deal.cards.some((c, i) => c.held || !c.isNew || !c.item || c.rank !== FIRST
         || c.item === state.meta.start.loan || c.kind !== (i === 2 ? 'relic' : 'weapon'))) return null;
   const live = LiveLesson.geometry(ui.lesson, state, ui), ref = referenceSize(family);
-  if (!live?.window.touch || live.layout.family !== family || live.textPct !== pctOf(scale)
-      || live.layout.scale !== 1 || live.layout.pxPerUnit !== ref.pxPerPt || live.window.deviceScale !== ref.pxPerPt
+  if (!live?.window.touch || live.layout.family !== family || live.textPct !== pctOf(scale)) return null;
+  const moment = ui.handMoment;
+  if (moment) {
+    // The turned tablet uses the upright file but not the phone's fitted
+    // presenter. Wait for the same settled, one-open deal as uprightGear.
+    const { window, layout } = live, tablet = referenceSize('ipad'), parts = moment.parts;
+    if (state.meta.capRow.name !== 'ipad' || !state.meta.start.firstRun || state.meta.start.modelWay
+        || !chain || deal.level !== FIRST + 1 || bossStands(state) || ui.toolKeys !== undefined
+        || moment.name !== 'rest' || moment.before || moment.chosen !== null || moment.stage.centre !== 0
+        || parts.swap !== null || parts.flight != null || parts.slotLit || parts.tools !== 1
+        || parts.cards.length !== deal.cards.length || parts.cards.some(c => c.light !== 1 || c.rise !== 1 || c.fall || c.pulse !== null)
+        || window.name !== null || window.deviceScale !== 1 || window.width !== tablet.height || window.height !== tablet.width
+        || layout.scale <= 1 || layout.pxPerUnit !== layout.scale || layout.widthPx !== window.width || layout.heightPx !== window.height
+        || Object.values(window.insets).some(n => n !== 0) || Object.values(layout.insetsPx).some(n => n !== 0)) return null;
+    const rule = layoutWindow(window);
+    if (rule.family !== family || rule.scale !== layout.scale
+        || (['x', 'y', 'width', 'height'] as const).some(k => layout.block[k] !== rule.block[k] || layout.safe[k] !== rule.safe[k])) return null;
+  } else if (live.layout.scale !== 1 || live.layout.pxPerUnit !== ref.pxPerPt || live.window.deviceScale !== ref.pxPerPt
       || live.window.width !== ref.width * ref.pxPerPt || live.window.height !== ref.height * ref.pxPerPt) return null;
   const stock = fileOf(HAND_SCREEN, HAND_STANDARD.moment, family, live.textPct);
   const base = fileOf(LESSONS, due.moment, family, firstPct());
@@ -1201,7 +1216,26 @@ function portraitPair(due: LessonNow, hand: LayoutFile, lesson: LayoutFile, stat
   const elements = hand.elements.map(el => rows[cards.indexOf(el)] ?? el);
   const plates = structuredClone(handLessonPlates(due, { elements }, lesson));
   if (plates.length !== 2) return null;
-  return portraitCaptions(due, lesson, rows, plates);
+  const fitted = portraitCaptions(due, lesson, rows, plates);
+  if (!fitted || !moment) return fitted;
+  // The pinned gear leaves less room between the heading and the tools
+  // than the teaching file. Keep the full measured lines and the file's
+  // badge clearance. Take only spare plate padding, never card height.
+  const gap = model.begin - footOf(upper.plate.box);
+  if (!(gap > 0 && gap <= room)) return null;
+  for (const [i, { plate, lines }] of plates.entries()) {
+    // The two-line caption shifts down to centre its capitals. Give it
+    // the first-size clearance split across both ends of its line box.
+    const box = plate.box!, height = lines[0]!.box![H]! + (i ? room : 2 * gap);
+    if (height > box[H]!) return null;
+    box[H] = height;
+    box[Y] = i ? footOf(rows[2]!.box!) + gap : model.begin + drop - gap - height;
+    for (const child of plate.children!) {
+      if (!child.box || child.box[H]! > height) return null;
+      child.box[Y] = (height - child.box[H]!) / 2;
+    }
+  }
+  return fitted;
 }
 
 // A closed row has no body to yield space at the foot. Beside the rank,
