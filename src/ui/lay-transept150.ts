@@ -122,7 +122,7 @@ function pocket(file: LayoutFile, groups: E[][], box: number[], single?: number,
     box: [x, y + (h - height) / 2, w, height], children };
 }
 
-function card(file: LayoutFile, o: Face, host: E, x: number, y: number, cw: number, h: number, open: boolean,
+function card(file: LayoutFile, o: Face, host: E, x: number, y: number, cw: number, h: number, open: boolean, k: number,
     second = false, stacked = false, banded = false, inspecting = false): E {
   const id = o.card.item, pad = p.card_pad_pt;
   need(id && o.card.isNew && !o.card.held && o.card.rank === 1 && !o.told.ready && o.partner
@@ -243,11 +243,11 @@ function card(file: LayoutFile, o: Face, host: E, x: number, y: number, cw: numb
   const lines = f.line_lines + 1, bodySize = f.line_pt * scale;
   const body = text(fact(o.effect), open ? 'small' : 'ink_text', bodySize,
     [tx, bodyY, width, half(lines * bodySize * p.line_height)], lines, p.line_height);
-  const px = bodySize * 3, caps = capsOf(px, styles.styles.ink_text.weight);
+  const px = bodySize * k, caps = capsOf(px, styles.styles.ink_text.weight);
   const tail = deepTail(px, styles.styles.ink_text.weight);
   need(caps && tail, 'body metrics');
   const low = bodyY + body.box![3] / 2 + ((lines - 1) * px * p.line_height
-    + Math.round(caps) + 1 + 3 + 2 * Math.ceil(tail)) / 6;
+    + Math.round(caps) + 1 + k + 2 * Math.ceil(tail)) / (2 * k);
   // capsOnPlates also translates the multiline box to centre its ink.
   // Reserve a full leading beyond the deeper of the box and tail.
   const leading = half(bodySize * (p.line_height - 1));
@@ -475,7 +475,7 @@ function table150(original: LayoutFile, file: LayoutFile, state: State, ui: RunU
     const width = widths[i], left = insetDeal ? next : x + (dx - extra / 2) * i;
     next = left + width + guard;
     if (second || stacked) need(width >= floors.finger_pt, 'choice width');
-    return card(file, o, hosts[i], left, top, width, height, i === ui.handOpen, second, stacked, banded,
+    return card(file, o, hosts[i], left, top, width, height, i === ui.handOpen, k, second, stacked, banded,
       !!detail && 'card' in detail && detail.card === i);
   });
   if (insetDeal) need(next === far, 'unspent choice lane');
@@ -614,7 +614,7 @@ function table150(original: LayoutFile, file: LayoutFile, state: State, ui: RunU
   }
   // A one-line title takes the centre of its backing in capsOnPlates.
   // Trim both pads equally at the XP boundary, not just the top one.
-  const elements: E[] = [field, ...(draw ? on.filter(e => !slots.includes(e)) : []), dim, ...(draw ? slots : []),
+  const elements: E[] = [field, ...on.filter(e => !slots.includes(e)), dim, ...slots,
     { name: 'head plate', fill: p.plate_fill, radius: p.plate_radius_pt,
       box: [(W - tw) / 2, margin - titlePad, tw, ink + 2 * titlePad] }, title, pill,
     ...cards, ...tools, ...sheet];
@@ -631,7 +631,17 @@ function table150(original: LayoutFile, file: LayoutFile, state: State, ui: RunU
   if (hand.banishAsk !== null) {
     const at = original.elements.map(e => e.dim).lastIndexOf('panel');
     need(at >= 0 && original.elements.length - at === 6, 'missing bound question');
-    elements.push(...structuredClone(original.elements.slice(at)));
+    // The stock panel is centred in the lane left of the former rail.
+    // Move its contents and both grips together, never the screen shade.
+    const [shade, frame, ...contents] = structuredClone(original.elements.slice(at));
+    need(frame.part === 'panel.frame' && frame.box, 'missing question frame');
+    const left = (W - frame.box[2]) / 2, shift = left - frame.box[0];
+    need(left >= gearEnd + guard && left + frame.box[2] <= far, 'question crosses gear');
+    for (const item of [frame, ...contents]) {
+      need(item.box && !item.pin, 'unplaced question part');
+      item.box[0] += shift;
+    }
+    elements.push(shade, frame, ...contents);
   }
   return { ...original, elements };
 }
