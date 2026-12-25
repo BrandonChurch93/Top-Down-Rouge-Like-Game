@@ -14,11 +14,13 @@ import { roomUnderBanner } from '../../src/ui/binders/g2/banner-room';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, screens } from '../../src/ui/binders/teach_captions';
 import { bound } from '../../src/ui/bound';
 import { compose, type Composed, type ComposeOptions } from '../../src/ui/compose';
+import face from '../../src/ui/face-ink.json';
 import { formMoment } from '../../src/ui/flow';
 import { itemAddress } from '../../src/ui/item-art';
 import { COMMITTED, wellOf } from '../../src/ui/kit-register';
 import { loadLayout, loadedLayout } from '../../src/ui/layouts';
 import { widths } from '../../src/ui/own-words';
+import { baseUnder, capsOf } from '../../src/ui/strip-words';
 import type { Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { handLimit, SEED } from '../app/helpers';
@@ -149,8 +151,23 @@ it('keeps both submitted instructions through the tablet turn and retires them o
     if (line.kind !== 'text') throw new Error('Missing caption');
     expect([line.align, line.valign]).toEqual(['center', 'middle']);
     expect(Math.abs(line.rect.x + right(line.rect) - p.x - right(p))).toBeLessThanOrEqual(2);
-    expect(Math.abs(line.rect.y + foot(line.rect) - p.y - foot(p))).toBeLessThanOrEqual(2);
-    if (clean(line.text) === clean(words(CARD_TOOLS))) expect(line.lines).toBe(2);
+    if (clean(line.text) === clean(words(CARD_TOOLS))) {
+      expect(line.lines).toBe(2);
+      expect(line.told).toHaveLength(2);
+      expect(clean(line.told!.join(' '))).toBe(clean(words(CARD_TOOLS)));
+      const unit = core.layout().pxPerUnit, size = line.sizePx / unit;
+      expect([size, line.weight, line.fit ?? 1]).toEqual([20, 700, 1]);
+      // As in words-by-capitals: the composer moves the two-line box so
+      // the first capitals' top and last baseline straddle the plate centre.
+      const step = line.sizePx * line.lineHeight;
+      const base = line.rect.y + (line.rect.height - 2 * step) / 2 + baseUnder(step, {
+        rise: Math.round(face.rise * size), fall: Math.round(face.fall * size), unit,
+      });
+      const caps = capsOf(line.sizePx, line.weight);
+      expect(caps).not.toBeNull();
+      const top = base - (Math.round(caps!) + 1);
+      expect(Math.abs(top + (base + step) - p.y - foot(p))).toBeLessThanOrEqual(2);
+    } else expect(Math.abs(line.rect.y + foot(line.rect) - p.y - foot(p))).toBeLessThanOrEqual(2);
   }
   const card = targets.find(t => t.id === 'card:0' && t.enabled)!;
   expect(core.handRest(card)).toBe(true);
