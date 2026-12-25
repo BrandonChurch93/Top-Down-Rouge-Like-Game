@@ -4580,3 +4580,121 @@ for (const pct of [100, 125, 150] as const) {
     read('Cancel', 'pick', last, 2);
   }, RIDES_LOOP_MS);
 }
+
+// 037:4. A fresh card's badge and inline rank both say New. Count the
+// painted words on the three physical offers, not bindings or pane copies.
+for (const [family, width, height, pct] of [
+  ['upright_phone', 393, 852, 150], ['sideways_phone', 852, 393, 125],
+] as const) it(family + ' ' + pct + ': one New per card on the next earned deal after Banish Cancel', async () => {
+  await widths();
+  for (const m of ['hand_standard', 'hand_pick_hold', 'hand_pick_banish'])
+    await loadLayout('level_up', formMoment('level_up', m, family, pct), family, pct);
+  await loadLayout('banish_confirm', formMoment('banish_confirm', 'banish_new', family, pct), family, pct);
+  await loadLayout('hud', 'hud_wave', family, pct);
+  for (const m of Object.values(HAND_MOMENTS)) await loadLayout(LESSONS, m, family, pct);
+  const core = createCore({ seed: showcase.seed, handMoment: true, window: { name: null, width, height, deviceScale: 1,
+    touch: true, insets: { top: 0, right: 0, bottom: 0, left: 0 } } });
+  core.setTextSize(pct);
+  core.setReduceMotion('off');
+  core.setRideDevice('touch');
+  core.act(RIDE);
+  const lay = core.layout();
+  expect([lay.family, lay.widthPx, lay.heightPx, lay.pxPerUnit, core.window().touch, core.window().deviceScale,
+    core.store.textSizePct(), core.store.reduceMotionWord()]).toEqual([family, width, height, 1, true, 1, pct, 'off']);
+  const held = (id: string, m: string) => loadedLayout(id, m, family, pct);
+  function draw() {
+    const screen = core.screen(), id = screen.id, sibling = (m: string) => held(id, m);
+    const file = sibling(formMoment(id, screen.moment!, family, pct))!;
+    const room = roomUnderBanner(id, file, screen.moment, core.banner(), sibling);
+    // As on a live phone: no computer pad, and the upright binding stays enabled.
+    const actual = bound(id, room.file, core.state(), core.ui(), !core.fixed(), room.sibling, core.view(), core.flashing(),
+      'presenter', false);
+    return compose(overRide(underBanner(id, core.saveStands(), actual, held)!), lay, {
+      overScene: true, words, nameOf, deviceScale: 1, shut: core.shut, cut: p => !!COMMITTED.parts[p],
+      well: (p, b) => wellOf(COMMITTED, p, b), iconWidth: (p, size) => iconWidth(COMMITTED, p, size),
+    });
+  }
+  function tap(id: string, result: 'screen' | 'input') {
+    const page = draw();
+    const rows = page.controls.filter(t => t.id === id && t.name !== 'card pane' && t.enabled && !t.unseen);
+    expect(rows, id).toHaveLength(1);
+    const row = rows[0]!, b = row.hit, x = b.x + b.width / 2, y = b.y + b.height / 2;
+    expect(page.controls.filter(t => t.enabled && !t.unseen && x >= t.hit.x && y >= t.hit.y
+      && x < t.hit.x + t.hit.width && y < t.hit.y + t.hit.height), id).toEqual([row]);
+    if (id !== 'run.card.cancel') {
+      expect(core.handRest(row), id).toBe(true);
+      expect(core.handLift(), id).toBe('tap');
+    }
+    expect(core.act(id), id).toBe(result);
+    expect(core.step(), id).toBe(true);
+  }
+  const clean = (s: string) => s.replace(/\u2060/g, '').replace(/\s+/g, ' ').trim();
+  const inside = (a: Rect, b: Rect) => a.width > 0 && a.height > 0 && a.x >= b.x && a.y >= b.y
+    && a.x + a.width <= b.x + b.width && a.y + a.height <= b.y + b.height;
+  function faces(hand: HandOverlay) {
+    const ui = core.ui(), page = draw();
+    expect([ui.lesson?.device, ui.handMode, ui.handMoment?.name, ui.handOpen, ui.handDetail ?? null])
+      .toEqual(['touch', 'pick', 'rest', 0, null]);
+    const rows = page.controls.filter(c => c.id.startsWith('card:') && c.name !== 'card pane' && c.enabled && !c.unseen);
+    expect(rows.map(r => r.id)).toEqual(['card:0', 'card:1', 'card:2']);
+    const ink = page.items.flatMap(t => t.kind === 'text' && t.alpha > 0 && t.color.alpha > 0 && t.sizePx > 0
+      && t.rect.width > 0 && t.rect.height > 0 && (!t.clip || laps(t.rect, t.clip)) ? [t] : []);
+    const said = (t: typeof ink[number]) => clean((t.told ?? [t.text]).join(' '));
+    const parts = page.items.flatMap(v => v.kind === 'rect' && v.alpha > 0 ? [v] : []);
+    const fresh = words('run.card.badge_new');
+    expect([fresh, words('run.card.rank_new')]).toEqual(['New', 'New']);
+    expect(hand.cards).toHaveLength(3);
+    for (const [i, card] of hand.cards.entries()) {
+      const row = rows[i]!, r = row.drawn, id = card.item!;
+      const why = 'H' + hand.handNo + ' ' + row.id + ' ' + id;
+      expect(card, why).toMatchObject({ isNew: true, held: false, rank: 1 });
+      expect(id, why).not.toBe(core.state()!.meta.start.loan);
+      expect(row.name, why).toBe('card ' + id);
+      const own = ink.filter(t => t.rect.x >= r.x && t.rect.x + t.rect.width <= r.x + r.width && laps(t.rect, r));
+      expect.soft(own.filter(t => inside(t.rect, r) && said(t) === clean(nameOf(id))), why + ' name').toHaveLength(1);
+      const dots = parts.filter(v => v.piece?.part === 'pips' && inside(v.rect, r)).sort((a, b) => a.rect.x - b.rect.x);
+      expect.soft(dots, why + ' pips').toHaveLength(5);
+      for (const [j, dot] of dots.entries()) {
+        expect.soft(dot.piece!.state, why).toContain(j < card.rank ? 'filled' : 'empty');
+        expect.soft(!!(dot.clip || dot.fade || dot.ends), why).toBe(false);
+      }
+      const plates = parts.filter(v => ['pill.dark.plain', 'ribbon.card'].includes(v.piece?.part ?? '')
+        && v.rect.y < r.y && laps(v.rect, r) && inside(v.rect, lay.safe) && !v.clip && !v.fade && !v.ends);
+      const copies = own.filter(t => said(t) === fresh);
+      const rim = copies.filter(t => t.rect.y < r.y && !t.clip && !t.fade && !t.ends && (t.fit ?? 1) === 1
+        && plates.some(v => inside(t.rect, v.rect)));
+      expect.soft(rim.map(said), why + ' intact badge').toEqual([fresh]);
+      expect.soft(copies.map(t => t.rect.y < r.y ? 'rim' : 'inline'), why + ' visible New').toEqual(['rim']);
+    }
+  }
+  const first = toHand(core, FIRST - 1), offers = structuredClone(first.cards);
+  expect(offers.map(c => c.item)).toEqual(['knight_lance', 'blight_curse', 'relic_trolls_heart']);
+  const charges = structuredClone(core.state()!.charges), before = structuredClone(core.state()!.build);
+  const start = core.replay()!.inputs.length;
+  faces(first);
+  tap('run.card.tool_hold', 'screen');
+  tap('run.card.tool_hold', 'screen');
+  tap('run.card.tool_banish', 'screen');
+  tap('card:1', 'screen');
+  expect(core.ui().handOpen).toBe(1);
+  tap('card:1', 'input');
+  expect(core.screen()).toMatchObject({ id: 'banish_confirm', moment: 'banish_new' });
+  expect(handOf(core)!.banishAsk).toBe(1);
+  tap('run.card.cancel', 'input');
+  const same = toHand(core, FIRST - 1);
+  expect([same.handNo, same.op, same.banishAsk, same.cards, core.state()!.build, core.state()!.charges])
+    .toEqual([FIRST, 1, null, offers, before, charges]);
+  expect([core.ui().handMode, core.ui().handOpen]).toEqual(['pick', 1]);
+  tap(PICK, 'screen');
+  expect(core.ui().handOpen).toBe(0);
+  presentHand(core);
+  tap(PICK, 'input');
+  const second = toHand(core, FIRST), state = core.state()!;
+  expect([second.handNo, second.op, state.xp.level, state.xp.handsShown]).toEqual([2, 1, 3, 2]);
+  expect(core.replay()!.inputs.slice(start).map(i => 'position' in i ? [i.type, i.position] : [i.type]))
+    .toEqual([['banish', 1], ['cancel'], ['pick', 0]]);
+  expect([state.build.banished, state.charges]).toEqual([before.banished, charges]);
+  expect(state.build.weapons.map(w => [w.item, w.rank])).toEqual([['greatsword', 1], ['knight_lance', 1]]);
+  expect(second.cards.map(c => c.item)).toEqual(['censer', 'iron_bulwark', 'longbow']);
+  faces(second);
+}, RIDES_LOOP_MS);
