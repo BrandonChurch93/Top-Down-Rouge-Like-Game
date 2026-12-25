@@ -1,4 +1,4 @@
-// O2673 (2). A held, settled, second PC deal only. The original binder
+// O2673 (2). Fit the second PC deal; the armed opening keeps stock geometry. The original binder
 // already made the HUD, current item art, tags, bindings, and round tools.
 // Reserve all readings before moving anything; never bind the hand again.
 import { settingNumber } from '../../../data/index';
@@ -8,7 +8,7 @@ import { toolTold, type ToolTold } from '../../../sim/cards/told';
 import type { State } from '../../../sim/contract/types';
 import type { Line } from '../../card-lines';
 import { HAND_STANDARD, runScreen } from '../../flow';
-import { HAND_DEPTHS } from '../../hand-moment';
+import { HAND_DEPTHS, RANK_WORDS } from '../../hand-moment';
 import { itemOf } from '../../item-art';
 import { COMMITTED, clearOf, frameIn, lay } from '../../kit-register';
 import inputs from '../../lay-hand.inputs.json';
@@ -310,10 +310,49 @@ function matches(expected: unknown, actual: unknown): boolean {
   });
 }
 
+// Arming a tool leaves the fitted opening. The stock binder has already
+// read the rank for any separate detail, but only retires duplicate New
+// at reference size. On a smaller full PC block the same design bounds
+// apply. Change only the line under the name, never the reading or pips.
+function armedOpening(source: LayoutFile, file: LayoutFile, state: State, ui: RunUiFacts): LayoutFile | null {
+  const hand = state.run.overlay, mode = ui.handMode;
+  if ((mode !== 'hold' && mode !== 'banish') || source.shape !== 'computer' || source.text_scale !== 1.5
+      || source.screen_id !== HAND_STANDARD.id || source.elements === file.elements
+      || ui.lesson?.device !== 'keys' || ui.controllerLost
+      || ui.handMoment?.name !== 'rest' || ui.handOpen != null || state.run.pause || state.run.end || state.run.frozen
+      || hand?.kind !== 'hand' || hand.op !== 1 || hand.cards.length !== 3 || hand.banishAsk !== null
+      || state.run.gateTick < hand.inputFrom || state.xp.handQueue.length) return null;
+  const live = LiveLesson.geometry(ui.lesson, state, ui);
+  if (!live || live.textPct !== 150 || live.window.touch || live.window.deviceScale !== 1
+      || !fullComputerBlock(live.layout) || live.layout.scale >= 1
+      || source !== loadedLayout(source.screen_id, 'hand_pick_' + mode, source.shape, live.textPct)) return null;
+  const rows = handCards(file.elements);
+  if (rows.length !== hand.cards.length) return null;
+  const elements = file.elements.slice();
+  for (const [i, row] of rows.entries()) {
+    const card = hand.cards[i], at = elements.indexOf(row);
+    if (!card?.item || !card.isNew || card.held || card.item === state.meta.start.loan
+        || row.name !== 'card ' + card.item || at < 0 || !visible(row) || !row.box || !row.children || row.clip || row.pin) continue;
+    const tags = row.children.filter(e => visible(e) && e.text_key === 'run.card.badge_new');
+    const lines = row.children.filter(e => visible(e) && e.text_key === 'run.card.rank_new' && RANK_WORDS.test(e.name));
+    const tag = tags[0], line = lines[0];
+    if (tags.length !== 1 || !tag?.box || tag.icon || tag.clip || tag.pin || tag.text !== undefined
+        || (tag.part !== 'pill.dark.plain' && tag.part !== 'ribbon.card')
+        || lines.length !== 1 || !line || line.text !== undefined || line.children || line.control || line.part || line.icon
+        || saidBy(tag) !== saidBy(line)) continue;
+    const [x, y, w, h] = tag.box, span = wordWidth(tag, source);
+    if (!(span && span > 0 && span <= w && y < 0 && y + h > 0 && row.box[0] + x >= 0
+        && row.box[0] + x + w <= width && row.box[1] + y >= 0 && row.box[1] + y + h <= height)) continue;
+    elements[at] = { ...row, children: row.children.map(k => k === line ? { ...k, hidden: true } : k) };
+  }
+  return elements.some((e, i) => e !== file.elements[i]) ? { ...file, elements } : null;
+}
+
 // TOOLS is owed independently of FIRST, whether or not the first hand
 // earned its own word. The due key and actual submission remain decisive.
 export function ordinaryGuild(source: LayoutFile, carried: LayoutFile, state: State, ui: RunUiFacts, secondPad = false): LayoutFile | null {
   const hand = state.run.overlay;
+  if (hand?.kind === 'hand' && hand.handNo === FIRST) return armedOpening(source, carried, state, ui);
   if (source.shape !== 'computer' || source.text_scale !== 1.5 || source.screen_id !== HAND_STANDARD.id
       || hand?.kind !== 'hand' || hand.handNo !== FIRST + 1 || hand.op !== 1 || ui.handMoment?.name !== 'rest'
       || !ui.lesson || !ui.lessonsSeen || ui.lessonsSeen.includes(CARD_TOOLS)) return null;
