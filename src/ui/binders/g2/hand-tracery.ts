@@ -32,6 +32,7 @@ import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '
 import { flightArtBox, settledPicture } from './hand-flight';
 import { generatedHudTarget } from './hand-hud';
 import { captureHandFaces } from './hand-face';
+import { centredTablet, replaceCovered } from './hand-cloister-rows';
 
 type Draw = Parameters<typeof terrace>[1];
 type Input = ReturnType<Draw['command']>;
@@ -210,7 +211,7 @@ function coveredStrip(source: File, roots: E[], upper: E) {
     });
 }
 
-function fit(ordinary: File, draw: Draw) {
+function fit(ordinary: File, draw: Draw, projecting = false) {
   const { core, room, facts, view, flashing, state } = draw;
   const hand = state?.run.overlay, source = room.file, lay = core.layout(), m = facts.handMoment;
   const screen = core.screen(), pct = core.store.textSizePct();
@@ -228,8 +229,9 @@ function fit(ordinary: File, draw: Draw) {
       || m.parts.tools !== 1 || m.parts.cards.some(c => c.light !== 1 || c.rise !== 1 || c.fall !== 0 || c.pulse !== null)
       || due?.moment !== HAND_MOMENTS.first || !same(due.keys, [FIRST_CARD, CARD_TOOLS])
       || screen.id !== HAND_STANDARD.id || screen.moment !== HAND_STANDARD.moment || lay.family !== family
-      || lay.scale !== 1 || lay.pxPerUnit !== core.window().deviceScale || lay.widthPx !== ref.width * lay.pxPerUnit
-      || lay.heightPx !== ref.height * lay.pxPerUnit || !same(blockRect(lay, safe), lay.safe)
+      || (projecting ? !centredTablet({ layout: lay, window: core.window() })
+        : lay.scale !== 1 || lay.pxPerUnit !== core.window().deviceScale || lay.widthPx !== ref.width * lay.pxPerUnit
+          || lay.heightPx !== ref.height * lay.pxPerUnit || !same(blockRect(lay, safe), lay.safe))
       || !textScales().slice(0, 2).includes(source.text_scale) || pctOf(source.text_scale) !== pct
       || source !== loadedLayout(screen.id, screen.moment, family, pct) || ordinary === source
       || ordinary.elements === source.elements || 'lessonLane' in source) return null;
@@ -346,7 +348,11 @@ function fit(ordinary: File, draw: Draw) {
     if (!made) return null;
     if (i === pressed) { activeSheet = made; carriedSheet = raw; }
   }
-  if (!same(ordinary, carriedSheet ? { ...rest, elements: [...rest.elements, carriedSheet] } : rest)) return null;
+  // The live ordinary page can already contain equipment in place of
+  // the hidden strip. Verify that presenter, but fit from the stock form.
+  const carried = projecting ? bound(screen.id, source, state, facts, true, sibling, view, flashing,
+    'presenter', true, () => {}) : carriedSheet ? { ...rest, elements: [...rest.elements, carriedSheet] } : rest;
+  if (missing || !same(ordinary, carried)) return null;
   const firstPlate = platesOf(roots)[0]!.plate;
   const elements = roots.flatMap(e => {
     if (e === firstPlate) return [upper, lower];
@@ -460,7 +466,8 @@ export function traceryChoice(file: File, d: Draw): File {
 // These are provenance records for actual pictures, not a cache of pages
 // to compose from, nor guesses based on matching text or matching targets.
 type Touch = NonNullable<Input['touch']>;
-type Landing = { weapon?: WeaponRest; page: Composed; core: Core; targets: string; valid(): boolean; continuous(): boolean };
+type Landing = { weapon?: WeaponRest; page: Composed; core: Core; targets: string; valid(): boolean; continuous(): boolean;
+  origin?: { layout: ReturnType<Core['layout']>; source: File } };
 const landings = new WeakMap<HandFrame, Landing>();
 const refreshes = new WeakMap<HandFrame, Landing>();
 // begin() replaces the UI even on a same-seed restart. A rebind within
@@ -567,14 +574,38 @@ function pairShown(f: File, page: Composed, d: Draw) {
 // No activation. The caller keeps its independent original if there is no
 // complete fit. A refresh before the kit gate is never proof of a landing.
 export function tracery(ordinary: File, draw: Draw, keyOf: (file: File) => string) {
+  return plan(ordinary, draw, keyOf, false);
+}
+
+// A new window retires contact continuity, not the submitted lesson.
+// Only reflow this ride's original deal at idle. Never register the
+// resulting frame as an input landing or a pre-kit refresh.
+export function reflowPair(ordinary: File, draw: Draw, keyOf: (file: File) => string) {
+  const { core, facts, state, room } = draw;
+  const previous = latest.get(facts), shown = previous && landings.get(previous);
+  if (!state || shown?.core !== core || !shown.origin || shown.origin.source !== room.file
+      || shown.origin.layout.pxPerUnit !== core.window().deviceScale
+      || shown.origin.layout === core.layout() || state.build.banished.length || state.xp.handQueue.length
+      || draw.field || draw.caption || facts.handDetail || facts.handLessonBefore || !core.handSubmittedPair()) return null;
+  return plan(ordinary, draw, keyOf, true);
+}
+
+function idle(input: Input) {
+  return !input.mixed && !input.rest && input.lastDevice === 'pointer' && input.fingerLast && !input.taps.other(Number.NaN);
+}
+
+function plan(ordinary: File, draw: Draw, keyOf: (file: File) => string, projecting: boolean) {
   const { core, room, command, state, facts } = draw;
-  const input = command();
+  const input = command(), layout = core.layout();
   const capturedRest = input.rest, capturedTouch = input.touch;
-  if (!continuity(draw, input)) return null;
-  const selected = fit(ordinary, draw);
+  if (projecting ? !idle(input) : !continuity(draw, input)) return null;
+  const selected = fit(ordinary, draw, projecting);
   if (!selected) return null;
   const field = draw.field && core.store.textSizePct() === handRoomPct() ? draw.field(selected, draw, ordinary) : null;
-  const laid = field ? { ...selected, elements: field.elements } : selected;
+  const rows = projecting && core.store.textSizePct() === handRoomPct();
+  const laid = rows ? replaceCovered(selected, draw, [FIRST_CARD, CARD_TOOLS])
+    : field ? { ...selected, elements: field.elements } : selected;
+  if (rows && laid === selected) return null;
   const source = room.file;
   const key = keyOf(laid);
   const prepare = core.prepareHand(source, laid);
@@ -583,7 +614,9 @@ export function tracery(ordinary: File, draw: Draw, keyOf: (file: File) => strin
   if (field && !field.accepts(expected)) return null;
   const targets = geometry(expected);
   if (!clearTargets(draw, laid, expected) || !pairShown(laid, expected, draw)
-      || (draw.page && draw.frame && refreshes.has(draw.frame) && targets !== geometry(draw.page))) return null;
+      || (projecting && expected.controls.some(c => !c.unseen && (c.id.startsWith('card:') || c.id.startsWith('run.card.tool_'))
+        && Math.min(c.hit.width, c.hit.height) < floors.finger_pt * core.window().deviceScale))
+      || (!projecting && draw.page && draw.frame && refreshes.has(draw.frame) && targets !== geometry(draw.page))) return null;
   const stamp = () => JSON.stringify([source, core.layout(), state?.charges, state?.run.overlay, facts.lesson,
     facts.handMode, facts.handFocus, facts.lessonsSeen, core.flashing(), core.view(), core.saveStands()]);
   const first = stamp(), detail = JSON.stringify(facts.handDetail);
@@ -595,7 +628,7 @@ export function tracery(ordinary: File, draw: Draw, keyOf: (file: File) => strin
   const current = () => {
     const now = command();
     return stable() && detail === JSON.stringify(facts.handDetail) && now.rest === capturedRest
-      && now.touch === capturedTouch && finger(core, now);
+      && now.touch === capturedTouch && (projecting ? idle(now) && core.handSubmittedPair() : finger(core, now));
   };
   let sealed = false;
   return { laid, key, seal(page: Composed): HandFrame | null {
@@ -637,14 +670,15 @@ export function tracery(ordinary: File, draw: Draw, keyOf: (file: File) => strin
         if (fresh) raw.submit(p, { render, visible });
         else { visible(); render(p); visible(); }
         shown = before && drawn && after && current() && intact();
-        if (shown) {
+        if (shown && !projecting) {
           latest.set(facts, frame);
-          landings.set(frame, { core, page, targets, weapon: weaponRest(laid, draw, page),
+          landings.set(frame, { core, page, targets, origin: { layout, source }, weapon: weaponRest(laid, draw, page),
             valid: () => shown && intact(),
             continuous: () => shown && continuous() });
         }
       },
     };
+    if (projecting) return intact() ? frame : null;
     const previous = latest.get(facts);
     sealedPages.add(page);
     const pending = () => !attempted && previous === latest.get(facts);
