@@ -180,6 +180,8 @@ function fileOf(id: string, moment: string, family: Family, textPct: number): La
   const path = layoutPath(id, moment, family, textPct);
   return lessonFiles[fromHere(path)] ?? handFiles[fromHere(path)] ?? heldLayout(path);
 }
+/** Read the same first-size clearance in both the held page and the development binder. */
+export const handRoomFile = (moment: string, family: Family) => fileOf(LESSONS, moment, family, firstPct());
 
 /**
  * The lesson due on the hand that stands, or null: the first card's on the run's first hand, the tools' beside

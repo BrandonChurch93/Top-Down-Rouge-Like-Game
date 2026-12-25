@@ -21,6 +21,7 @@ import { loadedLayout } from './layouts';
 import type { LayoutElement, LayoutFile } from './layouts';
 import type { RunUiFacts } from './run-moments';
 import { secondTransept } from './lay-second-transept';
+import { ordinaryTransept125 } from './lay-transept125';
 import { uprightGear } from './lay-upright-gear';
 
 const found = import.meta.glob<BinderModule>('./binders/*.ts', { eager: true });
@@ -108,6 +109,13 @@ export function bound(screen: string, file: LayoutFile, state: State | null, ui:
       ?? (file.text_scale === 1 && !underTrouble(sibling)
         ? ordinaryFirstGear(file, ordinary, state, ui as RunUiFacts, route === 'presenter') : null)
       ?? ordinary;
+  if (route === 'presenter' && (upright === 'driven' || typeof upright === 'function') && live && state
+      && screen === file.screen_id && file.shape === 'sideways_phone' && file.text_scale === 1.25
+      && (screen === HAND_STANDARD.id || screen === 'banish_confirm') && !underTrouble(sibling)) {
+    const projected = ordinaryTransept125(file, ordinary, state, ui as RunUiFacts, upright === 'driven' ? 'driven' : 'live');
+    if (projected !== ordinary && typeof upright === 'function') upright(ordinary);
+    return projected;
+  }
   if (live && state && file.shape === 'sideways_phone' && file.text_scale === 1 &&
       state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 2 && screen === file.screen_id)
     return secondTransept(file, ordinary, state, ui as RunUiFacts, sibling, view, flashing);
