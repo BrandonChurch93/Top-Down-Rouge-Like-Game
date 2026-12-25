@@ -2611,9 +2611,14 @@ it('Upright 150: the earned first hand returns and credits FIRST with or without
       const sibling = (m: string) => get(screen.id, m);
       const source = sibling(formMoment(screen.id, screen.moment!, shape, pct))!;
       const room = roomUnderBanner(screen.id, source, screen.moment, c.banner(), sibling);
-      const original = bound(screen.id, source, state, facts, !c.fixed(), room.sibling, view, flashing, 'presenter', false);
+      // As in game.ts, the fitter receives stock, not the projected equipment rows.
+      let stock: LayoutFile | undefined;
+      const projected = bound(screen.id, room.file, state, facts, !c.fixed(), room.sibling, view, flashing, 'presenter', false,
+        file => { stock = file; });
+      expect(stock).toBeDefined();
+      const original = stock ?? projected;
       const dress = (f: LayoutFile) => overRide(underBanner(screen.id, c.saveStands(), f, get)!);
-      const ordinary = dress(original);
+      const ordinary = dress(projected);
       const keyOf = (f: LayoutFile) => JSON.stringify([screen, false, layout, pct, {}, c.saveStands(), f === source ? 0 : f.elements]);
       const composePage = (f: LayoutFile) => compose(f, layout, { overScene: true, words, nameOf, scroll: {},
         deviceScale: win.deviceScale, shut: c.shut, cut: p => COMMITTED.parts[p] !== undefined,
@@ -2896,9 +2901,14 @@ function insetGlass(c: Core, ready: () => boolean) {
     const sibling = (m: string) => get(screen.id, m);
     const source = sibling(formMoment(screen.id, screen.moment!, layout.family, size))!;
     const room = roomUnderBanner(screen.id, source, screen.moment, c.banner(), sibling);
-    const original = bound(screen.id, room.file, state, facts, true, room.sibling, view, flashing, 'presenter', false);
+    // As in game.ts, the fitter receives stock, not the projected equipment rows.
+    let stock: LayoutFile | undefined;
+    const projected = bound(screen.id, room.file, state, facts, true, room.sibling, view, flashing, 'presenter', false,
+      file => { stock = file; });
+    expect(stock !== undefined).toBe(layout.family === 'upright_phone');
+    const original = stock ?? projected;
     const dress = (f: LayoutFile) => overRide(underBanner(screen.id, c.saveStands(), f, get)!);
-    const ordinary = dress(original);
+    const ordinary = dress(projected);
     const keyOf = (f: LayoutFile) => JSON.stringify([screen, false, layout, size, {}, c.saveStands(), f === source ? 0 : f.elements]);
     const composePage = (f: LayoutFile) => compose(f, layout, { words, nameOf, overScene: true, scroll: {},
       deviceScale: c.window().deviceScale, shut: c.shut, cut: p => !!COMMITTED.parts[p],
@@ -5985,4 +5995,256 @@ it('PC100 live Face mouse H1: one New tag and lit HUD gear across Reroll and col
   const resumed = inspect(second, 'resumed');
   expect(shapes(resumed.page)).toEqual(shapes(paid.page));
   expect(resumed.page).not.toBe(paid.page);
+}, RIDES_LOOP_MS);
+
+import { reasonPress } from '../../src/app/paused-reason';
+
+// 037:6, 038, 056. Same H1 on the named driven page and a live Face
+// mouse. Observe the composed surface, not a screenshot or GPU readback.
+for (const driven of [true, false]) it('PC100 ' + (driven ? 'driven' : 'live')
+  + ' H1: Banish asks over the same two HUD rows and Cancel returns the deal', async () => {
+  await widths();
+  const size = 100, forms = formsOf(), saves = createSaves({ door: memoryDoor() });
+  await forms.hold(family, size);
+  expect(forms.state(family, size)).toBe('held');
+  expect(await saves.open()).toMatchObject({ status: 'saved', local: 'new' });
+  const win = driven ? windowOf('wide') : { name: null, width: 1920, height: 1080, deviceScale: 1,
+    touch: false, insets: { top: 0, right: 0, bottom: 0, left: 0 } };
+  const c = createCore({ window: win, seed: SEED, saves, forms: forms.state, handMoment: !driven });
+  expect([win.name, win.touch, win.deviceScale, c.store.setting('mouse_control_mode')])
+    .toEqual([driven ? 'wide' : null, false, 1, 'face']);
+  expect(c.pressed()).toBe(true);
+  expect(c.act('menu.title.ride')).toBe('screen');
+  if (driven) advance(c, () => !!hand(c) && c.state()!.run.gateTick >= hand(c)!.inputFrom);
+  else settled(c);
+  const layout = c.layout(), state = c.state()!, h = hand(c)!;
+  expect(layout).toMatchObject({ family, widthPx: 1920, heightPx: 1080, pxPerUnit: 1 });
+  expect(h).toMatchObject({ handNo: 1, op: 1, banishAsk: null });
+  expect(h.cards[1]).toMatchObject({ item: 'blight_curse', isNew: true });
+  expect(state.build.weapons.map(w => [w.item, w.rank])).toEqual([['greatsword', 1]]);
+  const kept = () => JSON.stringify([hand(c)!.cards, c.state()!.charges, c.state()!.build,
+    c.state()!.clock.tick, c.state()!.draws.levelUp, c.state()!.stats.cards]);
+  const before = kept(), start = c.replay()!.inputs.length;
+  const get = (id: string, m: string) => loadedLayout(id, m, family, size);
+  const options: ComposeOptions = { overScene: true, words, nameOf, scroll: {},
+    deviceScale: win.deviceScale, shut: c.shut, cut: p => COMMITTED.parts[p] !== undefined,
+    well: (p, r) => wellOf(COMMITTED, p, r), iconWidth: (p, height) => iconWidth(COMMITTED, p, height) };
+  const paint = (file: LayoutFile) => compose(file, layout, options);
+  const painted = (v: Item) => v.alpha > 0 && v.rect.width > 0 && v.rect.height > 0
+    && (v.kind === 'text' ? v.color.alpha > 0 && v.text.length > 0
+      : !!(v.piece || v.art || v.fill?.alpha || v.stroke?.alpha || v.wash || v.glow));
+  const whole = (v: Item) => painted(v) && v.alpha === 1 && !v.fade && !v.ends
+    && (!v.clip || inside(v.rect, v.clip)) && inside(v.rect, layout.safe);
+
+  // Bind ordinary play separately. Include empty sockets and unfilled pips;
+  // neither twelve pieces anywhere nor a copied sample rank is enough.
+  const hud = layoutFile('hud', 'hud_wave', family, size / 100);
+  expect(hud).not.toBe(get('hud', 'hud_wave'));
+  const wave = paint(bound('hud', hud, state, c.ui(), true, undefined, c.view(), c.flashing()));
+  type Picture = Exclude<Item, { kind: 'text' }>;
+  const pictures = (p: Composed) => p.items.filter((k): k is Picture => k.kind !== 'text' && k.alpha > 0);
+  const slots = (p: Composed) => pictures(p).filter(k => k.piece?.part === 'slot.hud' || k.piece?.part === 'slot.hud.final');
+  const homes = slots(wave).map(k => k.rect).sort((a, b) => a.y - b.y || a.x - b.x);
+  expect(homes).toHaveLength(12);
+  expect(homes.map(r => [r.x, r.y])).toEqual(homes.map((_, i) => [20 + 78 * (i % 6), i < 6 ? 126 : 207]));
+  const gear = (p: Composed) => {
+    const plates = slots(p);
+    return pictures(p).filter(k => plates.includes(k) || ((k.art || k.piece?.part === 'pips')
+      && plates.some(s => inside(k.rect, s.rect))));
+  };
+  const signature = (parts: Picture[]) => parts.map(k => [k.rect, k.piece?.part, k.piece?.state, k.art?.address, k.alpha]);
+  const native = gear(wave);
+  expect(native.filter(k => k.piece?.part === 'slot.hud')).toHaveLength(12);
+  expect(native.flatMap(k => k.art ? [k.art.address] : [])).toEqual([itemAddress('greatsword')]);
+  expect(native.filter(k => k.piece?.part === 'pips').map(k => k.piece?.state))
+    .toEqual(['diamond filled', 'diamond empty', 'diamond empty', 'diamond empty', 'diamond empty']);
+  expect(native.every(whole)).toBe(true);
+  expect(native.filter(k => k.art || k.piece?.part === 'pips').every(k => inside(k.rect, homes[0]!))).toBe(true);
+
+  const tool = 'run.card.tool_banish', cancel = 'run.card.cancel', yes = 'run.card.banish_confirm';
+  const cards = h.cards.map((_, i) => 'card:' + i);
+  const seats = [...cards, ...inputs.tools.order.map(t => 'run.card.tool_' + t)];
+  const focus = new Focus(), taps = new TapWatch();
+  const live: { page: Composed | null; frame: HandFrame | null; key: string; stale: boolean } =
+    { page: null, frame: null, key: '', stale: false };
+  const input = () => ({ lastDevice: 'pointer' as const, fingerLast: false, taps, touch: null, rest: null, mixed: true });
+  const route = clerestoryRoute(c, () => ({ ...live, ...input(), onHand: c.screen().id === HAND_STANDARD.id }));
+  const tablet = tabletRoute(c, () => ({ ...live, input: input() }));
+  const pointer = handPointer(c, driven, HAND_STANDARD.id, route, refresh, () => live.page?.controls ?? [],
+    () => false, BACK, { taken: null, stale: false, get composed() { return live.page; },
+      busy: n => taps.waits(n) || taps.other(n) });
+  const deal = () => handPressKey(c.screen(), c.state()!.run.overlay);
+  const identity = () => JSON.stringify([deal(), c.ui().handFocus, c.ui().handMode, hand(c)?.banishAsk, c.ui().handMoment]);
+  function refresh() {
+    const screen = c.screen(), moment = screen.moment!, asking = screen.id === 'banish_confirm';
+    if (live.page && live.key === identity() && pointer.reusableOrdinary()) return;
+    expect(c.state()!.run.overlay).toBe(h);
+    expect([c.layout() === layout, forms.state(family, size), c.holding(), c.halted(), c.asking(), c.review])
+      .toEqual([true, 'held', false, false, false, null]);
+    c.promptCaps(asking ? { by: 'keys', on: null } : null);
+    const ui = c.ui();
+    expect([c.fixed(), c.store.textSizePct(), c.banner(), c.fading(), ui.handMoment?.name ?? null, ui.lesson?.device,
+      ui.handDetail ?? null, kept()]).toEqual([false, size, null, null, driven ? null : 'rest', 'keys', null, before]);
+    expect(ui.handChain).toEqual({ from: 1, to: 1 });
+    const source = get(screen.id, formMoment(screen.id, moment, family, size))!;
+    const room = roomUnderBanner(screen.id, source, moment, c.banner(), m => get(screen.id, m));
+    expect(room.file).toBe(source);
+    const prior = JSON.stringify(source);
+    const file = bound(screen.id, room.file, state, ui, !c.fixed(), room.sibling, c.view(), c.flashing(), 'presenter', false,
+      driven ? 'driven' : () => { throw Error('PC borrowed a portrait receipt'); });
+    const laid = overRide(underBanner(screen.id, c.saveStands(), file, get)!);
+    const seal = !driven && !asking ? c.prepareHand(source, laid) : null;
+    const page = paint(laid), frame = seal?.(page) ?? null;
+    expect(JSON.stringify(source)).toBe(prior);
+    if (asking) {
+      // Neither the non-presenter nor a lookalike form owns this projection.
+      const stock = bound(screen.id, source, state, ui, true, room.sibling, c.view(), c.flashing());
+      const copy = bound(screen.id, structuredClone(source), state, ui, true, room.sibling, c.view(), c.flashing(), 'presenter', false);
+      for (const other of [stock, copy]) {
+        expect(other.elements.some(e => e.name === 'build strip panel' && !e.hidden)).toBe(true);
+        expect(other.elements.some(e => !e.hidden && e.part === 'slot.hud')).toBe(false);
+      }
+      const original = paint(overRide(underBanner(screen.id, c.saveStands(), stock, get)!));
+      expect(shapes(page)).toEqual(shapes(original));
+      const overlay = (p: Composed) => {
+        const grounds = p.items.filter(k => k.kind === 'rect' && !!k.fill?.alpha && !k.piece
+          && k.rect.width === layout.widthPx && k.rect.height === layout.heightPx);
+        expect(grounds).toHaveLength(2);
+        return p.items.slice(p.items.indexOf(grounds[1]!));
+      };
+      expect(overlay(page)).toEqual(overlay(original));
+    }
+    live.page = page;
+    live.frame = frame;
+    live.key = identity();
+    pointer.installed(page, false);
+    const visible = () => live.page === page && live.key === identity() && !c.halted() && !c.holding()
+      && !c.fading() && !c.banner() && c.layout() === layout && hand(c) === h;
+    const returned: Composed[] = [];
+    const render = (picture: Composed) => {
+      expect(visible() && picture === page).toBe(true);
+      returned.push(picture);
+      return picture;
+    };
+    expect(!!frame).toBe(!driven && moment === HAND_STANDARD.moment);
+    if (frame) {
+      expect(frame.current(source, page)).toBe(true);
+      pointer.present(page, { visible, render }, surface => tablet.submit(frame, page, surface));
+      expect(c.handSubmittedPair()).toBe(true);
+    } else { pointer.interrupt(); render(page); tablet.leave(); }
+    expect(returned).toHaveLength(1);
+    expect(returned[0]).toBe(page);
+    expect(kept()).toBe(before);
+  }
+  // game.ts uses a second lookup for a disabled Settings reason. Neither
+  // that route nor a covered card is a fallback for a miss on the question.
+  function hitAt(point: { x: number; y: number }) {
+    const hit = pointer.controlAt(point);
+    if (hit) return hit;
+    const dim = pointer.controlAt(point, true);
+    return dim && !dim.enabled && reasonPress(c.screen(), family, dim.id) ? dim : null;
+  }
+  function draw(moment: string) {
+    const asking = moment === 'banish_new', screen = c.screen();
+    expect(screen).toMatchObject({ id: asking ? 'banish_confirm' : 'level_up', moment });
+    expect(h.banishAsk).toBe(asking ? 1 : null);
+    refresh();
+    const page = live.page!;
+    const dims = page.items.filter(k => k.kind === 'rect' && painted(k) && !k.piece && !k.art && !k.stroke?.alpha
+      && !k.glow && !k.wash && k.rect.x === 0 && k.rect.y === 0
+      && k.rect.width === layout.widthPx && k.rect.height === layout.heightPx);
+    expect(dims.every(whole)).toBe(true);
+    const playAlpha = 1 - settingNumber('level_up_field_light');
+    expect(dims.map(k => k.kind === 'rect' && k.fill)).toEqual(asking
+      ? [{ color: 0, alpha: playAlpha }, { color: 0, alpha: 0.45 }] : [{ color: 0, alpha: playAlpha }]);
+    const play = page.items.indexOf(dims[0]!), end = asking ? page.items.indexOf(dims[1]!) : page.items.length;
+    const parts = gear(page);
+    expect.soft(parts.every(k => play < page.items.indexOf(k) && page.items.indexOf(k) < end
+      && (!k.clip || inside(k.rect, k.clip))), moment + ' between grounds').toBe(true);
+    expect.soft(signature(parts), moment + ' native gear').toEqual(signature(native));
+    // All paint intersecting any combat home must be native, apart from
+    // the translucent grounds. The prompt's own frame is a separate slot.
+    const touching = page.items.filter(k => painted(k) && !dims.includes(k) && homes.some(b => meets(b, k.rect)));
+    expect.soft(touching, moment + ' uncovered combat marks').toEqual(native);
+    const bare = pictures(page).filter(k => k.piece?.part === 'slot');
+    expect(bare.map(k => page.items.indexOf(k) > end)).toEqual(asking ? [true] : []);
+    const rows = cards.map(id => target(page, id));
+    const tops = rows.flatMap(t => [t.drawn.y, ...t.over.filter(k => k.alpha > 0 && k.kind !== 'text'
+      && (k.piece?.part === 'pill.dark.plain' || k.piece?.part === 'ribbon.card')).map(k => k.rect.y)]);
+    expect.soft(Math.min(...tops) - Math.max(...homes.map(foot)), moment + ' card clearance')
+      .toBeGreaterThanOrEqual(inputs.rule.rows_clear_pt * unitsPerPt(family) * layout.pxPerUnit);
+    const active = asking ? [cancel, yes] : moment === 'hand_pick_banish' ? [...cards, tool] : seats;
+    expect(page.controls.filter(t => t.enabled).map(t => t.id).sort()).toEqual([...active].sort());
+    for (const id of active) {
+      const t = target(page, id);
+      expect(under(page, centre(t)), id).toBe(t);
+      expect(hitAt(centre(t)), id).toBe(t);
+      expect(t.hit).toEqual(t.drawn);
+      expect(inside(t.hit, layout.safe)).toBe(true);
+    }
+    if (asking) {
+      const front = page.items.slice(end + 1).filter(painted);
+      const panel = front.filter(k => k.kind === 'rect' && k.piece?.part === 'panel.frame');
+      expect(panel).toHaveLength(1);
+      const box = panel[0]!.rect;
+      expect(whole(panel[0]!) && whole(bare[0]!) && inside(bare[0]!.rect, box)).toBe(true);
+      const art = front.filter(k => k.kind !== 'text' && k.art?.address === itemAddress('blight_curse'));
+      expect(art).toHaveLength(1);
+      expect(whole(art[0]!) && inside(art[0]!.rect, bare[0]!.rect)).toBe(true);
+      expect(front.slice(front.indexOf(art[0]!) + 1).some(k => meets(k.rect, art[0]!.rect))).toBe(false);
+      const message = lines(page, words('run.card.banish_new', { item: nameOf('blight_curse') }));
+      expect(message).toHaveLength(1);
+      expect(front.includes(message[0]!) && whole(message[0]!)).toBe(true);
+      const left = target(page, cancel), rightButton = target(page, yes);
+      expect(right(left.hit)).toBeLessThanOrEqual(rightButton.hit.x);
+      for (const t of [left, rightButton]) {
+        expect(inside(t.hit, box)).toBe(true);
+        expect(front.some(k => k.kind === 'rect' && k.piece?.part === (t === left ? 'button.iron' : 'button.gold')
+          && whole(k) && inside(t.drawn, k.rect) && inside(k.rect, t.drawn))).toBe(true);
+        expect(lines(page, words(t.id)).some(k => front.includes(k) && whole(k) && meets(k.rect, t.drawn))).toBe(true);
+      }
+      for (const id of seats) {
+        const covered = target(page, id);
+        expect(covered.enabled).toBe(false);
+        expect(hitAt(centre(covered))).toBeNull();
+      }
+      for (const point of [{ x: 1, y: 1 }, { x: box.x - 1, y: centre(left).y },
+        { x: right(left.hit), y: centre(left).y }, { x: right(rightButton.hit), y: centre(rightButton).y },
+        ...homes.map(b => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 }))]) expect(hitAt(point)).toBeNull();
+    }
+    return page;
+  }
+  function press(page: Composed, id: string, taken: 'screen' | 'input') {
+    const t = target(page, id), p = centre(t);
+    const down = { pointerId: 1, pointerType: 'mouse', isPrimary: true, button: 0, buttons: 1, type: 'pointerdown' };
+    expect(t.enabled && c.pressed()).toBe(true);
+    const gate = pointer.phoneDown(down, p);
+    if (!gate) throw Error('Mouse landing refused');
+    const hit = hitAt(p);
+    expect(pointer.landing(gate, null)).toBeUndefined();
+    if (!hit || hit !== t) throw Error('Target changed before landing: ' + id);
+    const along = (p.x - hit.drawn.x) / hit.drawn.width;
+    const card = pointer.onHandCard(hit);
+    expect(card).toBe(id === 'card:1');
+    if (card) {
+      const held = { pointer: down.pointerId, id: hit.id, deal: deal(), along };
+      pointer.hold(held, down);
+      expect(c.pressed() && held.deal === deal()).toBe(true);
+      const lift = { ...down, type: 'pointerup', buttons: 0 }, up = hitAt(p);
+      if (!up || up.id !== held.id || !pointer.release(held, lift, p, up)) throw Error('Card lift missed its deal');
+    }
+    focus.press(c.screen(), hit.id);
+    expect(c.act(hit.id, along)).toBe(taken);
+    c.handFocus(null);
+    expect(c.step()).toBe(true);
+  }
+  const first = draw(HAND_STANDARD.moment);
+  press(first, tool, 'screen');
+  press(draw('hand_pick_banish'), 'card:1', 'input');
+  press(draw('banish_new'), cancel, 'input');
+  expect(shapes(draw(HAND_STANDARD.moment))).toEqual(shapes(first));
+  expect(c.ui().handMode).toBe('pick');
+  const sent = c.replay()!.inputs.slice(start);
+  expect(sent.map(i => i.type)).toEqual(['banish', 'cancel']);
+  expect(sent[0]).toMatchObject({ position: 1 });
 }, RIDES_LOOP_MS);
