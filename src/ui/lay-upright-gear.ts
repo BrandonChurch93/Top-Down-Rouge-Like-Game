@@ -47,6 +47,7 @@ export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, 
   if (!live) return page;
   const pct = live.textPct, question = h.banishAsk !== null, { id, moment } = runScreen(state, ui);
   const reference = uprightCarrier(live.window, live.layout) === 'reference';
+  const largeFirst = route === 'driven' && h.handNo === 1 && (pct === 125 || pct === 150);
   // Keep the original reference first deal. A missing frame alone cannot
   // authorize a driven page or a second deal. Never move a chain or redraw.
   if (route === 'driven' || !reference || h.handNo === 2) {
@@ -54,11 +55,16 @@ export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, 
         || (!question && state.run.gateTick < h.inputFrom)
         || (h.handNo === 2 && (mode !== 'pick' || question || h.cards.some(c => c.held)))) return page;
     if (route === 'driven') {
-      if (m != null || (pct !== 100 && !(h.handNo === 1 && (pct === 125 || pct === 150)))
+      if (m != null || (pct !== 100 && !largeFirst)
           || !reference || live.window.name !== 'phoneUpright') return page;
     } else if (route !== 'live' || pct !== 150 || !m || !zeroPhone(live)) return page;
   }
-  if (question && (mode !== 'banish' || !h.cards[h.banishAsk!]?.isNew)) return page;
+  if (h.banishAsk !== null) {
+    // Answering switches off the tool immediately. Until the next step
+    // the question still covers the same open card, even on a fresh draw.
+    const replying = largeFirst && mode === 'pick' && ui.handOpen === h.banishAsk;
+    if ((mode !== 'banish' && !replying) || !h.cards[h.banishAsk]?.isNew) return page;
+  }
   if (!moment || id !== (question ? 'banish_confirm' : HAND_STANDARD.id)
       || moment !== (question ? 'banish_new' : mode === 'pick' ? HAND_STANDARD.moment : 'hand_pick_' + mode)) return page;
   const native = loadedLayout(id, formMoment(id, moment, family, pct), family, pct);
@@ -112,9 +118,23 @@ export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, 
   frame.box![3] = bottom(panel) - rim;
   frame.children = head.map(e => !e.box ? e : placed(e, e === crest ? lift : top(e) + move));
 
-  // Retain the hand's own pinned readouts behind its existing shade.
-  // The native homes stay pinned, so the composer applies the safe origin once.
-  const field = hand.filter(e => e.pin || e === hand[0]);
+  // Only the larger first capture borrows the combat readouts. Its 125%
+  // hand omits kills and its 150% hand has no pins. Replace, never append:
+  // the clock stays out and the play shade covers Pause, not the gear.
+  let field = hand.filter(e => e.pin || e === hand[0]);
+  if (largeFirst) {
+    const ground = hand[0];
+    const names = new Set([
+      'experience bar', 'health bar', 'health', 'level plate', 'level seal', 'level', 'level seal star',
+      'gold plate', 'gold icon', 'gold', 'kills plate', 'kills icon', 'kills', 'Pause',
+    ]);
+    const readings = wave.filter(e => names.has(e.name));
+    if (!ground || ground.pin || ground === shade || readings.length !== names.size
+        || new Set(readings.map(e => e.name)).size !== names.size
+        || readings.some(e => !e.pin || !e.box || e.hidden || e.clip || e.dim)
+        || readings.find(e => e.name === 'Pause')?.role !== 'pause') return page;
+    field = [ground, ...readings];
+  }
   const front = hand.filter(e => !e.pin && e !== hand[0] && e !== shade)
     .map(e => e === panel ? frame : body.includes(e) ? placed(e, top(e) + (start + gap - first)) : e);
   return { ...page, elements: [...field, shade, ...gear, ...front, ...all.slice(end)] };
