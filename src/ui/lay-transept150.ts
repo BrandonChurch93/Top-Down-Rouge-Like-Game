@@ -1,6 +1,8 @@
 // Large sideways, settled earned deals. The route owns the entrance,
 // standing frame and all contact permits, as for the smaller carriers.
 import type { CisternDraw } from '../app/hand-cistern';
+import type { State } from '../sim/contract/index';
+import { LiveLesson, type RunUiFacts } from './run-moments';
 import { oneOpen } from './binders/hand-detail';
 import { sizeAt } from './text-size';
 import { applyPublication } from './transept-publication';
@@ -12,13 +14,13 @@ import { SKIP_FLOOR_XP } from '../sim/cards/index';
 import { toolTold, type ToolTold } from '../sim/cards/told';
 import { iconWidth } from './beside';
 import { bindHud } from './bind';
-import { firstHandLesson, handLessonPlates, handRoom, handRoomPct } from './binders/first-hand-lesson';
+import { firstHandLesson, handLessonPlates, handRoom, handRoomFile, handRoomPct } from './binders/first-hand-lesson';
 import { captureHandFaces } from './binders/g2/hand-face';
 import { handCards, handRestStrip } from './binders/hand-parts';
 import { clerestoryCards, clerestoryLook, MUTATION_TAG } from './binders/level_up';
 import { FIRST_CARD, CARD_TOOLS, HAND_MOMENTS, platesOf, screens } from './binders/teach_captions';
 import type { Line } from './card-lines';
-import { HAND_STANDARD } from './flow';
+import { formMoment, HAND_STANDARD, runScreen } from './flow';
 import { itemOf, showItem } from './item-art';
 import { COMMITTED, frameIn } from './kit-register';
 import plan from './lay-hand.inputs.json';
@@ -27,7 +29,7 @@ import { linesFallen, linesTold } from './line-break';
 import { lineMeasure, saidBy } from './own-words';
 import { kitInset } from './sheet-inset';
 import { capsOf, deepTail, lineBase, stemRows } from './strip-words';
-import { blockRect, pinnedRect, type Pin, type WindowLayout } from './window-rule';
+import { blockRect, layoutWindow, pinnedRect, type Pin, type WindowLayout } from './window-rule';
 import { hasWords, words } from './words';
 
 const family = 'sideways_phone', f = plan.families[family];
@@ -281,9 +283,9 @@ export function largeSideways(c: CisternDraw['core']) {
 }
 
 export function buildLargeSideways(original: LayoutFile, draw: CisternDraw, retained = false): LayoutFile {
-  const { core: c, facts: ui, state, room, contact } = draw;
+  const { core: c, facts: ui, state, room } = draw;
   const file = room.file, lay = c.layout(), screen = c.screen();
-  const hand = state?.run.overlay, m = ui.handMoment, pct = c.store.textSizePct(), k = lay.pxPerUnit;
+  const hand = state?.run.overlay, m = ui.handMoment, pct = c.store.textSizePct();
   need(state && state === c.state() && ui === c.ui() && draw.view === c.view() && draw.flashing === c.flashing()
     && hand?.kind === 'hand' && (hand.handNo === 1 || hand.handNo === 2)
     && hand.op === 1 && state.run.gateTick >= hand.inputFrom && !hand.banishAsk && !state.run.pause
@@ -298,25 +300,65 @@ export function buildLargeSideways(original: LayoutFile, draw: CisternDraw, reta
     && file === loadedLayout(screen.id, screen.moment, family, pct) && file === room.sibling(screen.moment)
     && file.shape === family && file.text_scale === scale && original !== file && original.screen_id === screen.id
     && !('lessonLane' in file), 'outside carrier');
+  return table150(original, file, state, ui, lay, draw, retained);
+}
+
+// The ordinary presenter has no reference-frame permit. Only a settled,
+// first touch hand at its own live window can replace the stock binding.
+export function ordinaryTransept150(source: LayoutFile, ordinary: LayoutFile, state: State, ui: RunUiFacts): LayoutFile {
+  const h = state.run.overlay, m = ui.handMoment, mode = ui.handMode, i = ui.handOpen;
+  if (h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 1 || h.level !== 2 || state.xp.level !== h.level
+      || state.xp.handsShown !== 1 || state.xp.handQueue.length || state.run.pause || state.run.end || state.run.frozen
+      || ui.controllerLost || ui.handFocus || ui.handLessonBefore || ui.lesson?.device !== 'touch'
+      || ui.handChain?.from !== 1 || ui.handChain.to !== 1 || state.meta.capRow.name !== 'phone'
+      || i == null || !Number.isInteger(i) || !h.cards[i] || h.cards.length !== settingNumber('hand_size')
+      || !['pick', 'hold', 'banish'].includes(mode) || m?.name !== 'rest' || m.before || m.chosen != null
+      || m.parts.swap || m.parts.flight != null || m.parts.slotLit || m.parts.tools !== 1
+      || m.parts.cards.length !== h.cards.length
+      || !m.parts.cards.every(c => c.light === 1 && c.rise === 1 && !c.fall && c.pulse === null)) return ordinary;
+  const geometry = LiveLesson.geometry(ui.lesson, state, ui);
+  if (geometry?.textPct !== 150) return ordinary;
+  const { window: win, layout: lay } = geometry, ask = h.banishAsk, { id, moment } = runScreen(state, ui);
+  if (!win.touch || win.name !== null || win.deviceScale !== 1 || win.width !== W || win.height !== H
+      || Object.values(win.insets).some(Boolean) || lay.family !== family || lay.pxPerUnit !== 1 || !same(lay, layoutWindow(win))
+      || (ask === null ? state.run.gateTick < h.inputFrom : mode !== 'banish' || ask !== i)
+      || id !== (ask === null ? HAND_STANDARD.id : 'banish_confirm')
+      || !moment || moment !== (ask !== null ? 'banish_new' : mode === 'pick' ? HAND_STANDARD.moment : 'hand_pick_' + mode)
+      || source !== loadedLayout(id, formMoment(id, moment, family, 150), family, 150)) return ordinary;
+  const file = loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, 150);
+  if (!file || file.text_scale !== scale || !oneOpen(file.elements)) return ordinary;
+  try {
+    return table150(ordinary, file, state, ui, lay);
+  } catch {
+    // Unavailable lesson, unfit deal or missing bound question: never mix two layouts.
+    return ordinary;
+  }
+}
+
+function table150(original: LayoutFile, file: LayoutFile, state: State, ui: RunUiFacts, lay: WindowLayout,
+    draw?: CisternDraw, retained = false): LayoutFile {
+  const hand = state.run.overlay, m = ui.handMoment, k = lay.pxPerUnit, pct = 150;
+  need(hand?.kind === 'hand' && m?.name === 'rest' && ui.handOpen != null && hand.cards[ui.handOpen], 'outside rest');
   const second = hand.handNo === 2, teaching = second ? CARD_TOOLS : FIRST_CARD;
   const stacked = !second && referenceGrid(lay);
   const banded = second && referenceGrid(lay);
   if (second) need(hand.level === 3 && state.xp.level === 3 && state.xp.handsShown === 2
     && state.meta.capRow.name === 'phone' && state.meta.start.firstRun && !state.meta.start.modelWay
-    && ui.handChain?.from === 1 && ui.handChain.to === 1 && !c.review && ui.toolKeys === undefined
+    && ui.handChain?.from === 1 && ui.handChain.to === 1 && draw && !draw.core.review && ui.toolKeys === undefined
     && clerestoryCards(hand.cards), 'outside second earn');
   const due = firstHandLesson(state, ui);
   need(due && due.moment === (second ? HAND_MOMENTS.second : HAND_MOMENTS.first)
     && same(due.keys, second ? [CARD_TOOLS] : [FIRST_CARD, CARD_TOOLS]), 'outside earned lesson');
   const lesson = loadedLayout(screens[0], due.moment, family, pct), wave = loadedLayout('hud', 'hud_wave', family, pct);
-  const base = loadedLayout(screens[0], due.moment, family, handRoomPct());
+  const base = draw ? loadedLayout(screens[0], due.moment, family, handRoomPct()) : handRoomFile(due.moment, family);
   need(lesson && wave && base, 'missing held form');
   const units = structuredClone(platesOf(lesson.elements)), gap = handRoom(base);
   const { plate, lines } = units[0], caption = lines[0], studs = plate.children!.filter(e => e.part === 'plate.lesson.stud');
   need(units.length === 1 && !plate.hidden && lines.length === 1 && caption.text_key === teaching
     && !caption.hidden && !caption.depth && plate.children!.includes(caption) && studs.length === 2
     && gap !== null && gap >= plan.lesson.clear_pt && !!ui.lessonsSeen?.includes(FIRST_CARD) === second
-    && !ui.lessonsSeen?.includes(CARD_TOOLS) && platesOf(original.elements).every(u => u.plate.hidden),
+    && !ui.lessonsSeen?.includes(CARD_TOOLS) && (draw ? platesOf(original.elements).every(u => u.plate.hidden)
+      : !platesOf(file.elements).length),
   'owner mismatch');
   const strip = structuredClone(wave.elements.filter(e => !!e.pin));
   bindHud(strip, state);
@@ -449,16 +491,21 @@ export function buildLargeSideways(original: LayoutFile, draw: CisternDraw, reta
   const tools = order.map((id, i): E => {
     const name = 'tool ' + id, skip = id === 'skip';
     need(told[id] === 'ready' && file.elements.some(e => e.name === name && e.kind === 'tool'), 'tool not ready');
+    const cancel = !draw && ui.handMode === id, off = !draw && ui.handMode !== 'pick' && !cancel;
+    const iron = skip || off;
     const mark = text(skip ? { ...key('run.card.tool_skip_xp'), vars: { xp: amount }, part: 'badge.count.wide' }
       : { name: name + ' count', text: String(state.charges[id]), part: 'badge.count' },
     skip ? 'number_gold' : 'number', t.figure_pt, [skip ? r - xpWidth / 2 : offset, 0, skip ? xpWidth : badge, badge]);
+    if (!draw && skip) mark.name = name + ' xp';
     if (second && skip) need(wide(mark, 'number_gold', t.figure_pt) + 2 * kitInset({}, file) <= xpWidth,
       'skip payout inset');
     rows(mark, file);
     return { name, kind: 'tool', role: 'secondary', box: [(W - (order.length - 1) * stride - d) / 2 + i * stride,
-      countTop, d, riseOfCount + d], children: [
-      { name: name + ' rim', part: 'button.round.' + (skip ? 'iron' : 'gold'), box: [0, riseOfCount, d, d] },
-      { name: name + ' icon', icon: 'icon.tool.' + id + (skip ? '.light' : ''), icon_h: side,
+      countTop, d, riseOfCount + d],
+      ...(off ? { off: true } : cancel ? { state: id === 'hold' ? 'selected' : 'armed' } : {}),
+      children: [
+      { name: name + ' rim', part: 'button.round.' + (iron ? 'iron' : cancel ? 'lit' : 'gold'), box: [0, riseOfCount, d, d] },
+      { name: name + ' icon', icon: 'icon.tool.' + id + (iron ? '.light' : ''), icon_h: side,
         box: [r - side / 2, badge + clear, side, side] },
       mark,
     ] };
@@ -532,9 +579,17 @@ export function buildLargeSideways(original: LayoutFile, draw: CisternDraw, reta
       ...(extra.length ? [pocket(file, extra, leftRoom)] : [])];
   }).concat(order.map((id, i) => [pocket(file, [[key('run.card.help_' + id)]],
     banded ? shoulder : second ? (i < order.length / 2 ? rightRoom : leftRoom) : headRoom)]));
-  need(contact !== 'mixed' && (!detail || contact), 'mixed contact');
+  const contact = draw?.contact;
+  need(contact !== 'mixed' && (!draw || !detail || contact), 'mixed contact');
   let sheet = openReads[ui.handOpen];
-  if (contact) {
+  if (!draw && detail) {
+    const at = 'card' in detail ? detail.card : [...cards, ...tools].findIndex(e => e.name === detail.tool);
+    need(('card' in detail ? !!cards[at] : at >= cards.length) && sheets[at], 'detail owner');
+    for (const [i, row] of cards.entries()) row.part = i === at ? 'card.frame.gold' : hosts[i].part;
+    sheet = sheets[at];
+  }
+  if (draw && contact) {
+    const screen = draw.core.screen();
     const { rest, frame, page, taps } = contact, tap = taps.waiting(rest.pointer);
     const target = page?.controls.find(e => e.id === rest.id);
     // Only the owning route can carry a rest across a dropped tap or a
@@ -559,10 +614,24 @@ export function buildLargeSideways(original: LayoutFile, draw: CisternDraw, reta
   }
   // A one-line title takes the centre of its backing in capsOnPlates.
   // Trim both pads equally at the XP boundary, not just the top one.
-  const elements: E[] = [field, ...on.filter(e => !slots.includes(e)), dim, ...slots,
+  const elements: E[] = [field, ...(draw ? on.filter(e => !slots.includes(e)) : []), dim, ...(draw ? slots : []),
     { name: 'head plate', fill: p.plate_fill, radius: p.plate_radius_pt,
       box: [(W - tw) / 2, margin - titlePad, tw, ink + 2 * titlePad] }, title, pill,
     ...cards, ...tools, ...sheet];
   need(handLessonPlates(due, { elements }, { elements: [plate] }).length === 1, 'plate collision');
-  return { ...file, elements: [...elements, plate] };
+  if (draw) return { ...file, elements: [...elements, plate] };
+  if (ui.handMode !== 'pick') {
+    // Keep the instruction on its own frame, even under the modal.
+    // Otherwise the panel can capture the baseline of a floating line.
+    caption.text_key = ui.handMode === 'banish' ? 'run.card.pick_banish' : 'run.card.pick_hold';
+    delete caption.break;
+    rows(caption, file);
+  }
+  elements.push(plate);
+  if (hand.banishAsk !== null) {
+    const at = original.elements.map(e => e.dim).lastIndexOf('panel');
+    need(at >= 0 && original.elements.length - at === 6, 'missing bound question');
+    elements.push(...structuredClone(original.elements.slice(at)));
+  }
+  return { ...original, elements };
 }

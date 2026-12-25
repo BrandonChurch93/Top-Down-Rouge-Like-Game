@@ -22,6 +22,7 @@ import type { LayoutElement, LayoutFile } from './layouts';
 import type { RunUiFacts } from './run-moments';
 import { secondTransept } from './lay-second-transept';
 import { ordinaryTransept125 } from './lay-transept125';
+import { ordinaryTransept150 } from './lay-transept150';
 import { uprightGear } from './lay-upright-gear';
 
 const found = import.meta.glob<BinderModule>('./binders/*.ts', { eager: true });
@@ -114,6 +115,13 @@ export function bound(screen: string, file: LayoutFile, state: State | null, ui:
       && (screen === HAND_STANDARD.id || screen === 'banish_confirm') && !underTrouble(sibling)) {
     const projected = ordinaryTransept125(file, ordinary, state, ui as RunUiFacts, upright === 'driven' ? 'driven' : 'live');
     if (projected !== ordinary && typeof upright === 'function') upright(ordinary);
+    return projected;
+  }
+  if (route === 'presenter' && typeof upright === 'function' && live && state
+      && screen === file.screen_id && file.shape === 'sideways_phone' && file.text_scale === 1.5
+      && (screen === HAND_STANDARD.id || screen === 'banish_confirm') && !underTrouble(sibling)) {
+    const projected = ordinaryTransept150(file, ordinary, state, ui as RunUiFacts);
+    if (projected !== ordinary) upright(ordinary);
     return projected;
   }
   if (live && state && file.shape === 'sideways_phone' && file.text_scale === 1 &&
