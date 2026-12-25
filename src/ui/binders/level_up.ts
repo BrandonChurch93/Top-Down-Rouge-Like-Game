@@ -19,7 +19,7 @@ import { LiveLesson, type RunUiFacts } from '../run-moments';
 import { needOf, wordWidth } from '../own-words';
 import { sizeAt } from '../text-size';
 import { capsOf } from '../strip-words';
-import { blockRect, designBox, layoutWindow, pinnedRect, referenceInsets, referenceSize, textScales,
+import { blockRect, designBox, fullComputerBlock, layoutWindow, pinnedRect, referenceInsets, referenceSize, textScales,
   unitsPerPt, type Rect, type WindowLayout } from '../window-rule';
 import handInputs from '../lay-hand.inputs.json';
 import { layTabletBay } from '../lay-tablet-bay';
@@ -1375,12 +1375,12 @@ function firstTabletCaption(elements: LayoutElement[], source: NonNullable<BindC
 }
 
 // 037:4. Bind the rank normally (including pip placement and any separate
-// reading). On the stock first deal only, let a matching, fitted rim tag
+// reading). On the ordinary deal, let a matching, fitted rim tag
 // speak for the face. No inference from the sample or a neighbouring card.
 function firstComputerCaption(elements: LayoutElement[], source: NonNullable<BindContext['carried']>,
   state: State, ui: RunUiFacts, reroll: ToolWord, laid: readonly HandCard[]): void {
-  const h = firstCaptionHand(state, ui), frame = ui.handMoment, mode = ui.handMode;
-  if (!h || h.cards.length !== 3
+  const h = singleCaptionHand(state, ui), frame = ui.handMoment, mode = ui.handMode;
+  if (!h || (h.handNo !== 1 && h.handNo !== 2) || h.cards.length !== 3
       || !(h.op === 1 || (h.op === 2 && reroll === 'used' && mode === 'pick' && source.text_scale === textScales()[0]))
       || ui.handOpen != null || (mode !== 'pick' && frame && frame.name !== 'rest')) return;
   const entering = h.op === 1 && frame?.name === 'entrance' && !ui.handFocus && !ui.handDetail;
@@ -1407,7 +1407,20 @@ function firstComputerCaption(elements: LayoutElement[], source: NonNullable<Bin
   if (!room || room.window.touch || room.window.deviceScale !== 1 || source.text_scale !== room.textPct / 100) return;
   if (!carriesCaptionForm(source, mode, ask, room)) return;
   const { width, height } = referenceSize('computer'), lay = room.layout;
-  if (lay.family !== 'computer' || lay.scale !== 1 || lay.pxPerUnit !== 1
+  // A smaller full block keeps the same design boxes. Check each rim in
+  // its actual safe rectangle too. Leave the largest setting to its fitted
+  // reading and tool projection, and the question to its own underlay.
+  if (lay.scale < 1 && fullComputerBlock(lay)) {
+    if (source.text_scale === Math.max(...textScales()) || ui.lesson.device !== 'keys'
+        || h.op !== 1 || ask !== null || laid !== h.cards || (h.handNo === 2 && mode !== 'pick')
+        || ui.handDetail || ui.handLessonBefore || state.run.gateTick < h.inputFrom
+        || frame?.name !== 'rest' || frame.by !== null || frame.parts.flight != null || frame.parts.slotLit
+        || frame.parts.cards.length !== laid.length || !frame.parts.cards.every(c =>
+          c.light === 1 && c.rise === 1 && c.fall === 0 && c.pulse === null)) return;
+    fittedNewCaptions(elements, source, state, laid, false, width, height, lay);
+    return;
+  }
+  if (h.handNo !== 1 || lay.family !== 'computer' || lay.scale !== 1 || lay.pxPerUnit !== 1
       || lay.widthPx !== width || lay.heightPx !== height || Object.values(lay.insetsPx).some(v => v !== 0)
       || [lay.block, lay.safe].some(b => b.x !== 0 || b.y !== 0 || b.width !== width || b.height !== height)) return;
   fittedNewCaptions(elements, source, state, laid, entering, width, height);
