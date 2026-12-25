@@ -58,8 +58,8 @@ beforeAll(async () => {
   expect(COMMITTED_FAULTS).toEqual([]);
 });
 
-function ride(seed: number, calm = false) {
-  const core = createCore({ seed, window: windowOf(family), handMoment: true, deviceReduceMotion: calm });
+function ride(seed: number, calm = false, window = windowOf(family)) {
+  const core = createCore({ seed, window, handMoment: true, deviceReduceMotion: calm });
   core.setTextSize(pct);
   const title = composed(core), ride = title.controls.find(c => c.id === 'menu.title.ride')!;
   const p = centre(ride.hit);
@@ -654,6 +654,71 @@ it('038 keeps the mounted first tablet deal clear through a slide, a fresh open 
   expect(r.picks()).toEqual([1]);
   expect(state.charges).toEqual(r.charges);
   expect(r.seen()).toEqual([FIRST_CARD]);
+});
+
+it('shows New once in the submitted Lance pane through a long read and lift at CSS density', () => {
+  const r = ride(SEED, false, { name: null, width: 1024, height: 768, deviceScale: 1, touch: true,
+    insets: { top: 0, right: 0, bottom: 0, left: 0 } });
+  const { core, hand, state } = r;
+  expect(hand.cards[0]).toMatchObject({ item: 'knight_lance', isNew: true, rank: 1 });
+  expect(hand.cards.every(c => c.isNew && !c.held)).toBe(true);
+  const saved = r.stable(), level = state.xp.level;
+  function visible() {
+    const shot = r.refresh();
+    expect(shot.path).toBe('sealed');
+    expect(r.submit(shot, true).checks).toEqual([true, true]);
+    expect(shot.frame?.pointer?.(shot.source, shot.page)).toBe(true);
+    return shot;
+  }
+  const start = visible(), grip = r.press(0);
+  expect(grip.owned).toBe(true);
+  const hz = core.data.stepHz, ticks = Math.ceil(r.long * hz);
+  for (let n = 1; n <= ticks; n++) {
+    core.step();
+    if (n < ticks) r.submit(r.refresh(), true);
+  }
+  expect(core.ui().handDetail).toEqual({ card: 0 });
+  const held = visible();
+  expect(r.stable()).toBe(saved);
+  expect(state.xp.level).toBe(level);
+  expect(grip.lift(ticks / hz, 'up')).toBeNull();
+  expect(core.ui().handDetail).toBeNull();
+  const lifted = visible();
+  expect(r.stable()).toBe(saved);
+  expect([state.xp.level, core.ui().handOpen, r.picks()]).toEqual([level, 0, []]);
+
+  const read = [start, held, lifted].map(s => {
+    expect(geometry(s.page)).toEqual(geometry(start.page));
+    expect(platesOf(s.file.elements).flatMap(p => p.lines.map(l => l.text_key))).toEqual([FIRST_CARD]);
+    expect(s.file.elements.some(e => !e.hidden && e.name.startsWith('detail card '))).toBe(false);
+    const pane = one(s.page.controls.filter(c => c.name === PANE), 'open Lance pane');
+    expect(pane.id).toBe('card:0');
+    const text = s.page.items.filter(ink);
+    const labels = text.filter(t => clean(t.text) === clean(words('run.card.badge_new')));
+    const faces = [...rows(s.page), pane];
+    expect(faces).toHaveLength(4);
+    const ranks = faces.flatMap(face => {
+      const host = one(s.file.elements.filter(e => !e.hidden && e.name === face.name), face.name);
+      const shown = host.children!.filter(k => !k.hidden && (k.opacity ?? 1) > 0);
+      one(shown.filter(k => k.part && k.text_key === 'run.card.badge_new'), face.name + ' badge');
+      const badge = one(labels.filter(t => face.over.includes(t)), face.name + ' rim ink');
+      expect(badge.rect.y).toBeLessThan(face.drawn.y);
+      expect(badge.clip).toBeUndefined();
+      expect(badge.fit ?? 1).toBeGreaterThanOrEqual(1);
+      if (face === pane && s === held) {
+        // The installed reader replaces the pane interior, not a sheet above the selector.
+        one(shown.filter(k => k.name === 'bay body 0'), 'held body');
+        const pips = one(shown.filter(k => k.name.endsWith(' rank')), 'held pips');
+        expect(pips.children?.[0]?.state).toBe('star filled');
+        for (const caption of [nameOf('knight_lance'), words('card.element.holy')])
+          one(text.filter(t => inside(t.rect, pane.drawn) && clean(t.text) === clean(caption)), caption);
+      }
+      return shown.filter(k => k.text_key === 'run.card.rank_new').map(k => [face.name, k.name]);
+    });
+    return { total: labels.length, insidePane: labels.filter(t => inside(t.rect, pane.drawn)).length, ranks };
+  });
+  const once = { total: 4, insidePane: 0, ranks: [] };
+  expect(read).toEqual([once, once, once]);
 });
 
 it('038 shows New once per tablet face and reads the held Blight stage and effect', () => {
