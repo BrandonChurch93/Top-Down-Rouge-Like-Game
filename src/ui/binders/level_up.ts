@@ -1279,9 +1279,10 @@ function firstCaptionHand(state: State, ui: RunUiFacts) {
 // Each pick step carries its own rows. Under the prompt bindBanish
 // supplies only the hand, but its file is still the prompt's own form.
 function carriesCaptionForm(source: NonNullable<BindContext['carried']>, mode: RunUiFacts['handMode'],
-  ask: number | null, { textPct }: NonNullable<ReturnType<typeof LiveLesson.geometry>>): boolean {
+  ask: number | null, { textPct }: NonNullable<ReturnType<typeof LiveLesson.geometry>>, heldPick = false): boolean {
   const family = source.shape, id = ask === null ? HAND_STANDARD.id : 'banish_confirm';
-  const moment = ask !== null ? 'banish_new' : mode === 'pick' ? HAND_STANDARD.moment : 'hand_pick_' + mode;
+  const pick = heldPick ? 'hand_held_card' : HAND_STANDARD.moment;
+  const moment = ask !== null ? 'banish_new' : mode === 'pick' ? pick : 'hand_pick_' + mode;
   return source === loadedLayout(id, formMoment(id, moment, family, textPct), family, textPct);
 }
 
@@ -1318,7 +1319,10 @@ function phoneCaption(elements: LayoutElement[], source: NonNullable<BindContext
   const live = LiveLesson.geometry(ui.lesson, state, ui), family = source.shape;
   if (!live?.window.touch || live.layout.family !== family) return;
   if (frame?.name === 'choice' && (family !== 'sideways_phone' || live.textPct !== 150)) return;
-  if (!carriesCaptionForm(source, mode, ask, live)) return;
+  // A carried card changes the whole deal's form, including its fresh neighbours.
+  // Keep the held rank itself: Held replaces New only on that card's rim.
+  const heldPick = h.handNo > 1 && h.cards.some(c => c.held);
+  if (!carriesCaptionForm(source, mode, ask, live, heldPick)) return;
   const { width, height } = referenceSize(family);
   fittedNewCaptions(elements, source, state, laid, frame?.name === 'entrance' || frame?.name === 'choice',
     width, height, live.layout);
