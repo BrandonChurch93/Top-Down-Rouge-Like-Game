@@ -615,8 +615,7 @@ function table150(original: LayoutFile, file: LayoutFile, state: State, ui: RunU
   }
   // A one-line title takes the centre of its backing in capsOnPlates.
   // Trim both pads equally at the XP boundary, not just the top one.
-  const layoutOnly = second && !draw;
-  const elements: E[] = [field, ...(layoutOnly ? [] : on.filter(e => !slots.includes(e))), dim, ...(layoutOnly ? [] : slots),
+  const elements: E[] = [field, ...on.filter(e => !slots.includes(e)), dim, ...slots,
     { name: 'head plate', fill: p.plate_fill, radius: p.plate_radius_pt,
       box: [(W - tw) / 2, margin - titlePad, tw, ink + 2 * titlePad] }, title, pill,
     ...cards, ...tools, ...sheet];
