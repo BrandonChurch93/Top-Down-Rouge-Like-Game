@@ -4498,6 +4498,69 @@ for (const [pct, driven] of [[100, false], [125, false], [150, false], [125, tru
         && v.rect.x === 0 && v.rect.y === 0 && v.rect.width === lay.widthPx && v.rect.height === lay.heightPx);
       expect.soft(dim.map(v => v.kind !== 'text' && v.fill?.alpha), phase + ' field and question only')
         .toEqual(question ? [0.6, 0.45] : [0.6]);
+      if (driven) {
+        // 037:6–7. Compare against combat, not another hand. At rest the
+        // readouts are under the field shade; only the equipment is lit.
+        const field = elements.filter(e =>
+          /^(experience bar|health( bar)?|level( plate| seal( star)?)?|(gold|kills)( plate| icon)?|Pause)$/.test(e.name));
+        expect(field).toHaveLength(14);
+        expect(new Set(field.map(e => e.name)).size).toBe(14);
+        const hud = draw({ ...wave, elements: field });
+        const timer = draw({ ...wave, elements: elements.filter(e => e.name === 'clock') });
+        const time = timer.items.flatMap(v => painted(v) && v.kind === 'text' ? [v.text] : []);
+        expect(time).toHaveLength(1);
+        expect.soft(paint.some(v => v.kind === 'text' && v.text === time[0]), phase + ' no timer at rest').toBe(false);
+        const shade = paint.indexOf(dim[0]!);
+        const mark = (v: Ink) => v.kind === 'text' ? v.text : v.piece?.part ?? v.art?.address;
+        const tag = (v: Ink) => {
+          const { x, y, width, height } = v.rect;
+          return JSON.stringify([v.kind, mark(v), x, y, width, height, v.alpha]);
+        };
+        const marks = paint.map(tag);
+        // Preserve native paint order, including each figure over its own plate.
+        const reading = hud.items.filter(painted), native = reading.map(tag);
+        const keys = new Set(native);
+        expect.soft(marks.slice(0, shade).filter(k => keys.has(k)), phase + ' native field paint order')
+          .toEqual(native);
+        const behind = (items: Ink[]) => items.filter(v => {
+          const key = tag(v), at = marks.indexOf(key);
+          if (at < 0 || at >= shade || at !== marks.lastIndexOf(key)) return true;
+          const part = paint[at]!;
+          return part.fade || part.ends || (part.clip && !inside(part.rect, part.clip));
+        }).map(v => mark(v) ?? v.kind);
+        expect.soft(paint.filter(v => mark(v) === 'bar.xp.track').length, phase + ' one XP track').toBe(1);
+        // Compose the whole row before isolating kills. Its plate encloses
+        // all three parts and would count as a backdrop if drawn alone.
+        const skull = reading.findIndex(v => mark(v) === 'icon.boss_skull');
+        expect(reading.filter(v => mark(v) === 'icon.boss_skull')).toHaveLength(1);
+        expect(skull).toBeGreaterThan(0);
+        const kills = reading.slice(skull - 1, skull + 2);
+        expect(kills.map(mark)).toEqual(['pill.dark.plain', 'icon.boss_skull', core.state()!.stats.kills.toLocaleString('en-US')]);
+        expect(kills[2]!.kind).toBe('text');
+        expect(kills.slice(1).every(v => inside(v.rect, kills[0]!.rect))).toBe(true);
+        expect.soft(behind(reading.filter(v => !kills.includes(v))),
+          phase + ' native XP, health, level, gold and Pause under shade').toEqual([]);
+        // The star is a sibling of the red seal, not ink inside its plate.
+        const badge = hud.items.filter(v => painted(v) && (mark(v) === 'seal' || mark(v) === 'seal.star.pale'));
+        expect(badge.map(mark)).toEqual(['seal', 'seal.star.pale']);
+        expect(inside(badge[1]!.rect, badge[0]!.rect)).toBe(true);
+        const at = marks.indexOf(tag(badge[0]!)), star = marks.indexOf(tag(badge[1]!));
+        expect.soft(at >= 0 && at < star && star < shade, phase + ' star over level seal before shade').toBe(true);
+        // Gold and kills use the same plate and can have the same value.
+        // Match the skull, its own plate AND its figure at the combat boxes.
+        const icon = paint.findIndex(v => mark(v) === 'icon.boss_skull');
+        expect.soft(icon > 0 && icon + 1 < shade ? marks.slice(icon - 1, icon + 2) : [],
+          phase + ' kills grouped at their native positions').toEqual(kills.map(tag));
+        expect.soft(paint.filter(v => mark(v) === 'icon.boss_skull').length, phase + ' one kills skull').toBe(1);
+        expect.soft(behind(kills), phase + ' native kills plate, skull and count under shade').toEqual([]);
+        const pause = hud.controls.filter(c => c.id === 'pause');
+        expect(pause).toHaveLength(1);
+        const box = pause[0]!.drawn;
+        expect.soft(page.controls.filter(c => c.id === 'pause').map(c => [c.enabled, c.unseen, c.drawn]),
+          phase + ' Pause visible but inert').toEqual([[false, false, box]]);
+        expect.soft(page.controls.filter(c => c.enabled && !c.unseen && laps(c.hit, box)).map(c => c.id),
+          phase + ' no other hit on Pause').toEqual([]);
+      }
       expect.soft(seen.map(v => v.rect), phase + ' exactly two native rows').toEqual(boxes);
       // Look in both directions: painting a sword over the heading or crest
       // is just as wrong as painting the heading over the sword.
@@ -4564,6 +4627,13 @@ for (const [pct, driven] of [[100, false], [125, false], [150, false], [125, tru
         expect(core.handLift(), key).toBe('tap');
       }
       expect(core.act(key), key).toBe(result);
+      if (driven && key === 'run.card.cancel') {
+        // A driven caller can draw immediately, without advance(1). The
+        // question still owns this frame; Cancel is not in the replay yet.
+        const mode = core.ui().handMode;
+        expect(['pick', 'banish']).toContain(mode);
+        read('Cancel queued', mode, 1, 1);
+      }
       expect(core.step(), key).toBe(true);
     }
     const initial = pct === 100 ? null : 0, last = pct === 100 ? null : 1;
