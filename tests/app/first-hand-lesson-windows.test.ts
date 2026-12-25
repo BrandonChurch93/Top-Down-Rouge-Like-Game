@@ -5352,8 +5352,9 @@ it('upright 150: H2 carries Blight after Lance and each fresh sibling shows New 
 
 // 057:4. The authored homes are not proof of the ink in a ride. Keep the
 // current deal open through targeting, both taps, the question and Cancel.
-for (const [pct, driven] of [[125, false], [125, true], [150, false]] as const) {
-  it('sideways ' + pct + ': ' + (driven ? 'driven' : 'live') + ' first Banish keeps combat equipment and both taps', async () => {
+for (const [pct, driven, second] of [[125, false, false], [125, true, false], [150, false, false], [150, false, true]] as const) {
+  const which = second ? 'second after Lance' : 'first';
+  it('sideways ' + pct + ': ' + (driven ? 'driven' : 'live') + ' ' + which + ' Banish keeps combat equipment and both taps', async () => {
     const family = 'sideways_phone', width = 852, height = 393;
     await widths();
     for (const m of ['hand_standard', 'hand_pick_hold', 'hand_pick_banish'])
@@ -5376,22 +5377,45 @@ for (const [pct, driven] of [[125, false], [125, true], [150, false]] as const) 
     expect(win.insets).toEqual({ top: 0, right: 0, bottom: 0, left: 0 });
     expect(core.fixed()).toBe(false);
     expect(core.banner()).toBeNull();
-    const offers = structuredClone(first.cards), start = structuredClone(core.replay()!.inputs);
+    const draw = (f: LayoutFile) => compose(f, lay, {
+      words, nameOf, overScene: true, deviceScale: win.deviceScale, shut: core.shut,
+      cut: p => !!COMMITTED.parts[p], well: (p, r) => wellOf(COMMITTED, p, r), iconWidth: (p, h) => iconWidth(COMMITTED, p, h),
+    });
+    const seenLessons = () => core.ui().lessonsSeen?.filter(k => k === FIRST_CARD || k === CARD_TOOLS) ?? [];
+    const plain = (s: string) => s.replace(/[\s\u2060]+/gu, ' ').trim();
+    const deal = second ? FIRST + 1 : FIRST;
+    if (second) {
+      expect(first.cards[0]).toMatchObject({ item: 'knight_lance', rank: 1 });
+      expect(seenLessons()).toEqual([]);
+      const source = held('level_up', 'hand_standard')!;
+      const actual = bound('level_up', source, core.state(), core.ui(), true, m => held('level_up', m),
+        core.view(), core.flashing(), 'presenter', false, () => {});
+      const laid = overRide(underBanner('level_up', core.saveStands(), actual, held)!);
+      const seal = core.prepareHand(source, laid), page = draw(laid);
+      expect(page.items.flatMap(v => v.kind === 'text' && v.alpha > 0 ? [plain(v.text)] : [])).toContain(plain(words(FIRST_CARD)));
+      expect(seal).toBeTruthy();
+      seal!(page)!.submit(page, { visible: () => true, render: p => p });
+      tap(page, PICK, 'input');
+      const next = toHand(core, FIRST);
+      expect([next.handNo, next.op, core.state()!.xp.level, core.state()!.xp.handsShown]).toEqual([deal, 1, 3, 2]);
+      expect(core.replay()!.inputs.filter(i => i.type === 'pick').map(i => i.position)).toEqual([0]);
+      expect(seenLessons()).toEqual([FIRST_CARD]);
+      expect(firstHandLesson(core.state()!, core.ui())?.keys).toEqual([CARD_TOOLS]);
+    }
+    const offers = structuredClone(handOf(core)!.cards), start = structuredClone(core.replay()!.inputs);
     const standing = () => {
       const s = core.state()!;
       return [s.clock.tick, s.build, s.charges, s.stats.cards, s.meta.start.loan];
     };
     const kept = structuredClone(standing());
-    expect(offers.map(c => c.item)).toEqual(['knight_lance', 'blight_curse', 'relic_trolls_heart']);
-    expect(core.state()!.meta.start.loan).not.toBe('blight_curse');
+    const target = second ? 'iron_bulwark' : 'blight_curse';
+    expect(offers.map(c => c.item)).toEqual(second ? ['censer', target, 'longbow'] : ['knight_lance', target, 'relic_trolls_heart']);
+    expect(core.state()!.meta.start.loan).not.toBe(target);
     expect(offers).toHaveLength(3);
-    expect(offers[1]).toMatchObject({ item: 'blight_curse', isNew: true });
-    expect(core.state()!.build.weapons.map(w => [w.item, w.rank])).toEqual([['greatsword', 1]]);
+    expect(offers[1]).toMatchObject({ item: target, isNew: true });
+    const weapons = second ? ['greatsword', 'knight_lance'] : ['greatsword'];
+    expect(core.state()!.build.weapons.map(w => [w.item, w.rank])).toEqual(weapons.map(id => [id, 1]));
     expect(core.state()!.build.relics).toHaveLength(0);
-    const draw = (f: LayoutFile) => compose(f, lay, {
-      words, nameOf, overScene: true, deviceScale: win.deviceScale, shut: core.shut,
-      cut: p => !!COMMITTED.parts[p], well: (p, r) => wellOf(COMMITTED, p, r), iconWidth: (p, h) => iconWidth(COMMITTED, p, h),
-    });
     type Page = ReturnType<typeof draw>;
     type Ink = Page['items'][number];
     const painted = (v: Ink) => v.alpha > 0 && v.rect.width > 0 && v.rect.height > 0
@@ -5414,10 +5438,14 @@ for (const [pct, driven] of [[125, false], [125, true], [150, false]] as const) 
     }
     const sword = (v: Ink) => v.kind === 'rect' && v.art?.address === itemAddress('greatsword');
     expect(native.filter(sword)).toHaveLength(1);
+    for (const [i, id] of weapons.entries()) {
+      const marks = native.filter(v => inside(v.rect, boxes[i]!));
+      expect(marks.filter(v => v.kind === 'rect' && v.art?.address === itemAddress(id))).toHaveLength(1);
+    }
     expect(native.filter(v => v.kind === 'rect' && (v.art || v.piece?.part === 'pips'))
-      .every(v => inside(v.rect, boxes[0]!))).toBe(true);
+      .every(v => weapons.some((_, i) => inside(v.rect, boxes[i]!)))).toBe(true);
     expect(native.flatMap(v => v.kind === 'rect' && v.piece?.part === 'pips' ? [v.piece.state] : []))
-      .toEqual(['diamond filled', ...Array(4).fill('diamond empty')]);
+      .toEqual(weapons.flatMap(() => ['diamond filled', ...Array(4).fill('diamond empty')]));
     expect(native.every(v => v.alpha === 1 && !v.fade && !v.ends && (!v.clip || inside(v.rect, v.clip)))).toBe(true);
 
     let underneath: Ink[] | undefined;
@@ -5429,7 +5457,7 @@ for (const [pct, driven] of [[125, false], [125, true], [150, false]] as const) 
       expect(core.screen(), phase).toMatchObject({ id, moment });
       expect([ui.handMode, ui.handOpen, ui.handDetail ?? null, ui.handMoment?.name ?? null, ui.lesson?.device], phase)
         .toEqual([mode, open, null, driven ? null : 'rest', 'touch']);
-      expect([h.handNo, h.op, h.cards, h.banishAsk, standing()], phase).toEqual([FIRST, 1, offers, question ? 1 : null, kept]);
+      expect([h.handNo, h.op, h.cards, h.banishAsk, standing()], phase).toEqual([deal, 1, offers, question ? 1 : null, kept]);
       if (!question) expect(takesPress(core, h), phase).toBe(true);
       const inputs = core.replay()!.inputs;
       expect(inputs.slice(0, start.length), phase).toEqual(start);
@@ -5442,7 +5470,14 @@ for (const [pct, driven] of [[125, false], [125, true], [150, false]] as const) 
       const captured: LayoutFile[] = [];
       const actual = bound(id, room.file, core.state(), ui, !core.fixed(), room.sibling, core.view(), core.flashing(),
         'presenter', false, driven ? 'driven' : f => { captured.push(f); });
-      const page = draw(overRide(underBanner(id, core.saveStands(), actual, held)!));
+      const laid = overRide(underBanner(id, core.saveStands(), actual, held)!);
+      const prepare = second && actions === 2 ? core.prepareHand(file, laid) : null;
+      const page = draw(laid);
+      if (second && actions === 2) {
+        const frame = prepare?.(page);
+        expect.soft(!!frame, phase + ': restored visible hand').toBe(true);
+        frame?.submit(page, { visible: () => true, render: p => p });
+      }
       expect(file, phase).toEqual(disk);
       const cards = page.controls.filter(c => c.id.startsWith('card:'));
       const offersOnPage = cards.filter(c => c.name !== 'card pane');
@@ -5494,6 +5529,22 @@ for (const [pct, driven] of [[125, false], [125, true], [150, false]] as const) 
         expect.soft(tools.map(c => c.id), phase).toEqual(['reroll', 'hold', 'banish', 'skip'].map(k => 'run.card.tool_' + k));
         const bottom = Math.max(...offersOnPage.map(c => c.drawn.y + c.drawn.height));
         expect.soft(tools.every(c => c.drawn.y > bottom && inside(c.drawn, lay.safe)), phase + ': tools below cards').toBe(true);
+        if (second) {
+          expect(seenLessons(), phase).toEqual([FIRST_CARD]);
+          const labels = ink.slice(field + 1, end).flatMap(v => v.kind === 'text' ? [v] : []);
+          const lesson = mode === 'pick' ? CARD_TOOLS : 'run.card.pick_banish';
+          const lines = labels.filter(t => plain(t.text) === plain(words(lesson)));
+          expect.soft(lines.map(t => [t.sizePx, t.fit ?? 1, !!t.fade, !!t.ends]), phase + ': full instruction')
+            .toEqual([[24, 1, false, false]]);
+          expect.soft(labels.some(t => plain(t.text) === plain(words(FIRST_CARD))), phase).toBe(false);
+          for (const [i, row] of offersOnPage.entries()) {
+            expect.soft(inside(row.hit, lay.safe) && row.hit.width >= 48 && row.hit.height >= 48
+              && !offersOnPage.slice(i + 1).some(c => laps(row.hit, c.hit)), phase + ': grip ' + i).toBe(true);
+            const name = plain(nameOf(offers[i]!.item!));
+            expect.soft(labels.filter(t => plain(t.text) === name && inside(t.rect, row.drawn)
+              && !t.fade && !t.ends && (t.fit ?? 1) === 1), phase + ': ' + name).toHaveLength(1);
+          }
+        }
         if (question) expect.soft(ink.slice(0, end).map(tag), phase + ': same hand under question').toEqual(underneath?.map(tag));
         else if (mode === 'banish' && open === 1) underneath = ink;
       }
@@ -5512,8 +5563,8 @@ for (const [pct, driven] of [[125, false], [125, true], [150, false]] as const) 
         const modal = ink.slice(end + 1);
         const clean = (s: string) => s.replace(/[\s\u2060]+/gu, ' ').trim();
         const text = modal.flatMap(v => v.kind === 'text' ? [v.text] : []);
-        expect.soft(clean(text.join(' ')), phase).toContain(clean(words('run.card.banish_new', { item: nameOf('blight_curse') })));
-        expect.soft(modal.filter(v => v.kind === 'rect' && v.art?.address === itemAddress('blight_curse')), phase).toHaveLength(1);
+        expect.soft(clean(text.join(' ')), phase).toContain(clean(words('run.card.banish_new', { item: nameOf(target) })));
+        expect.soft(modal.filter(v => v.kind === 'rect' && v.art?.address === itemAddress(target)), phase).toHaveLength(1);
       }
       return page;
     }
@@ -5535,7 +5586,13 @@ for (const [pct, driven] of [[125, false], [125, true], [150, false]] as const) 
     tap(read('banish', 0, 0), 'card:1', 'screen');
     tap(read('banish', 1, 0), 'card:1', 'input');
     tap(read('banish', 1, 1), 'run.card.cancel', 'input');
-    toHand(core, FIRST - 1);
-    read('pick', 1, 2);
+    toHand(core, deal - 1);
+    const restored = read('pick', 1, 2);
+    if (second) {
+      tap(restored, 'card:1', 'input');
+      until(core, () => handOf(core)?.handNo !== deal, 'second deal ends');
+      expect(seenLessons()).toEqual([FIRST_CARD, CARD_TOOLS]);
+      expect(core.replay()!.inputs.filter(i => i.type === 'pick').map(i => i.position)).toEqual([0, 1]);
+    }
   }, RIDES_LOOP_MS);
 }
