@@ -88,14 +88,24 @@ export function ordinaryTabletRows(selected: File, state: State, ui: RunUiFacts)
   return replaceCovered(selected, { state, ...live }, []);
 }
 
-function replaceCovered(selected: File, live: Ordinary, required: string[]): File {
-  const hud = topFileOf(live.layout, live.textPct), roots = selected.elements;
+export function replaceCovered(selected: File, live: Ordinary | Draw, required: string[]): File {
+  const hud = 'core' in live ? topFileOf(live.core.layout(), live.core.store.textSizePct())
+    : topFileOf(live.layout, live.textPct);
+  const roots = selected.elements;
   const panels = roots.filter(strip), panel = panels[0], dims = roots.filter(e => e.dim === 'play');
   if (!hud || hud.shape !== selected.shape || hud.text_scale !== selected.text_scale
       || !roots[0]?.bleed || dims.length !== 1 || panels.length !== 1 || !panel?.hidden || panel.part !== 'panel.frame'
       || roots.indexOf(panel) <= roots.indexOf(dims[0]!)
       || [...each(roots)].some(e => /^(weapon|relic) slot /.test(e.name) || (strip(e) && e !== panel))) return selected;
   return install(selected, live, hud, panel, dims[0]!, required);
+}
+
+// A CSS-pixel touch tablet can round the centred block's origin by
+// half a pixel. Its pinned HUD still follows the unrounded safe box.
+export function centredTablet({ window, layout }: Pick<Ordinary, 'window' | 'layout'>) {
+  return window.touch && window.deviceScale === 1 && window.width > window.height
+    && layout.family === 'ipad' && equal(layout, layoutWindow(window))
+    && layout.block.width <= layout.safe.width && layout.block.height <= layout.safe.height;
 }
 
 // 037:6, 038:5, 056. An armed tool carries a different title and
@@ -131,12 +141,13 @@ export function tabletToolRows(source: File, ordinary: File, state: State, ui: R
       return ordinary;
     return replaceCovered(ordinary, { state, ...live }, [FIRST_CARD]);
   }
-  if (live.layout.scale !== 1 || live.layout.pxPerUnit !== ref.pxPerPt || live.window.deviceScale !== ref.pxPerPt
+  const centred = route === 'live' && h.banishAsk === null && centredTablet(live);
+  if (!centred && (live.layout.scale !== 1 || live.layout.pxPerUnit !== ref.pxPerPt || live.window.deviceScale !== ref.pxPerPt
       || live.window.width !== ref.width * ref.pxPerPt || live.window.height !== ref.height * ref.pxPerPt
       || live.layout.widthPx !== live.window.width || live.layout.heightPx !== live.window.height
-      || !equal(live.layout.safe, blockRect(live.layout, designBox(family)))) return ordinary;
+      || !equal(live.layout.safe, blockRect(live.layout, designBox(family))))) return ordinary;
   const refInsets = referenceInsets(family);
-  if ((['top', 'right', 'bottom', 'left'] as const).some(k => live.window.insets[k] !== refInsets[k]
+  if (!centred && (['top', 'right', 'bottom', 'left'] as const).some(k => live.window.insets[k] !== refInsets[k]
       || live.layout.insetsPx[k] !== refInsets[k] * ref.pxPerPt)) return ordinary;
   const ask = h.banishAsk, { id, moment } = runScreen(state, ui);
   if ((ask !== null && (mode !== 'banish' || !Number.isInteger(ask) || !h.cards[ask]?.isNew))
@@ -156,7 +167,7 @@ export function tabletToolRows(source: File, ordinary: File, state: State, ui: R
       || [...each(roots)].some(e => /^(weapon|relic) slot /.test(e.name) || e.part === 'plate.lesson'
         || (strip(e) && e !== panel))) return ordinary;
 
-  // Pinned and unpinned origins coincide here. Slide the three pieces
+  // Account for a rounded block origin. Slide the three pieces
   // together by the least distance that clears the rightmost combat rim.
   const head = roots.filter(e => e.name.startsWith('title banner '));
   if (!equal(head.map(e => e.name), ['title banner plate', 'title banner word', 'title banner crest'])
@@ -165,7 +176,8 @@ export function tabletToolRows(source: File, ordinary: File, state: State, ui: R
       || head.some(e => !e.box || e.hidden || e.pin || roots.indexOf(e) >= roots.indexOf(panel))
       || [...each([...head, panel])].some(e => e.control || takesPress(e))) return ordinary;
   const right = Math.max(...hud.elements.filter(e => slot.test(e.name) && e.box).map(e => e.box![0]! + e.box![2]!));
-  const dx = Math.max(0, right + inputs.rule.rows_clear_pt - head[0]!.box![0]!);
+  const shift = (live.layout.safe.x - live.layout.block.x) / live.layout.pxPerUnit;
+  const dx = Math.max(0, right + shift + inputs.rule.rows_clear_pt - head[0]!.box![0]!);
   if (!Number.isFinite(right) || head.some(e => e.box![0]! + dx + e.box![2]! > designBox(family).x + designBox(family).width)) return ordinary;
   const elements = roots.map(e => head.includes(e) ? { ...e, box: e.box!.map((n, i) => i === 0 ? n + dx : n) } : e);
   const candidate = { ...ordinary, elements };

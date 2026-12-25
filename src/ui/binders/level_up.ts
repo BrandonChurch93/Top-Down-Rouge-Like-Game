@@ -1360,9 +1360,12 @@ function firstTabletCaption(elements: LayoutElement[], source: NonNullable<BindC
     // A centred touch deal can have three faces or a fourth open pane.
     // Keep the reference selector independent and reject a retained family
     // on rotation; fittedNewCaptions checks each rim in the real safe box.
-    if (mode !== 'pick' || (open == null && (h.op !== 1 || ui.lesson?.device !== 'touch'
+    const armed = (mode === 'hold' || mode === 'banish') && ask === null && frame?.name === 'rest'
+      && win.deviceScale === 1 && win.width > win.height && !state.build.banished.length;
+    if (!armed && mode !== 'pick') return;
+    if (!armed && open == null && (h.op !== 1 || ui.lesson?.device !== 'touch'
         || frame?.name !== 'rest' || (layout.scale === 1 && win.width === width * win.deviceScale
-          && win.height === height * win.deviceScale)))) return;
+          && win.height === height * win.deviceScale))) return;
     const rule = layoutWindow(win);
     if (rule.family !== 'ipad' || layout.widthPx !== win.width || layout.heightPx !== win.height
         || rule.scale !== layout.scale || rule.pxPerUnit !== layout.pxPerUnit

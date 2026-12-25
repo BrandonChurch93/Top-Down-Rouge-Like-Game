@@ -3,7 +3,7 @@ import { bindHandCaption } from '../ui/binders/g2/hand-caption';
 import { cloisterField } from '../ui/binders/g2/hand-cloister';
 import { xpNeed } from '../sim/cards/xp';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../ui/binders/teach_captions';
-import { traceryChoice } from '../ui/binders/g2/hand-tracery';
+import { reflowPair, traceryChoice } from '../ui/binders/g2/hand-tracery';
 import { compose, type ComposeOptions } from '../ui/compose';
 import { HAND_STANDARD } from '../ui/flow';
 import { loadedLayout, type LayoutFile } from '../ui/layouts';
@@ -112,7 +112,14 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
   if (state && h?.kind === 'hand' && h.handNo === 1 && h.op === 1 && (pct === 100 || pct === 125)
       && core.layout().family === 'ipad' && facts.lesson?.device === 'touch' && facts.lessonsSeen
       && !facts.lessonsSeen.includes(FIRST_CARD) && !facts.lessonsSeen.includes(CARD_TOOLS)
-      && state === core.state() && facts === core.ui() && core.handSubmittedPair()) openingPair.add(state);
+      && state === core.state() && facts === core.ui() && core.handSubmittedPair()) {
+    openingPair.add(state);
+    if (facts.handMode === 'pick' && facts.handMoment?.name === 'rest'
+        && options.overScene && options.deviceScale === core.window().deviceScale) {
+      const fitted = reflowPair(ordinary, draw, keyOf);
+      if (fitted) return { fitted, ordinary };
+    }
+  }
   // Only the opening touch fit can trade its covered strip for the live
   // HUD rows. Tracery proves the contact and fits the lessons first; the
   // field must survive its key, prepare and seal. Keep ordinary independent.
