@@ -54,7 +54,8 @@ export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, 
         || (!question && state.run.gateTick < h.inputFrom)
         || (h.handNo === 2 && (mode !== 'pick' || question || h.cards.some(c => c.held)))) return page;
     if (route === 'driven') {
-      if (m != null || pct !== 100 || !reference || live.window.name !== 'phoneUpright') return page;
+      if (m != null || (pct !== 100 && !(h.handNo === 1 && (pct === 125 || pct === 150)))
+          || !reference || live.window.name !== 'phoneUpright') return page;
     } else if (route !== 'live' || pct !== 150 || !m || !zeroPhone(live)) return page;
   }
   if (question && (mode !== 'banish' || !h.cards[h.banishAsk!]?.isNew)) return page;
