@@ -1347,15 +1347,24 @@ function firstTabletCaption(elements: LayoutElement[], source: NonNullable<BindC
       || frame.parts.flight != null || frame.parts.slotLit || frame.parts.cards.length !== h.cards.length)) return;
   const live = LiveLesson.geometry(ui.lesson, state, ui);
   const { width, height, pxPerPt } = referenceSize('ipad');
-  if (!live || !live.window.touch || live.window.deviceScale !== pxPerPt
-      || live.window.width !== width * pxPerPt || live.window.height !== height * pxPerPt
-      || live.layout.family !== 'ipad' || live.layout.scale !== 1 || live.layout.pxPerUnit !== pxPerPt) return;
+  if (!live?.window.touch || live.layout.family !== 'ipad') return;
   // Keep attached keys and the paid redraw confined to the ordinary deal.
   if ((live.textPct !== 100 || mode !== 'pick') && (h.op !== 1 || ui.lesson?.device !== 'touch')) return;
   if (live.textPct === 150 ? open == null || !Number.isInteger(open) || !h.cards[open] : open != null) return;
   if (!carriesCaptionForm(source, mode, ask, live)) return;
-  const safe = blockRect(live.layout, designBox('ipad')), actual = live.layout.safe;
-  if (safe.x !== actual.x || safe.y !== actual.y || safe.width !== actual.width || safe.height !== actual.height) return;
+  const { window: win, layout } = live;
+  const same = (a: Rect, b: Rect) => a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
+  if (win.deviceScale === pxPerPt && win.width === width * pxPerPt && win.height === height * pxPerPt) {
+    if (layout.scale !== 1 || layout.pxPerUnit !== pxPerPt || !same(blockRect(layout, designBox('ipad')), layout.safe)) return;
+  } else {
+    // A live touch pane can sit in a centred, scaled block. Reject a retained
+    // family on rotation; fittedNewCaptions checks each rim in the real safe box.
+    if (open == null || mode !== 'pick') return;
+    const rule = layoutWindow(win);
+    if (rule.family !== 'ipad' || layout.widthPx !== win.width || layout.heightPx !== win.height
+        || rule.scale !== layout.scale || rule.pxPerUnit !== layout.pxPerUnit
+        || !same(rule.block, layout.block) || !same(rule.safe, layout.safe)) return;
+  }
   fittedNewCaptions(elements, source, state, h.cards, entering, width, height, live.layout, open);
 }
 
