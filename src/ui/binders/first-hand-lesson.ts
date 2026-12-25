@@ -123,7 +123,7 @@ import { cardTold } from '../../sim/cards/told';
 import type { HandCard } from '../../sim/contract/index';
 import type { State } from '../../sim/contract/types';
 import { factsOf as weaponFacts } from '../../sim/weapons/recipes';
-import type { Binder } from '../bind';
+import { bossStands, type Binder } from '../bind';
 import { bodyLines, partnerLine } from '../card-lines';
 import { pctOf } from '../chest-extras';
 import { takesPress } from '../compose';
@@ -135,7 +135,7 @@ import { linesTold } from '../line-break';
 import { LINE_HEIGHT, lineMeasure, needOf, saidBy, widestPiece, wordWidth } from '../own-words';
 import { sizeAt } from '../text-size';
 import { referenceGrid } from '../transept-reference';
-import { blockRect, designBox, referenceSize, textScales } from '../window-rule';
+import { blockRect, designBox, layoutWindow, referenceSize, textScales } from '../window-rule';
 import type { Family } from '../window-rule';
 import { nameOf } from '../words';
 import { PANE } from './hand-detail';
@@ -1240,13 +1240,26 @@ function portraitFit(due: LessonNow, hand: LayoutFile, lesson: LayoutFile, base:
       || state.xp.handsShown !== deal.handNo || state.xp.handQueue.length || state.run.gateTick < deal.inputFrom
       || state.run.pause !== null || state.run.end !== null || state.run.frozen || ui.controllerLost
       || ui.handMode !== 'pick' || ui.handFocus != null || ui.handDetail != null
-      || ui.handLessonBefore || ui.handMoment != null || ui.lesson?.device !== 'touch'
+      || ui.handLessonBefore || ui.lesson?.device !== 'touch'
       || (chain && (chain.from !== FIRST || chain.to !== FIRST))
       || mismatchedLessonFiles(due, hand, lesson, base, family, scale)) return null;
   const live = LiveLesson.geometry(ui.lesson, state, ui), ref = referenceSize(family);
+  const m = ui.handMoment, unit = m ? 1 : ref.pxPerPt;
   if (!live?.window.touch || live.layout.family !== family || live.textPct !== pctOf(scale)
-      || live.layout.scale !== 1 || live.layout.pxPerUnit !== ref.pxPerPt || live.window.deviceScale !== ref.pxPerPt
-      || live.window.width !== ref.width * ref.pxPerPt || live.window.height !== ref.height * ref.pxPerPt) return null;
+      || live.layout.scale !== 1 || live.layout.pxPerUnit !== unit || live.window.deviceScale !== unit
+      || live.window.width !== ref.width * unit || live.window.height !== ref.height * unit) return null;
+  // The moment-free reference keeps its own grid. Only the ordinary,
+  // fully risen live hand can share these forms with uprightGear at 1x.
+  if (m) {
+    const { window, layout } = live, rule = layoutWindow(window), p = m.parts;
+    if (!chain || deal.level !== deal.handNo + 1 || state.xp.level !== deal.level || bossStands(state)
+        || m.name !== 'rest' || m.before !== null || m.chosen !== null || m.stage.centre !== 0
+        || p.rays !== 'turning' || p.swap !== null || p.flight != null || p.slotLit || p.tools !== 1
+        || p.cards.length !== deal.cards.length || p.cards.some(c => c.light !== 1 || c.rise !== 1 || c.fall !== 0 || c.pulse !== null)
+        || window.name !== null || rule.family !== family || layout.widthPx !== window.width || layout.heightPx !== window.height
+        || (['top', 'right', 'bottom', 'left'] as const).some(k => window.insets[k] !== 0 || layout.insetsPx[k] !== 0)
+        || (['x', 'y', 'width', 'height'] as const).some(k => layout.block[k] !== rule.block[k] || layout.safe[k] !== rule.safe[k])) return null;
+  }
   const stock = fileOf(HAND_SCREEN, HAND_STANDARD.moment, family, live.textPct);
   const slots = (f: LayoutFile) => [...handCards(f.elements), ...handTools(f.elements)]
     .map(el => [el.name, el.role, ...boxesOf(el)]);
@@ -1399,6 +1412,16 @@ function portraitFit(due: LessonNow, hand: LayoutFile, lesson: LayoutFile, base:
     const was = rest?.[at]?.box, now = shown[at]!.box!;
     if (!was || now[X]! > was[X]! || right(now) < right(was) || now[Y]! > was[Y]!
         || footOf(now) < footOf(was) || end !== top) return null;
+  }
+  // The tools plate sits BELOW the second deal. Preserve its native gap
+  // to the last card instead of anchoring the stack at the standard
+  // hand's top: otherwise uprightGear cannot centre it below the HUD.
+  if (m && second) {
+    const last = guides.at(-1)?.box;
+    if (!last || !last.every(Number.isFinite) || footOf(last) < top || footOf(last) >= frame[Y]!) return null;
+    const down = footOf(last) - top;
+    for (const row of rows) row.box = lowered(row.box!, down);
+    top += down;
   }
   if (top >= (second ? frame[Y]! : span.floor) || meetsAnew(hand, span, 0, shown)
       || !holdsBodies([shown[at]!], [deal.cards[at]!], hand, state)) return null;
