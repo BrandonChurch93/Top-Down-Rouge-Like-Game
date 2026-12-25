@@ -29,6 +29,23 @@ function zeroPhone({ window: win, layout: lay }: NonNullable<ReturnType<typeof L
     && (['x', 'y', 'width', 'height'] as const).every(k => lay.block[k] === rule.block[k] && lay.safe[k] === rule.safe[k]);
 }
 
+// On a portrait tablet the hand is centred in a narrower block, but the
+// combat rows stay pinned to the safe area. Require the full height fit
+// and the actual window rule, whether the deal started here or resumed.
+function portraitTablet({ window: win, layout: lay }: NonNullable<ReturnType<typeof LiveLesson.geometry>>) {
+  const { safe, block } = lay;
+  if (!win.touch || win.name !== null || win.deviceScale !== 1 || win.width >= win.height
+      || lay.family !== 'upright_phone' || lay.scale <= 1 || lay.pxPerUnit !== lay.scale
+      || lay.widthPx !== win.width || lay.heightPx !== win.height
+      || Object.values(win.insets).some(n => n !== 0) || Object.values(lay.insetsPx).some(n => n !== 0)
+      || Math.abs(block.height - safe.height) > Number.EPSILON * safe.height
+      || block.x < safe.x || block.x + block.width > safe.x + safe.width) return false;
+  const rule = layoutWindow(win);
+  return rule.family === lay.family && rule.scale === lay.scale
+    && (['x', 'y', 'width', 'height'] as const).every(k => block[k] === rule.block[k] && safe[k] === rule.safe[k])
+    && layoutWindow({ ...win, width: win.height, height: win.width }).family === 'ipad';
+}
+
 export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, ui: RunUiFacts,
   route: 'legacy' | 'live' | 'driven' = 'legacy'): LayoutFile {
   const h = state.run.overlay, m = ui.handMoment, mode = ui.handMode;
@@ -50,6 +67,10 @@ export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, 
   const liveFirst = route === 'live' && h.handNo === 1 && (pct === 125 || pct === 150)
     && m != null && live.window.deviceScale === 1 && zeroPhone(live);
   const largeFirst = liveFirst || (route === 'driven' && h.handNo === 1 && (pct === 125 || pct === 150));
+  const tablet = route === 'live' && family === 'upright_phone' && pct === 125 && m != null
+    && mode === 'pick' && !question && !ui.handFocus && ui.toolKeys === undefined
+    && state.meta.capRow.name === 'ipad' && state.meta.start.firstRun && !state.meta.start.modelWay
+    && portraitTablet(live);
   // Keep the original reference first deal. A missing frame alone cannot
   // authorize a driven page or a second deal. Never move a chain or redraw.
   if (route === 'driven' || !reference || h.handNo === 2) {
@@ -59,7 +80,7 @@ export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, 
     if (route === 'driven') {
       if (m != null || (pct !== 100 && !largeFirst)
           || !reference || live.window.name !== 'phoneUpright') return page;
-    } else if (!liveFirst && (route !== 'live' || pct !== 150 || !m || !zeroPhone(live))) return page;
+    } else if (!tablet && !liveFirst && (route !== 'live' || pct !== 150 || !m || !zeroPhone(live))) return page;
   }
   if (h.banishAsk !== null) {
     // Answering switches off the tool immediately. Until the next step
@@ -120,11 +141,12 @@ export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, 
   frame.box![3] = bottom(panel) - rim;
   frame.children = head.map(e => !e.box ? e : placed(e, e === crest ? lift : top(e) + move));
 
-  // Borrow combat readouts on the larger first deal and the live 1x second deal at 150%.
+  // Both tablet deals need the combat pins behind the shade, not the
+  // hand's level and health above it and a second strip inside the panel.
   // The 125% hand omits kills and the 150% hand has no pins. Replace, never append:
   // the clock stays out and the play shade covers Pause, not the gear.
   let field = hand.filter(e => e.pin || e === hand[0]);
-  if (largeFirst || (route === 'live' && h.handNo === 2 && pct === 150
+  if (tablet || largeFirst || (route === 'live' && h.handNo === 2 && pct === 150
       && m != null && live.window.deviceScale === 1 && zeroPhone(live))) {
     const ground = hand[0];
     const names = new Set([
