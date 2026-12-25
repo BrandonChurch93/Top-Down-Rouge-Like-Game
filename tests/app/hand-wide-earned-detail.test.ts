@@ -15,7 +15,7 @@ import type { ComposeOptions } from '../../src/ui/compose';
 import type { LayoutFile } from '../../src/ui/layouts';
 import { thinUnder } from '../../src/ui/slots-thin';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
-import { keyIntent } from '../../src/app/inputs/keyboard';
+import { capCode, keyIntent, ownKeys } from '../../src/app/inputs/keyboard';
 import { TapWatch } from '../../src/app/inputs/tap';
 import { underBanner } from '../../src/app/leave-banner';
 import { LiftChoice } from '../../src/app/lift-choice';
@@ -398,7 +398,7 @@ it('PC150: keyboard focus discloses the earned mount stage, gain and benefit bef
   choose(active, slot);
 });
 
-function badges(c: Core, page: Composed) {
+function badges(c: Core, page: Composed, rounding = 0) {
   const state = c.state()!, h = hand(c)!;
   for (const id of ['reroll', 'hold', 'banish', 'skip'] as const) {
     const host = target(page, 'run.card.tool_' + id);
@@ -410,7 +410,11 @@ function badges(c: Core, page: Composed) {
     expect(boxes, id).toHaveLength(1);
     const box = boxes[0]!.rect;
     expect(inside(box, c.layout().safe)).toBe(true);
-    expect(lines(page, value).filter(t => inside(t.rect, box)), id + ': ' + value).toHaveLength(1);
+    // A centred text box can coincide with the entire badge yet differ
+    // by one rounding step at fractional scale (e.g. 2/3).
+    expect(lines(page, value).filter(({ rect }) => inside(rect, box) ||
+      (rect.width === box.width && rect.height === box.height
+        && Math.abs(rect.x - box.x) <= rounding && Math.abs(rect.y - box.y) <= rounding)), id + ': ' + value).toHaveLength(1);
   }
 }
 function centre(t: Control) {
@@ -5046,6 +5050,8 @@ import { faceBearing, faceTold } from '../../src/app/inputs/face';
 import { mouseRamp } from '../../src/app/inputs/mouse';
 import { PointerVoice } from '../../src/app/inputs/pointer-voice';
 import { reachTold } from '../../src/app/inputs/pointer-column';
+import { handBalcony } from '../../src/ui/binders/g2/hand-balcony';
+import { guildHand } from '../../src/ui/binders/g2/hand-guild';
 
 async function mouseDesk(width: number, height: number, parked: boolean, inset = 0, deviceScale = 1, hidden = 0) {
   await widths();
@@ -5250,7 +5256,7 @@ async function mouseDesk(width: number, height: number, parked: boolean, inset =
         && under(page, mid) === t && under(page, centre(t)) === t
         && row.every(u => u === t || (!meets(t.hit, u.hit) && !meets(t.drawn, u.drawn))), label + ' ' + t.id).toBe(true);
     }
-    badges(c, page);
+    badges(c, page, parked ? Number.EPSILON * layout.widthPx : 0);
     const pictures = page.items.filter((i): i is Exclude<Item, { kind: 'text' }> => i.kind !== 'text' && whole(i));
     // The focused detail can name the rank separately. Count only each
     // card's own face and its overhanging rim, including any body repeat.
@@ -5442,6 +5448,34 @@ for (const n of [1, 2] as const) {
       const card = target(page, 'card:' + i);
       return fresh.filter(t => meets(t.rect, card.drawn) || card.over.includes(t)).length;
     })).toEqual([1, 1, 1]);
+  }, RIDES_LOOP_MS);
+  it('PC150 parked mouse H' + n + ': scaled geometry grants neither a key landing nor a controller opening', async () => {
+    for (const [width, height] of [[1920, 1080], [960, 540]] as const) {
+      const { c, passive } = await parkedMouse(width, height, n);
+      const screen = c.screen(), state = c.state()!, layout = c.layout();
+      const sibling = (m: string) => loadedLayout(screen.id, m, family, pct);
+      const source = sibling(screen.moment!)!;
+      const lesson = (m: string, size = pct) => loadedLayout('teach_captions', m, family, size);
+      const bind = () => bound(screen.id, source, state, c.ui(), true, sibling, c.view(), c.flashing());
+      c.setAttached({ keyboard: true, controller: false });
+      c.setRideDevice('keys');
+      const ring = new Focus().on(screen, passive.page.controls);
+      c.handFocus(target(passive.page, ring!));
+      const ui = c.ui(), handNow = hand(c), carried = bind();
+      const current = () => c.ui() === ui && c.state() === state && c.layout() === layout && hand(c) === handNow
+        && ui.lesson?.device === 'keys' && ui.handMoment?.name === 'rest' && !c.halted() && !c.fading();
+      const request = { state, layout, source, carried, ui, current, bindings: c.bindings(), capCode, ownKeys };
+      const second = lesson(HAND_MOMENTS.second);
+      const staged = n === 1 ? handBalcony({ ...request, screen, sibling, first: lesson(HAND_MOMENTS.first),
+        second, base: lesson(HAND_MOMENTS.first, handRoomPct()), view: c.view(), flashing: c.flashing(),
+        owner: 'keys', ring, clear: current(), pressed: false }) : guildHand({ ...request, lesson: second });
+      expect(!!staged, 'keys ' + width).toBe(layout.scale === 1);
+      c.handFocus(null);
+      c.setAttached({ controller: true, pad: 'Xbox 360' });
+      c.setRideDevice('controller');
+      expect(c.ui().lesson?.device).toBe('controller');
+      expect(platesOf(bind().elements), 'pad ' + width).toHaveLength(layout.scale === 1 ? 1 : 0);
+    }
   }, RIDES_LOOP_MS);
   for (const [width, height] of [[960, 540], [1280, 720], [1920, 1080]] as const) {
     it('PC150 parked mouse ' + width + ': H' + n + ' teaches ' + (n === 1 ? FIRST_CARD : CARD_TOOLS), async () => {

@@ -23,7 +23,7 @@ import { LiveLesson, type BayButtons, type RunUiFacts } from '../../run-moments'
 import { inkAir, kitInset } from '../../sheet-inset';
 import { capsOf, hangOf, paintedClear, stemRows, TAIL_CLEAR_PX, tailRow, wordInk } from '../../strip-words';
 import { sizeAt } from '../../text-size';
-import { referenceSize, textScales, unitsPerPt, type WindowLayout } from '../../window-rule';
+import { fullComputerBlock, referenceSize, textScales, unitsPerPt, type WindowLayout } from '../../window-rule';
 import { firstHandLesson, handRoom, handRoomPct } from '../first-hand-lesson';
 import { handCards, handHeading, handWordsDrop } from '../hand-parts';
 import type { Bindings, Keys } from '../remap_keys';
@@ -396,10 +396,7 @@ function plan(f: Cut, landing?: Landing, finish?: Finish, mouse = false): Layout
   check(screen.id === HAND_STANDARD.id && screen.moment === HAND_STANDARD.moment
     && f.screen.id === screen.id && f.screen.moment === screen.moment
     && source && carried && source.elements !== carried.elements && first && second && base
-    && layout.family === 'computer' && layout.pxPerUnit === 1 && layout.scale === 1
-    && layout.widthPx === across && layout.heightPx === high
-    && [layout.block, layout.safe].every(r => r.x === 0 && r.y === 0 && r.width === across && r.height === high)
-    && Object.values(layout.insetsPx).every(v => v === 0)
+    && fullComputerBlock(layout) && (layout.scale === 1 || mouse)
     && [source, carried].every(file => file.shape === 'computer' && file.screen_id === screen.id
       && file.screen.endsWith(', ' + screen.moment) && file.text_scale === scale && !('lessonLane' in file)));
   check(same(firstHandLesson(state, ui)?.keys, [FIRST_CARD, CARD_TOOLS])

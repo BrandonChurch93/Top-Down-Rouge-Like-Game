@@ -157,6 +157,17 @@ export function blockRect(layout: WindowLayout, box: Rect): Rect {
   return { x: layout.block.x + (box.x - design.x) * k, y: layout.block.y + (box.y - design.y) * k, width: box.width * k, height: box.height * k };
 }
 
+/** LR515 (g), half to full reference at DPR 1. Only here do the pinned
+ * HUD and the centred hand share the same projection without extra air. */
+export function fullComputerBlock(layout: WindowLayout): boolean {
+  const { scale, widthPx, heightPx, insetsPx } = layout;
+  const ref = referenceSize('computer');
+  return layout.family === 'computer' && layout.pxPerUnit === scale && scale <= 1
+    && widthPx >= ref.width / 2 && widthPx === ref.width * scale && heightPx === ref.height * scale
+    && insetsPx.left === 0 && insetsPx.right === 0 && insetsPx.top === 0 && insetsPx.bottom === 0
+    && [layout.block, layout.safe].every(r => r.x === 0 && r.y === 0 && r.width === widthPx && r.height === heightPx);
+}
+
 export const PINS = ['top_left', 'top', 'top_right', 'left', 'centre', 'right', 'bottom_left', 'bottom', 'bottom_right', 'span_top', 'span_bottom'] as const;
 export type Pin = (typeof PINS)[number];
 
