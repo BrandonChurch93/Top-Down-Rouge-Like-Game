@@ -19,7 +19,7 @@ import { LiveLesson, type BayButtons, type RunUiFacts } from '../../run-moments'
 import { kitInset } from '../../sheet-inset';
 import { capsOf, paintedClear, tailOf, tailRow, wordInk } from '../../strip-words';
 import { sizeAt } from '../../text-size';
-import { referenceSize, textScales, unitsPerPt, type WindowLayout } from '../../window-rule';
+import { fullComputerBlock, referenceSize, textScales, unitsPerPt, type WindowLayout } from '../../window-rule';
 import { nameOf } from '../../words';
 import { firstHandLesson, handLessonPlates } from '../first-hand-lesson';
 import { handCards, handHeading, handWordsDrop } from '../hand-parts';
@@ -318,7 +318,7 @@ export function ordinaryGuild(source: LayoutFile, carried: LayoutFile, state: St
       || hand?.kind !== 'hand' || hand.handNo !== FIRST + 1 || hand.op !== 1 || ui.handMoment?.name !== 'rest'
       || !ui.lesson || !ui.lessonsSeen || ui.lessonsSeen.includes(CARD_TOOLS)) return null;
   const room = LiveLesson.geometry(ui.lesson, state);
-  if (!room || room.textPct !== 150 ||
+  if (!room || room.textPct !== 150 || (room.layout.scale !== 1 && room.window.touch) ||
       source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, source.shape, room.textPct)) return null;
   const lesson = loadedLayout('teach_captions', HAND_MOMENTS.second, source.shape, room.textPct);
   try {
@@ -397,9 +397,9 @@ function fit(f: Table, carried = f.carried) {
     && frame.parts.roll === 1 && frame.parts.tools === 1 && frame.stage.centre === 0 && frame.stage.words?.light === 1
     && frame.parts.cards.length === h.cards.length && frame.parts.cards.every(c => c.rise === 1 && c.light === 1 && !c.fall && c.pulse === null)
     && screen.id === HAND_STANDARD.id && screen.moment === HAND_STANDARD.moment
-    && layout.family === 'computer' && layout.scale === 1 && layout.pxPerUnit === 1
-    && layout.widthPx === width && layout.heightPx === height && Object.values(layout.insetsPx).every(v => v === 0)
-    && [layout.block, layout.safe].every(b => !b.x && !b.y && b.width === width && b.height === height)
+    // Face shares the ordinary keys vocabulary. A scaled ordinary draw
+    // cannot authorize a staged keyboard landing or a controller reading.
+    && fullComputerBlock(layout) && (layout.scale === 1 || (ordinary in f && ui.lesson?.device === 'keys'))
     && source.elements !== carried.elements && !platesOf(carried.elements).length
     && [source, carried].every(file => file.screen_id === screen.id && file.screen.endsWith(', ' + screen.moment))
     && lesson && lesson.screen_id === 'teach_captions' && lesson.screen.endsWith(', ' + due.moment)
