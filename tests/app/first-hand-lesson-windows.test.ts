@@ -4698,3 +4698,198 @@ for (const [family, width, height, pct] of [
   expect(second.cards.map(c => c.item)).toEqual(['censer', 'iron_bulwark', 'longbow']);
   faces(second);
 }, RIDES_LOOP_MS);
+
+// 037:6 / 056. The ordinary portrait presenter must keep the combat rows
+// on both earned hands. A driven still has no moment. Distinguish it in
+// argument eleven from the false sent while fading or showing trouble.
+for (const [dpr, pct, driven] of [[1, 150, false], [3, 150, false], [3, 100, true]] as const) {
+  it('upright earned gear ' + (driven ? 'driven' : 'ordinary live') + ' ' + dpr + 'x ' + pct + ': H1 and H2 after Lance', async () => {
+    await widths();
+    const family = 'upright_phone';
+    const win = driven ? windowOf('phoneUpright') : { name: null, width: 393 * dpr, height: 852 * dpr,
+      deviceScale: dpr, touch: true, insets: { top: 0, right: 0, bottom: 0, left: 0 } };
+    const core = createCore({ seed: showcase.seed, window: win, handMoment: !driven });
+    core.setTextSize(pct);
+    core.setReduceMotion('off');
+    for (const m of ['hand_standard', 'hand_pick_hold', 'hand_pick_banish'])
+      await loadLayout('level_up', formMoment('level_up', m, family, pct), family, pct);
+    await loadLayout('banish_confirm', formMoment('banish_confirm', 'banish_new', family, pct), family, pct);
+    await loadLayout('hud', 'hud_wave', family, pct);
+    for (const m of Object.values(HAND_MOMENTS)) await loadLayout(LESSONS, m, family, pct);
+    core.setRideDevice('touch');
+    core.act(RIDE);
+    const first = toHand(core, FIRST - 1), lay = core.layout();
+    expect([lay.family, lay.widthPx, lay.heightPx, lay.pxPerUnit, core.window().deviceScale, core.window().touch,
+      core.store.textSizePct()]).toEqual([family, 393 * dpr, 852 * dpr, dpr, dpr, true, pct]);
+    // The named still owns its reference insets. Only the two live
+    // CSS 393 x 852 windows request zero on every side.
+    const actualWindow = core.window();
+    expect([actualWindow.name, actualWindow.width, actualWindow.height, actualWindow.insets])
+      .toEqual([driven ? 'phoneUpright' : null, 393 * dpr, 852 * dpr,
+        driven ? windowOf('phoneUpright').insets : { top: 0, right: 0, bottom: 0, left: 0 }]);
+    if (!driven) expect(Object.values(lay.insetsPx).every(n => n === 0)).toBe(true);
+    const held = (id: string, m: string) => loadedLayout(id, m, family, pct);
+    const draw = (file: LayoutFile) => compose(file, lay, {
+      overScene: true, words, nameOf, deviceScale: dpr, scroll: {}, shut: core.shut,
+      cut: p => !!COMMITTED.parts[p], well: (p, b) => wellOf(COMMITTED, p, b), iconWidth: (p, size) => iconWidth(COMMITTED, p, size),
+    });
+    type Page = ReturnType<typeof draw>;
+    type Ink = Page['items'][number];
+    const painted = (v: Ink) => v.alpha > 0 && v.rect.width > 0 && v.rect.height > 0
+      && (v.kind === 'text' ? v.color.alpha > 0 && v.text.length > 0
+        : !!(v.piece || v.art || v.fill?.alpha || v.stroke?.alpha || v.wash || v.glow));
+    const slots = (ink: Ink[]) => ink.flatMap(v => v.kind === 'rect'
+      && (v.piece?.part === SLOT_PART || v.piece?.part === 'slot.hud.final') ? [v.rect] : [])
+      .sort((a, b) => a.y - b.y || a.x - b.x);
+    const inside = (a: Rect, b: Rect) => a.x >= b.x && a.y >= b.y
+      && a.x + a.width <= b.x + b.width && a.y + a.height <= b.y + b.height;
+
+    // Rebind the combat HUD from disk after each level, never from the
+    // hand or from the presenter's cached layout. Check the oracle too.
+    function combat(no: number) {
+      const state = core.state()!, wave = layoutFile('hud', 'hud_wave', family, scaleOf(core));
+      const elements = structuredClone(wave.elements);
+      bindHud(elements, state);
+      const homes = elements.filter(e => /^(weapon|relic) slot \d+$/.test(e.name));
+      const native = draw({ ...wave, elements: homes }).items.filter(painted), boxes = slots(native);
+      expect(boxes).toHaveLength(12);
+      const weapons = no === FIRST ? ['greatsword'] : ['greatsword', 'knight_lance'];
+      expect(state.build.weapons.map(w => [w.item, w.rank])).toEqual(weapons.map(id => [id, 1]));
+      expect(state.build.relics).toHaveLength(0);
+      expect(boxes[6]!.y).toBeGreaterThan(boxes[0]!.y);
+      for (const [i, box] of boxes.entries()) {
+        expect([box.x, box.y]).toEqual([boxes[i % 6]!.x, boxes[i < 6 ? 0 : 6]!.y]);
+        expect(inside(box, lay.safe) && !boxes.slice(i + 1).some(other => laps(box, other))).toBe(true);
+        const marks = native.filter(v => laps(v.rect, box)), item = weapons[i];
+        expect(marks.flatMap(v => v.kind === 'rect' && v.art ? [v.art.address] : [])).toEqual(item ? [itemAddress(item)] : []);
+        expect(marks.flatMap(v => v.kind === 'rect' && v.piece?.part === 'pips' ? [v.piece.state] : []))
+          .toEqual(item ? ['diamond filled', ...Array(4).fill('diamond empty')] : []);
+      }
+      expect(native.every(v => v.alpha === 1 && !v.fade && !v.ends && (!v.clip || inside(v.rect, v.clip))
+        && boxes.some(b => laps(b, v.rect)))).toBe(true);
+      return { native, boxes };
+    }
+
+    // Keep the entire path observable on a missing strip. A later deal
+    // must not pass just because the first one had no slots to compare.
+    const faults: string[] = [];
+    function audit(page: Page, ref: ReturnType<typeof combat>, phase: string, question: boolean) {
+      const ink = page.items.filter(painted), actual = slots(ink);
+      const dim = ink.filter(v => v.kind === 'rect' && !v.piece && !v.art && !v.glow && !v.wash
+        && !v.stroke?.alpha && !v.clip && !v.fade && !v.ends && v.fill?.color === 0 && v.alpha === 1
+        && v.rect.x === 0 && v.rect.y === 0 && v.rect.width === lay.widthPx && v.rect.height === lay.heightPx);
+      expect.soft(dim.map(v => v.kind === 'rect' && v.fill?.alpha), phase + ' field/question shades')
+        .toEqual(question ? [0.6, 0.45] : [0.6]);
+      const start = ink.indexOf(dim[0]!), end = question ? ink.indexOf(dim[1]!) : ink.length;
+      const used = ink.filter(v => !dim.includes(v) && ref.boxes.some(b => laps(b, v.rect)));
+      const wrong = ref.boxes.flatMap((b, i) => {
+        const r = actual[i];
+        return r && r.x === b.x && r.y === b.y && r.width === b.width && r.height === b.height
+          ? [] : [(i < 6 ? 'W' : 'R') + (i % 6 + 1)];
+      });
+      if (actual.length !== ref.boxes.length || wrong.length)
+        faults.push(phase + ': ' + actual.length + ' slots; misplaced or absent ' + wrong.join(','));
+      if (used.length !== ref.native.length)
+        faults.push(phase + ': ' + used.length + ' marks in combat homes, expected ' + ref.native.length);
+      if (used.some(v => start < 0 || ink.indexOf(v) <= start || ink.indexOf(v) >= end))
+        faults.push(phase + ': equipment outside the field/question depth interval');
+      // All paint touching a slot, not just recognized gear. This catches
+      // a crest, title or panel crossing it in either draw order, as well
+      // as a wrong icon, pip, opacity or clip on an otherwise correct row.
+      if (!wrong.length && used.length === ref.native.length) {
+        for (const [i, b] of ref.boxes.entries()) {
+          const touches = (v: Ink) => laps(b, v.rect);
+          expect.soft(used.filter(touches), phase + ' combat slot ' + i).toEqual(ref.native.filter(touches));
+        }
+      }
+    }
+    function tap(page: Page, id: string, result: 'screen' | 'input') {
+      const targets = page.controls.filter(t => t.enabled && !t.unseen && t.id === id);
+      expect(targets, id).toHaveLength(1);
+      const target = targets[0]!, r = target.hit, x = r.x + r.width / 2, y = r.y + r.height / 2;
+      expect(page.controls.filter(t => t.enabled && !t.unseen && x >= t.hit.x && y >= t.hit.y
+        && x < t.hit.x + t.hit.width && y < t.hit.y + t.hit.height).map(t => t.id), id).toEqual([id]);
+      if (id !== 'run.card.cancel') {
+        expect(core.handRest(target), id).toBe(true);
+        expect(core.handLift(), id).toBe('tap');
+      }
+      expect(core.act(id), id).toBe(result);
+      expect(core.step(), id).toBe(true);
+    }
+    const charges = structuredClone(core.state()!.charges);
+    function deal(h: HandOverlay) {
+      const no = h.handNo, ref = combat(no), offers = structuredClone(h.cards);
+      const build = structuredClone(core.state()!.build), start = core.replay()!.inputs.length;
+      expect([h.op, offers.length, core.state()!.xp.level, core.state()!.xp.handsShown]).toEqual([1, 3, no + 1, no]);
+      function read(label: string, mode: 'pick' | 'hold' | 'banish', open: number | null, ask = false) {
+        const phase = 'H' + no + ' ' + label, state = core.state()!, ui = core.ui(), hand = handOf(core)!;
+        const id = ask ? 'banish_confirm' : 'level_up';
+        const m = ask ? 'banish_new' : mode === 'pick' ? 'hand_standard' : 'hand_pick_' + mode;
+        expect(core.screen(), phase).toMatchObject({ id, moment: m });
+        expect([hand.handNo, hand.op, hand.banishAsk, ui.handMode, ui.lesson?.device], phase)
+          .toEqual([no, 1, ask ? 1 : null, mode, 'touch']);
+        expect([hand.cards, state.build, state.charges], phase).toEqual([offers, build, charges]);
+        expect([ui.handChain, ui.handFocus ?? null, ui.handLessonBefore ?? null], phase)
+          .toEqual([{ from: 1, to: 1 }, null, null]);
+        expect([ui.handMoment?.name ?? null, ui.handOpen ?? null], phase)
+          .toEqual([driven ? null : 'rest', open]);
+        if (!ask) expect(takesPress(core, hand), phase).toBe(true);
+        const sibling = (moment: string) => held(id, moment);
+        const file = sibling(formMoment(id, m, family, pct))!;
+        const room = roomUnderBanner(id, file, m, core.banner(), sibling);
+        // Compare the ordinary result, never the stock callback's input
+        // for an optional fitted install. A driven page has no install.
+        const captured: LayoutFile[] = [];
+        const ordinary = bound(id, room.file, state, ui, !core.fixed(), room.sibling, core.view(), core.flashing(),
+          'presenter', false, driven ? 'driven' : stock => { captured.push(stock); });
+        // The fitted presenter still gets the stock page, never the move.
+        const stock = bound(id, room.file, state, ui, !core.fixed(), room.sibling, core.view(), core.flashing());
+        expect(captured, phase + ' stock binding').toEqual(driven ? [] : [stock]);
+        if (label === 'initial') {
+          const bypass = bound(id, room.file, state, ui, !core.fixed(), room.sibling, core.view(), core.flashing(),
+            'presenter', false, false);
+          expect(bypass, phase + ' fade/trouble bypass').toEqual(stock);
+        }
+        const page = draw(overRide(underBanner(id, core.saveStands(), ordinary, held)!));
+        if (ask) expect(page.controls.filter(c => c.enabled && !c.unseen).map(c => c.id).sort(), phase)
+          .toEqual(['run.card.banish_confirm', 'run.card.cancel']);
+        audit(page, ref, phase, ask);
+        return page;
+      }
+      const initial = pct === 100 ? null : 0, last = pct === 100 ? null : 1;
+      let page = read('initial', 'pick', initial);
+      if (no !== FIRST) return;
+      expect(offers[1]!.isNew).toBe(true);
+      const hold = 'run.card.tool_hold', banish = 'run.card.tool_banish';
+      tap(page, hold, 'screen');
+      tap(read('Hold', 'hold', initial), hold, 'screen');
+      tap(read('Hold off', 'pick', initial), banish, 'screen');
+      tap(read('Banish', 'banish', initial), banish, 'screen');
+      tap(read('Banish off', 'pick', initial), banish, 'screen');
+      page = read('Banish again', 'banish', initial);
+      if (last !== null) {
+        tap(page, 'card:1', 'screen');
+        page = read('second open', 'banish', last);
+      }
+      tap(page, 'card:1', 'input');
+      tap(read('question', 'banish', last, true), 'run.card.cancel', 'input');
+      toHand(core, no - 1);
+      page = read('Cancel', 'pick', last);
+      expect(core.replay()!.inputs.slice(start).map(i => 'position' in i ? [i.type, i.position] : [i.type]))
+        .toEqual([['banish', 1], ['cancel']]);
+      if (last !== null) {
+        tap(page, PICK, 'screen');
+        page = read('Lance open', 'pick', initial);
+      }
+      if (!driven) presentHand(core);
+      tap(page, PICK, 'input');
+    }
+    expect(first.cards[0]).toMatchObject({ item: 'knight_lance', rank: 1 });
+    deal(first);
+    const second = toHand(core, FIRST);
+    expect(second.handNo).toBe(FIRST + 1);
+    expect(core.replay()!.inputs.filter(i => i.type === 'pick').map(i => i.position)).toEqual([0]);
+    deal(second);
+    expect(faults).toEqual([]);
+  }, RIDES_LOOP_MS);
+}
