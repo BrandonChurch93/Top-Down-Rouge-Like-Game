@@ -16,7 +16,7 @@ import { LINE_HEIGHT, saidBy, wordWidth } from '../../own-words';
 import { LiveLesson, type RunUiFacts } from '../../run-moments';
 import { capsOf, deepTail, hangOf, paintedClear, stemRows, tailRow, wordInk } from '../../strip-words';
 import { sizeAt } from '../../text-size';
-import { referenceSize, unitsPerPt, type WindowLayout } from '../../window-rule';
+import { fullComputerBlock, referenceSize, unitsPerPt, type WindowLayout } from '../../window-rule';
 import { firstHandLesson, underLesson } from '../first-hand-lesson';
 import { besideRow } from '../hand-detail';
 import { handCards, handHeading, handWordsDrop, laysNew } from '../hand-parts';
@@ -148,8 +148,8 @@ function waveGear(state: State) {
     ? gear : null;
 }
 
-// H10 still retires the colliding strip. At the reference window the HUD
-// and the block share a coordinate system; test the whole bay before lending
+// H10 still retires the colliding strip. On a full computer block the HUD
+// and the hand share a coordinate system; test the whole bay before lending
 // any gear. Never bind a second set of bars, depths, choices or lessons.
 export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: State, ui: RunUiFacts, presenter: boolean) {
   const h = state.run.overlay, m = ui.handMoment, focus = ui.handFocus;
@@ -216,9 +216,12 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
   } else if (screen.moment !== (armed ? 'hand_pick_' + mode : HAND_STANDARD.moment)
       || source !== loadedLayout(screen.id, screen.moment, 'computer', live.textPct)) return null;
   const { layout } = live;
-  if (layout.family !== 'computer' || layout.scale !== 1 || layout.pxPerUnit !== 1
-      || layout.widthPx !== width || layout.heightPx !== height || Object.values(layout.insetsPx).some(n => n !== 0)
-      || ![layout.block, layout.safe].every(b => !b.x && !b.y && b.width === width && b.height === height)) return null;
+  if (!fullComputerBlock(layout)) return null;
+  // Below reference size only the settled opening loses its rack. The
+  // question has its own visible strip; leave it and moving deals alone.
+  if (layout.scale < 1 && (!presenter || question || live.window.deviceScale !== 1
+      || ui.lesson?.device !== 'keys' || m?.name !== 'rest' || ui.handLessonBefore
+      || h.op !== 1 || state.run.gateTick < h.inputFrom)) return null;
   const due = firstHandLesson(state, ui), teachers = platesOf(file.elements);
   let list = file.elements;
   const keys = [FIRST_CARD, CARD_TOOLS];
