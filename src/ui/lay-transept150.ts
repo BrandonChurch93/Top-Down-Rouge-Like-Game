@@ -548,10 +548,6 @@ function table150(original: LayoutFile, file: LayoutFile, state: State, ui: RunU
   const nameLeft = gearEnd + clear, stageLeft = pill.box![0] + pill.box![2] + clear;
   const nameRoom = [nameLeft, readTop, pill.box![0] - clear - nameLeft, restHeight];
   const stageRoom = [stageLeft, readTop, plate.box![0] + w - clear - stageLeft, restHeight];
-  const openReads = faces.map(o => insetDeal ? [] : [
-    ...(!second && o.mount ? [pocket(file, [[fact(o.mount.gains)]], leftRoom)] : []),
-    pocket(file, [[fact(o.partner!)]], rightRoom),
-  ]);
   const sheets = faces.map(o => {
     if (insetDeal) {
       // Keep all detail, including the gain, with its own hold only.
@@ -582,18 +578,22 @@ function table150(original: LayoutFile, file: LayoutFile, state: State, ui: RunU
         ...(extra.length ? [pocket(file, extra, leftRoom)] : [])];
     }
     const first = [named(o.card.item!), ...(o.element ? [fact(o.element)] : [])];
-    const heading = [first], extra = o.body.slice(1).map(l => [fact(l)]);
+    const heading = [first], extra = o.body.slice(1).map(l => [fact(l)]), partner = [[fact(o.partner!)]];
     if (o.mount) {
       heading.push([fact(o.mount.stageWord), fact(o.mount.name)]);
+      // Pair the two short lines. The benefit may need both rows on the left.
+      partner.unshift([fact(o.mount.gains)]);
       extra.push([fact(o.mount.benefit)]);
     }
-    return [pocket(file, heading, headRoom), pocket(file, [[fact(o.partner!)]], rightRoom),
+    return [pocket(file, heading, headRoom), pocket(file, partner, rightRoom, o.mount ? step : undefined),
       ...(extra.length ? [pocket(file, extra, leftRoom)] : [])];
   }).concat(order.map((id, i) => [pocket(file, [[key('run.card.help_' + id)]],
     banded ? shoulder : second ? (i < order.length / 2 ? rightRoom : leftRoom) : headRoom)]));
   const contact = draw?.contact;
   need(contact !== 'mixed' && (!draw || !detail || contact), 'mixed contact');
-  let sheet = openReads[ui.handOpen];
+  // 037:4. The open rim, even after a tap, is not a request for detail.
+  // Focus uses the ordinary pane. Only a held read owns these pockets.
+  let sheet: E[] = [];
   if (!draw && detail) {
     const at = 'card' in detail ? detail.card : [...cards, ...tools].findIndex(e => e.name === detail.tool);
     need(('card' in detail ? !!cards[at] : at >= cards.length) && sheets[at], 'detail owner');
