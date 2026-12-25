@@ -120,11 +120,12 @@ export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, 
   frame.box![3] = bottom(panel) - rim;
   frame.children = head.map(e => !e.box ? e : placed(e, e === crest ? lift : top(e) + move));
 
-  // Only the larger first capture or 1x live fallback borrows the combat readouts. Its 125%
-  // hand omits kills and its 150% hand has no pins. Replace, never append:
+  // Borrow combat readouts on the larger first deal and the live 1x second deal at 150%.
+  // The 125% hand omits kills and the 150% hand has no pins. Replace, never append:
   // the clock stays out and the play shade covers Pause, not the gear.
   let field = hand.filter(e => e.pin || e === hand[0]);
-  if (largeFirst) {
+  if (largeFirst || (route === 'live' && h.handNo === 2 && pct === 150
+      && m != null && live.window.deviceScale === 1 && zeroPhone(live))) {
     const ground = hand[0];
     const names = new Set([
       'experience bar', 'health bar', 'health', 'level plate', 'level seal', 'level', 'level seal star',
