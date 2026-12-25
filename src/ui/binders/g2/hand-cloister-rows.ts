@@ -6,16 +6,16 @@ import type { HandCard, State } from '../../../sim/contract/types';
 import styles from '../../../data/ui/styles.json';
 import { iconWidth } from '../../beside';
 import { bindHud, bossStands, each, rankPlaces } from '../../bind';
-import { compose, type Composed } from '../../compose';
-import { HAND_STANDARD, runScreen } from '../../flow';
+import { compose, takesPress, type Composed } from '../../compose';
+import { formMoment, HAND_STANDARD, runScreen } from '../../flow';
 import { topFileOf } from '../../hud-top';
 import { itemOf } from '../../item-art';
 import { COMMITTED, lay as resolvePiece, wellOf } from '../../kit-register';
 import inputs from '../../lay-hand.inputs.json';
-import type { LayoutElement, LayoutFile as File } from '../../layouts';
+import { loadedLayout, type LayoutElement, type LayoutFile as File } from '../../layouts';
 import { LiveLesson, type RunUiFacts } from '../../run-moments';
 import { SLOT_PART } from '../../strip-words';
-import { blockRect, designBox, pinnedRect, referenceSize, type Rect } from '../../window-rule';
+import { blockRect, designBox, pinnedRect, referenceInsets, referenceSize, type Rect } from '../../window-rule';
 import { nameOf, words } from '../../words';
 import { handRoomPct } from '../first-hand-lesson';
 import { FIRST } from '../teach_captions';
@@ -94,9 +94,72 @@ export function ordinaryTabletRows(selected: File, state: State, ui: RunUiFacts)
   return install(selected, { state, ...live }, hud, panel, dims[0]!, []);
 }
 
+// 037:6, 038:5, 056. An armed tool carries a different title and
+// the question carries its own copy of that hand. Keep both away from
+// the standard pick's lesson and contact selectors. No new input owner.
+export function tabletToolRows(source: File, ordinary: File, state: State, ui: RunUiFacts,
+  route: 'driven' | 'live'): File {
+  const h = state.run.overlay, mode = ui.handMode, m = ui.handMoment;
+  if ((mode !== 'hold' && mode !== 'banish') || h?.kind !== 'hand' || h.handNo !== FIRST || h.op !== 1 || h.level !== FIRST + 1
+      || h.cards.length !== 3 || h.cards.some(c => c.held || !c.item)
+      || (h.banishAsk === null && state.run.gateTick < h.inputFrom)
+      || state.run.pause || state.run.end || state.run.frozen || state.xp.handQueue.length || bossStands(state)
+      || state.xp.handsShown !== FIRST || state.xp.level !== h.level || state.build.banished.length
+      || ui.handChain?.from !== 1 || ui.handChain.to !== 1 || ui.controllerLost || ui.handLessonBefore
+      || ui.handOpen != null || ui.handDetail || ui.handFocus || ui.lesson?.device !== 'touch') return ordinary;
+  if (route === 'driven' ? m != null : !m || m.name !== 'rest'
+      || m.step !== null || m.steps !== null || m.before || m.by !== null || m.chosen !== null
+      || m.parts.swap !== null || m.parts.flight != null || m.parts.slotLit || m.parts.tools !== 1
+      || m.stage.centre !== 0 || m.parts.cards.length !== h.cards.length
+      || m.parts.cards.some(c => c.light !== 1 || c.rise !== 1 || c.fall !== 0 || c.pulse !== null)) return ordinary;
+
+  const live = LiveLesson.geometry(ui.lesson, state, ui), family = 'ipad', ref = referenceSize(family);
+  if (!live || !live.window.touch || live.textPct !== handRoomPct() || live.layout.family !== family
+      || live.layout.scale !== 1 || live.layout.pxPerUnit !== ref.pxPerPt || live.window.deviceScale !== ref.pxPerPt
+      || live.window.width !== ref.width * ref.pxPerPt || live.window.height !== ref.height * ref.pxPerPt
+      || live.layout.widthPx !== live.window.width || live.layout.heightPx !== live.window.height
+      || !equal(live.layout.safe, blockRect(live.layout, designBox(family)))) return ordinary;
+  const refInsets = referenceInsets(family);
+  if ((['top', 'right', 'bottom', 'left'] as const).some(k => live.window.insets[k] !== refInsets[k]
+      || live.layout.insetsPx[k] !== refInsets[k] * ref.pxPerPt)) return ordinary;
+  const ask = h.banishAsk, { id, moment } = runScreen(state, ui);
+  if ((ask !== null && (mode !== 'banish' || !Number.isInteger(ask) || !h.cards[ask]?.isNew))
+      || id !== (ask === null ? HAND_STANDARD.id : 'banish_confirm')
+      || !moment || moment !== (ask === null ? 'hand_pick_' + mode : 'banish_new')
+      || source !== loadedLayout(id, formMoment(id, moment, family, live.textPct), family, live.textPct)
+      || ordinary.shape !== family || ordinary.screen_id !== id || ordinary.text_scale !== source.text_scale
+      || source.elements === ordinary.elements || 'lessonLane' in source) return ordinary;
+  const hud = topFileOf(live.layout, live.textPct), roots = ordinary.elements;
+  const panels = roots.filter(strip), panel = panels[0], shades = roots.filter(e => e.dim), [shade, veil] = shades;
+  if (!hud || hud.shape !== family || hud.text_scale !== source.text_scale || !roots[0]?.bleed
+      || panels.length !== 1 || !panel || panel.part !== 'panel.frame' || panel.children?.[0]?.name !== 'build strip'
+      || panel.children.length !== 1 || !shade || shade.dim !== 'play' || shade.hidden || roots.indexOf(panel) <= roots.indexOf(shade)
+      || (ask === null ? shades.length !== 1 : shades.length !== 2 || veil?.dim !== 'panel'
+        || roots.indexOf(veil) <= roots.indexOf(panel) || veil.hidden || veil.children
+        || !equal(veil, source.elements.find(e => e.dim === 'panel')))
+      || [...each(roots)].some(e => /^(weapon|relic) slot /.test(e.name) || e.part === 'plate.lesson'
+        || (strip(e) && e !== panel))) return ordinary;
+
+  // Pinned and unpinned origins coincide here. Slide the three pieces
+  // together by the least distance that clears the rightmost combat rim.
+  const head = roots.filter(e => e.name.startsWith('title banner '));
+  if (!equal(head.map(e => e.name), ['title banner plate', 'title banner word', 'title banner crest'])
+      || !equal(head, source.elements.filter(e => e.name.startsWith('title banner ')))
+      || head[0]?.part !== 'header.plate' || head[1]?.text_key !== 'run.card.pick_' + mode
+      || head.some(e => !e.box || e.hidden || e.pin || roots.indexOf(e) >= roots.indexOf(panel))
+      || [...each([...head, panel])].some(e => e.control || takesPress(e))) return ordinary;
+  const right = Math.max(...hud.elements.filter(e => slot.test(e.name) && e.box).map(e => e.box![0]! + e.box![2]!));
+  const dx = Math.max(0, right + inputs.rule.rows_clear_pt - head[0]!.box![0]!);
+  if (!Number.isFinite(right) || head.some(e => e.box![0]! + dx + e.box![2]! > designBox(family).x + designBox(family).width)) return ordinary;
+  const elements = roots.map(e => head.includes(e) ? { ...e, box: e.box!.map((n, i) => i === 0 ? n + dx : n) } : e);
+  const candidate = { ...ordinary, elements };
+  const placed = install(candidate, { state, ...live, veil }, hud, panel, shade, ['run.card.pick_' + mode]);
+  return placed === candidate ? ordinary : placed;
+}
+
 // Shared measured ink only. The callers establish their own distinct
 // source, lesson and contact requirements.
-type Ordinary = { state: State } & NonNullable<ReturnType<typeof LiveLesson.geometry>>;
+type Ordinary = { state: State; veil?: E | undefined } & NonNullable<ReturnType<typeof LiveLesson.geometry>>;
 export function install(selected: File, d: Draw | Ordinary, hud: File, panel: E, shade: E, required: string[],
   join?: Join, make?: (file: File) => Composed): File {
   const { state } = d, h = state?.run.overlay;
@@ -132,7 +195,10 @@ export function install(selected: File, d: Draw | Ordinary, hud: File, panel: E,
 
   // Measure the actual foreground with all overhangs, including the
   // read, counts and pill. Only the field itself and its dim are behind.
-  const front = roots.filter((e, i) => i !== 0 && e !== shade && e !== panel);
+  // Only the question's plain shade may span the homes. Measure its
+  // panel and controls, and keep the shade in every full-page comparison.
+  const veil = 'core' in d ? undefined : d.veil;
+  const front = roots.filter((e, i) => i !== 0 && e !== shade && e !== panel && e !== veil);
   if ([...each(front)].some(e => e.part === SLOT_PART)) return selected;
   const picture = (elements: E[]) => compose({ ...selected, elements }, lay, {
     overScene: true, nameOf, words, scroll: {},

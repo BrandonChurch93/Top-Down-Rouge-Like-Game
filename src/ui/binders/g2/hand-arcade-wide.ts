@@ -6,7 +6,7 @@ import { toolTold } from '../../../sim/cards/told';
 import type { State } from '../../../sim/contract/types';
 import { bindHud } from '../../bind';
 import type { Line } from '../../card-lines';
-import { HAND_STANDARD, runScreen } from '../../flow';
+import { formMoment, HAND_STANDARD, runScreen } from '../../flow';
 import { HAND_DEPTHS } from '../../hand-moment';
 import { COMMITTED, clearOf, lay } from '../../kit-register';
 import inputs from '../../lay-hand.inputs.json';
@@ -154,16 +154,22 @@ function waveGear(state: State) {
 export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: State, ui: RunUiFacts, presenter: boolean) {
   const h = state.run.overlay, m = ui.handMoment, focus = ui.handFocus;
   const mode = ui.handMode, armed = mode === 'hold' || mode === 'banish';
+  const question = source.screen_id === 'banish_confirm';
   // Alcove rebinds without a presenter to verify every non-tooltip element.
   if ((!presenter && !(m && focus && 'tool' in focus)) || ui.handDetail || ui.handOpen != null
       || ui.controllerLost || (!armed && mode !== 'pick')
-      || source.screen_id !== HAND_STANDARD.id || source.shape !== 'computer' || source.text_scale !== 1
+      || (!question && source.screen_id !== HAND_STANDARD.id) || source.shape !== 'computer' || source.text_scale !== 1
       || source.elements === file.elements || 'lessonLane' in source || 'lessonLane' in file
-      || h?.kind !== 'hand' || h.handNo !== 1 || h.level !== state.xp.level || h.banishAsk !== null
+      || h?.kind !== 'hand' || h.handNo !== 1 || h.level !== state.xp.level
       || state.xp.handsShown !== h.handNo || state.xp.handQueue.length || state.stats.cards !== 0
       || state.run.pause || state.run.frozen || state.run.end
       || (ui.handChain && (ui.handChain.from !== 1 || ui.handChain.to !== 1))
       || h.cards.length !== 3 || !h.cards.every(c => c.item && c.isNew && !c.held)) return null;
+  if (question) {
+    const ask = h.banishAsk;
+    if (!presenter || mode !== 'banish' || !ui.handChain || focus || h.level !== h.handNo + 1
+        || ask === null || !Number.isInteger(ask) || !h.cards[ask] || ui.promptCaps?.by !== 'keys') return null;
+  } else if (h.banishAsk !== null) return null;
   if (armed && (ui.lesson?.device !== 'keys' || h.op !== 1 || state.run.gateTick < h.inputFrom
       || ui.handLessonBefore || (m && m.name !== 'rest')
       || !file.elements.some(e => lit(e) && e.kind === 'tool' && e.name === 'tool ' + mode
@@ -199,8 +205,15 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
       || m.stage.centre !== 0 || m.stage.words?.light !== 1
       || !m.parts.cards.every(c => c.light === 1 && c.rise === 1))) return null;
   const live = LiveLesson.geometry(ui.lesson, state, ui), screen = runScreen(state, ui);
-  if (!live || live.window.touch || live.textPct !== 100 || screen.id !== HAND_STANDARD.id
-      || screen.moment !== (armed ? 'hand_pick_' + mode : HAND_STANDARD.moment)
+  if (!live || live.window.touch || live.textPct !== 100 || screen.id !== source.screen_id) return null;
+  if (question) {
+    // A driven wide page has no moment. Neither an unnamed still nor
+    // a planning copy can stand in for the actual held question.
+    if (screen.moment !== 'banish_new' || live.window.deviceScale !== 1
+        || (live.window.name !== 'wide' && (live.window.name !== null || !m))) return null;
+    const built = formMoment(screen.id, screen.moment, 'computer', live.textPct);
+    if (built === screen.moment || source !== loadedLayout(screen.id, built, 'computer', live.textPct)) return null;
+  } else if (screen.moment !== (armed ? 'hand_pick_' + mode : HAND_STANDARD.moment)
       || source !== loadedLayout(screen.id, screen.moment, 'computer', live.textPct)) return null;
   const { layout } = live;
   if (layout.family !== 'computer' || layout.scale !== 1 || layout.pxPerUnit !== 1
@@ -222,7 +235,12 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
   const dim = list.findIndex(e => lit(e) && e.dim === 'play');
   const rack = list.findIndex(e => e.name === 'build strip panel');
   const panel = list[rack], strip = panel?.children?.[0];
-  if (outgoing) {
+  // The question binds a hand prefix without H10. Retire the visible
+  // rack in the candidate only. Leave both shades and the answer intact.
+  const shade = question ? list.find(e => lit(e) && e.dim === 'panel') : undefined;
+  if (question && (!shade || list.indexOf(shade) <= rack || shade.children?.length
+      || list.filter(e => lit(e) && e.dim === 'panel').length !== 1)) return null;
+  if (outgoing || question) {
     if (!panel || !lit(panel) || panel.part !== 'panel.frame' || panel.children?.length !== 1
         || !strip || !lit(strip) || list.filter(e => e.name === panel.name).length !== 1) return null;
     list = list.slice();
@@ -239,7 +257,8 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
       return at(e, b.box[0] - gap, b.box[1] - gap, b.box[2] + 2 * gap, b.box[3] + 2 * gap);
     });
     if (gear.some((e, i) => underLesson([e], gear.slice(i + 1), e))
-        || list.slice(dim + 1).some(e => lit(e) && underLesson([e], clear, e))) return null;
+        // Only the question's dim may cross the rows, not the panel itself.
+        || list.slice(dim + 1).some(e => e !== shade && lit(e) && underLesson([e], clear, e))) return null;
     const elements = [...list.slice(0, rack), ...gear, ...list.slice(rack)];
     // Toggling the tool off restores the charges lesson under the same pointer.
     // Use the final occupied row; move only the caption, never the targets.

@@ -5,7 +5,7 @@
 import type { BinderModule } from './bind';
 import { underTrouble } from './binders/g2/banner-room';
 import { ordinaryFirstGear } from './binders/g2/hand-arcade-wide';
-import { ordinaryTabletRows } from './binders/g2/hand-cloister-rows';
+import { ordinaryTabletRows, tabletToolRows } from './binders/g2/hand-cloister-rows';
 import { ordinaryGuild } from './binders/g2/hand-guild';
 import { secondNave } from './binders/g2/hand-nave';
 import { ordinaryTympanum } from './binders/g2/hand-tympanum';
@@ -82,6 +82,15 @@ export function bound(screen: string, file: LayoutFile, state: State | null, ui:
     ? loadedLayout(screen, HAND_STANDARD.moment, file.shape, 100) : null;
   const tablet = native !== null && (file === native || JSON.stringify(file) === JSON.stringify(native));
   const ordinary = bindOne(screen, file, state, ui, live, sibling, view, flashing, tablet);
+  // Only the unshaded presenter's own file. The stock callback belongs
+  // to portrait; here its presence distinguishes live from driven.
+  if ((upright === 'driven' || typeof upright === 'function') && route === 'presenter' && live && state
+      && file.shape === 'ipad' && file.text_scale === 1 && screen === file.screen_id
+      && (screen === HAND_STANDARD.id || screen === 'banish_confirm') && !underTrouble(sibling)) {
+    const tools = tabletToolRows(file, ordinary, state, ui as RunUiFacts,
+      upright === 'driven' ? 'driven' : 'live');
+    if (tools !== ordinary) return tools;
+  }
   if (tablet && state) return ordinaryTabletRows(ordinary, state, ui as RunUiFacts);
   if (upright !== false && route === 'presenter' && live && state && file.shape === 'upright_phone'
       && screen === file.screen_id && (screen === HAND_STANDARD.id || screen === 'banish_confirm') && !underTrouble(sibling)) {
