@@ -118,7 +118,22 @@ function interior(file: LayoutFile, state: State, card: HandCard, row: Part, pan
   fallback: () => ReturnType<typeof heldMark>) {
   const { kind, item, isNew, rank } = card;
   if (item === null || (kind !== 'weapon' && kind !== 'relic') || row.name !== 'card ' + item) return null;
-  const source = structuredClone(row.children ?? []).filter(placed);
+  // The fitted New badge replaces a second reading on the deal. Keep the
+  // matching rank as a type sample for this private copy of the held pane.
+  const children = structuredClone(row.children ?? []), hand = state.run.overlay;
+  if (isNew && rank === 1 && !card.held && item !== state.meta.start.loan &&
+      hand?.kind === 'hand' && hand.handNo === FIRST && hand.op === FIRST) {
+    const ranks = children.filter(e => e.name.endsWith(' rank words'));
+    const sample = ranks.length === 1 ? ranks[0] : undefined;
+    const badges = children.filter(e => placed(e) && e.text_key === 'run.card.badge_new');
+    if (sample?.hidden === true && sample.text_key === 'run.card.rank_new' &&
+        sample.text === undefined && !sample.children && !sample.icon && !sample.part &&
+        !sample.control && !sample.pin && !sample.clip && !sample.role &&
+        badges.length === 1 && badges[0]?.part && words(sample.text_key) === words('run.card.badge_new')) {
+      delete sample.hidden;
+    }
+  }
+  const source = children.filter(placed);
   const title = one(source, ' name'), art = one(source, ' art'), well = one(source, ' well');
   const change = one(source, ' rank words'), pips = one(source, ' rank'), element = one(source, ' kind');
   const tags = source.filter(e => e.name.startsWith('badge '));
