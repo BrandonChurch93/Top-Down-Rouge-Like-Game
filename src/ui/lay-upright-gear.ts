@@ -47,7 +47,9 @@ export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, 
   if (!live) return page;
   const pct = live.textPct, question = h.banishAsk !== null, { id, moment } = runScreen(state, ui);
   const reference = uprightCarrier(live.window, live.layout) === 'reference';
-  const largeFirst = route === 'driven' && h.handNo === 1 && (pct === 125 || pct === 150);
+  const liveFirst = route === 'live' && h.handNo === 1 && (pct === 125 || pct === 150)
+    && m != null && live.window.deviceScale === 1 && zeroPhone(live);
+  const largeFirst = liveFirst || (route === 'driven' && h.handNo === 1 && (pct === 125 || pct === 150));
   // Keep the original reference first deal. A missing frame alone cannot
   // authorize a driven page or a second deal. Never move a chain or redraw.
   if (route === 'driven' || !reference || h.handNo === 2) {
@@ -57,7 +59,7 @@ export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, 
     if (route === 'driven') {
       if (m != null || (pct !== 100 && !largeFirst)
           || !reference || live.window.name !== 'phoneUpright') return page;
-    } else if (route !== 'live' || pct !== 150 || !m || !zeroPhone(live)) return page;
+    } else if (!liveFirst && (route !== 'live' || pct !== 150 || !m || !zeroPhone(live))) return page;
   }
   if (h.banishAsk !== null) {
     // Answering switches off the tool immediately. Until the next step
@@ -118,7 +120,7 @@ export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, 
   frame.box![3] = bottom(panel) - rim;
   frame.children = head.map(e => !e.box ? e : placed(e, e === crest ? lift : top(e) + move));
 
-  // Only the larger first capture borrows the combat readouts. Its 125%
+  // Only the larger first capture or 1x live fallback borrows the combat readouts. Its 125%
   // hand omits kills and its 150% hand has no pins. Replace, never append:
   // the clock stays out and the play shade covers Pause, not the gear.
   let field = hand.filter(e => e.pin || e === hand[0]);
