@@ -98,14 +98,15 @@ function display(core: Core) {
       ready: forms.state(lay.family,pct) === 'held', kitHolds: () => COMMITTED_FAULTS.length === 0, lackingKey:null }) : null;
     if (offer?.kind === 'wait') throw new Error('kit unexpectedly waiting');
     if (offer?.kind === 'reuse') return current!;
+    const install = offer?.kind === 'install' ? offer : null;
     const choice = onHand && lay.family === 'ipad' ? filigree(ordinary,draw,keyOf,options) : null;
     const fitted = choice?.fitted;
-    const laid = offer?.laid ?? fitted?.laid ?? choice?.ordinary ?? ordinary;
+    const laid = install?.laid ?? fitted?.laid ?? choice?.ordinary ?? ordinary;
     const seal = fitted?.seal ?? (!offer && onHand ? core.prepareHand(room.file,laid) : null);
-    const page = offer?.next ?? composePage(laid);
-    const frame = offer?.receipt ?? seal?.(page) ?? null;
+    const page = install?.next ?? composePage(laid);
+    const frame = install?.receipt ?? seal?.(page) ?? null;
     if (fitted) expect(frame).toBeTruthy();
-    current = { page, frame, source:room.file, laid, key:offer?.key ?? fitted?.key ?? keyOf(laid) };
+    current = { page, frame, source:room.file, laid, key:install?.key ?? fitted?.key ?? keyOf(laid) };
     upright.installed(page);
     const sent: Composed[] = [];
     const surface = { visible: () => visible && current?.page === page && lay === core.layout(),
@@ -224,7 +225,7 @@ async function turned() {
 }
 
 it('earned H1 T150 touch: tablet submission, one layout pause and one Resume keep the portrait hand',async () => {
-  const {c,s,p} = await turned();
+  const {c,p} = await turned();
   const safe = c.layout().safe;
   const controls = p.page.controls.filter(t => t.enabled && !t.unseen);
   expect.soft(controls.map(t=>t.id).sort(),'7 live actions').toEqual([...ids].sort());
