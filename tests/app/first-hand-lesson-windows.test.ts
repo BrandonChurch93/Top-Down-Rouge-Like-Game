@@ -5352,9 +5352,9 @@ it('upright 150: H2 carries Blight after Lance and each fresh sibling shows New 
 
 // 057:4. The authored homes are not proof of the ink in a ride. Keep the
 // current deal open through targeting, both taps, the question and Cancel.
-for (const driven of [false, true]) {
-  it('sideways 125: ' + (driven ? 'driven' : 'live') + ' first Banish keeps combat equipment and both taps', async () => {
-    const family = 'sideways_phone', width = 852, height = 393, pct = 125;
+for (const [pct, driven] of [[125, false], [125, true], [150, false]] as const) {
+  it('sideways ' + pct + ': ' + (driven ? 'driven' : 'live') + ' first Banish keeps combat equipment and both taps', async () => {
+    const family = 'sideways_phone', width = 852, height = 393;
     await widths();
     for (const m of ['hand_standard', 'hand_pick_hold', 'hand_pick_banish'])
       await loadLayout('level_up', formMoment('level_up', m, family, pct), family, pct);
@@ -5420,6 +5420,7 @@ for (const driven of [false, true]) {
       .toEqual(['diamond filled', ...Array(4).fill('diamond empty')]);
     expect(native.every(v => v.alpha === 1 && !v.fade && !v.ends && (!v.clip || inside(v.rect, v.clip)))).toBe(true);
 
+    let underneath: Ink[] | undefined;
     function read(mode: 'pick' | 'banish', open: 0 | 1, actions: 0 | 1 | 2) {
       const h = handOf(core)!, ui = core.ui(), question = actions === 1;
       const phase = mode + '/' + open + '/' + actions;
@@ -5464,6 +5465,38 @@ for (const driven of [false, true]) {
         && v.rect.width === lay.widthPx && v.rect.height === lay.heightPx);
       expect.soft(dim.map(v => v.kind !== 'text' && v.fill?.alpha), phase + ': shades').toEqual(question ? [0.6, 0.45] : [0.6]);
       const field = ink.indexOf(dim[0]!), end = question ? ink.indexOf(dim[1]!) : ink.length;
+      if (pct === 150) {
+        const row = elements.filter(e =>
+          /^(experience bar|health( bar)?|level( plate| seal( star)?)?|(gold|kills)( plate| icon)?|Pause)$/.test(e.name));
+        expect(row).toHaveLength(14);
+        const hud = draw({ ...wave, elements: row }), reading = hud.items.filter(painted);
+        const timer = draw({ ...wave, elements: elements.filter(e => e.name === 'clock') });
+        const time = timer.items.flatMap(v => painted(v) && v.kind === 'text' ? [v.text] : []);
+        expect(time).toHaveLength(1);
+        const pause = hud.controls.filter(c => c.id === 'pause');
+        expect(pause).toHaveLength(1);
+        const box = pause[0]!.drawn;
+        const tag = (v: Ink) => JSON.stringify([v.kind, v.rect, v.alpha,
+          v.kind === 'text' ? v.text : v.piece?.part ?? v.art?.address]);
+        const keys = new Set(reading.map(tag));
+        expect(keys.size).toBe(reading.length);
+        const seen = ink.filter(v => keys.has(tag(v)));
+        expect.soft(seen.map(tag), phase + ': combat readouts once in order').toEqual(reading.map(tag));
+        expect.soft(seen.every(v => ink.indexOf(v) < field && !v.fade && !v.ends && (!v.clip || inside(v.rect, v.clip))),
+          phase + ': intact before shade').toBe(true);
+        expect.soft(ink.some(v => v.kind === 'text' && v.text === time[0]), phase + ': no timer').toBe(false);
+        expect.soft(page.controls.filter(c => c.id === 'pause').map(c => [c.enabled, c.unseen, c.drawn]),
+          phase + ': inert Pause').toEqual([[false, false, box]]);
+        expect.soft(page.controls.some(c => c.enabled && !c.unseen && laps(c.hit, box)), phase + ': Pause clear').toBe(false);
+        const title = ink.filter(v => v.kind === 'text' && v.text === words('run.card.title'));
+        expect.soft(title.map(v => v.rect.x + v.rect.width / 2), phase + ': centered heading').toEqual([width / 2]);
+        const tools = page.controls.filter(c => c.id.startsWith('run.card.tool_'));
+        expect.soft(tools.map(c => c.id), phase).toEqual(['reroll', 'hold', 'banish', 'skip'].map(k => 'run.card.tool_' + k));
+        const bottom = Math.max(...offersOnPage.map(c => c.drawn.y + c.drawn.height));
+        expect.soft(tools.every(c => c.drawn.y > bottom && inside(c.drawn, lay.safe)), phase + ': tools below cards').toBe(true);
+        if (question) expect.soft(ink.slice(0, end).map(tag), phase + ': same hand under question').toEqual(underneath?.map(tag));
+        else if (mode === 'banish' && open === 1) underneath = ink;
+      }
       const inRows = ink.filter(v => !dim.includes(v) && boxes.some(b => laps(b, v.rect)));
       // A missing row must not prevent the later disarm, question or Cancel readings.
       expect.soft(slots(ink).map(v => v.rect).sort(order), phase + ': all twelve laid combat homes').toEqual([...boxes].sort(order));
