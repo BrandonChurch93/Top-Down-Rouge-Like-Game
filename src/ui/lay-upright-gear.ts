@@ -10,13 +10,29 @@ import { formMoment, HAND_STANDARD, runScreen } from './flow';
 import inputs from './lay-hand.inputs.json';
 import { loadedLayout, type LayoutElement as E, type LayoutFile } from './layouts';
 import { LiveLesson, type RunUiFacts } from './run-moments';
+import { layoutWindow, referenceSize } from './window-rule';
 
 const top = (e: E) => e.box![1]!;
 const bottom = (e: E) => top(e) + e.box![3]!;
 
-export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, ui: RunUiFacts): LayoutFile {
+// Native zero-inset phones already have a carrier. Accept the same CSS
+// window at 1x only with its own full layout, not a scaled reference.
+function zeroPhone({ window: win, layout: lay }: NonNullable<ReturnType<typeof LiveLesson.geometry>>) {
+  if (win.deviceScale !== 1) return uprightCarrier(win, lay) === 'zero';
+  const family = 'upright_phone', ref = referenceSize(family);
+  if (!win.touch || win.name !== null || win.width !== ref.width || win.height !== ref.height
+      || lay.family !== family || lay.scale !== 1 || lay.pxPerUnit !== 1
+      || lay.widthPx !== win.width || lay.heightPx !== win.height) return false;
+  const rule = layoutWindow(win);
+  return rule.family === family && rule.scale === lay.scale && rule.pxPerUnit === lay.pxPerUnit
+    && (['top', 'right', 'bottom', 'left'] as const).every(k => win.insets[k] === 0 && lay.insetsPx[k] === 0)
+    && (['x', 'y', 'width', 'height'] as const).every(k => lay.block[k] === rule.block[k] && lay.safe[k] === rule.safe[k]);
+}
+
+export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, ui: RunUiFacts,
+  route: 'legacy' | 'live' | 'driven' = 'legacy'): LayoutFile {
   const h = state.run.overlay, m = ui.handMoment, mode = ui.handMode;
-  if (h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 1 || h.cards.length !== 3
+  if (h?.kind !== 'hand' || (h.handNo !== 1 && h.handNo !== 2) || h.op !== 1 || h.cards.length !== 3
       || state.xp.handsShown !== h.handNo || state.xp.level !== h.level || state.xp.handQueue.length
       || state.run.pause || state.run.frozen || state.run.end || bossStands(state)
       || ui.controllerLost || ui.handDetail || ui.handLessonBefore || ui.lesson?.device !== 'touch'
@@ -28,8 +44,19 @@ export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, 
       || source.elements === page.elements || 'lessonLane' in source) return page;
 
   const live = LiveLesson.geometry(ui.lesson, state, ui), family = source.shape;
-  if (!live || uprightCarrier(live.window, live.layout) !== 'reference') return page;
+  if (!live) return page;
   const pct = live.textPct, question = h.banishAsk !== null, { id, moment } = runScreen(state, ui);
+  const reference = uprightCarrier(live.window, live.layout) === 'reference';
+  // Keep the original reference first deal. A missing frame alone cannot
+  // authorize a driven page or a second deal. Never move a chain or redraw.
+  if (route === 'driven' || !reference || h.handNo === 2) {
+    if (h.level !== h.handNo + 1 || !ui.handChain || ui.handFocus
+        || (!question && state.run.gateTick < h.inputFrom)
+        || (h.handNo === 2 && (mode !== 'pick' || question || h.cards.some(c => c.held)))) return page;
+    if (route === 'driven') {
+      if (m != null || pct !== 100 || !reference || live.window.name !== 'phoneUpright') return page;
+    } else if (route !== 'live' || pct !== 150 || !m || !zeroPhone(live)) return page;
+  }
   if (question && (mode !== 'banish' || !h.cards[h.banishAsk!]?.isNew)) return page;
   if (!moment || id !== (question ? 'banish_confirm' : HAND_STANDARD.id)
       || moment !== (question ? 'banish_new' : mode === 'pick' ? HAND_STANDARD.moment : 'hand_pick_' + mode)) return page;
@@ -58,7 +85,9 @@ export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, 
 
   // Only the narrow centre seal rises above the frame. Keep both
   // sprigs on its rim and move the title's depth marks with its rule.
-  const air = inputs.rule.rows_clear_pt, rim = Math.max(...gear.map(bottom)) + air;
+  // Pinned homes start at safe.y; this unpinned frame starts at block.y.
+  const { safe, block, pxPerUnit } = live.layout;
+  const air = inputs.rule.rows_clear_pt, rim = Math.max(...gear.map(bottom)) + (safe.y - block.y) / pxPerUnit + air;
   const lift = -top(sprig), move = lift + crest.box[3]! + air - top(word);
   const start = rim + bottom(rule) + move, stop = Math.min(...tools.map(top));
   const body = hand.filter(e => !e.hidden && (cards.includes(e) || e.part === 'plate.lesson' || e.name === 'pick step caption'));

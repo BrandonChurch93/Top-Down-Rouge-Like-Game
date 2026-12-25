@@ -61,7 +61,7 @@ export function boundHandFrame(elements: LayoutElement[], frame: RunUiFacts['han
  * To undo: `hand`, `handAtRest`, their two uses below and the three imports they read.
  */
 export function bound(screen: string, file: LayoutFile, state: State | null, ui: RunUi, live: boolean, sibling: (moment: string) => LayoutFile | null = () => null, view?: unknown, flashing?: string, route?: 'presenter', secondPad = true,
-  upright?: false | ((stock: LayoutFile) => void)): LayoutFile {
+  upright?: false | 'driven' | ((stock: LayoutFile) => void)): LayoutFile {
   // SCREENS-run, 24; LR498 (6). The Pause before the last shade is the planning's example, not
   // part of the prompt. Over live play the dim is local (no such shade): bind the HUD as usual.
   if (live && state !== null && screen === LOST) {
@@ -85,8 +85,9 @@ export function bound(screen: string, file: LayoutFile, state: State | null, ui:
   if (tablet && state) return ordinaryTabletRows(ordinary, state, ui as RunUiFacts);
   if (upright !== false && route === 'presenter' && live && state && file.shape === 'upright_phone'
       && screen === file.screen_id && (screen === HAND_STANDARD.id || screen === 'banish_confirm') && !underTrouble(sibling)) {
-    upright?.(ordinary);
-    return uprightGear(file, ordinary, state, ui as RunUiFacts);
+    if (typeof upright === 'function') upright(ordinary);
+    return uprightGear(file, ordinary, state, ui as RunUiFacts,
+      upright === 'driven' ? 'driven' : upright ? 'live' : 'legacy');
   }
   if (live && state && file.shape === 'computer' && screen === file.screen_id && state.run.overlay?.kind === 'hand')
     // The live presenter must start with stock. A refused projection
