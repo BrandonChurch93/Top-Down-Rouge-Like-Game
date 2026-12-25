@@ -7,7 +7,7 @@ import { SKIP_FLOOR_XP } from '../../../sim/cards/index';
 import { toolTold, type ToolTold } from '../../../sim/cards/told';
 import type { State } from '../../../sim/contract/types';
 import type { Line } from '../../card-lines';
-import { HAND_STANDARD, runScreen } from '../../flow';
+import { formMoment, HAND_STANDARD, runScreen } from '../../flow';
 import { HAND_DEPTHS, RANK_WORDS } from '../../hand-moment';
 import { itemOf } from '../../item-art';
 import { COMMITTED, clearOf, frameIn, lay } from '../../kit-register';
@@ -316,17 +316,26 @@ function matches(expected: unknown, actual: unknown): boolean {
 // apply. Change only the line under the name, never the reading or pips.
 function armedOpening(source: LayoutFile, file: LayoutFile, state: State, ui: RunUiFacts): LayoutFile | null {
   const hand = state.run.overlay, mode = ui.handMode;
-  if ((mode !== 'hold' && mode !== 'banish') || source.shape !== 'computer' || source.text_scale !== 1.5
-      || source.screen_id !== HAND_STANDARD.id || source.elements === file.elements
+  if ((mode !== 'hold' && mode !== 'banish') || source.shape !== 'computer' || source.elements === file.elements
       || ui.lesson?.device !== 'keys' || ui.controllerLost
       || ui.handMoment?.name !== 'rest' || ui.handOpen != null || state.run.pause || state.run.end || state.run.frozen
-      || hand?.kind !== 'hand' || hand.op !== 1 || hand.cards.length !== 3 || hand.banishAsk !== null
+      || hand?.kind !== 'hand' || hand.op !== 1 || hand.cards.length !== 3
       || state.run.gateTick < hand.inputFrom || state.xp.handQueue.length) return null;
+  // Banish binds a fresh hand below the panel at every text size.
+  // Only the live new-card form owns that underlay, not a carried question.
+  const ask = hand.banishAsk;
+  if (ask === null) {
+    if (source.screen_id !== HAND_STANDARD.id || source.text_scale !== 1.5) return null;
+  } else if (source.screen_id !== 'banish_confirm' || mode !== 'banish' || !Number.isInteger(ask)
+      || !hand.cards[ask]?.isNew || !hand.cards[ask]?.item) return null;
   const live = LiveLesson.geometry(ui.lesson, state, ui);
-  if (!live || live.textPct !== 150 || live.window.touch || live.window.deviceScale !== 1
-      || !fullComputerBlock(live.layout) || live.layout.scale >= 1
-      || source !== loadedLayout(source.screen_id, 'hand_pick_' + mode, source.shape, live.textPct)) return null;
-  const rows = handCards(file.elements);
+  if (!live || source.text_scale !== live.textPct / 100 || live.window.touch || live.window.deviceScale !== 1
+      || !fullComputerBlock(live.layout) || live.layout.scale >= 1) return null;
+  const moment = ask === null ? 'hand_pick_' + mode : formMoment(source.screen_id, 'banish_new', source.shape, live.textPct);
+  if (source !== loadedLayout(source.screen_id, moment, source.shape, live.textPct)) return null;
+  const end = ask === null ? file.elements.length : file.elements.findIndex(e => e.dim === 'panel');
+  if (end <= 0) return null;
+  const rows = handCards(file.elements.slice(0, end));
   if (rows.length !== hand.cards.length) return null;
   const elements = file.elements.slice();
   for (const [i, row] of rows.entries()) {
