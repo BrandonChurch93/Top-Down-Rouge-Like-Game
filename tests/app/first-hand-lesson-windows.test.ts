@@ -4436,8 +4436,10 @@ for (const pct of [100, 125, 150] as const) for (const action of ['hold', 'banis
 
 // 037:6 / 056: a hand is not a reference for another hand. On the upright
 // phone the lesson can bury the old build strip. It must not bury the HUD.
-for (const pct of [100, 125, 150] as const) {
-  it('upright first deal ' + pct + ': keep the two combat rows through a Banish question and Cancel', async () => {
+// A still and the legacy binder both lack a moment. Only the presenter names the driven route.
+for (const [pct, driven] of [[100, false], [125, false], [150, false], [125, true], [150, true]] as const) {
+  const title = (driven ? 'upright driven first deal ' : 'upright first deal ') + pct;
+  it(title + ': keep the two combat rows through a Banish question and Cancel', async () => {
     await widths();
     const family = 'upright_phone', core = createCore({ window: windowOf('phoneUpright'), seed: showcase.seed, handMoment: false });
     core.setTextSize(pct);
@@ -4450,6 +4452,7 @@ for (const pct of [100, 125, 150] as const) {
     const hand = toHand(core, FIRST - 1), lay = core.layout(), win = core.window();
     expect([lay.family, lay.widthPx, lay.heightPx, lay.pxPerUnit, win.deviceScale, win.touch, core.store.textSizePct()])
       .toEqual([family, 1179, 2556, 3, 3, true, pct]);
+    if (driven) expect([win.name, win.insets]).toEqual(['phoneUpright', { top: 59, right: 0, bottom: 34, left: 0 }]);
     const offers = structuredClone(hand.cards), start = structuredClone(core.replay()!.inputs);
     const gear = () => { const s = core.state()!; return [s.build, s.charges, s.meta.start.loan]; };
     const kept = structuredClone(gear());
@@ -4526,6 +4529,8 @@ for (const pct of [100, 125, 150] as const) {
         .toEqual([FIRST, 1, offers, question ? 1 : null, true, kept]);
       expect([screen.id, screen.moment, ui.handOpen ?? null, ui.handMode, ui.lesson?.device, ui.handMoment ?? null], phase)
         .toEqual([id, moment, open, mode, 'touch', null]);
+      if (driven) expect([ui.handChain, ui.handDetail ?? null, ui.handFocus ?? null], phase)
+        .toEqual([{ from: 1, to: 1 }, null, null]);
       const inputs = core.replay()!.inputs;
       expect(inputs.slice(0, start.length), phase).toEqual(start);
       expect(inputs.slice(start.length).map(i => 'position' in i ? [i.type, i.position] : [i.type]), phase)
@@ -4536,7 +4541,9 @@ for (const pct of [100, 125, 150] as const) {
       expect(file, phase).toEqual(disk);
       const room = roomUnderBanner(id, file, screen.moment, core.banner(), sibling);
       expect(room.file, phase).toBe(file);
-      const actual = bound(id, room.file, core.state(), ui, true, room.sibling, core.view(), core.flashing(), 'presenter', false);
+      const actual = driven
+        ? bound(id, room.file, core.state(), ui, true, room.sibling, core.view(), core.flashing(), 'presenter', false, 'driven')
+        : bound(id, room.file, core.state(), ui, true, room.sibling, core.view(), core.flashing(), 'presenter', false);
       const page = draw(overRide(underBanner(id, core.saveStands(), actual, held)!));
       expect(file, phase).toEqual(disk);
       expect(page.controls.filter(c => c.enabled && c.id.startsWith('card:')).map(c => c.id), phase)
