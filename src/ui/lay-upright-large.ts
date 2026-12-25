@@ -30,7 +30,7 @@ import { lineMeasure, needOf, saidBy, wordWidth } from './own-words';
 import { kitInset } from './sheet-inset';
 import { capsOf, deepTail, lineBase } from './strip-words';
 import { sizeAt } from './text-size';
-import { blockRect, designBox, pinnedRect, textScales, type Rect } from './window-rule';
+import { blockRect, designBox, layoutWindow, pinnedRect, textScales, type Rect } from './window-rule';
 import { hasWords, nameOf, words } from './words';
 
 const family = 'upright_phone', safe = designBox(family);
@@ -97,13 +97,29 @@ function detail(o: Face) {
   return [[title, rank, ...element], stats.slice(0, 1), [...stats.slice(1), partner]];
 }
 
+// Only the enlarged, height-limited portrait of an ordinary tablet deal.
+// Rest is intentional: the route still needs an installed picture during
+// the renewed guard, not a fresh entrance or a cold lookup at rest.
+function turnedTablet(c: TransitDraw['core']) {
+  const win = c.window(), lay = c.layout(), ui = c.ui(), meta = c.state()?.meta;
+  return win.touch && win.name === null && lay.family === family && lay.scale > 1
+    && meta?.capRow.name === 'ipad' && meta.start.firstRun && !meta.start.modelWay
+    && !c.fixed() && !c.review && !ui.handFocus && ui.toolKeys === undefined
+    && c.turnsLaid() > 0 && ui.lesson?.device === 'touch' && ui.handMoment?.name === 'rest'
+    && ui.handMode === 'pick' && Object.values(win.insets).every(n => n === 0)
+    && lay.block.height === lay.safe.height && lay.block.y === Math.round(lay.safe.y)
+    && lay.block.x >= lay.safe.x && right(lay.block) <= right(lay.safe)
+    && layoutWindow({ ...win, width: win.height, height: win.width }).family === 'ipad'
+    && same(lay, layoutWindow(win));
+}
+
 export function uprightLargeWindow(c: TransitDraw['core']) {
   if (c.store.textSizePct() !== 150) return false;
   const win = c.window(), carrier = uprightCarrier(win, c.layout());
   if (carrier === 'zero') return true;
   const hand = c.state()?.run.overlay;
-  return carrier === 'reference' && (win.name === null || win.name === 'phoneUpright')
-    && hand?.kind === 'hand' && hand.handNo === 1 && hand.op === 1;
+  return hand?.kind === 'hand' && hand.handNo === 1 && hand.op === 1
+    && (carrier === 'reference' ? win.name === null || win.name === 'phoneUpright' : turnedTablet(c));
 }
 
 function rect(e: E): Rect {
@@ -128,7 +144,11 @@ function build(original: LayoutFile, draw: TransitDraw, redraw: boolean) {
     && state.run.gateTick >= h.inputFrom && m?.name === 'rest' && !m.before && m.chosen == null && !m.parts.swap
     && m.parts.tools === 1 && m.parts.cards.length === h.cards.length
     && m.parts.cards.every(a => a.light === 1 && a.rise === 1 && !a.fall && a.pulse == null), 'not settled');
-  requireFit(within(lay.block, lay.safe)
+  // LR515 rounds the block origin, not the safe box or block height. For
+  // a height-limited tablet the computed block can therefore straddle one
+  // edge. Measure the paint and hits against the unrounded safe box below.
+  const turned = turnedTablet(c);
+  requireFit(within(turned ? pinnedRect(lay, safe, 'top') : lay.block, lay.safe)
     && file.shape === family && file.text_scale === textScales()[2] && pctOf(file.text_scale) === pct
     && file === loadedLayout(screen.id, screen.moment, family, pct) && file === room.sibling(screen.moment)
     && same(original, bound(screen.id, file, state, ui, true, room.sibling, view, flashing)), 'wrong carrier');
@@ -181,7 +201,7 @@ function build(original: LayoutFile, draw: TransitDraw, redraw: boolean) {
     && tools.every((t, i) => t.name === 'tool ' + order[i]
       && t.children?.some(a => a.part?.startsWith('badge.count') && a.box?.[1] === 0)), 'carrier parts');
   const k = lay.pxPerUnit, origin = blockRect(lay, { x: 0, y: 0, width: 0, height: 0 }).y;
-  const anchored = uprightCarrier(c.window(), lay) === 'reference';
+  const anchored = turned || uprightCarrier(c.window(), lay) === 'reference';
   const hudTop = pinnedRect(lay, rect(bar), 'span_top').y;
   const floor = lay.insetsPx.bottom + rule.inset_plus_pt * k;
   const ready = toolTold(state, h);
@@ -193,10 +213,23 @@ function build(original: LayoutFile, draw: TransitDraw, redraw: boolean) {
       && spent.children.some(e => e.part === 'badge.count' && e.text === '0'), 'spent reroll');
   }
   requireFit(order.every(id => ready[id] === (redraw && id === 'reroll' ? 'used' : 'ready'))
-    && tools.every(e => !e.pin) && (anchored ? first && !redraw && shift === 0 : shift > 0), 'unavailable tool row');
-  for (const t of tools) t.box![1] += shift;
-  const counts = Math.min(...tools.map(t => t.box![1]));
-  const outer = lay.heightPx - Math.max(...tools.map(e => end(blockRect(lay, rect(e)))));
+    && tools.every(e => !e.pin) && (anchored ? first && !redraw && (turned || shift === 0) : shift > 0), 'unavailable tool row');
+  // Pin the whole target to the true bottom. Keep the badge full size;
+  // its centred word needs room inside it for fractional cap placement.
+  for (const t of tools) {
+    if (!turned) { t.box![1] += shift; continue; }
+    t.pin = 'bottom';
+    t.box![1] = safe.y + safe.height - t.box![3];
+    const parts = t.children!, badge = parts.find(e => e.part?.startsWith('badge.count'))!;
+    const [x, y, w, h] = badge.box!;
+    requireFit(badge.style && !badge.hidden && sizeAt(badge, file) <= h - 2 * clear, 'badge room');
+    parts.splice(parts.indexOf(badge), 1,
+      { name: badge.name + ' ground', part: badge.part, box: badge.box },
+      { ...badge, part: undefined, box: [x, y + clear, w, h - 2 * clear] });
+  }
+  const placed = tools.map(e => turned ? pinnedRect(lay, rect(e), 'bottom') : blockRect(lay, rect(e)));
+  const counts = turned ? (Math.min(...placed.map(t => t.y)) - origin) / k : Math.min(...tools.map(t => t.box![1]));
+  const outer = lay.heightPx - Math.max(...placed.map(end));
   requireFit(hudTop === lay.safe.y && hudTop > 0 && outer >= floor
     && Math.abs(outer - Math.max(hudTop, floor)) <= rule.within_pt * k, 'outer margins');
   const heading = key('run.card.title'), plateWidth = width(heading, 'title', q.title_pt) + 2 * p.plate_pad_pt[0];
@@ -427,6 +460,9 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
   // margins. The effect retains exactly its original wrapping width.
   const ownerGap = Math.max(2 * clear, wordGap('ink_name', small), wordGap('ink_text', text));
   const margin = inset - (ownerGap - 2 * clear) / 2, room = safe.width - 2 * margin;
+  // Pay for real breathing room at fractional scale instead of relying
+  // on a gain ending exactly at its parent's last device coordinate.
+  const padEntry = tools[0].pin === 'bottom' ? stroke : 0;
   requireFit(margin >= edgePad, 'owner gutter');
   const entries = faces.map((o): E => {
     const owner = named(o.card.item!), effect = word(o.effect), children: E[] = [];
@@ -439,8 +475,8 @@ function compare(draw: TransitDraw, file: LayoutFile, faces: Face[], hosts: E[],
     const h = Math.max(n * small, lines * text);
     children.push(cell(owner, 'ink_name', fresh, [0, (h - n * small) / 2, a, n * small], n),
       cell(effect, 'ink_text', stat, [span, 0, room - span, h], lines));
-    if (o.mount) children.push(cell(word(o.mount.gains), 'ink_text', fresh, [0, h + clear, room, small]));
-    const size = h + (o.mount ? clear + small : 0);
+    if (o.mount) children.push(cell(word(o.mount.gains), 'ink_text', fresh, [0, h + clear + padEntry, room, small]));
+    const size = h + (o.mount ? clear + padEntry + small : 0) + padEntry;
     return { name: 'entry ' + o.card.item, role: 'read', box: [safe.x + margin, 0, room, size], children };
   });
   const rail: E = { name: 'reading rail', part: 'floor.parchment', box: [safe.x, bottom, safe.width, counts - bottom] };
@@ -663,7 +699,7 @@ function composeProof(file: LayoutFile, draw: TransitDraw) {
 }
 function preflight(file: LayoutFile, draw: TransitDraw, redraw: boolean) {
   const c = draw.core, layout = c.layout(), k = layout.pxPerUnit;
-  const anchored = uprightCarrier(c.window(), layout) === 'reference';
+  const anchored = turnedTablet(c) || uprightCarrier(c.window(), layout) === 'reference';
   const above = redraw || anchored;
   const page = composeProof(file, draw);
   const rows = handCards(file.elements), ink = page.items.filter(visible);
@@ -820,7 +856,8 @@ function preflight(file: LayoutFile, draw: TransitDraw, redraw: boolean) {
   const feet = [...counts, ...rims].map(i => end(i.rect));
   for (const t of tools) {
     const tool = file.elements.find(e => e.name === t.name && e.kind === 'tool')!;
-    requireFit(equal(t.drawn, bounds(tool)) && t.drawn.y >= end(lessonBounds) + guard * k, 'tool box');
+    requireFit(equal(t.drawn, tool.pin === 'bottom' ? pinnedRect(layout, rect(tool), 'bottom') : bounds(tool))
+      && t.drawn.y >= end(lessonBounds) + guard * k, 'tool box');
     feet.push(end(t.hit), end(t.drawn), ...t.over.filter(i => i.alpha).map(i => end(i.rect)));
     for (const child of tool.children ?? []) {
       if (child.hidden) continue;
