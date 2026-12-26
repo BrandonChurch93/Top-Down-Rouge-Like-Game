@@ -91,6 +91,8 @@ export interface LevelLight {
 export interface LevelScene {
   /** The container the caller adds to its stage, under the screens. */
   readonly root: Container;
+  /** Detached ground only behind the held picture, all in device pixels. Detach and drop once before replacement or scene changes; textures remain the scene's. */
+  turnGround?(widthPx: number, heightPx: number, held: { x: number; y: number; width: number; height: number }): { root: Container; drop(): void } | null;
   /**
    * The canvas changed, in device pixels. The logical view is `state.view`; the scene fills the canvas with it, with no bar.
    * `pxPerPt` is the device pixels of one point of the screen (the window's device pixel ratio: 1 on the plan's computer,
