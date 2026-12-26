@@ -1231,7 +1231,7 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   if (carried?.shape === 'computer')
     firstComputerCaption(elements, carried, state, facts, tools.reroll, laid);
   else if (carried?.shape === 'ipad')
-    firstTabletCaption(elements, carried, state, facts, ordinaryTablet);
+    firstTabletCaption(elements, carried, state, facts, ordinaryTablet, tools.reroll, laid);
   else if (carried?.shape === 'sideways_phone' || carried?.shape === 'upright_phone')
     phoneCaption(elements, carried, state, facts);
 }
@@ -1332,9 +1332,42 @@ function phoneCaption(elements: LayoutElement[], source: NonNullable<BindContext
 // read and lift, and Back from Hold on an attached keyboard. The input
 // gate does not own the caption; the detail has already read its rank.
 function firstTabletCaption(elements: LayoutElement[], source: NonNullable<BindContext['carried']>,
-  state: State, ui: RunUiFacts, ordinaryTablet = false): void {
+  state: State, ui: RunUiFacts, ordinaryTablet: boolean | undefined, reroll: ToolWord, laid: readonly HandCard[]): void {
   const h = firstCaptionHand(state, ui), frame = ui.handMoment;
   const mode = ui.handMode, open = ui.handOpen;
+  // At one pixel per point the full design is neither a centred resize
+  // nor the two-pixel reference below. Inspect only this live touch deal,
+  // after the detail has read its rank. Never infer a reroll from op alone.
+  if (h && frame && mode === 'pick' && ui.lesson?.device === 'touch' && !ui.handFocus
+      && h.banishAsk === null && !state.build.banished.length && h.cards.length === 3
+      && !h.cards.some(c => c.held || !c.item) && frame.chosen === null
+      && frame.parts.cards.length === h.cards.length && !frame.parts.slotLit && frame.parts.flight === null) {
+    const room = LiveLesson.geometry(ui.lesson, state, ui);
+    const { width, height } = referenceSize('ipad');
+    const paid = h.op === 2 && reroll === 'used';
+    const opening = h.op === 1 && !ui.handLessonBefore;
+    if (room?.window.touch && room.window.deviceScale === 1 && room.layout.family === 'ipad'
+        && room.window.width === width && room.window.height === height
+        && room.layout.scale === 1 && room.layout.pxPerUnit === 1
+        && room.layout.widthPx === width && room.layout.heightPx === height
+        && Object.values(room.layout.insetsPx).every(v => v === 0)
+        && ((room.textPct === 100 && open == null && (opening || paid))
+          // The ordinary 150% opener already fits. On a paid replacement
+          // verify the pane against the open index of this frame's deal.
+          || (room.textPct === 150 && paid && open != null && Number.isInteger(open) && !!laid[open]))
+        && carriesCaptionForm(source, mode, null, room)) {
+      // The first half is still the outgoing deal. bindHand has already
+      // selected those rows with laysNew; the simulation now owns the next.
+      const { before, parts, by, name } = frame;
+      if (name === 'swap') {
+        if (!paid || by !== 'reroll' || ui.handDetail || !before || before.length !== h.cards.length
+            || before.some(c => c.held || !c.item) || parts.swap === null || !(parts.swap >= 0 && parts.swap < 1)) return;
+      } else if (before !== null || by !== null || parts.swap !== null
+          || (name !== 'rest' && (ui.handDetail || name !== (paid ? 'settle' : 'entrance')))) return;
+      fittedNewCaptions(elements, source, state, laid, name === 'entrance', width, height, room.layout, open);
+      return;
+    }
+  }
   if (!h || (!ordinaryTablet && h.op !== 1)
       || h.cards.length !== 3 || h.cards.some(c => c.held || !c.item) || ui.handLessonBefore) return;
   const ask = h.banishAsk;

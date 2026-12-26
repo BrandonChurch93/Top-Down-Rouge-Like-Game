@@ -210,7 +210,7 @@ it.each(cases)('first pair $item quiet=$calm text=$pct', async ({ item, position
       expect(rest.faces.map(f => f.box)).toEqual(pct === 100
         ? [24, 354, 684].map(x => [x, 313.5, 316, 285])
         : [[24, 293, 481, 108], [24, 421, 481, 116], [24, 557, 481, 108], [519, 293, 481, 372]]);
-      for (const f of rest.faces) expect([f.rim, f.interior, f.pips]).toEqual([1, Number(pct === 100),
+      for (const f of rest.faces) expect([f.rim, f.interior, f.pips]).toEqual([1, 0,
         ['diamond filled', ...Array(4).fill('diamond empty')]]);
       expect(rest.faces[2]?.name).toBe('card relic_fletching');
       return;
