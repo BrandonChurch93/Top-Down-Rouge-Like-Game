@@ -3,6 +3,7 @@ import { arcadePickCue } from '../ui/binders/g2/hand-flight';
 import { itemAddress, itemOf } from '../ui/item-art';
 import { topFileOf } from '../ui/hud-top';
 import { openingRows } from '../ui/binders/g2/hand-cloister';
+import { laysNew } from '../ui/binders/hand-parts';
 import { CARD_TOOLS, FIRST_CARD, platesOf } from '../ui/binders/teach_captions';
 import { bound } from '../ui/bound';
 import { wordWidth } from '../ui/own-words';
@@ -82,10 +83,13 @@ export function marginalia(core: Core, read: () => Live) {
   let releasedBeforeHand = false;
   let arrival: Input['touch'] = null;
   type Departure = { pointer: number; id: string; point: Point; current: Owner;
-    row: LayoutFile['elements'][number]; geometry: string; gate?: number;
+    row?: LayoutFile['elements'][number]; replaced?: Owner; geometry: string; gate?: number;
     before?: object; step?: number; rest?: Input['rest']; tap?: Tap };
   let opening: ((live: Live, point: Point, pointer: number) => Departure | null) | null = null;
   let departure: Departure | null = null;
+  // A cancelled card or a completed redraw can leave the same hand on
+  // screen. Keep its identity only, never the tap or authority to choose.
+  let continuing: Owner | null = null;
   // A separate presentation witness. Never feed this to the refill, the
   // pointer gate, the pick observer, or the account's lesson receipt.
   let rackAt: Point | null = null;
@@ -107,6 +111,7 @@ export function marginalia(core: Core, read: () => Live) {
   }
   const supported = (pct: number) => pct === 100 || pct === 125;
   function interrupt() {
+    continuing = null;
     arrival = opening = departure = null;
     earned.delete(core);
     retireRack();
@@ -395,7 +400,7 @@ export function marginalia(core: Core, read: () => Live) {
     const rowsAt = primary && point && off && before && !front && now.frame === before.frame
       && now.page === before.page && before.visible() && before.frame.current(before.file, before.page)
       ? under(before.page, point) : [];
-    const departing = primary && point && fromFinger && !front && e.type === 'pointerdown'
+    const departing = primary && point && (fromFinger || continuing?.(now)) && !front && e.type === 'pointerdown'
       && e.button === 0 && e.buttons === 1 ? opening?.(now, point, id) : null;
     pointers.add(id);
     if (!primary || !fresh || !front || !point) {
@@ -471,6 +476,11 @@ export function marginalia(core: Core, read: () => Live) {
     const clean = released && accepted === e.pointerId && e.pointerType === 'touch' && e.isPrimary
       && pointers.size === 1 && pointers.has(e.pointerId);
     const overlay = core.state()?.run.overlay;
+    const cancelled = !released && e.type === 'pointercancel' && e.buttons === 0 && e.isPrimary
+      && e.pointerType === 'touch' && departure?.row && departure.pointer === e.pointerId
+      && openingContact(departure, read()) && departure.rest && departure.tap
+      && core.ui().handMoment?.name === 'rest' && !core.ui().handDetail && !core.ui().handFocus
+      && core.ui().handOpen == null ? departure.current : null;
     const refill = overlay?.kind === 'hand' && overlay.op === 2;
     const continued = contact?.pointer === e.pointerId && contact.matches(read());
     if (crosses) {
@@ -495,8 +505,12 @@ export function marginalia(core: Core, read: () => Live) {
     pointers.delete(e.pointerId);
     accepted = null;
     contact = null;
-    if (!clean || (refill && !continued)) interrupt();
-    else touch = true;
+    if (!clean || (refill && !continued)) {
+      const paidPick = clean && departure?.row && departure.gate !== undefined ? departure : null;
+      interrupt();
+      continuing = cancelled;
+      departure = paidPick;
+    } else touch = true;
   }
   function eligible(now: Live) {
     const c = now.input;
@@ -825,20 +839,27 @@ export function marginalia(core: Core, read: () => Live) {
         || view !== core.view() || flashing !== core.flashing() || state.run.end || state.run.frozen || state.run.pause
         || facts.controllerLost || facts.handDetail || facts.handFocus || facts.handOpen != null
         || facts.lesson?.device !== 'touch' || facts.handMode !== 'pick' || core.handSubmittedPair()
-        || h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 1 || h.level !== 2 || h.banishAsk !== null
+        || h?.kind !== 'hand' || h.handNo !== 1 || (h.op !== 1 && h.op !== 2) || h.level !== 2 || h.banishAsk !== null
         || state.xp.handQueue.length || state.build.banished.length || h.cards.length !== 3
         || h.cards.some(c => !c.item || c.held || !c.isNew || c.rank !== 1 || c.item === state.meta.start.loan)
-        || !m || m.parts.swap !== null || m.parts.cards.length !== h.cards.length) return null;
-    const idle = (live: Live) => !pointers.size && touch && !live.input.rest && !live.input.taps.other(NaN);
-    const arrived = (live: Live) => idle(live) && !!token && token === arrival && token === live.input.touch
-      && token.on === null && token.targets === null;
+        || !m || (m.parts.swap !== null) !== (m.name === 'swap') || m.parts.cards.length !== h.cards.length) return null;
+    const quiet = (live: Live) => !pointers.size && !live.input.rest && !live.input.taps.other(NaN);
+    const carried = continuing;
+    const arrived = (live: Live) => quiet(live) && (carried ? carried === continuing && carried(live)
+      : h.op === 1 && touch && !!token && token === arrival && token === live.input.touch
+        && token.on === null && token.targets === null);
+    const replacing = m.name === 'swap' && d?.replaced && d.gate !== undefined && d.rest && d.tap
+      && m.step === 0 && state.run.gateTick === d.gate + 1 && touch && quiet(start) && d.replaced(start);
     if (m.name === 'choice') {
-      if (!d || !d.current(start) || !idle(start) || d.gate !== state.run.gateTick || !d.rest || !d.tap
+      if (!d?.row || !d.current(start) || !quiet(start) || (h.op === 1 && !touch)
+          || d.gate !== state.run.gateTick || !d.rest || !d.tap
           || m.by !== 'pick' || m.chosen === null || d.id !== 'card:' + m.chosen || m.parts.slotLit
           || !m.before || m.before.length !== h.cards.length || h.cards.some((c, i) => c !== m.before![i])
           || m.step === null || (d.before ? d.before !== m.before || m.step < d.step! : m.step !== 0)) return null;
       d.before = m.before;
       d.step = m.step;
+    } else if (m.name === 'swap' || m.name === 'settle') {
+      if (h.op !== 2 || (!replacing && !arrived(start))) return null;
     } else if ((m.name !== 'entrance' && m.name !== 'rest') || m.before !== null
         || !(d ? m.name === 'rest' && openingContact(d, start) : arrived(start))) return null;
 
@@ -849,8 +870,10 @@ export function marginalia(core: Core, read: () => Live) {
     if (!words(rank).trim() || words(rank) !== words(badge)) return null;
     const rows = copy.elements.filter(e => e.role === 'row' && e.name.startsWith('card ') && !e.hidden);
     if (!rows.length || (m.name === 'rest' && rows.length !== h.cards.length)) return null;
+    const visibleCards = m.name === 'swap' && !laysNew(m.parts) ? m.before : h.cards;
+    if (!visibleCards) return null;
     for (const row of rows) {
-      const cards = h.cards.filter(c => row.name === 'card ' + c.item);
+      const cards = visibleCards.filter(c => row.name === 'card ' + c.item);
       const labels = row.children?.filter(e => e.name.endsWith(' rank words') && e.text_key === rank);
       const tags = row.children?.filter(e => e.text_key === badge && !e.hidden);
       const label = labels?.[0], tag = tags?.[0];
@@ -860,7 +883,7 @@ export function marginalia(core: Core, read: () => Live) {
           || (tag.opacity ?? 1) <= 0 || !(tag.box[1]! < 0 && tag.box[1]! + tag.box[3]! > 0)) return null;
       label.hidden = true;
     }
-    if (m.name === 'choice' && d) {
+    if (m.name === 'choice' && d?.row) {
       const hud = topFileOf(lay, 125);
       const gear = copy.elements.filter(e => e.part === 'slot.hud');
       if (gear.length !== 12 || copy.elements.some(e => / (in flight|slot lit|settled)$/.test(e.name))) return null;
@@ -870,16 +893,23 @@ export function marginalia(core: Core, read: () => Live) {
     }
     const geometry = JSON.stringify(make(original).controls);
     if ((d && m.name === 'rest' && d.geometry !== geometry) || geometry !== JSON.stringify(make(copy).controls)) return null;
-    if (d || m.name !== 'rest' || state.run.gateTick < h.inputFrom) return { plan: null, ordinary: copy };
+    if (!replacing && (d || m.name !== 'rest' || state.run.gateTick < h.inputFrom)) return { plan: null, ordinary: copy };
 
     const cards = h.cards.slice(), owns = owner(start), turn = generation;
     const stamp = () => JSON.stringify([h, state.build, state.xp, state.charges, file, lay, facts.lessonsSeen, facts.handChain]);
     const saved = stamp();
-    const current = (live: Live) => owns(live) && core.window() === win && core.ui() === facts
+    const context = (live: Live) => owns(live) && core.window() === win && core.ui() === facts
       && loadedLayout(screen.id, HAND_STANDARD.moment, 'ipad', 125) === file
-      && core.flashing() === flashing && !core.options().reduceMotion
-      && h.cards.length === cards.length && cards.every((c, i) => c === h.cards[i])
+      && core.flashing() === flashing && !core.options().reduceMotion;
+    const current = (live: Live) => context(live) && h.cards.length === cards.length && cards.every((c, i) => c === h.cards[i])
       && saved === stamp();
+    if (replacing) {
+      const outgoing = m.before;
+      departure = null;
+      continuing = live => current(live) && (facts.handMoment?.name !== 'swap'
+        || (facts.handMoment.by === 'reroll' && facts.handMoment.before === outgoing));
+      return { plan: null, ordinary: copy };
+    }
     const ready = (live: Live) => generation === turn && current(live) && openingDevice(live) && arrived(live);
     const key = 'margin:' + keyOf(copy), prepare = core.prepareHand(file, copy);
     if (!prepare || !ready(read())) return null;
@@ -912,6 +942,17 @@ export function marginalia(core: Core, read: () => Live) {
             if (page !== now.page || frame !== now.frame || !visible()) return null;
             const hits = under(page, point), hit = hits[0];
             if (hits.length !== 1 || !hit?.enabled || page.controls.filter(c => c.id === hit.id).length !== 1) return null;
+            if (hit.id === 'run.card.tool_reroll' && hit.name === 'tool reroll' && h.op === 1 && state.charges.reroll > 0) {
+              // Only the rules can replace this deal. A refill, a different
+              // hand or a button press without the matching spend cannot.
+              const spent = { ...state.charges, reroll: state.charges.reroll - 1 };
+              const stable = () => JSON.stringify([state.build, state.xp, state.clock.tick, h.cost, facts.lessonsSeen]);
+              const prior = stable();
+              const replaced = (live: Live) => context(live) && h.op === 2 && facts.handMoment?.by === 'reroll'
+                && facts.handMoment.before?.length === cards.length && cards.every((c, i) => c === facts.handMoment!.before![i])
+                && JSON.stringify(state.charges) === JSON.stringify(spent) && stable() === prior;
+              return { pointer, id: hit.id, point: { ...point }, current, replaced, geometry };
+            }
             const index = cards.findIndex((c, i) => hit.id === 'card:' + i && hit.name === 'card ' + c.item);
             const card = cards[index], row = rows[index], art = row?.children?.find(e => e.name.endsWith(' art'));
             if (!card?.item || row?.name !== hit.name || !row.box || !art?.box || !art.picture
@@ -934,7 +975,8 @@ export function marginalia(core: Core, read: () => Live) {
   function liveChoice(...args: Parameters<typeof plan>) {
     const [original,draw,,make] = args, result = select(args,true);
     const h = draw.state?.run.overlay;
-    if (!result && releasedBeforeHand && h?.kind === 'hand' && h.handNo === 1 && h.op === 1) {
+    if (!result && releasedBeforeHand && h?.kind === 'hand' && h.handNo === 1
+        && (h.op === 1 || (h.op === 2 && (continuing || departure)))) {
       const ink = openingInk(args);
       if (ink) return ink;
     }
