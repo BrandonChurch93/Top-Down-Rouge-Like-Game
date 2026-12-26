@@ -2073,7 +2073,8 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
   // On an even-height phone pill the two ends round together. If the last fraction
   // of the deepest tail paints one more row than tailRow allowed, keep the common
   // line (including words without tails) and give the face that row at both ends.
-  if (kit.screen === 'level_up') for (const { word, plate, size, base, row } of marks) {
+  // Banish shades the same hand, so its pills must keep the same bounds.
+  if (kit.screen === 'level_up' || kit.screen === 'banish_confirm') for (const { word, plate, size, base, row } of marks) {
     if (plate.kind === 'text' || plate.piece?.part !== 'pill.pale' || plate.turn || word.lines !== 1
       || (word.unit ?? 1) <= HALF || !Number.isInteger(plate.rect.height / HALF) || !row.lift) continue;
     const deep = deepTail(size, word.weight);
