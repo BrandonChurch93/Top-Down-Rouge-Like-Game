@@ -20,10 +20,11 @@ import { blockRect, fullComputerBlock, pinnedRect, referenceSize, unitsPerPt, ty
 import { firstHandLesson, underLesson } from '../first-hand-lesson';
 import { besideRow } from '../hand-detail';
 import { handCards, handHeading, handWordsDrop, laysNew } from '../hand-parts';
-import { fitOpeningRims } from '../level_up';
-import { CARD_TOOLS, FIRST_CARD, platesOf } from '../teach_captions';
+import { fitOpeningRims, projectHandFrame } from '../level_up';
+import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, platesOf } from '../teach_captions';
 import { captureHandFaces } from './hand-face';
 import { arcadePickCue } from './hand-flight';
+import { guildMotionLayer } from './hand-guild';
 
 const { width, height } = referenceSize('computer'), pt = unitsPerPt('computer');
 const { picks, rule, tools } = inputs;
@@ -199,15 +200,102 @@ function nativeRimsClear(layout: WindowLayout, gear: El[], rows: El[]) {
   });
 }
 
+// drawn() spends the same amount on either side. Keep its vertical
+// pulse and all absolute child anchors; borrow no more horizontal room
+// than the nearest still-visible neighbour can spare.
+function separatePulse(elements: El[], chosen: El, rows: El[], base?: El) {
+  if (!chosen.box || !chosen.children || !lit(chosen)) return false;
+  const [x, y, w, h] = chosen.box;
+  let inset = 0;
+  for (const row of rows) {
+    if (row === chosen || !lit(row)) continue;
+    if (!row.box) return false;
+    const [left, , wide] = row.box;
+    const air = left < x ? x - left - wide : left - x - w;
+    inset = Math.max(inset, gap - air);
+  }
+  if (inset === 0) return true;
+  const index = elements.indexOf(chosen);
+  if (index < 0 || !base?.box || !(w - inset * 2 >= base.box[2])) return false;
+  elements[index] = { ...chosen, box: [x + inset, y, w - inset * 2, h],
+    children: chosen.children.map(k => k.box ? { ...k, box: [k.box[0] - inset, k.box[1], k.box[2], k.box[3]] } : k) };
+  return true;
+}
+
+// Recover the design anchors of the present frame, not a previous
+// reading. drawn() moves each row as a whole, except for the chosen
+// frame's symmetric expansion. Undo that child shift before measuring.
+function anchors(file: LayoutFile, source: LayoutFile, rows: El[]) {
+  const original = handCards(source.elements), [title] = handHeading(source.elements);
+  if (original.length !== rows.length || !title?.box) return null;
+  const elements = file.elements.slice();
+  const at = elements.findIndex(e => e.name === title.name);
+  if (at < 0 || elements[at].text_key !== title.text_key) return null;
+  elements[at] = { ...elements[at], box: title.box, size: title.size, hidden: false, opacity: 1 };
+  for (const [i, row] of rows.entries()) {
+    const base = original[i].box;
+    if (!base || !row.box || !row.children || row.clip || row.pin) return null;
+    const out = (row.box[2] - base[2]) / 2;
+    if (!(out >= 0 && Math.abs(row.box[0] + out - base[0]) < 1e-7
+        && Math.abs(row.box[3] - 2 * out - base[3]) < 1e-7)) return null;
+    elements[elements.indexOf(row)] = { ...row, hidden: false, opacity: 1, box: base,
+      children: row.children.map(k => !out || !k.box ? k
+        : { ...k, box: [k.box[0] - out, k.box[1] - out, k.box[2], k.box[3]] }) };
+  }
+  for (const [i, e] of elements.entries()) if (e.kind === 'tool') elements[i] = { ...e, hidden: false, opacity: 1 };
+  return { ...file, elements };
+}
+
+// Only the actual frame supplies motion, the live HUD, and the cue.
+function largeDeal(file: LayoutFile, source: LayoutFile, layout: WindowLayout, state: State, ui: RunUiFacts,
+  gear: El[], hud: LayoutFile, faces: El[]) {
+  const m = ui.handMoment, h = state.run.overlay, cut = file.elements.findIndex(e => e.name === 'title banner plate');
+  if (h?.kind !== 'hand' || h.handNo !== 2 || cut <= 0 || !m || m.parts.slotLit
+      || gear.some(e => file.elements.indexOf(e) >= cut) || platesOf(file.elements).length) return null;
+  if (m.name === 'entrance') {
+    if (m.by !== null || m.chosen !== null || m.before || m.parts.flight !== null || ui.handLessonBefore
+        || m.parts.cards.some(c => c.fall !== 0 || c.pulse !== null)) return null;
+  } else {
+    const due = ui.handLessonBefore;
+    if (m.name !== 'choice' || m.by !== 'pick' || m.chosen === null || !Number.isInteger(m.chosen)
+        || !h.cards[m.chosen] || m.before?.length !== h.cards.length || m.before.some((c, i) => c !== h.cards[i])
+        || due?.moment !== HAND_MOMENTS.second || due.keys.length !== 1 || due.keys[0] !== CARD_TOOLS) return null;
+  }
+  const base = anchors(file, source, faces);
+  const layer = base && guildMotionLayer(source, base, state, ui, layout);
+  if (!layer) return null;
+  const hudNow = file.elements.slice(0, cut);
+  const projected = projectHandFrame([...hudNow, ...layer], m, { steady: false, separateFlight: true });
+  const light = m.stage.words?.light ?? 0;
+  const body = projected.slice(cut).map(e => e.name === 'head plate' || e.name === 'head pill'
+    ? { ...e, opacity: light, hidden: !light } : e);
+  const rows = body.filter(e => e.role === 'row' && e.name.startsWith('card '));
+  if (rows.length !== h.cards.length || rows.some((e, i) => e.name !== 'card ' + h.cards[i].item
+        || !!e.hidden !== !!faces[i].hidden
+        || (e.opacity ?? 1) !== (faces[i].opacity ?? 1))
+      || !nativeRimsClear(layout, gear, rows)) return null;
+  if (m.chosen !== null) {
+    const chosen = rows[m.chosen];
+    const cue = arcadePickCue(m, state, layout, gear, chosen, hud);
+    if (!cue || (m.parts.cards[m.chosen].pulse !== null
+        && !separatePulse(body, chosen, rows, handCards(layer)[m.chosen]))) return null;
+    body.push(...cue);
+  }
+  return { ...file, elements: [...hudNow, ...body] };
+}
+
 // 037:4,6,12,14. The keyboard presenter has already bound and animated
 // the outgoing deal. Its lesson plates have retired, not its gear. Replace
 // the exposed panel and its cue together, or leave the entire binding alone.
 export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: State, ui: RunUiFacts, source: LayoutFile,
-  pct = 100) {
+  pct = 100, largeMotion = false) {
   const h = state.run.overlay, m = ui.handMoment;
   const native = pct === 125 || pct === 150;
   const second = pct === 100 && h?.kind === 'hand' && h.handNo === 2;
-  const entering = second && m?.name === 'entrance';
+  const large = largeMotion && pct === 150 && layout.scale === 0.5 && fullComputerBlock(layout)
+    && state.meta.start.loan == null && !ui.controllerLost && !ui.handFocus && !ui.handDetail;
+  const returningLarge = large && h?.kind === 'hand' && h.handNo === 2;
+  const entering = (second || returningLarge) && m?.name === 'entrance';
   if (h?.kind !== 'hand' || h.op !== 1 || h.banishAsk !== null || h.level !== state.xp.level
       || state.xp.handsShown !== h.handNo || state.xp.handQueue.length || (!entering && state.run.gateTick < h.inputFrom)
       || state.run.pause || state.run.frozen || state.run.end || ui.handOpen != null || ui.handMode !== 'pick'
@@ -218,23 +306,27 @@ export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: S
       || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'computer', pct)
       || file.elements === source.elements || file.shape !== 'computer' || file.text_scale !== pct / 100) return null;
   // Only a single prior new-item grant can extend the starter rack.
-  // Require both lessons retired and all three offers eligible, even
-  // after the unchosen rows have disappeared from the active controls.
+  // PC100 and 125 have retired both lessons. PC150 instead requires
+  // the real deferred tools reading, measured below on the whole deal.
   const { weapons, relics } = state.build;
   if (h.handNo === 1) {
     if (state.stats.cards || weapons.length !== 1 || weapons[0].rank !== 1 || relics.length) return null;
   } else {
     const worn = [...weapons, ...relics];
-    if (second) {
+    if (returningLarge) {
+      if (state.stats.cards !== 1 || weapons.length !== 2 || relics.length || weapons.some(c => c.rank !== 1)
+          || h.cards.some(c => c.kind !== 'weapon' || c.rank !== 1)
+          || new Set([...worn, ...h.cards].map(c => c.item)).size !== worn.length + h.cards.length) return null;
+    } else if (second) {
       if (!fullComputerBlock(layout) || ui.controllerLost || firstHandLesson(state, ui)
           || h.cards.some(c => c.rank !== 1) || new Set([...worn, ...h.cards].map(c => c.item)).size !== worn.length + h.cards.length
           || (ui.handFocus && (m.name !== 'rest' || !('card' in ui.handFocus) || !h.cards[ui.handFocus.card]))) return null;
     } else if (pct !== 125 || h.handNo !== 2 || m.name !== 'choice' || ui.handFocus) return null;
-    if (ui.handDetail || ui.handLessonBefore
+    if (!returningLarge && (ui.handDetail || ui.handLessonBefore
         || !ui.lessonsSeen?.includes(FIRST_CARD) || !ui.lessonsSeen.includes(CARD_TOOLS)
         || state.stats.cards !== 1 || !weapons.length || worn.length !== 2 || worn.some(s => s.rank !== 1)
         || h.cards.some(c => c.item === state.meta.start.loan || worn.some(s => s.item === c.item)
-          || (c.kind !== 'weapon' && c.kind !== 'relic'))) return null;
+          || (c.kind !== 'weapon' && c.kind !== 'relic')))) return null;
   }
   const list = file.elements, panel = list.find(e => e.name === 'build strip panel');
   const dim = list.findIndex(e => e.dim === 'play');
@@ -254,6 +346,7 @@ export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: S
     const faces = list.filter(e => e.role === 'row' && e.name.startsWith('card '));
     if (faces.length !== h.cards.length || faces.some((e, i) => e.name !== 'card ' + h.cards[i].item)
         || !nativeRimsClear(layout, gear, faces)) return null;
+    if (returningLarge) return largeDeal(file, source, layout, state, ui, gear, hud, faces);
     if (m.name === 'rest') {
       if (m.by !== null || m.before || m.chosen !== null || m.parts.flight !== null || m.parts.slotLit
           || m.parts.cards.some(c => c.light !== 1 || c.rise !== 1 || c.fall !== 0 || c.pulse !== null)) return null;
@@ -313,6 +406,10 @@ export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: S
     if (!fitted || !chosen.children || fitted.length !== chosen.children.length) return null;
     elements[at] = { ...chosen, children: chosen.children.map((k, i) =>
       fitted[i].hidden === k.hidden ? k : { ...k, hidden: fitted[i].hidden }) };
+    if (large && h.handNo === 1) {
+      const active = elements[at];
+      separatePulse(elements, active, rows.map(row => row === chosen ? active : row), handCards(source.elements)[m.chosen]);
+    }
   }
   return { ...file, elements: [...elements, ...cue] };
 }

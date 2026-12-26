@@ -431,19 +431,48 @@ function heldLegends(file: LayoutFile, buttons: BayButtons) {
 }
 
 function fit(f: Table, carried = f.carried) {
+  const h = f.state.run.overlay, frame = f.ui.handMoment;
+  need(h?.kind === 'hand' && f.state.run.gateTick >= h.inputFrom
+    && frame?.name === 'rest' && frame.before === null && frame.chosen === null && frame.parts.swap === null
+    && frame.parts.roll === 1 && frame.parts.tools === 1 && frame.stage.centre === 0 && frame.stage.words?.light === 1
+    && frame.parts.cards.length === h.cards.length && frame.parts.cards.every(c => c.rise === 1 && c.light === 1 && !c.fall && c.pulse === null));
+  return arrange(f, carried);
+}
+
+// Measure only the moving layer. The actual rest and its receipts still
+// require fit above. Never lend an origin, lesson plate or HUD to motion.
+export function guildMotionLayer(source: LayoutFile, carried: LayoutFile, state: State, ui: RunUiFacts, layout: WindowLayout) {
+  const frame = ui.handMoment;
+  if (ui.lesson?.device !== 'keys' || ui.handDetail || ui.handFocus || ui.handOpen != null
+      || !ui.lessonsSeen?.includes(FIRST_CARD) || ui.lessonsSeen.includes(CARD_TOOLS)
+      || !(frame?.name === 'entrance' || (frame?.name === 'choice' && frame.by === 'pick'))
+      || layout.scale !== 0.5 || !fullComputerBlock(layout)
+      || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'computer', 150)) return null;
+  const live = LiveLesson.geometry(ui.lesson, state, ui);
+  if (live?.textPct !== 150 || live.layout !== layout || live.window.touch || live.window.deviceScale !== 1) return null;
+  const lesson = loadedLayout('teach_captions', HAND_MOMENTS.second, 'computer', 150);
+  try {
+    const { elements } = arrange({ [ordinary]: true, source, carried, state, ui, layout, lesson }, carried);
+    const start = elements.findIndex(e => e.name === 'head plate');
+    if (start <= 0 || elements.at(-1)?.part !== 'plate.lesson') return null;
+    return elements.slice(start, -1);
+  } catch (e) {
+    if (e !== miss) throw e;
+    return null;
+  }
+}
+
+function arrange(f: Table, carried: LayoutFile) {
   const { state, ui, source, lesson, layout } = f;
-  const h = state.run.overlay, frame = ui.handMoment, due = firstHandLesson(state, ui);
+  const h = state.run.overlay, due = firstHandLesson(state, ui);
   const screen = runScreen(state, ui);
   need((ordinary in f || f.current(f)) && h?.kind === 'hand' && h.handNo === FIRST + 1 && h.op === 1 && h.cards.length === 3
-    && h.banishAsk === null && state.run.gateTick >= h.inputFrom && !state.run.end && !state.run.pause && !state.run.frozen
+    && h.banishAsk === null && !state.run.end && !state.run.pause && !state.run.frozen
     && state.xp.handsShown === h.handNo && state.xp.level === h.level && !state.xp.handQueue.length
     && ui.handMode === 'pick' && !ui.controllerLost && ui.handOpen == null && (ordinary in f || ui.lesson?.device === 'keys')
     && (!ui.handChain || (ui.handChain.from === 1 && ui.handChain.to === 1))
     && (ordinary in f || (same(ui.toolKeys, f.bindings.keyboard) && ui.lessonsSeen?.includes(FIRST_CARD)))
     && due?.moment === HAND_MOMENTS.second && same(due.keys, [CARD_TOOLS])
-    && frame?.name === 'rest' && frame.before === null && frame.chosen === null && frame.parts.swap === null
-    && frame.parts.roll === 1 && frame.parts.tools === 1 && frame.stage.centre === 0 && frame.stage.words?.light === 1
-    && frame.parts.cards.length === h.cards.length && frame.parts.cards.every(c => c.rise === 1 && c.light === 1 && !c.fall && c.pulse === null)
     && screen.id === HAND_STANDARD.id && screen.moment === HAND_STANDARD.moment
     // Face shares the ordinary keys vocabulary. A scaled ordinary draw
     // cannot authorize a staged keyboard landing or a controller reading.

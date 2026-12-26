@@ -1,5 +1,6 @@
 // Screen 15:899,907. Detached, after the live hand binding, before its
 // content key. The ordinary source, controls, submit and close own the deal.
+import { views } from '../data/views';
 import { firstHandLesson, handRoomPct } from '../ui/binders/first-hand-lesson';
 import type { Roomed } from '../ui/binders/g2/banner-room';
 import { firstArcadePick, wideArcade } from '../ui/binders/g2/hand-arcade-wide';
@@ -16,7 +17,7 @@ import { loadedLayout, type LayoutFile } from '../ui/layouts';
 import { needOf } from '../ui/own-words';
 import { LiveLesson } from '../ui/run-moments';
 import { kitInset } from '../ui/sheet-inset';
-import { referenceSize, unitsPerPt, type Rect } from '../ui/window-rule';
+import { fullComputerBlock, referenceSize, unitsPerPt, type Rect } from '../ui/window-rule';
 import { words } from '../ui/words';
 import type { Core } from './core';
 import { handPorch, leavingPorch, pcButtons } from './hand-porch';
@@ -205,12 +206,14 @@ export function handPortico(input: Portico,
     && state?.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 1 && state.run.overlay.op === 1
     && (ui.lesson?.device === 'keys' || (screen.moment === HAND_STANDARD.moment && !!pcButtons(core)));
   const later = pct === 150 && project && !input.mouse && !input.contact && ui.lesson?.device === 'keys'
-    && ui.handMoment?.name === 'rest' && state?.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 2;
+    && state?.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 2;
+  const moving = later && (ui.handMoment?.name === 'entrance' || ui.handMoment?.name === 'choice');
   const reading = project && state?.run.overlay?.kind === 'hand'
-    && (state.run.overlay.handNo === 1 || (pct !== 150 && state.run.overlay.handNo === 2))
+    && (state.run.overlay.handNo === 1 || moving || (pct !== 150 && state.run.overlay.handNo === 2))
     && !input.contact && !ui.handDetail && ui.lesson?.device === 'keys'
     && (!ui.handFocus || 'card' in ui.handFocus) && screen.moment === HAND_STANDARD.moment && core.review === null;
-  if ((pct !== 125 && !gallery && !later && !(pct === 100 && reading)) || layout.family !== 'computer' || screen.id !== HAND_STANDARD.id || !screen.moment
+  if ((pct !== 125 && !gallery && !moving && !(later && ui.handMoment?.name === 'rest') && !(pct === 100 && reading))
+      || layout.family !== 'computer' || screen.id !== HAND_STANDARD.id || !screen.moment
       || !state || state !== core.state() || ui !== core.ui() || layout !== core.layout()
       || input.view !== core.view() || input.flashing !== core.flashing()
       || core.fixed() || core.holding() || core.halted() || core.asking() || core.banner() || core.fading()
@@ -229,10 +232,10 @@ export function handPortico(input: Portico,
     const opening = pct !== 100 && state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 1;
     // The second PC125 hand already carries the native rack. Offer only
     // its outgoing frame to the same proof; leave rest with its own rail.
-    const picking = (pct === 100 || opening || pct === 125) && ui.handMoment?.name === 'choice';
+    const picking = (pct === 100 || opening || pct === 125 || moving) && ui.handMoment?.name === 'choice';
     // The default second deal still has a sample strip, even before
     // its cards rise. Keep its replacement independent of the input gate.
-    const returning = pct === 100 && state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 2;
+    const returning = moving || (pct === 100 && state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 2);
     if (!reading || !ui.lesson || (!picking && ui.handMoment?.name !== 'rest'
         && !(returning && ui.handMoment?.name === 'entrance'))) return ordinary;
     const keys = input.keyboard?.();
@@ -241,7 +244,10 @@ export function handPortico(input: Portico,
     if (live?.layout !== layout || live.window !== core.window() || live.textPct !== pct) return ordinary;
     if (picking || opening || returning) {
       if (!live.window.touch && live.window.deviceScale === 1 && !(returning && core.options().reduceMotion)) {
-        const fitted = firstArcadePick(ordinary, layout, state, ui, file, pct);
+        const largeMotion = pct === 150 && !input.mouse && !core.options().reduceMotion
+          && input.flashing === views.hitFlashMostPerS.order[0] && layout.scale === 0.5 && fullComputerBlock(layout);
+        if (moving && !largeMotion) return ordinary;
+        const fitted = firstArcadePick(ordinary, layout, state, ui, file, pct, largeMotion);
         if (fitted) return fitted;
       }
       if (picking || opening || ui.handMoment?.name !== 'rest') return ordinary;
@@ -249,6 +255,7 @@ export function handPortico(input: Portico,
     return wideArcade(file, ordinary, layout, state, ui) ?? ordinary;
   };
   if (pct === 100) return decorate(carried);
+  if (moving) return decorate(carried);
   if (ui.handMoment?.name !== 'rest') {
     const departure = leavingPorch(input);
     return departure === carried ? decorate(carried) : departure;
