@@ -36,6 +36,45 @@ function returnRack(elements: LayoutElement[]) {
       && e.box?.length === 4 && e.box.every(Number.isFinite) && e.box[2] > 0 && e.box[3] > 0);
 }
 
+// On the native sideways hand the kind is either over the picture or
+// alongside it. Leave between the kind and name, then turn up outside
+// the type. The pulsing frame leaves these child boxes stationary.
+function aroundType(row: LayoutElement, art: LayoutElement, cue: LayoutElement, t: number) {
+  const kind = row.children?.find(e => e.style === 'ink_tag')?.box;
+  const name = row.children?.find(e => e.style === 'ink_name')?.box;
+  if (!kind || !name || !row.box || !art.box || !cue.box || cue.pin || !(t > 0 && t < 1)) return cue;
+  const [left, top] = row.box, [ax, ay, size, height] = art.box;
+  const x = left + ax, y = top + ay, gap = handInputs.rule.rows_clear_pt;
+  const lane = Math.max(y, top + kind[1] + kind[3] + gap);
+  const room = Math.min(size, top + name[1] - gap - lane);
+  // The validated cue already interpolates to the actual HUD art in
+  // block units. Recover its endpoint, never a slot or a sample offset.
+  const smooth = (v: number) => v * v * (3 - 2 * v);
+  const [bx, by, bw, bh] = cue.box, share = smooth(t);
+  const end = size + (bw - size) / share;
+  const across = (x - bx) / share + room - end;
+  const up = lane - y + (y - by) / share;
+  const wall = left + Math.min(kind[0], name[0]) - gap;
+  const radius = Math.min(wall - (x + room - across), across / 2, up / 2);
+  const dip = (lane - y) / size;
+  if (height !== size || bw !== bh || end <= 0 || room < end || radius <= 0 || dip >= 1
+      || (dip > 0 && ax < kind[0] + kind[2] + gap)) return cue;
+
+  // With a side label, ease down inside the well until the square
+  // fits through the gap. The same flight share drives both portions.
+  const enter = dip ? smooth(Math.min(1, t / dip)) : 1;
+  const travel = smooth(Math.max(0, (t - dip) / (1 - dip)));
+  const side = size + (room - size) * enter + (end - room) * travel;
+  // Trace the upper right corner. Round the join with a quadratic
+  // tangent to both legs, entirely on the clear side of the wall.
+  const distance = (across + up) * travel, bend = distance - across;
+  const lift = bend <= -radius ? 0 : bend >= radius ? bend : (bend + radius) ** 2 / (4 * radius);
+  // Rejoin the ordinary shrink without overshooting it or moving the centre.
+  const width = dip ? Math.min(side, bw) : side, inset = (side - width) / 2;
+  return { ...cue, box: [x + (room - end) * travel - distance + lift + inset,
+    y + (lane - y) * enter - lift + inset, width, width] };
+}
+
 // The tap has already been decided by the ordinary or fitted owner. Keep
 // only the drawing that actually reached the glass, never a hit or seal.
 // In particular a Banish round trip can retire the fitted three columns
@@ -134,6 +173,8 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
     if (!chosen || art?.length !== 1) return ordinary;
     const cue = arcadePickCue(f, state, layout, gear, { ...chosen, children: art }, hud);
     if (!cue) return ordinary;
+    if (sideways && f.parts.flight !== null && cue.length === 1)
+      cue[0] = aroundType(chosen, art[0], cue[0], f.parts.flight);
     launched = true;
     const elements = boundHandFrame(roots, f, {
       steady: core.flashing() !== views.hitFlashMostPerS.order[0], separateFlight: true,

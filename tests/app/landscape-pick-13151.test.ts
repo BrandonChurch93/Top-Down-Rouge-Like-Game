@@ -206,6 +206,34 @@ it('keeps the earned sideways touch deal and flies Lance to its first HUD seat a
   const land = ticksOf(wait + settingNumber('level_up_choice_fly_s'));
   const steps = ticksOf(settingNumber('level_up_choice_s')), fall = ticksOf(settingNumber('level_up_choice_fall_s'));
   const path = new Map<number, Rect>();
+  expect([fly, fall, land, steps]).toEqual([8, 9, 23, 24]);
+  const face = resting[0];
+  const readRoom = (key: string) => {
+    const matches = ink(key).filter(i => mid(i.rect)[0] >= face.x
+      && mid(i.rect)[0] < face.x + face.width && i.rect.y + i.rect.height >= face.y
+      && i.rect.y < face.y + face.height);
+    expect(matches).toHaveLength(1);
+    const i = matches[0];
+    return { rect: { ...i.rect }, size: i.sizePx, alpha: i.alpha * i.color.alpha };
+  };
+  const tags = ['run.card.badge_weapon', 'run.card.badge_new'];
+  const rooms = tags.map(readRoom), kind = rooms[0].rect;
+  expect(kind.y + kind.height + 2).toBeLessThanOrEqual(from.y);
+  // Protect whole submitted rooms and lesson plates, not only visible glyph pixels.
+  const clearance: number[] = [];
+  function measureFlight(n: number, cue: Rect, light: number) {
+    tags.map(readRoom).forEach((current, j) => {
+      expect([current.size, current.alpha]).toEqual([rooms[j].size, light]);
+      box(current.rect).forEach((v, k) => expect(v).toBeCloseTo(box(rooms[j].rect)[k], 5));
+    });
+    const text = page().items.flatMap(i => i.kind === 'text' && i.alpha * i.color.alpha > 0 && i.sizePx > 0
+      ? [i.rect] : []);
+    const obstacles = [...text, ...pieces('plate.lesson').map(i => i.rect)];
+    const gap = Math.min(...obstacles.map(r => Math.max(cue.x - r.x - r.width, r.x - cue.x - cue.width,
+      cue.y - r.y - r.height, r.y - cue.y - cue.height)));
+    clearance.push(gap);
+    check('type and lesson clearance', gap >= 2, 'choice ' + n);
+  }
   function observe(when: string, n: number) {
     const { items, controls } = page(), m = c.ui().handMoment!;
     const dim = items.findIndex(i => i.kind === 'rect' && i[DIM_LAYER]), shade = items[dim];
@@ -232,6 +260,7 @@ it('keeps the earned sideways touch deal and flies Lance to its first HUD seat a
       check('one separate bright Lance', images.length === 2 && !!cue && cue.alpha === 1
         && cue.dark === 0 && cue.clear && inside(cue.box, c.layout().safe), when);
       if (cue) path.set(n, cue.box);
+      if (cue) measureFlight(n, cue.box, m.parts.cards[0].light);
     } else check('no premature flight', images.length === 1, when);
     if (n <= 0 || [fly, fall, 20, land - 1, land, steps - 1].includes(n))
       trace.push({ when, render: sink.renders, clock: clock(), groups, total, slot2: now.slots[1],
@@ -271,11 +300,41 @@ it('keeps the earned sideways touch deal and flies Lance to its first HUD seat a
     .toEqual(['diamond filled', ...Array(4).fill('diamond empty')]);
 
   // Compare against the observed native ART, not the larger vacancy.
+  expect([...path.keys()]).toEqual(Array.from({ length: land - fly + 1 }, (_, j) => fly + j));
+  expect(path.get(fly)).toEqual(from);
+  expect(path.get(land)).toEqual(to);
+  let exited = false, turned = false, above = false, longest = 0;
   for (let n = fly; n <= land; n++) {
-    const b = path.get(n), t = (n - fly) / (land - fly), eased = t * t * (3 - 2 * t);
-    check('flight to native art', !!b && box(b).every((v, i) =>
-      Math.abs(v - (box(from)[i] + (box(to)[i] - box(from)[i]) * eased)) < 1e-5), 'choice ' + n);
+    const b = path.get(n)!, t = (n - fly) / (land - fly), share = t * t * (3 - 2 * t);
+    const ordinary = from.width + (to.width - from.width) * share;
+    const guard = (why: string, ok: boolean) => check(why, ok, 'choice ' + n);
+    guard('square', b.width === b.height && b.width > 0);
+    guard('native size curve', Math.abs(b.width - ordinary) < 1e-5
+      && Math.abs(b.height - (from.height + (to.height - from.height) * share)) < 1e-5);
+    if (n > fly) {
+      const last = path.get(n - 1)!;
+      const distance = Math.hypot(b.x - last.x + (b.width - last.width) / 2, b.y - last.y + (b.height - last.height) / 2);
+      longest = Math.max(longest, distance);
+      guard('continuous travel', distance > 0 && distance <= from.width / 2 && b.width <= last.width);
+    }
+    const right = b.x + b.width, bottom = b.y + b.height;
+    const left = right <= kind.x - 2;
+    if (!left && b.x < kind.x + kind.width + 2) {
+      guard('below kind', !turned && b.y >= kind.y + kind.height + 2);
+      if (b.x < from.x && right > kind.x) exited = true;
+    }
+    if (left && b.y < kind.y + kind.height && bottom > kind.y) {
+      guard('turn after exit', exited && !above);
+      turned = true;
+    }
+    if (bottom <= kind.y - 2) {
+      guard('rise outside type', turned && left);
+      above = true;
+    }
+    if (turned) guard('stay left', left);
   }
+  expect([exited, turned, above, clearance.length]).toEqual([true, true, true, land - fly + 1]);
+  console.log('clearance', JSON.stringify({ kind, clearance, longest }));
   console.log('landscape', JSON.stringify({ ride, point, homes, gate, from, fly, land, steps, trace,
     path: [...path], hud: clock(), to, actions: actions(), faults }));
   expect(faults).toEqual({});

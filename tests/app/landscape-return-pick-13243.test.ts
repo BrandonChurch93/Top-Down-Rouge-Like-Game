@@ -258,6 +258,37 @@ it('carries the second earned sideways Censer from the submitted row to its comb
   const fly = ticksOf(settingNumber('level_up_choice_fly_from_s'));
   expect([steps, fly]).toEqual([24, 8]);
   const path = new Map<number, Rect>();
+  const land = ticksOf(settingNumber('level_up_choice_fly_from_s') + settingNumber('level_up_choice_fly_s'));
+  expect([fly, fall, land, steps]).toEqual([8, 9, 23, 24]);
+  const face = row[0];
+  const readRoom = (key: string) => {
+    const matches = ink(key).filter(i => centre(i.rect) >= face.x
+      && centre(i.rect) < face.x + face.width && i.rect.y + i.rect.height >= face.y
+      && i.rect.y < face.y + face.height);
+    expect(matches).toHaveLength(1);
+    const i = matches[0];
+    return { rect: { ...i.rect }, size: i.sizePx, alpha: i.alpha * i.color.alpha };
+  };
+  const tags = [words('run.card.badge_weapon'), nameOf(ids[0]), words('run.card.badge_new')];
+  const rooms = tags.map(readRoom), kind = rooms[0].rect;
+  const name = rooms[1].rect;
+  expect(name.y - (kind.y + kind.height)).toBe(52);
+  expect(kind.x + kind.width + 2).toBeLessThanOrEqual(start.x);
+  // Protect whole submitted rooms and lesson plates, not only visible glyph pixels.
+  const clearance: number[] = [];
+  function measureFlight(n: number, cue: Rect, light: number) {
+    tags.map(readRoom).forEach((current, j) => {
+      expect([current.size, current.alpha]).toEqual([rooms[j].size, light]);
+      box(current.rect).forEach((v, k) => expect(v).toBeCloseTo(box(rooms[j].rect)[k], 5));
+    });
+    const text = page().items.flatMap(i => i.kind === 'text' && i.alpha * i.color.alpha > 0 && i.sizePx > 0
+      ? [i.rect] : []);
+    const obstacles = [...text, ...pieces('plate.lesson').map(i => i.rect)];
+    const gap = Math.min(...obstacles.map(r => Math.max(cue.x - r.x - r.width, r.x - cue.x - cue.width,
+      cue.y - r.y - r.height, r.y - cue.y - cue.height)));
+    clearance.push(gap);
+    check('type and lesson clearance', n, gap >= 2);
+  }
   send('pointerup', p);
   for (let n = 0; n < steps; n++) {
     frame();
@@ -299,6 +330,7 @@ it('carries the second earned sideways Censer from the submitted row to its comb
       const cue = images[1];
       check('bright cue', n, bright(cue) && inside(cue.rect, c.layout().safe));
       path.set(n, cue.rect);
+      measureFlight(n, cue.rect, m.parts.cards[0].light);
     }
     if ([0, 1, 8, 11, 12, 20, 22, 23].includes(n)) trace.push({ n, faces, text, current, images,
       ...(n === 1 || n === 23 ? { slots: rack(), under, field: strip() } : {}) });
@@ -315,10 +347,40 @@ it('carries the second earned sideways Censer from the submitted row to its comb
   check('combat rack', steps, same(rack(), ready));
   // Independent endpoint: the first combat submission, not a sample slot
   // or a coordinate from the implementation that chooses the flight.
-  for (let n = fly; n < steps; n++) {
-    const rect = path.get(n), t = (n - fly) / (steps - 1 - fly), share = t * t * (3 - 2 * t);
-    check('route', n, !!rect && box(rect).every((v, j) => close(v, box(start)[j] + (box(to)[j] - box(start)[j]) * share)));
+  expect([...path.keys()]).toEqual(Array.from({ length: land - fly + 1 }, (_, j) => fly + j));
+  expect(path.get(fly)).toEqual(start);
+  expect(path.get(land)).toEqual(to);
+  let exited = false, turned = false, above = false, longest = 0;
+  for (let n = fly; n <= land; n++) {
+    const b = path.get(n)!, t = (n - fly) / (land - fly), share = t * t * (3 - 2 * t);
+    const ordinary = start.width + (to.width - start.width) * share;
+    const guard = (why: string, ok: boolean) => check(why, n, ok);
+    guard('square', b.width === b.height && b.width > 0);
+    guard('bounded shrink', b.width >= to.width && b.width <= ordinary && b.width >= ordinary - 9);
+    if (n > fly) {
+      const last = path.get(n - 1)!;
+      const distance = Math.hypot(b.x - last.x + (b.width - last.width) / 2, b.y - last.y + (b.height - last.height) / 2);
+      longest = Math.max(longest, distance);
+      guard('continuous travel', distance > 0 && distance <= start.width / 2 && b.width <= last.width);
+    }
+    const right = b.x + b.width, bottom = b.y + b.height;
+    const left = right <= kind.x - 2;
+    if (!left && b.x < kind.x + kind.width + 2) {
+      guard('inside sleeve', !turned && b.y >= kind.y + kind.height + 2 && bottom <= name.y - 2 && b.width <= 48);
+      if (centre(b) >= kind.x && centre(b) <= kind.x + kind.width) exited = true;
+    }
+    if (left && b.y < kind.y + kind.height && bottom > kind.y) {
+      guard('turn after exit', exited && !above);
+      turned = true;
+    }
+    if (bottom <= kind.y - 2) {
+      guard('rise outside type', turned && left);
+      above = true;
+    }
+    if (turned) guard('stay left', left);
   }
+  expect([exited, turned, above, clearance.length]).toEqual([true, true, true, land - fly + 1]);
+  console.log('clearance', JSON.stringify({ kind, name, clearance, longest }));
   check('landing', steps - 1, !!path.get(steps - 1) && same(box(path.get(steps - 1)!), box(to)));
   console.log(JSON.stringify({ gate, tick, p, fall, trace, path: [...path], slot, to, picks: picks(), weapons: weapons(), faults }));
   expect(faults).toEqual({});
