@@ -2299,16 +2299,20 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const watch = !physical && normal && !driven && picture !== null && picture === composed
       && (mouseGlass !== null || fittedFirstHands.has(picture) || (!!pick && glassPicks.has(pick)));
     const target = stage, frame = handFrame;
-    // The second sideways deal has its own input owner. Remember its
-    // submitted drawing here, and keep it through the matching choice.
+    // A new open column is a new submission, not a choice. Only the
+    // one finger that owns the fitted table may carry its drawing.
     const offer = state?.run.overlay;
+    const open = core.ui().handOpen;
+    const fittedTouch = () => lastDevice === 'pointer' && fingerLast && !tabletCommand().mixed
+      && stick.pointer === null && !taps.other(rest?.pointer ?? Number.NaN);
+    const fittedSide = core.layout().family === 'sideways_phone'
+      && (core.store.textSizePct() === 125 || core.store.textSizePct() === 150);
     const portraitPage = !physical && normal && !driven && picture !== null && picture === composed
       && core.screen().id === HAND_SCREEN && (core.layout().family === 'upright_phone'
         || (core.layout().family === 'sideways_phone' && core.store.textSizePct() === 100
           && (upright.transeptDeal() || (offer?.kind === 'hand' && offer.handNo === 2 && offer.op === 1)))
-        || (core.layout().family === 'sideways_phone' && core.store.textSizePct() === 150
-          && lastDevice === 'pointer' && fingerLast && !core.options().reduceMotion
-          && offer?.kind === 'hand' && core.ui().handOpen === offer.cards.length - 1));
+        || (fittedSide && fittedTouch() && offer?.kind === 'hand' && offer.op === 1
+          && open != null && Number.isInteger(open) && !!offer.cards[open]));
     const losses = submit || watch || portraitPage || (followsPage && state) ? target.context.losses() : -1;
     const visible = () => {
       const now = core.screen();
@@ -2375,7 +2379,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         if (rest !== portraitRest) {
           portraitRest = rest;
           fromPortrait = rest && portraitDeparture(core, rest,
-            () => target === stage && target.context.losses() === losses && !target.context.lost());
+            () => target === stage && target.context.losses() === losses && !target.context.lost()
+              && (!fittedSide || fittedTouch()));
         }
       }
     }

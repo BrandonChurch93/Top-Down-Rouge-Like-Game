@@ -2,7 +2,7 @@ import { views } from '../data/views';
 import { bindHud, bossStands, each } from '../ui/bind';
 import { arcadePickCue } from '../ui/binders/g2/hand-flight';
 import { handCards } from '../ui/binders/hand-parts';
-import { clerestoryLook, MUTATION_TAG } from '../ui/binders/level_up';
+import { clerestoryLook } from '../ui/binders/level_up';
 import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, lessonsOf } from '../ui/binders/teach_captions';
 import { boundHandFrame } from '../ui/bound';
 import { HAND_STANDARD } from '../ui/flow';
@@ -105,6 +105,70 @@ function aroundType(row: LayoutElement, art: LayoutElement, cue: LayoutElement, 
     y + (lane - y) * enter - lift + inset, width, width] };
 }
 
+// Fitted offers put the art left of the name. A badge or the kind can
+// still overhang the well. Measure that edge, including the open face
+// where the kind and name share small_gold, rather than keying on style.
+function aroundHeader(row: LayoutElement, art: LayoutElement, cue: LayoutElement, t: number, safeLeft: number) {
+  if (!row.box || !art.box || !cue.box || cue.pin || !(t > 0 && t < 1)) return cue;
+  const [left, top] = row.box, [ax, ay, size] = art.box, [x, y, w] = cue.box;
+  const over = row.children?.flatMap(e => !e.hidden && e.text_key && e.box
+    && e.box[1] + e.box[3] <= ay && e.box[0] < ax + size && e.box[0] + e.box[2] > ax ? [e.box] : [])
+    .sort((a, b) => a[0] - b[0])[0];
+  // Recover the centre and inset from the validated arcade cue. A clear
+  // throw from the right already has the right pace and line.
+  const share = t * t * (3 - 2 * t), end = size + (w - size) / share;
+  const startX = left + ax + size / 2, startY = top + ay + size / 2;
+  const targetX = startX + (x + w / 2 - startX) / share;
+  const targetY = startY + (y + w / 2 - startY) / share;
+  if (!over && startX >= targetX) return cue;
+
+  const path = [[startX, startY]], gap = handInputs.rule.rows_clear_pt;
+  let narrow = size;
+  if (over) {
+    // The outer gutter can be narrower than the final HUD art. Keep
+    // the top edge level until clear, then restore the inset on approach.
+    narrow = Math.min(size, left + over[0] - safeLeft - 2 * gap);
+    const outside = left + over[0] - narrow / 2 - 1.5 * gap;
+    path.push([outside, top + ay + narrow / 2]);
+    if (outside < targetX) path.push([outside, top + over[1] - narrow / 2 - 1.5 * gap]);
+  } else {
+    // A clear well can still have a name immediately to its right.
+    path.push([startX, top + ay - end / 2 - 2 * gap]);
+  }
+  // Coming back from the left, line up below the rack before rising
+  // alongside the occupied neighbour. No slot or sample offset is assumed.
+  if (path.at(-1)![0] < targetX) path.push([targetX, targetY + end * 1.5]);
+  path.push([targetX, targetY]);
+  const legs = path.slice(1).map(([x, y], i) => {
+    const dx = x - path[i][0], dy = y - path[i][1], length = Math.hypot(dx, dy);
+    return { length, ux: dx / length, uy: dy / length };
+  });
+  // Integrate a short acceleration and brake along the whole route.
+  // Rounded hinges blend unit tangents without a stop at each bend.
+  const ramp = 1 / 8, length = legs.reduce((sum, leg) => sum + leg.length, 0);
+  const ease = (p: number) => (p - ramp / 2
+    + (Math.max(0, ramp - p) ** 2 - Math.max(0, p + ramp - 1) ** 2) / (2 * ramp)) / (1 - ramp);
+  const distance = length * ease(t);
+  let cx = startX + legs[0].ux * distance, cy = startY + legs[0].uy * distance, at = distance;
+  for (let i = 1; i < legs.length; i++) {
+    const a = legs[i - 1], b = legs[i], r = Math.min(end / 4, a.length / 2, b.length / 2);
+    at -= a.length;
+    const turn = at <= -r ? 0 : at >= r ? at : (at + r) ** 2 / (4 * r);
+    cx += (b.ux - a.ux) * turn;
+    cy += (b.uy - a.uy) * turn;
+  }
+  let width = w;
+  if (narrow < size) {
+    const enter = Math.min(1, distance / legs[0].length);
+    const leave = Math.max(0, Math.min(1, 1 + at / legs.at(-2)!.length));
+    width = size + (narrow - size) * ease(enter) + (end - narrow) * ease(leave);
+  } else if (!over) {
+    // Finish shrinking before the vertical approach to the open slot.
+    width = size + (end - size) * ease(Math.min(1, distance / (length - legs.at(-1)!.length)));
+  }
+  return { ...cue, box: [cx - width / 2, cy - width / 2, width, width] };
+}
+
 // The tap has already been decided by the ordinary or fitted owner. Keep
 // only the drawing that actually reached the glass, never a hit or seal.
 // In particular a Banish round trip can retire the fitted three columns
@@ -120,34 +184,39 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
       || core.review || core.fixed() || core.banner() || ui.lesson?.device !== 'touch'
       || ui.handMode !== 'pick' || ui.handFocus || ui.handDetail || ui.controllerLost
       || m?.name !== 'rest' || m.before || m.parts.swap !== null || m.chosen !== null) return null;
-  const returning = hand.handNo !== FIRST;
-  const large = sideways && core.store.textSizePct() === 150;
-  const native = () => nativePhone(core, sideways ? 'sideways_phone' : 'upright_phone', large ? 150 : 100);
-  // The second sideways row carries the tools lesson alone. Its drawing
-  // is not credit: the first lesson must already belong to the account.
+  const returning = hand.handNo !== FIRST, pct = core.store.textSizePct();
+  const fitted = sideways && (pct === 125 || pct === 150);
+  const native = () => nativePhone(core, sideways ? 'sideways_phone' : 'upright_phone', fitted ? pct : 100);
+  // The joint plate spends both keys. The split plate defers tools
+  // even though the core records the same first-hand offer for both.
+  const joint = fitted && pct === 125;
+  const expected = returning ? (joint ? [] : [CARD_TOOLS]) : (joint ? [FIRST_CARD, CARD_TOOLS] : [FIRST_CARD]);
+  const credited = (facts: ReturnType<Core['ui']>) => !!facts.lessonsSeen?.includes(FIRST_CARD) === returning
+    && !!facts.lessonsSeen?.includes(CARD_TOOLS) === (returning && joint);
   if (sideways) {
     const lessons = lessonsOf(rest.elements);
-    if (large ? !returning || open !== hand.cards.length - 1 : open != null) return null;
+    if (fitted ? open == null || !Number.isInteger(open) || !hand.cards[open] : open != null) return null;
     if (!native() || ui.toolKeys || ui.handLessonBefore
-        || lessons.length !== 1 || lessons[0] !== (returning ? CARD_TOOLS : FIRST_CARD)
-        || (returning && (!ui.lessonsSeen?.includes(FIRST_CARD) || ui.lessonsSeen.includes(CARD_TOOLS)))
+        || lessons.length !== expected.length || lessons.some((key, i) => key !== expected[i])
+        || ((returning || fitted) && !credited(ui))
         || hand.cards.length !== 3
         || !rest.elements.some(e => e.name === 'head plate')) return null;
   }
-  const singleReturn = (facts: ReturnType<Core['ui']>) => hand.handNo === 2 && hand.level === 3
+  const singleDeal = (facts: ReturnType<Core['ui']>) => hand.handNo === (returning ? 2 : FIRST) && hand.level === hand.handNo + 1
     && state.xp.handsShown === hand.handNo && state.xp.level === hand.level && !state.run.pause
     && !state.run.frozen && !state.run.end && !bossStands(state) && hand.landedAt == null
-    && facts.handChain?.from === 1 && facts.handChain.to === 1 && facts.handOpen === (large ? open : null)
+    && facts.handChain?.from === 1 && facts.handChain.to === 1 && facts.handOpen === (fitted ? open : null)
     && facts.lesson?.device === 'touch' && hand.cards.length === 3 && new Set(hand.cards.map(c => c.item)).size === 3
     && hand.cards.every(c => c.item && (c.kind === 'weapon' || c.kind === 'relic') && c.isNew && !c.held && c.rank === FIRST)
-    && native() && (!large || (!core.options().reduceMotion && clerestoryLook(facts)
-      && state.meta.start.firstRun && !state.meta.start.modelWay && state.build.weapons.length === 2
-      && !state.build.relics.length && hand.cards.every(c => c.kind === 'weapon')));
+    && native() && (!fitted || (credited(facts) && clerestoryLook(facts)
+      && state.meta.start.firstRun && !state.meta.start.modelWay && state.meta.start.loan == null
+      && state.build.weapons.length === hand.handNo && !state.build.relics.length
+      && (!returning || hand.cards.every(c => c.kind === 'weapon'))));
   const nativeRack = returning || sideways;
-  if (nativeRack && ((returning && !singleReturn(ui)) || ui.handLessonBefore || m.parts.flight != null || m.parts.slotLit
+  if (nativeRack && (((returning || fitted) && !singleDeal(ui)) || ui.handLessonBefore || m.parts.flight != null || m.parts.slotLit
       || m.parts.tools !== 1 || m.stage.centre !== 0 || m.parts.cards.length !== hand.cards.length
       || m.parts.cards.some(c => c.light !== 1 || c.rise !== 1 || c.fall !== 0 || c.pulse !== null))) return null;
-  const pct = core.store.textSizePct(), turns = core.turnsLaid();
+  const turns = core.turnsLaid();
   const source = loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, layout.family, pct);
   const hud = topFileOf(layout, pct);
   const start = rest.elements.findIndex(e => e.name === 'panel' || e.name === 'head plate');
@@ -164,30 +233,23 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
       || !returnRack(gear) || !returnRack(rest.elements))) return null;
   for (const e of field) if (e.role === 'pause') e.state = 'dimmed';
   const body = structuredClone(rest.elements.slice(start).filter(e => e.part !== 'plate.lesson'
-    && e.name !== 'build strip' && e.name !== 'pick step caption' && e.name !== 'hint shade'));
+    && e.name !== 'build strip' && e.name !== 'pick step caption' && e.name !== 'hint shade'
+    && !(fitted && e.name === 'hint')));
   const cards = hand.cards.slice(), rows = handCards(body);
   if (rows.length !== cards.length || rows.some((r, i) => !body.includes(r) || !r.box || r.pin
       || r.name !== 'card ' + cards[i].item || !cards[i].isNew || cards[i].held || cards[i].rank !== FIRST)) return null;
-  if (large) {
-    // Only carry the submitted one-open table. A detail pane, extra
-    // mount, or a different rack must keep the ordinary presentation.
-    const right = rows[rows.length - 1], edge = right.box![0];
-    if (rows.some(r => r.hidden || r.role !== 'row' || r.part !== (r === right ? 'card.frame.gold' : 'card.frame.default')
-        || (r !== right && r.box![0] + r.box![2] > edge)
-        || !!r.children?.some(e => e.text_key === MUTATION_TAG) !== (r === right))
+  if (fitted) {
+    // The submitted gold rim, not a mutation badge or the last column,
+    // identifies the open card. Never carry an inspection or a list pane.
+    if (rows.some((r, i) => r.hidden || r.role !== 'row' || r.part !== (i === open ? 'card.frame.gold' : 'card.frame.default')
+        || r.box![1] !== rows[0].box![1] || (i > 0 && rows[i - 1].box![0] + rows[i - 1].box![2] >= r.box![0])
+        || r.children?.filter(e => !e.hidden && e.text_key === 'run.card.badge_new').length !== 1)
+        || body.some(e => e.name === 'inspection' || e.name === 'card pane')
         || body.filter(e => e.kind === 'tool' && !e.hidden && !e.off && e.box).length !== handInputs.tools.order.length)
       return null;
     if (!state.build.weapons.every((weapon, i) => [gear, rest.elements].every(list =>
       list.find(e => e.name === 'weapon slot ' + (i + FIRST))?.children?.some(e =>
         !e.hidden && e.picture && itemOf(e.picture) === weapon.item)))) return null;
-    // The complete picture exits left of the type and partner here.
-    // The smaller layout needs a turn around its stacked header instead.
-    const children = right.children ?? [];
-    const art = children.find(e => e.picture && itemOf(e.picture) === cards[cards.length - 1].item)?.box;
-    const bank = children.filter(e => e.style === 'ink_tag' || e.style === 'ink_name'
-      || (e.picture && e.box !== art));
-    if (!art || bank.length !== 3 || bank.some(e => !e.box || e.hidden
-        || art[0] + art[2] + handInputs.rule.rows_clear_pt > e.box[0])) return null;
   }
   // Hidden siblings must not renumber the remaining card.
   if (!sideways) rows.forEach((r, i) => { r.control = 'card:' + i; });
@@ -199,7 +261,7 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
   let launched = false;
   return (ordinary: LayoutFile, file: LayoutFile, touch: boolean): LayoutFile => {
     const now = core.ui(), f = now.handMoment;
-    if (((!launched || large) && !touch) || source !== file || !current() || core.turnsLaid() !== turns || core.windowPending()
+    if (((!launched || fitted) && !touch) || source !== file || !current() || core.turnsLaid() !== turns || core.windowPending()
         || core.layout() !== layout || core.state() !== state || state.run.overlay !== hand
         || hand.op !== FIRST || hand.banishAsk !== null || state.xp.handQueue.length || now.controllerLost
         || now.handOpen !== open || now.handMode !== 'pick' || now.handDetail || now.handFocus
@@ -208,12 +270,14 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
         || (open != null && f.chosen !== open) || f.before?.length !== cards.length
         || cards.some((c, i) => c !== hand.cards[i] || c !== f.before![i])) return ordinary;
     const index = f.chosen, chosen = rows[index];
-    if (sideways && returning) {
+    if (sideways && (returning || fitted)) {
       const due = now.handLessonBefore;
-      if (due?.moment !== HAND_MOMENTS.second || due.keys.length !== 1 || due.keys[0] !== CARD_TOOLS) return ordinary;
+      const keys = returning ? expected : [FIRST_CARD, CARD_TOOLS];
+      if (!keys.length ? due !== null : due?.moment !== (returning ? HAND_MOMENTS.second : HAND_MOMENTS.first)
+          || due.keys.length !== keys.length || due.keys.some((key, i) => key !== keys[i])) return ordinary;
     }
     if (nativeRack) {
-      if (!chosen || f.parts.slotLit !== core.options().reduceMotion || (returning && !singleReturn(now))
+      if (!chosen || f.parts.slotLit !== core.options().reduceMotion || ((returning || fitted) && !singleDeal(now))
           || (sideways && (!native() || now.toolKeys || now.lesson?.device !== 'touch'
             || state.run.pause || state.run.frozen || state.run.end || bossStands(state)))) return ordinary;
       const card = cards[index], held = card.kind === 'weapon' ? state.build.weapons : state.build.relics;
@@ -229,8 +293,9 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
     if (!chosen || art?.length !== 1) return ordinary;
     const cue = arcadePickCue(f, state, layout, gear, { ...chosen, children: art }, hud);
     if (!cue) return ordinary;
-    if (sideways && !large && f.parts.flight !== null && cue.length === 1)
-      cue[0] = aroundType(chosen, art[0], cue[0], f.parts.flight, rows.length === 3 && index > 0);
+    if (sideways && f.parts.flight !== null && cue.length === 1)
+      cue[0] = fitted ? aroundHeader(chosen, art[0], cue[0], f.parts.flight, layout.safe.x)
+        : aroundType(chosen, art[0], cue[0], f.parts.flight, rows.length === 3 && index > 0);
     launched = true;
     const elements = boundHandFrame(roots, f, {
       steady: core.flashing() !== views.hitFlashMostPerS.order[0], separateFlight: true,
