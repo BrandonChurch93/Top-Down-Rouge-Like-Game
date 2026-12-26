@@ -385,8 +385,9 @@ function fit(ordinary: File, draw: Draw, projecting = false, entering = false, p
   if (missing || !same(ordinary, carried)) return null;
   const firstPlate = platesOf(roots)[0]!.plate;
   const elements = roots.flatMap(e => {
-    // Reserve both plates above, but only the first is taught during entry.
-    if (e === firstPlate) return entering ? [upper] : moving ? platesOf(ordinary.elements).map(v => v.plate) : [upper, lower];
+    // Entry has not earned the lower lesson yet. A paid swap redraws
+    // the same open hand: its submitted pair stays while the faces fade.
+    if (e === firstPlate) return entering ? [upper] : [upper, lower];
     if (e.depth === HAND_DEPTHS.rest) return [shade, e];
     if (e.depth === HAND_DEPTHS.overWords) return [e, pill];
     if (e.name.startsWith('title banner ') && e !== heading) return [];
@@ -396,7 +397,7 @@ function fit(ordinary: File, draw: Draw, projecting = false, entering = false, p
   if (activeSheet) elements.push(activeSheet);
   if (paid && moving) {
     // H4 fades the actual outgoing cards, not the already-replaced hand.
-    // Keep the live bind's lesson eligibility and the new tool charges.
+    // Keep the live bind's new tool charges.
     const old = m.name === 'swap' && !laysNew(m.parts);
     const hosts = old ? elements.map(e => {
       const i = cards.indexOf(e);

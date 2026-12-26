@@ -88,7 +88,7 @@ function picture(page: Composed) {
     lessons, enabled, charges, top, bottom });
 }
 
-async function ride(early: boolean) {
+async function ride(early: boolean, inspectHold: boolean) {
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '' });
   const { createAppGame } = await import('../../src/app/game');
@@ -171,6 +171,8 @@ async function ride(early: boolean) {
     };
     const shot = () => picture(sink.rendered!);
     expect([c.ui().handMoment?.step, hand.op, hand.inputFrom, state.charges.reroll]).toEqual([45, 1, 641, 1]);
+    expect(shot().lessons.map(l => l.length)).toEqual([1, 0]);
+    expect(c.handSubmittedPair()).toBe(false);
     if (early) send(2, reroll);
     reach(642);
     expect(c.ui().handMoment?.name).toBe('rest');
@@ -189,6 +191,7 @@ async function ride(early: boolean) {
     send(3);
     frame();
     const paid = () => {
+      expect(c.ui().handFocus ?? null).toBeNull();
       expect(actions()).toEqual([{ type: 'reroll', tick: 650 }]);
       expect(state.charges).toEqual({ ...initial.charges, reroll: 0 });
       expect(state.build).toEqual(initial.build);
@@ -200,9 +203,48 @@ async function ride(early: boolean) {
     const items = hand.cards.map(v => v.item);
     expect(items).not.toEqual(initial.hand.cards.map(v => v.item));
     expect(hand.cards.every(v => v.isNew && v.rank === 1 && !v.held)).toBe(true);
+    // Check every submit, not just the two ends. Group failures so the
+    // outgoing half and the first touch frame survive a later recovery.
+    const errors = new Map<string, number[]>();
+    const observe = (phase: string) => {
+      paid();
+      const page = sink.rendered!, view = shot();
+      const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+      const missing: string[] = [];
+      const wordsOnPage = page.items.flatMap(i => i.kind === 'text' && i.alpha * i.color.alpha > 0
+        && i.sizePx > 0 && i.text.trim() ? [i] : []);
+      const level = clean(words('run.hud.level', { run_level: state.xp.level }));
+      const pills = page.items.filter(i => i.kind !== 'text' && i.piece?.part === 'pill.dark' && i.alpha > 0
+        && wordsOnPage.some(t => clean(t.text) === level && t.rect.x >= i.rect.x && t.rect.y >= i.rect.y
+          && t.rect.x + t.rect.width <= i.rect.x + i.rect.width && t.rect.y + t.rect.height <= i.rect.y + i.rect.height));
+      if (!same(view.title, first.title) || !pills.length) missing.push('heading');
+      if (!same(view.slots, first.slots)) missing.push('gear');
+      if (!same(view.lessons, first.lessons)) missing.push('lessons ' + view.lessons.map(l => l.length).join('/'));
+      if (!same(view.targets.slice(-4), first.targets.slice(-4))) missing.push('tools ' + view.targets.at(-4)?.drawn.x);
+      // The swap's dark midpoint alone has no faces.
+      const dark = c.ui().handMoment!.parts.swap === 0.5;
+      if (view.total !== (dark ? 0 : 3) || !same(view.rows, dark ? [] : first.rows)) missing.push('New ' + view.total);
+      if (!dark && !same(view.targets.slice(0, 3), first.targets.slice(0, 3))) missing.push('cards');
+      for (const key of [FIRST_CARD, CARD_TOOLS]) {
+        const lesson = wordsOnPage.find(i => clean(i.text) === clean(words(key)));
+        if (!lesson) continue;
+        const a = lesson.rect;
+        const meets = (b: typeof a) => a.x < b.x + b.width && b.x < a.x + a.width
+          && a.y < b.y + b.height && b.y < a.y + a.height;
+        if (lesson.clip || lesson.fade || lesson.ends || (lesson.fit ?? 1) < 1
+            || wordsOnPage.some(i => i !== lesson && meets(i.rect))
+            || view.targets.some(t => meets(t.drawn) || meets(t.hit))) missing.push('covered ' + key);
+      }
+      if (missing.length) {
+        const label = phase + ': ' + missing.join(', ');
+        if (!errors.has(label)) errors.set(label, []);
+        errors.get(label)!.push(c.ui().handMoment!.step ?? state.run.gateTick);
+      }
+    };
     const transition = new Map<string, { gate: number; labels: number; tools: number[] }>();
     for (let n = 0; n < handLimit() && c.ui().handMoment?.name !== 'rest'; n++) {
       const phase = c.ui().handMoment!.name;
+      observe(phase);
       const view = shot();
       expect(view.targets.filter(t => t.id.startsWith('run.card.tool_')).map(t => t.drawn))
         .toEqual(first.targets.slice(3).map(t => t.drawn));
@@ -217,27 +259,47 @@ async function ride(early: boolean) {
     expect([c.ui().handMoment?.name, state.run.gateTick]).toEqual(['rest', 672]);
     paid();
     const opened = shot();
+    for (let n = 0; n < handLimit() && state.run.gateTick < 683; n++) { observe('open'); frame(); }
     reach(683);
     paid();
     const settled = shot();
+    observe('rest');
+    const wraps = sink.rendered!.items.flatMap(i => i.kind === 'text' && i.lines > 1 && i.alpha * i.color.alpha > 0
+      ? [{ text: i.text, lines: i.lines, told: i.told, width: i.rect.width, size: i.sizePx }] : []);
     // A spent circle remains readable. The long press must hit the drawn
     // target without moving it or borrowing the opening hand's charge.
+    // A passive hit-list refresh is not a render and cannot consume the
+    // previous submission or displace a disabled finger read.
+    const inspect = () => {
+      if (!inspectHold) return;
+      const controls = game.controls();
+      game.focus();
+      for (const control of controls) game.placed(control.id);
+      game.fades();
+    };
+    inspect();
     send(4, reroll, false);
+    inspect();
     const text = () => sink.rendered!.items.flatMap(i => i.kind === 'text' && i.sizePx > 0
       && i.alpha * i.color.alpha > 0 ? [clean(i.text)] : []);
     const reason = clean(words('run.card.tool_dim_used'));
     const wait = Math.ceil(c.data.number('level_up_long_press_s') * 60) + 2;
-    for (let n = 0; n < wait; n++) frame();
+    for (let n = 0; n < wait; n++) {
+      frame();
+      observe(n ? 'hold' : 'down');
+      inspect();
+    }
     expect(text()).toContain(reason);
     expect(text()).toContain(clean(words('run.card.help_reroll')));
-    expect(shot().targets).toEqual(settled.targets);
-    expect(shot().lessons).toEqual(first.lessons);
+    expect(text().filter(s => s === reason)).toHaveLength(1);
     paid();
     send(4);
     frame();
     paid();
     expect(text()).not.toContain(reason);
+    expect(text()).not.toContain(clean(words('run.card.help_reroll')));
     expect(shot()).toEqual(settled);
+    expect.soft([...errors], JSON.stringify({ early, inspectHold, wraps, errors: [...errors] })).toEqual([]);
     return { first, opened, settled, items, transition: [...transition], pair: c.handSubmittedPair() };
   } finally {
     game.destroy();
@@ -246,9 +308,9 @@ async function ride(early: boolean) {
   }
 }
 
-it('keeps the earned tablet layout on a paid first redraw with or without an ignored touch', async () => {
-  const cleanRide = await ride(false);
-  const interrupted = await ride(true);
+it.each([false, true])('keeps the first paid redraw with or without an ignored touch (inspect hold: %s)', async inspectHold => {
+  const cleanRide = await ride(false, inspectHold);
+  const interrupted = await ride(true, inspectHold);
   expect(interrupted).toEqual(cleanRide);
   const { first } = cleanRide;
   expect(first.slots).toHaveLength(12);

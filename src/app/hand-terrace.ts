@@ -51,7 +51,8 @@ interface Draw {
 // No ownership of presses here. Remember which sealed pictures really reached
 // the surface; a refresh from controlAt alone is not a landing surface.
 const shown = new WeakSet<HandFrame>();
-const continuity = new WeakMap<HandFrame, { core: Core; fits: HandFrame['current'] }>();
+const continuity = new WeakMap<HandFrame, { core: Core; fits: HandFrame['current']; paid?: HandFrame['current'] }>();
+const spentReads = new WeakMap<Touch, () => boolean>();
 // A confirmed refill has no incoming hand contact: the last down belonged
 // to the prompt. Only a new down on the displayed pair can prove a Touch.
 const refillPages = new WeakSet<HandFrame>();
@@ -177,6 +178,11 @@ export function terraceTouch(core: Core, event: Pick<PointerEvent, 'pointerType'
   if (!row) return null;
   const { name, id, enabled } = row;
   const touch = { pointer, on: { name, id, enabled }, targets: targets(picture) };
+  const paid = continuity.get(frame)?.paid;
+  if (paid && !enabled && id === 'run.card.tool_reroll') {
+    const stamp = JSON.stringify(touch);
+    spentReads.set(touch, () => shown.has(frame) && stamp === JSON.stringify(touch) && paid(source, picture));
+  }
   if (refillPages.has(frame)) {
     // A live submission is required at DOWN. A later passive rebind
     // must not take the geometry away from an already established hold.
@@ -280,11 +286,15 @@ function protect(core: Core, source: LayoutFile, page: Composed, raw: HandFrame,
   const reading: HandFrame['current'] = (file, p) => {
     if (fits(file, p)) return true;
     const now = command(), held = now.rest, on = now.touch?.on;
-    return shown.has(frame) && !!held && !held.enabled && held.id === 'run.card.tool_reroll'
+    // A passive hit query can rebind the held page before its first
+    // paint. That page may continue the original submitted read only;
+    // a failed submit, different contact or stale source cannot do so.
+    const rebound = !spent && rest && held === rest && touch && now.touch === touch && spentReads.get(touch)?.();
+    return (shown.has(frame) || !!rebound) && !!held && !held.enabled && held.id === 'run.card.tool_reroll'
       && on?.id === held.id && !on.enabled && now.taps === taps
       && (!rest || (held === rest && now.touch === touch)) && geometry(file, p);
   };
-  continuity.set(frame, { core, fits: refill ? geometry : paid ? reading : fits });
+  continuity.set(frame, { core, fits: refill ? geometry : paid ? reading : fits, paid: paid ? geometry : undefined });
   return frame;
 }
 
