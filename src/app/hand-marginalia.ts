@@ -1,9 +1,12 @@
 import { aisle } from '../ui/binders/g2/hand-aisle';
+import { arcadePickCue } from '../ui/binders/g2/hand-flight';
+import { itemAddress, itemOf } from '../ui/item-art';
+import { topFileOf } from '../ui/hud-top';
 import { openingRows } from '../ui/binders/g2/hand-cloister';
 import { CARD_TOOLS, FIRST_CARD, platesOf } from '../ui/binders/teach_captions';
 import { bound } from '../ui/bound';
 import { wordWidth } from '../ui/own-words';
-import { blockRect, type Rect } from '../ui/window-rule';
+import { blockRect, designBox, type Rect } from '../ui/window-rule';
 import { words } from '../ui/words';
 import type { Composed } from '../ui/compose';
 import { HAND_STANDARD } from '../ui/flow';
@@ -74,6 +77,15 @@ export function marginalia(core: Core, read: () => Live) {
   let shown: { frame: HandFrame; page: Composed; visible(): boolean; nextInk?: Owner } | null = null;
   let contact: { pointer: number; matches(now: Live): boolean; geometry: string } | null = null;
   let generation = {};
+  // An earlier keyboard visit is not a held key. Observe the subsequent
+  // real finger separately: no synthetic Touch, fitted landing or receipt.
+  let releasedBeforeHand = false;
+  let arrival: Input['touch'] = null;
+  type Departure = { pointer: number; id: string; point: Point; current: Owner;
+    row: LayoutFile['elements'][number]; geometry: string; gate?: number;
+    before?: object; step?: number; rest?: Input['rest']; tap?: Tap };
+  let opening: ((live: Live, point: Point, pointer: number) => Departure | null) | null = null;
+  let departure: Departure | null = null;
   // A separate presentation witness. Never feed this to the refill, the
   // pointer gate, the pick observer, or the account's lesson receipt.
   let rackAt: Point | null = null;
@@ -95,6 +107,7 @@ export function marginalia(core: Core, read: () => Live) {
   }
   const supported = (pct: number) => pct === 100 || pct === 125;
   function interrupt() {
+    arrival = opening = departure = null;
     earned.delete(core);
     retireRack();
     generation = {};
@@ -114,6 +127,7 @@ export function marginalia(core: Core, read: () => Live) {
   // arrive. A refit or pointerleave still tracks holds. This is not a mouse
   // release and cannot satisfy needsRelease or grant a touch handoff.
   function letGo() {
+    releasedBeforeHand = false;
     reset();
     keys.clear();
     pointers.clear();
@@ -129,6 +143,7 @@ export function marginalia(core: Core, read: () => Live) {
       && lay === core.layout() && turns === core.turnsLaid() && supported(pct) && pct === core.store.textSizePct();
   }
   function keyDown(code: string) {
+    releasedBeforeHand = false;
     interrupt();
     keyboard = null;
     if (!keys.has(code)) keys.set(code, core.state()?.run.overlay?.kind === 'hand' ? owner(read()) : null);
@@ -136,6 +151,7 @@ export function marginalia(core: Core, read: () => Live) {
   function keyUp(code: string) {
     const held = keys.get(code);
     keys.delete(code);
+    releasedBeforeHand = held === null && !keys.size && !pointers.size && core.state()?.run.overlay?.kind !== 'hand';
     keyboard = held && !keys.size && held(read()) ? held : null;
   }
   // Re-read the actual ordinary page at each boundary. A rest animation
@@ -379,11 +395,14 @@ export function marginalia(core: Core, read: () => Live) {
     const rowsAt = primary && point && off && before && !front && now.frame === before.frame
       && now.page === before.page && before.visible() && before.frame.current(before.file, before.page)
       ? under(before.page, point) : [];
+    const departing = primary && point && fromFinger && !front && e.type === 'pointerdown'
+      && e.button === 0 && e.buttons === 1 ? opening?.(now, point, id) : null;
     pointers.add(id);
     if (!primary || !fresh || !front || !point) {
       interrupt();
       if (primary) {
         accepted = id;
+        departure = departing ?? null;
         if (fromFinger && core.store.textSizePct() === 125) observeTool(now, point, id);
         else observeEarned(now, point, id);
       }
@@ -462,6 +481,17 @@ export function marginalia(core: Core, read: () => Live) {
       if (!clean || !hold.rest || !heldOn(read())) retireRack();
       else hold = null;
     }
+    if (clean && e.type === 'pointerup' && e.button === 0 && e.buttons === 0 && releasedBeforeHand) {
+      const now = read(), token = now.input.touch;
+      if (overlay?.kind !== 'hand' && token?.pointer === e.pointerId && token.on === null
+          && token.targets === null && !keys.size) arrival = token;
+      if (departure) {
+        if (openingContact(departure, now) && now.input.rest && core.ui().handMoment?.name === 'rest'
+            && !core.ui().handDetail && !core.ui().handFocus && core.ui().handOpen == null)
+          departure.gate = core.state()?.run.gateTick;
+        else departure = null;
+      }
+    } else departure = null;
     pointers.delete(e.pointerId);
     accepted = null;
     contact = null;
@@ -751,9 +781,163 @@ export function marginalia(core: Core, read: () => Live) {
         && equal(after.items,page.items.filter((_,i) => !drop.has(i))) ? copy : selected;
     } catch { return selected; }
   }
+  function openingDevice(now: Live) {
+    return releasedBeforeHand && now.keysThere && !keys.size && now.input.mixed && now.input.fingerLast
+      && now.input.lastDevice === 'pointer' && !now.mouseAt && !now.pick && !heldPick && !contact
+      && !beforeTouch && !needsRelease && !now.stale && !now.blocked && !!now.surface;
+  }
+  function openingContact(d: Departure, now: Live) {
+    const { rest, taps } = now.input, tap = taps.waiting(d.pointer);
+    if (!openingDevice(now) || !d.current(now) || d.pointer !== accepted || d.gate !== undefined
+        || pointers.size !== 1 || !pointers.has(d.pointer) || taps.other(d.pointer)
+        || d.geometry !== JSON.stringify(now.page?.controls)) return false;
+    // Synchronous lookup precedes begin. After begin both identities must
+    // survive through the observed up. Never turn a slide back into a tap.
+    if (!rest) return !tap && !d.rest;
+    if (!tap || !rest.enabled || rest.pointer !== d.pointer || rest.id !== d.id || tap.id !== d.id
+        || !same(tap, d.point) || (d.rest && (d.rest !== rest || d.tap !== tap))) return false;
+    d.rest = rest;
+    d.tap = tap;
+    return true;
+  }
+
+  // Keep the ordinary targets, lesson and credit path. A released keyboard
+  // visit can only affect ink on the first native tablet offer.
+  function openingInk([original, draw, keyOf, make]: Parameters<typeof plan>) {
+    const start = read(), { room, facts, state, view, flashing } = draw, { file } = room;
+    const win = core.window(), lay = core.layout(), screen = core.screen(), m = facts.handMoment;
+    const h = state?.run.overlay, d = departure, token = arrival;
+    function nativeSafe() {
+      // The reference tablet keeps its design margins even without system insets.
+      const { insetsPx, safe } = lay, projected = blockRect(lay, designBox('ipad'));
+      return insetsPx.left === 0 && insetsPx.right === 0 && insetsPx.top === 0 && insetsPx.bottom === 0
+        && projected.x === safe.x && projected.y === safe.y
+        && projected.width === safe.width && projected.height === safe.height;
+    }
+    if (!openingDevice(start) || !state || core.state() !== state || draw.core !== core || core.ui() !== facts
+        || draw.page !== start.page || draw.frame !== start.frame || !draw.command().mixed || draw.field || draw.caption
+        || !win.touch || win.deviceScale !== 1 || lay.family !== 'ipad' || lay.pxPerUnit !== 1
+        || lay.widthPx !== 1024 || lay.heightPx !== 768 || !nativeSafe() || core.store.textSizePct() !== 125
+        || screen.id !== HAND_STANDARD.id || screen.moment !== HAND_STANDARD.moment || file === original
+        || file !== loadedLayout(screen.id, HAND_STANDARD.moment, lay.family, 125) || 'lessonLane' in file
+        || core.fixed() || core.review || core.halted() || core.holding() || core.asking() || core.banner()
+        || core.refused() || core.formRefused() || core.fading() || core.options().reduceMotion
+        || view !== core.view() || flashing !== core.flashing() || state.run.end || state.run.frozen || state.run.pause
+        || facts.controllerLost || facts.handDetail || facts.handFocus || facts.handOpen != null
+        || facts.lesson?.device !== 'touch' || facts.handMode !== 'pick' || core.handSubmittedPair()
+        || h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 1 || h.level !== 2 || h.banishAsk !== null
+        || state.xp.handQueue.length || state.build.banished.length || h.cards.length !== 3
+        || h.cards.some(c => !c.item || c.held || !c.isNew || c.rank !== 1 || c.item === state.meta.start.loan)
+        || !m || m.parts.swap !== null || m.parts.cards.length !== h.cards.length) return null;
+    const idle = (live: Live) => !pointers.size && touch && !live.input.rest && !live.input.taps.other(NaN);
+    const arrived = (live: Live) => idle(live) && !!token && token === arrival && token === live.input.touch
+      && token.on === null && token.targets === null;
+    if (m.name === 'choice') {
+      if (!d || !d.current(start) || !idle(start) || d.gate !== state.run.gateTick || !d.rest || !d.tap
+          || m.by !== 'pick' || m.chosen === null || d.id !== 'card:' + m.chosen || m.parts.slotLit
+          || !m.before || m.before.length !== h.cards.length || h.cards.some((c, i) => c !== m.before![i])
+          || m.step === null || (d.before ? d.before !== m.before || m.step < d.step! : m.step !== 0)) return null;
+      d.before = m.before;
+      d.step = m.step;
+    } else if ((m.name !== 'entrance' && m.name !== 'rest') || m.before !== null
+        || !(d ? m.name === 'rest' && openingContact(d, start) : arrived(start))) return null;
+
+    const copy = bound(screen.id, file, state, facts, true, room.sibling, view, flashing, 'presenter', false);
+    if (copy.elements === file.elements || copy.elements === original.elements
+        || JSON.stringify(copy) !== JSON.stringify(original)) return null;
+    const rank = 'run.card.rank_new', badge = 'run.card.badge_new';
+    if (!words(rank).trim() || words(rank) !== words(badge)) return null;
+    const rows = copy.elements.filter(e => e.role === 'row' && e.name.startsWith('card ') && !e.hidden);
+    if (!rows.length || (m.name === 'rest' && rows.length !== h.cards.length)) return null;
+    for (const row of rows) {
+      const cards = h.cards.filter(c => row.name === 'card ' + c.item);
+      const labels = row.children?.filter(e => e.name.endsWith(' rank words') && e.text_key === rank);
+      const tags = row.children?.filter(e => e.text_key === badge && !e.hidden);
+      const label = labels?.[0], tag = tags?.[0];
+      if (cards.length !== 1 || row.pin || row.clip || !row.box || labels?.length !== 1 || !label
+          || label.part || label.control || label.children || label.icon || label.text !== undefined
+          || tags?.length !== 1 || !tag?.part || !tag.box || tag.pin || tag.clip || tag.text !== undefined
+          || (tag.opacity ?? 1) <= 0 || !(tag.box[1]! < 0 && tag.box[1]! + tag.box[3]! > 0)) return null;
+      label.hidden = true;
+    }
+    if (m.name === 'choice' && d) {
+      const hud = topFileOf(lay, 125);
+      const gear = copy.elements.filter(e => e.part === 'slot.hud');
+      if (gear.length !== 12 || copy.elements.some(e => / (in flight|slot lit|settled)$/.test(e.name))) return null;
+      const cue = hud && arcadePickCue(m, state, lay, gear, d.row, hud);
+      if (!cue) return null;
+      copy.elements.push(...cue);
+    }
+    const geometry = JSON.stringify(make(original).controls);
+    if ((d && m.name === 'rest' && d.geometry !== geometry) || geometry !== JSON.stringify(make(copy).controls)) return null;
+    if (d || m.name !== 'rest' || state.run.gateTick < h.inputFrom) return { plan: null, ordinary: copy };
+
+    const cards = h.cards.slice(), owns = owner(start), turn = generation;
+    const stamp = () => JSON.stringify([h, state.build, state.xp, state.charges, file, lay, facts.lessonsSeen, facts.handChain]);
+    const saved = stamp();
+    const current = (live: Live) => owns(live) && core.window() === win && core.ui() === facts
+      && loadedLayout(screen.id, HAND_STANDARD.moment, 'ipad', 125) === file
+      && core.flashing() === flashing && !core.options().reduceMotion
+      && h.cards.length === cards.length && cards.every((c, i) => c === h.cards[i])
+      && saved === stamp();
+    const ready = (live: Live) => generation === turn && current(live) && openingDevice(live) && arrived(live);
+    const key = 'margin:' + keyOf(copy), prepare = core.prepareHand(file, copy);
+    if (!prepare || !ready(read())) return null;
+    const exact = JSON.stringify(make(copy));
+    return { ordinary: original, plan: { laid: copy, key, seal(page: Composed): HandFrame | null {
+      if (!ready(read()) || JSON.stringify(page) !== exact) return null;
+      const raw = prepare(page);
+      if (!raw || !raw.current(file, page)) return null;
+      const controls = page.controls.slice(), items = page.items.slice();
+      const frame: HandFrame = {
+        ...raw,
+        current(source, picture) {
+          return source === file && picture === page && ready(read()) && raw.current(source, picture)
+            && controls.every((c, i) => c === page.controls[i]) && items.every((v, i) => v === page.items[i])
+            && JSON.stringify(page) === exact;
+        },
+        submit(picture, surface) {
+          opening = null;
+          const visible = () => surface.visible() && read().page === page && read().frame === frame
+            && frame.current(file, picture);
+          const live = visible();
+          let submitted = false;
+          raw.submit(picture, { visible: () => surface.visible(), render(p) {
+            const drawn = surface.render(p);
+            submitted = p === page && drawn === page;
+            return drawn;
+          } });
+          if (!live || !submitted || !visible()) return;
+          opening = (now, point, pointer) => {
+            if (page !== now.page || frame !== now.frame || !visible()) return null;
+            const hits = under(page, point), hit = hits[0];
+            if (hits.length !== 1 || !hit?.enabled || page.controls.filter(c => c.id === hit.id).length !== 1) return null;
+            const index = cards.findIndex((c, i) => hit.id === 'card:' + i && hit.name === 'card ' + c.item);
+            const card = cards[index], row = rows[index], art = row?.children?.find(e => e.name.endsWith(' art'));
+            if (!card?.item || row?.name !== hit.name || !row.box || !art?.box || !art.picture
+                || itemOf(art.picture) !== card.item || art.hidden || art.pin || art.clip || art.fit !== 'contain') return null;
+            const rect = blockRect(lay, { x: row.box[0]! + art.box[0]!, y: row.box[1]! + art.box[1]!,
+              width: art.box[2]!, height: art.box[3]! });
+            const address = itemAddress(card.item);
+            const icons = page.items.filter(i => i.kind !== 'text' && i.art?.address === address && i.alpha > 0);
+            const icon = icons[0];
+            if (icons.length !== 1 || !icon || icon.kind === 'text' || icon.alpha !== 1 || !icon.art
+                || icon.art.darken || icon.art.fit !== 'contain' || !same(icon.rect, rect)
+                || icon.rect.width !== rect.width || icon.rect.height !== rect.height) return null;
+            return { pointer, id: hit.id, point: { ...point }, current, row: structuredClone(row), geometry };
+          };
+        },
+      };
+      return frame;
+    } } };
+  }
   function liveChoice(...args: Parameters<typeof plan>) {
     const [original,draw,,make] = args, result = select(args,true);
     const h = draw.state?.run.overlay;
+    if (!result && releasedBeforeHand && h?.kind === 'hand' && h.handNo === 1 && h.op === 1) {
+      const ink = openingInk(args);
+      if (ink) return ink;
+    }
     const direct = !result && h?.kind === 'hand' && h.op === 1
       && (h.handNo === 2 || h.handNo === 1 && core.store.textSizePct() === 125);
     const ordinary = direct ? oneNew(original,original,draw,make) : original;

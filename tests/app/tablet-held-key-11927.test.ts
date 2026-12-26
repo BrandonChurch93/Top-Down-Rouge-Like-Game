@@ -1,0 +1,224 @@
+// A keyboard that is still held cannot authorize mixed touch presentation.
+// Same external stage seams as 11913; no synthetic command, tap or credit.
+import { keyIntent } from '../../src/app/inputs/keyboard';
+import type { Item } from '../../src/ui/compose';
+import { settingNumber } from '../../src/data/index';
+import { ticksOf } from '../../src/sim/contract/index';
+import { words } from '../../src/ui/words';
+import { FIRST_CARD, CARD_TOOLS } from '../../src/ui/binders/teach_captions';
+import { PANE } from '../../src/ui/binders/hand-detail';
+import '../ui/fit/limit-loop';
+import { expect, it, vi } from 'vitest';
+import { createSaves, memoryDoor } from '../../src/app/save/index';
+import type { Composed } from '../../src/ui/compose';
+import { COMMITTED_FAULTS } from '../../src/ui/kit-register';
+import { handLimit, SEED } from './helpers';
+import { itemAddress } from '../../src/ui/item-art';
+import type { Rect } from '../../src/ui/window-rule';
+
+const sink = vi.hoisted(() => ({ renders: 0, inspect: null as ((page: Composed) => void) | null, shown: null as Composed | null, rendered: null as Composed | null }));
+vi.mock('../../src/core/renderer', () => ({
+  createStage: async () => ({
+    renderer: { resize() {}, render() { sink.renders++; sink.rendered = sink.shown;
+      if (sink.shown) sink.inspect?.(sink.shown); }, destroy() {} },
+    context: { lost: () => false, losses: () => 0, onChange() {} },
+    gl: { isContextLost: () => false },
+  }),
+  finish() {},
+}));
+vi.mock('../../src/app/world', async load => {
+  const real = await load<typeof import('../../src/app/world')>();
+  return { ...real, WorldBoot: class extends real.WorldBoot {
+    constructor() {
+      super(() => ({ ready: Promise.resolve(true), enter: async () => true, leave() {}, faults: () => [] }));
+    }
+  } };
+});
+vi.mock('../../src/app/scene', async () => {
+  const { Container } = await import('pixi.js');
+  return { createLevelScene: () => ({ root: new Container(), setReduceMotion() {}, reset() {}, tick() {},
+    resize() {}, draw() {}, destroy() {} }) };
+});
+vi.mock('../../src/ui/paint', async () => {
+  const { Container } = await import('pixi.js');
+  const { COMMITTED } = await import('../../src/ui/kit-register');
+  return {
+    committedKit: () => ({ register: COMMITTED, ready: Promise.resolve(), stamp: () => 0, face: () => 'Vollkorn',
+      texture: () => undefined, faults: () => [] }),
+    ScreenPainter: class {
+      root = new Container();
+      guest() {}
+      ahead() {}
+      move() {}
+      show(page: Composed | null) { sink.shown = page; }
+      destroy() {}
+    },
+  };
+});
+
+const inside = (a: Rect, b: Rect) => a.x >= b.x && a.y >= b.y && a.x + a.width <= b.x + b.width
+  && a.y + a.height <= b.y + b.height;
+
+const deal = ['knight_lance', 'blight_curse', 'relic_trolls_heart'];
+const pair = [FIRST_CARD, CARD_TOOLS];
+const clean = (s: string) => s.replace(/\u2060/g, '').replace(/\s+/gu, ' ').trim();
+const flat = (r: Rect) => [r.x, r.y, r.width, r.height];
+
+function covers(i: Item, r: Rect) {
+  if (!(i.alpha > 0)) return false;
+  if (i.kind === 'text') {
+    if (!i.icon && !(i.color.alpha > 0 && i.sizePx > 0 && i.text.trim())) return false;
+  } else if (!i.piece && !i.art && !i.wash && !i.glow && !(i.fill?.alpha || i.stroke?.alpha)) return false;
+  const b = i.rect, c = i.clip ?? b;
+  const right = Math.min(r.x + r.width, b.x + b.width, c.x + c.width);
+  const bottom = Math.min(r.y + r.height, b.y + b.height, c.y + c.height);
+  return right - Math.max(r.x, b.x, c.x) > Number.EPSILON * right
+    && bottom - Math.max(r.y, b.y, c.y) > Number.EPSILON * bottom;
+}
+
+function snapshot({ items, controls }: Composed, safe: Rect, dpr: number) {
+  const clear = (i: Composed['items'][number]) => inside(i.rect, safe) && (!i.clip || inside(i.rect, i.clip));
+  const pieces = (part: string) => items.flatMap(i => i.kind !== 'text' && i.piece?.part === part && i.alpha > 0 ? [i] : []);
+  const slots = pieces('slot.hud');
+  const icons = (name: string) => items.flatMap(i => i.kind !== 'text' && i.art?.address === itemAddress(name) && i.alpha > 0
+    ? [{ box: flat(i.rect), bright: i.alpha === 1 && !i.art.darken && i.art.fit === 'contain' && clear(i) }] : []);
+  const wordsOf = (key: string) => items.flatMap(i => i.kind === 'text' && i.alpha * i.color.alpha > 0 && i.sizePx > 0
+    && clean(i.text) === clean(words(key)) ? [i] : []);
+  const labels = wordsOf('run.card.badge_new');
+  const faces = controls.filter(c => !c.unseen && c.id.startsWith('card:') && c.name !== PANE).map(c => {
+    const b = c.drawn;
+    const rim = labels.filter(i => clear(i) && !i.fade && !i.ends && (i.fit ?? 1) >= 1
+      && i.rect.x >= b.x && i.rect.x + i.rect.width <= b.x + b.width
+      && i.rect.y < b.y && i.rect.y + i.rect.height > b.y);
+    return { name: c.name, box: flat(b), rim: rim.length, interior: labels.filter(i => inside(i.rect, b)).length };
+  });
+  const targets = controls.filter(c => !c.unseen && (c.id.startsWith('card:') || c.id.startsWith('run.card.tool_')));
+  const plates = pieces('plate.lesson').filter(clear);
+  const visible = pair.flatMap(key => wordsOf(key).filter(i => clear(i)
+    && plates.filter(p => inside(i.rect, p.rect)).length === 1
+    && !items.slice(items.indexOf(i) + 1).some(v => covers(v, i.rect))).map(() => key));
+  return { slots: slots.map(i => [flat(i.rect), clear(i) && i.alpha === 1]),
+    rank: pieces('pips').filter(i => slots[1] && inside(i.rect, slots[1].rect) && clear(i)).map(i => i.piece?.state),
+    sword: icons('greatsword'), lance: icons(deal[0]!), faces, labels: labels.map(i => flat(i.rect)),
+    visible, printed: pair.flatMap(key => wordsOf(key).map(() => key)),
+    hits: targets.map(t => ({ id: t.id, enabled: t.enabled, min: Math.min(t.hit.width, t.hit.height) / dpr })) };
+}
+
+it('held title key leaves an earned ordinary touch pick unpromoted', async () => {
+  const pct = 125;
+  expect(COMMITTED_FAULTS).toEqual([]);
+  vi.stubGlobal('navigator', { userAgent: '' });
+  const { createAppGame } = await import('../../src/app/game');
+  const win = Object.assign(new EventTarget(), { innerWidth: 1024, innerHeight: 768, devicePixelRatio: 1,
+    matchMedia: (q: string) => Object.assign(new EventTarget(), { matches: q === '(pointer: coarse)' }) });
+  const doc = Object.assign(new EventTarget(), { hidden: false, visibilityState: 'visible',
+    documentElement: new EventTarget(), body: { appendChild() {} }, createElement: () => ({ style: {}, remove() {} }) });
+  const canvas = Object.assign(new EventTarget(), { width: 1024, height: 768, style: {}, clientWidth: 1024,
+    clientHeight: 768, isConnected: true, hidden: false, checkVisibility: () => true,
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: win.innerWidth, height: win.innerHeight }) });
+  let next!: FrameRequestCallback, time = 0;
+  vi.stubGlobal('window', win);
+  vi.stubGlobal('document', doc);
+  vi.stubGlobal('getComputedStyle', () => ({}));
+  vi.stubGlobal('requestAnimationFrame', (f: FrameRequestCallback) => { next = f; return 1; });
+  vi.stubGlobal('cancelAnimationFrame', () => {});
+  const saves = createSaves({ door: memoryDoor(new Map()) });
+  await saves.open();
+  const game = createAppGame({ canvas: canvas as unknown as HTMLCanvasElement, drive: 'clock' }, saves);
+  await game.ready;
+  const c = game.core;
+
+  const frame = () => {
+    const n = sink.renders;
+    next(time += 16.667);
+    if (c.halted() || sink.renders === n) throw new Error('Lost the live submit');
+  };
+  const find = (id: string, enabled = true) => {
+    const matches = sink.rendered!.controls.filter(t => !t.unseen && t.id === id && t.name !== PANE);
+    if (matches.length !== 1 || matches[0]!.enabled !== enabled) throw new Error('Missing live target ' + id);
+    return matches[0]!;
+  };
+  const down = new Map<number, { clientX: number; clientY: number; isPrimary: boolean }>();
+  function send(pointerId: number, id?: string, cancel = false, enabled = true) {
+    if (id) {
+      const b = find(id, enabled).hit;
+      down.set(pointerId, { clientX: (b.x + b.width / 2) * win.innerWidth / canvas.width,
+        clientY: (b.y + b.height / 2) * win.innerHeight / canvas.height, isPrimary: down.size === 0 });
+    }
+    const point = down.get(pointerId);
+    if (!point) throw new Error('Lift without a down');
+    const e = Object.assign(new Event(id ? 'pointerdown' : cancel ? 'pointercancel' : 'pointerup', { cancelable: true }),
+      { pointerId, pointerType: 'touch', button: cancel ? -1 : 0, buttons: id ? 1 : 0, ...point });
+    Object.defineProperty(e, 'timeStamp', { value: time + 0.5 });
+    (id ? canvas : win).dispatchEvent(e);
+    if (!id) down.delete(pointerId);
+    expect(c.halted()).toBe(false);
+  }
+  try {
+    game.setTextSize(pct);
+    await saves.retry();
+    game.seedNextRun(SEED);
+    await game.draw();
+    frame();
+    expect([c.window().touch, c.window().deviceScale, c.layout().family, c.layout().pxPerUnit,
+      c.store.textSizePct(), c.options().reduceMotion, c.flashing(), c.data.number('card_input_delay_s')])
+      .toEqual([true, 1, 'ipad', 1, pct, false, 'on', 0.35]);
+    const title = () => JSON.stringify([c.screen(), c.state(), c.bindings(), c.options(), saves.account(),
+      find('menu.title.ride').hit, c.store.textSizePct()]);
+    const opening = title();
+    expect([c.screen().id, c.state(), keyIntent('F13', 'page', false, c.bindings())]).toEqual(['title', null, null]);
+    const key = (type: 'keydown' | 'keyup') => {
+        let reads = 0, shifts = 0;
+        const event = Object.assign(new Event(type, { cancelable: true }), {
+          key: 'F13', repeat: false, altKey: false, ctrlKey: false, metaKey: false,
+        });
+        Object.defineProperties(event, {
+          code: { get() { reads++; return 'F13'; } },
+          shiftKey: { get() { shifts++; return false; } },
+          timeStamp: { value: time + (type === 'keydown' ? 0.25 : 0.75) },
+        });
+        win.dispatchEvent(event);
+        if (type === 'keydown') expect(shifts).toBeGreaterThan(0);
+        expect(reads).toBeGreaterThan(0);
+    };
+    key('keydown');
+    expect(title()).toEqual(opening);
+    send(1, 'menu.title.ride');
+    send(1);
+    for (let n = 0; n < handLimit(); n++) {
+      if (c.asking() || game.world().entering) await game.draw();
+      frame();
+      if (c.ui().handMoment?.name === 'rest') break;
+    }
+    const state = c.state()!, hand = state.run.overlay;
+    if (hand?.kind !== 'hand') throw new Error('No earned hand');
+    const take = () => snapshot(sink.rendered!, c.layout().safe, 1);
+    expect(hand.cards.map(k => k.item)).toEqual(deal);
+    expect([c.ui().handMoment?.name, c.ui().lesson?.device, c.handSubmittedPair()]).toEqual(['rest', 'touch', false]);
+    expect(take().visible).toEqual([FIRST_CARD]);
+    expect(take().lance).toEqual([{ box: [38, 342.5, 88, 84], bright: true }]);
+    const actions = () => c.replay()!.inputs.filter(i => i.type === 'pick');
+    send(3, 'card:0');
+    frame();
+    const gate = state.run.gateTick;
+    send(3);
+    const steps = ticksOf(settingNumber('level_up_choice_s'));
+    for (let step = 0; step < steps; step++) {
+      frame();
+      expect(c.ui().handMoment).toMatchObject({ name: 'choice', by: 'pick', chosen: 0, step, steps });
+      expect(take().lance).toHaveLength(1);
+      expect(c.handSubmittedPair()).toBe(false);
+      expect(actions()).toEqual([]);
+    }
+    frame();
+    expect(actions()).toEqual([{ type: 'pick', position: 0, tick: gate }]);
+    expect(take().lance).toEqual([{ box: [62, 108, 36, 36], bright: true }]);
+    expect(c.ui().lessonsSeen?.filter(k => pair.includes(k))).toEqual([FIRST_CARD]);
+    key('keyup');
+  } finally {
+    sink.inspect = null;
+    game.destroy();
+    sink.shown = sink.rendered = null;
+    vi.unstubAllGlobals();
+  }
+});
