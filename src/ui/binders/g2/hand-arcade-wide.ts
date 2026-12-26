@@ -206,16 +206,29 @@ export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: S
   pct = 100) {
   const h = state.run.overlay, m = ui.handMoment;
   const native = pct === 125 || pct === 150;
-  if (h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 1 || h.banishAsk !== null || h.level !== state.xp.level
-      || state.xp.handsShown !== 1 || state.xp.handQueue.length || state.stats.cards || state.run.gateTick < h.inputFrom
+  if (h?.kind !== 'hand' || h.op !== 1 || h.banishAsk !== null || h.level !== state.xp.level
+      || state.xp.handsShown !== h.handNo || state.xp.handQueue.length || state.run.gateTick < h.inputFrom
       || state.run.pause || state.run.frozen || state.run.end || ui.handOpen != null || ui.handMode !== 'pick'
       || ui.handChain?.from !== 1 || ui.handChain.to !== 1 || ui.lesson?.device !== 'keys'
-      || state.build.weapons.length !== 1 || state.build.weapons[0].rank !== 1 || state.build.relics.length
       || !m || m.parts.swap !== null || h.cards.length !== 3 || m.parts.cards.length !== h.cards.length
       || h.cards.some(c => !c.item || !c.isNew || c.held)
       || !(native ? nearNativeBlock(layout) : roundingGutter(layout))
       || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'computer', pct)
       || file.elements === source.elements || file.shape !== 'computer' || file.text_scale !== pct / 100) return null;
+  // Only a single prior new-item grant can extend the starter rack.
+  // Require both lessons retired and all three offers eligible, even
+  // after the unchosen rows have disappeared from the active controls.
+  const { weapons, relics } = state.build;
+  if (h.handNo === 1) {
+    if (state.stats.cards || weapons.length !== 1 || weapons[0].rank !== 1 || relics.length) return null;
+  } else {
+    const worn = [...weapons, ...relics];
+    if (pct !== 125 || h.handNo !== 2 || m.name !== 'choice' || ui.handFocus || ui.handDetail || ui.handLessonBefore
+        || !ui.lessonsSeen?.includes(FIRST_CARD) || !ui.lessonsSeen.includes(CARD_TOOLS)
+        || state.stats.cards !== 1 || !weapons.length || worn.length !== 2 || worn.some(s => s.rank !== 1)
+        || h.cards.some(c => c.item === state.meta.start.loan || worn.some(s => s.item === c.item)
+          || (c.kind !== 'weapon' && c.kind !== 'relic'))) return null;
+  }
   const list = file.elements, panel = list.find(e => e.name === 'build strip panel');
   const dim = list.findIndex(e => e.dim === 'play');
   const hud = loadedLayout('hud', 'hud_wave', 'computer', pct);
