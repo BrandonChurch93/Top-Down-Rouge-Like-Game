@@ -1,4 +1,12 @@
 import { settingNumber } from '../data/index';
+import styles from '../data/ui/styles.json';
+import { ticksOf } from '../sim/contract/ticks';
+import { flightArtBox, settledPicture } from '../ui/binders/g2/hand-flight';
+import { generatedHudTarget } from '../ui/binders/g2/hand-hud';
+import { handCards } from '../ui/binders/hand-parts';
+import { bound, boundHandFrame } from '../ui/bound';
+import { topFileOf } from '../ui/hud-top';
+import { itemOf } from '../ui/item-art';
 import { bindHandCaption } from '../ui/binders/g2/hand-caption';
 import { bayCue } from './hand-bay-cue';
 import { cloisterField } from '../ui/binders/g2/hand-cloister';
@@ -12,7 +20,88 @@ import { readingRims } from './hand-cistern';
 import { earnedPress, idleFinger, pressedTool } from './hand-marginalia';
 import { armMerlon } from './hand-merlon';
 import { lectern } from './hand-lectern';
-import { tablet } from './hand-terrace';
+import { liftedOpening, tablet } from './hand-terrace';
+
+// Follow the art bay up through the gap beside the centred rim, then
+// cross below the HUD. One eased share for the entire trip, including
+// the shrink to the vacant home's inset. No additional picture clock.
+function crossing(from: number[], to: number[], floor: number, rim: number, t: number) {
+  const [left, , width, height] = to;
+  const y = (floor + rim - height) / 2;
+  const path = [from, [from[0], y, width, height], [left, y, width, height], to];
+  const lengths = path.slice(1).map((b, i) => Math.hypot(...b.map((v, j) => v - path[i][j])));
+  let distance = t * t * (3 - 2 * t) * lengths.reduce((a, b) => a + b, 0);
+  for (const [i, length] of lengths.entries()) {
+    if (distance > length) { distance -= length; continue; }
+    return path[i].map((v, j) => v + (path[i + 1][j] - v) * distance / length);
+  }
+  return to;
+}
+
+// Only the paid opening at reference size. Keep the live field and
+// returning clock. The submitted rows already have their single tags,
+// portraits and marked pips; the lesson plates and receipts end at lift.
+function openingChoice(file: LayoutFile, d: Parameters<typeof tablet>[1]): LayoutFile {
+  const { core, facts, state, room, view, flashing } = d;
+  const h = state?.run.overlay, m = facts.handMoment, screen = core.screen();
+  if (!state || state !== core.state() || facts !== core.ui() || h?.kind !== 'hand' || h.banishAsk !== null
+      || h.level !== 2 || h.cost !== xpNeed(h.level - 1) || state.xp.level !== h.level || state.xp.handsShown !== 1
+      || state.run.gateTick < h.inputFrom || state.xp.handQueue.length || state.build.banished.length
+      || state.run.end || state.run.pause || state.run.frozen || core.review || core.fixed() || core.halted()
+      || core.holding() || core.asking() || core.banner() || core.fading() || core.refused() || core.formRefused()
+      || facts.controllerLost || facts.handMode !== 'pick' || facts.handDetail || facts.handFocus || facts.handOpen != null
+      || facts.lesson?.device !== 'touch' || d.field || d.caption || !core.window().touch
+      || screen.id !== HAND_STANDARD.id || screen.moment !== HAND_STANDARD.moment
+      || m?.name !== 'choice' || m.chosen === null || m.step === null || m.parts.swap !== null
+      || m.parts.slotLit !== core.options().reduceMotion || view !== core.view() || flashing !== core.flashing()) return file;
+  const rest = liftedOpening(d), hud = topFileOf(core.layout(), 100);
+  const cut = file.elements.findIndex(e => e.name === 'title banner plate');
+  if (!rest || !hud || cut < 0 || JSON.stringify(file) !== JSON.stringify(
+    bound(screen.id, room.file, state, facts, true, room.sibling, view, flashing, 'presenter'))) return file;
+  const head = rest.elements.findIndex(e => e.name === 'head plate');
+  const plates = platesOf(rest.elements).map(p => p.plate);
+  if (head < 0 || plates.length !== 2) return file;
+  const body = structuredClone(rest.elements.slice(head).filter(e => !plates.includes(e)));
+  const rows = handCards(body), row = rows[m.chosen], card = h.cards[m.chosen];
+  const art = row?.children?.find(e => e.name.endsWith(' art'));
+  const slots = body.filter(e => e.part === 'slot.hud');
+  const target = card && generatedHudTarget(slots, state, card);
+  if (!target || !row?.box || !art?.picture || !art.box || itemOf(art.picture) !== card.item
+      || rows.length !== h.cards.length || rows.some((r, i) => r.name !== 'card ' + h.cards[i].item
+        || r.children?.filter(e => e.text_key === 'run.card.badge_new').length !== 1)) return file;
+  rows.forEach((r, i) => { r.control = 'card:' + i; });
+  const posed = boundHandFrame(body, m, { steady: flashing !== 'on', separateFlight: true });
+  for (const e of posed) if (e.name === 'head plate' || e.name === 'head pill') e.opacity = m.stage.words?.light ?? 0;
+  // The pulse expands the frame, leaving its contents fixed. Only the
+  // rim tags follow its top edge so their words keep straddling it.
+  const chosen = posed[body.indexOf(row)];
+  if (chosen?.box && chosen.box[1] < row.box[1]) {
+    for (const [i, tag] of (chosen.children ?? []).entries()) {
+      const restBox = row.children?.[i]?.box;
+      if (tag.box && restBox && restBox[1] < 0 && tag.name.startsWith('badge ')) tag.box[1] = restBox[1];
+    }
+  }
+  const elements = [...file.elements.slice(0, cut), ...posed];
+  const t = m.parts.flight;
+  if (m.parts.slotLit) {
+    elements.push({ name: art.name + ' slot lit', pin: target.pin, box: target.about,
+      stroke: styles.focus_ring.gold, stroke_w: styles.focus_ring.gold_w });
+  } else if (t !== null) {
+    const to = flightArtBox(m, state, elements, hud, art, target);
+    if (!to) return file;
+    const [x, y, w, height] = art.box;
+    const from = [row.box[0] + x, row.box[1] + y, w, height];
+    const floor = Math.max(...slots.map(e => e.box![1] + e.box![3]));
+    const rim = row.box[1] + Math.min(...(row.children ?? []).map(e => e.box?.[1] ?? 0));
+    elements.push({ name: art.name + ' in flight', picture: art.picture, fit: 'contain',
+      box: crossing(from, to, floor, rim, t) });
+  } else if (m.step >= ticksOf(settingNumber('level_up_choice_fly_from_s') + settingNumber('level_up_choice_fly_s'))) {
+    const settled = settledPicture(m, state, elements, hud, art, target);
+    if (!settled) return file;
+    elements.push(settled);
+  }
+  return { ...file, elements };
+}
 
 // A rest is unique to one accepted down. Never arm from an open sheet,
 // or let a declined reader start over on the same contact.
@@ -119,6 +208,9 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
   const h = state?.run.overlay, pct = core.store.textSizePct();
   const native = pct === 100 && core.window().deviceScale === 1;
   const animated = native && !core.options().reduceMotion;
+  if (native && core.layout().family === 'ipad' && h?.kind === 'hand' && h.handNo === 1 && h.op === 1
+      && facts.handMoment?.name === 'choice' && options.overScene && options.deviceScale === core.window().deviceScale)
+    return { fitted: null, ordinary: openingChoice(ordinary, draw) };
   if (animated && core.layout().family === 'ipad' && h?.kind === 'hand' && h.handNo === 1 && h.op === 2
       && facts.handMoment?.name === 'choice' && options.overScene && options.deviceScale === core.window().deviceScale)
     return { fitted: null, ordinary: paidChoice(ordinary, draw) };

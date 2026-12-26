@@ -494,6 +494,52 @@ function place(original: LayoutFile, draw: Draw, keyOf: (file: LayoutFile) => st
 // Keep the choice and down observer paired. A sealed refresh belongs to
 // Tracery too, but only Tracery knows if it was submitted and is still live.
 const fitted = new WeakMap<HandFrame, LayoutFile>();
+const nativeRests = new WeakMap<HandFrame, LayoutFile>();
+type Departure = (draw: Draw) => LayoutFile | null;
+const lifted = new WeakMap<Touch, Departure>();
+const moving = new WeakMap<object, Departure>();
+
+// The turnstile has proved the actual displayed down. Keep its painting,
+// not a controlAt refresh. Neither the drawing nor the lift grants a pick.
+function nativeDeparture(core: Core, frame: HandFrame, source: LayoutFile, touch: Touch): Departure | null {
+  const laid = nativeRests.get(frame), state = core.state(), ui = core.ui(), hand = state?.run.overlay;
+  if (!laid || !state || hand?.kind !== 'hand' || !touch.on?.enabled || !touch.on.id.startsWith('card:')
+      || hand.handNo !== 1 || hand.op !== 1 || hand.cards.length !== 3 || !core.handSubmittedPair()
+      || hand.cards.some(c => c.held || !c.item || !c.isNew || c.rank !== 1)
+      || hand.cards[0]?.kind !== 'weapon' || hand.cards[1]?.kind !== 'weapon' || hand.cards[2]?.kind !== 'relic') return null;
+  const cards = hand.cards.slice(), layout = core.layout(), win = core.window(), turns = core.turnsLaid();
+  const stamp = () => JSON.stringify([hand, state.build, state.charges, state.xp, source, layout, win,
+    core.options().reduceMotion, core.flashing(), ui.handChain, ui.lessonsSeen, touch]);
+  const original = stamp(), shape = structuredClone(laid);
+  let before: readonly (typeof cards)[number][] | null = null, last = -1, gate = -1;
+  return d => {
+    const m = d.facts.handMoment;
+    if (core !== d.core || ui !== d.facts || state !== d.state || hand !== state.run.overlay
+        || source !== d.room.file || layout !== core.layout() || win !== core.window()
+        || turns !== core.turnsLaid() || stamp() !== original || !core.handSubmittedPair()
+        || m?.name !== 'choice' || m.by !== 'pick' || m.chosen === null || m.step === null || m.step < last
+        || !m.before || m.before.length !== cards.length || m.parts.cards.length !== cards.length
+        || cards.some((c, i) => c !== m.before![i] || c !== hand.cards[i])
+        || touch.on?.id !== 'card:' + m.chosen || touch.on.name !== 'card ' + cards[m.chosen]?.item
+        || (before && (before !== m.before || gate !== state.run.gateTick))) return null;
+    before = m.before;
+    gate = state.run.gateTick;
+    last = m.step;
+    return shape;
+  };
+}
+
+export function liftedOpening(d: Draw) {
+  const input = d.command(), before = d.facts.handMoment?.before;
+  if (!before || input.rest || input.mixed || input.lastDevice !== 'pointer' || !input.fingerLast
+      || input.taps.other(Number.NaN)) return null;
+  const start = moving.get(before) ?? (input.touch && lifted.get(input.touch));
+  if (!start) return null;
+  const shape = start(d);
+  if (shape) moving.set(before, start);
+  return shape;
+}
+
 export const tabletTouch: typeof terraceTouch = (core, event, page, frame, point) => {
   const observe = core.state()?.run.overlay?.kind !== 'hand' || (frame && fitted.has(frame))
     ? traceryTouch : terraceTouch;
@@ -519,6 +565,9 @@ export const tablet: typeof terrace = (ordinary, draw, keyOf) => {
   return { ...pick, seal(page: Composed) {
     const frame = pick.seal(page);
     if (frame) fitted.set(frame, draw.room.file);
+    if (frame && draw.field && draw.core.window().deviceScale === 1 && draw.core.store.textSizePct() === 100
+        && !draw.facts.handDetail && pick.laid.elements.some(e => e.name === 'weapon slot 1'))
+      nativeRests.set(frame, pick.laid);
     return frame;
   } };
 };
@@ -629,12 +678,14 @@ export function tabletRoute(core: Core, read: () => LivePage) {
     return (e: Pointer, at: Point, under: Hit | null) => {
       const touch = check({ ...read(), core, file }, e, at, under);
       if (!touch || !under || displayed !== shown || !displayed.visible()) return null;
+      const start = nativeDeparture(core, displayed.frame, file, touch);
+      let endpoints = 0;
       // releaseHand resolves both ends after dropping the tap. The new
       // binding may advance its decorative phase, never its operation,
       // owner or hit boxes. An intervening ordinary render retires it.
       const allow: TabletLift = (up, hit) => {
         const { input, page, frame, stale } = read();
-        return up.pointerType === 'touch' && up.isPrimary && up.pointerId === touch.pointer
+        const valid = up.pointerType === 'touch' && up.isPrimary && up.pointerId === touch.pointer
           && passage === sequence && !!shown && shown.visible() && targets(shown.page) === geometry
           && !stale && !input.mixed && input.lastDevice === 'pointer' && input.fingerLast
           && input.touch === touch && input.taps === before.input.taps && !input.rest
@@ -642,6 +693,8 @@ export function tabletRoute(core: Core, read: () => LivePage) {
           && !!frame && !!page && fitted.get(frame) === file && frame.current(file, page)
           && targets(page) === geometry && page.controls.includes(hit) && hit.id === under.id
           && hit.name === under.name && hit.enabled === under.enabled;
+        if (valid && start && ++endpoints === 2) lifted.set(touch, start);
+        return valid;
       };
       return { touch, allow };
     };
