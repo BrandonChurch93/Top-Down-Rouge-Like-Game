@@ -161,6 +161,44 @@ function roundingGutter({ family, scale, pxPerUnit, safe, insetsPx }: WindowLayo
     && excess >= -width && excess <= height;
 }
 
+// Native slots are already pinned. Bound the offset of the centred hand,
+// not the total spare space: at most one device pixel on either side.
+// Compare before rounding so a larger discrepancy cannot round back in.
+function nearNativeBlock({ family, scale, pxPerUnit, safe, block, widthPx, heightPx, insetsPx }: WindowLayout) {
+  const excess = widthPx * height - heightPx * width;
+  return family === 'computer' && pxPerUnit === scale && scale >= 0.5 && scale < 1
+    && scale === Math.min(widthPx / width, heightPx / height)
+    && insetsPx.left === 0 && insetsPx.right === 0 && insetsPx.top === 0 && insetsPx.bottom === 0
+    && safe.x === 0 && safe.y === 0 && safe.width === widthPx && safe.height === heightPx
+    && excess >= -2 * width && excess <= 2 * height
+    && block.width === width * scale && block.height === height * scale
+    && block.x === Math.round((widthPx - block.width) / 2) && block.y === Math.round((heightPx - block.height) / 2);
+}
+
+// Check the actual anchors before suppressing any line. The pulse shifts
+// the child back inside the expanded frame; their absolute sum is stable.
+// fitOpeningRims still proves the word, safe bounds and matching rank.
+function nativeRimsClear(layout: WindowLayout, gear: El[], rows: El[]) {
+  let bottom = 0;
+  for (const slot of gear) {
+    if (!slot.box || slot.box.length !== 4 || slot.role || slot.control) return false;
+    const [x, y, width, height] = slot.box;
+    const home = pinnedRect(layout, { x, y, width, height }, 'top_left');
+    if (!(home.x >= 0 && home.y >= 0 && home.width > 0 && home.height > 0
+        && home.x + home.width <= layout.safe.width && home.y + home.height <= layout.safe.height)) return false;
+    bottom = Math.max(bottom, home.y + home.height);
+  }
+  return rows.every((row, i) => {
+    if (row.control !== undefined && row.control !== 'card:' + i) return false;
+    if (row.hidden) return true;
+    const tag = row.children?.find(k => !k.hidden && k.text_key === 'run.card.badge_new');
+    if (!row.box || !tag?.box || tag.control || tag.role || row.pin || tag.pin) return false;
+    const [x, y, width, height] = tag.box;
+    const rim = blockRect(layout, { x: row.box[0] + x, y: row.box[1] + y, width, height });
+    return x >= 0 && x + width <= row.box[2] && y + height > 0 && rim.y > bottom;
+  });
+}
+
 // 037:4,6,12,14. The keyboard presenter has already bound and animated
 // the outgoing deal. Its lesson plates have retired, not its gear. Replace
 // the exposed panel and its cue together, or leave the entire binding alone.
@@ -175,24 +213,27 @@ export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: S
       || state.build.weapons.length !== 1 || state.build.weapons[0].rank !== 1 || state.build.relics.length
       || !m || m.parts.swap !== null || h.cards.length !== 3 || m.parts.cards.length !== h.cards.length
       || h.cards.some(c => !c.item || !c.isNew || c.held)
-      || !roundingGutter(layout) || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'computer', pct)
+      || !(native ? nearNativeBlock(layout) : roundingGutter(layout))
+      || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'computer', pct)
       || file.elements === source.elements || file.shape !== 'computer' || file.text_scale !== pct / 100) return null;
   const list = file.elements, panel = list.find(e => e.name === 'build strip panel');
   const dim = list.findIndex(e => e.dim === 'play');
   const hud = loadedLayout('hud', 'hud_wave', 'computer', pct);
   if (!hud || dim < 0) return null;
   // LR493 (4): larger Text already carries its pinned wave. Authenticate
-  // those slots in place. Exact aspect by cross-product avoids division
-  // roundoff without admitting a real gutter to this presentation.
+  // those slots in place, without borrowing the smaller Text panel.
   const gear = native ? list.filter(slots) : waveGear(state);
   if (!gear) return null;
   if (native) {
-    if (layout.safe.width * height !== layout.safe.height * width || panel || gear.length !== 12
+    if (panel || gear.length !== 12
         || new Set(gear.map(e => e.name)).size !== gear.length || h.cards.some(c => c.rank !== 1)
         || gear.some(e => list.indexOf(e) <= dim || e.pin !== 'top_left' || !e.box || e.clip || (e.opacity ?? 1) !== 1
           || !hud.elements.some(k => k.name === e.name && k.pin === e.pin && k.part === e.part
             && k.box?.length === 4 && k.box.every((v, i) => v === e.box![i])))
         || list.some(e => / (in flight|settled|slot lit)$/.test(e.name))) return null;
+    const faces = list.filter(e => e.role === 'row' && e.name.startsWith('card '));
+    if (faces.length !== h.cards.length || faces.some((e, i) => e.name !== 'card ' + h.cards[i].item)
+        || !nativeRimsClear(layout, gear, faces)) return null;
     if (m.name === 'rest') {
       if (m.by !== null || m.before || m.chosen !== null || m.parts.flight !== null || m.parts.slotLit
           || m.parts.cards.some(c => c.light !== 1 || c.rise !== 1 || c.fall !== 0 || c.pulse !== null)) return null;
