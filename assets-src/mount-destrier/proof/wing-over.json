@@ -18,8 +18,8 @@
     218,
     192
    ],
-   "painterSha256": "f207e8319bdbab96f64c610eb561f64ed48efe0cbf610843461d2882f05b4c97",
-   "browser": "159.0.8154.6",
+   "painterSha256": "90a55c2fa04ac41b99418531ba88901b840baaad9a6f0bbcddee22ae556a3a58",
+   "browser": "156.0.8078.159",
    "drawing": "software (SwiftShader)",
    "replay": "replays/la1-1-none-seed-0.json",
    "letGoAt": 132,
@@ -36,8 +36,8 @@
      "step": 134,
      "key": "gallop-2",
      "swing": 67,
-     "sha256": "2dba4f96cbe874f6055a2bc347cd129a9ab6b53fbdbafb1c5a607cb5ea292437",
-     "offerSha256": "2dba4f96cbe874f6055a2bc347cd129a9ab6b53fbdbafb1c5a607cb5ea292437",
+     "sha256": "c846bdc687ab7bf7a7773d8d7d54d7c112d4651bb9721763aadc70d2e5f4579a",
+     "offerSha256": "c846bdc687ab7bf7a7773d8d7d54d7c112d4651bb9721763aadc70d2e5f4579a",
      "pxFromToday": 0
     },
     {
@@ -45,8 +45,8 @@
      "step": 135,
      "key": "gallop-2",
      "swing": 68,
-     "sha256": "6a86e29a80fff18e9821449258a644f64c9eb29b10cfe4712bc81ab9c3965712",
-     "offerSha256": "6a86e29a80fff18e9821449258a644f64c9eb29b10cfe4712bc81ab9c3965712",
+     "sha256": "5fa017ab203ba306f07640d6f420ffb13242793f15b2420e26c06c9134e4d0de",
+     "offerSha256": "5fa017ab203ba306f07640d6f420ffb13242793f15b2420e26c06c9134e4d0de",
      "pxFromToday": 0
     },
     {
@@ -54,71 +54,71 @@
      "step": 136,
      "key": "halt-1",
      "swing": 0,
-     "sha256": "224bd36b206e9c7a7acaec8d344678d7fd1d2858d6f3abdceaaf0ebaa9401e19",
-     "offerSha256": "53b5536e49988d39ffc7e584417a0061993550680e4f523df2f7cd250ff4475f",
-     "pxFromToday": 1817
+     "sha256": "e2b0b132e288f5406f70b7f94225edf0c7db6726c6893247d9209231086ae6c7",
+     "offerSha256": "748670e7c7bf059553f9d0d1f7d363ba85125ab99157f507b8fbfcba51b9eb68",
+     "pxFromToday": 1819
     },
     {
      "k": 137,
      "step": 137,
      "key": "halt-1",
      "swing": 1,
-     "sha256": "eee2bb7cf392de1263bdb88b6608dd6ed965f425754868c7061d7c972560c058",
-     "offerSha256": "9b78b08f15b341ed5db0400c20e08b9401d7ebac00bbc9d6634de67189608b02",
-     "pxFromToday": 1806
+     "sha256": "428002dba5ed2fcc50dc31a2d68d19fac9a74e60e5d85241ee64d6b7e4f82441",
+     "offerSha256": "38797914e226b7364a307e24be989e028bb97507410dbd537de5fc77af8b56a0",
+     "pxFromToday": 1804
     },
     {
      "k": 138,
      "step": 138,
      "key": "halt-1",
      "swing": 2,
-     "sha256": "ee2dccf9efb15402bb2724e1da63b2aea22edbd57405064b84df44b91bc90050",
-     "offerSha256": "afda8dbb2d2eb9df39cfaecfbc4e7d9e840c1d547bb63ef20fcbf468f6a93828",
-     "pxFromToday": 1799
+     "sha256": "a15d052964d709d9dafc9e52f16bfda5fa8b18cf332be594ab96ca8aa4499ca2",
+     "offerSha256": "d39eb9a63d988df8a21936cb1c2fae3c1e885401b6823c8d27e57ed2d62b7e0a",
+     "pxFromToday": 1798
     },
     {
      "k": 139,
      "step": 139,
      "key": "halt-1",
      "swing": 3,
-     "sha256": "ef25376f58348fa83972856176eddf6f00175fbfe4e6b3c537715bbd1c8126ae",
-     "offerSha256": "85404e2a939a67a51e2205390aac7795dc1cb31df60426d854c7c615eab15def",
-     "pxFromToday": 1833
+     "sha256": "58695286f5b73e5128906f1713f0428c0d46eed8502247fbeedd60c2d37d0566",
+     "offerSha256": "306618b37d6ea81a2aa04badab76a5c97482916b80ca1d8b2858e3d57e9007fa",
+     "pxFromToday": 1835
     },
     {
      "k": 140,
      "step": 140,
      "key": "halt-2",
      "swing": 4,
-     "sha256": "f3d1a80c4e244c1db132d63fd62382841a0ac5c3a1acbb67ef4ab139fc6b889c",
-     "offerSha256": "e39fbc1267e161f532d6bdc33573efa90ad0e54ed3b1797a9c00ce9297248891",
-     "pxFromToday": 1484
+     "sha256": "e8f6b2abd84a4717cb4350a5e211d3e5277ca948ee12355da898af9730d5d811",
+     "offerSha256": "a2dc65e565a069034f6c43e438fea62fe86b879c548fe54463669a9344aff88a",
+     "pxFromToday": 1487
     },
     {
      "k": 141,
      "step": 141,
      "key": "halt-2",
      "swing": 5,
-     "sha256": "50e0c1da2848240d498985114a6ff96534ffed645e215e73e87212942f614c73",
-     "offerSha256": "276aa9bbf0deee3f1c249fc81e659355fd1368bccaee1482932e352dffc2cc87",
-     "pxFromToday": 1529
+     "sha256": "079f356cf9c0d16b22bbc8427c08d9c2fe20b051780c720dfdf44fe94bd6cf3c",
+     "offerSha256": "1120e38fadc486e409505329492b776744dacb2498843d0c52f580c37122a500",
+     "pxFromToday": 1531
     },
     {
      "k": 142,
      "step": 142,
      "key": "halt-2",
      "swing": 6,
-     "sha256": "7185460e5ff5da3354e0293f576a6124489649405c00649e023c05203213da62",
-     "offerSha256": "68d1b85a3d4c8f8e8f6b9ad62c65d47d087e785073fd8b9429ce197b73318f6d",
-     "pxFromToday": 1586
+     "sha256": "813d0552f83672458e9fa82340d638797f32121d3c83b8956f17edc71e29bca0",
+     "offerSha256": "522acb8d8d121f2e12b343521118219f7ac2a2ee3501f08fad24b2c04ac50c16",
+     "pxFromToday": 1588
     },
     {
      "k": 143,
      "step": 143,
      "key": "halt-2",
      "swing": 7,
-     "sha256": "58c1e28965403dfcf9aae59b7a7808211c1bd5d7faa54206e84394b566bf3ca6",
-     "offerSha256": "d35d07fd1fb77a17c77ad0904afbff104eff03678fcd7e52289b57029db7b767",
+     "sha256": "dfe261f5414fc3fc735025f1de3d4c56944bf1b449b27d70575ec78ef3256551",
+     "offerSha256": "d44a1ef7826900032de68f0e28a4f21478e6220b847e6145ed811ff76b05ee86",
      "pxFromToday": 1647
     },
     {
@@ -126,17 +126,17 @@
      "step": 144,
      "key": "halt-2",
      "swing": 8,
-     "sha256": "7e3f23512b5a7c149a2bb70b0c51360a94e29c903614b8028ff61edd042d4c4d",
-     "offerSha256": "bb1fa6859baa192deb835cb0f2dd63b60446cdbde2cb7daa6ead5f9265daa1ea",
-     "pxFromToday": 1707
+     "sha256": "01a4100935676dae02df18cff617f354e62e1ab861d975edf8f2df6a235f7ac2",
+     "offerSha256": "7153200049df0ccff25d46d09cd3a06afebc045b098a6f666c2b270b59135c10",
+     "pxFromToday": 1708
     },
     {
      "k": 145,
      "step": 145,
      "key": "halt-2",
      "swing": 9,
-     "sha256": "9aec69a80cb84973d7513c96fc4ed5baf99c522f4e0b38e2b480c6e70da7a36b",
-     "offerSha256": "2cfc5e3e0dae55f884b12a40e387a01e134fb383573a71e72af9b045d1482790",
+     "sha256": "d8396c047ea9173a72e05e0e034628335fc811b4416d3ef0478ce8922f9a9273",
+     "offerSha256": "c6dbb444b422b042793356fb2b151d90eb840f3b9fcabbdd98bcf8537891373e",
      "pxFromToday": 1768
     },
     {
@@ -144,26 +144,26 @@
      "step": 146,
      "key": "halt-2",
      "swing": 10,
-     "sha256": "383f72f216158d5e0ac3948e96f806fb149f04ae525b942ee8b11acbce9b48e4",
-     "offerSha256": "f515105e08f66ba28110c773279fc0a50658578396b38b28f5bd380f5543283b",
-     "pxFromToday": 1791
+     "sha256": "ca781f58b3335b4d854d93b450e8c9ea4c05c13635df360901737c4db6f00052",
+     "offerSha256": "90ae0c79edbce24116f3cd523732c002ba7a45509674fdc217e8027cfeb62139",
+     "pxFromToday": 1792
     },
     {
      "k": 147,
      "step": 147,
      "key": "halt-2",
      "swing": 11,
-     "sha256": "9fd9c9de97192a3267e7fb4d4a0e77f6cecf87ad9a8c90ebdc0effc1d60c91a0",
-     "offerSha256": "0758472b889c568843cde995e2e0aed32ad4d89ae57e24db8114af718c923745",
-     "pxFromToday": 1826
+     "sha256": "07150adc89eb127802b0c83b081f0063400854f1e6005a79c457b524a0483055",
+     "offerSha256": "dcec35957f1f738c20bbe52b9890e70aa842f1b016091f63c6ed44deb5987f0b",
+     "pxFromToday": 1828
     },
     {
      "k": 148,
      "step": 148,
      "key": "halt-2",
      "swing": 12,
-     "sha256": "b8aa5be26da0fc17d7c72eb1b86169bb31e0b4ead00d151617b487d657674687",
-     "offerSha256": "a4fa6290157ec743e74c3ca247e6d36d9ee090e41583c72eb316eb04719b2305",
+     "sha256": "49cbd36e1ede1fb69186b6e83b2223ce68c3095f2a3228db9c51d45f00d034f3",
+     "offerSha256": "b884356fdc2b70d8abcb710e894e0abd02098723ea971883ccd9cb631d761906",
      "pxFromToday": 1829
     },
     {
@@ -171,17 +171,17 @@
      "step": 149,
      "key": "halt-2",
      "swing": 13,
-     "sha256": "208b0914cfb84683a10d6bdf70a1b5cfe1874e1a51d351515d01ce9e50589ab7",
-     "offerSha256": "ef774eb1b1dbb068cf6a5a998324bc6eca33a05c1d5e6f6d11f2fdc9e8554c92",
-     "pxFromToday": 1832
+     "sha256": "4d61c93c92d34ae8be9e02f1384474302d6d1e63a0ce0518d4e49b1dc6da80fa",
+     "offerSha256": "bdfe408dcb87032a7ce5f71935e7881826425788f8f0e2dea73e7dd2dce64092",
+     "pxFromToday": 1831
     },
     {
      "k": 150,
      "step": 150,
      "key": "halt-2",
      "swing": 14,
-     "sha256": "e38dbd577dbcf3e5dc66559c286478d6f7bc8789ddb2504377f72d5a949ad972",
-     "offerSha256": "1dab0daebfaaa346d7f57dec2de3340ad8249ff2419fd3ab314e7a134775b76e",
+     "sha256": "f3d2a39078b3b53ac7c55954748ab2f64a2e6810f13b8651f8e868e4e23810d0",
+     "offerSha256": "d082858b1e3678b34869c50b31e668310dc7c0136b0e33e573ccbf5539a096c3",
      "pxFromToday": 1803
     },
     {
@@ -189,8 +189,8 @@
      "step": 151,
      "key": "halt-2",
      "swing": 15,
-     "sha256": "4fc448ddfc50478fd0e01ea06ad098f215fcd42ff5b92382dc34d8bd2bf93a76",
-     "offerSha256": "3d5fda8e92a02533a824f0189ae85433e2f5ea5e3096c15cf4cb4504df2ad999",
+     "sha256": "3253e988119d2e73a697d16f14578cd19dd98b6d961f65d57e32f2c046cc8b70",
+     "offerSha256": "b14ed79c68764b2f2f7b916037e3b8d326f4fb1977879f3a712a1796945f6f1f",
      "pxFromToday": 1746
     },
     {
@@ -198,8 +198,8 @@
      "step": 152,
      "key": "halt-2",
      "swing": 16,
-     "sha256": "6296bd4cf87d1bbe24debaa269216d4720ae885a5159199d60b1bd11ad862ef5",
-     "offerSha256": "5a068a9e97c3a51deb8ee2a753f832c0dffdb900ade9fa5d3dd969ded2bd8162",
+     "sha256": "16269f5cda3ea9c52a6d49ece89ea16c06b1cb82e248940b8dbeece344537016",
+     "offerSha256": "d1b758ef626c7c8fa655ba619d3b26c99f5b58029ce7d0cf5802b4e6f32bb7a9",
      "pxFromToday": 1719
     },
     {
@@ -207,8 +207,8 @@
      "step": 153,
      "key": "halt-2",
      "swing": 17,
-     "sha256": "4316ea48207645ae251c833c2a1a3500b8932353a160878997857b20e04fd5e8",
-     "offerSha256": "56ed9300eaaad8db381d4bfed3669fbd7cd45ccd406c887b3500513904c1f9b0",
+     "sha256": "96d42d887da8bf30576515c74dbcc5c165b4251123137a333ca34aaf83b86936",
+     "offerSha256": "2bc7b007f9abee096e9612fc5fb9fb5c9ea402b29024b4c1b00c1d67e574a424",
      "pxFromToday": 1672
     },
     {
@@ -216,8 +216,8 @@
      "step": 154,
      "key": "halt-2",
      "swing": 18,
-     "sha256": "bd9947e02548eeb6f8c409cd32f857462f73b928914542e65c6e12a67b27e8b1",
-     "offerSha256": "2bf639b8e7e1f1afe9afdc3ce6bf2164745cb7071a7805e706c103609afb0446",
+     "sha256": "f428d40da8d5ef7e75886012d394ee742e479aa3a99893d841487795e9782e27",
+     "offerSha256": "136370d7879468bfa44e72783bbe0d926cf1ca70e61656744892a3583a7daff7",
      "pxFromToday": 1649
     },
     {
@@ -225,8 +225,8 @@
      "step": 155,
      "key": "halt-2",
      "swing": 19,
-     "sha256": "facac142f692bb9643a30cad77eefc27fdcb0195532ac65191d735daa6f0126a",
-     "offerSha256": "f1ef8db264ad669df6e9d9ddc7593844a888299a60e4b13c1677e20bdd785c45",
+     "sha256": "ccf5a19aa17722d8699747177a55cf47d9d9a14033a1b73a4631c1b6b1388041",
+     "offerSha256": "f3f8afd0cb18fe3cde6fb42fca5074612b065d5aaa864ed62a0f51f90cc778b1",
      "pxFromToday": 1605
     },
     {
@@ -234,26 +234,26 @@
      "step": 156,
      "key": "halt-2",
      "swing": 20,
-     "sha256": "152de4e83c8949a547e815a71bc88add0f0795b9299044697594a6a48589be1c",
-     "offerSha256": "c22418e5aa7ff5690c031160fc5263036f76b138206d42e5b119dbdc9bb8a3b8",
-     "pxFromToday": 1535
+     "sha256": "08830c95ef23938fd1f45afb5ee9e68b6174d58cd84142b4d19c243fb7780d78",
+     "offerSha256": "fbdb096ae1a1e833233c657cf1e27039d346213cac4b0d834c994c07c318318c",
+     "pxFromToday": 1536
     },
     {
      "k": 157,
      "step": 157,
      "key": "halt-2",
      "swing": 21,
-     "sha256": "1a800f77fa0d91749a8706834812601c6e0833a25ad23916b8ae289d9cf43817",
-     "offerSha256": "a06df1c565ef774bd729cf3d2be3a03acb3c36b2ddef40fe411f751c38d93891",
-     "pxFromToday": 1481
+     "sha256": "7a063c06e86143b3fa140edebf6f44ea7fc4058cb6888bfc89a5384894c3250f",
+     "offerSha256": "7b82c34bfab361942822c22c6570846f07025dcddfae662b000f2aac25851847",
+     "pxFromToday": 1482
     },
     {
      "k": 158,
      "step": 158,
      "key": "halt-2",
      "swing": 22,
-     "sha256": "7fff13f115f60252a89f0386b3c52bb02485fd327394b69019934173f0703aca",
-     "offerSha256": "97f58c64ba370bf8147b2d6904cfc6a7469ba76e8bf8850e65b4f0fa2fea1169",
+     "sha256": "d24f33b99da30dcaca3771352f290b453422935d0f80d79fa3704cde46485c4f",
+     "offerSha256": "fedeb9df256f7a731dc4fbb611e28eed2f40817295669fc009b82834f4a47455",
      "pxFromToday": 1325
     },
     {
@@ -261,8 +261,8 @@
      "step": 159,
      "key": "halt-2",
      "swing": 23,
-     "sha256": "893b350d00d68025de4874a1d725fa568249e9d629d74da124153d86c860eab5",
-     "offerSha256": "8553bf041712587ae96165e51d7851ef304c8cea1f4178d065885807b4b69398",
+     "sha256": "28d8c31fb90dad672e33b49223a3568acc6d1ebd6580a4c6881e88d73f45547b",
+     "offerSha256": "924ca26dd0754da7954905707f48977f27b48335984e8609c776b0748dea26e9",
      "pxFromToday": 862
     },
     {
@@ -270,8 +270,8 @@
      "step": 160,
      "key": "halt-1",
      "swing": 24,
-     "sha256": "99279779244854dafb5758e2f8ba25214d2d935a1999a7b2d8073b6f4fa37489",
-     "offerSha256": "99279779244854dafb5758e2f8ba25214d2d935a1999a7b2d8073b6f4fa37489",
+     "sha256": "7cc15d252e1fd5c7fbee935d6afe5f9ac208954056f832705c17c92718ab34d6",
+     "offerSha256": "7cc15d252e1fd5c7fbee935d6afe5f9ac208954056f832705c17c92718ab34d6",
      "pxFromToday": 0
     },
     {
@@ -279,16 +279,16 @@
      "step": 161,
      "key": "halt-1",
      "swing": 25,
-     "sha256": "1b06057e355a006901c3ed2bfb5abf6a1c48d783878f72d1f79b6146f495998a",
-     "offerSha256": "1b06057e355a006901c3ed2bfb5abf6a1c48d783878f72d1f79b6146f495998a",
+     "sha256": "19c445f8c75327f6c38664899fff749f1adbf4f2d70ca8b7a278ee826caaddbb",
+     "offerSha256": "19c445f8c75327f6c38664899fff749f1adbf4f2d70ca8b7a278ee826caaddbb",
      "pxFromToday": 0
     }
    ],
    "sheet": {
     "file": "Dusk Knight - Holy stage 3, the laid wing that reads as a pale skirt, one offer beside today's, the game's own stills, computer at 100 percent - 2930x2040.jpg",
-    "bytes": 1887123,
+    "bytes": 1873275,
     "percent": 100,
-    "sha256": "e6ca6bb9a06e2397062954d1831a93d7d1661a0ffe5ef3477e217bbd53113d5f"
+    "sha256": "f18852c166486bf1423720bff2dc07bf31c2a8291a6c343a5ef3412c9a7b75ea"
    }
   },
   {
@@ -301,8 +301,8 @@
     263,
     232
    ],
-   "painterSha256": "f207e8319bdbab96f64c610eb561f64ed48efe0cbf610843461d2882f05b4c97",
-   "browser": "159.0.8154.6",
+   "painterSha256": "90a55c2fa04ac41b99418531ba88901b840baaad9a6f0bbcddee22ae556a3a58",
+   "browser": "156.0.8078.159",
    "drawing": "software (SwiftShader)",
    "replay": "replays/la1-1-none-seed-0.json",
    "letGoAt": 132,
@@ -319,8 +319,8 @@
      "step": 134,
      "key": "gallop-2",
      "swing": 67,
-     "sha256": "295aaeafcdf0ac78b214bc68cd1341eac3cd589f8293f558d80f5cf489ca7f53",
-     "offerSha256": "295aaeafcdf0ac78b214bc68cd1341eac3cd589f8293f558d80f5cf489ca7f53",
+     "sha256": "0b6c6b82e2bc449d90341d5cc196bdb773715d6e284d0da05ccf5cd4e29af547",
+     "offerSha256": "0b6c6b82e2bc449d90341d5cc196bdb773715d6e284d0da05ccf5cd4e29af547",
      "pxFromToday": 0
     },
     {
@@ -328,8 +328,8 @@
      "step": 135,
      "key": "gallop-2",
      "swing": 68,
-     "sha256": "acf22a3e399be380680a1e4ed5840a942a666392f9774c114d4f16d7518e6cda",
-     "offerSha256": "acf22a3e399be380680a1e4ed5840a942a666392f9774c114d4f16d7518e6cda",
+     "sha256": "4f8e299a6abea2f5c70eba5a868f6e0f766d25ca809e058e61c9c1ea630e3a05",
+     "offerSha256": "4f8e299a6abea2f5c70eba5a868f6e0f766d25ca809e058e61c9c1ea630e3a05",
      "pxFromToday": 0
     },
     {
@@ -337,8 +337,8 @@
      "step": 136,
      "key": "halt-1",
      "swing": 0,
-     "sha256": "10c7a5184af8299c612e0434f4c05df2e1909d82211c7baab9975ec91a2a33f3",
-     "offerSha256": "7609215de8ee92554fd963c9d95f776dcc6281e7fd6d71aab578105b0655a3a8",
+     "sha256": "e6343463a87cdab24fa3870a9c830afd4ad9347057f6ad24cc7eeaf130451adc",
+     "offerSha256": "5262507c6018f7e79163a5df68e868948f81a9f47d8d1c2c449a9ae4dc3e8330",
      "pxFromToday": 2628
     },
     {
@@ -346,44 +346,44 @@
      "step": 137,
      "key": "halt-1",
      "swing": 1,
-     "sha256": "1fc396d737c82b0a0091f43bdd55ca2646d76607a3505eebf673c88d96adf9a5",
-     "offerSha256": "b43a8cbc75a8059a3c4d7cf5251d92754fa392a322ff576f2539a1af31206c42",
-     "pxFromToday": 2613
+     "sha256": "b06b8519658d4c497e257856b3b6ca179f0e221a0d4b03176d0b28475975a392",
+     "offerSha256": "f54e5e5ae29edd49bf8fe3a9c82602ba40a8ac35b2d9ec34ff81a2c36f0d2319",
+     "pxFromToday": 2615
     },
     {
      "k": 138,
      "step": 138,
      "key": "halt-1",
      "swing": 2,
-     "sha256": "39a8910544fd118091d2ef4670333d2a797edc992e084aa2961f299d07940435",
-     "offerSha256": "cba50090e70ce5be44f039401f0d2f23edd97b9c94fcbcb95cfd0b68d6aea25d",
-     "pxFromToday": 2639
+     "sha256": "ce0d354cc48e979c0423dbb638db29e2c24ab4294f380f7e75889e14d529d352",
+     "offerSha256": "126a1b05b72785bee57b8cd24ed4e62c8eb0cbe9f59b35df4a1dc3ab2eee2b0d",
+     "pxFromToday": 2641
     },
     {
      "k": 139,
      "step": 139,
      "key": "halt-1",
      "swing": 3,
-     "sha256": "28ac7675048eecbc2be736c2efc5ab5bb211d521c572a47908105461e3e64e3e",
-     "offerSha256": "9e59e79a019bde1eaa9889ea5f7beb129fbd3afa208c4e1eb45fce2629a4ced2",
-     "pxFromToday": 2659
+     "sha256": "bda4251b65bde6ba4035c06ce48992e78b0bebcd4f4ef0c299b1a220bd44426e",
+     "offerSha256": "6acd13e11af3e2467536b0fa32b8a884b2815bb9e80f064f6b1f6b777ceb7866",
+     "pxFromToday": 2657
     },
     {
      "k": 140,
      "step": 140,
      "key": "halt-2",
      "swing": 4,
-     "sha256": "ba4c02cab280da0de61e29f55a883fb49e9f61b900e8e10269f2c70055ed5774",
-     "offerSha256": "766f7c7320e63109e0a6034f10f68318edda27f7ce94a84e866c8d391092da4c",
-     "pxFromToday": 2163
+     "sha256": "5d8115a4608b97ec794fa33bf368e5727972dc9fe055f39717500f6dd6d94d80",
+     "offerSha256": "561fdd6ffb839ce0ee3d7c34d534e6c80bfa8f9fdff569fbd5ca704a607b425e",
+     "pxFromToday": 2165
     },
     {
      "k": 141,
      "step": 141,
      "key": "halt-2",
      "swing": 5,
-     "sha256": "8f33a43c299609acfdf12cf786f8162747e314f748d89da43e9b99731bb3d841",
-     "offerSha256": "0b998e5e610db20a5946c59cbc4e83b928e408ab9a633c7602e88c3b5072687c",
+     "sha256": "6314349456c2d76b44cd0c2eba1c70a1329ffc13984fd1116cc6005f6db6542d",
+     "offerSha256": "f0d1e3f9708ccc58aee09f0e567c7a6e18c877dec48b7a66fff59105e5fca59b",
      "pxFromToday": 2227
     },
     {
@@ -391,17 +391,17 @@
      "step": 142,
      "key": "halt-2",
      "swing": 6,
-     "sha256": "75839e915e13431c41561fd5678d17a41b5d327954f83b4a3315da43e9e23eab",
-     "offerSha256": "997062c0765db75e3eccffb6411b3e90b24eee16cdd88ecf290893bf23142430",
-     "pxFromToday": 2292
+     "sha256": "2122dc7df0b4f8f8fb61f3c545fc59aeace25f375edd5363e0b30493dc0a149c",
+     "offerSha256": "bad8befe87fbc908f1be56add750262900511ea4243e64f870bf6e96275b8daf",
+     "pxFromToday": 2294
     },
     {
      "k": 143,
      "step": 143,
      "key": "halt-2",
      "swing": 7,
-     "sha256": "82b6a8a046f68d048d7922d2f4c95e3fe76b8e3ac6826cf1d18ce30d85d9d3af",
-     "offerSha256": "b67e4dd568e47e25b647cab12f7c5451cd27586ae0b9eb885d147dce8b84c393",
+     "sha256": "fc3b74d594800e4ee67f173c244ac267bbb6010b3c4663de7815e5731ab881d6",
+     "offerSha256": "c32d06b465538bd747ce30b58d627afc171dd8894abd4e5cd9d6731bb065dee9",
      "pxFromToday": 2387
     },
     {
@@ -409,17 +409,17 @@
      "step": 144,
      "key": "halt-2",
      "swing": 8,
-     "sha256": "9a2254b0e117ce34310801943560ab027da056171065a7bf32bdcfb66004a3a1",
-     "offerSha256": "d395509afaf1364ad6ed474324bd620c13440ab6ce8252f2159085fd2db6f352",
-     "pxFromToday": 2504
+     "sha256": "974f872403b71757edf4c0ecf39c7848c66a53ae46cc17b60b366b0287e7cf5f",
+     "offerSha256": "66ff169c14dcd7757ff8e0d2a0357da7459714daef30ee94d207854de2f8945c",
+     "pxFromToday": 2505
     },
     {
      "k": 145,
      "step": 145,
      "key": "halt-2",
      "swing": 9,
-     "sha256": "c17fee2fa9528d064520b5ca95212bd2c5bebff6c37631903ffb75da82458902",
-     "offerSha256": "ea9cf1f2175cdaeb7d1193af5b6f8c6b9fa02f51cd211977e0dd3b832b3a5c34",
+     "sha256": "987bb86f0cacd486d3c094bdb8d6a2a4f7011369bd92208d0b63fa8056ce12be",
+     "offerSha256": "3723894f9e97f984e0bc93dd2353556734778e59e92ac602e9d65157fea6f552",
      "pxFromToday": 2538
     },
     {
@@ -427,26 +427,26 @@
      "step": 146,
      "key": "halt-2",
      "swing": 10,
-     "sha256": "78e07449390e4ab7e9c8f5a07d41deb6caed1477dc1bdaad7432cf0e5fd1813a",
-     "offerSha256": "be5c604fb52a2694f6c0a6b88038a1a2bc452dcf03f3ef5df2abd239310fbd61",
-     "pxFromToday": 2589
+     "sha256": "21c73af0d3ce12509310c364e4ee409a55056e4f72c3149aa358a14590e43bd9",
+     "offerSha256": "a201fb7098e40dd134c3026111e3daf78f37ac1a07010e8ae33f3be6beffb087",
+     "pxFromToday": 2588
     },
     {
      "k": 147,
      "step": 147,
      "key": "halt-2",
      "swing": 11,
-     "sha256": "358eeabeca754448179b9306e50b85a50edea8204da792d9fb64741332daca92",
-     "offerSha256": "90fb33925882e2bc31b5c769b2539497c19e83717f90f899f433099ff64e7e52",
-     "pxFromToday": 2660
+     "sha256": "491f727123edd3317e4fbb79105da014309bcfc5478dcc4874d43a33212d281d",
+     "offerSha256": "937218aa4b5c46e6386a94a832d024e916572e23be392932ccafec70c42ae4a9",
+     "pxFromToday": 2661
     },
     {
      "k": 148,
      "step": 148,
      "key": "halt-2",
      "swing": 12,
-     "sha256": "316cb538add12563792bef4bccea857b0e1dc10351f87496f6538e4eb1d61364",
-     "offerSha256": "a3fb13fea6538833d1dcf3a82a92771140f27b23652ae59f001991d60676a976",
+     "sha256": "0522d8d755877b81121cdc5e509ff6a2814eb3ef28070a3aac6b99a49b229c1f",
+     "offerSha256": "8ca82e00cb11927425d541e1b3cf26230bd747bb7850c756c93470afbb9eac5e",
      "pxFromToday": 2676
     },
     {
@@ -454,8 +454,8 @@
      "step": 149,
      "key": "halt-2",
      "swing": 13,
-     "sha256": "7e2fc86028ad1ff85f9baca11cac5ec884d5c996b7ad8423df3f231a1bf25b13",
-     "offerSha256": "b07680053218d8cead05c1799e7799e9c8401b9892f56771cc0bddf6f3674583",
+     "sha256": "09eabbd6a832e02766611966c8a9fc4336bb9a23dbb5c7747a473ca427bf7b4a",
+     "offerSha256": "256f0837e500e80b9092b9e53813bff50ff32b0c0ad2128436c3963e94ad85af",
      "pxFromToday": 2653
     },
     {
@@ -463,17 +463,17 @@
      "step": 150,
      "key": "halt-2",
      "swing": 14,
-     "sha256": "67eb347352f66457dde5359cf6a25fb4decc740e4edf7e293d72881095b20f14",
-     "offerSha256": "c82a201340963be87b8c360788f4691356a79ae24f351ce23d89b95698107d3c",
-     "pxFromToday": 2615
+     "sha256": "67bc1f3a5855f4f91869e193c71ef2a547850cdb339a8b8b9eba25272d2b48d5",
+     "offerSha256": "f9b78bb95a49d3a84444868fed01f7901dd361f8ba2a11d350c8abcdc4020269",
+     "pxFromToday": 2617
     },
     {
      "k": 151,
      "step": 151,
      "key": "halt-2",
      "swing": 15,
-     "sha256": "d4e85e1759423e9cfa7a444d2b26da7b945c2ee73d127b3badad0006d5507ed2",
-     "offerSha256": "903fe73a3f97e06d6a1e0aeee3a6a0a8094035034d955ef2405364119beb3a8e",
+     "sha256": "aa170e8e8c31624e5841437ce5a3f61ddf430442bc1d358f6964d61b9fbde576",
+     "offerSha256": "099fac65b37fcc37fdf2b03d337b0681fc2df2ead4f74aaf892804346245ff25",
      "pxFromToday": 2537
     },
     {
@@ -481,26 +481,26 @@
      "step": 152,
      "key": "halt-2",
      "swing": 16,
-     "sha256": "772b5274771764faa277f857120684710b8db59e42600307c63abbf003dc5b83",
-     "offerSha256": "55d739f6df40c475c8bbf626b2b9918759fefe0c02693fd91b30eb4e585ed891",
-     "pxFromToday": 2505
+     "sha256": "25e00f97204fc5d58e69000e8be7a0b5da7fa18344608cfe4d16d75a8134ffde",
+     "offerSha256": "b18fe120970588dcad7568529eaed0e86f918d97eaab4961130a3aab843a8e11",
+     "pxFromToday": 2504
     },
     {
      "k": 153,
      "step": 153,
      "key": "halt-2",
      "swing": 17,
-     "sha256": "27578bc15d732cac62ce54213e7107ba88185b90e3c84f7baa141fe2cfe6e00e",
-     "offerSha256": "4fecf251f878294a19a2b8bfe59a800910df1d4e480c2249d93c74c7ab33a66c",
-     "pxFromToday": 2425
+     "sha256": "7aee793b62b74760921dcfb0af0273da01dadfc24f55d4d98e908da67f518a06",
+     "offerSha256": "8a42470429c58e6c6caf7afb23a6ea5f4f1dae1fd442a2b3d56a49dc20df50c8",
+     "pxFromToday": 2424
     },
     {
      "k": 154,
      "step": 154,
      "key": "halt-2",
      "swing": 18,
-     "sha256": "da5a77d5947ee8456165129a98f874647556a81693f6fc39311b1023df580e71",
-     "offerSha256": "15c63d731f81f0146702bc9e43e14f33a332ad9e054a33a6e5ceae485ce6e18a",
+     "sha256": "d34ea4867efb44628819e14384c4713ad42bc82a3db87ebf33c32224254b69d0",
+     "offerSha256": "645123db480645b371b4f02ddf5ecd4852080317ec9951dc1b07727a5aa4079a",
      "pxFromToday": 2401
     },
     {
@@ -508,17 +508,17 @@
      "step": 155,
      "key": "halt-2",
      "swing": 19,
-     "sha256": "60535e8b9eb468d694f04dbb198f46aebd6f9fc305e7c51c923f9ee676699b56",
-     "offerSha256": "f20f5dc079ef437928b45bb336fb910483c071ae8c75171e51a7854b449fbf7a",
-     "pxFromToday": 2336
+     "sha256": "d5c2fa41761d0644ab74db4fccaa39e37bc0df2876116094a0fc6c82633d4b2d",
+     "offerSha256": "459290eceb131123e475affbae2d8186024acf5d875e782bc1fe4c1ac2aaf916",
+     "pxFromToday": 2337
     },
     {
      "k": 156,
      "step": 156,
      "key": "halt-2",
      "swing": 20,
-     "sha256": "eae823f6af8b3d7d218b252f20b3abc5e8a6939c349bd9a97c70ec9168bf8f09",
-     "offerSha256": "159d6dd63ebbcf7fb0d85e2d3650f1bff0076be1f4083c4b7ec67c2166f88801",
+     "sha256": "abc2b1f963392fdd02c120cba73808ab2d002247f2782b56797e7509298fb702",
+     "offerSha256": "d69f29fa61897eabb5e5bb4c8c452271499c0660016b6778fb131b94418d0a7c",
      "pxFromToday": 2251
     },
     {
@@ -526,8 +526,8 @@
      "step": 157,
      "key": "halt-2",
      "swing": 21,
-     "sha256": "985e047b73c57fc0cd41899f613902641ac9407ce7310715dfaa20ee767dbfe7",
-     "offerSha256": "fe921ce006bf483d592f29aa2b1cb1b74f261d89f5f11ea3e056f162277664bd",
+     "sha256": "62f5a4089d24613e2d51e2c9ccc5ad40470052c693059bd2b3fe49b273f647c6",
+     "offerSha256": "58b2044b13b079351d3dcaddbd41fa08db57c5cfc7b4fcbf3809103c6c77bbef",
      "pxFromToday": 2144
     },
     {
@@ -535,17 +535,17 @@
      "step": 158,
      "key": "halt-2",
      "swing": 22,
-     "sha256": "4381cf6325e94abb4814b0e057986259dca32667791881a484cc869adae012e5",
-     "offerSha256": "8492446674bc5bc6c0c63c53806e88600f49c33d117600690ac9de6e0d3b2b97",
-     "pxFromToday": 1951
+     "sha256": "8813ac3cde5e7b667b97f64c2bbf14b686ce26cc86f6513b5d1715d29b22fc2f",
+     "offerSha256": "5bc50f888fe4cbeb65b9a66c23d8b5195be68872e4cd849e131f93120209c5a5",
+     "pxFromToday": 1952
     },
     {
      "k": 159,
      "step": 159,
      "key": "halt-2",
      "swing": 23,
-     "sha256": "371a2fad25626e49387e83c9c633111cc946de04e37db67036589c25245ae62a",
-     "offerSha256": "47a85481af12f006a2fb1bc3440f583a1ae58965f0f052c874a3966e4eb98a05",
+     "sha256": "ae855f27fb39555a4a286ccb8fc233ceb2e29bff37aa9eb9f5716ed83178e581",
+     "offerSha256": "803ed5c3c70ae8de9718a67ced9efa70a2c88d51c9cb82b3ee0af9e5a466a799",
      "pxFromToday": 1250
     },
     {
@@ -553,8 +553,8 @@
      "step": 160,
      "key": "halt-1",
      "swing": 24,
-     "sha256": "52f4036a1fc3cb6804fdf8317642f0515aeb84f19e10ade18fc6abb1d93b8908",
-     "offerSha256": "52f4036a1fc3cb6804fdf8317642f0515aeb84f19e10ade18fc6abb1d93b8908",
+     "sha256": "c156ea1cf45aa40bfb4a81d062133582d142409aa5422755e248eafe5262c182",
+     "offerSha256": "c156ea1cf45aa40bfb4a81d062133582d142409aa5422755e248eafe5262c182",
      "pxFromToday": 0
     },
     {
@@ -562,16 +562,16 @@
      "step": 161,
      "key": "halt-1",
      "swing": 25,
-     "sha256": "a081ac86d14dc7611c3f3ae1351ef04dd1f64f4969c8f17d0793eb1e2b9487bc",
-     "offerSha256": "a081ac86d14dc7611c3f3ae1351ef04dd1f64f4969c8f17d0793eb1e2b9487bc",
+     "sha256": "fb24ec57f612a9b5f2944f34578be71fc43c5c3921e03f4ff8c073baf9d05f53",
+     "offerSha256": "fb24ec57f612a9b5f2944f34578be71fc43c5c3921e03f4ff8c073baf9d05f53",
      "pxFromToday": 0
     }
    ],
    "sheet": {
     "file": "Dusk Knight - Holy stage 3, the laid wing that reads as a pale skirt, one offer beside today's, the game's own stills, upright phone at 100 percent - 3515x2280.jpg",
-    "bytes": 2256727,
+    "bytes": 2235554,
     "percent": 100,
-    "sha256": "f92784ef50033da654e68f42b35a4a1f7820dbdb64860ac63eaa57afef1f8663"
+    "sha256": "0948d817785a5a58d4ebe3ac8cd1794098dab25205d09ae5be90891f1d3c88fd"
    }
   }
  ]
