@@ -19,6 +19,7 @@ import edges from './part-edges.json';
 import namePlateRooms from './name-plates.json';
 import tailPlates from './tail-plates.json';
 import type { Item } from './compose';
+import { wholeBox } from './whole-px';
 import type { LayoutElement } from './layouts';
 import type { Rect } from './window-rule';
 
@@ -1879,7 +1880,24 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     if (n !== HALF) continue;
     const [first, second] = items.filter((item, i): item is Text => item.kind === 'text' && stands[i] === on).sort((p, q) => p.rect.x - q.rect.x) as [Text, Text];
     if (first.lines === 1 && second.lines === 1 && first.valign === 'middle' && second.valign === 'middle' && Math.abs(midOf(first.rect).y - midOf(second.rect).y) <= FILL_HAIR_PX
-      && first.align === 'center' && first.icon === undefined && second.align === 'left' && second.icon !== undefined && second.icon.side === 'left' && first.rect.x + first.rect.width <= second.rect.x + FILL_HAIR_PX) grouped.add(on);
+      && first.align === 'center' && first.icon === undefined && second.align === 'left' && second.icon !== undefined && second.icon.side === 'left' && first.rect.x + first.rect.width <= second.rect.x + FILL_HAIR_PX) {
+      grouped.add(on);
+      // pairMoved counts spacing after the last figure. The canvas ends at the figure.
+      // On the upright phone that blank costs a whole pixel at the group's middle.
+      const plate = items[on]!;
+      const dx = (second.tracking ?? 0) * second.sizePx / HALF;
+      if (kit.screen === 'upgrades' && plate.kind !== 'text' && plate.piece?.part === 'button.gold'
+        && (second.unit ?? 1) > HALF && kit.window && kit.window.height > kit.window.width
+        && Math.round(dx) === 1 && dx <= 1 && second.fit === undefined) {
+        const x = second.rect.x + dx;
+        const width = Math.min(second.rect.width, plate.rect.x + plate.rect.width - x);
+        const priceWithCoin = kit.wide?.(second) ?? null;
+        if (priceWithCoin !== null && width >= priceWithCoin) {
+          first.rect = { ...first.rect, x: first.rect.x + dx };
+          second.rect = { ...second.rect, x, width };
+        }
+      }
+    }
   }
   const rows = new Map<string, { words: Text[]; lift: number }>();
   /** The marked words on plates of the kit, each with its plate and its row; and the words on a piece that is no plate, to be told as a twin or not. */
@@ -2006,7 +2024,14 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     // By the plate's middle or by the middle of its lit flat face, whichever leaves the more room (the check's readings, tests/ui/words-middle.mjs: a word is off only where every reading says so).
     const body = m.base - (Math.round(caps) + 1) / HALF;
     const lit = m.plate.kind === 'text' || m.plate.piece === undefined ? null : kit.face(m.plate);
-    const down = Math.max(body - midOf(m.plate.rect).y, lit === null ? -Infinity : body - (lit.top + lit.foot) / HALF);
+    // A fading chest ribbon counts whole rows. Compare the two centres on the same
+    // half-row grid: a fraction from stretching the shade is not another ink row.
+    let faceMiddle = lit === null ? Infinity : (lit.top + lit.foot) / HALF;
+    if (kit.screen === 'chest' && m.plate.kind !== 'text' && m.plate.piece?.part === 'section.strip.iron.tall'
+      && !m.plate.turn && m.word.unit === 1 && m.word.lines === 1 && m.row.lift === TAIL_LIFT_MOST_PX) {
+      faceMiddle = Math.round(faceMiddle * HALF) / HALF;
+    }
+    const down = Math.max(body - midOf(m.plate.rect).y, body - faceMiddle);
     mostOf.set(m.row, Math.min(mostOf.get(m.row) ?? TAIL_LIFT_MOST_PX, Math.max(0, Math.floor(TAIL_LIFT_MOST_PX + down + FILL_HAIR_PX))));
   }
   for (const [row, most] of mostOf) row.lift = Math.min(row.lift, most);
@@ -2035,6 +2060,18 @@ export function capsOnPlates(items: Item[], kit: PlateWords): (Item & { kind: 't
     }
   }
   for (const { words, lift } of rows.values()) if (lift > 0) for (const word of words) word.lift = lift;
+  // On an even-height phone pill the two ends round together. If the last fraction
+  // of the deepest tail paints one more row than tailRow allowed, keep the common
+  // line (including words without tails) and give the face that row at both ends.
+  if (kit.screen === 'level_up') for (const { word, plate, size, base, row } of marks) {
+    if (plate.kind === 'text' || plate.piece?.part !== 'pill.pale' || plate.turn || word.lines !== 1
+      || (word.unit ?? 1) <= HALF || !Number.isInteger(plate.rect.height / HALF) || !row.lift) continue;
+    const deep = deepTail(size, word.weight);
+    if (deep === null || Math.ceil(deep) === Math.round(deep)) continue;
+    const face = kit.face({ ...plate, rect: wholeBox(plate.rect) });
+    if (face === null || litRows(face).last - tailRow(base - row.lift, Math.ceil(deep)) !== TAIL_CLEAR_PX - 1) continue;
+    plate.rect = { ...plate.rect, y: plate.rect.y - 1, height: plate.rect.height + HALF };
+  }
   // THE PIECES BESIDE SUCH A WORD RIDE ITS LIFT (the chevrons at the two ends of the gate clock's word): marks of the word's own line, no wider than their plate is high, laid on
   // the word's middle row beside it. They stand on the middle row of its capitals as they do where the word is not lifted.
   for (const { word, plate, row, faced } of marks) {

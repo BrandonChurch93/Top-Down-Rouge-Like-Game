@@ -260,7 +260,7 @@ const TODAY: Record<string, string> = {
 // too. Which commit of the composer's line moved the figure was not looked for. No assertion is taken away: the
 // row's clause is the same, plain from now. The red that said so: assets-src/ui-kit/red/, KIT 182 ("Expect test
 // to fail", 2 failed of 49: the second is the clause that a waiting row names its cells at fault).
-const CURED: string[] = ['a', 'c', 'e', 'h', 'k', 'l', 'r', 's', 'x', 'y'];
+const CURED: string[] = ['a', 'c', 'e', 'h', 'k', 'l', 'r', 's', 'w', 'x', 'y'];
 
 /**
  * THE CELLS AT FAULT IN THE ROWS THAT STILL WAIT, each by its name (`label` below), as COUNTED Dec 12, 2026, between
