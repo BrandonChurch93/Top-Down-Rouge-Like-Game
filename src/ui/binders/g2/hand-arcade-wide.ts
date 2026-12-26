@@ -206,8 +206,10 @@ export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: S
   pct = 100) {
   const h = state.run.overlay, m = ui.handMoment;
   const native = pct === 125 || pct === 150;
+  const second = pct === 100 && h?.kind === 'hand' && h.handNo === 2;
+  const entering = second && m?.name === 'entrance';
   if (h?.kind !== 'hand' || h.op !== 1 || h.banishAsk !== null || h.level !== state.xp.level
-      || state.xp.handsShown !== h.handNo || state.xp.handQueue.length || state.run.gateTick < h.inputFrom
+      || state.xp.handsShown !== h.handNo || state.xp.handQueue.length || (!entering && state.run.gateTick < h.inputFrom)
       || state.run.pause || state.run.frozen || state.run.end || ui.handOpen != null || ui.handMode !== 'pick'
       || ui.handChain?.from !== 1 || ui.handChain.to !== 1 || ui.lesson?.device !== 'keys'
       || !m || m.parts.swap !== null || h.cards.length !== 3 || m.parts.cards.length !== h.cards.length
@@ -223,7 +225,12 @@ export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: S
     if (state.stats.cards || weapons.length !== 1 || weapons[0].rank !== 1 || relics.length) return null;
   } else {
     const worn = [...weapons, ...relics];
-    if (pct !== 125 || h.handNo !== 2 || m.name !== 'choice' || ui.handFocus || ui.handDetail || ui.handLessonBefore
+    if (second) {
+      if (!fullComputerBlock(layout) || ui.controllerLost || firstHandLesson(state, ui)
+          || h.cards.some(c => c.rank !== 1) || new Set([...worn, ...h.cards].map(c => c.item)).size !== worn.length + h.cards.length
+          || (ui.handFocus && (m.name !== 'rest' || !('card' in ui.handFocus) || !h.cards[ui.handFocus.card]))) return null;
+    } else if (pct !== 125 || h.handNo !== 2 || m.name !== 'choice' || ui.handFocus) return null;
+    if (ui.handDetail || ui.handLessonBefore
         || !ui.lessonsSeen?.includes(FIRST_CARD) || !ui.lessonsSeen.includes(CARD_TOOLS)
         || state.stats.cards !== 1 || !weapons.length || worn.length !== 2 || worn.some(s => s.rank !== 1)
         || h.cards.some(c => c.item === state.meta.start.loan || worn.some(s => s.item === c.item)
@@ -256,11 +263,29 @@ export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: S
   } else if (pct !== 100 || !panel || !lit(panel) || panel.part !== 'panel.frame' || panel.children?.length !== 1
       || panel.children[0].name !== 'build strip' || panel.children[0].children?.filter(slots).length !== 12
       || list.indexOf(panel) <= dim || list.some(slots)) return null;
+  const rows = list.filter(e => e.role === 'row' && e.name.startsWith('card '));
+  if (rows.length !== h.cards.length || rows.some((e, i) => e.name !== 'card ' + h.cards[i].item)) return null;
+  if (second) {
+    // On a full block the wave pins and the centred hand share design
+    // coordinates. Check the actual occupied bay before retiring the strip.
+    if (platesOf(list).length || !nativeRimsClear(layout, gear, rows)
+        || list.slice(dim + 1).some(e => e !== panel && lit(e) && !/ (in flight|slot lit)$/.test(e.name)
+          && underLesson([e], gear, e))) return null;
+    if (entering || m.name === 'rest') {
+      if (m.by !== null || m.before || m.chosen !== null || m.parts.flight !== null || m.parts.slotLit
+          || m.parts.cards.some(c => c.fall !== 0 || c.pulse !== null || (!entering && (c.rise !== 1 || c.light !== 1)))
+          || list.some(e => / (in flight|settled|slot lit)$/.test(e.name))) return null;
+      const elements = list.flatMap(e => e === panel ? gear : [e]);
+      // The ordinary full-block rest has already fitted its captions.
+      // During rise require the same proof for each exposed row.
+      if (entering ? !fitOpeningRims(elements, source, state, h.cards, layout, true)
+          : rows.some(row => !lit(row) || row.children?.some(k => lit(k) && k.text_key === 'run.card.rank_new'))) return null;
+      return { ...file, elements };
+    }
+  }
   if (m.name !== 'choice' || m.by !== 'pick' || m.chosen === null || !Number.isInteger(m.chosen)
       || !h.cards[m.chosen] || m.before?.length !== h.cards.length || m.before.some((c, i) => c !== h.cards[i])
       || platesOf(list).length) return null;
-  const rows = list.filter(e => e.role === 'row' && e.name.startsWith('card '));
-  if (rows.length !== h.cards.length || rows.some((e, i) => e.name !== 'card ' + h.cards[i].item)) return null;
   const old = list.filter(e => / (in flight|slot lit)$/.test(e.name));
   const cue = arcadePickCue(m, state, layout, gear, rows[m.chosen], hud);
   if (!cue || old.length !== Number(!native && (m.parts.slotLit || m.parts.flight !== null))) return null;

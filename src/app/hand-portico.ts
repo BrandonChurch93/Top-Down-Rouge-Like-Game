@@ -230,13 +230,22 @@ export function handPortico(input: Portico,
     // The second PC125 hand already carries the native rack. Offer only
     // its outgoing frame to the same proof; leave rest with its own rail.
     const picking = (pct === 100 || opening || pct === 125) && ui.handMoment?.name === 'choice';
-    if (!reading || !ui.lesson || (!picking && ui.handMoment?.name !== 'rest')) return ordinary;
+    // The default second deal still has a sample strip, even before
+    // its cards rise. Keep its replacement independent of the input gate.
+    const returning = pct === 100 && state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 2;
+    if (!reading || !ui.lesson || (!picking && ui.handMoment?.name !== 'rest'
+        && !(returning && ui.handMoment?.name === 'entrance'))) return ordinary;
     const keys = input.keyboard?.();
     if (keys?.lastDevice !== 'keys' || keys.mixed !== false) return ordinary;
     const live = LiveLesson.geometry(ui.lesson, state, ui);
     if (live?.layout !== layout || live.window !== core.window() || live.textPct !== pct) return ordinary;
-    if (picking || opening) return live.window.touch || live.window.deviceScale !== 1 ? ordinary
-      : firstArcadePick(ordinary, layout, state, ui, file, pct) ?? ordinary;
+    if (picking || opening || returning) {
+      if (!live.window.touch && live.window.deviceScale === 1 && !(returning && core.options().reduceMotion)) {
+        const fitted = firstArcadePick(ordinary, layout, state, ui, file, pct);
+        if (fitted) return fitted;
+      }
+      if (picking || opening || ui.handMoment?.name !== 'rest') return ordinary;
+    }
     return wideArcade(file, ordinary, layout, state, ui) ?? ordinary;
   };
   if (pct === 100) return decorate(carried);
