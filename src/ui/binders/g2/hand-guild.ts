@@ -26,6 +26,8 @@ import { handCards, handHeading, handWordsDrop } from '../hand-parts';
 import type { Bindings, Keys } from '../remap_keys';
 import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, platesOf } from '../teach_captions';
 import { captureHandFaces } from './hand-face';
+import { densePickBlock, fullPickBlock } from './hand-pick-block';
+import type { WindowSpec } from '../../../core/window';
 
 interface Request {
   source: LayoutFile;
@@ -430,13 +432,28 @@ function heldLegends(file: LayoutFile, buttons: BayButtons) {
   }
 }
 
-function fit(f: Table, carried = f.carried) {
+function fit(f: Table, carried = f.carried, keyboard?: WindowSpec) {
   const h = f.state.run.overlay, frame = f.ui.handMoment;
   need(h?.kind === 'hand' && f.state.run.gateTick >= h.inputFrom
     && frame?.name === 'rest' && frame.before === null && frame.chosen === null && frame.parts.swap === null
     && frame.parts.roll === 1 && frame.parts.tools === 1 && frame.stage.centre === 0 && frame.stage.words?.light === 1
     && frame.parts.cards.length === h.cards.length && frame.parts.cards.every(c => c.rise === 1 && c.light === 1 && !c.fall && c.pulse === null));
-  return arrange(f, carried);
+  return arrange(f, carried, keyboard);
+}
+
+// This is an ordinary reading, not a staged landing. No origin is issued.
+export function guildReturnRest(source: LayoutFile, carried: LayoutFile, state: State, ui: RunUiFacts, layout: WindowLayout) {
+  if (ui.lesson?.device !== 'keys' || !ui.lessonsSeen?.includes(FIRST_CARD) || ui.lessonsSeen.includes(CARD_TOOLS)
+      || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'computer', 150)) return null;
+  const live = LiveLesson.geometry(ui.lesson, state, ui);
+  if (live?.textPct !== 150 || live.layout !== layout || !densePickBlock(layout, live.window)) return null;
+  const lesson = loadedLayout('teach_captions', HAND_MOMENTS.second, 'computer', 150);
+  try {
+    return fit({ [ordinary]: true, source, carried, state, ui, layout, lesson }, carried, live.window);
+  } catch (e) {
+    if (e !== miss) throw e;
+    return null;
+  }
 }
 
 // Measure only the moving layer. The actual rest and its receipts still
@@ -446,13 +463,12 @@ export function guildMotionLayer(source: LayoutFile, carried: LayoutFile, state:
   if (ui.lesson?.device !== 'keys' || ui.handDetail || ui.handFocus || ui.handOpen != null
       || !ui.lessonsSeen?.includes(FIRST_CARD) || ui.lessonsSeen.includes(CARD_TOOLS)
       || !(frame?.name === 'entrance' || (frame?.name === 'choice' && frame.by === 'pick'))
-      || layout.scale !== 0.5 || !fullComputerBlock(layout)
       || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'computer', 150)) return null;
   const live = LiveLesson.geometry(ui.lesson, state, ui);
-  if (live?.textPct !== 150 || live.layout !== layout || live.window.touch || live.window.deviceScale !== 1) return null;
+  if (live?.textPct !== 150 || live.layout !== layout || !fullPickBlock(layout, live.window)) return null;
   const lesson = loadedLayout('teach_captions', HAND_MOMENTS.second, 'computer', 150);
   try {
-    const { elements } = arrange({ [ordinary]: true, source, carried, state, ui, layout, lesson }, carried);
+    const { elements } = arrange({ [ordinary]: true, source, carried, state, ui, layout, lesson }, carried, live.window);
     const start = elements.findIndex(e => e.name === 'head plate');
     if (start <= 0 || elements.at(-1)?.part !== 'plate.lesson') return null;
     return elements.slice(start, -1);
@@ -462,7 +478,7 @@ export function guildMotionLayer(source: LayoutFile, carried: LayoutFile, state:
   }
 }
 
-function arrange(f: Table, carried: LayoutFile) {
+function arrange(f: Table, carried: LayoutFile, keyboard?: WindowSpec) {
   const { state, ui, source, lesson, layout } = f;
   const h = state.run.overlay, due = firstHandLesson(state, ui);
   const screen = runScreen(state, ui);
@@ -476,7 +492,8 @@ function arrange(f: Table, carried: LayoutFile) {
     && screen.id === HAND_STANDARD.id && screen.moment === HAND_STANDARD.moment
     // Face shares the ordinary keys vocabulary. A scaled ordinary draw
     // cannot authorize a staged keyboard landing or a controller reading.
-    && fullComputerBlock(layout) && (layout.scale === 1 || (ordinary in f && ui.lesson?.device === 'keys'))
+    && (fullComputerBlock(layout) || (keyboard && densePickBlock(layout, keyboard)))
+    && (layout.scale === 1 || (ordinary in f && ui.lesson?.device === 'keys'))
     && source.elements !== carried.elements && !platesOf(carried.elements).length
     && [source, carried].every(file => file.screen_id === screen.id && file.screen.endsWith(', ' + screen.moment))
     && lesson && lesson.screen_id === 'teach_captions' && lesson.screen.endsWith(', ' + due.moment)

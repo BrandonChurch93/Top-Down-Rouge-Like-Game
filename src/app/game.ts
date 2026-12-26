@@ -38,7 +38,8 @@ import type { LayoutElement, LayoutFile } from '../ui/layouts';
 import { faultView } from '../ui/fault-plate';
 import { NO_RIDE_MOMENT, noRideView } from './fault-no-ride';
 import { PLATE_FORM, plateView } from '../ui/land-refused';
-import { fullComputerBlock, layoutWindow } from '../ui/window-rule';
+import { layoutWindow } from '../ui/window-rule';
+import { fullPickBlock } from '../ui/binders/g2/hand-pick-block';
 import { views } from '../data/views';
 import { ringOn } from './focus-ring';
 import { widthsOwed } from '../ui/own-words';
@@ -1956,7 +1957,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
           && state?.run.overlay?.kind === 'hand') {
         // Match Portico's native large departure, not a scaled or mixed-input fallback.
         const large = pct === 150 && screen.moment === HAND_STANDARD.moment
-          && lay.scale === 0.5 && fullComputerBlock(lay) && !core.window().touch && core.window().deviceScale === 1
+          && fullPickBlock(lay, core.window())
           && core.flashing() === views.hitFlashMostPerS.order[0] && state.meta.start.loan == null
           && !facts.handFocus && !facts.handDetail && !facts.controllerLost;
         if (pct === 100 || pct === 125 || large)
