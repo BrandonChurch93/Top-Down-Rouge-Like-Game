@@ -324,8 +324,15 @@ function readInsets(): Insets {
 function realWindow(): WindowSpec {
   const deviceScale = window.devicePixelRatio || 1;
   // LR515 (d): no touch means the primary pointer is fine.
-  const touch = !window.matchMedia('(pointer: fine)').matches;
+  const fine = window.matchMedia?.('(pointer: fine)');
+  const touch = fine ? !fine.matches : navigator.maxTouchPoints > 0;
   return { name: null, width: Math.max(1, Math.round(window.innerWidth * deviceScale)), height: Math.max(1, Math.round(window.innerHeight * deviceScale)), deviceScale, touch, insets: readInsets() };
+}
+
+function samePage(a: WindowSpec, b: WindowSpec): boolean {
+  return a.width === b.width && a.height === b.height && a.deviceScale === b.deviceScale
+    && a.touch === b.touch && a.insets.left === b.insets.left && a.insets.right === b.insets.right
+    && a.insets.top === b.insets.top && a.insets.bottom === b.insets.bottom;
 }
 
 function askedWindow(ask: GameWindowAsk | undefined): WindowSpec {
@@ -357,7 +364,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let followsPage = options.window === undefined;
   // Reduce motion on `auto` follows the device (game-plan/BALANCE-feel.md l.467). A window asked for by name is a
   // reference window and no device: it asks for nothing, so a still or a recording is the same on every machine.
-  const calm = options.window === undefined ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const calm = options.window === undefined ? window.matchMedia?.('(prefers-reduced-motion: reduce)') : null;
   // The doorways to what only a store build fills in, made once (game-plan/STORES.md section 4; src/app/doorways/index.ts).
   const doors = createDoorways();
   // The door to the layouts (src/app/forms.ts, O1392): what is asked for is waited for where a drawing waits (`pending`).
@@ -406,7 +413,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // after it, and the launch opens it as any launch does. Undone by this one line.
   core.onRelaunch = () => { window.location.reload(); };
   const onMotion = (): void => { if (calm) guarded(() => { core.setDeviceReduceMotion(calm.matches); }); };
-  calm?.addEventListener('change', onMotion);
+  calm?.addEventListener?.('change', onMotion);
   const scene = createLevelScene();
   // The painted world (kit/REQUESTS.md R8): the one install at boot; the land entered at a level's start, before
   // its scene is shown, and left at its end. The player's graphics quality is told to the scene at boot and at each change.
@@ -2979,6 +2986,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
 
   function stepOnce(): void {
+    checkScale();
     steerAll();
     tellHandFocus();
     core.step();
@@ -3652,11 +3660,49 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const onHide = caught((): void => { soundDoor.hidden(document.hidden); if (document.hidden) letGo(); });
   let stopWatch: (() => void) | null = null;
   let stopDoors: (() => void) | null = null;
-  const onResize = caught((): void => {
-    turnSeen();
-    if (!followsPage) return;
-    margin.reset();
+  // A change of pixel density need not resize the CSS viewport. Listen
+  // at the current density, replacing that query when we leave it.
+  let watchedScale = 0;
+  let unwatch: (() => void) | null = null;
+  function watchScale(scale: number): void {
+    if (scale === watchedScale) return;
+    unwatch?.();
+    unwatch = null;
+    watchedScale = scale;
+    const query = window.matchMedia?.(`(resolution: ${scale}dppx)`);
+    if (!query) return;
+    const changed = caught(() => { if (unwatch === stop) checkScale(); });
+    const modern = typeof query.addEventListener === 'function' && typeof query.removeEventListener === 'function';
+    const stop = () => {
+      if (modern) query.removeEventListener('change', changed);
+      else query.removeListener(changed);
+    };
+    if (modern) query.addEventListener('change', changed);
+    else if (typeof query.addListener === 'function' && typeof query.removeListener === 'function') query.addListener(changed);
+    else return;
+    unwatch = stop;
+  }
+  // A return can also be silent. Check just the number before stepping;
+  // no inset probe, media query or fit on a stable frame.
+  let densityFit: WindowSpec | null = null;
+  function checkScale(): void {
+    if (!followsPage || dead || !stage) return;
+    if ((window.devicePixelRatio || 1) !== watchedScale) resizePage(true);
+    else if (!physical) densityFit = null;
+  }
+  const onResize = caught(() => resizePage(false));
+  function resizePage(fromDensity: boolean): void {
+    if (dead || !followsPage) return;
     const destination = realWindow();
+    watchScale(destination.deviceScale);
+    // Only absorb the companion resize of a density fit, while still
+    // queued or just applied. An ordinary resize (even to the same size)
+    // can invalidate a press. During the rest the core names the source.
+    const previous = densityFit;
+    densityFit = fromDensity ? destination : null;
+    if (!fromDensity && previous && previous === (physical?.target ?? core.window()) && samePage(destination, previous)) return;
+    turnSeen();
+    margin.reset();
     core.setWindow(destination);
     const source = core.window();
     if (source !== destination) {
@@ -3679,7 +3725,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     turning.place(destination);
     sizeCanvas(destination);
     turning.draw();
-  });
+  }
   /**
    * THE BROWSER TELLS THAT A CONTROLLER WENT (row O4515; row O4510; exact-rules l.193, I5). Where it is the one
    * read last (a controller is read; the event's is connected no more, at the same place of the list, under the
@@ -3720,6 +3766,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The frame runs under a catch (O1168; src/app/ride-fault.ts): a throw in a ride is told in the console, the
     // page is halted, and this loop is not asked again: "the loop stops for good" (the lead, Dec 4, 2026, 9:11 PM MT).
     const ran = underCatch({ tell: (fault) => { console.error(fault); }, halt: rideStopped }, () => {
+      checkScale();
       // The page's first picture stands: the audio context is made now, outside every press (src/app/sound-door.ts `ahead`, row O3078).
       if (painted > 0) soundDoor.ahead();
       // The asking a press owes, once a picture has been painted since the press: its mark is on the glass (`landOwed`, row O3078).
@@ -3821,9 +3868,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // including inset-only changes, and listen before the driven page's next wait.
     if (followsPage) {
       const now = realWindow();
-      if (now.width !== win.width || now.height !== win.height || now.deviceScale !== win.deviceScale
-        || now.touch !== win.touch || now.insets.left !== win.insets.left || now.insets.right !== win.insets.right
-        || now.insets.top !== win.insets.top || now.insets.bottom !== win.insets.bottom) core.setWindow(now);
+      if (!samePage(now, win)) core.setWindow(now);
+      watchScale(now.deviceScale);
     }
     fit();
     refresh();
@@ -3906,6 +3952,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     },
     async draw(drawOptions = {}) {
       await ready;
+      checkScale();
       // A layout asked for is waited for, so the picture drawn is the screen that stands.
       // EVERY WAIT IS FOLLOWED BY A LAYING (row O2984; tests/app/draw-stands-check.mjs): the loop here before
       // counted its turns against `pending.size + 1`, read anew when the wait had just emptied `pending`, so after
@@ -3925,9 +3972,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       painter.root.visible = true;
       if (stage) finish(stage);
     },
-    setWindow(ask) { turnSeen(); followsPage = false; margin.reset(); core.setWindow(askedWindow(ask)); fit(); },
+    setWindow(ask) {
+      turnSeen();
+      followsPage = false;
+      densityFit = null;
+      unwatch?.();
+      unwatch = null;
+      margin.reset();
+      core.setWindow(askedWindow(ask));
+      fit();
+    },
     setTextSize(pct) {
-      if (pct !== core.store.textSizePct()) { retireMouseFit(); margin.reset(); }
+      if (pct !== core.store.textSizePct()) { densityFit = null; retireMouseFit(); margin.reset(); }
       core.setTextSize(pct);
     },
     graphicsQualities: () => choicesOf('graphics_quality'),
@@ -4059,6 +4115,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     destroy() {
       if (dead) return;
       dead = true;
+      unwatch?.();
+      unwatch = null;
       // No more frames can lay the first screen or start the rest of the kit.
       // Release the clock's ready wait as at early disposal, without marking a screen laid.
       if (twoParts && !firstLaid) firstUp();
