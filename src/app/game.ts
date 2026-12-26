@@ -3530,7 +3530,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       dismissPointer = null;
       // I5, O4519. A release can arrive without its final move. Its position is still
       // part of the warning press, not a new combat point. Leave Point and Hold alone.
-      if (up && !mouseSteers()) {
+      // A borrowed picture cannot take a click, but Face still needs the lift's
+      // client point so an identical move after fitting stays spent.
+      if (e.type === 'pointerup' && (turning ? core.store.setting(FACE_MODE) === MOUSE_FACE : !mouseSteers())) {
         const at = toCanvas(e);
         if (Number.isFinite(at.x) && Number.isFinite(at.y)) {
           mouseClient = { x: e.clientX, y: e.clientY };
