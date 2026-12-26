@@ -5,7 +5,7 @@ import type { bindHandCaption } from '../ui/binders/g2/hand-caption';
 import { handCards } from '../ui/binders/hand-parts';
 import { blockRect, type Rect } from '../ui/window-rule';
 import { words, nameOf } from '../ui/words';
-import { paidCardDown, paidHand, paidPicture, tracery, traceryTouch } from '../ui/binders/g2/hand-tracery';
+import { paidCardDown, paidHand, paidPicture, resumedPaid, tracery, traceryTouch } from '../ui/binders/g2/hand-tracery';
 import { turnstile } from '../ui/binders/g2/hand-turnstile';
 import { handRoomPct } from '../ui/binders/first-hand-lesson';
 import { platesOf } from '../ui/binders/teach_captions';
@@ -53,7 +53,7 @@ interface Draw {
 const shown = new WeakSet<HandFrame>();
 const continuity = new WeakMap<HandFrame, { core: Core; fits: HandFrame['current']; paid?: HandFrame['current'] }>();
 const spentReads = new WeakMap<Touch, () => boolean>();
-const paidRests = new WeakMap<HandFrame, { draw: Draw; laid: LayoutFile }>();
+const paidRests = new WeakMap<HandFrame, { draw: Draw; laid: LayoutFile; submitted?(): void }>();
 const latestPaid = new WeakMap<Core, { frame: HandFrame; visible(): boolean }>();
 const paidPresses = new WeakMap<Touch, () => boolean>();
 // A confirmed refill has no incoming hand contact: the last down belonged
@@ -254,7 +254,8 @@ function protect(core: Core, source: LayoutFile, page: Composed, raw: HandFrame,
   const initial = stamp();
   const live = () => {
     const now = command();
-    const eligible = refill ? now.touch === touch && now.taps === taps && refillInput(core, now) : finger(now);
+    const eligible = refill || (paid && !touch)
+      ? now.touch === touch && now.taps === taps && refillInput(core, now) : finger(now);
     return eligible && now.rest === rest && fits(source, page) && initial === stamp();
   };
   let spent = false;
@@ -411,7 +412,8 @@ function place(original: LayoutFile, draw: Draw, keyOf: (file: LayoutFile) => st
   const { core, state, facts, room, view, flashing, command } = draw;
   const input = command();
   const display = refill && input.rest && !input.touch ? displayRead(draw, input) : null;
-  if (!(display || (refill ? refillInput(core, input) : finger(input))) || !state || state !== core.state() || !core.window().touch || facts !== core.ui()
+  const renewal = !refill && !input.touch ? resumedPaid(original, draw) : null;
+  if (!(display || renewal || (refill ? refillInput(core, input) : finger(input))) || !state || state !== core.state() || !core.window().touch || facts !== core.ui()
     || core.fixed() || core.halted() || core.holding() || core.asking() || core.refused() !== null
     || core.formRefused() !== null || core.banner() !== null || core.fading() !== null || core.review !== null
     || view !== core.view() || flashing !== core.flashing() || facts.lesson?.device !== 'touch') return null;
@@ -431,7 +433,7 @@ function place(original: LayoutFile, draw: Draw, keyOf: (file: LayoutFile) => st
   const laid = pick.laid;
   // Aisle has accepted the native pair and every demanded sheet. Change
   // only its detached hosts, before keying, depth assignment and sealing.
-  const paid = !refill && paidHand(original, draw);
+  const paid = renewal?.file ?? (!refill && paidHand(original, draw));
   if (paid) laid.elements = paid.elements;
   const caption = refill && draw.caption ? captionRows(original, laid, draw, input, display) : null;
   // Evidence only for this final pass. Never turn a display read into a Touch.
@@ -466,7 +468,7 @@ function place(original: LayoutFile, draw: Draw, keyOf: (file: LayoutFile) => st
     }
     const frame = once ? protect(core, room.file, page, raw, once, command, facts, input, refill, !!paid) : null;
     if (frame && paid && !input.rest && !facts.handDetail)
-      paidRests.set(frame, { draw: { ...draw, page: null, frame: null }, laid });
+      paidRests.set(frame, { draw: { ...draw, page: null, frame: null }, laid, submitted: renewal?.submitted });
     if (frame && caption) captions.set(frame, caption.signatures);
     return frame;
   } };
@@ -549,8 +551,10 @@ export function tabletRoute(core: Core, read: () => LivePage) {
     };
     if (!bay.present(frame, page, surface)) frame.submit(page, { visible: current, render: p => surface.render(p) });
     const paid = paidRests.get(frame);
-    if (visit === turn && paid && current() && frame.current(paid.draw.room.file, page))
+    if (visit === turn && paid && current() && frame.current(paid.draw.room.file, page)) {
+      paid.submitted?.();
       latestPaid.set(core, { frame, visible: current });
+    }
     const submitted = latestRefill.get(core);
     const renewed = display && display === reads.get(core)?.key && painted.has(frame);
     if ((submitted?.frame === frame || renewed) && visit === turn) {

@@ -8,7 +8,8 @@ import { settingNumber, settingNumbers } from '../../../data/index';
 import styles from '../../../data/ui/styles.json';
 import { views } from '../../../data/views';
 import { toolTold, type ToolTold } from '../../../sim/cards/told';
-import { ticksOf } from '../../../sim/contract/ticks';
+import { optionNumber } from '../../../sim/contract/state';
+import { ticksAtRate, ticksOf } from '../../../sim/contract/ticks';
 import { iconWidth } from '../../beside';
 import { bound, boundHandFrame } from '../../bound';
 import type { Line } from '../../card-lines';
@@ -512,9 +513,11 @@ function weaponRest(laid: File, d: Draw, page: Composed, paid?: Redraw) {
 }
 const weaponSlots = (file: File) => file.elements.filter(e => /^weapon slot \d+$/.test(e.name));
 const slotStamp = (slots: E[]) => JSON.stringify(slots.map(s => [s.name, s.part, s.pin, s.box, visible(s)]));
-function weaponStamp(core: Core) {
+function weaponStamp(core: Core, originalGuard?: number) {
   const state = core.state(), ui = core.ui();
-  return JSON.stringify([state?.run.overlay, state?.build, state?.charges, state?.xp,
+  const overlay = state?.run.overlay;
+  return JSON.stringify([originalGuard === undefined ? overlay : { ...overlay, inputFrom: originalGuard },
+    state?.build, state?.charges, state?.xp,
     core.layout(), ui.handChain, ui.lessonsSeen, core.flashing()]);
 }
 
@@ -818,7 +821,7 @@ function deal(laid: File, d: Draw) {
     layout: core.layout(), win: core.window(), source: d.room.file, turns: core.turnsLaid() };
 }
 type Deal = NonNullable<ReturnType<typeof deal>>;
-type Redraw = Deal & { next: Deal['cards']; stamp: string };
+type Redraw = Deal & { next: Deal['cards']; identities: Deal['cards']; guard: number; stamp: string; resumed?: true };
 const redraws = new WeakMap<Ride, Redraw>();
 
 // Op two alone also admits a refill. Require the actual paid swap's
@@ -849,7 +852,39 @@ export function paidCardDown(d: Draw, laid: File, page: Composed, touch: Touch, 
   return true;
 }
 
+// Resume renews the input guard, even without a turn. Fit the same paid
+// replacement from scratch, never the old page, press or flight. Only a
+// visible protected submission can publish this new presentation stamp.
+export function resumedPaid(ordinary: File, d: Draw): { file: File; submitted?(): void } | null {
+  const { state, core, facts } = d, h = state?.run.overlay, prior = redraws.get(facts), input = d.command();
+  if (!prior || !state || h?.kind !== 'hand' || prior.state !== state || prior.hand !== h || prior.next !== h.cards
+      || prior.identities.some((card, i) => card !== h.cards[i]) || prior.source !== d.room.file
+      || input.touch || !idle(input) || facts.handDetail || facts.handMoment?.name !== 'rest'
+      || state.run.gateTick < h.inputFrom || prior.calm !== core.options().reduceMotion) return null;
+  if (prior.resumed && sameRedraw(d, prior)) {
+    const file = paidHand(ordinary, d);
+    return file && { file };
+  }
+  if (h.inputFrom <= prior.guard || prior.stamp !== weaponStamp(core, prior.guard)
+      || !same(prior.win, core.window())) return null;
+  const last = core.replay()?.inputs.at(-1);
+  if (last?.type !== 'resume' || last.tick + ticksAtRate(optionNumber(state, core.data, 'cardInputDelayS'),
+    core.data.stepHz) !== h.inputFrom) return null;
+  const fresh: Redraw = { ...prior, resumed: true, guard: h.inputFrom, stamp: weaponStamp(core),
+    win: core.window(), layout: core.layout(), turns: core.turnsLaid() };
+  const file = paidFit(ordinary, d, fresh);
+  if (!file || slotStamp(weaponSlots(file)) !== prior.slots) return null;
+  return { file, submitted() {
+    if (redraws.get(facts) === prior && fresh.stamp === weaponStamp(core) && core.layout() === fresh.layout
+        && core.window() === fresh.win && core.turnsLaid() === fresh.turns) redraws.set(facts, fresh);
+  } };
+}
+
 export function paidHand(ordinary: File, d: Draw) {
+  return paidFit(ordinary, d);
+}
+
+function paidFit(ordinary: File, d: Draw, renewal?: Redraw) {
   const { core, state, facts } = d, m = facts.handMoment, hand = state?.run.overlay;
   if (!state || hand?.kind !== 'hand' || hand.handNo !== FIRST || hand.op !== FIRST + 1
       || state.build.banished.length || state.charges.reroll !== 0 || state.xp.handQueue.length
@@ -860,7 +895,7 @@ export function paidHand(ordinary: File, d: Draw) {
   const input = d.command();
   if (m.name !== 'rest' && (!idle(input) || facts.handDetail || m.step === null || m.steps === null
       || m.step < 0 || m.step >= m.steps || m.parts.flight !== null || m.parts.slotLit)) return null;
-  let paid = redraws.get(facts);
+  let paid = renewal ?? redraws.get(facts);
   if (m.name === 'swap') {
     const before = m.before;
     if (!before || m.by !== 'reroll' || m.parts.swap === null || before.length !== hand.cards.length) return null;
@@ -868,7 +903,7 @@ export function paidHand(ordinary: File, d: Draw) {
       const touch = input.touch, proof = touch && contacts.get(touch), start = proof?.down?.deal;
       if (!start || !touch || proof?.ride !== facts || !finger(core, input)
           || touch.on?.id !== 'run.card.tool_reroll' || !touch.on.enabled) return null;
-      paid = { ...start, next: hand.cards, stamp: weaponStamp(core) };
+      paid = { ...start, next: hand.cards, identities: hand.cards.slice(), guard: hand.inputFrom, stamp: weaponStamp(core) };
     }
     if (before.some((c, i) => c !== paid!.cards[i])) return null;
   } else if (m.before || m.by || m.parts.swap !== null) return null;
