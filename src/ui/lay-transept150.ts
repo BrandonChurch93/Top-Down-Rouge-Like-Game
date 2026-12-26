@@ -31,7 +31,7 @@ import { linesFallen, linesTold } from './line-break';
 import { lineMeasure, saidBy } from './own-words';
 import { kitInset } from './sheet-inset';
 import { capsOf, deepTail, lineBase, stemRows } from './strip-words';
-import { blockRect, layoutWindow, pinnedRect, type Pin, type WindowLayout } from './window-rule';
+import { blockRect, layoutWindow, pinnedRect, referenceInsets, type Pin, type WindowLayout } from './window-rule';
 import { hasWords, words } from './words';
 
 const family = 'sideways_phone', f = plan.families[family];
@@ -305,8 +305,8 @@ export function buildLargeSideways(original: LayoutFile, draw: CisternDraw, reta
   return table150(original, file, state, ui, lay, draw, retained);
 }
 
-// Only the ordinary presenter may bring in the first deal. The initial
-// open index is a layout choice, not a held card or a contact permit.
+// The presenter installs the opening before the touch route can own a
+// fitted rest. The initial open rim is neither a read nor a contact permit.
 export function ordinaryTransept150(source: LayoutFile, ordinary: LayoutFile, state: State, ui: RunUiFacts, flashing?: string): LayoutFile {
   const h = state.run.overlay, m = ui.handMoment, mode = ui.handMode, i = ui.handOpen;
   if (h?.kind !== 'hand' || (h.handNo !== 1 && h.handNo !== 2) || h.op !== 1
@@ -319,7 +319,7 @@ export function ordinaryTransept150(source: LayoutFile, ordinary: LayoutFile, st
       || m.parts.swap || m.parts.flight != null || m.parts.slotLit || m.parts.cards.length !== h.cards.length) return ordinary;
   const entering = m.name === 'entrance';
   if (entering) {
-    if (h.handNo !== 1 || h.banishAsk !== null || mode !== 'pick' || i !== 0 || ui.handDetail
+    if ((h.handNo === 2 && !clerestoryLook(ui)) || h.banishAsk !== null || mode !== 'pick' || i !== 0 || ui.handDetail
         || !state.meta.start.firstRun || state.meta.start.modelWay || m.by !== null || m.parts.swap !== null
         || m.step === null || m.steps === null || !Number.isInteger(m.step) || !Number.isInteger(m.steps)
         || m.step < 0 || m.step >= m.steps || m.parts.cards.some(c => c.fall !== 0 || c.pulse !== null)
@@ -329,8 +329,17 @@ export function ordinaryTransept150(source: LayoutFile, ordinary: LayoutFile, st
   const geometry = LiveLesson.geometry(ui.lesson, state, ui);
   if (geometry?.textPct !== 150) return ordinary;
   const { window: win, layout: lay } = geometry, ask = h.banishAsk, { id, moment } = runScreen(state, ui);
-  if (!win.touch || win.name !== null || win.deviceScale !== 1 || win.width !== W || win.height !== H
-      || Object.values(win.insets).some(Boolean) || lay.family !== family || lay.pxPerUnit !== 1 || !same(lay, layoutWindow(win))
+  // At native scale borrow only the second deal's lanes, never its
+  // authority at rest. Match physical insets as well as the resulting grid.
+  const k = win.deviceScale;
+  if (k !== 1 && !(entering && h.handNo === 2 && k === 3)) return ordinary;
+  if (k === 3 && referenceGrid(lay)) {
+    const sides = referenceInsets(family);
+    if ((win.name !== null && win.name !== 'phoneSideways')
+        || (['top', 'right', 'bottom', 'left'] as const).some(s => win.insets[s] !== sides[s])) return ordinary;
+  } else if (win.name !== null || Object.values(win.insets).some(Boolean)) return ordinary;
+  if (!win.touch || win.width !== W * k || win.height !== H * k
+      || lay.family !== family || lay.pxPerUnit !== k || !same(lay, layoutWindow(win))
       || (ask === null ? !entering && state.run.gateTick < h.inputFrom : mode !== 'banish' || ask !== i)
       || id !== (ask === null ? HAND_STANDARD.id : 'banish_confirm')
       || !moment || moment !== (ask !== null ? 'banish_new' : mode === 'pick' ? HAND_STANDARD.moment : 'hand_pick_' + mode)
