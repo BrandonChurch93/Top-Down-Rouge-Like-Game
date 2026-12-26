@@ -94,7 +94,7 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/bar.groove.track.png` | 1254 x 73 | 1.77 (3840 x 2160; codex_achievements/list_save_a_computer_t150) | 1.00 (2048 x 1536) | `original/takes/bar_groove_track_t1.png` | 2171 x 724 | no |
 | `kit/bar.groove.track.rim.png` | 1254 x 73 | 1.77 (3840 x 2160; codex_achievements/list_save_a_computer_t150) | 1.00 (2048 x 1536) | `original/takes/bar_groove_track_t1.png` | 2171 x 724 | no |
 | `kit/bar.groove.track.well.under.png` | 148 x 73 | 1.77 (3840 x 2160; codex_achievements/list_save_a_computer_t150) | 1.00 (2048 x 1536) | `original/takes/bar_groove_track_t1.png` | 2171 x 724 | YES |
-| `kit/card.frame.default.png` | 146 x 127 | 1.71 (3840 x 2160; banish_confirm/banish_carried_computer) | 1.28 (2556 x 1179) | `original/redraw/card.frame.default.frame.png` | 1075 x 374 | no |
+| `kit/card.frame.default.png` | 146 x 127 | 1.71 (3840 x 2160; kit_swatch/swatch_computer) | 1.28 (2556 x 1179) | `original/redraw/card.frame.default.frame.png` | 1075 x 374 | no |
 | `kit/floor.parchment.webp` | 1530 x 969 | 1.65 (1290 x 2796; chest/chest_overflow_upright_phone) | 1.51 (2556 x 1179) | `original/floor.parchment.floor.webp` | 1530 x 969 | no |
 | `kit/floor.iron.webp` | 1536 x 1024 | 1.64 (1290 x 2796; abandon_confirm/abandon_and_ride_upright_phone) | 1.50 (2556 x 1179) | `original/floor.iron.floor.webp` | 1536 x 1024 | no |
 | `kit/icon.gate.png` | 66 x 66 | 1.63 (2752 x 2064; boss_bar/bar_runner_escaping_ipad) | 1.21 (2048 x 1536) | `original/redraw/icon.portcullis.png` | 66 x 66 | no |
@@ -251,7 +251,7 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/toggle.track.on.png` | 246 x 106 | 104,304 | 244 (0.991; 1290 x 2796; save_notices/cannot_save_banner_upright_phone) | 223 | 2 |  | save_notices | settings |  |  |
 | `kit/divider.webp` | 391 x 60 | 93,840 | 386 (0.985; 1290 x 2796; buy_confirm/single_purchase_upright_phone) | 352 | 5 |  | chest, evolution, fusion, teach_captions |  | buy_confirm, mount_won, refund_confirm, upgrades |  |
 | `kit/badge.count.png` | 153 x 153 | 93,636 | not drawn by the page |  |  |  | level_up (awaited) |  |  |  |
-| `kit/card.frame.default.png` | 146 x 127 | 74,168 | 250 (1.706; 3840 x 2160; banish_confirm/banish_carried_computer) | 187 | -104 |  | banish_confirm, evolution, fusion, level_up, teach_captions |  |  |  |
+| `kit/card.frame.default.png` | 146 x 127 | 74,168 | 250 (1.706; 3840 x 2160; kit_swatch/swatch_computer) | 187 | -104 |  | banish_confirm, evolution, fusion, level_up, teach_captions |  |  |  |
 | `kit/card.frame.gold.png` | 126 x 124 | 62,496 | 125 (0.985; 1290 x 2796; evolve_fuse_choice/choice_many_scrolling_upright_phone) | 114 | 1 |  | evolve_fuse_choice |  |  |  |
 | `kit/cap.bumper.webp` | 164 x 78 | 51,168 | 164 (1.000; 3840 x 2160; controller_lost/ctrl_lost_over_overlay_computer_t150) | 140 | 0 |  | controller_lost, pause | remap_keys, settings | buy_confirm |  |
 | `kit/seal.star.wax.png` | 108 x 112 | 48,384 | 107 (0.991; 3840 x 2160; abandon_confirm/abandon_and_ride_computer) | 83 | 1 |  | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, pause, revive_prompt, save_notices, teach_captions | credits, end_run_confirm, leave_prompt, remap_keys, restart_confirm, save_notices, settings | buy_confirm, defeat, mount_won, refund_confirm, upgrades, victory |  |
