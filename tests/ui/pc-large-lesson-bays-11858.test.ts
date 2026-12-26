@@ -91,8 +91,10 @@ function read(c: Core, mixed = false) {
   return { page, plates: platesOf(laid.elements), frame: seal?.(page) };
 }
 
-it('keeps both studs and full held type beside the title then the tools without displacing either deal', () => {
-  const c = ride(992, 558);
+for (const [w, h] of [[992, 558], [992, 559], [992, 560], [994, 558]] as const)
+it('keeps both studs and full held type beside the title then the tools without displacing either deal'
+  + (w === 992 && h === 558 ? '' : ' at ' + w + 'x' + h), () => {
+  const c = ride(w, h);
   for (const no of [1, 2]) {
     earn(c, no);
     const first = no === 1, key = first ? FIRST_CARD : CARD_TOOLS;
@@ -127,7 +129,7 @@ it('keeps both studs and full held type beside the title then the tools without 
 });
 
 for (const [w, h, left, dpr, contact] of [
-  [992, 559, 0, 1, 0], [992, 560, 0, 1, 0], [994, 558, 0, 1, 0],
+  [992, 561, 0, 1, 0], [964, 541, 0, 1, 0], [995, 558, 0, 1, 0],
   [992, 558, 1, 1, 0], [1984, 1116, 0, 2, 0], [992, 558, 0, 1, 1],
 ]) it('keeps the ordinary deferral outside the exact bay ' + [w, h, left, dpr, contact].join('/'), () => {
   const c = ride(w, h, left, dpr);

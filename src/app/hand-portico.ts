@@ -160,13 +160,15 @@ function largeLesson(input: Portico, ordinary: LayoutFile): LayoutFile {
   const live = LiveLesson.geometry(ui.lesson, state, ui);
   if (!live || live.layout !== layout || live.window !== core.window() || live.textPct !== 150
       || live.window.touch || live.window.deviceScale !== 1) return ordinary;
-  // Exact integer aspect, before scale multiplies back (992 can come
-  // back a fraction high). Not a tolerance on gutters or a rail permit.
+  // Allow one device pixel per side of the centred deal. Test the
+  // unrounded excess first: a larger offset can round back to one.
   const { widthPx: w, heightPx: hPx, scale, safe, block } = layout, ref = referenceSize('computer');
-  if (!Number.isInteger(w) || !Number.isInteger(hPx) || w * ref.height !== hPx * ref.width
-      || scale !== w / ref.width || layout.pxPerUnit !== scale || scale < 0.5 || scale >= 1
+  const excess = w * ref.height - hPx * ref.width;
+  if (!Number.isInteger(w) || !Number.isInteger(hPx) || excess < -2 * ref.width || excess > 2 * ref.height
+      || scale !== Math.min(w / ref.width, hPx / ref.height) || layout.pxPerUnit !== scale || scale < 0.5 || scale >= 1
       || Object.values(layout.insetsPx).some(v => v !== 0) || safe.x || safe.y || safe.width !== w || safe.height !== hPx
-      || block.x || block.y || block.width !== ref.width * scale || block.height !== ref.height * scale) return ordinary;
+      || block.width !== ref.width * scale || block.height !== ref.height * scale
+      || block.x !== Math.round((w - block.width) / 2) || block.y !== Math.round((hPx - block.height) / 2)) return ordinary;
   const first = h.handNo === 1, due = firstHandLesson(state, ui);
   if (!due || (first ? due.moment !== HAND_MOMENTS.first || due.keys.length !== 2
       || due.keys[0] !== FIRST_CARD || due.keys[1] !== CARD_TOOLS
