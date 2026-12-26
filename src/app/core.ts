@@ -231,6 +231,7 @@ export interface Core {
    */
   openLive(id: string, moment?: string): void;
   window(): WindowSpec;
+  windowPending(): boolean;
   layout(): WindowLayout;
   capRow(): CapRowName;
   setWindow(spec: WindowSpec): void;
@@ -4211,6 +4212,7 @@ export function createCore(options: CoreOptions): Core {
       tipRests = NO_REST;
     },
     window: () => win,
+    windowPending: () => relay !== null,
     layout: () => lay,
     turnsLaid: () => turnsLaid,
     capRow: () => (sim !== null && last !== null ? last.capRow : capRowOfWindow()),

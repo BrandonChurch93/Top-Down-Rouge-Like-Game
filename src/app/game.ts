@@ -1223,7 +1223,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // which lays it after its rest as any change of the window (LR515 (h)).
     const own = layoutWindow(core.window()).family;
     if (own === lay.family || keptFor === lay || core.halted()) return;
-    if (forms.state(own, core.store.textSizePct()) === 'held') { keptFor = lay; retireMouseFit(); margin.reset(); core.setWindow(core.window()); } else void forms.hold(own, core.store.textSizePct());
+    if (forms.state(own, core.store.textSizePct()) === 'held') {
+      // A late retry belongs to the standing window, not the newer one waiting to be laid.
+      if (core.windowPending()) return;
+      keptFor = lay; retireMouseFit(); margin.reset(); core.setWindow(core.window());
+    } else void forms.hold(own, core.store.textSizePct());
   }
 
   /**
