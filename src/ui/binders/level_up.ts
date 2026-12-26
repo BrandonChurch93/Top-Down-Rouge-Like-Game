@@ -1296,10 +1296,15 @@ function phoneCaption(elements: LayoutElement[], source: NonNullable<BindContext
       || (mode !== 'pick' && frame && frame.name !== 'rest')
       || (ui.handLessonBefore && frame?.name !== 'choice')) return;
   const ask = h.banishAsk;
-  // On later earned deals only the resting pick owns all three faces.
-  // Keep the ordinary rank line during transitions and tool or detail views.
-  if (h.handNo > 1 && (mode !== 'pick' || ask !== null || ui.handDetail || ui.handFocus
-      || frame?.name !== 'rest' || frame.by !== null || state.run.gateTick < h.inputFrom)) return;
+  // An ordinary upright entrance already owns the incoming faces. Check
+  // each lit rim as at rest; the input gate controls taps, not the ink.
+  if (h.handNo > 1) {
+    if (mode !== 'pick' || ask !== null || ui.handDetail || ui.handFocus || frame?.by !== null) return;
+    if (frame.name === 'entrance') {
+      if (source.shape !== 'upright_phone' || frame.parts.cards.length !== h.cards.length
+          || h.cards.some(c => c.held || !c.item)) return;
+    } else if (frame.name !== 'rest' || state.run.gateTick < h.inputFrom) return;
+  }
   if (ask !== null && (mode !== 'banish' || !Number.isInteger(ask) || !h.cards[ask]?.isNew || !h.cards[ask]?.item)) return;
   let laid: readonly HandCard[] = h.cards;
   if (frame?.name === 'choice') {
