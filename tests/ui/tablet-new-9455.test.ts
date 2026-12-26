@@ -1,3 +1,4 @@
+import './fit/limit-loop';
 import { beforeAll, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
 import type { WindowSpec } from '../../src/core/window';
