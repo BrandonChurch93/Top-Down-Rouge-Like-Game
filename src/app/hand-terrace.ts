@@ -3,7 +3,7 @@ import type { Roomed } from '../ui/binders/g2/banner-room';
 import { aisle } from '../ui/binders/g2/hand-aisle';
 import type { bindHandCaption } from '../ui/binders/g2/hand-caption';
 import { handCards } from '../ui/binders/hand-parts';
-import { blockRect, type Rect } from '../ui/window-rule';
+import { blockRect, layoutWindow, referenceSize, type Rect } from '../ui/window-rule';
 import { words, nameOf } from '../ui/words';
 import { paidCardDown, paidHand, paidPicture, rerollDown, resumedPaid, tracery, traceryTouch } from '../ui/binders/g2/hand-tracery';
 import { turnstile } from '../ui/binders/g2/hand-turnstile';
@@ -500,11 +500,24 @@ type Departure = (draw: Draw) => LayoutFile | null;
 const lifted = new WeakMap<Touch, Departure>();
 const moving = new WeakMap<object, Departure>();
 
+// The dense browser can use the same point-space painting at the exact
+// tablet size. This checks live geometry, not proof of a submitted rest.
+export function denseOpening(core: Core) {
+  const win = core.window(), ref = referenceSize('ipad'), lay = core.layout();
+  const { top, right, bottom, left } = win.insets;
+  return win.touch && win.deviceScale === ref.pxPerPt && core.store.textSizePct() === 100
+    && win.width === ref.width * ref.pxPerPt && win.height === ref.height * ref.pxPerPt
+    && top === 0 && right === 0 && bottom === 0 && left === 0 && !core.windowPending()
+    && lay.family === 'ipad' && lay.scale === 1 && lay.pxPerUnit === ref.pxPerPt
+    && JSON.stringify(lay) === JSON.stringify(layoutWindow(win));
+}
+
 // The turnstile has proved the actual displayed down. Keep its painting,
 // not a controlAt refresh. Neither the drawing nor the lift grants a pick.
 function nativeDeparture(core: Core, frame: HandFrame, source: LayoutFile, touch: Touch): Departure | null {
   const laid = nativeRests.get(frame), state = core.state(), ui = core.ui(), hand = state?.run.overlay;
   if (!laid || !state || hand?.kind !== 'hand' || !touch.on?.enabled || !touch.on.id.startsWith('card:')
+      || (core.window().deviceScale !== 1 && !denseOpening(core))
       || hand.handNo !== 1 || hand.op !== 1 || hand.cards.length !== 3 || !core.handSubmittedPair()
       || hand.cards.some(c => c.held || !c.item || !c.isNew || c.rank !== 1)
       || hand.cards[0]?.kind !== 'weapon' || hand.cards[1]?.kind !== 'weapon' || hand.cards[2]?.kind !== 'relic') return null;
@@ -566,7 +579,10 @@ export const tablet: typeof terrace = (ordinary, draw, keyOf) => {
   return { ...pick, seal(page: Composed) {
     const frame = pick.seal(page);
     if (frame) fitted.set(frame, draw.room.file);
-    if (frame && draw.field && draw.core.window().deviceScale === 1 && draw.core.store.textSizePct() === 100
+    const hand = draw.state?.run.overlay;
+    if (frame && draw.field && draw.core.store.textSizePct() === 100
+        && (draw.core.window().deviceScale === 1 || (hand?.kind === 'hand' && hand.handNo === 1
+          && hand.op === 1 && denseOpening(draw.core)))
         && !draw.facts.handDetail && pick.laid.elements.some(e => e.name === 'weapon slot 1'))
       nativeRests.set(frame, pick.laid);
     return frame;

@@ -21,7 +21,7 @@ import { readingRims } from './hand-cistern';
 import { earnedPress, idleFinger, pressedTool } from './hand-marginalia';
 import { armMerlon } from './hand-merlon';
 import { lectern } from './hand-lectern';
-import { liftedOpening, tablet } from './hand-terrace';
+import { denseOpening, liftedOpening, tablet } from './hand-terrace';
 
 // Follow the art bay up through the gap beside the centred rim, then
 // cross below the HUD. One eased share for the entire trip, including
@@ -225,8 +225,9 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
   }
   const native = pct === 100 && core.window().deviceScale === 1;
   const animated = native && !core.options().reduceMotion;
-  if (native && core.layout().family === 'ipad' && h?.kind === 'hand' && h.handNo === 1 && h.op === 1
-      && facts.handMoment?.name === 'choice' && options.overScene && options.deviceScale === core.window().deviceScale)
+  if (core.layout().family === 'ipad' && h?.kind === 'hand' && h.handNo === 1 && h.op === 1
+      && facts.handMoment?.name === 'choice' && options.overScene && options.deviceScale === core.window().deviceScale
+      && (native || denseOpening(core)))
     return { fitted: null, ordinary: openingChoice(ordinary, draw) };
   if (animated && core.layout().family === 'ipad' && h?.kind === 'hand' && h.handNo === 1 && h.op === 2
       && facts.handMoment?.name === 'choice' && options.overScene && options.deviceScale === core.window().deviceScale)
