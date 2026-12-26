@@ -3575,7 +3575,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         || e.buttons !== 0 || !Number.isSafeInteger(e.pointerId) || e.pointerId <= 0
         || !margin.noOtherPointer(e.pointerId) || stale || tabletCommand().mixed || handBlocked()
         || rest || taps.other(Number.NaN) || lastDevice !== 'pointer' || !fingerLast) breakPen();
-    const retired = margin.up(e, up);
+    const retired = margin.up(e, up, tabletInput.cancelReroll);
     turnSeen();
     if (e.pointerType === 'mouse' && (e.type === 'pointercancel' || e.button === MOUSE_LEFT)) mouse.held = false;
     if (e.pointerType === 'mouse' && e.type === 'pointercancel' && afterCancel === e.pointerId) breakReturn();

@@ -64,6 +64,9 @@ export function earnedSlide(core: Core, rest: Input['rest'], tap: Tap, page: Com
 // No contact or page is retained here, and this never owns an input.
 const quiet = new WeakMap<Core, (draw: Draw, input: Input) => boolean>();
 const secondFinger = new WeakMap<Core, (draw: Draw, input: Input) => boolean>();
+export function rerollFinger(draw: Draw, input: Input) {
+  return input.rest?.id === 'run.card.tool_reroll' && secondFinger.get(draw.core)?.(draw, input) === true;
+}
 export function idleFinger(draw: Draw, input: Input) {
   try { return quiet.get(draw.core)?.(draw, input) === true; } catch { return false; }
 }
@@ -495,7 +498,7 @@ export function marginalia(core: Core, read: () => Live) {
       return true;
     } };
   }
-  function up(e: Pointer, released: boolean) {
+  function up(e: Pointer, released: boolean, cancelReroll?: (pointer: number, quiet: () => boolean) => void) {
     earned.delete(core);
     cancelledMouse = null;
     if (e.pointerType === 'mouse') {
@@ -524,6 +527,9 @@ export function marginalia(core: Core, read: () => Live) {
     }
     const clean = released && accepted === e.pointerId && e.pointerType === 'touch' && e.isPrimary
       && pointers.size === 1 && pointers.has(e.pointerId);
+    const dropped = !released && e.type === 'pointercancel' && e.buttons === 0 && e.isPrimary
+      && e.pointerType === 'touch' && accepted === e.pointerId && noOtherPointer(e.pointerId)
+      && core.store.textSizePct() === 150 && core.layout().family === 'ipad';
     const overlay = core.state()?.run.overlay;
     // Observe the slip before releaseHand clears it. Carry only the
     // unchanged offer, never a release gate or authority to replace it.
@@ -578,6 +584,16 @@ export function marginalia(core: Core, read: () => Live) {
       interrupt();
       continuing = cancelled ?? ignored;
       departure = paidPick;
+      // A cancellation is not a clean lift. Only the same quiet interval
+      // after this interruption can carry the already displayed offer.
+      if (dropped && cancelReroll) {
+        const now = read(), turn = generation, owns = owner(now, true);
+        if (!now.blocked && !now.stale && !now.input.mixed && now.input.rest?.id === 'run.card.tool_reroll')
+          cancelReroll(e.pointerId, () => {
+            const live = idle();
+            return generation === turn && !!live && owns(live);
+          });
+      }
     } else touch = true;
     if (slipped) continuing = slipped;
     if (readBack) continuing = readBack;
@@ -1194,12 +1210,16 @@ export function marginalia(core: Core, read: () => Live) {
       && now.frame === draw.frame && now.page === draw.page && !now.input.mixed
       && now.input.rest === rest && now.input.taps === taps && now.input.touch === input.touch;
   });
-  quiet.set(core, (draw, input) => {
+  function idle() {
     const now = read(), c = now.input;
-    return touch && noOtherPointer() && !keys.size && !needsRelease && !beforeTouch && !heldPick && !contact
+    return noOtherPointer() && !keys.size && !needsRelease && !beforeTouch && !heldPick && !contact
       && !now.keysThere && !now.mouseAt && !now.pick && !now.stale && !now.blocked && !!now.surface
-      && now.frame === draw.frame && now.page === draw.page && !c.mixed && c.lastDevice === 'pointer'
-      && c.fingerLast && !c.rest && c.touch === input.touch && c.taps === input.taps && !c.taps.other(Number.NaN);
+      && !c.mixed && c.lastDevice === 'pointer' && c.fingerLast && !c.rest && !c.taps.other(Number.NaN) ? now : null;
+  }
+  quiet.set(core, (draw, input) => {
+    const now = idle();
+    return touch && !!now && now.frame === draw.frame && now.page === draw.page
+      && now.input.touch === input.touch && now.input.taps === input.taps;
   });
   return { keyDown, keyUp, down, up, move, interrupt, reset, letGo, plan, livePlan, liveChoice, bayChoice, noOtherPointer };
 }

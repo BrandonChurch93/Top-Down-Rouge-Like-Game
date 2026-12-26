@@ -10,7 +10,7 @@ import { COMMITTED, wellOf } from '../ui/kit-register';
 import { loadedLayout, type LayoutFile } from '../ui/layouts';
 import { words, nameOf } from '../ui/words';
 import { tookToolRead, type Core } from './core';
-import { idleFinger } from './hand-marginalia';
+import { idleFinger, rerollFinger } from './hand-marginalia';
 import type { Tap } from './inputs/tap';
 import { bayOwner, installBay } from './hand-bay-owner';
 import { bayWitness } from './hand-bay-cue';
@@ -73,9 +73,17 @@ export function bayRoute(core: Core, read: () => Live) {
   type Tool = { source: LayoutFile; targets: string; seats: string; held(): boolean; same(): boolean;
     lifted(): boolean; sheet?: () => boolean };
   let tool: Tool | null = null;
+  // A hit refresh may replace the installed frame without painting it.
+  // Only a visible submission of this same waiting press can renew it.
+  type Press = { pointer: number; note: Tool; current(): boolean };
+  let pendingCancel: Press | null = null;
+  let waiting: { frame: HandFrame; press: Press } | null = null;
+  let cancelled: { source: LayoutFile; targets: string; current(): boolean; quiet(): boolean } | null = null;
+  let restored: { frame: HandFrame; quiet(): boolean } | null = null;
   const returned = new WeakSet<HandFrame>();
   let checking: object | null = null;
   function leave() {
+    waiting = pendingCancel = cancelled = restored = null;
     tool = null;
     checking = null;
     display = null;
@@ -84,6 +92,9 @@ export function bayRoute(core: Core, read: () => Live) {
     visit = {};
   }
   function present(frame: HandFrame, page: Composed, surface: HandSurface) {
+    cancelled = null;
+    if (waiting?.frame !== frame || waiting.press !== pendingCancel) waiting = pendingCancel = null;
+    if (restored?.frame !== frame) restored = null;
     const proof = proofs.get(frame);
     if (!proof || proof.page !== page) {
       const note = !proof && tool;
@@ -137,6 +148,23 @@ export function bayRoute(core: Core, read: () => Live) {
       if (turn === visit) {
         if (accepted) {
           display = { frame, proof, visible: surface.visible };
+          if (waiting?.frame === frame && waiting.press === pendingCancel) {
+            const shown = display;
+            tool = waiting.press.note;
+            waiting.press.current = () => visit === turn && display === shown && shown.visible()
+              && frame.pointer?.(proof.source, page) === true;
+          }
+          // The next breath of the pips invalidates raw.current. Only a
+          // presented, still quiet return can prove another fresh binding;
+          // pointer admits the rest animation, never a reused credit seal.
+          if (restored?.frame === frame && restored.quiet()) {
+            const shown = display, { source, targets } = proof;
+            cancelled = { source, targets, quiet: restored.quiet, current() {
+              const live = read();
+              return display === shown && visit === turn && live.frame === frame && live.page === page
+                && shown.visible() && frame.pointer?.(source, page) === true;
+            } };
+          }
           cue.accepted(frame, page, surface);
         } else leave();
       }
@@ -145,6 +173,7 @@ export function bayRoute(core: Core, read: () => Live) {
   }
 
   function down(event: Pointer, point: Point) {
+    waiting = pendingCancel = cancelled = restored = null;
     tool = null;
     checking = null;
     const attempt = visit = {};
@@ -185,6 +214,10 @@ export function bayRoute(core: Core, read: () => Live) {
           if (!held) { held = r; tap = t; mark = snapshot([r, t]); }
           return held === r && tap === t;
         }, lifted: () => !!held && !!tap && tookToolRead(core, held, tap) };
+        if (id === 'run.card.tool_reroll' && name === 'tool reroll' && !proof.rest) {
+          pendingCancel = { pointer, note: tool, current: () =>
+            visit === attempt && display === landing && landing.visible() && proof.intact() };
+        }
       }
       return undefined;
     }
@@ -224,16 +257,31 @@ export function bayRoute(core: Core, read: () => Live) {
     let prior = rest ? display : null;
     const owner = rest ? grip : null, installed = read();
     const decline = () => { if (rest || facts.handDetail) grip = null; return null; };
+    const back = cancelled;
+    cancelled = null;
     if (!state || h?.kind !== 'hand' || h.handNo !== FIRST || h.op !== FIRST || facts.handOpen == null
         || facts.lesson?.device !== 'touch' || !core.window().touch || !byFinger(input) || draw.caption || draw.field
         || draw.core !== core || installed.stale || installed.frame !== draw.frame || installed.page !== draw.page
         || (rest ? taps.other(rest.pointer) : taps.other(Number.NaN))) {
+      pendingCancel = restored = null;
       tool = null;
       return decline();
     }
     const note = tool;
+    const press = !touch && rest && !facts.handDetail ? pendingCancel : null;
+    const pressing = () => {
+      const now = read();
+      return !!press && pendingCancel === press && !press.note.sheet && press.note.source === source
+        && !facts.handDetail && press.note.held()
+        && rerollFinger({ ...draw, frame: now.frame, page: now.page }, now.input);
+    };
+    if (back && (touch || rest || facts.handDetail || back.source !== source || !back.current() || !back.quiet()))
+      return decline();
     const cached = !touch && draw.frame && returned.has(draw.frame) && display?.frame === draw.frame;
-    if (!touch) {
+    if (press) {
+      // Keep the entire submitted layout, never lend a tool a card grip.
+      if (!pressing() || !press.current()) { pendingCancel = null; return decline(); }
+    } else if (!touch) {
       if (rest) {
         if (!note?.held()) tool = null;
         return decline();
@@ -241,13 +289,13 @@ export function bayRoute(core: Core, read: () => Live) {
       // Before handRest even a real tool down has no Tap. Never fit there.
       if (note && !note.sheet && display?.frame === draw.frame) return decline();
       tool = null;
-      if (cached) {
+      if (!back && cached) {
         if (!draw.frame?.current(source, draw.page) || !display?.visible()
             || (checking !== visit && !idleFinger(draw, input))) return decline();
-      } else if (!note || note.source !== source || !note.same() || !note.sheet?.()
-          || !idleFinger(draw, input) || !note.lifted()) return decline();
+      } else if (!back && (!note || note.source !== source || !note.same() || !note.sheet?.()
+          || !idleFinger(draw, input) || !note.lifted())) return decline();
     } else tool = null;
-    if (rest) {
+    if (rest && !press) {
       const tap = taps.waiting(rest.pointer);
       const active = draw.frame && proofs.get(draw.frame);
       if (!touch || !owner || !owner.same() || touch !== owner.touch || taps !== owner.taps || touch.pointer !== rest.pointer
@@ -260,7 +308,7 @@ export function bayRoute(core: Core, read: () => Live) {
       owner.rest = rest;
     } else if (facts.handDetail) return decline();
 
-    const contact = rest && prior ? { rest, taps, page: prior.proof.page, frame: prior.frame } : null;
+    const contact = !press && rest && prior ? { rest, taps, page: prior.proof.page, frame: prior.frame } : null;
     const held = () => !!owner && owner.same() && owner.rest === rest && prior === display && !!prior?.visible()
       && prior.proof.intact() && command().touch === owner.touch && command().rest === rest;
     const laid = drawCistern(ordinary, { core, room, state, facts, view, flashing, contact }, held);
@@ -269,8 +317,8 @@ export function bayRoute(core: Core, read: () => Live) {
     if (!prepare) return decline();
     const expected = picture(core, laid);
     if (bindings(expected) !== bindings(picture(core, ordinary)) || !shownWord(core, laid, expected)
-        || (rest && geometry(expected) !== touch?.targets)
-        || (!touch && geometry(expected) !== (cached ? display?.proof.targets : note?.targets))) return decline();
+        || (rest && !press && geometry(expected) !== touch?.targets)
+        || (!touch && geometry(expected) !== (press ? press.note.targets : back ? back.targets : cached ? display?.proof.targets : note?.targets))) return decline();
     const turn = epoch, layout = core.layout(), opened = facts.handOpen;
     const details = snapshot(facts.handDetail), host = snapshot(laid), wanted = snapshot(expected);
     const body = () => snapshot([source, layout, h, state.meta.level.land, state.meta.start.loan,
@@ -290,14 +338,18 @@ export function bayRoute(core: Core, read: () => Live) {
     const fresh = () => {
       const c = command();
       return live() && byFinger(c) && c.touch === touch && c.rest === rest && c.taps === taps
-        && (rest ? !!owner && owner.same() && owner.rest === rest && !taps.other(rest.pointer) : !taps.other(Number.NaN))
+        && (press ? pressing() : rest ? !!owner && owner.same() && owner.rest === rest && !taps.other(rest.pointer) : !taps.other(Number.NaN))
         && details === snapshot(facts.handDetail);
     };
     let sealed = false;
     return { laid, key, seal(page) {
       // A card's hit refresh may reuse its displayed frame, never seal another.
-      if (!touch && (cached || !note?.same() || !note.sheet?.() || !idleFinger(draw, command()))) return decline();
-      if (sealed || !fresh() || wanted !== snapshot(page) || (rest && !held())) return decline();
+      if (press) {
+        if (!press.current()) return decline();
+      } else if (back) {
+        if (!back.current() || !back.quiet()) return decline();
+      } else if (!touch && (cached || !note?.same() || !note.sheet?.() || !idleFinger(draw, command()))) return decline();
+      if (sealed || !fresh() || wanted !== snapshot(page) || (rest && !press && !held())) return decline();
       sealed = true;
       prior = null;
       const raw = prepare(page), items = page.items.slice(), controls = page.controls.slice();
@@ -313,10 +365,12 @@ export function bayRoute(core: Core, read: () => Live) {
         // Outside the owning route a render cannot become a presentation.
         submit(p, surface) { surface.render(p); },
       };
-      if (!touch) returned.add(frame);
+      if (press) waiting = { frame, press };
+      else if (!touch) returned.add(frame);
+      if (back) restored = { frame, quiet: back.quiet };
       proofs.set(frame, { source, page, rest, targets: geometry(page), intact, deal, present(surface) {
         const first = !spent, eligible = frame.current(source, page)
-          && (!!touch || idleFinger({ ...draw, frame, page }, command()));
+          && (!!touch || !!press || (restored?.frame === frame ? restored.quiet() : idleFinger({ ...draw, frame, page }, command())));
         spent = true;
         shown = false;
         let before = false, drawn = false, after = false;
@@ -341,6 +395,15 @@ export function bayRoute(core: Core, read: () => Live) {
   installBay(core, plan);
   return {
     present,
+    cancelReroll(pointer: number, quiet: () => boolean) {
+      const press = pendingCancel;
+      waiting = pendingCancel = null;
+      if (!press || press.pointer !== pointer || press.note.sheet || core.ui().handDetail
+          || !press.current() || !press.note.held()) return;
+      const { source, targets } = press.note;
+      cancelled = { source, targets, current: press.current, quiet };
+      tool = null;
+    },
     down(event: Pointer, point: Point) { cue.down(event, point); return down(event, point); },
     leave() { cue.clear(); leave(); },
   };

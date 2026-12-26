@@ -728,5 +728,5 @@ export function tabletRoute(core: Core, read: () => LivePage) {
       return { touch, allow };
     };
   }
-  return { submit, leave, down };
+  return { submit, leave, down, cancelReroll: bay.cancelReroll };
 }
