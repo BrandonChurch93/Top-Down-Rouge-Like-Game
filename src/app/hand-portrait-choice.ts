@@ -39,7 +39,7 @@ function returnRack(elements: LayoutElement[]) {
 // On the native sideways hand the kind is either over the picture or
 // alongside it. Leave between the kind and name, then turn up outside
 // the type. The pulsing frame leaves these child boxes stationary.
-function aroundType(row: LayoutElement, art: LayoutElement, cue: LayoutElement, t: number) {
+function aroundType(row: LayoutElement, art: LayoutElement, cue: LayoutElement, t: number, middle: boolean) {
   const kind = row.children?.find(e => e.style === 'ink_tag')?.box;
   const name = row.children?.find(e => e.style === 'ink_name')?.box;
   if (!kind || !name || !row.box || !art.box || !cue.box || cue.pin || !(t > 0 && t < 1)) return cue;
@@ -59,6 +59,35 @@ function aroundType(row: LayoutElement, art: LayoutElement, cue: LayoutElement, 
   const dip = (lane - y) / size;
   if (height !== size || bw !== bh || end <= 0 || room < end || radius <= 0 || dip >= 1
       || (dip > 0 && ax < kind[0] + kind[2] + gap)) return cue;
+
+  // The middle column has farther to go. Enter the passage in half
+  // the dip time, accelerating left while still to the right of the tag.
+  // Work in centres: the square fits anywhere along the horizontal leg.
+  if (middle && dip > 0) {
+    const startX = x + size / 2, startY = y + size / 2;
+    const entryX = left + kind[0] + kind[2] + gap + room / 2, entryY = lane + room / 2;
+    const targetX = x + room - across - end / 2, targetY = lane - up + end / 2;
+    const corner = wall - room, run = entryX - corner;
+    const dx = corner - targetX, dy = entryY - targetY, diagonal = Math.hypot(dx, dy);
+    if (dx > 0 && dy > 0 && startX > entryX) {
+      const lead = dip / 2, drop = Math.min(1, t / lead), glide = Math.max(0, (t - lead) / (1 - lead));
+      const width = Math.min(bw, size + (room - size) * smooth(drop) + (end - room) * smooth(glide));
+      // Integrate a linear ramp at each end of the glide. Match the
+      // incoming velocity and brake to rest, spending the middle at pace.
+      const ramp = 1 / 8, incoming = 2 * (startX - entryX) * (1 - lead) / lead;
+      const pace = (run + diagonal - incoming * ramp / 2) / (1 - ramp);
+      const distance = pace * glide
+        + (pace - incoming) * (Math.max(0, ramp - glide) ** 2 - ramp ** 2) / (2 * ramp)
+        - pace * Math.max(0, glide + ramp - 1) ** 2 / (2 * ramp);
+      // Blend the two unit directions only once even the widest square
+      // is clear. The tangent join can slow the centre but never speed it up.
+      const bend = distance - run, r = Math.min(room / 2, diagonal);
+      const turn = bend <= -r ? 0 : bend >= r ? bend : (bend + r) ** 2 / (4 * r);
+      const cx = startX + (entryX - startX) * drop ** 2 - distance + turn * (1 - dx / diagonal);
+      const cy = startY + (entryY - startY) * smooth(drop) - turn * dy / diagonal;
+      return { ...cue, box: [cx - width / 2, cy - width / 2, width, width] };
+    }
+  }
 
   // With a side label, ease down inside the well until the square
   // fits through the gap. The same flight share drives both portions.
@@ -174,7 +203,7 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
     const cue = arcadePickCue(f, state, layout, gear, { ...chosen, children: art }, hud);
     if (!cue) return ordinary;
     if (sideways && f.parts.flight !== null && cue.length === 1)
-      cue[0] = aroundType(chosen, art[0], cue[0], f.parts.flight);
+      cue[0] = aroundType(chosen, art[0], cue[0], f.parts.flight, rows.length === 3 && index === 1);
     launched = true;
     const elements = boundHandFrame(roots, f, {
       steady: core.flashing() !== views.hitFlashMostPerS.order[0], separateFlight: true,
