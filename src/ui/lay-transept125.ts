@@ -136,7 +136,7 @@ function inspection(file: LayoutFile, fields: E[], x: number, y: number, w: numb
 }
 
 function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: number, open: boolean, k: number,
-    cw: number): E {
+    cw: number, showFacts: boolean): E {
   const id = o.card.item, pad = p.card_pad_pt, inner = cw - 2 * pad;
   need(id && o.card.isNew && !o.card.held && o.card.rank === 1 && !o.told.ready && o.partner
     && o.partners.length && same(o.badges, ['run.card.badge_new', ...(o.mount ? [MUTATION_TAG] : [])]),
@@ -213,8 +213,9 @@ function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: numbe
       state: i === 0 ? 'star filled' : 'diamond empty',
       box: [px + i * stride, py, p.pip_pt, p.pip_pt] })),
   ];
-  if (grade) children.push(text(grade, 'ink_text', size, under
-    ? [pad, top + well + step, well, size] : [px + track + p.partner_gap_pt, py, gw, size]));
+  const element = grade && text(grade, 'ink_text', size, under
+    ? [pad, top + well + step, well, size] : [px + track + p.partner_gap_pt, py, gw, size]);
+  if (element) children.push(element);
   // The measured effect may wrap to three lines, never be abbreviated.
   // The gain follows as its own fact, not a substitute for the benefit.
   let pen = Math.max(...children.map(foot)) + step, low = 0;
@@ -228,9 +229,10 @@ function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: numbe
     const reach = extent(word, styles.styles.ink_text.weight);
     pen = reach.next;
     low = reach.low;
+    return word;
   }
   paragraph(o.effect, f.line_pt * scale, f.line_lines + 1);
-  if (o.mount) paragraph(o.mount.gains, size, f.line_lines);
+  const gain = o.mount && paragraph(o.mount.gains, size, f.line_lines);
   need(low + band + plan.foot.clear_pt <= h, 'card foot ' + id + ': ' + low + '/' + h);
   children.push(...tags);
   for (const e of children) if (e.style) rows(e, file);
@@ -238,7 +240,9 @@ function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: numbe
   const floor = COMMITTED.parts[host.part]?.floor;
   need(floor === 'floor.parchment' && COMMITTED.parts[floor], 'card ground');
   return { name: 'card ' + id, role: 'row', part: open ? 'card.frame.gold' : host.part,
-    floor, slice_pt: host.slice_pt, box: [x, y, cw, h], children };
+    floor, slice_pt: host.slice_pt, box: [x, y, cw, h],
+    // Reserve and check both rows even at rest so a read cannot move the effect or pips.
+    children: showFacts ? children : children.filter(e => e !== element && e !== gain) };
 }
 
 // Real and explicitly sized windows have no name. The showcase reference
@@ -502,7 +506,10 @@ function table125(file: LayoutFile, state: State, ui: RunUiFacts, lay: WindowLay
   // card. Spend the otherwise empty wings, preserving all focus gutters.
   const width = inset ? Math.floor((far - edge - guard * (faces.length + 1)) / faces.length) : cw;
   const dx = width + (inset ? guard : f.card_gap_pt), x = (W - (faces.length - 1) * dx - width) / 2;
-  const cards = faces.map((o, i) => card(file, o, hosts[i], x + dx * i, top, height, i === ui.handOpen, k, width));
+  // On the spent deal (037:4), only the inspected card owns the extra facts, not the open rim.
+  const detail = ui.handDetail;
+  const cards = faces.map((o, i) => card(file, o, hosts[i], x + dx * i, top, height, i === ui.handOpen, k, width,
+    hand.handNo === 1 || (!!detail && 'card' in detail && detail.card === i)));
 
   // Preserve the circular count anchor. The XP plate extends past its
   // owner's hit; space the last pair for that paint plus a full focus ring.
