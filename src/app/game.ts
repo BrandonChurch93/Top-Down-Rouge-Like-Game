@@ -3674,7 +3674,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
 
   const ready = (async (): Promise<void> => {
     const win = core.window();
-    stage = await createStage(canvas, win.width, win.height);
+    const loaded = await createStage(canvas, win.width, win.height);
+    if (dead) { loaded.context.stop(); loaded.renderer.destroy(); return; }
+    stage = loaded;
     // Each sheet of a land on the card before its first step (src/app/world.ts `card`); the played game tells the
     // door of each sheet sent, the driven drive never (the lead's ruling of Dec 6, 2026, 9:51 PM MT: its bitmaps
     // stay, and a recording is the same whether or not its card was lost). `dev.cardTold`: a driven page that
@@ -3705,11 +3707,21 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         if (paused !== null) void keep(paused.state, paused.why);
       });
     }
+    // A resize during stage creation has already gone by. Fit once to the current page,
+    // including inset-only changes, and listen before the driven page's next wait.
+    if (followsPage) {
+      const now = realWindow();
+      if (now.width !== win.width || now.height !== win.height || now.deviceScale !== win.deviceScale
+        || now.touch !== win.touch || now.insets.left !== win.insets.left || now.insets.right !== win.insets.right
+        || now.insets.top !== win.insets.top || now.insets.bottom !== win.insets.bottom) core.setWindow(now);
+    }
     fit();
     refresh();
+    window.addEventListener('resize', onResize);
     // THE KIT IN TWO PARTS: a page by the clock does not wait for the kit here; its loop lays the first screen
     // when its own pictures have come, and `ready` waits for that below.
     if (!twoParts) await Promise.all([...pending, kit.ready]);
+    if (dead) return;
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
     window.addEventListener('blur', onBlur);
@@ -3729,7 +3741,6 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     stopWatch = watchPageHidden({ hidden: () => document.hidden, document, window, pause: () => { let paused: ReturnType<typeof core.away> = null; guarded(() => { paused = core.away(); }); return paused; }, save: keep });
     // The phone's Back takes Escape's route (exact-rules l.147, I4); its pause is the hidden page's.
     stopDoors = wireDoorways({ onTitle: () => core.screen().id === 'title', back: () => { guarded(() => { intent({ kind: 'back', pauses: true }); }); }, background: () => { guarded(toBackground); } }, doors);
-    window.addEventListener('resize', onResize);
     window.addEventListener('gamepaddisconnected', onPadGone);
     stopPlinth = listenPlinth(plinth, { window, canvas, under: caught, at: toCanvas, wayOf: (code, shift, held) => { const i = keyIntent(code, ground(), shift, core.bindings(), held); return i !== null && i.kind === 'turn' ? i.step : 0; } });
     paint(0);
