@@ -130,7 +130,12 @@ export interface CardNamed { kind: string; item: string | null }
  * given as it is): the `stage`, the visible position of the card `chosen` (null for a Skip) and the cards
  * `before` the choice. Each may be absent: what it would draw then stands as laid, or is found by the shares.
  */
-export interface HandFrame { stage?: StageShares | null; chosen?: number | null; before?: readonly CardNamed[] | null }
+export interface HandFrame {
+  name?: string;
+  stage?: StageShares | null;
+  chosen?: number | null;
+  before?: readonly CardNamed[] | null;
+}
 
 /** Shares: none, the whole and the half. Units, not numbers of the game. */
 const NONE = 0;
@@ -571,8 +576,20 @@ export function handParts(elements: LayoutElement[], shares: HandShares | null |
     }
     held('centre', stage.centre, 'number');
     // PICK W3: the words alone drop. No words: they are not there.
-    for (const word of handHeading(elements)) made.set(word, words === null ? lit(word, NONE)
-      : dropped(word, words, travel?.drop ?? roomOver(elements, word, measureCaps), travel?.offset));
+    for (const word of handHeading(elements)) {
+      made.set(word, words === null ? lit(word, NONE)
+        : dropped(word, words, travel?.drop ?? roomOver(elements, word, measureCaps), travel?.offset));
+      // P9: the final choice retires the decorated banner with its words.
+      // Keep the roots for layout. The crest passes its light to both sprigs
+      // and the seal; generated headings already supply their own fade.
+      if (frame?.name !== 'choice' || word.name !== 'title banner word') continue;
+      const light = words?.light ?? NONE;
+      if (light === WHOLE) continue;
+      for (const part of headingRow(elements, word) ?? []) {
+        if (part.name === 'title banner plate' || part.name === 'title banner crest')
+          made.set(part, { ...part, opacity: (part.opacity ?? WHOLE) * light });
+      }
+    }
     // PICK W4: the strip's centre, by its light.
     for (const el of elements) if (el.pin === CENTRE_PIN && shown(el)) made.set(el, lit(el, stage.centre));
   }
