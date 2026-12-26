@@ -115,7 +115,7 @@ export interface WorldDoor {
    * numbers, come never above asked"). Absent on a door that counts none: `WorldBoot.landParts` then counts the
    * land as one part.
    */
-  coming?(level: string): { asked: number; come: number };
+  coming?(level: string): { asked: number; come: number; askedBytes?: number | null; comeBytes?: number | null };
   /**
    * THE WARMING (src/world/index.ts, the lead's YES of Dec 5, 2026, 9:10 PM MT: "for the one who knows a level
    * before it is entered (the Title, before RIDE is pressed)"): the land's list and the sheets
@@ -694,8 +694,15 @@ export class WorldBoot {
    */
   landParts(level: string): { asked: number; come: number } {
     const told = this.door.coming?.(level);
-    if (told !== undefined) return { asked: Math.max(0, told.asked), come: Math.max(0, Math.min(told.asked, told.come)) };
-    return { asked: 1, come: this.level === level && this.entered ? 1 : 0 };
+    if (told === undefined) return { asked: 1, come: this.level === level && this.entered ? 1 : 0 };
+    const asked = Math.max(0, told.asked), come = Math.max(0, Math.min(asked, told.come));
+    const { askedBytes, comeBytes } = told;
+    if (come === asked || askedBytes == null || comeBytes == null
+        || !Number.isSafeInteger(askedBytes) || !Number.isSafeInteger(comeBytes)
+        || askedBytes <= 0 || comeBytes < 0 || comeBytes > askedBytes) return { asked, come };
+    // Lists and answered sheets already count once. Use the aggregate byte share only
+    // within the outstanding weight, reserving half for answers after the last byte.
+    return { asked, come: come + (asked - come) * (comeBytes / askedBytes) / 2 };
   }
   /**
    * True from a level's begin until its land has answered, and until the ride's list of single pictures has
