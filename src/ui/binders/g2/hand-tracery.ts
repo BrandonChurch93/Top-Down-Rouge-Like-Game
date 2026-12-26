@@ -894,13 +894,20 @@ function nativeFlight(file: File, d: Draw, start: WeaponRest,
 // its shrinking right edge clears the plate. Keep the straight flight if
 // it already does. Otherwise bend the rise through that padded corner:
 // leave ** power = rise. Both axes still ease to rest at the same time.
-function pastLesson(from: number[], to: number[], plate: E, s: number) {
+function pastLesson(from: number[], to: number[], plate: E, s: number, rejoin: boolean) {
   const edge = from[0] + from[2], endEdge = to[0] + to[2];
   const left = x(plate) - clear, bottom = foot(plate) + clear;
   if (edge <= left || endEdge >= left || from[1] <= bottom || to[1] >= bottom) return s;
   const leave = (edge - left) / (edge - endEdge);
   const rise = (from[1] - bottom) / (from[1] - to[1]);
-  return leave <= rise ? s : s ** (Math.log(rise) / Math.log(leave));
+  if (leave <= rise) return s;
+  const bent = s ** (Math.log(rise) / Math.log(leave));
+  if (!rejoin || s <= leave) return bent;
+  // Once the right edge clears the plate, spend half the remaining
+  // horizontal distance easing back to the ordinary approach. Both
+  // rises increase and the straight one leads, so the blend never dips.
+  const u = (s - leave) / ((1 - leave) / 2);
+  return u >= 1 ? s : bent + (s - bent) * u * u * (3 - 2 * u);
 }
 
 // Unlike a vacant slot, an upgrade must already show exactly the owned
@@ -1007,7 +1014,7 @@ function departure(file: File, d: Draw, paid?: Redraw): File {
     if (!to) return file;
     const s = t * t * (3 - 2 * t);
     const upper = (paid || paired || single) && start.body ? platesOf(start.body)[0]?.plate : null;
-    const rise = upper ? pastLesson(art.from, to, upper, s) : s;
+    const rise = upper ? pastLesson(art.from, to, upper, s, !!single) : s;
     cue.box = art.from.map((a, i) => a + (to[i] - a) * (i === 1 ? rise : s));
   }
   const posed = slotLit && !paid?.calm && !paired ? file : choiceBody(file, d, start, target.to);
