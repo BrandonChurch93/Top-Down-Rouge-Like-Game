@@ -243,7 +243,9 @@ export function handPortico(input: Portico,
     const live = LiveLesson.geometry(ui.lesson, state, ui);
     if (live?.layout !== layout || live.window !== core.window() || live.textPct !== pct) return ordinary;
     if (picking || opening || returning) {
-      if (!live.window.touch && live.window.deviceScale === 1 && !(returning && core.options().reduceMotion)) {
+      // 037:14. The calm stroke needs the same verified slot as a flight,
+      // even after all three faces have faded away.
+      if (!live.window.touch && live.window.deviceScale === 1) {
         const largeMotion = pct === 150 && !input.mouse && !core.options().reduceMotion
           && input.flashing === views.hitFlashMostPerS.order[0] && layout.scale === 0.5 && fullComputerBlock(layout);
         if (moving && !largeMotion) return ordinary;
