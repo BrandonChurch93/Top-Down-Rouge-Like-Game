@@ -168,8 +168,11 @@ export interface Highlit { words: readonly string[]; color: Paint }
  */
 export interface Line { from: { x: number; y: number }; to: { x: number; y: number }; cap: 'butt' | 'round'; dash?: readonly number[] }
 
+// Preserve the role through item spreads (including cross-fades) without changing serialized paint keys.
+export const DIM_LAYER = Symbol('dim layer');
+
 export type Item =
-  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; ends?: SoftEnds; line?: Line; hid?: Item[] }
+  | { kind: 'rect' | 'ellipse' | 'ring'; [DIM_LAYER]?: true; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; wash?: Wash; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; turn?: number; about?: { x: number; y: number }; well?: { piece: Piece; rect: Rect }; fade?: Fade; ends?: SoftEnds; line?: Line; hid?: Item[] }
   | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; /** Set by its INK: the middle of the word's drawn ink stands at the middle of `rect`, both ways (src/ui/strip-words.ts; the painter's `inkPlace`). */ ink?: true; /** Set by its CAPITALS up and down: a word in the middle of its box, where it is drawn on one line; the middle of its capitals' height stands at the middle of `rect` (src/ui/strip-words.ts; the painter's `inkRow`). */ caps?: true; /** How many pixels higher than that a word with a tail is set, so the tail clears the foot of its plate's face (src/ui/strip-words.ts `capsOnPlates`, the tail rule). */ lift?: number; /** How many pixels to the right the painter moves a word and the icon beside it, as one group, so that their ink has its middle at the middle of `rect` (src/ui/strip-words.ts `besideInk`). */ across?: number; /** The share of its size a marked word wider than its room is drawn at, as the widths' table gives it (under 1; none where it has room): for the tail rule alone, the painter fits the word itself. */ fit?: number; /** How many pixels higher than the middle of `rect` the painter stands the picture beside a one-line word that is not set by its capitals, so that the picture's middle is on the middle of the word's capitals (src/ui/strip-words.ts `besideRows`). */ iconRise?: number; fade?: Fade; ends?: SoftEnds; hl?: Highlit; turn?: number; about?: { x: number; y: number } };
 
 /**
@@ -1709,7 +1712,7 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
       // A layer told the light its ground keeps (`light`, a binder's word on a frame of a moment) is its style's
       // colour as strong as the light that is gone; told none, it is the style's own.
       const paint = must(row.color);
-      items.push({ kind: 'rect', rect: whole, fill: el.light === undefined ? paint : { color: paint.color, alpha: 1 - el.light }, stroke: null, strokeW: 0, radius: 0, alpha: a });
+      items.push({ [DIM_LAYER]: true, kind: 'rect', rect: whole, fill: el.light === undefined ? paint : { color: paint.color, alpha: 1 - el.light }, stroke: null, strokeW: 0, radius: 0, alpha: a });
       for (const f of found) f.covered = true;
     } else {
       const shape = el.shape === 'ellipse' ? 'ellipse' : el.shape === 'ring' ? 'ring' : 'rect';

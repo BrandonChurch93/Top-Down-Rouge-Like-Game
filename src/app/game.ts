@@ -1239,7 +1239,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let fittedFor: ReturnType<Core['layout']> | null = null;
   // A different writer can close Resume and Restart without changing the
   // Pause screen's name. Likewise a Retry can change a banner's offers.
-  let submitted: { screen: string; losses: number; status: string | null;
+  let submitted: { items: Composed['items']; screen: string; losses: number; status: string | null;
     banner: ReturnType<Core['banner']>; changed: boolean; shut: boolean } | null = null;
   function retireTurn() {
     submitted = null;
@@ -2221,7 +2221,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (watch && rendered && picture && picture === composed && visible()) rememberMouseGlass(picture);
     submitted = !physical && followsPage && rendered && state && !stale && picture && painter.root.visible
       && scene.root.visible && !target.context.lost() && !target.gl.isContextLost()
-      ? { screen: screenKey(), losses, status: core.saveStands(), banner: core.banner(),
+      ? { items: picture.items, screen: screenKey(), losses, status: core.saveStands(), banner: core.banner(),
         changed: core.saveChanged(), shut: core.shut('run.pause.resume') } : null;
     // The screen beneath Controller lost is drawn again: this root render is of the screen that stands, laid under its
     // whole name, not fading, with no prompt and no plate. The bar ends here. No claim that the picture was seen.
@@ -3564,7 +3564,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!stage || !samePicture()) { fit(); return; }
     retireMouseFit();
     handInput.interrupt();
-    turning ??= turnPicture(stage, scene, root, core.window());
+    turning ??= turnPicture(stage, scene, root, core.window(), submitted!.items);
     if (!samePicture()) { fit(); return; }
     turning.place(destination);
     sizeCanvas(destination);
