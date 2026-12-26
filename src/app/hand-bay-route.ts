@@ -13,6 +13,7 @@ import { tookToolRead, type Core } from './core';
 import { idleFinger } from './hand-marginalia';
 import type { Tap } from './inputs/tap';
 import { bayOwner, installBay } from './hand-bay-owner';
+import { bayWitness } from './hand-bay-cue';
 import { drawCistern } from './hand-cistern';
 import type { HandFrame, HandSurface } from './hand-submit';
 import type { terrace, terraceTouch, TabletLift } from './hand-terrace';
@@ -61,6 +62,7 @@ export const tabletBay: typeof terrace = (ordinary, draw, keyOf) =>
   bayOwner(draw.core)?.(ordinary, draw, keyOf) ?? null;
 
 export function bayRoute(core: Core, read: () => Live) {
+  const cue = bayWitness(core, read);
   const proofs = new WeakMap<HandFrame, Proof>();
   let display: { frame: HandFrame; proof: Proof; visible(): boolean } | null = null;
   let grip: Grip | null = null;
@@ -118,7 +120,7 @@ export function bayRoute(core: Core, read: () => Live) {
         }
         return true;
       }
-      return false;
+      return !proof && cue.ordinary(frame, page, surface);
     }
     tool = null;
     const turn = visit = {};
@@ -133,8 +135,10 @@ export function bayRoute(core: Core, read: () => Live) {
       });
     } finally {
       if (turn === visit) {
-        if (accepted) display = { frame, proof, visible: surface.visible };
-        else leave();
+        if (accepted) {
+          display = { frame, proof, visible: surface.visible };
+          cue.accepted(frame, page, surface);
+        } else leave();
       }
     }
     return true;
@@ -335,5 +339,9 @@ export function bayRoute(core: Core, read: () => Live) {
     } };
   };
   installBay(core, plan);
-  return { present, down, leave };
+  return {
+    present,
+    down(event: Pointer, point: Point) { cue.down(event, point); return down(event, point); },
+    leave() { cue.clear(); leave(); },
+  };
 }

@@ -1,5 +1,6 @@
 import { settingNumber } from '../data/index';
 import { bindHandCaption } from '../ui/binders/g2/hand-caption';
+import { bayCue } from './hand-bay-cue';
 import { cloisterField } from '../ui/binders/g2/hand-cloister';
 import { xpNeed } from '../sim/cards/xp';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../ui/binders/teach_captions';
@@ -31,6 +32,9 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
         && h.handNo === 1 && h.op === 2 && facts.handMoment?.name === 'choice'
         && options.overScene && options.deviceScale === core.window().deviceScale)
       return { fitted, ordinary: paidChoice(ordinary, draw) };
+    if (!fitted && pct === 150 && core.layout().family === 'ipad' && facts.handMoment?.name === 'choice'
+        && options.overScene && options.deviceScale === core.window().deviceScale)
+      return { fitted, ordinary: bayCue(ordinary, draw) };
     // Mixed input has another selector. Its decline owns its ordinary copy.
     if (fitted || h?.kind !== 'hand' || h.handNo !== 2 || h.op !== 1) return { fitted, ordinary };
     const input = draw.command();
