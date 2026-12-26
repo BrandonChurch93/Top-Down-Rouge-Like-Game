@@ -1542,7 +1542,41 @@ function fitWideLarge(due: LessonNow, hand: LayoutFile, lesson: LayoutFile, base
   return plates.length === 1 ? { by: 0, rows, plates } : null;
 }
 
-/** PICK H14: only after the shift fails, try the native second hand at rest without a moment.
+// Live upright H2: the native plate below the cards would sit in the steering
+// zone. Use the first hand's upper gutter and tag clearance instead. Keep
+// the same homes throughout the rise; uprightGear centres the whole group.
+function returnGutter(hand: LayoutFile, state: State, ui: RunUiFacts, rows: LayoutElement[], copy: LessonPlate): boolean {
+  const deal = state.run.overlay, m = ui.handMoment, family = 'upright_phone';
+  if (!m || !ui.handChain || ui.handDetail || ui.handFocus || ui.lesson?.device !== 'touch'
+      || deal?.kind !== 'hand' || deal.level !== deal.handNo + 1 || state.xp.level !== deal.level
+      || state.xp.handsShown !== deal.handNo || bossStands(state)
+      || m.before || m.chosen !== null || m.by !== null || m.parts.swap !== null || m.parts.flight || m.parts.slotLit
+      || m.parts.cards.length !== rows.length || m.parts.cards.some(c => c.fall || c.pulse !== null)
+      || (m.name !== 'entrance' && (m.name !== 'rest' || state.run.gateTick < deal.inputFrom
+        || m.stage.centre !== 0 || m.parts.tools !== 1 || m.parts.cards.some(c => c.light !== 1 || c.rise !== 1)))) return false;
+  const live = LiveLesson.geometry(ui.lesson, state, ui), ref = referenceSize(family);
+  if (!live || live.textPct !== firstPct()) return false;
+  const { window, layout } = live, rule = layoutWindow(window);
+  if (!window.touch || window.name !== null || window.deviceScale !== 1 || window.width !== ref.width || window.height !== ref.height
+      || layout.family !== family || layout.scale !== 1 || layout.pxPerUnit !== 1 || rule.family !== family
+      || layout.widthPx !== window.width || layout.heightPx !== window.height
+      || (['top', 'right', 'bottom', 'left'] as const).some(k => window.insets[k] !== 0 || layout.insetsPx[k] !== 0)
+      || (['x', 'y', 'width', 'height'] as const).some(k => layout.block[k] !== rule.block[k] || layout.safe[k] !== rule.safe[k])) return false;
+
+  const first = handRoomFile(HAND_MOMENTS.first, family);
+  if (!first) return false;
+  const upper = ownPlates(first).find(p => p.lines.some(l => l.text_key === FIRST_CARD))?.plate.box;
+  const room = handRoom(first), span = spanOf(rows), frame = copy.plate.box!;
+  if (!upper || !span || room === null || !(room > 0) || upper[X] !== frame[X] || upper[W] !== frame[W]) return false;
+  frame[Y] = upper[Y]!;
+  const drop = footOf(frame) + room - span.begin;
+  const floor = spanOf(hand.elements)?.floor;
+  if (!Number.isFinite(drop) || floor === undefined || span.end + drop >= floor) return false;
+  for (const row of rows) row.box = lowered(row.box!, drop);
+  return true;
+}
+
+/** PICK H14: only after the shift fails, try the native second hand.
  * Undo by returning the shift alone. The same trial serves the app, the rows and the plate. */
 function planOn(due: LessonNow, hand: LayoutFile | null, family: Family, textPct: number, state: State, ui: RunUi, tabletPresenter = false): HandLessonPlan & { rows?: LayoutElement[] } {
   const lesson = fileOf(LESSONS, due.moment, family, textPct);
@@ -1575,7 +1609,7 @@ function planOn(due: LessonNow, hand: LayoutFile | null, family: Family, textPct
   const deal = state.run.overlay, { handMoment, handChain, handOpen, handLessonBefore, controllerLost } = ui as RunUiFacts;
   if (deal?.kind !== 'hand' || deal.handNo !== FIRST + 1 || deal.op !== 1 || deal.banishAsk !== null
       || controllerLost || state.run.pause !== null || state.run.end !== null || state.run.frozen
-      || deal.cards.length !== 3 || deal.cards.some(c => c.held) || ui.handMode !== 'pick' || handMoment || handOpen != null
+      || deal.cards.length !== 3 || deal.cards.some(c => c.held) || ui.handMode !== 'pick' || handOpen != null
       || handLessonBefore || state.xp.handQueue.length || (handChain && (handChain.from !== FIRST || handChain.to !== FIRST))) return shift;
   const span = spanOf(hand.elements), cards = handCards(hand.elements);
   if (!span || cards.length !== deal.cards.length || span.moved.length !== cards.length || !span.moved.every((el, i) => el === cards[i])) return shift;
@@ -1585,7 +1619,11 @@ function planOn(due: LessonNow, hand: LayoutFile | null, family: Family, textPct
   const plates = handLessonPlates(due, { elements }, lesson);
   if (plates.length !== 1) return shift;
   const copy = wrappedLesson(plates[0]!, lesson);
-  return copy ? { by: 0, plates: [copy], rows } : shift;
+  if (!copy) return shift;
+  if (handMoment && (!returnGutter(hand, state, ui as RunUiFacts, rows, copy)
+      || meetsAnew(hand, span, 0, rows)
+      || !handLessonPlates(due, { elements }, { elements: [copy.plate] }).length)) return shift;
+  return { by: 0, plates: [copy], rows };
 }
 
 function wrappedLesson(plate: LessonPlate, lesson: LayoutFile): LessonPlate | null {
