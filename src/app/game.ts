@@ -820,6 +820,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // Keep the unspent aim separate from the dismissing mouse. Null means there was no original point.
   let aimBeforeLoss: { client: NonNullable<typeof mouse.at>; at: NonNullable<typeof mouse.at> } | null | undefined;
   let dismissPointer: number | null = null;
+  // Unlike a lift, a cancel gives no new place. Until Face takes a real move,
+  // null awaits a free sample; a number owns that stretch of free movement.
+  let afterCancel: number | null | undefined;
+  function breakReturn(): void {
+    if (afterCancel !== undefined) afterCancel = null;
+  }
   let uncountedAt: NonNullable<typeof mouse.at> | undefined;
   let roamedUnderLoss = false;
   function pointMouse(at: NonNullable<typeof mouse.at>, e: PointerEvent): void {
@@ -831,11 +837,24 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const drag = e.type === 'pointermove' && e.pointerId === dismissPointer && e.buttons !== 0;
     if (!drag && e.pointerId === dismissPointer) dismissPointer = null;
     if (drag || core.ui().controllerLost === true) {
+      afterCancel = undefined;
       if (aimBeforeLoss === undefined) aimBeforeLoss = mouseClient && mouse.at ? { client: mouseClient, at: mouse.at } : null;
       // A press spends the approach to the button too. An echo at the lift's place is no move.
       if (e.type === 'pointerdown') { dismissPointer = e.pointerId; roamedUnderLoss = false; }
       else if (!drag && moved) roamedUnderLoss = true;
       uncountedAt = client;
+    } else if (afterCancel !== undefined) {
+      const free = e.type === 'pointermove' && e.buttons === 0 && !turning && !physical && !stale
+        && at.x >= 0 && at.x < canvas.width && at.y >= 0 && at.y < canvas.height
+        && core.store.setting(FACE_MODE) === MOUSE_FACE && liveHead();
+      if (!free || afterCancel !== e.pointerId) {
+        // Spend the jump even if a reading already ran outside. Start the live
+        // stretch here even if the next move beats the first reading.
+        if (aimBeforeLoss === undefined && mouseClient && mouse.at) aimBeforeLoss = { client: mouseClient, at: mouse.at };
+        afterCancel = free ? e.pointerId : null;
+        uncountedAt = client;
+        if (free) voice.liveAt(client);
+      } else if (moved) aimBeforeLoss = undefined;
     } else if (aimBeforeLoss !== undefined) {
       // Count from the spent contact in today's rectangle. After the first real move
       // even an echo must leave that origin alone: small moves can still add up.
@@ -1185,6 +1204,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // ride taken up as the save kept it begins here too): silent at its taking up as well. To undo: begin the
     // voice where no ride is taken up alone.
     voice.begin(); touchLanded = false; aimBeforeLoss = undefined; dismissPointer = null; uncountedAt = undefined; roamedUnderLoss = false;
+    afterCancel = undefined;
     // The side that stood and a telling that waits are the ride's own as well (rows O4502, O4495): none where
     // a ride begins or is taken up, so no side of the ride before is given to a teller straight over the knight.
     faceWas = undefined; riddenTelling.drop();
@@ -2820,6 +2840,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       uncountedAt = undefined;
     }
     const tells = fresh ? voice.step({ live, at: mouseClient, out: mouse.out, touched: touchLanded, padUsed, deadPx: (deadL * inputSize().width * mouseScale) / state.view.w }) : null;
+    if (fresh && afterCancel !== undefined) {
+      if (!live || padUsed) breakReturn();
+      else if (tells && aimBeforeLoss === undefined) afterCancel = undefined;
+    }
     if (fresh) touchLanded = false;
     // WHILE THE CARDS OF A TAKEN HAND FALL THE SIDE IS TOLD TOO (row O4496; src/app/steer-rest.ts `tellingOn`):
     // the hand's moment keeps it and sends it on the closing step behind the pick, so the cut that winds up
@@ -3152,6 +3176,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   const outside = caught((e: PointerEvent): void => { retireGalleryPad(); if (e.target !== canvas) { breakPen(); margin.down(e, null); } });
   const onPointerDown = caught((e: PointerEvent): void => {
+    breakReturn();
     if (turning || (physical && (physical.shown !== screenKey() || ground() === 'ride' || core.screen().id === HAND_SCREEN))) {
       // A landing still silences the pointer (065 rule 4), but starts no press.
       if (e.pointerType !== 'mouse') touchLanded = true;
@@ -3512,7 +3537,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     steerFromTouch();
   });
   /** The mouse's pointer left the window: it tells no facing side until it is back (R101: "the pointer gone"). */
-  const onPointerLeave = caught((e: PointerEvent): void => { if (e.pointerType === 'mouse') { margin.reset(); mouse.out = true; tellMouseRest(); } });
+  const onPointerLeave = caught((e: PointerEvent): void => { if (e.pointerType === 'mouse') { breakReturn(); margin.reset(); mouse.out = true; tellMouseRest(); } });
   const onWheel = caught((e: WheelEvent): void => {
     if (turning) { e.preventDefault(); return; }
     retireGalleryPad();
@@ -3536,8 +3561,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const retired = margin.up(e, up);
     turnSeen();
     if (e.pointerType === 'mouse' && (e.type === 'pointercancel' || e.button === MOUSE_LEFT)) mouse.held = false;
+    if (e.pointerType === 'mouse' && e.type === 'pointercancel' && afterCancel === e.pointerId) breakReturn();
     if (e.pointerType === 'mouse' && e.pointerId === dismissPointer) {
       dismissPointer = null;
+      if (e.type === 'pointercancel' && core.store.setting(FACE_MODE) === MOUSE_FACE) afterCancel = null;
       // I5, O4519. A release can arrive without its final move. Its position is still
       // part of the warning press, not a new combat point. Leave Point and Hold alone.
       // A borrowed picture cannot take a click, but Face still needs the lift's
@@ -3634,6 +3661,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
   const letGo = (): void => {
+    breakReturn();
     thumbReturn = null;
     galleryKeys.clear();
     galleryPad = null;
