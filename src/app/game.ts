@@ -368,6 +368,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let composed: Composed | null = null;
   let handFrame: HandFrame | null = null;
   let tabletTouch: ReturnType<typeof tabletDown> = null;
+  let tabletEntry: { frame: HandFrame; source: LayoutFile; touch: NonNullable<ReturnType<typeof tabletDown>>;
+    visible: (() => boolean) | null } | null = null;
   const soundDoor = createSoundDoor({ makeContext: typeof AudioContext === 'undefined' ? null : () => new AudioContext(), setting: (name) => core.store.setting(name) });
   const soundSession = new HeardSession((moves) => { soundDoor.hear(moves); });
   const core = createCore({
@@ -1777,6 +1779,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
     }
     handFrame = receipt;
+    tabletEntry = receipt && choice && 'idleTouch' in choice && choice.idleTouch && laid === choice.ordinary
+      ? { frame: receipt, source: room.file, touch: choice.idleTouch, visible: null } : null;
     if (byMouse && receipt && !departing && laid !== pc.ordinary)
       mouseHands.set(next, { source: room.file, layout: lay, win: core.window() });
     porchOwner = receipt && laid === pc.plan?.laid ? { frame: receipt, page: next } : null;
@@ -2134,6 +2138,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       rendered = true;
       if (normal && !driven && !stale) tabletInput.leave();
     }
+    if (tabletEntry && tabletEntry.frame === frame)
+      tabletEntry.visible = submit && rendered && visible() ? visible : null;
     if (watch && rendered && picture && picture === composed && visible()) rememberMouseGlass(picture);
     // The screen beneath Controller lost is drawn again: this root render is of the screen that stands, laid under its
     // whole name, not fading, with no prompt and no plate. The bar ends here. No claim that the picture was seen.
@@ -2938,6 +2944,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // A clean key press drops only the repeat witness. Broken contact
   // also ends the display handoff, even if another paint intervened.
   function breakPen() { handInput.forgetPen(); upright.interruptKeys(); }
+  // A locked card or tool cannot start a rest. Keep only the idle witness
+  // that fitted this displayed entrance, before the synchronous hit refresh.
+  // Neither this down nor an overlapping one becomes a landing.
+  function lockedTabletTarget(p: { x: number; y: number }): boolean {
+    const entry = tabletEntry;
+    if (!entry || entry.frame !== handFrame || entry.touch !== tabletTouch || entry.touch.on !== null
+        || !entry.visible?.() || handBlocked() || tabletCommand().mixed || rest || taps.other(Number.NaN)
+        || !entry.frame.current(entry.source, composed)) return false;
+    const hits = controlsNow().filter(({ hit, unseen }) => !unseen && p.x >= hit.x && p.x < hit.x + hit.width
+      && p.y >= hit.y && p.y < hit.y + hit.height);
+    return hits.length === 1 && (hits[0].id.startsWith('card:') || hits[0].id.startsWith('run.card.tool_'));
+  }
   const outside = caught((e: PointerEvent): void => { retireGalleryPad(); if (e.target !== canvas) { breakPen(); margin.down(e, null); } });
   const onPointerDown = caught((e: PointerEvent): void => {
     thumbReturn = null;
@@ -2975,8 +2993,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // it at the next step); with Mouse control off it steers nothing, and the device stays.
     if (core.window().touch) core.setRideDevice('touch');
     const byMouse = e.pointerType === 'mouse';
-    if (!driven && !gate) tabletTouch = stale || rest !== null || (!priorFinger && core.state()?.run.overlay?.kind === 'hand')
-      ? null : tabletDown(core, e, composed, handFrame, p);
+    if (!driven && !gate && !(priorFinger && e.pointerType === 'touch' && lockedTabletTarget(p))) {
+      tabletTouch = stale || rest !== null || (!priorFinger && core.state()?.run.overlay?.kind === 'hand')
+        ? null : tabletDown(core, e, composed, handFrame, p);
+    }
     fingerLast = !byMouse;
     if (byMouse) pointMouse(p, e);
     // A press of the mouse that steers is the ride's device from the press on (the press of Ride itself, on the route by the mouse alone).

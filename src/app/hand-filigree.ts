@@ -114,7 +114,7 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
       && h?.kind === 'hand' && h.handNo === 1 && h.op === 1 && options.overScene
       && options.deviceScale === core.window().deviceScale) {
     const entry = traceryEntrance(ordinary, draw);
-    if (entry) return { fitted: null, ordinary: entry };
+    if (entry) return { fitted: null, ordinary: entry, idleTouch: draw.command().touch };
   }
   if (state && h?.kind === 'hand' && h.handNo === 1 && h.op === 1 && (pct === 100 || pct === 125)
       && core.layout().family === 'ipad' && facts.lesson?.device === 'touch' && facts.lessonsSeen
