@@ -1044,7 +1044,7 @@ export function marginalia(core: Core, read: () => Live) {
           && !now.stale && now.surface && !now.blocked && !now.pick
           && !pointers.size && !heldPick && !beforeTouch
           && ((!now.mouseAt && !needsRelease && (!keys.size || holdingKey)) || backToKeys))
-        return { plan: result, ordinary: lectern(original, draw, make) };
+        return { plan: result, ordinary: secondDeal(original, draw, make) };
     }
     return { plan: result, ordinary };
   }
@@ -1058,4 +1058,78 @@ export function marginalia(core: Core, read: () => Live) {
       && c.fingerLast && !c.rest && c.touch === input.touch && c.taps === input.taps && !c.taps.other(Number.NaN);
   });
   return { keyDown, keyUp, down, up, move, interrupt, reset, letGo, plan, livePlan, liveChoice, noOtherPointer };
+}
+
+// The lesson's own layout wins. After a spent redraw, the ordinary second
+// deal can still show both copies of New during the rise or at touch rest.
+export function secondDeal(original: LayoutFile, draw: Draw, make: (file: LayoutFile) => Composed) {
+  const selected = lectern(original, draw, make);
+  if (selected !== original) return selected;
+  try {
+    const { core, room, state, facts, view, flashing } = draw, { file } = room;
+    const h = state?.run.overlay, m = facts.handMoment, input = draw.command();
+    const lay = core.layout(), screen = core.screen(), safe = lay.safe;
+    if (!state || h?.kind !== 'hand' || h.handNo !== 2 || h.op !== 1 || h.level !== 3
+        || h.level !== state.xp.level || state.xp.handsShown !== h.handNo || state.xp.handQueue.length
+        || state.charges.reroll !== 0 || state.build.banished.length || h.banishAsk !== null
+        || h.cards.length !== 3 || h.cards.some(c => c.held) || state.run.end || state.run.pause || state.run.frozen
+        || state !== core.state() || facts !== core.ui() || view !== core.view() || flashing !== core.flashing()
+        || core.fixed() || core.halted() || core.holding() || core.asking() || core.review || core.banner()
+        || core.fading() || core.refused() || core.formRefused() || draw.field || draw.caption || facts.controllerLost
+        || facts.lesson?.device !== 'touch' || !facts.lessonsSeen?.includes(FIRST_CARD) || facts.handMode !== 'pick'
+        || facts.handOpen != null || facts.handDetail || facts.handFocus || !input.fingerLast
+        || input.lastDevice !== 'pointer' || input.rest || input.taps.other(Number.NaN)
+        || (m?.name !== 'entrance' && m?.name !== 'rest') || m.before !== null || m.parts.swap !== null
+        || !core.window().touch || core.window().deviceScale !== 1 || core.store.textSizePct() !== 125
+        || lay.family !== 'ipad' || lay.scale !== 1 || lay.pxPerUnit !== 1 || screen.id !== HAND_STANDARD.id
+        || screen.moment !== HAND_STANDARD.moment || file !== loadedLayout(screen.id, screen.moment, lay.family, 125)
+        || file !== room.sibling(screen.moment) || file === original || file.elements === original.elements) return original;
+    const rank = 'run.card.rank_new', badge = 'run.card.badge_new', word = words(badge);
+    const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+    if (!word.trim() || word !== words(rank) || !equal(safe, blockRect(lay, designBox(lay.family)))) return original;
+    // Keep unlit rows in deal order. Only edit a fresh, exact binding;
+    // a neighbouring card or a previous frame cannot supply the badge.
+    const copy = bound(screen.id, file, state, facts, true, room.sibling, view, flashing, 'presenter', false);
+    const rows = copy.elements.filter(e => e.role === 'row' && e.name.startsWith('card '));
+    if (rows.length !== h.cards.length || !equal(copy, original)) return original;
+    const page = make(original), drop = new Set<number>();
+    for (const [i, row] of rows.entries()) {
+      const card = h.cards[i], kids = row.children ?? [];
+      if (!card?.isNew || !card.item || card.item === state.meta.start.loan || row.hidden || row.clip || row.pin
+          || !row.box || !((row.opacity ?? 1) > 0)) continue;
+      const ranks = kids.filter(e => e.name.endsWith(' rank words')), tags = kids.filter(e => e.text_key === badge);
+      const label = ranks[0], tag = tags[0];
+      if (ranks.length !== 1 || tags.length !== 1 || !label || !tag || label.text_key !== rank || label.part
+          || !tag.name.startsWith('badge ') || !tag.part) continue;
+      const [left, top, w, hgt] = row.box;
+      const printed = (cell: typeof label) => {
+        if (!cell || cell.hidden || cell.pin || cell.clip || cell.icon || cell.children || cell.control
+            || cell.text !== undefined || !cell.box) return -1;
+        const [x, y, width, height] = cell.box, span = wordWidth(cell, copy);
+        if (!(span && span > 0 && width! >= span && height! > 0 && x! >= 0 && x! + width! <= w!
+            && (cell === tag ? y! < 0 && y! + height! > 0 : y! > 0 && y! + height! <= hgt!))) return -1;
+        const b = blockRect(lay, { x: left! + x!, y: top! + y!, width: width!, height: height! });
+        if (!(b.x >= safe.x && b.y >= safe.y && b.x + b.width <= safe.x + safe.width
+            && b.y + b.height <= safe.y + safe.height)) return -1;
+        const hits = page.items.filter(t => t.kind === 'text' && t.text === word && equal(t.rect, b));
+        const t = hits[0];
+        if (hits.length !== 1 || t?.kind !== 'text' || t.icon || t.clip || t.fade || t.ends || t.turn
+            || t.alpha !== (row.opacity ?? 1) || t.color.alpha !== 1 || !(t.sizePx > 0 && t.sizePx <= b.height)
+            || (t.fit ?? 1) !== 1 || !equal(t.told ?? [word], [word])) return -1;
+        const n = page.items.indexOf(t);
+        return page.items.slice(n + 1).some(v => v.alpha > 0 && v.rect.x < b.x + b.width
+          && b.x < v.rect.x + v.rect.width && v.rect.y < b.y + b.height && b.y < v.rect.y + v.rect.height
+          && (v.kind === 'text' ? v.icon || v.color.alpha > 0 && v.text.trim()
+            : v.piece || v.art || v.glow || v.wash || v.fill || v.stroke)) ? -1 : n;
+      };
+      const body = printed(label);
+      if (body < 0 || printed(tag) < 0) continue;
+      label.hidden = true;
+      drop.add(body);
+    }
+    if (!drop.size) return original;
+    const after = make(copy);
+    return equal(after.controls, page.controls) && equal(after.items, page.items.filter((_, i) => !drop.has(i)))
+      ? copy : original;
+  } catch { return original; }
 }

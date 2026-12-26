@@ -18,7 +18,7 @@ import { compose, type ComposeOptions } from '../ui/compose';
 import { HAND_STANDARD } from '../ui/flow';
 import { loadedLayout, type LayoutFile } from '../ui/layouts';
 import { readingRims } from './hand-cistern';
-import { earnedPress, idleFinger, pressedTool } from './hand-marginalia';
+import { earnedPress, idleFinger, pressedTool, secondDeal } from './hand-marginalia';
 import { armMerlon } from './hand-merlon';
 import { lectern } from './hand-lectern';
 import { denseOpening, liftedOpening, tablet } from './hand-terrace';
@@ -217,7 +217,7 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
           ? lectern(ordinary, draw, host => compose(host, core.layout(), options), caption, pressing) : caption };
       }
     }
-    return { fitted, ordinary: lectern(ordinary, draw, host => compose(host, core.layout(), options)) };
+    return { fitted, ordinary: secondDeal(ordinary, draw, host => compose(host, core.layout(), options)) };
   };
   const { core, room, state, facts, view, flashing } = draw;
   const h = state?.run.overlay, pct = core.store.textSizePct();
