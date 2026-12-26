@@ -9,6 +9,7 @@ import { createStage, finish } from '../core/renderer';
 import type { Stage } from '../core/renderer';
 import { createWayBack } from './way-back';
 import { turnPicture } from './turn-picture';
+import { wholeOf } from '../ui/art-fill';
 import type { WayBackDeed } from './way-back';
 import { noInsets } from '../core/window';
 import { firstRideStart, levelId, optionOn } from '../sim/contract/index';
@@ -702,7 +703,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    */
   const turnSeen = (): void => {
     retireAnswer();
-    if (!thumbWire.turned(core.turnsLaid())) return;
+    if (thumbWire.turned(core.turnsLaid())) cancelTurnPress();
+  };
+  // Replacing the hit transform also ends an unfinished UI press. It
+  // doesn't step or release the ride's thumbs before the core's decision.
+  function cancelTurnPress(): void {
     thumbReturn = null;
     clearPorch();
     handInput.interrupt();
@@ -712,7 +717,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     pick = null;
     answer = null;
     if (rest !== null) { rest = null; core.handCancel(); }
-  };
+  }
   /**
    * THE PLINTH TURNED BY A HELD KEY, A DRAG AND THE RIGHT STICK (row O2723; src/app/inputs/plinth-turn.ts, which
    * says the plan's lines and its picks). Its listeners only note what is held; `pollPad` gives it each picture.
@@ -737,8 +742,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let mouseClient: Pick<MouseEvent, 'clientX' | 'clientY'> | null = null;
   let mousePointer: number | undefined;
   let turning: ReturnType<typeof turnPicture> | null = null;
+  // The physical destination outlives a borrowed picture. A warning can
+  // replace it before the rules lay the next window (or stop for good).
+  let physical: { source: WindowSpec; target: WindowSpec; drawn: Rect; shown: string | null } | null = null;
   // Existing pointing samples belong to the logical view, not the temporary backing.
-  const inputSize = () => turning ? core.window() : canvas;
+  const inputSize = () => physical ? physical.source : canvas;
   /** The controller's right stick after its dead zone at the last read (null: no controller), and the facing side told last (R101). */
   let padAim: { x: number; y: number } | null = null;
   /** The right stick was out of its rest at the read before: it steps no list until it has been at rest (src/app/inputs/intents.ts, `stickStep`). */
@@ -1262,7 +1270,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     retireMouseFit();
     handInput.interrupt();
     const win = core.window();
-    sizeCanvas(win);
+    if (physical && (!followsPage || physical.source !== win)) {
+      physical = null;
+      cancelTurnPress();
+      root.position.set(0, 0);
+      root.scale.set(1);
+    }
+    if (stage && (stage.context.lost() || stage.gl.isContextLost())) { fittedFor = null; return; }
+    sizeCanvas(physical?.target ?? win);
+    if (physical) {
+      const r = physical.drawn;
+      root.position.set(r.x, r.y);
+      root.scale.set(r.width / win.width, r.height / win.height);
+    }
     // The window's device pixels of one point go with the size: a floor the plan gives in points holds on every device (the scene's interface).
     const lay = core.layout();
     fittedFor = lay;
@@ -1359,7 +1379,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       && core.screen().id === HAND_SCREEN && core.layout().family === 'computer' && core.store.textSizePct() === 150
       && core.ui().lesson?.device === 'controller' && core.bindings().prompts === 'xbox';
   }
-  const handBlocked = (owner: GalleryPad | null = null, keepBare = false) => driven || (owner ? !ownsGalleryPad(owner) : padThere)
+  const handBlocked = (owner: GalleryPad | null = null, keepBare = false) => driven || !!physical || (owner ? !ownsGalleryPad(owner) : padThere)
       || (mouse.held && !keepBare) || answer !== null || drag !== null
       || slide !== null || tabletThumbs(thumbs) || stick.pointer !== null || dismissPointer !== null
       || dead || !stage || stage.context.lost() || stage.gl.isContextLost() || !root.visible
@@ -1911,7 +1931,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * plate's control from what was composed, not from what was painted).
    */
   function paintPlate(): void {
-    if (!stage) return;
+    if (!stage || stage.context.lost() || stage.gl.isContextLost()) return;
     try {
       // Row O2202 (the lead's order of Dec 9, 2026, 2:35 AM MT): a window laid while the plate stands is never
       // told to the rules (no step is taken), so the scene, sized to it (`fit`), held the picture of the view
@@ -1939,7 +1959,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** The standing screen was laid at its full strength in the picture painted before this one (src/app/rest-word.ts `restNow`). */
   let wholeBefore = false;
   function paint(alpha: number, normal = false): void {
-    if (!stage) return;
+    if (!stage || stage.context.lost() || stage.gl.isContextLost()) return;
     if (barsOwed) { barsOwed = false; void everyBar(); }
     if (core.halted()) { paintPlate(); return; }
     // The window the core laid after its rest (a turn inside a ride): the stage and the scene take its size before anything is drawn in it.
@@ -2133,7 +2153,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const shares = stale || picture === null || core.screen().id !== CHEST_SCREEN ? null : chestShowShares(core.ui().chestShow);
     painter.move(chestShowPaint(chestPaint, shares === null ? null : { shares, depths: picture!.depths ?? [], window: { width: core.layout().widthPx, height: core.layout().heightPx }, ...(fade === null ? {} : { light: WHOLE_LIGHT - fade.share }) }, coinPictures(kit)));
     // What every hand shows is made before the first (`handAhead`); before the kit is told what is coming: the telling stands straight before the showing (tests/ui/hand-switch.test.ts).
-    handAhead();
+    if (!physical) handAhead();
     // The kit hears what the interface is about to show of the ride's single pictures (src/ui/paint.ts `Kit.shows`), once a picture drawn.
     { const now = core.state(); kit.shows?.(now === null ? [] : comingPictures(now)); }
     painter.show(picture, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
@@ -2146,8 +2166,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     showStick();
     // Only the live loop can submit. Neither preparing the painter (including
     // handAhead), nor a driven drawing, nor returning from a fault qualifies.
-    const submit = normal && !driven && (handFrame || handInput.active()) && picture !== null && picture === composed;
-    const watch = normal && !driven && picture !== null && picture === composed
+    const submit = !physical && normal && !driven && (handFrame || handInput.active()) && picture !== null && picture === composed;
+    const watch = !physical && normal && !driven && picture !== null && picture === composed
       && (mouseGlass !== null || fittedFirstHands.has(picture) || (!!pick && glassPicks.has(pick)));
     const target = stage, frame = handFrame;
     const losses = submit || watch || (followsPage && state) ? target.context.losses() : -1;
@@ -2174,14 +2194,28 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       });
     } else {
       handInput.interrupt();
-      stage.renderer.render(root);
+      if (physical) {
+        // Clear exposed margins with the current full-screen surround's
+        // opaque RGB, never a sample or copy of the retired field.
+        const win = physical.source;
+        let surround: number | undefined;
+        for (const item of picture?.items ?? []) {
+          if (item.kind === 'rect' && item.fill && item.alpha > 0 && item.fill.alpha > 0
+            && !item.clip && !item.radius && !item.piece && item.rect.x === 0 && item.rect.y === 0
+            && item.rect.width === win.width && item.rect.height === win.height) surround = item.fill.color;
+        }
+        if (surround === undefined) stage.renderer.render(root);
+        else stage.renderer.render({ container: root, clear: true,
+          clearColor: [(surround >> 16 & 255) / 255, (surround >> 8 & 255) / 255, (surround & 255) / 255, 1] });
+        physical.shown = picture && !stale ? screenKey() : null;
+      } else stage.renderer.render(root);
       rendered = true;
       if (normal && !driven && !stale) tabletInput.leave();
     }
     if (tabletEntry && tabletEntry.frame === frame)
       tabletEntry.visible = submit && rendered && visible() ? visible : null;
     if (watch && rendered && picture && picture === composed && visible()) rememberMouseGlass(picture);
-    submitted = followsPage && rendered && state && !stale && picture && painter.root.visible
+    submitted = !physical && followsPage && rendered && state && !stale && picture && painter.root.visible
       && scene.root.visible && !target.context.lost() && !target.gl.isContextLost()
       ? { screen: screenKey(), losses, status: core.saveStands(), banner: core.banner(),
         changed: core.saveChanged(), shut: core.shut('run.pause.resume') } : null;
@@ -2951,6 +2985,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   });
   const toCanvas = (e: Pick<MouseEvent, 'clientX' | 'clientY'>): { x: number; y: number } => {
     const r = canvas.getBoundingClientRect();
+    if (physical) {
+      const { drawn, source, target } = physical;
+      return {
+        x: ((e.clientX - r.left) / r.width * target.width - drawn.x) * source.width / drawn.width,
+        y: ((e.clientY - r.top) / r.height * target.height - drawn.y) * source.height / drawn.height,
+      };
+    }
     const size = inputSize();
     return { x: ((e.clientX - r.left) / r.width) * size.width, y: ((e.clientY - r.top) / r.height) * size.height };
   };
@@ -3003,11 +3044,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   const outside = caught((e: PointerEvent): void => { retireGalleryPad(); if (e.target !== canvas) { breakPen(); margin.down(e, null); } });
   const onPointerDown = caught((e: PointerEvent): void => {
-    if (turning) {
+    if (turning || (physical && (physical.shown !== screenKey() || ground() === 'ride' || core.screen().id === HAND_SCREEN))) {
       // A landing still silences the pointer (065 rule 4), but starts no press.
       if (e.pointerType !== 'mouse') touchLanded = true;
       e.preventDefault();
       return;
+    }
+    if (physical) {
+      const { x, y } = toCanvas(e);
+      if (!(x >= 0 && x < physical.source.width && y >= 0 && y < physical.source.height)) {
+        e.preventDefault();
+        return;
+      }
     }
     thumbReturn = null;
     // An overlapping or incomplete contact cannot extend inert ink.
@@ -3496,6 +3544,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     margin.reset();
     const destination = realWindow();
     core.setWindow(destination);
+    const source = core.window();
+    if (source !== destination) {
+      // Same whole-picture placement as turnPicture.place, including safe
+      // insets. A press may not cross a change of this mapping.
+      const { width, height, insets: i, deviceScale: d } = destination;
+      const { drawn } = wholeOf({ x: i.left * d, y: i.top * d,
+        width: width - (i.left + i.right) * d, height: height - (i.top + i.bottom) * d }, source);
+      physical = { source, target: destination, drawn, shown: null };
+      cancelTurnPress();
+      mouseGlass = null;
+    }
     // An immediate layout (menus, results, faults) needs no bridge. During
     // LR515(h) only the physical canvas moves. The scene keeps its old view.
     if (!stage || !samePicture()) { fit(); return; }
@@ -3635,6 +3694,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         // control; the screen over the world is drawn as it stands. Easiest to undo: this one line.
         if (event !== 'lost') { void world.back().then((newest) => { if (newest) core.contextBack(); }); return; }
         retireTurn();
+        if (physical) physical.shown = null;
         world.lost();
         letGo();
         const paused = core.contextLost();

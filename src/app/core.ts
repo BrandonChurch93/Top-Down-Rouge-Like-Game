@@ -1991,6 +1991,13 @@ export function createCore(options: CoreOptions): Core {
     // only is refused there and leaves all the same.
     if (options.resultLeftOpen === true && sim !== null && sim.state.run.end !== null && saves !== null) void saves.leaveResult();
     sim = null;
+    // Leave can precede the end of the window rest. No ride remains to step
+    // the relay; choose Main and its way back in the latest window.
+    if (relay !== null) {
+      win = relay.spec;
+      relay = null;
+      lay = layoutWindow(win);
+    }
     endPacksRun();
     aside = false;
     store.setHasSave(true);
