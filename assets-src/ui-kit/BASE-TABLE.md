@@ -81,20 +81,20 @@ The largest free trims, by the bytes a cut to the widest draw would give back:
 
 ## Drawn larger than cut
 
-The 52 files by the share each is drawn over its cut, the largest first (the lead's ask of Dec 5, 2026, 2:12 AM MT). MEASURED. The kept original is the file the kit's picture is made from (the register's `from`): it holds the px of the widest draw where it is as wide and as high as that draw; an original of the file's own size, or one the file is cut narrower from, holds no px more; of a picture shipped with a short run (the plan of the trim) the ends alone are drawn, and its original holds the px only where each end is that many times longer there than in the file. REASONED, nothing made: every one cut at its widest draw would load 45,647,692 B more than now; each of the 25 that a judged window draws larger, cut at its widest draw in a judged window, 25,337,228 B more.
+The 52 files by the share each is drawn over its cut, the largest first (the lead's ask of Dec 5, 2026, 2:12 AM MT). MEASURED. The kept original is the file the kit's picture is made from (the register's `from`): it holds the px of the widest draw where it is as wide and as high as that draw; an original of the file's own size, or one the file is cut narrower from, holds no px more; of a picture shipped with a short run (the plan of the trim) the ends alone are drawn, and its original holds the px only where each end is that many times longer there than in the file. REASONED, nothing made: every one cut at its widest draw would load 45,647,692 B more than now; each of the 25 that a judged window draws larger, cut at its widest draw in a judged window, 25,342,556 B more.
 
 | File | px | Drawn at, times its cut (window; layout) | In a judged window, times its cut (window) | The kept original | Its px | Holds the px of the widest draw |
 |---|---|---|---|---|---|---|
 | `kit/box.block.webp` | 2048 x 229 | 2.61 (3840 x 2160; controller_lost/ctrl_lost_over_overlay_computer_t150) | 1.97 (1179 x 2556) | `original/plate.stat.plate.webp` | 2078 x 229 | no |
 | `kit/pill.dark.plain.png` | 381 x 72 | 2.54 (3840 x 2160; evolution/evolution_m4_computer) | 1.42 (2556 x 1179) | `original/redraw/pill.dark.plain.png` | 381 x 72 | no |
 | `kit/bar.boss.dread.floor.png` | 1909 x 38 | 2.00 (3840 x 2160; boss_bar/bar_dread_computer) | 1.26 (2048 x 1536) | `original/drafts/Rouge lite Game - Round 7 Kit Bar Boss Dread Floor Cut From The Track Floor - 1909x38.png` | 1909 x 38 | no |
-| `kit/pill.pale.png` | 206 x 54 | 2.00 (3840 x 2160; banish_confirm/banish_carried_computer_t150) | 1.67 (2556 x 1179) | `original/redraw/pill.pale.pill.png` | 206 x 54 | no |
+| `kit/pill.pale.png` | 206 x 54 | 2.00 (3840 x 2160; banish_confirm/banish_carried_computer_t150) | 1.70 (2556 x 1179) | `original/redraw/pill.pale.pill.png` | 206 x 54 | no |
 | `kit/pill.dark.png` | 302 x 90 | 1.96 (3840 x 2160; buy_confirm/focus_trap_computer) | 1.10 (2556 x 1179) | `original/redraw/pill.dark.pill.png` | 302 x 90 | no |
 | `kit/well.art.png` | 564 x 540 | 1.83 (3840 x 2160; codex_bestiary/land_filter_selected_computer_t125) | 1.65 (2556 x 1179) | `original/redraw/well.art.normal.png` | 564 x 540 | no |
 | `kit/bar.groove.track.png` | 1254 x 73 | 1.77 (3840 x 2160; codex_achievements/list_save_a_computer_t150) | 1.00 (2048 x 1536) | `original/takes/bar_groove_track_t1.png` | 2171 x 724 | no |
 | `kit/bar.groove.track.rim.png` | 1254 x 73 | 1.77 (3840 x 2160; codex_achievements/list_save_a_computer_t150) | 1.00 (2048 x 1536) | `original/takes/bar_groove_track_t1.png` | 2171 x 724 | no |
 | `kit/bar.groove.track.well.under.png` | 148 x 73 | 1.77 (3840 x 2160; codex_achievements/list_save_a_computer_t150) | 1.00 (2048 x 1536) | `original/takes/bar_groove_track_t1.png` | 2171 x 724 | YES |
-| `kit/card.frame.default.png` | 146 x 127 | 1.71 (3840 x 2160; banish_confirm/banish_carried_computer) | 1.28 (2556 x 1179) | `original/redraw/card.frame.default.frame.png` | 1075 x 374 | no |
+| `kit/card.frame.default.png` | 146 x 127 | 1.71 (3840 x 2160; kit_swatch/swatch_computer) | 1.28 (2556 x 1179) | `original/redraw/card.frame.default.frame.png` | 1075 x 374 | no |
 | `kit/floor.parchment.webp` | 1530 x 969 | 1.65 (1290 x 2796; chest/chest_overflow_upright_phone) | 1.51 (2556 x 1179) | `original/floor.parchment.floor.webp` | 1530 x 969 | no |
 | `kit/floor.iron.webp` | 1536 x 1024 | 1.64 (1290 x 2796; abandon_confirm/abandon_and_ride_upright_phone) | 1.50 (2556 x 1179) | `original/floor.iron.floor.webp` | 1536 x 1024 | no |
 | `kit/icon.gate.png` | 66 x 66 | 1.63 (2752 x 2064; boss_bar/bar_runner_escaping_ipad) | 1.21 (2048 x 1536) | `original/redraw/icon.portcullis.png` | 66 x 66 | no |
@@ -251,12 +251,12 @@ The 52 files by the share each is drawn over its cut, the largest first (the lea
 | `kit/toggle.track.on.png` | 246 x 106 | 104,304 | 244 (0.991; 1290 x 2796; save_notices/cannot_save_banner_upright_phone) | 223 | 2 |  | save_notices | settings |  |  |
 | `kit/divider.webp` | 391 x 60 | 93,840 | 386 (0.985; 1290 x 2796; buy_confirm/single_purchase_upright_phone) | 352 | 5 |  | chest, evolution, fusion, teach_captions |  | buy_confirm, mount_won, refund_confirm, upgrades |  |
 | `kit/badge.count.png` | 153 x 153 | 93,636 | not drawn by the page |  |  |  | level_up (awaited) |  |  |  |
-| `kit/card.frame.default.png` | 146 x 127 | 74,168 | 250 (1.706; 3840 x 2160; banish_confirm/banish_carried_computer) | 187 | -104 |  | banish_confirm, evolution, fusion, level_up, teach_captions |  |  |  |
+| `kit/card.frame.default.png` | 146 x 127 | 74,168 | 250 (1.706; 3840 x 2160; kit_swatch/swatch_computer) | 187 | -104 |  | banish_confirm, evolution, fusion, level_up, teach_captions |  |  |  |
 | `kit/card.frame.gold.png` | 126 x 124 | 62,496 | 125 (0.985; 1290 x 2796; evolve_fuse_choice/choice_many_scrolling_upright_phone) | 114 | 1 |  | evolve_fuse_choice |  |  |  |
 | `kit/cap.bumper.webp` | 164 x 78 | 51,168 | 164 (1.000; 3840 x 2160; controller_lost/ctrl_lost_over_overlay_computer_t150) | 140 | 0 |  | controller_lost, pause | remap_keys, settings | buy_confirm |  |
 | `kit/seal.star.wax.png` | 108 x 112 | 48,384 | 107 (0.991; 3840 x 2160; abandon_confirm/abandon_and_ride_computer) | 83 | 1 |  | banish_confirm, chest, controller_lost, evolution, evolve_fuse_choice, fusion, level_up, pause, revive_prompt, save_notices, teach_captions | credits, end_run_confirm, leave_prompt, remap_keys, restart_confirm, save_notices, settings | buy_confirm, defeat, mount_won, refund_confirm, upgrades, victory |  |
 | `kit/icon.controller_lost.png` | 132 x 87 | 45,936 | 132 (0.995; 1290 x 2796; controller_lost/ctrl_lost_live_upright_phone) | 120 | 0 |  | controller_lost |  |  |  |
-| `kit/pill.pale.png` | 206 x 54 | 44,496 | 412 (2.000; 3840 x 2160; banish_confirm/banish_carried_computer_t150) | 344 | -206 |  | banish_confirm, level_up, teach_captions |  |  |  |
+| `kit/pill.pale.png` | 206 x 54 | 44,496 | 412 (2.000; 3840 x 2160; banish_confirm/banish_carried_computer_t150) | 351 | -206 |  | banish_confirm, level_up, teach_captions |  |  |  |
 | `kit/bar.groove.track.well.under.png` | 148 x 73 | 43,216 | 262 (1.767; 3840 x 2160; codex_achievements/list_save_a_computer_t150) | 148 | -114 |  | save_notices | settings |  |  |
 | `kit/coin.edge.not_approved.png` | 103 x 103 | 42,436 | not drawn by the page |  |  |  | chest (awaited) |  |  |  |
 | `kit/coin.face.not_approved.png` | 103 x 103 | 42,436 | not drawn by the page |  |  |  | chest (awaited) |  |  |  |
