@@ -1309,6 +1309,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     handInput.interrupt();
     const win = core.window();
     if (physical && (!followsPage || physical.source !== win)) {
+      thumbs.scaleAim(win.deviceScale / physical.source.deviceScale);
       physical = null;
       // Retire old contacts on the first fitted Pause, even before another
       // device reading. A small auto-thaw has not advanced this count.
@@ -3376,9 +3377,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       return;
     }
     const { target } = physical;
-    const x = (e.clientX - r.left) / r.width * target.width;
-    const y = (e.clientY - r.top) / r.height * target.height;
-    thumbWire.moved(e.pointerId, p.x, p.y, { x, y, pxPerPt: layoutWindow(target).scale * target.deviceScale });
+    // The anchor is still in the last fitted backing's units, even across
+    // several changes of target. Measure the point and radius in those units.
+    const d = physical.source.deviceScale;
+    const x = (e.clientX - r.left) / r.width * target.width * (d / target.deviceScale);
+    const y = (e.clientY - r.top) / r.height * target.height * (d / target.deviceScale);
+    thumbWire.moved(e.pointerId, p.x, p.y, { x, y, pxPerPt: layoutWindow(target).scale * d });
   }
   const onPointerMove = caught((e: PointerEvent): void => {
     turnSeen();

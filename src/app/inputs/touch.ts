@@ -267,8 +267,9 @@ export class Thumbs {
     if (this.aimer !== null && this.aimer.id === id) { this.tell(aim ?? { x, y }); return; }
     const touch = this.laid.find((t) => t.id === id);
     if (touch === undefined) return;
-    touch.x = x;
-    touch.y = y;
+    // A waiting finger anchors where it lies when it becomes the aim thumb.
+    touch.x = aim?.x ?? x;
+    touch.y = aim?.y ?? y;
     // A resize between landing and the first reading can precede assignment.
     // Only the aim branch takes the target point; a rider uses the old trail.
     touch.trail?.push({ x, y, aim });
@@ -277,6 +278,16 @@ export class Thumbs {
     if (this.stick.pointer === id) { this.stick.end(); return; }
     if (this.aimer !== null && this.aimer.id === id) { this.aimer = null; return; }
     this.laid = this.laid.filter((t) => t.id !== id);
+  }
+  /** Change backing units at fit without replaying a move or telling a new bearing. */
+  scaleAim(ratio: number): void {
+    if (ratio === 1) return;
+    const scale = (p: Place) => { p.x *= ratio; p.y *= ratio; };
+    if (this.aimer) {
+      scale(this.aimer.anchor);
+      scale(this.aimer.at);
+    }
+    for (const t of this.laid) if (!t.passed && t.trail === null) scale(t);
   }
   /**
    * The aim thumb is here now. Inside its dead zone it tells nothing new: none before it left the zone, the
