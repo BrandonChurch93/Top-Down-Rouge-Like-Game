@@ -15,6 +15,7 @@ import { SceneModel, shareOf } from './model';
 import type { Camera, ListedBar, WindowBox } from './model';
 import type { PropSignal } from './prop-sounds';
 import { makeDynamicShape, makeStaticShapes } from './shapes';
+import { extendGround, type HeldPicture } from './turn-ground';
 import { STAND_INS } from './standins';
 import { STAND_IN_FLAG_COLOUR } from './standin-style';
 import { layItem, standInIdsLeft } from './table';
@@ -371,6 +372,17 @@ export class LevelView implements LevelScene {
   private readonly asked = new Set<string>();
   private width = 0;
   private height = 0;
+  // resize() can precede a second fit of the same frozen picture. Keep its submitted size,
+  // not the next canvas's, and only a pool reference or the unpainted land's word.
+  private drawnWidth = 0;
+  private drawnHeight = 0;
+  private drawnFloor: FlatPicture | string | null = null;
+
+  turnGround(widthPx: number, heightPx: number, held: HeldPicture) {
+    if (this.destroyed || !this.world.shown || this.drawnFloor === null) return null;
+    return extendGround(widthPx, heightPx, held, this.drawnWidth, this.drawnHeight,
+      this.world.box, this.world.parts[0], this.drawnFloor, this.shapes);
+  }
   /** The gate's tick at which this view first drew an ended run whose log holds no checkpoint of the end; -1: none. */
   private endGate = -1;
   /** The steps of the app's loop since the run's end, as the app tells them (setSinceEnd); null: not told. */
@@ -1233,6 +1245,7 @@ export class LevelView implements LevelScene {
     this.dimMarks = list;
     // The smoke's own layer (SMOKE_LAYER) stands in the tick's own picture alone, with the cap and the dim on.
     const smokes = groundCapped && inMarkDim && layer === this.world;
+    if (layer === this.world) this.drawnFloor = null;
     for (let i = 0; i < list.length; i++) {
       const it = list[i]!;
       const lightClass = LIGHT_CLASS[it.kind];
@@ -1277,7 +1290,8 @@ export class LevelView implements LevelScene {
       if (listed && !this.run) this.beginRun(layer, where);
       // A mark's line is laid less what the standing solids laid before it (stood-cut.ts).
       // In the view `light` every thing is its row's shape, in the light's tint.
-      layItem(it, it.line === true && this.lineCut ? this.stood.lineSink(sink) : sink, this.onPainter, this.litFlat);
+      const painted = layItem(it, it.line === true && this.lineCut ? this.stood.lineSink(sink) : sink, this.onPainter, this.litFlat);
+      if (i === 0 && layer === this.world && it.kind === 'ground' && !painted && !this.litFlat) this.drawnFloor = it.look;
       // A maker's item has laid: its kept box grows by the pictures of this picture, about the body's place.
       if (grown && this.bodyLaying && grown.has(it.id)) {
         const box = this.laid.of(it.id);
@@ -1306,7 +1320,11 @@ export class LevelView implements LevelScene {
     this.into = layer;
     if (layer.dimWritten) this.dimTurn('clear');
     this.dimMarks = NO_ITEMS;
-    if (layer === this.world) this.lastList = list;
+    if (layer === this.world) {
+      this.lastList = list;
+      this.drawnWidth = this.width;
+      this.drawnHeight = this.height;
+    }
     if (grown) grown.end();
     this.laying = NO_ITEMS;
     this.marksGathered = false;
@@ -2036,6 +2054,10 @@ export class LevelView implements LevelScene {
     pic.scale.set(sx / texture.width, sy / texture.height);
     pic.rotation = rot;
     pic.tint = tint;
+    // The floor painter lays an opaque box then its repeat. Never infer a base from
+    // an arbitrary first decal, a ghost, or a frame lookup made after the shot.
+    if (this.item === 0 && this.into === this.world && this.world.used === 2 &&
+        this.laying[0]?.kind === 'ground' && name === 'floor-la1/base' && !add && !flat) this.drawnFloor = pic;
   }
 
   /**
