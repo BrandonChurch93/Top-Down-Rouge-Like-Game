@@ -1340,8 +1340,8 @@ function firstTabletCaption(elements: LayoutElement[], source: NonNullable<BindC
   // after the detail has read its rank. Never infer a reroll from op alone.
   if (h && frame && mode === 'pick' && ui.lesson?.device === 'touch' && !ui.handFocus
       && h.banishAsk === null && !state.build.banished.length && h.cards.length === 3
-      && !h.cards.some(c => c.held || !c.item) && frame.chosen === null
-      && frame.parts.cards.length === h.cards.length && !frame.parts.slotLit && frame.parts.flight === null) {
+      && !h.cards.some(c => c.held || !c.item) && frame.parts.cards.length === h.cards.length
+      && (frame.name === 'choice' || (frame.chosen === null && !frame.parts.slotLit && frame.parts.flight === null))) {
     const room = LiveLesson.geometry(ui.lesson, state, ui);
     const { width, height } = referenceSize('ipad');
     const paid = h.op === 2 && reroll === 'used';
@@ -1356,15 +1356,23 @@ function firstTabletCaption(elements: LayoutElement[], source: NonNullable<BindC
           // verify the pane against the open index of this frame's deal.
           || (room.textPct === 150 && paid && open != null && Number.isInteger(open) && !!laid[open]))
         && carriesCaptionForm(source, mode, null, room)) {
-      // The first half is still the outgoing deal. bindHand has already
-      // selected those rows with laysNew; the simulation now owns the next.
-      const { before, parts, by, name } = frame;
-      if (name === 'swap') {
+      const { before, parts, by, name, chosen } = frame;
+      if (name === 'choice') {
+        // A paid pick holds this deal until the grant. Keep all three
+        // positions even when only the pulsing card is still drawn.
+        if (!paid || by !== 'pick' || ui.handDetail || state.run.gateTick < h.inputFrom
+            || before !== laid || laid.length !== h.cards.length || laid.some((card, i) => card !== h.cards[i])
+            || chosen === null || !Number.isInteger(chosen) || !laid[chosen] || (open != null && open !== chosen)
+            || parts.swap !== null || parts.cards.some(c => c.rise !== 1)) return;
+        if (parts.slotLit && (parts.flight !== null || parts.cards.some(c =>
+          c.light !== parts.cards[0]?.light || c.fall !== 0 || c.pulse !== null))) return;
+      } else if (name === 'swap') {
+        // The first half still shows the outgoing deal selected by laysNew.
         if (!paid || by !== 'reroll' || ui.handDetail || !before || before.length !== h.cards.length
             || before.some(c => c.held || !c.item) || parts.swap === null || !(parts.swap >= 0 && parts.swap < 1)) return;
       } else if (before !== null || by !== null || parts.swap !== null
           || (name !== 'rest' && (ui.handDetail || name !== (paid ? 'settle' : 'entrance')))) return;
-      fittedNewCaptions(elements, source, state, laid, name === 'entrance', width, height, room.layout, open);
+      fittedNewCaptions(elements, source, state, laid, name === 'entrance' || name === 'choice', width, height, room.layout, open);
       return;
     }
   }

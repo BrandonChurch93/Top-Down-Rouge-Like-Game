@@ -12,6 +12,8 @@ import { handLimit } from './helpers';
 import { FIRST_CARD, CARD_TOOLS } from '../../src/ui/binders/teach_captions';
 import { itemAddress } from '../../src/ui/item-art';
 import type { Rect } from '../../src/ui/window-rule';
+import { settingNumber } from '../../src/data/index';
+import { ticksOf } from '../../src/sim/contract/index';
 
 const sink = vi.hoisted(() => ({ renders: 0, shown: null as Composed | null, rendered: null as Composed | null }));
 vi.mock('../../src/core/renderer', () => ({
@@ -262,6 +264,8 @@ it.each(cases)('earned pair through paid redraw quiet=$calm text=$pct', async ({
       const incorrect = snaps.filter((s, i) => {
         const old = i < 8, ref = old ? first : rest;
         const keys = old ? [] : [FIRST_CARD];
+        expect([s.phase, s.step, s.faces.map(f => f.name)]).toEqual([
+          old ? 'old' : i < 15 ? 'new' : 'settle', i < 15 ? i : i - 15, ref.faces.map(f => f.name)]);
         expect(s.phase === 'old').toBe(old);
         expect(s.lessons.map(l => l.key)).toEqual(keys);
         expect(s.tools).toEqual(first.tools);
@@ -296,7 +300,110 @@ it.each(cases)('earned pair through paid redraw quiet=$calm text=$pct', async ({
         expect([s.faces, s.tools, s.slots, s.lessons]).toEqual([i < 8 ? first.faces : rest.faces,
           first.tools, first.slots, first.lessons]);
       }
+      return;
     }
+
+    // Follow the paid offer through a dropped drag and a real upgrade.
+    // The pane shares an id with its row. A lone survivor can be card:0.
+    const target = (name: string) => {
+      const hits = sink.rendered!.controls.filter(k => !k.unseen && k.enabled && k.name === name);
+      expect(hits).toHaveLength(1);
+      return hits[0]!;
+    };
+    const touch = (pointerId: number, kind: string, b: Rect, ms: number) => {
+      const start = kind === 'pointerdown', move = kind === 'pointermove';
+      const e = Object.assign(new Event(kind, { cancelable: true }), { pointerId, pointerType: 'touch',
+        isPrimary: true, button: move || kind === 'pointercancel' ? -1 : 0, buttons: start || move ? 1 : 0,
+        clientX: b.x + b.width / 2, clientY: b.y + b.height / 2 });
+      Object.defineProperty(e, 'timeStamp', { value: time + ms });
+      (start ? canvas : win).dispatchEvent(e);
+    };
+    const tap = (pointer: number, b: Rect) => {
+      touch(pointer, 'pointerdown', b, 1);
+      touch(pointer, 'pointerup', b, 12);
+    };
+    const paid = [{ type: 'reroll', tick: charge }], spent = { ...before.charges, reroll: 0 };
+    const unpicked = () => {
+      expect(state.run.overlay).toBe(hand);
+      expect([actions(), state.charges, state.stats.cards, state.build.weapons, state.build.relics,
+        state.clock.tick, hand.op, hand.inputFrom, who()]).toEqual([paid, spent, before.cards,
+        before.weapons, before.relics, before.tick, 2, 516, []]);
+    };
+    const stable = (gate: number) => {
+      unpicked();
+      const p = page();
+      expect([state.run.gateTick, c.ui().handMoment?.name, c.ui().handDetail ?? null, c.ui().handOpen ?? null,
+        p.faces, p.total, p.tools, p.lessons]).toEqual([gate, 'rest', null, pct === 150 ? 0 : null,
+        rest.faces, rest.total, rest.tools, rest.lessons]);
+      expect(target('card greatsword').id).toBe('card:1');
+      find(reroll, false);
+    };
+    expect(before.weapons.map(w => [w.item, w.rank])).toEqual([['greatsword', 1]]);
+    frame();
+    stable(518);
+    const origin = target('card greatsword').hit, away = target('card relic_lodestone').hit;
+    touch(3, 'pointerdown', origin, 1);
+    touch(3, 'pointermove', away, 4);
+    touch(3, 'pointermove', origin, 8);
+    touch(3, 'pointerup', origin, 12);
+    frame();
+    stable(519);
+    tap(4, target('card greatsword').hit);
+    const rank = ['diamond filled', 'diamond filled', ...Array(3).fill('diamond empty')];
+    if (pct === 150) {
+      frame();
+      unpicked();
+      const pane = target('card pane'), p = page();
+      expect([state.run.gateTick, c.ui().handMoment?.name, c.ui().handOpen, pane.id, xywh(pane.drawn),
+        p.total, p.faces.slice(0, 3)]).toEqual([520, 'rest', 1, 'card:1', boxes[3], 2, rest.faces.slice(0, 3)]);
+      expect(p.faces[3]).toMatchObject({ name: 'card pane', rim: 0, interior: 0, pips: rank });
+      expect(p.text.filter(t => inside(t.box, pane.drawn)).map(t => t.word)).toContain('Rank 1 to 2');
+      expect(read(sink.rendered!, 'greatsword', 0).art.filter(a => a.clear && inside(a.box, pane.drawn))).toHaveLength(1);
+      tap(5, pane.hit);
+    }
+    const gate = pct === 100 ? 519 : 520;
+    const fade = ticksOf(settingNumber(calm ? 'level_up_reduce_motion_fade_s' : 'level_up_choice_fall_s'));
+    const span = ticksOf(settingNumber('level_up_choice_s'));
+    expect([fade, span]).toEqual([9, 24]);
+    const faults: unknown[] = [], counts = [];
+    for (let step = 0; step < span; step++) {
+      frame();
+      const m = c.ui().handMoment!, p = page();
+      expect(m).toMatchObject({ name: 'choice', by: 'pick', chosen: 1, step, steps: span });
+      expect([state.run.gateTick, m.before?.map(k => k.item), m.parts.slotLit]).toEqual([gate, mixed, calm]);
+      unpicked();
+      // Invalid taps while locked must not queue another action or interrupt the fade.
+      if (step === 1) tap(6, away);
+      const standing = step < fade ? mixed : calm ? [] : ['greatsword'];
+      const names = standing.map(id => 'card ' + id);
+      if (pct === 150 && standing.length) names.push('card pane');
+      expect(p.faces.map(f => f.name)).toEqual(names);
+      counts.push(p.total);
+      for (const f of p.faces) {
+        const pane = f.name === 'card pane';
+        const card = pane ? m.before![1]! : m.before!.find(k => 'card ' + k.item === f.name)!;
+        const face = sink.rendered!.controls.find(k => !k.unseen && k.name === f.name)!;
+        if (pane) {
+          const b = face.drawn;
+          expect(face.id).toBe('card:1');
+          expect(b.x + b.width / 2).toBeCloseTo(759.5);
+          expect(b.y + b.height / 2).toBeCloseTo(479);
+        }
+        expect(p.text.filter(t => inside(t.box, face.drawn)).map(t => t.word))
+          .toContain(card.item === 'greatsword' ? 'Greatsword' : card.item === 'longbow' ? 'Longbow' : 'Lodestone');
+        expect(f.pips).toEqual(card.isNew ? ['diamond filled', ...Array(4).fill('diamond empty')] : rank);
+        if (f.rim !== Number(card.isNew) || f.interior) faults.push([step, f.name, f.rim, f.interior]);
+      }
+    }
+    frame();
+    expect([c.screen().id, state.run.overlay, c.ui().handMoment, state.run.gateTick, state.clock.tick,
+      actions(), who(), state.charges, state.stats.cards, state.build.relics, page().total])
+      .toEqual(['hud', null, null, gate + 1, before.tick + 1, [...paid, { type: 'pick', position: 1, tick: gate }],
+        pct === 100 ? pair : [FIRST_CARD], spent, before.cards + 1, before.relics, 0]);
+    expect(state.build.weapons.map(w => [w.item, w.rank])).toEqual([['greatsword', 2]]);
+    console.log('departure', JSON.stringify({ pct, calm, gate, counts, faults, actions: actions(), credit: who() }));
+    expect.soft(faults, 'displayed offer, rim and interior').toEqual([]);
+    expect(counts).toEqual(Array.from({ length: span }, (_, i) => i < fade ? 2 : 0));
   } finally {
     game.destroy();
     sink.shown = sink.rendered = null;
