@@ -9,7 +9,7 @@ import { topFileOf } from '../ui/hud-top';
 import { itemOf } from '../ui/item-art';
 import { bindHandCaption } from '../ui/binders/g2/hand-caption';
 import { bayCue } from './hand-bay-cue';
-import { fittedPick } from './hand-fitted-pick';
+import { denseRefit, fittedPick, fittedPress, rememberRefit } from './hand-fitted-pick';
 import { cloisterField } from '../ui/binders/g2/hand-cloister';
 import { xpNeed } from '../sim/cards/xp';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../ui/binders/teach_captions';
@@ -43,7 +43,7 @@ function crossing(from: number[], to: number[], floor: number, rim: number, t: n
 // returning clock. The submitted rows already have their single tags,
 // portraits and marked pips; the lesson plates and receipts end at lift.
 function openingChoice(file: LayoutFile, d: Parameters<typeof tablet>[1]): LayoutFile {
-  const { core, facts, state, room, view, flashing } = d;
+  const { core, facts, state, view, flashing } = d;
   const h = state?.run.overlay, m = facts.handMoment, screen = core.screen();
   if (!state || state !== core.state() || facts !== core.ui() || h?.kind !== 'hand' || h.banishAsk !== null
       || h.level !== 2 || h.cost !== xpNeed(h.level - 1) || state.xp.level !== h.level || state.xp.handsShown !== 1
@@ -56,33 +56,12 @@ function openingChoice(file: LayoutFile, d: Parameters<typeof tablet>[1]): Layou
       || m?.name !== 'choice' || m.chosen === null || m.step === null || m.parts.swap !== null
       || m.parts.slotLit !== core.options().reduceMotion || view !== core.view() || flashing !== core.flashing()) return file;
   const rest = liftedOpening(d), hud = topFileOf(core.layout(), 100);
-  const cut = file.elements.findIndex(e => e.name === 'title banner plate');
-  if (!rest || !hud || cut < 0 || JSON.stringify(file) !== JSON.stringify(
-    bound(screen.id, room.file, state, facts, true, room.sibling, view, flashing, 'presenter'))) return file;
-  const head = rest.elements.findIndex(e => e.name === 'head plate');
-  const plates = platesOf(rest.elements).map(p => p.plate);
-  if (head < 0 || plates.length !== 2) return file;
-  const body = structuredClone(rest.elements.slice(head).filter(e => !plates.includes(e)));
-  const rows = handCards(body), row = rows[m.chosen], card = h.cards[m.chosen];
-  const art = row?.children?.find(e => e.name.endsWith(' art'));
-  const slots = body.filter(e => e.part === 'slot.hud');
-  const target = card && generatedHudTarget(slots, state, card);
-  if (!target || !row?.box || !art?.picture || !art.box || itemOf(art.picture) !== card.item
-      || rows.length !== h.cards.length || rows.some((r, i) => r.name !== 'card ' + h.cards[i].item
-        || r.children?.filter(e => e.text_key === 'run.card.badge_new').length !== 1)) return file;
-  rows.forEach((r, i) => { r.control = 'card:' + i; });
-  const posed = boundHandFrame(body, m, { steady: flashing !== 'on', separateFlight: true });
-  for (const e of posed) if (e.name === 'head plate' || e.name === 'head pill') e.opacity = m.stage.words?.light ?? 0;
-  // The pulse expands the frame, leaving its contents fixed. Only the
-  // rim tags follow its top edge so their words keep straddling it.
-  const chosen = posed[body.indexOf(row)];
-  if (chosen?.box && chosen.box[1] < row.box[1]) {
-    for (const [i, tag] of (chosen.children ?? []).entries()) {
-      const restBox = row.children?.[i]?.box;
-      if (tag.box && restBox && restBox[1] < 0 && tag.name.startsWith('badge ')) tag.box[1] = restBox[1];
-    }
-  }
-  const elements = [...file.elements.slice(0, cut), ...posed];
+  const pose = rest && poseOpening(file, d, rest);
+  if (!pose || !hud) return file;
+  const { elements, row, art } = pose;
+  const slots = elements.filter(e => e.part === 'slot.hud');
+  const target = generatedHudTarget(slots, state, h.cards[m.chosen]);
+  if (!target || !art.box || !row.box) return file;
   const t = m.parts.flight;
   if (m.parts.slotLit) {
     elements.push({ name: art.name + ' slot lit', pin: target.pin, box: target.about,
@@ -102,6 +81,37 @@ function openingChoice(file: LayoutFile, d: Parameters<typeof tablet>[1]): Layou
     elements.push(settled);
   }
   return { ...file, elements };
+}
+
+// A reflow and a native opening share the pulse, not the flight proof.
+// Keep the live prefix (including the 125% HUD) and retire both lessons.
+function poseOpening(file: LayoutFile, d: Parameters<typeof tablet>[1], rest: LayoutFile) {
+  const { facts, state, room, view, flashing } = d, m = facts.handMoment, h = state?.run.overlay;
+  const cut = file.elements.findIndex(e => e.name === 'title banner plate');
+  const head = rest.elements.findIndex(e => e.name === 'head plate');
+  const plates = platesOf(rest.elements).map(p => p.plate);
+  if (!state || h?.kind !== 'hand' || m?.name !== 'choice' || m.chosen === null
+      || head < 0 || cut < 0 || plates.length !== 2 || JSON.stringify(file) !== JSON.stringify(
+        bound(HAND_STANDARD.id, room.file, state, facts, true, room.sibling, view, flashing, 'presenter'))) return null;
+  const body = structuredClone(rest.elements.slice(head).filter(e => !plates.includes(e)));
+  const rows = handCards(body), row = rows[m.chosen], card = h.cards[m.chosen];
+  const art = row?.children?.find(e => e.name.endsWith(' art'));
+  if (!card || !row?.box || !art?.picture || !art.box || itemOf(art.picture) !== card.item
+      || rows.length !== h.cards.length || rows.some((r, i) => r.name !== 'card ' + h.cards[i].item
+        || r.children?.filter(e => e.text_key === 'run.card.badge_new').length !== 1)) return null;
+  rows.forEach((r, i) => { r.control = 'card:' + i; });
+  const posed = boundHandFrame(body, m, { steady: flashing !== 'on', separateFlight: true });
+  for (const e of posed) if (e.name === 'head plate' || e.name === 'head pill') e.opacity = m.stage.words?.light ?? 0;
+  // The pulse expands the frame, leaving its contents fixed. Only the
+  // rim tags follow its top edge so their words keep straddling it.
+  const chosen = posed[body.indexOf(row)];
+  if (chosen?.box && chosen.box[1] < row.box[1]) {
+    for (const [i, tag] of (chosen.children ?? []).entries()) {
+      const restBox = row.children?.[i]?.box;
+      if (tag.box && restBox && restBox[1] < 0 && tag.name.startsWith('badge ')) tag.box[1] = restBox[1];
+    }
+  }
+  return { elements: [...file.elements.slice(0, cut), ...posed], row, art };
 }
 
 // A rest is unique to one accepted down. Never arm from an open sheet,
@@ -210,7 +220,7 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
   if (core.layout().family === 'ipad' && core.layout().scale < 1 && h?.kind === 'hand'
       && h.handNo === 1 && h.op === 1 && facts.handMoment?.name === 'choice'
       && options.overScene && options.deviceScale === core.window().deviceScale) {
-    const carried = fittedPick(ordinary, draw, crossing);
+    const carried = fittedPick(ordinary, draw, crossing, (file, d, rest) => poseOpening(file, d, rest)?.elements ?? null);
     if (carried) return { fitted: null, ordinary: carried };
   }
   const native = pct === 100 && core.window().deviceScale === 1;
@@ -252,8 +262,14 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
     openingPair.add(state);
     if (facts.handMode === 'pick' && facts.handMoment?.name === 'rest'
         && options.overScene && options.deviceScale === core.window().deviceScale) {
-      const fitted = reflowPair(ordinary, draw, keyOf);
-      if (fitted) return { fitted, ordinary };
+      const press = fittedPress(draw);
+      if (press) return { fitted: null, ordinary: press };
+      const fitted = (core.window().deviceScale === 1 || denseRefit(core)) && reflowPair(ordinary, draw, keyOf);
+      if (fitted) return { fitted: { ...fitted, seal(page: ReturnType<typeof compose>) {
+        const frame = fitted.seal(page);
+        if (frame) rememberRefit(frame, fitted.laid);
+        return frame;
+      } }, ordinary };
     }
   }
   // Only the opening touch fit can trade its covered strip for the live

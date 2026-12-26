@@ -351,6 +351,8 @@ function fit(ordinary: File, draw: Draw, projecting = false, entering = false, p
       || due?.moment !== HAND_MOMENTS.first || !same(due.keys, [FIRST_CARD, CARD_TOOLS])
       || screen.id !== HAND_STANDARD.id || screen.moment !== HAND_STANDARD.moment || lay.family !== family
       || (projecting ? !centredTablet({ layout: lay, window: core.window() })
+          && !(core.window().deviceScale === ref.pxPerPt && lay.scale < 1
+            && lay.block.width === lay.safe.width && lay.block.height === lay.safe.height)
         : lay.scale !== 1 || lay.pxPerUnit !== core.window().deviceScale || lay.widthPx !== ref.width * lay.pxPerUnit
           || lay.heightPx !== ref.height * lay.pxPerUnit || !same(blockRect(lay, safe), lay.safe))
       || !textScales().slice(0, 2).includes(source.text_scale) || pctOf(source.text_scale) !== pct
