@@ -9,6 +9,9 @@ import { topFileOf } from '../ui/hud-top';
 import { itemOf } from '../ui/item-art';
 import { bindHandCaption } from '../ui/binders/g2/hand-caption';
 import { bayCue } from './hand-bay-cue';
+import { grottoEntrance } from '../ui/binders/g2/hand-grotto';
+import { LiveLesson } from '../ui/run-moments';
+import { referenceSize } from '../ui/window-rule';
 import { denseRefit, fittedPick, fittedPress, rememberRefit } from './hand-fitted-pick';
 import { cloisterField } from '../ui/binders/g2/hand-cloister';
 import { xpNeed } from '../sim/cards/xp';
@@ -252,6 +255,29 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
         const seal = core.prepareHand(room.file, laid);
         if (seal) return { fitted: { laid, key, seal }, ordinary };
       }
+    }
+  }
+  // The Bay reader belongs to rest. Borrow just its measured lesson
+  // placement for the locked offer; never arm a landing or a read here.
+  if (pct === 150 && core.layout().family === 'ipad' && facts.handMoment?.name === 'entrance'
+      && state && h?.kind === 'hand' && h.handNo === 1 && h.op === 1 && h.banishAsk === null
+      && !state.run.pause && !state.run.frozen && !state.run.end && !state.xp.handQueue.length
+      && !draw.field && !draw.caption && facts.handOpen === 0 && facts.handMode === 'pick'
+      && !facts.handFocus && !facts.handDetail && !facts.controllerLost && !facts.handLessonBefore
+      && facts.lesson?.device === 'touch' && options.overScene && options.deviceScale === 1
+      && state === core.state() && facts === core.ui() && view === core.view() && flashing === core.flashing()
+      && !core.review && !core.fixed() && !core.halted() && !core.holding() && !core.asking()
+      && !core.banner() && !core.fading() && !core.refused() && !core.formRefused()) {
+    const live = LiveLesson.geometry(facts.lesson, state, facts), input = draw.command();
+    const ref = referenceSize('ipad'), win = core.window(), lay = core.layout();
+    const held = (moment: string) => loadedLayout(HAND_STANDARD.id, moment, 'ipad', pct);
+    if (live?.bayPresenter && live.layout === lay && live.window === win && live.textPct === pct
+        && win.touch && win.deviceScale === 1 && lay.scale === 1 && win.width === ref.width && win.height === ref.height
+        && !input.mixed && input.lastDevice === 'pointer' && input.fingerLast && input.touch?.on === null
+        && !input.rest && !input.taps.other(Number.NaN) && room.file === held(HAND_STANDARD.moment)) {
+      const still = { ...facts, handMoment: null };
+      const measure = bound(HAND_STANDARD.id, room.file, state, still, true, held, view, flashing);
+      ordinary = grottoEntrance(ordinary, measure, lay, win.deviceScale);
     }
   }
   if (core.layout().family === 'ipad' && facts.handMoment?.name === 'entrance'

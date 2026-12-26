@@ -113,6 +113,24 @@ function place(rest: LayoutFile, plate: LayoutElement, lay: WindowLayout, device
   return made;
 }
 
+// Only measure the side lane. A frame-free binding supplies even the
+// selectors not yet lit; none of its controls, ink or receipts go live.
+export function grottoEntrance(ordinary: LayoutFile, settled: LayoutFile, lay: WindowLayout, deviceScale: number) {
+  const file = (pct: number) => loadedLayout(screens[0], HAND_MOMENTS.first, 'ipad', pct);
+  const base = file(handRoomPct()), lesson = file(pctOf(ordinary.text_scale));
+  const owed = base && handRoom(base);
+  const single = (host: LayoutFile) => {
+    const plates = platesOf(host.elements);
+    return plates.length === 1 ? plates[0]!.plate : null;
+  };
+  const old = single(ordinary), measure = single(settled), given = lesson && single(lesson);
+  if (!owed || owed <= 0 || !old || !measure || !given || !ordinary.elements.includes(old)
+      || !settled.elements.includes(measure) || JSON.stringify(old) !== JSON.stringify(given)
+      || JSON.stringify(measure) !== JSON.stringify(given)) return ordinary;
+  const moved = place(settled, measure, lay, deviceScale, owed);
+  return moved ? { ...ordinary, elements: ordinary.elements.map(e => e === old ? moved : e) } : ordinary;
+}
+
 // The tablet publication has no keys member, not even an empty one.
 const tabletFields = ['screen', 'screen_id', 'shape', 'text_scale', 'device', 'moment', 'handNo', 'op', 'elements'];
 function tabletForm(value: unknown): value is Record<string, unknown> {
