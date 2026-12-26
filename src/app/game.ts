@@ -1518,11 +1518,22 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // this mouse's existing rest without changing that latch or any hit.
   const keepBare = () => mouse.held && !pick && soleFittedMouse() && core.ui().handMoment?.name === 'rest'
     && core.store.setting(MOUSE_MODE) === 'face';
-  const mouseFree = () => !stale && !handBlocked(null, keepBare()) && !galleryKeys.size && !lifts.sources().size
+  // Only the first ordinary departure can share its picture with a
+  // single active ride direction. A hand binding, lift, second key or
+  // fitted page still excludes it. Never use this to fit or take a hit.
+  const steeringOnly = () => {
+    const hand = core.state()?.run.overlay;
+    if (hand?.kind !== 'hand' || hand.handNo !== 1 || galleryKeys.size !== 1 || fittedMouseSource()) return false;
+    const [code] = galleryKeys, { x, y } = keys.steer();
+    return (x !== 0 || y !== 0) && keyIntent(code, 'hand', false, core.bindings()) === null;
+  };
+  const mouseFree = (flight = false) => !stale && !handBlocked(null, keepBare())
+    && (!galleryKeys.size || (flight && steeringOnly())) && !lifts.sources().size
     && !rest && !taps.other(Number.NaN) && !ordinaryContact()
     && (!composed || priorScreens.get(composed) === HAND_SCREEN || LIVE.includes(priorScreens.get(composed) ?? ''))
     && (margin.noOtherPointer() ? ((!pick && !lookingUpMouseRelease) || !!fittedMouseSource()) : soleFittedMouse());
   const mouseClear = () => lastDevice === 'pointer' && !fingerLast && mouse.at !== null && mouseFree();
+  const flightClear = () => lastDevice === 'pointer' && !fingerLast && mouse.at !== null && mouseFree(true);
   const upright = clerestoryRoute(core, () => {
     const input = tabletCommand();
     return { ...input, rest, page: composed, frame: handFrame, key: composedKey, stale,
@@ -1895,7 +1906,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     let mouseMotion = false;
     if (mouseFlight && facts.handMoment?.name !== 'rest') {
       const moved = !pc.plan && !driven && !plated && !fades && !troubled && !owedBefore && table === null
-        && facts === core.ui() && state === core.state() && !pick && !mouse.out && mouseClear()
+        && facts === core.ui() && state === core.state() && !pick && !mouse.out && flightClear()
         && forms.state(lay.family, pct) === 'held' && mouseFlight(laid, room.file, departing);
       if (moved) { laid = moved; mouseMotion = true; }
       else retireFlight();
@@ -3319,10 +3330,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // Read it before the normal device change; never fit a new page for down.
     const fromKeys = lastDevice === 'keys';
     const launch = e.pointerType === 'mouse' && e.button === MOUSE_LEFT && !pick && !mouse.out
-      && core.screen().id === HAND_SCREEN && core.store.textSizePct() === 150 && composed
+      && core.screen().id === HAND_SCREEN && (core.store.textSizePct() === 150
+        || (fromKeys && core.store.textSizePct() === 125)) && composed
       && submitted?.items === composed.items && samePicture()
       && (fromKeys ? keysThere && !fingerLast && !mouse.held && !fittedFirstHands.has(composed)
-        && margin.noOtherPointer() && mouseFree() : mouseClear())
+        && margin.noOtherPointer() && mouseFree(!e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) : mouseClear())
       ? mouseLaunch(core, composed, e, toCanvas(e), fromKeys) : null;
     const observed = margin.down(e, toCanvas(e));
     turnSeen();
@@ -3743,7 +3755,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
             facePoint = { client: { x: e.clientX, y: e.clientY }, at };
           }
           const source = fittedMouseSource();
-          if (lift && submitted && samePicture() && mouseClear())
+          if (lift && submitted && samePicture() && flightClear())
             mouseFlight = lift(e, hit.id, submitted.items, !!source && glassPicks.has(was));
           if (source && laidNow && handFrame?.current(source, composed) && mouseClear()) {
             releasePorch(core, source, laidNow.laid, hit.id, mouseClear);

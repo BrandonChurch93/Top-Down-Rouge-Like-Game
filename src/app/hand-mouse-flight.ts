@@ -1,4 +1,4 @@
-// PC150 Face uses the keys lesson, but a keys lesson is not a mouse press.
+// PC125/150 Face uses the keys lesson, but a keys lesson is not a mouse press.
 // Retain only a submitted origin; the ordinary hit path still owns the lift.
 import { views } from '../data/views';
 import { firstArcadePick } from '../ui/binders/g2/hand-arcade-wide';
@@ -30,6 +30,8 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
       || !!ui.lessonsSeen?.includes(FIRST_CARD) !== (h.handNo === 2)
       || layout.scale !== 0.5 || !fullComputerBlock(layout) || win.touch || win.deviceScale !== 1
       || !e.isPrimary || e.buttons !== 1 || !Number.isSafeInteger(e.pointerId) || e.pointerId <= 0) return null;
+  const pct = core.store.textSizePct();
+  if (pct !== 150 && !(pct === 125 && fromKeys && h.handNo === 1)) return null;
   const porch = h.handNo === 1 && !fromKeys;
   const pointer = e.pointerId, turns = core.turnsLaid(), cards = h.cards.slice();
   const hits = page.controls.filter(({ unseen, hit: r }) => !unseen && point.x >= r.x && point.y >= r.y
@@ -51,7 +53,7 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
   const live = () => core.state() === state && state.run.overlay === h && core.ui() === ui
     && core.window() === win && core.layout() === layout && turns === core.turnsLaid()
     && core.screen().id === HAND_STANDARD.id && core.screen().moment === HAND_STANDARD.moment
-    && core.store.textSizePct() === 150 && core.store.setting(MOUSE_MODE) === 'face'
+    && core.store.textSizePct() === pct && core.store.setting(MOUSE_MODE) === 'face'
     && !core.options().reduceMotion && core.flashing() === views.hitFlashMostPerS.order[0]
     && !core.fixed() && !core.holding() && !core.halted() && !core.asking() && !core.banner() && !core.fading()
     && core.review === null && !core.refused() && !core.formRefused() && !state.run.pause && !state.run.end
@@ -69,14 +71,14 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
     return (file: LayoutFile, source: LayoutFile, departing: boolean) => {
       const m = ui.handMoment;
       if (!live() || porch !== departing || ui.handFocus || state.run.gateTick !== gate
-          || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'computer', 150)
+          || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'computer', pct)
           || m?.name !== 'choice' || m.by !== 'pick' || m.chosen !== chosen || m.parts.slotLit || m.parts.swap
           || m.step === null || m.step < last || m.before?.length !== cards.length
           || cards.some((c, i) => c !== m.before![i])) return null;
       // Only a fitted mouse opening carries its own rows and caption.
       // The ordinary opening and Guild return use their native projection,
       // and must still match the submitted picture at the accepted lift.
-      const next = porch ? file : firstArcadePick(file, layout, state, ui, source, 150, 'full');
+      const next = porch ? file : firstArcadePick(file, layout, state, ui, source, pct, pct === 150 ? 'full' : null);
       if (!next) return null;
       const rows = next.elements.filter(k => k.role === 'row' && k.name === row.name);
       const face = rows[0], pictures = face?.children?.filter(k => k.picture && itemOf(k.picture) === card.item);
