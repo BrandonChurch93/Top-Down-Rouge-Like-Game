@@ -7,6 +7,7 @@ import { boundHandFrame } from '../ui/bound';
 import { HAND_STANDARD } from '../ui/flow';
 import { topFileOf } from '../ui/hud-top';
 import { itemOf } from '../ui/item-art';
+import handInputs from '../ui/lay-hand.inputs.json';
 import { loadedLayout, type LayoutElement, type LayoutFile } from '../ui/layouts';
 import { layoutWindow, referenceSize } from '../ui/window-rule';
 import type { Core } from './core';
@@ -93,6 +94,10 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
       || r.name !== 'card ' + cards[i].item || !cards[i].isNew || cards[i].held || cards[i].rank !== FIRST)) return null;
   // Hidden siblings must not renumber the remaining card.
   if (!sideways) rows.forEach((r, i) => { r.control = 'card:' + i; });
+  // Each fitted tool starts at its count plate. Reserve that lane even
+  // while fading, before applying the hand binder's cubic fall (H2).
+  const fallRoom = sideways ? body.filter(e => e.kind === 'tool' && !e.hidden && e.box)
+    .reduce((top, e) => Math.min(top, e.box![1]), Infinity) - handInputs.rule.rows_clear_pt : null;
   const roots = [...field, { ...shade }, ...gear, ...body];
   let launched = false;
   return (ordinary: LayoutFile, file: LayoutFile, touch: boolean): LayoutFile => {
@@ -130,6 +135,15 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
     // The fitted reading rows stand outside the cards. Fade each reading
     // with its owner, not with the last surviving offer.
     const posed = rows.map(row => elements[roots.indexOf(row)]);
+    if (fallRoom !== null) rows.forEach((row, i) => {
+      const moved = posed[i], fall = f.parts.cards[i].fall;
+      if (i === index || !fall || moved.hidden || !moved.box || !row.box) return;
+      const [, y, , height] = row.box;
+      const distance = Math.min(height / 4, fallRoom - y - height);
+      if (distance > 0) elements[roots.indexOf(row)] = {
+        ...moved, box: moved.box.map((v, axis) => axis === 1 ? y + distance * fall ** 3 : v),
+      };
+    });
     const painted = elements.map(e => {
       // Project as rows first, then retire the fitted touch targets without
       // changing their paint or carrying a grant into the choice.
