@@ -59,7 +59,7 @@ const inside = (a: Rect, b: Rect) => a.x >= b.x && a.y >= b.y && a.x + a.width <
   && a.y + a.height <= b.y + b.height;
 const xywh = (r: Rect) => [r.x, r.y, r.width, r.height];
 
-function read({ controls, items }: Composed) {
+function read({ controls, items }: Composed, weapon: string) {
   const pieces = (part: string) => items.flatMap(i =>
     i.kind !== 'text' && i.piece?.part === part && i.alpha > 0 ? [i] : []);
   const ink = (key: string) => items.flatMap(i => i.kind === 'text' && i.alpha * i.color.alpha > 0
@@ -82,14 +82,23 @@ function read({ controls, items }: Composed) {
     return under.length === 1 && (!i.clip || inside(i.rect, i.clip))
       ? [{ key, panel: xywh(under[0]!.rect), line: xywh(i.rect) }] : [];
   }));
-  const art = items.flatMap(i => i.kind !== 'text' && i.art?.address === itemAddress(lance) && i.alpha > 0
+  const text = items.flatMap(i => i.kind === 'text' && i.alpha * i.color.alpha > 0 && i.sizePx > 0
+    ? [{ word: clean(i.text), box: i.rect }] : []);
+  const art = items.flatMap(i => i.kind !== 'text' && i.art?.address === itemAddress(weapon) && i.alpha > 0
     ? [{ box: i.rect, alpha: i.alpha, clear: !i.clip || inside(i.rect, i.clip) }] : []);
   const slots = pieces('slot.hud').map(i => i.rect);
   return structuredClone({ faces, total: labels.length, labels: labels.map(i => [...xywh(i.rect), i.alpha]),
-    tools, icons, lessons, art, slots, rank: slots[1] ? pips(slots[1]) : [] });
+    tools, icons, lessons, art, slots, text, rank: slots[1] ? pips(slots[1]) : [] });
 }
 
-it('iPad 125: a fresh Lance pick carries the submitted first hand through Choice to its slot', async () => {
+const gap = (a: Rect, b: Rect) => Math.max(a.x - b.x - b.width, b.x - a.x - a.width,
+  a.y - b.y - b.height, b.y - a.y - a.height);
+
+it.each([
+  { route: 'FRESH', position: 0, weapon: lance },
+  { route: 'EARLY', position: 0, weapon: lance },
+  { route: 'FRESH', position: 1, weapon: 'blight_curse' },
+])('iPad 125: $route $weapon carries the submitted hand through Choice without covering words', async ({ route, position, weapon }) => {
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '' });
   const { createAppGame } = await import('../../src/app/game');
@@ -149,14 +158,24 @@ it('iPad 125: a fresh Lance pick carries the submitted first hand through Choice
       .toEqual([true, 1, 'ipad', 1, 125, false, 'on', 0.35]);
     send(1, 'menu.title.ride');
     send(1);
+    const card = 'card:' + position, locked: number[] = [];
     for (let n = 0; n < handLimit(); n++) {
       if (c.asking() || game.world().entering) await game.draw();
       frame();
       const m = c.ui().handMoment;
+      if (route === 'EARLY' && m?.name === 'entrance') {
+        const g = c.state()!.run.gateTick;
+        if (g === 638 || g === 640) {
+          locked.push(g);
+          send(2, g === 638 ? card : undefined);
+        }
+      }
       if (m?.name === 'rest') break;
     }
     const state = c.state()!, hand = state.run.overlay;
     if (hand?.kind !== 'hand') throw new Error('No earned hand');
+    expect(locked).toEqual(route === 'EARLY' ? [638, 640] : []);
+    expect(c.replay()!.inputs.filter(a => a.type === 'pick')).toEqual([]);
     const who = () => (c.ui().lessonsSeen ?? []).filter(k => pair.includes(k));
     const clock = () => [state.clock.tick, state.run.gateTick];
     expect([clock(), hand.handNo, hand.op, hand.level, c.ui().handMoment?.name, c.ui().lesson?.device,
@@ -167,8 +186,8 @@ it('iPad 125: a fresh Lance pick carries the submitted first hand through Choice
     const pos = before.weapons.length, gate = state.run.gateTick, start = c.replay()!.inputs.length;
     const actions = () => c.replay()!.inputs.slice(start);
     const shot = (step: number | string) => {
-      const page = read(sink.rendered!);
-      console.log('Lance', JSON.stringify({ step, clock: clock(), charges: state.charges, credit: who(),
+      const page = read(sink.rendered!, weapon);
+      console.log('Choice', JSON.stringify({ route, weapon, step, clock: clock(), charges: state.charges, credit: who(),
         actions: actions(), weapons: state.build.weapons.map(w => [w.item, w.rank]), cards: state.stats.cards,
         parts: c.ui().handMoment?.parts, ...page }));
       return page;
@@ -178,11 +197,13 @@ it('iPad 125: a fresh Lance pick carries the submitted first hand through Choice
       rest.tools.length, rest.faces.map(f => [f.rim, f.interior])])
       .toEqual([1, 12, 1, 3, pair, 4, [[1, 0], [1, 0], [1, 0]]]);
     const target = rest.slots[pos]!;
-    expect(find('card:0').name).toBe('card ' + lance);
-    expect(inside(rest.art[0]!.box, find('card:0').drawn)).toBe(true);
-    send(2, 'card:0');
+    expect(find(card).name).toBe('card ' + weapon);
+    expect(inside(rest.art[0]!.box, find(card).drawn)).toBe(true);
+    send(3, card);
+    frame();
+    expect(clock()).toEqual([621, 643]);
     expect(actions()).toEqual([]);
-    send(2);
+    send(3);
     const wait = settingNumber('level_up_choice_fly_from_s');
     const fly = ticksOf(wait), land = ticksOf(wait + settingNumber('level_up_choice_fly_s'));
     const steps = ticksOf(settingNumber('level_up_choice_s')), fall = ticksOf(settingNumber('level_up_choice_fall_s'));
@@ -193,13 +214,14 @@ it('iPad 125: a fresh Lance pick carries the submitted first hand through Choice
       frame();
       const m = c.ui().handMoment, page = shot(n);
       shots.push(page);
-      expect(m).toMatchObject({ name: 'choice', chosen: 0, by: 'pick', step: n, steps });
+      expect(m).toMatchObject({ name: 'choice', chosen: position, by: 'pick', step: n, steps });
       const record = (why: string) => faults.set(why, [...(faults.get(why) ?? []), n]);
       if (!same([clock(), actions(), who(), state.charges, state.stats.cards, state.build.weapons],
-        [[621, gate], [], [], before.charges, before.cards, before.weapons])) record('early action, credit or time');
+        [[621, gate + 1], [], [], before.charges, before.cards, before.weapons])) record('early action, credit or time');
       // Let the pulse and the fall move the faces. Follow the actual painted
       // edges, not their resting coordinates or a renumbered control.
-      const standing = n < fall ? rest.faces : rest.faces.slice(0, 1);
+      const standing = n < fall ? rest.faces : [rest.faces[position]!];
+      if (!n && !same(page.labels, rest.labels)) record('rim moved at release');
       if (!same(page.faces.map(f => f.name), standing.map(f => f.name))) record('wrong facing cards');
       if (page.total !== standing.length || page.faces.some(f => f.rim !== 1 || f.interior !== 0))
         record('not one New per exposed rim');
@@ -210,15 +232,22 @@ it('iPad 125: a fresh Lance pick carries the submitted first hand through Choice
       if (!same(page.tools, n < fall ? rest.tools : []) || !same(places(page), n < fall ? places(rest) : []))
         record('tool geometry changed before fade or survived it');
       if (!same(page.slots, rest.slots)) record('HUD slots moved');
-      if (page.art.length !== 1 + Number(n >= fly && n <= land)) record('wrong Lance count');
+      if (page.art.length !== 1 + Number(n >= fly && n <= land)) record('wrong weapon count');
+      if (n >= fly && n <= land) {
+        const cue = page.art.at(-1)!;
+        for (const ink of page.text) if (gap(cue.box, ink.box) < 2) record('flight across ' + ink.word);
+        for (const { key, panel: [x, y, width, height] } of page.lessons)
+          if (gap(cue.box, { x, y, width, height }) < 2) record('flight across ' + key);
+      }
     }
     frame();
     const hud = shot('close');
     expect([c.screen().id, state.run.overlay, c.ui().handMoment, actions(), who(), state.charges, state.stats.cards])
-      .toEqual(['hud', null, null, [{ type: 'pick', position: 0, tick: gate }], pair, before.charges, before.cards + 1]);
+      .toEqual(['hud', null, null, [{ type: 'pick', position, tick: gate + 1 }], pair, before.charges, before.cards + 1]);
+    expect(clock()).toEqual([622, 644]);
     expect(state.build.weapons.slice(0, pos)).toEqual(before.weapons);
     expect(state.build.weapons).toHaveLength(pos + 1);
-    expect(state.build.weapons[pos]).toMatchObject({ item: lance, rank: 1 });
+    expect(state.build.weapons[pos]).toMatchObject({ item: weapon, rank: 1 });
     expect(hud.slots).toEqual(rest.slots);
     expect(hud.art).toHaveLength(1);
     const arrival = hud.art[0]!;

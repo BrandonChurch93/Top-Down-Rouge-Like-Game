@@ -8,6 +8,7 @@ import { settingNumber, settingNumbers } from '../../../data/index';
 import styles from '../../../data/ui/styles.json';
 import { views } from '../../../data/views';
 import { toolTold, type ToolTold } from '../../../sim/cards/told';
+import { ticksOf } from '../../../sim/contract/ticks';
 import { iconWidth } from '../../beside';
 import { bound, boundHandFrame } from '../../bound';
 import type { Line } from '../../card-lines';
@@ -482,10 +483,29 @@ function submittedChoiceBody(laid: File) {
   return body;
 }
 
+// The flying copy shrinks toward the top-left slots. Its right edge
+// retreats, so the earliest possible contact with the rim needs the
+// most room. The whole vacant slot bounds the eventual inset picture.
+function clearFlight(row: E, from: number[], slot: number[], step: number, source: File) {
+  const tags = children(row).filter(e => e.box && y(e) < 0 && e.name.startsWith('badge '));
+  const first = tags[0], last = tags.at(-1);
+  if (!first || !last || !step) return;
+  const [left, top, width] = from, [to, up, size] = slot;
+  const edge = left + width, retreat = edge - (to + size);
+  const reach = top - (y(row) + foot(first) + clear);
+  if (retreat < 0 || reach < 0 || top - up <= reach) return;
+  const shift = Math.ceil(edge - retreat * reach / (top - up) + clear - (x(row) + x(first)));
+  if (shift <= 0 || end(last) + shift > w(row) - Math.ceil(kitInset(row, source))) return;
+  // Use the lead-in, then hold through the fade. Move the pills and
+  // their words as one on this frame's copy, never the submitted hand.
+  const t = Math.min(1, step / ticksOf(settingNumber('level_up_choice_fly_from_s')));
+  for (const tag of tags) tag.box![0] += shift * t * t * (3 - 2 * t);
+}
+
 // Apply the schedule to the submitted rows, not to the larger ordinary
 // cards. The live prefix still owns the dim, XP, returning clock and gear.
 // The existing slot proof below owns the only flight and arrival.
-function choiceBody(file: File, d: Draw, start: WeaponRest): File {
+function choiceBody(file: File, d: Draw, start: WeaponRest, slot: number[]) {
   const m = d.facts.handMoment;
   if (!start.body || d.core.options().reduceMotion || !m || m.name !== 'choice'
       || m.parts.cards.length !== start.cards.length || d.view !== d.core.view()
@@ -496,6 +516,10 @@ function choiceBody(file: File, d: Draw, start: WeaponRest): File {
   const body = structuredClone(start.body), rows = handCards(body);
   const lower = platesOf(body)[1]?.plate;
   if (!lower || rows.length !== start.cards.length) return file;
+  if (m.chosen !== null && m.step !== null) {
+    const art = start.pictures[m.chosen];
+    if (art) clearFlight(rows[m.chosen]!, art.from, slot, m.step, start.source);
+  }
   const posed = boundHandFrame(body, m, { steady: d.flashing !== views.hitFlashMostPerS.order[0], separateFlight: true });
   for (const e of posed) if (e.name === 'head plate' || e.name === 'head pill') e.opacity = m.stage.words?.light ?? 0;
   for (const [i, row] of rows.entries()) {
@@ -562,7 +586,7 @@ export function traceryChoice(file: File, d: Draw): File {
   else flights.set(before, { start, chosen, gate: state.run.gateTick, last: step });
   if (!slotLit && t === null) {
     const settled = settledPicture(m, state, file.elements, start.source, art, target);
-    const posed = choiceBody(file, d, start);
+    const posed = choiceBody(file, d, start, target.to);
     return settled ? { ...posed, elements: [...posed.elements, settled] } : posed;
   }
   // fit proves blockRect(layout, safe) equals layout.safe. With the same
@@ -577,7 +601,7 @@ export function traceryChoice(file: File, d: Draw): File {
     const s = t * t * (3 - 2 * t);
     cue.box = art.from.map((a, i) => a + (to[i] - a) * s);
   }
-  const posed = slotLit ? file : choiceBody(file, d, start);
+  const posed = slotLit ? file : choiceBody(file, d, start, target.to);
   return { ...posed, elements: [...posed.elements, cue] };
 }
 
