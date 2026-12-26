@@ -188,7 +188,7 @@ function card(file: LayoutFile, o: Face, host: E, x: number, y: number, cw: numb
     // neither the pip positions nor the start of the attack.
     if (element) {
       rows(element, file);
-      if (!insetDeal || inspecting) children.push(element);
+      if (inspecting) children.push(element);
     }
     let bottom = Math.max(...children.map(foot), element ? foot(element) : 0);
     // Both inset deals need the full dark band for two-line attacks.
@@ -197,7 +197,7 @@ function card(file: LayoutFile, o: Face, host: E, x: number, y: number, cw: numb
       bottom += clear;
       children.push({ name: 'attack ground', fill: p.shade_fill, box: [0, bottom, cw, h - band - bottom] });
     }
-    function paragraph(l: Line, z: number, limit: number) {
+    function paragraph(l: Line, z: number, limit: number, visible = true) {
       const style = insetDeal ? 'small' : 'ink_text';
       const lead = p.line_height, pitch = z * lead, weight = styles.styles[style].weight;
       const e = text(fact(l), style, z, [side, 0, inner, limit * pitch], limit, lead);
@@ -217,11 +217,11 @@ function card(file: LayoutFile, o: Face, host: E, x: number, y: number, cw: numb
       const low = Math.max(b[3] * k, base + snap + Math.ceil(depth) + Math.ceil(tail)) + Math.max(0, shift);
       b[1] = bottom + Math.max(step, clear) - high / k;
       bottom = b[1] + low / k;
-      children.push(e);
+      if (visible) children.push(e);
     }
     paragraph(o.effect, f.line_pt * scale, insetDeal ? f.line_lines : f.line_lines + 1);
-    // Only the uncut second deal prints a gain here.
-    if (second && o.mount && !banded) paragraph(o.mount.gains, size, f.line_lines);
+    // Reserve the uncut gain even when only the attack is showing.
+    if (second && o.mount && !banded) paragraph(o.mount.gains, size, f.line_lines, inspecting);
     need(bottom + band + plan.foot.clear_pt <= h, 'card foot ' + id + ': ' + bottom + '/' + h);
     children.push(...tags);
     for (const e of children) if (e.style) rows(e, file);
