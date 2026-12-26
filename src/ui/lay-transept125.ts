@@ -363,11 +363,10 @@ function spentLane(file: LayoutFile, original: LayoutFile, state: State, ui: Run
     && due === null && !platesOf(original.elements).length, 'outside second earn');
   if (inset) spentPublication(lay);
   return (title, pill, gearEnd, gearFoot) => {
-    // No caption or phantom lesson lane. Balance pill-to-tag against
-    // frame-to-count without lifting a single tag into the carried gear.
-    // On the reference inset the returned touch hint, not the tag,
-    // supplies the upper edge even when an inspection borrows its room.
-    if (inset) return spentHint(file, lay, title, pill, gearEnd, gearFoot);
+    // On the ordinary phone and the reference inset, balance from the
+    // reminder even while a held reading borrows its room. The uncut
+    // native deal still measures from the tags.
+    if (inset || lay.pxPerUnit === 1) return spentHint(file, lay, title, pill, gearEnd, gearFoot);
     const tag = half(Math.max(gearFoot + clear, foot(pill) + guard));
     pill.box![1] += tag - guard - foot(pill);
     need(pill.box![0] >= gearEnd + clear, 'level over gear');
