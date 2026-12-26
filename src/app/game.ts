@@ -116,6 +116,7 @@ import { revivePatch } from '../ui/revive-patch';
 import { roomUnderBanner } from '../ui/binders/g2/banner-room';
 import { handQuay } from './hand-quay';
 import { handPortico } from './hand-portico';
+import { openingBadges } from './hand-opening-badges';
 import { cancelDeparture, releasePorch } from './hand-porch';
 import { handSconce } from './hand-sconce';
 import { underSaveBanner } from '../ui/save-banner';
@@ -1828,6 +1829,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         }, keyOf);
         return pc.plan?.laid ?? null;
       });
+      // Portico has retired any departure. Only the unprojected first
+      // entrance can still carry a rank caption under its own New tag.
+      if (!pc.plan && laid === pc.ordinary && (pct === 125 || pct === 150)
+          && screen.moment === HAND_STANDARD.moment && facts === core.ui() && state === core.state()
+          && core.ui().handMoment?.name === 'entrance' && lastDevice === 'keys' && !mixedContact())
+        laid = openingBadges(core, room.file, laid, lay);
     }
     const departing = !pc.plan && laid !== pc.ordinary && core.ui().handMoment?.name === 'choice';
     // act queues the pick. A lookup before the step still sees the

@@ -372,6 +372,45 @@ function caption(held: LayoutFile, key: string, moment: string, scale: number, r
   return placed({ ...original, children }, 0, 0, w, h);
 }
 
+// An ordinary mixed deal has no room in the centre. Borrow only the
+// caption and the two side bays, never Balcony's rail or its card cuts.
+export function mixedCaption(file: LayoutFile, held: LayoutFile, base: LayoutFile, first: boolean): El | null {
+  try {
+    const find = (name: string) => boxed(one(file.elements.filter(e => e.name === name)));
+    const gutter = find('experience bar').box[0];
+    const rows = handCards(file.elements).map(boxed);
+    const buttons = file.elements.filter(e => e.kind === 'tool' && show(e)).map(boxed);
+    check(gutter > 0 && rows.length === 3 && buttons.length === tools.order.length
+      && buttons.every((e, i) => e.name === 'tool ' + tools.order[i]));
+    const scale = textScales().at(-1)!;
+    if (first) {
+      const right = across - gutter;
+      const left = Math.max(end(find('title banner plate')), end(find('title banner counter'))) + gap;
+      const plate = caption(held, FIRST_CARD, HAND_MOMENTS.first, scale, right - left);
+      // As in Tympanum, keep the native single-line frame and check
+      // its actual ink inset. Leave the Text 100 gap above the tags.
+      const native = boxed(one(platesOf(held.elements)).plate);
+      const line = child(plate, e => e.text_key === FIRST_CARD);
+      const ink = inkAir(line, held), inset = (height(native) - height(line)) / 2;
+      check(line.lines === 1 && inset >= 0 && inset + Math.min(ink.over, ink.under) >= kitInset(plate, held));
+      const y = foot(find('Pause')) + ring + gap;
+      const above = placed({ ...plate, children: plate.children!.map(boxed).map(k =>
+        move(k, k.box[0], (height(native) - height(k)) / 2)) }, right - width(plate), y, width(plate), height(native));
+      const room = handRoom(base);
+      check(room && room > 0 && (handRoom({ elements: [...file.elements, above] }) ?? 0) >= room);
+      return above;
+    }
+    const bay = Math.min(...buttons.map(b => b.box[0])) - ring - gap - gutter;
+    const below = caption(held, CARD_TOOLS, HAND_MOMENTS.second, scale, bay);
+    const top = Math.max(...rows.map(foot)) + ring + gap;
+    check(child(below, e => e.text_key === CARD_TOOLS).lines === 2 && top + height(below) <= high - gap);
+    return move(below, gutter, top);
+  } catch (error) {
+    if (error === unavailable) return null;
+    throw error;
+  }
+}
+
 function plan(f: Cut, landing?: Landing, finish?: Finish, mouse = false): LayoutFile {
   const cold = ordinary in f;
   const { source, carried, state, ui, layout, first, second, base } = f;

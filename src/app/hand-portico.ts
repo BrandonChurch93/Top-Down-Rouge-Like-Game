@@ -3,10 +3,11 @@
 import { firstHandLesson, handRoomPct } from '../ui/binders/first-hand-lesson';
 import type { Roomed } from '../ui/binders/g2/banner-room';
 import { firstArcadePick, wideArcade } from '../ui/binders/g2/hand-arcade-wide';
+import { mixedCaption } from '../ui/binders/g2/hand-balcony';
 import { mouseTympanum } from '../ui/binders/g2/hand-tympanum';
 import { vaultHand } from '../ui/binders/g2/hand-vault';
 import { handCards } from '../ui/binders/hand-parts';
-import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS } from '../ui/binders/teach_captions';
+import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, platesOf } from '../ui/binders/teach_captions';
 import { compose, type Composed, type ComposeOptions } from '../ui/compose';
 import { HAND_STANDARD, type ScreenNow } from '../ui/flow';
 import inputs from '../ui/lay-hand.inputs.json';
@@ -15,7 +16,7 @@ import { loadedLayout, type LayoutFile } from '../ui/layouts';
 import { needOf } from '../ui/own-words';
 import { LiveLesson } from '../ui/run-moments';
 import { kitInset } from '../ui/sheet-inset';
-import { unitsPerPt, type Rect } from '../ui/window-rule';
+import { referenceSize, unitsPerPt, type Rect } from '../ui/window-rule';
 import { words } from '../ui/words';
 import type { Core } from './core';
 import { handPorch, leavingPorch, pcButtons } from './hand-porch';
@@ -137,6 +138,61 @@ function mouseReading(input: Portico): LayoutFile {
   return current() ? next : carried;
 }
 
+// The wider reading declined. Only decorate the untouched settled deal;
+// a plate cannot own a target, move a launch point or issue its own credit.
+function largeLesson(input: Portico, ordinary: LayoutFile): LayoutFile {
+  const { core, layout, screen, state, ui, options } = input;
+  const keys = input.keyboard?.(), h = state?.run.overlay, m = ui.handMoment;
+  if (keys?.lastDevice !== 'keys' || keys.mixed || input.contact || input.mouse || core.review !== null
+      || screen.moment !== HAND_STANDARD.moment || ui.lesson?.device !== 'keys' || ui.handDetail
+      || ui.handOpen != null || ui.handLessonBefore || (ui.handFocus && !('card' in ui.handFocus))
+      || !state || h?.kind !== 'hand' || (h.handNo !== 1 && h.handNo !== 2) || h.op !== 1 || h.banishAsk !== null
+      || h.level !== h.handNo + 1 || state.xp.level !== h.level || state.xp.handsShown !== h.handNo
+      || state.xp.handQueue.length || state.run.end || state.run.pause || state.run.frozen || state.run.gateTick < h.inputFrom
+      || ui.handChain?.from !== 1 || ui.handChain.to !== 1 || m?.name !== 'rest' || m.before || m.parts.swap
+      || m.chosen !== null || m.parts.tools !== 1 || m.parts.cards.length !== 3
+      || m.parts.cards.some(c => c.rise !== 1 || c.light !== 1 || c.fall !== 0 || c.pulse !== null)
+      || h.cards.length !== 3 || h.cards.some(c => !c.item || c.held || (c.kind !== 'weapon' && c.kind !== 'relic')
+        || (h.handNo === 1 && !c.isNew))
+      || !h.cards.some(c => c.kind === 'weapon') || !h.cards.some(c => c.kind === 'relic')
+      || ordinary.screen !== input.room.file.screen || ordinary.shape !== 'computer' || ordinary.text_scale !== 1.5
+      || 'lessonLane' in ordinary || platesOf(ordinary.elements).length) return ordinary;
+  const live = LiveLesson.geometry(ui.lesson, state, ui);
+  if (!live || live.layout !== layout || live.window !== core.window() || live.textPct !== 150
+      || live.window.touch || live.window.deviceScale !== 1) return ordinary;
+  // Exact integer aspect, before scale multiplies back (992 can come
+  // back a fraction high). Not a tolerance on gutters or a rail permit.
+  const { widthPx: w, heightPx: hPx, scale, safe, block } = layout, ref = referenceSize('computer');
+  if (!Number.isInteger(w) || !Number.isInteger(hPx) || w * ref.height !== hPx * ref.width
+      || scale !== w / ref.width || layout.pxPerUnit !== scale || scale < 0.5 || scale >= 1
+      || Object.values(layout.insetsPx).some(v => v !== 0) || safe.x || safe.y || safe.width !== w || safe.height !== hPx
+      || block.x || block.y || block.width !== ref.width * scale || block.height !== ref.height * scale) return ordinary;
+  const first = h.handNo === 1, due = firstHandLesson(state, ui);
+  if (!due || (first ? due.moment !== HAND_MOMENTS.first || due.keys.length !== 2
+      || due.keys[0] !== FIRST_CARD || due.keys[1] !== CARD_TOOLS
+    : due.moment !== HAND_MOMENTS.second || due.keys.length !== 1 || due.keys[0] !== CARD_TOOLS
+      || !ui.lessonsSeen?.includes(FIRST_CARD))) return ordinary;
+  const held = loadedLayout('teach_captions', due.moment, layout.family, 150);
+  const base = loadedLayout('teach_captions', HAND_MOMENTS.first, layout.family, handRoomPct());
+  const plate = held && base && mixedCaption(ordinary, held, base, first);
+  if (!plate) return ordinary;
+  const next = { ...ordinary, elements: [...ordinary.elements, plate] };
+  const page = compose(next, layout, options);
+  const area = page.items.find(i => i.kind === 'rect' && i.piece?.part === plate.part && i.alpha > 0)?.rect;
+  if (!area || area.x < 0 || area.y < 0 || area.x + area.width > w || area.y + area.height > hPx) return ordinary;
+  const gap = inputs.rule.rows_clear_pt * unitsPerPt(layout.family) * layout.pxPerUnit;
+  const clear = (r: Rect) => area.x + area.width + gap <= r.x || r.x + r.width + gap <= area.x
+    || area.y + area.height + gap <= r.y || r.y + r.height + gap <= area.y;
+  if (!page.controls.every(c => clear(c.hit) && clear(c.drawn) && c.over.every(i => clear(i.rect)))) return ordinary;
+  const labels = page.items.filter(i => i.kind === 'text' && i.text.replace(/\s+/g, ' ').trim() === words(due.keys[0]));
+  const label = labels[0];
+  if (labels.length !== 1 || label?.kind !== 'text' || !label.alpha || !label.color.alpha || label.clip
+      || (label.fit ?? 1) !== 1 || (label.told?.length ?? 1) !== (first ? 1 : 2)
+      || label.rect.x < area.x || label.rect.y < area.y || label.rect.x + label.rect.width > area.x + area.width
+      || label.rect.y + label.rect.height > area.y + area.height) return ordinary;
+  return next;
+}
+
 /** Supply the normal unplated, undriven, non-fading held frame only.
  * Never ask for forms here, retain a bound host, or issue a receipt. */
 export function handPortico(input: Portico,
@@ -146,11 +202,13 @@ export function handPortico(input: Portico,
   const gallery = pct === 150 && (project || input.mouse) && !input.contact
     && state?.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 1 && state.run.overlay.op === 1
     && (ui.lesson?.device === 'keys' || (screen.moment === HAND_STANDARD.moment && !!pcButtons(core)));
+  const later = pct === 150 && project && !input.mouse && !input.contact && ui.lesson?.device === 'keys'
+    && ui.handMoment?.name === 'rest' && state?.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 2;
   const reading = project && state?.run.overlay?.kind === 'hand'
     && (state.run.overlay.handNo === 1 || (pct !== 150 && state.run.overlay.handNo === 2))
     && !input.contact && !ui.handDetail && ui.lesson?.device === 'keys'
     && (!ui.handFocus || 'card' in ui.handFocus) && screen.moment === HAND_STANDARD.moment && core.review === null;
-  if ((pct !== 125 && !gallery && !(pct === 100 && reading)) || layout.family !== 'computer' || screen.id !== HAND_STANDARD.id || !screen.moment
+  if ((pct !== 125 && !gallery && !later && !(pct === 100 && reading)) || layout.family !== 'computer' || screen.id !== HAND_STANDARD.id || !screen.moment
       || !state || state !== core.state() || ui !== core.ui() || layout !== core.layout()
       || input.view !== core.view() || input.flashing !== core.flashing()
       || core.fixed() || core.holding() || core.halted() || core.asking() || core.banner() || core.fading()
@@ -185,7 +243,7 @@ export function handPortico(input: Portico,
   // Keep the native first plate. Mouse uses ordinary preparation and
   // submission, never the keyboard/controller rail or Vault's 125 pair.
   if (pct === 150 && input.mouse) return mouseReading(input);
-  if (pct === 150) return project?.(input, carried) ?? decorate(carried);
+  if (pct === 150) return (later ? null : project?.(input, carried)) ?? largeLesson(input, decorate(carried));
   const lesson = (moment: string, size = pct) => loadedLayout('teach_captions', moment, layout.family, size);
   const trial = vaultHand(file, state, ui, lesson(HAND_MOMENTS.first),
     lesson(HAND_MOMENTS.second), lesson(HAND_MOMENTS.first, handRoomPct()));
