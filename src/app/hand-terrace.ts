@@ -447,6 +447,8 @@ function place(original: LayoutFile, draw: Draw, keyOf: (file: LayoutFile) => st
   // only its detached hosts, before keying, depth assignment and sealing.
   const paid = renewal?.file ?? (!refill && paidHand(original, draw, laid));
   if (paid) laid.elements = paid.elements;
+  // Quiet native gear is visual only. Keep Aisle's existing touch checks.
+  const paidContact = !!paid && (textPct !== handRoomPct() || !core.options().reduceMotion);
   const caption = refill && draw.caption ? captionRows(original, laid, draw, input, display) : null;
   // Evidence only for this final pass. Never turn a display read into a Touch.
   const field = draw.field && textPct === handRoomPct() ? draw.field(laid, draw, original,
@@ -480,9 +482,9 @@ function place(original: LayoutFile, draw: Draw, keyOf: (file: LayoutFile) => st
     }
     const hand = state.run.overlay;
     const opening = textPct === handRoomPct() && !!field && hand?.kind === 'hand' && hand.handNo === 1 && hand.op === 1;
-    const frame = once ? protect(core, room.file, page, raw, once, command, facts, input, refill, !!paid, opening) : null;
+    const frame = once ? protect(core, room.file, page, raw, once, command, facts, input, refill, paidContact, opening) : null;
     const outgoing = opening || (textPct === 125 && hand?.kind === 'hand' && hand.handNo === 1 && hand.op === 1);
-    if (frame && (paid || outgoing) && !input.rest && !facts.handDetail)
+    if (frame && (paidContact || outgoing) && !input.rest && !facts.handDetail)
       paidRests.set(frame, { draw: { ...draw, page: null, frame: null }, laid, submitted: renewal?.submitted });
     if (frame && caption) captions.set(frame, caption.signatures);
     return frame;

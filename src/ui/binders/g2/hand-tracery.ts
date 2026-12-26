@@ -1128,13 +1128,14 @@ const redraws = new WeakMap<Ride, Redraw>();
 
 // Op two alone also admits a refill. Require the actual paid swap's
 // replacement array, on the same ride, with its spent state still intact.
-function sameRedraw(d: Draw, paid: Redraw) {
+function sameRedraw(d: Draw, paid: Redraw, aisle?: File) {
   const { state, core, facts } = d, h = state?.run.overlay;
   return !!state && h?.kind === 'hand' && paid === redraws.get(facts) && state === paid.state
     && h === paid.hand && h.cards === paid.next && h.op === FIRST + 1 && h.handNo === FIRST
     && !state.build.banished.length && !state.charges.reroll && !state.xp.handQueue.length
     && replacement(state, h.cards, core, !!paid.native)
-    && state.run.gateTick >= h.inputFrom && (paid.tablet ? nativeTablet(d) : core.store.textSizePct() === 125)
+    && state.run.gateTick >= h.inputFrom
+    && (paid.tablet ? (aisle ? nativeGeometry(d) : nativeTablet(d)) : core.store.textSizePct() === 125)
     && paid.calm === core.options().reduceMotion
     && paid.win === core.window() && paid.layout === core.layout() && paid.source === d.room.file
     && paid.turns === core.turnsLaid() && paid.stamp === weaponStamp(core);
@@ -1204,9 +1205,9 @@ export function paidHand(ordinary: File, d: Draw, aisle?: File) {
 
 function paidFit(ordinary: File, d: Draw, renewal?: Redraw, aisle?: File) {
   const { core, state, facts } = d, m = facts.handMoment, hand = state?.run.overlay;
-  // A paid reroll fades the faces in both modes. Only the locked
-  // pictures share the fit; a quiet deal cannot authorize a landing.
-  const tablet = m?.name === 'swap' || m?.name === 'settle' ? nativeGeometry(d) : nativeTablet(d);
+  // Both modes keep the rows through the redraw and the Aisle rest.
+  // A quiet picture does not authorize a landing or a resume.
+  const tablet = m?.name === 'swap' || m?.name === 'settle' || aisle ? nativeGeometry(d) : nativeTablet(d);
   if (!state || hand?.kind !== 'hand' || hand.handNo !== FIRST || hand.op !== FIRST + 1
       || state.build.banished.length || state.charges.reroll !== 0 || state.xp.handQueue.length
       || state.xp.handsShown !== hand.handNo || state.xp.level !== hand.level || !core.handSubmittedPair()
@@ -1234,7 +1235,7 @@ function paidFit(ordinary: File, d: Draw, renewal?: Redraw, aisle?: File) {
   if (tablet !== paid.tablet) return null;
   // At native Text Aisle must prove the rest again: unlike the locked
   // pictures, it owns all live targets and the sheet before we add gear.
-  if (tablet && (!paid.native || renewal || (m.name === 'rest' && (!aisle || !sameRedraw(d, paid))))) return null;
+  if (tablet && (!paid.native || renewal || (m.name === 'rest' && (!aisle || !sameRedraw(d, paid, aisle))))) return null;
   const fitted = tablet ? nativeRows(ordinary, d, paid.native, aisle) : fit(ordinary, d, false, false, paid);
   if (tablet && fitted && slotStamp(choiceSlots(fitted, true)) !== paid.slots) return null;
   if ((fitted || (paid.calm && hand.cards.every(c => c.isNew))) && m.name === 'swap') redraws.set(facts, paid);
