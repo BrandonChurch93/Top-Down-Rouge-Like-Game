@@ -25,6 +25,8 @@ import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, platesOf } from '../teach_caption
 import { captureHandFaces } from './hand-face';
 import { arcadePickCue } from './hand-flight';
 import { guildMotionLayer } from './hand-guild';
+import { densePickBlock } from './hand-pick-block';
+import type { WindowSpec } from '../../../core/window';
 
 const { width, height } = referenceSize('computer'), pt = unitsPerPt('computer');
 const { picks, rule, tools } = inputs;
@@ -292,11 +294,12 @@ function largeDeal(file: LayoutFile, source: LayoutFile, layout: WindowLayout, s
 // the outgoing deal. Its lesson plates have retired, not its gear. Replace
 // the exposed panel and its cue together, or leave the entire binding alone.
 export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: State, ui: RunUiFacts, source: LayoutFile,
-  pct = 100, largeMotion: 'full' | 'calm' | null = null) {
+  pct = 100, largeMotion: 'full' | 'calm' | null = null, keyboard?: WindowSpec) {
   const h = state.run.overlay, m = ui.handMoment;
   const native = pct === 125 || pct === 150;
   const second = pct === 100 && h?.kind === 'hand' && h.handNo === 2;
-  const large = largeMotion && pct === 150 && layout.scale === 0.5 && fullComputerBlock(layout)
+  const dense = pct === 150 && keyboard && densePickBlock(layout, keyboard);
+  const large = largeMotion && pct === 150 && ((layout.scale === 0.5 && fullComputerBlock(layout)) || dense)
     && state.meta.start.loan == null && !ui.controllerLost && !ui.handFocus && !ui.handDetail;
   const returningLarge = large && h?.kind === 'hand' && h.handNo === 2;
   const entering = (second || returningLarge) && m?.name === 'entrance';
@@ -306,7 +309,7 @@ export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: S
       || ui.handChain?.from !== 1 || ui.handChain.to !== 1 || ui.lesson?.device !== 'keys'
       || !m || m.parts.swap !== null || h.cards.length !== 3 || m.parts.cards.length !== h.cards.length
       || h.cards.some(c => !c.item || !c.isNew || c.held)
-      || !(native ? nearNativeBlock(layout) : roundingGutter(layout))
+      || !(native ? nearNativeBlock(layout) || dense : roundingGutter(layout))
       || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'computer', pct)
       || file.elements === source.elements || file.shape !== 'computer' || file.text_scale !== pct / 100) return null;
   // Only a single prior new-item grant can extend the starter rack.

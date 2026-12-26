@@ -2,6 +2,7 @@
 // Leave them and the input gate alone. Only the redundant rank word can
 // change, after the stagger has placed the badge on this frame.
 import { fitOpeningRims } from '../ui/binders/level_up';
+import { densePickBlock } from '../ui/binders/g2/hand-pick-block';
 import { HAND_STANDARD } from '../ui/flow';
 import { loadedLayout, type LayoutFile } from '../ui/layouts';
 import { LiveLesson } from '../ui/run-moments';
@@ -25,7 +26,7 @@ export function openingBadges(core: Core, source: LayoutFile, file: LayoutFile, 
       || frame.parts.cards.some(c => c.fall !== 0 || c.pulse !== null)) return file;
 
   const live = LiveLesson.geometry(ui.lesson, state, ui);
-  if (!live || live.window !== core.window() || live.window.touch || live.window.deviceScale !== 1
+  if (!live || live.window !== core.window() || live.window.touch
       || live.layout !== layout || layout !== core.layout() || layout.family !== 'computer'
       || (live.textPct !== 125 && !(live.textPct === 150 && hand.handNo === 1))
       || live.textPct !== core.store.textSizePct()
@@ -38,8 +39,9 @@ export function openingBadges(core: Core, source: LayoutFile, file: LayoutFile, 
   // origin; a real gutter can also round to a one-pixel offset.
   const { width, height } = referenceSize('computer');
   const excess = layout.safe.width * height - layout.safe.height * width;
-  if (layout.pxPerUnit !== layout.scale || layout.scale < 0.5 || layout.scale >= 1
-      || Object.values(layout.insetsPx).some(v => v !== 0) || excess < -2 * width || excess > 2 * height) return file;
+  const native = live.window.deviceScale === 1 && layout.pxPerUnit === layout.scale && layout.scale >= 0.5 && layout.scale < 1
+    && Object.values(layout.insetsPx).every(v => v === 0) && excess >= -2 * width && excess <= 2 * height;
+  if (!native && !(live.textPct === 150 && densePickBlock(layout, live.window))) return file;
 
   // Keep the original indices, even when the next seat is still dark.
   // A mixed hand can contain an upgrade: it never participates in the

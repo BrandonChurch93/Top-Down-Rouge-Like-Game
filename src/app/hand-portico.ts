@@ -5,6 +5,8 @@ import { firstHandLesson, handRoomPct } from '../ui/binders/first-hand-lesson';
 import type { Roomed } from '../ui/binders/g2/banner-room';
 import { firstArcadePick, wideArcade } from '../ui/binders/g2/hand-arcade-wide';
 import { mixedCaption } from '../ui/binders/g2/hand-balcony';
+import { guildReturnRest } from '../ui/binders/g2/hand-guild';
+import { densePickBlock, fullPickBlock } from '../ui/binders/g2/hand-pick-block';
 import { mouseTympanum } from '../ui/binders/g2/hand-tympanum';
 import { vaultHand } from '../ui/binders/g2/hand-vault';
 import { handCards } from '../ui/binders/hand-parts';
@@ -17,7 +19,7 @@ import { loadedLayout, type LayoutFile } from '../ui/layouts';
 import { needOf } from '../ui/own-words';
 import { LiveLesson } from '../ui/run-moments';
 import { kitInset } from '../ui/sheet-inset';
-import { fullComputerBlock, referenceSize, unitsPerPt, type Rect } from '../ui/window-rule';
+import { referenceSize, unitsPerPt, type Rect } from '../ui/window-rule';
 import { words } from '../ui/words';
 import type { Core } from './core';
 import { handPorch, leavingPorch, pcButtons } from './hand-porch';
@@ -160,16 +162,17 @@ function largeLesson(input: Portico, ordinary: LayoutFile): LayoutFile {
       || 'lessonLane' in ordinary || platesOf(ordinary.elements).length) return ordinary;
   const live = LiveLesson.geometry(ui.lesson, state, ui);
   if (!live || live.layout !== layout || live.window !== core.window() || live.textPct !== 150
-      || live.window.touch || live.window.deviceScale !== 1) return ordinary;
+      || live.window.touch) return ordinary;
   // Allow one device pixel per side of the centred deal. Test the
   // unrounded excess first: a larger offset can round back to one.
   const { widthPx: w, heightPx: hPx, scale, safe, block } = layout, ref = referenceSize('computer');
   const excess = w * ref.height - hPx * ref.width;
-  if (!Number.isInteger(w) || !Number.isInteger(hPx) || excess < -2 * ref.width || excess > 2 * ref.height
+  if (!densePickBlock(layout, live.window) && (live.window.deviceScale !== 1
+      || !Number.isInteger(w) || !Number.isInteger(hPx) || excess < -2 * ref.width || excess > 2 * ref.height
       || scale !== Math.min(w / ref.width, hPx / ref.height) || layout.pxPerUnit !== scale || scale < 0.5 || scale >= 1
       || Object.values(layout.insetsPx).some(v => v !== 0) || safe.x || safe.y || safe.width !== w || safe.height !== hPx
       || block.width !== ref.width * scale || block.height !== ref.height * scale
-      || block.x !== Math.round((w - block.width) / 2) || block.y !== Math.round((hPx - block.height) / 2)) return ordinary;
+      || block.x !== Math.round((w - block.width) / 2) || block.y !== Math.round((hPx - block.height) / 2))) return ordinary;
   const first = h.handNo === 1, due = firstHandLesson(state, ui);
   if (!due || (first ? due.moment !== HAND_MOMENTS.first || due.keys.length !== 2
       || due.keys[0] !== FIRST_CARD || due.keys[1] !== CARD_TOOLS
@@ -245,17 +248,18 @@ export function handPortico(input: Portico,
     if (picking || opening || returning) {
       // 037:14. The calm stroke needs the same verified slot as a flight,
       // even after all three faces have faded away.
-      if (!live.window.touch && live.window.deviceScale === 1) {
+      const dense = pct === 150 && !input.mouse && densePickBlock(layout, live.window);
+      if ((!live.window.touch && live.window.deviceScale === 1) || dense) {
         const calm = core.options().reduceMotion;
         // Reduce Motion presents the default flash setting as reduced.
         // Distinguish that from a player who selected reduced separately.
         const flash = views.hitFlashMostPerS;
         const largeMotion = pct === 150 && !input.mouse && (!calm || moving)
           && (!calm || core.store.setting(flash.ofSetting) === flash.order[0])
-          && input.flashing === flash.order[calm ? 1 : 0] && layout.scale === 0.5 && fullComputerBlock(layout);
+          && input.flashing === flash.order[calm ? 1 : 0] && fullPickBlock(layout, live.window);
         if (moving && !largeMotion) return ordinary;
         const fitted = firstArcadePick(ordinary, layout, state, ui, file, pct,
-          largeMotion ? (calm ? 'calm' : 'full') : null);
+          largeMotion ? (calm ? 'calm' : 'full') : null, dense ? live.window : undefined);
         if (fitted) return fitted;
       }
       if (picking || opening || ui.handMoment?.name !== 'rest') return ordinary;
@@ -271,6 +275,14 @@ export function handPortico(input: Portico,
   // Keep the native first plate. Mouse uses ordinary preparation and
   // submission, never the keyboard/controller rail or Vault's 125 pair.
   if (pct === 150 && input.mouse) return mouseReading(input);
+  // The ordinary DPR1 return already went through Guild in the binder.
+  // Price the same return here only on an uncontested keyboard frame.
+  const returningKeys = later && densePickBlock(layout, core.window()) ? input.keyboard?.() : null;
+  if (returningKeys?.lastDevice === 'keys' && !returningKeys.mixed && core.review === null
+      && !ui.handDetail && (!ui.handFocus || 'card' in ui.handFocus)) {
+    const rest = guildReturnRest(file, carried, state, ui, layout);
+    if (rest) return rest;
+  }
   if (pct === 150) return (later ? null : project?.(input, carried)) ?? largeLesson(input, decorate(carried));
   const lesson = (moment: string, size = pct) => loadedLayout('teach_captions', moment, layout.family, size);
   const trial = vaultHand(file, state, ui, lesson(HAND_MOMENTS.first),

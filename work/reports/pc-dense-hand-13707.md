@@ -1,0 +1,9 @@
+# PC150 keyboard hand at 2×
+
+On 34fa042d, a 960×540 client with a 1920×1080 canvas has scale 0.5 but one backing pixel per design unit. It is neither the 1× small block nor a full-size client. The ordinary binder retained both New labels; neither the keyboard reading nor the pick flight qualified.
+
+The hand presenter now proves the exact non-touch 2× block, matching live dimensions, zero insets and full safe and block rectangles. It uses the same opening rim fits, mixed first caption, Guild return, flight and layer checks as the small keyboard deal. The return is an ordinary reading, not a new landing owner. No global window rule, width allowance, controls, lesson receipts, saves or action timing changed. A different density, gutter, offset or inset cannot qualify by this proof.
+
+The new pc-dense-hand-13707 test follows two earned deals at the submitted-page boundary. Before the change it failed (1/1, exit 1): 102 single-rim checks, six instruction checks and 32 travelling or settled copy checks failed. Both grants still reached the HUD, without lesson credit. Unchanged after the repair, it passed (1/1, exit 0): one rim per offer, separate focused detail, FIRST then TOOLS at rest, credit on close, both 24-step choices, and Blight and Bell seated exactly at the first HUD positions. Picks remained at gates 577 and 1377.
+
+Stock controls passed 44/44 across pc-return-large-13355, pc-return-large-calm-13420, pc-large-layer-13458, pc-near-lesson-11989, pc-near-rise-11979, pc-near-rest-11944 and pc-opening-badges-11862. These cover 1× motion, calm, layering, smaller and reference layouts, two-pixel edges and rejected gutters. No marked, skipped or todo cases. Plan-values and full single-threaded no-emit TypeScript passed. This checks composed pages with the test renderer, not browser pixels, other 2× sizes or a full replay.
