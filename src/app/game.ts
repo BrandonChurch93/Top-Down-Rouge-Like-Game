@@ -374,6 +374,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     visible: (() => boolean) | null } | null = null;
   const soundDoor = createSoundDoor({ makeContext: typeof AudioContext === 'undefined' ? null : () => new AudioContext(), setting: (name) => core.store.setting(name) });
   const soundSession = new HeardSession((moves) => { soundDoor.hear(moves); });
+  const shownResults = new WeakSet<NonNullable<ReturnType<Core['state']>>>();
   const core = createCore({
     window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false, packs: doors.packPages,
     // A window of another family inside a ride: its layouts are asked for at the turn, and the core lays it when they are held (O1392, point 2).
@@ -386,6 +387,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // A RESULTS SCREEN RISES (kit/addenda/043): counted by the same page, for the same reason (a still of
     // Defeat or Victory is the screen at rest, rule 4; `CoreOptions.resultsRise`).
     resultsRise: !driven,
+    resultShown: state => shownResults.has(state),
     sounds: soundSession,
     // The role of a pressed control among those drawn last, a binder's own rows with them (src/app/sound-signals.ts, roleAmong).
     roleOf: (id) => roleAmong(composed?.controls ?? [], id),
@@ -2280,6 +2282,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The screen beneath Controller lost is drawn again: this root render is of the screen that stands, laid under its
     // whole name, not fading, with no prompt and no plate. The bar ends here. No claim that the picture was seen.
     const beneath = core.screen();
+    // A lookup can lay the result between frames. Start its clock only
+    // after submitting that result, not its inert predecessor or a plate.
+    if (!driven && state && (beneath.id === 'defeat' || beneath.id === 'victory')
+      && rendered && !physical && !stale && picture && picture === composed && laidAs === screenKey()
+      && painter.root.visible && scene.root.visible && !target.context.lost() && !target.gl.isContextLost()
+      && !core.halted() && core.refused() === null && core.formRefused() === null) shownResults.add(state);
     if (beneathUndrawn && !stale && composed !== null && core.fading() === null && core.ui().controllerLost !== true && !core.halted() && core.refused() === null && core.formRefused() === null && laidAs === `${beneath.id}/${beneath.moment ?? beneath.id}`) beneathUndrawn = false;
   }
 

@@ -190,6 +190,9 @@ export interface CoreOptions {
    * screen stands whole on its first picture (a still's page, a tool, a test that reads the screen at rest).
    */
   resultsRise?: boolean;
+  /** A live page may still be drawing the previous screen while the result loads.
+   * Without a page, the step opening the result is itself its first picture. */
+  resultShown?: (state: State) => boolean;
   /**
    * Whether this core opens on the result its save kept (the keeper's row O2973; game-plan/GAME-PLAN-exact-rules.md
    * l.141, I1: "If a result was left open with no active ride, reopening returns to the saved result"): `true`,
@@ -3236,7 +3239,10 @@ export function createCore(options: CoreOptions): Core {
     if (!rises) return;
     const id = runScreen(state, ui).id;
     if (id !== 'defeat' && id !== 'victory') { riseSteps = null; ui.resultsRise = null; return; }
-    riseSteps = riseSteps === null ? 0 : riseSteps + 1;
+    // 043.1: no part of the rise is spent on a waiting HUD, even when
+    // several steps run before the first picture. The scene keeps counting.
+    if (riseSteps === null) riseSteps = 0;
+    else if (riseSteps > 0 || options.resultShown?.(state) !== false) riseSteps++;
     const calm = optionsNow().reduceMotion;
     const steps = riseSteps;
     const gone = (length: Parameters<typeof data.number>[0]): number => Math.min(1, steps / ticksOf(data.number(length)));
