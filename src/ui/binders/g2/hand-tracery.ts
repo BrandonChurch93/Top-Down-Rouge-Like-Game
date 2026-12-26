@@ -289,7 +289,8 @@ function fit(ordinary: File, draw: Draw, projecting = false, entering = false, p
   const moving = !!paid && (m?.name === 'swap' || m?.name === 'settle');
   if (!state || state !== core.state() || facts !== core.ui() || hand?.kind !== 'hand'
       || hand.handNo !== FIRST || hand.op !== (paid ? FIRST + 1 : FIRST) || hand.cards.length !== 3 || hand.banishAsk !== null
-      || (!entering && !moving && state.run.gateTick < hand.inputFrom) || state.run.frozen || state.run.pause !== null || state.run.end !== null
+      || (!entering && !moving && state.run.gateTick < hand.inputFrom && !(paid?.resumed && paid.guard === hand.inputFrom))
+      || state.run.frozen || state.run.pause !== null || state.run.end !== null
       || core.view() !== view || core.flashing() !== flashing || !core.window().touch || core.fixed()
       || core.halted() || core.holding() || core.asking() || core.refused() !== null || core.formRefused() !== null
       || core.review !== null || core.fading() !== null || core.banner() !== null || facts.controllerLost
@@ -908,11 +909,23 @@ export function paidCardDown(d: Draw, laid: File, page: Composed, touch: Touch, 
 // replacement from scratch, never the old page, press or flight. Only a
 // visible protected submission can publish this new presentation stamp.
 export function resumedPaid(ordinary: File, d: Draw): { file: File; submitted?(): void } | null {
+  return resumeFit(ordinary, d, false);
+}
+
+// Re-prove the replacement at every locked draw. The caller receives only
+// its picture: no rest, down witness or change to the last submitted deal.
+export function paidGuard(ordinary: File, d: Draw) {
+  return resumeFit(ordinary, d, true)?.file ?? null;
+}
+
+function resumeFit(ordinary: File, d: Draw, locked: boolean): { file: File; submitted?(): void } | null {
   const { state, core, facts } = d, h = state?.run.overlay, prior = redraws.get(facts), input = d.command();
   if (!prior || !state || h?.kind !== 'hand' || prior.state !== state || prior.hand !== h || prior.next !== h.cards
       || prior.identities.some((card, i) => card !== h.cards[i]) || prior.source !== d.room.file
-      || input.touch || !idle(input) || facts.handDetail || facts.handMoment?.name !== 'rest'
-      || state.run.gateTick < h.inputFrom || prior.calm !== core.options().reduceMotion) return null;
+      || facts.handDetail || facts.handMoment?.name !== 'rest' || prior.calm !== core.options().reduceMotion
+      || locked !== (state.run.gateTick < h.inputFrom)
+      || (locked ? input.mixed || input.rest || input.lastDevice !== 'pointer' || !input.fingerLast
+        : input.touch || !idle(input))) return null;
   if (prior.resumed && sameRedraw(d, prior)) {
     const file = paidHand(ordinary, d);
     return file && { file };
@@ -926,6 +939,7 @@ export function resumedPaid(ordinary: File, d: Draw): { file: File; submitted?()
     win: core.window(), layout: core.layout(), turns: core.turnsLaid() };
   const file = paidFit(ordinary, d, fresh);
   if (!file || slotStamp(choiceSlots(file, true)) !== prior.slots) return null;
+  if (locked) return { file };
   return { file, submitted() {
     if (redraws.get(facts) === prior && fresh.stamp === weaponStamp(core) && core.layout() === fresh.layout
         && core.window() === fresh.win && core.turnsLaid() === fresh.turns) redraws.set(facts, fresh);

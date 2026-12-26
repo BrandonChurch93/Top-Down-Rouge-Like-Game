@@ -3,7 +3,7 @@ import { bindHandCaption } from '../ui/binders/g2/hand-caption';
 import { cloisterField } from '../ui/binders/g2/hand-cloister';
 import { xpNeed } from '../sim/cards/xp';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../ui/binders/teach_captions';
-import { paidChoice, paidHand, reflowPair, traceryChoice, traceryEntrance } from '../ui/binders/g2/hand-tracery';
+import { paidChoice, paidGuard, paidHand, reflowPair, traceryChoice, traceryEntrance } from '../ui/binders/g2/hand-tracery';
 import { compose, type ComposeOptions } from '../ui/compose';
 import { HAND_STANDARD } from '../ui/flow';
 import { loadedLayout, type LayoutFile } from '../ui/layouts';
@@ -115,10 +115,21 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
   const h = state?.run.overlay, pct = core.store.textSizePct();
   // A locked picture uses the ordinary receipt, never a tablet landing.
   if (pct === 125 && core.layout().family === 'ipad' && h?.kind === 'hand' && h.handNo === 1 && h.op === 2
-      && (facts.handMoment?.name === 'swap' || facts.handMoment?.name === 'settle')
       && options.overScene && options.deviceScale === core.window().deviceScale) {
-    const paid = paidHand(ordinary, draw);
-    if (paid) return { fitted: null, ordinary: paid };
+    const moment = facts.handMoment?.name;
+    if (moment === 'swap' || moment === 'settle') {
+      const paid = paidHand(ordinary, draw);
+      if (paid) return { fitted: null, ordinary: paid };
+    } else if (moment === 'rest' && state && state.run.gateTick < h.inputFrom) {
+      const laid = paidGuard(ordinary, draw);
+      if (laid) {
+        // Quiet frames can be identical across unlock. Never reuse the
+        // locked ordinary receipt instead of sealing the live Terrace rest.
+        const key = 'paid-guard:' + keyOf(laid);
+        const seal = core.prepareHand(room.file, laid);
+        if (seal) return { fitted: { laid, key, seal }, ordinary };
+      }
+    }
   }
   if (pct === 125 && core.layout().family === 'ipad' && facts.handMoment?.name === 'entrance'
       && h?.kind === 'hand' && h.handNo === 1 && h.op === 1 && options.overScene
