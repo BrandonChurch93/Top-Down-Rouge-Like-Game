@@ -350,10 +350,15 @@ function spentLane(file: LayoutFile, original: LayoutFile, state: State, ui: Run
     inset: boolean, due: ReturnType<typeof firstHandLesson>): Lane125 {
   const hand = state.run.overlay;
   // The pair was printed on the first hand. With both lessons spent
-  // the next deal needs neither a plate nor a reserved empty row.
+  // the next deal needs neither a plate nor a reserved empty row. At unit
+  // density qualify the family by its faces, not the native route's deal.
   need(hand?.kind === 'hand' && hand.handNo === 2 && hand.level === 3 && state.xp.level === 3 && state.xp.handsShown === 2
     && state.meta.capRow.name === 'phone' && ui.handChain?.from === 1 && ui.handChain.to === 1
-    && clerestoryCards(hand.cards) && Number.isInteger(ui.handOpen)
+    && (lay.pxPerUnit === 1
+      ? hand.cards.every(c => c.kind === 'weapon' && c.item && c.isNew && !c.held && c.rank === 1)
+        && new Set(hand.cards.map(c => c.item)).size === settingNumber('hand_size')
+      : clerestoryCards(hand.cards))
+    && Number.isInteger(ui.handOpen)
     && ui.lessonsSeen?.includes(FIRST_CARD) && ui.lessonsSeen.includes(CARD_TOOLS)
     && due === null && !platesOf(original.elements).length, 'outside second earn');
   if (inset) spentPublication(lay);
@@ -687,19 +692,23 @@ function firstLane125(file: LayoutFile, original: LayoutFile, lay: WindowLayout,
 
 // The ordinary 1x presenter reuses the scripted first lane. The bound file
 // still owns the question, its named item, its two actions and their shade.
-function firstTable125(file: LayoutFile, state: State, ui: RunUiFacts, lay: WindowLayout,
-    wave: LayoutFile, ordinary: LayoutFile): E[] {
-  const hand = state.run.overlay, due = firstHandLesson(state, ui);
-  need(hand?.kind === 'hand' && lay.pxPerUnit === 1 && due, 'first lane');
-  const { lane, plate } = firstLane125(file, ordinary, lay, due, false);
-  const { elements, cards, tools, sheets, hosts } = table125(file, state, ui, lay, wave, lane, false, true);
-  const detail = ui.handDetail;
+function inspect125({ elements, cards, tools, sheets, hosts }: ReturnType<typeof table125>,
+    detail: RunUiFacts['handDetail']) {
   if (detail) {
     const at = 'card' in detail ? detail.card : [...cards, ...tools].findIndex(e => e.name === detail.tool);
     need(('card' in detail ? !!cards[at] : at >= cards.length) && sheets[at], 'detail owner');
     for (const [i, row] of cards.entries()) row.part = i === at ? 'card.frame.gold' : hosts[i].part;
     elements.push(...sheets[at]);
   }
+  return elements;
+}
+
+function firstTable125(file: LayoutFile, state: State, ui: RunUiFacts, lay: WindowLayout,
+    wave: LayoutFile, ordinary: LayoutFile): E[] {
+  const hand = state.run.overlay, due = firstHandLesson(state, ui);
+  need(hand?.kind === 'hand' && lay.pxPerUnit === 1 && due, 'first lane');
+  const { lane, plate } = firstLane125(file, ordinary, lay, due, false);
+  const elements = inspect125(table125(file, state, ui, lay, wave, lane, false, true), ui.handDetail);
   need(handLessonPlates(due, { elements }, { elements: [plate] }).length === 1, 'plate collision');
   const mode = hand.banishAsk !== null ? 'banish' : ui.handMode;
   if (mode === 'pick') elements.push(plate);
@@ -724,26 +733,41 @@ export function ordinaryTransept125(source: LayoutFile, ordinary: LayoutFile, st
     ui: RunUiFacts, route: 'live' | 'driven', flashing?: string): LayoutFile {
   try {
     const h = state.run.overlay, m = ui.handMoment, mode = ui.handMode, i = ui.handOpen;
-    if (route === 'live' && h?.kind === 'hand' && h.handNo === 2 && m?.name === 'entrance') {
+    if (route === 'live' && h?.kind === 'hand' && h.handNo === 2 && (m?.name === 'entrance' || m?.name === 'rest')) {
+      const entering = m.name === 'entrance';
       const share = (n: number) => Number.isFinite(n) && n >= 0 && n <= 1;
       if (h.op !== 1 || h.banishAsk !== null || state.xp.handQueue.length || state.run.pause || state.run.end
           || state.run.frozen || !state.meta.start.firstRun || state.meta.start.modelWay || ui.controllerLost
-          || ui.handFocus || ui.handLessonBefore || ui.handDetail || i !== 0 || mode !== 'pick'
+          || ui.handFocus || ui.handLessonBefore || mode !== 'pick'
           || ui.lesson?.device !== 'touch' || ui.toolKeys !== undefined || !clerestoryLook(ui) || !ui.look
-          || m.before !== null || m.chosen !== null || m.by !== null || m.step === null || m.steps === null
-          || !Number.isInteger(m.step) || !Number.isInteger(m.steps) || m.step < 0 || m.step >= m.steps
+          || m.before !== null || m.chosen !== null || m.by !== null
           || m.parts.swap !== null || m.parts.flight !== null || m.parts.slotLit !== false || m.parts.cards.length !== h.cards.length
           || m.parts.cards.some(c => c.fall !== 0 || c.pulse !== null || !share(c.light) || !share(c.rise))
           || ![m.parts.field, m.parts.roll, m.parts.tools, m.stage.centre].every(share)
           || (m.parts.xpPulse !== null && (!share(m.parts.xpPulse) || m.parts.xpPulse === 1))
           || (m.stage.words !== null && (!share(m.stage.words.light) || !share(m.stage.words.fall)))
           || !views.hitFlashMostPerS.order.some(value => value === flashing)) return ordinary;
+      if (entering) {
+        if (ui.handDetail || i !== 0 || m.step === null || m.steps === null
+            || !Number.isInteger(m.step) || !Number.isInteger(m.steps) || m.step < 0 || m.step >= m.steps) return ordinary;
+      } else if (i == null || !h.cards[i] || !(state.run.gateTick >= h.inputFrom) || m.step !== null || m.steps !== null
+          || m.parts.tools !== 1 || m.parts.roll !== 1 || m.parts.xpPulse !== null || m.stage.centre !== 0
+          || m.stage.words?.light !== 1 || m.stage.words.fall !== 1
+          || m.parts.cards.some(c => c.light !== 1 || c.rise !== 1)) return ordinary;
+      const detail = ui.handDetail;
+      if (detail && (Reflect.ownKeys(detail).length !== 1 || ('card' in detail
+        ? !Object.hasOwn(detail, 'card') || !Number.isInteger(detail.card) || !h.cards[detail.card]
+        : !Object.hasOwn(detail, 'tool') || !order.some(id => detail.tool === 'tool ' + id)))) return ordinary;
       const geometry = LiveLesson.geometry(ui.lesson, state, ui);
       if (geometry?.textPct !== 125) return ordinary;
       const { layout: lay, window: win } = geometry, inset = referenceGrid(lay), sides = referenceInsets(family);
       const { id, moment } = runScreen(state, ui);
-      if (!win.touch || win.deviceScale !== 3 || win.width !== W * 3 || win.height !== H * 3
-          || lay.family !== family || lay.pxPerUnit !== 3 || !same(lay, layoutWindow(win))
+      // Only borrow the native lanes during the entrance. The native
+      // presenter still owns admission, contact and submission at rest.
+      const k = win.deviceScale;
+      if (k !== 1 && !(entering && k === 3)) return ordinary;
+      if (!win.touch || win.width !== W * k || win.height !== H * k
+          || lay.family !== family || lay.pxPerUnit !== k || !same(lay, layoutWindow(win))
           || (win.name !== null && !(inset && win.name === 'phoneSideways'))
           || (['top', 'right', 'bottom', 'left'] as const).some(s => win.insets[s] !== (inset ? sides[s] : 0))
           || id !== HAND_STANDARD.id || moment !== HAND_STANDARD.moment || 'lessonLane' in source
@@ -751,8 +775,8 @@ export function ordinaryTransept125(source: LayoutFile, ordinary: LayoutFile, st
       const wave = loadedLayout('hud', 'hud_wave', family, 125);
       if (!wave || wave.text_scale !== scale) return ordinary;
       const lane = spentLane(source, ordinary, state, ui, lay, inset, firstHandLesson(state, ui));
-      const { elements } = table125(source, state, ui, lay, wave, lane, inset, false, flashing);
-      return { ...ordinary, elements };
+      const table = table125(source, state, ui, lay, wave, lane, inset, false, entering ? flashing : undefined);
+      return { ...ordinary, elements: entering ? table.elements : inspect125(table, detail) };
     }
     if (h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 1 || h.level !== 2 || state.xp.level !== h.level
         || state.xp.handsShown !== 1 || state.xp.handQueue.length || state.run.pause || state.run.end || state.run.frozen
