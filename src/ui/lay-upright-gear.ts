@@ -64,9 +64,11 @@ export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, 
   if (!live) return page;
   const pct = live.textPct, question = h.banishAsk !== null, { id, moment } = runScreen(state, ui);
   const reference = uprightCarrier(live.window, live.layout) === 'reference';
-  const liveFirst = route === 'live' && h.handNo === 1 && (pct === 125 || pct === 150)
+  // The ordinary 100% hand loses its strip to the lesson too. Keep the
+  // field's own pins at rest; the fitted presenter still receives stock.
+  const liveFirst = route === 'live' && h.handNo === 1 && (pct === 100 || pct === 125 || pct === 150)
     && m != null && live.window.deviceScale === 1 && zeroPhone(live);
-  const largeFirst = liveFirst || (route === 'driven' && h.handNo === 1 && (pct === 125 || pct === 150));
+  const fieldFirst = liveFirst || (route === 'driven' && h.handNo === 1 && (pct === 125 || pct === 150));
   const tablet = route === 'live' && family === 'upright_phone' && pct === 125 && m != null
     && mode === 'pick' && !question && !ui.handFocus && ui.toolKeys === undefined
     && state.meta.capRow.name === 'ipad' && state.meta.start.firstRun && !state.meta.start.modelWay
@@ -78,14 +80,14 @@ export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, 
         || (!question && state.run.gateTick < h.inputFrom)
         || (h.handNo === 2 && (mode !== 'pick' || question || h.cards.some(c => c.held)))) return page;
     if (route === 'driven') {
-      if (m != null || (pct !== 100 && !largeFirst)
+      if (m != null || (pct !== 100 && !fieldFirst)
           || !reference || live.window.name !== 'phoneUpright') return page;
     } else if (!tablet && !liveFirst && (route !== 'live' || pct !== 150 || !m || !zeroPhone(live))) return page;
   }
   if (h.banishAsk !== null) {
     // Answering switches off the tool immediately. Until the next step
     // the question still covers the same open card, even on a fresh draw.
-    const replying = largeFirst && mode === 'pick' && ui.handOpen === h.banishAsk;
+    const replying = fieldFirst && mode === 'pick' && ui.handOpen === h.banishAsk;
     if ((mode !== 'banish' && !replying) || !h.cards[h.banishAsk]?.isNew) return page;
   }
   if (!moment || id !== (question ? 'banish_confirm' : HAND_STANDARD.id)
@@ -146,7 +148,7 @@ export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, 
   // The 125% hand omits kills and the 150% hand has no pins. Replace, never append:
   // the clock stays out and the play shade covers Pause, not the gear.
   let field = hand.filter(e => e.pin || e === hand[0]);
-  if (tablet || largeFirst || (route === 'live' && h.handNo === 2 && pct === 150
+  if (tablet || fieldFirst || (route === 'live' && h.handNo === 2 && pct === 150
       && m != null && live.window.deviceScale === 1 && zeroPhone(live))) {
     const ground = hand[0];
     const names = new Set([
