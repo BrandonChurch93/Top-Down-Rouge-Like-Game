@@ -205,7 +205,7 @@ function flow(pct: number) {
     const stable = overlay?.kind === 'hand' && overlay.handNo === 1 && c.ui().handMode === 'pick'
       && c.ui().handMoment?.name === 'rest' && c.screen().moment === 'hand_standard';
     // firstTabletCaption already retires the interior word on the held
-    // 100% opening deal. Bind the identical disk file separately: it has
+    // 100% and 125% opening deals. Bind the identical disk file separately: it has
     // no held identity and must still print BOTH labels. Neither this
     // reference nor a reconstruction of it goes to the selector or seal.
     const reference = (stable || phase === 'next') ? overRide(bound('level_up', carried, state, c.ui(), true,
@@ -251,7 +251,7 @@ function flow(pct: number) {
       expect(s.file).not.toBe(carried);
       expect(s.file).toEqual(carried);
       expect(s.laid).not.toBe(s.file);
-      const early = pct === 100 && overlay.handNo === 1 && overlay.op === 1;
+      const early = (pct === 100 || pct === 125) && overlay.handNo === 1 && overlay.op === 1;
       const host = phase === 'initial' ? 'tablet' : phase === 'next' || (pct === 125 && overlay.op === 1)
         ? 'ordinary' : 'margin';
       expect([s.host, presented, !!s.frame]).toEqual([host, phase !== 'next', phase !== 'next']);
