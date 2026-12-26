@@ -93,7 +93,9 @@ for (const [width, height, pct, route] of [
   [960, 540, 125, 'calm'], [960, 540, 150, 'calm'],
   [992, 558, 125, 'rise'], [992, 558, 150, 'rise'], [961, 540, 125, 'rise'],
   [1920, 1080, 125, 'reference'], [960, 540, 125, 'upgrade'],
-  [962, 540, 125, 'gutter'], [960, 542, 150, 'gutter'],
+  [962, 540, 125, 'edge'], [960, 542, 150, 'edge'],
+  [994, 558, 125, 'edge'], [992, 560, 150, 'edge'],
+  [963, 540, 125, 'gutter'], [960, 543, 150, 'gutter'], [964, 541, 125, 'gutter'],
 ] as const) it('first seats ' + width + 'x' + height + ' PC' + pct + ' ' + route, async () => {
   const calm = route === 'calm';
   expect(COMMITTED_FAULTS).toEqual([]);
@@ -172,17 +174,33 @@ for (const [width, height, pct, route] of [
         return part.light > 0 && part.rise > 0 ? [{ card, i }] : [];
       });
       check(at, shot.faces.length === seats.length, 'scheduled seats');
-      if (route === 'gutter') {
-        // Do not require the ordinary binder to preserve any particular
-        // defect. Outside one pixel the game should match that binder.
+      if (route === 'gutter' || route === 'edge') {
+        // Beyond one pixel per side the stock reading is untouched. At
+        // the boundary subtract only inner copies, keeping even the rim ink.
         const { id, moment } = HAND_STANDARD;
         const get = (name: string) => loadedLayout(id, name, 'computer', pct);
         const file = bound(id, get(moment)!, state, ui, true, get, c.view(), c.flashing(), 'presenter', false);
         const ordinary = compose(file, c.layout(), { words, nameOf, overScene: true, scroll: {}, shut: c.shut,
           deviceScale: 1, cut: p => COMMITTED.parts[p] !== undefined, well: (p, r) => wellOf(COMMITTED, p, r),
           iconWidth: (p, height) => iconWidth(COMMITTED, p, height) });
-        check(at, JSON.stringify(shot) === JSON.stringify(sample(ordinary, c.layout().safe)), 'stock gutter');
-        continue;
+        const stock = sample(ordinary, c.layout().safe);
+        if (route === 'gutter') {
+          check(at, JSON.stringify(shot) === JSON.stringify(stock), 'stock gutter');
+          continue;
+        }
+        for (const face of stock.faces) {
+          stock.count -= face.inner;
+          face.labels -= face.inner;
+          face.inner = 0;
+        }
+        check(at, JSON.stringify(shot) === JSON.stringify(stock), 'stock except inner New');
+        const rims = ({ items }: Composed) => {
+          const pills = items.filter(i => i.kind !== 'text' && i.alpha > 0
+            && (i.piece?.part === 'pill.dark.plain' || i.piece?.part === 'ribbon.card'));
+          return items.filter(i => i.kind === 'text' && clean(i.text) === clean(words('run.card.badge_new'))
+            && pills.some(p => has(p.rect, i.rect)));
+        };
+        check(at, JSON.stringify(rims(page)) === JSON.stringify(rims(ordinary)), 'same rim ink');
       }
       const eligible = seats.filter(({ card }) => card.isNew);
       check(at, shot.count === eligible.length, 'one New per lit fresh seat');

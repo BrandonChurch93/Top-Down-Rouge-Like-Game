@@ -29,13 +29,13 @@ export function openingBadges(core: Core, source: LayoutFile, file: LayoutFile, 
       || file.elements === source.elements || file.shape !== source.shape || file.text_scale !== source.text_scale
       || 'lessonLane' in source || 'lessonLane' in file) return file;
 
-  // Same one-device-pixel rounding allowance as the PC100 opening.
-  // Cross products also admit exact aspect ratios that do not multiply
-  // back to the integer width. Larger gutters keep the stock reading.
+  // Match the native settled hand: one device pixel on each side of
+  // the centred block. Compare total spare space before rounding its
+  // origin; a real gutter can also round to a one-pixel offset.
   const { width, height } = referenceSize('computer');
   const excess = layout.safe.width * height - layout.safe.height * width;
   if (layout.pxPerUnit !== layout.scale || layout.scale < 0.5 || layout.scale >= 1
-      || Object.values(layout.insetsPx).some(v => v !== 0) || excess < -width || excess > height) return file;
+      || Object.values(layout.insetsPx).some(v => v !== 0) || excess < -2 * width || excess > 2 * height) return file;
 
   // Keep the original indices, even when the next seat is still dark.
   // A mixed hand can contain an upgrade: it never participates in the
