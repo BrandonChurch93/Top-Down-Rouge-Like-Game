@@ -68,6 +68,12 @@ export class PointerVoice {
     if (!this.awake) this.from = at;
   }
 
+  /** The first live picture can precede the first live input step. Count from whichever comes first. */
+  liveAt(at: VoiceStep['at']): void {
+    if (!this.awake && (this.resumed || this.from === null)) this.from = at;
+    this.resumed = false;
+  }
+
   /**
    * The place in the window that tells at this step; null while it is silent or the field is not live.
    * PICK (rule 3, "has moved further across the window"; cm298, "counted from the place where the pointer
@@ -99,8 +105,7 @@ export class PointerVoice {
       this.tells = false;
       return null;
     }
-    if (!this.awake && (this.resumed || this.from === null)) this.from = f.at;
-    this.resumed = false;
+    this.liveAt(f.at);
     // `f.out` is not asked here: see the PICK of the pointer that leaves, above.
     if (!this.awake && f.at !== null && this.from !== null && Math.hypot(f.at.x - this.from.x, f.at.y - this.from.y) > f.deadPx) this.awake = true;
     this.tells = this.awake && f.at !== null;

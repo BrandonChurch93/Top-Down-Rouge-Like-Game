@@ -3788,7 +3788,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         // The ground the head's telling was made on (ahead of it and behind it) and the count of the window's
         // layings it saw are kept, and the picture's steps run inside the frame of the telling owed behind a
         // hand (row O4495; src/app/steer-rest.ts `FirstLiveStep`; `core.onStep` above).
-        step: (frameS) => { clocked = true; const before = ground(); steerAll(); firstLive.head(ground(), core.turnsLaid(), before); tellHandFocus(); tellRest(t); return firstLive.frame(() => core.frame(frameS)); },
+        step: (frameS) => {
+          clocked = true;
+          const before = ground();
+          steerAll();
+          const head = ground();
+          firstLive.head(head, core.turnsLaid(), before);
+          tellHandFocus();
+          tellRest(t);
+          const alpha = firstLive.frame(() => core.frame(frameS));
+          // A queued dismissal can uncover the field in this picture. Count from here, not the next move.
+          if (head !== 'ride' && liveHead()) voice.liveAt(mouseClient);
+          return alpha;
+        },
         idle: () => { clocked = false; mouseKept = false; turnSeen(); thumbWire.read(); pollPad(); },
         // A picture has passed: where the door's answer to a level brought to its ride has come, its hold ends with this one.
         paint: (alpha) => { paint(alpha, true); painted += 1; world.pictured(); },
