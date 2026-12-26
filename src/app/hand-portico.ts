@@ -227,7 +227,9 @@ export function handPortico(input: Portico,
   // the ordinary, already bound hand before its content key.
   const decorate = (ordinary: LayoutFile) => {
     const opening = pct !== 100 && state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 1;
-    const picking = (pct === 100 || opening) && ui.handMoment?.name === 'choice';
+    // The second PC125 hand already carries the native rack. Offer only
+    // its outgoing frame to the same proof; leave rest with its own rail.
+    const picking = (pct === 100 || opening || pct === 125) && ui.handMoment?.name === 'choice';
     if (!reading || !ui.lesson || (!picking && ui.handMoment?.name !== 'rest')) return ordinary;
     const keys = input.keyboard?.();
     if (keys?.lastDevice !== 'keys' || keys.mixed !== false) return ordinary;
