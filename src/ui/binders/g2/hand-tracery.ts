@@ -506,7 +506,7 @@ function weaponRest(laid: File, d: Draw, page: Composed, paid?: Redraw) {
   });
   if (!pictures.some(Boolean)) return;
   const slots = weaponSlots(laid);
-  const body = core.options().reduceMotion ? null : submittedChoiceBody(laid);
+  const body = core.options().reduceMotion && !paid?.calm ? null : submittedChoiceBody(laid);
   return { state, hand, paid, cards, pictures, body, layout, source: room.file, turns: core.turnsLaid(),
     win: core.window(), ride: facts, stamp: weaponStamp(core), slots: slotStamp(slots) };
 }
@@ -560,7 +560,8 @@ function clearFlight(row: E, from: number[], slot: number[], step: number, sourc
 // The existing slot proof below owns the only flight and arrival.
 function choiceBody(file: File, d: Draw, start: WeaponRest, slot: number[]) {
   const m = d.facts.handMoment;
-  if (!start.body || d.core.options().reduceMotion || !m || m.name !== 'choice'
+  const calm = d.core.options().reduceMotion;
+  if (!start.body || (calm && !start.paid?.calm) || !m || m.name !== 'choice'
       || m.parts.cards.length !== start.cards.length || d.view !== d.core.view()
       || d.flashing !== d.core.flashing() || !same(file, bound(HAND_STANDARD.id, start.source,
         start.state, d.facts, true, d.room.sibling, d.view, d.flashing, 'presenter'))) return file;
@@ -569,12 +570,15 @@ function choiceBody(file: File, d: Draw, start: WeaponRest, slot: number[]) {
   const body = structuredClone(start.body), rows = handCards(body);
   const lower = platesOf(body)[1]?.plate;
   if (!lower || rows.length !== start.cards.length) return file;
-  if (m.chosen !== null && m.step !== null) {
+  if (!calm && m.chosen !== null && m.step !== null) {
     const art = start.pictures[m.chosen];
     if (art) clearFlight(rows[m.chosen]!, art.from, slot, m.step, start.source);
   }
   const posed = boundHandFrame(body, m, { steady: d.flashing !== views.hitFlashMostPerS.order[0], separateFlight: true });
   for (const e of posed) if (e.name === 'head plate' || e.name === 'head pill') e.opacity = m.stage.words?.light ?? 0;
+  // The submitted pair stands still. Use only the ordinary quiet fade:
+  // no flight clearance, pulse compression or falling-card adjustment.
+  if (calm) return { ...file, elements: [...file.elements.slice(0, cut), ...posed] };
   for (const [i, row] of rows.entries()) {
     const at = body.indexOf(row), moved = posed[at], share = m.parts.cards[i]!;
     if (!row.box || !moved?.box) return file;
@@ -645,30 +649,30 @@ function departure(file: File, d: Draw, paid?: Redraw): File {
         && inside(rect(e), safe)).length !== 1) return file;
   const light = (name: string): E => ({ name: name + ' slot lit', pin: target.pin, box: target.about,
     stroke: styles.focus_ring.gold, stroke_w: gold_w });
-  // Calm kept the ordinary hand, not a fitted launch picture. Its live
-  // choice already fades the cards; only outline the still-empty slot.
+  const touch = input.touch, contact = touch && contacts.get(touch);
+  const start = flight?.start ?? contact?.down?.weapon;
+  // A paid calm light alone has no authority to carry a body. Only the
+  // same submitted card press as an animated departure can do that.
+  const declined = () => paid?.calm ? { ...file, elements: [...file.elements, light('card ' + card.item)] } : file;
   if (paid?.calm) {
     if (!slotLit || d.field || d.caption || file === paid.source || file.shape !== family
         || file.screen_id !== HAND_STANDARD.id || file.text_scale !== paid.source.text_scale
         || paid.slots !== slotStamp(slots) || before.length !== paid.next.length
         || before.some((c, i) => c !== paid.next[i]) || card.kind !== 'weapon' || card.rank !== FIRST
         || state.build.weapons.some(s => s.item === card.item)) return file;
-    return { ...file, elements: [...file.elements, light('card ' + card.item)] };
   }
-  const touch = input.touch, contact = touch && contacts.get(touch);
-  const start = flight?.start ?? contact?.down?.weapon;
   if (!start || start.paid !== paid || start.state !== state || start.hand !== hand || start.layout !== core.layout()
       || start.ride !== facts || start.win !== core.window() || !start.win.touch || d.field || d.caption
       || start.source !== d.room.file || start.turns !== core.turnsLaid() || start.stamp !== weaponStamp(core)
       || start.source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, 125)
       || file === start.source || file.shape !== family || file.text_scale !== start.source.text_scale
       || file.screen_id !== HAND_STANDARD.id || start.cards.length !== before.length
-      || start.cards.some((c, i) => c !== before[i] || c !== hand.cards[i])) return file;
+      || start.cards.some((c, i) => c !== before[i] || c !== hand.cards[i])) return declined();
   if (flight ? flight.chosen !== chosen || step < flight.last || state.run.gateTick !== flight.gate
       : !touch || !finger(core, input) || contact?.ride !== facts || touch.on?.id !== 'card:' + chosen
-        || touch.on.name !== 'card ' + card.item || !touch.on.enabled) return file;
+        || touch.on.name !== 'card ' + card.item || !touch.on.enabled) return declined();
   const art = start.pictures[chosen];
-  if (!art || start.slots !== slotStamp(slots)) return file;
+  if (!art || start.slots !== slotStamp(slots)) return declined();
   if (flight) flight.last = step;
   else flights.set(before, { start, chosen, gate: state.run.gateTick, last: step });
   if (!slotLit && t === null) {
@@ -689,7 +693,7 @@ function departure(file: File, d: Draw, paid?: Redraw): File {
     const rise = upper ? pastLesson(art.from, to, upper, s) : s;
     cue.box = art.from.map((a, i) => a + (to[i] - a) * (i === 1 ? rise : s));
   }
-  const posed = slotLit ? file : choiceBody(file, d, start, target.to);
+  const posed = slotLit && !paid?.calm ? file : choiceBody(file, d, start, target.to);
   return { ...posed, elements: [...posed.elements, cue] };
 }
 
@@ -871,14 +875,8 @@ export function paidHand(ordinary: File, d: Draw) {
   if (!paid || paid.calm !== core.options().reduceMotion || paid.state !== state || paid.hand !== hand || paid.next !== hand.cards
       || paid.win !== core.window() || paid.layout !== core.layout() || paid.source !== d.room.file
       || paid.turns !== core.turnsLaid() || paid.stamp !== weaponStamp(core)) return null;
-  // Remember the witnessed spend without replacing any ordinary calm
-  // page or claiming its controls, sheet, or press continuity.
-  if (paid.calm) {
-    if (m.name === 'swap') redraws.set(facts, paid);
-    return null;
-  }
   const fitted = fit(ordinary, d, false, false, paid);
-  if (fitted && m.name === 'swap') redraws.set(facts, paid);
+  if ((fitted || paid.calm) && m.name === 'swap') redraws.set(facts, paid);
   return fitted;
 }
 
