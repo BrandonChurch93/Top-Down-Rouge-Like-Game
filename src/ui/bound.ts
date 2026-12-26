@@ -9,6 +9,7 @@ import { ordinaryTabletRows, tabletToolRows } from './binders/g2/hand-cloister-r
 import { ordinaryGuild } from './binders/g2/hand-guild';
 import { secondNave } from './binders/g2/hand-nave';
 import { ordinaryTympanum } from './binders/g2/hand-tympanum';
+import { handDetail } from './binders/hand-detail';
 import { handRestStrip } from './binders/hand-parts';
 import { projectHandFrame, screens as HAND_SCREENS, type HandProjection } from './binders/level_up';
 import type { State } from '../sim/contract/index';
@@ -19,7 +20,7 @@ import type { RunUi } from './flow';
 import { KEPT_SCREEN, bindKept, keptMoment } from './kept-notice';
 import { loadedLayout } from './layouts';
 import type { LayoutElement, LayoutFile } from './layouts';
-import type { RunUiFacts } from './run-moments';
+import { LiveLesson, type RunUiFacts } from './run-moments';
 import { openingTransept, secondTransept } from './lay-second-transept';
 import { ordinaryTransept125 } from './lay-transept125';
 import { ordinaryTransept150 } from './lay-transept150';
@@ -83,6 +84,30 @@ export function bound(screen: string, file: LayoutFile, state: State | null, ui:
     state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 1 && !underTrouble(sibling)
     ? loadedLayout(screen, HAND_STANDARD.moment, file.shape, 100) : null;
   const tablet = native !== null && (file === native || JSON.stringify(file) === JSON.stringify(native));
+  // A finger reads the settled return in place. Fit the same base as before
+  // the press: the lesson gutter, face captions and field all precede the
+  // sheet. Leave the native carrier and any refused fit to the stock path.
+  if (typeof upright === 'function' && route === 'presenter' && live && state
+      && screen === HAND_STANDARD.id && screen === file.screen_id && file.shape === 'upright_phone'
+      && file.text_scale === 1 && !underTrouble(sibling)) {
+    const facts = ui as RunUiFacts, detail = facts.handDetail, hand = state.run.overlay;
+    if (detail && 'card' in detail && Number.isInteger(detail.card) && !facts.handFocus
+        && hand?.kind === 'hand' && hand.handNo === 2 && hand.op === 1 && hand.cards[detail.card]
+        && hand.cards.every(c => c.item && c.isNew && c.rank === 1 && !c.held)
+        && facts.handMoment?.name === 'rest' && facts.handMoment.by === null
+        && facts.handMoment.parts.cards.length === hand.cards.length && facts.lesson?.device === 'touch') {
+      const room = LiveLesson.geometry(facts.lesson, state, facts);
+      if (room?.textPct === 100 && room.window.deviceScale === 1) {
+        const base: RunUiFacts = { ...facts, handDetail: null };
+        const stock = bindOne(screen, file, state, base, live, sibling, view, flashing);
+        const fitted = uprightGear(file, stock, state, base, 'live');
+        if (fitted !== stock && handDetail(fitted.elements, { state, file: fitted }, detail)) {
+          upright(stock);
+          return fitted;
+        }
+      }
+    }
+  }
   const ordinary = bindOne(screen, file, state, ui, live, sibling, view, flashing, tablet);
   // Only the unshaded presenter's own file. The stock callback belongs
   // to portrait; here its presence distinguishes live from driven.
