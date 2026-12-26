@@ -342,7 +342,8 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
   const sheets = lane ? pockets(file, lay, faces.map(pocketCopy), cards, tools, {
     left: plate.box![0] + plate.box![2] + guard, above: pauseFoot + guard, below: lane.tag - guard,
   }) : faces.map((o, i) => {
-    const fields = [named(o.card.item!), ...(o.element ? [fact(o.element)] : []), ...o.body.map(fact),
+    const fields = [named(o.card.item!), ...(unit ? [fact(o.rankWord!)] : []),
+      ...(o.element ? [fact(o.element)] : []), ...o.body.map(fact),
       ...(o.mount ? [fact(o.mount.stageWord), fact(o.mount.name), fact(o.mount.benefit)] : []), fact(o.partner!)];
     if (i !== faces.length - 1) return rightWing(fields);
     try { return inspection(file, fields, edge, gearFoot + guard, x - guard - edge, floor, k); }
