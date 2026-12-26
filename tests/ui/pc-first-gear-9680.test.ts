@@ -135,7 +135,24 @@ it('keeps both live HUD rows through first-hand tools and Cancel', () => {
   expect(c.screen().id).toBe(prompt);
   const question = draw(c);
   expect(slots(question.page)).toHaveLength(12);
-  expect(slots(question.page)).toEqual(slots(question.paint(question.stock)));
+  // Negative control: the old presenter kept the stock rack, suppressing
+  // only the duplicate New lines below the three already tagged cards.
+  const oldStrip = structuredClone(question.stock);
+  const duplicates = oldStrip.elements.flatMap(e => e.children ?? [])
+    .filter(k => k.text_key === 'run.card.rank_new' && k.name.endsWith(' rank words'));
+  expect(duplicates).toHaveLength(3);
+  for (const line of duplicates) line.hidden = true;
+  const oldPage = question.paint(oldStrip);
+  expect(slots(oldPage)).toEqual(slots(question.paint(question.stock)));
+  expect(slots(oldPage)).toHaveLength(12);
+  expect(new Set(slots(oldPage).map(r => r.y)).size).toBe(1);
+  const withoutGear = (f: LayoutFile) => ({ ...f, elements: f.elements.filter(e =>
+    e.name !== 'build strip panel' && e.part !== 'slot.hud' && e.part !== 'slot.hud.final') });
+  expect(question.page.controls).toEqual(oldPage.controls);
+  expect(withoutGear(question.laid)).toEqual(withoutGear(oldStrip));
+  expect(question.paint(withoutGear(question.laid))).toEqual(question.paint(withoutGear(oldStrip)));
+  expect(new Set(slots(question.page).map(r => JSON.stringify(r))).size).toBe(12);
+  expect(slots(question.page), 'question keeps both resident rows').toEqual(wanted);
   press(c, 'run.card.cancel');
   c.step();
   check('returned');
