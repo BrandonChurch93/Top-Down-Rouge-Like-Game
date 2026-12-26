@@ -1,0 +1,233 @@
+// Addendum 065 rules 2 and 5. Same display, assets, DOM and frame delivery boundary
+// as viewport/turn-cursor-11293. No changes to game, inputs, clock, camera or combat.
+import '../ui/fit/limit-loop';
+import type { Container, Texture } from 'pixi.js';
+import { expect, it, vi } from 'vitest';
+import { createSaves, memoryDoor } from '../../src/app/save/index';
+import { STEER_GRID } from '../../src/sim/contract/index';
+import { settingNumber } from '../../src/data/index';
+import { LIVE_SCREENS } from '../../src/ui/flow';
+import type { Composed } from '../../src/ui/compose';
+import { handLimit, SEED } from './helpers';
+
+const sink = vi.hoisted(() => ({
+  shown: null as Composed | null, held: null as Texture | null, submits: 0, presenting: false,
+}));
+vi.mock('../../src/core/renderer', async () => {
+  const { Container, Sprite } = await import('pixi.js');
+  return { createStage: async (canvas: HTMLCanvasElement) => {
+    const screen = { width: canvas.width, height: canvas.height };
+    return {
+      renderer: {
+        screen, resolution: 1,
+        resize(width: number, height: number) {
+          canvas.width = screen.width = width;
+          canvas.height = screen.height = height;
+        },
+        render(input: Container | { container: Container; target?: Texture }) {
+          const { container, target } = input instanceof Container ? { container: input, target: undefined } : input;
+          if (target) { sink.held = target; return; }
+          sink.submits++;
+          sink.presenting = container.children.some(n => n instanceof Sprite && n.visible && n.texture === sink.held);
+        },
+        destroy() {},
+      },
+      context: { lost: () => false, losses: () => 0, onChange() {} },
+      gl: { isContextLost: () => false },
+    };
+  }, finish() {} };
+});
+vi.mock('../../src/app/world', async load => {
+  const real = await load<typeof import('../../src/app/world')>();
+  return { ...real, WorldBoot: class extends real.WorldBoot {
+    constructor() {
+      super(() => ({ ready: Promise.resolve(true), enter: async () => true, leave() {}, faults: () => [] }));
+    }
+  } };
+});
+vi.mock('../../src/app/scene', async () => {
+  const { Container } = await import('pixi.js');
+  return { createLevelScene: () => ({ root: new Container({ label: 'field' }), setReduceMotion() {}, reset() {}, tick() {},
+    resize() {}, draw() {}, destroy() {} }) };
+});
+vi.mock('../../src/ui/paint', async () => {
+  const { Container } = await import('pixi.js');
+  const { COMMITTED } = await import('../../src/ui/kit-register');
+  return {
+    committedKit: () => ({ register: COMMITTED, ready: Promise.resolve(), stamp: () => 0, face: () => 'Vollkorn',
+      texture: () => undefined, faults: () => [] }),
+    ScreenPainter: class {
+      root = new Container({ label: 'page' });
+      guest() {}
+      ahead() {}
+      move() {}
+      show(page: Composed | null) { sink.shown = page; }
+      destroy() {}
+    },
+  };
+});
+
+async function ride(together: boolean) {
+  const width = 1280, d = 1;
+  vi.stubGlobal('navigator', { userAgent: '' });
+  const { createAppGame } = await import('../../src/app/game');
+  const win = Object.assign(new EventTarget(), { innerWidth: width, innerHeight: 768, devicePixelRatio: d,
+    matchMedia: (q: string) => Object.assign(new EventTarget(), { matches: q === '(pointer: fine)' }) });
+  const doc = Object.assign(new EventTarget(), { hidden: false, visibilityState: 'visible',
+    documentElement: new EventTarget(), body: { appendChild() {} }, createElement: () => ({ style: {}, remove() {} }) });
+  const padding = { paddingLeft: '0', paddingTop: '0' };
+  class Canvas extends EventTarget {
+    width = win.innerWidth; height = win.innerHeight; style = { width: '', height: '' };
+    isConnected = true; hidden = false;
+    checkVisibility() { return true; }
+    get clientWidth() { return parseFloat(this.style.width) || this.width; }
+    get clientHeight() { return parseFloat(this.style.height) || this.height; }
+    getBoundingClientRect() { return { left: 0, top: 0, width: this.clientWidth, height: this.clientHeight }; }
+  }
+  const canvas = new Canvas();
+  let next!: FrameRequestCallback, time = 0;
+  vi.stubGlobal('window', win);
+  vi.stubGlobal('document', doc);
+  vi.stubGlobal('getComputedStyle', () => padding);
+  vi.stubGlobal('requestAnimationFrame', (f: FrameRequestCallback) => { next = f; return 1; });
+  vi.stubGlobal('cancelAnimationFrame', () => {});
+  const saves = createSaves({ door: memoryDoor(new Map()) });
+  await saves.open();
+  const game = createAppGame({ canvas: canvas as unknown as HTMLCanvasElement, drive: 'clock' }, saves);
+  await game.ready;
+  const c = game.core;
+  function frame(pictures = 1) {
+    const n = sink.submits;
+    next(time += 16.667 * pictures);
+    if (c.halted() || n === sink.submits) throw Error('Lost the live submit');
+  }
+  // 1 mouse, 2 touch. Moves and releases go
+  // to the window just as they do outside the canvas with a held contact.
+  function send(kind: 'down' | 'move' | 'up', id: number, x: number, y: number, held = true) {
+    const e = Object.assign(new Event('pointer' + kind, { cancelable: true }), {
+      pointerId: id, pointerType: id === 1 ? 'mouse' : 'touch', isPrimary: id !== 3,
+      clientX: x, clientY: y, button: kind === 'move' ? -1 : 0, buttons: kind === 'up' || !held ? 0 : 1,
+    });
+    Object.defineProperty(e, 'timeStamp', { value: time + 0.5 });
+    (kind === 'down' ? canvas : win).dispatchEvent(e);
+    expect(c.halted()).toBe(false);
+  }
+  try {
+    await saves.retry();
+    game.seedNextRun(SEED);
+    await game.draw();
+    frame();
+    const ride = sink.shown?.controls.find(t => t.id === 'menu.title.ride' && t.enabled && !t.unseen)!.hit;
+    if (!ride) throw Error('No ride on Title');
+    for (const kind of ['down', 'up'] as const)
+      send(kind, 1, (ride.x + ride.width / 2) / d, (ride.y + ride.height / 2) / d);
+    for (let n = 0; n < handLimit() && (c.state()?.clock.tick ?? 0) < 6; n++) {
+      if (c.asking() || game.world().entering) await game.draw();
+      frame();
+    }
+    const state = c.state()!;
+    expect(state.clock.tick).toBe(6);
+    await game.draw();
+    frame();
+    const live = () => {
+      expect([LIVE_SCREENS.includes(c.screen().id), state.run.pause, state.run.overlay, c.layout().family])
+        .toEqual([true, null, null, 'computer']);
+    };
+    live();
+    const { rider, view } = state;
+    function advance(steps = 1) {
+      const tick = state.clock.tick;
+      frame(steps);
+      live();
+      expect(state.clock.tick).toBe(tick + steps);
+    }
+    const sword = () => state.shapes.find(s => s.weapon === 'greatsword' && s.shape.kind === 'sector');
+    function arc(phase: 'tell' | 'live') {
+      const cut = sword();
+      if (!cut || cut.phase !== phase || cut.shape.kind !== 'sector') throw Error('No ' + phase + ' sword sector at ' + state.clock.tick);
+      return { tick: state.clock.tick, from: cut.from, until: cut.until, angle: cut.shape.dir };
+    }
+    // Just the mouse, no button. Wake across the live field, not by the Title click.
+    send('move', 1, 620, 450, false);
+    advance();
+    send('move', 1, 1080, 450, false);
+    advance();
+    expect(rider.faceTold).toBe(1);
+    for (let n = 0; n < handLimit() && sword()?.phase !== 'live'; n++) advance();
+    const committed = arc('live');
+    const dead = settingNumber('mouse_steer_deadzone_L');
+    const client = (dx: number, dy: number) => ({
+      x: width * (0.5 + (rider.pos.x + dx - view.x) / view.w),
+      y: win.innerHeight * (0.5 + (rider.pos.y + dy - view.y) / view.h),
+    });
+    const parked = client(-dead / 500, -1.5 * dead);
+    send('move', 1, parked.x, parked.y, false);
+    advance();
+    expect(rider.faceToldDir!.y).toBeLessThan(0);
+    for (let n = 0; n < handLimit() && state.clock.tick < committed.until - 1; n++) advance();
+    expect(state.clock.tick).toBe(committed.until - 1);
+    expect(arc('live').angle).toBe(committed.angle);
+
+    // Sample at step entry, not from a drawn/interpolated mount or the step's end.
+    // Independently put the client point on the current plane, then on the input grid.
+    function target() {
+      const x = view.x + (parked.x / width - 0.5) * view.w - rider.pos.x;
+      const y = view.y + (parked.y / win.innerHeight - 0.5) * view.h - rider.pos.y;
+      const length = Math.hypot(x, y);
+      expect(length).toBeGreaterThan(dead);
+      const gx = Math.round(x * STEER_GRID / length), gy = Math.round(y * STEER_GRID / length);
+      const norm = Math.hypot(gx, gy);
+      return { tick: state.clock.tick + 1, mountX: rider.pos.x, cameraX: view.x, x, y, grid: [gx, gy],
+        dir: [gx / norm, gy / norm] };
+    }
+    const facing = () => [rider.faceToldDir!.x, rider.faceToldDir!.y];
+    const first = target();
+    const count = c.replay()!.inputs.length;
+    win.dispatchEvent(Object.assign(new Event('keydown', { cancelable: true }),
+      { code: 'KeyD', repeat: false, shiftKey: false }));
+    let second: ReturnType<typeof target> | undefined;
+    if (together) advance(2);
+    else {
+      advance();
+      expect(arc('live').angle).toBe(committed.angle);
+      first.dir.forEach((value, axis) => expect(facing()[axis]).toBeCloseTo(value, 10));
+      second = target();
+      expect(second.grid).not.toEqual(first.grid);
+      advance();
+      second.dir.forEach((value, axis) => expect(facing()[axis]).toBeCloseTo(value, 10));
+    }
+    expect(rider.steer.x).toBeGreaterThan(0);
+    expect(rider.pos.x).toBeGreaterThan(first.mountX);
+    const tell = arc('tell');
+    expect(tell.from).toBe(tell.tick);
+    const input = c.replay()!.inputs.slice(count);
+    const dir = facing(), side = rider.faceTold, x = rider.pos.x;
+    // Inside the dead zone, hold the last used direction. Then leave the zone:
+    // the new aim should move but must not rewrite the already committed cut.
+    const near = client(0, 0);
+    send('move', 1, near.x, near.y, false);
+    advance(2);
+    expect(facing()).toEqual(dir);
+    send('move', 1, 1080, 450, false);
+    advance();
+    expect(facing()).not.toEqual(dir);
+    for (let n = 0; n < handLimit() && state.clock.tick <= tell.until; n++) advance();
+    const strike = arc('live');
+    expect(strike.angle).toBe(tell.angle);
+    return { parked, first, second, input, x, dir, side, tell, strike };
+  } finally {
+    game.destroy();
+    sink.shown = sink.held = null;
+    vi.unstubAllGlobals();
+  }
+}
+
+it('065: a parked awake mouse follows the moving rider and camera on step two, including the new Greatsword cut', async () => {
+  const split = await ride(false);
+  const pair = await ride(true);
+  expect(pair.parked).toEqual(split.parked);
+  expect(pair.first).toEqual(split.first);
+  expect(pair.x).toBe(split.x);
+  const result = ({ dir, side, tell, strike }: typeof split) => ({ dir, side, tell, strike });
+  expect(result(pair), JSON.stringify({ split, pair })).toEqual(result(split));
+});

@@ -552,8 +552,8 @@ export interface Core {
   exported(made: boolean): void;
   /** One call of step() of the rules; false outside a run and after its end. */
   step(): boolean;
-  /** The page's own loop: one picture's worth of steps by the accumulator. Returns the alpha of the drawing. */
-  frame(frameS: number): number;
+  /** One picture by the accumulator. The page can update aim before further steps of the same live input frame. */
+  frame(frameS: number, beforeFurtherStep?: () => void): number;
   ui(): RunUiFacts;
   /**
    * THE CALM FRAME'S FADE (game-plan/GAME-PLAN-settings.md l.98, Reduce Motion's row of the Chest reveal: "a calm
@@ -4430,7 +4430,7 @@ export function createCore(options: CoreOptions): Core {
       ui.controllerLost = lost;
     },
     step,
-    frame(frameS) {
+    frame(frameS, beforeFurtherStep) {
       if (savedFirst?.zeroBatch) savedFirst = null;
       if (sim === null || halted) return 0;
       // A lost drawing context: nothing steps by the clock until a press after it is back, and nothing is carried over.
@@ -4481,7 +4481,12 @@ export function createCore(options: CoreOptions): Core {
       // The page admitted this ride alone. Its replacement must wait for
       // its own land, forms and first picture, not spend this frame's ticks.
       const owner = sim;
-      for (let i = 0; i < ticks && sim === owner; i++) stepInBatch(batch);
+      const laid = turnsLaid;
+      for (let i = 0; i < ticks && sim === owner; i++) {
+        // Never leave a new input pending after the last step, or carry it over a window turn.
+        if (i > 0 && !playback && !halted && turnsLaid === laid) beforeFurtherStep?.();
+        stepInBatch(batch);
+      }
       if (batch) batch.finished = true;
       if (told && noPause && sim !== null && sim.state.run.pause !== null && sim.state.run.end === null) ui.selfPause = { seconds: frameS, tick: stalledAt };
       return carry;

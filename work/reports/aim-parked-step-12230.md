@@ -1,0 +1,7 @@
+# Parked mouse, second step of a picture
+
+On cd6e0444 the unchanged aim-parked-step-12219 test failed at line 232. After clicking Ride and waking the mouse, park it at (639.92656, 359.63757) in the 1280 by 768 computer window. Hold D from tick 16. Two 16.667 ms frames told (0, -1000) for tick 18. One 33.334 ms frame kept (-1, -1000). Both rode to x = 0.04. The first cut kept its proper lock, but the second Greatsword sector centred on -0.7863981631 instead of -0.7853981634 radians, both in its tell (18–24) and live (25–33). No claim of a missed hit.
+
+Pick under 065 rule 2: before each additional live step, use the held client point and the entering view and rider, not the interpolated drawing. Core.frame gives the page that opportunity only within the same ride and window, outside playback. The page uses tellFace(false) after a world tick, never another steering or device read. The existing first-live telling takes precedence. An awake pointer can leave the dead zone by movement of the rider alone; a silent one cannot wake this way.
+
+Separate fresh candidate: plan check and type check passed. The sealed regression and adjacent controls passed, 247 cases in 15 files, including the dead zone, thumb priority and lift, held and restored mouse, Steer, Off, frame caps, hand freezes and replay controls. App loop and real combat with test-window frame delivery, not browser or physical-device evidence. No simulation, setting, timing or replay data changed.

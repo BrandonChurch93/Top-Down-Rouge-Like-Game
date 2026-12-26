@@ -2794,6 +2794,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     return s.x !== 0 || s.y !== 0;
   }
 
+  // Addendum 065 rule 2: the client point stays put, not the bearing. Reproject only after
+  // a world tick, not a gate step. The hand's own first-live telling already uses the new view.
+  let nextMouseTick: number | null = null;
+  function reprojectMouse(): void {
+    if (nextMouseTick !== null && core.state()?.clock.tick === nextMouseTick && liveHead()) tellFace(false);
+  }
+
   /**
    * The facing side of one step (R101, the input `face`; GAME-PLAN-systems.md l.93, D4): the pointer's side of
    * the knight on the ground while Mouse control is Face, the right stick's lean while Right-stick facing is
@@ -2803,8 +2810,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * taken hand fall it is told, for the step that closes the hand steps the world (row O4496, below).
    * AND AT THE HEAD WHOSE STEP CARRIES AN ACCEPTED COLLECT OF A CHEST it is told (row O4504, below): that step
    * closes the chest and, where nothing else waits to open, steps the world.
-   * `fresh` false: the second telling of a picture, behind the step that turned a hand into the ride (row
-   * O4495). THE POINTER'S VOICE IS NOT STEPPED A SECOND TIME: no move is counted, nothing wakes or is silenced,
+   * `fresh` false: behind the step that turned a hand into the ride (row O4495), or reprojecting a parked
+   * mouse. THE POINTER'S VOICE IS NOT STEPPED A SECOND TIME: no move is counted, nothing wakes or is silenced,
    * no edge of a touch or of a controller is taken twice, and the memory of the dead zone learns nothing by the
    * asking. The reach is ASKED of it and not kept, as while the cards fall (`PointerVoice.stands`): a pointer
    * that was awake tells from where it lay at the picture's head, a silent one tells nothing. The right stick
@@ -2816,6 +2823,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * A telling told over before any step of the world is not remembered.
    */
   function tellFace(fresh = true): void {
+    nextMouseTick = null;
     // A telling no step of the world used is dropped before the next one (`tellingUsed`).
     riddenTelling.drop();
     const state = core.state();
@@ -2897,6 +2905,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // away no side is told: no aim thumb and no right stick spoke): a thumb or a stick writes no pointer's reach.
     const byPointer = reach !== null && side !== undefined && faceTold({ ...facts, pointer: null }) === undefined;
     riddenTelling.offer(side, way, state.clock.tick, byPointer ? reach : null, stepIsLive(state));
+    // An awake pointer with no prior bearing can leave the dead zone by the knight's motion
+    // alone. A silent one still gives no reach (PointerVoice.stands). Never retell another device.
+    if (byPointer || (mouseOn && side === undefined && (stepped ? tells : mouse.at) !== null)) {
+      nextMouseTick = state.clock.tick + 1;
+    }
   }
 
   /** A reading of the live ride: the field shows, no stop stands and the step that comes is a live one (`stepIsLive`). */
@@ -3838,7 +3851,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
           firstLive.head(head, core.turnsLaid(), before);
           tellHandFocus();
           tellRest(t);
-          const alpha = firstLive.frame(() => core.frame(frameS));
+          const alpha = firstLive.frame(() => core.frame(frameS, reprojectMouse));
           // A queued dismissal can uncover the field in this picture. Count from here, not the next move.
           if (head !== 'ride' && liveHead()) voice.liveAt(mouseClient);
           return alpha;
