@@ -3549,7 +3549,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
           mouse.at = at; uncountedAt = mouseClient;
           // A free move may beat the first live reading. Start measuring at the
           // spent lift without waking Face or handing it the closing click.
-          if (up && !stale && e.buttons === 0 && !core.window().touch
+          if (up && !stale && e.buttons === 0
               && core.store.setting(FACE_MODE) === MOUSE_FACE && liveHead()) voice.liveAt(mouseClient);
         }
       }
