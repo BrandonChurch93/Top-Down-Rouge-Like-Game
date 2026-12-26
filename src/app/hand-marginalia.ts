@@ -1,3 +1,6 @@
+import { maxStepsPerFrame, optionNumber, ticksOf } from '../sim/contract/index';
+import { holds } from './hand-moment/index';
+import { momentData } from './hand-moment/data';
 import { aisle } from '../ui/binders/g2/hand-aisle';
 import { arcadePickCue } from '../ui/binders/g2/hand-flight';
 import { itemAddress, itemOf } from '../ui/item-art';
@@ -848,14 +851,27 @@ export function marginalia(core: Core, read: () => Live) {
     const arrived = (live: Live) => quiet(live) && (carried ? carried === continuing && carried(live)
       : h.op === 1 && touch && !!token && token === arrival && token === live.input.touch
         && token.on === null && token.targets === null);
-    const replacing = m.name === 'swap' && d?.replaced && d.gate !== undefined && d.rest && d.tap
-      && m.step === 0 && state.run.gateTick === d.gate + 1 && touch && quiet(start) && d.replaced(start);
+    // One picture can take a batch of steps. The press takes the first
+    // (step zero); only the remaining steps can precede its first draw.
+    const step = m.step;
+    const first = d && !d.before && step !== null && Number.isInteger(step) && step >= 0
+      && m.steps !== null && step < m.steps && step < maxStepsPerFrame()
+      && d.geometry === JSON.stringify(start.page?.controls);
+    let replacing = false;
+    if (m.name === 'swap' && first && d?.replaced && d.gate !== undefined && d.rest && d.tap
+        && touch && quiet(start) && d.replaced(start)) {
+      // The spend opens the guard before the gate advances. Only steps
+      // beyond the swap's hold can advance it again in this batch.
+      const guard = optionNumber(state, core.data, 'cardInputDelayS'), data = momentData(guard);
+      replacing = m.steps === ticksOf(data.chainSwapS) && h.inputFrom === d.gate + ticksOf(guard)
+        && state.run.gateTick === d.gate + 1 + Math.max(0, step - holds(data, false).swap);
+    }
     if (m.name === 'choice') {
       if (!d?.row || !d.current(start) || !quiet(start) || (h.op === 1 && !touch)
           || d.gate !== state.run.gateTick || !d.rest || !d.tap
           || m.by !== 'pick' || m.chosen === null || d.id !== 'card:' + m.chosen || m.parts.slotLit
           || !m.before || m.before.length !== h.cards.length || h.cards.some((c, i) => c !== m.before![i])
-          || m.step === null || (d.before ? d.before !== m.before || m.step < d.step! : m.step !== 0)) return null;
+          || m.step === null || (d.before ? d.before !== m.before || m.step < d.step! : !first)) return null;
       d.before = m.before;
       d.step = m.step;
     } else if (m.name === 'swap' || m.name === 'settle') {
@@ -980,6 +996,9 @@ export function marginalia(core: Core, read: () => Live) {
       const ink = openingInk(args);
       if (ink) return ink;
     }
+    // Release hit tests and zero-tick frames still see rest. Once motion
+    // has been offered and rejected, a later redraw cannot claim the tap.
+    if (departure?.gate !== undefined && draw.facts.handMoment?.name !== 'rest') departure = null;
     const direct = !result && h?.kind === 'hand' && h.op === 1
       && (h.handNo === 2 || h.handNo === 1 && core.store.textSizePct() === 125);
     const ordinary = direct ? oneNew(original,original,draw,make) : original;
