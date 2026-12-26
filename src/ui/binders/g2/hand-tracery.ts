@@ -6,7 +6,9 @@ import type { HandFrame } from '../../../app/hand-submit';
 import type { terrace, terraceTouch } from '../../../app/hand-terrace';
 import { settingNumber, settingNumbers } from '../../../data/index';
 import styles from '../../../data/ui/styles.json';
+import { views } from '../../../data/views';
 import { toolTold, type ToolTold } from '../../../sim/cards/told';
+import { ticksOf } from '../../../sim/contract/ticks';
 import { iconWidth } from '../../beside';
 import { bound, boundHandFrame } from '../../bound';
 import type { Line } from '../../card-lines';
@@ -460,8 +462,8 @@ export function traceryEntrance(ordinary: File, draw: Draw) {
   return fit(ordinary, draw, false, true);
 }
 
-// A sealed refresh alone owns no departure. Keep only the settled weapon
-// pictures and anchors from a visible submission, never its page or draw.
+// A sealed refresh alone owns no departure. Keep the settled weapon
+// anchors and a private copy of the painted body, never its page or draw.
 function weaponRest(laid: File, d: Draw, page: Composed) {
   const { core, state, facts, room } = d, hand = state?.run.overlay, layout = core.layout();
   if (!state || hand?.kind !== 'hand' || hand.handNo !== FIRST || hand.op !== FIRST || hand.banishAsk !== null
@@ -488,7 +490,8 @@ function weaponRest(laid: File, d: Draw, page: Composed) {
   });
   if (!pictures.some(Boolean)) return;
   const slots = weaponSlots(laid);
-  return { state, hand, cards, pictures, layout, source: room.file, turns: core.turnsLaid(),
+  const body = core.options().reduceMotion ? null : submittedChoiceBody(laid);
+  return { state, hand, cards, pictures, body, layout, source: room.file, turns: core.turnsLaid(),
     win: core.window(), ride: facts, stamp: weaponStamp(core), slots: slotStamp(slots) };
 }
 const weaponSlots = (file: File) => file.elements.filter(e => /^weapon slot \d+$/.test(e.name));
@@ -500,6 +503,86 @@ function weaponStamp(core: Core) {
 }
 
 type WeaponRest = NonNullable<ReturnType<typeof weaponRest>>;
+// SCREENS-run:907. Carry both visible lessons, not the submission tokens.
+// weaponRest is reached only after the fitted page returned on the surface.
+function submittedChoiceBody(laid: File) {
+  const head = laid.elements.findIndex(e => e.name === 'head plate');
+  if (head < 0) return null;
+  const body = structuredClone(laid.elements.slice(head));
+  const pair = platesOf(body), keys = [FIRST_CARD, CARD_TOOLS];
+  if (pair.length !== keys.length) return null;
+  for (const [i, { plate, lines }] of pair.entries()) {
+    const line = lines[0];
+    if (!body.includes(plate) || !visible(plate) || !plate.box || lines.length !== 1
+        || !line || !visible(line) || line.text_key !== keys[i] || !line.depth) return null;
+    delete line.depth;
+  }
+  return body;
+}
+
+// The flying copy shrinks toward the top-left slots. Its right edge
+// retreats, so the earliest possible contact with the rim needs the
+// most room. The whole vacant slot bounds the eventual inset picture.
+function clearFlight(row: E, from: number[], slot: number[], step: number, source: File) {
+  const tags = children(row).filter(e => e.box && y(e) < 0 && e.name.startsWith('badge '));
+  const first = tags[0], last = tags.at(-1);
+  if (!first || !last || !step) return;
+  const [left, top, width] = from, [to, up, size] = slot;
+  const edge = left + width, retreat = edge - (to + size);
+  const reach = top - (y(row) + foot(first) + clear);
+  if (retreat < 0 || reach < 0 || top - up <= reach) return;
+  const shift = Math.ceil(edge - retreat * reach / (top - up) + clear - (x(row) + x(first)));
+  if (shift <= 0 || end(last) + shift > w(row) - Math.ceil(kitInset(row, source))) return;
+  // Use the lead-in, then hold through the fade. Move the pills and
+  // their words as one on this frame's copy, never the submitted hand.
+  const t = Math.min(1, step / ticksOf(settingNumber('level_up_choice_fly_from_s')));
+  for (const tag of tags) tag.box![0] += shift * t * t * (3 - 2 * t);
+}
+
+// Apply the schedule to the submitted rows, not to the larger ordinary
+// cards. The live prefix still owns the dim, XP, returning clock and gear.
+// The existing slot proof below owns the only flight and arrival.
+function choiceBody(file: File, d: Draw, start: WeaponRest, slot: number[]) {
+  const m = d.facts.handMoment;
+  if (!start.body || d.core.options().reduceMotion || !m || m.name !== 'choice'
+      || m.parts.cards.length !== start.cards.length || d.view !== d.core.view()
+      || d.flashing !== d.core.flashing() || !same(file, bound(HAND_STANDARD.id, start.source,
+        start.state, d.facts, true, d.room.sibling, d.view, d.flashing, 'presenter'))) return file;
+  const cut = file.elements.findIndex(e => e.name === 'title banner plate');
+  if (cut < 0) return file;
+  const body = structuredClone(start.body), rows = handCards(body);
+  const lower = platesOf(body)[1]?.plate;
+  if (!lower || rows.length !== start.cards.length) return file;
+  if (m.chosen !== null && m.step !== null) {
+    const art = start.pictures[m.chosen];
+    if (art) clearFlight(rows[m.chosen]!, art.from, slot, m.step, start.source);
+  }
+  const posed = boundHandFrame(body, m, { steady: d.flashing !== views.hitFlashMostPerS.order[0], separateFlight: true });
+  for (const e of posed) if (e.name === 'head plate' || e.name === 'head pill') e.opacity = m.stage.words?.light ?? 0;
+  for (const [i, row] of rows.entries()) {
+    const at = body.indexOf(row), moved = posed[at], share = m.parts.cards[i]!;
+    if (!row.box || !moved?.box) return file;
+    if (!visible(moved) || row === moved) continue;
+    const room = y(lower) - foot(row) - clear;
+    if (!(room > 0)) return file;
+    if (share.fall > 0) {
+      // Bound the amplitude, not the step: keep the easing and the fade.
+      const limit = y(row) + room * share.fall ** 3;
+      if (y(moved) > limit) posed[at] = { ...moved, box: [x(moved), limit, w(moved), h(moved)] };
+    } else if (share.pulse !== null && x(moved) < x(row)) {
+      // A narrower band than the ordinary hand. Compress the pulse smoothly
+      // inside its clearance; the contents stay fixed as the frame expands.
+      const out = x(row) - x(moved);
+      const grow = out * room / (out + room);
+      const kids = moved.children?.map(k => k.box ? { ...k,
+        box: [x(k) - out + grow, y(k) - out + grow, w(k), h(k)] } : k);
+      posed[at] = { ...moved, box: [x(row) - grow, y(row) - grow, w(row) + 2 * grow, h(row) + 2 * grow],
+        children: kids };
+    }
+  }
+  return { ...file, elements: [...file.elements.slice(0, cut), ...posed] };
+}
+
 // The player retains one before array through Choice. A discarded new
 // pointer may clear touch, but cannot retarget that already-proven pick.
 const flights = new WeakMap<object, { start: WeaponRest; chosen: number; gate: number; last: number }>();
@@ -540,7 +623,8 @@ export function traceryChoice(file: File, d: Draw): File {
   else flights.set(before, { start, chosen, gate: state.run.gateTick, last: step });
   if (!slotLit && t === null) {
     const settled = settledPicture(m, state, file.elements, start.source, art, target);
-    return settled ? { ...file, elements: [...file.elements, settled] } : file;
+    const posed = choiceBody(file, d, start, target.to);
+    return settled ? { ...posed, elements: [...posed.elements, settled] } : posed;
   }
   // fit proves blockRect(layout, safe) equals layout.safe. With the same
   // layout, the top-left slot and unpinned row use identical coordinates.
@@ -554,7 +638,8 @@ export function traceryChoice(file: File, d: Draw): File {
     const s = t * t * (3 - 2 * t);
     cue.box = art.from.map((a, i) => a + (to[i] - a) * s);
   }
-  return { ...file, elements: [...file.elements, cue] };
+  const posed = slotLit ? file : choiceBody(file, d, start, target.to);
+  return { ...posed, elements: [...posed.elements, cue] };
 }
 
 // These are provenance records for actual pictures, not a cache of pages
