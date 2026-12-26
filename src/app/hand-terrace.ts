@@ -18,6 +18,7 @@ import type { HandFrame, HandSurface } from './hand-submit';
 import type { Thumbs } from './inputs/touch';
 import type { TapWatch } from './inputs/tap';
 import { bayRoute, tabletBay } from './hand-bay-route';
+import { fittedWitness } from './hand-fitted-pick';
 
 type Rest = { pointer: number; id: string; enabled: boolean };
 type Target = Pick<Composed['controls'][number], 'name' | 'id' | 'enabled'>;
@@ -585,6 +586,7 @@ export function tabletThumbs(thumbs: Pick<Thumbs, 'rides' | 'aims'>) {
 // necessarily what the finger saw. Only the live renderer advances this pair.
 export function tabletRoute(core: Core, read: () => LivePage) {
   const bay = bayRoute(core, read);
+  const witness = fittedWitness(core, read);
   let shown: Presented | null = null;
   let prior: Presented | null = null;
   let sheet: Sheet | undefined;
@@ -594,6 +596,7 @@ export function tabletRoute(core: Core, read: () => LivePage) {
     if (shown) { shown = null; sequence = {}; }
   }
   function leave() {
+    witness.clear();
     bay.leave();
     visit = {};
     sheet = undefined;
@@ -604,6 +607,8 @@ export function tabletRoute(core: Core, read: () => LivePage) {
     leaveFitted();
   }
   function submit(frame: HandFrame, page: Composed, surface: HandSurface) {
+    const observation = witness.watch(frame, page, surface);
+    const submittedSurface = observation?.observed ?? surface;
     const turn = visit = {};
     sheet = undefined;
     prior = null;
@@ -615,7 +620,14 @@ export function tabletRoute(core: Core, read: () => LivePage) {
       const now = read();
       return now.frame === frame && now.page === page && !now.stale && surface.visible();
     };
-    if (!bay.present(frame, page, surface)) frame.submit(page, { visible: current, render: p => surface.render(p) });
+    if (!bay.present(frame, page, submittedSurface)) frame.submit(page, {
+      visible: observation ? () => {
+        const now = read();
+        return now.frame === frame && now.page === page && !now.stale && submittedSurface.visible();
+      } : current,
+      render: p => submittedSurface.render(p),
+    });
+    observation?.finish();
     const paid = paidRests.get(frame);
     if (visit === turn && paid && current() && frame.current(paid.draw.room.file, page)) {
       paid.submitted?.();
@@ -650,6 +662,7 @@ export function tabletRoute(core: Core, read: () => LivePage) {
     shown = { frame, page, visible: surface.visible };
   }
   function down(event: Pointer, point: Point) {
+    witness.down(event, point);
     const ended = sheet;
     sheet = undefined;
     if (!ended) visit = {};

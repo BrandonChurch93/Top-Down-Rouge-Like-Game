@@ -9,6 +9,7 @@ import { topFileOf } from '../ui/hud-top';
 import { itemOf } from '../ui/item-art';
 import { bindHandCaption } from '../ui/binders/g2/hand-caption';
 import { bayCue } from './hand-bay-cue';
+import { fittedPick } from './hand-fitted-pick';
 import { cloisterField } from '../ui/binders/g2/hand-cloister';
 import { xpNeed } from '../sim/cards/xp';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../ui/binders/teach_captions';
@@ -206,6 +207,12 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
   };
   const { core, room, state, facts, view, flashing } = draw;
   const h = state?.run.overlay, pct = core.store.textSizePct();
+  if (core.layout().family === 'ipad' && core.layout().scale < 1 && h?.kind === 'hand'
+      && h.handNo === 1 && h.op === 1 && facts.handMoment?.name === 'choice'
+      && options.overScene && options.deviceScale === core.window().deviceScale) {
+    const carried = fittedPick(ordinary, draw, crossing);
+    if (carried) return { fitted: null, ordinary: carried };
+  }
   const native = pct === 100 && core.window().deviceScale === 1;
   const animated = native && !core.options().reduceMotion;
   if (native && core.layout().family === 'ipad' && h?.kind === 'hand' && h.handNo === 1 && h.op === 1
