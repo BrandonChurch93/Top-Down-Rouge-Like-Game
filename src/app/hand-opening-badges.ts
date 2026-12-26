@@ -10,9 +10,12 @@ import type { Core } from './core';
 
 export function openingBadges(core: Core, source: LayoutFile, file: LayoutFile, layout: WindowLayout): LayoutFile {
   const state = core.state(), hand = state?.run.overlay, ui = core.ui(), frame = ui.handMoment;
-  if (!state || hand?.kind !== 'hand' || hand.handNo !== 1 || hand.op !== 1 || hand.banishAsk !== null
-      || hand.cards.length !== 3 || state.xp.handsShown !== 1 || hand.level !== state.xp.level
-      || state.xp.handQueue.length || state.stats.cards || state.run.pause || state.run.end || state.run.frozen
+  // An isolated return after item picks has the same rising rows. Count
+  // the prior grants, not the current deal, whose choice is still ahead.
+  if (!state || hand?.kind !== 'hand' || hand.handNo < 1 || hand.op !== 1 || hand.banishAsk !== null
+      || hand.cards.length !== 3 || state.xp.handsShown !== hand.handNo || hand.level !== state.xp.level
+      || state.xp.handQueue.length || state.stats.cards !== hand.handNo - 1
+      || state.run.pause || state.run.end || state.run.frozen
       || core.fixed() || core.holding() || core.halted() || core.asking() || core.review !== null
       || core.refused() !== null || core.formRefused() !== null || ui.controllerLost || ui.lesson?.device !== 'keys'
       || ui.handMode !== 'pick' || ui.handFocus || ui.handDetail || ui.handOpen != null || ui.handLessonBefore
@@ -24,7 +27,8 @@ export function openingBadges(core: Core, source: LayoutFile, file: LayoutFile, 
   const live = LiveLesson.geometry(ui.lesson, state, ui);
   if (!live || live.window !== core.window() || live.window.touch || live.window.deviceScale !== 1
       || live.layout !== layout || layout !== core.layout() || layout.family !== 'computer'
-      || (live.textPct !== 125 && live.textPct !== 150) || live.textPct !== core.store.textSizePct()
+      || (live.textPct !== 125 && !(live.textPct === 150 && hand.handNo === 1))
+      || live.textPct !== core.store.textSizePct()
       || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'computer', live.textPct)
       || file.elements === source.elements || file.shape !== source.shape || file.text_scale !== source.text_scale
       || 'lessonLane' in source || 'lessonLane' in file) return file;
