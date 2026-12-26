@@ -5,7 +5,7 @@ import type { bindHandCaption } from '../ui/binders/g2/hand-caption';
 import { handCards } from '../ui/binders/hand-parts';
 import { blockRect, type Rect } from '../ui/window-rule';
 import { words, nameOf } from '../ui/words';
-import { paidHand, paidPicture, tracery, traceryTouch } from '../ui/binders/g2/hand-tracery';
+import { paidCardDown, paidHand, paidPicture, tracery, traceryTouch } from '../ui/binders/g2/hand-tracery';
 import { turnstile } from '../ui/binders/g2/hand-turnstile';
 import { handRoomPct } from '../ui/binders/first-hand-lesson';
 import { platesOf } from '../ui/binders/teach_captions';
@@ -53,6 +53,9 @@ interface Draw {
 const shown = new WeakSet<HandFrame>();
 const continuity = new WeakMap<HandFrame, { core: Core; fits: HandFrame['current']; paid?: HandFrame['current'] }>();
 const spentReads = new WeakMap<Touch, () => boolean>();
+const paidRests = new WeakMap<HandFrame, { draw: Draw; laid: LayoutFile }>();
+const latestPaid = new WeakMap<Core, { frame: HandFrame; visible(): boolean }>();
+const paidPresses = new WeakMap<Touch, () => boolean>();
 // A confirmed refill has no incoming hand contact: the last down belonged
 // to the prompt. Only a new down on the displayed pair can prove a Touch.
 const refillPages = new WeakSet<HandFrame>();
@@ -179,6 +182,12 @@ export function terraceTouch(core: Core, event: Pick<PointerEvent, 'pointerType'
   const { name, id, enabled } = row;
   const touch = { pointer, on: { name, id, enabled }, targets: targets(picture) };
   const paid = continuity.get(frame)?.paid;
+  if (paid && enabled && id.startsWith('card:')) {
+    const rest = paidRests.get(frame), last = latestPaid.get(core), stamp = JSON.stringify(touch);
+    const valid = () => shown.has(frame) && stamp === JSON.stringify(touch) && paid(source, picture);
+    if (rest && last?.frame === frame && last.visible() && latestPaid.get(core) === last
+        && paidCardDown(rest.draw, rest.laid, picture, touch, point, valid)) paidPresses.set(touch, valid);
+  }
   if (paid && !enabled && id === 'run.card.tool_reroll') {
     const stamp = JSON.stringify(touch);
     spentReads.set(touch, () => shown.has(frame) && stamp === JSON.stringify(touch) && paid(source, picture));
@@ -286,6 +295,11 @@ function protect(core: Core, source: LayoutFile, page: Composed, raw: HandFrame,
   const reading: HandFrame['current'] = (file, p) => {
     if (fits(file, p)) return true;
     const now = command(), held = now.rest, on = now.touch?.on;
+    // The original card down is already owned. Only its matching held
+    // geometry may survive a pip/ray advance, not a new down or credit.
+    if (held?.enabled && now.touch && on?.enabled && on.id === held.id && held.pointer === now.touch.pointer
+        && now.taps === taps && (!rest || (held === rest && now.touch === touch))
+        && paidPresses.get(now.touch)?.()) return geometry(file, p);
     // A passive hit query can rebind the held page before its first
     // paint. That page may continue the original submitted read only;
     // a failed submit, different contact or stale source cannot do so.
@@ -451,6 +465,8 @@ function place(original: LayoutFile, draw: Draw, keyOf: (file: LayoutFile) => st
       return frame;
     }
     const frame = once ? protect(core, room.file, page, raw, once, command, facts, input, refill, !!paid) : null;
+    if (frame && paid && !input.rest && !facts.handDetail)
+      paidRests.set(frame, { draw: { ...draw, page: null, frame: null }, laid });
     if (frame && caption) captions.set(frame, caption.signatures);
     return frame;
   } };
@@ -516,6 +532,7 @@ export function tabletRoute(core: Core, read: () => LivePage) {
     prior = null;
     reads.delete(core);
     latestRefill.delete(core);
+    latestPaid.delete(core);
     leaveFitted();
   }
   function submit(frame: HandFrame, page: Composed, surface: HandSurface) {
@@ -525,11 +542,15 @@ export function tabletRoute(core: Core, read: () => LivePage) {
     const display = displayFrames.get(frame);
     if (!display || display !== reads.get(core)?.key) reads.delete(core);
     latestRefill.delete(core);
+    latestPaid.delete(core);
     const current = () => {
       const now = read();
       return now.frame === frame && now.page === page && !now.stale && surface.visible();
     };
     if (!bay.present(frame, page, surface)) frame.submit(page, { visible: current, render: p => surface.render(p) });
+    const paid = paidRests.get(frame);
+    if (visit === turn && paid && current() && frame.current(paid.draw.room.file, page))
+      latestPaid.set(core, { frame, visible: current });
     const submitted = latestRefill.get(core);
     const renewed = display && display === reads.get(core)?.key && painted.has(frame);
     if ((submitted?.frame === frame || renewed) && visit === turn) {

@@ -464,9 +464,9 @@ export function traceryEntrance(ordinary: File, draw: Draw) {
 
 // A sealed refresh alone owns no departure. Keep the settled weapon
 // anchors and a private copy of the painted body, never its page or draw.
-function weaponRest(laid: File, d: Draw, page: Composed) {
+function weaponRest(laid: File, d: Draw, page: Composed, paid?: Redraw) {
   const { core, state, facts, room } = d, hand = state?.run.overlay, layout = core.layout();
-  if (!state || hand?.kind !== 'hand' || hand.handNo !== FIRST || hand.op !== FIRST || hand.banishAsk !== null
+  if (!state || hand?.kind !== 'hand' || hand.handNo !== FIRST || hand.op !== (paid ? FIRST + 1 : FIRST) || hand.banishAsk !== null
       || core.store.textSizePct() !== 125 || !core.handSubmittedPair() || state.xp.handQueue.length
       || facts.handMoment?.name !== 'rest' || facts.handDetail || facts.handFocus || facts.handOpen != null
       || facts.lesson?.device !== 'touch' || d.command().rest || d.field || d.caption) return;
@@ -491,7 +491,7 @@ function weaponRest(laid: File, d: Draw, page: Composed) {
   if (!pictures.some(Boolean)) return;
   const slots = weaponSlots(laid);
   const body = core.options().reduceMotion ? null : submittedChoiceBody(laid);
-  return { state, hand, cards, pictures, body, layout, source: room.file, turns: core.turnsLaid(),
+  return { state, hand, paid, cards, pictures, body, layout, source: room.file, turns: core.turnsLaid(),
     win: core.window(), ride: facts, stamp: weaponStamp(core), slots: slotStamp(slots) };
 }
 const weaponSlots = (file: File) => file.elements.filter(e => /^weapon slot \d+$/.test(e.name));
@@ -587,9 +587,18 @@ function choiceBody(file: File, d: Draw, start: WeaponRest, slot: number[]) {
 // pointer may clear touch, but cannot retarget that already-proven pick.
 const flights = new WeakMap<object, { start: WeaponRest; chosen: number; gate: number; last: number }>();
 export function traceryChoice(file: File, d: Draw): File {
+  return departure(file, d);
+}
+
+export function paidChoice(file: File, d: Draw): File {
+  const paid = redraws.get(d.facts);
+  return paid && sameRedraw(d, paid) ? departure(file, d, paid) : file;
+}
+
+function departure(file: File, d: Draw, paid?: Redraw): File {
   const { core, facts, state } = d, m = facts.handMoment, hand = state?.run.overlay, input = d.command();
   if (!state || state !== core.state() || facts !== core.ui() || hand?.kind !== 'hand' || hand.banishAsk !== null
-      || hand.handNo !== FIRST || hand.op !== FIRST || state.run.pause || state.run.frozen || state.run.end
+      || hand.handNo !== FIRST || hand.op !== (paid ? FIRST + 1 : FIRST) || state.run.pause || state.run.frozen || state.run.end
       || core.review || core.halted() || core.holding() || core.asking() || core.fixed() || core.banner()
       || core.fading() || core.refused() || core.formRefused() || !core.handSubmittedPair() || facts.controllerLost
       || input.rest || input.mixed || !input.fingerLast || input.lastDevice !== 'pointer' || input.taps.other(NaN)
@@ -600,7 +609,7 @@ export function traceryChoice(file: File, d: Draw): File {
   const { chosen, before, step } = m, card = before[chosen], flight = flights.get(before);
   const touch = input.touch, contact = touch && contacts.get(touch);
   const start = flight?.start ?? contact?.down?.weapon;
-  if (!start || !card || start.state !== state || start.hand !== hand || start.layout !== core.layout()
+  if (!start || start.paid !== paid || !card || start.state !== state || start.hand !== hand || start.layout !== core.layout()
       || start.ride !== facts || start.win !== core.window() || !start.win.touch || d.field || d.caption
       || start.source !== d.room.file || start.turns !== core.turnsLaid() || start.stamp !== weaponStamp(core)
       || start.source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, 125)
@@ -764,6 +773,34 @@ function deal(laid: File, d: Draw) {
 type Deal = NonNullable<ReturnType<typeof deal>>;
 type Redraw = Deal & { next: Deal['cards']; stamp: string };
 const redraws = new WeakMap<Ride, Redraw>();
+
+// Op two alone also admits a refill. Require the actual paid swap's
+// replacement array, on the same ride, with its spent state still intact.
+function sameRedraw(d: Draw, paid: Redraw) {
+  const { state, core, facts } = d, h = state?.run.overlay;
+  return !!state && h?.kind === 'hand' && paid === redraws.get(facts) && state === paid.state
+    && h === paid.hand && h.cards === paid.next && h.op === FIRST + 1 && h.handNo === FIRST
+    && !state.build.banished.length && !state.charges.reroll && !state.xp.handQueue.length
+    && h.cards.every(c => c.isNew && !c.held && c.item && c.item !== state.meta.start.loan)
+    && state.run.gateTick >= h.inputFrom && core.store.textSizePct() === 125 && !core.options().reduceMotion
+    && paid.win === core.window() && paid.layout === core.layout() && paid.source === d.room.file
+    && paid.turns === core.turnsLaid() && paid.stamp === weaponStamp(core);
+}
+
+// Terrace alone knows whether this particular protected rest reached
+// the surface. It calls this on a new down, never on a passive rebind.
+export function paidCardDown(d: Draw, laid: File, page: Composed, touch: Touch, point: { x: number; y: number },
+    continuous: () => boolean) {
+  const { core, facts } = d, paid = redraws.get(facts), hit = under(page, point);
+  if (!paid || !sameRedraw(d, paid) || !idle(d.command()) || facts !== core.ui() || d.state !== core.state()
+      || !hit?.enabled || !hit.id.startsWith('card:') || hit.id !== touch.on?.id || hit.name !== touch.on.name
+      || !paidPicture(d, laid, page)) return false;
+  const weapon = weaponRest(laid, d, page, paid);
+  if (!weapon?.body || !weapon.pictures.some((p, i) => p && hit.id === 'card:' + i)) return false;
+  const down = { core, page, targets: geometry(page), weapon, continuous, valid: continuous };
+  contacts.set(touch, { core, ride: facts, down, stamp: JSON.stringify(touch) });
+  return true;
+}
 
 export function paidHand(ordinary: File, d: Draw) {
   const { core, state, facts } = d, m = facts.handMoment, hand = state?.run.overlay;
