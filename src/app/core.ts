@@ -3430,12 +3430,19 @@ export function createCore(options: CoreOptions): Core {
         for (const event of report.events) if (event.type === 'checkpoint') void saves.checkpoint(sim.saved(), event.why);
       }
     }
+    let restartGold: number | null = null;
     for (const event of report.events) {
       sounds.event(event);
       if (event.type === 'runEnded') {
         // The step that ended the run: the scene's count begins here, on every route (`Core.sinceEnd`).
         sinceEnd = 0;
         settle(state);
+        // Restart replaces the ride, its UI and the scene synchronously. Finish
+        // this step on the old ride first; Restart itself lays any pending turn.
+        if (event.route === 'restart') {
+          restartGold = event.bankedGold;
+          continue;
+        }
         afterEnd(event.route, event.bankedGold);
         // Fall can precede freeze in the same step. A standing result takes no
         // more rules steps to finish the rest; lay its window now, without thaw.
@@ -3472,6 +3479,7 @@ export function createCore(options: CoreOptions): Core {
     cues.note(state, report.events);
     rowsUnder.note(state, optionsNow().reduceMotion, { lay, textPct: store.textSizePct(), screen: () => runScreen(state, ui) });
     core.onStep?.(state, report.events);
+    if (restartGold !== null) afterEnd('restart', restartGold);
     return true;
   }
 
@@ -4464,7 +4472,10 @@ export function createCore(options: CoreOptions): Core {
       // A stalled frame runs no tick; its Pause is taken by one step so that the screen shows it.
       const ticks = f.stalled ? 1 : f.ticks;
       const batch = savedFirst?.gate === null ? { finished: false } : null;
-      for (let i = 0; i < ticks && sim !== null; i++) stepInBatch(batch);
+      // The page admitted this ride alone. Its replacement must wait for
+      // its own land, forms and first picture, not spend this frame's ticks.
+      const owner = sim;
+      for (let i = 0; i < ticks && sim === owner; i++) stepInBatch(batch);
       if (batch) batch.finished = true;
       if (told && noPause && sim !== null && sim.state.run.pause !== null && sim.state.run.end === null) ui.selfPause = { seconds: frameS, tick: stalledAt };
       return carry;
