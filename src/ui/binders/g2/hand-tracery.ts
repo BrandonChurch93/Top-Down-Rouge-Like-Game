@@ -479,7 +479,7 @@ export function traceryEntrance(ordinary: File, draw: Draw) {
   return fit(ordinary, draw, false, true);
 }
 
-// A sealed refresh alone owns no departure. Keep the settled weapon
+// A sealed refresh alone owns no departure. Keep the settled card
 // anchors and a private copy of the painted body, never its page or draw.
 function weaponRest(laid: File, d: Draw, page: Composed, paid?: Redraw) {
   const { core, state, facts, room } = d, hand = state?.run.overlay, layout = core.layout();
@@ -490,28 +490,45 @@ function weaponRest(laid: File, d: Draw, page: Composed, paid?: Redraw) {
   const cards = hand.cards.slice(), rows = handCards(laid.elements);
   const pictures = cards.map((card, i) => {
     const row = rows[i];
-    if (!row?.box || row.pin || row.name !== 'card ' + card.item || card.kind !== 'weapon' || !card.item
-        || !card.isNew || card.rank !== 1 || card.held || state.build.weapons.some(s => s.item === card.item)) return;
+    const relic = card.kind === 'relic' && !!paid;
+    const held = relic ? state.build.relics : state.build.weapons;
+    if (!row?.box || row.pin || row.name !== 'card ' + card.item || (card.kind !== 'weapon' && !relic) || !card.item
+        || !card.isNew || card.rank !== 1 || card.held || held.some(s => s.item === card.item)) return;
     const art = children(row).find(e => e.name.endsWith(' art'));
     if (!art?.picture || !art.box || art.pin || itemOf(art.picture) !== card.item || art.fit !== 'contain') return;
     const address = itemAddress(card.item), unit = layout.pxPerUnit;
     const on = page.controls.find(c => c.id === 'card:' + i && c.name === row.name && c.enabled && !c.unseen);
     const drawn = page.items.filter(k => k.kind !== 'text' && k.art?.address === address && k.art.fit === 'contain'
       && k.alpha === 1 && (!k.clip || inside(k.rect, k.clip)));
-    if (!on || drawn.length !== 1) return;
-    const box = drawn[0]!.rect;
+    if (!on) return;
+    // A relic can also appear as another card's evolution mate. Account
+    // for those exact fitted pictures, never launch from the first match.
+    const at = (parent: E, child: E, b: Rect) => child.box && !child.pin
+      && layout.safe.x + (x(parent) + x(child) - safe.x) * unit === b.x
+      && layout.safe.y + (y(parent) + y(child) - safe.y) * unit === b.y
+      && w(child) * unit === b.width && h(child) * unit === b.height;
+    const own = relic ? drawn.filter(k => at(row, art, k.rect)) : drawn;
+    if (own.length !== 1) return;
+    if (relic) {
+      const mates = rows.flatMap(r => children(r).filter(e => e.picture && / picture \d+$/.test(e.name)
+        && itemOf(e.picture) === card.item).map(e => ({ r, e })));
+      if (drawn.length !== mates.length + 1 || mates.some(({ r, e }) =>
+        drawn.filter(k => k !== own[0] && at(r, e, k.rect)).length !== 1)) return;
+    }
+    const box = own[0]!.rect;
     if (!inside(box, layout.safe) || !inside(box, on.drawn)) return;
     const from = [safe.x + (box.x - layout.safe.x) / unit, safe.y + (box.y - layout.safe.y) / unit,
       box.width / unit, box.height / unit];
     return { name: art.name, picture: art.picture, from };
   });
   if (!pictures.some(Boolean)) return;
-  const slots = weaponSlots(laid);
+  const slots = choiceSlots(laid, !!paid);
   const body = core.options().reduceMotion && !paid?.calm ? null : submittedChoiceBody(laid);
   return { state, hand, paid, cards, pictures, body, layout, source: room.file, turns: core.turnsLaid(),
     win: core.window(), ride: facts, stamp: weaponStamp(core), slots: slotStamp(slots) };
 }
-const weaponSlots = (file: File) => file.elements.filter(e => /^weapon slot \d+$/.test(e.name));
+const choiceSlots = (file: File, paid: boolean) => file.elements.filter(e =>
+  /^weapon slot \d+$/.test(e.name) || (paid && /^relic slot \d+$/.test(e.name)));
 const slotStamp = (slots: E[]) => JSON.stringify(slots.map(s => [s.name, s.part, s.pin, s.box, visible(s)]));
 function weaponStamp(core: Core, originalGuard?: number) {
   const state = core.state(), ui = core.ui();
@@ -643,10 +660,16 @@ function departure(file: File, d: Draw, paid?: Redraw): File {
       || m.parts.swap !== null || m.step === null || m.steps === null || m.step < 0 || m.step >= m.steps
       || core.screen().id !== HAND_STANDARD.id || core.screen().moment !== HAND_STANDARD.moment) return file;
   const { chosen, before, step } = m, card = before[chosen], flight = flights.get(before);
-  const slots = weaponSlots(file), { slotLit, flight: t } = m.parts;
+  const slots = choiceSlots(file, !!paid), { slotLit, flight: t } = m.parts;
   if (!card || slotLit !== core.options().reduceMotion || (slotLit && t !== null)
       || file.elements.some(e => e.name === 'build strip' || / (in flight|slot lit)$/.test(e.name))) return file;
   const target = generatedHudTarget(slots, state, card);
+  if (card.kind === 'relic') {
+    const name = 'relic slot ' + (state.build.relics.length + FIRST);
+    if (!paid || !card.isNew || card.rank !== FIRST || card.held || !card.item
+        || state.build.relics.some(s => s.item === card.item) || slots.filter(e => e.name === name).length !== 1
+        || !target || !same(target.about, paid.source.elements.find(e => e.name === name)?.box)) return file;
+  }
   if (!target || target.pin !== 'top_left' || !same(target.about, target.to)
       || slots.filter(e => visible(e) && e.part === 'slot.hud' && !e.children && !e.picture && same(e.box, target.about)
         && inside(rect(e), safe)).length !== 1) return file;
@@ -656,13 +679,14 @@ function departure(file: File, d: Draw, paid?: Redraw): File {
   const start = flight?.start ?? contact?.down?.weapon;
   // A paid calm light alone has no authority to carry a body. Only the
   // same submitted card press as an animated departure can do that.
-  const declined = () => paid?.calm ? { ...file, elements: [...file.elements, light('card ' + card.item)] } : file;
+  const declined = () => paid?.calm && card.kind === 'weapon'
+    ? { ...file, elements: [...file.elements, light('card ' + card.item)] } : file;
   if (paid?.calm) {
     if (!slotLit || d.field || d.caption || file === paid.source || file.shape !== family
         || file.screen_id !== HAND_STANDARD.id || file.text_scale !== paid.source.text_scale
         || paid.slots !== slotStamp(slots) || before.length !== paid.next.length
-        || before.some((c, i) => c !== paid.next[i]) || card.kind !== 'weapon' || card.rank !== FIRST
-        || state.build.weapons.some(s => s.item === card.item)) return file;
+        || before.some((c, i) => c !== paid.next[i]) || card.rank !== FIRST
+        || (card.kind !== 'relic' && (card.kind !== 'weapon' || state.build.weapons.some(s => s.item === card.item)))) return file;
   }
   if (!start || start.paid !== paid || start.state !== state || start.hand !== hand || start.layout !== core.layout()
       || start.ride !== facts || start.win !== core.window() || !start.win.touch || d.field || d.caption
@@ -817,7 +841,7 @@ function deal(laid: File, d: Draw) {
       || core.store.textSizePct() !== 125 || !core.handSubmittedPair() || facts.handDetail
       || d.command().rest || d.field || d.caption || state.build.banished.length) return;
   return { state, hand, cards: hand.cards.slice(), rows: structuredClone(handCards(laid.elements)),
-    calm: core.options().reduceMotion, slots: slotStamp(weaponSlots(laid)),
+    calm: core.options().reduceMotion, slots: slotStamp(choiceSlots(laid, true)),
     layout: core.layout(), win: core.window(), source: d.room.file, turns: core.turnsLaid() };
 }
 type Deal = NonNullable<ReturnType<typeof deal>>;
@@ -873,7 +897,7 @@ export function resumedPaid(ordinary: File, d: Draw): { file: File; submitted?()
   const fresh: Redraw = { ...prior, resumed: true, guard: h.inputFrom, stamp: weaponStamp(core),
     win: core.window(), layout: core.layout(), turns: core.turnsLaid() };
   const file = paidFit(ordinary, d, fresh);
-  if (!file || slotStamp(weaponSlots(file)) !== prior.slots) return null;
+  if (!file || slotStamp(choiceSlots(file, true)) !== prior.slots) return null;
   return { file, submitted() {
     if (redraws.get(facts) === prior && fresh.stamp === weaponStamp(core) && core.layout() === fresh.layout
         && core.window() === fresh.win && core.turnsLaid() === fresh.turns) redraws.set(facts, fresh);
