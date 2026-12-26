@@ -3540,6 +3540,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         if (Number.isFinite(at.x) && Number.isFinite(at.y)) {
           mouseClient = { x: e.clientX, y: e.clientY };
           mouse.at = at; uncountedAt = mouseClient;
+          // A free move may beat the first live reading. Start measuring at the
+          // spent lift without waking Face or handing it the closing click.
+          if (up && !stale && e.buttons === 0 && !core.window().touch
+              && core.store.setting(FACE_MODE) === MOUSE_FACE && liveHead()) voice.liveAt(mouseClient);
         }
       }
     }
