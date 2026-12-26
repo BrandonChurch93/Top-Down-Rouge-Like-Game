@@ -1,4 +1,4 @@
-// Private settled geometry. The phone route owns enrollment and input.
+// Private hand geometry. The phone route owns enrollment and input.
 // No alternative form, submission or state change. Decline to the exact input.
 import type { CisternDraw } from '../app/hand-cistern';
 import type { TransitDraw, TransitPage } from './binders/g2/hand-transit';
@@ -12,14 +12,16 @@ import { bindHud } from './bind';
 import { boundHandFrame } from './bound';
 import { firstHandLesson, handLessonPlates, handRoom } from './binders/first-hand-lesson';
 import { captureHandFaces } from './binders/g2/hand-face';
-import { handCards, handRestStrip, handWordsDrop } from './binders/hand-parts';
+import { entranceTravel, handCards, handParts, handRestStrip, handWordsDrop } from './binders/hand-parts';
 import { generatedHudTarget } from './binders/g2/hand-hud';
 import type { HandToolInput } from './binders/g2/hand-quote';
 import { HAND_DEPTHS } from './hand-moment';
-import { clerestoryLook, MUTATION_TAG } from './binders/level_up';
+import { clerestoryLook, layPaint, MUTATION_TAG } from './binders/level_up';
 import { FIRST_CARD, CARD_TOOLS, HAND_MOMENTS, platesOf, screens } from './binders/teach_captions';
 import type { Line } from './card-lines';
 import { HAND_STANDARD } from './flow';
+import { lightXp } from './hand-xp';
+import { LiveLesson } from './run-moments';
 import { itemOf, showItem } from './item-art';
 import { COMMITTED, frameIn } from './kit-register';
 import plan from './lay-hand.inputs.json';
@@ -28,7 +30,7 @@ import { linesTold } from './line-break';
 import { lineMeasure, saidBy } from './own-words';
 import { kitInset } from './sheet-inset';
 import { capsOf, deepTail, lineBase, stemRows } from './strip-words';
-import { blockRect, pinnedRect, type Pin, type WindowLayout } from './window-rule';
+import { blockRect, layoutWindow, pinnedRect, type Pin, type WindowLayout } from './window-rule';
 import { hasWords, words } from './words';
 import { buildTransept125, pockets, transept125Window } from './lay-transept125';
 import { referenceEarn, referenceGrid } from './transept-reference';
@@ -187,9 +189,26 @@ function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: numbe
   return { name: 'card ' + id, role: 'row', part: host.part, slice_pt: host.slice_pt, box: [x, y, cw, h], children };
 }
 
+// A physical unit window is not a rescaled receipt from the native phone.
+function unitFirst(c: CisternDraw['core']) {
+  const lay = c.layout(), win = c.window(), state = c.state(), hand = state?.run.overlay;
+  if (lay.family !== family || lay.pxPerUnit !== 1 || lay.scale !== 1 || !win.touch
+      || win.name !== null || win.deviceScale !== 1 || win.width !== W || win.height !== H
+      || !(['top', 'right', 'bottom', 'left'] as const).every(side => win.insets[side] === 0)
+      || !same(lay, layoutWindow(win))
+      || !state || hand?.kind !== 'hand' || hand.handNo !== 1 || hand.op !== 1
+      || state.xp.handsShown !== hand.handNo || hand.level !== hand.handNo + 1 || state.xp.level !== hand.level
+      || !state.meta.start.firstRun || state.meta.start.modelWay || state.meta.capRow.name !== 'phone'
+      || c.review !== null || c.fixed() || c.store.textSizePct() !== 100) return false;
+  const ui = c.ui(), live = ui.lesson && LiveLesson.geometry(ui.lesson, state, ui);
+  return live?.layout === lay && live.window === win && live.textPct === 100 && ui.lesson?.device === 'touch'
+    && ui.toolKeys === undefined && clerestoryLook(ui);
+}
+
 export function transeptWindow(c: CisternDraw['core']) {
   if (transept125Window(c) || largeSideways(c)) return true;
   const lay = c.layout(), win = c.window();
+  if (lay.pxPerUnit === 1) return unitFirst(c);
   return lay.family === family && c.store.textSizePct() === 100 && win.touch && lay.pxPerUnit === 3
     && win.deviceScale === 3 && win.width === W * 3 && win.height === H * 3
     && (Object.values(lay.insetsPx).every(v => v === 0)
@@ -200,19 +219,26 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
   const { core: c, facts: ui, state, room, contact } = draw;
   const file = room.file, lay = c.layout(), win = c.window(), screen = c.screen();
   const hand = state?.run.overlay, m = ui.handMoment, pct = c.store.textSizePct(), k = lay.pxPerUnit;
+  const unit = !keyed && k === 1 && unitFirst(c);
+  const opening = unit && m?.name === 'entrance';
   need(state && state === c.state() && ui === c.ui() && draw.view === c.view() && draw.flashing === c.flashing()
     && hand?.kind === 'hand' && hand.handNo === 1
-    && hand.op === 1 && state.run.gateTick >= hand.inputFrom && !hand.banishAsk && !state.run.pause
+    && hand.op === 1 && (opening ? state.run.gateTick <= hand.inputFrom : state.run.gateTick >= hand.inputFrom)
+    && !hand.banishAsk && !state.run.pause
     && !state.run.frozen && !state.run.end && !state.xp.handQueue.length
     && !c.fixed() && !c.holding() && !c.halted() && !c.asking() && !c.refused() && !c.formRefused()
     && !c.banner() && !c.fading() && !ui.controllerLost && ui.handMode === 'pick'
     && m && m.parts.cards.length === hand.cards.length
     && screen.id === HAND_STANDARD.id && screen.moment === HAND_STANDARD.moment, 'outside rest');
   if (!keyed) need(!ui.handFocus && !ui.handLessonBefore && ui.lesson?.device === 'touch'
-    && m.name === 'rest' && !m.before && !m.parts.swap && m.chosen == null && m.parts.tools === 1
-    && m.parts.cards.every(a => a.light === 1 && a.rise === 1 && !a.fall), 'outside touch rest');
+    && !m.before && !m.parts.swap && m.chosen == null && (opening
+      ? !contact && !ui.handDetail && m.by === null && m.step !== null && m.steps !== null
+        && Number.isInteger(m.step) && Number.isInteger(m.steps) && m.step >= 0 && m.step < m.steps
+        && m.parts.flight === null && !m.parts.slotLit && m.parts.cards.every(a => !a.fall && a.pulse === null)
+      : m.name === 'rest' && m.parts.tools === 1
+        && m.parts.cards.every(a => a.light === 1 && a.rise === 1 && !a.fall)), 'outside touch hand');
   const inset = !keyed && referenceEarn(c) && clerestoryLook(ui);
-  need(win.touch && k === 3 && win.deviceScale === k && W * k === win.width && H * k === win.height
+  need(win.touch && (unit || k === 3) && win.deviceScale === k && W * k === win.width && H * k === win.height
     && (inset || Object.values(lay.insetsPx).every(v => v === 0)) && lay.family === family && pct === 100
     && file === loadedLayout(screen.id, screen.moment, family, pct) && file === room.sibling(screen.moment)
     && file.shape === family && file.text_scale === 1 && original !== file && original.screen_id === screen.id
@@ -229,7 +255,7 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
       u.lines.map(e => e.text_key)), m.name === 'choice' ? [] : [[FIRST_CARD]]), 'owner mismatch');
   const strip = structuredClone(wave.elements.filter(e => !!e.pin));
   bindHud(strip, state);
-  const on = keyed ? strip : handRestStrip(strip), slots = on.filter(e => /^(weapon|relic) slot /.test(e.name));
+  const on = keyed || opening ? strip : handRestStrip(strip), slots = on.filter(e => /^(weapon|relic) slot /.test(e.name));
   const pause = on.find(e => e.role === 'pause')!, xp = on.find(e => e.part === 'bar.xp.track')!;
   const [field, dim] = structuredClone(file.elements.slice(0, 2));
   need(field.bleed && dim.dim === 'play' && pause && xp && slots.filter(e => !e.hidden && e.part === 'slot.hud').length === 12,
@@ -318,8 +344,12 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
   }) : faces.map((o, i) => {
     const fields = [named(o.card.item!), ...(o.element ? [fact(o.element)] : []), ...o.body.map(fact),
       ...(o.mount ? [fact(o.mount.stageWord), fact(o.mount.name), fact(o.mount.benefit)] : []), fact(o.partner!)];
-    return i === faces.length - 1 ? inspection(file, fields, edge, gearFoot + guard, x - guard - edge, floor, k)
-      : rightWing(fields);
+    if (i !== faces.length - 1) return rightWing(fields);
+    try { return inspection(file, fields, edge, gearFoot + guard, x - guard - edge, floor, k); }
+    catch (error) {
+      if (!unit) throw error;
+      return rightWing(fields);
+    }
   }).concat(order.map(id => rightWing([key('run.card.help_' + id)]))).map(e => [e]);
   const detail = ui.handDetail;
   need(contact !== 'mixed' && (!detail || contact), 'mixed contact');
@@ -355,6 +385,47 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
       box: [(W - tw) / 2, margin - titlePad, tw, ink + 2 * titlePad] }, title, pill,
     ...cards, ...tools, ...(sheet ?? [])];
   need(handLessonPlates(due, { elements }, { elements: [plate] }).length === 1, 'plate collision');
+  if (opening) {
+    // Budget the whole row and both inspection wings before posing any
+    // part. None of this page is an offer, including the equality beat.
+    elements.push(plate);
+    lightXp(xp, m.parts.xpPulse, draw.flashing);
+    const ceiling = title.box![1] - (margin - pinned(xp, lay).b);
+    const travel = entranceTravel(elements, title, [cards[0]], ceiling, W, countTop - clear, capsOf);
+    need(travel, 'missing entrance room');
+    travel.rises = cards.map(() => travel.rises[0]);
+    layPaint(elements, travel, row => row.children!.filter(e => e.part === 'pips'));
+    const moving = handParts(elements, m.parts, draw.flashing !== views.hitFlashMostPerS.order[0], m, capsOf, travel);
+    // Only the displacement is snapped. Mark controls inert AFTER the
+    // parts reader, which identifies a repeated open card by matching rims.
+    const room = Math.floor(countTop - clear - top - height);
+    for (const row of handCards(moving)) row.box![1] = top + Math.min(room, Math.round(row.box![1] - top));
+    for (const e of [...cards, ...tools]) moving[elements.indexOf(e)].state = 'dimmed';
+
+    const shade = elements.find(e => e.name === 'head plate')!;
+    const light = m.stage.words?.light ?? 0;
+    if (!light) shade.hidden = pill.hidden = true;
+    else {
+      const [x, y, width, height] = moving[elements.indexOf(title)].box!;
+      const h = shade.box![3] * height / L;
+      shade.box = [x, y + (height - h) / 2, width, h];
+      shade.opacity = pill.opacity = light;
+      const roll = m.parts.roll, old = roll < .5;
+      if (old) pill.vars = { run_level: hand.level - 1 };
+      if (roll > 0 && roll < 1) {
+        const [, , width, height] = pill.box!;
+        const inset = (height - pill.size!) * Math.abs(.5 - roll);
+        const label = { ...pill, name: 'head level', valign: old ? 'top' : 'bottom',
+          box: [0, old ? inset : 0, width, height - inset] };
+        delete label.part;
+        delete label.opacity;
+        delete pill.text_key;
+        delete pill.vars;
+        pill.children = [label];
+      }
+    }
+    return { ...original, elements: moving };
+  }
   if (keyed) {
     const at = ui.handFocus;
     if (at) {
@@ -541,7 +612,7 @@ export function captureTranseptKeys(draw: CisternDraw, shown: TransitPage, reade
   const { core, state, facts, room } = draw, hand = state?.run.overlay;
   const source = room.file, layout = core.layout(), moment = facts.handMoment;
   if (!state || !hand || hand.kind !== 'hand' || hand.handNo !== 1 || hand.op !== 1 ||
-    !transeptWindow(core) || referenceGrid(layout) || core.store.textSizePct() !== 100 || core.review !== null ||
+    layout.pxPerUnit !== 3 || !transeptWindow(core) || referenceGrid(layout) || core.store.textSizePct() !== 100 || core.review !== null ||
     draw.contact !== null || facts.lesson?.device !== 'touch' || facts.handDetail || facts.handFocus ||
     facts.handMode !== 'pick' || moment?.name !== 'rest' || moment.before || moment.chosen !== null ||
     state !== core.state() || facts !== core.ui() || !shown.owns?.(shown, core, source, layout.widthPx) ||
