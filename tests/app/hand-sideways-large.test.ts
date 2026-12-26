@@ -834,7 +834,7 @@ it('earns Level 3 at 150%, reads Charges and every attack before its gain, then 
   const wave = structuredClone(loadedLayout('hud', 'hud_wave', family, pct)!.elements.filter(e => !!e.pin));
   bindHud(wave, state);
   const strip = handRestStrip(wave);
-  function audit(p: Picture) {
+  function audit(p: Picture, owner = -1) {
     expect(p.fitted).toBe(true);
     expect(p.frame?.current(p.source, p.page)).toBe(true);
     expect([p.shown, seen(c), saved(), picks()]).toEqual([[CARD_TOOLS], [FIRST_CARD], [FIRST_CARD], [0]]);
@@ -909,8 +909,17 @@ it('earns Level 3 at 150%, reads Charges and every attack before its gain, then 
         read(words(o.badges[j]!), 16.5, tag);
         expect(tag.y - foot(plate)).toBeGreaterThanOrEqual(air * k);
       }
-      const last = o.mount ? read(fact(o.mount.gains), 16.5, b) : effect;
-      if (o.mount) expect(foot(effect.rect)).toBeLessThan(last.rect.y);
+      // Only the held card owns these lines. Check all ink for leaks,
+      // including a clipped or undersized duplicate outside its frame.
+      const inspecting = owner === i;
+      for (const l of [o.element, o.mount?.gains, o.partner]) if (l) {
+        const wanted = clean(fact(l));
+        const visible = ink(p).filter(t => label(t) === wanted || clean(t.text) === wanted);
+        expect.soft(visible.length, ids[owner] + ' / ' + wanted).toBe(Number(inspecting));
+      }
+      if (inspecting && o.element) read(fact(o.element), 16.5, b);
+      const last = inspecting && o.mount ? read(fact(o.mount.gains), 16.5, b) : effect;
+      if (inspecting && o.mount) expect(foot(effect.rect)).toBeLessThan(last.rect.y);
       const band = Math.max(...['card.frame.default', 'card.frame.gold'].map(part => frameIn(COMMITTED, part, rows[i]!.slice_pt)!.band));
       const depth = ((last.told ?? [last.text]).length - 1) * last.lineHeight * last.sizePx;
       const low = centre(last.rect).y + (depth + Math.round(capsOf(last.sizePx, last.weight)!) + 1 + k) / 2
@@ -928,7 +937,7 @@ it('earns Level 3 at 150%, reads Charges and every attack before its gain, then 
       c.handRested(delay);
       expect(c.ui().handDetail).toEqual(o ? { card: i } : { tool: target(base, id).name });
       const read = show();
-      audit(read);
+      audit(read, i);
       const fields = o ? [nameOf(o.card.item!), ...(o.element ? [fact(o.element)] : []), ...o.body.map(fact),
         ...(o.mount ? [fact(o.mount.stageWord), fact(o.mount.name), fact(o.mount.benefit)] : []), fact(o.partner!)]
         : [words('run.card.help_' + tools[i - 3])];
