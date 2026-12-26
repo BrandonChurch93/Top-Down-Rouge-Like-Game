@@ -100,16 +100,27 @@ export function bound(screen: string, file: LayoutFile, state: State | null, ui:
     return uprightGear(file, ordinary, state, ui as RunUiFacts,
       upright === 'driven' ? 'driven' : upright ? 'live' : 'legacy');
   }
-  if (live && state && file.shape === 'computer' && screen === file.screen_id && state.run.overlay?.kind === 'hand')
+  if (live && state && file.shape === 'computer' && screen === file.screen_id && state.run.overlay?.kind === 'hand') {
     // The live presenter must start with stock. A refused projection
     // must never inherit an ordinary first-card receipt.
-    return (route === 'presenter' ? null : ordinaryTympanum(file, ordinary, state, ui as RunUiFacts, sibling))
-      ?? ordinaryGuild(file, ordinary, state, ui as RunUiFacts, route === 'presenter' && secondPad)
-      ?? secondNave(file, ordinary, state, ui as RunUiFacts)
+    const tympanum = route === 'presenter' ? null : ordinaryTympanum(file, ordinary, state, ui as RunUiFacts, sibling);
+    if (tympanum) return tympanum;
+    const guild = ordinaryGuild(file, ordinary, state, ui as RunUiFacts, route === 'presenter' && secondPad);
+    if (guild) {
+      // Only the small canonical question with all three duplicate ranks retired.
+      // Keep that underlay even if the wave gear cannot clear the answer.
+      if (route === 'presenter' && upright !== 'driven' && upright !== false && !underTrouble(sibling)
+          && screen === 'banish_confirm' && file.text_scale === 1 && state.run.overlay.handNo === 1
+          && guild.elements.filter((e, i) => e !== ordinary.elements[i]).length === 3)
+        return ordinaryFirstGear(file, guild, state, ui as RunUiFacts, true, 'guild') ?? guild;
+      return guild;
+    }
+    return secondNave(file, ordinary, state, ui as RunUiFacts)
       // Only the ordinary presenter and its identical tool-help rebind.
       ?? (file.text_scale === 1 && !underTrouble(sibling)
         ? ordinaryFirstGear(file, ordinary, state, ui as RunUiFacts, route === 'presenter') : null)
       ?? ordinary;
+  }
   if (route === 'presenter' && (upright === 'driven' || typeof upright === 'function') && live && state
       && screen === file.screen_id && file.shape === 'sideways_phone' && file.text_scale === 1.25
       && (screen === HAND_STANDARD.id || screen === 'banish_confirm') && !underTrouble(sibling)) {

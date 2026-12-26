@@ -151,7 +151,8 @@ function waveGear(state: State) {
 // H10 still retires the colliding strip. On a full computer block the HUD
 // and the hand share a coordinate system; test the whole bay before lending
 // any gear. Never bind a second set of bars, depths, choices or lessons.
-export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: State, ui: RunUiFacts, presenter: boolean) {
+export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: State, ui: RunUiFacts, presenter: boolean,
+  underlay?: 'guild') {
   const h = state.run.overlay, m = ui.handMoment, focus = ui.handFocus;
   const mode = ui.handMode, armed = mode === 'hold' || mode === 'banish';
   const question = source.screen_id === 'banish_confirm';
@@ -217,9 +218,9 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
       || source !== loadedLayout(screen.id, screen.moment, 'computer', live.textPct)) return null;
   const { layout } = live;
   if (!fullComputerBlock(layout)) return null;
-  // Below reference size only the settled opening loses its rack. The
-  // question has its own visible strip; leave it and moving deals alone.
-  if (layout.scale < 1 && (!presenter || question || live.window.deviceScale !== 1
+  // Below reference size the settled question must keep the guild's
+  // card treatment. Never replace the strip on a raw fallback.
+  if (layout.scale < 1 && (!presenter || (question && underlay !== 'guild') || live.window.deviceScale !== 1
       || ui.lesson?.device !== 'keys' || m?.name !== 'rest' || ui.handLessonBefore
       || h.op !== 1 || state.run.gateTick < h.inputFrom)) return null;
   const due = firstHandLesson(state, ui), teachers = platesOf(file.elements);
