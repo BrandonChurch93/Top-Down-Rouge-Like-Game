@@ -3,7 +3,7 @@ import { bindHandCaption } from '../ui/binders/g2/hand-caption';
 import { cloisterField } from '../ui/binders/g2/hand-cloister';
 import { xpNeed } from '../sim/cards/xp';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../ui/binders/teach_captions';
-import { reflowPair, traceryChoice } from '../ui/binders/g2/hand-tracery';
+import { reflowPair, traceryChoice, traceryEntrance } from '../ui/binders/g2/hand-tracery';
 import { compose, type ComposeOptions } from '../ui/compose';
 import { HAND_STANDARD } from '../ui/flow';
 import { loadedLayout, type LayoutFile } from '../ui/layouts';
@@ -109,6 +109,13 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
   };
   const { core, room, state, facts, view, flashing } = draw;
   const h = state?.run.overlay, pct = core.store.textSizePct();
+  // A locked picture uses the ordinary receipt, never a tablet landing.
+  if (pct === 125 && core.layout().family === 'ipad' && facts.handMoment?.name === 'entrance'
+      && h?.kind === 'hand' && h.handNo === 1 && h.op === 1 && options.overScene
+      && options.deviceScale === core.window().deviceScale) {
+    const entry = traceryEntrance(ordinary, draw);
+    if (entry) return { fitted: null, ordinary: entry };
+  }
   if (state && h?.kind === 'hand' && h.handNo === 1 && h.op === 1 && (pct === 100 || pct === 125)
       && core.layout().family === 'ipad' && facts.lesson?.device === 'touch' && facts.lessonsSeen
       && !facts.lessonsSeen.includes(FIRST_CARD) && !facts.lessonsSeen.includes(CARD_TOOLS)

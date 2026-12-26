@@ -8,7 +8,7 @@ import { settingNumber, settingNumbers } from '../../../data/index';
 import styles from '../../../data/ui/styles.json';
 import { toolTold, type ToolTold } from '../../../sim/cards/told';
 import { iconWidth } from '../../beside';
-import { bound } from '../../bound';
+import { bound, boundHandFrame } from '../../bound';
 import type { Line } from '../../card-lines';
 import { pctOf } from '../../chest-extras';
 import { compose, iconPart, type Composed } from '../../compose';
@@ -20,6 +20,7 @@ import inputs from '../../lay-hand.inputs.json';
 import { loadedLayout, type LayoutElement as E, type LayoutFile as File } from '../../layouts';
 import { linesTold } from '../../line-break';
 import { LINE_HEIGHT, lineMeasure, needOf, saidBy } from '../../own-words';
+import { LiveLesson } from '../../run-moments';
 import { inkAir, kitInset } from '../../sheet-inset';
 import { capsOf } from '../../strip-words';
 import { sizeAt } from '../../text-size';
@@ -27,7 +28,7 @@ import { blockRect, designBox, referenceSize, textScales, type Rect } from '../.
 import { hasWords, nameOf, words } from '../../words';
 import { firstHandLesson, handRoom, handRoomPct, underLesson } from '../first-hand-lesson';
 import { handDetail, REASON, type HandDetail } from '../hand-detail';
-import { handCards, handHeading } from '../hand-parts';
+import { entranceTravel, handCards, handHeading } from '../hand-parts';
 import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../teach_captions';
 import { flightArtBox, settledPicture } from './hand-flight';
 import { generatedHudTarget } from './hand-hud';
@@ -211,22 +212,23 @@ function coveredStrip(source: File, roots: E[], upper: E) {
     });
 }
 
-function fit(ordinary: File, draw: Draw, projecting = false) {
+function fit(ordinary: File, draw: Draw, projecting = false, entering = false) {
   const { core, room, facts, view, flashing, state } = draw;
   const hand = state?.run.overlay, source = room.file, lay = core.layout(), m = facts.handMoment;
   const screen = core.screen(), pct = core.store.textSizePct();
   const due = state && firstHandLesson(state, facts);
   if (!state || state !== core.state() || facts !== core.ui() || hand?.kind !== 'hand'
       || hand.handNo !== FIRST || hand.op !== FIRST || hand.cards.length !== 3 || hand.banishAsk !== null
-      || state.run.gateTick < hand.inputFrom || state.run.frozen || state.run.pause !== null || state.run.end !== null
+      || (!entering && state.run.gateTick < hand.inputFrom) || state.run.frozen || state.run.pause !== null || state.run.end !== null
       || core.view() !== view || core.flashing() !== flashing || !core.window().touch || core.fixed()
       || core.halted() || core.holding() || core.asking() || core.refused() !== null || core.formRefused() !== null
       || core.review !== null || core.fading() !== null || core.banner() !== null || facts.controllerLost
       || facts.handMode !== 'pick' || facts.handFocus != null || facts.handOpen != null || facts.lesson?.device !== 'touch'
       || (facts.handChain != null && (facts.handChain.to !== FIRST || facts.handChain.from !== FIRST))
-      || m?.name !== 'rest' || m.before !== null || m.chosen !== null || m.by !== null || m.parts.swap !== null
-      || m.step !== null || m.steps !== null || m.parts.cards.length !== hand.cards.length
-      || m.parts.tools !== 1 || m.parts.cards.some(c => c.light !== 1 || c.rise !== 1 || c.fall !== 0 || c.pulse !== null)
+      || !m || m.name !== (entering ? 'entrance' : 'rest') || m.before !== null || m.chosen !== null || m.by !== null
+      || m.parts.swap !== null || m.parts.cards.length !== hand.cards.length
+      || (!entering && (m.step !== null || m.steps !== null || m.parts.tools !== 1))
+      || m.parts.cards.some(c => (!entering && (c.light !== 1 || c.rise !== 1)) || c.fall !== 0 || c.pulse !== null)
       || due?.moment !== HAND_MOMENTS.first || !same(due.keys, [FIRST_CARD, CARD_TOOLS])
       || screen.id !== HAND_STANDARD.id || screen.moment !== HAND_STANDARD.moment || lay.family !== family
       || (projecting ? !centredTablet({ layout: lay, window: core.window() })
@@ -246,7 +248,9 @@ function fit(ordinary: File, draw: Draw, projecting = false) {
     missing = true; return null;
   };
   if (sibling(screen.moment) !== source) return null;
-  const restFacts = { ...facts, handDetail: null };
+  // Measure before the stagger hides later cards. No replacement moment
+  // enters the core, the carried-page comparison or the receipt.
+  const restFacts = { ...facts, handDetail: null, handMoment: entering ? null : m };
   const rest = bound(screen.id, source, state, restFacts, true, sibling, view, flashing);
   const pair = platesOf(structuredClone(teacher.elements)), old = platesOf(rest.elements);
   const owed = handRoom(base);
@@ -350,12 +354,13 @@ function fit(ordinary: File, draw: Draw, projecting = false) {
   }
   // The live ordinary page can already contain equipment in place of
   // the hidden strip. Verify that presenter, but fit from the stock form.
-  const carried = projecting ? bound(screen.id, source, state, facts, true, sibling, view, flashing,
+  const carried = projecting || entering ? bound(screen.id, source, state, facts, true, sibling, view, flashing,
     'presenter', true, () => {}) : carriedSheet ? { ...rest, elements: [...rest.elements, carriedSheet] } : rest;
   if (missing || !same(ordinary, carried)) return null;
   const firstPlate = platesOf(roots)[0]!.plate;
   const elements = roots.flatMap(e => {
-    if (e === firstPlate) return [upper, lower];
+    // Reserve both plates above, but only the first is taught during entry.
+    if (e === firstPlate) return entering ? [upper] : [upper, lower];
     if (e.depth === HAND_DEPTHS.rest) return [shade, e];
     if (e.depth === HAND_DEPTHS.overWords) return [e, pill];
     if (e.name.startsWith('title banner ') && e !== heading) return [];
@@ -363,7 +368,59 @@ function fit(ordinary: File, draw: Draw, projecting = false) {
   });
   if (!elements.includes(shade) || !elements.includes(pill)) return null;
   if (activeSheet) elements.push(activeSheet);
+  if (entering) {
+    // Keep the live field dim, ring and clock fade. The cards are peers
+    // across a single row: only the title needs constrained travel.
+    const cut = ordinary.elements.findIndex(e => e.name === 'title banner plate');
+    if (cut < 0) return null;
+    const body = elements.slice(elements.indexOf(shade));
+    const travel = entranceTravel(elements, heading, [], foot(xp), right, safe.y + safe.height, capsOf);
+    const strike = body.find(e => e.depth === HAND_DEPTHS.strike);
+    const behind = body.find(e => e.depth === HAND_DEPTHS.behindWords);
+    if (!travel || !strike || !behind) return null;
+    strike.box = [x(heading), titleTop - travel.drop, w(heading), h(heading)];
+    behind.box = travel.peak;
+    const posed = boundHandFrame(body, m, { steady: false, travel });
+    const light = m.stage.words?.light ?? 0;
+    if (!light) shade.hidden = pill.hidden = true;
+    else {
+      const word = posed[body.indexOf(heading)]!;
+      const zoom = w(word) / w(heading), span = shadeWidth * zoom;
+      shade.box = [middle - span / 2, y(word), span, h(word)];
+      shade.opacity = pill.opacity = light;
+      // Roll the single figure inside the stationary destination pill.
+      const roll = m.parts.roll, old = roll < .5;
+      if (old) pill.vars = { run_level: hand.level - 1 };
+      if (roll > 0 && roll < 1) {
+        const size = sizeAt(pill, source), air = tall - size;
+        const offset = (old ? -roll : 1 - roll) * air;
+        const label: E = { name: 'head level', style: pill.style, size: pill.size, scales: pill.scales,
+          text_key: pill.text_key, vars: pill.vars, box: [0, air / 2 + offset, width, size] };
+        delete pill.text_key;
+        delete pill.vars;
+        pill.children = [label];
+      }
+    }
+    return { ...ordinary, elements: [...ordinary.elements.slice(0, cut), ...posed] };
+  }
   return { ...ordinary, elements };
+}
+
+// Eligibility is the first resting fit's, with the witnessed pre-hand
+// contact still idle. The moment, not inputFrom alone, owns the lock.
+export function traceryEntrance(ordinary: File, draw: Draw) {
+  const { core, state, facts } = draw, m = facts.handMoment, hand = state?.run.overlay;
+  if (!state || hand?.kind !== 'hand' || !facts.lesson || m?.name !== 'entrance'
+      || m.step === null || m.steps === null || m.step < 0 || m.step >= m.steps
+      || m.parts.flight !== null || m.parts.slotLit || facts.handLessonBefore || facts.handDetail
+      || draw.field || draw.caption || state.build.banished.length || state.xp.handQueue.length
+      || state.xp.handsShown !== hand.handNo || state.xp.level !== hand.level || core.handSubmittedPair()
+      || hand.cards.some(c => c.held || !c.item || !c.isNew || c.item === state.meta.start.loan)) return null;
+  const live = LiveLesson.geometry(facts.lesson, state, facts), input = draw.command();
+  if (!live || live.layout !== core.layout() || live.window !== core.window() || live.textPct !== 125
+      || live.window.deviceScale !== 1 || core.options().reduceMotion
+      || !idle(input) || input.touch?.on !== null || !continuity(draw, input)) return null;
+  return fit(ordinary, draw, false, true);
 }
 
 // A sealed refresh alone owns no departure. Keep only the settled weapon
