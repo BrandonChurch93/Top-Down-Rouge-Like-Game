@@ -194,11 +194,24 @@ it.each(cases)('paid redraw $item quiet=$calm text=$pct turn=$turn', async ({ it
     const start = c.replay()!.inputs.length, actions = () => c.replay()!.inputs.slice(start);
     expect([hand.handNo, hand.op, before.charges.reroll, who()]).toEqual([1, 1, 1, []]);
     const first = layout(sink.rendered!);
+    const sharedBoxes = [[19, 309.5, 324, 296.5], [357, 309.5, 324, 296.5], [695, 309.5, 310, 296.5]];
+    const steady = (p: ReturnType<typeof layout>) => {
+      expect(p.faces.map(f => f.box)).toEqual(sharedBoxes);
+      expect([p.tools, p.lessons]).toEqual([first.tools, first.lessons]);
+    };
     const reroll = 'run.card.tool_reroll';
     expect(hand.cards.map(k => k.item)).toEqual(['iron_bulwark', 'knight_lance', 'relic_fletching']);
     if (pct === 125) {
+      expect(first.faces.map(f => f.box)).toEqual(sharedBoxes);
       expect([first.total, first.lessons.map(l => l.key), first.faces.map(f => [f.rim, f.interior])])
-        .toEqual([6, pair, [[1, 1], [1, 1], [1, 1]]]);
+        .toEqual([3, pair, [[1, 0], [1, 0], [1, 0]]]);
+      const bay = find('card:2').drawn;
+      const mates = ['longbow', 'rune_stones'].map(id => read(sink.rendered!, id, 1).art);
+      for (const [mate, ...extra] of mates) {
+        expect(extra).toEqual([]);
+        expect(mate?.clear && mate.alpha === 1 && inside(mate.box, bay)).toBe(true);
+      }
+      expect(gap(mates[0]![0]!.box, mates[1]![0]!.box)).toBeGreaterThanOrEqual(2);
     }
     if (turn) {
       send(8, reroll);
@@ -222,6 +235,7 @@ it.each(cases)('paid redraw $item quiet=$calm text=$pct turn=$turn', async ({ it
     send(2, reroll);
     frame();
     if (pct === 125) expect([layout(sink.rendered!).tools, find(reroll).hit]).toEqual([first.tools, pressed]);
+    if (pct === 125) steady(layout(sink.rendered!));
     const charge = state.run.gateTick;
     send(2);
     frame();
@@ -243,6 +257,11 @@ it.each(cases)('paid redraw $item quiet=$calm text=$pct turn=$turn', async ({ it
       }
       frame();
     }
+    if (pct === 125) {
+      expect(snaps).toHaveLength(33);
+      expect(state.run.gateTick).toBeGreaterThanOrEqual(hand.inputFrom);
+      steady(layout(sink.rendered!));
+    }
     ready();
     const paid = [{ type: 'reroll', tick: charge }], spent = { ...before.charges, reroll: 0 };
     const unpicked = () => {
@@ -262,6 +281,8 @@ it.each(cases)('paid redraw $item quiet=$calm text=$pct turn=$turn', async ({ it
       expect(rest.faces.length).toBe(pct === 100 ? 3 : 4);
       return;
     }
+    expect([rest.tools, rest.lessons]).toEqual([first.tools, first.lessons]);
+    expect(rest.faces.map(f => f.box)).toEqual(sharedBoxes);
     console.log('transition', JSON.stringify(snaps.map(({ phase, step, drawn: p, lights }) =>
       [phase, step, p.total, lights, p.icons.map(i => i.alpha), p.tools[0]?.[1], p.lessons[0]?.panel[0]])));
     expect([...new Set(snaps.map(s => s.phase))]).toEqual(['old', 'new', 'settle']);
@@ -269,18 +290,15 @@ it.each(cases)('paid redraw $item quiet=$calm text=$pct turn=$turn', async ({ it
     expect(change).toBe(8);
     for (const [i, { phase, drawn: p, lights, heading }] of snaps.entries()) {
       const ref = phase === 'old' ? first : rest;
-      expect([p.faces, p.total, p.slots, p.ranks]).toEqual([ref.faces, ref.total, ref.slots, ref.ranks]);
+      expect(p.faces.map(f => f.box)).toEqual(sharedBoxes);
       expect(p.tools).toEqual(ref.tools);
-      if (i === change) {
-        expect([heading, lights, p.icons]).toEqual([[], [], []]);
-      } else {
-        expect(p.lessons).toEqual(ref.lessons);
-        expect(p.icons.length).toBe(4);
-        const alpha = i < change ? (change - i) / change : Math.min(1, (i - change) / 7);
-        expect(heading).toEqual([alpha]);
-        expect(lights).toEqual([alpha, alpha]);
-        expect(p.icons.map(icon => icon.alpha)).toEqual([alpha / 2, alpha, alpha, alpha]);
-      }
+      expect(p.lessons).toEqual(ref.lessons);
+      expect(p.icons.length).toBe(4);
+      expect([p.faces, p.total, p.slots, p.ranks]).toEqual([ref.faces, ref.total, ref.slots, ref.ranks]);
+      expect([p.tools, p.lessons, p.faces.map(f => f.box)])
+        .toEqual([first.tools, first.lessons, first.faces.map(f => f.box)]);
+      expect([heading, lights, p.icons.map(icon => icon.alpha)]).toEqual([[1], [1, 1], [0.5, 1, 1, 1]]);
+      expect(phase === 'old').toBe(i < change);
     }
     const target = initial.slots[pos]!;
     const faceArt = initial.art.filter(a => inside(a.box, find(card).drawn));

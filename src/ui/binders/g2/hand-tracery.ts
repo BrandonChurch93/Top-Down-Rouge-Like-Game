@@ -92,7 +92,7 @@ function block(f: File, src: E, type: E, room: number) {
 
 // LR321(3), LR481(1,3): spend only spare side padding, in whole points.
 // Keep the full measure if the two-line target still cannot be reached.
-function paidDescription(f: File, row: E, line: Line, body: E, usual: E, pad: number) {
+function twoLineDescription(f: File, row: E, line: Line, body: E, usual: E, pad: number) {
   const frame = row.part && frameIn(COMMITTED, row.part, row.slice_pt);
   if (!frame || usual.lines! <= 2) return usual;
   const air = kitInset({}, f);
@@ -134,15 +134,16 @@ function clearRank(f: File, row: E, name: E, rank: E, body: E) {
 // The left well keeps both of its original dimensions. The adjacent column
 // reads kind / marked partner, name, rank; the body has the full inner width.
 // On a demanded comparison only, extend the body below its fixed first line.
-function face(f: File, row: E, offer: Offer, title: E, body: E, partner: E, replacement: boolean) {
+function face(f: File, row: E, offer: Offer, title: E, body: E, partner: E, replacement: boolean, paired: boolean) {
   const { card, partners } = offer;
   const all = children(row);
   const [kind, ...tags] = all.filter(e => e.name.startsWith('badge '));
   const art = all.find(e => e.name.endsWith(' art')), well = all.find(e => e.part === 'well.art');
   const rank = all.find(e => e.name.endsWith(' rank'));
-  const mate = all.find(e => e.picture && / picture \d+$/.test(e.name));
-  if (!card.item || (!card.isNew && !replacement) || !offer.partner || partners.length !== 1 || !art?.picture || !well || !rank
-      || !mate?.picture || itemOf(art.picture) !== card.item || !kind || kind.text_key !== offer.kindKey
+  const mates = all.filter(e => e.picture && / picture \d+$/.test(e.name));
+  if (!card.item || (!card.isNew && !replacement) || !offer.partner || !art?.picture || !well || !rank
+      || partners.length !== (paired && card.kind === 'relic' ? 2 : 1)
+      || mates.length !== partners.length || itemOf(art.picture) !== card.item || !kind || kind.text_key !== offer.kindKey
       || (card.isNew ? !tags.length : tags.length !== 0) || !same(tags.map(t => t.text_key), offer.badges)
       || ![kind, ...tags].every(e => one(e, f)) || !offer.body.length) return null;
   const pad = Math.ceil(kitInset(row, f)), inner = w(row) - pad * 2;
@@ -155,22 +156,27 @@ function face(f: File, row: E, offer: Offer, title: E, body: E, partner: E, repl
   const evo: E = { name: row.name + ' evo', text_key: 'run.card.partner_evo', style: 'ink_tag',
     size: partner.size, scales: partner.scales, line_height: 1 };
   const mark = Math.ceil(span(evo, f));
-  const band = Math.max(h(kind), h(mate), sizeAt(evo, f));
-  // A redraw may put a wider kind in the residual column. Pack the two
+  const band = Math.max(h(kind), ...mates.map(h), sizeAt(evo, f));
+  // A redraw or second portrait can widen the header. Pack the
   // internal spaces first; never scale the glyphs, picture or well.
-  const content = w(kind) + w(mate) + mark;
-  const between = replacement ? Math.max(clear, Math.min(gap, (room - content) / 2)) : gap;
-  const length = content + 2 * between;
+  const content = w(kind) + mates.reduce((a, e) => a + w(e), 0) + mark;
+  const spaces = mates.length + 1;
+  const between = replacement || paired ? Math.max(clear, Math.min(gap, (room - content) / spaces)) : gap;
+  const length = content + spaces * between;
   const pips = children(rank);
   if (length > room || w(rank) > room || pips.length !== settingNumber('rank_cap')
       || pips.some((p, i) => p.part !== 'pips' || !p.state?.includes(i < card.rank ? 'filled' : 'empty'))) return null;
   pips[card.rank - 1]!.state = 'star filled';
   left = rightStart + (room - length) / 2;
   kind.box = [left, start + (band - h(kind)) / 2, w(kind), h(kind)];
-  mate.box = [end(kind) + between, start + (band - h(mate)) / 2, w(mate), h(mate)];
-  showItem(mate, partners[0]!);
-  if (itemOf(mate.picture) !== partners[0]) return null;
-  evo.box = [end(mate) + between, start, mark, band];
+  left = end(kind) + between;
+  for (const [i, mate] of mates.entries()) {
+    mate.box = [left, start + (band - h(mate)) / 2, w(mate), h(mate)];
+    showItem(mate, partners[i]!);
+    if (!mate.picture || itemOf(mate.picture) !== partners[i]) return null;
+    left = end(mate) + between;
+  }
+  evo.box = [left, start, mark, band];
   const name = block(f, { name: row.name + ' name', name_id: card.item }, title, room);
   if (!name || name.lines! > 2) return null;
   name.box![0] = rightStart; name.box![1] = start + band + clear;
@@ -179,28 +185,32 @@ function face(f: File, row: E, offer: Offer, title: E, body: E, partner: E, repl
   const top = start + (bottom - start - h(well)) / 2;
   art.box = [pad + x(art) - x(well), top + y(art) - y(well), w(art), h(art)];
   well.box = [pad, top, w(well), h(well)];
-  const base = [...tags, kind, well, art, mate, evo, name, rank];
+  const base = [...tags, kind, well, art, ...mates, evo, name, rank];
   let next = bottom + clear;
   const rows: E[] = [];
   for (const line of [...offer.body, offer.partner]) {
     const usual = block(f, label(line), line === offer.partner ? partner : body, inner);
     if (!usual) return null;
-    const e = replacement && line === offer.body[0] ? paidDescription(f, row, line, body, usual, pad) : usual;
+    const e = (replacement || paired) && line === offer.body[0] ? twoLineDescription(f, row, line, body, usual, pad) : usual;
     // Retain the filed readable capacity for unresolved replacements.
     const limit = replacement && line !== offer.partner ? body.lines ?? 2 : 2;
     if (e.lines! > limit) return null;
+    // The composer centres comparison labels by capitals. Reserve the
+    // tag gap too, so the resulting rectangles still clear one another.
+    if (paired && rows.length) next += gap;
     e.box![0] = (w(row) - w(e)) / 2; e.box![1] = next;
-    // A shorter description must not move the comparison or partner.
-    rows.push(e); next = next + h(usual) + clear;
+    // Preserve existing redraw baselines. A new paired layout starts
+    // its comparison just below the actual two-line description.
+    rows.push(e); next = next + h(paired ? e : usual) + clear;
   }
   if (next - clear + pad > h(row)) return null;
-  if (replacement) clearRank(f, row, name, rank, rows[0]!);
+  if (replacement || paired) clearRank(f, row, name, rank, rows[0]!);
   return { tags, normal: [...base, rows[0]!], compare: [...base, ...rows] };
 }
 
 // Reflow the real carried sheet. The element pill can stand beside New.
 // Never put the stage word beside or below its name (text plan, line 981).
-function sheet(f: File, source: E, box: Rect, title: E, body: E, tool: boolean, spent = false) {
+function sheet(f: File, source: E, box: Rect, title: E, body: E, tool: boolean, spent: boolean, paired: boolean) {
   const pad = kitInset(source, f), room = box.width - 2 * pad;
   const cells = children(structuredClone(source));
   let reason: E | undefined;
@@ -236,6 +246,7 @@ function sheet(f: File, source: E, box: Rect, title: E, body: E, tool: boolean, 
       const type = tool ? { ...c, line_height: body.line_height } : i === 0 ? title : c;
       const e = block(f, c, type, room);
       if (!e) return null;
+      if (paired && (placed.at(-1)?.lines ?? 1) > 1) cursor += gap;
       e.box![0] = pad; e.box![1] = cursor;
       placed.push(e); cursor = foot(e) + clear;
     }
@@ -279,6 +290,20 @@ function coveredStrip(source: File, roots: E[], upper: E) {
       return e.part === 'slot' && e.name.startsWith(prefix) && !!e.box && w(e) > 0 && h(e) > 0
         && after[i]!.name.startsWith(prefix) && same(e.box, after[i]!.box);
     });
+}
+
+// The ordinary file binds the portraits in recipe order. Require the
+// original deal, two single recipes, then a relic with two distinct mates.
+// Native opening only. A partner portrait must not be mistaken for
+// another offered weapon when we identify the submitted departure.
+function pairedDeal(core: Core, cards: PaidCard[]) {
+  const [a, b, relic] = cards;
+  if (core.store.textSizePct() !== 125 || core.window().deviceScale !== 1 || core.layout().scale !== 1
+      || cards.length !== 3 || a?.kind !== 'weapon' || b?.kind !== 'weapon' || relic?.kind !== 'relic'
+      || cards.some(c => c.held || !c.isNew || c.rank !== FIRST || !c.item)) return false;
+  const partners = partnerItems(relic.kind, relic.item);
+  return partners.length === 2 && partners[0] !== partners[1] && !partners.some(id => id === a.item || id === b.item)
+    && [a, b].every(c => partnerItems(c.kind, c.item).length === 1);
 }
 
 function fit(ordinary: File, draw: Draw, projecting = false, entering = false, paid?: Redraw) {
@@ -333,6 +358,7 @@ function fit(ordinary: File, draw: Draw, projecting = false, entering = false, p
   const roots = structuredClone(rest.elements), cards = handCards(roots);
   const tools = roots.filter(e => visible(e) && e.kind === 'tool');
   const offers = captureHandFaces(state);
+  const paired = !paid && !projecting && pairedDeal(core, hand.cards);
   const powers = toolTold(state, hand);
   if (cards.length !== offers.length || tools.length !== inputs.tools.order.length || tools.some((tool, i) => {
     const id = inputs.tools.order[i]! as keyof ToolTold;
@@ -417,12 +443,13 @@ function fit(ordinary: File, draw: Draw, projecting = false, entering = false, p
       const rise = h(tag) / 2;
       box = { x: left, y: top, width: widths[i]!, height: bottom - top };
       card.box = [left, top + rise, box.width, box.height - rise];
-      const made = face(source, card, offers[i]!, title, body, partner, !!paid);
+      const made = face(source, card, offers[i]!, title, body, partner, !!paid, paired);
       if (!made) return null;
       card.children = i === pressed ? made.tags : active ? made.compare : made.normal;
       left += box.width + gutter;
     }
-    const made = sheet(source, raw, box, title, body, !card, !!paid && 'tool' in ask && ask.tool === 'tool reroll');
+    const made = sheet(source, raw, box, title, body, !card, !!paid && 'tool' in ask && ask.tool === 'tool reroll',
+      paired && !!card);
     if (!made) return null;
     if (i === pressed) { activeSheet = made; carriedSheet = raw; }
   }
@@ -549,9 +576,10 @@ function weaponRest(laid: File, d: Draw, page: Composed, paid?: Redraw) {
       || facts.handMoment?.name !== 'rest' || facts.handDetail || facts.handFocus || facts.handOpen != null
       || facts.lesson?.device !== 'touch' || d.command().rest || d.field || d.caption) return;
   const cards = hand.cards.slice(), rows = handCards(laid.elements);
+  const paired = !paid && pairedDeal(core, cards);
   const pictures = cards.map((card, i) => {
     const row = rows[i];
-    const relic = card.kind === 'relic' && !!paid;
+    const relic = card.kind === 'relic' && (!!paid || paired);
     const held = relic ? state.build.relics : state.build.weapons;
     if (!row?.box || row.pin || row.name !== 'card ' + card.item || (card.kind !== 'weapon' && !relic) || !card.item
         || card.held || (card.isNew ? card.rank !== 1 || held.some(s => s.item === card.item)
@@ -588,9 +616,9 @@ function weaponRest(laid: File, d: Draw, page: Composed, paid?: Redraw) {
     return { name: art.name, picture: art.picture, from };
   });
   if (!pictures.some(Boolean)) return;
-  const slots = choiceSlots(laid, !!paid);
-  const body = core.options().reduceMotion && !paid?.calm ? null : submittedChoiceBody(laid);
-  return { state, hand, paid, cards, pictures, body, layout, source: room.file, turns: core.turnsLaid(),
+  const slots = choiceSlots(laid, !!paid || paired);
+  const body = core.options().reduceMotion && !paid?.calm && !paired ? null : submittedChoiceBody(laid);
+  return { state, hand, paid, paired, cards, pictures, body, layout, source: room.file, turns: core.turnsLaid(),
     win: core.window(), ride: facts, stamp: weaponStamp(core), slots: slotStamp(slots) };
 }
 const choiceSlots = (file: File, paid: boolean) => file.elements.filter(e =>
@@ -647,7 +675,7 @@ function clearFlight(row: E, from: number[], slot: number[], step: number, sourc
 function choiceBody(file: File, d: Draw, start: WeaponRest, slot: number[]) {
   const m = d.facts.handMoment;
   const calm = d.core.options().reduceMotion;
-  if (!start.body || (calm && !start.paid?.calm) || !m || m.name !== 'choice'
+  if (!start.body || (calm && !start.paid?.calm && !start.paired) || !m || m.name !== 'choice'
       || m.parts.cards.length !== start.cards.length || d.view !== d.core.view()
       || d.flashing !== d.core.flashing() || !same(file, bound(HAND_STANDARD.id, start.source,
         start.state, d.facts, true, d.room.sibling, d.view, d.flashing, 'presenter'))) return file;
@@ -745,15 +773,16 @@ function departure(file: File, d: Draw, paid?: Redraw): File {
       || m.parts.swap !== null || m.step === null || m.steps === null || m.step < 0 || m.step >= m.steps
       || core.screen().id !== HAND_STANDARD.id || core.screen().moment !== HAND_STANDARD.moment) return file;
   const { chosen, before, step } = m, card = before[chosen], flight = flights.get(before);
-  const slots = choiceSlots(file, !!paid), { slotLit, flight: t } = m.parts;
+  const paired = !paid && pairedDeal(core, hand.cards);
+  const slots = choiceSlots(file, !!paid || paired), { slotLit, flight: t } = m.parts;
   if (!card || slotLit !== core.options().reduceMotion || (slotLit && t !== null)
       || file.elements.some(e => e.name === 'build strip' || / (in flight|slot lit)$/.test(e.name))) return file;
   const target = generatedHudTarget(slots, state, card);
   if (card.kind === 'relic') {
     const name = 'relic slot ' + (state.build.relics.length + FIRST);
-    if (!paid || !card.isNew || card.rank !== FIRST || card.held || !card.item
+    if ((!paid && !paired) || !card.isNew || card.rank !== FIRST || card.held || !card.item
         || state.build.relics.some(s => s.item === card.item) || slots.filter(e => e.name === name).length !== 1
-        || !target || !same(target.about, paid.source.elements.find(e => e.name === name)?.box)) return file;
+        || !target || !same(target.about, (paid?.source ?? d.room.file).elements.find(e => e.name === name)?.box)) return file;
   }
   if (!target || target.pin !== 'top_left') return file;
   const owned = !card.isNew;
@@ -792,7 +821,7 @@ function departure(file: File, d: Draw, paid?: Redraw): File {
       : !touch || !finger(core, input) || contact?.ride !== facts || touch.on?.id !== 'card:' + chosen
         || touch.on.name !== 'card ' + card.item || !touch.on.enabled) return declined();
   const art = start.pictures[chosen];
-  if (!art || start.slots !== slotStamp(slots)) return declined();
+  if (!art || start.paired !== paired || start.slots !== slotStamp(slots)) return declined();
   if (flight) flight.last = step;
   else flights.set(before, { start, chosen, gate: state.run.gateTick, last: step });
   if (!slotLit && t === null) {
@@ -811,11 +840,11 @@ function departure(file: File, d: Draw, paid?: Redraw): File {
     const to = owned ? target.to : flightArtBox(m, state, file.elements, start.source, art, target);
     if (!to) return file;
     const s = t * t * (3 - 2 * t);
-    const upper = paid && start.body ? platesOf(start.body)[0]?.plate : null;
+    const upper = (paid || paired) && start.body ? platesOf(start.body)[0]?.plate : null;
     const rise = upper ? pastLesson(art.from, to, upper, s) : s;
     cue.box = art.from.map((a, i) => a + (to[i] - a) * (i === 1 ? rise : s));
   }
-  const posed = slotLit && !paid?.calm ? file : choiceBody(file, d, start, target.to);
+  const posed = slotLit && !paid?.calm && !paired ? file : choiceBody(file, d, start, target.to);
   return { ...posed, elements: [...posed.elements, cue] };
 }
 
