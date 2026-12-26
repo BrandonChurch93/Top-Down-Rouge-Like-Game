@@ -626,6 +626,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // A live HUD can precede the first hand. A fault, cover or old hand
   // must never stand in for it, even if some control names happen to match.
   const priorScreens = new WeakMap<Composed, string>();
+  // The inert page kept while a death HUD or result loads still uses the
+  // window it was composed in, even after more than one physical resize.
+  let deathPage: { page: Composed; owner: NonNullable<ReturnType<Core['state']>>; source: WindowSpec } | null = null;
   // Geometry only, across input changes. Never use this set to own a
   // mouse landing or a receipt. Only a normal returned draw records hits.
   const fittedFirstHands = new WeakSet<Composed>();
@@ -1863,6 +1866,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     leavingPage = departing ? next : null;
     composedKey = key;
     composed = next;
+    deathPage = followsPage && !driven && !plated && !fades && state !== null
+      && (screen.id === 'hud' || screen.id === 'boss_bar' || screen.id === 'revive_prompt')
+      ? { page: next, owner: state, source: core.window() } : null;
     if (!driven && !plated && !fades && !troubled) priorScreens.set(next, screen.id);
     upright.installed(next);
     handInput.installed(next, portrait?.kind === 'install');
@@ -2228,6 +2234,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         else stage.renderer.render({ container: root, clear: true,
           clearColor: [(surround >> 16 & 255) / 255, (surround >> 8 & 255) / 255, (surround & 255) / 255, 1] });
         physical.shown = picture && !stale ? screenKey() : null;
+      } else if (stale && followsPage && deathPage && deathPage.page === picture
+          && state?.run.end?.route === 'death' && deathPage.owner === state && deathPage.source !== core.window()) {
+        // The scene already fits the new window. Fit only the old, unpressable
+        // page, for this submission alone; never lend it to a fresh ride.
+        const { source } = deathPage;
+        const { width, height, insets: i, deviceScale: d } = core.window();
+        const { drawn } = wholeOf({ x: i.left * d, y: i.top * d,
+          width: width - (i.left + i.right) * d, height: height - (i.top + i.bottom) * d }, source);
+        const page = painter.root;
+        page.position.set(drawn.x, drawn.y);
+        page.scale.set(drawn.width / source.width, drawn.height / source.height);
+        try { stage.renderer.render(root); }
+        finally { page.scale.set(1); page.position.set(0, 0); }
       } else stage.renderer.render(root);
       rendered = true;
       if (normal && !driven && !stale) tabletInput.leave();
