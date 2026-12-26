@@ -1204,6 +1204,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * layouts had come.
    */
   let formsOwed = false;
+  // Restart can begin in a family whose files are still coming. If the player
+  // turns back to a ready family, the frozen relay itself needs the clock to
+  // count its rest. Keep the original debt until the layout actually changes:
+  // another turn can replace the destination before those steps are over.
+  function formsReadyForClock(): boolean {
+    if (!formsOwed) return true;
+    if (!physical || !core.windowPending()) return false;
+    return forms.state(layoutWindow(physical.target).family, core.store.textSizePct()) === 'held';
+  }
+
   let ridePct: number | null = null;
   let keptFor: ReturnType<Core['layout']> | null = null;
   /** The Text size the screens are laid at: the player's; inside a ride the one whose layouts the ride holds. */
@@ -3676,7 +3686,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // A level that stands and is brought to its ride (Retry, Restart; a land asked for at the press) takes no
       // step until the door has answered and one picture more has passed (src/app/world.ts `renewing`,
       // `pictured`): the picture after it is the clock's first, and the field stays drawn meanwhile.
-      if (pace.draws(t, capOf(core.store.setting('frame_cap')))) onePicture(clock, t, core.state() !== null && !world.entering() && !world.renewing() && !formsOwed && !core.holding(), {
+      if (pace.draws(t, capOf(core.store.setting('frame_cap')))) onePicture(clock, t, core.state() !== null && !world.entering() && !world.renewing() && formsReadyForClock() && !core.holding(), {
         // The controller is read once per step; the accumulator says how many steps this picture runs.
         // (The finger's rest on the open hand is told by the clock before the steps: `core.handRested`.)
         // The ground the head's telling was made on (ahead of it and behind it) and the count of the window's
