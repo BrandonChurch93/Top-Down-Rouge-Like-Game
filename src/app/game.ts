@@ -736,6 +736,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // Like mouse.at, the last place heard belongs to the page; the guard below belongs to one ride.
   let mouseClient: Pick<MouseEvent, 'clientX' | 'clientY'> | null = null;
   let mousePointer: number | undefined;
+  let turning: ReturnType<typeof turnPicture> | null = null;
+  // Existing pointing samples belong to the logical view, not the temporary backing.
+  const inputSize = () => turning ? core.window() : canvas;
   /** The controller's right stick after its dead zone at the last read (null: no controller), and the facing side told last (R101). */
   let padAim: { x: number; y: number } | null = null;
   /** The right stick was out of its rest at the read before: it steps no list until it has been at rest (src/app/inputs/intents.ts, `stickStep`). */
@@ -1222,9 +1225,6 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * (tests/app/page-check.mjs, the case `turn`: a phone turned inside a ride kept the old canvas).
    */
   let fittedFor: ReturnType<Core['layout']> | null = null;
-  let turning: ReturnType<typeof turnPicture> | null = null;
-  // Existing pointing samples belong to the logical view, not the temporary backing.
-  const inputSize = () => turning ? core.window() : canvas;
   // A different writer can close Resume and Restart without changing the
   // Pause screen's name. Likewise a Retry can change a banner's offers.
   let submitted: { screen: string; losses: number; status: string | null;
@@ -2951,7 +2951,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   });
   const toCanvas = (e: Pick<MouseEvent, 'clientX' | 'clientY'>): { x: number; y: number } => {
     const r = canvas.getBoundingClientRect();
-    return { x: ((e.clientX - r.left) / r.width) * canvas.width, y: ((e.clientY - r.top) / r.height) * canvas.height };
+    const size = inputSize();
+    return { x: ((e.clientX - r.left) / r.width) * size.width, y: ((e.clientY - r.top) / r.height) * size.height };
   };
   /** The screen that stands, as one word: a press held back acts only on the screen it was made on. */
   const screenKey = (): string => { const on = core.screen(); return `${on.id}/${on.moment}`; };
@@ -3002,7 +3003,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   const outside = caught((e: PointerEvent): void => { retireGalleryPad(); if (e.target !== canvas) { breakPen(); margin.down(e, null); } });
   const onPointerDown = caught((e: PointerEvent): void => {
-    if (turning) { e.preventDefault(); return; }
+    if (turning) {
+      // A landing still silences the pointer (065 rule 4), but starts no press.
+      if (e.pointerType !== 'mouse') touchLanded = true;
+      e.preventDefault();
+      return;
+    }
     thumbReturn = null;
     // An overlapping or incomplete contact cannot extend inert ink.
     if (e.pointerType !== 'pen' || !margin.noOtherPointer()) breakPen();
@@ -3257,7 +3263,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   const onPointerMove = caught((e: PointerEvent): void => {
     turnSeen();
-    if (turning) return;
+    if (turning) {
+      // A small turn can thaw without Pause. Keep only the live pointing
+      // sample and moves of fingers already known to the ride, never a hit.
+      if (ground() === 'ride') {
+        const p = toCanvas(e);
+        if (e.pointerType === 'mouse') pointMouse(p, e);
+        else thumbWire.moved(e.pointerId, p.x, p.y);
+      }
+      return;
+    }
     if (e.pointerType === 'mouse') { retireGalleryPad(); pointMouse(toCanvas(e), e); fingerLast = false; tellMouseRest(); }
     margin.move(e, mouse.at);
     if (rest?.pointer === e.pointerId) {
