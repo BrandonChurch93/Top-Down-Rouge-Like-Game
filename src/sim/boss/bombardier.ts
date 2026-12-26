@@ -108,6 +108,11 @@ export interface Burst extends Blast {
  * them: `lob`, `roll`, `ring`, `barrel`, `rest`, `opening`.
  */
 export interface BombardierSeams extends BeatSeams {
+  /** A prop free at BOTH ends of an unheld step of the same rest, still or walking. */
+  restMotion?: {
+    free(fight: BossFight): boolean;
+    step(ctx: Ctx, body: Enemy, age: number): void;
+  };
   /**
    * Asked each time an attack of the loop would begin, and again after each stand it answered. With a place
    * the Bombardier comes there at Walk and stands for the seconds, open while they are more than none, and
@@ -1640,6 +1645,11 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       const own = bombardierOwn(fight);
       const tick = state.clock.tick;
       stepBody(ctx, body, () => {
+        // A signature can take a prop back in pre. A return on this tick
+        // is not a swing made with it in hand since the preceding tick.
+        const motion = own.phase === 'rest' && fight.stage === 'fight' && !fight.open && !body.gone
+          ? seamsFor(state)?.restMotion : undefined;
+        const from = motion?.free(fight) ? own.from : undefined;
         bt.pre(state, ctx, fight, body);
         clocks(state, ctx, fight, body);
         // Ground the land's signature lays on a tick of its own.
@@ -1675,6 +1685,10 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
         kegsBack(state, ctx, own, body);
         jarsOfTell(state, ctx, own, body);
         act(state, ctx, fight, body);
+        if (motion && from === own.from && own.phase === 'rest' && fight.stage === 'fight' &&
+            !fight.open && !body.gone && motion.free(fight)) {
+          motion.step(ctx, body, tick - from);
+        }
       });
       // The word of its own blast's stun leaves with that stand, on a held tick as on any other (sayPose).
       sayPose(own);

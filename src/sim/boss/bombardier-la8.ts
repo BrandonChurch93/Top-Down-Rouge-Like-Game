@@ -81,6 +81,7 @@ import { sayMoment } from './beats';
 import type { Ground } from './beat';
 import { bombardierKit, bombardierOwn } from './bombardier';
 import type { BombardierSeams } from './bombardier';
+import { censerPhase } from './bombardier-la8-swing';
 import { dist, entryKeyBegins, laneTold, laySignOwn, signOwn, spend } from './role';
 import type { Signature } from './role';
 
@@ -350,6 +351,21 @@ export function snagTheChain(): Signature<BombardierSeams> {
        */
       entry(state, ctx, fight, body) {
         if (entryKeyBegins(ctx, SWING, state.clock.tick, bombardierOwn(fight).from)) sayMoment(ctx, body, SWING);
+      },
+
+      // SOUND.md:1241, cues.tsv:970. The primary censer of either form, not the
+      // belt censer, the entry whoosh or the chain on the ground. The rest's
+      // own clock pauses under Freeze, runs through a walk in and starts anew
+      // on a Rise again. No catch-up for turns missed while the censer was out.
+      restMotion: {
+        free(fight) {
+          const sign = snagOwn(fight);
+          return sign.haul === null && !sign.owed;
+        },
+        step(ctx, body, age) {
+          const hz = ctx.data.stepHz;
+          if (censerPhase(age, hz).turns > censerPhase(age - 1, hz).turns) sayMoment(ctx, body, 'B668');
+        },
       },
 
       /**
