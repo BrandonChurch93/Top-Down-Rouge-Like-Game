@@ -9,7 +9,7 @@ import type { Composed } from '../ui/compose';
 import type { LayoutFile } from '../ui/layouts';
 import { HAND_STANDARD } from '../ui/flow';
 import { clerestory } from '../ui/lay-clerestory';
-import { captureTranseptKeys, fittedTransept, transeptWindow } from '../ui/lay-transept';
+import { captureTranseptKeys, fittedTransept, transept, transeptWindow } from '../ui/lay-transept';
 import { referenceEarn } from '../ui/transept-reference';
 import { capCode, ownKeys } from './inputs/keyboard';
 import { nave } from '../ui/lay-nave';
@@ -40,6 +40,7 @@ const single = (s: Live) => s.lastDevice === 'pointer' && s.fingerLast && !s.mix
 export function clerestoryRoute(core: Core, read: () => Live) {
   let owner: object | null = null, layout: object | null = null;
   let previous: TransitPage | null = null, opening: Composed | null = null;
+  let paintedOpening: ((s: Live, file: LayoutFile) => boolean) | null = null;
   let second: ReturnType<typeof spentTranseptEntrance> = null;
   let ordinary = false;
   let visible: { current: () => boolean; key: string; source: LayoutFile; inkOnly?: true } | null = null;
@@ -182,6 +183,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
       interruptKeys();
       owner = hand; layout = lay; previous = null; visible = null; grant = null;
       opening = null; second = null; ordinary = false; missed = null; replacement = null;
+      paintedOpening = null;
       holdLift = null; holdStep = null;
     }
     const redraw = hand.op === 2;
@@ -245,6 +247,19 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     }
     const draw = { core, state: r.state, room: r.room, facts: r.facts,
       view: r.view, flashing: r.flashing, contact: null };
+    const unit = first && landscape && pct === 100 && lay.pxPerUnit === 1;
+    const passive = unit && r.facts.handMoment?.name === 'entrance';
+    const repeat = passive && opening && s.page === opening && s.onHand && fitted.has(opening)
+      && s.frame?.current(source, opening);
+    if (unit && !previous) {
+      // An ordinary or merely installed page cannot start a fitted deal at
+      // equality. A second lookup of this same pose can reuse its own seal.
+      if (ordinary || !r.ready || !single(s) || s.stale || held || grant || s.taps.other(Number.NaN)
+          || r.facts !== core.ui() || !r.state || (!passive && !settled)) return fallback();
+      if (!repeat && (s.onHand || opening || s.frame || !passive || r.state.run.gateTick >= hand.inputFrom)) {
+        if (!opening || !s.onHand || opening !== s.page || !paintedOpening?.(s, source)) return fallback();
+      }
+    }
     const pass = bridge;
     if (pass && (pass.active || s.lastDevice === 'keys')) {
       function depart() { interruptKeys(); return fallback(); }
@@ -313,8 +328,8 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     const recovered = first && landscape && pct === 125 && settled && !previous && !opening
       && !s.onHand && !s.frame && !s.stale && !held && !grant && !s.taps.other(Number.NaN)
       && r.facts === core.ui() && core.restoredFirstGate?.() === true;
-    if (!settled || !r.ready || !single(s) || ordinary || (previous && !matches(s) && !cancelled)
-        || ((first || large || landscape) && !previous && !recovered && (!opening || !s.onHand || s.page !== opening || s.stale))
+    if ((!settled && !passive) || !r.ready || !single(s) || ordinary || (previous && (!matches(s) || passive) && !cancelled)
+        || ((first || large || landscape) && !previous && !passive && !recovered && (!opening || !s.onHand || s.page !== opening || s.stale))
         || (s.rest && (!grant || s.rest.allow !== grant.allow || s.rest.pointer !== grant.pointer
           || s.rest.id !== grant.id))) return fallback();
     // game clears rest just before releaseHand's live hit refresh. Keep
@@ -323,14 +338,15 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     const fit = large ? (file: LayoutFile, d: TransitDraw) =>
       uprightLarge(file, d, redraw, redraw && grant?.id === reroll && !grant.retired)
       : landscape ? fittedTransept : !first ? clerestory : pct === 125 ? nave125 : nave;
-    const offer = fit(r.original, { core, state: r.state, room: r.room, facts: r.facts,
-      view: r.view, flashing: r.flashing, previous, contact });
-    if (!offer.standing || offer.laid === r.original || offer.laid === r.ordinary) return fallback();
-    const laid = r.dress(offer.laid);
+    const offer = passive ? null : fit(r.original, { ...draw, previous, contact });
+    const candidate = passive ? transept(r.original, draw).laid : offer?.laid;
+    if ((!passive && !offer?.standing) || !candidate || candidate === r.original || candidate === r.ordinary) return fallback();
+    const laid = r.dress(candidate);
     if (!laid || laid === r.ordinary || laid === r.original) return fallback();
     const key = r.keyOf(laid);
     const seal = spent ? second?.(source, laid) : core.prepareHand(source, laid);
     if (!seal) return fallback();
+    if (repeat) return key === s.key ? { kind: 'reuse' } : fallback();
     if (matches(s) && key === s.key && s.frame?.current(source, s.page)) return { kind: 'reuse' };
     if (r.lackingKey === key) return wait();
     const next = r.composePage(laid);
@@ -338,6 +354,17 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     const raw = seal(next);
     if (!raw) return fallback();
     const saved = JSON.stringify(next);
+    const cards = passive ? hand.cards.slice() : [];
+    const lesson = r.facts.lesson, gate = hand.inputFrom, tick = r.state?.run.gateTick;
+    const stamp = () => JSON.stringify([source, hand.cards, lesson, r.facts.lessonsSeen, lay]);
+    const epoch = passive ? stamp() : '';
+    const sameOpening = (now: Live, file: LayoutFile): boolean => opening === next && file === source
+      && now.frame === receipt && now.page === next && now.key === key && now.onHand && now.taps === s.taps
+      && single(now) && !now.stale && !now.rest && !now.taps.other(Number.NaN) && !ordinary
+      && core.state() === r.state && !!r.state && r.state.run.overlay === hand && core.layout() === lay
+      && r.facts === core.ui() && lesson === r.facts.lesson && hand.inputFrom === gate
+      && tick !== undefined && tick <= r.state.run.gateTick && cards.every((v, i) => v === hand.cards[i])
+      && epoch === stamp() && saved === JSON.stringify(next) && transeptDeal();
     let recorded = false;
     const receipt: HandFrame = {
       current: (file, page) => raw.current(file, page) && saved === JSON.stringify(page)
@@ -350,13 +377,14 @@ export function clerestoryRoute(core: Core, read: () => Live) {
             && receipt.current(source, page) && surface.visible();
         };
         const active = read().frame === receipt, entering = grant;
-        if (active) { visible = null; interruptKeys(); }
+        if (active) { visible = null; paintedOpening = null; interruptKeys(); }
         let accepted = false;
         try {
-          let valid = active && current(), drawn = false, confirmed = false;
+          const present = () => current() && (!passive || sameOpening(read(), source));
+          let valid = active && present(), drawn = false, confirmed = false;
           raw.submit(page, {
             visible() {
-              valid = valid && current();
+              valid = valid && present();
               confirmed = drawn && valid;
               return valid;
             },
@@ -366,7 +394,11 @@ export function clerestoryRoute(core: Core, read: () => Live) {
               return picture;
             },
           });
-          if (confirmed && current() && grant === entering) {
+          if (confirmed && present() && grant === entering) {
+            if (passive) {
+              paintedOpening = (now, file) => sameOpening(now, file) && surface.visible();
+              return;
+            }
             visible = { current, key, source };
             accepted = true;
             const now = read();
@@ -389,7 +421,13 @@ export function clerestoryRoute(core: Core, read: () => Live) {
         }
       },
     };
-    const standing = offer.standing(next, receipt);
+    if (passive) {
+      if (next.controls.some(t => t.enabled && !t.unseen) || !receipt.current(source, next)) return fallback();
+      fitted.add(next);
+      paintedOpening = null;
+      return { kind: 'install', key, laid, next, receipt };
+    }
+    const standing = offer?.standing?.(next, receipt);
     if (!standing) return fallback();
     interruptKeys();
     previous = standing; visible = null; fitted.add(next);
@@ -423,7 +461,8 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     if (state && hand?.kind === 'hand' && hand === owner && core.layout() === layout && !ordinary
         && (core.ui().handMoment?.name !== 'rest' || state.run.gateTick < hand.inputFrom)
         && core.screen().id === HAND_STANDARD.id
-        && !fitted.has(page)) opening = page;
+        && (!fitted.has(page) || (hand.handNo === 1 && core.store.textSizePct() === 100
+          && core.layout().pxPerUnit === 1 && !previous && transeptDeal()))) opening = page;
   }
   return { plan, installed, down, transeptDeal, largeDeal, retireCardPaint, discardPenPaint, interruptKeys, keyPicture };
 }
