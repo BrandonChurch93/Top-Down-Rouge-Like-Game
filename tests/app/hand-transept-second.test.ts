@@ -23,10 +23,10 @@ import { settingNumber } from '../../src/data/index';
 import { HAND_STANDARD, formMoment } from '../../src/ui/flow';
 import { nameOf, words } from '../../src/ui/words';
 import { lineMeasure, widths } from '../../src/ui/own-words';
-import { lineBase, capsOf, inkRow } from '../../src/ui/strip-words';
+import { lineBase, capsOf, deepTail, inkRow } from '../../src/ui/strip-words';
 import { iconWidth } from '../../src/ui/beside';
 import { itemAddress } from '../../src/ui/item-art';
-import { codeOf, COMMITTED, COMMITTED_FAULTS, wellOf, lay } from '../../src/ui/kit-register';
+import { codeOf, COMMITTED, COMMITTED_FAULTS, frameIn, wellOf, lay } from '../../src/ui/kit-register';
 import { blockRect, pinnedRect, type Rect, type Pin } from '../../src/ui/window-rule';
 import { loadedLayout, loadLayout, type LayoutFile } from '../../src/ui/layouts';
 import { bound } from '../../src/ui/bound';
@@ -340,7 +340,7 @@ it('Earned sideways Lance to Longbow keeps every choice readable and banks only 
         const o = faces[j]!;
         label(nameOf(o.card.item!), b);
         label(words(o.kindKey), b);
-        label(line(o.effect), b);
+        const effect = label(line(o.effect), b);
         label(words('run.card.partner_evo'), b);
         check(o.badges.filter(k => k === 'run.card.badge_new').length === 1, 'New truth');
         for (const k of o.badges) {
@@ -353,7 +353,27 @@ it('Earned sideways Lance to Longbow keeps every choice readable and banks only 
         for (const item of [o.card.item!, ...o.partners]) check(rects.some(i => i.art?.address === itemAddress(item) &&
           contains(b, i.rect) && !i.clip), 'missing art ' + item);
         check(rects.filter(i => i.piece?.part === 'pips' && contains(b, i.rect)).length === 5, 'rank row ' + j);
-        if (n === 2 && o.mount) label(line(o.mount.gains), b);
+        if (n === 2) {
+          let last = effect;
+          if (o.mount && owner === j) {
+            last = label(line(o.mount.gains), b);
+            check(last && effect && last.rect.y > bottom(effect.rect) && last.sizePx === 33 &&
+              (last.told ?? [last.text]).length === 1, 'held gain below attack');
+          } else if (o.mount) {
+            check(!ink.some(i => text(i) === normalize(line(o.mount!.gains)) && contains(b, i.rect)),
+              'unsolicited gain: ' + line(o.mount.gains));
+          }
+          const frame = rects.find(i => i.piece?.part.startsWith('card.frame.') &&
+            contains(i.rect, b) && contains(b, i.rect))?.piece;
+          const band = frame && frameIn(COMMITTED, frame.part, frame.slice_pt)?.band;
+          if (!last || band === undefined) { check(false, 'missing last row or frame'); continue; }
+          const cap = capsOf(last.sizePx, last.weight)!, tail = deepTail(last.sizePx, last.weight)!;
+          const count = (last.told ?? [last.text]).length;
+          const baseline = top(last) + (count === 1 ? Math.round(cap) : cap) +
+            Math.ceil((count - 1) * last.sizePx * Math.max(1, last.lineHeight));
+          check(tail !== null && bottom(b) - Math.max(bottom(last.rect), baseline + Math.ceil(tail))
+            >= (band + 1) * layout.pxPerUnit, 'last ink at foot ' + j);
+        }
       }
       if (owner >= 0) {
         const o = faces[owner];
