@@ -342,20 +342,18 @@ export function marginalia(core: Core, read: () => Live) {
     } });
   }
 
-  // A tap wholly inside one closed settle step cannot take a card. Keep
-  // the paid deal's witness only if the same card is still under the
-  // landing at lift. No landing, hit or frame survives the contact.
+  // A finger landing during the closed settle cannot become a press
+  // when the cards open. Keep only the paid deal's identity for paint.
   function guardedCard(now: Live, point: Point, current: Owner) {
     const state = core.state(), h = state?.run.overlay;
     if (!state || h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 2
-        || state.run.gateTick >= h.inputFrom || !now.page) return null;
-    const gate = state.run.gateTick, geometry = JSON.stringify(now.page.controls);
+        || state.run.gateTick >= h.inputFrom || core.ui().handMoment?.name !== 'settle' || !now.page) return null;
     const hits = under(now.page, point), hit = hits[0];
     if (hits.length !== 1 || !hit || !h.cards.some((card, i) =>
       hit.id === 'card:' + i && hit.name === 'card ' + card.item)) return null;
     const unchanged = (live: Live) => current(live) && openingDevice(live)
-      && state.run.gateTick === gate && gate < h.inputFrom && core.ui().handMoment?.name === 'settle'
-      && !live.input.rest && !live.input.taps.other(NaN) && geometry === JSON.stringify(live.page?.controls);
+      && (core.ui().handMoment?.name === 'settle' || core.ui().handMoment?.name === 'rest')
+      && !live.input.rest && !live.input.taps.other(NaN);
     return unchanged(now) ? { current, unchanged } : null;
   }
 
@@ -849,7 +847,7 @@ export function marginalia(core: Core, read: () => Live) {
   function openingInk([original, draw, keyOf, make]: Parameters<typeof plan>) {
     const start = read(), { room, facts, state, view, flashing } = draw, { file } = room;
     const win = core.window(), lay = core.layout(), screen = core.screen(), m = facts.handMoment;
-    const h = state?.run.overlay, d = departure, token = arrival;
+    const h = state?.run.overlay, token = arrival;
     function nativeSafe() {
       // The reference tablet keeps its design margins even without system insets.
       const { insetsPx, safe } = lay, projected = blockRect(lay, designBox('ipad'));
@@ -873,6 +871,16 @@ export function marginalia(core: Core, read: () => Live) {
         || h.cards.some(c => !c.item || c.held || !c.isNew || c.rank !== 1 || c.item === state.meta.start.loan)
         || !m || (m.parts.swap !== null) !== (m.name === 'swap') || m.parts.cards.length !== h.cards.length) return null;
     const quiet = (live: Live) => !pointers.size && !live.input.rest && !live.input.taps.other(NaN);
+    // A release hit test can still see rest. Only a later gate at rest
+    // proves the pick did not start: a real choice holds its release gate.
+    if (h.op === 2 && m.name === 'rest' && m.before === null && quiet(start)
+        && departure?.row && !departure.before && departure.gate !== undefined
+        && state.run.gateTick > departure.gate && departure.current(start)) {
+      continuing = departure.current;
+      departure = null;
+    }
+    const d = departure;
+    const inert = accepted !== null && pointers.size === 1 && pointers.has(accepted) && guarded?.unchanged(start);
     const carried = continuing;
     const arrived = (live: Live) => quiet(live) && (carried ? carried === continuing && carried(live)
       : h.op === 1 && touch && !!token && token === arrival && token === live.input.touch
@@ -901,9 +909,9 @@ export function marginalia(core: Core, read: () => Live) {
       d.before = m.before;
       d.step = m.step;
     } else if (m.name === 'swap' || m.name === 'settle') {
-      if (h.op !== 2 || (!replacing && !arrived(start))) return null;
+      if (h.op !== 2 || (!replacing && !inert && !arrived(start))) return null;
     } else if ((m.name !== 'entrance' && m.name !== 'rest') || m.before !== null
-        || !(d ? m.name === 'rest' && openingContact(d, start) : arrived(start))) return null;
+        || !(d ? m.name === 'rest' && openingContact(d, start) : inert || arrived(start))) return null;
 
     const copy = bound(screen.id, file, state, facts, true, room.sibling, view, flashing, 'presenter', false);
     if (copy.elements === file.elements || copy.elements === original.elements
@@ -935,7 +943,7 @@ export function marginalia(core: Core, read: () => Live) {
     }
     const geometry = JSON.stringify(make(original).controls);
     if ((d && m.name === 'rest' && d.geometry !== geometry) || geometry !== JSON.stringify(make(copy).controls)) return null;
-    if (!replacing && (d || m.name !== 'rest' || state.run.gateTick < h.inputFrom)) return { plan: null, ordinary: copy };
+    if (!replacing && (d || inert || m.name !== 'rest' || state.run.gateTick < h.inputFrom)) return { plan: null, ordinary: copy };
 
     const cards = h.cards.slice(), owns = owner(start), turn = generation;
     const stamp = () => JSON.stringify([h, state.build, state.xp, state.charges, file, lay, facts.lessonsSeen, facts.handChain]);
@@ -1018,7 +1026,7 @@ export function marginalia(core: Core, read: () => Live) {
     const [original,draw,,make] = args, result = select(args,true);
     const h = draw.state?.run.overlay;
     if (!result && releasedBeforeHand && h?.kind === 'hand' && h.handNo === 1
-        && (h.op === 1 || (h.op === 2 && (continuing || departure)))) {
+        && (h.op === 1 || (h.op === 2 && (continuing || departure || guarded)))) {
       const ink = openingInk(args);
       if (ink) return ink;
     }
