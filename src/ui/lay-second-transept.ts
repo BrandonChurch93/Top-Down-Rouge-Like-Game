@@ -120,7 +120,7 @@ function inspection(file: LayoutFile, fields: E[], x: number, y: number, w: numb
     box: [x, y + (room - h) / 2, w, h], children };
 }
 
-function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: number): E {
+function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: number, inspecting: boolean): E {
   const id = o.card.item, pad = p.card_pad_pt, inner = cw - 2 * pad;
   need(id && o.card.isNew && !o.card.held && o.card.rank === 1 && !o.told.ready && o.partner
     && o.partners.length && same(o.badges, ['run.card.badge_new', ...(o.mount ? [MUTATION_TAG] : [])]),
@@ -164,6 +164,8 @@ function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: numbe
   const gain = o.mount && text(fact(o.mount.gains), 'ink_text', size,
     [pad, foot(body) + step, inner, half(size * p.line_height)]);
   need(foot(gain || body) + band + plan.foot.clear_pt + clear <= h, 'insufficient room for attack and gain');
+  // Even a passive offer must fit its eventual inspection without changing lanes.
+  if (gain && !inspecting) rows(gain, file);
   const children: E[] = [
     kind,
     { name: 'well', part: 'well.art', box: [ix, wellY, well, well] },
@@ -174,7 +176,7 @@ function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: numbe
     ...Array.from({ length: n }, (_, i) => ({ name: 'pip ' + (i + 1), part: 'pips',
       state: i === 0 ? 'star filled' : 'diamond empty',
       box: [(cw - n * stride + p.pip_gap_pt) / 2 + i * stride, pipY, p.pip_pt, p.pip_pt] })),
-    body, ...(gain ? [gain] : []), ...tags,
+    body, ...(gain && inspecting ? [gain] : []), ...tags,
   ];
   for (const e of children) if (e.style) rows(e, file);
   return { name: 'card ' + id, role: 'row', part: host.part, slice_pt: host.slice_pt, box: [x, y, cw, h], children };
@@ -239,7 +241,9 @@ function settle(file: LayoutFile, original: LayoutFile, state: State, ui: RunUiF
   need(faces.length === settingNumber('hand_size') && hosts.length === faces.length
     && upper >= guard && height <= f.card_pt[1], 'card lane');
   const dx = cw + f.card_gap_pt, x = (W - faces.length * dx + f.card_gap_pt) / 2;
-  const cards = faces.map((o, i) => card(file, o, hosts[i], x + dx * i, top, height));
+  const detail = ui.handDetail;
+  const cards = faces.map((o, i) => card(file, o, hosts[i], x + dx * i, top, height,
+    !!detail && 'card' in detail && detail.card === i));
 
   // Preserve the circular count anchor. The XP plate extends past its
   // owner's hit; space the last pair for that paint plus a full focus ring.
@@ -283,7 +287,6 @@ function settle(file: LayoutFile, original: LayoutFile, state: State, ui: RunUiF
     }
     return rightWing(fields);
   }).concat(order.map(id => rightWing([key('run.card.help_' + id)]))).map(e => [e]);
-  const detail = ui.handDetail;
   const sheet = detail && ('card' in detail ? sheets[detail.card] : sheets.slice(cards.length)[tools.findIndex(e => e.name === detail.tool)]);
   need(!detail || sheet, 'unknown inspection');
   // A one-line title takes the centre of its backing in capsOnPlates.
