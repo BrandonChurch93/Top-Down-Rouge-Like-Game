@@ -4038,6 +4038,10 @@ export function createCore(options: CoreOptions): Core {
       // and guaranteed trial on the reveal level"): a found weapon bought since the ride before is not lent.
       start.loan = loanAt(start.level, start.poolUnlocks);
       start.firstRun = false;
+      // Confirm can beat the window rest. Lay its latest destination before
+      // reading the new view and cap; the ended ride needs no thaw and
+      // begin clears its relay. The new ride waits for its own layouts.
+      if (relay !== null) applyWindow(relay.spec);
       // The strip of the level's first bar, as `startOf` lays it for a ride a screen begins.
       start.view = viewNow(barMemoAtStart(data.level(start.level).fights).told);
       // PICK (kit/addenda/032, rule 4, src/app/review-door.ts pick 5 (c)): a Restart is a start, and in the review
