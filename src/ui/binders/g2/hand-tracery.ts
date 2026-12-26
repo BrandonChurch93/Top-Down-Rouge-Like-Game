@@ -25,7 +25,7 @@ import { linesTold } from '../../line-break';
 import { LINE_HEIGHT, lineMeasure, needOf, saidBy } from '../../own-words';
 import { LiveLesson } from '../../run-moments';
 import { inkAir, kitInset } from '../../sheet-inset';
-import { capsOf } from '../../strip-words';
+import { capsOf, hangOf, inkRow, stemRows } from '../../strip-words';
 import { sizeAt } from '../../text-size';
 import { blockRect, designBox, referenceSize, textScales, type Rect } from '../../window-rule';
 import { hasWords, nameOf, words } from '../../words';
@@ -104,6 +104,33 @@ function paidDescription(f: File, row: E, line: Line, body: E, usual: E, pad: nu
   return usual;
 }
 
+// A one-line name is centered by capitals, not by its line box. Split
+// only the missing clearance around its tail, in whole points. Neither
+// the header above nor the first stem below may pay for the change.
+function clearRank(f: File, row: E, name: E, rank: E, body: E) {
+  if (name.lines !== 1 || pctOf(f.text_scale) !== 125) return;
+  const weight = (e: E) => (styles.styles as Record<string, { weight: number }>)[e.style!]?.weight;
+  const size = sizeAt(name, f), bold = weight(name), text = weight(body);
+  if (!bold || !text) return;
+  const tail = hangOf(saidBy(name), size, bold), caps = capsOf(size, bold), rise = stemRows(size, bold);
+  if (!tail || !caps || !rise) return;
+  const top = y(row) + y(name), base = inkRow({ ...rect(name), y: top }, caps, 0, 1);
+  const pips = children(rank), start = y(row) + y(rank);
+  const first = start + Math.min(...pips.map(y)), last = start + Math.max(...pips.map(foot));
+  const missing = Math.ceil(base + tail + clear - first);
+  if (missing <= 0) return;
+  const lift = Math.floor(missing / 2), drop = missing - lift;
+  const px = sizeAt(body, f), high = capsOf(px, text), stems = stemRows(px, text);
+  if (!high || !stems || base - rise - lift < top) return;
+  // capsOnPlates centers a block of full lines by its first capital
+  // rows through its last baseline. The line's own ascent cancels.
+  const firstLine = { ...rect(body), y: y(row) + y(body), height: h(body) / body.lines! };
+  const next = inkRow(firstLine, body.lines === 1 ? high : Math.round(high) + 1, 0, 1);
+  if (next - stems - last - drop < clear) return;
+  name.box![1] -= lift;
+  rank.box![1] += drop;
+}
+
 // The left well keeps both of its original dimensions. The adjacent column
 // reads kind / marked partner, name, rank; the body has the full inner width.
 // On a demanded comparison only, extend the body below its fixed first line.
@@ -167,6 +194,7 @@ function face(f: File, row: E, offer: Offer, title: E, body: E, partner: E, repl
     rows.push(e); next = next + h(usual) + clear;
   }
   if (next - clear + pad > h(row)) return null;
+  if (replacement) clearRank(f, row, name, rank, rows[0]!);
   return { tags, normal: [...base, rows[0]!], compare: [...base, ...rows] };
 }
 
