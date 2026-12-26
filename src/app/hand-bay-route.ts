@@ -256,9 +256,14 @@ export function bayRoute(core: Core, read: () => Live) {
     const h = state?.run.overlay, input = command(), { rest, touch, taps } = input;
     let prior = rest ? display : null;
     const owner = rest ? grip : null, installed = read();
-    const decline = () => { if (rest || facts.handDetail) grip = null; return null; };
+    // A lookup can plan the return without submitting it. Keep the same
+    // cancellation witness until presentation or a failed check.
+    const decline = () => {
+      cancelled = null;
+      if (rest || facts.handDetail) grip = null;
+      return null;
+    };
     const back = cancelled;
-    cancelled = null;
     if (!state || h?.kind !== 'hand' || h.handNo !== FIRST || h.op !== FIRST || facts.handOpen == null
         || facts.lesson?.device !== 'touch' || !core.window().touch || !byFinger(input) || draw.caption || draw.field
         || draw.core !== core || installed.stale || installed.frame !== draw.frame || installed.page !== draw.page
