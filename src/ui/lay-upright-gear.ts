@@ -70,11 +70,14 @@ export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, 
   const reference = uprightCarrier(live.window, live.layout) === 'reference';
   // The ordinary 100% hand loses its strip to the lesson too. Keep the
   // field's own pins; the fitted presenter still receives stock.
-  const liveFirst = route === 'live' && h.handNo === 1 && (pct === 100 || pct === 125 || pct === 150)
-    && m != null && live.window.deviceScale === 1 && zeroPhone(live);
-  // Only this live first pick can borrow the field before input opens.
+  const livePhone = route === 'live' && m != null && live.window.deviceScale === 1 && zeroPhone(live);
+  const liveFirst = livePhone && h.handNo === 1 && (pct === 100 || pct === 125 || pct === 150);
+  // A fresh second pick inherits the rack as it stands after the first
+  // award. Keep the single-hand, unheld and input checks below for it.
+  const returning = livePhone && h.handNo === 2 && pct === 100 && ui.handOpen == null;
+  // Only these ordinary live picks can borrow the field before input opens.
   // No input permission comes from this layout; the app owns the gate.
-  if (entering && (!liveFirst || pct !== 100 || mode !== 'pick' || question || h.cards.some(c => c.held)
+  if (entering && (!(liveFirst || returning) || pct !== 100 || mode !== 'pick' || question || h.cards.some(c => c.held)
       || (ui.handOpen != null && ui.handOpen !== 0))) return page;
   const fieldFirst = liveFirst || (route === 'driven' && h.handNo === 1 && (pct === 125 || pct === 150));
   const tablet = route === 'live' && family === 'upright_phone' && pct === 125 && m != null
@@ -90,7 +93,7 @@ export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, 
     if (route === 'driven') {
       if (m != null || (pct !== 100 && !fieldFirst)
           || !reference || live.window.name !== 'phoneUpright') return page;
-    } else if (!tablet && !liveFirst && (route !== 'live' || pct !== 150 || !m || !zeroPhone(live))) return page;
+    } else if (!tablet && !liveFirst && !returning && (route !== 'live' || pct !== 150 || !m || !zeroPhone(live))) return page;
   }
   if (h.banishAsk !== null) {
     // Answering switches off the tool immediately. Until the next step
@@ -171,8 +174,7 @@ export function uprightGear(source: LayoutFile, page: LayoutFile, state: State, 
   // The 125% hand omits kills and the 150% hand has no pins. Replace, never append:
   // the clock stays out and the play shade covers Pause, not the gear.
   let field = hand.filter(e => e.pin || e === hand[0]);
-  if (tablet || fieldFirst || (route === 'live' && h.handNo === 2 && pct === 150
-      && m != null && live.window.deviceScale === 1 && zeroPhone(live))) {
+  if (tablet || fieldFirst || returning || (livePhone && h.handNo === 2 && pct === 150)) {
     const ground = hand[0];
     const names = new Set([
       'experience bar', 'health bar', 'health', 'level plate', 'level seal', 'level', 'level seal star',
