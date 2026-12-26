@@ -118,6 +118,7 @@ import { revivePatch } from '../ui/revive-patch';
 import { roomUnderBanner } from '../ui/binders/g2/banner-room';
 import { handQuay } from './hand-quay';
 import { handPortico } from './hand-portico';
+import { layerPickFlight } from './hand-flight-depth';
 import { openingBadges } from './hand-opening-badges';
 import { cancelDeparture, releasePorch } from './hand-porch';
 import { handSconce } from './hand-sconce';
@@ -1919,6 +1920,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       next = composePage(laid);
       if (supported && !fittedPlan && !mixed && choice?.ordinary === laid && facts.handMoment?.name === 'choice')
         next = secondPaint(supported, laid, next);
+      if (departing && !fittedPlan && lay.family === 'computer' && (pct === 100 || pct === 125)
+          && lastDevice === 'keys' && !core.options().reduceMotion && facts.handMoment?.name === 'choice'
+          && state?.run.overlay?.kind === 'hand')
+        next = layerPickFlight(next, laid, facts.handMoment, state.run.overlay);
       if (!kitHolds(next, key)) { stale = true; return; }
       receipt = seal?.(next) ?? null;
       // Never install a fitted picture without its input provenance.
