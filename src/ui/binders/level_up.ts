@@ -1381,21 +1381,22 @@ function firstTabletCaption(elements: LayoutElement[], source: NonNullable<BindC
     const { width, height } = referenceSize('ipad');
     const paid = h.op === 2 && reroll === 'used';
     const opening = h.op === 1 && !ui.handLessonBefore;
+    // The 150% opener already fits at rest. A choice carries the prior
+    // lesson and rebinds the deal, including the selected card's pane.
+    const openingChoice = h.op === 1 && frame.name === 'choice' && room?.textPct === 150;
     if (room?.window.touch && room.window.deviceScale === 1 && room.layout.family === 'ipad'
         && room.window.width === width && room.window.height === height
         && room.layout.scale === 1 && room.layout.pxPerUnit === 1
         && room.layout.widthPx === width && room.layout.heightPx === height
         && Object.values(room.layout.insetsPx).every(v => v === 0)
         && ((room.textPct === 100 && open == null && (opening || paid))
-          // The ordinary 150% opener already fits. On a paid replacement
-          // verify the pane against the open index of this frame's deal.
-          || (room.textPct === 150 && paid && open != null && Number.isInteger(open) && !!laid[open]))
+          || (room.textPct === 150 && (paid || openingChoice) && open != null && Number.isInteger(open) && !!laid[open]))
         && carriesCaptionForm(source, mode, null, room)) {
       const { before, parts, by, name, chosen } = frame;
       if (name === 'choice') {
-        // A paid pick holds this deal until the grant. Keep all three
+        // A pick holds this deal until the grant. Keep all three
         // positions even when only the pulsing card is still drawn.
-        if (!paid || by !== 'pick' || ui.handDetail || state.run.gateTick < h.inputFrom
+        if ((!paid && !openingChoice) || by !== 'pick' || ui.handDetail || state.run.gateTick < h.inputFrom
             || before !== laid || laid.length !== h.cards.length || laid.some((card, i) => card !== h.cards[i])
             || chosen === null || !Number.isInteger(chosen) || !laid[chosen] || (open != null && open !== chosen)
             || parts.swap !== null || parts.cards.some(c => c.rise !== 1)) return;
