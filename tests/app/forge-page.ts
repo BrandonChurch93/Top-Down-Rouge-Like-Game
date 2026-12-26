@@ -68,11 +68,19 @@ export function forgePage(window: string, device: Device, at: string, more: Part
   expect(core.act(TO_MAIN), `${at}: the Title's road to Main`).toBe('screen');
   expect(core.screen().id, `${at}: Main stands`).toBe(MAIN);
   const focus = new Focus();
-  const controls = () => composed(core).controls;
+  // During one synchronous Store walk only, the same picture serves until an intent can pick another tile.
+  // Keep asking Focus.on each time. Outside the walk even a direct core.act can have changed the controls.
+  const fresh = () => composed(core).controls;
+  let storeWalk: { current?: ReturnType<typeof fresh> } | undefined;
+  const controls = () => storeWalk === undefined ? fresh() : (storeWalk.current ??= fresh());
   /** A picture: the page tells the focus the screen (src/app/game.ts). */
   const picture = (): string | null => focus.on(core.screen(), controls());
   const take = (intents: readonly (Intent | null)[]): void => {
-    for (const intent of intents) if (intent !== null) takeIntent(core, focus, controls(), intent);
+    for (const intent of intents) if (intent !== null) {
+      const current = controls();
+      if (storeWalk) delete storeWalk.current;
+      takeIntent(core, focus, current, intent);
+    }
     picture();
   };
   /** What the page's reader of the controller says of a fresh press of a button on the screen that stands (src/app/game.ts, `pollPad`). */
@@ -115,7 +123,7 @@ export function forgePage(window: string, device: Device, at: string, more: Part
    * plan): it is walked only where the expect below would have failed, so no walk that came to its control is
    * changed. To undo: the third walk out.
    */
-  const to = (id: string): void => {
+  const seek = (id: string): void => {
     const order = [...new Set(controls().filter((c) => c.enabled).map((c) => c.id))];
     const [from, goal] = [order.indexOf(picture() ?? ''), order.indexOf(id)];
     const back = picks() && from >= 0 && goal >= 0 && (from - goal + order.length) % order.length < (goal - from + order.length) % order.length;
@@ -134,6 +142,11 @@ export function forgePage(window: string, device: Device, at: string, more: Part
     row();
     for (let i = 0; i < controls().length && picture() !== id; i += 1) { next(); row(); }
     expect(picture(), `${at}: the focus comes to ${id} by steps`).toBe(id);
+  };
+  const to = (id: string): void => {
+    if (!STORE_SCREENS.some((name) => name === screen())) return seek(id);
+    storeWalk = {};
+    try { seek(id); } finally { storeWalk = undefined; }
   };
   /**
    * The focus brought to a control, and Confirm. ON THE WORLD MAP the way into the land in focus is a Confirm
