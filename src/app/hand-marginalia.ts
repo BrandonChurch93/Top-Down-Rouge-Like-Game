@@ -90,9 +90,10 @@ export function marginalia(core: Core, read: () => Live) {
     before?: object; step?: number; rest?: Input['rest']; tap?: Tap };
   let opening: ((live: Live, point: Point, pointer: number) => Departure | null) | null = null;
   let departure: Departure | null = null;
-  // A cancelled card or a completed redraw can leave the same hand on
+  // A cancelled press or a completed redraw can leave the same hand on
   // screen. Keep its identity only, never the tap or authority to choose.
   let continuing: Owner | null = null;
+  let guarded: { current: Owner; unchanged: Owner } | null = null;
   // A separate presentation witness. Never feed this to the refill, the
   // pointer gate, the pick observer, or the account's lesson receipt.
   let rackAt: Point | null = null;
@@ -114,6 +115,7 @@ export function marginalia(core: Core, read: () => Live) {
   }
   const supported = (pct: number) => pct === 100 || pct === 125;
   function interrupt() {
+    guarded = null;
     continuing = null;
     arrival = opening = departure = null;
     earned.delete(core);
@@ -183,6 +185,7 @@ export function marginalia(core: Core, read: () => Live) {
     return e.pointerType === 'mouse' && e.isPrimary && pointers.size === 1 && pointers.has(e.pointerId);
   }
   function move(e: Pointer & { buttons: number }, at: Point | null) {
+    guarded = null;
     cancelledMouse = null;
     if (e.pointerType === 'touch' && e.isPrimary && pointers.has(e.pointerId) && !heldPick) {
       // The first move can precede the first draw after begin. Witness
@@ -339,6 +342,23 @@ export function marginalia(core: Core, read: () => Live) {
     } });
   }
 
+  // A tap wholly inside one closed settle step cannot take a card. Keep
+  // the paid deal's witness only if the same card is still under the
+  // landing at lift. No landing, hit or frame survives the contact.
+  function guardedCard(now: Live, point: Point, current: Owner) {
+    const state = core.state(), h = state?.run.overlay;
+    if (!state || h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 2
+        || state.run.gateTick >= h.inputFrom || !now.page) return null;
+    const gate = state.run.gateTick, geometry = JSON.stringify(now.page.controls);
+    const hits = under(now.page, point), hit = hits[0];
+    if (hits.length !== 1 || !hit || !h.cards.some((card, i) =>
+      hit.id === 'card:' + i && hit.name === 'card ' + card.item)) return null;
+    const unchanged = (live: Live) => current(live) && openingDevice(live)
+      && state.run.gateTick === gate && gate < h.inputFrom && core.ui().handMoment?.name === 'settle'
+      && !live.input.rest && !live.input.taps.other(NaN) && geometry === JSON.stringify(live.page?.controls);
+    return unchanged(now) ? { current, unchanged } : null;
+  }
+
   function down(e: Pointer, point: Point | null) {
     cancelledMouse = null;
     const id = e.pointerId, now = read(), front = shown;
@@ -405,11 +425,14 @@ export function marginalia(core: Core, read: () => Live) {
       ? under(before.page, point) : [];
     const departing = primary && point && (fromFinger || continuing?.(now)) && !front && e.type === 'pointerdown'
       && e.button === 0 && e.buttons === 1 ? opening?.(now, point, id) : null;
+    const closed = primary && point && continuing && !front && !departing && e.type === 'pointerdown'
+      && e.button === 0 && e.buttons === 1 ? guardedCard(now, point, continuing) : null;
     pointers.add(id);
     if (!primary || !fresh || !front || !point) {
       interrupt();
       if (primary) {
         accepted = id;
+        guarded = closed;
         departure = departing ?? null;
         if (fromFinger && core.store.textSizePct() === 125) observeTool(now, point, id);
         else observeEarned(now, point, id);
@@ -480,11 +503,14 @@ export function marginalia(core: Core, read: () => Live) {
       && pointers.size === 1 && pointers.has(e.pointerId);
     const overlay = core.state()?.run.overlay;
     const cancelled = !released && e.type === 'pointercancel' && e.buttons === 0 && e.isPrimary
-      && e.pointerType === 'touch' && departure?.row && departure.pointer === e.pointerId
+      && e.pointerType === 'touch' && (departure?.row || departure?.replaced) && departure.pointer === e.pointerId
       && openingContact(departure, read()) && departure.rest && departure.tap
       && core.ui().handMoment?.name === 'rest' && !core.ui().handDetail && !core.ui().handFocus
       && core.ui().handOpen == null ? departure.current : null;
     const refill = overlay?.kind === 'hand' && overlay.op === 2;
+    const ignored = clean && refill && e.type === 'pointerup' && e.button === 0 && e.buttons === 0
+      && guarded?.unchanged(read()) ? guarded.current : null;
+    guarded = null;
     const continued = contact?.pointer === e.pointerId && contact.matches(read());
     if (crosses) {
       if (!clean || !crosses(read())) retireRack();
@@ -511,7 +537,7 @@ export function marginalia(core: Core, read: () => Live) {
     if (!clean || (refill && !continued)) {
       const paidPick = clean && departure?.row && departure.gate !== undefined ? departure : null;
       interrupt();
-      continuing = cancelled;
+      continuing = cancelled ?? ignored;
       departure = paidPick;
     } else touch = true;
   }
