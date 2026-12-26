@@ -2906,11 +2906,45 @@ function insetGlass(c: Core, ready: () => boolean) {
     const source = sibling(formMoment(screen.id, screen.moment!, layout.family, size))!;
     const room = roomUnderBanner(screen.id, source, screen.moment, c.banner(), sibling);
     // As in game.ts, the fitter receives stock, not the projected equipment rows.
-    let stock: LayoutFile | undefined;
+    // These rides enter H2 on the held native inset, from the first locked
+    // picture through gate equality. A hold or lift at rest is not an entry.
+    const deal = hand(c)!, moment = facts.handMoment;
+    const opening = layout.family === 'sideways_phone' && deal.handNo === 2 && moment?.name === 'entrance';
+    if (opening) {
+      expect([layout.pxPerUnit, deal.op, facts.handMode, facts.lesson?.device]).toEqual([3, 1, 'pick', 'touch']);
+      expect([100, 125, 150]).toContain(size);
+      expect(deal.cards.map(card => card.item)).toEqual(['censer', 'iron_bulwark', 'longbow']);
+      expect(seen(c)).toEqual(size === 125 ? lessons : [FIRST_CARD]);
+      expect(state.run.gateTick).toBeLessThanOrEqual(deal.inputFrom);
+    }
+    const suppliesStock = layout.family === 'upright_phone' || opening;
+    const plain = (file: LayoutFile) => bound(screen.id, file, state, facts, true, room.sibling, view, flashing,
+      'presenter', false, false);
+    const stock: LayoutFile[] = [];
     const projected = bound(screen.id, room.file, state, facts, true, room.sibling, view, flashing, 'presenter', false,
-      file => { stock = file; });
-    expect(stock !== undefined).toBe(layout.family === 'upright_phone');
-    const original = stock ?? projected;
+      file => { stock.push(file); });
+    expect(stock).toHaveLength(suppliesStock ? 1 : 0);
+    const original = suppliesStock ? stock[0]! : projected;
+    if (suppliesStock) {
+      expect(original).not.toBe(room.file);
+      expect(original).toStrictEqual(plain(room.file));
+    }
+    if (opening) {
+      expect(projected).not.toBe(original);
+      expect(projected.elements).not.toBe(original.elements);
+      expect(projected.elements.filter(e => e.name === 'head plate')).toHaveLength(1);
+      expect(projected.elements.filter(e => e.part === 'slot.hud' && !e.hidden)).toHaveLength(12);
+      // The same words on a foreign file do not qualify for the lanes.
+      // Neither this lookup nor the plain binding submits a picture.
+      if (moment.step === 0) {
+        const copy = { ...room.file };
+        const fallback = bound(screen.id, copy, state, facts, true, room.sibling, view, flashing, 'presenter', false,
+          () => { throw Error('Projected a copy of the held entrance'); });
+        expect(fallback).toStrictEqual(plain(copy));
+      }
+    } else if (layout.family === 'upright_phone' && (moment?.name === 'entrance' || facts.handDetail)) {
+      expect(projected).toBe(original);
+    }
     const dress = (f: LayoutFile) => overRide(underBanner(screen.id, c.saveStands(), f, get)!);
     const ordinary = dress(projected);
     const keyOf = (f: LayoutFile) => JSON.stringify([screen, false, layout, size, {}, c.saveStands(), f === source ? 0 : f.elements]);
