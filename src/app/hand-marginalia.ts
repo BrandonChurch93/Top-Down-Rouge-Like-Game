@@ -871,6 +871,18 @@ export function marginalia(core: Core, read: () => Live) {
         || h.cards.some(c => !c.item || c.held || !c.isNew || c.rank !== 1 || c.item === state.meta.start.loan)
         || !m || (m.parts.swap !== null) !== (m.name === 'swap') || m.parts.cards.length !== h.cards.length) return null;
     const quiet = (live: Live) => !pointers.size && !live.input.rest && !live.input.taps.other(NaN);
+    // A due picture can show the lifted Reroll before any rules step.
+    // Keep only the old ink there; swap still has to prove its own spend.
+    // A later gate on the unchanged offer means the lift bought nothing.
+    let liftedReroll = false;
+    if (h.op === 1 && m.name === 'rest' && m.before === null && touch && quiet(start)
+        && departure?.replaced && departure.rest && departure.tap && departure.gate !== undefined
+        && departure.geometry === JSON.stringify(start.page?.controls) && departure.current(start)) {
+      if (state.run.gateTick > departure.gate) {
+        continuing = departure.current;
+        departure = null;
+      } else liftedReroll = state.run.gateTick === departure.gate;
+    }
     // A release hit test can still see rest. Only a later gate at rest
     // proves the pick did not start: a real choice holds its release gate.
     if (h.op === 2 && m.name === 'rest' && m.before === null && quiet(start)
@@ -911,7 +923,7 @@ export function marginalia(core: Core, read: () => Live) {
     } else if (m.name === 'swap' || m.name === 'settle') {
       if (h.op !== 2 || (!replacing && !inert && !arrived(start))) return null;
     } else if ((m.name !== 'entrance' && m.name !== 'rest') || m.before !== null
-        || !(d ? m.name === 'rest' && openingContact(d, start) : inert || arrived(start))) return null;
+        || !(d ? m.name === 'rest' && (liftedReroll || openingContact(d, start)) : inert || arrived(start))) return null;
 
     const copy = bound(screen.id, file, state, facts, true, room.sibling, view, flashing, 'presenter', false);
     if (copy.elements === file.elements || copy.elements === original.elements
