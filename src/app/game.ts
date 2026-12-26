@@ -55,6 +55,7 @@ import { parsePaint } from '../ui/compose';
 import { BACK, createCore, releaseHand } from './core';
 import type { HandFrame } from './hand-submit';
 import { marginalia, secondPaint } from './hand-marginalia';
+import { bayTapped } from './hand-bay-cue';
 import { tabletTouch as tabletDown, tabletRoute, tabletThumbs, type TabletLift } from './hand-terrace';
 import { clerestoryRoute } from './hand-clerestory-route';
 import { handPointer } from './hand-pointer';
@@ -3636,7 +3637,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         if (hit && held.allow && !held.allow(e, hit)) return null;
         return barStands() || composed?.scrolls.some(sc => onBar(sc, p)) ? null : hit;
       }, end);
-      if (tap !== null) { focus.press(core.screen(), tap.id); pressedOn(tap.id); core.act(tap.id, tap.along); }
+      if (tap !== null) {
+        focus.press(core.screen(), tap.id); pressedOn(tap.id);
+        bayTapped(core, tap);
+        core.act(tap.id, tap.along);
+      }
       return;
     }
     if (answer?.pointer === e.pointerId) {

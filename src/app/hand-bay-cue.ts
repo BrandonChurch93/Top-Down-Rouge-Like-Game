@@ -14,6 +14,7 @@ import { loadedLayout, type LayoutElement, type LayoutFile } from '../ui/layouts
 import { SLOT_PART } from '../ui/strip-words';
 import { designBox, referenceSize, type Rect } from '../ui/window-rule';
 import type { Core } from './core';
+import type { Tap } from './inputs/tap';
 import type { HandFrame, HandSurface } from './hand-submit';
 import type { terrace, terraceTouch } from './hand-terrace';
 
@@ -52,9 +53,15 @@ function eligible(core: Core) {
 }
 
 type Carry = (file: LayoutFile, d: Draw) => LayoutFile | null;
-const carries = new WeakMap<Core, Carry>();
+const carries = new WeakMap<Core, NonNullable<ReturnType<typeof capture>>>();
+// Down identifies a submitted selector. Only releaseHand's accepted tap
+// can bridge a later quiet render to the choice at that very gate.
+export function bayTapped(core: Core, tap: Tap) {
+  const press = carries.get(core);
+  if (press && !press.lift(tap)) carries.delete(core);
+}
 export function bayCue(file: LayoutFile, draw: Draw): LayoutFile {
-  const carried = carries.get(draw.core)?.(file, draw);
+  const carried = carries.get(draw.core)?.carry(file, draw);
   if (!carried) carries.delete(draw.core);
   return carried ?? file;
 }
@@ -100,23 +107,25 @@ function capture(core: Core, source: LayoutFile, page: Composed, point: Point, p
   const cards = h.cards.slice(), win = core.window(), turns = core.turnsLaid();
   const key = () => stamp([h, state.build, state.charges, state.xp, layout, ui.handChain, ui.lessonsSeen,
     core.flashing(), core.options().reduceMotion]);
-  const initial = key(), gear = stamp(slots);
+  const initial = key(), gear = stamp(slots), geometry = stamp(page.controls);
+  const same = () => eligible(core) && core.ui() === ui && core.state() === state && state.run.overlay === h
+    && core.layout() === layout && core.window() === win && core.turnsLaid() === turns && initial === key()
+    && ui.handOpen === chosen && cards.every((card, i) => card === h.cards[i]);
   let last = -1, gate: number | undefined;
   const carry: Carry = (file, d) => {
     const m = ui.handMoment, c = d.command();
-    if (!eligible(core) || core.ui() !== ui || core.state() !== state || state.run.overlay !== h ||
-        core.layout() !== layout || core.window() !== win || core.turnsLaid() !== turns || initial !== key() ||
+    if (!same() ||
         d.facts !== ui || d.state !== state || d.room.file !== source || source !== sourceOf() ||
         d.view !== core.view() || d.flashing !== core.flashing() || d.field || d.caption ||
         file === source || file.elements === source.elements || file.screen_id !== source.screen_id ||
         file.shape !== source.shape || file.text_scale !== source.text_scale || !finger(c) || c.rest ||
-        c.taps !== input.taps || c.taps.other(NaN) || ui.handOpen !== chosen ||
+        c.taps !== input.taps || c.taps.other(NaN) ||
         m?.name !== 'choice' || m.by !== 'pick' || m.chosen !== chosen || m.parts.swap !== null ||
         !m.before || m.before.length !== cards.length || m.parts.cards.length !== cards.length ||
-        cards.some((k, i) => k !== m.before![i] || k !== h.cards[i]) ||
+        cards.some((k, i) => k !== m.before![i]) ||
         m.step === null || !Number.isInteger(m.step) || m.step < 0 || m.step < last ||
         m.steps !== ticksOf(settingNumber('level_up_choice_s')) || m.step >= m.steps ||
-        (gate !== undefined && state.run.gateTick !== gate)) return null;
+        state.run.gateTick !== gate) return null;
     const all = [...each(file.elements)];
     if (all.some(e => e.name === 'build strip' || / (settled|in flight|slot lit)$/.test(e.name)) ||
         stamp(file.elements.filter(slot)) !== gear || all.filter(e => e.part === SLOT_PART).length !== slots.length) return null;
@@ -129,7 +138,6 @@ function capture(core: Core, source: LayoutFile, page: Composed, point: Point, p
     if (slotLit !== core.options().reduceMotion ||
         t !== (slotLit || m.step < first || m.step >= end ? null : (m.step - first) / (end - first))) return null;
     last = m.step;
-    gate = state.run.gateTick;
     const append = (cue: LayoutElement) => ({ ...file, elements: [...file.elements, cue] });
     if (slotLit) return append({ name: art.name + ' slot lit', pin: target.pin, box: target.about,
       stroke: styles.focus_ring.gold, stroke_w: styles.focus_ring.gold_w });
@@ -144,7 +152,16 @@ function capture(core: Core, source: LayoutFile, page: Composed, point: Point, p
     return to && append({ ...art, name: art.name + ' in flight', fit: 'contain',
       box: from.map((v, i) => v + (to[i] - v) * s) });
   };
-  return { carry, held(now: Live['input']) {
+  return { carry, lift(tap: Tap) {
+    if (gate !== undefined || ui.handMoment?.name !== 'rest' || !same() || tap.pointer !== pointer
+        || tap.id !== id || tap.x !== point.x || tap.y !== point.y) return false;
+    gate = state.run.gateTick;
+    return true;
+  }, pending(now: Live['input'], file: LayoutFile, submitted: Composed) {
+    return last < 0 && gate === state.run.gateTick && ui.handMoment?.name === 'rest' && same()
+      && finger(now) && now.taps === input.taps && !now.taps.other(NaN)
+      && source === file && geometry === stamp(submitted.controls);
+  }, held(now: Live['input']) {
     const r = now.rest, tap = now.taps.waiting(pointer);
     return finger(now) && r?.enabled && r.pointer === pointer && r.id === id && now.taps === input.taps &&
       tap?.id === id && tap.x === point.x && tap.y === point.y && key() === initial;
@@ -165,7 +182,7 @@ export function bayWitness(core: Core, read: () => Live) {
     clear();
     if (!prior || !event.isPrimary || event.pointerType !== 'touch') return;
     press = capture(core, prior.source, prior.page, point, event.pointerId, read().input);
-    if (press) carries.set(core, press.carry);
+    if (press) carries.set(core, press);
   }
   function accepted(frame: HandFrame, page: Composed, surface: HandSurface) {
     const source = sourceOf();
@@ -179,7 +196,7 @@ export function bayWitness(core: Core, read: () => Live) {
     if (read().input.rest) {
       if (!press?.held(read().input)) clear();
     } else {
-      clear();
+      if (!press?.pending(read().input, source, page)) clear();
       const proof = stamp(page);
       shown = () => mounted() && surface.visible() && frame.current(source, page) && proof === stamp(page)
         ? { source, page } : null;

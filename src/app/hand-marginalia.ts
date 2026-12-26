@@ -17,7 +17,7 @@ import { words } from '../ui/words';
 import type { Composed } from '../ui/compose';
 import { HAND_STANDARD } from '../ui/flow';
 import { loadedLayout, type LayoutFile } from '../ui/layouts';
-import type { Core } from './core';
+import { tookToolRead, type Core } from './core';
 import { handPressKey } from './hand-baton';
 import { slidFrom, type Tap } from './inputs/tap';
 import { KeySteer } from './inputs/keyboard';
@@ -94,7 +94,7 @@ export function marginalia(core: Core, read: () => Live) {
   let steering: Owner | null = null;
   type Departure = { pointer: number; id: string; point: Point; current: Owner;
     row?: LayoutFile['elements'][number]; replaced?: Owner; geometry: string; gate?: number;
-    before?: object; step?: number; rest?: Input['rest']; tap?: Tap };
+    before?: object; step?: number; rest?: Input['rest']; tap?: Tap; focus?: object };
   let opening: ((live: Live, point: Point, pointer: number) => Departure | null) | null = null;
   let departure: Departure | null = null;
   // A cancelled press or a completed redraw can leave the same hand on
@@ -526,7 +526,7 @@ export function marginalia(core: Core, read: () => Live) {
     const cancelled = !released && e.type === 'pointercancel' && e.buttons === 0 && e.isPrimary
       && e.pointerType === 'touch' && (departure?.row || departure?.replaced) && departure.pointer === e.pointerId
       && openingContact(departure, read()) && departure.rest && departure.tap
-      && core.ui().handMoment?.name === 'rest' && !core.ui().handDetail && !core.ui().handFocus
+      && core.ui().handMoment?.name === 'rest' && !core.ui().handDetail && offerFocus(departure)
       && openingPane() ? departure.current : null;
     const refill = overlay?.kind === 'hand' && overlay.op === 2;
     const ignored = clean && refill && e.type === 'pointerup' && e.button === 0 && e.buttons === 0
@@ -541,15 +541,26 @@ export function marginalia(core: Core, read: () => Live) {
       if (!clean || !hold.rest || !heldOn(read())) retireRack();
       else hold = null;
     }
+    let readBack: Owner | null = null;
     if (clean && e.type === 'pointerup' && e.button === 0 && e.buttons === 0 && releasedBeforeHand) {
       const now = read(), token = now.input.touch;
       if (overlay?.kind !== 'hand' && token?.pointer === e.pointerId && token.on === null
           && token.targets === null && !keys.size) arrival = token;
       if (departure) {
-        if (openingContact(departure, now) && now.input.rest && core.ui().handMoment?.name === 'rest'
-            && !core.ui().handDetail && !core.ui().handFocus && openingPane())
-          departure.gate = core.state()?.run.gateTick;
-        else departure = null;
+        const d = departure, { handFocus: focus, handDetail: detail, handMoment } = core.ui();
+        departure = null;
+        if (openingContact(d, now) && d.rest && d.tap && handMoment?.name === 'rest' && openingPane()) {
+          if (!detail && offerFocus(d)) {
+            d.gate = core.state()?.run.gateTick;
+            departure = d;
+          } else if (!focus && reading(d)) {
+            // A read leaves only the offer, never a launch. releaseHand
+            // records the tool receipt after this observer has returned.
+            let receipt: boolean | undefined;
+            const { rest, tap, current } = d;
+            readBack = d.replaced ? live => current(live) && (receipt ??= tookToolRead(core, rest, tap)) : current;
+          }
+        }
       }
     } else departure = null;
     pointers.delete(e.pointerId);
@@ -561,6 +572,7 @@ export function marginalia(core: Core, read: () => Live) {
       continuing = cancelled ?? ignored;
       departure = paidPick;
     } else touch = true;
+    if (readBack) continuing = readBack;
   }
   function eligible(now: Live) {
     const c = now.input;
@@ -853,6 +865,17 @@ export function marginalia(core: Core, read: () => Live) {
       && now.input.lastDevice === device && !now.mouseAt && !now.pick && !heldPick && !contact
       && !beforeTouch && !needsRelease && !now.stale && !now.blocked && !!now.surface;
   }
+  // Both events can precede the next tellHandFocus. Only the exact
+  // default still on the submitted keyboard offer may survive here.
+  function offerFocus(d: Departure) {
+    const focus = core.ui().handFocus;
+    return !focus || (focus === d.focus && 'card' in focus && focus.card === 0);
+  }
+  function reading(d: Departure) {
+    const detail = core.ui().handDetail;
+    return !!detail && ('tool' in detail ? !!d.replaced && detail.tool === 'tool reroll'
+      : !!d.row && d.id === 'card:' + detail.card);
+  }
   function openingContact(d: Departure, now: Live) {
     const { rest, taps } = now.input, tap = taps.waiting(d.pointer);
     if (!openingDevice(now) || !d.current(now) || d.pointer !== accepted || d.gate !== undefined
@@ -904,7 +927,9 @@ export function marginalia(core: Core, read: () => Live) {
         || core.fixed() || core.review || core.halted() || core.holding() || core.asking() || core.banner()
         || core.refused() || core.formRefused() || core.fading() || core.options().reduceMotion
         || view !== core.view() || flashing !== core.flashing() || state.run.end || state.run.frozen || state.run.pause
-        || facts.controllerLost || facts.handDetail || (!byKeys && facts.handFocus) || !openingPane()
+        || facts.controllerLost || (!byKeys && facts.handFocus) || !openingPane()
+        || (facts.handDetail && (m?.name !== 'rest' || !departure || !reading(departure)
+          || !start.input.rest || !openingContact(departure, start)))
         || facts.lesson?.device !== (byKeys ? 'keys' : 'touch') || facts.handMode !== 'pick' || core.handSubmittedPair()
         || h?.kind !== 'hand' || h.handNo !== 1 || (h.op !== 1 && h.op !== 2) || h.level !== 2 || h.banishAsk !== null
         || state.xp.handQueue.length || state.build.banished.length || h.cards.length !== 3
@@ -914,22 +939,25 @@ export function marginalia(core: Core, read: () => Live) {
     // A due picture can show the lifted Reroll before any rules step.
     // Keep only the old ink there; swap still has to prove its own spend.
     // A later gate on the unchanged offer means the lift bought nothing.
-    let liftedReroll = false;
+    let lifted = false;
     if (h.op === 1 && m.name === 'rest' && m.before === null && touch && quiet(start)
         && departure?.replaced && departure.rest && departure.tap && departure.gate !== undefined
         && departure.geometry === JSON.stringify(start.page?.controls) && departure.current(start)) {
       if (state.run.gateTick > departure.gate) {
         continuing = departure.current;
         departure = null;
-      } else liftedReroll = state.run.gateTick === departure.gate;
+      } else lifted = state.run.gateTick === departure.gate;
     }
     // A release hit test can still see rest. Only a later gate at rest
     // proves the pick did not start: a real choice holds its release gate.
     if (h.op === 2 && m.name === 'rest' && m.before === null && quiet(start)
         && departure?.row && !departure.before && departure.gate !== undefined
-        && state.run.gateTick > departure.gate && departure.current(start)) {
-      continuing = departure.current;
-      departure = null;
+        && departure.current(start)) {
+      if (state.run.gateTick > departure.gate) {
+        continuing = departure.current;
+        departure = null;
+      } else lifted = state.run.gateTick === departure.gate && !!departure.rest && !!departure.tap
+        && departure.geometry === JSON.stringify(start.page?.controls);
     }
     const d = departure;
     const inert = accepted !== null && pointers.size === 1 && pointers.has(accepted) && guarded?.unchanged(start);
@@ -963,7 +991,7 @@ export function marginalia(core: Core, read: () => Live) {
     } else if (m.name === 'swap' || m.name === 'settle') {
       if (h.op !== 2 || (!replacing && !inert && !arrived(start))) return null;
     } else if ((m.name !== 'entrance' && m.name !== 'rest') || m.before !== null
-        || !(d ? m.name === 'rest' && (liftedReroll || openingContact(d, start)) : byKeys || inert || arrived(start))) return null;
+        || !(d ? m.name === 'rest' && (lifted || openingContact(d, start)) : byKeys || inert || arrived(start))) return null;
 
     const copy = bound(screen.id, file, state, facts, true, room.sibling, view, flashing, 'presenter', false);
     if (copy.elements === file.elements || copy.elements === original.elements
@@ -1069,7 +1097,8 @@ export function marginalia(core: Core, read: () => Live) {
               const replaced = (live: Live) => context(live) && h.op === 2 && facts.handMoment?.by === 'reroll'
                 && facts.handMoment.before?.length === cards.length && cards.every((c, i) => c === facts.handMoment!.before![i])
                 && JSON.stringify(state.charges) === JSON.stringify(spent) && stable() === prior;
-              return { pointer, id: hit.id, point: { ...point }, current, replaced, geometry };
+              return { pointer, id: hit.id, point: { ...point }, current, replaced, geometry,
+                focus: byKeys ? facts.handFocus ?? undefined : undefined };
             }
             // The first new finger after steering may carry only Reroll.
             // A card requires the existing independently submitted touch proof.
