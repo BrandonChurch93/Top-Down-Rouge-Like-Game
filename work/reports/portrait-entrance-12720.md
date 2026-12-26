@@ -1,0 +1,11 @@
+# First live portrait hand, entrance only
+
+MEASURED on edec37ec, layout submissions of the clock-driven app (touch, 393 × 852 CSS, 1×, 100%, seed 20261202, LA1.1). External rendering, world and browser boundaries as in portrait-rest-12602. Not browser pixels or a physical device.
+
+The settled HUD projection rejected the entrance both by moment and by input gate. The carried hand loses the build strip under its lesson. All 48 moving and 24 reduced-motion submissions lacked the field's gear and kills. At rest the panel top jumped from 115.5 to 126, heading home 143.5 to 146 and lesson top 186.5 to 208.25. First two card tops jumped by 21.75.
+
+Pick (037:6–7,10–11,14; 038; 044; 056): reuse the actual wave pins and settled translation on this live first touch deal only. Measure the heading at its rest mark and all three card homes after lesson placement, not the moving bounds. Translate the live boxes without changing their masks, opacity or pip marks. Keep the original centre fade. No new sizing, input permission, award, lesson credit, choice or flight logic.
+
+The corrected witness failed on both modes before the fix and passed unchanged after it. It measures 12 lit field slots at x=16+26i, y=73 and 100, side 24, with the Greatsword seated, and health, coin, kills and inert Pause behind the dim. All frames now share the settled anchors. Moving step 47 has card tops 255.75, 425.25 and 566.2595185185186; at rest the last reaches 566.25. Reduced motion lands exactly. At G639 the app refuses a landing and action on the submitted first card despite rules eligibility. Rest G640 permits the landing. T remains 619. The initial draft wrongly assumed strict pre-eligibility and zero residual motion; retained separately. The corrected test checks the full gate sequence and independent cubic rise from scheduled endpoints.
+
+Plan check and full TypeScript passed. Unfiltered stock 43/43: portrait-entrance-12720 (2), portrait-rest-12602 (3), portrait-live-lessons (3), hand-entrance-room (5), hand-moment/loop (30). No marked failures, skipped, todo or timeout. Guards include rest at all three sizes, 150% lessons/second hand and Banish, reduced motion, chain, Pause and choice scheduling. No simulation, data or stored ride changes; stored rides not run. Moving portrait choice and a fresh painted-page verification remain separate.
