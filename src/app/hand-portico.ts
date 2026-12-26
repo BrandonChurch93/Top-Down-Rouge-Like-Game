@@ -2,7 +2,7 @@
 // content key. The ordinary source, controls, submit and close own the deal.
 import { firstHandLesson, handRoomPct } from '../ui/binders/first-hand-lesson';
 import type { Roomed } from '../ui/binders/g2/banner-room';
-import { wideArcade } from '../ui/binders/g2/hand-arcade-wide';
+import { firstArcadePick, wideArcade } from '../ui/binders/g2/hand-arcade-wide';
 import { mouseTympanum } from '../ui/binders/g2/hand-tympanum';
 import { vaultHand } from '../ui/binders/g2/hand-vault';
 import { handCards } from '../ui/binders/hand-parts';
@@ -164,13 +164,16 @@ export function handPortico(input: Portico,
       || file !== loadedLayout(screen.id, screen.moment, layout.family, pct)
       || room.sibling(screen.moment) !== file) return carried;
   // No new rail, contact or receipt owner. This is only a decoration of
-  // the ordinary, already bound and stationary hand before its key.
+  // the ordinary, already bound hand before its content key.
   const decorate = (ordinary: LayoutFile) => {
-    if (!reading || !ui.lesson || ui.handMoment?.name !== 'rest') return ordinary;
+    const picking = pct === 100 && ui.handMoment?.name === 'choice';
+    if (!reading || !ui.lesson || (!picking && ui.handMoment?.name !== 'rest')) return ordinary;
     const keys = input.keyboard?.();
     if (keys?.lastDevice !== 'keys' || keys.mixed !== false) return ordinary;
     const live = LiveLesson.geometry(ui.lesson, state, ui);
     if (live?.layout !== layout || live.window !== core.window() || live.textPct !== pct) return ordinary;
+    if (picking) return live.window.touch || live.window.deviceScale !== 1 ? ordinary
+      : firstArcadePick(ordinary, layout, state, ui, file) ?? ordinary;
     return wideArcade(file, ordinary, layout, state, ui) ?? ordinary;
   };
   if (pct === 100) return decorate(carried);

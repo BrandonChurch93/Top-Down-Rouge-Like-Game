@@ -23,6 +23,7 @@ import { handCards, handHeading, handWordsDrop, laysNew } from '../hand-parts';
 import { fitOpeningRims } from '../level_up';
 import { CARD_TOOLS, FIRST_CARD, platesOf } from '../teach_captions';
 import { captureHandFaces } from './hand-face';
+import { arcadePickCue } from './hand-flight';
 
 const { width, height } = referenceSize('computer'), pt = unitsPerPt('computer');
 const { picks, rule, tools } = inputs;
@@ -158,6 +159,60 @@ function roundingGutter({ family, scale, pxPerUnit, safe, insetsPx }: WindowLayo
   return family === 'computer' && pxPerUnit === scale && scale >= 0.5 && scale < 1
     && Object.values(insetsPx).every(v => v === 0)
     && excess >= -width && excess <= height;
+}
+
+// 037:4,6,12,14. The keyboard presenter has already bound and animated
+// the outgoing deal. Its lesson plates have retired, not its gear. Replace
+// the exposed panel and its cue together, or leave the entire binding alone.
+export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: State, ui: RunUiFacts, source: LayoutFile) {
+  const h = state.run.overlay, m = ui.handMoment;
+  if (h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 1 || h.banishAsk !== null || h.level !== state.xp.level
+      || state.xp.handsShown !== 1 || state.xp.handQueue.length || state.stats.cards || state.run.gateTick < h.inputFrom
+      || state.run.pause || state.run.frozen || state.run.end || ui.handOpen != null || ui.handMode !== 'pick'
+      || ui.handChain?.from !== 1 || ui.handChain.to !== 1 || ui.lesson?.device !== 'keys'
+      || state.build.weapons.length !== 1 || state.build.weapons[0].rank !== 1 || state.build.relics.length
+      || m?.name !== 'choice' || m.by !== 'pick' || m.chosen === null || !Number.isInteger(m.chosen)
+      || !h.cards[m.chosen] || m.parts.swap !== null || h.cards.length !== 3 || m.parts.cards.length !== h.cards.length
+      || m.before?.length !== h.cards.length || m.before.some((c, i) => c !== h.cards[i] || !c.item || !c.isNew || c.held)
+      || !roundingGutter(layout) || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'computer', 100)
+      || file.elements === source.elements || file.shape !== 'computer' || file.text_scale !== 1) return null;
+  const list = file.elements, panel = list.find(e => e.name === 'build strip panel');
+  const dim = list.findIndex(e => e.dim === 'play');
+  if (!panel || !lit(panel) || panel.part !== 'panel.frame' || panel.children?.length !== 1
+      || panel.children[0].name !== 'build strip' || panel.children[0].children?.filter(slots).length !== 12
+      || dim < 0 || list.indexOf(panel) <= dim || list.some(slots) || platesOf(list).length) return null;
+  const gear = waveGear(state), hud = loadedLayout('hud', 'hud_wave', 'computer', 100);
+  const rows = list.filter(e => e.role === 'row' && e.name.startsWith('card '));
+  if (!gear || !hud || rows.length !== h.cards.length || rows.some((e, i) => e.name !== 'card ' + h.cards[i].item)) return null;
+  const old = list.filter(e => / (in flight|slot lit)$/.test(e.name));
+  const cue = arcadePickCue(m, state, layout, gear, rows[m.chosen], hud);
+  if (!cue || old.length !== Number(m.parts.slotLit || m.parts.flight !== null)) return null;
+  const elements = list.flatMap(e => e === panel ? gear : old.includes(e) ? [] : [e]);
+  // drawn() expands the frame equally on all sides and counter-shifts
+  // its children. The badge stays on the content rim, not the outer
+  // edge of that pulse. Measure in content coordinates: the same absolute
+  // tag box still has to clear the safe area and fit its word.
+  const chosen = rows[m.chosen], at = elements.indexOf(chosen);
+  const pulsing = m.parts.cards[m.chosen].pulse !== null;
+  if (pulsing) {
+    const base = handCards(source.elements)[m.chosen]?.box;
+    if (!base || !chosen.box || !chosen.children || at < 0) return null;
+    const [x, y, w, h] = chosen.box, out = (w - base[2]) / 2;
+    if (!(out >= 0 && h > 2 * out)) return null;
+    elements[at] = { ...chosen, box: [x + out, y + out, base[2], h - 2 * out],
+      children: chosen.children.map(k => k.box ? { ...k, box: [k.box[0] - out, k.box[1] - out, k.box[2], k.box[3]] } : k) };
+  }
+  // Use all three original positions, even after the other two faces vanish.
+  if (!fitOpeningRims(elements, source, state, m.before, layout, true)) return null;
+  if (pulsing) {
+    // Carry only the fitted visibility back. Paint the exact animated
+    // boxes, without a round trip through floating-point coordinates.
+    const fitted = elements[at].children;
+    if (!fitted || !chosen.children || fitted.length !== chosen.children.length) return null;
+    elements[at] = { ...chosen, children: chosen.children.map((k, i) =>
+      fitted[i].hidden === k.hidden ? k : { ...k, hidden: fitted[i].hidden }) };
+  }
+  return { ...file, elements: [...elements, ...cue] };
 }
 
 // H10 still retires the colliding strip. On a full computer block the HUD

@@ -170,6 +170,32 @@ export function settledPicture(m: Moment, state: State, roots: LayoutElement[], 
   return box && { name: art.name + ' settled', picture: art.picture, fit: 'contain', pin: target.pin, box };
 }
 
+// PC100's outgoing card is already animated. Its pulse grows the frame
+// around stationary ink; the row and child offsets cancel. Even a hidden
+// calm row names its award. No new clock or second copy of the source.
+export function arcadePickCue(m: Moment, state: State, layout: WindowLayout, gear: LayoutElement[],
+  row: LayoutElement, hud: LayoutFile): LayoutElement[] | null {
+  const card = m.chosen === null ? null : m.before?.[m.chosen];
+  if (!card?.item || card.rank !== FIRST || (card.kind !== 'weapon' && card.kind !== 'relic')
+      || m.step === null || !Number.isInteger(m.step) || m.step < 0 || m.steps !== ticksOf(settingNumber('level_up_choice_s'))
+      || m.step >= m.steps || row.pin || !box(row.box)) return null;
+  const pictures = row.children?.filter(e => e.name.endsWith(' art') && e.picture);
+  const el = pictures?.[0], target = generatedHudTarget(gear, state, card);
+  if (!el?.picture || pictures?.length !== 1 || !box(el.box) || el.pin || itemOf(el.picture) !== card.item
+      || !target || target.pin !== 'top_left' || !matching(target.about, target.to)) return null;
+  const [x, y, width, height] = el.box;
+  const start = { card, el, from: { x: row.box[0] + x, y: row.box[1] + y, width, height } };
+  const t = m.parts.flight;
+  if (m.parts.slotLit) return t === null ? [cue(layout, start, target, null, 'block')] : null;
+  if (m.step < ticksOf(settingNumber('level_up_choice_fly_from_s'))) return t === null ? [] : null;
+  if (t === null) {
+    const settled = settledPicture(m, state, gear, hud, el, target);
+    return settled && [settled];
+  }
+  const to = flightArtBox(m, state, gear, hud, el, target);
+  return to && [cue(layout, start, { ...target, to }, t, 'block')];
+}
+
 // 037:6,12,14. Only the sealed first PC Portal pick. The carried HUD
 // stays in place; its bound, still vacant slot is the destination.
 export function portalCue(v: FlightFrame, held: LayoutElement[], body: LayoutElement[], calm: boolean) {
