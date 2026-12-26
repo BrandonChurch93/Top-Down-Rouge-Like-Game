@@ -120,6 +120,7 @@ import { roomUnderBanner } from '../ui/binders/g2/banner-room';
 import { handQuay } from './hand-quay';
 import { handPortico } from './hand-portico';
 import { layerPickFlight } from './hand-flight-depth';
+import { mouseLaunch } from './hand-mouse-flight';
 import { openingBadges } from './hand-opening-badges';
 import { cancelDeparture, releasePorch } from './hand-porch';
 import { handSconce } from './hand-sconce';
@@ -629,6 +630,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * the deal. A replacement in the same place must receive its own press.
    */
   let pick: { pointer: number; id: string; deal: string; along: number | undefined } | null = null;
+  let mouseDown: ReturnType<typeof mouseLaunch> = null;
+  let mouseFlight: ReturnType<NonNullable<ReturnType<typeof mouseLaunch>>> = null;
+  function retireFlight() { mouseDown = mouseFlight = null; }
   // THE KEYS AND THE CONTROLLER'S BUTTON ON A CARD OF THE OPEN HAND choose at their lift, as the mouse does
   // (kit/addenda/037-level-up-is-a-moment.md l.112, rule 10: "A choice needs a press and a release on the same
   // card"; the lead's ruling of Dec 7, 2026, 3:33 AM MT: "A key chooses at its lift, on the card that had the
@@ -656,6 +660,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // A fit may run before the window actually turns. Even equal-sized
   // fits retire the previous landing; hover alone need not stay fixed.
   function retireMouseFit() {
+    retireFlight();
     // Do not read a retired press's last point against the fallback hits.
     // A fresh move or down gets a new point even at the same coordinates.
     if (pick && glassPicks.has(pick) && mouse.at)
@@ -1870,6 +1875,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       && fittedMouseSource() === room.file && handFrame?.current(room.file, composed) === true;
     if (!pc.plan) clearPorch(departing || awaitingStep);
     const composePage = (host: LayoutFile) => compose(host, lay, pageOptions());
+    let mouseMotion = false;
+    if (mouseFlight && facts.handMoment?.name !== 'rest') {
+      const moved = !pc.plan && !driven && !plated && !fades && !troubled && !owedBefore && table === null
+        && facts === core.ui() && state === core.state() && !pick && !mouse.out && mouseClear()
+        && forms.state(lay.family, pct) === 'held' && mouseFlight(laid, room.file, departing);
+      if (moved) { laid = moved; mouseMotion = true; }
+      else retireFlight();
+    }
     const portrait = !driven && !plated && !fades && screen.id === HAND_SCREEN
       && ((lay.family === 'upright_phone' && (pct === 100 || pct === 125)) || upright.transeptDeal() || upright.largeDeal()) && state !== null
       ? upright.plan({ original: uprightBound, ordinary: laid, room, state, facts: facts as RunUiFacts,
@@ -1919,6 +1932,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // THE KIT IN TWO PARTS (`kitHolds`): the pictures this composing lacks are on their way; the picture before stays.
       if (lackingKey === key) { stale = true; return; }
       next = composePage(laid);
+      if (mouseMotion && facts.handMoment?.name === 'choice' && state?.run.overlay?.kind === 'hand'
+          && state.run.overlay.handNo === 2)
+        next = layerPickFlight(next, laid, facts.handMoment, state.run.overlay);
       if (supported && !fittedPlan && !mixed && choice?.ordinary === laid && facts.handMoment?.name === 'choice')
         next = secondPaint(supported, laid, next);
       if (departing && !fittedPlan && lay.family === 'computer'
@@ -2585,6 +2601,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const solo = sample && xboxSample(sample, slot) && !pads.some((p, n) => n !== slot && p?.connected)
       ? sample : null;
     if (galleryPad && (!solo || galleryPad.slot !== slot || galleryPad.id !== solo.id)) retireGalleryPad();
+    if (found !== undefined) retireFlight();
     // ANOTHER CONTROLLER IS READ WHILE THE ONE READ LAST STILL STANDS (row O4510): which one is read is as it
     // was, the first that is connected; no going, and nothing is told. Nothing of the first goes over to the
     // other: what it held is forgotten, so what the other holds is no press until it was let go; no press of it
@@ -3108,6 +3125,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    */
   const caught = <E extends Event>(listener: (e: E) => void) => (e: E): void => { guarded(() => { listener(e); }); };
   const onKeyDown = caught((e: KeyboardEvent): void => {
+    retireFlight();
     soundDoor.tap();
     // A KEY PRESSED WITH CTRL, CMD OR ALT HELD IS THE BROWSER'S (floor reader 7's fault 38, the keeper's row
     // O3104; the lead's ruling sa92 of Dec 11, 2026, 5:37 AM MT: "gives no intent of the game and its default is
@@ -3233,8 +3251,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       && p.y >= hit.y && p.y < hit.y + hit.height);
     return hits.length === 1 && (hits[0].id.startsWith('card:') || hits[0].id.startsWith('run.card.tool_'));
   }
-  const outside = caught((e: PointerEvent): void => { retireGalleryPad(); if (e.target !== canvas) { breakPen(); margin.down(e, null); } });
+  const outside = caught((e: PointerEvent): void => {
+    retireGalleryPad();
+    if (e.target !== canvas) { retireFlight(); breakPen(); margin.down(e, null); }
+  });
   const onPointerDown = caught((e: PointerEvent): void => {
+    retireFlight();
     breakReturn();
     if (turning || (physical && (physical.shown !== screenKey() || ground() === 'ride' || core.screen().id === HAND_SCREEN))) {
       // A landing still silences the pointer (065 rule 4), but starts no press.
@@ -3252,6 +3274,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     thumbReturn = null;
     // An overlapping or incomplete contact cannot extend inert ink.
     if (e.pointerType !== 'pen' || !margin.noOtherPointer()) breakPen();
+    const launch = e.pointerType === 'mouse' && e.button === MOUSE_LEFT && !pick && !mouse.out
+      && core.screen().id === HAND_SCREEN && core.store.textSizePct() === 150 && composed
+      && submitted?.items === composed.items && samePicture() && mouseClear()
+      ? mouseLaunch(core, composed, e, toCanvas(e)) : null;
     const observed = margin.down(e, toCanvas(e));
     turnSeen();
     soundDoor.tap();
@@ -3389,6 +3415,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (checkGlass && hit && !onMouseGlass(e, hit.id)) { e.preventDefault(); return; }
     if (byMouse && hit !== null && e.button === MOUSE_LEFT && onHandCard(hit)) {
       pick = { pointer: e.pointerId, id: hit.id, deal: handKey(), along };
+      mouseDown = launch;
       if (checkGlass) glassPicks.add(pick);
       handInput.hold(pick, e);
       observed?.(pick);
@@ -3643,6 +3670,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (pick !== null && pick.pointer === e.pointerId) {
       // Only a release over the original card in the original deal can choose it.
       const was = pick;
+      const lift = mouseDown;
+      mouseDown = null;
       pick = null;
       if (up && e.button === MOUSE_LEFT && core.pressed() && was.deal === handKey()) {
         // margin.up and pick retirement precede this synchronous refresh.
@@ -3654,6 +3683,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         if (hit !== null && hit.id === was.id && handInput.release(was, e, at, hit)
             && (!glassPicks.has(was) || onMouseGlass(e, was.id))) {
           const source = fittedMouseSource();
+          if (lift && submitted && samePicture() && mouseClear())
+            mouseFlight = lift(e, hit.id, submitted.items, !!source && glassPicks.has(was));
           if (source && laidNow && handFrame?.current(source, composed) && mouseClear()) {
             releasePorch(core, source, laidNow.laid, hit.id, mouseClear);
             releasedMouseRest = core.ui().handMoment;
@@ -3724,6 +3755,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
   const letGo = (): void => {
+    retireFlight();
     breakReturn();
     thumbReturn = null;
     galleryKeys.clear();
