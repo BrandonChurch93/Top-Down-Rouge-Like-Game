@@ -2,6 +2,7 @@ import { views } from '../data/views';
 import { bindHud, bossStands, each } from '../ui/bind';
 import { arcadePickCue } from '../ui/binders/g2/hand-flight';
 import { handCards } from '../ui/binders/hand-parts';
+import { clerestoryLook, MUTATION_TAG } from '../ui/binders/level_up';
 import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, lessonsOf } from '../ui/binders/teach_captions';
 import { boundHandFrame } from '../ui/bound';
 import { HAND_STANDARD } from '../ui/flow';
@@ -13,11 +14,11 @@ import { layoutWindow, referenceSize } from '../ui/window-rule';
 import type { Core } from './core';
 
 // Only the native phone. Other sizes can be using a different presenter.
-function nativePhone(core: Core, family: 'upright_phone' | 'sideways_phone') {
+function nativePhone(core: Core, family: 'upright_phone' | 'sideways_phone', text = 100) {
   const win = core.window(), lay = core.layout(), ref = referenceSize(family);
   if (!win.touch || win.name !== null || win.deviceScale !== 1 || win.width !== ref.width || win.height !== ref.height
       || lay.family !== family || lay.scale !== 1 || lay.pxPerUnit !== 1
-      || lay.widthPx !== win.width || lay.heightPx !== win.height || core.store.textSizePct() !== 100
+      || lay.widthPx !== win.width || lay.heightPx !== win.height || core.store.textSizePct() !== text
       || core.windowPending() || core.banner() || core.review || core.fixed()) return false;
   const rule = layoutWindow(win);
   return rule.family === lay.family && rule.scale === lay.scale && rule.pxPerUnit === lay.pxPerUnit
@@ -120,11 +121,14 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
       || ui.handMode !== 'pick' || ui.handFocus || ui.handDetail || ui.controllerLost
       || m?.name !== 'rest' || m.before || m.parts.swap !== null || m.chosen !== null) return null;
   const returning = hand.handNo !== FIRST;
+  const large = sideways && core.store.textSizePct() === 150;
+  const native = () => nativePhone(core, sideways ? 'sideways_phone' : 'upright_phone', large ? 150 : 100);
   // The second sideways row carries the tools lesson alone. Its drawing
   // is not credit: the first lesson must already belong to the account.
   if (sideways) {
     const lessons = lessonsOf(rest.elements);
-    if (!nativePhone(core, 'sideways_phone') || open != null || ui.toolKeys || ui.handLessonBefore
+    if (large ? !returning || open !== hand.cards.length - 1 : open != null) return null;
+    if (!native() || ui.toolKeys || ui.handLessonBefore
         || lessons.length !== 1 || lessons[0] !== (returning ? CARD_TOOLS : FIRST_CARD)
         || (returning && (!ui.lessonsSeen?.includes(FIRST_CARD) || ui.lessonsSeen.includes(CARD_TOOLS)))
         || hand.cards.length !== 3
@@ -133,10 +137,12 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
   const singleReturn = (facts: ReturnType<Core['ui']>) => hand.handNo === 2 && hand.level === 3
     && state.xp.handsShown === hand.handNo && state.xp.level === hand.level && !state.run.pause
     && !state.run.frozen && !state.run.end && !bossStands(state) && hand.landedAt == null
-    && facts.handChain?.from === 1 && facts.handChain.to === 1 && facts.handOpen === null
+    && facts.handChain?.from === 1 && facts.handChain.to === 1 && facts.handOpen === (large ? open : null)
     && facts.lesson?.device === 'touch' && hand.cards.length === 3 && new Set(hand.cards.map(c => c.item)).size === 3
     && hand.cards.every(c => c.item && (c.kind === 'weapon' || c.kind === 'relic') && c.isNew && !c.held && c.rank === FIRST)
-    && nativePhone(core, sideways ? 'sideways_phone' : 'upright_phone');
+    && native() && (!large || (!core.options().reduceMotion && clerestoryLook(facts)
+      && state.meta.start.firstRun && !state.meta.start.modelWay && state.build.weapons.length === 2
+      && !state.build.relics.length && hand.cards.every(c => c.kind === 'weapon')));
   const nativeRack = returning || sideways;
   if (nativeRack && ((returning && !singleReturn(ui)) || ui.handLessonBefore || m.parts.flight != null || m.parts.slotLit
       || m.parts.tools !== 1 || m.stage.centre !== 0 || m.parts.cards.length !== hand.cards.length
@@ -162,6 +168,27 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
   const cards = hand.cards.slice(), rows = handCards(body);
   if (rows.length !== cards.length || rows.some((r, i) => !body.includes(r) || !r.box || r.pin
       || r.name !== 'card ' + cards[i].item || !cards[i].isNew || cards[i].held || cards[i].rank !== FIRST)) return null;
+  if (large) {
+    // Only carry the submitted one-open table. A detail pane, extra
+    // mount, or a different rack must keep the ordinary presentation.
+    const right = rows[rows.length - 1], edge = right.box![0];
+    if (rows.some(r => r.hidden || r.role !== 'row' || r.part !== (r === right ? 'card.frame.gold' : 'card.frame.default')
+        || (r !== right && r.box![0] + r.box![2] > edge)
+        || !!r.children?.some(e => e.text_key === MUTATION_TAG) !== (r === right))
+        || body.filter(e => e.kind === 'tool' && !e.hidden && !e.off && e.box).length !== handInputs.tools.order.length)
+      return null;
+    if (!state.build.weapons.every((weapon, i) => [gear, rest.elements].every(list =>
+      list.find(e => e.name === 'weapon slot ' + (i + FIRST))?.children?.some(e =>
+        !e.hidden && e.picture && itemOf(e.picture) === weapon.item)))) return null;
+    // The complete picture exits left of the type and partner here.
+    // The smaller layout needs a turn around its stacked header instead.
+    const children = right.children ?? [];
+    const art = children.find(e => e.picture && itemOf(e.picture) === cards[cards.length - 1].item)?.box;
+    const bank = children.filter(e => e.style === 'ink_tag' || e.style === 'ink_name'
+      || (e.picture && e.box !== art));
+    if (!art || bank.length !== 3 || bank.some(e => !e.box || e.hidden
+        || art[0] + art[2] + handInputs.rule.rows_clear_pt > e.box[0])) return null;
+  }
   // Hidden siblings must not renumber the remaining card.
   if (!sideways) rows.forEach((r, i) => { r.control = 'card:' + i; });
   // Each fitted tool starts at its count plate. Reserve that lane even
@@ -172,7 +199,7 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
   let launched = false;
   return (ordinary: LayoutFile, file: LayoutFile, touch: boolean): LayoutFile => {
     const now = core.ui(), f = now.handMoment;
-    if ((!launched && !touch) || source !== file || !current() || core.turnsLaid() !== turns || core.windowPending()
+    if (((!launched || large) && !touch) || source !== file || !current() || core.turnsLaid() !== turns || core.windowPending()
         || core.layout() !== layout || core.state() !== state || state.run.overlay !== hand
         || hand.op !== FIRST || hand.banishAsk !== null || state.xp.handQueue.length || now.controllerLost
         || now.handOpen !== open || now.handMode !== 'pick' || now.handDetail || now.handFocus
@@ -187,7 +214,7 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
     }
     if (nativeRack) {
       if (!chosen || f.parts.slotLit !== core.options().reduceMotion || (returning && !singleReturn(now))
-          || (sideways && (!nativePhone(core, 'sideways_phone') || now.toolKeys || now.lesson?.device !== 'touch'
+          || (sideways && (!native() || now.toolKeys || now.lesson?.device !== 'touch'
             || state.run.pause || state.run.frozen || state.run.end || bossStands(state)))) return ordinary;
       const card = cards[index], held = card.kind === 'weapon' ? state.build.weapons : state.build.relics;
       const name = card.kind + ' slot ' + (held.length + FIRST);
@@ -202,7 +229,7 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
     if (!chosen || art?.length !== 1) return ordinary;
     const cue = arcadePickCue(f, state, layout, gear, { ...chosen, children: art }, hud);
     if (!cue) return ordinary;
-    if (sideways && f.parts.flight !== null && cue.length === 1)
+    if (sideways && !large && f.parts.flight !== null && cue.length === 1)
       cue[0] = aroundType(chosen, art[0], cue[0], f.parts.flight, rows.length === 3 && index > 0);
     launched = true;
     const elements = boundHandFrame(roots, f, {

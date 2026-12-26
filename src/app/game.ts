@@ -2305,7 +2305,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const portraitPage = !physical && normal && !driven && picture !== null && picture === composed
       && core.screen().id === HAND_SCREEN && (core.layout().family === 'upright_phone'
         || (core.layout().family === 'sideways_phone' && core.store.textSizePct() === 100
-          && (upright.transeptDeal() || (offer?.kind === 'hand' && offer.handNo === 2 && offer.op === 1))));
+          && (upright.transeptDeal() || (offer?.kind === 'hand' && offer.handNo === 2 && offer.op === 1)))
+        || (core.layout().family === 'sideways_phone' && core.store.textSizePct() === 150
+          && lastDevice === 'pointer' && fingerLast && !core.options().reduceMotion
+          && offer?.kind === 'hand' && core.ui().handOpen === offer.cards.length - 1));
     const losses = submit || watch || portraitPage || (followsPage && state) ? target.context.losses() : -1;
     const visible = () => {
       const now = core.screen();
