@@ -599,11 +599,14 @@ it('Sideways stock 125: the first earned hand submits the due pair together and 
       const kind = literal(words(o.kindKey), b, 13.75), name = literal(nameOf(o.card.item!), b, 19);
       const effect = literal(say(o.effect), b, 16.25);
       expect(foot(kind.rect) < name.rect.y && foot(name.rect) < effect.rect.y).toBe(true);
-      const last = o.mount ? literal(say(o.mount.gains), b, 13.75) : effect;
-      if (o.mount) {
+      const inspecting = reading === j;
+      const last = inspecting && o.mount ? literal(say(o.mount.gains), b, 13.75) : effect;
+      if (inspecting && o.mount) {
         expect(last.text).toContain(say(o.mount.name));
         expect(last.rect.y).toBeGreaterThan(foot(effect.rect));
       }
+      if (!inspecting && o.mount)
+        expect(ink.filter(i => inBox(i.rect, b) && clean(i.text) === clean(say(o.mount!.gains)))).toHaveLength(0);
       const host = v.laid.elements.find(e => e.name === t.name)!;
       const interiors = host.children!.filter(e => e.picture || e.part === 'pips' || (e.style && e.part !== 'pill.dark.plain'))
         .map(e => {
@@ -618,7 +621,10 @@ it('Sideways stock 125: the first earned hand submits the due pair together and 
       const depth = ((last.told?.length ?? 1) - 1) * last.lineHeight * last.sizePx;
       const low = centre(last.rect).y + (depth + Math.round(capsOf(last.sizePx, last.weight)!) + 1 + k) / 2 + deepTail(last.sizePx, last.weight)!;
       expect(foot(b) - low).toBeGreaterThanOrEqual((band + 1) * k);
-      if (o.element) literal(say(o.element), b, 13.75);
+      if (o.element) {
+        if (inspecting) literal(say(o.element), b, 13.75);
+        else expect(ink.filter(i => inBox(i.rect, b) && clean(i.text) === clean(say(o.element!)))).toHaveLength(0);
+      }
       literal(words('run.card.partner_evo'), b, 13.75);
       expect(paint.flatMap(i => i.art && inBox(i.rect, b) ? [i.art.address] : [])).toEqual([o.card.item!, ...o.partners].map(x => itemAddress(x)));
       expect(paint.filter(i => i.piece?.part === 'pips' && inBox(i.rect, b)).map(i => i.piece!.state)).toEqual(['star filled', ...Array(4).fill('diamond empty')]);
