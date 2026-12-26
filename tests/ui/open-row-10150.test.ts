@@ -27,7 +27,7 @@ import { itemAddress } from '../../src/ui/item-art';
 import { COMMITTED, lay, wellOf } from '../../src/ui/kit-register';
 import { loadLayout, loadedLayout, type LayoutFile } from '../../src/ui/layouts';
 import { lineMeasure, widths } from '../../src/ui/own-words';
-import { referenceSize, type Rect } from '../../src/ui/window-rule';
+import { pinnedRect, referenceSize, type Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { handLimit, SEED, stepTo } from '../app/helpers';
 
@@ -221,7 +221,37 @@ async function through(calm: boolean, flash: 'on' | 'reduced' | 'off') {
   const slots = boxes(ready, 'slot.hud'), track = boxes(ready, 'bar.xp.track');
   expect(slots).toHaveLength(12);
   expect(track).toHaveLength(1);
-  const tags = (p: Composed) => boxes(p, 'pill.dark.plain');
+  // The two HUD counters use the same art as the moving card tags.
+  const hud = held('hud', 'hud_wave')!.elements;
+  const plates = (['gold', 'kills'] as const).map((name, i) => {
+    const x = i ? 655.5 : 566, y = 26, width = 81.5, height = 21;
+    const source = hud.filter(e => e.name === name + ' plate');
+    expect(source).toEqual([{ name: name + ' plate', part: 'pill.dark.plain', role: 'read',
+      pin: 'top_right', box: [x, y, width, height] }]);
+    const at = hud.indexOf(source[0]!);
+    expect(hud[at + 1]).toMatchObject({ name: name + ' icon', part: i ? 'icon.boss_skull' : 'icon.coin' });
+    expect(hud[at + 2]).toMatchObject({ name, text_key: 'run.hud.' + name });
+    return pinnedRect(c.layout(), { x, y, width, height }, 'top_right');
+  });
+  const tags = (p: Composed) => {
+    const pills = boxes(p, 'pill.dark.plain');
+    for (const plate of plates) {
+      const match = pills.filter(t => t.x === plate.x && t.y === plate.y &&
+        t.width === plate.width && t.height === plate.height);
+      expect(match).toHaveLength(1);
+      pills.splice(pills.indexOf(match[0]!), 1);
+    }
+    const remaining = new Set(pills);
+    for (const { id, drawn: b } of choices(p)) {
+      const face = faces[row.findIndex(t => t.id === id)]!;
+      const own = pills.filter(t => t.x >= b.x && t.x + t.width <= b.x + b.width &&
+        t.y < b.y && t.y + t.height > b.y);
+      expect(own).toHaveLength(face.badges.length);
+      for (const tag of own) expect(remaining.delete(tag)).toBe(true);
+    }
+    expect(remaining.size).toBe(0);
+    return pills;
+  };
   const badges = (p: Composed) => paint(p).filter(a => a.piece?.part === 'badge.count' || a.piece?.part === 'badge.count.wide');
   expect(tags(ready)).toHaveLength(faces.flatMap(o => o.badges).length);
   expect(ink(ready, words('run.card.badge_new'))).toHaveLength(3);
