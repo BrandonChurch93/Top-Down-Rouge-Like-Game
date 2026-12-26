@@ -1133,7 +1133,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // `ask`, `beside`): a land that answers first is not let go by the pictures painted meanwhile (`paint`:
     // no ride stands) and is entered once (the lead's YES of Dec 6, 2026, 5:52 AM MT, finding (2)).
     const beside = Promise.all([formed, pictured]);
-    const land = whole === null ? world.ask(level, beside) : whole.then(() => world.ask(level, beside));
+    const land = whole === null ? world.ask(level, beside) : whole.then(() => dead ? false : world.ask(level, beside));
     // THE WAY BACK OUT OF THE WAIT (src/app/core.ts `act`; the lead's ruling of Dec 6, 2026, 7:23 AM MT: "Escape
     // or the back control returning to the Title with the load going on behind"): what was asked for here goes
     // on coming after the way back, and its answer is no answer to a press made after it: each asking answers
@@ -1159,7 +1159,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const toolWaits = (): void => {
     // The rest is cut short for the ride, as at a player's press (`asksLand`).
     cutShort = true;
-    const whole = (kit.short?.() ?? kit.rest?.() ?? Promise.resolve()).catch(() => undefined).then(() => core.landAnswer(true));
+    const mine = ++landAsk;
+    const whole = (kit.short?.() ?? kit.rest?.() ?? Promise.resolve()).catch(() => undefined)
+      .then(() => { if (mine === landAsk) core.landAnswer(true); });
     pending.add(whole);
     void whole.finally(() => pending.delete(whole));
   };
@@ -4009,6 +4011,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // No more frames can lay the first screen or start the rest of the kit.
       // Release the clock's ready wait as at early disposal, without marking a screen laid.
       if (twoParts && !firstLaid) firstUp();
+      // Unlike Back, closing the page retires both the press and any asking still owed.
+      landAsk += 1;
+      landOwed = null;
       // The context watch belongs to the page, not the renderer. Stop it
       // before releasing anything that can signal a loss on this canvas.
       const loaded = stage;
