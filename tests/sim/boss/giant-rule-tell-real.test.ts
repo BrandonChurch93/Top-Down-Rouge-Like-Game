@@ -12,11 +12,11 @@
 // - the door is the module's own: the call is there before the test wraps it;
 // - the rule lays a mark for the body in the played time (else the test holds nothing, and says so);
 // - every mark the rule lays for the body is first seen on a tick the door was told of an end, in its tell;
-// - on that tick one `attackBeat` 'tell' is sent for it: the body's id and name, the rule's name, the mark's
-//   id, its middle, the tick it goes live; and no such beat is sent for anything else, on any tick.
+// - each slow patch has a distinct site hold linked by the maker's 'of' (ENEMIES-behaviours.md:523);
+// - on that tick only the slow patch is told: exact events in placement order, nothing for the hold.
 import { describe, expect, it } from 'vitest';
 import { SOUND_KEY_JOIN, levels, soundTriggers } from '../../../src/data/index';
-import { SNAG_GIANT } from '../../../src/sim/enemies/lands/la2';
+import { SNAG_GIANT, snagRadius, snagTimes } from '../../../src/sim/enemies/lands/la2';
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { InputBody, LevelId, State } from '../../../src/sim/index';
 import type { Ctx, DataId, Enemy, LandRuleEnd, SimEvent } from '../../../src/sim/contract/index';
@@ -40,7 +40,8 @@ const data = buildData();
 type Ended = (s: State, c: Ctx, b: Enemy, end: LandRuleEnd) => void;
 type Tell = Extract<SimEvent, { type: 'attackBeat' }>;
 
-interface Mark { id: number; tick: number; phase: string; told: boolean; x: number; y: number; liveAt: number }
+interface Mark { id: number; tick: number; x: number; y: number; liveAt: number; endAt: number }
+interface Site { id: number; of: number; tick: number; x: number; y: number; until: number }
 
 /** The data's first fight of a giant by its shown name (land-rule-real.test.ts). */
 function fightOf(name: string): { id: LevelId; fight: number } {
@@ -54,13 +55,15 @@ function fightOf(name: string): { id: LevelId; fight: number } {
 }
 
 /** The data's first fight of the rule's giant, FIGHT_S of it on the real loop, the rider standing where he is. */
-function play(): { own: boolean; bodies: DataId[]; body: number; marks: Mark[]; tells: { tick: number; e: Tell }[] } {
+function play() {
   const row = fightOf(SNAG_GIANT);
   const modules = buildModules();
   const mod = modules.enemies as unknown as { landRuleEnded?: Ended };
   const was = mod.landRuleEnded;
   const own = typeof was === 'function';
   const marks: Mark[] = [];
+  const sites: Site[] = [];
+  const hashes: string[] = [];
   const tells: { tick: number; e: Tell }[] = [];
   const bodies: DataId[] = [];
   let bodyId = -1;
@@ -78,6 +81,8 @@ function play(): { own: boolean; bodies: DataId[]; body: number; marks: Mark[]; 
     };
     const stand: InputBody[] = [{ type: 'steer', x: 0, y: 0 }];
     const cap = sim.ctx.ticks(FIGHT_S);
+    const times = snagTimes();
+    const rest = sim.ctx.ticks(times.rest);
     const seen = new Set<number>();
     let fought = 0;
     for (let i = 0; i < 2 * cap + sim.ctx.ticks(level.fights[row.fight]!.atS) && fought < cap; i += 1) {
@@ -93,15 +98,37 @@ function play(): { own: boolean; bodies: DataId[]; body: number; marks: Mark[]; 
       for (const h of state.hazards) {
         if (seen.has(h.id)) continue;
         seen.add(h.id);
-        if (h.owner !== 'enemies' || h.ownerId !== body.id || h.attack !== RULE || h.shape.kind !== 'circle') continue;
-        marks.push({ id: h.id, tick: state.clock.tick, phase: h.phase, told, x: h.shape.x, y: h.shape.y, liveAt: h.liveAt });
+        if (h.owner !== 'enemies' || h.ownerId !== body.id || h.attack !== RULE) continue;
+        expect(told, `the door heard an end when ${h.id} was laid`).toBe(true);
+        expect(h.phase).toBe('tell');
+        if (h.shape.kind !== 'circle') throw new Error('A snag or its site is not a disc');
+        const { x, y, r } = h.shape;
+        const tick = state.clock.tick;
+        // Test the maker's linkage independently of the boss's public-field decision.
+        if (h.own['rest'] === true) {
+          const of = h.own['of'];
+          if (typeof of !== 'number') throw new Error('Site without a patch id');
+          expect([h.effect, h.raw, r, h.mark, h.endAt]).toEqual(['none', 0, 0, undefined, h.liveAt]);
+          sites.push({ id: h.id, of, tick, x, y, until: h.liveAt });
+        } else {
+          expect(h.effect).toBe('slow');
+          expect(h.share).toBe(data.number('BriarSpeedShare'));
+          expect(r).toBeGreaterThan(0);
+          expect(r).toBe(snagRadius());
+          expect(h.mark).toMatchObject({ kind: 'patch', shape: h.shape, from: tick });
+          expect(h.liveAt).toBe(tick + sim.ctx.ticks(times.tell));
+          expect(h.endAt).toBe(h.liveAt + sim.ctx.ticks(times.live));
+          marks.push({ id: h.id, tick, x, y, liveAt: h.liveAt, endAt: h.endAt });
+          hashes.push(sim.hash());
+        }
       }
     }
+    expect(fought).toBe(cap);
+    return { own, bodies, body: bodyId, marks, sites, tells, rest, hashes, final: sim.hash() };
   } finally {
     if (was === undefined) delete mod.landRuleEnded;
     else Object.assign(mod, { landRuleEnded: was });
   }
-  return { own, bodies, body: bodyId, marks, tells };
 }
 
 describe('the cue B114 on the real loop: the tell of the mark the land\'s own rule lays for its giant', () => {
@@ -111,14 +138,14 @@ describe('the cue B114 on the real loop: the tell of the mark the land\'s own ru
     expect(t.own, 'the enemies\' module holds the door').toBe(true);
     expect(t.bodies, `the fight of ${SNAG_GIANT} is the cue's body's, and no other's`).toEqual([BODY]);
     expect(t.marks.length, 'the rule laid a mark for the giant in the played time').toBeGreaterThan(0);
-    for (const m of t.marks) {
-      expect(m.told, `the mark ${m.id} is laid on a tick the door was told of an end`).toBe(true);
-      expect(m.phase, `the mark ${m.id} is first seen in its tell`).toBe('tell');
-    }
-    expect(t.tells.map((x) => ({
-      tick: x.tick, id: x.e.id, body: x.e.body, hazard: x.e.hazard, beat: x.e.beat, pos: x.e.pos, liveAt: x.e.liveAt,
-    }))).toEqual(t.marks.map((m) => ({
-      tick: m.tick, id: t.body, body: BODY, hazard: m.id, beat: BEAT, pos: { x: m.x, y: m.y }, liveAt: m.liveAt,
+    expect(t.sites.length).toBeGreaterThan(0);
+    expect(new Set([...t.marks, ...t.sites].map((h) => h.id)).size).toBe(t.marks.length + t.sites.length);
+    expect(t.sites.map(({ of, tick, x, y, until }) => ({ of, tick, x, y, until }))).toEqual(
+      t.marks.map(({ id, tick, x, y, endAt }) => ({ of: id, tick, x, y, until: endAt + t.rest })));
+    console.log(JSON.stringify({ marks: t.marks, sites: t.sites, hashes: t.hashes, final: t.final }));
+    expect(t.tells).toEqual(t.marks.map((m) => ({
+      tick: m.tick, e: { type: 'attackBeat', tick: m.tick, attack: RULE, class: 'none',
+        id: t.body, body: BODY, hazard: m.id, beat: BEAT, pos: { x: m.x, y: m.y }, liveAt: m.liveAt },
     })));
     console.log(`B114 on the real loop: ${t.marks.length} marks of ${RULE} laid for ${BODY} in ${FIGHT_S} s, ${t.tells.length} tells`);
   }, PLAY_MS);

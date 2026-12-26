@@ -39,7 +39,7 @@
 // PICK (events.ts l.123 "one event a hazard"; a staying mark that hit and stands on is ended by the boss
 // later): such a mark ends as not hit; `riderHit` names the hazard that landed. To undo: keep the ids of
 // the hazards a `riderHit` named and say `hit` by them.
-import { SOUND_KEY_ANY, SOUND_KEY_JOIN, attackCards, kitCards, soundEnds, soundTriggers } from '../../data/index';
+import { SOUND_KEY_ANY, SOUND_KEY_JOIN, attackCards, kitCards, soundEnds, soundTriggerLines, soundTriggers } from '../../data/index';
 import { wholeOf } from '../contract/index';
 import type { AttackBeat, Ctx, DamageClass, DataId, Hazard, State, Tick, Vec } from '../contract/index';
 import { placeOf } from './lords/beats';
@@ -302,7 +302,7 @@ export function sayMarks(state: State, ctx: Ctx, mem: BeatsOwn, silent: readonly
  * the enemies' (src/sim/enemies/lands/la2.ts, laySnag: owner 'enemies', its ownerId the giant's), so the
  * look above never sees it, and the enemies say a card's stage and no rule's mark. The frame calls this
  * where it has told the rule of an end (index.ts, ruleEnded), with the ids of the hazards that stood before
- * the telling: each hazard laid since, of the enemies', for this body, in its tell, says one 'tell' under
+ * the telling: each mark laid since (not its site's rest), of the enemies', for this body, in its tell, says one 'tell' under
  * its own name, as a mark of the boss says it (the mark, its place read whole, the tick it goes live).
  * PICK (the data keys the giant's cue to its own body, `enemy_la2_giant_briar_thrall|Briar Snags|tell`, and
  * the land's cue to every body, `*|Briar Snags|tell`, A055: "Each time an enemy of the land starts the land
@@ -313,7 +313,12 @@ export function sayMarks(state: State, ctx: Ctx, mem: BeatsOwn, silent: readonly
 export function sayRuleTells(state: State, ctx: Ctx, body: { id: number; body: DataId }, stood: ReadonlySet<number>): void {
   for (const h of state.hazards) {
     if (stood.has(h.id) || h.owner !== 'enemies' || h.ownerId !== body.id || h.phase !== 'tell') continue;
-    if (!BEATS.has(body.body + SOUND_KEY_JOIN + h.attack + SOUND_KEY_JOIN + 'tell')) continue;
+    const key = body.body + SOUND_KEY_JOIN + h.attack + SOUND_KEY_JOIN + 'tell';
+    if (!BEATS.has(key)) continue;
+    // ENEMIES-behaviours.md:523, lands/shared.ts:restSite. The snag's site holds
+    // a point until expiry, never a live interval. Keep the slow patch's own tell.
+    if (h.effect === 'none' && h.shape.kind === 'circle' && h.shape.r === 0 && h.liveAt === h.endAt
+      && h.once && h.raw === 0 && !h.mark && soundTriggerLines('B114').some((line) => line.key === key)) continue;
     ctx.emit({ type: 'attackBeat', id: body.id, hazard: h.id, body: body.body, attack: h.attack, class: classOf(h), beat: 'tell', pos: placeOf(wholeOf(h.shape)), liveAt: h.liveAt });
   }
 }
