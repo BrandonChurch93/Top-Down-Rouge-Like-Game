@@ -1,3 +1,4 @@
+import '../ui/fit/limit-loop';
 import { expect, test } from 'vitest';
 import config from 'virtual:showcase-config';
 import { createCore } from '../../src/app/core';
@@ -259,5 +260,5 @@ async function firstPick(reduced: boolean) {
   else expect(counts).toEqual(Array.from({ length: 24 }, (_, step) => dealt.map((_, i) => Number(i === pos || step < 9))).flat());
 }
 
-test('reduced sideways 150 first pick keeps one New on the opened row until it fades', () => firstPick(true), 30000);
-test('moving sideways 150 first pick keeps one New per visible row through pulse, fall, flight and lift', () => firstPick(false), 30000);
+test('reduced sideways 150 first pick keeps one New on the opened row until it fades', () => firstPick(true));
+test('moving sideways 150 first pick keeps one New per visible row through pulse, fall, flight and lift', () => firstPick(false));
