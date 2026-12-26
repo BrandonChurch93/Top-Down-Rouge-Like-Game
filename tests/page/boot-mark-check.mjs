@@ -35,7 +35,7 @@
 // THE LINE is this command's own: one bucket of bytes a second for every answer (megabytes of 10^6 bytes);
 // with rtt=<ms> each answer waits that long before its first byte. The default is 1.5 MB a second, the line
 // the fault was measured on, and no wait.
-// `red` is the control: the mark is hidden by a style set before the page's own, and the check must then FAIL
+// `red` is the control: the mark is cut from the page's answer, and the check must then FAIL
 // at point 1 (a still of one colour). It ends 0 when it failed as it must.
 // With OUT=<folder> the stills are kept there as PNG, with marks.json (what was read of each, the fill's every
 // move, and each file asked of the line with its bytes and the ms its answer ended).
@@ -44,6 +44,7 @@
 import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
+import { nextFile } from './boot-mark-sampling.mjs';
 
 const { launch } = await import('../../tools/browser.mjs');
 const { at, config } = await import('../../tools/lib.mjs');
@@ -182,7 +183,8 @@ for (const name of ['wide', 'ipad', 'phoneUpright', 'phoneSideways']) {
   //            frames have passed. (Before Dec 6, 2026: one file more alone. MEASURED on main 7e5612b0 with rtt=100:
   //            the next file was 0.027 in 100 of the line, under a pixel of the bar, and the row below said FAIL in
   //            three windows of a page whose fill moved rightly. A still is judged by its painted pixels, so the
-  //            later moment is the first that can paint one more.)
+  //            later moment is the first that can paint one more.) In red there is no fill: wait instead for
+  //            a distinct file on the build's list to arrive after the scripts still.
   // The fill's every move is kept from the first moment on, for the measure of its longest stand.
   // (The first moment waits for the mark itself while the page is still read: the built page names its script
   //  in its head, above the mark, and a page that came in two parts answered the question between them, with
@@ -194,15 +196,16 @@ for (const name of ['wide', 'ipad', 'phoneUpright', 'phoneSideways']) {
   const MOMENTS = [
     ['page', () => { if (document.querySelector('script[type="module"]') === null) return false; const i = document.querySelector('#boot i'); if (i === null && document.readyState === 'loading') return false; if (i && !window.__bootFills) { window.__bootFills = [{ t: performance.now(), w: i.style.width }]; new MutationObserver(() => window.__bootFills.push({ t: performance.now(), w: i.style.width })).observe(i, { attributes: true, attributeFilter: ['style'] }); } return true; }],
     ['scripts', (own, files) => { const come = performance.getEntriesByType('resource').map((e) => e.name); return come.length > files && own.every((f) => come.some((c) => c.endsWith(`/${f}`))); }],
-    ['a file', (_own, files, wide) => performance.getEntriesByType('resource').length > files && (document.querySelector('#boot i')?.getBoundingClientRect().width ?? 0) >= wide + 1],
+    ['a file', nextFile],
   ];
   let files = 0;
+  let control = null;
   /** The fill's box at the last still, in the page's px: the next moment's fill is a pixel wider at the least. */
   let wide = 0;
   for (const [moment, come] of MOMENTS) {
     // the page is read from its head down: its mark stands before its script, so a page whose script is read holds its mark
     const reached = await Promise.race([
-      page.waitForFunction(`document.body !== null && (${come})(${JSON.stringify(OWN)}, ${files}, ${wide})`, null, { timeout: 120_000, polling: 25 }).then(() => true, () => false),
+      page.waitForFunction(`document.body !== null && (${come})(${JSON.stringify(OWN)}, ${files}, ${wide}, ${JSON.stringify(control)})`, null, { timeout: 120_000, polling: 25 }).then(() => true, () => false),
       stoodP.then(() => false),
     ]);
     if (!reached) { say(false, `${name}: the page stood before the moment "${moment}": the line is too fast for this check (give a slower rate)`); break; }
@@ -222,6 +225,12 @@ for (const name of ['wide', 'ipad', 'phoneUpright', 'phoneSideways']) {
     // still, and the next moment waits a pixel beyond the wider of the two readings.
     const after = await page.evaluate(() => document.querySelector('#boot i')?.getBoundingClientRect().width ?? 0).catch(() => 0);
     wide = Math.max(seen?.fill?.width ?? wide, after);
+    if (RED && moment === 'scripts') {
+      // Snapshot after the still, not before it. Resource entries are ordered by start, not completion.
+      const received = await page.evaluate(() => performance.getEntriesByType('resource').map((e) => e.name));
+      control = { listed: LISTED.map((file) => url + file), seen: received };
+      files = received.length;
+    }
     if (OUT) writeFileSync(join(OUT, `${name}-${moment.replace(' ', '-')}.png`), png);
     row.stills.push({ sec: moment, ms: Date.now() - from, ...got, seen });
   }
