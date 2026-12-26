@@ -31,6 +31,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { soundCues } from '../../src/data/index';
 import { buildModules, createSim, firstRideStart } from '../../src/sim/index';
 import { copyOf, glamourStage } from '../../src/sim/enemies/glamour';
+import { SNAG_GIANT, SNAG_RULE, snagTimes } from '../../src/sim/enemies/lands/la2';
 import { AwayRider, data } from '../sim/integration/bed';
 import { rideBegun } from './read';
 import { ANY, KEY_JOIN, TRIGGERS, cuesOf, newMemory, pairing, signalsOf } from '../../src/sound/index';
@@ -103,6 +104,7 @@ const silentOf = (boss: Boss, keep?: (event: SimEvent) => boolean): string[] => 
 
 /** The fights of the middle bosses, by the data: none is ridden where the file is read, each by a test of its own below. */
 const ROWS: readonly BossRow[] = middleBosses();
+const THRALL = ROWS.find((row) => row.card === SNAG_GIANT);
 /** A fight's name in a line: its boss, its level and its form. */
 const fightOf = (row: BossRow): string => `${nameOf(row)}, ${row.level}${row.strong ? ', the stronger form' : ''}`;
 /** The rides of each fight ridden so far: put here by the fight's own test. */
@@ -112,6 +114,7 @@ function rideFight(row: BossRow): BossRide[] {
   const rides = [bossRide(row, 'standing', 'long'), bossRide(row, 'chasing', 'long'), bossRide(row, 'sweeping', 'long'), bossRide(row, 'chasing', 'kill')];
   rides.push(...actedRides(row, rides[0]!.body));
   if (row.card === HOUND) rides.push(houndRide(row));
+  if (row === THRALL) rides.push(thrallRide(row, rides[0]!.body));
   return rides;
 }
 /** The bosses, each with the rides of its fights and its lines: asked for by a test that stands after the fights' own. */
@@ -210,6 +213,76 @@ const readOwed = (): Record<string, string[]> => (existsSync(OWED_FILE) ? (JSON.
 /** The trigger of a body's own moment and of an attack's beat (src/sound/triggers.ts). */
 const MOMENT = 'bossBeat';
 const BEAT = 'attackBeat';
+
+// SOUND.md:697. A completed Giant Hook asks the enemies' real land rule to plant a snag.
+// The fixture cannot do that. Use the standing ride of briar-snags-12308.test.ts; unlike
+// the ledger's set, check every occurrence against the ground, including the silent sites.
+const SNAG_CUE = 'B114';
+const THRALL_SEED = 1;
+const THRALL_FIGHT_S = 90;
+const snagLine = (body: string) => `${SNAG_CUE} ${BEAT} ${body}${KEY_JOIN}${SNAG_RULE}${KEY_JOIN}tell`;
+type SnagTell = Extract<SimEvent, { type: 'attackBeat' }>;
+
+function thrallRide(row: BossRow, expectedBody: string): BossRide {
+  rideBegun();
+  const start = { ...firstRideStart(data), level: row.level, firstRun: false };
+  const sim = createSim(start, THRALL_SEED, 'computer', buildModules());
+  const { state, ctx } = sim;
+  const fights = data.level(row.level).fights;
+  state.fightsDone = fights.map((_, i) => i).filter((i) => i < row.fight);
+  const mark = ctx.ticks(fights[row.fight]!.atS);
+  state.clock.wave = mark - 1;
+  const ride: BossRide = { ...row, rider: 'acting', act: SNAG_CUE, end: 'long', start, events: [], body: '', fought: 0, killed: false };
+  const span = ctx.ticks(THRALL_FIGHT_S);
+  const times = snagTimes();
+  const seen = new Set<number>();
+  const patches: SnagTell[] = [], sites: SnagTell[] = [];
+  for (let i = 0; i < mark + 2 * span && ride.fought < span; i++) {
+    state.rider.hp = state.rider.maxHp;
+    ride.events.push(...sim.step([{ type: 'steer', x: 0, y: 0 }]).events);
+    const fight = state.boss;
+    if (fight?.stage !== 'fight' || fight.fight !== row.fight) continue;
+    const body = state.enemies.find((e) => e.id === fight.enemyId && !e.gone);
+    if (!body) continue;
+    ride.body = body.body;
+    ride.fought++;
+    for (const h of state.hazards) {
+      if (h.owner !== 'enemies' || h.ownerId !== body.id || h.attack !== SNAG_RULE || seen.has(h.id)) continue;
+      seen.add(h.id);
+      if (h.shape.kind !== 'circle') throw new Error('Expected a snag disc or its site');
+      const { x, y, r } = h.shape;
+      const tick = state.clock.tick;
+      const tell: SnagTell = { type: BEAT, tick, body: body.body, id: body.id, hazard: h.id,
+        attack: SNAG_RULE, class: 'none', beat: 'tell', pos: { x, y }, liveAt: h.liveAt };
+      expect(h.phase).toBe('tell');
+      if (h.effect === 'slow') {
+        expect(h.mark?.kind).toBe('patch');
+        expect(r).toBeGreaterThan(0);
+        expect(h.liveAt).toBe(tick + ctx.ticks(times.tell));
+        expect(h.endAt).toBe(h.liveAt + ctx.ticks(times.live));
+        patches.push(tell);
+      } else {
+        expect([h.effect, r, h.endAt]).toEqual(['none', 0, h.liveAt]);
+        sites.push(tell);
+      }
+    }
+  }
+  expect(ride.fought).toBe(span);
+  expect(ride.body).toBe(expectedBody);
+  expect(patches.length).toBeGreaterThan(0);
+  expect(sites.length).toBeGreaterThan(0);
+  const place = ({ tick, id, pos, liveAt }: SnagTell) => ({ tick, id, pos, liveAt });
+  expect(sites.map(place)).toEqual(patches.map((p) => ({
+    ...place(p), liveAt: p.liveAt! + ctx.ticks(times.live) + ctx.ticks(times.rest),
+  })));
+  expect(ride.events.filter((e) => e.type === BEAT && e.attack === SNAG_RULE)).toEqual(patches);
+  const memory = newMemory(start);
+  const asks = ride.events.flatMap((event) => signalsOf(event, memory).flatMap((signal) =>
+    cuesOf(signal).filter((cue) => cue === SNAG_CUE).map((cue) => ({ event, line: lineOf(cue, signal) }))));
+  expect(asks).toEqual(patches.map((event) => ({ event, line: snagLine(expectedBody) })));
+  console.log(`${fightOf(row)}: ${ride.fought} fight ticks, ${SNAG_CUE} asked for patches ${patches.map((p) => p.hazard)}, silent sites ${sites.map((s) => s.hazard)}`);
+  return ride;
+}
 
 /**
  * THE SIGNATURES LISTED AS DEAF BY THEIR NAME, AND THE MOMENTS THAT SOUND THEM. tests/sound/deaf.json lists the
@@ -346,6 +419,19 @@ it('Giant Gloam Hound: striking out either real glamour moment silences its exac
     const kept = askedOf(boss, (e) => !(e.type === MOMENT && e.body === boss.body && e.moment === cue));
     expect([...asked].filter((other) => !kept.has(other))).toEqual([line]);
   }
+});
+
+it('Giant Briar Thrall: removing only the real snag tells loses exactly B114 from its own lines', () => {
+  expect(ROWS.filter((row) => row.card === SNAG_GIANT)).toHaveLength(1);
+  const thralls = bosses().filter((boss) => boss.card === SNAG_GIANT);
+  expect(thralls).toHaveLength(1);
+  const boss = thralls[0]!;
+  expect(boss.rides.filter((ride) => ride.act === SNAG_CUE)).toHaveLength(1);
+  const line = snagLine(boss.body);
+  const asked = askedOf(boss);
+  expect(asked.has(line), line).toBe(true);
+  const kept = askedOf(boss, (e) => !(e.type === BEAT && e.body === boss.body && e.attack === SNAG_RULE && e.beat === 'tell'));
+  expect(kept).toEqual(new Set([...asked].filter((other) => other !== line)));
 });
 
 describe('a signature listed as deaf by its name is sounded by its body\'s moments', () => {
