@@ -549,10 +549,14 @@ function fit(ordinary: File, draw: Draw, projecting = false, entering = false, p
 }
 
 function nativeTablet(d: Draw) {
+  return !d.core.options().reduceMotion && nativeGeometry(d);
+}
+
+function nativeGeometry(d: Draw) {
   const { core, room } = d;
   if (core.store.textSizePct() !== handRoomPct()) return false;
   const l = core.layout(), win = core.window();
-  return !core.options().reduceMotion && win.touch
+  return win.touch
     && win.deviceScale === 1 && l.family === family && l.scale === 1 && l.pxPerUnit === 1
     && l.widthPx === ref.width && l.heightPx === ref.height && same(blockRect(l, safe), l.safe)
     && room.file === loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, handRoomPct())
@@ -1076,7 +1080,7 @@ function pairShown(f: File, page: Composed, d: Draw) {
 // state already holds the replacement at the first frame of its swap.
 function deal(laid: File, d: Draw) {
   const { state, core, facts } = d, hand = state?.run.overlay;
-  const tablet = nativeTablet(d);
+  const tablet = nativeGeometry(d);
   if (!state || hand?.kind !== 'hand' || hand.op !== FIRST || state.charges.reroll !== 1
       || !core.handSubmittedPair() || facts.handDetail || d.command().rest || d.caption || state.build.banished.length
       || (tablet ? !d.field || !partners(core, hand.cards) : core.store.textSizePct() !== 125 || d.field)) return;
@@ -1200,7 +1204,9 @@ export function paidHand(ordinary: File, d: Draw, aisle?: File) {
 
 function paidFit(ordinary: File, d: Draw, renewal?: Redraw, aisle?: File) {
   const { core, state, facts } = d, m = facts.handMoment, hand = state?.run.overlay;
-  const tablet = nativeTablet(d);
+  // A paid reroll fades the faces in both modes. Only the locked
+  // pictures share the fit; a quiet deal cannot authorize a landing.
+  const tablet = m?.name === 'swap' || m?.name === 'settle' ? nativeGeometry(d) : nativeTablet(d);
   if (!state || hand?.kind !== 'hand' || hand.handNo !== FIRST || hand.op !== FIRST + 1
       || state.build.banished.length || state.charges.reroll !== 0 || state.xp.handQueue.length
       || state.xp.handsShown !== hand.handNo || state.xp.level !== hand.level || !core.handSubmittedPair()

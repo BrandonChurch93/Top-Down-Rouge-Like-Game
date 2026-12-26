@@ -186,7 +186,9 @@ export function terraceTouch(core: Core, event: Pick<PointerEvent, 'pointerType'
   if (!paid && enabled && id === 'run.card.tool_reroll') {
     const first = paidRests.get(frame), last = latestPaid.get(core);
     if (first && last?.frame === frame && last.visible() && latestPaid.get(core) === last
-        && rerollDown(first.draw, first.laid, picture, touch, point) && core.store.textSizePct() === handRoomPct()) {
+        && rerollDown(first.draw, first.laid, picture, touch, point) && core.store.textSizePct() === handRoomPct()
+        // Quiet needs the submitted pair, not continuity across moving rays.
+        && !core.options().reduceMotion) {
       const stamp = JSON.stringify(touch), geometry = continuity.get(frame)!.opening;
       if (geometry) paidPresses.set(touch, () => shown.has(frame) && stamp === JSON.stringify(touch) && geometry(source, picture));
     }

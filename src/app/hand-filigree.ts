@@ -117,8 +117,9 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
   };
   const { core, room, state, facts, view, flashing } = draw;
   const h = state?.run.overlay, pct = core.store.textSizePct();
-  const native = pct === 100 && !core.options().reduceMotion && core.window().deviceScale === 1;
-  if (native && core.layout().family === 'ipad' && h?.kind === 'hand' && h.handNo === 1 && h.op === 2
+  const native = pct === 100 && core.window().deviceScale === 1;
+  const animated = native && !core.options().reduceMotion;
+  if (animated && core.layout().family === 'ipad' && h?.kind === 'hand' && h.handNo === 1 && h.op === 2
       && facts.handMoment?.name === 'choice' && options.overScene && options.deviceScale === core.window().deviceScale)
     return { fitted: null, ordinary: paidChoice(ordinary, draw) };
   // A locked picture uses the ordinary receipt, never a tablet landing.
@@ -128,7 +129,7 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
     if (moment === 'swap' || moment === 'settle') {
       const paid = paidHand(ordinary, draw);
       if (paid) return { fitted: null, ordinary: paid };
-    } else if (moment === 'rest' && state && state.run.gateTick < h.inputFrom) {
+    } else if ((animated || pct === 125) && moment === 'rest' && state && state.run.gateTick < h.inputFrom) {
       const laid = paidGuard(ordinary, draw);
       if (laid) {
         // Quiet frames can be identical across unlock. Never reuse the
@@ -139,7 +140,7 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
       }
     }
   }
-  if ((native || pct === 125) && core.layout().family === 'ipad' && facts.handMoment?.name === 'entrance'
+  if ((animated || pct === 125) && core.layout().family === 'ipad' && facts.handMoment?.name === 'entrance'
       && h?.kind === 'hand' && h.handNo === 1 && h.op === 1 && options.overScene
       && options.deviceScale === core.window().deviceScale) {
     const entry = traceryEntrance(ordinary, draw);
