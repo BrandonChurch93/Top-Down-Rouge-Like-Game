@@ -5,7 +5,7 @@ import type { bindHandCaption } from '../ui/binders/g2/hand-caption';
 import { handCards } from '../ui/binders/hand-parts';
 import { blockRect, type Rect } from '../ui/window-rule';
 import { words, nameOf } from '../ui/words';
-import { tracery, traceryTouch } from '../ui/binders/g2/hand-tracery';
+import { paidHand, paidPicture, tracery, traceryTouch } from '../ui/binders/g2/hand-tracery';
 import { turnstile } from '../ui/binders/g2/hand-turnstile';
 import { handRoomPct } from '../ui/binders/first-hand-lesson';
 import { platesOf } from '../ui/binders/teach_captions';
@@ -230,7 +230,7 @@ function continuous(draw: Draw, c: Command) {
 /** One protected attempt at lesson credit, but always draw, even on a
  * repeated submit. Reuse of a successful picture is not another attempt. */
 function protect(core: Core, source: LayoutFile, page: Composed, raw: HandFrame, once: HandFrame,
-  command: Draw['command'], facts: RunUiFacts, input: Command, refill: boolean): HandFrame {
+  command: Draw['command'], facts: RunUiFacts, input: Command, refill: boolean, paid: boolean): HandFrame {
   const { rest, touch, taps } = input;
   const items = page.items.slice(), picture = JSON.stringify(page);
   const intact = () => items.every((item, i) => page.items[i] === item) && picture === JSON.stringify(page);
@@ -273,8 +273,18 @@ function protect(core: Core, source: LayoutFile, page: Composed, raw: HandFrame,
   // A resting ray or pip may advance during the press. This is geometry
   // for continuity only; down, cache reuse and credit still require current.
   if (refill) refillPages.add(frame);
-  continuity.set(frame, { core, fits: refill ? (file, p) => p === page
-    && raw.pointer?.(file, page) === true && intact() : fits });
+  const geometry: HandFrame['current'] = (file, p) => p === page && raw.pointer?.(file, page) === true && intact();
+  // A spent Reroll reads without acting. Only carry its submitted geometry
+  // across the two cycling paint shares; continuous still checks the live
+  // touch, target list and tap, and Aisle must seal the new sheet itself.
+  const reading: HandFrame['current'] = (file, p) => {
+    if (fits(file, p)) return true;
+    const now = command(), held = now.rest, on = now.touch?.on;
+    return shown.has(frame) && !!held && !held.enabled && held.id === 'run.card.tool_reroll'
+      && on?.id === held.id && !on.enabled && now.taps === taps
+      && (!rest || (held === rest && now.touch === touch)) && geometry(file, p);
+  };
+  continuity.set(frame, { core, fits: refill ? geometry : paid ? reading : fits });
   return frame;
 }
 
@@ -395,6 +405,10 @@ function place(original: LayoutFile, draw: Draw, keyOf: (file: LayoutFile) => st
     clear: true, sibling, view, flashing }, loadedLayout);
   if (!pick || absent) return null;
   const laid = pick.laid;
+  // Aisle has accepted the native pair and every demanded sheet. Change
+  // only its detached hosts, before keying, depth assignment and sealing.
+  const paid = !refill && paidHand(original, draw);
+  if (paid) laid.elements = paid.elements;
   const caption = refill && draw.caption ? captionRows(original, laid, draw, input, display) : null;
   // Evidence only for this final pass. Never turn a display read into a Touch.
   const field = draw.field && textPct === handRoomPct() ? draw.field(laid, draw, original,
@@ -407,6 +421,7 @@ function place(original: LayoutFile, draw: Draw, keyOf: (file: LayoutFile) => st
   if (!prepare) return null;
   const held = input.rest && draw.page ? targets(draw.page) : null;
   return { laid, key, seal(page: Composed) {
+    if (paid && !paidPicture(draw, laid, page)) return null;
     if (field && !field.accepts(page)) return null;
     if (held !== null && held !== targets(page)) return null;
     // Reject the pair together if either depth lacks positive measured ink.
@@ -425,7 +440,7 @@ function place(original: LayoutFile, draw: Draw, keyOf: (file: LayoutFile) => st
       if (caption) captions.set(frame, caption.signatures);
       return frame;
     }
-    const frame = once ? protect(core, room.file, page, raw, once, command, facts, input, refill) : null;
+    const frame = once ? protect(core, room.file, page, raw, once, command, facts, input, refill, !!paid) : null;
     if (frame && caption) captions.set(frame, caption.signatures);
     return frame;
   } };

@@ -28,7 +28,7 @@ import { blockRect, designBox, referenceSize, textScales, type Rect } from '../.
 import { hasWords, nameOf, words } from '../../words';
 import { firstHandLesson, handRoom, handRoomPct, underLesson } from '../first-hand-lesson';
 import { handDetail, REASON, type HandDetail } from '../hand-detail';
-import { entranceTravel, handCards, handHeading } from '../hand-parts';
+import { entranceTravel, handCards, handHeading, laysNew } from '../hand-parts';
 import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../teach_captions';
 import { flightArtBox, settledPicture } from './hand-flight';
 import { generatedHudTarget } from './hand-hud';
@@ -90,7 +90,7 @@ function block(f: File, src: E, type: E, room: number) {
 // The left well keeps both of its original dimensions. The adjacent column
 // reads kind / marked partner, name, rank; the body has the full inner width.
 // On a demanded comparison only, extend the body below its fixed first line.
-function face(f: File, row: E, offer: Offer, title: E, body: E, partner: E) {
+function face(f: File, row: E, offer: Offer, title: E, body: E, partner: E, replacement: boolean) {
   const { card, partners } = offer;
   const all = children(row);
   const [kind, ...tags] = all.filter(e => e.name.startsWith('badge '));
@@ -112,17 +112,21 @@ function face(f: File, row: E, offer: Offer, title: E, body: E, partner: E) {
     size: partner.size, scales: partner.scales, line_height: 1 };
   const mark = Math.ceil(span(evo, f));
   const band = Math.max(h(kind), h(mate), sizeAt(evo, f));
-  const length = w(kind) + gap + w(mate) + gap + mark;
+  // A redraw may put a wider kind in the residual column. Pack the two
+  // internal spaces first; never scale the glyphs, picture or well.
+  const content = w(kind) + w(mate) + mark;
+  const between = replacement ? Math.max(clear, Math.min(gap, (room - content) / 2)) : gap;
+  const length = content + 2 * between;
   const pips = children(rank);
   if (length > room || w(rank) > room || pips.length !== settingNumber('rank_cap')
       || pips.some((p, i) => p.part !== 'pips' || !p.state?.includes(i < card.rank ? 'filled' : 'empty'))) return null;
   pips[card.rank - 1]!.state = 'star filled';
   left = rightStart + (room - length) / 2;
   kind.box = [left, start + (band - h(kind)) / 2, w(kind), h(kind)];
-  mate.box = [end(kind) + gap, start + (band - h(mate)) / 2, w(mate), h(mate)];
+  mate.box = [end(kind) + between, start + (band - h(mate)) / 2, w(mate), h(mate)];
   showItem(mate, partners[0]!);
   if (itemOf(mate.picture) !== partners[0]) return null;
-  evo.box = [end(mate) + gap, start, mark, band];
+  evo.box = [end(mate) + between, start, mark, band];
   const name = block(f, { name: row.name + ' name', name_id: card.item }, title, room);
   if (!name || name.lines! > 2) return null;
   name.box![0] = rightStart; name.box![1] = start + band + clear;
@@ -136,7 +140,10 @@ function face(f: File, row: E, offer: Offer, title: E, body: E, partner: E) {
   const rows: E[] = [];
   for (const line of [...offer.body, offer.partner]) {
     const e = block(f, label(line), line === offer.partner ? partner : body, inner);
-    if (!e || e.lines! > 2) return null;
+    // The filed description can hold one more line than the opening
+    // sample needs. The comparison still has to fit in full below.
+    const limit = replacement && line !== offer.partner ? body.lines ?? 2 : 2;
+    if (!e || e.lines! > limit) return null;
     e.box![0] = pad; e.box![1] = next;
     rows.push(e); next = foot(e) + clear;
   }
@@ -146,12 +153,18 @@ function face(f: File, row: E, offer: Offer, title: E, body: E, partner: E) {
 
 // Reflow the real carried sheet. The element pill can stand beside New.
 // Never put the stage word beside or below its name (text plan, line 981).
-function sheet(f: File, source: E, box: Rect, title: E, body: E, tool: boolean) {
+function sheet(f: File, source: E, box: Rect, title: E, body: E, tool: boolean, spent = false) {
   const pad = kitInset(source, f), room = box.width - 2 * pad;
   const cells = children(structuredClone(source));
+  let reason: E | undefined;
   if (tool) {
     const key = 'menu.remap.' + source.name.slice('detail tool '.length);
     if (!hasWords(key) || !cells[0]?.text_key?.startsWith('run.card.help_')) return null;
+    if (spent) {
+      // The kit puts the real reason beside the name, after the help.
+      if (cells[0].text_key !== 'run.card.help_reroll' || cells[1]?.text_key !== REASON.used('reroll')) return null;
+      reason = cells.splice(1, 1)[0];
+    }
     if (cells.length === 1) cells.push({ ...cells[0], name: source.name + ' name', text_key: key });
     if (cells.length !== 2 || cells[1]!.text_key !== key) return null;
   }
@@ -181,6 +194,15 @@ function sheet(f: File, source: E, box: Rect, title: E, body: E, tool: boolean) 
     }
   }
   if (!placed.length) return null;
+  if (reason) {
+    const name = placed.at(-1)!;
+    const width = Math.ceil(span(reason, f));
+    const why = block(f, reason, name, width);
+    if (!why || why.lines !== 1 || h(why) !== h(name) || span(name, f) + gap + width > room) return null;
+    name.box![2] = room - gap - width;
+    why.box = [end(name) + gap, y(name), width, h(name)];
+    placed.push(why);
+  }
   const over = inkAir(placed[0]!, f).over, under = inkAir(placed.at(-1)!, f).under;
   const required = cursor - clear - over - under + 2 * pad;
   if (!(required > 0 && required <= box.height)) return null;
@@ -212,22 +234,23 @@ function coveredStrip(source: File, roots: E[], upper: E) {
     });
 }
 
-function fit(ordinary: File, draw: Draw, projecting = false, entering = false) {
+function fit(ordinary: File, draw: Draw, projecting = false, entering = false, paid?: Redraw) {
   const { core, room, facts, view, flashing, state } = draw;
   const hand = state?.run.overlay, source = room.file, lay = core.layout(), m = facts.handMoment;
   const screen = core.screen(), pct = core.store.textSizePct();
   const due = state && firstHandLesson(state, facts);
+  const moving = !!paid && (m?.name === 'swap' || m?.name === 'settle');
   if (!state || state !== core.state() || facts !== core.ui() || hand?.kind !== 'hand'
-      || hand.handNo !== FIRST || hand.op !== FIRST || hand.cards.length !== 3 || hand.banishAsk !== null
-      || (!entering && state.run.gateTick < hand.inputFrom) || state.run.frozen || state.run.pause !== null || state.run.end !== null
+      || hand.handNo !== FIRST || hand.op !== (paid ? FIRST + 1 : FIRST) || hand.cards.length !== 3 || hand.banishAsk !== null
+      || (!entering && !moving && state.run.gateTick < hand.inputFrom) || state.run.frozen || state.run.pause !== null || state.run.end !== null
       || core.view() !== view || core.flashing() !== flashing || !core.window().touch || core.fixed()
       || core.halted() || core.holding() || core.asking() || core.refused() !== null || core.formRefused() !== null
       || core.review !== null || core.fading() !== null || core.banner() !== null || facts.controllerLost
       || facts.handMode !== 'pick' || facts.handFocus != null || facts.handOpen != null || facts.lesson?.device !== 'touch'
       || (facts.handChain != null && (facts.handChain.to !== FIRST || facts.handChain.from !== FIRST))
-      || !m || m.name !== (entering ? 'entrance' : 'rest') || m.before !== null || m.chosen !== null || m.by !== null
-      || m.parts.swap !== null || m.parts.cards.length !== hand.cards.length
-      || (!entering && (m.step !== null || m.steps !== null || m.parts.tools !== 1))
+      || !m || m.chosen !== null || m.parts.cards.length !== hand.cards.length
+      || (!moving && (m.name !== (entering ? 'entrance' : 'rest') || m.before !== null || m.by !== null || m.parts.swap !== null))
+      || (!entering && !moving && (m.step !== null || m.steps !== null || m.parts.tools !== 1))
       || m.parts.cards.some(c => (!entering && (c.light !== 1 || c.rise !== 1)) || c.fall !== 0 || c.pulse !== null)
       || due?.moment !== HAND_MOMENTS.first || !same(due.keys, [FIRST_CARD, CARD_TOOLS])
       || screen.id !== HAND_STANDARD.id || screen.moment !== HAND_STANDARD.moment || lay.family !== family
@@ -250,7 +273,7 @@ function fit(ordinary: File, draw: Draw, projecting = false, entering = false) {
   if (sibling(screen.moment) !== source) return null;
   // Measure before the stagger hides later cards. No replacement moment
   // enters the core, the carried-page comparison or the receipt.
-  const restFacts = { ...facts, handDetail: null, handMoment: entering ? null : m };
+  const restFacts = { ...facts, handDetail: null, handMoment: entering || moving ? null : m };
   const rest = bound(screen.id, source, state, restFacts, true, sibling, view, flashing);
   const pair = platesOf(structuredClone(teacher.elements)), old = platesOf(rest.elements);
   const owed = handRoom(base);
@@ -266,7 +289,10 @@ function fit(ordinary: File, draw: Draw, projecting = false, entering = false) {
   if (cards.length !== offers.length || tools.length !== inputs.tools.order.length || tools.some((tool, i) => {
     const id = inputs.tools.order[i]! as keyof ToolTold;
     const count = children(tool).find(e => e.part?.startsWith('badge.count'));
-    return tool.name !== 'tool ' + id || REASON[powers[id]](id) !== null || !count || !one(count, source)
+    const spent = paid && id === 'reroll';
+    return tool.name !== 'tool ' + id || !count || !one(count, source)
+      || (spent ? powers[id] !== 'used' || !tool.off || saidBy(count) !== String(state.charges.reroll)
+        : REASON[powers[id]](id) !== null)
       || children(tool).some(e => e.part?.startsWith('key.')) || h(tool) !== h(tools[0]!);
   })) return null;
   const heading = handHeading(roots)[0], xp = roots.find(e => e.part === 'bar.xp.track');
@@ -343,24 +369,24 @@ function fit(ordinary: File, draw: Draw, projecting = false, entering = false) {
       const rise = h(tag) / 2;
       box = { x: left, y: top, width: widths[i]!, height: bottom - top };
       card.box = [left, top + rise, box.width, box.height - rise];
-      const made = face(source, card, offers[i]!, title, body, partner);
+      const made = face(source, card, offers[i]!, title, body, partner, !!paid);
       if (!made) return null;
       card.children = i === pressed ? made.tags : active ? made.compare : made.normal;
       left += box.width + gutter;
     }
-    const made = sheet(source, raw, box, title, body, !card);
+    const made = sheet(source, raw, box, title, body, !card, !!paid && 'tool' in ask && ask.tool === 'tool reroll');
     if (!made) return null;
     if (i === pressed) { activeSheet = made; carriedSheet = raw; }
   }
   // The live ordinary page can already contain equipment in place of
   // the hidden strip. Verify that presenter, but fit from the stock form.
-  const carried = projecting || entering ? bound(screen.id, source, state, facts, true, sibling, view, flashing,
+  const carried = projecting || entering || moving ? bound(screen.id, source, state, facts, true, sibling, view, flashing,
     'presenter', true, () => {}) : carriedSheet ? { ...rest, elements: [...rest.elements, carriedSheet] } : rest;
   if (missing || !same(ordinary, carried)) return null;
   const firstPlate = platesOf(roots)[0]!.plate;
   const elements = roots.flatMap(e => {
     // Reserve both plates above, but only the first is taught during entry.
-    if (e === firstPlate) return entering ? [upper] : [upper, lower];
+    if (e === firstPlate) return entering ? [upper] : moving ? platesOf(ordinary.elements).map(v => v.plate) : [upper, lower];
     if (e.depth === HAND_DEPTHS.rest) return [shade, e];
     if (e.depth === HAND_DEPTHS.overWords) return [e, pill];
     if (e.name.startsWith('title banner ') && e !== heading) return [];
@@ -368,6 +394,16 @@ function fit(ordinary: File, draw: Draw, projecting = false, entering = false) {
   });
   if (!elements.includes(shade) || !elements.includes(pill)) return null;
   if (activeSheet) elements.push(activeSheet);
+  if (paid && moving) {
+    // H4 fades the actual outgoing cards, not the already-replaced hand.
+    // Keep the live bind's lesson eligibility and the new tool charges.
+    const old = m.name === 'swap' && !laysNew(m.parts);
+    const hosts = old ? elements.map(e => {
+      const i = cards.indexOf(e);
+      return i < 0 ? e : structuredClone(paid.rows[i]!);
+    }) : elements;
+    return { ...ordinary, elements: boundHandFrame(hosts, m, { steady: flashing !== 'on' }) };
+  }
   if (entering) {
     // Keep the live field dim, ring and clock fade. The cards are peers
     // across a single row: only the title needs constrained travel.
@@ -523,7 +559,7 @@ export function traceryChoice(file: File, d: Draw): File {
 // These are provenance records for actual pictures, not a cache of pages
 // to compose from, nor guesses based on matching text or matching targets.
 type Touch = NonNullable<Input['touch']>;
-type Landing = { weapon?: WeaponRest; page: Composed; core: Core; targets: string; valid(): boolean; continuous(): boolean;
+type Landing = { deal?: Deal; weapon?: WeaponRest; page: Composed; core: Core; targets: string; valid(): boolean; continuous(): boolean;
   origin?: { layout: ReturnType<Core['layout']>; source: File } };
 const landings = new WeakMap<HandFrame, Landing>();
 const refreshes = new WeakMap<HandFrame, Landing>();
@@ -605,12 +641,13 @@ function picture(d: Draw, f: File) {
     well: (id, r) => wellOf(COMMITTED, id, r),
   });
 }
-function clearTargets(d: Draw, f: File, p: Composed) {
+function clearTargets(d: Draw, f: File, p: Composed, spent = false) {
   const lay = d.core.layout(), k = lay.pxPerUnit;
   const pair = platesOf(f.elements).map(v => blockRect(lay, rect(v.plate)));
   const controls = p.controls.filter(c => c.id.startsWith('card:') || c.id.startsWith('run.card.tool_'));
   return controls.length === handCards(f.elements).length + inputs.tools.order.length &&
-    controls.every((c, i) => c.enabled && !c.unseen && c.hit.width >= floors.finger_pt * k && c.hit.height >= floors.finger_pt * k
+    controls.every((c, i) => c.enabled === !(spent && c.id === 'run.card.tool_reroll')
+      && !c.unseen && c.hit.width >= floors.finger_pt * k && c.hit.height >= floors.finger_pt * k
       && [c.hit, c.drawn, ...c.over.map(item => item.rect)].every(a => inside(a, lay.safe)
         && !pair.some(b => meets(a, b, space * k)))
       && !controls.slice(i + 1).some(t => meets(c.hit, t.hit, space * k)));
@@ -626,6 +663,57 @@ function pairShown(f: File, page: Composed, d: Draw) {
       && inside(i.rect, d.core.layout().safe) && (!i.clip || inside(i.rect, i.clip))
       && !page.items.slice(to).some(item => item.alpha > 0 && meets(item.rect, i.rect));
   }));
+}
+
+// Remember only the outgoing faces from a real submitted deal. The live
+// state already holds the replacement at the first frame of its swap.
+function deal(laid: File, d: Draw) {
+  const { state, core, facts } = d, hand = state?.run.overlay;
+  if (!state || hand?.kind !== 'hand' || hand.op !== FIRST || state.charges.reroll !== 1
+      || core.store.textSizePct() !== 125 || !core.handSubmittedPair() || facts.handDetail
+      || d.command().rest || d.field || d.caption || state.build.banished.length) return;
+  return { state, hand, cards: hand.cards.slice(), rows: structuredClone(handCards(laid.elements)),
+    layout: core.layout(), win: core.window(), source: d.room.file, turns: core.turnsLaid() };
+}
+type Deal = NonNullable<ReturnType<typeof deal>>;
+type Redraw = Deal & { next: Deal['cards']; stamp: string };
+const redraws = new WeakMap<Ride, Redraw>();
+
+export function paidHand(ordinary: File, d: Draw) {
+  const { core, state, facts } = d, m = facts.handMoment, hand = state?.run.overlay;
+  if (!state || hand?.kind !== 'hand' || hand.handNo !== FIRST || hand.op !== FIRST + 1
+      || state.build.banished.length || state.charges.reroll !== 0 || state.xp.handQueue.length
+      || state.xp.handsShown !== hand.handNo || state.xp.level !== hand.level || !core.handSubmittedPair()
+      || core.store.textSizePct() !== 125 || d.field || d.caption || core.options().reduceMotion
+      || !m || (m.name !== 'swap' && m.name !== 'settle' && m.name !== 'rest')
+      || hand.cards.some(c => c.held || !c.isNew || !c.item || c.item === state.meta.start.loan)) return null;
+  const input = d.command();
+  if (m.name !== 'rest' && (!idle(input) || facts.handDetail || m.step === null || m.steps === null
+      || m.step < 0 || m.step >= m.steps || m.parts.flight !== null || m.parts.slotLit)) return null;
+  let paid = redraws.get(facts);
+  if (m.name === 'swap') {
+    const before = m.before;
+    if (!before || m.by !== 'reroll' || m.parts.swap === null || before.length !== hand.cards.length) return null;
+    if (!paid) {
+      const touch = input.touch, proof = touch && contacts.get(touch), start = proof?.down?.deal;
+      if (!start || !touch || proof?.ride !== facts || !finger(core, input)
+          || touch.on?.id !== 'run.card.tool_reroll' || !touch.on.enabled) return null;
+      paid = { ...start, next: hand.cards, stamp: weaponStamp(core) };
+    }
+    if (before.some((c, i) => c !== paid!.cards[i])) return null;
+  } else if (m.before || m.by || m.parts.swap !== null) return null;
+  if (!paid || paid.state !== state || paid.hand !== hand || paid.next !== hand.cards
+      || paid.win !== core.window() || paid.layout !== core.layout() || paid.source !== d.room.file
+      || paid.turns !== core.turnsLaid() || paid.stamp !== weaponStamp(core)) return null;
+  const fitted = fit(ordinary, d, false, false, paid);
+  if (fitted && m.name === 'swap') redraws.set(facts, paid);
+  return fitted;
+}
+
+// Aisle still owns this picture and its held sheet. Compare the actual
+// composed page after prepareHand has marked the two lesson depths.
+export function paidPicture(d: Draw, laid: File, page: Composed) {
+  return clearTargets(d, laid, page, true) && pairShown(laid, page, d) && same(page, picture(d, laid));
 }
 
 // No activation. The caller keeps its independent original if there is no
@@ -730,6 +818,7 @@ function plan(ordinary: File, draw: Draw, keyOf: (file: File) => string, project
         if (shown && !projecting) {
           latest.set(facts, frame);
           landings.set(frame, { core, page, targets, origin: { layout, source }, weapon: weaponRest(laid, draw, page),
+            deal: deal(laid, draw),
             valid: () => shown && intact(),
             continuous: () => shown && continuous() });
         }
