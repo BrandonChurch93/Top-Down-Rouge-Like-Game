@@ -5,6 +5,7 @@
 import type { HandFrame } from '../../../app/hand-submit';
 import type { terrace, terraceTouch } from '../../../app/hand-terrace';
 import { settingNumber, settingNumbers } from '../../../data/index';
+import rules from '../../../data/ui/rules.json';
 import styles from '../../../data/ui/styles.json';
 import { views } from '../../../data/views';
 import { toolTold, type ToolTold } from '../../../sim/cards/told';
@@ -634,7 +635,7 @@ function weaponRest(laid: File, d: Draw, page: Composed, paid?: Redraw) {
   const cards = hand.cards.slice(), rows = handCards(laid.elements);
   const paired = !paid && pairedDeal(core, cards);
   const pictures = cards.map((card, i) => {
-    if (paid?.tablet && (i !== 0 || card.kind !== 'weapon' || !card.isNew)) return;
+    if (paid?.tablet && ((!paid.trio && i !== 0) || card.kind !== 'weapon' || !card.isNew)) return;
     const row = rows[i];
     const relic = card.kind === 'relic' && (!!paid || paired);
     const held = relic ? state.build.relics : state.build.weapons;
@@ -785,7 +786,7 @@ export function paidChoice(file: File, d: Draw): File {
   const paid = redraws.get(d.facts);
   if (!paid || !sameRedraw(d, paid)) return file;
   if (!paid.tablet) return departure(file, d, paid);
-  if (!paid.native || d.facts.handMoment?.chosen !== 0) return file;
+  if (!paid.native || (!paid.trio && d.facts.handMoment?.chosen !== 0)) return file;
   const rows = nativeRows(file, d, paid.native);
   if (!rows) return file;
   const posed = departure(rows, d, paid);
@@ -799,9 +800,13 @@ export function paidChoice(file: File, d: Draw): File {
 function nativeFlight(file: File, d: Draw, start: WeaponRest,
   art: NonNullable<WeaponRest['pictures'][number]>, target: GeneratedHudTarget, first: number, last: number) {
   const m = d.facts.handMoment, hud = topFileOf(start.layout, handRoomPct());
-  const row = start.body && handCards(start.body)[0], live = handCards(file.elements)[0];
-  if (!hud || !row?.box || !live?.box || row.name !== live.name || !m || m.step === null
-      || m.chosen !== 0 || !m.before?.[0]?.isNew || m.before[0].kind !== 'weapon') return null;
+  if (!m || m.step === null || m.chosen === null || !m.before?.[m.chosen]?.isNew
+      || m.before[m.chosen].kind !== 'weapon') return null;
+  const row = start.body && handCards(start.body)[m.chosen];
+  // After the fall the chosen face is the only visible one, regardless
+  // of its original column. Follow its submitted identity, not its index.
+  const live = handCards(file.elements).find(r => r.name === row?.name);
+  if (!hud || !row?.box || !live?.box) return null;
   const t = m.parts.flight;
   if (!Number.isInteger(m.step) || m.steps !== ticksOf(settingNumber('level_up_choice_s'))
       || t !== (m.step < first || m.step >= last ? null : (m.step - first) / (last - first))) return null;
@@ -814,7 +819,12 @@ function nativeFlight(file: File, d: Draw, start: WeaponRest,
   const geometry = (host: E, children: E[]) => children.map(e =>
     [e.name, x(host) + x(e), y(host) + y(e), w(e), h(e)]);
   if (!rim.length || !same(geometry(row, rim), geometry(live, moved))) return null;
-  const edge = safe.x + clear, width = w(inset), height = h(inset);
+  const width = w(inset), height = h(inset);
+  // A broad ribbon cannot yield another icon's width inside the card.
+  // The first sample is still in the art bay; by the first moving one
+  // the neighbour has fallen away. Pass outside this rim, not through it.
+  const edge = m.chosen === 0 ? safe.x + clear : x(row) - width - clear;
+  if (edge < safe.x || (m.chosen !== 0 && first + 1 < ticksOf(settingNumber('level_up_choice_fall_s')))) return null;
   const shift = Math.max(0, edge + width + clear - x(row) - Math.min(...rim.map(x)));
   const below = y(row) + Math.max(...rim.map(foot)) + clear;
   const above = y(row) + Math.min(...rim.map(y)) - clear - height;
@@ -831,7 +841,12 @@ function nativeFlight(file: File, d: Draw, start: WeaponRest,
     return settled && same(settled.box, to) ? { ...file, elements: [...file.elements, settled] } : null;
   }
   if (!same(flightArtBox(m, start.state, file.elements, hud, art, target), to)) return null;
-  const path = [art.from, [edge, below, width, height], [safe.x, above, width, height], [left, turn, width, height], to];
+  // Rise through this card's own art bay. For the other columns, cross
+  // between the rims and the lessons before turning up the left aisle.
+  if (m.chosen !== 0 && plates.some(p => foot(p.plate) + clear > above)) return null;
+  const across = m.chosen === 0 ? [] : [[edge, above, width, height]];
+  const path = [art.from, [edge, below, width, height], ...across, [safe.x, above, width, height],
+    [left, turn, width, height], to];
   const lengths = path.slice(1).map((b, i) => Math.hypot(...b.map((v, j) => v - path[i]![j])));
   let distance = ease(t) * lengths.reduce((a, b) => a + b, 0);
   for (const [i, length] of lengths.entries()) {
@@ -1078,19 +1093,36 @@ function pairShown(f: File, page: Composed, d: Draw) {
 
 // Remember only the outgoing faces from a real submitted deal. The live
 // state already holds the replacement at the first frame of its swap.
-function deal(laid: File, d: Draw) {
+function deal(laid: File, d: Draw, submittedFit = false) {
   const { state, core, facts } = d, hand = state?.run.overlay;
   const tablet = nativeGeometry(d);
+  const trio = tablet && submittedFit && !core.options().reduceMotion;
   if (!state || hand?.kind !== 'hand' || hand.op !== FIRST || state.charges.reroll !== 1
       || !core.handSubmittedPair() || facts.handDetail || d.command().rest || d.caption || state.build.banished.length
-      || (tablet ? !d.field || !partners(core, hand.cards) : core.store.textSizePct() !== 125 || d.field)) return;
+      || (tablet ? !d.field || (!trio && !partners(core, hand.cards)) : core.store.textSizePct() !== 125 || d.field)) return;
   return { state, hand, cards: hand.cards.slice(), rows: structuredClone(handCards(laid.elements)),
-    tablet,
+    tablet, trio,
     calm: core.options().reduceMotion, slots: slotStamp(choiceSlots(laid, true)),
     layout: core.layout(), win: core.window(), source: d.room.file, turns: core.turnsLaid() };
 }
 type Deal = NonNullable<ReturnType<typeof deal>> & { native?: E[] };
 type PaidCard = Deal['cards'][number];
+// The submitted Tracery deal stacks its two plates. The replacement
+// has taller stock faces: use Cove's side-by-side placement for the
+// locked frames. Aisle must independently produce this exact pair again
+// at rest before any paid press or detail can inherit the gear.
+function replacementPair() {
+  const teacher = loadedLayout(screens[0], HAND_MOMENTS.first, family, handRoomPct());
+  if (!teacher) return;
+  const pair = platesOf(structuredClone(teacher.elements));
+  const first = pair[0]?.plate, tools = pair[1]?.plate;
+  if (!first?.box || !tools?.box || !same(pair.flatMap(p => p.lines.map(l => l.text_key)), [FIRST_CARD, CARD_TOOLS])) return;
+  const gap = rules.shapes.ipad.gap_min;
+  first.box[0] = middle - (w(first) + gap + w(tools)) / 2;
+  tools.box[0] = end(first) + gap;
+  tools.box[1] = y(first);
+  return [first, tools];
+}
 function upgrade(state: Deal['state'], card: PaidCard) {
   const held = state.build.weapons;
   return !card.isNew && card.kind === 'weapon' && !!card.item && !card.held && held.length === FIRST
@@ -1098,7 +1130,9 @@ function upgrade(state: Deal['state'], card: PaidCard) {
 }
 function replacement(state: Deal['state'], cards: PaidCard[], core: Core, native = false) {
   if (cards.some(c => c.held || !c.item || c.item === state.meta.start.loan)) return false;
-  if (cards.every(c => c.isNew)) return !native;
+  if (cards.every(c => c.isNew)) return !native || (cards.length === 3 && state.build.weapons.length === FIRST
+    && !state.build.relics.length && new Set(cards.map(c => c.item)).size === cards.length
+    && cards.every(c => c.kind === 'weapon' && c.rank === FIRST && c.item !== state.build.weapons[0]?.item));
   const [left, middle, right] = cards;
   return core.window().deviceScale === 1 && core.layout().family === family && core.layout().scale === 1
     && cards.length === 3 && !!left && !!middle && !!right && left.isNew && left.kind === 'weapon' && left.rank === FIRST
@@ -1226,6 +1260,10 @@ function paidFit(ordinary: File, d: Draw, renewal?: Redraw, aisle?: File) {
       if (!start || (start.native && hand.cards.every(c => c.isNew)) || !touch || proof?.ride !== facts || !finger(core, input)
           || touch.on?.id !== 'run.card.tool_reroll' || !touch.on.enabled) return null;
       paid = { ...start, next: hand.cards, identities: hand.cards.slice(), guard: hand.inputFrom, stamp: weaponStamp(core) };
+      if (start.trio) {
+        if (!tablet || !hand.cards.every(c => c.isNew)) return null;
+        paid.native = replacementPair();
+      }
     }
     if (before.some((c, i) => c !== paid!.cards[i])) return null;
   } else if (m.before || m.by || m.parts.swap !== null) return null;
@@ -1350,7 +1388,7 @@ function plan(ordinary: File, draw: Draw, keyOf: (file: File) => string, project
         if (shown && !projecting) {
           latest.set(facts, frame);
           landings.set(frame, { core, page, targets, origin: { layout, source }, weapon: weaponRest(laid, draw, page),
-            deal: deal(laid, draw),
+            deal: deal(laid, draw, !!field),
             valid: () => shown && intact(),
             continuous: () => shown && continuous() });
         }
