@@ -198,6 +198,11 @@ it.each(cases)('earned pair through paid redraw quiet=$calm text=$pct', async ({
     const mixed = ['longbow', 'greatsword', 'relic_lodestone'];
     const page = () => layout(sink.rendered!);
     const first = page();
+    const gear = (p: typeof first) => {
+      const sword = read(sink.rendered!, 'greatsword', 0).art.filter(a => p.slots[0] && inside(a.box, p.slots[0]));
+      return { slots: p.slots, ranks: p.ranks, sword };
+    };
+    const openingGear = pct !== 125 ? gear(first) : null;
     const boxes = pct === 100 ? [24, 354, 684].map(x => [x, 313.5, 316, 285])
       : pct === 125 ? [[19, 309.5, 324, 296.5], [357, 309.5, 324, 296.5], [695, 309.5, 310, 296.5]]
         : [[24, 293, 481, 108], [24, 421, 481, 116], [24, 557, 481, 108], [519, 293, 481, 372]];
@@ -248,13 +253,14 @@ it.each(cases)('earned pair through paid redraw quiet=$calm text=$pct', async ({
     send(2);
     frame();
     const snaps = [];
-    const holdPair = pct === 100 && !calm;
+    const holdPair = pct === 100;
     for (let i = 0; i < handLimit() && c.ui().handMoment?.name !== 'rest'; i++) {
       const m = c.ui().handMoment!;
       const phase = m.name !== 'swap' ? m.name : m.parts.swap! < .5 ? 'old' : 'new';
       const p = page();
-      if (holdPair) expect(who(), phase + ':' + m.step).toEqual([]);
+      if (pct !== 125) expect(who(), phase + ':' + m.step).toEqual([]);
       snaps.push({ phase, step: m.step, total: p.total, faces: p.faces, tools: p.tools, slots: p.slots,
+        gear: pct !== 125 ? gear(p) : null,
         lessons: p.lessons, icons: p.icons, pair: c.handSubmittedPair() });
       frame();
     }
@@ -268,14 +274,20 @@ it.each(cases)('earned pair through paid redraw quiet=$calm text=$pct', async ({
       expect(rest.lessons).toEqual(first.lessons);
     }
     if (pct !== 125) {
+      if (!holdPair) {
+        expect(rest.lessons).toEqual([{ key: FIRST_CARD, panel: [306.5, 209, 411, 48], line: [336.5, 209, 351, 48] }]);
+      }
+      expect(first.slots.map(xywh)).toEqual([104, 154].flatMap(y =>
+        Array.from({ length: 6 }, (_, i) => [10 + 48 * i, y, 44, 44])));
+      expect(openingGear?.sword).toEqual([{ box: { x: 14, y: 108, width: 36, height: 36 }, clear: true, alpha: 1 }]);
       const incorrect = snaps.filter((s, i) => {
         const old = i < 8, ref = old ? first : rest;
-        const keys = old ? [] : [FIRST_CARD];
         expect([s.phase, s.step, s.faces.map(f => f.name)]).toEqual([
           old ? 'old' : i < 15 ? 'new' : 'settle', i < 15 ? i : i - 15, ref.faces.map(f => f.name)]);
         expect(s.phase === 'old').toBe(old);
         if (holdPair) expect(s.lessons, s.phase + ':' + s.step).toEqual(first.lessons);
-        else expect(s.lessons.map(l => l.key)).toEqual(keys);
+        else expect(s.lessons, s.phase + ':' + s.step).toEqual(rest.lessons);
+        expect(s.gear, s.phase + ':' + s.step).toEqual(openingGear);
         expect(s.tools).toEqual(first.tools);
         expect(s.faces.map(f => f.box)).toEqual(boxes);
         expect(s.faces.map(f => f.pips)).toEqual(ref.faces.map(f => f.pips));
@@ -283,6 +295,7 @@ it.each(cases)('earned pair through paid redraw quiet=$calm text=$pct', async ({
           || s.faces.some((f, j) => f.interior !== 0 || f.rim !== Number(old || j !== 1));
       });
       expect.soft(incorrect.map(s => [s.phase, s.step, s.total])).toEqual([]);
+      expect(gear(rest)).toEqual(openingGear);
     }
     const unique = [...new Set(snaps.map(s => JSON.stringify([s.phase, s.total, s.faces.map(f => f.box),
       s.tools, s.slots.length, s.lessons.map(l => l.key), s.icons.map(k => k.alpha), s.pair])))];
