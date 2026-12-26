@@ -611,6 +611,19 @@ export function paidChoice(file: File, d: Draw): File {
   return paid && sameRedraw(d, paid) ? departure(file, d, paid) : file;
 }
 
+// The copy travels up and left. Its top must stay below the lesson until
+// its shrinking right edge clears the plate. Keep the straight flight if
+// it already does. Otherwise bend the rise through that padded corner:
+// leave ** power = rise. Both axes still ease to rest at the same time.
+function pastLesson(from: number[], to: number[], plate: E, s: number) {
+  const edge = from[0] + from[2], endEdge = to[0] + to[2];
+  const left = x(plate) - clear, bottom = foot(plate) + clear;
+  if (edge <= left || endEdge >= left || from[1] <= bottom || to[1] >= bottom) return s;
+  const leave = (edge - left) / (edge - endEdge);
+  const rise = (from[1] - bottom) / (from[1] - to[1]);
+  return leave <= rise ? s : s ** (Math.log(rise) / Math.log(leave));
+}
+
 function departure(file: File, d: Draw, paid?: Redraw): File {
   const { core, facts, state } = d, m = facts.handMoment, hand = state?.run.overlay, input = d.command();
   if (!state || state !== core.state() || facts !== core.ui() || hand?.kind !== 'hand' || hand.banishAsk !== null
@@ -661,7 +674,9 @@ function departure(file: File, d: Draw, paid?: Redraw): File {
     const to = flightArtBox(m, state, file.elements, start.source, art, target);
     if (!to) return file;
     const s = t * t * (3 - 2 * t);
-    cue.box = art.from.map((a, i) => a + (to[i] - a) * s);
+    const upper = paid && start.body ? platesOf(start.body)[0]?.plate : null;
+    const rise = upper ? pastLesson(art.from, to, upper, s) : s;
+    cue.box = art.from.map((a, i) => a + (to[i] - a) * (i === 1 ? rise : s));
   }
   const posed = slotLit ? file : choiceBody(file, d, start, target.to);
   return { ...posed, elements: [...posed.elements, cue] };
