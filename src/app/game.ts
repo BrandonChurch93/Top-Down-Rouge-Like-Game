@@ -926,16 +926,22 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * are not left out, since the core tells the view of a Text size changed inside a ride at the change itself.
    * To hold the window's own alone, that telling must wait for its layouts: a change of the core, a row of its own.
    */
-  let barsComing = false;
-  let barsTries = 0;
-  let barsLeft = 0;
+  // A resize can change the required files before the first screen stands.
+  // Keep the old request (or its retry clock) for a turn back, not as a gate on the new view.
+  const barRequests = new Map<string, { coming: boolean; tries: number; left: number }>();
   function barsStand(): boolean {
     const family = core.layout().family;
     const pct = core.store.textSizePct();
     if (barsHeld(family, pct)) return true;
-    if (barsComing || barsLeft > 0) return false;
-    barsComing = true;
-    const coming = holdBars(family, pct).then(() => { barsTries = 0; }, () => { barsTries += 1; barsLeft = waitAfter(barsTries); }).then(() => { barsComing = false; });
+    const key = family + ':' + pct;
+    const request = barRequests.get(key) ?? { coming: false, tries: 0, left: 0 };
+    if (request.coming || request.left > 0) return false;
+    request.coming = true;
+    barRequests.set(key, request);
+    const coming = holdBars(family, pct).then(
+      () => { barRequests.delete(key); },
+      () => { request.coming = false; request.tries += 1; request.left = waitAfter(request.tries); },
+    );
     pending.add(coming);
     void coming.finally(() => pending.delete(coming));
     return false;
@@ -1210,7 +1216,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** Once a picture: the clocks of the files that did not come run, and what a ride still waits for is asked and read. */
   function tendForms(): void {
     forms.picture();
-    if (barsLeft > 0) barsLeft -= 1;
+    if (barRequests.size) for (const request of barRequests.values()) if (request.left > 0) request.left -= 1;
     // THE PLATE'S FORM IS HELD BEFORE A PRESS CAN BE MADE (row O1494 (A); floor reader 4's page check
     // tests/app/net-gone-press-check.mjs): R119 (b) lays the plate over the screen when a land does not come at
     // the press of a ride, and the plate's own form is a file of the site like every layout. Asked for at that
