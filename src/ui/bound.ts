@@ -20,7 +20,7 @@ import { KEPT_SCREEN, bindKept, keptMoment } from './kept-notice';
 import { loadedLayout } from './layouts';
 import type { LayoutElement, LayoutFile } from './layouts';
 import type { RunUiFacts } from './run-moments';
-import { secondTransept } from './lay-second-transept';
+import { openingTransept, secondTransept } from './lay-second-transept';
 import { ordinaryTransept125 } from './lay-transept125';
 import { ordinaryTransept150 } from './lay-transept150';
 import { uprightGear } from './lay-upright-gear';
@@ -125,8 +125,15 @@ export function bound(screen: string, file: LayoutFile, state: State | null, ui:
     return projected;
   }
   if (live && state && file.shape === 'sideways_phone' && file.text_scale === 1 &&
-      state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 2 && screen === file.screen_id)
+      state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 2 && screen === file.screen_id) {
+    if (route === 'presenter' && typeof upright === 'function' && screen === HAND_STANDARD.id &&
+        (ui as RunUiFacts).handMoment?.name === 'entrance' && !underTrouble(sibling)) {
+      const projected = openingTransept(file, ordinary, state, ui as RunUiFacts, sibling, view, flashing);
+      if (projected !== ordinary) upright(ordinary);
+      return projected;
+    }
     return secondTransept(file, ordinary, state, ui as RunUiFacts, sibling, view, flashing);
+  }
   return ordinary;
 }
 

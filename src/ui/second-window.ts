@@ -6,12 +6,12 @@ import type { State } from '../sim/contract/index';
 import { firstHandLesson } from './binders/first-hand-lesson';
 import { clerestoryCards, clerestoryLook } from './binders/level_up';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS } from './binders/teach_captions';
-import { HAND_STANDARD } from './flow';
+import { HAND_STANDARD, runScreen } from './flow';
 import { loadedLayout, type LayoutFile } from './layouts';
 import { LiveLesson, type RunUiFacts } from './run-moments';
-import { blockRect, referenceSize, type WindowLayout } from './window-rule';
+import { blockRect, layoutWindow, referenceInsets, referenceSize, type WindowLayout } from './window-rule';
 import type { Composed } from './compose';
-import { referenceEarn } from './transept-reference';
+import { referenceEarn, referenceGrid } from './transept-reference';
 
 type Visit = {
   retire(): void;
@@ -29,6 +29,37 @@ export function secondRoom(ui: RunUiFacts, state: State, source: LayoutFile, vie
 }
 export function secondOffer(ui: RunUiFacts, elements: LayoutFile['elements']) { return visits.get(ui)?.offer(elements); }
 export function declineSecond(ui: RunUiFacts) { visits.get(ui)?.retire(); }
+
+// Geometry only. Before the first paint there cannot be a visit. At
+// equality, however, only an already painted opening can still qualify.
+export function secondOpeningRoom(ui: RunUiFacts, state: State, source: LayoutFile) {
+  const deal = state.run.overlay, m = ui.handMoment, lesson = ui.lesson;
+  if (deal?.kind !== 'hand' || deal.handNo !== 2 || deal.op !== 1 || deal.banishAsk !== null ||
+      deal.level !== state.xp.level || state.xp.handsShown !== deal.handNo || state.xp.handQueue.length ||
+      !state.meta.start.firstRun || state.meta.start.modelWay || state.meta.capRow.name !== 'phone' ||
+      state.run.end || state.run.pause || state.run.frozen || ui.controllerLost || ui.handFocus ||
+      ui.handLessonBefore || ui.handDetail || ui.handMode !== 'pick' || ui.handOpen !== null ||
+      ui.handChain?.from !== 1 || ui.handChain.to !== 1 || lesson?.device !== 'touch' || ui.toolKeys !== undefined ||
+      !ui.lessonsSeen?.includes(FIRST_CARD) || ui.lessonsSeen.includes(CARD_TOOLS) ||
+      !clerestoryLook(ui) || !ui.look || !clerestoryCards(deal.cards) ||
+      m?.name !== 'entrance' || m.before !== null || m.by !== null || m.chosen !== null ||
+      m.step === null || m.steps === null || !Number.isInteger(m.step) || !Number.isInteger(m.steps) ||
+      m.step < 0 || m.step >= m.steps || m.parts.swap !== null || m.parts.flight !== null || m.parts.slotLit ||
+      m.parts.cards.length !== deal.cards.length || m.parts.cards.some(p => p.fall !== 0 || p.pulse !== null) ||
+      state.run.gateTick > deal.inputFrom || (state.run.gateTick === deal.inputFrom && !visits.get(ui)?.opening())) return null;
+  const live = LiveLesson.geometry(lesson, state, ui);
+  if (live?.textPct !== 100 || live.layout.family !== 'sideways_phone') return null;
+  const { layout, window: win } = live, ref = referenceSize(layout.family), screen = runScreen(state, ui);
+  if (screen.id !== HAND_STANDARD.id || screen.moment !== HAND_STANDARD.moment ||
+      source !== loadedLayout(screen.id, HAND_STANDARD.moment, layout.family, 100) || 'lessonLane' in source ||
+      !win.touch || win.deviceScale !== ref.pxPerPt || layout.pxPerUnit !== ref.pxPerPt ||
+      win.width !== ref.width * ref.pxPerPt || win.height !== ref.height * ref.pxPerPt ||
+      JSON.stringify(layout) !== JSON.stringify(layoutWindow(win))) return null;
+  const inset = referenceGrid(layout), sides = referenceInsets(layout.family);
+  if ((win.name !== null && !(inset && win.name === 'phoneSideways')) ||
+      (['top', 'right', 'bottom', 'left'] as const).some(s => win.insets[s] !== (inset ? sides[s] : 0))) return null;
+  return layout;
+}
 
 export function secondEntrance(c: Core): Visit | null {
   const state = c.state(), deal = state?.run.overlay;
