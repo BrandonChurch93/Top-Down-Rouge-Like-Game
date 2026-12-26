@@ -6,6 +6,7 @@ import type { State } from '../sim/contract/index';
 import { LiveLesson, type RunUiFacts } from './run-moments';
 import { oneOpen } from './binders/hand-detail';
 import { settingNumber } from '../data/index';
+import { views } from '../data/views';
 import styles from '../data/ui/styles.json';
 import { SKIP_FLOOR_XP } from '../sim/cards/index';
 import { toolTold, type ToolTold } from '../sim/cards/told';
@@ -13,11 +14,12 @@ import { iconWidth } from './beside';
 import { bindHud } from './bind';
 import { firstHandLesson, handLessonPlates, handRoom, handRoomFile, handRoomPct } from './binders/first-hand-lesson';
 import { captureHandFaces } from './binders/g2/hand-face';
-import { handCards, handRestStrip } from './binders/hand-parts';
-import { clerestoryCards, MUTATION_TAG } from './binders/level_up';
+import { entranceTravel, handCards, handParts, handRestStrip } from './binders/hand-parts';
+import { clerestoryCards, clerestoryLook, layPaint, MUTATION_TAG } from './binders/level_up';
 import { FIRST_CARD, CARD_TOOLS, HAND_MOMENTS, platesOf, screens } from './binders/teach_captions';
 import type { Line } from './card-lines';
 import { formMoment, HAND_STANDARD, runScreen } from './flow';
+import { lightXp } from './hand-xp';
 import { itemOf, showItem } from './item-art';
 import { COMMITTED, frameIn } from './kit-register';
 import plan from './lay-hand.inputs.json';
@@ -28,7 +30,7 @@ import { kitInset } from './sheet-inset';
 import { capsOf, deepTail, inkRow, lineBase, stemRows } from './strip-words';
 import { blockRect, designBox, layoutWindow, pinnedRect, referenceInsets, type Pin, type WindowLayout } from './window-rule';
 import { hasWords, words } from './words';
-import { referenceEarn } from './transept-reference';
+import { referenceEarn, referenceGrid } from './transept-reference';
 import { spentPublication } from './transept-publication';
 import { touchLesson } from './lay-transept-lesson';
 
@@ -298,26 +300,7 @@ export function buildTransept125(original: LayoutFile, draw: CisternDraw, retain
   let lessonPlate: E | null = null;
   let lane: Lane125;
   if (hand.handNo === 2) {
-    // The pair was printed on the first hand. With both lessons spent
-    // the next deal needs neither a plate nor a reserved empty row.
-    need(hand.level === 3 && state.xp.level === 3 && state.xp.handsShown === 2
-      && state.meta.capRow.name === 'phone' && ui.handChain?.from === 1 && ui.handChain.to === 1
-      && clerestoryCards(hand.cards) && Number.isInteger(ui.handOpen)
-      && ui.lessonsSeen?.includes(FIRST_CARD) && ui.lessonsSeen.includes(CARD_TOOLS)
-      && due === null && !platesOf(original.elements).length, 'outside second earn');
-    if (inset) spentPublication(lay);
-    lane = (title, pill, gearEnd, gearFoot) => {
-      // No caption or phantom lesson lane. Balance pill-to-tag against
-      // frame-to-count without lifting a single tag into the carried gear.
-      // On the reference inset the returned touch hint, not the tag,
-      // supplies the upper edge even when an inspection borrows its room.
-      if (inset) return spentHint(file, lay, title, pill, gearEnd, gearFoot);
-      const tag = half(Math.max(gearFoot + clear, foot(pill) + guard));
-      pill.box![1] += tag - guard - foot(pill);
-      need(pill.box![0] >= gearEnd + clear, 'level over gear');
-      for (const e of [title, pill]) rows(e, file);
-      return { upper: guard, tag, rail: 0 };
-    };
+    lane = spentLane(file, original, state, ui, lay, inset, due);
   } else {
     ({ lane, plate: lessonPlate } = firstLane125(file, original, lay, due, inset));
   }
@@ -362,6 +345,31 @@ export function buildTransept125(original: LayoutFile, draw: CisternDraw, retain
 
 type Lane125 = (title: E, pill: E, gearEnd: number, gearFoot: number, far: number) =>
   { upper: number; tag: number; rail: number; hint?: E[] };
+
+function spentLane(file: LayoutFile, original: LayoutFile, state: State, ui: RunUiFacts, lay: WindowLayout,
+    inset: boolean, due: ReturnType<typeof firstHandLesson>): Lane125 {
+  const hand = state.run.overlay;
+  // The pair was printed on the first hand. With both lessons spent
+  // the next deal needs neither a plate nor a reserved empty row.
+  need(hand?.kind === 'hand' && hand.handNo === 2 && hand.level === 3 && state.xp.level === 3 && state.xp.handsShown === 2
+    && state.meta.capRow.name === 'phone' && ui.handChain?.from === 1 && ui.handChain.to === 1
+    && clerestoryCards(hand.cards) && Number.isInteger(ui.handOpen)
+    && ui.lessonsSeen?.includes(FIRST_CARD) && ui.lessonsSeen.includes(CARD_TOOLS)
+    && due === null && !platesOf(original.elements).length, 'outside second earn');
+  if (inset) spentPublication(lay);
+  return (title, pill, gearEnd, gearFoot) => {
+    // No caption or phantom lesson lane. Balance pill-to-tag against
+    // frame-to-count without lifting a single tag into the carried gear.
+    // On the reference inset the returned touch hint, not the tag,
+    // supplies the upper edge even when an inspection borrows its room.
+    if (inset) return spentHint(file, lay, title, pill, gearEnd, gearFoot);
+    const tag = half(Math.max(gearFoot + clear, foot(pill) + guard));
+    pill.box![1] += tag - guard - foot(pill);
+    need(pill.box![0] >= gearEnd + clear, 'level over gear');
+    for (const e of [title, pill]) rows(e, file);
+    return { upper: guard, tag, rail: 0 };
+  };
+}
 
 function spentHint(file: LayoutFile, lay: WindowLayout, title: E, pill: E, gearEnd: number, gearFoot: number) {
   const k = lay.pxPerUnit, size = (f.hint_pt[1] - f.hint_pt[0]) * scale;
@@ -465,15 +473,17 @@ export function pockets(file: LayoutFile, lay: WindowLayout, faces: Face[], card
 }
 
 function table125(file: LayoutFile, state: State, ui: RunUiFacts, lay: WindowLayout, wave: LayoutFile,
-    lane: Lane125, inset: boolean, ordinary = false) {
+    lane: Lane125, inset: boolean, ordinary = false, entranceFlash?: string) {
   const hand = state.run.overlay, m = ui.handMoment, k = lay.pxPerUnit;
-  need(hand?.kind === 'hand' && (m?.name === 'rest' || (ordinary && m == null)), 'not a resting hand');
+  need(hand?.kind === 'hand' && (m?.name === 'rest' || (ordinary && m == null)
+    || (!ordinary && hand.handNo === 2 && m?.name === 'entrance' && entranceFlash !== undefined)), 'outside hand');
   if (ordinary) need(hand.handNo === 1 && hand.op === 1 && k === 1 && lay.family === family
     && lay.widthPx === W && lay.heightPx === H && file.text_scale === scale
     && (ui.handMode === 'pick' || ui.handMode === 'hold' || ui.handMode === 'banish'), 'ordinary hand');
   const strip = structuredClone(wave.elements.filter(e => !!e.pin));
   bindHud(strip, state);
-  const on = handRestStrip(strip), slots = on.filter(e => /^(weapon|relic) slot /.test(e.name));
+  const on = m?.name === 'entrance' ? strip : handRestStrip(strip);
+  const slots = on.filter(e => /^(weapon|relic) slot /.test(e.name));
   const pause = on.find(e => e.role === 'pause')!, xp = on.find(e => e.part === 'bar.xp.track')!;
   const [field, dim] = structuredClone(file.elements.slice(0, 2));
   need(field.bleed && dim.dim === 'play' && pause && xp && slots.filter(e => !e.hidden && e.part === 'slot.hud').length === 12,
@@ -570,6 +580,54 @@ function table125(file: LayoutFile, state: State, ui: RunUiFacts, lay: WindowLay
     { name: 'head plate', fill: p.plate_fill, radius: p.plate_radius_pt,
       box: [(W - tw) / 2, margin - titlePad, tw, ink + 2 * titlePad] }, title, pill,
     ...(ui.handDetail ? [] : hint), ...cards, ...tools];
+  if (m?.name === 'entrance') {
+    // Measure the entire table, including the unshown inspections, before
+    // borrowing its lanes. Leave the submitted deal and its owners alone.
+    lightXp(xp, m.parts.xpPulse, entranceFlash);
+    const ceiling = title.box![1] - (margin - pinned(xp, lay).b);
+    const travel = entranceTravel(elements, title, [cards[0]], ceiling, W, countTop - clear, capsOf);
+    need(travel, 'missing entrance room');
+    travel.rises = cards.map(() => travel.rises[0]);
+    layPaint(elements, travel, row => row.children!.filter(e => e.part === 'pips'));
+    const posed = handParts(elements, m.parts, entranceFlash !== views.hitFlashMostPerS.order[0], m, capsOf, travel);
+    // Round only the remaining trip, not the half-point resting lane.
+    for (const row of handCards(posed)) row.box![1] = top + Math.round((row.box![1] - top) * k) / k;
+
+    // The heading moves independently of the HUD. Centre its backing on
+    // the eased box; roll the number inside the stationary pill.
+    const shade = elements.find(e => e.name === 'head plate')!;
+    const light = m.stage.words?.light ?? 0;
+    if (!light) shade.hidden = pill.hidden = true;
+    else {
+      const [x, y, width, height] = posed[elements.indexOf(title)].box!;
+      const h = shade.box![3] * height / L;
+      shade.box = [x, y + (height - h) / 2, width, h];
+      shade.opacity = pill.opacity = light;
+      const roll = m.parts.roll, old = roll < .5;
+      if (old) pill.vars = { run_level: hand.level - 1 };
+      if (roll > 0 && roll < 1) {
+        // Anchor the outgoing line to the top and the incoming line to
+        // the bottom, moving inside the leading of the stationary pill.
+        const [, , width, height] = pill.box!, air = height - pill.size!;
+        const inset = air * Math.abs(.5 - roll);
+        const label = { ...pill, name: 'head level', valign: old ? 'top' : 'bottom',
+          box: [0, old ? inset : 0, width, height - inset] };
+        delete label.part;
+        delete label.opacity;
+        delete pill.text_key;
+        delete pill.vars;
+        pill.children = [label];
+      }
+    }
+    for (const part of hint) {
+      if (!m.parts.tools) part.hidden = true;
+      else part.opacity = m.parts.tools;
+    }
+    // Cover the row and tools at full light. A disabled skin would halve
+    // the children's scheduled light. Only rest uncovers these controls.
+    posed.push({ name: 'entrance cover', dim: 'panel', light: 1 });
+    return { elements: posed, cards, tools, sheets, hosts };
+  }
   return { elements, cards, tools, sheets, hosts };
 }
 
@@ -663,9 +721,39 @@ function firstTable125(file: LayoutFile, state: State, ui: RunUiFacts, lay: Wind
 }
 
 export function ordinaryTransept125(source: LayoutFile, ordinary: LayoutFile, state: State,
-    ui: RunUiFacts, route: 'live' | 'driven'): LayoutFile {
+    ui: RunUiFacts, route: 'live' | 'driven', flashing?: string): LayoutFile {
   try {
     const h = state.run.overlay, m = ui.handMoment, mode = ui.handMode, i = ui.handOpen;
+    if (route === 'live' && h?.kind === 'hand' && h.handNo === 2 && m?.name === 'entrance') {
+      const share = (n: number) => Number.isFinite(n) && n >= 0 && n <= 1;
+      if (h.op !== 1 || h.banishAsk !== null || state.xp.handQueue.length || state.run.pause || state.run.end
+          || state.run.frozen || !state.meta.start.firstRun || state.meta.start.modelWay || ui.controllerLost
+          || ui.handFocus || ui.handLessonBefore || ui.handDetail || i !== 0 || mode !== 'pick'
+          || ui.lesson?.device !== 'touch' || ui.toolKeys !== undefined || !clerestoryLook(ui) || !ui.look
+          || m.before !== null || m.chosen !== null || m.by !== null || m.step === null || m.steps === null
+          || !Number.isInteger(m.step) || !Number.isInteger(m.steps) || m.step < 0 || m.step >= m.steps
+          || m.parts.swap !== null || m.parts.flight !== null || m.parts.slotLit !== false || m.parts.cards.length !== h.cards.length
+          || m.parts.cards.some(c => c.fall !== 0 || c.pulse !== null || !share(c.light) || !share(c.rise))
+          || ![m.parts.field, m.parts.roll, m.parts.tools, m.stage.centre].every(share)
+          || (m.parts.xpPulse !== null && (!share(m.parts.xpPulse) || m.parts.xpPulse === 1))
+          || (m.stage.words !== null && (!share(m.stage.words.light) || !share(m.stage.words.fall)))
+          || !views.hitFlashMostPerS.order.some(value => value === flashing)) return ordinary;
+      const geometry = LiveLesson.geometry(ui.lesson, state, ui);
+      if (geometry?.textPct !== 125) return ordinary;
+      const { layout: lay, window: win } = geometry, inset = referenceGrid(lay), sides = referenceInsets(family);
+      const { id, moment } = runScreen(state, ui);
+      if (!win.touch || win.deviceScale !== 3 || win.width !== W * 3 || win.height !== H * 3
+          || lay.family !== family || lay.pxPerUnit !== 3 || !same(lay, layoutWindow(win))
+          || (win.name !== null && !(inset && win.name === 'phoneSideways'))
+          || (['top', 'right', 'bottom', 'left'] as const).some(s => win.insets[s] !== (inset ? sides[s] : 0))
+          || id !== HAND_STANDARD.id || moment !== HAND_STANDARD.moment || 'lessonLane' in source
+          || source !== loadedLayout(id, moment, family, 125) || !oneOpen(source.elements)) return ordinary;
+      const wave = loadedLayout('hud', 'hud_wave', family, 125);
+      if (!wave || wave.text_scale !== scale) return ordinary;
+      const lane = spentLane(source, ordinary, state, ui, lay, inset, firstHandLesson(state, ui));
+      const { elements } = table125(source, state, ui, lay, wave, lane, inset, false, flashing);
+      return { ...ordinary, elements };
+    }
     if (h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 1 || h.level !== 2 || state.xp.level !== h.level
         || state.xp.handsShown !== 1 || state.xp.handQueue.length || state.run.pause || state.run.end || state.run.frozen
         || ui.controllerLost || ui.handFocus || ui.handLessonBefore || ui.lesson?.device !== 'touch'

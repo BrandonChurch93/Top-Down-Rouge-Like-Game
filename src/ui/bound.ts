@@ -113,7 +113,7 @@ export function bound(screen: string, file: LayoutFile, state: State | null, ui:
   if (route === 'presenter' && (upright === 'driven' || typeof upright === 'function') && live && state
       && screen === file.screen_id && file.shape === 'sideways_phone' && file.text_scale === 1.25
       && (screen === HAND_STANDARD.id || screen === 'banish_confirm') && !underTrouble(sibling)) {
-    const projected = ordinaryTransept125(file, ordinary, state, ui as RunUiFacts, upright === 'driven' ? 'driven' : 'live');
+    const projected = ordinaryTransept125(file, ordinary, state, ui as RunUiFacts, upright === 'driven' ? 'driven' : 'live', flashing);
     if (projected !== ordinary && typeof upright === 'function') upright(ordinary);
     return projected;
   }
