@@ -582,9 +582,27 @@ export function handParts(elements: LayoutElement[], shares: HandShares | null |
       // P9: the final choice retires the decorated banner with its words.
       // Keep the roots for layout. The crest passes its light to both sprigs
       // and the seal; generated headings already supply their own fade.
-      if (frame?.name !== 'choice' || word.name !== 'title banner word') continue;
+      if (frame?.name !== 'choice') continue;
       const light = words?.light ?? NONE;
       if (light === WHOLE) continue;
+      if (word.name === 'panel head word') {
+        const panel = elements.find(el => el.name === 'panel' && el.part === 'panel.frame' && el.children?.includes(word));
+        if (!panel?.box || !panel.children) continue;
+        for (const part of panel.children) {
+          if (part.name === 'panel head crest' || part.name === 'panel head rule')
+            made.set(part, lit(part, light));
+        }
+        // On the upright phone the centre returns as the play dim lifts.
+        // Opacity cascades: keep the panel's place and depth marks, but
+        // give only its painted frame the remaining share of that dim.
+        if (stage.centre > NONE) {
+          const { children, box, ...face } = panel;
+          const skin = { ...face, name: 'panel face', box: [NONE, NONE, box[WIDTH]!, box[HEIGHT]!] };
+          made.set(panel, { name: panel.name, box, children: [lit(skin, WHOLE - stage.centre), ...remade(children, made)] });
+        }
+        continue;
+      }
+      if (word.name !== 'title banner word') continue;
       for (const part of headingRow(elements, word) ?? []) {
         if (part.name === 'title banner plate' || part.name === 'title banner crest')
           made.set(part, { ...part, opacity: (part.opacity ?? WHOLE) * light });
