@@ -630,7 +630,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const priorScreens = new WeakMap<Composed, string>();
   // The inert page kept while a death HUD or result loads still uses the
   // window it was composed in, even after more than one physical resize.
-  let deathPage: { page: Composed; owner: NonNullable<ReturnType<Core['state']>>; source: WindowSpec } | null = null;
+  let deathPage: { page: Composed; owner: NonNullable<ReturnType<Core['state']>>; source: WindowSpec;
+    name: string; form: LayoutFile; family: Family } | null = null;
   // Geometry only, across input changes. Never use this set to own a
   // mouse landing or a receipt. Only a normal returned draw records hits.
   const fittedFirstHands = new WeakSet<Composed>();
@@ -1891,7 +1892,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     composed = next;
     deathPage = followsPage && !driven && !plated && !fades && state !== null
       && (screen.id === 'hud' || screen.id === 'boss_bar' || screen.id === 'revive_prompt')
-      ? { page: next, owner: state, source: core.window() } : null;
+      ? { page: next, owner: state, source: core.window(), name: stands, form: laid, family: lay.family }
+      : !plated && !fades && screen.id === 'defeat' && state && deathPage?.owner === state && !shownResults.has(state)
+        ? deathPage : null;
     if (!driven && !plated && !fades && !troubled) priorScreens.set(next, screen.id);
     upright.installed(next);
     handInput.installed(next, portrait?.kind === 'install');
@@ -1904,6 +1907,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!plated && !core.fixed() && state !== null && ((facts as RunUiFacts).resultsRise ?? null) !== null) {
       const [resting, view, flashing, review, over] = [atRest(facts), core.view(), core.flashing(), core.review, core.state() !== null];
       risen = () => {
+        // A key can compose Defeat before its first submit. If a second turn
+        // waits for another layout, keep the inert page, not that lookup.
+        // A submitted result or a press leaving it still waits whole (O1928).
+        if (deathPage?.owner === state && !shownResults.has(state) && core.state() === state && core.screen().id === 'defeat') {
+          composed = deathPage.page;
+          composedKey = '';
+          laidAs = deathPage.name;
+          laidNow = { laid: deathPage.form, family: deathPage.family };
+          return;
+        }
         let rest = bound(screen.id, room.file, state, resting, true, room.sibling, view, flashing);
         if (review !== null) rest = review.lay(rest, screen, sibling);
         // The save's banner stands on the results at rest as on their rise (above).
@@ -2289,7 +2302,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!driven && state && (beneath.id === 'defeat' || beneath.id === 'victory')
       && rendered && !physical && !stale && picture && picture === composed && laidAs === screenKey()
       && painter.root.visible && scene.root.visible && !target.context.lost() && !target.gl.isContextLost()
-      && !core.halted() && core.refused() === null && core.formRefused() === null) shownResults.add(state);
+      && !core.halted() && core.refused() === null && core.formRefused() === null) {
+      shownResults.add(state);
+      deathPage = null;
+    }
     if (beneathUndrawn && !stale && composed !== null && core.fading() === null && core.ui().controllerLost !== true && !core.halted() && core.refused() === null && core.formRefused() === null && laidAs === `${beneath.id}/${beneath.moment ?? beneath.id}`) beneathUndrawn = false;
   }
 
