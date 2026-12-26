@@ -403,7 +403,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // address. Nothing of this page's memory outlives it; the save was halted at the throw and wrote nothing
   // after it, and the launch opens it as any launch does. Undone by this one line.
   core.onRelaunch = () => { window.location.reload(); };
-  calm?.addEventListener('change', () => { guarded(() => { core.setDeviceReduceMotion(calm.matches); }); });
+  const onMotion = (): void => { if (calm) guarded(() => { core.setDeviceReduceMotion(calm.matches); }); };
+  calm?.addEventListener('change', onMotion);
   const scene = createLevelScene();
   // The painted world (kit/REQUESTS.md R8): the one install at boot; the land entered at a level's start, before
   // its scene is shown, and left at its end. The player's graphics quality is told to the scene at boot and at each change.
@@ -3729,7 +3730,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         // PICK (the order says "Resume is held"; exact-rules l.195 names no look for it): held as every press is
         // while the card is gone (`core.pressed` false: the press is dropped), and no new look is drawn for the
         // control; the screen over the world is drawn as it stands. Easiest to undo: this one line.
-        if (event !== 'lost') { void world.back().then((newest) => { if (newest) core.contextBack(); }); return; }
+        if (event !== 'lost') { void world.back().then((newest) => { if (newest && !dead) core.contextBack(); }); return; }
         retireTurn();
         if (physical) physical.shown = null;
         world.lost();
@@ -3779,11 +3780,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // 10:52 AM MT, (a)): the first composing asks the widths' table (src/ui/compose.ts), after the list waited
     // for above was taken. The screen is laid again with it, so a still taken at `ready` holds the words as they
     // are measured, and a press made at `ready` finds its control.
-    while (!twoParts && pending.size > 0) { await Promise.all([...pending]); paint(0); }
+    while (!twoParts && pending.size > 0) {
+      await Promise.all([...pending]);
+      if (dead) return;
+      paint(0);
+    }
     if (!driven) raf = requestAnimationFrame(loop);
     // The page is ready when its first screen stands (`kitHolds`), or the kit is whole, whichever is first.
     if (twoParts) await Promise.race([firstStands, kit.ready]);
-  })();
+  })().catch((error: unknown) => {
+    // A failed first submission can already own the page listeners and stage.
+    game.destroy();
+    throw error;
+  });
 
   const game: AppGame = {
     core,
@@ -3970,7 +3979,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       };
     },
     destroy() {
+      if (dead) return;
       dead = true;
+      // The context watch belongs to the page, not the renderer. Stop it
+      // before releasing anything that can signal a loss on this canvas.
+      const loaded = stage;
+      stage = null;
+      loaded?.context.stop?.();
+      calm?.removeEventListener?.('change', onMotion);
       cancelAnimationFrame(raf);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
@@ -3996,7 +4012,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // The paint's four Containers are the app's: let go after the painter has taken them out of its picture.
       for (const layer of Object.values(handPaint)) layer.destroy({ children: true });
       for (const layer of Object.values(chestPaint)) layer.destroy({ children: true });
-      stage?.renderer.destroy();
+      loaded?.renderer.destroy();
     },
   };
   return game;
