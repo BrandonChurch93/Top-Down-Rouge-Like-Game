@@ -1503,13 +1503,14 @@ function firstComputerCaption(elements: LayoutElement[], source: NonNullable<Bin
 }
 
 // Only the ordinary presenter knows whether it can lend the pinned rows
-// across a rounding gutter. On its private candidate require every rim:
+// across a rounding gutter or through the rise. Require every visible rim:
 // fittedNewCaptions replaces a row only after proving the tag fits.
 export function fitOpeningRims(elements: LayoutElement[], source: NonNullable<BindContext['carried']>,
-  state: State, cards: readonly HandCard[], layout: WindowLayout): boolean {
-  const rows = handCards(elements), { width, height } = referenceSize('computer');
-  fittedNewCaptions(elements, source, state, cards, false, width, height, layout);
-  return rows.length === cards.length && rows.every(row => !elements.includes(row));
+  state: State, cards: readonly HandCard[], layout: WindowLayout, entering = false): boolean {
+  const rows = entering ? elements.filter(isCard) : handCards(elements);
+  const { width, height } = referenceSize('computer');
+  fittedNewCaptions(elements, source, state, cards, entering, width, height, layout);
+  return rows.length === cards.length && rows.every(row => (entering && row.hidden) || !elements.includes(row));
 }
 
 function fittedNewCaptions(elements: LayoutElement[], source: NonNullable<BindContext['carried']>,

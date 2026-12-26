@@ -231,11 +231,13 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
   const { layout } = live;
   const rounded = !fullComputerBlock(layout);
   if (rounded && (mode !== 'pick' || question || m?.by !== null || !roundingGutter(layout))) return null;
+  // The first deal can show its homes before it can take input.
+  const opening = layout.scale < 1 && entering && m.by === null && mode === 'pick' && !question;
   // Below reference size the settled question must keep the guild's
   // card treatment. Never replace the strip on a raw fallback.
   if (layout.scale < 1 && (!presenter || (question && underlay !== 'guild') || live.window.deviceScale !== 1
-      || ui.lesson?.device !== 'keys' || m?.name !== 'rest' || ui.handLessonBefore
-      || h.op !== 1 || state.run.gateTick < h.inputFrom)) return null;
+      || ui.lesson?.device !== 'keys' || ui.handLessonBefore || h.op !== 1
+      || (!opening && (m?.name !== 'rest' || state.run.gateTick < h.inputFrom)))) return null;
   const due = firstHandLesson(state, ui), teachers = platesOf(file.elements);
   let list = file.elements;
   const keys = [FIRST_CARD, CARD_TOOLS];
@@ -288,7 +290,7 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
         // Only the question's dim may cross the rows, not the panel itself.
         || list.slice(dim + 1).some(e => e !== shade && lit(e) && underLesson([e], clear, e))) return null;
     const elements = [...list.slice(0, rack), ...gear, ...list.slice(rack)];
-    if (rounded && !fitOpeningRims(elements, source, state, h.cards, layout)) return null;
+    if ((rounded || opening) && !fitOpeningRims(elements, source, state, h.cards, layout, opening)) return null;
     // Toggling the tool off restores the charges lesson under the same pointer.
     // Use the final occupied row; move only the caption, never the targets.
     if (!armed && h.op === 1 && (reading === 'tool hold' || reading === 'tool banish')) {
