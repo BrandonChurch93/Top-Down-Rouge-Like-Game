@@ -465,7 +465,7 @@ function fit(ordinary: File, draw: Draw, projecting = false, entering = false, p
     if (!travel || !strike || !behind) return null;
     strike.box = [x(heading), titleTop - travel.drop, w(heading), h(heading)];
     behind.box = travel.peak;
-    const posed = boundHandFrame(body, m, { steady: false, travel });
+    const posed = boundHandFrame(body, m, { steady: core.options().reduceMotion, travel });
     const light = m.stage.words?.light ?? 0;
     if (!light) shade.hidden = pill.hidden = true;
     else {
@@ -503,8 +503,15 @@ export function traceryEntrance(ordinary: File, draw: Draw) {
       || hand.cards.some(c => c.held || !c.item || !c.isNew || c.item === state.meta.start.loan)) return null;
   const live = LiveLesson.geometry(facts.lesson, state, facts), input = draw.command();
   if (!live || live.layout !== core.layout() || live.window !== core.window() || live.textPct !== 125
-      || live.window.deviceScale !== 1 || core.options().reduceMotion
+      || live.window.deviceScale !== 1
       || !idle(input) || input.touch?.on !== null || !continuity(draw, input)) return null;
+  // The quiet entrance shares one fade. Require the actual resting
+  // positions and heading, never turn a moving deal into a still.
+  if (core.options().reduceMotion) {
+    const words = m.stage.words, light = words?.light ?? 0;
+    if ((words && (words.fall !== 1 || words.scale !== 1)) || m.parts.roll !== 1
+        || m.parts.tools !== light || m.parts.cards.some(c => c.rise !== 1 || c.light !== light)) return null;
+  }
   return fit(ordinary, draw, false, true);
 }
 
