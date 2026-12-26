@@ -212,13 +212,14 @@ export function playerStick(setting: ReadSetting): TouchStick {
 export const SECOND_THUMB = 'touch_second_thumb_facing';
 
 type Place = { x: number; y: number };
+export type GlassAim = Place & { pxPerPt: number };
 /**
  * A touch that is down on the field and neither rides nor aims. `landed`: where it came down; `low`: it came
  * down in the low part of the window; `trail`: where it went since it landed, while no step has settled it
  * (null after that step); `passed`: it was passed over and is ignored until it lifts, or it landed on a
  * dimmed control (`Thumbs.lands`): it never comes to aim, and rides if it is the one to ride.
  */
-interface Laid { id: number; x: number; y: number; landed: Place; low: boolean; trail: Place[] | null; passed: boolean }
+interface Laid { id: number; x: number; y: number; landed: Place; low: boolean; trail: (Place & { aim?: GlassAim })[] | null; passed: boolean }
 
 /**
  * THE THUMBS (kit/addenda/064-on-touch-a-second-thumb-aims-the-forward-weapons.md; the lead's pr482 of Dec 16,
@@ -261,14 +262,16 @@ export class Thumbs {
   lands(id: number, x: number, y: number, heightPx: number, onButton = false): void {
     this.laid.push({ id, x, y, landed: { x, y }, low: y >= stickZoneTop(heightPx), trail: [], passed: onButton });
   }
-  moves(id: number, x: number, y: number): void {
+  moves(id: number, x: number, y: number, aim?: GlassAim): void {
     if (this.stick.pointer === id) { this.stick.move(x, y); return; }
-    if (this.aimer !== null && this.aimer.id === id) { this.tell(x, y); return; }
+    if (this.aimer !== null && this.aimer.id === id) { this.tell(aim ?? { x, y }); return; }
     const touch = this.laid.find((t) => t.id === id);
     if (touch === undefined) return;
     touch.x = x;
     touch.y = y;
-    touch.trail?.push({ x, y });
+    // A resize between landing and the first reading can precede assignment.
+    // Only the aim branch takes the target point; a rider uses the old trail.
+    touch.trail?.push({ x, y, aim });
   }
   lifts(id: number): void {
     if (this.stick.pointer === id) { this.stick.end(); return; }
@@ -280,12 +283,15 @@ export class Thumbs {
    * last direction after (rule 5). The measure is the stick's radius and the stick's dead zone; the
    * sensitivity is not in it ("an aim has a direction and no strength").
    */
-  private tell(x: number, y: number): void {
+  private tell({ x, y, pxPerPt }: Place & { pxPerPt?: number }): void {
     if (this.aimer === null) return;
     this.aimer.at = { x, y };
     const dx = x - this.aimer.anchor.x, dy = y - this.aimer.anchor.y;
     const far = Math.sqrt(dx * dx + dy * dy);
-    if (far / this.stick.reach() < Number(this.read(DEAD_ZONE)) || !(far > 0)) return;
+    // During a physical resize only the aim is measured in the incoming glass.
+    // Do not refit the riding stick early or overwrite a direction inside the zone.
+    const reach = pxPerPt === undefined ? this.stick.reach() : touchStickRadiusPt(String(this.read(SIZE))) * pxPerPt;
+    if (far / reach < Number(this.read(DEAD_ZONE)) || !(far > 0)) return;
     this.aimer.dir = { x: dx / far, y: dy / far };
   }
   /** One step of the game. `restAt`: the place of the fixed stick, as `TouchStick.begin` takes it. */
@@ -306,7 +312,7 @@ export class Thumbs {
       if (first !== undefined) {
         this.laid = this.laid.filter((t) => t !== first);
         this.aimer = { id: first.id, anchor: first.trail !== null ? { ...first.landed } : { x: first.x, y: first.y }, at: { x: first.x, y: first.y }, dir: null };
-        for (const p of first.trail ?? []) this.tell(p.x, p.y);
+        for (const p of first.trail ?? []) this.tell(p.aim ?? p);
       }
     }
     // A touch waits to aim only while the setting is on, no thumb rides and none aims; else it is passed over.

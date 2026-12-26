@@ -1288,6 +1288,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const win = core.window();
     if (physical && (!followsPage || physical.source !== win)) {
       physical = null;
+      // Retire old contacts on the first fitted Pause, even before another
+      // device reading. A small auto-thaw has not advanced this count.
+      thumbWire.turned(core.turnsLaid());
       cancelTurnPress();
       root.position.set(0, 0);
       root.scale.set(1);
@@ -3000,8 +3003,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!core.pressed()) return;
     if (pasteHeard(core, e.clipboardData)) e.preventDefault();
   });
-  const toCanvas = (e: Pick<MouseEvent, 'clientX' | 'clientY'>): { x: number; y: number } => {
-    const r = canvas.getBoundingClientRect();
+  const toCanvas = (e: Pick<MouseEvent, 'clientX' | 'clientY'>, r = canvas.getBoundingClientRect()): { x: number; y: number } => {
     if (physical) {
       const { drawn, source, target } = physical;
       return {
@@ -3326,15 +3328,30 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     core.restOn(on, 'mouse');
   }
+  // The held picture is not the aim ring's next surface. A live second thumb
+  // keeps its landing anchor; take its current point directly on the target,
+  // even in a margin. The head that gathers face precedes the core's thaw:
+  // applying the old inverse even once can latch a false direction (064 §5).
+  function moveThumb(e: PointerEvent, p: { x: number; y: number }, r: DOMRect): void {
+    if (!physical || !thumbWire.mayAim(e.pointerId)) {
+      thumbWire.moved(e.pointerId, p.x, p.y);
+      return;
+    }
+    const { target } = physical;
+    const x = (e.clientX - r.left) / r.width * target.width;
+    const y = (e.clientY - r.top) / r.height * target.height;
+    thumbWire.moved(e.pointerId, p.x, p.y, { x, y, pxPerPt: layoutWindow(target).scale * target.deviceScale });
+  }
   const onPointerMove = caught((e: PointerEvent): void => {
     turnSeen();
     if (turning) {
       // A small turn can thaw without Pause. Keep only the live pointing
       // sample and moves of fingers already known to the ride, never a hit.
       if (ground() === 'ride') {
-        const p = toCanvas(e);
+        const r = canvas.getBoundingClientRect();
+        const p = toCanvas(e, r);
         if (e.pointerType === 'mouse') pointMouse(p, e);
-        else thumbWire.moved(e.pointerId, p.x, p.y);
+        else moveThumb(e, p, r);
       }
       return;
     }
@@ -3383,9 +3400,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       drag.y = p.y;
       return;
     }
-    const p = toCanvas(e);
+    const r = canvas.getBoundingClientRect();
+    const p = toCanvas(e, r);
     // A finger that waits for the ride rests where it slid to (row O1929).
-    if (e.pointerType !== 'mouse') thumbWire.moved(e.pointerId, p.x, p.y);
+    if (e.pointerType !== 'mouse') moveThumb(e, p, r);
     if (stick.pointer !== e.pointerId) { stick.slid(e.pointerId, p.x, p.y); return; }
     if (e.pointerType === 'touch') dragAfterResume(e.pointerId, p.x, p.y);
     steerFromTouch();

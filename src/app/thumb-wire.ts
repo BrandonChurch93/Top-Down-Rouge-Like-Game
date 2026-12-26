@@ -22,7 +22,7 @@
 // every held input go. This file holds no number of the game.
 
 import { stickZoneTop } from './inputs/touch';
-import type { Thumbs } from './inputs/touch';
+import type { GlassAim, Thumbs } from './inputs/touch';
 
 /** What the wire asks of the page. */
 export interface ThumbPage {
@@ -59,8 +59,14 @@ export class ThumbWire {
     this.page.rest();
   }
 
-  moved(id: number, x: number, y: number): void {
-    this.thumbs.moves(id, x, y);
+  moved(id: number, x: number, y: number, aim?: GlassAim): void {
+    this.thumbs.moves(id, x, y, aim);
+  }
+
+  /** Only an existing contact can supply an aim sample across a physical fit. */
+  mayAim(id: number): boolean {
+    return this.down.has(id) && this.thumbs.rides() !== id
+      && (this.thumbs.aims() === id || this.thumbs.aims() === null);
   }
 
   /** A touch is up. The riding thumb's lift tells a rest; a finger that waited for the ride and has the stick is that thumb. */
