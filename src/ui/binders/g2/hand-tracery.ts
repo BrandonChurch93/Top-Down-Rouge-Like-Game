@@ -312,6 +312,23 @@ function partners(core: Core, cards: PaidCard[]) {
     && [a, b].every(c => partnerItems(c.kind, c.item).length === 1);
 }
 
+// A single recipe needs no paired layout. Its one named weapon is
+// evidence for the departure, never the picture that should move.
+function singleRecipeMate(core: Core, cards: PaidCard[]) {
+  const [a, b, relic] = cards;
+  if (core.store.textSizePct() !== 125 || core.window().deviceScale !== 1 || core.layout().scale !== 1
+      || core.options().reduceMotion || cards.length !== 3 || a?.kind !== 'weapon' || b?.kind !== 'weapon'
+      || relic?.kind !== 'relic' || new Set(cards.map(c => c.item)).size !== cards.length
+      || cards.some(c => c.held || !c.isNew || c.rank !== FIRST || !c.item)) return null;
+  const mates = partnerItems(relic.kind, relic.item);
+  if (mates.length !== 1 || mates[0] === a.item || mates[0] === b.item) return null;
+  for (const weapon of [a, b]) {
+    const recipe = partnerItems(weapon.kind, weapon.item);
+    if (recipe.length !== 1 || recipe[0] === relic.item) return null;
+  }
+  return mates[0]!;
+}
+
 function fit(ordinary: File, draw: Draw, projecting = false, entering = false, paid?: Redraw) {
   const { core, room, facts, view, flashing, state } = draw;
   const hand = state?.run.overlay, source = room.file, lay = core.layout(), m = facts.handMoment;
@@ -634,10 +651,11 @@ function weaponRest(laid: File, d: Draw, page: Composed, paid?: Redraw) {
       || facts.lesson?.device !== 'touch' || d.command().rest || d.field || d.caption) return;
   const cards = hand.cards.slice(), rows = handCards(laid.elements);
   const paired = !paid && pairedDeal(core, cards);
+  const single = paid || paired ? null : singleRecipeMate(core, cards);
   const pictures = cards.map((card, i) => {
     if (paid?.tablet && ((!paid.trio && i !== 0) || card.kind !== 'weapon' || !card.isNew)) return;
     const row = rows[i];
-    const relic = card.kind === 'relic' && (!!paid || paired);
+    const relic = card.kind === 'relic' && (!!paid || paired || !!single);
     const held = relic ? state.build.relics : state.build.weapons;
     if (!row?.box || row.pin || row.name !== 'card ' + card.item || (card.kind !== 'weapon' && !relic) || !card.item
         || card.held || (card.isNew ? card.rank !== 1 || held.some(s => s.item === card.item)
@@ -657,6 +675,17 @@ function weaponRest(laid: File, d: Draw, page: Composed, paid?: Redraw) {
       && w(child) * unit === b.width && h(child) * unit === b.height;
     const own = relic || !card.isNew ? drawn.filter(k => at(row, art, k.rect)) : drawn;
     if (own.length !== 1) return;
+    if (single && relic) {
+      const mates = children(row).filter(e => e.picture && / picture \d+$/.test(e.name));
+      const mate = mates[0];
+      if (mates.length !== 1 || !mate?.picture || itemOf(mate.picture) !== single
+          || page.controls.filter(c => c.id === on.id).length !== 1
+          || page.items.filter(k => k.kind !== 'text' && k.art?.address === address && k.alpha > 0).length !== 1
+          || !inside(own[0]!.rect, blockRect(layout, rect(row)))
+          || !page.items.some(k => k.kind !== 'text' && k.art?.address === itemAddress(single)
+            && k.alpha === 1 && at(row, mate, k.rect) && inside(k.rect, on.drawn)
+            && (!k.clip || inside(k.rect, k.clip)))) return;
+    }
     if (!card.isNew) {
       const slot = occupied(laid, room.file, state, card);
       if (!slot || drawn.length !== 2 || !drawn.some(k => k !== own[0] && at(slot.host, slot.art, k.rect))) return;
@@ -676,7 +705,8 @@ function weaponRest(laid: File, d: Draw, page: Composed, paid?: Redraw) {
   if (!pictures.some(Boolean)) return;
   const slots = choiceSlots(laid, !!paid || paired);
   const body = core.options().reduceMotion && !paid?.calm && !paired ? null : submittedChoiceBody(laid, paid?.tablet);
-  return { state, hand, paid, paired, cards, pictures, body, layout, source: room.file, turns: core.turnsLaid(),
+  const singleSlots = single && slotStamp(choiceSlots(laid, true));
+  return { state, hand, paid, paired, single, singleSlots, cards, pictures, body, layout, source: room.file, turns: core.turnsLaid(),
     win: core.window(), ride: facts, stamp: weaponStamp(core), slots: slotStamp(slots) };
 }
 const choiceSlots = (file: File, paid: boolean) => file.elements.filter(e =>
@@ -905,13 +935,14 @@ function departure(file: File, d: Draw, paid?: Redraw): File {
       || core.screen().id !== HAND_STANDARD.id || core.screen().moment !== HAND_STANDARD.moment) return file;
   const { chosen, before, step } = m, card = before[chosen], flight = flights.get(before);
   const paired = !paid && pairedDeal(core, hand.cards);
-  const slots = choiceSlots(file, !!paid || paired), { slotLit, flight: t } = m.parts;
+  const single = !paid && !paired && card?.kind === 'relic' ? singleRecipeMate(core, hand.cards) : null;
+  const slots = choiceSlots(file, !!paid || paired || !!single), { slotLit, flight: t } = m.parts;
   if (!card || slotLit !== core.options().reduceMotion || (slotLit && t !== null)
       || file.elements.some(e => e.name === 'build strip' || / (in flight|slot lit)$/.test(e.name))) return file;
   const target = generatedHudTarget(slots, state, card);
   if (card.kind === 'relic') {
     const name = 'relic slot ' + (state.build.relics.length + FIRST);
-    if ((!paid && !paired) || !card.isNew || card.rank !== FIRST || card.held || !card.item
+    if ((!paid && !paired && !single) || !card.isNew || card.rank !== FIRST || card.held || !card.item
         || state.build.relics.some(s => s.item === card.item) || slots.filter(e => e.name === name).length !== 1
         || !target || !same(target.about, (paid?.source ?? d.room.file).elements.find(e => e.name === name)?.box)) return file;
   }
@@ -952,7 +983,8 @@ function departure(file: File, d: Draw, paid?: Redraw): File {
       : !touch || !finger(core, input) || contact?.ride !== facts || touch.on?.id !== 'card:' + chosen
         || touch.on.name !== 'card ' + card.item || !touch.on.enabled) return declined();
   const art = start.pictures[chosen];
-  if (!art || start.paired !== paired || start.slots !== slotStamp(slots)) return declined();
+  if (!art || start.paired !== paired || (single ? start.single !== single || !start.body
+      || start.singleSlots !== slotStamp(slots) : start.slots !== slotStamp(slots))) return declined();
   const native = paid?.tablet ? nativeFlight(file, d, start, art, target, first, end) : null;
   if (paid?.tablet && !native) return file;
   if (flight) flight.last = step;
@@ -974,7 +1006,7 @@ function departure(file: File, d: Draw, paid?: Redraw): File {
     const to = owned ? target.to : flightArtBox(m, state, file.elements, start.source, art, target);
     if (!to) return file;
     const s = t * t * (3 - 2 * t);
-    const upper = (paid || paired) && start.body ? platesOf(start.body)[0]?.plate : null;
+    const upper = (paid || paired || single) && start.body ? platesOf(start.body)[0]?.plate : null;
     const rise = upper ? pastLesson(art.from, to, upper, s) : s;
     cue.box = art.from.map((a, i) => a + (to[i] - a) * (i === 1 ? rise : s));
   }
