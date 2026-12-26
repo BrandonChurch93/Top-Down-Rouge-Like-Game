@@ -9,6 +9,8 @@ import { openingRows } from '../ui/binders/g2/hand-cloister';
 import { laysNew } from '../ui/binders/hand-parts';
 import { CARD_TOOLS, FIRST_CARD, platesOf } from '../ui/binders/teach_captions';
 import { bound } from '../ui/bound';
+import { bindHud, each } from '../ui/bind';
+import { strip } from '../ui/binders/g2/hand-cloister-rows';
 import { wordWidth } from '../ui/own-words';
 import { blockRect, designBox, type Rect } from '../ui/window-rule';
 import { words } from '../ui/words';
@@ -18,6 +20,7 @@ import { loadedLayout, type LayoutFile } from '../ui/layouts';
 import type { Core } from './core';
 import { handPressKey } from './hand-baton';
 import { slidFrom, type Tap } from './inputs/tap';
+import { KeySteer } from './inputs/keyboard';
 import { PANE } from '../ui/binders/hand-detail';
 import { lectern } from './hand-lectern';
 import type { HandFrame } from './hand-submit';
@@ -86,6 +89,9 @@ export function marginalia(core: Core, read: () => Live) {
   // real finger separately: no synthetic Touch, fitted landing or receipt.
   let releasedBeforeHand = false;
   let arrival: Input['touch'] = null;
+  // A steering key pressed on the HUD after touch is not a new landing.
+  // Keep only its ride and surface proof, never a replacement touch token.
+  let steering: Owner | null = null;
   type Departure = { pointer: number; id: string; point: Point; current: Owner;
     row?: LayoutFile['elements'][number]; replaced?: Owner; geometry: string; gate?: number;
     before?: object; step?: number; rest?: Input['rest']; tap?: Tap };
@@ -116,6 +122,7 @@ export function marginalia(core: Core, read: () => Live) {
   }
   const supported = (pct: number) => pct === 100 || pct === 125;
   function interrupt() {
+    steering = null;
     guarded = null;
     continuing = null;
     arrival = opening = departure = null;
@@ -145,24 +152,39 @@ export function marginalia(core: Core, read: () => Live) {
   }
   // The same hand can advance to its replacement. Never carry an attachment
   // across a new hand, layout, surface or loss.
-  function owner(now: Live): Owner {
+  function owner(now: Live, bay = false): Owner {
     const state = core.state(), hand = state?.run.overlay, lay = core.layout(), turns = core.turnsLaid();
     const pct = core.store.textSizePct();
     const { surface, losses } = now, taps = now.input.taps;
     return next => !!surface && surface === next.surface && losses === next.losses && taps === next.input.taps
       && !!state && state === core.state() && hand?.kind === 'hand' && hand === state.run.overlay
-      && lay === core.layout() && turns === core.turnsLaid() && supported(pct) && pct === core.store.textSizePct();
+      && lay === core.layout() && turns === core.turnsLaid() && (supported(pct) || bay && pct === 150) && pct === core.store.textSizePct();
   }
   function keyDown(code: string) {
+    const pct = core.store.textSizePct();
+    const fromRide = touch && !keys.size && !pointers.size && core.layout().family === 'ipad'
+      && (supported(pct) || pct === 150) && core.screen().id === 'hud';
     releasedBeforeHand = false;
     interrupt();
     keyboard = null;
     if (!keys.has(code)) keys.set(code, core.state()?.run.overlay?.kind === 'hand' ? owner(read()) : null);
+    if (!fromRide || !new KeySteer().press(code, core.bindings())) return;
+    const state = core.state(), win = core.window(), lay = core.layout(), turns = core.turnsLaid();
+    const { surface, losses, input, stale, blocked, mouseAt } = read();
+    const token = input.touch;
+    if (!state || state.run.overlay || state.xp.handsShown || !surface || stale || blocked || mouseAt
+        || input.lastDevice !== 'pointer' || !input.fingerLast || !token || token.on || token.targets
+        || input.rest || input.taps.other(NaN)) return;
+    steering = live => core.store.textSizePct() === pct && core.state() === state && core.layout() === lay && core.window() === win
+      && core.turnsLaid() === turns && live.surface === surface && live.losses === losses
+      && live.input.taps === input.taps && live.input.touch === token && !token.on && !token.targets
+      && live.input.lastDevice === 'keys' && live.input.fingerLast && core.ui().lesson?.device === 'keys';
   }
   function keyUp(code: string) {
     const held = keys.get(code);
     keys.delete(code);
     releasedBeforeHand = held === null && !keys.size && !pointers.size && core.state()?.run.overlay?.kind !== 'hand';
+    if (steering && (!releasedBeforeHand || core.screen().id !== 'hud' || !steering(read()))) steering = null;
     keyboard = held && !keys.size && held(read()) ? held : null;
   }
   // Re-read the actual ordinary page at each boundary. A rest animation
@@ -422,7 +444,7 @@ export function marginalia(core: Core, read: () => Live) {
     const rowsAt = primary && point && off && before && !front && now.frame === before.frame
       && now.page === before.page && before.visible() && before.frame.current(before.file, before.page)
       ? under(before.page, point) : [];
-    const departing = primary && point && (fromFinger || continuing?.(now)) && !front && e.type === 'pointerdown'
+    const departing = primary && point && (fromFinger || continuing?.(now) || steering?.(now)) && !front && e.type === 'pointerdown'
       && e.button === 0 && e.buttons === 1 ? opening?.(now, point, id) : null;
     const closed = primary && point && continuing && !front && !departing && e.type === 'pointerdown'
       && e.button === 0 && e.buttons === 1 ? guardedCard(now, point, continuing) : null;
@@ -505,7 +527,7 @@ export function marginalia(core: Core, read: () => Live) {
       && e.pointerType === 'touch' && (departure?.row || departure?.replaced) && departure.pointer === e.pointerId
       && openingContact(departure, read()) && departure.rest && departure.tap
       && core.ui().handMoment?.name === 'rest' && !core.ui().handDetail && !core.ui().handFocus
-      && core.ui().handOpen == null ? departure.current : null;
+      && openingPane() ? departure.current : null;
     const refill = overlay?.kind === 'hand' && overlay.op === 2;
     const ignored = clean && refill && e.type === 'pointerup' && e.button === 0 && e.buttons === 0
       && guarded?.unchanged(read()) ? guarded.current : null;
@@ -525,7 +547,7 @@ export function marginalia(core: Core, read: () => Live) {
           && token.targets === null && !keys.size) arrival = token;
       if (departure) {
         if (openingContact(departure, now) && now.input.rest && core.ui().handMoment?.name === 'rest'
-            && !core.ui().handDetail && !core.ui().handFocus && core.ui().handOpen == null)
+            && !core.ui().handDetail && !core.ui().handFocus && openingPane())
           departure.gate = core.state()?.run.gateTick;
         else departure = null;
       }
@@ -823,9 +845,12 @@ export function marginalia(core: Core, read: () => Live) {
         && equal(after.items,page.items.filter((_,i) => !drop.has(i))) ? copy : selected;
     } catch { return selected; }
   }
-  function openingDevice(now: Live) {
+  function openingPane() {
+    return core.store.textSizePct() === 150 ? core.ui().handOpen === 0 : core.ui().handOpen == null;
+  }
+  function openingDevice(now: Live, device: 'keys' | 'pointer' = 'pointer') {
     return releasedBeforeHand && now.keysThere && !keys.size && now.input.mixed && now.input.fingerLast
-      && now.input.lastDevice === 'pointer' && !now.mouseAt && !now.pick && !heldPick && !contact
+      && now.input.lastDevice === device && !now.mouseAt && !now.pick && !heldPick && !contact
       && !beforeTouch && !needsRelease && !now.stale && !now.blocked && !!now.surface;
   }
   function openingContact(d: Departure, now: Live) {
@@ -849,6 +874,19 @@ export function marginalia(core: Core, read: () => Live) {
     const start = read(), { room, facts, state, view, flashing } = draw, { file } = room;
     const win = core.window(), lay = core.layout(), screen = core.screen(), m = facts.handMoment;
     const h = state?.run.overlay, token = arrival;
+    const steer = steering;
+    const pct = core.store.textSizePct(), bay = pct === 150;
+    const byKeys = !!steer && h?.kind === 'hand' && h.op === 1 && state?.xp.handsShown === 1
+      && (m?.name === 'entrance' || m?.name === 'rest') && draw.command().lastDevice === 'keys';
+    // The default focus comes from the host between pictures. Bind the
+    // actual strip as-is; no moved focus or tool may stand for that rest.
+    const focus = facts.handFocus;
+    const device = (live: Live) => byKeys
+      ? steering === steer && steer(live) && openingDevice(live, 'keys') && !live.input.rest
+        && !pointers.size && !live.input.taps.other(NaN) && !facts.handDetail && openingPane()
+        && (!focus || (m.name === 'rest' && 'card' in focus && focus.card === 0))
+        && JSON.stringify(facts.handFocus) === JSON.stringify(focus)
+      : openingDevice(live);
     function nativeSafe() {
       // The reference tablet keeps its design margins even without system insets.
       const { insetsPx, safe } = lay, projected = blockRect(lay, designBox('ipad'));
@@ -856,17 +894,18 @@ export function marginalia(core: Core, read: () => Live) {
         && projected.x === safe.x && projected.y === safe.y
         && projected.width === safe.width && projected.height === safe.height;
     }
-    if (!openingDevice(start) || !state || core.state() !== state || draw.core !== core || core.ui() !== facts
+    if (pct !== 125 && !byKeys && !departure && !continuing && !guarded) return null;
+    if (!device(start) || !state || core.state() !== state || draw.core !== core || core.ui() !== facts
         || draw.page !== start.page || draw.frame !== start.frame || !draw.command().mixed || draw.field || draw.caption
         || !win.touch || win.deviceScale !== 1 || lay.family !== 'ipad' || lay.pxPerUnit !== 1
-        || lay.widthPx !== 1024 || lay.heightPx !== 768 || !nativeSafe() || core.store.textSizePct() !== 125
+        || lay.widthPx !== 1024 || lay.heightPx !== 768 || !nativeSafe() || (!supported(pct) && !bay)
         || screen.id !== HAND_STANDARD.id || screen.moment !== HAND_STANDARD.moment || file === original
-        || file !== loadedLayout(screen.id, HAND_STANDARD.moment, lay.family, 125) || 'lessonLane' in file
+        || file !== loadedLayout(screen.id, HAND_STANDARD.moment, lay.family, pct) || 'lessonLane' in file
         || core.fixed() || core.review || core.halted() || core.holding() || core.asking() || core.banner()
         || core.refused() || core.formRefused() || core.fading() || core.options().reduceMotion
         || view !== core.view() || flashing !== core.flashing() || state.run.end || state.run.frozen || state.run.pause
-        || facts.controllerLost || facts.handDetail || facts.handFocus || facts.handOpen != null
-        || facts.lesson?.device !== 'touch' || facts.handMode !== 'pick' || core.handSubmittedPair()
+        || facts.controllerLost || facts.handDetail || (!byKeys && facts.handFocus) || !openingPane()
+        || facts.lesson?.device !== (byKeys ? 'keys' : 'touch') || facts.handMode !== 'pick' || core.handSubmittedPair()
         || h?.kind !== 'hand' || h.handNo !== 1 || (h.op !== 1 && h.op !== 2) || h.level !== 2 || h.banishAsk !== null
         || state.xp.handQueue.length || state.build.banished.length || h.cards.length !== 3
         || h.cards.some(c => !c.item || c.held || !c.isNew || c.rank !== 1 || c.item === state.meta.start.loan)
@@ -924,7 +963,7 @@ export function marginalia(core: Core, read: () => Live) {
     } else if (m.name === 'swap' || m.name === 'settle') {
       if (h.op !== 2 || (!replacing && !inert && !arrived(start))) return null;
     } else if ((m.name !== 'entrance' && m.name !== 'rest') || m.before !== null
-        || !(d ? m.name === 'rest' && (liftedReroll || openingContact(d, start)) : inert || arrived(start))) return null;
+        || !(d ? m.name === 'rest' && (liftedReroll || openingContact(d, start)) : byKeys || inert || arrived(start))) return null;
 
     const copy = bound(screen.id, file, state, facts, true, room.sibling, view, flashing, 'presenter', false);
     if (copy.elements === file.elements || copy.elements === original.elements
@@ -932,11 +971,12 @@ export function marginalia(core: Core, read: () => Live) {
     const rank = 'run.card.rank_new', badge = 'run.card.badge_new';
     if (!words(rank).trim() || words(rank) !== words(badge)) return null;
     const rows = copy.elements.filter(e => e.role === 'row' && e.name.startsWith('card ') && !e.hidden);
-    if (!rows.length || (m.name === 'rest' && rows.length !== h.cards.length)) return null;
+    if ((!rows.length && pct !== 100) || (m.name === 'rest' && (rows.length !== h.cards.length + Number(bay)
+        || rows.filter(row => row.name === PANE).length !== Number(bay)))) return null;
     const visibleCards = m.name === 'swap' && !laysNew(m.parts) ? m.before : h.cards;
     if (!visibleCards) return null;
     for (const row of rows) {
-      const cards = visibleCards.filter(c => row.name === 'card ' + c.item);
+      const cards = bay && row.name === PANE ? visibleCards.slice(0, 1) : visibleCards.filter(c => row.name === 'card ' + c.item);
       const labels = row.children?.filter(e => e.name.endsWith(' rank words') && e.text_key === rank);
       const tags = row.children?.filter(e => e.text_key === badge && !e.hidden);
       const label = labels?.[0], tag = tags?.[0];
@@ -946,8 +986,23 @@ export function marginalia(core: Core, read: () => Live) {
           || (tag.opacity ?? 1) <= 0 || !(tag.box[1]! < 0 && tag.box[1]! + tag.box[3]! > 0)) return null;
       label.hidden = true;
     }
+    const hud = topFileOf(lay, pct);
+    if (pct === 100) {
+      // The sample strip and its outgoing copy belong to one layout.
+      // Replace them together, never append a second rack or flight.
+      const panels = copy.elements.filter(strip), panel = panels[0];
+      const cues = [...each(copy.elements)].filter(e => / (in flight|slot lit|settled)$/.test(e.name));
+      const cue = cues[0];
+      if (!hud || panels.length !== 1 || panel?.part !== 'panel.frame' || panel.children?.[0]?.name !== 'build strip'
+          || copy.elements.some(e => e.part === 'slot.hud') || cues.length > 1
+          || (cue && (m.name !== 'choice' || !copy.elements.includes(cue) || !cue.name.endsWith(' in flight')
+            || !cue.picture || m.chosen == null || itemOf(cue.picture) !== h.cards[m.chosen]?.item))) return null;
+      const slots = structuredClone(hud.elements.filter(e => /^(weapon|relic) slot \d+$/.test(e.name)));
+      bindHud(slots, state);
+      if (slots.length !== 12 || slots.some(e => e.hidden || e.part !== 'slot.hud' || e.pin !== 'top_left')) return null;
+      copy.elements = copy.elements.flatMap(e => e === panel ? slots : e === cue ? [] : [e]);
+    }
     if (m.name === 'choice' && d?.row) {
-      const hud = topFileOf(lay, 125);
       const gear = copy.elements.filter(e => e.part === 'slot.hud');
       if (gear.length !== 12 || copy.elements.some(e => / (in flight|slot lit|settled)$/.test(e.name))) return null;
       const cue = hud && arcadePickCue(m, state, lay, gear, d.row, hud);
@@ -958,11 +1013,11 @@ export function marginalia(core: Core, read: () => Live) {
     if ((d && m.name === 'rest' && d.geometry !== geometry) || geometry !== JSON.stringify(make(copy).controls)) return null;
     if (!replacing && (d || inert || m.name !== 'rest' || state.run.gateTick < h.inputFrom)) return { plan: null, ordinary: copy };
 
-    const cards = h.cards.slice(), owns = owner(start), turn = generation;
+    const cards = h.cards.slice(), owns = owner(start, bay), turn = generation;
     const stamp = () => JSON.stringify([h, state.build, state.xp, state.charges, file, lay, facts.lessonsSeen, facts.handChain]);
     const saved = stamp();
     const context = (live: Live) => owns(live) && core.window() === win && core.ui() === facts
-      && loadedLayout(screen.id, HAND_STANDARD.moment, 'ipad', 125) === file
+      && loadedLayout(screen.id, HAND_STANDARD.moment, 'ipad', pct) === file
       && core.flashing() === flashing && !core.options().reduceMotion;
     const current = (live: Live) => context(live) && h.cards.length === cards.length && cards.every((c, i) => c === h.cards[i])
       && saved === stamp();
@@ -973,7 +1028,7 @@ export function marginalia(core: Core, read: () => Live) {
         || (facts.handMoment.by === 'reroll' && facts.handMoment.before === outgoing));
       return { plan: null, ordinary: copy };
     }
-    const ready = (live: Live) => generation === turn && current(live) && openingDevice(live) && arrived(live);
+    const ready = (live: Live) => generation === turn && current(live) && device(live) && (byKeys || arrived(live));
     const key = 'margin:' + keyOf(copy), prepare = core.prepareHand(file, copy);
     if (!prepare || !ready(read())) return null;
     const exact = JSON.stringify(make(copy));
@@ -1004,7 +1059,7 @@ export function marginalia(core: Core, read: () => Live) {
           opening = (now, point, pointer) => {
             if (page !== now.page || frame !== now.frame || !visible()) return null;
             const hits = under(page, point), hit = hits[0];
-            if (hits.length !== 1 || !hit?.enabled || page.controls.filter(c => c.id === hit.id).length !== 1) return null;
+            if (hits.length !== 1 || !hit?.enabled || page.controls.filter(c => c.id === hit.id && (!bay || c.name !== PANE)).length !== 1) return null;
             if (hit.id === 'run.card.tool_reroll' && hit.name === 'tool reroll' && h.op === 1 && state.charges.reroll > 0) {
               // Only the rules can replace this deal. A refill, a different
               // hand or a button press without the matching spend cannot.
@@ -1016,14 +1071,17 @@ export function marginalia(core: Core, read: () => Live) {
                 && JSON.stringify(state.charges) === JSON.stringify(spent) && stable() === prior;
               return { pointer, id: hit.id, point: { ...point }, current, replaced, geometry };
             }
+            // The first new finger after steering may carry only Reroll.
+            // A card requires the existing independently submitted touch proof.
+            if (byKeys) return null;
             const index = cards.findIndex((c, i) => hit.id === 'card:' + i && hit.name === 'card ' + c.item);
             const card = cards[index], row = rows[index], art = row?.children?.find(e => e.name.endsWith(' art'));
-            if (!card?.item || row?.name !== hit.name || !row.box || !art?.box || !art.picture
+            if ((bay && index !== facts.handOpen) || !card?.item || row?.name !== hit.name || !row.box || !art?.box || !art.picture
                 || itemOf(art.picture) !== card.item || art.hidden || art.pin || art.clip || art.fit !== 'contain') return null;
             const rect = blockRect(lay, { x: row.box[0]! + art.box[0]!, y: row.box[1]! + art.box[1]!,
               width: art.box[2]!, height: art.box[3]! });
             const address = itemAddress(card.item);
-            const icons = page.items.filter(i => i.kind !== 'text' && i.art?.address === address && i.alpha > 0);
+            const icons = page.items.filter(i => i.kind !== 'text' && i.art?.address === address && i.alpha > 0 && (!bay || same(i.rect, rect)));
             const icon = icons[0];
             if (icons.length !== 1 || !icon || icon.kind === 'text' || icon.alpha !== 1 || !icon.art
                 || icon.art.darken || icon.art.fit !== 'contain' || !same(icon.rect, rect)
@@ -1034,6 +1092,12 @@ export function marginalia(core: Core, read: () => Live) {
       };
       return frame;
     } } };
+  }
+  function bayChoice(...args: Parameters<typeof plan>) {
+    // No general mixed selection, fallback ink or observer retirement here.
+    const h = args[1].state?.run.overlay;
+    return releasedBeforeHand && (steering || departure || continuing || guarded)
+      && h?.kind === 'hand' && h.handNo === 1 && core.store.textSizePct() === 150 ? openingInk(args) : null;
   }
   function liveChoice(...args: Parameters<typeof plan>) {
     const [original,draw,,make] = args, result = select(args,true);
@@ -1088,7 +1152,7 @@ export function marginalia(core: Core, read: () => Live) {
       && now.frame === draw.frame && now.page === draw.page && !c.mixed && c.lastDevice === 'pointer'
       && c.fingerLast && !c.rest && c.touch === input.touch && c.taps === input.taps && !c.taps.other(Number.NaN);
   });
-  return { keyDown, keyUp, down, up, move, interrupt, reset, letGo, plan, livePlan, liveChoice, noOtherPointer };
+  return { keyDown, keyUp, down, up, move, interrupt, reset, letGo, plan, livePlan, liveChoice, bayChoice, noOtherPointer };
 }
 
 // One ordinary binding, one final composition before the kit and seal.

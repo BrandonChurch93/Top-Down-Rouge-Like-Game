@@ -1883,8 +1883,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const choice = supported && filigree(laid, supported, keyOf, pageOptions());
     const fitted = choice?.fitted ?? null;
     // A failed fitted seal always goes straight back to ordinary.
-    const mixed = !fitted && supported && (pct === 100 || pct === 125) && tabletCommand().mixed
-      ? margin.liveChoice(laid, supported, keyOf, composePage) : null;
+    const mixed = !fitted && supported && (pct === 100 || pct === 125 || pct === 150) && tabletCommand().mixed
+      ? pct === 150 ? margin.bayChoice(laid, supported, keyOf, composePage)
+        : margin.liveChoice(laid, supported, keyOf, composePage) : null;
     const tablet = fitted ?? mixed?.plan ?? null;
     const fittedPlan = pc.plan ?? tablet;
     const beforeFit = pc.plan ? pc.ordinary : laid;
