@@ -824,10 +824,20 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // WHEN THE POINTER TELLS (kit/addenda/065, rules 3, 4 and 5; src/app/inputs/pointer-voice.ts): the ride's
   // voice, and the two facts of rule 4 the page hears between two steps: a touch landed, a controller is used.
   const voice = new PointerVoice();
+  // 065 rule 3. A drag can keep delivering window moves after leaving the canvas, without
+  // a document leave. UI and steering still see those moves. Face keeps the last client
+  // point in the window and its current projection, not the bearing at the time of exit.
+  type MouseSample = { client: NonNullable<typeof mouse.at>; at: NonNullable<typeof mouse.at> };
+  let facePoint: MouseSample | null = null;
+  function inMouseWindow({ clientX, clientY }: PointerEvent): boolean {
+    // Client coordinates are CSS pixels, not backing pixels or the borrowed picture's bounds.
+    return typeof window === 'undefined' || (clientX >= 0 && clientX < window.innerWidth
+      && clientY >= 0 && clientY < window.innerHeight);
+  }
   // I5, O4519. Keep the last combat point apart from the physical pointer under Controller lost.
   // Only this mouse contact is consumed. A fresh move can turn an active weapon by one pixel.
   // Keep the unspent aim separate from the dismissing mouse. Null means there was no original point.
-  let aimBeforeLoss: { client: NonNullable<typeof mouse.at>; at: NonNullable<typeof mouse.at> } | null | undefined;
+  let aimBeforeLoss: MouseSample | null | undefined;
   let dismissPointer: number | null = null;
   // Unlike a lift, a cancel gives no new place. Until Face takes a real move,
   // null awaits a free sample; a number owns that stretch of free movement.
@@ -840,17 +850,23 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   function pointMouse(at: NonNullable<typeof mouse.at>, e: PointerEvent): void {
     const { clientX, clientY } = e;
     if (!Number.isFinite(clientX) || !Number.isFinite(clientY)) return;
-    // A refit can move the canvas point under a still mouse, or hide a real move.
-    const moved = mouseClient === null || mouseClient.x !== clientX || mouseClient.y !== clientY;
     const client = { x: clientX, y: clientY };
+    mouseClient = client;
+    mousePointer = e.isPrimary ? e.pointerId : undefined;
+    mouse.at = at; mouse.out = false;
     const drag = e.type === 'pointermove' && e.pointerId === dismissPointer && e.buttons !== 0;
     if (!drag && e.pointerId === dismissPointer) dismissPointer = null;
-    if (drag || core.ui().controllerLost === true) {
+    const spent = drag || core.ui().controllerLost === true;
+    if (spent && e.type === 'pointerdown') { dismissPointer = e.pointerId; roamedUnderLoss = false; }
+    if (!inMouseWindow(e)) { breakReturn(); return; }
+    // A refit can move the canvas point under a still mouse, or hide a real move.
+    const previous = facePoint?.client;
+    const moved = !previous || previous.x !== clientX || previous.y !== clientY;
+    if (spent) {
       afterCancel = undefined;
-      if (aimBeforeLoss === undefined) aimBeforeLoss = mouseClient && mouse.at ? { client: mouseClient, at: mouse.at } : null;
+      if (aimBeforeLoss === undefined) aimBeforeLoss = facePoint;
       // A press spends the approach to the button too. An echo at the lift's place is no move.
-      if (e.type === 'pointerdown') { dismissPointer = e.pointerId; roamedUnderLoss = false; }
-      else if (!drag && moved) roamedUnderLoss = true;
+      if (e.type !== 'pointerdown' && !drag && moved) roamedUnderLoss = true;
       uncountedAt = client;
     } else if (afterCancel !== undefined) {
       const free = e.type === 'pointermove' && e.buttons === 0 && !turning && !physical && !stale
@@ -859,7 +875,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (!free || afterCancel !== e.pointerId) {
         // Spend the jump even if a reading already ran outside. Start the live
         // stretch here even if the next move beats the first reading.
-        if (aimBeforeLoss === undefined && mouseClient && mouse.at) aimBeforeLoss = { client: mouseClient, at: mouse.at };
+        if (aimBeforeLoss === undefined && facePoint) aimBeforeLoss = facePoint;
         afterCancel = free ? e.pointerId : null;
         uncountedAt = client;
         if (free) voice.liveAt(client);
@@ -867,15 +883,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     } else if (aimBeforeLoss !== undefined) {
       // Count from the spent contact in today's rectangle. After the first real move
       // even an echo must leave that origin alone: small moves can still add up.
-      if (mouseClient !== null) uncountedAt = mouseClient;
+      if (previous) uncountedAt = previous;
       if (moved) aimBeforeLoss = undefined;
     }
-    mouseClient = client;
-    mousePointer = e.isPrimary ? e.pointerId : undefined;
-    mouse.at = at; mouse.out = false;
+    facePoint = { client, at };
   }
-  function combatPoint(at: typeof mouse.at): typeof mouse.at {
-    return at === null || aimBeforeLoss === undefined ? at : aimBeforeLoss?.at ?? null;
+  function combatPoint(): typeof mouse.at {
+    return (aimBeforeLoss === undefined ? facePoint : aimBeforeLoss)?.at ?? null;
   }
   /**
    * THE TELLING A STEP OF THE WORLD USED (rows O4502, O4495, O4496; kit/addenda/065, rule 5; src/app/
@@ -1344,10 +1358,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         if (retiredHover && retiredHover.at === mouse.at) retiredHover.at = at;
         mouse.at = at;
       }
-      if (aimBeforeLoss) {
-        const { x, y } = aimBeforeLoss.client;
+      for (const point of [facePoint, aimBeforeLoss]) {
+        if (!point) continue;
+        const { x, y } = point.client;
         const aim = toCanvas({ clientX: x, clientY: y });
-        if (Number.isFinite(aim.x) && Number.isFinite(aim.y)) aimBeforeLoss.at = aim;
+        if (Number.isFinite(aim.x) && Number.isFinite(aim.y)) point.at = aim;
       }
     }
   }
@@ -2473,7 +2488,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const lost = core.ui().controllerLost;
     const taken = takeIntent(core, focus, controlsNow(), i);
     // I5, 065: Escape can uncover the field between readings. Count only travel after dismissal.
-    if (lost && taken === 'screen' && liveHead()) voice.liveAt(mouseClient);
+    if (lost && taken === 'screen' && liveHead()) voice.liveAt(facePoint?.client ?? null);
     // An idle picture can poll without a simulation step. Tell the moved
     // ring before the next proposal, not after it has read the old strip.
     if (i.kind === 'focus' && taken === 'screen' && !stale && porchOwner && galleryPad
@@ -2909,7 +2924,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       voice.uncounted(uncountedAt);
       uncountedAt = undefined;
     }
-    const tells = fresh ? voice.step({ live, at: mouseClient, out: mouse.out, touched: touchLanded, padUsed, deadPx: (deadL * inputSize().width * mouseScale) / state.view.w }) : null;
+    const tells = fresh ? voice.step({ live, at: facePoint?.client ?? null, out: mouse.out, touched: touchLanded, padUsed, deadPx: (deadL * inputSize().width * mouseScale) / state.view.w }) : null;
     if (fresh && afterCancel !== undefined) {
       if (!live || padUsed) breakReturn();
       else if (tells && aimBeforeLoss === undefined) afterCancel = undefined;
@@ -2944,7 +2959,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // knight's x is handed on with his x itself, so the side that stood stands and no rounding turns it; then
     // the voice is asked, its dead zone and its memory its own. For the pointer alone, for the place the
     // stepped voice told and the place where the pointer lies alike, before the reach is told or remembered.
-    const reach = !mouseOn ? null : reachTold(voice, combatPoint(stepped && !tells ? null : mouse.at), inputSize(), state.view, state.rider.pos, deadL);
+    const reach = !mouseOn ? null : reachTold(voice, stepped && !tells ? null : combatPoint(), inputSize(), state.view, state.rider.pos, deadL);
     const pointer = reach === null ? null : { x: state.rider.pos.x + reach.x, y: state.rider.pos.y + reach.y };
     // The bearing beside the side (kit/addenda/036, rule 5), of the same facts: the side that stood is read by both.
     // The aim thumb is the third teller (kit/addenda/064, rule 2; src/app/inputs/face.ts): what it tells, and the knight's own side.
@@ -2969,7 +2984,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     riddenTelling.offer(side, way, state.clock.tick, byPointer ? reach : null, stepIsLive(state));
     // An awake pointer with no prior bearing can leave the dead zone by the knight's motion
     // alone. A silent one still gives no reach (PointerVoice.stands). Never retell another device.
-    if (byPointer || (mouseOn && side === undefined && (stepped ? tells : mouse.at) !== null)) {
+    if (byPointer || (mouseOn && side === undefined && (stepped ? tells : facePoint) !== null)) {
       nextMouseTick = state.clock.tick + 1;
     }
   }
@@ -3626,7 +3641,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (e.pointerType === 'touch') dragAfterResume(e.pointerId, p.x, p.y);
     steerFromTouch();
   });
-  /** The mouse's pointer left the window: it tells no facing side until it is back (R101: "the pointer gone"). */
+  /** End hover and free return travel, not the last in-window aim (065 rule 3). */
   const onPointerLeave = caught((e: PointerEvent): void => { if (e.pointerType === 'mouse') { breakReturn(); margin.reset(); mouse.out = true; tellMouseRest(); } });
   const onWheel = caught((e: WheelEvent): void => {
     if (turning) { e.preventDefault(); return; }
@@ -3663,11 +3678,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         const at = toCanvas(e);
         if (Number.isFinite(at.x) && Number.isFinite(at.y)) {
           mouseClient = { x: e.clientX, y: e.clientY };
-          mouse.at = at; uncountedAt = mouseClient;
-          // A free move may beat the first live reading. Start measuring at the
-          // spent lift without waking Face or handing it the closing click.
-          if (up && !stale && e.buttons === 0
-              && core.store.setting(FACE_MODE) === MOUSE_FACE && liveHead()) voice.liveAt(mouseClient);
+          mouse.at = at;
+          if (inMouseWindow(e)) {
+            facePoint = { client: mouseClient, at };
+            uncountedAt = mouseClient;
+            // A free move may beat the first live reading. Start measuring at the
+            // spent lift without waking Face or handing it the closing click.
+            if (up && !stale && e.buttons === 0
+                && core.store.setting(FACE_MODE) === MOUSE_FACE && liveHead()) voice.liveAt(mouseClient);
+          }
         }
       }
     }
@@ -3686,6 +3705,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         try { hit = controlAt(at); } finally { lookingUpMouseRelease = false; }
         if (hit !== null && hit.id === was.id && handInput.release(was, e, at, hit)
             && (!glassPicks.has(was) || onMouseGlass(e, was.id))) {
+          // 065 rules 2–3: the lift can be the only sample at the new place.
+          // Remember it for Face, not as live travel. Leave hover, steering
+          // and the separate Controller lost return point alone.
+          if (e.pointerType === 'mouse' && e.isPrimary && e.buttons === 0 && e.pointerId === mousePointer
+              && core.layout().family === 'computer' && !core.window().touch && !stale
+              && core.store.setting(FACE_MODE) === MOUSE_FACE && !core.ui().controllerLost
+              && aimBeforeLoss === undefined && afterCancel === undefined && inMouseWindow(e)
+              && Number.isFinite(at.x) && Number.isFinite(at.y)) {
+            facePoint = { client: { x: e.clientX, y: e.clientY }, at };
+          }
           const source = fittedMouseSource();
           if (lift && submitted && samePicture() && mouseClear())
             mouseFlight = lift(e, hit.id, submitted.items, !!source && glassPicks.has(was));
@@ -3939,7 +3968,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
           tellRest(t);
           const alpha = firstLive.frame(() => core.frame(frameS, reprojectMouse));
           // A queued dismissal can uncover the field in this picture. Count from here, not the next move.
-          if (head !== 'ride' && liveHead()) voice.liveAt(mouseClient);
+          if (head !== 'ride' && liveHead()) voice.liveAt(facePoint?.client ?? null);
           return alpha;
         },
         idle: () => { clocked = false; mouseKept = false; turnSeen(); thumbWire.read(); pollPad(); },
