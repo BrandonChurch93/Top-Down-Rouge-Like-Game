@@ -4,7 +4,7 @@
 // No generated forms, extra loads, replacement receipt or new hit handlers.
 import type { State } from '../sim/contract/index';
 import type { RunUiFacts } from './run-moments';
-import { declineSecond, secondOffer, secondOpeningRoom, secondRoom } from './second-window';
+import { declineSecond, measuredUnitOpening, secondOffer, secondOpeningRoom, secondRoom } from './second-window';
 import { settingNumber } from '../data/index';
 import { views } from '../data/views';
 import styles from '../data/ui/styles.json';
@@ -353,7 +353,9 @@ export function openingTransept(source: LayoutFile, ordinary: LayoutFile, state:
   try {
     const room = secondOpeningRoom(ui, state, source);
     if (!room || source === ordinary || sibling(HAND_STANDARD.moment) !== source) return ordinary;
-    return settle(source, ordinary, state, ui, room, flashing);
+    const posed = settle(source, ordinary, state, ui, room, flashing);
+    if (room.pxPerUnit === 1) measuredUnitOpening(ui);
+    return posed;
   } catch {
     return ordinary;
   }
