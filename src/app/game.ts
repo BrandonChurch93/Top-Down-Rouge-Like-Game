@@ -1501,11 +1501,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // this mouse's existing rest without changing that latch or any hit.
   const keepBare = () => mouse.held && !pick && soleFittedMouse() && core.ui().handMoment?.name === 'rest'
     && core.store.setting(MOUSE_MODE) === 'face';
-  const mouseClear = () => lastDevice === 'pointer' && !fingerLast && mouse.at !== null
-    && !stale && !handBlocked(null, keepBare()) && !galleryKeys.size && !lifts.sources().size
+  const mouseFree = () => !stale && !handBlocked(null, keepBare()) && !galleryKeys.size && !lifts.sources().size
     && !rest && !taps.other(Number.NaN) && !ordinaryContact()
     && (!composed || priorScreens.get(composed) === HAND_SCREEN || LIVE.includes(priorScreens.get(composed) ?? ''))
     && (margin.noOtherPointer() ? ((!pick && !lookingUpMouseRelease) || !!fittedMouseSource()) : soleFittedMouse());
+  const mouseClear = () => lastDevice === 'pointer' && !fingerLast && mouse.at !== null && mouseFree();
   const upright = clerestoryRoute(core, () => {
     const input = tabletCommand();
     return { ...input, rest, page: composed, frame: handFrame, key: composedKey, stale,
@@ -1932,8 +1932,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // THE KIT IN TWO PARTS (`kitHolds`): the pictures this composing lacks are on their way; the picture before stays.
       if (lackingKey === key) { stale = true; return; }
       next = composePage(laid);
-      if (mouseMotion && facts.handMoment?.name === 'choice' && state?.run.overlay?.kind === 'hand'
-          && state.run.overlay.handNo === 2)
+      if (mouseMotion && !departing && facts.handMoment?.name === 'choice' && state?.run.overlay?.kind === 'hand')
         next = layerPickFlight(next, laid, facts.handMoment, state.run.overlay);
       if (supported && !fittedPlan && !mixed && choice?.ordinary === laid && facts.handMoment?.name === 'choice')
         next = secondPaint(supported, laid, next);
@@ -3274,10 +3273,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     thumbReturn = null;
     // An overlapping or incomplete contact cannot extend inert ink.
     if (e.pointerType !== 'pen' || !margin.noOtherPointer()) breakPen();
+    // A first click can pick the ordinary hand the keys left on screen.
+    // Read it before the normal device change; never fit a new page for down.
+    const fromKeys = lastDevice === 'keys';
     const launch = e.pointerType === 'mouse' && e.button === MOUSE_LEFT && !pick && !mouse.out
       && core.screen().id === HAND_SCREEN && core.store.textSizePct() === 150 && composed
-      && submitted?.items === composed.items && samePicture() && mouseClear()
-      ? mouseLaunch(core, composed, e, toCanvas(e)) : null;
+      && submitted?.items === composed.items && samePicture()
+      && (fromKeys ? keysThere && !fingerLast && !mouse.held && !fittedFirstHands.has(composed)
+        && margin.noOtherPointer() && mouseFree() : mouseClear())
+      ? mouseLaunch(core, composed, e, toCanvas(e), fromKeys) : null;
     const observed = margin.down(e, toCanvas(e));
     turnSeen();
     soundDoor.tap();

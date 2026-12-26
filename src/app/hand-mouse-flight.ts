@@ -17,7 +17,8 @@ const inside = (a: Rect, b: Rect) => a.x >= b.x && a.y >= b.y
 const same = (a: Rect, b: Rect) => (['x', 'y', 'width', 'height'] as const)
   .every(k => Math.abs(a[k] - b[k]) < 1e-7);
 
-export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: { x: number; y: number }) {
+export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: { x: number; y: number },
+  fromKeys: boolean) {
   const state = core.state(), h = state?.run.overlay, ui = core.ui(), layout = core.layout(), win = core.window();
   if (!state || h?.kind !== 'hand' || (h.handNo !== 1 && h.handNo !== 2) || h.op !== 1
       || h.level !== h.handNo + 1 || state.stats.cards !== h.handNo - 1 || state.xp.handsShown !== h.handNo
@@ -29,7 +30,8 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
       || !!ui.lessonsSeen?.includes(FIRST_CARD) !== (h.handNo === 2)
       || layout.scale !== 0.5 || !fullComputerBlock(layout) || win.touch || win.deviceScale !== 1
       || !e.isPrimary || e.buttons !== 1 || !Number.isSafeInteger(e.pointerId) || e.pointerId <= 0) return null;
-  const first = h.handNo === 1, pointer = e.pointerId, turns = core.turnsLaid(), cards = h.cards.slice();
+  const porch = h.handNo === 1 && !fromKeys;
+  const pointer = e.pointerId, turns = core.turnsLaid(), cards = h.cards.slice();
   const hits = page.controls.filter(({ unseen, hit: r }) => !unseen && point.x >= r.x && point.y >= r.y
     && point.x < r.x + r.width && point.y < r.y + r.height);
   const row = hits[0];
@@ -58,7 +60,7 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
   if (!live()) return null;
 
   return (up: PointerEvent, id: string, items: Composed['items'], fitted: boolean) => {
-    if (id !== row.id || first !== fitted || up.pointerType !== 'mouse' || !up.isPrimary || up.buttons !== 0
+    if (id !== row.id || porch !== fitted || up.pointerType !== 'mouse' || !up.isPrimary || up.buttons !== 0
         || up.pointerId !== pointer || !live() || ui.handMoment?.name !== 'rest') return null;
     const held = portrait(items);
     if (held.length !== 1 || !same(origin, held[0].rect)) return null;
@@ -66,15 +68,15 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
     let last = -1;
     return (file: LayoutFile, source: LayoutFile, departing: boolean) => {
       const m = ui.handMoment;
-      if (!live() || first !== departing || ui.handFocus || state.run.gateTick !== gate
+      if (!live() || porch !== departing || ui.handFocus || state.run.gateTick !== gate
           || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'computer', 150)
           || m?.name !== 'choice' || m.by !== 'pick' || m.chosen !== chosen || m.parts.slotLit || m.parts.swap
           || m.step === null || m.step < last || m.before?.length !== cards.length
           || cards.some((c, i) => c !== m.before![i])) return null;
-      // FIRST has already projected its fitted mouse rows and retained the
-      // caption. The return needs the Guild projection, not the stock row
-      // underneath it. Neither projection owns a new lesson or input.
-      const next = first ? file : firstArcadePick(file, layout, state, ui, source, 150, 'full');
+      // Only a fitted mouse opening carries its own rows and caption.
+      // The ordinary opening and Guild return use their native projection,
+      // and must still match the submitted picture at the accepted lift.
+      const next = porch ? file : firstArcadePick(file, layout, state, ui, source, 150, 'full');
       if (!next) return null;
       const rows = next.elements.filter(k => k.role === 'row' && k.name === row.name);
       const face = rows[0], pictures = face?.children?.filter(k => k.picture && itemOf(k.picture) === card.item);
@@ -82,7 +84,7 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
       const [dx, dy, width, height] = pictures[0].box;
       if (!same(origin, blockRect(layout, { x: face.box[0] + dx, y: face.box[1] + dy, width, height }))) return null;
       last = m.step;
-      if (!first) return next;
+      if (!porch) return next;
       const hud = loadedLayout('hud', 'hud_wave', 'computer', 150);
       const gear = file.elements.filter(k => k.part === 'slot.hud' || k.part === 'slot.hud.final');
       if (!hud || gear.length !== 12 || file.elements.some(k => / (in flight|settled|slot lit)$/.test(k.name))) return null;
