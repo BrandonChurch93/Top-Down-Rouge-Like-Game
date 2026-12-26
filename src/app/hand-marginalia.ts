@@ -213,6 +213,8 @@ export function marginalia(core: Core, read: () => Live) {
     if (e.pointerType === 'touch' && e.isPrimary && pointers.has(e.pointerId) && !heldPick) {
       // The first move can precede the first draw after begin. Witness
       // the actual waiting tap before stays can retire it for good.
+      if (departure?.replaced && !departure.rest && departure.pointer === e.pointerId
+          && e.buttons === 1 && core.store.textSizePct() === 125) openingContact(departure, read());
       const proof = earned.get(core);
       if (proof?.tool) {
         const live = read();
@@ -523,6 +525,11 @@ export function marginalia(core: Core, read: () => Live) {
     const clean = released && accepted === e.pointerId && e.pointerType === 'touch' && e.isPrimary
       && pointers.size === 1 && pointers.has(e.pointerId);
     const overlay = core.state()?.run.overlay;
+    // Observe the slip before releaseHand clears it. Carry only the
+    // unchanged offer, never a release gate or authority to replace it.
+    const slipped = departure && e.pointerId === departure.pointer && e.isPrimary && e.pointerType === 'touch'
+      && e.buttons === 0 && (clean ? e.type === 'pointerup' && e.button === 0 : !released && e.type === 'pointercancel')
+      && slippedReroll(departure, read()) ? departure.current : null;
     const cancelled = !released && e.type === 'pointercancel' && e.buttons === 0 && e.isPrimary
       && e.pointerType === 'touch' && (departure?.row || departure?.replaced) && departure.pointer === e.pointerId
       && openingContact(departure, read()) && departure.rest && departure.tap
@@ -572,6 +579,7 @@ export function marginalia(core: Core, read: () => Live) {
       continuing = cancelled ?? ignored;
       departure = paidPick;
     } else touch = true;
+    if (slipped) continuing = slipped;
     if (readBack) continuing = readBack;
   }
   function eligible(now: Live) {
@@ -876,11 +884,22 @@ export function marginalia(core: Core, read: () => Live) {
     return !!detail && ('tool' in detail ? !!d.replaced && detail.tool === 'tool reroll'
       : !!d.row && d.id === 'card:' + detail.card);
   }
+  function openingFinger(d: Departure, now: Live) {
+    return openingDevice(now) && d.current(now) && d.pointer === accepted && d.gate === undefined
+      && pointers.size === 1 && pointers.has(d.pointer) && !now.input.taps.other(d.pointer)
+      && d.geometry === JSON.stringify(now.page?.controls);
+  }
+  // A drawn rest can outlive its tap, including on a zero-step picture.
+  // Only the original Reroll landing can keep its ink after a drag.
+  function slippedReroll(d: Departure, now: Live) {
+    const { rest, taps } = now.input;
+    return !!d.replaced && core.store.textSizePct() === 125 && rest?.enabled && rest === d.rest
+      && !!d.tap && !taps.waiting(d.pointer) && slidFrom(taps, d.tap) && openingFinger(d, now)
+      && core.ui().handMoment?.name === 'rest' && !core.ui().handDetail && offerFocus(d) && openingPane();
+  }
   function openingContact(d: Departure, now: Live) {
+    if (!openingFinger(d, now)) return false;
     const { rest, taps } = now.input, tap = taps.waiting(d.pointer);
-    if (!openingDevice(now) || !d.current(now) || d.pointer !== accepted || d.gate !== undefined
-        || pointers.size !== 1 || !pointers.has(d.pointer) || taps.other(d.pointer)
-        || d.geometry !== JSON.stringify(now.page?.controls)) return false;
     // Synchronous lookup precedes begin. After begin both identities must
     // survive through the observed up. Never turn a slide back into a tap.
     if (!rest) return !tap && !d.rest;
@@ -991,7 +1010,8 @@ export function marginalia(core: Core, read: () => Live) {
     } else if (m.name === 'swap' || m.name === 'settle') {
       if (h.op !== 2 || (!replacing && !inert && !arrived(start))) return null;
     } else if ((m.name !== 'entrance' && m.name !== 'rest') || m.before !== null
-        || !(d ? m.name === 'rest' && (lifted || openingContact(d, start)) : byKeys || inert || arrived(start))) return null;
+        || !(d ? m.name === 'rest' && (lifted || openingContact(d, start) || slippedReroll(d, start))
+          : byKeys || inert || arrived(start))) return null;
 
     const copy = bound(screen.id, file, state, facts, true, room.sibling, view, flashing, 'presenter', false);
     if (copy.elements === file.elements || copy.elements === original.elements
