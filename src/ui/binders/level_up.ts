@@ -1196,7 +1196,8 @@ function bindHand(elements: LayoutElement[], { state, file, carried, ui, flashin
   // has not lit takes no press, a card that rises stands elsewhere), so asked of it a plate came for a part of
   // an entrance on a hand that does not hold it at rest and that the app, which asks the carried file
   // (`handLessonLaid`), never marks. To undo: `file` in the place of `carried ?? file`.
-  const plates = laid === overlay.cards ? layFirstHandLesson(elements, carried ?? file, state, ui, ordinaryTablet) : [];
+  const plates = laid === overlay.cards ? layFirstHandLesson(elements, carried ?? file, state, ui, ordinaryTablet)
+    : outgoingTabletLesson(elements, carried, state, facts, tools.reroll, laid);
   if (bay?.box && plates.length === 1 && plates[0]?.box) {
     if (tabletLegends) {
       // Keep the due plate and its place in the draw list. The solved
@@ -1326,6 +1327,40 @@ function phoneCaption(elements: LayoutElement[], source: NonNullable<BindContext
   const { width, height } = referenceSize(family);
   fittedNewCaptions(elements, source, state, laid, frame?.name === 'entrance' || frame?.name === 'choice',
     width, height, live.layout);
+}
+
+// A paid swap on the first one-open tablet deal changes the offers, not
+// the hand. Keep its single plate while the old rows are still drawn.
+function outgoingTabletLesson(elements: LayoutElement[], source: BindContext['carried'], state: State,
+  ui: RunUiFacts, reroll: ToolWord, laid: readonly HandCard[]): LayoutElement[] {
+  const frame = ui.handMoment, open = ui.handOpen;
+  if (source?.shape !== 'ipad' || frame?.name !== 'swap' || frame.by !== 'reroll' || reroll !== 'used'
+      || frame.before !== laid || frame.chosen !== null || frame.parts.slotLit || frame.parts.flight !== null
+      || frame.parts.swap === null || !(frame.parts.swap >= 0) || laysNew(frame.parts)
+      || ui.lesson?.device !== 'touch' || ui.handMode !== 'pick' || ui.handFocus || ui.handDetail
+      || open == null || !Number.isInteger(open) || !laid[open]) return [];
+  const h = firstCaptionHand(state, ui);
+  if (!h || h.op !== 2 || h.banishAsk !== null || state.build.banished.length || h.cards.length !== 3
+      || laid.length !== h.cards.length || frame.parts.cards.length !== laid.length
+      || laid.some(c => c.held || !c.item) || h.cards.some(c => c.held || !c.item)) return [];
+  const room = LiveLesson.geometry(ui.lesson, state, ui), { width, height } = referenceSize('ipad');
+  if (room?.textPct !== 150 || !room.window.touch || room.window.deviceScale !== 1
+      || room.window.width !== width || room.window.height !== height || room.layout.family !== 'ipad'
+      || room.layout.scale !== 1 || room.layout.pxPerUnit !== 1
+      || room.layout.widthPx !== width || room.layout.heightPx !== height
+      || Object.values(room.layout.insetsPx).some(v => v !== 0) || !carriesCaptionForm(source, 'pick', null, room)) return [];
+  const prior = ui.handLessonBefore, due = firstHandLesson(state, ui);
+  if (prior?.moment !== HAND_MOMENTS.first || prior.keys[0] !== FIRST_CARD || due?.moment !== prior.moment
+      || due.keys.length !== prior.keys.length || due.keys.some((key, i) => prior.keys[i] !== key)) return [];
+
+  // Never apply incoming card or relic adjustments to outgoing rows.
+  // Ask the carried layout for what it actually draws, not all due keys.
+  const drawn: LayoutElement[] = [];
+  layFirstHandLesson(drawn, source, state, ui);
+  const lines = drawn[0]?.children?.filter(k => !k.hidden && k.text_key);
+  if (drawn.length !== 1 || lines?.length !== 1 || lines[0]?.text_key !== FIRST_CARD) return [];
+  elements.push(...drawn);
+  return drawn;
 }
 
 // Keep the ordinary tablet deal consistent through the stagger, a long
