@@ -29,6 +29,10 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { soundCues } from '../../src/data/index';
+import { buildModules, createSim, firstRideStart } from '../../src/sim/index';
+import { copyOf, glamourStage } from '../../src/sim/enemies/glamour';
+import { AwayRider, data } from '../sim/integration/bed';
+import { rideBegun } from './read';
 import { ANY, KEY_JOIN, TRIGGERS, cuesOf, newMemory, pairing, signalsOf } from '../../src/sound/index';
 import { readerOf } from '../../src/sound/match';
 import type { Pair, TriggerName } from '../../src/sound/index';
@@ -107,6 +111,7 @@ const riddenRows = new Map<BossRow, BossRide[]>();
 function rideFight(row: BossRow): BossRide[] {
   const rides = [bossRide(row, 'standing', 'long'), bossRide(row, 'chasing', 'long'), bossRide(row, 'sweeping', 'long'), bossRide(row, 'chasing', 'kill')];
   rides.push(...actedRides(row, rides[0]!.body));
+  if (row.card === HOUND) rides.push(houndRide(row));
   return rides;
 }
 /** The bosses, each with the rides of its fights and its lines: asked for by a test that stands after the fights' own. */
@@ -133,6 +138,72 @@ const every = once((): Boss => ({ name: EVERY, body: ANY, card: '', rides: bosse
 /** The lists: one a boss, and the one of every body. */
 const lists = once((): Boss[] => [...bosses(), every()]);
 const silent = once(() => new Map<string, string[]>(lists().map((boss) => [boss.name, silentOf(boss)])));
+
+// The four fixture rides have no enemies' land rule. One real ride earns both moments, on different
+// ticks (SOUND.md B611 and B347). Seed and span are the test's, as in giant-step-key-real.test.ts and
+// giant-copy-fades-real.test.ts. Observe the rule's state here without replacing any of its doors.
+const HOUND = 'Giant Gloam Hound';
+const HOUND_SEED = 1;
+const HOUND_FIGHT_S = 90;
+const HOUND_STEP = 'B611';
+const HOUND_END = 'B347';
+interface HoundKey { tick: number; id: number; body: string }
+
+function houndRide(row: BossRow): BossRide {
+  rideBegun();
+  const start = { ...firstRideStart(data), level: row.level, firstRun: false };
+  const sim = createSim(start, HOUND_SEED, 'computer', buildModules());
+  const { state, ctx } = sim;
+  const level = data.level(row.level);
+  state.fightsDone = level.fights.map((_, i) => i).filter((i) => i < row.fight);
+  const mark = ctx.ticks(level.fights[row.fight]!.atS);
+  state.clock.wave = mark - 1;
+  const rider = new AwayRider(HOUND_SEED, 'far');
+  const ride: BossRide = { ...row, rider: 'acting', end: 'long', start, events: [], body: '', fought: 0, killed: false };
+  const steps: HoundKey[] = [];
+  const ends: HoundKey[] = [];
+  let previous: { copy: number; id: number; body: string } | undefined;
+  let stepping = false;
+  const span = ctx.ticks(HOUND_FIGHT_S);
+  for (let i = 0; i < mark + 2 * span && ride.fought < span; i++) {
+    state.rider.hp = state.rider.maxHp;
+    const report = sim.step(rider.inputs(state));
+    ride.events.push(...report.events);
+    const fight = state.boss;
+    const body = fight?.stage === 'fight' && fight.fight === row.fight
+      ? state.enemies.find((e) => e.id === fight.enemyId && !e.gone) : undefined;
+    const copy = body && copyOf(state, body);
+    const tick = state.clock.tick;
+    if (previous && previous.copy !== copy?.id) ends.push({ tick, id: previous.id, body: previous.body });
+    previous = body && copy ? { copy: copy.id, id: body.id, body: body.body } : undefined;
+    if (!body) continue;
+    ride.body = body.body;
+    const now = glamourStage(body) === 'step';
+    if (now && !stepping) steps.push({ tick, id: body.id, body: body.body });
+    stepping = now;
+    ride.fought++;
+  }
+  expect(ride.fought).toBe(span);
+  expect(steps.length).toBeGreaterThan(0);
+  expect(ends.length).toBeGreaterThan(0);
+  expect(steps[0]!.tick).toBeLessThan(ends[0]!.tick);
+  const key = ({ tick, id, body }: HoundKey): HoundKey => ({ tick, id, body });
+  expect(ride.events.flatMap((e) => e.type === 'enemyBeat' && e.beat === 'copyStep' && e.body === ride.body ? [key(e)] : [])).toEqual(steps);
+  // Compare ordered occurrences, not just the set of cue ids. A second ask or an ask from the wrong
+  // signal must fail even if the right line was also heard.
+  const memory = newMemory(start);
+  const heard = ride.events.flatMap((event) => signalsOf(event, memory).flatMap((signal) =>
+    cuesOf(signal).filter((cue) => cue === HOUND_STEP || cue === HOUND_END).map((cue) => ({ cue, event, signal }))));
+  for (const [cue, expected] of [[HOUND_STEP, steps], [HOUND_END, ends]] as const) {
+    const moments = ride.events.flatMap((e) => e.type === MOMENT && e.moment === cue ? [key(e)] : []);
+    expect(moments, cue).toEqual(expected);
+    const asks = heard.filter((one) => one.cue === cue);
+    expect(asks.map(({ event }) => event)).toEqual(expected.map((at) => ({ ...at, type: MOMENT, moment: cue })));
+    expect(asks.map(({ signal }) => lineOf(cue, signal))).toEqual(expected.map((at) => `${cue} ${MOMENT} ${at.body}${KEY_JOIN}${cue}`));
+    console.log(`${fightOf(row)}: ${ride.fought} fight ticks, ${cue} asked at ${JSON.stringify(expected)}`);
+  }
+  return ride;
+}
 
 const readOwed = (): Record<string, string[]> => (existsSync(OWED_FILE) ? (JSON.parse(readFileSync(OWED_FILE, 'utf8')) as { bosses: Record<string, string[]> }).bosses : {});
 
@@ -262,6 +333,19 @@ describe('the middle bosses, ridden', () => {
     expect(strange, strange.join('\n')).toEqual([]);
     expect(more).toBeGreaterThan(0);
   });
+});
+
+it('Giant Gloam Hound: striking out either real glamour moment silences its exact line alone', () => {
+  const hounds = bosses().filter((boss) => boss.card === HOUND);
+  expect(hounds).toHaveLength(1);
+  const boss = hounds[0]!;
+  const asked = askedOf(boss);
+  for (const cue of [HOUND_STEP, HOUND_END]) {
+    const line = `${cue} ${MOMENT} ${boss.body}${KEY_JOIN}${cue}`;
+    expect(asked.has(line), line).toBe(true);
+    const kept = askedOf(boss, (e) => !(e.type === MOMENT && e.body === boss.body && e.moment === cue));
+    expect([...asked].filter((other) => !kept.has(other))).toEqual([line]);
+  }
 });
 
 describe('a signature listed as deaf by its name is sounded by its body\'s moments', () => {
