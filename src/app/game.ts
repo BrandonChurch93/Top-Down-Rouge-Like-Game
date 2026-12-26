@@ -1027,6 +1027,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let laidNow: { laid: LayoutFile; family: Family } | null = null;
   let portraitRest: LayoutFile | null = null;
   let fromPortrait: ReturnType<typeof portraitDeparture> = null;
+  let pairedRide: { offer: object; rider: number } | null = null;
   /** What `edgeCues` answers: made anew at each laying, empty where the screen laid is no live one. */
   let edgeCuesNow: { cued: number[]; markers: string[] } = { cued: [], markers: [] };
   let taken: { mark: PressTaken; on: LayoutFile; family: Family; level: string; list: readonly string[]; /** The kit's pictures that had come at the press: what came since is the bar's (`takenParts`). */ kit: number } | null = null;
@@ -1502,9 +1503,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }));
 
   // Landings and rebindings must agree on the current owner and on both thumbs.
+  const otherCommand = () => keysThere || padThere || mouse.at !== null || mouse.held || pick !== null
+    || answer !== null || drag !== null || slide !== null || dismissPointer !== null;
   const tabletCommand = () => ({ lastDevice, fingerLast, touch: tabletTouch, rest, taps,
-    mixed: keysThere || padThere || mouse.at !== null || mouse.held || pick !== null || answer !== null
-      || drag !== null || slide !== null || tabletThumbs(thumbs) || dismissPointer !== null });
+    mixed: otherCommand() || tabletThumbs(thumbs) });
   const tabletInput = tabletRoute(core, () => ({ page: composed, frame: handFrame, stale, input: tabletCommand() }));
   function ordinaryContact(): boolean { return handInput.ordinaryRequested(); }
   // waitBackAt and controlAt refresh synchronously after margin.down,
@@ -2329,21 +2331,35 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const watch = !physical && normal && !driven && picture !== null && picture === composed
       && (mouseGlass !== null || fittedFirstHands.has(picture) || (!!pick && glassPicks.has(pick)));
     const target = stage, frame = handFrame;
-    // A new open column is a new submission, not a choice. Only the
-    // one finger that owns the fitted table may carry its drawing.
+    // A new open column is a new submission, not a choice. The rider
+    // already steering under a two-thumb entrance owns no card. Once
+    // aim lifts, only a separate tap may carry the displayed column.
     const offer = state?.run.overlay;
     const open = core.ui().handOpen;
-    const fittedTouch = () => lastDevice === 'pointer' && fingerLast && !tabletCommand().mixed
-      && stick.pointer === null && !taps.other(rest?.pointer ?? Number.NaN);
     const fittedSide = core.layout().family === 'sideways_phone'
       && (core.store.textSizePct() === 125 || core.store.textSizePct() === 150);
+    const rider = stick.pointer;
+    const paired = normal && !physical && !driven && picture !== null && picture === composed
+      && fittedSide && core.store.textSizePct() === 125 && core.screen().id === HAND_SCREEN
+      && offer?.kind === 'hand' && offer.handNo === 1 && offer.op === 1
+      && core.ui().handMoment?.name === 'entrance' && rider !== null && thumbs.aim() !== null
+      && lastDevice === 'pointer' && fingerLast && !otherCommand();
+    const fittedTouch = () => {
+      if (lastDevice !== 'pointer' || !fingerLast || taps.other(rest?.pointer ?? Number.NaN)) return false;
+      if (stick.pointer === null) return !tabletCommand().mixed;
+      return pairedRide !== null && pairedRide.offer === offer && pairedRide.rider === stick.pointer
+        && thumbs.aims() === null && !otherCommand()
+        && (rest === null ? margin.noOtherPointer(stick.pointer)
+          : rest.pointer !== stick.pointer && rest.enabled && rest.id === 'card:' + open
+            && taps.waiting(rest.pointer)?.id === rest.id);
+    };
     const portraitPage = !physical && normal && !driven && picture !== null && picture === composed
       && core.screen().id === HAND_SCREEN && (core.layout().family === 'upright_phone'
         || (core.layout().family === 'sideways_phone' && core.store.textSizePct() === 100
           && (upright.transeptDeal() || (offer?.kind === 'hand' && offer.handNo === 2 && offer.op === 1)))
         || (fittedSide && fittedTouch() && offer?.kind === 'hand' && offer.op === 1
           && open != null && Number.isInteger(open) && !!offer.cards[open]));
-    const losses = submit || watch || portraitPage || (followsPage && state) ? target.context.losses() : -1;
+    const losses = submit || watch || paired || portraitPage || (followsPage && state) ? target.context.losses() : -1;
     const visible = () => {
       const now = core.screen();
       return target === stage && !dead && !target.context.lost() && !target.gl.isContextLost()
@@ -2401,6 +2417,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (tabletEntry && tabletEntry.frame === frame)
       tabletEntry.visible = submit && rendered && visible() ? visible : null;
     if (watch && rendered && picture && picture === composed && visible()) rememberMouseGlass(picture);
+    if (paired && rendered && visible()) pairedRide = { offer, rider };
+    else if (pairedRide && (pairedRide.offer !== offer || pairedRide.rider !== stick.pointer || !fittedSide
+        || core.store.textSizePct() !== 125 || otherCommand())) pairedRide = null;
     if (normal && (portraitPage || portraitRest)) {
       const seen = portraitPage && rendered && picture === composed && visible();
       const moment = core.ui().handMoment;
