@@ -2287,7 +2287,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       && (mouseGlass !== null || fittedFirstHands.has(picture) || (!!pick && glassPicks.has(pick)));
     const target = stage, frame = handFrame;
     const portraitPage = !physical && normal && !driven && picture !== null && picture === composed
-      && core.layout().family === 'upright_phone' && core.screen().id === HAND_SCREEN;
+      && core.screen().id === HAND_SCREEN && (core.layout().family === 'upright_phone'
+        || (core.layout().family === 'sideways_phone' && core.store.textSizePct() === 100 && upright.transeptDeal()));
     const losses = submit || watch || portraitPage || (followsPage && state) ? target.context.losses() : -1;
     const visible = () => {
       const now = core.screen();

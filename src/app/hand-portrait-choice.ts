@@ -2,7 +2,7 @@ import { views } from '../data/views';
 import { bindHud, bossStands, each } from '../ui/bind';
 import { arcadePickCue } from '../ui/binders/g2/hand-flight';
 import { handCards } from '../ui/binders/hand-parts';
-import { FIRST } from '../ui/binders/teach_captions';
+import { FIRST, FIRST_CARD, lessonsOf } from '../ui/binders/teach_captions';
 import { boundHandFrame } from '../ui/bound';
 import { HAND_STANDARD } from '../ui/flow';
 import { topFileOf } from '../ui/hud-top';
@@ -11,12 +11,11 @@ import { loadedLayout, type LayoutElement, type LayoutFile } from '../ui/layouts
 import { layoutWindow, referenceSize } from '../ui/window-rule';
 import type { Core } from './core';
 
-// Only the native, unfitted second deal that carried the combat rack to
-// rest. The other upright sizes can be using a different presenter.
-function returningPhone(core: Core) {
-  const win = core.window(), lay = core.layout(), ref = referenceSize('upright_phone');
+// Only the native phone. Other sizes can be using a different presenter.
+function nativePhone(core: Core, family: 'upright_phone' | 'sideways_phone') {
+  const win = core.window(), lay = core.layout(), ref = referenceSize(family);
   if (!win.touch || win.name !== null || win.deviceScale !== 1 || win.width !== ref.width || win.height !== ref.height
-      || lay.family !== 'upright_phone' || lay.scale !== 1 || lay.pxPerUnit !== 1
+      || lay.family !== family || lay.scale !== 1 || lay.pxPerUnit !== 1
       || lay.widthPx !== win.width || lay.heightPx !== win.height || core.store.textSizePct() !== 100
       || core.windowPending() || core.banner() || core.review || core.fixed()) return false;
   const rule = layoutWindow(win);
@@ -43,22 +42,32 @@ function returnRack(elements: LayoutElement[]) {
 export function portraitDeparture(core: Core, rest: LayoutFile, current: () => boolean) {
   const state = core.state(), hand = state?.run.overlay, ui = core.ui(), m = ui.handMoment;
   const layout = core.layout(), screen = core.screen(), open = ui.handOpen;
+  const sideways = layout.family === 'sideways_phone';
   if (!state || hand?.kind !== 'hand' || hand.op !== FIRST || hand.banishAsk !== null
       || state.run.gateTick < hand.inputFrom || state.xp.handQueue.length || bossStands(state)
       || screen.id !== HAND_STANDARD.id || screen.moment !== HAND_STANDARD.moment
-      || layout.family !== 'upright_phone' || rest.shape !== layout.family || !core.window().touch
+      || (!sideways && layout.family !== 'upright_phone') || rest.shape !== layout.family || !core.window().touch
       || core.review || core.fixed() || core.banner() || ui.lesson?.device !== 'touch'
       || ui.handMode !== 'pick' || ui.handFocus || ui.handDetail || ui.controllerLost
       || m?.name !== 'rest' || m.before || m.parts.swap !== null || m.chosen !== null) return null;
   const returning = hand.handNo !== FIRST;
+  // The fitted first deal shows just the card lesson. Never take geometry
+  // from a stacked fallback, a keyed page or a later landscape hand.
+  if (sideways) {
+    const lessons = lessonsOf(rest.elements);
+    if (returning || !nativePhone(core, 'sideways_phone') || open != null || ui.toolKeys || ui.handLessonBefore
+        || lessons.length !== 1 || lessons[0] !== FIRST_CARD || hand.cards.length !== 3
+        || !rest.elements.some(e => e.name === 'head plate')) return null;
+  }
   const singleReturn = (facts: ReturnType<Core['ui']>) => hand.handNo === 2 && hand.level === 3
     && state.xp.handsShown === hand.handNo && state.xp.level === hand.level && !state.run.pause
     && !state.run.frozen && !state.run.end && !bossStands(state) && hand.landedAt == null
     && facts.handChain?.from === 1 && facts.handChain.to === 1 && facts.handOpen === null
     && facts.lesson?.device === 'touch' && hand.cards.length === 3 && new Set(hand.cards.map(c => c.item)).size === 3
     && hand.cards.every(c => c.item && (c.kind === 'weapon' || c.kind === 'relic') && c.isNew && !c.held && c.rank === FIRST)
-    && returningPhone(core);
-  if (returning && (!singleReturn(ui) || ui.handLessonBefore || m.parts.flight != null || m.parts.slotLit
+    && nativePhone(core, 'upright_phone');
+  const nativeRack = returning || sideways;
+  if (nativeRack && ((returning && !singleReturn(ui)) || ui.handLessonBefore || m.parts.flight != null || m.parts.slotLit
       || m.parts.tools !== 1 || m.stage.centre !== 0 || m.parts.cards.length !== hand.cards.length
       || m.parts.cards.some(c => c.light !== 1 || c.rise !== 1 || c.fall !== 0 || c.pulse !== null))) return null;
   const pct = core.store.textSizePct(), turns = core.turnsLaid();
@@ -74,7 +83,7 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
   const homes = (roots: LayoutElement[]) => roots.filter(e => !e.hidden && e.part === 'slot.hud')
     .map(e => [e.name, e.pin, e.box]);
   if (JSON.stringify(homes(gear)) !== JSON.stringify(homes(rest.elements))) return null;
-  if (returning && (rest.text_scale !== source.text_scale || rest.screen_id !== source.screen_id
+  if (nativeRack && (rest.text_scale !== source.text_scale || rest.screen_id !== source.screen_id
       || !returnRack(gear) || !returnRack(rest.elements))) return null;
   for (const e of field) if (e.role === 'pause') e.state = 'dimmed';
   const body = structuredClone(rest.elements.slice(start).filter(e => e.part !== 'plate.lesson'
@@ -83,7 +92,7 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
   if (rows.length !== cards.length || rows.some((r, i) => !body.includes(r) || !r.box || r.pin
       || r.name !== 'card ' + cards[i].item || !cards[i].isNew || cards[i].held || cards[i].rank !== FIRST)) return null;
   // Hidden siblings must not renumber the remaining card.
-  rows.forEach((r, i) => { r.control = 'card:' + i; });
+  if (!sideways) rows.forEach((r, i) => { r.control = 'card:' + i; });
   const roots = [...field, { ...shade }, ...gear, ...body];
   let launched = false;
   return (ordinary: LayoutFile, file: LayoutFile, touch: boolean): LayoutFile => {
@@ -97,8 +106,10 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
         || (open != null && f.chosen !== open) || f.before?.length !== cards.length
         || cards.some((c, i) => c !== hand.cards[i] || c !== f.before![i])) return ordinary;
     const index = f.chosen, chosen = rows[index];
-    if (returning) {
-      if (!chosen || !singleReturn(now) || f.parts.slotLit !== core.options().reduceMotion) return ordinary;
+    if (nativeRack) {
+      if (!chosen || f.parts.slotLit !== core.options().reduceMotion || (returning && !singleReturn(now))
+          || (sideways && (!nativePhone(core, 'sideways_phone') || now.toolKeys || now.lesson?.device !== 'touch'
+            || state.run.pause || state.run.frozen || state.run.end || bossStands(state)))) return ordinary;
       const card = cards[index], held = card.kind === 'weapon' ? state.build.weapons : state.build.relics;
       const name = card.kind + ' slot ' + (held.length + FIRST);
       if (held.some(s => s.item === card.item) || ![gear, rest.elements].every(list => {
@@ -120,6 +131,9 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
     // with its owner, not with the last surviving offer.
     const posed = rows.map(row => elements[roots.indexOf(row)]);
     const painted = elements.map(e => {
+      // Project as rows first, then retire the fitted touch targets without
+      // changing their paint or carrying a grant into the choice.
+      if (sideways && (e.role === 'row' || e.kind === 'tool')) return { ...e, role: 'read' };
       if (e.dim === 'play') return { ...e, light: f.parts.field };
       if (e.name === 'head plate' || e.name === 'head pill') return { ...e, opacity: f.stage.words?.light ?? 0 };
       // A fitted card's frame is a child. Let only that frame grow
