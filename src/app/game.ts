@@ -2382,7 +2382,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const page = pageStep(core.screen().id, controlsNow(), i);
     if (page !== 0) { pageBy(page); return false; }
     paged = null;
+    const lost = core.ui().controllerLost;
     const taken = takeIntent(core, focus, controlsNow(), i);
+    // I5, 065: Escape can uncover the field between readings. Count only travel after dismissal.
+    if (lost && taken === 'screen' && liveHead()) voice.liveAt(mouseClient);
     // An idle picture can poll without a simulation step. Tell the moved
     // ring before the next proposal, not after it has read the old strip.
     if (i.kind === 'focus' && taken === 'screen' && !stale && porchOwner && galleryPad
