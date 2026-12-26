@@ -3437,6 +3437,13 @@ export function createCore(options: CoreOptions): Core {
         sinceEnd = 0;
         settle(state);
         afterEnd(event.route, event.bankedGold);
+        // Fall can precede freeze in the same step. A standing result takes no
+        // more rules steps to finish the rest; lay its window now, without thaw.
+        if (sim?.state === state && relay !== null) {
+          const spec = relay.spec;
+          relay = null;
+          applyWindow(spec);
+        }
         // The death moment (kit/addenda/012 rule 4) lasts `death_moment_s` from the tick of the lethal hit with no
         // revive left or of the press of Fall: this step is its first tick, so the steps still to pass are one fewer.
         if (event.route === 'death' && sim !== null) ui.deathMomentLeft = Math.max(0, ticksOf(data.number('death_moment_s')) - 1);
