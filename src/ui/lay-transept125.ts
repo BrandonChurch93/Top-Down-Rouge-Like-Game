@@ -478,10 +478,11 @@ export function pockets(file: LayoutFile, lay: WindowLayout, faces: Face[], card
 }
 
 function table125(file: LayoutFile, state: State, ui: RunUiFacts, lay: WindowLayout, wave: LayoutFile,
-    lane: Lane125, inset: boolean, ordinary = false, entranceFlash?: string, project?: typeof boundHandFrame) {
+    lane: Lane125, inset: boolean, ordinary = false, entranceFlash?: string, project?: typeof boundHandFrame,
+    opening?: { plate: E; due: ReturnType<typeof firstHandLesson> }) {
   const hand = state.run.overlay, m = ui.handMoment, k = lay.pxPerUnit;
   need(hand?.kind === 'hand' && (m?.name === 'rest' || (ordinary && m == null)
-    || (!ordinary && hand.handNo === 2 && m?.name === 'entrance' && entranceFlash !== undefined)), 'outside hand');
+    || (hand.handNo === (ordinary ? 1 : 2) && m?.name === 'entrance' && entranceFlash !== undefined)), 'outside hand');
   if (ordinary) need(hand.handNo === 1 && hand.op === 1 && k === 1 && lay.family === family
     && lay.widthPx === W && lay.heightPx === H && file.text_scale === scale
     && (ui.handMode === 'pick' || ui.handMode === 'hold' || ui.handMode === 'banish'), 'ordinary hand');
@@ -586,6 +587,15 @@ function table125(file: LayoutFile, state: State, ui: RunUiFacts, lay: WindowLay
       box: [(W - tw) / 2, margin - titlePad, tw, ink + 2 * titlePad] }, title, pill,
     ...(ui.handDetail ? [] : hint), ...cards, ...tools];
   if (m?.name === 'entrance') {
+    if (ordinary) {
+      // Measure against the complete resting row, not just the lit
+      // cards. Only rest publishes a top-level plate for carriedCredit.
+      need(opening && handLessonPlates(opening.due, { elements }, { elements: [opening.plate] }).length === 1,
+        'plate collision');
+      const preview = { name: 'entrance lesson', children: [opening.plate] };
+      hint.push(preview);
+      elements.push(preview);
+    }
     // Measure the entire table, including the unshown inspections, before
     // borrowing its lanes. Leave the submitted deal and its owners alone.
     lightXp(xp, m.parts.xpPulse, entranceFlash);
@@ -734,7 +744,8 @@ export function ordinaryTransept125(source: LayoutFile, ordinary: LayoutFile, st
     ui: RunUiFacts, route: 'live' | 'driven', project: typeof boundHandFrame, flashing?: string): LayoutFile {
   try {
     const h = state.run.overlay, m = ui.handMoment, mode = ui.handMode, i = ui.handOpen;
-    if (route === 'live' && h?.kind === 'hand' && h.handNo === 2 && (m?.name === 'entrance' || m?.name === 'rest')) {
+    if (route === 'live' && h?.kind === 'hand' && ((h.handNo === 1 && m?.name === 'entrance')
+        || (h.handNo === 2 && (m?.name === 'entrance' || m?.name === 'rest')))) {
       const entering = m.name === 'entrance';
       const share = (n: number) => Number.isFinite(n) && n >= 0 && n <= 1;
       if (h.op !== 1 || h.banishAsk !== null || state.xp.handQueue.length || state.run.pause || state.run.end
@@ -775,6 +786,16 @@ export function ordinaryTransept125(source: LayoutFile, ordinary: LayoutFile, st
           || source !== loadedLayout(id, moment, family, 125) || !oneOpen(source.elements)) return ordinary;
       const wave = loadedLayout('hud', 'hud_wave', family, 125);
       if (!wave || wave.text_scale !== scale) return ordinary;
+      if (h.handNo === 1) {
+        if (k !== 1 || inset || win.name !== null || h.level !== 2 || state.xp.level !== h.level
+            || state.xp.handsShown !== 1 || state.meta.capRow.name !== 'phone'
+            || ui.handChain?.from !== 1 || ui.handChain.to !== 1 || h.cards.length !== 3
+            || h.cards.some(c => !c.isNew || c.held || !c.item || c.rank !== 1)) return ordinary;
+        const due = firstHandLesson(state, ui);
+        const { lane, plate } = firstLane125(source, ordinary, lay, due, false);
+        const table = table125(source, state, ui, lay, wave, lane, false, true, flashing, project, { plate, due });
+        return { ...ordinary, elements: table.elements };
+      }
       const lane = spentLane(source, ordinary, state, ui, lay, inset, firstHandLesson(state, ui));
       const table = table125(source, state, ui, lay, wave, lane, inset, false, entering ? flashing : undefined, project);
       return { ...ordinary, elements: entering ? table.elements : inspect125(table, detail) };
