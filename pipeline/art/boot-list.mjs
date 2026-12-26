@@ -122,6 +122,8 @@ export function layoutScript(id) {
  */
 function screenScript(id) {
   if (/[\\/]src[\\/]ui[\\/]strip-words\.ts$/.test(id)) return 'strip';
+  // The game asks the painter to draw the composed screens. The screens never import the painter.
+  if (/[\\/]src[\\/]ui[\\/]paint\.ts$/.test(id)) return 'painter';
   if (/[\\/]src[\\/]ui[\\/](?:layouts|window-rule|face-table|laid-map)\.ts$/.test(id)) return null;
   return /[\\/]src[\\/](?:ui[\\/](?:[^\\/]+|binders[\\/].+)|sim[\\/]chests[\\/]after|data[\\/]relics)\.ts$/.test(id)
     ? 'screens' : null;
