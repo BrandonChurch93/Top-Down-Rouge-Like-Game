@@ -16,10 +16,11 @@ import { LINE_HEIGHT, saidBy, wordWidth } from '../../own-words';
 import { LiveLesson, type RunUiFacts } from '../../run-moments';
 import { capsOf, deepTail, hangOf, paintedClear, stemRows, tailRow, wordInk } from '../../strip-words';
 import { sizeAt } from '../../text-size';
-import { fullComputerBlock, referenceSize, unitsPerPt, type WindowLayout } from '../../window-rule';
+import { blockRect, fullComputerBlock, pinnedRect, referenceSize, unitsPerPt, type WindowLayout } from '../../window-rule';
 import { firstHandLesson, underLesson } from '../first-hand-lesson';
 import { besideRow } from '../hand-detail';
 import { handCards, handHeading, handWordsDrop, laysNew } from '../hand-parts';
+import { fitOpeningRims } from '../level_up';
 import { CARD_TOOLS, FIRST_CARD, platesOf } from '../teach_captions';
 import { captureHandFaces } from './hand-face';
 
@@ -148,6 +149,15 @@ function waveGear(state: State) {
     ? gear : null;
 }
 
+// LR515: the centred block may round away from the top-left pin by
+// one device pixel. A real gutter, an inset or a density change isn't that.
+function roundingGutter({ family, scale, pxPerUnit, safe, block, insetsPx }: WindowLayout) {
+  const dx = safe.width - block.width, dy = safe.height - block.height;
+  return family === 'computer' && pxPerUnit === scale && scale >= 0.5 && scale < 1
+    && Object.values(insetsPx).every(v => v === 0)
+    && dx >= 0 && dy >= 0 && dx <= 1 && dy <= 1;
+}
+
 // H10 still retires the colliding strip. On a full computer block the HUD
 // and the hand share a coordinate system; test the whole bay before lending
 // any gear. Never bind a second set of bars, depths, choices or lessons.
@@ -217,7 +227,8 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
   } else if (screen.moment !== (armed ? 'hand_pick_' + mode : HAND_STANDARD.moment)
       || source !== loadedLayout(screen.id, screen.moment, 'computer', live.textPct)) return null;
   const { layout } = live;
-  if (!fullComputerBlock(layout)) return null;
+  const rounded = !fullComputerBlock(layout);
+  if (rounded && (mode !== 'pick' || question || m?.by !== null || !roundingGutter(layout))) return null;
   // Below reference size the settled question must keep the guild's
   // card treatment. Never replace the strip on a raw fallback.
   if (layout.scale < 1 && (!presenter || (question && underlay !== 'guild') || live.window.deviceScale !== 1
@@ -258,12 +269,24 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
     const clear = gear.map(e => {
       const b = box(e);
       need(b.box[0] >= 0 && b.box[1] >= 0 && right(b) <= width && foot(b) <= height);
-      return at(e, b.box[0] - gap, b.box[1] - gap, b.box[2] + 2 * gap, b.box[3] + 2 * gap);
+      const [x, y, w, h] = b.box;
+      if (!rounded) return at(e, x - gap, y - gap, w + 2 * gap, h + 2 * gap);
+      need(/^(weapon|relic) slot [1-6]$/.test(e.name));
+      const rect = { x, y, width: w, height: h }, home = pinnedRect(layout, rect, 'top_left');
+      const centred = blockRect(layout, rect), { safe, pxPerUnit } = layout;
+      need(home.x >= safe.x && home.y >= safe.y && home.x + home.width <= safe.x + safe.width
+        && home.y + home.height <= safe.y + safe.height);
+      // underLesson walks design boxes, including children. Reserve the
+      // union of the slot against near pins, the block and far pins.
+      const dx = Math.max(centred.x - home.x, safe.width - layout.block.width) / pxPerUnit;
+      const dy = Math.max(centred.y - home.y, safe.height - layout.block.height) / pxPerUnit;
+      return at(e, x - gap - dx, y - gap - dy, w + 2 * gap + dx, h + 2 * gap + dy);
     });
     if (gear.some((e, i) => underLesson([e], gear.slice(i + 1), e))
         // Only the question's dim may cross the rows, not the panel itself.
         || list.slice(dim + 1).some(e => e !== shade && lit(e) && underLesson([e], clear, e))) return null;
     const elements = [...list.slice(0, rack), ...gear, ...list.slice(rack)];
+    if (rounded && !fitOpeningRims(elements, source, state, h.cards, layout)) return null;
     // Toggling the tool off restores the charges lesson under the same pointer.
     // Use the final occupied row; move only the caption, never the targets.
     if (!armed && h.op === 1 && (reading === 'tool hold' || reading === 'tool banish')) {
