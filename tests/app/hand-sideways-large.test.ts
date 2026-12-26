@@ -633,8 +633,30 @@ for (const [size, width, height, deviceScale, motion] of [
   }
   const rest = app.refresh();
   app.draw(rest);
-  expect(rest.fitted).toBe(false);
+  // Only this uncut 100% first deal submitted its unit-scale entrance before the gate.
+  const unitRow = size === 100 && width === 852 && height === 393 && deviceScale === 1 && motion === 'on';
+  expect(rest.fitted).toBe(unitRow);
   const rows = ids.slice(0, 3).map(id => target(rest, id));
+  if (unitRow) {
+    const left = rows[0]!.drawn, middle = rows[1]!.drawn, last = rows[2]!.drawn;
+    expect(left.x).toBeGreaterThan(0);
+    expect(left.x).toBe(width - right(last));
+    expect(centre(middle).x).toBe(width / 2);
+    expect(middle.x - right(left)).toBeGreaterThan(0);
+    expect(middle.x - right(left)).toBe(last.x - right(middle));
+    for (const { drawn, hit } of rows) {
+      expect(drawn).toEqual(hit);
+      expect(within(drawn, c.layout().safe)).toBe(true);
+      expect(Math.min(drawn.width, drawn.height)).toBeGreaterThanOrEqual(48);
+      expect([drawn.y, drawn.width, drawn.height]).toEqual([left.y, left.width, left.height]);
+    }
+    expect(c.ui().handDetail ?? null).toBeNull();
+    const visible = ink(rest).map(label);
+    const details = captureHandFaces(state).flatMap(o => [...(o.element ? [o.element] : []),
+      o.partner!, ...o.body.slice(1), ...(o.mount ? [o.mount.stageWord, o.mount.name, o.mount.benefit] : [])]);
+    for (const line of details) expect(visible).not.toContain(clean(fact(line)));
+    for (const tool of tools) expect(visible).not.toContain(clean(words('run.card.help_' + tool)));
+  }
   expect.soft(fresh(rest).length).toBe(3);
   for (const { drawn, id } of rows) {
     const own = fresh(rest).filter(i => i.rect.x >= drawn.x && right(i.rect) <= right(drawn)
