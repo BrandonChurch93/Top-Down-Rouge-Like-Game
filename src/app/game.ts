@@ -4006,6 +4006,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     destroy() {
       if (dead) return;
       dead = true;
+      // No more frames can lay the first screen or start the rest of the kit.
+      // Release the clock's ready wait as at early disposal, without marking a screen laid.
+      if (twoParts && !firstLaid) firstUp();
       // The context watch belongs to the page, not the renderer. Stop it
       // before releasing anything that can signal a loss on this canvas.
       const loaded = stage;
