@@ -2286,9 +2286,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const watch = !physical && normal && !driven && picture !== null && picture === composed
       && (mouseGlass !== null || fittedFirstHands.has(picture) || (!!pick && glassPicks.has(pick)));
     const target = stage, frame = handFrame;
+    // The second sideways deal has its own input owner. Remember its
+    // submitted drawing here, and keep it through the matching choice.
+    const offer = state?.run.overlay;
     const portraitPage = !physical && normal && !driven && picture !== null && picture === composed
       && core.screen().id === HAND_SCREEN && (core.layout().family === 'upright_phone'
-        || (core.layout().family === 'sideways_phone' && core.store.textSizePct() === 100 && upright.transeptDeal()));
+        || (core.layout().family === 'sideways_phone' && core.store.textSizePct() === 100
+          && (upright.transeptDeal() || (offer?.kind === 'hand' && offer.handNo === 2 && offer.op === 1))));
     const losses = submit || watch || portraitPage || (followsPage && state) ? target.context.losses() : -1;
     const visible = () => {
       const now = core.screen();

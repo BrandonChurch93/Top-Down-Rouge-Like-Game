@@ -2,7 +2,7 @@ import { views } from '../data/views';
 import { bindHud, bossStands, each } from '../ui/bind';
 import { arcadePickCue } from '../ui/binders/g2/hand-flight';
 import { handCards } from '../ui/binders/hand-parts';
-import { FIRST, FIRST_CARD, lessonsOf } from '../ui/binders/teach_captions';
+import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, lessonsOf } from '../ui/binders/teach_captions';
 import { boundHandFrame } from '../ui/bound';
 import { HAND_STANDARD } from '../ui/flow';
 import { topFileOf } from '../ui/hud-top';
@@ -52,12 +52,14 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
       || ui.handMode !== 'pick' || ui.handFocus || ui.handDetail || ui.controllerLost
       || m?.name !== 'rest' || m.before || m.parts.swap !== null || m.chosen !== null) return null;
   const returning = hand.handNo !== FIRST;
-  // The fitted first deal shows just the card lesson. Never take geometry
-  // from a stacked fallback, a keyed page or a later landscape hand.
+  // The second sideways row carries the tools lesson alone. Its drawing
+  // is not credit: the first lesson must already belong to the account.
   if (sideways) {
     const lessons = lessonsOf(rest.elements);
-    if (returning || !nativePhone(core, 'sideways_phone') || open != null || ui.toolKeys || ui.handLessonBefore
-        || lessons.length !== 1 || lessons[0] !== FIRST_CARD || hand.cards.length !== 3
+    if (!nativePhone(core, 'sideways_phone') || open != null || ui.toolKeys || ui.handLessonBefore
+        || lessons.length !== 1 || lessons[0] !== (returning ? CARD_TOOLS : FIRST_CARD)
+        || (returning && (!ui.lessonsSeen?.includes(FIRST_CARD) || ui.lessonsSeen.includes(CARD_TOOLS)))
+        || hand.cards.length !== 3
         || !rest.elements.some(e => e.name === 'head plate')) return null;
   }
   const singleReturn = (facts: ReturnType<Core['ui']>) => hand.handNo === 2 && hand.level === 3
@@ -66,7 +68,7 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
     && facts.handChain?.from === 1 && facts.handChain.to === 1 && facts.handOpen === null
     && facts.lesson?.device === 'touch' && hand.cards.length === 3 && new Set(hand.cards.map(c => c.item)).size === 3
     && hand.cards.every(c => c.item && (c.kind === 'weapon' || c.kind === 'relic') && c.isNew && !c.held && c.rank === FIRST)
-    && nativePhone(core, 'upright_phone');
+    && nativePhone(core, sideways ? 'sideways_phone' : 'upright_phone');
   const nativeRack = returning || sideways;
   if (nativeRack && ((returning && !singleReturn(ui)) || ui.handLessonBefore || m.parts.flight != null || m.parts.slotLit
       || m.parts.tools !== 1 || m.stage.centre !== 0 || m.parts.cards.length !== hand.cards.length
@@ -111,6 +113,10 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
         || (open != null && f.chosen !== open) || f.before?.length !== cards.length
         || cards.some((c, i) => c !== hand.cards[i] || c !== f.before![i])) return ordinary;
     const index = f.chosen, chosen = rows[index];
+    if (sideways && returning) {
+      const due = now.handLessonBefore;
+      if (due?.moment !== HAND_MOMENTS.second || due.keys.length !== 1 || due.keys[0] !== CARD_TOOLS) return ordinary;
+    }
     if (nativeRack) {
       if (!chosen || f.parts.slotLit !== core.options().reduceMotion || (returning && !singleReturn(now))
           || (sideways && (!nativePhone(core, 'sideways_phone') || now.toolKeys || now.lesson?.device !== 'touch'
