@@ -117,8 +117,12 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
   };
   const { core, room, state, facts, view, flashing } = draw;
   const h = state?.run.overlay, pct = core.store.textSizePct();
+  const native = pct === 100 && !core.options().reduceMotion && core.window().deviceScale === 1;
+  if (native && core.layout().family === 'ipad' && h?.kind === 'hand' && h.handNo === 1 && h.op === 2
+      && facts.handMoment?.name === 'choice' && options.overScene && options.deviceScale === core.window().deviceScale)
+    return { fitted: null, ordinary: paidChoice(ordinary, draw) };
   // A locked picture uses the ordinary receipt, never a tablet landing.
-  if (pct === 125 && core.layout().family === 'ipad' && h?.kind === 'hand' && h.handNo === 1 && h.op === 2
+  if ((native || pct === 125) && core.layout().family === 'ipad' && h?.kind === 'hand' && h.handNo === 1 && h.op === 2
       && options.overScene && options.deviceScale === core.window().deviceScale) {
     const moment = facts.handMoment?.name;
     if (moment === 'swap' || moment === 'settle') {
@@ -135,7 +139,7 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
       }
     }
   }
-  if (pct === 125 && core.layout().family === 'ipad' && facts.handMoment?.name === 'entrance'
+  if ((native || pct === 125) && core.layout().family === 'ipad' && facts.handMoment?.name === 'entrance'
       && h?.kind === 'hand' && h.handNo === 1 && h.op === 1 && options.overScene
       && options.deviceScale === core.window().deviceScale) {
     const entry = traceryEntrance(ordinary, draw);

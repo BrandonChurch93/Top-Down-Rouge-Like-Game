@@ -51,7 +51,8 @@ interface Draw {
 // No ownership of presses here. Remember which sealed pictures really reached
 // the surface; a refresh from controlAt alone is not a landing surface.
 const shown = new WeakSet<HandFrame>();
-const continuity = new WeakMap<HandFrame, { core: Core; fits: HandFrame['current']; paid?: HandFrame['current'] }>();
+const continuity = new WeakMap<HandFrame, { core: Core; fits: HandFrame['current'];
+  paid?: HandFrame['current']; opening?: HandFrame['current'] }>();
 const spentReads = new WeakMap<Touch, () => boolean>();
 const paidRests = new WeakMap<HandFrame, { draw: Draw; laid: LayoutFile; submitted?(): void }>();
 const latestPaid = new WeakMap<Core, { frame: HandFrame; visible(): boolean }>();
@@ -184,8 +185,11 @@ export function terraceTouch(core: Core, event: Pick<PointerEvent, 'pointerType'
   const paid = continuity.get(frame)?.paid;
   if (!paid && enabled && id === 'run.card.tool_reroll') {
     const first = paidRests.get(frame), last = latestPaid.get(core);
-    if (first && last?.frame === frame && last.visible() && latestPaid.get(core) === last)
-      rerollDown(first.draw, first.laid, picture, touch, point);
+    if (first && last?.frame === frame && last.visible() && latestPaid.get(core) === last
+        && rerollDown(first.draw, first.laid, picture, touch, point) && core.store.textSizePct() === handRoomPct()) {
+      const stamp = JSON.stringify(touch), geometry = continuity.get(frame)!.opening;
+      if (geometry) paidPresses.set(touch, () => shown.has(frame) && stamp === JSON.stringify(touch) && geometry(source, picture));
+    }
   }
   if (paid && enabled && id.startsWith('card:')) {
     const rest = paidRests.get(frame), last = latestPaid.get(core), stamp = JSON.stringify(touch);
@@ -250,7 +254,7 @@ function continuous(draw: Draw, c: Command) {
 /** One protected attempt at lesson credit, but always draw, even on a
  * repeated submit. Reuse of a successful picture is not another attempt. */
 function protect(core: Core, source: LayoutFile, page: Composed, raw: HandFrame, once: HandFrame,
-  command: Draw['command'], facts: RunUiFacts, input: Command, refill: boolean, paid: boolean): HandFrame {
+  command: Draw['command'], facts: RunUiFacts, input: Command, refill: boolean, paid: boolean, opening: boolean): HandFrame {
   const { rest, touch, taps } = input;
   const items = page.items.slice(), picture = JSON.stringify(page);
   const intact = () => items.every((item, i) => page.items[i] === item) && picture === JSON.stringify(page);
@@ -314,7 +318,8 @@ function protect(core: Core, source: LayoutFile, page: Composed, raw: HandFrame,
       && on?.id === held.id && !on.enabled && now.taps === taps
       && (!rest || (held === rest && now.touch === touch)) && geometry(file, p);
   };
-  continuity.set(frame, { core, fits: refill ? geometry : paid ? reading : fits, paid: paid ? geometry : undefined });
+  continuity.set(frame, { core, fits: refill ? geometry : paid || opening ? reading : fits,
+    paid: paid ? geometry : undefined, opening: opening ? geometry : undefined });
   return frame;
 }
 
@@ -438,7 +443,7 @@ function place(original: LayoutFile, draw: Draw, keyOf: (file: LayoutFile) => st
   const laid = pick.laid;
   // Aisle has accepted the native pair and every demanded sheet. Change
   // only its detached hosts, before keying, depth assignment and sealing.
-  const paid = renewal?.file ?? (!refill && paidHand(original, draw));
+  const paid = renewal?.file ?? (!refill && paidHand(original, draw, laid));
   if (paid) laid.elements = paid.elements;
   const caption = refill && draw.caption ? captionRows(original, laid, draw, input, display) : null;
   // Evidence only for this final pass. Never turn a display read into a Touch.
@@ -471,9 +476,10 @@ function place(original: LayoutFile, draw: Draw, keyOf: (file: LayoutFile) => st
       if (caption) captions.set(frame, caption.signatures);
       return frame;
     }
-    const frame = once ? protect(core, room.file, page, raw, once, command, facts, input, refill, !!paid) : null;
     const hand = state.run.overlay;
-    const outgoing = textPct === 125 && hand?.kind === 'hand' && hand.handNo === 1 && hand.op === 1;
+    const opening = textPct === handRoomPct() && !!field && hand?.kind === 'hand' && hand.handNo === 1 && hand.op === 1;
+    const frame = once ? protect(core, room.file, page, raw, once, command, facts, input, refill, !!paid, opening) : null;
+    const outgoing = opening || (textPct === 125 && hand?.kind === 'hand' && hand.handNo === 1 && hand.op === 1);
     if (frame && (paid || outgoing) && !input.rest && !facts.handDetail)
       paidRests.set(frame, { draw: { ...draw, page: null, frame: null }, laid, submitted: renewal?.submitted });
     if (frame && caption) captions.set(frame, caption.signatures);
