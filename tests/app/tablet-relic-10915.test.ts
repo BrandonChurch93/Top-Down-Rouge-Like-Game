@@ -263,7 +263,17 @@ it.each(['hold', 'quick', 'hold calm', 'quick calm', 'upgrade', 'upgrade calm'])
       const p = page(), a = art();
       shots.push(a);
       if (mixed) {
-        if (a.rings.length || a.art.length > initial.art.length) faults.add('upgrade acquired departure');
+        expect(a.slots).toEqual(initial.slots);
+        expect(a.rank).toEqual([]);
+        expect(p.lessons.map(l => l.key)).toEqual(pair);
+        if (calm) {
+          expect(a.rings).toEqual([{ box: target, kind: 'rect', fill: null, stroke: gold,
+            width: styles.focus_ring.gold_w, alpha: 1, clear: true }]);
+          expect(a.art.map(k => k.box)).toEqual(step < fade ? [initial.art[0]!.box] : []);
+        } else {
+          expect([a.rings, a.art.length]).toEqual([[], 1 + Number(step >= fly)]);
+          if (step === 23) expect(a.art[1]).toEqual({ box: { x: 14, y: 158, width: 36, height: 36 }, alpha: 1, clear: true });
+        }
         continue;
       }
       if (!same(a.slots, initial.slots) || a.rank.length) faults.add('early rank or gear movement');

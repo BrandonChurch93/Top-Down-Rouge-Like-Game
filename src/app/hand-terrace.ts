@@ -5,7 +5,7 @@ import type { bindHandCaption } from '../ui/binders/g2/hand-caption';
 import { handCards } from '../ui/binders/hand-parts';
 import { blockRect, type Rect } from '../ui/window-rule';
 import { words, nameOf } from '../ui/words';
-import { paidCardDown, paidHand, paidPicture, resumedPaid, tracery, traceryTouch } from '../ui/binders/g2/hand-tracery';
+import { paidCardDown, paidHand, paidPicture, rerollDown, resumedPaid, tracery, traceryTouch } from '../ui/binders/g2/hand-tracery';
 import { turnstile } from '../ui/binders/g2/hand-turnstile';
 import { handRoomPct } from '../ui/binders/first-hand-lesson';
 import { platesOf } from '../ui/binders/teach_captions';
@@ -182,6 +182,11 @@ export function terraceTouch(core: Core, event: Pick<PointerEvent, 'pointerType'
   const { name, id, enabled } = row;
   const touch = { pointer, on: { name, id, enabled }, targets: targets(picture) };
   const paid = continuity.get(frame)?.paid;
+  if (!paid && enabled && id === 'run.card.tool_reroll') {
+    const first = paidRests.get(frame), last = latestPaid.get(core);
+    if (first && last?.frame === frame && last.visible() && latestPaid.get(core) === last)
+      rerollDown(first.draw, first.laid, picture, touch, point);
+  }
   if (paid && enabled && id.startsWith('card:')) {
     const rest = paidRests.get(frame), last = latestPaid.get(core), stamp = JSON.stringify(touch);
     const valid = () => shown.has(frame) && stamp === JSON.stringify(touch) && paid(source, picture);
@@ -467,7 +472,9 @@ function place(original: LayoutFile, draw: Draw, keyOf: (file: LayoutFile) => st
       return frame;
     }
     const frame = once ? protect(core, room.file, page, raw, once, command, facts, input, refill, !!paid) : null;
-    if (frame && paid && !input.rest && !facts.handDetail)
+    const hand = state.run.overlay;
+    const outgoing = textPct === 125 && hand?.kind === 'hand' && hand.handNo === 1 && hand.op === 1;
+    if (frame && (paid || outgoing) && !input.rest && !facts.handDetail)
       paidRests.set(frame, { draw: { ...draw, page: null, frame: null }, laid, submitted: renewal?.submitted });
     if (frame && caption) captions.set(frame, caption.signatures);
     return frame;

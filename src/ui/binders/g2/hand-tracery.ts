@@ -12,7 +12,7 @@ import { optionNumber } from '../../../sim/contract/state';
 import { ticksAtRate, ticksOf } from '../../../sim/contract/ticks';
 import { iconWidth } from '../../beside';
 import { bound, boundHandFrame } from '../../bound';
-import type { Line } from '../../card-lines';
+import { partnerItems, type Line } from '../../card-lines';
 import { pctOf } from '../../chest-extras';
 import { compose, iconPart, type Composed } from '../../compose';
 import { HAND_STANDARD } from '../../flow';
@@ -31,7 +31,7 @@ import { blockRect, designBox, referenceSize, textScales, type Rect } from '../.
 import { hasWords, nameOf, words } from '../../words';
 import { firstHandLesson, handRoom, handRoomPct, underLesson } from '../first-hand-lesson';
 import { handDetail, REASON, type HandDetail } from '../hand-detail';
-import { entranceTravel, handCards, handHeading, laysNew } from '../hand-parts';
+import { entranceTravel, handCards, handHeading, handTools, laysNew } from '../hand-parts';
 import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../teach_captions';
 import { flightArtBox, settledPicture } from './hand-flight';
 import { generatedHudTarget } from './hand-hud';
@@ -141,12 +141,12 @@ function face(f: File, row: E, offer: Offer, title: E, body: E, partner: E, repl
   const art = all.find(e => e.name.endsWith(' art')), well = all.find(e => e.part === 'well.art');
   const rank = all.find(e => e.name.endsWith(' rank'));
   const mate = all.find(e => e.picture && / picture \d+$/.test(e.name));
-  if (!card.item || !card.isNew || !offer.partner || partners.length !== 1 || !art?.picture || !well || !rank
+  if (!card.item || (!card.isNew && !replacement) || !offer.partner || partners.length !== 1 || !art?.picture || !well || !rank
       || !mate?.picture || itemOf(art.picture) !== card.item || !kind || kind.text_key !== offer.kindKey
-      || !tags.length || !same(tags.map(t => t.text_key), offer.badges)
+      || (card.isNew ? !tags.length : tags.length !== 0) || !same(tags.map(t => t.text_key), offer.badges)
       || ![kind, ...tags].every(e => one(e, f)) || !offer.body.length) return null;
   const pad = Math.ceil(kitInset(row, f)), inner = w(row) - pad * 2;
-  const rise = h(tags[0]!) / 2, start = Math.max(pad, rise + clear);
+  const rise = h(tags[0] ?? kind) / 2, start = Math.max(pad, rise + clear);
   const across = tags.reduce((s, tag) => s + w(tag) + gap, -gap);
   if (across > inner || tags.some(t => h(t) !== rise * 2)) return null;
   let left = (w(row) - across) / 2;
@@ -221,7 +221,7 @@ function sheet(f: File, source: E, box: Rect, title: E, body: E, tool: boolean, 
     if (!c.box) return null;
     if (c.text_key?.startsWith('card.element.')) {
       const rank = placed.at(-1);
-      if (!rank || rank.text_key !== 'run.card.rank_new' || !one(c, f)) return null;
+      if (!rank || (rank.text_key !== 'run.card.rank_new' && rank.text_key !== 'run.card.rank_change') || !one(c, f)) return null;
       const wide = Math.ceil(span(rank, f)), together = wide + gap + w(c);
       if (together > room || h(c) < h(rank)) return null;
       const left = (box.width - together) / 2;
@@ -446,12 +446,37 @@ function fit(ordinary: File, draw: Draw, projecting = false, entering = false, p
   if (paid && moving) {
     // H4 fades the actual outgoing cards, not the already-replaced hand.
     // Keep the live bind's new tool charges.
-    const old = m.name === 'swap' && !laysNew(m.parts);
-    const hosts = old ? elements.map(e => {
-      const i = cards.indexOf(e);
-      return i < 0 ? e : structuredClone(paid.rows[i]!);
-    }) : elements;
-    return { ...ordinary, elements: boundHandFrame(hosts, m, { steady: flashing !== 'on' }) };
+    const outgoing = m.name === 'swap' && !laysNew(m.parts);
+    let hosts = elements;
+    if (outgoing && paid.native) {
+      // The taller Aisle rows still occupy the lower lesson's new bay.
+      // Keep the original two plates and tool positions until H4 changes
+      // deals. Use this frame's charged tools, heading and HUD.
+      hosts = structuredClone(rest.elements);
+      const anchor = rest.elements.indexOf(old[0]!.plate);
+      if (anchor < 0) return null;
+      hosts.splice(anchor, 1, ...structuredClone(paid.native));
+    }
+    if (outgoing) {
+      const rows = handCards(hosts);
+      hosts = hosts.map(e => {
+        const i = rows.indexOf(e);
+        return i < 0 ? e : structuredClone(paid.rows[i]!);
+      });
+    }
+    const posed = boundHandFrame(hosts, m, { steady: flashing !== 'on' });
+    if (paid.native && m.name === 'swap' && m.step !== null && m.steps !== null) {
+      // An odd-length H4 has no zero sample. The two sets of captions
+      // cannot share a flight corridor. Fade the moving hosts through
+      // zero at the first new sample without hiding or retiming controls.
+      const change = Math.ceil(m.steps / 2);
+      const light = outgoing ? 1 - m.step / change : (m.step - change) / (m.steps - change);
+      if (!(light >= 0 && light <= 1)) return null;
+      const moved = new Set([...handTools(posed), ...handHeading(posed), ...platesOf(posed).map(p => p.plate)]);
+      for (const e of posed) if (moved.has(e) || e.name.startsWith('title banner ') || e.name === 'head plate' || e.name === 'head pill')
+        e.opacity = (e.opacity ?? 1) * light;
+    }
+    return { ...ordinary, elements: posed };
   }
   if (entering) {
     // Keep the live field dim, ring and clock fade. The cards are peers
@@ -529,7 +554,8 @@ function weaponRest(laid: File, d: Draw, page: Composed, paid?: Redraw) {
     const relic = card.kind === 'relic' && !!paid;
     const held = relic ? state.build.relics : state.build.weapons;
     if (!row?.box || row.pin || row.name !== 'card ' + card.item || (card.kind !== 'weapon' && !relic) || !card.item
-        || !card.isNew || card.rank !== 1 || card.held || held.some(s => s.item === card.item)) return;
+        || card.held || (card.isNew ? card.rank !== 1 || held.some(s => s.item === card.item)
+          : !paid || !upgrade(state, card))) return;
     const art = children(row).find(e => e.name.endsWith(' art'));
     if (!art?.picture || !art.box || art.pin || itemOf(art.picture) !== card.item || art.fit !== 'contain') return;
     const address = itemAddress(card.item), unit = layout.pxPerUnit;
@@ -543,8 +569,12 @@ function weaponRest(laid: File, d: Draw, page: Composed, paid?: Redraw) {
       && layout.safe.x + (x(parent) + x(child) - safe.x) * unit === b.x
       && layout.safe.y + (y(parent) + y(child) - safe.y) * unit === b.y
       && w(child) * unit === b.width && h(child) * unit === b.height;
-    const own = relic ? drawn.filter(k => at(row, art, k.rect)) : drawn;
+    const own = relic || !card.isNew ? drawn.filter(k => at(row, art, k.rect)) : drawn;
     if (own.length !== 1) return;
+    if (!card.isNew) {
+      const slot = occupied(laid, room.file, state, card);
+      if (!slot || drawn.length !== 2 || !drawn.some(k => k !== own[0] && at(slot.host, slot.art, k.rect))) return;
+    }
     if (relic) {
       const mates = rows.flatMap(r => children(r).filter(e => e.picture && / picture \d+$/.test(e.name)
         && itemOf(e.picture) === card.item).map(e => ({ r, e })));
@@ -684,6 +714,25 @@ function pastLesson(from: number[], to: number[], plate: E, s: number) {
   return leave <= rise ? s : s ** (Math.log(rise) / Math.log(leave));
 }
 
+// Unlike a vacant slot, an upgrade must already show exactly the owned
+// picture at the native inset. Recheck on the bound choice, not just down.
+function occupied(file: File, source: File, state: Deal['state'], card: PaidCard) {
+  if (!upgrade(state, card)) return;
+  const name = 'weapon slot ' + FIRST, native = source.elements.find(e => e.name === name);
+  const form = native?.children?.find(e => e.name === name + ' art');
+  if (!native?.box || native.pin !== 'top_left' || !form?.box) return;
+  const matches = file.elements.filter(e => e.name === name || (e.part === 'slot.hud' && same(e.box, native.box)));
+  const host = matches[0];
+  if (matches.length !== 1 || !host || !visible(host) || host.part !== 'slot.hud' || host.name !== name
+      || host.picture || host.pin !== native.pin || !same(host.box, native.box) || !inside(rect(host), safe)) return;
+  const pictures = children(host).filter(e => e.picture), art = pictures[0];
+  if (pictures.length !== 1 || !art?.picture || art.name !== form.name || art.fit !== 'contain' || art.pin
+      || art.bleed || art.crop || art.well || art.children || !same(art.box, form.box) || itemOf(art.picture) !== card.item
+      || !inside(rect(art), { x: 0, y: 0, width: w(host), height: h(host) })) return;
+  const inset = [x(host) + x(art), y(host) + y(art), w(art), h(art)];
+  return { host, art, inset };
+}
+
 function departure(file: File, d: Draw, paid?: Redraw): File {
   const { core, facts, state } = d, m = facts.handMoment, hand = state?.run.overlay, input = d.command();
   if (!state || state !== core.state() || facts !== core.ui() || hand?.kind !== 'hand' || hand.banishAsk !== null
@@ -706,23 +755,31 @@ function departure(file: File, d: Draw, paid?: Redraw): File {
         || state.build.relics.some(s => s.item === card.item) || slots.filter(e => e.name === name).length !== 1
         || !target || !same(target.about, paid.source.elements.find(e => e.name === name)?.box)) return file;
   }
-  if (!target || target.pin !== 'top_left' || !same(target.about, target.to)
-      || slots.filter(e => visible(e) && e.part === 'slot.hud' && !e.children && !e.picture && same(e.box, target.about)
-        && inside(rect(e), safe)).length !== 1) return file;
+  if (!target || target.pin !== 'top_left') return file;
+  const owned = !card.isNew;
+  const first = ticksOf(settingNumber('level_up_choice_fly_from_s'));
+  const end = ticksOf(settingNumber('level_up_choice_fly_from_s') + settingNumber('level_up_choice_fly_s'));
+  if (owned) {
+    const slot = paid && occupied(file, paid.source, state, card);
+    if (!slot || !same(slot.host.box, target.about) || !same(slot.inset, target.to) || !Number.isInteger(step)
+        || m.steps !== ticksOf(settingNumber('level_up_choice_s'))
+        || t !== (slotLit || step < first || step >= end ? null : (step - first) / (end - first))) return file;
+  } else if (!same(target.about, target.to) || slots.filter(e => visible(e) && e.part === 'slot.hud'
+      && !e.children && !e.picture && same(e.box, target.about) && inside(rect(e), safe)).length !== 1) return file;
   const light = (name: string): E => ({ name: name + ' slot lit', pin: target.pin, box: target.about,
     stroke: styles.focus_ring.gold, stroke_w: gold_w });
   const touch = input.touch, contact = touch && contacts.get(touch);
   const start = flight?.start ?? contact?.down?.weapon;
   // A paid calm light alone has no authority to carry a body. Only the
   // same submitted card press as an animated departure can do that.
-  const declined = () => paid?.calm && card.kind === 'weapon'
+  const declined = () => paid?.calm && card.kind === 'weapon' && paid.next.every(c => c.isNew)
     ? { ...file, elements: [...file.elements, light('card ' + card.item)] } : file;
   if (paid?.calm) {
     if (!slotLit || d.field || d.caption || file === paid.source || file.shape !== family
         || file.screen_id !== HAND_STANDARD.id || file.text_scale !== paid.source.text_scale
         || paid.slots !== slotStamp(slots) || before.length !== paid.next.length
-        || before.some((c, i) => c !== paid.next[i]) || card.rank !== FIRST
-        || (card.kind !== 'relic' && (card.kind !== 'weapon' || state.build.weapons.some(s => s.item === card.item)))) return file;
+        || before.some((c, i) => c !== paid.next[i]) || (!owned && (card.rank !== FIRST
+          || (card.kind !== 'relic' && (card.kind !== 'weapon' || state.build.weapons.some(s => s.item === card.item)))))) return file;
   }
   if (!start || start.paid !== paid || start.state !== state || start.hand !== hand || start.layout !== core.layout()
       || start.ride !== facts || start.win !== core.window() || !start.win.touch || d.field || d.caption
@@ -739,7 +796,9 @@ function departure(file: File, d: Draw, paid?: Redraw): File {
   if (flight) flight.last = step;
   else flights.set(before, { start, chosen, gate: state.run.gateTick, last: step });
   if (!slotLit && t === null) {
-    const settled = settledPicture(m, state, file.elements, start.source, art, target);
+    const settled = owned && step >= end
+      ? { name: art.name + ' settled', picture: art.picture, fit: 'contain' as const, pin: target.pin, box: target.to }
+      : settledPicture(m, state, file.elements, start.source, art, target);
     const posed = choiceBody(file, d, start, target.to);
     return settled ? { ...posed, elements: [...posed.elements, settled] } : posed;
   }
@@ -749,7 +808,7 @@ function departure(file: File, d: Draw, paid?: Redraw): File {
     : { name: art.name + ' in flight', picture: art.picture, fit: 'contain' };
   if (t !== null) {
     if (!(t >= 0 && t < 1)) return file;
-    const to = flightArtBox(m, state, file.elements, start.source, art, target);
+    const to = owned ? target.to : flightArtBox(m, state, file.elements, start.source, art, target);
     if (!to) return file;
     const s = t * t * (3 - 2 * t);
     const upper = paid && start.body ? platesOf(start.body)[0]?.plate : null;
@@ -772,7 +831,7 @@ const refreshes = new WeakMap<HandFrame, Landing>();
 type Ride = Draw['facts'];
 const latest = new WeakMap<Ride, HandFrame>();
 const sealedPages = new WeakSet<Composed>();
-const contacts = new WeakMap<Touch, { core: Core; ride: Ride | null; down: Landing | null; stamp: string }>();
+const contacts = new WeakMap<Touch, { core: Core; ride: Ride | null; down: Landing | null; reroll?: Deal; stamp: string }>();
 const geometry = (page: Composed) => JSON.stringify(page.controls.map(c => [
   c.id, c.name, c.enabled, c.unseen, c.hit, c.drawn, c.over.map(i => i.rect),
 ]));
@@ -880,7 +939,39 @@ function deal(laid: File, d: Draw) {
     calm: core.options().reduceMotion, slots: slotStamp(choiceSlots(laid, true)),
     layout: core.layout(), win: core.window(), source: d.room.file, turns: core.turnsLaid() };
 }
-type Deal = NonNullable<ReturnType<typeof deal>>;
+type Deal = NonNullable<ReturnType<typeof deal>> & { native?: E[] };
+type PaidCard = Deal['cards'][number];
+function upgrade(state: Deal['state'], card: PaidCard) {
+  const held = state.build.weapons;
+  return !card.isNew && card.kind === 'weapon' && !!card.item && !card.held && held.length === FIRST
+    && held[0]?.item === card.item && held[0].rank === FIRST && card.rank === FIRST + 1;
+}
+function replacement(state: Deal['state'], cards: PaidCard[], core: Core, native = false) {
+  if (cards.some(c => c.held || !c.item || c.item === state.meta.start.loan)) return false;
+  if (cards.every(c => c.isNew)) return !native;
+  const [left, middle, right] = cards;
+  return core.window().deviceScale === 1 && core.layout().family === family && core.layout().scale === 1
+    && cards.length === 3 && !!left && !!middle && !!right && left.isNew && left.kind === 'weapon' && left.rank === FIRST
+    && upgrade(state, middle) && left.item !== middle.item && right.isNew && right.kind === 'relic'
+    && right.rank === FIRST && !state.build.relics.length
+    && cards.every(c => partnerItems(c.kind, c.item).length === 1);
+}
+
+// An Aisle deal may not fit Tracery. Keep its actual submitted outgoing
+// rows for the swap only. Never turn that hand into a Tracery landing.
+export function rerollDown(d: Draw, laid: File, page: Composed, touch: Touch, point: { x: number; y: number }) {
+  const { core, facts, state } = d, hit = under(page, point), hand = state?.run.overlay;
+  if (!state || hand?.kind !== 'hand' || hand.handNo !== FIRST || hand.inputFrom > state.run.gateTick
+      || state !== core.state() || facts !== core.ui() || facts.handMoment?.name !== 'rest'
+      || !idle(d.command()) || !hit?.enabled || hit.id !== 'run.card.tool_reroll' || touch.on?.id !== hit.id
+      || !pairShown(laid, page, d) || !same(page, picture(d, laid))) return;
+  const start = deal(laid, d);
+  if (!start) return;
+  const native = structuredClone(platesOf(laid.elements).map(p => p.plate));
+  if (native.length !== 2 || !start.cards.some(c => partnerItems(c.kind, c.item).length === 2)) return;
+  for (const { lines } of platesOf(native)) for (const line of lines) delete line.depth;
+  contacts.set(touch, { core, ride: facts, down: null, reroll: { ...start, native }, stamp: JSON.stringify(touch) });
+}
 type Redraw = Deal & { next: Deal['cards']; identities: Deal['cards']; guard: number; stamp: string; resumed?: true };
 const redraws = new WeakMap<Ride, Redraw>();
 
@@ -891,7 +982,7 @@ function sameRedraw(d: Draw, paid: Redraw) {
   return !!state && h?.kind === 'hand' && paid === redraws.get(facts) && state === paid.state
     && h === paid.hand && h.cards === paid.next && h.op === FIRST + 1 && h.handNo === FIRST
     && !state.build.banished.length && !state.charges.reroll && !state.xp.handQueue.length
-    && h.cards.every(c => c.isNew && !c.held && c.item && c.item !== state.meta.start.loan)
+    && replacement(state, h.cards, core, !!paid.native)
     && state.run.gateTick >= h.inputFrom && core.store.textSizePct() === 125 && paid.calm === core.options().reduceMotion
     && paid.win === core.window() && paid.layout === core.layout() && paid.source === d.room.file
     && paid.turns === core.turnsLaid() && paid.stamp === weaponStamp(core);
@@ -933,7 +1024,9 @@ function resumeFit(ordinary: File, d: Draw, locked: boolean): { file: File; subm
       || locked !== (state.run.gateTick < h.inputFrom)
       || (locked ? input.mixed || input.rest || input.lastDevice !== 'pointer' || !input.fingerLast
         : input.touch || !idle(input))) return null;
-  if (prior.resumed && sameRedraw(d, prior)) {
+  // A rejected tap during the redraw can leave no touch at unlock.
+  // Refit that same paid hand, not a contact or an input landing.
+  if ((prior.resumed || prior.next.some(c => !c.isNew)) && sameRedraw(d, prior)) {
     const file = paidHand(ordinary, d);
     return file && { file };
   }
@@ -964,7 +1057,7 @@ function paidFit(ordinary: File, d: Draw, renewal?: Redraw) {
       || state.xp.handsShown !== hand.handNo || state.xp.level !== hand.level || !core.handSubmittedPair()
       || core.store.textSizePct() !== 125 || d.field || d.caption
       || !m || (m.name !== 'swap' && m.name !== 'settle' && m.name !== 'rest')
-      || hand.cards.some(c => c.held || !c.isNew || !c.item || c.item === state.meta.start.loan)) return null;
+      || !replacement(state, hand.cards, core)) return null;
   const input = d.command();
   if (m.name !== 'rest' && (!idle(input) || facts.handDetail || m.step === null || m.steps === null
       || m.step < 0 || m.step >= m.steps || m.parts.flight !== null || m.parts.slotLit)) return null;
@@ -973,8 +1066,8 @@ function paidFit(ordinary: File, d: Draw, renewal?: Redraw) {
     const before = m.before;
     if (!before || m.by !== 'reroll' || m.parts.swap === null || before.length !== hand.cards.length) return null;
     if (!paid) {
-      const touch = input.touch, proof = touch && contacts.get(touch), start = proof?.down?.deal;
-      if (!start || !touch || proof?.ride !== facts || !finger(core, input)
+      const touch = input.touch, proof = touch && contacts.get(touch), start = proof?.down?.deal ?? proof?.reroll;
+      if (!start || (start.native && hand.cards.every(c => c.isNew)) || !touch || proof?.ride !== facts || !finger(core, input)
           || touch.on?.id !== 'run.card.tool_reroll' || !touch.on.enabled) return null;
       paid = { ...start, next: hand.cards, identities: hand.cards.slice(), guard: hand.inputFrom, stamp: weaponStamp(core) };
     }
@@ -984,7 +1077,7 @@ function paidFit(ordinary: File, d: Draw, renewal?: Redraw) {
       || paid.win !== core.window() || paid.layout !== core.layout() || paid.source !== d.room.file
       || paid.turns !== core.turnsLaid() || paid.stamp !== weaponStamp(core)) return null;
   const fitted = fit(ordinary, d, false, false, paid);
-  if ((fitted || paid.calm) && m.name === 'swap') redraws.set(facts, paid);
+  if ((fitted || (paid.calm && hand.cards.every(c => c.isNew))) && m.name === 'swap') redraws.set(facts, paid);
   return fitted;
 }
 
