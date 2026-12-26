@@ -248,10 +248,12 @@ it.each(cases)('earned pair through paid redraw quiet=$calm text=$pct', async ({
     send(2);
     frame();
     const snaps = [];
+    const holdPair = pct === 100 && !calm;
     for (let i = 0; i < handLimit() && c.ui().handMoment?.name !== 'rest'; i++) {
       const m = c.ui().handMoment!;
       const phase = m.name !== 'swap' ? m.name : m.parts.swap! < .5 ? 'old' : 'new';
       const p = page();
+      if (holdPair) expect(who(), phase + ':' + m.step).toEqual([]);
       snaps.push({ phase, step: m.step, total: p.total, faces: p.faces, tools: p.tools, slots: p.slots,
         lessons: p.lessons, icons: p.icons, pair: c.handSubmittedPair() });
       frame();
@@ -260,6 +262,11 @@ it.each(cases)('earned pair through paid redraw quiet=$calm text=$pct', async ({
     const rest = page();
     check(rest, true);
     expect(snaps).toHaveLength(33);
+    if (holdPair) {
+      expect(first.lessons.map(l => l.key)).toEqual(pair);
+      expect(first.lessons.map(l => l.panel)).toEqual([[114, 209, 281, 36], [403, 209, 507, 36]]);
+      expect(rest.lessons).toEqual(first.lessons);
+    }
     if (pct !== 125) {
       const incorrect = snaps.filter((s, i) => {
         const old = i < 8, ref = old ? first : rest;
@@ -267,7 +274,8 @@ it.each(cases)('earned pair through paid redraw quiet=$calm text=$pct', async ({
         expect([s.phase, s.step, s.faces.map(f => f.name)]).toEqual([
           old ? 'old' : i < 15 ? 'new' : 'settle', i < 15 ? i : i - 15, ref.faces.map(f => f.name)]);
         expect(s.phase === 'old').toBe(old);
-        expect(s.lessons.map(l => l.key)).toEqual(keys);
+        if (holdPair) expect(s.lessons, s.phase + ':' + s.step).toEqual(first.lessons);
+        else expect(s.lessons.map(l => l.key)).toEqual(keys);
         expect(s.tools).toEqual(first.tools);
         expect(s.faces.map(f => f.box)).toEqual(boxes);
         expect(s.faces.map(f => f.pips)).toEqual(ref.faces.map(f => f.pips));
