@@ -169,17 +169,20 @@ export function bayWitness(core: Core, read: () => Live) {
   }
   function accepted(frame: HandFrame, page: Composed, surface: HandSurface) {
     const source = sourceOf();
-    const current = () => {
+    // Both owners just checked visibility around this exact render. A later
+    // down must check the surface again, even if the same page is mounted.
+    const mounted = () => {
       const now = read();
-      return !now.stale && now.page === page && now.frame === frame && surface.visible();
+      return !now.stale && now.page === page && now.frame === frame;
     };
-    if (!source || !frame.current(source, page) || !current() || !eligible(core)) return clear();
+    if (!source || !frame.current(source, page) || !mounted() || !eligible(core)) return clear();
     if (read().input.rest) {
       if (!press?.held(read().input)) clear();
     } else {
       clear();
       const proof = stamp(page);
-      shown = () => current() && frame.current(source, page) && proof === stamp(page) ? { source, page } : null;
+      shown = () => mounted() && surface.visible() && frame.current(source, page) && proof === stamp(page)
+        ? { source, page } : null;
     }
   }
   // Fitted frames call accepted directly, with the original surface.
