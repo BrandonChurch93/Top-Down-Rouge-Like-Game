@@ -739,7 +739,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    */
   const mouse: { at: { x: number; y: number } | null; held: boolean; out: boolean } = { at: null, held: false, out: false };
   // Like mouse.at, the last place heard belongs to the page; the guard below belongs to one ride.
-  let mouseClient: Pick<MouseEvent, 'clientX' | 'clientY'> | null = null;
+  let mouseClient: typeof mouse.at = null;
+  let mouseScale = 1; // CSS pixels per logical picture pixel.
   let mousePointer: number | undefined;
   let turning: ReturnType<typeof turnPicture> | null = null;
   // The physical destination outlives a borrowed picture. A warning can
@@ -809,7 +810,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const { clientX, clientY } = e;
     if (!Number.isFinite(clientX) || !Number.isFinite(clientY)) return;
     // A refit can move the canvas point under a still mouse, or hide a real move.
-    const moved = mouseClient === null || mouseClient.clientX !== clientX || mouseClient.clientY !== clientY;
+    const moved = mouseClient === null || mouseClient.x !== clientX || mouseClient.y !== clientY;
+    const client = { x: clientX, y: clientY };
     const drag = e.type === 'pointermove' && e.pointerId === dismissPointer && e.buttons !== 0;
     if (!drag && e.pointerId === dismissPointer) dismissPointer = null;
     if (drag || core.ui().controllerLost === true) {
@@ -817,14 +819,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // A press spends the approach to the button too. An echo at the lift's place is no move.
       if (e.type === 'pointerdown') { dismissPointer = e.pointerId; roamedUnderLoss = false; }
       else if (!drag && moved) roamedUnderLoss = true;
-      uncountedAt = at;
+      uncountedAt = client;
     } else if (aimBeforeLoss !== undefined) {
       // Count from the spent contact in today's rectangle. After the first real move
       // even an echo must leave that origin alone: small moves can still add up.
-      if (mouseClient !== null) uncountedAt = moved ? toCanvas(mouseClient) : at;
+      if (mouseClient !== null) uncountedAt = mouseClient;
       if (moved) aimBeforeLoss = undefined;
     }
-    mouseClient = { clientX, clientY };
+    mouseClient = client;
     mousePointer = e.isPrimary ? e.pointerId : undefined;
     mouse.at = at; mouse.out = false;
   }
@@ -1268,6 +1270,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const k = followsPage ? 1 / win.deviceScale : Math.min(window.innerWidth / win.width, window.innerHeight / win.height, 1);
     canvas.style.width = `${win.width * k}px`;
     canvas.style.height = `${win.height * k}px`;
+    mouseScale = physical ? k * physical.drawn.width / physical.source.width : k;
+    // Both placing the borrowed picture and fitting the new field change
+    // what lies under the last client point. Neither is a move or a press.
+    if (followsPage && mouseClient) {
+      const at = toCanvas({ clientX: mouseClient.x, clientY: mouseClient.y });
+      if (Number.isFinite(at.x) && Number.isFinite(at.y)) {
+        if (retiredHover && retiredHover.at === mouse.at) retiredHover.at = at;
+        mouse.at = at;
+      }
+    }
   }
   function fit(): void {
     retireTurn();
@@ -2702,7 +2714,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // across this window at this step. PICK (the rule says "further across the window than
     // `mouse_steer_deadzone_L` is long there"): by the window's width and the view's; to undo: by the heights.
     // The two ways differ only where the window's share of the view across is not its share down (`groundOf`
-    // scales each side by its own). The measure and the place (`mouse.at`) are both in the canvas's pixels.
+    // scales each side by its own). Count travel in client pixels so a refit alone
+    // cannot wake the mouse or erase a real move. Aim in logical pixels as before.
     const live = ground() === 'ride';
     const deadL = mouseRamp(core.data).deadzoneL;
     // I5, addendum 065. Escape consumes the key, not the free mouse. Use its new point on
@@ -2715,7 +2728,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       voice.uncounted(uncountedAt);
       uncountedAt = undefined;
     }
-    const tells = fresh ? voice.step({ live, at: mouse.at, out: mouse.out, touched: touchLanded, padUsed, deadPx: (deadL * inputSize().width) / state.view.w }) : null;
+    const tells = fresh ? voice.step({ live, at: mouseClient, out: mouse.out, touched: touchLanded, padUsed, deadPx: (deadL * inputSize().width * mouseScale) / state.view.w }) : null;
     if (fresh) touchLanded = false;
     // WHILE THE CARDS OF A TAKEN HAND FALL THE SIDE IS TOLD TOO (row O4496; src/app/steer-rest.ts `tellingOn`):
     // the hand's moment keeps it and sends it on the closing step behind the pick, so the cut that winds up
@@ -2746,7 +2759,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // knight's x is handed on with his x itself, so the side that stood stands and no rounding turns it; then
     // the voice is asked, its dead zone and its memory its own. For the pointer alone, for the place the
     // stepped voice told and the place where the pointer lies alike, before the reach is told or remembered.
-    const reach = !mouseOn ? null : reachTold(voice, combatPoint(stepped ? tells : mouse.at), inputSize(), state.view, state.rider.pos, deadL);
+    const reach = !mouseOn ? null : reachTold(voice, combatPoint(stepped && !tells ? null : mouse.at), inputSize(), state.view, state.rider.pos, deadL);
     const pointer = reach === null ? null : { x: state.rider.pos.x + reach.x, y: state.rider.pos.y + reach.y };
     // The bearing beside the side (kit/addenda/036, rule 5), of the same facts: the side that stood is read by both.
     // The aim thumb is the third teller (kit/addenda/064, rule 2; src/app/inputs/face.ts): what it tells, and the knight's own side.
@@ -3409,8 +3422,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (up && !mouseSteers()) {
         const at = toCanvas(e);
         if (Number.isFinite(at.x) && Number.isFinite(at.y)) {
-          mouseClient = { clientX: e.clientX, clientY: e.clientY };
-          mouse.at = at; uncountedAt = at;
+          mouseClient = { x: e.clientX, y: e.clientY };
+          mouse.at = at; uncountedAt = mouseClient;
         }
       }
     }
