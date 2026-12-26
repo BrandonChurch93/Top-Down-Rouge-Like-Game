@@ -122,7 +122,11 @@ const readers = new WeakMap<object, ReturnType<typeof armMerlon> | null>();
 const openingPair = new WeakSet<object>();
 
 export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1],
-  keyOf: Parameters<typeof tablet>[2], options: ComposeOptions) {
+  keyOf: Parameters<typeof tablet>[2], options: ComposeOptions): {
+    fitted: ReturnType<typeof tablet>;
+    ordinary: LayoutFile;
+    idleTouch?: ReturnType<typeof draw.command>['touch'];
+  } {
   const unchanged = () => {
     const fitted = tablet(ordinary, draw, keyOf);
     if (!fitted && pct === 125 && core.layout().family === 'ipad' && h?.kind === 'hand'
@@ -250,11 +254,12 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
       }
     }
   }
-  if ((animated || pct === 125) && core.layout().family === 'ipad' && facts.handMoment?.name === 'entrance'
+  if (core.layout().family === 'ipad' && facts.handMoment?.name === 'entrance'
       && h?.kind === 'hand' && h.handNo === 1 && h.op === 1 && options.overScene
-      && options.deviceScale === core.window().deviceScale) {
+      && options.deviceScale === core.window().deviceScale
+      && (animated || pct === 125 || (!core.options().reduceMotion && denseOpening(core)))) {
     const entry = traceryEntrance(ordinary, draw);
-    if (entry) return { fitted: null, ordinary: entry, idleTouch: draw.command().touch };
+    if (entry) return { fitted: null, ordinary: entry.ordinary, idleTouch: entry.idleTouch };
   }
   if (state && h?.kind === 'hand' && h.handNo === 1 && h.op === 1 && (pct === 100 || pct === 125)
       && core.layout().family === 'ipad' && facts.lesson?.device === 'touch' && facts.lessonsSeen

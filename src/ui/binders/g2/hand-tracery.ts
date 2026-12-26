@@ -30,7 +30,7 @@ import { LiveLesson } from '../../run-moments';
 import { inkAir, kitInset } from '../../sheet-inset';
 import { capsOf, hangOf, inkRow, stemRows } from '../../strip-words';
 import { sizeAt } from '../../text-size';
-import { blockRect, designBox, referenceSize, textScales, type Rect } from '../../window-rule';
+import { blockRect, designBox, layoutWindow, referenceSize, textScales, type Rect } from '../../window-rule';
 import { hasWords, nameOf, words } from '../../words';
 import { firstHandLesson, handRoom, handRoomPct, underLesson } from '../first-hand-lesson';
 import { handDetail, REASON, type HandDetail } from '../hand-detail';
@@ -617,6 +617,21 @@ function nativeRows(ordinary: File, d: Draw, pair?: E[], aisle?: File) {
   return laid === selected ? null : laid;
 }
 
+// The rack belongs to the ride, not to a card's recipe. Only extend the
+// painting on a fixed native window; never extend a paid or input receipt.
+function fixedEntrance(d: Draw) {
+  const { core, room } = d, win = core.window(), lay = core.layout(), k = win.deviceScale;
+  const { top, right, bottom, left } = win.insets;
+  return core.store.textSizePct() === handRoomPct() && !core.options().reduceMotion
+    && !core.windowPending() && core.turnsLaid() === 0 && win.touch && (k === 1 || k === ref.pxPerPt)
+    && top === 0 && right === 0 && bottom === 0 && left === 0
+    && win.width === ref.width * k && win.height === ref.height * k
+    && lay.family === family && lay.scale === 1 && lay.pxPerUnit === k
+    && same(lay, layoutWindow(win)) && same(blockRect(lay, safe), lay.safe)
+    && room.file === loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, handRoomPct())
+    && room.sibling(HAND_STANDARD.moment) === room.file;
+}
+
 // Eligibility is the first resting fit's, with the witnessed pre-hand
 // contact still idle. The moment, not inputFrom alone, owns the lock.
 export function traceryEntrance(ordinary: File, draw: Draw) {
@@ -629,8 +644,11 @@ export function traceryEntrance(ordinary: File, draw: Draw) {
       || hand.cards.some(c => c.held || !c.item || !c.isNew || c.item === state.meta.start.loan)) return null;
   const live = LiveLesson.geometry(facts.lesson, state, facts), input = draw.command();
   const native = nativeTablet(draw) && partners(core, hand.cards);
-  if (!live || live.layout !== core.layout() || live.window !== core.window() || live.textPct !== (native ? handRoomPct() : 125)
-      || live.window.deviceScale !== 1
+  const rowsOnly = !native && fixedEntrance(draw) && hand.cards.length === settingNumber('hand_size')
+    && hand.cards.every(c => c.rank === FIRST) && m.before === null && m.by === null && m.chosen === null && m.parts.swap === null;
+  if (!live || live.layout !== core.layout() || live.window !== core.window()
+      || live.textPct !== (native || rowsOnly ? handRoomPct() : 125)
+      || (!rowsOnly && live.window.deviceScale !== 1)
       || !idle(input) || input.touch?.on !== null || !continuity(draw, input)) return null;
   // The quiet entrance shares one fade. Require the actual resting
   // positions and heading, never turn a moving deal into a still.
@@ -639,7 +657,9 @@ export function traceryEntrance(ordinary: File, draw: Draw) {
     if ((words && (words.fall !== 1 || words.scale !== 1)) || m.parts.roll !== 1
         || m.parts.tools !== light || m.parts.cards.some(c => c.rise !== 1 || c.light !== light)) return null;
   }
-  return native ? nativeRows(ordinary, draw) : fit(ordinary, draw, false, true);
+  const laid = native || rowsOnly ? nativeRows(ordinary, draw) : fit(ordinary, draw, false, true);
+  if (!laid) return null;
+  return { ordinary: laid, idleTouch: rowsOnly ? null : input.touch };
 }
 
 // A sealed refresh alone owns no departure. Keep the settled card
