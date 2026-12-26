@@ -19,7 +19,6 @@ import edges from './part-edges.json';
 import namePlateRooms from './name-plates.json';
 import tailPlates from './tail-plates.json';
 import type { Item } from './compose';
-import { wholeBox } from './whole-px';
 import type { LayoutElement } from './layouts';
 import type { Rect } from './window-rule';
 
@@ -1415,6 +1414,17 @@ export function litRows(face: { top: number; foot: number }, whole = false): { f
  */
 export function tailRow(base: number, tail: number): number {
   return base + Math.round(tail) - 1;
+}
+
+// Match the painter's whole-px.ts exactly: round edges, not sizes. Importing
+// that helper here would pull the screens back into the strip's data-only dependencies.
+const LEAST_PX = 1;
+const whole = (v: number): number => Math.round(v) + 0;
+function wholeBox(rect: Rect): Rect {
+  if (![rect.x, rect.y, rect.width, rect.height].every((v) => Number.isFinite(v))) return rect;
+  const [x, y] = [whole(rect.x), whole(rect.y)];
+  const to: Rect = { x, y, width: Math.max(LEAST_PX, whole(rect.x + rect.width) - x), height: Math.max(LEAST_PX, whole(rect.y + rect.height) - y) };
+  return to.x === rect.x && to.y === rect.y && to.width === rect.width && to.height === rect.height ? rect : to;
 }
 
 /**
