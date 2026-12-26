@@ -17,7 +17,8 @@ import { iconWidth } from './beside';
 import { bindHud } from './bind';
 import { firstHandLesson, handLessonPlates, handRoom, handRoomFile, handRoomPct } from './binders/first-hand-lesson';
 import { captureHandFaces } from './binders/g2/hand-face';
-import { entranceTravel, handCards, handParts, handRestStrip } from './binders/hand-parts';
+import { entranceTravel, handCards, handRestStrip } from './binders/hand-parts';
+import type { boundHandFrame } from './bound';
 import { clerestoryCards, clerestoryLook, layPaint, MUTATION_TAG } from './binders/level_up';
 import { FIRST_CARD, CARD_TOOLS, HAND_MOMENTS, platesOf, screens } from './binders/teach_captions';
 import type { Line } from './card-lines';
@@ -307,7 +308,7 @@ export function buildLargeSideways(original: LayoutFile, draw: CisternDraw, reta
 
 // The presenter installs the opening before the touch route can own a
 // fitted rest. The initial open rim is neither a read nor a contact permit.
-export function ordinaryTransept150(source: LayoutFile, ordinary: LayoutFile, state: State, ui: RunUiFacts, flashing?: string): LayoutFile {
+export function ordinaryTransept150(source: LayoutFile, ordinary: LayoutFile, state: State, ui: RunUiFacts, project: typeof boundHandFrame, flashing?: string): LayoutFile {
   const h = state.run.overlay, m = ui.handMoment, mode = ui.handMode, i = ui.handOpen;
   if (h?.kind !== 'hand' || (h.handNo !== 1 && h.handNo !== 2) || h.op !== 1
       || h.level !== h.handNo + 1 || state.xp.level !== h.level || state.xp.handsShown !== h.handNo
@@ -347,7 +348,7 @@ export function ordinaryTransept150(source: LayoutFile, ordinary: LayoutFile, st
   const file = loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, 150);
   if (!file || file.text_scale !== scale || !oneOpen(file.elements)) return ordinary;
   try {
-    return table150(ordinary, file, state, ui, lay, undefined, false, entering ? flashing : undefined);
+    return table150(ordinary, file, state, ui, lay, undefined, false, entering ? flashing : undefined, project);
   } catch {
     // Unavailable lesson, unfit deal or missing bound question: never mix two layouts.
     return ordinary;
@@ -355,7 +356,7 @@ export function ordinaryTransept150(source: LayoutFile, ordinary: LayoutFile, st
 }
 
 function table150(original: LayoutFile, file: LayoutFile, state: State, ui: RunUiFacts, lay: WindowLayout,
-    draw?: CisternDraw, retained = false, entranceFlash?: string): LayoutFile {
+    draw?: CisternDraw, retained = false, entranceFlash?: string, project?: typeof boundHandFrame): LayoutFile {
   const hand = state.run.overlay, m = ui.handMoment, k = lay.pxPerUnit, pct = 150;
   need(hand?.kind === 'hand' && m && (m.name === 'rest' || (!draw && entranceFlash !== undefined && m.name === 'entrance'))
     && ui.handOpen != null && hand.cards[ui.handOpen], 'outside earned deal');
@@ -658,7 +659,8 @@ function table150(original: LayoutFile, file: LayoutFile, state: State, ui: RunU
     need(travel && !stacked, 'missing entrance room');
     travel.rises = cards.map(() => travel.rises[0]);
     layPaint(elements, travel, row => row.children!.filter(e => e.part === 'pips'));
-    const posed = handParts(elements, m.parts, entranceFlash !== views.hitFlashMostPerS.order[0], m, capsOf, travel);
+    need(project, 'missing entrance projection');
+    const posed = project(elements, m, { steady: entranceFlash !== views.hitFlashMostPerS.order[0], travel });
     // Quantise travel, not the resting boxes. A fraction of a pixel
     // left on the final beat must not move a target on unlock.
     for (const row of handCards(posed)) row.box![1] = top + Math.round((row.box![1] - top) * k) / k;

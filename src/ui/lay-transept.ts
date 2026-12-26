@@ -12,7 +12,7 @@ import { bindHud } from './bind';
 import { boundHandFrame } from './bound';
 import { firstHandLesson, handLessonPlates, handRoom } from './binders/first-hand-lesson';
 import { captureHandFaces } from './binders/g2/hand-face';
-import { entranceTravel, handCards, handParts, handRestStrip, handWordsDrop } from './binders/hand-parts';
+import { entranceTravel, handCards, handRestStrip, handWordsDrop } from './binders/hand-parts';
 import { generatedHudTarget } from './binders/g2/hand-hud';
 import type { HandToolInput } from './binders/g2/hand-quote';
 import { HAND_DEPTHS } from './hand-moment';
@@ -395,7 +395,7 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
     need(travel, 'missing entrance room');
     travel.rises = cards.map(() => travel.rises[0]);
     layPaint(elements, travel, row => row.children!.filter(e => e.part === 'pips'));
-    const moving = handParts(elements, m.parts, draw.flashing !== views.hitFlashMostPerS.order[0], m, capsOf, travel);
+    const moving = boundHandFrame(elements, m, { steady: draw.flashing !== views.hitFlashMostPerS.order[0], travel });
     // Only the displacement is snapped. Mark controls inert AFTER the
     // parts reader, which identifies a repeated open card by matching rims.
     const room = Math.floor(countTop - clear - top - height);

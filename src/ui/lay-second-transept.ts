@@ -14,7 +14,8 @@ import { iconWidth } from './beside';
 import { bindHud } from './bind';
 import { firstHandLesson, handLessonPlates, handRoom } from './binders/first-hand-lesson';
 import { captureHandFaces } from './binders/g2/hand-face';
-import { entranceTravel, handCards, handParts, handRestStrip } from './binders/hand-parts';
+import { entranceTravel, handCards, handRestStrip } from './binders/hand-parts';
+import type { boundHandFrame } from './bound';
 import { layPaint, MUTATION_TAG } from './binders/level_up';
 import { CARD_TOOLS, HAND_MOMENTS, platesOf, screens } from './binders/teach_captions';
 import type { Line } from './card-lines';
@@ -185,7 +186,7 @@ function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: numbe
 }
 
 function settle(file: LayoutFile, original: LayoutFile, state: State, ui: RunUiFacts, lay: WindowLayout,
-    entranceFlash?: string) {
+    entranceFlash?: string, project?: typeof boundHandFrame) {
   const hand = state.run.overlay, m = ui.handMoment, k = lay.pxPerUnit;
   const due = firstHandLesson(state, ui);
   need(hand?.kind === 'hand' && m && m.name === (entranceFlash === undefined ? 'rest' : 'entrance') &&
@@ -312,7 +313,8 @@ function settle(file: LayoutFile, original: LayoutFile, state: State, ui: RunUiF
     need(travel, 'missing entrance room');
     travel.rises = cards.map(() => travel.rises[0]);
     layPaint(elements, travel, row => row.children!.filter(e => e.part === 'pips'));
-    const posed = handParts(elements, m.parts, entranceFlash !== views.hitFlashMostPerS.order[0], m, capsOf, travel);
+    need(project, 'missing entrance projection');
+    const posed = project(elements, m, { steady: entranceFlash !== views.hitFlashMostPerS.order[0], travel });
     // Only the displacement is snapped. Mark controls inert AFTER the
     // parts reader, which identifies a repeated open card by matching rims.
     for (const row of handCards(posed)) row.box![1] = top + Math.round((row.box![1] - top) * k) / k;
@@ -347,13 +349,13 @@ function settle(file: LayoutFile, original: LayoutFile, state: State, ui: RunUiF
 }
 
 export function openingTransept(source: LayoutFile, ordinary: LayoutFile, state: State, ui: RunUiFacts,
-    sibling: (moment: string) => LayoutFile | null, view: unknown, flashing?: string): LayoutFile {
+    sibling: (moment: string) => LayoutFile | null, view: unknown, project: typeof boundHandFrame, flashing?: string): LayoutFile {
   if (view !== undefined || flashing === undefined || !views.hitFlashMostPerS.order.some(v => v === flashing))
     return ordinary;
   try {
     const room = secondOpeningRoom(ui, state, source);
     if (!room || source === ordinary || sibling(HAND_STANDARD.moment) !== source) return ordinary;
-    const posed = settle(source, ordinary, state, ui, room, flashing);
+    const posed = settle(source, ordinary, state, ui, room, flashing, project);
     if (room.pxPerUnit === 1) measuredUnitOpening(ui);
     return posed;
   } catch {

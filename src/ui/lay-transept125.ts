@@ -14,7 +14,8 @@ import { iconWidth } from './beside';
 import { bindHud } from './bind';
 import { firstHandLesson, handLessonPlates, handRoom, handRoomFile, handRoomPct } from './binders/first-hand-lesson';
 import { captureHandFaces } from './binders/g2/hand-face';
-import { entranceTravel, handCards, handParts, handRestStrip } from './binders/hand-parts';
+import { entranceTravel, handCards, handRestStrip } from './binders/hand-parts';
+import type { boundHandFrame } from './bound';
 import { clerestoryCards, clerestoryLook, layPaint, MUTATION_TAG } from './binders/level_up';
 import { FIRST_CARD, CARD_TOOLS, HAND_MOMENTS, platesOf, screens } from './binders/teach_captions';
 import type { Line } from './card-lines';
@@ -477,7 +478,7 @@ export function pockets(file: LayoutFile, lay: WindowLayout, faces: Face[], card
 }
 
 function table125(file: LayoutFile, state: State, ui: RunUiFacts, lay: WindowLayout, wave: LayoutFile,
-    lane: Lane125, inset: boolean, ordinary = false, entranceFlash?: string) {
+    lane: Lane125, inset: boolean, ordinary = false, entranceFlash?: string, project?: typeof boundHandFrame) {
   const hand = state.run.overlay, m = ui.handMoment, k = lay.pxPerUnit;
   need(hand?.kind === 'hand' && (m?.name === 'rest' || (ordinary && m == null)
     || (!ordinary && hand.handNo === 2 && m?.name === 'entrance' && entranceFlash !== undefined)), 'outside hand');
@@ -593,7 +594,8 @@ function table125(file: LayoutFile, state: State, ui: RunUiFacts, lay: WindowLay
     need(travel, 'missing entrance room');
     travel.rises = cards.map(() => travel.rises[0]);
     layPaint(elements, travel, row => row.children!.filter(e => e.part === 'pips'));
-    const posed = handParts(elements, m.parts, entranceFlash !== views.hitFlashMostPerS.order[0], m, capsOf, travel);
+    need(project, 'missing entrance projection');
+    const posed = project(elements, m, { steady: entranceFlash !== views.hitFlashMostPerS.order[0], travel });
     // Round only the remaining trip, not the half-point resting lane.
     for (const row of handCards(posed)) row.box![1] = top + Math.round((row.box![1] - top) * k) / k;
 
@@ -729,7 +731,7 @@ function firstTable125(file: LayoutFile, state: State, ui: RunUiFacts, lay: Wind
 }
 
 export function ordinaryTransept125(source: LayoutFile, ordinary: LayoutFile, state: State,
-    ui: RunUiFacts, route: 'live' | 'driven', flashing?: string): LayoutFile {
+    ui: RunUiFacts, route: 'live' | 'driven', project: typeof boundHandFrame, flashing?: string): LayoutFile {
   try {
     const h = state.run.overlay, m = ui.handMoment, mode = ui.handMode, i = ui.handOpen;
     if (route === 'live' && h?.kind === 'hand' && h.handNo === 2 && (m?.name === 'entrance' || m?.name === 'rest')) {
@@ -774,7 +776,7 @@ export function ordinaryTransept125(source: LayoutFile, ordinary: LayoutFile, st
       const wave = loadedLayout('hud', 'hud_wave', family, 125);
       if (!wave || wave.text_scale !== scale) return ordinary;
       const lane = spentLane(source, ordinary, state, ui, lay, inset, firstHandLesson(state, ui));
-      const table = table125(source, state, ui, lay, wave, lane, inset, false, entering ? flashing : undefined);
+      const table = table125(source, state, ui, lay, wave, lane, inset, false, entering ? flashing : undefined, project);
       return { ...ordinary, elements: entering ? table.elements : inspect125(table, detail) };
     }
     if (h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 1 || h.level !== 2 || state.xp.level !== h.level

@@ -42,12 +42,12 @@ export const screens = ['level_up', 'banish_confirm'] as const;
 
 /** A HUD lane has no heading to measure. A laid hand can own a separate
  * flight to a pinned target, in place of both the stock flight and ring. */
-export type HandProjection = 'hud' | { steady: boolean; separateFlight?: boolean };
+export type HandProjection = 'hud' | { steady: boolean; separateFlight?: boolean; travel?: HandTravel };
 
 export function projectHandFrame(elements: LayoutElement[], frame: HandMomentNow, projection: HandProjection): LayoutElement[] {
   if (projection === 'hud') return handParts(elements, frame.parts, false, frame);
   const shares = projection.separateFlight ? { ...frame.parts, flight: null, slotLit: false } : frame.parts;
-  return handParts(elements, shares, projection.steady, frame, capsOf);
+  return handParts(elements, shares, projection.steady, frame, capsOf, projection.travel);
 }
 
 /** The elements of a card of the hand by what they are, whatever the sample item was called. */

@@ -124,14 +124,14 @@ export function bound(screen: string, file: LayoutFile, state: State | null, ui:
   if (route === 'presenter' && (upright === 'driven' || typeof upright === 'function') && live && state
       && screen === file.screen_id && file.shape === 'sideways_phone' && file.text_scale === 1.25
       && (screen === HAND_STANDARD.id || screen === 'banish_confirm') && !underTrouble(sibling)) {
-    const projected = ordinaryTransept125(file, ordinary, state, ui as RunUiFacts, upright === 'driven' ? 'driven' : 'live', flashing);
+    const projected = ordinaryTransept125(file, ordinary, state, ui as RunUiFacts, upright === 'driven' ? 'driven' : 'live', boundHandFrame, flashing);
     if (projected !== ordinary && typeof upright === 'function') upright(ordinary);
     return projected;
   }
   if (route === 'presenter' && typeof upright === 'function' && live && state
       && screen === file.screen_id && file.shape === 'sideways_phone' && file.text_scale === 1.5
       && (screen === HAND_STANDARD.id || screen === 'banish_confirm') && !underTrouble(sibling)) {
-    const projected = ordinaryTransept150(file, ordinary, state, ui as RunUiFacts, flashing);
+    const projected = ordinaryTransept150(file, ordinary, state, ui as RunUiFacts, boundHandFrame, flashing);
     if (projected !== ordinary) upright(ordinary);
     return projected;
   }
@@ -139,7 +139,7 @@ export function bound(screen: string, file: LayoutFile, state: State | null, ui:
       state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 2 && screen === file.screen_id) {
     if (route === 'presenter' && typeof upright === 'function' && screen === HAND_STANDARD.id &&
         (ui as RunUiFacts).handMoment?.name === 'entrance' && !underTrouble(sibling)) {
-      const projected = openingTransept(file, ordinary, state, ui as RunUiFacts, sibling, view, flashing);
+      const projected = openingTransept(file, ordinary, state, ui as RunUiFacts, sibling, view, boundHandFrame, flashing);
       if (projected !== ordinary) upright(ordinary);
       return projected;
     }
