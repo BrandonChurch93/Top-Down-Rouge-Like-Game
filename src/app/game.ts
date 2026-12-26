@@ -3672,6 +3672,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         try { hit = controlAt(at); } finally { lookingUpMouseRelease = false; }
         if (hit !== null && hit.id === was.id && handInput.release(was, e, at, hit)
             && (!glassPicks.has(was) || onMouseGlass(e, was.id))) {
+          // 065 rules 2–3: the lift can be the only sample at the new place.
+          // Remember it for Face, not as live travel. Leave hover, steering
+          // and the separate Controller lost return point alone.
+          if (e.pointerType === 'mouse' && e.isPrimary && e.buttons === 0 && e.pointerId === mousePointer
+              && core.layout().family === 'computer' && !core.window().touch && !stale
+              && core.store.setting(FACE_MODE) === MOUSE_FACE && !core.ui().controllerLost
+              && aimBeforeLoss === undefined && afterCancel === undefined && inMouseWindow(e)
+              && Number.isFinite(at.x) && Number.isFinite(at.y)) {
+            facePoint = { client: { x: e.clientX, y: e.clientY }, at };
+          }
           const source = fittedMouseSource();
           if (source && laidNow && handFrame?.current(source, composed) && mouseClear()) {
             releasePorch(core, source, laidNow.laid, hit.id, mouseClear);
