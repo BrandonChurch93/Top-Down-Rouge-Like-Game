@@ -164,29 +164,52 @@ function roundingGutter({ family, scale, pxPerUnit, safe, insetsPx }: WindowLayo
 // 037:4,6,12,14. The keyboard presenter has already bound and animated
 // the outgoing deal. Its lesson plates have retired, not its gear. Replace
 // the exposed panel and its cue together, or leave the entire binding alone.
-export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: State, ui: RunUiFacts, source: LayoutFile) {
+export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: State, ui: RunUiFacts, source: LayoutFile,
+  pct = 100) {
   const h = state.run.overlay, m = ui.handMoment;
+  const native = pct === 125 || pct === 150;
   if (h?.kind !== 'hand' || h.handNo !== 1 || h.op !== 1 || h.banishAsk !== null || h.level !== state.xp.level
       || state.xp.handsShown !== 1 || state.xp.handQueue.length || state.stats.cards || state.run.gateTick < h.inputFrom
       || state.run.pause || state.run.frozen || state.run.end || ui.handOpen != null || ui.handMode !== 'pick'
       || ui.handChain?.from !== 1 || ui.handChain.to !== 1 || ui.lesson?.device !== 'keys'
       || state.build.weapons.length !== 1 || state.build.weapons[0].rank !== 1 || state.build.relics.length
-      || m?.name !== 'choice' || m.by !== 'pick' || m.chosen === null || !Number.isInteger(m.chosen)
-      || !h.cards[m.chosen] || m.parts.swap !== null || h.cards.length !== 3 || m.parts.cards.length !== h.cards.length
-      || m.before?.length !== h.cards.length || m.before.some((c, i) => c !== h.cards[i] || !c.item || !c.isNew || c.held)
-      || !roundingGutter(layout) || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'computer', 100)
-      || file.elements === source.elements || file.shape !== 'computer' || file.text_scale !== 1) return null;
+      || !m || m.parts.swap !== null || h.cards.length !== 3 || m.parts.cards.length !== h.cards.length
+      || h.cards.some(c => !c.item || !c.isNew || c.held)
+      || !roundingGutter(layout) || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'computer', pct)
+      || file.elements === source.elements || file.shape !== 'computer' || file.text_scale !== pct / 100) return null;
   const list = file.elements, panel = list.find(e => e.name === 'build strip panel');
   const dim = list.findIndex(e => e.dim === 'play');
-  if (!panel || !lit(panel) || panel.part !== 'panel.frame' || panel.children?.length !== 1
+  const hud = loadedLayout('hud', 'hud_wave', 'computer', pct);
+  if (!hud || dim < 0) return null;
+  // LR493 (4): larger Text already carries its pinned wave. Authenticate
+  // those slots in place. Exact aspect by cross-product avoids division
+  // roundoff without admitting a real gutter to this presentation.
+  const gear = native ? list.filter(slots) : waveGear(state);
+  if (!gear) return null;
+  if (native) {
+    if (layout.safe.width * height !== layout.safe.height * width || panel || gear.length !== 12
+        || new Set(gear.map(e => e.name)).size !== gear.length || h.cards.some(c => c.rank !== 1)
+        || gear.some(e => list.indexOf(e) <= dim || e.pin !== 'top_left' || !e.box || e.clip || (e.opacity ?? 1) !== 1
+          || !hud.elements.some(k => k.name === e.name && k.pin === e.pin && k.part === e.part
+            && k.box?.length === 4 && k.box.every((v, i) => v === e.box![i])))
+        || list.some(e => / (in flight|settled|slot lit)$/.test(e.name))) return null;
+    if (m.name === 'rest') {
+      if (m.by !== null || m.before || m.chosen !== null || m.parts.flight !== null || m.parts.slotLit
+          || m.parts.cards.some(c => c.light !== 1 || c.rise !== 1 || c.fall !== 0 || c.pulse !== null)) return null;
+      const elements = list.slice();
+      return fitOpeningRims(elements, source, state, h.cards, layout) ? { ...file, elements } : null;
+    }
+  } else if (pct !== 100 || !panel || !lit(panel) || panel.part !== 'panel.frame' || panel.children?.length !== 1
       || panel.children[0].name !== 'build strip' || panel.children[0].children?.filter(slots).length !== 12
-      || dim < 0 || list.indexOf(panel) <= dim || list.some(slots) || platesOf(list).length) return null;
-  const gear = waveGear(state), hud = loadedLayout('hud', 'hud_wave', 'computer', 100);
+      || list.indexOf(panel) <= dim || list.some(slots)) return null;
+  if (m.name !== 'choice' || m.by !== 'pick' || m.chosen === null || !Number.isInteger(m.chosen)
+      || !h.cards[m.chosen] || m.before?.length !== h.cards.length || m.before.some((c, i) => c !== h.cards[i])
+      || platesOf(list).length) return null;
   const rows = list.filter(e => e.role === 'row' && e.name.startsWith('card '));
-  if (!gear || !hud || rows.length !== h.cards.length || rows.some((e, i) => e.name !== 'card ' + h.cards[i].item)) return null;
+  if (rows.length !== h.cards.length || rows.some((e, i) => e.name !== 'card ' + h.cards[i].item)) return null;
   const old = list.filter(e => / (in flight|slot lit)$/.test(e.name));
   const cue = arcadePickCue(m, state, layout, gear, rows[m.chosen], hud);
-  if (!cue || old.length !== Number(m.parts.slotLit || m.parts.flight !== null)) return null;
+  if (!cue || old.length !== Number(!native && (m.parts.slotLit || m.parts.flight !== null))) return null;
   const elements = list.flatMap(e => e === panel ? gear : old.includes(e) ? [] : [e]);
   // drawn() expands the frame equally on all sides and counter-shifts
   // its children. The badge stays on the content rim, not the outer

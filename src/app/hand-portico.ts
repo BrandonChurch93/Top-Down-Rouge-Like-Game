@@ -146,8 +146,8 @@ export function handPortico(input: Portico,
   const gallery = pct === 150 && (project || input.mouse) && !input.contact
     && state?.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 1 && state.run.overlay.op === 1
     && (ui.lesson?.device === 'keys' || (screen.moment === HAND_STANDARD.moment && !!pcButtons(core)));
-  const reading = (pct === 100 || pct === 125) && project && state?.run.overlay?.kind === 'hand'
-    && (state.run.overlay.handNo === 2 || (pct === 100 && state.run.overlay.handNo === 1))
+  const reading = project && state?.run.overlay?.kind === 'hand'
+    && (state.run.overlay.handNo === 1 || (pct !== 150 && state.run.overlay.handNo === 2))
     && !input.contact && !ui.handDetail && ui.lesson?.device === 'keys'
     && (!ui.handFocus || 'card' in ui.handFocus) && screen.moment === HAND_STANDARD.moment && core.review === null;
   if ((pct !== 125 && !gallery && !(pct === 100 && reading)) || layout.family !== 'computer' || screen.id !== HAND_STANDARD.id || !screen.moment
@@ -166,22 +166,26 @@ export function handPortico(input: Portico,
   // No new rail, contact or receipt owner. This is only a decoration of
   // the ordinary, already bound hand before its content key.
   const decorate = (ordinary: LayoutFile) => {
-    const picking = pct === 100 && ui.handMoment?.name === 'choice';
+    const opening = pct !== 100 && state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 1;
+    const picking = (pct === 100 || opening) && ui.handMoment?.name === 'choice';
     if (!reading || !ui.lesson || (!picking && ui.handMoment?.name !== 'rest')) return ordinary;
     const keys = input.keyboard?.();
     if (keys?.lastDevice !== 'keys' || keys.mixed !== false) return ordinary;
     const live = LiveLesson.geometry(ui.lesson, state, ui);
     if (live?.layout !== layout || live.window !== core.window() || live.textPct !== pct) return ordinary;
-    if (picking) return live.window.touch || live.window.deviceScale !== 1 ? ordinary
-      : firstArcadePick(ordinary, layout, state, ui, file) ?? ordinary;
+    if (picking || opening) return live.window.touch || live.window.deviceScale !== 1 ? ordinary
+      : firstArcadePick(ordinary, layout, state, ui, file, pct) ?? ordinary;
     return wideArcade(file, ordinary, layout, state, ui) ?? ordinary;
   };
   if (pct === 100) return decorate(carried);
-  if (ui.handMoment?.name !== 'rest') return leavingPorch(input);
+  if (ui.handMoment?.name !== 'rest') {
+    const departure = leavingPorch(input);
+    return departure === carried ? decorate(carried) : departure;
+  }
   // Keep the native first plate. Mouse uses ordinary preparation and
   // submission, never the keyboard/controller rail or Vault's 125 pair.
   if (pct === 150 && input.mouse) return mouseReading(input);
-  if (pct === 150) return project?.(input, carried) ?? carried;
+  if (pct === 150) return project?.(input, carried) ?? decorate(carried);
   const lesson = (moment: string, size = pct) => loadedLayout('teach_captions', moment, layout.family, size);
   const trial = vaultHand(file, state, ui, lesson(HAND_MOMENTS.first),
     lesson(HAND_MOMENTS.second), lesson(HAND_MOMENTS.first, handRoomPct()));
@@ -220,5 +224,6 @@ export function handPortico(input: Portico,
   const clear = (r: Rect) => area.x + area.width + gap <= r.x || r.x + r.width + gap <= area.x
     || area.y + area.height + gap <= r.y || r.y + r.height + gap <= area.y;
   if (!page.controls.every(c => clear(c.hit) && clear(c.drawn) && c.over.every(i => clear(i.rect)))) return carried;
-  return (project ? project(input, next) : handPorch(input)) ?? next;
+  const projected = project ? project(input, next) : handPorch(input);
+  return projected ?? (state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 1 ? decorate(next) : next);
 }
