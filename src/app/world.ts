@@ -325,6 +325,8 @@ export class WorldBoot {
   private readonly door: WorldDoor;
   private level: string | null = null;
   private waiting: Promise<boolean> | null = null;
+  /** The presses sharing this enter also share its one silent retry, not their other waits. */
+  private checking: { entry: Promise<boolean>; answer: Promise<boolean> } | null = null;
   private stands = false;
   private told: string | null = null;
   private flash: string | null = null;
@@ -631,10 +633,39 @@ export class WorldBoot {
   }
 
   /**
+   * Escape leaves the load running. RIDE again can join either enter. Only the owner of that exact
+   * enter may read the missing packs or leave them: even the same level may have been entered anew.
+   */
+  private checkLand(level: string) {
+    const entry = this.enter(level);
+    if (this.checking?.entry === entry) return this.checking;
+    const refused = (): boolean => (this.door.missing?.(level).length ?? 0) > 0;
+    const check = async (): Promise<boolean> => {
+      try {
+        await entry;
+        if (this.waiting !== entry) return false;
+        if (!refused()) return true;
+        this.drop();
+        share.entry = this.enter(level);
+        await share.entry;
+        if (this.waiting !== share.entry) return false;
+        if (!refused()) return true;
+        this.drop();
+        return false;
+      } finally {
+        if (this.checking === share) this.checking = null;
+      }
+    };
+    const share = { entry, answer: check() };
+    this.checking = share;
+    return share;
+  }
+
+  /**
    * The press that starts a level (R119 (a)): "every pack that level draws from (the common pack and the
    * land's) must stand. A pack that does not stand is asked once more by the door, with no word. If it still
    * does not stand the level does not start". True: the level may begin, and its own `begin` loads nothing
-   * again. False: the land is left; another asking asks the door anew, twice again.
+   * again. A refusal leaves the land; a superseded asking answers false without leaving the newer land.
    * A pack that does not stand because there is none is no refusal (R119 (c)): its pictures are owed.
    * `beside`: what the press asks with the land and waits for before the ride begins (the layouts, the ride's
    * pictures: src/app/game.ts `asksLand`). A land that stands is the press's until that has answered too, well
@@ -643,21 +674,12 @@ export class WorldBoot {
    * (2); MEASURED 5:41 AM MT: a land that answered first was let go by the next picture and entered twice).
    */
   async ask(level: string, beside?: Promise<unknown>): Promise<boolean> {
-    const refused = (): boolean => (this.door.missing?.(level).length ?? 0) > 0;
-    const stood = async (): Promise<boolean> => {
-      await this.enter(level);
-      if (!refused()) return true;
-      this.drop();
-      await this.enter(level);
-      if (!refused()) return true;
-      this.drop();
-      return false;
-    };
     this.asks += 1;
     try {
-      const stands = await stood();
+      const share = this.checkLand(level);
+      const stands = await share.answer;
       if (stands && beside !== undefined) await beside.then(() => undefined, () => undefined);
-      return stands;
+      return stands && this.waiting === share.entry;
     } finally {
       this.asks -= 1;
     }
