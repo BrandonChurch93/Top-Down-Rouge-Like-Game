@@ -1312,10 +1312,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const win = core.window();
     if (physical && (!followsPage || physical.source !== win)) {
       thumbs.scaleAim(win.deviceScale / physical.source.deviceScale);
+      const rideScale = win.deviceScale / physical.source.deviceScale;
       physical = null;
       // Retire old contacts on the first fitted Pause, even before another
       // device reading. A small auto-thaw has not advanced this count.
       thumbWire.turned(core.turnsLaid());
+      stick.rescaleContact(rideScale);
       cancelTurnPress();
       root.position.set(0, 0);
       root.scale.set(1);
@@ -3380,6 +3382,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // even in a margin. The head that gathers face precedes the core's thaw:
   // applying the old inverse even once can latch a false direction (064 §5).
   function moveThumb(e: PointerEvent, p: { x: number; y: number }, r: DOMRect): void {
+    // Keep the rider (including an unsettled landing's trail) in the
+    // anchor's units until fit. The borrowed picture's margins are not
+    // thumb travel: even one such move can permanently chase the anchor.
+    if (physical && (stick.pointer === e.pointerId || stick.pointer === null)) {
+      const { source, target } = physical;
+      const scale = source.deviceScale / target.deviceScale;
+      p = {
+        x: (e.clientX - r.left) / r.width * target.width * scale,
+        y: (e.clientY - r.top) / r.height * target.height * scale,
+      };
+    }
     if (!physical || !thumbWire.mayAim(e.pointerId)) {
       thumbWire.moved(e.pointerId, p.x, p.y);
       return;

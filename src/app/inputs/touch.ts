@@ -97,6 +97,13 @@ export class TouchStick {
     if (far > held) this.origin = { x: x - (dx / far) * held, y: y - (dy / far) * held };
   }
   end(): void { this.pointer = null; this.origin = null; }
+  /** A change of pixel density moves neither endpoint on the glass.
+   * Convert them together without treating a fit as a drag. */
+  rescaleContact(scale: number): void {
+    if (this.origin === null || scale === 1) return;
+    this.origin = { x: this.origin.x * scale, y: this.origin.y * scale };
+    this.at = { x: this.at.x * scale, y: this.at.y * scale };
+  }
   /**
    * THE STICK ANEW WHEN THE RIDE GOES ON (rows O1874 and O1929 of the keeper's list; the screens app builder's
    * pick of Dec 6, 2026, 6:48 PM MT, and his order of Dec 10, 2026, 5:25 AM MT: "when the ride goes on after a
