@@ -58,6 +58,7 @@ import { marginalia, secondPaint } from './hand-marginalia';
 import { bayTapped } from './hand-bay-cue';
 import { tabletTouch as tabletDown, tabletRoute, tabletThumbs, type TabletLift } from './hand-terrace';
 import { clerestoryRoute } from './hand-clerestory-route';
+import { portraitDeparture } from './hand-portrait-choice';
 import { handPointer } from './hand-pointer';
 import { filigree } from './hand-filigree';
 import { formsOf, waitAfter } from './forms';
@@ -1003,6 +1004,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * ride's own pictures asked beside the land, and the share its bar shows. Null where no marked press waits.
    */
   let laidNow: { laid: LayoutFile; family: Family } | null = null;
+  let portraitRest: LayoutFile | null = null;
+  let fromPortrait: ReturnType<typeof portraitDeparture> = null;
   /** What `edgeCues` answers: made anew at each laying, empty where the screen laid is no live one. */
   let edgeCuesNow: { cued: number[]; markers: string[] } = { cued: [], markers: [] };
   let taken: { mark: PressTaken; on: LayoutFile; family: Family; level: string; list: readonly string[]; /** The kit's pictures that had come at the press: what came since is the bar's (`takenParts`). */ kit: number } | null = null;
@@ -1896,6 +1899,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (portrait?.kind === 'install') {
       ({ laid, key, next, receipt } = portrait);
     } else {
+      if (fromPortrait && !fittedPlan && !driven && !plated && !fades && !troubled
+          && screen.id === HAND_SCREEN && screen.moment === HAND_STANDARD.moment
+          && facts.handMoment?.name === 'choice') {
+        const posed = fromPortrait(laid, room.file, lastDevice === 'pointer' && fingerLast);
+        if (posed === laid) fromPortrait = null;
+        laid = posed;
+      }
       key = fittedPlan?.key ?? keyOf(laid);
       // Equal geometry does not identify a deal. A cached picture keeps only
       // its own bound references, never a new receipt from this binding.
@@ -2276,7 +2286,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const watch = !physical && normal && !driven && picture !== null && picture === composed
       && (mouseGlass !== null || fittedFirstHands.has(picture) || (!!pick && glassPicks.has(pick)));
     const target = stage, frame = handFrame;
-    const losses = submit || watch || (followsPage && state) ? target.context.losses() : -1;
+    const portraitPage = !physical && normal && !driven && picture !== null && picture === composed
+      && core.layout().family === 'upright_phone' && core.screen().id === HAND_SCREEN;
+    const losses = submit || watch || portraitPage || (followsPage && state) ? target.context.losses() : -1;
     const visible = () => {
       const now = core.screen();
       return target === stage && !dead && !target.context.lost() && !target.gl.isContextLost()
@@ -2334,6 +2346,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (tabletEntry && tabletEntry.frame === frame)
       tabletEntry.visible = submit && rendered && visible() ? visible : null;
     if (watch && rendered && picture && picture === composed && visible()) rememberMouseGlass(picture);
+    if (normal && (portraitPage || portraitRest)) {
+      const seen = portraitPage && rendered && picture === composed && visible();
+      const moment = core.ui().handMoment;
+      if (!seen || moment?.name !== 'choice') {
+        const rest = seen && moment?.name === 'rest' && lastDevice === 'pointer' && fingerLast ? laidNow?.laid ?? null : null;
+        if (rest !== portraitRest) {
+          portraitRest = rest;
+          fromPortrait = rest && portraitDeparture(core, rest,
+            () => target === stage && target.context.losses() === losses && !target.context.lost());
+        }
+      }
+    }
     submitted = !physical && followsPage && rendered && state && !stale && picture && painter.root.visible
       && scene.root.visible && !target.context.lost() && !target.gl.isContextLost()
       ? { items: picture.items, screen: screenKey(), losses, status: core.saveStands(), banner: core.banner(),

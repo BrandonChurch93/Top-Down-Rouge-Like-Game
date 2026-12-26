@@ -1,0 +1,91 @@
+import { views } from '../data/views';
+import { bindHud, bossStands } from '../ui/bind';
+import { arcadePickCue } from '../ui/binders/g2/hand-flight';
+import { handCards } from '../ui/binders/hand-parts';
+import { FIRST } from '../ui/binders/teach_captions';
+import { boundHandFrame } from '../ui/bound';
+import { HAND_STANDARD } from '../ui/flow';
+import { topFileOf } from '../ui/hud-top';
+import { itemOf } from '../ui/item-art';
+import { loadedLayout, type LayoutElement, type LayoutFile } from '../ui/layouts';
+import type { Core } from './core';
+
+// The tap has already been decided by the ordinary or fitted owner. Keep
+// only the drawing that actually reached the glass, never a hit or seal.
+// In particular a Banish round trip can retire the fitted three columns
+// and leave one open row on a different part of the same phone.
+export function portraitDeparture(core: Core, rest: LayoutFile, current: () => boolean) {
+  const state = core.state(), hand = state?.run.overlay, ui = core.ui(), m = ui.handMoment;
+  const layout = core.layout(), screen = core.screen(), open = ui.handOpen;
+  if (!state || hand?.kind !== 'hand' || hand.handNo !== FIRST || hand.op !== FIRST || hand.banishAsk !== null
+      || state.run.gateTick < hand.inputFrom || state.xp.handQueue.length || bossStands(state)
+      || screen.id !== HAND_STANDARD.id || screen.moment !== HAND_STANDARD.moment
+      || layout.family !== 'upright_phone' || rest.shape !== layout.family || !core.window().touch
+      || core.review || core.fixed() || core.banner() || ui.lesson?.device !== 'touch'
+      || ui.handMode !== 'pick' || ui.handFocus || ui.handDetail || ui.controllerLost
+      || m?.name !== 'rest' || m.before || m.parts.swap !== null || m.chosen !== null) return null;
+  const pct = core.store.textSizePct(), turns = core.turnsLaid();
+  const source = loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, layout.family, pct);
+  const hud = topFileOf(layout, pct);
+  const start = rest.elements.findIndex(e => e.name === 'panel' || e.name === 'head plate');
+  const shade = rest.elements.find(e => e.dim === 'play');
+  if (!source || !hud || hud.text_scale !== rest.text_scale || start < 0 || !shade) return null;
+  const wave = structuredClone(hud.elements.filter(e => e.pin));
+  bindHud(wave, state);
+  const slot = (e: LayoutElement) => /^(weapon|relic) slot /.test(e.name);
+  const field = wave.filter(e => !slot(e)), gear = wave.filter(slot);
+  const homes = (roots: LayoutElement[]) => roots.filter(e => !e.hidden && e.part === 'slot.hud')
+    .map(e => [e.name, e.pin, e.box]);
+  if (JSON.stringify(homes(gear)) !== JSON.stringify(homes(rest.elements))) return null;
+  for (const e of field) if (e.role === 'pause') e.state = 'dimmed';
+  const body = structuredClone(rest.elements.slice(start).filter(e => e.part !== 'plate.lesson'
+    && e.name !== 'build strip' && e.name !== 'pick step caption' && e.name !== 'hint shade'));
+  const cards = hand.cards.slice(), rows = handCards(body);
+  if (rows.length !== cards.length || rows.some((r, i) => !body.includes(r) || !r.box || r.pin
+      || r.name !== 'card ' + cards[i].item || !cards[i].isNew || cards[i].held || cards[i].rank !== FIRST)) return null;
+  // Hidden siblings must not renumber the remaining card.
+  rows.forEach((r, i) => { r.control = 'card:' + i; });
+  const roots = [...field, { ...shade }, ...gear, ...body];
+  let launched = false;
+  return (ordinary: LayoutFile, file: LayoutFile, touch: boolean): LayoutFile => {
+    const now = core.ui(), f = now.handMoment;
+    if ((!launched && !touch) || source !== file || !current() || core.turnsLaid() !== turns || core.windowPending()
+        || core.layout() !== layout || core.state() !== state || state.run.overlay !== hand
+        || hand.op !== FIRST || hand.banishAsk !== null || state.xp.handQueue.length || now.controllerLost
+        || now.handOpen !== open || now.handMode !== 'pick' || now.handDetail || now.handFocus
+        || ordinary.shape !== rest.shape || ordinary.text_scale !== rest.text_scale
+        || f?.name !== 'choice' || f.by !== 'pick' || f.chosen === null || f.parts.swap !== null
+        || (open != null && f.chosen !== open) || f.before?.length !== cards.length
+        || cards.some((c, i) => c !== hand.cards[i] || c !== f.before![i])) return ordinary;
+    const index = f.chosen, chosen = rows[index];
+    // A fitted face can have two pictures ending in " art". Only the
+    // offer, not its evolution partner, takes the trip to the vacant home.
+    const art = chosen?.children?.filter(e => !e.hidden && e.picture && itemOf(e.picture) === cards[index].item);
+    if (!chosen || art?.length !== 1) return ordinary;
+    const cue = arcadePickCue(f, state, layout, gear, { ...chosen, children: art }, hud);
+    if (!cue) return ordinary;
+    launched = true;
+    const elements = boundHandFrame(roots, f, {
+      steady: core.flashing() !== views.hitFlashMostPerS.order[0], separateFlight: true,
+    });
+    // The fitted reading rows stand outside the cards. Fade each reading
+    // with its owner, not with the last surviving offer.
+    const posed = rows.map(row => elements[roots.indexOf(row)]);
+    const painted = elements.map(e => {
+      if (e.dim === 'play') return { ...e, light: f.parts.field };
+      if (e.name === 'head plate' || e.name === 'head pill') return { ...e, opacity: f.stage.words?.light ?? 0 };
+      // A fitted card's frame is a child. Let only that frame grow
+      // with the pulse; the binder counter-translated all of its ink.
+      if (e === posed[index] && e.box && !e.part && chosen.box && e.box[2] > chosen.box[2]) {
+        const grow = e.box[2] - chosen.box[2];
+        return { ...e, children: e.children?.map(k => k.name === 'face' && k.box
+          ? { ...k, box: [k.box[0] - grow / 2, k.box[1] - grow / 2, k.box[2] + grow, k.box[3] + grow] } : k) };
+      }
+      const owner = e.name.startsWith('entry ') ? cards.findIndex(c => e.name === 'entry ' + c.item)
+        : e.name === 'reading rail' || e.name.startsWith('rule ') ? index : -1;
+      const row = posed[owner];
+      return row ? { ...e, opacity: row.hidden ? 0 : row.opacity ?? 1 } : e;
+    });
+    return { ...ordinary, elements: [...painted, ...cue] };
+  };
+}
