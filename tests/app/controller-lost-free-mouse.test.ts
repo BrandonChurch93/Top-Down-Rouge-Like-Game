@@ -5,7 +5,7 @@ import '../ui/fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { transformSync } from 'rolldown/utils';
 import { describe, expect, it } from 'vitest';
-import { BACK } from '../../src/app/core';
+import { BACK, type Core } from '../../src/app/core';
 import { boxPressed, pasteKeys } from '../../src/app/code-hand';
 import { handPressKey } from '../../src/app/hand-baton';
 import { clerestoryRoute } from '../../src/app/hand-clerestory-route';
@@ -56,6 +56,7 @@ const blocks = [
   through('  const HAND_SCREEN =', '  const thumbWire =', '\n  });'),
   through('  const controlsNow =', '  const pressedOn =', '\n  };'),
   through('  let drag:', '  let keysThere ='),
+  through('  function sizeCanvas(', '  function sizeCanvas(', '\n  }'),
   // The page now delegates hit testing to handPointer. Keep the live ownership
   // and interruption paths too, even when the only control in play is Resume.
   through('  function ownsGalleryPad(', '  const { controlAt,'),
@@ -75,6 +76,7 @@ const imports = {
 type Point = { x: number; y: number };
 type Listener = (event: object) => void;
 interface Input {
+  sizeCanvas(win: ReturnType<Core['window']>): void;
   toCanvas(event: { clientX: number; clientY: number }): Point;
   steerAll(): void;
   tellingUsed(): void;
@@ -85,11 +87,11 @@ interface Input {
   onKeyDown: Listener;
   onKeyUp: Listener;
 }
-// Only the host changes: a canvas at 1:1, a supplied pad, immediate layout from the carried
+// Only the host changes: a canvas initially at 1:1, a supplied pad, immediate layout from the carried
 // forms instead of paint, no audio and no error plate (throw straight through to the test).
 const input = new Function(...Object.keys(imports), 'core', 'canvas', 'navigator', 'lay', `
   "use strict";
-  const driven = false, dead = false, stage = null;
+  const driven = false, dead = false, stage = null, followsPage = true;
   let laidAs = '';
   const stale = false, taken = null, refresh = () => {
     composed = lay(core);
@@ -98,21 +100,21 @@ const input = new Function(...Object.keys(imports), 'core', 'canvas', 'navigator
   };
   const soundDoor = { tap() {} }, guarded = run => run();
   ${compiled.code}
-  return { steerAll, tellingUsed, controlAt, onPointerMove, onPointerDown, onPointerUp, onKeyDown, onKeyUp, toCanvas };
+  return { steerAll, tellingUsed, controlAt, onPointerMove, onPointerDown, onPointerUp, onKeyDown, onKeyUp, toCanvas, sizeCanvas };
 `) as (...args: unknown[]) => Input;
 
 const buttons = [
   { name: 'left', button: 0, mask: 1 }, { name: 'middle', button: 1, mask: 4 }, { name: 'right', button: 2, mask: 2 },
 ];
 const pixel = (p: Point): Point => ({ x: p.x, y: p.y + 1 });
-function ride(awake = true, desktop = false) {
+function ride(awake: boolean | null = true, desktop = false) {
   const core = makeCore();
   if (desktop) core.setWindow({ ...core.window(), width: 1280, height: 720, deviceScale: 1 });
   core.act(RIDE);
   for (let i = 0; i < 30; i++) core.step();
   const { widthPx: width, heightPx: height } = core.layout();
   const rect = { left: 0, top: 0, width, height };
-  const canvas = { width, height, getBoundingClientRect: () => ({ ...rect }) };
+  const canvas = { width, height, style: {}, getBoundingClientRect: () => ({ ...rect }) };
   const left = { x: width / 4, y: height / 2 }, right = { x: 3 * width / 4, y: height / 2 };
   const pad = { connected: true, id: 'pad', axes: [0, 0, 0, 0], buttons: [] };
   let attached = true;
@@ -149,7 +151,7 @@ function ride(awake = true, desktop = false) {
     else expect(state.rider.faceTold).toBeUndefined();
   }
   // Use the right stick, then let it rest. No lean of the riding stick, no movement or coasting.
-  move(right);
+  if (awake !== null) move(right); // null: no mouse event before the dismissal.
   pad.axes[gamepad.PAD_AXES.rightY] = 1;
   live(null);
   pad.axes[gamepad.PAD_AXES.rightY] = 0;
@@ -200,6 +202,91 @@ function released(paused: boolean, awake = true) {
   expect(core.screen()).toEqual(before);
   return r;
 }
+
+describe('Controller lost: consumed dismissal across a fixed CSS density change', () => {
+  function fitted(paused: boolean, awake: boolean | null, echoes: number, secondary: boolean, held = false) {
+    const r = ride(awake, true);
+    const { core, page, left, right, rect, canvas } = r;
+    const project = (p: Point) => page.toCanvas({ clientX: p.x, clientY: p.y });
+    expect([left, right]).toEqual([{ x: 320, y: 360 }, { x: 960, y: 360 }]);
+    expect([project(left), project(right)]).toEqual([left, right]);
+    if (paused) { r.escape(); page.steerAll(); core.step(); expect(core.screen().id).toBe('pause'); }
+    const before = core.screen();
+    r.loss();
+    expect(page.controlAt(right)).toBeNull();
+    const b = buttons[secondary ? 2 : 0]!;
+    r.down(right, b);
+    if (!held) r.up(right, b);
+    expect(core.screen()).toEqual(before);
+    const d = 1.125;
+    core.setWindow({ ...core.window(), width: rect.width * d, height: rect.height * d, deviceScale: d });
+    for (let i = 0; i < core.data.stepHz && core.windowPending(); i++) {
+      page.steerAll();
+      core.step();
+    }
+    expect(core.windowPending()).toBe(false);
+    // The host supplies the renderer's fitted backing store. The page owns both projections.
+    canvas.width = core.window().width;
+    canvas.height = core.window().height;
+    page.sizeCanvas(core.window());
+    expect(canvas.style).toEqual({ width: '1280px', height: '720px' });
+    expect([canvas.width, canvas.height, rect.width, rect.height]).toEqual([1440, 810, 1280, 720]);
+    expect([project(left), project(right)]).toEqual([{ x: 360, y: 405 }, { x: 1080, y: 405 }]);
+    for (let i = 0; i < echoes; i++) r.move(right);
+    if (core.screen().id === 'pause') { r.escape(); page.steerAll(); core.step(); }
+    expect(core.state()!.run.pause).toBeNull();
+    return { ...r, project };
+  }
+
+  for (const paused of [false, true]) for (const echoes of [0, 2]) for (const secondary of [true, false]) {
+    it(`retains the original client point: paused=${paused} echoes=${echoes} secondary=${secondary}`, () => {
+      const r = fitted(paused, true, echoes, secondary);
+      const { core, page, left, right, project } = r;
+      const wanted = r.bearing(project(left)), stale = r.bearing(left), spent = r.bearing(project(right));
+      expect(wanted).not.toEqual(stale);
+      const tick = core.state()!.clock.tick;
+      page.steerAll();
+      expect(core.step()).toBe(true);
+      const actual = core.faceLaid();
+      expect(actual).not.toEqual(spent);
+      expect(core.state()!.clock.tick).toBe(tick + 1);
+      expect(core.state()!.rider.steer).toEqual({ x: 0, y: 0 });
+      expect(actual).toEqual(wanted);
+    });
+  }
+  it('a fresh CSS pixel after two echoes aims at the newly projected point', () => {
+    const r = fitted(false, true, 2, true);
+    const next = pixel(r.right);
+    r.move(next);
+    r.live(r.project(next));
+  });
+  it('a silent mouse stays silent through refit and two echoes until real travel', () => {
+    const r = fitted(false, false, 2, true);
+    r.live(null);
+    r.move(pixel(r.right));
+    r.live(null);
+    r.move(r.left);
+    r.live(r.project(r.left));
+  });
+  it('a dismissal that is the first mouse event supplies no aim after refit', () => {
+    const r = fitted(false, null, 2, false);
+    r.live(null);
+    r.move(r.left);
+    r.live(r.project(r.left));
+  });
+  it('a held dismissal across refit spends the drag, lift and echo but not the next move', () => {
+    const r = fitted(false, true, 0, true, true);
+    const b = buttons[2]!;
+    r.live(r.project(r.left));
+    r.move({ x: r.right.x, y: r.right.y / 2 }, b.mask);
+    r.live(r.project(r.left));
+    r.up(r.right, b);
+    r.move(r.right);
+    r.live(r.project(r.left));
+    r.move(pixel(r.right));
+    r.live(r.project(pixel(r.right)));
+  });
+});
 
 describe('Controller lost: client travel and a changed canvas', () => {
   for (const echoes of [0, 1, 2]) {

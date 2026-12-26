@@ -816,7 +816,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   const voice = new PointerVoice();
   // I5, O4519. Keep the last combat point apart from the physical pointer under Controller lost.
   // Only this mouse contact is consumed. A fresh move can turn an active weapon by one pixel.
-  let aimBeforeLoss: typeof mouse.at | undefined;
+  // Keep the unspent aim separate from the dismissing mouse. Null means there was no original point.
+  let aimBeforeLoss: { client: NonNullable<typeof mouse.at>; at: NonNullable<typeof mouse.at> } | null | undefined;
   let dismissPointer: number | null = null;
   let uncountedAt: NonNullable<typeof mouse.at> | undefined;
   let roamedUnderLoss = false;
@@ -829,7 +830,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const drag = e.type === 'pointermove' && e.pointerId === dismissPointer && e.buttons !== 0;
     if (!drag && e.pointerId === dismissPointer) dismissPointer = null;
     if (drag || core.ui().controllerLost === true) {
-      if (aimBeforeLoss === undefined) aimBeforeLoss = mouse.at;
+      if (aimBeforeLoss === undefined) aimBeforeLoss = mouseClient && mouse.at ? { client: mouseClient, at: mouse.at } : null;
       // A press spends the approach to the button too. An echo at the lift's place is no move.
       if (e.type === 'pointerdown') { dismissPointer = e.pointerId; roamedUnderLoss = false; }
       else if (!drag && moved) roamedUnderLoss = true;
@@ -845,7 +846,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     mouse.at = at; mouse.out = false;
   }
   function combatPoint(at: typeof mouse.at): typeof mouse.at {
-    return at === null || aimBeforeLoss === undefined ? at : aimBeforeLoss;
+    return at === null || aimBeforeLoss === undefined ? at : aimBeforeLoss?.at ?? null;
   }
   /**
    * THE TELLING A STEP OF THE WORLD USED (rows O4502, O4495, O4496; kit/addenda/065, rule 5; src/app/
@@ -1310,6 +1311,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (Number.isFinite(at.x) && Number.isFinite(at.y)) {
         if (retiredHover && retiredHover.at === mouse.at) retiredHover.at = at;
         mouse.at = at;
+      }
+      if (aimBeforeLoss) {
+        const { x, y } = aimBeforeLoss.client;
+        const aim = toCanvas({ clientX: x, clientY: y });
+        if (Number.isFinite(aim.x) && Number.isFinite(aim.y)) aimBeforeLoss.at = aim;
       }
     }
   }
