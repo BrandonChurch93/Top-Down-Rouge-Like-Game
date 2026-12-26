@@ -1299,8 +1299,14 @@ function phoneCaption(elements: LayoutElement[], source: NonNullable<BindContext
   // An ordinary upright entrance already owns the incoming faces. Check
   // each lit rim as at rest; the input gate controls taps, not the ink.
   if (h.handNo > 1) {
-    if (mode !== 'pick' || ask !== null || ui.handDetail || ui.handFocus || frame?.by !== null) return;
-    if (frame.name === 'entrance') {
+    if (mode !== 'pick' || ask !== null || ui.handDetail || ui.handFocus || !frame) return;
+    // A normal upright pick still owns those rows until the grant. Check
+    // the outgoing deal below, including the positions that have fallen.
+    if (frame.name === 'choice') {
+      if (source.shape !== 'upright_phone' || ui.handOpen != null || frame.parts.slotLit
+          || state.run.gateTick < h.inputFrom || h.cards.some(c => c.held || !c.item)) return;
+    } else if (frame.by !== null) return;
+    else if (frame.name === 'entrance') {
       if (source.shape !== 'upright_phone' || frame.parts.cards.length !== h.cards.length
           || h.cards.some(c => c.held || !c.item)) return;
     } else if (frame.name !== 'rest' || state.run.gateTick < h.inputFrom) return;
@@ -1324,7 +1330,8 @@ function phoneCaption(elements: LayoutElement[], source: NonNullable<BindContext
       || frame.parts.swap !== null || frame.parts.flight != null || frame.parts.slotLit)) return;
   const live = LiveLesson.geometry(ui.lesson, state, ui), family = source.shape;
   if (!live?.window.touch || live.layout.family !== family) return;
-  if (frame?.name === 'choice' && (family !== 'sideways_phone' || live.textPct !== 150)) return;
+  if (frame?.name === 'choice' && !(family === 'sideways_phone' && live.textPct === 150)
+      && !(h.handNo > 1 && family === 'upright_phone' && live.textPct === 100)) return;
   // A carried card changes the whole deal's form, including its fresh neighbours.
   // Keep the held rank itself: Held replaces New only on that card's rim.
   const heldPick = h.handNo > 1 && h.cards.some(c => c.held);
