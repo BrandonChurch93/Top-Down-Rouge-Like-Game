@@ -1,5 +1,5 @@
 import { views } from '../data/views';
-import { bindHud, bossStands } from '../ui/bind';
+import { bindHud, bossStands, each } from '../ui/bind';
 import { arcadePickCue } from '../ui/binders/g2/hand-flight';
 import { handCards } from '../ui/binders/hand-parts';
 import { FIRST } from '../ui/binders/teach_captions';
@@ -8,7 +8,33 @@ import { HAND_STANDARD } from '../ui/flow';
 import { topFileOf } from '../ui/hud-top';
 import { itemOf } from '../ui/item-art';
 import { loadedLayout, type LayoutElement, type LayoutFile } from '../ui/layouts';
+import { layoutWindow, referenceSize } from '../ui/window-rule';
 import type { Core } from './core';
+
+// Only the native, unfitted second deal that carried the combat rack to
+// rest. The other upright sizes can be using a different presenter.
+function returningPhone(core: Core) {
+  const win = core.window(), lay = core.layout(), ref = referenceSize('upright_phone');
+  if (!win.touch || win.name !== null || win.deviceScale !== 1 || win.width !== ref.width || win.height !== ref.height
+      || lay.family !== 'upright_phone' || lay.scale !== 1 || lay.pxPerUnit !== 1
+      || lay.widthPx !== win.width || lay.heightPx !== win.height || core.store.textSizePct() !== 100
+      || core.windowPending() || core.banner() || core.review || core.fixed()) return false;
+  const rule = layoutWindow(win);
+  return rule.family === lay.family && rule.scale === lay.scale && rule.pxPerUnit === lay.pxPerUnit
+    && (['top', 'right', 'bottom', 'left'] as const).every(k => win.insets[k] === 0 && lay.insetsPx[k] === 0)
+    && (['x', 'y', 'width', 'height'] as const).every(k => lay.safe[k] === rule.safe[k] && lay.block[k] === rule.block[k]);
+}
+
+// A matching pair of incomplete strips isn't evidence of a destination.
+// Require all twelve homes, including the empty one even for a calm ring.
+function returnRack(elements: LayoutElement[]) {
+  const slots = [...each(elements)].filter(e => e.part === 'slot.hud');
+  return slots.length === 12 && new Set(slots.map(e => e.name)).size === slots.length
+    && new Set(slots.map(e => JSON.stringify(e.box))).size === slots.length
+    && slots.every(e => elements.includes(e) && /^(weapon|relic) slot [1-6]$/.test(e.name)
+      && !e.hidden && !e.clip && !e.control && (e.opacity ?? 1) === 1 && e.pin === 'top_left'
+      && e.box?.length === 4 && e.box.every(Number.isFinite) && e.box[2] > 0 && e.box[3] > 0);
+}
 
 // The tap has already been decided by the ordinary or fitted owner. Keep
 // only the drawing that actually reached the glass, never a hit or seal.
@@ -17,13 +43,24 @@ import type { Core } from './core';
 export function portraitDeparture(core: Core, rest: LayoutFile, current: () => boolean) {
   const state = core.state(), hand = state?.run.overlay, ui = core.ui(), m = ui.handMoment;
   const layout = core.layout(), screen = core.screen(), open = ui.handOpen;
-  if (!state || hand?.kind !== 'hand' || hand.handNo !== FIRST || hand.op !== FIRST || hand.banishAsk !== null
+  if (!state || hand?.kind !== 'hand' || hand.op !== FIRST || hand.banishAsk !== null
       || state.run.gateTick < hand.inputFrom || state.xp.handQueue.length || bossStands(state)
       || screen.id !== HAND_STANDARD.id || screen.moment !== HAND_STANDARD.moment
       || layout.family !== 'upright_phone' || rest.shape !== layout.family || !core.window().touch
       || core.review || core.fixed() || core.banner() || ui.lesson?.device !== 'touch'
       || ui.handMode !== 'pick' || ui.handFocus || ui.handDetail || ui.controllerLost
       || m?.name !== 'rest' || m.before || m.parts.swap !== null || m.chosen !== null) return null;
+  const returning = hand.handNo !== FIRST;
+  const singleReturn = (facts: ReturnType<Core['ui']>) => hand.handNo === 2 && hand.level === 3
+    && state.xp.handsShown === hand.handNo && state.xp.level === hand.level && !state.run.pause
+    && !state.run.frozen && !state.run.end && !bossStands(state) && hand.landedAt == null
+    && facts.handChain?.from === 1 && facts.handChain.to === 1 && facts.handOpen === null
+    && facts.lesson?.device === 'touch' && hand.cards.length === 3 && new Set(hand.cards.map(c => c.item)).size === 3
+    && hand.cards.every(c => c.item && (c.kind === 'weapon' || c.kind === 'relic') && c.isNew && !c.held && c.rank === FIRST)
+    && returningPhone(core);
+  if (returning && (!singleReturn(ui) || ui.handLessonBefore || m.parts.flight != null || m.parts.slotLit
+      || m.parts.tools !== 1 || m.stage.centre !== 0 || m.parts.cards.length !== hand.cards.length
+      || m.parts.cards.some(c => c.light !== 1 || c.rise !== 1 || c.fall !== 0 || c.pulse !== null))) return null;
   const pct = core.store.textSizePct(), turns = core.turnsLaid();
   const source = loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, layout.family, pct);
   const hud = topFileOf(layout, pct);
@@ -37,6 +74,8 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
   const homes = (roots: LayoutElement[]) => roots.filter(e => !e.hidden && e.part === 'slot.hud')
     .map(e => [e.name, e.pin, e.box]);
   if (JSON.stringify(homes(gear)) !== JSON.stringify(homes(rest.elements))) return null;
+  if (returning && (rest.text_scale !== source.text_scale || rest.screen_id !== source.screen_id
+      || !returnRack(gear) || !returnRack(rest.elements))) return null;
   for (const e of field) if (e.role === 'pause') e.state = 'dimmed';
   const body = structuredClone(rest.elements.slice(start).filter(e => e.part !== 'plate.lesson'
     && e.name !== 'build strip' && e.name !== 'pick step caption' && e.name !== 'hint shade'));
@@ -58,6 +97,15 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
         || (open != null && f.chosen !== open) || f.before?.length !== cards.length
         || cards.some((c, i) => c !== hand.cards[i] || c !== f.before![i])) return ordinary;
     const index = f.chosen, chosen = rows[index];
+    if (returning) {
+      if (!chosen || !singleReturn(now) || f.parts.slotLit !== core.options().reduceMotion) return ordinary;
+      const card = cards[index], held = card.kind === 'weapon' ? state.build.weapons : state.build.relics;
+      const name = card.kind + ' slot ' + (held.length + FIRST);
+      if (held.some(s => s.item === card.item) || ![gear, rest.elements].every(list => {
+        const home = list.find(e => e.name === name);
+        return home?.part === 'slot.hud' && !home.children && !home.picture;
+      })) return ordinary;
+    }
     // A fitted face can have two pictures ending in " art". Only the
     // offer, not its evolution partner, takes the trip to the vacant home.
     const art = chosen?.children?.filter(e => !e.hidden && e.picture && itemOf(e.picture) === cards[index].item);
