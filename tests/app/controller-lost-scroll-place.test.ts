@@ -48,7 +48,7 @@ const program = transformSync(path, `
   function page() {
     ${between('  let composed:', '  const soundDoor =')}
     let laidNow = null, stale = false, calmFrame = null;
-    const driven = true, lackingKey = null, soundSession = { app() {} };
+    const driven = true, followsPage = false, lackingKey = null, soundSession = { app() {} };
     ${between('  const HAND_SCREEN =', '  const focus =')}
     ${between('  const controlsNow =', '  const lifts =')}
     ${between('  const porch =', '  let answer:')}
