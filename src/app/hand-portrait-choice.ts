@@ -39,7 +39,7 @@ function returnRack(elements: LayoutElement[]) {
 // On the native sideways hand the kind is either over the picture or
 // alongside it. Leave between the kind and name, then turn up outside
 // the type. The pulsing frame leaves these child boxes stationary.
-function aroundType(row: LayoutElement, art: LayoutElement, cue: LayoutElement, t: number, middle: boolean) {
+function aroundType(row: LayoutElement, art: LayoutElement, cue: LayoutElement, t: number, longThrow: boolean) {
   const kind = row.children?.find(e => e.style === 'ink_tag')?.box;
   const name = row.children?.find(e => e.style === 'ink_name')?.box;
   if (!kind || !name || !row.box || !art.box || !cue.box || cue.pin || !(t > 0 && t < 1)) return cue;
@@ -60,10 +60,10 @@ function aroundType(row: LayoutElement, art: LayoutElement, cue: LayoutElement, 
   if (height !== size || bw !== bh || end <= 0 || room < end || radius <= 0 || dip >= 1
       || (dip > 0 && ax < kind[0] + kind[2] + gap)) return cue;
 
-  // The middle column has farther to go. Enter the passage in half
+  // The middle and right columns have farther to go. Enter in half
   // the dip time, accelerating left while still to the right of the tag.
   // Work in centres: the square fits anywhere along the horizontal leg.
-  if (middle && dip > 0) {
+  if (longThrow && dip > 0) {
     const startX = x + size / 2, startY = y + size / 2;
     const entryX = left + kind[0] + kind[2] + gap + room / 2, entryY = lane + room / 2;
     const targetX = x + room - across - end / 2, targetY = lane - up + end / 2;
@@ -203,7 +203,7 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
     const cue = arcadePickCue(f, state, layout, gear, { ...chosen, children: art }, hud);
     if (!cue) return ordinary;
     if (sideways && f.parts.flight !== null && cue.length === 1)
-      cue[0] = aroundType(chosen, art[0], cue[0], f.parts.flight, rows.length === 3 && index === 1);
+      cue[0] = aroundType(chosen, art[0], cue[0], f.parts.flight, rows.length === 3 && index > 0);
     launched = true;
     const elements = boundHandFrame(roots, f, {
       steady: core.flashing() !== views.hitFlashMostPerS.order[0], separateFlight: true,
