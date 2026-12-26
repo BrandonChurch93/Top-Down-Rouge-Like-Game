@@ -17,7 +17,7 @@ import { compose, iconPart, type Composed } from '../../compose';
 import { HAND_STANDARD } from '../../flow';
 import { HAND_DEPTHS } from '../../hand-moment';
 import { itemAddress, itemOf, showItem } from '../../item-art';
-import { COMMITTED, wellOf } from '../../kit-register';
+import { COMMITTED, frameIn, wellOf } from '../../kit-register';
 import inputs from '../../lay-hand.inputs.json';
 import { loadedLayout, type LayoutElement as E, type LayoutFile as File } from '../../layouts';
 import { linesTold } from '../../line-break';
@@ -89,6 +89,20 @@ function block(f: File, src: E, type: E, room: number) {
   return same(linesTold(e, f, text), lines) ? e : null;
 }
 
+// LR321(3), LR481(1,3): spend only spare side padding, in whole points.
+// Keep the full measure if the two-line target still cannot be reached.
+function paidDescription(f: File, row: E, line: Line, body: E, usual: E, pad: number) {
+  const frame = row.part && frameIn(COMMITTED, row.part, row.slice_pt);
+  if (!frame || usual.lines! <= 2) return usual;
+  const air = kitInset({}, f);
+  const floor = Math.ceil(Math.max(air, frame.band + air / 4));
+  for (let inset = pad - 1; inset >= floor; inset--) {
+    const trial = block(f, label(line), body, w(row) - 2 * inset);
+    if (trial && trial.lines! <= 2) return trial;
+  }
+  return usual;
+}
+
 // The left well keeps both of its original dimensions. The adjacent column
 // reads kind / marked partner, name, rank; the body has the full inner width.
 // On a demanded comparison only, extend the body below its fixed first line.
@@ -141,13 +155,15 @@ function face(f: File, row: E, offer: Offer, title: E, body: E, partner: E, repl
   let next = bottom + clear;
   const rows: E[] = [];
   for (const line of [...offer.body, offer.partner]) {
-    const e = block(f, label(line), line === offer.partner ? partner : body, inner);
-    // The filed description can hold one more line than the opening
-    // sample needs. The comparison still has to fit in full below.
+    const usual = block(f, label(line), line === offer.partner ? partner : body, inner);
+    if (!usual) return null;
+    const e = replacement && line === offer.body[0] ? paidDescription(f, row, line, body, usual, pad) : usual;
+    // Retain the filed readable capacity for unresolved replacements.
     const limit = replacement && line !== offer.partner ? body.lines ?? 2 : 2;
-    if (!e || e.lines! > limit) return null;
-    e.box![0] = pad; e.box![1] = next;
-    rows.push(e); next = foot(e) + clear;
+    if (e.lines! > limit) return null;
+    e.box![0] = (w(row) - w(e)) / 2; e.box![1] = next;
+    // A shorter description must not move the comparison or partner.
+    rows.push(e); next = next + h(usual) + clear;
   }
   if (next - clear + pad > h(row)) return null;
   return { tags, normal: [...base, rows[0]!], compare: [...base, ...rows] };
