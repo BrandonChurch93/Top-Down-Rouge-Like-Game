@@ -248,10 +248,14 @@ function anchors(file: LayoutFile, source: LayoutFile, rows: El[]) {
 
 // Only the actual frame supplies motion, the live HUD, and the cue.
 function largeDeal(file: LayoutFile, source: LayoutFile, layout: WindowLayout, state: State, ui: RunUiFacts,
-  gear: El[], hud: LayoutFile, faces: El[]) {
+  gear: El[], hud: LayoutFile, faces: El[], calm: boolean) {
   const m = ui.handMoment, h = state.run.overlay, cut = file.elements.findIndex(e => e.name === 'title banner plate');
-  if (h?.kind !== 'hand' || h.handNo !== 2 || cut <= 0 || !m || m.parts.slotLit
+  if (h?.kind !== 'hand' || h.handNo !== 2 || cut <= 0 || !m || m.parts.slotLit !== (calm && m.name === 'choice')
       || gear.some(e => file.elements.indexOf(e) >= cut) || platesOf(file.elements).length) return null;
+  // The stroke outlives the faces. Use their measured anchors even at
+  // zero light, but never convert a travelling choice into a calm one.
+  if (calm && (m.parts.flight !== null || m.parts.cards.some(c =>
+    c.rise !== 1 || c.fall !== 0 || c.pulse !== null || c.light !== m.parts.cards[0].light))) return null;
   if (m.name === 'entrance') {
     if (m.by !== null || m.chosen !== null || m.before || m.parts.flight !== null || ui.handLessonBefore
         || m.parts.cards.some(c => c.fall !== 0 || c.pulse !== null)) return null;
@@ -288,7 +292,7 @@ function largeDeal(file: LayoutFile, source: LayoutFile, layout: WindowLayout, s
 // the outgoing deal. Its lesson plates have retired, not its gear. Replace
 // the exposed panel and its cue together, or leave the entire binding alone.
 export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: State, ui: RunUiFacts, source: LayoutFile,
-  pct = 100, largeMotion = false) {
+  pct = 100, largeMotion: 'full' | 'calm' | null = null) {
   const h = state.run.overlay, m = ui.handMoment;
   const native = pct === 125 || pct === 150;
   const second = pct === 100 && h?.kind === 'hand' && h.handNo === 2;
@@ -346,7 +350,7 @@ export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: S
     const faces = list.filter(e => e.role === 'row' && e.name.startsWith('card '));
     if (faces.length !== h.cards.length || faces.some((e, i) => e.name !== 'card ' + h.cards[i].item)
         || !nativeRimsClear(layout, gear, faces)) return null;
-    if (returningLarge) return largeDeal(file, source, layout, state, ui, gear, hud, faces);
+    if (returningLarge) return largeDeal(file, source, layout, state, ui, gear, hud, faces, largeMotion === 'calm');
     if (m.name === 'rest') {
       if (m.by !== null || m.before || m.chosen !== null || m.parts.flight !== null || m.parts.slotLit
           || m.parts.cards.some(c => c.light !== 1 || c.rise !== 1 || c.fall !== 0 || c.pulse !== null)) return null;

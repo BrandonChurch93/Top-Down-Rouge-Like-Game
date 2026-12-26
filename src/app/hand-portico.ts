@@ -246,10 +246,16 @@ export function handPortico(input: Portico,
       // 037:14. The calm stroke needs the same verified slot as a flight,
       // even after all three faces have faded away.
       if (!live.window.touch && live.window.deviceScale === 1) {
-        const largeMotion = pct === 150 && !input.mouse && !core.options().reduceMotion
-          && input.flashing === views.hitFlashMostPerS.order[0] && layout.scale === 0.5 && fullComputerBlock(layout);
+        const calm = core.options().reduceMotion;
+        // Reduce Motion presents the default flash setting as reduced.
+        // Distinguish that from a player who selected reduced separately.
+        const flash = views.hitFlashMostPerS;
+        const largeMotion = pct === 150 && !input.mouse && (!calm || moving)
+          && (!calm || core.store.setting(flash.ofSetting) === flash.order[0])
+          && input.flashing === flash.order[calm ? 1 : 0] && layout.scale === 0.5 && fullComputerBlock(layout);
         if (moving && !largeMotion) return ordinary;
-        const fitted = firstArcadePick(ordinary, layout, state, ui, file, pct, largeMotion);
+        const fitted = firstArcadePick(ordinary, layout, state, ui, file, pct,
+          largeMotion ? (calm ? 'calm' : 'full') : null);
         if (fitted) return fitted;
       }
       if (picking || opening || ui.handMoment?.name !== 'rest') return ordinary;
