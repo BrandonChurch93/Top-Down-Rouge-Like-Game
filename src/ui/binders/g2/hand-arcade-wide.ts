@@ -151,11 +151,13 @@ function waveGear(state: State) {
 
 // LR515: the centred block may round away from the top-left pin by
 // one device pixel. A real gutter, an inset or a density change isn't that.
-function roundingGutter({ family, scale, pxPerUnit, safe, block, insetsPx }: WindowLayout) {
-  const dx = safe.width - block.width, dy = safe.height - block.height;
+function roundingGutter({ family, scale, pxPerUnit, safe, insetsPx }: WindowLayout) {
+  // Compare before division: scaling back can put the limiting side just over its size.
+  // A wide window leaves excess / height pixels; a tall one leaves -excess / width.
+  const excess = safe.width * height - safe.height * width;
   return family === 'computer' && pxPerUnit === scale && scale >= 0.5 && scale < 1
     && Object.values(insetsPx).every(v => v === 0)
-    && dx >= 0 && dy >= 0 && dx <= 1 && dy <= 1;
+    && excess >= -width && excess <= height;
 }
 
 // H10 still retires the colliding strip. On a full computer block the HUD

@@ -91,7 +91,11 @@ function earn(width: number, height: number, pct = 100, inset = 0, deviceScale =
   throw Error('No settled opening deal');
 }
 
-for (const [width, height] of [[960, 540], [961, 540], [960, 541], [1280, 720], [1281, 720], [1280, 721]]) {
+for (const [width, height] of [
+  [960, 540], [961, 540], [960, 541], [1280, 720], [1281, 720], [1280, 721],
+  // The limiting side can multiply back just above its integer size on either axis.
+  [992, 558], [992, 559], [1000, 563], [1291, 726],
+]) {
   it('keeps the visible opening deal and pinned wave at ' + width + 'x' + height, () => {
     const { c, page, stock } = earn(width, height);
     const layout = c.layout();
@@ -145,6 +149,8 @@ for (const [width, height, pct, inset, dpr] of [
   [944, 531, 100, 0, 1], [962, 540, 100, 0, 1], [960, 542, 100, 0, 1],
   [980, 540, 100, 0, 1], [1024, 540, 100, 0, 1], [961, 540, 100, 1, 1],
   [1921, 1080, 100, 0, 2], [961, 540, 125, 0, 1], [960, 541, 150, 0, 1],
+  // Two pixels, then the first possible remainders above one: 17/16 high and 10/9 wide.
+  [992, 560, 100, 0, 1], [999, 563, 100, 0, 1], [986, 554, 100, 0, 1],
 ]) {
   it('keeps stock outside fit ' + [width, height, pct, inset, dpr].join('/'), () => {
     const { page, stock } = earn(width, height, pct, inset, dpr);
