@@ -3662,8 +3662,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const paused = core.away();
     if (paused !== null) void keep(paused.state, paused.why);
   };
-  /** The page hidden: only the held input goes here; the pause and the save are the watch's (src/app/save/page-hidden.ts, wired at boot). */
-  const onHide = caught((): void => { soundDoor.hidden(document.hidden); if (document.hidden) letGo(); });
+  /** Sound follows visibility both ways. The watch releases held input even when only pagehide arrives. */
+  const onHide = caught((): void => { soundDoor.hidden(document.hidden); });
   let stopWatch: (() => void) | null = null;
   let stopDoors: (() => void) | null = null;
   // A change of pixel density need not resize the CSS viewport. Listen
@@ -3900,7 +3900,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // `visibilitychange` and the window's `pagehide`; core.away steps once, told twice it steps once).
     // The pause runs under the frame's catch (`guarded`): where it throws in a ride the plate stands and nothing
     // is handed to the save ("from the throw on the page writes no record of the ride").
-    stopWatch = watchPageHidden({ hidden: () => document.hidden, document, window, pause: () => { let paused: ReturnType<typeof core.away> = null; guarded(() => { paused = core.away(); }); return paused; }, save: keep });
+    stopWatch = watchPageHidden({ hidden: () => document.hidden, document, window, pause: () => {
+      let paused: ReturnType<typeof core.away> = null;
+      guarded(() => { letGo(); paused = core.away(); });
+      return paused;
+    }, save: keep });
     // The phone's Back takes Escape's route (exact-rules l.147, I4); its pause is the hidden page's.
     stopDoors = wireDoorways({ onTitle: () => core.screen().id === 'title', back: () => { guarded(() => { intent({ kind: 'back', pauses: true }); }); }, background: () => { guarded(toBackground); } }, doors);
     window.addEventListener('gamepaddisconnected', onPadGone);
