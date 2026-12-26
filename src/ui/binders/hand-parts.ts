@@ -579,10 +579,11 @@ export function handParts(elements: LayoutElement[], shares: HandShares | null |
     for (const word of handHeading(elements)) {
       made.set(word, words === null ? lit(word, NONE)
         : dropped(word, words, travel?.drop ?? roomOver(elements, word, measureCaps), travel?.offset));
-      // P9: the final choice retires the decorated banner with its words.
+      // W3: only the letters drop. On entrance the banner shares their
+      // light, not their motion. The panel still retires only on choice.
       // Keep the roots for layout. The crest passes its light to both sprigs
       // and the seal; generated headings already supply their own fade.
-      if (frame?.name !== 'choice') continue;
+      if (frame?.name !== 'choice' && !(frame?.name === 'entrance' && word.name === 'title banner word')) continue;
       const light = words?.light ?? NONE;
       if (light === WHOLE) continue;
       if (word.name === 'panel head word') {
