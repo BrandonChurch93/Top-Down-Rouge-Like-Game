@@ -636,9 +636,28 @@ function departure(file: File, d: Draw, paid?: Redraw): File {
       || m.parts.swap !== null || m.step === null || m.steps === null || m.step < 0 || m.step >= m.steps
       || core.screen().id !== HAND_STANDARD.id || core.screen().moment !== HAND_STANDARD.moment) return file;
   const { chosen, before, step } = m, card = before[chosen], flight = flights.get(before);
+  const slots = weaponSlots(file), { slotLit, flight: t } = m.parts;
+  if (!card || slotLit !== core.options().reduceMotion || (slotLit && t !== null)
+      || file.elements.some(e => e.name === 'build strip' || / (in flight|slot lit)$/.test(e.name))) return file;
+  const target = generatedHudTarget(slots, state, card);
+  if (!target || target.pin !== 'top_left' || !same(target.about, target.to)
+      || slots.filter(e => visible(e) && e.part === 'slot.hud' && !e.children && !e.picture && same(e.box, target.about)
+        && inside(rect(e), safe)).length !== 1) return file;
+  const light = (name: string): E => ({ name: name + ' slot lit', pin: target.pin, box: target.about,
+    stroke: styles.focus_ring.gold, stroke_w: gold_w });
+  // Calm kept the ordinary hand, not a fitted launch picture. Its live
+  // choice already fades the cards; only outline the still-empty slot.
+  if (paid?.calm) {
+    if (!slotLit || d.field || d.caption || file === paid.source || file.shape !== family
+        || file.screen_id !== HAND_STANDARD.id || file.text_scale !== paid.source.text_scale
+        || paid.slots !== slotStamp(slots) || before.length !== paid.next.length
+        || before.some((c, i) => c !== paid.next[i]) || card.kind !== 'weapon' || card.rank !== FIRST
+        || state.build.weapons.some(s => s.item === card.item)) return file;
+    return { ...file, elements: [...file.elements, light('card ' + card.item)] };
+  }
   const touch = input.touch, contact = touch && contacts.get(touch);
   const start = flight?.start ?? contact?.down?.weapon;
-  if (!start || start.paid !== paid || !card || start.state !== state || start.hand !== hand || start.layout !== core.layout()
+  if (!start || start.paid !== paid || start.state !== state || start.hand !== hand || start.layout !== core.layout()
       || start.ride !== facts || start.win !== core.window() || !start.win.touch || d.field || d.caption
       || start.source !== d.room.file || start.turns !== core.turnsLaid() || start.stamp !== weaponStamp(core)
       || start.source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, family, 125)
@@ -648,15 +667,8 @@ function departure(file: File, d: Draw, paid?: Redraw): File {
   if (flight ? flight.chosen !== chosen || step < flight.last || state.run.gateTick !== flight.gate
       : !touch || !finger(core, input) || contact?.ride !== facts || touch.on?.id !== 'card:' + chosen
         || touch.on.name !== 'card ' + card.item || !touch.on.enabled) return file;
-  const art = start.pictures[chosen], slots = weaponSlots(file);
-  if (!art || start.slots !== slotStamp(slots)
-      || file.elements.some(e => e.name === 'build strip' || / (in flight|slot lit)$/.test(e.name))) return file;
-  const target = generatedHudTarget(slots, state, card);
-  if (!target || target.pin !== 'top_left' || !same(target.about, target.to)
-      || slots.filter(e => e.part === 'slot.hud' && !e.children && !e.picture && same(e.box, target.about)
-        && inside(rect(e), safe)).length !== 1) return file;
-  const { slotLit, flight: t } = m.parts;
-  if (slotLit !== core.options().reduceMotion || (slotLit && t !== null)) return file;
+  const art = start.pictures[chosen];
+  if (!art || start.slots !== slotStamp(slots)) return file;
   if (flight) flight.last = step;
   else flights.set(before, { start, chosen, gate: state.run.gateTick, last: step });
   if (!slotLit && t === null) {
@@ -666,8 +678,7 @@ function departure(file: File, d: Draw, paid?: Redraw): File {
   }
   // fit proves blockRect(layout, safe) equals layout.safe. With the same
   // layout, the top-left slot and unpinned row use identical coordinates.
-  const cue: E = slotLit ? { name: art.name + ' slot lit', pin: target.pin, box: target.about,
-    stroke: styles.focus_ring.gold, stroke_w: gold_w }
+  const cue: E = slotLit ? light(art.name)
     : { name: art.name + ' in flight', picture: art.picture, fit: 'contain' };
   if (t !== null) {
     if (!(t >= 0 && t < 1)) return file;
@@ -799,6 +810,7 @@ function deal(laid: File, d: Draw) {
       || core.store.textSizePct() !== 125 || !core.handSubmittedPair() || facts.handDetail
       || d.command().rest || d.field || d.caption || state.build.banished.length) return;
   return { state, hand, cards: hand.cards.slice(), rows: structuredClone(handCards(laid.elements)),
+    calm: core.options().reduceMotion, slots: slotStamp(weaponSlots(laid)),
     layout: core.layout(), win: core.window(), source: d.room.file, turns: core.turnsLaid() };
 }
 type Deal = NonNullable<ReturnType<typeof deal>>;
@@ -813,7 +825,7 @@ function sameRedraw(d: Draw, paid: Redraw) {
     && h === paid.hand && h.cards === paid.next && h.op === FIRST + 1 && h.handNo === FIRST
     && !state.build.banished.length && !state.charges.reroll && !state.xp.handQueue.length
     && h.cards.every(c => c.isNew && !c.held && c.item && c.item !== state.meta.start.loan)
-    && state.run.gateTick >= h.inputFrom && core.store.textSizePct() === 125 && !core.options().reduceMotion
+    && state.run.gateTick >= h.inputFrom && core.store.textSizePct() === 125 && paid.calm === core.options().reduceMotion
     && paid.win === core.window() && paid.layout === core.layout() && paid.source === d.room.file
     && paid.turns === core.turnsLaid() && paid.stamp === weaponStamp(core);
 }
@@ -838,7 +850,7 @@ export function paidHand(ordinary: File, d: Draw) {
   if (!state || hand?.kind !== 'hand' || hand.handNo !== FIRST || hand.op !== FIRST + 1
       || state.build.banished.length || state.charges.reroll !== 0 || state.xp.handQueue.length
       || state.xp.handsShown !== hand.handNo || state.xp.level !== hand.level || !core.handSubmittedPair()
-      || core.store.textSizePct() !== 125 || d.field || d.caption || core.options().reduceMotion
+      || core.store.textSizePct() !== 125 || d.field || d.caption
       || !m || (m.name !== 'swap' && m.name !== 'settle' && m.name !== 'rest')
       || hand.cards.some(c => c.held || !c.isNew || !c.item || c.item === state.meta.start.loan)) return null;
   const input = d.command();
@@ -856,9 +868,15 @@ export function paidHand(ordinary: File, d: Draw) {
     }
     if (before.some((c, i) => c !== paid!.cards[i])) return null;
   } else if (m.before || m.by || m.parts.swap !== null) return null;
-  if (!paid || paid.state !== state || paid.hand !== hand || paid.next !== hand.cards
+  if (!paid || paid.calm !== core.options().reduceMotion || paid.state !== state || paid.hand !== hand || paid.next !== hand.cards
       || paid.win !== core.window() || paid.layout !== core.layout() || paid.source !== d.room.file
       || paid.turns !== core.turnsLaid() || paid.stamp !== weaponStamp(core)) return null;
+  // Remember the witnessed spend without replacing any ordinary calm
+  // page or claiming its controls, sheet, or press continuity.
+  if (paid.calm) {
+    if (m.name === 'swap') redraws.set(facts, paid);
+    return null;
+  }
   const fitted = fit(ordinary, d, false, false, paid);
   if (fitted && m.name === 'swap') redraws.set(facts, paid);
   return fitted;
