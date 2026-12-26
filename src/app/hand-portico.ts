@@ -240,7 +240,9 @@ export function handPortico(input: Portico,
     const live = LiveLesson.geometry(ui.lesson, state, ui);
     if (live?.layout !== layout || live.window !== core.window() || live.textPct !== pct) return ordinary;
     if (picking || opening || returning) {
-      if (!live.window.touch && live.window.deviceScale === 1 && !(returning && core.options().reduceMotion)) {
+      // 037:14. The calm stroke needs the same verified slot as a flight,
+      // even after all three faces have faded away.
+      if (!live.window.touch && live.window.deviceScale === 1) {
         const fitted = firstArcadePick(ordinary, layout, state, ui, file, pct);
         if (fitted) return fitted;
       }
