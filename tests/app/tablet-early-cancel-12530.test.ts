@@ -113,7 +113,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-async function firstRest(readCaps: boolean) {
+async function firstRest(readCaps: boolean, slide = false) {
   vi.stubGlobal('navigator', { userAgent: '' });
   const { createAppGame } = await import('../../src/app/game');
   const win = Object.assign(new EventTarget(), { innerWidth: 1024, innerHeight: 768, devicePixelRatio: 1,
@@ -135,9 +135,9 @@ async function firstRest(readCaps: boolean) {
   destroy = () => game.destroy();
   await game.ready;
   const c = game.core;
-  const frame = (ticks = 1) => {
+  const frame = (ticks = 1, ms = ticks * 16.667) => {
     const count = sink.renders;
-    next(time += ticks * 16.667);
+    next(time += ms);
     if (sink.renders === count || !sink.rendered || c.halted()) throw new Error('No live submission');
   };
   let pointer = 1;
@@ -230,6 +230,7 @@ async function firstRest(readCaps: boolean) {
     game.layout();
     c.store.textSizePct();
     game.shownTexts();
+    if (slide) game.drawn('plate.lesson');
     const caps = game.capsShown();
     if (n !== sink.renders || caps.length) throw new Error('Unexpected presentation or key caps');
   };
@@ -237,7 +238,10 @@ async function firstRest(readCaps: boolean) {
   const submit = () => {
     const n = sink.renders;
     picture++;
-    frame([.9, 1, 1.1][picture % 3]!);
+    // Keep the ride cadence through G621. Then use the page's 50 ms
+    // triplets, phased so the first move picture duplicates the last down.
+    if (slide) frame(1, picture === 690 ? 16.667 : [17, 17, 16][picture % 3]!);
+    else frame([.9, 1, 1.1][picture % 3]!);
     if (sink.renders !== n + 1) throw new Error('Expected one frame from the live loop');
     sample();
     return picture;
@@ -262,7 +266,7 @@ async function firstRest(readCaps: boolean) {
   };
   expect([c.ui().lesson?.device, credit(), record().actions]).toEqual(['touch', [[], []], []]);
   expect(record().charges.reroll).toBeGreaterThan(0);
-  return { submit, sample, picture, send, centre, c, state, ready, clocks, record };
+  return { submit, sample, picture, send, centre, c, state, ready, clocks, record, saves, credit, now: () => time };
 }
 
 async function earlyCancel(readCaps: boolean) {
@@ -319,3 +323,54 @@ it('early pure-touch Reroll cancellation keeps the armed lesson without interven
   () => earlyCancel(false));
 it('early pure-touch Reroll cancellation keeps the armed lesson across cap lookups between submissions',
   () => earlyCancel(true));
+
+// Y12664: a move retires the tap, not the finger. The very next picture
+// takes no step. Neither that picture nor lifting outside is a cancel.
+it.each([false, true])('150% Reroll slide keeps the first lesson through a fresh Lance press (caps: %s)', async readCaps => {
+  const { submit, send, c, state, ready, clocks, record, saves, credit, now } = await firstRest(readCaps, true);
+  const safe = c.layout().safe, prior = record(), rows = offered();
+  const start = firstLane(safe);
+  const positions = [start];
+  expect([state.meta.seed, start.lane, start.lines.length, rows[0]?.name]).toEqual([20261202, 'beside title', 2, 'card knight_lance']);
+  const trace = [clocks().G], moved: number[] = [];
+  function pictures(count: number) {
+    for (let i = 0; i < count; i++) {
+      submit();
+      trace.push(clocks().G);
+      const tip = firstLane(safe);
+      positions.push(tip);
+      if (tip.lane !== start.lane || tip.lines.length !== start.lines.length) moved.push(clocks().G);
+      expect([ready(1), clocks().T, ink(CARD_TOOLS).length, ink(help).length, c.ui().handDetail ?? null])
+        .toEqual([true, 621, 0, 0, null]);
+      expect([record(), offered()]).toEqual([prior, rows]);
+    }
+  }
+  const hit = ([x, y]: Point) => page().controls.filter(t => !t.unseen && t.enabled && x >= t.hit.x
+    && y >= t.hit.y && x < t.hit.x + t.hit.width && y < t.hit.y + t.hit.height).map(t => t.id);
+  const tool: Point = [386, 697], off: Point = [386, 592], lance: Point = [264, 348];
+  pictures(3);
+  expect(hit(tool)).toEqual([reroll]);
+  const down = now();
+  send('pointerdown', tool, down);
+  pictures(4);
+  expect(hit(off)).not.toContain(reroll);
+  send('pointermove', off, down + 67);
+  pictures(3);
+  send('pointerup', off, down + 117);
+  pictures(4);
+  expect(hit(lance)).toEqual(['card:0']);
+  const fresh = now();
+  send('pointerdown', lance, fresh);
+  pictures(3);
+  send('pointerup', lance, fresh + 50);
+  for (let n = 0; n < handLimit() && c.screen().id !== 'hud'; n++) submit();
+  await saves.retry();
+  const grant = [c.screen().id, state.run.overlay, state.stats.cards, state.charges, credit(),
+    state.build.weapons.map(w => [w.item, w.rank]), c.replay()!.inputs.filter(i => i.type === 'pick' || i.type === 'reroll')];
+  console.log('slide', JSON.stringify({ readCaps, trace, moved, positions, charges: prior.charges, grant }));
+  expect(trace).toEqual([642, 643, 643, 645, 646, 646, 648, 649, 649, 651, 652, 652, 654, 655, 655, 657, 658, 658]);
+  expect(grant)
+    .toEqual(['hud', null, prior.awards + 1, prior.charges, [[FIRST_CARD], [FIRST_CARD]],
+      [['greatsword', 1], ['knight_lance', 1]], [{ type: 'pick', position: 0, tick: 658 }]]);
+  expect(moved).toEqual([]);
+});

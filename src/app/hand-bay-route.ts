@@ -11,7 +11,7 @@ import { loadedLayout, type LayoutFile } from '../ui/layouts';
 import { words, nameOf } from '../ui/words';
 import { tookToolRead, type Core } from './core';
 import { idleFinger, rerollFinger } from './hand-marginalia';
-import type { Tap } from './inputs/tap';
+import { slidFrom, type Tap } from './inputs/tap';
 import { bayOwner, installBay } from './hand-bay-owner';
 import { bayWitness } from './hand-bay-cue';
 import { drawCistern } from './hand-cistern';
@@ -208,8 +208,13 @@ export function bayRoute(core: Core, read: () => Live) {
           const { input: c, stale } = read(), r = c.rest, t = taps.waiting(pointer);
           const detail = core.ui().handDetail;
           if (stale || !same() || !byFinger(c) || c.touch !== null || !r || r.pointer !== pointer || !r.enabled
-              || r.id !== id || !t || t.pointer !== pointer || t.id !== id || t.x !== x || t.y !== y
-              || t.screen !== HAND_STANDARD.id + '/' + HAND_STANDARD.moment || taps.other(pointer)
+              || r.id !== id || taps.other(pointer)) return false;
+          // A move can retire the tap while the same rest is still drawn.
+          // Continue only an observed Reroll; never start one from a slip.
+          if (!t) return id === 'run.card.tool_reroll' && !detail && !this.sheet
+            && held === r && !!tap && slidFrom(taps, tap);
+          if (t.pointer !== pointer || t.id !== id || t.x !== x || t.y !== y
+              || t.screen !== HAND_STANDARD.id + '/' + HAND_STANDARD.moment
               || (detail ? !('tool' in detail) || detail.tool !== name : this.sheet)) return false;
           if (!held) { held = r; tap = t; mark = snapshot([r, t]); }
           return held === r && tap === t;

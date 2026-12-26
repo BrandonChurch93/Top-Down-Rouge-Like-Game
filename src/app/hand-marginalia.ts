@@ -584,17 +584,20 @@ export function marginalia(core: Core, read: () => Live) {
       interrupt();
       continuing = cancelled ?? ignored;
       departure = paidPick;
-      // A cancellation is not a clean lift. Only the same quiet interval
-      // after this interruption can carry the already displayed offer.
-      if (dropped && cancelReroll) {
-        const now = read(), turn = generation, owns = owner(now, true);
-        if (!now.blocked && !now.stale && !now.input.mixed && now.input.rest?.id === 'run.card.tool_reroll')
-          cancelReroll(e.pointerId, () => {
-            const live = idle();
-            return generation === turn && !!live && owns(live);
-          });
-      }
     } else touch = true;
+    // A clean lift after a slide is not a browser cancellation, but it
+    // also spends nothing. The Bay must prove the exact slipped tap now,
+    // before releaseHand retires it. Only a quiet return can use its ink.
+    const slidUp = clean && e.type === 'pointerup' && e.button === 0 && e.buttons === 0
+      && core.store.textSizePct() === 150 && core.layout().family === 'ipad' && !read().input.taps.waits(e.pointerId);
+    if ((dropped || slidUp) && cancelReroll) {
+      const now = read(), turn = generation, owns = owner(now, true);
+      if (!now.blocked && !now.stale && !now.input.mixed && now.input.rest?.id === 'run.card.tool_reroll')
+        cancelReroll(e.pointerId, () => {
+          const live = idle();
+          return generation === turn && !!live && owns(live);
+        });
+    }
     if (slipped) continuing = slipped;
     if (readBack) continuing = readBack;
   }
