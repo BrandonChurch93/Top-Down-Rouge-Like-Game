@@ -38,7 +38,8 @@ import type { LayoutElement, LayoutFile } from '../ui/layouts';
 import { faultView } from '../ui/fault-plate';
 import { NO_RIDE_MOMENT, noRideView } from './fault-no-ride';
 import { PLATE_FORM, plateView } from '../ui/land-refused';
-import { layoutWindow } from '../ui/window-rule';
+import { fullComputerBlock, layoutWindow } from '../ui/window-rule';
+import { views } from '../data/views';
 import { ringOn } from './focus-ring';
 import { widthsOwed } from '../ui/own-words';
 import { asksOf, committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
@@ -1920,10 +1921,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       next = composePage(laid);
       if (supported && !fittedPlan && !mixed && choice?.ordinary === laid && facts.handMoment?.name === 'choice')
         next = secondPaint(supported, laid, next);
-      if (departing && !fittedPlan && lay.family === 'computer' && (pct === 100 || pct === 125)
+      if (departing && !fittedPlan && lay.family === 'computer'
           && lastDevice === 'keys' && !core.options().reduceMotion && facts.handMoment?.name === 'choice'
-          && state?.run.overlay?.kind === 'hand')
-        next = layerPickFlight(next, laid, facts.handMoment, state.run.overlay);
+          && state?.run.overlay?.kind === 'hand') {
+        // Match Portico's native large departure, not a scaled or mixed-input fallback.
+        const large = pct === 150 && screen.moment === HAND_STANDARD.moment
+          && lay.scale === 0.5 && fullComputerBlock(lay) && !core.window().touch && core.window().deviceScale === 1
+          && core.flashing() === views.hitFlashMostPerS.order[0] && state.meta.start.loan == null
+          && !facts.handFocus && !facts.handDetail && !facts.controllerLost;
+        if (pct === 100 || pct === 125 || large)
+          next = layerPickFlight(next, laid, facts.handMoment, state.run.overlay);
+      }
       if (!kitHolds(next, key)) { stale = true; return; }
       receipt = seal?.(next) ?? null;
       // Never install a fitted picture without its input provenance.
