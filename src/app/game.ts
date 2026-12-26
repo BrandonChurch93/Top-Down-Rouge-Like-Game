@@ -54,7 +54,7 @@ import styles from '../data/ui/styles.json';
 import { parsePaint } from '../ui/compose';
 import { BACK, createCore, releaseHand } from './core';
 import type { HandFrame } from './hand-submit';
-import { marginalia } from './hand-marginalia';
+import { marginalia, secondPaint } from './hand-marginalia';
 import { tabletTouch as tabletDown, tabletRoute, tabletThumbs, type TabletLift } from './hand-terrace';
 import { clerestoryRoute } from './hand-clerestory-route';
 import { handPointer } from './hand-pointer';
@@ -1905,6 +1905,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // THE KIT IN TWO PARTS (`kitHolds`): the pictures this composing lacks are on their way; the picture before stays.
       if (lackingKey === key) { stale = true; return; }
       next = composePage(laid);
+      if (supported && !fittedPlan && !mixed && choice?.ordinary === laid && facts.handMoment?.name === 'choice')
+        next = secondPaint(supported, laid, next);
       if (!kitHolds(next, key)) { stale = true; return; }
       receipt = seal?.(next) ?? null;
       // Never install a fitted picture without its input provenance.

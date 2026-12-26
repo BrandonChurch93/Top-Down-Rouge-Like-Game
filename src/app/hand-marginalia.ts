@@ -60,6 +60,7 @@ export function earnedSlide(core: Core, rest: Input['rest'], tap: Tap, page: Com
 // observer instead: a down is already active before a tap or rest exists.
 // No contact or page is retained here, and this never owns an input.
 const quiet = new WeakMap<Core, (draw: Draw, input: Input) => boolean>();
+const secondFinger = new WeakMap<Core, (draw: Draw, input: Input) => boolean>();
 export function idleFinger(draw: Draw, input: Input) {
   try { return quiet.get(draw.core)?.(draw, input) === true; } catch { return false; }
 }
@@ -1070,6 +1071,16 @@ export function marginalia(core: Core, read: () => Live) {
   }
   // Query BEFORE observing a new down or removing the lifting pointer.
   const noOtherPointer = (id?: number) => id === undefined ? !pointers.size : pointers.size === 1 && pointers.has(id);
+  // The ordinary second hand has no fitted receipt. Observe its one
+  // primary contact without taking the tap or retaining a page on lift.
+  secondFinger.set(core, (draw, input) => {
+    const now = read(), { rest, taps } = input;
+    return !!rest && accepted === rest.pointer && noOtherPointer(rest.pointer)
+      && !keys.size && !needsRelease && !beforeTouch && !heldPick && !contact
+      && !now.keysThere && !now.mouseAt && !now.pick && !now.stale && !now.blocked && !!now.surface
+      && now.frame === draw.frame && now.page === draw.page && !now.input.mixed
+      && now.input.rest === rest && now.input.taps === taps && now.input.touch === input.touch;
+  });
   quiet.set(core, (draw, input) => {
     const now = read(), c = now.input;
     return touch && noOtherPointer() && !keys.size && !needsRelease && !beforeTouch && !heldPick && !contact
@@ -1078,6 +1089,16 @@ export function marginalia(core: Core, read: () => Live) {
       && c.fingerLast && !c.rest && c.touch === input.touch && c.taps === input.taps && !c.taps.other(Number.NaN);
   });
   return { keyDown, keyUp, down, up, move, interrupt, reset, letGo, plan, livePlan, liveChoice, noOtherPointer };
+}
+
+// One ordinary binding, one final composition before the kit and seal.
+// A later draw cannot borrow the permission, even with identical geometry.
+const secondInk = new WeakMap<Draw, (file: LayoutFile, page: Composed) => Composed>();
+export function secondPaint(draw: Draw, file: LayoutFile, page: Composed): Composed {
+  const order = secondInk.get(draw);
+  if (!order) return page;
+  secondInk.delete(draw);
+  try { return order(file, page); } catch { return page; }
 }
 
 // The lesson's own layout wins. After a spent redraw, the ordinary second
@@ -1098,12 +1119,32 @@ export function secondDeal(original: LayoutFile, draw: Draw, make: (file: Layout
         || core.fading() || core.refused() || core.formRefused() || draw.field || draw.caption || facts.controllerLost
         || facts.lesson?.device !== 'touch' || !facts.lessonsSeen?.includes(FIRST_CARD) || facts.handMode !== 'pick'
         || facts.handOpen != null || facts.handDetail || facts.handFocus || !input.fingerLast
-        || input.lastDevice !== 'pointer' || input.rest || input.taps.other(Number.NaN)
-        || (m?.name !== 'entrance' && m?.name !== 'rest') || m.before !== null || m.parts.swap !== null
+        || input.lastDevice !== 'pointer' || !m || m.parts.swap !== null
         || !core.window().touch || core.window().deviceScale !== 1 || core.store.textSizePct() !== 125
         || lay.family !== 'ipad' || lay.scale !== 1 || lay.pxPerUnit !== 1 || screen.id !== HAND_STANDARD.id
         || screen.moment !== HAND_STANDARD.moment || file !== loadedLayout(screen.id, screen.moment, lay.family, 125)
         || file !== room.sibling(screen.moment) || file === original || file.elements === original.elements) return original;
+    const { rest, taps } = input, choosing = m.name === 'choice';
+    if ((rest || choosing) && (input.mixed || !facts.lessonsSeen.includes(CARD_TOOLS)
+        || state.run.gateTick < h.inputFrom || core.options().reduceMotion || m.parts.slotLit
+        || state.build.weapons.length !== 2 || state.build.relics.length !== 0
+        || state.build.weapons.some(w => w.rank !== 1 || w.form !== 'base'))) return original;
+    if (choosing) {
+      // At lift only the real pending pick can supply the outgoing deal.
+      if (rest || taps.other(Number.NaN) || !idleFinger(draw, input) || m.by !== 'pick'
+          || m.chosen === null || !m.before || m.before.length !== h.cards.length
+          || h.cards.some((card, i) => m.before![i] !== card)) return original;
+    } else {
+      if ((m.name !== 'entrance' && m.name !== 'rest') || m.before !== null) return original;
+      if (rest) {
+        const tap = taps.waiting(rest.pointer);
+        if (m.name !== 'rest' || !rest.enabled || !tap || tap.id !== rest.id || !draw.page
+            || tap.screen !== screen.id + '/' + screen.moment || !secondFinger.get(core)?.(draw, input)) return original;
+        const hits = under(draw.page, tap), hit = hits[0];
+        if (hits.length !== 1 || !hit?.enabled || hit.id !== rest.id
+            || !h.cards.some((card, i) => hit.id === 'card:' + i && hit.name === 'card ' + card.item)) return original;
+      } else if (taps.other(Number.NaN)) return original;
+    }
     const rank = 'run.card.rank_new', badge = 'run.card.badge_new', word = words(badge);
     const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
     if (!word.trim() || word !== words(rank) || !equal(safe, blockRect(lay, designBox(lay.family)))) return original;
@@ -1113,6 +1154,7 @@ export function secondDeal(original: LayoutFile, draw: Draw, make: (file: Layout
     const rows = copy.elements.filter(e => e.role === 'row' && e.name.startsWith('card '));
     if (rows.length !== h.cards.length || !equal(copy, original)) return original;
     const page = make(original), drop = new Set<number>();
+    let chosenInk = -1;
     for (const [i, row] of rows.entries()) {
       const card = h.cards[i], kids = row.children ?? [];
       if (!card?.isNew || !card.item || card.item === state.meta.start.loan || row.hidden || row.clip || row.pin
@@ -1143,13 +1185,62 @@ export function secondDeal(original: LayoutFile, draw: Draw, make: (file: Layout
             : v.piece || v.art || v.glow || v.wash || v.fill || v.stroke)) ? -1 : n;
       };
       const body = printed(label);
-      if (body < 0 || printed(tag) < 0) continue;
+      if (body < 0) continue;
+      const ink = printed(tag);
+      if (ink < 0) continue;
+      if (choosing && i === m.chosen) chosenInk = ink;
       label.hidden = true;
       drop.add(body);
     }
     if (!drop.size) return original;
     const after = make(copy);
-    return equal(after.controls, page.controls) && equal(after.items, page.items.filter((_, i) => !drop.has(i)))
-      ? copy : original;
+    if (!equal(after.controls, page.controls) || !equal(after.items, page.items.filter((_, i) => !drop.has(i))))
+      return original;
+    if (!choosing || m.chosen === null) return copy;
+
+    // 037:6,12. The pulse moves the frame but not its picture. Read the
+    // source from this very row, the inset from the actual native HUD.
+    const card = h.cards[m.chosen], row = rows[m.chosen], hud = topFileOf(lay, 125);
+    if (!card?.isNew || card.kind !== 'weapon' || !card.item || card.rank !== 1 || !hud
+        || !row?.box || row.hidden || row.clip || row.pin || row.name !== 'card ' + card.item
+        || state.build.weapons.some(w => w.item === card.item)
+        || copy.elements.some(e => / (in flight|slot lit|settled)$/.test(e.name))) return copy;
+    const gear = copy.elements.filter(e => e.part === 'slot.hud');
+    if (gear.length !== 12) return copy;
+    const cue = arcadePickCue(m, state, lay, gear, row, hud);
+    if (cue?.length !== 1) return copy;
+    const moving = { ...copy, elements: [...copy.elements, ...cue] };
+    const painted = make(moving), icon = painted.items.at(-1);
+    if (!equal(painted.controls, after.controls) || !equal(painted.items.slice(0, -1), after.items)
+        || !icon || icon.kind === 'text' || icon.alpha !== 1 || icon.clip || icon.art?.fit !== 'contain'
+        || icon.art.darken || icon.art.address !== itemAddress(card.item)) return copy;
+
+    // 037:4,6. The last picture alone can now cover the verified rim.
+    // Count only removals before its word, never the plate underneath it.
+    const ink = page.items[chosenInk];
+    if (!ink || ink.kind !== 'text' || drop.has(chosenInk)) return moving;
+    const a = ink.rect, b = icon.rect;
+    if (a.x >= b.x + b.width || b.x >= a.x + a.width || a.y >= b.y + b.height || b.y >= a.y + a.height)
+      return moving;
+    const index = chosenInk - [...drop].filter(n => n < chosenInk).length;
+    const last = painted.items.length - 1, step = m.step;
+    if (index < 0 || index >= last || !equal(painted.items[index], ink) || painted.scrolls.length) return moving;
+    secondInk.set(draw, (host, next) => {
+      if (host !== moving || room.file !== file || core.layout() !== lay || core.state() !== state
+          || core.ui() !== facts || state.run.overlay !== h || facts.handMoment !== m || m.step !== step
+          || !idleFinger(draw, draw.command()) || !equal(next, painted)) return next;
+      const word = next.items[index];
+      if (!word || word.kind !== 'text' || word.clip || !equal(word, ink)) return next;
+      // A depth owns [from,to); never extract a member. Keep each guest
+      // and each range on the very same objects past the removed word.
+      if (next.depths?.some(d => d.at <= index && d.to > index)) return next;
+      const depths = next.depths?.map(d => d.at <= index ? d :
+        { ...d, at: d.at - 1, from: d.from - 1, to: d.to - 1 });
+      const items = next.items.slice();
+      items.splice(index, 1);
+      items.push(word);
+      return { ...next, items, ...(depths ? { depths } : {}) };
+    });
+    return moving;
   } catch { return original; }
 }
