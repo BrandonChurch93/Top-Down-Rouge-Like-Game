@@ -692,9 +692,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let releasedMouseRest: RunUiFacts['handMoment'] = null;
   let lookingUpMouseRelease = false;
   let retiredHover: { at: NonNullable<typeof mouse.at>; deal: string } | null = null;
+  type HandHit = Composed['controls'][number];
+  let preview: (() => HandHit | undefined) | null = null;
   // A fit may run before the window actually turns. Even equal-sized
   // fits retire the previous landing; hover alone need not stay fixed.
   function retireMouseFit() {
+    preview = null;
     retireFlight();
     // Do not read a retired press's last point against the fallback hits.
     // A fresh move or down gets a new point even at the same coordinates.
@@ -1378,6 +1381,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // A different writer can close Resume and Restart without changing the
   // Pause screen's name. Likewise a Retry can change a banner's offers.
   let submitted: { items: Composed['items']; screen: string; losses: number; status: string | null;
+    rest: { hand: object; deal: string } | null;
     banner: ReturnType<Core['banner']>; changed: boolean; shut: boolean } | null = null;
   function retireTurn() {
     submitted = null;
@@ -2413,6 +2417,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     // The ring stands the style's offset off the control's edge, in the window's units (src/app/focus-ring.ts).
     if (!stale && leavingPage && composed === leavingPage && core.ui().handMoment?.name === 'choice') on = undefined;
+    // A preview borrows the strip, never the landing or its focus sound.
+    if (preview && lastDevice === 'keys' && core.ui().handFocus && core.screen().id === HAND_SCREEN) on = undefined;
     const ring = ringOn(on, core.layout().pxPerUnit);
     ringShown = ring?.rect ?? null;
     // The chest's show of this picture (src/app/chest-show-paint.ts): the look's lights and coins into the three
@@ -2571,6 +2577,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     submitted = !physical && followsPage && rendered && state && !stale && picture && painter.root.visible
       && scene.root.visible && !target.context.lost() && !target.gl.isContextLost()
       ? { items: picture.items, screen: screenKey(), losses, status: core.saveStands(), banner: core.banner(),
+        rest: normal && picture === composed && lastDevice === 'keys' && core.layout().family === 'computer'
+          && offer?.kind === 'hand' && core.ui().handMoment?.name === 'rest' && state.run.gateTick >= offer.inputFrom
+          ? { hand: offer, deal: handKey() } : null,
         changed: core.saveChanged(), shut: core.shut('run.pause.resume') } : null;
     // The screen beneath Controller lost is drawn again: this root render is of the screen that stands, laid under its
     // whole name, not fading, with no prompt and no plate. The bar ends here. No claim that the picture was seen.
@@ -3279,32 +3288,66 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     tellFace(fresh);
   }
 
+  // A free move over an already submitted, unlocked deal may read it
+  // without taking ownership. Never replay the point against another deal.
+  function underMouse(): HandHit | undefined {
+    const p = mouse.at, list = controlsNow();
+    if (!p || mouse.out) return;
+    // Inner control wins, including a dimmed tool.
+    for (let i = list.length - 1; i >= 0; i--) {
+      const c = list[i]!;
+      if (!c.unseen && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height) return c;
+    }
+    return undefined;
+  }
+  function previewReady() {
+    const state = core.state(), h = state?.run.overlay, ui = core.ui();
+    return lastDevice === 'keys' && keysThere && !fingerLast && !core.window().touch && !turning
+      && core.layout().family === 'computer' && core.screen().id === HAND_SCREEN && !core.fading()
+      && state && !state.run.pause && h?.kind === 'hand' && h.banishAsk === null && state.run.gateTick >= h.inputFrom
+      && ui.handMoment?.name === 'rest' && ui.handMode === 'pick' && !ui.handDetail && ui.handOpen == null
+      && submitted?.rest?.hand === h && submitted.rest.deal === handKey() && samePicture()
+      && !mouse.held && !pick && margin.noOtherPointer() && mouseFree(false, false, passenger);
+  }
+  function previewMove(e: PointerEvent, previous: typeof mouseClient) {
+    if (!e.isPrimary || e.buttons !== 0 || e.shiftKey || withBrowsersKey(e) || !inMouseWindow(e)
+        || !Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) { preview = null; return; }
+    if (previous?.x === e.clientX && previous.y === e.clientY) return;
+    preview = null;
+    if (!composed || !submitted?.rest || submitted.items !== composed.items || !previewReady()) return;
+    const hit = underMouse();
+    if (!hit || !(hit.id.startsWith('card:') || hit.id.startsWith('run.card.tool_'))) return;
+    const hand = submitted.rest, layout = core.layout(), turns = core.turnsLaid(), pct = core.store.textSizePct();
+    preview = () => {
+      if (core.layout() !== layout || core.turnsLaid() !== turns || core.store.textSizePct() !== pct
+          || submitted?.rest?.hand !== hand.hand || submitted.rest.deal !== hand.deal || !previewReady()) return;
+      const now = underMouse();
+      return now?.id === hit.id && now.name === hit.name ? now : undefined;
+    };
+  }
+
   /**
    * THE FOCUS ON THE OPEN HAND, TOLD TO THE CORE (kit/addenda/037, rule 4: "the detail strip, wherever a card or
    * a tool has the focus of a mouse, keys or a controller, on every shape"; `Core.handFocus`). Read off the
    * controls as last laid, before the steps of each picture (the page's loop) and before each step asked
    * of a driven page, while a hand stands open: the core lets the fact go itself when the hand closes.
-   * PICK (rule 4 names the mouse's focus and not how it is told from the keys'): the keys' and the
+   * Outside a free preview, the keys' and the
    * controller's focus is the one the ring stands on, while they were the last device, as the ring is drawn;
    * the mouse's is the control under its pointer, a dimmed tool too (rule 5), while a pointer was the last
    * device and the pointer heard last was the mouse's. A finger has no focus: its detail is its rest.
    */
   function tellHandFocus(): void {
     const open = core.state()?.run.overlay ?? null;
+    let on = preview?.();
+    if (!on) preview = null;
     if (open === null || open.kind !== 'hand' || composed === null) return;
     const list = controlsNow();
-    let on: Composed['controls'][number] | undefined;
-    if (lastDevice !== 'pointer') {
+    if (!on && lastDevice !== 'pointer') {
       const id = focus.peek(core.screen(), list);
       on = id === null ? undefined : list.find((c) => c.id === id);
-    } else if (!fingerLast && mouse.at !== null && !mouse.out
+    } else if (!on && !fingerLast && mouse.at !== null && !mouse.out
         && !(retiredHover?.at === mouse.at && retiredHover.deal === handKey())) {
-      const p = mouse.at;
-      // The inner control wins where two lie over each other, as under a press (`controlAt`).
-      for (let i = list.length - 1; i >= 0 && on === undefined; i--) {
-        const c = list[i]!;
-        if (!c.unseen && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height) on = c;
-      }
+      on = underMouse();
     }
     core.handFocus(on === undefined ? null : { id: on.id, name: on.name });
   }
@@ -3354,6 +3397,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    */
   const caught = <E extends Event>(listener: (e: E) => void) => (e: E): void => { guarded(() => { listener(e); }); };
   const onKeyDown = caught((e: KeyboardEvent): void => {
+    preview = null;
     // The sole ride key already held at the mouse press can repeat
     // before lift or in flight. Check membership before adding this key.
     const steeringRepeat = e.repeat && (mouseDown !== null || mouseFlight !== null)
@@ -3420,7 +3464,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!browsers && (steers || i !== null)) e.preventDefault();
     steerFromKeys();
   });
-  const onKeyUp = caught((e: KeyboardEvent): void => { galleryKeys.delete(e.code); keys.release(e.code); margin.keyUp(e.code); restAtLift(); steerFromKeys(); liftOf(e.code); });
+  const onKeyUp = caught((e: KeyboardEvent): void => { preview = null; galleryKeys.delete(e.code); keys.release(e.code); margin.keyUp(e.code); restAtLift(); steerFromKeys(); liftOf(e.code); });
   /** The browser's paste on the page: its words go to the box of Import Save while it takes them (src/app/code-hand.ts; GAME-PLAN-settings.md l.69, "Opens paste box"). */
   const onPaste = caught((e: ClipboardEvent): void => {
     if (!core.pressed()) return;
@@ -3489,6 +3533,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (e.target !== canvas) { retireFlight(); breakPen(); margin.down(e, null); }
   });
   const onPointerDown = caught((e: PointerEvent): void => {
+    preview = null;
     retireFlight();
     breakReturn();
     if (turning || (physical && (physical.shown !== screenKey() || ground() === 'ride' || core.screen().id === HAND_SCREEN))) {
@@ -3824,7 +3869,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
       return;
     }
-    if (e.pointerType === 'mouse') { retireGalleryPad(); pointMouse(toCanvas(e), e); fingerLast = false; tellMouseRest(); }
+    if (e.pointerType === 'mouse') {
+      const previous = mouseClient;
+      retireGalleryPad(); pointMouse(toCanvas(e), e); fingerLast = false; tellMouseRest();
+      previewMove(e, previous);
+    } else preview = null;
     margin.move(e, mouse.at);
     if (rest?.pointer === e.pointerId) {
       // PICK (kit/addenda/037-level-up-is-a-moment.md l.130, rule 4, names the rest and the lift, and no finger
@@ -3878,7 +3927,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     steerFromTouch();
   });
   /** End hover and free return travel, not the last in-window aim (065 rule 3). */
-  const onPointerLeave = caught((e: PointerEvent): void => { if (e.pointerType === 'mouse') { breakReturn(); margin.reset(); mouse.out = true; tellMouseRest(); } });
+  const onPointerLeave = caught((e: PointerEvent): void => { if (e.pointerType === 'mouse') { preview = null; breakReturn(); margin.reset(); mouse.out = true; tellMouseRest(); } });
+  const leavePreview = (): void => { preview = null; };
   const onWheel = caught((e: WheelEvent): void => {
     if (turning) { e.preventDefault(); return; }
     retireGalleryPad();
@@ -3892,6 +3942,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     e.preventDefault();
   });
   const onPointerUp = caught((e: PointerEvent): void => {
+    preview = null;
     // Retire the physical contact, but never hit-test the temporary picture.
     const up = e.type === 'pointerup' && !turning;
     if (thumbReturn?.id === e.pointerId) thumbReturn = null;
@@ -4035,6 +4086,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
   const letGo = (): void => {
+    preview = null;
     liftFlight = undefined;
     retireFlight();
     breakReturn();
@@ -4330,6 +4382,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('pointercancel', onPointerUp);
+    window.addEventListener('pointerleave', leavePreview);
     document.documentElement.addEventListener('pointerleave', onPointerLeave);
     document.addEventListener('visibilitychange', onHide);
     // The page out of sight pauses and saves in the task of its hiding (the stores' watch: the document's
@@ -4587,6 +4640,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('pointercancel', onPointerUp);
+      window.removeEventListener('pointerleave', leavePreview);
       document.documentElement.removeEventListener('pointerleave', onPointerLeave);
       document.removeEventListener('visibilitychange', onHide);
       stopWatch?.();
