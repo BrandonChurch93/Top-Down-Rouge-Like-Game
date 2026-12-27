@@ -89,15 +89,20 @@ const visibleWords = () => sink.rendered!.items.flatMap(i =>
     ? [{ word: clean(i.text), box: i.rect, alpha: i.alpha * i.color.alpha, clip: i.clip }] : []);
 
 type Route = 'mouse' | 'touch' | 'pointer';
+type Edge = 'inside' | 'outside';
 for (const calm of [false, true]) for (const target of [1, 2]) {
   for (const route of ['mouse', 'touch', 'pointer'] as const) {
     it('PC125 compact departure H' + target + ' ' + route + ' calm=' + calm,
       () => ride(route, target, calm), RIDES_REAL_LOOP_MS);
   }
+  for (const dpr of [1.5, 2]) for (const edge of ['inside', 'outside'] as const) {
+    it('PC125 first mouse H' + target + ' bottom ' + edge + ' DPR' + dpr + ' calm=' + calm,
+      () => ride('pointer', target, calm, dpr, edge), RIDES_REAL_LOOP_MS);
+  }
 }
 
-async function ride(route: Route, target: number, calm: boolean) {
-  const width = 1280, height = 720, dpr = 1.5, pct = 125;
+async function ride(route: Route, target: number, calm: boolean, dpr = 1.5, edge?: Edge) {
+  const width = 1920 / dpr, height = 1080 / dpr, pct = 125;
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '' });
   const { createAppGame } = await import('../../src/app/game');
@@ -156,7 +161,9 @@ async function ride(route: Route, target: number, calm: boolean) {
     expect([canvas.width, canvas.height, fly, land, choice]).toEqual([width * dpr, height * dpr, 8, 23, 24]);
     const faults = new Set<string>();
     const fresh = clean(words('run.card.badge_new'));
-    for (const [no, deal, pick] of [[1, first, 1], [2, second, 1]] as const) {
+    for (const [no, deal] of [[1, first], [2, second]] as const) {
+      const probe = no === target ? edge : undefined;
+      const pick = probe ? 0 : 1;
       const pointerOrigin = no === target && route === 'pointer';
       const id = deal[pick], code = 'Digit' + (pick + 1);
       const shot = () => observe(sink.rendered!, layout.safe, id);
@@ -193,13 +200,22 @@ async function ride(route: Route, target: number, calm: boolean) {
         return { rim: rims[0].box, base: say(effect), extra: [...rest, partnerLine(card.kind, card.item!)!].map(say) };
       });
       const rect = canvas.getBoundingClientRect();
-      const clientX = rect.left + cx(cards[pick]) * rect.width / canvas.width;
-      const clientY = rect.top + cy(cards[pick]) * rect.height / canvas.height;
+      const box = cards[pick];
+      const clientX = probe ? Math.round(cx(box) / dpr) : rect.left + cx(box) * rect.width / canvas.width;
+      const clientY = probe ? Math.round((box.y + box.height) / dpr) + (probe === 'inside' ? -1 : 1)
+        : rect.top + cy(box) * rect.height / canvas.height;
+      if (probe === 'outside' && no === 2 && dpr === 2) expect([clientX, clientY]).toEqual([183, 329]);
       const x = (clientX - rect.left) / rect.width * canvas.width;
       const y = (clientY - rect.top) / rect.height * canvas.height;
       const hit = () => sink.rendered!.controls.filter(k => !k.unseen && x >= k.hit.x && x < k.hit.x + k.hit.width
         && y >= k.hit.y && y < k.hit.y + k.hit.height).map(k => k.id);
-      expect(hit()).toEqual(['card:' + pick]);
+      const owner = probe === 'outside' ? [] : ['card:' + pick];
+      expect(hit()).toEqual(owner);
+      const balance = structuredClone(state.charges);
+      const bounds = () => sink.rendered!.controls.filter(k => !k.unseen && k.id.startsWith('card:'))
+        .map(k => [k.id, k.drawn, k.hit]);
+      const expected = cards.map((r, i) => ['card:' + i, r, r]);
+      if (probe) expect(bounds()).toEqual(expected);
       if (pointerOrigin) {
         pointer('pointerdown', clientX, clientY);
       } else key(code);
@@ -208,15 +224,27 @@ async function ride(route: Route, target: number, calm: boolean) {
       expect([c.ui().handMoment?.name, held.art.length, held.art[0]?.clear]).toEqual(['rest', 1, true]);
       const charges = structuredClone(state.charges);
       const origin = held.art[0].box, gate = state.run.gateTick;
-      expect(hit()).toEqual(['card:' + pick]);
+      if (probe) {
+        expect.soft(bounds(), 'held geometry').toEqual(expected);
+        expect.soft(hit(), 'held owner').toEqual(owner);
+        expect([gear(), picks(), state.charges]).toEqual([start, prior, balance]);
+      } else expect(hit()).toEqual(owner);
       if (pointerOrigin) pointer('pointerup', clientX, clientY);
       else key(code, 'keyup');
+      if (probe === 'outside') {
+        for (let i = 0; i <= choice; i++) frame();
+        expect.soft([gear(), picks(), state.charges, state.stats.cards], 'outside award')
+          .toEqual([start, prior, balance, no - 1]);
+        expect.soft(c.ui().handMoment?.name).toBe('rest');
+        expect.soft(bounds(), 'released geometry').toEqual(expected);
+        break;
+      }
       const check = (step: number, ok: boolean, why: string) => {
         if (!ok) faults.add('H' + no + ' C' + step + ' ' + why);
       };
       let landing: Rect | undefined;
       for (let step = 0; step < choice; step++) {
-        if (no === target) {
+        if (no === target && !probe) {
           if (step === 12 && !pointerOrigin) pointer('pointerdown');
           if (step === 13 && !pointerOrigin) pointer(route === 'touch' ? 'pointercancel' : 'pointerup');
           if (step === (pointerOrigin ? 12 : 17)) { key('ShiftLeft'); key('ShiftLeft', 'keyup'); }
