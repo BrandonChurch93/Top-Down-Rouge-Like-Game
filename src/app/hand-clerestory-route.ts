@@ -20,6 +20,7 @@ type Hit = Composed['controls'][number];
 type Live = {
   page: Composed | null; frame: HandFrame | null; stale: boolean; onHand: boolean;
   key: string; mixed: boolean; fingerLast: boolean; lastDevice: string;
+  ride?: object | null;
   // The live loop knows about other hardware and interruptions beyond the touch gate.
   keyboard?: { surface: object | null; losses: number; blocked(): boolean; retire(): void };
   rest: (CisternPress['rest'] & { allow?: TabletLift }) | null; taps: CisternPress['taps'];
@@ -65,6 +66,8 @@ export function clerestoryRoute(core: Core, read: () => Live) {
       && uprightLargeWindow(core);
   }
   const fitted = new WeakSet<Composed>();
+  // Evidence for paint only. A new landing cannot adopt an old entrance.
+  const riders = new WeakMap<Composed, object>();
   // A submitted touch picture may supply geometry, never its grant or credit.
   // After the first lookup, even an unpainted install replaces the old page.
   const keyPages = new WeakSet<Composed>();
@@ -255,12 +258,15 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     const native = first && landscape && !previous && nativeFirst(core)
       && (continuing || (!opening && !s.onHand && field?.(s) === true));
     const passive = (unit || native) && r.facts.handMoment?.name === 'entrance';
+    const rider = native && passive && s.page && (continuing || s.mixed) ? riders.get(s.page) : undefined;
+    const paintOwner = (now: Live) => rider
+      ? now.lastDevice === 'pointer' && now.fingerLast && now.ride === rider : single(now);
     const repeat = passive && opening && s.page === opening && s.onHand && fitted.has(opening)
       && s.frame?.current(source, opening);
     if ((unit || native || continuing) && !previous) {
       // An ordinary or merely installed page cannot start a fitted deal at
       // equality. A second lookup of this same pose can reuse its own seal.
-      if (ordinary || !r.ready || !single(s) || s.stale || held || grant || s.taps.other(Number.NaN)
+      if (ordinary || !r.ready || !paintOwner(s) || s.stale || held || grant || s.taps.other(Number.NaN)
           || r.facts !== core.ui() || !r.state || (!passive && !settled)) return fallback();
       if (!repeat && (s.onHand || opening || s.frame || !passive || r.state.run.gateTick >= hand.inputFrom)) {
         if (!opening || !s.onHand || opening !== s.page || !paintedOpening?.(s, source)) return fallback();
@@ -334,7 +340,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     const recovered = first && landscape && pct === 125 && settled && !previous && !opening
       && !s.onHand && !s.frame && !s.stale && !held && !grant && !s.taps.other(Number.NaN)
       && r.facts === core.ui() && core.restoredFirstGate?.() === true;
-    if ((!settled && !passive) || !r.ready || !single(s) || ordinary || (previous && (!matches(s) || passive) && !cancelled)
+    if ((!settled && !passive) || !r.ready || !paintOwner(s) || ordinary || (previous && (!matches(s) || passive) && !cancelled)
         || ((first || large || landscape) && !previous && !passive && !recovered && (!opening || !s.onHand || s.page !== opening || s.stale))
         || (s.rest && (!grant || s.rest.allow !== grant.allow || s.rest.pointer !== grant.pointer
           || s.rest.id !== grant.id))) return fallback();
@@ -368,7 +374,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
       && now.keyboard?.losses === s.keyboard?.losses && now.taps === s.taps;
     const sameOpening = (now: Live, file: LayoutFile): boolean => opening === next && file === source
       && now.frame === receipt && now.page === next && now.key === key && now.onHand && now.taps === s.taps
-      && single(now) && !now.stale && !now.rest && !now.taps.other(Number.NaN) && !ordinary
+      && paintOwner(now) && !now.stale && !now.rest && !now.taps.other(Number.NaN) && !ordinary
       && core.state() === r.state && !!r.state && r.state.run.overlay === hand && core.layout() === lay
       && r.facts === core.ui() && lesson === r.facts.lesson && hand.inputFrom === gate
       && tick !== undefined && tick <= r.state.run.gateTick && cards.every((v, i) => v === hand.cards[i])
@@ -442,6 +448,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     };
     if (passive) {
       if (next.controls.some(t => t.enabled && !t.unseen) || !receipt.current(source, next)) return fallback();
+      if (rider) riders.set(next, rider);
       fitted.add(next);
       paintedOpening = null;
       return { kind: 'install', key, laid, next, receipt };
@@ -463,6 +470,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
         && core.layout().pxPerUnit === 3 && core.store.textSizePct() === 100
         && page.controls.some(t => t.id === 'pause' && t.enabled && !t.unseen)) {
       const lay = core.layout(), win = core.window(), origin = read();
+      if (origin.ride && origin.mixed) riders.set(page, origin.ride);
       field = now => now.page === page && !now.frame && core.state() === state && core.layout() === lay
         && core.window() === win && now.taps === origin.taps && now.keyboard?.surface === origin.keyboard?.surface
         && now.keyboard?.losses === origin.keyboard?.losses;

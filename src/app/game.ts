@@ -782,6 +782,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // Replacing the hit transform also ends an unfinished UI press. It
   // doesn't step or release the ride's thumbs before the core's decision.
   function cancelTurnPress(): void {
+    rideContact = null;
     liftFlight = undefined;
     thumbReturn = null;
     clearPorch();
@@ -1557,16 +1558,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       && core.screen().id === HAND_SCREEN && core.layout().family === 'computer' && core.store.textSizePct() === 150
       && core.ui().lesson?.device === 'controller' && core.bindings().prompts === 'xbox';
   }
-  const handSurfaceBlocked = (keepBare: boolean) => driven || !!physical
-      || (mouse.held && !keepBare) || answer !== null || drag !== null
-      || slide !== null || tabletThumbs(thumbs) || stick.pointer !== null || dismissPointer !== null
-      || dead || !stage || stage.context.lost() || stage.gl.isContextLost() || !root.visible
+  const handPictureBlocked = () => dead || !stage || stage.context.lost() || stage.gl.isContextLost() || !root.visible
       || !painter.root.visible || !scene.root.visible || world.entering() || world.returning()
       || world.renewing() || world.holding() || formsOwed || beneathUndrawn || fittedFor !== core.layout()
       || document.visibilityState !== 'visible' || !canvas.isConnected || !!canvas.hidden
       || canvas.clientWidth <= 0 || canvas.clientHeight <= 0
       || !(canvas.checkVisibility ? canvas.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
         : getComputedStyle(canvas).visibility === 'visible' && Number(getComputedStyle(canvas).opacity) > 0);
+  const handSurfaceBlocked = (keepBare: boolean) => driven || !!physical
+      || (mouse.held && !keepBare) || answer !== null || drag !== null
+      || slide !== null || tabletThumbs(thumbs) || stick.pointer !== null || dismissPointer !== null
+      || handPictureBlocked();
   const handBlocked = (owner: GalleryPad | null = null, keepBare = false) =>
     (owner ? !ownsGalleryPad(owner) : padThere) || handSurfaceBlocked(keepBare);
   const margin = marginalia(core, () => ({
@@ -1581,6 +1583,18 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     mixed: otherCommand() || tabletThumbs(thumbs) });
   const tabletInput = tabletRoute(core, () => ({ page: composed, frame: handFrame, stale, input: tabletCommand() }));
   function ordinaryContact(): boolean { return handInput.ordinaryRequested(); }
+  // A pointer id can be reused. Only this landing, not another touch with
+  // that id (or a pen on the stick), can carry a passive picture through lift.
+  let rideContact: { id: number; lifted: boolean } | null = null;
+  function ridePicture() {
+    const contact = rideContact;
+    if (!contact || lastDevice !== 'pointer' || !fingerLast || otherCommand() || galleryKeys.size
+        || driven || physical || turning || rest || taps.other(Number.NaN) || ordinaryContact()
+        || thumbs.aims() !== null || core.ui().controllerLost
+        || (core.state()?.run.overlay?.kind === 'hand' && handPictureBlocked())) return null;
+    const id = contact.lifted ? null : contact.id;
+    return stick.pointer === id && thumbs.rides() === id && margin.noOtherPointer(id ?? undefined) ? contact : null;
+  }
   // waitBackAt and controlAt refresh synchronously after margin.down,
   // before pick exists. Only the mouse already on this fitted hand may
   // keep it through that lookup. Never enter it underneath a press.
@@ -1613,7 +1627,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     lastDevice === 'pointer' && !fingerLast && mouse.at !== null && mouseFree(true, false, silent);
   const upright = clerestoryRoute(core, () => {
     const input = tabletCommand();
-    return { ...input, rest, page: composed, frame: handFrame, key: composedKey, stale,
+    return { ...input, rest, page: composed, frame: handFrame, key: composedKey, stale, ride: ridePicture(),
       keyboard: { surface: stage, losses: stage?.context.losses() ?? -1, retire: () => lifts.clear(),
         blocked: () => !keysThere || handBlocked() || mouse.at !== null || pick !== null
           || !margin.noOtherPointer() || ordinaryContact() },
@@ -2904,6 +2918,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // comes back is no press until it was let go (src/app/inputs/gamepad.ts `PadReader.forget`), whether or not
       // its going is told below. One that was never there is not forgotten: its first buttons are presses.
       if (padThere && found === undefined) pad.forget();
+      rideContact = null;
       padThere = found !== undefined;
       padId = found?.id;
       core.setAttached({ controller: padThere, ...(found?.id !== undefined ? { pad: found.id } : {}) });
@@ -3446,6 +3461,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    */
   const caught = <E extends Event>(listener: (e: E) => void) => (e: E): void => { guarded(() => { listener(e); }); };
   const onKeyDown = caught((e: KeyboardEvent): void => {
+    rideContact = null;
     preview = null;
     // The sole ride key already held at the mouse press can repeat
     // before lift or in flight. Check membership before adding this key.
@@ -3579,9 +3595,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   }
   const outside = caught((e: PointerEvent): void => {
     retireGalleryPad();
-    if (e.target !== canvas) { retireFlight(); breakPen(); margin.down(e, null); }
+    if (e.target !== canvas) { rideContact = null; retireFlight(); breakPen(); margin.down(e, null); }
   });
   const onPointerDown = caught((e: PointerEvent): void => {
+    rideContact = null;
     if (e.pointerType === 'mouse' && nativeDeal?.current() && core.ui().handMoment?.name === 'rest'
         && (!e.isPrimary || (e.button === MOUSE_LEFT && e.buttons !== 1))) return;
     preview = null;
@@ -3838,7 +3855,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // settled at the next reading (`steerAll`). A DIMMED control under it is told with it: such a touch never
     // aims and may ride as it did (the lead's pr508 of Dec 16, 2026, 2:35 PM MT, (1)). The rest of a low
     // landing while no thumb rides is told here, in the event, as it was (src/app/thumb-wire.ts).
-    if (e.pointerType !== 'mouse' && ground() === 'ride') thumbWire.landed(e.pointerId, p.x, p.y, win.height, under !== null);
+    if (e.pointerType !== 'mouse' && ground() === 'ride') {
+      if (e.pointerType === 'touch' && e.isPrimary && e.button === 0 && e.buttons === 1
+          && Number.isSafeInteger(e.pointerId) && e.pointerId > 0 && under === null && !stale
+          && core.layout().family === 'sideways_phone' && core.layout().pxPerUnit === 3 && core.store.textSizePct() === 100
+          && core.state()?.meta.start.firstRun && !tabletThumbs(thumbs) && margin.noOtherPointer(e.pointerId)
+          && !otherCommand() && liveHead() && !handPictureBlocked())
+        rideContact = { id: e.pointerId, lifted: false };
+      thumbWire.landed(e.pointerId, p.x, p.y, win.height, under !== null);
+    }
   });
   /**
    * THE FINGER'S REST BY THE PAGE'S CLOCK. The browser stamps an event and a picture of the loop with the same
@@ -3925,6 +3950,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     thumbWire.moved(e.pointerId, p.x, p.y, { x, y, pxPerPt: layoutWindow(target).scale * d });
   }
   const onPointerMove = caught((e: PointerEvent): void => {
+    if (rideContact && (e.pointerType !== 'touch' || e.pointerId !== rideContact.id
+        || !e.isPrimary || e.buttons !== 1 || rideContact.lifted)) rideContact = null;
     turnSeen();
     if (turning) {
       // A small turn can thaw without Pause. Keep only the live pointing
@@ -3995,9 +4022,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     steerFromTouch();
   });
   /** End hover and free return travel, not the last in-window aim (065 rule 3). */
-  const onPointerLeave = caught((e: PointerEvent): void => { if (e.pointerType === 'mouse') { preview = null; breakReturn(); margin.reset(); mouse.out = true; tellMouseRest(); } });
+  const onPointerLeave = caught((e: PointerEvent): void => {
+    if (e.pointerType === 'mouse') {
+      rideContact = null;
+      preview = null; breakReturn(); margin.reset(); mouse.out = true; tellMouseRest();
+    }
+  });
   const leavePreview = (): void => { preview = null; };
   const onWheel = caught((e: WheelEvent): void => {
+    rideContact = null;
     if (turning) { e.preventDefault(); return; }
     retireGalleryPad();
     // The wheel's rest (`wheelRest`): every turn is told, over a list or not; a turn refused moves nothing.
@@ -4013,6 +4046,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     preview = null;
     // Retire the physical contact, but never hit-test the temporary picture.
     const up = e.type === 'pointerup' && !turning;
+    if (rideContact) {
+      if (up && e.pointerType === 'touch' && e.isPrimary && e.button === 0 && e.buttons === 0
+          && e.pointerId === rideContact.id && !rideContact.lifted && !stale
+          && core.ui().handMoment?.name === 'entrance' && ridePicture() === rideContact)
+        rideContact.lifted = true;
+      else rideContact = null;
+    }
     if (thumbReturn?.id === e.pointerId) thumbReturn = null;
     if (!up || e.pointerType !== 'pen' || e.isPrimary !== true || e.button !== 0
         || e.buttons !== 0 || !Number.isSafeInteger(e.pointerId) || e.pointerId <= 0
@@ -4156,6 +4196,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
   const letGo = (): void => {
+    rideContact = null;
     preview = null;
     liftFlight = undefined;
     retireFlight();
@@ -4250,6 +4291,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     densityFit = fromDensity ? destination : null;
     if (!fromDensity && previous && previous === (physical?.target ?? core.window()) && samePage(destination, previous)) return;
     turnSeen();
+    rideContact = null;
     margin.reset();
     core.setWindow(destination);
     const source = core.window();
