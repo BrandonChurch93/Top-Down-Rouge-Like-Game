@@ -41,7 +41,7 @@ export function openingBadges(core: Core, source: LayoutFile, file: LayoutFile, 
   const excess = layout.safe.width * height - layout.safe.height * width;
   const native = live.window.deviceScale === 1 && layout.pxPerUnit === layout.scale && layout.scale >= 0.5 && layout.scale < 1
     && Object.values(layout.insetsPx).every(v => v === 0) && excess >= -2 * width && excess <= 2 * height;
-  if (!native && !(live.textPct === 150 && densePickBlock(layout, live.window))) return file;
+  if (!native && !(hand.handNo <= 2 && densePickBlock(layout, live.window, live.textPct))) return file;
 
   // Keep the original indices, even when the next seat is still dark.
   // A mixed hand can contain an upgrade: it never participates in the
