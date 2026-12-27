@@ -52,6 +52,7 @@ interface Portico {
   // start one, issue a keyboard receipt or project a first-hand landing.
   densePointer?: boolean;
   compactMouseChoice?: boolean;
+  ordinaryMouse?: (page: LayoutFile) => void;
   denseRest?: () => void;
   mouse?: () => {
     lastDevice: 'keys' | 'pad' | 'pointer'; fingerLast: boolean; clear: boolean;
@@ -158,10 +159,12 @@ function mouseReading(input: Portico): LayoutFile {
 
 // The wider reading declined. Only decorate the untouched settled deal;
 // a plate cannot own a target, move a launch point or issue its own credit.
-function largeLesson(input: Portico, ordinary: LayoutFile, pad = false): LayoutFile {
+function largeLesson(input: Portico, ordinary: LayoutFile, pad = false, pointer = false): LayoutFile {
   const { core, layout, screen, state, ui, options } = input;
   const keys = input.keyboard?.(), h = state?.run.overlay, m = ui.handMoment;
-  if (keys?.lastDevice !== (pad ? 'pad' : 'keys') || keys.mixed || input.contact || input.mouse || core.review !== null
+  if ((pointer ? !input.ordinaryMouse || !input.mouse || keys?.lastDevice !== 'pointer'
+      : keys?.lastDevice !== (pad ? 'pad' : 'keys') || keys.mixed || input.mouse)
+      || input.contact || core.review !== null
       || screen.moment !== HAND_STANDARD.moment || ui.lesson?.device !== (pad ? 'controller' : 'keys') || ui.handDetail
       || ui.handOpen != null || ui.handLessonBefore || (ui.handFocus && !('card' in ui.handFocus))
       || !state || h?.kind !== 'hand' || (h.handNo !== 1 && h.handNo !== 2) || h.op !== 1 || h.banishAsk !== null
@@ -329,14 +332,36 @@ export function handPortico(input: Portico,
       || file !== loadedLayout(screen.id, screen.moment, layout.family, pct)
       || room.sibling(screen.moment) !== file) return carried;
   if (pad) return padReading(input);
-  // Only these two first deals share the half-size keyboard reading.
   // A pointer preview retains keys; a real mouse press does not.
   const h = state.run.overlay;
-  const denseFirst = reading && !input.mouse && (pct === 100 || pct === 150)
+  const denseOpening = reading && (pct === 100 || pct === 150)
     && h?.kind === 'hand' && h.handNo === 1 && h.op === 1 && !state.stats.cards
     && !state.xp.handQueue.length && state.meta.start.loan == null
     && !core.options().reduceMotion && input.flashing === views.hitFlashMostPerS.order[0]
     && densePickBlock(layout, core.window(), pct);
+  const denseFirst = denseOpening && !input.mouse;
+  if (pct === 150 && denseOpening && ui.lesson?.device === 'keys') {
+    const live = LiveLesson.geometry(ui.lesson, state, ui);
+    if (live?.layout === layout && live.window === core.window() && live.textPct === pct) {
+      // Keep the same short targets through down, hold, miss and lift.
+      // Register the page as ordinary, never as a fitted mouse receipt.
+      if (input.mouse && input.ordinaryMouse && ui.handMoment?.name === 'rest') {
+        const faces = firstArcadePick(carried, layout, state, ui, file, pct, null, live.window);
+        if (faces) {
+          const page = demandHand(faces, state, ui, pct);
+          if (page !== faces) {
+            const ordinary = largeLesson(input, page, false, true);
+            input.ordinaryMouse(ordinary);
+            return ordinary;
+          }
+        }
+      }
+      // Only mouseLaunch can prove the submitted portrait and accepted
+      // release. Leave the actual cue to its separate projection.
+      if (input.compactMouseChoice && ui.handMoment?.name === 'choice' && ui.handMoment.by === 'pick')
+        return demandHand(carried, state, ui, pct);
+    }
+  }
   // No new rail, contact or receipt owner. This is only a decoration of
   // the ordinary, already bound hand before its content key.
   const decorate = (ordinary: LayoutFile) => {

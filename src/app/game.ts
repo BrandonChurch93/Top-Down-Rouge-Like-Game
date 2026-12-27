@@ -1968,6 +1968,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         keyChoice: keyChoice === false && lastDevice === 'keys' && xboxDeparture?.() ? undefined : keyChoice,
         densePointer, denseRest: () => { denseRest = true; },
         padChoice, compactMouseChoice: picture?.dense,
+        // Face can retain an ordinary dense reading during the two
+        // synchronous hit lookups. It is not a new fitted glass landing.
+        ordinaryMouse: byMouse && !stale && mousePointer !== undefined && !fingerLed && !touchLanded
+          && !padThere && !handBlocked(null, mouse.held && !pick) && !galleryKeys.size && !lifts.sources().size
+          && !taps.other(Number.NaN) && !ordinaryContact() && (!pick || pick.pointer === mousePointer)
+          && (margin.noOtherPointer() || margin.noOtherPointer(mousePointer))
+          && core.store.setting(MOUSE_MODE) === 'face' ? page => { pc.ordinary = page; } : undefined,
         mouse: byMouse && !keyChoice ? () => ({ lastDevice, fingerLast, clear: mouseClear(),
           held: pick && { id: pick.id, page: composed } }) : undefined,
         submittedXbox: byMouse && !!xboxDeparture?.() && !physical && !pick && !rest && !slide && !drag
