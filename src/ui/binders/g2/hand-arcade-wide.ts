@@ -17,7 +17,7 @@ import { LiveLesson, type RunUiFacts } from '../../run-moments';
 import { capsOf, deepTail, hangOf, paintedClear, stemRows, tailRow, wordInk } from '../../strip-words';
 import { sizeAt } from '../../text-size';
 import { blockRect, fullComputerBlock, pinnedRect, referenceSize, unitsPerPt, type WindowLayout } from '../../window-rule';
-import { firstHandLesson, underLesson } from '../first-hand-lesson';
+import { firstHandLesson, handLessonPlan, handRoomFile, underLesson } from '../first-hand-lesson';
 import { besideRow } from '../hand-detail';
 import { handCards, handHeading, handWordsDrop, laysNew } from '../hand-parts';
 import { fitOpeningRims, projectHandFrame } from '../level_up';
@@ -588,33 +588,9 @@ export function ordinaryFirstGear(source: LayoutFile, file: LayoutFile, state: S
   }
 }
 
-function fit(source: LayoutFile, file: LayoutFile, layout: WindowLayout, state: State, ui: RunUiFacts) {
-  const hand = state.run.overlay, frame = ui.handMoment;
-  need(hand?.kind === 'hand' && hand.op === 1 && hand.cards.length === 3 && !hand.banishAsk
-    && state.xp.handsShown === hand.handNo && state.xp.level === hand.level && !state.xp.handQueue.length
-    && state.run.gateTick >= hand.inputFrom && !state.run.end && !state.run.pause && !state.run.frozen
-    && ui.handOpen == null && (!ui.handChain || (ui.handChain.from === 1 && ui.handChain.to === 1))
-    && frame?.name === 'rest' && !frame.before && frame.chosen === null && frame.parts.swap === null
-    && frame.stage.centre === 0 && frame.stage.words?.light === 1 && frame.parts.tools === 1 && frame.parts.roll === 1
-    && frame.parts.cards.length === hand.cards.length && frame.parts.cards.every(c => c.light === 1 && c.rise === 1 && !c.fall && c.pulse === null)
-    && layout.family === 'computer' && layout.pxPerUnit === 1 && layout.scale === 1
-    && layout.widthPx === width && layout.heightPx === height && Object.values(layout.insetsPx).every(v => !v)
-    && [layout.block, layout.safe].every(b => !b.x && !b.y && b.width === width && b.height === height)
-    && source.text_scale === file.text_scale && [source, file].every(f => f.shape === 'computer' && !('lessonLane' in f)));
-  const first = hand.handNo === 1, base = file.text_scale === 1;
-  const list = file.elements, due = firstHandLesson(state, ui), teachers = platesOf(list);
-  const keys = [FIRST_CARD, CARD_TOOLS];
-  if (first) {
-    need(base && due && due.keys.length === keys.length && teachers.length === keys.length
-      && keys.every((key, i) => due.keys[i] === key && teachers[i].lines.length === 1
-        && teachers[i].lines[0].text_key === key && list.includes(teachers[i].plate) && lit(teachers[i].plate)));
-  } else {
-    need(hand.handNo === 2 && (base || file.text_scale === 1.25) && !due && !teachers.length
-      && keys.every(key => ui.lessonsSeen?.includes(key)));
-  }
-  const above = first ? box(teachers[0].plate) : undefined, below = first ? box(teachers[1].plate) : undefined;
-  const rows = handCards(list).map(box);
-  need(rows.length === hand.cards.length && rows.every(e => list.includes(e) && lit(e)));
+// Measure the surround from resting faces, never the rising or pulsing rim.
+function surround(file: LayoutFile, state: State, rows: Box[], above?: Box, below?: Box) {
+  const list = file.elements;
   const tag = Math.min(...rows.map(row => {
     const tags = (row.children ?? []).filter(k => lit(k) && (k.part === 'pill.dark.plain' || k.part === 'ribbon.card')
       && box(k).box[1] < 0);
@@ -644,12 +620,6 @@ function fit(source: LayoutFile, file: LayoutFile, layout: WindowLayout, state: 
   const stop = Math.min(...bank.map(t => t.y)) - (below ? 2 * gap : gap);
   const lower = Math.min(...bank.map(t => t.top)) - stop;
   need(lower > 0 && (!below || (below.box[1] >= start && foot(below) <= stop)));
-  const body = one((box(handCards(source.elements)[0]).children ?? []).filter(e => e.name.endsWith(' stat 1')));
-  const panels = readings(file, state, rows, body, start, stop, below);
-  const focus = ui.handFocus;
-  need(!focus || ('card' in focus && Number.isInteger(focus.card) && panels[focus.card]));
-  const detail = focus && 'card' in focus ? panels[focus.card] : [];
-
   const counter = named('title banner counter'), level = named('level');
   need(counter.hidden && counter.part === 'pill.dark' && level.text_key === 'run.hud.level'
     && level.vars?.run_level === state.xp.level);
@@ -672,15 +642,102 @@ function fit(source: LayoutFile, file: LayoutFile, layout: WindowLayout, state: 
   const upper = tag - paint(pill).end;
   need(pill.box[1] >= minimum && foot(pill) < tag && upper > 0 && Math.abs(upper - lower) <= rule.within_pt * pt);
 
-  // The first lesson hid the build's frame, not its bound gear. Lift the
-  // whole live row into the free bay; keep the divider, rank and ready art.
-  // A successful keyboard decoration already lifts its own complete build.
-  // Replace only an exact presenter projection. On any miss the ordinary
-  // page keeps its homes, unchanged.
+  return { title, heading, shade, pill, counter, named, tag, start, stop };
+}
+
+// Measure the strike against the pinned HUD alone. The retired crest
+// must not limit the fall at rest or on either side of it.
+const headRoom = (list: El[], heading: Box) => [...list.filter(e => e.pin), heading];
+
+// The ordinary binder has already projected the HUD, faces and tools.
+// Recover only the layout inputs for the header. The outgoing hand no
+// longer draws the lessons, but its tags still occupy their lesson seats.
+export function wideMotion(source: LayoutFile, file: LayoutFile, state: State, ui: RunUiFacts) {
+  try {
+    const m = ui.handMoment, h = state.run.overlay;
+    need(h?.kind === 'hand' && h.handNo === 1 && h.op === 1 && h.cards.length === 3
+      && source.shape === 'computer' && source.text_scale === 1 && file.text_scale === 1
+      && (m?.name === 'entrance' || (m?.name === 'choice' && m.by === 'pick')));
+    const due = m.name === 'choice' ? ui.handLessonBefore : firstHandLesson(state, ui);
+    need(due && due.keys.length === 2 && due.keys[0] === FIRST_CARD && due.keys[1] === CARD_TOOLS);
+    const lesson = handRoomFile(due.moment, 'computer');
+    const { by, plates } = handLessonPlan(due, source, lesson, lesson);
+    need(by < 0 && plates.length === 2);
+    const list = file.elements, homes = list.filter(slots);
+    need(homes.length === 12 && JSON.stringify(homes) === JSON.stringify(waveGear(state)));
+    const frames = list.filter(e => e.role === 'row' && e.name.startsWith('card '));
+    const base = anchors(file, source, frames);
+    need(base && frames.length === h.cards.length);
+    // Mirror bindHand's clear foot on a raised first lesson. anchors()
+    // restored the frame origin; its bound children retain the tag inset.
+    const shift = by - ring - Math.ceil(inputs.foot.clear_pt * pt);
+    const rows = handCards(base.elements).map(box).map(row => move(row, row.box[0], row.box[1] + shift));
+    const { heading, shade, pill, counter } = surround(base, state, rows, box(plates[0].plate), box(plates[1].plate));
+    const title = one(list.filter(e => e.name === heading.name));
+    const plate = one(list.filter(e => e.name === 'title banner plate'));
+    const crest = one(list.filter(e => e.name === 'title banner crest'));
+    const layout = headRoom(list, heading);
+    const drop = handWordsDrop(layout, heading, capsOf);
+    const word = projectHandFrame(layout, m, { steady: false, separateFlight: true }).at(-1)!;
+    const opacity = m.stage.words?.light ?? 0;
+    const elements = list.flatMap((e): El[] => {
+      if (e === title) return [word];
+      if (e === crest) return [];
+      if (e === plate || e === counter) return [{ ...(e === plate ? shade : pill), opacity, hidden: !opacity }];
+      if (e.depth === HAND_DEPTHS.rest) return [{ ...e, box: [...heading.box] }];
+      if (e.depth === HAND_DEPTHS.strike) return [{ ...e, box: move(heading, heading.box[0], heading.box[1] - drop).box }];
+      return [e];
+    });
+    return { ...file, elements };
+  } catch (error) {
+    if (error !== miss) throw error;
+    return null;
+  }
+}
+
+function fit(source: LayoutFile, file: LayoutFile, layout: WindowLayout, state: State, ui: RunUiFacts, keepHomes: boolean) {
+  const hand = state.run.overlay, frame = ui.handMoment;
+  need(hand?.kind === 'hand' && hand.op === 1 && hand.cards.length === 3 && !hand.banishAsk
+    && state.xp.handsShown === hand.handNo && state.xp.level === hand.level && !state.xp.handQueue.length
+    && state.run.gateTick >= hand.inputFrom && !state.run.end && !state.run.pause && !state.run.frozen
+    && ui.handOpen == null && (!ui.handChain || (ui.handChain.from === 1 && ui.handChain.to === 1))
+    && frame?.name === 'rest' && !frame.before && frame.chosen === null && frame.parts.swap === null
+    && frame.stage.centre === 0 && frame.stage.words?.light === 1 && frame.parts.tools === 1 && frame.parts.roll === 1
+    && frame.parts.cards.length === hand.cards.length && frame.parts.cards.every(c => c.light === 1 && c.rise === 1 && !c.fall && c.pulse === null)
+    && layout.family === 'computer' && layout.pxPerUnit === 1 && layout.scale === 1
+    && layout.widthPx === width && layout.heightPx === height && Object.values(layout.insetsPx).every(v => !v)
+    && [layout.block, layout.safe].every(b => !b.x && !b.y && b.width === width && b.height === height)
+    && source.text_scale === file.text_scale && [source, file].every(f => f.shape === 'computer' && !('lessonLane' in f)));
+  const first = hand.handNo === 1, base = file.text_scale === 1;
+  const list = file.elements, due = firstHandLesson(state, ui), teachers = platesOf(list);
+  const keys = [FIRST_CARD, CARD_TOOLS];
+  if (first) {
+    need(base && due && due.keys.length === keys.length && teachers.length === keys.length
+      && keys.every((key, i) => due.keys[i] === key && teachers[i].lines.length === 1
+        && teachers[i].lines[0].text_key === key && list.includes(teachers[i].plate) && lit(teachers[i].plate)));
+  } else {
+    need(hand.handNo === 2 && (base || file.text_scale === 1.25) && !due && !teachers.length
+      && keys.every(key => ui.lessonsSeen?.includes(key)));
+  }
+  const above = first ? box(teachers[0].plate) : undefined, below = first ? box(teachers[1].plate) : undefined;
+  const rows = handCards(list).map(box);
+  need(rows.length === hand.cards.length && rows.every(e => list.includes(e) && lit(e)));
+  const { title, heading, shade, pill, counter, named, tag, start, stop } = surround(file, state, rows, above, below);
+  const body = one((box(handCards(source.elements)[0]).children ?? []).filter(e => e.name.endsWith(' stat 1')));
+  const panels = readings(file, state, rows, body, start, stop, below);
+  const focus = ui.handFocus;
+  need(!focus || ('card' in focus && Number.isInteger(focus.card) && panels[focus.card]));
+  const detail = focus && 'card' in focus ? panels[focus.card] : [];
+
+  // The first lesson hid the build's frame, not its bound gear. The
+  // native wide opening keeps those homes. Other fits still lift their
+  // complete strip, and only replace an exact presenter projection.
   const homes = first && base ? list.filter(slots) : [];
   if (homes.length) need(JSON.stringify(homes) === JSON.stringify(waveGear(state)));
   const build: El[] = [];
-  if (base) {
+  if (keepHomes) {
+    need(first && base && homes.length === 12 && named('build strip panel').hidden);
+  } else if (base) {
     const frame = named('build strip panel');
     need(frame.children?.length === 1 && frame.children[0].name === 'build strip');
     const strip = box(frame.children[0]);
@@ -694,7 +751,8 @@ function fit(source: LayoutFile, file: LayoutFile, layout: WindowLayout, state: 
     const gear = list.filter(slots).map(box);
     need(gear.length === 12 && gear.every(e => paint(e).end + gap <= tag && right(e) + gap <= pill.box[0]));
   }
-  const drop = handWordsDrop(list.map(e => e === title ? heading : e), heading, capsOf);
+  const room = keepHomes ? headRoom(list, heading) : list.map(e => e === title ? heading : e);
+  const drop = handWordsDrop(room, heading, capsOf);
   // Keep the draw order and object identities of controls, lesson plates,
   // and every other depth. Append nothing over the native teacher.
   const elements = list.flatMap((e): El[] => {
@@ -702,7 +760,7 @@ function fit(source: LayoutFile, file: LayoutFile, layout: WindowLayout, state: 
     if (e.name === 'title banner plate') return [shade];
     if (e.name === 'title banner crest') return [];
     if (e === counter) return [pill];
-    if (homes.includes(e)) return [];
+    if (!keepHomes && homes.includes(e)) return [];
     if (e.name === 'build strip panel') return build;
     if (e.depth === HAND_DEPTHS.rest) return [{ ...e, box: [...heading.box] }];
     if (e.depth === HAND_DEPTHS.strike) return [{ ...e, box: move(heading, heading.box[0], heading.box[1] - drop).box }];
@@ -712,8 +770,9 @@ function fit(source: LayoutFile, file: LayoutFile, layout: WindowLayout, state: 
   return { ...file, elements };
 }
 
-export function wideArcade(source: LayoutFile, file: LayoutFile, layout: WindowLayout, state: State, ui: RunUiFacts) {
-  try { return fit(source, file, layout, state, ui); }
+export function wideArcade(source: LayoutFile, file: LayoutFile, layout: WindowLayout, state: State, ui: RunUiFacts,
+  keepHomes = false) {
+  try { return fit(source, file, layout, state, ui, keepHomes); }
   catch (error) {
     if (error !== miss) throw error;
     return null;

@@ -2,7 +2,7 @@
 // Retain only a submitted origin; the ordinary hit path still owns the lift.
 import { views } from '../data/views';
 import { bindHud } from '../ui/bind';
-import { arcadeDeparture, firstArcadePick } from '../ui/binders/g2/hand-arcade-wide';
+import { arcadeDeparture, firstArcadePick, wideMotion } from '../ui/binders/g2/hand-arcade-wide';
 import { demandHand } from '../ui/binders/g2/hand-demand';
 import { arcadePickCue } from '../ui/binders/g2/hand-flight';
 import { densePickBlock } from '../ui/binders/g2/hand-pick-block';
@@ -72,7 +72,7 @@ function wideDeparture(core: Core, file: LayoutFile, source: LayoutFile, chosen:
   const clear = at >= 0 && clearWell(next.elements[at]);
   if (!clear) return null;
   next.elements[at] = clear;
-  return next;
+  return wideMotion(source, next, state, ui) ?? next;
 }
 
 export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: { x: number; y: number },

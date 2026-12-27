@@ -3,7 +3,7 @@
 import { views } from '../data/views';
 import { firstHandLesson, handRoomPct } from '../ui/binders/first-hand-lesson';
 import type { Roomed } from '../ui/binders/g2/banner-room';
-import { arcadeDeparture, firstArcadePick, wideArcade } from '../ui/binders/g2/hand-arcade-wide';
+import { arcadeDeparture, firstArcadePick, wideArcade, wideMotion } from '../ui/binders/g2/hand-arcade-wide';
 import { mixedCaption } from '../ui/binders/g2/hand-balcony';
 import { demandHand } from '../ui/binders/g2/hand-demand';
 import { guildReturnRest, padLegends } from '../ui/binders/g2/hand-guild';
@@ -363,10 +363,9 @@ export function handPortico(input: Portico,
   if ((denseOpening || wideRest) && ui.lesson?.device === 'keys') {
     const live = LiveLesson.geometry(ui.lesson, state, ui);
     if (live?.layout === layout && live.window === core.window() && live.textPct === pct) {
-      // The full-size keys hover already has the centred strip and side
-      // readings. Refit the live ordinary page, not a shortened dense deal.
+      // Keep the same HUD homes and side readings as the full-size hover.
       if (wideRest) {
-        const page = wideArcade(file, carried, layout, state, ui);
+        const page = wideArcade(file, carried, layout, state, ui, true);
         if (page) input.ordinaryMouse!(page);
         return page ?? carried;
       }
@@ -402,8 +401,9 @@ export function handPortico(input: Portico,
     // The default second deal still has a sample strip, even before
     // its cards rise. Keep its replacement independent of the input gate.
     const returning = moving || (pct === 100 && state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 2);
+    const wide = firstReading && wideMouseBlock(core);
     if (!reading || !ui.lesson || (!picking && ui.handMoment?.name !== 'rest'
-        && !((returning || denseFirst) && ui.handMoment?.name === 'entrance'))) return ordinary;
+        && !((returning || denseFirst || wide) && ui.handMoment?.name === 'entrance'))) return ordinary;
     const keys = input.keyboard?.();
     if (!committed && !(moving && input.densePointer && keys?.lastDevice === 'pointer')) {
       // Full-motion PC150 already has a native mouse flight. A late key
@@ -413,6 +413,7 @@ export function handPortico(input: Portico,
     }
     const live = LiveLesson.geometry(ui.lesson, state, ui);
     if (live?.layout !== layout || live.window !== core.window() || live.textPct !== pct) return ordinary;
+    if (wide && ui.handMoment?.name === 'entrance') return wideMotion(file, ordinary, state, ui) ?? ordinary;
     if (picking || opening || returning) {
       // 037:14. The calm stroke needs the same verified slot as a flight,
       // even after all three faces have faded away.
@@ -432,7 +433,7 @@ export function handPortico(input: Portico,
       }
       if (picking || opening || ui.handMoment?.name !== 'rest') return ordinary;
     }
-    return wideArcade(file, ordinary, layout, state, ui) ?? ordinary;
+    return wideArcade(file, ordinary, layout, state, ui, wide) ?? ordinary;
   };
   if (pct === 100) return decorate(carried);
   if (moving) return decorate(carried);
