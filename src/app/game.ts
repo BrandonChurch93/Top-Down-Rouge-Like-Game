@@ -1877,8 +1877,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // reading or its landing proof cannot be adopted.
     const pc: { plan: ReturnType<typeof porch.propose>; ordinary: LayoutFile } = { plan: null, ordinary: laid };
     const owner = pct === 150 && lastDevice === 'pad' ? galleryPad : null;
+    // A verified lift owns its outgoing picture even after a blank click.
+    // Only the mixed blocks use an explicit false to suppress a borrowed
+    // keyboard cue; leave the ordinary native fallback alone otherwise.
     const keyChoice = screen.id === HAND_SCREEN && facts.handMoment?.name === 'choice'
-      && facts.handMoment.by === 'pick' && mixedPickBlock() ? !!keyFlight?.() : undefined;
+      && facts.handMoment.by === 'pick' ? keyFlight?.() || (mixedPickBlock() ? false : undefined) : undefined;
     let denseRest = false;
     if (denseDeparture && screen.id !== HAND_SCREEN) denseDeparture = null;
     const densePointer = pct === 150 && lastDevice === 'pointer' && screen.id === HAND_SCREEN
@@ -2713,13 +2716,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     pressedOn(on.id);
     const taken = core.act(on.id);
     if (taken !== 'input' || !first || PAD_SOURCES.includes(source) || lastDevice !== 'keys'
-        || driven || physical || !mixedPickBlock() || !samePicture() || pick || rest
+        || driven || physical || !samePicture() || pick || rest
         || taps.other(Number.NaN) || !margin.noOtherPointer() || ordinaryContact()) return;
     const state = core.state(), h = state?.run.overlay, ui = core.ui();
     if (!state || h?.kind !== 'hand' || h.op !== 1 || (h.handNo !== 1 && h.handNo !== 2)
         || ui.handMode !== 'pick' || ui.lesson?.device !== 'keys' || ui.handMoment?.name !== 'rest') return;
     const layout = core.layout(), win = core.window(), turns = core.turnsLaid(), gate = state.run.gateTick;
-    const cards = h.cards.slice(), pct = core.store.textSizePct();
+    const pct = core.store.textSizePct();
+    const nativeFirst = pct === 125 && h.handNo === 1 && !core.options().reduceMotion
+      && win.deviceScale === 1 && fullPickBlock(layout, win);
+    if (!nativeFirst && !mixedPickBlock()) return;
+    const cards = h.cards.slice();
     let before: readonly (typeof cards)[number][] | null = null;
     keyFlight = () => {
       const m = ui.handMoment;
