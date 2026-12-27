@@ -14,10 +14,11 @@ import { layoutWindow, referenceSize } from '../ui/window-rule';
 import type { Core } from './core';
 
 // Only the native phone. Other sizes can be using a different presenter.
-function nativePhone(core: Core, family: 'upright_phone' | 'sideways_phone', text = 100) {
+function nativePhone(core: Core, family: 'upright_phone' | 'sideways_phone', text: number, density: number) {
   const win = core.window(), lay = core.layout(), ref = referenceSize(family);
-  if (!win.touch || win.name !== null || win.deviceScale !== 1 || win.width !== ref.width || win.height !== ref.height
-      || lay.family !== family || lay.scale !== 1 || lay.pxPerUnit !== 1
+  if (!win.touch || win.name !== null || win.deviceScale !== density
+      || win.width !== ref.width * density || win.height !== ref.height * density
+      || lay.family !== family || lay.scale !== 1 || lay.pxPerUnit !== density
       || lay.widthPx !== win.width || lay.heightPx !== win.height || core.store.textSizePct() !== text
       || core.windowPending() || core.banner() || core.review || core.fixed()) return false;
   const rule = layoutWindow(win);
@@ -186,7 +187,11 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
       || m?.name !== 'rest' || m.before || m.parts.swap !== null || m.chosen !== null) return null;
   const returning = hand.handNo !== FIRST, pct = core.store.textSizePct();
   const fitted = sideways && (pct === 125 || pct === 150);
-  const native = () => nativePhone(core, sideways ? 'sideways_phone' : 'upright_phone', fitted ? pct : 100);
+  // The first uncropped sideways deal also submits at the phone's own
+  // density. Keep that density for the whole trip, not a rescaled receipt.
+  const dense = sideways && !returning && pct === 100 && layout.pxPerUnit === referenceSize('sideways_phone').pxPerPt;
+  const density = dense ? layout.pxPerUnit : 1;
+  const native = () => nativePhone(core, sideways ? 'sideways_phone' : 'upright_phone', fitted ? pct : 100, density);
   // The joint plate spends both keys. The split plate defers tools
   // even though the core records the same first-hand offer for both.
   const joint = fitted && pct === 125;
@@ -213,7 +218,8 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
       && state.build.weapons.length === hand.handNo && !state.build.relics.length
       && (!returning || hand.cards.every(c => c.kind === 'weapon'))));
   const nativeRack = returning || sideways;
-  if (nativeRack && (((returning || fitted) && !singleDeal(ui)) || ui.handLessonBefore || m.parts.flight != null || m.parts.slotLit
+  const requireSingle = returning || fitted || dense;
+  if (nativeRack && ((requireSingle && !singleDeal(ui)) || ui.handLessonBefore || m.parts.flight != null || m.parts.slotLit
       || m.parts.tools !== 1 || m.stage.centre !== 0 || m.parts.cards.length !== hand.cards.length
       || m.parts.cards.some(c => c.light !== 1 || c.rise !== 1 || c.fall !== 0 || c.pulse !== null))) return null;
   const turns = core.turnsLaid();
@@ -277,7 +283,7 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
           || due.keys.length !== keys.length || due.keys.some((key, i) => key !== keys[i])) return ordinary;
     }
     if (nativeRack) {
-      if (!chosen || f.parts.slotLit !== core.options().reduceMotion || ((returning || fitted) && !singleDeal(now))
+      if (!chosen || f.parts.slotLit !== core.options().reduceMotion || (requireSingle && !singleDeal(now))
           || (sideways && (!native() || now.toolKeys || now.lesson?.device !== 'touch'
             || state.run.pause || state.run.frozen || state.run.end || bossStands(state)))) return ordinary;
       const card = cards[index], held = card.kind === 'weapon' ? state.build.weapons : state.build.relics;
