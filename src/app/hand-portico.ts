@@ -24,7 +24,7 @@ import { kitInset } from '../ui/sheet-inset';
 import { referenceSize, unitsPerPt, type Rect } from '../ui/window-rule';
 import { words } from '../ui/words';
 import type { Core } from './core';
-import { wideMouseBlock } from './hand-mouse-flight';
+import { wideDeparture, wideMouseBlock } from './hand-mouse-flight';
 import { handPorch, leavingPorch, pcButtons } from './hand-porch';
 import { ownButtons, PAD, padCap, padPlace } from './inputs/gamepad';
 import { capCode, ownKeys, QUICKS, ROW } from './inputs/keyboard';
@@ -45,7 +45,7 @@ interface Portico {
   mouseEntrance?: () => boolean;
   xbox?: boolean;
   submittedXbox?: boolean;
-  // Undefined outside the two mixed-choice projections. Only an accepted
+  // False only on a rejected mixed-choice projection. Only an accepted
   // key lift can carry a keyboard departure across a change of reading.
   keyChoice?: boolean;
   padChoice?: boolean;
@@ -414,6 +414,11 @@ export function handPortico(input: Portico,
     const live = LiveLesson.geometry(ui.lesson, state, ui);
     if (live?.layout !== layout || live.window !== core.window() || live.textPct !== pct) return ordinary;
     if (wide && ui.handMoment?.name === 'entrance') return wideMotion(file, ordinary, state, ui) ?? ordinary;
+    // Share the native wave projection, not pointer input or its receipt.
+    // The fractional arcade fit deliberately excludes this full-size block.
+    if (wide && committed && keys?.lastDevice === 'keys' && !keys.mixed
+        && ui.handMoment?.chosen != null && !ui.handFocus && ui.handOpen == null)
+      return wideDeparture(core, ordinary, file, ui.handMoment.chosen) ?? ordinary;
     if (picking || opening || returning) {
       // 037:14. The calm stroke needs the same verified slot as a flight,
       // even after all three faces have faded away.
