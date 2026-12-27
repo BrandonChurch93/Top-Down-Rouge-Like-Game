@@ -1593,7 +1593,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     && !rest && !taps.other(Number.NaN) && !ordinaryContact()
     && (!composed || priorScreens.get(composed) === HAND_SCREEN || LIVE.includes(priorScreens.get(composed) ?? ''))
     && (margin.noOtherPointer() ? ((!pick && !lookingUpMouseRelease) || !!fittedMouseSource()) : soleFittedMouse());
-  const mouseClear = () => lastDevice === 'pointer' && !fingerLast && mouse.at !== null && mouseFree();
+  const mouseClear = (silent?: Passenger | null) =>
+    lastDevice === 'pointer' && !fingerLast && mouse.at !== null && mouseFree(false, false, silent);
   const flightClear = (silent?: Passenger | null) =>
     lastDevice === 'pointer' && !fingerLast && mouse.at !== null && mouseFree(true, false, silent);
   const upright = clerestoryRoute(core, () => {
@@ -3507,7 +3508,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // A first click can pick the ordinary hand the keys left on screen.
     // Read it before the normal device change; never fit a new page for down.
     const fromKeys = lastDevice === 'keys';
-    const silent = passenger && fromKeys && !galleryKeys.size && !e.shiftKey && !withBrowsersKey(e)
+    // A miss or previous pick leaves the mouse leading. The prior press
+    // was retired above; only a fresh press can supply a new portrait.
+    const fromMouse = lastDevice === 'pointer' && e.pointerType === 'mouse' && mousePointer === e.pointerId
+      && !fingerLed && !touchLanded && !mouse.held && margin.noOtherPointer();
+    const silent = passenger && (fromKeys || fromMouse) && !galleryKeys.size && !e.shiftKey && !withBrowsersKey(e)
       && core.store.textSizePct() === 125 && densePickBlock(core.layout(), core.window(), 125)
       ? passenger : null;
     const denseDown = e.pointerType === 'mouse' && e.button === MOUSE_LEFT && core.screen().id === HAND_SCREEN
@@ -3517,7 +3522,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         || (core.store.textSizePct() === 125 && (fromKeys || densePickBlock(core.layout(), core.window(), 125)))) && composed
       && submitted?.items === composed.items && samePicture()
       && (fromKeys ? keysThere && !fingerLast && !mouse.held && !fittedFirstHands.has(composed)
-        && margin.noOtherPointer() && mouseFree(!e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey, false, silent) : mouseClear())
+        && margin.noOtherPointer() && mouseFree(!e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey, false, silent) : mouseClear(silent))
       ? mouseLaunch(core, composed, e, toCanvas(e), fromKeys) : null;
     const observed = margin.down(e, toCanvas(e));
     turnSeen();
