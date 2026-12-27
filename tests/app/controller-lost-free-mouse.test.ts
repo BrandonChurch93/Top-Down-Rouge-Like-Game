@@ -56,12 +56,13 @@ const blocks = [
   through('  const HAND_SCREEN =', '  const thumbWire =', '\n  });'),
   through('  const controlsNow =', '  const pressedOn =', '\n  };'),
   through('  let drag:', '  let keysThere ='),
-  through('  function sizeCanvas(', '  function sizeCanvas(', '\n  }'),
+  // The move listener checks for a submitted hand even on a ride without a painter.
+  through('  let fittedFor:', '  function sizeCanvas(', '\n  }'),
   // The page now delegates hit testing to handPointer. Keep the live ownership
   // and interruption paths too, even when the only control in play is Resume.
   through('  function ownsGalleryPad(', '  const { controlAt,'),
   through('  function scrollUnder(', '  function keptUnder(', '\n  }'),
-  through('  function ground()', '  function steerAll(', '\n  }'),
+  through('  function ground()', '  function previewMove(', '\n  }'),
   through('  const caught = <', '  const onPointerUp =', '\n  });'),
 ];
 const compiled = transformSync(file, blocks.join('\n'));
