@@ -244,7 +244,12 @@ it.each([
     const flying = !calm && n >= 8;
     check('W2 ring', calm ? ring.length === 1 && JSON.stringify(ring[0]) === JSON.stringify(w2) : !ring.length);
     check('art count', images.length === Number(visible > 0) + Number(flying));
-    if (visible) check('origin', JSON.stringify(images[0]?.box) === JSON.stringify(origin[0].box));
+    if (visible) {
+      // During the pulse the parent and child offsets cancel at the art's centre.
+      const here = images[0]?.box, from = origin[0].box;
+      check('origin', !!here && here.width === from.width && here.height === from.height
+        && mid(here)[0] === mid(from)[0] && mid(here)[1] === mid(from)[1]);
+    }
     if (flying && images[1]) {
       const cue = images[1];
       check('bright flight', cue.alpha === 1 && cue.dark === 0 && cue.clear && inside(cue.box, lay.safe));
