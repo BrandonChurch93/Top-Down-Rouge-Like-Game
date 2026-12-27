@@ -167,7 +167,9 @@ it('keeps the wave rack, one badge per face and steady W2 through the first calm
       check(tag, 'one New', fresh.length === cards.length && cards.every(r => fresh.filter(k =>
         k.rect.x >= r.rect.x && k.rect.x + k.rect.width <= r.rect.x + r.rect.width).length === 1));
       for (const [i, r] of cards.entries()) {
-        const portraits = all.filter(k => k.art?.address === itemAddress(h.cards[i].item) && inside(k.rect, r.rect));
+        const item = h.cards[i].item;
+        if (!item) throw Error('Missing first-hand item');
+        const portraits = all.filter(k => k.art?.address === itemAddress(item) && inside(k.rect, r.rect));
         check(tag, 'order', portraits.length === 1);
         check(tag, 'pips', all.filter(k => k.piece?.part === 'pips' && inside(k.rect, r.rect)).length === 5);
       }

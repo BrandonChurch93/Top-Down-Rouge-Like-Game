@@ -123,7 +123,7 @@ import { roomUnderBanner } from '../ui/binders/g2/banner-room';
 import { handQuay } from './hand-quay';
 import { handPortico } from './hand-portico';
 import { layerPickFlight } from './hand-flight-depth';
-import { mouseLaunch, wideMouseBlock } from './hand-mouse-flight';
+import { mouseLaunch, wideKeyBlock, wideMouseBlock } from './hand-mouse-flight';
 import { pressedHandFrame } from './hand-press-feedback';
 import { openingBadges } from './hand-opening-badges';
 import { cancelDeparture, releasePorch } from './hand-porch';
@@ -2866,7 +2866,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       && win.deviceScale === 1 && fullPickBlock(layout, win);
     // The native opening has its own wave rack. Only carry it from
     // a submitted keyboard rest of this deal, never from a late key.
-    const wideFirst = pct === 100 && wideMouseBlock(core) && submitted?.rest?.hand === h
+    const wideFirst = pct === 100 && wideKeyBlock(core) && submitted?.rest?.hand === h
       && submitted.rest.deal === handKey()
       && submitted.items.some(k => k.kind !== 'text' && k.alpha === 1 && k.piece?.part === 'pill.dark');
     if ((fromPad || !(nativeFirst || wideFirst)) && !mixedPickBlock()) return;

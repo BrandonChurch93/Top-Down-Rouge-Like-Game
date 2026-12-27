@@ -20,12 +20,20 @@ const inside = (a: Rect, b: Rect) => a.x >= b.x && a.y >= b.y
 const same = (a: Rect, b: Rect) => (['x', 'y', 'width', 'height'] as const)
   .every(k => Math.abs(a[k] - b[k]) < 1e-7);
 
-export function wideMouseBlock(core: Core) {
+// Geometry is shared. Only Reduce Motion forcing the default flash word
+// borrows the steady cue; Reduced by itself is not a calm departure.
+export function wideKeyBlock(core: Core) {
   const layout = core.layout(), win = core.window(), hand = core.state()?.run.overlay;
+  const calm = core.options().reduceMotion, flash = views.hitFlashMostPerS;
   return hand?.kind === 'hand' && hand.handNo === 1 && hand.op === 1 && core.ui().lesson?.device === 'keys'
     && layout.scale === 1 && fullComputerBlock(layout) && win.deviceScale === 1 && !win.touch
     && core.store.textSizePct() === 100 && core.store.setting(MOUSE_MODE) === 'face'
-    && !core.options().reduceMotion && core.flashing() === views.hitFlashMostPerS.order[0];
+    && (!calm || core.store.setting(flash.ofSetting) === flash.order[0])
+    && core.flashing() === flash.order[calm ? 1 : 0];
+}
+
+export function wideMouseBlock(core: Core) {
+  return !core.options().reduceMotion && wideKeyBlock(core);
 }
 
 // The shortcut starts on the portrait, and the kind sits directly
@@ -68,10 +76,15 @@ export function wideDeparture(core: Core, file: LayoutFile, source: LayoutFile, 
       || slots.some(e => e.pin !== 'top_left' || e.part !== 'slot.hud' || e.clip || e.role || e.control)) return null;
   const next = arcadeDeparture(file, source, state, ui, core.layout(), slots, hud, rows, false, false, panel);
   if (!next) return null;
-  const at = next.elements.findIndex(k => k.name === rows[chosen].name);
-  const clear = at >= 0 && clearWell(next.elements[at]);
-  if (!clear) return null;
-  next.elements[at] = clear;
+  // 037 §14: the receiving stroke needs no flight corridor.
+  if (core.options().reduceMotion) {
+    if (!ui.handMoment?.parts.slotLit || ui.handMoment.parts.flight !== null) return null;
+  } else {
+    const at = next.elements.findIndex(k => k.name === rows[chosen].name);
+    const clear = at >= 0 && clearWell(next.elements[at]);
+    if (!clear) return null;
+    next.elements[at] = clear;
+  }
   return wideMotion(source, next, state, ui) ?? next;
 }
 

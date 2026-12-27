@@ -24,7 +24,7 @@ import { kitInset } from '../ui/sheet-inset';
 import { referenceSize, unitsPerPt, type Rect } from '../ui/window-rule';
 import { words } from '../ui/words';
 import type { Core } from './core';
-import { wideDeparture, wideMouseBlock } from './hand-mouse-flight';
+import { wideDeparture, wideKeyBlock, wideMouseBlock } from './hand-mouse-flight';
 import { handPorch, leavingPorch, pcButtons } from './hand-porch';
 import { ownButtons, PAD, padCap, padPlace } from './inputs/gamepad';
 import { capCode, ownKeys, QUICKS, ROW } from './inputs/keyboard';
@@ -340,10 +340,10 @@ export function handPortico(input: Portico,
   if (pad) return padReading(input);
   // A pointer preview retains keys; a real mouse press does not.
   const h = state.run.overlay;
-  const firstReading = reading && (pct === 100 || pct === 150)
+  const firstDeal = reading && (pct === 100 || pct === 150)
     && h?.kind === 'hand' && h.handNo === 1 && h.op === 1 && !state.stats.cards
-    && !state.xp.handQueue.length && state.meta.start.loan == null
-    && !core.options().reduceMotion && input.flashing === views.hitFlashMostPerS.order[0];
+    && !state.xp.handQueue.length && state.meta.start.loan == null;
+  const firstReading = firstDeal && !core.options().reduceMotion && input.flashing === views.hitFlashMostPerS.order[0];
   const denseOpening = firstReading && densePickBlock(layout, core.window(), pct);
   const denseFirst = denseOpening && !input.mouse;
   // The first mouse down from a keys hover has no fitted mouse receipt.
@@ -401,7 +401,7 @@ export function handPortico(input: Portico,
     // The default second deal still has a sample strip, even before
     // its cards rise. Keep its replacement independent of the input gate.
     const returning = moving || (pct === 100 && state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 2);
-    const wide = firstReading && wideMouseBlock(core);
+    const wide = firstDeal && wideKeyBlock(core);
     if (!reading || !ui.lesson || (!picking && ui.handMoment?.name !== 'rest'
         && !((returning || denseFirst || wide) && ui.handMoment?.name === 'entrance'))) return ordinary;
     const keys = input.keyboard?.();
