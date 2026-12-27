@@ -5,6 +5,7 @@ tree. The blue-only one-byte change is invisible to a rounded luminance check.
 """
 import hashlib
 import json
+import math
 from pathlib import Path
 import runpy
 import shutil
@@ -89,13 +90,14 @@ class FlashProof(unittest.TestCase):
         self.art = root / ART
         self.rows = self.ride['rows']
 
-    def consume(self, name):
+    def consume(self, name, *, full=False):
         (self.cuts / 'ride-wide.json').write_text(json.dumps(self.ride))
         sys.path.insert(0, str(self.art))
         try:
             tool = runpy.run_path(str(self.art / name))
             if name == 'flash-offers.py':
-                return tool['window']('wide', *tool['colour']())[1]['rows']
+                result = tool['window']('wide', *tool['colour']())
+                return result if full else result[1]['rows']
             return tool['flash_part']('wide', digest(self.art.parents[1] / 'src/world/rider/index.ts'))[1]
         finally:
             sys.path.pop(0)
@@ -110,6 +112,55 @@ class FlashProof(unittest.TestCase):
         for name in ('flash-offers.py', 'offers-in-motion.py'):
             with self.subTest(name=name):
                 self.assertEqual(len(self.consume(name)), len(self.rows))
+
+    def zoom(self, scales):
+        """Native synthetic cuts: draw a new fixture at each size, never resize input."""
+        left, top, right, bottom = self.ride['boxL']
+        for row in self.rows:
+            for cell, scale in zip(row['cells'], scales, strict=True):
+                rider = cell['draw']['rider']
+                rider.update(x=953, y=585, pxPerL=scale)
+                rect = [rider['x'] + left * scale, rider['y'] + top * scale,
+                        (right - left) * scale, (bottom - top) * scale]
+                x, y, w, h = [math.floor(n + 0.5) for n in rect]
+                path = self.cuts / cell['file']
+                with Image.open(path) as original:
+                    im = Image.new('RGB', (w, h), original.getpixel((1, 1)))
+                    im.putpixel((0, 0), original.getpixel((0, 0)))
+                im.save(path)
+                cell.update(x=x, y=y, w=w, h=h, pxPerL=scale, sha256=digest(path))
+
+    def test_same_tick_zoom_not_first_tick_zoom(self):
+        self.zoom([102.1228, 102.1211, 102.1194, 102.1177, 102.1161, 102.1143])
+        _, entry, sheets = self.consume('flash-offers.py', full=True)
+        for row, recorded in zip(self.rows, entry['rows'], strict=True):
+            self.assertEqual([c['w'] for c in recorded['cells']], [266] * 5 + [265])
+            for source, cell in zip(row['cells'], recorded['cells'], strict=True):
+                for key in ('tick', 'x', 'y', 'w', 'h', 'pxPerL', 'sha256', 'draw'):
+                    self.assertEqual(cell[key], source[key])
+            self.assertIsNone(recorded['cells'][-1]['pxFromStepBefore'])
+        self.assertEqual([percent for _, _, percent in sheets], [100, 200])
+        # The six-step mean is undefined on different pixel grids. No padding or resizing.
+        with self.assertRaisesRegex(SystemExit, 'NOT PROVEN.*native sizes'):
+            self.consume('offers-in-motion.py')
+
+    def test_matching_zoom_with_constant_raster_for_both_readers(self):
+        self.zoom([10 + i / 1000 for i in range(6)])
+        for name in ('flash-offers.py', 'offers-in-motion.py'):
+            with self.subTest(name=name):
+                self.assertEqual(len(self.consume(name)), 6)
+
+    def test_final_tick_must_match_even_if_rounding_hides_zoom(self):
+        cell = self.rows[-1]['cells'][-1]
+        cell['pxPerL'] = cell['draw']['rider']['pxPerL'] = 10.001
+        self.reject('alignment')
+        cell['pxPerL'] = cell['draw']['rider']['pxPerL'] = 10
+        for key in ('w', 'h', 'x', 'y', 'tick'):
+            cell[key] += 1
+            self.reject('alignment')
+            cell[key] -= 1
+        cell['draw']['rider']['x'] += 0.1
+        self.reject('draw')
 
     def test_one_blue_unit_in_reduced_offer(self):
         for pos in (0, -1):
