@@ -42,7 +42,7 @@ const single = (s: Live) => s.lastDevice === 'pointer' && s.fingerLast && !s.mix
 export function clerestoryRoute(core: Core, read: () => Live) {
   let owner: object | null = null, layout: object | null = null;
   let previous: TransitPage | null = null, opening: Composed | null = null;
-  let paintedOpening: ((s: Live, file: LayoutFile) => boolean) | null = null;
+  let paintedOpening: { riding: boolean; current(s: Live, file?: LayoutFile): boolean } | null = null;
   let field: ((s: Live) => boolean) | null = null;
   let second: ReturnType<typeof spentTranseptEntrance> = null;
   let ordinary = false;
@@ -72,6 +72,11 @@ export function clerestoryRoute(core: Core, read: () => Live) {
   function ridingRest(page: Composed | null, contact: object) {
     return !!page && opening === page && riders.get(page) === contact && !ordinary && !previous
       && core.ui().handMoment?.name === 'rest' && nativeFirst(core);
+  }
+  // The last rise can still be installed at unlock. Cancellation needs a
+  // submitted inert rest, checked while the steering contact still owns it.
+  function paintedRide(page: Composed | null, contact: object) {
+    return ridingRest(page, contact) && !!paintedOpening?.riding && paintedOpening.current(read());
   }
   // A submitted touch picture may supply geometry, never its grant or credit.
   // After the first lookup, even an unpainted install replaces the old page.
@@ -279,7 +284,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
       if (ordinary || !r.ready || !paintOwner(s) || s.stale || held || grant || s.taps.other(Number.NaN)
           || r.facts !== core.ui() || !r.state || (!passive && !settled)) return fallback();
       if (!repeat && (s.onHand || opening || s.frame || !passive || r.state.run.gateTick >= hand.inputFrom)) {
-        if (!opening || !s.onHand || opening !== s.page || !paintedOpening?.(s, source)) return fallback();
+        if (!opening || !s.onHand || opening !== s.page || !paintedOpening?.current(s, source)) return fallback();
       }
     }
     const pass = bridge;
@@ -415,13 +420,14 @@ export function clerestoryRoute(core: Core, read: () => Live) {
         let accepted = false;
         try {
           const present = () => current() && (!passive || sameOpening(read(), source));
+          const painted = () => ({ riding, current: (now: Live, file = source) => sameOpening(now, file) && surface.visible() });
           // Prove the native pose on both sides of render without submitting
           // its lesson. The first touchable page owns its own credit and hits.
           if (native && passive) {
             const live = active && present();
             const picture = surface.render(page);
             if (live && picture === next && present() && grant === entering)
-              paintedOpening = (now, file) => sameOpening(now, file) && surface.visible();
+              paintedOpening = painted();
             return;
           }
           let valid = active && present(), drawn = false, confirmed = false;
@@ -439,7 +445,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
           });
           if (confirmed && present() && grant === entering) {
             if (passive) {
-              paintedOpening = (now, file) => sameOpening(now, file) && surface.visible();
+              paintedOpening = painted();
               return;
             }
             visible = { current, key, source };
@@ -518,5 +524,5 @@ export function clerestoryRoute(core: Core, read: () => Live) {
         && (!fitted.has(page) || (hand.handNo === 1 && core.store.textSizePct() === 100
           && (core.layout().pxPerUnit === 1 || nativeFirst(core)) && !previous && transeptDeal()))) opening = page;
   }
-  return { plan, installed, down, transeptDeal, largeDeal, retireCardPaint, discardPenPaint, interruptKeys, keyPicture, ridingRest };
+  return { plan, installed, down, transeptDeal, largeDeal, retireCardPaint, discardPenPaint, interruptKeys, keyPicture, ridingRest, paintedRide };
 }
