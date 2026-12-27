@@ -16,7 +16,7 @@ import { firstHandLesson, handLessonPlates, handRoom } from './binders/first-han
 import { captureHandFaces } from './binders/g2/hand-face';
 import { entranceTravel, handCards, handRestStrip } from './binders/hand-parts';
 import type { boundHandFrame } from './bound';
-import { layPaint, MUTATION_TAG } from './binders/level_up';
+import { layPaint, laySidewaysPips, MUTATION_TAG } from './binders/level_up';
 import { CARD_TOOLS, HAND_MOMENTS, platesOf, screens } from './binders/teach_captions';
 import type { Line } from './card-lines';
 import { HAND_STANDARD } from './flow';
@@ -346,6 +346,7 @@ function settle(file: LayoutFile, original: LayoutFile, state: State, ui: RunUiF
     return { ...original, elements: posed };
   }
   need(secondOffer(ui, [...cards, ...tools]), 'changed geometry');
+  if (m.parts.pipBreath != null) laySidewaysPips(elements);
   // Rest builds a fresh title. Keep the painter's seats around its letters
   // without replaying the entrance or changing the accepted control map.
   const mark = (depth: string): E => ({ name: depth, depth });

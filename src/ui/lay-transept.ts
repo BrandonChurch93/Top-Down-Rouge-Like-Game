@@ -16,7 +16,7 @@ import { entranceTravel, handCards, handRestStrip, handWordsDrop } from './binde
 import { generatedHudTarget } from './binders/g2/hand-hud';
 import type { HandToolInput } from './binders/g2/hand-quote';
 import { HAND_DEPTHS } from './hand-moment';
-import { clerestoryLook, layPaint, MUTATION_TAG } from './binders/level_up';
+import { clerestoryLook, layPaint, laySidewaysPips, MUTATION_TAG } from './binders/level_up';
 import { FIRST_CARD, CARD_TOOLS, HAND_MOMENTS, platesOf, screens } from './binders/teach_captions';
 import type { Line } from './card-lines';
 import { HAND_STANDARD } from './flow';
@@ -454,6 +454,7 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
     title.depth = HAND_DEPTHS.words;
     elements.splice(elements.indexOf(title), 1, mark(HAND_DEPTHS.behindWords), title, mark(HAND_DEPTHS.overWords));
   }
+  if (m.parts.pipBreath != null && !c.options().reduceMotion) laySidewaysPips(elements);
   return { ...file, elements: [...elements, plate] };
 }
 

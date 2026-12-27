@@ -65,6 +65,8 @@ export interface LevelUpShowFrame {
    * first of them"). Where told, each has its halo and `pip` is not read; where not, `pip` alone.
    */
   pips?: readonly Rect[];
+  /** Submitted opacity in pip order, if the rows carry it. Omitted means full light. */
+  pipLight?: readonly number[];
   /** The player's word of Flashing, one of views.hitFlashMostPerS.order (the first: on). */
   flashing: string;
   reduceMotion: boolean;
@@ -253,5 +255,11 @@ export function levelUpShow(layers: LevelUpShowLayers, frame: LevelUpShowFrame |
 
   // THE NEWEST PIP'S HALO: about its middle, by its breadth.
   const pips = frame.pips ?? (frame.pip === null ? [] : [frame.pip]);
-  set(k.parts.pip, together(pips.map((pip) => levelUpPip(parts.pipBreath ?? null, { ...middle(pip), size: pip.width }, flashing))));
+  set(k.parts.pip, together(pips.map((pip, i) => {
+    const alpha = frame.pipLight === undefined ? 1 : frame.pipLight[i];
+    if (!(alpha > 0 && alpha <= 1)) return null;
+    const halo = levelUpPip(parts.pipBreath ?? null, { ...middle(pip), size: pip.width }, flashing);
+    if (!halo || alpha === 1) return halo;
+    return { ...halo, strength: halo.strength.map(s => s * alpha) };
+  })));
 }

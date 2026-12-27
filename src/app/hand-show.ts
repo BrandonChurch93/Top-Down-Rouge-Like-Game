@@ -26,6 +26,7 @@ import type { Composed } from '../ui/compose';
 import { HAND_DEPTHS } from '../ui/hand-moment';
 import type { HandMomentNow } from '../ui/hand-moment';
 import { wordsEased } from '../ui/binders/hand-parts';
+import { SIDEWAYS_PIP_INK } from '../ui/binders/level_up';
 import type { Rect } from '../ui/window-rule';
 import type { LevelUpShowFrame } from './level-up-show';
 
@@ -65,7 +66,14 @@ export function handShowFrame(told: HandPaintTold): LevelUpShowFrame | null {
   const strike = depths.find((d) => d.name === HAND_DEPTHS.strike) ?? null;
   const peak = depths.find(d => d.name === HAND_DEPTHS.behindWords && d.from === d.to
     && d.rect.width > 0 && d.rect.height > 0)?.rect;
-  const pips = depths.filter((d) => d.name === HAND_DEPTHS.pip && d.to > d.at).map((d) => d.rect);
+  const marks = depths.filter((d) => d.name === HAND_DEPTHS.pip && d.to > d.at);
+  const pips = marks.map(d => d.rect);
+  // The compositor already applied the row's dim, pulse and fade. A
+  // missing or ambiguous picture must not light an empty place.
+  const pipLight = depths.some(d => d.name === SIDEWAYS_PIP_INK) ? marks.map(d => {
+    const item = composed.items[d.from];
+    return d.to === d.from + 1 && item && item.kind !== 'text' && item.piece?.part === 'pips' ? item.alpha : 0;
+  }) : undefined;
   const said = moment.stage.words;
   const drawn = said === null ? null : wordsEased(said);
   return {
@@ -77,6 +85,7 @@ export function handShowFrame(told: HandPaintTold): LevelUpShowFrame | null {
       ...(peak ? { peak } : {}) },
     pip: pips[0] ?? null,
     pips,
+    ...(pipLight?.some(a => a !== 1) ? { pipLight } : {}),
     flashing: told.flashing,
     reduceMotion: told.reduceMotion,
     moment: { parts: moment.parts, stage: { words: drawn } },
