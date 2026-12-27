@@ -13,7 +13,7 @@ import { firstHandLesson, handLessonLaid, handLessonPlates } from './binders/fir
 import { captureHandFaces } from './binders/g2/hand-face';
 import type { TransitDraw, TransitPage } from './binders/g2/hand-transit';
 import { oneOpen, REASON } from './binders/hand-detail';
-import { entranceTravel, handCards, handRestStrip } from './binders/hand-parts';
+import { cardFallShare, entranceTravel, handCards, handRestStrip } from './binders/hand-parts';
 import { clerestoryLook, layPaint, MUTATION_TAG, uprightCarrier } from './binders/level_up';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from './binders/teach_captions';
 import type { Line } from './card-lines';
@@ -21,6 +21,7 @@ import { pctOf } from './chest-extras';
 import { compose, type Composed, type Item } from './compose';
 import { iconWidth } from './beside';
 import { HAND_STANDARD } from './flow';
+import type { HandParts } from './hand-moment';
 import { lightXp } from './hand-xp';
 import { itemOf, showItem } from './item-art';
 import { COMMITTED, frameIn, wellOf } from './kit-register';
@@ -363,7 +364,26 @@ function build(original: LayoutFile, draw: TransitDraw, opening = false): Layout
       pill.children = [line];
     }
   }
-  return { ...file, elements: moving };
+  return { ...file, elements: backReadings(moving, cards, m.parts) };
+}
+
+// One sheet behind all columns. Reserve the last rise before it lights,
+// and keep the fall's room until the surviving card fades. Following just
+// the visible rows would snap the edge each time a row appeared or left.
+export function backReadings(paint: E[], rows: E[], { cards }: HandParts): E[] {
+  const rail = paint.find(e => e.name === 'reading rail' && e.part === 'floor.parchment');
+  if (!rail?.box || rail.hidden || !rows[0]?.box) return paint;
+  const travel = Math.max(...cards.map(c => Math.max(1 - c.rise, c.fall)));
+  const t = travel * Math.max(...cards.map(c => c.light));
+  // H1 and H2 travel the same quarter-height. Ease ahead of their cubic
+  // with zero slope at full reach; absorb the final fraction in the gutter.
+  const reach = rows[0].box[3] * cardFallShare(t) * (4 - 3 * t);
+  const tools = paint.filter(e => e.kind === 'tool' && e.box);
+  const room = Math.min(...tools.map(e => e.box![1])) - foot(rail);
+  const extra = Math.min(room, reach) - clear;
+  if (extra <= 0) return paint;
+  const [x, y, width, height] = rail.box;
+  return paint.map(e => e === rail ? { ...e, box: [x, y, width, height + extra] } : e);
 }
 
 /** Paint only. The ordinary installation remains the opening witnessed by
