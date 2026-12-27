@@ -242,9 +242,9 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
       || m?.name !== 'rest' || m.before || m.parts.swap !== null || m.chosen !== null) return null;
   const returning = hand.handNo !== FIRST, pct = core.store.textSizePct();
   const fitted = sideways && (pct === 125 || pct === 150);
-  // The first uncropped sideways deal also submits at the phone's own
-  // density. Keep that density for the whole trip, not a rescaled receipt.
-  const dense = sideways && !returning && pct === 100 && layout.pxPerUnit === referenceSize('sideways_phone').pxPerPt;
+  // Both split-lesson hands submit at the phone's own density. Keep it
+  // through the pick; singleDeal and the lesson checks identify the visit.
+  const dense = sideways && pct === 100 && layout.pxPerUnit === referenceSize('sideways_phone').pxPerPt;
   const density = dense ? layout.pxPerUnit : 1;
   const native = () => nativePhone(core, sideways ? 'sideways_phone' : 'upright_phone', fitted ? pct : 100, density);
   // The joint plate spends both keys. The split plate defers tools
