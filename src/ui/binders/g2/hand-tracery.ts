@@ -654,6 +654,31 @@ function fixedEntrance(d: Draw) {
     && room.sibling(HAND_STANDARD.moment) === room.file;
 }
 
+// Display only. The app still owns a single, uninterrupted steering
+// contact. Never promote its mixed command to an idle finger or landing.
+export function traceryRide(ordinary: File, draw: Draw, rider: number) {
+  const { core, state, facts } = draw, m = facts.handMoment, hand = state?.run.overlay;
+  const input = draw.command(), touch = input.touch, proof = touch && contacts.get(touch);
+  if (!touch || touch.pointer !== rider || touch.on !== null || touch.targets !== null
+      || proof?.core !== core || proof.ride !== facts || proof.down || proof.stamp !== JSON.stringify(touch)
+      || !input.mixed || input.rest || input.lastDevice !== 'pointer' || !input.fingerLast || input.taps.other(NaN)
+      || draw.field || draw.caption || latest.has(facts) || core.handSubmittedPair()
+      || !state || hand?.kind !== 'hand' || hand.handNo !== FIRST || hand.op !== FIRST
+      || !facts.lesson || facts.handLessonBefore || facts.handDetail || state.build.banished.length
+      || state.xp.handQueue.length || state.xp.handsShown !== hand.handNo || state.xp.level !== hand.level
+      || hand.cards.length !== settingNumber('hand_size') || bossStands(state)
+      || hand.cards.some(c => c.held || !c.item || !c.isNew || c.rank !== FIRST || c.item === state.meta.start.loan)
+      || !fixedEntrance(draw) || core.window().deviceScale !== ref.pxPerPt || core.options().reduceMotion
+      || !m || m.parts.flight !== null || m.parts.slotLit || (m.name !== 'entrance' && m.name !== 'rest')) return null;
+  const live = LiveLesson.geometry(facts.lesson, state, facts), entering = m.name === 'entrance';
+  if (!live || live.layout !== core.layout() || live.window !== core.window() || live.textPct !== handRoomPct()
+      || (entering && (m.step === null || m.steps === null || m.step < 0 || m.step >= m.steps))) return null;
+  const deal = fit(ordinary, draw, false, entering ? 'fullDense' : false);
+  if (!deal) return null;
+  const shown = replaceCovered(deal, draw, entering ? [FIRST_CARD] : [FIRST_CARD, CARD_TOOLS]);
+  return shown !== deal && (entering || clearTargets(draw, shown, picture(draw, shown))) ? shown : null;
+}
+
 // Eligibility is the first resting fit's, with the witnessed pre-hand
 // contact still idle. The moment, not inputFrom alone, owns the lock.
 export function traceryEntrance(ordinary: File, draw: Draw) {

@@ -431,6 +431,13 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
     }
     return { ...original, elements: moving };
   }
+  // Carry the turning fan from the entrance into the touch offer and its
+  // choice. The painter takes the angle and fade from the running hand.
+  if (!keyed && m.parts.rays === 'turning' && !c.options().reduceMotion && nativeFirst(c)) {
+    const mark = (depth: string): E => ({ name: depth, depth });
+    title.depth = HAND_DEPTHS.words;
+    elements.splice(elements.indexOf(title), 1, mark(HAND_DEPTHS.behindWords), title, mark(HAND_DEPTHS.overWords));
+  }
   if (keyed) {
     const at = ui.handFocus;
     if (at) {
@@ -439,6 +446,13 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
       elements.push(reading(file, faces, target, plate.box![2], plate.box![1], foot(pill) + upper, top - rise - guard));
     } else if (m.name === 'rest') elements.push(plate);
     return { ...file, elements: posed(draw, elements, title, pill, cards, countTop) };
+  }
+  // The touch choice carries this rest from the head plate onward. Keep
+  // the still rays and the steady highlight with the letters as they fade.
+  if (m.parts.rays === 'still' && c.options().reduceMotion && nativeFirst(c)) {
+    const mark = (depth: string): E => ({ name: depth, depth });
+    title.depth = HAND_DEPTHS.words;
+    elements.splice(elements.indexOf(title), 1, mark(HAND_DEPTHS.behindWords), title, mark(HAND_DEPTHS.overWords));
   }
   return { ...file, elements: [...elements, plate] };
 }

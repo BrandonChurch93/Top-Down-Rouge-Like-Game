@@ -58,7 +58,8 @@ import { BACK, createCore, releaseHand } from './core';
 import type { HandFrame } from './hand-submit';
 import { marginalia, secondPaint } from './hand-marginalia';
 import { bayTapped } from './hand-bay-cue';
-import { tabletTouch as tabletDown, tabletRoute, tabletThumbs, type TabletLift } from './hand-terrace';
+import { denseOpening, tabletTouch as tabletDown, tabletRoute, tabletThumbs, type TabletLift } from './hand-terrace';
+import { traceryRide } from '../ui/binders/g2/hand-tracery';
 import { clerestoryRoute } from './hand-clerestory-route';
 import { naveEntrance } from '../ui/lay-nave';
 import { portraitDeparture } from './hand-portrait-choice';
@@ -1585,7 +1586,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   function ordinaryContact(): boolean { return handInput.ordinaryRequested(); }
   // A pointer id can be reused. Only this landing, not another touch with
   // that id (or a pen on the stick), can carry a passive picture through lift.
-  let rideContact: { id: number; lifted: boolean } | null = null;
+  let rideContact: { id: number; lifted: boolean; tablet?: NonNullable<ReturnType<typeof tabletDown>> } | null = null;
   function ridePicture() {
     const contact = rideContact;
     if (!contact || lastDevice !== 'pointer' || !fingerLast || otherCommand() || galleryKeys.size
@@ -1627,7 +1628,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     lastDevice === 'pointer' && !fingerLast && mouse.at !== null && mouseFree(true, false, silent);
   const upright = clerestoryRoute(core, () => {
     const input = tabletCommand();
-    return { ...input, rest, page: composed, frame: handFrame, key: composedKey, stale, ride: ridePicture(),
+    return { ...input, rest, page: composed, frame: handFrame, key: composedKey, stale, ride: rideContact?.tablet ? null : ridePicture(),
       keyboard: { surface: stage, losses: stage?.context.losses() ?? -1, retire: () => lifts.clear(),
         blocked: () => !keysThere || handBlocked() || mouse.at !== null || pick !== null
           || !margin.noOtherPointer() || ordinaryContact() },
@@ -2078,8 +2079,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         : margin.liveChoice(laid, supported, keyOf, composePage) : null;
     const tablet = fitted ?? mixed?.plan ?? null;
     const fittedPlan = pc.plan ?? tablet;
+    // A single combat thumb is still mixed input. Only borrow the picture
+    // when neither selector claimed it; a lift must earn a fresh submission.
+    const passive = !fittedPlan && supported && mixed?.ordinary === laid && rideContact?.tablet
+      && rideContact.tablet === tabletTouch && ridePicture() === rideContact
+      ? traceryRide(laid, supported, rideContact.id) : null;
     const beforeFit = pc.plan ? pc.ordinary : laid;
     if (fittedPlan) laid = fittedPlan.laid;
+    else if (passive) laid = passive;
     else if (choice) laid = mixed?.ordinary ?? choice.ordinary;
     let key: string, next: Composed, receipt: HandFrame | null;
     if (portrait?.kind === 'install') {
@@ -2095,7 +2102,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       key = fittedPlan?.key ?? keyOf(laid);
       // Equal geometry does not identify a deal. A cached picture keeps only
       // its own bound references, never a new receipt from this binding.
-      const seal = fittedPlan?.seal ?? (!driven && !plated && !fades && screen.id === HAND_SCREEN
+      const seal = fittedPlan?.seal ?? (!passive && !driven && !plated && !fades && screen.id === HAND_SCREEN
         ? core.prepareHand(room.file, laid) : null);
       if (key === composedKey && handInput.reusableOrdinary()
         && (!byMouse || departing || laid === pc.ordinary || fittedMouseSource() === room.file)
@@ -3858,10 +3865,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (e.pointerType !== 'mouse' && ground() === 'ride') {
       if (e.pointerType === 'touch' && e.isPrimary && e.button === 0 && e.buttons === 1
           && Number.isSafeInteger(e.pointerId) && e.pointerId > 0 && under === null && !stale
-          && core.layout().family === 'sideways_phone' && core.layout().pxPerUnit === 3 && core.store.textSizePct() === 100
+          && core.store.textSizePct() === 100
           && core.state()?.meta.start.firstRun && !tabletThumbs(thumbs) && margin.noOtherPointer(e.pointerId)
-          && !otherCommand() && liveHead() && !handPictureBlocked())
-        rideContact = { id: e.pointerId, lifted: false };
+          && !otherCommand() && liveHead() && !handPictureBlocked()) {
+        if (core.layout().family === 'sideways_phone' && core.layout().pxPerUnit === 3)
+          rideContact = { id: e.pointerId, lifted: false };
+        else if (core.layout().family === 'ipad' && tabletTouch && denseOpening(core) && !core.options().reduceMotion)
+          rideContact = { id: e.pointerId, lifted: false, tablet: tabletTouch };
+      }
       thumbWire.landed(e.pointerId, p.x, p.y, win.height, under !== null);
     }
   });
@@ -4046,6 +4057,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     preview = null;
     // Retire the physical contact, but never hit-test the temporary picture.
     const up = e.type === 'pointerup' && !turning;
+    if (rideContact?.tablet) rideContact = null;
     if (rideContact) {
       // A cancel can preserve only the picture. It is still a cancellation
       // for every input path, and the live hand must submit its own hits.
