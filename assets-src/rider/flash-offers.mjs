@@ -7,7 +7,7 @@
 // before the hit to the picks' `after` steps after the flash's last cuts him out of the game's own picture THREE
 // TIMES: as the game lays him today, and once under each offer of the picks, handed to the painter by the page's hand
 // (`riderLevel.flashOffer`; index.ts, FlashOffer). The ride is ONE: the rules are stepped once, and a picture reads
-// the state and changes nothing in it (flash-offers.py proves it: the three cuts of a step before the hit are one picture).
+// the state and changes nothing in it. Compare whole cuts within a setting, the rider alone across settings.
 // The flash's length is READ: the data's `flash_hit_pulse_s` (src/data/views.json) by the ride's own steps a second.
 // It stops unless: the page said no error, a hit fell on him inside the picks' limit, he lived that hit, no second hit
 // fell on him inside the steps cut, and every row of a window is cut on the same steps.
@@ -30,7 +30,14 @@ const LAYS = [['today', null], ...Object.entries(pick.offers).map(([key, o]) => 
 const PULSE = 'flash_hit_pulse_s';
 const replay = 'replays/la1-1-none-seed-0.json';
 const file = JSON.parse(readFileSync(at(replay), 'utf8'));
-const painter = createHash('sha256').update(readFileSync(at('src/world/rider/index.ts'))).digest('hex');
+const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
+const sourceSha256 = Object.fromEntries([
+  replay, 'config/showcase.json', 'src/data/settings.json', 'src/data/views.json',
+  'src/world/rider/index.ts', 'src/world/rider/rig.json', 'src/world/rider/dev/level.ts',
+  'public/assets/common/pack.json', 'public/assets/la1/pack.json',
+  'assets-src/rider/flash-offers.json', 'assets-src/rider/flash-offers.mjs',
+].map((path) => [path, sha(readFileSync(at(path)))]));
+const painter = sourceSha256['src/world/rider/index.ts'];
 /** The value of that name anywhere in the data's views, as hit-main.py reads it. */
 const prose = (node, name) => {
   if (node === null || typeof node !== 'object') return undefined;
@@ -40,6 +47,40 @@ const prose = (node, name) => {
 };
 const pulse = prose(JSON.parse(readFileSync(at('src/data/views.json'), 'utf8')), PULSE);
 if (typeof pulse !== 'number') throw new Error(`src/data/views.json holds no number under ${PULSE}`);
+
+// Only the full cut goes on paper. For a second control suppress every other
+// named leaf on the canvas. Unlabelled shapes stay: enumerate them, never
+// call the result an isolated rider, and fail closed on any masked difference.
+function sample({ box, unlit }) {
+  const level = window.riderLevel;
+  const got = level.cut(0, box);
+  const { rider, pose, lance } = level.show(0);
+  const draw = { rider, pose, lance, where: level.where(), gait: level.gait() };
+  if (!pose || !draw.gait || got.state !== pose.state) throw new Error('no matching rider draw');
+  if (unlit) {
+    const bounds = [-rider.x, -rider.y, innerWidth - rider.x, innerHeight - rider.y].map((v) => v / rider.pxPerL);
+    const leaves = level.laid(0, bounds);
+    const named = ({ name }) => typeof name === 'string' && name.length > 0;
+    const own = (leaf) => named(leaf) && (leaf.name.startsWith('rider/') || leaf.name.startsWith('mount-destrier/'));
+    const layers = leaves.filter(own);
+    if (!['rider/', 'mount-destrier/'].every((prefix) => layers.some((l) => l.name.startsWith(prefix) && l.alpha > 0))) {
+      throw new Error('cannot isolate both knight and mount');
+    }
+    draw.layers = layers.map(({ name, x, y, w, h, alpha }) => ({ name, x, y, w, h, alpha }));
+    const hide = [...new Set(leaves.filter((l) => named(l) && !own(l)).map((l) => l.name))];
+    if (!hide.length || hide.some((name) => name.endsWith('*'))) throw new Error('ambiguous control layers');
+    got.mask = { hiddenNames: hide.length, anonymous: leaves.filter((l) => !named(l)) };
+    try {
+      level.without(hide);
+      draw.masked = level.cut(0, box).url;
+    } finally {
+      level.without([]);
+      if (level.cut(0, box).url !== got.url) throw new Error('control changed the scene');
+    }
+    if (draw.masked === got.url) throw new Error('control hid no visible scene');
+  }
+  return { ...got, draw };
+}
 
 const server = await createServer({
   configFile: false, root: at('.'), logLevel: 'error',
@@ -93,11 +134,15 @@ try {
         for (const [lay, offer] of LAYS) {
           const set = await page.evaluate((o) => window.riderLevel.flashOffer(o), offer);
           if (set !== (offer !== null)) throw new Error(`${key} ${word} ${lay}: the page did not take the offer`);
-          const got = await page.evaluate((box) => window.riderLevel.cut(0, box), pick.boxL);
+          const got = await page.evaluate(sample, { box: pick.boxL, unlit: step < hitStep || step >= hitStep + flashTicks });
+          if (got.draw.masked) {
+            got.draw.maskedSha256 = sha(pngBytes(got.draw.masked));
+            delete got.draw.masked;
+          }
           const bytes = pngBytes(got.url);
           const png = `${key}/${word}-${lay}-${String(step - hitStep + pick.before).padStart(2, '0')}.png`;
           writeFileSync(at(`${OUT}/${png}`), bytes);
-          cells[lay].push({ step, afterHit: step - hitStep, tick: now.tick, key: got.state, file: png, w: got.w, h: got.h, x: got.x, y: got.y, pxPerL: got.pxPerL, sha256: createHash('sha256').update(bytes).digest('hex') });
+          cells[lay].push({ step, afterHit: step - hitStep, tick: now.tick, key: got.state, file: png, w: got.w, h: got.h, x: got.x, y: got.y, pxPerL: got.pxPerL, sha256: sha(bytes), draw: got.draw, mask: got.mask });
         }
         await page.evaluate(() => window.riderLevel.flashOffer(null));
       }
@@ -105,7 +150,7 @@ try {
       for (const [lay] of LAYS) rows.push({ flashing: word, lay, flashingBy: by, hz: loaded.hz, field: loaded.field, sameData: loaded.sameData, cells: cells[lay] });
       await context.close();
     }
-    writeFileSync(at(`${OUT}/ride-${key}.json`), `${JSON.stringify({ note: 'MADE BY assets-src/rider/flash-offers.mjs: scratch, never committed.', window: key, name: w.name, width: w.width, height: w.height, painterSha256: painter, browser: version, drawing, replay, base: packBase, boxL: pick.boxL, before: pick.before, after: pick.after, pulseName: PULSE, pulse, flashTicks, hitStep, rows }, null, 1)}\n`);
+    writeFileSync(at(`${OUT}/ride-${key}.json`), `${JSON.stringify({ note: 'MADE BY assets-src/rider/flash-offers.mjs: scratch, never committed.', window: key, name: w.name, width: w.width, height: w.height, painterSha256: painter, sourceSha256, browser: version, drawing, replay, base: packBase, boxL: pick.boxL, before: pick.before, after: pick.after, pulseName: PULSE, pulse, flashTicks, hitStep, rows }, null, 1)}\n`);
     console.log(`${key}: his first hit on step ${hitStep}; ${rows.length} rows of ${rows[0].cells.length} steps; the flash ${flashTicks} steps`);
   }
 } catch (e) {

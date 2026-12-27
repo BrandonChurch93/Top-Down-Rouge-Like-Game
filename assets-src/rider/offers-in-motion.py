@@ -21,23 +21,25 @@ THE WING, today's and the offer: for each length the sums laid end to end over t
 with the picks' sums before and after.
 
 IT STOPS WITH `NOT PROVEN` AND WRITES NOTHING unless, in every window: both rides were cut under the painter as it
-stands; before the hit every row is one picture; each offer's sum of the flash is another picture than today's;
+stands; outside the flash whole cuts match within settings and isolated riders match across settings; each offer's sum of the flash is another picture than today's;
 a sum of the wing that holds no tick of the offer's run is today's, pixel for pixel, and one that holds any is not.
 Each sheet is a JPEG of the picks' quality under the picks' most bytes; the status line stands on each.
 """
 import hashlib
 import json
 import os
+from pathlib import Path
+
+from flash_proof import read_flash
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-PICK = json.load(open(os.path.join(ROOT, 'assets-src/rider/offers-in-motion.json')))
-OFFERS = json.load(open(os.path.join(ROOT, 'assets-src/rider/flash-offers.json')))
-RIDE = json.load(open(os.path.join(ROOT, 'assets-src/mount-destrier/halt-gallop-halt.json')))
+PICK = json.loads((Path(ROOT) / 'assets-src/rider/offers-in-motion.json').read_bytes())
+OFFERS = json.loads((Path(ROOT) / 'assets-src/rider/flash-offers.json').read_bytes())
+RIDE = json.loads((Path(ROOT) / 'assets-src/mount-destrier/halt-gallop-halt.json').read_bytes())
 PROOF = 'assets-src/rider/proof'
-FLASH = 'out/work/rider/flash-offers'
 WING = 'out/work/rider/halt-gallop-halt/over-%s'
 RECORD = f'{PROOF}/offers-in-motion.json'
 STEM = "Dusk Knight - the two offers of the flash at a hit and the wing's one offer as an eye that sums the game's steps would see them, a model, "
@@ -90,19 +92,14 @@ def not_proven(why):
 
 
 def flash_part(key, painter):
-    ride = json.load(open(at(f'{FLASH}/ride-{key}.json')))
+    ride, verified = read_flash(key)
     if ride['painterSha256'] != painter:
-        not_proven(f'{key}: the cuts of the flash are of another painter than the tree\'s')
-    flash, before = ride['flashTicks'], ride['before']
-    hz = ride['rows'][0]['hz']
-    rows, first, todays, on = [], None, {}, None
-    for row in ride['rows']:
+        not_proven(f'{key}: flash painter mismatch')
+    flash, hz = ride['flashTicks'], ride['rows'][0]['hz']
+    rows, todays, on = [], {}, None
+    for row, cells in verified:
         name = f'{key} {row["flashing"]} {row["lay"]}'
-        stills = {c['afterHit']: light(f'{FLASH}/{c["file"]}') for c in row['cells']}
-        if first is None:
-            first = stills
-        if differ(bytes_of(stills[-1]), bytes_of(first[-1])) != 0:
-            not_proven(f'{name}: the step before the hit is not the picture of the first row')
+        stills = {c['afterHit']: TO_LIGHT[np.asarray(c['picture'])] for c in cells}
         sums = []
         for i, ms in enumerate(PICK['eyeMs']):
             steps = round(ms * hz / 1000)
@@ -129,6 +126,12 @@ def flash_part(key, painter):
         rows.append({'flashing': row['flashing'], 'lay': row['lay'], 'unhit': bytes_of(stills[-1]), 'sums': sums,
                      'lightOfTodayOn': sum(steps) / on, 'stepsOfTodayOn': [v / (on / flash) for v in steps],
                      'noise': flash * (max(after) - min(after)) / on})
+    # Apply the record's existing light guards before any sheet can be written.
+    noise = max(r['noise'] for r in rows)
+    measured = {(r['flashing'], r['lay']): r['lightOfTodayOn'] for r in rows}
+    for (mode, lay), share in measured.items():
+        if not noise < share <= measured[mode, TODAY] or (mode == 'reduced' and share >= measured['on', lay]):
+            not_proven(f'{key} {mode} {lay}: flash light outside the measured limits')
     return ride, rows
 
 
@@ -234,6 +237,8 @@ def window(key):
     draw.text((pad, y), STATUS, font=f_text, fill=INK)
     entry = {'window': key, 'name': f_ride['name'], 'width': f_ride['width'], 'height': f_ride['height'], 'hz': hz,
              'flashPainterSha256': f_ride['painterSha256'], 'wingPainterSha256': w_ride['painterSha256'], 'flashTicks': f_ride['flashTicks'], 'hitStep': f_ride['hitStep'],
+             'sourceSha256': f_ride['sourceSha256'], 'field': f_ride['rows'][0]['field'],
+             'flashRideSha256': hashlib.sha256(Path(at(f'out/work/rider/flash-offers/ride-{key}.json')).read_bytes()).hexdigest(),
              'noiseOfTodayOn': noise,
              'flash': [{'flashing': r['flashing'], 'lay': r['lay'], 'lightOfTodayOn': r['lightOfTodayOn'], 'stepsOfTodayOn': r['stepsOfTodayOn'], 'sums': [{k: v for k, v in s.items() if k != 'picture'} for s in r['sums']]} for r in f_rows],
              'run': run,
@@ -265,4 +270,5 @@ def main():
     open(at(RECORD), 'a').write('\n')
 
 
-main()
+if __name__ == '__main__':
+    main()

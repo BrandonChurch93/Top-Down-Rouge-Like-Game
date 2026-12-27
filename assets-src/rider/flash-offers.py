@@ -15,8 +15,8 @@ The colour is READ from src/data/settings.json by its name and typed nowhere her
 driver's, read from the data by its name; the offers are the picks' (flash-offers.json), typed nowhere here.
 IT STOPS WITH `NOT PROVEN` AND WRITES NOTHING unless, in every window:
   - every row is cut on the same steps and ticks (one ride);
-  - on every step before the hit all the rows are ONE picture, pixel for pixel (a picture changes nothing in the
-    state, an offer lays nothing where no hit is, and the setting changes nothing before a hit);
+  - before the hit every row is today's whole picture in its own setting, pixel for pixel;
+  - all six draws agree in pose and placement, and outside the flash the masked scene renders agree too;
   - on every step after the flash each offer's picture is today's, pixel for pixel (an offer ends with the plan's steps);
   - on every step of the flash each offer's picture differs from today's, and the two offers' from each other;
   - no two steps beside each other in a row are the same picture;
@@ -30,12 +30,15 @@ import hashlib
 import json
 import os
 
-from PIL import Image, ImageChops, ImageDraw, ImageFont
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+from flash_proof import read_flash
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-PICK = json.load(open(os.path.join(ROOT, 'assets-src/rider/flash-offers.json')))
+PICK = json.loads((Path(ROOT) / 'assets-src/rider/flash-offers.json').read_bytes())
 PROOF = 'assets-src/rider/proof'
-CUTS = 'out/work/rider/flash-offers'
 RECORD = f'{PROOF}/flash-offers.json'
 NAME = 'HitFlash_rgb'
 STEM = "Dusk Knight - the knight's flash at a hit, two offers beside today's, the game's own stills, "
@@ -71,20 +74,11 @@ def find(node, name):
 
 
 def colour():
-    raw = find(json.load(open(at('src/data/settings.json'))), NAME)
+    raw = find(json.loads(Path(at('src/data/settings.json')).read_bytes()), NAME)
     raw = raw['raw'] if isinstance(raw, dict) else raw
     if not isinstance(raw, str) or len(raw) != 7 or raw[0] != '#':
         raise SystemExit(f'src/data/settings.json holds no colour under {NAME}: {raw!r}')
     return raw, tuple(bytes.fromhex(raw[1:]))
-
-
-def count(picture, rgb):
-    return sum(n for n, c in picture.getcolors(picture.width * picture.height) if c == rgb)
-
-
-def differ(a, b):
-    diff = ImageChops.difference(a, b).convert('L').point(lambda v: 255 if v else 0)
-    return diff.histogram()[255]
 
 
 def not_proven(why):
@@ -101,61 +95,10 @@ def shares(o):
 
 def window(key, word, rgb):
     """One window: its ride read and proved, its two sheets laid. Returns the ride, the record's entry and the sheets (not yet saved)."""
-    ride = json.load(open(at(f'{CUTS}/ride-{key}.json')))
-    want = [(f, lay) for f in PICK['flashing'] for lay in LAYS]
-    if [(r['flashing'], r['lay']) for r in ride['rows']] != want:
-        not_proven(f'{key}: the ride holds the rows {[(r["flashing"], r["lay"]) for r in ride["rows"]]}, the picks {want}')
-    if ride['before'] != PICK['before'] or ride['after'] != PICK['after'] or ride['boxL'] != PICK['boxL']:
-        not_proven(f'{key}: the ride was cut under other picks than these')
+    ride, rows = read_flash(key)
+    first = rows[0][1]
     flash, hit = ride['flashTicks'], ride['hitStep']
-    for o_key, o in PICK['offers'].items():
-        if any(len(xs) != flash for xs in (o['body'], o['light'], o['reduced']['body'], o['reduced']['light'])):
-            not_proven(f'{o_key}: a list of the offer does not hold {flash} shares, the steps of the plan\'s flash')
-    rows, first, todays = [], None, {}
-    for row in ride['rows']:
-        name = f'{key} {row["flashing"]} {row["lay"]}'
-        cells = []
-        for i, c in enumerate(row['cells']):
-            if c['afterHit'] != i - ride['before'] or c['step'] != hit + c['afterHit']:
-                not_proven(f'{name}: cell {i} is step {c["step"]}, {c["afterHit"]} after the hit of step {hit}')
-            picture = Image.open(at(f'{CUTS}/{c["file"]}')).convert('RGB')
-            cells.append({**c, 'picture': picture, 'dataColourPx': count(picture, rgb)})
-        if len(cells) != ride['before'] + flash + ride['after']:
-            not_proven(f'{name}: {len(cells)} steps cut')
-        for i in range(1, len(cells)):
-            cells[i]['pxFromStepBefore'] = differ(cells[i - 1]['picture'], cells[i]['picture'])
-            if cells[i]['pxFromStepBefore'] == 0:
-                not_proven(f'{name}: step {cells[i]["step"]} is the picture of the step before it')
-        if first is None:
-            first = cells
-        if row['lay'] == TODAY:
-            todays[row['flashing']] = cells
-        now = todays[row['flashing']]
-        for i, c in enumerate(cells):
-            if c['tick'] != first[i]['tick']:
-                not_proven(f'{name}: step {c["step"]} is tick {c["tick"]}, and tick {first[i]["tick"]} in the first row')
-            lit = 0 <= c['afterHit'] < flash
-            c['pxFromToday'] = differ(now[i]['picture'], c['picture'])
-            if c['afterHit'] < 0 and differ(first[i]['picture'], c['picture']) != 0:
-                not_proven(f'{name}: step {c["step"]}, before the hit, is not the picture of the first row')
-            if row['lay'] != TODAY and not lit and c['pxFromToday'] != 0:
-                not_proven(f'{name}: {c["pxFromToday"]} px of step {c["step"]}, no step of the flash, differ from today\'s')
-            if row['lay'] != TODAY and lit and c['pxFromToday'] == 0:
-                not_proven(f'{name}: step {c["step"]}, a step of the flash, is today\'s picture')
-            if row['lay'] == TODAY and row['flashing'] == 'on' and lit and c['dataColourPx'] == 0:
-                not_proven(f'{name}: no pixel of {word} on step {c["step"]}, a step of the flash')
-            if row['lay'] == TODAY and row['flashing'] == 'on' and not lit and c['dataColourPx'] != 0:
-                not_proven(f'{name}: {c["dataColourPx"]} px of {word} on step {c["step"]}, no step of the flash')
-        rows.append((row, cells))
-    # the two offers against each other, on every step of the flash, under each value of Flashing
-    offers = [k for k in LAYS if k != TODAY]
-    for f in PICK['flashing']:
-        a, b = (next(cells for row, cells in rows if row['flashing'] == f and row['lay'] == k) for k in offers)
-        for ca, cb in zip(a, b):
-            if 0 <= ca['afterHit'] < flash:
-                cb['pxFromOtherOffer'] = ca['pxFromOtherOffer'] = differ(ca['picture'], cb['picture'])
-                if ca['pxFromOtherOffer'] == 0:
-                    not_proven(f'{key} {f}: the two offers are one picture on step {ca["step"]}')
+    offers = list(PICK['offers'])
 
     pad, gap, line, small = PICK['pad'], PICK['gap'], PICK['line'], PICK['small']
     f_title, f_text, f_bold, f_small = font(PICK['title'], True), font(PICK['type']), font(PICK['type'], True), font(small)
@@ -166,7 +109,7 @@ def window(key, word, rgb):
     if times * 100 != PICK['close'] or times < 2:
         raise SystemExit('the picks\' `close` is no whole count of pixels a pixel')
     hz = rows[0][0]['hz']
-    cap = json.load(open(at('src/world/rider/rig.json')))['look']['flashCap']
+    cap = json.loads(Path(at('src/world/rider/rig.json')).read_bytes())['look']['flashCap']
     row_name = lambda lay: 'TODAY, as the game lays it' if lay == TODAY else PICK['offers'][lay]['name']
     told = [f'{PICK["offers"][k]["name"]}: {shares(PICK["offers"][k])}.' for k in offers]
     cures = [f'{title}.  ' + '   '.join(f'{PICK["offers"][k]["name"].split(":")[0]}: {PICK["offers"][k]["cures"][fault]}.' for k in offers) for fault, title in FAULTS]
@@ -228,8 +171,9 @@ def window(key, word, rgb):
     sheet2, W2, H2 = lay_sheet(title2, common[:3] + told, near, times)
     entry = {'window': key, 'name': ride['name'], 'width': ride['width'], 'height': ride['height'], 'hitStep': hit, 'pxPerL': first[0]['pxPerL'],
              'cell': [cw, ch], 'field': rows[0][0]['field'], 'painterSha256': ride['painterSha256'], 'browser': ride['browser'], 'drawing': ride['drawing'],
+             'sourceSha256': ride['sourceSha256'], 'hz': hz, 'sameData': rows[0][0]['sameData'],
              'rows': [{'flashing': row['flashing'], 'lay': row['lay'], 'flashingBy': row['flashingBy'],
-                       'cells': [{k: c[k] for k in ('step', 'afterHit', 'tick', 'key', 'sha256', 'dataColourPx', 'pxFromStepBefore', 'pxFromToday', 'pxFromOtherOffer') if k in c} for c in cells]}
+                       'cells': [{k: c[k] for k in ('step', 'afterHit', 'tick', 'key', 'sha256', 'file', 'x', 'y', 'w', 'h', 'pxPerL', 'draw', 'mask', 'dataColourPx', 'pxFromStepBefore', 'pxFromToday', 'pxFromOtherOffer') if k in c} for c in cells]}
                       for row, cells in rows]}
     return ride, entry, [(sheet, f'{STEM}{NAMES[key]} at 100 percent - {W}x{H}.jpg', 100), (sheet2, f'{STEM}{NAMES[key]} at {PICK["close"]} percent - {W2}x{H2}.jpg', PICK['close'])]
 
@@ -239,10 +183,13 @@ def main(only):
     keys = [only] if only else PICK['windows']
     made = [window(key, word, rgb) for key in keys]
     rides = [m[0] for m in made]
-    for what in ('flashTicks', 'replay', 'base', 'pulseName', 'pulse'):
+    for what in ('flashTicks', 'replay', 'base', 'pulseName', 'pulse', 'sourceSha256', 'browser', 'drawing'):
         if any(r[what] != rides[0][what] for r in rides):
             not_proven(f'the windows\' rides do not hold one {what}')
     old = json.load(open(at(RECORD))) if only and os.path.exists(at(RECORD)) else None
+    if old and any(w.get('sourceSha256') != rides[0]['sourceSha256'] or w['browser'] != rides[0]['browser']
+                   or w['drawing'] != rides[0]['drawing'] for w in old['windows'] if w['window'] != only):
+        not_proven('cannot mix captures of different sources or browsers')
     windows = [] if old is None else [w for w in old['windows'] if w['window'] != only]
     for ride, entry, sheets, in made:
         key = entry['window']
@@ -262,7 +209,7 @@ def main(only):
         for r in entry['rows']:
             print(f'  {key} {r["flashing"]} {r["lay"]}: of the data\'s colour {[c["dataColourPx"] for c in r["cells"]]}; not today\'s {[c["pxFromToday"] for c in r["cells"]]}')
     windows.sort(key=lambda w: PICK['windows'].index(w['window']))
-    record = {'note': 'MADE BY assets-src/rider/flash-offers.py of the cuts of flash-offers.mjs (scratch, never committed). AN OFFER, NOTHING CUT IN. `dataColourPx`: the pixels of the cell that are the data\'s colour to the bit. `pxFromStepBefore`: the pixels that differ from the cell of the step before in the same row. `pxFromToday`: the pixels that differ from today\'s cell of the same step and the same value of Flashing. `pxFromOtherOffer`: from the other offer\'s. PROVED by the script before it wrote: see its head.',
+    record = {'note': 'MADE BY assets-src/rider/flash-offers.py of the cuts of flash-offers.mjs (scratch, never committed). AN OFFER, NOTHING CUT IN. `dataColourPx`: the pixels of the cell that are the data\'s colour to the bit. `pxFromStepBefore`: the pixels that differ from the cell of the step before in the same row. `pxFromToday`: the pixels that differ from today\'s cell of the same step and the same value of Flashing. `pxFromOtherOffer`: from the other offer\'s. Whole scenes compared within each setting; pose and masked unlit scene (unnamed shapes retained) compared across settings.',
               'status': STATUS, 'quality': PICK['quality'], 'colourName': NAME, 'colourRead': word,
               'pulseName': rides[0]['pulseName'], 'pulse': rides[0]['pulse'], 'flashTicks': rides[0]['flashTicks'],
               'before': PICK['before'], 'after': PICK['after'], 'close': PICK['close'], 'boxL': PICK['boxL'],
@@ -271,4 +218,5 @@ def main(only):
     open(at(RECORD), 'a').write('\n')
 
 
-main(sys.argv[1] if len(sys.argv) > 1 else None)
+if __name__ == '__main__':
+    main(sys.argv[1] if len(sys.argv) > 1 else None)

@@ -71,10 +71,12 @@ def sample(root):
                 if not lit:
                     draw['layers'] = [dict(name=n, x=44, y=40, w=10, h=8, alpha=1)
                                       for n in ('mount-destrier/horse-gallop-3', 'rider/knight')]
-                    draw['isolatedSha256'] = hashlib.sha256(b'synthetic rider').hexdigest()
+                    draw['maskedSha256'] = hashlib.sha256(b'synthetic masked scene').hexdigest()
                 row['cells'].append(dict(step=12+offset, tick=10+i, afterHit=offset, key='gallop-3',
                                          file=path, x=37, y=32, w=26, h=23, pxPerL=10,
                                          sha256=digest(cuts / path), draw=draw))
+                if not lit:
+                    row['cells'][-1]['mask'] = dict(hiddenNames=1, anonymous=[])
     return ride, cuts
 
 
@@ -127,7 +129,12 @@ class FlashProof(unittest.TestCase):
         cell['draw']['pose']['capeRot'] = 1
         self.reject('draw')
         cell['draw']['pose']['capeRot'] = 0
-        cell['draw']['isolatedSha256'] = '0' * 64
+        cell['draw']['layers'][1]['alpha'] = 0.5
+        self.reject('draw')
+        cell['draw']['layers'][1]['alpha'] = 1
+        cell['draw']['maskedSha256'] = '0' * 64
+        self.reject('draw')
+        del cell['draw']['maskedSha256']
         self.reject('draw')
         del cell['draw']
         self.reject('draw')
@@ -135,6 +142,40 @@ class FlashProof(unittest.TestCase):
     def test_missing_row(self):
         self.rows.pop()
         self.reject('rows')
+
+    def test_other_field_and_unverified_data(self):
+        row = self.rows[3]
+        original = row['field']
+        row['field'] = 'another camera'
+        self.reject('alignment')
+        row['field'] = original
+        row['sameData'] = False
+        self.reject('alignment')
+
+    def test_bad_pulse_and_box(self):
+        self.ride['flashTicks'] += 1
+        self.reject('alignment')
+        self.ride['flashTicks'] -= 1
+        self.ride['boxL'][0] -= 1
+        self.reject('alignment')
+
+    def test_identical_rows_cannot_omit_the_mask(self):
+        for row in self.rows:
+            del row['cells'][-1]['mask']
+        self.reject('masked draw')
+
+    def test_adjacent_frames_count_one_blue_unit(self):
+        # Before/after comparisons also check PNG hashes. Here there is no hash
+        # comparison to rescue a rounded-away change between successive steps.
+        for row in self.rows:
+            prev, last = row['cells'][-2:]
+            with Image.open(self.cuts / prev['file']) as im:
+                im.putpixel((1, 1), (36, 36, 37))
+                im.save(self.cuts / last['file'])
+            last['sha256'] = digest(self.cuts / last['file'])
+        for row in self.consume('flash-offers.py'):
+            self.assertEqual(row['cells'][-1]['pxFromStepBefore'], 1)
+        self.assertEqual(len(self.consume('offers-in-motion.py')), len(self.rows))
 
     def test_cut_or_source_substitution(self):
         cell = self.rows[2]['cells'][2]
