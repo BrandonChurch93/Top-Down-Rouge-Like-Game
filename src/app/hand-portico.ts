@@ -332,11 +332,20 @@ export function handPortico(input: Portico,
   if (pct === 100) return decorate(carried);
   if (moving) return decorate(carried);
   // Keep the existing lesson, tool caption and outgoing flight owners.
-  // A dense keyboard deal has no held porch receipt or pointer landing.
+  // A dense deal has no held porch receipt or pointer landing.
   const native = nativeHand(input, pct, later, decorate, project);
-  if (pct !== 125 || !project || input.contact || ui.handDetail || core.review !== null
-      || screen.moment !== HAND_STANDARD.moment || ui.lesson?.device !== 'keys'
+  if (pct !== 125 || !project || ui.handDetail || core.review !== null
+      || screen.moment !== HAND_STANDARD.moment
       || !densePickBlock(layout, core.window(), pct)) return native;
+  // A mouse down changes device before the hit is read. Keep the same
+  // compact rows through press, release and departure, even if another
+  // contact arrives. Only real focus at rest owns a detail strip; the
+  // flight above still needs its own accepted lift.
+  const frame = ui.handMoment, device = ui.lesson?.device;
+  if ((frame?.name === 'rest' || (frame?.name === 'choice' && frame.by === 'pick'))
+      && (device === 'keys' || device === 'mouse_point' || device === 'mouse_hold'))
+    return demandHand(native, state, ui);
+  if (input.contact || ui.lesson?.device !== 'keys') return native;
   const keys = input.keyboard?.();
   return keys?.lastDevice === 'keys' && !keys.mixed ? demandHand(native, state, ui) : native;
 }

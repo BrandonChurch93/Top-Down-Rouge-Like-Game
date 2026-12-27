@@ -9,6 +9,7 @@ import { needOf, wordWidth } from '../../own-words';
 import type { RunUiFacts } from '../../run-moments';
 import { sizeAt } from '../../text-size';
 import { unitsPerPt } from '../../window-rule';
+import { cardFallShare } from '../hand-parts';
 import { captureHandFaces } from './hand-face';
 
 type Offer = ReturnType<typeof captureHandFaces>[number];
@@ -92,7 +93,11 @@ export function demandHand(file: LayoutFile, state: State, ui: RunUiFacts): Layo
       { ...picture, box: [start, middle, pitch, pitch] }, mark,
       { ...rank, box: [rank.box[0], top, rank.box[2], rank.box[3]] }, rule, line);
     const box = row.box!.slice();
-    box[3] -= 3 * pitch + 4 * pad;
+    const trim = 3 * pitch + 4 * pad;
+    box[3] -= trim;
+    // handParts already moved the full-height row. Remove just the
+    // trimmed foot's share of the fall, once, from the entire visible row.
+    if (frame.name === 'choice' && !row.hidden) box[1] -= trim * cardFallShare(frame.parts.cards[i].fall);
     bottom = Math.max(bottom, box[1] + box[3]);
     elements[elements.indexOf(row)] = { ...row, box, children };
   }

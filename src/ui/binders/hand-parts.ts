@@ -181,6 +181,8 @@ const wordSizes = (): readonly number[] => settingNumbers('level_up_heading_scal
 const settling = (share: number): number => WHOLE - (WHOLE - share) ** BEND;
 /** Slow, then fast. */
 const gathering = (share: number): number => share ** BEND;
+/** H2: distance per unit of card height, including for a post-bind trim. */
+export const cardFallShare = (fall: number): number => gathering(fall) * FALL_TO;
 /** Soft at both ends: slow, fast, slow. */
 const soft = (share: number): number => share * share * (BEND - (BEND - WHOLE) * share);
 /** Out and back: none at the start and at the end, the whole in the middle. */
@@ -278,7 +280,7 @@ function drawn(card: LayoutElement, said: CardShare, over: number, steady: boole
   const rest = card.box;
   if (faint.hidden === true || rest === undefined) return faint;
   const [x, y, width, height] = [rest[X]!, rest[Y]!, rest[WIDTH]!, rest[HEIGHT]!];
-  const lower = ((WHOLE - up) * rise + down * FALL_TO) * height;
+  const lower = ((WHOLE - up) * rise + cardFallShare(said.fall)) * height;
   const out = said.pulse === null ? NONE : (steady ? WHOLE : outAndBack(said.pulse)) * PULSE_GROWS * Math.min(width, height);
   if (lower === NONE && out === NONE) return faint;
   const moved: LayoutElement = { ...faint, box: [x - out, y + lower - out, width + out + out, height + out + out] };
