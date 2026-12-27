@@ -1,7 +1,8 @@
 // PC Face uses the keys lesson, but a keys lesson is not a mouse press.
 // Retain only a submitted origin; the ordinary hit path still owns the lift.
 import { views } from '../data/views';
-import { firstArcadePick } from '../ui/binders/g2/hand-arcade-wide';
+import { bindHud } from '../ui/bind';
+import { arcadeDeparture, firstArcadePick } from '../ui/binders/g2/hand-arcade-wide';
 import { demandHand } from '../ui/binders/g2/hand-demand';
 import { arcadePickCue } from '../ui/binders/g2/hand-flight';
 import { densePickBlock } from '../ui/binders/g2/hand-pick-block';
@@ -9,7 +10,7 @@ import { CARD_TOOLS, FIRST_CARD } from '../ui/binders/teach_captions';
 import type { Composed } from '../ui/compose';
 import { HAND_STANDARD } from '../ui/flow';
 import { itemAddress, itemOf } from '../ui/item-art';
-import { loadedLayout, type LayoutFile } from '../ui/layouts';
+import { loadedLayout, type LayoutElement, type LayoutFile } from '../ui/layouts';
 import { blockRect, fullComputerBlock, type Rect } from '../ui/window-rule';
 import type { Core } from './core';
 import { MOUSE_LEFT, MOUSE_MODE } from './inputs/mouse';
@@ -18,6 +19,61 @@ const inside = (a: Rect, b: Rect) => a.x >= b.x && a.y >= b.y
   && a.x + a.width <= b.x + b.width && a.y + a.height <= b.y + b.height;
 const same = (a: Rect, b: Rect) => (['x', 'y', 'width', 'height'] as const)
   .every(k => Math.abs(a[k] - b[k]) < 1e-7);
+
+export function wideMouseBlock(core: Core) {
+  const layout = core.layout(), win = core.window(), hand = core.state()?.run.overlay;
+  return hand?.kind === 'hand' && hand.handNo === 1 && hand.op === 1 && core.ui().lesson?.device === 'keys'
+    && layout.scale === 1 && fullComputerBlock(layout) && win.deviceScale === 1 && !win.touch
+    && core.store.textSizePct() === 100 && core.store.setting(MOUSE_MODE) === 'face'
+    && !core.options().reduceMotion && core.flashing() === views.hitFlashMostPerS.order[0];
+}
+
+// The shortcut starts on the portrait, and the kind sits directly
+// across its path. Share the title column with the element pill rather
+// than moving the well, cutting the flyer or covering either word.
+function clearWell(row: LayoutElement): LayoutElement | null {
+  const kids = row.children;
+  const title = kids?.find(k => k.name.endsWith(' name'))?.box;
+  const key = kids?.find(k => k.part === 'key.square' || k.part === 'key.wide');
+  const kind = kids?.find(k => k.part === 'pill.dark.plain' && k.name.startsWith('badge '));
+  const element = kids?.find(k => k.part === 'pill.pale');
+  if (!kids || !title || !key?.box || !kind?.box || !element?.box) return null;
+  const marks = [key, kind, element];
+  const space = (title[2] - marks.reduce((w, k) => w + k.box![2], 0)) / (marks.length + 1);
+  if (space <= 0 || marks.some(k => k.hidden || k.pin || k.clip || k.box![3] > element.box![3])) return null;
+  const children = kids.slice();
+  let x = title[0] + space;
+  for (const k of marks) {
+    const [, , w, h] = k.box!;
+    children[kids.indexOf(k)] = { ...k, box: [x, element.box[1] + (element.box[3] - h) / 2, w, h] };
+    x += w + space;
+  }
+  return { ...row, children };
+}
+
+function wideDeparture(core: Core, file: LayoutFile, source: LayoutFile, chosen: number) {
+  const state = core.state(), ui = core.ui(), hand = state?.run.overlay;
+  const hud = loadedLayout('hud', 'hud_wave', 'computer', 100);
+  const panel = file.elements.find(e => e.name === 'build strip panel');
+  const rows = file.elements.filter(e => e.role === 'row' && e.name.startsWith('card '));
+  if (!state || hand?.kind !== 'hand' || !hud || !panel || panel.hidden || panel.part !== 'panel.frame'
+      || panel.children?.length !== 1 || panel.children[0].name !== 'build strip'
+      || file.elements.some(e => e.part === 'slot.hud' || e.part === 'slot.hud.final')
+      || rows.length !== hand.cards.length || rows.some((r, i) => r.name !== 'card ' + hand.cards[i].item)) return null;
+  // Bind the actual wave, not the sample centres from the hand strip.
+  const gear = structuredClone(hud.elements.filter(e => /^(weapon|relic) slot /.test(e.name)));
+  bindHud(gear, state);
+  const slots = gear.filter(e => !e.hidden && (e.opacity ?? 1) === 1);
+  if (slots.length !== 12 || new Set(slots.map(e => e.name)).size !== slots.length
+      || slots.some(e => e.pin !== 'top_left' || e.part !== 'slot.hud' || e.clip || e.role || e.control)) return null;
+  const next = arcadeDeparture(file, source, state, ui, core.layout(), slots, hud, rows, false, false, panel);
+  if (!next) return null;
+  const at = next.elements.findIndex(k => k.name === rows[chosen].name);
+  const clear = at >= 0 && clearWell(next.elements[at]);
+  if (!clear) return null;
+  next.elements[at] = clear;
+  return next;
+}
 
 export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: { x: number; y: number },
   fromKeys: boolean, native = false) {
@@ -28,6 +84,8 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
   const dense = (pct === 125 || ((pct === 150 || pct === 100) && !calm && h?.kind === 'hand' && h.handNo === 1
     && h.op === 1 && e.pointerType === 'mouse' && e.button === MOUSE_LEFT)) && densePickBlock(layout, win, pct);
   const plain = dense && pct === 100;
+  const wide = wideMouseBlock(core)
+    && page.items.some(k => k.kind !== 'text' && k.alpha === 1 && k.piece?.part === 'pill.dark');
   const returning = plain && !!ui.lessonsSeen?.includes(FIRST_CARD);
   if (!state || h?.kind !== 'hand' || (h.handNo !== 1 && h.handNo !== 2) || h.op !== 1
       || h.level !== h.handNo + 1 || state.stats.cards !== h.handNo - 1 || state.xp.handsShown !== h.handNo
@@ -37,14 +95,14 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
       || h.cards.some(c => !c.item || !c.isNew || c.rank !== 1 || c.held || (c.kind !== 'weapon' && c.kind !== 'relic'))
       || ui.handMoment?.name !== 'rest' || !!ui.lessonsSeen?.includes(CARD_TOOLS) !== (returning || (dense && h.handNo === 2))
       || !!ui.lessonsSeen?.includes(FIRST_CARD) !== (returning || h.handNo === 2)
-      || (!dense && (layout.scale !== 0.5 || !fullComputerBlock(layout) || win.touch || win.deviceScale !== 1))
+      || (!dense && !wide && (layout.scale !== 0.5 || !fullComputerBlock(layout) || win.touch || win.deviceScale !== 1))
       || !e.isPrimary || e.buttons !== 1 || !Number.isSafeInteger(e.pointerId) || e.pointerId <= 0) return null;
   // From the native keyboard hover, use the same strip and cue exchange
   // as a key lift. Only the dense default needs the compact pass below.
-  const nativeDefault = !dense && pct === 100 && fromKeys && h.handNo === 1
+  const nativeDefault = !dense && pct === 100 && (fromKeys || wide) && h.handNo === 1
     && (!calm || native) && e.pointerType === 'mouse' && e.button === MOUSE_LEFT;
   if (!dense && !nativeDefault && pct !== 150 && !(pct === 125 && fromKeys && h.handNo === 1)) return null;
-  const porch = !dense && h.handNo === 1 && !fromKeys;
+  const porch = !dense && !wide && h.handNo === 1 && !fromKeys;
   const pointer = e.pointerId, turns = core.turnsLaid(), cards = h.cards.slice();
   const hits = page.controls.filter(({ unseen, hit: r }) => !unseen && point.x >= r.x && point.y >= r.y
     && point.x < r.x + r.width && point.y < r.y + r.height);
@@ -96,7 +154,8 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
       // just as the fitted mouse opening already has its own rows.
       // The ordinary opening and Guild return use their native projection,
       // and must still match the submitted picture at the accepted lift.
-      const next = plain ? firstArcadePick(file, layout, state, ui, source, pct, null, win, 'mouse')
+      const next = wide ? wideDeparture(core, file, source, chosen)
+        : plain ? firstArcadePick(file, layout, state, ui, source, pct, null, win, 'mouse')
         : porch || dense ? file : firstArcadePick(file, layout, state, ui, source, pct,
           pct === 150 ? (calm ? 'calm' : 'full') : null, undefined, native ? 'native' : false);
       if (!next) return null;

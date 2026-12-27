@@ -24,6 +24,7 @@ import { kitInset } from '../ui/sheet-inset';
 import { referenceSize, unitsPerPt, type Rect } from '../ui/window-rule';
 import { words } from '../ui/words';
 import type { Core } from './core';
+import { wideMouseBlock } from './hand-mouse-flight';
 import { handPorch, leavingPorch, pcButtons } from './hand-porch';
 import { ownButtons, PAD, padCap, padPlace } from './inputs/gamepad';
 import { capCode, ownKeys, QUICKS, ROW } from './inputs/keyboard';
@@ -357,9 +358,18 @@ export function handPortico(input: Portico,
       return ordinary;
     }
   }
-  if (denseOpening && ui.lesson?.device === 'keys') {
+  const wideRest = firstReading && input.mouse && input.ordinaryMouse && ui.handMoment?.name === 'rest'
+    && wideMouseBlock(core);
+  if ((denseOpening || wideRest) && ui.lesson?.device === 'keys') {
     const live = LiveLesson.geometry(ui.lesson, state, ui);
     if (live?.layout === layout && live.window === core.window() && live.textPct === pct) {
+      // The full-size keys hover already has the centred strip and side
+      // readings. Refit the live ordinary page, not a shortened dense deal.
+      if (wideRest) {
+        const page = wideArcade(file, carried, layout, state, ui);
+        if (page) input.ordinaryMouse!(page);
+        return page ?? carried;
+      }
       // Keep the same short targets through down, hold, miss and lift.
       // Register the page as ordinary, never as a fitted mouse receipt.
       if (input.mouse && input.ordinaryMouse && ui.handMoment?.name === 'rest') {

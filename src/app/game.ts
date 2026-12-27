@@ -123,7 +123,7 @@ import { roomUnderBanner } from '../ui/binders/g2/banner-room';
 import { handQuay } from './hand-quay';
 import { handPortico } from './hand-portico';
 import { layerPickFlight } from './hand-flight-depth';
-import { mouseLaunch } from './hand-mouse-flight';
+import { mouseLaunch, wideMouseBlock } from './hand-mouse-flight';
 import { pressedHandFrame } from './hand-press-feedback';
 import { openingBadges } from './hand-opening-badges';
 import { cancelDeparture, releasePorch } from './hand-porch';
@@ -1965,7 +1965,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       && screen.moment === HAND_STANDARD.moment && keepDenseReturn();
     // Default Text only needs the ordinary rest here. Its verified
     // departure exchanges the stock strip and cue together, below.
-    const byMouse = (pct === 150 || (pct === 100 && facts.handMoment?.name === 'rest' && mixedPickBlock()))
+    const byMouse = (pct === 150 || (pct === 100 && facts.handMoment?.name === 'rest'
+      && (mixedPickBlock() || wideMouseBlock(core))))
       && lay.family === 'computer' && screen.id === HAND_SCREEN
       && screen.moment === HAND_STANDARD.moment && lastDevice === 'pointer' && !fingerLast
       && mouse.at !== null && !core.window().touch && state?.run.overlay?.kind === 'hand'
@@ -3651,7 +3652,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       && (mouseGlass?.dense || (composed && denseReturns.has(composed)));
     const launch = e.pointerType === 'mouse' && e.button === MOUSE_LEFT && !pick && !mouse.out
       && core.screen().id === HAND_SCREEN && (core.store.textSizePct() === 150
-        || (core.store.textSizePct() === 100 && ((mixedPickBlock() && (fromKeys || fromMouse))
+        || (core.store.textSizePct() === 100 && (((mixedPickBlock() || wideMouseBlock(core)) && (fromKeys || fromMouse))
           || ((fromKeys || native) && core.window().deviceScale === 1 && fullPickBlock(core.layout(), core.window()))))
         || (core.store.textSizePct() === 125 && (fromKeys || native || densePickBlock(core.layout(), core.window(), 125)))) && composed
       && submitted?.items === composed.items && samePicture()
