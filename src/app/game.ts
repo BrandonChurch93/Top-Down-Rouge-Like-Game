@@ -652,9 +652,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (!lateKey) passenger.flight = null;
     }
     mouseDown = denseDeparture = null;
-    // A key cannot extend a press. Only a compact mouse choice that
-    // already passed the lift and action gates keeps its picture.
-    if (!lateKey || !mouseFlight?.dense) mouseFlight = null;
+    // A key cannot extend a press. Only an accepted choice can keep its cue.
+    if (!lateKey || !mouseFlight?.keepsOnKey) mouseFlight = null;
     denseTurn = {};
   }
   // THE KEYS AND THE CONTROLLER'S BUTTON ON A CARD OF THE OPEN HAND choose at their lift, as the mouse does
@@ -2021,7 +2020,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (picture && facts.handMoment?.name !== 'rest') {
       const moved = !pc.plan && !driven && !plated && !fades && !troubled && !owedBefore && table === null
         && facts === core.ui() && state === core.state() && !pick && !mouse.out
-        && (picture.dense && lastDevice === 'keys' ? !fingerLast && mouse.at !== null && mouseFree(true, true, silent) : flightClear(silent))
+        && (picture.keepsOnKey && lastDevice === 'keys' ? !fingerLast && mouse.at !== null && mouseFree(true, true, silent) : flightClear(silent))
         && forms.state(lay.family, pct) === 'held' && picture.project(laid, room.file, departing);
       if (moved) { laid = moved; mouseMotion = true; }
       else retireFlight();
@@ -4069,7 +4068,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
           }
           focus.press(core.screen(), hit.id); pressedOn(hit.id);
           const action = core.act(hit.id, was.along);
-          if (mouseFlight?.dense && action !== 'input') mouseFlight = null;
+          if (mouseFlight?.keepsOnKey && action !== 'input') mouseFlight = null;
           if (silent && action !== 'input') silent.flight = null;
         }
         if (hit === null) retired?.(was, at);

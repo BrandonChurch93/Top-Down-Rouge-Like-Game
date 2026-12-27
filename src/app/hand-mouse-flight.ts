@@ -117,6 +117,8 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
       const cue = arcadePickCue(m, state, layout, gear, face, hud);
       return cue && { ...file, elements: [...file.elements, ...cue] };
     };
-    return { dense, project };
+    // A late key cannot supply the native large calm stroke. Keep its
+    // verified mouse projection, without treating the hand as dense.
+    return { dense, project, keepsOnKey: dense || (native && pct === 150 && calm) };
   };
 }
