@@ -171,6 +171,45 @@ function aroundHeader(row: LayoutElement, art: LayoutElement, cue: LayoutElement
   return { ...cue, box: [cx - width / 2, cy - width / 2, width, width] };
 }
 
+// The native upright Lance has two stacked tags and a kind over its
+// well. Take the gap between the first two columns. Use the resting
+// ink for both walls, even after the neighbouring face has fallen.
+function pastRim(row: LayoutElement, next: LayoutElement, art: LayoutElement, cue: LayoutElement, t: number) {
+  if (!row.box || !next.box || !art.box || !cue.box || cue.pin || !(t > 0 && t < 1)) return cue;
+  const [ax, ay, size, height] = art.box, [x, y, w, h] = cue.box;
+  const fromX = row.box[0] + ax + size / 2, fromY = row.box[1] + ay + height / 2;
+  const above = (face: LayoutElement) => face.children?.flatMap(e =>
+    !e.hidden && e.text_key && e.box && e.box[1] + e.box[3] <= ay ? [e.box] : []) ?? [];
+  const own = above(row), other = above(next);
+  if (!own.length || !other.length || height !== size || w !== h) return cue;
+  const right = row.box[0] + Math.max(...own.map(b => b[0] + b[2]));
+  const left = next.box[0] + Math.min(...other.map(b => b[0]));
+  const gap = handInputs.rule.rows_clear_pt, lane = (right + left) / 2;
+  const side = left - right - 2 * gap, radius = lane - fromX;
+  const clear = row.box[1] + Math.min(...own.map(b => b[1])) - side / 2 - gap;
+
+  // Undo only the interpolation, retaining the cue's validated HUD
+  // inset and clock. Leave the final approach vertical over the vacancy.
+  const smooth = (v: number) => v * v * (3 - 2 * v);
+  const share = smooth(t), end = size + (w - size) / share;
+  const toX = fromX + (x + w / 2 - fromX) / share;
+  const toY = fromY + (y + h / 2 - fromY) / share;
+  const aligned = toY + 2 * end;
+  if (!(size > side && side > end && end > 0 && radius > 0 && fromY - radius > clear
+      && clear > aligned && toX < lane)) return cue;
+
+  // A quarter circle joins the upward leg tangentially. Lose width
+  // on the way across, before rising past Weapon, not on the way back.
+  const arc = radius * Math.PI / 2;
+  const travel = (arc + fromY - radius - toY) * share;
+  const angle = Math.min(travel / radius, Math.PI / 2), across = Math.sin(angle);
+  const cy = fromY - radius * (1 - Math.cos(angle)) - Math.max(0, travel - arc);
+  const rise = Math.max(0, clear - cy);
+  const cx = fromX + radius * across + (toX - lane) * smooth(Math.min(1, rise / (clear - aligned)));
+  const width = side + (size - side) * (1 - across) ** 2 + (end - side) * smooth(rise / (clear - toY));
+  return { ...cue, box: [cx - width / 2, cy - width / 2, width, width] };
+}
+
 // On the first upright deal the Lance's New sits inside the face, above
 // the well. Both row and flight are block-relative; the pill is row-local.
 function keepNewAboveFlight(row: LayoutElement, flight: LayoutElement): LayoutElement {
@@ -280,7 +319,8 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
   const fallRoom = sideways ? body.filter(e => e.kind === 'tool' && !e.hidden && e.box)
     .reduce((top, e) => Math.min(top, e.box![1]), Infinity) - handInputs.rule.rows_clear_pt : null;
   const roots = [...field, { ...shade }, ...gear, ...body];
-  const firstUpright = !sideways && !returning && pct === 100 && uprightCarrier(core.window(), layout) !== null;
+  const carrier = !sideways && !returning && pct === 100 ? uprightCarrier(core.window(), layout) : null;
+  const firstUpright = carrier !== null;
   let launched = false;
   return (ordinary: LayoutFile, file: LayoutFile, touch: boolean): LayoutFile => {
     const now = core.ui(), f = now.handMoment;
@@ -354,6 +394,8 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
       return row ? { ...e, opacity: row.hidden ? 0 : row.opacity ?? 1 } : e;
     });
     if (firstUpright && cards[index].item === 'knight_lance' && f.parts.flight !== null && cue.length === 1) {
+      if (carrier === 'zero' && index === 0 && rows.length === 3)
+        cue[0] = pastRim(chosen, rows[1], art[0], cue[0], f.parts.flight);
       const at = roots.indexOf(chosen);
       painted[at] = keepNewAboveFlight(painted[at], cue[0]);
     }
