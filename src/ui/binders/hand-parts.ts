@@ -179,6 +179,8 @@ const wordSizes = (): readonly number[] => settingNumbers('level_up_heading_scal
 
 /** Fast, then settling. */
 const settling = (share: number): number => WHOLE - (WHOLE - share) ** BEND;
+/** H1: remaining distance below rest, even while a seat waits unlit. */
+export const cardRiseShare = (progress: number): number => (WHOLE - settling(progress)) * RISE_FROM;
 /** Slow, then fast. */
 const gathering = (share: number): number => share ** BEND;
 /** H2: distance per unit of card height, including for a post-bind trim. */
