@@ -102,7 +102,12 @@ export function demandHand(file: LayoutFile, state: State, ui: RunUiFacts, openi
     const kindY = rim[1] + rim[3] + gap;
     const pairY = kindY + h + gap;
     const titleY = pairY + pitch + gap;
-    const rankY = titleY + title.box[3] + gap;
+    // The pulse adds the same fractional offset to ribbon and rule.
+    // Count back from the rule so repeated additions cannot round an
+    // exact fit past it. Four gaps precede the rank; leave all spare after them.
+    const rankY = opening === 100 && frame.name === 'choice' && frame.parts.cards[i].pulse !== null
+      ? y - (spare - 4 * gap) - rank.box[3]
+      : titleY + title.box[3] + gap;
     if (gap <= 0 || w > title.box[2] || rankY + rank.box[3] + gap > y) return file;
     children[children.indexOf(kind)] = { ...kind, box: [axis - w / 2, kindY, w, h] };
     mark.box = [start + pitch, pairY, wide, pitch];
