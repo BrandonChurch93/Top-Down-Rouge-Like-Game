@@ -277,14 +277,14 @@ async function ride(route: Route, target: number, calm: boolean, dpr = 1.5, edge
             .length === 1, 'effect ' + i);
         }
         check(step, badges.length === count, 'rank copies');
-        const cue = !pointerOrigin && flying;
-        check(step, p.art.length === source + Number(cue), 'art count');
-        if (cue) {
+        check(step, p.art.length === source + Number(flying), 'art count');
+        if (pointerOrigin && source) check(step, !!p.art[0]?.clear && matches(p.art[0].box, origin), 'mouse source');
+        if (flying) {
           const copy = p.art[source];
           check(step, !!copy?.clear && copy.alpha === 1 && (step !== fly || matches(copy.box, origin)), 'flight');
           if (step === land) landing = copy?.box;
         }
-        check(step, calm && !pointerOrigin ? p.rings.length === 1 && matches(p.rings[0], before.slots[no])
+        check(step, calm ? p.rings.length === 1 && matches(p.rings[0], before.slots[no])
           : p.rings.length === 0, 'slot');
       }
       frame();
@@ -295,7 +295,7 @@ async function ride(route: Route, target: number, calm: boolean, dpr = 1.5, edge
         .toEqual([true, before.slots, 1, [], 0, 1]);
       const end = hud.art[0].box;
       expect(hud.art[0].clear && hud.art[0].alpha === 1 && inside(end, hud.slots[no])).toBe(true);
-      if (!pointerOrigin && !calm) check(land, !!landing && matches(landing, end), 'handoff');
+      if (!calm) check(land, !!landing && matches(landing, end), 'handoff');
       expect(state.charges).toEqual(charges);
       if (no === target) break;
     }

@@ -3,6 +3,7 @@
 import { views } from '../data/views';
 import { firstArcadePick } from '../ui/binders/g2/hand-arcade-wide';
 import { arcadePickCue } from '../ui/binders/g2/hand-flight';
+import { densePickBlock } from '../ui/binders/g2/hand-pick-block';
 import { CARD_TOOLS, FIRST_CARD } from '../ui/binders/teach_captions';
 import type { Composed } from '../ui/compose';
 import { HAND_STANDARD } from '../ui/flow';
@@ -20,27 +21,29 @@ const same = (a: Rect, b: Rect) => (['x', 'y', 'width', 'height'] as const)
 export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: { x: number; y: number },
   fromKeys: boolean) {
   const state = core.state(), h = state?.run.overlay, ui = core.ui(), layout = core.layout(), win = core.window();
+  const pct = core.store.textSizePct();
+  const dense = pct === 125 && densePickBlock(layout, win, pct);
+  const calm = core.options().reduceMotion;
   if (!state || h?.kind !== 'hand' || (h.handNo !== 1 && h.handNo !== 2) || h.op !== 1
       || h.level !== h.handNo + 1 || state.stats.cards !== h.handNo - 1 || state.xp.handsShown !== h.handNo
       || state.xp.level !== h.level || state.xp.handQueue.length || state.run.gateTick < h.inputFrom
       || state.meta.start.loan != null || state.build.weapons.length !== h.handNo || state.build.relics.length
       || state.build.weapons.some(w => w.rank !== 1) || h.cards.length !== 3
       || h.cards.some(c => !c.item || !c.isNew || c.rank !== 1 || c.held || (c.kind !== 'weapon' && c.kind !== 'relic'))
-      || ui.handMoment?.name !== 'rest' || ui.lessonsSeen?.includes(CARD_TOOLS)
+      || ui.handMoment?.name !== 'rest' || !!ui.lessonsSeen?.includes(CARD_TOOLS) !== (dense && h.handNo === 2)
       || !!ui.lessonsSeen?.includes(FIRST_CARD) !== (h.handNo === 2)
-      || layout.scale !== 0.5 || !fullComputerBlock(layout) || win.touch || win.deviceScale !== 1
+      || (!dense && (layout.scale !== 0.5 || !fullComputerBlock(layout) || win.touch || win.deviceScale !== 1))
       || !e.isPrimary || e.buttons !== 1 || !Number.isSafeInteger(e.pointerId) || e.pointerId <= 0) return null;
-  const pct = core.store.textSizePct();
-  if (pct !== 150 && !(pct === 125 && fromKeys && h.handNo === 1)) return null;
-  const porch = h.handNo === 1 && !fromKeys;
+  if (!dense && pct !== 150 && !(pct === 125 && fromKeys && h.handNo === 1)) return null;
+  const porch = !dense && h.handNo === 1 && !fromKeys;
   const pointer = e.pointerId, turns = core.turnsLaid(), cards = h.cards.slice();
   const hits = page.controls.filter(({ unseen, hit: r }) => !unseen && point.x >= r.x && point.y >= r.y
     && point.x < r.x + r.width && point.y < r.y + r.height);
   const row = hits[0];
-  if (hits.length !== 1 || !row.enabled) return null;
+  if (hits.length !== 1 || !row.enabled || (dense && !same(row.drawn, row.hit))) return null;
   const chosen = cards.findIndex((c, i) => row.id === 'card:' + i && row.name === 'card ' + c.item);
   const card = cards[chosen];
-  if (!card?.item || card.kind !== 'weapon' || state.build.weapons.some(w => w.item === card.item)) return null;
+  if (!card?.item || (!dense && card.kind !== 'weapon') || state.build.weapons.some(w => w.item === card.item)) return null;
   const address = itemAddress(card.item);
   const portrait = (items: Composed['items']) => items.filter(k => k.kind !== 'text' && k.art?.address === address
     && k.alpha === 1 && k.art.fit === 'contain' && !k.art.darken && !k.turn && !k.fade && !k.ends
@@ -54,7 +57,8 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
     && core.window() === win && core.layout() === layout && turns === core.turnsLaid()
     && core.screen().id === HAND_STANDARD.id && core.screen().moment === HAND_STANDARD.moment
     && core.store.textSizePct() === pct && core.store.setting(MOUSE_MODE) === 'face'
-    && !core.options().reduceMotion && core.flashing() === views.hitFlashMostPerS.order[0]
+    && core.options().reduceMotion === calm && (!calm || dense)
+    && core.flashing() === views.hitFlashMostPerS.order[calm ? 1 : 0]
     && !core.fixed() && !core.holding() && !core.halted() && !core.asking() && !core.banner() && !core.fading()
     && core.review === null && !core.refused() && !core.formRefused() && !state.run.pause && !state.run.end
     && !state.run.frozen && !h.banishAsk && ui.lesson?.device === 'keys' && !ui.controllerLost && !ui.handDetail
@@ -68,17 +72,18 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
     if (held.length !== 1 || !same(origin, held[0].rect)) return null;
     const gate = state.run.gateTick;
     let last = -1;
-    return (file: LayoutFile, source: LayoutFile, departing: boolean) => {
+    const project = (file: LayoutFile, source: LayoutFile, departing: boolean) => {
       const m = ui.handMoment;
-      if (!live() || porch !== departing || ui.handFocus || state.run.gateTick !== gate
+      if (!live() || (porch || dense) !== departing || ui.handFocus || state.run.gateTick !== gate
           || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'computer', pct)
-          || m?.name !== 'choice' || m.by !== 'pick' || m.chosen !== chosen || m.parts.slotLit || m.parts.swap
+          || m?.name !== 'choice' || m.by !== 'pick' || m.chosen !== chosen || m.parts.slotLit !== calm || m.parts.swap
           || m.step === null || m.step < last || m.before?.length !== cards.length
           || cards.some((c, i) => c !== m.before![i])) return null;
-      // Only a fitted mouse opening carries its own rows and caption.
+      // The dense projection already carries its compact rows and caption,
+      // just as the fitted mouse opening already has its own rows.
       // The ordinary opening and Guild return use their native projection,
       // and must still match the submitted picture at the accepted lift.
-      const next = porch ? file : firstArcadePick(file, layout, state, ui, source, pct, pct === 150 ? 'full' : null);
+      const next = porch || dense ? file : firstArcadePick(file, layout, state, ui, source, pct, pct === 150 ? 'full' : null);
       if (!next) return null;
       const rows = next.elements.filter(k => k.role === 'row' && k.name === row.name);
       const face = rows[0], pictures = face?.children?.filter(k => k.picture && itemOf(k.picture) === card.item);
@@ -86,12 +91,13 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
       const [dx, dy, width, height] = pictures[0].box;
       if (!same(origin, blockRect(layout, { x: face.box[0] + dx, y: face.box[1] + dy, width, height }))) return null;
       last = m.step;
-      if (!porch) return next;
-      const hud = loadedLayout('hud', 'hud_wave', 'computer', 150);
+      if (!porch && !dense) return next;
+      const hud = loadedLayout('hud', 'hud_wave', 'computer', pct);
       const gear = file.elements.filter(k => k.part === 'slot.hud' || k.part === 'slot.hud.final');
       if (!hud || gear.length !== 12 || file.elements.some(k => / (in flight|settled|slot lit)$/.test(k.name))) return null;
       const cue = arcadePickCue(m, state, layout, gear, face, hud);
       return cue && { ...file, elements: [...file.elements, ...cue] };
     };
+    return { dense, project };
   };
 }
