@@ -1944,7 +1944,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (denseDeparture && screen.id !== HAND_SCREEN) denseDeparture = null;
     const densePointer = pct === 150 && lastDevice === 'pointer' && screen.id === HAND_SCREEN
       && screen.moment === HAND_STANDARD.moment && keepDenseReturn();
-    const byMouse = pct === 150 && lay.family === 'computer' && screen.id === HAND_SCREEN
+    // Default Text only needs the ordinary rest here. Its verified
+    // departure exchanges the stock strip and cue together, below.
+    const byMouse = (pct === 150 || (pct === 100 && facts.handMoment?.name === 'rest' && mixedPickBlock()))
+      && lay.family === 'computer' && screen.id === HAND_SCREEN
       && screen.moment === HAND_STANDARD.moment && lastDevice === 'pointer' && !fingerLast
       && mouse.at !== null && !core.window().touch && state?.run.overlay?.kind === 'hand'
       && state.run.overlay.handNo === 1 && state.run.overlay.op === 1;
@@ -3579,6 +3582,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       && (mouseGlass?.dense || (composed && denseReturns.has(composed)));
     const launch = e.pointerType === 'mouse' && e.button === MOUSE_LEFT && !pick && !mouse.out
       && core.screen().id === HAND_SCREEN && (core.store.textSizePct() === 150
+        || (core.store.textSizePct() === 100 && mixedPickBlock() && (fromKeys || fromMouse))
         || (core.store.textSizePct() === 125 && (fromKeys || densePickBlock(core.layout(), core.window(), 125)))) && composed
       && submitted?.items === composed.items && samePicture()
       && (fromKeys ? keysThere && !fingerLast && !mouse.held && !fittedFirstHands.has(composed)
