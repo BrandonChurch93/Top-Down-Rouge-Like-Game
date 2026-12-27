@@ -250,7 +250,7 @@ it('keeps the earned landscape row and carries Lance then Longbow to the next co
       check('halo positions', depths.length === visible.length && depths.every((d, j) => same(d.rect, visible[j].rect)));
       let vertex = 0, indexCount = 0;
       for (const { rect, alpha } of visible) {
-        const raw = levelUpPip(m.parts.pipBreath!, { x: centre(rect), y: rect.y + rect.height / 2, size: rect.width }, c.flashing())!;
+        const raw = levelUpPip(m.parts.pipBreath!, { x: centre(rect), y: rect.y + rect.height / 2, size: rect.width }, c.flashing() as 'on')!;
         const expected = lightsArrays({ ...raw, strength: raw.strength.map(v => v * alpha) });
         for (const key of ['positions', 'uvs'] as const)
           check('pip ' + key, expected[key].every((v, i) => mesh.geometry[key][vertex + i] === v));
