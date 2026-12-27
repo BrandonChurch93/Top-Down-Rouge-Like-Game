@@ -355,7 +355,19 @@ it('PC150 mouse: earned Blight and Bell fly from the held card under its labels 
         }
         if (cue) moved.add(cue);
         for (const item of moved) expect(raw.items.includes(item)).toBe(true);
-        expect(page.items.filter(k => !moved.has(k))).toEqual(raw.items.filter(k => !moved.has(k)));
+        if (no === 1 && step === -1) {
+          // Only the painter sees the held rim. The flight source must stay unpressed.
+          const rims = raw.items.flatMap(k => k.kind === 'rect' && k.alpha > 0
+            && k.piece?.part.startsWith('card.frame.') && same(k.rect, owner.drawn) ? [k] : []);
+          expect(rims).toHaveLength(1);
+          const rim = rims[0];
+          expect(rim.piece!.state).toBeUndefined();
+          expect(page.items.filter(k => k.kind !== 'text' && k.piece?.state === 'pressed')).toHaveLength(1);
+          const held = { ...rim, piece: { ...rim.piece, state: 'pressed' } };
+          expect(page.items).toStrictEqual(raw.items.map(k => k === rim ? held : k));
+        } else {
+          expect(page.items.filter(k => !moved.has(k))).toEqual(raw.items.filter(k => !moved.has(k)));
+        }
         trace.push({ step, depths: page.depths, cap: cap.rect, light, cue: cue?.rect, hits, owner: owner.name, source: source.rect,
           order: [index(source), cue ? index(cue) : null], marks: pairs.map(({ plate, text }) =>
             [clean(text.text), index(plate), index(text), plate.rect, text.rect]),

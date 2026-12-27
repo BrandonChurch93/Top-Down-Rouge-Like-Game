@@ -12,6 +12,7 @@ import { bayCue } from './hand-bay-cue';
 import { grottoEntrance } from '../ui/binders/g2/hand-grotto';
 import { LiveLesson } from '../ui/run-moments';
 import { referenceSize } from '../ui/window-rule';
+import inputs from '../ui/lay-hand.inputs.json';
 import { denseRefit, fittedPick, fittedPress, rememberRefit } from './hand-fitted-pick';
 import { cloisterField } from '../ui/binders/g2/hand-cloister';
 import { xpNeed } from '../sim/cards/xp';
@@ -19,7 +20,7 @@ import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from '../ui/b
 import { paidChoice, paidGuard, paidHand, reflowPair, traceryChoice, traceryEntrance } from '../ui/binders/g2/hand-tracery';
 import { compose, type ComposeOptions } from '../ui/compose';
 import { HAND_STANDARD } from '../ui/flow';
-import { loadedLayout, type LayoutFile } from '../ui/layouts';
+import { loadedLayout, type LayoutElement, type LayoutFile } from '../ui/layouts';
 import { readingRims } from './hand-cistern';
 import { earnedPress, idleFinger, pressedTool, secondDeal } from './hand-marginalia';
 import { armMerlon } from './hand-merlon';
@@ -40,6 +41,36 @@ function crossing(from: number[], to: number[], floor: number, rim: number, t: n
     return path[i].map((v, j) => v + (path[i + 1][j] - v) * distance / length);
   }
   return to;
+}
+
+// When the bay is already under its home, carry the centre straight up
+// past the rim instead of spending part of the lift travelling sideways.
+function nearLift(row: LayoutElement, from: number[], to: number[], slotWidth: number, floor: number, t: number) {
+  const [left, top, w, h] = from, [x, y, width, height] = to;
+  const start = left + w / 2, home = x + width / 2;
+  if (!row.box || Math.abs(start - home) >= width / 2) return null;
+  const tags = (row.children ?? []).flatMap(e => e.box && e.box[1] < 0 ? [e.box] : []);
+  if (!tags.length) return null;
+  const gap = inputs.rule.rows_clear_pt;
+  const edge = row.box[0] + Math.min(...tags.map(b => b[0]));
+  const bottom = row.box[1] + Math.max(...tags.map(b => b[1] + b[3]));
+  const rim = row.box[1] + Math.min(...tags.map(b => b[1]));
+  const aisle = Math.min(start, edge - gap - slotWidth / 2);
+  const entry = bottom + gap + height / 2, exit = rim - gap - height / 2;
+  const dock = floor + gap + height / 2;
+  const cy = top + h / 2, room = cy - entry, loss = (h - height) / 2;
+  if (room <= loss || loss <= 0 || aisle < width / 2 || exit <= dock) return null;
+
+  const ease = (u: number) => u * u * (3 - 2 * u);
+  const rise = (cy - y - height / 2) * ease(t);
+  // Half-height initially falls at the rate of ascent, then more slowly:
+  // the top never dips, and shrink and drift both stop at the tag boundary.
+  const remaining = Math.max(0, 1 - rise / room) ** (room / loss);
+  const bw = width + (w - width) * remaining, bh = height + (h - height) * remaining;
+  const centre = cy - rise;
+  const turn = ease(Math.max(0, Math.min(1, (exit - centre) / (exit - dock))));
+  const cx = aisle + (start - aisle) * remaining + (home - aisle) * turn;
+  return [cx - bw / 2, centre - bh / 2, bw, bh];
 }
 
 // Only the paid opening at reference size. Keep the live field and
@@ -76,8 +107,9 @@ function openingChoice(file: LayoutFile, d: Parameters<typeof tablet>[1]): Layou
     const from = [row.box[0] + x, row.box[1] + y, w, height];
     const floor = Math.max(...slots.map(e => e.box![1] + e.box![3]));
     const rim = row.box[1] + Math.min(...(row.children ?? []).map(e => e.box?.[1] ?? 0));
+    const lift = denseOpening(core) ? nearLift(row, from, to, target.about[2], floor, t) : null;
     elements.push({ name: art.name + ' in flight', picture: art.picture, fit: 'contain',
-      box: crossing(from, to, floor, rim, t) });
+      box: lift ?? crossing(from, to, floor, rim, t) });
   } else if (m.step >= ticksOf(settingNumber('level_up_choice_fly_from_s') + settingNumber('level_up_choice_fly_s'))) {
     const settled = settledPicture(m, state, elements, hud, art, target);
     if (!settled) return file;
@@ -283,7 +315,7 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
   if (core.layout().family === 'ipad' && facts.handMoment?.name === 'entrance'
       && h?.kind === 'hand' && h.handNo === 1 && h.op === 1 && options.overScene
       && options.deviceScale === core.window().deviceScale
-      && (animated || pct === 125 || (!core.options().reduceMotion && denseOpening(core)))) {
+      && (animated || pct === 125 || denseOpening(core))) {
     const entry = traceryEntrance(ordinary, draw);
     if (entry) return { fitted: null, ordinary: entry.ordinary, idleTouch: entry.idleTouch };
   }

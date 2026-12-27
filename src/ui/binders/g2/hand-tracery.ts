@@ -329,7 +329,7 @@ function singleRecipeMate(core: Core, cards: PaidCard[]) {
   return mates[0]!;
 }
 
-function fit(ordinary: File, draw: Draw, projecting = false, entering = false, paid?: Redraw) {
+function fit(ordinary: File, draw: Draw, projecting = false, entering: false | 'standard' | 'calmDense' = false, paid?: Redraw) {
   const { core, room, facts, view, flashing, state } = draw;
   const hand = state?.run.overlay, source = room.file, lay = core.layout(), m = facts.handMoment;
   const screen = core.screen(), pct = core.store.textSizePct();
@@ -371,7 +371,12 @@ function fit(ordinary: File, draw: Draw, projecting = false, entering = false, p
   if (sibling(screen.moment) !== source) return null;
   // Measure before the stagger hides later cards. No replacement moment
   // enters the core, the carried-page comparison or the receipt.
-  const restFacts = { ...facts, handDetail: null, handMoment: entering || moving ? null : m };
+  // At the last locked step the rules' guard can already be open. A
+  // frameless dense bind can then choose its own two-plate still. Measure
+  // the actual, fully lit calm frame instead; its faces are already home.
+  const calmDense = entering === 'calmDense';
+  const measureStill = moving || (entering && !(calmDense && m.parts.tools === 1));
+  const restFacts = { ...facts, handDetail: null, handMoment: measureStill ? null : m };
   const rest = bound(screen.id, source, state, restFacts, true, sibling, view, flashing);
   const pair = platesOf(structuredClone(teacher.elements)), old = platesOf(rest.elements);
   const owed = handRoom(base);
@@ -484,10 +489,18 @@ function fit(ordinary: File, draw: Draw, projecting = false, entering = false, p
     'presenter', true, () => {}) : carriedSheet ? { ...rest, elements: [...rest.elements, carriedSheet] } : rest;
   if (missing || !same(ordinary, carried)) return null;
   const firstPlate = platesOf(roots)[0]!.plate;
+  if (calmDense) {
+    // Show the measured tools line without offering it to carriedCredit.
+    // Only the fresh rest submission can earn the pair. The teacher was
+    // cloned above; keep its own type, plate and localized wording.
+    const preview = pair[1]!.lines[0]!;
+    preview.text = words(CARD_TOOLS);
+    delete preview.text_key;
+  }
   const elements = roots.flatMap(e => {
     // Entry has not earned the lower lesson yet. A paid swap redraws
     // the same open hand: its submitted pair stays while the faces fade.
-    if (e === firstPlate) return entering ? [upper] : [upper, lower];
+    if (e === firstPlate) return entering === 'standard' ? [upper] : [upper, lower];
     if (e.depth === HAND_DEPTHS.rest) return [shade, e];
     if (e.depth === HAND_DEPTHS.overWords) return [e, pill];
     if (e.name.startsWith('title banner ') && e !== heading) return [];
@@ -622,7 +635,7 @@ function nativeRows(ordinary: File, d: Draw, pair?: E[], aisle?: File) {
 function fixedEntrance(d: Draw) {
   const { core, room } = d, win = core.window(), lay = core.layout(), k = win.deviceScale;
   const { top, right, bottom, left } = win.insets;
-  return core.store.textSizePct() === handRoomPct() && !core.options().reduceMotion
+  return core.store.textSizePct() === handRoomPct()
     && !core.windowPending() && core.turnsLaid() === 0 && win.touch && (k === 1 || k === ref.pxPerPt)
     && top === 0 && right === 0 && bottom === 0 && left === 0
     && win.width === ref.width * k && win.height === ref.height * k
@@ -644,11 +657,14 @@ export function traceryEntrance(ordinary: File, draw: Draw) {
       || hand.cards.some(c => c.held || !c.item || !c.isNew || c.item === state.meta.start.loan)) return null;
   const live = LiveLesson.geometry(facts.lesson, state, facts), input = draw.command();
   const native = nativeTablet(draw) && partners(core, hand.cards);
-  const rowsOnly = !native && fixedEntrance(draw) && hand.cards.length === settingNumber('hand_size')
+  const fixed = !native && fixedEntrance(draw) && hand.cards.length === settingNumber('hand_size')
     && hand.cards.every(c => c.rank === FIRST) && m.before === null && m.by === null && m.chosen === null && m.parts.swap === null;
+  const rowsOnly = fixed && !core.options().reduceMotion;
+  const calmDense = fixed && core.options().reduceMotion && core.window().deviceScale === ref.pxPerPt
+    && !bossStands(state);
   if (!live || live.layout !== core.layout() || live.window !== core.window()
-      || live.textPct !== (native || rowsOnly ? handRoomPct() : 125)
-      || (!rowsOnly && live.window.deviceScale !== 1)
+      || live.textPct !== (native || rowsOnly || calmDense ? handRoomPct() : 125)
+      || (!rowsOnly && !calmDense && live.window.deviceScale !== 1)
       || !idle(input) || input.touch?.on !== null || !continuity(draw, input)) return null;
   // The quiet entrance shares one fade. Require the actual resting
   // positions and heading, never turn a moving deal into a still.
@@ -657,8 +673,14 @@ export function traceryEntrance(ordinary: File, draw: Draw) {
     if ((words && (words.fall !== 1 || words.scale !== 1)) || m.parts.roll !== 1
         || m.parts.tools !== light || m.parts.cards.some(c => c.rise !== 1 || c.light !== light)) return null;
   }
-  const laid = native || rowsOnly ? nativeRows(ordinary, draw) : fit(ordinary, draw, false, true);
+  const laid = native || rowsOnly ? nativeRows(ordinary, draw)
+    : fit(ordinary, draw, false, calmDense ? 'calmDense' : 'standard');
   if (!laid) return null;
+  if (calmDense) {
+    const shown = replaceCovered(laid, draw, [FIRST_CARD, CARD_TOOLS]);
+    if (shown === laid) return null;
+    return { ordinary: shown, idleTouch: input.touch };
+  }
   return { ordinary: laid, idleTouch: rowsOnly ? null : input.touch };
 }
 

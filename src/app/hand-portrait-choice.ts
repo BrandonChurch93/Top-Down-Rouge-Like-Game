@@ -2,7 +2,7 @@ import { views } from '../data/views';
 import { bindHud, bossStands, each } from '../ui/bind';
 import { arcadePickCue } from '../ui/binders/g2/hand-flight';
 import { handCards } from '../ui/binders/hand-parts';
-import { clerestoryLook } from '../ui/binders/level_up';
+import { clerestoryLook, uprightCarrier } from '../ui/binders/level_up';
 import { CARD_TOOLS, FIRST, FIRST_CARD, HAND_MOMENTS, lessonsOf } from '../ui/binders/teach_captions';
 import { boundHandFrame } from '../ui/bound';
 import { HAND_STANDARD } from '../ui/flow';
@@ -170,6 +170,21 @@ function aroundHeader(row: LayoutElement, art: LayoutElement, cue: LayoutElement
   return { ...cue, box: [cx - width / 2, cy - width / 2, width, width] };
 }
 
+// On the first upright deal the Lance's New sits inside the face, above
+// the well. Both row and flight are block-relative; the pill is row-local.
+function keepNewAboveFlight(row: LayoutElement, flight: LayoutElement): LayoutElement {
+  if (!row.box || row.hidden || row.clip || !row.children || !flight.box || flight.pin || !flight.picture) return row;
+  const tags = row.children.filter(e => !e.hidden && e.text_key === 'run.card.badge_new');
+  const tag = tags[0];
+  if (tags.length !== 1 || tag.part !== 'pill.dark.plain' || !tag.box || tag.depth || tag.at_depth) return row;
+  const [x, y, w, h] = flight.box, [dx, dy, width, height] = tag.box;
+  const left = row.box[0] + dx, top = row.box[1] + dy;
+  if (x + w <= left || x >= left + width || y + h <= top || y >= top + height) return row;
+  // The flight is a picture, not a depth mark. Compose therefore defers
+  // this single pill and its word to the end, retaining the row's fade.
+  return { ...row, children: row.children.map(e => e === tag ? { ...tag, at_depth: flight.name } : e) };
+}
+
 // The tap has already been decided by the ordinary or fitted owner. Keep
 // only the drawing that actually reached the glass, never a hit or seal.
 // In particular a Banish round trip can retire the fitted three columns
@@ -264,6 +279,7 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
   const fallRoom = sideways ? body.filter(e => e.kind === 'tool' && !e.hidden && e.box)
     .reduce((top, e) => Math.min(top, e.box![1]), Infinity) - handInputs.rule.rows_clear_pt : null;
   const roots = [...field, { ...shade }, ...gear, ...body];
+  const firstUpright = !sideways && !returning && pct === 100 && uprightCarrier(core.window(), layout) !== null;
   let launched = false;
   return (ordinary: LayoutFile, file: LayoutFile, touch: boolean): LayoutFile => {
     const now = core.ui(), f = now.handMoment;
@@ -336,6 +352,10 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
       const row = posed[owner];
       return row ? { ...e, opacity: row.hidden ? 0 : row.opacity ?? 1 } : e;
     });
+    if (firstUpright && cards[index].item === 'knight_lance' && f.parts.flight !== null && cue.length === 1) {
+      const at = roots.indexOf(chosen);
+      painted[at] = keepNewAboveFlight(painted[at], cue[0]);
+    }
     return { ...ordinary, elements: [...painted, ...cue] };
   };
 }

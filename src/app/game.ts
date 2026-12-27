@@ -60,6 +60,7 @@ import { marginalia, secondPaint } from './hand-marginalia';
 import { bayTapped } from './hand-bay-cue';
 import { tabletTouch as tabletDown, tabletRoute, tabletThumbs, type TabletLift } from './hand-terrace';
 import { clerestoryRoute } from './hand-clerestory-route';
+import { naveEntrance } from '../ui/lay-nave';
 import { portraitDeparture } from './hand-portrait-choice';
 import { handPointer } from './hand-pointer';
 import { filigree } from './hand-filigree';
@@ -122,6 +123,7 @@ import { handQuay } from './hand-quay';
 import { handPortico } from './hand-portico';
 import { layerPickFlight } from './hand-flight-depth';
 import { mouseLaunch } from './hand-mouse-flight';
+import { pressedHandFrame } from './hand-press-feedback';
 import { openingBadges } from './hand-opening-badges';
 import { cancelDeparture, releasePorch } from './hand-porch';
 import { handSconce } from './hand-sconce';
@@ -630,7 +632,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * l.112, rule 10: "A choice needs a press and a release on the same card"): record both the slot and
    * the deal. A replacement in the same place must receive its own press.
    */
-  let pick: { pointer: number; id: string; deal: string; along: number | undefined } | null = null;
+  let pick: { pointer: number; id: string; deal: string; along: number | undefined; primary: boolean } | null = null;
   type MouseDown = ReturnType<typeof mouseLaunch>;
   type MouseFlight = ReturnType<NonNullable<MouseDown>>;
   let mouseDown: MouseDown = null;
@@ -2025,18 +2027,31 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (moved) { laid = moved; mouseMotion = true; }
       else retireFlight();
     }
-    const portrait = !driven && !plated && !fades && screen.id === HAND_SCREEN
-      && ((lay.family === 'upright_phone' && (pct === 100 || pct === 125)) || upright.transeptDeal() || upright.largeDeal()) && state !== null
+    const portraitPath = !driven && !plated && !fades && screen.id === HAND_SCREEN
+      && ((lay.family === 'upright_phone' && (pct === 100 || pct === 125)) || upright.transeptDeal() || upright.largeDeal());
+    const portraitReady = portraitPath && state !== null && !troubled && !formsOwed && !beneathUndrawn && fittedFor === lay && !owedBefore
+      && table === null && forms.state(lay.family, pct) === 'held' && !core.fixed() && core.review === null;
+    const dressPortrait = (candidate: LayoutFile) => {
+      const dressed = underBanner(screen.id, core.saveStands(), candidate, (id, from) => borrow(id, from, pct));
+      return dressed && overRide(dressed);
+    };
+    const portrait = portraitPath && state !== null
       ? upright.plan({ original: uprightBound, ordinary: laid, room, state, facts: facts as RunUiFacts,
         view: core.view(), flashing: core.flashing(), keyOf, composePage, lackingKey, kitHolds,
-        ready: !troubled && !formsOwed && !beneathUndrawn && fittedFor === lay && !owedBefore
-          && table === null && forms.state(lay.family, pct) === 'held' && !core.fixed() && core.review === null,
-        dress: candidate => {
-          const dressed = underBanner(screen.id, core.saveStands(), candidate, (id, from) => borrow(id, from, pct));
-          return dressed && overRide(dressed);
-        } }) : null;
+        ready: portraitReady, dress: dressPortrait }) : null;
     if (portrait?.kind === 'wait') { stale = true; return; }
     if (portrait?.kind === 'reuse') return;
+    // The last entrance tick can already equal inputFrom. Keep it on the
+    // ordinary submission path, with no fitted landing or departure grant.
+    if (!portrait && portraitReady
+        && lay.family === 'upright_phone' && pct === 100 && lay.pxPerUnit > 1
+        && facts.handMoment?.name === 'entrance' && state?.run.overlay?.kind === 'hand'
+        && state.run.overlay.handNo === 1 && lastDevice === 'pointer' && fingerLast
+        && !tabletCommand().mixed && stick.pointer === null && !ordinaryContact() && !rest && !taps.other(Number.NaN)) {
+      const opening = naveEntrance(uprightBound, { core, room, state, facts: facts as RunUiFacts,
+        view: core.view(), flashing: core.flashing(), previous: null, contact: null });
+      if (opening) laid = dressPortrait(opening) ?? laid;
+    }
     const supported = !driven && !plated && !fades && screen.id === HAND_SCREEN && lay.family === 'ipad'
       && !formsOwed && !beneathUndrawn && fittedFor === lay && !owedBefore && table === null
       ? { core, room, state, facts, view: core.view(), flashing: core.flashing(), page: composed, frame: handFrame,
@@ -2453,7 +2468,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!physical) handAhead();
     // The kit hears what the interface is about to show of the ride's single pictures (src/ui/paint.ts `Kit.shows`), once a picture drawn.
     { const now = core.state(); kit.shows?.(now === null ? [] : comingPictures(now)); }
-    painter.show(picture, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
+    // The held look belongs only to the painter, never to the submission,
+    // the fitted landing, or the source of a later flight.
+    const paintPage = pick?.primary && normal && picture && picture === composed && !stale && !physical && !driven
+      && lastDevice === 'pointer' && !fingerLast && pick.pointer === mousePointer && pick.deal === handKey()
+      ? pressedHandFrame(core, picture, pick.id, underMouse()) : picture;
+    painter.show(paintPage, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
     // The moment's paint of this picture, told its frame (src/app/hand-show.ts); none off the hand: the four stand empty.
     const state = core.state();
     levelUpShow(handPaint, stale || core.screen().id !== HAND_SCREEN ? null : handShowFrame({
@@ -3756,7 +3776,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (denseDown && hit && (!mouseGlass?.dense || pick || e.buttons !== 1
         || !onMouseGlass(e, hit.id, hit.name))) { e.preventDefault(); return; }
     if (byMouse && hit !== null && e.button === MOUSE_LEFT && onHandCard(hit)) {
-      pick = { pointer: e.pointerId, id: hit.id, deal: handKey(), along };
+      pick = { pointer: e.pointerId, id: hit.id, deal: handKey(), along,
+        primary: e.isPrimary && e.buttons === 1 && core.layout().family === 'computer' && !core.window().touch };
       if (denseDown && mouseGlass?.dense) {
         const turn = denseTurn, shown = mouseGlass.dense;
         densePicks.set(pick, () => turn === denseTurn && shown());
