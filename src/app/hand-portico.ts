@@ -334,12 +334,24 @@ export function handPortico(input: Portico,
   if (pad) return padReading(input);
   // A pointer preview retains keys; a real mouse press does not.
   const h = state.run.overlay;
-  const denseOpening = reading && (pct === 100 || pct === 150)
+  const firstReading = reading && (pct === 100 || pct === 150)
     && h?.kind === 'hand' && h.handNo === 1 && h.op === 1 && !state.stats.cards
     && !state.xp.handQueue.length && state.meta.start.loan == null
-    && !core.options().reduceMotion && input.flashing === views.hitFlashMostPerS.order[0]
-    && densePickBlock(layout, core.window(), pct);
+    && !core.options().reduceMotion && input.flashing === views.hitFlashMostPerS.order[0];
+  const denseOpening = firstReading && densePickBlock(layout, core.window(), pct);
   const denseFirst = denseOpening && !input.mouse;
+  // The first Face down from a keys hover has no fitted mouse receipt.
+  // Keep its native rims and lesson, without shortening the card targets.
+  if (firstReading && pct === 150 && ui.lesson?.device === 'keys' && ui.handMoment?.name === 'rest'
+      && input.mouse && input.ordinaryMouse && !input.mouse().clear
+      && core.window().deviceScale === 1 && fullPickBlock(layout, core.window())) {
+    const faces = firstArcadePick(carried, layout, state, ui, file, pct);
+    if (faces) {
+      const ordinary = largeLesson(input, faces, false, true);
+      input.ordinaryMouse(ordinary);
+      return ordinary;
+    }
+  }
   if (denseOpening && ui.lesson?.device === 'keys') {
     const live = LiveLesson.geometry(ui.lesson, state, ui);
     if (live?.layout === layout && live.window === core.window() && live.textPct === pct) {
