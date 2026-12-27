@@ -63,10 +63,10 @@ export function demandHand(file: LayoutFile, state: State, ui: RunUiFacts): Layo
     const rule = kids.find(k => k.name.endsWith(' rule') && !k.name.endsWith(' foot rule'));
     const picture = kids.find(k => / foot \d+ picture 1$/.test(k.name));
     const effect = kids.find(k => k.name === row.name + ' line 1');
+    const rim = kids.find(k => !k.hidden && k.text_key === 'run.card.badge_new')?.box;
     if (!title?.box || !rank?.box || !rule?.box || !picture?.picture || offer.partners.length !== 1
         || (wordWidth(title, file) ?? Infinity) > title.box[2]
-        || !effect?.size || effect.text_key !== offer.effect.key
-        || !kids.some(k => !k.hidden && k.text_key === 'run.card.badge_new')) return file;
+        || !effect?.size || effect.text_key !== offer.effect.key || !rim) return file;
     const size = effect.size;
     const pitch = Math.ceil(sizeAt(effect, file) * picks.line_height);
     const panel = reading(file, offer, size, span, pitch);
@@ -74,39 +74,35 @@ export function demandHand(file: LayoutFile, state: State, ui: RunUiFacts): Layo
     panels.push(panel);
     height = Math.max(height, 3 * pitch + 2 * pad);
 
-    // Anchor to the bound rule, not the pulsing frame. Keep the same
-    // picture and pips; the former element/rank bay now holds the pair.
+    // Anchor to the bound content, not the pulsing frame. Only state
+    // ribbons stay on the rim; every kind uses the same title column.
     const [x, y, width] = rule.box, axis = title.box[0] + title.box[2] / 2;
     const mark: El = { name: 'partner mark', text_key: 'run.card.partner_evo',
       style: 'ink_text', size, scales: true, align: 'center', lines: 1 };
     const wide = Math.ceil(wordWidth(mark, file) ?? Infinity) + pad * 2;
     if (wide + pitch > title.box[2]) return file;
-    let start = axis - (wide + pitch) / 2;
-    const top = y - rank.box[3] - 2 * pad;
-    const middle = top - pad - pitch;
+    const start = axis - (wide + pitch) / 2;
     const children = kids.filter(k => /^(badge |key cap )/.test(k.name) || / (well|art)$/.test(k.name));
-    // A crowded rim puts the kind across the well's exit. Leave the
-    // state ribbons in place and seat the kind under the title for the
-    // entire deal. Move both halves of the partner pair as one.
     const well = children.find(k => k.part === 'well.art')?.box;
     const kind = children.find(k => k.text_key === offer.kindKey);
-    if (well && kind?.box && kind.box[0] < well[0] + well[2]) {
-      const left = title.box[0], gap = (left - well[0] - well[2]) / 2;
-      const [, , w, h] = kind.box;
-      const inset = (pitch - h) / 2;
-      const pair = Math.max(start, left + w + gap);
-      if (gap > 0 && pad + inset >= gap && pair + pitch + wide <= left + title.box[2]) {
-        children[children.indexOf(kind)] = { ...kind, box: [left, middle + inset, w, h] };
-        start = pair;
-      }
-    }
-    mark.box = [start + pitch, middle, wide, pitch];
+    if (!well || !kind?.box) return file;
+    // Half the gutter beside the well, rounded out, separates each
+    // row. Keep the well and its flight corridor free on the left.
+    const gap = Math.ceil((title.box[0] - well[0] - well[2]) / 2);
+    const [, , w, h] = kind.box;
+    const kindY = rim[1] + rim[3] + gap;
+    const pairY = kindY + h + gap;
+    const titleY = pairY + pitch + gap;
+    const rankY = titleY + title.box[3] + gap;
+    if (gap <= 0 || w > title.box[2] || rankY + rank.box[3] + gap > y) return file;
+    children[children.indexOf(kind)] = { ...kind, box: [axis - w / 2, kindY, w, h] };
+    mark.box = [start + pitch, pairY, wide, pitch];
     const line = { ...effect, box: [x, y + pad, width, 2 * pitch], lines: 2, align: 'center' };
     const need = needOf(line, file);
     if (!need || need.lines > 2) return file;
-    children.push({ ...title, box: [title.box[0], middle - pad - title.box[3], title.box[2], title.box[3]] },
-      { ...picture, box: [start, middle, pitch, pitch] }, mark,
-      { ...rank, box: [rank.box[0], top, rank.box[2], rank.box[3]] }, rule, line);
+    children.push({ ...picture, box: [start, pairY, pitch, pitch] }, mark,
+      { ...title, box: [title.box[0], titleY, title.box[2], title.box[3]] },
+      { ...rank, box: [rank.box[0], rankY, rank.box[2], rank.box[3]] }, rule, line);
     const box = row.box!.slice();
     const trim = 3 * pitch + 4 * pad;
     box[3] -= trim;
