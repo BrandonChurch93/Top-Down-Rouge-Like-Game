@@ -2482,19 +2482,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The calm frame's fade: the frame and the decision composed after it, as one picture; the frame's own
     // lights go with it. (A decision whose file has not come leaves the frame standing: the two are then one.)
     const fade = stale ? null : core.fading();
-    const picture = fade !== null && calmFrame !== null && composed !== null ? crossFade(calmFrame.composed, composed, fade.share, CALM_KEEPS) : composed;
-    const shares = stale || picture === null || core.screen().id !== CHEST_SCREEN ? null : chestShowShares(core.ui().chestShow);
-    painter.move(chestShowPaint(chestPaint, shares === null ? null : { shares, depths: picture!.depths ?? [], window: { width: core.layout().widthPx, height: core.layout().heightPx }, ...(fade === null ? {} : { light: WHOLE_LIGHT - fade.share }) }, coinPictures(kit)));
+    const submittedFrame = fade !== null && calmFrame !== null && composed !== null ? crossFade(calmFrame.composed, composed, fade.share, CALM_KEEPS) : composed;
+    const shares = stale || submittedFrame === null || core.screen().id !== CHEST_SCREEN ? null : chestShowShares(core.ui().chestShow);
+    painter.move(chestShowPaint(chestPaint, shares === null ? null : { shares, depths: submittedFrame!.depths ?? [], window: { width: core.layout().widthPx, height: core.layout().heightPx }, ...(fade === null ? {} : { light: WHOLE_LIGHT - fade.share }) }, coinPictures(kit)));
     // What every hand shows is made before the first (`handAhead`); before the kit is told what is coming: the telling stands straight before the showing (tests/ui/hand-switch.test.ts).
     if (!physical) handAhead();
-    // The kit hears what the interface is about to show of the ride's single pictures (src/ui/paint.ts `Kit.shows`), once a picture drawn.
-    { const now = core.state(); kit.shows?.(now === null ? [] : comingPictures(now)); }
     // The held look belongs only to the painter, never to the submission,
     // the fitted landing, or the source of a later flight.
-    const paintPage = pick?.primary && normal && picture && picture === composed && !stale && !physical && !driven
+    const picture = pick?.primary && normal && submittedFrame && submittedFrame === composed && !stale && !physical && !driven
       && lastDevice === 'pointer' && !fingerLast && pick.pointer === mousePointer && pick.deal === handKey()
-      ? pressedHandFrame(core, picture, pick.id, underMouse()) : picture;
-    painter.show(paintPage, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
+      ? pressedHandFrame(core, submittedFrame, pick.id, underMouse()) : submittedFrame;
+    // The kit hears what the interface is about to show of the ride's single pictures (src/ui/paint.ts `Kit.shows`), once a picture drawn.
+    { const now = core.state(); kit.shows?.(now === null ? [] : comingPictures(now)); }
+    painter.show(picture, ring?.rect ?? null, ring === null ? null : { color: ringColor, width: ring.width }, on?.over);
     // The moment's paint of this picture, told its frame (src/app/hand-show.ts); none off the hand: the four stand empty.
     const state = core.state();
     levelUpShow(handPaint, stale || core.screen().id !== HAND_SCREEN ? null : handShowFrame({
@@ -2504,9 +2504,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     showStick();
     // Only the live loop can submit. Neither preparing the painter (including
     // handAhead), nor a driven drawing, nor returning from a fault qualifies.
-    const submit = !physical && normal && !driven && (handFrame || handInput.active()) && picture !== null && picture === composed;
-    const watch = !physical && normal && !driven && picture !== null && picture === composed
-      && (mouseGlass !== null || fittedFirstHands.has(picture) || denseReturns.has(picture) || (!!pick && glassPicks.has(pick)));
+    const submit = !physical && normal && !driven && (handFrame || handInput.active()) && submittedFrame !== null && submittedFrame === composed;
+    const watch = !physical && normal && !driven && submittedFrame !== null && submittedFrame === composed
+      && (mouseGlass !== null || fittedFirstHands.has(submittedFrame) || denseReturns.has(submittedFrame) || (!!pick && glassPicks.has(pick)));
     const target = stage, frame = handFrame;
     // A new open column is a new submission, not a choice. The rider
     // already steering under a two-thumb entrance owns no card. Once
@@ -2516,7 +2516,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const fittedSide = core.layout().family === 'sideways_phone'
       && (core.store.textSizePct() === 125 || core.store.textSizePct() === 150);
     const rider = stick.pointer;
-    const paired = normal && !physical && !driven && picture !== null && picture === composed
+    const paired = normal && !physical && !driven && submittedFrame !== null && submittedFrame === composed
       && fittedSide && core.store.textSizePct() === 125 && core.screen().id === HAND_SCREEN
       && offer?.kind === 'hand' && offer.handNo === 1 && offer.op === 1
       && core.ui().handMoment?.name === 'entrance' && rider !== null && thumbs.aim() !== null
@@ -2530,7 +2530,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
           : rest.pointer !== stick.pointer && rest.enabled && rest.id === 'card:' + open
             && taps.waiting(rest.pointer)?.id === rest.id);
     };
-    const portraitPage = !physical && normal && !driven && picture !== null && picture === composed
+    const portraitPage = !physical && normal && !driven && submittedFrame !== null && submittedFrame === composed
       && core.screen().id === HAND_SCREEN && (core.layout().family === 'upright_phone'
         || (core.layout().family === 'sideways_phone' && core.store.textSizePct() === 100
           && (upright.transeptDeal() || (offer?.kind === 'hand' && offer.handNo === 2 && offer.op === 1)))
@@ -2550,13 +2550,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
           : getComputedStyle(canvas).visibility === 'visible' && Number(getComputedStyle(canvas).opacity) > 0);
     };
     let rendered = false;
-    if (submit && picture !== null) {
-      handInput.present(picture, {
+    if (submit && submittedFrame !== null) {
+      handInput.present(submittedFrame, {
         visible,
-        render() { target.renderer.render(root); rendered = true; return picture; },
+        render() { target.renderer.render(root); rendered = true; return submittedFrame; },
       }, surface => {
-        if (frame) tabletInput.submit(frame, picture, surface);
-        else { surface.render(picture); if (!stale) tabletInput.leave(); }
+        if (frame) tabletInput.submit(frame, submittedFrame, surface);
+        else { surface.render(submittedFrame); if (!stale) tabletInput.leave(); }
       });
     } else {
       handInput.interrupt();
@@ -2565,7 +2565,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         // opaque RGB, never a sample or copy of the retired field.
         const win = physical.source;
         let surround: number | undefined;
-        for (const item of picture?.items ?? []) {
+        for (const item of submittedFrame?.items ?? []) {
           if (item.kind === 'rect' && item.fill && item.alpha > 0 && item.fill.alpha > 0
             && !item.clip && !item.radius && !item.piece && item.rect.x === 0 && item.rect.y === 0
             && item.rect.width === win.width && item.rect.height === win.height) surround = item.fill.color;
@@ -2573,8 +2573,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         if (surround === undefined) stage.renderer.render(root);
         else stage.renderer.render({ container: root, clear: true,
           clearColor: [(surround >> 16 & 255) / 255, (surround >> 8 & 255) / 255, (surround & 255) / 255, 1] });
-        physical.shown = picture && !stale ? screenKey() : null;
-      } else if (stale && followsPage && deathPage && deathPage.page === picture
+        physical.shown = submittedFrame && !stale ? screenKey() : null;
+      } else if (stale && followsPage && deathPage && deathPage.page === submittedFrame
           && state?.run.end?.route === 'death' && deathPage.owner === state && deathPage.source !== core.window()) {
         // The scene already fits the new window. Fit only the old, unpressable
         // page, for this submission alone; never lend it to a fresh ride.
@@ -2593,15 +2593,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     if (tabletEntry && tabletEntry.frame === frame)
       tabletEntry.visible = submit && rendered && visible() ? visible : null;
-    if (watch && rendered && picture && picture === composed && visible()) rememberMouseGlass(picture, visible);
+    if (watch && rendered && submittedFrame && submittedFrame === composed && visible()) rememberMouseGlass(submittedFrame, visible);
     else if (mouseGlass?.dense) mouseGlass = null;
     // A bare mouse press can change the reading after A has already
     // committed. Keep only this submitted departure, not the pad as input.
-    if (normal && (xboxDeparture || (galleryPad && picture && picture === leavingPage))) {
+    if (normal && (xboxDeparture || (galleryPad && submittedFrame && submittedFrame === leavingPage))) {
       const m = core.ui().handMoment;
-      if (!rendered || !picture || picture !== composed || m?.name !== 'choice' || !visible()) {
+      if (!rendered || !submittedFrame || submittedFrame !== composed || m?.name !== 'choice' || !visible()) {
         xboxDeparture = undefined;
-      } else if (!physical && !driven && picture === leavingPage && galleryPad && ownsGalleryPad(galleryPad)
+      } else if (!physical && !driven && submittedFrame === leavingPage && galleryPad && ownsGalleryPad(galleryPad)
           && offer?.kind === 'hand' && offer.handNo === 1 && m.by === 'pick' && m.before && m.step === 0
           && core.window().deviceScale === 1 && fullPickBlock(core.layout(), core.window())) {
         const layout = core.layout(), win = core.window(), { slot, id } = galleryPad;
@@ -2617,7 +2617,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     else if (pairedRide && (pairedRide.offer !== offer || pairedRide.rider !== stick.pointer || !fittedSide
         || core.store.textSizePct() !== 125 || otherCommand())) pairedRide = null;
     if (normal && (portraitPage || portraitRest)) {
-      const seen = portraitPage && rendered && picture === composed && visible();
+      const seen = portraitPage && rendered && submittedFrame === composed && visible();
       const moment = core.ui().handMoment;
       if (!seen || moment?.name !== 'choice') {
         const rest = seen && moment?.name === 'rest' && lastDevice === 'pointer' && fingerLast ? laidNow?.laid ?? null : null;
@@ -2631,14 +2631,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     if (normal && liftFlight) {
       const m = core.ui().handMoment;
-      if (!rendered || !picture || picture !== composed || !visible() || offer?.kind !== 'hand'
-          || (m?.name !== 'rest' && (!liftFlight() || (picture !== leavingPage
-            && !(m?.step === 0 && liftFlight.cachedStart === picture))))) liftFlight = undefined;
+      if (!rendered || !submittedFrame || submittedFrame !== composed || !visible() || offer?.kind !== 'hand'
+          || (m?.name !== 'rest' && (!liftFlight() || (submittedFrame !== leavingPage
+            && !(m?.step === 0 && liftFlight.cachedStart === submittedFrame))))) liftFlight = undefined;
     }
-    submitted = !physical && followsPage && rendered && state && !stale && picture && painter.root.visible
+    submitted = !physical && followsPage && rendered && state && !stale && submittedFrame && painter.root.visible
       && scene.root.visible && !target.context.lost() && !target.gl.isContextLost()
-      ? { items: picture.items, screen: screenKey(), losses, status: core.saveStands(), banner: core.banner(),
-        rest: normal && picture === composed && lastDevice === 'keys' && core.layout().family === 'computer'
+      ? { items: submittedFrame.items, screen: screenKey(), losses, status: core.saveStands(), banner: core.banner(),
+        rest: normal && submittedFrame === composed && lastDevice === 'keys' && core.layout().family === 'computer'
           && offer?.kind === 'hand' && core.ui().handMoment?.name === 'rest' && state.run.gateTick >= offer.inputFrom
           ? { hand: offer, deal: handKey() } : null,
         changed: core.saveChanged(), shut: core.shut('run.pause.resume') } : null;
@@ -2657,7 +2657,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // A lookup can lay the result between frames. Start its clock only
     // after submitting that result, not its inert predecessor or a plate.
     if (!driven && state && (beneath.id === 'defeat' || beneath.id === 'victory')
-      && rendered && !physical && !stale && picture && picture === composed && laidAs === screenKey()
+      && rendered && !physical && !stale && submittedFrame && submittedFrame === composed && laidAs === screenKey()
       && painter.root.visible && scene.root.visible && !target.context.lost() && !target.gl.isContextLost()
       && !core.halted() && core.refused() === null && core.formRefused() === null) {
       shownResults.add(state);
