@@ -14,7 +14,7 @@ import { loadedLayout, type LayoutElement as El, type LayoutFile } from '../../l
 import { linesTold } from '../../line-break';
 import { LINE_HEIGHT, saidBy, wordWidth } from '../../own-words';
 import { LiveLesson, type RunUiFacts } from '../../run-moments';
-import { capsOf, deepTail, hangOf, paintedClear, stemRows, tailRow, wordInk } from '../../strip-words';
+import { capsOf, deepTail, hangOf, lineBase, paintedClear, stemRows, tailRow, wordInk } from '../../strip-words';
 import { sizeAt } from '../../text-size';
 import { blockRect, fullComputerBlock, pinnedRect, referenceSize, unitsPerPt, type WindowLayout } from '../../window-rule';
 import { firstHandLesson, handLessonPlan, handRoomFile, underLesson } from '../first-hand-lesson';
@@ -673,6 +673,27 @@ export function wideMotion(source: LayoutFile, file: LayoutFile, state: State, u
     const shift = by - ring - Math.ceil(inputs.foot.clear_pt * pt);
     const rows = handCards(base.elements).map(box).map(row => move(row, row.box[0], row.box[1] + shift));
     const { heading, shade, pill, counter } = surround(base, state, rows, box(plates[0].plate), box(plates[1].plate));
+    // 037 §7. Keep the backing and final word width still. Only the single
+    // centre label rolls; the corner already shows the earned level.
+    const roll = m.parts.roll;
+    if (m.name === 'entrance' && roll < 1) {
+      const label = one(pill.children ?? []), old = roll < 0.5;
+      if (old) label.vars = { run_level: h.level - 1 };
+      if (roll > 0) {
+        // A centred label would be re-centred on the plate by capsOnPlates.
+        // Anchor the moving line by its foot, matching the resting capital
+        // baseline at zero offset. The pill clips the room, not the HUD.
+        const [x, , width, height] = label.box, size = sizeAt(label, file);
+        const caps = capsOf(size, styles.styles.small.weight);
+        const baseY = lineBase({ rect: { x, y: 0, width, height: size }, sizePx: size, lineHeight: 1, unit: 1 }, 1);
+        need(caps !== null && baseY !== null);
+        const offset = (old ? -roll : 1 - roll) * (height - size);
+        label.box = [x, offset, width, (height + caps) / 2 + size - baseY];
+        label.line_height = 1;
+        label.valign = 'bottom';
+        pill.clip = true;
+      }
+    }
     const title = one(list.filter(e => e.name === heading.name));
     const plate = one(list.filter(e => e.name === 'title banner plate'));
     const crest = one(list.filter(e => e.name === 'title banner crest'));
