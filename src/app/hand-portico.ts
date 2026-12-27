@@ -40,6 +40,7 @@ interface Portico {
   options: ComposeOptions;
   keyboard?: () => { lastDevice: 'keys' | 'pad' | 'pointer'; mixed: boolean };
   xbox?: boolean;
+  submittedXbox?: boolean;
   mouse?: () => {
     lastDevice: 'keys' | 'pad' | 'pointer'; fingerLast: boolean; clear: boolean;
     held: { id: string; page: Composed | null } | null;
@@ -207,7 +208,8 @@ function largeLesson(input: Portico, ordinary: LayoutFile, pad = false): LayoutF
 function padReading(input: Portico): LayoutFile {
   const { core, screen, layout, state, ui, room, carried } = input;
   const h = state?.run.overlay, m = ui.handMoment, owner = input.keyboard?.();
-  if (!input.xbox || owner?.lastDevice !== 'pad' || owner.mixed || input.contact || input.mouse || core.review !== null
+  const tail = input.submittedXbox && m?.name === 'choice' && owner?.lastDevice === 'pointer' && !!input.mouse;
+  if ((!tail && (!input.xbox || owner?.lastDevice !== 'pad' || owner.mixed || input.mouse)) || input.contact || core.review !== null
       || screen.moment !== HAND_STANDARD.moment || ui.lesson?.device !== 'controller' || ui.handDetail || ui.handOpen != null
       || !state || state.meta.start.loan != null || h?.kind !== 'hand' || ![1, 2].includes(h.handNo)
       || h.op !== 1 || h.banishAsk !== null || state.run.pause || state.run.frozen || state.run.end
@@ -258,7 +260,8 @@ export function handPortico(input: Portico,
     && (state.run.overlay.handNo === 1 || moving || (pct !== 150 && state.run.overlay.handNo === 2))
     && !input.contact && !ui.handDetail && ui.lesson?.device === 'keys'
     && (!ui.handFocus || 'card' in ui.handFocus) && screen.moment === HAND_STANDARD.moment && core.review === null;
-  const pad = pct === 150 && input.xbox && core.window().deviceScale === 1 && fullPickBlock(layout, core.window());
+  const pad = pct === 150 && (input.xbox || input.submittedXbox)
+    && core.window().deviceScale === 1 && fullPickBlock(layout, core.window());
   if ((pct !== 125 && !pad && !gallery && !moving && !(later && ui.handMoment?.name === 'rest') && !(pct === 100 && reading))
       || layout.family !== 'computer' || screen.id !== HAND_STANDARD.id || !screen.moment
       || !state || state !== core.state() || ui !== core.ui() || layout !== core.layout()

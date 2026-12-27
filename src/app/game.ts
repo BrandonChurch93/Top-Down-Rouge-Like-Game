@@ -675,6 +675,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       ? fit.source : null;
   }
   let leavingPage: Composed | null = null;
+  // A picture witness only. Never used to choose a card, take focus or aim.
+  let xboxDeparture: (() => boolean) | undefined;
   let porchOwner: { frame: HandFrame; page: Composed } | null = null;
   function clearPorch(keepDeparture = false) {
     if (!keepDeparture) { cancelDeparture(core); leavingPage = null; releasedMouseRest = null; }
@@ -1877,6 +1879,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
           && [...lifts.sources()].every(code => code === padSource(fixedPlaces(core.bindings().prompts).confirm)),
         mouse: byMouse ? () => ({ lastDevice, fingerLast, clear: mouseClear(),
           held: pick && { id: pick.id, page: composed } }) : undefined,
+        submittedXbox: byMouse && !!xboxDeparture?.() && !physical && !pick && !rest && !slide && !drag
+          && !galleryKeys.size && !lifts.sources().size && !taps.other(Number.NaN)
+          && (margin.noOtherPointer() || margin.noOtherPointer(mousePointer)),
         options: pageOptions() }, (reading, ordinary) => {
         pc.ordinary = ordinary;
         const turns = core.turnsLaid(), surface = stage, losses = surface?.context.losses();
@@ -2431,6 +2436,24 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (tabletEntry && tabletEntry.frame === frame)
       tabletEntry.visible = submit && rendered && visible() ? visible : null;
     if (watch && rendered && picture && picture === composed && visible()) rememberMouseGlass(picture);
+    // A bare mouse press can change the reading after A has already
+    // committed. Keep only this submitted departure, not the pad as input.
+    if (normal && (xboxDeparture || (galleryPad && picture && picture === leavingPage))) {
+      const m = core.ui().handMoment;
+      if (!rendered || !picture || picture !== composed || m?.name !== 'choice' || !visible()) {
+        xboxDeparture = undefined;
+      } else if (!physical && !driven && picture === leavingPage && galleryPad && ownsGalleryPad(galleryPad)
+          && offer?.kind === 'hand' && offer.handNo === 1 && m.by === 'pick' && m.before && m.step === 0
+          && core.window().deviceScale === 1 && fullPickBlock(core.layout(), core.window())) {
+        const layout = core.layout(), win = core.window(), { slot, id } = galleryPad;
+        xboxDeparture = () => {
+          const now = core.ui().handMoment;
+          return now?.name === 'choice' && now.by === 'pick' && now.before === m.before && now.chosen === m.chosen
+            && state === core.state() && state?.run.overlay === offer && layout === core.layout() && win === core.window()
+            && padThere && !padGoneHeard && padSlot === slot && padId === id && visible();
+        };
+      }
+    }
     if (paired && rendered && visible()) pairedRide = { offer, rider };
     else if (pairedRide && (pairedRide.offer !== offer || pairedRide.rider !== stick.pointer || !fittedSide
         || core.store.textSizePct() !== 125 || otherCommand())) pairedRide = null;
