@@ -3696,6 +3696,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       e.preventDefault();
       return;
     }
+    // Keep tracking the mouse, but don't let another button fall through to the generic press
+    // and bypass the card's release or operate a hand tool (including its Banish prompt).
+    if (byMouse && e.button !== MOUSE_LEFT && hit !== null
+        && (core.screen().id === HAND_SCREEN || core.screen().id === 'banish_confirm')) return;
     // THE MOUSE ON A CARD OF THE OPEN HAND chooses at its release on the same card, not at the press
     // (kit/addenda/037-level-up-is-a-moment.md l.112, rule 10: "A choice needs a press and a release on the same
     // card"; the lead's ruling of Dec 6, 2026, 6:59 PM MT). The card is told by the core's own fact of the focus
