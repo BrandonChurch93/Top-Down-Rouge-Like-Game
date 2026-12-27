@@ -54,3 +54,36 @@ it('accepts profile window settings but not replacements for the guarded softwar
   ]);
   expect(vi.mocked(chromium.launchPersistentContext).mock.calls[0][1]?.env).toBeUndefined();
 });
+
+// Both checks need a genuinely hidden tab, so they spawn Chromium without Playwright.
+for (const [page, profile, load] of [
+  ['save', 'save-hidden-profile', () => import('../app/save/hidden-page-check.mjs')],
+  ['game', 'hidden-page-profile', () => import('../app/hidden-page-check.mjs')],
+] as const) {
+  it(`starts the ${page} hidden page with protected Chromium and does not retry a failed launch`, async () => {
+    const failure = new Error('Chromium refused to start');
+    const spawn = vi.fn(() => { throw failure; });
+    const { readFileSync } = await import('node:fs');
+    // Stop at the process boundary, with no profile, build, listener or Node 20 re-exec.
+    vi.stubGlobal('WebSocket', class {});
+    vi.doMock('node:child_process', () => ({ spawn, spawnSync: spawn }));
+    vi.doMock('node:fs', () => ({ readFileSync, existsSync: () => true, mkdirSync: vi.fn(), rmSync: vi.fn() }));
+    vi.doMock('vite', () => ({ build: vi.fn() }));
+    vi.doMock('../../tools/browser.mjs', () => ({ findBrowser: () => ({ path: executablePath }), serveDist: vi.fn() }));
+    try {
+      await expect(load()).rejects.toBe(failure);
+      expect(spawn.mock.calls).toEqual([[executablePath, [
+        '--headless', `--user-data-dir=${at('out', 'work', profile)}`, '--remote-debugging-port=0', '--no-first-run', '--no-default-browser-check',
+        '--disable-background-networking', '--disable-component-update', '--disable-sync', '--disable-extensions', '--mute-audio',
+        ...(page === 'game' ? ['--use-gl=angle', '--use-angle=swiftshader', '--window-size=1280,720'] : []),
+        '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', 'about:blank',
+      ], { stdio: ['ignore', 'ignore', 'pipe'] }]]);
+    } finally {
+      vi.doUnmock('../../tools/browser.mjs');
+      vi.doUnmock('vite');
+      vi.doUnmock('node:fs');
+      vi.doUnmock('node:child_process');
+      vi.unstubAllGlobals();
+    }
+  });
+}

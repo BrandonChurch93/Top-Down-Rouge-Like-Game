@@ -49,9 +49,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // but this machine's resolves to nothing, so no other site can be reached.
 const found = findBrowser();
 const child = spawn(found.path, [
-  '--headless', `--user-data-dir=${profile}`, '--remote-debugging-port=0', '--no-first-run', '--no-default-browser-check', '--no-sandbox',
+  '--headless', `--user-data-dir=${profile}`, '--remote-debugging-port=0', '--no-first-run', '--no-default-browser-check',
   '--disable-background-networking', '--disable-component-update', '--disable-sync', '--disable-extensions', '--mute-audio',
-  '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--window-size=1280,720',
+  '--use-gl=angle', '--use-angle=swiftshader', '--window-size=1280,720',
   '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', 'about:blank',
 ], { stdio: ['ignore', 'ignore', 'pipe'] });
 let told = '';
