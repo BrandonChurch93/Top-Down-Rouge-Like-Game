@@ -294,15 +294,16 @@ function largeDeal(file: LayoutFile, source: LayoutFile, layout: WindowLayout, s
 // the outgoing deal. Its lesson plates have retired, not its gear. Replace
 // the exposed panel and its cue together, or leave the entire binding alone.
 export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: State, ui: RunUiFacts, source: LayoutFile,
-  pct = 100, largeMotion: 'full' | 'calm' | null = null, keyboard?: WindowSpec, committed: boolean | 'mouse' = false) {
+  pct = 100, largeMotion: 'full' | 'calm' | null = null, keyboard?: WindowSpec, committed: boolean | 'mouse' | 'native' = false) {
   const h = state.run.overlay, m = ui.handMoment;
   const native = pct === 125 || pct === 150;
   const second = pct === 100 && h?.kind === 'hand' && h.handNo === 2;
   const dense = keyboard && densePickBlock(layout, keyboard, pct);
   const first = dense && pct === 100 && h?.kind === 'hand' && h.handNo === 1;
-  const switched = committed === true && m?.name === 'choice' && m.by === 'pick'
-    && (ui.lesson?.device === 'mouse_point' || ui.lesson?.device === 'mouse_hold')
-    && (first || (dense && pct === 125 && keyboard.deviceScale === 1.5));
+  const switched = (ui.lesson?.device === 'mouse_point' || ui.lesson?.device === 'mouse_hold')
+    && (committed === 'native' ? h?.kind === 'hand' && h.handNo === 1 && !dense && fullComputerBlock(layout)
+      : committed === true && m?.name === 'choice' && m.by === 'pick'
+        && (first || (dense && pct === 125 && keyboard.deviceScale === 1.5)));
   const large = largeMotion && pct === 150 && ((layout.scale === 0.5 && fullComputerBlock(layout)) || dense)
     && state.meta.start.loan == null && !ui.controllerLost && !ui.handFocus && !ui.handDetail;
   const returningLarge = large && h?.kind === 'hand' && h.handNo === 2;

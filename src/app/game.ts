@@ -635,6 +635,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   type MouseFlight = ReturnType<NonNullable<MouseDown>>;
   let mouseDown: MouseDown = null;
   let mouseFlight: MouseFlight = null;
+  // Remember only the conditions of the first submitted keyboard deal,
+  // never its controls. A new mode mid-hand cannot inherit that reading.
+  let nativeDeal: { hand: object; current: () => boolean; pointer?: number } | null = null;
   // A silent passenger cannot own a lesson, hit or lift. Keep its mouse
   // picture separate: every pad poll still retires the ordinary receipt
   // and rotates denseTurn (including PC150's pending hit checks).
@@ -1971,13 +1974,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         keyChoice: keyChoice === false && lastDevice === 'keys' && xboxDeparture?.() ? undefined : keyChoice,
         densePointer, denseRest: () => { denseRest = true; },
         padChoice, compactMouseChoice: picture?.dense,
-        // Face can retain an ordinary dense reading during the two
-        // synchronous hit lookups. It is not a new fitted glass landing.
+        // A rejected button does not turn the ordinary hand into a
+        // fitted mouse landing when the last contact is retired.
+        nativeMouse: byMouse && mousePointer !== undefined && nativeDeal?.pointer === mousePointer && nativeDeal.current(),
         ordinaryMouse: byMouse && !stale && mousePointer !== undefined && !fingerLed && !touchLanded
           && !padThere && !handBlocked(null, mouse.held && !pick) && !galleryKeys.size && !lifts.sources().size
           && !taps.other(Number.NaN) && !ordinaryContact() && (!pick || pick.pointer === mousePointer)
           && (margin.noOtherPointer() || margin.noOtherPointer(mousePointer))
-          && core.store.setting(MOUSE_MODE) === 'face' ? page => { pc.ordinary = page; } : undefined,
+          && (core.store.setting(MOUSE_MODE) === 'face' || (nativeDeal?.pointer === mousePointer && nativeDeal.current()))
+          ? page => { pc.ordinary = page; } : undefined,
         mouse: byMouse && !keyChoice ? () => ({ lastDevice, fingerLast, clear: mouseClear(),
           held: pick && { id: pick.id, page: composed } }) : undefined,
         submittedXbox: byMouse && !!xboxDeparture?.() && !physical && !pick && !rest && !slide && !drag
@@ -2597,6 +2602,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
           && offer?.kind === 'hand' && core.ui().handMoment?.name === 'rest' && state.run.gateTick >= offer.inputFrom
           ? { hand: offer, deal: handKey() } : null,
         changed: core.saveChanged(), shut: core.shut('run.pause.resume') } : null;
+    if (nativeDeal && nativeDeal.hand !== offer) nativeDeal = null;
+    if (!nativeDeal && submitted?.rest && offer?.kind === 'hand' && offer.handNo === 1 && offer.op === 1
+        && !padThere && core.window().deviceScale === 1 && fullPickBlock(core.layout(), core.window())) {
+      const { hand, deal } = submitted.rest, layout = core.layout(), win = core.window();
+      const mode = core.store.setting(MOUSE_MODE), pct = core.store.textSizePct(), turns = core.turnsLaid();
+      nativeDeal = { hand, current: () => core.state()?.run.overlay === hand && handKey() === deal
+        && core.layout() === layout && core.window() === win && turns === core.turnsLaid()
+        && core.store.textSizePct() === pct && core.store.setting(MOUSE_MODE) === mode };
+    }
     // The screen beneath Controller lost is drawn again: this root render is of the screen that stands, laid under its
     // whole name, not fading, with no prompt and no plate. The bar ends here. No claim that the picture was seen.
     const beneath = core.screen();
@@ -3549,6 +3563,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (e.target !== canvas) { retireFlight(); breakPen(); margin.down(e, null); }
   });
   const onPointerDown = caught((e: PointerEvent): void => {
+    if (e.pointerType === 'mouse' && nativeDeal?.current() && core.ui().handMoment?.name === 'rest'
+        && (!e.isPrimary || (e.button === MOUSE_LEFT && e.buttons !== 1))) return;
     preview = null;
     retireFlight();
     breakReturn();
@@ -3575,6 +3591,16 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // was retired above; only a fresh press can supply a new portrait.
     const fromMouse = lastDevice === 'pointer' && e.pointerType === 'mouse' && mousePointer === e.pointerId
       && !fingerLed && !touchLanded && !mouse.held && margin.noOtherPointer();
+    const native = e.pointerType === 'mouse' && !padThere && !fingerLed && !touchLanded
+      && nativeDeal?.current() && composed && submitted?.items === composed.items && samePicture()
+      && !fittedFirstHands.has(composed) && (fromKeys ? previewReady()
+        : fromMouse && nativeDeal.pointer === e.pointerId && mouseClear()) ? nativeDeal : null;
+    if (native && composed) {
+      const at = toCanvas(e);
+      if (composed.controls.some(c => c.enabled && !c.unseen && c.id.startsWith('card:')
+          && at.x >= c.hit.x && at.x < c.hit.x + c.hit.width && at.y >= c.hit.y && at.y < c.hit.y + c.hit.height))
+        native.pointer = e.pointerId;
+    }
     const silent = passenger && (fromKeys || fromMouse) && !galleryKeys.size && !e.shiftKey && !withBrowsersKey(e)
       && core.store.textSizePct() === 125 && densePickBlock(core.layout(), core.window(), 125)
       ? passenger : null;
@@ -3583,12 +3609,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const launch = e.pointerType === 'mouse' && e.button === MOUSE_LEFT && !pick && !mouse.out
       && core.screen().id === HAND_SCREEN && (core.store.textSizePct() === 150
         || (core.store.textSizePct() === 100 && ((mixedPickBlock() && (fromKeys || fromMouse))
-          || (fromKeys && core.window().deviceScale === 1 && fullPickBlock(core.layout(), core.window()))))
-        || (core.store.textSizePct() === 125 && (fromKeys || densePickBlock(core.layout(), core.window(), 125)))) && composed
+          || ((fromKeys || native) && core.window().deviceScale === 1 && fullPickBlock(core.layout(), core.window()))))
+        || (core.store.textSizePct() === 125 && (fromKeys || native || densePickBlock(core.layout(), core.window(), 125)))) && composed
       && submitted?.items === composed.items && samePicture()
       && (fromKeys ? keysThere && !fingerLast && !mouse.held && !fittedFirstHands.has(composed)
         && margin.noOtherPointer() && mouseFree(!e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey, false, silent) : mouseClear(silent))
-      ? mouseLaunch(core, composed, e, toCanvas(e), fromKeys) : null;
+      ? mouseLaunch(core, composed, e, toCanvas(e), fromKeys || !!native, !!native) : null;
     const observed = margin.down(e, toCanvas(e));
     turnSeen();
     soundDoor.tap();
@@ -4007,7 +4033,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (silent) silent.down = null;
       mouseDown = null;
       pick = null;
-      if (up && e.button === MOUSE_LEFT && core.pressed() && was.deal === handKey()) {
+      if (up && e.button === MOUSE_LEFT && (!nativeDeal || nativeDeal.hand !== core.state()?.run.overlay
+          || (e.pointerType === 'mouse' && e.isPrimary && e.buttons === 0))
+          && core.pressed() && was.deal === handKey()) {
         // margin.up and pick retirement precede this synchronous refresh.
         // A stock or retired landing must not switch into the fit on up.
         const at = toCanvas(e);

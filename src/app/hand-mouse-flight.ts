@@ -20,10 +20,11 @@ const same = (a: Rect, b: Rect) => (['x', 'y', 'width', 'height'] as const)
   .every(k => Math.abs(a[k] - b[k]) < 1e-7);
 
 export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: { x: number; y: number },
-  fromKeys: boolean) {
+  fromKeys: boolean, native = false) {
   const state = core.state(), h = state?.run.overlay, ui = core.ui(), layout = core.layout(), win = core.window();
   const pct = core.store.textSizePct();
   const calm = core.options().reduceMotion;
+  const mode = core.store.setting(MOUSE_MODE);
   const dense = (pct === 125 || ((pct === 150 || pct === 100) && !calm && h?.kind === 'hand' && h.handNo === 1
     && h.op === 1 && e.pointerType === 'mouse' && e.button === MOUSE_LEFT)) && densePickBlock(layout, win, pct);
   const plain = dense && pct === 100;
@@ -41,7 +42,7 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
   // From the native keyboard hover, use the same strip and cue exchange
   // as a key lift. Only the dense default needs the compact pass below.
   const nativeDefault = !dense && pct === 100 && fromKeys && h.handNo === 1
-    && !calm && e.pointerType === 'mouse' && e.button === MOUSE_LEFT;
+    && (!calm || native) && e.pointerType === 'mouse' && e.button === MOUSE_LEFT;
   if (!dense && !nativeDefault && pct !== 150 && !(pct === 125 && fromKeys && h.handNo === 1)) return null;
   const porch = !dense && h.handNo === 1 && !fromKeys;
   const pointer = e.pointerId, turns = core.turnsLaid(), cards = h.cards.slice();
@@ -64,18 +65,20 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
   const live = () => core.state() === state && state.run.overlay === h && core.ui() === ui
     && core.window() === win && core.layout() === layout && turns === core.turnsLaid()
     && core.screen().id === HAND_STANDARD.id && core.screen().moment === HAND_STANDARD.moment
-    && core.store.textSizePct() === pct && core.store.setting(MOUSE_MODE) === 'face'
-    && core.options().reduceMotion === calm && (!calm || dense)
+    && core.store.textSizePct() === pct && core.store.setting(MOUSE_MODE) === mode && (native || mode === 'face')
+    && core.options().reduceMotion === calm && (!calm || dense || native)
     && core.flashing() === views.hitFlashMostPerS.order[calm ? 1 : 0]
     && !core.fixed() && !core.holding() && !core.halted() && !core.asking() && !core.banner() && !core.fading()
     && core.review === null && !core.refused() && !core.formRefused() && !state.run.pause && !state.run.end
-    && !state.run.frozen && !h.banishAsk && ui.lesson?.device === 'keys' && !ui.controllerLost && !ui.handDetail
+    && !state.run.frozen && !h.banishAsk && (ui.lesson?.device === 'keys' || (native && mode === 'steer'
+      && (ui.lesson?.device === 'mouse_point' || ui.lesson?.device === 'mouse_hold')))
+    && !ui.controllerLost && !ui.handDetail
     && ui.handMode === 'pick' && ui.handOpen == null && cards.every((c, i) => c === h.cards[i]) && stamp() === initial;
   if (!live()) return null;
 
   return (up: PointerEvent, id: string, items: Composed['items'], fitted: boolean) => {
     if (id !== row.id || porch !== fitted || up.pointerType !== 'mouse' || !up.isPrimary || up.buttons !== 0
-        || (pct === 100 && up.button !== MOUSE_LEFT) || up.pointerId !== pointer || !live() || ui.handMoment?.name !== 'rest') return null;
+        || ((native || pct === 100) && up.button !== MOUSE_LEFT) || up.pointerId !== pointer || !live() || ui.handMoment?.name !== 'rest') return null;
     const held = portrait(items);
     if (held.length !== 1 || !same(origin, held[0].rect)) return null;
     const gate = state.run.gateTick;
@@ -94,7 +97,8 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
       // The ordinary opening and Guild return use their native projection,
       // and must still match the submitted picture at the accepted lift.
       const next = plain ? firstArcadePick(file, layout, state, ui, source, pct, null, win, 'mouse')
-        : porch || dense ? file : firstArcadePick(file, layout, state, ui, source, pct, pct === 150 ? 'full' : null);
+        : porch || dense ? file : firstArcadePick(file, layout, state, ui, source, pct,
+          pct === 150 ? (calm ? 'calm' : 'full') : null, undefined, native ? 'native' : false);
       if (!next) return null;
       const rows = next.elements.filter(k => k.role === 'row' && k.name === row.name);
       const face = rows[0], pictures = face?.children?.filter(k => k.picture && itemOf(k.picture) === card.item);

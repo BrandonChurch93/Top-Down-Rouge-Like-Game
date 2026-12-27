@@ -52,6 +52,7 @@ interface Portico {
   // start one, issue a keyboard receipt or project a first-hand landing.
   densePointer?: boolean;
   compactMouseChoice?: boolean;
+  nativeMouse?: boolean;
   ordinaryMouse?: (page: LayoutFile) => void;
   denseRest?: () => void;
   mouse?: () => {
@@ -165,7 +166,9 @@ function largeLesson(input: Portico, ordinary: LayoutFile, pad = false, pointer 
   if ((pointer ? !input.ordinaryMouse || !input.mouse || keys?.lastDevice !== 'pointer'
       : keys?.lastDevice !== (pad ? 'pad' : 'keys') || keys.mixed || input.mouse)
       || input.contact || core.review !== null
-      || screen.moment !== HAND_STANDARD.moment || ui.lesson?.device !== (pad ? 'controller' : 'keys') || ui.handDetail
+      || screen.moment !== HAND_STANDARD.moment || !ui.lesson || ui.handDetail
+      || (ui.lesson.device !== (pad ? 'controller' : 'keys') && !(pointer && input.nativeMouse
+        && (ui.lesson.device === 'mouse_point' || ui.lesson.device === 'mouse_hold')))
       || ui.handOpen != null || ui.handLessonBefore || (ui.handFocus && !('card' in ui.handFocus))
       || !state || h?.kind !== 'hand' || (h.handNo !== 1 && h.handNo !== 2) || h.op !== 1 || h.banishAsk !== null
       || h.level !== h.handNo + 1 || state.xp.level !== h.level || state.xp.handsShown !== h.handNo
@@ -303,17 +306,19 @@ export function handPortico(input: Portico,
   project?: (reading: Portico, ordinary: LayoutFile) => LayoutFile | null): LayoutFile {
   const { core, layout, state, ui, room, carried, screen, options } = input;
   const pct = core.store.textSizePct();
+  const nativeMouse = input.nativeMouse && !!input.ordinaryMouse && !!input.mouse && ui.handMoment?.name === 'rest'
+    && (ui.lesson?.device === 'keys' || ui.lesson?.device === 'mouse_point' || ui.lesson?.device === 'mouse_hold');
   const committed = input.keyChoice === true && ui.handMoment?.name === 'choice' && ui.handMoment.by === 'pick'
     && (ui.lesson?.device === 'keys' || ui.lesson?.device === 'mouse_hold' || ui.lesson?.device === 'mouse_point');
   const gallery = pct === 150 && (project || input.mouse) && !input.contact
     && state?.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 1 && state.run.overlay.op === 1
-    && (committed || ui.lesson?.device === 'keys' || (screen.moment === HAND_STANDARD.moment && !!pcButtons(core)));
+    && (nativeMouse || committed || ui.lesson?.device === 'keys' || (screen.moment === HAND_STANDARD.moment && !!pcButtons(core)));
   const later = pct === 150 && project && !input.mouse && !input.contact && (committed || ui.lesson?.device === 'keys')
     && state?.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 2;
   const moving = later && (ui.handMoment?.name === 'entrance' || ui.handMoment?.name === 'choice');
   const reading = project && state?.run.overlay?.kind === 'hand'
     && (state.run.overlay.handNo === 1 || moving || (pct !== 150 && state.run.overlay.handNo === 2))
-    && !input.contact && !ui.handDetail && (committed || ui.lesson?.device === 'keys')
+    && !input.contact && !ui.handDetail && (nativeMouse || committed || ui.lesson?.device === 'keys')
     && (!ui.handFocus || 'card' in ui.handFocus) && screen.moment === HAND_STANDARD.moment && core.review === null;
   const pad = pct === 150 && (input.xbox || input.submittedXbox)
     && core.window().deviceScale === 1 && fullPickBlock(layout, core.window());
@@ -340,12 +345,12 @@ export function handPortico(input: Portico,
     && !core.options().reduceMotion && input.flashing === views.hitFlashMostPerS.order[0];
   const denseOpening = firstReading && densePickBlock(layout, core.window(), pct);
   const denseFirst = denseOpening && !input.mouse;
-  // The first Face down from a keys hover has no fitted mouse receipt.
+  // The first mouse down from a keys hover has no fitted mouse receipt.
   // Keep its native rims and lesson, without shortening the card targets.
-  if (firstReading && pct === 150 && ui.lesson?.device === 'keys' && ui.handMoment?.name === 'rest'
-      && input.mouse && input.ordinaryMouse && !input.mouse().clear
+  if (pct === 150 && ui.handMoment?.name === 'rest' && input.mouse && input.ordinaryMouse
+      && ((firstReading && ui.lesson?.device === 'keys' && !input.mouse().clear) || (nativeMouse && reading))
       && core.window().deviceScale === 1 && fullPickBlock(layout, core.window())) {
-    const faces = firstArcadePick(carried, layout, state, ui, file, pct);
+    const faces = firstArcadePick(carried, layout, state, ui, file, pct, null, undefined, nativeMouse ? 'native' : false);
     if (faces) {
       const ordinary = largeLesson(input, faces, false, true);
       input.ordinaryMouse(ordinary);
