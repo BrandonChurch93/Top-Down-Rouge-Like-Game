@@ -152,7 +152,15 @@ async function ride(route: 'pick' | 'miss' | 'cancel') {
     const hover = structuredClone(fixed()), detail = structuredClone(reader());
     console.info('hover', JSON.stringify({ hover, detail }));
     expect(hover.rack).toHaveLength(12);
-    expect(new Set(hover.rack.map(r => r.y)).size).toBe(1);
+    const { loadedLayout } = await import('../../src/ui/layouts');
+    const homes = loadedLayout('hud', 'hud_wave', 'computer', 100)!.elements
+      .filter(e => /^(weapon|relic) slot [1-6]$/.test(e.name)).map(e => {
+        const [x, y, width, height] = e.box!;
+        return { x, y, width, height };
+      });
+    expect(hover.rack).toEqual(homes);
+    expect([...new Set(hover.rack.map(r => r.y))].map(y =>
+      new Set(hover.rack.filter(r => r.y === y).map(r => r.x)).size)).toEqual([6, 6]);
     expect(hover.targets).toHaveLength(7);
     expect(hover.pill).toHaveLength(1);
     expect(hover.title).toHaveLength(1);
