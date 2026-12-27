@@ -649,7 +649,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let keyFlight: ((() => boolean) & { cachedStart?: Composed }) | undefined;
   function mixedPickBlock() {
     const pct = core.store.textSizePct(), win = core.window();
-    return pct === 125 ? win.deviceScale === 1.5 && densePickBlock(core.layout(), win, pct)
+    // Use the same exact backing geometry as the dense keyboard presenter.
+    // A late device change neither revokes a proven lift nor supplies one.
+    return pct === 125 ? densePickBlock(core.layout(), win, pct)
       : pct === 150 && win.deviceScale === 1 && fullPickBlock(core.layout(), win);
   }
   const porch = handSconce(true);
