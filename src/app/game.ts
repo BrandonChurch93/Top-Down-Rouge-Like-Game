@@ -3815,21 +3815,21 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         let hit: ReturnType<typeof controlAt>;
         lookingUpMouseRelease = true;
         try { hit = controlAt(at); } finally { lookingUpMouseRelease = false; }
+        // 065 rules 2–3: the lift can be the only sample at the new place.
+        // Remember it for Face, not as live travel. Leave hover, steering
+        // and the separate Controller lost return point alone.
+        if (e.pointerType === 'mouse' && e.isPrimary && e.buttons === 0 && e.pointerId === mousePointer
+            && core.layout().family === 'computer' && !core.window().touch && !stale
+            && core.store.setting(FACE_MODE) === MOUSE_FACE && !core.ui().controllerLost
+            && aimBeforeLoss === undefined && afterCancel === undefined && inMouseWindow(e)
+            && Number.isFinite(at.x) && Number.isFinite(at.y)) {
+          facePoint = { client: { x: e.clientX, y: e.clientY }, at };
+        }
         const dense = densePicks.get(was);
         if (hit !== null && hit.id === was.id && handInput.release(was, e, at, hit)
             && (!dense || (e.buttons === 0 && dense() && onMouseGlass(e, hit.id, hit.name)))
             && (!glassPicks.has(was) || onMouseGlass(e, was.id))) {
           denseDeparture = dense ?? null;
-          // 065 rules 2–3: the lift can be the only sample at the new place.
-          // Remember it for Face, not as live travel. Leave hover, steering
-          // and the separate Controller lost return point alone.
-          if (e.pointerType === 'mouse' && e.isPrimary && e.buttons === 0 && e.pointerId === mousePointer
-              && core.layout().family === 'computer' && !core.window().touch && !stale
-              && core.store.setting(FACE_MODE) === MOUSE_FACE && !core.ui().controllerLost
-              && aimBeforeLoss === undefined && afterCancel === undefined && inMouseWindow(e)
-              && Number.isFinite(at.x) && Number.isFinite(at.y)) {
-            facePoint = { client: { x: e.clientX, y: e.clientY }, at };
-          }
           const source = fittedMouseSource();
           if (lift && submitted && samePicture() && flightClear())
             mouseFlight = lift(e, hit.id, submitted.items, !!source && glassPicks.has(was));
