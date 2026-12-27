@@ -98,6 +98,7 @@ const probes = ['pen', 'outside', 'second', 'replacement', 'cancel', 'mouse', 'k
 for (const probe of probes) {
   it('native riding preview: ' + probe, () => ride(routes[1], true, probe), RIDES_REAL_LOOP_MS);
 }
+it('native riding preview: hold to rest full', () => ride(routes[0], true, 'hold to rest'), RIDES_REAL_LOOP_MS);
 
 async function ride(route: typeof routes[number], through: boolean, probe?: typeof probes[number]) {
   const { motion, tick, moves } = route, dpr = 3;
@@ -209,6 +210,7 @@ async function ride(route: typeof routes[number], through: boolean, probe?: type
   const pair = [FIRST_CARD, CARD_TOOLS];
   const seen = () => [c.ui().lessonsSeen ?? [], saves.account().first_ride].map(a => a.filter(k => pair.includes(k)));
   const span = motion === 'off' ? 48 : 24, h1 = state.clock.tick;
+  const charges = { ...state.charges };
   const atEntry = { motion, through, h1, gate: hand.inputFrom, lifted, liftTick,
     stick: game.stick().middle, steer: c.replay()!.inputs.filter(x => x.type === 'steer'),
     native: nativeFirst(c), seed: state.meta.seed, cards: hand.cards.map(k => k.item), kills: state.stats.kills };
@@ -257,11 +259,29 @@ async function ride(route: typeof routes[number], through: boolean, probe?: type
         .toEqual(['rest', hand.inputFrom + 1, [], [[], []]]);
       const rest = snapshot();
       if (probe === 'hold to rest') {
-        expect([!!game.stick().middle, rest.slots, rest.xp, rest.cards.length]).toEqual([true, 0, 0, 3]);
-        expect(new Set(rest.cards.map(([x]) => x)).size).toBe(1);
-        lift();
+        const still = (held: boolean) => {
+          const p = snapshot();
+          expect([!!game.stick().middle, state.clock.tick, c.ui().handMoment?.name, c.ui().handDetail ?? null,
+            state.stats.cards, picks(), state.charges, seen(), p.pair])
+            .toEqual([held, tick, 'rest', null, 0, [], charges, [[], []], false]);
+          expect([p.slots, p.xp, p.cards, p.title, p.first, p.tools])
+            .toEqual([12, 1, end.cards, end.title, end.first, []]);
+          expect(rack()).toEqual(homes);
+          expect(p.active).toHaveLength(held ? 0 : 7);
+        };
+        console.info('held R0', JSON.stringify({ motion, end, rest }));
+        still(true);
+        const [x, y, w, h] = end.cards[0];
+        last = [(x + w / 2) / dpr, (y + h / 2) / dpr];
+        send('pointermove', last);
         frame();
-        expect([state.stats.cards, picks(), seen()]).toEqual([0, [], [[], []]]);
+        still(true);
+        lift();
+        expect([state.stats.cards, picks(), seen(), state.charges]).toEqual([0, [], [[], []], charges]);
+        frame();
+        still(false);
+        if (motion === 'on') pointer--; // browsers can reuse an id after pointerup
+        await choose();
       } else expect([rest.cards, rest.slots, rest.xp]).toEqual([end.cards, 12, 1]);
       return;
     }
@@ -329,6 +349,9 @@ async function ride(route: typeof routes[number], through: boolean, probe?: type
   expect.soft(Object.fromEntries(faults)).toEqual({});
   // A control flag on a fallback page is not evidence of input authority.
   // The original rider lift never picks. A separate landing at rest can.
+  await choose();
+
+  async function choose() {
   const p = point('card:0');
   send('pointerdown', p);
   frame();
@@ -343,4 +366,5 @@ async function ride(route: typeof routes[number], through: boolean, probe?: type
   await saves.retry();
   console.info('ride-close', JSON.stringify({ motion, through, picks: picks(), seen: seen() }));
   expect(seen()).toEqual([[FIRST_CARD], [FIRST_CARD]]);
+  }
 }
