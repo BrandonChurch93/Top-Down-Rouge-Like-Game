@@ -1949,6 +1949,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         view: core.view(), flashing: core.flashing(),
         contact: rest && { rest, tap: taps.waiting(rest.pointer), previous: composed },
         keyboard: () => ({ lastDevice, mixed: mixedContact() }),
+        mouseEntrance: () => mousePointer !== undefined && !mouse.out && !fingerLed && !touchLanded
+          && !mouse.held && mouseClear(passenger),
         xbox: !!owner && !stale && !handBlocked(owner) && !mixedContact() && !porchOwner
           && [...lifts.sources()].every(code => code === padSource(fixedPlaces(core.bindings().prompts).confirm)),
         // A submitted Xbox pick already owns a departure. A later arrow

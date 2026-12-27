@@ -41,6 +41,7 @@ interface Portico {
   flashing: string;
   options: ComposeOptions;
   keyboard?: () => { lastDevice: 'keys' | 'pad' | 'pointer'; mixed: boolean };
+  mouseEntrance?: () => boolean;
   xbox?: boolean;
   submittedXbox?: boolean;
   // Undefined outside the two mixed-choice projections. Only an accepted
@@ -415,7 +416,12 @@ export function handPortico(input: Portico,
     return demandHand(native, state, ui);
   if (input.contact || ui.lesson?.device !== 'keys') return native;
   const keys = input.keyboard?.();
-  return keys?.lastDevice === 'keys' && !keys.mixed ? demandHand(native, state, ui) : native;
+  if (!keys || keys.mixed) return native;
+  // The second deal can retain the keys lesson after a mouse lift.
+  // Keep its passive faces through the rise without granting focus or a lift.
+  const returningMouse = keys.lastDevice === 'pointer' && frame?.name === 'entrance'
+    && state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 2 && input.mouseEntrance?.();
+  return keys.lastDevice === 'keys' || returningMouse ? demandHand(native, state, ui) : native;
 }
 
 function nativeHand(input: Portico, pct: number, later: boolean | undefined,
