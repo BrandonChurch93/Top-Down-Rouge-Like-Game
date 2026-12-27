@@ -1610,6 +1610,17 @@ export function layPaint(elements: LayoutElement[], travel?: HandTravel, pipsOf 
     list.splice(at + 1, 0, mark(HAND_DEPTHS.overWords));
     list.splice(at, 0, ...(rest === undefined ? [] : [mark(HAND_DEPTHS.rest, [...rest]), mark(HAND_DEPTHS.strike, rest.map((n, i) => (i === DOWN ? n - drop : n)))]), mark(HAND_DEPTHS.behindWords, travel?.peak));
   }
+  layPipPaint(elements, pipsOf);
+}
+
+// A fitted touch rest is rebuilt after the rise. Its departure carries
+// these same rows. Only those rows opt into following the ink's opacity.
+export const SIDEWAYS_PIP_INK = 'level up paint: sideways pip ink';
+export function laySidewaysPips(elements: LayoutElement[]): void {
+  layPipPaint(elements, row => row.children!.filter(e => e.part === 'pips'), true);
+}
+
+function layPipPaint(elements: LayoutElement[], pipsOf: (card: LayoutElement) => LayoutElement[], followInk = false): void {
   const cards = handCards(elements);
   // PICK K3 (kit/addenda/037-level-up-is-a-moment.md l.70, "Five rank pips, the newest one pulsing", and
   // kit/addenda/044-the-level-up-paint-keeps-time.md l.16, "the newest pip": neither says of which card, nor
@@ -1623,7 +1634,7 @@ export function layPaint(elements: LayoutElement[], travel?: HandTravel, pipsOf 
   const held = last === undefined ? null : listOf(elements, last);
   if (newest.length === 0 || last === undefined || held === null) return;
   for (const pip of newest) { pip.depth = HAND_DEPTHS.pip; pip.at_depth = HAND_DEPTHS.behindPip; }
-  held.splice(held.indexOf(last) + 1, 0, mark(HAND_DEPTHS.behindPip));
+  held.splice(held.indexOf(last) + 1, 0, mark(HAND_DEPTHS.behindPip), ...(followInk ? [mark(SIDEWAYS_PIP_INK)] : []));
 }
 /** The word of a filled pip's state in the hand's files (src/ui/bind.ts `setPips`). */
 const FILLED = 'filled';
