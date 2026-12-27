@@ -190,7 +190,7 @@ async function ride(calm: boolean, flashing: Flashing) {
     const { lights, depths } = game.handShow();
     const phase = calm ? null : (since % breath) / breath;
     expect(c.ui().handMoment!.parts.pipBreath).toBe(phase);
-    const departure = label === 'C1';
+    const departure = label === 'C1' || label === 'C2';
     if (!departure) expect(lights.rays).toBe(true);
     const stars = pieces('pips').filter(i => i.piece?.state === 'star filled' && i.rect.y > canvas.height / 3)
       .sort((a, b) => a.rect.x - b.rect.x);
@@ -262,18 +262,21 @@ async function ride(calm: boolean, flashing: Flashing) {
       if (calm) expect(mesh.visible).toBe(false);
       expect(depths.filter(d => d.name === behindPip).length).toBeLessThanOrEqual(1);
       expect(visible.length).toBeLessThanOrEqual(3);
-      if (!calm && n === 1) {
+      if (!calm) {
         const levels = pieces('pips').filter(i => i.piece?.state === 'star filled' && i.rect.y > canvas.height / 3)
           .map(i => i.alpha);
+        if (n === 2) {
+          // Both neighbours leave together. The chosen star fades with
+          // its card; no full-strength light may survive at its old seat.
+          const fall = ticksOf(settingNumber('level_up_choice_fall_s'));
+          expect(levels).toHaveLength(step < fall ? 3 : 1);
+          expect(mesh.visible).toBe(true);
+        }
         independent ||= new Set(levels).size > 1;
-        check('C1', opening + breath + 1 + step);
-      } else if (!calm) {
-        // The native H2 departure is a separate, already lit route.
-        expect(mesh.visible).toBe(true);
-        checkMesh('C2', c.ui().handMoment!.parts.pipBreath!, visible.map(d => ({ rect: d.rect, alpha: 1 })));
+        check('C' + n, opening + breath + 1 + step);
       }
     }
-    if (!calm && n === 1) expect(independent).toBe(true);
+    if (!calm) expect(independent).toBe(true);
     frame();
     await saves.retry();
     expect([c.screen().id, state.stats.cards, picks(), mesh.visible, state.charges])
