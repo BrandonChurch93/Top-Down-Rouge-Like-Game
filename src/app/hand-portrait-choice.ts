@@ -9,6 +9,7 @@ import { HAND_STANDARD } from '../ui/flow';
 import { topFileOf } from '../ui/hud-top';
 import { itemOf } from '../ui/item-art';
 import handInputs from '../ui/lay-hand.inputs.json';
+import { backReadings } from '../ui/lay-nave';
 import { loadedLayout, type LayoutElement, type LayoutFile } from '../ui/layouts';
 import { layoutWindow, referenceSize } from '../ui/window-rule';
 import type { Core } from './core';
@@ -356,6 +357,7 @@ export function portraitDeparture(core: Core, rest: LayoutFile, current: () => b
       const at = roots.indexOf(chosen);
       painted[at] = keepNewAboveFlight(painted[at], cue[0]);
     }
-    return { ...ordinary, elements: [...painted, ...cue] };
+    const backed = firstUpright ? backReadings(painted, rows, f.parts) : painted;
+    return { ...ordinary, elements: [...backed, ...cue] };
   };
 }

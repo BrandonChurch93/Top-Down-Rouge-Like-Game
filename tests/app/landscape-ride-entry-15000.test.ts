@@ -10,7 +10,9 @@ import '../ui/fit/limit-loop';
 import { FIRST_CARD, CARD_TOOLS } from '../../src/ui/binders/teach_captions';
 import { afterEach, expect, it, vi } from 'vitest';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
-import type { Composed } from '../../src/ui/compose';
+import { parsePaint, type Composed } from '../../src/ui/compose';
+import styles from '../../src/data/ui/styles.json';
+import { itemAddress } from '../../src/ui/item-art';
 import type { Rect } from '../../src/ui/window-rule';
 import { handLimit } from './helpers';
 // Only render publishes a page; show alone is not a presentation.
@@ -99,13 +101,15 @@ for (const probe of probes) {
   it('native riding preview: ' + probe, () => ride(routes[1], true, probe), RIDES_REAL_LOOP_MS);
 }
 it('native riding preview: hold to rest full', () => ride(routes[0], true, 'hold to rest'), RIDES_REAL_LOOP_MS);
-const interruptions = ['cancel at rest', 'second at rest', 'pen at rest', 'mouse then touch', 'before repaint',
+for (const route of routes)
+  it('native riding rest: cancel at R2 ' + route.motion, () => ride(route, true, 'cancel at R2'), RIDES_REAL_LOOP_MS);
+const interruptions = ['cancel at rest', 'cancel before repaint', 'hidden cancel', 'second at rest', 'pen at rest', 'mouse then touch', 'before repaint',
   'hidden lift', 'lift on reroll', 'Digit1', 'KeyR'] as const;
 for (const probe of interruptions)
   it('native riding rest: ' + probe, () => ride(routes[1], true, probe), RIDES_REAL_LOOP_MS);
 
 async function ride(route: typeof routes[number], through: boolean,
-    probe?: typeof probes[number] | typeof interruptions[number]) {
+    probe?: typeof probes[number] | typeof interruptions[number] | 'cancel at R2') {
   const { motion, tick, moves } = route, dpr = 3;
   vi.stubGlobal('navigator', { userAgent: '' });
   const { createAppGame } = await import('../../src/app/game');
@@ -251,7 +255,7 @@ async function ride(route: typeof routes[number], through: boolean,
     };
     const started = probe !== 'pen' && probe !== 'outside';
     pose(0, started);
-    if (probe === 'hold to rest' || probe === 'lift E1' || interruptions.some(key => key === probe)) {
+    if (probe === 'hold to rest' || probe === 'lift E1' || probe === 'cancel at R2' || interruptions.some(key => key === probe)) {
       for (let i = 1; i < span; i++) {
         frame();
         pose(i, true);
@@ -277,10 +281,50 @@ async function ride(route: typeof routes[number], through: boolean,
         console.info('held R0', JSON.stringify({ motion, end, rest }));
         still(true);
         const [x, y, w, h] = end.cards[0];
-        last = [(x + w / 2) / dpr, (y + h / 2) / dpr];
-        send('pointermove', last);
+        const original: Point = [(x + w / 2) / dpr, (y + h / 2) / dpr];
+        if (probe !== 'cancel at R2') {
+          last = original;
+          send('pointermove', last);
+        }
         frame();
         still(true);
+        if (probe === 'cancel at R2' || probe === 'cancel at rest' || probe === 'cancel before repaint' || probe === 'hidden cancel') {
+          if (probe === 'cancel at R2') {
+            frame();
+            still(true);
+            if (motion === 'off') expect(last).toEqual([250, 274]);
+          }
+          expect(original).toEqual([214, 220.25]);
+          expect(homes.every(r => r[4] === 1)).toBe(true);
+          const renders = sink.renders, inputs = c.replay()!.inputs.length;
+          canvas.hidden = probe === 'hidden cancel';
+          win.dispatchEvent(Object.assign(new Event('pointercancel'), {
+            clientX: last[0], clientY: last[1], pointerId: pointer, pointerType: 'touch',
+            isPrimary: true, button: motion === 'off' ? -1 : 0, buttons: 0,
+          }));
+          canvas.hidden = false;
+          expect([game.stick().middle, controls(), sink.renders]).toEqual([null, [], renders]);
+          if (probe === 'cancel before repaint') {
+            pointer--;
+            send('pointerdown', original);
+            send('pointerup', original);
+          }
+          frame();
+          // Even over Lance, a trailing release alone has no press.
+          send('pointerup', original);
+          frame();
+          expect([c.replay()!.inputs.slice(inputs), c.ui().handMoment?.name, state.stats.cards,
+            state.charges, seen(), c.handSubmittedPair(), c.ui().handDetail ?? null])
+            .toEqual([[], 'rest', 0, charges, [[], []], false, null]);
+          if (probe === 'hidden cancel' || probe === 'cancel before repaint') {
+            expect(rack()).toHaveLength(0);
+            return;
+          }
+          still(false);
+          if (motion === 'on') pointer--;
+          await choose(original);
+          return;
+        }
         if (probe === 'Digit1' || probe === 'KeyR') {
           // A new keyboard command is independent of the old steering
           // contact. A quick waits for its OWN up; reroll acts once.
@@ -319,15 +363,12 @@ async function ride(route: typeof routes[number], through: boolean,
               }));
             }
           };
-          if (probe === 'cancel at rest') competing('pointercancel', pointer, true);
-          else {
-            if (probe === 'second at rest') press('touch', false, pointer + 1);
-            if (probe === 'pen at rest') press('pen', true, pointer + 1);
-            if (probe === 'mouse then touch') press('mouse', true, 1);
-            canvas.hidden = probe === 'hidden lift';
-            send('pointerup', last);
-            canvas.hidden = false;
-          }
+          if (probe === 'second at rest') press('touch', false, pointer + 1);
+          if (probe === 'pen at rest') press('pen', true, pointer + 1);
+          if (probe === 'mouse then touch') press('mouse', true, 1);
+          canvas.hidden = probe === 'hidden lift';
+          send('pointerup', last);
+          canvas.hidden = false;
           // A synchronous lookup may already have installed the ordinary
           // stack. Its middle row lies under this point but was never shown.
           if (probe === 'before repaint' || probe === 'mouse then touch' || probe === 'hidden lift')
@@ -414,8 +455,8 @@ async function ride(route: typeof routes[number], through: boolean,
   // The original rider lift never picks. A separate landing at rest can.
   await choose();
 
-  async function choose() {
-    const p = point('card:0');
+  async function choose(original?: Point) {
+    const p = original ?? point('card:0');
     send('pointerdown', p);
     frame();
     expect([c.ui().handMoment?.name, picks()]).toEqual(['rest', []]);
@@ -423,7 +464,33 @@ async function ride(route: typeof routes[number], through: boolean,
     frame();
     expect(c.ui().handMoment).toMatchObject({ name: 'choice', step: 0, by: 'pick', chosen: 0 });
     const limit = ticksOf(settingNumber('level_up_choice_s'));
-    for (let i = 0; i <= limit && state.run.overlay; i++) frame();
+    const lance = () => page().items.flatMap(i => i.kind !== 'text' && i.alpha === 1
+      && i.art?.address === itemAddress('knight_lance') && !i.art.darken ? [box(i.rect)] : []);
+    const gold = parsePaint(styles.focus_ring.gold)!;
+    let arrival: number[] | undefined;
+    for (let i = 0; i <= limit && state.run.overlay; i++) {
+      if (original) {
+        expect(c.ui().handMoment).toMatchObject({ step: i, steps: 24, chosen: 0 });
+        expect([rack(), picks(), state.stats.cards, state.charges]).toEqual([homes, [], 0, charges]);
+        if (motion === 'on') {
+          const rings = page().items.flatMap(t => t.kind !== 'text' && !t.piece && t.stroke?.color === gold.color
+            && t.strokeW > 0 && t.alpha * t.stroke.alpha > 0 ? [box(t.rect)] : []);
+          expect(rings).toEqual([homes[1].slice(0, 4)]);
+        } else if (i >= 8) {
+          arrival = lance().at(-1);
+          expect(arrival).toBeDefined();
+        }
+      }
+      frame();
+    }
+    if (original) {
+      expect(rack()).toEqual(homes);
+      const seat = lance();
+      expect(seat).toHaveLength(1);
+      const [x, y, w, h] = seat[0], [a, b, width, height] = homes[1];
+      expect(x >= a && y >= b && x + w <= a + width && y + h <= b + height).toBe(true);
+      if (motion === 'off') expect(arrival).toEqual(seat[0]);
+    }
     expect([c.screen().id, state.stats.cards, state.build.weapons[1]?.item]).toEqual(['hud', 1, 'knight_lance']);
     expect(picks()).toEqual([{ type: 'pick', position: 0, tick: expect.any(Number) }]);
     await saves.retry();

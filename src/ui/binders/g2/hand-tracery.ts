@@ -329,7 +329,7 @@ function singleRecipeMate(core: Core, cards: PaidCard[]) {
   return mates[0]!;
 }
 
-function fit(ordinary: File, draw: Draw, projecting = false, entering: false | 'standard' | 'calmDense' = false, paid?: Redraw) {
+function fit(ordinary: File, draw: Draw, projecting = false, entering: false | 'standard' | 'calmDense' | 'fullDense' = false, paid?: Redraw) {
   const { core, room, facts, view, flashing, state } = draw;
   const hand = state?.run.overlay, source = room.file, lay = core.layout(), m = facts.handMoment;
   const screen = core.screen(), pct = core.store.textSizePct();
@@ -376,7 +376,16 @@ function fit(ordinary: File, draw: Draw, projecting = false, entering: false | '
   // the actual, fully lit calm frame instead; its faces are already home.
   const calmDense = entering === 'calmDense';
   const measureStill = moving || (entering && !(calmDense && m.parts.tools === 1));
-  const restFacts = { ...facts, handDetail: null, handMoment: measureStill ? null : m };
+  // The moving deal is never fully lit before rest. Measure the home
+  // boxes on a copy that still identifies an entrance: a null moment
+  // would select the driven two-lesson layout as soon as inputFrom passes.
+  // Only the live moment below supplies motion, opacity and the receipt.
+  const measured = entering === 'fullDense' ? {
+    ...m,
+    parts: { ...m.parts, tools: 1, cards: m.parts.cards.map(c => ({ ...c, light: 1, rise: 1 })) },
+    stage: { ...m.stage, words: { light: 1, fall: 1, scale: 1 } },
+  } : measureStill ? null : m;
+  const restFacts = { ...facts, handDetail: null, handMoment: measured };
   const rest = bound(screen.id, source, state, restFacts, true, sibling, view, flashing);
   const pair = platesOf(structuredClone(teacher.elements)), old = platesOf(rest.elements);
   const owed = handRoom(base);
@@ -500,7 +509,7 @@ function fit(ordinary: File, draw: Draw, projecting = false, entering: false | '
   const elements = roots.flatMap(e => {
     // Entry has not earned the lower lesson yet. A paid swap redraws
     // the same open hand: its submitted pair stays while the faces fade.
-    if (e === firstPlate) return entering === 'standard' ? [upper] : [upper, lower];
+    if (e === firstPlate) return entering && !calmDense ? [upper] : [upper, lower];
     if (e.depth === HAND_DEPTHS.rest) return [shade, e];
     if (e.depth === HAND_DEPTHS.overWords) return [e, pill];
     if (e.name.startsWith('title banner ') && e !== heading) return [];
@@ -672,6 +681,15 @@ export function traceryEntrance(ordinary: File, draw: Draw) {
     const words = m.stage.words, light = words?.light ?? 0;
     if ((words && (words.fall !== 1 || words.scale !== 1)) || m.parts.roll !== 1
         || m.parts.tools !== light || m.parts.cards.some(c => c.rise !== 1 || c.light !== light)) return null;
+  }
+  // Keep the full-motion single cue and locked input. Only replace the
+  // rack-only path if both the destination faces and the live HUD fit.
+  if (rowsOnly && live.window.deviceScale === ref.pxPerPt && !bossStands(state)) {
+    const deal = fit(ordinary, draw, false, 'fullDense');
+    if (deal) {
+      const shown = replaceCovered(deal, draw, [FIRST_CARD]);
+      if (shown !== deal) return { ordinary: shown, idleTouch: null };
+    }
   }
   const laid = native || rowsOnly ? nativeRows(ordinary, draw)
     : fit(ordinary, draw, false, calmDense ? 'calmDense' : 'standard');

@@ -4047,9 +4047,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // Retire the physical contact, but never hit-test the temporary picture.
     const up = e.type === 'pointerup' && !turning;
     if (rideContact) {
-      if (up && e.pointerType === 'touch' && e.isPrimary && e.button === 0 && e.buttons === 0
+      // A cancel can preserve only the picture. It is still a cancellation
+      // for every input path, and the live hand must submit its own hits.
+      if (e.pointerType === 'touch' && e.isPrimary && e.buttons === 0
           && e.pointerId === rideContact.id && !rideContact.lifted && !stale
-          && (core.ui().handMoment?.name === 'entrance' || upright.ridingRest(composed, rideContact))
+          && (up ? e.button === 0 && (core.ui().handMoment?.name === 'entrance' || upright.ridingRest(composed, rideContact))
+            : !turning && e.type === 'pointercancel' && upright.paintedRide(composed, rideContact))
           && ridePicture() === rideContact)
         rideContact.lifted = true;
       else rideContact = null;
