@@ -65,12 +65,12 @@ const inside = (a: Rect, b: Rect) => a.width > 0 && a.height > 0 && a.x >= b.x &
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const box = (b: Rect) => [b.x, b.y, b.width, b.height];
 
-const routes = ['pick', 'keyboard', 'secondary', 'cancel', 'slide', 'reroll', 'calm', 'medium'] as const;
+const routes = ['pick', 'keyboard', 'secondary', 'cancel', 'slide', 'reroll', 'calm', 'medium', 'steer'] as const;
 for (const route of routes)
   it('native release ' + route, () => ride(route), RIDES_REAL_LOOP_MS);
 
 async function ride(route: typeof routes[number]) {
-  const pct = route === 'medium' ? 125 : 100, dpr = 1, calm = route === 'calm';
+  const pct = route === 'medium' ? 125 : 100, dpr = 1, calm = route === 'calm', steer = route === 'steer';
   const width = 960, height = 540;
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '', getGamepads: () => [] });
@@ -146,7 +146,8 @@ async function ride(route: typeof routes[number]) {
     for (let i = 0; i < handLimit() && state.run.gateTick < 579; i++) frame();
     expect([state.clock.tick, state.run.gateTick, c.ui().handMoment?.name, c.store.textSizePct()])
       .toEqual([555, 579, 'rest', pct]);
-    expect(c.store.setting(MOUSE_MODE)).toBe('face');
+    if (steer) await c.store.setSetting(MOUSE_MODE, 'steer');
+    expect(c.store.setting(MOUSE_MODE)).toBe(steer ? 'steer' : 'face');
     expect([canvas.width, canvas.height, c.options().reduceMotion, game.focus(), !!game.ring()])
       .toEqual([960, 540, calm, 'card:0', true]);
     const middle: Point = [480, 309], right = centre('card:2');
@@ -201,8 +202,10 @@ async function ride(route: typeof routes[number]) {
       } else {
         check('tips retired', equal(teachers, [0, 0]) && plates.length === 0);
         const fall = ticksOf(settingNumber('level_up_choice_fall_s'));
-        check('visible offers', equal(cards.map(k => k.id), Number(tag.slice(1)) < fall
-          ? ['card:0', 'card:1', 'card:2'] : ['card:1']));
+        // compose numbers visible controls anew. After the fall it is
+        // still Blight, even though the left-hand card is no longer drawn.
+        const offers = Number(tag.slice(1)) < fall ? first : [first[1]];
+        check('visible offers', equal(cards.map(k => k.name), offers.map(id => 'card ' + id)));
       }
       if (tag === 'C0') check('release keeps face', equal(boxOf('card:1').drawn, mid));
       expect([state.stats.cards, c.replay()!.inputs, gear(), state.charges, seen()]).toEqual([0, [], before, charges, []]);
@@ -248,7 +251,8 @@ async function ride(route: typeof routes[number]) {
       const m = c.ui().handMoment!;
       expect(m).toMatchObject({ name: 'choice', by: 'pick', chosen: 1, step, steps: 24 });
       expect([state.clock.tick, state.run.gateTick, state.stats.cards]).toEqual([555, 600, 0]);
-      if (!calm) sample('C' + step, false);
+      if (steer) expect(c.store.setting(MOUSE_MODE)).toBe('steer');
+      else if (!calm) sample('C' + step, false);
       else expect(m.parts.flight).toBeNull();
       cues.push(art().slice(Number(m.parts.cards[1].light > 0)));
     }
@@ -261,9 +265,9 @@ async function ride(route: typeof routes[number]) {
     expect(art()).toHaveLength(1);
     expect(end.clear && inside(end.box, homes[1])).toBe(true);
     console.log('PC14775', JSON.stringify({ route, record, end, seen: seen(), faults: Object.fromEntries(faults) }));
+    if (steer) { expect(cues[23]).toEqual([]); return; }
     expect(seen()).toEqual([FIRST_CARD, CARD_TOOLS]);
     if (calm) { expect(cues.flat()).toEqual([]); return; }
-    if (route === 'medium') { expect(cues[23]).toEqual([end]); return; }
     expect.soft(Object.fromEntries(faults)).toEqual({});
     for (const [step, list] of cues.entries()) {
       if (step < fly) { expect(list).toEqual([]); continue; }
