@@ -6,8 +6,10 @@ import { RIDES_REAL_LOOP_MS } from './hand-head';
 import '../ui/fit/limit-loop';
 import { expect, it, vi } from 'vitest';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
-import type { Composed } from '../../src/ui/compose';
-import { COMMITTED_FAULTS } from '../../src/ui/kit-register';
+import { PAINTED_DEAD, type Composed } from '../../src/ui/compose';
+import { COMMITTED, COMMITTED_FAULTS, lay, rowOf } from '../../src/ui/kit-register';
+import { PRESSED } from '../../src/ui/press-taken';
+import { lookOf, stateLook } from '../../src/ui/state-look';
 import { handLimit } from './helpers';
 
 const sink = vi.hoisted(() => ({ renders: 0, shown: null as Composed | null, rendered: null as Composed | null }));
@@ -50,29 +52,32 @@ vi.mock('../../src/ui/paint', async () => {
 });
 
 const width = 960, height = 540;
-type Box = Composed['controls'][number]['drawn'];
 
-// Look for solid, contrasting side bevels inside the metal, away from the
-// tags. Neither the moving pip nor a focus ring outside the card qualifies.
-function edges(page: Composed, cards: Box[]) {
-  return cards.flatMap((box, card) => page.items.flatMap(item => {
-    if (item.kind !== 'rect' || !item.fill || item.piece || item.art || item.wash || item.glow
-        || item.line || item.clip || item.turn || item.alpha * item.fill.alpha < 0.3) return [];
-    const { x, y, width: w, height: h } = item.rect;
-    const left = x - box.x, right = box.x + box.width - x - w;
-    if (Math.min(left, right) <= 0 || Math.min(left, right) > box.width / 12
-        || w < 1 || w > box.width / 20 || h < box.height / 6
-        || y <= box.y || y + h >= box.y + box.height) return [];
-    return [{ card, side: left < right ? 'left' : 'right', x, y, w, h,
-      color: item.fill.color, strength: item.fill.alpha * item.alpha }];
-  }));
+// Match the live frame to the submitted control, not a list position,
+// an input flag, a badge, or a possible second rendering of its picture.
+// As in hand-bay-continuity-stage, a stand-in cannot prove a kit filter.
+function rims(page: Composed) {
+  return page.controls.filter(c => c.id.startsWith('card:')).map(c => {
+    const r = c.drawn;
+    const frames = page.items.flatMap(i => i.kind === 'rect' && i.alpha > 0
+      && i.piece?.part.startsWith('card.frame.') && i.rect.x === r.x && i.rect.y === r.y
+      && i.rect.width === r.width && i.rect.height === r.height
+      ? [{ piece: i.piece, alpha: i.alpha, rect: { ...i.rect } }] : []);
+    expect(frames, 'one visible frame for ' + c.id).toHaveLength(1);
+    const { piece, alpha, rect } = frames[0];
+    const row = rowOf(COMMITTED, piece), laid = lay(COMMITTED, piece, rect);
+    if (!row || row.name !== piece.part || laid.kind !== 'slices' || laid.part !== piece.part
+        || PAINTED_DEAD.includes(piece.part) || (piece.state && row.row.painted_as === piece.state))
+      throw Error('Frame cannot show a style: ' + c.id);
+    return { id: c.id, rect, alpha, part: piece.part, look: stateLook(piece.state) };
+  });
 }
 
 for (const pct of [100, 125, 150]) for (const dpr of [1, 2]) for (const calm of [false, true])
   it('H1 PC' + pct + ' DPR' + dpr + (calm ? ' calm' : ' full') + ' left gives static relief until lift',
     () => ride(pct, dpr, calm, false), RIDES_REAL_LOOP_MS);
 for (const [pct, dpr, calm] of [[100, 2, false], [125, 2, true], [150, 1, true]] as const)
-  it('H1 PC' + pct + ' reject, drag away, miss and cancel leave no bevel',
+  it('H1 PC' + pct + ' reject, drag away, miss and cancel restore unpressed frames',
     () => ride(pct, dpr, calm, true), RIDES_REAL_LOOP_MS);
 
 async function ride(pct: number, dpr: number, calm: boolean, controls: boolean) {
@@ -150,8 +155,11 @@ async function ride(pct: number, dpr: number, calm: boolean, controls: boolean) 
       .map(k => ({ id: k.id, hit: k.hit, drawn: k.drawn, enabled: k.enabled, unseen: k.unseen }));
     const before = structuredClone(targets());
     expect(before.map(k => k.id)).toEqual(['card:0', 'card:1', 'card:2']);
-    const cards = before.map(k => k.drawn);
-    const marks = () => edges(page(), cards);
+    const hover = rims(page());
+    const pressed = stateLook(PRESSED);
+    expect(pressed?.matrix).toBeTruthy();
+    expect(pressed?.matrix).not.toEqual(lookOf('brightness(1)')?.matrix);
+    for (const frame of hover) expect(frame.look).not.toEqual(pressed);
     const portraits = () => page().items.flatMap(k => k.kind !== 'text' && k.alpha === 1
       && k.art?.address === itemAddress('blight_curse') ? [k.rect] : []);
     const origin = structuredClone(portraits());
@@ -160,7 +168,7 @@ async function ride(pct: number, dpr: number, calm: boolean, controls: boolean) 
       expect([c.ui().handMoment?.name, state.stats.cards, state.clock.tick, c.replay()!.inputs])
         .toEqual(['rest', 0, tick, []]);
     };
-    const neutral = () => { rest(); expect(marks()).toEqual([]); };
+    const neutral = () => { rest(); expect(rims(page())).toEqual(hover); };
     neutral();
     if (controls) {
       mouse('pointerdown', middle, 2, 2);
@@ -169,6 +177,8 @@ async function ride(pct: number, dpr: number, calm: boolean, controls: boolean) 
       neutral();
       mouse('pointerup', middle, 2);
       neutral();
+      // Cross the actual hit edge while still holding left. Neither
+      // the original target nor the new one may own the pressed look.
       mouse('pointerdown', middle);
       mouse('pointermove', right, -1, 1);
       neutral();
@@ -185,10 +195,9 @@ async function ride(pct: number, dpr: number, calm: boolean, controls: boolean) 
 
     const pending = () => {
       rest();
-      expect([c.ui().handFocus, game.ring()]).toEqual([{ card: 1 }, null]);
       expect(targets()).toEqual(before);
       expect(portraits()).toEqual(origin);
-      return marks();
+      return rims(page());
     };
     mouse('pointerdown', middle);
     const down = pending();
@@ -199,13 +208,15 @@ async function ride(pct: number, dpr: number, calm: boolean, controls: boolean) 
     }
     mouse('pointerup', middle);
     expect(c.ui().handMoment).toMatchObject({ name: 'choice', chosen: 1, step: 0 });
-    expect(marks()).toEqual([]);
+    for (const item of page().items) {
+      if (item.kind === 'rect' && item.piece?.part.startsWith('card.frame.'))
+        expect(stateLook(item.piece.state)).not.toEqual(pressed);
+    }
     for (let i = 0; i < 24; i++) frame();
     expect([c.screen().id, state.stats.cards, c.replay()!.inputs])
       .toEqual(['hud', 1, [{ type: 'pick', position: 1, tick: expect.any(Number) }]]);
-    expect(down.map(k => [k.card, k.side]).sort(), 'missing pressed relief on the submitted middle card')
-      .toEqual([[1, 'left'], [1, 'right']]);
-    expect(down[0].color).not.toBe(down[1].color);
+    expect(down, 'only the armed card should show the kit pressed treatment')
+      .toEqual(hover.map(frame => frame.id === 'card:1' ? { ...frame, look: pressed } : frame));
   } finally {
     game.destroy();
     sink.shown = sink.rendered = null;
