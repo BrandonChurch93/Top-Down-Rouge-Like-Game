@@ -19,13 +19,14 @@ import inputs from '../ui/lay-hand.inputs.json';
 import { RANK_WORDS } from '../ui/hand-moment';
 import { loadedLayout, type LayoutFile } from '../ui/layouts';
 import { needOf } from '../ui/own-words';
-import { LiveLesson } from '../ui/run-moments';
+import { LiveLesson, type BayButtons } from '../ui/run-moments';
 import { kitInset } from '../ui/sheet-inset';
 import { referenceSize, unitsPerPt, type Rect } from '../ui/window-rule';
 import { words } from '../ui/words';
 import type { Core } from './core';
 import { handPorch, leavingPorch, pcButtons } from './hand-porch';
-import { capCode, ownKeys } from './inputs/keyboard';
+import { ownButtons, PAD, padCap, padPlace } from './inputs/gamepad';
+import { capCode, ownKeys, QUICKS, ROW } from './inputs/keyboard';
 import type { Tap } from './inputs/tap';
 
 interface Portico {
@@ -211,6 +212,33 @@ function largeLesson(input: Portico, ordinary: LayoutFile, pad = false): LayoutF
   return next;
 }
 
+// PC125 has no held PC150 button receipt. Read the current hand bindings
+// without borrowing an attachment, a lesson credit or a departure from it.
+function denseLegends(core: Core, file: LayoutFile): LayoutFile | null {
+  const { prompts, controller } = core.bindings();
+  if (prompts !== 'xbox') return null;
+  const defaults = ownButtons(prompts), buttons: BayButtons = {};
+  const slots = (id: string) => controller?.[id] ?? defaults[id];
+  for (const id of QUICKS) {
+    const quick = slots(id);
+    if (quick?.length !== 1 || quick[0] !== null) return null;
+    buttons[id] = null;
+  }
+  const reserved = new Set(slots(ROW.pause)?.map(t => t === null ? null : padPlace(t, prompts)));
+  for (const id of inputs.tools.order) {
+    const tool = slots(id), text = tool?.[0];
+    if (tool?.length !== 1 || !text) return null;
+    const at = padPlace(text, prompts);
+    if (at === null || reserved.has(at) || padCap(at, prompts) !== text) return null;
+    const part = at === PAD.x || at === PAD.y ? 'cap.round'
+      : at === PAD.lb || at === PAD.rb ? 'cap.bumper' : null;
+    if (!part) return null;
+    reserved.add(at);
+    buttons[id] = { text, part };
+  }
+  return padLegends(file, buttons);
+}
+
 // The half-size Xbox hand uses the ordinary card wells, not the larger
 // rail's translated targets. Keep the physical legends on those same
 // hosts from rise to lift. Only the native receipt can credit a lesson.
@@ -346,6 +374,14 @@ export function handPortico(input: Portico,
   // contact arrives. Only real focus at rest owns a detail strip; the
   // flight above still needs its own accepted lift.
   const frame = ui.handMoment, device = ui.lesson?.device;
+  if (ui.lesson?.device === 'controller' && !input.contact && !input.mouse
+      && (frame?.name === 'entrance' || frame?.name === 'rest' || (frame?.name === 'choice' && frame.by === 'pick'))) {
+    const owner = input.keyboard?.(), live = LiveLesson.geometry(ui.lesson, state, ui);
+    if (owner?.lastDevice !== 'pad' || owner.mixed || live?.layout !== layout
+        || live.window !== core.window() || live.textPct !== pct) return native;
+    const compact = demandHand(native, state, ui);
+    return compact === native ? native : denseLegends(core, compact) ?? native;
+  }
   if ((frame?.name === 'rest' || (frame?.name === 'choice' && frame.by === 'pick'))
       && (device === 'keys' || device === 'mouse_point' || device === 'mouse_hold'))
     return demandHand(native, state, ui);
