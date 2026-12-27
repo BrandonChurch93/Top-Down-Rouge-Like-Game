@@ -383,7 +383,15 @@ export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: S
       return { ...file, elements };
     }
   }
-  if (m.name !== 'choice' || m.by !== 'pick' || m.chosen === null || !Number.isInteger(m.chosen)
+  return arcadeDeparture(file, source, state, ui, layout, gear, hud, rows, native, !!large, panel);
+}
+
+// The caller owns the input and the rack. Reuse only the outgoing
+// picture proof, including the reverse offset of the pulsing frame.
+export function arcadeDeparture(file: LayoutFile, source: LayoutFile, state: State, ui: RunUiFacts,
+  layout: WindowLayout, gear: El[], hud: LayoutFile, rows: El[], native: boolean, large: boolean, panel?: El) {
+  const list = file.elements, h = state.run.overlay, m = ui.handMoment;
+  if (h?.kind !== 'hand' || m?.name !== 'choice' || m.by !== 'pick' || m.chosen === null || !Number.isInteger(m.chosen)
       || !h.cards[m.chosen] || m.before?.length !== h.cards.length || m.before.some((c, i) => c !== h.cards[i])
       || platesOf(list).length) return null;
   const old = list.filter(e => / (in flight|slot lit)$/.test(e.name));

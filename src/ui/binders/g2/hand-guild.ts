@@ -392,11 +392,20 @@ export function ordinaryGuild(source: LayoutFile, carried: LayoutFile, state: St
   }
 }
 
-// Only the detached, successfully fitted file. Keep the existing targets,
-// detail marks and lesson plate even when a legend cannot be proved.
-function heldLegends(file: LayoutFile, buttons: BayButtons) {
+// The small deal keeps the stock targets and moving rows. Include dark
+// siblings in the proof so the quick slots never change places mid-fade.
+export function padLegends(file: LayoutFile, buttons: BayButtons) {
+  const elements = file.elements.map(e => e.kind === 'tool' || e.role === 'row'
+    ? { ...e, children: e.children?.slice() } : e);
+  const copy = { ...file, elements };
+  const rows = elements.filter(e => e.role === 'row' && e.name.startsWith('card '));
+  return heldLegends(copy, buttons, rows) ? copy : null;
+}
+
+// Only detached hosts. Keep the existing targets, detail marks and
+// lesson plate even when a legend cannot be proved.
+function heldLegends(file: LayoutFile, buttons: BayButtons, cards = handCards(file.elements)) {
   try {
-    const cards = handCards(file.elements);
     need(cards.length === 3);
     const digits = cards.map((card, i) => {
       need(buttons['quick_pick_' + (i + 1)] === null);
@@ -427,8 +436,10 @@ function heldLegends(file: LayoutFile, buttons: BayButtons) {
     need(caps.filter(c => c.part === 'cap.round').length === 2);
     cards.forEach((card, i) => { card.children = card.children!.filter(k => k !== digits[i]); });
     hosts.forEach((host, i) => { host.children![3] = caps[i]; });
+    return true;
   } catch (e) {
     if (e !== miss) throw e;
+    return false;
   }
 }
 

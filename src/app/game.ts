@@ -1873,6 +1873,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         view: core.view(), flashing: core.flashing(),
         contact: rest && { rest, tap: taps.waiting(rest.pointer), previous: composed },
         keyboard: () => ({ lastDevice, mixed: mixedContact() }),
+        xbox: !!owner && !stale && !handBlocked(owner) && !mixedContact() && !porchOwner
+          && [...lifts.sources()].every(code => code === padSource(fixedPlaces(core.bindings().prompts).confirm)),
         mouse: byMouse ? () => ({ lastDevice, fingerLast, clear: mouseClear(),
           held: pick && { id: pick.id, page: composed } }) : undefined,
         options: pageOptions() }, (reading, ordinary) => {

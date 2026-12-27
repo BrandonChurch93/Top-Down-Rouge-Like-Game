@@ -3,13 +3,14 @@
 import { views } from '../data/views';
 import { firstHandLesson, handRoomPct } from '../ui/binders/first-hand-lesson';
 import type { Roomed } from '../ui/binders/g2/banner-room';
-import { firstArcadePick, wideArcade } from '../ui/binders/g2/hand-arcade-wide';
+import { arcadeDeparture, firstArcadePick, wideArcade } from '../ui/binders/g2/hand-arcade-wide';
 import { mixedCaption } from '../ui/binders/g2/hand-balcony';
-import { guildReturnRest } from '../ui/binders/g2/hand-guild';
+import { guildReturnRest, padLegends } from '../ui/binders/g2/hand-guild';
 import { densePickBlock, fullPickBlock } from '../ui/binders/g2/hand-pick-block';
 import { mouseTympanum } from '../ui/binders/g2/hand-tympanum';
 import { vaultHand } from '../ui/binders/g2/hand-vault';
 import { handCards } from '../ui/binders/hand-parts';
+import { fitOpeningRims } from '../ui/binders/level_up';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, platesOf } from '../ui/binders/teach_captions';
 import { compose, type Composed, type ComposeOptions } from '../ui/compose';
 import { HAND_STANDARD, type ScreenNow } from '../ui/flow';
@@ -38,6 +39,7 @@ interface Portico {
   flashing: string;
   options: ComposeOptions;
   keyboard?: () => { lastDevice: 'keys' | 'pad' | 'pointer'; mixed: boolean };
+  xbox?: boolean;
   mouse?: () => {
     lastDevice: 'keys' | 'pad' | 'pointer'; fingerLast: boolean; clear: boolean;
     held: { id: string; page: Composed | null } | null;
@@ -143,11 +145,11 @@ function mouseReading(input: Portico): LayoutFile {
 
 // The wider reading declined. Only decorate the untouched settled deal;
 // a plate cannot own a target, move a launch point or issue its own credit.
-function largeLesson(input: Portico, ordinary: LayoutFile): LayoutFile {
+function largeLesson(input: Portico, ordinary: LayoutFile, pad = false): LayoutFile {
   const { core, layout, screen, state, ui, options } = input;
   const keys = input.keyboard?.(), h = state?.run.overlay, m = ui.handMoment;
-  if (keys?.lastDevice !== 'keys' || keys.mixed || input.contact || input.mouse || core.review !== null
-      || screen.moment !== HAND_STANDARD.moment || ui.lesson?.device !== 'keys' || ui.handDetail
+  if (keys?.lastDevice !== (pad ? 'pad' : 'keys') || keys.mixed || input.contact || input.mouse || core.review !== null
+      || screen.moment !== HAND_STANDARD.moment || ui.lesson?.device !== (pad ? 'controller' : 'keys') || ui.handDetail
       || ui.handOpen != null || ui.handLessonBefore || (ui.handFocus && !('card' in ui.handFocus))
       || !state || h?.kind !== 'hand' || (h.handNo !== 1 && h.handNo !== 2) || h.op !== 1 || h.banishAsk !== null
       || h.level !== h.handNo + 1 || state.xp.level !== h.level || state.xp.handsShown !== h.handNo
@@ -157,7 +159,7 @@ function largeLesson(input: Portico, ordinary: LayoutFile): LayoutFile {
       || m.parts.cards.some(c => c.rise !== 1 || c.light !== 1 || c.fall !== 0 || c.pulse !== null)
       || h.cards.length !== 3 || h.cards.some(c => !c.item || c.held || (c.kind !== 'weapon' && c.kind !== 'relic')
         || (h.handNo === 1 && !c.isNew))
-      || !h.cards.some(c => c.kind === 'weapon') || !h.cards.some(c => c.kind === 'relic')
+      || !h.cards.some(c => c.kind === 'weapon') || (!pad && !h.cards.some(c => c.kind === 'relic'))
       || ordinary.screen !== input.room.file.screen || ordinary.shape !== 'computer' || ordinary.text_scale !== 1.5
       || 'lessonLane' in ordinary || platesOf(ordinary.elements).length) return ordinary;
   const live = LiveLesson.geometry(ui.lesson, state, ui);
@@ -199,6 +201,47 @@ function largeLesson(input: Portico, ordinary: LayoutFile): LayoutFile {
   return next;
 }
 
+// The half-size Xbox hand uses the ordinary card wells, not the larger
+// rail's translated targets. Keep the physical legends on those same
+// hosts from rise to lift. Only the native receipt can credit a lesson.
+function padReading(input: Portico): LayoutFile {
+  const { core, screen, layout, state, ui, room, carried } = input;
+  const h = state?.run.overlay, m = ui.handMoment, owner = input.keyboard?.();
+  if (!input.xbox || owner?.lastDevice !== 'pad' || owner.mixed || input.contact || input.mouse || core.review !== null
+      || screen.moment !== HAND_STANDARD.moment || ui.lesson?.device !== 'controller' || ui.handDetail || ui.handOpen != null
+      || !state || state.meta.start.loan != null || h?.kind !== 'hand' || ![1, 2].includes(h.handNo)
+      || h.op !== 1 || h.banishAsk !== null || state.run.pause || state.run.frozen || state.run.end
+      || h.level !== h.handNo + 1 || state.xp.level !== h.level || state.xp.handsShown !== h.handNo
+      || state.xp.handQueue.length || state.stats.cards !== h.handNo - 1 || ui.handChain?.from !== 1 || ui.handChain.to !== 1
+      || h.cards.length !== 3 || h.cards.some(c => !c.item || c.held || !c.isNew || c.rank !== 1
+        || (c.kind !== 'weapon' && c.kind !== 'relic'))
+      || !m || m.parts.swap !== null || m.parts.cards.length !== h.cards.length
+      || (m.name !== 'entrance' && m.name !== 'rest' && m.name !== 'choice')
+      || (m.name !== 'entrance' && state.run.gateTick < h.inputFrom)
+      || (m.name === 'choice' && (ui.handFocus || m.parts.slotLit !== core.options().reduceMotion))) return carried;
+  const live = LiveLesson.geometry(ui.lesson, state, ui);
+  if (!live?.bayButtons || live.layout !== layout || live.window !== core.window() || live.textPct !== 150
+      || live.window.deviceScale !== 1 || !fullPickBlock(layout, live.window) || (h.handNo === 2 && !live.heldXbox)
+      || carried.shape !== 'computer' || carried.text_scale !== 1.5 || 'lessonLane' in carried
+      || platesOf(carried.elements).length || carried.elements.some(e => / (in flight|settled|slot lit)$/.test(e.name))) return carried;
+  const page = padLegends(carried, live.bayButtons);
+  if (!page) return carried;
+  const rows = page.elements.filter(e => e.role === 'row' && e.name.startsWith('card '));
+  if (rows.length !== h.cards.length || rows.some((r, i) => r.name !== 'card ' + h.cards[i].item)) return carried;
+  if (m.name !== 'choice') {
+    fitOpeningRims(page.elements, room.file, state, h.cards, layout, true);
+    return m.name === 'rest' ? largeLesson(input, page, true) : page;
+  }
+  const hud = loadedLayout('hud', 'hud_wave', 'computer', 150);
+  const gear = page.elements.filter(e => e.part === 'slot.hud' || e.part === 'slot.hud.final');
+  const index = page.elements.findIndex(e => e.dim === 'play');
+  if (!hud || index < 0 || gear.length !== 12 || new Set(gear.map(e => e.name)).size !== gear.length
+      || gear.some(e => page.elements.indexOf(e) <= index || e.hidden || e.clip || (e.opacity ?? 1) !== 1
+        || e.pin !== 'top_left' || !e.box || !hud.elements.some(k => k.name === e.name && k.part === e.part
+          && k.pin === e.pin && k.box?.length === 4 && k.box.every((v, i) => v === e.box![i])))) return carried;
+  return arcadeDeparture(page, room.file, state, ui, layout, gear, hud, rows, true, false) ?? carried;
+}
+
 /** Supply the normal unplated, undriven, non-fading held frame only.
  * Never ask for forms here, retain a bound host, or issue a receipt. */
 export function handPortico(input: Portico,
@@ -215,7 +258,8 @@ export function handPortico(input: Portico,
     && (state.run.overlay.handNo === 1 || moving || (pct !== 150 && state.run.overlay.handNo === 2))
     && !input.contact && !ui.handDetail && ui.lesson?.device === 'keys'
     && (!ui.handFocus || 'card' in ui.handFocus) && screen.moment === HAND_STANDARD.moment && core.review === null;
-  if ((pct !== 125 && !gallery && !moving && !(later && ui.handMoment?.name === 'rest') && !(pct === 100 && reading))
+  const pad = pct === 150 && input.xbox && core.window().deviceScale === 1 && fullPickBlock(layout, core.window());
+  if ((pct !== 125 && !pad && !gallery && !moving && !(later && ui.handMoment?.name === 'rest') && !(pct === 100 && reading))
       || layout.family !== 'computer' || screen.id !== HAND_STANDARD.id || !screen.moment
       || !state || state !== core.state() || ui !== core.ui() || layout !== core.layout()
       || input.view !== core.view() || input.flashing !== core.flashing()
@@ -229,6 +273,7 @@ export function handPortico(input: Portico,
   if (live.id !== screen.id || live.moment !== screen.moment || file.elements === carried.elements
       || file !== loadedLayout(screen.id, screen.moment, layout.family, pct)
       || room.sibling(screen.moment) !== file) return carried;
+  if (pad) return padReading(input);
   // No new rail, contact or receipt owner. This is only a decoration of
   // the ordinary, already bound hand before its content key.
   const decorate = (ordinary: LayoutFile) => {
