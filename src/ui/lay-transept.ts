@@ -440,6 +440,13 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
     } else if (m.name === 'rest') elements.push(plate);
     return { ...file, elements: posed(draw, elements, title, pill, cards, countTop) };
   }
+  // The touch choice carries this rest from the head plate onward. Keep
+  // the still rays and the steady highlight with the letters as they fade.
+  if (m.parts.rays === 'still' && c.options().reduceMotion && nativeFirst(c)) {
+    const mark = (depth: string): E => ({ name: depth, depth });
+    title.depth = HAND_DEPTHS.words;
+    elements.splice(elements.indexOf(title), 1, mark(HAND_DEPTHS.behindWords), title, mark(HAND_DEPTHS.overWords));
+  }
   return { ...file, elements: [...elements, plate] };
 }
 
