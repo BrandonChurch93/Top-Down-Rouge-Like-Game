@@ -39,7 +39,7 @@ import { faultView } from '../ui/fault-plate';
 import { NO_RIDE_MOMENT, noRideView } from './fault-no-ride';
 import { PLATE_FORM, plateView } from '../ui/land-refused';
 import { layoutWindow } from '../ui/window-rule';
-import { fullPickBlock } from '../ui/binders/g2/hand-pick-block';
+import { densePickBlock, fullPickBlock } from '../ui/binders/g2/hand-pick-block';
 import { views } from '../data/views';
 import { ringOn } from './focus-ring';
 import { widthsOwed } from '../ui/own-words';
@@ -644,6 +644,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // has lifted and is pressed anew ... The same for a controller button"). The presses that wait: `liftCard`,
   // `liftOf`, under.
   const lifts = new LiftChoice();
+  // Only the accepted lift knows the origin. Last device and lesson
+  // can both change while the choice is playing. Never restore either.
+  let keyFlight: ((() => boolean) & { cachedStart?: Composed }) | undefined;
+  function mixedPickBlock() {
+    const pct = core.store.textSizePct(), win = core.window();
+    return pct === 125 ? win.deviceScale === 1.5 && densePickBlock(core.layout(), win, pct)
+      : pct === 150 && win.deviceScale === 1 && fullPickBlock(core.layout(), win);
+  }
   const porch = handSconce(true);
   // A live HUD can precede the first hand. A fault, cover or old hand
   // must never stand in for it, even if some control names happen to match.
@@ -742,6 +750,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // Replacing the hit transform also ends an unfinished UI press. It
   // doesn't step or release the ride's thumbs before the core's decision.
   function cancelTurnPress(): void {
+    keyFlight = undefined;
     thumbReturn = null;
     clearPorch();
     handInput.interrupt();
@@ -1868,6 +1877,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // reading or its landing proof cannot be adopted.
     const pc: { plan: ReturnType<typeof porch.propose>; ordinary: LayoutFile } = { plan: null, ordinary: laid };
     const owner = pct === 150 && lastDevice === 'pad' ? galleryPad : null;
+    const keyChoice = screen.id === HAND_SCREEN && facts.handMoment?.name === 'choice'
+      && facts.handMoment.by === 'pick' && mixedPickBlock() ? !!keyFlight?.() : undefined;
     let denseRest = false;
     if (denseDeparture && screen.id !== HAND_SCREEN) denseDeparture = null;
     const densePointer = pct === 150 && lastDevice === 'pointer' && screen.id === HAND_SCREEN
@@ -1878,7 +1889,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       && state.run.overlay.handNo === 1 && state.run.overlay.op === 1;
     if (screen.id === HAND_SCREEN && lay.family === 'computer'
       && ((pct === 100 && lastDevice === 'keys' && pick === null && !rest)
-        || pct === 125 || byMouse || densePointer || (pct === 150 && (lastDevice === 'keys' || (owner && ownsGalleryPad(owner))))) && !driven && !plated
+        || pct === 125 || byMouse || densePointer || keyChoice
+        || (pct === 150 && (lastDevice === 'keys' || (owner && ownsGalleryPad(owner))))) && !driven && !plated
       && !fades && !troubled && !formsOwed && !beneathUndrawn && fittedFor === lay && !owedBefore
       && table === null && answer === null && forms.state(lay.family, pct) === 'held') {
       const mixedContact = () => !!(pick || rest || taps.other(Number.NaN) || !margin.noOtherPointer() || ordinaryContact());
@@ -1888,8 +1900,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         keyboard: () => ({ lastDevice, mixed: mixedContact() }),
         xbox: !!owner && !stale && !handBlocked(owner) && !mixedContact() && !porchOwner
           && [...lifts.sources()].every(code => code === padSource(fixedPlaces(core.bindings().prompts).confirm)),
+        // A submitted Xbox pick already owns a departure. A later arrow
+        // is not a mouse-origin choice and must keep its native reading.
+        keyChoice: keyChoice === false && lastDevice === 'keys' && xboxDeparture?.() ? undefined : keyChoice,
         densePointer, denseRest: () => { denseRest = true; },
-        mouse: byMouse ? () => ({ lastDevice, fingerLast, clear: mouseClear(),
+        mouse: byMouse && !keyChoice ? () => ({ lastDevice, fingerLast, clear: mouseClear(),
           held: pick && { id: pick.id, page: composed } }) : undefined,
         submittedXbox: byMouse && !!xboxDeparture?.() && !physical && !pick && !rest && !slide && !drag
           && !galleryKeys.size && !lifts.sources().size && !taps.other(Number.NaN)
@@ -1976,7 +1991,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         ? core.prepareHand(room.file, laid) : null);
       if (key === composedKey && handInput.reusableOrdinary()
         && (!byMouse || departing || laid === pc.ordinary || fittedMouseSource() === room.file)
-        && (seal ? handFrame?.current(room.file, composed) : handFrame === null)) return;
+        && (seal ? handFrame?.current(room.file, composed) : handFrame === null)) {
+        // Guild can reuse the held picture for C0. This is not a new
+        // receipt and must not change leavingPage (which affects hover).
+        if (keyChoice && keyFlight && departing && composed && !seal && facts.handMoment?.step === 0
+            && state?.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 2)
+          keyFlight.cachedStart = composed;
+        return;
+      }
       // THE KIT IN TWO PARTS (`kitHolds`): the pictures this composing lacks are on their way; the picture before stays.
       if (lackingKey === key) { stale = true; return; }
       next = composePage(laid);
@@ -1985,7 +2007,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (supported && !fittedPlan && !mixed && choice?.ordinary === laid && facts.handMoment?.name === 'choice')
         next = secondPaint(supported, laid, next);
       if (departing && !fittedPlan && lay.family === 'computer'
-          && (lastDevice === 'keys' || densePointer) && !core.options().reduceMotion && facts.handMoment?.name === 'choice'
+          && (lastDevice === 'keys' || densePointer || keyChoice) && !core.options().reduceMotion && facts.handMoment?.name === 'choice'
           && state?.run.overlay?.kind === 'hand') {
         // Match Portico's native large departure, not a scaled or mixed-input fallback.
         const large = pct === 150 && screen.moment === HAND_STANDARD.moment
@@ -2484,6 +2506,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         }
       }
     }
+    if (normal && keyFlight) {
+      const m = core.ui().handMoment;
+      if (!rendered || !picture || picture !== composed || !visible() || offer?.kind !== 'hand'
+          || (m?.name !== 'rest' && (!keyFlight() || (picture !== leavingPage
+            && !(m?.step === 0 && keyFlight.cachedStart === picture))))) keyFlight = undefined;
+    }
     submitted = !physical && followsPage && rendered && state && !stale && picture && painter.root.visible
       && scene.root.visible && !target.context.lost() && !target.gl.isContextLost()
       ? { items: picture.items, screen: screenKey(), losses, status: core.saveStands(), banner: core.banner(),
@@ -2681,8 +2709,28 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (on === undefined || !onHandCard(on)) return;
     lifts.clear();
     focus.press(core.screen(), on.id);
+    const first = !pressed?.id.startsWith('card:');
     pressedOn(on.id);
-    core.act(on.id);
+    const taken = core.act(on.id);
+    if (taken !== 'input' || !first || PAD_SOURCES.includes(source) || lastDevice !== 'keys'
+        || driven || physical || !mixedPickBlock() || !samePicture() || pick || rest
+        || taps.other(Number.NaN) || !margin.noOtherPointer() || ordinaryContact()) return;
+    const state = core.state(), h = state?.run.overlay, ui = core.ui();
+    if (!state || h?.kind !== 'hand' || h.op !== 1 || (h.handNo !== 1 && h.handNo !== 2)
+        || ui.handMode !== 'pick' || ui.lesson?.device !== 'keys' || ui.handMoment?.name !== 'rest') return;
+    const layout = core.layout(), win = core.window(), turns = core.turnsLaid(), gate = state.run.gateTick;
+    const cards = h.cards.slice(), pct = core.store.textSizePct();
+    let before: readonly (typeof cards)[number][] | null = null;
+    keyFlight = () => {
+      const m = ui.handMoment;
+      if (m?.name !== 'choice' || m.by !== 'pick' || m.chosen === null || cardOf(m.chosen) !== id
+          || m.before?.length !== cards.length || cards.some((card, i) => card !== m.before![i])) return false;
+      before ??= m.before;
+      return state === core.state() && state.run.overlay === h && state.run.gateTick === gate
+        && core.ui() === ui && core.layout() === layout && core.window() === win
+        && core.turnsLaid() === turns && core.store.textSizePct() === pct && h.op === 1
+        && m.before === before;
+    };
   }
 
   /** The controller, read once per step in both drives. */
@@ -3903,6 +3951,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   });
   /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
   const letGo = (): void => {
+    keyFlight = undefined;
     retireFlight();
     breakReturn();
     thumbReturn = null;

@@ -294,11 +294,14 @@ function largeDeal(file: LayoutFile, source: LayoutFile, layout: WindowLayout, s
 // the outgoing deal. Its lesson plates have retired, not its gear. Replace
 // the exposed panel and its cue together, or leave the entire binding alone.
 export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: State, ui: RunUiFacts, source: LayoutFile,
-  pct = 100, largeMotion: 'full' | 'calm' | null = null, keyboard?: WindowSpec) {
+  pct = 100, largeMotion: 'full' | 'calm' | null = null, keyboard?: WindowSpec, committed = false) {
   const h = state.run.overlay, m = ui.handMoment;
   const native = pct === 125 || pct === 150;
   const second = pct === 100 && h?.kind === 'hand' && h.handNo === 2;
   const dense = keyboard && densePickBlock(layout, keyboard, pct);
+  const switched = committed && m?.name === 'choice' && m.by === 'pick'
+    && (ui.lesson?.device === 'mouse_point' || ui.lesson?.device === 'mouse_hold')
+    && dense && pct === 125 && keyboard.deviceScale === 1.5;
   const large = largeMotion && pct === 150 && ((layout.scale === 0.5 && fullComputerBlock(layout)) || dense)
     && state.meta.start.loan == null && !ui.controllerLost && !ui.handFocus && !ui.handDetail;
   const returningLarge = large && h?.kind === 'hand' && h.handNo === 2;
@@ -306,7 +309,7 @@ export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: S
   if (h?.kind !== 'hand' || h.op !== 1 || h.banishAsk !== null || h.level !== state.xp.level
       || state.xp.handsShown !== h.handNo || state.xp.handQueue.length || (!entering && state.run.gateTick < h.inputFrom)
       || state.run.pause || state.run.frozen || state.run.end || ui.handOpen != null || ui.handMode !== 'pick'
-      || ui.handChain?.from !== 1 || ui.handChain.to !== 1 || ui.lesson?.device !== 'keys'
+      || ui.handChain?.from !== 1 || ui.handChain.to !== 1 || (!switched && ui.lesson?.device !== 'keys')
       || !m || m.parts.swap !== null || h.cards.length !== 3 || m.parts.cards.length !== h.cards.length
       || h.cards.some(c => !c.item || !c.isNew || c.held)
       || !(native ? nearNativeBlock(layout) || dense : roundingGutter(layout))

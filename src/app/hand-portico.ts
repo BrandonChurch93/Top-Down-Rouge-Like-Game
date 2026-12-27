@@ -41,6 +41,9 @@ interface Portico {
   keyboard?: () => { lastDevice: 'keys' | 'pad' | 'pointer'; mixed: boolean };
   xbox?: boolean;
   submittedXbox?: boolean;
+  // Undefined outside the two mixed-choice projections. Only an accepted
+  // key lift can carry a keyboard departure across a change of reading.
+  keyChoice?: boolean;
   // A mouse may continue an already submitted Guild return. It cannot
   // start one, issue a keyboard receipt or project a first-hand landing.
   densePointer?: boolean;
@@ -254,15 +257,17 @@ export function handPortico(input: Portico,
   project?: (reading: Portico, ordinary: LayoutFile) => LayoutFile | null): LayoutFile {
   const { core, layout, state, ui, room, carried, screen, options } = input;
   const pct = core.store.textSizePct();
+  const committed = input.keyChoice === true && ui.handMoment?.name === 'choice' && ui.handMoment.by === 'pick'
+    && (ui.lesson?.device === 'keys' || ui.lesson?.device === 'mouse_hold' || ui.lesson?.device === 'mouse_point');
   const gallery = pct === 150 && (project || input.mouse) && !input.contact
     && state?.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 1 && state.run.overlay.op === 1
-    && (ui.lesson?.device === 'keys' || (screen.moment === HAND_STANDARD.moment && !!pcButtons(core)));
-  const later = pct === 150 && project && !input.mouse && !input.contact && ui.lesson?.device === 'keys'
+    && (committed || ui.lesson?.device === 'keys' || (screen.moment === HAND_STANDARD.moment && !!pcButtons(core)));
+  const later = pct === 150 && project && !input.mouse && !input.contact && (committed || ui.lesson?.device === 'keys')
     && state?.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 2;
   const moving = later && (ui.handMoment?.name === 'entrance' || ui.handMoment?.name === 'choice');
   const reading = project && state?.run.overlay?.kind === 'hand'
     && (state.run.overlay.handNo === 1 || moving || (pct !== 150 && state.run.overlay.handNo === 2))
-    && !input.contact && !ui.handDetail && ui.lesson?.device === 'keys'
+    && !input.contact && !ui.handDetail && (committed || ui.lesson?.device === 'keys')
     && (!ui.handFocus || 'card' in ui.handFocus) && screen.moment === HAND_STANDARD.moment && core.review === null;
   const pad = pct === 150 && (input.xbox || input.submittedXbox)
     && core.window().deviceScale === 1 && fullPickBlock(layout, core.window());
@@ -294,8 +299,12 @@ export function handPortico(input: Portico,
     if (!reading || !ui.lesson || (!picking && ui.handMoment?.name !== 'rest'
         && !(returning && ui.handMoment?.name === 'entrance'))) return ordinary;
     const keys = input.keyboard?.();
-    if (!(moving && input.densePointer && keys?.lastDevice === 'pointer')
-        && (keys?.lastDevice !== 'keys' || keys.mixed !== false)) return ordinary;
+    if (!committed && !(moving && input.densePointer && keys?.lastDevice === 'pointer')) {
+      // Full-motion PC150 already has a native mouse flight. A late key
+      // must not add a calm ring or a fractional keyboard flight.
+      if (input.keyChoice === false && (pct === 125 || core.options().reduceMotion)) return ordinary;
+      if (keys?.lastDevice !== 'keys' || keys.mixed !== false) return ordinary;
+    }
     const live = LiveLesson.geometry(ui.lesson, state, ui);
     if (live?.layout !== layout || live.window !== core.window() || live.textPct !== pct) return ordinary;
     if (picking || opening || returning) {
@@ -312,7 +321,7 @@ export function handPortico(input: Portico,
           && input.flashing === flash.order[calm ? 1 : 0] && fullPickBlock(layout, live.window);
         if (moving && !largeMotion) return ordinary;
         const fitted = firstArcadePick(ordinary, layout, state, ui, file, pct,
-          largeMotion ? (calm ? 'calm' : 'full') : null, dense ? live.window : undefined);
+          largeMotion ? (calm ? 'calm' : 'full') : null, dense ? live.window : undefined, committed);
         if (fitted) return fitted;
       }
       if (picking || opening || ui.handMoment?.name !== 'rest') return ordinary;
