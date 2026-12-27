@@ -94,7 +94,12 @@ for (const route of routes) for (const through of [false, true]) {
     () => ride(route, through), RIDES_REAL_LOOP_MS);
 }
 
-async function ride(route: typeof routes[number], through: boolean) {
+const probes = ['pen', 'outside', 'second', 'replacement', 'cancel', 'mouse', 'key', 'lift E1', 'hold to rest'] as const;
+for (const probe of probes) {
+  it('native riding preview: ' + probe, () => ride(routes[1], true, probe), RIDES_REAL_LOOP_MS);
+}
+
+async function ride(route: typeof routes[number], through: boolean, probe?: typeof probes[number]) {
   const { motion, tick, moves } = route, dpr = 3;
   vi.stubGlobal('navigator', { userAgent: '' });
   const { createAppGame } = await import('../../src/app/game');
@@ -128,11 +133,20 @@ async function ride(route: typeof routes[number], through: boolean) {
     const down = type === 'pointerdown', up = type === 'pointerup';
     if (down) pointer++;
     const event = Object.assign(new Event(type, { cancelable: true }), {
-      clientX, clientY, pointerId: pointer, pointerType: 'touch', isPrimary: true,
+      clientX, clientY, pointerId: pointer, pointerType: probe === 'pen' && pointer === route.pointer ? 'pen' : 'touch',
+      isPrimary: true,
       button: type === 'pointermove' ? -1 : 0, buttons: up ? 0 : 1,
     });
     Object.defineProperty(event, 'timeStamp', { value: time + (up ? 11 : 1) });
     (down ? canvas : win).dispatchEvent(event);
+  }
+
+  function competing(type: 'pointerdown' | 'pointerup' | 'pointercancel' | 'pointermove', id: number,
+      primary: boolean, target: EventTarget = win) {
+    target.dispatchEvent(Object.assign(new Event(type, { cancelable: true }), {
+      clientX: 830, clientY: 200, pointerId: id, pointerType: type === 'pointermove' ? 'mouse' : 'touch',
+      isPrimary: primary, button: type === 'pointermove' ? -1 : 0, buttons: type === 'pointerdown' ? 1 : 0,
+    }));
   }
 
   function point(id: string): Point {
@@ -182,6 +196,10 @@ async function ride(route: typeof routes[number], through: boolean) {
       cursor++;
     }
     if (!through && !lifted && t === tick - 1) lift();
+    if (probe === 'outside' && t === tick - 1) {
+      competing('pointerdown', pointer + 1, false);
+      competing('pointerup', pointer + 1, false);
+    }
   }
 
   const state = c.state()!, hand = state.run.overlay;
@@ -213,6 +231,60 @@ async function ride(route: typeof routes[number], through: boolean) {
     first: textBoxes(FIRST_CARD), tools: textBoxes(CARD_TOOLS), pair: c.handSubmittedPair(),
     cards: frames().sort((a, b) => a.x - b.x).map(box), active: controls(),
   });
+  if (probe) {
+    const pose = (step: number, fitted: boolean) => {
+      const p = snapshot();
+      expect([c.ui().handMoment?.name, c.ui().handMoment?.step, state.clock.tick, state.stats.cards,
+        picks(), seen(), p.pair]).toEqual(['entrance', step, tick, 0, [], [[], []], false]);
+      expect([p.slots, p.xp]).toEqual(fitted ? [12, 1] : [0, 0]);
+      if (fitted) {
+        expect(rack()).toEqual(homes);
+        expect([p.active, p.first.length, p.tools.length]).toEqual([[], 1, 0]);
+      }
+    };
+    const started = probe !== 'pen' && probe !== 'outside';
+    pose(0, started);
+    if (probe === 'hold to rest' || probe === 'lift E1') {
+      for (let i = 1; i < span; i++) {
+        frame();
+        pose(i, true);
+        if (i === 1 && probe === 'lift E1') lift();
+      }
+      const end = snapshot();
+      expect(end.cards.map(([x, , w]) => (x + w / 2) / dpr)).toEqual([214, 426, 638]);
+      frame();
+      expect([c.ui().handMoment?.name, state.run.gateTick, picks(), seen()])
+        .toEqual(['rest', hand.inputFrom + 1, [], [[], []]]);
+      const rest = snapshot();
+      if (probe === 'hold to rest') {
+        expect([!!game.stick().middle, rest.slots, rest.xp, rest.cards.length]).toEqual([true, 0, 0, 3]);
+        expect(new Set(rest.cards.map(([x]) => x)).size).toBe(1);
+        lift();
+        frame();
+        expect([state.stats.cards, picks(), seen()]).toEqual([0, [], [[], []]]);
+      } else expect([rest.cards, rest.slots, rest.xp]).toEqual([end.cards, 12, 1]);
+      return;
+    }
+    // End the competing gesture before the next paint: neither an empty
+    // pointer set nor the original rider still being down restores ownership.
+    if (probe === 'replacement' || probe === 'second') {
+      const replace = probe === 'replacement';
+      if (replace) lift();
+      competing('pointerdown', pointer + 1, replace, canvas);
+      competing('pointerup', pointer + 1, replace);
+    } else if (probe === 'cancel') competing('pointercancel', pointer, true);
+    else if (probe === 'mouse') competing('pointermove', 1, true);
+    else if (probe === 'key') {
+      for (const type of ['keydown', 'keyup'])
+        win.dispatchEvent(Object.assign(new Event(type, { cancelable: true }), { code: 'KeyQ', key: 'q', repeat: false }));
+    }
+    expect(!!game.stick().middle).toBe(probe !== 'cancel' && probe !== 'replacement');
+    frame();
+    pose(1, false);
+    frame();
+    pose(2, false);
+    return;
+  }
   const faults = new Map<string, number[]>();
   const check = (ok: boolean, key: string, step: number) => {
     if (!ok) faults.set(key, [...(faults.get(key) ?? []), step]);
