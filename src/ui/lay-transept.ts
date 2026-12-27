@@ -431,6 +431,13 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
     }
     return { ...original, elements: moving };
   }
+  // Carry the turning fan from the entrance into the touch offer and its
+  // choice. The painter takes the angle and fade from the running hand.
+  if (!keyed && m.parts.rays === 'turning' && !c.options().reduceMotion && nativeFirst(c)) {
+    const mark = (depth: string): E => ({ name: depth, depth });
+    title.depth = HAND_DEPTHS.words;
+    elements.splice(elements.indexOf(title), 1, mark(HAND_DEPTHS.behindWords), title, mark(HAND_DEPTHS.overWords));
+  }
   if (keyed) {
     const at = ui.handFocus;
     if (at) {
