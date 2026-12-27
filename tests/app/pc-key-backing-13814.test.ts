@@ -74,21 +74,31 @@ function observe(page: Composed, safe: Rect, id: string) {
   const visible = (i: { rect: Rect; clip?: Rect }) => inside(i.rect, safe) && (!i.clip || inside(i.rect, i.clip));
   const slots = ink.filter(i => i.piece?.part === 'slot.hud' || i.piece?.part === 'slot.hud.final');
   const art = ink.filter(i => i.art?.address === itemAddress(id))
-    .map(i => ({ box: i.rect, clear: visible(i), alpha: i.alpha }));
-  const rings = ink.filter(i => !i.piece && i.stroke?.color === gold.color && i.stroke.alpha > 0 && i.strokeW > 0
-    && visible(i) && slots.some(s => matches(i.rect, s.rect))).map(i => i.rect);
+    .map(i => ({ box: i.rect, clear: visible(i), alpha: i.alpha,
+      bright: i.art?.fit === 'contain' && !i.art.darken && !i.fade && !i.turn && !i.ends }));
+  const lights = ink.filter(i => !i.piece && i.stroke?.color === gold.color && i.stroke.alpha > 0 && i.strokeW > 0
+    && slots.some(s => matches(i.rect, s.rect)));
+  const rings = lights.filter(visible).map(i => i.rect);
+  const clearLights = lights.every(i => visible(i) && i.alpha === 1 && i.stroke?.alpha === gold.alpha);
   const filled = slots.map(s => ink.filter(i => i.piece?.part === 'pips' && i.piece.state === 'diamond filled'
     && inside(i.rect, s.rect)).length);
   const news = page.items.filter(i => i.kind === 'text' && i.alpha * i.color.alpha > 0 && i.sizePx > 0
     && clean(i.text) === clean(words('run.card.badge_new'))).length;
-  return { slots: slots.map(s => s.rect), lit: slots.every(s => visible(s) && s.alpha === 1), art, rings, filled, news };
+  return { slots: slots.map(s => s.rect), lit: slots.every(s => visible(s) && s.alpha === 1), art, rings, clearLights, filled, news };
 }
 
 for (const calm of [false, true]) for (const route of ['steady', 'mouse', 'touch', 'pointer-origin'] as const) {
-  it('PC125 backing: ' + route + ' calm=' + calm, () => ride(route, calm), RIDES_REAL_LOOP_MS);
+  it('PC125 backing: ' + route + ' calm=' + calm, async () => {
+    // 037:6,12,14. The accepted mouse lift owns a cue. A later key must
+    // neither supply it nor change it. Keep the cancel in both runs.
+    const control = route === 'pointer-origin' ? await ride(route, calm, false) : null;
+    const actual = await ride(route, calm, true);
+    if (control) expect(actual.frames).toEqual(control.frames);
+    expect({ control: control?.faults ?? [], actual: actual.faults }).toEqual({ control: [], actual: [] });
+  }, RIDES_REAL_LOOP_MS);
 }
 
-async function ride(route: 'steady' | 'mouse' | 'touch' | 'pointer-origin', calm: boolean) {
+async function ride(route: 'steady' | 'mouse' | 'touch' | 'pointer-origin', calm: boolean, lateShift: boolean) {
   expect(COMMITTED_FAULTS).toEqual([]);
   vi.stubGlobal('navigator', { userAgent: '' });
   const { createAppGame } = await import('../../src/app/game');
@@ -151,6 +161,7 @@ async function ride(route: 'steady' | 'mouse' | 'touch' | 'pointer-origin', calm
       && i.sizePx > 0 && clean(i.text) === clean(words('run.card.badge_new'))
       ? [{ box: i.rect, alpha: i.alpha * i.color.alpha, clear: inside(i.rect, layout.safe)
         && (!i.clip || inside(i.rect, i.clip)) }] : []);
+    const frames: { no: number; step: number; picture: ReturnType<typeof observe>; labels: ReturnType<typeof labels> }[] = [];
     for (const [no, deal, pick] of [[1, first, 1], [2, second, 0]] as const) {
       const id = deal[pick], code = 'Digit' + (pick + 1);
       const shot = () => observe(sink.rendered!, layout.safe, id);
@@ -197,6 +208,10 @@ async function ride(route: 'steady' | 'mouse' | 'touch' | 'pointer-origin', calm
       const held = shot();
       expect([c.ui().handMoment?.name, held.art.length, held.art[0]?.clear]).toEqual(['rest', 1, true]);
       const origin = held.art[0].box, gate = state.run.gateTick;
+      if (pointerOrigin) {
+        expect(held.art[0].bright && held.art[0].alpha === 1 && inside(origin, cards[pick])).toBe(true);
+        frames.push({ no, step: -1, picture: held, labels: labels() });
+      }
       expect(hit()).toEqual(['card:' + pick]);
       if (pointerOrigin) pointer('pointerup', clientX, clientY);
       else key(code, 'keyup');
@@ -222,7 +237,7 @@ async function ride(route: 'steady' | 'mouse' | 'touch' | 'pointer-origin', calm
           pointer(route === 'touch' ? 'pointercancel' : 'pointerup');
           event = route === 'touch' ? 'cancel' : 'up';
         }
-        if ((step === 17 && contact) || (step === 12 && pointerOrigin)) { key('ShiftLeft'); key('ShiftLeft', 'keyup'); event = 're-key'; }
+        if ((step === 17 && contact) || (step === 12 && pointerOrigin && lateShift)) { key('ShiftLeft'); key('ShiftLeft', 'keyup'); event = 're-key'; }
         frame();
         const m = c.ui().handMoment!;
         expect(m).toMatchObject({ name: 'choice', step, steps: choice, by: 'pick', chosen: pick });
@@ -249,14 +264,29 @@ async function ride(route: 'steady' | 'mouse' | 'touch' | 'pointer-origin', calm
             cx(k.box) >= b.x && cx(k.box) < b.x + b.width)), 'missing reference label');
           check(step, expected.length === prints.length && expected.every(k => prints.filter(p =>
             p.clear && matches(p.box, k.box) && Math.abs(p.alpha - k.alpha) < 1e-6).length === 1), 'label geometry or alpha');
-          if (!pointerOrigin) check(step, prints.length === (step === 8 ? 3 : calm ? 0 : 1), 'duplicate New');
+          check(step, prints.length === (step === 8 ? 3 : calm ? 0 : 1), 'duplicate New');
         }
         trace.push({ step, event, labels: [0, 8, 9, 12, 17].includes(step) ? prints : undefined, device: c.ui().lesson?.device, source, share: m.parts.flight,
           slotLit: m.parts.slotLit, art: p.art, rings: p.rings, news: p.news });
         // At landing the simulation has retired the flight; the settled picture is still owed.
         expect([m.parts.slotLit, m.parts.flight !== null]).toEqual([calm, flying && step < land]);
         if (pointerOrigin) {
-          check(step, p.art.length === source && p.rings.length === 0, 'borrowed keyboard cue');
+          frames.push({ no, step, picture: p, labels: prints });
+          const opacity = calm ? Math.max(0, 1 - step / 9) : Math.min(1, (choice - step) / 12);
+          check(step, source === Number(opacity > 0) && p.art.length === source + Number(flying), 'mouse art count');
+          if (source) {
+            const face = p.art[0];
+            check(step, !!face?.clear && face.bright && matches(face.box, origin)
+              && Math.abs(face.alpha - opacity) < 1e-6, 'mouse source');
+          }
+          check(step, p.clearLights && (calm ? p.rings.length === 1 && matches(p.rings[0], before.slots[no])
+            : p.rings.length === 0), 'mouse destination light');
+          check(step, prints.length === (step < 9 ? 3 : calm ? 0 : 1) && prints.every(l => l.clear), 'mouse New');
+          if (flying) {
+            const cue = p.art[source];
+            check(step, !!cue?.clear && cue.bright && cue.alpha === 1, 'mouse flight');
+            if (cue) path.push({ step, box: cue.box });
+          }
         } else if (calm) {
           expect(p.art).toHaveLength(source);
           expect(p.art.every(a => a.clear && matches(a.box, origin))).toBe(true);
@@ -280,18 +310,30 @@ async function ride(route: 'steady' | 'mouse' | 'touch' | 'pointer-origin', calm
         .toEqual([true, before.slots, 1, [], 0, 1]);
       const end = hud.art[0].box;
       expect(hud.art[0].clear && hud.art[0].alpha === 1 && inside(end, hud.slots[no])).toBe(true);
+      if (pointerOrigin) {
+        frames.push({ no, step: choice, picture: hud, labels: labels() });
+        check(choice, hud.art[0].bright && hud.clearLights, 'mouse award');
+        check(choice, path.length === (calm ? 0 : land - fly + 1), 'mouse flight length');
+      }
       let last = Infinity;
       for (const { step, box } of path) {
+        if (pointerOrigin) {
+          // Check every submitted edge against the held picture and the
+          // actual seated award, including the retired flight at C23.
+          const t = (step - fly) / (land - fly), mix = t * t * (3 - 2 * t);
+          check(step, coords(origin).every((v, i) =>
+            Math.abs(coords(box)[i] - (v + mix * (coords(end)[i] - v))) < 1e-6), 'mouse path');
+        }
         const distance = Math.hypot(cx(box) - cx(end), cy(box) - cy(end));
         check(step, distance < last && (step !== fly || matches(box, origin))
           && (step !== land || matches(box, end)), 'approach');
         last = distance;
       }
-      console.log('PC13814', JSON.stringify({ route, calm, no, origin, cards, clientX, clientY, x, y, trace, hud,
+      console.log('PC13814', JSON.stringify({ route, calm, lateShift, no, origin, cards, clientX, clientY, x, y, trace, hud,
         picks: picks(), gear: gear(), faults: faults.filter(f => f.startsWith('H' + no + ' ')) }));
     }
     // Finish both real grants even when a presentation frame was missed.
-    expect(faults).toEqual([]);
+    return { frames, faults };
   } finally {
     game.destroy();
     sink.shown = sink.rendered = null;
