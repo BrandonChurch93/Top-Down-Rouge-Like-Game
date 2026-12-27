@@ -20,6 +20,7 @@ import { layPaint, MUTATION_TAG } from './binders/level_up';
 import { CARD_TOOLS, HAND_MOMENTS, platesOf, screens } from './binders/teach_captions';
 import type { Line } from './card-lines';
 import { HAND_STANDARD } from './flow';
+import { HAND_DEPTHS } from './hand-moment';
 import { lightXp } from './hand-xp';
 import { itemOf, showItem } from './item-art';
 import { COMMITTED, frameIn } from './kit-register';
@@ -345,6 +346,11 @@ function settle(file: LayoutFile, original: LayoutFile, state: State, ui: RunUiF
     return { ...original, elements: posed };
   }
   need(secondOffer(ui, [...cards, ...tools]), 'changed geometry');
+  // Rest builds a fresh title. Keep the painter's seats around its letters
+  // without replaying the entrance or changing the accepted control map.
+  const mark = (depth: string): E => ({ name: depth, depth });
+  title.depth = HAND_DEPTHS.words;
+  elements.splice(elements.indexOf(title), 1, mark(HAND_DEPTHS.behindWords), title, mark(HAND_DEPTHS.overWords));
   return { ...file, elements: [...elements, plate] };
 }
 
