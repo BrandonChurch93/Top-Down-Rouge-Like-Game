@@ -5,6 +5,7 @@ import { firstHandLesson, handRoomPct } from '../ui/binders/first-hand-lesson';
 import type { Roomed } from '../ui/binders/g2/banner-room';
 import { arcadeDeparture, firstArcadePick, wideArcade } from '../ui/binders/g2/hand-arcade-wide';
 import { mixedCaption } from '../ui/binders/g2/hand-balcony';
+import { demandHand } from '../ui/binders/g2/hand-demand';
 import { guildReturnRest, padLegends } from '../ui/binders/g2/hand-guild';
 import { densePickBlock, fullPickBlock } from '../ui/binders/g2/hand-pick-block';
 import { mouseTympanum } from '../ui/binders/g2/hand-tympanum';
@@ -330,6 +331,21 @@ export function handPortico(input: Portico,
   };
   if (pct === 100) return decorate(carried);
   if (moving) return decorate(carried);
+  // Keep the existing lesson, tool caption and outgoing flight owners.
+  // A dense keyboard deal has no held porch receipt or pointer landing.
+  const native = nativeHand(input, pct, later, decorate, project);
+  if (pct !== 125 || !project || input.contact || ui.handDetail || core.review !== null
+      || screen.moment !== HAND_STANDARD.moment || ui.lesson?.device !== 'keys'
+      || !densePickBlock(layout, core.window(), pct)) return native;
+  const keys = input.keyboard?.();
+  return keys?.lastDevice === 'keys' && !keys.mixed ? demandHand(native, state, ui) : native;
+}
+
+function nativeHand(input: Portico, pct: number, later: boolean | undefined,
+  decorate: (ordinary: LayoutFile) => LayoutFile, project: Parameters<typeof handPortico>[1]): LayoutFile {
+  const { core, layout, state, ui, room, carried, screen, options } = input;
+  if (!state || !screen.moment) return carried;
+  const { file } = room;
   if (ui.handMoment?.name !== 'rest') {
     const departure = leavingPorch(input);
     return departure === carried ? decorate(carried) : departure;
