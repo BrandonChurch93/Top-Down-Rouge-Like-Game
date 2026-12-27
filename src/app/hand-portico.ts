@@ -38,6 +38,10 @@ interface Portico {
   flashing: string;
   options: ComposeOptions;
   keyboard?: () => { lastDevice: 'keys' | 'pad' | 'pointer'; mixed: boolean };
+  // A mouse may continue an already submitted Guild return. It cannot
+  // start one, issue a keyboard receipt or project a first-hand landing.
+  densePointer?: boolean;
+  denseRest?: () => void;
   mouse?: () => {
     lastDevice: 'keys' | 'pad' | 'pointer'; fingerLast: boolean; clear: boolean;
     held: { id: string; page: Composed | null } | null;
@@ -242,7 +246,8 @@ export function handPortico(input: Portico,
     if (!reading || !ui.lesson || (!picking && ui.handMoment?.name !== 'rest'
         && !(returning && ui.handMoment?.name === 'entrance'))) return ordinary;
     const keys = input.keyboard?.();
-    if (keys?.lastDevice !== 'keys' || keys.mixed !== false) return ordinary;
+    if (!(moving && input.densePointer && keys?.lastDevice === 'pointer')
+        && (keys?.lastDevice !== 'keys' || keys.mixed !== false)) return ordinary;
     const live = LiveLesson.geometry(ui.lesson, state, ui);
     if (live?.layout !== layout || live.window !== core.window() || live.textPct !== pct) return ordinary;
     if (picking || opening || returning) {
@@ -278,10 +283,11 @@ export function handPortico(input: Portico,
   // The ordinary DPR1 return already went through Guild in the binder.
   // Price the same return here only on an uncontested keyboard frame.
   const returningKeys = later && densePickBlock(layout, core.window()) ? input.keyboard?.() : null;
-  if (returningKeys?.lastDevice === 'keys' && !returningKeys.mixed && core.review === null
-      && !ui.handDetail && (!ui.handFocus || 'card' in ui.handFocus)) {
+  const pointer = returningKeys?.lastDevice === 'pointer' && input.densePointer;
+  if ((pointer || (returningKeys?.lastDevice === 'keys' && !returningKeys.mixed)) && core.review === null
+      && !ui.handDetail && (pointer || !ui.handFocus || 'card' in ui.handFocus)) {
     const rest = guildReturnRest(file, carried, state, ui, layout);
-    if (rest) return rest;
+    if (rest) { input.denseRest?.(); return rest; }
   }
   if (pct === 150) return (later ? null : project?.(input, carried)) ?? largeLesson(input, decorate(carried));
   const lesson = (moment: string, size = pct) => loadedLayout('teach_captions', moment, layout.family, size);
