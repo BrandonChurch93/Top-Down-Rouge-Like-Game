@@ -283,7 +283,7 @@ export function filigree(ordinary: LayoutFile, draw: Parameters<typeof tablet>[1
   if (core.layout().family === 'ipad' && facts.handMoment?.name === 'entrance'
       && h?.kind === 'hand' && h.handNo === 1 && h.op === 1 && options.overScene
       && options.deviceScale === core.window().deviceScale
-      && (animated || pct === 125 || (!core.options().reduceMotion && denseOpening(core)))) {
+      && (animated || pct === 125 || denseOpening(core))) {
     const entry = traceryEntrance(ordinary, draw);
     if (entry) return { fitted: null, ordinary: entry.ordinary, idleTouch: entry.idleTouch };
   }
