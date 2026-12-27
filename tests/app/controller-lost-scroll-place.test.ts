@@ -18,7 +18,7 @@ import { screens as BUY_SCREENS } from '../../src/ui/binders/buy_confirm';
 import { bound } from '../../src/ui/bound';
 import { compose } from '../../src/ui/compose';
 import type { Composed, Scroll } from '../../src/ui/compose';
-import { formMoment, runScreen } from '../../src/ui/flow';
+import { formMoment, HAND_STANDARD, runScreen } from '../../src/ui/flow';
 import { loadLayout } from '../../src/ui/layouts';
 import type { LayoutFile } from '../../src/ui/layouts';
 import { nameOf, words } from '../../src/ui/words';
@@ -36,7 +36,7 @@ function between(begin: string, end: string): string {
 }
 const host = {
   placesAs, pressedPlaces, BUY_SCREENS, openedAt, placesFor, pressedAt, tipOverPage,
-  runScreen, compose, words, nameOf, BACK, clerestoryRoute, handPointer, cancelDeparture, handSconce,
+  HAND_STANDARD, runScreen, compose, words, nameOf, BACK, clerestoryRoute, handPointer, cancelDeparture, handSconce,
 };
 type Device = 'pointer' | 'keys' | 'pad';
 interface Frame { view: Composed; id: string | null; laidAs: string; stale: boolean }
