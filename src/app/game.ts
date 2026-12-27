@@ -3238,7 +3238,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    */
   const caught = <E extends Event>(listener: (e: E) => void) => (e: E): void => { guarded(() => { listener(e); }); };
   const onKeyDown = caught((e: KeyboardEvent): void => {
-    retireFlight();
+    // The sole ride key already held at the mouse press can repeat
+    // before lift or in flight. Check membership before adding this key.
+    const steeringRepeat = e.repeat && (mouseDown !== null || mouseFlight !== null)
+      && !e.shiftKey && !withBrowsersKey(e) && galleryKeys.has(e.code) && steeringOnly();
+    if (!steeringRepeat) retireFlight();
     soundDoor.tap();
     // A KEY PRESSED WITH CTRL, CMD OR ALT HELD IS THE BROWSER'S (floor reader 7's fault 38, the keeper's row
     // O3104; the lead's ruling sa92 of Dec 11, 2026, 5:37 AM MT: "gives no intent of the game and its default is
