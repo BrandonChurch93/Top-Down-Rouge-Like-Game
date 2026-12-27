@@ -51,7 +51,7 @@ function clearWell(row: LayoutElement): LayoutElement | null {
   return { ...row, children };
 }
 
-function wideDeparture(core: Core, file: LayoutFile, source: LayoutFile, chosen: number) {
+export function wideDeparture(core: Core, file: LayoutFile, source: LayoutFile, chosen: number) {
   const state = core.state(), ui = core.ui(), hand = state?.run.overlay;
   const hud = loadedLayout('hud', 'hud_wave', 'computer', 100);
   const panel = file.elements.find(e => e.name === 'build strip panel');

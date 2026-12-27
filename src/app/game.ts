@@ -2864,7 +2864,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const pct = core.store.textSizePct();
     const nativeFirst = pct === 125 && h.handNo === 1 && !core.options().reduceMotion
       && win.deviceScale === 1 && fullPickBlock(layout, win);
-    if ((fromPad || !nativeFirst) && !mixedPickBlock()) return;
+    // The native opening has its own wave rack. Only carry it from
+    // a submitted keyboard rest of this deal, never from a late key.
+    const wideFirst = pct === 100 && wideMouseBlock(core) && submitted?.rest?.hand === h
+      && submitted.rest.deal === handKey()
+      && submitted.items.some(k => k.kind !== 'text' && k.alpha === 1 && k.piece?.part === 'pill.dark');
+    if ((fromPad || !(nativeFirst || wideFirst)) && !mixedPickBlock()) return;
     const cards = h.cards.slice();
     let before: readonly (typeof cards)[number][] | null = null;
     liftFlight = () => {
