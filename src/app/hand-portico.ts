@@ -46,6 +46,7 @@ interface Portico {
   // Undefined outside the two mixed-choice projections. Only an accepted
   // key lift can carry a keyboard departure across a change of reading.
   keyChoice?: boolean;
+  padChoice?: boolean;
   // A mouse may continue an already submitted Guild return. It cannot
   // start one, issue a keyboard receipt or project a first-hand landing.
   densePointer?: boolean;
@@ -271,14 +272,25 @@ function padReading(input: Portico): LayoutFile {
     fitOpeningRims(page.elements, room.file, state, h.cards, layout, true);
     return m.name === 'rest' ? largeLesson(input, page, true) : page;
   }
-  const hud = loadedLayout('hud', 'hud_wave', 'computer', 150);
+  return padDeparture(input, page, 150) ?? carried;
+}
+
+// Both native racks use the wave's own pins. Prove them in place before
+// adding a cue; never substitute the other text size's slot geometry.
+function padDeparture(input: Portico, page: LayoutFile, pct: 125 | 150) {
+  const { room, state, ui, layout } = input;
+  const h = state?.run.overlay;
+  if (!state || h?.kind !== 'hand') return null;
+  const rows = page.elements.filter(e => e.role === 'row' && e.name.startsWith('card '));
+  if (rows.length !== h.cards.length || rows.some((r, i) => r.name !== 'card ' + h.cards[i].item)) return null;
+  const hud = loadedLayout('hud', 'hud_wave', 'computer', pct);
   const gear = page.elements.filter(e => e.part === 'slot.hud' || e.part === 'slot.hud.final');
   const index = page.elements.findIndex(e => e.dim === 'play');
   if (!hud || index < 0 || gear.length !== 12 || new Set(gear.map(e => e.name)).size !== gear.length
       || gear.some(e => page.elements.indexOf(e) <= index || e.hidden || e.clip || (e.opacity ?? 1) !== 1
         || e.pin !== 'top_left' || !e.box || !hud.elements.some(k => k.name === e.name && k.part === e.part
-          && k.pin === e.pin && k.box?.length === 4 && k.box.every((v, i) => v === e.box![i])))) return carried;
-  return arcadeDeparture(page, room.file, state, ui, layout, gear, hud, rows, true, false) ?? carried;
+          && k.pin === e.pin && k.box?.length === 4 && k.box.every((v, i) => v === e.box![i])))) return null;
+  return arcadeDeparture(page, room.file, state, ui, layout, gear, hud, rows, true, false);
 }
 
 /** Supply the normal unplated, undriven, non-fading held frame only.
@@ -365,7 +377,7 @@ export function handPortico(input: Portico,
   if (moving) return decorate(carried);
   // Keep the existing lesson, tool caption and outgoing flight owners.
   // A dense deal has no held porch receipt or pointer landing.
-  const native = nativeHand(input, pct, later, decorate, project);
+  let native = nativeHand(input, pct, later, decorate, project);
   if (pct !== 125 || !project || ui.handDetail || core.review !== null
       || screen.moment !== HAND_STANDARD.moment
       || !densePickBlock(layout, core.window(), pct)) return native;
@@ -374,6 +386,22 @@ export function handPortico(input: Portico,
   // contact arrives. Only real focus at rest owns a detail strip; the
   // flight above still needs its own accepted lift.
   const frame = ui.handMoment, device = ui.lesson?.device;
+  // Legends follow the current reading. Only the accepted confirm owns
+  // the weapon cue, even if the player returns to keys during the fade.
+  if (input.padChoice && !input.compactMouseChoice && frame?.name === 'choice' && frame.by === 'pick'
+      && frame.chosen !== null && frame.parts.slotLit === core.options().reduceMotion
+      && !ui.handFocus && ui.handOpen == null && ui.lesson) {
+    const live = LiveLesson.geometry(ui.lesson, state, ui), h = state.run.overlay;
+    if (live?.layout === layout && live.window === core.window() && live.textPct === pct
+        && h?.kind === 'hand' && h.op === 1 && (h.handNo === 1 || h.handNo === 2)
+        && h.cards[frame.chosen]?.kind === 'weapon' && h.cards.length === 3 && !h.banishAsk
+        && h.cards.every(c => c.item && c.isNew && !c.held && c.rank === 1 && c.item !== state.meta.start.loan)
+        && state.stats.cards === h.handNo - 1 && state.build.weapons.length === h.handNo && !state.build.relics.length
+        && !state.run.pause && !state.run.frozen && !state.run.end && !state.xp.handQueue.length
+        && ui.handChain?.from === 1 && ui.handChain.to === 1 && state.run.gateTick >= h.inputFrom
+        && !native.elements.some(e => / (in flight|settled|slot lit)$/.test(e.name)))
+      native = padDeparture(input, native, pct) ?? native;
+  }
   if (ui.lesson?.device === 'controller' && !input.contact && !input.mouse
       && (frame?.name === 'entrance' || frame?.name === 'rest' || (frame?.name === 'choice' && frame.by === 'pick'))) {
     const owner = input.keyboard?.(), live = LiveLesson.geometry(ui.lesson, state, ui);
