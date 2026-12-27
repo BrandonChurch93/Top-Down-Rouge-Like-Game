@@ -299,20 +299,21 @@ export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: S
   const native = pct === 125 || pct === 150;
   const second = pct === 100 && h?.kind === 'hand' && h.handNo === 2;
   const dense = keyboard && densePickBlock(layout, keyboard, pct);
+  const first = dense && pct === 100 && h?.kind === 'hand' && h.handNo === 1;
   const switched = committed && m?.name === 'choice' && m.by === 'pick'
     && (ui.lesson?.device === 'mouse_point' || ui.lesson?.device === 'mouse_hold')
-    && dense && pct === 125 && keyboard.deviceScale === 1.5;
+    && (first || (dense && pct === 125 && keyboard.deviceScale === 1.5));
   const large = largeMotion && pct === 150 && ((layout.scale === 0.5 && fullComputerBlock(layout)) || dense)
     && state.meta.start.loan == null && !ui.controllerLost && !ui.handFocus && !ui.handDetail;
   const returningLarge = large && h?.kind === 'hand' && h.handNo === 2;
-  const entering = (second || returningLarge) && m?.name === 'entrance';
+  const entering = (first || second || returningLarge) && m?.name === 'entrance';
   if (h?.kind !== 'hand' || h.op !== 1 || h.banishAsk !== null || h.level !== state.xp.level
       || state.xp.handsShown !== h.handNo || state.xp.handQueue.length || (!entering && state.run.gateTick < h.inputFrom)
       || state.run.pause || state.run.frozen || state.run.end || ui.handOpen != null || ui.handMode !== 'pick'
       || ui.handChain?.from !== 1 || ui.handChain.to !== 1 || (!switched && ui.lesson?.device !== 'keys')
       || !m || m.parts.swap !== null || h.cards.length !== 3 || m.parts.cards.length !== h.cards.length
       || h.cards.some(c => !c.item || !c.isNew || c.held)
-      || !(native ? nearNativeBlock(layout) || dense : roundingGutter(layout))
+      || !(native ? nearNativeBlock(layout) || dense : first || roundingGutter(layout))
       || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'computer', pct)
       || file.elements === source.elements || file.shape !== 'computer' || file.text_scale !== pct / 100) return null;
   // Only a single prior new-item grant can extend the starter rack.
@@ -363,15 +364,20 @@ export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: S
       const elements = list.slice();
       return fitOpeningRims(elements, source, state, h.cards, layout) ? { ...file, elements } : null;
     }
-  } else if (pct !== 100 || !panel || !lit(panel) || panel.part !== 'panel.frame' || panel.children?.length !== 1
+  } else if (pct !== 100 || !panel || (!lit(panel) && !(first && panel.hidden && platesOf(list).length))
+      || panel.part !== 'panel.frame' || panel.children?.length !== 1
       || panel.children[0].name !== 'build strip' || panel.children[0].children?.filter(slots).length !== 12
       || list.indexOf(panel) <= dim || list.some(slots)) return null;
   const rows = list.filter(e => e.role === 'row' && e.name.startsWith('card '));
   if (rows.length !== h.cards.length || rows.some((e, i) => e.name !== 'card ' + h.cards[i].item)) return null;
-  if (second) {
+  if (first || second) {
     // On a full block the wave pins and the centred hand share design
     // coordinates. Check the actual occupied bay before retiring the strip.
-    if (platesOf(list).length || !nativeRimsClear(layout, gear, rows)
+    // H10 hides the first strip under a cold lesson. Keep the actual
+    // plates; only the empty space at the native pins is available.
+    if ((first ? ui.controllerLost || state.meta.start.loan != null || h.cards.some(c => c.rank !== 1)
+          || (m.name === 'choice' && (!committed || m.parts.slotLit)) : platesOf(list).length)
+        || !nativeRimsClear(layout, gear, rows)
         || list.slice(dim + 1).some(e => e !== panel && lit(e) && !/ (in flight|slot lit)$/.test(e.name)
           && underLesson([e], gear, e))) return null;
     if (entering || m.name === 'rest') {
@@ -381,7 +387,7 @@ export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: S
       const elements = list.flatMap(e => e === panel ? gear : [e]);
       // The ordinary full-block rest has already fitted its captions.
       // During rise require the same proof for each exposed row.
-      if (entering ? !fitOpeningRims(elements, source, state, h.cards, layout, true)
+      if (entering || first ? !fitOpeningRims(elements, source, state, h.cards, layout, true)
           : rows.some(row => !lit(row) || row.children?.some(k => lit(k) && k.text_key === 'run.card.rank_new'))) return null;
       return { ...file, elements };
     }

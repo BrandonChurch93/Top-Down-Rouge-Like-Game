@@ -668,6 +668,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const pct = core.store.textSizePct(), win = core.window();
     // Use the same exact backing geometry as the dense keyboard presenter.
     // A late device change neither revokes a proven lift nor supplies one.
+    if (pct === 100) {
+      const hand = core.state()?.run.overlay;
+      return hand?.kind === 'hand' && hand.handNo === 1 && hand.op === 1
+        && !core.options().reduceMotion && core.flashing() === views.hitFlashMostPerS.order[0]
+        && densePickBlock(core.layout(), win, pct);
+    }
     return pct === 125 ? densePickBlock(core.layout(), win, pct)
       : pct === 150 && win.deviceScale === 1 && fullPickBlock(core.layout(), win);
   }
