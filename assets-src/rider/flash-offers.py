@@ -102,9 +102,10 @@ def window(key, word, rgb):
 
     pad, gap, line, small = PICK['pad'], PICK['gap'], PICK['line'], PICK['small']
     f_title, f_text, f_bold, f_small = font(PICK['title'], True), font(PICK['type']), font(PICK['type'], True), font(small)
-    cw, ch = first[0]['w'], first[0]['h']
-    if any(c['w'] != cw or c['h'] != ch for _, cells in rows for c in cells):
-        not_proven(f'{key}: the cuts are not of one size')
+    # These are paper slots only. The native cut can change with the camera.
+    cw, ch = max(c['w'] for c in first), max(c['h'] for c in first)
+    sizes = {(c['w'], c['h']) for c in first}
+    scales = {c['pxPerL'] for c in first}
     times = PICK['close'] // 100
     if times * 100 != PICK['close'] or times < 2:
         raise SystemExit('the picks\' `close` is no whole count of pixels a pixel')
@@ -118,7 +119,7 @@ def window(key, word, rgb):
         f'Every cell is ONE STEP OF THE GAME ({hz} a second), cut from the game\'s own picture in this window. The stored ride {os.path.basename(ride["replay"])}, to his first hit (step {hit}).',
         f'INSIDE THE PLAN: the {flash} steps of the data\'s {ride["pulseName"]} and not one more; the one colour is the data\'s {NAME}, {word}. Under reduced nothing is laid over the cap ({round(cap * 100)} percent, rig.json).',
     ] + told + ['THE FOUR FAULTS I NAMED ON TODAY\'S, and what each offer does about it:'] + cures + [
-        f'{ride["name"]}, {ride["width"]}x{ride["height"]}: {first[0]["pxPerL"]:.1f} px of the game a L; a cell {cw}x{ch} px. The pack: the game\'s own ({ride["base"]}). {ride["browser"]}, drawn by {ride["drawing"]}.',
+        f'{ride["name"]}, {ride["width"]}x{ride["height"]}: native cuts by step; slots up to {cw}x{ch} px. The pack: the game\'s own ({ride["base"]}). {ride["browser"]}, drawn by {ride["drawing"]}.',
     ]
     foot = [STATUS]
     probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
@@ -152,7 +153,8 @@ def window(key, word, rgb):
                 y += line
                 for i, c in enumerate(cells):
                     x = pad + i * (cw * k + gap)
-                    sheet.paste(c['picture'] if k == 1 else c['picture'].resize((cw * k, ch * k), Image.NEAREST), (x, y))
+                    native = c['picture']
+                    sheet.paste(native if k == 1 else native.resize((c['w'] * k, c['h'] * k), Image.NEAREST), (x, y))
                     for j, t in enumerate(label(c, lay)):
                         draw.text((x, y + ch * k + 2 + j * (small + 4)), t, font=f_small, fill=INK)
                 y += ch * k + under + pad
@@ -169,8 +171,11 @@ def window(key, word, rgb):
              [(row_name(row['lay']), row['lay'], [c for c in cells if 0 <= c['afterHit'] < (flash if f == 'on' else 1)]) for row, cells in rows if row['flashing'] == f]) for f in PICK['flashing']]
     title2 = f'Dusk Knight: the knight\'s flash at a hit, TWO OFFERS BESIDE TODAY\'S, {NAMES[key]} AT {PICK["close"]} PERCENT (judge it on the sheet at true size)'
     sheet2, W2, H2 = lay_sheet(title2, common[:3] + told, near, times)
-    entry = {'window': key, 'name': ride['name'], 'width': ride['width'], 'height': ride['height'], 'hitStep': hit, 'pxPerL': first[0]['pxPerL'],
-             'cell': [cw, ch], 'field': rows[0][0]['field'], 'painterSha256': ride['painterSha256'], 'browser': ride['browser'], 'drawing': ride['drawing'],
+    # Scalar summaries only describe a constant series. Every cell below
+    # retains its exact scale, origin, size, draw and source PNG hash.
+    entry = {'window': key, 'name': ride['name'], 'width': ride['width'], 'height': ride['height'], 'hitStep': hit,
+             'pxPerL': first[0]['pxPerL'] if len(scales) == 1 else None,
+             'cell': [cw, ch] if len(sizes) == 1 else None, 'field': rows[0][0]['field'], 'painterSha256': ride['painterSha256'], 'browser': ride['browser'], 'drawing': ride['drawing'],
              'sourceSha256': ride['sourceSha256'], 'hz': hz, 'sameData': rows[0][0]['sameData'],
              'rows': [{'flashing': row['flashing'], 'lay': row['lay'], 'flashingBy': row['flashingBy'],
                        'cells': [{k: c[k] for k in ('step', 'afterHit', 'tick', 'key', 'sha256', 'file', 'x', 'y', 'w', 'h', 'pxPerL', 'draw', 'mask', 'dataColourPx', 'pxFromStepBefore', 'pxFromToday', 'pxFromOtherOffer') if k in c} for c in cells]}

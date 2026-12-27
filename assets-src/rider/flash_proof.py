@@ -22,6 +22,7 @@ def require(ok, reason):
 
 
 def differ(a, b):
+    require(a.size == b.size, 'cannot compare different native sizes')
     # Max, not luminance: even a difference of one in blue counts.
     r, g, b = ImageChops.difference(a, b).split()
     return a.width * a.height - ImageChops.lighter(r, ImageChops.lighter(g, b)).histogram()[0]
@@ -106,9 +107,12 @@ def checked(key):
         for i, c in enumerate(row['cells']):
             offset = i - before
             lit = 0 <= offset < flash
+            # The camera moves with the ride. All six rows must agree at this
+            # tick, including subpixel zoom even when the rounded sizes agree.
             ref = ride['rows'][0]['cells'][i]
             require(c['step'] == ride['hitStep'] + offset and c['afterHit'] == offset
-                    and all(c[k] == ride['rows'][0]['cells'][0][k] for k in ('w', 'h', 'pxPerL'))
+                    and all(type(c[k]) is int for k in ('step', 'tick', 'x', 'y', 'w', 'h'))
+                    and numbers(c, 'pxPerL')
                     and all(c[k] == ref[k] for k in ('tick', 'key', 'x', 'y', 'w', 'h', 'pxPerL'))
                     and (not i or c['tick'] == cells[-1]['tick'] + 1), f'{label} cell {i}: alignment')
             check_draw(c, pick['boxL'], lit, label)
@@ -123,8 +127,14 @@ def checked(key):
             count = sum(n for n, colour in picture.getcolors(picture.width*picture.height) if colour == rgb)
             cell = dict(c, picture=picture, dataColourPx=count, pxFromToday=0)
             if i:
-                cell['pxFromStepBefore'] = differ(cells[-1]['picture'], picture)
-                require(cell['pxFromStepBefore'], f'{label}: repeated picture')
+                previous = cells[-1]['picture']
+                # Different dimensions already prove distinct pictures. There
+                # is no whole-raster pixel count between unequal grids.
+                if previous.size != picture.size:
+                    cell['pxFromStepBefore'] = None
+                else:
+                    cell['pxFromStepBefore'] = differ(previous, picture)
+                    require(cell['pxFromStepBefore'], f'{label}: repeated picture')
             if mode == 'on' and lay == 'today':
                 require(bool(count) == lit, f'{label}: data colour outside its planned steps')
             if lay != 'today':

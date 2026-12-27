@@ -133,6 +133,8 @@ class FlashProof(unittest.TestCase):
     def test_same_tick_zoom_not_first_tick_zoom(self):
         self.zoom([102.1228, 102.1211, 102.1194, 102.1177, 102.1161, 102.1143])
         _, entry, sheets = self.consume('flash-offers.py', full=True)
+        self.assertIsNone(entry['pxPerL'])
+        self.assertIsNone(entry['cell'])
         for row, recorded in zip(self.rows, entry['rows'], strict=True):
             self.assertEqual([c['w'] for c in recorded['cells']], [266] * 5 + [265])
             for source, cell in zip(row['cells'], recorded['cells'], strict=True):
@@ -140,6 +142,17 @@ class FlashProof(unittest.TestCase):
                     self.assertEqual(cell[key], source[key])
             self.assertIsNone(recorded['cells'][-1]['pxFromStepBefore'])
         self.assertEqual([percent for _, _, percent in sheets], [100, 200])
+        # Find the first last-step marker (on/today), then compare its
+        # full native rectangle before JPEG without relying on typography.
+        sheet = sheets[0][0]
+        last = self.rows[0]['cells'][-1]
+        with Image.open(self.cuts / last['file']) as native:
+            marker = bytes(native.getpixel((0, 0)))
+            offset = sheet.tobytes().index(marker)
+            self.assertEqual(offset % 3, 0)
+            y, x = divmod(offset // 3, sheet.width)
+            self.assertEqual(sheet.crop((x, y, x + native.width, y + native.height)).tobytes(), native.tobytes())
+            self.assertNotEqual(sheet.getpixel((x + native.width, y)), native.getpixel((native.width - 1, 0)))
         # The six-step mean is undefined on different pixel grids. No padding or resizing.
         with self.assertRaisesRegex(SystemExit, 'NOT PROVEN.*native sizes'):
             self.consume('offers-in-motion.py')

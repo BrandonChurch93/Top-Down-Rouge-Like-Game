@@ -107,6 +107,8 @@ def flash_part(key, painter):
             run = list(range(start, start + steps))
             if steps < flash or any(s not in stills for s in run):
                 not_proven(f'{name}: a sum of {ms} ms ({steps} steps from {start:+d}) does not hold the flash\'s {flash} steps inside the steps cut')
+            if len({stills[s].shape for s in run}) != 1:
+                not_proven(f'{name}: a sum of {ms} ms mixes native sizes')
             picture = bytes_of(np.mean([stills[s] for s in run], axis=0))
             if row['lay'] == TODAY:
                 todays[(row['flashing'], i)] = picture
