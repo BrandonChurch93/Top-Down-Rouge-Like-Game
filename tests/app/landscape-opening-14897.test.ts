@@ -1,6 +1,7 @@
 // The cold route test starts on the hand. Here the real game clock submits the battlefield
 // first, then every passive page and the first rest (scene boundary as in sideways-entry-13602).
 import '../ui/fit/limit-loop';
+import { FIRST_CARD, CARD_TOOLS } from '../../src/ui/binders/teach_captions';
 import { afterEach, expect, it, vi } from 'vitest';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
 import type { Composed } from '../../src/ui/compose';
@@ -141,6 +142,8 @@ for (const [motion, dpr, left] of [
     .toEqual([1, dpr, left, true, 'sideways_phone', 100, 'touch', motion === 'on']);
   expect(hand.cards.map(v => v.item)).toEqual(['knight_lance', 'blight_curse', 'relic_trolls_heart']);
   const native = dpr === 3 && left === 0, span = motion === 'on' ? 24 : 48;
+  const tools = ['banish', 'hold', 'reroll', 'skip'].map(name => 'run.card.tool_' + name);
+  const gate = hand.inputFrom;
   const faults = new Map<string, number[]>();
   let last: number[][] = [];
   for (let step = 0; step <= span; ++step) {
@@ -149,20 +152,31 @@ for (const [motion, dpr, left] of [
     const rows = frames().sort((a, b) => a.x - b.x);
     const xs = rows.map(r => centre(r) / dpr);
     const active = page().controls.filter(t => t.enabled && !t.unseen);
-    if (step >= span - 1) console.info('opening', motion, dpr, left, step, state.run.gateTick - hand.inputFrom,
+    if (step >= span - 1) console.info('opening', motion, dpr, left, step, state.run.gateTick, gate,
       JSON.stringify({ xs, rack: rack().map(([x, y, w, h]) => [(x + w / 2) / dpr, (y + h / 2) / dpr]),
         active: active.map(t => t.id) }));
     expect(state.run.overlay).toBe(hand);
     expect(state.stats.cards).toBe(0);
+    expect(c.replay()!.inputs.filter(i => i.type === 'pick')).toHaveLength(0);
+    expect(hand.inputFrom).toBe(gate);
+    if (step >= span - 1) expect(state.run.gateTick).toBe(gate + Number(rest));
+    else expect(state.run.gateTick).toBeLessThan(gate);
+    function check(ok: boolean, reason: string) {
+      if (!ok) faults.set(reason, [...(faults.get(reason) ?? []), step]);
+    }
+    const visible = m.parts.cards.flatMap((v, i) => v.light > 0 && v.rise > 0 ? [i] : []);
     if (!rest) {
-      expect(active.filter(t => /^(card:|run\.card\.tool_)/.test(t.id))).toHaveLength(0);
-      expect(c.handSubmittedPair()).toBe(false);
+      check(!c.handSubmittedPair() && [FIRST_CARD, CARD_TOOLS].every(k =>
+        !c.ui().lessonsSeen?.includes(k) && !saves.account().first_ride.includes(k)), 'lesson credit');
+      if (!native) {
+        // Ordinary rows retain live flags as they appear. A live flag is not a grant.
+        const flags = [...visible.map(i => 'card:' + i), ...(m.parts.tools > 0 ? tools : [])];
+        expect(active.map(t => t.id).sort()).toEqual(flags.sort());
+        if (step === span - 2) tap('card:0');
+      }
     }
     if (native) {
-      function check(ok: boolean, reason: string) {
-        if (!ok) faults.set(reason, [...(faults.get(reason) ?? []), step]);
-      }
-      const lit = m.parts.cards.flatMap((v, i) => v.light > 0 && v.rise > 0 ? [214 + 212 * i] : []);
+      const lit = visible.map(i => 214 + 212 * i);
       check(JSON.stringify(xs) === JSON.stringify(lit) && rows.every(r => r.width === 196 * dpr), 'columns');
       check(homes.length === 12 && homes.every(([, y, , h, alpha], i) =>
         (y + h / 2) / dpr === (i < 6 ? 73 : 105) && alpha === 1)
@@ -172,8 +186,7 @@ for (const [motion, dpr, left] of [
       if (step === span - 1) last = rows.map(box);
       if (rest) {
         expect(state.run.gateTick).toBeGreaterThanOrEqual(hand.inputFrom);
-        expect(active.map(t => t.id).sort()).toEqual(['card:0', 'card:1', 'card:2',
-          'run.card.tool_banish', 'run.card.tool_hold', 'run.card.tool_reroll', 'run.card.tool_skip']);
+        expect(active.map(t => t.id).sort()).toEqual(['card:0', 'card:1', 'card:2', ...tools]);
         check(last.length === 3 && JSON.stringify(last) === JSON.stringify(rows.map(box)), 'unlock');
       }
     } else if (step === span - 1) {
@@ -181,6 +194,15 @@ for (const [motion, dpr, left] of [
       expect(xs).not.toEqual([214, 426, 638]);
     }
     if (!rest) frame();
+  }
+  if (native) {
+    const p = point('card:0');
+    send('pointerdown', p);
+    frame();
+    expect(c.ui().handMoment?.name).toBe('rest');
+    send('pointerup', p);
+    frame();
+    expect(c.ui().handMoment).toMatchObject({ name: 'choice', step: 0, chosen: 0, by: 'pick' });
   }
   expect(Object.fromEntries(faults)).toEqual({});
 });
