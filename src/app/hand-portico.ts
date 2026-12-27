@@ -301,7 +301,7 @@ export function handPortico(input: Portico,
     if (picking || opening || returning) {
       // 037:14. The calm stroke needs the same verified slot as a flight,
       // even after all three faces have faded away.
-      const dense = pct === 150 && !input.mouse && densePickBlock(layout, live.window);
+      const dense = !input.mouse && densePickBlock(layout, live.window, pct);
       if ((!live.window.touch && live.window.deviceScale === 1) || dense) {
         const calm = core.options().reduceMotion;
         // Reduce Motion presents the default flash setting as reduced.

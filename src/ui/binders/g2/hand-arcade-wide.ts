@@ -298,7 +298,7 @@ export function firstArcadePick(file: LayoutFile, layout: WindowLayout, state: S
   const h = state.run.overlay, m = ui.handMoment;
   const native = pct === 125 || pct === 150;
   const second = pct === 100 && h?.kind === 'hand' && h.handNo === 2;
-  const dense = pct === 150 && keyboard && densePickBlock(layout, keyboard);
+  const dense = keyboard && densePickBlock(layout, keyboard, pct);
   const large = largeMotion && pct === 150 && ((layout.scale === 0.5 && fullComputerBlock(layout)) || dense)
     && state.meta.start.loan == null && !ui.controllerLost && !ui.handFocus && !ui.handDetail;
   const returningLarge = large && h?.kind === 'hand' && h.handNo === 2;
