@@ -126,6 +126,8 @@ import { layerPickFlight } from './hand-flight-depth';
 import { mouseLaunch, wideMouseBlock } from './hand-mouse-flight';
 import { pressedHandFrame } from './hand-press-feedback';
 import { openingBadges } from './hand-opening-badges';
+import { cardRiseShare } from '../ui/binders/hand-parts';
+import { CARD_TOOLS, FIRST_CARD, platesOf } from '../ui/binders/teach_captions';
 import { cancelDeparture, releasePorch } from './hand-porch';
 import { handSconce } from './hand-sconce';
 import { underSaveBanner } from '../ui/save-banner';
@@ -1946,6 +1948,26 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The save's standing is part of the key: the controls the app refuses by it are drawn dead (core.shut).
     const keyOf = (host: LayoutFile) => JSON.stringify([screen, plated, lay, pct, scrollAt, core.saveStands(), host === file ? 0 : host.elements]);
     const pageOptions = () => ({ overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale, scroll: plated ? {} : scrollAt, cut, well, iconWidth: iconWide, shut: core.shut });
+    // Before the keyboard and ordinary pointer presentations diverge,
+    // reserve the last seat's remaining travel below the whole deal.
+    // Include its dark wait so the lesson never jumps when a seat lights.
+    if (screen.id === HAND_SCREEN && screen.moment === HAND_STANDARD.moment
+        && facts.handMoment?.name === 'entrance' && facts === core.ui() && state === core.state()
+        && !driven && !plated && !fades && !troubled && !core.fixed() && wideMouseBlock(core)
+        && facts.handMode === 'pick' && facts.handOpen == null && !facts.handDetail && !facts.controllerLost
+        && state && !state.xp.handQueue.length && !state.run.pause && !state.run.end && !state.run.frozen) {
+      const seats = facts.handMoment.parts.cards;
+      const rows = laid.elements.filter(e => e.role === 'row' && e.name.startsWith('card '));
+      const plates = platesOf(laid.elements), lesson = plates[1]?.plate;
+      const height = rows.at(-1)?.box?.[3];
+      if (height && rows.length === seats.length && seats.length === 3 && plates.length === 2
+          && plates[0].lines[0]?.text_key === FIRST_CARD && plates[1].lines[0]?.text_key === CARD_TOOLS
+          && lesson?.box) {
+        const [x, y, w, h] = lesson.box;
+        const lower = height * cardRiseShare(seats.at(-1)!.rise);
+        laid = { ...laid, elements: laid.elements.map(e => e === lesson ? { ...e, box: [x, y + lower, w, h] } : e) };
+      }
+    }
     // The ordinary 125% lesson stays available even when the keyboard
     // reading or its landing proof cannot be adopted.
     const pc: { plan: ReturnType<typeof porch.propose>; ordinary: LayoutFile } = { plan: null, ordinary: laid };
