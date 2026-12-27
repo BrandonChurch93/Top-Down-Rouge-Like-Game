@@ -1,7 +1,8 @@
-// PC125/150 Face uses the keys lesson, but a keys lesson is not a mouse press.
+// PC Face uses the keys lesson, but a keys lesson is not a mouse press.
 // Retain only a submitted origin; the ordinary hit path still owns the lift.
 import { views } from '../data/views';
 import { firstArcadePick } from '../ui/binders/g2/hand-arcade-wide';
+import { demandHand } from '../ui/binders/g2/hand-demand';
 import { arcadePickCue } from '../ui/binders/g2/hand-flight';
 import { densePickBlock } from '../ui/binders/g2/hand-pick-block';
 import { CARD_TOOLS, FIRST_CARD } from '../ui/binders/teach_captions';
@@ -23,16 +24,18 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
   const state = core.state(), h = state?.run.overlay, ui = core.ui(), layout = core.layout(), win = core.window();
   const pct = core.store.textSizePct();
   const calm = core.options().reduceMotion;
-  const dense = (pct === 125 || (pct === 150 && !calm && h?.kind === 'hand' && h.handNo === 1
+  const dense = (pct === 125 || ((pct === 150 || pct === 100) && !calm && h?.kind === 'hand' && h.handNo === 1
     && h.op === 1 && e.pointerType === 'mouse' && e.button === MOUSE_LEFT)) && densePickBlock(layout, win, pct);
+  const plain = dense && pct === 100;
+  const returning = plain && !!ui.lessonsSeen?.includes(FIRST_CARD);
   if (!state || h?.kind !== 'hand' || (h.handNo !== 1 && h.handNo !== 2) || h.op !== 1
       || h.level !== h.handNo + 1 || state.stats.cards !== h.handNo - 1 || state.xp.handsShown !== h.handNo
       || state.xp.level !== h.level || state.xp.handQueue.length || state.run.gateTick < h.inputFrom
       || state.meta.start.loan != null || state.build.weapons.length !== h.handNo || state.build.relics.length
       || state.build.weapons.some(w => w.rank !== 1) || h.cards.length !== 3
       || h.cards.some(c => !c.item || !c.isNew || c.rank !== 1 || c.held || (c.kind !== 'weapon' && c.kind !== 'relic'))
-      || ui.handMoment?.name !== 'rest' || !!ui.lessonsSeen?.includes(CARD_TOOLS) !== (dense && h.handNo === 2)
-      || !!ui.lessonsSeen?.includes(FIRST_CARD) !== (h.handNo === 2)
+      || ui.handMoment?.name !== 'rest' || !!ui.lessonsSeen?.includes(CARD_TOOLS) !== (returning || (dense && h.handNo === 2))
+      || !!ui.lessonsSeen?.includes(FIRST_CARD) !== (returning || h.handNo === 2)
       || (!dense && (layout.scale !== 0.5 || !fullComputerBlock(layout) || win.touch || win.deviceScale !== 1))
       || !e.isPrimary || e.buttons !== 1 || !Number.isSafeInteger(e.pointerId) || e.pointerId <= 0) return null;
   if (!dense && pct !== 150 && !(pct === 125 && fromKeys && h.handNo === 1)) return null;
@@ -68,23 +71,26 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
 
   return (up: PointerEvent, id: string, items: Composed['items'], fitted: boolean) => {
     if (id !== row.id || porch !== fitted || up.pointerType !== 'mouse' || !up.isPrimary || up.buttons !== 0
-        || up.pointerId !== pointer || !live() || ui.handMoment?.name !== 'rest') return null;
+        || (plain && up.button !== MOUSE_LEFT) || up.pointerId !== pointer || !live() || ui.handMoment?.name !== 'rest') return null;
     const held = portrait(items);
     if (held.length !== 1 || !same(origin, held[0].rect)) return null;
     const gate = state.run.gateTick;
     let last = -1;
     const project = (file: LayoutFile, source: LayoutFile, departing: boolean) => {
       const m = ui.handMoment;
-      if (!live() || (porch || dense) !== departing || ui.handFocus || state.run.gateTick !== gate
+      if (!live() || (porch || (dense && !plain)) !== departing || ui.handFocus || state.run.gateTick !== gate
           || source !== loadedLayout(HAND_STANDARD.id, HAND_STANDARD.moment, 'computer', pct)
           || m?.name !== 'choice' || m.by !== 'pick' || m.chosen !== chosen || m.parts.slotLit !== calm || m.parts.swap
           || m.step === null || m.step < last || m.before?.length !== cards.length
           || cards.some((c, i) => c !== m.before![i])) return null;
-      // The dense projection already carries its compact rows and caption,
+      // Default Text still has its strip and legacy cue. Replace those
+      // together only here, after the matching lift, not in the rest fit.
+      // The larger dense projection already carries compact rows and caption,
       // just as the fitted mouse opening already has its own rows.
       // The ordinary opening and Guild return use their native projection,
       // and must still match the submitted picture at the accepted lift.
-      const next = porch || dense ? file : firstArcadePick(file, layout, state, ui, source, pct, pct === 150 ? 'full' : null);
+      const next = plain ? firstArcadePick(file, layout, state, ui, source, pct, null, win, 'mouse')
+        : porch || dense ? file : firstArcadePick(file, layout, state, ui, source, pct, pct === 150 ? 'full' : null);
       if (!next) return null;
       const rows = next.elements.filter(k => k.role === 'row' && k.name === row.name);
       const face = rows[0], pictures = face?.children?.filter(k => k.picture && itemOf(k.picture) === card.item);
@@ -92,6 +98,10 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
       const [dx, dy, width, height] = pictures[0].box;
       if (!same(origin, blockRect(layout, { x: face.box[0] + dx, y: face.box[1] + dy, width, height }))) return null;
       last = m.step;
+      if (plain) {
+        const compact = demandHand(next, state, ui, 100);
+        return compact === next ? null : compact;
+      }
       if (!porch && !dense) return next;
       const hud = loadedLayout('hud', 'hud_wave', 'computer', pct);
       const gear = file.elements.filter(k => k.part === 'slot.hud' || k.part === 'slot.hud.final');

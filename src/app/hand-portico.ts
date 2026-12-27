@@ -340,7 +340,7 @@ export function handPortico(input: Portico,
     && !core.options().reduceMotion && input.flashing === views.hitFlashMostPerS.order[0]
     && densePickBlock(layout, core.window(), pct);
   const denseFirst = denseOpening && !input.mouse;
-  if (pct === 150 && denseOpening && ui.lesson?.device === 'keys') {
+  if (denseOpening && ui.lesson?.device === 'keys') {
     const live = LiveLesson.geometry(ui.lesson, state, ui);
     if (live?.layout === layout && live.window === core.window() && live.textPct === pct) {
       // Keep the same short targets through down, hold, miss and lift.
@@ -350,7 +350,7 @@ export function handPortico(input: Portico,
         if (faces) {
           const page = demandHand(faces, state, ui, pct);
           if (page !== faces) {
-            const ordinary = largeLesson(input, page, false, true);
+            const ordinary = pct === 150 ? largeLesson(input, page, false, true) : page;
             input.ordinaryMouse(ordinary);
             return ordinary;
           }
@@ -358,7 +358,7 @@ export function handPortico(input: Portico,
       }
       // Only mouseLaunch can prove the submitted portrait and accepted
       // release. Leave the actual cue to its separate projection.
-      if (input.compactMouseChoice && ui.handMoment?.name === 'choice' && ui.handMoment.by === 'pick')
+      if (pct === 150 && input.compactMouseChoice && ui.handMoment?.name === 'choice' && ui.handMoment.by === 'pick')
         return demandHand(carried, state, ui, pct);
     }
   }
