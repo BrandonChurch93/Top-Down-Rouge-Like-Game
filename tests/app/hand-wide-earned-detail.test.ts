@@ -3665,7 +3665,7 @@ async function y1325Wide(size: 100 | 125 | 150) {
       const source = sibling(formMoment(screen.id, screen.moment!, family, size))!;
       const room = roomUnderBanner(screen.id, source, screen.moment, c.banner(), sibling);
       expect(room.file).toBe(source);
-      const file = bound(screen.id, room.file, state, ui, !c.fixed(), room.sibling, view, flashing);
+      const file = bound(screen.id, room.file, state, ui, !c.fixed(), room.sibling, view, flashing, 'presenter', false);
       const carried = overRide(underBanner(screen.id, c.saveStands(), file, get)!);
       const options: ComposeOptions = { overScene: true, words, nameOf, scroll: {}, shut: c.shut,
         deviceScale: c.window().deviceScale, cut: p => COMMITTED.parts[p] !== undefined,
