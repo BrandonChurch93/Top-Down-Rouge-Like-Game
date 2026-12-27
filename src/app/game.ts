@@ -631,9 +631,23 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * the deal. A replacement in the same place must receive its own press.
    */
   let pick: { pointer: number; id: string; deal: string; along: number | undefined } | null = null;
-  let mouseDown: ReturnType<typeof mouseLaunch> = null;
-  let mouseFlight: ReturnType<NonNullable<ReturnType<typeof mouseLaunch>>> = null;
-  function retireFlight(lateKey = false) {
+  type MouseDown = ReturnType<typeof mouseLaunch>;
+  type MouseFlight = ReturnType<NonNullable<MouseDown>>;
+  let mouseDown: MouseDown = null;
+  let mouseFlight: MouseFlight = null;
+  // A silent passenger cannot own a lesson, hit or lift. Keep its mouse
+  // picture separate: every pad poll still retires the ordinary receipt
+  // and rotates denseTurn (including PC150's pending hit checks).
+  type Passenger = {
+    slot: number; id: string;
+    down: MouseDown; flight: MouseFlight;
+  };
+  let passenger: Passenger | null = null;
+  function retireFlight(lateKey = false, continuing?: Passenger | null) {
+    if (passenger && passenger !== continuing) {
+      passenger.down = null;
+      if (!lateKey) passenger.flight = null;
+    }
     mouseDown = denseDeparture = null;
     // A key cannot extend a press. Only a compact mouse choice that
     // already passed the lift and action gates keeps its picture.
@@ -956,6 +970,24 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * the next reading is one with no controller, whatever stands at its place by then, and spends this (`pollPad`).
    */
   let padGoneHeard = false;
+  function neutralStandard(p: Gamepad) {
+    if (p.mapping !== 'standard' || !Array.isArray(p.axes) || p.axes.length < 4
+        || !Array.isArray(p.buttons) || p.buttons.length < 17) return false;
+    for (const a of p.axes) if (a !== 0) return false;
+    for (const b of p.buttons) if (b?.pressed !== false || b.touched !== false || b.value !== 0) return false;
+    return true;
+  }
+  // Admit before the run only. A single non-neutral
+  // sample (even below the steering dead zone) spends it for the run.
+  function samplePassenger(pads: readonly (Gamepad | null)[], slot: number, lost: boolean) {
+    if (!passenger && core.state()) return;
+    const p = pads[slot];
+    if (lost || !p?.connected || !p.id || p.index !== slot || !neutralStandard(p)
+        || pads.some((other, i) => i !== slot && other?.connected)
+        || (passenger && (passenger.slot !== slot || passenger.id !== p.id))) {
+      passenger = null;
+    } else if (!passenger) passenger = { slot, id: p.id, down: null, flight: null };
+  }
   // Only pollPad's selected device may speak for a controller lesson.
   // Neither xbox prompts (also the fallback) nor a connected pad is use.
   type GalleryPad = { slot: number; id: string; sample: Gamepad };
@@ -1511,7 +1543,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       && core.screen().id === HAND_SCREEN && core.layout().family === 'computer' && core.store.textSizePct() === 150
       && core.ui().lesson?.device === 'controller' && core.bindings().prompts === 'xbox';
   }
-  const handBlocked = (owner: GalleryPad | null = null, keepBare = false) => driven || !!physical || (owner ? !ownsGalleryPad(owner) : padThere)
+  const handSurfaceBlocked = (keepBare: boolean) => driven || !!physical
       || (mouse.held && !keepBare) || answer !== null || drag !== null
       || slide !== null || tabletThumbs(thumbs) || stick.pointer !== null || dismissPointer !== null
       || dead || !stage || stage.context.lost() || stage.gl.isContextLost() || !root.visible
@@ -1521,6 +1553,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       || canvas.clientWidth <= 0 || canvas.clientHeight <= 0
       || !(canvas.checkVisibility ? canvas.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
         : getComputedStyle(canvas).visibility === 'visible' && Number(getComputedStyle(canvas).opacity) > 0);
+  const handBlocked = (owner: GalleryPad | null = null, keepBare = false) =>
+    (owner ? !ownsGalleryPad(owner) : padThere) || handSurfaceBlocked(keepBare);
   const margin = marginalia(core, () => ({
     input: tabletCommand(), page: composed, frame: handFrame, stale, keysThere, mouseAt: mouse.at,
     surface: stage, losses: stage?.context.losses() ?? -1, pick, blocked: handBlocked(),
@@ -1551,13 +1585,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const [code] = galleryKeys, { x, y } = keys.steer();
     return (x !== 0 || y !== 0) && keyIntent(code, 'hand', false, core.bindings()) === null;
   };
-  const mouseFree = (flight = false, committed = false) => !stale && !handBlocked(null, keepBare())
+  const mouseFree = (flight = false, committed = false, silent?: Passenger | null) => !stale
+    && (silent ? silent === passenger && padThere && !padGoneHeard
+      && silent.slot === padSlot && silent.id === padId && !padUsed && !handSurfaceBlocked(keepBare())
+      : !handBlocked(null, keepBare()))
     && (committed || !galleryKeys.size || (flight && steeringOnly())) && !lifts.sources().size
     && !rest && !taps.other(Number.NaN) && !ordinaryContact()
     && (!composed || priorScreens.get(composed) === HAND_SCREEN || LIVE.includes(priorScreens.get(composed) ?? ''))
     && (margin.noOtherPointer() ? ((!pick && !lookingUpMouseRelease) || !!fittedMouseSource()) : soleFittedMouse());
   const mouseClear = () => lastDevice === 'pointer' && !fingerLast && mouse.at !== null && mouseFree();
-  const flightClear = () => lastDevice === 'pointer' && !fingerLast && mouse.at !== null && mouseFree(true);
+  const flightClear = (silent?: Passenger | null) =>
+    lastDevice === 'pointer' && !fingerLast && mouse.at !== null && mouseFree(true, false, silent);
   const upright = clerestoryRoute(core, () => {
     const input = tabletCommand();
     return { ...input, rest, page: composed, frame: handFrame, key: composedKey, stale,
@@ -1889,6 +1927,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const accepted = lifting && liftFlight?.();
     const padChoice = !!accepted && !!liftFlight?.pad;
     const keyChoice = lifting ? (accepted && !padChoice) || (mixedPickBlock() ? false : undefined) : undefined;
+    const silent = passenger?.flight ? passenger : null;
+    const picture = silent?.flight ?? mouseFlight;
     let denseRest = false;
     if (denseDeparture && screen.id !== HAND_SCREEN) denseDeparture = null;
     const densePointer = pct === 150 && lastDevice === 'pointer' && screen.id === HAND_SCREEN
@@ -1914,7 +1954,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         // is not a mouse-origin choice and must keep its native reading.
         keyChoice: keyChoice === false && lastDevice === 'keys' && xboxDeparture?.() ? undefined : keyChoice,
         densePointer, denseRest: () => { denseRest = true; },
-        padChoice, compactMouseChoice: mouseFlight?.dense,
+        padChoice, compactMouseChoice: picture?.dense,
         mouse: byMouse && !keyChoice ? () => ({ lastDevice, fingerLast, clear: mouseClear(),
           held: pick && { id: pick.id, page: composed } }) : undefined,
         submittedXbox: byMouse && !!xboxDeparture?.() && !physical && !pick && !rest && !slide && !drag
@@ -1950,11 +1990,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (!pc.plan) clearPorch(departing || awaitingStep);
     const composePage = (host: LayoutFile) => compose(host, lay, pageOptions());
     let mouseMotion = false;
-    if (mouseFlight && facts.handMoment?.name !== 'rest') {
+    if (picture && facts.handMoment?.name !== 'rest') {
       const moved = !pc.plan && !driven && !plated && !fades && !troubled && !owedBefore && table === null
         && facts === core.ui() && state === core.state() && !pick && !mouse.out
-        && (mouseFlight.dense && lastDevice === 'keys' ? !fingerLast && mouse.at !== null && mouseFree(true, true) : flightClear())
-        && forms.state(lay.family, pct) === 'held' && mouseFlight.project(laid, room.file, departing);
+        && (picture.dense && lastDevice === 'keys' ? !fingerLast && mouse.at !== null && mouseFree(true, true, silent) : flightClear(silent))
+        && forms.state(lay.family, pct) === 'held' && picture.project(laid, room.file, departing);
       if (moved) { laid = moved; mouseMotion = true; }
       else retireFlight();
     }
@@ -2014,7 +2054,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // THE KIT IN TWO PARTS (`kitHolds`): the pictures this composing lacks are on their way; the picture before stays.
       if (lackingKey === key) { stale = true; return; }
       next = composePage(laid);
-      if (mouseMotion && (!departing || (mouseFlight?.dense && lastDevice === 'pointer' && !core.options().reduceMotion))
+      if (mouseMotion && (!departing || (picture?.dense && lastDevice === 'pointer' && !core.options().reduceMotion))
           && facts.handMoment?.name === 'choice' && state?.run.overlay?.kind === 'hand')
         next = layerPickFlight(next, laid, facts.handMoment, state.run.overlay);
       if (supported && !fittedPlan && !mixed && choice?.ordinary === laid && facts.handMoment?.name === 'choice')
@@ -2786,7 +2826,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const solo = sample && xboxSample(sample, slot) && !pads.some((p, n) => n !== slot && p?.connected)
       ? sample : null;
     if (galleryPad && (!solo || galleryPad.slot !== slot || galleryPad.id !== solo.id)) retireGalleryPad();
-    if (found !== undefined) retireFlight();
+    samplePassenger(pads, slot, goneHeard || displaced);
+    if (found !== undefined) retireFlight(false, passenger);
     // ANOTHER CONTROLLER IS READ WHILE THE ONE READ LAST STILL STANDS (row O4510): which one is read is as it
     // was, the first that is connected; no going, and nothing is told. Nothing of the first goes over to the
     // other: what it held is forgotten, so what the other holds is no press until it was let go; no press of it
@@ -3466,6 +3507,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // A first click can pick the ordinary hand the keys left on screen.
     // Read it before the normal device change; never fit a new page for down.
     const fromKeys = lastDevice === 'keys';
+    const silent = passenger && fromKeys && !galleryKeys.size && !e.shiftKey && !withBrowsersKey(e)
+      && core.store.textSizePct() === 125 && densePickBlock(core.layout(), core.window(), 125)
+      ? passenger : null;
     const denseDown = e.pointerType === 'mouse' && e.button === MOUSE_LEFT && core.screen().id === HAND_SCREEN
       && (mouseGlass?.dense || (composed && denseReturns.has(composed)));
     const launch = e.pointerType === 'mouse' && e.button === MOUSE_LEFT && !pick && !mouse.out
@@ -3473,7 +3517,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         || (core.store.textSizePct() === 125 && (fromKeys || densePickBlock(core.layout(), core.window(), 125)))) && composed
       && submitted?.items === composed.items && samePicture()
       && (fromKeys ? keysThere && !fingerLast && !mouse.held && !fittedFirstHands.has(composed)
-        && margin.noOtherPointer() && mouseFree(!e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) : mouseClear())
+        && margin.noOtherPointer() && mouseFree(!e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey, false, silent) : mouseClear())
       ? mouseLaunch(core, composed, e, toCanvas(e), fromKeys) : null;
     const observed = margin.down(e, toCanvas(e));
     turnSeen();
@@ -3618,7 +3662,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         const turn = denseTurn, shown = mouseGlass.dense;
         densePicks.set(pick, () => turn === denseTurn && shown());
       }
-      mouseDown = launch;
+      if (silent) silent.down = launch;
+      else mouseDown = launch;
       if (checkGlass) glassPicks.add(pick);
       handInput.hold(pick, e);
       observed?.(pick);
@@ -3877,7 +3922,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (pick !== null && pick.pointer === e.pointerId) {
       // Only a release over the original card in the original deal can choose it.
       const was = pick;
-      const lift = mouseDown;
+      const silent = passenger?.down ? passenger : null;
+      const lift = silent?.down ?? mouseDown;
+      if (silent) silent.down = null;
       mouseDown = null;
       pick = null;
       if (up && e.button === MOUSE_LEFT && core.pressed() && was.deal === handKey()) {
@@ -3903,8 +3950,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
             && (!glassPicks.has(was) || onMouseGlass(e, was.id))) {
           denseDeparture = dense ?? null;
           const source = fittedMouseSource();
-          if (lift && submitted && samePicture() && flightClear())
-            mouseFlight = lift(e, hit.id, submitted.items, !!source && glassPicks.has(was));
+          if (lift && submitted && samePicture() && flightClear(silent)) {
+            const picture = lift(e, hit.id, submitted.items, !!source && glassPicks.has(was));
+            if (!silent) mouseFlight = picture;
+            else if (picture?.dense && !e.shiftKey && !withBrowsersKey(e)) silent.flight = picture;
+          }
           if (source && laidNow && handFrame?.current(source, composed) && mouseClear()) {
             releasePorch(core, source, laidNow.laid, hit.id, mouseClear);
             releasedMouseRest = core.ui().handMoment;
@@ -3912,6 +3962,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
           focus.press(core.screen(), hit.id); pressedOn(hit.id);
           const action = core.act(hit.id, was.along);
           if (mouseFlight?.dense && action !== 'input') mouseFlight = null;
+          if (silent && action !== 'input') silent.flight = null;
         }
         if (hit === null) retired?.(was, at);
       }
@@ -4110,6 +4161,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
    * one. To undo: the body emptied, as it stood.
    */
   const onPadGone = caught((e: Event): void => {
+    passenger = null;
     const gone = (e as Partial<GamepadEvent>).gamepad;
     if (gone == null) return;
     if (gone.connected === false && padThere && padId !== undefined && gone.index === padSlot && gone.id === padId) {
@@ -4117,6 +4169,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       retireGalleryPad();
     }
   });
+
+  // A connection between polls breaks continuity, even for a like model.
+  const onPadArrival = () => { passenger = null; };
 
   function loop(t: number): void {
     if (dead) return;
@@ -4282,6 +4337,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The phone's Back takes Escape's route (exact-rules l.147, I4); its pause is the hidden page's.
     stopDoors = wireDoorways({ onTitle: () => core.screen().id === 'title', back: () => { guarded(() => { intent({ kind: 'back', pauses: true }); }); }, background: () => { guarded(toBackground); } }, doors);
     window.addEventListener('gamepaddisconnected', onPadGone);
+    window.addEventListener('gamepadconnected', onPadArrival);
     stopPlinth = listenPlinth(plinth, { window, canvas, under: caught, at: toCanvas, wayOf: (code, shift, held) => { const i = keyIntent(code, ground(), shift, core.bindings(), held); return i !== null && i.kind === 'turn' ? i.step : 0; } });
     paint(0);
     // THE DRIVEN PAGE IS READY WHEN WHAT ITS FIRST PAINT ASKED HAS COME (the lead's ruling of Dec 6, 2026,
@@ -4530,6 +4586,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       stopDoors?.();
       window.removeEventListener('resize', onResize);
       window.removeEventListener('gamepaddisconnected', onPadGone);
+      window.removeEventListener('gamepadconnected', onPadArrival);
       stopPlinth?.();
       retireTurn();
       dropStill();
