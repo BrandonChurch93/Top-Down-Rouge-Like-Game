@@ -4049,7 +4049,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     if (rideContact) {
       if (up && e.pointerType === 'touch' && e.isPrimary && e.button === 0 && e.buttons === 0
           && e.pointerId === rideContact.id && !rideContact.lifted && !stale
-          && core.ui().handMoment?.name === 'entrance' && ridePicture() === rideContact)
+          && (core.ui().handMoment?.name === 'entrance' || upright.ridingRest(composed, rideContact))
+          && ridePicture() === rideContact)
         rideContact.lifted = true;
       else rideContact = null;
     }

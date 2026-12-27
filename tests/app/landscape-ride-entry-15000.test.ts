@@ -99,8 +99,13 @@ for (const probe of probes) {
   it('native riding preview: ' + probe, () => ride(routes[1], true, probe), RIDES_REAL_LOOP_MS);
 }
 it('native riding preview: hold to rest full', () => ride(routes[0], true, 'hold to rest'), RIDES_REAL_LOOP_MS);
+const interruptions = ['cancel at rest', 'second at rest', 'pen at rest', 'mouse then touch', 'before repaint',
+  'hidden lift', 'lift on reroll', 'Digit1', 'KeyR'] as const;
+for (const probe of interruptions)
+  it('native riding rest: ' + probe, () => ride(routes[1], true, probe), RIDES_REAL_LOOP_MS);
 
-async function ride(route: typeof routes[number], through: boolean, probe?: typeof probes[number]) {
+async function ride(route: typeof routes[number], through: boolean,
+    probe?: typeof probes[number] | typeof interruptions[number]) {
   const { motion, tick, moves } = route, dpr = 3;
   vi.stubGlobal('navigator', { userAgent: '' });
   const { createAppGame } = await import('../../src/app/game');
@@ -246,7 +251,7 @@ async function ride(route: typeof routes[number], through: boolean, probe?: type
     };
     const started = probe !== 'pen' && probe !== 'outside';
     pose(0, started);
-    if (probe === 'hold to rest' || probe === 'lift E1') {
+    if (probe === 'hold to rest' || probe === 'lift E1' || interruptions.some(key => key === probe)) {
       for (let i = 1; i < span; i++) {
         frame();
         pose(i, true);
@@ -258,7 +263,7 @@ async function ride(route: typeof routes[number], through: boolean, probe?: type
       expect([c.ui().handMoment?.name, state.run.gateTick, picks(), seen()])
         .toEqual(['rest', hand.inputFrom + 1, [], [[], []]]);
       const rest = snapshot();
-      if (probe === 'hold to rest') {
+      if (probe !== 'lift E1') {
         const still = (held: boolean) => {
           const p = snapshot();
           expect([!!game.stick().middle, state.clock.tick, c.ui().handMoment?.name, c.ui().handDetail ?? null,
@@ -276,6 +281,64 @@ async function ride(route: typeof routes[number], through: boolean, probe?: type
         send('pointermove', last);
         frame();
         still(true);
+        if (probe === 'Digit1' || probe === 'KeyR') {
+          // A new keyboard command is independent of the old steering
+          // contact. A quick waits for its OWN up; reroll acts once.
+          const key = (type: string) => win.dispatchEvent(Object.assign(new Event(type, { cancelable: true }),
+            { code: probe, key: probe === 'Digit1' ? '1' : 'r', repeat: false }));
+          key('keydown');
+          if (probe === 'Digit1') expect([picks(), c.ui().handMoment?.name]).toEqual([[], 'rest']);
+          key('keyup');
+          frame();
+          if (probe === 'Digit1') {
+            expect(c.ui().handMoment).toMatchObject({ name: 'choice', step: 0, by: 'pick', chosen: 0 });
+            expect([state.charges, state.stats.cards, picks()]).toEqual([charges, 0, []]);
+          } else {
+            expect(picks().map(i => i.type)).toEqual(['reroll']);
+            expect(state.charges.reroll).toBe(charges.reroll - 1);
+          }
+          const before = structuredClone([picks(), state.charges, state.stats.cards]);
+          send('pointerup', last);
+          frame();
+          expect([picks(), state.charges, state.stats.cards]).toEqual(before);
+          return;
+        }
+        if (probe === 'lift on reroll') {
+          const r = page().controls.find(t => t.id === 'run.card.tool_reroll' && !t.enabled && !t.unseen)!.drawn;
+          last = [centre(r) / dpr, (r.y + r.height / 2) / dpr];
+          send('pointermove', last);
+        }
+        if (probe !== 'hold to rest' && probe !== 'lift on reroll') {
+          const before = sink.renders;
+          const press = (pointerType: string, isPrimary: boolean, id: number) => {
+            for (const type of ['pointerdown', 'pointerup']) {
+              const down = type === 'pointerdown';
+              (down ? canvas : win).dispatchEvent(Object.assign(new Event(type, { cancelable: true }), {
+                clientX: last[0], clientY: last[1], pointerId: id, pointerType, isPrimary,
+                button: 0, buttons: down ? 1 : 0,
+              }));
+            }
+          };
+          if (probe === 'cancel at rest') competing('pointercancel', pointer, true);
+          else {
+            if (probe === 'second at rest') press('touch', false, pointer + 1);
+            if (probe === 'pen at rest') press('pen', true, pointer + 1);
+            if (probe === 'mouse then touch') press('mouse', true, 1);
+            canvas.hidden = probe === 'hidden lift';
+            send('pointerup', last);
+            canvas.hidden = false;
+          }
+          // A synchronous lookup may already have installed the ordinary
+          // stack. Its middle row lies under this point but was never shown.
+          if (probe === 'before repaint' || probe === 'mouse then touch' || probe === 'hidden lift')
+            press('touch', true, pointer);
+          expect(sink.renders).toBe(before);
+          frame();
+          expect([game.stick().middle, c.ui().handMoment?.name, c.ui().handDetail ?? null, state.stats.cards,
+            picks(), state.charges, seen(), c.handSubmittedPair(), rack().length])
+            .toEqual([null, 'rest', null, 0, [], charges, [[], []], false, 0]);
+          return;
+        }
         lift();
         expect([state.stats.cards, picks(), seen(), state.charges]).toEqual([0, [], [[], []], charges]);
         frame();
@@ -352,19 +415,19 @@ async function ride(route: typeof routes[number], through: boolean, probe?: type
   await choose();
 
   async function choose() {
-  const p = point('card:0');
-  send('pointerdown', p);
-  frame();
-  expect([c.ui().handMoment?.name, picks()]).toEqual(['rest', []]);
-  send('pointerup', p);
-  frame();
-  expect(c.ui().handMoment).toMatchObject({ name: 'choice', step: 0, by: 'pick', chosen: 0 });
-  const limit = ticksOf(settingNumber('level_up_choice_s'));
-  for (let i = 0; i <= limit && state.run.overlay; i++) frame();
-  expect([c.screen().id, state.stats.cards, state.build.weapons[1]?.item]).toEqual(['hud', 1, 'knight_lance']);
-  expect(picks()).toEqual([{ type: 'pick', position: 0, tick: expect.any(Number) }]);
-  await saves.retry();
-  console.info('ride-close', JSON.stringify({ motion, through, picks: picks(), seen: seen() }));
-  expect(seen()).toEqual([[FIRST_CARD], [FIRST_CARD]]);
+    const p = point('card:0');
+    send('pointerdown', p);
+    frame();
+    expect([c.ui().handMoment?.name, picks()]).toEqual(['rest', []]);
+    send('pointerup', p);
+    frame();
+    expect(c.ui().handMoment).toMatchObject({ name: 'choice', step: 0, by: 'pick', chosen: 0 });
+    const limit = ticksOf(settingNumber('level_up_choice_s'));
+    for (let i = 0; i <= limit && state.run.overlay; i++) frame();
+    expect([c.screen().id, state.stats.cards, state.build.weapons[1]?.item]).toEqual(['hud', 1, 'knight_lance']);
+    expect(picks()).toEqual([{ type: 'pick', position: 0, tick: expect.any(Number) }]);
+    await saves.retry();
+    console.info('ride-close', JSON.stringify({ motion, through, picks: picks(), seen: seen() }));
+    expect(seen()).toEqual([[FIRST_CARD], [FIRST_CARD]]);
   }
 }

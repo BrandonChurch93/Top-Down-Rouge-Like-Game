@@ -14,6 +14,7 @@ import { referenceEarn } from '../ui/transept-reference';
 import { capCode, ownKeys } from './inputs/keyboard';
 import { nave } from '../ui/lay-nave';
 import { nave125 } from '../ui/lay-nave125';
+import { handCards } from '../ui/binders/hand-parts';
 import { uprightLarge, uprightLargeWindow } from '../ui/lay-upright-large';
 
 type Hit = Composed['controls'][number];
@@ -68,6 +69,10 @@ export function clerestoryRoute(core: Core, read: () => Live) {
   const fitted = new WeakSet<Composed>();
   // Evidence for paint only. A new landing cannot adopt an old entrance.
   const riders = new WeakMap<Composed, object>();
+  function ridingRest(page: Composed | null, contact: object) {
+    return !!page && opening === page && riders.get(page) === contact && !ordinary && !previous
+      && core.ui().handMoment?.name === 'rest' && nativeFirst(core);
+  }
   // A submitted touch picture may supply geometry, never its grant or credit.
   // After the first lookup, even an unpainted install replaces the old page.
   const keyPages = new WeakSet<Composed>();
@@ -257,7 +262,12 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     const continuing = !!opening && fitted.has(opening);
     const native = first && landscape && !previous && nativeFirst(core)
       && (continuing || (!opening && !s.onHand && field?.(s) === true));
-    const passive = (unit || native) && r.facts.handMoment?.name === 'entrance';
+    // Keep the same steering contact in the opening lane until its clean
+    // lift. A lifted contact can vouch for the last paint but cannot relax
+    // single() on the first interactive rest.
+    const rising = (unit || native) && r.facts.handMoment?.name === 'entrance';
+    const riding = native && continuing && settled && s.mixed && !!s.ride && ridingRest(s.page, s.ride);
+    const passive = rising || riding;
     const rider = native && passive && s.page && (continuing || s.mixed) ? riders.get(s.page) : undefined;
     const paintOwner = (now: Live) => rider
       ? now.lastDevice === 'pointer' && now.fingerLast && now.ride === rider : single(now);
@@ -353,6 +363,14 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     const offer = passive ? null : fit(r.original, { ...draw, previous, contact });
     const candidate = passive ? transept(r.original, draw).laid : offer?.laid;
     if ((!passive && !offer?.standing) || !candidate || candidate === r.original || candidate === r.ordinary) return fallback();
+    if (riding) {
+      // The native rest builder owns these new rows. Like the last rise,
+      // make them inert before keying, composing and sealing. Never reuse
+      // this picture for live hits or submit it for lesson credit.
+      const cards = handCards(candidate.elements), tools = candidate.elements.filter(e => e.kind === 'tool');
+      if (cards.length !== 3 || tools.length !== 4) return fallback();
+      for (const e of [...cards, ...tools]) e.state = 'dimmed';
+    }
     const laid = r.dress(candidate);
     if (!laid || laid === r.ordinary || laid === r.original) return fallback();
     const key = r.keyOf(laid);
@@ -495,10 +513,10 @@ export function clerestoryRoute(core: Core, read: () => Live) {
       else missed = null;
     }
     if (state && hand?.kind === 'hand' && hand === owner && core.layout() === layout && !ordinary
-        && (core.ui().handMoment?.name !== 'rest' || state.run.gateTick < hand.inputFrom)
+        && (core.ui().handMoment?.name !== 'rest' || state.run.gateTick < hand.inputFrom || riders.has(page))
         && core.screen().id === HAND_STANDARD.id
         && (!fitted.has(page) || (hand.handNo === 1 && core.store.textSizePct() === 100
           && (core.layout().pxPerUnit === 1 || nativeFirst(core)) && !previous && transeptDeal()))) opening = page;
   }
-  return { plan, installed, down, transeptDeal, largeDeal, retireCardPaint, discardPenPaint, interruptKeys, keyPicture };
+  return { plan, installed, down, transeptDeal, largeDeal, retireCardPaint, discardPenPaint, interruptKeys, keyPicture, ridingRest };
 }
