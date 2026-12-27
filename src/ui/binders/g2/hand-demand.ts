@@ -81,14 +81,29 @@ export function demandHand(file: LayoutFile, state: State, ui: RunUiFacts): Layo
       style: 'ink_text', size, scales: true, align: 'center', lines: 1 };
     const wide = Math.ceil(wordWidth(mark, file) ?? Infinity) + pad * 2;
     if (wide + pitch > title.box[2]) return file;
-    const start = axis - (wide + pitch) / 2;
+    let start = axis - (wide + pitch) / 2;
     const top = y - rank.box[3] - 2 * pad;
     const middle = top - pad - pitch;
+    const children = kids.filter(k => /^(badge |key cap )/.test(k.name) || / (well|art)$/.test(k.name));
+    // A crowded rim puts the kind across the well's exit. Leave the
+    // state ribbons in place and seat the kind under the title for the
+    // entire deal. Move both halves of the partner pair as one.
+    const well = children.find(k => k.part === 'well.art')?.box;
+    const kind = children.find(k => k.text_key === offer.kindKey);
+    if (well && kind?.box && kind.box[0] < well[0] + well[2]) {
+      const left = title.box[0], gap = (left - well[0] - well[2]) / 2;
+      const [, , w, h] = kind.box;
+      const inset = (pitch - h) / 2;
+      const pair = Math.max(start, left + w + gap);
+      if (gap > 0 && pad + inset >= gap && pair + pitch + wide <= left + title.box[2]) {
+        children[children.indexOf(kind)] = { ...kind, box: [left, middle + inset, w, h] };
+        start = pair;
+      }
+    }
     mark.box = [start + pitch, middle, wide, pitch];
     const line = { ...effect, box: [x, y + pad, width, 2 * pitch], lines: 2, align: 'center' };
     const need = needOf(line, file);
     if (!need || need.lines > 2) return file;
-    const children = kids.filter(k => /^(badge |key cap )/.test(k.name) || / (well|art)$/.test(k.name));
     children.push({ ...title, box: [title.box[0], middle - pad - title.box[3], title.box[2], title.box[3]] },
       { ...picture, box: [start, middle, pitch, pitch] }, mark,
       { ...rank, box: [rank.box[0], top, rank.box[2], rank.box[3]] }, rule, line);
