@@ -9,7 +9,7 @@ import type { Composed } from '../ui/compose';
 import type { LayoutFile } from '../ui/layouts';
 import { HAND_STANDARD } from '../ui/flow';
 import { clerestory } from '../ui/lay-clerestory';
-import { captureTranseptKeys, fittedTransept, transept, transeptWindow } from '../ui/lay-transept';
+import { captureTranseptKeys, fittedTransept, nativeFirst, transept, transeptWindow } from '../ui/lay-transept';
 import { referenceEarn } from '../ui/transept-reference';
 import { capCode, ownKeys } from './inputs/keyboard';
 import { nave } from '../ui/lay-nave';
@@ -41,6 +41,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
   let owner: object | null = null, layout: object | null = null;
   let previous: TransitPage | null = null, opening: Composed | null = null;
   let paintedOpening: ((s: Live, file: LayoutFile) => boolean) | null = null;
+  let field: ((s: Live) => boolean) | null = null;
   let second: ReturnType<typeof spentTranseptEntrance> = null;
   let ordinary = false;
   let visible: { current: () => boolean; key: string; source: LayoutFile; inkOnly?: true } | null = null;
@@ -248,10 +249,15 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     const draw = { core, state: r.state, room: r.room, facts: r.facts,
       view: r.view, flashing: r.flashing, contact: null };
     const unit = first && landscape && pct === 100 && lay.pxPerUnit === 1;
-    const passive = unit && r.facts.handMoment?.name === 'entrance';
+    // Only the installed battlefield may start a native opening. An ordinary
+    // entrance keeps its existing route to rest, never a mid-rise conversion.
+    const continuing = !!opening && fitted.has(opening);
+    const native = first && landscape && !previous && nativeFirst(core)
+      && (continuing || (!opening && !s.onHand && field?.(s) === true));
+    const passive = (unit || native) && r.facts.handMoment?.name === 'entrance';
     const repeat = passive && opening && s.page === opening && s.onHand && fitted.has(opening)
       && s.frame?.current(source, opening);
-    if (unit && !previous) {
+    if ((unit || native || continuing) && !previous) {
       // An ordinary or merely installed page cannot start a fitted deal at
       // equality. A second lookup of this same pose can reuse its own seal.
       if (ordinary || !r.ready || !single(s) || s.stale || held || grant || s.taps.other(Number.NaN)
@@ -358,16 +364,20 @@ export function clerestoryRoute(core: Core, read: () => Live) {
     const lesson = r.facts.lesson, gate = hand.inputFrom, tick = r.state?.run.gateTick;
     const stamp = () => JSON.stringify([source, hand.cards, lesson, r.facts.lessonsSeen, lay]);
     const epoch = passive ? stamp() : '';
+    const sameSurface = (now: Live) => now.keyboard?.surface === s.keyboard?.surface
+      && now.keyboard?.losses === s.keyboard?.losses && now.taps === s.taps;
     const sameOpening = (now: Live, file: LayoutFile): boolean => opening === next && file === source
       && now.frame === receipt && now.page === next && now.key === key && now.onHand && now.taps === s.taps
       && single(now) && !now.stale && !now.rest && !now.taps.other(Number.NaN) && !ordinary
       && core.state() === r.state && !!r.state && r.state.run.overlay === hand && core.layout() === lay
       && r.facts === core.ui() && lesson === r.facts.lesson && hand.inputFrom === gate
       && tick !== undefined && tick <= r.state.run.gateTick && cards.every((v, i) => v === hand.cards[i])
-      && epoch === stamp() && saved === JSON.stringify(next) && transeptDeal();
+      && epoch === stamp() && saved === JSON.stringify(next) && transeptDeal()
+      && (!native || (sameSurface(now) && nativeFirst(core)));
     let recorded = false;
     const receipt: HandFrame = {
       current: (file, page) => raw.current(file, page) && saved === JSON.stringify(page)
+        && (!native || !passive || sameSurface(read()))
         && (!spent || ((!recorded || previous?.frame === receipt) && !ordinary && transeptDeal()
           && single(read()) && !read().stale)),
       submit(page, surface) {
@@ -381,6 +391,15 @@ export function clerestoryRoute(core: Core, read: () => Live) {
         let accepted = false;
         try {
           const present = () => current() && (!passive || sameOpening(read(), source));
+          // Prove the native pose on both sides of render without submitting
+          // its lesson. The first touchable page owns its own credit and hits.
+          if (native && passive) {
+            const live = active && present();
+            const picture = surface.render(page);
+            if (live && picture === next && present() && grant === entering)
+              paintedOpening = (now, file) => sameOpening(now, file) && surface.visible();
+            return;
+          }
           let valid = active && present(), drawn = false, confirmed = false;
           raw.submit(page, {
             visible() {
@@ -439,6 +458,15 @@ export function clerestoryRoute(core: Core, read: () => Live) {
   function installed(page: Composed) {
     if (previous?.page !== page) interruptKeys();
     const state = core.state(), hand = state?.run.overlay;
+    field = null;
+    if (state && core.screen().id === 'hud' && core.layout().family === 'sideways_phone'
+        && core.layout().pxPerUnit === 3 && core.store.textSizePct() === 100
+        && page.controls.some(t => t.id === 'pause' && t.enabled && !t.unseen)) {
+      const lay = core.layout(), win = core.window(), origin = read();
+      field = now => now.page === page && !now.frame && core.state() === state && core.layout() === lay
+        && core.window() === win && now.taps === origin.taps && now.keyboard?.surface === origin.keyboard?.surface
+        && now.keyboard?.losses === origin.keyboard?.losses;
+    }
     if (holdLift || holdStep) {
       const s = read(), ui = core.ui();
       const targeting = previous && (holdLift === previous || holdStep) && !ordinary
@@ -462,7 +490,7 @@ export function clerestoryRoute(core: Core, read: () => Live) {
         && (core.ui().handMoment?.name !== 'rest' || state.run.gateTick < hand.inputFrom)
         && core.screen().id === HAND_STANDARD.id
         && (!fitted.has(page) || (hand.handNo === 1 && core.store.textSizePct() === 100
-          && core.layout().pxPerUnit === 1 && !previous && transeptDeal()))) opening = page;
+          && (core.layout().pxPerUnit === 1 || nativeFirst(core)) && !previous && transeptDeal()))) opening = page;
   }
   return { plan, installed, down, transeptDeal, largeDeal, retireCardPaint, discardPenPaint, interruptKeys, keyPicture };
 }

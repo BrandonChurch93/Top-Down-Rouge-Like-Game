@@ -190,10 +190,10 @@ function card(file: LayoutFile, o: Face, host: E, x: number, y: number, h: numbe
 }
 
 // A physical unit window is not a rescaled receipt from the native phone.
-function unitFirst(c: CisternDraw['core']) {
+function firstAt(c: CisternDraw['core'], density: 1 | 3) {
   const lay = c.layout(), win = c.window(), state = c.state(), hand = state?.run.overlay;
-  if (lay.family !== family || lay.pxPerUnit !== 1 || lay.scale !== 1 || !win.touch
-      || win.name !== null || win.deviceScale !== 1 || win.width !== W || win.height !== H
+  if (lay.family !== family || lay.pxPerUnit !== density || lay.scale !== 1 || !win.touch
+      || win.name !== null || win.deviceScale !== density || win.width !== W * density || win.height !== H * density
       || !(['top', 'right', 'bottom', 'left'] as const).every(side => win.insets[side] === 0)
       || !same(lay, layoutWindow(win))
       || !state || hand?.kind !== 'hand' || hand.handNo !== 1 || hand.op !== 1
@@ -205,10 +205,14 @@ function unitFirst(c: CisternDraw['core']) {
     && ui.toolKeys === undefined && clerestoryLook(ui);
 }
 
+export function nativeFirst(c: CisternDraw['core']) {
+  return firstAt(c, 3);
+}
+
 export function transeptWindow(c: CisternDraw['core']) {
   if (transept125Window(c) || largeSideways(c)) return true;
   const lay = c.layout(), win = c.window();
-  if (lay.pxPerUnit === 1) return unitFirst(c);
+  if (lay.pxPerUnit === 1) return firstAt(c, 1);
   return lay.family === family && c.store.textSizePct() === 100 && win.touch && lay.pxPerUnit === 3
     && win.deviceScale === 3 && win.width === W * 3 && win.height === H * 3
     && (Object.values(lay.insetsPx).every(v => v === 0)
@@ -219,8 +223,8 @@ function build(original: LayoutFile, draw: CisternDraw, retained = false, keyed?
   const { core: c, facts: ui, state, room, contact } = draw;
   const file = room.file, lay = c.layout(), win = c.window(), screen = c.screen();
   const hand = state?.run.overlay, m = ui.handMoment, pct = c.store.textSizePct(), k = lay.pxPerUnit;
-  const unit = !keyed && k === 1 && unitFirst(c);
-  const opening = unit && m?.name === 'entrance';
+  const unit = !keyed && k === 1 && firstAt(c, 1);
+  const opening = !keyed && m?.name === 'entrance' && (unit || nativeFirst(c));
   need(state && state === c.state() && ui === c.ui() && draw.view === c.view() && draw.flashing === c.flashing()
     && hand?.kind === 'hand' && hand.handNo === 1
     && hand.op === 1 && (opening ? state.run.gateTick <= hand.inputFrom : state.run.gateTick >= hand.inputFrom)
