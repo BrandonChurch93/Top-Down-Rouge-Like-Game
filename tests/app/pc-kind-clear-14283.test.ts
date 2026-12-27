@@ -146,8 +146,35 @@ function checkFaces(page: Composed, shot: Shot, no: number,
     check(!!e && !!partner && partner.kind !== 'text' && !!partner.art && right(partner.rect) === e.item.rect.x
       && !!title && pips.length > 0 && [well.rect, partner.rect, e.item.rect, title.item.rect, ...pips.map(k => k.rect)]
         .every(r => gap(p, r) >= 5.5 - 1e-6), 'kind gutters ' + i);
-    if (crowded) check(Math.abs(p.y + p.height / 2 - (y + 125.5)) < 1e-6
-      && p.x === x + 137 && row[1].plate.x === x + 178.25 && row[2].plate.x === x + 308.75, 'fixed band ' + i);
+    // Every face, including the two without Mutation, uses the same
+    // content anchor. Neither a pulsing border nor a departing sibling
+    // may move the kind back onto the rim or under the name.
+    const at = (dx: number, dy: number, width: number, height: number) => ({ x: x + dx, y: y + dy, width, height });
+    const w = relic ? 98 : 147;
+    check(matches(p, at(347 - w / 2, 28.5, w, 45)) && row.every(m => matches(m.word, m.plate))
+      && row.slice(1).every(m => p.y - foot(m.plate) >= 6 - 1e-6)
+      && row[1].plate.x === x + (crowded ? 178.25 : relic ? 276.5 : 301)
+      && (!crowded || row[2].plate.x === x + 308.75), 'fixed band ' + i);
+    const rule = ink.find(t => matches(t.rect, at(17.5, 216.5, 539.5, 1)));
+    // The bound box starts at 230.5. At submit, strip-words centers
+    // two lines by ink: 35.75 / 2 - 26 + 23 / 2 = 3.375 lower.
+    const effect = labels.find(t => (t.item.told?.length ?? 1) === (relic ? 1 : 2)
+      && matches(t.item.rect, at(17.5, relic ? 230.5 : 233.875, 539.5, 76)));
+    check(!!rule && !!effect && effect.item.sizePx === 32.5, 'rule and effect ' + i);
+    check(pips.length === 5 && pips.sort((a, b) => a.rect.x - b.rect.x).every((k, j) =>
+      matches(k.rect, at(252 + 40 * j, 179, 30, 30)) && !!k.piece?.state?.includes(j ? 'empty' : 'filled')),
+    'rank strip ' + i);
+    if (!title || !e || !partner || partner.kind === 'text' || !rule || !effect) continue;
+    check(matches(title.item.rect, at(137, 123.5, 420, 49.5)) && matches(partner.rect, at(280.5, 79.5, 38, 38))
+      && matches(e.item.rect, at(318.5, 79.5, 95, 38)) && e.item.sizePx === 32.5
+      && p.y + p.height / 2 < well.rect.y && well.rect.y + well.rect.height / 2 < title.item.rect.y
+      && [title, e, effect].every(t => (t.item.fit ?? 1) === 1 && t.item.alpha === well.alpha
+        && (!t.item.clip || inside(t.item.rect, t.item.clip))), 'kind, icons, name order ' + i);
+    // The partner and EVO are one joined unit; the main icon occupies
+    // its own column. Check all pairs, not just neighbouring rows.
+    const boxes = [...row.map(m => m.plate), well.rect, at(280.5, 79.5, 133, 38),
+      title.item.rect, ...pips.map(k => k.rect), rule.rect, effect.item.rect];
+    check(boxes.every((a, j) => boxes.slice(j + 1).every(b => gap(a, b) >= 5.5 - 1e-6)), 'face gutters ' + i);
   }
   check(marks.length === count, 'plaque count');
 }

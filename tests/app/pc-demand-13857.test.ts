@@ -138,7 +138,24 @@ function inspect(page: Composed, layout: WindowLayout, offers: Offer[], at: stri
     check(!other.length, 'extra ' + other.join(' | '));
     for (const v of [o.name, o.effect, ...o.badges]) {
       const found = local.filter(t => clean(t.text) === v);
-      check(found.length === 1 && (!o.badges.includes(v) || rim(found[0])), 'name/effect/tag ' + v);
+      const j = o.badges.indexOf(v);
+      check(found.length === 1 && (j <= 0 || rim(found[0])), 'name/effect/tag ' + v);
+      if (j < 0 || found.length !== 1) continue;
+      // 037:4. Only state ribbons straddle the edge. The word of kind
+      // stands below them, above the icons, on its own full plate.
+      const t = found[0], b = badges.find(i => page.items.indexOf(i) + 1 === page.items.indexOf(t));
+      const relic = v === clean(words('run.card.badge_relic'));
+      const width = j === 0 ? (relic ? 98 : 147) : j === 1 ? 125 : 240;
+      const left = j === 0 ? 347 - width / 2 : j === 2 ? 308.75
+        : o.badges.length === 3 ? 178.25 : o.badges[0] === clean(words('run.card.badge_relic')) ? 276.5 : 301;
+      check(!!b && b.piece?.part === (j ? 'ribbon.card' : 'pill.dark.plain')
+        && b.alpha === 1 && t.alpha === 1 && t.sizePx === 32.5 && inside(t.rect, b.rect) && inside(b.rect, t.rect)
+        && b.rect.width === width && b.rect.height === 45 && b.rect.x === r.x + left
+        && b.rect.y === r.y + (j ? -22.5 : 28.5), 'state or kind plate ' + v);
+      if (!j) check(local.some(m => clean(m.text) === mark() && m.rect.y === foot(t.rect) + 6
+        && m.rect.height === 38 && local.some(n => clean(n.text) === o.name && n.rect.y === foot(m.rect) + 6))
+        && art.some(i => i.piece?.part === 'well.art' && i.rect.y > cy(t.rect)
+          && i.rect.x + i.rect.width + 5.5 <= t.rect.x), 'kind above icons then name');
     }
     const pips = art.filter(i => i.piece?.part === 'pips').sort((a, b) => a.rect.x - b.rect.x);
     check(pips.length === 5 && pips.every((i, n) => i.piece!.state?.includes(n ? 'empty' : 'filled')), 'rank pips');
