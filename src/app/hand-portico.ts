@@ -48,6 +48,7 @@ interface Portico {
   // A mouse may continue an already submitted Guild return. It cannot
   // start one, issue a keyboard receipt or project a first-hand landing.
   densePointer?: boolean;
+  compactMouseChoice?: boolean;
   denseRest?: () => void;
   mouse?: () => {
     lastDevice: 'keys' | 'pad' | 'pointer'; fingerLast: boolean; clear: boolean;
@@ -294,6 +295,9 @@ export function handPortico(input: Portico,
     // The second PC125 hand already carries the native rack. Offer only
     // its outgoing frame to the same proof; leave rest with its own rail.
     const picking = (pct === 100 || opening || pct === 125 || moving) && ui.handMoment?.name === 'choice';
+    // The compact mouse appends its own cue after demandHand. A late
+    // device switch must not append a second cue from the keys lesson.
+    if (picking && input.compactMouseChoice) return ordinary;
     // The default second deal still has a sample strip, even before
     // its cards rise. Keep its replacement independent of the input gate.
     const returning = moving || (pct === 100 && state.run.overlay?.kind === 'hand' && state.run.overlay.handNo === 2);

@@ -633,8 +633,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let pick: { pointer: number; id: string; deal: string; along: number | undefined } | null = null;
   let mouseDown: ReturnType<typeof mouseLaunch> = null;
   let mouseFlight: ReturnType<NonNullable<ReturnType<typeof mouseLaunch>>> = null;
-  function retireFlight() {
-    mouseDown = mouseFlight = denseDeparture = null;
+  function retireFlight(lateKey = false) {
+    mouseDown = denseDeparture = null;
+    // A key cannot extend a press. Only a compact mouse choice that
+    // already passed the lift and action gates keeps its picture.
+    if (!lateKey || !mouseFlight?.dense) mouseFlight = null;
     denseTurn = {};
   }
   // THE KEYS AND THE CONTROLLER'S BUTTON ON A CARD OF THE OPEN HAND choose at their lift, as the mouse does
@@ -1546,8 +1549,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     const [code] = galleryKeys, { x, y } = keys.steer();
     return (x !== 0 || y !== 0) && keyIntent(code, 'hand', false, core.bindings()) === null;
   };
-  const mouseFree = (flight = false) => !stale && !handBlocked(null, keepBare())
-    && (!galleryKeys.size || (flight && steeringOnly())) && !lifts.sources().size
+  const mouseFree = (flight = false, committed = false) => !stale && !handBlocked(null, keepBare())
+    && (committed || !galleryKeys.size || (flight && steeringOnly())) && !lifts.sources().size
     && !rest && !taps.other(Number.NaN) && !ordinaryContact()
     && (!composed || priorScreens.get(composed) === HAND_SCREEN || LIVE.includes(priorScreens.get(composed) ?? ''))
     && (margin.noOtherPointer() ? ((!pick && !lookingUpMouseRelease) || !!fittedMouseSource()) : soleFittedMouse());
@@ -1907,6 +1910,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         // is not a mouse-origin choice and must keep its native reading.
         keyChoice: keyChoice === false && lastDevice === 'keys' && xboxDeparture?.() ? undefined : keyChoice,
         densePointer, denseRest: () => { denseRest = true; },
+        compactMouseChoice: mouseFlight?.dense,
         mouse: byMouse && !keyChoice ? () => ({ lastDevice, fingerLast, clear: mouseClear(),
           held: pick && { id: pick.id, page: composed } }) : undefined,
         submittedXbox: byMouse && !!xboxDeparture?.() && !physical && !pick && !rest && !slide && !drag
@@ -1944,8 +1948,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     let mouseMotion = false;
     if (mouseFlight && facts.handMoment?.name !== 'rest') {
       const moved = !pc.plan && !driven && !plated && !fades && !troubled && !owedBefore && table === null
-        && facts === core.ui() && state === core.state() && !pick && !mouse.out && flightClear()
-        && forms.state(lay.family, pct) === 'held' && mouseFlight(laid, room.file, departing);
+        && facts === core.ui() && state === core.state() && !pick && !mouse.out
+        && (mouseFlight.dense && lastDevice === 'keys' ? !fingerLast && mouse.at !== null && mouseFree(true, true) : flightClear())
+        && forms.state(lay.family, pct) === 'held' && mouseFlight.project(laid, room.file, departing);
       if (moved) { laid = moved; mouseMotion = true; }
       else retireFlight();
     }
@@ -2005,7 +2010,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       // THE KIT IN TWO PARTS (`kitHolds`): the pictures this composing lacks are on their way; the picture before stays.
       if (lackingKey === key) { stale = true; return; }
       next = composePage(laid);
-      if (mouseMotion && !departing && facts.handMoment?.name === 'choice' && state?.run.overlay?.kind === 'hand')
+      if (mouseMotion && (!departing || (mouseFlight?.dense && lastDevice === 'pointer' && !core.options().reduceMotion))
+          && facts.handMoment?.name === 'choice' && state?.run.overlay?.kind === 'hand')
         next = layerPickFlight(next, laid, facts.handMoment, state.run.overlay);
       if (supported && !fittedPlan && !mixed && choice?.ordinary === laid && facts.handMoment?.name === 'choice')
         next = secondPaint(supported, laid, next);
@@ -3297,7 +3303,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // before lift or in flight. Check membership before adding this key.
     const steeringRepeat = e.repeat && (mouseDown !== null || mouseFlight !== null)
       && !e.shiftKey && !withBrowsersKey(e) && galleryKeys.has(e.code) && steeringOnly();
-    if (!steeringRepeat) retireFlight();
+    if (!steeringRepeat) retireFlight(true);
     soundDoor.tap();
     // A KEY PRESSED WITH CTRL, CMD OR ALT HELD IS THE BROWSER'S (floor reader 7's fault 38, the keeper's row
     // O3104; the lead's ruling sa92 of Dec 11, 2026, 5:37 AM MT: "gives no intent of the game and its default is
@@ -3453,7 +3459,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       && (mouseGlass?.dense || (composed && denseReturns.has(composed)));
     const launch = e.pointerType === 'mouse' && e.button === MOUSE_LEFT && !pick && !mouse.out
       && core.screen().id === HAND_SCREEN && (core.store.textSizePct() === 150
-        || (fromKeys && core.store.textSizePct() === 125)) && composed
+        || (core.store.textSizePct() === 125 && (fromKeys || densePickBlock(core.layout(), core.window(), 125)))) && composed
       && submitted?.items === composed.items && samePicture()
       && (fromKeys ? keysThere && !fingerLast && !mouse.held && !fittedFirstHands.has(composed)
         && margin.noOtherPointer() && mouseFree(!e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) : mouseClear())
@@ -3892,7 +3898,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
             releasePorch(core, source, laidNow.laid, hit.id, mouseClear);
             releasedMouseRest = core.ui().handMoment;
           }
-          focus.press(core.screen(), hit.id); pressedOn(hit.id); core.act(hit.id, was.along);
+          focus.press(core.screen(), hit.id); pressedOn(hit.id);
+          const action = core.act(hit.id, was.along);
+          if (mouseFlight?.dense && action !== 'input') mouseFlight = null;
         }
         if (hit === null) retired?.(was, at);
       }
