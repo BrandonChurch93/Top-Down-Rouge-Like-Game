@@ -40,9 +40,10 @@ function reading(file: LayoutFile, offer: Offer, size: number, span: number, pit
   return rows.flat();
 }
 
-export function demandHand(file: LayoutFile, state: State, ui: RunUiFacts): LayoutFile {
+export function demandHand(file: LayoutFile, state: State, ui: RunUiFacts, opening?: 100 | 150): LayoutFile {
   const h = state.run.overlay, frame = ui.handMoment;
-  if (file.shape !== 'computer' || file.text_scale !== 1.25 || h?.kind !== 'hand'
+  if (file.shape !== 'computer' || file.text_scale !== (opening ?? 125) / 100 || h?.kind !== 'hand'
+      || (opening && h.handNo !== 1)
       || (h.handNo !== 1 && h.handNo !== 2) || h.op !== 1 || h.cards.length !== 3
       || h.banishAsk !== null || state.run.pause || state.run.frozen || state.run.end
       || !frame || frame.parts.swap !== null || (frame.name === 'choice' && frame.by !== 'pick')
@@ -63,12 +64,15 @@ export function demandHand(file: LayoutFile, state: State, ui: RunUiFacts): Layo
     const rule = kids.find(k => k.name.endsWith(' rule') && !k.name.endsWith(' foot rule'));
     const picture = kids.find(k => / foot \d+ picture 1$/.test(k.name));
     const effect = kids.find(k => k.name === row.name + ' line 1');
-    const rim = kids.find(k => !k.hidden && k.text_key === 'run.card.badge_new')?.box;
+    const badge = kids.find(k => !k.hidden && k.text_key === 'run.card.badge_new');
+    const rim = badge?.box;
     if (!title?.box || !rank?.box || !rule?.box || !picture?.picture || offer.partners.length !== 1
         || (wordWidth(title, file) ?? Infinity) > title.box[2]
         || !effect?.size || effect.text_key !== offer.effect.key || !rim) return file;
-    const size = effect.size;
-    const pitch = Math.ceil(sizeAt(effect, file) * picks.line_height);
+    // A long native foot can have borrowed a smaller size. The short
+    // effect and detail have their own room; restore the deal's type.
+    const size = opening ? Math.max(effect.size, badge?.size ?? 0) : effect.size;
+    const pitch = Math.ceil(sizeAt({ ...effect, size }, file) * picks.line_height);
     const panel = reading(file, offer, size, span, pitch);
     if (!panel) return file;
     panels.push(panel);
@@ -88,8 +92,13 @@ export function demandHand(file: LayoutFile, state: State, ui: RunUiFacts): Layo
     if (!well || !kind?.box) return file;
     // Half the gutter beside the well, rounded out, separates each
     // row. Keep the well and its flight corridor free on the left.
-    const gap = Math.ceil((title.box[0] - well[0] - well[2]) / 2);
     const [, , w, h] = kind.box;
+    const gutter = Math.ceil((title.box[0] - well[0] - well[2]) / 2);
+    // Five spaces from the actual ribbon to the rule. The shortest
+    // header cannot spend the entire gutter on every one.
+    const spare = y - rim[1] - rim[3] - h - pitch - title.box[3] - rank.box[3];
+    const gap = opening ? Math.min(gutter, Math.floor(spare / 5)) : gutter;
+    if (opening && gap < inputs.rule.rows_clear_pt * pt) return file;
     const kindY = rim[1] + rim[3] + gap;
     const pairY = kindY + h + gap;
     const titleY = pairY + pitch + gap;
@@ -97,7 +106,7 @@ export function demandHand(file: LayoutFile, state: State, ui: RunUiFacts): Layo
     if (gap <= 0 || w > title.box[2] || rankY + rank.box[3] + gap > y) return file;
     children[children.indexOf(kind)] = { ...kind, box: [axis - w / 2, kindY, w, h] };
     mark.box = [start + pitch, pairY, wide, pitch];
-    const line = { ...effect, box: [x, y + pad, width, 2 * pitch], lines: 2, align: 'center' };
+    const line = { ...effect, size, box: [x, y + pad, width, 2 * pitch], lines: 2, align: 'center' };
     const need = needOf(line, file);
     if (!need || need.lines > 2) return file;
     children.push({ ...picture, box: [start, pairY, pitch, pitch] }, mark,
@@ -106,6 +115,7 @@ export function demandHand(file: LayoutFile, state: State, ui: RunUiFacts): Layo
     const box = row.box!.slice();
     const trim = 3 * pitch + 4 * pad;
     box[3] -= trim;
+    if (opening && y + pad + 2 * pitch + pad > box[3]) return file;
     // handParts already moved the full-height row. Remove just the
     // trimmed foot's share of the fall, once, from the entire visible row.
     if (frame.name === 'choice' && !row.hidden) box[1] -= trim * cardFallShare(frame.parts.cards[i].fall);

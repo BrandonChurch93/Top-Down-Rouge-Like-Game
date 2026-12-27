@@ -11,7 +11,7 @@ import { itemAddress, itemOf } from '../ui/item-art';
 import { loadedLayout, type LayoutFile } from '../ui/layouts';
 import { blockRect, fullComputerBlock, type Rect } from '../ui/window-rule';
 import type { Core } from './core';
-import { MOUSE_MODE } from './inputs/mouse';
+import { MOUSE_LEFT, MOUSE_MODE } from './inputs/mouse';
 
 const inside = (a: Rect, b: Rect) => a.x >= b.x && a.y >= b.y
   && a.x + a.width <= b.x + b.width && a.y + a.height <= b.y + b.height;
@@ -22,8 +22,9 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
   fromKeys: boolean) {
   const state = core.state(), h = state?.run.overlay, ui = core.ui(), layout = core.layout(), win = core.window();
   const pct = core.store.textSizePct();
-  const dense = pct === 125 && densePickBlock(layout, win, pct);
   const calm = core.options().reduceMotion;
+  const dense = (pct === 125 || (pct === 150 && !calm && h?.kind === 'hand' && h.handNo === 1
+    && h.op === 1 && e.pointerType === 'mouse' && e.button === MOUSE_LEFT)) && densePickBlock(layout, win, pct);
   if (!state || h?.kind !== 'hand' || (h.handNo !== 1 && h.handNo !== 2) || h.op !== 1
       || h.level !== h.handNo + 1 || state.stats.cards !== h.handNo - 1 || state.xp.handsShown !== h.handNo
       || state.xp.level !== h.level || state.xp.handQueue.length || state.run.gateTick < h.inputFrom

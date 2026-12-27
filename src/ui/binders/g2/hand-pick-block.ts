@@ -3,11 +3,12 @@ import { fullComputerBlock, referenceSize, type WindowLayout } from '../../windo
 
 // PC125 keeps the native rack throughout. A smaller keyboard deal can
 // therefore share the reference projection when one design unit is one
-// backing pixel. PC150's separate lesson fit still needs the half-size deal.
+// backing pixel. PC100's rack exchange and PC150's separate lesson fit
+// both need the exact half-size deal.
 export function densePickBlock(layout: WindowLayout, win: WindowSpec, pct = 150): boolean {
   const { width, height } = referenceSize('computer');
   const fits = pct === 125 ? layout.scale >= 0.5 && layout.scale < 1 && win.deviceScale > 1
-    : pct === 150 && layout.scale === 0.5 && win.deviceScale === 2;
+    : (pct === 100 || pct === 150) && layout.scale === 0.5 && win.deviceScale === 2;
   return fits && !win.touch && layout.family === 'computer'
     && win.width === width && win.height === height && layout.widthPx === width && layout.heightPx === height
     && layout.pxPerUnit === 1 && layout.pxPerUnit === layout.scale * win.deviceScale
