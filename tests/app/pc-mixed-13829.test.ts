@@ -257,9 +257,10 @@ async function ride(pct: number, route: Route, calm: boolean, target: number) {
           slotLit: m.parts.slotLit, art: p.art, rings: p.rings, news: p.news });
         // At landing the simulation has retired the flight; the settled picture is still owed.
         expect([m.parts.slotLit, m.parts.flight !== null]).toEqual([calm, flying && step < land]);
-        if (pointerOrigin) {
-          if (pct === 125) check(step, p.art.length === source && p.rings.length === 0, 'borrowed keyboard cue');
-        } else if (calm) {
+        // The accepted compact mouse lift owes the same path or still
+        // slot before and after Shift. PC150 retains its separate control.
+        if (pointerOrigin && pct !== 125) continue;
+        if (calm) {
           expect(p.art).toHaveLength(source);
           expect(p.art.every(a => a.clear && matches(a.box, origin))).toBe(true);
           check(step, p.rings.length === 1 && matches(p.rings[0], before.slots[no]), 'ring');
