@@ -633,7 +633,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   let pick: { pointer: number; id: string; deal: string; along: number | undefined } | null = null;
   let mouseDown: ReturnType<typeof mouseLaunch> = null;
   let mouseFlight: ReturnType<NonNullable<ReturnType<typeof mouseLaunch>>> = null;
-  function retireFlight() { mouseDown = mouseFlight = null; }
+  function retireFlight() {
+    mouseDown = mouseFlight = denseDeparture = null;
+    denseTurn = {};
+  }
   // THE KEYS AND THE CONTROLLER'S BUTTON ON A CARD OF THE OPEN HAND choose at their lift, as the mouse does
   // (kit/addenda/037-level-up-is-a-moment.md l.112, rule 10: "A choice needs a press and a release on the same
   // card"; the lead's ruling of Dec 7, 2026, 3:33 AM MT: "A key chooses at its lift, on the card that had the
@@ -652,6 +655,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // Geometry only, across input changes. Never use this set to own a
   // mouse landing or a receipt. Only a normal returned draw records hits.
   const fittedFirstHands = new WeakSet<Composed>();
+  const denseReturns = new WeakSet<Composed>();
+  const densePicks = new WeakMap<object, () => boolean>();
+  let denseTurn = {};
+  let denseDeparture: (() => boolean) | null = null;
   const mouseHands = new WeakMap<Composed, {
     source: LayoutFile; layout: ReturnType<Core['layout']>; win: ReturnType<Core['window']>;
   }>();
@@ -1861,13 +1868,17 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // reading or its landing proof cannot be adopted.
     const pc: { plan: ReturnType<typeof porch.propose>; ordinary: LayoutFile } = { plan: null, ordinary: laid };
     const owner = pct === 150 && lastDevice === 'pad' ? galleryPad : null;
+    let denseRest = false;
+    if (denseDeparture && screen.id !== HAND_SCREEN) denseDeparture = null;
+    const densePointer = pct === 150 && lastDevice === 'pointer' && screen.id === HAND_SCREEN
+      && screen.moment === HAND_STANDARD.moment && keepDenseReturn();
     const byMouse = pct === 150 && lay.family === 'computer' && screen.id === HAND_SCREEN
       && screen.moment === HAND_STANDARD.moment && lastDevice === 'pointer' && !fingerLast
       && mouse.at !== null && !core.window().touch && state?.run.overlay?.kind === 'hand'
       && state.run.overlay.handNo === 1 && state.run.overlay.op === 1;
     if (screen.id === HAND_SCREEN && lay.family === 'computer'
       && ((pct === 100 && lastDevice === 'keys' && pick === null && !rest)
-        || pct === 125 || byMouse || (pct === 150 && (lastDevice === 'keys' || (owner && ownsGalleryPad(owner))))) && !driven && !plated
+        || pct === 125 || byMouse || densePointer || (pct === 150 && (lastDevice === 'keys' || (owner && ownsGalleryPad(owner))))) && !driven && !plated
       && !fades && !troubled && !formsOwed && !beneathUndrawn && fittedFor === lay && !owedBefore
       && table === null && answer === null && forms.state(lay.family, pct) === 'held') {
       const mixedContact = () => !!(pick || rest || taps.other(Number.NaN) || !margin.noOtherPointer() || ordinaryContact());
@@ -1877,6 +1888,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         keyboard: () => ({ lastDevice, mixed: mixedContact() }),
         xbox: !!owner && !stale && !handBlocked(owner) && !mixedContact() && !porchOwner
           && [...lifts.sources()].every(code => code === padSource(fixedPlaces(core.bindings().prompts).confirm)),
+        densePointer, denseRest: () => { denseRest = true; },
         mouse: byMouse ? () => ({ lastDevice, fingerLast, clear: mouseClear(),
           held: pick && { id: pick.id, page: composed } }) : undefined,
         submittedXbox: byMouse && !!xboxDeparture?.() && !physical && !pick && !rest && !slide && !drag
@@ -1973,7 +1985,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (supported && !fittedPlan && !mixed && choice?.ordinary === laid && facts.handMoment?.name === 'choice')
         next = secondPaint(supported, laid, next);
       if (departing && !fittedPlan && lay.family === 'computer'
-          && lastDevice === 'keys' && !core.options().reduceMotion && facts.handMoment?.name === 'choice'
+          && (lastDevice === 'keys' || densePointer) && !core.options().reduceMotion && facts.handMoment?.name === 'choice'
           && state?.run.overlay?.kind === 'hand') {
         // Match Portico's native large departure, not a scaled or mixed-input fallback.
         const large = pct === 150 && screen.moment === HAND_STANDARD.moment
@@ -1998,6 +2010,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       }
     }
     handFrame = receipt;
+    if (denseRest) denseReturns.add(next);
     tabletEntry = receipt && choice && 'idleTouch' in choice && choice.idleTouch && laid === choice.ordinary
       ? { frame: receipt, source: room.file, touch: choice.idleTouch, visible: null } : null;
     if (byMouse && receipt && !departing && laid !== pc.ordinary)
@@ -2348,7 +2361,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // handAhead), nor a driven drawing, nor returning from a fault qualifies.
     const submit = !physical && normal && !driven && (handFrame || handInput.active()) && picture !== null && picture === composed;
     const watch = !physical && normal && !driven && picture !== null && picture === composed
-      && (mouseGlass !== null || fittedFirstHands.has(picture) || (!!pick && glassPicks.has(pick)));
+      && (mouseGlass !== null || fittedFirstHands.has(picture) || denseReturns.has(picture) || (!!pick && glassPicks.has(pick)));
     const target = stage, frame = handFrame;
     // A new open column is a new submission, not a choice. The rider
     // already steering under a two-thumb entrance owns no card. Once
@@ -2435,7 +2448,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     }
     if (tabletEntry && tabletEntry.frame === frame)
       tabletEntry.visible = submit && rendered && visible() ? visible : null;
-    if (watch && rendered && picture && picture === composed && visible()) rememberMouseGlass(picture);
+    if (watch && rendered && picture && picture === composed && visible()) rememberMouseGlass(picture, visible);
+    else if (mouseGlass?.dense) mouseGlass = null;
     // A bare mouse press can change the reading after A has already
     // committed. Keep only this submitted departure, not the pad as input.
     if (normal && (xboxDeparture || (galleryPad && picture && picture === leavingPage))) {
@@ -2591,29 +2605,50 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   // replaces the hits only after the new hand actually drew.
   const glassPicks = new WeakSet<object>();
   let mouseGlass: { hand: object; deal: string; fitted: boolean; width: number; height: number;
-    page: WeakSet<Composed>; hits: Pick<Composed['controls'][number], 'hit' | 'id' | 'enabled' | 'unseen'>[] } | null = null;
-  function rememberMouseGlass(page: Composed) {
+    dense: (() => boolean) | null;
+    page: WeakSet<Composed>; hits: Pick<Composed['controls'][number], 'hit' | 'id' | 'name' | 'enabled' | 'unseen'>[] } | null = null;
+  function rememberMouseGlass(page: Composed, visible: () => boolean) {
     const hand = core.state()?.run.overlay;
     const fitted = fittedFirstHands.has(page);
-    if (hand?.kind !== 'hand' || core.screen().id !== HAND_SCREEN || (!fitted && !(pick && glassPicks.has(pick)))) {
+    const returning = denseReturns.has(page);
+    if (hand?.kind !== 'hand' || core.screen().id !== HAND_SCREEN || (!fitted && !returning && !(pick && glassPicks.has(pick)))) {
       mouseGlass = null;
       return;
     }
-    if (mouseGlass?.hand === hand && mouseGlass.fitted === fitted && mouseGlass.page.has(page)
-      && mouseGlass.width === canvas.width && mouseGlass.height === canvas.height) return;
-    mouseGlass = { hand, deal: handKey(), fitted, width: canvas.width, height: canvas.height,
+    if (!returning && mouseGlass?.hand === hand && mouseGlass.fitted === fitted && mouseGlass.page.has(page)
+        && mouseGlass.width === canvas.width && mouseGlass.height === canvas.height) return;
+    const deal = handKey(), layout = core.layout(), turns = core.turnsLaid(), { width, height } = canvas;
+    const dense = returning ? () => visible() && core.layout() === layout && core.turnsLaid() === turns
+      && canvas.width === width && canvas.height === height && core.store.textSizePct() === 150
+      && core.ui().handMode === 'pick' && core.state()?.run.overlay === hand && handKey() === deal : null;
+    mouseGlass = { hand, deal, fitted, width, height, dense,
       page: new WeakSet([page]),
-      hits: page.controls.map(({ id, enabled, unseen, hit }) => ({ id, enabled, unseen, hit: { ...hit } })).reverse() };
+      hits: page.controls.map(({ id, name, enabled, unseen, hit }) => ({ id, name, enabled, unseen, hit: { ...hit } })).reverse() };
   }
-  function onMouseGlass(e: PointerEvent, id: string) {
+  // Guild's ordinary rest is not a fitted first hand. Keep its layout
+  // through both synchronous lookups and the intervening focus draws.
+  // Only the same mouse is allowed in addition to an otherwise free hand.
+  function keepDenseReturn(): boolean {
+    const m = core.ui().handMoment;
+    const current = m?.name === 'choice' && m.by === 'pick' ? denseDeparture
+      : m?.name === 'rest' ? mouseGlass?.dense : null;
+    return !!current && current() && !fingerLast && mouse.at !== null && mousePointer !== undefined
+      && !handBlocked(null, !pick && core.store.setting(MOUSE_MODE) === 'face')
+      && !galleryKeys.size && !lifts.sources().size && !rest && !taps.other(Number.NaN) && !ordinaryContact()
+      && (margin.noOtherPointer() || margin.noOtherPointer(mousePointer))
+      && (!pick || (pick.pointer === mousePointer && densePicks.has(pick)));
+  }
+  function onMouseGlass(e: PointerEvent, id: string, denseName?: string) {
     const glass = mouseGlass, rect = canvas.getBoundingClientRect();
+    if (denseName !== undefined && (!glass?.dense?.() || !composed || !denseReturns.has(composed)
+        || !keepDenseReturn() || !e.isPrimary || e.pointerType !== 'mouse' || e.pointerId !== mousePointer)) return false;
     if (!glass || glass.hand !== core.state()?.run.overlay || glass.deal !== handKey()
         || !(rect.width > 0 && rect.height > 0)) return false;
     const x = (e.clientX - rect.left) / rect.width * glass.width;
     const y = (e.clientY - rect.top) / rect.height * glass.height;
     const top = glass.hits.find(({ hit, unseen }) => !unseen && x >= hit.x && y >= hit.y
       && x < hit.x + hit.width && y < hit.y + hit.height);
-    return top?.id === id && top.enabled;
+    return top?.id === id && top.enabled && (denseName === undefined || denseName === top.name);
   }
   /**
    * The card a Confirm or a number key lands on, where it is a card of a hand that takes a press (`onHandCard`,
@@ -3355,6 +3390,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // A first click can pick the ordinary hand the keys left on screen.
     // Read it before the normal device change; never fit a new page for down.
     const fromKeys = lastDevice === 'keys';
+    const denseDown = e.pointerType === 'mouse' && e.button === MOUSE_LEFT && core.screen().id === HAND_SCREEN
+      && (mouseGlass?.dense || (composed && denseReturns.has(composed)));
     const launch = e.pointerType === 'mouse' && e.button === MOUSE_LEFT && !pick && !mouse.out
       && core.screen().id === HAND_SCREEN && (core.store.textSizePct() === 150
         || (fromKeys && core.store.textSizePct() === 125)) && composed
@@ -3497,8 +3534,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       && core.screen().id === HAND_SCREEN && (!!fittedMouseSource() || (mouseGlass?.fitted
         && mouseGlass.hand === core.state()?.run.overlay && mouseGlass.deal === handKey()));
     if (checkGlass && hit && !onMouseGlass(e, hit.id)) { e.preventDefault(); return; }
+    if (denseDown && hit && (!mouseGlass?.dense || pick || e.buttons !== 1
+        || !onMouseGlass(e, hit.id, hit.name))) { e.preventDefault(); return; }
     if (byMouse && hit !== null && e.button === MOUSE_LEFT && onHandCard(hit)) {
       pick = { pointer: e.pointerId, id: hit.id, deal: handKey(), along };
+      if (denseDown && mouseGlass?.dense) {
+        const turn = denseTurn, shown = mouseGlass.dense;
+        densePicks.set(pick, () => turn === denseTurn && shown());
+      }
       mouseDown = launch;
       if (checkGlass) glassPicks.add(pick);
       handInput.hold(pick, e);
@@ -3768,8 +3811,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
         let hit: ReturnType<typeof controlAt>;
         lookingUpMouseRelease = true;
         try { hit = controlAt(at); } finally { lookingUpMouseRelease = false; }
+        const dense = densePicks.get(was);
         if (hit !== null && hit.id === was.id && handInput.release(was, e, at, hit)
+            && (!dense || (e.buttons === 0 && dense() && onMouseGlass(e, hit.id, hit.name)))
             && (!glassPicks.has(was) || onMouseGlass(e, was.id))) {
+          denseDeparture = dense ?? null;
           // 065 rules 2–3: the lift can be the only sample at the new place.
           // Remember it for Face, not as live travel. Leave hover, steering
           // and the separate Controller lost return point alone.
