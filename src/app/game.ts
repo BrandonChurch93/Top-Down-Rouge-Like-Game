@@ -60,6 +60,7 @@ import { marginalia, secondPaint } from './hand-marginalia';
 import { bayTapped } from './hand-bay-cue';
 import { tabletTouch as tabletDown, tabletRoute, tabletThumbs, type TabletLift } from './hand-terrace';
 import { clerestoryRoute } from './hand-clerestory-route';
+import { naveEntrance } from '../ui/lay-nave';
 import { portraitDeparture } from './hand-portrait-choice';
 import { handPointer } from './hand-pointer';
 import { filigree } from './hand-filigree';
@@ -2025,18 +2026,31 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (moved) { laid = moved; mouseMotion = true; }
       else retireFlight();
     }
-    const portrait = !driven && !plated && !fades && screen.id === HAND_SCREEN
-      && ((lay.family === 'upright_phone' && (pct === 100 || pct === 125)) || upright.transeptDeal() || upright.largeDeal()) && state !== null
+    const portraitPath = !driven && !plated && !fades && screen.id === HAND_SCREEN
+      && ((lay.family === 'upright_phone' && (pct === 100 || pct === 125)) || upright.transeptDeal() || upright.largeDeal());
+    const portraitReady = portraitPath && state !== null && !troubled && !formsOwed && !beneathUndrawn && fittedFor === lay && !owedBefore
+      && table === null && forms.state(lay.family, pct) === 'held' && !core.fixed() && core.review === null;
+    const dressPortrait = (candidate: LayoutFile) => {
+      const dressed = underBanner(screen.id, core.saveStands(), candidate, (id, from) => borrow(id, from, pct));
+      return dressed && overRide(dressed);
+    };
+    const portrait = portraitPath && state !== null
       ? upright.plan({ original: uprightBound, ordinary: laid, room, state, facts: facts as RunUiFacts,
         view: core.view(), flashing: core.flashing(), keyOf, composePage, lackingKey, kitHolds,
-        ready: !troubled && !formsOwed && !beneathUndrawn && fittedFor === lay && !owedBefore
-          && table === null && forms.state(lay.family, pct) === 'held' && !core.fixed() && core.review === null,
-        dress: candidate => {
-          const dressed = underBanner(screen.id, core.saveStands(), candidate, (id, from) => borrow(id, from, pct));
-          return dressed && overRide(dressed);
-        } }) : null;
+        ready: portraitReady, dress: dressPortrait }) : null;
     if (portrait?.kind === 'wait') { stale = true; return; }
     if (portrait?.kind === 'reuse') return;
+    // The last entrance tick can already equal inputFrom. Keep it on the
+    // ordinary submission path, with no fitted landing or departure grant.
+    if (!portrait && portraitReady
+        && lay.family === 'upright_phone' && pct === 100 && lay.pxPerUnit > 1
+        && facts.handMoment?.name === 'entrance' && state?.run.overlay?.kind === 'hand'
+        && state.run.overlay.handNo === 1 && lastDevice === 'pointer' && fingerLast
+        && !tabletCommand().mixed && stick.pointer === null && !ordinaryContact() && !rest && !taps.other(Number.NaN)) {
+      const opening = naveEntrance(uprightBound, { core, room, state, facts: facts as RunUiFacts,
+        view: core.view(), flashing: core.flashing(), previous: null, contact: null });
+      if (opening) laid = dressPortrait(opening) ?? laid;
+    }
     const supported = !driven && !plated && !fades && screen.id === HAND_SCREEN && lay.family === 'ipad'
       && !formsOwed && !beneathUndrawn && fittedFor === lay && !owedBefore && table === null
       ? { core, room, state, facts, view: core.view(), flashing: core.flashing(), page: composed, frame: handFrame,

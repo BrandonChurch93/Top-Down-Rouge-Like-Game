@@ -5,21 +5,23 @@
 import type { HandFrame } from '../app/hand-submit';
 import styles from '../data/ui/styles.json';
 import { settingNumber } from '../data/index';
+import { views } from '../data/views';
 import { toolTold, type ToolTold } from '../sim/cards/told';
 import { bindHud } from './bind';
-import { bound } from './bound';
+import { bound, boundHandFrame } from './bound';
 import { firstHandLesson, handLessonLaid, handLessonPlates } from './binders/first-hand-lesson';
 import { captureHandFaces } from './binders/g2/hand-face';
 import type { TransitDraw, TransitPage } from './binders/g2/hand-transit';
 import { oneOpen, REASON } from './binders/hand-detail';
-import { handCards, handRestStrip } from './binders/hand-parts';
-import { clerestoryLook, MUTATION_TAG, uprightCarrier } from './binders/level_up';
+import { entranceTravel, handCards, handRestStrip } from './binders/hand-parts';
+import { clerestoryLook, layPaint, MUTATION_TAG, uprightCarrier } from './binders/level_up';
 import { CARD_TOOLS, FIRST_CARD, HAND_MOMENTS, platesOf, screens } from './binders/teach_captions';
 import type { Line } from './card-lines';
 import { pctOf } from './chest-extras';
 import { compose, type Composed, type Item } from './compose';
 import { iconWidth } from './beside';
 import { HAND_STANDARD } from './flow';
+import { lightXp } from './hand-xp';
 import { itemOf, showItem } from './item-art';
 import { COMMITTED, frameIn, wellOf } from './kit-register';
 import q from './lay-clerestory.inputs.json';
@@ -113,7 +115,7 @@ function rect(e: E): Rect {
   return { x, y, width, height };
 }
 
-function build(original: LayoutFile, draw: TransitDraw): LayoutFile {
+function build(original: LayoutFile, draw: TransitDraw, opening = false): LayoutFile {
   const { core: c, state, facts: ui, room, view, flashing } = draw;
   const file = room.file, screen = c.screen(), lay = c.layout(), pct = c.store.textSizePct();
   const h = state?.run.overlay, m = ui.handMoment;
@@ -125,11 +127,15 @@ function build(original: LayoutFile, draw: TransitDraw): LayoutFile {
     && !c.fixed() && !c.halted() && !c.holding() && !c.asking() && !c.review && !c.refused() && !c.formRefused()
     && !c.banner() && !c.fading() && !ui.controllerLost && !ui.handFocus && !ui.handLessonBefore && clerestoryLook(ui)
     && ui.lesson?.device === 'touch' && ui.handMode === 'pick' && c.window().touch && draw.contact !== 'mixed'
-    && state.run.gateTick >= h.inputFrom && m?.name === 'rest' && !m.before && m.chosen == null && !m.parts.swap
-    && m.parts.tools === 1 && m.parts.cards.length === h.cards.length
-    && m.parts.cards.every(a => a.light === 1 && a.rise === 1 && !a.fall && a.pulse == null), 'not settled');
+    && m && !m.before && m.chosen == null && !m.parts.swap && m.parts.cards.length === h.cards.length
+    && (opening ? m.name === 'entrance' && m.by === null && m.step !== null && m.steps !== null
+        && m.step >= 0 && m.step < m.steps && state.run.gateTick <= h.inputFrom
+        && !ui.handDetail && !draw.contact && !draw.previous && m.parts.flight == null && !m.parts.slotLit
+        && m.parts.cards.every(a => !a.fall && a.pulse == null)
+      : state.run.gateTick >= h.inputFrom && m.name === 'rest' && m.parts.tools === 1
+        && m.parts.cards.every(a => a.light === 1 && a.rise === 1 && !a.fall && a.pulse == null)), 'wrong phase');
   const win = c.window(), carrier = uprightCarrier(win, lay);
-  requireFit(win.name === null && (carrier === 'zero' || carrier === 'reference') && pct === 100 && within(lay.block, lay.safe)
+  requireFit(win.name === null && (carrier === 'zero' || (!opening && carrier === 'reference')) && pct === 100 && within(lay.block, lay.safe)
     && file.shape === family && file.text_scale === textScales()[0] && pctOf(file.text_scale) === pct
     && file === loadedLayout(screen.id, screen.moment, family, pct) && file === room.sibling(screen.moment)
     && same(original, bound(screen.id, file, state, ui, true, room.sibling, view, flashing)), 'wrong carrier');
@@ -159,7 +165,14 @@ function build(original: LayoutFile, draw: TransitDraw): LayoutFile {
   const on = handRestStrip(strip), slots = on.filter(e => /^(weapon|relic) slot /.test(e.name));
   const bar = on.find(e => e.part === 'bar.xp.track');
   const roots = structuredClone(original.elements), [field, pause, dim] = roots;
-  const tools = roots.filter(e => e.kind === 'tool' && !e.hidden), order = inputs.tools.order as (keyof ToolTold)[];
+  const tools = roots.filter(e => e.kind === 'tool' && (opening || !e.hidden)), order = inputs.tools.order as (keyof ToolTold)[];
+  // The ordinary binder has already faded the four tools. Strip only its
+  // exact mask on this private copy so the shared solver sees every home.
+  if (opening) for (const tool of tools) {
+    requireFit((tool.hidden ? 0 : tool.opacity ?? 1) === m.parts.tools, 'foreign tool mask');
+    delete tool.hidden;
+    delete tool.opacity;
+  }
   requireFit(field.bleed && pause.role === 'pause' && pause.state === 'dimmed' && dim.dim === 'play'
     && slots.filter(e => !e.hidden && e.part === 'slot.hud').length === 12
     && slots.every(e => e.hidden || (e.box && e.pin === 'top_left'))
@@ -186,7 +199,7 @@ function build(original: LayoutFile, draw: TransitDraw): LayoutFile {
     [middle - plateWidth / 2, ceiling + 2 * clear, plateWidth, q.title_pt], 1, 1);
   const level = { ...key('run.hud.level'), vars: { run_level: state.xp.level } };
   const pillWidth = width(level, 'number', p.pill_letters_pt) + 2 * p.pill_pad_pt;
-  const pill = { ...label(file, level, 'number', p.pill_letters_pt,
+  const pill: E = { ...label(file, level, 'number', p.pill_letters_pt,
     [middle - pillWidth / 2, foot(title) + 2 * clear, pillWidth, q.pill_height_pt]), part: 'pill.dark', name: 'head pill' };
 
   const tags = hosts.flatMap(e => e.children ?? []).filter(e => e.part === 'pill.dark.plain' && e.style === 'badge_gold');
@@ -308,7 +321,59 @@ function build(original: LayoutFile, draw: TransitDraw): LayoutFile {
     { name: 'reading rail', part: 'floor.parchment', box: [safe.x, top + railY, safe.width, railH] },
     ...cards, ...tools];
   requireFit(handLessonPlates(due, { elements }, { elements: [plate] }).length === 1, 'lesson occluded');
-  return { ...file, elements: [...elements, plate] };
+  elements.push(plate);
+  const home = { ...file, elements };
+  if (!opening) return home;
+
+  // Prove the same unposed layout as rest, but never construct a standing
+  // offer or change the moment. Restore the live strip before its one fade.
+  preflight(home, draw);
+  for (const [i, e] of on.entries()) if (e !== strip[i]) {
+    const at = elements.indexOf(e);
+    requireFit(at >= 0, 'missing centre');
+    elements[at] = strip[i];
+  }
+  lightXp(bar, m.parts.xpPulse, flashing);
+  // Only the heading needs a travel limit. These are independent columns,
+  // not successive rows that must shorten each other's rises.
+  const travel = entranceTravel(elements, title, [], ceiling + clear, safe.x + safe.width, counts, capsOf);
+  requireFit(travel, 'no room for heading');
+  layPaint(elements, travel, row => row.children!.filter(e => e.part === 'pips'));
+  const moving = boundHandFrame(elements, m, { steady: flashing !== views.hitFlashMostPerS.order[0], travel });
+  const first = moving[elements.indexOf(cards[0])];
+  const rail = moving.find(e => e.name === 'reading rail')!;
+  if (first.hidden) rail.hidden = true;
+  else if (first.opacity !== undefined) rail.opacity = first.opacity;
+  const shade = elements.find(e => e.name === 'head plate')!;
+  const light = m.stage.words?.light ?? 0;
+  if (!light) shade.hidden = pill.hidden = true;
+  else {
+    shade.box = [...moving[elements.indexOf(title)].box!];
+    shade.opacity = pill.opacity = light;
+    const roll = m.parts.roll, old = roll < 0.5;
+    if (old) pill.vars = { run_level: h.level - 1 };
+    if (roll > 0 && roll < 1) {
+      const [, , w, height] = pill.box!, shift = (height - pill.size!) * Math.abs(0.5 - roll);
+      const line: E = { ...pill, name: 'head level', valign: old ? 'top' : 'bottom',
+        box: [0, old ? shift : 0, w, height - shift] };
+      delete line.part;
+      delete line.opacity;
+      delete pill.text_key;
+      delete pill.vars;
+      pill.children = [line];
+    }
+  }
+  return { ...file, elements: moving };
+}
+
+/** Paint only. The ordinary installation remains the opening witnessed by
+ * the route; only a new, visibly submitted rest can grant a landing. */
+export function naveEntrance(original: LayoutFile, draw: TransitDraw): LayoutFile | null {
+  try {
+    return build(original, draw, true);
+  } catch {
+    return null;
+  }
 }
 
 const geometry = (page: Composed) => page.controls.map(t => [t.id, t.enabled, t.unseen, t.hit, t.drawn]);
