@@ -522,10 +522,11 @@ function table125(file: LayoutFile, state: State, ui: RunUiFacts, lay: WindowLay
   // card. Spend the otherwise empty wings, preserving all focus gutters.
   const width = inset ? Math.floor((far - edge - guard * (faces.length + 1)) / faces.length) : cw;
   const dx = width + (inset ? guard : f.card_gap_pt), x = (W - (faces.length - 1) * dx - width) / 2;
-  // On the spent deal (037:4), only the inspected card owns the extra facts, not the open rim.
+  // The ordinary first deal follows the spent deal (037:4): the open rim
+  // is not a request to read. Leave the separate native first hand alone.
   const detail = ui.handDetail;
   const cards = faces.map((o, i) => card(file, o, hosts[i], x + dx * i, top, height, i === ui.handOpen, k, width,
-    hand.handNo === 1 || (!!detail && 'card' in detail && detail.card === i)));
+    (!ordinary && hand.handNo === 1) || (!!detail && 'card' in detail && detail.card === i)));
 
   // Preserve the circular count anchor. The XP plate extends past its
   // owner's hit; space the last pair for that paint plus a full focus ring.
