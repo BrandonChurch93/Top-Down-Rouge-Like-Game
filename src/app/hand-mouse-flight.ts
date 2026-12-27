@@ -38,13 +38,17 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
       || !!ui.lessonsSeen?.includes(FIRST_CARD) !== (returning || h.handNo === 2)
       || (!dense && (layout.scale !== 0.5 || !fullComputerBlock(layout) || win.touch || win.deviceScale !== 1))
       || !e.isPrimary || e.buttons !== 1 || !Number.isSafeInteger(e.pointerId) || e.pointerId <= 0) return null;
-  if (!dense && pct !== 150 && !(pct === 125 && fromKeys && h.handNo === 1)) return null;
+  // From the native keyboard hover, use the same strip and cue exchange
+  // as a key lift. Only the dense default needs the compact pass below.
+  const nativeDefault = !dense && pct === 100 && fromKeys && h.handNo === 1
+    && !calm && e.pointerType === 'mouse' && e.button === MOUSE_LEFT;
+  if (!dense && !nativeDefault && pct !== 150 && !(pct === 125 && fromKeys && h.handNo === 1)) return null;
   const porch = !dense && h.handNo === 1 && !fromKeys;
   const pointer = e.pointerId, turns = core.turnsLaid(), cards = h.cards.slice();
   const hits = page.controls.filter(({ unseen, hit: r }) => !unseen && point.x >= r.x && point.y >= r.y
     && point.x < r.x + r.width && point.y < r.y + r.height);
   const row = hits[0];
-  if (hits.length !== 1 || !row.enabled || (dense && !same(row.drawn, row.hit))) return null;
+  if (hits.length !== 1 || !row.enabled || ((dense || nativeDefault) && !same(row.drawn, row.hit))) return null;
   const chosen = cards.findIndex((c, i) => row.id === 'card:' + i && row.name === 'card ' + c.item);
   const card = cards[chosen];
   if (!card?.item || (!dense && card.kind !== 'weapon') || state.build.weapons.some(w => w.item === card.item)) return null;
@@ -71,7 +75,7 @@ export function mouseLaunch(core: Core, page: Composed, e: PointerEvent, point: 
 
   return (up: PointerEvent, id: string, items: Composed['items'], fitted: boolean) => {
     if (id !== row.id || porch !== fitted || up.pointerType !== 'mouse' || !up.isPrimary || up.buttons !== 0
-        || (plain && up.button !== MOUSE_LEFT) || up.pointerId !== pointer || !live() || ui.handMoment?.name !== 'rest') return null;
+        || (pct === 100 && up.button !== MOUSE_LEFT) || up.pointerId !== pointer || !live() || ui.handMoment?.name !== 'rest') return null;
     const held = portrait(items);
     if (held.length !== 1 || !same(origin, held[0].rect)) return null;
     const gate = state.run.gateTick;

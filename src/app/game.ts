@@ -3582,7 +3582,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       && (mouseGlass?.dense || (composed && denseReturns.has(composed)));
     const launch = e.pointerType === 'mouse' && e.button === MOUSE_LEFT && !pick && !mouse.out
       && core.screen().id === HAND_SCREEN && (core.store.textSizePct() === 150
-        || (core.store.textSizePct() === 100 && mixedPickBlock() && (fromKeys || fromMouse))
+        || (core.store.textSizePct() === 100 && ((mixedPickBlock() && (fromKeys || fromMouse))
+          || (fromKeys && core.window().deviceScale === 1 && fullPickBlock(core.layout(), core.window()))))
         || (core.store.textSizePct() === 125 && (fromKeys || densePickBlock(core.layout(), core.window(), 125)))) && composed
       && submitted?.items === composed.items && samePicture()
       && (fromKeys ? keysThere && !fingerLast && !mouse.held && !fittedFirstHands.has(composed)
