@@ -206,6 +206,17 @@ function groupsFor(json: Pick<PackJson, 'groups' | 'looks'>, level: string, need
   const at = levelOf(level);
   const land = at && levels.find(l => l.code === at.code);
   if (!at || !land) return out;
+  // Ordinary elites never turn veteran. The director changes only named
+  // slots, while a preview can explicitly request a local veteran early.
+  const veteran = 'field-veteran';
+  if (json.groups?.[veteran] && !out.includes(veteran)) {
+    const scheduled = at.level >= settingNumber('elite_veteran_from_level') &&
+      slotBodies(at.code, at.level).some(slot => slot.named);
+    if (scheduled || shown?.some(b => b.form === 'veteran' &&
+      rosters.find(l => l.code === at.code)?.bodies.some(body =>
+        body.fields['Stats']?.classes?.['health']?.class === NAMED_CLASS && idOf(at.code, body.name) === b.look)
+    )) out.push(veteran);
+  }
   const lord = land.lord && idOf(at.code, land.lord.name);
   if (json.groups?.[finale] && !out.includes(finale) && lord &&
       (needs.some(n => n.look === lord) || shown?.some(b => b.look === lord))) out.push(finale);
