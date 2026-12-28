@@ -1,0 +1,76 @@
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { enemyCardNumber } from '../../data/index';
+import { ticksOf } from '../../sim/contract/ticks';
+import { FLAG } from '../sheets/words';
+
+const breach = ticksOf(enemyCardNumber('W3. Root Snare, The Horned Warden', 'Keys', 'time_s'));
+const fan = enemyCardNumber('W2. Crooked Axe, The Horned Warden', 'Tell', 'angle_deg') * Math.PI/180;
+
+function ease(t: number) {
+  const u = Math.min(1, Math.max(0, t));
+  return u*u*(3-2*u);
+}
+
+export function lordBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: number, _y: number,
+  w: number, h: number, rot: number): PictureBend | undefined {
+  if (item.look !== 'enemy_la2_the_horned_warden' || item.deadAt !== undefined || item.pale !== undefined ||
+    item.flags & (FLAG.open | FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.reduceMotion) ||
+    key.endsWith('_open') || key.endsWith('_fall') || key.includes('_break')) return;
+  const { state, stateSince, until, card } = item;
+  const tell = state === 'tell', hit = state === 'strike';
+  if (!tell && !hit && state !== 'recovery') return;
+  if (stateSince === undefined || until === undefined) return;
+  const now = sink.now ?? stateSince;
+  if (now < stateSince || now >= until) return;
+  const elapsed = now-stateSince, duration = until-stateSince, t = elapsed/duration;
+  const load = ease(t*1.3), settle = 1-ease(t), arc = Math.sin(Math.PI*t);
+  let aim = item.angle, push: number, drop: number;
+  switch (card) {
+    case 'W2':
+      // fanCard advances the leading edge by one tick on entry. Its
+      // turn is clockwise in the world, even on the mirrored plate.
+      if (tell) {
+        aim -= fan*.5*load;
+        push = .145*load;
+        drop = -.085*arc;
+      } else if (hit) {
+        aim += fan*(Math.min(1, (elapsed+1)/duration)-.5);
+        push = .155;
+        drop = .035*arc;
+      } else {
+        aim += fan*.5*settle;
+        push = .13*settle;
+        drop = .045*arc;
+      }
+      break;
+    case 'W3': {
+      // The hand stays pressed through the harmless lead-in. Snap up
+      // exactly as the ring goes live, then unwind over the spent roots.
+      const snap = elapsed < breach ? 0 : 1-ease((elapsed-breach)/(duration-breach));
+      push = tell ? .065*load : hit ? .065-.14*snap : .065*settle;
+      drop = tell ? -.11*arc+.095*load : hit ? .095-.18*snap : .095*settle;
+      break;
+    }
+    case 'W4':
+      // A planted shaft and lifted throat, not another weapon thrust.
+      push = tell ? -.045*load : hit ? -.045+.095*ease(t*2) : .05*settle;
+      drop = tell ? .06*ease(t*5)-.225*ease((t-.2)/.7)
+        : hit ? -.165+.245*ease(t*1.65) : .08*settle;
+      break;
+    case 'W5':
+      // Contact at strike entry. Catch the butt low by the actual end
+      // of the clipped bolt, not the nominal full-length travel time.
+      push = tell ? -.115*arc : hit ? .15-.115*ease(t) : .035*settle;
+      drop = tell ? -.045*arc+.11*load : hit ? .17-.07*ease(t) : .10*settle;
+      break;
+    default: return;
+  }
+  // 320x234 plates: the tell grip lies at rows 150–163; the strike
+  // grip rises to 108–115. Phase III carries its skull below the haft.
+  const grip = tell ? 68 : key.includes('_phase3') ? 91 : 115;
+  return {
+    from: -30*h/234, to: -grip*h/234,
+    dx: Math.cos(aim)*Math.abs(w)*push - Math.sin(rot)*h*drop,
+    dy: Math.sin(aim)*Math.abs(w)*push + Math.cos(rot)*h*drop,
+  };
+}
