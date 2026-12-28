@@ -1,0 +1,54 @@
+import type { WorldItem, WorldSink } from '../../contracts/world';
+import { FLAG } from '../sheets/words';
+
+/** The two poses already carry both swords and all three orbs. Light the
+ * working edges / focus the leading orb on those cuts, never on the floor. */
+export function eliteLA6(it: WorldItem, sink: WorldSink, key: string,
+  x: number, y: number, w: number, h: number, rot: number): void {
+  if (it.state !== 'tell' || it.deadAt !== undefined ||
+      it.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
+  const cross = it.card === 'X-Cleave Finish, Dread Champion' && it.look === 'enemy_la6_dread_champion';
+  const lock = it.card === 'Tri-Orb Barrage, Brimstone Warlock' && it.look === 'enemy_la6_brimstone_warlock';
+  if ((!cross && !lock) || !key.endsWith('/' + it.look + '_tell')) return;
+  const start = it.stateSince, end = it.until, now = sink.now ?? start;
+  if (start === undefined || end === undefined || now === undefined || now < start || now >= end) return;
+  const phase = (now - start) / (end - start);
+  const quiet = (it.flags & FLAG.reduceMotion) !== 0;
+  // Source pixels on the signed tell canvas, including its lean and stretch.
+  const sx = w / (cross ? 507 : 506), sy = h / (cross ? 314 : 396);
+  const unit = Math.min(Math.abs(sx), sy);
+  const c = Math.cos(rot), s = Math.sin(rot);
+  function point(px: number, py: number) {
+    const u = px * sx - w / 2, v = py * sy - h;
+    return { x: x + u*c - v*s, y: y + u*s + v*c };
+  }
+  if (cross) {
+    // The far blade disappears under the near one. Leave that occlusion
+    // and the original ink contour intact. Both edges lock white at W4.
+    const heat = quiet ? 1 : Math.min(1, phase / 0.8);
+    function bevel(ax: number, ay: number, bx: number, by: number) {
+      const a = point(ax, ay), b = point(bx, by);
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const mx = (a.x + b.x)/2, my = (a.y + b.y)/2;
+      const r = Math.hypot(dx, dy)/2, angle = Math.atan2(dy, dx);
+      sink.add('disc', mx, my, r, 8*unit, angle, 0x701916, 1);
+      sink.add('disc', mx, my, r*0.97, 6*unit, angle, 0xff9824, 1);
+      sink.add('disc', mx, my, r*(0.35 + 0.58*heat), (2 + 2*heat)*unit, angle, 0xfff9cb, 1);
+    }
+    bevel(170, 75, 210, 107);
+    bevel(248, 130, 287, 158);
+    bevel(192, 169, 281, 81);
+    return;
+  }
+  // Each fresh tell has its own lock and clock. The act doesn't expose a
+  // shot index: use the same outboard orb, not a guessed sequence counter.
+  const orb = point(467, 84);
+  const r = (quiet ? 37 : 37 + 10*Math.max(0, 1 - 2*phase))*unit;
+  sink.add('annulus', orb.x, orb.y, r, r, 0, 0x160f17, 1, 0.69);
+  sink.add('annulus', orb.x, orb.y, r*0.93, r*0.93, 0, 0xffb470, 1, 0.83);
+  // Only the pivot mirrors. The act's bearing is already in world space.
+  const dx = Math.cos(it.angle), dy = Math.sin(it.angle);
+  const fx = orb.x + r*dx, fy = orb.y + r*dy;
+  sink.add('diamond', fx, fy, 44*unit, 23*unit, it.angle, 0x160f17, 1);
+  sink.add('diamond', fx, fy, 31*unit, 14*unit, it.angle, 0xfff4ca, 1);
+}
