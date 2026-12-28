@@ -1,4 +1,11 @@
 import '../ui/fit/limit-loop';
+import { readFileSync } from 'node:fs';
+import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
+import { SceneModel } from '../../src/scenes/level/model';
+import { layItem } from '../../src/scenes/level/table';
+import { recorder } from '../world/marks/raster';
+import { hazard } from '../../src/world/marks/paint';
+import { shapeTouchesRider } from '../../src/sim/rider/geometry';
 import { expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
 import { endingSeen } from '../../src/app/roads';
@@ -33,7 +40,8 @@ function finalFight(): Modules {
   } } };
 }
 
-async function lordWin(tabs?: SavesOptions['tabs'], last = LANDS.at(-1)!) {
+async function lordWin(tabs?: SavesOptions['tabs'], last = LANDS.at(-1)!, modules = finalFight,
+  afterStep?: (state: Parameters<Modules['weapons']['fire']>[0]) => void) {
   const store = new Map<string, string>();
   const saves = createSaves({ door: memoryDoor(store), ...(tabs ? { tabs } : {}) });
   await saves.open();
@@ -45,7 +53,7 @@ async function lordWin(tabs?: SavesOptions['tabs'], last = LANDS.at(-1)!) {
       if (land === last) break;
     }
   });
-  const core = createCore({ window: windowOf('wide'), seed: SEED, saves, modules: finalFight });
+  const core = createCore({ window: windowOf('wide'), seed: SEED, saves, modules });
   core.rideAt(id, true);
   if (tabs) await saves.retry(); // Only the ride start; no storage wait after the win.
   const state = core.state()!;
@@ -53,12 +61,80 @@ async function lordWin(tabs?: SavesOptions['tabs'], last = LANDS.at(-1)!) {
   const index = data.fights.findIndex((fight) => fight.row.lord);
   state.fightsDone = data.fights.slice(0, index).map((_, i) => i);
   state.clock.wave = ticksOf(data.fights[index]!.atS) - 1;
-  for (let i = 0; !state.run.end && i < ticksOf(data.lengthS); ++i) if (!core.step()) break;
+  for (let i = 0; !state.run.end && i < ticksOf(data.lengthS); ++i) {
+    if (!core.step()) break;
+    afterStep?.(state);
+  }
   const lord = lordSection(core.data, last.number);
   expect(state.stats.lordKilled?.card).toBe(lord.name);
   expect(core.screen().id).toBe('victory');
   return { core, saves, store, last, level, id, lord };
 }
+
+it('clears First Light on its last live tick and reaches the ending with one Gryphon', async () => {
+  const model = new SceneModel();
+  const prefix = 'finale-la8/enemy_la8_the_dawn_archon_k';
+  const keys = new Set<string>();
+  let struck = false;
+  function lastSweep(): Modules {
+    const m = buildModules();
+    const fire = m.weapons.fire;
+    return { ...m, weapons: { ...m.weapons, fire(s, c) {
+      const f = s.boss;
+      const body = f && s.enemies.find(e => e.id === f.enemyId && e.targetable && !e.gone);
+      if (f?.stage !== 'fight' || !body) return fire(s, c);
+      // Accelerate the early gates; counter only at the end of the second sweep.
+      if (f.phase === 3) {
+        const mark = s.hazards.find(h => h.card === 'R6' && h.strikeBeat === 2 &&
+          h.phase === 'live' && h.endAt === s.clock.tick + 1);
+        if (!mark || mark.shape.kind !== 'sector') return;
+        const a = mark.shape;
+        const r = (a.rInner + a.rOuter) / 2;
+        s.rider.hp = 1;
+        s.rider.pos = { x: a.x + r * Math.cos(a.dir), y: a.y + r * Math.sin(a.dir) };
+        s.rider.prev = { ...s.rider.pos };
+        expect(shapeTouchesRider(a, s.rider.prev, s.rider.pos, c.data.number('rider_hurt_radius_L'))).toBe(true);
+        const live = model.list(s, 1).find(row => row.id === mark.id && row.kind === 'hazard' && !row.edges && !row.line)!;
+        expect(live.form).toBe('live');
+        const paint = recorder(.01, s.clock.tick);
+        hazard(live, paint.sink);
+        expect(paint.parts.length).toBeGreaterThan(0);
+        struck = true;
+      }
+      m.boss.damage(s, c, body, { enemyId: body.id, amount: body.maxHp, weapon: s.meta.start.loadout.starter, crit: false });
+    } } };
+  }
+  const pack = JSON.parse(readFileSync('public/assets/la8/pack.json', 'utf8')) as PackJson;
+  hold(pack);
+  try {
+    const { core, saves, id } = await lordWin(undefined, LANDS.at(-1)!, lastSweep, state => {
+      if (!struck) return;
+      model.tick(state, []);
+      const list = model.list(state, 1);
+      expect(state.rider.hp).toBeGreaterThan(0);
+      expect(state.hazards.every(h => h.phase === 'spent')).toBe(true);
+      expect(list.some(row => row.kind === 'shot' || row.kind === 'hazard' || row.card === 'R6')).toBe(false);
+      const lord = list.find(row => row.kind === 'enemy' && row.look === 'enemy_la8_the_dawn_archon');
+      if (lord) {
+        const { sink } = recorder(.01, state.clock.tick);
+        sink.picture = k => { if (k.startsWith(prefix)) keys.add(k); };
+        layItem(lord, sink);
+      }
+    });
+    expect([...keys]).toEqual([1, 2, 3, 4, 5, 6].map(n => prefix + n));
+    expect(core.act(CONTINUE)).toBe('screen');
+    expect(core.screen().id).toBe('mount_won');
+    expect(core.act(REVEAL)).toBe('screen');
+    expect(core.screen().id).toBe('campaign_ending');
+    expect(core.act(END)).toBe('screen');
+    expect(core.act(TO_MAP)).toBe('screen');
+    await saves.retry();
+    expect(endingSeen(saves.account())).toBe(true);
+    expect(Object.values(saves.account().receipts)).toMatchObject([{ level: id, mount_awarded_id: 'mount_gryphon' }]);
+  } finally {
+    drop(pack);
+  }
+}, RIDES_LOOP_MS);
 
 it('Pharaoh reward survives reopening Mount Won and closing on the first Frostpeak step', async () => {
   const web = browser(), first = web.tab();
