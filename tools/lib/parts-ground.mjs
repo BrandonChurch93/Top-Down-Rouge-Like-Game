@@ -21,6 +21,8 @@ export function packedFloor(pack, source, book, readSheet) {
     assert(page && [sheet, x, y, w, h].every(Number.isInteger), 'missing rectangle for ' + name);
     assert(x >= 0 && y >= 0 && w > 0 && h > 0 && x + w <= page.width && y + h <= page.height, 'bounds of ' + name);
     if (checked.has(sheet)) continue;
+    // Only base sheets load regardless of level, shown bodies or staged groups.
+    assert.equal(page.group, undefined, 'conditional floor sheet ' + page.file);
     assert(/^[\w.-]+\.webp$/.test(page.file), 'sheet name for ' + name);
     const bytes = readSheet(page.file);
     assert.equal(bytes.length, page.bytes, page.file);

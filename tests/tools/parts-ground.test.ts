@@ -148,6 +148,9 @@ describe('the parts register and the painted grounds', () => {
     const moved = structuredClone(book);
     moved.frames[base].x = -1;
     expect(() => packedFloor(PACK, source, moved, read)).toThrow(/bounds/);
+    const conditional = structuredClone(book);
+    conditional.sheets[conditional.frames[base].sheet].group = 'one-level-only';
+    expect(() => packedFloor(PACK, source, conditional, read)).toThrow(/conditional floor sheet/);
     expect(() => packedFloor(PACK, source, book, (f: string) => {
       const copy = read(f);
       copy[0] = copy[0]! ^ 1;

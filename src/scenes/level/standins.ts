@@ -123,8 +123,8 @@ export const FALLBACKS_NO_PACK: readonly string[] = [
  * those of the land's own committed pack, standing whole, the ids that leave the land's list (table.ts,
  * standInIdsLeft) by the pack are these and no other, and each has left every level of the land.
  * THE FIRST LAND (public/assets/la1/pack.json): its bodies with their forms, their flash and the going of an
- * elite, and the props, gems, coins, pickups and chests its pack lists. The packs la4, la5, la7 and la8 hold
- * three bodies each and take no line off a whole land.
+ * elite, and the props, gems, coins, pickups and chests its pack lists. Later grounds need their own
+ * installed painter and verified base sheets (tests/tools/parts-ground.test.ts), not just a land pack.
  * "The word says who lays the part, not that its look is finished" (the lead's sc46 of Dec 9, 2:26 PM MT).
  * PICK (the keeper names one id as his example, level.enemy.flash; the measure gives 9): the list is what the
  * measure gives. To undo: an id off the line; the test is then red on it.
