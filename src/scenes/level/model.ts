@@ -4203,6 +4203,7 @@ export class SceneModel {
     it.faultSide = undefined;
     it.mountId = undefined;
     it.starterId = undefined;
+    it.swordSweep = undefined;
     it.flailRider = undefined;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.moveAngle = undefined; it.firstAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.sweepFacing = undefined; it.sweepAngle = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
@@ -5592,7 +5593,7 @@ export class SceneModel {
       if (fight && fight.enemyId === e.id) it.spin = crankSpinOf(fight);
       // Use the lane the fight actually committed, including after a resume.
       if (fight && fight.enemyId === e.id && typeof fight.own.run === 'number' && (
-        (e.form === 'giant' && it.look === 'enemy_la2_giant_dire_wolf' &&
+        (e.form === 'giant' && (it.look === 'enemy_la2_giant_dire_wolf' || it.look === 'enemy_la3_giant_marsh_leech') &&
           fight.pose === 'strike' && fight.own.attack === 'pounce') ||
         (e.form === 'boss' && it.look === 'enemy_la2_hollow_sentinel' &&
           (fight.pose === 'tell' || fight.pose === 'strike') && fight.own.attack === 'twin')
@@ -5892,6 +5893,18 @@ export class SceneModel {
     // The run owns the selection, including on resume and replay, not the current profile.
     r.mountId = state.meta.start.loadout.mount;
     r.starterId = state.meta.start.loadout.starter;
+    // Follow only the current sector, never a lingering flash of a previous cut.
+    if (r.starterId === 'greatsword') {
+      for (const sh of state.shapes ?? NO_SHAPES) {
+        if (sh.weapon !== 'greatsword' || sh.shape.kind !== 'sector' || now < sh.from || now > sh.until) continue;
+        const sense = this.shapesSeen.get(sh.id)?.sense ?? sweepSense(sh, aimAngle(state));
+        const t = clamp01((now + a - sh.from) / Math.max(1, sh.until - sh.from));
+        // Draw back on the tell, pass through guard, then settle before the next tell.
+        r.swordSweep = sense * (sh.phase === SHAPE_TELL ? -Math.sin(t * Math.PI / 2)
+          : t < 2 / 3 ? -Math.cos(t * 1.5 * Math.PI) : Math.sin((1 - t) * 1.5 * Math.PI));
+        break;
+      }
+    }
     // The links draw behind the rider, but follow the finished pose of this same picture.
     if (r.starterId === FLAIL_LOOK) {
       for (let i = underKnight; i < endOfWeapons; i++) {

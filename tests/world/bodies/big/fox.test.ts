@@ -221,10 +221,14 @@ describe('the baked clips', () => {
     expect(shown(rest, T0, T0 + times.rest, true)).toEqual([...named('rider-caltrop-strike'), ...named('rider-caltrop-recovery')]);
     for (let now = T0; now < T0 + times.rest; now++) expect(named('move')).toContain(pose(rest, now).frame);
   });
-  it('rides for the gate: the fox points for one hold, then the gallop; through the gate, the last key', () => {
+  it('points, stretches into the sprint once and keeps galloping on a long approach', () => {
     const gate = at({ state: 'gate', stateSince: T0, until: T0, speed: kit.sprintLs });
     expect(shown(gate, T0, T0 + times.hold)).toEqual(['escape-1']);
-    for (let now = T0 + times.hold; now < T0 + times.hold + 2 * loop; now++) {
+    const launch = T0 + times.hold;
+    const stride = Math.ceil(stepHz() / bossChargePoseRate());
+    expect(shown(gate, launch, launch + stride)).toEqual(['escape-2']);
+    expect(pose({ ...gate, hitAt: launch }, launch).frame).toBe('escape-2');
+    for (let now = launch + stride; now < launch + stride + 2 * loop; now++) {
       const p = pose(gate, now);
       expect(named('move')).toContain(p.frame);
       expect(saddles.ride).toContain(p.over!.frame);
@@ -291,8 +295,6 @@ const states = (): [string, string | undefined, number, boolean][] => {
   ];
   return out;
 };
-/** The painted keys no state shows: the escape's second key, "the boar's full Sprint", is the gallop itself (fox.ts). */
-const NOT_LAID = ['escape-2'];
 /** The painted keys that wait for a word of the rules (fox.ts, its head): shown on `gored`, `shied` and `spilled` alone. */
 const WAIT = [...['gore-recovery', 'headoff', 'rider-caltrop-strike', 'rider-caltrop-recovery'].flatMap((c) => Array.from({ length: keys[c]! }, (_, k) => `${c}-${k + 1}`))];
 
@@ -301,6 +303,21 @@ describe('the Fox Plunder-Rider\'s painter', () => {
   const held = new Set(part.frames.map((f) => `${P}/${f.name}`));
   held.add(SHADOW_FRAME);
   const item = (over: Record<string, unknown>): WorldItem => ({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: body.id, form: 'boss', t: 0, value: 1, flags: FLAG.flash, speed: kit.runLs, ...over } as WorldItem);
+
+  it('waves through the gate when the scene retains the previous act on the leaving body', () => {
+    const paint = LINES.find(line => line.look === body.id)!.painter(name => held.has(name) ? { wL: 1, hL: 2, ax: 0.5, ay: 0.9 } : null);
+    for (const picture of [1, 2]) for (const flags of [0, FLAG.leaving]) {
+      const laid: string[] = [];
+      paint(item({ state: 'gate', stateSince: T0, flags, picture, t: HALF }), {
+        now: T0 + times.hold + loop, picture: (name: string) => { laid.push(name); },
+      } as unknown as WorldSink);
+      if (flags === FLAG.leaving) {
+        expect(laid).toContain(`${P}/escape-3`);
+        expect(laid).toContain(`${P}/edge-escape-3`);
+        expect(laid.some(name => name.startsWith(`${P}/move-`))).toBe(false);
+      } else expect(laid).not.toContain(`${P}/escape-3`);
+    }
+  });
 
   it('asks only for frames the part holds through every state, and lays the shadow, each layer with its edge and each layer\'s shape of a hit', () => {
     const asked = new Set<string>();
@@ -346,7 +363,7 @@ describe('the Fox Plunder-Rider\'s painter', () => {
       expect(held.has(name)).toBe(true);
     }
     const painted = part.frames.map((f) => f.name).filter((n) => !n.startsWith('edge-'));
-    expect(painted.filter((k) => !asked.has(`${P}/${k}`))).toEqual(NOT_LAID);
+    expect(painted.filter((k) => !asked.has(`${P}/${k}`))).toEqual([]);
     for (const k of WAIT) expect(waiting.has(k), k).toBe(true);
     expect(WAIT).toHaveLength(11);
   }, FILE_MS);

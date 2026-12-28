@@ -8,7 +8,7 @@ import { settingNumber } from '../../../../src/data';
 import { ticksOf } from '../../../../src/sim/contract/ticks';
 import { attackOf, bigPoseAt } from '../../../../src/world/bodies/big/big';
 import type { BigMoment } from '../../../../src/world/bodies/big/big';
-import { chargerGiantBody } from '../../../../src/world/bodies/big/charger';
+import { chargerGiantBody, GIANT_JUGGERNAUT_PART } from '../../../../src/world/bodies/big/charger';
 import { flankerGiantBody } from '../../../../src/world/bodies/big/flanker';
 import { giantBody } from '../../../../src/world/bodies/big/giant';
 import type { BigBody } from '../../../../src/world/bodies/big/painter';
@@ -35,6 +35,19 @@ const framesOf = (body: BigBody, moment: Partial<BigMoment>, from: number, until
   return out;
 };
 const runs = (frames: readonly string[]): string[] => frames.filter((f, k) => k === 0 || f !== frames[k - 1]);
+
+it('Iron Juggernaut strides down both lanes and saves each blow for its own finish', () => {
+  const body = chargerGiantBody(GIANT_JUGGERNAUT_PART);
+  const { ram, wallbreaker } = kitOfLand(landOf(body.id)).giant;
+  const lane = (card: typeof ram | typeof wallbreaker) => framesOf(body, { state: 'strike', card: card.code }, UNTIL - ticksOf(card.strikeS!), UNTIL);
+  const charge = lane(ram), breaker = lane(wallbreaker);
+  expect(runs(charge).slice(0, 3)).toEqual(['ram-strike-1', 'breaker-strike-1', 'ram-strike-1']);
+  expect(charge.indexOf('ram-strike-2')).toBeGreaterThan(charge.length / 2);
+  expect(charge.at(-1)).toBe('ram-strike-2');
+  expect(runs(breaker).slice(0, 3)).toEqual(['breaker-strike-1', 'ram-strike-1', 'breaker-strike-1']);
+  expect(new Set(breaker)).toEqual(new Set(['breaker-strike-1', 'ram-strike-1']));
+  expect(framesOf(body, { state: 'slam', card: wallbreaker.code }, UNTIL - ticksOf(wallbreaker.ringS), UNTIL)[0]).toBe('breaker-strike-2');
+});
 
 describe('the two giants are the bodies of the data, on the rules\' kit', () => {
   it('reads the id, the land and the radius of the data, as the Giant Boar Raider does', () => {

@@ -1237,7 +1237,11 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const carry = starter === 'greatsword' || starter === 'longbow' || starter === 'spiked_flail'
       ? `knight-${starter}` : null;
     const seated = carry && frames(`${KNIGHT}/${carry}`) ? carry : 'knight';
-    const cos = Math.cos(join.lean), sin = Math.sin(join.lean);
+    // The sword and both hands are painted into the seated key. Pivot about the
+    // saddle, including the cape attachment, edge, flash and safety rim.
+    const swing = !calm && !spent && !struck && seated === 'knight-greatsword' ? item.swordSweep ?? 0 : 0;
+    const lean = join.lean + side * swing * 0.28;
+    const cos = Math.cos(lean), sin = Math.sin(lean);
     const collar = [seat[0]! + RIG.collar[0]! * cos - RIG.collar[1]! * sin, seat[1]! + RIG.collar[0]! * sin + RIG.collar[1]! * cos];
     // All passes share these exact anchors. Add the world offset after the turn, never through w.
     const xAt = (at: readonly number[]): number => item.x + at[0]! * w + (at === collar ? pose.dx * COLLAR_SHARE : 0);
@@ -1413,7 +1417,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       if (nearWing) lay(MOUNT, nearWing[0], nearWing[1], nearWing[2]);
       if (halo) lay(MOUNT, halo[0], halo[1], halo[2]);
       lay(KNIGHT, pose.cape, collar, pose.capeRot);
-      lay(KNIGHT, seated, seat, join.lean);
+      lay(KNIGHT, seated, seat, lean);
     };
     if (hurt && pose.hurt > 0) {
       // the hurt's outline: first in the dark line's colour as far out as the dark line ends, then in the pale
@@ -1465,7 +1469,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       // AN OFFER (WingOver; a proof page's, the game gives none): the near wing once more over the cape while it swings up at a stand
       const again = proof.wingOver && nearWing && pose.halted ? (1 - up) ** proof.wingOver.ease : 0;
       if (nearWing && again > 0) rig.push([MOUNT, nearWing[0], nearWing[1], nearWing[2], false, again]);
-      rig.push([KNIGHT, seated, seat, join.lean, true]);
+      rig.push([KNIGHT, seated, seat, lean, true]);
     }
     // Part (c), THE FLECKS, each as paint and once more as light, so that it is gold on a pale floor and bright on
     // a dark one. None under Reduce Motion (BUILD-43, 5, point 3: `no fleck flies`). They are small and apart: the
