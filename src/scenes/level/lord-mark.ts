@@ -15,6 +15,9 @@ const horizonsAt = ticksOf(enemyCardNumber(horizons, 'Keys', 'time_s'));
 const doorAt = ticksOf(lordNumber(door, 'secondAt_s'));
 const horizonsEnd = ticksOf(lordNumber(horizons, 'firstEnd_s'));
 const doorEnd = ticksOf(lordNumber(door, 'firstEnd_s'));
+const needles = 'F2. Needles in the Snow, The Winter Sovereign';
+const needleHit = ticksOf(lordNumber(needles, 'hit_s'));
+const needleEnd = ticksOf(lordNumber(needles, 'end_s'));
 
 // The hazard clock covers the entire cast, including the harmless pivot.
 // The warning and ignition accent belong to each individual beam or glass instead.
@@ -48,6 +51,12 @@ function pharaohClock(it: DrawItem, h: Hazard, now?: number): void {
 /** Read the same locked parts used by each strike. Never change the saved fight. */
 export function setLordMark(it: DrawItem, h: Hazard, now?: number): void {
   it.lordMark = true;
+  // The cast clock starts at wrist drop. Keep the sight closed during
+  // descent, but time the impact and breaking ice from contact with snow.
+  if (h.card === 'F2' && h.shape.kind === 'circle') {
+    it.liveAt = h.liveAt + needleHit;
+    it.endAt = h.liveAt + needleEnd;
+  }
   if (h.card === 'A5' && h.own['dotted'] === true) it.lingeringSector = true;
   pharaohClock(it, h, now);
   const part = h.own['part'];
