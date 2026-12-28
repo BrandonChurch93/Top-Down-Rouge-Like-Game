@@ -18,6 +18,7 @@ import {
 } from './kinds';
 import type { BoardBox, CastDisc, DrawItem, ItemKind, RingGate, RingLook, SparksLie } from './kinds';
 import { setLordMark } from './lord-mark';
+import { flatRootLock } from '../../world/marks/flat-roots';
 import { BELL_LOOK, CATHEDRAL_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { dreadStandard } from './body-box';
@@ -595,6 +596,7 @@ export function numbersCut(state: State): boolean {
 }
 
 export class SceneModel {
+  private rootLock: ReturnType<typeof flatRootLock>;
   /**
    * The most the field's zoom moves in one tick (kinds.ts, fieldDriftPerTick; kit/addenda/031, rule 8): a change
    * of the rules' zoom no larger than this is a drift and no cut. 0: no such rule, and the cut's detector is
@@ -1520,6 +1522,7 @@ export class SceneModel {
 
   /** Forget everything of a run. */
   reset(): void {
+    this.rootLock = undefined;
     this.cued.length = 0;
     this.chestsHeld.length = 0;
     this.letHiddenGo();
@@ -2058,9 +2061,12 @@ export class SceneModel {
     this.cutoffArrows.tick(state.boss, now, state.boss !== null && enemyById(state, state.boss.enemyId) !== undefined);
     // The rings of the kegs and of the Great Barrel as they stand after this tick (kegs.ts): what a strike
     // said of one that is gone by then is drawn from. One that left is forgotten after the events above.
+    if (this.rootLock && (now >= this.rootLock.until || state.boss?.role !== LORD_ROLE)) this.rootLock = undefined;
     for (const [id] of this.kegRings) if (!hazardPresent(state.hazards, id)) this.kegRings.delete(id);
     for (const h of state.hazards) {
       if (h.shape.kind !== 'circle') continue;
+      if (h.card === 'W3' && h.phase !== 'spent' && state.boss?.role === LORD_ROLE &&
+        h.ownerId === state.boss.enemyId && this.rootLock?.id !== h.id) this.rootLock = flatRootLock(h);
       const look = burstOf(h);
       if (look === null) continue;
       const kept = this.kegRings.get(h.id);
@@ -4646,6 +4652,21 @@ export class SceneModel {
     // PICK (the contract and the card name no place among the floor's own things): where the Fox's dust
     // lies, under every danger mark, as ground of the floor itself. To undo: move this one line.
     if (fight) this.fightGrounds(state, fight, a, now);
+    // Spent W3 is no longer a hazard. Only the same living strike can
+    // leave the flattened roots, below all warnings and moving bodies.
+    const roots = this.rootLock;
+    if (roots && now >= roots.stateSince && now < roots.until && fight?.stage === 'fight' &&
+      fight.role === LORD_ROLE && seen(roots.x, roots.y, roots.size)) {
+      const lord = enemyById(state, fight.enemyId);
+      if (lord && !lord.gone && lord.hp > 0 && lord.act?.card === 'W3' &&
+        lord.act.state === 'strike' && lord.act.until === roots.until) {
+        const it = this.item(roots.kind, roots.id, roots.x, roots.y, roots.size);
+        it.look = roots.look;
+        it.stateSince = roots.stateSince;
+        it.until = roots.until;
+        if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
+      }
+    }
     if (fight?.stage === 'fight') {
       bossFloorCues(state, fight, this.reduceMotion, seen, (kind, id, x, y, size) => this.item(kind, id, x, y, size));
     }
