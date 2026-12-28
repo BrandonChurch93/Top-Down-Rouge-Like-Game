@@ -6,7 +6,7 @@
 import { planTable, proseNumber, settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/index';
 import type { Departure, Enemy, EnemyAct, EnemyForm, EnemyPose, PartStand, State } from '../../sim/contract/index';
-import { STATUS_FROZEN } from './kinds';
+import { bodyLook, STATUS_FROZEN } from './kinds';
 import { RATIO } from './standin-style';
 
 const CLASS_COLUMN = 'Enemy class';
@@ -327,7 +327,7 @@ interface Memo {
   heldAt: number;
   /** Whether its owner said it aloft (Enemy.pose, 'air') at the tick it was last seen alive. */
   air: boolean;
-  /** Whether it stood open at the tick it was last seen alive: its fight open on it (State.boss: `open`, and the fight's own body, `enemyId`) and its living item's word of state the opening's (STATE_OPENING). Kept for its death alone. */
+  /** Whether the last living tick showed the open cut. Kept for death alone. */
   open: boolean;
   /**
    * What a body of a fight did at that tick, as its living item said it (model.ts, the living bodies): `didIn`
@@ -453,17 +453,9 @@ export interface DeadBody {
    */
   air: boolean;
   /**
-   * Whether it died in its opening (the lead's order of Dec 8, 2026, 3:31 AM MT: "the dead item of a giant, a
-   * boss and a lord carries the state the body was in at its last step alive (at the least whether it was in
-   * its opening), in the words the scene already has"; his yes of 3:34 AM MT: "the bit open of flags"): at
-   * the last tick the scene saw it alive its fight was open on it AND its living item's word of state was
-   * the opening's (STATE_OPENING). His order of 4:45 AM MT, on the giants' painter's measure: "the scene
-   * keeps the bit for the death ONLY where the living item's state on its last step alive was the word
-   * opening"; a fight is open in an open recovery and in a wall stun too, which a living body shows by their
-   * own keys, and a death in one of those "stays the death of before". The fight's own body alone (a giant,
-   * a boss, a lord): no other body's item says the bit. An opening that began on the very tick of the death
-   * is not seen, as a Freeze is not (`frozen`, above). The scene chooses no pose: what a painter draws of it
-   * is the painter's.
+   * Whether the last living tick showed the opening. Giants, Keep bosses
+   * and lords retain the named opening only. LA2–8 field bosses also use
+   * that cut in open recoveries and the Forge Hammer's own stagger.
    */
   open: boolean;
   /**
@@ -716,7 +708,7 @@ export class BodyMoments {
       const dead: DeadBody = {
         id: d.enemyId, at: d.tick, until: d.tick + deadBodyListedTicks(by.form), x: d.pos.x, y: d.pos.y,
         radius: m.radius, body: m.body, form: m.form, tougher: m.tougher, facing: m.facing, since: m.since, hitAt: m.hitAt, flinchAt: m.flinchAt,
-        frozen: m.frozen, air: m.air, open: false, diedIn: m.didIn, didSince: m.didSince, didUntil: m.didUntil, didCard: m.didCard, didAim: m.aim, didWay: m.went, stand: m.stand,
+        frozen: m.frozen, air: m.air, open: m.open, diedIn: m.didIn, didSince: m.didSince, didUntil: m.didUntil, didCard: m.didCard, didAim: m.aim, didWay: m.went, stand: m.stand,
       };
       let at = this.dead.length;
       for (let k = 0; k < this.dead.length; k++) {
@@ -749,10 +741,18 @@ export class BodyMoments {
       m.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
       m.frozen = e.shown !== undefined && e.shown.includes(STATUS_FROZEN);
       m.air = e.pose === POSE_ALOFT;
-      // Whether it stands open: the condition of its living item's bit (model.ts, FLAG.open) and the word of
-      // the opening as that item's `state` (saidState), kept for its death.
       const fight = state.boss;
-      m.open = fight ? fight.open && fight.enemyId === e.id && saidState(e, fight) === STATE_OPENING : false;
+      const primary = fight?.enemyId === e.id && fight.open;
+      m.open = false;
+      if (fight && (primary || fight.openIds?.includes(e.id))) {
+        const pose = saidState(e, fight);
+        // The field painter uses the flag even in recovery or wall stun.
+        // The Forge Hammer opens independently of the Cannon.
+        const field = (e.form === 'boss' && e.hpClass !== 'Lord' && /^enemy_la[2-8]_/.test(bodyLook(e.body).id))
+          || (e.form === PART_FORM && bodyLook(e.body).id === 'enemy_la6_twin_forge_wardens');
+        m.open = field ? e.targetable && !m.air && e.stunUntil <= now && pose !== 'dying' && pose !== 'break'
+          : primary && pose === STATE_OPENING;
+      }
       // What a body of the fight does, as its living item says it (model.ts: the fight's pose for a body of
       // the fight, else its own act; the act's two ticks and its card), kept for its death.
       m.didIn = fight && (fight.enemyId === e.id || (fight.enemyIds !== undefined && fight.enemyIds.includes(e.id))) ? saidState(e, fight) : undefined;
