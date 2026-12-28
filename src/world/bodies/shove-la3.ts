@@ -5,7 +5,8 @@ const troll = '/enemy_la3_mire_troll';
 
 export function shoveBendLA3(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
-  if (item.card !== 'Shield Shove, Heavy Shieldbearer' || item.form !== 'regular' ||
+  if (item.form !== 'regular' && !(item.form === 'helper' && item.fieldRecruit)) return;
+  if (item.card !== 'Shield Shove, Heavy Shieldbearer' ||
     item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion) ||
     item.stateSince === undefined || item.until === undefined || sink.now === undefined) return;
   const elapsed = sink.now - item.stateSince, span = item.until - item.stateSince;

@@ -8,7 +8,8 @@ function ease(t: number) {
 
 export function shoveBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: number, _y: number,
   w: number, h: number, rot: number): PictureBend | undefined {
-  if (item.look !== 'enemy_la2_barkskin_treant' || item.form !== 'regular' ||
+  if (item.form !== 'regular' && !(item.form === 'helper' && item.fieldRecruit)) return;
+  if (item.look !== 'enemy_la2_barkskin_treant' ||
     item.card !== 'Shield Shove, Heavy Shieldbearer') return;
   if (item.deadAt !== undefined || key.endsWith('_fall') || item.flags & (FLAG.stunned | FLAG.leaving)) return;
   const { stateSince, until } = item;
