@@ -150,7 +150,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const dread = !forge && item.form === 'boss' && item.picture === 2 && !lord;
   // A Breaker's wallStun and a Runner's shied can both be real openings.
   // The fight's flag, not the pose name or the recovery timer, decides.
-  const openBoss = boss && !lord && !figure && !dead && !air &&
+  const openBoss = boss && !lord && !figure && (!dead || item.state === undefined) && !air &&
     (item.flags & FLAG.open) !== 0 && !(item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) &&
     item.state !== 'dying' && item.state !== 'break';
   const openLord = lord && !figure && !dead && (item.flags & FLAG.open) !== 0 &&
@@ -314,7 +314,9 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   // including its fall, even when only some tougher cuts are loaded.
   const veteran = item.form === 'veteran' || (item.form === 'namedElite' && (item.flags & FLAG.veteran) !== 0);
   const tier = veteran ? 'veteran' : dread ? 'dread' : usesToughField(item) ? 'tough' : null;
-  if (openBoss) {
+  // Death keeps the opening on the standing footprint only until the
+  // fallen cut replaces it. The fallen cut still gets its normal tier.
+  if (openBoss && key === baseKey) {
     // Resolve each tier independently. Missing Dread open falls back to
     // Dread standing, never a normal open or a lord's phase cut.
     const stand = dread ? baseKey.replace('/', '-dread/') : baseKey;

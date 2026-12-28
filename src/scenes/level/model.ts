@@ -5011,12 +5011,7 @@ export class SceneModel {
       // A body that died aloft says so (bodies.ts, DEAD_ALOFT: the lead's row of Dec 5, 2026, 6:00 PM MT):
       // its painter lets it fall from its flight, and one with no word died on the ground.
       if (d.air) it.state = DEAD_ALOFT;
-      // A big body that died in its opening says so (bodies.ts, DeadBody.open: the lead's order of Dec 8, 2026,
-      // 3:31 AM MT): the bit, where its living item said the bit AND the word of the opening at its last
-      // living tick (his order of 4:45 AM MT: a death in an open recovery or a wall stun lays none), so that
-      // its painter does not stand it up to die. The word of `state` is not laid: on a dead item it says
-      // 'aloft' alone (above).
-      // To undo: this one line.
+      // The last living opening survives removal. Dead state is reserved for 'aloft'.
       if (d.open) it.flags |= FLAG.open;
       // What a body of a fight did as it died (bodies.ts, DeadBody.diedIn: the lead's ct46 and ct47 of Dec 10,
       // 2026; src/contracts/world.ts at the contract builder's 55453da8, l.416 to l.428): the word of state
@@ -5469,9 +5464,7 @@ export class SceneModel {
       // src/sim/contract/types.ts l.2156 to l.2165, BossFight.openIds: "The scene flags each body in it as it
       // flags `enemyId` while `open` is true"; "a body may stand in it while `open` is false"): the same bit on
       // each body the list names, whatever `open` says. The key is absent where none stands open.
-      // PICK (the order names the living flag; DeadBody.open is the word of a death in the stand open, read
-      // from the first body's said state, bodies.ts): the dead item of a second body says no bit, as before.
-      // To undo: the list read in bodies.ts where `m.open` is set.
+      // bodies.ts retains the Forge Hammer's own bit when the pair falls.
       if (fight && fight.openIds !== undefined && fight.openIds.includes(e.id)) it.flags |= FLAG.open;
       it.flags |= this.veteranBit(state, e.form);
       it.picture = this.pictureOf(e.tougher === true, e.id, fight);
