@@ -16,7 +16,7 @@ import { paintRocRoll } from '../wastes-counter';
 import { briarSnag } from './briar-snag';
 import { CINDER_FALL } from './cinder-card';
 import { cinderAsh, cinderFall } from './cinder-fall';
-import { comingRidge } from './coming-ridge';
+import { comingRidge, packedRidge } from './coming-ridge';
 import { hartHusk } from './hart-solid';
 import { bileFade, lingeringBile } from './lingering-bile';
 import { trollBileTell } from './troll-bile';
@@ -2009,6 +2009,7 @@ function warningOf(it: WorldItem, sink: WorldSink, fade: boolean): void {
     const pale = it.look === SOLID_LOOK ? SOLID.tan : form === 'aura.howl' ? NEUTRAL.auraHowl : form === 'aura.toll' ? NEUTRAL.auraToll : aura ? NEUTRAL.aura : NEUTRAL.inner;
     // A neutral patch in its harmless fade (numbers.ts, FADE): the key of this tick, where the keys are asked.
     const key = fade && it.look === NEUTRAL_LOOK ? fadeKeyOf(it, sink.now) : -1;
+    if (packedRidge(it, into)) return;
     comingRidge(it, into);
     hartHusk(it, into);
     if (key < 0 && it.mark === 'patch') briarSnag(it, into);

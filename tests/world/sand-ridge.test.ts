@@ -7,6 +7,8 @@ import { bodyId, enemies, hostOf } from '../../src/sim/enemies/index';
 import { RIDGE_CARRIERS, ridgeSolid, ridges } from '../../src/sim/enemies/ridges';
 import { barriersStep, lowerBarrier, raiseBarrier } from '../../src/sim/field/barriers';
 import { sandRidge } from '../../src/world/floors/sand-ridge';
+import { warning } from '../../src/world/marks/paint';
+import { inPart, recorder } from './marks/raster';
 import { lookFor, register, unregister } from '../../src/world/index';
 import { drop, hold, type PackJson } from '../../src/world/sheets/pack';
 
@@ -42,7 +44,17 @@ it('closes only the real Cut-in ridge, reopening on the first frame of the flat 
         barriersStep(state, ctx);
         scene.tick(state, ctx.takeEvents());
       }
-      const rows = scene.list(state, 0).filter(v => v.what === 'ridge' && v.form !== 'foot');
+      const items = scene.list(state, 0);
+      const mark = items.find(v => v.kind === 'warning' && v.id === h.id);
+      const { sink, parts } = recorder(0, tick);
+      if (mark) warning(mark, sink);
+      // The hollow preview may not survive as a gap through a blocking crest.
+      for (const d of [-.99, 0, .99, 1.02]) {
+        const along = d * extent / half;
+        const packed = parts.some(p => inPart(p, s.x + s.hx * along, s.y + s.hy * along));
+        if (tick >= h.liveAt) expect(packed).toBe(tick < h.endAt && Math.abs(d) < 1);
+      }
+      const rows = items.filter(v => v.what === 'ridge' && v.form !== 'foot');
       const pics: Parameters<WorldSink['picture']>[] = [];
       for (const row of rows) lookFor(row.kind, row.look, row.form!)!(row, {
         now: tick, picture(...args) { pics.push(args); }, add() { throw Error('expected shipped LA4 frames'); },
