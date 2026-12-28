@@ -1320,7 +1320,9 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     };
     const farWing = lift(high.far), nearWing = lift(high.near), halo = lift(high.ring);
     let wing = '';
-    if (!species && !nearWing && holy >= RIG_WING.fromStage) {
+    // Awarded mounts share the saddle and gait keys. The folded wing is
+    // its own layer, not a replacement for the base mount painting.
+    if (!nearWing && holy >= RIG_WING.fromStage) {
       const name = `${WING}-${wingState(swept)}-horse-${pose.state}`;
       if (frames(`${MOUNT}/${name}`)) wing = name;
     }
