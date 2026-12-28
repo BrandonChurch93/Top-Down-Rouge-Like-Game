@@ -4,11 +4,30 @@ import { num } from '../../sim/enemies/reads';
 import { FLAG } from '../sheets/words';
 
 const dive = 'Dive, Flier';
+const sentinel = 'enemy_la8_winged_sentinel';
+const wingCycle = ticksOf(.52);
 const smooth = (t: number) => t*t*(3-2*t);
 
 /** Move the Sentinel's painted wing roots, not the simulation's travelling shadow. */
 export function diveBendLA8(item: WorldItem, sink: WorldSink, key: string,
   _x: number, y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  // The orbit has no act. Only bosses carry the simulation's air pose
+  // through SceneModel; regular fliers can also hover at zero speed.
+  if (!item.card && item.state === undefined) {
+    if (item.kind !== 'enemy' || item.form !== 'regular' || item.look !== sentinel ||
+        item.deadAt !== undefined || item.pale !== undefined || item.heldSince !== undefined ||
+        item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable) ||
+        sink.now === undefined) return;
+    const base = (key.startsWith('field-la8-tough/') ? 'field-la8-tough/' : 'field-la8/') + sentinel;
+    if (key !== base && key !== base+'_stride') return;
+    // Both 192 x 129 cuts fan out above the shoulder plates. Weight the
+    // tips, leaving the spear and the drifting shadow on their own path.
+    const age = sink.now - (item.since ?? 0) - (item.heldTicks ?? 0);
+    const a = 2*Math.PI*age/wingCycle + item.id;
+    const stroke = a + .35*Math.sin(a);
+    return { from: -h*(1-56/129), to: -h*(1-15/129),
+      dx: Math.sign(w)*h*.041*Math.sin(stroke), dy: -h*.118*Math.cos(stroke) };
+  }
   const tell = item.state === 'tell';
   if (item.card !== dive || (!tell && item.state !== 'strike') ||
       item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving) ||

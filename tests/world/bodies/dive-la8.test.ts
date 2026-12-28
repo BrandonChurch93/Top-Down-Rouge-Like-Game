@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { bendWeight } from '../../../src/scenes/level/bend';
+import { SceneModel } from '../../../src/scenes/level/model';
 import { sharedStatus } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { num } from '../../../src/sim/enemies/reads';
@@ -7,6 +8,52 @@ import { diveBendLA8 } from '../../../src/world/bodies/dive-la8';
 import { FLAG } from '../../../src/world/sheets/words';
 import { makeBed } from '../../sim/enemies/driver';
 import { item, recorder } from '../marks/raster';
+
+it('beats the regular Sentinel’s wings during its actual orbit and hands off to Dive', () => {
+  const bed = makeBed(undefined, undefined, 'LA8.4');
+  const { state, ctx } = bed;
+  const { x, y } = state.rider.pos;
+  const look = bodyId(bed.data, 'LA8', 'Winged Sentinel');
+  const e = bed.put(look, 'regular', { x: x-num('Dive, Flier', 'range_L')-1, y });
+  const scene = new SceneModel();
+  const base = 'field-la8/'+look;
+  const strokes: number[] = [];
+  for (let i = 0; i < ctx.ticks(3); i++) {
+    bed.step();
+    scene.tick(state, []);
+    const body = scene.list(state, 1).find(o => o.kind === 'enemy' && o.id === e.id);
+    if (!body) continue;
+    const now = state.clock.tick;
+    const draw = (o = body, key = base, width = 192/129, time = now) =>
+      diveBendLA8(o, recorder(0, time).sink, key, o.x, o.y, width, 1, 0);
+    if (body.card) {
+      expect(body).toMatchObject({ card: 'Dive, Flier', state: 'tell' });
+      expect(draw()).toBeUndefined();
+      expect(draw(body, base+'_tell')).toBeDefined();
+      break;
+    }
+    expect(e.pose).toBe('air');
+    expect(body.state).toBeUndefined();
+    expect(body.pose).toBeUndefined();
+    expect(body.speed).toBeGreaterThan(0);
+    const wing = draw()!;
+    strokes.push(wing.dy);
+    if (strokes.length > 1) continue;
+    expect(bendWeight(wing, -.35)).toBe(0);
+    expect(bendWeight(wing, -.93)).toBe(1);
+    const other = draw(body, 'field-la8-tough/'+look+'_stride', -192/129)!;
+    expect(other.dx).toBeCloseTo(-wing.dx);
+    expect(other.dy).toBe(wing.dy);
+    expect(draw({ ...body, speed: 0 })).toEqual(wing);
+    expect(draw({ ...body, heldTicks: 8 }, base, 192/129, now+8)).toEqual(wing);
+    expect(draw({ ...body, form: 'elite' })).toBeUndefined();
+    expect(draw({ ...body, flags: FLAG.reduceMotion })).toBeUndefined();
+    expect(draw({ ...body, flags: FLAG.stunned })).toBeUndefined();
+    expect(draw(body, base+'_strike')).toBeUndefined();
+  }
+  expect(e.act?.state).toBe('tell');
+  expect(Math.max(...strokes)-Math.min(...strokes)).toBeGreaterThan(.05);
+});
 
 function sentinel(tough = false) {
   const bed = makeBed(undefined, undefined, tough ? 'LA8.6' : 'LA8.4');
