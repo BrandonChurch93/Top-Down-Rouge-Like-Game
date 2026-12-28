@@ -26,7 +26,7 @@ import { lungeContact, lungeFront } from './lunge-contact';
 import { travelContact } from './travel-contact';
 import { flatRootLock } from '../../world/marks/flat-roots';
 import { CINDER_FALL } from '../../world/marks/cinder-fall';
-import { BELL_LOOK, CATHEDRAL_LOOK, FLAIL_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
+import { BELL_LOOK, CATHEDRAL_LOOK, COMET_LOOK, FLAIL_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { dreadStandard } from './body-box';
 import { bossBodyCues, bossFloorCues } from './boss-cues';
@@ -5947,7 +5947,9 @@ export class SceneModel {
     if (r.starterId === FLAIL_LOOK) {
       for (let i = underKnight; i < endOfWeapons; i++) {
         const it = this.pool[i]!;
-        if (it.look !== FLAIL_LOOK || it.shape !== 'circle') continue;
+        // Comet's thrown fireballs are circles too. Only the orbiting iron gets a chain.
+        if (it.shape !== 'circle' || it.endAt !== undefined) continue;
+        if (it.look !== FLAIL_LOOK && !(it.look === COMET_LOOK && it.size < num('f_comet_blast_radius_L'))) continue;
         it.flailRider = r;
         // An evolved pair turns one handle. Sample the first displayed ball, not a
         // separate attack clock or the sum of two opposing pulls.
