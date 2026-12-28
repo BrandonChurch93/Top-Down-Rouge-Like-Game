@@ -5,6 +5,7 @@ import { mix32 } from '../../core/rng';
 import { settingWord } from '../../data/settings';
 import { frameInfo, lay } from '../sheets/pack';
 import { keepShare } from './layout';
+import { shrineFloor } from './blackwood-shrine';
 import roads from './blackwood-roads.json';
 
 type Slab = readonly [name: string, x: number, y: number];
@@ -23,10 +24,11 @@ export const paintBlackwood: WorldPainter = (item, sink) => {
   const top = item.y - item.y2 / 2, bottom = top + item.y2;
   const keep = keepShare(sink.quality ?? settingWord('graphics_quality'));
   const pitch = base.wL;
+  const ring = item.lordRing;
   sink.add('box', item.x, item.y, item.x2 + 2 * pitch, item.y2 + 2 * pitch, 0, 0x454e54, 1);
   for (let j = Math.floor(top / pitch); j * pitch < bottom; j++) {
     for (let i = Math.floor(left / pitch); i * pitch < right; i++) {
-      sink.picture(tile, i * pitch, j * pitch, pitch, pitch, 0, dusk, 1, 0, 0);
+      sink.picture(tile, i * pitch, j * pitch, pitch, pitch, 0, ring ? 0x899bc1 : dusk, 1, 0, 0);
     }
   }
 
@@ -44,6 +46,11 @@ export const paintBlackwood: WorldPainter = (item, sink) => {
       }
     }
   }
+  // Replace the wandering path, not just the flowers, in the locked clearing.
+  if (ring) {
+    shrineFloor(item, sink, ring, figures[0]!);
+    return;
+  }
   scatter(4.6, 4, 51, 0.72 * keep, (x, y, h) => {
     lay(sink, grass + 'moss_' + h % 6, x, y, 1, !!(h & 256), (unit(h) - 0.5) * 1.4, 0xc2d2c8);
   });
@@ -59,13 +66,10 @@ export const paintBlackwood: WorldPainter = (item, sink) => {
       lay(sink, grass + name, x + dx, y + dy, 1, false, 0, 0xd4d9df);
     }
   });
-  const ring = item.lordRing;
-  const inRing = (x: number, y: number): boolean => !!ring && Math.hypot(x - ring.x, y - ring.y) <= ring.r + 0.5;
   scatter(1.24, 0.4, 74, 0.4 * keep, (x, y, h) => {
-    if (!inRing(x, y)) lay(sink, grass + 'leaf_' + h % 9, x, y, 1, false, unit(h) * Math.PI * 2, 0xd7b28c);
+    lay(sink, grass + 'leaf_' + h % 9, x, y, 1, false, unit(h) * Math.PI * 2, 0xd7b28c);
   });
   scatter(2.15, 1.2, 85, 0.48 * keep, (x, y, h) => {
-    if (inRing(x, y)) return;
     // Pairs of unlike undergrowth rather than rows of single flowers.
     lay(sink, grass + 'growth_' + h % 18, x, y, 0.6 + 0.35 * unit(h), !!(h & 64));
     if (h & 128) lay(sink, grass + 'growth_' + (h + 7) % 18, x - 0.34, y + 0.12, 0.55);
