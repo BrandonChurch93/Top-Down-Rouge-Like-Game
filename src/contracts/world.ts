@@ -1285,6 +1285,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly smashLand?: string | undefined;
   /** Skylord obstacle, from its first shadow to the last falling chip. */
   readonly dropLand?: string | undefined;
+  /** Mortarman clusters sharing this passable footprint, including this one. */
+  readonly passingClusters?: number | undefined;
   /** A Runner's live Caltrop Spill or a Marksman's live Fall Back patch. */
   readonly spillLand?: string | undefined;
   /** Only the strong Runner's live Cart Fishtail, never a lord's R4. */
