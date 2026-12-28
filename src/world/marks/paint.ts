@@ -1582,6 +1582,12 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const one = patch ? NO_CUT : oneOf(it, card, n.outsetL, spent);
   const bolt = spent || patch ? null : boltOf(it, card, n, w);
   const paint = (into: WorldSink): void => {
+    // The hit removed the danger. Keep only its low splash under the other
+    // marks, through the same terrain cuts, without a live rim or fill.
+    if (spent && it.card === CINDER_FALL && it.form === 'live') {
+      cinderFall({ ...it, seen: undefined }, into);
+      return;
+    }
     if (!spent && it.form === 'live' && card.kind === 'lane' && hingeLine(it) && hingeStrike(it, card, into, n, w)) return;
     if (spent) paintSpent(card, into);
     else if (card.kind === 'wedge' && firstLightPreview(it)) previewCone(card, into, n, w);

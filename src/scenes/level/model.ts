@@ -24,6 +24,7 @@ import { fieldContact } from './field-contact';
 import { lungeContact, lungeFront } from './lunge-contact';
 import { travelContact } from './travel-contact';
 import { flatRootLock } from '../../world/marks/flat-roots';
+import { CINDER_FALL } from '../../world/marks/cinder-fall';
 import { BELL_LOOK, CATHEDRAL_LOOK, FLAIL_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { dreadStandard } from './body-box';
@@ -706,6 +707,9 @@ export class SceneModel {
   private readonly rowFigures: { x: number; y: number; r: number; look: string; facing: 1 | -1; form: EnemyForm }[] = [];
   /** The land rules' patches that fade after their live time (patch-fades.ts; the mapper's row O1898): the scene's own copies, moved once a tick. */
   private readonly patchFades = new PatchFades();
+  // One Cinder per corpse. Only the scene keeps a consumed impact; never
+  // extend its place in the rules' hazard list or the land's pulse cap.
+  private readonly cinders = new Map<number, Hazard>();
   /** The rolling kegs (kegs.ts, rollOf), by their hazard: the tick told, how far the front was along the lane then and at the tick before. */
   private readonly kegRolls = new Map<number, { tick: number; flown: number; before: number }>();
   /**
@@ -1600,6 +1604,7 @@ export class SceneModel {
     this.kegRolls.clear();
     this.censerRolled.tick = -1;
     this.patchFades.reset();
+    this.cinders.clear();
     this.clips.clear();
     this.shadows.clear();
     this.firstWalls.clear();
@@ -2077,6 +2082,18 @@ export class SceneModel {
     // The rings of the kegs and of the Great Barrel as they stand after this tick (kegs.ts): what a strike
     // said of one that is gone by then is drawn from. One that left is forgotten after the events above.
     if (this.rootLock && (now >= this.rootLock.until || state.boss?.role !== LORD_ROLE)) this.rootLock = undefined;
+    for (const [owner, h] of this.cinders) {
+      if (now >= h.endAt || state.run.end || events.some(e => e.type === 'fieldCleared' ||
+          e.type === 'ringLocked' || e.type === 'ringFell' || e.type === 'bossKilled' || e.type === 'revived')) {
+        this.cinders.delete(owner);
+      } else if (!seenSpent(h) && !hazardPresent(state.hazards, h.id)) {
+        // Cleanup removes even a first-tick hit before list(). A cancelled
+        // tell has no matching Graze and must never flash at the deadline.
+        if (now >= h.liveAt && events.some(e => e.type === 'riderHit' && e.from === owner && e.attack === h.attack)) {
+          this.cinders.set(owner, { ...h, phase: 'live', seen: 'spent' });
+        } else this.cinders.delete(owner);
+      }
+    }
     for (const [id] of this.kegRings) if (!hazardPresent(state.hazards, id)) this.kegRings.delete(id);
     while (this.shardStops.length && this.shardStops[0]!.at + this.shardLife <= now) this.shardStops.shift();
     for (const h of state.hazards) {
@@ -2087,6 +2104,9 @@ export class SceneModel {
         this.shardStops.push({ id: this.nextEffectId++, at: h.endAt, x: x1, y: y1, r });
       }
       if (h.shape.kind !== 'circle') continue;
+      if (h.card === CINDER_FALL && h.effect === undefined && h.phase !== 'spent' && !this.cinders.has(h.ownerId)) {
+        this.cinders.set(h.ownerId, { ...h });
+      }
       if (h.card === 'W3' && h.phase !== 'spent' && state.boss?.role === LORD_ROLE &&
         h.ownerId === state.boss.enemyId && this.rootLock?.id !== h.id) this.rootLock = flatRootLock(h);
       const look = burstOf(h);
@@ -4724,6 +4744,10 @@ export class SceneModel {
     // PICK (the contract and the card name no place among the floor's own things): where the Fox's dust
     // lies, under every danger mark, as ground of the floor itself. To undo: move this one line.
     if (fight) this.fightGrounds(state, fight, a, now);
+    for (const h of this.cinders.values()) {
+      if (seenSpent(h) && now >= h.liveAt && now < h.endAt && h.shape.kind === 'circle' &&
+          seen(h.shape.x, h.shape.y, h.shape.r)) this.hazard(h, now, a, false, state.enemies);
+    }
     for (const seed of hartSeeds(fight, now)) {
       if (seen(seed.x, seed.y, seed.size)) Object.assign(this.item('warning', seed.id, seed.x, seed.y, seed.size), seed, { paintCut: this.fenceStands ? this.fenceCut : undefined });
     }
