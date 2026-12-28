@@ -48,13 +48,22 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const elite = item.form === 'elite' || item.form === 'namedElite' || item.form === 'veteran';
   const big = item.form === 'boss' || item.form === 'giant' || item.form === 'lord';
   const lord = item.form === 'lord' || (item.form === 'boss' && item.size >= s.lordRadius);
-  // The scene supplies BossFight.phase as picture for lords, including the fall.
-  // Resolve at draw time: neither the cached painter nor missing art pins a phase.
+  // The scene omits picture for phase one. A lord's entry warning is 'entry';
+  // only the attack telegraph is 'tell'. Keep the base foot pivot during it.
+  let anchor = frame;
   if (lord && (item.picture === 2 || item.picture === 3)) {
     const phaseKey = key + '_phase' + item.picture;
     const cut = frameInfo(phaseKey);
     if (cut && cut.w > 0 && cut.h > 0) {
       key = phaseKey;
+      frame = cut;
+      anchor = cut;
+    }
+  } else if (lord && !dead && item.state === 'tell' && (item.picture === undefined || item.picture === 1)) {
+    const tellKey = key + '_tell';
+    const cut = frameInfo(tellKey);
+    if (cut && cut.w > 0 && cut.h > 0) {
+      key = tellKey;
       frame = cut;
     }
   }
@@ -143,12 +152,12 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       }
     }
   }
-  sink.picture(key, x, y, w, h, rot, frozenOf(item) ? iceTint() : 0xffffff, alpha, frame.ax, frame.ay);
+  sink.picture(key, x, y, w, h, rot, frozenOf(item) ? iceTint() : 0xffffff, alpha, anchor.ax, anchor.ay);
   if (item.flags & (FLAG.flash | FLAG.hitTint)) {
     const hit = hitLookOf(sink.flashing, item.form);
     const capped = hit === 'tint' || quiet || (item.flags & FLAG.hitTint) !== 0;
     if (hit !== 'none' && (!capped || item.hitAt === undefined || now - item.hitAt < s.hit.ticks)) {
-      sink.shapeOf?.(key, x, y, w, h, rot, s.hit.rgb, alpha * (capped ? s.hit.alpha : HIT_LOOK.onAlpha), frame.ax, frame.ay);
+      sink.shapeOf?.(key, x, y, w, h, rot, s.hit.rgb, alpha * (capped ? s.hit.alpha : HIT_LOOK.onAlpha), anchor.ax, anchor.ay);
     }
   }
   // The scene's frozen/thawed status item owns the crystal around this box.
