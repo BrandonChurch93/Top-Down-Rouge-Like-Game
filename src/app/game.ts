@@ -2295,7 +2295,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
       if (scene.root.visible && drawnFor !== null && drawnFor.lay !== core.layout()) {
         const still = core.stilled();
         drawnFor = { lay: core.layout(), alpha: drawnFor.alpha };
-        if (still !== null) scene.draw(still, drawnFor.alpha);
+        if (still !== null) scene.draw(still, drawnFor.alpha, core.ui().look);
       }
       refresh();
       showScreen();
@@ -2341,7 +2341,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     tellSinceEnd(scene as TakesSinceEnd, core.sinceEnd());
     // The lost-controller prompt over live play halts the field (O1734, the sixth screen; src/app/world.ts
     // `tellFieldHalted`): told before each drawing, so no run begun anew keeps a word of the last.
-    tellFieldHalted(scene as TakesFieldHalted, core.state(), core.ui());
+    const fieldUi = core.ui();
+    tellFieldHalted(scene as TakesFieldHalted, core.state(), fieldUi);
     tellCovered(scene, laidNow, core.layout()); // O2577: the box of the run's clock, so that the scene draws what stands under it thin (src/app/world.ts `tellCovered`).
     // (After a lost card's return the world waits for the land's sheets to be loaded again: `world.returning`.)
     const shown = state !== null && !world.entering() && !world.returning();
@@ -2349,10 +2350,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // ONCE A PICTURE OF A RIDE, after its steps and before the scene is drawn: the world's door is tended with
     // the page's word that the standing screen rests (src/app/rest-word.ts; src/app/world.ts `tend`: the sheets
     // it gives back go to the card in this picture). A picture the field is not shown in rests nothing.
-    const rest = shown ? restNow(state, { ui: core.ui() }, wholeBefore) : null;
+    const rest = shown ? restNow(state, { ui: fieldUi }, wholeBefore) : null;
     wholeBefore = rest !== null && rest.whole;
     if (rest !== null) world.tend(state!, rest.atRest);
-    if (shown) scene.draw(state, alpha);
+    if (shown) scene.draw(state, alpha, fieldUi.look);
     if (shown) drawnFor = { lay: core.layout(), alpha };
     showScreen(normal && shown);
   }

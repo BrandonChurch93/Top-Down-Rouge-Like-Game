@@ -298,11 +298,40 @@ export function newSaveView(tab: string): OutfitView {
   return { gold: null, tab, picked: null, owned: [], cleared: {}, deeds: {}, worn: {} };
 }
 
+// The composed layouts use generic knight art for Original Colours and Knight's Plate.
+// Bind the actual stock keys after laying the grid, including picture-only phone tiles.
+function paintOutfit(elements: LayoutElement[], view: OutfitView): void {
+  const picked = pickedOf(view);
+  if (!picked) return;
+  const original = wornOf(view, 'armour')?.id ?? 'armour_default';
+  const picture = (id: string): string => `art/cache/${id === 'dye_default' ? original : id}.webp`;
+  for (const tile of tilesOf(elements)) {
+    const id = idOn(tile);
+    if (!id) continue;
+    for (const child of kids(tile)) if (child.picture) child.picture = picture(id);
+  }
+  const art = elements.find(el => el.name.startsWith(STANDS.outfitter.art));
+  if (!art) return;
+  art.name = STANDS.outfitter.art + picked.id;
+  art.picture = picture(picked.id);
+  art.fit = 'contain';
+  // One painted profile per look. Foreshorten on the turn, keeping its feet on the plinth.
+  if (!art.box || !turnOf(view)) return;
+  const [x, y, w, h] = art.box;
+  const yaw = turnOf(view) * Math.PI / 180;
+  const scale = 0.91 + 0.09 * Math.cos(yaw);
+  art.box = [x + w * ((1 - scale) / 2 + 0.04 * Math.sin(yaw)), y + h * (1 - scale), w * scale, h * scale];
+}
+
 // A file is composed on one tab, so the new save is shown on the tab the file is composed on.
 const laid: Binder = (elements, ctx) => {
   const given = viewIn<OutfitView>(ctx), tab = tabOn(elements);
   const sibling = (moment: string): LayoutFile | null => ctx.sibling?.(moment) ?? null;
-  if (given !== undefined) show(elements, given, sibling, ctx.file); else if (tab !== undefined) show(elements, newSaveView(tab), sibling, ctx.file);
+  const view = given ?? (tab === undefined ? undefined : newSaveView(tab));
+  if (!view) return;
+  // Keep the front's picture slot, never the composed placeholder for an unpainted angle.
+  show(elements, { ...view, turn: 0 }, sibling, ctx.file);
+  paintOutfit(elements, view);
 };
 /** The binder the page calls: what `laid` lays, and the wallet's pill as wide as the gold it shows (./g2/wallet.ts). */
 // The pointed rules are laid from the kit, once, after every other hand (./g2/pointed.ts; row O2373).

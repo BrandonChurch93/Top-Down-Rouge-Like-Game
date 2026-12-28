@@ -2843,10 +2843,39 @@ export function build(root = ROOT, given = {}) {
     sheets,
     frames,
   };
+  addMenuScenes(root, register, pack, files);
   files.set('pack.json', Buffer.from(json(pack)));
   let bytes = 0;
   for (const b of files.values()) bytes += b.length;
   return { register, files, faults, bytes, sources, asCut, was: wasOf, whole: wholeOf };
+}
+
+// Ship the existing family cuts intact. The forge can also open from Defeat;
+// the Stable is a menu only. Never load another window's painting.
+export function addMenuScenes(root, register, pack, files) {
+  const families = { wide: 'computer', sideways: 'sideways_phone', upright: 'upright_phone' };
+  for (const folder of ['stall', 'forge']) {
+    const stable = folder === 'stall';
+    const hold = stable ? 'menus' : 'over';
+    const asked_by = stable ? ['stable'] : ['buy_confirm', 'refund_confirm', 'upgrades'];
+    const cuts = readJson(join(root, SRC, folder, 'trial.json')).parts;
+    for (const [name, row] of Object.entries(cuts)) {
+      const suffix = name.split('.').at(-1);
+      const window = families[suffix] ?? suffix;
+      const file = `kit/${name}.webp`;
+      const bytes = readFileSync(join(root, row.from));
+      const hash = sha256(bytes);
+      files.set(file, bytes);
+      register.parts[name] = { ...row, file, hold, window, asked_by };
+      register.originals[row.from] = pack.originals[row.from] = hash;
+      const sheet = pack.frames[`${name}/whole`]?.sheet ?? pack.sheets.length;
+      pack.sheets[sheet] = { file, bytes: bytes.length, sha256: hash, hold, window };
+      pack.frames[`${name}/whole`] = { sheet, ...row.frame, from: [row.from] };
+    }
+  }
+  const bytes = Buffer.from(json(register));
+  files.set('kit/register.json', bytes);
+  Object.assign(pack.sheets.find(s => s.file === 'kit/register.json'), { bytes: bytes.length, sha256: sha256(bytes) });
 }
 
 const walk = (dir, under = '') => (existsSync(dir) ? readdirSync(dir).sort().flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n), `${under}${n}/`) : [`${under}${n}`])) : []);
