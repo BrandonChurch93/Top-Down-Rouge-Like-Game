@@ -1,6 +1,6 @@
 // The painted rider: the knight on the Destrier, laid in layers in the place of the scene's stand-in
 // (kind `rider`). Painted keys: the horse's body and legs (six of a gallop, two of a halt, two of the rear of
-// the death moment), the mane and the tail (three each), the knight's upper body with his lance (one), his fall
+// the death moment), the mane and the tail (three each), the knight's upper body with his starter, his fall
 // (two), the cape streaming (three) and hanging (three); kit/03 l.96, game-plan/ENEMIES-animation.md l.36. The code picks the keys by the tick of the rules
 // and by the rider's speed, lifts and leans the knight with the horse's stride, mirrors and squashes the turn
 // (`facing_flip_s`), throws him back on a hit (`rider_hit_recoil_L` over `rider_hit_recoil_s`), and lays the
@@ -1213,6 +1213,11 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const bend: PictureBend | undefined = pose.dx || pose.dy
       ? { dx: pose.dx, dy: pose.dy, from: 0, to: HELM_Y, ...(Math.abs(w) === 1 ? { seated: true as const } : {}) } : undefined;
     const seat = [join.seat[0]!, join.seat[1]! - join.rise];
+    // All seated passes use the same silhouette. The original key carries the lance.
+    const starter = item.starterId;
+    const carry = starter === 'greatsword' || starter === 'longbow' || starter === 'spiked_flail'
+      ? `knight-${starter}` : null;
+    const seated = carry && frames(`${KNIGHT}/${carry}`) ? carry : 'knight';
     const cos = Math.cos(join.lean), sin = Math.sin(join.lean);
     const collar = [seat[0]! + RIG.collar[0]! * cos - RIG.collar[1]! * sin, seat[1]! + RIG.collar[0]! * sin + RIG.collar[1]! * cos];
     // All passes share these exact anchors. Add the world offset after the turn, never through w.
@@ -1352,7 +1357,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       if (whole) {
         const made = sink.shapeOf ? frames(`${part}/${key}`) : null;
         if (made && sink.shapeOf) {
-          if (bend && part === KNIGHT && key === 'knight') {
+          if (bend && part === KNIGHT && key === seated) {
             sink.shapeOf(`${part}/${key}`, x, y, made.wL * w, made.hL, rot * side, tint, share, made.ax, made.ay, add, bend);
           } else {
             sink.shapeOf(`${part}/${key}`, x, y, made.wL * w, made.hL, rot * side, tint, share, made.ax, made.ay, add);
@@ -1381,7 +1386,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       if (nearWing) lay(MOUNT, nearWing[0], nearWing[1], nearWing[2]);
       if (halo) lay(MOUNT, halo[0], halo[1], halo[2]);
       lay(KNIGHT, pose.cape, collar, pose.capeRot);
-      lay(KNIGHT, 'knight', seat, join.lean);
+      lay(KNIGHT, seated, seat, join.lean);
     };
     if (hurt && pose.hurt > 0) {
       // the hurt's outline: first in the dark line's colour as far out as the dark line ends, then in the pale
@@ -1433,7 +1438,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       // AN OFFER (WingOver; a proof page's, the game gives none): the near wing once more over the cape while it swings up at a stand
       const again = proof.wingOver && nearWing && pose.halted ? (1 - up) ** proof.wingOver.ease : 0;
       if (nearWing && again > 0) rig.push([MOUNT, nearWing[0], nearWing[1], nearWing[2], false, again]);
-      rig.push([KNIGHT, 'knight', seat, join.lean, true]);
+      rig.push([KNIGHT, seated, seat, join.lean, true]);
     }
     // Part (c), THE FLECKS, each as paint and once more as light, so that it is gold on a pale floor and bright on
     // a dark one. None under Reduce Motion (BUILD-43, 5, point 3: `no fleck flies`). They are small and apart: the

@@ -364,6 +364,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly gaitFrom?: number | undefined;
   /** Knight only: the mount chosen at Ride. Mutation stages remain in look. */
   readonly mountId?: string | undefined;
+  /** Knight only: the weapon equipped at Ride, independent of later pickups. */
+  readonly starterId?: string | undefined;
   /**
    * kind solid: the tick a lord's ring cleared it (kit/addenda/009-a-lords-ring.md, rule 2: it blocks nobody
    * from that tick). Absent on a solid that stands and on every other kind. The scene lists a cleared solid
