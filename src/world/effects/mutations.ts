@@ -27,7 +27,7 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { flareShare, paintUnder } from './flare';
 import { PART as GREATSWORD_PART, SWING } from './greatsword';
-import { BELL_PART, CENSER, CENSER_PART } from './open';
+import { BELL_PART, CENSER, CENSER_PART, CURSE_PART } from './open';
 import { clipShareOf, shareOf } from './steel';
 import { listed } from './weapons';
 import frostPlaces from './frost.json';
@@ -1166,6 +1166,19 @@ export function sporePuff(book: FrameBook, settings: SettingsOf, radiusL: number
     if (!(most > 0)) return;
     const curls = alpha * most * PUFF.body;
     sink.picture(PUFF_FRAME, item.x, item.y, smoke.wL * k, smoke.hL * k, rot, PUFF.tint, curls, smoke.ax, smoke.ay, false);
+    // Blightborn marks, but does not hit. Join only the recipients recorded at death, even if
+    // the rider is standing on the corpse. No strike, additive light or second death burst.
+    if (item.cast?.length) {
+      const key = `${CURSE_PART}/vine`;
+      const vine = book(key);
+      if (vine) for (const target of item.cast) {
+        const dx = target.x - item.x, dy = target.y - item.y;
+        const length = Math.hypot(dx, dy);
+        if (!length) continue;
+        sink.picture(key, item.x + dx / 2, item.y + dy / 2, length, vine.hL * Math.min(1, length / vine.wL),
+          Math.atan2(dy, dx), WHITE, alpha * most, vine.ax, vine.ay, false);
+      }
+    }
     if (Math.hypot(item.x2 - item.x, item.y2 - item.y) <= item.size * PUFF.own) return;
     // the stain: in as the bright moment on the body goes, out with the shown life; under the cap with the curls
     const shown = clamp01(t / PUFF.stainBy) * (1 - t) * Math.min(1, settings(sink).brightness);
