@@ -15,6 +15,8 @@ it('a gate during Glacier Draws In cannot start Phase III attacks outside the ne
   const outside = { ...r.state.rider.pos };
   expect(Math.hypot(outside.x - ring.x, outside.y - ring.y)).toBeGreaterThan(rim);
   r.strike();
+  // The hit cancels F3 before the next movement tick can refresh its brackets.
+  expect(signs()).toMatchObject([{ look: 'neutral', x: ring.x, y: ring.y, size: ring.r, size2: rim }]);
   const end = r.own().until;
   for (let i = r.state.clock.tick; i <= end; i++) expect(r.step('out')).toBe(r.held());
   expect(r.body().targetable).toBe(false);
