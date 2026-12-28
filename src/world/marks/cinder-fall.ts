@@ -2,12 +2,12 @@ import type { WorldItem, WorldSink } from '../../contracts/world';
 import { chevronStep, paintNumbers, REDUCE_MOTION_BIT } from './numbers';
 import { widths } from './paint';
 
-const card = 'Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger';
+export const CINDER_FALL = 'Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger';
 
 /** LA6 corpse pulse. The landing mark owns the fill, timer, both rims and
  * terrain cuts. Only the three coals and their low impact go into its sink. */
 export function cinderFall(it: WorldItem, sink: WorldSink): void {
-  if (it.kind !== 'hazard' || it.card !== card || it.seen === 'spent' || it.line || it.edges ||
+  if (it.kind !== 'hazard' || it.card !== CINDER_FALL || it.seen === 'spent' || it.line || it.edges ||
       (it.form !== 'tell' && it.form !== 'live')) return;
   const { x, y, size, liveAt, endAt } = it;
   const live = it.form === 'live';
