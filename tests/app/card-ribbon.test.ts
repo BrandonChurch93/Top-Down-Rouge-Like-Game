@@ -20,6 +20,9 @@
 // The hands and the builds are MADE as tests/app/hand-told.test.ts makes them; what a card tells is asked of the
 // rules' door. No item, rank, word, width or place is typed here.
 import '../ui/fit/limit-loop';
+import { statSync } from 'node:fs';
+import { pctOf } from '../../src/ui/chest-extras';
+import { RIDES_LOOP_MS } from '../ui/fit/patience';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { settingNumber, weapons } from '../../src/data/index';
 import { itemCard } from '../../src/sim/cards/hand';
@@ -35,7 +38,7 @@ import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { widths, wordWidth } from '../../src/ui/own-words';
 import { FAMILIES, textScales } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
-import { layoutFile, makeCore, toHand } from './helpers';
+import { composed, layoutFile, makeCore, toHand } from './helpers';
 
 /** The kit's ribbon (the register's row; STAND-INS.md l.312) and the shapes that lay it (RULES.md l.107). */
 const RIBBON = 'ribbon.card';
@@ -115,6 +118,63 @@ const scenes: Scene[] = [
 
 describe('the state tag of a Level Up card is the kit\'s ribbon on the iPad and the computer, as wide as its word asks (level_up.131, R209)', () => {
   beforeAll(() => widths());
+
+  // Y16879: the ordinary first deal, not the builds made below. Two wide rows
+  // and a short one prove this is one decision for the hand, not per card.
+  for (const window of ['wide', 'ipad']) for (const scale of textScales()) {
+    it(`${window} at ${scale}: the first deal keeps its complete centred rows on shipped plates`, () => {
+      const core = makeCore(window);
+      core.setTextSize(pctOf(scale));
+      toHand(core);
+      expect(core.screen().moment).toBe('hand_standard');
+      const family = core.layout().family;
+      expect(RIBBON_SHAPES).toContain(family);
+      const file = layoutFile('level_up', 'hand_standard', family, scale);
+      const samples = cardsOf(file.elements);
+      const all = cardsOf(bound('level_up', file, core.state(), core.ui(), true).elements);
+      const cards = all.filter(card => card.name !== 'card pane');
+      const weapon = ['run.card.badge_weapon', NEW, level.MUTATION_TAG];
+      expect(cards.map(c => tagsOf(c).map(t => t.text_key))).toEqual([weapon, weapon, ['run.card.badge_relic', NEW]]);
+      const gaps = samples.map(c => {
+        const [a, b] = tagsOf(c);
+        return b!.box![X]! - right(a!);
+      });
+      const over = cards.map((c, i) => rowAsRibbons(tagsOf(c), file, gaps[i]!) > c.box![WIDTH]! + HAIR);
+      const dark = pctOf(scale) === (family === 'ipad' ? 125 : 150);
+      expect(over).toEqual([dark, dark, false]);
+      const pill = 'pill.dark.plain';
+      for (const [i, card] of cards.entries()) {
+        const tags = tagsOf(card);
+        const margin = tags[0]!.box![X]!;
+        expect(margin).toBeGreaterThan(0);
+        const other = card.box![WIDTH]! - right(tags.at(-1)!);
+        expect(other).toBeGreaterThan(0);
+        // R209 keeps the file's own middle (a quarter point off centre on
+        // computer at normal size). The dark rows have equal margins.
+        const source = tagsOf(samples[i]!);
+        expect(margin + right(tags.at(-1)!)).toBeCloseTo(source[0]!.box![X]! + right(source.at(-1)!));
+        if (dark) expect(other).toBeCloseTo(margin);
+        for (const [j, tag] of tags.entries()) {
+          expect(tag.part).toBe(j === 0 || dark ? pill : RIBBON);
+          expect(tag.box![WIDTH]!).toBeGreaterThan(groupOf(tag, file));
+          expect(tag.box![HEIGHT]).toBe(tagsOf(samples[i]!)[0]!.box![HEIGHT]);
+          if (j) expect(tag.box![X]! - right(tags[j - 1]!)).toBeCloseTo(gaps[i]!);
+          if (tag.text_key === level.MUTATION_TAG) expect(tag.icon).toBe(dark ? 'icon.horseshoe' : 'icon.horseshoe.ink');
+        }
+      }
+      const plates = composed(core).items.flatMap(item => {
+        if (item.kind === 'text' || !item.piece || item.alpha <= 0 || ![pill, RIBBON].includes(item.piece.part)) return [];
+        const drawn = lay(COMMITTED, item.piece, item.rect);
+        if (drawn.kind !== 'slices') throw new Error(item.piece.part + ': ' + drawn.kind);
+        expect(statSync(new URL('../../public/' + drawn.address, import.meta.url)).size).toBeGreaterThan(0);
+        return [item.piece.part];
+      });
+      const count = (name: string) => plates.filter(p => p === name).length;
+      // The large-text iPad includes the focused card's detail pane too.
+      expect(count(RIBBON)).toBe(dark ? 0 : all.flatMap(tagsOf).length - all.length);
+      expect(count(pill)).toBeGreaterThanOrEqual(dark ? all.flatMap(tagsOf).length : all.length);
+    }, RIDES_LOOP_MS);
+  }
 
   it('the register holds the ribbon as a plate with its face and the face\'s inset, and the binder names the part it lays', () => {
     expect(row, RIBBON).toBeDefined();

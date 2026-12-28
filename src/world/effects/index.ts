@@ -9,7 +9,7 @@
 import * as world from '../index';
 import * as bodies from '../bodies/index';
 import type { WorldKind, WorldPainter } from '../../contracts/world';
-import { behaviourAttackNumber, enemyAttackNumber, enemyCardNumber, kitCardDurationS, kitCardNumber, kitNumber, proseNumber, settingNumber, settingNumbers } from '../../data/index';
+import { behaviourAttackNumber, enemyAttackNumber, enemyCardNumber, kitCardDurationS, kitCardNumber, kitNumber, proseNumber, settingNumber, settingNumbers, weapons } from '../../data/index';
 import type { BehaviourAttackCard, EnemyAttackCard } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { eliteClipTable, regularClipTable } from '../bodies/plan';
@@ -257,7 +257,7 @@ export function shapeFacts(): ShapeFacts {
  * THE SAINT'S RAY HAS LEFT IT, base and evolved together, by the lead's RULE 24 of Dec 9, 2026, 1:08 PM MT ("(1)
  * YOU DECIDE INSIDE YOUR OWN PIECE by the kit and the plan: looks inside your files"; "(4) ... A question of
  * yours still open with me that lies inside your piece: your own pick stands, build on it"): MY PICK, written in
- * work/reports/effects_painter.md. It lays no frame of a pack (tests/world/effects/ray.test.ts holds it).
+ * work/reports/effects_painter.md. The common glint now rides the beam (tests/world/effects/ray-cast.test.ts).
  * THE PYRE NOVA HAS LEFT IT, base and evolved together, as built (the lead's fx20 of Dec 9, 2026, 1:51 PM MT:
  * "THE PYRE NOVA: my hold is lifted; your pick stands (it leaves the list as built, one sha with its test and a
  * sheet from the pack, after the Ray)"). Its two pictures, the one-sided flame and the Fireball's embers, stand
@@ -371,7 +371,7 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
       partRadiusL: settingNumber(FALCON_PART_SETTING), hitTicks: ticksOf(settingNumber('w_falcons_hit_s')), bellRadiusL: settingNumber(BELL_PART_SETTING),
       sky: bellBolt(book, s, settingNumber(BELL_PART_SETTING), bellLifeTicks()), crown: stormSparks(book, s), boltRadiusL: settingNumber(EAGLE_BOLT_SETTING),
     }),
-    ray: (s) => saintsRay(s),
+    ray: (s) => saintsRay(book, s),
     snare: (s) => ironSnare(book, s, {
       most: settingNumber('weapon_ground_alpha_max'), trapRadiusL: settingNumber(SNARE_PART_SETTING), mawRadiusL: settingNumber(MAW_PART_SETTING),
       armTicks: ticksOf(proseNumber('w_snares_armed_after_s')), hitTicks: ticksOf(settingNumber('w_snares_hit_s')),
@@ -614,10 +614,18 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // and what his mutations leave on the ground and in the air (kit/03-METHOD.md l.103), on their shapes.
   // A look that waits on the lead's look is not handed over (WAITS_ON_A_LOOK).
   const lines = [...weaponLines(frameInfo), ...mutationLines(frameInfo)].filter((l) => !WAITS_ON_A_LOOK.includes(l.look));
+  let evolvedLines = 0;
   for (const l of lines) {
     paint(PACK, 'shape', l.look, any, l.painter);
     // a form with a painter of its own (ShapeLine.forms): the register finds it before the look's
     for (const [form, painter] of Object.entries(l.forms ?? {})) paint(PACK, 'shape', l.look, form, painter);
+    // The armoury owns the evolved effect id. Its family still owns the streamed sheets;
+    // share the actual form painter, including its dimInMark flag (notably the Eagles).
+    const evolved = evolvedLook(l.look);
+    if (evolved) {
+      paint(PACK, 'shape', evolved, 'evolved', l.forms?.evolved ?? l.painter);
+      evolvedLines++;
+    }
   }
   // The scene's line from the knight to each hit stood "for every weapon's swing, shot and area, which the
   // frozen contract gives the scene no way to see" (src/scenes/level/STAND-INS.md l.25). The scene sees them
@@ -707,8 +715,13 @@ export function installEffects(register: Sheets = world as Sheets): number {
   // a line is one painter for every form and one more for each form it names a painter of its own for (the
   // Storm Falcons' evolved form, the first such line the register is handed: until it left the list of looks
   // that wait, `lines.length` answered the same)
-  const shapeLines = lines.reduce((n, l) => n + 1 + Object.keys(l.forms ?? {}).length, 0);
+  const shapeLines = lines.reduce((n, l) => n + 1 + Object.keys(l.forms ?? {}).length, evolvedLines);
   return DEATH_AND_HIT_LINES + shapeLines + 1 + RING_LOOKS.length + 1 + 1 + 1 + KEG_LOOKS.length + 1 + 2 + 1 + DEAD_FUSE_LOOKS.length + STRAY_LOOKS.length + 1 + GREAT_LOOKS.length + STATUS_LOOKS.length + 1 + 1 + 1 + 1 + 1;
+}
+
+/** A cast keeps its family's simulation id even after evolution. Fusions have their own look already. */
+export function evolvedLook(family: string): string | undefined {
+  return weapons[family]?.armoury?.['Evolved ID'];
 }
 
 export { PART };
