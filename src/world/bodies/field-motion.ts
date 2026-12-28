@@ -56,7 +56,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const canTell = lord ? item.picture === undefined || item.picture === 1
     : item.form === 'boss' || ((item.form === 'regular' || elite) && !(item.flags & FLAG.leaving));
   let anchor = frame;
-  if (lord && (item.picture === 2 || item.picture === 3)) {
+  const phasedLord = lord && (item.picture === 2 || item.picture === 3);
+  if (phasedLord) {
     const phaseKey = key + '_phase' + item.picture;
     const cut = frameInfo(phaseKey);
     if (cut && cut.w > 0 && cut.h > 0) {
@@ -108,6 +109,18 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     }
     if (dead) alpha *= 1 - (lord ? clamp(age / life) : clamp((fall - 0.4) / 0.6));
   } else if (!held) {
+    const striking = item.state === 'strike' || item.state === 'charge' || item.state === 'slam';
+    // A single-tick release can pass between draws, or go straight from tell to recovery.
+    const release = (item.state === 'recover' || item.state === 'recovery')
+      && item.stateSince !== undefined && elapsed >= 0 && elapsed < 6;
+    if ((striking || release) && !phasedLord && !(item.flags & FLAG.leaving)) {
+      const strikeKey = baseKey + '_strike';
+      const cut = frameInfo(strikeKey);
+      if (cut && cut.w > 0 && cut.h > 0) {
+        key = strikeKey;
+        frame = cut;
+      }
+    }
     const speed = item.speed ?? 0;
     const seconds = (now - (item.since ?? 0) - (item.heldTicks ?? 0)) / s.hz;
     const beat = seconds * Math.PI * 2 * (speed > 0 ? Math.min(4, 1.6 + speed * 0.34) : 0.68) + item.id * 2.4;
@@ -122,7 +135,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       const load = Math.min(1, phase * 1.4);
       lean = -0.16 * load;
       stretch -= 0.12 * load;
-    } else if (item.state === 'strike' || item.state === 'charge' || item.state === 'slam') {
+    } else if (striking) {
       lean = 0.24 - 0.13 * phase;
       stretch += 0.07 * (1 - phase);
     } else if (item.state === 'recover' || item.state === 'recovery' || item.state === 'recoil') {
