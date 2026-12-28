@@ -41,12 +41,18 @@ export function rangedLA8(item: WorldItem, sink: WorldSink, key: string,
     part('diamond', u, v, .076, length, tough ? ivory : amber, tilt);
     part('diamond', u, v, .048*charge, length*.78, hot, tilt);
     if (tell) {
-      // One chime across the existing rim, never close its top notch.
-      const spread = quiet ? .26 : .10+.32*t;
-      for (const side of [-1, 1]) {
-        const rise = Math.sqrt(1-(spread/.45)**2);
-        part('diamond', .5+side*spread, .093+.073*rise, .056, .036, hot, -side*.35);
-      }
+      // The Cantor has no ground line. Seat the chime on the inner lip
+      // facing the locked bolt, not on both sides of the halo. Both cuts
+      // centre the oval at (29.5,18) of 59x192. Unlean the ray, not the
+      // painted socket; a mirrored body must never mirror the world aim.
+      const a = item.angle, local = a-rot;
+      const radius = 1/Math.hypot(Math.cos(local)/(.425*w), Math.sin(local)/(.071*h));
+      const reach = radius*(quiet ? .72 : .54+.26*Math.min(1, t*1.5));
+      const cx = x + h*(1-18/192)*s + reach*Math.cos(a);
+      const cy = y - h*(1-18/192)*c + reach*Math.sin(a);
+      const length = h*(quiet ? .116 : .09+.043*t);
+      sink.add('diamond', cx, cy, length+.03*h, .071*h, a, ink, 1);
+      sink.add('diamond', cx, cy, length, .048*h, a, hot, 1);
     }
     return;
   }

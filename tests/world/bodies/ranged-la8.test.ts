@@ -1,10 +1,44 @@
 import { expect, it } from 'vitest';
+import { SceneModel } from '../../../src/scenes/level/model';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { num } from '../../../src/sim/enemies/reads';
 import { rangedLA8 } from '../../../src/world/bodies/ranged-la8';
 import { FLAG } from '../../../src/world/sheets/words';
-import { makeBed } from '../../sim/enemies/driver';
+import { hazardsOf, makeBed } from '../../sim/enemies/driver';
 import { item, recorder } from '../marks/raster';
+
+it('aims the unmarked Cantor chime along the actual locked bolt after a sidestep', () => {
+  const bed = makeBed(undefined, undefined, 'LA8.2'), scene = new SceneModel();
+  const rider = bed.state.rider.pos;
+  const card = 'Single Bolt, Skirmisher';
+  const distance = (num(card, 'range_L')+num(card, 'rangeFrom_L'))/2;
+  const e = bed.put(bodyId(bed.data, 'LA8', 'Choir Cantor'), 'regular',
+    { x: rider.x+.15, y: rider.y+distance });
+  e.slowMult = 0;
+  for (let i = 0; i < bed.ctx.ticks(3) && !e.act; i++) bed.step();
+  const act = e.act!;
+  expect(act.state).toBe('tell');
+  function glint(w: number, rot: number, tough: boolean) {
+    scene.tick(bed.state, []);
+    const body = scene.list(bed.state, 1).find(o => o.kind === 'enemy' && o.id === e.id)!;
+    const { sink, parts } = recorder(0, bed.state.clock.tick);
+    const key = (tough ? 'field-la8-tough/' : 'field-la8/')+body.look+'_tell';
+    rangedLA8(body, sink, key, 0, 0, w, 1, rot);
+    const p = parts.at(-1)!;
+    const dx = p.x-(1-18/192)*Math.sin(rot), dy = p.y+(1-18/192)*Math.cos(rot);
+    expect(Math.hypot(dx, dy)).toBeLessThan(.071);
+    expect(hazardsOf(bed, e)).toHaveLength(0);
+    return Math.atan2(dy, dx);
+  }
+  const lock = glint(59/192, 0, false);
+  rider.x += 1;
+  bed.step(act.until-bed.state.clock.tick-1);
+  expect(glint(-59/192, .16, true)).toBeCloseTo(lock);
+  bed.step();
+  const shot = hazardsOf(bed, e).find(h => h.phase === 'live')!;
+  expect(lock).toBeCloseTo(-Math.PI/2);
+  expect(Math.atan2(shot.own['vy'] as number, shot.own['vx'] as number)).toBeCloseTo(lock);
+});
 
 function primed(cantor: boolean) {
   const bed = makeBed(undefined, undefined, cantor ? 'LA8.2' : 'LA8.6');
