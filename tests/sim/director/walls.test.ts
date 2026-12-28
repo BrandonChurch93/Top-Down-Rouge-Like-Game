@@ -15,6 +15,7 @@ import { EVENT_KINDS, FILE_KEY, GOLD_EVENT, bodyRadius, eliteSlots, fileBody, go
 import { SWEEP_EDGES, pickSweep, planSweep, sweepBody, sweepLaneWidthL } from '../../../src/sim/director/sweep';
 import { makeBed, mine } from './driver';
 import type { Bed } from './driver';
+import { field } from '../../../src/sim/field/index';
 
 /** What the rounding may leave: a bound of the arithmetic, no number of the game. */
 const ROUND = 1e-9;
@@ -508,6 +509,32 @@ describe('the walls\' seam: an event on a level with walls', () => {
     const end = landR + ringR + GAP;
     expect(insideBounds(b, rider.x + Math.cos(gap) * end, rider.y + Math.sin(gap) * end, GAP / (1 + 1))).toBe(true);
     expect(insideBounds(b, rider.x + end, rider.y, GAP / (1 + 1))).toBe(false);
+  });
+
+  it('keeps the warned LA5.9 exit rideable when the rider backs against a pillar during the tell', () => {
+    const bed = makeBed({ start: { level: 'LA5.9' }, modules: { field } });
+    bed.steps(1);
+    noEvents(bed);
+    const { state } = bed;
+    const own = ownOf(state);
+    own.next['ring'] = state.clock.wave / bed.sim.data.stepHz;
+    bed.steps(1);
+    const ring = own.pending.find(p => p.kind === 'ring')!;
+    const pillars = state.field.solids!.filter(s => s.class === 'pillar');
+    const pillar = pillars[0]!.shape;
+    const rider = state.rider.pos;
+    const aim = Math.atan2(pillar.y - rider.y, pillar.x - rider.x);
+    ring.angle = aim;
+    const offset = pillar.r + (riderR + GAP / 2) / 2;
+    rider.x = pillar.x - offset * Math.cos(aim);
+    rider.y = pillar.y - offset * Math.sin(aim);
+    bed.steps(bed.sim.ctx.ticks(settingNumber('ev_ring_warn_s')) - 1);
+    const mark = state.hazards.find(h => h.id === ring.marks[0])!;
+    const gap = mark.own['gapDir'] as number;
+    const far = (mark.own['landR'] as number) + ringR + GAP;
+    expect(firstHit(pillars, rider.x, rider.y, rider.x + far * Math.cos(gap), rider.y + far * Math.sin(gap), riderR)).toBeNull();
+    bed.steps(1);
+    expect(turn(gap, gapOf(state))).toBeLessThan(ROUND);
   });
 
   it('the gap never lies behind a pillar: with a pillar in the lane of the drawn gap, the gap is laid where its lane from the knight meets none', () => {

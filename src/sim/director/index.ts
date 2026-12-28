@@ -859,11 +859,22 @@ function ringAsk(state: State, ctx: Ctx, p: Pending, r: number, size: number): R
   const centre = { x: state.rider.pos.x, y: state.rider.pos.y };
   const reach = ringReach(state, ctx, r);
   const gapL = ctx.data.number('ev_ring_gap_L');
+  const obstacles = solidsOf(state).filter(s => stopsGround(s) && !stopsFlier(s));
   return {
     centre, reach, size, r, gapL, drawn: p.angle,
     free: (place) => insideWalls(state, place, r) && freeAt(state, ctx, place, r),
     floor: (from, to, half) => insideWalls(state, from, half) && insideWalls(state, to, half),
-    clear: (from, to, half) => firstHit(solidsOf(state).filter((solid) => stopsGround(solid) && !stopsFlier(solid)), from.x, from.y, to.x, to.y, half) === null,
+    clear: (from, to, half) => {
+      // The exit starts at the rider, not behind them. Near a pillar the round
+      // back cap of firstHit can otherwise reject every bearing at t=0, leaving
+      // the ring to fall back to its drawn direction straight through the pillar.
+      const dx = to.x - from.x, dy = to.y - from.y;
+      const length = hypot(dx, dy);
+      const ahead = obstacles.filter(({ class: kind, shape }) =>
+        kind !== 'pillar' || shape.kind !== 'circle' ||
+        (shape.x - from.x) * dx + (shape.y - from.y) * dy > -shape.r * length);
+      return firstHit(ahead, from.x, from.y, to.x, to.y, half) === null;
+    },
   };
 }
 
