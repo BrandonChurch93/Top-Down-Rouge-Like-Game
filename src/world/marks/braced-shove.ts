@@ -1,6 +1,10 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { REDUCE_MOTION_BIT } from './numbers';
 import type { Card } from './shapes';
+import { shoveLA2 } from './shove-la2';
+import { shoveLA3 } from './shove-la3';
+import { shoveLA4 } from './shove-la4';
+import { shoveLA7 } from './shove-la7';
 
 // Stamp, punch, lean through, drop the lower corner. The bearer stays planted.
 const keys = [
@@ -15,17 +19,72 @@ export function bracedShove(it: WorldItem, card: Card, sink: WorldSink): void {
     liveAt === undefined || endAt === undefined || now === undefined || !(now >= liveAt && now < endAt)) return;
   const { x, y, r, dir } = card;
   const t = it.flags & REDUCE_MOTION_BIT ? .5 : (now - liveAt) / (endAt - liveAt);
-  const [push, drop, tilt] = keys[Math.min(3, Math.floor(t * 4))]!;
+  const beat = Math.min(3, Math.floor(t * 4));
+  const [push, drop, tilt] = keys[beat]!;
   // Mirror across the charge axis so the reinforced heel stays low in either facing.
   const u = Math.cos(dir), v = Math.sin(dir), side = u < 0 ? -1 : 1;
   const cx = x + r * (u * push - v * side * drop), cy = y + r * (v * push + u * side * drop);
   const turn = dir + side * tilt, c = Math.cos(turn), s = Math.sin(turn);
+  // These four giants carry the same shields as their elite counterparts.
+  // Reuse just the face at elite scale, never the giant's travel or mark.
+  switch (it.contactLand) {
+    case 'LA2': return shoveLA2(sink, cx, cy, turn, r * .61, beat / 3);
+    case 'LA3': return shoveLA3(sink, cx, cy, turn, r * .57, beat / 3);
+    case 'LA4': return shoveLA4(sink, cx, cy, turn, r * .51, beat / 3);
+    case 'LA7': return shoveLA7(sink, cx, cy, turn, r * .61, beat / 3);
+  }
   function plate(a: number, b: number, w: number, h: number, colour: number, angle = 0): void {
     sink.add('box', cx + r * (c*a - s*b*side), cy + r * (s*a + c*b*side),
       r*w, r*h, turn + side * angle, colour, 1);
   }
-  // EN1 Ogre-Knight: bound planks, ochre chevron, rivets in both straps.
   const ink = 0x160f0c;
+  if (it.contactLand === 'LA5') {
+    // Huskarl: frost clings to the round timber rim, not the iron boss.
+    function round(w: number, h: number, colour: number): void {
+      sink.add('disc', cx, cy, r*w, r*h, turn, colour, 1);
+    }
+    round(.179, .276, ink);
+    round(.16, .257, 0x80a4b9);
+    round(.137, .223, 0xd7f4f8);
+    round(.119, .201, 0x644636);
+    for (const sign of [-1, 1]) {
+      plate(.054 * sign, 0, .018, .334, 0x342427);
+      plate(.128 * sign, -.087, .038, .089, 0xf2ffff, .24 * sign);
+    }
+    round(.06, .084, ink);
+    round(.043, .065, 0xae9781);
+    return;
+  }
+  if (it.contactLand === 'LA6' || it.contactLand === 'LA8') {
+    const ash = it.contactLand === 'LA6';
+    function tower(w: number, h: number, tip: number, colour: number): void {
+      plate(0, 0, w, h, colour);
+      for (const sign of [-1, 1]) {
+        const dy = side * sign * (h / 2 + tip / 2 - .008);
+        sink.add('tri', cx - r*s*dy, cy + r*c*dy, r*tip, r*w, turn + side*sign*Math.PI/2, colour, 1);
+      }
+    }
+    tower(.306, .452, .072, ink);
+    tower(.273, .42, .064, ash ? 0x967660 : 0xc29157);
+    tower(.211, .364, .052, ash ? 0x29252d : 0x39313a);
+    if (ash) {
+      // Narrow molten fissures, no wash on the surrounding ground.
+      plate(-.048, -.069, .146, .025, 0xf69d3e, -.57);
+      plate(.058, -.087, .109, .022, 0xffcc6a, .34);
+      plate(.025, -.008, .021, .187, 0xf29c3b, -.14);
+      plate(-.021, .123, .146, .026, 0xfac457, -.69);
+    } else {
+      // Praetor: recessed four-point star in dark bronze.
+      for (const sign of [-1, 1]) {
+        const gold = sign < 0 ? 0xf1ce8a : 0x9c6e3e;
+        const dy = side * sign * .078, dx = sign * .051;
+        sink.add('tri', cx - r*s*dy, cy + r*c*dy, .156*r, .082*r, turn + side*sign*Math.PI/2, gold, 1);
+        sink.add('tri', cx + r*c*dx, cy + r*s*dx, .102*r, .082*r, turn + (sign < 0 ? Math.PI : 0), gold, 1);
+      }
+    }
+    return;
+  }
+  // EN1 Ogre-Knight: bound planks, ochre chevron, rivets in both straps.
   plate(0, 0, .30, .57, ink);
   plate(0, 0, .26, .53, 0x756456);
   plate(0, -.009, .222, .394, 0x75482a);
