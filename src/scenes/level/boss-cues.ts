@@ -33,7 +33,7 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
   const now = state.clock.tick;
   if (it.look === 'enemy_la6_twin_forge_wardens') forgePose(it, fight, e);
   if (fight.own['warlord.la6']) it.emptyBanner = emptyBanner(fight, e, now);
-  else if (state.meta.level.land === 3 && e.form === 'helper') it.emptyBanner = captainMuster(state, e);
+  else if (e.form === 'helper' && fight.own['warlord']) it.emptyBanner = captainMuster(state, e);
   if (it.look === 'enemy_la2_dire_wolf') it.wolfCount = wolfCount(state, e);
   if (e.form === 'helper' && fight.own['bombardier.la4']) {
     const t = cinderHuskOf(state, e.id, alpha);
