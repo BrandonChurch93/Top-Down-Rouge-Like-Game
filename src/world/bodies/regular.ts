@@ -9,6 +9,7 @@ import { FLAG } from '../index';
 import type { BodyClips, Moment } from './clip';
 import { APART_SHARE, clipsOf, frameOf, keyShareOf, poseAt, sweepClipsOf } from './clip';
 import { mixRgb } from './colour';
+import { chestOver } from './looter';
 import { FLASH, flashFrom } from './flash';
 import { glassStands, holdEndAt, iceOverMark, iceTint, iceVeil, layIce, noteBody } from './ice';
 import { ELITE_CLASS, HIT_LOOK, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, flierClipTable, heavyClipTable, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
@@ -141,7 +142,7 @@ export function regularBody(id: string, part: string, elite = false, veteran = f
   const clips = elite ? clipsOf(body, eliteClipTable(), undefined, true, true)
     : body.sweep !== undefined ? sweepClipsOf(body)
     : clipsOf(body, body.flier ? flierClipTable() : body.heavy ? heavyClipTable() : regularClipTable());
-  const over = sightOver(part);
+  const over = chestOver(part) ?? sightOver(part);
   return { id, part, clips, drawnL: drawnLengthL(elite ? ELITE_CLASS : body.drawnClass), elite, veteran: elite && veteran, ...(body.sweep !== undefined ? { turned: true } : {}), ...(over !== undefined ? { over } : {}) };
 }
 
