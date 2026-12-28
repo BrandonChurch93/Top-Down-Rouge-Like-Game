@@ -859,11 +859,22 @@ function ringAsk(state: State, ctx: Ctx, p: Pending, r: number, size: number): R
   const centre = { x: state.rider.pos.x, y: state.rider.pos.y };
   const reach = ringReach(state, ctx, r);
   const gapL = ctx.data.number('ev_ring_gap_L');
+  const obstacles = solidsOf(state).filter(s => stopsGround(s) && !stopsFlier(s));
+  // During a tell the rider can move closer to a pillar than half the gap.
+  // firstHit then reports contact at t=0 in every direction, so the planner
+  // falls back to the drawn gap even through stone. Permit peeling away
+  // from that pillar only; a straight ray can never approach it again.
+  const beside = p.marks.length ? obstacles.filter(s => s.class === 'pillar' && s.shape.kind === 'circle' &&
+    hypot(centre.x - s.shape.x, centre.y - s.shape.y) < s.shape.r + gapL / 2) : [];
   return {
     centre, reach, size, r, gapL, drawn: p.angle,
     free: (place) => insideWalls(state, place, r) && freeAt(state, ctx, place, r),
     floor: (from, to, half) => insideWalls(state, from, half) && insideWalls(state, to, half),
-    clear: (from, to, half) => firstHit(solidsOf(state).filter((solid) => stopsGround(solid) && !stopsFlier(solid)), from.x, from.y, to.x, to.y, half) === null,
+    clear: (from, to, half) => {
+      const ahead = beside.length ? obstacles.filter(s => !beside.includes(s) ||
+        (s.shape.x - from.x) * (to.x - from.x) + (s.shape.y - from.y) * (to.y - from.y) > 0) : obstacles;
+      return firstHit(ahead, from.x, from.y, to.x, to.y, half) === null;
+    },
   };
 }
 
