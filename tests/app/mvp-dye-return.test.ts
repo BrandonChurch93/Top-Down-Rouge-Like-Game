@@ -1,0 +1,50 @@
+import '../ui/fit/limit-loop';
+import { expect, it } from 'vitest';
+import { createCore } from '../../src/app/core';
+import { createSaves, memoryDoor } from '../../src/app/save/index';
+import { START } from '../../src/ui/binders/land_view';
+import { OUTFITTER } from '../../src/ui/binders/loadout';
+import { LEVEL_SELECT, STORE } from '../../src/ui/binders/main_menu';
+import { EQUIP, lookControl } from '../../src/ui/binders/outfitter';
+import { BUY, itemOf, tabControl, tileControl } from '../../src/ui/binders/store';
+import { MAIN_MENU } from '../../src/ui/binders/title';
+import { ENTER } from '../../src/ui/binders/world_map';
+import { composed, quietField, SEED, toDefeat, windowOf } from './helpers';
+import { browser, turn } from './save/web';
+
+it('keeps a confirmed dye purchase through immediate tab freeze and lets the new tab equip it', async () => {
+  const web = browser(), tab = web.tab(), store = new Map<string, string>();
+  const saves = createSaves({ door: memoryDoor(store), tabs: tab.tabs });
+  await saves.open();
+  const options = { window: windowOf('wide'), seed: SEED, modules: quietField, resultLeftOpen: true };
+  const core = createCore({ ...options, saves });
+  const dye = 'dye_steel', price = itemOf(dye)!.price!;
+  expect(price).toBeGreaterThan(0);
+  core.act('menu.title.ride');
+  core.step();
+  core.state()!.gold.collected = Math.ceil(2 * price / core.data.number('gold_kept_on_death'));
+  toDefeat(core);
+  await saves.retry();
+  core.step();
+  const earned = saves.account().gold;
+  expect(earned).toBeGreaterThanOrEqual(price);
+  for (const id of ['run.result.main_menu', STORE, tabControl('dyes')]) expect(core.act(id), id).not.toBe('none');
+  expect(composed(core).controls.some(c => c.id === tileControl(dye) && c.enabled)).toBe(true);
+  for (const id of [tileControl(dye), BUY, 'menu.store.buy.confirm']) expect(core.act(id), id).not.toBe('none');
+  tab.freeze();
+  await turn();
+  const disk = new Map(store);
+  tab.end();
+  expect(saves.account().unlocks.cosmetics).toContain(dye);
+  expect(saves.account().gold).toBe(earned - price);
+  const fresh = createSaves({ door: memoryDoor(disk), tabs: web.tab().tabs });
+  await fresh.open();
+  expect.soft(fresh.account().unlocks.cosmetics).toContain(dye);
+  expect.soft(fresh.account().gold).toBe(earned - price);
+  const reopened = createCore({ ...options, saves: fresh });
+  for (const id of [MAIN_MENU, LEVEL_SELECT, ENTER, START, OUTFITTER, tabControl('dyes'), lookControl(dye)]) {
+    expect(reopened.act(id), id).not.toBe('none');
+  }
+  reopened.act(EQUIP);
+  expect(fresh.account().look.Dyes).toBe(dye);
+});
