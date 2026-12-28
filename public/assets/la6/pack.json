@@ -172,6 +172,14 @@
    "height": 516,
    "bytes": 242964,
    "sha256": "825963dbe68669540fedd1185d8451279c302847767ff4d62e77c5a87c473d07"
+  },
+  {
+   "file": "field-la6-dread.webp",
+   "group": "field-dread",
+   "width": 1304,
+   "height": 1677,
+   "bytes": 2206066,
+   "sha256": "93c7439d6c6e5863b79d7650bdfe358ba50001723294df94f485a0e98f045bf7"
   }
  ],
  "parts": {
@@ -227,6 +235,11 @@
    "edge": "baked"
   },
   "finale-la6": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "field-la6-dread": {
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
@@ -5841,6 +5854,366 @@
     "pipeline/art/finale_la6.py",
     "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3.png"
    ]
+  },
+  "field-la6-dread/enemy_la6_basalt_behemoth": {
+   "sheet": 22,
+   "x": 3,
+   "y": 3,
+   "w": 297,
+   "h": 320,
+   "wL": 3.014174,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_basalt_behemoth.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_basalt_behemoth_fall": {
+   "sheet": 22,
+   "x": 306,
+   "y": 3,
+   "w": 297,
+   "h": 320,
+   "wL": 3.014174,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_basalt_behemoth_fall.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_basalt_behemoth_strike": {
+   "sheet": 22,
+   "x": 609,
+   "y": 3,
+   "w": 297,
+   "h": 320,
+   "wL": 3.014174,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_basalt_behemoth_strike.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_basalt_behemoth_tell": {
+   "sheet": 22,
+   "x": 912,
+   "y": 3,
+   "w": 297,
+   "h": 320,
+   "wL": 3.014174,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_basalt_behemoth_tell.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_marshal_of_ruin": {
+   "sheet": 22,
+   "x": 3,
+   "y": 329,
+   "w": 214,
+   "h": 320,
+   "wL": 2.171829,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_marshal_of_ruin.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_marshal_of_ruin_fall": {
+   "sheet": 22,
+   "x": 223,
+   "y": 329,
+   "w": 214,
+   "h": 320,
+   "wL": 2.171829,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_marshal_of_ruin_fall.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_marshal_of_ruin_strike": {
+   "sheet": 22,
+   "x": 443,
+   "y": 329,
+   "w": 214,
+   "h": 320,
+   "wL": 2.171829,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_marshal_of_ruin_strike.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_marshal_of_ruin_tell": {
+   "sheet": 22,
+   "x": 663,
+   "y": 329,
+   "w": 214,
+   "h": 320,
+   "wL": 2.171829,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_marshal_of_ruin_tell.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_ashen_tithe_rider": {
+   "sheet": 22,
+   "x": 883,
+   "y": 329,
+   "w": 320,
+   "h": 273,
+   "wL": 3.247595,
+   "hL": 2.770605,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_ashen_tithe_rider.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_ashen_tithe_rider_fall": {
+   "sheet": 22,
+   "x": 3,
+   "y": 655,
+   "w": 320,
+   "h": 273,
+   "wL": 3.247595,
+   "hL": 2.770605,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_ashen_tithe_rider_fall.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_ashen_tithe_rider_strike": {
+   "sheet": 22,
+   "x": 329,
+   "y": 655,
+   "w": 320,
+   "h": 273,
+   "wL": 3.247595,
+   "hL": 2.770605,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_ashen_tithe_rider_strike.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_ashen_tithe_rider_tell": {
+   "sheet": 22,
+   "x": 655,
+   "y": 655,
+   "w": 320,
+   "h": 273,
+   "wL": 3.247595,
+   "hL": 2.770605,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_ashen_tithe_rider_tell.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_ruin_arbalester": {
+   "sheet": 22,
+   "x": 981,
+   "y": 655,
+   "w": 320,
+   "h": 268,
+   "wL": 3.247595,
+   "hL": 2.719861,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_ruin_arbalester.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_ruin_arbalester_fall": {
+   "sheet": 22,
+   "x": 3,
+   "y": 934,
+   "w": 320,
+   "h": 268,
+   "wL": 3.247595,
+   "hL": 2.719861,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_ruin_arbalester_fall.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_ruin_arbalester_strike": {
+   "sheet": 22,
+   "x": 329,
+   "y": 934,
+   "w": 320,
+   "h": 268,
+   "wL": 3.247595,
+   "hL": 2.719861,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_ruin_arbalester_strike.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_ruin_arbalester_tell": {
+   "sheet": 22,
+   "x": 655,
+   "y": 934,
+   "w": 320,
+   "h": 268,
+   "wL": 3.247595,
+   "hL": 2.719861,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_ruin_arbalester_tell.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_twin_forge_wardens": {
+   "sheet": 22,
+   "x": 981,
+   "y": 934,
+   "w": 320,
+   "h": 247,
+   "wL": 3.247595,
+   "hL": 2.506738,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_twin_forge_wardens.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_twin_forge_wardens_fall": {
+   "sheet": 22,
+   "x": 3,
+   "y": 1208,
+   "w": 320,
+   "h": 247,
+   "wL": 3.247595,
+   "hL": 2.506738,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_twin_forge_wardens_fall.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_twin_forge_wardens_strike": {
+   "sheet": 22,
+   "x": 329,
+   "y": 1208,
+   "w": 320,
+   "h": 247,
+   "wL": 3.247595,
+   "hL": 2.506738,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_twin_forge_wardens_strike.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_twin_forge_wardens_tell": {
+   "sheet": 22,
+   "x": 655,
+   "y": 1208,
+   "w": 320,
+   "h": 247,
+   "wL": 3.247595,
+   "hL": 2.506738,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_twin_forge_wardens_tell.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_ember_wyrm": {
+   "sheet": 22,
+   "x": 981,
+   "y": 1208,
+   "w": 320,
+   "h": 213,
+   "wL": 3.247595,
+   "hL": 2.161681,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_ember_wyrm.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_ember_wyrm_fall": {
+   "sheet": 22,
+   "x": 3,
+   "y": 1461,
+   "w": 320,
+   "h": 213,
+   "wL": 3.247595,
+   "hL": 2.161681,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_ember_wyrm_fall.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_ember_wyrm_strike": {
+   "sheet": 22,
+   "x": 329,
+   "y": 1461,
+   "w": 320,
+   "h": 213,
+   "wL": 3.247595,
+   "hL": 2.161681,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_ember_wyrm_strike.png"
+   ]
+  },
+  "field-la6-dread/enemy_la6_ember_wyrm_tell": {
+   "sheet": 22,
+   "x": 655,
+   "y": 1461,
+   "w": 320,
+   "h": 213,
+   "wL": 3.247595,
+   "hL": 2.161681,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la6.py",
+    "assets-src/field-la6/chiefs/enemy_la6_ember_wyrm_tell.png"
+   ]
   }
  },
  "looks": [
@@ -6372,7 +6745,8 @@
   "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3_tell.png": "c71f45a6f88d12d1119b9122b1ecb13b9ebb6410914be79d2c3961adf17e86d2",
   "pipeline/art/tough_la6.py": "89032e57d95d0606a831c72cc19d2ebeb3934a2728ad6a8ed8162b94dbf4a112",
   "pipeline/art/arena_la6.py": "02117ad70cf385338be6d55971546dc7991f173b5ddefbbb362de08a2b80c974",
-  "pipeline/art/finale_la6.py": "f3708fdaaed2f3565fc62d5a92e68318601727735b772fd0ba6e063f45ed1578"
+  "pipeline/art/finale_la6.py": "f3708fdaaed2f3565fc62d5a92e68318601727735b772fd0ba6e063f45ed1578",
+  "pipeline/art/dread_la6.py": "68d4884ece207b25ad946664d5ba7fe77ecf4fe6a7ef04ad05b0ffe844fd6f0a"
  },
  "originals": {
   "assets-src/body-la6-giant-ash-thrall/original/t1_cryrecovery.png": "74303619cad115bc1b629a35418299af01b786f9cc5796a4fe96899f00014019",
@@ -6516,7 +6890,8 @@
   "assets-src/field-la6/chiefs/enemy_la6_the_ashen_monarch_phase3_tell.png": "c71f45a6f88d12d1119b9122b1ecb13b9ebb6410914be79d2c3961adf17e86d2",
   "pipeline/art/tough_la6.py": "89032e57d95d0606a831c72cc19d2ebeb3934a2728ad6a8ed8162b94dbf4a112",
   "pipeline/art/arena_la6.py": "02117ad70cf385338be6d55971546dc7991f173b5ddefbbb362de08a2b80c974",
-  "pipeline/art/finale_la6.py": "f3708fdaaed2f3565fc62d5a92e68318601727735b772fd0ba6e063f45ed1578"
+  "pipeline/art/finale_la6.py": "f3708fdaaed2f3565fc62d5a92e68318601727735b772fd0ba6e063f45ed1578",
+  "pipeline/art/dread_la6.py": "68d4884ece207b25ad946664d5ba7fe77ecf4fe6a7ef04ad05b0ffe844fd6f0a"
  },
  "groups": {
   "body-la6-giant-ash-thrall": {
@@ -6563,7 +6938,16 @@
     21
    ],
    "memoryBytes": 1345728
+  },
+  "field-dread": {
+   "parts": [
+    "field-la6-dread"
+   ],
+   "sheets": [
+    22
+   ],
+   "memoryBytes": 8747232
   }
  },
- "memoryBytes": 62548560
+ "memoryBytes": 71295792
 }

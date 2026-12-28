@@ -172,6 +172,14 @@
    "height": 834,
    "bytes": 471998,
    "sha256": "8b61a766ef3e8e9c7b28bce5fd5016f56e32086e5b18872ec74d78e375440b76"
+  },
+  {
+   "file": "field-la5-dread.webp",
+   "group": "field-dread",
+   "width": 1304,
+   "height": 1634,
+   "bytes": 2045214,
+   "sha256": "a0a26c4222c1d95c85dbab4196b9dea2590271aa821ddde33729d4a5cafd2194"
   }
  ],
  "parts": {
@@ -227,6 +235,11 @@
    "edge": "baked"
   },
   "finale-la5": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "field-la5-dread": {
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
@@ -5793,6 +5806,366 @@
     "pipeline/art/finale_la5.py",
     "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3.png"
    ]
+  },
+  "field-la5-dread/enemy_la5_frostbow_draugr": {
+   "sheet": 22,
+   "x": 3,
+   "y": 3,
+   "w": 294,
+   "h": 320,
+   "wL": 2.983728,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_frostbow_draugr.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_frostbow_draugr_fall": {
+   "sheet": 22,
+   "x": 303,
+   "y": 3,
+   "w": 294,
+   "h": 320,
+   "wL": 2.983728,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_frostbow_draugr_fall.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_frostbow_draugr_strike": {
+   "sheet": 22,
+   "x": 603,
+   "y": 3,
+   "w": 294,
+   "h": 320,
+   "wL": 2.983728,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_frostbow_draugr_strike.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_frostbow_draugr_tell": {
+   "sheet": 22,
+   "x": 903,
+   "y": 3,
+   "w": 294,
+   "h": 320,
+   "wL": 2.983728,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_frostbow_draugr_tell.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_avalanche_ettin": {
+   "sheet": 22,
+   "x": 3,
+   "y": 329,
+   "w": 284,
+   "h": 320,
+   "wL": 2.882241,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_avalanche_ettin.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_avalanche_ettin_fall": {
+   "sheet": 22,
+   "x": 293,
+   "y": 329,
+   "w": 284,
+   "h": 320,
+   "wL": 2.882241,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_avalanche_ettin_fall.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_avalanche_ettin_strike": {
+   "sheet": 22,
+   "x": 583,
+   "y": 329,
+   "w": 284,
+   "h": 320,
+   "wL": 2.882241,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_avalanche_ettin_strike.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_avalanche_ettin_tell": {
+   "sheet": 22,
+   "x": 873,
+   "y": 329,
+   "w": 284,
+   "h": 320,
+   "wL": 2.882241,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_avalanche_ettin_tell.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_icebound_mortarman": {
+   "sheet": 22,
+   "x": 3,
+   "y": 655,
+   "w": 255,
+   "h": 320,
+   "wL": 2.587927,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_icebound_mortarman.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_icebound_mortarman_fall": {
+   "sheet": 22,
+   "x": 264,
+   "y": 655,
+   "w": 255,
+   "h": 320,
+   "wL": 2.587927,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_icebound_mortarman_fall.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_icebound_mortarman_strike": {
+   "sheet": 22,
+   "x": 525,
+   "y": 655,
+   "w": 255,
+   "h": 320,
+   "wL": 2.587927,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_icebound_mortarman_strike.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_icebound_mortarman_tell": {
+   "sheet": 22,
+   "x": 786,
+   "y": 655,
+   "w": 255,
+   "h": 320,
+   "wL": 2.587927,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_icebound_mortarman_tell.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_mammoth_bull": {
+   "sheet": 22,
+   "x": 3,
+   "y": 981,
+   "w": 320,
+   "h": 247,
+   "wL": 3.247595,
+   "hL": 2.506738,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_mammoth_bull.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_mammoth_bull_fall": {
+   "sheet": 22,
+   "x": 329,
+   "y": 981,
+   "w": 320,
+   "h": 247,
+   "wL": 3.247595,
+   "hL": 2.506738,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_mammoth_bull_fall.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_mammoth_bull_strike": {
+   "sheet": 22,
+   "x": 655,
+   "y": 981,
+   "w": 320,
+   "h": 247,
+   "wL": 3.247595,
+   "hL": 2.506738,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_mammoth_bull_strike.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_mammoth_bull_tell": {
+   "sheet": 22,
+   "x": 981,
+   "y": 981,
+   "w": 320,
+   "h": 247,
+   "wL": 3.247595,
+   "hL": 2.506738,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_mammoth_bull_tell.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_draugr_sled_robber": {
+   "sheet": 22,
+   "x": 3,
+   "y": 1234,
+   "w": 320,
+   "h": 212,
+   "wL": 3.247595,
+   "hL": 2.151532,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_draugr_sled_robber.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_draugr_sled_robber_fall": {
+   "sheet": 22,
+   "x": 329,
+   "y": 1234,
+   "w": 320,
+   "h": 212,
+   "wL": 3.247595,
+   "hL": 2.151532,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_draugr_sled_robber_fall.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_draugr_sled_robber_strike": {
+   "sheet": 22,
+   "x": 655,
+   "y": 1234,
+   "w": 320,
+   "h": 212,
+   "wL": 3.247595,
+   "hL": 2.151532,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_draugr_sled_robber_strike.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_draugr_sled_robber_tell": {
+   "sheet": 22,
+   "x": 981,
+   "y": 1234,
+   "w": 320,
+   "h": 212,
+   "wL": 3.247595,
+   "hL": 2.151532,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_draugr_sled_robber_tell.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_crag_wyvern_matriarch": {
+   "sheet": 22,
+   "x": 3,
+   "y": 1452,
+   "w": 320,
+   "h": 179,
+   "wL": 3.247595,
+   "hL": 1.816624,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_crag_wyvern_matriarch.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_crag_wyvern_matriarch_fall": {
+   "sheet": 22,
+   "x": 329,
+   "y": 1452,
+   "w": 320,
+   "h": 179,
+   "wL": 3.247595,
+   "hL": 1.816624,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_crag_wyvern_matriarch_fall.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_crag_wyvern_matriarch_strike": {
+   "sheet": 22,
+   "x": 655,
+   "y": 1452,
+   "w": 320,
+   "h": 179,
+   "wL": 3.247595,
+   "hL": 1.816624,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_crag_wyvern_matriarch_strike.png"
+   ]
+  },
+  "field-la5-dread/enemy_la5_crag_wyvern_matriarch_tell": {
+   "sheet": 22,
+   "x": 981,
+   "y": 1452,
+   "w": 320,
+   "h": 179,
+   "wL": 3.247595,
+   "hL": 1.816624,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la5.py",
+    "assets-src/field-la5/chiefs/enemy_la5_crag_wyvern_matriarch_tell.png"
+   ]
   }
  },
  "looks": [
@@ -6327,7 +6700,8 @@
   "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3_tell.png": "861143d0091dd7fbe7cd49bd0122ae6bd5e3a21a2378a3f01ab1eb72ebd9e5bf",
   "pipeline/art/tough_la5.py": "258233ac3db68779953f4802566327170e9c1ebbe252e8ae5acc96fb0c867ac9",
   "pipeline/art/arena_la5.py": "9067f22f28a543e486f618d2ee62af38a761087c609b77b3de7ae1940e775d51",
-  "pipeline/art/finale_la5.py": "036b9414d3da29dec8e67dc34d9bb7258edb3a630ff69ed10ef9638aa07b6c6a"
+  "pipeline/art/finale_la5.py": "036b9414d3da29dec8e67dc34d9bb7258edb3a630ff69ed10ef9638aa07b6c6a",
+  "pipeline/art/dread_la5.py": "919c381239d2bfbeb350744900d148dc24dc89a72d88a8a105d5b3ccbbea7405"
  },
  "originals": {
   "assets-src/body-la5-giant-frost-draugr/original/t1_death.png": "5c80013a15d528cd75cf5cc9fbb2b9ccc2511b30511e8f5a7ff39e61e0c38152",
@@ -6472,7 +6846,8 @@
   "assets-src/field-la5/chiefs/enemy_la5_the_winter_sovereign_phase3_tell.png": "861143d0091dd7fbe7cd49bd0122ae6bd5e3a21a2378a3f01ab1eb72ebd9e5bf",
   "pipeline/art/tough_la5.py": "258233ac3db68779953f4802566327170e9c1ebbe252e8ae5acc96fb0c867ac9",
   "pipeline/art/arena_la5.py": "9067f22f28a543e486f618d2ee62af38a761087c609b77b3de7ae1940e775d51",
-  "pipeline/art/finale_la5.py": "036b9414d3da29dec8e67dc34d9bb7258edb3a630ff69ed10ef9638aa07b6c6a"
+  "pipeline/art/finale_la5.py": "036b9414d3da29dec8e67dc34d9bb7258edb3a630ff69ed10ef9638aa07b6c6a",
+  "pipeline/art/dread_la5.py": "919c381239d2bfbeb350744900d148dc24dc89a72d88a8a105d5b3ccbbea7405"
  },
  "groups": {
   "body-la5-giant-frost-draugr": {
@@ -6519,7 +6894,16 @@
     21
    ],
    "memoryBytes": 2175072
+  },
+  "field-dread": {
+   "parts": [
+    "field-la5-dread"
+   ],
+   "sheets": [
+    22
+   ],
+   "memoryBytes": 8522944
   }
  },
- "memoryBytes": 68276800
+ "memoryBytes": 76799744
 }

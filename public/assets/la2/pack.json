@@ -165,6 +165,14 @@
    "height": 720,
    "bytes": 397316,
    "sha256": "2b45dd451ed01f5127a754a582d557adf2343271f337733c8329eed1ebe064e3"
+  },
+  {
+   "file": "field-la2-dread.webp",
+   "group": "field-dread",
+   "width": 1098,
+   "height": 1983,
+   "bytes": 1888360,
+   "sha256": "c6345dbdcdaf53ef46dc95ad220b15d1cce884f6b6420b60e6e67d8295223583"
   }
  ],
  "parts": {
@@ -220,6 +228,11 @@
    "edge": "baked"
   },
   "finale-la2": {
+   "sizeL": 1,
+   "pxPerL": 98.534446,
+   "edge": "baked"
+  },
+  "field-la2-dread": {
    "sizeL": 1,
    "pxPerL": 98.534446,
    "edge": "baked"
@@ -8497,6 +8510,366 @@
     "pipeline/art/finale_la2.py",
     "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase3.png"
    ]
+  },
+  "field-la2-dread/enemy_la2_rotcap_sporemother": {
+   "sheet": 21,
+   "x": 3,
+   "y": 3,
+   "w": 279,
+   "h": 320,
+   "wL": 2.831497,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_rotcap_sporemother.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_rotcap_sporemother_fall": {
+   "sheet": 21,
+   "x": 288,
+   "y": 3,
+   "w": 279,
+   "h": 320,
+   "wL": 2.831497,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_rotcap_sporemother_fall.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_rotcap_sporemother_strike": {
+   "sheet": 21,
+   "x": 573,
+   "y": 3,
+   "w": 279,
+   "h": 320,
+   "wL": 2.831497,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_rotcap_sporemother_strike.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_rotcap_sporemother_tell": {
+   "sheet": 21,
+   "x": 3,
+   "y": 329,
+   "w": 279,
+   "h": 320,
+   "wL": 2.831497,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_rotcap_sporemother_tell.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_wolfmother_thane": {
+   "sheet": 21,
+   "x": 288,
+   "y": 329,
+   "w": 265,
+   "h": 320,
+   "wL": 2.689415,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_wolfmother_thane.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_wolfmother_thane_fall": {
+   "sheet": 21,
+   "x": 559,
+   "y": 329,
+   "w": 265,
+   "h": 320,
+   "wL": 2.689415,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_wolfmother_thane_fall.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_wolfmother_thane_strike": {
+   "sheet": 21,
+   "x": 830,
+   "y": 329,
+   "w": 265,
+   "h": 320,
+   "wL": 2.689415,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_wolfmother_thane_strike.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_wolfmother_thane_tell": {
+   "sheet": 21,
+   "x": 3,
+   "y": 655,
+   "w": 265,
+   "h": 320,
+   "wL": 2.689415,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_wolfmother_thane_tell.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_briar_huntmistress": {
+   "sheet": 21,
+   "x": 274,
+   "y": 655,
+   "w": 199,
+   "h": 320,
+   "wL": 2.019598,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_briar_huntmistress.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_briar_huntmistress_fall": {
+   "sheet": 21,
+   "x": 479,
+   "y": 655,
+   "w": 199,
+   "h": 320,
+   "wL": 2.019598,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_briar_huntmistress_fall.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_briar_huntmistress_strike": {
+   "sheet": 21,
+   "x": 684,
+   "y": 655,
+   "w": 199,
+   "h": 320,
+   "wL": 2.019598,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_briar_huntmistress_strike.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_briar_huntmistress_tell": {
+   "sheet": 21,
+   "x": 889,
+   "y": 655,
+   "w": 199,
+   "h": 320,
+   "wL": 2.019598,
+   "hL": 3.247595,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_briar_huntmistress_tell.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_hollow_sentinel": {
+   "sheet": 21,
+   "x": 3,
+   "y": 981,
+   "w": 320,
+   "h": 260,
+   "wL": 3.247595,
+   "hL": 2.638671,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_hollow_sentinel.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_hollow_sentinel_fall": {
+   "sheet": 21,
+   "x": 329,
+   "y": 981,
+   "w": 320,
+   "h": 260,
+   "wL": 3.247595,
+   "hL": 2.638671,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_hollow_sentinel_fall.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_hollow_sentinel_strike": {
+   "sheet": 21,
+   "x": 655,
+   "y": 981,
+   "w": 320,
+   "h": 260,
+   "wL": 3.247595,
+   "hL": 2.638671,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_hollow_sentinel_strike.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_hollow_sentinel_tell": {
+   "sheet": 21,
+   "x": 3,
+   "y": 1247,
+   "w": 320,
+   "h": 260,
+   "wL": 3.247595,
+   "hL": 2.638671,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_hollow_sentinel_tell.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_reliquary_hart": {
+   "sheet": 21,
+   "x": 329,
+   "y": 1247,
+   "w": 320,
+   "h": 238,
+   "wL": 3.247595,
+   "hL": 2.415399,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_reliquary_hart.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_reliquary_hart_fall": {
+   "sheet": 21,
+   "x": 655,
+   "y": 1247,
+   "w": 320,
+   "h": 238,
+   "wL": 3.247595,
+   "hL": 2.415399,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_reliquary_hart_fall.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_reliquary_hart_strike": {
+   "sheet": 21,
+   "x": 3,
+   "y": 1513,
+   "w": 320,
+   "h": 238,
+   "wL": 3.247595,
+   "hL": 2.415399,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_reliquary_hart_strike.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_reliquary_hart_tell": {
+   "sheet": 21,
+   "x": 329,
+   "y": 1513,
+   "w": 320,
+   "h": 238,
+   "wL": 3.247595,
+   "hL": 2.415399,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_reliquary_hart_tell.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_hollowmoon_owl_tell": {
+   "sheet": 21,
+   "x": 655,
+   "y": 1513,
+   "w": 321,
+   "h": 223,
+   "wL": 3.257744,
+   "hL": 2.263168,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_hollowmoon_owl_tell.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_hollowmoon_owl": {
+   "sheet": 21,
+   "x": 3,
+   "y": 1757,
+   "w": 320,
+   "h": 223,
+   "wL": 3.247595,
+   "hL": 2.263168,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_hollowmoon_owl.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_hollowmoon_owl_fall": {
+   "sheet": 21,
+   "x": 329,
+   "y": 1757,
+   "w": 320,
+   "h": 223,
+   "wL": 3.247595,
+   "hL": 2.263168,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_hollowmoon_owl_fall.png"
+   ]
+  },
+  "field-la2-dread/enemy_la2_hollowmoon_owl_strike": {
+   "sheet": 21,
+   "x": 655,
+   "y": 1757,
+   "w": 320,
+   "h": 223,
+   "wL": 3.247595,
+   "hL": 2.263168,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "pipeline/art/dread_la2.py",
+    "assets-src/field-la2/chiefs/enemy_la2_hollowmoon_owl_strike.png"
+   ]
   }
  },
  "looks": [
@@ -9247,7 +9620,8 @@
   "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase3_tell.png": "3eb6a8f398e0e42296534f8d5bbaced3f329dadbb51aaaa98731ab9481038585",
   "pipeline/art/tough_la2.py": "e15ba011762f35863a39b5206e7e52b0421d82f04f778d6ef290067f38329bb0",
   "pipeline/art/arena_la2.py": "1f7cb24dd710951c890b85ec4427bb94b6e135d934ee8caaf9915f48e39025fc",
-  "pipeline/art/finale_la2.py": "456464ff2635039ac8beb3296e51dff6ddb62a4c144ca92a51376f4a798e6d32"
+  "pipeline/art/finale_la2.py": "456464ff2635039ac8beb3296e51dff6ddb62a4c144ca92a51376f4a798e6d32",
+  "pipeline/art/dread_la2.py": "24923fc8ef0d953009e6a174f8ab85041913e81edaa3a310a00e48bb0128a639"
  },
  "originals": {
   "assets-src/body-la2-giant-barkskin-treant/original/t1_death.png": "8bb236ee89611a4bb22a090cee9205e9d205511d8c2aeca24422b5f12b3d20b3",
@@ -9404,7 +9778,8 @@
   "assets-src/field-la2/chiefs/enemy_la2_the_horned_warden_phase3_tell.png": "3eb6a8f398e0e42296534f8d5bbaced3f329dadbb51aaaa98731ab9481038585",
   "pipeline/art/tough_la2.py": "e15ba011762f35863a39b5206e7e52b0421d82f04f778d6ef290067f38329bb0",
   "pipeline/art/arena_la2.py": "1f7cb24dd710951c890b85ec4427bb94b6e135d934ee8caaf9915f48e39025fc",
-  "pipeline/art/finale_la2.py": "456464ff2635039ac8beb3296e51dff6ddb62a4c144ca92a51376f4a798e6d32"
+  "pipeline/art/finale_la2.py": "456464ff2635039ac8beb3296e51dff6ddb62a4c144ca92a51376f4a798e6d32",
+  "pipeline/art/dread_la2.py": "24923fc8ef0d953009e6a174f8ab85041913e81edaa3a310a00e48bb0128a639"
  },
  "groups": {
   "body-la2-giant-barkskin-treant": {
@@ -9451,7 +9826,16 @@
     20
    ],
    "memoryBytes": 1877760
+  },
+  "field-dread": {
+   "parts": [
+    "field-la2-dread"
+   ],
+   "sheets": [
+    21
+   ],
+   "memoryBytes": 8709336
   }
  },
- "memoryBytes": 78209364
+ "memoryBytes": 86918700
 }
