@@ -1,17 +1,24 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 import { stepHz } from './plan';
+
+const liftTicks = ticksOf(.16); // releaseBendLA3 owns the initial lift from rest.
 
 export function travelBendLA3(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const speed = item.speed ?? 0;
-  if (item.form !== 'boss' || !(speed > 0) || sink.now === undefined || item.card ||
+  if (item.form !== 'boss' || sink.now === undefined || item.card ||
     item.deadAt !== undefined || item.pale !== undefined || item.glamour || item.heldSince !== undefined ||
     item.pose === 'out' || item.pose === 'under' ||
     item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.open | FLAG.leaving | FLAG.untargetable)) return;
-  const hopping = item.look === 'enemy_la3_toadback_smuggler';
-  if (item.state !== (hopping ? 'run' : 'rest') ||
-    (key !== 'field-la3/' + item.look && key !== 'field-la3-dread/' + item.look)) return;
+  if (key !== 'field-la3/' + item.look && key !== 'field-la3-dread/' + item.look) return;
+  const queen = item.look === 'enemy_la3_bloodfen_mosquito_queen';
+  if (queen) {
+    // Feeding Reach is a committed 'beat' even though it carries no card.
+    if (item.pose !== 'air' || (item.state !== 'flight' && item.state !== 'rest' && item.state !== 'toMiddle')) return;
+    if (item.state === 'rest' && item.poseSince !== undefined && sink.now - item.poseSince < liftTicks) return;
+  } else if (!(speed > 0) || item.state !== (item.look === 'enemy_la3_toadback_smuggler' ? 'run' : 'rest')) return;
 
   // Use the field's actual lift beat, including its pause during a hold.
   const seconds = (sink.now - (item.since ?? 0) - (item.heldTicks ?? 0)) / stepHz();
@@ -23,6 +30,17 @@ export function travelBendLA3(item: WorldItem, sink: WorldSink, key: string,
     return { from: -from * h, to: -to * h, dx: x * c - y * s, dy: x * s + y * c };
   };
   switch (item.look) {
+    case 'enemy_la3_bloodfen_mosquito_queen': {
+      // The ash wings join the thorax just above the eye, 70% up the
+      // standing cut. A short downstroke and longer return leave the
+      // needle, heavy abdomen and hanging clot below the hinge.
+      const travelling = speed > 0;
+      const cycles = seconds * (travelling ? 5 : 3) + item.id * .37;
+      const phase = cycles - Math.floor(cycles);
+      const stroke = phase < .32 ? phase / .32 : (1 - phase) / .68;
+      const flap = 2 * stroke * stroke * (3 - 2 * stroke) - 1;
+      return bend(.70, .94, (travelling ? -.052 : -.025) * flap, (travelling ? .104 : .055) * flap);
+    }
     case 'enemy_la3_drowned_colossus':
       // Settle the stone thighs first; the loaded bell drags behind the lift.
       return bend(.12, .55, -.072 * rise - .025 * swing, .065 * Math.max(0, -swing));
