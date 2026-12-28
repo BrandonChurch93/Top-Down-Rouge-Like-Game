@@ -16,6 +16,7 @@ import * as world from '../index';
 import { hitPulseRgb, lineColour, lineNumber, regularClipTable } from '../bodies/plan';
 import rigJson from './rig.json';
 import { beastMarks } from './beast-marks';
+import { FEATHERS, GRYPHON } from './gryphon-light';
 
 /** A frame's size in L and its anchor as shares of it (the sheets' `frameInfo`). */
 export type FrameBook = (name: string) => { wL: number; hL: number; ax: number; ay: number } | null;
@@ -1241,6 +1242,15 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const layer = (part: string, key: string, at: readonly number[], rot: number, edged: boolean, share?: number): void => {
       if (share !== undefined) { one(`${part}/${key}`, at, rot, share); return; }
       one(`${part}/${key}`, at, rot);
+      if (ownWings && holy >= RIG_WING.fromStage &&
+          (pose.fall ? part === GRYPHON : part === KNIGHT && key === pose.cape)) {
+        // MU9: the gold wash uses the exact body crop, not a second
+        // wing silhouette. The existing sweep drives its only change.
+        const beat = calm || word === 'off' || word === 'reduced' ? 0 : open;
+        const strength = holy >= high.fromStage ? .88 : .72;
+        sink.picture(`${FEATHERS}/${baseKey}`, xAt(here), yAt(here), baseFrame.wL * w, baseFrame.hL,
+          pose.turn * side, WHITE, strength + (1 - strength) * beat, baseFrame.ax, baseFrame.ay);
+      }
       if (part === species && markLook) {
         beastMarks(sink, part, key, markLook, baseFrame, xAt(at), yAt(at), w, rot, frames, mountNoseOf(item.mountId, key));
       }
@@ -1307,6 +1317,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // of the gallop, and on a key of the halt (whose `at` is the raised place) taken off by what is not yet raised.
     // On the rearing keys of the death moment nothing is added, as before.
     const holy = holyStage(item);
+    const ownWings = species === GRYPHON;
     const high = RIG_WING.raised;
     const swept = item.sweepAt === undefined ? undefined : (sink.now ?? 0) - item.sweepAt;
     const open = wingOpen(swept);
@@ -1320,7 +1331,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       const early = holy < high.fromStage;
       if (early && name !== high.ring) return null;
       const frame = early ? (holy < RIG_WING.fromStage ? 'thin-halo' : 'bright-halo') : name;
-      if (!frames(`${MOUNT}/${frame}`) || (!early && !frames(`${MOUNT}/${high.near}`))) return null;
+      if (!frames(`${MOUNT}/${frame}`) || (!early && !ownWings && !frames(`${MOUNT}/${high.near}`))) return null;
       const beat = proof.sweep ?? high;
       const at = high.at[pose.state], stop = high.stop[name], sweep = beat.sweep[pose.state], more = beat.sweepStop[name];
       if (!at || !at[name] || !stop || !sweep || !sweep[name] || !more) return null;
@@ -1329,11 +1340,11 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       const beatX = (sx + more[0]! * lifted) * open, beatY = (sy + more[1]! * lifted) * open, beatRot = (srot + more[2]! * lifted) * open;
       return [frame, turnedAbout([x + stop[0]! * lifted + beatX, y + stop[1]! * lifted + beatY], pose.pivot, pose.turn), rot + stop[2]! * lifted + beatRot + pose.turn];
     };
-    const farWing = lift(high.far), nearWing = lift(high.near), halo = lift(high.ring);
+    const farWing = ownWings ? null : lift(high.far), nearWing = ownWings ? null : lift(high.near), halo = lift(high.ring);
     let wing = '';
     // Awarded mounts share the saddle and gait keys. The folded wing is
     // its own layer, not a replacement for the base mount painting.
-    if (!nearWing && holy >= RIG_WING.fromStage) {
+    if (!ownWings && !nearWing && holy >= RIG_WING.fromStage) {
       const name = `${WING}-${wingState(swept)}-horse-${pose.state}`;
       if (frames(`${MOUNT}/${name}`)) wing = name;
     }
