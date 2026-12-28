@@ -1,0 +1,47 @@
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { num } from '../../sim/enemies/reads';
+import { ticksOf } from '../../sim/contract/ticks';
+import { FLAG } from '../sheets/words';
+
+const card = 'Single Bolt, Skirmisher';
+const duration = { strike: ticksOf(num(card, 'strike_s')), recover: ticksOf(num(card, 'recovery_s')) };
+
+function ease(t: number): number {
+  const p = Math.min(1, Math.max(0, t));
+  return p*p*(3 - 2*p);
+}
+
+export function boltBendLA5(item: WorldItem, sink: WorldSink, key: string,
+  _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  const { state, stateSince, until } = item, now = sink.now;
+  if (item.kind !== 'enemy' || item.look !== 'enemy_la5_rime_javelineer' ||
+      item.card !== card || (state !== 'strike' && state !== 'recover') ||
+      (item.form !== 'regular' && item.form !== 'event' && item.form !== 'helper') ||
+      item.deadAt !== undefined || item.pale !== undefined || item.glamour ||
+      item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable) ||
+      now === undefined || stateSince === undefined || until === undefined ||
+      now < stateSince || now >= until || !w || h <= 0) return;
+  const base = (key.startsWith('field-la5-tough/') ? 'field-la5-tough/' : 'field-la5/') + item.look;
+  if (key !== base + '_strike' && !(state === 'recover' && key === base)) return;
+
+  // A hold moves the deadline, not the amount of throwing time left.
+  const span = Math.min(duration[state], until - stateSince);
+  const beat = 3*(1 - (until - now)/span);
+  const a = ease(beat), b = ease(beat - 1), c = ease(beat - 2);
+  const cos = Math.cos(rot), sin = Math.sin(rot);
+  function bend(pin: number, row: number, reach: number, drop: number): PictureBend {
+    const u = reach*w, v = drop*h;
+    return { from: (pin/192 - 1)*h, to: (row/192 - 1)*h,
+      dx: u*cos - v*sin, dy: u*sin + v*cos };
+  }
+  if (state === 'strike') {
+    // EN18-4: hinge above rangedLA5's open hand (170,86), including
+    // its eight-pixel kick. Throw through, recoil, then lift the mantle.
+    return bend(78, 45, .035 + .035*a - .137*b + .018*c, .025*a - .038*b - .04*c);
+  }
+  // Sink the outstretched arm, reach back for the next shaft, settle.
+  // The strike cut persists briefly into recovery before the shaft returns.
+  const lower = ease(beat*2);
+  return bend(78 + 57*lower, 45, (-.049 - .04*a - .034*b)*(1-c),
+    (-.053 + .137*a - .103*b)*(1-c));
+}
