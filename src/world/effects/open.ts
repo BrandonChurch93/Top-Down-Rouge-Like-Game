@@ -337,7 +337,7 @@ export const CENSER_FRAME = `${CENSER_PART}/curls`;
 
 /**
  * The Censer's circle of holy smoke (game-plan/BALANCE-weapons.md l.803: "A circle of holy smoke"). It reads:
- * x, y = the circle's middle (the knight); size = its radius; t = the share of the gap between two ticks of
+ * x2, y2 = the displayed knight on a live circle; size = its radius; t = the share of the gap between two ticks of
  * its damage that is spent (0 on the tick). `radiusL`: the radius the circle was laid for (the setting
  * part.json names); `turnTicks`: the ticks of the rules in which the smoke turns once; `mostAlpha`: the
  * most it is laid at where no danger mark lies under it: since kit/addenda/049 the Censer's own setting
@@ -366,7 +366,11 @@ export function censerSmoke(book: FrameBook, settings: SettingsOf, radiusL: numb
     const alpha = most * CENSER.under * (CENSER.rest + (1 - CENSER.rest) * fresh * fresh) * (brightness > 1 ? 1 : brightness);
     const turn = turnTicks > 0 ? ((sink.now ?? 0) / turnTicks) * TURN : 0;
     if (alpha <= 0) return;
-    sink.picture(CENSER_FRAME, item.x, item.y, smoke.wL * k, smoke.hL * k, turn, WHITE, alpha, smoke.ax, smoke.ay, false);
+    // On the first listed tick the shape has no previous centre to interpolate
+    // from, but the rider does. Keep the curls on him even on that first step.
+    const follow = item.look === 'censer' && item.shape === 'circle' && item.state === 'live';
+    sink.picture(CENSER_FRAME, follow ? item.x2 : item.x, follow ? item.y2 : item.y,
+      smoke.wL * k, smoke.hL * k, turn, WHITE, alpha, smoke.ax, smoke.ay, false);
   };
 }
 
