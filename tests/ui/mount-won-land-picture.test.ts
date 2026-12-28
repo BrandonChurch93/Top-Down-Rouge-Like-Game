@@ -61,6 +61,7 @@ import { firstRideStart } from '../../src/sim/index';
 import { CONTINUE } from '../../src/ui/binders/results';
 import { RIDE } from '../../src/ui/binders/title';
 import { artLaid } from '../../src/ui/item-art';
+import { wonGround } from '../../src/ui/menu-pictures';
 import { addressOf } from '../../src/ui/kit-register';
 import type { Item } from '../../src/ui/compose';
 import { WON, landOfMount, momentOf, screens } from '../../src/ui/binders/mount_won';
@@ -194,17 +195,17 @@ describe('OWED O2591, the land\'s half: the guards', () => {
     }
   });
 
-  it('a ground whose row the menus\' pack does not hold is told none, the kit holding that row or not: the stand-in stays (pr60); and the mount\'s own figure is told none (the mount\'s half)', () => {
-    const lacking: Record<string, number> = {};
-    const inKit = new Set<string>();
+  it('keeps the painted ground over the winning ride for every award, without stretching the Resume card', () => {
+    const lands = new Set<string>();
     let figures = 0;
     for (const held of layoutsOf(SCREEN)) {
       for (const el of groundsOf(held.file.elements)) {
-        const row = rowOf(el)!;
-        if (packAddress(row) !== undefined) continue;
-        expect(artLaid(el, held.file.screen_id), `${held.name} ${el.name}`).toBeNull();
-        if (rowAddress(row) !== undefined) inKit.add(row);
-        lacking[row] = (lacking[row] ?? 0) + 1;
+        const land = el.name.slice(GROUND.length);
+        lands.add(land);
+        const address = packAddress(WHOLE_ROW + land) ?? `assets/ui/world-map/ground.land${land.slice(2)}.webp`;
+        expect(existsSync(resolve(ROOT, SITE, address)), address).toBe(true);
+        expect(wonGround(el, held.file.screen_id), held.name).toBe(true);
+        expect(artLaid(el, held.file.screen_id), held.name).toEqual({ address, fit: FILLS });
       }
       for (const el of held.file.elements.filter((one) => one.name.startsWith(FIGURE) && one.picture !== undefined)) {
         expect(artLaid(el, held.file.screen_id), `${held.name} ${el.name}`).toBeNull();
@@ -212,7 +213,7 @@ describe('OWED O2591, the land\'s half: the guards', () => {
       }
     }
     expect(figures).toBeGreaterThan(0);
-    console.log(`mount-won-land-picture: grounds with no row in the menus' pack, told none: ${JSON.stringify(lacking)}; of these rows the kit holds: ${[...inKit].sort().join(', ')}; figures told none: ${figures}`);
+    expect([...lands].sort()).toEqual(['LA1', 'LA2', 'LA3', 'LA4', 'LA5', 'LA6', 'LA7', 'LA8']);
   });
 });
 

@@ -9,8 +9,7 @@
 //     stands where an element lays the body whole (no `crop`)", l.367: "`portrait.<id>` where an element lays it
 //     with a `crop`").
 // The id is the layout's own (the name of its picture's file); the row is looked for by its name in the pack and
-// then in the register (the ground of Mount won: in the pack alone, `isWonGround`); no id is typed here and no
-// address is made up: a row that neither holds has none.
+// then in the register. Mount won uses the world map's grounds instead of the small Resume card rows.
 //
 // WHERE: a body laid whole is drawn at the places named below alone, by the names the carried layouts give them.
 // The same picture is named at other places that are none of the menus' (the composed files lay the ride's own
@@ -124,12 +123,8 @@ function rowAddress(row: string, register: KitRegister | null, sheets: readonly 
   return part === undefined ? null : addressOf(part.file);
 }
 /**
- * THE GROUND OF MOUNT WON READS THE MENUS' PACK ALONE (the lead's ruling pr60 of Dec 10, 2026, 9:10 PM MT: "the
- * ground of Mount won reads the menus pack alone"; his ruling of 10:44 AM MT stands: "where the site holds none,
- * or it has not come, the stand-in stays"). Since KIT 134 the kit holds `picture.LA2` to `picture.LA8`, "THE
- * SAVED RUN'S LAND ON ITS CARD" (the rows' own `bound`), made at the card's size and awaited by the screens of
- * the card alone (the rows' `awaited_by`); told to this ground, which fills the whole window, the card's small
- * picture would be laid over all of it. So a land the pack does not hold keeps the stand-in here.
+ * Use the menu painting first, then the map's single land painting (no road, flags or fog layers).
+ * The kit's LA2–LA8 pictures are thumbnails for the Resume card, not full-screen art.
  * NOT BUILT: the wider rule, that the kit answers a place only on a screen its row's `awaited_by` names. The
  * rows name a screen by its folder and the composer hands on the file's `screen_id`, which is not always that
  * name and is one for several folders; tests/ui/menu-pictures-fill.test.ts holds the wider rule on every
@@ -158,7 +153,10 @@ export function menuPicture(el: { name?: string; picture?: string; crop?: unknow
     return address === null ? null : { row: CUT_ROW + id, address };
   }
   if (el.name === undefined || !laidWhole(el.name, screen)) return null;
-  return { row: WHOLE_ROW + id, address: rowAddress(WHOLE_ROW + id, isWonGround(el.name, screen) ? null : register, sheets) };
+  const row = WHOLE_ROW + id;
+  if (!isWonGround(el.name, screen)) return { row, address: rowAddress(row, register, sheets) };
+  const mapGround = /^LA[2-8]$/.test(id) ? `assets/ui/world-map/ground.land${id.slice(2)}.webp` : null;
+  return { row, address: rowAddress(row, null, sheets) ?? mapGround };
 }
 
 /** The two fits a picture of these is laid by (research/round7/compose/SCHEMA.md l.95): whole in its box, or filling it. */
