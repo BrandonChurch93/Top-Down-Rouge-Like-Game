@@ -1,8 +1,65 @@
 import { expect, it } from 'vitest';
 import { ticksOf } from '../../../src/sim/contract/ticks';
-import { archonAttack } from '../../../src/world/bodies/archon-attack';
+import { bendWeight } from '../../../src/scenes/level/bend';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { archonAttack, firstLightBend } from '../../../src/world/bodies/archon-attack';
 import { FLAG } from '../../../src/world/sheets/words';
+import { at, enter, hazards, lordFixture, rideTo, tick, toPhase, untilStep } from '../../sim/boss/lords/helpers';
 import { item, recorder } from '../marks/raster';
+
+it('releases the First Light lean between the actual sweeps while the rider shelters in the refuge', () => {
+  const f = lordFixture({ land: 8 }), scene = new SceneModel();
+  const actor = enter(f), ring = f.state.boss!.ring!;
+  rideTo(f, at(ring, 0, 3.3));
+  toPhase(f, 3);
+  function draw() {
+    scene.tick(f.state, []);
+    const body = scene.list(f.state, 1).find(o => o.kind === 'enemy' && o.id === actor.id)!;
+    const key = 'field-la8/'+body.look+'_phase3_'+body.state;
+    const { sink, parts } = recorder(0, f.state.clock.tick);
+    const bend = firstLightBend(body, sink, key, 0, 0, 397/261, 1, 0);
+    if (bend) {
+      expect(bendWeight(bend, -.14)).toBe(0);
+      expect(firstLightBend({ ...body, flags: body.flags | FLAG.reduceMotion }, sink, key, 0, 0, 1, 1, 0)).toBeUndefined();
+      archonAttack(body, sink, key, 0, 0, 397/261, 1, 0);
+      // First feather's painted joint is at (.29, .488) on the cut.
+      const p = parts[0]!;
+      expect(p.x - Math.cos(p.rot)*p.sx/2).toBeCloseTo(-.21*397/261 + bend.dx);
+      expect(p.y - Math.sin(p.rot)*p.sx/2).toBeCloseTo(-.512 + bend.dy);
+    }
+    return bend;
+  }
+  untilStep(f, 'tell', 'R8');
+  expect(draw()).toBeUndefined();
+  untilStep(f, 'tell', 'R6');
+  const start = draw()!;
+  const pair = hazards(f).filter(h => h.card === 'R6');
+  rideTo(f, { x: ring.x, y: ring.y });
+  while (f.state.clock.tick < actor.act!.until-1) tick(f);
+  expect(draw()!.dy).toBeLessThan(start.dy);
+  tick(f);
+  const stamps: number[] = [];
+  const rest: number[] = [];
+  while (actor.act!.state === 'strike') {
+    const live = pair.filter(h => h.phase === 'live');
+    const bend = draw()!;
+    if (live.length) {
+      const sector = live[0]!.shape;
+      if (sector.kind !== 'sector') throw new Error('expected a First Light sector');
+      expect(sector.rInner).toBeGreaterThan(0);
+      expect(Math.sign(bend.dx)).toBe(live[0]!.strikeBeat === 1 ? -1 : 1);
+      if (live[0]!.liveAt === f.state.clock.tick) stamps.push(bend.dy);
+    } else {
+      rest.push(bend.dy);
+    }
+    tick(f);
+  }
+  expect(stamps).toHaveLength(2);
+  expect(Math.max(...rest)).toBeLessThan(Math.min(...stamps));
+  expect(rest[0]).toBeCloseTo(rest[ticksOf(.2)]!);
+  expect(rest.at(-1)!).toBeLessThan(0);
+  expect(draw()).toBeUndefined();
+});
 
 function draw(age: number, duration: number, flags = 0, face = 1, card = 'R6', state = 'strike') {
   const body = item('enemy', { card, state, flags, stateSince: 50, until: 50+duration });
