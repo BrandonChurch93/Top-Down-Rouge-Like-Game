@@ -320,6 +320,7 @@ export interface Shown {
   until: Tick;
   /** 'tell' before it can hit, 'armed' while it waits, 'live' while it hits; absent = 'live'. */
   phase?: WeaponShape['phase'];
+  snared?: WeaponShape['snared'];
   /** True on a shot in flight. */
   flight?: boolean;
   /**
@@ -351,6 +352,7 @@ export function show(f: Fire, name: string, shape: AnyShape, at: Shown): void {
     slot: slotIndex(f), weapon: f.id, form: formOf(f), from: at.from, until: at.until, phase: at.phase ?? 'live', shape,
   };
   if (at.flight) out.flight = true;
+  if (at.snared) out.snared = at.snared;
   if (at.sinceTurn !== undefined) out.sinceTurn = at.sinceTurn;
   if (at.what !== undefined) out.what = at.what;
   said.push({ key: `${f.id}|${name}`, shape: out });
@@ -1373,6 +1375,8 @@ export function root(f: Fire, e: Enemy, seconds: number): void {
   const s = bag(e);
   if (!((s.rootUntil ?? 0) > f.now)) laid(f, e, 'root');
   s.rootUntil = Math.max(s.rootUntil ?? 0, until);
+  // The next walk precedes tickStatuses. Stop it at the point of contact, not one stride later.
+  if (s.rootUntil > f.now + 1) e.slowMult = 0;
 }
 
 /**
@@ -1523,11 +1527,9 @@ function dotTick(state: State, ctx: Ctx, e: Enemy, d: Pick<Dot, 'basis' | 'weapo
  * seconds and names no tick; the weapons' helper's findings 2 and 3 of Dec 4, 2026): a control of L ticks
  * that a weapon lays in step 7 of tick N stands until tick N + L, read as every clock of the build is
  * (`until > tick`). The bodies' move of tick N is made before step 7, so a Freeze holds the L - 1 moves of
- * the ticks N + 1 to N + L - 1, and the next move is L ticks after the last. This turn stands before the
- * weapons' in step 7, so a root, a Chill or a slow laid on tick N is written to slowMult by the turn of
- * N + 1 and a walk reads it from N + 2; it leaves slowMult a tick late the same way, so it holds L - 1 walks
- * as a Freeze does, one tick later. To undo: lay `until` a tick later where a control is laid; write slowMult
- * again after the weapons' turn (src/sim/weapons/index.ts, fire).
+ * the ticks N + 1 to N + L - 1, and the next move is L ticks after the last. Root follows the same interval:
+ * root() stops the next walk immediately and the last held tick prepares the following walk's ordinary
+ * speed. Chill and other slows still take effect on the status pass after they are laid.
  */
 export function tickStatuses(state: State, ctx: Ctx): void {
   const now = state.clock.tick;
@@ -1592,7 +1594,7 @@ export function tickStatuses(state: State, ctx: Ctx): void {
     // Chill's stacks add their slows; a weakened stack adds its share of one (BLD l.172).
     const stacks = s.chillShare ? s.chillShare.reduce((sum, x) => sum + x, 0) : s.chill?.length ?? 0;
     const chill = stacks * slowAStack;
-    const loss = Math.max(chill, s.slow?.loss ?? 0, s.rootUntil !== undefined ? 1 : 0);
+    const loss = Math.max(chill, s.slow?.loss ?? 0, (s.rootUntil ?? 0) > now + 1 ? 1 : 0);
     e.slowMult = Math.max(0, 1 - loss);
   }
 }

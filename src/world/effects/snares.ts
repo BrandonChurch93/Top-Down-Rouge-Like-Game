@@ -28,7 +28,7 @@
  * dark iron between them, bare floor between those. Never a closed ring and never a glow on the floor: both are
  * danger's alone (game-plan/LEAD-RULINGS.md l.377). THE MAW shuts for the live ticks of each of its bites and
  * opens between two; for the ticks of its pull, strokes run in toward the jaws from the pull's radius.
- * LET GO by the rules, all of it thins to nothing over the time the scene lists it on.
+ * The plain iron stays shut without the burst while its catch is rooted. Otherwise the spent trap fades.
  *
  * THE CAP (BALANCE-weapons.md l.1211: "ground effects (Censer smoke, Plague Mire pools, snares, Fireball scorch)
  * never draw above this opacity anywhere, so a ground danger mark under them reads"): nothing is laid over
@@ -169,6 +169,10 @@ export function ironSnare(book: FrameBook, settings: SettingsOf, facts: SnareFac
     }
     if (item.state === 'armed') {
       iron(item.y, 1, most * left);
+      return;
+    }
+    if (item.state === 'held') {
+      iron(item.y, SNARES.shut, most);
       return;
     }
 

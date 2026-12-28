@@ -612,6 +612,8 @@ export interface WeaponShape {
   show?: true;
   /** Positions at the instant a one-tick effect selects its recipients, not a new hit test. */
   cast?: readonly { x: number; y: number; r: number }[];
+  /** On the last snap tick, the bodies caught by this iron. The scene can keep the jaws, not the hit. */
+  snared?: readonly number[];
   sinceTurn?: number;
   what?: string;
   shape: AnyShape;
@@ -1029,7 +1031,7 @@ export interface SharedStatus {
    * move and deletes the key. Asked twice on one tick, the longer one stands.
    */
   push?: PushAsk;
-  /** A root lasts until this tick. The weapons write it, with slowMult 0 while it lasts. */
+  /** A root lasts until this tick. The weapons set slowMult to 0 for walks before this tick. */
   rootUntil?: Tick;
   /**
    * Contract 2: true while a Burn stands on the body; the key is absent when none does. The weapons write it
