@@ -5,7 +5,8 @@ import { FLAG } from '../sheets/words';
  * turn. The bottom rows of both cuts stay with that foot, not the shoulder. */
 export function paceLA2(item: WorldItem, key: string, w: number, h: number, rot: number,
   cycle: number): PictureBend | undefined {
-  if (item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.reduceMotion | FLAG.leaving) ||
+  if (item.deadAt !== undefined || item.card || item.pose === 'under' || item.pose === 'air' ||
+      item.flags & (FLAG.stunned | FLAG.reduceMotion | FLAG.leaving | FLAG.untargetable) ||
       (item.state !== undefined && item.state !== 'move') ||
       !(key.endsWith(item.look) || key.endsWith(item.look + '_stride'))) return;
   const phase = 2*Math.PI*cycle;
@@ -32,6 +33,39 @@ export function paceLA2(item: WorldItem, key: string, w: number, h: number, rot:
       drop = .047*Math.cos(lag) + .012*plant;
       break;
     }
+    case 'enemy_la2_thorn_archer':
+      // Counter the step at the leaf belt. The nocked shaft and bow hand
+      // sit above the bend and travel together, level across the pass.
+      from = 48/192; to = 111/192;
+      reach = -.033*step + .014*plant;
+      drop = .019*plant - .01*step;
+      break;
+    case 'enemy_la2_spore_puff':
+      // Keep both stubby legs below the gills. The dome rolls over the
+      // planted foot a little after the stem changes direction.
+      from = 43/188; to = 107/188;
+      reach = .052*Math.sin(phase - .62);
+      drop = .057*Math.cos(2*phase - .48) + .014*step;
+      break;
+    case 'enemy_la2_bramble_pod':
+      // A heavy chestnut carried between alternating pairs of root legs.
+      from = 51/192; to = 102/192;
+      reach = .039*Math.sin(phase - 1.12);
+      drop = .035*Math.cos(2*phase - 1.09) + .012*plant;
+      break;
+    case 'enemy_la2_coven_hexer':
+      // The staff ferrule stays planted beside the cloak; the ring head
+      // lags the forward shoulder as the trailing leg comes through.
+      from = 33/192; to = 148/192;
+      reach = -.056*plant + .026*step;
+      drop = -.029*step + .013*plant;
+      break;
+    case 'enemy_la2_root_creeper':
+      // Draw the beak low over the planted talons, then pull clear.
+      from = 36/131; to = 86/131;
+      reach = .046*step - .024*plant;
+      drop = .051*step + .023*Math.sin(2*phase);
+      break;
     case 'enemy_la2_alpha_dire_wolf':
       // Brace low before driving the thorn mantle over the chained paw.
       from = 47/198; to = 118/198;

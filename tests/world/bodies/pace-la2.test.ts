@@ -27,3 +27,23 @@ it('plants the Blackwood feet through alternating cuts and carries the shield pa
   expect(at('briar_thrall', .2, 1, 'tell')).toBeUndefined();
   expect(at('relic_stag', .2)).toBeUndefined();
 });
+
+it('keeps the five remaining ground cuts planted and leaves casts and tunnelling alone', () => {
+  function walk(name: string, cycle: number, patch: Partial<WorldItem> = {}) {
+    const look = 'enemy_la2_' + name;
+    const item: WorldItem = {
+      kind: 'enemy', look, form: 'helper', id: 1, flags: 0, facing: 1,
+      x: 0, y: 0, x2: 0, y2: 0, size: .4, size2: 0, angle: 0, arc: 0, t: 0, value: 0, speed: 1, ...patch,
+    };
+    return paceLA2(item, 'field-la2-tough/' + look + (cycle < .5 ? '_stride' : ''), 1, 1, 0, cycle);
+  }
+  for (const name of ['thorn_archer', 'spore_puff', 'bramble_pod', 'coven_hexer', 'root_creeper']) {
+    const near = walk(name, .25)!, far = walk(name, .75)!;
+    expect(near.from).toBeLessThan(-.15);
+    expect(near.to).toBeLessThan(near.from);
+    expect(near.dx * far.dx).toBeLessThan(0);
+    expect(walk(name, .5 - 1e-6)!.dy).toBeCloseTo(walk(name, .5)!.dy, 4);
+  }
+  expect(walk('root_creeper', .25, { pose: 'under' })).toBeUndefined();
+  expect(walk('thorn_archer', .25, { card: 'Single Bolt, Skirmisher' })).toBeUndefined();
+});
