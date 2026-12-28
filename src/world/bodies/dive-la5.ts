@@ -22,7 +22,9 @@ const orbit = [
 export function diveBendLA5(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   if (item.look !== cut || item.deadAt !== undefined ||
-      item.pale !== undefined || item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
+      item.pale !== undefined || item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving)) return;
+  // Once committed, the Dive clock sets touchdown, not targetability.
+  if ((item.flags & FLAG.untargetable) && item.state !== 'strike') return;
   const base = (key.startsWith('field-la5-tough/') ? 'field-la5-tough/' : 'field-la5/') + cut;
   const now = sink.now;
   if (now === undefined || !(h > 0)) return;
@@ -45,7 +47,8 @@ export function diveBendLA5(item: WorldItem, sink: WorldSink, key: string,
     const low = key.endsWith('_stride');
     return { ...bend(bank, lift, low ? .62 : .46), to: ((low ? 16 : 5)/108 - 1)*h };
   }
-  if (item.form !== 'regular') return;
+  // Rookery Call brings Crag Wyverns; the ambush roster does not.
+  if (item.form !== 'regular' && !(item.form === 'helper' && 'fieldRecruit' in item && item.fieldRecruit === true)) return;
   const end = item.until, start = item.stateSince;
   if (item.card !== dive || end === undefined || start === undefined || now < start || now >= end) return;
   // A hold extends until but not since. Count back from that shifted end,
