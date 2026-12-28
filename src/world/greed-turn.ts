@@ -24,14 +24,18 @@ export function greedTurn(state: State): Cue[] {
     if (age < 0 || age > span) continue;
     const spill = trail.puddles.filter(p => p.at === at);
     if (spill.reduce((n, p) => n + p.laid, 0) < need) continue;
-    const swept = spill.reduce((n, p) => n + p.swept, 0);
+    // Field collection follows the role's tick. Read the same pickup IDs
+    // after collection so this frame shows banked gold, not flying coins.
+    const lying = state.field.coins;
+    const swept = spill.reduce((n, p) => n + (p.looked
+      ? p.laid - p.coins.filter(id => lying.some(c => c.id === id)).length : p.swept), 0);
     if (swept >= need) continue;
     // Anchor to a remaining pickup, including the cooling tick before
     // the role first assigns ids. Never follow a taken coin.
-    const anchors = spill.filter(p => state.field.coins.some(c => p.looked
-      ? p.coins.includes(c.id) : Math.hypot(p.x - c.pos.x, p.y - c.pos.y) <= 1e-9));
+    const anchors = spill.map(p => lying.find(c => p.looked
+      ? p.coins.includes(c.id) : Math.hypot(p.x - c.pos.x, p.y - c.pos.y) <= 1e-9)).filter(c => c !== undefined);
     const anchor = anchors[Math.floor(anchors.length / 2)];
-    if (anchor) cues.push({ x: anchor.x, y: anchor.y, swept, left: (span + 1 - age) / (span + 1) });
+    if (anchor) cues.push({ x: anchor.pos.x, y: anchor.pos.y, swept, left: (span + 1 - age) / (span + 1) });
   }
   return cues;
 }
