@@ -477,11 +477,10 @@ function tagRow(places: LayoutElement[], keys: string[], form: CardForm, ribbon:
  * card-ribbon.test.ts holds it): on the computer at the largest Text size and on the iPad at the middle one a
  * row of three tags with two ribbons is wider than its card by more than two cards stand apart, so the points of
  * two cards' ribbons would lie over each other; the dark pills of the same rows fit.
- * PICK (the plan settles no rule for it; easiest to undo, this one function): where the row of ANY card of the
- * hand is wider than its card with its ribbons, every card of that hand is laid with the file's own tags, as the
- * carried file composes it. One look a hand, no tag dropped, no word set smaller, nothing over anything. What a
- * row of ribbons too wide for its card should do in the end (break, yield a tag, or stand smaller as the composer
- * sets the tags of the held card's hand on the iPad) is a rule of the plan's and is not worked out here.
+ * LEAD RULING (026 (a), 037 §§4/8, Dec 28, 2026, 10:49 AM MT; level_up.131): on computer and iPad keep the
+ * fitted cream ribbons unless a measured complete row exceeds its card. Only then use the dark kit pills for
+ * the entire hand, including the cards that would fit. Keep every tag, icon, gap, type floor and equal side
+ * margins; no smaller words, omissions or mixed treatment by card. Working pictures, not look approval.
  */
 function settleTags(form: CardForm): void {
   if (form.ribbon === null) return;
