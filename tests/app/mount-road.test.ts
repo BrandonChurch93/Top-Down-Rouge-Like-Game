@@ -89,6 +89,7 @@ describe('the road after a lord\'s Victory', () => {
       expect(core.state()).toBeNull();
       expect(core.screen()).toEqual({ id: 'world_map', moment: 'fog_lifting' });
       expect((core.view() as MapView).lifting).toBe(LANDS.find((l) => l.code === opens)!.number);
+      expect((core.view() as MapView).picked, 'Enter should take the player to the newly revealed land').toBe((core.view() as MapView).lifting);
       expect(composed(core).controls.length).toBeGreaterThan(0);
       await settled(saves);
       expect(saves.account().pending).toEqual([]);

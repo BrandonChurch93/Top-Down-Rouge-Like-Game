@@ -2131,7 +2131,7 @@ export function createCore(options: CoreOptions): Core {
     showing = null;
     if (sim !== null) leaveRun(false); else toMain();
     const lifting = owed === null || owed.land === '' ? undefined : LANDS_KEPT.find((l) => l.code === owed.land)?.number;
-    if (openTo('world_map', lifting === undefined ? undefined : { lifting }, true, undefined) === 'screen' && owed !== null && lifting !== undefined) shown(owed.run_id, 'land');
+    if (openTo('world_map', lifting === undefined ? undefined : { lifting, picked: lifting }, true, undefined) === 'screen' && owed !== null && lifting !== undefined) shown(owed.run_id, 'land');
     return 'screen';
   }
   /** The way back: the opener, as it was left, its view made again of the account (game-plan/SCREENS-menus.md l.571; the Title has none, l.575). */
