@@ -78,12 +78,19 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   // A missing standing phase must never borrow phase one's action or footprint.
   const canAct = !phasedLord || key !== baseKey;
   const figure = 'pale' in item && item.pale !== undefined;
+  const air = item.pose === 'air' || item.state === 'aloft';
+  const dread = item.form === 'boss' && item.picture === 2 && !lord;
+  // A Breaker's wallStun and a Runner's shied can both be real openings.
+  // The fight's flag, not the pose name or the recovery timer, decides.
+  const openBoss = item.form === 'boss' && !lord && !figure && !dead && !air &&
+    (item.flags & FLAG.open) !== 0 && !(item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) &&
+    item.state !== 'dying' && item.state !== 'break';
   const openLord = lord && !figure && !dead && (item.flags & FLAG.open) !== 0 &&
     !(item.flags & (FLAG.stunned | FLAG.leaving)) && item.state !== 'break' &&
     item.state !== 'wallStun' && item.state !== 'dying';
   // Only 'tell' warns of an attack; 'entry' is the ring warning. The act
   // warns from its first tick (wind is still zero), including named veterans.
-  if (item.state === 'tell' && !dead && !openLord && canAct) {
+  if (item.state === 'tell' && !dead && !openLord && !openBoss && canAct) {
     const canTell = lord ? !(item.flags & (FLAG.stunned | FLAG.leaving))
       : item.form === 'boss' || ((item.form === 'regular' || elite) && !(item.flags & FLAG.leaving));
     if (canTell) {
@@ -99,7 +106,6 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const length = row.h * (item.size > 0 ? item.size / row.r : 1);
   const held = !dead && (item.flags & FLAG.stunned) !== 0;
   const quiet = (item.flags & FLAG.reduceMotion) !== 0;
-  const air = item.pose === 'air' || item.state === 'aloft';
   const face = item.facing;
   const elapsed = now - (item.stateSince ?? now);
   const duration = (item.until ?? 0) - (item.stateSince ?? 0);
@@ -152,7 +158,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     // A single-tick release can pass between draws, or go straight from tell to recovery.
     const release = (item.state === 'recover' || item.state === 'recovery')
       && item.stateSince !== undefined && elapsed >= 0 && elapsed < 6;
-    if ((striking || release) && canAct && !(item.flags & FLAG.leaving)) {
+    if ((striking || release) && !openBoss && canAct && !(item.flags & FLAG.leaving)) {
       const strikeKey = key + '_strike';
       const cut = frameInfo(strikeKey);
       if (cut && cut.w > 0 && cut.h > 0) {
@@ -164,7 +170,10 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     const seconds = (now - (item.since ?? 0) - (item.heldTicks ?? 0)) / s.hz;
     const beat = seconds * Math.PI * 2 * (speed > 0 ? Math.min(4, 1.6 + speed * 0.34) : 0.68) + item.id * 2.4;
     const stride = Math.sin(beat);
-    if (item.state === 'crouch') {
+    if (openBoss) {
+      // Hold the standing footprint through recovery; hits still register below.
+      lean = 0;
+    } else if (item.state === 'crouch') {
       lean = -0.1;
       stretch = 0.8;
     } else if (item.state === 'wallStun' || item.state === 'opening' || item.state === 'break' || item.flags & FLAG.open) {
@@ -209,10 +218,19 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   }
   // The tier changes only the paint. Keep the resolved pose's footprint,
   // including its fall, even when only some tougher cuts are loaded.
-  const dread = item.form === 'boss' && item.picture === 2 && !lord;
   const veteran = item.form === 'veteran' || (item.form === 'namedElite' && (item.flags & FLAG.veteran) !== 0);
   const tier = veteran ? 'veteran' : dread ? 'dread' : usesToughField(item) ? 'tough' : null;
-  if (tier) {
+  if (openBoss) {
+    // Resolve each tier independently. Missing Dread open falls back to
+    // Dread standing, never a normal open or a lord's phase cut.
+    const stand = dread ? baseKey.replace('/', '-dread/') : baseKey;
+    const cut = frameInfo(stand + '_open');
+    if (cut && cut.w > 0 && cut.h > 0) key = stand + '_open';
+    else if (dread) {
+      const fallback = frameInfo(stand);
+      if (fallback && fallback.w > 0 && fallback.h > 0) key = stand;
+    }
+  } else if (tier) {
     const tierKey = key.replace('/', '-' + tier + '/');
     const cut = frameInfo(tierKey);
     if (cut && cut.w > 0 && cut.h > 0) key = tierKey;
