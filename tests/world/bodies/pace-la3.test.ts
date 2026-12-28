@@ -12,6 +12,22 @@ function draw(body: string, cycle: number, face = 1, extra: Partial<WorldItem> =
   return paceLA3(item('enemy', { look, form: elite ? 'namedElite' : 'regular', speed: 1, ...extra }), key, face, 1, 0, cycle);
 }
 
+it('keeps the second Mire group planted through its moving cuts and leaves buried claws alone', () => {
+  for (const body of ['venom_toad', 'bloat_corpse', 'leech_broodmother', 'swamp_hag', 'mud_lurker']) {
+    const near = draw(body, .25)!, far = draw(body, .75)!;
+    expect(bendWeight(near, -.1)).toBe(0);
+    expect(near.dx * far.dx).toBeLessThan(0);
+    expect(draw(body, .75, -1)!.dx).toBeCloseTo(-far.dx);
+    expect(draw(body, .25, 1, { card: 'attack' })).toBeUndefined();
+  }
+  expect(draw('venom_toad', .25)!.dy).toBeLessThan(0);
+  expect(draw('bloat_corpse', .75)!.dx).toBeGreaterThan(draw('bloat_corpse', .5)!.dx);
+  expect(bendWeight(draw('leech_broodmother', .14)!, -.3)).toBe(0);
+  expect(draw('swamp_hag', .25)!.dy).toBeGreaterThan(draw('swamp_hag', .5)!.dy);
+  expect(draw('mud_lurker', .25, 1, { pose: 'under' })).toBeUndefined();
+  expect(draw('plague_mosquito', .25)).toBeUndefined();
+});
+
 it('loads the Mire bodies above their planted toes, tail or raft, with staggered heavy steps', () => {
   for (const body of ['bog_drowned', 'marsh_leech', 'mire_troll', 'bile_belly_troll', 'coven_mire_witch']) {
     const passing = draw(body, .25)!;
