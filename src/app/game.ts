@@ -1363,6 +1363,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // forms' door (given at once where held; a file that did not come waits on its slowing clock), for the
     // window's family and the player's Text size, so it stands held by the time a press can refuse a land.
     if (core.state() === null) { formsOwed = false; keptFor = null; plateForm(); return; }
+    if (formsOwed && core.recoverRestartLayout()) fit();
     const lay = core.layout();
     if (formsOwed) {
       if (forms.state(lay.family, textPct()) === 'held') formsOwed = false;

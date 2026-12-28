@@ -237,6 +237,8 @@ export interface Core {
   openLive(id: string, moment?: string): void;
   window(): WindowSpec;
   windowPending(): boolean;
+  /** Keep the previous ride's usable family if a turn at Restart failed to load. */
+  recoverRestartLayout(): boolean;
   layout(): WindowLayout;
   capRow(): CapRowName;
   setWindow(spec: WindowSpec): void;
@@ -982,6 +984,7 @@ export function createCore(options: CoreOptions): Core {
   let sinceEnd: number | null = null;
   let oneSeed: number | null = null;
   let relay: { spec: WindowSpec; stepsLeft: number } | null = null;
+  let restartFamily: Family | null = null;
   /** How a family's layouts stand at the Text size (CoreOptions.forms); with no page asked, held. */
   const formsOf = (family: Family, now: boolean): FormsState => options.forms?.(family, store.textSizePct(), now) ?? 'held';
   /** A Skip pressed on a chest's reveal that the rules have not taken yet. */
@@ -1551,6 +1554,7 @@ export function createCore(options: CoreOptions): Core {
   }
   /** `taken`: the ride is not made new but taken up as the save kept it (`takeUp`); no ride is counted for it. */
   function begin(start: RunStart, seed: number, capRow: CapRowName, buildCommit?: string, taken?: Sim): void {
+    restartFamily = null;
     endPacksRun();
     // A ride begun stands: no land is waited for any more and no plate stands (a tool's door may begin one over either).
     wanted = null; landAsked = false; plate = false;
@@ -4127,6 +4131,7 @@ export function createCore(options: CoreOptions): Core {
       // Confirm can beat the window rest. Lay its latest destination before
       // reading the new view and cap; the ended ride needs no thaw and
       // begin clears its relay. The new ride waits for its own layouts.
+      const previousFamily = lay.family;
       if (relay !== null) applyWindow(relay.spec);
       // The strip of the level's first bar, as `startOf` lays it for a ride a screen begins.
       start.view = viewNow(barMemoAtStart(data.level(start.level).fights).told);
@@ -4134,6 +4139,7 @@ export function createCore(options: CoreOptions): Core {
       // copy it carries what the door says now.
       review?.atStart(start);
       begin(start, seed, capRowOfWindow());
+      if (previousFamily !== lay.family) restartFamily = previousFamily;
       // The line of what the Restart kept stands as the new ride opens, before the level's Found banner
       // (RunFacts.restartKept, RunFacts.foundFrom; src/ui/kept-notice.ts; SCREENS-run.md l.1100). Where nothing
       // was kept there is no notice and the Found banner counts from the level's start (the lead's ruling of
@@ -4303,6 +4309,15 @@ export function createCore(options: CoreOptions): Core {
     },
     window: () => win,
     windowPending: () => relay !== null,
+    recoverRestartLayout() {
+      // A confirm can outrun the turn's rest. Once the files actually fail,
+      // use the same held-family fallback as a turn during a live ride.
+      if (restartFamily === null || relay !== null || sim === null || sim.state.run.gateTick !== 0
+        || formsOf(lay.family, false) !== 'owed' || formsOf(restartFamily, false) !== 'held') return false;
+      applyWindow(win, restartFamily);
+      restartFamily = null;
+      return true;
+    },
     layout: () => lay,
     turnsLaid: () => turnsLaid,
     capRow: () => (sim !== null && last !== null ? last.capRow : capRowOfWindow()),
