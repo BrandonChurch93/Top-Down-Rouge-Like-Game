@@ -1555,7 +1555,10 @@ export function frostBreath(book: FrameBook, settings: SettingsOf, stages: reado
     // the opacity meant where the breath is whole, and the whole key's share of it
     const most = FROST.most * bright * (1 - FROST.fade * late);
     // evenly (ROW O1147; the PICK is marked at FROST.outBy)
-    const under = t < FROST.outBy ? most * (t / FROST.outBy) : most * (1 - late);
+    // A mounted cast chills the entire sector at once. Show its reach beneath the
+    // muzzle plume even on the first tick, then crossfade as before.
+    const opening = item.muzzle ? 0.4 : 0;
+    const under = t < FROST.outBy ? most * (opening + (1 - opening) * t / FROST.outBy) : most * (1 - late);
     // the picture over it: what is wanting for the two as one to be `most`
     const second = under < most ? (most - under) / (1 - under) : 0;
     const lay = (name: string, f: { wL: number; hL: number; ax: number; ay: number }, alpha: number): void => {
