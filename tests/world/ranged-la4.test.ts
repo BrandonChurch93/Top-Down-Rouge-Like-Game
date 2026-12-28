@@ -37,6 +37,13 @@ it('draws toward the real bolt lock and primes only the living scarab on normal 
         expect(point[0]!.rot).toBeCloseTo(angle);
         expect(point[0]!.x).toBeLessThan(0);
       } else {
+        // The lit length on the actual shell must shrink, not just brighten
+        // in place like the other branches. Signed width keeps this mirrored.
+        const fuse = (phase: number) => draw(act.since + Math.floor((act.until - act.since) * phase))
+          .filter(p => p.colour === 0xff962a).reduce((length, p) => length + p.sx, 0);
+        expect(fuse(.1)).toBeGreaterThan(fuse(.5));
+        expect(fuse(.5)).toBeGreaterThan(fuse(.9));
+        expect(fuse(.9)).toBeGreaterThan(0);
         expect(loaded.every(p => p.shape === 'box' && p.colour !== 0xcd2449)).toBe(true);
         expect(draw(last, 1)[0]!.x).not.toBeCloseTo(loaded[0]!.x);
       }
