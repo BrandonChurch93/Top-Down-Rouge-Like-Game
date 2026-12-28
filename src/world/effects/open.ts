@@ -134,7 +134,10 @@ export function fireballBlast(book: FrameBook, settings: SettingsOf, radiusL: nu
     const rise = (t < FIREBALL.embersAt ? clamp01((t - FIREBALL.embersFrom) / (FIREBALL.embersAt - FIREBALL.embersFrom)) : 1 - (1 - FIREBALL.embersEnd) * clamp01((t - FIREBALL.embersAt) / (1 - FIREBALL.embersAt))) * left * left;
     const e = (k / FIREBALL_RING_REACH) * ((1 + FIREBALL.embersOut * t) / (1 + FIREBALL.embersOut));
     twice(sink, `${FIREBALL_PART}/embers`, embers, item.x, item.y, embers.wL * e, embers.hL * e, rot, rise * brightness, FIREBALL.body, FIREBALL.glow);
-    const s = (k / FIREBALL_PAINT_REACH) * (FIREBALL.from + (1 - FIREBALL.from) * thrown(t / FIREBALL.fullBy));
+    // Fireball and every Hellfire child hurt the whole circle at landing.
+    // Keep the shared painter's expanding flame for the Comet Flail.
+    const scale = item.look === 'fireball' ? 1 : FIREBALL.from + (1 - FIREBALL.from) * thrown(t / FIREBALL.fullBy);
+    const s = (k / FIREBALL_PAINT_REACH) * scale;
     const light = (1 - clamp01((t - FIREBALL.fadeFrom) / (1 - FIREBALL.fadeFrom))) * brightness;
     twice(sink, `${FIREBALL_PART}/blast`, blast, item.x, item.y, blast.wL * s, blast.hL * s, rot, light, FIREBALL.body, FIREBALL.glow);
   };
