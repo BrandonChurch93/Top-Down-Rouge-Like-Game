@@ -1,13 +1,71 @@
 import { expect, it } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
+import { enemyCardNumber } from '../../../src/data/enemy-card-measures';
 import { SceneModel } from '../../../src/scenes/level/model';
+import { clippedAt, solidCapsule } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { CINDER_CARRIERS, cinderMeasures, PULSE } from '../../../src/sim/enemies/landrule';
-import { cinderFall } from '../../../src/world/marks/cinder-fall';
+import { CINDER_FALL, cinderFall } from '../../../src/world/marks/cinder-fall';
 import { paintNumbers, REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
-import { hazard, widths } from '../../../src/world/marks/paint';
+import { hazard, warning, widths } from '../../../src/world/marks/paint';
 import { makeBed } from '../../sim/enemies/driver';
 import { inPart, recorder } from './raster';
+
+it('keeps the wall-side pulse visible over a body after a fatal Ram and clears it on the safe tick', () => {
+  const bed = makeBed(1, undefined, 'LA6.1');
+  const { state, ctx } = bed, { x, y } = state.rider.pos;
+  const model = new SceneModel();
+  const charger = bed.put(bodyId(bed.data, 'LA6', 'Iron Juggernaut'), 'regular', { x, y: y - 2 });
+  const wall = x + charger.radius + .08;
+  state.field.solids = [{ id: 1, class: 'wall', shape: solidCapsule(wall, y, 10, .1, Math.PI/2) }];
+  charger.slowMult = 0;
+  for (let i = 0; i < ctx.ticks(6) && charger.act?.state !== 'tell'; i++) bed.step();
+  expect(charger.act?.state).toBe('tell');
+  charger.slowMult = 1;
+  for (let i = 0; i < ctx.ticks(2) && charger.act?.state !== 'strike'; i++) bed.step();
+  bed.step(5);
+  expect(charger.act?.state).toBe('strike');
+  const feet = { ...charger.pos };
+  expect(feet.y).toBeGreaterThan(y - 2);
+  model.tick(state, bed.events);
+  ctx.modules.enemies.kill(state, ctx, charger.id, null);
+  const pulse = state.hazards.find(h => h.own.hand === PULSE)!;
+  expect(pulse).toMatchObject({ phase: 'tell', shape: { kind: 'circle', ...feet } });
+  expect(clippedAt(state, pulse, wall + .1, feet.y)).toBe(true);
+  model.tick(state, ctx.takeEvents());
+  bed.step(pulse.liveAt - state.clock.tick);
+  model.tick(state, []);
+  const cover = { x0: feet.x - 1, x1: feet.x + 1, y0: feet.y - 1, y1: feet.y + 1 };
+  while (state.clock.tick < pulse.endAt) {
+    const rows = model.list(state, 0);
+    expect(rows.some(v => v.kind === 'hazard' && v.card === 'Ram, Telegraphed Charger')).toBe(false);
+    const item = rows.find(v => v.kind === 'hazard' && v.id === pulse.id && v.edges)!;
+    expect(item?.form).toBe('live');
+    const { sink, parts } = recorder(.026, state.clock.tick);
+    const covered = { ...sink, riderBox: () => null, laidBox: () => null, coverBox: (i: number) => i === 0 ? cover : null };
+    hazard(item, covered);
+    expect(parts.some(p => p.colour === 0xff9b39)).toBe(true);
+    expect(parts.every(p => p.x < wall)).toBe(true);
+    parts.length = 0;
+    hazard(item, { ...covered, riderBox: () => cover });
+    expect(parts.filter(p => Math.hypot(p.x - feet.x, p.y - feet.y) < item.size)).toHaveLength(0);
+    bed.step();
+    model.tick(state, []);
+  }
+  const safe = model.list(state, 0).filter(v => v.card === pulse.card);
+  expect(safe).toHaveLength(1);
+  expect(safe[0]).toMatchObject({ kind: 'warning', look: 'neutral', endAt: pulse.endAt });
+  const { sink, parts } = recorder(.026, state.clock.tick);
+  warning(safe[0]!, sink);
+  expect(parts.length).toBeGreaterThan(0);
+  expect(parts.every(p => p.colour === 0xb26f42 && p.x < wall)).toBe(true);
+  expect(state.hazards.some(h => h.id === pulse.id && h.phase === 'live')).toBe(false);
+  const fade = ctx.ticks(enemyCardNumber(CINDER_FALL, 'Recovery', 'time_s'));
+  expect(safe[0]!.keptUntil).toBe(pulse.endAt + fade);
+  bed.step(fade);
+  model.tick(state, []);
+  expect(model.list(state, 0).some(v => v.card === pulse.card)).toBe(false);
+});
 
 it('gathers three embers over a real LA6 death and spends one pulse inside the landing rims', () => {
   const bed = makeBed(1, undefined, 'LA6.1');
