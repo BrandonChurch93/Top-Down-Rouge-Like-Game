@@ -1,13 +1,22 @@
 import { expect, it } from 'vitest';
 import { stepHz, ticksOf } from '../../../src/sim/contract/ticks';
 import { eliteCards } from '../../../src/sim/enemies/elites/cards';
-import { eliteLA8 } from '../../../src/world/bodies/elite-la8';
+import { chimeReforming, eliteLA8 } from '../../../src/world/bodies/elite-la8';
 import { FLAG } from '../../../src/world/sheets/words';
 import { item, recorder } from '../marks/raster';
 
 const cards = eliteCards(ticksOf, stepHz(), true);
 const judge = 'enemy_la8_judicator_of_the_gate';
 const caller = 'enemy_la8_chime_caller';
+
+it('holds the empty hand for a shattered staff but not an intact recall', () => {
+  const staff = cards.find(c => c.heading.startsWith('Resonant Chime'))!;
+  const recovering = (duration: number) => item('enemy', {
+    look: caller, state: 'recover', stateSince: 20, until: 20 + duration, card: staff.heading,
+  });
+  expect(chimeReforming(recovering(staff.prop!.recovery))).toBe(true);
+  expect(chimeReforming(recovering(staff.recovery))).toBe(false);
+});
 
 function draw(name: string, prefix: string, state = 'tell', t = .5, face = 1, flags = 0, angle = 0, act = 0) {
   const card = cards.find(c => c.heading.startsWith(prefix))!;

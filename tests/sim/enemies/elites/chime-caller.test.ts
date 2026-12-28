@@ -336,6 +336,7 @@ describe('the planted Chime-Staff (ENEMIES-elites.md l.540 to l.547; addendum 01
     expect(cued('enemyBeat', [bed.e.body, 'staffBroken'])).toBe(true);
     expect(bed.keys().st).toBe('recover');
     expect(bed.keys().until - broke).toBe(card.prop!.recovery);
+    expect(bed.e.act).toMatchObject({ card: card.heading, state: 'recover', since: broke, until: broke + card.prop!.recovery });
     expect(card.prop!.recovery).toBe(bed.ctx.ticks(n('brokenRecovery_s')));
     expect(card.prop!.recovery).not.toBe(card.recovery);
     // It ends when that recovery does and never pulses; "silent": no beat of the attack after the break.
