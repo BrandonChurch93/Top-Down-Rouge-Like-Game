@@ -4,6 +4,7 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import { sharedStatus } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { diveBendLA3 } from '../../../src/world/bodies/dive-la3';
+import { wingBeat } from '../../../src/world/bodies/wing-clock';
 import { FLAG } from '../../../src/world/sheets/words';
 import { makeBed } from '../../sim/enemies/driver';
 import { item, recorder } from '../marks/raster';
@@ -15,7 +16,7 @@ it.each([false, true])('beats only the upper wing in free orbit before and after
   const base = (tough ? 'field-la3-tough/' : 'field-la3/') + e.body;
   const before: number[] = [], after: number[] = [];
   let diving = false;
-  for (let i = 0; i < bed.ctx.ticks(4) && after.length < 16; i++) {
+  for (let i = 0; i < bed.ctx.ticks(4) && after.length < bed.ctx.ticks(1); i++) {
     bed.step();
     model.tick(bed.state, []);
     const frame = model.list(bed.state, 0).find(q => q.kind === 'enemy' && q.id === e.id)!;
@@ -24,18 +25,40 @@ it.each([false, true])('beats only the upper wing in free orbit before and after
       continue;
     }
     const sink = recorder(0, bed.state.clock.tick).sink;
-    const key = diving ? base + '_stride' : base;
+    const key = wingBeat(frame, bed.state.clock.tick).cycle < .5 ? base + '_stride' : base;
     const bend = diveBendLA3(frame, sink, key, 0, 0, tough ? -1 : 1, 1, 0)!;
     expect(bendWeight(bend, -.65)).toBe(0);
     expect(bendWeight(bend, -.48)).toBe(0);
     expect(bendWeight(bend, -.15)).toBe(0);
-    (diving ? after : before).push(bend.dy * bendWeight(bend, -.86));
+    (diving ? after : before).push(bend.dy * bendWeight(bend, bend.to));
     expect(diveBendLA3({ ...frame, flags: FLAG.stunned }, sink, key, 0, 0, 1, 1, 0)).toBeUndefined();
   }
   for (const samples of [before, after]) {
     expect(Math.min(...samples)).toBeLessThan(-.04);
     expect(Math.max(...samples)).toBeGreaterThan(.04);
   }
+});
+
+it('banks once on entry, then keeps the idle wings beating on both real cuts', () => {
+  const look = 'enemy_la3_plague_mosquito';
+  const still = item('enemy', { form: 'regular', look, since: 0, speed: 0 });
+  const seen = new Set<string>();
+  const tips: number[] = [];
+  for (let now = 0; now < 120; ++now) {
+    const { cycle, arrival } = wingBeat(still, now);
+    const key = 'field-la3/' + look + (cycle < .5 ? '_stride' : '');
+    const sink = recorder(0, now).sink;
+    const bend = diveBendLA3(still, sink, key, 0, 0, 192, 174, 0)!;
+    expect(bendWeight(bend, -114)).toBe(0);
+    expect(bend.to).toBeCloseTo(cycle < .5 ? -149 : -171);
+    if (arrival === 0) expect(bend.dx).toBeGreaterThan(12);
+    if (arrival === 1) {
+      seen.add(key);
+      tips.push(bend.to + bend.dy);
+    }
+  }
+  expect(seen.size).toBe(2);
+  expect(Math.max(...tips) - Math.min(...tips)).toBeGreaterThan(35);
 });
 
 function cast(tough: boolean) {
