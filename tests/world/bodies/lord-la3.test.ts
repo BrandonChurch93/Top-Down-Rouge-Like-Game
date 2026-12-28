@@ -3,9 +3,51 @@ import { bendWeight } from '../../../src/scenes/level/bend';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { lordBendLA3 } from '../../../src/world/bodies/lord-la3';
 import { FLAG } from '../../../src/world/sheets/words';
-import { enter, hazards, lordFixture, tick, toGate, toPhase, untilStep, warn } from '../../sim/boss/lords/helpers';
+import { enter, hazards, lordFixture, rideRound, tick, toGate, toPhase, untilStep, warn } from '../../sim/boss/lords/helpers';
 import { inRange, toTell } from '../../sim/boss/lords/lord-suite';
 import { item, recorder } from '../marks/raster';
+
+it('plants the Baron through the B1 approach and releases the standing cut on reaching range', () => {
+  const f = lordFixture({ land: 3 }), model = new SceneModel();
+  const boss = enter(f);
+  const key = 'field-la3/enemy_la3_the_drowned_baron';
+  const frame = () => {
+    model.tick(f.state, f.ctx.takeEvents());
+    return model.list(f.state, 0).find(q => q.kind === 'enemy' && q.id === boss.id)!;
+  };
+  const draw = (body: ReturnType<typeof frame>, cut = key, face = 1) =>
+    lordBendLA3(body, recorder(0, f.state.clock.tick).sink, cut, 0, 0, face, 1, 0);
+  const shifts: number[] = [], drops: number[] = [];
+  for (let i = 0; i < f.ctx.ticks(.65); i++) {
+    rideRound(f, 5, Math.PI/2);
+    tick(f);
+    const body = frame();
+    expect(body.state).toBe('approach');
+    expect(body.speed).toBeGreaterThan(0);
+    const walk = draw(body)!;
+    expect(bendWeight(walk, -.15)).toBe(0);
+    shifts.push(walk.dx);
+    drops.push(walk.dy);
+    if (!i) {
+      expect(draw(body, key, -1)!.dx).toBeCloseTo(-walk.dx);
+      expect(draw(body, key + '_phase2')).toBeUndefined();
+      expect(draw({ ...body, speed: 0 })).toBeUndefined();
+      expect(draw({ ...body, heldSince: 0 })).toBeUndefined();
+      expect(draw({ ...body, flags: FLAG.reduceMotion })).toBeUndefined();
+      expect(draw({ ...body, pale: 0 })).toBeUndefined();
+      expect(draw({ ...body, deadAt: 0 })).toBeUndefined();
+    }
+  }
+  expect(Math.min(...shifts)).toBeLessThan(-.04);
+  expect(Math.max(...shifts)).toBeGreaterThan(.04);
+  expect(Math.max(...drops)).toBeGreaterThan(.05);
+  expect(Math.min(...drops)).toBeLessThan(-.03);
+  inRange(f);
+  tick(f);
+  const tell = frame();
+  expect(tell).toMatchObject({ state: 'tell', card: 'B1' });
+  expect(draw(tell)).toBeUndefined();
+});
 
 it('seats the shouldered iron at entry and changes weight at both protected Baron gates', () => {
   const f = lordFixture({ land: 3 }), model = new SceneModel();
