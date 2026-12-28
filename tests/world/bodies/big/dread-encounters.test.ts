@@ -3,9 +3,11 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { asWorldItem } from '../../../../src/scenes/level/kinds';
+import { laidBodyBoxOf } from '../../../../src/scenes/level/body-box';
 import { SceneModel } from '../../../../src/scenes/level/model';
 import { buildModules, createSim } from '../../../../src/sim/index';
-import { ticksOf } from '../../../../src/sim/contract/index';
+import { enemyById, ticksOf } from '../../../../src/sim/contract/index';
+import { register, unregister } from '../../../../src/world/index';
 import { BODIES } from '../../../../src/world/bodies/big/index';
 import { BADGER_PART } from '../../../../src/world/bodies/big/badger';
 import { QUARRELMASTER_PART } from '../../../../src/world/bodies/big/quarrelmaster';
@@ -18,6 +20,7 @@ const cases = [
   ['Marksman', QUARRELMASTER_PART, 'bow', 'dreadbow'],
   ['Bombardier', BADGER_PART, 'entry', 'dreadentry'],
   ['Warlord', WARCHIEF_PART, 'entry', 'dreadentry'],
+  ['Warlord', STANDARD_PART, 'stand', 'dreadstand'],
 ] as const;
 
 // Before atlas trimming: the anchor and drawing scale are the part's; dimensions are the PNG's.
@@ -34,7 +37,7 @@ for (const part of [QUARRELMASTER_PART, BADGER_PART, WARCHIEF_PART, STANDARD_PAR
   }
 }
 
-it.each(cases)('%s: the two scheduled LA1 encounters paint different equipment', (role, part, plain, dread) => {
+it.each(cases)('%s: the two scheduled LA1 encounters paint different equipment on %s', (role, part, plain, dread) => {
   for (const stronger of [false, true]) {
     const where = fightOf(role, stronger, 1);
     const row = data.level(where.level);
@@ -52,11 +55,26 @@ it.each(cases)('%s: the two scheduled LA1 encounters paint different equipment',
       model.tick(state, events);
       const fight = state.boss;
       if (!fight) continue;
-      const item = model.list(state, 0).find((i) => i.kind === 'enemy' && !i.windPart && i.id === fight.enemyId);
+      const item = model.list(state, 0).find((i) => i.kind === 'enemy' && !i.windPart &&
+        (part === STANDARD_PART ? i.form === 'part' && i.stand?.how === 'planted' : i.id === fight.enemyId));
       if (!item) continue;
       const line = BODIES.find((l) => l.look === item.look && l.form === item.form);
       expect(line, where.level).toBeDefined();
-      line!.painter((key) => frames.get(key) ?? null)(asWorldItem(item), {
+      const paint = line!.painter((key) => frames.get(key) ?? null);
+      if (part === STANDARD_PART) {
+        const asked: (number | undefined)[] = [];
+        register('enemy', item.look, item.form, (it, sink) => {
+          asked.push(it.picture);
+          paint(it, sink);
+        });
+        try {
+          expect(laidBodyBoxOf(state, enemyById(state, item.id)!, { left: 0, right: 0, top: 0, low: 0 })).not.toBeNull();
+          expect(asked).toEqual([item.picture]);
+        } finally {
+          unregister('enemy', item.look, item.form);
+        }
+      }
+      paint(asWorldItem(item), {
         now: state.clock.tick,
         add: () => { throw new Error('stand-in'); },
         picture: (key, _x, _y, _sx, _sy, _rot, _tint, alpha) => {
