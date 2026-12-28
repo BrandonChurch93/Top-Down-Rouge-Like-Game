@@ -19,10 +19,14 @@ function smooth(t: number): number {
 
 export function diveBendLA4(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
-  const recruit = item.fieldRecruit && (item.form === 'helper' || item.form === 'event');
+  const recruit = 'fieldRecruit' in item && item.fieldRecruit === true &&
+    (item.form === 'helper' || item.form === 'event');
+  const untargetable = item.flags & FLAG.untargetable;
   if (item.kind !== 'enemy' || item.look !== ROC || (item.form !== 'regular' && !recruit) ||
     item.deadAt !== undefined ||
-    item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable) ||
+    item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving) ||
+    (untargetable && (!recruit || item.state !== 'strike' || item.heldSince !== undefined ||
+      item.glamour || item.pale !== undefined)) ||
     sink.now === undefined) return;
   const base = key.startsWith('field-la4-tough/') ? 'field-la4-tough/' + ROC : 'field-la4/' + ROC;
   if (!item.card && item.state === undefined) {
@@ -66,6 +70,8 @@ export function diveBendLA4(item: WorldItem, sink: WorldSink, key: string,
       lift = -.27 * (1 - down * down);
       hinge = .31;
     } else {
+      // A recruit can coast untargetable, but never stamp a cancelled landing.
+      if (untargetable) return;
       // Only the live part compresses the wings over grounded claws.
       const tuck = smooth((time - touch) / (span - touch));
       sweep = .08 - .13 * tuck;
