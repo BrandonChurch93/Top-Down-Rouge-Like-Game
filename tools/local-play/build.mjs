@@ -3,7 +3,7 @@
 // Or build and zip in one step: python3 tools/local-play/package.py "/absolute/path/to/Dusk Knight.zip"
 // Distribute only the new folder. Preserve the launcher's executable bit.
 import { execFileSync } from 'node:child_process';
-import { chmodSync, copyFileSync, mkdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
+import { chmodSync, copyFileSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
@@ -18,15 +18,26 @@ if (!dest || !isAbsolute(dest) || resolve(dest).startsWith(root) || realpathSync
 // and the Vite output belong in this folder, not the source or replay fixtures.
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' });
 if (git('status', '--porcelain', '--untracked-files=no', '--', 'public')) throw Error('Build from clean public assets.');
-const assets = git('ls-files', '-z', '--', 'public/assets', 'public/manifest.webmanifest').split('\0').filter(Boolean);
+// ZIPs can stream committed sheets, including those outside a sparse checkout.
+// Only text, the font and the live bundle need to be staged for the URL check.
+const images = process.argv[3] === '--stream-images' ? new Map() : null;
+const assets = git('ls-tree', '-rlz', 'HEAD', '--', 'public/assets', 'public/manifest.webmanifest');
 mkdirSync(dest, { mode: 0o700 });
 const site = join(dest, 'Game');
-for (const asset of assets) {
-  const src = join(root, asset);
-  if (realpathSync(src) !== src || !/\.(?:webmanifest|webp|png|ico|ttf|json|txt)$/.test(src)) {
-    throw Error('Unexpected public file: ' + asset);
+for (const row of assets.split('\0').filter(Boolean)) {
+  const [info, asset] = row.split('\t');
+  const [mode, type, oid, bytes] = info.split(/\s+/);
+  if (type !== 'blob' || mode !== '100644' || !/^public\/[\w.~/\-]+\.(?:webmanifest|webp|png|ico|ttf|json|txt)$/.test(asset)) {
+    throw Error('Unexpected public file: ' + row);
   }
-  const file = join(site, asset.slice('public/'.length));
+  const name = asset.slice('public/'.length);
+  if (images && /\.(?:webp|png)$/.test(name)) {
+    images.set(name, { oid, bytes: Number(bytes) });
+    continue;
+  }
+  const src = join(root, asset);
+  if (realpathSync(src) !== src) throw Error('Unexpected public link: ' + asset);
+  const file = join(site, name);
   mkdirSync(dirname(file), { recursive: true });
   copyFileSync(src, file);
 }
@@ -58,11 +69,18 @@ for (let land = 1; land <= 8; land++) {
   const pack = JSON.parse(readFileSync(join(dir, 'pack.json'), 'utf8'));
   if (!pack.sheets.length) throw Error('Empty land ' + land);
   for (const sheet of pack.sheets) {
-    if (statSync(join(dir, sheet.file)).size !== sheet.bytes) throw Error('Incomplete sheet ' + sheet.file);
+    const image = images?.get('assets/la' + land + '/' + sheet.file);
+    const size = images ? image?.bytes : statSync(join(dir, sheet.file)).size;
+    if (size !== sheet.bytes) throw Error('Incomplete sheet ' + sheet.file);
+    if (image) {
+      if (!/^[a-f0-9]{64}$/.test(sheet.sha256)) throw Error('Missing sheet digest: ' + sheet.file);
+      image.sha256 = sheet.sha256;
+    }
   }
 }
 const launcher = join(dest, 'Play Dusk Knight.command');
 copyFileSync(join(root, 'tools/local-play/play.command'), launcher);
 chmodSync(launcher, 0o755);
 copyFileSync(join(root, 'tools/local-play/Play.md'), join(dest, 'Play.md'));
-console.log('Ready: ' + launcher);
+if (images) writeFileSync(join(dest, '.images.json'), JSON.stringify([...images]), { flag: 'wx' });
+else console.log('Ready: ' + launcher);
