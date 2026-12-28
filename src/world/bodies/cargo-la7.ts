@@ -8,7 +8,7 @@ const hob = 'enemy_la7_gilded_hob';
 // The tithe coffer is always full. FLAG.carriesGold is a separate random coin.
 export function cargoLA7(item: WorldItem, sink: WorldSink, key: string,
   x: number, y: number, w: number, h: number, rot: number): void {
-  if (item.look !== hob || item.kind !== 'enemy' || item.form !== 'regular' ||
+  if (item.look !== hob || item.kind !== 'enemy' ||
       item.deadAt !== undefined || item.glamour || item.pale !== undefined ||
       item.flags & (FLAG.leaving | FLAG.untargetable) || !w || !(h > 0)) return;
   const cut = key.slice(key.lastIndexOf('/') + 1);
