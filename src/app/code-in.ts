@@ -55,5 +55,7 @@ export function codeRead(view: bring.ImportView, answer: ImportPreview): bring.I
  * brings is what was shown; CANCEL is the way to another code).
  */
 export function laidIn(view: bring.ImportView, text: string): bring.ImportView | null {
-  return view.facts !== null ? null : bring.typed(view, text.trim());
+  // A copied single-line code may have been hard-wrapped in transit.
+  // Keep other interior characters for the strict H8 reader to validate.
+  return view.facts !== null ? null : bring.typed(view, text.trim().replace(/[\r\n]/g, ''));
 }
