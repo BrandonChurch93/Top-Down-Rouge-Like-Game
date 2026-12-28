@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import * as kitScript from '../../pipeline/art/ui_kit.mjs';
 import { LANDSCAPE_ART_OF, LANDSCAPE_AT, RIDER_AT, RIDER_ROW, TITLE_ART_OF, paintingAt, paintingOf, withPaintings } from '../../src/app/title-art';
 import { noWorld, WorldBoot } from '../../src/app/world';
-import type { Hold } from '../../src/ui/kit-register';
+import { COMMITTED, type Hold } from '../../src/ui/kit-register';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { FAMILIES, referenceSize } from '../../src/ui/window-rule';
 import { words } from '../../src/ui/words';
@@ -31,6 +31,9 @@ const ALL = screenFolders().flatMap((screen) => layoutsOf(screen));
 const PLACES = FAMILIES.map(paintingAt);
 const isPlace = (el: LayoutElement): boolean => PLACES.includes(el.name);
 const isRider = (el: LayoutElement): boolean => el.name === RIDER_AT;
+const logo = 'menu.title.logo';
+const lettering = kitScript as unknown as { TITLE_LETTERING(family: string): string; TITLE_LETTERING_AT: string };
+const isLogo = (el: LayoutElement): boolean => el.name === lettering.TITLE_LETTERING_AT && el.text_key === logo;
 /** The files that hold a placeholder of the Title's painting or its rider, and the rest. */
 const stoodFor = (el: LayoutElement): boolean => Object.hasOwn(TITLE_ART_OF, el.name);
 const PLACED = ALL.filter((held) => held.file.elements.some(stoodFor));
@@ -69,7 +72,32 @@ describe('the painting and the rider are laid where the register holds them', ()
     expect(new Set(titles.map((held) => held.file.shape))).toEqual(new Set(FAMILIES));
   }, READS_FILES_MS);
 
-  it('the place becomes the row of the file\'s family in its own box, its placeholder look and words gone; the layer becomes the rider\'s row on his one place of the painting, the same box in every file of a family (O1615); nothing else moves', () => {
+  it('title.99: the real kit paints exactly one cut in its recorded place instead of code lettering, only on the Title', () => {
+    const seen = new Set<string>();
+    for (const { name, file } of layoutsOf(TITLE)) {
+      const word = file.elements.find(isLogo);
+      const part = lettering.TITLE_LETTERING(file.shape);
+      const laid = withPaintings(file, (id) => Object.hasOwn(COMMITTED.parts, id));
+      const cuts = partsOn(laid).filter((id) => FAMILIES.some((family) => id === lettering.TITLE_LETTERING(family)));
+      if (name.startsWith('first_ride_starting_')) {
+        expect(cuts, name).toEqual([]);
+        continue;
+      }
+      expect(cuts, name).toEqual([part]);
+      const [x, y] = word!.box!;
+      const [left, top, width, height] = (COMMITTED.parts[part] as unknown as { in_word_box: number[] }).in_word_box;
+      expect(laid.elements.find((el) => el.part === part)?.box, name).toEqual([x! + left!, y! + top!, width, height]);
+      expect(saidOn(laid), name).not.toContain(words(logo));
+      expect(withPaintings(file, (id) => id !== part).elements.find(isLogo), name).toBe(word);
+      seen.add(file.shape);
+    }
+    expect(seen).toEqual(new Set(FAMILIES));
+    for (const { name, file } of ALL) if (file.screen_id !== TITLE && file.elements.some(isLogo)) {
+      expect(withPaintings(file, yes).elements.find(isLogo), name).toBe(file.elements.find(isLogo));
+    }
+  }, READS_FILES_MS);
+
+  it('the place becomes the row of the file\'s family in its own box, its placeholder look and words gone; the layer becomes the rider\'s row on his one place of the painting, the same box in every file of a family (O1615); only the Title lettering also changes', () => {
     expect(PLACED.length).toBeGreaterThan(NONE);
     // The rider's box as laid, by family: pinned to the painting, it is one box a family whatever box the file carries.
     const pinned = new Map<string, Set<string>>();
@@ -88,6 +116,8 @@ describe('the painting and the rider are laid where the register holds them', ()
           expect(now, name).toEqual({ ...was, box: now.box, part: RIDER_ROW });
           expect(now.box?.length, name).toBe(was.box?.length);
           pinned.set(file.shape, (pinned.get(file.shape) ?? new Set<string>()).add(JSON.stringify(now.box)));
+        } else if (file.screen_id === TITLE && isLogo(was)) {
+          expect(now.part, name).toBe(lettering.TITLE_LETTERING(file.shape));
         } else expect(now, name).toBe(was);
       });
     }
@@ -118,7 +148,7 @@ describe('the painting and the rider are laid where the register holds them', ()
 });
 
 describe('what the page then draws', () => {
-  it('composed, the Title tells the painter its family\'s painting over the whole window, then the rider, both under the lettering and every control; the words of the owed painting are gone and every other word stands', () => {
+  it('composed, the Title tells the painter its family\'s painting over the whole window, then the rider, both under the lettering and every control; only the replaced words are gone', () => {
     for (const { name, file } of layoutsOf(TITLE)) {
       const owed = owedWords(file);
       const laid = withPaintings(file, yes);
@@ -135,7 +165,8 @@ describe('what the page then draws', () => {
       // Everything the file draws after the two comes after them: the lettering, the controls and their words.
       expect(made.items.slice(rider + [file].length).some((item) => item.kind !== 'text' && (item.piece?.part === paintingOf(file.shape) || item.piece?.part === RIDER_ROW)), name).toBe(false);
       expect(made.items.length - rider, name).toBeGreaterThan([file].length);
-      // The words: those of the owed painting gone, every other as composed.
+      // Both the old painting label and the code lettering are replaced by pictures.
+      if (file.elements.some(isLogo)) owed.push(words(logo));
       const was = saidOn(file);
       const now = saidOn(laid);
       for (const said of owed) expect(now, name).not.toContain(said);
