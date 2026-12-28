@@ -4,7 +4,8 @@ import { FLAG } from '../sheets/words';
 export function meleeBendLA3(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const hook = item.card === 'Hook, Swarmer';
-  if ((!hook && item.card !== 'Cut-in, Pack Flanker') || item.form !== 'regular' ||
+  const reinforcement = item.form === 'helper' || item.form === 'event';
+  if ((!hook && item.card !== 'Cut-in, Pack Flanker') || (item.form !== 'regular' && !reinforcement) ||
     item.deadAt !== undefined || item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion) ||
     item.stateSince === undefined || item.until === undefined || sink.now === undefined) return;
   const span = item.until - item.stateSince, t = sink.now - item.stateSince;
@@ -12,7 +13,9 @@ export function meleeBendLA3(item: WorldItem, sink: WorldSink, key: string,
   const cut = hook ? '/enemy_la3_bog_drowned' : '/enemy_la3_marsh_leech';
   const p = t / span;
   let reach: number, drop: number;
-  if (item.state === 'tell' && key.endsWith(cut + '_tell')) {
+  // Reinforcements can keep the standing cut during a tell. Only a real
+  // Hook or Cut-in loads it; a touch-only brood leech has neither card.
+  if (item.state === 'tell' && (key.endsWith(cut + '_tell') || (reinforcement && key.endsWith(cut)))) {
     const plant = Math.min(1, 3 * p);
     const load = Math.max(0, Math.min(1, 3 * p - 1));
     // Draw the crook up behind the shoulder; gather the leech low against its tail.
