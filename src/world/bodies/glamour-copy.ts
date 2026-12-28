@@ -79,7 +79,7 @@ export function glamourCopies(state: State, a: number): Map<number, GlamourCopy>
     // Queen's matching hounds keep their plain Cut-in.
     const hound = e.form === 'helper' && e.body === 'enemy_la7_gloam_hound' &&
       state.boss?.card === GLAMOUR_FIGHT_HOUNDS.fight;
-    if (!giant && !hound && !(e.form === 'regular' && cuts[e.body])) continue;
+    if (!giant && !hound && !((e.form === 'regular' || e.form === 'elite') && cuts[e.body])) continue;
     // Freeze moves formedAt forward. Measuring from it, not tellAt, holds the same thread key.
     const remaining = (formed - state.clock.tick) / ticksOf(glamourMeasures().appear);
     const step = glamourStage(e) === 'step';
