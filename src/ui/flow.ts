@@ -29,6 +29,8 @@ export interface ScreenNow { id: string; moment: string | null }
 
 /** What the app holds beside the rules' state while a run is on. */
 export interface RunUi {
+  /** Last recipe card in focus while the split chest picker is open. Not a committed choice. */
+  recipeFocus?: string | null;
   /** The tool armed on the open hand: the next card pressed is held or banished, not picked. */
   handMode: 'pick' | 'hold' | 'banish';
   pauseTab: 'build' | 'stats';

@@ -234,7 +234,7 @@ function separateRows(card: LayoutElement, wide: boolean): void {
   plain('change effect divider', effect, closing?.[1] ?? card.box![3]!, end);
 }
 
-export const bind: Binder = (elements, { state, file }) => {
+export const bind: Binder = (elements, { state, file, ui }) => {
   // The rule under the title (the look sample's line 145): the files lay it by code, two hair lines and a
   // diamond; it is the kit's pointed rule, arm, star, arm mirrored, in the same box (src/ui/pointed-rule.ts).
   // Laid before all else, so that a file shown with no run on hand wears it too.
@@ -257,14 +257,14 @@ export const bind: Binder = (elements, { state, file }) => {
 
   // The cards of the file, in its order. A file too narrow for whole cards names a card twice: once in the row
   // of cards, once as the words set apart; the second is the same choice's, and a press on it is the same press.
-  // STAND-IN (ui.choice-focus): which card's words are set apart is the focus of the screen, which the run's
-  // state does not hold; the file sets apart its first card's, and so does this.
-  const place = new Map<string, number>();
+  // Only the repeated card follows focus. Keep the row in the chest's order, including
+  // any extra scrolling choices, so the panel and its row send the same choice.
+  const focused = overlay.choices.findIndex((_, i) => ui.recipeFocus === `card:${i}`);
+  const seen = new Set<string>();
   let next = 0;
   for (const card of [...each(elements)].filter(isCard)) {
-    const again = place.get(card.name);
-    const at = again ?? next;
-    if (again === undefined) { place.set(card.name, at); next += 1; }
+    const at = seen.has(card.name) ? Math.max(0, focused) : next++;
+    seen.add(card.name);
     const change = changes[at];
     if (change === undefined || change === null) { card.hidden = true; continue; }
     bindChange(card, change, state, overlay.choices);
@@ -273,12 +273,7 @@ export const bind: Binder = (elements, { state, file }) => {
     // weapon picture, never behind the mount paintings.
     layLights(card, picture => !isCue(picture));
     card.control = `card:${at}`;
-  }
-  // The new names are given last, so that a file's own two names of one card were still told apart above.
-  for (const card of [...each(elements)].filter(isCard)) {
-    const at = place.get(card.name);
-    const id = at === undefined ? undefined : overlay.choices[at];
-    if (id !== undefined) card.name = `card ${id}`;
+    card.name = `card ${change.into}`;
   }
   // A badge is as wide as the file composes the badge of the word it now says (row CP2; src/ui/binders/g2/badge-plate.ts).
   fitBadges(elements);

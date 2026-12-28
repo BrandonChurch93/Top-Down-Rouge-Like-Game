@@ -521,6 +521,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
   /** The screen of the hand: the one screen the moment's paint is drawn on (src/ui/flow.ts). */
   const HAND_SCREEN = 'level_up';
   const focus = new Focus();
+  let recipeFocus: string | null = null;
   const keys = new KeySteer();
   const pad = new PadReader();
   // The stick reads the player's own rows of it (the Settings' Controls), not the data's start.
@@ -1772,7 +1773,14 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // The results screen of a run that was laid at rest in a wait stands at rest (`wholeFor`); the screen a calm
     // frame fades into is laid from the facts the core gives for it (`fades`).
     const told = fades ? fade.ui : core.ui();
-    const facts = state !== null && state === wholeFor ? atRest(told) : told;
+    let facts = state !== null && state === wholeFor ? atRest(told) : told;
+    if (screen.id === 'evolve_fuse_choice' && !fades && !plated) {
+      // Keep the same recipe while the pointer crosses the gap to its detail panel.
+      // Keys and pad use the very control that Confirm will press.
+      const id = lastDevice === 'pointer' ? (fingerLast ? null : underMouse()?.id) : focus.peek(screen, controlsNow());
+      if (id?.startsWith('card:')) recipeFocus = id;
+      facts = { ...facts, recipeFocus };
+    } else recipeFocus = null;
     // THE ROOM UNDER THE SAVE'S BANNER (rows O3019, O3033, O2870 (b); src/ui/binders/g2/banner-room.ts, the second
     // screens' helper's lines here, lent by the app builder): under a trouble a screen of that file's `ROOMED` is laid
     // from its file composed with the banner and the panel in the room under it, where such a file is carried; until one
