@@ -66,6 +66,21 @@ it('Thunder Bell equips the moving Destrier with one painted mane and tail of it
   });
 }, FILE_MS);
 
+it('Fire, Steel and Blight dress the moving horse key with their own painted stages', () => {
+  for (const [item, line, sheet, offset] of [
+    ['fireball', 'fire', 5, 3], ['greatsword', 'steel', 5, 0], ['blight_curse', 'blight', 7, 0],
+  ] as const) {
+    ridingLine(item, (stage, layers) => {
+      const horse = layers.find(([name]) => name.startsWith(MOUNT + '/horse-'))!;
+      const worn = layers.filter(([name]) => name.startsWith(MOUNT + '/' + line + '-'));
+      expect(worn.map(([name]) => name)).toEqual([horse[0].replace('/horse-', '/' + line + '-' + stage + '-horse-')]);
+      const [name, x, y, , , turn] = worn[0]!;
+      expect([x, y, turn]).toEqual([horse[1], horse[2], horse[5]]);
+      expect(pack.frames[name]!.from).toEqual([`assets-src/mount-destrier/original/mu${sheet}-${stage+offset}.png`]);
+    });
+  }
+}, FILE_MS);
+
 function withCommon(check: () => void) {
   hold(pack, []);
   try {

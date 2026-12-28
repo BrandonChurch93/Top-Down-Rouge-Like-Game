@@ -92,6 +92,88 @@ def storm(add, keys):
                 add(f'storm-{stage}-{name}', frame, anchor, src)
 
 
+# Sockets marked at 60% of key scale. Rump (star), chest (base of bib),
+# neck, pitch of the barding, then the four hoof centres.
+SOCKETS = {
+    'gallop-1': ((44,44),(149,80),(144,26),0,[(61,153),(93,138),(114,111),(151,113)]),
+    'gallop-2': ((44,46),(148,78),(145,27),0,[(44,167),(75,164),(108,109),(147,112)]),
+    'gallop-3': ((92,45),(197,78),(195,27),0,[(13,117),(29,143),(232,130),(255,105)]),
+    'gallop-4': ((78,48),(184,85),(180,29),0,[(13,126),(159,161),(192,162)]),
+    'gallop-5': ((55,53),(161,102),(161,38),0,[(14,144),(33,135),(87,162),(145,173)]),
+    'gallop-6': ((44,53),(148,95),(145,37),0,[(61,157),(84,138),(110,122),(146,132)]),
+    'halt-1': ((44,76),(154,109),(147,43),0,[(21,198),(65,194),(120,200),(151,196)]),
+    'halt-2': ((44,51),(155,90),(148,35),0,[(38,169),(65,174),(120,180),(152,176)]),
+    'rear-1': ((36,150),(157,114),(122,52),27,[(39,255),(94,251),(134,173),(172,167)]),
+    'rear-2': ((29,171),(124,104),(72,54),48,[(28,306),(80,299),(129,156),(157,105)]),
+}
+
+
+def stamp(dest, paint, root, socket, pitch=0, scale=.57):
+    rad = math.radians(pitch)
+    c, s = math.cos(rad)/scale, math.sin(rad)/scale
+    x, y = (v/.6 for v in socket)
+    matrix = (c,-s,root[0]-x*c+y*s,s,c,root[1]-x*s-y*c)
+    dest.alpha_composite(paint.transform(dest.size, Image.Transform.AFFINE, matrix,
+                                         Image.Resampling.BICUBIC).convert('RGBA'))
+
+
+def body(add, keys):
+    for stage in range(1,4):
+        fire, sheet = take(f'5-{stage+3}')
+        flame = sheet.crop((500,640,985,950))
+        r,g,b,_ = np.asarray(flame, dtype=float).transpose(2,0,1)
+        y,x = np.indices(r.shape)
+        hx,hy = [(201,243),(238,237),(238,237)][stage-1]
+        hot = (x > hx-58+(y-hy)*.45) & (x < hx+36+(y-hy)*.55) & (y > hy-65-stage*27)
+        flame.putalpha(Image.fromarray((hot*np.clip((r-158)*4,0,255)*((g>b*1.25)|(r>235))).astype('uint8')))
+        flame = flame.convert('RGBa')
+        steel, sheet = take(f'5-{stage}')
+        armor = sheet.crop((340,410,1080,790))
+        bib = piece(armor, [(445,59),(465,57),(511,110),(551,130),(594,143),(590,208),
+                            (561,239),(508,214),(451,159)] if stage<3 else
+                           [(444,57),(470,56),(497,89),(554,136),(599,143),(600,226),
+                            (565,286),(508,262),(482,244),(427,259),(393,211),(440,167),
+                            (510,225),(453,153)]).convert('RGBa')
+        rump = piece(armor, [(132,229),(126,149),(146,91),(185,58),(223,47),(195,114),
+                             (185,177),(287,163),(295,219),(261,223),(235,253),(176,232)]
+                            if stage<3 else [(125,264),(113,161),(132,104),(174,67),(223,45),
+                            (185,176),(293,153),(302,224),(258,236),(222,279),(163,256)]).convert('RGBa')
+        blight, sheet = take(f'7-{stage}')
+        coat = sheet.crop((340,410,1080,790))
+        flank = piece(coat, [(158,137),(208,107),(182,225),(271,200),(236,295),
+                              (151,344),(139,277),(126,211)]).convert('RGBa')
+        neck = piece(coat, [(458,118),(560,57),(568,133),(539,176),(486,176)]).convert('RGBa')
+        for state,(star,chest,crest,angle,hooves) in SOCKETS.items():
+            name = 'horse-'+state
+            key = keys[name]
+            horse = Image.open(ROOT/key['file']).convert('RGBA')
+            def emit(line, layer, src):
+                box = layer.getbbox()
+                anchor = [v-d for v,d in zip(key['anchor'],box)]
+                add(f'{line}-{stage}-{name}',layer.crop(box),anchor,src)
+
+            sparks = Image.new('RGBA',horse.size)
+            for foot in hooves:
+                stamp(sparks,flame,(hx,hy),foot,0,.47)
+            emit('fire',sparks,fire)
+            plates = Image.new('RGBA',horse.size)
+            stamp(plates,bib,(559,236 if stage<3 else 249),chest,angle)
+            if stage>1:
+                stamp(plates,rump,(246,105),star,angle)
+            hide = horse.getchannel('A')
+            plates.putalpha(Image.fromarray(np.minimum(np.asarray(plates.getchannel('A')),
+                                                        np.asarray(hide.filter(ImageFilter.MaxFilter(9))))))
+            emit('steel',plates,steel)
+            veins = Image.new('RGBA',horse.size)
+            stamp(veins,flank,(245,145),star,angle,.62)
+            stamp(veins,neck,(511,122),crest,angle,.72)
+            r,g,b,a = np.asarray(horse,dtype=float).transpose(2,0,1)
+            # Keep the original tack, reins, contour and red/gold caparison.
+            mask = (r < 2.9*g) & (g < 2.2*b) & (r > g) & (r>54) & (a>200)
+            veins.putalpha(Image.fromarray((np.asarray(veins.getchannel('A'))*mask).astype('uint8')))
+            emit('blight',veins,blight)
+
+
 def cut():
     part = json.loads((ROOT / 'part.json').read_text())
     marks = json.loads((ROOT / 'marks.json').read_text())
@@ -110,6 +192,7 @@ def cut():
         part['frames'].append(dict(name=name, file=file, anchor=anchor, **{'from': src}))
 
     storm(add, keys)
+    body(add, keys)
     (folder / 'index.json').write_text(json.dumps(dict(keys=index), indent=1))
     (ROOT / 'part.json').write_text(json.dumps(part, indent=2))
     (ROOT / 'marks.json').write_text(json.dumps(marks, indent=1))

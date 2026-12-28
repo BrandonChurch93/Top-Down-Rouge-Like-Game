@@ -1234,6 +1234,15 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       return frames(`${MOUNT}/${name}`) ? name : key;
     };
     const tail = hair(pose.tail), mane = hair(pose.mane);
+    // These cropped overlays share the horse key's origin and pivot. Keep
+    // veins under the plates, and hoof flames in front of the barding.
+    const wear: string[] = [];
+    for (const line of ['blight', 'steel', 'fire']) {
+      const rank = item.look.split(' ').find(word => word.startsWith(line))?.slice(line.length);
+      if (!rank) continue;
+      const name = `${line}-${rank}-horse-${pose.state}`;
+      if (frames(`${MOUNT}/${name}`)) wear.push(name);
+    }
     // THE FROST: the frame of the highest rank that is cut at or under the item's, for the key the horse is laid
     // on; '' where the item names none or none is cut. Laid as a layer of its own straight over the horse's (its
     // key, its edge and the horse's light after a rise), under the mane: it holds the union's one edge already
@@ -1328,6 +1337,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       if (farWing) lay(MOUNT, farWing[0], farWing[1], farWing[2]);
       lay(MOUNT, tail, dock, pose.tailRot);
       lay(MOUNT, `horse-${pose.state}`, here, pose.turn);
+      for (const key of wear) lay(MOUNT, key, here, pose.turn);
       if (frost !== '') lay(MOUNT, frost, here, pose.turn, false);
       lay(MOUNT, mane, poll, maneRot);
       if (wing !== '') lay(MOUNT, wing, here, pose.turn, false);
@@ -1371,6 +1381,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       [MOUNT, tail, dock, pose.tailRot, tail === pose.tail],
       [MOUNT, `horse-${pose.state}`, here, pose.turn, true],
     );
+    for (const key of wear) rig.push([MOUNT, key, here, pose.turn, false]);
     if (frost !== '') rig.push([MOUNT, frost, here, pose.turn, false]);
     rig.push([MOUNT, mane, poll, maneRot, mane === pose.mane]);
     if (wing !== '') rig.push([MOUNT, wing, here, pose.turn, false]);

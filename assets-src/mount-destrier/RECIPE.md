@@ -2,6 +2,20 @@
 
 Kept by knight_painter (Q4, P5 of `work/SAMPLE-MAP.md` 3.2). Every claim below is MEASURED on the files of this folder unless it says otherwise.
 
+## Barding, hoof flames and veins
+
+The same wearcut command below registers the three stage paintings per line to each horse key. The fourth gallop key has three visible hooves; the fourth leg is hidden behind the other hind leg.
+
+- MU5-1: 848dec89c3128334f467499777f3aa0ebe8dc24acf17afc42e5315df87440a92
+- MU5-2: fe1e6b69c761c1b84159432304855789330faeb0508363360381bac8334cd2e7
+- MU5-3: 131238c2cd792769561f0966c5368b8b7d98e520aeacc9358c643409017db74d
+- MU5-4: 6a65a669f5a7637e914bc4d866fc6d29a0533c22cca0bbb5564580d404560051
+- MU5-5: a45452e4bb1e320514501a436b72cdcf321f423e723e3674a46d883aff816ef7
+- MU5-6: be3aafea8d2809b7b372cf8ab24a5b89c01c76772ff637bcb5f771cc28c1e6cc
+- MU7-1: 20d7facf50b03225a4a9c71357acd4d736a25d7a45d72bbbf4b224602e5f8653
+- MU7-2: fca541ff9221f036f427a43922861d17101abff82b7ef835c7051d6c989d9152
+- MU7-3: f85eaa9baaf9c40f45dd19af26d11716695ce05923f0780e97b4ab9b79c9d14b
+
 ## Storm hair
 
 Run `python3 -B assets-src/mount-destrier/wearcut.py`, then pack common. The three tail and mane sets are cut from the painted Round 4 MU7 sheets in `assets-src/mutations/original`, fitted to the moving hair roots of the original Destrier. The local originals are exact copies:
