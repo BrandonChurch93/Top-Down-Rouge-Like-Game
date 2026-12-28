@@ -138,10 +138,10 @@
   },
   {
    "file": "field-la6-strides.webp",
-   "width": 198,
+   "width": 396,
    "height": 1743,
-   "bytes": 362654,
-   "sha256": "a43f3ae0be9514fec9decf0cc9df373343e5c583d0a8c1aa32435c156c3a9736"
+   "bytes": 719224,
+   "sha256": "509f6b808bce9160e6465c5773676120ebd63cd426912cabc0a4430cb437cfb8"
   }
  ],
  "parts": {
@@ -4074,6 +4074,146 @@
    "from": [
     "assets-src/field-la6/chiefs/enemy_la6_dread_champion_tell.png"
    ]
+  },
+  "field-la6/enemy_la6_ash_drake_tell": {
+   "sheet": 17,
+   "x": 201,
+   "y": 1633,
+   "w": 192,
+   "h": 107,
+   "wL": 1.948557,
+   "hL": 1.085915,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la6/regular/enemy_la6_ash_drake_tell.png"
+   ]
+  },
+  "field-la6/enemy_la6_ash_thrall_tell": {
+   "sheet": 17,
+   "x": 201,
+   "y": 1338,
+   "w": 192,
+   "h": 164,
+   "wL": 1.948557,
+   "hL": 1.664393,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la6/regular/enemy_la6_ash_thrall_tell.png"
+   ]
+  },
+  "field-la6/enemy_la6_banner_of_ruin_tell": {
+   "sheet": 17,
+   "x": 197,
+   "y": 3,
+   "w": 188,
+   "h": 192,
+   "wL": 1.907962,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la6/regular/enemy_la6_banner_of_ruin_tell.png"
+   ]
+  },
+  "field-la6/enemy_la6_cinder_acolyte_tell": {
+   "sheet": 17,
+   "x": 184,
+   "y": 597,
+   "w": 175,
+   "h": 192,
+   "wL": 1.776029,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la6/regular/enemy_la6_cinder_acolyte_tell.png"
+   ]
+  },
+  "field-la6/enemy_la6_dread_herald_tell": {
+   "sheet": 17,
+   "x": 164,
+   "y": 795,
+   "w": 155,
+   "h": 192,
+   "wL": 1.573054,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la6/regular/enemy_la6_dread_herald_tell.png"
+   ]
+  },
+  "field-la6/enemy_la6_ember_husk_tell": {
+   "sheet": 17,
+   "x": 201,
+   "y": 993,
+   "w": 192,
+   "h": 167,
+   "wL": 1.948557,
+   "hL": 1.694839,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la6/regular/enemy_la6_ember_husk_tell.png"
+   ]
+  },
+  "field-la6/enemy_la6_hellhound_tell": {
+   "sheet": 17,
+   "x": 201,
+   "y": 1508,
+   "w": 192,
+   "h": 119,
+   "wL": 1.948557,
+   "hL": 1.207699,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la6/regular/enemy_la6_hellhound_tell.png"
+   ]
+  },
+  "field-la6/enemy_la6_iron_juggernaut_tell": {
+   "sheet": 17,
+   "x": 201,
+   "y": 1166,
+   "w": 192,
+   "h": 166,
+   "wL": 1.948557,
+   "hL": 1.68469,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la6/regular/enemy_la6_iron_juggernaut_tell.png"
+   ]
+  },
+  "field-la6/enemy_la6_magma_imp_tell": {
+   "sheet": 17,
+   "x": 187,
+   "y": 201,
+   "w": 178,
+   "h": 192,
+   "wL": 1.806475,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la6/regular/enemy_la6_magma_imp_tell.png"
+   ]
+  },
+  "field-la6/enemy_la6_obsidian_knight_tell": {
+   "sheet": 17,
+   "x": 185,
+   "y": 399,
+   "w": 176,
+   "h": 192,
+   "wL": 1.786177,
+   "hL": 1.948557,
+   "ax": 0.5,
+   "ay": 1,
+   "from": [
+    "assets-src/field-la6/regular/enemy_la6_obsidian_knight_tell.png"
+   ]
   }
  },
  "looks": [
@@ -4550,7 +4690,17 @@
   "assets-src/field-la6/regular/enemy_la6_magma_imp_stride.png": "585ae4e3e914ee025a8b407afe7c536db4e611f39be72b31485ff3cf4f57dd8e",
   "assets-src/field-la6/regular/enemy_la6_obsidian_knight_stride.png": "4d0297b01def7c3175ea864ece26c336ba5c44ff1a226d3f46691fce2606dd20",
   "assets-src/field-la6/chiefs/enemy_la6_brimstone_warlock_tell.png": "8a58f2763cf1c459583eeda532ff0361b4c6ea76dfa7d9d0f0997e6b4d252693",
-  "assets-src/field-la6/chiefs/enemy_la6_dread_champion_tell.png": "500fb69e443fc8117ccc3311e5b322e9a07cadfd864944e8c043ffff694b6826"
+  "assets-src/field-la6/chiefs/enemy_la6_dread_champion_tell.png": "500fb69e443fc8117ccc3311e5b322e9a07cadfd864944e8c043ffff694b6826",
+  "assets-src/field-la6/regular/enemy_la6_ash_drake_tell.png": "6b153a3f04e5a02797942e649f51be8d9e85c21b34dc390f5d6601c494873949",
+  "assets-src/field-la6/regular/enemy_la6_ash_thrall_tell.png": "85c206e8bd9a2b10f4af379bd20283c26f15c30f99980b75582f41052985f0af",
+  "assets-src/field-la6/regular/enemy_la6_banner_of_ruin_tell.png": "e2f71b65a05dfb4d76ee8dbf1218a2730fe93ce8fab348336a8697a3d2e58b6a",
+  "assets-src/field-la6/regular/enemy_la6_cinder_acolyte_tell.png": "9f3a3cf2a70856adfaa08aa611db13ce909a3389870bed78efd0b34ec22373df",
+  "assets-src/field-la6/regular/enemy_la6_dread_herald_tell.png": "4dbd11fa74212f045f807948c2d96e7f9d6906aca1529e76510ba250bc9b813c",
+  "assets-src/field-la6/regular/enemy_la6_ember_husk_tell.png": "d5dc822d6bad1e1bf37c1def3b41711b78d595bc7e258ad889c94802cf808492",
+  "assets-src/field-la6/regular/enemy_la6_hellhound_tell.png": "93e8da3ee4d72cc6c1f77d74174d8872f4b09f61be083db97810bb5c98c1be0a",
+  "assets-src/field-la6/regular/enemy_la6_iron_juggernaut_tell.png": "509d636cd6c25e27f6d51eed772bf2b0d2641130761bb025c12ed3a13acfd75d",
+  "assets-src/field-la6/regular/enemy_la6_magma_imp_tell.png": "d11f72eb48538fe169bffe10f5c4d15c884ec390e231e46a10b557e17b09236e",
+  "assets-src/field-la6/regular/enemy_la6_obsidian_knight_tell.png": "1cf9e2e8d702a842ce3b5fd60c66e429d88ab8049534163be5d390e88e515b73"
  },
  "originals": {
   "assets-src/body-la6-giant-ash-thrall/original/t1_cryrecovery.png": "74303619cad115bc1b629a35418299af01b786f9cc5796a4fe96899f00014019",
@@ -4639,7 +4789,17 @@
   "assets-src/field-la6/regular/enemy_la6_magma_imp_stride.png": "585ae4e3e914ee025a8b407afe7c536db4e611f39be72b31485ff3cf4f57dd8e",
   "assets-src/field-la6/regular/enemy_la6_obsidian_knight_stride.png": "4d0297b01def7c3175ea864ece26c336ba5c44ff1a226d3f46691fce2606dd20",
   "assets-src/field-la6/chiefs/enemy_la6_brimstone_warlock_tell.png": "8a58f2763cf1c459583eeda532ff0361b4c6ea76dfa7d9d0f0997e6b4d252693",
-  "assets-src/field-la6/chiefs/enemy_la6_dread_champion_tell.png": "500fb69e443fc8117ccc3311e5b322e9a07cadfd864944e8c043ffff694b6826"
+  "assets-src/field-la6/chiefs/enemy_la6_dread_champion_tell.png": "500fb69e443fc8117ccc3311e5b322e9a07cadfd864944e8c043ffff694b6826",
+  "assets-src/field-la6/regular/enemy_la6_ash_drake_tell.png": "6b153a3f04e5a02797942e649f51be8d9e85c21b34dc390f5d6601c494873949",
+  "assets-src/field-la6/regular/enemy_la6_ash_thrall_tell.png": "85c206e8bd9a2b10f4af379bd20283c26f15c30f99980b75582f41052985f0af",
+  "assets-src/field-la6/regular/enemy_la6_banner_of_ruin_tell.png": "e2f71b65a05dfb4d76ee8dbf1218a2730fe93ce8fab348336a8697a3d2e58b6a",
+  "assets-src/field-la6/regular/enemy_la6_cinder_acolyte_tell.png": "9f3a3cf2a70856adfaa08aa611db13ce909a3389870bed78efd0b34ec22373df",
+  "assets-src/field-la6/regular/enemy_la6_dread_herald_tell.png": "4dbd11fa74212f045f807948c2d96e7f9d6906aca1529e76510ba250bc9b813c",
+  "assets-src/field-la6/regular/enemy_la6_ember_husk_tell.png": "d5dc822d6bad1e1bf37c1def3b41711b78d595bc7e258ad889c94802cf808492",
+  "assets-src/field-la6/regular/enemy_la6_hellhound_tell.png": "93e8da3ee4d72cc6c1f77d74174d8872f4b09f61be083db97810bb5c98c1be0a",
+  "assets-src/field-la6/regular/enemy_la6_iron_juggernaut_tell.png": "509d636cd6c25e27f6d51eed772bf2b0d2641130761bb025c12ed3a13acfd75d",
+  "assets-src/field-la6/regular/enemy_la6_magma_imp_tell.png": "d11f72eb48538fe169bffe10f5c4d15c884ec390e231e46a10b557e17b09236e",
+  "assets-src/field-la6/regular/enemy_la6_obsidian_knight_tell.png": "1cf9e2e8d702a842ce3b5fd60c66e429d88ab8049534163be5d390e88e515b73"
  },
  "groups": {
   "body-la6-giant-ash-thrall": {
@@ -4670,5 +4830,5 @@
    "memoryBytes": 8816960
   }
  },
- "memoryBytes": 42020488
+ "memoryBytes": 43400944
 }
