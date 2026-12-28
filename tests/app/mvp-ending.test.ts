@@ -7,13 +7,15 @@ import { buildModules, levelId, ticksOf, type Modules } from '../../src/sim/inde
 import { lordSection } from '../../src/sim/boss/lords/numbers';
 import { CONTINUE as END } from '../../src/ui/binders/campaign_ending';
 import { TO_MAP } from '../../src/ui/binders/credits';
+import { VIEW_VICTORY } from '../../src/ui/binders/main_menu';
 import { CONTINUE as REVEAL } from '../../src/ui/binders/mount_won';
 import { CONTINUE } from '../../src/ui/binders/results';
+import { MAIN_MENU } from '../../src/ui/binders/title';
 import { LANDS } from '../../src/ui/binders/world_map';
 import { COMMITTED } from '../../src/ui/kit-register';
 import { composedOf } from '../ui/binders/g2-kit';
 import { RIDES_LOOP_MS } from '../ui/fit/patience';
-import { layoutFile, SEED, windowOf } from './helpers';
+import { composed, layoutFile, SEED, windowOf } from './helpers';
 
 // Accelerate only the blows. The real boss module owns the phase gates, death,
 // lordKilled event and award. Do not inject a win, a receipt or a pending ending.
@@ -29,7 +31,7 @@ function finalFight(): Modules {
   } } };
 }
 
-it('LA8.10: the last lord grants the mount, shows the painted finale and saves campaign credit after Credits', async () => {
+async function firstClear() {
   const store = new Map<string, string>();
   const saves = createSaves({ door: memoryDoor(store) });
   await saves.open();
@@ -56,6 +58,11 @@ it('LA8.10: the last lord grants the mount, shows the painted finale and saves c
   expect(core.act(CONTINUE)).toBe('screen');
   expect(core.screen().id).toBe('mount_won');
   expect(core.act(REVEAL)).toBe('screen');
+  return { core, saves, store, last, level, id, lord };
+}
+
+it('LA8.10: the last lord grants the mount, shows the painted finale and saves campaign credit after Credits', async () => {
+  const { core, saves, store, last, level, id, lord } = await firstClear();
   for (const [screen, action] of [['campaign_ending', END], ['credits', TO_MAP]] as const) {
     expect(core.screen().id).toBe(screen);
     const file = layoutFile(screen, core.screen().moment!, core.layout().family);
@@ -75,4 +82,44 @@ it('LA8.10: the last lord grants the mount, shows the painted finale and saves c
   expect(account.clears[last.code]).toContain(level);
   expect(account.unlocks.mounts).toContain(lord.mount);
   expect(Object.values(account.receipts)).toMatchObject([{ level: id, mount_awarded_id: lord.mount }]);
+}, RIDES_LOOP_MS);
+
+it('LA8.10: closing on the ending keeps one Gryphon payout and a finishable, one-time continuation', async () => {
+  const { core, store, saves, lord, id, last, level } = await firstClear();
+  expect(core.screen().id).toBe('campaign_ending');
+  // Freeze only durable records. No unload handler, save retry or shared in-memory account.
+  const disk = new Map(store);
+  const gold = saves.account().gold;
+  const receipts = structuredClone(saves.account().receipts);
+  expect(Object.values(receipts)).toMatchObject([{ level: id, mount_awarded_id: lord.mount }]);
+  async function launch() {
+    const fresh = createSaves({ door: memoryDoor(disk) });
+    await fresh.open();
+    const account = fresh.account();
+    expect(account.gold).toBe(gold);
+    expect(account.receipts).toEqual(receipts);
+    expect(account.clears[last.code]).toContain(level);
+    expect(account.unlocks.mounts.filter(m => m === lord.mount)).toHaveLength(1);
+    const page = createCore({ window: windowOf('wide'), seed: SEED, saves: fresh, modules: finalFight });
+    expect(page.act(MAIN_MENU)).toBe('screen');
+    expect(page.screen().id).toBe('main_menu');
+    const offered = composed(page).controls.some(c => c.id === VIEW_VICTORY && c.enabled);
+    return { fresh, page, offered };
+  }
+  const { fresh, page, offered } = await launch();
+  expect(offered).toBe(true);
+  expect(endingSeen(fresh.account())).toBe(false);
+  expect(page.act(VIEW_VICTORY)).toBe('screen');
+  // A forced close can precede the reveal acknowledgement reaching storage.
+  if (page.screen().id === 'mount_won') expect(page.act(REVEAL)).toBe('screen');
+  expect(page.screen().id).toBe('campaign_ending');
+  expect(page.act(END)).toBe('screen');
+  expect(page.screen().id).toBe('credits');
+  expect(page.act(TO_MAP)).toBe('screen');
+  expect(page.screen().id).toBe('world_map');
+  await fresh.retry();
+  const again = await launch();
+  expect(again.offered).toBe(false);
+  expect(again.fresh.account().pending).toEqual([]);
+  expect(endingSeen(again.fresh.account())).toBe(true);
 }, RIDES_LOOP_MS);
