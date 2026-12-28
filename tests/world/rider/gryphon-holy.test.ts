@@ -32,7 +32,7 @@ it('lights only the LA8 Gryphon’s own feathers through a real sweep and Eye of
     const cape = layers.findIndex(name => name.startsWith('rider/cape-'));
     expect(cape).toBeGreaterThan(-1);
     expect(calls.indexOf(light)).toBeGreaterThan(cape);
-    expect(calls.indexOf(light)).toBeLessThan(layers.indexOf('rider/knight'));
+    expect(calls.indexOf(light)).toBeLessThan(layers.indexOf('rider/knight-greatsword'));
     expect(light.slice(1, 6)).toEqual(beast.slice(1, 6));
     expect(light.slice(8, 10)).toEqual(beast.slice(8, 10));
     return { layers, strength: light[7], sweep: rider.sweepAt };
