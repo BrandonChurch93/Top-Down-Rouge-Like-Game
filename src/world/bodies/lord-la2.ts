@@ -6,6 +6,8 @@ import { FLAG } from '../sheets/words';
 const breach = ticksOf(enemyCardNumber('W3. Root Snare, The Horned Warden', 'Keys', 'time_s'));
 const fan = enemyCardNumber('W2. Crooked Axe, The Horned Warden', 'Tell', 'angle_deg') * Math.PI/180;
 const gateKey = ticksOf(settingNumber('lord_gate_key_every_s'));
+const marchStep = ticksOf(settingNumber('lord_march_step_L') /
+  (settingNumber('speed_walk') * settingNumber('knight_ride_speed_L_s')));
 
 function ease(t: number) {
   const u = Math.min(1, Math.max(0, t));
@@ -22,6 +24,27 @@ export function lordBendLA2(item: WorldItem, sink: WorldSink, key: string, _x: n
   const now = sink.now ?? stateSince;
   if (now < stateSince || now >= until) return;
   const elapsed = now-stateSince, duration = until-stateSince, t = elapsed/duration;
+  if (state === 'approach') {
+    // The walk carries no card until the axe locks. Its own start tick
+    // already follows freezes; don't subtract the fight's earlier holds.
+    if (sink.now === undefined || !((item.speed ?? 0) > 0) || item.heldSince !== undefined ||
+        item.glamour || item.flags & FLAG.untargetable || (item.form !== 'boss' && item.form !== 'lord')) return;
+    const phase = item.picture ?? 1;
+    if (phase !== 1 && phase !== 2 && phase !== 3) return;
+    const base = 'field-la2/' + item.look + (phase === 1 ? '' : '_phase' + phase);
+    if (key !== base) return;
+    // Alternate the axe shoulder over the two hooves. The mantle sinks
+    // just after each plant; the shorn crown rides closer to the haft.
+    const step = Math.PI*elapsed/marchStep;
+    const plant = Math.cos(2*step);
+    const sway = Math.sin(step);
+    const lag = Math.cos(2*step - (phase === 2 ? .92 : .56));
+    const u = w*(.019 + (phase === 3 ? .023 : .034)*sway - .012*plant);
+    const v = h*(phase === 3 ? .023 : .033)*lag + h*.009*plant;
+    const c = Math.cos(rot), s = Math.sin(rot);
+    return { from: -h*50/234, to: -h*(phase === 3 ? 103 : phase === 2 ? 131 : 140)/234,
+      dx: u*c - v*s, dy: u*s + v*c };
+  }
   if (state === 'entry' || state === 'break') {
     if (!(item.flags & FLAG.untargetable) || card || item.glamour || sink.now === undefined) return;
     const phase = item.picture ?? 1;
