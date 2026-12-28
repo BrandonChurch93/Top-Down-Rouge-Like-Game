@@ -16,9 +16,9 @@ import { describe, expect, it, vi } from 'vitest';
 import heldBy from '../../../src/world/effects/held-by.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { fireballBlastPainter, weaponLines } from '../../../src/world/effects/index';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { HATCHET_BURST, HATCHET_BURST_ENDS_AT, HATCHET_BURST_FRAMES, HATCHET_BURST_PAINT_REACH, HATCHET_BURST_RING_REACH, HATCHET_BURST_SETTING, HATCHET_FRAME, HATCHET_LOOK, HATCHET_PART, HATCHET_PART_SETTING, HATCHET_TONGUE, hatchetBurst } from '../../../src/world/effects/hatchets';
-import { fireballBlastPainter, weaponLines } from '../../../src/world/effects/index';
 import { FIREBALL_ENDS_AT, FIREBALL_PAINT_REACH, FIREBALL_PART, FIREBALL_PART_SETTING, FIREBALL_RING_REACH } from '../../../src/world/effects/open';
 import type { FrameBook } from '../../../src/world/effects/steel';
 import { DIM_IN_MARK } from '../../../src/world/effects/weapons';
@@ -169,6 +169,16 @@ describe('Wildfire Volley\'s burst: the evolved Cinder Hatchets\' circle of one 
     expect(flameAlpha(lay(KEPT))).toBeLessThan(flameAlpha(lay(0)));
     // a scene that keeps it longer shows it longer: the same age is then an earlier share
     expect(lay(3, { keptUntil: LAID + 2 * KEPT })).toEqual(own(3 / (2 * KEPT + 1)));
+  });
+
+  it('keeps the flame and ring on the hit throughout the release tick as the rider turns away', () => {
+    const impact = lay(0);
+    expect(impact.length).toBeGreaterThan(0);
+    for (const fraction of [0.5, 0.95]) {
+      const frame = sink(LAID + fraction);
+      line()(circle(0, { facing: -1, x2: AT.x + 4, y2: AT.y + 2 }), frame.sink);
+      expect(frame.pics).toEqual(impact);
+    }
   });
 
   it('after the last tick the scene lists it, and before the tick it was laid, nothing is laid', () => {
