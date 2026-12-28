@@ -805,6 +805,7 @@ function startFight(state: State, ctx: Ctx, fight: BossFight): void {
   // is the ring's radius less its body from him, farther than boss_entry_min_L; where the ring slid toward the
   // marker's side of him, entryPlace goes round the wall to the first place that far from him.
   const pos = entryPlace(state, ctx, ring, own.side, size.bodyR);
+  ring.gate = atan2(pos.y - ring.y, pos.x - ring.x);
   const body = addEnemy(state, {
     // The body's id in the data (the catalogue's), found by the name the level's row shows for it.
     body: bodyIdOf(ctx.data, ctx.data.level(levelId).land, fight.card),
@@ -5094,6 +5095,18 @@ function showFight(state: State, ctx: Ctx, fight: BossFight): void {
   };
 }
 
+// The preferred side stays fixed, but a wall or the rider's clearance can move the
+// actual entrance onto another edge. Show where the boss would enter if locked now.
+function showEntry(state: State, ctx: Ctx, fight: BossFight, role: Role | null): void {
+  const ring = fight.ring!;
+  const own = bossOwn(fight);
+  const kit = kitFor(state, ctx);
+  const size = role ? role.bodySize(ctx.data, ctx.data.level(state.meta.start.level).land)
+    : own.kind === 'giant' ? kit.giant : kit.breaker;
+  const pos = entryPlace(state, ctx, ring, own.side, size.bodyR);
+  ring.gate = atan2(pos.y - ring.y, pos.x - ring.x);
+}
+
 /** One tick of the fight: the warning's, then the loop's. */
 function play(state: State, ctx: Ctx): void {
   const fight = state.boss;
@@ -5103,9 +5116,11 @@ function play(state: State, ctx: Ctx): void {
   if (fight.stage === 'warning') {
     const ring = fight.ring!;
     const locks = tick >= fight.warningUntil;
-    const { spot, sides } = lockOf(state, ctx, ring.r, roleFor(state, ctx, fight), locks);
+    const role = roleFor(state, ctx, fight);
+    const { spot, sides } = lockOf(state, ctx, ring.r, role, locks);
     ring.x = spot.x;
     ring.y = spot.y;
+    if (!locks) showEntry(state, ctx, fight, role);
     glideRing(state, ctx, fight);
     if (!own.cleared && tick >= own.clearAt) {
       own.cleared = true;
@@ -5394,10 +5409,8 @@ function layWarning(state: State, ctx: Ctx, index: number, again: Again | null):
     // The entry side stands on the ring from this tick (row O3030, the lead's bb65 of Dec 11, 2026; the
     // contract's B6, BossRing.gate; SCREENS-run.md l.943, the "always-on entry-edge directional marker
     // showing where the boss will ride in"; ENEMIES-bosses.md l.79): the angle from the ring's middle to the
-    // side picked above, as a sector's `dir`. It is written once: the ring moves with the knight through
-    // the warning and slides at its lock, and "if the ring slid, the marker moves with it" (l.79), the side
-    // staying the side. The body then enters by entryPlace, which begins at that same point of the wall.
-    ring: { x: spot.x, y: spot.y, r: ringR, locked: false, gate: atan2(0, own.side) },
+    // clear entrance, as a sector's `dir` (ENEMIES-bosses.md l.79).
+    ring: { x: spot.x, y: spot.y, r: ringR, locked: false },
     open: false,
     openUntil: 0,
     own,
@@ -5409,6 +5422,7 @@ function layWarning(state: State, ctx: Ctx, index: number, again: Again | null):
     ringShown: { x: own.ringShown.x, y: own.ringShown.y },
     ringShownOff: { x: own.ringShownOff.x, y: own.ringShownOff.y },
   };
+  showEntry(state, ctx, state.boss, role);
   // The stronger form is said once, here (ENEMIES-bosses.md l.96 "the word Dread in front"; events.ts,
   // bossWarning: "`dread` is true for a warning with the Dread look"); a plain form carries no such key.
   ctx.emit(own.strong
