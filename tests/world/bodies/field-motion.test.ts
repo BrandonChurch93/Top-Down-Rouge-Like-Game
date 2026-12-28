@@ -238,6 +238,26 @@ it('keeps the free wolf’s landing, flinch and fall distinct from a scripted cr
   } finally { drop(wood); }
 });
 
+it('kicks sand behind the vertical Scorpion Ram and brakes at its stopped feet, not the predicted endpoint', () => {
+  const sand = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8')) as PackJson;
+  hold(sand);
+  try {
+    const row = Object.assign(blankItem(), { kind: 'enemy' as const, form: 'regular', look: 'enemy_la4_dune_scorpion',
+      card: 'Ram, Telegraphed Charger', size: .3, id: 4, x: 2, y: 4, facing: -1 as const,
+      angle: Math.PI / 2, stateSince: 100, until: 133 });
+    const grit = (state: string, now: number, y = row.y) =>
+      fieldDraw({ ...row, state, y }, now).pictures.filter(([key]) => key.startsWith('floor-la4/grit_'));
+    expect(grit('tell', 100)).toHaveLength(0);
+    const launch = grit('strike', 100);
+    expect(launch).toHaveLength(2);
+    expect(launch.every(([, , y]) => y < row.y)).toBe(true);
+    const stop = grit('recover', 100, row.y + 1);
+    expect(stop).toHaveLength(2);
+    expect(stop.every(([, , y]) => Math.abs(y - row.y - 1) < row.size)).toBe(true);
+    expect(grit('recover', 132)).toHaveLength(0);
+  } finally { drop(sand); }
+});
+
 it('only warns for a committed charge or dive and follows the called owl down to its mark', () => {
   const wood = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
   const sand = JSON.parse(readFileSync('public/assets/la4/pack.json', 'utf8')) as PackJson;
