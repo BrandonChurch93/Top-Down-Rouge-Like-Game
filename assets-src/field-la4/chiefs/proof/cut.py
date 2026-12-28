@@ -1,6 +1,6 @@
-"""Build LA4 neutral keys from the approved paintings, with no enlargement."""
+"""Build LA4 neutral keys from approved EN24 and matching round-five paintings."""
 from pathlib import Path
-from PIL import Image, ImageOps, ImageEnhance
+from PIL import Image
 import numpy as np
 import cv2
 
@@ -31,13 +31,14 @@ def preview():
     for i,path in enumerate(sorted(out.glob('enemy_la4_*.png'))):
         sprite = Image.open(path)
         stem = path.stem[10:]
-        radius = {'obsidian_scarab_guard':.43, 'sun_priestess':.43, 'pharaoh_of_dust':.72}.get(stem,.6)
+        across = {'obsidian_scarab_guard':1.1, 'sun_priestess':1.1, 'pharaoh_of_dust':2,
+                  'gold_thief_on_a_sand_strider':1.8, 'great_roc':2.4}.get(stem,1.6)
         # SC4 shows the mounted knight about 130 px long across the 1672 px frame.
-        span = round(2 * radius * 130)
+        span = round(across * 130)
         sprite.thumbnail((span, span),Image.Resampling.LANCZOS)
-        x,y = 440 + 245*(i%4) - 85*(i//4), 360 + 207*(i//4)
+        x,y = 495 + 365*(i%3) - 60*(i//3), 310 + 260*(i//3)
         field.alpha_composite(sprite,(x-sprite.width//2, y-sprite.height))
-    field.crop((145,125,1375,815)).convert('RGB').save(out/'proof'/'field.jpg', quality=95, subsampling=0)
+    field.crop((145,50,1440,910)).convert('RGB').save(out/'proof'/'field.jpg', quality=93, subsampling=0)
 
 if __name__ == '__main__':
     en = sheet('EN24')
@@ -45,4 +46,13 @@ if __name__ == '__main__':
     save('sun_priestess', keep(en.crop((1000,0,1390,416))))
     save('obsidian_scarab_guard', keep(en.crop((250,75,890,412))))
     save('giant_dune_scorpion', keep(en.crop((150,412,870,940))))
+    for name,key in {
+        'jackal_sun_archer':'EN50-1',
+        'cinder_dung_roller':'EN50-2',
+        'great_roc':'EN50-3 take 2',
+        'sand_khan_of_the_jackals':'EN51-1',
+        'gold_thief_on_a_sand_strider':'EN51-2',
+    }.items():
+        path = next((root/'references/drafts/round-5/clean').glob(f'* {key} - Clean - *.webp'))
+        save(name, keep(Image.open(path).convert('RGBA')))
     preview()
