@@ -61,8 +61,22 @@ export function blastsAt(f: Fire, spot: Vec, landsAt: number, share: number, chi
 
 /** The live blasts of this tick: each foe once a blast, the push from the blast's centre, Burn where the row has it. */
 export function burst(f: Fire, blasts: Blast[], radius: number, damage: number, pushL: number, burn: boolean): Blast[] {
+  for (const b of blasts) sent(f, b, radius, damage, pushL, burn);
+  return finishBlasts(f, blasts as Sent[]);
+}
+
+/** An in-flight Fireball can outlive the slot that cast it. Its name, hit
+ * history and launch values stay separate from the Comet's own first hurl. */
+export function finishFireball(f: Fire): void {
+  const pending = f.own['pendingFireball'] as { form: 'base' | 'evolved'; blasts: Sent[] } | undefined;
+  if (!pending) return;
+  pending.blasts = finishBlasts({ ...f, id: 'fireball', sourceForm: pending.form }, pending.blasts);
+  if (!pending.blasts.length) delete f.own['pendingFireball'];
+}
+
+function finishBlasts(f: Fire, blasts: Sent[]): Sent[] {
   let landed = false;
-  for (const raw of blasts) { const b = sent(f, raw, radius, damage, pushL, burn); // What it took at its cast: the note at the end of this file.
+  for (const b of blasts) {
     // For the scene (contract 3, W1): the blast's circle, a tell while the ball is in the air, live while it hits.
     show(f, `blast${b.n}`, { kind: 'circle', x: b.x, y: b.y, r: b.radius }, { from: b.cast, until: b.to - 1, phase: f.now < b.from ? 'tell' : 'live' });
     if (f.now < b.from) continue;

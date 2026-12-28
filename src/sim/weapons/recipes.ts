@@ -129,7 +129,14 @@ function makeRecipe(build: Build, now: Tick, recipe: Recipe): SimEventBody[] {
   // The fused item takes the earlier parent slot; the other slot is emptied (D4).
   const at = ready.from.map((p) => build.weapons.findIndex((s) => s.item === p)).sort((a, b) => a - b);
   const keep = build.weapons[at[0]!]!;
-  build.weapons[at[0]!] = { item: ready.into, rank: keep.rank, form: 'fusion', since: now, own: {} };
+  const own: Slot['own'] = {};
+  if (ready.into === 'comet_flail') {
+    // Move only launched blasts, not the old cooldown or permission to cast again.
+    const parent = carried(build, 'fireball')!;
+    const blasts = parent.own['blasts'];
+    if (Array.isArray(blasts) && blasts.length) own['pendingFireball'] = { form: parent.form, blasts };
+  }
+  build.weapons[at[0]!] = { item: ready.into, rank: keep.rank, form: 'fusion', since: now, own };
   build.weapons.splice(at[1]!, 1);
   // Both identities close for this run (D4). build.closed is the cards' list; a fusion is made only here,
   // so the two ids are added here.

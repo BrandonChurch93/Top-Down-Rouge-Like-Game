@@ -37,6 +37,8 @@ export const LEFT = Math.sign(leftOf(0));
 
 /** What a weapon is given on every tick it is carried. */
 export interface Fire {
+  /** An already-cast attack finishing in a fusion's slot keeps its original form. */
+  sourceForm?: Slot['form'];
   state: State;
   ctx: Ctx;
   slot: Slot;
@@ -282,8 +284,8 @@ function slotIndex(f: Pick<Fire, 'id' | 'slot' | 'state'>): number {
 }
 
 /** The form a beat and a shape say: the slot's; a mutation line's is the base form. */
-function formOf(f: Pick<Fire, 'id' | 'slot'>): Slot['form'] {
-  return f.id.startsWith(MUTATION) ? 'base' : f.slot.form;
+function formOf(f: Pick<Fire, 'id' | 'slot' | 'sourceForm'>): Slot['form'] {
+  return f.id.startsWith(MUTATION) ? 'base' : f.sourceForm ?? f.slot.form;
 }
 
 /**
