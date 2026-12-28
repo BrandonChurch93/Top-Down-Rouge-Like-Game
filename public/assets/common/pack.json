@@ -171,10 +171,10 @@
   },
   {
    "file": "rider-carry.webp",
-   "width": 353,
+   "width": 308,
    "height": 563,
-   "bytes": 61082,
-   "sha256": "7c1192cfd663ed7f6169b6f6c83cebb22410dc68c76ddeb65f16c279dd4546a6"
+   "bytes": 58062,
+   "sha256": "29f04ff77810f558598cb399cac1d542e3e3044ae400d50a9ec863863e222380"
   }
  ],
  "parts": {
@@ -8475,11 +8475,11 @@
   },
   "rider/edge-knight-spiked_flail": {
    "sheet": 21,
-   "w": 161,
+   "w": 116,
    "h": 128,
-   "wL": 1.2267585780346821,
+   "wL": 0.8838757456647399,
    "hL": 0.976600380952381,
-   "ax": 0.23804299999999998,
+   "ax": 0.3303872672413793,
    "ay": 0.6345345312499999,
    "from": [
     "assets-src/rider/original/t2_rider.png",
@@ -8505,11 +8505,11 @@
   },
   "rider/knight-spiked_flail": {
    "sheet": 21,
-   "w": 159,
+   "w": 114,
    "h": 126,
-   "wL": 1.2115193410404625,
+   "wL": 0.8686365086705203,
    "hL": 0.961341,
-   "ax": 0.2347479433962264,
+   "ax": 0.3274116052631579,
    "ay": 0.63667,
    "from": [
     "assets-src/rider/original/t2_rider.png",
@@ -8535,11 +8535,11 @@
   },
   "rider/rim-knight-spiked_flail": {
    "sheet": 21,
-   "w": 159,
+   "w": 114,
    "h": 125,
-   "wL": 1.2115193410404625,
+   "wL": 0.8686365086705203,
    "hL": 0.9537113095238096,
-   "ax": 0.2347479433962264,
+   "ax": 0.3274116052631579,
    "ay": 0.6417633599999999,
    "from": [
     "assets-src/rider/original/t2_rider.png",
@@ -9565,5 +9565,5 @@
    ]
   }
  },
- "memoryBytes": 33580988
+ "memoryBytes": 33479648
 }
