@@ -14,6 +14,7 @@ import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
+import { artLaid } from '../../../src/ui/item-art';
 import { FAMILIES, TEXT_SIZES, carried, laid, plain, said, sayings, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
 import * as road from '../../../src/ui/binders/stable';
 import { STEPPER_ENDS } from '../../../src/ui/compose';
@@ -97,6 +98,24 @@ function viewOn(elements: LayoutElement[]): StableView {
 }
 
 describe('the binder of the Stable', () => {
+  it('keeps the equipped rider on a turned beast and on the mutation painting in the stall', () => {
+    const look = { Armour: 'armour_lion_knight', Dyes: 'dye_azure_and_gold' };
+    const view = road.viewOf({ ...emptyKept(), look });
+    const file = FILES.find(f => f.moment === 'stall_save_a' && f.family === 'computer')!.file;
+    const stall = (v: StableView) => kids(named(shown(file.elements, v), 'stall art')!);
+    const turned = stall({ ...view, picked: 'mount_giant_boar', turn: 180 });
+    expect(turned[0]).toMatchObject({ picture: 'art/cache/mount_giant_boar.webp', flip: 'h' });
+    expect(turned.slice(1).map(el => artLaid(el, file.screen_id)?.address)).toEqual([
+      'assets/outfit/loadout/dye_azure_and_gold-left.webp', 'assets/outfit/loadout/armour_lion_knight-helm-left.webp',
+    ]);
+    const line = lineNames[0]!;
+    const stage = stall({ ...view, preview: { [line]: 1 } });
+    expect(stage[0]?.picture).toContain(LINES[line]![0]);
+    expect(stage.slice(1).map(el => artLaid(el, file.screen_id)?.address)).toEqual([
+      'assets/outfit/loadout/dye_azure_and_gold.webp', 'assets/outfit/loadout/armour_lion_knight-helm.webp',
+    ]);
+  });
+
   it('is found by its file; the mounts are the Stable\'s table, one owned from the start and one held by each land\'s lord', () => {
     for (const id of screens) expect(BINDERS[id]).toBe(bind);
     expect(MOUNTS.map((m) => m.id)).toEqual(catalogue['Stable']!.order);
