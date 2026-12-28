@@ -1,11 +1,42 @@
 import { expect, it } from 'vitest';
 import { bendWeight } from '../../../src/scenes/level/bend';
+import { SceneModel } from '../../../src/scenes/level/model';
 import { sharedStatus } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { diveBendLA3 } from '../../../src/world/bodies/dive-la3';
 import { FLAG } from '../../../src/world/sheets/words';
 import { makeBed } from '../../sim/enemies/driver';
 import { item, recorder } from '../marks/raster';
+
+it.each([false, true])('beats only the upper wing in free orbit before and after Dive (tough: %s)', tough => {
+  const bed = makeBed(undefined, undefined, tough ? 'LA3.6' : 'LA3.4');
+  const r = bed.state.rider.pos, model = new SceneModel();
+  const e = bed.put(bodyId(bed.data, 'LA3', 'Plague Mosquito'), 'regular', { x: r.x - 5, y: r.y });
+  const base = (tough ? 'field-la3-tough/' : 'field-la3/') + e.body;
+  const before: number[] = [], after: number[] = [];
+  let diving = false;
+  for (let i = 0; i < bed.ctx.ticks(4) && after.length < 16; i++) {
+    bed.step();
+    model.tick(bed.state, []);
+    const frame = model.list(bed.state, 0).find(q => q.kind === 'enemy' && q.id === e.id)!;
+    if (frame.card) {
+      diving = true;
+      continue;
+    }
+    const sink = recorder(0, bed.state.clock.tick).sink;
+    const key = diving ? base + '_stride' : base;
+    const bend = diveBendLA3(frame, sink, key, 0, 0, tough ? -1 : 1, 1, 0)!;
+    expect(bendWeight(bend, -.65)).toBe(0);
+    expect(bendWeight(bend, -.48)).toBe(0);
+    expect(bendWeight(bend, -.15)).toBe(0);
+    (diving ? after : before).push(bend.dy * bendWeight(bend, -.86));
+    expect(diveBendLA3({ ...frame, flags: FLAG.stunned }, sink, key, 0, 0, 1, 1, 0)).toBeUndefined();
+  }
+  for (const samples of [before, after]) {
+    expect(Math.min(...samples)).toBeLessThan(-.04);
+    expect(Math.max(...samples)).toBeGreaterThan(.04);
+  }
+});
 
 function cast(tough: boolean) {
   const bed = makeBed(undefined, undefined, tough ? 'LA3.6' : 'LA3.4');
