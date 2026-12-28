@@ -504,6 +504,16 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * share, shadow.hL * share,
       0, s.edge.shadowRgb, alpha * (air || orbit ? s.edge.aloftShadowAlpha : s.edge.shadowAlpha), shadow.ax, shadow.ay);
   }
+  if (active && item.liveBox && item.look === 'enemy_la2_dire_wolf' && frameInfo('fx-pulse/streak')) {
+    // cardBox can put the long axis across the lane during takeoff.
+    // Keep the pointed end at the swept rear, even on a vertical cut.
+    const { x, y, hx, hy, w } = item.liveBox;
+    const along = Math.abs(hx * Math.cos(item.angle) + hy * Math.sin(item.angle));
+    const across = Math.abs(hy * Math.cos(item.angle) - hx * Math.sin(item.angle));
+    const depth = along > across ? along : w;
+    const width = along > across ? w : across;
+    sink.picture('fx-pulse/streak', x, y, 2 * depth, width, item.angle, 0xffd89b, alpha * .85, .5, .5);
+  }
   const land = item.look[8]!;
   let bend = fallProgress !== undefined ? fieldFall(item, key, w, h, rot, fallProgress)
     : active && canAct && !(orbit && !flight)
