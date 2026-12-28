@@ -46,7 +46,7 @@ import { GREED_TURN, greedTurn } from '../../world/greed-turn';
 import { KEEP_THE_HEAD_KEY } from '../../sim/boss/skylord-la8';
 import { seraphHeadOut } from '../../world/seraph-head';
 import { mirrorOwn, SUN_MIRROR_FLANK_KEY } from '../../sim/boss/marksman-la4';
-import { BLAST_RECOVER, BLAST_STRIKE, BOSS_FORM, BodyMoments, DEAD_ALOFT, FIGHT_FORMS, PART_FORM, POSE_ALOFT, POSE_UNDER, deadFightLastKeyTicks, drawnHeightL, facingAtFirst, poseWord, riderFlipS, paintedHealthBarHalf, paintedHealthBarRim, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
+import { BLAST_RECOVER, BLAST_STRIKE, BOSS_FORM, BodyMoments, DEAD_ALOFT, FIGHT_FORMS, PART_FORM, POSE_ALOFT, POSE_UNDER, deadFightLastKeyTicks, drawnHeightL, facingAtFirst, poseWord, riderFlipS, paintedHealthBarHalf, paintedHealthBarRim, paintedHealthBarLift, paintedHealthBarLiftOver, splitterAge } from './bodies';
 import { drawnTopOver, figureTopOver, laidBoxOf, laidStrongest, lowUnder, paintedBoxOf, topOver, turnedBoxOf } from './measure';
 import type { LaidBox, PaintedBox } from './measure';
 import type { WorldPainter } from '../../contracts/world';
@@ -2499,6 +2499,9 @@ export class SceneModel {
   private onEvent(state: State, e: SimEvent): void {
     const r = state.rider.pos;
     switch (e.type) {
+      case 'enemySpawned':
+        if (e.form === 'regular') this.moments.spawned(e.id, e.tick, e.body, e.pos.x, e.pos.y);
+        break;
       case 'eliteWithdrawn':
         this.startGoing(state, e.id, e.tick);
         break;
@@ -4177,6 +4180,7 @@ export class SceneModel {
     it.crestLand = undefined;
     it.glamour = undefined;
     it.rallyRise = undefined;
+    it.splitterAge = undefined;
     it.raiseRise = undefined;
     it.chimeBroken = undefined;
     it.lobThrown = undefined;
@@ -5070,6 +5074,7 @@ export class SceneModel {
       it.look = look;
       if (this.reduceMotion && /^enemy_la[2-8]_/.test(look)) it.flags |= FLAG.reduceMotion;
       it.form = d.form;
+      it.splitterAge = d.splitterAge;
       it.facing = d.facing;
       it.speed = 0;
       it.since = d.since;
@@ -5169,6 +5174,7 @@ export class SceneModel {
     //  - no mark of health and no status mark is listed for it: it is in no list of the state.
     const layAsh = (b: AshBody): void => {
       const it = this.item('enemy', b.id, b.x, b.y, b.radius);
+      it.splitterAge = b.splitterAge;
       it.look = bodyLook(b.body).id;
       it.form = b.form;
       it.facing = b.facing;
@@ -5477,6 +5483,7 @@ export class SceneModel {
       it.look = bodyLook(e.body).id;
       it.glamour = copy;
       it.rallyRise = rallyRise(e, now);
+      it.splitterAge = splitterAge(e, now + a);
       if (e.ai['summon']) it.raiseRise = riseFromRaise(e, now + (now < e.stunUntil ? 0 : a));
       // Field cuts use the motion option during a stride and attack, not only while held.
       if (this.reduceMotion && /^enemy_la[2-8]_/.test(it.look)) it.flags |= FLAG.reduceMotion;
