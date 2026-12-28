@@ -11,8 +11,8 @@ export function meleeBendLA7(item: WorldItem, sink: WorldSink, key: string,
   const dog = item.card === 'Cut-in, Pack Flanker';
   // A helper Ring-Weaver's Redcaps inherit its form, not the wave's.
   const body = dog ? 'enemy_la7_gloam_hound' : 'enemy_la7_redcap_cutthroat';
-  const helper = item.form === 'helper' && item.look === body;
-  if ((!dog && item.card !== 'Hook, Swarmer') || (item.form !== 'regular' && !helper) ||
+  const reinforcement = (item.form === 'helper' || item.form === 'event') && item.look === body;
+  if ((!dog && item.card !== 'Hook, Swarmer') || (item.form !== 'regular' && !reinforcement) ||
       item.glamour || item.pale !== undefined || item.deadAt !== undefined ||
       item.flags & (FLAG.reduceMotion | FLAG.leaving | FLAG.stunned) ||
       item.stateSince === undefined || item.until === undefined || sink.now === undefined ||

@@ -7,14 +7,14 @@ import { FLAG } from '../../../src/world/sheets/words';
 import { makeBed, VIEW_OF_ONE } from '../../sim/enemies/driver';
 import { item, recorder } from '../marks/raster';
 
-function encounter(name: string, level: number) {
+function encounter(name: string, level: number, form: 'regular' | 'event' = 'regular') {
   const dog = name === 'Gloam Hound';
   const bed = makeBed(undefined, VIEW_OF_ONE);
   bed.state.meta.level = { ...bed.state.meta.level, land: 7, level };
   const rider = bed.state.rider;
   rider.facing = -1;
   rider.dir = { x: -1, y: 0 };
-  const e = bed.put(bodyId(bed.data, 'LA7', name), 'regular',
+  const e = bed.put(bodyId(bed.data, 'LA7', name), form,
     { x: rider.pos.x + (dog ? 1.6 + bed.state.view.w / 6 : -.65), y: rider.pos.y });
   let copy;
   for (let i = 0; !e.act && i < bed.ctx.ticks(8); i++) {
@@ -27,7 +27,7 @@ function encounter(name: string, level: number) {
     const a = e.act!, now = bed.state.clock.tick;
     const cut = a.state === 'tell' ? '_tell' : a.state === 'strike' || now - a.since < 6 ? '_strike' : '';
     const key = (level === 6 ? 'field-la7-tough/' : 'field-la7/') + e.body + cut;
-    const body = item('enemy', { form: e.form, state: a.state, stateSince: a.since, until: a.until,
+    const body = item('enemy', { look: e.body, form: e.form, state: a.state, stateSince: a.since, until: a.until,
       card: a.card, flags, glamour, angle: Math.atan2(a.dir.y, a.dir.x), deadAt: e.gone ? now : undefined });
     return meleeBendLA7(body, recorder(0, now).sink, key, 0, 0, dog ? -1.3 : .9, 1, 0);
   }
@@ -36,6 +36,28 @@ function encounter(name: string, level: number) {
   expect(bend()!.dx * tell.dir.x).toBeLessThan(0);
   return { bed, e, bend, copy };
 }
+
+it.each(['Redcap Cutthroat', 'Gloam Hound'])('carries the event %s from its loaded tell through impact', name => {
+  const { bed, e, bend } = encounter(name, 1, 'event');
+  expect(e.act!.card).toBe(name === 'Gloam Hound' ? 'Cut-in, Pack Flanker' : 'Hook, Swarmer');
+  bed.step();
+  const attack = e.act!;
+  expect(attack.state).toBe('strike');
+  bed.step(Math.floor((attack.until - attack.since) / 2));
+  expect(bend()!.dx * attack.dir.x).toBeGreaterThan(0);
+  expect(bend(FLAG.stunned)).toBeUndefined();
+});
+
+it('leaves a crossing Redcap without an attack alone', () => {
+  const bed = makeBed(undefined, VIEW_OF_ONE);
+  bed.state.meta.level = { ...bed.state.meta.level, land: 7, level: 1 };
+  const { x, y } = bed.state.rider.pos;
+  const e = bed.put(bodyId(bed.data, 'LA7', 'Redcap Cutthroat'), 'event', { x: x - .65, y }, 1, { x: 1, y: 0 });
+  bed.step();
+  expect(e.act).toBeUndefined();
+  const body = item('enemy', { look: e.body, form: e.form });
+  expect(meleeBendLA7(body, recorder(0, bed.state.clock.tick).sink, 'field-la7/' + e.body, 0, 0, 1, 1, 0)).toBeUndefined();
+});
 
 it.each([1, 6])('keeps the Cut-in hidden through Glamour and skids immediately on root, level %i', level => {
   const { bed, e, bend, copy } = encounter('Gloam Hound', level);
