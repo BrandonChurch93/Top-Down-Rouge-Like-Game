@@ -43,6 +43,21 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
     }
   }
   if (e.id !== fight.enemyId) return;
+  if (it.look === 'enemy_la6_the_ashen_monarch' && it.picture === 2 && it.card === 'A6' &&
+      (it.state === 'tell' || it.state === 'strike')) {
+    // The disk stays on the lock even if the rider crosses behind him.
+    // Only the live sector, not the whole printed fan, turns the lance.
+    for (const h of state.hazards) {
+      if (h.ownerId !== e.id || h.card !== 'A6' || h.phase === 'spent') continue;
+      if (h.shape.kind === 'circle') {
+        if (h.shape.x !== e.pos.x) it.facing = h.shape.x < e.pos.x ? -1 : 1;
+        if (h.phase === 'live') it.hungChain = 'censer';
+      } else if (h.phase === 'live' && h.shape.kind === 'sector') {
+        it.facing = Math.cos(h.shape.dir) < 0 ? -1 : 1;
+        it.hungChain = 'lance';
+      }
+    }
+  }
   if (it.look === 'enemy_la2_hollowmoon_owl' && it.card === 'S4' && fight.own.skylord) {
     it.run = skylordOwn(fight).dive;
   }

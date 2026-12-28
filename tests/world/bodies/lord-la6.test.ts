@@ -1,9 +1,54 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import { layItem } from '../../../src/scenes/level/table';
+import { hold, drop } from '../../../src/world/sheets/pack';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { lordBendLA6 } from '../../../src/world/bodies/lord-la6';
 import { FLAG } from '../../../src/world/sheets/words';
 import { enter, hazards, lordBody, lordFixture, own, rideTo, tick, toGate, toPhase, until, untilStep, warn } from '../../sim/boss/lords/helpers';
 import { item, recorder } from '../marks/raster';
+
+it('activates the phase II cage and reverse lance only on their respective live fronts', () => {
+  const f = lordFixture({ land: 6, rider: false }), body = enter(f);
+  rideTo(f, { x: body.pos.x + 1, y: f.state.boss!.ring!.y });
+  toPhase(f, 2);
+  rideTo(f, { x: body.pos.x - 1, y: f.state.boss!.ring!.y });
+  untilStep(f, 'strike', 'A6');
+  const model = new SceneModel();
+  const pack = JSON.parse(readFileSync('public/assets/la6/pack.json', 'utf8'));
+  hold(pack);
+  try {
+    const beats = new Set<string>();
+    while (body.act!.state === 'strike') {
+      const live = hazards(f).find(h => h.phase === 'live');
+      model.tick(f.state, []);
+      const actor = model.list(f.state, 0).find(it => it.kind === 'enemy' && it.id === body.id)!;
+      const { sink, parts } = recorder(0, f.state.clock.tick);
+      const cuts: Parameters<typeof sink.picture>[] = [];
+      sink.picture = (...args) => { cuts.push(args); };
+      layItem(actor, sink);
+      const [key, x, y, w, h, rot, , , , , , , bend] = cuts.at(-1)!;
+      expect(key).toMatch(/monarch_phase2_strike$/);
+      const fire = parts.filter(p => p.colour === 0xffdb83);
+      if (!live) {
+        beats.add('gap');
+        expect(fire).toHaveLength(0);
+      } else {
+        const sweep = live.shape.kind === 'sector';
+        beats.add(sweep ? 'sweep' : 'disk');
+        if (live.shape.kind === 'sector') expect(Math.sign(w)).toBe(Math.sign(Math.cos(live.shape.dir)));
+        if (live.shape.kind === 'circle') expect(Math.sign(w)).toBe(Math.sign(live.shape.x - x));
+        // Strike cut: cage coals and lance point. Both rows take the full shoulder bend.
+        const u = ((sweep ? 410 : 357) - 254)*w/508, v = ((sweep ? 64 : 150) - 264)*h/264;
+        expect(fire).toHaveLength(1);
+        expect(fire[0]!.x).toBeCloseTo(x + u*Math.cos(rot) - v*Math.sin(rot) + bend!.dx, 6);
+        expect(fire[0]!.y).toBeCloseTo(y + u*Math.sin(rot) + v*Math.cos(rot) + bend!.dy, 6);
+      }
+      tick(f);
+    }
+    expect([...beats]).toEqual(['disk', 'gap', 'sweep']);
+  } finally { drop(pack); }
+});
 
 it('plants the Monarch only on the moving A2 approach and yields to the locked tell', () => {
   const f = lordFixture({ land: 6, rider: false }), body = enter(f);

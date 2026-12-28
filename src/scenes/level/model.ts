@@ -4223,6 +4223,7 @@ export class SceneModel {
     it.raiseRise = undefined;
     it.chimeBroken = undefined;
     it.lobThrown = undefined;
+    it.hungChain = undefined;
     it.censerOut = undefined;
     it.seraphHeadOut = undefined;
     it.basinArm = undefined;
