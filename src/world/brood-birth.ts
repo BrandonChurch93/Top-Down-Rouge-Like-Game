@@ -21,10 +21,55 @@ const offspring = new Map([
 const riseTicks = ticksOf(behaviourAttackNumber('Split, Splitter on death', 'rise_s'));
 const fallTicks = ticksOf(regularClipTable().deathS);
 
+// S4 opens from behind the shoulders, leaving the face and planted feet
+// of the local S3 cut intact. The two folds never leave the child.
+function unfurl(it: WorldItem, sink: WorldSink, child: string, open: number): void {
+  const r = it.size;
+  const fold = (side: number, shape: 'diamond' | 'disc', dx: number, dy: number,
+    length: number, width: number, tilt: number, skin: number, seam: number) => {
+    const turn = side * (tilt + .68 * open);
+    const x = it.x + side * r * dx + Math.sin(turn) * length * r * .72;
+    const y = it.y - r * dy - Math.cos(turn) * length * r * .72;
+    const scale = shape === 'diamond' ? 2 : 1;
+    const cut = (w: number, h: number, tint: number) =>
+      sink.add(shape, x, y, w * r * scale, h * r * scale, turn, tint, 1);
+    cut(width, length, 0x100e12);
+    cut(width * .75, length * .88, skin);
+    cut(width * .24, length * .72, seam);
+  };
+  for (const s of [-1, 1]) {
+    switch (child) {
+      case 'seed': // Paired chestnut husk lips and their hooked thorns.
+        fold(s, 'disc', .57, 1, .73, .34, .43, 0x97491e, 0xe49c50);
+        fold(s, 'diamond', .84, 1.18, .48, .19, .08, 0x66311b, 0xffdf98);
+        break;
+      case 'enemy_la3_marsh_leech':
+        fold(s, 'disc', .48, .78, .83, .39, .68, 0x504625, 0xe8b52c);
+        break;
+      case 'shade':
+        fold(s, 'disc', .47, 1.24, .78, .27, .62, 0x463970, 0xf4d895);
+        break;
+      case 'rime':
+        fold(s, 'diamond', .61, 1.42, 1.03, .31, .23, 0x296488, 0x82e6ff);
+        break;
+      case 'enemy_la6_ash_thrall':
+        fold(s, 'diamond', .48, .63, .82, .38, 1.25, 0x62524a, 0xd6c4ab);
+        break;
+      case 'mirror':
+        fold(s, 'diamond', .64, 1.06, .79, .42, .36, 0x433352, 0xdad1de);
+        break;
+      case 'idol':
+        for (let i = 0; i < 3; i++)
+          fold(s, 'disc', .8, 1.52 - i * .23, .99 - i * .11, .22, .23 + i * .32, 0x8d4721, 0xfac164);
+        break;
+    }
+  }
+}
+
 /** The pod and its Briarlings share a catalogue id and a regular form.
  * Identify them by the birth record, not size: a tougher child's radius
  * also fits an intact pod. No guessed births where the cap refused one. */
-export function broodBirth(it: WorldItem & { readonly splitterAge?: number | undefined }, sink: WorldSink, state: State): boolean {
+export function broodBirth(it: WorldItem & { readonly lateBrood?: boolean | undefined }, sink: WorldSink, state: State): boolean {
   if (it.kind === 'warning' && it.look === 'neutral' && it.form === 'tell' && it.shape === 'circle') {
     const h = state.hazards.find(mark => mark.id === it.id);
     if (h?.own['hand'] !== 'splitter.birth' || it.edges || it.line) return false;
@@ -48,10 +93,13 @@ export function broodBirth(it: WorldItem & { readonly splitterAge?: number | und
     age = Math.max(0, (it.deadAt ?? now) - brood['bornAt']);
   }
   const quiet = !!(it.flags & FLAG.reduceMotion);
-  const key = Math.min(2, Math.floor(3 * age / riseTicks));
+  const late = it.lateBrood === true;
+  const key = Math.floor((late ? 4 : 3) * age / riseTicks);
   const rise = key === 0 ? 0.44 : key === 1 ? 0.76 : 1;
   const fall = it.deadAt === undefined ? 0 : Math.max(0, now - it.deadAt) / fallTicks;
   if (fall >= 1) return true;
+  if (late && key === 3 && it.deadAt === undefined && it.clearedAt === undefined)
+    unfurl(it, sink, child, quiet ? 1 : 4 * age / riseTicks - 3);
   // Reuse both tiers and the real stride, hit and freeze keys where a
   // child has its own field cut. Shrink about the foot, not the centre.
   if (child.startsWith('enemy_')) {
