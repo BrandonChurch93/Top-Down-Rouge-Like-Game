@@ -1,9 +1,14 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
-import { lordNumber } from '../../data/index';
+import { enemyCardNumber, lordNumber, settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
 const monarch = 'enemy_la6_the_ashen_monarch';
+const gateKey = ticksOf(settingNumber('lord_gate_key_every_s'));
+const space = 'Fight, space and warnings';
+// Only travel relative to the moving ring counts towards a weight transfer.
+const entrySteps = (lordNumber(space, 'ring_L') - settingNumber('enemy_lord_body_radius_L')
+  - enemyCardNumber(space, 'Arena', 'to_L')) / settingNumber('lord_march_step_L');
 const bellows = 'A3. Bellows Close, The Ashen Monarch';
 const litany = 'A5. Ember Litany, The Ashen Monarch';
 const chain = 'A6. Hung Chain, The Ashen Monarch';
@@ -23,15 +28,32 @@ export function lordBendLA6(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const { card, state, stateSince, until } = item;
   if (item.look !== monarch || item.deadAt !== undefined ||
-      item.flags & (FLAG.open | FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.reduceMotion)) return;
-  if (state !== 'tell' && state !== 'strike') return;
+      item.flags & (FLAG.open | FLAG.stunned | FLAG.leaving | FLAG.reduceMotion)) return;
   const phase = item.picture ?? 1;
   if (phase !== 1 && phase !== 2 && phase !== 3) return;
   const cut = monarch + (phase === 1 ? '' : '_phase' + phase);
-  if (!key.endsWith('/' + cut + '_' + state)) return;
   const now = sink.now;
   if (now === undefined || stateSince === undefined || until === undefined || now < stateSince || now >= until) return;
   const t = now - stateSince, span = until - stateSince, tell = state === 'tell';
+  if (item.flags & FLAG.untargetable) {
+    if (card || !key.endsWith('/' + cut)) return;
+    if (state === 'entry' && phase === 1) {
+      const step = Math.PI * entrySteps * t/span;
+      const weight = Math.sin(step) * ease((span - 1 - t) / (span * 0.2));
+      return bend(143, 16*weight, 9*weight*weight);
+    }
+    if (state !== 'break' || phase === 1) return;
+    // The new standing cut already carries the raised cage or lit seams.
+    // Lift, draw across the chest, then settle; never borrow a strike cut.
+    const rise = ease(t/gateKey);
+    const pull = ease((t - gateKey)/gateKey);
+    const hold = 1 - ease((t - 2*gateKey)/Math.max(1, span - 1 - 2*gateKey));
+    if (phase === 2) return bend(57, (16 - 10*rise - 16*pull)*hold, (28 - 36*rise + 11*pull)*hold);
+    // Plant over the lance, heave up through the grille, let the cloak fall.
+    return bend(116 - 86*pull, (-6 - 12*rise + 22*pull)*hold, (-12 + 30*rise - 26*pull)*hold);
+  }
+  if (state !== 'tell' && state !== 'strike') return;
+  if (!key.endsWith('/' + cut + '_' + state)) return;
   const load = ease(t / span * 1.3);
   // The sweep heads reach the far edge on the final live tick, not at recovery.
   const cross = (start: number) => Math.min(1, (t - start) / Math.max(1, span - 1 - start));
