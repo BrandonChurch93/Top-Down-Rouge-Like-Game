@@ -22,6 +22,8 @@ export const PART = 'fx-greatsword';
 const WHITE = 0xffffff;
 const TURN = Math.PI * 2;
 const DEG = Math.PI / 180;
+// Leading edge of each painted key, measured from its tail (cut.py, SWEEP).
+const BLADE_AT = [0.4, 0.7, 1] as const;
 
 // PICKS of the look, every one a share (of the cut's life, of a turn) or a count of the painted keys: no
 // length, angle or time of the game stands here. The radius and the arc come from the item; the arcs the pieces
@@ -104,9 +106,7 @@ export function greatswordCut(book: FrameBook, settings: SettingsOf, arcsDeg: re
     const sense = senseOf(item);
     const round = item.arc * 2 >= TURN * SWING.roundFrom;
     const arc = round ? Math.max(...arcsDeg) : pieceArc(arcsDeg, item.arc);
-    // A cut all the way round starts on the item's direction and turns with the sense. Until the blade has
-    // gone the piece's own arc the keys of the sweep stand with their tail on the start; after, the whole
-    // crescent is carried round, its flare where the blade is.
+    // The early keys grow the trail before the full crescent is carried round.
     const swept = round ? (t * TURN) / (arc * DEG) : 0;
     const key = round ? (swept >= 1 ? SWING.keys : keyAt(swept * SWING.wholeFrom)) : keyAt(t);
     const name = `${PART}/cut-${arc}-${key}`;
@@ -118,7 +118,19 @@ export function greatswordCut(book: FrameBook, settings: SettingsOf, arcsDeg: re
     // A piece lies about the direction 0 with its tail anticlockwise and its flare clockwise (y down). The other
     // sense is the piece mirrored top to bottom about its middle line, which is the sector's middle line.
     const half = (arc * DEG) / 2;
-    const rot = round ? item.angle + sense * (swept >= 1 ? t * TURN - half : half) : item.angle;
+    let rot = item.angle;
+    if (round) {
+      if (item.look === 'greatsword' && item.shape === 'sector') {
+        // Crimson Oath's sector runs from aim to aim + TURN. Its middle is
+        // opposite the aim. Start on the live cut (not its tell), then keep
+        // a single sweep even if the independent stick turns mid-circle.
+        const start = (item.firstAngle ?? item.angle) - Math.PI;
+        const lead = ((BLADE_AT[key - 1] ?? 1) * 2 - 1) * half;
+        rot = start + sense * (t * TURN - lead);
+      } else {
+        rot += sense * (swept >= 1 ? t * TURN - half : half);
+      }
+    }
     const light = alpha > 1 ? 1 : alpha;
     const share = flareShare(sink);
     sink.picture(name, item.x, item.y, f.wL * scale, sense * f.hL * scale, rot, tint, paintUnder(light * shares.body, light * shares.glow, share), f.ax, f.ay, false);
