@@ -317,7 +317,12 @@ function bindLane(elements: LayoutElement[], selected: number, frontier: number,
 /** Lay a level of the data over a copy of a file of the Land view: the wallet as written, the panel of the level, the lane with the level to win next. */
 function lay(elements: LayoutElement[], level: LevelData, wallet: string, frontier: number, revealed: readonly string[] = [], records: Records | null = null): void {
   const land = levels.find((l) => l.number === level.land);
-  if (land !== undefined) setVars(elements, 'menu.map.land_name', { land_caps: land.name.toUpperCase() });
+  if (land !== undefined) {
+    setVars(elements, 'menu.map.land_name', { land_caps: land.name.toUpperCase() });
+    // The carried layout samples LA1. Use the same painted land row as the saved-run card.
+    const backdrop = named(elements, 'backdrop (painted art)');
+    if (backdrop) backdrop.picture = composedPicture(land.code);
+  }
   setText(named(elements, 'wallet'), wallet);
   setVars(elements, 'menu.land.level', { level: level.level });
   // The lock line names the level to win (the lead's rulings of Dec 6, 2026, 2:12, 2:16 and 2:41 AM MT, by the
