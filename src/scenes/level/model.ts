@@ -5729,6 +5729,12 @@ export class SceneModel {
         it.stateSince = act.since;
         it.until = act.until;
         it.card = act.card;
+        if (e.form === 'regular' && act.state === 'strike' && it.look === 'enemy_la2_dire_wolf') {
+          // The regular has no lane mark. Its paws trail only the ground already swept.
+          const cut = state.hazards.find(h => h.owner === 'enemies' && h.ownerId === e.id &&
+            h.card === act.card && h.phase === 'live' && !seenSpent(h));
+          if (cut?.shape.kind === 'box') it.liveBox = cut.shape;
+        }
         if (e.form === 'regular' && act.state === 'strike' && it.look === 'enemy_la3_venom_toad') {
           // Follow the released capsule, never the rider or a predicted endpoint.
           const glob = state.hazards.find(h => h.ownerId === e.id && h.phase === 'live' && isShot(h));
