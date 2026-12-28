@@ -1,0 +1,57 @@
+{
+  "part": "floor-la5",
+  "pack": "la5",
+  "alpha": "asis",
+  "from": "original/LA5.png",
+  "size": {
+    "px": 98.53444594169613,
+    "L": 1,
+    "pick": "Native field density, pipeline/art/PACK.md:146. Keep the paving at the scale of LA2."
+  },
+  "frames": [
+    {
+      "name": "base",
+      "file": "base.png",
+      "lies": "flat",
+      "alone": true,
+      "opaque": true,
+      "repeat": true,
+      "lossy": 92
+    },
+    {
+      "name": "causeway",
+      "file": "causeway.png",
+      "lies": "flat"
+    },
+    {
+      "name": "remnant",
+      "file": "remnant.png",
+      "lies": "flat"
+    },
+    {
+      "name": "flags",
+      "file": "flags.png",
+      "lies": "flat"
+    },
+    {
+      "name": "grit",
+      "file": "grit.png",
+      "lies": "flat"
+    },
+    {
+      "name": "drift",
+      "file": "drift.png",
+      "lies": "flat"
+    },
+    {
+      "name": "scree",
+      "file": "scree.png",
+      "lies": "flat"
+    },
+    {
+      "name": "ruts",
+      "file": "ruts.png",
+      "lies": "flat"
+    }
+  ]
+}
