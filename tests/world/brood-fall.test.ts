@@ -33,12 +33,11 @@ it('keeps a first-step Briarling small after cleanup instead of drawing the adul
   expect(state.enemies.some(e => e.id === child.id)).toBe(false);
   const dead = model.list(state, .5).find(i => i.kind === 'enemy' && i.id === child.id)!;
   expect(dead.deadAt).toBeDefined();
+  expect(dead.splitterAge).toBe(0);
   const life = ticksOf(regularClipTable().deathS);
   const paint = (age: number) => {
-    // The scene retains the child's rise age at removal, not its live AI.
-    const row = { ...dead, splitterAge: 0 };
     const rec = recorder(), sink = { ...rec.sink, now: dead.deadAt! + age };
-    if (!broodBirth(row, sink, state)) fieldPainter(row.look)!(row, sink);
+    if (!broodBirth(dead, sink, state)) fieldPainter(dead.look)!(dead, sink);
     return rec;
   };
   const height = (rec: ReturnType<typeof recorder>) => Math.max(...rec.parts.map(p => p.sy));

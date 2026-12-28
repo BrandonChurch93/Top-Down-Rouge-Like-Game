@@ -21,6 +21,10 @@ import { FLAG } from '../sheets/words';
 import { archonAttack } from './archon-attack';
 import { baronAttack } from './baron-attack';
 import { fieldBend } from './field-bends';
+import { fuseForge } from './fuse-forge';
+import { fuseLate } from './fuse-late';
+import { fuseWood } from './fuse-wood';
+import { liveBurst } from './live-burst';
 import { glamourCopy, glamourStep } from './glamour-copy';
 import { monarchAttack } from './monarch-attack';
 import { pharaohAttack } from './pharaoh-attack';
@@ -60,6 +64,10 @@ const rangedAttacks: Readonly<Partial<Record<string, typeof rangedLA2>>> = {
 const eliteAttacks: Readonly<Partial<Record<string, typeof eliteLA2>>> = {
   '2': eliteLA2, '3': eliteLA3, '4': eliteLA4, '5': eliteLA5,
   '6': eliteLA6, '7': eliteLA7, '8': eliteLA8,
+};
+const fuseSeams: Readonly<Partial<Record<string, typeof fuseWood>>> = {
+  '2': fuseWood, '3': fuseWood, '4': fuseForge, '5': fuseForge, '6': fuseForge,
+  '7': fuseLate, '8': fuseLate,
 };
 const lordAttacks: Readonly<Partial<Record<string, typeof wardenAttack>>> = {
   '2': wardenAttack, '3': baronAttack, '4': pharaohAttack, '5': sovereignAttack,
@@ -186,6 +194,10 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const elapsed = now - (item.stateSince ?? now);
   const duration = (item.until ?? 0) - (item.stateSince ?? 0);
   const phase = duration > 0 && item.stateSince !== undefined ? clamp(elapsed / duration) : 0.5;
+  // The scene keeps a blast, not an attacker. It owns no shadow, live
+  // outline, freeze box or six-tick release hold after detonation.
+  if (!dead && !figure && (item.state === 'strike' || item.state === 'recover') &&
+      liveBurst(item, sink, baseKey, length, phase)) return;
   let lean = 0, stretch = 1, lift = air ? 0.42 : 0;
   let finale = false;
   let alpha = !lord && item.flags & FLAG.untargetable ? s.edge.contourAlpha : 1;
@@ -384,7 +396,10 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     // The field painter admits enemy_laN_* only. Use its signed width so the
     // drawn weapon and the attacking hand flip together on a left-facing cut.
     if (regular) rangedAttacks[land]?.(item, sink, key, x, y, w, h, rot);
-    if (elite && alpha === 1) eliteAttacks[land]?.(item, sink, key, x, y, w, h, rot);
+    if (elite && alpha === 1) {
+      eliteAttacks[land]?.(item, sink, key, x, y, w, h, rot);
+      if (item.card === 'Deep Fuse, elite Sapper') fuseSeams[land]?.(item, sink, key, x, y, w, h, rot);
+    }
     if (lord) lordAttacks[land]?.(item, sink, key, x, y, w, h, rot);
     if (item.hartHinge) paintHartHinge(item, sink, key, x, y, w, h, rot);
     if (item.platformCrew) paintPlatformCrew(item, sink, key, x, y, w, h, rot, alpha);

@@ -5150,6 +5150,7 @@ export class SceneModel {
       it.card = b.card;
       it.angle = b.aim;
       it.flags |= this.veteranBit(state, b.form);
+      if (this.reduceMotion) it.flags |= FLAG.reduceMotion;
       it.picture = this.pictureOf(b.tougher, b.id, fight);
     };
     const blastBodies = this.moments.blasts;
