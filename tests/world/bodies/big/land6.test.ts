@@ -4,9 +4,7 @@
 // Giant Jackal Raider is held to (tests/world/bodies/big/land4.test.ts), body for body. Which key shows is read from
 // the body's state and its card's times, as the rules say them in the body's own land; every number here is read by
 // name from the data or from the clips themselves. Every check has a red control beside it.
-// WORKING LOOKS (the lead's word of Dec 9, 2026, 6:26 PM MT: "working looks; 38 sheets of keys (12, 13, 13) by the
-// build of lands 7 and 8 ...; nothing is called finished before the look sample is approved"): the three parts are
-// in no pack of the game; this test holds the painters, not a pack.
+// The three painted lines now stand in the game. ash-door.test.ts checks their actual load and release.
 // THE HELLHOUND'S POUNCE CHAIN (the card l.194: "Strike poses (2 per pounce, 3 beats): 1. Travel pose: full-stretch
 // leap across the 2.25 L lane, foreclaws reaching, jaws wide, eyes blazing. 2. Impact pose: heavy snapping
 // bite-and-rake touchdown into a 0.15 s spring crouch (or long skid on the third pounce)"): one travel key and one
@@ -347,33 +345,20 @@ describe('every painted key of land 6\'s three giants', () => {
   }
 });
 
-describe('land 6\'s three giants are working looks: the dev page\'s lines, and lines of no door of the game', () => {
-  const LOOKS = [thrall.id, hellhound.id, juggernaut.id];
-  const listed = (JSON.parse(readFileSync('src/world/sheets/packs.json', 'utf8')) as { packs: string[] }).packs;
-
-  it('are the three lines of working.ts, each of its part\'s pack, look and form, each with a painter', () => {
-    expect(WORKING_LINES.map((l) => l.look)).toEqual(LOOKS);
-    for (const [k, body] of [thrall, hellhound, juggernaut].entries()) {
-      const line = WORKING_LINES[k]!, keys = partKeys(body.part as Parameters<typeof partKeys>[0]);
-      expect([line.pack, line.look, line.form], body.id).toEqual([keys.pack, keys.look, keys.form]);
-      expect(line.pack, body.id).toBe(`la${landOf(body.id)}`);
-      // a painter is made of any book and asks for nothing at its making
-      expect(typeof line.painter(() => null), body.id).toBe('function');
-    }
-  });
-
-  it('are named by no line of the game\'s door, answer no top to the scene, and stand in no pack of the game\'s list', () => {
-    for (const look of LOOKS) {
-      expect(LINES.some((l) => l.look === look), look).toBe(false);
-      expect(BODIES.some((l) => l.look === look), look).toBe(false);
-      expect(bigTopL(look, 'giant'), look).toBeUndefined();
-    }
-    // the rev that lists their pack moves them to index.ts: a working look in a pack of the game would be packed and never laid
-    for (const line of WORKING_LINES) expect(listed, line.look).not.toContain(line.pack);
-    // red control: a giant of a land whose look is approved (land 8) is a line of the door, answers a top, and its pack is listed
-    expect(LINES.some((l) => l.look === wheel.id)).toBe(true);
-    expect(bigTopL(wheel.id, 'giant')).toBeGreaterThan(0);
-    expect(listed).toContain(`la${landOf(wheel.id)}`);
-    expect(WORKING_LINES.some((l) => l.look === wheel.id)).toBe(false);
-  });
+describe('the three giants of the Ashen Citadel have left the dev-only list', () => {
+  for (const body of [thrall, hellhound, juggernaut]) {
+    it(`gives ${body.id} one game line, its own top and no duplicate in the dev page`, () => {
+      const keys = partKeys(body.part as Parameters<typeof partKeys>[0]);
+      const lines = LINES.filter(l => l.look === body.id);
+      expect(lines).toHaveLength(1);
+      const line = lines[0]!;
+      expect([line.pack, line.look, line.form]).toEqual([keys.pack, keys.look, keys.form]);
+      expect(line.pack).toBe(`la${landOf(body.id)}`);
+      expect(typeof line.painter(() => null)).toBe('function');
+      expect(BODIES).toContain(line);
+      expect(bigTopL(body.id, 'giant')).toBeGreaterThan(0);
+      expect(bigTopL(body.id, 'regular')).toBeUndefined();
+      expect(WORKING_LINES.some(l => l.look === body.id)).toBe(false);
+    });
+  }
 });
