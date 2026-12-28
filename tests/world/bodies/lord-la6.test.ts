@@ -1,8 +1,42 @@
 import { expect, it } from 'vitest';
+import { SceneModel } from '../../../src/scenes/level/model';
 import { lordBendLA6 } from '../../../src/world/bodies/lord-la6';
 import { FLAG } from '../../../src/world/sheets/words';
-import { enter, hazards, lordBody, lordFixture, tick, toGate, toPhase, untilStep, warn } from '../../sim/boss/lords/helpers';
+import { enter, hazards, lordBody, lordFixture, own, rideTo, tick, toGate, toPhase, until, untilStep, warn } from '../../sim/boss/lords/helpers';
 import { item, recorder } from '../marks/raster';
+
+it('plants the Monarch only on the moving A2 approach and yields to the locked tell', () => {
+  const f = lordFixture({ land: 6, rider: false }), body = enter(f);
+  const model = new SceneModel(), ring = f.state.boss!.ring!;
+  until(f, () => {
+    rideTo(f, { x: ring.x, y: ring.y - ring.r + 1 });
+    return own(f).step === 'approach' && own(f).card === 'A2';
+  }, 'the Iron Thurible walk');
+  for (let n = 0; n < 7; n++) tick(f);
+  model.tick(f.state, []);
+  const row = model.list(f.state, .5).find(it => it.kind === 'enemy' && it.id === body.id)!;
+  expect(row.state).toBe('approach');
+  expect(row.speed).toBeGreaterThan(0);
+  const key = 'field-la6/' + row.look;
+  const draw = (actor = row, frame = key, width = 508) =>
+    lordBendLA6(actor, recorder(0, f.state.clock.tick + .5).sink, frame, 0, 0, width, 264, 0);
+  const walk = draw()!;
+  expect(walk.from).toBe(-30);
+  expect(walk.dx).toBeGreaterThan(0);
+  expect(draw(row, key, -508)!.dx).toBeCloseTo(-walk.dx);
+  expect(draw({ ...row, picture: 2 }, key + '_phase2')!.to).toBeLessThan(walk.to);
+  expect(draw({ ...row, picture: 3 }, key + '_phase3')).toBeUndefined();
+  expect(draw(row, key + '_tell')).toBeUndefined();
+  for (const extra of [{ speed: 0 }, { heldSince: 0 }, { pale: .5 }, { deadAt: 0 }, { flags: FLAG.reduceMotion }])
+    expect(draw({ ...row, ...extra })).toBeUndefined();
+  rideTo(f, { x: body.pos.x + 1, y: body.pos.y });
+  tick(f);
+  expect(own(f)).toMatchObject({ step: 'tell', card: 'A2' });
+  model.tick(f.state, []);
+  const locked = model.list(f.state, .5).find(it => it.kind === 'enemy' && it.id === body.id)!;
+  expect(draw(locked)).toBeUndefined();
+  expect(draw(locked, key + '_tell')).toBeDefined();
+});
 
 it('marches into stance, then lifts the cage and plants the lance only in the two protected breaks', () => {
   const f = lordFixture({ land: 6, rider: false });
