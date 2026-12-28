@@ -1,0 +1,42 @@
+import { expect, it } from 'vitest';
+import { bodyId } from '../../../src/sim/enemies/index';
+import { boltBendLA7 } from '../../../src/world/bodies/bolt-la7';
+import { FLAG } from '../../../src/world/sheets/words';
+import { makeBed, VIEW_OF_ONE } from '../../sim/enemies/driver';
+import { item, recorder } from '../marks/raster';
+
+it('casts from a stationary Wisp mask and settles the mirrored shroud on the Single Bolt clock', () => {
+  const bed = makeBed(undefined, VIEW_OF_ONE);
+  bed.state.meta.level = { ...bed.state.meta.level, land: 7, level: 6 };
+  const { x, y } = bed.state.rider.pos;
+  const e = bed.put(bodyId(bed.data, 'LA7', "Will-o'-Wisp"), 'regular', { x: x + 6, y });
+  for (let i = 0; !e.act && i < bed.ctx.ticks(10); i++) bed.step();
+  const draw = (now: number, w = -.58, flags = 0, form = 'regular', cut = '_strike') => {
+    const a = e.act!;
+    const enemy = item('enemy', { form, flags, state: a.state, stateSince: a.since, until: a.until, card: a.card });
+    const key = (form === 'regular' ? 'field-la7-tough/' : 'field-la7/') + e.body + cut;
+    return boltBendLA7(enemy, recorder(0, now).sink, key, 0, 0, w, 1, 0);
+  };
+  expect(draw(bed.state.clock.tick)).toBeUndefined();
+  bed.step(e.act!.until - bed.state.clock.tick);
+  const start = bed.state.clock.tick, end = e.act!.until;
+  expect(e.act!.state).toBe('strike');
+  const snap = draw(start)!;
+  expect(snap.dx).toBeGreaterThan(0);
+  expect(draw(start, .58, 0, 'event')!.dx).toBeCloseTo(-snap.dx);
+  expect(draw(start, -.58, 0, 'helper')).toEqual(snap);
+  expect(snap.from).toBeGreaterThan((111 - 280) / 280);
+  expect(snap.to).toBeGreaterThan(snap.from);
+  expect(draw(end - 1)!.dy).toBeLessThan(snap.dy);
+  expect(draw(start, -.58, FLAG.stunned)).toBeUndefined();
+  expect(draw(start, -.58, FLAG.reduceMotion)).toBeUndefined();
+  expect(draw(end)).toBeUndefined();
+  bed.step(end - start);
+  expect(e.act!.state).toBe('recover');
+  expect(draw(end)!.dy).toBeLessThan(0);
+  const finish = e.act!.until;
+  expect(draw(end + Math.floor((finish - end) / 3), -.58, 0, 'regular', '')!.dy).toBeGreaterThan(0);
+  const rest = draw(finish - 1, -.58, 0, 'regular', '')!;
+  expect(Math.hypot(rest.dx, rest.dy)).toBeLessThan(.002);
+  expect(draw(finish)).toBeUndefined();
+}, 15000);
