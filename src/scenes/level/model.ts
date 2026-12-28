@@ -75,7 +75,7 @@ import { STRAY_COIN_KIND, STRAY_COIN_LOOK, StrayCoins, isStrayCoinLook } from '.
 import { CUTOFF_ARROW_KIND, CUTOFF_ARROW_LOOK, CUTOFF_SNAP, CutoffArrows, cutoffArrowSize } from './cutoff-arrow';
 import { FLICK_LEG_KIND, FLICK_LEG_LOOK, FlickLegs, flickLegHalfWide } from './flick-leg';
 import { hasBar } from './standard-bar';
-import { BEAT_STRIKE, HAUL_BOSS, KEG_CHAIN, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
+import { BEAT_STRIKE, GREAT_BURST, HAUL_BOSS, KEG_CHAIN, KEG_KIND, KEG_LOB, KEG_ROLL, KEG_SHADOW_FORM, burstLifeTicks, burstOf, isKegLook, isLobRing, kegStandsFrom, rollOf, standingKegOf } from './kegs';
 import { MountLook } from './mount-look';
 import { DustClouds } from './dust-cloud';
 import { hoofDustBorn } from './hoof-dust';
@@ -2396,7 +2396,13 @@ export class SceneModel {
     // of the steps before and those of the opening step's own hits. Every other mark runs its length.
     // A screen of the app's own, which the state does not carry, is told by its door (setFieldHalted).
     const cut = numbersCut(state) || this.haltedByApp;
-    for (const fx of this.effects) if (markTick - fx.born < fx.life && !(cut && fx.kind === 'number')) this.effects[kept++] = fx;
+    // A killing hit can follow Bo4's strike beat on this same step. Once
+    // the ring falls the Magma Boulder must not turn into a generic blast.
+    const magmaExit = state.meta.level.land === 4 && events.some(e => e.type === 'ringFell' || e.type === 'bossKilled');
+    for (const fx of this.effects) {
+      if (magmaExit && fx.kind === KEG_KIND && fx.look === GREAT_BURST) continue;
+      if (markTick - fx.born < fx.life && !(cut && fx.kind === 'number')) this.effects[kept++] = fx;
+    }
     this.effects.length = kept;
     for (const [id, at] of this.flashAt) if (flashTick - at >= this.flashEveryLongest) this.flashAt.delete(id);
 
