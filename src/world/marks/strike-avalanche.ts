@@ -1,0 +1,43 @@
+import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PaintNumbers } from './numbers';
+import type { Widths } from './paint';
+import type { Card } from './shapes';
+
+/** F6: the print stays put. Only this bank's live snow front moves. */
+export function avalancheStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): void {
+  if (!it.lordMark || it.kind !== 'hazard' || it.card !== 'F6' || it.form !== 'live' || it.seen === 'spent'
+    || card.kind !== 'wedge' || !it.part) return;
+  const { angle, arc, inner, outer } = it.part;
+  if (angle === undefined || arc === undefined || inner === undefined || outer === undefined
+    || !(arc > 0 && arc < Math.PI / 2 && outer > inner && inner > 0)) return;
+
+  // Keep the same lobes along the arc as the front rolls in. At the stop
+  // they crowd together and flatten, rather than spilling into the gate.
+  const inset = w.surround + Math.max(0, w.dark + w.pale - n.outsetL);
+  const depth = outer - inner - 2 * inset;
+  if (depth <= w.surround * 2) return;
+  const count = Math.max(1, Math.round(2 * arc * card.r / 0.52));
+  const step = 2 * arc / count;
+  const rider = sink.riderBox?.();
+  for (let i = 0; i < count; i++) {
+    const a = angle - arc + (i + 0.5) * step;
+    const r = inner + inset + depth * (i % 2 ? 0.56 : 0.44);
+    // Every curl fits its enclosing circle, including both end caps.
+    const reach = Math.min(0.26, depth * 0.44, r * Math.sin(arc - Math.abs(a - angle)) - inset);
+    if (reach <= w.surround) continue;
+    const u = Math.cos(a), v = Math.sin(a);
+    const x = card.x + r * u, y = card.y + r * v;
+    if (rider && x + reach >= rider.x0 && x - reach <= rider.x1 && y + reach >= rider.y0 && y - reach <= rider.y1) continue;
+
+    const h = reach * (i % 3 === 1 ? 0.62 : 0.78);
+    const lip = reach * 0.18;
+    sink.add('disc', x, y, h, reach, a, 0x192839, 1);
+    sink.add('disc', x, y, h * 0.78, reach * 0.87, a, 0x6985a0, 1);
+    sink.add('disc', x - u * lip, y - v * lip, h * 0.49, reach * 0.74, a, 0xc4d6e5, 1);
+    // A broken shelf of ice behind the inward-facing white lip.
+    if (i % 2 === 0) {
+      sink.add('diamond', x + u * lip, y + v * lip, reach, reach * 1.35, a + 0.48, 0x304b63, 1);
+      sink.add('diamond', x + u * lip, y + v * lip, reach * 0.58, reach, a + 0.48, 0xacc8db, 1);
+    }
+  }
+}
