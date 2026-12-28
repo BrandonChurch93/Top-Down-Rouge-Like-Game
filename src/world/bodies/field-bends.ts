@@ -115,12 +115,11 @@ export function fieldBend(item: WorldItem, sink: WorldSink, key: string, x: numb
   if (boss) return region.boss(item, sink, key, x, y, w, h, rot)
     ?? region.release(item, sink, key, x, y, w, h, rot)
     ?? region.travel(item, sink, key, x, y, w, h, rot);
-  if (!item.card && !item.state) {
-    return land === '5' ? region.dive(item, sink, key, x, y, w, h, rot) : undefined;
-  }
-  // The flier is still untargetable for part of its visible descent.
-  const shared = region.dive(item, sink, key, x, y, w, h, rot)
-    ?? eruptBend(item, sink, key, x, y, w, h, rot)
+  // A flier has no card during free orbit, and is still untargetable
+  // for part of its descent. Its own cut decides where the wings hinge.
+  const flight = region.dive(item, sink, key, x, y, w, h, rot);
+  if (flight || (!item.card && !item.state)) return flight;
+  const shared = eruptBend(item, sink, key, x, y, w, h, rot)
     ?? callBend(item, sink, key, x, y, w, h, rot)
     ?? raiseBend(item, sink, key, x, y, w, h, rot)
     ?? ramBend(item, sink, key, x, y, w, h, rot);

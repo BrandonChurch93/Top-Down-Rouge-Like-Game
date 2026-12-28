@@ -5,6 +5,7 @@ import { SceneModel } from '../../../src/scenes/level/model';
 import { sharedStatus } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/index';
 import { diveBendLA2 } from '../../../src/world/bodies/dive-la2';
+import { fieldBend } from '../../../src/world/bodies/field-bends';
 import { FLAG } from '../../../src/world/sheets/words';
 import { makeBed } from '../../sim/enemies/driver';
 import { recorder } from '../marks/raster';
@@ -28,7 +29,7 @@ it('beats above and below the harness during a live Night Owlkin orbit, outside 
     const stride = Math.sin(beat) > 0;
     const cut = row.look + (stride ? '_stride' : '');
     const pose = (item: WorldItem = row, tier = 'field-la2/', w = 192/141, at = now) =>
-      diveBendLA2(item, recorder(0, at).sink, tier+cut, 0, 0, w, 1, 0);
+      fieldBend(item, recorder(0, at).sink, tier+cut, 0, 0, w, 1, 0, false, false, false);
     const wing = pose()!;
     expect(wing).toBeDefined();
     expect(bendWeight(wing, -60/141)).toBe(0);
