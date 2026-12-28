@@ -141,7 +141,9 @@ function advance(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string):
   }
   const speed = stepLen * went * ctx.data.stepHz;
   e.vel = { x: k.dx * speed, y: k.dy * speed };
-  return went >= 1;
+  // At a wall tangent to the locked endpoint, accumulated steps can leave
+  // the last share just below one. Keep that completed sweep, not a cut lane.
+  return went >= 1 || (state.clock.tick + 1 === k.until && Math.abs(front - play.len) <= 1e-9);
 }
 
 /** A leg's end as the land rules of the list are told of it (Host.ended): the stopped feet, the leg's locked bearing. */
