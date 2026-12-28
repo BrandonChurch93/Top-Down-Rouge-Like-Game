@@ -212,6 +212,12 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       lift *= 1 - fall;
     }
     if (dead) alpha *= 1 - (lord ? clamp(age / life) : clamp((fall - 0.4) / 0.6));
+  } else if (item.raiseRise !== undefined && !figure) {
+    // Stay planted throughout the birth, including a hold mid-rise. Never
+    // borrow a stride frame or a foot lift from the walking swarm.
+    key = baseKey;
+    lift = 0;
+    stretch = quiet ? 1 : item.raiseRise;
   } else if (openLord) {
     // The open window starts on recovery tick zero, before the usual release
     // hold expires. These cuts share the standing phase's canvas and feet.

@@ -32,7 +32,14 @@ it.each([
   expect(planted).toBeGreaterThan(.9);
   expect(planted).toBeLessThan(1);
   expect(riseFromRaise({ ...child, hp: 0 }, start)).toBeUndefined();
-  bed.step(end - state.clock.tick - 1);
+  bed.step(2);
+  const held = riseFromRaise(child, state.clock.tick)!;
+  child.stunUntil = state.clock.tick + 5;
+  bed.step(4, () => expect(riseFromRaise(child, state.clock.tick)).toBeCloseTo(held, 9));
+  expect(summonOf(child)!.graceUntil).toBe(end + 4);
+  bed.step();
+  expect(riseFromRaise(child, state.clock.tick)).toBeGreaterThan(held);
+  bed.step(summonOf(child)!.graceUntil - state.clock.tick - 1);
   expect(inSummonGrace(state, child)).toBe(true);
   expect(riseFromRaise(child, state.clock.tick)).toBeLessThan(1);
   bed.step();

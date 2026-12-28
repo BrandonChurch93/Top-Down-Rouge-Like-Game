@@ -23,6 +23,8 @@ export interface BossCues {
   glamour?: GlamourCopy | undefined;
   /** Stance of a rallied regular, scaled about the planted foot. */
   rallyRise?: number | undefined;
+  /** Height of a newly raised swarm body during its contact grace. */
+  raiseRise?: number | undefined;
   /** Actual launches in this lob, excluding throws cancelled before release. */
   lobThrown?: number | undefined;
   censerOut?: boolean | undefined;

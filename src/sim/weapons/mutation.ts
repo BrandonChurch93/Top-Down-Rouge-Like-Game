@@ -425,6 +425,10 @@ function bolt(f: Fire, name: string, from: Vec, to: Vec): void {
   flash(f, name, { kind: 'capsule', x0: from.x, y0: from.y, x1: to.x, y1: to.y, r: NO_WIDTH });
 }
 
+function castTarget(e: Enemy) {
+  return { x: e.pos.x, y: e.pos.y, r: e.hurtRadius };
+}
+
 function storm(m: M, stage: number, own: JsonObject): void {
   const [minSpeed, gallopS, sparkRadius, scanS, rearm] = tuple('storm', 1);
   const f = fireOf(m, 'storm', own);
@@ -439,16 +443,16 @@ function storm(m: M, stage: number, own: JsonObject): void {
   const galloping = typeof own['gallopFrom'] === 'number' && m.now - own['gallopFrom'] >= m.ctx.ticks(gallopS!);
   if (galloping && m.now >= ownNumber(own, 'scanAt', m.now)) {
     own['scanAt'] = m.now + m.ctx.ticks(scanS!);
-    let told = false;
+    const cast = [];
     for (const e of foes(m.state)) {
       if (!inCircle(e, at.x, at.y, sparkRadius! * m.pw.G) || cut(m, at.x, at.y, e) || !rearmed(m, e, 'mutStorm', rearm!)) continue;
       // The line's beat: once on a scan that sparks one foe or more.
-      if (!told) beat(f, 'fire', at);
-      told = true;
+      if (!cast.length) beat(f, 'fire', at);
+      cast.push(castTarget(e));
       addShock(f, e, m.pw.f);
     }
     // For the scene (contract 3, W1): the circle of a scan that sparked, on its one tick.
-    if (told) flash(f, `sparks@${m.now}`, { kind: 'circle', x: at.x, y: at.y, r: sparkRadius! * m.pw.G });
+    if (cast.length) flash(f, `sparks@${m.now}`, { kind: 'circle', x: at.x, y: at.y, r: sparkRadius! * m.pw.G }, cast);
   }
   if (stage < 2) return;
   const [period, radius, hp] = tuple('storm', 2);
@@ -615,9 +619,11 @@ function blight(m: M, stage: number, own: JsonObject): void {
       if (!k.died || !k.rotted || dist(k, at) > range! * m.pw.G || m.now < ownNumber(own, 'spreadAt', m.now)) continue;
       own['spreadAt'] = m.now + m.ctx.ticks(rearm!);
       beat(f, 'fire', k);
-      for (const e of open(m, nearestFirst(foes(m.state), k, spread! * m.pw.G), k).slice(0, most)) mark(e);
+      const targets = open(m, nearestFirst(foes(m.state), k, spread! * m.pw.G), k).slice(0, most);
+      const cast = targets.map(castTarget);
+      for (const e of targets) mark(e);
       // For the scene (contract 3, W1): the spread's circle about the fallen body, on its one tick.
-      flash(f, `${SPREAD}${m.kills.indexOf(k)}@${m.now}`, { kind: 'circle', x: k.x, y: k.y, r: spread! * m.pw.G });
+      flash(f, `${SPREAD}${m.kills.indexOf(k)}@${m.now}`, { kind: 'circle', x: k.x, y: k.y, r: spread! * m.pw.G }, cast);
     }
   }
 }

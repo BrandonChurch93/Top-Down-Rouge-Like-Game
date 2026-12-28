@@ -24,7 +24,7 @@ it('links the two hit bodies and sends the unused jump back to the second within
   const arm = ticksOf(settingNumber('w_snares_windup_s')) + ticksOf(planWord('w_snares_armed_after_s'));
   run(fx, arm + 2 * gap + 1);
   const hops = fx.ctx.takeEvents().filter(e => e.type === 'weaponFired' && e.beat === 'jump');
-  expect(hops).toMatchObject([{ pos: second.pos }, { pos: second.pos }]);
+  expect(hops).toMatchObject([{ from: first.pos, pos: second.pos }, { from: second.pos, pos: second.pos, returning: true }]);
   const from = fx.hits.find(h => h.tick === arm + gap && h.enemyId === second.id)!.from;
   expect(from).toEqual(first.pos);
   const { frames } = JSON.parse(readFileSync('public/assets/common/pack.json', 'utf8')) as { frames: Record<string, FrameFacts> };
@@ -39,10 +39,11 @@ it('links the two hit bodies and sends the unused jump back to the second within
       state.clock.tick += gap;
       model.tick(state, [{ ...event, tick: state.clock.tick }]);
       const hit = copy(model.list(state, 0)).find(it => it.look === STORMWARD_SNARES && it.stateSince === state.clock.tick)!;
-      // Supply the scene's jump fields from the actual combat hits, independently of shared scene wiring.
+      expect(hit.from).toEqual(i ? second.pos : from);
+      expect(hit.what).toBe(i ? 'return' : undefined);
       const paint = (age: number) => {
         const pictures: Parameters<WorldSink['picture']>[] = [];
-        painter({ ...hit, from: i ? undefined : from, what: i ? 'return' : undefined, t: age / ticksOf(LIFE_S.spark) }, {
+        painter({ ...hit, t: age / ticksOf(LIFE_S.spark) }, {
           now: state.clock.tick + age, flashing: 'off', picture: (...args) => pictures.push(args),
           add: () => { throw new Error('Unexpected placeholder geometry'); },
         });

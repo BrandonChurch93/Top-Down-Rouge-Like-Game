@@ -2423,6 +2423,8 @@ export function isSprungSnare(look: string, what: string | undefined, state: str
  * carries, a snare that has sprung is none (isSprungSnare); asked without, the answer is the look's.
  */
 export function isGroundShape(look: string, kind?: string, what?: string, state?: string): boolean {
+  // Radiant Glory strikes the bodies themselves. Only the flank boxes sweep the ground.
+  if (look === WING_LOOK && kind === 'circle') return false;
   if (state !== undefined && isSprungSnare(look, what, state)) return false;
   if (GROUND_SHAPE_LOOKS.includes(look)) return true;
   if (kind === undefined) return false;

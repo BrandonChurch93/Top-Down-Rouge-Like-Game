@@ -9,7 +9,7 @@
 import { proseNumber } from '../../data/index';
 import type { Json, JsonObject, Tick } from '../contract/index';
 import {
-  addShock, aimable, animScale, beat, byNearThenOld, cycle, foes, hit, inCircle, nameOf, nearest, nearestFirst, num,
+  addShock, aimable, animScale, beat, beatJump, byNearThenOld, cycle, foes, hit, inCircle, nameOf, nearest, nearestFirst, num,
   ownList, ownNumber, periodS, row, rowFlag, rowHas, send, show, strikeProps,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
@@ -67,7 +67,7 @@ function jump(f: Fire, b: Bolt): void {
   if (next) {
     b.taken.push(next.id);
     // The beat `jump` (game-plan/SOUND.md l.311): the bolt jumps to the next foe, or returns on a lone target.
-    beat(f, 'jump', next.pos);
+    beatJump(f, from, next.pos);
     // PICK (the lead's pick of Dec 2, 2026, 10:47 PM MT names a bolt from the sky; a jump is not from the
     // sky): for a guard the jump is a direct hit from the place it leaves, the body last struck. To undo: the `from` handed to this `hit`.
     hit(f, next, b.damage, { local: b.share * b.chain, gain: b.gain, from });
@@ -78,7 +78,7 @@ function jump(f: Fire, b: Bolt): void {
   }
   // Nowhere to go: the one unused jump returns to the bolt's target, if it still stands and the bolt hit it.
   if (alive && b.first >= 0) {
-    beat(f, 'jump', target.pos);
+    beatJump(f, target.pos, target.pos, true);
     send(f, target, b.first * num('w_bell_lone_return_total_share'));
   }
 }

@@ -6,7 +6,8 @@ import { FLAG, type DrawItem } from './kinds';
 /** Refine the shared fight pose after the scene has flagged each Warden's own opening. */
 export function forgePose(it: DrawItem, fight: BossFight, e: Enemy): void {
   const loop = fight.own.bombardier as unknown as BombardierOwn | undefined;
-  if (!loop || fight.stage !== 'fight') return;
+  // Cannon enters on the fight clock before Hammer joins the loop.
+  if (!loop || fight.stage !== 'fight' || fight.pose === 'entry') return;
   const cannon = e.id === fight.enemyId;
   if (!cannon && e.id !== loop.twin?.id) return;
 

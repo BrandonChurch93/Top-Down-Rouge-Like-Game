@@ -295,6 +295,14 @@ export function beat(f: Fire, name: WeaponBeat, pos: Vec, last?: boolean): void 
   f.ctx.emit(last === undefined ? event : { ...event, last });
 }
 
+/** Record the chain that resolved, before either enemy can move or leave the field. */
+export function beatJump(f: Fire, from: Vec, to: Vec, returning = false): void {
+  f.ctx.emit({
+    type: 'weaponFired', slot: slotIndex(f), weapon: f.id, form: formOf(f), beat: 'jump',
+    from: { x: from.x, y: from.y }, pos: { x: to.x, y: to.y }, ...(returning ? { returning: true as const } : {}),
+  });
+}
+
 /**
  * A named moment that TURNS a weapon's thing, with the way the thing goes after it (T52; src/sim/contract/events.ts,
  * weaponFired.way: "in radians as a sector's `dir` (Math.atan2(y, x) of its step in the state's own axes), from
@@ -358,11 +366,12 @@ export function show(f: Fire, name: string, shape: AnyShape, at: Shown): void {
  * under one name on a later tick it would be one shape listed again with a later `until`, which the
  * contract's guard (shapeShowStrays) names as a fault.
  */
-export function flash(f: Fire, name: string, shape: AnyShape): void {
-  said.push({
-    key: `${f.id}|${name}`,
-    shape: { slot: slotIndex(f), weapon: f.id, form: formOf(f), from: f.now, until: f.now, phase: 'live', show: true, shape },
-  });
+export function flash(f: Fire, name: string, shape: AnyShape, cast?: WeaponShape['cast']): void {
+  const out: Omit<WeaponShape, 'id'> = {
+    slot: slotIndex(f), weapon: f.id, form: formOf(f), from: f.now, until: f.now, phase: 'live', show: true, shape,
+  };
+  if (cast !== undefined) out.cast = cast;
+  said.push({ key: `${f.id}|${name}`, shape: out });
 }
 
 /**

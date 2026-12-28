@@ -304,7 +304,9 @@ export type SimEventBody =
    * tests/sim/contract/writers-named.test.ts:
    * WRITER of weaponFired.way: `beatWay(` in src/sim/weapons/rune_stones.ts.
    */
-  | { type: 'weaponFired'; slot: number; weapon: DataId; form: Slot['form']; beat: WeaponBeat; pos: Vec; last?: boolean; way?: number }
+  | { type: 'weaponFired'; slot: number; weapon: DataId; form: Slot['form']; beat: WeaponBeat; pos: Vec; last?: boolean; way?: number;
+      /** Jump endpoints are snapshots. A return is explicit: distinct enemies can share a position. */
+      from?: Vec; returning?: true }
   /** W4: a status was laid on a body that did not hold it; sent on that tick only, by the weapons. `weapon` is what laid it. */
   | { type: 'statusLaid'; id: number; status: LaidStatus; weapon: DataId }
   /** R6 (SOUND.md, section 6, M001 to M009): the knight started or stopped moving; sent on the change only. */

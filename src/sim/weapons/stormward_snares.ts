@@ -11,7 +11,7 @@
 // Projectile speed and pierce do nothing. A crit rolls for each foe of each snap, each bolt and each jump.
 import { proseNumber } from '../../data/index';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
-import { addShock, beat, byNearThenOld, foes, hit, inCircle, nameOf, nearest, num, nums, ownList, row, send, show, strikeProps } from './frame';
+import { addShock, beat, beatJump, byNearThenOld, foes, hit, inCircle, nameOf, nearest, num, nums, ownList, row, send, show, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { dropOnCooldown, spring } from './iron_snares';
 import type { Snare } from './iron_snares';
@@ -94,7 +94,7 @@ function chain(f: Fire, b: Bolt): void {
       return;
     }
     // The beat `jump` (game-plan/SOUND.md l.311, "With no other foe in reach the jumps return").
-    beat(f, 'jump', body.pos);
+    beatJump(f, body.pos, body.pos, true);
     send(f, body, b.each);
     b.back -= 1;
     b.nextAt = b.back > 0 ? f.now + gap : -1;
@@ -109,7 +109,7 @@ function chain(f: Fire, b: Bolt): void {
   const next = nearest(foes(f.state), from, row(f, 'jump_range_L'), b.taken);
   if (next) {
     // The beat `jump` (game-plan/SOUND.md l.311, "Stormward Snares: each bolt jumps twice").
-    beat(f, 'jump', next.pos);
+    beatJump(f, from, next.pos);
     b.taken.push(next.id);
     // For a guard the jump is a direct hit from the place it leaves, as the Doom Bell's jump (thunder_bell.ts).
     const result = hit(f, next, b.damage, { local: row(f, 'jump_share'), gain: b.gain, from });

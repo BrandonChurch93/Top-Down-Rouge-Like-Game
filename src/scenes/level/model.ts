@@ -18,7 +18,7 @@ import {
 } from './kinds';
 import type { BoardBox, CastDisc, DrawItem, ItemKind, RingGate, RingLook, SparksLie } from './kinds';
 import { setLordMark } from './lord-mark';
-import { hazardLookParts } from './kinds';
+import { BELL_LOOK, CATHEDRAL_LOOK, RAY_LOOK, SNARES_SPRUNG_OVER_THE_BODIES, hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
 import { dreadStandard } from './body-box';
 import { bossBodyCues, bossFloorCues } from './boss-cues';
@@ -26,10 +26,12 @@ import { bloomCue } from '../../world/backdraft-bloom';
 import { bellside } from '../../world/bellside';
 import { burrowWakeOf } from '../../world/burrow-wake';
 import { rallyRise } from '../../world/bodies/rally-rise';
+import { riseFromRaise } from '../../world/raise-birth';
 import { sandBelow, sandErupt } from '../../world/sand-erupt';
 import { glamourCopies } from '../../world/bodies/glamour-copy';
 import { chainSnagOf } from '../../world/chain-snag';
 import { solarPause } from '../../world/effects/solar-orb';
+import { steelTouches } from '../../world/effects/steel-touch';
 import { bossLane } from '../../world/effects/boss-flight';
 import { ROC_ROLL, rocRoll } from '../../world/wastes-counter';
 import { listCommittedLanding } from '../../world/committed-landing';
@@ -893,12 +895,15 @@ export class SceneModel {
    */
   private chargeBlock = { born: -1, tick: -1, slot: 0, form: '' };
   /**
-   * Fusion impacts without a hit shape: Frostfire shatters and Stormward jumps/returns share a bounded
+   * Impacts without a hit shape: shatters, lightning jumps/returns and blocked hits share a bounded
    * list. Keep the tick by the marks' own count (stoodBefore), the rules' own tick of it, its place, its
    * slot and the slot's form, and the id of its item; the oldest first. One whose life is spent is dropped
    * at the next beat; at the cap of the marks (EFFECT_CAP) the oldest gives way.
    */
-  private fusionImpacts: { look: string; beat: string; life: number; born: number; tick: number; x: number; y: number; slot: number; form: string; id: number }[] = [];
+  private fusionImpacts: {
+    look: string; beat: string; life: number; born: number; tick: number; x: number; y: number;
+    slot: number; form: string; id: number; from: DrawItem['from']; returning: boolean;
+  }[] = [];
   private impactCount = 0;
   /**
    * THE WING SWEEP (kinds.ts, WING_LOOK; the lead's rows of Dec 7, 2026, 5:29 AM MT): the rules' tick of the
@@ -2032,6 +2037,13 @@ export class SceneModel {
     // none moved after, for the painter's count of ticks. Asked once of a tick of the rules, as the hoof dust.
     // At the cap of the marks (add) the oldest mark gives way, as for every mark of the scene.
     if (worldNew) {
+      for (const e of steelTouches(state.enemies, now, events)) {
+        const spark = this.add('spark', '', flashTick, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
+        spark.angle = blowAngle(state, e.pos.x, e.pos.y);
+        spark.owner = e.id;
+        spark.form = e.form;
+        spark.overR = e.radius;
+      }
       this.strayCoins.tick(state.enemies, now, (e, way) => {
         const fx = this.add(STRAY_COIN_KIND, STRAY_COIN_LOOK, flashTick, this.strayCoins.lifeTicks(), e.pos.x, e.pos.y, 0, 0, e.radius, 0, 0, false);
         fx.angle = way;
@@ -2375,6 +2387,7 @@ export class SceneModel {
       const it = seen.item;
       const px = it.x;
       const py = it.y;
+      const heading = it.angle;
       shapeInto(it, sh);
       // A stamp of a trail is counted once, on the tick the scene first sees it (row O2797).
       if (first && isTrailStamp(it.look, it.shape)) this.countStamp(sh.id, seen);
@@ -2403,7 +2416,12 @@ export class SceneModel {
       // facing on every step (src/sim/weapons/greatsword.ts), so a painter that sweeps once round from `angle`
       // would begin anew at each turn. `angle` stays the rules' own. To undo: this line and the word's lines.
       if (first) seen.firstAngle = roundAngle(sh);
-      if (follows) {
+      if (isArrowStep(sh)) {
+        // The capsule already describes this step, including the short last step into a wall.
+        seen.dx = it.x2 - it.x;
+        seen.dy = it.y2 - it.y;
+        it.angle = seen.dx || seen.dy ? Math.atan2(seen.dy, seen.dx) : heading;
+      } else if (follows) {
         seen.dx = it.x - px;
         seen.dy = it.y - py;
       } else if (!again) {
@@ -2716,16 +2734,20 @@ export class SceneModel {
           fx.since = e.tick;
           fx.wayTold = e.way !== undefined;
           if (e.way !== undefined) fx.angle = e.way;
+          else fx.said = 'return';
           break;
         }
-        // A jump or lone-target return has a hit position but no strike circle of its own.
+        // Only the contact is new; never repeat a complete sky strike or shield wave here.
         if ((e.weapon === MAELSTROM_LOOK && e.beat === MAELSTROM_SHATTER) ||
-            (e.weapon === 'stormward_snares' && e.beat === 'jump')) {
+            ((e.weapon === 'stormward_snares' || e.weapon === BELL_LOOK) && e.beat === 'jump') ||
+            (e.weapon === 'iron_bulwark' && e.beat === 'block')) {
           const born = e.tick + this.stoodBefore;
-          const life = e.beat === 'jump' ? this.life.spark : this.life.burst;
+          const life = e.beat === MAELSTROM_SHATTER ? this.life.burst : this.life.spark;
           const impacts = this.fusionImpacts;
           while (impacts.length && (impacts[0]!.born + impacts[0]!.life <= born || impacts.length >= EFFECT_CAP)) impacts.shift();
-          impacts.push({ look: e.weapon, beat: e.beat, life, born, tick: e.tick, x: e.pos.x, y: e.pos.y, slot: e.slot, form: e.form, id: MAELSTROM_SHATTER_ID_FROM - this.impactCount });
+          impacts.push({ look: e.weapon, beat: e.beat, life, born, tick: e.tick, x: e.pos.x, y: e.pos.y,
+            slot: e.slot, form: e.form, id: MAELSTROM_SHATTER_ID_FROM - this.impactCount,
+            from: e.from, returning: e.returning === true });
           this.impactCount = (this.impactCount + 1) % EFFECT_CAP;
           break;
         }
@@ -4112,6 +4134,7 @@ export class SceneModel {
     it.backdraftBloom = undefined;
     it.glamour = undefined;
     it.rallyRise = undefined;
+    it.raiseRise = undefined;
     it.lobThrown = undefined;
     it.censerOut = undefined;
     it.basinArm = undefined;
@@ -5317,6 +5340,7 @@ export class SceneModel {
       it.look = bodyLook(e.body).id;
       it.glamour = copy;
       it.rallyRise = rallyRise(e, now);
+      if (e.ai['summon']) it.raiseRise = riseFromRaise(e, now + (now < e.stunUntil ? 0 : a));
       // Field cuts use the motion option during a stride and attack, not only while held.
       if (this.reduceMotion && /^enemy_la[2-8]_/.test(it.look)) it.flags |= FLAG.reduceMotion;
       it.form = e.form;
@@ -6180,14 +6204,20 @@ export class SceneModel {
       if (ended && now - (sh.until - off) > this.keptAfter(seen!.item)) continue;
       const it = this.item('shape', sh.id, 0, 0, 0);
       shapeInto(it, sh);
+      if (isArrowStep(sh)) {
+        it.bounds = state.field.bounds;
+        if (kept) it.angle = seen.item.angle;
+      }
       this.stampWords(it, sh.id, now);
       if (kept) {
-        // Between two ticks, as the knight it follows is: back by the share of its last move not yet shown.
-        const back = 1 - a;
-        it.x -= seen.dx * back;
-        it.y -= seen.dy * back;
-        it.x2 -= seen.dx * back;
-        it.y2 -= seen.dy * back;
+        // Hatchets interpolate their own two endpoints. Don't move them a second time.
+        if (!(sh.weapon === VOLLEY_LOOK && sh.flight && it.shape === 'capsule')) {
+          const back = 1 - a;
+          it.x -= seen.dx * back;
+          it.y -= seen.dy * back;
+          it.x2 -= seen.dx * back;
+          it.y2 -= seen.dy * back;
+        }
         it.facing = seen.sense;
         // A CIRCLE IN FLIGHT SAYS ITS LAST STEP (the effects' painter's ask of Dec 6, 2026, 2:47 AM MT, (B):
         // "`angle` = atan2(dy, dx) and `size2` = the step's length in L (0 = not told)"): the move the scene
@@ -6215,6 +6245,21 @@ export class SceneModel {
       // A circle's second place is the knight's shown place in this picture (kit/REQUESTS.md R48): the far
       // end of a ball's chain, the start of a fall from him. A circle has no second place of its own.
       if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
+      if (SNARES_SPRUNG_OVER_THE_BODIES.includes(it.look)) it.bounds = state.field.bounds;
+      // Anchor only active rider attacks. A retained flash stays at its cast, even as he rides away.
+      if (!ended && sh.phase === SHAPE_LIVE) {
+        if (sh.shape.kind === 'box' && (it.look === RAY_LOOK || it.look === CATHEDRAL_LOOK)) {
+          const { hx, hy } = sh.shape;
+          it.x = rx + hx; it.y = ry + hy;
+          it.x2 = rx + 2 * hx; it.y2 = ry + 2 * hy;
+        } else if (sh.shape.kind === 'capsule' && (it.look === CHARGE_LOOK || it.look === 'knight_lance')) {
+          it.x2 = rx + (sh.shape.x1 - sh.shape.x0);
+          it.y2 = ry + (sh.shape.y1 - sh.shape.y0);
+          it.x = rx; it.y = ry;
+        } else if (it.shape === 'sector' && (it.look === 'greatsword' || it.look === 'frost_horn')) {
+          it.x = it.x2 = rx; it.y = it.y2 = ry;
+        }
+      }
       if (it.look === BREATH_FROM_THE_MUZZLE[0] && it.shape === BREATH_FROM_THE_MUZZLE[1]) this.breaths.push(it);
       const span = sh.until - sh.from;
       if (off > 0) {
@@ -6271,6 +6316,8 @@ export class SceneModel {
       it.keptUntil = endAt + keptAfter;
       // A kept circle too (R48): where the knight is shown now, not where he was when it left the list.
       if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
+      if (SNARES_SPRUNG_OVER_THE_BODIES.includes(it.look)) it.bounds = state.field.bounds;
+      it.cast = from.cast;
       if (it.look === BREATH_FROM_THE_MUZZLE[0] && it.shape === BREATH_FROM_THE_MUZZLE[1]) this.breaths.push(it);
       if (reach) it.state = SHAPE_REACH;
     }
@@ -6289,7 +6336,7 @@ export class SceneModel {
       it.facing = 1;
       it.t = clamp01((blockAge + a) / this.life.spark);
     }
-    // Show each fusion impact above the struck body, only where a painter answers the weapon's look.
+    // Show each impact above the struck body, only where a painter answers the weapon's look.
     if (!reach && layer === SHAPE_LAYER.over) {
       for (const s of this.fusionImpacts) {
         const age = now + stood - s.born;
@@ -6301,6 +6348,8 @@ export class SceneModel {
         it.value = s.slot;
         it.shape = MAELSTROM_SHATTER_SHAPE;
         it.state = s.beat;
+        it.from = s.from;
+        if (s.returning) it.what = 'return';
         it.stateSince = s.tick;
         it.facing = 1;
         it.t = clamp01((age + a) / s.life);
@@ -7541,6 +7590,10 @@ function isLineFlash(it: DrawItem): boolean {
 /** The weapon whose evolved form, the Wildfire Volley, bursts: the rules' own id of it (src/sim/weapons/cinder_hatchets.ts). */
 const VOLLEY_LOOK = 'cinder_hatchets';
 
+function isArrowStep(sh: WeaponShape): boolean {
+  return sh.flight === true && sh.shape.kind === 'capsule' && (sh.weapon === 'longbow' || sh.weapon === 'the_wild_hunt');
+}
+
 /**
  * Whether a short show of the rules runs out on the scene's own clock where the world stands, by the word of
  * kinds.ts (SHOW_RUNS_OUT_WHEN): `spent` is true of it on its last tick; `ended` after a run's end.
@@ -7653,6 +7706,7 @@ function shapeInto(it: DrawItem, sh: WeaponShape): void {
   // WorldItem.what: "on kind shape the weapon's word ... where the weapon said one; absent where none was
   // said"): no word made, none changed.
   it.what = sh.what;
+  it.cast = sh.cast;
   it.size2 = 0;
   it.angle = 0;
   it.arc = 0;
@@ -7716,7 +7770,7 @@ const PART_KEYS: readonly (readonly (keyof FrontPart)[])[] = [['angle', 'arc'], 
  */
 function sweepSense(sh: WeaponShape, face: number): 1 | -1 {
   const s = sh.shape;
-  if (s.kind !== 'sector' || s.halfAngle >= Math.PI) return 1;
+  if (s.kind !== 'sector' || s.halfAngle >= Math.PI - 1e-9) return 1;
   // The side of the middle: the sine of its turn from the facing, in the sense of the left.
   const side = Math.sin(s.dir - face) * Math.sign(leftOf(0));
   // To the left: side > 0. A sweep from the left to the right turns the way of the right: with the clock.
@@ -7754,7 +7808,7 @@ function senseFirstSeen(sh: WeaponShape, seenAll: ReadonlyMap<number, SeenShape>
  * tick (the item's `angle`, shapeInto); `undefined` for every other shape.
  */
 function roundAngle(sh: WeaponShape): number | undefined {
-  return sh.shape.kind === 'sector' && sh.shape.halfAngle >= Math.PI ? sh.shape.dir : undefined;
+  return sh.shape.kind === 'sector' && sh.shape.halfAngle >= Math.PI - 1e-9 ? sh.shape.dir : undefined;
 }
 
 /** Under this sine a sector's middle is on the facing or straight behind it: a rounding of an angle, not a side. */

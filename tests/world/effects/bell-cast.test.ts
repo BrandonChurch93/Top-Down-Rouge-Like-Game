@@ -69,8 +69,11 @@ it.each(['base', 'chain', 'return', 'gone'] as const)('matches Bell pictures to 
       if (e.type !== 'weaponFired' || e.weapon !== bell || e.beat !== 'jump') return [];
       const from = origins[index++];
       expect(!!from).toBe(mode === 'chain');
+      expect(e.from).toEqual(from ?? first.pos);
+      expect(e.from).not.toBe(from ?? first.pos);
+      expect(e.returning).toBe(mode === 'return' ? true : undefined);
       const contact = { state: e.beat, stateSince: e.tick, x: e.pos.x, y: e.pos.y,
-        from, what: mode === 'return' ? 'return' : undefined };
+        from: e.from, what: e.returning ? 'return' : undefined };
       expect(draw({ ...contact, t: 1 })).toEqual([]);
       const pics = draw(contact);
       if (!from) expect(pics).toHaveLength(1);

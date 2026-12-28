@@ -43,16 +43,17 @@ it('joins a real Blightborn corpse to the marked neighbours, not the extra body 
     state.clock.tick--;
     model.tick(state, ctx.takeEvents());
     const spread = model.list(state, 0).find(row => row.kind === 'shape' && row.look === MUTATION_BLIGHT)!;
-    const vines = (targets?: typeof cast) => {
+    expect(spread.cast).toEqual(cast);
+    const vines = (row: typeof spread) => {
       const pics: Parameters<WorldSink['picture']>[] = [];
-      painter({ ...spread, cast: targets }, {
+      painter(row, {
         now: state.clock.tick, flashing: 'off', picture: (...args) => pics.push(args),
         add: () => { throw new Error('Unexpected placeholder geometry'); },
       });
       return pics.filter(p => p[0] === 'fx-curse/vine');
     };
-    expect(vines()).toHaveLength(0);
-    const links = vines(cast);
+    expect(vines({ ...spread, cast: undefined })).toHaveLength(0);
+    const links = vines(spread);
     expect(links).toHaveLength(marked.length);
     links.forEach(([, x, y, length, , angle, , alpha, , , add], i) => {
       const dx = Math.cos(angle) * length / 2, dy = Math.sin(angle) * length / 2;
@@ -63,6 +64,12 @@ it('joins a real Blightborn corpse to the marked neighbours, not the extra body 
       expect(alpha).toBeGreaterThan(0);
       expect(add).toBe(false);
     });
+    state.clock.tick++;
+    state.shapes = [];
+    marked[0]!.pos.x += 1;
+    model.tick(state, []);
+    const kept = model.list(state, 0).find(row => row.kind === 'shape' && row.look === MUTATION_BLIGHT)!;
+    expect(kept.cast).toEqual(cast);
   } finally {
     unregister('shape', MUTATION_BLIGHT, ANY);
   }

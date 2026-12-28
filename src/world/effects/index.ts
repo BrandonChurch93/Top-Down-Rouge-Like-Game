@@ -60,7 +60,9 @@ import { COMET_AREA_CAP_SETTING, COMET_BLAST_SETTING, COMET_PART_SETTING, cometF
 import { MIRE_AREA_CAP_SETTING, MIRE_PART_SETTING, MIRE_SPREAD_SETTING, plagueMire } from './mire';
 import { MAW_PART_SETTING, SNARE_PART_SETTING, ironSnare } from './snares';
 import { STONE_BOUNCE_LOOK, STONE_PART_SETTING, planShadow, runeStone, stoneBounce } from './stones';
-import { unbrokenBlock, unbrokenWave } from './unbroken';
+import { unbrokenBlock, unbrokenLance, unbrokenWave } from './unbroken';
+import { bellCast } from './bell-contact';
+import { bulwarkContact } from './bulwark-contact';
 import { lightLeft, shapeLines } from './weapons';
 import type { ShapeFacts, ShapeLine } from './weapons';
 
@@ -134,14 +136,15 @@ export function hornPainter(book: FrameBook): WorldPainter {
   return hornGust(book, effects, hornAnglesOfTheData(), settingNumber(HORN_PART_SETTING));
 }
 export function bulwarkPainter(book: FrameBook): WorldPainter {
-  return bulwarkWave(book, effects, settingNumber(BULWARK_PART_SETTING));
+  return bulwarkContact(book, effects, settingNumber('rider_body_radius_L'), pulseRadiusL(),
+    bulwarkWave(book, effects, settingNumber(BULWARK_PART_SETTING)));
 }
 /** The ticks of the rules a strike of the Thunder Bell is listed: the span its bolt can hit (game-plan/BALANCE-weapons.md l.1197, `w_bell_hit_s`), by name. The Stormward Snares' bolt has the same span (src/sim/weapons/stormward_snares.ts). */
 export function bellLifeTicks(): number {
   return ticksOf(settingNumber('w_bell_hit_s'));
 }
 export function bellPainter(book: FrameBook): WorldPainter {
-  return bellBolt(book, effects, settingNumber(BELL_PART_SETTING), bellLifeTicks());
+  return bellCast(book, effects, settingNumber(BELL_PART_SETTING), bellLifeTicks());
 }
 /**
  * The most the Censer's smoke is laid at where no danger mark lies under it: its own setting, by name
@@ -348,7 +351,7 @@ export function cathedralTurnTicks(): number {
 export function weaponLines(book: FrameBook): ShapeLine[] {
   return shapeLines({
     greatsword: (s) => greatswordCut(book, s, arcsOfTheData(), swingPaintedForL()),
-    lance: (s) => lanceThrust(book, s, settingNumber(LANCE_PART_SETTING)),
+    lance: (s) => unbrokenLance(lanceThrust(book, s, settingNumber(LANCE_PART_SETTING))),
     greatswordReach: () => greatswordReach(lightLeft),
     lanceBand: () => lanceBand(() => LANCE_FRAMES.every((name) => book(name) !== null)),
     sunder: (s) => sunderBurst(book, s, settingNumber(SUNDER_PART_SETTING)),
@@ -357,8 +360,9 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
     fireballBlast: (s) => fireballBlast(book, s, settingNumber(FIREBALL_PART_SETTING)),
     fireballFlight: (s) => fireballFlight(book, s, settingNumber(FIREBALL_PART_SETTING)),
     horn: (s) => hornGust(book, s, hornAnglesOfTheData(), settingNumber(HORN_PART_SETTING)),
-    bulwark: (s) => bulwarkWave(book, s, settingNumber(BULWARK_PART_SETTING)),
-    bell: (s) => bellBolt(book, s, settingNumber(BELL_PART_SETTING), bellLifeTicks()),
+    bulwark: (s) => bulwarkContact(book, s, settingNumber('rider_body_radius_L'), pulseRadiusL(),
+      bulwarkWave(book, s, settingNumber(BULWARK_PART_SETTING))),
+    bell: (s) => bellCast(book, s, settingNumber(BELL_PART_SETTING), bellLifeTicks()),
     censer: (s) => censerSmoke(book, s, settingNumber(CENSER_PART_SETTING), censerTurnTicks(), settingNumber(CENSER_MOST_SETTING)),
     curse: (s) => curseVine(book, s, settingNumber(CURSE_PART_SETTING)),
     unbrokenWave: (s) => unbrokenWave(book, s, settingNumber(BULWARK_PART_SETTING), proseNumber('w_bulwark_wave_from_L')),

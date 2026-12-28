@@ -610,6 +610,8 @@ export interface WeaponShape {
   phase: 'tell' | 'armed' | 'live';
   flight?: true;
   show?: true;
+  /** Positions at the instant a one-tick effect selects its recipients, not a new hit test. */
+  cast?: readonly { x: number; y: number; r: number }[];
   sinceTurn?: number;
   what?: string;
   shape: AnyShape;

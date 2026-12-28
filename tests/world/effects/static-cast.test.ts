@@ -39,7 +39,8 @@ it.each(['base', 'evolved'] as const)('paints only the moving mount’s actual S
       const pics: Parameters<WorldSink['picture']>[] = [];
       for (const row of model.list(state, 0)) {
         if (row.look !== MUTATION_STORM || row.kind !== 'shape') continue;
-        painter(row.shape === 'circle' ? { ...row, cast } : row, {
+        if (row.shape === 'circle') expect(row.cast).toEqual(cast);
+        painter(row, {
           now: state.clock.tick, flashing: 'off', picture: (...args) => pics.push(args),
           add: () => { throw new Error('Unexpected placeholder geometry'); },
         });
