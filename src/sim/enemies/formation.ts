@@ -376,9 +376,8 @@ function pickAxis(e: Enemy, rider: Vec, plain: Vec, legal: (axis: Vec, along: nu
  * null while the body's walk at the rider can still bring an axis in reach.
  * THE ELITE'S RETURN (l.216, "On first recovery ending, test again from the real landed feet"; "each locked
  * separately"): this call answers an ask from the landed feet in the first recovery by the same law as a
- * first leg's (the first leg's pattern is over then and counts for nothing). NOT BUILT: the hand does not
- * ask (charger.ts: "A return leg is never asked"), so the return is aimed at the rider; the ask is one line
- * of the hand's owner, asked of D in rev 12's mail.
+ * first leg's (the first leg's pattern is over then and counts for nothing). The Charger checks the
+ * returned lane, including a plain fallback, against other charges before starting a fresh tell.
  * PICK ("looks for" names no time to look): the Lancer walks straight at the rider, so the rider's share to
  * the side of an axis shrinks with the distance; while that share can still fall within the sideways bound
  * before the near bound is passed (side / along no greater than the sideways bound over the near bound) the

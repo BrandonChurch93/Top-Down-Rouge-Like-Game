@@ -53,14 +53,15 @@ function cross(a0: Vec, a1: Vec, b0: Vec, b1: Vec): boolean {
  * PICK (ENEMIES-behaviours.md l.205, "non-crossing and safe": the card names no measure of either): two
  * lanes cross when their centre lines do; "safe" is the host's own leave to start.
  */
-function mayCharge(state: State, e: Enemy, dir: Vec, len: number): boolean {
+function mayCharge(state: State, e: Enemy, dir: Vec, len: number, returning = false): boolean {
   const active = state.enemies.filter((o) => o.owner === 'enemies' && !o.gone && o.role === ROLE && o.id !== e.id && keysOf(o).st !== 'move');
   const cap = state.meta.level.land > num(RAM, 'capThroughLand') ? num(RAM, 'capLater') : num(RAM, 'cap');
-  if (active.length >= cap) return false;
+  if (!returning && active.length >= cap) return false;
   const end = { x: e.pos.x + dir.x * len, y: e.pos.y + dir.y * len };
   return active.every((o) => {
-    const p = playOf(o);
     const k = keysOf(o);
+    if (returning && k.st !== 'tell' && k.st !== 'strike') return true;
+    const p = playOf(o);
     return !cross(e.pos, end, { x: p.ox, y: p.oy }, { x: p.ox + k.dx * p.len, y: p.oy + k.dy * p.len });
   });
 }
@@ -223,7 +224,10 @@ export const charger: Hand = {
         const plain = toRider();
         const dir = !inRange() ? null : host.aim ? host.aim(e, heading, plain) : plain;
         const back = legOf(state, ctx, e, 1);
-        if (dir !== null && host.way(e, dir.x * back.len, dir.y * back.len) >= 1 && hasRoom(host, e, legLaid(state, ctx, e, heading, 1, dir))) {
+        // The place is held, not the lane. Another Ram may have locked
+        // during recovery, including across a denied axis's plain fallback.
+        if (dir !== null && host.way(e, dir.x * back.len, dir.y * back.len) >= 1 &&
+            mayCharge(state, e, dir, back.len, true) && hasRoom(host, e, legLaid(state, ctx, e, heading, 1, dir))) {
           startTell(state, ctx, e, host, heading, 1, dir);
           return 'busy';
         }
