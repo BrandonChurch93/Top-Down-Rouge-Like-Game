@@ -216,6 +216,8 @@ export interface BigMoment {
   readonly run?: number | undefined;
   readonly since?: number | undefined;
   readonly hitAt?: number | undefined;
+  /** The live Giant's reaction may predate the most recent hit used for tint. */
+  readonly flinchAt?: number | undefined;
   readonly speed?: number | undefined;
   /**
    * The way the body moves this tick (the item's `moveAngle`: ./way.ts), in radians as `angle` is, a quarter
@@ -270,6 +272,7 @@ export function bigMomentOf(item: WorldItem, openFlag: number, heldFlag = 0): Bi
     stateSince: typeof more.stateSince === 'number' ? more.stateSince : undefined,
     run: typeof more.run === 'number' ? more.run : undefined,
     since: item.since, hitAt: item.hitAt, speed: item.speed, way: wayOf(item), deadAt: item.deadAt,
+    flinchAt: item.form === 'giant' && item.deadAt === undefined ? item.flinchAt : undefined,
     open: (item.flags & openFlag) !== 0,
     picture: item.picture,
     // a caller that names no bit of a hold asks none (the Captain of ../battlement.ts): its body plays as before
@@ -413,8 +416,9 @@ function attackPose(clips: BigClips, a: BigAttack, state: 'tell' | 'strike' | 'r
 
 /** How far back a hit still throws the body at `now`: 1 on the hit's tick, 0 from the flinch's end. */
 function recoilAt(clips: BigClips, at: BigMoment, now: number): number {
-  if (at.hitAt === undefined) return 0;
-  const t = now - at.hitAt;
+  const start = at.flinchAt ?? at.hitAt;
+  if (start === undefined) return 0;
+  const t = now - start;
   return t >= 0 && t < clips.flinch.ticks ? 1 - easeOut(t / clips.flinch.ticks) : 0;
 }
 
@@ -474,7 +478,7 @@ const FREE_OF_A_HOLD: readonly string[] = ['entry', 'tell', 'strike', 'sign', 'c
  * first. To undo: `held` false in bigMomentOf.
  */
 function alive(clips: BigClips, at: BigMoment, now: number): BigPose {
-  return holds(at) ? posed(clips, { ...at, hitAt: undefined }, Math.floor(now), true) : posed(clips, at, now, false);
+  return holds(at) ? posed(clips, { ...at, hitAt: undefined, flinchAt: undefined }, Math.floor(now), true) : posed(clips, at, now, false);
 }
 
 /** Whether the body of this moment is drawn held: the one rule of `alive`, for a body that poses by code of its own (./fox.ts). */
@@ -533,8 +537,9 @@ function posed(clips: BigClips, at: BigMoment, now: number, still: boolean): Big
   // above 0 (src/contracts/world.ts, `speed`: "0 where it stands"); an item that says no speed stands. The
   // recoil is the one a tell takes (recoiled). To undo: `moves` false.
   const moves = at.speed !== undefined && at.speed > 0;
-  if (!moves && at.hitAt !== undefined && now - at.hitAt >= 0 && now - at.hitAt < clips.flinch.ticks) {
-    const c = clips.flinch, t = now - at.hitAt, key = keyAt(c, t), back = 1 - easeOut(t / c.ticks);
+  const start = at.flinchAt ?? at.hitAt;
+  if (!moves && start !== undefined && now - start >= 0 && now - start < clips.flinch.ticks) {
+    const c = clips.flinch, t = now - start, key = keyAt(c, t), back = 1 - easeOut(t / c.ticks);
     return { frame: `flinch-${key + 1}`, clip: 'flinch', key, t, squash: -sq * RECOIL_SHARE * back, tilt: -tilt * RECOIL_SHARE * back, alpha: 1 };
   }
   if (state === 'rest' || (state === undefined && at.speed !== undefined && at.speed <= 0)) {
