@@ -29,6 +29,9 @@ import { divePair, diveRoom, rimCaps, rimStroke, type DiveRoom } from './dive';
 import { shockTicks, ticksRoom } from './shock';
 import { tollRoom, tollSigns, type TollAsk } from './toll';
 import { lordTell } from './lord-tells';
+import { liveBoxFront } from './live-box';
+import { faultsTell } from './tell-f5';
+import { glacierWarning } from './arena-warning';
 import { clampAsk, laneClamp, type ClampAsk } from './clamp';
 import { fissureAsk, laneFissure, type FissureAsk } from './fissure';
 import { beamFront, beamHolds, beamPad, beamPart, beamStrike, sweepAsk, sweepFront, sweepPart, sweepStrike, type BeamPart, type SweepAsk, type SweepPart } from './sweep';
@@ -129,6 +132,12 @@ export function squareEnded(mark: string | undefined): boolean {
  * rectangle, which may be shorter than wide, its two ends in one place. A round-ended lane reads neither.
  */
 function laneCard(it: WorldItem): Card {
+  // The Warden's forks leave no dangerous trail. Move the wash and both
+  // edge passes with the actual tine, including a tip shorter than its width.
+  if (it.liveBox && (it.card === 'W1' || it.card === 'W6')) {
+    const { x, y, hx, hy, w } = it.liveBox;
+    return { kind: 'lane', x, y, x2: x, y2: y, r: w, square: true, reach: Math.hypot(hx, hy), way: Math.atan2(hy, hx) };
+  }
   // A Bolt line asked to wear its track by name (numbers.ts, TRACK) is a Bolt line: round at both ends.
   // So is a lane that names no footprint and carries the list of a bolt of several pieces (the contract's
   // WorldItem.boltPath, "The path of a bolt of several pieces"; rulings/LR490.md (12) 2: the Bolt's "ends
@@ -352,9 +361,10 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   // hold the form, the head as every disk without the word wears it.
   const turning = dive && !live && card.kind === 'round' ? diveRoom(card, n.outsetL, w) : null;
   if (turning && card.kind === 'round') divePair(card, dive!.turn, turning, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), w.surround);
-  else if (live || !it || !lordTell(it, card, sink, n, w)) {
+  else if (!it || !(live ? liveBoxFront(it, card, sink, n, w) : lordTell(it, card, sink, n, w))) {
     front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth, ticks, fissure, clamp, bolt, toll);
   }
+  if (live && it?.lordMark && it.card === 'F5') faultsTell(it, card, sink, n, w);
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
   // The order notches (notch.ts): on the tell's rim, over its front and under its two edge lines.
   if (notches > 0 && !live) notchMarks(card, notches, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), n.outsetL, w);
@@ -989,8 +999,8 @@ function fissureOf(it: WorldItem, card: Card): FissureAsk | null {
  */
 function notchesOf(it: WorldItem): number {
   if (it.form === 'live') return 0;
-  // Ember Litany's rings share a tell clock, but the second pair lands later.
-  if (it.kind === 'hazard' && it.card === 'A5' && it.form === 'tell'
+  // Ember Litany and Hung Chain share a tell clock across two strikes.
+  if (it.kind === 'hazard' && (it.card === 'A5' || (it.lordMark && it.card === 'A6')) && it.form === 'tell'
     && (it.strikeBeat === 1 || it.strikeBeat === 2)) return it.strikeBeat;
   return notchAsk(it.mark).count;
 }
@@ -1822,6 +1832,10 @@ export function hazard(it: WorldItem, sink: WorldSink): void {
  * family's own form; an aura that says which it is (AURA_WORDS) wears its own form of the aura's.
  */
 export function warning(it: WorldItem, sink: WorldSink): void {
+  if (it.look === NEUTRAL_LOOK && it.shape === 'ring' && it.id < 0 && it.size2 > 0) {
+    if (!it.line && !it.edges) glacierWarning(it, sink);
+    return;
+  }
   warningOf(it, sink, FADE.inGame);
 }
 

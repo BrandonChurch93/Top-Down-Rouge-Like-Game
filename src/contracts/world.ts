@@ -1206,6 +1206,12 @@ export interface WorldItem {
   readonly lordMark?: true | undefined;
   /** Which way the water travels at the T junction of Empty Basin. */
   readonly basinArm?: 'stem' | 'back' | 'forth' | undefined;
+  /** The moving contact this tick, distinct from the locked lane underneath it. */
+  readonly liveBox?: { readonly x: number; readonly y: number; readonly hx: number; readonly hy: number; readonly w: number } | undefined;
+  /** Piece along each of the Baron's curved wakes, starting at the fluke. */
+  readonly undertowPiece?: number | undefined;
+  /** Side facing the other arm of the Sovereign's joined ridges. */
+  readonly faultSide?: -1 | 1 | undefined;
   /** Wash strength of a false figure of the Queen. */
   readonly pale?: number | undefined;
   /**

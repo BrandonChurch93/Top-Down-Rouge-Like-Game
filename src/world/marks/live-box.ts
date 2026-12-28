@@ -4,11 +4,9 @@ import type { PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import { fill, type Card } from './shapes';
 
-type Box = { readonly x: number; readonly y: number; readonly hx: number; readonly hy: number; readonly w: number };
-
 /** A live lane can include both untraversed floor and floor retained under
  * its owner. Neither end of the wash reliably locates the attacking box. */
-export function liveBoxFront(it: WorldItem & { readonly liveBox?: Box }, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
+export function liveBoxFront(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
   if (it.form !== 'live' || card.kind !== 'lane' || !it.liveBox) return false;
   const { x, y, hx, hy, w: halfWidth } = it.liveBox;
   const half = Math.hypot(hx, hy);

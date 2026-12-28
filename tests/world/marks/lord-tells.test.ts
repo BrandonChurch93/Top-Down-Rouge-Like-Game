@@ -66,3 +66,17 @@ it('puts the root knot on the Crown in the Oak disk only', () => {
     else expect(paint(row)).toEqual(ordinary);
   }
 });
+
+it('carries the actual landing and delayed sweep of Hung Chain to the painter in order', () => {
+  const { rows, paint } = locked(6, 2, 'A6');
+  expect(rows.map(r => [cardOf(r).kind, r.strikeBeat])).toEqual([['round', 1], ['wedge', 2]]);
+  for (const row of rows) expect(paint(row)).not.toEqual(paint({ ...row, strikeBeat: undefined }));
+});
+
+it('keeps both eight-piece wakes and the two inward sides of the ice elbow distinct', () => {
+  const wakes = locked(3, 2, 'B4');
+  expect(wakes.rows.map(r => r.undertowPiece).sort()).toEqual([0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7]);
+  const faults = locked(5, 3, 'F5');
+  expect(faults.rows.map(r => r.faultSide).sort()).toEqual([-1, 1]);
+  for (const row of faults.rows) expect(faults.paint(row)).not.toEqual(faults.paint({ ...row, faultSide: undefined }));
+});

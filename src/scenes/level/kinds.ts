@@ -636,6 +636,9 @@ export interface DrawItem {
   lingeringSector?: true | undefined;
   lordMark?: true | undefined;
   basinArm?: 'stem' | 'back' | 'forth' | undefined;
+  liveBox?: BoardBox | undefined;
+  undertowPiece?: number | undefined;
+  faultSide?: -1 | 1 | undefined;
   /**
    * kind enemy, a living body that is held (src/contracts/world.ts, WorldItem.heldSince, heldUntil, the
    * contract builder's words; kit/REQUESTS.md R212): `heldSince` the first tick of this hold on which the

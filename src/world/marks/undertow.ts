@@ -8,7 +8,7 @@ import { laneFrame, type Card } from './shapes';
 const PIECES = Math.ceil(5 / .65);
 
 export function undertow(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
-  const piece = (it as WorldItem & { readonly undertowPiece?: number | undefined }).undertowPiece;
+  const piece = it.undertowPiece;
   if (card.kind !== 'lane' || !card.square || piece === undefined || piece < 0 || piece >= PIECES) return false;
   const { len, turn, reach } = laneFrame(card);
   const inset = Math.max(0, w.dark + w.pale - n.outsetL);

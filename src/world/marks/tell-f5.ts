@@ -17,7 +17,7 @@ export function faultsTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintN
   const ux = Math.cos(turn), uy = Math.sin(turn);
   // The live front is already down. Only the F2 handover carries an
   // inside normal. Keep ticks beyond the square shared by both arms.
-  const sign = 'faultSide' in it ? it.faultSide : undefined;
+  const sign = it.faultSide;
   const held = sign === 1 || sign === -1;
   if (held) {
     const dot = TOLL_SIGNS.dotL / 2, rim = dot + w.surround;

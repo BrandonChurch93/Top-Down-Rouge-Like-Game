@@ -7,6 +7,7 @@ import { clockText, count, each, kids, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { WELL, bind, creditsMoment, screens, show, shownView } from '../../../src/ui/binders/credits';
 import { freshRunUi } from '../../../src/ui/flow';
+import { composedPicture } from '../../../src/ui/item-art';
 import { words } from '../../../src/ui/words';
 import { runState } from './boss_helpers';
 import { WINDOWS, boundBy, everyFile, fileOf, inWindow, keysOf, momentsOf, said, wordFaults } from './screens3_helpers';
@@ -70,8 +71,19 @@ describe('the binder of the Credits', () => {
       expect(line('run.hud.kills')).toBe(words('run.hud.kills', { kills: count(state.stats.kills) }));
       expect(line('run.hud.level')).toBe(words('run.hud.level', { run_level: state.xp.level }));
       expect(named(elements, 'health bar fill')!.amount).toBe(state.rider.hp / state.rider.maxHp);
-      expect(kids(named(elements, WELL)!).some(el => el.part === 'art.title.rider')).toBe(true);
+      expect(kids(named(elements, WELL)!).map(el => el.text_key)).toEqual(['menu.ending.title']);
+      expect(named(elements, 'preview rider, mount and weapon')!.picture).toBe(composedPicture(state.meta.start.loadout.mount));
     }
+  });
+
+  it('uses the awarded Gryphon on direct victory credits rather than the mount ridden into battle', () => {
+    const state = runState();
+    state.stats.lordKilled = { card: 'The Dawn Archon', mount: 'mount_gryphon', opensLand: null };
+    expect(state.meta.start.loadout.mount).not.toBe(state.stats.lordKilled.mount);
+    const elements = boundBy(bind, SCREEN, fileOf(SCREEN, 'first_viewing'), state);
+    expect(kids(named(elements, WELL)!).map(el => el.text_key)).toEqual(['menu.ending.title']);
+    expect(named(elements, 'preview rider, mount and weapon')!.picture).toBe(composedPicture('mount_gryphon'));
+    expect([...each(elements)].some(el => el.part?.startsWith('art.title.'))).toBe(false);
   });
 
   it('every word is a text key the data holds; and it composes in the four windows, WORLD MAP a control of the finale alone', () => {

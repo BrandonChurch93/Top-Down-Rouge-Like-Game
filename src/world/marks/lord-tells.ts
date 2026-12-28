@@ -2,28 +2,57 @@ import type { WorldItem, WorldSink } from '../../contracts/world';
 import type { PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import type { Card } from './shapes';
+import { antlerTell } from './tell-w1';
 import { oakTell } from './tell-w6';
+import { gatesTell } from './tell-b2';
+import { breathTell } from './tell-b3';
+import { undertow } from './undertow';
 import { basinTell } from './tell-b6';
 import { horizonsTell } from './tell-d5';
+import { glassesTell } from './tell-d6';
 import { pillarsTell } from './tell-d7';
+import { needlesTell } from './tell-f2';
+import { faultsTell } from './tell-f5';
+import { avalancheTell } from './tell-f6';
 import { rimeTell } from './tell-f7';
+import { furnaceTell } from './tell-a1';
 import { bellowsTell } from './tell-a3';
+import { chainTell } from './tell-a6';
 import { draughtTell } from './tell-a7';
+import { queenTell } from './tell-g3';
+import { truthTell } from './tell-truth';
 import { courtTell } from './tell-g8';
+import { divideTell } from './tell-r2';
+import { processionTell } from './tell-r3';
 import { marbleTell } from './tell-r4';
 import { edictsTell } from './tell-r5';
 
 // Only the front changes. The parent painter still clips the whole mark,
 // lays the wash and rim once, and handles spent marks before dispatch.
 const tells = new Map<string, typeof oakTell>([
+  ['W1', antlerTell],
   ['W6', oakTell],
+  ['B2', gatesTell],
+  ['B3', breathTell],
+  ['B4', undertow],
   ['B6', basinTell],
   ['D5', horizonsTell],
+  ['D6', glassesTell],
   ['D7', pillarsTell],
+  ['F2', needlesTell],
+  ['F5', faultsTell],
+  ['F6', avalancheTell],
   ['F7', rimeTell],
+  ['A1', furnaceTell],
   ['A3', bellowsTell],
+  ['A6', chainTell],
   ['A7', draughtTell],
+  ['G3', queenTell],
+  ['G5', truthTell],
+  ['G7', truthTell],
   ['G8', courtTell],
+  ['R2', divideTell],
+  ['R3', processionTell],
   ['R4', marbleTell],
   ['R5', edictsTell],
 ]);

@@ -66,7 +66,7 @@ describe('Antler Rush', () => {
   it('leaves spent and other charge fronts to the shared painter', () => {
     const { sink, parts } = recorder();
     const lane = { kind: 'lane', square: true, x: 0, y: 0, x2: 2, y2: 0, r: .9 } as const;
-    for (const override of [{ card: 'W2' }, { seen: 'spent' }]) {
+    for (const override of [{ card: 'W2' }, { seen: 'spent' }] as const) {
       const mark = item('hazard', { card: 'W1', form: 'tell', mark: 'chevrons', ...override });
       expect(antlerTell(mark, lane, sink, n, w)).toBe(false);
     }

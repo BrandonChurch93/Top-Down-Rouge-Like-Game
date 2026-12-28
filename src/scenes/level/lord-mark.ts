@@ -1,4 +1,5 @@
 import type { Hazard } from '../../sim/contract/index';
+import { isWholeLine } from './footprint';
 import type { DrawItem } from './kinds';
 
 /** Read the same locked parts used by each strike. Never change the saved fight. */
@@ -22,4 +23,24 @@ export function setLordMark(it: DrawItem, h: Hazard): void {
     }
   }
   if (h.card === 'B6' && (part === 'stem' || part === 'back' || part === 'forth')) it.basinArm = part;
+  if (h.card === 'B4') {
+    const piece = h.own['piece'];
+    if (typeof piece === 'number' && Number.isInteger(piece) && piece >= 0 && piece < 8) it.undertowPiece = piece;
+  }
+  const box = h.shape;
+  if (box.kind !== 'box') return;
+  if (h.phase === 'live' && it.seen !== 'spent' && h.mark?.shape.kind === 'box' && !isWholeLine(h)) {
+    const { x, y, hx, hy, w } = box;
+    it.liveBox = { x, y, hx, hy, w };
+  }
+  // Both arms point away from the elbow. Each one's inward normal points
+  // along the other, regardless of which arm was listed first.
+  if (h.card === 'F5' && it.board) {
+    for (const other of it.board) {
+      const cross = box.hx * other.hy - box.hy * other.hx;
+      if (cross === 0) continue;
+      it.faultSide = cross < 0 ? -1 : 1;
+      break;
+    }
+  }
 }
