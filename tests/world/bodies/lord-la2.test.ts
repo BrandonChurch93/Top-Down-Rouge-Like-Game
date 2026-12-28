@@ -3,9 +3,38 @@ import { bendWeight } from '../../../src/scenes/level/bend';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { lordBendLA2 } from '../../../src/world/bodies/lord-la2';
 import { FLAG } from '../../../src/world/sheets/words';
-import { enter, hazards, lordBody, lordFixture, rideRound, tick, ticks, toGate, untilStep, warn } from '../../sim/boss/lords/helpers';
+import { enter, hazards, lordBody, lordFixture, own, rideRound, tick, ticks, toGate, until, untilStep, warn } from '../../sim/boss/lords/helpers';
 import { toTell } from '../../sim/boss/lords/lord-suite';
 import { recorder } from '../marks/raster';
+
+it('transfers weight above the hooves on the cardless W2 approach, never over the locked axe', () => {
+  const f = lordFixture({ land: 2 });
+  const lord = enter(f);
+  until(f, () => {
+    rideRound(f, 4.5, Math.PI/2);
+    return own(f).step === 'approach' && own(f).card === 'W2';
+  }, 'Crooked Axe walk');
+  tick(f);
+  const model = new SceneModel();
+  model.tick(f.state, []);
+  const row = model.list(f.state, 0).find(i => i.kind === 'enemy' && i.id === lord.id)!;
+  expect(row.state).toBe('approach');
+  expect(row.speed).toBeGreaterThan(0);
+  const key = 'field-la2/' + row.look;
+  const walk = (it = row, cut = key, w = 320, at = f.state.clock.tick) =>
+    lordBendLA2(it, recorder(0, at).sink, cut, 0, 0, w, 234, 0);
+  const plant = walk()!;
+  expect(bendWeight(plant, -40)).toBe(0);
+  expect(bendWeight(plant, -150)).toBe(1);
+  expect(walk(row, key, -320)!.dx).toBeCloseTo(-plant.dx);
+  expect(walk(row, key, 320, f.state.clock.tick + 4)!.dy).not.toBeCloseTo(plant.dy);
+  expect(walk({ ...row, speed: 0 })).toBeUndefined();
+  expect(walk({ ...row, heldSince: 0 })).toBeUndefined();
+  expect(walk({ ...row, flags: FLAG.reduceMotion })).toBeUndefined();
+  expect(walk(row, key + '_tell')).toBeUndefined();
+  expect(walk(row, key + '_phase2')).toBeUndefined();
+  expect(walk(row, key, 320, row.until!)).toBeUndefined();
+});
 
 it('raises the Warden at entry, frees the mantle and lowers the crown only in the two safe breaks', () => {
   const f = lordFixture({ land: 2 });
