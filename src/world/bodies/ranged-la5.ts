@@ -36,7 +36,7 @@ export function rangedLA5(item: WorldItem, sink: WorldSink, key: string, x: numb
     const metal = tough ? 0xf3ead5 : 0xc28a60;
     const draw = quiet ? 1 : clamp(t * 1.5);
     const kick = quiet ? 0 : Math.sin(Math.PI * t);
-    const handX = tell ? 63 - 14*draw : 170 + 8*kick*Math.cos(aim);
+    const handX = tell ? 54 - 3*draw : 170 + 8*kick*Math.cos(aim);
     const handY = tell ? 43 : 86 + 8*kick*Math.sin(aim);
     // Fingers draw back over the painted shaft. At S1 only the opening
     // throwing hand remains; the travelling javelin belongs to the shot.

@@ -4,7 +4,13 @@ import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
 const card = 'Single Bolt, Skirmisher';
-const duration = { strike: ticksOf(num(card, 'strike_s')), recover: ticksOf(num(card, 'recovery_s')) };
+const duration = { tell: ticksOf(num(card, 'tell_s')), strike: ticksOf(num(card, 'strike_s')), recover: ticksOf(num(card, 'recovery_s')) };
+
+export function rimeDraw(item: WorldItem, key: string): boolean {
+  return item.state === 'tell' && item.card === card && item.look === 'enemy_la5_rime_javelineer' &&
+    (item.form === 'regular' || item.form === 'event' || item.form === 'helper') &&
+    key.endsWith('_tell');
+}
 
 function ease(t: number): number {
   const p = Math.min(1, Math.max(0, t));
@@ -15,14 +21,14 @@ export function boltBendLA5(item: WorldItem, sink: WorldSink, key: string,
   _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
   const { state, stateSince, until } = item, now = sink.now;
   if (item.kind !== 'enemy' || item.look !== 'enemy_la5_rime_javelineer' ||
-      item.card !== card || (state !== 'strike' && state !== 'recover') ||
+      item.card !== card || (state !== 'tell' && state !== 'strike' && state !== 'recover') ||
       (item.form !== 'regular' && item.form !== 'event' && item.form !== 'helper') ||
       item.deadAt !== undefined || item.pale !== undefined || item.glamour ||
       item.flags & (FLAG.reduceMotion | FLAG.stunned | FLAG.leaving | FLAG.untargetable) ||
       now === undefined || stateSince === undefined || until === undefined ||
       now < stateSince || now >= until || !w || h <= 0) return;
   const base = (key.startsWith('field-la5-tough/') ? 'field-la5-tough/' : 'field-la5/') + item.look;
-  if (key !== base + '_strike' && !(state === 'recover' && key === base)) return;
+  if (state === 'tell' ? key !== base + '_tell' : key !== base + '_strike' && !(state === 'recover' && key === base)) return;
 
   // A hold moves the deadline, not the amount of throwing time left.
   const span = Math.min(duration[state], until - stateSince);
@@ -33,6 +39,11 @@ export function boltBendLA5(item: WorldItem, sink: WorldSink, key: string,
     const u = reach*w, v = drop*h;
     return { from: (pin/192 - 1)*h, to: (row/192 - 1)*h,
       dx: u*cos - v*sin, dy: u*sin + v*cos };
+  }
+  if (state === 'tell') {
+    // EN18-4: keep the entire shaft (row 42), grip and sight rigid.
+    // Set the shoulder, lift the elbow, then hold the authored W3 cut.
+    return bend(123, 54, .055*(1-a) - .035*(a-b), .09*(1-b) + .018*(a-b));
   }
   if (state === 'strike') {
     // EN18-4: hinge above rangedLA5's open hand (170,86), including
