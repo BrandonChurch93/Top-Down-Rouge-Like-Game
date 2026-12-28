@@ -751,12 +751,6 @@ export function trailFire(book: FrameBook, settings: SettingsOf, mostAlpha: numb
   };
 }
 
-// PICKS of the fit of the two shapes of one tick: shares.
-export const FLASH = {
-  /** The pulse's wave is this share of the rules' radius on the tick it is laid and whole at the end of its shown life. */
-  pulseFrom: 0.35,
-} as const;
-
 // PICKS of the storm line's sparks: shares and a count.
 export const SPARKS = {
   /** A crackle is laid at the most as large as the pack holds it (the pack never scales a picture up, and a strike blown up to the scan's reach is soft), and no wider than the scan's radius. */
@@ -1351,17 +1345,15 @@ export function breathOf(gust: WorldPainter, facts: MutationFacts): WorldPainter
 }
 
 /**
- * The steel line's pulse: the wave's painter (open.ts, `bulwarkWave`: x, y, size = the front NOW, t) on the
- * rules' circle. The rules lay the whole radius at once, so the front is run out to it here, fast at first,
- * from `FLASH.pulseFrom` of it; it never passes the rules' radius.
+ * Ironclad pushes once across the entire impact circle. Keep its centre and radius from that tick
+ * even as the rider turns away (x2, y2); only the crescents' rotation and fade advance.
  */
 export function pulseOf(wave: WorldPainter, facts: MutationFacts): WorldPainter {
   return (item, sink): void => {
     if (item.shape !== 'circle') return;
     const t = flashT(item, sink, facts);
     if (t < 0) return;
-    const u = 1 - t;
-    wave({ ...item, size: item.size * (FLASH.pulseFrom + (1 - FLASH.pulseFrom) * (1 - u * u * u)), t }, sink);
+    wave({ ...item, t }, sink);
   };
 }
 
@@ -1371,8 +1363,6 @@ export const PULSE = {
   crescents: 4,
   /** The crescents turn this share of a whole turn, clockwise on the screen, over the wave's shown life. */
   turn: 0.25,
-  /** Nothing is laid while the wave's share of its life is under this (the lead, Dec 4, 2026: the first tenth of the wave left out). */
-  leftOut: 0.1,
   /** The wave's opacity is 1 less this share of the cube of its share of life: it ends seen, at its whole reach. */
   fade: 0.6,
   /** The streaks' bright end lies this share of a pushed body's radius short of the body's middle, on the knight's side (the look the lead saw, assets-src/fx-pulse/take2_proof.py, NEAR). */
@@ -1383,7 +1373,7 @@ export const PULSE = {
 
 /**
  * The steel line's pulse from its crescents (the part fx-pulse). It reads: x, y = the wave's middle (the
- * knight); size = the radius of its front NOW (`pulseOf` runs it out); t = the share of the wave's shown life.
+ * knight at impact); size = the push radius; t = the share of the wave's shown life.
  * `radiusL`: the radius the crescents' FARTHEST PAINT was laid for (part.json's size: the pulse's radius of the
  * plan), so no paint of the pulse lies beyond the front. Every crescent is laid about the knight's place, all
  * turned together by `PULSE.turn` of a turn over the life: four blades with four empty wedges between them
@@ -1401,7 +1391,6 @@ export function steelPulse(book: FrameBook, settings: SettingsOf, radiusL: numbe
     if (frames.some((f) => !f)) { wave(item, sink); return; }
     if (!(item.size > 0) || !(radiusL > 0)) return;
     const t = clamp01(item.t);
-    if (t < PULSE.leftOut) return;
     const alpha = (1 - PULSE.fade * t * t * t) * clamp01(settings(sink).brightness);
     if (!(alpha > 0)) return;
     const k = item.size / radiusL;
