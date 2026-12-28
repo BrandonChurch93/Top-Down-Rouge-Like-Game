@@ -1,17 +1,57 @@
-import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { enemyCardNumber } from '../../data/enemy-card-measures';
 import { lordNumber } from '../../data/views';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
 const light = 'R6. First Light, The Dawn Archon';
+const baseTell = ticksOf(enemyCardNumber(light, 'Tell', 'time_s'));
+const first = ticksOf(lordNumber(light, 'firstOff_s'));
+const last = ticksOf(enemyCardNumber(light, 'Strike', 'duration_s') - lordNumber(light, 'secondOn_s'));
+const reel = ticksOf(.30), breath = ticksOf(.20);
 const ink = 0x171313, bronze = 0x985522, gold = 0xf0b74b, ivory = 0xffefd0;
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
+
+function ease(t: number) {
+  const u = clamp(t);
+  return u*u*(3-2*u);
+}
+
+export function firstLightBend(it: WorldItem, sink: WorldSink, key: string,
+  _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  const { state, stateSince, until } = it;
+  if (it.card !== 'R6' || it.firstLightSpent || it.look !== 'enemy_la8_the_dawn_archon' || it.picture !== 3 ||
+      (state !== 'tell' && state !== 'strike') || key !== 'field-la8/'+it.look+'_phase3_'+state ||
+      it.deadAt !== undefined || it.heldSince !== undefined || it.pale !== undefined ||
+      it.flags & (FLAG.stunned | FLAG.open | FLAG.leaving | FLAG.reduceMotion) ||
+      sink.now === undefined || stateSince === undefined || until === undefined ||
+      sink.now < stateSince || sink.now >= until) return;
+  const age = sink.now-stateSince, left = until-sink.now;
+  // Carry the upper grip and both wing sockets together, above the
+  // planted boot and palm. Undo the shared strike lean at the shoulders.
+  function pose(shift: number, drop: number): PictureBend {
+    return { from: -.18*h, to: -.51*h, dx: h*(Math.sign(w)*shift-.61*Math.sin(rot)), dy: h*drop };
+  }
+  if (state === 'tell') {
+    // Raise the haft, settle onto the wing, then lift the visor. A first
+    // showing extension holds the last key instead of delaying the lift.
+    const t = age/baseTell;
+    return pose(-.08*ease(t/.32)+.12*ease((t-.38)/.42),
+      -.068*ease(t/.2)+.124*ease((t-.2)/.35)-.113*ease((t-.69)/.31));
+  }
+  // Transfer weight to the stamping side only during each outward sweep.
+  // The handover can grow, so the right shoulder reels from the end clock.
+  if (age < first) return pose(-.092+.092*ease(age/first), .117-.088*ease(age/first));
+  if (left <= last) return pose(.095-.053*ease(1-left/last), .117-.072*ease(1-left/last));
+  const brace = ease(1-(left-last)/reel);
+  const rest = Math.sin(2*Math.PI*(age-first)/breath)*(1-brace);
+  return pose(-.065*brace, .029+.009*rest-.113*brace);
+}
 
 export function archonAttack(it: WorldItem, sink: WorldSink, key: string,
   x: number, y: number, w: number, h: number, rot: number): void {
   const point = it.card === 'R1', tell = it.state === 'tell';
-  if ((!point && it.card !== 'R6') || (!tell && it.state !== 'strike') ||
+  if ((!point && it.card !== 'R6') || it.firstLightSpent || (!tell && it.state !== 'strike') ||
       it.deadAt !== undefined || it.flags & (FLAG.stunned | FLAG.leaving) ||
       it.stateSince === undefined || it.until === undefined) return;
   const cut = point ? '/enemy_la8_the_dawn_archon' : '/enemy_la8_the_dawn_archon_phase3';
@@ -22,12 +62,14 @@ export function archonAttack(it: WorldItem, sink: WorldSink, key: string,
   const still = (it.flags & FLAG.reduceMotion) !== 0;
   const t = still ? .8 : age / (it.until - it.stateSince);
   const c = Math.cos(rot), s = Math.sin(rot);
+  const bend = point ? undefined : firstLightBend(it, sink, key, x, y, w, h, rot);
 
   // Cut-local coordinates, from the top left before mirroring. Each blade
   // pivots from its painted socket; neither bearing nor lift moves the feet.
   function blade(u: number, v: number, a: number, length: number, width: number, metal: boolean) {
     const dx = (u - .5)*w, dy = (v - 1)*h;
-    const bx = x + dx*c - dy*s, by = y + dx*s + dy*c;
+    // Every R6 root is above the upper hinge, including the last covert.
+    const bx = x + dx*c - dy*s + (bend?.dx ?? 0), by = y + dx*s + dy*c + (bend?.dy ?? 0);
     const angle = rot + (w < 0 ? Math.PI - a : a);
     const ux = Math.cos(angle), uy = Math.sin(angle);
     function facet(start: number, end: number, breadth: number, offset: number, color: number) {
@@ -53,20 +95,18 @@ export function archonAttack(it: WorldItem, sink: WorldSink, key: string,
 
   // The two live spans are fixed. The role puts all extra travel allowance
   // in the middle, so measuring beat two from stateSince would stamp early.
-  const first = ticksOf(lordNumber(light, 'firstOff_s'));
-  const last = ticksOf(enemyCardNumber(light, 'Strike', 'duration_s') - lordNumber(light, 'secondOn_s'));
-  const reel = ticksOf(.30);
   let near = 0, far = 0;
   if (tell) {
-    near = -.4*clamp(t*1.5);
-    far = -.32*clamp(t*1.5);
+    const raised = clamp((still ? t : age/baseTell)*1.5);
+    near = -.4*raised;
+    far = -.32*raised;
   } else if (age < first) {
     near = still ? 1 : 1 - .34*clamp((age-ticksOf(.12))/(first-ticksOf(.12)));
   } else if (left <= last) {
     far = still ? 1 : 1 - .32*(1-left/last);
   } else if (!still) {
     if (left <= last + reel) far = -.45*(1-(left-last)/reel);
-    else near = far = .035*Math.sin(2*Math.PI*(age-first)/ticksOf(.20));
+    else near = far = .035*Math.sin(2*Math.PI*(age-first)/breath);
   }
   // Overlapping, gold-backed flight feathers along the outer wing joints.
   // The low wing in the phase III strike already hangs below its neighbour.
