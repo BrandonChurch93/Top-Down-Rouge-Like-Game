@@ -522,6 +522,9 @@ describe('OWED O1360 and O2563, G6 l.103: "If starting a new Ride would replace 
     const rides = at.saves.rides();
     expect(at.core.act(RIDE_OUT)).toBe('screen');
     expect(at.core.screen()).toEqual({ id: 'abandon_confirm', moment: abandonMoment('ride') });
+    const riders = composed(at.core).items.flatMap((item) =>
+      item.kind === 'rect' && item.alpha > 0 && item.piece?.part === 'picture.mount_destrier' ? [item.piece.starter] : []);
+    expect(riders).toEqual(['greatsword']);
     const view = at.core.view() as AbandonView;
     expect(view.road).toBe('ride');
     expect(view.run.kept).toBe(keptOf(at.core, state));

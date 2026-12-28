@@ -7,6 +7,8 @@ import type { LayoutElement } from '../layouts';
 import { saveA } from './fixtures/account';
 import type { SavedRun } from './fixtures/account';
 import { show as showResume } from './resume_panel';
+import { show as showLoadout, type LoadoutView } from './loadout';
+import { wearPortraits } from './g2/portraits';
 import { layOwnPointedRules } from '../own-rules';
 import type { Step } from '../road';
 import { viewIn } from './g2/view';
@@ -19,6 +21,7 @@ export const screens = ['abandon_confirm'] as const;
 export type AbandonRoad = 'resume' | 'ride';
 /** What the prompt shows: its road, the saved run (its kept gold is the save's reckoning), and the menu behind. */
 export interface AbandonView {
+  loadout?: LoadoutView;
   road: AbandonRoad; wallet: number; open: { land: string; level: number }; run: SavedRun;
   /** Whether the Store holds a new thing, handed on to the Resume panel's `show` for the menu behind (its `fresh`). */
   fresh?: boolean;
@@ -47,9 +50,13 @@ export const roadOf = (elements: LayoutElement[]): AbandonRoad => (byKey(element
 
 /** Lay a view over a copy of a file of the prompt: the gold kept, and the wallet, the open level and the saved run on the view behind. */
 export function show(elements: LayoutElement[], view: AbandonView): void {
-  // The view behind: the menu's wallet and open level, and where the file holds them the Resume panel and card.
-  // LINES LENT BY G3, 4:42 AM Dec 12, 2026, row O3065 (V1's red 49bf7623404a558164968082070a3a0161a85059): `fresh`.
-  showResume(elements, { wallet: view.wallet, open: view.open, run: view.run, ...(view.fresh === undefined ? {} : { fresh: view.fresh }) });
+  // The rider behind Ride Out belongs to the requested ride, not the one being abandoned.
+  if (view.road === 'ride' && view.loadout) {
+    wearPortraits(elements);
+    showLoadout(elements, view.loadout);
+  } else {
+    showResume(elements, { wallet: view.wallet, open: view.open, run: view.run, ...(view.fresh === undefined ? {} : { fresh: view.fresh }) });
+  }
   setVars(elements, BODY, { amount: count(view.run.kept) });
 }
 

@@ -36,7 +36,7 @@ export const rideDeed = (ride: Ride): Deed => ({ type: DEED.ride, level: ride.le
  * prompt `ABANDON AND RIDE?` opens, `with` its road and the ride asked (game-plan/SCREENS-menus.md l.578:
  * "confirm from Ride starts the requested ride").
  */
-export function rideStep<V>(view: V, ride: Ride, saved: boolean): Step<V> {
-  if (saved) return { kind: 'open', view, screen: ABANDON.screen, with: { road: ABANDON.road, ride } };
+export function rideStep<V>(view: V, ride: Ride, saved: boolean, behind?: { loadout: V }): Step<V> {
+  if (saved) return { kind: 'open', view, screen: ABANDON.screen, with: { road: ABANDON.road, ride, ...behind } };
   return { kind: 'deed', view, deed: rideDeed(ride), then: { screen: RIDE_SCREEN } };
 }
