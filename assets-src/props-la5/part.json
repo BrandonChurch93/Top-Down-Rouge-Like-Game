@@ -1,0 +1,138 @@
+{
+  "part": "props-la5",
+  "pack": "la5",
+  "alpha": "asis",
+  "size": {
+    "px": 98.53444594169613,
+    "L": 1,
+    "pick": "Native field density of public/assets/la5/pack.json"
+  },
+  "frames": [
+    {
+      "name": "small",
+      "file": "small.png",
+      "anchor": [
+        56.0,
+        44.0
+      ],
+      "lies": "stands",
+      "from": [
+        "original/pass.png"
+      ]
+    },
+    {
+      "name": "medium",
+      "file": "medium.png",
+      "anchor": [
+        100.5,
+        133.82
+      ],
+      "lies": "stands",
+      "from": [
+        "original/pass.png"
+      ]
+    },
+    {
+      "name": "long",
+      "file": "long.png",
+      "anchor": [
+        130.0,
+        68.33
+      ],
+      "lies": "stands",
+      "from": [
+        "original/pass.png"
+      ]
+    },
+    {
+      "name": "pillar",
+      "file": "pillar.png",
+      "anchor": [
+        56.0,
+        134.6
+      ],
+      "lies": "stands",
+      "from": [
+        "original/pass.png"
+      ]
+    },
+    {
+      "name": "crate",
+      "file": "crate.png",
+      "anchor": [
+        56.5,
+        89.339
+      ],
+      "lies": "stands",
+      "from": [
+        "original/pass.png",
+        "original/crate.png"
+      ]
+    },
+    {
+      "name": "food_barrel",
+      "file": "food_barrel.png",
+      "anchor": [
+        56.5,
+        130.348
+      ],
+      "lies": "stands",
+      "from": [
+        "original/pass.png",
+        "original/food_barrel.png"
+      ]
+    },
+    {
+      "name": "crate_break_0",
+      "file": "crate_break_0.png",
+      "anchor": [
+        70.0,
+        93.715
+      ],
+      "lies": "flat",
+      "from": [
+        "original/pass.png",
+        "original/crate_break_0.png"
+      ]
+    },
+    {
+      "name": "crate_break_1",
+      "file": "crate_break_1.png",
+      "anchor": [
+        71.5,
+        32.042
+      ],
+      "lies": "flat",
+      "from": [
+        "original/pass.png",
+        "original/crate_break_1.png"
+      ]
+    },
+    {
+      "name": "food_barrel_break_0",
+      "file": "food_barrel_break_0.png",
+      "anchor": [
+        79.0,
+        132.076
+      ],
+      "lies": "flat",
+      "from": [
+        "original/pass.png",
+        "original/food_barrel_break_0.png"
+      ]
+    },
+    {
+      "name": "food_barrel_break_1",
+      "file": "food_barrel_break_1.png",
+      "anchor": [
+        88.5,
+        38.482
+      ],
+      "lies": "flat",
+      "from": [
+        "original/pass.png",
+        "original/food_barrel_break_1.png"
+      ]
+    }
+  ]
+}
