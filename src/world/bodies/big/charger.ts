@@ -88,7 +88,14 @@ export function chargerGiantBody(part: PartName = GIANT_RAMMER_PART): BigBody {
   // and hold the end ring's time as a state of its own, `slam` (src/sim/boss/index.ts, nextPhase): the keys
   // before the last are the run's, the last is the slam's.
   const run = Math.max(1, n('breaker-strike') - 1);
-  const ram = cardAttack(RAM, 'ram', g.ram, n, times);
+  let ram = cardAttack(RAM, 'ram', g.ram, n, times);
+  if (part === GIANT_RAM_PART) {
+    // The strike clip counts back from the actual stop. Equal halves put the
+    // horns up at launch when ice cuts the run below half its normal length.
+    // Keep the head down until the last sprint beat, even on a clipped lane.
+    const toss = Math.max(1, Math.round(stepHz() / bossChargePoseRate()));
+    ram = { ...ram, strike: { ...ram.strike, starts: [0, ram.strike.ticks - toss] } };
+  }
   const breaker: BigAttack = {
     ...cardAttack(WALL_BREAKER, 'breaker', g.wallbreaker, n, times),
     strike: even(run, Math.max(1, ticksOf(g.wallbreaker.strikeS ?? 0))),
