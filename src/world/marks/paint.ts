@@ -10,6 +10,7 @@
 // chance, no state of its own.
 import type { LaidBox, WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, settingNumber, type AttackMarkShape } from '../../data/index';
+import { enemyCardNumber } from '../../data/enemy-card-measures';
 import { ACCENT_TICKS, ARENA_TICKS, AURA, AURA_CHIME, AURA_HOWL, AURA_SUN, BOLT_ONE, BRACKET, CHEVRON, COMING, CUE, DIVE, SHOCK_TICKS, EDGE_FADE, FUSE, GLOW_STEPS, GOING, ENTRY_BROAD, FADE, GUST, NEUTRAL, PATCH, REDUCE_MOTION_BIT, SOLID, SPARK, SPENT, SPOT, STRIP, TRACK, TRAIL, trackGhost, trackSurroundL, chevronStep, coneShare, diskShare, diveDescentTicks, flashes, fuseCard, paintNumbers, ringShare, shockShare, sweepLiveOver, eliteRadiusL, type PaintNumbers, TOLL_SIGNS } from './numbers';
 import { markFamilyOf } from '../../sim/contract/marks';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
@@ -132,7 +133,8 @@ function laneCard(it: WorldItem): Card {
   // WorldItem.boltPath, "The path of a bolt of several pieces"; rulings/LR490.md (12) 2: the Bolt's "ends
   // are round"; numbers.ts, BOLT_ONE, PICK 85 (a)): the rules lay a bent bolt's pieces with no word.
   const bolt = it.mark === TRACK_BY_NAME || (it.mark === undefined && BOLT_ONE.inGame && it.boltPath !== undefined);
-  const square = paintNumbers().squareLanes && squareEnded(bolt ? TRACK.word : it.mark);
+  // Hinge Line is a printed box, not the capsule of an ordinary bolt.
+  const square = hingeLine(it) || (paintNumbers().squareLanes && squareEnded(bolt ? TRACK.word : it.mark));
   const card = { kind: 'lane', x: it.x, y: it.y, x2: it.x2, y2: it.y2, r: it.size, square } as const;
   if (!square || !(it.size2 > 0)) return card;
   return { ...card, reach: Math.max(0, it.size2 - Math.hypot(it.x2 - it.x, it.y2 - it.y) / 2), way: it.angle };
@@ -1418,6 +1420,31 @@ function cutsOf(it: WorldItem, centred: boolean, n: PaintNumbers, tol: number): 
 }
 const NO_CUT: Cutter[] = [];
 
+function hingeLine(it: WorldItem): boolean {
+  return it.card === 'R7' && it.mark === 'boltLine' && it.size2 > 0;
+}
+
+// Keep the locked lane visible, but light only the advancing box. The
+// Archon moves it one step on the very first live tick (archon.ts, hingeLine).
+function hingeStrike(it: WorldItem, lane: Extract<Card, { kind: 'lane' }>, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {
+  const { liveAt, endAt } = it;
+  if (sink.now === undefined || liveAt === undefined || endAt === undefined || endAt <= liveAt) return false;
+  const ticks = endAt - liveAt;
+  const step = Math.min(ticks, Math.max(1, Math.floor(sink.now - liveAt) + 1));
+  const tip = 2 * it.size2 * step / ticks;
+  const depth = Math.min(tip, enemyCardNumber('R7. Hinge Line, The Dawn Archon', 'Strike', 'deep_L'));
+  const offset = tip - depth / 2 - it.size2;
+  const x = (lane.x + lane.x2) / 2 + Math.cos(it.angle) * offset;
+  const y = (lane.y + lane.y2) / 2 + Math.sin(it.angle) * offset;
+  const head = { ...lane, x, y, x2: x, y2: y, reach: depth / 2 };
+  const under = n.outsetL - darkWide(w);
+  fill(washLayer(sink, n.palette.fill, n.washFrom + n.washClimb), lane, under);
+  fill(layer(sink, n.palette.core, n.coreStrength), head, under);
+  edgeLines(head, sink, n, w, false);
+  edgeLines(lane, sink, n, w, strikesNow(it, sink));
+  return true;
+}
+
 // First Light's second pair is the escape route for beat one. The scene
 // holds its cone at t=0 throughout preview, then advances t at handover.
 function firstLightPreview(it: WorldItem): boolean {
@@ -1481,6 +1508,7 @@ function dangerOf(it: WorldItem, sink: WorldSink): void {
   const one = patch ? NO_CUT : oneOf(it, card, n.outsetL, spent);
   const bolt = spent || patch ? null : boltOf(it, card, n, w);
   const paint = (into: WorldSink): void => {
+    if (!spent && it.form === 'live' && card.kind === 'lane' && hingeLine(it) && hingeStrike(it, card, into, n, w)) return;
     if (spent) paintSpent(card, into);
     else if (card.kind === 'wedge' && firstLightPreview(it)) previewCone(card, into, n, w);
     else if (patch) paintPatch(card, spentOf(it, sink), into, strikesNow(it, sink), tol, about);
