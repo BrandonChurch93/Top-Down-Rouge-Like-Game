@@ -582,6 +582,33 @@ describe('064 rule 5, the dead zone of the aim thumb; rule 2, a direction of len
 });
 
 describe('064 rule 7: the aim floats where the thumb lands, also when touch_stick_mode is fixed', () => {
+  it('parking to the right of the fixed ring is not a full gallop: the left stick still steers and the right drag aims', () => {
+    const fixed = withs({ [FLAG]: ON, [MODE]: FIXED });
+    const right = { x: RIGHT, y: REST.y };
+    const t = thumbs(fixed);
+    t.lands(AIMER, right.x, right.y, HIGH);
+    drag(t, AIMER, right, INSIDE, 0);
+    t.step(REST);
+    expect(t.rides()).toBeNull();
+    still(t.steer());
+    t.lands(RIDER, REST.x + OUTSIDE, REST.y, HIGH);
+    drag(t, AIMER, right, -OUTSIDE, 0);
+    expect(t.rides()).toBe(RIDER);
+    expect(t.steer().x).toBeGreaterThan(0);
+    told(t.aim(), -1, 0);
+    t.lifts(RIDER);
+    t.step(REST);
+    still(t.steer());
+    told(t.aim(), -1, 0);
+  });
+  it('a single fixed stick still takes a solo drag and takes a distant press immediately with second thumb off', () => {
+    const right = { x: RIGHT, y: REST.y };
+    const t = ridden(withs({ [FLAG]: ON, [MODE]: FIXED }), right);
+    drag(t, RIDER, right, -OUTSIDE, 0);
+    expect(t.steer().x).toBeGreaterThan(0);
+    const single = ridden(withs({ [FLAG]: OFF, [MODE]: FIXED }), right);
+    expect(single.steer().x).toBeGreaterThan(0);
+  });
   it('with the fixed stick the aim thumb is anchored where it landed, not at the stick\'s place, and its bearing is from there', () => {
     const fixed = withs({ [FLAG]: ON, [MODE]: FIXED });
     const t = aimed(fixed);

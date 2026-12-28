@@ -254,6 +254,8 @@ export class Thumbs {
   /** The stick of the riding thumb. */
   readonly stick: TouchStick;
   private laid: Laid[] = [];
+  /** A lone low contact beyond the fixed ring may be the aiming thumb arriving first. */
+  private parked: Laid | null = null;
   private provisional: number | null = null;
   /** `at`: where the aim thumb is now, for its drawn knob (rule 7); the direction is not read from it. */
   private aimer: { id: number; anchor: Place; at: Place; dir: Place | null } | null = null;
@@ -283,6 +285,7 @@ export class Thumbs {
     touch.trail?.push({ x, y, aim });
   }
   lifts(id: number): void {
+    if (this.parked?.id === id) this.parked = null;
     if (this.stick.pointer === id) { this.provisional = null; this.stick.end(); return; }
     if (this.aimer !== null && this.aimer.id === id) { this.aimer = null; return; }
     this.laid = this.laid.filter((t) => t.id !== id);
@@ -295,6 +298,7 @@ export class Thumbs {
       scale(this.aimer.anchor);
       scale(this.aimer.at);
     }
+    if (this.parked) scale(this.parked.landed);
     for (const t of this.laid) if (!t.passed && t.trail === null) scale(t);
   }
   /**
@@ -328,9 +332,19 @@ export class Thumbs {
       }
     }
     if (this.stick.pointer === null) {
-      const can = this.laid.filter((t) => t.trail !== null && t.low);
+      const can = this.laid.filter((t) => (t.trail !== null || t === this.parked) && t.low);
       const rider = can.length === 0 ? null : on ? can.reduce((left, t) => (t.landed.x < left.landed.x ? t : left)) : can[0]!;
-      if (rider !== null) {
+      // A parked thumb far to the right would pin the fixed knob at full tilt. Give a solo drag
+      // the usual fixed offset, but let a fresh left landing win before accepting that drag.
+      if (rider && on && !rider.passed && this.laid.length === 1 && !this.aimer &&
+          this.read(MODE) === 'fixed' && rider.landed.x > restAt.x + this.stick.reach() &&
+          this.stick.rests(rider.x - rider.landed.x, rider.y - rider.landed.y)) {
+        this.parked = rider;
+      } else if (rider !== null) {
+        if (this.parked) {
+          this.parked.trail = [{ x: this.parked.x, y: this.parked.y }];
+          this.parked = null;
+        }
         this.laid = this.laid.filter((t) => t !== rider);
         this.stick.begin(rider.id, rider.landed.x, rider.landed.y, restAt);
         this.provisional = on && !rider.passed && this.read(MODE) === 'floating' ? rider.id : null;
