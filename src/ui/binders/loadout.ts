@@ -348,7 +348,10 @@ export function viewOf(account: Kept, was?: Partial<LoadoutView>): LoadoutView {
  * the deed that equips, as on the Stable, and the screen stays.
  */
 export function press(view: LoadoutView, control: string): Step<LoadoutView> | null {
-  if (control === RIDE_OUT) return rideStep({ ...view, focus: null }, { level: view.level, starter: view.starter, mount: view.mount }, view.run);
+  if (control === RIDE_OUT) {
+    const loadout = { ...view, focus: null };
+    return rideStep(loadout, { level: view.level, starter: view.starter, mount: view.mount }, view.run, { loadout });
+  }
   if (control === OUTFITTER) return { kind: 'open', view, screen: OPENS.outfitter };
   const turnedTo = turnView(view, control);
   if (turnedTo !== null) return { kind: 'stay', view: turnedTo };
