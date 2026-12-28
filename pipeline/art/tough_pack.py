@@ -13,6 +13,7 @@ from field_pack import LANDS, ROOT, atlas, digest, replace
 
 
 POSES = ("base", "stride", "tell", "strike", "fall")
+GROUP = "field-tough"
 
 
 def build(land):
@@ -21,7 +22,8 @@ def build(land):
     meta = dest / "pack.json"
     pack = json.loads(meta.read_text())
     frames, sheets = pack["frames"], pack["sheets"]
-    filename = f"{part}-tough.webp"
+    tough = f"{part}-tough"
+    filename = f"{tough}.webp"
     index = next((i for i, s in enumerate(sheets) if s["file"] == filename), len(sheets))
     regular = {k for k, f in frames.items() if k.startswith(part + "/")
                and Path(f["from"][0]).parent.name == "regular"}
@@ -29,7 +31,8 @@ def build(land):
     if len(bases) != 10 or len(regular) != len(bases) * len(POSES):
         raise ValueError(f"{land}: expected ten regulars with five poses each")
     existing = {k for k, f in frames.items() if f["sheet"] == index}
-    if existing and existing != {k + "_tough" for k in regular}:
+    keys = {k: k.replace(part + "/", tough + "/", 1) for k in regular}
+    if existing and existing != set(keys.values()):
         raise ValueError(f"{land}: unexpected frames on {filename}")
 
     painter = importlib.import_module(f"tough_{land}")
@@ -59,11 +62,14 @@ def build(land):
     for key, (x, y) in points.items():
         original = frames[key]
         # The recipe comes first so field_pack.py never treats this as a regular PNG.
-        frames[key + "_tough"] = {**original, "sheet": index, "x": x, "y": y,
-                                  "from": [script, *original["from"]]}
+        frames[keys[key]] = {**original, "sheet": index, "x": x, "y": y,
+                             "from": [script, *original["from"]]}
     for table in ("sources", "originals"):
         pack[table][script] = digest((ROOT / script).read_bytes())
-    sheets[index:index + 1] = [dict(file=filename, width=width, height=height,
+    pack["parts"][tough] = pack["parts"][part].copy()
+    pack.setdefault("groups", {})[GROUP] = dict(parts=[tough], sheets=[index],
+                                               memoryBytes=4 * width * height)
+    sheets[index:index + 1] = [dict(file=filename, group=GROUP, width=width, height=height,
                                     bytes=len(data), sha256=digest(data))]
     pack["memoryBytes"] = sum(4 * s["width"] * s["height"] for s in sheets)
     replace(dest / filename, data)
