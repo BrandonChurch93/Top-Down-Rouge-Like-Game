@@ -16,6 +16,7 @@ import { ALWAYS_OPEN, partnerRelic } from '../../../src/sim/cards/pool';
 import { buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { Ctx, DataId, Modules, Recipe, State } from '../../../src/sim/index';
 import { chestOf } from '../../../src/ui/binders/chest';
+import { each } from '../../../src/ui/bind';
 import { bind, screens } from '../../../src/ui/binders/evolve_fuse_choice';
 import { COMMITTED } from '../../../src/ui/kit-register';
 import { RULE_ARM, RULE_STAR } from '../../../src/ui/pointed-rule';
@@ -76,7 +77,9 @@ describe('the pointed rule under the title of the choice of a change', () => {
         const was = byCode(file.elements);
         const bound = boundBy(bind, SCREEN, file, state);
         expect(byCode(bound).map((el) => el.name), `${at}: rules by code left`).toEqual([]);
-        expect(pointed(bound).map((el) => el.name), `${at}: the pointed rules`).toEqual(was.map((el) => el.name));
+        const names = state && (family === 'computer' || family === 'ipad')
+          ? [...each(bound)].filter(el => el.name === 'new weapon').map(() => 'change name divider') : [];
+        expect(pointed(bound).map((el) => el.name), `${at}: title then each name`).toEqual([...was.map(el => el.name), ...names]);
         rules += was.length;
       }
     }
@@ -88,9 +91,11 @@ describe('the pointed rule under the title of the choice of a change', () => {
     let seen = 0;
     for (const { moment, family, size, file } of everyFile(SCREEN)) {
       const carried = byCode(file.elements);
-      pointed(boundBy(bind, SCREEN, file, state)).forEach((rule, i) => {
+      const all = pointed(boundBy(bind, SCREEN, file, state));
+      expect(all.filter(rule => rule.name !== 'change name divider')).toHaveLength(carried.length);
+      all.forEach((rule, i) => {
         const at = `${moment} ${family}${size}, ${rule.name}`;
-        expect(rule.box, `${at}: the rule keeps its box`).toEqual(carried[i]!.box);
+        if (rule.name !== 'change name divider') expect(rule.box, `${at}: the title rule keeps its box`).toEqual(carried[i]!.box);
         expect(pointedFaults(rule), at).toEqual([]);
         seen += 1;
       });
@@ -98,16 +103,35 @@ describe('the pointed rule under the title of the choice of a change', () => {
     expect(seen).toBeGreaterThan(0);
   }, RIDES_LOOP_MS);
 
-  it('IN THE FOUR WINDOWS the composer hands the painter the arm twice and the star once for each rule on show', () => {
+  it('IN THE FOUR WINDOWS every whole rule gives arm, star, arm; the two clipped cards also show their leading arm', () => {
     const state = atChoice();
     let stars = 0;
     for (const window of WINDOWS) {
       for (const moment of momentsOf(SCREEN)) {
         const page = inWindow(bind, SCREEN, moment, window, state);
-        if (page === null) continue;
-        const of = (part: string): number => page.items.filter((item) => item.kind !== 'text' && item.piece?.part === part).length;
-        expect(of(RULE_ARM), `${window} ${moment}: two arms a star`).toBe(of(RULE_STAR) + of(RULE_STAR));
-        stars += of(RULE_STAR);
+        expect(page).not.toBeNull();
+        const shown = page!.items.flatMap(item => item.kind !== 'text' &&
+          (item.piece?.part === RULE_STAR || item.piece?.part === RULE_ARM) ? [item] : []);
+        const title = window === 'phoneUpright' || (window === 'ipad' && moment !== 'choice_one_fusion');
+        const names = window === 'wide' || window === 'ipad'
+          ? moment.startsWith('choice_one_') ? 1 : moment === 'choice_many_scrolling' && window === 'wide' ? 3 : 2
+          : 0;
+        const whole = names + Number(title);
+        // LR360: the three-recipe fixture grows even the two-card file. Where the cut passes
+        // through the left arm, its star and right arm must NOT be submitted outside the window.
+        const cut = (window === 'wide' && moment === 'choice_two_changes') ||
+          (window === 'ipad' && moment === 'choice_many_scrolling');
+        const expected = Array.from({ length: whole }, () => [RULE_ARM, RULE_STAR, RULE_ARM]).flat();
+        if (cut) expected.push(RULE_ARM);
+        expect(shown.map(i => i.piece!.part), `${window} ${moment}`).toEqual(expected);
+        for (const [index, item] of shown.entries()) {
+          if (cut && index === shown.length - 1) {
+            expect(item.clip!.x).toBe(item.rect.x);
+            expect(item.clip!.width).toBeGreaterThan(0);
+            expect(item.clip!.width).toBeLessThan(item.rect.width);
+          } else expect(item.clip?.width ?? item.rect.width).toBeCloseTo(item.rect.width);
+        }
+        stars += whole;
       }
     }
     expect(stars).toBeGreaterThan(0);

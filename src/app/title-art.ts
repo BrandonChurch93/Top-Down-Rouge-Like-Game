@@ -10,8 +10,8 @@
 // `TITLE_STOOD_FOR`: "for the binder that will lay them (R132)"). Each stands for a row of the kit: the painting
 // for the row of its family, the layer for the rider's. Where the kit's register holds the row, the placeholder
 // becomes that part in the placeholder's own box and its placeholder look and words go; the layer becomes the
-// rider's part in the layer's own box. Nothing else of the file moves: the lettering, the crest and every control
-// stand as composed, over both. Where the register holds no such row the file stands as it was, ART OWED and all.
+// rider's part in the layer's own box. The Title's lettering uses its recorded cut inside the word box (KIT 164).
+// The crest and controls stay as composed. Where the register lacks a row the file keeps its original layer.
 // It is the form of the Defeat's art (src/ui/binders/results.ts `ART_OF`), in one place for the five screens.
 //
 // The painter lays a part that is one picture whole at its own shape in its box (src/ui/kit-register.ts `lay`);
@@ -143,8 +143,21 @@ function pinned(file: LayoutFile, has: (part: string) => boolean, kit: KitRegist
   return [art.x + stand.foot_middle * art.width - wide / HALF, art.y + stand.foot_line * art.height - high, wide, high];
 }
 
+// LR246 (3), KIT 164: only the Title has a measured place for the cut. Main and the save
+// panels have smaller boxes; the Ending uses the same name for entirely different words.
+function lettering(el: LayoutElement, family: string, has: (part: string) => boolean, kit: KitRegister): LayoutElement {
+  if (el.name !== 'lettering word' || el.text_key !== 'menu.title.logo' || el.part !== undefined || !el.box) return el;
+  const part = `art.title.lettering.${family}`;
+  const row: unknown = kit.parts[part];
+  const place = isRecord(row) ? row.in_word_box : undefined;
+  if (!has(part) || !Array.isArray(place) || place.length !== BOX.length || !place.every(Number.isFinite)) return el;
+  const [left, top, width, height] = place;
+  const { text_key: _word, ...rest } = el;
+  return { ...rest, part, box: [el.box[0]! + left, el.box[1]! + top, width, height] };
+}
+
 /**
- * A file with the Title's painting and its rider where the register holds them (`has`: a part of that name is
+ * A file with the Title's painting, lettering and rider where the register holds them (`has`: a part of that name is
  * in the register). The file given is not changed: the answer is a copy where anything was laid, the same file
  * where nothing was. A file that names neither comes back as it is. Where both are laid the rider's box is his
  * place on the painting (`pinned`, by the shares of his row in `kit`), not the file's.
@@ -152,6 +165,10 @@ function pinned(file: LayoutFile, has: (part: string) => boolean, kit: KitRegist
 export function withPaintings(file: LayoutFile, has: (part: string) => boolean, kit: KitRegister = COMMITTED): LayoutFile {
   let laid = false;
   const elements = file.elements.map((el): LayoutElement => {
+    if (file.screen_id === 'title') {
+      const cut = lettering(el, file.shape, has, kit);
+      if (cut !== el) { laid = true; return cut; }
+    }
     const part = rowOf(el, file.shape);
     if (part === null || el.part !== undefined || !has(part)) return el;
     laid = true;

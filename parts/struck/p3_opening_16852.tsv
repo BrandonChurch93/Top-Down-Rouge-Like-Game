@@ -1,0 +1,6 @@
+# Working pictures, not approval. The Title cut is measured for its own lettering box alone.
+title.99	built	tests/app/title-art.test.ts
+title.100	built	tests/app/title-art.test.ts
+title.103	gone	The old first_ride_starting field belongs to the layout catalogue only. Ride keeps the Title until the live run takes over (tests/app/title-entry-16852.test.ts).
+settings.170	built	tests/app/menu-landscape.test.ts
+settings.173	built	tests/ui/scroll-thumb.test.ts
