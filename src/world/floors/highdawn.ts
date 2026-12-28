@@ -4,6 +4,7 @@ import { mix32 } from '../../core/rng';
 import { settingWord } from '../../data/settings';
 import { frameInfo, lay } from '../sheets/pack';
 import { keepShare } from './layout';
+import { dawnCourt } from './dawn-court';
 
 const stone = 'floor-la8/base';
 const arc = 'floor-la8/arc';
@@ -72,11 +73,12 @@ export const paintHighdawn: WorldPainter = (item, sink) => {
   }
 
   if (!ring) return;
+  const spacing = dawnCourt(item, sink, ring);
   for (let k = 0; k < 4; k++) {
     const a = k * quarter;
     lay(sink, arc, ring.x, ring.y, 1, false, a);
     lay(sink, arc, ring.x, ring.y, 1.31, false, a, 0xffffff, 0.55);
-    for (const b of [a + 0.48, a + 1.09]) {
+    for (const b of [a + 0.48 + spacing, a + 1.09 - spacing]) {
       lay(sink, chain, ring.x + 4 * Math.cos(b), ring.y + 4 * Math.sin(b), 1, false, b + quarter);
     }
   }
