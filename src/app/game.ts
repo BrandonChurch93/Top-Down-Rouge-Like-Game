@@ -1827,7 +1827,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves,
     // before the review door reads the screen.
     // The menu landscape under Settings, Remap keys and the save's screens is that painting too; over a ride its
     // placeholder is left out and the screen stands on the stopped run (`overRide`; LR508 (2)(a)).
-    if (!plated) laid = riding === null ? withPaintings(laid, cut) : overRide(laid);
+    if (!plated) {
+      const home = !core.fixed() && (screen.id === 'main_menu' || (screen.id === 'title' && !screen.moment?.startsWith('first_ride')));
+      laid = riding === null ? withPaintings(laid, cut, kit.register, home ? saves?.account() : undefined) : overRide(laid);
+    }
     // The review door of the play copy lays its line, and on a fresh save's Title the way to Main, after the
     // screen's binder (src/app/review-door.ts); never on a screen opened from outside with its fixed state.
     if (!plated && !core.fixed() && core.review !== null) laid = core.review.lay(laid, screen, sibling);
