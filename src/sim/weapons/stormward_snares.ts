@@ -11,7 +11,7 @@
 // Projectile speed and pierce do nothing. A crit rolls for each foe of each snap, each bolt and each jump.
 import { proseNumber } from '../../data/index';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
-import { addShock, beat, beatJump, byNearThenOld, foes, hit, inCircle, nameOf, nearest, num, nums, ownList, row, send, show, strikeProps } from './frame';
+import { addShock, beatJump, byNearThenOld, foes, hit, inCircle, nameOf, nearest, num, nums, ownList, row, send, show, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { dropOnCooldown, spring } from './iron_snares';
 import type { Snare } from './iron_snares';

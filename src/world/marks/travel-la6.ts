@@ -2,7 +2,7 @@ import type { WorldSink } from '../../contracts/world';
 
 // Both strikes face down the live box. Keep every taper on its local axes:
 // at the start of a run even the black edge must fit the first sliver.
-function points(sink: WorldSink, x: number, y: number, angle: number, depth: number, width: number) {
+function points(sink: WorldSink, x: number, y: number, angle: number) {
   const c = Math.cos(angle), s = Math.sin(angle);
   return (tip: number, side: number, length: number, breadth: number, colour: number): void => {
     const u = tip - length / 2;
@@ -13,7 +13,7 @@ function points(sink: WorldSink, x: number, y: number, angle: number, depth: num
 /** Ember Wyrm S1/S4. The shorter outside talons spread at the braking rake. */
 export function swoopLA6(sink: WorldSink, x: number, y: number, angle: number, depth: number, width: number, t: number): void {
   if (!(depth > 0 && width > 0)) return;
-  const point = points(sink, x, y, angle, depth, width);
+  const point = points(sink, x, y, angle);
   const reach = Math.min(.55 * depth, .32 * width);
   const flare = Math.max(0, 4 * t - 3);
   for (const side of [-1, 1]) {
@@ -31,7 +31,7 @@ export function swoopLA6(sink: WorldSink, x: number, y: number, angle: number, d
 /** Ashen Tithe-Rider R3. The hound's ember jaws close around two bone fangs. */
 export function goreLA6(sink: WorldSink, x: number, y: number, angle: number, depth: number, width: number, t: number): void {
   if (!(depth > 0 && width > 0)) return;
-  const point = points(sink, x, y, angle, depth, width);
+  const point = points(sink, x, y, angle);
   const bite = Math.max(0, 3 * t - 2);
   const length = Math.min(.67 * depth, .37 * width);
   const tip = .46 * depth;
