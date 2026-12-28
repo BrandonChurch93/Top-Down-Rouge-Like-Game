@@ -337,12 +337,27 @@ describe('the fireball of each full circle (l.1137: "Each full circle hurls one 
     expect(burst.pics.some((p) => p.frame === `${FIREBALL_PART}/blast` && p.x === blast(LANDS + 1).x && p.y === blast(LANDS + 1).y)).toBe(true);
     for (const l of [flying, burst]) for (const p of l.pics) expect(p.frame.startsWith(`${COMET_PART}/`) || p.frame.startsWith(`${FLAIL_PART}/`)).toBe(false);
   });
-  it('is laid as the look `fireball` lays the same circle, picture for picture: one fireball in the game, not two', () => {
+  it('keeps the Fireball flight and fade, picture for picture', () => {
     const fire = weaponLines(book).find((x) => x.look === 'fireball')!;
-    for (const now of [CAST, CAST + WINDUP + 2, LANDS - 1, LANDS, LANDS + HIT - 1]) for (const area of [1, AREA_CAP]) {
+    for (const now of [CAST, CAST + WINDUP + 2, LANDS - 1, LANDS + HIT - 1]) for (const area of [1, AREA_CAP]) {
       const s = sink(now);
       fire.painter({ ...blast(now, {}, area), look: 'fireball' } as WorldItem, s.sink);
       expect(lay(blast(now, {}, area), now), `tick ${now} area ${area}`).toEqual(s.laid);
+    }
+  });
+  it('covers the full hit on landing, including a second landing away from the rider', () => {
+    const fire = weaponLines(book).find((x) => x.look === 'fireball')!;
+    for (const area of [1, 1.28, AREA_CAP]) for (const x of [-3.41257, 2]) {
+      const impact = blast(LANDS, { x, y: -6.52902, stateSince: CAST }, area);
+      const full = sink(LANDS + Math.floor(HIT / 2));
+      fire.painter({ ...impact, look: 'fireball' }, full.sink);
+      const frame = FIREBALL_PART + '/blast';
+      const expected = full.laid.pics.find(p => p.frame === frame)!;
+      for (const now of [LANDS, LANDS + 1]) {
+        const first = lay(impact, now).pics.find(p => p.frame === frame)!;
+        expect([first.x, first.y]).toEqual([impact.x, impact.y]);
+        expect([first.sx, first.sy]).toEqual([expected.sx, expected.sy]);
+      }
     }
   });
 });
