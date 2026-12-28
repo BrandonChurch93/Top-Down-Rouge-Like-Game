@@ -11,8 +11,7 @@ import { nameOf, words } from '../words';
 import { setLive } from './upgrades';
 import type { Step } from '../road';
 import { TURNED, showTurn, turnOf, turnView } from './g2/turn';
-import { standDye } from './g2/store-dye-stand';
-import { standHeraldry } from './g2/store-heraldry-stand';
+import { composedPicture } from '../item-art';
 import { headed } from './g2/row-ink';
 import { viewIn } from './g2/view';
 import { walleted } from './g2/wallet';
@@ -537,15 +536,27 @@ export const bind: Binder = (elements, ctx) => {
   columnBannered(inner, STOCK)(elements, ctx);
   if (!study) return;
 
-  // One display-only pass AFTER dressing, tags and any banner fit. The picture remains
-  // a child of the row; its clipped contents sit below the picked rim and any tag.
+  // Put the selected catalogue painting in the final well, after the wallet,
+  // picked rim, NEW tag and storage notice have taken their room.
   const shown = view ?? newSaveView(tab);
   const dressWell = (well: LayoutElement, id: string, turn: number, tag?: number[], cap?: number) => {
-    if (heraldry) return standHeraldry(well, id, turn, cap);
-    // Original Colours shows the set on offer, not the armour or dye being worn.
-    if (tab === 'armour') return standDye(well, 'dye_default', id, turn, tag, cap);
-    const cloth = tab === 'horse_cloth' ? { id, mount: shown.wornMount ?? 'mount_destrier' } : undefined;
-    standDye(well, cloth ? shown.wornDye ?? 'dye_default' : id, shown.wornArmour, turn, tag, cap, cloth);
+    if (!well.box) return;
+    const look = id === 'dye_default' ? shown.wornArmour ?? 'armour_default' : id;
+    well.picture = composedPicture(look);
+    well.fit = 'contain';
+    delete well.crop;
+    const [x, y, w, height] = well.box;
+    const h = cap !== undefined && cap > 0 ? Math.min(height, cap) : height;
+    if (tag && tag[0] < x + w && tag[1] < y + h && tag[0] + tag[2] > x && tag[1] + tag[3] > y) {
+      const left = tag[0] - x, below = y + h - tag[1] - tag[3];
+      if (left > 0 && left * h >= w * below) well.box = [x, y, left, h];
+      else if (below > 0) well.box = [x, y + h - below, w, below];
+    } else {
+      // Keep the art grounded as a turn moves the display around the plinth.
+      const angle = turn * Math.PI / 180;
+      const scale = 0.92 + 0.08 * Math.cos(angle);
+      well.box = [x + w * (1 - scale) / 2 + w * 0.035 * Math.sin(angle), y + h * (1 - scale), w * scale, h * scale];
+    }
   };
   for (const tile of tilesOf(elements)) {
     const id = idOn(tile), picture = kids(tile).find(k => k.picture !== undefined);

@@ -243,7 +243,17 @@
     "assets-src/ui-kit/original/takes/tool_icons_sheet_t1.png": "cd48b84abdee68ab0cfbd63588641aebef92addfc81f7518e39a3689a5f11000",
     "assets-src/ui-kit/original/takes/tool_round_sheet_t1.png": "0cc986d1413ec8a63c627172320317bbf27718bc8b6a0e35891593893e191178",
     "assets-src/ui-kit/original/tooltip.plate.webp": "95f0fb3de9920641a9f0d1bbf9dd2a15abde40efa20b13528b375e96c2791b80",
-    "assets-src/ui-kit/original/tooltip.pointer.webp": "fbc7bac744b9188f503a513ea7bc07e2b76dfe8bc183623d923f24c779600f6f"
+    "assets-src/ui-kit/original/tooltip.pointer.webp": "fbc7bac744b9188f503a513ea7bc07e2b76dfe8bc183623d923f24c779600f6f",
+    "assets-src/ui-kit/stall/art.stall.computer.webp": "d0309dd74040b4fcc778cfa5313678857ba9e7a6b4c74a323cae7bd4e7e1831f",
+    "assets-src/ui-kit/stall/art.stall.ipad.webp": "09cb7d1a6683ec09f2d79211db4a55acd7d913319feca2ace61c21ce70a502bf",
+    "assets-src/ui-kit/stall/art.stall.upright_phone.webp": "887ade9796cf9486f9e355bc00a4e76a5955ac85e17c96448b97e67dc344e4a0",
+    "assets-src/ui-kit/stall/art.stall.sideways_phone.webp": "bb7406998d75d5588c2058244eeb826996a5de94b183a8819e949dc8946fdfec",
+    "assets-src/ui-kit/forge/art.forge.wide.webp": "0759a11ab433426ef96a9f51ae0b7be5ae20f1d4f796bdc82cbee205aeb376ed",
+    "assets-src/ui-kit/forge/art.forge.ipad.webp": "c865a46ceb6fd4620607bcb1d1e64dd5a8ea8726b32874d206fe9a674e0a6825",
+    "assets-src/ui-kit/forge/art.forge.upright.webp": "02b707d5944312863b5e135957978562dfb76d2226c2ff4baa0cf2bfadee7900",
+    "assets-src/ui-kit/forge/art.forge.sideways.webp": "b75218cbc5eae22018e0a26fe799e58178c12395f6d5f4d1029e1ac39b6be2da",
+    "assets-src/ui-kit/forge/art.forge_card.ipad.webp": "11e1ffd8f73d6866fbd637ffa6d8012518295b07ab63dfe05e3e0cbad995a1e3",
+    "assets-src/ui-kit/forge/art.forge_card.computer.webp": "72cbdfbbf36ff934a9b1f7d7ca09e3f8865a5012d7cfc3c20b8c16d21054fdb9"
   },
   "fonts": {
     "display": {
@@ -10507,6 +10517,228 @@
         "settings"
       ],
       "hold": "over"
+    },
+    "art.stall.computer": {
+      "file": "kit/art.stall.computer.webp",
+      "size": [
+        1080,
+        387
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1080,
+        "h": 387
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/stall/art.stall.computer.webp",
+      "hold": "menus",
+      "window": "computer",
+      "asked_by": [
+        "stable"
+      ]
+    },
+    "art.stall.ipad": {
+      "file": "kit/art.stall.ipad.webp",
+      "size": [
+        874,
+        518
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 874,
+        "h": 518
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/stall/art.stall.ipad.webp",
+      "hold": "menus",
+      "window": "ipad",
+      "asked_by": [
+        "stable"
+      ]
+    },
+    "art.stall.upright_phone": {
+      "file": "kit/art.stall.upright_phone.webp",
+      "size": [
+        993,
+        582
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 993,
+        "h": 582
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/stall/art.stall.upright_phone.webp",
+      "hold": "menus",
+      "window": "upright_phone",
+      "asked_by": [
+        "stable"
+      ]
+    },
+    "art.stall.sideways_phone": {
+      "file": "kit/art.stall.sideways_phone.webp",
+      "size": [
+        1101,
+        669
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1101,
+        "h": 669
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/stall/art.stall.sideways_phone.webp",
+      "hold": "menus",
+      "window": "sideways_phone",
+      "asked_by": [
+        "stable"
+      ]
+    },
+    "art.forge.wide": {
+      "file": "kit/art.forge.wide.webp",
+      "size": [
+        1281,
+        721
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1281,
+        "h": 721
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/forge/art.forge.wide.webp",
+      "hold": "over",
+      "window": "computer",
+      "asked_by": [
+        "buy_confirm",
+        "refund_confirm",
+        "upgrades"
+      ]
+    },
+    "art.forge.ipad": {
+      "file": "kit/art.forge.ipad.webp",
+      "size": [
+        1366,
+        1025
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1366,
+        "h": 1025
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/forge/art.forge.ipad.webp",
+      "hold": "over",
+      "window": "ipad",
+      "asked_by": [
+        "buy_confirm",
+        "refund_confirm",
+        "upgrades"
+      ]
+    },
+    "art.forge.upright": {
+      "file": "kit/art.forge.upright.webp",
+      "size": [
+        787,
+        1705
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 787,
+        "h": 1705
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/forge/art.forge.upright.webp",
+      "hold": "over",
+      "window": "upright_phone",
+      "asked_by": [
+        "buy_confirm",
+        "refund_confirm",
+        "upgrades"
+      ]
+    },
+    "art.forge.sideways": {
+      "file": "kit/art.forge.sideways.webp",
+      "size": [
+        1705,
+        787
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1705,
+        "h": 787
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/forge/art.forge.sideways.webp",
+      "hold": "over",
+      "window": "sideways_phone",
+      "asked_by": [
+        "buy_confirm",
+        "refund_confirm",
+        "upgrades"
+      ]
+    },
+    "art.forge_card.ipad": {
+      "file": "kit/art.forge_card.ipad.webp",
+      "size": [
+        792,
+        256
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 792,
+        "h": 256
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/forge/art.forge_card.ipad.webp",
+      "hold": "over",
+      "window": "ipad",
+      "asked_by": [
+        "buy_confirm",
+        "refund_confirm",
+        "upgrades"
+      ]
+    },
+    "art.forge_card.computer": {
+      "file": "kit/art.forge_card.computer.webp",
+      "size": [
+        406,
+        156
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 406,
+        "h": 156
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "from": "assets-src/ui-kit/forge/art.forge_card.computer.webp",
+      "hold": "over",
+      "window": "computer",
+      "asked_by": [
+        "buy_confirm",
+        "refund_confirm",
+        "upgrades"
+      ]
     }
   },
   "by_code": {

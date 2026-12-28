@@ -1405,6 +1405,17 @@ export const CHEST_GROUND = { screen: 'chest', says: 'play', lays: 'chest' } as 
  * element makes its contents part of the page's composition key (src/app/game.ts, refresh). */
 export interface InterruptedDim extends LayoutElement { interrupted?: LayoutFile }
 
+const FORGE_CUT = { computer: 'wide', ipad: 'ipad', sideways_phone: 'sideways', upright_phone: 'upright' };
+
+function menuScene(file: LayoutFile, name: string): string | undefined {
+  if (file.screen_id === 'UI76' && name === 'PLACEHOLDER stall backdrop') return `art.stall.${file.shape}`;
+  if (file.screen_id === 'upgrades' || file.screen_id === 'buy_confirm' || file.screen_id === 'refund_confirm') {
+    if (name.startsWith('PLACEHOLDER backdrop owed: the forge ')) return `art.forge.${FORGE_CUT[file.shape]}`;
+    if (name.startsWith('PLACEHOLDER ART OWED: forge art,')) return `art.forge_card.${file.shape}`;
+  }
+  return undefined;
+}
+
 export function compose(carried: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
   const shade: InterruptedDim | undefined = carried.elements[0];
   const under = shade?.interrupted;
@@ -1610,6 +1621,11 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
       return;
     }
     laidLate = null;
+    // Only the full forge covers the viewport. The stall and forge inset follow
+    // their panel, including its frame and controls, on non-reference windows.
+    const scene = top && !el.part && el.name.startsWith('PLACEHOLDER ') ? menuScene(carried, el.name) : undefined;
+    const painting = scene && options.cut?.(scene) ? scene : undefined;
+    if (painting) el = { ...el, bleed: painting.startsWith('art.forge.'), children: undefined, stroke: undefined };
     // A DEPTH BEGINS HERE (`depth`, a binder's): what waited for it is laid first, then the element's own.
     const depthAt = items.length;
     if (el.depth !== undefined) meet(el.depth);
@@ -1723,7 +1739,7 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
       const inkOf = off ? deadLabel(state) : labelled ? above.label : null;
       // A stepper that names no part is the stepper's plate (STEPPER_PLATE).
       // A picture that stands in for a piece the kit has cut is that piece (`standInPart`).
-      let stoodIn = el.part === undefined ? standInPart(el.picture, options.cut) : undefined;
+      let stoodIn = painting ?? (el.part === undefined ? standInPart(el.picture, options.cut) : undefined);
       // KIT 186: the finale can still have the ended ride behind it. Resolve its
       // ground here, not just on the menu path, including the Credits after it.
       if (top && el.part === undefined && el.name === 'PLACEHOLDER backdrop owed: the Ending painting'

@@ -111,7 +111,7 @@ export interface LevelScene {
    * the scene depends on: what `listedBars` and `pictureCamera` hand is the one memory it moves, and the
    * scene reads it in no picture.
    */
-  draw(state: State, alpha: number): void;
+  draw(state: State, alpha: number, outfit?: Readonly<Record<string, string>>): void;
   /**
    * Reduce motion on or off, the scene's own side of the player's option (game-plan/BALANCE-feel.md, l.178;
    * game-plan/GAME-PLAN-settings.md, l.95 to l.97): what the scene itself moves (the zoom's ease to a ring and back, drawn

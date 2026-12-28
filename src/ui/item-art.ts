@@ -50,6 +50,11 @@ export const SUPPLY_IDS: ReadonlySet<string> = new Set(SUPPLY_KINDS.map(supplyOf
  */
 const CUT = /_\d+$/;
 
+// Only the cosmetic catalogue has standalone outfit plates. Weapon purchases
+// must still resolve through the item art, not this shop-specific directory.
+const outfitIds = new Set(dataTableIds('store').filter(id =>
+  /^(armour|dye|banner|card_frame|horse_cloth)_/.test(id)));
+
 /** The address of an item's picture in the site. */
 export const itemAddress = (id: string): string => `${ITEMS_AT}${id}${KIND}`;
 
@@ -136,6 +141,11 @@ export interface ArtLaid { address: string; fit: PictureFit; anchor?: PictureSpo
  * has no spot (SCHEMA.md l.96: "for `cover`"), and a word that is no spot of the schema is not handed on.
  */
 export function artLaid(el: { name?: string; picture?: string; crop?: unknown; fit?: string; anchor?: unknown }, screen?: string): ArtLaid | null {
+  if ((screen === 'store' || screen === 'buy_confirm' || screen === 'outfitter') &&
+      el.picture?.startsWith(COMPOSED_AT) && el.picture.endsWith(KIND)) {
+    const id = el.picture.slice(COMPOSED_AT.length, -KIND.length).replace(CUT, '');
+    if (outfitIds.has(id)) return { address: `assets/outfit/${id}.webp`, fit: FIT_WHOLE };
+  }
   // Only the World Map binder supplies these already-packed addresses. Neither the menu rows nor the
   // save-card thumbnails serve the realm; all other layouts keep the ordinary picture lookup below.
   if (screen === 'world_map' && el.picture !== undefined &&

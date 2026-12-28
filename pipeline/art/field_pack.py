@@ -4,6 +4,7 @@
 
 With no arguments, visit la2 through la8. Missing sources are not deletions:
 keep their existing atlas pixels for sparse or staggered deliveries.
+Chiefs ending in _phase2 or _phase3 share their base look's anchor, not its sheet.
 """
 import argparse
 import hashlib
@@ -21,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 LANDS = tuple(f"la{n}" for n in range(2, 9))
 CAPS = {"regular": 192, "chiefs": 320}
 PAD = 3
+PHASES = ("_phase2", "_phase3")
 
 
 def digest(data):
@@ -71,47 +73,81 @@ def build(root, land):
     source = root / "assets-src" / part
     dest = root / "public/assets" / land
     meta = dest / "pack.json"
-    target = dest / (part + ".webp")
     pack = json.loads(meta.read_text())
     if pack["pack"] != land or pack["format"] != "webp":
         raise ValueError(f"unexpected pack: {meta}")
-    sheets = pack["sheets"]
-    index = next((i for i, s in enumerate(sheets) if s["file"] == target.name), len(sheets))
-    old = {k: f for k, f in pack["frames"].items() if k.startswith(part + "/")}
-    if any((f["sheet"] == index) != (k in old) for k, f in pack["frames"].items()):
-        raise ValueError(f"{part}: shared or mismatched sheet index")
     dedicated = {r["look"] for r in pack["looks"] if r["kind"] == "enemy"}
     groups = json.loads((root / "src/data/catalogue.json").read_text())["groups"]
     known = {key for name, group in groups.items()
              if name.startswith(f"Bestiary / {land.upper()}:") for key in group["items"]}
-    images, paths, hashes = {}, {}, {}
+    ordinary, phases = {}, {}
     for folder, cap in CAPS.items():
         for path in sorted((source / folder).glob("*.png")):
             look = path.stem
-            if look not in known:
+            phase = folder == "chiefs" and look.endswith(PHASES)
+            base = look.rsplit("_", 1)[0] if phase else look
+            if base not in known:
                 raise ValueError(f"unknown {land} enemy: {look}")
-            if look in dedicated:
+            if not phase and look in dedicated:
                 continue
             key = f"{part}/{look}"
-            if key in images:
+            if key in ordinary or key in phases:
                 raise ValueError(f"duplicate field look: {look}")
-            data = path.read_bytes()
-            with Image.open(io.BytesIO(data), formats=["PNG"]) as img:
-                rgba = img.convert("RGBA")
-            alpha = rgba.getchannel("A")
-            if alpha.getextrema()[0] or not alpha.getbbox():
-                raise ValueError(f"expected transparent cutout: {path}")
-            # The source canvas defines the foot position. Never recenter a weapon or tail.
+            inputs = phases if phase else ordinary
+            inputs[key] = (path, cap)
+
+    writes = {}
+    count = 0
+    for is_phase, inputs in ((False, ordinary), (True, phases)):
+        target = dest / (part + ("-phases.webp" if is_phase else ".webp"))
+        count += build_sheet(root, pack, part, target, inputs, is_phase, dedicated, writes)
+    if not writes:
+        return count
+    pack["memoryBytes"] = sum(4 * s["width"] * s["height"] for s in pack["sheets"])
+    for target, data in writes.items():
+        if data is not None:
+            replace(target, data)
+    replace(meta, (json.dumps(pack, indent=1, ensure_ascii=False) + "\n").encode())
+    for target, data in writes.items():
+        if data is None:
+            target.unlink(missing_ok=True)
+    return count
+
+
+def build_sheet(root, pack, part, target, inputs, is_phase, dedicated, writes):
+    sheets = pack["sheets"]
+    index = next((i for i, s in enumerate(sheets) if s["file"] == target.name), len(sheets))
+    old = {k: f for k, f in pack["frames"].items()
+           if k.startswith(part + "/") and k.endswith(PHASES) == is_phase}
+    if any((f["sheet"] == index) != (k in old) for k, f in pack["frames"].items()):
+        raise ValueError(f"{target.name}: shared or mismatched sheet index")
+    images, paths, hashes = {}, {}, {}
+    for key, (path, cap) in inputs.items():
+        data = path.read_bytes()
+        with Image.open(io.BytesIO(data), formats=["PNG"]) as img:
+            rgba = img.convert("RGBA")
+        alpha = rgba.getchannel("A")
+        if alpha.getextrema()[0] or not alpha.getbbox():
+            raise ValueError(f"expected transparent cutout: {path}")
+        # Never recenter a weapon or tail. The Archon's 510px standing canvas
+        # sets both poses' scale; capping the kneeling wings would shrink the body.
+        if is_phase and key.rsplit("_", 1)[0] == "field-la8/enemy_la8_the_dawn_archon":
+            height = pack["frames"][key.rsplit("_", 1)[0]]["h"]
+            size = tuple(round(v * height / 510) for v in rgba.size)
+            rgba = rgba.resize(size, Image.Resampling.LANCZOS)
+        else:
             rgba.thumbnail((cap, cap), Image.Resampling.LANCZOS)
-            images[key] = rgba
-            paths[key] = path.relative_to(root).as_posix()
-            hashes[paths[key]] = digest(data)
+        images[key] = rgba
+        paths[key] = path.relative_to(root).as_posix()
+        hashes[paths[key]] = digest(data)
 
     missing = [k for k in old if k not in images and k.split("/")[1] not in dedicated]
     if missing:
         data = target.read_bytes()
         if digest(data) != sheets[index]["sha256"]:
             raise ValueError(f"cannot preserve missing sources: damaged {target}")
+        if len(missing) == len(old) and not images:
+            return len(old)
         with Image.open(io.BytesIO(data)) as prev:
             for key in missing:
                 f = old[key]
@@ -123,6 +159,8 @@ def build(root, land):
         return 0
 
     for key, frame in old.items():
+        if key in images and frame["from"] == [paths[key]]:
+            continue
         del pack["frames"][key]
         for filename in frame["from"]:
             for table in ("sources", "originals"):
@@ -134,28 +172,27 @@ def build(root, land):
         for key in sorted(images):
             x, y = points[key]
             fw, fh = images[key].size
+            anchor = pack["frames"][key.rsplit("_", 1)[0]] if is_phase else {"ax": 0.5, "ay": 1}
             pack["frames"][key] = dict(sheet=index, x=x, y=y, w=fw, h=fh,
                                        wL=round(fw / px, 6), hL=round(fh / px, 6),
-                                       ax=0.5, ay=1, **{"from": [paths[key]]})
+                                       ax=anchor["ax"], ay=anchor["ay"], **{"from": [paths[key]]})
         for table in ("sources", "originals"):
             pack[table].update(sorted(hashes.items()))
         # No group or look row: hold with the land, let the field painter select by look.
         sheets[index:index + 1] = [dict(file=target.name, width=w, height=h,
                                         bytes=len(data), sha256=digest(data))]
-        replace(target, data)
+        writes[target] = data
     else:
         # Every prior fallback now has a dedicated painter. Preserve other sheet references.
-        del pack["parts"][part]
+        if not any(k.startswith(part + "/") for k in pack["frames"]):
+            del pack["parts"][part]
         sheets.pop(index)
         for f in pack["frames"].values():
             if f["sheet"] > index:
                 f["sheet"] -= 1
         for group in pack.get("groups", {}).values():
             group["sheets"] = [i - (i > index) for i in group["sheets"]]
-    pack["memoryBytes"] = sum(4 * s["width"] * s["height"] for s in sheets)
-    replace(meta, (json.dumps(pack, indent=1, ensure_ascii=False) + "\n").encode())
-    if not images:
-        target.unlink(missing_ok=True)
+        writes[target] = None
     return len(images)
 
 

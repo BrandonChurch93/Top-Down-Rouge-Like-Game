@@ -12,6 +12,7 @@ import type { GraphicsContext, Renderer, WebGLRenderer } from 'pixi.js';
 import type { LevelLight, LevelLightView, LevelScene, SceneDiagnostic, SceneStandIn } from '../../contracts/level-scene';
 import type { CapRowName, SimEvent, State } from '../../sim/contract/index';
 import { SceneModel, shareOf } from './model';
+import { RiderOutfit } from '../../world/rider/outfit';
 import type { Camera, ListedBar, WindowBox } from './model';
 import type { PropSignal } from './prop-sounds';
 import { makeDynamicShape, makeStaticShapes } from './shapes';
@@ -366,6 +367,7 @@ export class LevelView implements LevelScene {
   private into: Layer = this.world;
   private readonly frame = new Graphics();
   private readonly model = new SceneModel();
+  private readonly outfit = new RiderOutfit();
   private readonly shapes: Record<StaticShape, GraphicsContext> = makeStaticShapes();
   private readonly dynamic = new Map<string, GraphicsContext>();
   /** The made shapes the last picture asked for, by their key: the ones that stand when the others are let go. */
@@ -1061,7 +1063,8 @@ export class LevelView implements LevelScene {
     return this.model.held(look, form);
   }
 
-  draw(state: State, alpha: number): void {
+  draw(state: State, alpha: number, outfit?: Readonly<Record<string, string>>): void {
+    this.outfit.wear(outfit);
     if (this.width === 0) throw new Error('The scene was asked for a picture before resize() gave it the canvas');
     // A context made again since the last picture: the cap's program is gone with the old one (warmCap).
     const contexts = contextsTold();
@@ -2015,7 +2018,7 @@ export class LevelView implements LevelScene {
       this.piece(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add, -Infinity, -Infinity, Infinity, Infinity, bend, flat);
       return;
     }
-    const texture = frameOf(name);
+    const texture = this.outfit.frame(name, frameOf(name));
     // A frame the register does not hold is not drawn (a painter is registered only once its frames stand).
     if (!texture || !(texture.width > 0) || !(texture.height > 0)) return;
     if (this.run && this.keeping) this.keep(1, name, x, y, sx, sy, rot, tint, alpha, 0, 0, ax, ay, add, flat, 0, 0, 0, 0);
@@ -2152,7 +2155,7 @@ export class LevelView implements LevelScene {
    */
   private piece(name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean, x0: number, y0: number, x1: number, y1: number, bend?: PictureBend, flat = false): void {
     if (sx === 0 || sy === 0 || alpha <= 0) return;
-    const texture = frameOf(name);
+    const texture = this.outfit.frame(name, frameOf(name));
     if (!texture || !(texture.width > 0) || !(texture.height > 0)) return;
     const seated = bend?.seated && (bend.dx !== 0 || bend.dy !== 0);
     if (texture.rotate !== 0 && !seated) {
@@ -2447,6 +2450,7 @@ export class LevelView implements LevelScene {
     this.smokeCap.drop();
     this.warmGround.drop();
     this.root.destroy({ children: true });
+    this.outfit.clear();
     // The places' own textures (piece): windows on the packs' sheets, which are not this view's to destroy.
     for (const own of [this.world, this.ghost]) for (const layer of layersOf(own)) for (const cut of layer.cuts) if (cut) cut.destroy(false);
     for (const ctx of Object.values(this.shapes)) ctx.destroy();
