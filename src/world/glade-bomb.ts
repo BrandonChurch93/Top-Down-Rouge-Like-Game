@@ -1,0 +1,99 @@
+import type { WorldItem, WorldSink } from '../contracts/world';
+import { kitCardNumber, kitNumber, settingNumber } from '../data/index';
+import { TRAMPLE_KEY } from '../sim/boss/bombardier-la7';
+import { ticksOf, type State } from '../sim/contract/index';
+import { KEGS, kegLobAt } from './effects/kegs';
+
+type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown'> & { readonly kind: string };
+const ink = 0x1b101a, rust = 0x983f19, ochre = 0xe8942e, bone = 0xffe4af;
+const turn = 2 * Math.PI;
+
+// The Duchess's hem caps: a russet bonnet over a fluted ivory underside.
+function cap(sink: WorldSink, x: number, y: number, r: number, angle: number, cracks = -1) {
+  const c = Math.cos(angle), s = Math.sin(angle);
+  function oval(u: number, v: number, w: number, h: number, colour: number, tilt = 0) {
+    sink.add('disc', x + r * (u*c - v*s), y + r * (u*s + v*c), w*r, h*r, angle + tilt, colour, 1);
+  }
+  oval(0, 0, 1, .74, ink);
+  oval(0, .57, .31, .47, ink);
+  oval(0, .56, .19, .37, bone);
+  oval(0, -.02, .9, .62, rust);
+  oval(-.06, -.14, .74, .47, ochre);
+  oval(0, .28, .96, .33, ink);
+  oval(0, .28, .84, .23, bone);
+  for (let i = -2; i <= 2; i++) oval(i*.25, .28, .042, .19, 0x98603d, i*.38);
+  oval(-.34, -.35, .18, .1, bone, -.45);
+  oval(.38, -.22, .09, .075, bone);
+  if (cracks < 0) return;
+  // The Great Cap stays planted. Three seams light in the same order as
+  // the kit's audible taps; no extra fuse or ring on the ground.
+  for (let i = 0; i < 3; i++) {
+    const u = (i - 1) * .42;
+    for (const edge of [true, false]) {
+      const colour = edge ? ink : i < cracks ? 0xffed78 : 0x70341c;
+      const wide = (edge ? .15 : .076) * r;
+      sink.add('box', x + u*r, y - .37*r, .36*r, wide, 1.92, colour, 1);
+      sink.add('box', x + u*r, y - .10*r, .32*r, wide, 1.17, colour, 1);
+    }
+  }
+}
+
+function puffball(sink: WorldSink, x: number, y: number, r: number, spin: number) {
+  sink.add('disc', x, y, r, r, 0, ink, 1);
+  sink.add('disc', x, y, .91*r, .91*r, 0, rust, 1);
+  sink.add('disc', x-.06*r, y-.09*r, .81*r, .78*r, 0, ochre, 1);
+  sink.add('disc', x-.12*r, y-.24*r, .67*r, .56*r, -.46, bone, 1);
+  for (let i = 0; i < 7; i++) {
+    const a = spin + i*turn/7, d = r*(i % 2 ? .43 : .68);
+    const px = x + d*Math.cos(a), py = y + d*Math.sin(a);
+    sink.add('disc', px, py, .115*r, .16*r, a, rust, 1);
+    sink.add('disc', px, py, .06*r, .09*r, a, ink, 1);
+  }
+}
+
+export function gladeBomb(state: State, it: Bomb, sink: WorldSink): boolean {
+  const fight = state.boss;
+  if (it.kind !== 'burst' || fight?.stage !== 'fight' || !fight.own[TRAMPLE_KEY] ||
+      it.form === 'shadow' || !(it.size > 0)) return false;
+  const { x, y, size, angle, look } = it;
+  const still = state.options?.reduceMotion;
+  const t = Math.max(0, Math.min(1, it.t));
+  if (look === 'keg_lob') {
+    const up = KEGS.pawRadii * settingNumber('enemy_boss_body_radius_L');
+    const at = kegLobAt({ id: it.id, from: { x: it.x2, y: it.y2, up }, to: { x, y }, ringL: size, share: t });
+    cap(sink, at.x, at.y, .25*size*at.scale, still ? 0 : at.rot);
+  } else if (look === 'keg_roll') {
+    const cx = x - Math.cos(angle)*size, cy = y - Math.sin(angle)*size;
+    const spin = still ? 0 : (it.flown ?? 0) / size;
+    sink.add('disc', cx, cy, size, .44*size, 0, ink, .45);
+    puffball(sink, cx, cy - size*(2*KEGS.rollLift + .07*Math.sin(3*spin)), size, spin);
+  } else if (look === 'keg_set') {
+    const r = size * (still ? .25 : .18 + .11*t);
+    sink.add('disc', x, y, 1.12*r, .45*r, 0, ink, .45);
+    if (t < .34) cap(sink, x, y - .83*r, r, 0);
+    else puffball(sink, x, y - .68*r, r, 0);
+  } else if (look === 'great_barrel') {
+    const r = size*.27;
+    const count = kitNumber('Bo4', 'Tell', 'count');
+    const every = ticksOf(kitCardNumber('Bo4', 'Tell', 'time_s'));
+    const ring = state.hazards.find(h => h.id === it.id);
+    const left = ring ? ring.liveAt - state.clock.tick : (1-t)*ticksOf(settingNumber('bombardier.barrel.tell_s'));
+    const lit = Math.max(0, Math.min(count, count + 1 - Math.ceil(left/every)));
+    sink.add('disc', x, y, 1.1*r, .42*r, 0, ink, .45);
+    cap(sink, x, y - .68*r, r, 0);
+    cap(sink, x, y - 1.42*r, .87*r, 0, lit);
+  } else if (look === 'keg_blast' || look === 'great_burst') {
+    // Puffs separate away from the centre so a missed cap's trample bud
+    // can be seen immediately. Never alter the bud list or the danger rim.
+    const n = look === 'great_burst' ? 13 : 9;
+    for (let i = 0; i < n && t < 1; i++) {
+      const a = turn*(i + .13*it.id)/n, c = Math.cos(a), s = Math.sin(a);
+      const d = size*(still ? .53 : .32 + .36*Math.sqrt(t));
+      const r = size*(i % 2 ? .13 : .19);
+      sink.add('disc', x+d*c, y+d*s, r, .78*r, a, rust, .68*(1-t));
+      sink.add('disc', x+d*c, y+d*s-.22*r, .92*r, .64*r, a, ochre, .94*(1-t));
+      sink.add('disc', x+(d+r)*c, y+(d+r)*s, .22*r, .22*r, 0, bone, 1-t);
+    }
+  } else return false;
+  return true;
+}
