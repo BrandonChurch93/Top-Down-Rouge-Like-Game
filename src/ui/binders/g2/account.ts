@@ -31,6 +31,8 @@ export interface Kept {
   receipts: Readonly<Record<string, Pick<Receipt, 'level'> & Partial<Pick<Receipt, 'mount_awarded_id' | 'evidence'>>>>;
   /** How many rides the profile has begun. */
   rides: Account['rides'];
+  /** Last ride begun, including a replay parked before it earned a receipt. */
+  last_land?: Account['last_land'];
   /** The earned presentations not yet seen, as the save keeps them; not named: none. */
   pending?: Readonly<Account['pending']>;
   /** The saved ride, where the app has one; not a key of the account save. */
@@ -95,12 +97,10 @@ export function clearedOf(account: Kept): Record<number, number> {
   return cleared;
 }
 
-/**
- * The land last ridden, by its number, or null where no run is settled. PICK (game-plan/SCREENS-menus.md
- * l.499 puts the knight on the land last ridden; the account names none, a HOLE of it): the newest
- * receipt's level is read, the receipts taken in the order they are kept.
- */
+/** Older profiles may only have the level on their last settlement. */
 export function lastLand(account: Kept): number | null {
+  const ridden = LANDS.find(l => l.code === account.last_land);
+  if (ridden) return ridden.number;
   const level = Object.values(account.receipts).at(-1)?.level;
   if (level === undefined) return null;
   return LANDS.find((l) => l.code === level.slice(0, level.lastIndexOf('.')))?.number ?? null;
