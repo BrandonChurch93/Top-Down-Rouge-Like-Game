@@ -37,8 +37,8 @@
    553
   ],
   "dreadlie-1": [
-   950,
-   966
+   1176,
+   1189
   ]
  },
  "canvases": {
@@ -51,7 +51,7 @@
   "dreadlie": {
    "width": 1700,
    "height": 1000,
-   "footX": 700,
+   "footX": 1000,
    "footY": 900
   }
  },

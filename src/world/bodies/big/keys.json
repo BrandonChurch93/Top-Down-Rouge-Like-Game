@@ -472,7 +472,9 @@
     "open": 2,
     "entry": 4,
     "escape": 3,
-    "death": 4
+    "death": 4,
+    "cart": 1,
+    "crown": 1
    }
   },
   "body-la7-giant-redcap-cutthroat": {

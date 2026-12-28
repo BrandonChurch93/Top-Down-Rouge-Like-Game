@@ -49,7 +49,7 @@ export const PAINTED: readonly { readonly id: string; readonly pack: string; rea
   // gait, cards turn on `elite` alone), held by tests/world/bodies/forms.test.ts. As a guard of the Keep's
   // Warlord (src/sim/boss/warlord.ts l.75: Swarmer, Pack Flanker, Heavy Shieldbearer) the Boar Raider, the Hound
   // and the Ogre-Knight are `helper`s.
-  { id: 'enemy_la1_ogre_knight', pack: 'la1', part: 'body-la1-ogre-knight', forms: ['regular', 'event', 'helper'] },
+  { id: 'enemy_la1_ogre_knight', pack: 'la1', part: 'body-la1-ogre-knight', forms: ['regular', 'event', 'helper'], further: [{ part: 'body-la1-ogre-knight-tougher', forms: ['regular'] }] },
   { id: 'enemy_la1_boar_raider', pack: 'la1', part: 'body-la1-boar-raider-elite', forms: ['elite'], elite: true },
   { id: 'enemy_la1_gargoyle_hound', pack: 'la1', part: 'body-la1-gargoyle-hound-elite', forms: ['elite'], elite: true },
   { id: 'enemy_la1_ogre_knight', pack: 'la1', part: 'body-la1-ogre-knight-elite', forms: ['elite'], elite: true },
@@ -75,7 +75,7 @@ export const PAINTED: readonly { readonly id: string; readonly pack: string; rea
   // (ENEMIES-rosters.md, the same entry, `First met: Level 3`.) In the three forms, as the Ogre-Knight.
   // NOT THIS PAINTER'S: the charge lane and its band (marks of the ground) and the dust at his feet
   // (game-plan/ENEMIES-behaviours.md l.209: "Paint dust at the feet separately from the body").
-  { id: 'enemy_la1_battering_rammer', pack: 'la1', part: 'body-la1-battering-rammer', forms: ['regular', 'event', 'helper'] },
+  { id: 'enemy_la1_battering_rammer', pack: 'la1', part: 'body-la1-battering-rammer', forms: ['regular', 'event', 'helper'], further: [{ part: 'body-la1-battering-rammer-tougher', forms: ['regular'] }] },
   // THE SIEGE SAPPER, after the lines that stood. The lead's order of Dec 5, 2026, 3:44 AM MT and his yes to the
   // look of 8:24 AM MT. A 1x regular of Light health at a Run (game-plan/ENEMIES-rosters.md, Land 1, 5. Siege
   // Sapper), on the regular's column of the clip table, with the one card of his role `Lit Fuse, Sapper`
@@ -93,7 +93,7 @@ export const PAINTED: readonly { readonly id: string; readonly pack: string; rea
   // down over the dive (clip.ts, flightOf; regular.ts), and idles on its six wingbeats (its part holds no idle key).
   // In the three forms, as the Ogre-Knight.
   // NOT THIS PAINTER'S: the landing ring of the Dive (a mark of the ground). The shadow under it is the shared one.
-  { id: 'enemy_la1_rookery_gargoyle', pack: 'la1', part: 'body-la1-rookery-gargoyle', forms: ['regular', 'event', 'helper'] },
+  { id: 'enemy_la1_rookery_gargoyle', pack: 'la1', part: 'body-la1-rookery-gargoyle', forms: ['regular', 'event', 'helper'], further: [{ part: 'body-la1-rookery-gargoyle-tougher', forms: ['regular'] }] },
   // THE CAMP LOOTER, after the lines that stood. The lead's order of Dec 5, 2026, 3:44 AM MT and his yes to the
   // look of 1:52 PM MT ("Picks 1 to 4 all YES"). A 1x regular of Light health at a Run that bursts into a Sprint
   // when chased (game-plan/ENEMIES-rosters.md, Land 1, 10. Camp Looter, l.115), on the regular's column of the clip
@@ -102,7 +102,7 @@ export const PAINTED: readonly { readonly id: string; readonly pack: string; rea
   // BodyClips.burst), read off the speed the scene hands; no key of its own. No coin in the air on any key.
   // In the three forms, as the Ogre-Knight.
   // NOT THIS PAINTER'S: the stray coins he drops (a row of the effects painter, bounded by the lead).
-  { id: 'enemy_la1_camp_looter', pack: 'la1', part: 'body-la1-camp-looter', forms: ['regular', 'event', 'helper'] },
+  { id: 'enemy_la1_camp_looter', pack: 'la1', part: 'body-la1-camp-looter', forms: ['regular', 'event', 'helper'], further: [{ part: 'body-la1-camp-looter-tougher', forms: ['regular'] }] },
   // THE CARRION CROW-SWARM, after the lines that stood. The lead's order of Dec 5, 2026, 3:44 AM MT and his
   // rulings of 1:52 PM and 4:05 PM MT: ONE CROW A BODY (the sweep itself is the flock; the rules stay: 12 to 20
   // bodies, the band alone hurts), seen from above and turned to its heading by code (regular.ts, headingOf),

@@ -1558,6 +1558,24 @@
    "layer": "whole",
    "overLine": 1,
    "laidOver": "death-3"
+  },
+  "cart-1": {
+   "sheet": "original/EN10-take-2.png",
+   "sheetSha256": "c6971467115c176a4b438e63c69f2bc8f571c15537328cda859586df610e7bbf",
+   "anchor": [
+    600,
+    600
+   ],
+   "coins": []
+  },
+  "crown-1": {
+   "sheet": "original/EN10-take-2.png",
+   "sheetSha256": "c6971467115c176a4b438e63c69f2bc8f571c15537328cda859586df610e7bbf",
+   "anchor": [
+    600,
+    600
+   ],
+   "coins": []
   }
  },
  "beside": {

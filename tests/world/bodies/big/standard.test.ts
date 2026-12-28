@@ -58,21 +58,15 @@ describe('the Warchief\'s standard: a part of the boss with a painter of its own
     expect(partKeys(WARCHIEF_PART).form).not.toBe(keys.form);
   });
 
-  // The pack la1 of the T49 trial (06dea629, Dec 5, 2026) holds its part: it is the game's, and it waits no more.
-  // The stronger form's standard was painted after that pack: a further picture (FURTHER), laid only where the
-  // book holds it, which the pack does not owe.
-  it('is the game\'s: the pack on disk holds every frame of its part but the stronger form\'s, its line is one of BODIES and of TOPS, and it does not wait', () => {
+  it('ships both forms, stands in BODIES and TOPS, and does not wait', () => {
     const line = LINES.filter((l) => l.look === keys.look && l.form === keys.form);
     expect(line).toHaveLength(1);
     expect((JSON.parse(readFileSync(join(ROOT, 'src/world/sheets/packs.json'), 'utf8')) as { packs: string[] }).packs).toContain(line[0]!.pack);
     const held = new Set(Object.keys((JSON.parse(readFileSync(join(ROOT, 'public/assets', line[0]!.pack, 'pack.json'), 'utf8')) as { frames: Record<string, unknown> }).frames));
     const part = (wholePart(P, ROOT) as { frames: { name: string }[] }).frames.map((f) => `${P}/${f.name}`);
-    const later = FURTHER.find((f) => f.look === keys.look && f.form === keys.form);
-    expect(later).toBeDefined();
-    const owed = part.filter((f) => !later!.is(f.slice(P.length + 1)));
-    expect(owed.length).toBeGreaterThan(0);
-    expect(owed.length).toBeLessThan(part.length);
-    expect(owed.filter((f) => !held.has(f))).toEqual([]);
+    expect(FURTHER.some((f) => f.look === keys.look && f.form === keys.form)).toBe(false);
+    expect(part.length).toBeGreaterThan(0);
+    expect(part.filter((f) => !held.has(f))).toEqual([]);
     expect(WAITING.some((w) => w.look === keys.look && w.form === keys.form)).toBe(false);
     expect(BODIES.filter((l) => l.look === keys.look && l.form === keys.form)).toHaveLength(1);
     expect(TOPS.filter((t) => t.look === keys.look && t.form === keys.form)).toHaveLength(1);
@@ -250,8 +244,8 @@ describe('the Warchief\'s standard: how it stands, by the word of its item, and 
     // the rules choose the side of the fall by it: it says no less than the picture reaches, and less than one step of its own writing more
     expect(pickNumber(ROW)).toBeGreaterThanOrEqual(reach);
     expect(pickNumber(ROW) - reach).toBeLessThan(step);
-    // red control: the stronger form's toppled key reaches past the row, so a row held against another key is red
-    expect(Math.max(...partReach(P).keys['dreadlie-1']!.map((corner) => corner[1]!)) - pickNumber(ROW)).toBeGreaterThan(step);
+    // The stronger form's raw key has its own scale; substituting it for the ordinary pole must still fail.
+    expect(Math.abs(Math.max(...partReach(P).keys['dreadlie-1']!.map((corner) => corner[1]!)) - pickNumber(ROW))).toBeGreaterThan(step);
     // red control: the key's height over its foot is not its reach
     expect(Math.max(...partReach(P).keys['lie-1']!.map((corner) => corner[0]!))).toBeLessThan(pickNumber(ROW) - step);
   });
@@ -536,6 +530,19 @@ describe('the standard\'s toppled key as it is cut', () => {
   /** How tall a planted key stands over its foot and how far a toppled key reaches from its foot, in the part's px. */
   const tallOf = (k: Key): number => (k.canvas ?? index.canvas).footY - k.box[1];
   const reachOf = (k: Key): number => k.box[0] + k.box[2] - (k.canvas ?? index.canvas).footX;
+
+  it('anchors the three-tier pole and edge at its left cap, not in empty space before it', () => {
+    const flat = index.keys['dreadlie-1']!;
+    const part = wholePart(P);
+    for (const name of ['dreadlie-1', 'edge-dreadlie-1']) {
+      const frame = part.frames.find((f: { name: string }) => f.name === name);
+      const [foot] = frame.anchor ?? part.anchor;
+      expect(foot, name).toBeGreaterThanOrEqual(flat.box[0]);
+      // Same allowance for the metal cap as for the ordinary toppled key.
+      const plain = index.keys[toppled]!;
+      expect(foot - flat.box[0]).toBeLessThanOrEqual((plain.canvas ?? index.canvas).footX - plain.box[0]);
+    }
+  });
 
   it('reaches as far from its foot as the planted key stands tall, to a pixel of the part, and says by which key it was cut so', () => {
     const up = index.keys[planted]!, flat = index.keys[toppled]!;

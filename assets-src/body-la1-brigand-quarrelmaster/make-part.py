@@ -54,15 +54,8 @@ paler red too), BOX_PAD pixels more on each side, boxes that meet made one. A fr
 gets no box. The script stops where a frame's boxes hold more than BOX_SHARE_MOST of its body: a box names a
 fletching, never a garment.
 
-FURTHER.JSON (the lead's ruling of Dec 5, 2026, 8:48 PM MT: "NOTHING A PLAYER CANNOT SEE IS PACKED"): the frames and
-the sets of the stronger form (every clip whose name begins with FURTHER_WORD) are written to further.json beside
-part.json, in part.json's own words, and part.json names none of them: the game's packer reads part.json alone, so
-they are in no pack before a scene
-draws them. Every tool of this folder and the code's
-own readers read the two files as one (src/world/bodies/big/whole-part.mjs). They move into part.json, by a
-FURTHER_WORD no clip begins with, in the round in which the scene shows the stronger form and the sheets' builder
-packs it.
-"""
+The scene draws both forms. Keep the stronger frames and sets last, matching the
+former part.json + further.json order used by the painter's key and top tables."""
 import json, math, os, re
 import numpy as np
 from PIL import Image
@@ -174,16 +167,15 @@ def boxes_of(path, window):
     return sorted(boxes)
 
 
-FURTHER_WORD = 'dread'   # the stronger form's clips begin with it: written to further.json
+STRONGER_WORD = 'dread'
 
 
-def further_set(clip):
-    """Whether a clip is of the stronger form: its frames stand in further.json, not in part.json."""
-    return clip.startswith(FURTHER_WORD)
+def stronger_set(clip):
+    return clip.startswith(STRONGER_WORD)
 
 
-def is_further(name):
-    return further_set((name[len('edge-'):] if name.startswith('edge-') else name).rsplit('-', 1)[0])
+def stronger_frame(frame):
+    return stronger_set(frame['name'].removeprefix('edge-').rsplit('-', 1)[0])
 
 
 def down_frames(clip, layer, of, crank):
@@ -252,27 +244,12 @@ def main():
         'frames': frames,
         'looks': [{'kind': 'enemy', 'look': BODY_ID, 'form': FORM, 'sets': sets}],
     }
-    # the stronger form's frames and sets stand aside, in the file the packer does not read
-    further = {
-        'note': 'MADE BY make-part.py of this folder. The frames and the sets of the stronger form, in part.json\'s own words. '
-                'The game\'s packer reads part.json alone, so these are in no pack (the lead\'s ruling of Dec 5, 2026, 8:48 PM MT: '
-                'nothing a player cannot see is packed); src/world/bodies/big/whole-part.mjs reads the two files as one.',
-        'part': part['part'],
-        'frames': [f for f in frames if is_further(f['name'])],
-        'sets': {clip: keys for clip, keys in sets.items() if further_set(clip)},
-    }
-    part['frames'] = [f for f in frames if not is_further(f['name'])]
-    part['looks'][0]['sets'] = {clip: keys for clip, keys in sets.items() if not further_set(clip)}
+    # Stable partition: do not change the order within either form.
+    part['frames'] = sorted(frames, key=stronger_frame)
+    part['looks'][0]['sets'] = {clip: sets[clip] for clip in sorted(sets, key=stronger_set)}
     with open(os.path.join(HERE, 'part.json'), 'w') as f:
         json.dump(part, f, indent=2)
         f.write('\n')
-    aside = os.path.join(HERE, 'further.json')
-    if further['frames']:
-        with open(aside, 'w') as f:
-            json.dump(further, f, indent=2)
-            f.write('\n')
-    elif os.path.exists(aside):
-        os.remove(aside)
 
     # the layers' numbers for the painter
     foot = np.array([SPEC['canvas']['footX'], SPEC['canvas']['footY']], float)
