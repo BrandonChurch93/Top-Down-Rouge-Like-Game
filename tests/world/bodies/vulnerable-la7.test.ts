@@ -1,4 +1,11 @@
-import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { expect, it, onTestFinished } from 'vitest';
+import { dustKept } from '../../../src/sim/boss/skylord-la7';
+import { fieldPainter } from '../../../src/world/bodies/field-motion';
+import { ANY, register, unregister } from '../../../src/world/index';
+import { DUST_CLOUD_PUFFS, dustCloud } from '../../../src/world/effects/cloud';
+import { layItem } from '../../../src/scenes/level/table';
+import { drop, frameInfo, hold, type PackJson } from '../../../src/world/sheets/pack';
 import { levels } from '../../../src/data/index';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { standingStoneOwn } from '../../../src/sim/boss/breaker-la7';
@@ -11,6 +18,52 @@ import { vulnerableLA7 } from '../../../src/world/bodies/vulnerable-la7';
 import { FLAG } from '../../../src/world/sheets/words';
 import { bossFixture, enter, own, planNumber, rideRound, rideTo, tick, tickWithWall } from '../../sim/boss/helpers';
 import { recorder } from '../marks/raster';
+
+it('beats back to the dust, searches both ways and clears below the next Swoop tell', () => {
+  for (const name of ['common', 'la7']) {
+    const pack = JSON.parse(readFileSync('public/assets/' + name + '/pack.json', 'utf8')) as PackJson;
+    hold(pack);
+    onTestFinished(() => drop(pack));
+  }
+  const plain = (v: { role?: string | null; strongerForm?: unknown }) => v.role === 'Skylord' && !v.strongerForm;
+  const level = levels.find(l => l.number === 7)!.levels.find(l => l.fights.some(plain))!;
+  const f = bossFixture({ level: `LA7.${level.level}` }), scene = new SceneModel();
+  register('ring', 'dustCloud', ANY, dustCloud(frameInfo, f.ctx.ticks(f.data.number('deathshead.cloud_life_s'))));
+  onTestFinished(() => { unregister('ring', 'dustCloud', ANY); });
+  const e = enter(f, level.fights.findIndex(plain));
+  const wing = new Set<number>(), search = new Set<number>();
+  for (let i = 0; i < 600; ++i) {
+    tick(f);
+    const cloud = dustKept(f.state.boss!)?.clouds[0];
+    if (cloud) rideTo(f, { x: cloud.x, y: cloud.y });
+    scene.tick(f.state, []);
+    const rows = scene.list(f.state, 1);
+    const dust = rows.find(v => v.look === 'dustCloud');
+    if (!dust) continue;
+    const body = rows.find(v => v.kind === 'enemy' && v.id === e.id)!;
+    const { sink } = recorder(0, f.state.clock.tick);
+    if (dust.state === 'fanned') {
+      expect(wing.size).toBeGreaterThan(1);
+      expect(search).toContain(-1);
+      expect(search).toContain(1);
+      expect(body.card).toBe('S1');
+      expect(rows.findIndex(v => v.kind === 'hazard' && v.form === 'tell' && v.card === 'S1')).toBeGreaterThan(rows.indexOf(dust));
+      const frames: string[] = [];
+      sink.picture = frame => { frames.push(frame); };
+      layItem(dust, sink);
+      expect(frames.some(frame => DUST_CLOUD_PUFFS.includes(frame))).toBe(true);
+      return;
+    }
+    if (body.state !== 'beat') continue;
+    sink.picture = (frame, _x, _y, w, _h, rot, _tint, _a, _ax, _ay, _add, _cut, bend) => {
+      if (!frame.includes(e.body) || !bend) return;
+      if (body.pose === 'air') wing.add(bend.dy);
+      else if (frame.endsWith('_open')) search.add(Math.sign((bend.dx * Math.cos(rot) + bend.dy * Math.sin(rot)) / w));
+    };
+    fieldPainter(body.look)!(body, sink);
+  }
+  throw new Error('Moth never cleared the search cloud');
+});
 
 it.each(['Breaker', 'Marksman', 'Bombardier', 'Warlord', 'Runner'])(
   'reads the earned %s window from the scene for both Glade cuts', role => {

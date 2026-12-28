@@ -16,7 +16,7 @@ export function travelBendLA7(item: WorldItem, sink: WorldSink, key: string,
   const seconds = (sink.now - item.since - (item.heldTicks ?? 0)) / stepHz();
   if (item.pose === 'air') {
     if (item.look !== 'enemy_la7_deaths_head_moth' ||
-        (item.state !== 'rest' && item.state !== 'flight')) return;
+        (item.state !== 'rest' && item.state !== 'flight' && item.state !== 'beat')) return;
     // Both cuts carry the skull at 45% down and the tall forewing above
     // it. Sweep its tip back on the upstroke, then fold it in faster.
     // Hovering at the wall keeps the beat even when speed drops to zero.
