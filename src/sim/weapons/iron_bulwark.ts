@@ -44,6 +44,11 @@ function tick(f: Fire): void {
   if (cycle(f, pulse)) startWave(f);
   // Kept current for whoever reads the slot (the scene's shield, the riders): the charges ready now.
   f.own['charges'] = ready(f);
+  finishWaves(f, pulse);
+}
+
+/** Already-started waves only. No new pulse, charge or opportunity to block. */
+export function finishWaves(f: Fire, pulse = row(f, 'pulse_s')): void {
   const scale = animScale(periodS(f, pulse), num('w_bulwark_anim_s'));
   const from = f.ctx.ticks(num('w_bulwark_windup_s') * scale);
   const span = f.ctx.ticks(num('w_bulwark_hit_s') * scale);

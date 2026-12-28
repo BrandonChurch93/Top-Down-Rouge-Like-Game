@@ -69,14 +69,20 @@ function tick(f: Fire): void {
       f.own['couchHeading'] = couch.heading;
     }
   }
+  finishThrust(f, cooldown);
+}
+
+/** Advance only the committed thrust, never the couch clock or a fresh cast. */
+export function finishThrust(f: Fire, cooldown = row(f, 'cooldown_s')): boolean {
+  const r = f.state.rider;
   const startAt = ownNumber(f.own, 'startAt', -1);
-  if (startAt < 0) return;
+  if (startAt < 0) return false;
   const couched = f.own['couched'] === true;
   const times = lanceTimes(couched);
   const scale = animScale(periodS(f, cooldown), times.end);
   const hitFrom = startAt + f.ctx.ticks(times.from * scale);
   const live = inWindow(f, startAt, times.from * scale, times.to * scale);
-  if (!live && f.now >= hitFrom) return;
+  if (!live && f.now >= hitFrom) return false;
 
   // The facing (frame.ts, wayForward): the lane lies on the direction last ridden, not on one of two sides.
   const way = wayForward(f.state);
@@ -100,7 +106,7 @@ function tick(f: Fire): void {
     // from the knight on this tick. It is a shape of its own beside the lane (`tell@`, phase `tell` for its
     // whole life), so the lane keeps its start at the window's first tick. To undo: this one `show`.
     show(f, `tell@${startAt}`, lane, { from: startAt, until: hitFrom - 1, phase: 'tell' });
-    return;
+    return true;
   }
   // For the scene (contract 3, W1): the lane of this thrust for its window.
   show(f, `lane@${startAt}`, lane, { from: hitFrom, until: startAt + f.ctx.ticks(times.to * scale) - 1 });
@@ -141,6 +147,7 @@ function tick(f: Fire): void {
     }
   }
   f.own['hitIds'] = taken as Json;
+  return true;
 }
 
 export const knightLance: WeaponDef = {
