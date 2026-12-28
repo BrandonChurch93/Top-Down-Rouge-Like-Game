@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { doubleBreak } from '../../../src/world/marks/double-break';
+import { eliteContact } from '../../../src/world/marks/elite';
 import { REDUCE_MOTION_BIT } from '../../../src/world/marks/numbers';
 import { cardOf } from '../../../src/world/marks/paint';
 import { made, put, standOutStart, step } from '../../sim/weapons/made_loop';
@@ -19,14 +20,17 @@ it('breaks the regular Mud Lurker strip only while live, inside even a shortened
     if (e.act?.state === 'strike') break;
   }
   const row = scene.list(s, 0).find(q => q.kind === 'hazard' && q.maker === e.id && !q.line)!;
-  expect(row).toMatchObject({ form: 'live', card: 'Erupt, Burrower', mark: 'fissure' });
+  expect(row).toMatchObject({ form: 'live', card: 'Erupt, Burrower', mark: 'fissure', contactLand: 'LA3' });
   const draw = (now: number, patch: Partial<WorldItem> = {}) => {
-    const item = { ...row, contactLand: 'LA3', ...patch };
+    const item = { ...row, ...patch };
     const { sink, parts } = recorder(0, now);
     doubleBreak(item, cardOf(item), sink);
     return parts;
   };
   const start = row.liveAt!, end = row.endAt!;
+  const { sink, parts } = recorder(0, start);
+  eliteContact(row, cardOf(row), sink);
+  expect(parts).toEqual(draw(start));
   expect(draw(start).length).toBeGreaterThan(0);
   expect(draw(start)).not.toEqual(draw(start + 5));
   expect(draw(start, { flags: REDUCE_MOTION_BIT })).toEqual(draw(end - 1, { flags: REDUCE_MOTION_BIT }));

@@ -49,6 +49,7 @@ import { liveBoxFront, liveCapsuleFront } from './live-box';
 import { rush } from './rush';
 import { eliteContact } from './elite';
 import { eliteCall } from './elite-calls';
+import { rankRaise as fairyRaise } from './rank-raise';
 import { cadence } from './cadence';
 import { hexCross } from './hex-cross';
 import { standardLA4 } from './standard-la4';
@@ -388,6 +389,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
     return;
   }
   fill(washLayer(sink, n.palette.fill, strength), card, under, cutBands(sink, card, under, n.palette.fill, strength, true));
+  if (!live && it?.card === 'Fairy-ring Raise, LA7 Ring-Weaver') fairyRaise(it, card, sink);
   // A Flier's Dive (dive.ts): the turning pair in place of the disk's growing head; where the ring cannot
   // hold the form, the head as every disk without the word wears it.
   const turning = dive && !live && card.kind === 'round' ? diveRoom(card, n.outsetL, w) : null;

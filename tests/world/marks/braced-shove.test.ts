@@ -21,8 +21,8 @@ it.each([
     model.tick(state, []);
     const hit = state.hazards.find(h => h.ownerId === knight.id && h.phase === 'live');
     if (!hit) continue;
-    const live = model.list(state, 0).find(r => r.id === hit.id && r.kind === 'hazard' && !r.line && !r.edges)!;
-    const row = { ...live, contactLand: land };
+    const row = model.list(state, 0).find(r => r.id === hit.id && r.kind === 'hazard' && !r.line && !r.edges)!;
+    expect(row.contactLand).toBe(land);
     const fan = cardOf(row);
     if (fan.kind !== 'wedge') throw new Error('Expected the shield fan');
     const draw = (now: number, item = row, dir = fan.dir) => {

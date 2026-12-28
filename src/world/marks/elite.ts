@@ -2,10 +2,14 @@ import type { WorldItem, WorldSink } from '../../contracts/world';
 import { ashenFinality } from './ashen-finality';
 import { bellArc } from './bell-arc';
 import { bellyBelch } from './belly-belch';
+import { bracedShove } from './braced-shove';
 import { captainCleave } from './captain-cleave';
 import { chainOrbit } from './chain-orbit';
 import { chainSnap } from './chain-snap';
 import { cinderBurst } from './cinder-burst';
+import { crossingPair } from './crossing-pair';
+import { doubleBreak as erupt } from './double-break';
+import { echoTalons as dive } from './echo-talons';
 import { eliteLA1 } from './elite-la1';
 import { eliteLA2 } from './elite-la2';
 import { eliteLA3 } from './elite-la3';
@@ -22,9 +26,14 @@ import { jarlCore } from './jarl-core';
 import { lashChain } from './lash-chain';
 import { mireGrasp } from './mire-grasp';
 import { REDUCE_MOTION_BIT } from './numbers';
+import { rakeDawn } from './rake-dawn';
+import { rakeNorth } from './rake-north';
+import { rakeSouth } from './rake-south';
+import { rakingPair } from './raking-pair';
 import { laneFrame, type Card } from './shapes';
 import { snareCore } from './snare-core';
 import { trollBile } from './troll-bile';
+import { turnbackRam as ram } from './turnback-ram';
 import { xFinish } from './x-finish';
 
 const lash = 'Chain-Collar Lash, Houndmaster';
@@ -33,6 +42,10 @@ const belch = 'Belly Belch, Bile-Belly Troll';
 const orbit = 'Chain-Snare Orbit, Huntsman of the Glade';
 const snare = 'Fairy Ring Snare, Armillary Countess';
 const finish = 'X-Cleave Finish, Dread Champion';
+const rakes: Record<string, typeof rakingPair | undefined> = {
+  LA1: rakingPair, LA2: rakingPair, LA3: rakeSouth, LA4: rakeSouth,
+  LA5: rakeNorth, LA6: rakeNorth, LA7: rakeDawn, LA8: rakeDawn,
+};
 const moving = new Map<string, typeof eliteLA1>([
   [lash, eliteLA1],
   ['Triple Briar Lunge, Alpha Dire Wolf', eliteLA2],
@@ -50,6 +63,18 @@ export function eliteContact(it: WorldItem, card: Card, sink: WorldSink): void {
   const now = sink.now;
   if (!name || it.kind !== 'hazard' || it.form !== 'live' || it.seen || it.line || it.edges || it.lordMark ||
       liveAt === undefined || endAt === undefined || now === undefined || !(now >= liveAt && now < endAt)) return;
+  // Each lock has its own clock and clipped shape. Never forecast the second
+  // cut of a pair: losing range can cancel it after the first one lands.
+  switch (name) {
+    case 'Raking Pair, elite Swarmer':
+      if (it.contactLand) rakes[it.contactLand]?.(it, card, sink);
+      return;
+    case 'Crossing Pair, elite Pack Flanker': return crossingPair(it, card, sink);
+    case 'Braced Shove, elite Heavy Shieldbearer': return bracedShove(it, card, sink);
+    case 'Ram, Telegraphed Charger': return ram(it, card, sink);
+    case 'Dive, Flier': return dive(it, card, sink);
+    case 'Erupt, Burrower': return erupt(it, card, sink);
+  }
   const t = it.flags & REDUCE_MOTION_BIT ? .5 : (now - liveAt) / (endAt - liveAt);
   if (card.kind === 'lane') {
     if (it.mark === 'fissure') {

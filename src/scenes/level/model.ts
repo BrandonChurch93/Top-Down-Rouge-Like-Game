@@ -4815,6 +4815,9 @@ export class SceneModel {
       const it = this.hazard(h, now, a, false, state.enemies);
       if (fight && h.owner === 'boss') it.backdraftBloom = bloomCue(fight, h);
       if (h.owner === 'enemies' && !it.seen) {
+        if (h.phase === 'live' && (h.card === 'Erupt, Burrower' || h.card === 'Raking Pair, elite Swarmer' ||
+            h.card === 'Braced Shove, elite Heavy Shieldbearer' ||
+            h.card === 'Ram, Telegraphed Charger')) it.contactLand = this.landCode;
         const front = fieldContact(h);
         if (front?.kind === 'box') it.liveBox = front;
         else if (front) it.liveCapsule = front;
