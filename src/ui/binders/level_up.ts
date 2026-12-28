@@ -345,6 +345,16 @@ const RIBBON_SHAPES: readonly string[] = ['computer', 'ipad'];
  * ribbon's maker lays it (assets-src/ui-ribbon-card/look.json `ink`).
  */
 const RIBBON_INK = 'ink_text';
+/** The Mutation horseshoe is gold on a dark pill. On cream it takes the
+ * same ink as the word, using the mount line's copy of the very same cut.
+ * Only dress the copy that actually wears a ribbon: a row that falls back
+ * to the file's dark pills must keep its gold. */
+function dressRibbon(tag: LayoutElement): void {
+  tag.part = RIBBON_PART;
+  tag.style = RIBBON_INK;
+  if (tag.text_key === MUTATION_TAG && tag.icon === 'icon.horseshoe') tag.icon = 'icon.horseshoe.ink';
+  delete (tag as { note?: string }).note;
+}
 /** The sides of a register row's `face` this file reads, and the figure of its `face_inset` R209 lays at each end. */
 const FACE_LEFT = 0;
 const FACE_RIGHT = 2;
@@ -385,9 +395,7 @@ export function ribbonTags<F extends { shape: string; elements: LayoutElement[] 
   const walk = (list: LayoutElement[]): void => {
     for (const el of list) {
       if (el.text_key !== undefined && STATE_TAGS.includes(el.text_key) && el.box !== undefined) {
-        el.part = RIBBON_PART;
-        el.style = RIBBON_INK;
-        delete (el as { note?: string }).note;
+        dressRibbon(el);
         el.box[WIDTH] = Math.ceil(el.box[WIDTH]! + ribbon * el.box[HEIGHT]!);
       }
       if (el.children !== undefined) walk(el.children);
@@ -448,10 +456,7 @@ function tagRow(places: LayoutElement[], keys: string[], form: CardForm, ribbon:
     }
     let width = tagWidth(key, sorted[i] ?? last, form);
     if (ribbon !== null && STATE_TAGS.includes(key)) {
-      copy.part = RIBBON_PART;
-      copy.style = RIBBON_INK;
-      // The file's note of a stand-in is no longer true of this tag (a word the carried files hold beside the type).
-      delete (copy as { note?: string }).note;
+      dressRibbon(copy);
       const word = form.told(copy);
       if (word !== null) width = Math.ceil(word + besideWord(copy) + ribbon * copy.box![HEIGHT]! - HAIR);
     }
@@ -472,11 +477,10 @@ function tagRow(places: LayoutElement[], keys: string[], form: CardForm, ribbon:
  * card-ribbon.test.ts holds it): on the computer at the largest Text size and on the iPad at the middle one a
  * row of three tags with two ribbons is wider than its card by more than two cards stand apart, so the points of
  * two cards' ribbons would lie over each other; the dark pills of the same rows fit.
- * PICK (the plan settles no rule for it; easiest to undo, this one function): where the row of ANY card of the
- * hand is wider than its card with its ribbons, every card of that hand is laid with the file's own tags, as the
- * carried file composes it. One look a hand, no tag dropped, no word set smaller, nothing over anything. What a
- * row of ribbons too wide for its card should do in the end (break, yield a tag, or stand smaller as the composer
- * sets the tags of the held card's hand on the iPad) is a rule of the plan's and is not worked out here.
+ * LEAD RULING (026 (a), 037 §§4/8, Dec 28, 2026, 10:49 AM MT; level_up.131): on computer and iPad keep the
+ * fitted cream ribbons unless a measured complete row exceeds its card. Only then use the dark kit pills for
+ * the entire hand, including the cards that would fit. Keep every tag, icon, gap, type floor and equal side
+ * margins; no smaller words, omissions or mixed treatment by card. Working pictures, not look approval.
  */
 function settleTags(form: CardForm): void {
   if (form.ribbon === null) return;

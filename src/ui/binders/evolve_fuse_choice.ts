@@ -9,8 +9,8 @@ import { bindHud, each, kids, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { layLights } from '../change-light';
-import { layPlainRule } from '../plain-rule';
-import { layPointedRules } from '../pointed-rule';
+import { layPlainRule, paintMiddle, PLAIN_RULE, PLAIN_RULE_PT } from '../plain-rule';
+import { layPointedRules, pointedParts } from '../pointed-rule';
 import { hasWords, nameOf } from '../words';
 import { chestOf, itemName } from './chest';
 import { badgeFit } from './g2/badge-plate';
@@ -150,7 +150,48 @@ function dressSample(card: LayoutElement): void {
   layLights(card, (picture) => !isCue(picture));
 }
 
-export const bind: Binder = (elements, { state }) => {
+// C8/C28, STAND-INS 146. Only the live choice has the vacant mount-cue band: use that
+// room for the dividers, never shrink text or move the card, badge, picture or closing line.
+// The other binders that borrow bindChange (the reveals) have different bands.
+const GOLD_SHARE = 0.6; // the composing file's rule_row, three fifths of the text measure
+const AIR = 1; // a point either side of each ornament
+const STAR_HEIGHT = 6; // inside the shortest 10 pt foot of a closed iPad row
+function separateRows(card: LayoutElement, wide: boolean): void {
+  const rows = kids(card);
+  const visible = rows.filter(el => !el.hidden && el.box);
+  const name = visible.find(el => el.name === 'new weapon')?.box;
+  const uses = visible.find(el => el.name === 'what it uses')?.box;
+  const effect = visible.find(el => el.name === 'what it does')?.box;
+  const closing = visible.find(el => el.name === 'what it closes or keeps')?.box;
+  const foot = (box: number[]) => box[1]! + box[3]!;
+  const band = (box: number[], top: number, height: number) => {
+    const width = box[2]! * GOLD_SHARE;
+    return [box[0]! + (box[2]! - width) / 2, top, width, height];
+  };
+  if (wide && name) {
+    const top = foot(name) + AIR;
+    if (uses) uses[1] = Math.max(uses[1]!, top + STAR_HEIGHT + AIR);
+    const box = band(name, top, STAR_HEIGHT);
+    const title = 'change name divider';
+    const children = pointedParts(title, box[2]!, STAR_HEIGHT);
+    if (children) rows.push({ name: title, box, children });
+  }
+  // Closed rows provide only the name. The split phone's separate detail pane has no name.
+  if (!uses || !effect) return;
+  effect[1] = Math.max(effect[1]!, foot(uses) + PLAIN_RULE_PT + 2 * AIR);
+  const plain = (label: string, after: number[], before: number, existing?: LayoutElement) => {
+    const centre = (foot(after) + before) / 2;
+    const line = existing ?? { name: label, box: band(after, centre, PLAIN_RULE_PT), part: PLAIN_RULE };
+    line.box![1] = centre - line.box![3]! * paintMiddle(PLAIN_RULE);
+    if (!existing) rows.push(line);
+  };
+  plain('change uses divider', uses, effect[1]!);
+  // Reuse the old visible closing rule, not the separator above the cost on compact phones.
+  const end = visible.find(el => el.name === RULE && el.box![1]! > effect[1]!);
+  plain('change effect divider', effect, closing?.[1] ?? card.box![3]!, end);
+}
+
+export const bind: Binder = (elements, { state, file }) => {
   // The rule under the title (the look sample's line 145): the files lay it by code, two hair lines and a
   // diamond; it is the kit's pointed rule, arm, star, arm mirrored, in the same box (src/ui/pointed-rule.ts).
   // Laid before all else, so that a file shown with no run on hand wears it too.
@@ -184,6 +225,7 @@ export const bind: Binder = (elements, { state }) => {
     const change = changes[at];
     if (change === undefined || change === null) { card.hidden = true; continue; }
     bindChange(card, change, state, overlay.choices);
+    separateRows(card, file.shape === 'computer' || file.shape === 'ipad');
     // The light behind what the change makes (the look sample's line 147; src/ui/change-light.ts): under every
     // picture the card still shows, so not under a cue's that was taken off above.
     layLights(card);
