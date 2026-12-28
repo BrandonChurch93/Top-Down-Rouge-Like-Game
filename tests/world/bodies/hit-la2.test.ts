@@ -4,6 +4,22 @@ import { bendWeight } from '../../../src/scenes/level/bend';
 import { hitLA2 } from '../../../src/world/bodies/hit-la2';
 import type { PackJson } from '../../../src/world/sheets/pack';
 import { item } from '../marks/raster';
+import type { WorldItem } from '../../../src/contracts/world';
+
+it.each([['event', 'bramble_pod'], ['helper', 'dire_wolf'], ['helper', 'briar_thrall']])(
+  'keeps the %s %s on its regular hit hinge without pulling scripted bodies', (form, name) => {
+    const look = 'enemy_la2_' + name;
+    const hit = (patch: Partial<WorldItem>) => hitLA2(item('enemy', { look, form, ...patch }),
+      'field-la2/' + look, 1, 1, 0, .2);
+    const regular = hit({ form: 'regular' });
+    expect(regular!.dx).toBeLessThan(0);
+    expect(hit({ fieldRecruit: true })).toEqual(regular);
+    expect(hit({})).toBeUndefined();
+    for (const cue of [{ huntEntry: 0 }, { splitterAge: 0 }, { raiseRise: 0 }, { rallyRise: 0 },
+      { heldSince: 0 }, { form: 'giant' }]) {
+      expect(hit({ fieldRecruit: true, ...cue })).toBeUndefined();
+    }
+  });
 
 it('replants free Blackwood cuts, lags the shield and tucks only the active side of the wing hinge', () => {
   const { frames } = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;

@@ -1,5 +1,6 @@
 import type { PictureBend, WorldItem } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
+import { blackwoodRecruit } from './arrive-la2';
 
 // Match the walk hinges so the extra pull never lifts a planted toe.
 // Last two values are shoulder travel in widths and dip in heights.
@@ -25,7 +26,7 @@ function ease(t: number) {
 export function hitLA2(item: WorldItem, key: string, w: number, h: number, rot: number,
   progress: number): PictureBend | undefined {
   const elite = item.form === 'elite' || item.form === 'namedElite' || item.form === 'veteran';
-  if ((!elite && item.form !== 'regular') || item.deadAt !== undefined || item.card ||
+  if ((!elite && item.form !== 'regular' && !blackwoodRecruit(item)) || item.deadAt !== undefined || item.card ||
       (item.state !== undefined && item.state !== 'move' && item.state !== 'idle') ||
       item.pose === 'under' || item.pose === 'out' || item.pale !== undefined || item.glamour ||
       item.flags & (FLAG.stunned | FLAG.leaving | FLAG.reduceMotion | FLAG.open | FLAG.untargetable) ||
