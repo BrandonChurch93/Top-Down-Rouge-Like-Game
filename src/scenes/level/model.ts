@@ -11,6 +11,7 @@ import { hashUnit } from '../../core/rng';
 import { MagnetPull } from './magnet-pull';
 import { atan2 } from '../../core/math';
 import { CLOCKWISE, ZOOM_NONE, seenSpent, clipCentre, clipWalls, solidGap, enemyById, entryMarksOf, gateClosed, groundsOf, hudOverGround, isHoled, leftOf, makerOf, markFamilyOf, markFrontOf, parseLevelId, stepHz, stepSeconds, sweepTurnOf, thingOf, ticksOf, wayForward, wholeOf } from '../../sim/contract/index';
+import { aimable, animScale, nearest, num } from '../../sim/weapons/frame';
 import type { AnyShape, Barrier, BossFight, Bounds, ChestSource, Enemy, EnemyForm, FightGround, Hazard, HazardMark, HazardShape, Json, Shape, SimEvent, Solid, SolidClass, SolidShape, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, drawnStage, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, STATUS_RALLIED, STATUS_THAWED, MAELSTROM_LOOK, MAELSTROM_SHATTER, MAELSTROM_SHATTER_SHAPE, MAELSTROM_SHATTER_ID_FROM, CHARGE_LOOK, CHARGE_SHIELD_SHAPE, CHARGE_ARMED, CHARGE_BLOCK, isChargeShield, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, isLined, MARK_LINE_LISTED, hitFlashS, isBigHit,
@@ -4204,6 +4205,7 @@ export class SceneModel {
     it.mountId = undefined;
     it.starterId = undefined;
     it.swordSweep = undefined;
+    it.bowShot = undefined;
     it.flailRider = undefined;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.moveAngle = undefined; it.firstAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.sweepFacing = undefined; it.sweepAngle = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
@@ -5893,6 +5895,7 @@ export class SceneModel {
     // The run owns the selection, including on resume and replay, not the current profile.
     r.mountId = state.meta.start.loadout.mount;
     r.starterId = state.meta.start.loadout.starter;
+    if (r.starterId === 'longbow') r.bowShot = mountedBowShot(state, a);
     // Follow only the current sector, never a lingering flash of a previous cut.
     if (r.starterId === 'greatsword') {
       for (const sh of state.shapes ?? NO_SHAPES) {
@@ -7820,6 +7823,28 @@ function isLineFlash(it: DrawItem): boolean {
 
 /** The weapon whose evolved form, the Wildfire Volley, bursts: the rules' own id of it (src/sim/weapons/cinder_hatchets.ts). */
 const VOLLEY_LOOK = 'cinder_hatchets';
+
+export function mountedBowShot(state: State, alpha: number): DrawItem['bowShot'] {
+  const own = state.build.weapons.find(w => w.item === 'longbow')?.own;
+  const start = own?.['startAt'], next = own?.['nextAt'];
+  if (!own || typeof start !== 'number' || start < 0 || typeof next !== 'number') return;
+  const now = state.clock.tick;
+  if (own['loosed'] === false) {
+    // The target isn't locked until release. Use the weapon's own ordering while tracking.
+    const at = state.rider.pos;
+    const target = nearest(aimable(state), at, num('aim_reach_nearest_L'));
+    if (!target) return;
+    const scale = animScale((next - start) * stepSeconds(), num('w_longbow_anim_s'));
+    const span = Math.max(1, ticksOf(num('w_longbow_windup_s') * scale));
+    const dx = target.pos.x - at.x, dy = target.pos.y - at.y;
+    return { angle: dx || dy ? Math.atan2(dy, dx) : aimAngle(state), pull: clamp01((now + alpha - start) / span) };
+  }
+  // A cancelled draw has no flight. Older volleys cannot release a later draw.
+  const arrow = state.shapes?.find(sh => sh.weapon === 'longbow' && sh.flight && sh.from >= start);
+  if (arrow?.shape.kind !== 'capsule' || now - arrow.from > 2) return;
+  const { x0, y0, x1, y1 } = arrow.shape;
+  return { angle: Math.atan2(y1 - y0, x1 - x0), pull: 0 };
+}
 
 function isArrowStep(sh: WeaponShape): boolean {
   return sh.flight === true && sh.shape.kind === 'capsule' && (sh.weapon === 'longbow' || sh.weapon === 'the_wild_hunt');

@@ -137,7 +137,27 @@ function edge(value: number, size: number): number {
   return Math.abs(p - Math.round(p)) < 1e-9 ? Math.round(p) : p;
 }
 
-/** Seated, full-width hits only. Rotation already includes facing. The caller handles
+// Mounted Longbow landmarks in L from the saddle. Pull the nock and glove together,
+// leaving the bow tips, grip and helmet free of the string's displacement. Seat-relative
+// positions keep the padded black edge aligned with the smaller colour key.
+function bowChart(pull: number, sx: number, sy: number, ax: number, ay: number, dx: number, dy: number) {
+  const width = Math.abs(sx);
+  const xs = [-ax * width, -0.09, 0.10, 0.17, 0.31, (1 - ax) * width];
+  const ys = [-ay * sy, -0.33, -0.21, -0.145, -0.09, 0.04, (1 - ay) * sy];
+  const vertices: Vertex[] = [], faces: number[][] = [];
+  for (const y of ys) for (const x of xs) {
+    const share = Math.max(0, Math.min(1, y / HELM_Y));
+    const glove = Math.max(0, Math.min(1, (x + 0.09) / 0.19, (0.31 - x) / 0.14));
+    const tension = Math.max(0, 1 - Math.abs(y + 0.145) / 0.185);
+    const i = vertices.length, n = xs.length;
+    vertices.push({ x: (ax + x / width) * WIDTH, y: (ay + y / sy) * HEIGHT,
+      dx: dx * share - pull * glove * tension * 0.095 * WIDTH / width, dy: dy * share });
+    if (i >= n && i % n) faces.push([i - n - 1, i - n, i], [i - n - 1, i, i - 1]);
+  }
+  return { vertices, faces };
+}
+
+/** Seated, full-width strokes. Rotation already includes facing. The caller handles
  * the atlas and places the result at the picture anchor, with no further lean or scale. */
 export function recoilChart(bend: PictureBend, sx: number, sy: number, rot: number, ax: number, ay: number,
   u0 = 0, v0 = 0, u1 = 1, v1 = 1): RecoilChart {
@@ -155,7 +175,8 @@ export function recoilChart(bend: PictureBend, sx: number, sy: number, rot: numb
   const head = -14.32 * Math.PI / 180 * down * down, lance = 0.023 * down * down;
   const hc = Math.cos(head) - 1, hs = Math.sin(head);
   const tc = Math.cos(lance) - 1, ts = Math.sin(lance);
-  const vertices: Vertex[] = rest.pins.map(({ x, y, part }) => {
+  const bow = bend.bowPull ? bowChart(bend.bowPull, sx, sy, ax, ay, dx, dy) : undefined;
+  const vertices: Vertex[] = bow?.vertices ?? rest.pins.map(({ x, y, part }) => {
     if (part === 'seat') return { x, y, dx: 0, dy: 0 };
     if (part === 'collar') return { x, y, dx: COLLAR_SHARE * dx, dy: COLLAR_SHARE * dy };
     if (part === 'helm') {
@@ -169,7 +190,7 @@ export function recoilChart(bend: PictureBend, sx: number, sy: number, rot: numb
     return { x, y, dx: share * (TIP_SHARE * dx + tc * a - ts * b),
       dy: share * (TIP_SHARE * dy + ts * a + tc * b) };
   });
-  let faces = rest.faces;
+  let faces = bow?.faces ?? rest.faces;
   if (left > 0) faces = clip(vertices, faces, 'x', left, 1);
   if (right < WIDTH) faces = clip(vertices, faces, 'x', right, -1);
   if (top > 0) faces = clip(vertices, faces, 'y', top, 1);

@@ -386,6 +386,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly starterId?: string | undefined;
   /** Signed screen sweep of the held Greatsword, from wind-up through recovery. */
   readonly swordSweep?: number | undefined;
+  /** Aim in screen radians and string tension, only while drawing or loosing. */
+  readonly bowShot?: { angle: number; pull: number } | undefined;
   /** This picture's seated rider, only for a starter flail's chain. */
   readonly flailRider?: WorldItem | undefined;
   /**
@@ -1488,6 +1490,7 @@ export interface PictureBend {
   readonly from: number;
   readonly to: number;
   readonly seated?: true;
+  readonly bowPull?: number;
 }
 
 /**

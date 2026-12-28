@@ -1852,8 +1852,7 @@ export class LevelView implements LevelScene {
       k.painted = this.painting;
     }
     // Painters may reuse their argument before this run is replayed.
-    k.bend = bend ? { from: bend.from, to: bend.to, dx: bend.dx, dy: bend.dy,
-      ...(bend.seated ? { seated: true as const } : {}) } : undefined;
+    k.bend = bend ? { ...bend } : undefined;
     this.keptUsed++;
     this.run!.push(k);
   }

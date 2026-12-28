@@ -1,6 +1,8 @@
 import { expect, it } from 'vitest';
 import type { PictureBend } from '../../../src/contracts/world';
 import { recoilChart, type RecoilChart } from '../../../src/scenes/level/recoil';
+import { mountedBowShot } from '../../../src/scenes/level/model';
+import { run, runWhile, still, weaponFixture } from '../../sim/weapons/helper';
 
 // Original knight key, in pixel-edge coordinates (not the trimmed common atlas).
 // part.json: anchor and px/L; rig.json: collar, lance and gallop-4 lean.
@@ -76,12 +78,46 @@ function surface(side: number, lean: number, dx: number, dy: number, rect: Rect 
   return read(recoilChart(bend, side * W / L, H / L, side * lean, seat[0] / W, seat[1] / H, ...rect), side, rect);
 }
 
+it('drops a cancelled draw without a release cue', () => {
+  const fx = weaponFixture('longbow', 1);
+  const foe = still(fx, 3, 0);
+  run(fx, 1);
+  expect(mountedBowShot(fx.state, 0)?.pull).toBeGreaterThan(0);
+  foe.targetable = false;
+  runWhile(fx, () => fx.state.build.weapons[0]!.own['loosed'] === false);
+  expect(mountedBowShot(fx.state, 0)).toBeUndefined();
+});
+
 const poses = [
   ['neutral', 0.11, 0, 0], ['down', 0, 0, 0.18], ['up', 0, 0, -0.18],
   ['lateral', 0, 0.18, 0], ['gallop', 0.11, -0.108, 0.144],
 ] as const;
 
 for (const side of [-1, 1]) {
+  it(`pulls the painted nock away from the grip and releases on the first arrow, facing ${side}`, () => {
+    const fx = weaponFixture('longbow', 1);
+    still(fx, side * 3, 0);
+    run(fx, 1);
+    const drawing = () => fx.state.build.weapons[0]!.own['loosed'] === false;
+    let pull = 0;
+    runWhile(fx, drawing, () => {
+      const shot = mountedBowShot(fx.state, 0)!;
+      expect(Math.cos(shot.angle)).toBeCloseTo(side);
+      pull = shot.pull;
+    });
+    expect(pull).toBeGreaterThan(0.8);
+    const release = mountedBowShot(fx.state, 0)!;
+    expect(release.pull).toBe(0);
+    expect(Math.cos(release.angle)).toBeCloseTo(side);
+    // Nock and grip of the 93 x 158 carry key, measured at the gauntlets.
+    const span = (bowPull: number) => {
+      const bend: PictureBend = { seated: true, from: 0, to: helmY, dx: -side * bowPull * 0.04, dy: 0, bowPull };
+      const chart = recoilChart(bend, side * 0.708625, 1.20549, 0, 0.401343, 0.60899);
+      const { at } = read(chart, side, full);
+      return distance(at([58 / 93 * W, 77 / 158 * H]), at([81 / 93 * W, 77 / 158 * H])) / L;
+    };
+    expect(span(pull) - span(release.pull)).toBeGreaterThan(0.07);
+  });
   for (const [name, lean, dx, dy] of poses) it(`maps the original seated key: ${name}, facing ${side}`, () => {
     const { at, src, dst } = surface(side, lean, dx, dy);
     const cos = Math.cos(side * lean), sin = Math.sin(side * lean);
