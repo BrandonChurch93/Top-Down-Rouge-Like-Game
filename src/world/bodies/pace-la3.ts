@@ -22,6 +22,32 @@ const mire = new Map<string, Pace>([
     [0, -.058, .016], [.11, .035, .094], [.25, .015, -.046],
     [.5, .046, .012], [.61, -.028, .066], [.75, -.072, -.014],
   ] }],
+  // EN14-4: carry the chin and sac together. Crouch on the folded hind
+  // leg, bound forward, then catch the weight on the spread front toes.
+  ['enemy_la3_venom_toad', { plant: .13, shoulder: .46, poses: [
+    [0, -.071, .077], [.25, .049, -.101], [.5, .074, .054], [.75, -.016, .013],
+  ] }],
+  // EN14-5: the rope belt swings out over the boot; the belly keeps
+  // travelling after the forward foot has landed.
+  ['enemy_la3_bloat_corpse', { plant: .18, shoulder: .52, poses: [
+    [0, -.046, .026], [.25, -.09, -.028], [.5, .045, .01], [.75, .092, .066],
+  ] }],
+  // EN15-1: hold the bottom coil. The next turn bears down before the
+  // neck uncoils, then checks the weight of the ring mouth on the far side.
+  ['enemy_la3_leech_broodmother', { plant: .31, shoulder: .82, poses: [
+    [0, -.062, .019], [.14, -.108, .085], [.25, -.025, -.034],
+    [.5, .088, -.017], [.63, .113, .064], [.75, .044, .022],
+  ] }],
+  // EN15-2: move past the planted staff, then drag the wicker pack
+  // up behind the hat. Keep the low ferrule and boots on the mire.
+  ['enemy_la3_swamp_hag', { plant: .16, shoulder: .77, poses: [
+    [0, .063, .032], [.25, .08, .059], [.5, -.023, -.043], [.75, -.059, -.009],
+  ] }],
+  // EN15-4: alternate the long webbed claws. The near claw is extended
+  // on the stride cut; the broad head pulls forward over that planted hand.
+  ['enemy_la3_mud_lurker', { plant: .22, shoulder: .63, poses: [
+    [0, -.078, .014], [.25, .074, .081], [.5, .035, -.049], [.75, -.057, .058],
+  ] }],
   // EN23-1: the belt swings past each planted heel before the next lift.
   ['enemy_la3_bile_belly_troll', { plant: .13, shoulder: .49, poses: [
     [0, .041, .019], [.095, .097, .087], [.25, -.018, -.055],
