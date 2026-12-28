@@ -664,6 +664,20 @@ export function muzzleOf(key: string): readonly number[] | null {
   return RIG.states[key]?.muzzle ?? null;
 }
 
+// Front edge of the nose or beak on each ride-* key, before atlas trimming.
+// mount_pack.py: 192 px/L about (192,320). Gallop 1–6, halt 1–2, rear 1–2.
+const muzzleKeys = [...RIG.gallop, ...RIG.halt, ...RIG.rear];
+const mountNoses: Record<string, readonly (readonly [number, number])[]> = {
+  mount_aurochs: [[296,219],[295,216],[300,235],[297,225],[300,210],[296,207],[290,192],[291,205],[239,117],[213,57]],
+  mount_giant_boar: [[303,225],[304,219],[305,239],[305,228],[307,213],[307,210],[309,195],[305,213],[249,117],[229,44]],
+  mount_gryphon: [[292,219],[290,216],[295,234],[292,222],[295,210],[291,205],[285,191],[285,201],[239,120],[214,57]],
+  mount_ninth: [[293,216],[291,213],[296,233],[293,219],[296,207],[292,203],[286,185],[288,202],[234,111],[210,54]],
+  mount_sabre_cat: [[293,222],[292,219],[296,237],[294,225],[297,211],[293,207],[288,192],[288,207],[238,117],[212,52]],
+  mount_war_bear: [[300,222],[301,220],[301,237],[301,225],[304,211],[303,209],[294,189],[292,208],[242,123],[221,54]],
+  mount_war_wolf: [[293,219],[291,221],[296,237],[293,225],[296,210],[293,207],[286,192],[287,210],[241,131],[217,63]],
+  mount_wingless_drake: [[295,219],[293,219],[298,237],[296,225],[298,210],[295,207],[289,193],[289,210],[240,117],[216,54]],
+};
+
 /** The muzzle's point of the mount as it is drawn on a tick; see `muzzleAt`. */
 export interface Muzzle {
   /** Where the front of the horse's nose is laid, in the world's L (y down the screen, over his place on the ground). */
@@ -700,7 +714,8 @@ export interface Muzzle {
 export function muzzleAt(item: WorldItem, now: number, sinceEnd?: number, p: RiderPlan = riderPlan()): Muzzle | null {
   if (item.form === SAFETY_RING) return null;
   const pose = poseAt(item, now, p, undefined, sinceEnd);
-  const own = muzzleOf(pose.state);
+  const nose = item.mountId ? mountNoses[item.mountId]?.[muzzleKeys.indexOf(pose.state)] : undefined;
+  const own = nose ? [(nose[0] - 192) / 192, (nose[1] - 320) / 192] : muzzleOf(pose.state);
   if (!own) return null;
   const at = turnedAbout(own, pose.pivot, pose.turn);
   return { x: item.x + at[0]! * pose.width, y: item.y + at[1]!, side: pose.width < 0 ? -1 : 1, key: pose.state };
