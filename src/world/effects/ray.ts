@@ -17,11 +17,8 @@
  *   - `tell<b>@<from>`: the beam where it will appear, in the phase `tell`, through the wind-up.
  *
  * WHAT IS LAID. A TELL: NOTHING (weapons.ts, notTell: a shape on the floor before a blow lands is danger's
- * language, LEAD-RULINGS l.377). THE BEAM: inside the rules' box and nowhere else, a gold glow as wide as the
- * box that hits, in layers that narrow to a thin pale core; every layer rises out of nothing at the knight (he
- * is not painted over) and falls to nothing at the tip. BEHIND IT: a faint pale light on the ground the beam has
- * crossed, back against its turn, never wider than it has turned. IT KINDLES on its first ticks (thin and
- * faint, then whole) and GOES OUT, closing, over the time the scene lists it on after the rules let it go.
+ * language, LEAD-RULINGS l.377). THE BEAM: the live tick's opening strip, crossing wedge and closing strip.
+ * Only the last has the pale core and painted glint. All three move together with the knight.
  *
  * THE COLOURS are the weapon's own icon's, MEASURED by script (assets-src/fx-ray/measure.py, no take, no picture
  * cut): the middle colour of the brooch's gold paint and of its pale paint. A painted four-point light rides
@@ -29,7 +26,6 @@
  */
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { eased } from './hatchets';
-import { ringLeft } from './pyre';
 import type { FrameBook, SettingsOf } from './steel';
 
 export const RAY_LOOK = 'saints_ray';
@@ -61,17 +57,9 @@ export const RAY = {
   /** The share of the beam's length, at its far end, over which every layer falls to nothing: no cut end in the air. */
   tip: 0.1,
   /**
-   * The kindling (SOUND.md l.324): over `ofTurn` of its circle the beam grows from `from` of its width and of
-   * its strength to the whole of both. Going out it closes down to the same share of its width.
+   * Kindle the core, not the contact width: even tick one can hit at the edge.
    */
   kindle: { ofTurn: 0.04, from: 0.35 },
-  /**
-   * The light behind the beam: `steps` sectors from the beam back against its turn, the widest `ofTurn` of a
-   * circle and never wider than the beam has turned, each at `alpha`: laid over each other they are strongest
-   * at the beam and stay under the plan's cap of a ground look (BALANCE-weapons.md l.1211). Six steps and not
-   * three: three flat wedges showed as bands (my fault 2 of rev 1, Dec 9, 2026).
-   */
-  after: { steps: 6, ofTurn: 1 / 12, alpha: 0.05 },
 } as const;
 
 const TURN = Math.PI * 2;
@@ -89,39 +77,40 @@ const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
  */
 export function saintsRay(book: FrameBook, settings: SettingsOf): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
-    if (item.x2 === undefined || item.y2 === undefined) return;
+    if (item.x2 === undefined || item.y2 === undefined || item.endAt !== undefined || item.state === 'tell') return;
+    const from = item.stateSince, until = item.until;
+    if (from === undefined || until === undefined || until < from) return;
+    const now = sink.now ?? from;
+    if (now < from || now >= until + 1) return;
     const half = item.size ?? 0;
     // the knight's end of the box, and the box's whole length along its way
     const rx = 2 * item.x - item.x2, ry = 2 * item.y - item.y2;
     const length = Math.hypot(item.x2 - rx, item.y2 - ry);
     if (!(half > 0) || !(length > 0)) return;
-    const left = ringLeft(item, sink);
-    if (left <= 0) return;
     const way = item.angle ?? Math.atan2(item.y2 - ry, item.x2 - rx);
     const c = Math.cos(way), s = Math.sin(way);
     // The ticks of the full circle are the box's own life; the turn that is done counts the tick it appeared
     // on (the rules list the beam where it stands at the END of the tick's turn).
-    const from = item.stateSince ?? sink.now ?? 0;
-    const life = Math.max(1, (item.until ?? from) - from + 1);
-    const done = clamp01(((item.endAt ?? sink.now ?? from) - from + 1) / life);
-    // kindling on its first ticks; closing once the rules let it go
+    const life = until - from + 1;
+    const done = clamp01((now - from + 1) / life);
     const lit = RAY.kindle.from + (1 - RAY.kindle.from) * eased(RAY.kindle.ofTurn > 0 ? done / RAY.kindle.ofTurn : 1);
-    const open = item.endAt === undefined ? lit : RAY.kindle.from + (1 - RAY.kindle.from) * left;
-    const strength = settings(sink).brightness * (item.endAt === undefined ? lit : left);
+    const brightness = settings(sink).brightness;
+    if (!(brightness > 0)) return;
+    const strength = brightness * lit;
 
-    // BEHIND THE BEAM: the ground it has crossed, back against its turn, never wider than it has turned.
-    const span = Math.min(TURN * RAY.after.ofTurn, TURN * done);
-    if (span > 0 && strength > 0) {
-      for (let k = RAY.after.steps; k >= 1; k--) {
-        const halfAngle = (span * k) / RAY.after.steps / 2;
-        sink.add('sector', rx, ry, length, length, way - CLOCKWISE * halfAngle, RAY_COLOURS.pale, RAY.after.alpha * strength, halfAngle, RAY.root);
-      }
-    }
+    // saints_ray.ts tests both strips and the wedge between them from
+    // THIS root, even across shot-stopping solids. Never trail a prior
+    // position or borrow the rider's new facing after the cast locked.
+    const turn = CLOCKWISE * TURN / life;
+    const before = way - turn;
+    sink.add('box', rx + Math.cos(before)*length/2, ry + Math.sin(before)*length/2,
+      length, 2*half, before, RAY_COLOURS.gold, .29*brightness);
+    sink.add('sector', rx, ry, length, length, way - turn/2, RAY_COLOURS.pale, .14*brightness, turn/2, 0);
 
     // THE BEAM: the gold layers from the widest, then the pale core; each rises from the knight, runs whole, and falls to the tip.
     const rise = length * RAY.root, fall = length * RAY.tip, body = length - rise - fall;
     const lay = (wide: number, alpha: number, colour: number): void => {
-      const w = 2 * half * wide * open, a = alpha * strength;
+      const w = 2 * half * wide, a = alpha * (wide === 1 ? brightness : strength);
       if (!(w > 0) || !(a > 0)) return;
       const on = (mid: number): [number, number] => [rx + c * mid, ry + s * mid];
       const [ax, ay] = on(rise / 2), [bx, by] = on(rise + body / 2), [tx, ty] = on(length - fall / 2);
@@ -133,12 +122,11 @@ export function saintsRay(book: FrameBook, settings: SettingsOf): WorldPainter {
     lay(RAY.core.wide, RAY.core.alpha, RAY_COLOURS.pale);
     // Cross the beam just before the tip fades. Keep both arms inside even a short strike;
     // the coded core remains readable while the common sheet is absent.
-    if (strength <= 0) return;
     const glint = book(RAY_GLINT);
     if (!glint) return;
-    const width = 2 * half * open;
-    const spanL = Math.min(body, width * 3);
-    const at = rise + body - spanL / 2;
+    const width = 2 * half * lit;
+    const spanL = Math.min(body, width * 1.6);
+    const at = length - spanL / 2 - Math.min(fall, width * .08);
     sink.picture(RAY_GLINT, rx + c * at, ry + s * at, spanL, width, way,
       RAY_COLOURS.pale, Math.min(1, strength), 0.5, 0.5);
   };
