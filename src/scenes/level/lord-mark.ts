@@ -36,6 +36,7 @@ function beamClock(it: DrawItem, h: Hazard, now?: number): void {
 /** Read the same locked parts used by each strike. Never change the saved fight. */
 export function setLordMark(it: DrawItem, h: Hazard, now?: number): void {
   it.lordMark = true;
+  if (h.card === 'A5' && h.own['dotted'] === true) it.lingeringSector = true;
   beamClock(it, h, now);
   const part = h.own['part'];
   if (it.strikeBeat === undefined) {

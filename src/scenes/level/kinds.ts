@@ -634,6 +634,7 @@ export interface DrawItem extends BossCues {
    * shot and on every other item. A reader reads it and never writes it.
    */
   strikeBeat: number | undefined;
+  gustLand?: string | undefined;
   lingeringSector?: true | undefined;
   lordMark?: true | undefined;
   huntEntry?: number | undefined;

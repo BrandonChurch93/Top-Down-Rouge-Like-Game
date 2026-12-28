@@ -69,6 +69,26 @@ const boss = { look: 'enemy_la5_breaker', size: .4 };
 const normal = 'field-la5/' + boss.look;
 const dread = 'field-la5-dread/' + boss.look;
 
+it('moves the Queen and the Ettin through their actual open cuts without moving their feet', () => {
+  const ettin = 'enemy_la5_avalanche_ettin';
+  const club = 'field-la5/' + ettin;
+  const cuts = pack({ [base]: { ...standing }, [base + '_open']: standing,
+    [club]: { ...standing }, [club + '_open']: standing });
+  hold(cuts);
+  try {
+    for (const row of [{ look, card: 'G3', picture: 1 },
+      { look: ettin, size: .4, state: 'quarrel' }]) {
+      const first = draw(row, 20)[0]!;
+      const last = draw(row, 79)[0]!;
+      expect(first[0]).toBe((row.look === look ? base : club) + '_open');
+      expect(first.slice(1, 3)).toEqual(last.slice(1, 3));
+      expect(first[12]).toBeDefined();
+      expect(last[12]?.dy).toBeLessThan(first[12]!.dy);
+      expect(draw({ ...row, flags: FLAG.open | FLAG.reduceMotion }, 41)[0]![12]).toBeUndefined();
+    }
+  } finally { drop(cuts); }
+});
+
 it.each([1, 2])('keeps each Forge-Warden in its own suit through live poses and removal (picture %i)', picture => {
   const look = 'enemy_la6_twin_forge_wardens';
   const shared = 'field-la6/' + look;

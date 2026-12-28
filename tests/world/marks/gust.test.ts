@@ -77,6 +77,34 @@ function paint(it: WorldItem, now = 0): Part[] {
   gust(it, rec.sink);
   return rec.parts;
 }
+
+it('stirs the local litter on wind-up and carries it to rest without changing the Keep gust', () => {
+  expect(paint(strike(3, { gustLand: 'LA1' }))).toEqual(paint(strike(3)));
+  for (const [gustLand, colour] of [['LA5', 0xc4d9eb], ['LA7', 0xe5e2bf], ['LA8', 0x9aabbe]] as const) {
+    const visible = (it: WorldItem) => paint(it).some(p => p.colour === colour && p.alpha > 0);
+    expect(visible(tell(.5, { gustLand }))).toBe(true);
+    expect(visible(strike(3, { gustLand }))).toBe(true);
+    expect(visible(strike(TO + GUST.hangL / 2, { gustLand }))).toBe(true);
+    expect(paint(strike(gustSettleReachL()!, { gustLand }))).toHaveLength(0);
+  }
+});
+
+it('keeps Blackwood leaves inside an off-centre ring through release and settling', () => {
+  const gustLand = 'LA2', x2 = AT.x + 1, y2 = AT.y, size2 = TO - .25;
+  for (const it of [tell(.5, { gustLand }), strike(TO, { gustLand, x2, y2, size2 }),
+    strike(TO + GUST.hangL / 2, { gustLand, x2, y2, size2 })]) {
+    const rec = recorder(POINT_L);
+    const leaves: Parameters<WorldSink['picture']>[] = [];
+    gust(it, { ...rec.sink, picture: (...args) => leaves.push(args) });
+    expect(rec.parts).toHaveLength(0);
+    expect(leaves.length).toBeGreaterThan(0);
+    for (const [key, x, y, w, h] of leaves) {
+      expect(key).toMatch(/^floor-la2\/leaf_/);
+      expect(Math.hypot(x - x2, y - y2) + Math.hypot(w, h) / 2).toBeLessThanOrEqual(size2);
+    }
+  }
+});
+
 /** The front's litter at a front: the picture less what hangs behind the band (edit (9) above). */
 const front = (f: number, more: Partial<WorldItem> = {}): Part[] => frontOf(paint(strike(f, more)), AT, f, DEEP);
 /** How far a part's middle lies from the banner, and how far the part reaches from its middle. */

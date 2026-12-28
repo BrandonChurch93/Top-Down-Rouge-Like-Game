@@ -1023,7 +1023,8 @@ function fissureOf(it: WorldItem, card: Card): FissureAsk | null {
  */
 function notchesOf(it: WorldItem): number {
   if (it.form === 'live') return 0;
-  // Ember Litany and Hung Chain share a tell clock across two strikes.
+  // Litany's own front places the beat notches and dotted follow-up together.
+  if (it.lordMark && it.card === 'A5') return 0;
   if (it.kind === 'hazard' && (it.card === 'A5' || (it.lordMark && it.card === 'A6')) && it.form === 'tell'
     && (it.strikeBeat === 1 || it.strikeBeat === 2)) return it.strikeBeat;
   return notchAsk(it.mark).count;

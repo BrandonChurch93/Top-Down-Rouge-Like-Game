@@ -24,6 +24,10 @@ vi.mock('pixi.js', () => ({
   Texture: class { destroy(): void {} },
   ImageSource: class {},
 }));
+vi.mock('../../../src/world/rider/outfit-source', () => ({
+  keepOutfitSource() {},
+  outfitSource: () => undefined,
+}));
 
 afterEach(() => {
   leave('la3');
@@ -82,19 +86,16 @@ it('the Baron drains the fixed seal only on the second break and leaves the gutt
   const door = install('/assets/');
   expect(await door.enter('LA3.10')).toBe(true);
   const f = lordFixture({ land: 3 });
-  const body = enter(f);
+  enter(f);
   const model = new SceneModel();
   const sample = (elapsed: number, unlocked = false) => {
     ticks(f, elapsed);
     model.tick(f.state, []);
     const ground = asWorldItem(model.list(f.state, 0).find(i => i.kind === 'ground')!);
     const ring = ground.lordRing!;
-    const fight = f.state.boss!;
     const painter = lookFor(ground.kind, ground.look, ground.form)!;
     let water = 0, channels = 0;
-    // Supply the scene's gate fields from the actual fight at this tick.
-    painter({ ...ground, lordRing: unlocked ? undefined : ring, picture: fight.phase,
-      state: fight.stage, stateSince: body.act?.since, until: body.act?.until }, {
+    painter(unlocked ? { ...ground, lordRing: undefined } : ground, {
       now: f.state.clock.tick,
       add() {},
       picture(key, x, y, width) {

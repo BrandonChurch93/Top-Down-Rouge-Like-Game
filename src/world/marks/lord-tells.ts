@@ -11,6 +11,7 @@ import { undertow } from './undertow';
 import { basinTell } from './tell-b6';
 import { sandTell } from './tell-sand';
 import { dustTell } from './tell-dust';
+import { jawTell } from './tell-d4';
 import { horizonsTell } from './tell-d5';
 import { glassesTell } from './tell-d6';
 import { pillarsTell } from './tell-d7';
@@ -21,6 +22,7 @@ import { rimeTell } from './tell-f7';
 import { furnaceTell } from './tell-a1';
 import { ironTell } from './tell-iron';
 import { bellowsTell } from './tell-a3';
+import { litanyTell } from './tell-a5';
 import { chainTell } from './tell-a6';
 import { draughtTell } from './tell-a7';
 import { mirrorTell } from './tell-mirror';
@@ -32,6 +34,7 @@ import { divideTell } from './tell-r2';
 import { processionTell } from './tell-r3';
 import { marbleTell } from './tell-r4';
 import { edictsTell } from './tell-r5';
+import { terraceTell } from './tell-r8';
 
 // Only the front changes. The parent painter still clips the whole mark,
 // lays the wash and rim once, and handles spent marks before dispatch.
@@ -47,6 +50,7 @@ const tells = new Map<string, typeof oakTell>([
   ['D1', sandTell],
   ['D2', dustTell],
   ['D3', sandTell],
+  ['D4', jawTell],
   ['D5', horizonsTell],
   ['D6', glassesTell],
   ['D7', pillarsTell],
@@ -58,6 +62,7 @@ const tells = new Map<string, typeof oakTell>([
   ['A2', ironTell],
   ['A3', bellowsTell],
   ['A4', ironTell],
+  ['A5', litanyTell],
   ['A6', chainTell],
   ['A7', draughtTell],
   ['G2', mirrorTell],
@@ -71,6 +76,7 @@ const tells = new Map<string, typeof oakTell>([
   ['R3', processionTell],
   ['R4', marbleTell],
   ['R5', edictsTell],
+  ['R8', terraceTell],
 ]);
 
 export function lordTell(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): boolean {

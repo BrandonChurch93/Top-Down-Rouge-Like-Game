@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import type { WorldItem } from '../../../src/contracts/world';
 import { bendWeight } from '../../../src/scenes/level/bend';
 import { blankItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -44,7 +45,7 @@ it('recovers the club, broken bow and jammed barrel without sliding the feet or 
     const look = 'enemy_la5_' + name;
     const state = name === 'avalanche_ettin' ? 'quarrel' : 'beat';
     const actor = { ...blankItem(), look, form: 'boss', flags: FLAG.open, state, stateSince: 40, until: 140 };
-    const draw = (now: number, w = 284, item = actor) =>
+    const draw = (now: number, w = 284, item: WorldItem = actor) =>
       vulnerableLA5(item, recorder(0, now).sink, 'field-la5/' + look + '_open', 0, 0, w, 320, 0);
     const stagger = draw(90)!;
     expect(bendWeight(stagger, -32)).toBe(0);

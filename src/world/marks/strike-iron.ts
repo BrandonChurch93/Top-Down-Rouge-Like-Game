@@ -2,6 +2,7 @@ import type { WorldItem, WorldSink } from '../../contracts/world';
 import type { PaintNumbers } from './numbers';
 import type { Widths } from './paint';
 import type { Card } from './shapes';
+import { monarchSwing } from './monarch-swing';
 
 /** The same grilled iron weight at the foot of the swing and on the rake.
  * Keep the bowl upright; only its contact point follows the weapon. */
@@ -33,6 +34,7 @@ export function ironStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintN
     const reach = Math.min(card.r, outer);
     const at = reach / (1 + Math.sin(half));
     const radius = Math.min(reach - at, at - Math.max(inner, card.hole)) - pad;
+    if (monarchSwing(it, card, sink, at, radius)) return;
     bowl(sink, card.x + at * Math.cos(angle), card.y + at * Math.sin(angle), radius, n.edge);
   } else if (it.card === 'A4' && it.mark === 'boltLine' && card.kind === 'lane' && it.liveBox) {
     // The first contact is shorter than the full head. Never stretch it

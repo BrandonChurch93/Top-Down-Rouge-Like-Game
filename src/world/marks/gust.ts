@@ -11,7 +11,7 @@
 //     src/sim/boss/warlord.ts, `gust`): "its front of separated puffs is 0.4 L deep and has no line and no
 //     edge" (l.502). `x2`, `y2`, `size2`: the ring's middle and wall where the scene hands them: nothing is
 //     laid beyond the wall ("the gust grows from the banner to the ring wall").
-// No builder of the scene lists one yet.
+// The scene keeps the land on the tell, strike and settling item.
 //
 // THE LITTER LIES WHERE IT LAY, AND IS LIFTED AS THE FRONT REACHES IT. The floor about the banner holds
 // places in rows (a row in `rowL` of the way out, a place in `alongL` of the row's round), each with a
@@ -47,9 +47,20 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { GUST, gustCard, landDust, type GustRead } from './numbers';
 import { grain } from './trail';
+import { gustLA2 } from './gust-la2';
+import { gustLA3 } from './gust-la3';
+import { gustLA4 } from './gust-la4';
+import { gustLA5 } from './gust-la5';
+import { gustLA6 } from './gust-la6';
+import { gustLA7 } from './gust-la7';
+import { gustLA8 } from './gust-la8';
 
 const TURN = Math.PI * 2;
-/** The land's one dust (numbers.ts, LAND_DUST): no item names the land to this painter today, so land 1's. */
+const litter = new Map<string, typeof gustLA2>([
+  ['LA2', gustLA2], ['LA3', gustLA3], ['LA4', gustLA4], ['LA5', gustLA5],
+  ['LA6', gustLA6], ['LA7', gustLA7], ['LA8', gustLA8],
+]);
+/** The Keep's road dust and straw also cover callers with no land. */
 const DUST = landDust();
 /** How far a straw reaches from its middle, whichever way it lies (the sink's `box` is as long and as thick as its two sizes say). */
 const STRAW_REACH = Math.hypot(GUST.strawL, GUST.strawThinL) / 2;
@@ -60,6 +71,9 @@ const STRAW_REACH = Math.hypot(GUST.strawL, GUST.strawThinL) / 2;
  * gust's, and how strong it is at its strongest (its depth).
  */
 interface Home { readonly b: number; readonly th: number; readonly h: number; readonly span: number; readonly straw: boolean; readonly row: number; readonly at: number; readonly side: number; readonly tilt: number; readonly deep: number; hangs: boolean }
+
+// Keep the same leaf, snow tuft or chip throughout travel and the last fade.
+const seedOf = (p: Home): number => Math.imul(p.row, 0x9e3779b1) ^ p.at;
 
 let homes: { of: GustRead; all: Home[] } | null = null;
 
@@ -250,7 +264,7 @@ function add(sink: WorldSink, ring: { x: number; y: number; r: number } | null, 
 }
 
 /** The tell: litter stirring at the banner's foot. */
-function foot(it: WorldItem, sink: WorldSink): void {
+function foot(it: WorldItem, sink: WorldSink, regional: typeof gustLA2 | undefined): void {
   if (!Number.isFinite(it.t)) return;
   const t = Math.max(0, Math.min(1, it.t));
   // The body that stands on the foot (the Warlord holds the banner up in its Roar): the item's `size`.
@@ -267,7 +281,8 @@ function foot(it: WorldItem, sink: WorldSink): void {
     const way = grain(me, 2) < 0.5 ? -1 : 1;
     const a = (grain(me, 3) + way * GUST.footTurns * t * (0.6 + 0.4 * grain(me, 4))) * TURN;
     const x = it.x + Math.cos(a) * out, y = it.y + Math.sin(a) * out;
-    if (straw) sink.add('box', x, y, GUST.strawL, GUST.strawThinL, (grain(me, 5) + GUST.strawTurns * t * way) * TURN, GUST.straw, GUST.strawAlpha);
+    if (regional) regional(sink, x, y, a, 2 * half, straw ? GUST.strawAlpha : GUST.fleckAlpha, k);
+    else if (straw) sink.add('box', x, y, GUST.strawL, GUST.strawThinL, (grain(me, 5) + GUST.strawTurns * t * way) * TURN, GUST.straw, GUST.strawAlpha);
     else sink.add('disc', x, y, half, half, 0, k % 2 === 0 ? DUST.light : DUST.dust, GUST.fleckAlpha);
   }
 }
@@ -319,8 +334,9 @@ function lift(card: GustRead, it: WorldItem, ring: { x: number; y: number; r: nu
 /** The row `warning`, the look `gust`. */
 export function gust(it: WorldItem, sink: WorldSink): void {
   if (!Number.isFinite(it.x) || !Number.isFinite(it.y)) return;
+  const regional = litter.get(it.gustLand ?? '');
   if (it.form === 'tell') {
-    foot(it, sink);
+    foot(it, sink, regional);
     return;
   }
   if (it.form !== 'live') return;
@@ -355,8 +371,12 @@ export function gust(it: WorldItem, sink: WorldSink): void {
       // the end that leads; a paler heart in the head. So it is longer than broad, narrower and thinner of
       // dust toward the banner, and no part of it is round.
       const way = p.th + p.tilt;
-      const ux = Math.cos(way), uy = Math.sin(way);
       const long = p.h * 2;
+      if (regional) {
+        if (w >= least) regional(sink, mx, my, way, long, w, seedOf(p));
+        continue;
+      }
+      const ux = Math.cos(way), uy = Math.sin(way);
       add(sink, null, 'disc', mx, my, p.h, p.side * GUST.tailBroadOf, way, DUST.dust, GUST.tailAlpha * w, least);
       const head = (long * GUST.headOf) / 2;
       const hx = mx + ux * (p.h - head), hy = my + uy * (p.h - head);
@@ -374,7 +394,13 @@ export function gust(it: WorldItem, sink: WorldSink): void {
     const q = (at - p.b) / p.span;
     const c = standsAt(p, at);
     const me = { x: p.row, y: p.at };
-    if (!laidLast(GUST.strawAlpha * strength(q))) continue;
-    add(sink, ring, 'box', it.x + Math.cos(p.th) * c, it.y + Math.sin(p.th) * c, GUST.strawL, GUST.strawThinL, (grain(me, 6) + GUST.strawTurns * q * (grain(me, 7) < 0.5 ? -1 : 1)) * TURN, GUST.straw, GUST.strawAlpha * strength(q) * keep, least);
+    const full = GUST.strawAlpha * strength(q);
+    if (!laidLast(full) || full * keep < least) continue;
+    const x = it.x + Math.cos(p.th) * c, y = it.y + Math.sin(p.th) * c;
+    const turn = (grain(me, 6) + GUST.strawTurns * q * (grain(me, 7) < 0.5 ? -1 : 1)) * TURN;
+    if (regional) {
+      if (ring && Math.hypot(x - ring.x, y - ring.y) + STRAW_REACH > ring.r) continue;
+      regional(sink, x, y, turn, GUST.strawL, full * keep, seedOf(p));
+    } else add(sink, ring, 'box', x, y, GUST.strawL, GUST.strawThinL, turn, GUST.straw, full * keep, least);
   }
 }

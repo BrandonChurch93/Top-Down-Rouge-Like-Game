@@ -23,6 +23,7 @@ import { fieldBend } from './field-bends';
 import { glamourCopy, glamourStep } from './glamour-copy';
 import { monarchAttack } from './monarch-attack';
 import { pharaohAttack } from './pharaoh-attack';
+import { paintPharaohSeam } from './pharaoh-seam';
 import { queenAttack } from './queen-attack';
 import { sovereignAttack } from './sovereign-attack';
 import { wardenAttack } from './warden-attack';
@@ -362,7 +363,8 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const tint = frozenOf(item) ? iceTint() : 0xffffff;
   if (item.emptyBanner) paintEmptyBanner(item, sink, key, x, y, w, h, rot, anchor.ax, anchor.ay);
   if ((item.censerOut && unburdened(item, sink, x, y, w, h, rot, tint, alpha)) ||
-      (item.cutLoose && paintCutLoose(item, sink, key, w, h, tint, alpha))) {
+      (item.cutLoose && paintCutLoose(item, sink, key, w, h, tint, alpha)) ||
+      (item.card === 'D3' && paintPharaohSeam(item, sink, key, x, y, w, h, rot, tint, alpha))) {
     noteBody(sink, item.id, x, y - h / 2, Math.abs(w), h, alpha, held, false, !quiet);
     return;
   }

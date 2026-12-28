@@ -1,5 +1,6 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { FLAG } from '../sheets/words';
+import { firstLightBend } from './archon-attack';
 import { backKickBend } from './back-kick';
 import { baronBend } from './baron-attack';
 import { callBend } from './call-field';
@@ -20,6 +21,8 @@ import { entryBendLA2 } from './entry-la2';
 import { releaseBendLA2 } from './release-la2';
 import { travelBendLA2 } from './travel-la2';
 import { lordBendLA2 } from './lord-la2';
+import { vulnerableLA2 } from './vulnerable-la2';
+import { counterLA2 } from './counter-la2';
 import { diveBendLA3 } from './dive-la3';
 import { shoveBendLA3 } from './shove-la3';
 import { meleeBendLA3 } from './melee-la3';
@@ -28,6 +31,8 @@ import { entryBendLA3 } from './entry-la3';
 import { releaseBendLA3 } from './release-la3';
 import { travelBendLA3 } from './travel-la3';
 import { lordBendLA3 } from './lord-la3';
+import { vulnerableLA3 } from './vulnerable-la3';
+import { counterLA3 } from './counter-la3';
 import { diveBendLA4 } from './dive-la4';
 import { shoveBendLA4 } from './shove-la4';
 import { meleeBendLA4 } from './melee-la4';
@@ -36,6 +41,8 @@ import { entryBendLA4 } from './entry-la4';
 import { releaseBendLA4 } from './release-la4';
 import { travelBendLA4 } from './travel-la4';
 import { lordBendLA4 } from './lord-la4';
+import { vulnerableLA4 } from './vulnerable-la4';
+import { counterLA4 } from './counter-la4';
 import { diveBendLA5 } from './dive-la5';
 import { shoveBendLA5 } from './shove-la5';
 import { meleeBendLA5 } from './melee-la5';
@@ -44,6 +51,8 @@ import { entryBendLA5 } from './entry-la5';
 import { releaseBendLA5 } from './release-la5';
 import { travelBendLA5 } from './travel-la5';
 import { lordBendLA5 } from './lord-la5';
+import { vulnerableLA5 } from './vulnerable-la5';
+import { counterLA5 } from './counter-la5';
 import { diveBendLA6 } from './dive-la6';
 import { shoveBendLA6 } from './shove-la6';
 import { meleeBendLA6 } from './melee-la6';
@@ -52,6 +61,8 @@ import { entryBendLA6 } from './entry-la6';
 import { releaseBendLA6 } from './release-la6';
 import { travelBendLA6 } from './travel-la6';
 import { lordBendLA6 } from './lord-la6';
+import { vulnerableLA6 } from './vulnerable-la6';
+import { counterLA6 } from './counter-la6';
 import { diveBendLA7 } from './dive-la7';
 import { shoveBendLA7 } from './shove-la7';
 import { meleeBendLA7 } from './melee-la7';
@@ -60,6 +71,8 @@ import { entryBendLA7 } from './entry-la7';
 import { releaseBendLA7 } from './release-la7';
 import { travelBendLA7 } from './travel-la7';
 import { lordBendLA7 } from './lord-la7';
+import { vulnerableLA7 } from './vulnerable-la7';
+import { counterLA7 } from './counter-la7';
 import { diveBendLA8 } from './dive-la8';
 import { shoveBendLA8 } from './shove-la8';
 import { meleeBendLA8 } from './melee-la8';
@@ -68,36 +81,46 @@ import { entryBendLA8 } from './entry-la8';
 import { releaseBendLA8 } from './release-la8';
 import { travelBendLA8 } from './travel-la8';
 import { lordBendLA8 } from './lord-la8';
+import { vulnerableLA8 } from './vulnerable-la8';
+import { counterLA8 } from './counter-la8';
 
-type Region = Readonly<Record<'dive' | 'shove' | 'melee' | 'entry' | 'boss' | 'release' | 'travel' | 'lord', typeof diveBendLA2>>;
+type Region = Readonly<Record<'dive' | 'shove' | 'melee' | 'entry' | 'boss' | 'release' | 'travel' | 'lord'
+  | 'vulnerable' | 'counter', typeof diveBendLA2>>;
 const poses: Readonly<Partial<Record<string, Region>>> = {
   '2': {
     dive: diveBendLA2, shove: shoveBendLA2, melee: meleeBendLA2,
     entry: entryBendLA2, boss: bossBendLA2, release: releaseBendLA2, travel: travelBendLA2, lord: lordBendLA2,
+    vulnerable: vulnerableLA2, counter: counterLA2,
   },
   '3': {
     dive: diveBendLA3, shove: shoveBendLA3, melee: meleeBendLA3,
     entry: entryBendLA3, boss: bossBendLA3, release: releaseBendLA3, travel: travelBendLA3, lord: lordBendLA3,
+    vulnerable: vulnerableLA3, counter: counterLA3,
   },
   '4': {
     dive: diveBendLA4, shove: shoveBendLA4, melee: meleeBendLA4,
     entry: entryBendLA4, boss: bossBendLA4, release: releaseBendLA4, travel: travelBendLA4, lord: lordBendLA4,
+    vulnerable: vulnerableLA4, counter: counterLA4,
   },
   '5': {
     dive: diveBendLA5, shove: shoveBendLA5, melee: meleeBendLA5,
     entry: entryBendLA5, boss: bossBendLA5, release: releaseBendLA5, travel: travelBendLA5, lord: lordBendLA5,
+    vulnerable: vulnerableLA5, counter: counterLA5,
   },
   '6': {
     dive: diveBendLA6, shove: shoveBendLA6, melee: meleeBendLA6,
     entry: entryBendLA6, boss: bossBendLA6, release: releaseBendLA6, travel: travelBendLA6, lord: lordBendLA6,
+    vulnerable: vulnerableLA6, counter: counterLA6,
   },
   '7': {
     dive: diveBendLA7, shove: shoveBendLA7, melee: meleeBendLA7,
     entry: entryBendLA7, boss: bossBendLA7, release: releaseBendLA7, travel: travelBendLA7, lord: lordBendLA7,
+    vulnerable: vulnerableLA7, counter: counterLA7,
   },
   '8': {
     dive: diveBendLA8, shove: shoveBendLA8, melee: meleeBendLA8,
     entry: entryBendLA8, boss: bossBendLA8, release: releaseBendLA8, travel: travelBendLA8, lord: lordBendLA8,
+    vulnerable: vulnerableLA8, counter: counterLA8,
   },
 };
 
@@ -108,7 +131,15 @@ export function fieldBend(item: WorldItem, sink: WorldSink, key: string, x: numb
   const land = item.look[8]!;
   const region = poses[land];
   if (!region) return;
+  // A missed attack can recover without exposing the attacker. Animate
+  // the opening only when the fight grants it and the open cut is loaded.
+  if ((lord || boss) && (item.flags & FLAG.open) && key.endsWith('_open')) {
+    const opening = lord ? region.counter : region.vulnerable;
+    const pose = opening(item, sink, key, x, y, w, h, rot);
+    if (pose) return pose;
+  }
   if (lord) return baronBend(item, sink, key, x, y, w, h, rot)
+    ?? firstLightBend(item, sink, key, x, y, w, h, rot)
     ?? region.lord(item, sink, key, x, y, w, h, rot);
   if (boss && item.state === 'entry') return region.entry(item, sink, key, x, y, w, h, rot);
   // Openings, airborne poses and some windups start without an attack card.

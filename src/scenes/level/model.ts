@@ -4142,6 +4142,7 @@ export class SceneModel {
     }
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
+    it.gustLand = undefined;
     it.lingeringSector = undefined;
     it.lordMark = undefined;
     it.huntEntry = undefined;
@@ -4331,6 +4332,16 @@ export class SceneModel {
       ring.y = spot.y;
       ring.r = lords.ring.r;
       ground.lordRing = ring;
+      if (lords.role === LORD_ROLE) {
+        ground.picture = lords.phase;
+        if (lords.stage === 'break') {
+          const act = enemyById(state, lords.enemyId)?.act;
+          ground.state = 'break';
+          ground.stateSince = act?.since;
+          ground.until = act?.until;
+        }
+        if (this.reduceMotion) ground.flags |= FLAG.reduceMotion;
+      }
     }
 
     // The feet of a walled map's walls (wall-foot.ts; kit/REQUESTS.md R116; the lead's order of Dec 4, 2026,
@@ -6778,6 +6789,7 @@ export class SceneModel {
       if (rest === null || lookFor('warning', GUST_LOOK, GUST_LIVE) === null) return;
       const it = this.item('warning', GUST_ID, rest.x, rest.y, rest.size);
       it.look = GUST_LOOK;
+      it.gustLand = this.landCode;
       it.form = GUST_LIVE;
       it.t = 1;
       it.liveAt = rest.from;
@@ -6794,6 +6806,7 @@ export class SceneModel {
     if (roar.strikes) {
       const it = this.item('warning', GUST_ID, roar.x, roar.y, this.roarGust.frontAt(roar, now, alpha));
       it.look = GUST_LOOK;
+      it.gustLand = this.landCode;
       it.form = form;
       it.t = 1;
       it.liveAt = roar.from;
@@ -6810,6 +6823,7 @@ export class SceneModel {
     for (const e of state.enemies) if (e.id === fight.enemyId && Math.hypot(e.pos.x - roar.x, e.pos.y - roar.y) <= e.radius) on = e.radius;
     const it = this.item('warning', GUST_ID, roar.x, roar.y, on);
     it.look = GUST_LOOK;
+    it.gustLand = this.landCode;
     it.form = form;
     const span = roar.until - roar.from;
     it.t = span > 0 ? clamp01((now + alpha - roar.from) / span) : 1;

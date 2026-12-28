@@ -1232,7 +1232,9 @@ export interface WorldItem extends Readonly<BossCues> {
    * other item; a painter then lays no sign of a beat.
    */
   readonly strikeBeat?: number | undefined;
-  /** A Terrace Apart: the sector marked at lock to stay live into Hinge Line. */
+  /** Regional ground litter for a warlord's Rallying Roar, including its last settling frame. */
+  readonly gustLand?: string | undefined;
+  /** The dotted follow-up in A Terrace Apart or Ember Litany. */
   readonly lingeringSector?: true | undefined;
   /** Only on ground marks owned by the current lord, not on reused card codes. */
   readonly lordMark?: true | undefined;
