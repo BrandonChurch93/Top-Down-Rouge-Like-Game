@@ -197,10 +197,11 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   }
   // The tier changes only the paint. Keep the resolved pose's footprint,
   // including its fall, even when only some tougher cuts are loaded.
-  if (usesToughField(item)) {
-    const toughKey = key.replace('/', '-tough/');
-    const cut = frameInfo(toughKey);
-    if (cut && cut.w > 0 && cut.h > 0) key = toughKey;
+  const dread = item.form === 'boss' && item.picture === 2 && !lord;
+  if (dread || usesToughField(item)) {
+    const tierKey = key.replace('/', dread ? '-dread/' : '-tough/');
+    const cut = frameInfo(tierKey);
+    if (cut && cut.w > 0 && cut.h > 0) key = tierKey;
   }
   const shadow = frameInfo(SHADOW_FRAME);
   if (shadow) {

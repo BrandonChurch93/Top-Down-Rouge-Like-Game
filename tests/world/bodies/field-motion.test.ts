@@ -330,6 +330,53 @@ it('uses a field boss tell only during its attack warning, including the stronge
   } finally { drop(warning); drop(standing); }
 });
 
+it('swaps only a Dread boss’s resolved poses, never the lord’s second phase', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
+  const boss = 'enemy_la2_briar_huntmistress';
+  const base = 'field-la2/' + boss, dread = 'field-la2-dread/' + boss;
+  const frame = pack.frames[base]!;
+  const frames: Record<string, typeof frame> = {};
+  for (const suffix of ['', '_tell', '_strike', '_fall']) {
+    frames[base + suffix] = frame;
+    frames[dread + suffix] = { ...frame, ax: 0.1, ay: 0.4, w: 19 };
+  }
+  frames[lordKey] = frames[lordKey + '_phase2'] = frames['field-la2-dread/' + lord + '_phase2'] = frame;
+  const cuts = { ...pack, frames };
+  const item = Object.assign(blankItem(), { kind: 'enemy' as const, look: boss, form: 'boss', size: 0.60,
+    facing: -1 as const, stateSince: 10, until: 40, flags: FLAG.flash });
+  const draw = (state: string, now = 12) => {
+    item.state = state;
+    const bodies: Parameters<WorldSink['picture']>[] = [];
+    const hits: string[] = [];
+    layItem(item, { now, add: () => { throw new Error('stand-in'); },
+      picture: (...args) => { bodies.push(args); }, shapeOf: name => { hits.push(name); } });
+    const body = bodies.at(-1)!;
+    expect(hits).toEqual([body[0]]);
+    return body;
+  };
+  hold(cuts);
+  try {
+    const plain = draw('rest');
+    expect(plain[0]).toBe(base);
+    item.picture = 2;
+    expect(draw('rest')).toEqual([dread, ...plain.slice(1)]);
+    expect(draw('tell')[0]).toBe(dread + '_tell');
+    expect(draw('strike')[0]).toBe(dread + '_strike');
+    expect(draw('recovery')[0]).toBe(dread + '_strike');
+    expect(draw('recovery', 16)[0]).toBe(dread);
+    drop({ ...pack, frames: { [dread + '_tell']: frame } });
+    expect(draw('tell')[0]).toBe(base + '_tell');
+    item.deadAt = 10;
+    const landing = 10 + ticksOf(settingNumber('boss_death_hitstop_s')) + ticksOf(settingNumber('boss_death_fall_s')) / 2;
+    expect(draw('rest', landing)[0]).toBe(dread + '_fall');
+    item.deadAt = undefined;
+    item.form = 'giant';
+    expect(draw('rest')[0]).toBe(base);
+    Object.assign(item, { look: lord, form: 'boss', size: 0.72 });
+    expect(draw('rest')[0]).toBe(lordKey + '_phase2');
+  } finally { drop(cuts); }
+});
+
 it('alternates the wolf stride on the walking beat, keeping both rims and hits on the moving silhouette', () => {
   const pack = JSON.parse(readFileSync('public/assets/la2/pack.json', 'utf8')) as PackJson;
   const base = pack.frames[key]!, step = key + '_stride', tell = key + '_tell';
