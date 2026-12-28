@@ -33,6 +33,11 @@ import { FLAG, type DrawItem } from './kinds';
 export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: Enemy, alpha: number): void {
   if (fight.stage !== 'fight') return;
   const now = state.clock.tick;
+  if (it.card === 'W1' && it.state === 'strike' && it.look === 'enemy_la2_the_horned_warden' &&
+      state.hazards.some(h => h.owner === 'boss' && h.ownerId === e.id && h.card === 'W1' &&
+        h.phase === 'live' && (h.own['part'] === 'left' || h.own['part'] === 'right'))) {
+    it.antlerFork = true;
+  }
   if (it.look === 'enemy_la6_twin_forge_wardens') forgePose(it, fight, e);
   if (fight.own['warlord.la6']) it.emptyBanner = emptyBanner(fight, e, now);
   else if (e.form === 'helper' && fight.own['warlord']) it.emptyBanner = captainMuster(state, e);
