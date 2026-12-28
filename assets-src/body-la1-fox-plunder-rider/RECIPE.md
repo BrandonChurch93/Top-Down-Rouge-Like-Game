@@ -1,5 +1,11 @@
 # Recipe: the Fox Plunder-Rider (`enemy_la1_fox_plunder_rider`, EN5-3), a boss of land 1 (Runner)
 
+## Stronger form, EN10-3 take 2 (Y16886)
+
+The two added keys use no new generation. The exception to the original takes below is `original/EN10-take-2.png`, an unchanged byte copy of the EN10 plate in references/approved/APPROVED.tsv (SHA-256 c6971467115c176a4b438e63c69f2bc8f571c15537328cda859586df610e7bbf). From this folder, after the regular cut, run `python cut-regalia.py && python make-part.py && python derive.py`. The first command cuts only the crown and loaded cart from the third figure; it retains source alpha above the pack's floor, puts the pins at (600,600) and adds two keys to keys/index.json. The next commands make the manifest, ordinary edge pairs, white shapes and original-file trail. The existing crown among the plain body's loot is not the worn crown.
+
+In src/world/bodies/big/fox.ts the crown sits behind the ears via per-key pins, the cart behind the galloping boar. Cart Fishtail uses three tell poses, the sweep and three recovery poses on the kit clock without moving the cone. The original take log below describes the ordinary body alone.
+
 Kept by knight_painter (Q4), by the lead's ruling of Dec 5, 2026, 3:44 AM MT (O1162: `YOURS from first sheet to last`). The way is the giants' painter's (its mail of 3:58 AM MT; `assets-src/body-la1-siege-breaker-ogre/` on `agent/world-giants` aa5f5524, read): one clip a sheet, at most five figures, a transparent ground, image 1 the approved figure on white, image 2 the approved sheet whole. Newest take last. Every claim below is MEASURED on the files of this folder unless it says otherwise.
 
 Every picture of `original/` was generated, by the model `gpt_image_2_6_flare` (OpenAI). Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

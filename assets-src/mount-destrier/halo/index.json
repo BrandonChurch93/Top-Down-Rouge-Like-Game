@@ -1,0 +1,12 @@
+{
+ "keys": {
+  "thin-halo": {
+   "sheet": "assets-src/mount-destrier/original/t2_wing.png",
+   "sheetSha256": "5f1de91f5bb7d222ebd4b308b5e81ebfb90c30bffd1546a6257e97838eb7c358"
+  },
+  "bright-halo": {
+   "sheet": "assets-src/mount-destrier/original/t2_wing.png",
+   "sheetSha256": "5f1de91f5bb7d222ebd4b308b5e81ebfb90c30bffd1546a6257e97838eb7c358"
+  }
+ }
+}

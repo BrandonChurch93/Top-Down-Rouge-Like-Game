@@ -19,6 +19,7 @@ import {
 import type { BoardBox, CastDisc, DrawItem, ItemKind, RingGate, RingLook, SparksLie } from './kinds';
 import { hazardLookParts } from './kinds';
 import type { AshBody, BlastBody, DeadBody } from './bodies';
+import { dreadStandard } from './body-box';
 import { BLAST_RECOVER, BLAST_STRIKE, BOSS_FORM, BodyMoments, DEAD_ALOFT, FIGHT_FORMS, PART_FORM, POSE_ALOFT, POSE_UNDER, deadFightLastKeyTicks, drawnHeightL, facingAtFirst, poseWord, riderFlipS, paintedHealthBarHalf, paintedHealthBarRim, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
 import { drawnTopOver, figureTopOver, laidBoxOf, laidStrongest, lowUnder, paintedBoxOf, topOver, turnedBoxOf } from './measure';
 import type { LaidBox, PaintedBox } from './measure';
@@ -1242,7 +1243,7 @@ export class SceneModel {
    * The bodies a fight named as its boss in the stronger form (pictureOf; kit/REQUESTS.md R164): each one's
    * id from the first tick the scene saw its fight say so (tick), kept until the model is made anew (reset),
    * since the rules end the fight on the tick of his death (src/sim/boss/index.ts) and his dead body, his
-   * blast, his ash and his leaving through the gate are listed after it. One id a fight; nothing a picture.
+   * blast, his ash and his leaving through the gate are listed after it. The Keep Warchief's banner has its own id.
    */
   private readonly strongerSeen = new Set<number>();
   /** The side a living body is drawn with at the tick in hand (bodies.ts), as an elite's kept place reads it; the tick and the rider's x it is asked with. */
@@ -2329,6 +2330,7 @@ export class SceneModel {
     this.tickCount++;
     for (const e of state.enemies) {
       if (e.gone) continue;
+      if (dreadStandard(e, state.boss)) this.strongerSeen.add(e.id);
       const look = bodyLook(e.body).id;
       let forms = this.worn.get(look);
       if (forms === undefined) {
@@ -4032,7 +4034,7 @@ export class SceneModel {
    *    (BossFight.phase; absent = the first). No boss takes the word, so the two never meet.
    *  - A boss that is no lord, in its stronger form (kit/REQUESTS.md R164; src/sim/contract/types.ts,
    *    BossFight.stronger: "The scene reads it for the body's further picture"; game-plan/ENEMIES-bosses.md
-   *    l.202): the further picture, on the fight's own body alone, while the fight says so and after the
+   *    l.202): the further picture on the boss and the Keep Warchief's standard, while the fight says so and after the
    *    fight is gone from the state (strongerSeen: the rules end the fight on the tick of his death), so
    *    that he dies, bursts, lies in ash and leaves through his gate in the picture he lived with.
    *    PICK: a lord reads his phase alone and never this word. To undo: drop the role's test in tick and

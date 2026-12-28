@@ -136,6 +136,13 @@ export interface ArtLaid { address: string; fit: PictureFit; anchor?: PictureSpo
  * has no spot (SCHEMA.md l.96: "for `cover`"), and a word that is no spot of the schema is not handed on.
  */
 export function artLaid(el: { name?: string; picture?: string; crop?: unknown; fit?: string; anchor?: unknown }, screen?: string): ArtLaid | null {
+  // Only the World Map binder supplies these already-packed addresses. Neither the menu rows nor the
+  // save-card thumbnails serve the realm; all other layouts keep the ordinary picture lookup below.
+  if (screen === 'world_map' && el.picture !== undefined &&
+      (el.picture === 'assets/pictures/land1.webp' || /^assets\/ui\/world-map\/[\w.-]+\.webp$/.test(el.picture))) {
+    const anchor = spotOf(el.anchor);
+    return anchor ? { address: el.picture, fit: 'cover', anchor } : { address: el.picture, fit: 'cover' };
+  }
   const fit = fitOf(el);
   if (fit === null) return null;
   const address = fit === FIT_WHOLE ? artAddress(el, screen) : menuFilling(el, screen);
