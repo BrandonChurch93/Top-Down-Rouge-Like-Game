@@ -162,11 +162,14 @@ function bursts(f: Fire, threads: Thread[], marks: Mark[]): Mark[] {
       // w_curse_max_threads: extra bursts are dropped.
       if (threads.length >= num('w_curse_max_threads')) break;
       // The beat `burst` (game-plan/SOUND.md l.330, "a foe that dies within its Rot time bursts").
-      beat(f, 'burst', m);
+      // An earlier slot can kill a moving foe before this tick's mark update.
+      // Use its actual death point for both the burst and the next jump.
+      const origin = left?.pos ?? m;
+      beat(f, 'burst', origin);
       // PICK (BALANCE-weapons.md l.899: the plan gives a burst no time of its own): a burst's first strike
       // lands one jump gap after the death is seen, as a jump from the dead foe; the dead foe is on its list.
       threads.push({
-        taken: [m.id], amount: 0, last: m.id, x: m.x, y: m.y, left: 1 + row(f, 'pest_jumps'),
+        taken: [m.id], amount: 0, last: m.id, x: origin.x, y: origin.y, left: 1 + row(f, 'pest_jumps'),
         nextAt: f.now + f.ctx.ticks(num('w_curse_jump_gap_s')), share: row(f, 'pestilence_share'), pest: true, back: -1,
       });
     }
