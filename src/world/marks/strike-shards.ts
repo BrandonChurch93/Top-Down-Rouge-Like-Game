@@ -1,0 +1,68 @@
+import type { LaidBox, WorldItem, WorldSink } from '../../contracts/world';
+import { SPENT, TOLL_SIGNS, type PaintNumbers } from './numbers';
+import type { Widths } from './paint';
+import { laneFrame, type Card } from './shapes';
+
+// EN25's staff crystals, with the slate shadow and snow face of LA5.
+const slate = 0x395679, ice = 0x78b6d7, snow = 0xd2e8f0;
+
+function covered(box: LaidBox | null, x: number, y: number, dx: number, dy: number): boolean {
+  return box !== null && x + dx >= box.x0 && x - dx <= box.x1 && y + dy >= box.y0 && y - dy <= box.y1;
+}
+
+export function shardsStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): void {
+  if (!it.lordMark || it.form !== 'live' || it.seen === SPENT.word || (it.card !== 'F2' && it.card !== 'F5')) return;
+  const room = Math.min(card.r, card.r + n.outsetL - w.dark - w.pale);
+  if (!(room > 0) || !Number.isFinite(card.x + card.y + room)) return;
+  const rider = sink.riderBox?.() ?? null;
+
+  if (it.card === 'F2') {
+    if (card.kind !== 'round' || card.hole !== 0) return;
+    // A single legal landing, never an inferred flank. Each flat shadow
+    // sits under the downward point of its own two-ended crystal.
+    function needle(x: number, y: number, h: number): void {
+      if (covered(rider, x, y, .29 * h, .58 * h)) return;
+      sink.add('disc', x, y + .49 * h, .29 * h, .085 * h, 0, n.edge, .65);
+      const shoulder = y - .24 * h;
+      const face = (dx: number, width: number, top: number, bottom: number, colour: number) => {
+        sink.add('tri', x + dx, shoulder - top / 2, top, width, -Math.PI / 2, colour, 1);
+        sink.add('tri', x + dx, shoulder + bottom / 2, bottom, width, Math.PI / 2, colour, 1);
+      };
+      face(0, .42 * h, .26 * h, .74 * h, n.edge);
+      face(0, .32 * h, .19 * h, .60 * h, slate);
+      face(-.04 * h, .21 * h, .14 * h, .43 * h, ice);
+      face(-.07 * h, .09 * h, .08 * h, .24 * h, snow);
+    }
+    needle(card.x - .48 * room, card.y + .10 * room, .64 * room);
+    needle(card.x + .47 * room, card.y + .22 * room, .51 * room);
+    needle(card.x, card.y - .08 * room, 1.28 * room);
+    return;
+  }
+
+  if (card.kind !== 'lane' || !card.square || it.mark !== 'boltLine') return;
+  const { len, turn } = laneFrame(card);
+  // Leave the entire strip swept by faultsTell's dark dot surrounds free.
+  const half = room - 2 * (TOLL_SIGNS.dotL / 2 + w.surround) - w.surround;
+  if (!(half > 0 && len > half) || !Number.isFinite(len + turn)) return;
+  const count = Math.ceil(len / (1.85 * half)), step = len / count;
+  const ux = Math.cos(turn), uy = Math.sin(turn);
+  const side = it.faultSide ?? 1;
+  const angle = turn - side * Math.PI / 2;
+  const dx = Math.abs(ux) * step / 2 + Math.abs(uy) * half;
+  const dy = Math.abs(uy) * step / 2 + Math.abs(ux) * half;
+  for (let i = 0; i < count; i++) {
+    const a = (i + .5) * step;
+    const x = card.x + ux * a, y = card.y + uy * a;
+    if (covered(rider, x, y, dx, dy)) continue;
+    const height = half * (i % 3 === 1 ? 1.24 : i % 3 === 2 ? 1.55 : 1.92);
+    const peak = (scale: number, lean: number, colour: number) => {
+      const off = side * (half - height / 2);
+      sink.add('tri', x - uy * off + ux * lean, y + ux * off + uy * lean,
+        height * scale, step * scale, angle, colour, 1);
+    };
+    peak(1, 0, n.edge);
+    peak(.73, 0, slate);
+    peak(.54, -.045 * step, ice);
+    peak(.28, -.10 * step, snow);
+  }
+}

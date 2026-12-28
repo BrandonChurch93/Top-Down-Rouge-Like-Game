@@ -1,0 +1,42 @@
+import type { WorldItem, WorldSink } from '../../contracts/world';
+import { SPENT, type PaintNumbers } from './numbers';
+import type { Widths } from './paint';
+import type { Card } from './shapes';
+
+/** Bellows Close: small forks of furnace fire on the moving front, never
+ * on the full warning annulus or between the two strokes. */
+export function smelterStrike(it: WorldItem, card: Card, sink: WorldSink, n: PaintNumbers, w: Widths): void {
+  if (!it.lordMark || it.kind !== 'hazard' || it.card !== 'A3' || it.form !== 'live'
+    || it.seen === SPENT.word || it.mark !== 'ring.front' || card.kind !== 'round' || !(card.hole > 0)) return;
+  const { inner, outer } = it.part ?? {};
+  if (inner === undefined || outer === undefined || !Number.isFinite(card.x + card.y + inner + outer)) return;
+  const inset = Math.max(0, w.dark + w.pale - n.outsetL);
+  const lo = Math.max(inner, card.hole + inset);
+  const hi = Math.min(outer, card.r - inset);
+  // All tips and coals fit inside a circle of radius size. Let the fire
+  // grow with the first slice rather than reaching ahead of the strike.
+  const size = Math.min(0.27, (hi - lo) * 0.47);
+  if (size < 0.12) return;
+  const radius = (lo + hi) / 2;
+  const count = Math.min(14, Math.ceil(card.hole * 3.6));
+  for (let i = 0; i < count; i++) {
+    const angle = (i + 0.5) * Math.PI * 2 / count;
+    const u = Math.cos(angle), v = Math.sin(angle);
+    const s = i % 2 ? size * 0.83 : size;
+    const x = card.x + radius * u, y = card.y + radius * v;
+    const lean = i % 3 ? 1 : -1;
+    // Coal on the trailing edge, a long inward tongue and a shorter
+    // side lick. Fixed angular stations keep both beats free of flicker.
+    for (const dark of [true, false]) {
+      const ink = dark ? n.edge : 0xd65e22;
+      const r = s * (dark ? 0.49 : 0.36);
+      sink.add('disc', x + u * s * 0.34, y + v * s * 0.34, r, r, 0, ink, 1);
+      sink.add('tri', x - u * s * 0.23, y - v * s * 0.23, s * (dark ? 1.36 : 0.99),
+        s * (dark ? 0.87 : 0.54), angle + Math.PI + lean * 0.18, ink, 1);
+      sink.add('tri', x - v * lean * s * 0.33, y + u * lean * s * 0.33, s * (dark ? 0.98 : 0.66),
+        s * (dark ? 0.59 : 0.32), angle + Math.PI - lean * 0.5, ink, 1);
+    }
+    sink.add('tri', x + u * s * 0.17, y + v * s * 0.17, s * 0.71, s * 0.42,
+      angle + Math.PI, 0xffc265, 1);
+  }
+}
