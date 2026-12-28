@@ -760,6 +760,36 @@ export function lanceGrip(rider: WorldItem, sink: WorldSink, frame: NonNullable<
   };
 }
 
+function seatedMotion(rider: WorldItem, pose: RiderPose, seated: string, base: number) {
+  const w = pose.width, side = w < 0 ? -1 : 1;
+  const moving = !(rider.flags & world.FLAG.reduceMotion) && rider.state !== 'down' && !pose.fall;
+  const bow = moving && seated === 'knight-longbow' && Math.abs(w) === 1 ? rider.bowShot : undefined;
+  // A drawn bow aims independently, and a committed cut keeps its side even
+  // if the mount turns. Use that same gauntlet when a hatchet leaves it.
+  const sword = seated === 'knight-greatsword' && !pose.fall && Math.abs(w) === 1 ? rider.swordFacing : undefined;
+  const hand = bow ? (Math.cos(bow.angle) < 0 ? -1 : 1) : sword ?? side;
+  const swing = moving && seated === 'knight-greatsword' ? rider.swordSweep ?? 0 : 0;
+  const lean = base + flailLean(rider, w) + hand * swing * 0.28 + (bow ? Math.sin(bow.angle) * 0.32 : 0);
+  return { bow, hand, upper: bow || sword !== undefined ? hand : w, brace: -hand * (bow?.pull ?? 0) * 0.04, lean };
+}
+
+/** Centre of the forward gauntlet on the seated carry paintings, relative to
+ * the rider's ground point. The hatchets are secondary; never replace the starter. */
+export function hatchetGrip(rider: WorldItem, now: number) {
+  const pose = poseAt(rider, now);
+  const join = RIG.states[pose.state];
+  if (!join || pose.fall) return;
+  const w = pose.width;
+  const { bow, hand, upper, brace, lean } = seatedMotion(rider, pose, `knight-${rider.starterId}`, join.lean);
+  const c = Math.cos(lean), s = Math.sin(lean) * hand;
+  // (57, 60) on the 126-high carry, (58, 76) on the taller bow crop.
+  const u = (0.15 - (bow?.pull ?? 0) * 0.095) * upper, v = -0.15;
+  return {
+    x: join.seat[0]! * w + u * c - v * s + (pose.dx + brace) * LANCE_SHARE,
+    y: join.seat[1]! - join.rise + u * s + v * c + pose.dy * LANCE_SHARE,
+  };
+}
+
 /** The carry artwork's chain ring, (127,95) before the (16,40) trim.
  * Use the same seated turn, lean and recoil chart as the knight, not the horse's centre. */
 export function flailHand(rider: WorldItem, sink: WorldSink, frame: NonNullable<ReturnType<FrameBook>>) {
@@ -1262,12 +1292,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const carry = starter === 'greatsword' || starter === 'longbow' || starter === 'spiked_flail'
       ? `knight-${starter}` : null;
     const seated = carry && frames(`${KNIGHT}/${carry}`) ? carry : 'knight';
-    const bow = !calm && !spent && !struck && seated === 'knight-longbow' && Math.abs(w) === 1 ? item.bowShot : undefined;
-    // The bow auto-aims and the sword holds its cut independently of the mount.
-    const sword = seated === 'knight-greatsword' && !spent && Math.abs(w) === 1 ? item.swordFacing : undefined;
-    const hand = bow ? (Math.cos(bow.angle) < 0 ? -1 : 1) : sword ?? side;
-    const upper = bow || sword !== undefined ? hand : w;
-    const brace = -hand * (bow?.pull ?? 0) * 0.04;
+    const { bow, hand, upper, brace, lean } = seatedMotion(item, pose, seated, join.lean);
     const bend: PictureBend | undefined = pose.dx || pose.dy || brace
       ? { dx: pose.dx + brace, dy: pose.dy, from: 0, to: HELM_Y, ...(Math.abs(w) === 1 ? { seated: true as const } : {}),
           ...(bow ? { bowPull: bow.pull } : {}) } : undefined;
@@ -1276,8 +1301,6 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const cut = (name: string): string => grip && name.endsWith('knight') ? name + '-grip' : name;
     // The sword and both hands are painted into the seated key. Pivot about the
     // saddle, including the cape attachment, edge, flash and safety rim.
-    const swing = !calm && !spent && !struck && seated === 'knight-greatsword' ? item.swordSweep ?? 0 : 0;
-    const lean = join.lean + hand * swing * 0.28 + (bow ? Math.sin(bow.angle) * 0.32 : 0) + flailLean(item, w);
     const cos = Math.cos(lean), sin = Math.sin(lean);
     const collar = [seat[0]! + RIG.collar[0]! * cos - RIG.collar[1]! * sin, seat[1]! + RIG.collar[0]! * sin + RIG.collar[1]! * cos];
     // All passes share these exact anchors. Add the world offset after the turn, never through w.

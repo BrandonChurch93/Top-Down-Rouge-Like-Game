@@ -189,6 +189,7 @@ export interface DrawItem extends BossCues {
   lanceRider?: WorldItem | undefined;
   flailRider?: WorldItem | undefined;
   flailOrbit?: number | undefined;
+  hatchetGrip?: { x: number; y: number } | undefined;
   hitAt: number | undefined;
   /**
    * kind enemy, a boss, lord, LA2–8 giant or the Hammer Warden: THE TICK OF THE HIT THAT BEGAN THE FLINCH IN COURSE (the lead's order sc42 of

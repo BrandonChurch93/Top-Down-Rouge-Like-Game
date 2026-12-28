@@ -184,20 +184,32 @@ export function cinderHatchet(book: FrameBook, partRadiusL: number, ticksASecond
     const step = Math.max(long, stepL);
     const flying = cos < 0 ? -1 : 1;
     const lift = settingNumber('shot_flight_height_L') * HATCHETS.low;
-    /** Where the hatchet is drawn `back` ticks before now, from its ground point then: born at the saddle, eased to its lane. */
+    const stand = (Math.abs(Math.trunc(item.id)) % HATCHETS.stands) * HATCHETS.apart;
+    const rotAt = (turn: number): number => (flying > 0 ? way - HATCHET_CUT.ownRad + turn * TURN : way + HATCHET_CUT.ownRad - turn * TURN);
+    let startX = seatX * flying, startY = seatY;
+    if (item.hatchetGrip) {
+      // The wrapped haft at (55,256), not the centre of the blade at (181,187),
+      // leaves the glove. Lead with the edge instead of spinning into the helm.
+      const initial = rotAt(0);
+      const hx = -126 / 214.39 * r, hy = 69 / 214.39 * r * flying;
+      startX = item.hatchetGrip.x - hx * Math.cos(initial) + hy * Math.sin(initial);
+      startY = item.hatchetGrip.y - hx * Math.sin(initial) - hy * Math.cos(initial);
+    }
+    /** Ease the fan from its committed release to its original lane. */
     const drawnAt = (a: number): { x: number; y: number; on: number } => {
       const on = eased(HATCHETS.easeL > 0 ? (a * step) / HATCHETS.easeL : 1);
       // The last step can be shorter than the preceding ones. Trace old
       // sparks back from its start rather than through the stopping crest.
       const back = step * (age - a) - (step - long) * Math.min(share, age - a);
       const bx = gx - cos * back, by = gy - sin * back;
-      return { x: bx + seatX * flying * (1 - on), y: by + seatY * (1 - on) - lift * on, on };
+      return { x: bx + startX * (1 - on), y: by + startY * (1 - on) - lift * on, on };
     };
-    const stand = (Math.abs(Math.trunc(item.id)) % HATCHETS.stands) * HATCHETS.apart;
-    const turns = age / ticksASecond * HATCHETS.turnsASecond;
+    const spin = (a: number) => {
+      const phase = item.hatchetGrip ? (stand % 1) * eased(a * step / HATCHETS.easeL) : stand;
+      return rotAt((a / ticksASecond * HATCHETS.turnsASecond + phase) % 1);
+    };
     // the edge leads over the top: with the clock flying right; flying left the picture is mirrored top to bottom and turns against it
-    const rotAt = (turn: number): number => (flying > 0 ? way - HATCHET_CUT.ownRad + turn * TURN : way + HATCHET_CUT.ownRad - turn * TURN);
-    const rot = rotAt((turns + stand) % 1);
+    const rot = spin(age);
     const k = r / partRadiusL;
     const heelAt = (turnRot: number): readonly [number, number] => {
       const hx = HATCHET_CUT.heel[0] * r, hy = HATCHET_CUT.heel[1] * r * flying;
@@ -221,8 +233,7 @@ export function cinderHatchet(book: FrameBook, partRadiusL: number, ticksASecond
         if (born < 1 || old >= life || (gone && old === 0)) continue;
         // shed where the heel stood then; it stays there, falls a little and thins
         const then = drawnAt(born);
-        const bornTurns = turns - old / ticksASecond * HATCHETS.turnsASecond;
-        const [hx, hy] = heelAt(rotAt((((bornTurns + stand) % 1) + 1) % 1));
+        const [hx, hy] = heelAt(spin(born));
         const fall = (old / life) * (old / life) * lift;
         sink.picture(HATCHET_TONGUE, then.x + hx, then.y + hy + fall, ball.wL * ts * HATCHETS.sparkShare, ball.hL * ts * HATCHETS.sparkShare, way, WHITE, (1 - old / life) * left, ball.ax, ball.ay, false);
       }
