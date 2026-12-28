@@ -1639,6 +1639,11 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         }
         // A Freeze holds its run, its rest, its recovery and its opening, and no tell and no strike (LR67).
         if (own.phase !== 'start' && held(state, fight, body, own, committedOf(own))) return;
+        // G2: a rise mid-exit pauses the ride, not the choice of gate or the way round a prop.
+        if (own.phase === 'rest' && own.gate) {
+          if (tick < own.until) return;
+          phase(state, ctx, own, 'gate', 0);
+        }
         if (own.phase === 'beat') bt.step(state, ctx, fight, body);
         else if (own.phase !== 'run' && own.phase !== 'gate' && tick >= own.until) next(state, ctx, fight, body);
         // "When it runs out, the Runner finishes the attack under way and starts no other" (l.542).
@@ -1671,7 +1676,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     /**
      * A Rise again (LR34; l.196): its marks are spent and its caltrops that landed lie on (row O3173), an
      * opening closes, it rests for the seconds given and starts its loop again from the first attack, with
-     * plain tells. The escape clock keeps its count, and a Runner on its way to the gate rides on.
+     * plain tells. The escape clock keeps its count; after resting, an escaping Runner resumes its exit instead.
      */
     rest(state, ctx, fight, body, seconds) {
       const own = runnerOwn(fight);
@@ -1695,7 +1700,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       own.landing = null;
       bt.clear(state, fight);
       own.rose = true;
-      if (own.phase === 'gate' || own.phase === 'gone') return;
+      if (own.phase === 'gone') return;
       if (fight.open) setOpen(state, ctx, fight, false, tick);
       own.attack = '';
       own.shied = false;
