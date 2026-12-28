@@ -1,4 +1,4 @@
-import type { WorldItem, WorldSink } from '../../contracts/world';
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { lordNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
@@ -11,7 +11,7 @@ const clamp = (t: number) => Math.max(0, Math.min(1, t));
 /** EN25 canvas: 509 x 432 with a shared boot anchor. Only the trailing
  * gauntlet and loose ice move here. The live sweep owns its staff tip. */
 export function sovereignAttack(it: WorldItem, sink: WorldSink, key: string, x: number, y: number,
-  w: number, h: number, rot: number): void {
+  w: number, h: number, rot: number, bend?: PictureBend): void {
   const rime = it.card === 'F7';
   if (!rime && it.card !== 'F1') return;
   if (it.deadAt !== undefined || it.pale !== undefined || it.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable)) return;
@@ -24,9 +24,10 @@ export function sovereignAttack(it: WorldItem, sink: WorldSink, key: string, x: 
   const age = now - start, t = age / (end - start);
   const quiet = (it.flags & FLAG.reduceMotion) !== 0;
   const c = Math.cos(rot), s = Math.sin(rot), unit = h / 432, face = Math.sign(w);
-  function piece(shape: 'diamond' | 'box' | 'disc', u: number, v: number, sx: number, sy: number, a: number, rgb: number) {
+  function piece(shape: 'diamond' | 'box' | 'disc', u: number, v: number, sx: number, sy: number, a: number, rgb: number,
+    shiftX = 0, shiftY = 0) {
     const dx = (u / 509 - 0.5) * w, dy = (v / 432 - 1) * h;
-    sink.add(shape, x + c * dx - s * dy, y + s * dx + c * dy, sx * unit, sy * unit, rot + face * a, rgb, 1);
+    sink.add(shape, x + c * dx - s * dy + shiftX, y + s * dx + c * dy + shiftY, sx * unit, sy * unit, rot + face * a, rgb, 1);
   }
   function crystal(u: number, v: number, a: number, size: number) {
     piece('diamond', u, v, 0.61 * size, size, a, ink);
@@ -37,14 +38,18 @@ export function sovereignAttack(it: WorldItem, sink: WorldSink, key: string, x: 
   }
   // Four articulated fingers close over the existing haft, never a second shaft.
   function grip(u: number, v: number, tilt: number, spread: number) {
+    // The haft contact carries the whole hand, even when fingertips cross the hinge.
+    const row = (v / 432 - 1) * h;
+    const share = bend && bend.to !== bend.from ? clamp((row - bend.from) / (bend.to - bend.from)) : 0;
+    const shiftX = share * (bend?.dx ?? 0), shiftY = share * (bend?.dy ?? 0);
     for (let i = 0; i < 4; i++) {
       const offset = i - 1.5, a = tilt + offset * 0.29 * spread;
       const len = 23 + (i === 0 ? 12 : 20) * spread;
       const px = u + offset * 10 * Math.cos(tilt) + Math.sin(a) * len * 0.32;
       const py = v + offset * 10 * Math.sin(tilt) - Math.cos(a) * len * 0.32;
-      piece('box', px, py, 14, len, a, ink);
-      piece('box', px, py, 9, len - 5, a, steel);
-      piece('diamond', px, py, 10, len - 7, a, silver);
+      piece('box', px, py, 14, len, a, ink, shiftX, shiftY);
+      piece('box', px, py, 9, len - 5, a, steel, shiftX, shiftY);
+      piece('diamond', px, py, 10, len - 7, a, silver, shiftX, shiftY);
     }
   }
   if (!rime) {
