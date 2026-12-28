@@ -1,9 +1,49 @@
 import { expect, it } from 'vitest';
+import { SceneModel } from '../../../src/scenes/level/model';
 import { lordBendLA7 } from '../../../src/world/bodies/lord-la7';
 import { FLAG } from '../../../src/world/sheets/words';
-import { enter, hazards, lordBody, lordFixture, own, tick, toPhase, untilStep } from '../../sim/boss/lords/helpers';
+import { enter, hazards, lordBody, lordFixture, own, rideTo, tick, toPhase, untilStep } from '../../sim/boss/lords/helpers';
 import { inRange, toTell } from '../../sim/boss/lords/lord-suite';
 import { item, recorder } from '../marks/raster';
+
+it('transfers weight across the standing train only while the real Queen walks into G1 range', () => {
+  const f = lordFixture({ land: 7 });
+  const queen = enter(f), ring = f.state.boss!.ring!;
+  const angle = Math.atan2(ring.y - queen.pos.y, ring.x - queen.pos.x);
+  rideTo(f, { x: ring.x + (ring.r - 1) * Math.cos(angle), y: ring.y + (ring.r - 1) * Math.sin(angle) });
+  untilStep(f, 'approach', 'G1');
+  const scene = new SceneModel(), signs = new Set<number>();
+  const key = 'field-la7/' + queen.body;
+  while (own(f).step === 'approach') {
+    tick(f);
+    scene.tick(f.state, []);
+    const q = scene.list(f.state, 1).find(v => v.kind === 'enemy' && v.id === queen.id)!;
+    const draw = (patch: Partial<typeof q> = {}, cut = key, face = 1) =>
+      lordBendLA7({ ...q, ...patch }, recorder(0, f.state.clock.tick).sink, cut, 0, 0, .644 * face, 1, 0);
+    if (q.state !== 'approach') {
+      expect(draw()).toBeUndefined();
+      break;
+    }
+    if (!q.speed) continue;
+    const walk = draw()!;
+    expect(walk.from).toBeLessThan(0);
+    expect(draw({}, key, -1)!.dx).toBeCloseTo(-walk.dx);
+    expect(draw({ speed: 0 })).toBeUndefined();
+    expect(draw({ pale: .5 })).toBeUndefined();
+    expect(draw({ heldSince: f.state.clock.tick })).toBeUndefined();
+    expect(draw({ flags: FLAG.reduceMotion })).toBeUndefined();
+    expect(draw({ deadAt: f.state.clock.tick })).toBeUndefined();
+    expect(draw({}, key + '_tell')).toBeUndefined();
+    expect(draw({ picture: 2 }, key + '_phase2')!.from).not.toBe(walk.from);
+    expect(draw({ picture: 3 }, key + '_phase3')!.from).not.toBe(walk.from);
+    signs.add(Math.sign(walk.dx));
+    if (signs.has(-1)) inRange(f);
+  }
+  expect(signs).toContain(1);
+  expect(signs).toContain(-1);
+  expect(own(f).step).toBe('tell');
+  expect(own(f).card).toBe('G1');
+}, 30000);
 
 it('times the Queen’s tap to the live band and mirror release to the hunt, never her copies', () => {
   const f = lordFixture({ land: 7 });
