@@ -244,6 +244,11 @@ export function glamourStage(e: Enemy): GlamourStage {
   return note ? STAGES[note.st]! : 'none';
 }
 
+/** On fresh AI, close the one-use chance without restoring a hazard or a step. */
+export function markGlamourSpent(e: Enemy): void {
+  noteOf(e).st = STAGES.indexOf('over');
+}
+
 /**
  * True on a tick a regular or an elite is held: a Freeze or a stun, as the weapons write one
  * (Enemy.stunUntil), read as the module's own `think` reads it before it lets the body stand still.

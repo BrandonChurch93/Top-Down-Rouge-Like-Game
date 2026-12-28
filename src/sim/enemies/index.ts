@@ -19,7 +19,7 @@ import { crowSweep } from './crow';
 import { bagOf as eliteBagOf, cardsOfElite, elites } from './elites/index';
 import type { EliteBag } from './elites/index';
 import { flier, landed } from './flier';
-import { glamourStage } from './glamour';
+import { glamourStage, markGlamourSpent } from './glamour';
 import { shotsCleared, shotsEnded, shotsNoted, shotsOver, teachesPool } from './skirmisher';
 import { blastsCleared } from './sapper';
 import { broodsCleared } from './splitter';
@@ -2837,6 +2837,9 @@ export const enemies: EnemiesModule = {
     for (const e of state.enemies) {
       if (e.owner !== 'enemies') continue;
       const old = e.ai;
+      // A regular that showed its double has spent it, even mid-crossing.
+      // Only the once-per-source limit survives; no attack progress does.
+      const spentGlamour = e.form === 'regular' && glamourStage(e) !== 'none';
       const was = aiOf(e);
       const hand = handOf(e);
       const ai = newAi(hand ? [0] : bodyDef(ctx.data, e.body, e.form).cards.map(() => 0), was.fx, was.fy, was.side, was.slot);
@@ -2844,6 +2847,7 @@ export const enemies: EnemiesModule = {
       if (was.parent !== undefined) ai.parent = was.parent;
       if (was.small !== undefined) ai.small = was.small;
       e.ai = ai as unknown as Enemy['ai'];
+      if (spentGlamour) markGlamourSpent(e);
       if (old['summon'] !== undefined) e.ai['summon'] = old['summon'];
       e.vel = { x: 0, y: 0 };
       e.slowMult = 1;
