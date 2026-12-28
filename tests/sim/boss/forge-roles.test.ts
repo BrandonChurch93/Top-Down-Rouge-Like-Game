@@ -12,6 +12,7 @@ import { hold, drop } from '../../../src/world/sheets/pack';
 import { recorder } from '../../world/marks/raster';
 import { layItem } from '../../../src/scenes/level/table';
 import { fightOf } from './role-helpers';
+import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 
 function pair(strong = false) {
   const where = fightOf('Bombardier', strong, 6);
@@ -80,6 +81,27 @@ it('fires from the Cannon muzzle and clears the remaining volley on shared death
       expect(f.state.hazards.some(h => h.phase === 'live')).toBe(false);
     }
   } finally { drop(pack); unregister('burst', 'keg_lob', ''); }
+});
+
+it('does not give the resting Hammer a false attack tell when the Cannon volley dies', ({ onTestFinished }) => {
+  const data = buildData(), level = 'LA6.7';
+  const pack = JSON.parse(readFileSync('public/assets/la6/pack.json', 'utf8'));
+  hold(pack);
+  onTestFinished(() => drop(pack));
+  const sim = createSim({ ...firstRideStart(data), level, firstRun: false }, 20261204, 'computer', buildModules());
+  const { state, ctx } = sim;
+  state.build.weapons = [];
+  state.clock.wave = ctx.ticks(data.level(level).fights[0]!.atS) - 1;
+  const scene = new SceneModel();
+  const step = () => scene.tick(state, sim.step([]).events);
+  while (!scene.list(state, 0).some(it => it.forgeRim === 'tell') && state.clock.tick < ctx.ticks(10)) step();
+  const hammer = hammerOf(state, state.boss!)!;
+  const body = (form: string) => scene.list(state, 0).find(it => it.kind === 'enemy' && it.form === form)!;
+  expect(body('part').state).toBe('rest');
+  expect(sim.modules.enemies.damage(state, ctx, { enemyId: hammer.id, amount: hammer.maxHp * 2, weapon: null, crit: false }).killed).toBe(true);
+  step();
+  expect(body('boss').diedIn).toBe('tell');
+  expect(body('part').diedIn).toBe('rest');
 });
 
 it('gives only the attacking Warden the live tell, strike and recovery clock', () => {

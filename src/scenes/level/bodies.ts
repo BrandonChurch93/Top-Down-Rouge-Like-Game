@@ -10,6 +10,8 @@ import type { Departure, Enemy, EnemyAct, EnemyForm, EnemyPose, PartStand, State
 import { bodyLook, STATUS_FROZEN } from './kinds';
 import { isLateBirth, splitFadeTicks, splitRiseTicks, type LateFoot, type SplitSource } from '../../world/split-source';
 import { RATIO } from './standin-style';
+import { forgeActs } from './forge-roles';
+import type { BombardierOwn } from '../../sim/boss/bombardier';
 
 const CLASS_COLUMN = 'Enemy class';
 const DRAWN_COLUMN = 'Drawn length (L)';
@@ -823,6 +825,12 @@ export class BodyMoments {
       const fieldAttack = fieldBody && e.act && e.act.state !== 'move' && e.act.card;
       m.didIn = fight && (fight.enemyId === e.id || fight.enemyIds?.includes(e.id)) ? saidState(e, fight)
         : fieldAttack ? e.act?.state : undefined;
+      // Shared death must not start a tell or release on the idle twin.
+      if (fight && fight.own['bombardier.la6'] && !m.open && m.didIn && fight.pose !== 'entry') {
+        const loop = fight.own.bombardier as unknown as BombardierOwn;
+        if (loop?.twin && (e.id === fight.enemyId || e.id === loop.twin.id) &&
+            !forgeActs(loop, e.id === fight.enemyId)) m.didIn = 'rest';
+      }
       // Only the last live picture counts: a hold, attack or emergence must erase a previous stride.
       m.lastMoveSpeed = fieldBody && m.didIn === undefined && (!e.act || e.act.state === 'move') &&
         !m.frozen && e.stunUntil <= now && e.pose !== 'under' && e.pose !== 'out' &&
