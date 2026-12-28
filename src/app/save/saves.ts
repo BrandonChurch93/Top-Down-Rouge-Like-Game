@@ -497,9 +497,20 @@ export function createSaves(options: SavesOptions): Saves {
    * The account's record under this page's own name (addendum 021, rule 1), through the guarded doorway. A
    * page of a shared profile that holds no token has no name to write: the guard refuses it first.
    */
-  function ownAccount(): Slot {
+  function ownAccount(atOnce = false): Slot {
     if (tabs !== undefined && token === null) throw new Error('This page holds no claim on the profile.');
-    return slot(guarded, accountName(token));
+    const name = accountName(token);
+    // The final award may use the same-task token check only on the holder's
+    // isolated account. A late write to a former holder cannot replace a new one.
+    if (atOnce && tabs !== undefined && name !== KEY.account) {
+      const holder = token;
+      return slot({ ...guarded, write: async (key, text) => {
+        await owns(true);
+        if (holder !== token || refuses() || movedAway) throw new ClaimLost();
+        await door.write(key, text);
+      } }, name);
+    }
+    return slot(guarded, name);
   }
   /** What the line said of each holder's last write of the account (rule 3), by its token; null: it wrote none. */
   const said = new Map<string, number | null>();
@@ -892,14 +903,23 @@ export function createSaves(options: SavesOptions): Saves {
     else status = 'cannotSave';
   }
 
-  /** Write the account's record when memory is ahead of the store. True when the store now holds it. */
-  async function commitAccount(): Promise<boolean> {
+  // A pending ride checkpoint may be waiting for a later browser task when
+  // Victory opens. Share the award write with the queue, never race two slots.
+  let accountWrite: Promise<boolean> | null = null;
+  async function commitAccount(atOnce = false): Promise<boolean> {
+    while (accountWrite) if (!(await accountWrite)) return false;
     if (held || readsOnly() || movedAway) return false;
     if (!accountDirty) return true;
+    accountWrite = writeAccount(atOnce).finally(() => { accountWrite = null; });
+    return accountWrite;
+  }
+
+  /** Write the account's record when memory is ahead of the store. True when the store now holds it. */
+  async function writeAccount(atOnce: boolean): Promise<boolean> {
     const body = accountBody();
     let first = false;
     try {
-      const mine = ownAccount();
+      const mine = ownAccount(atOnce);
       const now = await mine.read();
       const expected = accountKept === null ? null : accountKept.count;
       if (now.kept !== null && now.kept.count !== expected) {
@@ -1494,6 +1514,12 @@ export function createSaves(options: SavesOptions): Saves {
       // (O2973); with no state handed the record goes, as before.
       runPending = end.state === undefined ? null : runBody(runId, end.route, end.state, rules);
       runClearPending = end.state === undefined;
+      // The finished ride cannot use leave(). Persist the first finale's
+      // receipt, clear, Gryphon and pending presentation as one record before
+      // another browser task is needed. The normal pass still owns run cleanup.
+      if (status === 'saved' && !held && draft.pending.some(p => p.run_id === runId && p.ending)) {
+        void commitAccount(true);
+      }
       return queued(async () => ({ ...(await commitAll()), receipt, paid: true }));
     },
 
