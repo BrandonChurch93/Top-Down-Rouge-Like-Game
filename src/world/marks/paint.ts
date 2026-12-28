@@ -30,6 +30,8 @@ import { shockTicks, ticksRoom } from './shock';
 import { tollRoom, tollSigns, type TollAsk } from './toll';
 import { lordTell } from './lord-tells';
 import { liveBoxFront } from './live-box';
+import { liveBandFront } from './live-band';
+import { anchorTell } from './tell-b1';
 import { faultsTell } from './tell-f5';
 import { glacierWarning } from './arena-warning';
 import { clampAsk, laneClamp, type ClampAsk } from './clamp';
@@ -356,14 +358,23 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   // What is translucent ends under the middle of the pale edge, which is laid over it at full strength.
   const under = n.outsetL - w.dark - w.pale / 2;
   const strength = n.washFrom + n.washClimb * p;
+  // Thorn Courtesy leaves clear ground behind the moving bloom. Keep the
+  // locked outline, but don't tint the full fan after the thorns pass.
+  if (live && it?.lordMark && it.card === 'G1' && liveBandFront(it, card, sink, n, w)) {
+    edgeLines(card, sink, n, w, accent, null);
+    return;
+  }
   fill(washLayer(sink, n.palette.fill, strength), card, under, cutBands(sink, card, under, n.palette.fill, strength, true));
   // A Flier's Dive (dive.ts): the turning pair in place of the disk's growing head; where the ring cannot
   // hold the form, the head as every disk without the word wears it.
   const turning = dive && !live && card.kind === 'round' ? diveRoom(card, n.outsetL, w) : null;
   if (turning && card.kind === 'round') divePair(card, dive!.turn, turning, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), w.surround);
-  else if (!it || !(live ? liveBoxFront(it, card, sink, n, w) : lordTell(it, card, sink, n, w))) {
+  else if (!it || !(live
+    ? liveBoxFront(it, card, sink, n, w) || liveBandFront(it, card, sink, n, w)
+    : lordTell(it, card, sink, n, w))) {
     front(card, p, live, sink, n, w, under, wayA, track, sweep, teeth, ticks, fissure, clamp, bolt, toll);
   }
+  if (!live && it?.lordMark && it.card === 'B1') anchorTell(it, card, sink, n, w);
   if (live && it?.lordMark && it.card === 'F5') faultsTell(it, card, sink, n, w);
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
   // The order notches (notch.ts): on the tell's rim, over its front and under its two edge lines.
