@@ -8,6 +8,7 @@ import styles from '../data/ui/styles.json';
 import kitParts from '../data/ui/kit_parts.json';
 import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
 import { artAddress, artLaid } from './item-art';
+import { paintedMap } from './world-map-art';
 import { HAND_DEPTHS } from './hand-moment';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { wonGround } from './menu-pictures';
@@ -1521,7 +1522,7 @@ function composeOne(carried: LayoutFile, lay: WindowLayout, options: ComposeOpti
     return { lines, starts, ends, size, weight, line: size * Math.max(el.line_height ?? LINE_HEIGHT, 1) };
   };
   // A picture is drawn where its file is told below (an item's own file, whole): every other is the stand-in plate alone and no ink of a group.
-  const file = plateGroups(lined, linesIn, (el) => el.fit === FIT_WHOLE && artAddress(el) !== null);
+  const file = plateGroups(lined.screen_id === 'world_map' ? paintedMap(lined) : lined, linesIn, (el) => el.fit === FIT_WHOLE && artAddress(el) !== null);
   const items: Item[] = [];
   // The carried title's single figure rolls inside its leading. Identify the
   // actual child, not a matching HUD string or a generated sideways pill.
