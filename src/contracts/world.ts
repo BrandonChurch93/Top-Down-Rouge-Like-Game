@@ -37,6 +37,8 @@ export interface BossCues {
   rallyRise?: number | undefined;
   /** Height of a newly raised swarm body during its contact grace. */
   raiseRise?: number | undefined;
+  /** Still above ground and vulnerable, before the travelling ridge. */
+  digProgress?: number | undefined;
   /** The Chime Caller is recovering without a staff, not recalling an intact one. */
   chimeBroken?: true | undefined;
   /** Actual launches in this lob, excluding throws cancelled before release. */

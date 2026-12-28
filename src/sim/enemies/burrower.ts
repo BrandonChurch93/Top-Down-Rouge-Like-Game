@@ -8,6 +8,7 @@
 import { CLOCKWISE, addHazard, clipWalls, firstHit } from '../contract/index';
 import type { BoxShape, Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import { cos, hypot, sin } from '../../core/math';
+import { ticksOf } from '../contract/ticks';
 import { radians } from './bodies';
 import type { Hand, Host } from './frame';
 import { bagOf, bearing, cardBox, dist, enter, hasRoom, keysOf, lock, offKnight, over, spendOwn, takePlace, tierOf } from './hand';
@@ -41,6 +42,14 @@ const headingOf = (e: Enemy): string => (tierOf(e) === 'elite' ? DOUBLE : ERUPT)
 /** True while a body is in its dig, above ground still (l.462). */
 export function digging(e: Enemy): boolean {
   return playOf(e).ph === DIG;
+}
+
+/** Read only: painting must not initialise a hand. A hold moves the deadline too. */
+export function digProgress(e: Enemy, now: number): number | undefined {
+  const play = e.ai['burrower'] as Play | undefined;
+  if (play?.ph !== DIG) return;
+  const span = ticksOf(num(headingOf(e), 'dig_s'));
+  return Math.max(0, Math.min(1, 1 - (play.until - now) / span));
 }
 
 /** True while a body is under the soil: no contact, and "ordinary hits miss" (l.462). */

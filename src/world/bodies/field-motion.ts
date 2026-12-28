@@ -256,7 +256,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const roaming = item.kind === 'enemy' && (item.form === 'regular' || elite || recruit) &&
     !dead && !figure && !item.glamour && !item.card && item.state === undefined &&
     item.clearedAt === undefined && item.huntEntry === undefined && item.splitterAge === undefined &&
-    item.raiseRise === undefined && item.rallyRise === undefined &&
+    item.raiseRise === undefined && item.rallyRise === undefined && item.digProgress === undefined &&
     !(item.flags & (FLAG.leaving | FLAG.untargetable | FLAG.open));
   const orbit = roaming && isFlier(item.look, elite);
   const free = roaming && !held && !quiet && item.heldSince === undefined;
@@ -339,6 +339,13 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       lift *= 1 - (dead && !lord ? drop : fall);
     }
     if (dead) alpha *= 1 - (lord ? clamp(age / life) : clamp((fall - 0.4) / 0.6));
+  } else if (item.digProgress !== undefined && !figure) {
+    // Plant the foreclaws, tip the snout, then fold into the sand. Keep
+    // the crest and shadow until the first genuinely buried tick.
+    const p = item.digProgress;
+    const tuck = clamp(3 * p), plunge = clamp((3 * p - 1) / 2);
+    lean = quiet ? .08 : .14 * tuck + .28 * plunge;
+    stretch = quiet ? .82 : 1 - .12 * tuck - .53 * plunge * plunge;
   } else if (item.raiseRise !== undefined && !figure) {
     // Stay planted throughout the birth, including a hold mid-rise. Never
     // borrow a stride frame or a foot lift from the walking swarm.
