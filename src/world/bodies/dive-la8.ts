@@ -2,10 +2,10 @@ import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
 import { ticksOf } from '../../sim/contract/ticks';
 import { num } from '../../sim/enemies/reads';
 import { FLAG } from '../sheets/words';
+import { wingBeat } from './wing-clock';
 
 const dive = 'Dive, Flier';
 const sentinel = 'enemy_la8_winged_sentinel';
-const wingCycle = ticksOf(.52);
 const smooth = (t: number) => t*t*(3-2*t);
 
 /** Move the Sentinel's painted wing roots, not the simulation's travelling shadow. */
@@ -20,13 +20,29 @@ export function diveBendLA8(item: WorldItem, sink: WorldSink, key: string,
         sink.now === undefined) return;
     const base = (key.startsWith('field-la8-tough/') ? 'field-la8-tough/' : 'field-la8/') + sentinel;
     if (key !== base && key !== base+'_stride') return;
-    // Both 192 x 129 cuts fan out above the shoulder plates. Weight the
-    // tips, leaving the spear and the drifting shadow on their own path.
-    const age = sink.now - (item.since ?? 0) - (item.heldTicks ?? 0);
-    const a = 2*Math.PI*age/wingCycle + item.id;
-    const stroke = a + .35*Math.sin(a);
-    return { from: -h*(1-56/129), to: -h*(1-15/129),
-      dx: Math.sign(w)*h*.041*Math.sin(stroke), dy: -h*.118*Math.cos(stroke) };
+    const { cycle, arrival } = wingBeat(item, sink.now);
+    // Both 192×129 tiers share the pauldrons. The low fan folds at row
+    // 27 and crests at 13; the spread fan climbs from 30 to 5. Let the
+    // painted feather tips change sides, not the hand or the spear.
+    const low = key === base+'_stride';
+    const root = low ? 27 : 30;
+    const crest = low ? 13 : 5;
+    // Meet halfway between the two crests at each cut change. Flex down
+    // under load, then hang briefly at the top before the next downbeat.
+    const beat = cycle * 2 * Math.PI;
+    const stroke = Math.sin(beat);
+    const flex = stroke > 0 ? stroke * stroke : stroke * (1.4 + .4 * stroke);
+    const sweep = Math.sin(2 * beat);
+    // The entering wings reach forward and then bank back into orbit.
+    // Keep the shared phase running so grace never restarts the stroke.
+    const open = smooth(Math.min(1, arrival * 2));
+    const turn = smooth(Math.max(0, arrival * 2 - 1));
+    const bank = -.075 * (1 - open) + .055 * (open - turn);
+    const reach = .4 + .6 * open;
+    const dx = Math.sign(w) * h * (bank + .032 * sweep * reach);
+    const dy = h * ((9 - crest)/129 + .062 * flex * reach - .04 * (open - turn));
+    return { from: -h*(1-root/129), to: -h*(1-crest/129),
+      dx: dx*Math.cos(rot) - dy*Math.sin(rot), dy: dx*Math.sin(rot) + dy*Math.cos(rot) };
   }
   const tell = item.state === 'tell';
   if (item.card !== dive || (!tell && item.state !== 'strike') ||
