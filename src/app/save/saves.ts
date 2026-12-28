@@ -201,6 +201,8 @@ export interface Settlement {
    * is left (`leaveResult`). Left out, the ride's record goes with the settlement.
    */
   state?: State;
+  /** This result alone introduced the loan. Later rides can offer the same weapon. */
+  revealedLoan?: boolean;
   /** The ride's evidence for the deeds that count over all rides (src/app/save/account.ts, Evidence), kept in the receipt; left out where the settlement tells none. */
   evidence?: Evidence;
   /** The tallies, result, unlocks and pending presentations of the same commit (H5: "together"). */
@@ -292,7 +294,7 @@ export interface Saves {
    * record at every call, so the state handed is the caller's own; ask it when the page opens, not at every
    * frame. Null on a page that reads only, whose loop has thrown, or that cannot save.
    */
-  result(): { runId: string; state: State } | null;
+  result(): { runId: string; state: State; revealedLoan?: true } | null;
   /**
    * The result is left: the ended ride goes from memory at the call and from the store with the next commit.
    * Nothing where none is kept. A write refused does not bring it back in this page.
@@ -1170,11 +1172,12 @@ export function createSaves(options: SavesOptions): Saves {
    * The ended ride a record's body holds (O2973): a ride of this build whose receipt the account holds and
    * whose state the rules ended; null for every other body. No notice is made of a body that does not read.
    */
-  function endedIn(body: string, owner = account): { runId: string; state: State } | null {
+  function endedIn(body: string, owner = account): ReturnType<Saves['result']> {
     const read = readRun(body, rules);
     if (read.kind !== 'ready' || owner.receipts[read.runId] === undefined) return null;
     const run = (read.state as { run?: { end?: unknown } | null }).run;
-    return run === undefined || run === null || run.end === undefined || run.end === null ? null : { runId: read.runId, state: read.state };
+    if (run?.end == null) return null;
+    return { runId: read.runId, state: read.state, ...(read.revealedLoan ? { revealedLoan: true } : {}) };
   }
 
   /** Memory is what the store holds. Nothing is written here. */
@@ -1566,7 +1569,7 @@ export function createSaves(options: SavesOptions): Saves {
       accountDirty = true;
       // The ended ride of a result that stands takes the ride's place in this pass, where the removal was
       // (O2973); with no state handed the record goes, as before.
-      runPending = end.state === undefined ? null : runBody(runId, end.route, end.state, rules);
+      runPending = end.state === undefined ? null : runBody(runId, end.route, end.state, rules, undefined, end.revealedLoan);
       runClearPending = end.state === undefined;
       // An exit can be the last action before the tab closes, even if there
       // is no result screen. Bank the receipt and retire the old ride in the

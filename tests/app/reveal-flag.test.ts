@@ -17,6 +17,7 @@ import { REVEAL_SCHEDULE } from '../../src/sim/cards/index';
 import { LANDS_KEPT, emptyKept, levelName } from '../../src/ui/binders/g2/account';
 import type { Kept } from '../../src/ui/binders/g2/account';
 import { FOUND } from '../../src/ui/binders/level_up';
+import { controlOf } from '../../src/ui/binders/codex_armoury';
 import { RIDE_OUT } from '../../src/ui/binders/loadout';
 import { ITEMS } from '../../src/ui/binders/store';
 import type { StoreView } from '../../src/ui/binders/store';
@@ -37,14 +38,14 @@ function press(core: Core, id: string): void {
 }
 
 /** A save that has won every level of the first land before the lending one, and a page on it. */
-async function page(more: (draft: Parameters<Parameters<Saves['changeAccount']>[0]>[0]) => void = () => {}): Promise<{ saves: Saves; core: Core }> {
-  const saves = createSaves({ door: memoryDoor(new Map()) });
+async function page(more: (draft: Parameters<Parameters<Saves['changeAccount']>[0]>[0]) => void = () => {}, disk?: Map<string, string>): Promise<{ saves: Saves; core: Core }> {
+  const saves = createSaves({ door: memoryDoor(disk ?? new Map()) });
   await saves.open();
   await saves.changeAccount((draft) => {
     draft.clears[LAND] = LANDS_KEPT[0]!.levels.map((l) => l.level).filter((n) => n < LENT_LEVEL);
     more(draft);
   });
-  const core = createCore({ window: windowOf('wide'), seed: SEED, saves });
+  const core = createCore({ window: windowOf('wide'), seed: SEED, saves, resultLeftOpen: disk !== undefined });
   return { saves, core };
 }
 /** The road from the Title of a returning profile to the Loadout of the level to win next, and Ride out. */
@@ -160,6 +161,41 @@ describe('the reveal flag of a found weapon (exact-rules E3)', () => {
     endAfterHand(core);
     expect(core.screen()).toEqual({ id: 'defeat', moment: 'defeat_standard' });
     expect(says(core, REVEALED_LINE)).toBe(false);
+  });
+
+  it('reopens the first discovery with its price and Armoury entry, not another reveal on a later ride', async () => {
+    const disk = new Map<string, string>();
+    const { core, saves } = await page(draft => { draft.doors.push('codex'); }, disk);
+    const reopen = async (previous: Saves) => {
+      await previous.retry();
+      const fresh = createSaves({ door: memoryDoor(disk) });
+      await fresh.open();
+      return { saves: fresh, core: createCore({ window: windowOf('wide'), seed: SEED, saves: fresh, resultLeftOpen: true }) };
+    };
+    rideNext(core);
+    stepTo(core, 'level_up');
+    expect(loanShown(core)).toBe(true);
+    endAfterHand(core);
+    expect(says(core, REVEALED_LINE)).toBe(true);
+    const { core: result, saves: restored } = await reopen(saves);
+    expect(says(result, REVEALED_LINE)).toBe(true);
+    expect(says(result, PRICE_LINE)).toBe(true);
+    press(result, 'run.result.main_menu');
+    press(result, 'menu.main.codex');
+    if (result.screen().id !== 'codex_armoury') press(result, 'menu.codex.tab_armoury');
+    const weapon = nameOf(String(LENT.weapon));
+    press(result, controlOf('tile ' + weapon));
+    expect(result.view()).toMatchObject({ chosen: LENT.weapon, revealed: [LENT.weapon] });
+    const detail = composed(result).items.flatMap(i => i.kind === 'text' ? [i.text] : []).join(' ');
+    expect(detail.toLowerCase()).toContain(weapon.toLowerCase());
+
+    rideNext(result);
+    stepTo(result, 'level_up');
+    expect(loanShown(result)).toBe(true);
+    endAfterHand(result);
+    const { core: again } = await reopen(restored);
+    expect(again.screen().moment).toBe('defeat_standard');
+    expect(says(again, REVEALED_LINE)).toBe(false);
   });
 
   it('a ride that lends nothing reveals nothing at its first hand', async () => {
