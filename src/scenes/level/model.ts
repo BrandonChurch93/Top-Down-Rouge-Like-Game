@@ -4250,6 +4250,7 @@ export class SceneModel {
     it.groove = undefined;
     it.arbiterAngles = undefined;
     it.firstLightSpent = undefined;
+    it.antlerFork = undefined;
     it.backdraftBloom = undefined;
     it.smashLand = undefined;
     it.dropLand = undefined;

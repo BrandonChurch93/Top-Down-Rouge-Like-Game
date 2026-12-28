@@ -46,9 +46,9 @@ export function wardenAttack(it: WorldItem, sink: WorldSink, key: string, x: num
     spread = .39;
     reach = open ? 69 : strike ? 96 : 75 + 16 * bow;
   } else {
-    // A wall can shorten the run. The fork is the last fixed travel time,
-    // not a fixed percentage of a full-length charge.
-    const lift = strike && !quiet ? ease(1 - (until - now) / liftTicks()) : 0;
+    // A rim stop can leave only the fork. Show the raised silhouette from
+    // its first live tick; reduced motion holds that pose instead of the ram.
+    const lift = !strike || !it.antlerFork ? 0 : quiet ? 1 : .7 + .3 * ease(1 - (until - now) / liftTicks());
     const lower = strike ? 1 : ease((t - .22) / .62);
     rake = -.97 + lower * .94 - lift * .62 + pitch * .55;
     spread = .13 + lift * .16;
