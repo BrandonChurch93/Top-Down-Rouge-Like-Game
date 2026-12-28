@@ -1,0 +1,76 @@
+import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { settingNumber } from '../../data/settings';
+import { stepSeconds } from '../../sim/contract/ticks';
+import { FLAG } from '../sheets/words';
+
+const run = settingNumber('speed_run') * settingNumber('knight_ride_speed_L_s');
+const radians = stepSeconds() * 2 * Math.PI;
+
+export function travelBendLA4(item: WorldItem, sink: WorldSink, key: string,
+  _x: number, _y: number, w: number, h: number, rot: number): PictureBend | undefined {
+  const { look, state, speed, since } = item;
+  if (item.kind !== 'enemy' || item.form !== 'boss' || item.card || item.deadAt !== undefined ||
+      item.pale !== undefined || item.glamour || item.heldSince !== undefined ||
+      item.pose === 'under' || item.pose === 'out' || item.pose === 'air' ||
+      item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable | FLAG.open | FLAG.reduceMotion) ||
+      !speed || speed <= 0 || since === undefined || sink.now === undefined ||
+      (key !== 'field-la4/'+look && key !== 'field-la4-dread/'+look)) return;
+  if (state !== 'rest' && !(state === 'approach' && look === 'enemy_la4_giant_dune_scorpion') &&
+      !(state === 'run' && look === 'enemy_la4_gold_thief_on_a_sand_strider')) return;
+
+  // The Runner's run has no fixed end. Keep phase on the body's running
+  // clock, not the attack window or instantaneous speed (which can jump).
+  const age = sink.now - since - (item.heldTicks ?? 0);
+  if (age < 0) return;
+  const cycle = age * radians;
+  let from: number, to: number, x: number, y: number;
+  switch (look) {
+    case 'enemy_la4_giant_dune_scorpion': {
+      // Oppose the high sting to the short, repeated loads of the tower.
+      // The lower bend stops above the open pincers and planted legs.
+      const t = cycle * 1.65;
+      from = .45; to = .82;
+      x = -.075 * Math.sin(t) + .012 * Math.sin(4*t);
+      y = .023 * Math.cos(2*t) + .009 * Math.sin(4*t);
+      break;
+    }
+    case 'enemy_la4_jackal_sun_archer': {
+      // The belt springs up over the loaded knee; carry the nocked bow
+      // and drawing hand together, without drawing the string.
+      const t = cycle * 1.38;
+      from = .12; to = .59;
+      x = .054 * Math.sin(t);
+      y = -.054 * Math.sin(t - .4)**2;
+      break;
+    }
+    case 'enemy_la4_cinder_dung_roller': {
+      // Waddle under the shell and heave the rear sphere over each step.
+      const t = cycle * 2.1;
+      from = .21; to = .69;
+      x = .052 * Math.sin(t) + .017 * Math.sin(2*t);
+      y = .041 * Math.cos(2*t - .7);
+      break;
+    }
+    case 'enemy_la4_sand_khan_of_the_jackals': {
+      // Keep the low blade quiet while the mantle and high disc sway.
+      const t = cycle * .94;
+      from = .32; to = .77;
+      x = .042 * Math.sin(t - .5);
+      y = .025 * Math.cos(2*t);
+      break;
+    }
+    case 'enemy_la4_gold_thief_on_a_sand_strider': {
+      // Settle into the saddle late in the bound, above the Strider's feet.
+      const t = cycle * 2.65;
+      from = .27; to = .68;
+      x = -.068 * Math.cos(t);
+      y = .061 * Math.sin(t - .6) + .017 * Math.sin(2*t);
+      break;
+    }
+    default: return;
+  }
+  const weight = Math.min(1, speed / run) * h;
+  const dx = Math.sign(w)*x*weight, dy = y*weight;
+  const c = Math.cos(rot), s = Math.sin(rot);
+  return { from: -from*h, to: -to*h, dx: c*dx - s*dy, dy: s*dx + c*dy };
+}
