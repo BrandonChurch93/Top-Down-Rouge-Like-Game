@@ -1,0 +1,105 @@
+import type { WorldItem, WorldSink } from '../contracts/world';
+import { settingNumber } from '../data/settings';
+import { boxInOwn, ICE_SPIKE_BOX_IN_KEY } from '../sim/boss/bombardier-la5';
+import { enemyById, type State } from '../sim/contract/index';
+import { iceBlock } from './bodies/plan';
+import { kegLobAt, KEGS } from './effects/kegs';
+import { frameInfo } from './sheets/pack';
+
+const turn = 2 * Math.PI;
+const frost = 0xa9faff;
+const iron = 0x263850;
+
+function shard(s: WorldSink, x: number, y: number, a: number, len: number, alpha: number): void {
+  const ice = iceBlock();
+  s.add('tri', x, y, len, len*.62, a, ice.darkRgb, alpha);
+  s.add('tri', x, y, len*.72, len*.41, a, ice.rgb, alpha);
+  s.add('tri', x + Math.sin(a)*len*.08, y - Math.cos(a)*len*.08, len*.63, len*.18, a, frost, alpha);
+}
+
+/** Box-In is not the generic self-blast stun. The role consumes boxed as
+ * it grants the opening; only glint remembers the last qualifying impact. */
+export function frostCounter(state: State, sink: WorldSink): void {
+  const fight = state.boss;
+  if (fight?.stage !== 'fight' || !fight.own[ICE_SPIKE_BOX_IN_KEY]) return;
+  const tick = boxInOwn(fight).glint;
+  if (tick < 0) return;
+  const age = ((sink.now ?? state.clock.tick) - tick) / settingNumber('sim_step_hz');
+  // A single short flourish, not a countdown or an assertion that he is open.
+  if (age < 0 || age >= .5) return;
+  const body = enemyById(state, fight.enemyId);
+  if (!body) return;
+  const still = state.options?.reduceMotion;
+  const rise = still ? 1 : Math.min(1, .5 + age*6);
+  const alpha = Math.min(1, (.5 - age)*4);
+  const r = body.radius * 1.26;
+  for (let i = 0; i < 12; i++) {
+    const a = (i + .25)*turn/12;
+    const x = body.pos.x + Math.cos(a)*r, y = body.pos.y + Math.sin(a)*r*.78;
+    const length = r * (i % 3 === 0 ? .59 : .36) * rise;
+    shard(sink, x, y, a, length, alpha);
+    if (i % 3 === 0 && !still && sink.flashing !== 'off') {
+      const shine = Math.max(0, 1 - Math.abs(age - .12)/.12);
+      if (shine > 0) for (const rot of [0, Math.PI/2])
+        sink.add('box', x, y, length*.93, length*.12, rot, 0xffffff, shine * (sink.flashing === 'reduced' ? .35 : 1));
+    }
+  }
+}
+
+/** A dark iron casing with a split, faceted frost core. Only the mine has
+ * projecting teeth. The rolling ball turns by travel, not the frame clock. */
+function sphere(s: WorldSink, x: number, y: number, r: number, a: number, mine: boolean): void {
+  const ice = iceBlock();
+  if (mine) for (let i = 0; i < 8; i++) {
+    const dir = i*turn/8;
+    shard(s, x + Math.cos(dir)*r, y + Math.sin(dir)*r, dir, r*.87, 1);
+  }
+  s.add('disc', x, y, r, r, 0, ice.darkRgb, 1);
+  s.add('disc', x, y, r*.88, r*.88, 0, iron, 1);
+  s.add('disc', x, y, r*.76, r*.76, 0, ice.rgb, 1);
+  for (let i = 0; i < 3; i++) {
+    const dir = a + i*turn/3;
+    const u = Math.cos(dir), v = Math.sin(dir);
+    s.add('tri', x + u*r*.37, y + v*r*.37, r*.92, r*.56, dir + Math.PI, iron, 1);
+    s.add('tri', x + u*r*.36, y + v*r*.36, r*.72, r*.20, dir, frost, 1);
+  }
+  s.add('disc', x - r*.31, y - r*.47, r*.26, r*.12, -.56, ice.lightRgb, 1);
+}
+
+type Bomb = Pick<WorldItem, 'look' | 'form' | 'id' | 'x' | 'y' | 'x2' | 'y2' | 't' | 'size' | 'angle' | 'flown'> & { readonly kind: string };
+
+/** Replace the shared keg only for this signature. Leave its separate
+ * growing landing shadow, the actual danger marks and Dread's Bo4 alone. */
+export function frostBomb(state: State, it: Bomb, sink: WorldSink): boolean {
+  const fight = state.boss;
+  if (it.kind !== 'burst' || fight?.stage !== 'fight' || !fight.own[ICE_SPIKE_BOX_IN_KEY]) return false;
+  const { x, y, size, angle } = it;
+  const still = state.options?.reduceMotion;
+  if (it.look === 'keg_lob' && it.form !== 'shadow') {
+    const up = KEGS.pawRadii * settingNumber('enemy_boss_body_radius_L');
+    const at = kegLobAt({ id: it.id, from: { x: it.x2, y: it.y2, up }, to: { x, y }, ringL: size, share: it.t });
+    sphere(sink, at.x, at.y, size*.22*at.scale, still ? 0 : at.rot, false);
+  } else if (it.look === 'keg_roll' && size > 0) {
+    // The scene supplies the leading point and the half-width of the lane.
+    const cx = x - Math.cos(angle)*size, cy = y - Math.sin(angle)*size;
+    sink.add('disc', cx, cy, size, size*.46, 0, 0x101112, .45);
+    sphere(sink, cx, cy - 2*size*KEGS.rollLift, size, still ? 0 : (it.flown ?? 0)/size, false);
+  } else if (it.look === 'keg_set') {
+    const r = size*.21;
+    sink.add('disc', x, y, r*1.3, r*.58, 0, 0x101112, .45);
+    sphere(sink, x, y - r*.58, r, 0, true);
+  } else if (it.look === 'keg_blast') {
+    // Short-lived splinters only. raised.ts owns any solid the sim allows.
+    const t = Math.min(1, Math.max(0, it.t));
+    const chunk = frameInfo('body-ice/chunk');
+    for (let i = 0; i < 9; i++) {
+      const a = (i + it.id*.13)*turn/9;
+      const d = size*(still ? .48 : .14 + .57*Math.sqrt(t));
+      const cx = x + Math.cos(a)*d, cy = y + Math.sin(a)*d;
+      const len = size*(i % 3 ? .22 : .34);
+      if (chunk && i % 3 === 0) sink.picture('body-ice/chunk', cx, cy, len, len*chunk.h/chunk.w, a, 0xffffff, 1-t, .5, .5);
+      else shard(sink, cx, cy, a, len, 1-t);
+    }
+  } else return false;
+  return true;
+}
