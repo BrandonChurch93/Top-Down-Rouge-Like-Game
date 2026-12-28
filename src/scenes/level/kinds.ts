@@ -188,8 +188,10 @@ export interface DrawItem extends BossCues {
   bowShot?: { angle: number; pull: number } | undefined;
   lanceAngle?: number | undefined;
   lanceRider?: WorldItem | undefined;
+  glaivePose?: WorldItem['glaivePose'];
   flailRider?: WorldItem | undefined;
   flailOrbit?: number | undefined;
+  hatchetGrip?: { x: number; y: number } | undefined;
   hitAt: number | undefined;
   /**
    * kind enemy, a boss, lord, LA2–8 giant or the Hammer Warden: THE TICK OF THE HIT THAT BEGAN THE FLINCH IN COURSE (the lead's order sc42 of
@@ -578,6 +580,7 @@ export interface DrawItem extends BossCues {
    */
   from: { readonly x: number; readonly y: number } | undefined;
   flown: number | undefined;
+  spit?: WorldItem['spit'];
   /**
    * kind shot (src/contracts/world.ts, WorldItem.by; the lead's ct86 of Dec 10, 2026, 10:04 PM MT): whose
    * missile it is, the word its shooter's own item of the kind enemy says in `look`. Undefined where the

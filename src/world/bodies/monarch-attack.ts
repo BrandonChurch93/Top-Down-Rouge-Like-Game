@@ -16,14 +16,15 @@ export function monarchAttack(it: WorldItem, sink: WorldSink, key: string,
   const tell = it.state === 'tell';
   if (!tell && it.state !== 'strike') return;
   const lance = it.card === 'A1';
-  if (!lance && it.card !== 'A7') return;
-  if (!key.endsWith('/' + monarch + (lance ? '_' : '_phase3_') + it.state)) return;
+  const chain = it.card === 'A6' && !tell && it.hungChain;
+  if (!lance && !chain && it.card !== 'A7') return;
+  if (!key.endsWith('/' + monarch + (lance ? '_' : chain ? '_phase2_' : '_phase3_') + it.state)) return;
   const start = it.stateSince, end = it.until, now = sink.now ?? start;
   if (start === undefined || end === undefined || now === undefined || now < start || now >= end) return;
   const t = now - start, phase = t / (end - start);
   const quiet = !!(it.flags & FLAG.reduceMotion) || sink.flashing === 'off' || sink.flashing === 'reduced';
   const fire = quiet ? 0xf39843 : 0xffdb83;
-  // All four action canvases share a 508 x 264 footprint. Work inside the
+  // The action canvases share a 508 x 264 footprint. Work inside the
   // painted metal, with the same stretch, lean and signed width as the cut.
   const sx = w/508, sy = h/264, scale = Math.min(Math.abs(sx), sy);
   const c = Math.cos(rot), s = Math.sin(rot);
@@ -35,6 +36,14 @@ export function monarchAttack(it: WorldItem, sink: WorldSink, key: string,
     const k = bend && bend.from !== bend.to ? Math.max(0, Math.min(1, (v - bend.from)/(bend.to - bend.from))) : 0;
     sink.add('disc', x + c*u - s*v + k*(bend?.dx ?? 0), y + s*u + c*v + k*(bend?.dy ?? 0),
       length*scale, depth*scale, rot + a, colour, 1);
+  }
+
+  if (chain) {
+    // The cage drops first. The reverse sweep fires through the upper
+    // flute, not the hanging coals, after the harmless heel turn.
+    if (chain === 'censer') seam(357, 150, 9, 6, 0, fire);
+    else seam(410, 64, 21, 3, -.43, fire);
+    return;
   }
 
   if (lance) {

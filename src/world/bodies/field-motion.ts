@@ -45,8 +45,8 @@ import { eliteLA4 } from './elite-la4';
 import { eliteLA5 } from './elite-la5';
 import { eliteLA6 } from './elite-la6';
 import { eliteLA7 } from './elite-la7';
-import { chimeReforming, eliteLA8 } from './elite-la8';
-import { rangedLA2 } from './ranged-la2';
+import { chimeReforming, chimeStaff, eliteLA8 } from './elite-la8';
+import { bareThornBow, rangedLA2 } from './ranged-la2';
 import { rangedLA3 } from './ranged-la3';
 import { rangedLA4 } from './ranged-la4';
 import { rangedLA5 } from './ranged-la5';
@@ -174,6 +174,7 @@ function struckPose(pose: PictureBend | undefined, hit: PictureBend, rot: number
 
 function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): void {
   if (item.pose === 'out' || item.pose === 'under') return;
+  if (item.form === 'part' && item.look === 'enemy_la8_chime_caller') return chimeStaff(item, sink, frameInfo);
   if (paintCinderHusk(item, sink)) return;
   const forge = forgeStand(key, item);
   if (forge) {
@@ -231,7 +232,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       : boss || reinforcement || (targetable && ambushSnap(item)) ||
         ((item.form === 'regular' || elite) && !(item.flags & FLAG.leaving));
     if (canTell) {
-      const tellKey = key + '_tell';
+      const tellKey = key + (bareThornBow(item) && frameInfo(key + '_strike') ? '_strike' : '_tell');
       const cut = frameInfo(tellKey);
       if (cut && cut.w > 0 && cut.h > 0) {
         key = tellKey;
@@ -255,7 +256,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   const roaming = item.kind === 'enemy' && (item.form === 'regular' || elite || recruit) &&
     !dead && !figure && !item.glamour && !item.card && item.state === undefined &&
     item.clearedAt === undefined && item.huntEntry === undefined && item.splitterAge === undefined &&
-    item.raiseRise === undefined && item.rallyRise === undefined &&
+    item.raiseRise === undefined && item.rallyRise === undefined && item.digProgress === undefined &&
     !(item.flags & (FLAG.leaving | FLAG.untargetable | FLAG.open));
   const orbit = roaming && isFlier(item.look, elite);
   const free = roaming && !held && !quiet && item.heldSince === undefined;
@@ -338,6 +339,13 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
       lift *= 1 - (dead && !lord ? drop : fall);
     }
     if (dead) alpha *= 1 - (lord ? clamp(age / life) : clamp((fall - 0.4) / 0.6));
+  } else if (item.digProgress !== undefined && !figure) {
+    // Plant the foreclaws, tip the snout, then fold into the sand. Keep
+    // the crest and shadow until the first genuinely buried tick.
+    const p = item.digProgress;
+    const tuck = clamp(3 * p), plunge = clamp((3 * p - 1) / 2);
+    lean = quiet ? .08 : .14 * tuck + .28 * plunge;
+    stretch = quiet ? .82 : 1 - .12 * tuck - .53 * plunge * plunge;
   } else if (item.raiseRise !== undefined && !figure) {
     // Stay planted throughout the birth, including a hold mid-rise. Never
     // borrow a stride frame or a foot lift from the walking swarm.

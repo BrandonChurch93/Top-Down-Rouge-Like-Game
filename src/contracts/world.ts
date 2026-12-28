@@ -37,10 +37,14 @@ export interface BossCues {
   rallyRise?: number | undefined;
   /** Height of a newly raised swarm body during its contact grace. */
   raiseRise?: number | undefined;
+  /** Still above ground and vulnerable, before the travelling ridge. */
+  digProgress?: number | undefined;
   /** The Chime Caller is recovering without a staff, not recalling an intact one. */
   chimeBroken?: true | undefined;
   /** Actual launches in this lob, excluding throws cancelled before release. */
   lobThrown?: number | undefined;
+  /** Phase II Hung Chain: neither weapon is active during the heel turn. */
+  hungChain?: 'censer' | 'lance' | undefined;
   censerOut?: boolean | undefined;
   /** LA8: the statue head belongs to the falling or landed obstacle, not the carrier. */
   seraphHeadOut?: boolean | undefined;
@@ -396,10 +400,13 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly lanceAngle?: number | undefined;
   /** Shared by the active thrust only, never its retained ground image. */
   readonly lanceRider?: WorldItem | undefined;
+  readonly glaivePose?: { rider: WorldItem; bearing: number } | undefined;
   /** This picture's seated rider, only for a starter flail's chain. */
   readonly flailRider?: WorldItem | undefined;
   /** Screen angle of the lead ball; all links share the same painted grip. */
   readonly flailOrbit?: number | undefined;
+  /** Committed glove offset at release, in world L from the cast centre. */
+  readonly hatchetGrip?: { x: number; y: number } | undefined;
   /**
    * kind solid: the tick a lord's ring cleared it (kit/addenda/009-a-lords-ring.md, rule 2: it blocks nobody
    * from that tick). Absent on a solid that stands and on every other kind. The scene lists a cleared solid
@@ -1104,6 +1111,8 @@ export interface WorldItem extends Readonly<BossCues> {
    */
   readonly from?: { readonly x: number; readonly y: number } | undefined;
   readonly flown?: number | undefined;
+  /** Regular Venom Toad: its live glob's interpolated ground point during release. */
+  readonly spit?: { readonly x: number; readonly y: number; readonly flown: number } | undefined;
   /**
    * kind shot (the lead's ct86 of Dec 10, 2026, 10:04 PM MT; the effects' painter's ask fx88 and his word
    * of 10:10 PM MT: "on kind `shot` the item says which missile it is"): the id of the data of the body

@@ -38,6 +38,7 @@ import { rallyRise } from '../../world/bodies/rally-rise';
 import { riseFromRaise } from '../../world/raise-birth';
 import { splitSource } from '../../world/split-source';
 import { sandBelow, sandErupt } from '../../world/sand-erupt';
+import { digProgress } from '../../sim/enemies/burrower';
 import { glamourCopies } from '../../world/bodies/glamour-copy';
 import { chainSnagOf } from '../../world/chain-snag';
 import { solarPause } from '../../world/effects/solar-orb';
@@ -113,7 +114,7 @@ import { paintsHeadDrop } from '../../world/floors/raised';
 import { dustKept } from '../../sim/boss/skylord-la7';
 import { boxInOwn, ICE_SPIKE_BOX_IN_KEY } from '../../sim/boss/bombardier-la5';
 import { coming as marksComing, comingTopL } from '../../world/marks/paint';
-import { aimAt, muzzleAt } from '../../world/rider/index';
+import { aimAt, hatchetGrip, muzzleAt } from '../../world/rider/index';
 import { strideTicks } from '../../world/effects/hoof';
 import { MOUNT_BAR_ID, MOUNT_BAR_LOOK, mountBar, mountBarAtStart, mountBarWay } from './mount-bar';
 import { bodyTopL } from '../../world/bodies/top';
@@ -712,6 +713,7 @@ export class SceneModel {
   // One Cinder per corpse. Only the scene keeps a consumed impact; never
   // extend its place in the rules' hazard list or the land's pulse cap.
   private readonly cinders = new Map<number, Hazard>();
+  private readonly cinderFade = ticksOf(enemyCardNumber(CINDER_FALL, 'Recovery', 'time_s'));
   /** The rolling kegs (kegs.ts, rollOf), by their hazard: the tick told, how far the front was along the lane then and at the tick before. */
   private readonly kegRolls = new Map<number, { tick: number; flown: number; before: number }>();
   /**
@@ -2089,9 +2091,13 @@ export class SceneModel {
     // said of one that is gone by then is drawn from. One that left is forgotten after the events above.
     if (this.rootLock && (now >= this.rootLock.until || state.boss?.role !== LORD_ROLE)) this.rootLock = undefined;
     for (const [owner, h] of this.cinders) {
-      if (now >= h.endAt || state.run.end || events.some(e => e.type === 'fieldCleared' ||
+      if (now >= h.endAt + this.cinderFade || state.run.end || events.some(e => e.type === 'fieldCleared' ||
           e.type === 'ringLocked' || e.type === 'ringFell' || e.type === 'bossKilled' || e.type === 'revived')) {
         this.cinders.delete(owner);
+      } else if (now >= h.endAt) {
+        // Only an observed impact can cool. This copy is never a sim hazard.
+        if (h.phase !== 'live') this.cinders.delete(owner);
+        else if (!h.effect) this.cinders.set(owner, { ...h, effect: 'none', raw: 0 });
       } else if (!seenSpent(h) && !hazardPresent(state.hazards, h.id)) {
         // Cleanup removes even a first-tick hit before list(). A cancelled
         // tell has no matching Graze and must never flash at the deadline.
@@ -2110,8 +2116,8 @@ export class SceneModel {
         this.shardStops.push({ id: this.nextEffectId++, at: h.endAt, x: x1, y: y1, r });
       }
       if (h.shape.kind !== 'circle') continue;
-      if (h.card === CINDER_FALL && h.effect === undefined && h.phase !== 'spent' && !this.cinders.has(h.ownerId)) {
-        this.cinders.set(h.ownerId, { ...h });
+      if (h.card === CINDER_FALL && h.effect === undefined && h.phase !== 'spent') {
+        if (this.cinders.get(h.ownerId)?.phase !== h.phase) this.cinders.set(h.ownerId, { ...h });
       }
       if (h.card === 'W3' && h.phase !== 'spent' && state.boss?.role === LORD_ROLE &&
         h.ownerId === state.boss.enemyId && this.rootLock?.id !== h.id) this.rootLock = flatRootLock(h);
@@ -2445,6 +2451,11 @@ export class SceneModel {
       const py = it.y;
       const heading = it.angle;
       shapeInto(it, sh);
+      if (sh.snared) {
+        // Only a real root can hold the iron. Boss slows and lethal hits leave the ordinary short fade.
+        const caught = sh.snared.filter(id => stillCaught(state, id));
+        if (caught.length) seen.caught = caught;
+      }
       // A stamp of a trail is counted once, on the tick the scene first sees it (row O2797).
       if (first && isTrailStamp(it.look, it.shape)) this.countStamp(sh.id, seen);
       {
@@ -2497,15 +2508,34 @@ export class SceneModel {
         // at the knight's place and flies its first step in that same tick): its move since the tick before is
         // its way from the knight's place, so its pictures of that tick run from him to it (newbornFromKnight).
         // Every other shape seen for the first time stands, as before.
-        const born = newbornFromKnight(sh, it, state.rider.pos, now) ||
+        const born = (sh.weapon === 'rime_glaive' && sh.flight && sh.from === now) ||
+          newbornFromKnight(sh, it, state.rider.pos, now) ||
           (sh.from === now && this.stoneRails.has(sh.id));
         seen.dx = born ? it.x - state.rider.pos.x : 0;
         seen.dy = born ? it.y - state.rider.pos.y : 0;
+        if (sh.weapon === 'rime_glaive') seen.glaiveBearing = Math.atan2(it.y - state.rider.pos.y, it.x - state.rider.pos.x);
       }
       seen.tick = now;
     }
     this.wingSwept(state, now);
+    // A catch removes the shot this tick. Reuse its retained drawing rather
+    // than spawning a second blade. A twin stopped at a ridge stays there.
+    for (const e of events) {
+      if (e.type !== 'weaponFired' || e.weapon !== 'rime_glaive' || e.beat !== 'catch') continue;
+      let closest: SeenShape | undefined, distance = Infinity;
+      for (const seen of this.shapesSeen.values()) {
+        if (seen.tick !== now - 1 || seen.glaiveBearing === undefined || seen.item.state === 'catch') continue;
+        const d = Math.hypot(seen.item.x - e.pos.x, seen.item.y - e.pos.y);
+        if (d < distance) { closest = seen; distance = d; }
+      }
+      if (closest) closest.item.state = 'catch';
+    }
     for (const [id, seen] of this.shapesSeen) {
+      if (seen.caught && seen.tick < now) {
+        if (seen.caught.some(body => stillCaught(state, body))) continue;
+        this.shapesSeen.delete(id);
+        continue;
+      }
       if (seen.tick > now || now - seen.tick > this.keptAfter(seen.item)) { this.shapesSeen.delete(id); this.wing.swept.delete(id); }
       // What the world had stood when the shape left the rules' list: its kept time is counted from there.
       else if (seen.tick < now && seen.left < 0) seen.left = this.stoodBefore;
@@ -4233,8 +4263,10 @@ export class SceneModel {
     it.lateBrood = undefined;
     it.lateFoot = undefined;
     it.raiseRise = undefined;
+    it.digProgress = undefined;
     it.chimeBroken = undefined;
     it.lobThrown = undefined;
+    it.hungChain = undefined;
     it.censerOut = undefined;
     it.seraphHeadOut = undefined;
     it.basinArm = undefined;
@@ -4252,13 +4284,16 @@ export class SceneModel {
     it.bowShot = undefined;
     it.lanceAngle = undefined;
     it.lanceRider = undefined;
+    it.glaivePose = undefined;
     it.flailRider = undefined;
     it.flailOrbit = undefined;
+    it.hatchetGrip = undefined;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.moveAngle = undefined; it.firstAngle = undefined; it.since = undefined; it.sinceBefore = undefined; it.gaitFrom = undefined; it.hitAt = undefined; it.flinchAt = undefined; it.sweepAt = undefined; it.sweepFacing = undefined; it.sweepAngle = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.lanedAt = undefined; it.what = undefined; it.liveAt = undefined; it.lordRing = undefined; it.bounds = undefined; it.hole = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.diedIn = undefined; it.shape = undefined; it.endAt = undefined; it.keptUntil = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false; it.gives = undefined; it.givePart = undefined; it.thinIn = undefined; it.thins = undefined; it.ash = undefined; it.pale = undefined;
     it.line = undefined; it.noCap = undefined; it.event = undefined; it.edges = undefined; it.paintCut = undefined; it.part = undefined; it.stand = undefined; it.maker = undefined; it.cast = undefined; it.board = undefined; it.gates = undefined; it.solids = undefined; it.seen = undefined; it.from = undefined; it.flown = undefined; it.boltPath = undefined; it.boltTold = undefined; it.boltOver = undefined; it.boltGround = undefined; it.entryForm = undefined; it.strikeBeat = undefined; it.heldSince = undefined; it.heldUntil = undefined; it.heldTicks = undefined; it.path = undefined; it.roots = undefined; it.by = undefined; it.lineEnd = undefined;
     it.muzzle = undefined;
+    it.spit = undefined;
     it.run = undefined;
     it.pose = undefined; it.poseSince = undefined; it.spin = undefined; it.joined = undefined; it.nth = undefined;
     // The player's word on motion on every mark on the ground (GAME-PLAN-settings.md l.103, "Danger mark
@@ -4734,6 +4769,8 @@ export class SceneModel {
     const marks = this.marks;
     marks.length = 0;
     for (const h of state.hazards) {
+      // The zero-radius site reservation is not another Cinder warning.
+      if (h.card === CINDER_FALL && h.effect === 'none' && h.own['rest'] === true) continue;
       if (h.phase !== 'spent' && isGround(h, now) && copies?.get(h.ownerId)?.hazard !== h.id) marks.push(h);
     }
     // A land rule's patch that ran out, listed on through its card's harmless fade (patch-fades.ts; the
@@ -4775,8 +4812,10 @@ export class SceneModel {
     // lies, under every danger mark, as ground of the floor itself. To undo: move this one line.
     if (fight) this.fightGrounds(state, fight, a, now);
     for (const h of this.cinders.values()) {
-      if (seenSpent(h) && now >= h.liveAt && now < h.endAt && h.shape.kind === 'circle' &&
-          seen(h.shape.x, h.shape.y, h.shape.r)) this.hazard(h, now, a, false, state.enemies);
+      if (h.shape.kind !== 'circle' || !seen(h.shape.x, h.shape.y, h.shape.r)) continue;
+      if (h.effect === 'none') {
+        this.hazard(h, now, a, false, state.enemies).keptUntil = h.endAt + this.cinderFade;
+      } else if (seenSpent(h) && now >= h.liveAt && now < h.endAt) this.hazard(h, now, a, false, state.enemies);
     }
     for (const seed of hartSeeds(fight, now)) {
       if (seen(seed.x, seed.y, seed.size)) Object.assign(this.item('warning', seed.id, seed.x, seed.y, seed.size), seed, { paintCut: this.fenceStands ? this.fenceCut : undefined });
@@ -4917,6 +4956,9 @@ export class SceneModel {
               (h.card === 'Giant Shield Shove, inherited giant Heavy Shieldbearer move' && h.attack === 'Giant Shield Shove' && shape === 'sector') ||
               (h.card === 'G3' && h.attack === 'Wall Breaker' && shape === 'circle')) {
             it.contactLand = this.landCode;
+            if (this.landCode === 'LA1' && h.attack === 'Giant Hook') {
+              it.facing = this.moments.facingOf(fight.enemyId, now) || it.facing;
+            }
           }
           if ((h.card === 'G1' && h.attack === 'Warcry Rally' && shape === 'ring') ||
               (h.card === 'G4' && h.attack === 'Bulwark Slam' && shape === 'sector')) {
@@ -5555,6 +5597,8 @@ export class SceneModel {
       it.look = bodyLook(e.body).id;
       it.glamour = copy;
       it.rallyRise = rallyRise(e, now);
+      if (e.form === 'regular' && e.body === 'enemy_la4_dune_wyrmling' && e.targetable)
+        it.digProgress = digProgress(e, now + (now < e.stunUntil ? 0 : a));
       if (e.form === 'event' || e.form === 'helper') it.fieldRecruit = this.moments.fieldRecruitOf(e.id);
       it.splitterAge = splitterAge(e, now + a);
       if (it.splitterAge !== undefined) {
@@ -5648,18 +5692,43 @@ export class SceneModel {
       if (fight && fight.enemyId === e.id && typeof fight.own.run === 'number' && (
         (e.form === 'giant' && (it.look === 'enemy_la2_giant_dire_wolf' || it.look === 'enemy_la3_giant_marsh_leech') &&
           fight.pose === 'strike' && fight.own.attack === 'pounce') ||
-        (e.form === 'boss' && it.look === 'enemy_la2_hollow_sentinel' &&
+        (e.form === 'boss' && (it.look === 'enemy_la2_hollow_sentinel' || it.look === 'enemy_la3_drowned_colossus') &&
           (fight.pose === 'tell' || fight.pose === 'strike') && fight.own.attack === 'twin')
       )) {
         it.run = fight.own.run;
       }
       // What it does now (kit/REQUESTS.md R7, R19): the fight's pose for a body of the fight, else its own act.
       const act = e.act;
+      // The planted staff has no act of its own. Follow its holder's current
+      // Bell-Arc (including a separately warned echo), never a guessed timer.
+      if (e.form === PART_FORM && e.body === 'enemy_la8_chime_caller' && e.parent !== undefined) {
+        const holder = enemyById(state, e.parent);
+        const pulse = holder?.act;
+        if (holder && !holder.gone && pulse?.card === 'Resonant Chime-Staff, Chime Caller' &&
+            (pulse.state === 'tell' || pulse.state === 'strike')) {
+          it.card = pulse.card;
+          it.state = pulse.state;
+          it.stateSince = pulse.since;
+          it.until = pulse.until;
+          it.x2 = holder.pos.x;
+          it.y2 = holder.pos.y;
+          it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
+        }
+      }
       if (act) {
         it.state = act.state;
         it.stateSince = act.since;
         it.until = act.until;
         it.card = act.card;
+        if (e.form === 'regular' && act.state === 'strike' && it.look === 'enemy_la3_venom_toad') {
+          // Follow the released capsule, never the rider or a predicted endpoint.
+          const glob = state.hazards.find(h => h.ownerId === e.id && h.phase === 'live' && isShot(h));
+          const p = glob?.shape;
+          if (p?.kind === 'capsule' && glob?.flown !== undefined) {
+            it.spit = { x: lerp(p.x0, p.x1, a), y: lerp(p.y0, p.y1, a),
+              flown: glob.flown + a * Math.hypot(p.x1 - p.x0, p.y1 - p.y0) };
+          }
+        }
         // Only a break clears the Bell-Arc id during recovery. A freeze
         // can stretch an intact recall past the usual shatter duration.
         if (act.card === 'Resonant Chime-Staff, Chime Caller' && act.state === 'recover' && e.ai['hz'] === -1)
@@ -6180,7 +6249,48 @@ export class SceneModel {
     // weapon hits; under the scene's own marks of a hit. (Since the lead's fx57, row (b), a foe's spark and
     // the burst of its death lie with the bodies, ofBody above, and so under these shapes.) NOT over the
     // shots: that part of the pick went out by the lead's ruling of Dec 12, 2026, 9:12 PM MT (below).
+    const overStart = this.used;
     this.shapes(state, now, a, rx, ry, SHAPE_LAYER.over);
+    for (let i = overStart; i < this.used; i++) {
+      const shot = this.pool[i]!;
+      if (shot.look !== VOLLEY_LOOK || shot.shape !== 'capsule' || shot.endAt !== undefined) continue;
+      const seen = this.shapesSeen.get(shot.id);
+      // No attachment to a moving rider after release. Keep one offset for the
+      // whole flight, including sparks emitted during the initial ease.
+      const grip = seen?.item.hatchetGrip ?? hatchetGrip(r, shot.stateSince ?? now);
+      if (seen) seen.item.hatchetGrip = grip;
+      shot.hatchetGrip = grip;
+    }
+    const glaive = state.build.weapons.find(w => w.item === 'rime_glaive');
+    if (glaive) {
+      for (let i = overStart; i < this.used; i++) {
+        const blade = this.pool[i]!;
+        if (blade.look !== 'rime_glaive') continue;
+        const bearing = this.shapesSeen.get(blade.id)?.glaiveBearing ?? blade.angle;
+        if (blade.state === 'catch') {
+          blade.x = rx; blade.y = ry;
+        } else if (blade.stateSince === now) {
+          // The first step starts at this tick's simulated rider. Move that
+          // origin back to the interpolated seat before showing the step.
+          blade.x += rx - state.rider.pos.x;
+          blade.y += ry - state.rider.pos.y;
+        }
+        if (blade.endAt === undefined || blade.state === 'catch') blade.glaivePose = { rider: r, bearing };
+      }
+      // Only windup tracks a target. From release onward each blade owns its direction.
+      if (glaive.own['loosed'] === false && !state.run.end) {
+        const at = state.rider.pos;
+        const target = nearest(aimable(state), at, num('aim_reach_nearest_L'));
+        if (target) {
+          const dx = target.pos.x - at.x, dy = target.pos.y - at.y;
+          const blade = this.item('shape', -1 - state.build.weapons.indexOf(glaive), rx, ry,
+            num('w_glaive_radius_L') * state.build.derived.areaMult);
+          blade.look = 'rime_glaive'; blade.shape = 'circle'; blade.state = SHAPE_TELL;
+          blade.x2 = rx; blade.y2 = ry;
+          blade.glaivePose = { rider: r, bearing: dx || dy ? Math.atan2(dy, dx) : aimAngle(state) };
+        }
+      }
+    }
 
     // THE EDGES of every danger mark that hurts, over the weapons' shapes (kinds.ts, DrawItem.edges; the
     // lead's rulings of Dec 6, 2026, 9:57 and 10:03 PM MT, on game-plan/ENEMIES-lords.md l.31, "draw marks
@@ -6577,6 +6687,13 @@ export class SceneModel {
       if (seen.tick >= now || !ofThis(seen.item.look, seen.item.shape, seen.item.what, seen.item.state)) continue;
       if (this.isSweptBox(id)) continue;
       const from = seen.item;
+      if (seen.caught) {
+        // A standing trap, not a longer attack or a fade on the scene clock.
+        const iron = this.item('shape', id, from.x, from.y, from.size);
+        iron.look = from.look; iron.form = from.form; iron.shape = from.shape;
+        iron.state = 'held'; iron.value = from.value; iron.bounds = state.field.bounds;
+        continue;
+      }
       // A tell that left the rules' list before it struck: kept as it was last listed, with no reach twin.
       if (reach && from.state === SHAPE_TELL) continue;
       // What the world has stood since the shape left the rules' list, and what the scene's clock is ahead
@@ -7962,8 +8079,15 @@ function showRunsOut(spent: boolean, ended: boolean): boolean {
 /** A box of the last wing sweep as the rules laid it on the sweep's tick (model.ts, wing; kinds.ts, WING_LOOK). */
 interface WingBox { id: number; slot: number; form: string; x: number; y: number; hx: number; hy: number; wide: number; facing: 1 | -1; angle: number }
 
+function stillCaught(state: State, id: number): boolean {
+  const body = enemyById(state, id);
+  return !!body && !body.gone && body.hp > 0 && body.shown?.includes('root') === true;
+}
+
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape {
+  glaiveBearing?: number;
+  caught?: readonly number[];
   tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem;
   swordFacing?: 1 | -1 | undefined;
   swordAim?: number | undefined;

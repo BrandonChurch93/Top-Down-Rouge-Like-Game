@@ -1,5 +1,7 @@
 import { expect, it } from 'vitest';
 import { levels } from '../../../src/data/index';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import { bossBendLA3 } from '../../../src/world/bodies/boss-la3';
 import { FLAG } from '../../../src/world/sheets/words';
 import { bossFixture, enter, tick, until } from '../../sim/boss/helpers';
@@ -35,6 +37,39 @@ it('releases the lantern on W1 recovery without starting another sweep', () => {
   expect(lift).toBeLessThan(0);
   tick(f);
   expect(draw()!.dy).toBeGreaterThan(lift);
+});
+
+it('swings the cracked bell across the visor only on the real second lane', () => {
+  const data = buildData(), level = 'LA3.7';
+  const sim = createSim({ ...firstRideStart(data), level, firstRun: false }, 20261204, 'computer', buildModules());
+  const { state, ctx } = sim, scene = new SceneModel();
+  state.build.weapons = [];
+  state.fightsDone = [0, 1];
+  state.clock.wave = ctx.ticks(data.level(level).fights[2]!.atS) - 1;
+  let x = 0, y = 0;
+  const swings: number[] = [];
+  for (let i = 0; i < ctx.ticks(24); i++) {
+    state.rider.hp = state.rider.maxHp;
+    const { events } = sim.step([{ type: 'steer', x, y }]);
+    const fight = state.boss, e = state.enemies.find(v => v.id === fight?.enemyId);
+    const act = e?.act;
+    if (!act || !fight) continue;
+    // Draw the Colossus to the left rim, then cross back so run one has its full length.
+    if (act.card === 'B1' && act.state === 'strike' && state.clock.tick > act.since) x = -1000;
+    if (act.card === 'B3') x = 1000;
+    if (act.card !== 'B4') continue;
+    x = fight.own.run === 0 ? -1000 : 0;
+    y = x ? 0 : -1000;
+    scene.tick(state, events);
+    if (act.state !== 'tell' || state.clock.tick !== Math.floor((act.since + act.until) / 2)) continue;
+    const body = scene.list(state, 0).find(v => v.kind === 'enemy' && v.id === fight.enemyId)!;
+    const bend = bossBendLA3(body, recorder(0, state.clock.tick).sink,
+      'field-la3-dread/' + body.look + '_tell', 0, 0, body.facing, 1, 0)!;
+    swings.push(bend.dx * body.facing);
+    if (swings.length === 2) break;
+  }
+  expect(swings[0]).toBeGreaterThan(0);
+  expect(swings[1]).toBeLessThan(0);
 });
 
 it('loads the bell overhead without covering an earned opening', () => {

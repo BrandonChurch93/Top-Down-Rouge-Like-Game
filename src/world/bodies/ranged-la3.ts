@@ -1,4 +1,5 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { settingNumber } from '../../data/settings';
 import { FLAG } from '../sheets/words';
 
 function pressure(item: WorldItem, sink: WorldSink, key: string) {
@@ -49,6 +50,13 @@ export function rangedLA3(item: WorldItem, sink: WorldSink, key: string,
   sink.add('disc', cx, cy, r, r*(p.release ? .5 : .72), rot, 0xfff7cd, .29);
   if (p.toad) {
     sink.add('disc', cx - w*.045, cy - h*.053, r*.43, r*.18, rot - Math.sign(w)*.48, 0xffffee, .83);
+    if (p.release && item.spit && bend) {
+      // Open lip on both 192 x 163 strike cuts. Join it to the actual
+      // lifted shot, not a second missile ahead of its collision shadow.
+      const u = w * (173 - 96) / 192, v = h * (32 - 163) / 163;
+      const weight = (v - bend.from) / (bend.to - bend.from);
+      spitJet(sink, item.spit, x + u*c - v*s + weight*bend.dx, y + u*s + v*c + weight*bend.dy, h);
+    }
     return;
   }
   // The fuse burns down to the centre of the rope-bound belly. No new
@@ -61,4 +69,23 @@ export function rangedLA3(item: WorldItem, sink: WorldSink, key: string,
   sink.add('disc', cx + dx, cy + dy, .063*h, .063*h, 0, 0x401b0e, 1);
   sink.add('diamond', cx + dx, cy + dy, .135*h, .116*h, a, 0xff852e, 1);
   sink.add('disc', cx + dx, cy + dy, .029*h, .029*h, 0, 0xfff4ae, 1);
+}
+
+function spitJet(sink: WorldSink, spit: NonNullable<WorldItem['spit']>, x: number, y: number, h: number): void {
+  const left = 1 - spit.flown / settingNumber('shot_settle_L');
+  if (!(left > 0)) return;
+  const dx = spit.x - x, dy = spit.y - settingNumber('shot_flight_height_L') - y;
+  // A short arcing strand thins as the packed glob pulls free.
+  const width = .085 * h * Math.sqrt(left);
+  for (const [scale, colour] of [[1, 0x382b06], [.58, 0xc3ac26]] as const) {
+    let px = x, py = y;
+    for (let i = 1; i <= 5; i++) {
+      const t = i / 5;
+      const nx = x + dx*t, ny = y + dy*t - .42*h*t*(1-t)*left;
+      const w = width * scale * (1 - .35*t);
+      sink.add('box', (px+nx)/2, (py+ny)/2, Math.hypot(nx-px, ny-py) + w*.35, w,
+        Math.atan2(ny-py, nx-px), colour, 1);
+      px = nx; py = ny;
+    }
+  }
 }

@@ -15,7 +15,7 @@ import { formationStep } from '../formation-step';
 import { paintRocRoll } from '../wastes-counter';
 import { briarSnag } from './briar-snag';
 import { CINDER_FALL } from './cinder-card';
-import { cinderFall } from './cinder-fall';
+import { cinderAsh, cinderFall } from './cinder-fall';
 import { comingRidge } from './coming-ridge';
 import { hartHusk } from './hart-solid';
 import { bileFade, lingeringBile } from './lingering-bile';
@@ -1835,6 +1835,16 @@ export function edgesLess(it: WorldItem, sink: WorldSink, read: readonly LaidBox
     diskHead(card, r, layer(into, n.edge, 1), layer(into, n.palette.bright, 1), w);
     cinderFall({ ...it, line: undefined, edges: undefined }, into);
   }
+  // A charging corpse or crossing foe can hide the entire low splash.
+  // Restore just that impact, never the fill or rim, over a covered disk.
+  // The rider and the same terrain cuts still take precedence.
+  if (!spent && it.card === CINDER_FALL && it.form === 'live' && card.kind === 'round' && boxes.length) {
+    const rider = sink.riderBox?.();
+    const hole = rider && boxHole(rider.x0, rider.y0, rider.x1, rider.y1);
+    const by = hole ? [...cuts, lessOf(sidesOf(hole))] : cuts;
+    const into = by.length ? cutSink(sink, allOf(by), tol, lap, lap * STRIP.lapMost, barOf(w)) : sink;
+    cinderFall({ ...it, line: undefined, edges: undefined }, into);
+  }
   const accent = !spent && strikesNow(it, sink);
   const broken = spent ? null : (diveOf(it, card, sink)?.room ?? null);
   // THE FADING BOX (the lead's ruling of Dec 7, 2026, 5:20 AM MT; edge-fade.ts): the lines laid once, each
@@ -1989,6 +1999,7 @@ function warningOf(it: WorldItem, sink: WorldSink, fade: boolean): void {
       entryMark(it, into, entry && ENTRY_BROAD.inGame);
       return;
     }
+    if (it.look === NEUTRAL_LOOK && it.card === CINDER_FALL) return cinderAsh(it, into);
     if (it.look === NEUTRAL_LOOK && bileFade(it, into)) return;
     if (it.look === NEUTRAL_LOOK && formationStep(it, into, rim.dark)) return;
     const form = formOf(it, card);

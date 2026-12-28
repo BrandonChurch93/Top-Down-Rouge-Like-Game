@@ -1,0 +1,82 @@
+import { readFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { layItem } from '../../../src/scenes/level/table';
+import { enemies } from '../../../src/sim/enemies/index';
+import { rider } from '../../../src/sim/rider/index';
+import { bodyLines } from '../../../src/world/bodies/index';
+import { register, unregister } from '../../../src/world/index';
+import { drop, frameInfo, hold, type PackJson } from '../../../src/world/sheets/pack';
+import type { WorldSink } from '../../../src/contracts/world';
+import { makeBed, VIEW_OF_ONE } from '../../sim/enemies/driver';
+import { recorder } from '../marks/raster';
+
+it('plants the Bell-Arc at the staff and releases the crossing on cancellation', () => {
+  const pack = JSON.parse(readFileSync('public/assets/la8/pack.json', 'utf8')) as PackJson;
+  const look = 'enemy_la8_chime_caller';
+  const staffKey = 'field-la8/chime_staff';
+  const line = bodyLines().find(l => l.look === look && l.form === 'part')!;
+  hold(pack);
+  try {
+    for (const outcome of ['kill', 'break', 'pulse']) {
+      const bed = makeBed(undefined, VIEW_OF_ONE, 'LA8.2');
+      const { state, ctx } = bed;
+      rider.init(state, ctx);
+      const caller = bed.put(look, 'namedElite', { x: 4, y: 0 });
+      for (let i = 0; i < 300 && !caller.act; i++) bed.step();
+      const staff = state.enemies.find(e => e.form === 'part')!;
+      const arc = state.hazards.find(h => h.ownerId === caller.id)!;
+      expect(arc.shape).toMatchObject({ kind: 'sector', ...staff.pos });
+      const model = new SceneModel();
+      function draw() {
+        const { sink, parts } = recorder(.01, state.clock.tick);
+        const pictures: Parameters<WorldSink['picture']>[] = [];
+        sink.picture = (...args) => { pictures.push(args); };
+        for (const row of model.list(state, 1)) if (row.kind === 'enemy') layItem(row, sink);
+        return { keys: pictures.map(p => p[0]), staff: pictures.find(p => p[0] === staffKey),
+          rings: parts.filter(p => p.shape === 'annulus') };
+      }
+      bed.step(arc.liveAt - state.clock.tick - 1);
+      // Both the field fallback and the installed line must show the prop, not a second Caller.
+      expect(draw().keys).toContain(staffKey);
+      register('enemy', look, 'part', line.painter(frameInfo));
+      const tell = draw();
+      expect(tell.keys).toContain('field-la8/' + look + '_tell');
+      expect(tell.staff!.slice(1, 3)).toEqual([staff.pos.x, staff.pos.y]);
+      expect(tell.rings).toHaveLength(2);
+      if (outcome === 'kill') enemies.kill(state, ctx, caller.id, null);
+      if (outcome === 'break') enemies.damage(state, ctx, { enemyId: staff.id, amount: staff.maxHp,
+        weapon: state.meta.start.loadout.starter, crit: false });
+      if (outcome !== 'pulse') {
+        expect(draw().staff).toBeUndefined();
+        expect(arc.phase).toBe('spent');
+      }
+      bed.step();
+      const release = draw();
+      const hp = state.rider.hp;
+      state.rider.prev = { x: staff.pos.x - .4, y: staff.pos.y };
+      state.rider.pos = { x: staff.pos.x + .4, y: staff.pos.y };
+      rider.takeHits(state, ctx);
+      if (outcome === 'pulse') {
+        expect(release.rings[0]!.sx).toBeGreaterThan(tell.rings[0]!.sx);
+        expect(release.keys).toContain('field-la8/' + look + '_strike');
+        expect(state.rider.hp).toBeLessThan(hp);
+      } else {
+        expect(state.rider.hp).toBe(hp);
+        expect(release.rings).toEqual([]);
+      }
+      if (outcome === 'break') {
+        expect(caller.act?.state).toBe('recover');
+        expect(release.keys).toContain('field-la8/' + look + '_strike');
+        bed.step(caller.act!.until - state.clock.tick);
+        expect(draw().keys).toContain('field-la8/' + look);
+      } else bed.step(arc.endAt - state.clock.tick);
+      expect(draw().staff).toBeUndefined();
+      expect(state.hazards.filter(h => h.ownerId === caller.id && h.phase !== 'spent')).toEqual([]);
+      unregister('enemy', look, 'part');
+    }
+  } finally {
+    unregister('enemy', look, 'part');
+    drop(pack);
+  }
+});

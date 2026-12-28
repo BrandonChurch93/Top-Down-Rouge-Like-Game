@@ -331,8 +331,10 @@ function hatchetsOf(flight: WorldPainter, burst: WorldPainter): WorldPainter {
     if (laid === undefined) return;
     const now = sink.now ?? laid;
     const last = item.keptUntil ?? laid;
-    if (now < laid || now > last) return;
-    burst({ ...item, t: (now - laid) / (last - laid + 1) }, sink);
+    // The live circle has no keep clock yet. Hold the opening key throughout
+    // that tick; fractional draws are part of the tick, not past the burst.
+    if (now < laid || now >= last + 1) return;
+    burst({ ...item, t: item.keptUntil === undefined ? 0 : (now - laid) / (last - laid + 1) }, sink);
   };
 }
 

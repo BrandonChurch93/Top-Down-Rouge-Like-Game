@@ -1,8 +1,11 @@
 import type { PictureBend, WorldItem, WorldSink } from '../../contracts/world';
+import { cueNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import { FLAG } from '../sheets/words';
 
 const riseTicks = ticksOf(.3);
+const fanKey = cueNumber('B317', 'lostInTheDustKey');
+const eyesKey = cueNumber('B319', 'lostInTheDustKey');
 function ease(t: number): number {
   const u = Math.min(1, Math.max(0, t));
   return u * u * (3 - 2 * u);
@@ -28,6 +31,17 @@ export function vulnerableLA7(item: WorldItem, sink: WorldSink, key: string,
   const hold = 1 - rise;
   let from: number, to: number, x: number, y: number;
   switch (item.look) {
+    case 'enemy_la7_deaths_head_moth': {
+      // Lost in the Dust only. The legs stay on the cloud lip while the
+      // head sweeps both ways, then the wings lift into the clearing beat.
+      if (item.state !== 'beat') return;
+      const k = t * fanKey / (t + left);
+      const turn = ease(k - (eyesKey - 2)), fan = ease(k - (fanKey - 1));
+      from = .24 + .34 * fan; to = .63 + .33 * fan;
+      x = (-.102 * fall + .204 * turn) * (1 - fan) - .083 * fan;
+      y = .104 * (1 - fall) + .036 * Math.sin(Math.PI * k) - .128 * fan;
+      break;
+    }
     case 'enemy_la7_briar_boggart': {
       from = dread ? .34 : .28; to = .65;
       // Plain goes straight into the haul, still open. Dread closes

@@ -164,14 +164,14 @@ function bowChart(pull: number, sx: number, sy: number, ax: number, ay: number, 
 function swordChart(turn: number, sx: number, sy: number, ax: number, ay: number, dx: number) {
   const w = Math.abs(sx), gripX = .28, gripY = -.17;
   const c = Math.cos(turn), s = Math.sin(turn);
-  const xs = [-ax * w, .07, .18, gripX, .31, (1 - ax) * w];
+  const xs = [-ax * w, .07, .15, gripX, .31, (1 - ax) * w];
   const ys = [-ay * sy, -.245, -.205, gripY, -.11, -.07, (1 - ay) * sy];
   const vertices: Vertex[] = [], faces: number[][] = [];
   for (const y of ys) for (const x of xs) {
     const i = vertices.length, n = xs.length;
     const u = x - gripX, v = y - gripY;
     const steel = x > gripX || (x === gripX && y >= -.205 && y <= -.11);
-    const glove = x === .18 && y >= -.205 && y <= -.11;
+    const glove = x === .15 && y >= -.205 && y <= -.11;
     vertices.push({ x: (ax + x / w) * WIDTH, y: (ay + y / sy) * HEIGHT,
       dx: steel ? dx + ((c - 1) * u - s * v) * WIDTH / w : glove ? dx : 0,
       dy: steel ? (s * u + (c - 1) * v) * HEIGHT / sy : 0 });

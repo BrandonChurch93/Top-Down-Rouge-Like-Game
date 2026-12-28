@@ -41,6 +41,13 @@ export function bossBendLA3(item: WorldItem, sink: WorldSink, key: string,
     }
     reach *= load;
     drop *= load;
+    // Only the committed second lane gets a pivot. Draw the bell arm
+    // back across the visor, then lower the rim into the new locked aim.
+    if (card === 'B4' && item.run === 1) {
+      const swing = Math.sin(Math.PI * p);
+      reach -= .19 * swing;
+      drop += .055 * Math.sin(2 * Math.PI * p);
+    }
   } else if (item.state === 'strike' && key.endsWith(cut + '_strike')) {
     const impact = Math.max(0, 1 - t / snap);
     if (hydra) {

@@ -100,6 +100,9 @@ export function contact(it: WorldItem, card: Card, sink: WorldSink): void {
   const span = r * (push || swingLand ? .52 : .42);
   const margin = Math.asin(span / (2 * reach)) + .035;
   if (!(card.half > margin)) return;
-  const angle = push ? card.dir : card.dir + (2*t - 1) * (card.half - margin);
-  artist(sink, x + Math.cos(angle)*reach, y + Math.sin(angle)*reach, angle, span, t);
+  // The Boar's packed cut descends on either side. Mirror its travel and
+  // bevel together about the locked cone, never about the moving rider.
+  const side = artist === hookLA1 ? it.facing : 1;
+  const angle = push ? card.dir : card.dir + side * (2*t - 1) * (card.half - margin);
+  artist(sink, x + Math.cos(angle)*reach, y + Math.sin(angle)*reach, angle, span, t, side);
 }

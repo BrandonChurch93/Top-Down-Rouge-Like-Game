@@ -280,6 +280,13 @@ export function toldWay(e: Enemy): { x: number; y: number } | undefined {
  * moves; one that stands, to the rider.
  */
 export function facingAtFirst(e: Enemy, riderX: number, x: number = e.pos.x): 1 | -1 {
+  // A first look mid-Hook has no remembered wind-up. The rider may
+  // already be behind the cleaver, but the cone still owns its side.
+  if (e.body === 'enemy_la1_giant_boar_raider' && e.act?.card === 'Giant Hook, inherited giant Swarmer move' &&
+      TURN_LOCKED_STATES.includes(e.act.state)) {
+    const side = aimSide(e.act, facingDeadShare());
+    if (side) return side;
+  }
   const told = toldWay(e);
   const toward = told !== undefined && told.x !== 0 ? told.x : e.vel.x !== 0 ? e.vel.x : riderX - x;
   return toward < 0 ? -1 : 1;
