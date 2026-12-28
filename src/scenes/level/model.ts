@@ -5635,7 +5635,7 @@ export class SceneModel {
       if (fight && fight.enemyId === e.id && typeof fight.own.run === 'number' && (
         (e.form === 'giant' && (it.look === 'enemy_la2_giant_dire_wolf' || it.look === 'enemy_la3_giant_marsh_leech') &&
           fight.pose === 'strike' && fight.own.attack === 'pounce') ||
-        (e.form === 'boss' && it.look === 'enemy_la2_hollow_sentinel' &&
+        (e.form === 'boss' && (it.look === 'enemy_la2_hollow_sentinel' || it.look === 'enemy_la3_drowned_colossus') &&
           (fight.pose === 'tell' || fight.pose === 'strike') && fight.own.attack === 'twin')
       )) {
         it.run = fight.own.run;
