@@ -40,6 +40,7 @@ import { tollRoom, tollSigns, type TollAsk } from './toll';
 import { lordTell } from './lord-tells';
 import { lordStrike } from './lord-strikes';
 import { firstLightTicks } from './first-light-ticks';
+import { smash } from './smash';
 import { liveBoxFront } from './live-box';
 import { liveBandFront } from './live-band';
 import { anchorTell } from './tell-b1';
@@ -389,6 +390,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   if (!live && it?.lordMark && it.card === 'B1') anchorTell(it, card, sink, n, w);
   if (live && it?.lordMark) lordStrike(it, card, sink, n, w);
   if (live && it?.lordMark && it.card === 'F5') faultsTell(it, card, sink, n, w);
+  if (live && it?.smashLand) smash(it, card, sink);
   if (fuses && card.kind === 'round') fuseMarks(card, fuses, sink, n, w);
   // The order notches (notch.ts): on the tell's rim, over its front and under its two edge lines.
   if (notches > 0 && !live) notchMarks(card, notches, layer(sink, n.edge, 1), layer(sink, n.palette.bright, 1), n.outsetL, w);

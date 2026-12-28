@@ -1236,6 +1236,8 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly lordMark?: true | undefined;
   /** Fraction of the calling strike elapsed, only for the beasts it just summoned. */
   readonly huntEntry?: number | undefined;
+  /** Land code of the Breaker's live Overhead Smash, not the Baron's B2. */
+  readonly smashLand?: string | undefined;
   /** Which way the water travels at the T junction of Empty Basin. */
   readonly basinArm?: 'stem' | 'back' | 'forth' | undefined;
   /** The moving contact this tick, distinct from the locked lane underneath it. */
