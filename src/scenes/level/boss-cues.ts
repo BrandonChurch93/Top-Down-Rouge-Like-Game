@@ -1,5 +1,6 @@
 import type { BossFight, Enemy, State } from '../../sim/contract/index';
 import { runnerOwn } from '../../sim/boss/runner';
+import { bombardierOwn } from '../../sim/boss/bombardier';
 import { SAND_PLUNGE_COLLAPSE, SAND_PLUNGE_COLLAPSE_KEY } from '../../sim/boss/runner-la4';
 import { skylordOwn } from '../../sim/boss/skylord';
 import { BUCK_THE_DOWNDRAFT, BUCK_THE_DOWNDRAFT_KEY, downdraftOwn } from '../../sim/boss/skylord-la4';
@@ -40,6 +41,12 @@ export function bossBodyCues(it: DrawItem, state: State, fight: BossFight, e: En
     }
   }
   if (e.id !== fight.enemyId) return;
+  if (it.look === 'enemy_la2_hollowmoon_owl' && it.card === 'S4' && fight.own.skylord) {
+    it.run = skylordOwn(fight).dive;
+  }
+  if (it.card === 'Bo1' && it.state === 'tell' && fight.own.bombardier) {
+    it.lobThrown = bombardierOwn(fight).lob.thrown;
+  }
   if (it.look === 'enemy_la2_reliquary_hart') it.hartHinge = hartHinge(fight, e, now, state.rider.pos);
   if (it.look === 'enemy_la5_mammoth_bull') it.platformCrew = platformPose(fight);
   if (it.look === 'enemy_la5_avalanche_ettin') it.ettinSide = ettinSide(fight);

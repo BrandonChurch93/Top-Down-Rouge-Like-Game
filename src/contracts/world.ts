@@ -21,6 +21,10 @@ import type { GlamourCopy } from '../world/bodies/glamour-copy';
 /** Transient cues for the particular combatant on screen, never part of a save. */
 export interface BossCues {
   glamour?: GlamourCopy | undefined;
+  /** Stance of a rallied regular, scaled about the planted foot. */
+  rallyRise?: number | undefined;
+  /** Actual launches in this lob, excluding throws cancelled before release. */
+  lobThrown?: number | undefined;
   censerOut?: boolean | undefined;
   hartHinge?: HartHinge | undefined;
   wolfCount?: 1 | 2 | undefined;
@@ -502,7 +506,7 @@ export interface WorldItem extends Readonly<BossCues> {
   readonly stateSince?: number | undefined;
   readonly until?: number | undefined;
   readonly card?: string | undefined;
-  /** Zero-based lane during the Blackwood Dire Wolf's Pounce Chain strikes. */
+  /** Zero-based lane of Pounce Chain or Twin Charge; one-based dive of Cross Swoop. */
   readonly run?: number | undefined;
   readonly diedIn?: string | undefined;
   /**

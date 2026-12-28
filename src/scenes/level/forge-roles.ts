@@ -26,6 +26,7 @@ export function forgePose(it: DrawItem, fight: BossFight, e: Enemy): void {
     : loop.attack === 'roll' || loop.attack === 'ring');
   if (action && acts) {
     it.state = loop.phase;
+    it.card = loop.card;
     it.stateSince = loop.from;
     it.until = loop.until;
   } else {

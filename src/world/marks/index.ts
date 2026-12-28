@@ -10,6 +10,7 @@ import type { WorldKind, WorldPainter } from '../../contracts/world';
 import { ANY, register as world } from '../index';
 import { burrow } from '../burrow';
 import { paintBurrowWake } from '../burrow-wake';
+import { paintSandErupt, SAND_ERUPT } from '../sand-erupt';
 import { COURTIER_ARCHES_LOOK, courtierArches } from '../courtier-arches';
 import { PIN_SHADOW_LOOK, pinShadow } from '../pin-shadow';
 import { rocDowndraft } from '../roc-downdraft';
@@ -102,6 +103,7 @@ export const MARK_ROWS: readonly (readonly [WorldKind, string, WorldPainter])[] 
   ['warning', COURTIER_ARCHES_LOOK, guarded('warning', courtierArches, false)],
   ['warning', 'burrow', guarded('warning', burrow, false)],
   ['warning', 'burrowWake', guarded('warning', paintBurrowWake, false)],
+  ['warning', SAND_ERUPT, guarded('warning', paintSandErupt, false)],
   ['warning', 'roc-downdraft', guarded('warning', rocDowndraft, false)],
   // THE SEAM OF CROSSED GRAFT (graft-seam.ts; the keeper's row O1835): the second of a fight's neutral grounds,
   // the look the role's word of it (src/sim/boss/breaker-la2.ts, SEAM_KIND). With this line the scene lists the

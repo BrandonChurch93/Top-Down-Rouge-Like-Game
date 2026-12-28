@@ -61,6 +61,7 @@ it('shows the planted Swamp Hag, then only the linked Drowned’s pennant, and c
         expect(paint(ally.body).pictures.some(p => p.frame.includes('enemy_la3_bog_drowned') && p.alpha > 0)).toBe(true);
         expect(paint(hag.body).pictures.some(p => p.frame.endsWith('swamp_hag_strike') && p.alpha > 0)).toBe(true);
         expect(rallyRise(ally, state.clock.tick)).toBeGreaterThan(1);
+        expect(rows.find(r => r.kind === 'enemy' && r.id === ally.id)?.rallyRise).toBe(1.06);
         expect(rallyRise(ally, ally.rallyUntil!)).toBeUndefined();
         expect(rallyRise(hag, state.clock.tick)).toBeUndefined();
       }
@@ -68,6 +69,7 @@ it('shows the planted Swamp Hag, then only the linked Drowned’s pennant, and c
       model.tick(state, ctx.takeEvents());
       rows = model.list(state, 0);
       expect(rows.some(r => r.look === 'rally' || r.look === 'rallied')).toBe(false);
+      expect(rows.find(r => r.kind === 'enemy' && r.id === ally.id)?.rallyRise).toBeUndefined();
       expect(rallyRise(ally, state.clock.tick)).toBeUndefined();
     }
   } finally {

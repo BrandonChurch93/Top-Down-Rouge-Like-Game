@@ -10,6 +10,7 @@ import { mix32 } from '../../core/rng';
 import type { PictureBend, WorldPainter, WorldShape, WorldSink } from '../../contracts/world';
 import { frameInfo, lookFor } from '../../world/index';
 import { snagCenser } from '../../world/chain-snag';
+import { broodBirth } from '../../world/brood-birth';
 import { blackwoodBomb } from '../../world/blackwood-bomb';
 import { mireBomb } from '../../world/mire-bomb';
 import { wastesBomb } from '../../world/wastes-bomb';
@@ -1793,6 +1794,7 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
       if (it.look === 'keg_roll' && snagCenser(asWorldItem(it), s)) return true;
       if (state && landBomb[state.meta.level.land]?.(state, it, asWorldSink(s))) return true;
     }
+    if (state && broodBirth(asWorldItem(it), asWorldSink(s), state)) return true;
     painter(asWorldItem(it), asWorldSink(s));
   } finally {
     if (painting) painting(false);

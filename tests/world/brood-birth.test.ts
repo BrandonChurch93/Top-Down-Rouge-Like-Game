@@ -8,7 +8,8 @@ import type { DrawItem } from '../../src/scenes/level/kinds';
 import { ticksOf } from '../../src/sim/contract/index';
 import { enemies } from '../../src/sim/enemies/index';
 import { bodyId } from '../../src/sim/enemies/bodies';
-import { register, unregister } from '../../src/world/index';
+import { ANY, register, unregister } from '../../src/world/index';
+import { installMarks } from '../../src/world/marks/index';
 import { broodBirth } from '../../src/world/brood-birth';
 import { recorder } from '../scenes/level/run';
 import { makeBed, VIEW_OF_ONE } from '../sim/enemies/driver';
@@ -22,11 +23,15 @@ it.each([
   [7, 'Glamour Changeling', 2, ''],
   [8, 'Shattered Idol', 2, ''],
 ] as const)('LA%i %s leaves harmless circles, then rising children protected by ChildGrace', (land, name, count, art) => {
-  if (art) {
-    const pack = JSON.parse(readFileSync('public/assets/la' + land + '/pack.json', 'utf8')) as PackJson;
-    hold(pack);
-    onTestFinished(() => drop(pack));
-  }
+  const pack = JSON.parse(readFileSync('public/assets/la' + land + '/pack.json', 'utf8')) as PackJson;
+  hold(pack);
+  installMarks((kind, look, form, paint) => {
+    if (kind === 'warning' && look === ANY) register(kind, look, form, paint);
+  });
+  onTestFinished(() => {
+    unregister('warning', ANY, ANY);
+    drop(pack);
+  });
   const bed = makeBed(1, VIEW_OF_ONE, `LA${land}.${land === 7 || count === 3 ? 3 : 5}`);
   const { state, ctx } = bed;
   const pod = bed.put(bodyId(ctx.data, 'LA' + land, name), 'regular', { x: state.rider.pos.x + 3, y: state.rider.pos.y });
@@ -37,12 +42,7 @@ it.each([
   };
   const paint = (item: DrawItem) => {
     const rec = recorder();
-    register(item.kind, item.look, item.form, (i, s) => { expect(broodBirth(i, s, state)).toBe(true); });
-    try {
-      expect(layItem(item, rec.sink, undefined, false, state)).toBe(true);
-    } finally {
-      unregister(item.kind, item.look, item.form);
-    }
+    expect(layItem(item, rec.sink, undefined, false, state)).toBe(true);
     return rec;
   };
   bed.step();

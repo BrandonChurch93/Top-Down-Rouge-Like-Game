@@ -64,7 +64,8 @@ export function bossBendLA3(item: WorldItem, sink: WorldSink, key: string,
       reach = 0.14 + 0.04 * impact;
       drop = bell ? -0.045 : 0.04;
     }
-  } else if (item.state === 'recover' && (key.endsWith(cut) || key.endsWith(cut + '_strike'))) {
+  } else if ((item.state === 'recover' || item.state === 'recovery') &&
+      (key.endsWith(cut) || key.endsWith(cut + '_strike'))) {
     // W1 calls the guards directly on recovery tick zero. Other cards have
     // already struck: ease out even while the shared painter retains that cut.
     reach = (hydra ? -0.07 : 0.05) * settle;

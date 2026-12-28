@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import type { WorldSink } from '../../../src/contracts/world';
+import { bendWeight } from '../../../src/scenes/level/bend';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { layItem } from '../../../src/scenes/level/table';
 import { bodyId } from '../../../src/sim/enemies/index';
@@ -58,4 +59,22 @@ it('keeps the Venom Toad hit flash on its swollen throat and drops it on interru
   const held = draw(FLAG.stunned);
   expect(held.parts).toEqual([]);
   expect(held.body[12]).toBeUndefined();
+});
+
+it('lands the elite Owlkin on its live tick with the rim and flash following the same wings', () => {
+  const { bed, e, draw } = encounter('LA2', 'Night Owlkin', -2.2, 'elite');
+  const ring = bed.state.hazards.find(h => h.ownerId === e.id && h.mark?.kind === 'dive')!;
+  bed.step(ring.liveAt - bed.state.clock.tick - 1);
+  const airborne = draw().body[12]!;
+  expect(ring.phase).toBe('tell');
+  expect(airborne.dy * bendWeight(airborne, 0)).toBeLessThan(0);
+  bed.step();
+  const { body, hits } = draw(FLAG.flash);
+  expect(ring.phase).toBe('live');
+  expect(body[0]).toMatch(/night_owlkin_strike$/);
+  expect(body[12]!.dy).toBeGreaterThan(0);
+  expect(bendWeight(body[12]!, 0)).toBe(0);
+  expect(hits.length).toBeGreaterThan(8);
+  for (const mask of hits) expect(mask[11]).toBe(body[12]);
+  expect(draw(FLAG.stunned).body[12]).toBeUndefined();
 });

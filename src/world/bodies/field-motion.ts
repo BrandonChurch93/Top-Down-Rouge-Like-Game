@@ -18,7 +18,8 @@ import { usesToughField } from '../sheets/levels';
 import { frameInfo, type FrameInfo } from '../sheets/pack';
 import { FLAG } from '../sheets/words';
 import { archonAttack } from './archon-attack';
-import { baronAttack, baronBend } from './baron-attack';
+import { baronAttack } from './baron-attack';
+import { fieldBend } from './field-bends';
 import { glamourCopy } from './glamour-copy';
 import { monarchAttack } from './monarch-attack';
 import { pharaohAttack } from './pharaoh-attack';
@@ -33,7 +34,7 @@ import { eliteLA6 } from './elite-la6';
 import { eliteLA7 } from './elite-la7';
 import { eliteLA8 } from './elite-la8';
 import { rangedLA2 } from './ranged-la2';
-import { rangedBend, rangedLA3 } from './ranged-la3';
+import { rangedLA3 } from './ranged-la3';
 import { rangedLA4 } from './ranged-la4';
 import { rangedLA5 } from './ranged-la5';
 import { rangedLA6 } from './ranged-la6';
@@ -311,7 +312,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
   // Bound long horizontal silhouettes as well as vertical ones. The decoy
   // borrows the carrier's pose but owns neither a shadow nor a hit shape.
   const scale = length / Math.max(frame.h, frame.w / 1.3);
-  const w = face * frame.w * scale, h = frame.h * scale * stretch;
+  const w = face * frame.w * scale, h = frame.h * scale * stretch * (item.rallyRise ?? 1);
   const x = item.x, y = item.y - lift * length, rot = face * lean;
   if (item.glamour) glamourCopy(item.glamour, sink, key, item.x, item.y, w, h, rot, y - item.y);
   // Mirror Court and Last Court copies share the Queen's look and form.
@@ -323,13 +324,19 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * share, shadow.hL * share,
       0, s.edge.shadowRgb, alpha * (air ? s.edge.aloftShadowAlpha : s.edge.shadowAlpha), shadow.ax, shadow.ay);
   }
+  // A tell on only the real bearer would give away a Glamour copy.
+  const active = !dead && !figure && !item.glamour && !held && !(item.flags & FLAG.leaving);
+  const regular = active && item.form === 'regular' && !(item.flags & FLAG.untargetable);
+  const land = item.look[8]!;
+  const bend = active && canAct
+    ? fieldBend(item, sink, key, x, y, w, h, rot, lord, boss, elite) : undefined;
   if (!figure && elite && alpha === 1 && sink.shapeOf) {
     const lines = item.flags & FLAG.veteran || item.form === 'veteran' ? s.lines.ring : s.lines.rim;
     for (const line of lines) {
       const d = sink.pixelL ? line.px * sink.pixelL : line.l;
       for (let i = 0; i < 8; i++) {
         const a = i * Math.PI / 4;
-        sink.shapeOf(key, x + d * Math.cos(a), y + d * Math.sin(a), w, h, rot, line.rgb, 1, anchor.ax, anchor.ay);
+        sink.shapeOf(key, x + d * Math.cos(a), y + d * Math.sin(a), w, h, rot, line.rgb, 1, anchor.ax, anchor.ay, false, bend);
       }
     }
   }
@@ -340,12 +347,6 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     noteBody(sink, item.id, x, y - h / 2, Math.abs(w), h, alpha, held, false, !quiet);
     return;
   }
-  // A tell on only the real bearer would give away a Glamour copy.
-  const regular = !dead && !figure && item.form === 'regular' && !item.glamour &&
-    !(item.flags & (FLAG.stunned | FLAG.leaving | FLAG.untargetable));
-  const land = item.look[8]!;
-  const bend = lord && !dead && !figure ? baronBend(item, sink, key, x, y, w, h, rot)
-    : regular && land === '3' ? rangedBend(item, sink, key, x, y, w, h, rot) : undefined;
   sink.picture(key, x, y, w, h, rot, tint, alpha, anchor.ax, anchor.ay, false, undefined, bend);
   if (!dead && !figure) {
     // The field painter admits enemy_laN_* only. Use its signed width so the
@@ -357,7 +358,7 @@ function draw(key: string, frame: FrameInfo, item: WorldItem, sink: WorldSink): 
     if (item.platformCrew) paintPlatformCrew(item, sink, key, x, y, w, h, rot, alpha);
     if (item.card === 'S3') frostThroat(item, sink, key, x, y, w, h, rot, anchor.ax, anchor.ay);
     if (item.groove) fusedGroove(item.groove, sink, x, y, w, h, rot, alpha, key);
-    if (item.arbiterAngles) paintArbiterAngles(item, sink, key, x, y, w, h, rot);
+    if (item.arbiterAngles) paintArbiterAngles(item, sink, key, x + (bend?.dx ?? 0), y + (bend?.dy ?? 0), w, h, rot);
     if (item.wolfCount) paintWolfCount(item, sink, Math.abs(w), h);
     if (item.card === 'G4') paintTreantSeam(item, sink);
   }

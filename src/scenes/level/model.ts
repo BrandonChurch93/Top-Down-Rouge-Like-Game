@@ -25,6 +25,8 @@ import { bossBodyCues, bossFloorCues } from './boss-cues';
 import { bloomCue } from '../../world/backdraft-bloom';
 import { bellside } from '../../world/bellside';
 import { burrowWakeOf } from '../../world/burrow-wake';
+import { rallyRise } from '../../world/bodies/rally-rise';
+import { sandBelow, sandErupt } from '../../world/sand-erupt';
 import { glamourCopies } from '../../world/bodies/glamour-copy';
 import { chainSnagOf } from '../../world/chain-snag';
 import { solarPause } from '../../world/effects/solar-orb';
@@ -4109,6 +4111,8 @@ export class SceneModel {
     it.arbiterAngles = undefined;
     it.backdraftBloom = undefined;
     it.glamour = undefined;
+    it.rallyRise = undefined;
+    it.lobThrown = undefined;
     it.censerOut = undefined;
     it.basinArm = undefined;
     it.liveBox = undefined;
@@ -4608,6 +4612,12 @@ export class SceneModel {
       const wake = burrowWakeOf(state, a);
       if (wake) Object.assign(this.item('warning', TRAIL_ID, wake.x, wake.y, .32), wake);
     }
+    // Burrowers travel in ordinary waves too. Keep the soil wake beneath
+    // the hazard and replace it with the exposed body on the targetable tick.
+    for (const e of state.enemies) if (sandBelow(e)) {
+      const p = sandErupt(e, a);
+      if (seen(p.x, p.y, p.size)) Object.assign(this.item('warning', e.id, p.x, p.y, p.size), p);
+    }
     // The fight's neutral grounds (fightGrounds; src/sim/contract/types.ts, FightGround: "ground that is
     // shown and is no hazard"): with the trail, the first things listed over the floor.
     // PICK (the contract and the card name no place among the floor's own things): where the Fox's dust
@@ -5064,7 +5074,7 @@ export class SceneModel {
     const heldParts = this.heldParts;
     heldParts.clear();
     for (const e of state.enemies) {
-      if (e.gone) continue;
+      if (e.gone || sandBelow(e)) continue;
       bodies.push(e);
       if (e.form !== PART_FORM || e.owner !== 'boss') continue;
       const holder = e.parent ?? (fight ? fight.enemyId : undefined);
@@ -5306,6 +5316,7 @@ export class SceneModel {
       const it = this.item('enemy', e.id, x, y, e.radius);
       it.look = bodyLook(e.body).id;
       it.glamour = copy;
+      it.rallyRise = rallyRise(e, now);
       // Field cuts use the motion option during a stride and attack, not only while held.
       if (this.reduceMotion && /^enemy_la[2-8]_/.test(it.look)) it.flags |= FLAG.reduceMotion;
       it.form = e.form;
@@ -5391,9 +5402,13 @@ export class SceneModel {
       // crank, the Quarrelmaster's): the fight's own body alone (`enemyId`), no part and no helper of it. To
       // undo: the condition.
       if (fight && fight.enemyId === e.id) it.spin = crankSpinOf(fight);
-      // Only the Blackwood wolf has a different painted impact for each lunge.
-      if (fight && fight.enemyId === e.id && e.form === 'giant' && it.look === 'enemy_la2_giant_dire_wolf'
-        && fight.pose === 'strike' && fight.own.attack === 'pounce' && typeof fight.own.run === 'number') {
+      // Use the lane the fight actually committed, including after a resume.
+      if (fight && fight.enemyId === e.id && typeof fight.own.run === 'number' && (
+        (e.form === 'giant' && it.look === 'enemy_la2_giant_dire_wolf' &&
+          fight.pose === 'strike' && fight.own.attack === 'pounce') ||
+        (e.form === 'boss' && it.look === 'enemy_la2_hollow_sentinel' &&
+          (fight.pose === 'tell' || fight.pose === 'strike') && fight.own.attack === 'twin')
+      )) {
         it.run = fight.own.run;
       }
       // What it does now (kit/REQUESTS.md R7, R19): the fight's pose for a body of the fight, else its own act.
