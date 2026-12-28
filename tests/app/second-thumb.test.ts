@@ -20,7 +20,7 @@
 // cure as they are searched on the place of the rides; of the stick and of the face, by name, in tests/app:
 // touch-chase, stick-anew, stick-look, touch-rows, inputs, tap, face, face-bearing, held-key-steers-after-a-hand
 // and controller-lost-held-key-thumb-click-moves-nothing (each a .test.ts).
-// THE PICKS, each at its case by the word PICK: no grace for thumbs that land steps apart (rule 4); a third
+// THE PICKS: a resting first thumb may yield to the left one until it steers (rule 4); a third
 // finger that rests when the aim thumb lifts (rule 3).
 //
 // RED FIRST: before the cure src/app/inputs/touch.ts has no `Thumbs`; each case of the rules fails at the door
@@ -295,12 +295,28 @@ describe('pr482 (1), WHO CAN RIDE: only a thumb that lands in the low part of th
 });
 
 describe('064 rule 4: which thumb rides, among the thumbs that can', () => {
-  it('the first to land rides, and PICK (rule 4: "Any grace beyond this, for two thumbs that land a few steps apart, is the team\'s pick"): no grace, also one step apart: a low thumb on the right, and a step later a low thumb on the left: the right one rides, the left one aims', () => {
-    const t = ridden(on, { x: RIGHT, y: LOW });
-    t.lands(AIMER, LEFT, LOW, HIGH);
+  it('a resting right thumb landed first: the next low left thumb rides, even when both drag before the next reading', () => {
+    const t = thumbs();
+    t.lands(AIMER, RIGHT, LOW, HIGH);
+    t.step(REST);
+    t.lands(RIDER, LEFT, LOW, HIGH);
+    t.moves(RIDER, LEFT + OUTSIDE, LOW);
+    t.moves(AIMER, RIGHT - OUTSIDE, LOW);
     t.step(REST);
     expect(t.rides()).toBe(RIDER);
     expect(t.aims()).toBe(AIMER);
+    expect(t.steer().x).toBeGreaterThan(0);
+    told(t.aim(), -1, 0);
+    t.lifts(RIDER);
+    t.step(REST);
+    still(t.steer());
+    told(t.aim(), -1, 0);
+    t.lands(THIRD, LEFT, LOW, HIGH);
+    drag(t, THIRD, LAND, OUTSIDE, 0);
+    t.lifts(AIMER);
+    t.step(REST);
+    expect(t.aim()).toBeNull();
+    expect(t.steer().x).toBeGreaterThan(0);
   });
   for (const leftFirst of [true, false]) {
     it(`two low thumbs landing in one step, the ${leftFirst ? 'left' : 'right'} one first: the left one rides and the right one aims`, () => {
